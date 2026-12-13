@@ -4,3 +4,5 @@
 /pass_fast
 __pycache__/
 *.pyc
+/exterior
+/exterior_replay

@@ -177,9 +177,7 @@ multiple blocks per symbol. Four-bit slots can pass these inputs with
 longer exteriors. The [regression tests](tests/test_pass_search.py) include
 a layout that then fails on `000` at tick 28 and on the second pass of `0`
 at tick 32. The recorded Z3 run timed out on the flexible three-bit case
-with $\tau=8$ and the exact four-bit case with $\tau=10$. Both remain
-unknown in that run. None of these experiments serves as a premise of a
-Lean theorem.
+with $\tau=8$ and the exact four-bit case with $\tau=10$. The following search resolves both cases computationally.
 
 ```sh
 make pass_fast
@@ -187,6 +185,51 @@ python3 pass_search.py
 python3 pass_search.py --sweep --max-width 6 --threads 4
 python3 pass_search.py --exteriors --timeout 180000
 ```
+
+### Compress the right exterior
+
+In coordinates $a_i(t)=F^t(x)_{i+t}$, put $d_i(t)=a_i(t)\lor a_{i+1}(t)$.
+Then $a_{i-1}(t+1)=a_{i-1}(t)\oplus d_i(t)$. Summarize the first $m$
+right exterior cells by $a_i(t)$ for $2t<m$ and $d_i(t)$ for $2t+1<m$.
+Prepending one bit needs only this summary. Starting from the empty key,
+prepend both bits to every key, merge equal results and add their weights.
+A shorter key is simply a truncation. [Boundary.lean](Rule30/Plan/Boundary.lean)
+proves these operations preserve coverage and that replacing an exterior
+by one with the same key preserves the pass output. It also proves that
+a prescribed output uniquely fixes a fresh bit on the left.
+
+[The runner](exterior.cpp) uses $T(n)+nb$ right bits for input length $n$.
+It tests both one-symbol inputs, then extends each survivor to the four
+two-symbol inputs. The cases share the same left and right bits wherever
+their cones overlap, relative to the first slot and the end of the input
+respectively. Each word must use the same dictionary. The search leaves
+all header, alarm and phase behavior unconstrained.
+
+| Width, clock, dictionary | Right bits for two symbols | Distinct keys | One-symbol matches | Two-symbol matches |
+| --- | ---: | ---: | ---: | ---: |
+| 3, $\tau=8$, flexible | 25 | 8,087 | 134,180,595 | 0 |
+| 4, $\tau=10$, exact | 32 | 57,741 | 10,490,002 | 0 |
+
+The [full grid](results/boundary.jsonl) includes $\tau=2b,2b+1,2b+2$.
+Each one-symbol count uses the shorter cones and includes multiplicities.
+`one_bit_classes` counts survivors after merging right keys, and
+`extensions` counts their refinements to longer right keys before extending
+the left bits. `nominal` counts all assignments to $3b$ input block bits,
+$T(2)$ left bits and $T(2)+2b$ right bits, including coincident blocks.
+For four-bit flexible tables, stop at the first success. Each of those
+three witnesses fails two separate scalar continuation tests. This leaves
+the existence of a different witness passing longer tests open.
+
+```sh
+make exterior
+python3 boundary_search.py --threads 4
+make replay
+```
+
+The optional [AVX-512 replay](tests/exterior_replay.cpp) recomputes keys
+from representative cones, enumerates every free left bit in parallel
+and checks all five count fields for the two rows above. The numerical
+results are experiments. No Lean theorem assumes their correctness.
 
 ### Read neighboring cells
 

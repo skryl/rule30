@@ -6,3 +6,4 @@ import Rule30.Plan.Pinned
 import Rule30.Plan.Windows
 import Rule30.Plan.TwoBitPilot
 import Rule30.Plan.Growth
+import Rule30.Plan.Boundary

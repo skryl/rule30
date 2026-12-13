@@ -65,6 +65,7 @@ Rows are functions from the integers to bits. The local update is
 | [Pinned](Rule30/Plan/Pinned.lean) | A site permanently equal to 1 fixes its next two neighbors within nine ticks. Any fixed detector on an alternating left background has a computable search bound. |
 | [Pass](Rule30/Plan/Pass.lean) and [Windows](Rule30/Plan/Windows.lean) | A complete scan with padding preserves marked-instruction reachability. Local window closure, initialization and decoding suffice for the proposed simulation. The concrete invariant is open. |
 | [TwoBitPilot](Rule30/Plan/TwoBitPilot.lean) | Six inputs rule out any individual two-bit block lookup table for the pilot under either proposed clock, even with arbitrary fixed shared exteriors. |
+| [Boundary](Rule30/Plan/Boundary.lean) | Two finite temporal traces suffice to replace any right exterior on the required output window. Lean verifies how to generate every trace class and force a new left bit. |
 | [Growth](Rule30/Plan/Growth.lean) | A three-instruction source program doubles its logical tape each pass while preserving all input information. A Rule 30 implementation remains open. |
 | [Reader](Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
 | [Stream](Rule30/Stream.lean) | Any n prescribed bits followed by ones forever can be compiled into a patch of 4n+1 cells with a fixed alternating left tail and a blank right tail. |
@@ -113,7 +114,7 @@ python3 pass_search.py --sweep --max-width 5 --context 2 --threads 4
 python3 pass_search.py --smt --width 4 --tau 8 --bound 2 --passes 1 --timeout 30000
 ```
 
-Both native runners share the [SIMD kernels](simd.hpp). Use
+The head and pass runners share the [SIMD kernels](simd.hpp). Use
 `--backend scalar`, `--backend avx2` or `--backend avx512` to select one.
 The first command after the build finds eight assignments after the two
 one-bit inputs and none after `00`. The SMT command permits arbitrary shared
@@ -125,6 +126,27 @@ The [context sweep](results/context.jsonl) tested one or two neighboring
 cells per side at widths 2–5. At radius two, 12,688 assignments passed
 every silent first pass through input length four. All failed during the
 second pass. These counts include repeated representations of periods.
+
+### Arbitrary shared exteriors
+
+The [boundary search](boundary_search.py) tests all possible shared
+exterior bits in the cones of the six one- and two-symbol inputs. The
+[results](results/boundary.jsonl) settle both previously timed-out Z3
+queries computationally. No three-bit lookup table or four-bit exact code
+works for the three clocks tested at each width. Four-bit flexible
+tables pass this test at all three clocks. Each saved example fails on
+the longer input `000` and on the second pass of `0`.
+
+```sh
+make exterior
+python3 boundary_search.py --threads 4
+make replay  # optional independent cone search, requires AVX-512F
+```
+
+[The algorithm](PROOF_PLAN.md#compress-the-right-exterior) packs a temporal
+trace into one integer. The separate AVX-512 check packs independent
+left exteriors into lanes and evolves complete spatial cones. Neither
+command needs an SMT solver.
 
 ## Bounded head search
 

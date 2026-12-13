@@ -44,3 +44,8 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Plan.Growth.behavior
 #print axioms Rule30.Plan.Growth.memory
 #print axioms Rule30.Plan.Growth.growth
+#print axioms Rule30.Plan.Boundary.summarize_slice
+#print axioms Rule30.Plan.Boundary.shorten
+#print axioms Rule30.Plan.Boundary.extend_complete
+#print axioms Rule30.Plan.Boundary.force
+#print axioms Rule30.Plan.Boundary.pass_window
