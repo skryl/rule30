@@ -10,6 +10,8 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Universal machine to a fixed cyclic tag program with a marked instruction | External theorem |
 | Cyclic tag steps to padded passes, preserving every marked event | [Checked in Lean](Rule30/Plan/Pass.lean) |
 | Exclusion of the current alternating left background | [Checked in Lean](Rule30/Plan/Pinned.lean) |
+| Two-bit pilot layout with the two proposed clocks | [Ruled out in Lean](Rule30/Plan/TwoBitPilot.lean) |
+| Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
 | Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
 
@@ -90,6 +92,14 @@ $2^m$ distinct unpadded outputs. A one-bit latch cannot implement this.
 For sustained growth use a second program `[1010, ε]`, mark 1, and start
 with `10`. Every pass doubles the number of logical `10` pairs without firing.
 
+A stronger [memory and growth test](Rule30/Plan/Growth.lean) uses
+`[100010, 010100, ε]` with mark 2. Encode each input 0 as `100` and each
+1 as `010`. A pass realizes the Thue–Morse substitution $0\mapsto 01$,
+$1\mapsto 10$ and returns to phase zero. Lean proves that on any word of
+length $m$, after $j$ passes the logical tape has length $3m2^j$, never
+fires and still determines the entire input. This is a source benchmark.
+Realizing the same behavior in Rule 30 remains open.
+
 ### Screen the backgrounds first
 
 A site permanently equal to 1 forces the next two sites on its right to
@@ -109,36 +119,95 @@ With computable inputs these are decidable searches. Exclude those left
 tails. Also keep the detector stationary since
 [the moving-front theorem](Rule30/Cascade.lean) bounds fixed-depth tests.
 
-### Search a defined family
+### What the first search rules out
 
-1. Start the phase header at site zero, put the slots to its right and
-   finish with an end marker. Use disjoint block classes for 0, 1, gap and
-   end. Reserve a header pattern for the detector. Start with header widths
-   3–5, slot widths $b=2,3,4$ and both period lengths 1–4. Try exact blocks,
-   then masked classes with distinct projections onto the retained bits.
-   Use one canonical representative per input symbol for initialization.
-2. For $n$ slots try pass times $T(n)=\tau n+b$ with
-   $\tau\in\{Db,Db+2\}$. Allow history outside the parsed frame.
-   [Rightmost differences](Rule30/Front.lean) travel right one cell per tick,
-   so forcing identical exteriors after a many-to-one rewrite can destroy
-   every candidate. In particular, $T(n)=Dbn$ puts a difference in the
-   first slot directly in a fixed end marker after expansion.
-3. Extend the existing AVX2/AVX-512 enumeration and Z3 model with a pass
-   oracle. Test all initial words through length four, including empty,
-   and then at least three consecutive passes for each survivor. Stop a
-   trial after a marked pass. Check every intervening tick for false alarms.
-   Grow the simulated light cone for the entire trial. **Never reset the
-   row or paste on fresh tails between passes.**
-4. Replay survivors independently with the scalar simulator. Save the
-   first failing input, pass, tick, window and expected value. Preserve
-   solver timeouts as unknown. The earlier [block search](results/sweep.jsonl)
-   checked a different program and only head/stop observations.
+The [pass search](pass_search.py) first checks a necessary condition.
+Start every nonempty input with one shared header of $h$ bits, a fixed
+$b$-bit block for each 0 or 1, and a fixed end block. Use two fixed periods
+counted outwards. At every silent checkpoint read the slots and end at
+the same alignment as the input. A single partial lookup table must decode
+each block as 0, 1, gap or end. Multiple blocks may give the same answer.
+This includes exact words and disjoint masked classes.
 
-[The regression test](tests/test_plan.py) for the new search uses phase headers `100,110,101`,
+For each length $n$, use $T(n)=\tau n+b$ ticks per pass with
+$\tau\in\{2b,2b+2\}$. Allow arbitrary history outside the output slots and
+end. [Rightmost differences](Rule30/Front.lean) travel one cell right per
+tick. Choosing $T(n)=2bn$ instead would put a rightmost difference in the
+first input slot directly inside a fixed output end marker.
+
+**Theorem for two-bit slots.** [TwoBit.no_dictionary](Rule30/Plan/TwoBitPilot.lean)
+rules out this layout at $b=2$ for both clocks. It allows arbitrary shared
+left and right exteriors, including nonperiodic ones. The six inputs
+`0`, `1`, `00`, `01`, `10`, `11` suffice. They are silent on their first pass.
+For two-bit inputs only the final two output slots and end are needed.
+Four distinct symbols exhaust the four possible blocks. [TwoBit.lean](Rule30/Plan/TwoBit.lean)
+checks every assignment in Lean's kernel. [Planes.lean](Rule30/Plan/Planes.lean)
+represents many light cones at once by two bit masks per cell, one for each
+possible value. It proves coverage even when some cells admit both values.
+
+**Bounded evidence for wider slots.** The [AVX sweep](results/passes.jsonl)
+covers $h=3,4,5$, $b=2,3,4,5,6$, both clocks and both period lengths
+independently from 1 through 4. For each fixed parameter set it counts
+$2^{3b+h+\ell+r}$ bit assignments for the 0, 1 and end blocks, header,
+left period and right period. This nominal count includes invalid and
+repeated encodings. The lookup table is inferred from the observations.
+If one block needs two different labels, every such table fails.
+
+| Slot width | Assignments | Last input needed in this order |
+| ---: | ---: | --- |
+| 2 | 6,451,200 | `00` |
+| 3 | 51,609,600 | `10` |
+| 4 | 412,876,800 | `11` |
+| 5 | 3,303,014,400 | `010` |
+| 6 | 26,424,115,200 | `0000` |
+
+Of 30,198,067,200 assignments, 93 survived all nonempty silent inputs of
+length at most three. All 93 failed on `0000` during the first pass. The
+`counts` array in each record aggregates the 16 period-length combinations
+after each input, stopping at zero. Trials run by pass number, length and
+lexicographic order, starting with `0`, `1`, `00`, `01`, `10`, `11`, `000`,
+`010`, `100`, `110`, `0000`. Marked passes and all later passes on that input
+are omitted. The filter imposes no phase, detector or empty-input checks,
+so failure already excludes a full solution of this form.
+
+The [separate Z3 experiment](results/exteriors.jsonl) leaves the shared
+exterior bits free over the entire cone of the six shortest inputs. The
+`exact` mode requires a single block per symbol. The flexible mode permits
+multiple blocks per symbol. Four-bit slots can pass these inputs with
+longer exteriors. The [regression tests](tests/test_pass_search.py) include
+a layout that then fails on `000` at tick 28 and on the second pass of `0`
+at tick 32. The recorded Z3 run timed out on the flexible three-bit case
+with $\tau=8$ and the exact four-bit case with $\tau=10$. Both remain
+unknown in that run. None of these experiments serves as a premise of a
+Lean theorem.
+
+```sh
+make pass_fast
+python3 pass_search.py
+python3 pass_search.py --sweep --max-width 6 --threads 4
+python3 pass_search.py --exteriors --timeout 180000
+```
+
+### The next construction to test
+
+1. Let the decoder inspect the block and one neighboring cell on each side.
+   Require the same decoding rule on the initial frame and across all
+   checkpoints. Include the initial context of each slot since its
+   neighbors depend on the input. Test the two clocks above first. If a
+   table survives, increase the word bound before increasing context.
+2. Restore the full contract. Include the empty input as one gap, decode
+   the phase, check the detector at **every** tick and require a report on
+   marked passes. Replay at least three passes for each survivor from the
+   original row. **Never reset the row or paste on fresh tails.** The runner
+   already uses cumulative tick counts from tick zero for slot observations.
+3. Replay independently in the scalar simulator. Save the first failing
+   input, pass, tick, site and conflicting labels. The [earlier search](results/sweep.jsonl)
+   on head and halt observations cannot validate a full tape.
+
+[One regression fixture](tests/test_plan.py) uses phase headers `100,110,101`,
 stop `000`, blocks `10,11,01,00` for 0, 1, gap, end, and outward periods
 `0100` and `1001`. With $T(n)=4n+2$, it gives the correct visible output
 at tick 6 for both one-bit words. Input `10` gives a false alarm at tick 4.
-Reject it. This tests that a short apparent success cannot pass the filter.
 
 ## 4. Prove closure over all lengths
 

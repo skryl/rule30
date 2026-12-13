@@ -37,3 +37,10 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Plan.Target.Construction.checkpoints
 #print axioms Rule30.Plan.Target.Construction.correct
 #print axioms Rule30.Plan.Target.Windows.toConstruction
+#print axioms Rule30.Plan.Planes.exhaustive
+#print axioms Rule30.Plan.Planes.ev_sound
+#print axioms Rule30.Plan.TwoBit.impossible
+#print axioms Rule30.Plan.TwoBit.no_dictionary
+#print axioms Rule30.Plan.Growth.behavior
+#print axioms Rule30.Plan.Growth.memory
+#print axioms Rule30.Plan.Growth.growth

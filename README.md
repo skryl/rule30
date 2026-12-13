@@ -9,7 +9,9 @@ finite input. The search experiments address a different, bounded problem.
 **[Read the proof plan](PROOF_PLAN.md).** Lean verifies the reduction to
 whole-tape passes and a bound that rules out the current alternating left
 background for fixed-window universality. The main open step is an
-autonomous Rule 30 implementation of the pass.
+autonomous Rule 30 implementation of the pass. Lean rules out the proposed
+two-bit lookup table at both pilot clocks. A [wider search](results/passes.jsonl)
+found no match among 30,198,067,200 assignments with short periods.
 
 ## Quick start
 
@@ -28,7 +30,8 @@ Build the search runner with GNU Make and GCC with OpenMP. It selects
 AVX-512, AVX2 or a 64-bit scalar kernel at runtime.
 
 ```sh
-make fast
+make fast pass_fast
+python3 pass_search.py
 ./fast --rules '11,' --width 6 --period 6 --detector 4 --stride 10 --bound 2 --steps 2 --threads 4
 ```
 
@@ -61,6 +64,8 @@ Rows are functions from the integers to bits. The local update is
 | [Simulation](Rule30/Simulation.lean) | A cyclic tag system pops its head, appends the current rule on a 1, then advances the phase. Empty tapes halt. A simulation relation with initialization, positive durations, no early alarms and eventual halt signaling implies both directions of halting equivalence. |
 | [Pinned](Rule30/Plan/Pinned.lean) | A site permanently equal to 1 fixes its next two neighbors within nine ticks. Any fixed detector on an alternating left background has a computable search bound. |
 | [Pass](Rule30/Plan/Pass.lean) and [Windows](Rule30/Plan/Windows.lean) | A complete scan with padding preserves marked-instruction reachability. Local window closure, initialization and decoding suffice for the proposed simulation. The concrete invariant is open. |
+| [TwoBitPilot](Rule30/Plan/TwoBitPilot.lean) | Six inputs rule out any individual two-bit block lookup table for the pilot under either proposed clock, even with arbitrary fixed shared exteriors. |
+| [Growth](Rule30/Plan/Growth.lean) | A three-instruction source program doubles its logical tape each pass while preserving all input information. A Rule 30 implementation remains open. |
 | [Reader](Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
 | [Stream](Rule30/Stream.lean) | Any n prescribed bits followed by ones forever can be compiled into a patch of 4n+1 cells with a fixed alternating left tail and a blank right tail. |
 | [Latch](Rule30/Latch.lean) and [Tag](Rule30/Tag.lean) | `Latch.observe` verifies every sampled head and the exact halt tick, including silence between clock ticks. `Latch.correct` proves halting equivalence for any single nonempty all-ones appendant. |
@@ -90,7 +95,30 @@ The latch discards multiplicity, so the full growing tape cannot be decoded.
 This construction computes a simple property of the original input. It
 does not supply arbitrary queue storage.
 
-## Bounded search
+## Whole-tape search
+
+[The pass runner](pass_search.py) tests whether one lookup table can read
+every padded output slot and end marker on silent passes of the three-rule
+pilot. It uses exact light cones from tick zero. It infers the table and
+rejects a candidate when a single block must mean two different things.
+A surviving table would still need phase and detector checks. See the
+[proof plan](PROOF_PLAN.md#what-the-first-search-rules-out) for the theorem,
+the scope of the sweep and the next experiment.
+
+```sh
+make pass_fast
+python3 pass_search.py --width 2 --header 3 --left 4 --right 4 --tau 4
+python3 pass_search.py --sweep --max-width 6 --threads 4
+python3 pass_search.py --smt --width 4 --tau 8 --bound 2 --passes 1 --timeout 30000
+```
+
+Both native runners share the [SIMD kernels](simd.hpp). Use
+`--backend scalar`, `--backend avx2` or `--backend avx512` to select one.
+The first command after the build finds eight assignments after the two
+one-bit inputs and none after `00`. The SMT command permits arbitrary shared
+exteriors over the finite light cones.
+
+## Bounded head search
 
 The native runner and [Z3 model](search.py) seek a common **spatial block
 code** for every input through a length bound. This differs from the

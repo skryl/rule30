@@ -13,14 +13,10 @@
 #ifdef _OPENMP
 #include <omp.h>
 #endif
-#if (defined(__x86_64__) || defined(__i386__)) && (defined(__GNUC__) || defined(__clang__))
-#include <immintrin.h>
-#define X86_DISPATCH 1
-#endif
+#include "simd.hpp"
 
 namespace {
-using U = std::uint64_t;
-constexpr U none = std::numeric_limits<U>::max();
+using namespace simd;
 enum Goal : signed char { active = -2, halt = -1, zero = 0, one = 1 };
 
 struct Options {
@@ -146,18 +142,6 @@ struct Result {
     U matches = 0, witness = none;
 };
 
-inline bool empty_mask(U a) { return a == 0; }
-#ifdef X86_DISPATCH
-using V256 = U __attribute__((vector_size(32)));
-using V512 = U __attribute__((vector_size(64)));
-__attribute__((target("avx2"))) inline bool empty_mask(const V256 &a) {
-    return _mm256_testz_si256((__m256i)a, (__m256i)a);
-}
-__attribute__((target("avx512f"))) inline bool empty_mask(const V512 &a) {
-    return !_mm512_test_epi64_mask((__m512i)a, (__m512i)a);
-}
-#endif
-
 // Each bit of V carries one independent candidate. Vector operations happen
 // only in the target-specific wrappers below, so the binary is safe on CPUs
 // without AVX. The scalar path performs the same operations on 64 candidates.
@@ -170,22 +154,10 @@ __attribute__((always_inline)) inline void enumerate(const Plan &plan, int rank,
     const int w = plan.w, d = plan.d;
     alignas(64) V bits[64]{};
     if (!plan.trials.empty()) bits[w] = ~V{};
-    // Low-order bits of candidate indices repeat unchanged in every batch.
-    int low = 0;
-    for (; low < n && (1 << low) < batch; ++low) {
-        U pattern[lanes]{};
-        for (int k = 0; k < batch; ++k)
-            pattern[k/64] |= U((k >> low) & 1) << (k%64);
-        std::memcpy(&bits[plan.free_bits[low]], pattern, sizeof(V));
-    }
-    V valid = ~V{};
-    if (count < batch) {
-        U mask[lanes]{};
-        for (U k = 0; k < count; ++k) mask[k/64] |= U(1) << (k%64);
-        std::memcpy(&valid, mask, sizeof(V));
-    }
-    struct alignas(sizeof(V)) Cell { V value; };
-    std::vector<Cell> row(plan.max_cells);
+    int low;
+    V valid;
+    initialize(bits, plan.free_bits, low, valid);
+    std::vector<Cell<V>> row(plan.max_cells);
     for (U base = U(rank)*batch; base < count; base += U(threads)*batch) {
         for (int i = low; i < n; ++i)
             bits[plan.free_bits[i]] = V{} - ((base >> i) & U(1));
@@ -211,11 +183,7 @@ __attribute__((always_inline)) inline void enumerate(const Plan &plan, int rank,
                 if (g == zero) live &= ~row[pad+d-1].value;
                 if (g == one) live &= row[pad+d-1].value;
                 if (width == d || (g != active && empty_mask(live))) break;
-                // Trim one cell from each edge. Writing left to right leaves
-                // all three inputs of the next update available in place.
-                width -= 2;
-                for (int i = 0; i < width; ++i)
-                    row[i].value ^= row[i+1].value | row[i+2].value;
+                shrink(row.data(), width);
             }
             if (empty_mask(live)) break;
         }
@@ -231,34 +199,20 @@ __attribute__((always_inline)) inline void enumerate(const Plan &plan, int rank,
     }
 }
 
-using Runner = void (*)(const Plan &, int, int, Result &);
 void scalar(const Plan &p, int rank, int threads, Result &r) { enumerate<U>(p, rank, threads, r); }
 #ifdef X86_DISPATCH
 __attribute__((target("avx2,popcnt")))
 void avx2(const Plan &p, int rank, int threads, Result &r) { enumerate<V256>(p, rank, threads, r); }
 __attribute__((target("avx512f,popcnt")))
 void avx512(const Plan &p, int rank, int threads, Result &r) { enumerate<V512>(p, rank, threads, r); }
+#else
+constexpr auto avx2 = scalar, avx512 = scalar;
 #endif
-
-Runner select_backend(std::string &name) {
-#ifdef X86_DISPATCH
-    if ((name == "auto" || name == "avx512") &&
-        __builtin_cpu_supports("avx512f") && __builtin_cpu_supports("popcnt")) {
-        name = "avx512"; return avx512;
-    }
-    if ((name == "auto" || name == "avx2") &&
-        __builtin_cpu_supports("avx2") && __builtin_cpu_supports("popcnt")) {
-        name = "avx2"; return avx2;
-    }
-#endif
-    if (name == "auto" || name == "scalar") { name = "scalar"; return scalar; }
-    throw std::invalid_argument("unknown or unsupported backend: " + name);
-}
 } // namespace
 
 int main(int argc, char **argv) try {
     Options o = parse(argc, argv);
-    auto runner = select_backend(o.backend);
+    auto runner = select_backend(o.backend, scalar, avx2, avx512);
     auto start = std::chrono::steady_clock::now();
     Plan plan(o);
     Result total;

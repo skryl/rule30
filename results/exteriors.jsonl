@@ -1,0 +1,10 @@
+{"width": 2, "tau": 4, "bound": 2, "passes": 1, "exact": false, "timeout": 180000, "status": "unsat"}
+{"width": 2, "tau": 6, "bound": 2, "passes": 1, "exact": false, "timeout": 180000, "status": "unsat"}
+{"width": 3, "tau": 6, "bound": 2, "passes": 1, "exact": true, "timeout": 180000, "status": "unsat"}
+{"width": 3, "tau": 6, "bound": 2, "passes": 1, "exact": false, "timeout": 180000, "status": "unsat"}
+{"width": 3, "tau": 8, "bound": 2, "passes": 1, "exact": true, "timeout": 180000, "status": "unsat"}
+{"width": 3, "tau": 8, "bound": 2, "passes": 1, "exact": false, "timeout": 180000, "status": "unknown", "reason": "timeout"}
+{"width": 4, "tau": 8, "bound": 2, "passes": 1, "exact": true, "timeout": 180000, "status": "unsat"}
+{"width": 4, "tau": 8, "bound": 2, "passes": 1, "exact": false, "timeout": 180000, "status": "sat", "layout": {"zero": "1001", "one": "0101", "end": "0010", "header": "00101110111101001110", "left": "0", "right": "0100111010000110101010010000"}, "gap": "0111", "failure_3_1": {"word": "000", "number": 1, "ticks": 28, "site": 20, "block": "1111", "expected": ".", "previous": "$"}, "failure_2_2": {"word": "0", "number": 2, "ticks": 32, "site": 24, "block": "1111", "expected": ".", "previous": "$"}}
+{"width": 4, "tau": 10, "bound": 2, "passes": 1, "exact": true, "timeout": 180000, "status": "unknown", "reason": "timeout"}
+{"width": 4, "tau": 10, "bound": 2, "passes": 1, "exact": false, "timeout": 180000, "status": "sat", "layout": {"zero": "0110", "one": "0010", "end": "0111", "header": "001101101110001111000101", "left": "0", "right": "10110110111110001001111101000001"}, "gap": "0100", "failure_3_1": {"word": "000", "number": 1, "ticks": 34, "site": 32, "block": "0111", "expected": ".", "previous": "$"}, "failure_2_2": {"word": "0", "number": 2, "ticks": 38, "site": 28, "block": "0000", "expected": ".", "previous": "$"}}

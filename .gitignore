@@ -1,5 +1,6 @@
 /.lake/
 /.venv/
 /fast
+/pass_fast
 __pycache__/
 *.pyc
