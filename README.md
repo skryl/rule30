@@ -1,2 +1,166 @@
-# rule30
-Rule 30 Universality
+# Rule 30 universality
+
+A Lean 4 formalization and a bit-parallel search for cyclic tag computations in
+Wolfram's Rule 30. **Turing universality remains open.** The strongest positive
+result here is a verified input reader and a one-bit memory that reproduces
+the head and halt behavior of a restricted family of tag programs on every
+finite input. The search experiments address a different, bounded problem.
+
+## Quick start
+
+The reference simulator needs only Python 3.10 or later.
+
+```sh
+python3 rule30.py 0101 --ones 2 --steps 8
+python3 rule30.py 000
+```
+
+The first command reads a tape that grows indefinitely. The second detects
+the empty tape at tick 12. The printed tape is computed by the independent
+tag interpreter. The Rule 30 simulation supplies the observed bit or halt.
+
+Build the search runner with GNU Make and GCC with OpenMP. It selects
+AVX-512, AVX2 or a 64-bit scalar kernel at runtime.
+
+```sh
+make fast
+./fast --rules '11,' --width 6 --period 6 --detector 4 --stride 10 --bound 2 --steps 2 --threads 4
+```
+
+To check the proofs, install [Lean via elan](https://lean-lang.org/install/).
+The project pins Lean 4.19.0 and uses only its standard library. Z3 is
+needed for the SMT search and the comparison tests.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+make check
+```
+
+`make proofs` builds the Lean library and prints the axioms of the main
+theorems. `make test` runs the Python and native tests. `make check` also
+compares the executable Lean and Python encoders on every word of length
+at most five. No solver result is assumed by a Lean proof.
+
+## What is proved
+
+Rows are functions from the integers to bits. The local update is
+`left XOR (center OR right)`. Every result below concerns the infinite line.
+
+| Lean module | Theorems and scope |
+| --- | --- |
+| [Front](Rule30/Front.lean) | A rightmost difference moves right one site per tick. A localized glider recurring against the same shifted background has that speed. Exact injective block simulation of an erasing automaton is impossible. |
+| [Locality](Rule30/Locality.lean) | The light cone gives a linear delay lower bound when a head change must modify a distant end marker in a literal queue. Fixed-time updates with fixed displacement fail under these assumptions. |
+| [Cascade](Rule30/Cascade.lean) | In coordinates `y(j,t) = x(offset+t-j,t)`, each cell toggles when either predecessor is high. For a periodic right tail of period q, any event on the first n cells in this frame occurs, if ever, before tick 2^(q+n). A blank right tail improves the bound to 2^n. A stationary observer falls outside this argument. |
+| [Simulation](Rule30/Simulation.lean) | A cyclic tag system pops its head, appends the current rule on a 1, then advances the phase. Empty tapes halt. A simulation relation with initialization, positive durations, no early alarms and eventual halt signaling implies both directions of halting equivalence. |
+| [Reader](Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
+| [Stream](Rule30/Stream.lean) | Any n prescribed bits followed by ones forever can be compiled into a patch of 4n+1 cells with a fixed alternating left tail and a blank right tail. |
+| [Latch](Rule30/Latch.lean) and [Tag](Rule30/Tag.lean) | `Latch.observe` verifies every sampled head and the exact halt tick, including silence between clock ticks. `Latch.correct` proves halting equivalence for any single nonempty all-ones appendant. |
+
+### The latch construction
+
+For an input word, prescribe the site-zero stream by replacing each bit
+`b` by `0bb0`, then adding a single `0` and an infinite run of `1`s.
+The encoder does this without executing the tag program. It first evolves
+the right half from a blank background under the specified boundary bits.
+It then reconstructs the left half backwards from a stationary checkerboard,
+using left permutivity. The actual simulation runs autonomously.
+
+* At the beginning of each packet, either the right half is blank or site
+  one is high. A zero packet preserves this state. A one packet sets site
+  one high at the next boundary and preserves a previously set latch,
+  regardless of the remaining cells on the right.
+* At source step j, test for `01100` at sites −3 through 1 at tick 4j.
+  This means that site one is low and the next four site-zero samples
+  starting now are `0111`. If active, read the head at site zero at tick 4j+1.
+* The latch records whether any 1 has caused an append. After all input
+  bits are consumed, any nonempty remainder consists entirely of ones
+  and stays nonempty. Otherwise the detector fires.
+
+All positive appendant lengths have the same head and halting behavior.
+The latch discards multiplicity, so the full growing tape cannot be decoded.
+This construction computes a simple property of the original input. It
+does not supply arbitrary queue storage.
+
+## Bounded search
+
+The native runner and [Z3 model](search.py) seek a common **spatial block
+code** for every input through a length bound. This differs from the
+temporal compiler above. A candidate has three distinct width-w words
+for 0, 1 and the end marker. Concatenate the input blocks and end marker
+from site zero toward decreasing coordinates. Both periodic tails are
+indexed outwards. The empty input determines the halt pattern on sites
+1−d through 0, where d is the detector width.
+
+At each multiple of the stride through the step bound, require the bit
+at site zero to equal the tag head, or the halt pattern to occur if empty.
+The detector is checked at **every** tick up to the first halt or the
+horizon. Only the head and halt event are constrained. An exact light
+cone supplies every predecessor, with no finite-ring artifacts.
+
+```sh
+python search.py --rules '11,' --width 6 --period 6 --stride 10 --detector 4
+python experiments.py smt
+make bench
+python experiments.py sweep > results/sweep.jsonl
+python experiments.py refine > results/refine.jsonl
+```
+
+The comma in `'11,'` means the two appendants are `11` and the empty word.
+The SMT timeout is in milliseconds. Timeouts report `unknown`. The native
+runner accepts `--backend auto|scalar|avx2|avx512`. It packs independent
+candidates into 64, 256 or 512 bits and rejects batches as soon as possible.
+Use `make OPENMP= fast` for a single-thread build and run with one thread.
+
+The JSON field `tested` counts the Cartesian search space of 2^(3w+2p)
+assignments for period length p, including forced and irrelevant bits.
+The runner fixes mandatory initial head bits and counts unused tail bits
+by multiplicity. Periods need not be minimal. The representative `code`
+is deterministic for a given search. The search requires 3w+2p ≤ 63 and
+enumerates all input words, so start with small bounds.
+
+### Recorded results
+
+The [sweep](results/sweep.jsonl) tested the two-phase program `'11,'` with
+block widths 2 through 8, clock strides 1 through 12, a four-cell detector
+and two six-bit periods. Each surviving parameter pair was searched again
+at the next bound. A failure persists at every larger bound.
+
+| Maximum input length | Tag steps | Parameter pairs searched | Matching assignments |
+| ---: | ---: | ---: | ---: |
+| 2 | 2 | 84 | 10,035 |
+| 2 | 3 | 10 | 123 |
+| 3 | 4 | 3 | 0 |
+
+The [final refinement](results/refine.jsonl) eliminates this particular
+family of encodings. For instance, the [Z3 witness](results/z3.json) at
+width 6 and stride 10 reads 0 instead of 1 at tick 30 on input `1`.
+All reported representative witnesses are replayed in Python.
+These finite searches are experimental results, with no claim of a general
+impossibility theorem.
+
+[Benchmark](results/benchmark.json) on an AMD EPYC 9V74 with GCC 14.2,
+median of five runs for the width-6, stride-10 command above. Each backend
+found the same two matches in a nominal space of 2^30 assignments.
+
+| Backend | Threads | Median wall time |
+| --- | ---: | ---: |
+| Scalar bit slicing | 1 | 521 ms |
+| AVX2 | 1 | 205 ms |
+| AVX-512 | 1 | 239 ms |
+| AVX-512 | 4 | 71 ms |
+
+## What remains open
+
+To establish Turing universality, construct an effective encoder for a
+universal source and prove a relation that handles arbitrary appends,
+including mixed symbols and phase changes, for unbounded time. The generic
+certificate allows varying step durations and discarded information.
+Its abstract function fields alone do not enforce computability or a
+faithful state decoder. Those obligations must be discharged for the
+specific construction. Prescribing an already computed trace would put
+the computation into the encoder.
+
+For comparison, Cook's [Rule 110 construction](https://arxiv.org/abs/0906.3248)
+uses a compiler and a proof that the encoded structures compose indefinitely.

@@ -1,0 +1,26 @@
+{
+  "parameters": {
+    "rules": "11,",
+    "bound": 2,
+    "steps": 2,
+    "width": 6,
+    "period": 6,
+    "stride": 10,
+    "detector": 4
+  },
+  "status": "sat",
+  "code": {
+    "zero": "011011",
+    "one": "101010",
+    "end": "010100",
+    "left": "110110",
+    "right": "011011",
+    "halt": "1010"
+  },
+  "extended_failure": {
+    "word": "1",
+    "time": 30,
+    "expected": "1",
+    "observed": "0"
+  }
+}

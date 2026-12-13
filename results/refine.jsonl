@@ -1,0 +1,3 @@
+{"rules": "11,", "bound": 3, "steps": 4, "width": 7, "period": 6, "stride": 12, "detector": 4, "tested": 8589934592, "matches": 0, "code": null, "seconds": 0.744603, "backend": "avx512"}
+{"rules": "11,", "bound": 3, "steps": 4, "width": 8, "period": 6, "stride": 8, "detector": 4, "tested": 68719476736, "matches": 0, "code": null, "seconds": 4.03708, "backend": "avx512"}
+{"rules": "11,", "bound": 3, "steps": 4, "width": 8, "period": 6, "stride": 10, "detector": 4, "tested": 68719476736, "matches": 0, "code": null, "seconds": 3.09384, "backend": "avx512"}
