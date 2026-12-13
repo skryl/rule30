@@ -63,6 +63,7 @@ Rows are functions from the integers to bits. The local update is
 | [Cascade](Rule30/Cascade.lean) | In coordinates `y(j,t) = x(offset+t-j,t)`, each cell toggles when either predecessor is high. For a periodic right tail of period q, any event on the first n cells in this frame occurs, if ever, before tick 2^(q+n). A blank right tail improves the bound to 2^n. A stationary observer falls outside this argument. |
 | [Simulation](Rule30/Simulation.lean) | A cyclic tag system pops its head, appends the current rule on a 1, then advances the phase. Empty tapes halt. A simulation relation with initialization, positive durations, no early alarms and eventual halt signaling implies both directions of halting equivalence. |
 | [Pinned](Rule30/Plan/Pinned.lean) | A site permanently equal to 1 fixes its next two neighbors within nine ticks. Any fixed detector on an alternating left background has a computable search bound. |
+| [Quiet](Rule30/Plan/Quiet.lean) | All eight detector tests are silent forever. Coverage of every pattern excludes every instantaneous predicate of that window. With alternating left tails, common-prefix encodings can give identical infinite traces on opposite pilot outcomes. |
 | [Pass](Rule30/Plan/Pass.lean) and [Windows](Rule30/Plan/Windows.lean) | A complete scan with padding preserves marked-instruction reachability. Local window closure, initialization and decoding suffice for the proposed simulation. The concrete invariant is open. |
 | [TwoBitPilot](Rule30/Plan/TwoBitPilot.lean) | Six inputs rule out any individual two-bit block lookup table for the pilot under either proposed clock, even with arbitrary fixed shared exteriors. |
 | [Boundary](Rule30/Plan/Boundary.lean) | Two finite temporal traces suffice to replace any right exterior on the required output window. Lean verifies how to generate every trace class and force a new left bit. |
@@ -126,6 +127,21 @@ The [context sweep](results/context.jsonl) tested one or two neighboring
 cells per side at widths 2–5. At radius two, 12,688 assignments passed
 every silent first pass through input length four. All failed during the
 second pass. These counts include repeated representations of periods.
+
+### Independent alarm test
+
+```sh
+make silence
+python3 silence.py --threads 4
+```
+
+The [alarm sweep](results/silence.jsonl) uses eight inputs for which Lean
+proves the pilot never reaches its mark. Together, these inputs produce
+all 32 five-cell header patterns by tick 384 for every layout in the
+[specified family](PROOF_PLAN.md#test-the-alarm-independently) with
+nonalternating left periods. This excludes any fixed alarm on those
+five cells, independently of the pass clock and decoder. The finite
+sweep is computational evidence.
 
 ### Arbitrary shared exteriors
 

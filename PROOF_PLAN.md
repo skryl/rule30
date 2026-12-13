@@ -119,6 +119,58 @@ With computable inputs these are decidable searches. Exclude those left
 tails. Also keep the detector stationary since
 [the moving-front theorem](Rule30/Cascade.lean) bounds fixed-depth tests.
 
+### Test the alarm independently
+
+For the pilot, [Quiet.lean](Rule30/Plan/Quiet.lean) proves that `0`
+through `000000`, `1` and `010` never fire. The zero words empty their
+queues. The orbit of `1` repeats after six steps, and `010` joins it
+after one step. In contrast, `001` reaches the mark after two steps.
+
+If the eight silent orbits collectively visit every pattern of a window,
+**no fixed predicate of that window at a single tick** can be the alarm.
+Any alarm that reports on `001` must also report on a silent input. This
+is the Lean theorem `Quiet.no_alarm`, conditional on coverage. It does
+not constrain the clock, tape decoder or evolution outside the window.
+
+[The SIMD search](silence.cpp) tests a five-bit header followed by two
+distinct $b$-bit input blocks (one per symbol), a six-bit trailer and
+a right period. The detector sees only the header. For $1\le b\le 6$,
+both period lengths range independently over 3 and 4. This includes
+lengths 1 and 2 by repetition. The trailer may be arbitrary, so a
+shorter end block can absorb initial cells from the right period.
+A shorter header can be extended to the left with the last few sites
+of the left period. Rotate the corresponding period when needed.
+
+For each nonalternating left period, simulate one block repeated one
+through six times. For each choice of the zero block, intersect its
+missing patterns with those of a single copy of each different one
+block. This factors the computation over the two blocks. Then
+[replay](silence.py) the remaining pairs and add the word `010`.
+
+```sh
+make silence
+python3 silence.py --threads 4
+```
+
+The [24 records](results/silence.jsonl) cover 5,767,888,896 assignments,
+including nonminimal periods. Through tick 384 inclusive, only 66 pairs
+still lacked a pattern after the first seven inputs. All lacked only
+`10101`. The input `010` supplied it in every case. Both AVX2 and AVX-512
+gave these counts. The search data are experimental. The fields
+`after_zero` and `after_zeros` count incomplete single-block assignments
+before pairing. Each residual triple gives the index packing the zero
+block, trailer, header and both periods in that order from the low bit,
+the one block and the mask of missing patterns. Within each field,
+the low bit comes first.
+
+Alternating left periods are handled separately. With a fixed patch
+start and at least $n$ shared initial sites after $n$ common leading
+zeros, `Quiet.indistinguishable` proves that **any fixed window has
+identical histories** on some marked and unmarked inputs. Use $3k+2$
+leading zeros and a final 1 versus a final 0. Choose $k$ so large that
+the difference cannot reach the window before it freezes. The theorem
+allows any right period and any window location.
+
 ### What the first search rules out
 
 The [pass search](pass_search.py) first checks a necessary condition.
@@ -255,8 +307,9 @@ python3 pass_search.py --sweep --context 2 --max-width 5 --threads 4
 
 ### Further checks on a candidate
 
-1. Test the halt detector independently of the tape decoder. Every word
-   that never fires must avoid the detector for all time.
+1. Change the layout before enlarging the decoder search. Try a wider
+   detector, a different location or a different input geometry. Screen
+   the chosen detector on silent orbits before testing the pass contract.
 2. Restore the full contract. Include the empty input as one gap, decode
    the phase, check the detector at **every** tick and require a report on
    marked passes. Replay at least three passes for each survivor from the

@@ -49,3 +49,10 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Plan.Boundary.extend_complete
 #print axioms Rule30.Plan.Boundary.force
 #print axioms Rule30.Plan.Boundary.pass_window
+#print axioms Rule30.Plan.Pinned.alternating_freeze
+#print axioms Rule30.Plan.Quiet.silent
+#print axioms Rule30.Plan.Quiet.late
+#print axioms Rule30.Plan.Quiet.no_alarm
+#print axioms Rule30.Plan.Quiet.common_block
+#print axioms Rule30.Plan.Quiet.indistinguishable
+#print axioms Rule30.Plan.Quiet.no_alternating

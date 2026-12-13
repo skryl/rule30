@@ -232,6 +232,19 @@ theorem alternating_bound (e : Encoding) (d : Detector) (w : List Bool)
   have cov : d.start + d.pattern.length ≤ i + 2*n + 1 := by unfold n; omega
   simpa [n] using bounded d (e.row w) i 0 n (pin_of_alternating alt) cov
 
+/-- Once the alternating region reaches r, all sites up to r are frozen.
+This statement is simultaneous over the whole left half-line. -/
+theorem alternating_freeze (e : Encoding) (w : List Bool) (r : Int)
+    (h : e.left.bits = [false,true] ∨ e.left.bits = [true,false]) (n : Nat)
+    (covers : r ≤ e.start w - 2 + 2*n) (t : Nat) (j : Int) (hj : j ≤ r) :
+    run (e.row w) t j = run (e.row w) (min t (9*n)) j := by
+  by_cases early : t ≤ 9*n
+  · rw [Nat.min_eq_left early]
+  rw [Nat.min_eq_right (by omega)]
+  obtain ⟨i, hi, alt⟩ := leftBits e w h
+  have same := left (spread (pin_of_alternating alt) n) j (by omega) (t-9*n)
+  rwa [← run_add, Nat.add_sub_of_le (by omega)] at same
+
 /-- The current Stream compiler has a computable observation bound. -/
 theorem stream_bound (d : Detector) (bits : List Bool) (n : Nat)
     (covers : d.start + d.pattern.length ≤ 2*n + 1) :
