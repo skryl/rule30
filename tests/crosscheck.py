@@ -1,10 +1,15 @@
-"""Compare the Lean and Python compilers on the same 63 finite tapes."""
+"""Compare the executable Lean encoders and detectors with the scalar simulator."""
 from pathlib import Path
 import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rule30 import latch_input, words
+from rule30 import Row, latch_input, words
+
+
+def bitlist(w):
+    return "[" + ",".join("true" if c == "1" else "false" for c in w) + "]"
+
 
 program = """
 import Rule30
@@ -15,7 +20,7 @@ def tapes : List (List Bool) := [%s]
     String.mk ((Latch.encoding.data w).map fun b => if b then '1' else '0')))
 """
 inputs = list(words(5))
-values = ["[" + ",".join("true" if c == "1" else "false" for c in w) + "]" for w in inputs]
+values = [bitlist(w) for w in inputs]
 lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=program % ",".join(values),
                       stdout=subprocess.PIPE, text=True)
 if lean.returncode:
@@ -24,3 +29,43 @@ for word, actual in zip(inputs, lean.stdout.splitlines(), strict=True):
     if actual != latch_input(word).data:
         raise AssertionError(f"compiler disagreement on {word!r}")
 print(f"Lean and Python agree on {len(inputs)} latch inputs")
+
+
+# A zero row, alternating tails in both orientations (also nonminimal),
+# a seam defect, nonminimal blank periods, offsets and empty patches.
+cases = [
+    (Row(""), 0), (Row("000", -2, "00", "000"), 3),
+    (Row("1", 3), -1), (Row("1", -3), 4),
+    (Row("", -1, "01", "01"), 0), (Row("", 0, "10", "01"), 0),
+    (Row("0011", 2, "1010", "0001"), -1), (Row("01", -2, "0101", "1"), 4),
+    (Row("101", -2, "111", "01"), 0), (Row("", 0, "00110", "100"), 3),
+    (Row("", -1, "0", "001"), -4), (Row("0", 5, "001", "0"), 3),
+]
+probes = """
+import Rule30
+open Rule30 Rule30.Plan
+def ask (e : Encoding) (i : Int) : List Bool :=
+  [Probe.short e [] ⟨i, [false], by decide⟩ (.inl rfl),
+   Probe.short e [] ⟨i, [true], by decide⟩ (.inr (.inl rfl)),
+   Probe.short e [] ⟨i, [true, true], by decide⟩ (.inr (.inr rfl))]
+def results : List (List Bool) := [%s]
+#eval IO.println (String.intercalate "\\n" (results.map fun bs =>
+    String.mk (bs.map fun b => if b then '1' else '0')))
+"""
+args = []
+answers = []
+for row, i in cases:
+    args.append(f"ask ⟨⟨{bitlist(row.left)}, by decide⟩, ⟨{bitlist(row.right)}, by decide⟩, "
+                f"fun _ => {row.start}, fun _ => {bitlist(row.data)}⟩ ({i})")
+    d = abs(i-row.start) + len(row.left + row.data + row.right) + 2
+    seen = set(row.cone(i, i+1, 21*d))
+    answers.append("".join("1" if any(s[:len(p)] == p for s in seen) else "0"
+                           for p in [(0,), (1,), (1, 1)]))
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=probes % ",".join(args),
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+for case, actual, expected in zip(cases, lean.stdout.splitlines(), answers, strict=True):
+    if actual != expected:
+        raise AssertionError(f"short alarm disagreement on {case!r}: {actual} != {expected}")
+print(f"Lean and Python agree on {3*len(cases)} short alarm tests")

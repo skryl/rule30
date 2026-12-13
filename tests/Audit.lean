@@ -66,3 +66,12 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Plan.Header.covers
 #print axioms Rule30.Plan.Header.impossible
 #print axioms Rule30.Plan.Header.no_construction
+#print axioms Rule30.Plan.ShortAlarm.advance
+#print axioms Rule30.Plan.ShortAlarm.stripe
+#print axioms Rule30.Plan.ShortAlarm.blank
+#print axioms Rule30.Plan.ShortAlarm.eleven
+#print axioms Rule30.Plan.ShortAlarm.bounded
+#print axioms Rule30.Plan.Probe.within_iff
+#print axioms Rule30.Plan.Probe.correct
+#print axioms Rule30.Plan.Recurrence.returns_iff
+#print axioms Rule30.Plan.Recurrence.finite_seed

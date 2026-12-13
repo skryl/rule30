@@ -9,6 +9,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | --- | --- |
 | Universal machine to a fixed cyclic tag program with a marked instruction | External theorem |
 | Cyclic tag steps to padded passes, preserving every marked event | [Checked in Lean](Rule30/Plan/Pass.lean) |
+| Alarms `0`, `1` and `11` on any periodic backgrounds | [Decidable in Lean](Rule30/Plan/Probe.lean) |
 | Exclusion of the current alternating left background | [Checked in Lean](Rule30/Plan/Pinned.lean) |
 | Five-cell pilot header, widths 1–6, left period up to 4 | [Ruled out in Lean](Rule30/Plan/Header.lean) for an alarm within the header |
 | Two-bit pilot layout with the two proposed clocks | [Ruled out in Lean](Rule30/Plan/TwoBitPilot.lean) |
@@ -119,6 +120,50 @@ orientations of an alternating left period and for `Stream.encode`.
 With computable inputs these are decidable searches. Exclude those left
 tails. Also keep the detector stationary since
 [the moving-front theorem](Rule30/Cascade.lean) bounds fixed-depth tests.
+
+### Which alarms could work?
+
+**Exclude `0`, `1` and `11` for any computable finite-patch encoding.**
+Let $i$ be the detector position, $a$ the start of a patch of length $m$,
+and $p,q$ the lengths of the two periods. Put
+
+$$
+D=|i-a|+m+p+q+2.
+$$
+
+[ShortAlarm.bounded](Rule30/Plan/ShortAlarm.lean) proves that for these
+three detectors, an occurrence at any time implies one by tick $21D$,
+inclusive. The [executable proof](Rule30/Plan/Probe.lean) checks the
+finite cone and proves its Boolean result equivalent to eventual firing.
+Given a computable encoder, this would decide the source halting problem.
+The bound is on simulated ticks. A direct triangular cone calculation
+takes quadratic work in $D$. The result leaves the other two-cell words
+`00`, `01` and `10` open.
+
+The argument uses three facts about the local rule.
+
+1. An equal adjacent pair at site $j$ forces an equal pair starting
+   somewhere from $j+1$ to $j+4$ on the next row. A column high from
+   time 0 through $n$ forces an alternating segment of length $n+1$
+   ending at that site on the initial row. On a nonalternating left
+   period, the supply of equal pairs prevents a high run starting at
+   $s$ from lasting through $D+4s$ at the relevant sites.
+2. While one site stays low, its right neighbor cannot fall from 1 to 0.
+   Two neighboring sites low from tick 0 through $n$ force zeros on the
+   entire initial interval of their cones. For a nonzero initial row,
+   these facts force a 1 at the requested site by $5D$.
+3. Until `11` appears, a high right cell stays high. Apply the first bound
+   with $s\le 5D$ to get $D+4s\le 21D$. The all-zero row stays zero.
+   The alternating left case follows from the earlier freezing bound.
+
+[Recurrence.returns_iff](Rule30/Plan/Recurrence.lean) gives an unbounded
+version for arbitrary rows, including nonperiodic ones. The pattern `11`
+returns arbitrarily late at any particular position exactly when there
+are equal adjacent cells arbitrarily far to the left initially and the
+orbit never becomes globally zero. A nonempty finite seed on blank tails
+satisfies both conditions. Its rightmost 1 travels right forever, so it
+cannot vanish. Thus even a finite delay before enabling this alarm would
+leave infinitely many false reports on any such silent input.
 
 ### Test the alarm independently
 

@@ -9,3 +9,5 @@ import Rule30.Plan.Growth
 import Rule30.Plan.Boundary
 import Rule30.Plan.Quiet
 import Rule30.Plan.Header
+import Rule30.Plan.Probe
+import Rule30.Plan.Recurrence

@@ -12,6 +12,12 @@ background for fixed-window universality. The main open step is an
 autonomous Rule 30 implementation of the pass. Lean rules out the proposed
 two-bit lookup table at both pilot clocks.
 
+**[General alarm restriction](PROOF_PLAN.md#which-alarms-could-work).**
+For every finite patch between periodic tails, Lean proves a linear
+bound on the number of ticks needed to decide whether a stationary
+`0`, `1` or `11` will ever occur. These three markers cannot report
+universal halting under a computable encoding.
+
 **[Five-cell alarm exclusion](Rule30/Plan/Header.lean).** Lean proves that
 the pilot cannot be implemented on every input by a five-cell header,
 distinct fixed blocks of width 1–6 and a left period of length at most
@@ -56,7 +62,8 @@ theorems. A clean build recomputes all 132 cases of the header theorem
 in the Lean kernel. Allow about a minute and several GB of memory for
 this step. `make test` runs the Python and native tests. `make check` also
 compares the executable Lean and Python encoders on every word of length
-at most five. No solver result is assumed by a Lean proof.
+at most five and checks 36 detector cases against independent light cones.
+No solver result is assumed by a Lean proof.
 
 ## What is proved
 
@@ -70,6 +77,8 @@ Rows are functions from the integers to bits. The local update is
 | [Cascade](Rule30/Cascade.lean) | In coordinates `y(j,t) = x(offset+t-j,t)`, each cell toggles when either predecessor is high. For a periodic right tail of period q, any event on the first n cells in this frame occurs, if ever, before tick 2^(q+n). A blank right tail improves the bound to 2^n. A stationary observer falls outside this argument. |
 | [Simulation](Rule30/Simulation.lean) | A cyclic tag system pops its head, appends the current rule on a 1, then advances the phase. Empty tapes halt. A simulation relation with initialization, positive durations, no early alarms and eventual halt signaling implies both directions of halting equivalence. |
 | [Pinned](Rule30/Plan/Pinned.lean) | A site permanently equal to 1 fixes its next two neighbors within nine ticks. Any fixed detector on an alternating left background has a computable search bound. |
+| [ShortAlarm](Rule30/Plan/ShortAlarm.lean) and [Probe](Rule30/Plan/Probe.lean) | A verified executable test for eventual `0`, `1` or `11` on any finite patch between periodic tails. |
+| [Recurrence](Rule30/Plan/Recurrence.lean) | On any infinite row, `11` returns arbitrarily late at every fixed pair of sites iff the left side has no alternating tail and the orbit never becomes globally zero. This includes every nonempty finite seed on a blank background. |
 | [Quiet](Rule30/Plan/Quiet.lean) | All eight detector tests are silent forever. Coverage of every pattern excludes every instantaneous predicate of that window. With alternating left tails, common-prefix encodings can give identical infinite traces on opposite pilot outcomes. |
 | [Header](Rule30/Plan/Header.lean) | No fixed predicate of the five header cells detects the pilot's mark for this family of encoders. [The finite proof](Rule30/Plan/PackedCheck.lean) uses kernel reduction. |
 | [Pass](Rule30/Plan/Pass.lean) and [Windows](Rule30/Plan/Windows.lean) | A complete scan with padding preserves marked-instruction reachability. Local window closure, initialization and decoding suffice for the proposed simulation. The concrete invariant is open. |
