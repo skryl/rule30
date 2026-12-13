@@ -8,3 +8,4 @@ import Rule30.Plan.TwoBitPilot
 import Rule30.Plan.Growth
 import Rule30.Plan.Boundary
 import Rule30.Plan.Quiet
+import Rule30.Plan.Header

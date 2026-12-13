@@ -56,3 +56,13 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Plan.Quiet.common_block
 #print axioms Rule30.Plan.Quiet.indistinguishable
 #print axioms Rule30.Plan.Quiet.no_alternating
+#print axioms Rule30.Plan.Quiet.leading_one
+#print axioms Rule30.Plan.Packed.record_bit
+#print axioms Rule30.Plan.Packed.coverage_sound
+#print axioms Rule30.Plan.Packed.batch_tracks
+#print axioms Rule30.Plan.Packed.check_sound
+#print axioms Rule30.Plan.Packed.checked
+#print axioms Rule30.Plan.Header.silent
+#print axioms Rule30.Plan.Header.covers
+#print axioms Rule30.Plan.Header.impossible
+#print axioms Rule30.Plan.Header.no_construction

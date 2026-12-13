@@ -40,6 +40,38 @@ private theorem cycle (t : Nat) :
   | 0 | 1 | 2 | 3 | 4 | 5 => unfold Target.marked; decide
   | t+6 => exact cycle t
 
+private theorem skip {q : pilot.Phase} {w : List Bool}
+    (fired : Halts next pilot.marked ⟨q, false::w⟩) :
+    Halts next pilot.marked ⟨pilot.inc q, w⟩ := by
+  obtain ⟨t, ht⟩ := fired
+  cases t with
+  | zero => simp [Target.marked, iterateSource] at ht
+  | succ t => exact ⟨t, ht⟩
+
+/-- Three more zeros delay the return to the same six-state cycle. -/
+theorem leading_one (n : Nat) : ¬ Hits (true :: List.replicate (3*n) false) := by
+  let q : pilot.Phase := ⟨1, by decide⟩
+  have after : ¬ Halts next pilot.marked
+      ⟨q, List.replicate (3*n) false ++ [true,false]⟩ := by
+    induction n with
+    | zero =>
+      rintro ⟨t, h⟩
+      exact cycle (t+1) h
+    | succ n ih =>
+      rw [show 3*(n+1) = 3*n+1+1+1 by omega]
+      simp only [List.replicate_succ, List.cons_append]
+      intro hit
+      have eq : pilot.inc (pilot.inc (pilot.inc q)) = q := by decide
+      have ret := skip (skip (skip hit))
+      rw [eq] at ret
+      exact ih ret
+  rintro ⟨t, ht⟩
+  cases t with
+  | zero =>
+    have neq : (⟨0, by decide⟩ : pilot.Phase) ≠ pilot.mark := by decide
+    exact neq ht.1
+  | succ t => exact after ⟨t, ht⟩
+
 theorem silent {w : List Bool} (hw : Sample w) : ¬ Hits w := by
   rcases hw with ⟨n, _, _, rfl⟩ | rfl | rfl
   · exact zeros n
@@ -92,9 +124,10 @@ def Common (e : Encoding) :=
     e.data (List.replicate n false ++ [true]) = p ++ u ∧
     e.data (List.replicate n false ++ [false]) = p ++ v
 
-theorem common_block (e : Encoding) (header trailer : List Bool)
+theorem common_prefix (e : Encoding) (header : List Bool)
     (block : Bool → List Bool) (nonempty : 0 < (block false).length)
-    (code : ∀ w, e.data w = header ++ w.flatMap block ++ trailer) : Common e := by
+    (code : ∀ w, w ≠ [] → ∃ trailer, e.data w = header ++ w.flatMap block ++ trailer) :
+    Common e := by
   intro n
   have long : n ≤ ((List.replicate n false).flatMap block).length := by
     induction n with
@@ -102,9 +135,16 @@ theorem common_block (e : Encoding) (header trailer : List Bool)
     | succ n ih =>
       rw [List.replicate_succ, List.flatMap_cons, List.length_append]
       omega
-  refine ⟨header ++ (List.replicate n false).flatMap block, block true ++ trailer,
-    block false ++ trailer, by rw [List.length_append]; omega, ?_, ?_⟩ <;>
-    simp [code, List.flatMap_append]
+  obtain ⟨s, yes⟩ := code (List.replicate n false ++ [true]) (by simp)
+  obtain ⟨t, no⟩ := code (List.replicate n false ++ [false]) (by simp)
+  refine ⟨header ++ (List.replicate n false).flatMap block, block true ++ s,
+    block false ++ t, by rw [List.length_append]; omega, ?_, ?_⟩ <;>
+    simp [yes, no, List.flatMap_append]
+
+theorem common_block (e : Encoding) (header trailer : List Bool)
+    (block : Bool → List Bool) (nonempty : 0 < (block false).length)
+    (code : ∀ w, e.data w = header ++ w.flatMap block ++ trailer) : Common e :=
+  common_prefix e header block nonempty (fun w _ => ⟨trailer, code w⟩)
 
 private theorem common_site {e : Encoding} {a : Int} (start : ∀ w, e.start w = a)
     {u v p s t : List Bool} (x : e.data u = p ++ s) (y : e.data v = p ++ t)

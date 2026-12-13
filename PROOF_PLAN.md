@@ -10,6 +10,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Universal machine to a fixed cyclic tag program with a marked instruction | External theorem |
 | Cyclic tag steps to padded passes, preserving every marked event | [Checked in Lean](Rule30/Plan/Pass.lean) |
 | Exclusion of the current alternating left background | [Checked in Lean](Rule30/Plan/Pinned.lean) |
+| Five-cell pilot header, widths 1–6, left period up to 4 | [Ruled out in Lean](Rule30/Plan/Header.lean) for an alarm within the header |
 | Two-bit pilot layout with the two proposed clocks | [Ruled out in Lean](Rule30/Plan/TwoBitPilot.lean) |
 | Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
@@ -170,6 +171,46 @@ identical histories** on some marked and unmarked inputs. Use $3k+2$
 leading zeros and a final 1 versus a final 0. Choose $k$ so large that
 the difference cannot reach the window before it freezes. The theorem
 allows any right period and any window location.
+
+### Rule out the five-cell header in Lean
+
+**Theorem.** [Header.impossible](Rule30/Plan/Header.lean) rules out any
+fixed predicate of the five header sites tested at each tick. The input
+patch begins at 0 and contains five shared header bits followed by a fixed
+block for each symbol and an arbitrary input-dependent suffix. The two
+blocks are distinct, both of width $1\le b\le 6$. The left period has
+length at most four. There is no bound on the right period. The result
+requires correctness on all inputs of the pilot. `Header.no_construction`
+applies it directly to `Target.Construction` with the identity seed and
+an exact detector anywhere within the five sites.
+
+Use $0^{514}$ and $10^{513}$. Neither ever reaches the mark. Reading
+the leading 1 appends `10`, then 513 zeros return the source to the same
+phase as after reading `1` alone. For the nonalternating backgrounds,
+these two inputs together realize every five-bit pattern at ticks
+$0\le t<512$. Even at width one their suffixes lie outside the entire
+cone. The alarm would have to fire on at least one of these inputs to
+report the mark on `001`. The alternating case uses indistinguishability
+instead.
+
+The proof checks the following steps without importing any search records.
+
+1. [Packed](Rule30/Plan/Packed.lean) packs independent orbits into the
+   bits of a natural number. It proves that the recorded samples agree
+   with Rule 30 and that every reported pattern actually occurs.
+2. [PackedInput](Rule30/Plan/PackedInput.lean) constructs each batch.
+   First vary the header and zero block. Where patterns are missing,
+   fix both and vary the one block. A nonempty mask at the end fails.
+3. [PackedSound](Rule30/Plan/PackedSound.lean) proves that a successful
+   batch covers every admissible pair of blocks.
+4. [PackedCheck](Rule30/Plan/PackedCheck.lean) uses `decide +kernel` on
+   all 22 nonalternating period words of lengths three and four at all
+   six widths. Periods one and two are covered by repetition. The final
+   theorem translates the actual encoder into these batches.
+
+This excludes the alarm even if the rest of the tape can be read
+perfectly. It does not address other observation sites, longer periods,
+non-block encoders or a compiler restricted to a different source language.
 
 ### What the first search rules out
 
