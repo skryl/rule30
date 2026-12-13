@@ -6,6 +6,11 @@ result here is a verified input reader and a one-bit memory that reproduces
 the head and halt behavior of a restricted family of tag programs on every
 finite input. The search experiments address a different, bounded problem.
 
+**[Read the proof plan](PROOF_PLAN.md).** Lean verifies the reduction to
+whole-tape passes and a bound that rules out the current alternating left
+background for fixed-window universality. The main open step is an
+autonomous Rule 30 implementation of the pass.
+
 ## Quick start
 
 The reference simulator needs only Python 3.10 or later.
@@ -54,6 +59,8 @@ Rows are functions from the integers to bits. The local update is
 | [Locality](Rule30/Locality.lean) | The light cone gives a linear delay lower bound when a head change must modify a distant end marker in a literal queue. Fixed-time updates with fixed displacement fail under these assumptions. |
 | [Cascade](Rule30/Cascade.lean) | In coordinates `y(j,t) = x(offset+t-j,t)`, each cell toggles when either predecessor is high. For a periodic right tail of period q, any event on the first n cells in this frame occurs, if ever, before tick 2^(q+n). A blank right tail improves the bound to 2^n. A stationary observer falls outside this argument. |
 | [Simulation](Rule30/Simulation.lean) | A cyclic tag system pops its head, appends the current rule on a 1, then advances the phase. Empty tapes halt. A simulation relation with initialization, positive durations, no early alarms and eventual halt signaling implies both directions of halting equivalence. |
+| [Pinned](Rule30/Plan/Pinned.lean) | A site permanently equal to 1 fixes its next two neighbors within nine ticks. Any fixed detector on an alternating left background has a computable search bound. |
+| [Pass](Rule30/Plan/Pass.lean) and [Windows](Rule30/Plan/Windows.lean) | A complete scan with padding preserves marked-instruction reachability. Local window closure, initialization and decoding suffice for the proposed simulation. The concrete invariant is open. |
 | [Reader](Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
 | [Stream](Rule30/Stream.lean) | Any n prescribed bits followed by ones forever can be compiled into a patch of 4n+1 cells with a fixed alternating left tail and a blank right tail. |
 | [Latch](Rule30/Latch.lean) and [Tag](Rule30/Tag.lean) | `Latch.observe` verifies every sampled head and the exact halt tick, including silence between clock ticks. `Latch.correct` proves halting equivalence for any single nonempty all-ones appendant. |

@@ -1,0 +1,194 @@
+# A proof plan for Rule 30 universality
+
+**Open problem.** The next result we need is a Rule 30 encoding that reads a
+word, rewrites it, and can read its own output indefinitely. The proposal is
+to implement **one complete pass over a cyclic tag tape** at a time. This
+avoids trying to update a distant end marker every time a head bit is read.
+
+| Part of the argument | Status |
+| --- | --- |
+| Universal machine to a fixed cyclic tag program with a marked instruction | External theorem |
+| Cyclic tag steps to padded passes, preserving every marked event | [Checked in Lean](Rule30/Plan/Pass.lean) |
+| Exclusion of the current alternating left background | [Checked in Lean](Rule30/Plan/Pinned.lean) |
+| Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
+| Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
+
+## 1. Fix the theorem and the source
+
+Fix a universal Turing machine $U$. Write $F$ for Rule 30 on the integer
+line. Seek two fixed nonempty periodic tails, an effective encoder $E$
+placing a finite patch between them, and a nonempty pattern $H$ at a
+fixed interval $I$. The theorem must hold for **every** input $y$.
+
+$$
+U(y) \text{ halts} \quad\Longleftrightarrow\quad
+\exists t\ge 0,\quad F^t(E(y))|_I = H.
+$$
+
+This would make the fixed-window reachability problem on these inputs
+computably enumerable complete. To exhibit the computation itself, also
+recover the phase and full tape at each completed pass using an effective
+finite-window decoder and a computable clock. We allow arbitrarily slow
+simulation and periodic backgrounds. Finite seeds and intrinsic universality
+are separate questions.
+
+Use [Halava, §2.1, Lemma 1](https://arxiv.org/pdf/2611.29559v2#page=3),
+which gives the repaired Neary–Woods cyclic tag construction.
+In that construction the clockwise simulator, appendant table and marked
+instruction depend on the fixed machine. Only the initial queue varies with
+$y$. See also the [companion formalization](https://doi.org/10.5281/zenodo.24778217)
+for `EndToEnd.program`, `EndToEnd.halt`, `EndToEnd.seed`,
+`RepairedCompilerCorrect.compiler_correct` and `cyclic_seed_queue_primrec`.
+We cite this part of the reduction. It is outside the local Lean build.
+
+The source starts in phase zero. Instruction $h$ fires when the phase
+**before** a step is $h$ and the head is 1. Even an empty appendant can
+fire. An empty queue is silent. Extending the source by a self-loop on an
+empty queue preserves this event. The original `CTS.halted` predicate tests
+emptiness, so this plan uses `Target.marked` instead.
+
+## 2. Reduce to a pass over the original word
+
+Let the program have $p$ appendants $A_0,\ldots,A_{p-1}$. From phase $q$
+and tape $b_0\ldots b_{m-1}$, take exactly $m$ steps. Each unread input bit
+stays ahead of all newly appended bits. The new phase is $(q+m)\bmod p$ and
+the new tape is the following concatenation, in increasing order of $i$.
+
+$$
+  \mathop{\Vert}_{0\le i<m,\ b_i=1} A_{(q+i)\bmod p}
+$$
+
+Choose $D=\max(2,\max_i |A_i|)$. Each physical slot is a bit or a gap.
+Give each old slot exactly $D$ new slots. A 1 writes its appendant followed
+by gaps. A 0 writes only gaps. Both advance the phase. A gap writes only
+gaps and leaves the phase unchanged. The empty input starts with one gap.
+
+This trades space for alignment. After $j$ passes, $n$ original slots occupy
+$nD^j$ slots. Erasing gaps gives the exact logical queue. In
+[Pass.lean](Rule30/Plan/Pass.lean), `pass_spec` proves the one-pass identity,
+`size` proves the expansion, and `reach_iff` proves equivalence of eventual
+firing, including the all-gap case. This part does not depend on Rule 30.
+
+## 3. Find a self-reproducing frame
+
+**First milestone.** Use the small program `[10, 01, ε]`, mark instruction
+2, and take $D=2$. This pilot tests order, phase and reporting. It has no
+universality claim. Starting at phase zero gives the following examples.
+A dot denotes a gap.
+
+| Input | Padded output | New phase | Mark fires during pass |
+| --- | --- | ---: | --- |
+| `100` | `10....` | 0 | No |
+| `010` | `..01..` | 0 | No |
+| `110` | `1001..` | 0 | No |
+| `001` | `......` | 0 | Yes |
+| `000` | `......` | 0 | No |
+| `11` | `1001` | 2 | No, it fires at the start of the next pass |
+
+Concatenating $m$ independently chosen triples `100` or `010` yields
+$2^m$ distinct unpadded outputs. A one-bit latch cannot implement this.
+For sustained growth use a second program `[1010, ε]`, mark 1, and start
+with `10`. Every pass doubles the number of logical `10` pairs without firing.
+
+### Screen the backgrounds first
+
+A site permanently equal to 1 forces the next two sites on its right to
+settle to `01` within nine ticks. Eight ticks can fail. Starting from an
+alternating left tail, choose a 1 just inside that tail. Its entire left
+side stays fixed, and the fixed region advances by at least two sites every
+nine ticks. For a detector ending at site $r$ and a site $i$ held high
+from tick $T$, it suffices to check through
+
+$$
+  T + 9\left\lceil\frac{\max(0,r-i)}{2}\right\rceil .
+$$
+
+[The Lean proof](Rule30/Plan/Pinned.lean) supplies the bound for both
+orientations of an alternating left period and for `Stream.encode`.
+With computable inputs these are decidable searches. Exclude those left
+tails. Also keep the detector stationary since
+[the moving-front theorem](Rule30/Cascade.lean) bounds fixed-depth tests.
+
+### Search a defined family
+
+1. Start the phase header at site zero, put the slots to its right and
+   finish with an end marker. Use disjoint block classes for 0, 1, gap and
+   end. Reserve a header pattern for the detector. Start with header widths
+   3–5, slot widths $b=2,3,4$ and both period lengths 1–4. Try exact blocks,
+   then masked classes with distinct projections onto the retained bits.
+   Use one canonical representative per input symbol for initialization.
+2. For $n$ slots try pass times $T(n)=\tau n+b$ with
+   $\tau\in\{Db,Db+2\}$. Allow history outside the parsed frame.
+   [Rightmost differences](Rule30/Front.lean) travel right one cell per tick,
+   so forcing identical exteriors after a many-to-one rewrite can destroy
+   every candidate. In particular, $T(n)=Dbn$ puts a difference in the
+   first slot directly in a fixed end marker after expansion.
+3. Extend the existing AVX2/AVX-512 enumeration and Z3 model with a pass
+   oracle. Test all initial words through length four, including empty,
+   and then at least three consecutive passes for each survivor. Stop a
+   trial after a marked pass. Check every intervening tick for false alarms.
+   Grow the simulated light cone for the entire trial. **Never reset the
+   row or paste on fresh tails between passes.**
+4. Replay survivors independently with the scalar simulator. Save the
+   first failing input, pass, tick, window and expected value. Preserve
+   solver timeouts as unknown. The earlier [block search](results/sweep.jsonl)
+   checked a different program and only head/stop observations.
+
+[The regression test](tests/test_plan.py) for the new search uses phase headers `100,110,101`,
+stop `000`, blocks `10,11,01,00` for 0, 1, gap, end, and outward periods
+`0100` and `1001`. With $T(n)=4n+2$, it gives the correct visible output
+at tick 6 for both one-bit words. Input `10` gives a false alarm at tick 4.
+Reject it. This tests that a short apparent success cannot pass the filter.
+
+## 4. Prove closure over all lengths
+
+The critical step is to find a relation between **every admitted physical
+row** and its decoded frame. It must include the actual rows left by earlier
+passes, including their history. [Windows.lean](Rule30/Plan/Windows.lean)
+gives one sufficient way to prove this.
+
+Let $W(s,t,i)$ be a set of allowed $r$-bit windows starting at site $i$,
+$t$ ticks into the pass for frame $s$. Choose $r$ at least as wide as the
+detector. A row represents $s$ if every window belongs to $W(s,0,i)$.
+
+* **Initialize and decode.** Prove that every encoded input represents
+  its starting frame. Scan the header and slots up to the first end marker.
+  Prove the decoder succeeds on some finite radius and every successful
+  radius gives the same correct frame.
+* **Propagate.** For each $(r+2)$-bit predecessor word, assume its three
+  overlapping $r$-bit windows are allowed at $i-1,i,i+1$. Prove that applying
+  Rule 30 gives an allowed window at $i$ on the next tick.
+* **Report or repeat.** On a marked pass force the detector by the end of
+  the pass. Otherwise exclude it at every tick before the next checkpoint
+  and prove $W(s,T(s),i)\subseteq W(\mathrm{advance}(s),0,i)$ for every $i$.
+
+Start with $r=\max(b,\text{header width})$. Describe the windows by
+position relative to the frame boundaries and the two light-cone edges,
+the source slot, and the phase before that slot. Use the finite prefix
+scan to establish phase and mark facts. Split linear index ranges and
+residues with Lean's `omega` and check the remaining finite words by
+kernel reduction. An unbounded quantifier over input tapes still requires
+a proof. If a local implication fails, test whether its predecessor is
+reachable. Refine a spurious combination by widening the window or recording
+the missing correlation. A reachable failure rejects the code.
+
+## 5. Close the reduction
+
+Once the pilot composes, generalize the phase and output tables. Either
+prove the construction for all finite programs or instantiate it for the
+one fixed repaired universal program. The pilot alone cannot suffice.
+If the spatial layout fails, keep the pass theorem and try a different
+representation or variable clock directly against `Target.Construction`.
+Failure of one family has no implication for general nonuniversality.
+
+The finish line is a **concrete** `Target.Construction` for the universal
+source. Its `checkpoints` theorem recovers the entire frame on the same
+Rule 30 orbit after any number of silent passes. Its `correct` theorem
+then gives marked firing iff detector reachability. Compose with the external source theorem. Exhibit effective
+algorithms for the input map, encoder, readout and clock. Arbitrary Lean
+function fields alone do not guarantee computability. The compiler may
+encode input data but must never need the answer to a halting question.
+
+Run `make check` from the repository root. Audit the concrete theorem for
+unproved premises and extra axioms. The current build checks the conditional
+bridge and exclusions. It contains **no universal Rule 30 instance**.

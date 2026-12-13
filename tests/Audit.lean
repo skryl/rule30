@@ -24,3 +24,16 @@ example : (iterateSource CTS.next (CTS.initial exampleProgram [true]) 2).phase.v
     0 := by decide
 example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Latch.observe
+
+#print axioms Rule30.Plan.Pinned.nine
+#print axioms Rule30.Plan.Pinned.stream_bound
+#print axioms Rule30.Plan.Pinned.pin_of_alternating
+#print axioms Rule30.Plan.Pinned.eight_not_enough
+#print axioms Rule30.Plan.Pinned.alternating_bound
+#print axioms Rule30.Plan.Target.size
+#print axioms Rule30.Plan.Target.pass_spec
+#print axioms Rule30.Plan.Target.reach_iff
+#print axioms Rule30.Plan.Target.Construction.unique
+#print axioms Rule30.Plan.Target.Construction.checkpoints
+#print axioms Rule30.Plan.Target.Construction.correct
+#print axioms Rule30.Plan.Target.Windows.toConstruction
