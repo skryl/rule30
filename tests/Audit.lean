@@ -75,3 +75,15 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Plan.Probe.correct
 #print axioms Rule30.Plan.Recurrence.returns_iff
 #print axioms Rule30.Plan.Recurrence.finite_seed
+#print axioms Rule30.Wire.Tiling.shift
+#print axioms Rule30.Wire.Carries.shift
+#print axioms Rule30.Wire.travel
+#print axioms Rule30.Wire.Carries.clock
+#print axioms Rule30.Wire.Carries.detect
+#print axioms Rule30.Wire.carries
+#print axioms Rule30.Wire.unique
+#print axioms Rule30.Wire.observe
+#print axioms Rule30.Wire.tape
+#print axioms Rule30.Wire.end_time
+#print axioms Rule30.Wire.periodic
+#print axioms Rule30.Wire.bounded

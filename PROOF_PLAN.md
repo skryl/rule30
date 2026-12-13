@@ -13,6 +13,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Exclusion of the current alternating left background | [Checked in Lean](Rule30/Plan/Pinned.lean) |
 | Five-cell pilot header, widths 1–6, left period up to 4 | [Ruled out in Lean](Rule30/Plan/Header.lean) for an alarm within the header |
 | Two-bit pilot layout with the two proposed clocks | [Ruled out in Lean](Rule30/Plan/TwoBitPilot.lean) |
+| Unbounded transport of arbitrary messages and clocked readout | [Checked in Lean](Rule30/WireEncoding.lean) on a fixed periodic background |
 | Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
 | Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
@@ -101,6 +102,51 @@ $1\mapsto 10$ and returns to phase zero. Lean proves that on any word of
 length $m$, after $j$ passes the logical tape has length $3m2^j$, never
 fires and still determines the entire input. This is a source benchmark.
 Realizing the same behavior in Rule 30 remains open.
+
+### Transport before rewriting
+
+**Positive result.** [WireTiles](Rule30/WireTiles.lean) proves that
+every bi-infinite tiling by `A = 00001000111000` and `B = A111111`
+satisfies $F^{12}(x)_{i+12}=x_i$ for every site. A single tile at its
+translated position has an initial cone consisting of that tile and
+24 more sites on the right. The next two tiles always suffice. Lean
+checks all eight triples and [iterates the identity](Rule30/Wire.lean)
+for unbounded time.
+
+Group two short tiles and one long tile into a 48-cell symbol. The
+placements AAB, ABA and BAA denote 0, 1 and blank. From a finite message
+$w$, place $w_k$ at $-48k$ and repeat blank in both directions outside
+the message. For all $t$, a fixed detector at sites 26 through 34
+reports symbol $v$ exactly when $48\mid t$ and the symbol at $t/48$
+is $v$, taking out-of-range symbols to be blank. The patterns are
+`000000100`, `001111110` and `001110000` respectively. At most two
+neighboring blocks are needed to check each phase after removing
+twelve-site translations. `Wire.tape` gives the entire remaining
+message on the same orbit after any number of reads.
+
+[The SIMD search](wire_fast.cpp) tests periodic words in coordinates
+moving one cell right per tick. Across lengths 1 through 20, 2,097,150
+words were tested for return at tick 12. [The scalar verifier](wire.py)
+groups the returns by the first column and the OR of the first two
+columns over one cycle. A pair with the same traces supplies the same
+boundary to the tile on its left. There were [120 pairs](results/wire.json)
+after discarding commuting words. The chosen pair has a simple six-one
+extension, and the block clock is a multiple of twelve. The kernel proof
+checks the resulting code independently of the search.
+
+```sh
+make wire_fast
+python3 wire.py --search --threads 4
+python3 wire.py 01011010
+```
+
+**Limit.** [Wire.bounded](Rule30/WireEncoding.lean) proves that after
+the last symbols pass, every fixed observation on this encoding is
+48-periodic. A computation must leave the pure transport family.
+A concrete next test is a receiver at the right end that reacts
+differently to 0 and 1 and preserves the incoming data needed for later
+reads. Test arbitrary continuations, since a disturbance can propagate
+back into the unread tape.
 
 ### Screen the backgrounds first
 

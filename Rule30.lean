@@ -11,3 +11,5 @@ import Rule30.Plan.Quiet
 import Rule30.Plan.Header
 import Rule30.Plan.Probe
 import Rule30.Plan.Recurrence
+import Rule30.WireEncoding
+import Rule30.WireTiles

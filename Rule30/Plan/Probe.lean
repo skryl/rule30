@@ -10,7 +10,7 @@ def shrink : List Bool → List Bool
   | a :: b :: c :: u => localRule a b c :: shrink (b :: c :: u)
   | _ => []
 
-private theorem shrink_slice (x : Row) (i : Int) (n : Nat) :
+theorem shrink_slice (x : Row) (i : Int) (n : Nat) :
     shrink (slice x i (n+2)) = slice (step x) (i+1) n := by
   induction n generalizing i with
   | zero => rfl
@@ -26,7 +26,7 @@ def check (goal u : List Bool) : Nat → Bool
 def within (d : Detector) (x : Row) (n : Nat) :=
   check d.pattern (slice x (d.start-n) (d.pattern.length + 2*n)) n
 
-private theorem at_zero (d : Detector) (x : Row) :
+theorem at_zero (d : Detector) (x : Row) :
     slice x d.start d.pattern.length = d.pattern ↔ d.fires x := by
   constructor
   · intro h a

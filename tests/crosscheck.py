@@ -5,6 +5,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rule30 import Row, latch_input, words
+from wire import encode as wire_input
 
 
 def bitlist(w):
@@ -16,8 +17,12 @@ import Rule30
 open Rule30
 
 def tapes : List (List Bool) := [%s]
-#eval IO.println (String.intercalate "\\n" (tapes.map fun w =>
-    String.mk ((Latch.encoding.data w).map fun b => if b then '1' else '0')))
+def compiled (w : List Bool) : String :=
+  let formatBits := fun bits : List Bool => String.mk (bits.map fun b => if b then '1' else '0')
+  formatBits (Latch.encoding.data w) ++ "," ++ toString (Wire.encoding.start w) ++ "," ++
+    formatBits (Wire.encoding.data w) ++ "," ++ formatBits Wire.encoding.left.bits ++ "," ++
+    formatBits Wire.encoding.right.bits
+#eval IO.println (String.intercalate "\\n" (tapes.map compiled))
 """
 inputs = list(words(5))
 values = [bitlist(w) for w in inputs]
@@ -26,9 +31,10 @@ lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=program % ",".jo
 if lean.returncode:
     sys.exit(lean.stdout)
 for word, actual in zip(inputs, lean.stdout.splitlines(), strict=True):
-    if actual != latch_input(word).data:
+    latch, start, data, left, right = actual.split(",")
+    if latch != latch_input(word).data or Row(data, int(start), left, right) != wire_input(word):
         raise AssertionError(f"compiler disagreement on {word!r}")
-print(f"Lean and Python agree on {len(inputs)} latch inputs")
+print(f"Lean and Python agree on {len(inputs)} latch and wire inputs")
 
 
 # A zero row, alternating tails in both orientations (also nonminimal),

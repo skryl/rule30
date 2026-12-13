@@ -1,10 +1,14 @@
 # Rule 30 universality
 
 A Lean 4 formalization and a bit-parallel search for cyclic tag computations in
-Wolfram's Rule 30. **Turing universality remains open.** The strongest positive
-result here is a verified input reader and a one-bit memory that reproduces
-the head and halt behavior of a restricted family of tag programs on every
-finite input. The search experiments address a different, bounded problem.
+Wolfram's Rule 30. **Turing universality remains open.**
+
+**[An exact data channel](#a-moving-tape).** Rule 30 transports arbitrary
+binary messages without distortion on a fixed, nonalternating periodic
+background. Three nine-cell patterns read 0, 1 or blank every 48 ticks.
+Lean verifies the full unread tape and silence between samples for every
+input and every time. The channel is a shift. A universal construction
+would also need a way to process and rewrite the arriving data.
 
 **[Read the proof plan](PROOF_PLAN.md).** Lean verifies the reduction to
 whole-tape passes and a bound that rules out the current alternating left
@@ -23,6 +27,31 @@ the pilot cannot be implemented on every input by a five-cell header,
 distinct fixed blocks of width 1–6 and a left period of length at most
 four if the halt detector lies inside the header. The result allows
 any right period, any input-dependent trailer and any pass clock.
+
+## A moving tape
+
+```sh
+python3 wire.py 01011010
+make wire_fast
+python3 wire.py --search --threads 4
+```
+
+The demo reports the eight bits on ticks 0 through 336, then blank at
+tick 384. The search rediscovers two words that can be concatenated in
+any order. Let `A = 00001000111000` and `B = 00001000111000111111`.
+
+| Symbol | 48-cell word | Pattern at sites 26–34 |
+| --- | --- | --- |
+| 0 | AAB | `000000100` |
+| 1 | ABA | `001111110` |
+| Blank | BAA | `001110000` |
+
+The input is stored right to left, with the first symbol starting at
+site zero. Both ends repeat the blank word in physical order. Every
+twelve ticks each tile returns exactly twelve sites farther right.
+This implies unbounded transport across every join. At tick `48*n`,
+the bit `k` slots to the left of the reader is input bit `n+k`, or a
+blank after the end. See [the verification](PROOF_PLAN.md#transport-before-rewriting).
 
 ## Quick start
 
@@ -85,6 +114,7 @@ Rows are functions from the integers to bits. The local update is
 | [TwoBitPilot](Rule30/Plan/TwoBitPilot.lean) | Six inputs rule out any individual two-bit block lookup table for the pilot under either proposed clock, even with arbitrary fixed shared exteriors. |
 | [Boundary](Rule30/Plan/Boundary.lean) | Two finite temporal traces suffice to replace any right exterior on the required output window. Lean verifies how to generate every trace class and force a new left bit. |
 | [Growth](Rule30/Plan/Growth.lean) | A three-instruction source program doubles its logical tape each pass while preserving all input information. A Rule 30 implementation remains open. |
+| [Wire](Rule30/Wire.lean), [WireTiles](Rule30/WireTiles.lean) and [WireEncoding](Rule30/WireEncoding.lean) | A ternary shift, exact continuous detectors, message initialization, preservation of the entire tape, and a time bound for every fixed detector on this channel. |
 | [Reader](Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
 | [Stream](Rule30/Stream.lean) | Any n prescribed bits followed by ones forever can be compiled into a patch of 4n+1 cells with a fixed alternating left tail and a blank right tail. |
 | [Latch](Rule30/Latch.lean) and [Tag](Rule30/Tag.lean) | `Latch.observe` verifies every sampled head and the exact halt tick, including silence between clock ticks. `Latch.correct` proves halting equivalence for any single nonempty all-ones appendant. |
