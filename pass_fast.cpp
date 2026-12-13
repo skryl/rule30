@@ -1,6 +1,7 @@
 // Necessary condition for a padded pass. Input lines from pass_search.py
 // are "initial-word elapsed-ticks expected-slots", in increasing site order.
-// A decoder may use ANY disjoint sets of b-bit words for 0, 1, end and gap.
+// Decode a b-bit slot with the same number of extra cells on either side.
+// The same disjoint sets of windows must work at initialization and later.
 #include "simd.hpp"
 #include <algorithm>
 #include <array>
@@ -22,19 +23,41 @@ struct Trial {
 };
 
 struct Plan {
-    int b, h, left, right, max_cells = 0;
+    int b, h, left, right, window, max_cells = 0;
+    // Flattened lists of the distinct initial windows, one per symbol.
+    std::array<std::vector<int>,4> initial;
     std::vector<int> variables;
     std::array<int,4> capacity{};
     std::vector<Trial> trials;
 
-    Plan(int b, int h, int l, int r) : b(b), h(h), left(l), right(r) {
-        if (b < 2 || h < 1 || l < 1 || r < 1 || 3LL*b + h + l + r > 63)
-            throw std::invalid_argument("invalid widths or more than 63 input bits");
+    Plan(int b, int h, int l, int r, int context) : b(b), h(h), left(l), right(r) {
+        if (b < 2 || h < 1 || l < 1 || r < 1 || 3LL*b + h + l + r > 63 || context > b)
+            throw std::invalid_argument("invalid widths, context larger than block or more than 63 input bits");
         variables.resize(3*b+h+l+r);
         std::iota(variables.begin(), variables.end(), 0);
         // Vary the initial prefix fastest. Many batches fail together.
         std::rotate(variables.begin(), variables.begin()+3*b, variables.end());
-        capacity = {b,b,b,0};
+        window = b + 2*context;
+        // Every possible input context occurs on a word of length at most
+        // three. Each side can include at most one neighboring block.
+        for (int n = 1; n <= 3; ++n) {
+            for (int v = 0; v < (1 << n); ++v) {
+                std::string word(n, '0');
+                for (int j = 0; j < n; ++j) word[j] += (v >> j) & 1;
+                for (int j = 0; j <= n; ++j) {
+                    int a = j == n ? 2 : word[j]-'0';
+                    std::vector<int> ids;
+                    for (int k = -context; k < b+context; ++k)
+                        ids.push_back(source(word, j*b+k));
+                    auto &prior = initial[a];
+                    bool found = false;
+                    for (auto it = prior.begin(); it != prior.end(); it += window)
+                        if (std::equal(ids.begin(), ids.end(), it)) found = true;
+                    if (!found) prior.insert(prior.end(), ids.begin(), ids.end());
+                }
+            }
+        }
+        for (int a = 0; a < 4; ++a) capacity[a] = int(initial[a].size());
         std::string line;
         while (std::getline(std::cin, line)) {
             std::istringstream input(line);
@@ -44,17 +67,17 @@ struct Plan {
                 word.find_first_not_of("01") != std::string::npos ||
                 output.find_first_not_of("01$.") != std::string::npos ||
                 word.size() > size_t(INT_MAX/b-1) || output.size() > size_t(INT_MAX/b) ||
-                2LL*t + b*static_cast<long long>(output.size()) > INT_MAX)
+                2LL*t + 2*context + b*static_cast<long long>(output.size()) > INT_MAX)
                 throw std::invalid_argument("bad trial or cone too large");
             Trial tr{t, {}, {}};
             for (char c : output) {
                 int symbol = int(std::string("01$.").find(c));
-                if (capacity[symbol] > INT_MAX-b) throw std::invalid_argument("too many samples");
-                capacity[symbol] += b;
+                if (capacity[symbol] > INT_MAX-window) throw std::invalid_argument("too many samples");
+                capacity[symbol] += window;
                 tr.labels.push_back(symbol);
             }
             // Coordinates relative to the first slot. The header is [-h,0).
-            for (int i = -t; i < int(output.size())*b + t; ++i)
+            for (int i = -t-context; i < int(output.size())*b + t + context; ++i)
                 tr.cells.push_back(source(word,i));
             max_cells = std::max(max_cells, int(tr.cells.size()));
             trials.push_back(std::move(tr));
@@ -89,7 +112,7 @@ template<class V>
 __attribute__((always_inline)) inline void enumerate(
         const Plan &p, int rank, int threads, Results &results) {
     constexpr int lanes = sizeof(V)/sizeof(U), batch = 64*lanes;
-    const int n = int(p.variables.size()), b = p.b;
+    const int n = int(p.variables.size()), b = p.b, window = p.window;
     const U count = U(1) << n;
     alignas(64) V bits[64]{};
     int low;
@@ -104,9 +127,9 @@ __attribute__((always_inline)) inline void enumerate(
             bits[p.variables[i]] = V{} - ((base >> i) & U(1));
         V live = valid;
         // The canonical initial slots must decode to 0, 1 and end.
-        std::array<int,4> used{b,b,b,0};
+        std::array<int,4> used{};
         for (int a = 0; a < 3; ++a) {
-            for (int k = 0; k < b; ++k) seen[a][k].value = bits[a*b+k];
+            for (int k : p.initial[a]) seen[a][used[a]++].value = bits[k];
             for (int c = 0; c < a; ++c) {
                 V diff{};
                 for (int k = 0; k < b; ++k) diff |= bits[a*b+k] ^ bits[c*b+k];
@@ -125,15 +148,16 @@ __attribute__((always_inline)) inline void enumerate(
             for (int a : tr.labels) {
                 for (int c = 0; c < 4; ++c) {
                     if (c == a) continue;
-                    for (int start = 0; start < used[c]; start += b) {
+                    for (int start = 0; start < used[c]; start += window) {
                         V diff{};
-                        for (int k = 0; k < b; ++k)
+                        for (int k = 0; k < window; ++k)
                             diff |= seen[c][start+k].value ^ row[pos+k].value;
                         live &= diff;
                     }
                 }
                 if (empty_mask(live)) break;
-                for (int k = 0; k < b; ++k) seen[a][used[a]++] = row[pos++];
+                for (int k = 0; k < window; ++k) seen[a][used[a]++] = row[pos+k];
+                pos += b;
             }
             if (empty_mask(live)) break;
             U masks[lanes];
@@ -159,21 +183,22 @@ void avx512(const Plan &p, int rank, int threads, Results &r) { enumerate<V512>(
 constexpr auto avx2 = scalar, avx512 = scalar;
 #endif
 
-int number(const std::string &arg) {
+int number(const std::string &arg, int minimum = 1) {
     size_t n;
     int x = std::stoi(arg, &n);
-    if (n != arg.size() || x < 1) throw std::invalid_argument("expected positive integer");
+    if (n != arg.size() || x < minimum) throw std::invalid_argument("invalid numeric argument");
     return x;
 }
 } // namespace
 
 int main(int argc, char **argv) try {
-    if (argc != 7)
-        throw std::invalid_argument("usage: pass_fast width header left right threads backend");
+    if (argc != 7 && argc != 8)
+        throw std::invalid_argument("usage: pass_fast width header left right threads backend [context]");
     std::string backend = argv[6];
     auto runner = select_backend(backend, scalar, avx2, avx512);
     const int threads = number(argv[5]);
-    Plan p(number(argv[1]), number(argv[2]), number(argv[3]), number(argv[4]));
+    Plan p(number(argv[1]), number(argv[2]), number(argv[3]), number(argv[4]),
+           argc == 8 ? number(argv[7], 0) : 0);
     Results results(p.trials.size());
     auto start = std::chrono::steady_clock::now();
 #ifdef _OPENMP

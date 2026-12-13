@@ -85,10 +85,31 @@ def trials(width, tau, bound, passes):
     return sorted(cases, key=lambda c: (c.number, len(c.word), c.word))
 
 
-def conflict(layout, cases, *, gap=None, exact=False):
+def initial_table(layout, context):
+    """All windows that can occur on nonempty input words of any length."""
+    b, h = len(layout.zero), len(layout.header)
+    if not 0 <= context <= b:
+        raise ValueError("context must be between zero and the slot width")
+    if not context:
+        return {layout.zero: "0", layout.one: "1", layout.end: "$"}
+    table = {}
+    # Each side fits in one adjacent block, including the header and tail.
+    for word in words(3):
+        if word:
+            row = layout.encode(word)
+            for j, label in enumerate(word+"$"):
+                start = h + j*b - context
+                key = "".join(str(row[i]) for i in range(start, start+b+2*context))
+                table[key] = label  # distinct canonical centers
+    return table
+
+
+def conflict(layout, cases, *, gap=None, exact=False, context=0):
     """Independently infer a dictionary from the scalar trajectories."""
     b, h = len(layout.zero), len(layout.header)
-    table = {layout.zero: "0", layout.one: "1", layout.end: "$"}
+    table = initial_table(layout, context)
+    if context and (gap is not None or exact):
+        raise ValueError("canonical full words require zero context")
     if gap is not None:
         if gap in table or len(binary(gap)) != b:
             raise ValueError("invalid gap block")
@@ -96,22 +117,22 @@ def conflict(layout, cases, *, gap=None, exact=False):
     canonical = {v: k for k, v in table.items()}
     for case in cases:
         row = layout.encode(case.word)
-        cone = row.cone(h, h + b*len(case.expected) - 1, case.ticks)
+        cone = row.cone(h-context, h + b*len(case.expected) - 1 + context, case.ticks)
         cells = next(islice(cone, case.ticks, None))
         for j, label in enumerate(case.expected):
-            chunk = "".join(map(str, cells[j*b:(j+1)*b]))
+            chunk = "".join(map(str, cells[j*b:(j+1)*b+2*context]))
             if exact and canonical.setdefault(label, chunk) != chunk:
                 return dict(word=case.word, number=case.number, ticks=case.ticks,
-                            site=h+j*b, block=chunk, expected=canonical[label])
+                            site=h+j*b-context, block=chunk, expected=canonical[label])
             seen = table.setdefault(chunk, label)
             if seen != label:
                 return dict(word=case.word, number=case.number, ticks=case.ticks,
-                            site=h+j*b, block=chunk, expected=label, previous=seen)
+                            site=h+j*b-context, block=chunk, expected=label, previous=seen)
     return None
 
 
-def native(width, header, left, right, cases, threads=1, backend="auto"):
-    args = [width, header, left, right, threads, backend]
+def native(width, header, left, right, cases, threads=1, backend="auto", context=0):
+    args = [width, header, left, right, threads, backend, context]
     command = [str(ROOT / "pass_fast"), *map(str, args)]
     data = "".join(f"{t.word} {t.ticks} {t.expected}\n" for t in cases)
     proc = subprocess.run(command, input=data, capture_output=True, text=True)
@@ -122,7 +143,7 @@ def native(width, header, left, right, cases, threads=1, backend="auto"):
         raise RuntimeError("incomplete native response")
     for j, prefix in enumerate(result["prefixes"]):
         if prefix["code"] is not None:
-            failure = conflict(Layout(**prefix["code"]), cases[:j+1])
+            failure = conflict(Layout(**prefix["code"]), cases[:j+1], context=context)
             if failure:
                 raise RuntimeError(f"native representative failed scalar replay: {failure}")
     return result
@@ -185,9 +206,9 @@ def synthesize(width, cases, timeout=5000, exact=False):
     return dict(status="sat", layout=asdict(layout), gap=value(block["."]))
 
 
-def check(width, header, left, right, tau, bound=4, passes=3, threads=1, backend="auto"):
+def check(width, header, left, right, tau, bound=4, passes=3, threads=1, backend="auto", context=0):
     cases = trials(width, tau, bound, passes)
-    result = native(width, header, left, right, cases, threads, backend)
+    result = native(width, header, left, right, cases, threads, backend, context)
     prefixes = result["prefixes"]
     counts = []
     for prefix in prefixes:
@@ -196,6 +217,8 @@ def check(width, header, left, right, tau, bound=4, passes=3, threads=1, backend
             break
     record = dict(width=width, header=header, left=left, right=right, tau=tau,
                   tested=result["tested"], backend=result["backend"], counts=counts)
+    if context:
+        record["context"] = context
     if counts[-1]:
         record["layout"] = prefixes[-1]["code"]
     else:
@@ -203,27 +226,30 @@ def check(width, header, left, right, tau, bound=4, passes=3, threads=1, backend
         if len(counts) > 1:
             previous = prefixes[len(counts)-2]["code"]
             record["last_example"] = previous
-            record["conflict"] = conflict(Layout(**previous), cases[:len(counts)])
+            record["conflict"] = conflict(Layout(**previous), cases[:len(counts)], context=context)
             if not record["conflict"]:
                 raise RuntimeError("eliminated representative still passes scalar replay")
     return record
 
 
-def sweep(threads, backend, max_width=4):
+def sweep(threads, backend, max_width=4, context=0):
     """Sum counts by header, slot width and clock over both period lengths."""
     for b, h, extra in product(range(2, max_width+1), range(3, 6), [0, 2]):
         tau = 2*b + extra
         counts = []
         tested = 0
         for left, right in product(range(1, 5), repeat=2):
-            result = check(b, h, left, right, tau, threads=threads, backend=backend)
+            result = check(b, h, left, right, tau, threads=threads, backend=backend, context=context)
             tested += result["tested"]
             for j, n in enumerate(result["counts"]):
                 if len(counts) <= j:
                     counts.append(0)
                 counts[j] += n
-        yield dict(width=b, header=h, tau=tau, left=[1, 2, 3, 4], right=[1, 2, 3, 4],
+        row = dict(width=b, header=h, tau=tau, left=[1, 2, 3, 4], right=[1, 2, 3, 4],
                    bound=4, passes=3, tested=tested, backend=result["backend"], counts=counts)
+        if context:
+            row["context"] = context
+        yield row
 
 
 def exterior_sweep(timeout=180000):
@@ -254,6 +280,8 @@ if __name__ == "__main__":
     parser.add_argument("--max-width", type=int, choices=range(2, 7), default=4,
                         help="last slot width in a sweep (default 4)")
     parser.add_argument("--backend", default="auto", choices=("auto", "avx512", "avx2", "scalar"))
+    parser.add_argument("--context", type=int, default=0,
+                        help="extra cells on each side of a decoded slot (native, at most width)")
     parser.add_argument("--threads", type=int, default=1)
     group = parser.add_argument_group("single search")
     for key, value in dict(width=2, header=3, left=4, right=4, tau=4).items():
@@ -269,13 +297,17 @@ if __name__ == "__main__":
         args["bound"] = 2 if smt else 4
     if args["passes"] is None:
         args["passes"] = 1 if smt else 3
+    if not 0 <= args["context"] <= (2 if args["sweep"] else args["width"]):
+        parser.error("--context must be between 0 and the smallest slot width")
+    if args["context"] and (smt or args["exteriors"]):
+        parser.error("--context is implemented by the native runner")
     if exact and not smt:
         parser.error("--exact requires --smt")
     if args.pop("exteriors"):
         for row in exterior_sweep(timeout):
             print(json.dumps(row), flush=True)
     elif args.pop("sweep"):
-        for row in sweep(args["threads"], args["backend"], max_width):
+        for row in sweep(args["threads"], args["backend"], max_width, args["context"]):
             print(json.dumps(row), flush=True)
     elif smt:
         cases = trials(args["width"], args["tau"], args["bound"], args["passes"])

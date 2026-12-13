@@ -109,6 +109,7 @@ the scope of the sweep and the next experiment.
 make pass_fast
 python3 pass_search.py --width 2 --header 3 --left 4 --right 4 --tau 4
 python3 pass_search.py --sweep --max-width 6 --threads 4
+python3 pass_search.py --sweep --max-width 5 --context 2 --threads 4
 python3 pass_search.py --smt --width 4 --tau 8 --bound 2 --passes 1 --timeout 30000
 ```
 
@@ -117,6 +118,13 @@ Both native runners share the [SIMD kernels](simd.hpp). Use
 The first command after the build finds eight assignments after the two
 one-bit inputs and none after `00`. The SMT command permits arbitrary shared
 exteriors over the finite light cones.
+
+The native `--context c` option reads `c` additional cells on each side.
+One decoder must work at initialization, across words and across passes.
+The [context sweep](results/context.jsonl) tested one or two neighboring
+cells per side at widths 2–5. At radius two, 12,688 assignments passed
+every silent first pass through input length four. All failed during the
+second pass. These counts include repeated representations of periods.
 
 ## Bounded head search
 

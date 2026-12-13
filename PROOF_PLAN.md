@@ -188,13 +188,32 @@ python3 pass_search.py --sweep --max-width 6 --threads 4
 python3 pass_search.py --exteriors --timeout 180000
 ```
 
-### The next construction to test
+### Read neighboring cells
 
-1. Let the decoder inspect the block and one neighboring cell on each side.
-   Require the same decoding rule on the initial frame and across all
-   checkpoints. Include the initial context of each slot since its
-   neighbors depend on the input. Test the two clocks above first. If a
-   table survives, increase the word bound before increasing context.
+In the [context sweep](results/context.jsonl), a decoder reads a block
+plus $c$ neighbors on **each** side, with $c=1,2$ and $2\le b\le5$.
+The other parameters are unchanged. Since $c\le b$, every initial window
+on a nonempty binary word appears on a word of length at most three.
+The runner includes all those windows before it tests any later output.
+Overlapping windows still advance by exactly $b$ cells.
+
+The smaller radius again failed during the first pass. With radius two,
+12,688 of the 3,773,952,000 assignments passed all first-pass observations.
+Only four survived the first five second-pass observations. All four
+failed on `010`. In [one regression case](tests/test_pass_search.py),
+at tick 118 the window `001011111` had to denote a gap but had previously
+denoted 0. Reinitializing the exterior at a checkpoint would invalidate
+this test.
+
+```sh
+python3 pass_search.py --sweep --context 1 --max-width 5 --threads 4
+python3 pass_search.py --sweep --context 2 --max-width 5 --threads 4
+```
+
+### Further checks on a candidate
+
+1. Test the halt detector independently of the tape decoder. Every word
+   that never fires must avoid the detector for all time.
 2. Restore the full contract. Include the empty input as one gap, decode
    the phase, check the detector at **every** tick and require a report on
    marked passes. Replay at least three passes for each survivor from the

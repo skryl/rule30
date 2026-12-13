@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from pass_search import PILOT, Layout, Trial, advance, check, conflict, native, synthesize, trials
+from pass_search import PILOT, Layout, Trial, advance, check, conflict, initial_table, native, synthesize, trials
 from rule30 import Program, words
 
 
@@ -12,14 +12,14 @@ def blocks(n):
     return ["".join(bits) for bits in product("01", repeat=n)]
 
 
-def brute(width, header, left, right, cases):
+def brute(width, header, left, right, cases, context=0):
     """Count every prefix using the scalar cone and an explicit dictionary."""
     counts = [0]*len(cases)
     for z, o, e in permutations(blocks(width), 3):
         for h, l, r in product(blocks(header), blocks(left), blocks(right)):
             candidate = Layout(z, o, e, h, l, r)
             for j in range(len(cases)):
-                if conflict(candidate, cases[:j+1]):
+                if conflict(candidate, cases[:j+1], context=context):
                     break
                 counts[j] += 1
     return counts
@@ -98,6 +98,49 @@ class PassTests(unittest.TestCase):
                     continue
                 raise
             self.assertEqual(other, dict(ref, backend=other["backend"]))
+
+    def test_context_counts(self):
+        cases = trials(2, 4, 2, 1)
+        prev = [0]*len(cases)
+        for c in (0, 1, 2):
+            ref = brute(2, 1, 1, 1, cases, c)
+            result = native(2, 1, 1, 1, cases, context=c)
+            self.assertEqual([x["matches"] for x in result["prefixes"]], ref)
+            self.assertTrue(all(x <= y for x, y in zip(prev, ref)))
+            prev = ref
+        with self.assertRaises(RuntimeError):
+            native(2, 1, 1, 1, cases, context=3)
+
+    def test_initial_context(self):
+        layout = Layout("011", "101", "110", "1", "001", "010")
+        for c in range(4):
+            table = initial_table(layout, c)
+            for word in words(6):
+                if word:
+                    row = layout.encode(word)
+                    for j, label in enumerate(word+"$"):
+                        start = 1 + 3*j - c
+                        pattern, = row.cone(start, start+2+2*c, 0)
+                        self.assertEqual(table["".join(map(str, pattern))], label)
+
+    def test_context_continuation(self):
+        layout = Layout("01101", "01011", "01000", "00010", "1011", "0101")
+        cases = trials(5, 12, 4, 2)
+        self.assertIsNone(conflict(layout, cases[:23], context=2))
+        self.assertEqual(conflict(layout, cases, context=2),
+                         dict(word="010", number=2, ticks=118, site=3,
+                              block="001011111", expected=".", previous="0"))
+
+    def test_context_archive(self):
+        path = Path(__file__).resolve().parents[1] / "results" / "context.jsonl"
+        rows = list(map(json.loads, path.read_text().splitlines()))
+        self.assertEqual(len(rows), 48)
+        for c in (1, 2):
+            part = [r for r in rows if r["context"] == c]
+            self.assertEqual(sum(r["tested"] for r in part), 3773952000)
+            self.assertTrue(all(r["counts"][-1] == 0 for r in part))
+            self.assertEqual(sum(r["counts"][17] for r in part if len(r["counts"]) >= 18),
+                             12688 if c == 2 else 0)
 
     def test_arbitrary_exteriors(self):
         for tau in (4, 6):
