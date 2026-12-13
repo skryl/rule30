@@ -87,3 +87,10 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Wire.end_time
 #print axioms Rule30.Wire.periodic
 #print axioms Rule30.Wire.bounded
+#print axioms Rule30.Carrier.cycle
+#print axioms Rule30.Carrier.signal
+#print axioms Rule30.Carrier.send
+#print axioms Rule30.Carrier.sample_eq
+#print axioms Rule30.Carrier.Gate.and
+#print axioms Rule30.Carrier.Gate.nand
+#print axioms Rule30.Carrier.prepared

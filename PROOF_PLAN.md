@@ -14,6 +14,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Five-cell pilot header, widths 1–6, left period up to 4 | [Ruled out in Lean](Rule30/Plan/Header.lean) for an alarm within the header |
 | Two-bit pilot layout with the two proposed clocks | [Ruled out in Lean](Rule30/Plan/TwoBitPilot.lean) |
 | Unbounded transport of arbitrary messages and clocked readout | [Checked in Lean](Rule30/WireEncoding.lean) on a fixed periodic background |
+| Two-input AND and a persistent NAND output with unrestricted right continuation | [Checked in Lean](Rule30/Carrier.lean) |
 | Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
 | Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
@@ -147,6 +148,42 @@ A concrete next test is a receiver at the right end that reacts
 differently to 0 and 1 and preserves the incoming data needed for later
 reads. Test arbitrary continuations, since a disturbance can propagate
 back into the unread tape.
+
+### Left-moving signals and a NAND gate
+
+Repeat `0111111001001101101000110000` in increasing site order with
+phase zero at site 0. Keep this background through site 8, except for
+two independent inputs $a$ at 1 and $b$ at 8. The row beyond 8 can be
+anything, including all zeros. [Carrier.lean](Rule30/Carrier.lean)
+verifies the following outputs for every natural number $n$.
+
+| Tick | Site | Bit |
+| --- | --- | --- |
+| $4n$ | $1-4n$ | $a$ |
+| $4$ | $4$ | $a \land b$ |
+| $7+4n$ | $1-4n$ | $\neg(a \land b)$ |
+
+Write $z_j(t)=F^t(x)_{j-t}$. Then
+$z_j(t+1)=z_{j-2}(t)\oplus(z_{j-1}(t)\lor z_j(t))$.
+Agreement on all sites through $j$ persists in this frame. The
+background repeats every four ticks, with $z_0$ always zero. This
+preserves the first bit relative to the background. For all four
+inputs, the entire half-line through 8 agrees at ticks 9 and 13.
+That repeat and the samples at ticks 7 and 11 prove the NAND claim.
+
+To [rediscover it](carrier.py), run `python3 carrier.py`. For each
+candidate time period up to four, seed a zero column and try every
+nonzero trace immediately to its left. Solve the recurrence for the
+preceding column until a pair repeats. On a closed ring, try independent
+inputs immediately after two zero columns and look for NAND back at
+the first input site. The checker uses packed bits. The tests also
+evolve ordinary laboratory coordinates with four different right tails.
+
+This signal may leave a wake on its right, consistent with the
+[localized glider theorem](Rule30/Front.lean). NAND is functionally
+complete with arbitrary wiring. The experiment provides one gate.
+It remains to show how a result can drive subsequent gates with
+the required background and how to feed data back into storage.
 
 ### Screen the backgrounds first
 

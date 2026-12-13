@@ -10,6 +10,11 @@ Lean verifies the full unread tape and silence between samples for every
 input and every time. The channel is a shift. A universal construction
 would also need a way to process and rewrite the arriving data.
 
+**[A persistent NAND output](PROOF_PLAN.md#left-moving-signals-and-a-nand-gate).**
+On a different period-28 background, two single-cell inputs give AND
+at tick 4 and NAND at tick 7. Lean proves the NAND output remains
+readable every four ticks as it moves left. Gate composition is open.
+
 **[Read the proof plan](PROOF_PLAN.md).** Lean verifies the reduction to
 whole-tape passes and a bound that rules out the current alternating left
 background for fixed-window universality. The main open step is an
@@ -115,6 +120,7 @@ Rows are functions from the integers to bits. The local update is
 | [Boundary](Rule30/Plan/Boundary.lean) | Two finite temporal traces suffice to replace any right exterior on the required output window. Lean verifies how to generate every trace class and force a new left bit. |
 | [Growth](Rule30/Plan/Growth.lean) | A three-instruction source program doubles its logical tape each pass while preserving all input information. A Rule 30 implementation remains open. |
 | [Wire](Rule30/Wire.lean), [WireTiles](Rule30/WireTiles.lean) and [WireEncoding](Rule30/WireEncoding.lean) | A ternary shift, exact continuous detectors, message initialization, preservation of the entire tape, and a time bound for every fixed detector on this channel. |
+| [Carrier](Rule30/Carrier.lean) | A left-moving bit, two independent inputs, and an AND and persistent NAND gate. Run `python3 carrier.py` to rediscover the background. |
 | [Reader](Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
 | [Stream](Rule30/Stream.lean) | Any n prescribed bits followed by ones forever can be compiled into a patch of 4n+1 cells with a fixed alternating left tail and a blank right tail. |
 | [Latch](Rule30/Latch.lean) and [Tag](Rule30/Tag.lean) | `Latch.observe` verifies every sampled head and the exact halt tick, including silence between clock ticks. `Latch.correct` proves halting equivalence for any single nonempty all-ones appendant. |
