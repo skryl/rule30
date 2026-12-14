@@ -2,6 +2,28 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  cascade:["Four answers come back","Watch a gate write an answer into cells that started blank. After a reset the machine reads that answer and uses it to compute a new one. Follow the chain through four returns.",
+    "Try 11. Pick Write, Read or Gate in any column. Flip the first record and compare all four reads and the report at tick 78,336."],
+  quadpair:["Two records drive five gates","After two resets, both input bits survive at sites that were blank. One gate combines them five times. Each later operation uses its predecessor’s answer.",
+    "Enter two bits. Try 11 and flip the record at site 1,081. Select a gate to see which operand has returned to site 7."],
+  quadrecall:["A bit survives a reset","An instruction writes the input and the next one sets the flag to one. Twelve identical reads pass before the old bit returns in complemented form.",
+    "Set the input to 1. At tick 544, try flipping just the record at site 537. Compare the answer at 3,816."],
+  quadlag:["How long before a record matters?","At tick 4,080 forty sites in newly occupied space each hold one. Clearing exactly one of them changes a later read. The chosen location sets the delay.",
+    "Choose an index from 0 through 39, then flip one cell. Compare the first changed read with the next detector pulse."],
+  quadops:["Program the same gate every 272 ticks","Each digit selects a function of P, the previous answer, and D, the bit at site 7. The eight commands are clear, erase, AND, keep, invert, NAND, imply and set.",
+    "Enter up to 16 digits from 0 to 7, then / and a decimal data word. Pick an initial flag. Two passes show how the register changes."],
+  vault:["Reset both registers and recover the bit","At every boundary the two registers and all 42 cells around them return to the same pattern. A bit called H survives outside it. The next instruction reads H and writes its replacement.",
+    "Start with H = 0 and command 01. Compare the second stored result with and without flipping the AND at tick 972. Try 21/00 to add a delay."],
+  speednand:["Count down to the next NAND","Two bits set how fast a sequence of blocks disappears. The blocks left at the deadline decide which bit the next stage receives.",
+    "Use one to three commands separated by /. The first digit counts 5–9 blocks. The second digit is the command bit. Try 51/60."],
+  sampler:["A NOR gate that keeps sampling","Sites 7 and 9 agree at the start of each round. Site 10 supplies a second operand. The answer returns to the same pair 54 ticks later.",
+    "Enter the initial state and two operand bits. Try 110. Flip the first answer and watch the second answer change while its other input stays zero."],
+  cues:["Wait for the next NAND","Look for either of two eight-cell patterns. Each marks a gate input. The next pattern marks its answer, with a different delay for each input pair.",
+    "Try 00, 01, 10 and 11. Step from the first cue to the second. Watch site 8 and compare the number of ticks."],
+  journey:["A round trip to a programmed gate","A bit leaves site 149, reaches a gate at a distance chosen before launch, then returns to the same cell. A second instruction can start immediately.",
+    "Choose a distance digit from 0 to 5 and an action. S copies, I inverts, 0 and 1 overwrite. Try 0I/1S or 4S/1I/00."],
+  lasting:["One initial bit stays visible","Two starting rows differ only at site 202. Every twelve consecutive samples include both a copy of that initial bit and its complement. The guarantee lasts forever.",
+    "Choose 12–99 samples. Switch the input bit to compare the same site and time on the other orbit."],
   dfa:["Find 101 in a binary word","A four-state machine follows the input one letter at a time. States 1 and 2 remember a trailing 1 or 10. State 3 remembers a match. The final step asks whether the word contains 101.",
     "Enter 1–10 bits. Try 00101 and 00100 from state 0. To program your own machine enter the 0 table, 1 table, hexadecimal acceptance mask and word, as in 0203/1133/8/00101."],
   duetgates:["Two gates write at once","Both gates read the same pair of cells. They write both inputs of the next step. Program an arbitrary pair of Boolean functions at each step.",
@@ -144,6 +166,61 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  cascade:["A chain of four returns after reset",
+    "The inputs p and q begin at sites 7 and 8. The first joint answer is NAND(p,q) at tick 5,992. The four records lie at sites 1,625, 2,169, 2,441 and 2,985. The first two hold the complement of the answer.",
+    "Every read reaches site 7. Eight ticks later the answer is at site 1. Keep and invert commands feed the next implication. With input 11 the reads are 0101. Clearing site 1,625 just after tick 7,616 changes them to 1010. The other inputs to all four implications stay zero.",
+    "The 290 instructions repeat every 78,880 ticks. Lean verifies the four transfers for all four inputs during the first cycle. Repeating the same transfers on a changed register in every later cycle remains open.",
+    "QUAD_COMMAND_RELAY",["Quad/CommandRelayFinish","unedited",29],["Quad/CommandRelayFinish","intervention",37],["Quad/CommandRelayAlarm","different",35],["Quad/CommandRelayRepeat","recurring",79]],
+  quadpair:["Two inputs, one shared gate",
+    "Only sites 7 and 8 vary between the four initial rows. By tick 1,088 the first bit p appears at site 1,081 and q at 537. The flag has been set to one twice.",
+    "The gate at site 1 gives NAND, forward implication, OR, reverse implication and NAND again. The last four use the previous answer as a flag. Their second inputs are the complement of p, then q, then p, then the complement of q.",
+    "The comparison changes the stored p once. The first changed joint answer arrives at tick 5,992. The five named functions describe the original inputs during the first 71 commands.",
+    "QUAD_COMMAND_PAIR",["Quad/CommandPairCause","causal",53],["Quad/CommandPairAlarm","uneditedRun",68]],
+  quadrecall:["Why the reset matters",
+    "Site 7 holds d at the start. The first implication copies it to site 1. The set instruction returns one regardless of d. At tick 544 the flag is identical for the two possible inputs.",
+    "Site 537 started blank. At tick 544 it holds the opposite of d. Site 7 gives one on the next twelve reads, then gives the opposite of d at tick 3,808.",
+    "The gate copies the recovered value into the next flag. In an ordinary run the 40-cell detector reports at 4,080 exactly for input one. A run with zero could still report later.",
+    "QUAD_COMMAND_RECALL",["Quad/CommandRecall","retained",98],["Quad/CommandRecallAlarm","sequence",113]],
+  quadlag:["Separate tests of forty locations",
+    "The rightmost occupied site starts at 11. The program repeatedly applies implication with the previous flag and the data at site 7. Its first report arrives at tick 24,208.",
+    "For index i the first changed data read is at tick 272 × (16 + i). The changed program reports 272 ticks later. For i = 39 the edited site is 2,701 and the report arrives at 15,232.",
+    "Each test starts from the same ordinary input and changes one site after 15 instructions. Forty individual effects leave open whether those records can be controlled independently in a single run.",
+    "QUAD_COMMAND",["Quad/CommandLag","located",134],["Quad/CommandLagTrace","delayed",134]],
+  quadops:["Two cells supply the next instruction",
+    "Site 6 physically stores the opposite of P. Site 7 holds D. The instruction chosen by the left controller returns its result at site 1 eight ticks later. That answer becomes P after another 264 ticks.",
+    "Clear and set return constants. Keep and invert act on P. Erase computes P AND NOT D. AND, NAND and implication use both inputs. Implication returns zero only when P is one and D is zero.",
+    "Any nonempty finite instruction list can repeat on one ultimately periodic controller. The program is fixed at launch. The data word keeps changing between visits.",
+    "QUAD_COMMAND",["Quad/CommandProgram","computer",122],["Quad/CommandRepeated","indefinitely",77]],
+  vault:["A third cell supplies the next operand",
+    "A command consists of a wait digit and a bit b. The registers advance by eight times the wait plus two extra increments if b is zero. The high register now supplies b to a gate that reads H.",
+    "The AND survives five more increments. The next transfer writes its complement as the new H and restores the 42-cell register word. With 01 the instruction takes 748 ticks and moves 264 sites left.",
+    "The program can repeat forever. The default comparison changes site −300 just after tick 972. This reverses all subsequent stored bits in that loop. A single extra bit still gives bounded storage.",
+    "WATCH_VAULT",["WatchVaultRun","computed",51],["WatchVaultCycle","recurring",49],["WatchVaultDecisive","decisive",11]],
+  speednand:["Why speed stores a result",
+    "Each stage takes 36 ticks per block plus 30 ticks. With 51 the next bit is ready after 210 ticks, 80 sites farther left.",
+    "Thirty ticks before a boundary at least two blocks remain exactly when both inputs are one. That case gives a zero. All other cases exhaust the countdown and give a one. The next stage reads the resulting bit.",
+    "The six displayed stages form a segment of an infinite run. A finite controller supplies the same cycle on every pass. Change one active input and follow its effect until a command forces the same output on both rows.",
+    "WATCH_RELAY_CYCLE",["WatchRelayRepeat","registers",45],["WatchRelayRepeat","counts",105],["WatchRelayEffect","decisive",119]],
+  sampler:["One gate, two pulse times",
+    "The three initial bits live at sites 7, 12 and 31. At tick 30 the first round starts. The first operand arrives at 49, the first answer is stored at 54, the second operand arrives at 103 and the second answer is stored at 108.",
+    "From the beginning of a round, the eight cells at sites 1 through 8 show 01010111 at offsets 22 and 52 for a one, or only at offset 37 for a zero. The comparison flips the stored bit after offset 24. Its later pulse follows the new bit.",
+    "The proof allows every finite suffix and covers all rounds. The first two sampled operands can be chosen independently. A way to control the whole stream of later operands remains open.",
+    "QUICK_SAMPLE",["QuickLifetimeSampleInput","compiler",100],["QuickLifetimeSampleResult","Program.gates",67],["QuickLifetimeSampleResult","Program.pulses",73]],
+  cues:["Four cases set the first delay",
+    "The first cue arrives at tick 1 for a leading one and tick 4 for a leading zero. At that instant site 8 gives the first operand. Inverting site 10 gives the second.",
+    "The gap to the next cue is 27, 12, 15 or 3 ticks for 00, 01, 10 or 11 respectively. Its site 8 is zero only for 11. The entire row runs from a single initialization.",
+    "At every subsequent cue the two inputs agree. NAND of a bit with itself negates it. This explains the alternating answers after the first result.",
+    "QUICK_LIFETIME_INPUT",["QuickLifetimeInput","starts",73],["QuickLifetimeInput","computes",85],["QuickLifetimeInput","direct",97]],
+  journey:["Return to one address",
+    "The left side of the initial row contains the commands. They work for either input bit and any data farther right. At distance n the intermediate gate reads at site 109 + 105n.",
+    "One trip takes 6,940 + 2,020n ticks. The default program inverts the input at tick 6,940. The second trip reaches site 214 and returns the same value to site 149 at tick 15,900.",
+    "The proof allows any finite list of trips and unbounded distances. Choosing a new destination from returned data is a further step.",
+    "COMPASS_TRIP",["CompassStation","Station.step",26],["CompassStation","Station.signal",35],["CompassTrip","Active.edit",86]],
+  lasting:["One site farther right every ten ticks",
+    "At sample k the viewer reads site 202 + k at tick 4 + 10k. The two runs use the same repeating backgrounds. Every ten samples include at least one difference.",
+    "The proof tracks a finite set of possible local patterns. The two trajectories are related by one advance of the sampling clock, which lets the proof control whole windows of differences.",
+    "The exact sample within each group can vary. Another construction uses this property to choose a late gate. Carrying one initial bit for a long time still leaves the problem of accumulating many independently accessible results.",
+    "COMPASS_PHASE",["CompassPhase","sensitive",111],["CompassPhase","polarity",119],["CompassSingle","read_late",50]],
   dfa:["How a finite automaton runs",
     "The default table for 0 is 0203. Each digit is the next state for inputs 0, 1, 2 and 3. For example, from state 1 a zero goes to state 2. The table for 1 is 1133. A one from state 2 completes the pattern.",
     "A final table 0001 accepts only state 3. The input is compiled into one action per letter before the run. The encoder never needs the answer. The same construction handles every deterministic automaton with four states.",
@@ -180,7 +257,7 @@ export const controllerNotes={
     "For code bits D and M, the output is D when M is one and sample XOR D otherwise. At tick 952 the three physical inputs are NOT D, M and NOT sample. Rule 30 computes the output on the next tick.",
     "COMPASS_WRITE",["CompassProgram","At.observe",124],["CompassShort","short_active",22],["CompassSilence","reportsShort",75]],
   scanner:["A finite menu on a repeating machine",
-    "All 4,096 twelve-bit patterns occur. An accelerated search chose an input for each pattern. Only the starting word comes from that list. The display measures every result and counter from the evolving cells.",
+    "All 4,096 twelve-bit patterns occur. An accelerated search chose an input for each pattern and Lean verified all 4,096 witnesses, including the detector timing. Only the starting word comes from that list. The display measures every result and counter from the evolving cells.",
     "This shows how to arrange twelve outputs in advance. A general compiler would also have to work for arbitrarily long computations, with later instructions responding to earlier data.",
     "At tick 2,634k + 953 the output is NOT (A AND (B OR C)) using sites 297 through 299 three ticks earlier. One 2,649-cell detector reports exactly the ones. On input 19,449 its first report comes at tick 29,927.",
     "SCANNER_SEARCH",["CompassPrefixes","correct",44],["CompassExamples","first",23],["CompassExamples","no_report",18]],
@@ -499,6 +576,21 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.quad)return '<h2>From one record to four returns</h2><p>Start with the reset. Then follow the hidden bits back into the stationary gate. Every link runs the actual row.</p><div class="revisit-list">'+
+    link("quadops","01234567/19",1,4352,"Eight instructions, twice","Two passes")+
+    link("quadlag","39",0,4080,"Select a distant record","Site 2,701")+
+    link("quadrecall","1",0,3816,"Look past twelve reads","One bit")+
+    link("quadpair","10",0,18504,"Inspect five joint answers","Two bits")+
+    link("cascade","11",0,78336,"Try flipping the first record","Four returns")+"</div>";
+  if(s.repeat||["sampler","cues","journey","lasting"].includes(s.mode))
+    return '<h2>What can a single bit do?</h2><div class="revisit-list">'+
+    link("cues","00",0,31,"Wait for the second cue","NAND")+
+    link("sampler","110",0,108,"Change the next NOR","54 ticks per round")+
+    link("speednand","51",1,630,"Let speed carry a result","NAND loop")+
+    link("vault","01",0,1496,"Watch a bit survive reset","Side storage")+
+    link("journey","0I/1S",1,15900,"Invert and send again","Site 149")+
+    link("lasting","24",0,234,"See both polarities","24 samples")+"</div>";
+
   if(s.duet)return '<h2>Four programs to try</h2><p>Two cells encode a number from zero through three. Use the same cells as two Boolean variables, or as the state of a finite automaton.</p><div class="revisit-list">'+
     link("dfa","00101",0,15350,"The last bit completes 101","State 3")+
     link("dfa","00100",0,18390,"Change just the final letter","Reject")+

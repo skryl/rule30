@@ -74,9 +74,10 @@ function program(rail,script){
     prepend(rail,head);
   }
 }
-function loop(rail,script){
+function loop(rail,script){return cyclicRail(rail,segments(script));}
+export function cyclicRail(rail,parts){
   // Enforce equality of the final and initial controller simultaneously.
-  const stages=segments(script).map(([head,pulses])=>({
+  const stages=parts.map(([head,pulses])=>({
     head:number(head),delay:BigInt(head.length-1),a:number(pulses),b:0n,
     top:BigInt(pulses.length-1),out:0n
   }));

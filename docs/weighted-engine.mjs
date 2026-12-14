@@ -32,7 +32,15 @@ export function packedOrbit(seed, end, min, max, flips) {
   const {data,kernel}=packedBuffer(words(0)), saved = [];
   for (let i=0; i<width; i++) data[i>>>5] |= get(seed,origin+i) << (i&31);
   let active=words(0);
-  if(!flips)while(active&&!data[active-1])active--;
+  while(active&&!data[active-1])active--;
+  // In the moving frame an occupied cell can only move toward lower
+  // indices. Reserve room for later edits even in a currently blank area.
+  const changes=[...(flips?.keys()??[])].filter(t=>0<=t&&t<end).sort((a,b)=>a-b);
+  for(const t of changes){
+    const i=flips.get(t)-origin-t;
+    if(i<0||i>=width-2*t)throw Error("Flip outside the computed cone.");
+    active=Math.max(active,(i>>>5)+1);
+  }
   function advance(t) {
     // Move the row origin one site right. Compute left to right so the
     // word to the right still belongs to the previous tick.
@@ -50,10 +58,22 @@ export function packedOrbit(seed, end, min, max, flips) {
   }
   let current=0;
   const move=t=>{
-    if(kernel&&!flips) {
-      kernel.right(data.byteOffset,width-2*current,active,t-current);
-      current=t;
-    }else while(current<t)advance(++current);
+    if(!kernel){
+      while(current<t)advance(++current);
+      return;
+    }
+    // Advance whole intervals with SIMD. A diagnostic edit belongs just
+    // after the sample, so a request for tick u still sees the old value.
+    for(const u of changes){
+      if(u<current)continue;
+      if(u>=t)break;
+      kernel.right(data.byteOffset,width-2*current,active,u-current);
+      const i=flips.get(u)-origin-u;
+      data[i>>>5]^=1<<(i&31);
+      current=u;
+    }
+    kernel.right(data.byteOffset,width-2*current,active,t-current);
+    current=t;
   };
   for(let t=0;t<=end;t+=stride){
     move(t);

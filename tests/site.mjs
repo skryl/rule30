@@ -1062,6 +1062,97 @@ for(const word of ["AC","86","00"])replayStorage({mode:"duetwatch",word,state:3}
 for(const [mode,word] of [["dfa","A"],["dfa","101<"],["dfa","11111111111"],["dfa","0203/1133/8/"],["duetgates","1G"],["duetloop","AA/BB/CC/DD"],["duetwatch","77/86"]])
   assert.throws(()=>storageRun(null,{mode,word}));
 
+for(const state of [0,1]){
+  for(const word of ["0/0","12/4001","4567/99999999","71342061/2","7123412365412345/3"]){
+    const q=replayStorage({mode:"quadops",word,state});
+    assert.equal(q.quad.all[0].flag,state);
+    assert.equal(q.quad.all.length,1+2*word.indexOf("/"));
+    for(const {i,datum:d,flag:p,bit:y,op} of q.quad.all.slice(0,-1)){
+      assert.equal(y,[0,p*(1-d),p*d,p,1-p,1-p*d,+(p<=d),1][op],i);
+      assert.equal(y,q.quad.all[i+1].flag);
+    }
+  }
+  for(const word of ["12","32","99"]){
+    const s=replayStorage({mode:"lasting",word,state});
+    for(let i=0;i+12<=s.signs.length;i++){
+      assert.ok(s.signs.slice(i,i+12).includes("Copy"));
+      assert.ok(s.signs.slice(i,i+12).includes("Complement"));
+      assert.ok(s.signs.slice(i,i+10).some(s=>s!=="Same value"));
+    }
+  }
+  for(const word of ["0I","3S","1I/2I","4S/1I/00","51/0S"]){
+    const s=replayStorage({mode:"journey",word,state});
+    const bits=word.split("/").reduce((x,[,op])=>op==="I"?1-x:op==="S"?x:+op,state);
+    assert.equal(+s.events.at(-1).value,bits);
+  }
+  for(const [mode,words] of [["speednand",["50","51","91","51/60","60/91/71"]],["vault",["00","01","31","21/00","30/21/31"]]]){
+    for(const word of words){
+      const s=replayStorage({mode,word,state});
+      let h=state;
+      for(const step of s.repeat.steps){
+        assert.equal(h,step.h);
+        h=1-h*step.arg;
+        assert.equal(step.result,h);
+      }
+      if(s.canFlip)replayStorage({mode,word,state,flip:true});
+      else assert.throws(()=>storageRun(null,{mode,word,state,flip:true}));
+    }
+  }
+}
+for(const word of ["00","01","10","11"]){
+  const [a,b]=[...word].map(Number);
+  const c=replayStorage({mode:"cues",word});
+  assert.equal(c.events[2].tick-c.events[1].tick,[27,12,15,3][2*a+b]);
+  assert.equal(+c.events[2].value,1-a*b);
+  for(const last of [0,1])for(const flip of [false,true]){
+    const n=replayStorage({mode:"sampler",word:word+last,flip});
+    assert.equal(n.cell(54,7),1-(a|b));
+    assert.equal(n.cell(103,10),last);
+    assert.equal(n.cell(108,7),1-(((1-(a|b))^Number(flip))|last));
+  }
+  const pair=replayStorage({mode:"quadpair",word});
+  const outputs=pair.quad.stages.map(s=>s.values[1]);
+  assert.deepEqual(outputs,[1-a*b,+(a<=b),a|b,+(b<=a),1-a*b]);
+  const chain=replayStorage({mode:"cascade",word});
+  assert.deepEqual(chain.quad.stages.map(s=>s.values[1]),[1-a*b,+(a<=b),1-a*b,+(b<=a)]);
+  assert.deepEqual(chain.quad.stages.map(s=>s.values[2]),[+(a<=b),1-a*b,+(b<=a),1-a*b]);
+  assert.deepEqual(chain.quad.hits,a*b?[78336]:[]);
+}
+for(const word of ["0","1"])for(const flip of [false,true]){
+  const q=replayStorage({mode:"quadrecall",word,flip});
+  assert.equal(q.cell(3816,1),1-(+word^Number(flip)));
+  assert.deepEqual(q.quad.hits,q.cell(3816,1)?[]:[4080]);
+}
+for(const j of [0,1,15,23,31,38,39]){
+  const q=replayStorage({mode:"quadlag",word:String(j),flip:true});
+  assert.equal(q.quad.hits[0],272*(17+j));
+}
+{
+  const q=replayStorage({mode:"cascade",word:"11",flip:true});
+  assert.deepEqual(q.quad.stages.map(s=>s.values[1]),[1,0,1,0]);
+  assert.deepEqual(q.quad.stages.map(s=>s.values[2]),[0,1,0,1]);
+  assert.deepEqual(q.quad.hits,[]);
+}
+for(const [mode,word] of [["quadops","081/1"],["quadlag","40"],["quadrecall","00"],["quadpair","01/2"],["cascade","0"],
+  ["speednand","41"],["vault","41"],["sampler","11"],["cues","12"],["journey","30/1X"],["lasting","11"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+assert.throws(()=>storageRun(null,{mode:"cascade",word:"10",flip:true}));
+{
+  const {row,evolve}=await import("../docs/engine.mjs");
+  const {packedOrbit}=await import("../docs/weighted-engine.mjs");
+  for(const seed of [row("0"),row("0110",-4,"010"),row("0",-47,"11","10")]){
+    for(const end of [94,105,129]){
+      const edits=new Map([[70,21],[0,0],[15,-12],[16,8],[17,93],[31,10],[45,-29],[46,52],[80,-30]]);
+      const ref=evolve(seed,end,-60,120,edits);
+      const sim=packedOrbit(seed,end,-60,120,edits);
+      for(let j=0;j<2*(end+1);j++){
+        const t=j%2?end-(j>>1):j>>1;
+        assert.equal(sim.read(t,ref.origin+t,ref.rows[t].length),ref.rows[t].join(""));
+      }
+    }
+  }
+}
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);

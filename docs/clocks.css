@@ -318,3 +318,12 @@
   .duet-rule{gap:6px}
 }
 .extra-sources{border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
+
+.round-detail{min-height:1.4em;font:13px/1.5 var(--mono);color:var(--aqua)}
+@media(max-width:650px){
+  .quad-steps>div{flex-basis:calc(50% - 6px)}
+  .round-list button{flex-basis:calc(25% - 6px)}
+}
+@media(max-width:370px){
+  .round-list button{flex-basis:calc(33.33% - 6px)}
+}

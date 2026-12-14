@@ -1,3 +1,5 @@
+import {rounds,roundPanel,updateRound} from "./round-view.mjs";
+import {quadPanel,updateQuad} from "./quad.mjs";
 import {duetPanel,updateDuet} from "./duet.mjs";
 import {writePanel,updateWriting} from "./write.mjs";
 import {scannerPanel,updateScanner} from "./stationary.mjs";
@@ -118,6 +120,8 @@ export function monitorTimeline(s){
 
 // Keep the byte buttons mounted during playback, including keyboard focus.
 export function livePanel(s) {
+  if(rounds.has(s.mode))return roundPanel(s);
+  if(s.quad)return quadPanel(s);
   if(s.duet)return duetPanel(s);
   if(s.writing)return writePanel(s);
   if(s.scanner)return scannerPanel(s);
@@ -139,6 +143,8 @@ export function livePanel(s) {
 
 // The detector state never depends on a later matching tick.
 export function updateLive(panel,s,t) {
+  if(rounds.has(s.mode))return updateRound(panel,s,t);
+  if(s.quad)return updateQuad(panel,s,t);
   if(s.duet)return updateDuet(panel,s,t);
   if(s.writing)return updateWriting(panel,s,t);
   if(s.scanner)return updateScanner(panel,s,t);

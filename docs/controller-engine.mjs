@@ -1,3 +1,6 @@
+import {quad} from "./quad.mjs";
+import {repeat} from "./repeat.mjs";
+import {cues,sampler,trip,phase} from "./taps.mjs";
 import {duet} from "./duet.mjs";
 import {writes} from "./write.mjs";
 import {stationary} from "./stationary.mjs";
@@ -22,6 +25,17 @@ import {front,live,twin} from "./routes.mjs";
 import {target} from "./target.mjs";
 
 export const controllerModes={
+  cascade:["Four stored returns","11","Inputs",0],
+  quadpair:["Gates on two records","11","Inputs",0],
+  quadrecall:["Recall after reset","1","Input",0],
+  quadlag:["40 record locations","39","Index",0],
+  quadops:["Eight cyclic instructions","01234567/19","Program/data",2,1],
+  vault:["Reset and recover","01","Commands",2,0],
+  speednand:["NAND by speed","51","Commands",2,1],
+  sampler:["Sample NOR forever","110","Inputs",0],
+  cues:["Wait for NAND","11","Inputs",0],
+  journey:["Send a bit home","0I/1S","Trips",2,1],
+  lasting:["One lasting bit","24","Samples",2,0],
   dfa:["Find a pattern","00101","Word",4,0],
   duetgates:["Write two bits at once","86/3A/76","Gate pairs",4,3],
   duetloop:["Reuse both bits forever","3A","Gate pairs",4,2],
@@ -93,6 +107,8 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  cascade:quad,quadpair:quad,quadrecall:quad,quadlag:quad,quadops:quad,
+  vault:repeat,speednand:repeat,sampler,cues,journey:trip,lasting:phase,
   dfa:duet,duetgates:duet,duetloop:duet,duetwatch:duet,
   gatepair:writes,writegate:writes,write:writes,
   scanner:stationary,scanraw:stationary,
@@ -109,4 +125,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

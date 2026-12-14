@@ -7,6 +7,21 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
+**Next test for feedback.** The [four transfers](QUAD_COMMAND_RELAY.md)
+are a concrete test of the invariant we want. Write an answer, reset
+the flag, recover the answer and use it in the next gate. Derive a
+condition on the entire word before the first write that implies the
+same condition after every transfer. The condition must track old
+records that the computation will still need. The program already
+repeats, but the proof of those particular transfers ends in cycle one.
+
+In parallel, [one stored bit](WATCH_VAULT.md) survives a reset of
+both working registers indefinitely. The [54-tick sampler](QUICK_SAMPLE.md)
+executes a NOR every round and takes a new physical operand. Neither
+result supplies a growing set of independently writable addresses.
+Unbounded access and data-dependent selection must hold together on
+one trajectory to support this route.
+
 **A fixed controller and a growing register.** All four-state
 [finite automata](DUET_CLOCK.md) have the same action clock and
 periodic backgrounds. The [shorter compiler](WATCH_DUET.md) can
@@ -44,8 +59,7 @@ returns to the same sites every 2,634 ticks on fixed ultimately periodic
 tails. Its three-cell read sets a counter, then the count returns to one.
 Changing a computed cell can change the next three operands. Every old
 result has an address in the growing word and a mathematical decoder.
-[Choosing the first twelve readings](SCANNER_SEARCH.md) tests finite
-control. The open step is for the machine to select and reuse old
+The full Lean check covers [all 4,096 initial twelve-bit readings](SCANNER_SEARCH.md). The open step is for the machine to select and reuse old
 results at unbounded depths. A [temporary write](FETCH.md) separately
 shows how a copied operand can affect arbitrarily many later commands.
 

@@ -28,6 +28,46 @@ and the [remaining proof obligations](https://rule30.computer/rule30-computer.pd
 
 ## Latest findings
 
+**[Four answers come back after resets](https://rule30.computer/#circuits?demo=growth&mode=cascade&t=78336).**
+Start with `11`. A gate writes an answer, its flag resets, and a later
+instruction recovers the answer from the evolving row. It then feeds
+another gate. Select **Write**, **Read** or **Gate** to inspect each
+transfer. The rightmost occupied site was 62 at initialization.
+All four records lie in space that started blank.
+
+| Write site | Tick stored | Tick read at site 7 | Next gate at site 1 |
+| ---: | ---: | ---: | ---: |
+| 1,625 | 7,616 | 15,776 | 20,136 |
+| 2,169 | 22,304 | 33,728 | 37,816 |
+| 2,441 | 40,256 | 51,408 | 57,400 |
+| 2,985 | 60,384 | 75,072 | 78,072 |
+
+[Clear only the first record](https://rule30.computer/#circuits?demo=growth&mode=cascade&flip=1&t=78336)
+in a diagnostic copy. The reads change from `0101` to `1010` and the
+report at 78,336 disappears. The [proof](QUAD_COMMAND_RELAY.md)
+establishes four transfers in the first cycle for all four ordinary
+inputs. The controller repeats forever. Carrying out this sequence of
+transfers for an unbounded number of cycles remains open.
+
+**[A stored bit survives both register resets](https://rule30.computer/#circuits?demo=growth&mode=vault&t=1496).**
+In another layout the same 42 cells relative to the moving register
+return to a fixed pattern. A [side bit](WATCH_VAULT.md) survives,
+enters the next AND and receives its complement. This loop can repeat
+indefinitely with a fixed amount of working memory. A universal
+construction still needs the ability to use growing memory.
+
+| Try the other circuits | What the run establishes |
+| --- | --- |
+| [Eight instructions](https://rule30.computer/#circuits?demo=growth&mode=quadops&t=4352) | A stationary gate reads the flag and the changing word every 272 ticks. |
+| [Forty locations](https://rule30.computer/#circuits?demo=growth&mode=quadlag&flip=1&t=15232) | Choose one site to clear. Its index determines the first changed read. |
+| [One stored bit](https://rule30.computer/#circuits?demo=growth&mode=quadrecall&t=3816) | Twelve intervening reads leave an earlier result recoverable. |
+| [Two records](https://rule30.computer/#circuits?demo=growth&mode=quadpair&t=18504) | The pair supplies five gates after two resets. |
+| [NAND by speed](https://rule30.computer/#circuits?demo=growth&mode=speednand&t=630) | The countdown determines the bit for the next stage. |
+| [Wait for NAND](https://rule30.computer/#circuits?demo=growth&mode=cues&t=4) | The four inputs have four different delays. |
+| [A NOR loop](https://rule30.computer/#circuits?demo=growth&mode=sampler&t=108) | A [stationary register](QUICK_SAMPLE.md) samples site 10 every 54 ticks. The first two operands are independent. |
+| [Send a bit home](https://rule30.computer/#circuits?demo=growth&mode=journey&t=15900) | A [sequence of trips](COMPASS_TRIP.md) returns its result to site 149. |
+| [Lasting influence](https://rule30.computer/#circuits?demo=growth&mode=lasting&t=234) | Every twelve samples contain a [copy and a complement](COMPASS_PHASE.md) of one initial bit. |
+
 **[Run a four-state automaton](https://rule30.computer/#circuits?demo=growth&mode=dfa&t=18390).**
 The example recognizes words containing `101`. Try
 [`00101`](https://rule30.computer/#circuits?demo=growth&mode=dfa&t=15350)
@@ -52,7 +92,8 @@ An AVX-512 replay verified all 256 transitions on all four input states.
 The [two-bit machine](WATCH_DUET.md) reuses a fixed amount of state.
 A separate [growing register](QUAD_COMMAND_PAIR.md) recovers two old
 inputs after resets and uses them in five gates. Other verified results
-include [simultaneous scanner readback](COMPASS_PARALLEL.md),
+include [three writes to one comparison address](TWIN.md),
+[simultaneous scanner readback](COMPASS_PARALLEL.md),
 [arbitrary-width addition](RING_SCAN.md),
 [permanent control of a detector’s timing](QUICK_LIFETIME.md),
 [one-scratch Boolean compilation](TRANSIT_ACTIONS.md) and a
@@ -105,7 +146,9 @@ The next operands change from `010` to `101` and the next result is zero.
 **[Pick any twelve output bits](https://rule30.computer/#circuits?demo=growth&mode=scanner&t=29927).**
 The [accelerated search](SCANNER_SEARCH.md) found all 4,096 sequences by
 varying just eighteen sites of the initial row. An independent simulation
-replayed all 49,152 outputs. The table supplies a starting word. The
+replayed all 49,152 outputs. A [separate Lean run](SCANNER_SEARCH.md#what-lean-checks)
+verified all 4,096 witnesses and the detector timing for all twelve passes.
+The table supplies a starting word. The
 simulator runs Rule 30 to compute every reading.
 
 | Input | Readings | Detector |

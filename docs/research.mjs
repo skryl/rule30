@@ -160,6 +160,17 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["cascade",78072,"Follow four answers from storage into the next gate"],
+    ["quadpair",18504,"Read two stored bits at five gates"],
+    ["quadrecall",3816,"Recover the first answer after twelve intervening reads"],
+    ["quadlag",14960,"Check forty separate positions beyond the input"],
+    ["quadops",4352,"Program a stationary gate with eight instructions"],
+    ["vault",1496,"Keep data through a reset of both registers"],
+    ["speednand",630,"Repeat NAND using the speed of a countdown"],
+    ["sampler",108,"Watch a stationary NOR register sample every 54 ticks"],
+    ["cues",4,"Measure the four waiting times of a stationary NAND"],
+    ["journey",15900,"Send a bit to a distant gate and return it to site 149"],
+    ["lasting",234,"Find a copy and a complement in every twelve samples"],
     ["dfa",18390,"Recognize a pattern with a four-state automaton"],["duetgates",9270,"Update two bits on the same clock"],
     ["duetloop",3310,"Repeat a four-state program forever"],["duetwatch",16780,"Return one bit to a stationary detector"],
     ["gatepair",11489,"All 256 ordered pairs of Boolean gates"],["writegate",6221,"Compute from two writes"],["write",8855,"Four commands at one site"],
@@ -244,7 +255,7 @@ const open=[
   ["B · Control two independent counters","Turn the single signed update into a repeatable branch that can increment, test for zero or decrement. Preserve the other counter and all code, then feed the branch into the next instruction without a fixed bound on either value."],
   ["C · Search over witnesses","Generate successive candidate tuples and test them against the same fixed equation. Retain the input while the tuple grows. Stop on the first solution without supplying a time bound or a proposed solution."],
   ["D · Program the growing word","The hexadecimal machine already has a continuous detector and exact growth. Encode a universal program in its digits, show how each source step transforms the word and connect its halting state to the digit test."],
-  ["E · Close the return path","A selected answer can already feed a later write after a clear. Make computed data select the next record, preserve other needed records and repeat without a finite list of future operands or a bound on the accessible storage."],
+  ["E · Close the return path","Four answers already return to later gates after resets in one cycle. Make computed data select the next record, preserve other needed records and repeat without a finite list of future operands or a bound on the accessible storage."],
   ["Tie detection to source halting","Fixed detectors now work on specific machines. The successful design must report if and only if the simulated source halts. Its initial row cannot depend on a future halt time."],
   ["A verified reduction","Fix one universal source, vary only the encoded input, and prove that every simulated step finishes in positive finite time. Verify the full Rule 30 construction in Lean and match the exact halting convention of the external theorem."],
 ];
@@ -257,7 +268,7 @@ export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
     '<p>Two cells can run any four-state automaton. Each letter of a finite input becomes one instruction. A final test can report acceptance at two fixed sites, with permanent silence on rejection.</p>'+
-    '<p>Other circuits <a class="source" href="#circuits?demo=growth&mode=eqcounter&t=4141">compare two unbounded lengths</a> or recover data after a reset. We still need a program that chooses what to read and write in growing memory for as many steps as its input requires.</p></div>'+
+    '<p>One circuit <a class="source" href="#circuits?demo=growth&mode=cascade&t=78336">recovers four answers after resets</a>. Another <a class="source" href="#circuits?demo=growth&mode=vault&t=1496">keeps one bit through every reset</a> indefinitely. A separate circuit <a class="source" href="#circuits?demo=growth&mode=eqcounter&t=4141">compares two unbounded lengths</a>. We still need a program that chooses what to read and write in growing memory for as many steps as its input requires.</p></div>'+
     '<div class="counter-demo"><span>Four states · one input</span><div>00101</div><span>Does this word contain 101?</span><a href="#circuits?demo=growth&mode=dfa&t=15350">Step through the word →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Five routes to universality</h2><p>One successful route would suffice. Each needs a simulation that works for every step and reports exactly when the source halts.</p>'+checklist(open,false)+'<a class="source" href="./rule30-computer.pdf">Read the whitepaper →</a></section></div>'+

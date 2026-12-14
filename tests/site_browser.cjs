@@ -100,7 +100,7 @@ async function run() {
     assert.equal(await page.locator(".circuit-tabs a").count(),17);
     assert.equal(await page.locator(".small-lab option").count(),17);
     await click(".circuit-tabs .index-jump");
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),93);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),104);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -396,7 +396,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),93);
+    assert.equal(await page.locator("#c-mode option").count(),104);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -409,6 +409,9 @@ async function run() {
       await selectProgram(mode,t,normal);await click("#c-flip");await time(t);await at("#c-value",flipped);
     }
     for(const [mode,t,normal,flipped] of [
+      ["quadpair",5992,"0","1"],["quadrecall",3816,"0","1"],["quadlag",14960,"1","0"],
+      ["speednand",630,"10","11"],["vault",1496,"010","011"],["sampler",108,"1","0"],
+      ["journey",4080,"1","0"],
       ["counterflip",157,"0","1"],["drive",6000,"1","0"],["bankflip",45,"110","111"],
       ["remote",3299,"1","0"],["quad",1123,"1","0"],["radial",173,"01","10"],
       ["pace",28,"0","1"],["switch",16,"011","111"],["contact",17968,"0","1"]]){
@@ -452,6 +455,21 @@ async function run() {
     await click(".ct-register button:last-child");await time(2865);await at("#c-live h3 b","Accept");
     await click("#c-flip");await time(684);await at("#c-value","1");
     await setTick(2865);await at("#c-live h3 b","Reject");
+    await selectProgram("vault",1496,"010");await at(".round-list button:nth-child(2) b","0");
+    await click(".round-list button:first-child");await time(748);await at("#c-value","011");
+    await click("#c-flip");await time(1496);await at(".round-list button:nth-child(2) b","1");
+    await selectProgram("sampler",108,"1");await at(".round-list button:first-child b","0");
+    await click(".round-list button:nth-child(2)");await time(138);await at("#c-value","11");
+    await selectProgram("quadops",4352,"1");
+    await selectProgram("cues",4,"0");
+    await selectProgram("lasting",234,"1");await page.selectOption("#c-state","1");await at("#c-value","0");
+    await selectProgram("cascade",78072,"0");await at('.quad-read[data-rc="2/1"] b',"0");
+    await click('.quad-read[data-rc="0/0"]');await time(7616);await at("#c-value","1");
+    await click('.quad-read[data-rc="0/1"]');await time(15776);await at("#c-value","0");
+    await click('.quad-read[data-rc="0/2"]');await time(20136);await at("#c-value","1");
+    await setTick(78336);await at(".quad-alarm","First report · 78336");
+    await click("#c-flip");await time(78072);await at("#c-value","1");await at('.quad-read[data-rc="0/0"] b',"1→0");
+    await setTick(78880);await at(".quad-alarm","No report this cycle");
     await selectProgram("dfa",18390,"1");await at(".duet-verdict","Accepted");
     await click(".duet-line button:nth-child(6)");await time(15350);await at("#c-value","3");
     await at(".duet-rule span","Found 101");
@@ -539,10 +557,19 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),162);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),173);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
+      "circuits?demo=growth&mode=cascade&t=78072",
+      "circuits?demo=growth&mode=quadpair&t=18504",
+      "circuits?demo=growth&mode=quadops&t=4352",
+      "circuits?demo=growth&mode=lasting&t=234",
+      "circuits?demo=growth&mode=vault&t=1496",
+      "circuits?demo=growth&mode=speednand&t=630",
+      "circuits?demo=growth&mode=cues&t=4",
+      "circuits?demo=growth&mode=journey&t=15900",
+      "circuits?demo=growth&mode=sampler&t=108",
       "circuits?demo=growth&mode=dfa&t=15350",
       "circuits?demo=growth&mode=duetgates&t=3190",
       "circuits?demo=growth&mode=duetloop&flip=1&t=3310",

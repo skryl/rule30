@@ -37,7 +37,89 @@ def radial_wall():
 
 
 @cache
+def quad_left(ops, count):
+    # Reconstruct the boundary columns from each instruction's 272-bit block.
+    import quad_command as q
+    columns = {}
+    for op in set(ops):
+        x, c, r = q.block(op), 0, 0
+        for j in range(272):
+            c |= ((x >> (271-j)) & 1) << j
+            r |= ((x >> (272-j)) & 1) << j
+            x ^= (x >> 1) | (x >> 2)
+        columns[op] = (c,r)
+    p = tuple(ops[j%len(ops)] for j in range(count+3))
+    c, r, west = 0, 0, 0
+    for op in reversed(p):
+        a, b = columns[op]
+        c, r = (c << 272) | a, (r << 272) | b
+    width = 272*len(p)
+    for _ in range(width):
+        west = (west << 1) | (c & 1)
+        c, r = (c >> 1) ^ (c | r), c
+    assert west >> (width-544) == q.program(p[:2], 1)[0]
+    return f"{west:0{width}b}"[::-1]
+
+
+@cache
 def expected(mode, word, state):
+    if mode in ("quadops", "quadlag", "quadrecall", "quadpair", "cascade"):
+        import quad_command as q
+        import quad_command_recall as recall
+        import quad_command_pair as pair
+        import quad_command_relay as chain
+        prior = 1
+        if mode == "quadops":
+            code, n = word.split("/")
+            ops = tuple(tuple(q.COMMANDS)[int(i)] for i in code)
+            prior, count, number = state, 2*len(code), int(n)
+        elif mode == "quadlag":
+            ops, count, number = ("imply",), 90, 19
+        elif mode == "quadrecall":
+            ops, count, number = recall.SCRIPT, 15, recall.BASE+int(word)
+        else:
+            ops = pair.SCRIPT if mode == "quadpair" else chain.SCRIPT
+            count, number = len(ops), pair.BASE+int(word[::-1],2)
+        west = quad_left(ops, count)
+        return Row(west+f"{(number<<6)|((1-prior)<<5):b}"[::-1], 1-len(west))
+    if mode in ("vault", "speednand"):
+        import watch_relay
+        import watch_relay_cycle
+        import watch_vault
+        ops = tuple(tuple(map(int, s)) for s in word.split("/"))
+        cycles = 6//len(ops)
+        if mode == "vault":
+            w = 601+cycles*sum(len(h)+len(p) for h,p in watch_vault.program(ops))
+            west = watch_vault.cyclic_rail(ops, w)
+            raw = watch_vault.data(state)
+        else:
+            w = 601+cycles*sum(51*d+35 for d,_ in ops)
+            west = watch_relay_cycle.rail(ops, w)
+            raw = watch_relay.data(state, 0)[1]
+        return Row("".join(map(str,west[::-1]))+f"{raw:b}"[::-1], 1-w)
+    if mode in ("cues", "sampler"):
+        import quick_lifetime_automatic as cue
+        import quick_sample as sample
+        if mode == "cues":
+            a,b = map(int, word)
+            w, west = 740, cue.rail(740)
+            raw = 0x7846|((1-a)<<8)|((1-b)<<9)|(1<<16)
+        else:
+            a,b,c = map(int, word)
+            w, west = 1063, sample.rail(1063)
+            raw = 0xf3b42f1a8|(a<<6)|(b<<11)|(c<<30)|(1<<113)
+        return Row(f"{west:0{w}b}"[::-1]+f"{raw:b}"[::-1], 1-w)
+    if mode in ("lasting","journey"):
+        from compass import stock
+        from compass_trip import seed as prepare
+        if mode == "lasting":
+            return Row(str(stock(186))+str(stock(187))+str(state), 200,
+                       "".join(str(stock(199-i)) for i in range(101)),
+                       "".join(str(stock(189+i)) for i in range(101)))
+        slots = tuple((int(s[0]),s[1]) for s in word.split("/"))
+        w,v = prepare(slots, state)
+        return Row(f"{v:0{w+2}b}"[::-1], 149-w,
+                   "".join(str(stock(148-w-j)) for j in range(101)))
     if mode in ("dfa", "duetgates", "duetloop", "duetwatch"):
         import duet_clock as sync
         import watch_duet as wd

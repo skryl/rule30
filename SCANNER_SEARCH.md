@@ -62,6 +62,14 @@ operands at tick 950, the zero test at 1,791 and the return signal at
 
 ## What Lean checks
 
+The complete check passed on Lean 4.19.0. It assembled all 256 groups
+of 16 witnesses and checked the final theorem `twelve`. Its axiom
+report contains only `propext`, `Classical.choice` and `Quot.sound`.
+This establishes the entire twelve-bit table including continuous
+detector behavior over the first twelve passes. The standard build
+checks the general proof and two examples. Reproduce the complete
+table proof with the separate command below.
+
 [CompassPrefixes](Rule30/CompassPrefixes.lean) proves that the packed
 evaluator gives exactly the physical readings. The theorem `programmed`
 also accounts for the detector at every tick in all twelve passes.
