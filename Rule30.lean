@@ -168,3 +168,4 @@ import Rule30.TransitWalk
 import Rule30.QuickComposition
 import Rule30.Quad.RadialMux
 import Rule30.Quad.RemoteFar
+import Rule30.WatchUnaryCode
