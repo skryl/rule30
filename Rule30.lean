@@ -383,3 +383,4 @@ import Rule30.CompassTriadSource
 import Rule30.ForwardDelay
 import Rule30.CompassQueueHalfBoard
 import Rule30.CompassQueueHalfRing
+import Rule30.CompassQueueStationCode
