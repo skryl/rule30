@@ -82,22 +82,31 @@ class Replay:
 
 @lru_cache(maxsize=128)
 def _back(row, section):
-    for pulse in reversed(section):
-        a, b = pulse, 0
-        previous = bytearray(len(row))
-        for j, value in enumerate(row):
-            previous[j] = a
-            a, b = value ^ (a | b), a
-        row = previous
-    return bytes(row)
+    """Reconstruct a strip using whole time columns, low bit earliest.
+
+    If C and R are columns in the strip, Rule 30 determines the column
+    to the left as next(C) XOR (C OR R). The final row supplies the
+    missing last bit of next(C). Emit the earliest bit of C per column.
+    """
+    if not section:
+        return bytes(row)
+    current = int(section[::-1].translate(bytes.maketrans(b"\0\1", b"01")), 2)
+    right = 0
+    last = 1 << (len(section) - 1)
+    previous = bytearray(len(row))
+    for j, value in enumerate(row):
+        previous[j] = current & 1
+        nxt = (current >> 1) | (last if value else 0)
+        current, right = nxt ^ (current | right), current
+    return bytes(previous)
 
 
 def left_cone(commands, size):
     """Only sites inside the physical cone need backward compilation."""
     row = (WALL * ((size + 154) // 155))[:size]
     controls = plan(commands)
-    for j in range(len(controls), 0, -100):
-        row = _back(row, controls[max(0, j - 100):j])
+    for j in range(len(controls), 0, -4096):
+        row = _back(row, controls[max(0, j - 4096):j])
     return row
 
 

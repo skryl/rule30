@@ -4,6 +4,23 @@ import watch_store as store
 
 
 class Accumulator(unittest.TestCase):
+    def test_inverse_columns(self):
+        import random
+        rnd = random.Random(30)
+        for size, ticks in ((0, 5), (12, 0), (80, 1), (42, 100), (23, 4096), (32, 4131)):
+            row = (store.WALL * (1 + size//155))[:size]
+            controls = bytes(rnd.randrange(2) for _ in range(ticks))
+            expected = row
+            for pulse in reversed(controls):
+                a, b = pulse, 0
+                old = bytearray(size)
+                for i, y in enumerate(expected):
+                    old[i] = a
+                    a, b = y ^ (a | b), a
+                expected = bytes(old)
+            self.assertEqual(store._back(row, controls), expected)
+            self.assertEqual(store._back(store._back(row, controls[11:]), controls[:11]), expected)
+
     def test_instruction(self):
         for w in (0x52, 0x35, store.INITIAL | (0xCAFE << 48)):
             for token in "01?-":
