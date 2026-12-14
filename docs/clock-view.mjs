@@ -1,0 +1,251 @@
+import {$,$$,icon,Player,stage,controls,reduceMotion} from "./player.mjs";
+import {clockRun,modes} from "./clock-engine.mjs";
+import {limits} from "./zero-engine.mjs";
+import {proof,clockRevision,zeroRevision} from "./research.mjs";
+
+const titles={
+  zero:["Test a count for zero","A clock hands the answer to the next packet. Compare +− with ++ and watch the final timing."],
+  square:["Compare two counts","Each sign selects a block of packets. Squaring the difference makes either sign safe to test."],
+  countdown:["Count down to zero","One row gives a series of ones, then a zero. The clock takes 384 ticks between polls."],
+  latch:["Program the clock","Use seven commands to change a running delay. The clock remembers its parity."],
+  loop:["A loop with two speeds","One bit decides which round takes longer. Flip a cell and follow the change into the next cycle."],
+  four:["A four-phase clock","Count in twelves, test for a phase and write the answer back into the same orbit."],
+  memory:["Rewrite and reread a bit","One pair of packets repeats forever. Switching a single site changes all subsequent reads."],
+};
+const site=x=>String(x).replace("-","−");
+const tag=(file,name,line,rev=clockRevision)=>proof(file,file+"."+name,rev,line);
+const jump=(mode,title,sub,params="")=>`<a class="clock-example" href="#feedback?demo=clocks&mode=${mode}${params}"><b>${title}</b><span>${sub}</span>${icon("arrow",15)}</a>`;
+const clean=(text,mode)=>text.trim().replaceAll("−","-").replace(/\s+/g,mode==="four"?" ":"").toUpperCase();
+
+function layout(){
+  return `<section class="bench clocks" aria-label="Clock control simulator">
+    <form class="bar" id="c-form">
+      <label class="choose">Mode <span class="preset"><select id="c-mode">
+        ${Object.entries(modes).map(([k,[name]])=>`<option value="${k}">${name}</option>`).join("")}
+      </select>${icon("down",14)}</span></label>
+      <label id="c-state-label" class="choose"><span></span><span class="preset"><select id="c-state"></select>${icon("down",14)}</span></label>
+      <label id="c-program"><span></span><input id="c-word" class="mono" type="text" maxlength="64" autocomplete="off" spellcheck="false"></label>
+      <label id="c-after">Then <input id="c-future" class="mono" type="text" maxlength="16" autocomplete="off" spellcheck="false"></label>
+      <button class="solid" id="c-run">${icon("play",13)} Run</button>
+      <button class="outline" id="c-flip" type="button">Flip one cell</button>
+      <span id="c-error" role="alert"></span>
+    </form>
+    <div class="workspace">
+      ${stage("Register","Read bit")}
+      <aside class="monitor">
+        <div>
+          <div class="row spread"><h3 id="c-role"></h3><button class="minor" id="c-inspect"></button></div>
+          <div class="row c-read"><b id="c-value" class="mono"></b><strong id="c-action"></strong></div>
+          <div class="row spread"><span class="minor" id="c-site"></span><span class="minor" id="c-width"></span></div>
+          <div id="c-bits" role="img"></div>
+        </div>
+        <div>
+          <div class="row spread"><h3 id="c-number"></h3><span class="minor" id="c-wait"></span></div>
+          <p id="c-info"></p>
+          <button class="minor" id="c-follow"></button>
+        </div>
+      </aside>
+    </div>
+    ${controls("checkpoint")}
+    <div class="clock-tape"><h3>Checkpoints</h3><div id="c-events"></div></div>
+  </section>
+  <p class="q-caption" id="c-caption"></p>
+  <div class="columns" id="c-lessons"></div>`;
+}
+
+function countLesson(s) {
+  const countdown=s.mode==="countdown", square=s.mode==="square";
+  return `<section class="card"><h2>${countdown?"When does it stop?":"How does a delay become a bit?"}</h2>
+    <p>Each plus adds one to a count, each minus subtracts one, and a dot leaves it alone. ${square?
+      "Use two copies of the same word in a multiplication program to square the difference. Either sign is safe.":
+      "The final count must be zero or positive. Use Equal counts for negative totals."}</p>
+    <p>${countdown?"Every 384 ticks, the clock asks whether the reader has arrived. Starting at the scheduled poll, you see one trit 1 per unit, then a trit 0. Earlier polls also report 1.":
+      "An arriving reader changes the header. If it arrives at the scheduled return, the next trit is 0. A positive count keeps two guard tiles intact for at least 36 more ticks, producing trit 1."}</p>
+    <p>${countdown?"The animation starts just before the first scheduled poll. Rewind to see the full run.":
+      "Enter up to eight packets in Then. A, B and M are swaps and a merge. P and N change timing. Leave it empty to stop at the test."}</p>
+
+    <details><summary>Clock, schedule and proof</summary>
+      <p>The clock has 27 cells. Its guard has 40. They travel right one site per tick. Read sites ${s.tick} through ${s.tick+15} at tick ${s.tick}. Offset 8 distinguishes the two trits.</p>
+      <p>${countdown?"The seed uses 32 copies of the signed program. The total is the number of additional periods until the last poll.":
+        "Three program copies separate the arrivals by at least 36 ticks. An inverse scan prepares the next packets to appear next to the new trit. The scan uses only the length and the requested continuation."}</p>
+      ${tag("Countdown","Loaded.poll",90,zeroRevision)}
+      ${countdown?tag("ZeroTest","signs",160,zeroRevision):tag("Preload","ready",116,zeroRevision)+tag("ZeroTest",square?"counts":"respond",square?128:109,zeroRevision)}
+    </details></section>
+    <section class="card"><h2>Change just the signs</h2>
+      <p>Both two-letter examples use the same header and prepare the same B and P packets. The new trit controls how long P takes.</p>
+      ${jump("zero","+− · Zero","432 ticks after test","&word=%2B-&t=3540")}
+      ${jump("zero","++ · Positive","444 ticks after test","&word=%2B%2B&t=3552")}
+      ${jump("square","−. · Negative","Square first")}
+      ${jump("countdown","++ · Count down","Read 1, 1, 0")}
+      <p>The test consumes the count. Supporting a growing memory that can be updated repeatedly remains open.</p>
+    </section>`;
+}
+
+function registerLesson(s,latch) {
+  const small=s.mode==="latch"||s.mode==="loop";
+  const change=d=>d>0?"+"+d:site(d);
+  return small?`<section class="card"><h2>Choose a clock instruction</h2>
+    <p>Use up to twelve digits. W writes the starting bit into the clock. R reads it back. Select an input below to try a single instruction.</p>
+    <div class="c-ops"><span>Code</span><span>Action</span><span>In 0</span><span>In 1</span>
+    ${Object.entries(latch.ops).map(([name,[,d]],i)=>`<b>${i}</b><span>${name.replaceAll("_"," ")}</span>${d.map((delay,b)=>`<a href="#feedback?demo=clocks&mode=latch&word=${i}&state=${b}&t=${768+delay*12}" title="Run ${name} on ${b}">${change(delay)}</a>`).join("")}`).join("")}</div>
+    <p>The two columns show the change in delay. Each instruction takes 504 ticks plus 12 per unit of change. Odd changes flip the bit.</p>
+    <details><summary>Follow the register</summary>
+      <p>Every instruction occupies 760 cells. Read the clock at offset 26. The ending trit holds the same bit at offset 1. After the final wait the total delay h is stored at position 20h.</p>
+      ${tag("PhaseLatch","checkpoint",142)}${tag("PhaseLatch","readout",243)}</details>
+    </section><section class="card"><h2>Can a single flip persist?</h2>
+    <p>The repeating version uses 1 followed by 5. At tick 780 the phase bit at site −354 is zero. Flip just this cell after sampling it. The next packet takes 504 ticks instead of 528.</p>
+    <p>Two rounds take 3,072 ticks in both runs. Compare the bit at tick 3,852. The program returns to the same site in the two runs, carrying opposite bits.</p>
+
+    ${jump("loop","Ordinary run","Tick 3,852","&t=3852")}
+    ${jump("loop","Flip one cell","Tick 3,852","&flip=1&t=3852")}
+    ${jump("four","Four phases","Test a residue")}
+    <details><summary>Prove the loop lasts forever</summary>
+      <p>A 2,260-cell period on the left supplies all future packets. The trit goes back into the clock on each round. The proof allows any cells to the right of the starting register.</p>
+      ${tag("ClockLoop","checkpoints",79)}${tag("ClockLoop","retention",100)}</details></section>`:
+    `<section class="card"><h2>Run a four-phase instruction</h2>
+    <p>Type up to six digits separated by spaces. Each digit tells the clock how many beats to wait before testing for phase 2. Every beat adds 1 modulo four.</p>
+    <p><b>Read</b> takes 912 ticks. It returns trit 1 for phase 2 and trit 0 otherwise. <b>Write</b> takes 864 ticks and doubles this result to start in phase 2 or 0.</p>
+    <p>Add <b>C</b> to use a conditional write. Trit 0 chooses phase 1 in 804 ticks. Trit 1 chooses phase 2 in 828 ticks.</p>
+    ${jump("four","2C · from phase 0","828 ticks","&state=0&word=2C&t=1764")}
+    ${jump("four","2C · from phase 1","804 ticks","&state=1&word=2C&t=1740")}
+    <details><summary>Read the two phase bits</summary>
+      <p>All four phases start with the same trit. Offsets 89 and 125 of the 230-cell register give the low and high bits. Two extra waits turn the phase-2 test into a test for divisibility by four.</p>
+      ${tag("ClockFour","first",48)}${tag("ClockFour","program",87)}</details>
+    </section>
+
+    <section class="card"><h2>Store a bit indefinitely</h2>
+      <p>Encode 0 as phase 0 and 1 as phase 2. Omit waiting and repeat the read and write packets. After 1,776 ticks the clock reappears 810 sites left with the same phase.</p>
+      <p>At tick 1,776 try toggling site −686, offset 124 in the clock. The trit at the next read switches, and the new bit persists through every later copy.</p>
+      ${jump("memory","No edit","Tick 2,688","&t=2688")}
+      ${jump("memory","One intervention","Tick 2,688","&t=2688&flip=1")}
+      ${jump("latch","Seven instructions","Program delays")}
+      <details><summary>Prove retention in both directions</summary>
+      <p>The 2,586-cell left period alternates the same two packets. Editing a single cell after any completed write works on either starting value.</p>
+      ${tag("ClockFour","flip_read",126)}${tag("ClockFour","retention",133)}</details>
+    </section>`;
+}
+
+export function clockView({main,params,share,navTo,shareButton,intro,spec}) {
+  const mode=Object.hasOwn(modes,params.get("mode"))?params.get("mode"):"zero";
+  const word=clean(params.get("word")??modes[mode][1],mode);
+  let sim;
+  try {
+    sim=clockRun(spec,{mode,word,state:Number(params.get("state")),flip:params.get("flip")==="1",
+      future:clean(params.get("future")??"BP","")});
+  }catch{sim=clockRun(spec,{mode});}
+  main.innerHTML=intro(...titles[mode],shareButton)+layout();
+  let player,last;
+  function setup(s){
+    const m=s.mode,count=Object.hasOwn(limits,m),flip=m==="loop"||m==="memory";
+    const state=m==="latch"||m==="four"||m==="memory";
+    $(".intro h1").textContent=titles[m][0];
+    $(".intro p").textContent=titles[m][1];
+    $("#c-mode").value=m;
+    $("#c-state-label").hidden=!state;
+    $("#c-state-label span").textContent=m==="four"?"Phase":"Bit";
+    $("#c-state").innerHTML=(m==="four"?[0,1,2,3]:[0,1]).map(k=>`<option>${k}</option>`).join("");
+
+    $("#c-state").value=String(s.state??0);
+    $("#c-program").hidden=flip;
+    $("#c-program span").textContent=count?"Signs":m==="four"?"Dwell counts":"Program";
+    $("#c-word").value=s.word;
+    $("#c-after").hidden=!["zero","square"].includes(m);
+    $("#c-future").value=s.future??"BP";
+    $("#c-run").hidden=flip;
+    $("#c-flip").hidden=!flip;
+    $("#c-flip").textContent=s.flip?"Restore ordinary run":"Flip one cell";
+    $("#c-flip").setAttribute("aria-pressed",String(!!s.flip));
+    $("#c-error").textContent="";
+    $("#c-caption").textContent=count?
+      `Input ${s.word.replaceAll("-","−")} · Starting just before tick ${s.tick}. Rewind for the full run. Use up to ${limits[m]} signs in this mode.`:
+      flip?s.flip?`Diagnostic copy · One cell at site ${site(s.edit[1])} changes just after tick ${s.edit[0]}. The rest of the run follows Rule 30.`:
+      "The left background repeats forever. This view shows the first few rounds. Try flipping one cell to check which later reads depend on it.":
+      "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
+    $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");
+    $("#c-lessons").innerHTML=count?countLesson(s):registerLesson(s,spec.latch);
+    last=null;
+  }
+
+  function display(s,t){
+    const i=s.index(t),e=s.events[i],next=s.events[i+1];
+    if(last===e)return;
+    last=e;
+    $("#c-role").textContent=e.role;
+    $("#c-inspect").textContent="Tick "+e.tick+" ↗";
+    $("#c-value").textContent=e.value;
+    $("#c-action").textContent=e.label;
+    $("#c-width").textContent=e.raw.length+" cells";
+    $("#c-site").textContent="Site "+site(e.site);
+    const grid=$("#c-bits");
+    grid.style.setProperty("--columns",e.raw.length<=27?e.raw.length:e.raw.length<=40?20:e.raw.length<=80?20:46);
+
+    grid.classList.toggle("c-large",e.raw.length>40);
+    grid.setAttribute("aria-label",e.raw);
+    grid.innerHTML=[...e.raw].map((b,k)=>`<i class="${b==="1"?"lit":""} ${e.taps.includes(k)?"tap":""}"
+      title="Site ${site(e.site+k)} = ${b}">${e.raw.length===16?b:""}</i>`).join("");
+    $("#c-number").textContent=`Sample ${i+1} of ${s.events.length}`;
+    $("#c-wait").textContent=i?"+"+(e.tick-s.events[i-1].tick)+" ticks":"";
+    $("#c-info").textContent=e.info;
+    $("#c-follow").textContent=next?`Next · ${next.label} ↗`:"Return to first sample ↗";
+    for(const [j,b] of $$("#c-events button").entries()){
+      b.setAttribute("aria-current",i===j?"step":"false");
+      b.classList.toggle("past",j<i);
+      $("span",b).textContent=j<=i?s.events[j].value:"·";
+    }
+  }
+  const speed=s=>Math.max(90,Math.round((s.end-s.lead)/11));
+  setup(sim);
+  player=new Player(sim,display,speed(sim));
+  player.seek(params.has("t")?Number(params.get("t"))||0:sim.lead);
+  if(!params.has("t")&&!reduceMotion.matches)player.play();
+
+  function link() {
+    const {mode,word,state,flip,future}=player.sim;
+    const data={demo:"clocks",mode};
+    if(word)data.word=word;
+    if(state!==undefined)data.state=state;
+    if(future!==undefined)data.future=future;
+    if(flip)data.flip=1;
+    return navTo("feedback",{...data,t:player.tick});
+  }
+  function load(options,t=null,run=false) {
+    try {
+      const s=clockRun(spec,options);
+      setup(s);
+      player.tps=speed(s);
+      player.load(s,t??s.lead);
+      history.replaceState(null,"",link());
+      if(run&&!reduceMotion.matches)player.play();
+    } catch(error) {
+      $("#c-error").textContent=error.message;
+    }
+  }
+
+  const form=()=>{
+    const mode=$("#c-mode").value;
+    return {mode,word:clean($("#c-word").value,mode),future:clean($("#c-future").value,""),
+      state:+$("#c-state").value};
+  };
+  $("#share").onclick=()=>share(link());
+  $("#c-mode").onchange=()=>load({mode:$("#c-mode").value});
+  $("#c-form").onsubmit=e=>{e.preventDefault();load(form(),null,true);};
+  $("#c-state").onchange=()=>load({...form(),flip:player.sim.flip},player.tick);
+  $("#c-flip").onclick=()=>{
+    const s=player.sim;
+    load({...form(),flip:!s.flip},s.mode==="memory"?2688:3852);
+  };
+  $("#c-inspect").onclick=()=>{
+    const {tick,site,taps}=last;
+    player.seek(tick);
+    player.inspect(tick,site+(taps[0]??0));
+  };
+  $("#c-follow").onclick=()=>{
+    const s=player.sim;
+    player.seek(s.events[s.index(player.tick)+1]?.tick??0);
+  };
+  $("#c-events").onclick=e=>{
+    const b=e.target.closest("[data-ct]");
+    if(b)player.seek(+b.dataset.ct);
+  };
+  return player;
+}

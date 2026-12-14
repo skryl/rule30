@@ -278,7 +278,35 @@ async function run() {
     const rewound=await shareFeedback({demo:"wake",mode:"nand",bits:"1101",k:"1",gate:"F",flip:"1"});
     await click('[data-wake-mode="bank"]');await page.goto(rewound);await at("#wake-result b","1");
     await click("#wake-flip");await at("#wake-result b","0");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),16);
+    await click('.feedback-tabs a[href$="demo=clocks"]');
+    await at("#end","3540");
+    await click('[data-ct="3108"]');await at("#c-value","0");await at("#c-action","Zero test");
+    await action("next");await time(3324);await action("next");await time(3540);await at("#c-value","0");
+    await page.fill("#c-word","++");await click("#c-run");await at("#end","3552");
+    await click('[data-ct="3108"]');await at("#c-value","1");
+    await click("#c-follow");await time(3324);await at("#c-value","2");
+    await action("next");await time(3552);await at("#c-value","1");
+    const early=await shareFeedback({demo:"clocks",mode:"zero",word:"++",future:"BP",t:"3552"});
+    await page.fill("#c-word","-.");await click("#c-run");assert((await page.textContent("#c-error")).length>0);
+    await page.selectOption("#c-mode","square");await at("#end","18912");await setTick(18912);await at("#c-value","1");
+    await page.selectOption("#c-mode","countdown");await at("#end","28836");
+    await setTick(28068);await at("#c-value","1");await action("next");await time(28452);
+    await action("next");await time(28836);await at("#c-value","0");
+    await page.selectOption("#c-mode","latch");await at("#end","4200");await setTick(4200);
+    await at("#c-value","1");await page.fill("#c-word","14");await click("#c-run");
+    await time(0);await action("next");await time(264);await action("next");await time(780);await at("#c-value","1");
+    await action("next");await time(1308);await at("#c-value","1");
+    await page.selectOption("#c-mode","loop");await click("#c-flip");await time(3852);
+    await at("#c-value","1");await click("#c-flip");await at("#c-value","0");
+    await page.selectOption("#c-mode","four");await page.fill("#c-word","2c");await click("#c-run");
+    await setTick(1764);await at("#c-value","2");await page.selectOption("#c-state","1");
+    await time(1740);await at("#c-value","1");
+    await page.selectOption("#c-mode","memory");await click("#c-flip");await time(2688);await at("#c-value","1");
+    const flipped=await shareFeedback({demo:"clocks",mode:"memory",flip:"1",state:"0",t:"2688"});
+    await page.goto(early);await time(3552);await at("#c-value","1");
+    await page.goto(flipped);await time(2688);await at("#c-value","1");
+    await click("#c-flip");await at("#c-value","0");
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),20);
     const routes=["simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215",
       "feedback?n=4&flip=3&t=230&strip=1","feedback?demo=loop&flip=1&t=10",
       "feedback?demo=moving&rounds=256&edit=Z255&t=1024","feedback?demo=moving&mode=program&code=00101101&t=8",
@@ -288,6 +316,10 @@ async function run() {
       "feedback?demo=moving&mode=toffoli&bits=110&t=12","feedback?demo=moving&mode=three&bits=111&t=10",
       "feedback?demo=weighted&mode=square&word=%2B%2B--&t=19200",
       "feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660",
+      "feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552",
+      "feedback?demo=clocks&mode=latch&word=145620345123&t=1130",
+      "feedback?demo=clocks&mode=four&word=2C%200C%203%201%202%200&t=1764",
+      "feedback?demo=clocks&mode=memory&flip=1&t=2688",
       "feedback?demo=wake&mode=bank&bits=1100101011100001&k=2&t=1102",
       "feedback?demo=wake&mode=right&bits=1101&k=1&flip=1&t=1115",
       "feedback?demo=weighted&mode=packets&state=2&word="+"PMNA".repeat(6)+"&t=5472","proof"];
@@ -296,10 +328,10 @@ async function run() {
       for(const hash of routes) {
         await page.goto(base+"#"+hash);
         await page.waitForFunction(slug=>document.querySelector("nav [aria-current]").hash==="#"+slug,hash.split("?")[0]);
-        if(hash.includes("demo=weighted"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
+        if(hash.includes("demo=weighted")||hash.includes("demo=clocks"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
         await page.evaluate(()=>document.fonts.ready);
         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.feedback-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.feedback-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
         assert.deepEqual(spill,[],width+" "+hash+" horizontal overflow "+JSON.stringify(spill));
       }
     }
@@ -310,7 +342,7 @@ async function run() {
     await time(316);
     await at("#letters","RULE 30");
     assert.deepEqual(errors,[]);
-    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, experiments, feedback, moving registers, packets, weighted counters, phase NAND, rolling memory and six viewport widths at "+base);
+    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, experiments, feedback, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks and six viewport widths at "+base);
   } finally {
     await browser.close();
     server?.close();

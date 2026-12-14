@@ -56,7 +56,7 @@ function notes(table) {
     ${research.proof("PhaseGate","PhaseGate.gate",phaseRev,422)}
     ${research.proof("PhaseGate","PhaseGate.truth_table",phaseRev,435)}</details>
     <details><summary>What can this counter do?</summary>
-    <p>This is a blind counter. The trit controls timing and the prepared packets determine what runs next. The counter has no instruction to branch on zero. The single-site proof covers every finite word. To keep seeking fast the player shows up to ${MAX_SQUARE} signs for one probe and ${MAX_SIGNS} in the other signed modes.</p>
+    <p>This is a blind counter. The trit controls timing and the prepared packets determine what runs next. A different <a href="#feedback?demo=clocks">clock setup</a> can consume the count and use a zero test in a later instruction. The single-site proof covers every finite word. To keep seeking fast the player shows up to ${MAX_SQUARE} signs for one probe and ${MAX_SIGNS} in the other signed modes.</p>
     ${research.proof("Weighted","Weighted.gates",rev,259)}
     ${research.proof("Weighted","Weighted.Ready.next",rev,287)}
     <a class="source" href="#proof">Proof progress →</a></details>

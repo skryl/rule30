@@ -15,6 +15,8 @@
 [Test equal counts](https://skryl.github.io/rule30/#feedback?demo=weighted&mode=square&word=%2B%2B--) ·
 [Try a clocked NAND](https://skryl.github.io/rule30/#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660) ·
 [Inspect five bits of memory](https://skryl.github.io/rule30/#feedback?demo=wake&bits=1101&k=2&t=1102) ·
+[Test a count and run the next instruction](https://skryl.github.io/rule30/#feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552) ·
+[Flip a persistent memory bit](https://skryl.github.io/rule30/#feedback?demo=clocks&mode=memory&flip=1&t=2688) ·
 [Follow the proof checklist](https://skryl.github.io/rule30/#proof)
 
 **Rule 30 can run a finite program on two bits. Turing universality remains open.**

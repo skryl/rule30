@@ -22,16 +22,23 @@ export function opcodes(trit) {
 }
 
 // Pack 32 adjacent cells per word, with the leftmost site in the low bit.
-// The longest one-probe animation is 19,200 ticks. Store every 16th row
-// and recover intermediate rows with the same Rule 30 update on demand.
-function packedOrbit(seed, end, min, max) {
-  const origin = min-end, width = max-min+1+2*end, stride = 16;
+// Cache a subset of rows and recover intermediate rows with the same rule.
+// Long clock experiments get a wider stride to bound replay memory.
+export function packedOrbit(seed, end, min, max, flips) {
+  const origin = min-end, width = max-min+1+2*end;
+  const stride = Math.max(16,Math.ceil(end*width/300_000_000));
   const words = t => Math.ceil((width-2*t)/32);
   const data = new Uint32Array(words(0)), saved = [];
   for (let i=0; i<width; i++) data[i>>>5] |= get(seed,origin+i) << (i&31);
   function advance(t) {
     // Move the row origin one site right. Compute left to right so the
     // word to the right still belongs to the previous tick.
+    const flip = flips?.get(t-1);
+    if(flip!==undefined) {
+      const i = flip-origin-(t-1);
+      if(i<0 || i>=width-2*(t-1))throw Error("Flip outside the computed cone.");
+      data[i>>>5] ^= 1 << (i&31);
+    }
     const length = words(t);
     for (let i=0; i<length; i++) {
       const a = data[i], b = data[i+1] ?? 0;
@@ -61,7 +68,7 @@ function packedOrbit(seed, end, min, max) {
     for (let i=0; i<n; i++) bits += cell(t,x+i);
     return bits;
   };
-  return {seed, end, origin, cell, read};
+  return {seed, end, origin, cell, read, flips};
 }
 
 // At the common read time, locate the first mismatch with the repeating

@@ -389,3 +389,65 @@ for (const word of ["","-",".","+-","+.","-.-","++--","+++-","----","...."]) {
   assert.equal(s.read(s.end,20*h*h,16),specs.trit.states[1]);
 }
 console.log("Three-bit gates, half-adder taps and fixed-site square tests passed");
+
+// Rebuild every command, the clock signal and the continuation independently.
+import {clockRun} from "../docs/clock-engine.mjs";
+import {packedOrbit} from "../docs/weighted-engine.mjs";
+const clockSpec={trit:specs.trit,
+  latch:JSON.parse(readFileSync(new URL("../docs/phase-latch.json",import.meta.url))),
+  four:JSON.parse(readFileSync(new URL("../docs/clock4.json",import.meta.url)))};
+const clockSamples=[];
+for(const [mode,word,future] of [["zero","+-","BP"],["zero","++","BP"],["zero","-+","AMPNB"],
+    ["zero","+..",""],["square","-.","BP"],["square","+-","N"],["countdown","++",""]]){
+  const s=clockRun(clockSpec,{mode,word,future});
+  const samples=s.events.slice(2).map(e=>[e.tick,e.site,e.raw]);
+  clockSamples.push({mode,word,future,seed:s.seed,samples});
+  const total=[...word].reduce((a,c)=>a+(c==="+"?1:c==="-"?-1:0),0);
+  assert.equal(s.test.value,Number(total!==0));
+  for(const e of s.events)assert.equal(s.read(e.tick,e.site,e.raw.length),e.raw);
+}
+const countTest=spawnSync(process.env.PYTHON??"python3",["-c",[
+  "import json,sys,dataclasses,zero_test",
+  "for item in json.load(sys.stdin):",
+  "    w,m=item['word'], item['mode']",
+  "    seed=zero_test.unary(w) if m=='countdown' else zero_test.encode(w,item['future'],m=='square')[0]",
+  "    assert dataclasses.asdict(seed)==item['seed'],(w,m)",
+  "    data=item['samples']",
+  "    obs=list(zero_test.observe(seed,[(t,j,len(v)) for t,j,v in data]))",
+  "    assert obs==[v for t,j,v in data]",
+].join("\n")],{input:JSON.stringify(clockSamples),encoding:"utf8"});
+assert.equal(countTest.status,0,countTest.stderr);
+assert.throws(()=>clockRun(clockSpec,{mode:"zero",word:"-"}));
+assert.throws(()=>clockRun(clockSpec,{mode:"four",word:"A"}));
+assert.throws(()=>clockRun(clockSpec,{mode:"latch",word:"89"}));
+for(let c=0;c<7;c++)for(const state of [0,1]){
+  const s=clockRun(clockSpec,{mode:"latch",word:String(c),state});
+  const delta=[[0,0],[1,1],[0,1],[1,0],[0,2],[2,0],[-4,-4]][c][state];
+  assert.equal(s.events[2].tick,768+12*delta);
+  assert.equal(s.events[2].value,state^(delta&1));
+  assert.equal(s.end,1032);
+  assert.equal(s.events.at(-1).site,20*delta);
+}
+for(const state of [0,1,2,3])for(const word of ["2","1C","0 1C 2 3C"]){
+  const s=clockRun(clockSpec,{mode:"four",word,state});
+  const first=s.events.find(e=>e.id==="R");
+  assert.equal(first.value,Number((state+Number(word[0]))%4===2));
+}
+for(const flip of [false,true]){
+  const loop=clockRun(clockSpec,{mode:"loop",flip});
+  for(const k of [1,2])assert.equal(loop.cell(780+3072*k,-354-1448*k),Number(flip));
+  for(const state of [0,1]){
+    const m=clockRun(clockSpec,{mode:"memory",state,flip});
+    for(const i of [0,1,2,3]){
+      assert.equal(m.cell(1776*i+912,-810*i-262),state^Number(flip&&i>0));
+    }
+  }
+}
+const editSeed=clockRun(clockSpec,{mode:"four",word:"2C"}).seed;
+const edits=new Map([[0,24],[31,-58],[33,12]]);
+const slow=evolve(editSeed,123,-111,111,edits);
+const fastClock=packedOrbit(editSeed,123,-111,111,edits);
+for(const t of [123,0,1,2,32,33,90,31,32,123,121,12]){
+  assert.equal(fastClock.read(t,-111,223),slow.read(t,-111,223));
+}
+console.log("Clock inputs, all seven timed gates, both memory switches and follow-on programs passed");

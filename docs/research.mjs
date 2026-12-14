@@ -9,6 +9,8 @@ export const weightedRevision="b580b3b645eff1b210953c443d70d64dec397c36";
 export const boundsRevision="dbf9c06c01d6830c6d92c534a3f6f4d6ce40e84a";
 export const wakeRevision="822da64ed0708a490e2be2bbcf4b311cdfb13d0d";
 export const phaseRevision=wakeRevision;
+export const clockRevision="9212d8dfc3f6c3a1a07b6966d00d41afd7beedb3";
+export const zeroRevision="b18dd2cc0bf239e072d0f5d320af9ea73a01fd91";
 const home="https://github.com/skryl/rule30";
 const lines={
   "Register.computer":165,"Register.table":112,"Commands.restore":66,"Commands.scan":280,
@@ -92,14 +94,18 @@ const milestones=[
   ["Equality from one physical cell","Given a word of pluses, minuses and dots, a quadratic-size arrangement of packets makes the final displacement proportional to the square of the count difference. Site 14 is zero at a scheduled tick exactly when the counts match.",["Square","Square.counts",weightedRevision,231],"feedback?demo=weighted&mode=square&word=%2B%2B--"],
   ["A clock bit enters a NAND gate","A four-cell clock changes every 12 ticks. When the packet reader arrives, a physical NAND combines count parity and the test for trit 2. A moving marker identifies the output sample.",["PhaseGate","PhaseGate.gate",phaseRevision,422],"feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660"],
   ["Five hidden bits and sixteen simultaneous gates","Nearby cells retain the last five inputs while the original register stays at 1. All two-input gates appear ten ticks later. Two results feed later gates on the same orbit. An external decoder can recover the whole history from a growing block.",["Wake","Wake.every_clock",wakeRevision,276],"feedback?demo=wake&bits=1101&k=2&t=1102"],
+  ["A recurring loop with data-dependent timing","The phase bit chooses a delay, returns to a trit and re-enters the clock. After one diagnostic cell flip the two delays reverse order and every later aligned read changes.",["ClockLoop","ClockLoop.retention",clockRevision,100],"feedback?demo=clocks&mode=loop&flip=1&t=3852"],
+  ["A writable four-phase clock","Two bits select a phase. One instruction tests equality to phase 2, another uses the result in a conditional write. Repeating two fixed packets preserves an editable bit indefinitely.",["ClockFour","ClockFour.retention",clockRevision,133],"feedback?demo=clocks&mode=four&word=2C&t=1764"],
+  ["A scheduled zero test that feeds another instruction","A fixed clock converts an arbitrarily large delay into a trit. The same continuation appears in both cases. Two following packets take 432 ticks for zero or 444 for positive. Squaring the difference handles either sign.",["ZeroTest","ZeroTest.respond",zeroRevision,109],"feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552"],
+  ["An unbounded unary countdown","From a length-dependent starting tick, the clock emits a trit 1 for every unit of a nonnegative signed count, then a trit 0. One orbit covers all these reads with no external updates.",["ZeroTest","ZeroTest.signs",zeroRevision,160],"feedback?demo=clocks&mode=countdown&word=%2B%2B"],
   ["Three rotations of a feedback queue","With a two- or three-bit queue, the same fixed sites show every update on one orbit. A four-bit queue uses an XOR of two sites per bit. Switching a written cell in a diagnostic copy changes the returning bit and a later write. All three templates fail on an extra update for at least one input.",["FixedQueue","FixedQueue.three_orbit",queueRevision,264],"feedback"],
   ["Reduction to complete tape passes","Replace individual cyclic tag steps with a pass over the old tape. Padding preserves the order of real bits and the reachability of a marked instruction. This proves a fact about the source computation.",["Plan/Pass","Target.reach_iff"]],
   ["Exclude specific dead ends","The alarms 0, 1 and 11 are decidable on all periodic tails. An alternating left tail also admits a fixed-window decision procedure. A separate theorem rules out a five-cell pilot header with distinct 1–6 cell blocks, left period at most four and a detector inside the header.",["Plan/Probe","Probe.correct"]],
 ];
 const open=[
-  ["Reuse a queue without extending the seed","The one-bit loop repeats a fixed inversion. Generalize it to several independently changeable bits. Moving data must arrive in the right order and survive each round."],
+  ["Reuse a queue without extending the seed","A repeating clock already rewrites and rereads one bit. Preserve and revisit several independently changeable bits. Moving data must arrive in the right order and survive each round."],
   ["Expand writable storage","Preserve order, distinguish both bit values and gaps, and make room for an arbitrarily long queue."],
-  ["Make control depend on the data","Read the head and the current phase. Append the correct word only on a 1. Distinguish real zeros from padding when advancing the phase."],
+  ["Let data select a queue update","Read the head and the current phase. Append the correct word only on a 1. Distinguish real zeros from padding when advancing the phase."],
   ["Compose passes indefinitely","Recover the full tape and phase at each pass boundary. Prove that every silent pass reestablishes the same conditions for the next pass, including at both ends."],
   ["Detect the marked event","Use a fixed pattern at a fixed physical interval. Prove a hit for the marked event and rule out false reports at every intervening tick."],
   ["Complete the Rule 30 construction in Lean","Give an effective encoder, reader, positive clock and invariant on fixed periodic backgrounds. Instantiate the conditional simulation theorem for all inputs and all times."],
@@ -111,11 +117,11 @@ function checklist(items,done) {
     (ref?proof(...ref):"")+(demo?'<a class="source" href="#'+demo+'">Run it →</a>':"")+'</div></details>').join("")+'</div>';
 }
 export function roadmap() {
-  return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>The question is open. We have programmable registers, one-bit feedback and a signed counter. We still need reusable control over growing memory.</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
-    '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>A signed counter in Rule 30.</h2>'+
+  return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>The question is open. Rule 30 can now test a count and use the answer. We still need repeated control over growing memory.</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
+    '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>A zero test controls what happens next.</h2>'+
     '<p>The original computer has two bits and 16 instructions. A separate packet reader runs any three-state automaton. Giving two packets variable durations lets it accumulate a signed count as it moves.</p>'+
-    '<p>One scheduled cell can test whether a prepared word has as many pluses as minuses. The machine cannot branch on zero or rewrite the instructions waiting ahead.</p></div>'+
-    '<div class="counter-demo"><span>Read site 14</span><div>++−− → 0</div><span>Equal counts · tick 19,200</span><a href="#feedback?demo=weighted&mode=square&word=%2B%2B--&t=19200">Inspect the result →</a></div></section>'+
+    '<p>A 27-cell clock turns the count into a fresh register value. Test two words of the same length. The following packets take 432 ticks for zero and 444 for positive. This consumes the count, and the read time must be scheduled in advance.</p></div>'+
+    '<div class="counter-demo"><span>Two signs, same program</span><div>++ → 444 ticks</div><span>+− → 432 ticks after test</span><a href="#feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552">Compare both runs →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Established results</h2>'+checklist(milestones,true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Path to universality</h2>'+checklist(open,false)+'</section></div>'+
     '<section class="card deep"><h2>Research notes</h2>'+

@@ -4,6 +4,7 @@ import {roadmap, experiments, proof, programRevision} from "./research.mjs";
 
 import {feedback} from "./feedback.mjs";
 import {movingView} from "./moving-view.mjs";
+import {clockView} from "./clock-view.mjs";
 import {wakeView} from "./wake-view.mjs";
 import {weightedView} from "./weighted-view.mjs";
 import {packetView} from "./packet-view.mjs";
@@ -118,7 +119,7 @@ function layout(s) {
       proof("Register","Register.computer")+proof("Commands","Commands.restore")+'</details>'+
       '<details><summary>Who stores the output?</summary><p>The program encodes a sequence of results. The page records B at each instruction boundary, taking the first bit of each byte as most significant. The register cannot consult that history.</p>'+
       '<p>In the print example, try changing A. The first character changes. Instruction 8 clears both bits, so later characters stay the same.</p>'+proof("Print","Serial.message",programRevision,56)+'</details></section></div>'+
-      '<div class="next"><div><h2>Can this run any program?</h2><p>Four register states and a fixed command stream give finite control. A separate <a class="source" href="#feedback?demo=loop">one-bit loop</a> reads its own writes indefinitely. A <a class="source" href="#feedback?demo=weighted">signed counter</a> can record a growing count. It cannot branch on zero.</p></div><a class="outline" href="#proof">See proof progress '+icon("arrow")+'</a></div>';
+      '<div class="next"><div><h2>Can this run any program?</h2><p>Four register states and a fixed command stream give finite control. A separate <a class="source" href="#feedback?demo=loop">one-bit loop</a> reads its own writes indefinitely. A <a class="source" href="#feedback?demo=weighted">signed counter</a> can record a growing count. A <a class="source" href="#feedback?demo=clocks">scheduled zero test</a> lets another instruction use the result.</p></div><a class="outline" href="#proof">See proof progress '+icon("arrow")+'</a></div>';
 }
 function chunk(value) {
   const c=parseInt(value,2);
@@ -287,13 +288,20 @@ function gallery(params) {
   if(params.has("t"))player.seek(+params.get("t")||0);else if(!reduceMotion.matches)player.play();
 }
 
-let current,templates,packets;
+let current,templates,packets,clockSpecs;
 function feedbackTabs(selected) {
   const links=document.createElement("div");
   links.className="experiment-links feedback-tabs";
-  links.innerHTML=[["","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],["packets","Packet machines"],["weighted","Signed counter"],["wake","Gate memory"]]
-    .map(([key,title])=>'<a href="#feedback'+(key?'?demo='+key:'')+'" '+(key===selected?'aria-current="page"':'')+'>'+title+'</a>').join("");
-  $(".intro",main).after(links);
+  const labs=[["","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],["packets","Packet machines"],["weighted","Signed counter"],["wake","Gate memory"],["clocks","Clock control"]];
+  links.innerHTML=labs.map(([key,title])=>'<a href="#feedback'+(key?'?demo='+key:'')+'" '+(key===selected?'aria-current="page"':'')+'>'+title+'</a>').join("");
+  const choose=document.createElement("label");
+  choose.className="small-lab";
+  choose.innerHTML='Experiment <span class="preset"><select aria-label="Feedback experiment">'+labs.map(([key,title])=>
+    '<option value="'+key+'">'+title+'</option>').join("")+'</select>'+icon("down",14)+'</span>';
+  const select=$("select",choose);
+  select.value=selected;
+  select.onchange=()=>go(select.value?navTo("feedback",{demo:select.value}):"#feedback");
+  $(".intro",main).after(links,choose);
 }
 async function table(name) {
   const response=await fetch(new URL("./"+name+".json",import.meta.url));
@@ -305,7 +313,14 @@ async function loadFeedback(params) {
   try {
     if(demo==="loop")player=loopView(ui);
     else if(demo==="moving")player=movingView(ui);
-    else if(["packets","weighted","wake"].includes(demo)){
+    else if(demo==="clocks"){
+      if(!clockSpecs)main.innerHTML='<p class="intro" role="status">Loading the clock packets…</p>';
+      clockSpecs??=await Promise.all([packets??table("packets"),table("phase-latch"),table("clock4")]);
+      const [models,latch,four]=clockSpecs;
+      packets??=models;
+      if(location.href!==url)return;
+      player=clockView({...ui,spec:{trit:models.trit,latch,four}});
+    }else if(["packets","weighted","wake"].includes(demo)){
       if(!packets)main.innerHTML='<p class="intro" role="status">Loading the command packets…</p>';
       packets??=await table("packets");
       if(location.href!==url)return;
@@ -316,7 +331,7 @@ async function loadFeedback(params) {
       if(location.href!==url)return;
       player=feedback({...ui,templates,go});
     }
-    feedbackTabs(["loop","moving","packets","weighted","wake"].includes(demo)?demo:"");
+    feedbackTabs(["loop","moving","packets","weighted","wake","clocks"].includes(demo)?demo:"");
   } catch(error) {
     if(location.href!==url)return;
     main.innerHTML='<div class="intro"><p role="alert">Could not load the experiment. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30">Read the research →</a></div>';
