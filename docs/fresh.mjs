@@ -2,6 +2,7 @@
 // Positions passed to cell/read are absolute. The optional diagnostic
 // suppresses only the first new low bit, immediately after sampling tick 9.
 import {row,evolve} from "./engine.mjs";
+import {packedOrbit} from "./weighted-engine.mjs";
 
 const reverse=s=>[...s].reverse().join("");
 const driver=(500431).toString(2);
@@ -10,7 +11,7 @@ export function freshSeed(){return row("0",0,driver,"0");}
 export function freshReplay(count=3,suppress=false){
   if(!Number.isSafeInteger(count)||count<1||count>12)throw Error("Use 1 to 12 rounds.");
   const end=168+256*count, seed=freshSeed();
-  const sim=evolve(seed,end,-70,end+24,suppress?new Map([[9,-8]]):undefined);
+  const sim=packedOrbit(seed,end,-540,end+540,suppress?new Map([[9,-8]]):undefined);
   const stock=evolve(row("",0,driver,reverse(driver)),10,-40,20);
   const bits=(s,t,j)=>s.read(t,t+j,2);
   const introduction={

@@ -1,7 +1,9 @@
+import {monitorNotes,monitorTitles} from "./monitor-notes.mjs";
 // Proof references use the same checked revision as the research checklist.
-export const growthRevision="75494b176c914b9217cf5aabc8d4dc7d808d3115";
+export const growthRevision="219dbd448736909d4d5dd30d07b29e48fcbf43ba";
 
 export const growthTitles={
+  ...monitorTitles,
   append:["Beyond the end marker","A finite input ends at a marker. Rule 30 keeps writing new pairs after it and later reads their values through physical gates.",
     "Use 1 to 4 symbols. Enter _ for padding. Flip the first fresh low bit to compare both later receivers and the next new pair."],
   retain:["A pair survives its next visit","A bank writes one cell. The next visit recovers the address and both data cells. The low bit chooses a second destination.",
@@ -37,6 +39,7 @@ export const growthTitles={
 };
 
 export const growthNotes={
+  ...monitorNotes,
   append:[
     "What can the tape store?",
     "Each record has two physical bits. The pair 01 encodes zero, 00 encodes one, 11 is padding and 10 marks the end of the input. Beyond that marker, the fixed background supplies room for new records. The ordinary circuit adds zero and padding in alternation.",

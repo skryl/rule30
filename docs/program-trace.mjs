@@ -19,3 +19,22 @@ export function finish(sim,params,events,{span=112,lead=0,center=null,...extra}=
   };
   return {pauseAtSamples:400,...sim,...params,events,checkpoints,index,span,lead,center:center||move,regions,end:events.at(-1).tick,...extra};
 }
+
+// Invert each instruction on the left, from its known command toward
+// decreasing sites. Only the cone used by the player needs to be synthesized.
+export function invertCommands(tape,commands){
+  for(const [code,width,ticks] of commands.slice().reverse()){
+    const cmd=BigInt(code);
+    const mask=(1n<<BigInt(2*ticks))-1n;
+    let state=cmd,prefix="";
+    for(let j=tape.length-1;j>=0;j--){
+      let y=state<<1n;
+      for(let i=0;i<ticks;i++)y^=(y>>1n)|(y>>2n);
+      const bit=Number(y&1n)^tape[j];
+      prefix=bit+prefix;
+      state=((state<<1n)|BigInt(bit))&mask;
+    }
+    tape=prefix+[...cmd.toString(2).padStart(width,"0")].reverse().join("");
+  }
+  return tape;
+}

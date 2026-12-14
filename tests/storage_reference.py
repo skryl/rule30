@@ -1,4 +1,5 @@
 """Check every displayed window in the readback demos with an independent encoding."""
+from functools import cache
 import json
 from pathlib import Path
 import sys
@@ -16,6 +17,14 @@ from rule30 import Row
 from wire import B
 
 
+@cache
+def branch_prefix():
+    from fork_loop import ForkCompiler
+    c = ForkCompiler(30+4*333+640)
+    return f"{c.source([], 0):0{c.width}b}"
+
+
+@cache
 def expected(mode, word, state):
     if mode == "store":
         text, address = word.split("/")
@@ -151,6 +160,37 @@ def expected(mode, word, state):
         from polynomial_latch import assemble
         x, _, end, _ = assemble(product(word, word), 40)
         return Row(f"{x:0{2*end+8}b}"[::-1], -end-6)
+    if mode in ("watch", "watchgate"):
+        import watched
+        v = int(word, 16)
+        n = 4*len(word)
+        if mode == "watchgate":
+            n, v = 52, watched.gate(v, state//2, state%2)
+        return Row("00"+watched.cells(v, n), 0, watched.WALL[::-1])
+    if mode == "sensor":
+        from sensor_orbit import SensorCompiler
+        c = SensorCompiler(373*20+600)
+        return Row(f"{c.left(state):0{c.width}b}" + "1010" + word, 1-c.width)
+    if mode == "fork":
+        controller = branch_prefix()
+        input_bits = f"{5128+16*int(word, 2):013b}"[::-1]
+        return Row(controller+input_bits, 11-len(controller))
+    if mode == "fresh":
+        import fresh
+        return Row("0", 0, f"{fresh.DRIVE:019b}")
+    if mode == "couple":
+        import recurrent_couple
+        return recurrent_couple.seed(f"{state:02b}", word.split("/"))
+    if mode == "echo":
+        import echo_path
+        return echo_path.window(divmod(state, 2), list(map(echo_path.table, word.split("/"))))
+    if mode == "boundary":
+        from packet_diagonal import seed
+        first, *cycle = map(int, word)
+        body = f"{seed(state, [first]):0460b}"[::-1]
+        length = 456*len(word)
+        tail = seed(0, cycle+[first]) % (1 << length)
+        return Row(body, -460, f"{tail:0{length}b}")
     raise ValueError(mode)
 
 

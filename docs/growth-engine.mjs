@@ -1,8 +1,9 @@
+import {monitorModes,canChange,monitorBuilders} from "./monitors.mjs";
 // Local samples come from one Rule 30 trajectory for each seed. The
 // descriptions of computed values and the checks do not drive the evolution.
 import {GATES,row} from "./engine.mjs";
 import {packedOrbit} from "./weighted-engine.mjs";
-import {point,finish} from "./program-trace.mjs";
+import {point,finish,invertCommands} from "./program-trace.mjs";
 import {bankReplay} from "./collision-bank.mjs";
 import {rayOrbit} from "./ray.mjs";
 import {retainedReplay} from "./retained.mjs";
@@ -12,6 +13,7 @@ import * as data from "./growth-data.mjs";
 
 export const growth={
   grow:["Growing word","1023","Digits",8,7],
+  ...monitorModes,
   append:["Growing archive","1_0","Symbols",0],
   retain:["Retained pair","10000","AXYTR",0],
   fuse:["Computed enable","000/001/010/111","Triples",0],
@@ -28,7 +30,7 @@ export const growth={
   trip:["Round trip","0","Distance",2,1],
   balance:["Zero alarm","+-","Signs",0],
 };
-export const diagnostics=["retain","fuse","append","marker","capture","edge","sweeps","dispatch","twice","wave","dual","rotor"];
+export const diagnostics=[...canChange,"retain","fuse","append","marker","capture","edge","sweeps","dispatch","twice","wave","dual","rotor"];
 const reverse=s=>[...s].reverse().join("");
 const bits=(v,n)=>v.toString(2).padStart(n,"0");
 const changes=(p,edit)=>p.flip?new Map([edit]):undefined;
@@ -166,23 +168,8 @@ function dispatch(p){
 }
 
 
-// Invert each instruction on the left, from its known command toward
-// decreasing sites. Only the cone used by the player needs to be synthesized.
 function tapePrefix(tape,pairs,commands,width,ticks){
-  const mask=(1n<<BigInt(2*ticks))-1n;
-  for(const pair of pairs.slice().reverse()){
-    const cmd=BigInt("0x"+commands[parseInt(pair,2)]);
-    let state=cmd,prefix="";
-    for(let j=tape.length-1;j>=0;j--){
-      let y=state<<1n;
-      for(let i=0;i<ticks;i++)y^=(y>>1n)|(y>>2n);
-      const bit=Number(y&1n)^tape[j];
-      prefix=bit+prefix;
-      state=((state<<1n)|BigInt(bit))&mask;
-    }
-    tape=prefix+reverse(bits(cmd,width));
-  }
-  return tape;
+  return invertCommands(tape,pairs.map(pair=>["0x"+commands[parseInt(pair,2)],width,ticks]));
 }
 function twice(p){
   const pairs=fields(p.word,2,5),left=tapePrefix(groundTape,pairs,data.twice,105,70);
@@ -405,7 +392,7 @@ function balance(p){
   return finish(sim,p,events,{span:76,hits,lead:T-26,center:()=>0});
 }
 
-export const builders={grow,retain,fuse,append,marker,capture,edge,sweeps,dispatch,twice,wave,dual,rotor,tables,trip,balance};
+export const builders={...monitorBuilders,grow,retain,fuse,append,marker,capture,edge,sweeps,dispatch,twice,wave,dual,rotor,tables,trip,balance};
 
 
 // Compact witnesses for the longer clock and array theorems.

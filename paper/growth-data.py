@@ -7,6 +7,12 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
 import capture
+import echo_path
+import fork_loop
+import packet_diagonal
+import recurrent_couple
+import sensor_orbit
+import watched
 import diagonal
 import nand_fuse
 import right_memory
@@ -48,7 +54,36 @@ def commands(book):
     return [f"{book[a, b]:x}" for a in (0, 1) for b in (0, 1)]
 
 
+def sensor(mode):
+    # 20 passes and a margin for the entire 381-cell detector.
+    c = sensor_orbit.SensorCompiler(373*20+600)
+    x = c.left(mode)
+    prefix = f"{x:0{c.width}b}"
+    watch = f"{c.path(x, mode) % 2**380:0380b}" + "1"
+    return prefix, watch
+
+
+def fork():
+    c = fork_loop.ForkCompiler(30+4*333+640)
+    return f"{c.source([], 0):0{c.width}b}"
+
+
+def packet(x, code):
+    # One 456-bit block in physical order. Only the first one uses x.
+    r = packet_diagonal.seed(x, [code])
+    return f"{r % 2**456:0456b}"[::-1]
+
+
 data = {
+    "watchWall": watched.WALL,
+    "watchOpcodes": watched.GATES,
+    "silent": sorted(watched.ZONE),
+    "sensor": [sensor(k) for k in range(2)],
+    "forkPrefix": fork(),
+    "couple": recurrent_couple._background(),
+    "echoCodes": echo_path.CODES,
+    "echoCommands": [list(echo_path._instructions([echo_path.table(f"{i:04b}")])) for i in range(16)],
+    "boundary": [[packet(x, i) for i in range(4)] for x in range(2)],
     "base": diagonal.BASE,
     "gates": diagonal.GATES,
     "fusePackets": [nand_fuse._packet("triples", f"{v:03b}") for v in range(8)],

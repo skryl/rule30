@@ -389,17 +389,31 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),16);
+    assert.equal(await page.locator("#c-mode option").count(),24);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
     for(const [mode,t,normal,flipped] of [
+      ["fresh",281,"0101","0011"],["couple",468,"10","01"],["boundary",314,"1","0"],["echo",92,"10","11"],
       ["edge",22,"0","1"],["append",7128,"0","1"],["retain",512,"010","000"],
       ["fuse",289,"011","001"],["marker",13500,"001","101"],["capture",19266,"1","0"],
       ["dispatch",160,"00","11"],["sweeps",491,"0","1"],["twice",43,"10","01"],["wave",65,"11","10"],
       ["dual",475,"10","00"],["rotor",8190,"101","010"]]){
       await selectProgram(mode,t,normal);await click("#c-flip");await time(t);await at("#c-value",flipped);
     }
+    await selectProgram("watch",240,"01");
+    await at("#c-live .row span","First match at tick 240");
+    await click('[data-pass="12"]');await time(12);await at("#c-inspect","Tick 12 ↗");
+    await click('[data-pass="124"]');await time(124);await at('[data-pass="124"]',"99");
+    await click("#c-flip");await time(140);await at("#c-live .row span","Silent forever from tick 140");
+    await at('[data-pass="124"]',"59");
+    await click('.revisit-list a[href*="882A2"]');await time(72);await at("#c-live .row span","Silent forever from tick 72");
+    await selectProgram("watchgate",52,"01");await page.selectOption("#c-state","3");await time(52);
+    assert.match(await page.textContent("#c-live .row span"),/^Silent forever/);
+    await selectProgram("fork",44,"1");await setTick(377);await at("#c-value","0");
+    await selectProgram("sensor",5228,"1");await at("#c-live .row span","1 report");
+    await click('[data-pass="379"]');await time(379);await at("#c-value","0");
+    await page.selectOption("#c-state","0");await at("#c-value","1");
     await selectProgram("balance",18873,"0");await action("next");await time(18890);
     await selectProgram("tables",5604,"10");
     await selectProgram("trip",3910,"1");await page.selectOption("#c-state","0");await at("#c-value","0");
@@ -410,9 +424,13 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),85);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),93);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
+      "circuits?demo=growth&mode=watch&word=71A09&t=240",
+      "circuits?demo=growth&mode=sensor&t=5228",
+      "circuits?demo=growth&mode=echo&t=92",
+      "circuits?demo=growth&mode=fresh&flip=1&t=281",
       "circuits?demo=growth&mode=retain&flip=1&t=620",
       "circuits?demo=growth&mode=append&word=1&t=5000",
       "circuits?demo=growth&mode=sweeps&t=491",
@@ -477,7 +495,7 @@ async function run() {
     await time(316);
     await at("#letters","RULE 30");
     assert.deepEqual(errors,[]);
-    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes, 38 readback and growing-memory circuits and six viewport widths at "+base);
+    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes, 46 readback and growing-memory circuits and six viewport widths at "+base);
   } finally {
     await browser.close();
     server?.close();

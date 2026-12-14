@@ -132,3 +132,20 @@
 @media(min-width:1041px) and (max-width:1180px){
   .experiment-links a{padding:9px 6px;font-size:12px}
 }
+#c-live{padding:17px 22px 18px;border-top:1px solid var(--line);font:13px var(--mono);color:var(--aqua)}
+#c-live h3 b{color:var(--accent);margin-left:6px;font:17px var(--mono)}
+#c-live .row{gap:8px 20px;flex-wrap:wrap}
+#c-live small{color:var(--muted);font-size:12px;line-height:1.5}
+.byte-grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin:12px 0}
+.byte-grid button{min-width:0;padding:7px 0;font:14px var(--mono);color:#667780;border:1px solid var(--line);border-radius:5px}
+.byte-grid .read{color:var(--aqua);background:#142d2e}
+.byte-grid .marked{background:#30263e;color:var(--purple);border-color:var(--purple)}
+.byte-grid :is(button:hover,[aria-current=step]){color:var(--accent);border-color:var(--accent)}
+.byte-grid.sensor-grid{grid-template-columns:repeat(20,1fr)}
+@media(max-width:730px){
+  #c-live{padding:14px}
+  .byte-grid,.byte-grid.sensor-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+  .byte-grid button{font-size:13px}
+}
+@media(max-width:389px){.byte-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:640px){.clocks.long-input #c-program{flex-basis:100%}}

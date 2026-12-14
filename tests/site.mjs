@@ -698,7 +698,62 @@ for(const [mode,word] of [["grow","-1"],["edge","10"],["append","1|"],["dual","1
   ["retain","0102"],["rotor","111101"],["dispatch","11/0"],["sweeps","01/10/1"],["tables","1/1/00/1"]])
   assert.throws(()=>storageRun(null,{mode,word}));
 
+// The stop time is determined by the first pair match, even when the
+// physical seed extends the word during the computation.
+for(const [word,flip,first,locked] of [
+  ["71A09",false,240,null],["71A09",true,null,140],["882A2",false,null,72],
+  ["88AA2",false,108,null],["52",false,null,0],["4",false,4,null]
+]){
+  const s=replayStorage({mode:"watch",word,flip});
+  assert.equal(s.first,first);
+  assert.equal(s.locked,locked);
+  assert.equal(Array.from({length:s.end+1},(_,i)=>s.read(i,0,2)).indexOf("01"),first??-1);
+}
+for(let op=0;op<16;op++)for(let state=0;state<4;state++){
+  const s=replayStorage({mode:"watchgate",word:op.toString(16),state});
+  const result=(op>>((state>>1)+2*(state&1)))&1;
+  assert.equal(s.first,result?52:null);
+  if(!result)assert(s.locked!==null&&s.locked<=20);
+}
+for(const state of [0,1]){
+  const s=replayStorage({mode:"sensor",state});
+  assert.equal(s.visits.map(e=>e.q).join(""),state?"00000000000000111111":"01100000010101111100");
+  assert.equal(s.hits[0],state?5228:379);
+  for(const word of ["1","0132","33","10012011"]){
+    for(const flip of [false,true]){
+      const z=replayStorage({mode:"boundary",state,word,flip});
+      for(const [i,e] of z.edges.entries())if(i){
+        const prev=z.edges[i-1];
+        assert.equal(e.reg,(prev.d>>(prev.reg^(flip&&i===1)))&1);
+        if(i>=2)assert.equal(e.j-prev.j,228+4*(prev.reg-e.reg));
+      }
+    }
+  }
+}
+for(let v=0;v<16;v++){
+  const word=v.toString(2).padStart(4,"0");
+  const s=replayStorage({mode:"fork",word});
+  assert.equal(s.events[1].value,String(+(v!==15)));
+  for(let state=0;state<4;state++)for(const flip of [false,true]){
+    const u=replayStorage({mode:"echo",word,state,flip});
+    const bit=+(state!==3)^flip;
+    assert.equal(u.routes[0].next,word.slice(2*bit,2*bit+2));
+  }
+}
+for(let state=0;state<4;state++)for(const flip of [false,true]){
+  replayStorage({mode:"couple",state,word:"111/000/101/010/011",flip});
+  const s=replayStorage({mode:"echo",state,word:"0011/0111/1011/1100/0011/0111/1011/1100",flip});
+  if(!flip&&state===0)assert.equal(new Set(s.routes.map(e=>e.pair)).size,4);
+}
+for(const flip of [false,true]){
+  const s=replayStorage({mode:"fresh",word:"8",flip});
+  assert.equal(s.rounds.map(r=>r.changed).join(""),flip?"YTYTYTYT":"TYTYTYTY");
+}
+for(const [mode,word] of [["watch","G"],["watchgate","A0"],["sensor","12"],["fork","100"],
+  ["couple","01"],["echo","001"],["fresh","0"],["boundary","4"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);
-console.log("All 38 memory and readback circuits agree with independent physical replays on "+memories.length+" rows");
+console.log("All 46 memory and readback circuits agree with independent physical replays on "+memories.length+" rows");
