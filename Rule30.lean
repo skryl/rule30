@@ -293,3 +293,4 @@ import Rule30.ForwardWall
 import Rule30.Quad.GliderRhythmRun
 import Rule30.TransitLinkLimit
 import Rule30.MotorTripleEdit
+import Rule30.WatchHeadSplitExample
