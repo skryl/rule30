@@ -1,0 +1,58 @@
+\chapter{deadline}{A LIMIT ON THE DETECTOR}{Can a first hit take arbitrarily long?}
+For the \readat{watch}{hexadecimal machine}, the answer is \textbf{no}. This is true even if we drop the constraint that the input is a finite word.
+
+\aside{\textbf{Theorem.} At every site $i\le 0$ use bit $i\bmod 7$ of \code{0010011}, indexed from zero. Leave the entire right half arbitrary. If \code{01} ever occurs at sites 0 and 1, its first occurrence is strictly before $D=4\cdot123^{87}$ ticks.}
+
+The bound is large and need not be sharp. Its independence from the input is what matters. Inspecting just the first $D$ cells of the right half determines the answer. Any effective reduction from universal halting to this particular alarm would decide the halting problem.
+
+\sectiontitle{What preserves a delay?}
+Consider first a finite word $x$ beginning at site 1, low bit first. This includes the previous encoding, which begins at site 2 and gives $x=2w$. An odd $x$ reports immediately. For even $x$, four silent ticks advance the word to $F(x)$ by applying
+\[
+ x\gets (2x+c)\ \mathrm{XOR}\ (x\ \mathrm{OR}\ \lfloor x/2\rfloor)
+ \qquad\text{for }c=0,1,1,1.
+\]
+Prepend the block \code{0100110} by writing $B(x)=50+128x$. If $x$ is even, $F(B(x))=B(F(x))$. If $x$ is odd, the first seven bits of $F(B(x))$ represent 90 instead of 50.
+
+\sectiontitle{Keep track of the original blocks}
+Begin with $d$ blocks and a payload $x$. At each pass replace $x$ by $G(x)$, defined as $F(x)$ for even $x$ and $F(B(x))$ for odd $x$. Each odd visit consumes one original block or reports if none remain. Newly formed blocks are part of the payload. The $(d+1)$st odd visit, if it exists, gives the first hit.
+
+\trial{Example}Use payload \code{F4AB6C27B06EEE27}. For $d=0,\ldots,12$ the first reports, in order, are
+\[
+ 0,\ 32,\ 76,\ 128,\ 180,\ 232,\ 284,\ 336,\ 388,\ 440,\ 492,\ 536,\ 580 .
+\]
+For every $d\ge13$ this payload stays silent forever. The \readat{ranks}{two rank functions} on the next page give a uniform bound across all payloads.
+
+\evidence{\notes{WATCH_DEADLINE}{Proof and reproduction}\quad\source{WatchDescent}{Odd visits}\quad
+\source{WatchWitness}{threshold}\quad\source{WatchBound}{deadline, finite\_prefix}\\
+\growlab{watch\&word=7A55B613D8377713B264C993264C993264C99\&t=580}{12 blocks}\quad
+\growlab{watch\&word=3D2ADB09EC1BBB89D93264C993264C993264C99\&t=604}{13 blocks}}
+
+\chapter{ranks}{A PROOF FOR EVERY RIGHT HALF}{Two finite tables bound the first hit}
+Each table reads low bits of a word and returns a nonnegative integer. Write $[E]$ for 1 when $E$ holds and 0 otherwise. The following properties are checked by the Lean kernel for every word.
+
+\trial{Budget}The first function $R$ is at most 87. It satisfies
+\[
+          R(x)\ \ge\ [x\text{ odd}]+R(G(x)).
+\]
+Summing along the orbit of $G$ bounds the total number of odd visits by 87. A reporting word has fewer than 87 leading copies of $B$, since 87 copies would require 88 odd visits. This holds at every pass before the first hit.
+
+\trial{Pace}The second function $P$ is at most 122 and positive on odd words. For even $x$ with $P(F(x))>0$ it satisfies
+\[
+          P(x)\ \ge\ [x\bmod128\ne50]+P(F(x)).
+\]
+Working backwards from a hit, every earlier pass has positive $P$. Removing a leading block from a reporting word also gives a reporting word, by the odd-visit description.
+
+\sectiontitle{A strictly decreasing score}
+Write $P(x)$ as the leading digit of a base-123 integer with 87 digits. While $x$ begins with $B$, remove one block and write the rank of the remaining word as the next digit. Fill unused places with zeros. On any run leading to a hit, this score strictly decreases on every silent pass.
+
+\trial{No block}The leading digit drops. All lower digits together are worth less than one unit at this position.
+\trial{A block followed by an even word}The leading digit cannot increase. The block survives. Induction on the remaining places gives a strict drop below it.
+\trial{A block followed by an odd word}The leading digit cannot increase. The new prefix is 90. The old lower part was positive and now becomes zero.
+
+The score remains positive at the hit. There are fewer than $123^{87}$ passes. For an infinite right half, truncate beyond the cones of a proposed hit and of all ticks before $D$. The finite bound gives a hit before $D$ that transfers back to the original row.
+
+\aside{\textbf{How the lab proves silence.} A single pass without a decrease rules out every future hit. On \code{882A2} this happens at tick 68. The two prefix trees read at most 71 and 43 bits respectively. The computations verify inequalities, and induction extends them to unbounded time.}
+
+\evidence{\source{WatchDeadline}{decrease}\quad\source{WatchWindow}{absolute}\quad
+\source{WatchTreePace}{Pace}\quad\source{WatchCertificate/Root}{Budget}\quad
+\source{WatchDecide}{valid}\quad\growlab{watch\&word=882A2\&t=68}{Try the test}}

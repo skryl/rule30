@@ -1,6 +1,6 @@
 # VI. Scans and transformations
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 84](https://rule30.computer/rule30-computer.pdf#page=84) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 92](https://rule30.computer/rule30-computer.pdf#page=92) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## How a scan uses the previous answer
 

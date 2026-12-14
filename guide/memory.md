@@ -4,6 +4,18 @@
 
 ## Choosing where to write
 
+**[Write a bit that selects the next destination](../WATCH_HEAD_PIPE.md).**
+Every 512 ticks a circuit changes one bit in each of two pairs.
+The bit just written in the first pair selects a target in the
+second pair on the next sweep. A gate also controls the rate
+of an unbounded carry scan.
+
+Two other readers pass a computed command along a tape. A
+[one-bit accumulator](../QUAD_COURIER.md) reads its own write
+on the next tick. In a [two-bit stream](../TRANSIT_STREAM.md),
+the last two writes select an operation on a fresh pair. Both
+preserve the unread tape while moving away from earlier records.
+
 **[Choose the destination with a NAND](../WATCH_HEAD_ROUTE.md).**
 [Run 11/01](https://rule30.computer/#circuits?demo=growth&mode=routed&t=2048).
 The command 11 complements Y. Change it to 10 and the write goes to Z.

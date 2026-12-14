@@ -1,0 +1,64 @@
+\chapter{nextwrite}{COMPUTED ADDRESSES}{Which record changes next?}
+A written value can be the address for a later write. Follow two pairs of records, $Y,Z$ and $U,V$. The first pair supplies the address. The second pair receives the write. Both pairs keep the unselected value.
+
+\sectiontitle{One sweep takes 512 ticks}
+At tick $t$, ray $j$ means the cell at site $t+j$. Put $A,Y,Z,U,V,R,T$ on rays $4,3,2,1,0,-1,-2$ respectively. Each bit may be chosen independently. A fixed program sits on the next 46 rays to the right. It returns every sweep. The cells below ray $-2$ can hold arbitrary data.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Old $A$ & First write & Bit $B$ used as address & Next $A$\\
+\midrule
+0 & Complement $Y$ & $Z$ & 1\\
+1 & Complement $Z$ & $Y$ & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+On the same sweep, complement $V$ if $B=0$ and $U$ if $B=1$. Since $A$ alternates, the bit retained in the first pair is \emph{exactly the bit written on the preceding sweep}. Changing that bit alone in a diagnostic copy exchanges the next two destinations for every initial $U,V$.
+
+\sectiontitle{Trace two new operands}
+Start with $A=U=R=0$ and $V=1$. Denote the values after one sweep by subscripts.
+\trial{Tick 512}The circuit has written $Y_1=\neg Y$ and $U_1=V_1=Z$. The old $Z$ survives.
+\trial{Tick 1,024}The value $Y_1$ chooses which of $U_1,V_1$ changes. Both earlier operands influence what follows.
+\trial{Tick 2,048}The gate has put $\neg Y_1\lor U_1=Y\lor Z$ into $R$. The five higher bits and their program have returned.
+
+\sectiontitle{What changes at great depth?}
+That result controls the rate of a carry scan. With the lower region initialized as a count, every 4,096 ticks it advances twice for input \code{00} and once otherwise. The proof covers all digits beyond the carry. The data used for the rate choice repeat. A harder target is to let a digit reached by the scan itself redirect the next operation.
+
+\evidence{\notes{WATCH_HEAD_PIPE}{Layout and replay}\quad\source{WatchHeadPipe}{HeadPipe.transition}\quad
+\source{WatchHeadPipeCounter}{controlled, ripple}\\
+\growlab{routed\&t=2063}{Related two-record readback}\quad\source{WatchHeadRouteRound}{Config.repeat}}
+
+\chapter{courier}{MOVING GATES}{How a write becomes an instruction}
+Two different readers execute a series of decisions. Each leaves the rest of the input ready for the next step, whichever command was just computed. The challenge is to bring a reader back to a record that it has passed.
+
+\sectiontitle{One bit carried between instructions}
+A NOR of two cells initializes an accumulator $q$. A moving marker holds that bit and 45 other fixed bits. Each instruction has three data bits $b,c,d$ in a block of 48 cells. The marker writes $w=d\oplus q$. On the very next tick a Rule 30 gate reads that literal write to compute
+\[
+                 q'= b\oplus(c\lor w).
+\]
+The 46-cell marker is restored with the new bit. A step takes 33 ticks. Here is one ordinary run, starting with both NOR inputs zero.
+\begin{center}
+\begin{tabular*}{.82\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Instruction & $bcd$ & Incoming $q$ & Write $w$ & Next $q$\\
+\midrule
+0 & \code{001} & 1 & 0 & 0\\
+1 & \code{000} & 0 & 0 & 0\\
+2 & \code{011} & 0 & 1 & 1\\
+3 & \code{100} & 1 & 1 & 0\\
+4 & \code{001} & 0 & 1 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Instruction 2 sets the accumulator to 1 regardless of its old value. Other triples can keep, invert or clear it. An arbitrary finite list fits between the same period-12,926 left tail and a blank right tail. After the list the last answer keeps traveling.
+
+\sectiontitle{Two written bits become a command}
+Another layout starts a step at site $-3k$ at tick $4k$. The command is $U,V$. The next pair $B,C$ becomes
+\[
+ B'=B\oplus(C\land(U\lor V)),\qquad C'=C\oplus U.
+\]
+Command \code{00} keeps both bits. Command \code{01} uses $C$ to control a flip of $B$. Both commands starting with 1 increment the pair modulo four. The written pair takes over as command on the next step. A fixed period-123 background supplies records \code{11} after the finite input ends. Only the current command continues to change.
+
+\evidence{\notes{QUAD_COURIER}{Accumulator}\quad\source{Quad/GliderReads}{Courier.forever}\quad
+\notes{TRANSIT_STREAM}{Two-bit stream}\quad\source{TransitStreamMachine}{Code.machine}}

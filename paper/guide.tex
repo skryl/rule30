@@ -11,7 +11,7 @@
 \sectiontitle{What works now}
 One register runs all 16 Boolean gates. A second runs \readat{dfa}{any four-state automaton}. Other layouts evaluate Boolean formulas, compare unbounded lengths and use a written bit as a memory address.
 
-A \readat{watch}{growing word} has an exact stop test. A \readat{shuttle}{stored bit can direct later gates} indefinitely. A separate \readat{deep}{reader can reach deeper data} when prepared for a pair of histories. We still need one program to choose and reuse its growing storage through arbitrarily many steps.
+A \readat{borrow}{zero test on one register} controls a write on a second. A separate \readat{steer}{growing word} decides when its reader turns back. For another word we can now prove a \readat{deadline}{uniform limit on the first alarm}. We still need the updated data to direct arbitrarily many new instructions.
 
 \sectiontitle{Where to start}
 For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
@@ -112,6 +112,8 @@ Select a chapter to open it. The \readat{guide2}{next page} covers timing, growi
 \jump{ribbon}{A distant bit controls a reversible gate}
 \jump{record}{Two stored answers meet}
 \jump{reach}{A bit returns across a long delay}
+\jump{nextwrite}{The next address comes from a write}
+\jump{courier}{A write becomes an instruction}
 \topic{Continue reading}
 \jump{guide2}{Timing and growing storage}
 \jump{coverage}{What one orbit can supply}
@@ -130,7 +132,7 @@ Each page links to a proof, derivation or replay. Search programs find candidate
 \chapter{guide2}{CONTENTS \quad / \quad 2 OF 2}{From timing to unbounded storage}
 The \readat{guide}{first page of the guide} covers programs and circuits. Here the question is whether the same input can keep working as the computation grows.
 \par\begingroup
-\setlength{\parskip}{2.2pt}
+\setlength{\parskip}{1.5pt}
 \small
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{IV\quad Timing and arithmetic}
@@ -150,6 +152,8 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{mixer}{Three commands and a lasting alarm}
 \jump{compare}{Compare two unbounded lengths}
 \jump{decrement}{Reusing a count for subtraction}
+\jump{walk}{A counter that reverses itself}
+\jump{borrow}{A zero flag controls a second register}
 \topic{V\quad Growing storage}
 \jump{17}{An unbounded sequence of digits}
 \jump{depth}{A carry changes two decisions}
@@ -157,16 +161,20 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{archive}{Preserving old computations}
 \jump{append}{Allocation and parallel rereading}
 \jump{array}{Old gates beside new pairs}
+\jump{remember}{Reading all earlier writes again}
+\jump{steer}{A growing word turns the reader}
 \jump{transducer}{The diagonal tape}
+\jump{stock}{A word that grows on each scan}
+\jump{edge}{Choose a new block with a gate}
 \end{minipage}\hfill
 \begin{minipage}[t]{.49\linewidth}
 \topic{V\quad Growing storage, continued}
-\jump{stock}{A word that grows on each scan}
-\jump{edge}{Choose a new block with a gate}
 \jump{boundary}{Read a moving boundary}
 \jump{fresh}{First writes and later decisions}
-\jump{watch}{A stop test with no deadline}
+\jump{watch}{Testing a growing word on every tick}
 \jump{exit}{A report at 108 or never}
+\jump{deadline}{Can a first hit take arbitrarily long?}
+\jump{ranks}{Two tables bound the first hit}
 \jump{actions}{Give a word a control program}
 \jump{scanner}{The scanner and its memory}
 \jump{writing}{Write a gate at a fixed station}
@@ -185,6 +193,8 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{coverage}{What can one orbit supply?}
 \jump{periods}{How quickly can periods double?}
 \jump{cost}{How much space does coverage take?}
+\jump{fourlogic}{Exactly 32,768 four-bit programs}
+\jump{blocks}{What can a command remember?}
 \topic{VII\quad Paths to universality}
 \jump{limits}{Which shortcuts are ruled out?}
 \jump{tags}{Cyclic tags and the next pass}

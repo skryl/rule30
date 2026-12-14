@@ -1,4 +1,4 @@
-\chapter{watch}{A GROWING MACHINE}{A stop test with no deadline}
+\chapter{watch}{A GROWING MACHINE}{Testing a growing word on every tick}
 Watch just two sites, 0 and 1, on every tick. Call the first occurrence of \code{01} a report. Can we grow memory and run a computation until this happens, even if it never happens? A specific hexadecimal rewrite rule gives an exact example.
 
 \sectiontitle{Encode the word}
@@ -18,7 +18,7 @@ This is true exactly for low digit \code{4}, \code{8} or \code{C}. During the fo
 \sectiontitle{Why the first hit is exact}
 On every miss, the \emph{whole physical row} four ticks later is the original encoding of the new word. This allows induction through any number of misses. If $n$ is the first index of a matching word, counting the initial word as zero, the first physical report is at $4(n+1)$. If there is no such index, the detector stays silent forever.
 
-\aside{\textbf{What remains open?} This is a concrete simulation of one growing word machine. We know precisely what each check means. We do not yet know how to encode a universal program in its initial word.}
+\aside{\textbf{A limit on this test.} The word can grow forever. Yet the \readat{deadline}{first hit has a uniform bound} for every input. A different observation or left controller would be required for universal halting.}
 
 \evidence{\growlab{watch\&t=240}{Run the detector}\quad\notes{WATCHED}{Rewrite tables and examples}\quad
 \source{WatchedTable}{Table.correct}\quad\source{WatchedPass}{first\_iff}}

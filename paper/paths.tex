@@ -4,7 +4,7 @@ The limits below apply to precise choices of detector, layout or abstract update
 \sectiontitle{An alarm can be too simple}
 On a finite patch between periodic tails, eventual occurrence of a single 0, a single 1 or the pair \code{11} at prescribed sites is decidable. Each has a computable deadline. Simulate through it and a miss is a permanent miss. This rules out those detectors for recognizing arbitrary halting computations.
 
-Location matters. Looking for \code{00} anywhere in three adjacent cells is also decidable. The same holds for \code{01} or \code{10} anywhere in four. These bounds leave one prescribed pair open for \code{00}, \code{01} and \code{10}. The \readat{watch}{word machine} uses exactly one such pair. An alternating left tail rules out every fixed finite marker for this goal, since each fixed window eventually freezes with a computable bound.
+Location matters. Looking for \code{00} anywhere in three adjacent cells is decidable, as is \code{01} or \code{10} anywhere in four. At one prescribed pair these patterns remain open in general. For \code{01} on the \readat{deadline}{Watched left half}, every first hit is uniformly bounded. An alternating left tail rules out every fixed finite marker, since each fixed window eventually freezes with a computable bound.
 
 \sectiontitle{More cells can still leave a finite problem}
 \trial{Watch only the edges}A finite-state observer confined to the two exterior regions moving out at full speed has a computably finite set of views for each seed. The growing interior is essential to escape this bound.
@@ -44,7 +44,7 @@ Input & Padded output & Next phase & Fired this pass?\\
 The middle two outputs agree, so reading only the final queue loses the halt signal. Lean proves this pass specification and the equivalence of eventual firing for any source program. The reduction from Turing machines is an external theorem.
 
 \sectiontitle{Missing physical construction}
-The \readat{sweeps}{repeated sweeps} consume actual prior writes. The \readat{append}{archive} supplies new locations. To implement a tag pass, make the next bit and phase choose the correct appendant, skip padding and mark the new end. Test expansion first with $0\mapsto01,\ 1\mapsto10$. Then implement the universal table and preserve every marked event.
+The \readat{courier}{moving gate} passes on the value it just wrote. The \readat{remember}{archive} supplies new locations. Make each bit and phase choose the correct appendant, skip padding and mark the new end. Test expansion first with $0\mapsto01,\ 1\mapsto10$. Feed that output into another pass. Then implement the universal table and preserve every marked event.
 
 \evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
@@ -69,8 +69,8 @@ Decrement $c$, target $q$, if $c>0$ & $c\gets c-1$ & $q$\\
 \end{center}
 A missing instruction halts. The direction of the branch matters for this minimal instruction set. Use a compiler from a fixed universal machine to the chosen semantics. A proof of undecidability by itself would leave the required translation unspecified.
 
-\trial{Already available}The \readat{11}{countdown} detects zero as it consumes the count. The \readat{coupled}{coupled registers} update numbers conditionally, modulo four. The \readat{signed}{signed register} increments without a width limit.
-\trial{Next experiment}Store two numbers and transfer units from one to the other until the first is zero. Reverse the roles and repeat on the same run. Show that the unused value survives a test. Then allow independent growth and let a stored program choose both branch targets.
+\trial{Already available}A \readat{borrow}{zero flag on one word} selects the operation on another at arbitrary widths. Later passes replay the same subtraction. An independent \readat{walk}{unbounded signed counter} reverses its direction on a four-step schedule.
+\trial{Next experiment}Make the next instruction consume the updated words. Transfer units until one register reaches zero, reverse the roles and repeat. Then allow independent growth and let the zero flag direct the program.
 
 \sectiontitle{C \quad Search for a solution to an equation}
 By the Davis--Putnam--Robinson--Matiyasevich theorem, for a suitable fixed integer polynomial $P$, a halting problem can be written as
@@ -90,8 +90,8 @@ The \readat{alarm}{polynomial alarm} checks any supplied tuple. This gives a fam
 The first three routes start with a known model of computation. Two further routes start with the structures that Rule 30 already provides. A complete construction along \emph{one} route would suffice.
 
 \sectiontitle{D \quad Program a growing word}
-The \readat{watch}{hexadecimal machine} expands and has a continuous detector. In a second layout \readat{relaychain}{one gate writes the next command bit}. A \readat{mixer}{stationary alarm} can remember a positive sample.
-\trial{Next experiment}Make the changing interior supply the next operation without an advance list of operands. Prove it implements a universal transition and reports exactly a source halt.
+The \readat{deadline}{hexadecimal alarm} has a uniform deadline. Its right half alone cannot encode universal halting. A different \readat{steer}{growing word} already decides whether to send its reader back.
+\trial{Next experiment}Make a return launch the next operation. Preserve a decodable word on both branches. Prove that a fixed detector can distinguish a source halt from all intermediate decisions.
 
 \sectiontitle{E \quad Connect a sender, memory and a return path}
 A \readat{shuttle}{stored decision} can enable the next transfer indefinitely. A \readat{deep}{shared reader} can reach arbitrarily deep generated differences when prepared for a pair of histories.

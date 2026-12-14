@@ -1,6 +1,6 @@
 # V. Growing storage
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 61](https://rule30.computer/rule30-computer.pdf#page=61) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 65](https://rule30.computer/rule30-computer.pdf#page=65) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Adding digits and preserving old results
 
@@ -66,9 +66,15 @@ about repeated passes of a three-state transducer.
   At a checkpoint [every old low bit](../REREAD.md) feeds its own later gates.
   What gets added is still restricted to alternating zeros and padding.
 
-## A stop test on an indefinitely growing word
+## Two growing words and their stop tests
 
-Every four ticks Rule 30 rewrites a hexadecimal word
+A [moving reader](../QUICK_LIBRARY_STEER_WORD.md) checks seven bits,
+rewrites the entire growing word and steps one site to the right.
+When the test succeeds, the reader turns back. Changing just one
+cell 113 positions into the data can change the nineteenth decision
+from a return to permanent escape.
+
+In a different layout, every four ticks Rule 30 rewrites a hexadecimal word
 and checks its first digit. The first `01` at two stationary cells
 is the machine’s report. The word can keep growing forever.
 The [Lean proof](../WATCHED.md) covers every input and every live pass.
@@ -87,6 +93,14 @@ The two initial rows differ only at site 13. At tick 20 they differ
 only at site 33, twelve cells beyond the end of the initial input.
 The difference returns to site 13. Both runs use ordinary Rule 30.
 [Lean checks the entire rows](../Rule30/WatchedSwitch.lean).
+The new [score test](https://rule30.computer/#circuits?demo=growth&mode=watch&word=882A2&t=68)
+already certifies silence at tick 68, four ticks before the run enters
+the older silent set.
+
+An extra seven cells also change a long delay into permanent silence.
+With the same payload after [12 blocks](https://rule30.computer/#circuits?demo=growth&mode=watch&word=7A55B613D8377713B264C993264C993264C99&t=580)
+the first hit is at tick 580. After [13 blocks](https://rule30.computer/#circuits?demo=growth&mode=watch&word=3D2ADB09EC1BBB89D93264C993264C993264C99&t=604)
+the score stops decreasing at tick 604.
 
 For a longer example, [follow `71A09`](https://rule30.computer/#circuits?demo=growth&mode=watch&t=240).
 Two identical 15-byte runs precede the first report at tick 240.
@@ -218,7 +232,7 @@ value to site 29 at tick 3,037. A [368-tick selector](../QUAD_FUNNEL.md)
 uses its last answer to choose the next source. Its older records
 remain externally decodable.
 
-**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=81).**
+**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=89).**
 A [2,270-tick loop](../QUAD_SHUTTLE.md) stores a bit, resets every cell
 to its left, reloads the bit and uses it to control a NOR. The answer
 becomes the next stored bit. These steps repeat indefinitely. On the
@@ -229,7 +243,7 @@ operands as logical records chosen by the computation.
 The input `0010` selects B. Flip the record in a diagnostic copy to
 see A take its place.
 
-**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=82).**
+**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=90).**
 After one write and after three writes, the first 156 cells agree.
 The [same reader](../WATCH_RAY.md) can tell the two histories apart.
 One run first reports at tick 60,083. The other stays silent forever.

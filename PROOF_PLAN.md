@@ -2,16 +2,26 @@
 
 **Open problem.** Can one Rule 30 orbit repeatedly choose what to
 write, read what it wrote and retain the other records as its storage
-grows? The closest pieces include a [write that chooses another
-address](WATCH_HEAD_PIPE.md) and a [signed counter that can reverse
-itself](COMPASS_SWITCH.md). We still need an invariant for an entire
+grows? A [zero test on one register](FORWARD_BORROW.md) can now
+control another register. A [computed address](WATCH_HEAD_PIPE.md)
+feeds the next sweep. We still need an invariant for an entire
 computation of a universal machine.
 
-**One route ruled out.** The [hexadecimal word machine](WATCHED.md)
+**The next two tests.** For counters, make the second instruction
+consume the two updated words. A useful benchmark is to transfer a
+unit until the source register reaches zero, then exchange roles
+without resetting either register. For cyclic tags, let a head bit
+and phase choose an appendant. After one pass the resulting records
+must supply the input to the next pass, including zeros and gaps.
+
+**One detector ruled out.** The [hexadecimal word machine](WATCHED.md)
 can grow forever. Yet with its exact period-seven left half and
 stationary `01` at sites 0 and 1, [the first hit is uniformly
 bounded](WATCH_DEADLINE.md) for every right half, even an infinite
 one. Changing the word alone cannot implement arbitrary halting.
+A different [growing word](QUICK_LIBRARY_STEER_WORD.md) chooses
+when to turn a reader back toward a fixed comparison. Its reader
+can return once. A restart on the new data remains open.
 
 **Memory that is read and rewritten.** On one orbit a
 [carry scan](WATCH_HEAD_CONTACT.md) reaches an unbounded sequence
@@ -32,6 +42,10 @@ the next destination, while older writes stay unchanged. A separate
 the answer to write an adjacent target without damaging the unread
 suffix. Its next command is supplied in advance. The next test is
 to turn those updated targets into commands for a later pass.
+A [one-bit accumulator](QUAD_COURIER.md) and a
+[two-bit stream](TRANSIT_STREAM.md) carry fresh results to the
+next instruction while preserving the unread suffix. In both
+layouts the command passes each record just once.
 
 **A zero signal in either direction.** An [up/down register](COMPASS_DUPLEX.md)
 represents any signed integer. Every 310 ticks it takes one step.
@@ -39,8 +53,13 @@ The same eleven fixed sites signal zero whichever direction was
 selected initially. A [second register](COMPASS_SWITCH.md) can
 reverse its own direction. Parity and a stored bit control that
 decision. Its two reversals in four steps are periodic. A counter
-program still needs a branch on the full zero test, including all
-the high digits.
+program on this register still needs a branch on the full zero test.
+
+**Branch on the entire word.** An [arbitrary-width subtraction](FORWARD_BORROW.md)
+does use every digit. The zero flag for A decides whether to keep B
+or subtract one from it. A and B have independent widths, and the
+readings are serial. These are modular operations. Subsequent sweeps
+replay the same operation on the same inputs.
 
 **A test on the same register.** The [four-bit program](COMPASS_FOUR.md)
 with key `4111` also drives [an unbounded count](COMPASS_FOUR_COUNTER.md).
@@ -226,7 +245,7 @@ store.
 Our primary target is one complete pass over a cyclic tag tape.
 A pass can rebuild the queue from left to right. The active phase,
 the distinction between zero and padding, and every marked event must
-survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=92)
+survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=102)
 describes this route and four alternatives.
 
 | Part of the argument | Status |

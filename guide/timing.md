@@ -1,6 +1,6 @@
 # IV. Timing and arithmetic
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 45](https://rule30.computer/rule30-computer.pdf#page=45) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 47](https://rule30.computer/rule30-computer.pdf#page=47) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Counting with position and time
 
@@ -16,6 +16,12 @@ converts a delay into a fresh trit. With one fixed pair of follow-on
 packets, the zero case takes 432 ticks and the positive case takes 444.
 The test uses up the count. The input length determines when to sample.
 A separate layout emits one trit per unit of delay and finishes with zero.
+
+**Can one register direct another?** A [two-register branch](../FORWARD_BORROW.md)
+decrements A modulo its width. A physical bit records whether the
+original A was zero. On zero the circuit preserves every digit of B.
+Otherwise it decrements B modulo its own width. Both widths are
+arbitrary. Later passes repeat this calculation on the original operands.
 
 **Can it branch repeatedly?** A [loop of conditional tests](../BRANCHES.md)
 uses the last result to choose which of two polynomials to test. Any fixed

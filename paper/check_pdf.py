@@ -19,6 +19,20 @@ assert chapters == list(range(2, len(pdf) + 1)), "An extra page or a missing cha
 guide = {link["page"] for idx in (2, 3) for link in pdf[idx].get_links() if "page" in link}
 assert guide == set(range(1, len(pdf))), "Check the links on the reading guide"
 
+# Keep the short index and the PDF outline in sync as chapters are added.
+index = (root / "README.md").read_text()
+guides = re.findall(
+    r"^\| \[([IVX]+\. [^\]]+)\]\((guide/\w+\.md)\) .*?\| "
+    r"\[(\d+)\]\(https://rule30\.computer/rule30-computer\.pdf#page=(\d+)\) \|$",
+    index, re.M,
+)
+parts = [(title, str(n)) for level, title, n in pdf.get_toc() if level == 1 and n != 1]
+assert [(title, n) for title, _, _, n in guides] == parts, "README chapter index"
+for title, name, label, n in guides:
+    text = (root / name).read_text()
+    assert label == n and text.startswith(f"# {title}\n"), name
+    assert f"[Paper, p. {n}](https://rule30.computer/rule30-computer.pdf#page={n})" in text, name
+
 sources, demos = set(), set()
 for n, page in enumerate(pdf, start=1):
     text = page.get_text()

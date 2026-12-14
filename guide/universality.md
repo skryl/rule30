@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 91](https://rule30.computer/rule30-computer.pdf#page=91) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 101](https://rule30.computer/rule30-computer.pdf#page=101) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -10,19 +10,26 @@ sites must appear if and only if the simulated program halts.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=92).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=94)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=102).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=104)
 would settle the question.
 
 | Approach | What the construction still needs |
 | --- | --- |
 | [Cyclic tag systems](../PROOF_PLAN.md) | After reading and deleting the head, append the selected word and restore the representation of the queue. |
-| [Two counters](../COMPASS_SWITCH.md) | Update either unbounded count and branch on zero while preserving the other count. |
+| [Two counters](../FORWARD_BORROW.md) | Feed both updated registers into the next instruction and allow the program to increase either number without a width bound. |
 | [Arithmetic search](../Rule30/Diophantine.lean) | Enumerate candidate inputs and test the equation on each one in a single run. |
 | [Growing words](../WATCH_DEADLINE.md) | Change the observation or the controller, then prove that the new system can simulate a universal machine. |
 | [Recurrent memory](../QUAD_SHUTTLE.md) | Select, read and rewrite old records repeatedly while keeping all other data usable. |
 
 ## What can run repeatedly?
+
+The [two-register branch](../FORWARD_BORROW.md) tests the entire
+first word and chooses whether to change the second. It replays the
+same calculation on later sweeps. In another layout, a
+[signed counter](../COMPASS_SWITCH.md) operates on the updated value
+forever. Its directions repeat every four steps. Can a zero test
+on the updated counter itself determine the next instruction?
 
 A [two-record circuit](../WATCH_HEAD_ROUTE.md) computes which record
 to change. The next sweep uses the change and restores both records.

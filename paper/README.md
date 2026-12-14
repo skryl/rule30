@@ -18,10 +18,10 @@ the target and provides a two-page directory.
 | --- | --- |
 | Programs and finite control | `programs.tex`, `states.tex` |
 | Signals and feedback | `signals.tex`, `travel.tex` |
-| Memory and writes | `memory.tex`, `rewrites.tex`, `routing.tex` |
-| Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex` |
-| Growing storage | `growth.tex`, `expansion.tex`, `watched.tex`, `stations.tex` |
-| Scans and transformations | `scans.tex` |
+| Memory and writes | `memory.tex`, `rewrites.tex`, `routing.tex`, `decisions.tex` |
+| Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex`, `branches.tex` |
+| Growing storage | `growth.tex`, `access.tex`, `expansion.tex`, `watched.tex`, `deadline.tex`, `stations.tex` |
+| Scans and transformations | `scans.tex`, `bounds.tex` |
 | Five routes and shared proof obligations | `paths.tex` |
 
 Each chapter starts a page. A chapter ID links its entry in the guide to
@@ -85,7 +85,8 @@ Run `make site-storage` to regenerate the storage, memory, growth and
 controller tables in `docs/`. They hold initial conditions, compiler constants and
 tap positions. [four-data.py](four-data.py) packs the 48 initial program
 columns from the [Lean dictionary](../Rule30/CompassFourTable.lean).
+[watch-pace.py](watch-pace.py) shares equal subtrees of the [pace proof](../Rule30/WatchTreePace.lean) to certify silence from simulated passes.
 The browser computes the reported cells from the seed.
-`make site-check` compares 2,467 memory and readback rows against independent
+`make site-check` compares 2,559 memory and readback rows against independent
 Python encoders and the native orbit runner. Use `make site-browser` to
 test the controls and layout, then rebuild the offline copy as above.
