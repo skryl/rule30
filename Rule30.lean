@@ -227,3 +227,7 @@ import Rule30.Ring
 import Rule30.DuetDirect
 import Rule30.Quad.CommandRelayRepeat
 import Rule30.CompassRescan
+import Rule30.QuickLifetimeInput
+import Rule30.QuickLifetimeSampleInput
+import Rule30.WatchVaultDecisive
+import Rule30.Twin
