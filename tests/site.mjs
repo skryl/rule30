@@ -1,4 +1,5 @@
 // Run with node tests/site.mjs from the repository root. No browser required.
+import {loop} from "../docs/loop-engine.mjs";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {queue, branches} from "../docs/queue.mjs";
@@ -117,3 +118,21 @@ assert.equal(total,854);
 assert.throws(()=>queue(templates[1],"0100",1));
 assert.deepEqual(branches(templates[0],"101"),[0,1]);
 console.log("All "+checks.length+" queue traces match Python at "+total+" verified checkpoints and the extra samples");
+
+const loops=spawnSync(process.env.PYTHON??"python3",["-c",[
+  "import json, loop",
+  "for n in range(8):",
+  "    bits = format(n, '03b')",
+  "    for right in ['0','1','01','1011','1100101']:",
+  "        for flips in [[],[0],[17],[0,2,4,16,30]]:",
+  "            print(json.dumps([bits, right, flips, list(loop.replay(bits, 32, right, flips))]))"
+].join("\n")],{encoding:"utf8",maxBuffer:4000000});
+assert.equal(loops.status,0,loops.stderr);
+const runs=loops.stdout.trim().split("\n").map(line=>JSON.parse(line));
+for(const [bits,right,flips,events] of runs) {
+  const sim=loop(bits,32,right,flips);
+  assert.deepEqual(sim.events,events);
+  for(const e of events)assert.equal(sim.at(e.tick).bit,e.bit);
+}
+assert.equal(runs.length,160);
+console.log("Checked "+runs.length+" selector and feedback loop trajectories against Python");

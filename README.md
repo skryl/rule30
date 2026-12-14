@@ -8,6 +8,7 @@
 
 [Explore all 16 instructions](https://skryl.github.io/rule30/#instructions) ·
 [Try the other circuits](https://skryl.github.io/rule30/#experiments) ·
+[Follow the repeating bit](https://skryl.github.io/rule30/#feedback?demo=loop) ·
 [Run the feedback queue](https://skryl.github.io/rule30/#feedback) ·
 [Follow the proof checklist](https://skryl.github.io/rule30/#proof)
 

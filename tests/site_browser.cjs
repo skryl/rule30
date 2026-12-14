@@ -122,8 +122,17 @@ async function run() {
     await click("#limit");await time(2990);await at("#queue-match","≠ Expected 0 | 1111");
     await page.goto(copied);await time(576);await at("#read-raw","Direct read · 001");
     await page.goto(base+"#feedback?n=4&bits=invalid&flip=40");await at("#read-raw","11111 ⊕ 00000 = 11111");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),8);
-    const routes=["simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215","feedback?n=4&flip=3&t=230&strip=1","proof"];
+    await click('.feedback-tabs a[href*="demo=loop"]');
+    await at("#end","30");await setTick(6);await at("#loop-phase","Select");await at("#loop-value","1");
+    await click("#loop-c");await at("#loop-value","0");
+    await click("#loop-r");await at("#loop-value","1");
+    await page.selectOption("#loop-right","1011");await time(6);await at("#loop-value","1");
+    await click("#loop-flip");await time(8);await at("#loop-value","0");
+    await click("#loop-extend");await at("#end","54");await time(8);
+    await setTick(54);await at("#loop-value","0");
+    await click("#loop-flip");await at("#loop-value","1");
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),9);
+    const routes=["simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215","feedback?n=4&flip=3&t=230&strip=1","feedback?demo=loop&flip=1&t=10","proof"];
     for (const width of [320,390,680,768,1024,1440]) {
       await page.setViewportSize({width,height:820});
       for(const hash of routes) {

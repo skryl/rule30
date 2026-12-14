@@ -3,6 +3,7 @@ import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.
 import {roadmap, experiments, proof, programRevision} from "./research.mjs";
 
 import {feedback} from "./feedback.mjs";
+import {loopView} from "./loop.mjs";
 
 const modal=$("#modal"),main=$("#content");
 const defaults=[
@@ -113,7 +114,7 @@ function layout(s) {
       proof("Register","Register.computer")+proof("Commands","Commands.restore")+'</details>'+
       '<details><summary>Who stores the output?</summary><p>The program encodes a sequence of results. The page records B at each instruction boundary, taking the first bit of each byte as most significant. The register cannot consult that history.</p>'+
       '<p>In the print example, try changing A. The first character changes. Instruction 8 clears both bits, so later characters stay the same.</p>'+proof("Print","Serial.message",programRevision,56)+'</details></section></div>'+
-      '<div class="next"><div><h2>Can this run any program?</h2><p>Four register states and a fixed command stream give finite control. A separate <a class="source" href="#feedback">feedback experiment</a> reads its own writes for three rotations. Unbounded storage remains open.</p></div><a class="outline" href="#proof">See proof progress '+icon("arrow")+'</a></div>';
+      '<div class="next"><div><h2>Can this run any program?</h2><p>Four register states and a fixed command stream give finite control. A separate <a class="source" href="#feedback?demo=loop">one-bit loop</a> reads its own writes indefinitely. Unbounded storage remains open.</p></div><a class="outline" href="#proof">See proof progress '+icon("arrow")+'</a></div>';
 }
 function chunk(value) {
   const c=parseInt(value,2);
@@ -261,7 +262,7 @@ function gallery(params) {
   let gate=Number(params.get("gate")??6),s;
   try {s=experiment(key,input,gate);}catch(e){input=demo.bits;gate=6;s=experiment(key,input,gate);notice(e.message);}
   main.innerHTML=intro("Experiments","Explore separate Rule 30 constructions. Each has its own initial row and reader.",shareButton)+
-    '<div class="experiment-links">'+Object.entries(experiments).map(([k,m])=>'<a href="#experiments?demo='+k+'" '+(k===key?'aria-current="true"':'')+'>'+m.title+'</a>').join("")+'<a href="#feedback">Feedback queue →</a></div>'+
+    '<div class="experiment-links">'+Object.entries(experiments).map(([k,m])=>'<a href="#experiments?demo='+k+'" '+(k===key?'aria-current="true"':'')+'>'+m.title+'</a>').join("")+'<a href="#feedback?demo=loop">One-bit loop →</a><a href="#feedback">Feedback queue →</a></div>'+
     '<section class="bench demo"><div class="bar"><h2>'+demo.title+'</h2><form id="demo-input" class="row">'+
     (key==="unary"?'<label class="preset"><select id="fold" aria-label="Fold gate">'+GATES.map((g,i)=>'<option value="'+i+'" '+(i===gate?"selected":"")+'>'+g.hex+' · '+g.name+'</option>').join("")+'</select>'+icon("down",14)+'</label>':"")+
     '<label for="bits">'+(demo.label??"Input")+'</label><input id="bits" inputmode="numeric" maxlength="64" autocomplete="off" value="'+input+'"><button class="outline">Load</button></form></div>'+
@@ -283,8 +284,20 @@ function gallery(params) {
 }
 
 let current,templates;
+function feedbackTabs(loop) {
+  const links=document.createElement("div");
+  links.className="experiment-links feedback-tabs";
+  links.innerHTML='<a href="#feedback?demo=loop" '+(loop?'aria-current="page"':'')+'>One-bit loop</a>'+
+    '<a href="#feedback" '+(loop?'':'aria-current="page"')+'>NAND queue</a>';
+  $(".intro .actions",main).prepend(links);
+}
 async function loadFeedback(params) {
   const url=location.href;
+  if(params.get("demo")==="loop"){
+    player=loopView({main,params,share,navTo,shareButton,intro});
+    feedbackTabs(true);
+    return;
+  }
   try {
     if(!templates){
       main.innerHTML='<p class="intro" role="status">Loading the queue templates…</p>';
@@ -294,6 +307,7 @@ async function loadFeedback(params) {
     }
     if(location.href!==url)return;
     player=feedback({main,templates,params,go,share,navTo,shareButton,intro});
+    feedbackTabs(false);
   } catch(error) {
     if(location.href!==url)return;
     main.innerHTML='<div class="intro"><p role="alert">Could not load the queue. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30/blob/main/FEEDBACK.md">Read the experiment →</a></div>';

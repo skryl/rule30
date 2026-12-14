@@ -1,5 +1,7 @@
 # A one-bit loop that reads its own writes indefinitely
 
+[Replay the loop](https://skryl.github.io/rule30/#feedback?demo=loop) · [Flip the first write](https://skryl.github.io/rule30/#feedback?demo=loop&flip=0&t=8)
+
 Place the five cells `01RCD` at sites −2 through 2. Repeat `11100` to
 their left in increasing site order. Any right continuation works.
 
