@@ -89,3 +89,15 @@ import Rule30.CollisionChain
 import Rule30.Sequencer
 import Rule30.CheckedStrip
 import Rule30.AddressRead
+import Rule30.CollisionMemory
+import Rule30.CollisionDot
+import Rule30.NorRevisit
+import Rule30.NorSync
+import Rule30.TappedArray
+import Rule30.TappedSix
+import Rule30.TappedCPU
+import Rule30.TappedBorrow
+import Rule30.RecurrentReset
+import Rule30.TritProgram
+import Rule30.Crossing.BankContrast
+import Rule30.TwoBanksRead
