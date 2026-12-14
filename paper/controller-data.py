@@ -19,13 +19,47 @@ import sensor_synth
 import watch_program
 import watch_store
 import watch_load
+import watch_dual
+import watch_banks
+import watch_unary
+import watched
+import quad_station
+import radial_mux
+import quick_dispatch
+import switch_chain
 
 
 def digits(s):
     return "".join(map(str, s))
 
 
+def left_bits(pair):
+    value, width = pair
+    return f"{value:0{width}b}"[::-1]
+
+
 data = {
+    "stationWall": left_bits(quad_station.controller(16)),
+    "stationMark": left_bits((quad_station.MARK, 26)),
+    "radialWall": left_bits(radial_mux.controller(15)),
+    "radialMiddle": radial_mux.MIDDLE,
+    "dispatch": [quick_dispatch.table(g, h) for h in range(16) for g in range(16)],
+    "switchWords": switch_chain.WORDS,
+    "switchPatch": left_bits((switch_chain.PATCH, 155)),
+    "switchTile": f"{switch_chain.TILE:076b}",
+    "prelude": watch_dual.RINSE,
+    "readers": watch_dual.READERS,
+    "freshReaders": watch_dual.THIRD,
+    "drive": watch_dual.DRIVE,
+    "stash": watch_banks.TEMPLATE,
+    "router": watch_banks.ROUTER,
+    "polls": watch_banks.POLLS,
+    "returnBank": watch_banks.TRANSFER,
+    "unary": watch_unary.LAYOUT,
+    "blockRead": watch_unary.RELEASE,
+    "blockEnd": watch_unary.FINAL,
+    "blockSample": watch_unary.SAMPLE,
+    "zone": sorted(watched.ZONE),
     "twoOutputs": quick_return.PROGRAMS,
     "compositions": quick_composition.CODES,
     "stopWall": digits(watch_program.WALL),

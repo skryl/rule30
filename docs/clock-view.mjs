@@ -31,6 +31,10 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
+  "Returning signals":["remote","quad","radial","pace","timed"],
+  "Moving targets":["switch","contact","ripple","dyadic","transit"],
+  "Counting blocks":["unary","policy","handoff","counterflip"],
+  "Two stored results":["dualread","third","drive","bankroute","bankpoll","bankflip"],
   "Linked gates":["compose","outputs","travelpair","frontnor"],
   "Growing memory":["grow","append","fresh","couple","boundary","edge","sweeps"],
   "After a clear":["recall","reload","tasks","storecmd","select"],
@@ -188,12 +192,12 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
     $("#c-state-label").hidden=!state;
-    $("#c-state-label span").textContent=extended?({recall:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
+    $("#c-state-label span").textContent=extended?({recall:"AB",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
     const total=extended?options[m][3]:m==="four"?4:2;
     const label=k=>m==="lookup"?[...k.toString(2).padStart(4,"0")].reverse().join(""):
       m==="sensor"?["Rescan","Latch"][k]:
       m==="front"?["NAND","Y → X"][k]:
-      ["recall","reload","select","compose","outputs","travelpair","frontnor","gate8","beacon","live","twin","watchgate","couple","echo","edge","dual","pulses","router","paired","single","tiles","toffoli","actions","banks","address","coupled","sequence","tape"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
+      ["recall","reload","select","remote","radial","pace","timed","switch","ripple","policy","handoff","counterflip","dualread","third","drive","bankroute","bankpoll","compose","outputs","travelpair","frontnor","gate8","beacon","live","twin","watchgate","couple","echo","edge","dual","pulses","router","paired","single","tiles","toffoli","actions","banks","address","coupled","sequence","tape"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
     $("#c-state").innerHTML=Array.from({length:total},(_,k)=>`<option value="${k}">${label(k)}</option>`).join("");
 
     $("#c-state").value=String(s.state??0);
@@ -203,7 +207,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $("#c-after").hidden=!["zero","square"].includes(m);
     $("#c-future").value=s.future??"BP";
     $("#c-run").hidden=flip&&!extended;
-    $("#c-flip").hidden=!flip;
+    $("#c-flip").hidden=!flip||s.canFlip===false;
     $("#c-flip").textContent=s.flip?"Restore ordinary run":"Flip one cell";
     $("#c-flip").setAttribute("aria-pressed",String(!!s.flip));
     $("#c-error").textContent="";
@@ -212,9 +216,9 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       flip?s.flip?`Diagnostic copy · One cell at site ${site(s.edit[1])} changes just after tick ${s.edit[0]}. The rest of the run follows Rule 30.`:
       "The left background repeats forever. This view shows the first few rounds. Try flipping one cell to check which later reads depend on it.":
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
-    $("#c-live").hidden=!s.passes&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
+    $("#c-live").hidden=!s.passes&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
     $("#c-live").innerHTML=$("#c-live").hidden?"":livePanel(s);
-    $(".bench",main).classList.toggle("long-input",["travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
+    $(".bench",main).classList.toggle("long-input",["switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
     $("#c-scans").hidden=!s.scans;
     $(".clock-tape",main).hidden=!!s.scans||!!s.passes;
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");
@@ -231,6 +235,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $("#c-role").textContent=e.role;
     $("#c-inspect").textContent="Tick "+e.tick+" ↗";
     $("#c-value").textContent=e.value;
+    $("#c-value").classList.toggle("long-value",e.value.length>6);
     $("#c-action").textContent=e.label;
     $("#c-width").textContent=e.raw.length===1?"1 cell":e.raw.length+" cells";
     $("#c-site").textContent="Site "+site(e.site);
@@ -287,7 +292,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
   $("#share").onclick=()=>share(link());
   $("#c-mode").onchange=()=>load({mode:$("#c-mode").value});
   $("#c-form").onsubmit=e=>{e.preventDefault();load(form(),null,true);};
-  $("#c-state").onchange=()=>load({...form(),flip:player.sim.flip},player.tick);
+  $("#c-state").onchange=()=>load({...form(),flip:player.sim.canFlip===undefined&&player.sim.flip},player.tick);
   $("#c-flip").onclick=()=>{
     const s=player.sim;
     if(memory){

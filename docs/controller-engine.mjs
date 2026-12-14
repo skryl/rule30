@@ -1,3 +1,8 @@
+import {pace,timed,transit} from "./dispatch-time.mjs";
+import {station,radial} from "./station.mjs";
+import {switches,contact,ripple,dyadic} from "./returning.mjs";
+import {decoder,bankRead} from "./readback.mjs";
+import {counter} from "./unary.mjs";
 import {compose} from "./compose.mjs";
 import {travel} from "./travel.mjs";
 import {accumulator,reload} from "./commands.mjs";
@@ -6,6 +11,26 @@ import {front,live,twin} from "./routes.mjs";
 import {target} from "./target.mjs";
 
 export const controllerModes={
+  remote:["Two distant records","510","Flip site",4,0],
+  quad:["A fresh AND input","35","Flip tick",0],
+  radial:["Moving NOR selector","5","Visits",16,14],
+  pace:["NAND sets the clock","6/E","G/H",4,1],
+  timed:["One scheduled report","39","Round",8,6],
+  transit:["All nine-bit words","110101001","Find",0],
+  switch:["Redirect later writes","3000/3110/3001/3111","Records",2,1],
+  contact:["Two distant writes","011","XHD",0],
+  ripple:["Three-bit cycle","8","Returns",8,7],
+  dyadic:["Linked target bits","0","Launch",0],
+  unary:["Growing count","3","Start",0],
+  policy:["Choose +1 or −1","6/8/3","G/H/start",4,2],
+  handoff:["Count into NAND","6/8","G/H",4,2],
+  counterflip:["Separate alarm","6","Hex gate",4,0],
+  dualread:["Use two results","8","Hex gate",4,1],
+  third:["Use a third bit","6","Hex gate",8,5],
+  drive:["Two live inputs","Q","Flip Q or R",4,2],
+  bankroute:["Recover the selector","5","Delay",4,3],
+  bankpoll:["Test two stored bits","8","Hex gate",4,1],
+  bankflip:["Change one selected bit","5","Delay",0],
   compose:["Two linked gates","6/2/A","G/H/input",4,3],
   outputs:["Two outputs","6/8","G/H",4,3],
   travelpair:["Two moving registers","NNNNNN","Commands",4,3],
@@ -29,9 +54,12 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  remote:station,quad:station,radial,pace,timed,transit,switch:switches,contact,ripple,dyadic,
+  unary:counter,policy:counter,handoff:counter,counterflip:counter,
+  dualread:decoder,third:decoder,drive:decoder,bankroute:bankRead,bankpoll:bankRead,bankflip:bankRead,
   compose,outputs:compose,travelpair:travel,frontnor:travel,
   recall:accumulator,reload,tasks:reload,storecmd:accumulator,select:accumulator,
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

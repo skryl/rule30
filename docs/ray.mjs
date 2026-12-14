@@ -3,8 +3,8 @@ import {get} from "./engine.mjs";
 // A right-moving ray depends only on itself and rays farther right. For a
 // blank right tail the last chunk supplies permanent zeros. Store one out
 // of 64 frames. This avoids a quadratic cone even for 300,000-tick runs.
-export function rayOrbit(seed,end,flips) {
-  const start=-512, words=18, stride=64, data=new Uint32Array(words);
+export function rayOrbit(seed,end,flips,start=-512) {
+  const words=Math.ceil((64-start)/32), stride=64, data=new Uint32Array(words);
   if(seed.right!=="0"||seed.start+seed.data.length>start+32*words)throw Error("Expected a blank right tail.");
   for(let i=0;i<32*words;i++)data[i>>>5]|=get(seed,start+i)<<(i&31);
   const saved=new Uint32Array(words*(1+Math.floor(end/stride)));

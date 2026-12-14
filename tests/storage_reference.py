@@ -25,7 +25,101 @@ def branch_prefix():
 
 
 @cache
+def station_wall():
+    import quad_station
+    return quad_station.controller(16)
+
+
+@cache
+def radial_wall():
+    import radial_mux
+    return radial_mux.controller(15)
+
+
+@cache
 def expected(mode, word, state):
+    if mode in ("remote", "quad", "radial"):
+        import quad_remote as f
+        import radial_mux as r
+        if mode == "radial":
+            data = r.word(*map(int, f"{state:04b}"))
+            left, n = radial_wall()
+        else:
+            left, n = station_wall()
+            data = f.input_word(*divmod(state, 2)) if mode == "remote" else 4521 | (132 << 13)
+        return Row(f"{left:0{n}b}"[::-1]+f"{data:b}"[::-1], 1-n)
+    if mode == "pace":
+        import quick_dispatch as q
+        g, h = (int(i, 16) for i in word.split("/"))
+        x = q.word(q.table(g, h), *divmod(state, 2))
+        return Row("01111101"+f"{x:020b}"[::-1], -7, "1011111")
+    if mode == "timed":
+        import timed
+        pos, x = timed.compile_row(int(word), list(map(int, f"{state:03b}")), 0)
+        return Row(f"{x:0{169-pos}b}"[::-1], pos, "01", "0100110")
+    if mode == "transit":
+        from transit import cycle
+        c = cycle(11, 1)
+        return Row("".join(str(c[i % len(c)] & 1) for i in range(3685)))
+    if mode == "contact":
+        from mini import prepare, advance
+        from mini_contact import put
+        x, h, d = map(int, word)
+        w, n = prepare((), 660)
+        w = advance(w, 9)
+        for i, v in ((16, x), (25696, 1-h), (25736, d)):
+            w = put(w, n-i, v)
+        return Row(f"{w:0{n+3}b}"[::-1], -n)
+    if mode == "switch":
+        import switch_chain as s
+        records = [s.parse(w) for w in word.split("/")]
+        x, n = s.prepare(records, len(records)+26, state)
+        return Row(f"{x:0{n+1}b}"[::-1], -n)
+    if mode == "dyadic":
+        from switch_chain import PATCH, TILE
+        return Row(f"{PATCH:0155b}"[::-1]+"1", -155, f"{TILE:076b}")
+    if mode == "ripple":
+        from dyadic_chain import seed
+        from switch_chain import advance
+        z = advance(seed(21), 12)
+        for i, bit in zip((3, 1, 0), f"{state:03b}", strict=True):
+            z = z & ~(1 << i) | (int(bit) << i)
+        return Row(f"{z:022b}"[::-1], -21)
+    if mode in ("unary", "policy", "handoff", "counterflip"):
+        import watch_unary as wu
+        import watch_store as ws
+        if mode == "unary":
+            x = wu.pack(int(word), wu.SAMPLE)
+        else:
+            g = int(word[0], 16)
+            h = g if mode == "counterflip" else int(word[2], 16)
+            d = int(word[4:]) if mode == "policy" else 1
+            x = wu.pack(d, wu.load(g, h, *divmod(state, 2)))
+        if mode in ("unary", "policy"):
+            return Row(f"{x:b}"[::-1], 1, wu.WALL[0]+wu.WALL[:0:-1])
+        commands = wu.commands(5, "-" if mode == "counterflip" else "1?")
+        n = len(wu.plan(commands))+600
+        return Row("".join(map(str, reversed(ws.left_cone(commands, n))))+f"{x:b}"[::-1], 1-n)
+    if mode in ("dualread", "third", "drive", "bankroute", "bankpoll", "bankflip"):
+        import watch_dual as wd
+        import watch_banks as wb
+        import watch_store as ws
+        a, b = divmod(state, 2)
+        x = 0
+        if mode == "drive":
+            commands = wd.setup(a, b)+wd.DRIVE+wd.FINAL
+        elif mode == "third":
+            commands = wd.program(int(word, 16), state>>2, a&1, b)
+        elif mode == "dualread":
+            commands = wd.program(int(word, 16), a, b)
+        elif mode == "bankroute":
+            commands = wb.commands(a, b, int(word), "1?", computed=True)
+        else:
+            x = wb.seed(a, b)
+            commands = (wb.commands(a, b, 4, gate=int(word, 16)) if mode == "bankpoll"
+                        else wb.commands(a, b, int(word), "-"))
+        n = len(wd.plan(commands))+600
+        return Row("".join(map(str, reversed(ws.left_cone(commands, n))))+"0"+f"{x:b}"[::-1], 1-n)
     if mode == "compose":
         from quick_composition import Job
         g, h, use = word.split("/")

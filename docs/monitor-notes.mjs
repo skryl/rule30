@@ -1,3 +1,4 @@
+import {countPanel,updateCount} from "./count-view.mjs";
 import {setupFlow,updateFlow} from "./flow-view.mjs";
 import {panel as circuitPanel,update as circuitUpdate} from "./controller-panel.mjs";
 // Short explanations for the eight decision and growing-memory experiments.
@@ -110,6 +111,7 @@ export function monitorTimeline(s){
 
 // Keep the byte buttons mounted during playback, including keyboard focus.
 export function livePanel(s) {
+  if(s.counts)return countPanel(s);
   if(s.flow)return setupFlow(s);
   if(s.bank||s.samples)return circuitPanel(s);
   const watch=!!s.passes,steps=watch?s.passes:s.visits;
@@ -123,6 +125,7 @@ export function livePanel(s) {
 
 // The detector state never depends on a later matching tick.
 export function updateLive(panel,s,t) {
+  if(s.counts)return updateCount(panel,s,t);
   if(s.flow)return updateFlow(panel,s,t);
   if(s.bank||s.samples)return circuitUpdate(panel,s,t);
   const status=panel.querySelector(".row span");

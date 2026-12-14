@@ -28,6 +28,41 @@ and the [remaining proof obligations](https://rule30.computer/rule30-computer.pd
 
 ## Latest findings
 
+**A counter can grow, shrink and report at zero.** At site 1, count
+complete copies of `0100110`. Every four ticks the cells that follow
+these blocks decide whether to add up to three units or consume one.
+Attempting to subtract from zero gives the first `01` at sites 0 and 1.
+[Lean verifies the counter](WATCH_UNARY.md) for every finite input word.
+
+| Try it in the simulator | What happens |
+| --- | --- |
+| [Start at 3](https://rule30.computer/#circuits?demo=growth&mode=unary&t=28) | Three increases and six decreases bring the count to zero at tick 268. The detector reports at 308. |
+| [Start at 4](https://rule30.computer/#circuits?demo=growth&mode=unary&word=4&t=336) | One extra block changes the outcome. The proof guarantees silence forever. |
+| [Program +1 or −1](https://rule30.computer/#circuits?demo=growth&mode=policy&t=125) | One gate chooses the sign. Another produces a repeating bit. All 256 pairs work for a single programmed update. |
+| [Use the count in NAND](https://rule30.computer/#circuits?demo=growth&mode=handoff&t=205) | From one block, the new count is zero or two. On a missed test the accumulator receives that distinction and uses it in the next write. |
+| [Flip one alarm bit](https://rule30.computer/#circuits?demo=growth&mode=counterflip&flip=1&t=157) | A separate copy reports at tick 205. The original stays silent with the same count. |
+
+**Three more steps toward autonomous control** work in separate
+constructions.
+
+- [Two records return](https://rule30.computer/#circuits?demo=growth&mode=remote&t=3299)
+  to site 1 for [XNOR](QUAD_REMOTE.md) after ten quiet reads. Change
+  either stored bit at tick 544 on input 00 to reverse the result.
+- [A NAND sets its own clock](https://rule30.computer/#circuits?demo=growth&mode=pace&t=21).
+  The [next instruction](QUICK_DISPATCH.md) starts in 8 ticks after a
+  one or 16 after a zero. This continues indefinitely.
+- [A controlled flip](https://rule30.computer/#circuits?demo=growth&mode=dyadic&t=1292)
+  hands its result to the [next gate](DYADIC_CHAIN.md) at the same
+  cell and tick. This chain has no last stage. Its gate times grow
+  by a factor of four, and the launch time chooses the operands.
+
+**Universality is open.** The next goal is to let one computed
+result select a new counter operation, then repeat with the updated
+count and all unused memory intact. A universal counter program
+would need two independently controllable unbounded counters.
+
+### Two programmable gates
+
 **One gate can feed any other gate.** Choose G and H from all 16
 instructions. Two fixed patterns report R = G(A,B) and then H(A,R)
 or H(B,R). [Lean checks all 512 programs](QUICK_COMPOSITION.md),
@@ -46,7 +81,7 @@ site 4 to site 2 on the same orbit.
 | [140](https://rule30.computer/#circuits?demo=growth&mode=compose&t=140) | The second pattern announces carry 1. |
 | [Flip the sum](https://rule30.computer/#circuits?demo=growth&mode=compose&flip=1&t=92) | In a separate copy, change just site 2 after tick 64. Carry is now 0 and arrives at 92. |
 
-**Turing universality remains open.** This program has a preset
+This two-gate program has a preset
 [clock cutoff](QUICK_CUTOFF.md). In a separate
 [two-register loop](https://rule30.computer/#circuits?demo=growth&mode=travelpair&t=3807)
 the last two computed values feed a NAND gate indefinitely. That
@@ -101,6 +136,15 @@ use next, with no limit imposed by the initial program length.
 
 | Construction | What works |
 | --- | --- |
+| [Two previous operands](WATCH_DUAL.md) | [Recover Q and R](https://rule30.computer/#circuits?demo=growth&mode=dualread&t=5700), [combine Q with a third bit](https://rule30.computer/#circuits?demo=growth&mode=third&t=5800) or [test each saved bit](https://rule30.computer/#circuits?demo=growth&mode=drive&t=5600). |
+| [Two selectable banks](WATCH_BANKS.md) | [Hand the selector to NAND](https://rule30.computer/#circuits?demo=growth&mode=bankroute&t=6090), [test both stored values](https://rule30.computer/#circuits?demo=growth&mode=bankpoll&t=45) or [change the selected site](https://rule30.computer/#circuits?demo=growth&mode=bankflip&flip=1&t=45). |
+| [A fresh input to AND](QUAD_STATION.md) | [Trace site 26 into the fixed detector](https://rule30.computer/#circuits?demo=growth&mode=quad&t=1088). The last occupied site was initially 21. |
+| [NOR selection](RADIAL_MUX.md) | [Choose between two stored bits](https://rule30.computer/#circuits?demo=growth&mode=radial&t=346) and pass the answer to a new NOR. |
+| [Timed read](QUICK_PRIORITY.md) | [Select a round](https://rule30.computer/#circuits?demo=growth&mode=timed&t=339) for a single report with no false alarms. |
+| [Conditional switch](SWITCH_CHAIN.md) | [Change a second write](https://rule30.computer/#circuits?demo=growth&mode=switch&t=12) to redirect later addresses. |
+| [Delayed reuse](MINI_CONTACT.md) | [Follow a result across 642 links](https://rule30.computer/#circuits?demo=growth&mode=contact&t=17968) to another write on the same moving path. |
+| [Three recurring bits](DYADIC_CHAIN.md) | [Trace eight different states](https://rule30.computer/#circuits?demo=growth&mode=ripple&t=512) at 256-tick intervals. |
+| [Nine-bit coverage](TRANSITIVITY.md) | [Choose any nine-bit word](https://rule30.computer/#circuits?demo=growth&mode=transit&t=1345). The same orbit shows all 512 words by tick 1,685. |
 | [Reading after a clear](WATCH_STORE.md) | [Inspect 16 simultaneous gate answers](https://rule30.computer/#circuits?demo=growth&mode=recall&t=300). [Flip site 70](https://rule30.computer/#circuits?demo=growth&mode=recall&flip=1&t=700) in a separate run to turn an AND report into permanent silence. |
 | [Command stream](WATCH_PROGRAM.md) | [Choose a gate by the number of passes](https://rule30.computer/#circuits?demo=growth&mode=select&t=100) or [mix NAND, clear and test](https://rule30.computer/#circuits?demo=growth&mode=storecmd&t=600). |
 | [Short write cycle](MINI.md) | [Write a stored target every 28 ticks](https://rule30.computer/#circuits?demo=growth&mode=mini&t=140). Each actual result feeds the next gate. The same fixed tails supply new records forever. |

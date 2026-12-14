@@ -853,6 +853,82 @@ for(const state of [0,1,2,3]){
 for(const [mode,word] of [["compose","6/8"],["compose","6/F/D"],["outputs","B/10"],["frontnor","02"],["travelpair","NA"]])
   assert.throws(()=>storageRun(null,{mode,word}));
 
+// Test command releases and the physical count at every pass.
+for(let n=0;n<=12;n++){
+  const s=replayStorage({mode:"unary",word:String(n)});
+  assert.equal(s.first,[4,92,264,308][n]??null);
+  if(n===3)assert.deepEqual(s.counts.filter(e=>e.delta).map(e=>e.t),[8,28,52,96,116,164,184,224,268]);
+}
+for(const state of [0,1,2,3]){
+  for(const {hex:g} of GATES)for(const {hex:h} of GATES){
+    const word=g+"/"+h;
+    const d=storageRun(null,{mode:"policy",state,word:word+"/1"});
+    const r=storageRun(null,{mode:"handoff",state,word});
+    assert.deepEqual(d.counts,r.counts);
+  }
+  for(const word of ["6/8/0","8/A/5","5/F/12"])replayStorage({mode:"policy",word,state});
+  for(const word of ["6/8","F/0"])replayStorage({mode:"handoff",word,state});
+  for(const flip of [false,true]){
+    replayStorage({mode:"counterflip",word:"6",state,flip});
+    replayStorage({mode:"drive",word:"R",state,flip});
+    replayStorage({mode:"drive",word:"Q",state,flip});
+  }
+  for(const word of ["8","6"]){
+    replayStorage({mode:"dualread",word,state});
+    replayStorage({mode:"third",word,state:2*state+1});
+  }
+  for(const {hex:word} of GATES)replayStorage({mode:"bankpoll",word,state});
+  replayStorage({mode:"bankroute",word:"3",state});
+}
+for(const [mode,word] of [["policy","6/8/13"],["policy","0"],["handoff","0/33"],["unary","-1"],
+  ["third","10"],["drive","2"],["bankflip","0"],["bankroute","13"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
+// Verify fresh-site returns and variable instruction times.
+for(let state=0;state<4;state++){
+  const ordinary=replayStorage({mode:"remote",state,word:"238"});
+  assert.equal(ordinary.reads.at(-1),+(state===0||state===3));
+  assert.deepEqual(ordinary.reads.slice(2,12),Array(10).fill(0));
+  for(const {hex:g} of GATES)for(const {hex:h} of GATES){
+    const p={mode:"pace",state,word:g+"/"+h};
+    const orig=storageRun(null,p),alt=storageRun(null,{...p,flip:true});
+    const gap=s=>s.intervals.find(e=>e.t===s.edit[0]-3).gap;
+    assert.equal(gap(orig)+gap(alt),24);
+  }
+  for(const flip of [false,true])replayStorage({mode:"pace",word:"6/E",state,flip});
+}
+for(const flip of [false,true]){
+  for(const word of ["35","1088"])assert.equal(replayStorage({mode:"quad",word,flip}).reads.at(-1),1-Number(flip));
+  for(const word of ["238","510"])assert.deepEqual(replayStorage({mode:"remote",word,flip}).alarms,flip?[]:[3299]);
+  for(const state of [0,1]){
+    const s=replayStorage({mode:"switch",word:"3000/3110/3001/3111",state,flip});
+    assert.equal(s.trace.length,8);
+  }
+}
+for(let state=0;state<16;state++){
+  const p={mode:"radial",state,word:"6"};
+  const s=replayStorage(p);
+  if(s.canFlip)replayStorage({...p,flip:true});
+  else assert.throws(()=>storageRun(null,{...p,flip:true}));
+}
+for(let state=0;state<8;state++){
+  for(const n of [0,13,38,39,40,52,128])replayStorage({mode:"timed",word:String(n),state});
+  for(const flip of [true,false])replayStorage({mode:"contact",word:state.toString(2).padStart(3,"0"),flip});
+  const {events}=replayStorage({mode:"ripple",state,word:"16"});
+  assert.equal(events[0].value,events[8].value);
+  assert.equal(new Set(events.map(e=>e.value)).size,8);
+}
+const launches=new Set();
+for(let i=0;i<128;i++){
+  const p={mode:"dyadic",word:String(i)};
+  const {chain}=i%31===0?replayStorage(p):storageRun(null,p);
+  launches.add(String(chain[0].x)+chain.map(e=>String(e.b)+e.z).join(""));
+}
+assert.equal(launches.size,128);
+for(const word of ["100000000","111111111","000000000"])assert.equal(replayStorage({mode:"transit",word}).all,1685);
+for(const [mode,word] of [["pace","AB"],["quad","1"],["remote","35"],["radial","11"],["transit","1"],["dyadic","128"],["timed","129"],
+   ["switch","4101"],["contact","1011"],["ripple","0"]])assert.throws(()=>storageRun(null,{mode,word}));
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);

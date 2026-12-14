@@ -7,6 +7,29 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
+**A new counter route.** The [unary counter](WATCH_UNARY.md) is a
+second interpretation of the period-seven machine. An exact count of
+initial seven-cell blocks can change every four ticks. Subtraction at
+zero gives the existing two-site alarm. A family of 256 programs
+supplies a single signed update to an arbitrary starting count together
+with a separate output bit. A special release starting at one uses the
+distinction between zero and two in a later NAND.
+
+The next test is to recover a configuration that accepts a second
+signed command on **every** continuing branch. The branch must
+preserve all unread data, work at arbitrary depth and direct the next
+operation. Two independent counters and a finite instruction pointer
+with a reliable zero branch would suffice for the counter route.
+
+Three other layouts isolate parts of the problem. [Two records](QUAD_REMOTE.md)
+return to a fixed detector after ten intervening reads. A
+[result-controlled clock](QUICK_DISPATCH.md) advances in eight or
+sixteen ticks according to the last NAND. A [chain of controlled
+flips](DYADIC_CHAIN.md) feeds each physical answer to the next gate,
+with operands selected by launch time. The proofs use different
+encodings. Combining the capabilities requires a verified transition
+between the physical layouts or a new construction within one of them.
+
 **What has changed.** There are now two substantially different ways
 to use the result of one gate as the operand of another.
 

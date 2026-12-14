@@ -8,10 +8,10 @@ import * as data from "./controller-data.mjs";
 const little=v=>[...v.toString(2)].reverse().join("");
 const check=ok=>{if(!ok)throw Error("The physical detector disagrees with the command.");};
 const repeat=n=>Array(n).fill(3);
-const program=s=>[...s].flatMap(c=>data.packets[c]);
-const cost=commands=>commands.reduce((t,c)=>t+c+1,0);
+export const program=s=>[...s].flatMap(c=>data.packets[c]);
+export const cost=commands=>commands.reduce((t,c)=>t+c+1,0);
 
-function compile(commands,x,n){
+export function compile(commands,x,n){
   const patch=Uint8Array.from(data.stopWall.repeat(Math.ceil(n/155)).slice(0,n),Number);
   // A command c gives a zero then c ones. Solve for each earlier row
   // from the known right pair, stopping outside the full viewing cone.
@@ -27,7 +27,7 @@ function compile(commands,x,n){
   return row(patch.reverse().join("")+"0"+little(x),1-n);
 }
 
-function detector(sim,tail){
+export function detector(sim,tail){
   for(let t=0;t<=sim.end;t++){
     if(sim.read(t,0,2)==="01")return {first:t,locked:null};
     if(t>=tail&&!((t-tail)%10)){

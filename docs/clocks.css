@@ -76,6 +76,8 @@
 .preset-list{display:flex;flex-wrap:wrap;gap:6px 16px}
 .preset-list button{background:transparent;padding:0;border:0}
 #c-value{min-width:48px;width:auto}
+#c-value.long-value{flex:none;font-size:17px}
+.c-read:has(.long-value){flex-wrap:wrap}
 @media(max-width:475px){
   .lookup-table{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lookup-table button{padding:7px 14px}
@@ -197,3 +199,13 @@
   .flow-row i{font-size:10px}
   #c-live .flow-row small{font-size:11px}
 }
+
+/* Consecutive seven-bit copies and the first nonmatching block. */
+.count-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin:12px 0}
+.count-grid span{padding:6px;border-radius:5px;background:#182128;border:1px solid var(--line);text-align:center}
+.count-grid span small{display:block;font:11px var(--mono)}
+.count-grid span b{display:block;color:#75888a;font:14px var(--mono);letter-spacing:1px;margin-top:3px}
+.count-grid span.unit{background:#142d2e}
+.count-grid .unit b,#c-live .row h3 b{color:var(--aqua)}
+.count-grid .payload-block{background:#30263e;border-color:var(--purple)}
+.count-grid .payload-block b{color:var(--purple)}

@@ -40,7 +40,7 @@ function encode(records,x,periodic){
 // Recover a prefix of the infinite continuation from its two time
 // columns. The XOR of a column's controls determines its initial bit.
 // When rest is supplied it fixes the following record's actual cells.
-function extend(head,extra,width,ticks,rest=null){
+export function extend(head,extra,width,ticks,rest=null){
   let a=0n,b=0n,u=head;
   const time=low(ticks),space=low(width),shift=BigInt(width-1);
   for(let i=0n;i<ticks;i++){

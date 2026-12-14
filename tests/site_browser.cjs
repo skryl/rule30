@@ -100,7 +100,7 @@ async function run() {
     assert.equal(await page.locator(".circuit-tabs a").count(),17);
     assert.equal(await page.locator(".small-lab option").count(),17);
     await click(".circuit-tabs .index-jump");
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),45);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),65);
     await page.fill(".catalog input","28-tick");
     assert.equal(await page.locator(".catalog a:visible").count(),1);
     await click(".catalog a:visible");await at("#end","252");
@@ -394,7 +394,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),45);
+    assert.equal(await page.locator("#c-mode option").count(),65);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -406,6 +406,29 @@ async function run() {
       ["dual",475,"10","00"],["rotor",8190,"101","010"]]){
       await selectProgram(mode,t,normal);await click("#c-flip");await time(t);await at("#c-value",flipped);
     }
+    for(const [mode,t,normal,flipped] of [
+      ["counterflip",157,"0","1"],["drive",6000,"1","0"],["bankflip",45,"110","111"],
+      ["remote",3299,"1","0"],["quad",1123,"1","0"],["radial",173,"01","10"],
+      ["pace",28,"0","1"],["switch",16,"011","111"],["contact",17968,"0","1"]]){
+      await selectProgram(mode,t,normal);await click("#c-flip");await time(t);await at("#c-value",flipped);
+    }
+    await selectProgram("remote",3299,"1");await page.selectOption("#c-state","1");await at("#c-value","0");
+    assert.ok(await page.locator("#c-flip").isHidden());
+    await selectProgram("unary",268,"0");await at("#c-live h3 b","0");
+    await click('[data-revisit="28"]');await time(28);await at("#c-live h3 b","3");
+    assert.equal(await page.locator(".count-grid .unit").count(),3);
+    await page.fill("#c-word","4");await click("#c-run");await setTick(336);await at("#c-action","Silent forever");
+    await selectProgram("handoff",205,"0");await action("next");await at("#c-value","1");
+    await selectProgram("policy",157,"0");await at("#c-live h3 b","2");
+    await selectProgram("dualread",5700,"11");
+    await selectProgram("third",5800,"10");
+    await selectProgram("bankroute",6090,"0");
+    await selectProgram("bankpoll",45,"111");
+    await selectProgram("timed",339,"0");
+    await click('#c-lessons a[href*="word=38"]');await time(331);await at("#c-value","1");
+    await selectProgram("transit",1345,"110101001");
+    await selectProgram("dyadic",1292,"100");
+    await selectProgram("ripple",2048,"111");
     await selectProgram("compose",60,"0");
     await at(".flow-row button:first-child b","0");
     await click(".flow-row button:last-child");await time(140);await at("#c-value","1");
@@ -451,10 +474,27 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),114);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),134);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
+      "circuits?demo=growth&mode=unary&t=28",
+      "circuits?demo=growth&mode=policy&word=6%2F8%2F12&t=4",
+      "circuits?demo=growth&mode=handoff&t=205",
+      "circuits?demo=growth&mode=counterflip&flip=1&t=157",
+      "circuits?demo=growth&mode=dualread&t=5700",
+      "circuits?demo=growth&mode=drive&t=5600",
+      "circuits?demo=growth&mode=bankroute&t=6090",
+      "circuits?demo=growth&mode=remote&t=544",
+      "circuits?demo=growth&mode=quad&flip=1&t=1123",
+      "circuits?demo=growth&mode=radial&t=0",
+      "circuits?demo=growth&mode=pace&t=21",
+      "circuits?demo=growth&mode=timed&t=339",
+      "circuits?demo=growth&mode=contact&t=17968",
+      "circuits?demo=growth&mode=switch&t=12",
+      "circuits?demo=growth&mode=ripple&t=512",
+      "circuits?demo=growth&mode=transit&t=1345",
+      "circuits?demo=growth&mode=dyadic&t=1292",
       "circuits?demo=growth&mode=compose&t=60",
       "circuits?demo=growth&mode=compose&word=6%2F2%2FA&flip=1&state=3&t=100",
       "circuits?demo=growth&mode=outputs&t=268",
@@ -519,7 +559,7 @@ async function run() {
         if(hash.includes("demo=growth")||hash.includes("demo=storage")||hash.includes("demo=weighted")||hash.includes("demo=clocks")||hash.includes("demo=programs"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
         await page.evaluate(()=>document.fonts.ready);
         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.circuit-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.experiment-links,.small-lab,.store-table,.revisit-list,.scan-grid,.scan-row,.g-board,.catalog,.gate-bank,.clock-grid,.circuit-index")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.circuit-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.experiment-links,.small-lab,.store-table,.revisit-list,.scan-grid,.scan-row,.g-board,.catalog,.gate-bank,.clock-grid,.count-grid,.circuit-index")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
         if(hash.includes("demo=growth")||hash.includes("demo=storage")){
           const space=await page.evaluate(()=>document.querySelector(".time").getBoundingClientRect().left-document.querySelector(".seek").getBoundingClientRect().right);
           assert(space>=0,width+" "+hash+" scrubber and timestamp overlap");

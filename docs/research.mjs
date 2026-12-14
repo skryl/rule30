@@ -160,6 +160,16 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["remote",3299,"Retrieve two distant records at the same reader"],
+    ["pace",21,"The result chooses the next instruction time"],
+    ["dyadic",1292,"An unlimited chain of controlled flips"],
+    ["quad",1088],["radial",346],["timed",339],["switch",12],["contact",17968],["ripple",1024],["transit",1685],
+    ["unary",268,"A growing word drives a unary counter"],
+    ["handoff",205,"Feed a count into the next NAND"],
+    ["policy",125,"All 256 pairs of signed updates and outputs"],
+    ["counterflip",138,"Change the alarm without changing the count"],
+    ["dualread",5700],["third",5800],["drive",5600],
+    ["bankroute",6090],["bankpoll",45],["bankflip",45],
     ["compose",140,"Any gate can feed any second gate"],
     ["travelpair",3807,"Two computed values feed the next NAND forever"],
     ["outputs",236,"Two inputs, all 256 pairs of answers"],
@@ -215,7 +225,7 @@ discoveries.push(
 
 const open=[
   ["A · Advance a cyclic tag queue","Use a real head bit and phase to choose an append. Generate the right string on 1 and nothing on 0. Keep zeros distinct from padding. Start the next pass from those actual results and preserve the mark that means halt."],
-  ["B · Control two independent counters","Make a branch choose an increment or a zero test with conditional decrement. Preserve the other counter and all code, then feed the branch into the next instruction without a fixed bound on either value."],
+  ["B · Control two independent counters","Turn the single signed update into a repeatable branch that can increment, test for zero or decrement. Preserve the other counter and all code, then feed the branch into the next instruction without a fixed bound on either value."],
   ["C · Search over witnesses","Generate successive candidate tuples and test them against the same fixed equation. Retain the input while the tuple grows. Stop on the first solution without supplying a time bound or a proposed solution."],
   ["D · Program the growing word","The hexadecimal machine already has a continuous detector and exact growth. Encode a universal program in its digits, show how each source step transforms the word and connect its halting state to the digit test."],
   ["E · Close the return path","A selected answer can already feed a later write after a clear. Make computed data select the next record, preserve other needed records and repeat without a finite list of future operands or a bound on the accessible storage."],
@@ -230,9 +240,9 @@ function checklist(items,done) {
 export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
-    '<p>Any of the 16 gates can feed any second gate. Two fixed patterns report both answers in order and stay silent forever. A different circuit passes the last two computed values to another NAND indefinitely.</p>'+
-    '<p>The two-gate circuit has a preset cutoff. The repeating NAND loop keeps only two bits. We still need a program that can use growing memory to decide which operation runs next, for as long as the computation requires.</p></div>'+
-    '<div class="counter-demo"><span>Linked gates</span><div>512 programs</div><span>16 first gates × 16 second gates × 2 inputs to reuse</span><a href="#circuits?demo=growth&mode=compose&t=60">Follow a live operand →</a></div></section>'+
+    '<p>A seven-cell block counts as one unit. A growing word adds and removes units. Two fixed cells report an attempted subtraction at zero. Separate circuits bring two saved bits back to one reader and let a NAND set the time of its next instruction.</p>'+
+    '<p>We can program one signed update and a separate output bit. We still need a way for that result to choose a new operation on the updated memory, as many times as the program requires.</p></div>'+
+    '<div class="counter-demo"><span>Counter example</span><div>3 → 0</div><span>Three additions and six subtractions. The first report comes at tick 308.</span><a href="#circuits?demo=growth&mode=unary&t=28">Watch the count change →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Five routes to universality</h2><p>One successful route would suffice. Each needs a simulation that works for every step and reports exactly when the source halts.</p>'+checklist(open,false)+'<a class="source" href="./rule30-computer.pdf">Read the whitepaper →</a></section></div>'+
     '<section class="card deep"><h2>Research notes</h2>'+

@@ -12,8 +12,8 @@ const assert=require("node:assert/strict");
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||
     (fs.existsSync("/usr/bin/chromium")?"/usr/bin/chromium":undefined)});
   try {
-    fs.writeFileSync(html,execFileSync("python3",["-c",
-      'import sys,zipfile;sys.stdout.buffer.write(zipfile.ZipFile("docs/rule30-lab.zip").read("rule30-lab.html"))']));
+    execFileSync("python3",["-c",
+      'import sys,zipfile;zipfile.ZipFile("docs/rule30-lab.zip").extract("rule30-lab.html",sys.argv[1])',folder]);
     const source=fs.readFileSync(html,"utf8");
     const errors=[];
     for(const slow of [false,true]) {
@@ -34,6 +34,13 @@ const assert=require("node:assert/strict");
       await page.waitForSelector("#c-mode");
       await page.selectOption("#c-mode","digits");
       await page.waitForFunction(()=>document.querySelector("#c-mode")?.value==="digits");
+      await go("circuits?demo=growth&mode=unary&t=28","#c-live h3 b","3");
+      await go("circuits?demo=growth&mode=handoff&t=205","#c-value","0");
+      await go("circuits?demo=growth&mode=remote&t=3299","#c-value","1");
+      await go("circuits?demo=growth&mode=remote&flip=1&t=3299","#c-value","0");
+      await go("circuits?demo=growth&mode=pace&flip=1&t=28","#c-value","1");
+      await go("circuits?demo=growth&mode=dyadic&t=1292","#c-value","100");
+      await go("circuits?demo=growth&mode=contact&t=17968","#c-value","0");
       await go("circuits?demo=growth&mode=compose&t=140","#c-live button:last-child b","1");
       await go("circuits?demo=growth&mode=compose&flip=1&t=100","#c-value","00");
       await go("circuits?demo=growth&mode=outputs&t=268","#c-value","1");
