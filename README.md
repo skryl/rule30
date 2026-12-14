@@ -69,6 +69,12 @@ predicate. A separate [rolling register](WAKE.md) shows all 16 binary
 gates at once and feeds two results into later gates. An external
 decoder can recover every earlier set of outputs from the final row.
 
+**Can the program use a clock again?** Yes. A [40-cell clock](CLOCKS.md)
+supports seven timing instructions. In a repeating program, a single
+bit selects a delay of 1,524 or 1,548 ticks. A [four-phase clock](CLOCKS.md#test-a-residue-then-write-it-back)
+can test a count modulo four and write the answer back. Lean proves that
+changing a single site can change every later read of the repeating bit.
+
 **Can a bit come back and affect a later write?** Yes. A separate
 [one-bit loop](LOOP.md) loads one of two data bits, writes it inverted,
 rereads it at the original site and moves one cell left every three ticks.
@@ -260,6 +266,9 @@ Rows are functions from the integers to bits. The local update is
 | [Balance](Rule30/Balance.lean) and [Square](Rule30/Square.lean) | Equal counts with two probes or one fixed site, at scheduled ticks. |
 | [OtherAlarm](Rule30/Plan/OtherAlarm.lean), [BlockAction](Rule30/BlockAction.lean) and [QueuePeriod](Rule30/QueuePeriod.lean) | Sliding pair alarms, constraints on exact parallel block updates and the exact periods of ideal NAND queues. |
 | [PhaseGate](Rule30/PhaseGate.lean) | A clock marker and a terminal physical NAND of count parity and a trit predicate. |
+| [Channel](Rule30/Channel.lean) and [PeriodicChannel](Rule30/PeriodicChannel.lean) | Composition with changing register widths, including indefinite execution on a periodic stream. |
+| [PhaseLatch](Rule30/PhaseLatch.lean) and [ClockLoop](Rule30/ClockLoop.lean) | Parity-dependent delay, trit transfer, self-timed repeating control and single-site interventions. |
+| [ClockFour](Rule30/ClockFour.lean) | Physical equality modulo four, conditional write and permanent storage after a single-site switch. |
 | [Wake](Rule30/Wake.lean) | Five bits of rolling memory, 16 simultaneous gates, two causal links and an externally recoverable history. |
 | [Edges](Rule30/Edges.lean) | A finite search bound for any finite-memory observer of both outward-moving half-lines on periodic tails. |
 | [FixedQueue](Rule30/FixedQueue.lean) | Fixed-site NAND queue samples, controlled flips and failures beyond the fitted horizon for queue lengths 2, 3 and 4. Length 4 uses an XOR reader. |

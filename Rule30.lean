@@ -31,3 +31,5 @@ import Rule30.Displacement
 import Rule30.Square
 import Rule30.PhaseGate
 import Rule30.Wake
+import Rule30.ClockLoop
+import Rule30.ClockFour

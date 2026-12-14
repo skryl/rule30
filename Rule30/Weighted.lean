@@ -86,9 +86,9 @@ theorem Tape.shift {y : Row} (h : Tape x j cs) (d : Int)
     · rw [show j+d-↑(width c) = j-↑(width c)+d by omega]
       exact ih h.2 (fun i hi => moved i (by omega))
 
-private theorem valid_tail {n a : Nat} {r : Fin 3} (h : Has x j (n+24) a)
-    (ok : agree n (evolve a 12) a = true ∧ agree 24 (a >>> n) (seam r) = true) :
-    Has x (j+n) 24 (seam r) ∧ ∀ i, j ≤ i → i < j+n → run x 12 (i+12) = x i := by
+theorem valid_tail {n a r : Nat} (h : Has x j (n+24) a)
+    (ok : agree n (evolve a 12) a = true ∧ agree 24 (a >>> n) r = true) :
+    Has x (j+n) 24 r ∧ ∀ i, j ≤ i → i < j+n → run x 12 (i+12) = x i := by
   constructor
   · have clip : Has x (j+n) 24 (a >>> n) := by
       intro i hi
@@ -244,11 +244,13 @@ theorem chunk_sound {n a : Nat} (h : Has x j n a) (k : Nat)
     rw [Nat.mul_succ, show 3*k+3 = 3+3*k by omega,run_add,Int.natCast_add,← Int.add_assoc]
     exact ih pass good
 
-def verify (s target n a : Nat) : Nat → Bool
-  | 0 => decide (40 ≤ n) && agree 40 a (join 1 24 s target)
+def verifyWidth (size s target n a : Nat) : Nat → Bool
+  | 0 => decide (24+size ≤ n) && agree (24+size) a (join 1 24 s target)
   | k+1 =>
     let z := chunk n a 4
-    decide (24 ≤ z.1) && agree 24 z.2 s && verify s target z.1 z.2 k
+    decide (24 ≤ z.1) && agree 24 z.2 s && verifyWidth size s target z.1 z.2 k
+
+abbrev verify := verifyWidth 16
 
 def gate (r : Fin 3) (c : Op) (q : Q) :=
   verify (seam r) (trit.state (act c q)) (24+(width c+16))
@@ -265,11 +267,11 @@ theorem verify_sound {s target n a t : Nat} (h : Tape x j cs)
     Has (run x (12*t)) (j+↑(12*t)) 16 target := by
   induction t generalizing x j n a with
   | zero =>
-    simp only [verify,Bool.and_eq_true,decide_eq_true_eq] at ok
+    simp only [verify,verifyWidth,Bool.and_eq_true,decide_eq_true_eq] at ok
     have reg := (Has.split (n:=24) (m:=16) (input.replace ok.1 ok.2)).2
     simpa [run] using And.intro h reg
   | succ t ih =>
-    simp only [verify,Bool.and_eq_true,decide_eq_true_eq] at ok
+    simp only [verify,verifyWidth,Bool.and_eq_true,decide_eq_true_eq] at ok
     have mid := chunk_sound input 4 (by have := ok.1.1; omega)
     rw [show 3*4 = 12 by decide, show j-24+↑(12:Nat) = j+12-24 by omega] at mid
     have same := mid.replace ok.1.1 ok.1.2

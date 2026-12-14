@@ -19,6 +19,8 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Arbitrary three-state automata with two raw readout cells | [Checked in Lean](PACKETS.md) with at most five command packets per letter |
 | Signed displacement controlled by a three-state machine | [Checked in Lean](WEIGHTED.md), including one fixed-site equality test at a scheduled tick |
 | Physical NAND of elapsed-time parity and the final control state | [Checked in Lean](Rule30/PhaseGate.lean) at a sampled moving marker |
+| Seven clock operations with phase-controlled delay and an indefinite two-speed loop | [Checked in Lean](CLOCKS.md), including single-cell interventions |
+| Equality modulo four, a timed conditional write and reusable clock storage | [Checked in Lean](Rule30/ClockFour.lean) for any list of dwell counts and writes |
 | Five-bit rolling memory and 16 simultaneous gates with a recoverable output history | [Checked in Lean](WAKE.md), including two feed-forward links |
 | Two-input AND and a persistent NAND output with unrestricted right continuation | [Checked in Lean](Rule30/Carrier.lean) |
 | Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |

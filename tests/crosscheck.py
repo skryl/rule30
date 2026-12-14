@@ -139,3 +139,40 @@ for actual, want in zip(lean.stdout.splitlines(), expected, strict=True):
     if Row(data, int(start), left, right) != want:
         raise AssertionError(f"register encoding disagreement at {start}")
 print(f"Lean and Python agree on {len(args)} complete register and command encodings")
+
+# Compare the complete command words and register codes used on the website
+# with the independently checked packed literals in the Lean certificates.
+import clock4
+import phase_latch
+from relay import expand, packed
+
+physical = []
+for name, word in (("PhaseLatch.write", phase_latch.WRITE), ("PhaseLatch.read", phase_latch.READ),
+                   ("ClockFour.read", clock4.READ), ("ClockFour.write", clock4.WRITE),
+                   ("ClockFour.conditional", clock4.BRANCH)):
+    physical.append((name+".toWord", expand(word)))
+for c, (word, _) in enumerate(phase_latch.OPS.values()):
+    physical.append((f"(PhaseLatch.token {c}).toWord", expand(word)))
+for b in (0, 1):
+    flag = str(bool(b)).lower()
+    physical += [(f"PhaseLatch.reg {flag}", phase_latch.REG[b]),
+                 (f"PhaseLatch.clock {flag}", phase_latch.CLOCK[b]),
+                 (f"ClockFour.result {flag}", clock4.BIT[b])]
+for q, bits in enumerate(clock4.CLOCK):
+    physical.append((f"ClockFour.clock {q}", bits))
+source = """
+import Rule30.ClockFour
+import Rule30.ClockLoop
+open Rule30
+def words : List Channel.Word := [%s]
+#eval IO.println (String.intercalate "\\n" (words.map (fun w => s!"{w.len},{w.data}")))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"],
+                      input=source % ",".join(name for name, _ in physical),
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+for row, (name, bits) in zip(lean.stdout.splitlines(), physical, strict=True):
+    if row != f"{len(bits)},{packed(bits)}":
+        raise AssertionError(f"clock packet disagreement for {name}")
+print(f"Lean and the simulator agree on all {len(physical)} clock packets and register words")

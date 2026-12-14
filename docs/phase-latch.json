@@ -1,0 +1,59 @@
+{
+  "write": "BBBBBBBAAABBBAABABABAAA",
+  "read": "BBAAAAAAABBBBBBBAAAB",
+  "states": [
+    "0110110100110111010111010000110100001101",
+    "0110110100110111010111010011000011110111"
+  ],
+  "ops": {
+    "hold": [
+      "BBBBBBBBBBBBBBBBBBBBBAAABBBAABBABBBABBAAA",
+      [
+        0,
+        0
+      ]
+    ],
+    "flip": [
+      "BBBBBBBBBBBBBAAABBBABBABBBBBAABBBBBBAAABB",
+      [
+        1,
+        1
+      ]
+    ],
+    "clear": [
+      "BBBBBBBBBBBBBBBAAAAABBABBABBBBBBBBAAABBBB",
+      [
+        0,
+        1
+      ]
+    ],
+    "set": [
+      "BBBBBBBBBBBBBAAABBBBBBAABAABBBAAABBBBBBBB",
+      [
+        1,
+        0
+      ]
+    ],
+    "add_if_odd": [
+      "BBBBBBBAAABBAABABBBBABBBBBBBAAABBBBBBBBBB",
+      [
+        0,
+        2
+      ]
+    ],
+    "add_if_even": [
+      "BBBBBBBBBAAABBAABBBBBBBABBBABBAAABBBBBBBB",
+      [
+        2,
+        0
+      ]
+    ],
+    "subtract": [
+      "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      [
+        -4,
+        -4
+      ]
+    ]
+  }
+}

@@ -56,20 +56,6 @@ private theorem Rail.shift (h : Rail x j cs)
     · rw [show j+12-↑(width c) = j-↑(width c)+12 by omega]
       exact ih h.2 (fun i lo hi => same i (by omega) (by omega))
 
-private theorem suffix {n v : Nat} {r : Fin 3} (input : Has x j (n+24) v)
-    (ok : agree n (evolve v 12) v = true ∧ agree 24 (v >>> n) (seam r) = true) :
-    Has x (j+↑n) 24 (seam r) ∧ ∀ i, j ≤ i → i < j+↑n → run x 12 (i+12) = x i := by
-  have last : Has x (j+↑n) 24 (v >>> n) := by
-    intro i hi
-    rw [Nat.testBit_shiftRight, input (n+i) (by omega)]
-    congr 1
-    omega
-  refine ⟨last.replace (Nat.le_refl _) ok.2,?_⟩
-  intro i lo hi
-  have out := (input.after (m:=n) 12 (by omega)).replace (Nat.le_refl _) ok.1
-  have eq := (out (i-j).toNat (by omega)).symm.trans (input _ (by omega))
-  rwa [show j+↑(i-j).toNat = i by omega, show j+↑(12:Nat)+↑(i-j).toNat = i+12 by omega] at eq
-
 /-- The first four guard cells reproduce from the guard alone. Its last
 24 cells form seam 0, so the ordinary packet join tests apply from here. -/
 private theorem Rail.safe (h : Rail x j cs) :
@@ -77,7 +63,7 @@ private theorem Rail.safe (h : Rail x j cs) :
     ∀ i, j-↑(cells cs)-28 ≤ i → i < j-24 → run x 12 (i+12) = x i := by
   induction cs generalizing j with
   | nil =>
-    have cert := suffix (r:=0) (n:=4) (x:=x) (j:=j-28) (v:=guard) h (by decide +kernel)
+    have cert := valid_tail (r:=seam 0) (n:=4) (x:=x) (j:=j-28) (a:=guard) h (by decide +kernel)
     rw [show j-28+↑(4:Nat) = j-24 by omega] at cert
     exact ⟨⟨0, cert.1⟩, by simpa [cells] using cert.2⟩
   | cons c cs ih =>
@@ -87,7 +73,7 @@ private theorem Rail.safe (h : Rail x j cs) :
     rw [show j-↑(width c) = j-↑(width c)-24+↑(24:Nat) by omega] at word
     have strip := last.append word
     rw [Nat.add_comm] at strip
-    obtain ⟨tail,next⟩ := suffix strip (join_ok r c)
+    obtain ⟨tail,next⟩ := valid_tail strip (join_ok r c)
     rw [show j-↑(width c)-24+↑(width c) = j-24 by omega] at tail next
     refine ⟨⟨_,tail⟩,?_⟩
     rw [cells, Int.natCast_add]
@@ -105,7 +91,7 @@ private theorem Rail.verify_all {s target n v t : Nat} (h : Rail x j cs)
     Has (run x (12*t)) (j+↑(12*t)) 16 target := by
   induction t generalizing x j n v with
   | zero =>
-    simp only [verify, Bool.and_eq_true, decide_eq_true_eq] at ok
+    simp only [verify, verifyWidth, Bool.and_eq_true, decide_eq_true_eq] at ok
     have reg := (Has.split (n:=24) (m:=16) (input.replace ok.1 ok.2)).2
     constructor
     · intro k hk
@@ -113,7 +99,7 @@ private theorem Rail.verify_all {s target n v t : Nat} (h : Rail x j cs)
       simpa [this,run]
     · simpa [run] using reg
   | succ t ih =>
-    simp only [verify, Bool.and_eq_true, decide_eq_true_eq] at ok
+    simp only [verify, verifyWidth, Bool.and_eq_true, decide_eq_true_eq] at ok
     have mid := chunk_sound input 4 (by have := ok.1.1; omega)
     rw [show 3*4 = 12 by decide, show j-24+↑(12:Nat) = j+12-24 by omega] at mid
     have same := mid.replace ok.1.1 ok.1.2

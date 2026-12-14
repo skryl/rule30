@@ -2,7 +2,8 @@
 import argparse
 import json
 
-from relay import evolve, expand, machines, packed
+from channel import observe as samples
+from relay import expand, machines
 from rule30 import Row
 from wire import A as SHORT, B as BLANK
 
@@ -44,21 +45,6 @@ def encoded(program, site, state, right="0"):
     # A space is one short padding command. Its left tail repeats forever.
     packets = "".join(BLANK if c == " " else expand(OPS[c][0]) for c in reversed(program))
     return Row(packets+TRIT.states[state], site-len(packets), BLANK[::-1], right)
-
-
-def samples(row, windows):
-    """Read each (tick, site, width) from a single evolution, without wraparound."""
-    left = min(site-t for t, site, _ in windows)
-    stop = max(site+w+t for t, site, w in windows)
-    x = packed("".join(str(row[i]) for i in range(left, stop)))
-    clock = 0
-    for t, site, w in windows:
-        if t < clock:
-            raise ValueError("sample ticks must be nondecreasing")
-        x = evolve(x, t-clock)
-        start = site-left-t
-        yield f"{(x >> start) & ((1 << w)-1):0{w}b}"[::-1]
-        clock = t
 
 
 def decode(bits):
