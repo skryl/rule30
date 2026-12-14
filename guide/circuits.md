@@ -8,6 +8,16 @@ The nearby visits in the browser let you inspect individual gates. The
 proofs of simultaneous sweeps and archive checkpoints use much longer
 waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
 
+## From a stored value to a new decision
+
+| Experiment | What to watch | Proof |
+| --- | --- | --- |
+| [Keep both balances](https://rule30.computer/#circuits?demo=growth&mode=renew&t=2089) | U and V reach 260 together. Switch the first increment and the final pair changes from 11 to 00. | [Eight-tick updates](../WATCH_HEAD_RENEW.md) |
+| [Compare twice](https://rule30.computer/#circuits?demo=growth&mode=balances&t=1503) | Lower U or V and compare the new values. | [Two comparisons](../WATCH_HEAD_CASCADE.md) |
+| [Follow a write](https://rule30.computer/#circuits?demo=growth&mode=gray&t=224) | A new digit of X selects the next digit of Y. | [Gray code](../COMPASS_GRAY.md) |
+| [Recover both records](https://rule30.computer/#circuits?demo=growth&mode=deck&t=220) | The first probe after a reset retrieves the skipped bit. | [Two probes](../QUICK_LIBRARY_PULSE_DECK.md) |
+| [Read one moving cell](https://rule30.computer/#circuits?demo=growth&mode=listen&t=12) | An external decoder rules out words as the receiver changes. | [Moving trace](../RAY_LISTEN.md) |
+
 ## Feedback and stored bits
 
 | Try the other circuits | What the run establishes |

@@ -1302,6 +1302,55 @@ for(const word of ["00","01","10","11"])for(const state of [0,1])for(const flip 
 for(const [mode,word] of [["writeback","100"],["writeback","0A"],["rayread","0/1"],["shuttle","010"],["ribbon","111/01/2"],["ribbon","00"],
   ["mxprogram","T/110"],["mxprogram","S".repeat(13)+"/011"],["mxloop","020"],["mxalarm","30"],["mxalarm","-1"]])
   assert.throws(()=>storageRun(null,{mode,word}));
+for(const word of ["1/2","129/2","129/130","257/130","385/386"]){
+  const [a,b]=word.split("/").map(Number);
+  for(const state of [0,1])for(const flip of [false,true]){
+    const r=replayStorage({mode:"renew",word,state,flip}).renew;
+    const choice=state^Number(flip);
+    assert.equal(r.answer,(a+1-choice===b+choice)?"11":"00");
+    r.pair.forEach(([x,y,q],i)=>{
+      assert.equal(x,a+Math.floor((i+1-choice)/2));
+      assert.equal(y,b+Math.floor((i+choice)/2));
+      assert.equal(q,i?choice^(i%2):state);
+    });
+  }
+}
+for(const word of ["3/2/6/5","3/4/6/5","1/0/1/1","5/4/10/9","5/5/6/1"]){
+  const [A,B,U,V]=word.split("/").map(Number);
+  for(const id of [-1,0,1,2,3]){
+    if(id===3&&B+1!==A)continue;
+    const {balances:r}=replayStorage({mode:"balances",word,state:Math.max(id,0),flip:id>=0});
+    const address=Number(A===B+1)^Number(id===0||id===3);
+    assert.equal(r.address,address);
+    assert.equal(r.nextU,U+((U%4===1)?1:-1)*((1-address)^Number(id===1)));
+    assert.equal(r.nextV,V-(address^Number(id===2)));
+    assert.equal(r.answer,r.nextU===r.nextV?"11":"00");
+  }
+}
+for(const word of ["10","10110","10101100","11111111","00000000"]){
+  const [lo,hi]=[0,1].map(state=>replayStorage({mode:"listen",word,state}).listener);
+  assert.deepEqual(lo.history,hi.history);
+  assert.deepEqual(lo.film.map(x=>1-x),hi.film);
+  assert.equal(lo.history.at(-1).known,word);
+  assert.equal(lo.history[0].count,2**word.length);
+  assert.equal(lo.history.at(-1).count,1);
+  if(word==="10110")assert.equal(lo.index,21);
+}
+for(let x=0;x<4;x++)for(let y=0;y<4;y++){
+  const word=x+"/"+y;
+  const [a,b]=[false,true].map(flip=>replayStorage({mode:"gray",word,flip}));
+  assert.equal(a.gray.received,1-b.gray.received);
+  for(const s of [a,b])assert.equal(Number(s.events.find(e=>e.tick===s.gray.arrival).value),s.gray.received);
+}
+for(const state of [0,1])for(const pair of ["00","01","10","11"])for(const tests of ["","111","101"]){
+  const d=replayStorage({mode:"deck",state,word:pair+"/"+tests+"/01"}).deck;
+  assert.equal(d.other,+pair[1-state]);
+  assert.equal(d.s,+pair[state]);
+  assert.equal(d.answer,d.s&(1-d.other)&Number(!tests.includes("0")));
+}
+for(const [mode,word] of [["renew","129/258"],["renew","01/2"],["listen","1"],["listen","111111111"],["gray","4/0"],["gray","2"],
+   ["balances","2/1/1/1"],["balances","3/0/6/5"],["balances","3/2/6/9"],["deck","10/111/0"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);

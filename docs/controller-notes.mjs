@@ -2,6 +2,16 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  renew:["The balances keep growing during a test","One amount increases every eight ticks. A comparison of the first changed pair travels to a separate writer. In the meantime both amounts keep growing.",
+    "Try 129/130. Change which amount goes first. Then set U to 257 and check whether the parity alone decides equality."],
+  balances:["Compare the numbers after a write","The first comparison changes one of two balances. A second comparison reads both updated amounts and controls a final write.",
+    "Try 3/2/6/5 and 3/4/6/5. B has the same parity in both. To test the new B bit, choose B on a tie with the first input."],
+  gray:["A bit chooses the next digit","Every command changes one bit in one of two growing words. On its next visit that bit tells a scan of the other word whether to stop or keep going.",
+    "Enter X/Y with each number from 0 through 3. Try 0/0 and 1/1. Flip the first write and compare the stop bit at its return."],
+  deck:["Read both bits after a reset","A station chooses one record and clears its register. Two identical probes recover the skipped record and then test the selected one. The answer chooses a distant bit.",
+    "Enter a pair, up to eight test bits and another pair. Compare 10/111/01 with 10/101/01, then change the initial address."],
+  listen:["One moving cell reveals a word","Watch a single receiver while the register runs. Each change or repeat rules out more possible words. The source returns intact after a full cycle.",
+    "Enter two to eight bits. Switch the initial receiver bit Z. The trace complements but the same digits emerge at the same times."],
   writeback:["Does the controller reset twice?","Two cells feed a NAND gate. The controller writes a bit and resets. That new memory cell decides whether the next reset succeeds.",
     "Try 10, then 11. Select the write at 113 or the gate at 109 and use Flip one cell to compare the next step."],
   twowrites:["Write one record and read the other","Every 32 ticks one record changes and its neighbor stays put. The next sweep reads the bit just written and adds it to W by XOR.",
@@ -196,6 +206,31 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  renew:["Two numbers on one growing row",
+    "At each visit the extreme ones give the lengths. Three cells near the right endpoint give the parities and the address. This is enough to recover both amounts directly from one row, even after many operations.",
+    "For the comparison, choose U = 128u+1 and V = 128d+2 with d at most u. The lab offers u and d from 0 to 3. After the first increment, NOR of the two parities must arrive at the same time as a second pulse. Both the lengths and the bits matter.",
+    "The controller alternates between U and V. A diagnostic edit at tick 7 exchanges the two update orders. On ordinary runs the comparison recurs at larger amounts with the same difference. It writes to a separate pair. We still need that answer to select the next increment.",
+    "WATCH_HEAD_RENEW",["WatchHeadRenewCounts","Holds.keep",78],["WatchHeadRenewChoice","Input.switch",68],["WatchHeadRenewGrowth","Input.synchronized",87],["WatchHeadRenewReturn","Input.full",88]],
+  deck:["Two probes of the same memory",
+    "A fixed station first chooses one of two input bits. At tick 208 all thirteen register sites are in the zero pattern. At tick 220 site 12 reads the bit the station skipped earlier.",
+    "Call the first selection S and the skipped value U. The next probe sees S OR U. A high U suppresses the result, leaving (NOT U) AND S at tick 416. Each later test bit can clear the address. The final pair is supplied in advance.",
+    "The 117-cell detector can match at tick 312 when U is one and at tick 104(n+5) when the final selection is one. Here n counts the intervening tests. The proof covers every tick for any finite number of tests. The two recovered values come from growing memory. The distant pair comes from the initial tape.",
+    "QUICK_LIBRARY_PULSE_DECK",["QuickLibraryPulseDeckRead","PairRead.both",105],["QuickLibraryPulseDeckReach","Reach.addressed",69],["QuickLibraryPulseDeckReach","Reach.reports",105]],
+  listen:["A receiver shared by every word",
+    "The green cells at the start are the word, read from right to left. During the run watch Z, just to the left of the slowest digit. The decoder only sees whether Z changes between successive ticks.",
+    "The decoder compares these changes with every phase of a known reference orbit. It reveals a digit as soon as all remaining words agree. The lookup runs in the lab. The cellular automaton itself performs a different operation. It uses each new write at the next visit of the neighboring clock.",
+    "For m bits put p = 2 raised to m−1. The next two cells Y and A give the change E = Y OR A. After p ticks Y complements and A repeats, so A is the AND of the two changes. When A is zero, E reveals Y. When A is one, Y complements at the next tick. The full 2p changes distinguish all words.",
+    "RAY_LISTEN",["RayListenPhase","readsWord",68],["RayListenPhase","readsAt",96],["RayListenPower","complete",32],["RayListenRotate","Visit.transfer",19],["RayListenCross","exact_table",97]],
+  balances:["Two tests on the same run",
+    "Start with A and B. The circuit adds one to B and leaves A alone. A tie after that increment lowers V by one. Otherwise the write changes U by one. A new equality test uses the changed U and V together.",
+    "Compare 3/2/6/5 with 3/4/6/5. The first run takes 6 and 5 to 6 and 4, then writes 00. The second takes them to 5 and 5, then writes 11. Changing one low bit after the first write can redirect the second test.",
+    "A is odd and B starts at least A−1. The low bits X and Y encode U = 4u+1+X and V = 4d+1−Y with d ≤ u. After the write equality requires both u = d and NOR of the two new bits. The comparisons recur while A and B grow. U and V start each repetition at their original values.",
+    "WATCH_HEAD_CASCADE",["WatchHeadCascadeRun","Input.compute",57],["WatchHeadCascadeRun","Input.stored",71],["WatchHeadCascadeRun","Input.through",89],["WatchHeadCascadeRepeat","Input.full",64]],
+  gray:["One changed bit, every other bit retained",
+    "Read the bits of X and Y alternately, starting at the low end. X0 is followed by Y0, then X1, then Y1. A moving scan passes zeros and stops on its first high flag. Only the selected record changes.",
+    "On the next visit the new logical bit itself supplies the stop flag for the next record in the opposite word. In the diagnostic copy, changing one cell just after the first write reverses the stop decision. We do not assign logical words to the edited row.",
+    "The interleaved words form the reflected binary Gray code of a rank n. The address is the first zero in n. Each command adds one to n. Both words grow without bound, but the rank fixes every subsequent update. This display uses an empty payload and a clock factor of 32.",
+    "COMPASS_GRAY",["CompassGrayFeedback","Panel.use",107],["CompassGrayBranch","Panel.opposite",53],["CompassGrayBranch","Panel.unbounded",82],["CompassGrayEncoding","Gray.loop",143]],
   writeback:["A decision survives a reset",
     "Enter two bits A and B. Both copies of NAND appear at tick 11. At tick 22 the controller has moved right by two sites. Its new memory starts with A AND NOT B. For input 10 this is one. For all other inputs it is zero.",
     "A zero restores the controller again at tick 44. Changing just site 113 reverses this decision for every input. For 10, changing just site 109 at the earlier gate also reverses the decision. The diagnostic takes effect after the selected reading.",
@@ -681,6 +716,29 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.renew)return '<h2>Which amount increases first?</h2><div class="revisit-list">'+
+    link("renew","129/130",0,8,"U goes first","130 / 130")+
+    link("renew","129/130",1,8,"V goes first","129 / 131")+
+    link("renew","129/130",0,2089,"Compare after increasing U","Write 11")+
+    link("renew","257/130",0,2089,"Same parities, longer gap","Write 00")+"</div>";
+  if(s.balances)return '<h2>Change only the initial B</h2><div class="revisit-list">'+
+    link("balances","3/2/6/5",0,1493,"A tie after the increment","Choose V")+
+    link("balances","3/2/6/5",0,3584,"Compare 6 with 4","Write 00")+
+    link("balances","3/4/6/5",0,1493,"The same parity, a longer gap","Choose U")+
+    link("balances","3/4/6/5",0,3584,"Compare 5 with 5","Write 11")+"</div>";
+  if(s.gray)return '<h2>Where does the scan stop?</h2><div class="revisit-list">'+
+    link("gray","0/0",0,224,"The changed X0 selects Y0","Stop")+
+    link("gray","1/1",0,480,"The changed X0 passes Y0","Continue")+
+    link("gray","2/0",0,12544,"Wait for Y1 to reach X2","Stop")+"</div>";
+  if(s.deck)return '<h2>After the register clears</h2><div class="revisit-list">'+
+    link("deck","10/111/01",0,220,"Read the skipped value","0")+
+    link("deck","10/111/01",0,416,"Read the original selection","1")+
+    link("deck","10/111/01",0,832,"Pass all three tests","Report")+
+    link("deck","10/101/01",0,832,"A zero changes the destination","Silent")+"</div>";
+  if(s.listener)return '<h2>Two traces, one word</h2><div class="revisit-list">'+
+    link("listen","10110",0,11,"Start Z low","Phase 21")+
+    link("listen","10110",1,11,"Start Z high","Phase 21")+
+    link("listen","10101100",0,12,"Resolve eight digits in stages","Follow Z")+"</div>";
   if(s.writeback)return '<h2>Follow the unedited run</h2><div class="revisit-list">'+
     link("writeback","10",1,11,"Watch the NAND gate","Two copies")+
     link("writeback","10",0,22,"Read the new memory","One")+

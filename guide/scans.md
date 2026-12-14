@@ -1,6 +1,6 @@
 # VI. Scans and transformations
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 101](https://rule30.computer/rule30-computer.pdf#page=101) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 106](https://rule30.computer/rule30-computer.pdf#page=106) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## How a scan uses the previous answer
 
@@ -83,6 +83,23 @@ bit sensitive to every low digit of a register of any chosen width.
 Each pair can act as the inputs of an AND, up to polarity, by setting
 the other digits appropriately. The program stays fixed. Its
 preparation can change cells between the data digits.
+
+## Reading and changing a word
+
+A [shared receiver](../RAY_LISTEN.md) identifies the first m carry
+digits from 2ᵐ changes of one moving cell, for any m of at least two.
+Try [five digits](https://rule30.computer/#circuits?demo=growth&mode=listen&word=10110&t=11).
+Changing the initial receiver bit complements the trace. The same
+external decoder recovers the same word.
+
+Inside Rule 30, a neighboring cell exchanges two bits at each visit.
+Fifteen of sixteen consecutive instruction pairs occur repeatedly at
+sufficiently high levels. Two successive `10` instructions are impossible.
+
+A [one-way scan](../TRANSIT_SWEEP.md) consumes a pair at each stage and
+uses the answer at the next stage. In a [different layout](../TRANSIT_POST.md)
+a delayed packet can subtract one from a word of any width. The borrow
+itself finds the first one.
 
 ---
 

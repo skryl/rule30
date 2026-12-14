@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 111](https://rule30.computer/rule30-computer.pdf#page=111) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 118](https://rule30.computer/rule30-computer.pdf#page=118) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -10,21 +10,34 @@ sites must appear if and only if the simulated program halts.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=112).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=114)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=119).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=121)
 would settle the question.
 
 | Approach | What the construction still needs |
 | --- | --- |
 | [Cyclic tag systems](../PROOF_PLAN.md) | After reading and deleting the head, append the selected word and restore the representation of the queue. |
-| [Two counters](../WATCH_HEAD_SPLIT.md) | Increment one balance without reducing the other. Branch on the newly computed zero flags. |
+| [Two counters](../WATCH_HEAD_RENEW.md) | Let a comparison select the next increment or decrement, then keep both updated values available for the next test. |
 | [Arithmetic search](../Rule30/Diophantine.lean) | Enumerate candidate inputs and test the equation on each one in a single run. |
 | [Growing words](../MOTOR_TRIPLE.md) | Preserve a readable representation of the operands through arbitrarily many resets and detect the source halt. |
 | [Recurrent memory](../QUAD_SHUTTLE.md) | Select, read and rewrite old records repeatedly while keeping all other data usable. |
 
 ## What can run repeatedly?
 
-Three counter layouts isolate the missing step.
+Two comparisons and a persistent pair illustrate the gap.
+
+- [Choose which amount to change](../WATCH_HEAD_CASCADE.md). The
+  result of one comparison changes U or V. A second comparison tests
+  both new amounts. Each repeat starts with the original U and V.
+- [Keep each change](../WATCH_HEAD_RENEW.md). Both balances survive an
+  increment every eight ticks. A comparison of the updated pair directs
+  a separate write. The addresses alternate and the same difference
+  returns when the comparison repeats.
+- [Add or subtract](../QUAD_TALLY.md). Each unit shifts the next arrival
+  by 46 ticks. On nonnegative values the zero test decides which of two
+  cells to toggle. The instruction sequence still comes from the seed.
+
+Earlier benchmarks isolate individual operations.
 
 - [Both updated registers return](../COMPASS_BORROW.md) every 64 ticks.
   Together they encode a single countdown.
@@ -33,8 +46,11 @@ Three counter layouts isolate the missing step.
 - A [word-wide test](../COMPASS_PULSE.md) enables an unbounded count
   or preserves the initial number. Every test receives the same word.
 
-Can a branch depend on a changing word and still leave the two
-registers independently writable?
+In a [Gray-code register](../COMPASS_GRAY.md) a newly written digit
+decides whether to stop or continue scanning the other word. All
+other logical digits survive the write. The same orbit reaches
+arbitrarily distant addresses. Both words together follow a single
+count. Can a program choose the next operation on that storage?
 
 A [two-record circuit](../WATCH_HEAD_ROUTE.md) computes which record
 to change. The next sweep uses the change and restores both records.

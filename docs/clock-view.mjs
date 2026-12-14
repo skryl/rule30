@@ -32,6 +32,7 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
+  "Memory and control":["renew","balances","gray","deck","listen"],
   "Writing and reading":["writeback","twowrites","routed","glider","seam"],
   "Counters and carries":["duplex","fourkey","carryscan","walltest"],
   "Read and return":["shuttle","rayread","ribbon"],
@@ -208,9 +209,12 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
     $("#c-state-label").hidden=!state;
-    $("#c-state-label span").textContent=extended?({writeback:"Flip site",duplex:"Direction",fourkey:"DBAC",rayread:"Visit",recall:"AB",quadops:"Flag",vault:"H",speednand:"Bit",journey:"Bit",lasting:"Bit",dfa:"Start",duetgates:"Start",duetloop:"Start",duetwatch:"Start",gatepair:"ABC",writegate:"AB",rate:"AB",rhythm:"AB",stagger:"ABC",port:"Switch",borrow:"Borrow",addressed:"A",far:"AB",quarter:"AB",marked:"AB",outpost:"VUW",remotegate:"VU",returnline:"V",counted:"Route",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
+    $("#c-state-label span").textContent=extended?({renew:"First +1",balances:"Flip site",deck:"Address",listen:"Initial Z",writeback:"Flip site",duplex:"Direction",fourkey:"DBAC",rayread:"Visit",recall:"AB",quadops:"Flag",vault:"H",speednand:"Bit",journey:"Bit",lasting:"Bit",dfa:"Start",duetgates:"Start",duetloop:"Start",duetwatch:"Start",gatepair:"ABC",writegate:"AB",rate:"AB",rhythm:"AB",stagger:"ABC",port:"Switch",borrow:"Borrow",addressed:"A",far:"AB",quarter:"AB",marked:"AB",outpost:"VUW",remotegate:"VU",returnline:"V",counted:"Route",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
     const total=extended?options[m][3]:m==="four"?4:2;
-    const label=k=>m==="writeback"?["113 · Write","109 · NAND"][k]:
+    const label=k=>m==="renew"?["U","V"][k]:
+      m==="balances"?["First decision","New U","New V","B on a tie"][k]:
+      m==="deck"?["0 · Left","1 · Right"][k]:
+      m==="writeback"?["113 · Write","109 · NAND"][k]:
       m==="duplex"?["Down","Up"][k]:
       m==="fourkey"?k.toString(2).padStart(4,"0"):
       m==="rayread"?s.word.split("/")[k]:
@@ -238,9 +242,9 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       flip?s.flip?`Diagnostic copy · One cell at site ${site(s.edit[1])} changes just after tick ${s.edit[0]}. The rest of the run follows Rule 30.`:
       "The left background repeats forever. This view shows the first few rounds. Try flipping one cell to check which later reads depend on it.":
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
-    $("#c-live").hidden=!s.passes&&!rounds.has(s.mode)&&!s.quad&&!s.duet&&!s.writing&&!s.scanner&&!s.minus&&!s.meeting&&!s.digits&&!s.route&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
+    $("#c-live").hidden=!s.renew&&!s.listener&&!s.passes&&!rounds.has(s.mode)&&!s.quad&&!s.duet&&!s.writing&&!s.scanner&&!s.minus&&!s.meeting&&!s.digits&&!s.route&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
     $("#c-live").innerHTML=$("#c-live").hidden?"":livePanel(s);
-    $(".bench",main).classList.toggle("long-input",["glider","seam","mxprogram","ribbon","quadops","dfa","duetgates","duetloop","write","scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
+    $(".bench",main).classList.toggle("long-input",["balances","deck","glider","seam","mxprogram","ribbon","quadops","dfa","duetgates","duetloop","write","scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
     $("#c-scans").hidden=!s.scans;
     $(".clock-tape",main).hidden=!!s.scans||!!s.passes;
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");

@@ -147,6 +147,33 @@ copies its previous result to two inputs of the next controller.
 [Transfers to increasing sites](../QUAD_RISING.md) prove an effect
 between successively farther addresses in separate comparisons.
 
+## Arithmetic that changes its next input
+
+**[Compare two changed amounts](../WATCH_HEAD_CASCADE.md).** Start with
+A = 3 and B = 2, then increase B. Equality makes the writer lower V.
+Start with B = 4 and the writer lowers U instead. In both runs U and V
+start at 6 and 5. The next comparison uses the new numbers and writes
+[00](https://rule30.computer/#circuits?demo=growth&mode=balances&t=3584)
+or [11](https://rule30.computer/#circuits?demo=growth&mode=balances&word=3/4/6/5&t=3584).
+The [first test](../WATCH_HEAD_COMPARE.md) uses the whole amounts.
+
+**[Keep both amounts through the next operation](../WATCH_HEAD_RENEW.md).**
+Each endpoint moves eight cells outward between observations. The lengths
+and two physical parity bits determine the numbers. Watch
+[129 and 130 become 260 and 260](https://rule30.computer/#circuits?demo=growth&mode=renew&t=2089).
+The initial address determines the order. It alternates thereafter.
+
+**[Return a bit to the other word](../COMPASS_GRAY.md).** A
+[countdown](../COMPASS_TALLY.md) feeds a growing count. Interleave the
+two words to get the Gray code of the count. At every step only one
+bit changes. [Follow the changed bit](https://rule30.computer/#circuits?demo=growth&mode=gray&word=2/0&t=12544)
+when it selects the next address in the opposite word.
+
+**[Count by arrival time](../QUAD_TALLY.md).** A signed count shifts the
+arrival by 46 ticks per unit. At a nonnegative count the test chooses
+which of two cells to complement. The instruction tape can add or
+subtract. It is prepared in advance.
+
 ---
 
 Next · [V. Growing storage](storage.md)

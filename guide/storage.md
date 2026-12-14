@@ -1,6 +1,6 @@
 # V. Growing storage
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 70](https://rule30.computer/rule30-computer.pdf#page=70) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 73](https://rule30.computer/rule30-computer.pdf#page=73) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Adding digits and preserving old results
 
@@ -250,7 +250,7 @@ value to site 29 at tick 3,037. A [368-tick selector](../QUAD_FUNNEL.md)
 uses its last answer to choose the next source. Its older records
 remain externally decodable.
 
-**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=97).**
+**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=100).**
 A [2,270-tick loop](../QUAD_SHUTTLE.md) stores a bit, resets every cell
 to its left, reloads the bit and uses it to control a NOR. The answer
 becomes the next stored bit. These steps repeat indefinitely. On the
@@ -261,7 +261,7 @@ operands as logical records chosen by the computation.
 The input `0010` selects B. Flip the record in a diagnostic copy to
 see A take its place.
 
-**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=98).**
+**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=101).**
 After one write and after three writes, the first 156 cells agree.
 The [same reader](../WATCH_RAY.md) can tell the two histories apart.
 One run first reports at tick 60,083. The other stays silent forever.
@@ -271,6 +271,30 @@ the running machine to choose where to read remains open.
 [Compare the two visits](https://rule30.computer/#circuits?demo=growth&mode=rayread&t=871).
 Change **Visit** from 1 to 3 to see the corresponding read at tick
 2,367. The two cells change from `00` to `01`.
+
+## Read the value that was skipped
+
+Start with a pair, an address and a
+[fixed station](../QUICK_LIBRARY_PULSE_DECK.md). At tick 11 it has
+chosen one bit of the pair. At tick 208 its register has cleared.
+[Look at site 12 at tick 220](https://rule30.computer/#circuits?demo=growth&mode=deck&t=220).
+It now contains the other bit. Two identical probes recover the
+skipped value and then use it to gate the original selection.
+
+The result chooses between two distant bits on a tape prepared at
+the start. Try [three high tests](https://rule30.computer/#circuits?demo=growth&mode=deck&t=832)
+and then [one low test](https://rule30.computer/#circuits?demo=growth&mode=deck&word=10/101/01&t=832).
+The final report disappears. A separate [repeating probe](../QUICK_LIBRARY_PULSE_LOOP.md)
+uses the same command every 52 ticks.
+
+## Three bits that keep returning
+
+A [growing bank](../FORWARD_BALANCE.md) loads three physical bits
+at each station. One bit selects the direction of a two-bit count
+or enables a toggle, depending on the spacing. The three final bits
+return at the next load. The [earlier carry circuit](../FORWARD_CARRY.md)
+passes a decision to a higher level. A way to change each station's
+program during the run is still missing.
 
 ---
 

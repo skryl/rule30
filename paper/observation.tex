@@ -1,0 +1,74 @@
+\chapter{listen}{READING MOVING MEMORY}{Read a word at one moving cell}
+Can one receiver distinguish every possible word of a given width? For the carry register the answer is yes. A known, nonempty finite seed on blanks supplies the reference orbit. At any tick, $2^m$ changes of a single moving cell identify the current $m$ digits, for every $m\ge2$.
+
+\sectiontitle{An example with five bits}
+Write ray $j$ for physical site $t+j$ at tick $t$. Start the reference orbit with a single one at zero. Its first five carry rays are $-1,-3,-4,-6,-7$. Take phase 21, when they contain \code{10110}, and retain the row from ray $-7$ to the right. Put zeros to the left. The cell on ray $-8$ gives these 33 readings.
+\begin{center}
+\begin{tikzpicture}[x=4.25mm,y=7mm]
+\input{receiver-trace.tex}
+\foreach \bit [count=\x from 0] in \tracebits {
+  \ifnum\bit=1\def\bg{navy}\def\fg{white}\else\def\bg{paper}\def\fg{ink}\fi
+  \filldraw[fill=\bg,draw=white] (\x,0) rectangle ++(1,1);
+  \node[lab,text=\fg] at (\x+.5,.5) {\bit};
+}
+\foreach \x in {0,8,16,24,32}{
+  \node[below,font=\scriptsize,text=graytext] at (\x+.5,0) {t = \x};
+}
+\end{tikzpicture}
+\end{center}
+Compare the 32 changes with the reference cycle. In this case only phase 21 fits after just eleven changes. Starting the receiver at one complements the entire trace, leaving the changes intact. This decoder runs outside Rule 30.
+
+\sectiontitle{Why the changes suffice}
+Let $Y$ be the last carry ray and $A$ its right neighbor. After $p=2^{m-1}$ ticks, $Y$ complements and $A$ repeats. For the receiver $Z$ immediately to the left, Rule 30 gives
+\[
+ E(t)=Z(t)\mathbin{\mathrm{XOR}}Z(t+1)=Y(t)\lor A(t),\qquad
+ A(t)=E(t)\land E(t+p).
+\]
+Whenever $A$ is low, $E$ gives $Y$ directly. While $A$ is high, $Y$ complements on every tick. A whole half-period of high values would leave $Y$ unchanged since $p$ is even. So there is always a low value to start from. Work backwards to recover the two columns. These columns determine every signal the source can send to any common receiver on its left.
+
+\sectiontitle{An operation inside the automaton}
+Watch the next cell $W$ to the left. At a tick $t$ with $Y=0$, put $S=W(t)$ and $U=W(t+1)$. Suppose $n$ high ticks separate this visit from the next low tick. The next pair is
+\[
+ \big(U\mathbin{\mathrm{XOR}}(n\bmod 2),\quad S\mathbin{\mathrm{XOR}}A(t)\big).
+\]
+Use $A(t)$ and the parity of $n$ as an instruction. Two consecutive \code{10} instructions are impossible on any row. At sufficiently high carry levels all fifteen other instruction pairs recur with all four input states. In these coordinates the receiver cannot influence the source of the next instruction.
+
+\aside{\textbf{Why is one pair missing?} Call a tick active when $A$ or its right neighbor is high. A \code{10} instruction starts on an active tick followed by an inactive tick. To make that transition both cells must be high. Just before the next visit an inactive tick gives way to an active tick. The local rule prevents both cells from being high together immediately afterwards.}
+
+\evidence{\notes{RAY_LISTEN}{Trace and exclusions}\quad
+\source{RayListenPhase}{readsAt}\quad
+\source{RayListenCross}{exact\_table}\quad
+\source{RayListenTape}{Higher digits}\quad
+\growlab{listen\&word=10110\&t=32}{Decode the trace}}
+
+\chapter{sweep}{ONE-WAY OPERATIONS}{A moving gate and a borrow}
+A scan can pass a result forward without a separate circuit to bring it back. Two layouts show how much work that one trip can do. The first consumes a sequence of bit pairs. The second updates a number and finds the end of a borrow for itself.
+
+\sectiontitle{The old target is a second operand}
+Take a running bit $D$ and a fresh bit $B$. A later sampling tick supplies a second fresh bit $C$. At that tick four cells ending at the target hold $U,U,0,C$. The next update of the third cell gives $U\mathbin{\mathrm{XOR}}C$. This is the new target in a frame moving left. Three fixed signs $z,l,r$ at that stage give
+\[
+ U=z\mathbin{\mathrm{XOR}}\big((D\mathbin{\mathrm{XOR}}l)\land(B\mathbin{\mathrm{XOR}}r)\big).
+\]
+To implement a desired function $f$ of one bit, choose $B=f(0)\mathbin{\mathrm{XOR}}f(1)\mathbin{\mathrm{XOR}}r$ and $C=f(l)\mathbin{\mathrm{XOR}}z$. The same pair works for either input. The raw answer returns as $D$ for the next gate. For example, a launch at tick 26 in the replay changes 0 to 1 at tick 39. The next launch at 47 uses that 1 and writes 0 at 43,966.
+
+A compiler works backwards from a desired final word. It realizes every finite sequence of these operations. The proof uses a stage-specific choice of observation times. The scan continues in one direction, leaving the consumed records behind.
+
+\sectiontitle{Subtract one if the packet says so}
+In a separate experiment a delayed packet brings a bit $b$ to an independent $m$-bit word. A three-cell signal crosses the low zeros and detects the first one. Each digit on the way, including the first one, changes by XOR with $b$. The high part remains recoverable by an invertible change of encoding. Here are four twelve-bit examples in hexadecimal.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Word & Keep, $b=0$ & Subtract, $b=1$ & Time to first one\\
+\midrule
+\code{35a} & \code{35a} & \code{359} & 2 ticks\\
+\code{880} & \code{880} & \code{87f} & 9 ticks\\
+\code{800} & \code{800} & \code{7ff} & 15 ticks\\
+\code{000} & \code{000} & \code{fff} & Beyond the word\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The subtraction wraps modulo $2^m$. Another layout sends the written bit into an independent word on the very next tick. Each installation provides one incoming packet. A way to send the next independent command to the changed word would turn this into a reusable arithmetic operation.
+
+\evidence{\notes{TRANSIT_SWEEP}{Gate sequence}\quad\source{TransitSweepScript}{run\_script}\quad
+\notes{TRANSIT_POST}{Delayed command}\quad\source{TransitPostBinary}{Ripple.subtract}}

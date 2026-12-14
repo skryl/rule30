@@ -1,0 +1,74 @@
+\chapter{deck}{A STATIONARY READER}{Recover both bits after a reset}
+A register picks one of two data bits, then clears all thirteen of its cells. Two identical probes follow. The first recovers the bit that the register passed over. That bit decides whether the second probe can restore the original selection.
+
+Choose a pair $L,R$ and an address $A$. At zero take $S=L$ and $U=R$. At one exchange their roles. Each column below starts with the same pair $L=1,R=0$. Only the initial register differs.
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rllcc@{}}
+\toprule
+Tick & Site & What to look for & $A=0$ & $A=1$\\
+\midrule
+8 & $10,-8,-10$ & Address and inputs $A,L,R$ & \code{010} & \code{110}\\
+11 & 2 & First selection $S$ & 1 & 0\\
+104 & 2 & Stored selection & 1 & 0\\
+208 & 2 & Register cleared & 0 & 0\\
+220 & 12 & Unselected bit $U$ & 0 & 1\\
+312 & 2 & Store $U$ & 0 & 1\\
+324 & 12 & Read $U\lor S$ & 1 & 1\\
+416 & 2 & Write $(\neg U)\land S$ & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+On a separate copy, replace the register at tick 312 by either value $v$. The next result is $(\neg v)\land S$ for every initial triple. This tests whether $S$ is still available even when $U$ would have suppressed it. The ordinary execution uses no replacements.
+
+\sectiontitle{Where can both values survive?}
+Each 104-tick command takes a card on the left and transforms the entire word on the right. The last one advances by 104 sites. A mathematical inverse recovers the previous word and the consumed card. The physical probes have a more limited task. They each use the same site, twelve ticks into a command, to recover the two particular values in the table.
+
+\sectiontitle{Select a second pair at any distance}
+Each incoming card occupies 104 sites. A card with bits $0,p$ preserves a high address when $p=1$ and clears it when $p=0$. A low address stays low. Feed $n$ such cards, followed by a final pair $X,Y$. Reaching $Y$ requires a high selection, a low skipped bit and every one of the $n$ tests to pass. All other cases select $X$.
+
+With a finite tape the same 117 sites report at tick 312 exactly when $U=1$. They report at $104(n+5)$ exactly when the final selection is one. No other ticks report. Try $A=0$ with the pair above, three high tests and final pair \code{01}. There is one report at tick 832. Change the middle test to zero for silence forever.
+
+\aside{\textbf{Two sources of data.} The two probes recover values from the growing word after a reset. The distant final pair comes from a tape prepared before the run. A reusable memory would have to accept data generated during execution at those same depths.}
+
+\evidence{\notes{QUICK_LIBRARY_PULSE_DECK}{Cards and detector}\quad
+\source{QuickLibraryPulseDeckRead}{PairRead.both}\quad
+\source{QuickLibraryPulseDeckReach}{Reach.reports}\quad
+\growlab{deck\&t=220}{Run the probes}}
+
+\chapter{bank}{A GROWING BANK}{Three bits return at every visit}
+Start with a fixed controller of 38 cells. It drives operations at unbounded distances. At a suitable station three consecutive cells hold $A,B,C$. A command complements $A$, combines that new value with $B$ to change $C$ and uses the result one tick later. All three final bits are available at the next load.
+
+\sectiontitle{What can each station do?}
+At a load let the three values be $a,b,c$. Put $a'=1-a$. At the test the third cell contains $T=c\mathbin{\mathrm{XOR}}(a'\land\neg b)$. A fourth cell toggles on the next tick if $T$ or $b$ is high. The third cell can still change before the end of the operation. The next load brings back
+\[
+ a',\qquad b,\qquad c'=c\mathbin{\mathrm{XOR}}(\neg b)\mathbin{\mathrm{XOR}}(\mu\land a).
+\]
+The bit $\mu$ depends on the spacing between return positions. At $\mu=0$, $b$ selects whether $C$ toggles. At $\mu=1$, the pair $A,C$ counts modulo four. The direction depends on $b$.
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}rccccc@{}}
+\toprule
+Visit & Load & Write & Test & Finish & New $A+2C$\\
+ & $+338$ & $+348$ & $+491$ & $+538$ & \\
+\midrule
+0 & \code{000} & \code{100} & \code{101} & \code{101} & 3\\
+1 & \code{101} & \code{001} & \code{001} & \code{001} & 2\\
+2 & \code{001} & \code{101} & \code{100} & \code{100} & 1\\
+3 & \code{100} & \code{000} & \code{000} & \code{000} & 0\\
+4 & \code{000} & \code{100} & \code{101} & \code{101} & 3\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{graytext}One short replay. Read sites $t-39,t-40,t-41$ at the listed offsets after each multiple of 262,144 ticks. Changing only the initial load to \code{010} gives the counts 1, 2, 3, 0, 1.\par}
+
+\sectiontitle{How far does the proof reach?}
+An encoder sets any finite list of starting triples. Adding another station preserves every earlier trajectory. Even after the last installed triple, there are suitable operations beyond any chosen distance. The proof handles sixteen possible return maps and 32 incoming phases. The short example above has its own replay.
+
+In a diagnostic copy, change just $B$ at a load. On every later visit $A$ agrees with the original run, $B$ has the opposite value and the decision to change $C$ reverses. This checks that the same stored program bit keeps affecting the arithmetic.
+
+The program bit $B$ stays fixed at each station. The encoder also has no general way to select the spacing class $\mu$. We need an instruction that can choose and change the contents of a station on a later visit.
+
+\evidence{\notes{FORWARD_BALANCE}{Layout and replay}\quad
+\source{ForwardBalanceRun}{Return law}\quad
+\source{ForwardBalance}{machine and growing}\quad
+\notes{FORWARD_CARRY}{Carry positions}}

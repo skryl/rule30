@@ -6,15 +6,22 @@ grows? The goal is a simulation invariant for an entire computation
 of a universal machine. See the [five routes](guide/universality.md)
 for the required encoding, progress and detection guarantees.
 
-**Two counters.** The [transfer benchmark](WATCH_HEAD_SPLIT.md)
-now runs indefinitely. At zero the balances exchange roles and the
-machine counts laps. Their sum stays fixed. A [different circuit](COMPASS_BORROW.md)
-returns both updated registers, but they form a single countdown.
-A [test of any finite word](COMPASS_PULSE.md) enables or suppresses
-an unbounded counter. Each visit still tests the same word.
-The next test is to increment one balance while retaining the other,
-then branch on a zero test of a value the machine changed. Both
-registers must eventually support either operation without a width bound.
+**Two counters.** A [comparison](WATCH_HEAD_CASCADE.md) changes one
+amount, leaves the other intact and compares the updated pair. Its
+second decision writes a new bit. In a [separate layout](WATCH_HEAD_RENEW.md)
+one increment every eight ticks builds on all the preceding updates.
+The amounts grow without bound. The comparisons repeat with the same
+difference because the address alternates. A [signed counter](QUAD_TALLY.md)
+adds and subtracts on a prepared schedule and has a physical zero test
+on nonnegative values.
+
+Try to let a comparison choose the next increment. A first test
+would start with U = V and have the machine increase U. On the next
+visit let the changed difference select V. Vary the starting gap so
+the sequence cannot be reduced to a fixed alternation. Check that
+the same representation also supports decrement on either number.
+The [unit transfer](WATCH_HEAD_SPLIT.md), [coupled countdown](COMPASS_BORROW.md)
+and [word-wide zero test](COMPASS_PULSE.md) give useful partial operations.
 
 **Cyclic tags.** A [16-tick selector](WATCH_HEAD_MUX.md) uses its
 last write to choose the next address. A [remote command](QUAD_RHYTHM.md)
@@ -35,6 +42,16 @@ uses a fresh result beyond another full reset. The next challenge is
 to preserve a usable encoding of the operands for arbitrarily many resets.
 
 **Memory that is read and rewritten.** On one orbit a
+[Gray-code register](COMPASS_GRAY.md) changes one record in two
+interleaved words, preserving every other digit. The changed digit
+controls a write in the other word. Their combined rank always
+advances by one. A [stationary reader](QUICK_LIBRARY_PULSE_DECK.md)
+retrieves both members of a pair after a reset. A [moving receiver](RAY_LISTEN.md)
+distinguishes every word of a given width with one external lookup.
+We need an internal operation that makes the next command depend
+on such a reading.
+
+**Reading the carry again.** A
 [carry scan](WATCH_HEAD_CONTACT.md) reaches an unbounded sequence
 of addresses. It reads each visited digit, rewrites it and recovers the
 written value at the next visit. The logical digits above the carry
@@ -259,7 +276,7 @@ store.
 Our primary target is one complete pass over a cyclic tag tape.
 A pass can rebuild the queue from left to right. The active phase,
 the distinction between zero and padding, and every marked event must
-survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=112)
+survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=119)
 describes this route and four alternatives.
 
 | Part of the argument | Status |

@@ -69,8 +69,8 @@ Decrement $c$, target $q$, if $c>0$ & $c\gets c-1$ & $q$\\
 \end{center}
 A missing instruction halts. The direction of the branch matters for this minimal instruction set. Use a compiler from a fixed universal machine to the chosen semantics. A proof of undecidability by itself would leave the required translation unspecified.
 
-\trial{Already available}Two \readat{transfer}{balances} transfer units until one reaches zero, then reverse roles. Their sum stays fixed. A \readat{widepulse}{word-wide test} enables or suppresses counting, but the tested word stays fixed.
-\trial{Next experiment}Change one balance while preserving the other. Use its new zero flag to choose the next instruction, and make either balance available for the next test.
+\trial{Already available}A \readat{cascade}{comparison} changes one amount while preserving the other and tests the new pair. The second test directs another write. A \readat{gray}{separate circuit} preserves changes to two growing words on an infinite schedule.
+\trial{Next experiment}Carry the updated amounts into every subsequent comparison. Use each result to choose a new instruction and allow either amount to increase or decrease.
 
 \sectiontitle{C \quad Search for a solution to an equation}
 By the Davis--Putnam--Robinson--Matiyasevich theorem, for a suitable fixed integer polynomial $P$, a halting problem can be written as
@@ -94,7 +94,7 @@ The \readat{deadline}{hexadecimal alarm} has a uniform deadline. Its right half 
 \trial{Next experiment}Preserve the interpretation of the operands through arbitrarily many resets. Make each branch supply the next operation or signal a source halt.
 
 \sectiontitle{E \quad Connect a sender, memory and a return path}
-A \readat{wall}{growing bank} repeatedly writes and reads old records locally. A \readat{deep}{shared reader} can reach arbitrarily deep generated differences when prepared for a pair of histories.
+A \readat{deck}{fixed station} can recover both members of a pair after clearing its register. A \readat{listen}{moving receiver} distinguishes every word of a chosen width using the same external decoder.
 \trial{Next experiment}Let a stored result determine how far to scan. Load that bit, write the new result and restore the same reader with the other records intact. Prove this works at every depth needed by one computation.
 
 \sectiontitle{What every complete proof must deliver}

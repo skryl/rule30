@@ -12,11 +12,11 @@ bit per instruction. All 316 ticks run without outside input.
 
 [![Rule 30 spells seven characters one bit at a time. Watch the recording.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
 
-**Is Rule 30 Turing universal?** The question is open. Rule 30 can
-[transfer units between two balances](WATCH_HEAD_SPLIT.md) and reverse
-when one empties. Their total stays fixed. In another circuit a
-[zero test](COMPASS_PULSE.md) enables unbounded counting. We still need
-a program that can test and change either register independently.
+**Is Rule 30 Turing universal?** The question is open. Watch
+[two numbers keep growing](https://rule30.computer/#circuits?demo=growth&mode=renew&t=2089)
+while a comparison travels to a separate writer. The numbers take turns
+increasing. The [next challenge](guide/universality.md) is to let the
+answer choose which number to change and how.
 
 ## Reading guide
 
@@ -31,9 +31,9 @@ The guides below follow the same order.
 | [II. Signals and feedback](guide/signals.md) | Follow a bit across the row and back to the gate that wrote it. | [16](https://rule30.computer/rule30-computer.pdf#page=16) |
 | [III. Memory and writes](guide/memory.md) | See a stored answer choose the next address. | [29](https://rule30.computer/rule30-computer.pdf#page=29) |
 | [IV. Timing and arithmetic](guide/timing.md) | Use delays to count, test for zero and compare two lengths. | [49](https://rule30.computer/rule30-computer.pdf#page=49) |
-| [V. Growing storage](guide/storage.md) | Recover old records after a reset and watch a growing word trigger a stop signal. | [70](https://rule30.computer/rule30-computer.pdf#page=70) |
-| [VI. Scans and transformations](guide/scans.md) | Add numbers of any width and explore which gates one program can supply. | [101](https://rule30.computer/rule30-computer.pdf#page=101) |
-| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [111](https://rule30.computer/rule30-computer.pdf#page=111) |
+| [V. Growing storage](guide/storage.md) | Recover old records after a reset and watch a growing word trigger a stop signal. | [73](https://rule30.computer/rule30-computer.pdf#page=73) |
+| [VI. Scans and transformations](guide/scans.md) | Add numbers of any width and explore which gates one program can supply. | [106](https://rule30.computer/rule30-computer.pdf#page=106) |
+| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [118](https://rule30.computer/rule30-computer.pdf#page=118) |
 
 <a name="what-is-proved"></a>
 

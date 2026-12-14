@@ -327,3 +327,9 @@
 @media(max-width:370px){
   .round-list button{flex-basis:calc(33.33% - 6px)}
 }
+.listen-history{margin-top:12px;min-height:24px;font:clamp(11px,2.65vw,16px) var(--mono);letter-spacing:.08em;color:var(--aqua);overflow-wrap:anywhere}
+.listen-tiles button{min-width:48px}
+.renew-tiles button{flex:1 1 100px;min-width:100px}
+.renew-tiles b{font-size:14px}
+@media(max-width:600px){.renew-tiles button{flex-basis:calc(33% - 5px)}}
+@media(max-width:600px){.listen-tiles button{flex-basis:calc(25% - 6px)}}

@@ -389,3 +389,31 @@ const tablerow=values=>values.join(" & ")+"\\\\";
   img.push("\\end{tikzpicture}");
   out("quad-returns",img);
 }
+
+// Cross-check the worked rows on the two sides of each decision.
+{
+  for(const state of [0,1]){
+    const {events,renew:r}=storageRun(null,{mode:"renew",state});
+    assert.deepEqual(events.map(e=>e.tick),[0,7,8,9,16,24,2078,2079,2088,2089]);
+    assert.deepEqual([0,1,2,3,261].map(i=>r.pair[i].slice(0,2)),state?
+      [[129,130],[129,131],[130,131],[130,132],[259,261]]:
+      [[129,130],[130,130],[130,131],[131,131],[260,260]]);
+    assert.equal(r.answer,state?"00":"11");
+    const c=storageRun(null,{mode:"balances",word:state?"3/4/6/5":"3/2/6/5"}).balances;
+    assert.deepEqual([c.first,c.first+10,c.second,c.second+10],[1493,1503,3574,3584]);
+    assert.deepEqual([c.nextU,c.nextV,c.answer],state?[5,5,"11"]:[6,4,"00"]);
+    const d=storageRun(null,{mode:"deck",state});
+    assert.deepEqual(d.events.slice(1,9).map(e=>e.tick),[8,11,104,208,220,312,324,416]);
+    assert.equal(d.events.slice(1,9).map(e=>e.value).join(" "),state?"110 0 0 0 1 1 1 0":"010 1 1 0 0 0 1 1");
+    assert.deepEqual(d.deck.reports,state?[312]:[832]);
+  }
+  assert.deepEqual(storageRun(null,{mode:"deck",word:"10/101/01"}).deck.reports,[]);
+  const g=trial("gray").schedule[1].slice(0,5);
+  assert.deepEqual(g.map(e=>e.t),[0,224,576,1056,1664]);
+  assert.deepEqual(g.map(e=>e.result),["1/0","1/1","0/1","2/1","3/1"]);
+  const {film,solved,index}=storageRun(null,{mode:"listen",word:"10110"}).listener;
+  assert.equal(index,21);
+  assert.equal(film.join(""),"010101010101111010001011001010100");
+  assert.deepEqual(solved,[11,11,11,11,11]);
+  out("receiver-trace",["\\def\\tracebits{"+film.join(",")+"}"]);
+}

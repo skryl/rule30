@@ -13,6 +13,14 @@ Rows are functions from the integers to bits. The local update is
 
 | Lean module | Theorems and scope |
 | --- | --- |
+| [Repeating comparison](../Rule30/WatchHeadRenewReturn.lean) and [decoder](../Rule30/WatchHeadRenewDecode.lean) | Every eight ticks one balance increases. The comparison writes to a separate pair and repeats at larger amounts with the same difference. |
+| [Two linked tests](../Rule30/WatchHeadCascadeRun.lean) | Test equality, change one of two new amounts, test the updated pair and direct another write. |
+| [Nested count](../Rule30/CompassTallyLevels.lean) and [Gray-code updates](../Rule30/CompassGrayEncoding.lean) | Two interleaved words keep all unselected bits. Each new bit controls a later write in the other word. |
+| [Signed count](../Rule30/Quad/GliderTallyProgram.lean) | A timing difference stores an integer. A zero test on nonnegative values selects a physical write. |
+| [Read after reset](../Rule30/QuickLibraryPulseDeckRead.lean) and [fixed detector](../Rule30/QuickLibraryPulseDeckReach.lean) | Recover both members of a pair and select a bit at arbitrary depth on an incoming tape. |
+| [Three returning bits](../Rule30/ForwardBalance.lean) | The program bit and both data bits return on each visit to a station. |
+| [Moving receiver](../Rule30/RayListenPhase.lean) and [exchanges](../Rule30/RayListenTape.lean) | A shared external decoder works at every width of at least two. Physical exchanges recur with exactly fifteen possible instruction pairs at sufficiently high levels. |
+| [One-way scan](../Rule30/TransitSweepScript.lean) and [borrow](../Rule30/TransitPostBinary.lean) | Any finite sequence of unary functions. In another layout an incoming bit controls subtraction modulo a power of two. |
 | [Unit transfer](../Rule30/WatchHeadSplitWalk.lean) | Balances exchange roles at zero and a lap counter grows. Their sum stays fixed. |
 | [Conditional increment](../Rule30/CompassPulseCycle.lean) and [next read](../Rule30/CompassPulseHandoff.lean) | Test any finite word and reuse a changed digit on the next visit. The test word stays constant. |
 | [Growing bank](../Rule30/ForwardWall.lean) | Each controller uses its earlier results. Every sweep adds another controller. |

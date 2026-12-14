@@ -70,6 +70,25 @@ def shuttle_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode == "renew":
+        from watch_head_renew import Input, seed
+        u, v = map(int, word.split("/"))
+        return seed(Input((u-1)//128, (v-2)//128, state))
+    if mode == "balances":
+        from watch_head_cascade import Input, seed
+        a, b, upper, lower = map(int, word.split("/"))
+        u, x = divmod(upper-1, 4)
+        return seed(Input((a-1)//2-u, b-a+1, u, (lower-1)//4, x, 1))
+    if mode == "listen":
+        from ray_listen import Readout
+        return Readout("1", len(word)).install(word, "0"+str(state))
+    if mode == "gray":
+        from compass_gray import Words, Board
+        board = Board(0)
+        return board.encode(board.cap(), Words(*map(int, word.split("/"))).index())
+    if mode == "deck":
+        from quick_library_pulse_deck import row, load, plan, START_MEMORY
+        return row(plan(*word.split("/")), load(state, START_MEMORY))
     if mode == "twowrites":
         from watch_head_choice import State
         return State(*map(int, word)).row()

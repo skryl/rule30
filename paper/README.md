@@ -19,9 +19,9 @@ the target and provides a two-page directory.
 | Programs and finite control | `programs.tex`, `states.tex` |
 | Signals and feedback | `signals.tex`, `travel.tex` |
 | Memory and writes | `memory.tex`, `rewrites.tex`, `routing.tex`, `decisions.tex`, `select.tex` |
-| Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex`, `branches.tex`, `transfers.tex` |
-| Growing storage | `growth.tex`, `access.tex`, `wordcycle.tex`, `expansion.tex`, `watched.tex`, `deadline.tex`, `stations.tex`, `pulse.tex` |
-| Scans and transformations | `scans.tex`, `links.tex`, `bounds.tex` |
+| Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex`, `branches.tex`, `transfers.tex`, `comparisons.tex` |
+| Growing storage | `growth.tex`, `access.tex`, `wordcycle.tex`, `expansion.tex`, `watched.tex`, `deadline.tex`, `stations.tex`, `pulse.tex`, `pairread.tex` |
+| Scans and transformations | `scans.tex`, `links.tex`, `observation.tex`, `bounds.tex` |
 | Five routes and shared proof obligations | `paths.tex` |
 
 Each chapter starts a page. A chapter ID links its entry in the guide to
@@ -32,7 +32,9 @@ stationary readouts and all seven passes of the growing word. It also
 checks the new pairs, the returning seven-cell reader, the first write,
 the moving marker and the hexadecimal detector on both outcomes.
 Additional traces check the four-state register, readback after a reset,
-stationary samples and the timing of stored decisions.
+stationary samples and the timing of stored decisions. They also check
+both comparison examples, the Gray-code updates and the two probe
+cards, and generate the moving receiver's trace.
 To check the finished PDF's outline, internal links,
 page numbers and source paths locally, install PyMuPDF and run
 `python3 paper/check_pdf.py` from a checkout containing the pinned revision.
