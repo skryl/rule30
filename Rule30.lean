@@ -370,3 +370,4 @@ import Rule30.CompassQueueAlarm
 import Rule30.CookClock
 import Rule30.CompassPilotDirect
 import Rule30.WatchHeadEmitterForever
+import Rule30.CompassRingPeakPilot
