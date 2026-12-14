@@ -17,16 +17,17 @@ would settle the question.
 | Approach | What the construction still needs |
 | --- | --- |
 | [Cyclic tag systems](../PROOF_PLAN.md) | After reading and deleting the head, append the selected word and restore the representation of the queue. |
-| [Two counters](../WATCH_UNARY.md) | Update either unbounded count and branch on zero while preserving the other count. |
+| [Two counters](../COMPASS_SWITCH.md) | Update either unbounded count and branch on zero while preserving the other count. |
 | [Arithmetic search](../Rule30/Diophantine.lean) | Enumerate candidate inputs and test the equation on each one in a single run. |
-| [Growing words](../WATCHED.md) | Give a compiler and an invariant showing how an existing word update simulates a universal machine. |
+| [Growing words](../WATCH_DEADLINE.md) | Change the observation or the controller, then prove that the new system can simulate a universal machine. |
 | [Recurrent memory](../QUAD_SHUTTLE.md) | Select, read and rewrite old records repeatedly while keeping all other data usable. |
 
 ## What can run repeatedly?
 
 A [two-record circuit](../WATCH_HEAD_ROUTE.md) computes which record
 to change. The next sweep uses the change and restores both records.
-The command repeats. On a [growing tape](../FORWARD_STORAGE.md)
+In a [second circuit](../WATCH_HEAD_PIPE.md) the newly written value
+chooses a destination on the next sweep. On a [growing tape](../FORWARD_STORAGE.md)
 one write determines the next address, but all old writes recur
 unchanged. A [traveling pulse](../QUAD_TRANSFER.md) can take a
 different command from each record and preserve the rest of the tape.
@@ -41,6 +42,12 @@ Can a later pass use the updated records as its own commands?
 | [Countdown with four raw data sites](../CONTROL.md) | A Toffoli acts on each positive step or once at the exit. A separate chain lets a computed bit adjust a later operand. | The operand is used up or reloaded unchanged. |
 
 ## Limits on proposed constructions
+
+**[Watched deadline](../WATCH_DEADLINE.md).** With the specified
+period-seven left half, the first `01` at sites 0 and 1 is before
+4 × 123⁸⁷ ticks or never occurs. This holds even for an arbitrary
+infinite right half. The growing hexadecimal word therefore has
+a decidable stop test.
 
 **[Read the proof plan](../PROOF_PLAN.md).** Lean verifies the reduction to
 whole-tape passes and a bound that rules out the current alternating left

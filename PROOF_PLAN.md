@@ -1,11 +1,17 @@
 # A proof plan for Rule 30 universality
 
-**Open problem.** The [hexadecimal word machine](WATCHED.md) has fixed
-periodic backgrounds, a whole-row invariant, an injective update that
-adds a digit to each nonzero word and an exact two-site stop test with
-no deadline. Lean proves that Rule 30 simulates this machine on every
-input. What we have yet to show is that this or another such machine
-can simulate a **universal** source.
+**Open problem.** Can one Rule 30 orbit repeatedly choose what to
+write, read what it wrote and retain the other records as its storage
+grows? The closest pieces include a [write that chooses another
+address](WATCH_HEAD_PIPE.md) and a [signed counter that can reverse
+itself](COMPASS_SWITCH.md). We still need an invariant for an entire
+computation of a universal machine.
+
+**One route ruled out.** The [hexadecimal word machine](WATCHED.md)
+can grow forever. Yet with its exact period-seven left half and
+stationary `01` at sites 0 and 1, [the first hit is uniformly
+bounded](WATCH_DEADLINE.md) for every right half, even an infinite
+one. Changing the word alone cannot implement arbitrary halting.
 
 **Memory that is read and rewritten.** On one orbit a
 [carry scan](WATCH_HEAD_CONTACT.md) reaches an unbounded sequence
@@ -289,7 +295,7 @@ describes this route and four alternatives.
 | Full-row return with four more digits per scan | [Checked in Lean](GROWING_WORD.md). The carry chooses a block, but the edge gate has only one recurring answer. |
 | A signal returns to its launch site and reaches a stationary detector | [Checked in Lean](ROUND_TRIP.md). [Repeating trips](RETURN_LOOPS.md) use a fixed cycle. |
 | A bit of a running source controls a fixed permanent alarm | [Checked in Lean](CAPTURE.md) with a specified read time. |
-| A detector watches a growing word every tick and first reports exactly on a matching digit | [Checked in Lean](WATCHED.md), including a bit that leaves the patch and returns. The machine has one fixed rewrite rule. |
+| A detector watches a growing word every tick and first reports exactly on a matching digit | [Checked in Lean](WATCHED.md), including a bit that leaves the patch and returns. [Every first hit is before 4 × 123⁸⁷ ticks](WATCH_DEADLINE.md). |
 | A controller rereads seven cells, chooses a physical branch and returns the computed bit | [Checked in Lean](SENSOR_ORBIT.md) with a [two-way branch](FORK_LOOP.md). |
 | First changes at unboundedly many locations affect recurring selectors on one orbit | [Checked in Lean](FRESH_STORAGE.md). The minimum length of the word tends to infinity. |
 | Old triples compute independently while a nonlinear result generates new pairs | [Checked in Lean](COUPLED_READ.md). The new pairs alternate. |
@@ -329,10 +335,10 @@ Its new symbols alternate predictably.
    diagonal word. Only one complete reduction is needed.
 5. **Identify source halting with a physical decision.** For the
    [hexadecimal machine](Rule30/WatchedTable.lean) the equivalence of
-   word termination and eventual detection is proved. An effective
-   compiler from a fixed universal source into these words, proved
-   correct step by step, would finish this route. On another layout
-   we must prove the corresponding detector theorem with its own
+   word termination and eventual detection is proved. Its
+   [uniform decision procedure](Rule30/WatchBound.lean) rules out
+   an effective reduction from universal halting to this test.
+   A new layout needs its own detector theorem and
    clock, including silence on every tick before halting.
 
 One [diagonal scan restriction](DIAGONAL_BLOCKS.md) concerns step 3.

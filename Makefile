@@ -3,7 +3,7 @@ CXXFLAGS ?= -O3 -std=c++17 -Wall -Wextra
 OPENMP ?= -fopenmp
 PYTHON ?= python3
 
-.PHONY: all test proofs check sweep bench replay
+.PHONY: all test proofs check sweep bench replay watch-replay
 
 all: duet_search scanner_search composition_search transfer_search bank_search address_search coupled_search programmable_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast queue_synth feedback_fast fast pass_fast exterior silence wire_fast clock_fast
 
@@ -27,6 +27,10 @@ exterior_replay: tests/exterior_replay.cpp
 replay: exterior_replay
 	$(PYTHON) boundary_search.py --replay
 
+watch-replay: tests/watch_certificate.cpp
+	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
+	$(CXX) $(CXXFLAGS) $< -o "$$work/watch"; "$$work/watch"
+
 proofs:
 	lake build
 	lake env lean tests/Namespace.lean
@@ -35,7 +39,7 @@ proofs:
 test: all
 	$(PYTHON) -m unittest discover -s tests -v
 
-check: proofs test
+check: proofs test watch-replay
 	$(PYTHON) tests/crosscheck.py
 
 sweep: fast

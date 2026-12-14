@@ -145,8 +145,12 @@ separate from the unedited computation.
 
 ## Limit
 
-The count can start arbitrarily large. Its transition depends on the
-evolving payload. The special 256 programs settle into the recurring
+The count can start arbitrarily large. With the original period-seven
+left half, [the deadline theorem](WATCH_DEADLINE.md) proves that
+every starting count of 87 or more stays silent for every payload.
+It also bounds the first hit uniformly at smaller counts. The release
+circuit uses a different period-155 controller and falls outside the
+theorem. The special 256 programs settle into the recurring
 signal after one signed update. The release circuit reads the zero
 versus two outcome from starting depth one. A universal reduction
 would still need repeatable programmable updates on growing storage

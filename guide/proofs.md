@@ -13,6 +13,7 @@ Rows are functions from the integers to bits. The local update is
 
 | Lean module | Theorems and scope |
 | --- | --- |
+| [Watched deadline](../Rule30/WatchBound.lean) and [decision procedure](../Rule30/WatchDecide.lean) | With the specified period-seven left half and any right half, the first `01` at sites 0 and 1 is before 4 × 123⁸⁷ ticks or never occurs. |
 | [Four-bit compiler](../Rule30/CompassFourProgram.lean) and [converse](../Rule30/CompassFourComplete.lean) | Exactly 32,768 operations in the four-ray layout with two spacers. |
 | [Counter](../Rule30/CompassFourRead.lean) and [fixed test](../Rule30/CompassFourAlarm.lean) | Reconstruct the register at arbitrary precision. With a period-seven left tail, test positivity of the initial count. |
 | [Zero tests](../Rule30/WatchHeadChain.lean) and [carries](../Rule30/WatchHeadCarry.lean) | A finite chain preserves unread fields. A separate carry scan reuses a written value at every digit. |

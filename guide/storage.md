@@ -72,8 +72,9 @@ Every four ticks Rule 30 rewrites a hexadecimal word
 and checks its first digit. The first `01` at two stationary cells
 is the machine’s report. The word can keep growing forever.
 The [Lean proof](../WATCHED.md) covers every input and every live pass.
-The rewrite rule is fixed. We still need an encoding of a universal
-program and a proof that the detector reports exactly when it halts.
+Yet [every first report is before 4 × 123⁸⁷ ticks](../WATCH_DEADLINE.md),
+even if the entire right half is free. This gives a decision procedure
+for this stop test and rules out using it to detect universal halting.
 
 ## One bit decides whether the machine stops
 

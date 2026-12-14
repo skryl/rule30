@@ -275,3 +275,5 @@ import Rule30.TransitSenseGate
 import Rule30.CompassSwitchFeedback
 import Rule30.QuickLibrarySteerTurn
 import Rule30.WatchHeadPipeCounter
+import Rule30.WatchBound
+import Rule30.WatchWitness

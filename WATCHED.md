@@ -9,7 +9,8 @@ alarm. If no match ever occurs, the detector stays silent forever.
 
 [WatchedTable.lean](Rule30/WatchedTable.lean) gives the word machine
 and its exact simulation. Its rewrite rule is a single fixed table of
-permutations. Universality of this machine is open.
+permutations. A [uniform bound on the first hit](WATCH_DEADLINE.md)
+now rules out universal halting with this stop test.
 
 ## Replays
 
@@ -146,12 +147,12 @@ and `alternation` prove these properties at every visit.
 
 ## Limits
 
-This supplies a stop test with no prescribed time and a fixed
-injective update of a growing word. No reduction from a universal
-machine is known. The examples give finite positive delays and infinite
-negative trajectories. They do not establish arbitrarily long
-positive delays, a general program compiler or undecidability of
-reaching the test. The verified gate layouts each handle one decision.
+The word can grow indefinitely. For this left half and this detector,
+[Lean proves](Rule30/WatchBound.lean) that the first hit must occur
+before $4\cdot123^{87}$ ticks if it occurs at all. The bound works for
+every right half. The [decision procedure](watch_deadline.py) can
+often certify silence after only a few passes. A universality proof
+would need a different observation or initialization.
 
 Build `Rule30.WatchedTable` to check all the proofs. The lower-level
 integer model, time and memory claims are in
