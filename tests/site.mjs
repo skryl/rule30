@@ -753,7 +753,78 @@ for(const [mode,word] of [["watch","G"],["watchgate","A0"],["sensor","12"],["for
   ["couple","01"],["echo","001"],["fresh","0"],["boundary","4"]])
   assert.throws(()=>storageRun(null,{mode,word}));
 
+// Verify the low-level samples independently for every new circuit.
+// Exhaust the small truth tables as well as changing each address bit.
+import {controllerModes} from "../docs/controller-engine.mjs";
+for(const mode of Object.keys(controllerModes)){
+  const s=replayStorage({mode});
+  assert.equal(s.events[0].tick,0);
+  assert.equal(s.events.at(-1).tick,s.end);
+  for(let i=1;i<s.events.length;i++)assert.ok(s.events[i].tick>s.events[i-1].tick, mode);
+}
+for(const {hex:word} of GATES)for(let state=0;state<4;state++){
+  const result=(parseInt(word,16)>>((state>>1)+2*(state&1)))&1;
+  for(const flip of [false,true]){
+    const s=storageRun(null,{mode:"recall",state,word,flip});
+    assert.equal(+(s.first!==null),result^flip);
+    assert.equal(s.bank[parseInt(word,16)].bit,result);
+    assert.equal(s.cell(300,2),0);
+    const k=2*state+Number(flip),r=storageRun(null,{mode:"gate8",state:k,word});
+    assert.equal(r.cell(64,1),result);
+    assert.equal(r.cell(72,1),1-(result&flip));
+  }
+  const selected=storageRun(null,{mode:"select",word,state});
+  assert.equal(+(selected.first!==null),result);
+  const placed=replayStorage({mode:"beacon",word,state});
+  assert.equal(placed.west,result);
+  assert(placed.lamps.length>0);
+}
+for(let state=0;state<4;state++){
+  for(const flip of [false,true]){
+    const r=replayStorage({mode:"recall",word:"8",state,flip});
+    if(state===3)assert.equal(r.first,flip?null:626);
+    replayStorage({mode:"quick",word:state&1?"4CB3F1163":"95AEBB",flip});
+    replayStorage({mode:"front",word:state.toString(2).padStart(2,"0"),state:+flip});
+    replayStorage({mode:"twin",word:"10/11/00/01",state,flip});
+    const m=replayStorage({mode:"live",state,flip,word:"2330/2330/2330"});
+    assert.equal(m.decisions[0].next,+"2330"[state^flip]);
+    const k=2*state+Number(flip);
+    replayStorage({mode:"chain8",word:k.toString(2).padStart(3,"0")});
+    replayStorage({mode:"gate8",word:"8",state:k});
+    for(const word of ["8","6"]){
+      const s=replayStorage({mode:"reload",word,state:k});
+      const v=parseInt(word,16)>>((state>>1)+2*(state&1))&1;
+      assert.equal(s.cell(2900,2),v);
+      assert.equal(s.cell(3000,2),1-(v&flip));
+      assert.equal(s.first,v&flip?null:3001);
+    }
+  }
+  replayStorage({mode:"select",state});
+  const r=replayStorage({mode:"adder",word:state.toString(2).padStart(2,"0")});
+  assert.equal(r.visits[63].q+2*r.visits[64].q,(state>>1)+(state&1));
+}
+for(const word of ["?","111?01","-?","1?1?"])
+  replayStorage({mode:"storecmd",word});
+for(const word of ["811/1/?/610/1","611/1/?/810/0","0/?/800/1"])
+  replayStorage({mode:"tasks",word});
+for(const state of [0,1])for(const flip of [false,true]){
+  for(const mode of ["mini","supply","target"]){
+    const s=replayStorage({mode,word:"11100100",state,flip});
+    for(const {x,b,d,w} of s.stages)assert.equal(w,d^(x&b));
+  }
+  replayStorage({mode:"mini",state,word:"-",flip});
+}
+for(const word of ["00000000","11111111","00011100","10100001"]){
+  const s=replayStorage({mode:"schedule",word});
+  assert.equal(s.visits.map(x=>x.q).join(""),word);
+}
+for(const [mode,word] of [["schedule","1"],["adder","11a"],["tasks","611/12"],["reload","Z"],
+  ["select","A0"],["quick","01"],["beacon","."],["chain8","2"],["live","2340"],["supply","1"],
+  ["twin","01/02"],["recall","16"],["front",""],["mini","1-1"],["storecmd","a"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);
-console.log("All 46 memory and readback circuits agree with independent physical replays on "+memories.length+" rows");
+console.log("All 63 memory and readback circuits agree with independent physical replays on "+memories.length+" rows");

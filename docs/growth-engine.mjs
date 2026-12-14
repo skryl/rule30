@@ -1,3 +1,5 @@
+import {controllerModes,controllerBuilders,controllerEdits} from "./controller-engine.mjs";
+import {dualPrefix} from "./prefix.mjs";
 import {monitorModes,canChange,monitorBuilders} from "./monitors.mjs";
 // Local samples come from one Rule 30 trajectory for each seed. The
 // descriptions of computed values and the checks do not drive the evolution.
@@ -13,6 +15,7 @@ import * as data from "./growth-data.mjs";
 
 export const growth={
   grow:["Growing word","1023","Digits",8,7],
+  ...controllerModes,
   ...monitorModes,
   append:["Growing archive","1_0","Symbols",0],
   retain:["Retained pair","10000","AXYTR",0],
@@ -30,7 +33,7 @@ export const growth={
   trip:["Round trip","0","Distance",2,1],
   balance:["Zero alarm","+-","Signs",0],
 };
-export const diagnostics=[...canChange,"retain","fuse","append","marker","capture","edge","sweeps","dispatch","twice","wave","dual","rotor"];
+export const diagnostics=[...controllerEdits,...canChange,"retain","fuse","append","marker","capture","edge","sweeps","dispatch","twice","wave","dual","rotor"];
 const reverse=s=>[...s].reverse().join("");
 const bits=(v,n)=>v.toString(2).padStart(n,"0");
 const changes=(p,edit)=>p.flip?new Map([edit]):undefined;
@@ -218,37 +221,6 @@ function wave(p){
   return finish(sim,p,events,{span:76,edit,comparison:p.state?73:65});
 }
 
-// A turn consumes 19 cells and takes 13 ticks. Once all 26 inverse
-// bits agree with the period, the remaining earlier sites agree as well.
-function dualPrefix(program){
-  const ground=data.dualDock+transfer.left.repeat(4);
-  let tail="";
-  function prepend(q){
-    if(q===data.dualClock&&!tail)return;
-    let word=bits(q,19),end=19;
-    for(let i=0;i<ground.length-19;i++){
-      let y=q<<1;
-      for(let k=0;k<13;k++)y^=(y>>>1)|(y>>>2);
-      const bit=(y&1)^(i<tail.length?tail[i]:ground[i]);
-      q=((q<<1)|bit)&0x3ffffff;
-      word+=bit;
-      if(bit!==+ground[i+19])end=i+20;
-      if(i>=tail.length&&i+20>=end+26){tail=word.slice(0,end);return;}
-    }
-    throw Error("The prefix failed to synchronize.");
-  }
-  for(const cmd of program.slice().reverse()){
-    const [q,r,a]=data.dualCode[parseInt(cmd,2)];
-    for(let k=0;k<47;k++)prepend(data.dualClock);
-    prepend(data.dualAdjust[a]);
-    for(let k=0;k<46;k++)prepend(data.dualClock);
-    prepend(r);prepend(q);
-  }
-  for(let i=0;i<32;i++)prepend(data.dualClock);
-  const length=272+12238*Math.max(0,Math.ceil((tail.length-272)/12238));
-  return reverse(tail+ground.slice(tail.length,length));
-}
-
 function dual(p){
   const commands=fields(p.word,3,4),left=dualPrefix(commands),input=[...data.dualData];
   input[21]=p.state>>1;input[32]=p.state&1;
@@ -392,7 +364,7 @@ function balance(p){
   return finish(sim,p,events,{span:76,hits,lead:T-26,center:()=>0});
 }
 
-export const builders={...monitorBuilders,grow,retain,fuse,append,marker,capture,edge,sweeps,dispatch,twice,wave,dual,rotor,tables,trip,balance};
+export const builders={...controllerBuilders,...monitorBuilders,grow,retain,fuse,append,marker,capture,edge,sweeps,dispatch,twice,wave,dual,rotor,tables,trip,balance};
 
 
 // Compact witnesses for the longer clock and array theorems.

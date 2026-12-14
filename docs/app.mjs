@@ -1,3 +1,4 @@
+import {catalog} from "./catalog.mjs";
 import {program, PRINT, GATES, INPUTS, expected, experiment} from "./engine.mjs";
 import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.mjs";
 import {roadmap, experiments, proof, programRevision} from "./research.mjs";
@@ -312,6 +313,10 @@ function circuitTabs(selected) {
   select.value=selected;
   select.onchange=()=>go(navTo("circuits",{demo:select.value}));
   $(".intro",main).after(links,choose);
+  const jump=catalog(main,experiments);
+  links.lastElementChild.append(jump);
+  const shortcut=jump.cloneNode(true);shortcut.onclick=jump.onclick;
+  choose.after(shortcut);
 }
 async function table(name) {
   const response=await fetch(new URL("./"+name+".json",import.meta.url));

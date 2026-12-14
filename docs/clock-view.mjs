@@ -24,14 +24,18 @@ const tag=(file,name,line,rev=clockRevision)=>proof(file,file+"."+name,rev,line)
 const jump=(mode,title,sub,params="")=>`<a class="clock-example" href="#circuits?demo=clocks&mode=${mode}${params}"><b>${title}</b><span>${sub}</span>${icon("arrow",15)}</a>`;
 const clean=(text,mode)=>text.trim().replaceAll("−","-").replace(/\s+/g,mode==="four"?" ":"").toUpperCase();
 
-const groups={
+export const groups={
   "Writes and routing":["banks","address","tape","flow","send","store","reread","bank"],
   "Lookup and alarms":["dot","match","alarm","collision"],
   "NOR circuits":["nor","choice","relay"],
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
-const newGroups={
+export const newGroups={
   "Growing memory":["grow","append","fresh","couple","boundary","edge","sweeps"],
+  "After a clear":["recall","reload","tasks","storecmd","select"],
+  "Eight-tick clock":["quick","gate8","chain8","beacon"],
+  "Stored targets":["mini","supply","target","twin","front"],
+  "Programmable decisions":["live","schedule","adder"],
   "Decisions and alarms":["watch","watchgate","sensor","fork","echo"],
   "Multiple writes":["retain","fuse","dual","twice","wave","dispatch","rotor"],
   "Addresses and detection":["tables","trip","marker","capture","balance"],
@@ -183,11 +187,12 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
     $("#c-state-label").hidden=!state;
-    $("#c-state-label span").textContent=extended?({watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
+    $("#c-state-label span").textContent=extended?({recall:"AB",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
     const total=extended?options[m][3]:m==="four"?4:2;
     const label=k=>m==="lookup"?[...k.toString(2).padStart(4,"0")].reverse().join(""):
       m==="sensor"?["Rescan","Latch"][k]:
-      ["watchgate","couple","echo","edge","dual","pulses","router","paired","single","tiles","toffoli","actions","banks","address","coupled","sequence","tape"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
+      m==="front"?["NAND","Y → X"][k]:
+      ["recall","reload","select","gate8","beacon","live","twin","watchgate","couple","echo","edge","dual","pulses","router","paired","single","tiles","toffoli","actions","banks","address","coupled","sequence","tape"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
     $("#c-state").innerHTML=Array.from({length:total},(_,k)=>`<option value="${k}">${label(k)}</option>`).join("");
 
     $("#c-state").value=String(s.state??0);
@@ -206,9 +211,9 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       flip?s.flip?`Diagnostic copy · One cell at site ${site(s.edit[1])} changes just after tick ${s.edit[0]}. The rest of the run follows Rule 30.`:
       "The left background repeats forever. This view shows the first few rounds. Try flipping one cell to check which later reads depend on it.":
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
-    $("#c-live").hidden=!s.passes&&s.mode!=="sensor";
+    $("#c-live").hidden=!s.passes&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
     $("#c-live").innerHTML=$("#c-live").hidden?"":livePanel(s);
-    $(".bench",main).classList.toggle("long-input",["sensor","echo"].includes(s.mode));
+    $(".bench",main).classList.toggle("long-input",["sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
     $("#c-scans").hidden=!s.scans;
     $(".clock-tape",main).hidden=!!s.scans||!!s.passes;
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");
@@ -318,6 +323,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
   };
   $("#c-live").onclick=e=>{
     const b=e.target.closest("[data-pass]");
+    if(b?.dataset.gate)return load({mode:player.sim.mode,state:player.sim.state,word:b.dataset.gate},+b.dataset.pass);
     if(b)player.seek(+b.dataset.pass);
   };
   $("#c-events").onclick=e=>{

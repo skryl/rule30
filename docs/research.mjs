@@ -1,3 +1,4 @@
+import {controllerTitles} from "./controller-notes.mjs";
 import {growthNotes,growthRevision} from "./growth-notes.mjs";
 // Pin the checked claims to their source. New results get their own revision.
 export const revision="32127e8a22d127e56654c13a6619ab5bd1cba381";
@@ -158,6 +159,19 @@ const recent=[
 ];
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
+  ...[
+    ["reload",2900,"Use a saved answer in another write"],
+    ["recall",300,"Recover all 16 gate answers after a clear"],
+    ["tasks",6001],["storecmd",600,"Recover a completed instruction history",1],
+    ["select",100],["target",332],["supply",330],["mini",140],
+    ["twin",1165],["quick",132,"A transfer within every 17 rounds"],
+    ["gate8",64],["chain8",31],["beacon",63,"Select a permanently active clock"],
+    ["live",1950,"All 256 maps of a two-bit state",1],
+    ["schedule",2617],["adder",23878],["front",1990],
+  ].map(([mode,t,label,index=0])=>[
+    label??controllerTitles[mode][0],
+    mode==="storecmd"?"Each completed step leaves a record in the right word. Given the step count, it uniquely determines the original word and the instructions, including clears.":controllerTitles[mode][1],
+    mode,t,index]),
   ["A continuous stop test on a growing word","Two fixed sites show 01 exactly four ticks after a live pass finds 4, 8 or C as the lowest digit. The entire word is rewritten between tests. The example runs for 240 ticks. A diagnostic change at one fresh site makes the detector stay silent forever.","watch",240],
   ["A first write affects every later choice","A new cell at tick 9 determines which of two targets changes in each later round. On the same orbit, first writes at unboundedly many locations affect recurring gates. Programming successive end writes remains open.","fresh",281,2],
   ["Read a changing word and return the decision","Every 373 ticks a control circuit resamples seven sites. The outcome selects a branch, reaches a gate and travels back. A fixed 381-site detector reports every positive result with no false matches.","sensor",5228,1],
@@ -200,7 +214,7 @@ const open=[
   ["B · Control two independent counters","Make a branch choose an increment or a zero test with conditional decrement. Preserve the other counter and all code, then feed the branch into the next instruction without a fixed bound on either value."],
   ["C · Search over witnesses","Generate successive candidate tuples and test them against the same fixed equation. Retain the input while the tuple grows. Stop on the first solution without supplying a time bound or a proposed solution."],
   ["D · Program the growing word","The hexadecimal machine already has a continuous detector and exact growth. Encode a universal program in its digits, show how each source step transforms the word and connect its halting state to the digit test."],
-  ["E · Close the return path","Use an old record to choose a new address. Make the result change what the active controller writes next. Preserve all other records, keep allocating usable space and repeat on the same background."],
+  ["E · Close the return path","A selected answer can already feed a later write after a clear. Make computed data select the next record, preserve other needed records and repeat without a finite list of future operands or a bound on the accessible storage."],
   ["Tie detection to source halting","Fixed detectors now work on specific machines. The successful design must report if and only if the simulated source halts. Its initial row cannot depend on a future halt time."],
   ["A verified reduction","Fix one universal source, vary only the encoded input, and prove that every simulated step finishes in positive finite time. Verify the full Rule 30 construction in Lean and match the exact halting convention of the external theorem."],
 ];
@@ -212,9 +226,9 @@ function checklist(items,done) {
 export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
-    '<p>A growing word can rewrite its digits and run a stop test every four ticks. In one example a bit travels beyond the initial patch, returns and determines whether two fixed cells ever report a match.</p>'+
-    '<p>Other circuits can evaluate any finite Boolean formula or retain and reread data. The next experiment is to let old records control fresh writes, then let those results control later writes indefinitely on the same orbit.</p></div>'+
-    '<div class="counter-demo"><span>One bit makes the difference</span><div>108 or never</div><span>First 01 at sites 0 and 1</span><a href="#circuits?demo=growth&mode=watch&word=88AA2&t=108">Watch the alarm →</a><a href="#circuits?demo=growth&mode=watch&word=882A2&t=72">See permanent silence →</a></div></section>'+
+    '<p>One run can write two inputs, clear its register, recover any of their 16 Boolean combinations from storage and use the answer in a new write. Another circuit writes every 28 ticks forever on a fixed background.</p>'+
+    '<p>The missing step is to use growing memory to decide what to read and write next, for as long as a universal source program runs. The current loads still take their two input bits from the initial program.</p></div>'+
+    '<div class="counter-demo"><span>After the clear</span><div>206 ticks</div><span>Stored answer to live register</span><a href="#circuits?demo=growth&mode=reload&t=2694">Find the stored bit →</a><a href="#circuits?demo=growth&mode=reload&t=2900">Use it in a NAND →</a><a href="#circuits?demo=growth&mode=tasks&t=6001">Run two loads →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Five routes to universality</h2><p>One successful route would suffice. Each needs a simulation that works for every step and reports exactly when the source halts.</p>'+checklist(open,false)+'<a class="source" href="./rule30-computer.pdf">Read the whitepaper →</a></section></div>'+
     '<section class="card deep"><h2>Research notes</h2>'+

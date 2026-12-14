@@ -26,6 +26,66 @@ def branch_prefix():
 
 @cache
 def expected(mode, word, state):
+    if mode in ("recall", "storecmd", "select", "reload", "tasks"):
+        import watch_program as wp
+        import watch_store as ws
+        import watch_load as wl
+        x = ws.INITIAL
+        gate = mode in ("recall", "select")
+        if mode == "recall":
+            commands = ws.recall(int(word, 16), *divmod(state, 2))
+        elif mode == "storecmd":
+            commands = ws.assemble(word)
+        elif mode == "select":
+            commands, x = wp.select(int(word, 16), *divmod(state, 2))
+        elif mode == "reload":
+            commands = wl.stream([(int(word, 16), state >> 2, state >> 1 & 1), str(state & 1)])
+        else:
+            commands = wl.stream([k if len(k) == 1 else (int(k[0], 16), int(k[1]), int(k[2]))
+                                  for k in word.split("/")])
+        n = len(wp.plan(commands)) + (600 if mode in ("reload", "tasks") else 1400)
+        left = "".join(map(str, reversed(ws.left_cone(commands, n))))
+        return Row(left + "0" + f"{x:b}"[::-1], 1-n)
+    if mode in ("quick", "gate8", "chain8"):
+        import quick_clock as qc
+        import quick_activity as qa
+        if mode == "quick":
+            return qa.seed(int(word, 16))
+        if mode == "chain8":
+            words, _, _ = qc.chain(*map(int, word), 0, 4)
+        else:
+            words, _, _ = qc.gate(int(word, 16), *map(int, f"{state:03b}"), 0, 9)
+        return qa.seed(words[0])
+    if mode == "beacon":
+        import quick_choice
+        x = quick_choice.program(int(word, 16), *divmod(state, 2), 0)
+        return Row("0" + f"{x:b}"[::-1], 0, "1100100")
+    if mode == "front":
+        import front
+        w, _ = front.seed(19*3, "imp" if state else "nand", *map(int, word))
+        return Row(f"{w >> 37:020b}"[::-1], -20, "1010010000111010100")
+    if mode == "twin":
+        import recurrent_twin
+        return recurrent_twin.seed(word.split("/"), *divmod(state, 2))
+    if mode == "live":
+        import live_feedback as lf
+        code = "".join(lf.PROGRAMS[lf.parse(k)] for k in word.split("/"))
+        return lf.window(divmod(state, 2), code)
+    if mode in ("supply", "mini", "target"):
+        import packet_target as pt
+        import packet_supply as ps
+        import mini
+        records = [] if word == "-" else pt.program(word)
+        m = len(records)
+        if mode == "mini":
+            w, j = mini.prepare(records, m+5+16, state)
+        elif mode == "supply":
+            w, j = ps.prepare(records, 2*m+3, state)
+        else:
+            diagonal = pt.encode(records, state)
+            return Row(f"{pt.realize(diagonal):0{2*len(diagonal)}b}"[::-1], 1-2*len(diagonal))
+        return Row(f"{w:0{j+3}b}"[::-1], -j)
+
     if mode == "store":
         text, address = word.split("/")
         m = len(text)
@@ -167,9 +227,14 @@ def expected(mode, word, state):
         if mode == "watchgate":
             n, v = 52, watched.gate(v, state//2, state%2)
         return Row("00"+watched.cells(v, n), 0, watched.WALL[::-1])
-    if mode == "sensor":
+    if mode in ("sensor", "schedule", "adder"):
+        import sensor_synth as ss
+        if mode == "schedule":
+            word = f"{ss.compile_byte(int(word[::-1], 2)):013b}"[::-1]
+        elif mode == "adder":
+            word = f"{ss.half_adder(*map(int, word))[0]:05692b}"[::-1]
         from sensor_orbit import SensorCompiler
-        c = SensorCompiler(373*20+600)
+        c = SensorCompiler(373*(20 if state else 72)+600)
         return Row(f"{c.left(state):0{c.width}b}" + "1010" + word, 1-c.width)
     if mode == "fork":
         controller = branch_prefix()

@@ -1,3 +1,4 @@
+import {controllerTimeline} from "./controller-notes.mjs";
 import {monitorTimeline} from "./monitor-notes.mjs";
 import {growthNotes,growthTitles,growthRevision} from "./growth-notes.mjs";
 import {proof,memoryRevision} from "./research.mjs";
@@ -146,7 +147,7 @@ const notes={
 };
 
 function timeline(s) {
-  const monitor=monitorTimeline(s);
+  const monitor=controllerTimeline(s)??monitorTimeline(s);
   if(monitor)return monitor;
   if(s.slots){
     return `<h2>Read the three writes</h2><p>Each row follows a single storage path. Select any entry to inspect its tick. ${s.flip?"The first output was reversed after sampling.":"The last column restores the first."}</p>

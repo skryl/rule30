@@ -7,6 +7,24 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
+**A completed return path.** A [fixed-cost load](WATCH_LOAD.md) now
+clears the accumulator, recovers any binary gate from the information
+that survived farther right, and uses it in a new write. This happens
+on one Rule 30 orbit with a common periodic left tail. A [program of
+loads and tests](Rule30/WatchBatch.lean) can stop early or continue.
+The load uses literal operands prepared with the program. To advance
+this route, replace those operands with values selected from earlier
+writes, prove that unused records survive, and restore the interface
+for another step.
+
+**An indefinitely repeated transfer.** A separate [28-tick
+construction](MINI.md) uses the same two periodic tails for any
+finite sequence of independently chosen targets. Each result becomes
+the next input. After the list, the targets and controls are always
+one. To make a queue, let a computed bit choose the next target or a
+destination for a later read while keeping the remaining program and
+data well formed.
+
 In other layouts [freshly written bits](FRESH_STORAGE.md) affect
 recurring gates, a [growing array](COUPLED_READ.md) computes beside
 independent old data, and a [return loop](SENSOR_ORBIT.md) reads the
@@ -24,6 +42,13 @@ describes this route and four alternatives.
 | --- | --- |
 | Universal machine to a fixed cyclic tag program with a marked instruction | External theorem |
 | Cyclic tag steps to padded passes, preserving every marked event | [Checked in Lean](Rule30/Plan/Pass.lean) |
+| Read after a clear, then write and test again | [Checked in Lean](WATCH_LOAD.md) for arbitrary finite programs on one periodic wall |
+| Sixteen simultaneous stored answers and a cell that controls a first report | [Checked in Lean](WATCH_STORE.md) including single-cell interventions |
+| Stored target becomes next operand every 28 ticks | [Checked in Lean](MINI.md) on fixed tails with a default 11 supply |
+| All four-state maps with data-selected physical reads | [Checked in Lean](LIVE_FEEDBACK.md) for all 256 maps |
+| Eight-tick NAND with a transfer in every 17 rounds | [Checked in Lean](QUICK_ACTIVITY.md) with two sharp bounds and [gate-selected clock positions](QUICK_CHOICE.md) |
+| Prescribed decisions on a returning control path | [Checked in Lean](SENSOR_SYNTH.md) for all eight-bit traces and a delayed half-adder |
+| An unbounded sequence of untouched destinations | [Checked in Lean](TRAVELING_NAND.md) for the output of NAND or implication |
 | Alarms `0`, `1` and `11` on any periodic backgrounds | [Decidable in Lean](Rule30/Plan/Probe.lean) |
 | Exclusion of the current alternating left background | [Checked in Lean](Rule30/Plan/Pinned.lean) |
 | Five-cell pilot header, widths 1–6, left period up to 4 | [Ruled out in Lean](Rule30/Plan/Header.lean) for an alarm within the header |

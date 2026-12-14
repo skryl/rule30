@@ -28,8 +28,50 @@ and the [remaining proof obligations](https://rule30.computer/rule30-computer.pd
 
 ## Latest findings
 
-**A growing word now has a continuous stop test. Turing universality
-remains open.** Every four ticks Rule 30 rewrites a hexadecimal word
+**One Rule 30 run can clear a register, recover a computed answer
+from storage and use it in another write.** Turing universality remains
+open. The [Lean proof](WATCH_LOAD.md) covers all 16 gates, arbitrary
+finite right words and the remaining commands on the same orbit.
+
+[Run XOR followed by NAND](https://rule30.computer/#circuits?demo=growth&mode=reload&word=6&state=7&t=2394)
+with `A = B = C = 1`. The only input is the initial row.
+
+| Tick | What to watch |
+| ---: | --- |
+| [2,694](https://rule30.computer/#circuits?demo=growth&mode=reload&word=6&state=7&t=2694) | The register is zero. All four input choices now agree everywhere through site 32. Site 71 holds XOR(A,B), one of 16 simultaneous answers. |
+| [2,900](https://rule30.computer/#circuits?demo=growth&mode=reload&word=6&state=7&t=2900) | After 206 ticks, the XOR answer is at site 2. Input C is at −5. |
+| [3,000](https://rule30.computer/#circuits?demo=growth&mode=reload&word=6&state=7&t=3000) | The same register contains NAND(XOR(A,B), C) = 1. The detector first reports one tick later. |
+| [Change B](https://rule30.computer/#circuits?demo=growth&mode=reload&word=6&state=5&t=3060) | With B = 0 the final bit is zero. Lean proves the detector stays silent forever. |
+
+[Run two loads with an early exit](https://rule30.computer/#circuits?demo=growth&mode=tasks&t=6001).
+A program can freely mix gate loads, NAND instructions, clears and tests.
+The example reaches its second load. Changing the first input pair makes
+it [exit after one load](https://rule30.computer/#circuits?demo=growth&mode=tasks&word=611%2F1%2F%3F%2F811%2F%3F&t=3001).
+Each load still gets A and B from the prepared program. For universality
+we need a way to let computed data decide which growing records to
+use next, with no limit imposed by the initial program length.
+
+<details>
+<summary>More recent results and their interactive replays</summary>
+
+| Construction | What works |
+| --- | --- |
+| [Reading after a clear](WATCH_STORE.md) | [Inspect 16 simultaneous gate answers](https://rule30.computer/#circuits?demo=growth&mode=recall&t=300). [Flip site 70](https://rule30.computer/#circuits?demo=growth&mode=recall&flip=1&t=700) in a separate run to turn an AND report into permanent silence. |
+| [Command stream](WATCH_PROGRAM.md) | [Choose a gate by the number of passes](https://rule30.computer/#circuits?demo=growth&mode=select&t=100) or [mix NAND, clear and test](https://rule30.computer/#circuits?demo=growth&mode=storecmd&t=600). |
+| [Short write cycle](MINI.md) | [Write a stored target every 28 ticks](https://rule30.computer/#circuits?demo=growth&mode=mini&t=140). Each actual result feeds the next gate. The same fixed tails supply new records forever. |
+| [Stored targets](PACKET_TARGET.md) | [Choose a finite program](https://rule30.computer/#circuits?demo=growth&mode=target&t=332) or [repeat a record cycle](https://rule30.computer/#circuits?demo=growth&mode=supply&t=330). The [cyclic proof](PACKET_SUPPLY.md) allows the left period to depend on the cycle. |
+| [Stationary clock](QUICK_CLOCK.md) | [Feed a gate to NAND](https://rule30.computer/#circuits?demo=growth&mode=gate8&t=64) or [run two NANDs](https://rule30.computer/#circuits?demo=growth&mode=chain8&t=31). The clock guarantees a [physical data transfer](QUICK_ACTIVITY.md) in [every 17 rounds](https://rule30.computer/#circuits?demo=growth&mode=quick&t=132). |
+| [Two clock stations](QUICK_CHOICE.md) | [A gate selects which station will signal forever](https://rule30.computer/#circuits?demo=growth&mode=beacon&t=63). The other is silent even during startup. |
+| [Decisions and arithmetic](SENSOR_SYNTH.md) | [Program eight branch decisions](https://rule30.computer/#circuits?demo=growth&mode=schedule&t=2617) or [compute a delayed half-adder and recover both inputs](https://rule30.computer/#circuits?demo=growth&mode=adder&t=23878). |
+| [Four-state control](LIVE_FEEDBACK.md) | [Program any of 256 transitions](https://rule30.computer/#circuits?demo=growth&mode=live&t=155). The first selected read determines the second address. |
+| [Two visits to one target](TWIN_NAND.md) | [Pass each write to the next NAND](https://rule30.computer/#circuits?demo=growth&mode=twin&t=1165). After the finite program the running bit keeps inverting. |
+| [Traveling gate](TRAVELING_NAND.md) | [See a new destination every 390 ticks](https://rule30.computer/#circuits?demo=growth&mode=front&t=1990). All earlier ticks matched the background there and farther left. |
+
+</details>
+
+### A stop test on an indefinitely growing word
+
+Every four ticks Rule 30 rewrites a hexadecimal word
 and checks its first digit. The first `01` at two stationary cells
 is the machine’s report. The word can keep growing forever.
 The [Lean proof](WATCHED.md) covers every input and every live pass.

@@ -55,8 +55,8 @@ def commands(book):
 
 
 def sensor(mode):
-    # 20 passes and a margin for the entire 381-cell detector.
-    c = sensor_orbit.SensorCompiler(373*20+600)
+    # Include the 72 rescan decisions and a margin for the entire 381-cell detector.
+    c = sensor_orbit.SensorCompiler(373*(20 if mode else 72)+600)
     x = c.left(mode)
     prefix = f"{x:0{c.width}b}"
     watch = f"{c.path(x, mode) % 2**380:0380b}" + "1"

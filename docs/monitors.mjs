@@ -4,6 +4,7 @@ import {row} from "./engine.mjs";
 import {packedOrbit} from "./weighted-engine.mjs";
 import {point,finish,invertCommands} from "./program-trace.mjs";
 import {freshReplay} from "./fresh.mjs";
+import {programs,adder} from "./controller-data.mjs";
 import * as data from "./growth-data.mjs";
 
 export const monitorModes={
@@ -96,26 +97,49 @@ function watch(p){
 // Sample every clock position, including all off-phase detector windows.
 // The fixed 380-bit prefix is part of the detector, not the observed result.
 function sensor(p){
-  if(!/^[01]{1,40}$/.test(p.word))throw Error("Enter 1 to 40 input bits.");
-  const [left,watch]=data.sensor[p.state],seed=row(left+"1010"+p.word,1-left.length);
-  const sim=packedOrbit(seed,373*20-8,-580,540);
+  const addition=p.mode==="adder",schedule=p.mode==="schedule";
+  const n=addition?72:schedule?8:20;
+  const [left,watch]=data.sensor[p.state];
+  let input=p.word,expected,operation;
+  if(schedule){
+    if(!/^[01]{8}$/.test(input))throw Error("Enter eight decision bits, earliest first.");
+    expected=input;
+    input=little(programs[value(input)],13);
+  }else if(addition){
+    if(!/^[01]{2}$/.test(input))throw Error("Enter the two operand bits A and B.");
+    const [a,b]=[...input].map(Number);
+    input=little(BigInt("0x"+adder)|(BigInt(a)<<5651n)|(BigInt(b)<<5691n),5692);
+    expected="0".repeat(63)+[a^b,a&b,1-(a&b),1-a,1-(a|b),b,a,a,1-a].join("");
+    operation=["XOR · sum","AND · carry","NAND","NOT A","NOR","Recover B","Recover A","Copy A","NOT A"];
+  }else if(!/^[01]{1,40}$/.test(input))throw Error("Enter 1 to 40 input bits.");
+  const seed=row(left+"1010"+input,1-left.length);
+  const sim=packedOrbit(seed,373*n-8,-580,addition?5800:540);
   const events=[],visits=[],hits=[];
   for(let t=0;t<=sim.end;t++){
     let i=0;
     while(i<381&&sim.cell(t,i-379)===+watch[i])i++;
     if(i===381)hits.push(t);
   }
-  for(let k=0;k<20;k++){
+  for(let k=0;k<n;k++){
     const t=373*k,raw=sim.read(t,1,7),v=value(raw),q=sim.cell(t+6,1);
     const target=sim.cell(t+55,-31);
     check(q===+![19,37,51,69,83,101,115].includes(v)&&hits.includes(t+6)===!!q);
     check(sim.cell(t+22,-11)===1-q&&sim.cell(t+46,-24)===q&&sim.cell(t+46,-28)===p.state);
     for(let j=0;j<32;j++)check(sim.cell(t+55+10*j,j-31)===(q&p.state));
-    const details=k===0||t+6===hits[0]||k===19;
-    if(details)events.push(point(sim,t,1,7,[0,1,2,3,4,5,6],k,"Read seven sites",
+    const details=k===0||t+6===hits[0]||k===n-1;
+    if(expected)check(q===+expected[k]);
+    if(!k&&addition)events.push(point(sim,0,5656,41,[0,40],"In","Distant inputs",
+      "Only these two cells vary between the four runs. The first 63 decisions will all be zero.","A · B"));
+    else if(!k&&schedule)events.push(point(sim,0,5,13,[0,1,2],"In","Thirteen seed cells",
+      "The seed records one choice of thirteen cells. The same controller decodes every requested sequence.","First three"));
+    else if(details)events.push(point(sim,t,1,7,[0,1,2,3,4,5,6],k,"Read seven sites",
       `These are the current sites 1 to 7. Read low bit first they give ${v}. The controller will produce ${q} in six ticks.`,"Running input"));
     const report=point(sim,t+6,-3,5,[4],"Q"+k,q?"Alarm":"No alarm",
       `Round ${k}. The detector checks all 381 sites from −379 to 1. The last cell reads ${q}. ${q?"All 381 match.":"The last bit prevents a match."}`,"Site 1");
+    if(addition&&k>=63){
+      report.label=operation[k-63];
+      report.info=`Round ${k} gives ${q} for ${report.label}. ${k<65?"The two successive decisions give a two-bit sum, low bit first.":"All samples still come from the same detector at site 1."}`;
+    }
     events.push(report);
     visits.push({t,raw,q,target});
     if(!details)continue;
@@ -128,10 +152,10 @@ function sensor(p){
       p.state?"The first bit is 1. A hit can force the next decision high.":"The first bit is 0. Clear the register and let the next sample decide afresh.","Mode · Q"));
     events.push(point(sim,t+55,-31,1,[0],"A","Gate result","The physical AND output begins a journey of 31 sites to the right.","Return"));
     events.push(point(sim,t+365,0,1,[0],"B","Back at zero",
-      k===19?"This replay ends after twenty reads. The physical orbit keeps going.":"The next current word is sampled in eight more ticks.","Return"));
+      k===n-1?`This replay ends after ${n} reads. The physical orbit keeps going.`:"The next current word is sampled in eight more ticks.","Return"));
   }
   check(visits.reduce((n,r)=>n+r.q,0)===hits.length);
-  return finish(sim,p,events,{span:80,visits,hits,center:()=>-13});
+  return finish(sim,p,events,{span:80,visits,hits,center:t=>addition&&t===0?5676:schedule&&t===0?10:-13,operation,input,lead:addition?23000:0});
 }
 
 function fork(p){
@@ -294,4 +318,4 @@ function boundary(p){
   return finish(sim,p,events,{span:88,edges,edit,comparison:314});
 }
 
-export const monitorBuilders={watch,watchgate:watch,sensor,fork,fresh,couple,echo,boundary};
+export const monitorBuilders={watch,watchgate:watch,sensor,schedule:sensor,adder:sensor,fork,fresh,couple,echo,boundary};
