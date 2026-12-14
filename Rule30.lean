@@ -125,3 +125,9 @@ import Rule30.Crossing.SecondGrowth
 import Rule30.Crossing.SecondArchive
 import Rule30.GrowingRead
 import Rule30.DiagonalFeedback
+import Rule30.NandFuseInput
+import Rule30.RecurrentRereadGates
+import Rule30.TappedSingle
+import Rule30.CaptureLoops
+import Rule30.RetainDemo
+import Rule30.MarkerBitTrack
