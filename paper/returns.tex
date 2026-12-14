@@ -1,0 +1,50 @@
+\chapter{roundtrip}{RETURNING SIGNALS}{Send a bit out and get it back}
+A wire tends to carry its answer away from a controller. A round trip lets us ask a more useful question. Can one physical site launch an operation, wait, and receive a result that it can use again?
+
+\sectiontitle{The same site twice}
+Put a bit $b$ at site 2,275. For $b=1$ the first few taps read as follows. Setting just this site to 0 reverses every reported bit in the table.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrcl@{}}
+\toprule
+Tick & Site & Bit & Meaning\\
+\midrule
+0 & 2,275 & 1 & Launch\\
+22 & 2,275 & 0 & Outbound complement\\
+92 & 2,282 & 0 & Near the turn\\
+120 & 2,275 & 1 & Back at the launch site\\
+1,380 & 1,519 & 1 & Travelling left\\
+3,910 & 1 & 1 & Last cell of the fixed alarm\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The outbound taps advance one site every ten ticks. After the turn the bit moves six sites left every ten ticks. The word \code{1100110000101011} at sites $-14$ through 1 first appears at tick 3,910 for input 1 and recurs every 17 ticks. For input 0 it never appears. For distance parameter $n$ the launch site is $1074n+2275$, the return tick is $70n+120$ and the first positive report is at $1860n+3910$.
+
+\sectiontitle{What can control the next trip?}
+\trial{A repeating program}A different layout returns data to site 1. A hold takes $179+70r$ ticks. A test takes $177+70r$. With its two higher control bits clear it returns NAND of the arriving bit and site $-3$. A fixed nonempty cycle of these instructions can run forever, with its left background chosen for that cycle.
+
+\trial{A remote switch}On a period-101 carrier, clearing one site at $-12\,161$ creates the first moving marker at tick 13,500 and an incoming register 26 ticks later. More distant switches permit arbitrarily late turns. The present switch is installed at the start. We want a decision made during execution to trigger the turn.
+
+\evidence{\growlab{trip\&t=120}{Return to the sender}\quad\growlab{marker\&flip=1\&t=13500}{Clear a switch}\quad
+\source{RoundTrip}{FastReturn.detects}\quad\notes{RETURN_LOOPS}{Cycles}\quad\notes{MARKER_TRACK}{Switches}}
+
+\chapter{capture}{CAPTURING A RESULT}{Has this pair appeared yet?}
+A five-cell generator produces a cycle of pairs \code{00}, \code{10}, \code{01}, \code{11}. Start at any phase and choose a target pair. A comparison register reports whether the target occurred in the first zero through four visits. An eight-cell detector at fixed sites then reports the result indefinitely.
+
+\sectiontitle{Try a three-candidate search}
+Start at phase 0 and look for \code{10}. The generator produces \code{00}, \code{10}, \code{01} on ticks 0, 1 and 2. In this example the physical comparison bit at site 9,812 on tick 6 is 1. The first four reports at sites $-6$ through 1 follow.
+
+\begin{center}\input{captured.tex}\end{center}
+
+Flip the comparison bit immediately after sampling tick 6. The positive alarm never appears. The proof also covers a change from a negative result to a positive one. The ordinary run needs no edits.
+
+\sectiontitle{How the comparison works}
+The generator has bits $A,B$ and a third bit $D$ with update $D'=D\oplus(B\lor A)$. The third bit holds its value exactly on \code{00}. A time shift of zero to three ticks aligns that event with the requested pair. Initialize $D$ with the appropriate polarity so that the final value counts matches modulo two. In a single cycle the selected pair appears at most once, so this parity answers the question exactly.
+
+A more general construction produces tuples of any even width. Over any prescribed finite run it can accumulate the parity of a selected relation. Two matches can cancel. Turning that parity into a permanent record of a first match would require a different operation.
+
+\aside{\textbf{Why the stopping time matters.} A 36-cell adapter captures an exposed moving bit at a chosen tick $h$. Its receiver is prepared using the source's boundary through $h-1$. For an unbounded search the first solution time is unknown. A receiver must be ready whenever a real solution arrives.}
+
+\evidence{\growlab{capture\&t=19266}{Replay the search}\quad\notes{CAPTURE}{Generator and adapter}\quad
+\source{CaptureFast}{Test.capture}\quad\source{CaptureWide}{Job.capture}\quad\source{CaptureStation}{Capture.sensitivity}}

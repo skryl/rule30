@@ -14,7 +14,7 @@ Location matters. Looking for \code{00} anywhere in three adjacent cells is also
 \sectiontitle{Two further search limits}
 Fixed packets for incoming binary digits on a fixed-width right-moving strip cannot implement every length of $x\mapsto3x+2$ in the tested low-bit-first model. For the cyclic tag pilot, a five-cell header with tile widths 1 through 6 and left period at most four cannot realize the proposed alarm inside that header.
 
-\aside{\textbf{How we check the claims.} Native searches use packed bits and AVX when available. Direct replays check candidate traces. At revision \proofpin, \code{make check} runs 315 tests and a Lean 4.19 build with an axiom audit. The proofs specify what holds beyond those finite tests.}
+\aside{\textbf{How we check the claims.} Native searches use packed bits and AVX when available. Direct replays check candidate traces. At revision \proofpin, \code{make check} runs 373 tests and a Lean 4.19 build with an axiom audit. The proofs specify what holds beyond those finite tests.}
 
 \evidence{\notes{BOUNDS}{Four limits}\quad\source{Plan/Pinned}{alternating\_bound}\quad
 \source{Arithmetic}{no\_odd\_multiplier}\quad\source{Plan/Header}{no\_construction}\quad\notes{PROOF_PLAN}{Plan}}
@@ -44,7 +44,7 @@ Input & Padded output & Next phase & Fired this pass?\\
 The middle two outputs agree, so reading only the final queue loses the halt signal. Lean proves this pass specification and the equivalence of eventual firing for any source program. The reduction from Turing machines is an external theorem.
 
 \sectiontitle{Missing physical construction}
-Start with two independently loaded pairs. Make the next pass consume both changed values in order, retain the phase and protect the unread part. Then implement expansion. A stronger source test doubles an arbitrary word by $0\mapsto01,\ 1\mapsto10$ while preserving its information. Finally implement the fixed universal table and route every marked event to a stationary alarm.
+The \readat{sweeps}{repeated sweeps} consume actual prior writes. The \readat{append}{archive} supplies new locations. To implement a tag pass, make the next bit and phase choose the correct appendant, skip padding and mark the new end. Test expansion first with $0\mapsto01,\ 1\mapsto10$. Then implement the universal table and preserve every marked event.
 
 \evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
@@ -80,7 +80,7 @@ By the Davis--Putnam--Robinson--Matiyasevich theorem, for a suitable fixed integ
 \]
 The \readat{alarm}{polynomial alarm} checks any supplied tuple. This gives a family of seeds $E(x,\mathbf w)$. The goal requires just one seed $E(x)$.
 
-\trial{Missing loop}Generate tuples internally, for example in order of increasing sum. Preserve $x$, prepare the next arithmetic test, reclaim its workspace on a miss and keep the alarm quiet. Prove that every tuple eventually gets a turn and only a genuine solution can signal.
+\trial{Missing loop}The \readat{capture}{finite search} uses a known cutoff. Generate unbounded tuples in order of increasing sum. Preserve $x$, test each tuple and reclaim space after misses. Prove that every tuple gets a turn and that only the first genuine solution triggers the alarm.
 
 \evidence{\href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Dudenhefner, CM2, Definition 2 and Theorem 6}\quad
 \href{https://doi.org/10.2307/2273588}{Jones, \emph{Universal Diophantine Equation}}\\
@@ -90,12 +90,12 @@ The \readat{alarm}{polynomial alarm} checks any supplied tuple. This gives a fam
 The first three routes start with a known model of computation. Two further routes start with the structures that Rule 30 already provides. A complete construction along \emph{one} route would suffice.
 
 \sectiontitle{D \quad Program the diagonal scans}
-The \readat{transducer}{digit machine} takes back its own output on every scan. Its finite prefixes evolve independently of the suffix. Information can move toward higher indices, so an ordinary tape head moving either way is an awkward fit.
-\trial{Next experiment}Find a repeating suffix that supplies new useful digits indefinitely. Make the carry at the edge of the working word decide what to write there. Then show how a later scan uses these digits as instructions or data. Prove the resulting word implements a known universal update and the stationary marker signals exactly the right event.
+The \readat{stock}{growing word} reencodes itself on each seventh pass. The \readat{edge}{gate} chooses a new block, then repeats the same decision. Earlier digits evolve independently of later ones.
+\trial{Next experiment}Make the changing interior deliver a sequence of distinct commands to newly supplied material. Show how later scans consume them. Give an encoding in which every such operation realizes one step of a known universal model.
 
 \sectiontitle{E \quad Connect a sender, memory and a return path}
-The \readat{registers}{distant receiver} can use an earlier gate result. The \readat{addressing}{table chain} makes one result choose another address. The \readat{archive}{growing archive} retains earlier computations.
-\trial{Next experiment}Make a later answer return to a still active controller and choose an old record. Vary only that record and verify a change in the next command. Restore the rest of the memory. Then prove that the controller can do this again with space for one more record, using compatible backgrounds and clocks.
+The \readat{append}{archive} rereads old bits. A \readat{retain}{returning bank} preserves an address and two bits. A \readat{roundtrip}{signal} can come back. These layouts have different clocks and backgrounds.
+\trial{Next experiment}Let an old record choose a new address, then use the answer to direct another write. Vary just that record and verify the change in the next command. Preserve every unrelated record. Restore this capability with space for one more record.
 
 \sectiontitle{What every complete proof must deliver}
 \newcommand{\todoitem}[2]{\par\noindent\hangindent=5mm\makebox[5mm][l]{$\square$}\textbf{#1}\enspace #2\par}

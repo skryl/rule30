@@ -12,14 +12,16 @@ The [paper](https://rule30.computer/rule30-computer.pdf) starts with the
 [goal and reading guide](https://rule30.computer/rule30-computer.pdf#page=2).
 The source follows the same order. `computer.tex` sets the proof revision
 and layout. `guide.tex` introduces the question. `programs.tex`,
-`signals.tex`, `memory.tex`, `control.tex` and `growth.tex` group the
+`signals.tex`, `memory.tex`, `rewrites.tex`, `control.tex`, `returns.tex`,
+`growth.tex` and `expansion.tex` group the
 constructions by function. `paths.tex` closes with design limits, five
 research paths and the proof obligations they share.
 
 Each chapter starts a page. A chapter ID links its entry in the guide to
 the text regardless of page order. The figure generator `traces.mjs`
-checks the recurring AND, sequencer, alarm and signed counter samples
-before typesetting. To check the finished PDF's outline, internal links,
+checks the diagrams against the physical runs before typesetting. That
+includes the returning pair, three sweeps, computed enable, gated edge,
+stationary readouts and all seven passes of the growing word. To check the finished PDF's outline, internal links,
 page numbers and source paths locally, install PyMuPDF and run
 `python3 paper/check_pdf.py` from a checkout containing the pinned revision.
 When republishing, update the page links in the root README as needed.
@@ -67,9 +69,9 @@ fallback implementations. Rebuild after changing any simulator file.
 
 ## Regenerating the Readback circuits
 
-Run `make site-storage` to regenerate `docs/storage-data.mjs` from the
-independent Python encoders. It holds the physical inputs, tap positions
-and calibration bits for the signed register, bank, returning gate and
-seven-state formula. The browser evolves Rule 30 to compute the displayed
-samples. `make site-check` compares 222 Readback rows with independent replays.
-Run `make site-offline` after updating the browser files.
+Run `make site-storage` to regenerate the storage, memory and growth
+tables in `docs/`. They hold initial conditions, compiler constants and
+tap positions. The browser computes the reported cells from the seed.
+`make site-check` compares 508 memory and readback rows against independent
+Python encoders and the native orbit runner. Use `make site-browser` to
+test the controls and layout, then rebuild the offline copy as above.

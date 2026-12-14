@@ -11,10 +11,10 @@
 \sectiontitle{What works now}
 The two-bit register runs all 16 Boolean gates. A separate compiler evaluates any finite Boolean formula. Other layouts count, test integer polynomials, choose a memory address using a previous result and ring a permanent alarm after a decision.
 
-The strongest memory examples reveal the difficulty. Two small banks can keep choosing writes indefinitely, but the six live bits repeat within eight rounds. A tape can hold any finite number of independently loaded pairs. Its computed writes guide the next pair. We still need a program that keeps using changed data as its working memory grows.
+One layout grows a word by four digits per pass and rewrites it forever. Another keeps adding records and feeds every old low bit into a later gate. A third lets an earlier write enable a second computation. We still need one program that uses stored results to choose how it updates growing memory.
 
 \sectiontitle{Where to start}
-For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{19}{follow one write into the next}. For the proof, start with the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
+For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{retain}{follow a write across visits}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
 
 The paper closes with five possible routes. We could \readat{tags}{rewrite a queue}, \readat{counters}{operate two counters or search for solutions to an equation}, or \readat{finish}{program a diagonal tape or bring an old value back to a controller}. A proof along any one route would suffice.
 
@@ -65,7 +65,7 @@ The simulation and pass theorems already turn these obligations into a halting e
 Each entry opens a worked example or a proof. The six sections group circuits by function. A proof applies to its own initial layout. Joining two circuits requires checking their cells, timing and backgrounds at the handoff.
 
 \begingroup
-\setlength{\parskip}{2.3pt}
+\setlength{\parskip}{1.8pt}
 \small
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{I\quad Programs and finite control}
@@ -94,6 +94,10 @@ Each entry opens a worked example or a proof. The six sections group circuits by
 \jump{registers}{A distant register receives a bit}
 \jump{20}{One pass through a tape}
 \jump{twice}{Two writes to the same pair}
+\jump{retain}{A pair survives its next visit}
+\jump{selectors}{Two selectors and two times}
+\jump{sweeps}{Three sweeps over one vector}
+\jump{enable}{Compute a gate's enable bit}
 \end{minipage}\hfill
 \begin{minipage}[t]{.48\linewidth}
 \topic{IV\quad Timing and arithmetic}
@@ -104,13 +108,18 @@ Each entry opens a worked example or a proof. The six sections group circuits by
 \jump{15}{A bit chooses a receiver}
 \jump{addressing}{A computed array address}
 \jump{alarm}{A fixed alarm after a decision}
+\jump{roundtrip}{Signals that turn and return}
+\jump{capture}{Capture a generated match}
 
 \topic{V\quad Growing storage}
 \jump{17}{An unbounded sequence of digits}
 \jump{depth}{A carry changes two decisions}
 \jump{signed}{A signed register with no width limit}
 \jump{archive}{Preserving old computations}
+\jump{append}{Allocation and parallel rereading}
 \jump{transducer}{The diagonal tape}
+\jump{stock}{A word that grows on each scan}
+\jump{edge}{Choose a new block with a gate}
 
 \topic{VI\quad Paths to universality}
 \jump{limits}{Which shortcuts are ruled out?}

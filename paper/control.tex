@@ -177,7 +177,7 @@ Source at 192 & Result at 408 & Address & First hit & Data\\
 No flag means no alarm. The finite list fixes how many lookups the controller can make.
 
 \evidence{\notes{COLLISION}{Launch}\quad\notes{COLLISION_CHAIN}{First match}\quad\notes{COLLISION_MEMORY}{Memory}\quad
-\notes{COLLISION_DOT}{Counting}\quad\memlab{dot}{Run the example}\quad\notes{COLLISION_BANK}{Table chain}}
+\notes{COLLISION_DOT}{Counting}\quad\memlab{dot}{Run the example}\quad\notes{COLLISION_BANK}{Table chain}\quad\growlab{tables}{Run a table}}
 
 \chapter{alarm}{FIXED OUTPUT}{An alarm that keeps ringing}
 A moving result can pass through a fixed location only once. Here a receiver stores a decision and announces it every 17 ticks. The proof covers the whole run, so a false alarm during startup would already disprove the theorem.
@@ -210,5 +210,5 @@ Let $n$ be the compiled length for $p^2$ and $s=\lceil(54n+18)/32\rceil$. The fi
 For any finite list of conditional tests, each answer chooses the next polynomial to evaluate. The final bit can drive this alarm. The construction reserves space using the known duration of the tests. A machine that may halt after an unknown time needs a receiver ready for every possible arrival.
 
 \evidence{\source{TritProgram}{TritLatch.automatic}\quad\memlab{alarm}{Run the alarm}\quad
-\notes{POLYNOMIAL_LATCH}{Construction and replay}\\
+\notes{POLYNOMIAL_LATCH}{Derivation}\quad\growlab{balance}{Test two signs}\\
 \source{PolynomialLatch}{ClockLatch.polynomial}\quad\source{BranchAlarm}{BranchAlarm.conditional}}

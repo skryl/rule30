@@ -1,0 +1,74 @@
+\chapter{append}{FRESH STORAGE}{After the last instruction}
+A finite input can produce an unlimited sequence of records on one trajectory. The key result is that an old record remains available to later physical gates even after new ones have appeared. The end of the programmed input stays identifiable.
+
+\sectiontitle{Four symbols from two bits}
+Use the pair \code{01} for zero, \code{00} for one, \code{11} for padding and \code{10} for the end marker. The \readat{selectors}{two-selector circuit} writes the input and the marker. Its low result supplies the next selector. After the marker the periodic background takes over. For input one, padding, zero, the short replay gives
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Record & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Tick & 475 & 1,723 & 2,971 & 4,219 & 6,547 & 7,451 & 9,979\\
+Pair & \code{00} & \code{11} & \code{01} & \code{10} & \code{01} & \code{11} & \code{01}\\
+Meaning & 1 & pad & 0 & end & 0 & pad & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The symbols beyond the marker alternate between zero and padding. The initial row sets no last address. Each new pair has a first write and a second write exactly one tick later. Alternating layouts change the distance between the two cells of the pair.
+
+\sectiontitle{Does anyone read the old cells?}
+At tick 6,547 site $-2948$ holds the low result 0 of record 4. Record 5 is written before the first receiver of record 4 reports. On tick 7,958 this receiver at $-3598$ reads 0. On tick 8,374 another at $-3790$ reads 0. Reverse just the original low result after tick 6,547. Both receivers now give 1, and the next pair changes from \code{11} to \code{00}.
+
+\aside{\textbf{The stronger claim uses different spacing.} In the full archive, checkpoint $n$ contains records 0 through $n$ at once. Every low cell feeds its own later gate after 1,411 ticks, then another after 416 more. Any subset of the old lows can change in a diagnostic copy. At arbitrarily late checkpoints the corresponding old receivers change and all the other old receivers agree. The first interval exceeds $2^{36000}$ ticks.}
+
+A program still needs to choose an old record, act on it and use the result to write something other than the prescribed alternating sequence.
+
+\evidence{\growlab{append\&t=7958}{Inspect the receiver}\quad\notes{APPEND}{Allocation}\quad\notes{REREAD}{Parallel reads}\quad
+\source{RecurrentAppendBoard}{Append.retained}\quad\source{RecurrentRereadTrace}{Reread.batch}}
+
+\chapter{stock}{GROWING WORDS}{Rewrite the entire word and grow}
+Change the periodic material used by the \readat{transducer}{diagonal scan}. The input can now be any finite word over \code{0}, \code{1}, \code{2}, \code{3}. Each pass rewrites every digit and adds four more. Seven passes later even the complete physical row has the form of a newly encoded word, shifted seven sites to the right.
+
+\sectiontitle{Seven passes from \code{1023}}
+The initial data are green. Append a 3, enough zeros and a 1 to make the total length a multiple of seven. The delimiter distinguishes inputs that end in different numbers of zeros. Purple marks the fresh digits at the end of each pass.
+
+\begin{center}\input{growing.tex}\end{center}
+
+\sectiontitle{Where the four new digits come from}
+The untouched material on the left repeats \code{00011001011110} when read leftward from the origin before loading. All sites to the right are blank. Its diagonal stream $u$ repeats \code{0211322}. With incoming carry $q$, the scan of the untouched stream has a special form.
+\[
+ T_q(u)=
+ \begin{cases}
+ \mathtt{0222}\,u & q=0,\\
+ \mathtt{1322}\,u & q=1,\\
+ \mathtt{3122}\,u & q=2\ \text{or}\ 3 .
+ \end{cases}
+\]
+The first eleven outputs check the four extra digits and one period. The carry after four digits agrees with the carry after eleven. The input has advanced by one full period, so the rest follows by induction. The padded word always takes the last case.
+
+\aside{\textbf{What gets reused?} The entire output word supplies the next input. The suffix is ready to supply four more digits. Delete the most recent four digits and invert the scan to recover the previous word. Repetition of this procedure recovers the original input.}
+
+\evidence{\growlab{grow\&t=41}{Run seven scans}\quad\notes{GROWING_WORD}{Encoder}\quad\source{GrowingWord}{GrowingWord.fresh}\quad
+\source{GrowingRead}{GrowingWord.recoded}\quad\source{GrowingRead}{GrowingWord.faithful}}
+
+\chapter{edge}{THE GROWING EDGE}{Can a gate choose new material?}
+With the same period length but a different phase, use a 22-cell patch. Sites $-4$ and $-5$ contain independent inputs $A$ and $B$. Choose one of the sixteen truth tables. Its answer selects the new four-digit block. A 1 chooses \code{1322}, a 0 chooses \code{3122}.
+
+\sectiontitle{NAND with both inputs high}
+Opcode \code{7} on \code{11} gives 0. Read the high bits in pairs of reports. The first is the complement and the second is the answer. Each line shows the leftmost site of the two cells.
+
+\begin{center}\input{edge.tex}\end{center}
+
+The answer appears at tick $12+5n$ and site $-11-3n$. The second high bit determines the next block for every incoming carry. Change this bit alone after tick 17 at site $-14$. The answer at 22 changes to 1 and all later answers follow it. The same diagnostic works at any report and for all 64 combinations of gate and inputs.
+
+\sectiontitle{Is the whole growing word just cycling?}
+In the padded construction on the previous page, every individual digit $i$ cycles with period dividing $4^{i+1}$. Yet no one period eventually covers all the digits in use. For any $p>0$ and $N$, there are a pass $t\ge N$ and an already allocated digit $i\ge N$ whose values at passes $t$ and $t+p$ differ.
+
+One way to see the expansion is to compare each diagonal digit with the digit seven places later. If the starting length is $m$, the last mismatch after pass $n+1$ is exactly at $m+4n+1$. At tick $n$ a window of $2(m+4n)$ physical cells ending at site $n$ suffices to decode the whole current word. The diagonal readings themselves occur over many ticks.
+
+\aside{\textbf{What still needs a program?} The interior can keep changing. The gate on the edge keeps sending the same answer. We need the changing data to choose a sequence of useful operations on fresh material, with the results consumed by later passes.}
+
+\evidence{\growlab{edge\&flip=1\&t=22}{Flip one answer}\quad\source{DiagonalGates}{Gates.outputs}\quad
+\source{DiagonalFeedback}{Gates.causal}\quad\source{GrowingRead}{GrowingWord.unbounded}\quad\source{GrowingWord}{GrowingWord.boundary}}

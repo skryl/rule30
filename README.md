@@ -3,7 +3,7 @@
 **[Run the simulator](https://rule30.computer/)** ·
 **[Explore the circuits](https://rule30.computer/#circuits)** ·
 **[Watch the recording](https://rule30.computer/rule30-demo.mp4)** ·
-**[Whitepaper (40-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
+**[Whitepaper (49-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
 **[Offline lab (ZIP)](https://rule30.computer/rule30-lab.zip)**
 
 One row of black and white cells spells **RULE 30** in 56 instructions.
@@ -22,35 +22,58 @@ feeds the answer back into the row.
 The whitepaper opens with the [universality goal](https://rule30.computer/rule30-computer.pdf#page=2).
 Use its [reading guide](https://rule30.computer/rule30-computer.pdf#page=3)
 to jump to a gate, memory experiment or proof. The last four pages cover
-[proven limits](https://rule30.computer/rule30-computer.pdf#page=37),
-[five routes to universality](https://rule30.computer/rule30-computer.pdf#page=38)
-and the [remaining proof obligations](https://rule30.computer/rule30-computer.pdf#page=40).
+[proven limits](https://rule30.computer/rule30-computer.pdf#page=46),
+[five routes to universality](https://rule30.computer/rule30-computer.pdf#page=47)
+and the [remaining proof obligations](https://rule30.computer/rule30-computer.pdf#page=49).
 
 ## Latest findings
 
-**A bit written by Rule 30 can choose the next write. Turing universality is still open.**
-In [two banks of memory](TWO_BANKS.md), the machine flips one cell in X.
-That new bit chooses which cell of Y to flip next. A third register
-reads the new Y value. The machine repeats this process indefinitely
-from one initial row.
+**Rule 30 can grow memory, reread old cells and use a written bit as an
+address. Turing universality remains open.** The proofs below use different
+initial layouts. We still need one program that can use changing data to
+direct a sequence of operations on growing storage.
 
-[Watch the second write](https://rule30.computer/#circuits?demo=storage&mode=banks&t=8192).
+- [Watch a word grow](https://rule30.computer/#circuits?demo=growth&mode=grow&t=41).
+  Enter `1023`. After padding, the word has 7 digits. Every pass rewrites
+  all digits and supplies 4 more. After 7 passes the entire physical row
+  is a fresh encoding of the 35-digit result, shifted 7 sites right.
+  [The proof](GROWING_WORD.md) works for every finite input and every pass.
+- [Read beyond the end marker](https://rule30.computer/#circuits?demo=growth&mode=append&t=7958).
+  A finite program ends. [New records](APPEND.md) keep arriving forever.
+  At a checkpoint [every old low bit](REREAD.md) feeds its own later gates.
+  What gets added is still restricted to alternating zeros and padding.
+- [Follow a stored pair](https://rule30.computer/#circuits?demo=growth&mode=retain&t=512).
+  Address and data `010` at tick 338 return intact at tick 512.
+  Choose **Flip one cell**. The next read becomes `000` and the second
+  bank changes its destination at tick 620. The [retention proof](RETAINED.md)
+  also covers replacing any combination of the three cells in a diagnostic copy.
+- [Compute a gate enable](https://rule30.computer/#circuits?demo=growth&mode=fuse&t=291).
+  The [first operation](NAND_FUSE.md) determines whether the second one
+  can toggle a stored target. The net target is `p XOR (q AND r)`.
+  This holds for any finite array size. Feeding the answer to the active
+  controller on a growing tape is still open.
+
+**Reading the simulations.** Each animation computes Rule 30 from an initial
+row. A diagnostic flip changes one site after the indicated sample.
+The nearby visits in the browser let you inspect individual gates. The
+proofs of simultaneous sweeps and archive checkpoints use much longer
+waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
+
+| Result | Try it in the simulator | Construction and proof |
+| --- | --- | --- |
+| A second sweep uses the entire first vector. A third restores the input. All three repeat. | [Inspect one slot](https://rule30.computer/#circuits?demo=growth&mode=sweeps&t=491) | [Three masks](NAND_SWEEPS.md) |
+| An incoming NAND bit and an independent program bit steer two writes on each destination. | [Two selectors](https://rule30.computer/#circuits?demo=growth&mode=dual&t=475) | [Two-pass tape](DUAL_TAPE.md) |
+| A selector changes which of two visits carries a late write. | [Early or late](https://rule30.computer/#circuits?demo=growth&mode=wave&t=65) | [Two controls](WAVE_TAPE.md) · [Copies at new addresses](WAVE_ARCHIVE.md) |
+| A signal passes back through its starting site and reaches a stationary alarm. | [Watch the return](https://rule30.computer/#circuits?demo=growth&mode=trip&t=120) | [Round trip](ROUND_TRIP.md) · [Repeated trips](RETURN_LOOPS.md) |
+| An adapter turns a comparison on a running source into a fixed alarm. The capture time is supplied. | [Find a pair](https://rule30.computer/#circuits?demo=growth&mode=capture&t=19266) | [Stationary capture](CAPTURE.md) |
+
+<details>
+<summary>Earlier milestones and worked examples</summary>
+
+[Watch two banks interact](https://rule30.computer/#circuits?demo=storage&mode=banks&t=8192).
 X0 became 1 at tick 4,096, so the second write goes to Y1. Click
 **Flip one cell** to see what would have happened if X0 had been 0.
-At tick 8,192 the same two Y cells hold `00` instead of `11`. This edit
-is a diagnostic comparison. The original run uses only Rule 30.
-
-The [two-write tape](REWRITTEN_TAPE.md) now changes both bits of one
-pair in succession. The first write controls the second, and their NAND
-starts the next round. A [lookup chain](COLLISION_BANK.md) uses one
-computed bit to pick the next table entry. An
-[eight-cell alarm](POLYNOMIAL_LATCH.md) reports a polynomial test every
-17 ticks forever, including the result of a finite chain of conditional tests.
-
-Each row below is a separate construction. The [proof plan](PROOF_PLAN.md)
-asks how a single row can combine them. The small banks return to their
-starting state within eight rounds. The tape can have arbitrarily many
-pairs, but the next pass still needs to use the values just written.
+At tick 8,192 the same two Y cells hold `00` instead of `11`.
 
 | Result | Try it in the simulator | Construction and proof |
 | --- | --- | --- |
@@ -79,10 +102,13 @@ runtime. [Its answer reappears](https://rule30.computer/#circuits?demo=storage&m
 time. A [signed register](PHASE_MEMORY.md) represents every integer. It
 advances by one every 384 ticks and can [cross zero](https://rule30.computer/#circuits?demo=storage&mode=signed&word=-3&t=1152).
 
-The goal is the same standard as Rule 110. Put a finite input between
+</details>
+
+The [proof plan](PROOF_PLAN.md) follows the periodic-background standard
+used for Rule 110. Put a finite input between
 fixed periodic backgrounds and let a single orbit run for as long as
-the computation takes. The main missing step is to **reuse an updated
-tape and let it grow**. A fixed detector also has to report exactly
+the computation takes. The missing step is a controller that can
+repeatedly choose what to do with growing memory. A fixed detector also has to report exactly
 when this running computation reaches its marked event.
 
 <details>
@@ -103,6 +129,9 @@ when this running computation reaches its marked event.
 | [Array lookup](COLLISION_MEMORY.md) | [Find a shared bit](https://rule30.computer/#circuits?demo=storage&mode=collision&t=996) · [Select data at the first match](https://rule30.computer/#circuits?demo=storage&mode=match&t=2590) |
 | [Arithmetic](COUPLED.md) | [4,096 two-register instructions](https://rule30.computer/#circuits?demo=storage&mode=coupled&t=3072) · [Eight-cell sequencer](https://rule30.computer/#circuits?demo=storage&mode=sequence&t=6) |
 | [Growing registers](TAPPED.md) | [A zero branch at every depth](https://rule30.computer/#circuits?demo=storage&mode=scale&t=384) · [Three simultaneous copies](https://rule30.computer/#circuits?demo=storage&mode=archive&t=68) |
+| [Control of stored pairs](REWRITTEN_TAPE.md) | [Write twice](https://rule30.computer/#circuits?demo=growth&mode=twice&t=43) · [Route a NAND](https://rule30.computer/#circuits?demo=growth&mode=dispatch&t=160) · [Overlap three banks](https://rule30.computer/#circuits?demo=growth&mode=rotor&t=8190) |
+| [Growing edges](GROWING_WORD.md) | [Choose a block with any gate](https://rule30.computer/#circuits?demo=growth&mode=edge&t=22) · [Turn a signal at one switch](https://rule30.computer/#circuits?demo=growth&mode=marker&flip=1&t=13500) |
+| [Stationary readouts](POLYNOMIAL_LATCH.md) | [Read a computed address](https://rule30.computer/#circuits?demo=growth&mode=tables&t=5604) · [Compare two signs](https://rule30.computer/#circuits?demo=growth&mode=balance&t=18873) |
 | [Programs](https://rule30.computer/#circuits?demo=programs) | [Edit a four-input truth table](https://rule30.computer/#circuits?demo=programs&mode=lookup&word=6996&state=7&t=551890) · [Trace a returned write](https://rule30.computer/#circuits?demo=programs&mode=forward&flip=1&t=624) |
 
 A flip is a diagnostic intervention. Compare it with the unedited run to see

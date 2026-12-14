@@ -130,3 +130,58 @@ const signed=storageRun(null,{mode:"signed",word:"-3"}).events.slice(0,5);
 assert.deepEqual(signed.map(e=>[e.tick,Number(e.value)]),
   [[0,-3],[384,-2],[768,-1],[1152,0],[1536,1]]);
 strip("signed",signed,{title:"register taps in green",end:"value"});
+
+// Read the new figures from the browser's physical orbits. A change to an
+// input packet or a checkpoint should fail the paper build at its source.
+const trial=(mode,flip=false)=>storageRun(null,{mode,flip});
+const sampleAt=(s,t)=>s.events.find(e=>e.tick===t);
+const retained=trial("retain"),modified=trial("retain",true);
+const retainedRows=[0,304,338,512,850,1024].map(t=>sampleAt(retained,t));
+assert.deepEqual(retainedRows.map(e=>e.value),["100","000","010","010","111","111"]);
+assert.deepEqual([512,620,850,1024].map(t=>sampleAt(modified,t).value),["000","100","100","100"]);
+strip("kept",retainedRows,{title:"R T Y X A",end:"A X Y"});
+
+const fused=trial("fuse");
+const fusionRows=Array.from({length:6},(_,i)=>{
+  const tick=286+i,site=tick-404,raw=fused.read(tick,site,9);
+  const taps=i<4?[0,3,4]:[0];
+  return {tick,site,raw,taps,value:taps.map(j=>raw[j]).join("")};
+});
+assert.deepEqual([0,1,3,5].map(i=>fusionRows[i].value),["000","111","011","0"]);
+strip("fused",fusionRows,{title:"nine cells on moving paths",end:"taps"});
+assert.deepEqual(trial("sweeps").slots.map(slot=>slot.map(e=>e.value).join("")),
+  ["1001","0010","1101","0110"]);
+
+const flow=trial("append"),rerouted=trial("append",true);
+assert.deepEqual(flow.records.map(e=>e.value),["00","11","01","10","01","11","01"]);
+assert.deepEqual([6547,7128,7451,7958,8374].map(t=>sampleAt(flow,t).value),["01","0","11","0","0"]);
+assert.deepEqual([6547,7128,7451,7958,8374].map(t=>sampleAt(rerouted,t).value),["01","1","00","1","1"]);
+const source=trial("capture");
+assert.deepEqual(source.hits,[19266,19283,19300,19317]);
+assert.deepEqual(source.events.slice(0,4).map(e=>e.value),["00","10","01","1"]);
+strip("captured",source.events.slice(4),{title:"sites -6 to 1",end:"match"});
+assert.deepEqual(trial("trip").hits,[3910,3927,3944,3961]);
+assert.deepEqual(trial("marker",true).hits,[13500]);
+assert.deepEqual(trial("balance").hits,[18873,18890,18907,18924]);
+
+const scans=trial("grow").scans;
+assert.equal(scans[0],"1023301");
+assert.equal(scans[7],"33222123203121321221211212012133122");
+const growth=["\\begin{tikzpicture}[x=1mm,y=-1mm]",
+  "\\node[lab,anchor=west] at (0,-6) {pass};",
+  "\\node[lab,anchor=west] at (18,-6) {digits in read order};"];
+scans.forEach((line,n)=>{
+  const y=5.9*n;
+  growth.push(`\\node[lab] at (6,${y}) {${n}};`);
+  [...line].forEach((d,i)=>{
+    const x=18+i*3.92;
+    const c=n&&i>=line.length-4?"pOn":i<4&&!n?"dOn":"paper";
+    growth.push(`\\fill[${c},rounded corners=.55pt] (${x},${y-2.56}) rectangle +(3.68,5.12);`,
+      `\\node[font=\\scriptsize\\ttfamily,text=navy] at (${x+1.84},${y}) {${d}};`);
+  });
+});
+growth.push("\\end{tikzpicture}");
+out("growing",growth);
+const gate=trial("edge"),copy=trial("edge",true);
+assert.deepEqual([12,17,22,27].map(t=>sampleAt(copy,t).value),["0","0","1","1"]);
+strip("edge",gate.events.slice(1,7),{title:"pair",end:"high bit"});

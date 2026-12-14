@@ -166,7 +166,7 @@ Tick & Observation & Ordinary & Diagnostic\\
 \end{center}
 The second preload survives unchanged in both runs. Only the choice of destination differs. The \notes{ROUTED_TAPE}{compiler} works backward through the tape, one 42-cell block per pair. Its input consists solely of the requested preloads. The two starting control bits are independent.
 
-\aside{\textbf{Why a second pass matters.} With very large gaps, one can observe all inputs simultaneously, and all outputs together 23 ticks later. Waiting for an exact return brings back the original inputs. The next pass must start with the data produced by the earlier writes.}
+\aside{\textbf{Why a second pass matters.} On this layout, waiting for an exact return brings back the original inputs. The \readat{selectors}{two-selector tape} instead gives two visits where the second consumes the outputs of the first.}
 \evidence{\source{Crossing/BankPass}{Banks.address}\quad\source{Crossing/BankCarry}{Banks.long\_link}\quad
 \notes{BANK_SNAPSHOTS}{Simultaneous reads}\quad\href{\site\#circuits?demo=storage\&mode=tape\&t=56}{Follow the tape}}
 
@@ -197,7 +197,7 @@ Change the high bit after tick 35 in a diagnostic copy. It becomes 0, the low wr
 \sectiontitle{Can we see all the writes at once?}
 For the \readat{20}{28-tick tape}, space the addresses so their returns line up. Even the first gap takes $2^{96}$ rounds. One row now shows all the old pairs. Another row 23 ticks later shows every result. Three ticks later each receiver shows the XOR of its outputs. A version with every preload \code{11} keeps writing indefinitely in a three-pair cycle.
 
-\aside{\textbf{Next step.} A snapshot can show the whole updated array. We need those values to become the operands for another programmable pass, including any new destinations it requires.}
+\aside{\textbf{Next step.} The \readat{sweeps}{three-sweep tape} feeds the whole first output to another operation. We need to make the stored data choose the operation and the destinations for the following pass.}
 
-\evidence{\notes{REWRITTEN_TAPE}{Two writes}\quad\source{Crossing/RewritePass}{Double.physical}\quad
+\evidence{\growlab{twice\&word=01/11\&state=0}{Two writes}\quad\notes{REWRITTEN_TAPE}{Derivation}\quad\source{Crossing/RewritePass}{Double.physical}\quad
 \notes{BANK_SNAPSHOTS}{Simultaneous reads}\quad\notes{TARGET_SWITCH}{Repeated selection}}
