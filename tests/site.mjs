@@ -577,7 +577,72 @@ for(const state of [0,5,15]){
 }
 for(const [mode,word] of [["store","11/2"],["signed","-5"],["reread","9"],["bank","4"],["seven","010"],["actions","2000"]])
   assert.throws(()=>storageRun(null,{mode,word}));
+import {memory,editable} from "../docs/memory-engine.mjs";
+import {memoryLesson,memoryTitles} from "../docs/memory-notes.mjs";
+assert.deepEqual(Object.keys(memoryTitles).sort(),Object.keys(memory).sort());
+for(const mode of Object.keys(memory)){
+  const s=replayStorage({mode});
+  assert.ok(memoryLesson(s).includes("Math and Lean proofs"));
+  for(let i=1;i<s.events.length;i++)assert(s.events[i].tick>s.events[i-1].tick,mode);
+  if(editable.has(mode)){
+    const copy=replayStorage({mode,flip:true});
+    assert.deepEqual(copy.seed,s.seed);
+    assert.deepEqual(copy.events.filter(e=>e.tick<=s.edit[0]).map(e=>e.raw),
+      s.events.filter(e=>e.tick<=s.edit[0]).map(e=>e.raw));
+    assert.notEqual(s.events[s.index(s.comparison)].value,copy.events[copy.index(s.comparison)].value,mode);
+  }
+}
+for(const state of [0,13,28,45,63])for(const word of ["50","38"]){
+  const a=replayStorage({mode:"banks",word,state}),b=replayStorage({mode:"banks",word,state,flip:true});
+  assert.equal(a.writes[0].next,a.writes[1].y);
+  assert.notEqual(a.writes[1].y,b.writes[1].y);
+  assert.equal(parseInt(a.writes[1].raw.slice(2),2)^parseInt(b.writes[1].raw.slice(2),2),3);
+}
+for(let i=0;i<16;i++){
+  const s=replayStorage({mode:"address",word:i.toString(16).toUpperCase(),state:(i*23)%64});
+  assert.equal(s.writes[1].selected,s.writes[0].selected^s.toggle);
+  const q=replayStorage({mode:"sequence",state:i});
+  assert.equal(new Set(q.events.map(e=>e.value)).size,16);
+  assert.equal(q.events[0].value,q.events.at(-1).value);
+}
+for(const state of [0,1,2,3]){
+  for(const flip of [false,true]){
+    replayStorage({mode:"tape",state,word:"11/11",flip});
+    replayStorage({mode:"tape",state,word:"10/00/10/11/00/11/10/01",flip});
+    replayStorage({mode:"flow",word:state.toString(2).padStart(2,"0"),flip});
+    replayStorage({mode:"send",word:state.toString(2).padStart(2,"0"),flip});
+  }
+  for(const word of ["0","011","FFF","F35"])replayStorage({mode:"coupled",word,state:state*5});
+}
+for(const word of ["1","2"]) {
+  for(const mode of ["nor","choice","relay"])replayStorage({mode,word,flip:true});
+  replayStorage({mode:"scale",word});
+}
+for(const word of ["A","ABA","MMABAB"])for(const state of [0,1,2]){
+  const s=replayStorage({mode:"alarm",word,state});
+  const end=[...word].reduce((t,op)=>({A:[1,0,2],B:[0,2,1],M:[1,2,1]})[op][t],state);
+  assert.equal(s.final,end);
+  assert.equal(s.hits.length,end===1?5:0);
+}
+for(const [a,b] of [["0","0"],["1","1"],["011","101"],["10","01"],["111","111"]]){
+  const both=[...a].map((v,i)=>v&b[i]);
+  const k=both.indexOf(1),count=both.reduce((n,v)=>n+v,0);
+  const data="101010".slice(0,a.length);
+  for(const mode of ["match","collision"]){
+    const s=replayStorage({mode,word:(mode==="match"?data+"/":"")+a+"/"+b});
+    assert.equal(s.answer,k<0?null:k);
+    if(k>=0&&mode==="match")assert.equal(s.events.at(-2).value,data[k]);
+  }
+  const s=replayStorage({mode:"dot",word:data+"0/"+a+"/"+b});
+  assert.equal(s.answer,count);
+  assert.equal(s.events.at(-2).value,(data+"0")[count]);
+}
+for(const [mode,word] of [["banks","1"],["address","10"],["tape","11/01/2"],["dot","00/11/11"],
+  ["flow","1"],["alarm","X"],["match","01/10/1"],["collision","/"],["sequence","2"],
+  ["coupled","1000"],["archive","01"],["scale","3"],["relay","0"],["nor","3"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);
-console.log("All six readback circuits agree with independent physical replays on "+memories.length+" rows");
+console.log("All 22 readback circuits agree with independent physical replays on "+memories.length+" rows");

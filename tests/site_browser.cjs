@@ -373,11 +373,32 @@ async function run() {
     await selectProgram("seven",6720,"1");await action("next");await time(6832);await at("#c-value","1");
     await selectProgram("actions",271666,"1101");await click('[data-action-code="1F80"]');
     assert.equal(await page.inputValue("#c-word"),"1F80");
+    assert.equal(await page.locator("#c-mode option").count(),22);
+    for(const [mode,t,normal,flipped] of [
+      ["banks",8192,"1111","0100"],["address",16384,"110","001"],["tape",56,"01","10"],
+      ["flow",4482,"1","0"],["nor",4038,"1","0"],["choice",2152,"1","0"],["relay",838,"1","0"],
+      ["send",31,"1","0"],["coupled",3072,"0100","0111"],["sequence",6,"1011","1000"]]){
+      await selectProgram(mode,t,normal);await click("#c-flip");await time(t);await at("#c-value",flipped);
+    }
+    await selectProgram("scale",384,"0 3");await action("next");await at("#c-value","3 2");
+    await selectProgram("archive",68,"111");await action("next");await at("#c-value","00");
+    await selectProgram("collision",996,"4");
+    await selectProgram("dot",53064,"2");await action("next");await at("#c-value","1");
+    await click('[data-revisit="53147"]');await at("#c-value","0");
+    await selectProgram("match",2508,"2");await action("next");await at("#c-value","1");
+    await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),47);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),63);
     const routes=["circuits",
+      "circuits?demo=storage&mode=banks&t=8192",
+      "circuits?demo=storage&mode=address&state=53&flip=1&t=16384",
+      "circuits?demo=storage&mode=tape&t=56",
+      "circuits?demo=storage&mode=alarm&t=885",
+      "circuits?demo=storage&mode=dot&t=53146",
+      "circuits?demo=storage&mode=archive&t=68",
+      "circuits?demo=storage&mode=sequence&t=6",
       "circuits?demo=storage&mode=store&word=11111%2F2&flip=1&t=8198",
       "circuits?demo=storage&mode=reread&word=4&state=1&t=18438",
       "circuits?demo=storage&mode=bank&word=10&flip=1&t=32",
@@ -430,7 +451,7 @@ async function run() {
     await time(316);
     await at("#letters","RULE 30");
     assert.deepEqual(errors,[]);
-    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes, six readback circuits and six viewport widths at "+base);
+    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes, 22 readback circuits and six viewport widths at "+base);
   } finally {
     await browser.close();
     server?.close();

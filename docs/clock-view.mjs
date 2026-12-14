@@ -1,3 +1,4 @@
+import {editable} from "./memory-engine.mjs";
 import {storage,storageRun} from "./storage-engine.mjs";
 import {storageLesson,storageCaption,storageTitles} from "./storage-notes.mjs";
 import {programs,programRun} from "./program-engine.mjs";
@@ -21,11 +22,22 @@ const tag=(file,name,line,rev=clockRevision)=>proof(file,file+"."+name,rev,line)
 const jump=(mode,title,sub,params="")=>`<a class="clock-example" href="#circuits?demo=clocks&mode=${mode}${params}"><b>${title}</b><span>${sub}</span>${icon("arrow",15)}</a>`;
 const clean=(text,mode)=>text.trim().replaceAll("−","-").replace(/\s+/g,mode==="four"?" ":"").toUpperCase();
 
+const groups={
+  "Writes and routing":["banks","address","tape","flow","send","store","reread","bank"],
+  "Lookup and alarms":["dot","match","alarm","collision"],
+  "NOR circuits":["nor","choice","relay"],
+  "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
+};
+function modeOptions(options){
+  const entries=keys=>keys.map(k=>`<option value="${k}">${options[k][0]}</option>`).join("");
+  return options===storage?Object.entries(groups).map(([name,keys])=>
+    `<optgroup label="${name}">${entries(keys)}</optgroup>`).join(""):entries(Object.keys(options));
+}
 function layout(options){
   return `<section class="bench clocks" aria-label="Clock control simulator">
     <form class="bar" id="c-form">
       <label class="choose">Mode <span class="preset"><select id="c-mode">
-        ${Object.entries(options).map(([k,[name]])=>`<option value="${k}">${name}</option>`).join("")}
+        ${modeOptions(options)}
       </select>${icon("down",14)}</span></label>
       <label id="c-state-label" class="choose"><span></span><span class="preset"><select id="c-state"></select>${icon("down",14)}</span></label>
       <label id="c-program"><span></span><input id="c-word" class="mono" type="text" maxlength="64" autocomplete="off" spellcheck="false"></label>
@@ -141,20 +153,20 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     sim=runSim(spec,{mode,word,state:params.has("state")?Number(params.get("state")):options[mode][4]??0,flip:params.get("flip")==="1",
       future:clean(params.get("future")??"BP","")});
   }catch{sim=runSim(spec,{mode});}
-  main.innerHTML=intro(...describe[sim.mode],shareButton)+layout(options);
+  main.innerHTML=intro(...describe[sim.mode].slice(0,2),shareButton)+layout(options);
   $(".bench",main).setAttribute("aria-label",memory?"Readback simulator":extended?"Program simulator":"Clock control simulator");
   let player,last;
   function setup(s){
-    const m=s.mode,count=Object.hasOwn(limits,m),flip=["loop","memory","selector","chain","forward","store","bank","reread"].includes(m);
+    const m=s.mode,count=Object.hasOwn(limits,m),flip=editable.has(m)||["loop","memory","selector","chain","forward","store","bank","reread"].includes(m);
     const state=extended?!!options[m][3]:m==="latch"||m==="four"||m==="memory";
     $(".intro h1").textContent=describe[m][0];
     $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
     $("#c-state-label").hidden=!state;
-    $("#c-state-label span").textContent=extended?({store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
+    $("#c-state-label span").textContent=extended?({banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
     const total=extended?options[m][3]:m==="four"?4:2;
     const label=k=>m==="lookup"?[...k.toString(2).padStart(4,"0")].reverse().join(""):
-      ["pulses","router","paired","single","tiles","toffoli","actions"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
+      ["pulses","router","paired","single","tiles","toffoli","actions","banks","address","coupled","sequence","tape"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
     $("#c-state").innerHTML=Array.from({length:total},(_,k)=>`<option value="${k}">${label(k)}</option>`).join("");
 
     $("#c-state").value=String(s.state??0);

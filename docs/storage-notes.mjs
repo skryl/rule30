@@ -1,6 +1,8 @@
+import {memoryTitles,memoryCaption,memoryLesson} from "./memory-notes.mjs";
 import {proof,storageRevision} from "./research.mjs";
 
 export const storageTitles={
+  ...memoryTitles,
   store:["A command comes back","Read a NAND program twice. Change one command at the instant it is used and see what the next pass remembers."],
   reread:["Two bits control a later gate","Watch two neighboring writes return to a third cell. One stored bit decides whether the other has an effect."],
   bank:["A pair sets the next visit","Two cells are written at tick 5. Their result helps determine when the writing operation is ready again."],
@@ -9,6 +11,7 @@ export const storageTitles={
   actions:["Four cells, 8,192 actions","Choose a sequence of actions. The simulator finds when to sample a fixed clock so the four cells show those changes."]
 };
 export function storageCaption(s){
+  if(Object.hasOwn(memoryTitles,s.mode))return memoryCaption(s);
   switch(s.mode){
     case "store":return s.flip?`Diagnostic copy · One cell at site ${s.edit[1]} is inverted after tick ${s.edit[0]}. The second pass reads ${s.changed}.`:
       "Enter up to five command bits, then / and an address starting at 0. Try Flip one cell to compare the next pass.";
@@ -79,6 +82,7 @@ function describe(s){
   }
 }
 export function storageLesson(s){
+  if(Object.hasOwn(memoryTitles,s.mode))return memoryLesson(s);
   const [title,a,b,math,links,side]=describe(s);
   return `<section class="card"><h2>${title}</h2><p>${a}</p><p>${b}</p>
     <details><summary>Math and Lean proofs</summary><p>${math}</p>${links}</details>
