@@ -52,6 +52,7 @@ site-storage: orbit_fast preload_fast
 	$(PYTHON) paper/memory-data.py
 	$(PYTHON) paper/growth-data.py
 	$(PYTHON) paper/controller-data.py
+	$(PYTHON) paper/observe-data.py
 
 site-offline:
 	$(PYTHON) paper/return-data.py
