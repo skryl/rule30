@@ -225,3 +225,20 @@ theorem stream (bits : List Bool) :
   exact ⟨synth_right _ _ _, trace _ _ _⟩
 
 end Rule30.Stream
+
+namespace Rule30.Stream
+
+/-- Prescribe the trace at zero while retaining an arbitrary right side. -/
+def prescribe (bits : List Bool) (x : Row) : Row := synth (4*bits.length) bits x
+
+theorem prescribe_right (bits : List Bool) (x : Row) (i : Int) (hi : 0<i) :
+    prescribe bits x i=x i := synth_right _ _ _ _ hi
+
+theorem prescribe_left (bits : List Bool) (x : Row) (i : Int)
+    (hi : i≤ -4*(bits.length:Int)) :
+    prescribe bits x i=decide (i%2=0) := synth_tail _ _ _ i hi
+
+theorem prescribe_trace (bits : List Bool) (x : Row) (t : Nat) :
+    run (prescribe bits x) t 0=bits[t]?.getD true := trace _ _ _ _
+
+end Rule30.Stream
