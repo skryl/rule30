@@ -13,6 +13,12 @@ Rows are functions from the integers to bits. The local update is
 
 | Lean module | Theorems and scope |
 | --- | --- |
+| [Queue steps](../Rule30/CompassQueueState.lean), [empty tape](../Rule30/CompassQueueTrial.lean) and [marked one](../Rule30/CompassQueueMarked.lean) | Every cyclic tag table and tape. An external observer selects the steps on one trajectory. |
+| [Ring signals](../Rule30/CompassRingSignal.lean) and [three cells](../Rule30/CompassRingTriple.lean) | At a recognized start, read the phase and the head or detect emptiness. |
+| [Cursor](../Rule30/CompassShuttleTrial.lean), [memory bound](../Rule30/CompassShuttleMemory.lean) and [sensor](../Rule30/CompassBeamTrial.lean) | Alternate ways to find the end of a Ring command. The sensor positions encode information from earlier rows. |
+| [Free words](../Rule30/Cook.lean), [finite search](../Rule30/CookSearch.lean) and [recurrence](../Rule30/CookQueue.lean) | At fixed program, every input gives the same spatial and temporal words on both layouts. The conditional reduction still applies to other encodings. |
+| [Walk](../Rule30/WatchHeadWalkDecode.lean), [allocation](../Rule30/WatchHeadSlotsCycle.lean) and [release](../Rule30/WatchHeadRefundReuse.lean) | Every pair of amounts occurs repeatedly. In separate circuits the first free slot chooses the delay and a freed record stops a later scan. |
+| [Width choice](../Rule30/TideChoice.lean) and [recurring gate](../Rule30/TideNor.lean) | Two distant bits choose one of three changes in width. A growing word repeatedly shortens. |
 | [14-tick gate](../Rule30/PortWriteGateRun.lean), [distant input](../Rule30/PortWriteGateWitness.lean) and [snapshot](../Rule30/PortWriteGateRead.lean) | The answer returns as an operand on every visit. A framed input can be recovered from a single later register. A change at site 257 changes answer 95. |
 | [Recurring equality](../Rule30/WatchHeadEquityRepeat.lean) | Equality controls which value grows. Both changed values return to the test. After the first equality their difference is bounded. |
 | [Two-word scan](../Rule30/CompassSweepEncoding.lean) and [ternary loop](../Rule30/CompassTritProgram.lean) | A retained digit becomes an operand in a later scan. Division and arbitrarily long sequences of decrement and reload occur. |

@@ -1,10 +1,23 @@
 # A proof plan for Rule 30 universality
 
-**Open problem.** Can one Rule 30 orbit repeatedly choose what to
-write, read what it wrote and retain the other records as its storage
-grows? The goal is a simulation invariant for an entire computation
-of a universal machine. See the [five routes](guide/universality.md)
-for the required encoding, progress and detection guarantees.
+**Open problem.** The leading route is [cyclic tag systems](guide/universality.md).
+An external observer can recover an unbounded sequence of steps on a
+single unedited Rule 30 trajectory. A direct local halt signal would
+allow the observer to remain a tool for verifying the simulation.
+
+| Construction | Verified | Still required |
+| --- | --- | --- |
+| [Queue](COMPASS_QUEUE.md) | Any cyclic tag program and input. The program is in the finite patch. The observer recognizes every step and preserves the entire tape. | Recover the marked event without externally selected launches. |
+| [Ring](COMPASS_RING.md) | A three-entry program supplied to the observer. Individual cells signal the head and each marked one at launches. | Separate these pulses from identical pulses between commands. Prove a universal source or extend the program class. |
+| [Shuttle](COMPASS_SHUTTLE.md) and [Beam](COMPASS_BEAM.md) | A cursor or a pair of sensors replaces a saved strip of the Ring tape. | The observer still carries information in positions and chooses what to measure. |
+
+[Cook's halt words](COOK.md) motivate a direct test. At fixed program
+the two installed layouts have exactly the same set of finite spatial
+and temporal words for every input. This rules out a freely located
+word on those encodings. The [moving edge](COMPASS_RING_WINDOW.md)
+also loses information about the pilot. Look for an exact alarm at
+absolute sites or modify the encoding so that inputs can produce
+different local signals. Test every tick, especially between steps.
 
 **Two counters.** A [recurring comparison](WATCH_HEAD_EQUITY.md)
 now selects the amount to increment. When U is larger, V gains one
@@ -362,6 +375,13 @@ describes this route and four alternatives.
 
 ## What to try next
 
+**Test the signal independently of the reader.** First distinguish the
+three-entry pilot inputs 000 and 001. Both light the same moving cell
+at tick 4,704. Then prepend arbitrary groups of three zeros and verify
+the whole family. Require both soundness and eventual reporting on
+arbitrary inputs. Transfer the result to the universal table. The
+following experiments pursue alternative control mechanisms.
+
 **Let an old record decide what goes into a new one.** The earlier
 milestone of rereading the whole first output on a second sweep is now
 [proved for two independent XOR masks](NAND_SWEEPS.md). A
@@ -421,20 +441,29 @@ Sections 3 and 4 give the concrete pass criteria.
 
 Fix a universal Turing machine $U$. Write $F$ for Rule 30 on the integer
 line. Seek two fixed nonempty periodic tails, an effective encoder $E$
-placing a finite patch between them, and a nonempty pattern $H$ at a
-fixed interval $I$. The theorem must hold for **every** input $y$.
+placing a finite patch between them, and a fixed nonempty word $H$.
+Choose a space or time word by taking $(a,b)=(0,1)$ or $(1,0)$.
+The theorem must hold for **every** input $y$.
 
 $$
 U(y) \text{ halts} \quad\Longleftrightarrow\quad
-\exists t\ge 0,\quad F^t(E(y))|_I = H.
+\exists t\ge 0,\ i\in\mathbb Z,\quad
+\forall j\in\{0,\ldots,|H|-1\},\quad F^{t+aj}(E(y))_{i+bj}=H_j .
 $$
 
-This would make the fixed-window reachability problem on these inputs
-computably enumerable complete. To exhibit the computation itself, also
-recover the phase and full tape at each completed pass using an effective
-finite-window decoder and a computable clock. We allow arbitrarily slow
-simulation and periodic backgrounds. Finite seeds and intrinsic universality
-are separate questions.
+This is [Cook's criterion](https://arxiv.org/pdf/0906.3248#page=1).
+Alternatively prescribe $i$ once for all inputs and prove the
+equivalence there. Either would make the corresponding reachability
+problem computably enumerable complete. For a time word, the tick in
+the formula is its first sample. There is no deadline.
+
+[Cook.Marker.correct](Rule30/CookSearch.lean) reduces the spatial
+search at any proposed time to a finite computation on periodic tails.
+[Cook.pass](Rule30/Cook.lean) and the [fixed detector theorem](Rule30/Plan/Pass.lean)
+are conditional reductions. Also exhibit an effective decoder for the
+phase and full tape and prove progress on the same run. Decoding can
+take variable time. The detector itself must never need the computed
+execution history to screen out false positives.
 
 Use [Halava, §2.1, Lemma 1](https://arxiv.org/pdf/2611.29559v2#page=3),
 which gives the repaired Neary–Woods cyclic tag construction.
@@ -675,9 +704,9 @@ $$
 
 [The Lean proof](Rule30/Plan/Pinned.lean) supplies the bound for both
 orientations of an alternating left period and for `Stream.encode`.
-With computable inputs these are decidable searches. Exclude those left
-tails. Also keep the detector stationary since
-[the moving-front theorem](Rule30/Cascade.lean) bounds fixed-depth tests.
+For a stationary detector these are decidable searches, so exclude
+these left tails for that route. The [moving-front theorem](Rule30/Cascade.lean)
+also bounds fixed-depth tests on the indicated moving front.
 [Edges.hit_iff](Rule30/Edges.lean) goes further. Even an observer of both
 complete outward-moving half-lines with finite internal memory has a
 computable search bound when the transitions and alarm are effective.
@@ -1013,13 +1042,15 @@ If the spatial layout fails, keep the pass theorem and try a different
 representation or variable clock directly against `Target.Construction`.
 Failure of one family has no implication for general nonuniversality.
 
-The finish line is a **concrete** `Target.Construction` for the universal
-source. Its `checkpoints` theorem recovers the entire frame on the same
-Rule 30 orbit after any number of silent passes. Its `correct` theorem
-then gives marked firing iff detector reachability. Compose with the external source theorem. Exhibit effective
+For an absolute alarm a concrete `Target.Construction` gives checkpoints
+and a marked-event equivalence. For a freely located word one can instead
+instantiate [Cook.pass](Rule30/Cook.lean). A direct proof using
+[Queue.marked](Rule30/CompassQueueMarked.lean) could also identify
+an exact local event equivalent to the observer’s report for all inputs.
+Compose the result with the external source theorem. Exhibit effective
 algorithms for the input map, encoder, readout and clock. Arbitrary Lean
-function fields alone do not guarantee computability. The compiler may
-encode input data but must never need the answer to a halting question.
+function fields alone do not guarantee computability. The encoder must
+never need the outcome of the computation.
 
 Run `make check` from the repository root. Audit the concrete theorem for
 unproved premises and extra axioms. The current build checks the conditional

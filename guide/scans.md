@@ -1,6 +1,21 @@
 # VI. Scans and transformations
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 108](https://rule30.computer/rule30-computer.pdf#page=108) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 113](https://rule30.computer/rule30-computer.pdf#page=113) · [Interactive circuits](https://rule30.computer/#circuits)
+
+## A scan that changes a queue
+
+[Queue](../COMPASS_QUEUE.md) uses a moving header to hold a cyclic
+tag program. An external observer can follow every step, including
+[the return of a surviving zero](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
+[Ring](../COMPASS_RING.md) puts a [13-phase clock](../WATCH_HEAD_PILOT.md)
+beside the register. It exposes a one-cell mark at step boundaries.
+The [two encodings](universality.md) face the same problem of telling
+the true marks apart from pulses between steps.
+
+A [pulse chain](../TRANSIT_ROUTER.md) feeds an unbounded register.
+A [programmable gate](../TRANSIT_JUNCTION.md) sends an answer into
+a carry scan. A [four-bit command](../TRANSIT_BURST.md) writes all
+four next operands in two ticks.
 
 ## How a scan uses the previous answer
 

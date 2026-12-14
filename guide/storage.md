@@ -1,6 +1,23 @@
 # V. Growing storage
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 74](https://rule30.computer/rule30-computer.pdf#page=74) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 75](https://rule30.computer/rule30-computer.pdf#page=75) · [Interactive circuits](https://rule30.computer/#circuits)
+
+## Can a record be released and reused?
+
+A [first-free scan](../WATCH_HEAD_SLOTS.md) chooses an address and
+waits a time that doubles with each additional occupied slot.
+A [second version](../WATCH_HEAD_REFUND.md) frees lower slots and
+reads the release on its next scan. Every positive slot gets reused.
+A [growing word](../TIDE.md) can repeatedly lose one or two cells
+without any fixed limit on its eventual width.
+
+| Memory experiment | What returns |
+| --- | --- |
+| [Growing registers](../FORWARD_REGISTER.md) and [three-tick writes](../FORWARD_QUARTER.md) | On nonzero finite patches between blank tails, an answer can become a later operand on the same ray. |
+| [A new address](../FORWARD_MUX.md) and [guarded transfers](../FORWARD_LANES.md) | A fresh write selects a member of another pair. Distant stations can communicate more than once. |
+| [Paired archive](../QUAD_AMP.md) and [two-write command](../QUAD_DUPLEX.md) | A growing number of stations can repeat two writes together. A truth table can combine the two results. |
+| [Timing choice](../QUAD_WAVE.md) and [retention](../QUICK_LIBRARY_SEAL.md) | A bit chooses both an address and a delay. Another switch determines whether a change survives a return. |
+| [Distant read](../QUICK_LIBRARY_COURIER.md) and [two writes](../QUICK_LIBRARY_RANK.md) | A command toggles, reads and restores one of two records. Elsewhere their NOR gates access to growing memory. |
 
 ## Adding digits and preserving old results
 
@@ -264,7 +281,7 @@ value to site 29 at tick 3,037. A [368-tick selector](../QUAD_FUNNEL.md)
 uses its last answer to choose the next source. Its older records
 remain externally decodable.
 
-**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=101).**
+**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=102).**
 A [2,270-tick loop](../QUAD_SHUTTLE.md) stores a bit, resets every cell
 to its left, reloads the bit and uses it to control a NOR. The answer
 becomes the next stored bit. These steps repeat indefinitely. On the
@@ -275,7 +292,7 @@ operands as logical records chosen by the computation.
 The input `0010` selects B. Flip the record in a diagnostic copy to
 see A take its place.
 
-**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=102).**
+**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=103).**
 After one write and after three writes, the first 156 cells agree.
 The [same reader](../WATCH_RAY.md) can tell the two histories apart.
 One run first reports at tick 60,083. The other stays silent forever.

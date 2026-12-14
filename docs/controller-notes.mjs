@@ -2,6 +2,18 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  tagmark:["The same pulse can mean two things","Watch one moving cell. Both tapes give a one at tick 4,704. Only on tape 001 does that tick start a marked instruction.",
+    "Compare 001 and 000 at ticks 32 and 4,704. These two runs need no edits. The external reader decides which pulses count."],
+  tagqueue:["A queue on one Rule 30 run","A cyclic tag program takes one bit off the front. On a one, it also copies the current program entry to the back. An external observer finds each new step by comparing moving strips of cells.",
+    "Enter one or two tape bits. Compare tape 1 under programs 1, 0 and 1, 1. For a surviving zero, try tape 10 with program 0, empty."],
+  tide:["Two distant bits choose the new edge","A growing word meets two input bits. They can leave its width unchanged or shorten it by one or two. Watch site zero for its first pulse.",
+    "Try both remote bits with 1/1101, then change the tail to 0101. The index can be 0 through 32 and the tail can have 1 to 12 bits."],
+  walk:["One step through two banks","Every 24 ticks one amount grows or shrinks by one. A write at tick 2 affects which of two cells changes at tick 144. The same walk eventually visits every pair of amounts.",
+    "Choose block 0 through 7. Flip the write and compare the low records at ticks 120 and 144."],
+  slots:["A scan finds the first free slot","The first unused slot sets the length of a countdown. The next scan reads the write and continues to a higher address.",
+    "Enter a reservation number from 0 through 15. Compare 0 and 2. Watch slot one at ticks 50 and 141."],
+  reclaim:["The next scan reads a release","A write frees a record. The next scan reads the same record and uses it again. Every positive slot is freed and filled infinitely often.",
+    "Choose reservations from 0 through 15. Start with 1. Flip the release at tick 50 and inspect the scan at 141."],
   threegate:["A distant bit changes the answer","Every 14 ticks the previous answer R and two cells S and T supply the next gate. Only 101 gives zero. Change one distant input and watch T carry the difference.",
     "Try 101/256 with each remote bit. For a longer run try 101/16384. The distance can be any power of two from 64 to 16,384. Enter any three bits to try the first gate."],
   equity:["Which amount grows next?","A comparison of U and V selects the next write. A larger U increases V by one. A tie starts a gate that increases U by one or two. The same test reads the changed pair.",
@@ -214,6 +226,36 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  tagmark:["A marked one at the start of a step",
+    "Three instructions repeat. On a one they append 10, 01 and the empty string. A one at the start of instruction 2 is the marked event. The first two bits here are both zero, so these examples require no appends.",
+    "At an instruction boundary, sites t + 70 to t + 72 give the phase and head. Site t + 119 alone signals a marked one. On either tape it also lights at tick 32, between instructions. Watched continuously, this line lights within 384 ticks for every input.",
+    "The observer finds each boundary by looking for a clear band farther left. This changes no cells. If you remove the observer, the identical run continues but the mark alone cannot distinguish the two inputs.",
+    "COMPASS_RING",["CompassRingTriple","triple",21],["CompassRingRun","pilot",76],["CompassRingBoundary","raw",15],["CompassRingTrial","pilotTrial",72]],
+  walk:["A fixed walk visits every pair",
+    "Each bank stores a word. Count its ones to get the amount. The controller sets or clears one bit in one bank while preserving the other bits. The two low records are at sites t − 5 and t − 6.",
+    "Block h starts at rank 32h + 3. A scan writes zero at site −2, then reads that record again at tick 98. Changing the write switches the destination of a later operation even though the low pair is 00 in both runs at tick 120.",
+    "Every pair occurs arbitrarily late, in an order fixed by a single increasing rank. General control over which bank changes next remains open.",
+    "WATCH_HEAD_WALK",["WatchHeadWalkGate","Machine.literal",86],["WatchHeadWalkPair","fork",41],["WatchHeadWalkGuard","Machine.recurs",96],["WatchHeadWalkDecode","Machine.visits",73]],
+  slots:["An address determines the return time",
+    "Write the reservation number in binary and append a one for slot zero. The first zero counting from the right gives the free address j. A scan occupies it and adds j to U. Then V catches up in j visits.",
+    "A complete cycle takes 46 times two to the power j ticks. Each allocation pushes the scan farther out. Higher reservations survive. Changing just the first write in the diagnostic copy reverses the next probe there.",
+    "This version can only occupy slots. The free and reuse example gives the same physical pulses a different interpretation.",
+    "WATCH_HEAD_SLOTS",["WatchHeadSlotsCycle","Engine.unbounded",59],["WatchHeadSlotsReturn","Engine.reuse",72],["WatchHeadSlotsEdit","Engine.redirect",63],["WatchHeadSlotsFork","fork",105]],
+  reclaim:["One record is free again",
+    "As in the first free slot example, append a one to the binary reservation number to get the initial bitmap. Every 92 ticks the scan occupies the lowest free slot and clears all lower positive slots.",
+    "In the default run, site 76 holds one at tick 50. Site 167 reads one at tick 141. These cells lie on the same moving line. A zero at site 168 on the next tick finishes the reuse.",
+    "The diagnostic copy replaces one release with zero. The scan continues past the freed slot. In the ordinary run the whole bitmap increases by two per cycle. The release order is fixed.",
+    "WATCH_HEAD_REFUND",["WatchHeadRefundReuse","Machine.immediate",67],["WatchHeadRefundGrowth","Machine.churn",50],["WatchHeadRefundEdit","Machine.redirect",17]],
+  tagqueue:["How does the reader know when to restart?",
+    "The table alternates between two entries. A four-cell header displays their codes. The observer reads the next letter with one or two probes. To append a letter, it searches for the end of the tape and then waits for a saved band of cells to return.",
+    "The external reader carries information from one observation to the next. In a general run it can need an arbitrarily wide band. An empty test inside a search is different from an empty test at a command boundary.",
+    "Lean proves the correspondence for arbitrary cyclic tag tables and tapes. The two-entry examples show complete commands within 524,288 ticks. An exact local alarm and a physical way of selecting command boundaries remain open.",
+    "COMPASS_QUEUE",["CompassQueueState","command",28],["CompassQueueTrial","exactTrial",74],["CompassQueueMarked","marked",70],["CompassQueueBoundary","noMovingTest",35]],
+  tide:["How far can an input reach?",
+    "With index n the encounter is at tick T = 42n + 24. The remote bit b starts at site T + 1. Call the first tail bit c. The two bits reach a word whose left edge is the first difference from repeating material.",
+    "At tick T + 1 sites 0 and 1 show NOT b and b OR c. The pairs 01, 10 and 11 mean a loss of zero, one and two cells. Site 0 first lights at T + 1 + b. The edge followed the same path for either b up to tick T.",
+    "All preparation happens before time zero. High NOR outputs keep shortening the word, yet its width eventually exceeds every bound. Only one remote encounter has been programmed.",
+    "TIDE",["TideReader","samePath",131],["TideChoice","choice",60],["TideReport","report",65],["TideNor","recurring",80],["TideGrowth","diverges",131]],
   sweepread:["One comparison sends the scan farther",
     "Number the bits X₀, Y₀, X₁, Y₁ and so on, starting at address zero. The first command ends at address 4. It writes a one for 1/2 and a zero for 5/6. The next two commands change addresses 1 and 0.",
     "The fourth command compares addresses 3 and 4. Two ones end the search at 3. A one and a zero extend it to 6. The earlier answer determines whether Y or X changes. Other digits keep their values.",
@@ -744,6 +786,28 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.tagmark)return '<h2>Check the same physical cell</h2><div class="revisit-list">'+
+    link("tagmark","001",0,32,"Site 151 lights early","Ignore")+
+    link("tagmark","000",0,1632,"Third instruction on 000","Zero")+
+    link("tagmark","000",0,4704,"Site 4,823 on 000","Ignore")+
+    link("tagmark","001",0,4704,"Site 4,823 on 001","Mark")+"</div>";
+  if(s.tagqueue)return '<h2>Follow a surviving zero</h2><div class="revisit-list">'+
+    link("tagqueue","10",1,256,"Remember 31 cells","Head 1")+
+    link("tagqueue","10",1,65792,"The saved band returns","Tape 00")+
+    link("tagqueue","10",1,71936,"Read the surviving zero","Tape 0")+
+    link("tagqueue","10",1,121088,"Read the appended zero","Empty")+
+    link("tagqueue","10",1,514304,"Confirm at a command boundary","Halt")+"</div>";
+  if(s.tide)return '<h2>Three different widths</h2><div class="revisit-list">'+
+    link("tide","1/1101",1,67,"Remote one","Keep")+
+    link("tide","1/0101",0,67,"Two zeros","Lose 1")+
+    link("tide","1/1101",0,67,"Zero then one","Lose 2")+"</div>";
+  if(s.walk)return inspect("One write, two scans","Flip the write and compare the destination at the final checkpoint below.",
+    [2,98,120,144].map(t=>{const e=s.events[s.index(t)];return [t,e.label,e.value];}));
+  if(s.slots)return '<h2>Same sites, different writes</h2><div class="revisit-list">'+
+    link("slots","0",0,50,"Occupy slot one","Zero")+
+    link("slots","0",0,141,"Continue past slot one","Zero")+
+    link("reclaim","1",0,50,"Release slot one","One")+
+    link("reclaim","1",0,141,"Stop at slot one","One")+"</div>";
   if(s.threegate)return '<h2>Change one input site</h2><div class="revisit-list">'+
     link("threegate","101/256",0,1330,"Site 257 starts at zero","R = 0")+
     link("threegate","101/256",1,1330,"Site 257 starts at one","R = 1")+

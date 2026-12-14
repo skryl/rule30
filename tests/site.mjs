@@ -770,6 +770,74 @@ for(const [mode,word] of [["watch","G"],["watchgate","A0"],["sensor","12"],["for
 // Verify the low-level samples independently for every new circuit.
 // Exhaust the small truth tables as well as changing each address bit.
 import {controllerModes} from "../docs/controller-engine.mjs";
+{
+  const [a,b]=["000","001"].map(word=>replayStorage({mode:"tagmark",word}));
+  assert.deepEqual(a.tagmark.launches.map(s=>s.t),[0,96,1632,42592]);
+  assert.deepEqual(b.tagmark.launches.map(s=>s.t),[0,96,4704,29280]);
+  assert.deepEqual(a.tagmark.launches.map(s=>s.triple),["101","011","111","000"]);
+  assert.deepEqual(b.tagmark.launches.map(s=>s.triple),["101","011","110","000"]);
+  assert.deepEqual(a.tagmark.launches.map(s=>s.active),[0,0,0,0]);
+  assert.deepEqual(b.tagmark.launches.map(s=>s.active),[0,0,1,0]);
+  assert.equal(a.read(0,0,150),b.read(0,0,150));
+  for(const s of [a,b])for(const t of [32,4704])assert.equal(s.cell(t,t+119),1);
+  assert.throws(()=>storageRun(null,{mode:"tagmark",word:"011"}));
+}
+for(const mode of ["walk","slots","reclaim"])for(let h=0;h<(mode==="walk"?8:16);h++){
+  const [s,a]=[false,true].map(flip=>replayStorage({mode,word:String(h),flip}));
+  assert.deepEqual(a.seed,s.seed);
+  assert.deepEqual(s.events.filter(e=>e.tick<=s.edit[0]).map(e=>e.raw),
+    a.events.filter(e=>e.tick<=a.edit[0]).map(e=>e.raw));
+  const value=(r,t)=>r.events[r.index(t)].value;
+  assert.notEqual(value(s,s.comparison),value(a,s.comparison));
+  if(mode==="walk"){
+    assert.deepEqual([value(s,120),value(a,120),value(s,144),value(a,144)],["00","00","01","10"]);
+  }else{
+    let mask=2*h+1;
+    for(const {t,addr,after,mask:next} of s.slots.records){
+      let j=0;
+      while(mask>>j&1)j++;
+      assert.equal(addr,j);
+      assert.equal(after-t,mode==="slots"?46*2**j:92);
+      mask=mode==="slots"?mask+2**j:mask+2;
+      assert.equal(next,mask);
+    }
+  }
+}
+for(const [mode,word] of [["walk","8"],["tagqueue","101"],["slots","-1"],["reclaim","16"],["tide","33/1"],["tide","0/"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+for(const [state,table] of [["1","0"],["0",""],["1","1"]].entries()){
+  for(const word of ["0","1","00","01","10","11"]){
+    const s=replayStorage({mode:"tagqueue",word,state});
+    let tape=word;
+    for(const [i,step] of s.tagqueue.steps.entries()){
+      assert.equal(step.head.symbol,tape[0]??"empty");
+      if(step.saved){
+        const width=step.saved.length;
+        for(const t of [step.head.end,step.end])assert.equal(s.read(t,t-1-width,width),step.saved);
+      }
+      tape=tape.slice(1)+(tape[0]==="1"?table[i%2]:"");
+    }
+    if(state===0&&word==="1"){
+      assert.deepEqual(s.tagqueue.steps.map(e=>e.end),[12544,80128,129280,522496]);
+      assert(s.tagqueue.halt);
+    }
+    if(state===1&&word==="10"){
+      assert.equal(s.tagqueue.steps[0].saved,"1011100110000000000000000000001");
+      assert.equal(s.end,514304);
+    }
+    if(state===2&&word==="1")assert(!s.tagqueue.halt);
+  }
+}
+for(const n of [0,1,3,32])for(const tail of ["1101","0101"]){
+  const T=42*n+24;
+  const [a,b]=[0,1].map(state=>replayStorage({mode:"tide",word:n+"/"+tail,state}));
+  assert.deepEqual(a.tide.path.slice(0,T+1),b.tide.path.slice(0,T+1));
+  for(const s of [a,b]){
+    assert.equal(s.tide.first,T+1+s.state);
+    assert.equal(s.tide.loss,s.state?0:1+Number(tail[0]));
+    assert(T+1-s.tide.mark>=2*T+2);
+  }
+}
 for(const flip of [false,true]){
   for(let i=0;i<8;i++){
     const word=i.toString(2).padStart(3,"0");

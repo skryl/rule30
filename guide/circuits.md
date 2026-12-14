@@ -12,6 +12,12 @@ waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
 
 | Experiment | What to watch | Proof |
 | --- | --- | --- |
+| [Append a zero](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792) | After a one is removed the saved strip returns. The old zero stays ahead of the new one. | [Queue](../COMPASS_QUEUE.md) |
+| [When a pulse counts](https://rule30.computer/#circuits?demo=growth&mode=tagmark&word=001&t=4704) | Switch between 001 and 000 at tick 4,704. The same pulse reports a marked step on only one input. | [Ring](../COMPASS_RING.md) |
+| [Walk through pairs](https://rule30.computer/#circuits?demo=growth&mode=walk&t=144) | A returning bit selects which of two amounts changes. | [Walk](../WATCH_HEAD_WALK.md) |
+| [Find the first free slot](https://rule30.computer/#circuits?demo=growth&mode=slots&t=143) | Reserve slot two in advance. The first scan agrees but the next chooses slot three. | [Allocation](../WATCH_HEAD_SLOTS.md) |
+| [Read a release](https://rule30.computer/#circuits?demo=growth&mode=reclaim&t=141) | The read at site 167 sees the freed slot and stops the scan. | [Reuse](../WATCH_HEAD_REFUND.md) |
+| [Change a distant bit](https://rule30.computer/#circuits?demo=growth&mode=tide&word=1/1101&t=67) | The first pulse at site zero changes its date and the word changes its width. | [Width and growth](../TIDE.md) |
 | [A gate every 14 ticks](https://rule30.computer/#circuits?demo=growth&mode=threegate&t=1330) | Switch the input at site 257. The first 94 answers match. | [Stored operands](../PORT_WRITE.md) |
 | [Repeat the comparison](https://rule30.computer/#circuits?demo=growth&mode=equity&t=3912) | Change the gain command. The same test sees either 2/2 or 3/2. | [Changed amounts](../WATCH_HEAD_EQUITY.md) |
 | [A write directs a scan](https://rule30.computer/#circuits?demo=growth&mode=sweepread&t=33312) | The first result decides whether the fourth scan ends at 3 or 6. | [Sweep](../COMPASS_SWEEP.md) |

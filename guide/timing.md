@@ -2,6 +2,15 @@
 
 [Reading guide](../README.md#reading-guide) · [Paper, p. 49](https://rule30.computer/rule30-computer.pdf#page=49) · [Interactive circuits](https://rule30.computer/#circuits)
 
+## Where can two counts go?
+
+A [24-tick walk](../WATCH_HEAD_WALK.md) visits every pair of natural
+numbers infinitely often. A [mixed-radix clock](../COMPASS_RADIX.md)
+can choose different updates on equal counter inputs. In a separate
+[three-write circuit](../COMPASS_DUET.md), a header chooses the
+order of the operations. The goal is independent control of two
+unbounded counts on a single run.
+
 ## Counting with position and time
 
 **Can it remember more than a fixed number of states?** A

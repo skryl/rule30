@@ -28,6 +28,7 @@ function route(labels,phase=3,half=null){
   }).reverse().join("");
 }
 const [low,high]=[0,23].map(i=>route("DDDADDDDDDD",19,i)).sort((a,b)=>a[328]-b[328]);
+export {low,high};
 const gain=route("ADBDBADAADDDADBDBA"),leader=gain+route("DDAAADBDBABDDADBDA");
 const cards=[gain+route("DDAAADBBBBDADDDADA"),gain+route("DDAAAAADABDDDBDADA")];
 const left=reverse(cards[0])+reverse(cards[1]);

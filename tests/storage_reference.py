@@ -70,6 +70,26 @@ def shuttle_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode == "tagmark":
+        from compass_ring import BASE, launch, clipped
+        return clipped(BASE, 32*launch(0, word)+1, 512)
+    if mode == "tagqueue":
+        from compass_queue import encode, Program
+        q = encode(Program((("1", "0"), ("0", ""), ("1", "1"))[state]), word)
+        return Row(orbits.cone(q, -512, 6), -512)
+    if mode == "tide":
+        from tide import reader
+        n, bits = word.split("/")
+        return reader(int(n), state, bits)
+    if mode == "walk":
+        from watch_head_walk import seed
+        return seed(32*int(word)+3)
+    if mode == "slots":
+        from watch_head_slots import seed
+        return seed(0, 0, int(word))
+    if mode == "reclaim":
+        from watch_head_refund import seed
+        return seed(0, 0, int(word))
     if mode == "threegate":
         from port_write import GATE, initial, repeat
         inputs, _, d = word.partition("/")

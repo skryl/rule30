@@ -439,3 +439,44 @@ for(const state of [0,1]){
   assert.equal(b.cell(12512,12485),1-state);
   assert.equal(b.schedule[1][1].result,state?"1/2":"0/1");
 }
+
+// Check the two kinds of return and the pulse between commands.
+{
+  const q=storageRun(null,{mode:"tagqueue",word:"1",state:0});
+  assert.deepEqual(q.tagqueue.steps.map(s=>s.end),[12544,80128,129280,522496]);
+  const z=storageRun(null,{mode:"tagqueue",word:"10",state:1});
+  assert.deepEqual(z.tagqueue.steps.map(s=>s.end),[65792,71936,121088,514304]);
+  const step=z.tagqueue.steps[0];
+  assert.equal(step.head.end,256);
+  assert.equal(step.saved.length,31);
+  for(const t of [256,65792])assert.equal(z.read(t,t-32,31),step.saved);
+  for(const [last,word] of ["000","001"].entries()){
+    const s=storageRun(null,{mode:"tagmark",word});
+    for(const t of [32,4704])assert.equal(s.cell(t,t+119),1);
+    const starts=s.tagmark.launches;
+    assert.deepEqual(starts.map(e=>e.t),last?[0,96,4704,29280]:[0,96,1632,42592]);
+    assert.deepEqual(starts.map(e=>e.triple),["101","011",last?"110":"111","000"]);
+    assert.deepEqual(starts.map(e=>e.active),[0,0,last,0]);
+  }
+}
+for(const flip of [false,true]){
+  const w=storageRun(null,{mode:"walk",flip});
+  assert.equal(sampleAt(w,120).value,"00");
+  assert.equal(sampleAt(w,144).value,flip?"10":"01");
+  const r=storageRun(null,{mode:"reclaim",flip});
+  assert.equal(r.cell(141,167),+!flip);
+  if(!flip)assert.deepEqual([46,50,92,141,142,184].map(t=>r.cell(t,t+26)),[0,1,1,1,0,0]);
+}
+for(const word of ["0","2"]){
+  const s=storageRun(null,{mode:"slots",word});
+  assert.equal(s.cell(50,76),0);
+  assert.equal(s.cell(141,167),0);
+  assert.deepEqual(s.slots.records.slice(0,2).map(r=>r.addr),[1,word==="0"?2:3]);
+}
+for(const state of [0,1])for(const c of [0,1]){
+  const s=storageRun(null,{mode:"tide",word:"1/"+c+"101",state});
+  assert.equal(s.tide.mark,-258);
+  assert.equal(s.tide.first,67+state);
+  assert.equal(s.tide.loss,state?0:1+c);
+  assert.equal(s.read(67,0,2),String(1-state)+String(state|c));
+}

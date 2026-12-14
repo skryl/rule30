@@ -4,14 +4,14 @@
 \vspace{1.5mm}
 {\large Can one initial row run an arbitrary computation for as long as it takes?\par}
 \vspace{2mm}
-\aside{\textbf{The question remains open.} We want an algorithm that places any input between the same two repeating backgrounds. After that, only Rule 30 runs. A fixed group of cells must signal exactly when the simulated machine halts.}
+\aside{\textbf{The question remains open.} We want an algorithm that places any input between the same two repeating backgrounds. After that, only Rule 30 runs. A local signal must eventually appear if and only if the simulated machine halts.}
 
 \begin{center}\input{cover.tex}\end{center}
 {\small\color{graytext}The 56-instruction program that prints \code{RULE 30}, ticks 116--151. Time runs down. Purple marks the command and green follows the data. Every square is a cell from the same run.\par}
 \sectiontitle{What works now}
 One register runs all 16 Boolean gates. A second runs \readat{dfa}{any four-state automaton}. Other layouts evaluate Boolean formulas, compare unbounded lengths and use a written bit as a memory address.
 
-A \readat{equity}{comparison} chooses which number to increase and tests the changed pair again. Elsewhere, a \readat{threegate}{single gate} uses its answer every fourteen ticks. One distant bit can change a later decision. We still need a program that can choose which old record to use.
+An observer can recover every step of an \readat{tagqueue}{arbitrary cyclic tag program} on one Rule 30 run. It has to decide which rows start instructions. A \readat{tagmark}{physical pulse} can mean two different things. Can the cells make that distinction themselves?
 
 \sectiontitle{Where to start}
 For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
@@ -41,24 +41,24 @@ Fix a universal Turing machine $U$. Its input $y$ may encode both a program and 
 \end{center}
 {\small\color{graytext}The periods in the diagram are illustrative. The working circuits in this paper use several different backgrounds.\par}
 
-Let $F$ advance the entire row by one Rule 30 tick. Choose a fixed, nonempty bit pattern $H$ and a fixed interval of sites $I$. The desired theorem holds for \emph{every} input $y$.
+Let $F$ advance the entire row by one Rule 30 tick. Fix a nonempty word $H$ and a direction $(a,b)$ in time and space. Use $(0,1)$ to read across one row or $(1,0)$ to read one cell over time. For every $y$,
 \[
  U(y)\text{ halts}\quad\Longleftrightarrow\quad
- \exists\,t\geq0,\qquad F^t(E(y))\big|_I=H .
+ \exists\, t\geq0,\, i\in\mathbb Z,\quad \forall j<|H|,\quad F^{t+aj}(E(y))_{i+bj}=H_j .
 \]
-An eventual hit is enough. There is no need to predict the time. Every nonhalting input must avoid the pattern at every tick, even during initialization and between simulated instructions.
+Here $j$ starts at zero. Alternatively one can prescribe a site $i$ in advance and require the same equivalence there. Neither test needs a deadline. A nonhalting run must avoid every qualifying hit, even during initialization or between instructions.
 
 \sectiontitle{What a simulation has to preserve}
 \trial{State}An effective reader recovers the complete simulated configuration at each instruction or pass boundary. This includes the program position, the order of the tape and its end.
 \trial{Time}Each completed step takes a positive, finite number of ticks. It restores the conditions needed for the next step. A single initialization must cover arbitrarily long runs.
-\trial{Observation}The detector checks the same physical cells throughout. The simulation proof connects their signal to the source machine in both directions.
+\trial{Observation}The detector can look for the specified word directly. It need never reconstruct a simulated instruction or choose which pulses count.
 
-\aside{\textbf{Relation to Rule 110.} Cook's construction uses repeating backgrounds and a finite input. We allow the same kind of initialization. The fixed alarm and the configuration reader state exactly what this project aims to verify. Simulation of every cellular automaton is a separate question.}
+\aside{\textbf{Relation to Rule 110.} Cook allows the signal to occur anywhere. His compiler gives both a spatial and a temporal word. The \readat{cook}{two queue layouts} here rule out this kind of freely located signal for their present encodings.}
 
 \sectiontitle{What Lean would prove}
 The simulation and pass theorems already turn these obligations into a halting equivalence, conditional on a working layout. The missing proof is that a concrete Rule 30 encoding preserves such an invariant for a universal program. We would cite the source machine's universality separately.
 
-\evidence{\source{Simulation}{Simulation.correct}\quad\source{Plan/Pass}{Construction.correct}\quad
+\evidence{\source{Simulation}{Simulation.correct}\quad\source{Cook}{Cook.pass}\quad
 \href{https://arxiv.org/abs/0906.3248}{Cook on Rule 110}}
 
 \chapter{guide}{CONTENTS \quad / \quad 1 OF 2}{Programs, signals and memory}
@@ -132,10 +132,10 @@ Each page links to a proof, derivation or replay. Search programs find candidate
 \href{\repo/blob/main/paper/README.md}{Build instructions}}
 
 \chapter{guide2}{CONTENTS \quad / \quad 2 OF 2}{From timing to unbounded storage}
-The \readat{guide}{first page of the guide} covers programs and circuits. Here the question is whether the same input can keep working as the computation grows.
+Who chooses the next operation? Where is the previous answer? Can the circuit use it again on the same run? See the \readat{guide}{first page of the guide} for programs and circuits.
 \par\begingroup
 \setlength{\parskip}{.45pt}
-\fontsize{9.5}{11.3}\selectfont
+\fontsize{9.0}{10.3}\selectfont
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{IV\quad Timing and arithmetic}
 \jump{10}{An integer in a position}
@@ -163,6 +163,7 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{gray}{A write crosses between two words}
 \jump{renew}{Keep counting during a test}
 \jump{equity}{Which amount grows next?}
+\jump{walk24}{Every pair of natural numbers}
 \topic{V\quad Growing storage}
 \jump{17}{An unbounded sequence of digits}
 \jump{depth}{A carry changes two decisions}
@@ -179,12 +180,12 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{stock}{A word that grows on each scan}
 \jump{edge}{Choose a new block with a gate}
 \jump{boundary}{Read a moving boundary}
-\end{minipage}\hfill
-\begin{minipage}[t]{.49\linewidth}
-\topic{V\quad Growing storage, continued}
 \jump{fresh}{First writes and later decisions}
 \jump{watch}{Testing a growing word on every tick}
 \jump{exit}{A report at 108 or never}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\topic{V\quad Growing storage, continued}
 \jump{deadline}{Can a first hit take arbitrarily long?}
 \jump{ranks}{Two tables bound the first hit}
 \jump{actions}{Give a word a control program}
@@ -201,6 +202,10 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{deck}{Recover both bits after a reset}
 \jump{bank}{Three bits return at every visit}
 \jump{threegate}{One gate every fourteen ticks}
+\jump{slots}{The first free slot sets the delay}
+\jump{reclaim}{The next scan reads the release}
+\jump{tide}{Two faraway bits choose a width}
+\jump{tidegrow}{Why the word keeps growing}
 \topic{VI\quad Scans and transformations}
 \jump{rings}{Programmable scans and addition}
 \jump{twin}{Three writes at one address}
@@ -217,6 +222,11 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{sweepread}{A stored bit ends a later scan}
 \jump{tritloop}{Division selects the next operation}
 \jump{panel}{Two registers share a control bit}
+\jump{tagqueue}{Read a queue on one orbit}
+\jump{queueband}{A zero ahead of a new zero}
+\jump{tagmark}{When does a pulse count?}
+\jump{beam}{Two cells that end an append}
+\jump{cook}{Can we look for a word anywhere?}
 \topic{VII\quad Paths to universality}
 \jump{limits}{Which shortcuts are ruled out?}
 \jump{tags}{Cyclic tags and the next pass}
@@ -224,9 +234,6 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{finish}{Growing words and proof obligations}
 \end{minipage}
 \endgroup
-
-\sectiontitle{Three questions to ask about a circuit}
-Who chooses the next operation? Where can we find the previous answer? Can the circuit use that answer again on the same run?
 
 \evidence{\readat{goal}{Proof standard}\quad\href{\site\#circuits}{Circuit directory}\quad
 \href{\site\#proof}{Live checklist}\quad\readat{guide}{First contents page}}

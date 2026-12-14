@@ -1,23 +1,54 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 123](https://rule30.computer/rule30-computer.pdf#page=123) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 133](https://rule30.computer/rule30-computer.pdf#page=133) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
 must place any program and input in a finite patch between two fixed
-backgrounds. From then on, Rule 30 runs alone. A fixed pattern at fixed
-sites must appear if and only if the simulated program halts.
+backgrounds. From then on, Rule 30 runs alone. A local signal must
+appear if and only if the simulated program halts. A fixed word
+somewhere in a row, a time word at some cell, or a marker at a
+prescribed site would suffice.
+
+## Two ways to read a cyclic tag computation
+
+| Layout | What the cells supply | What the external reader does |
+| --- | --- | --- |
+| [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | Uses the table dimensions and head address. It finds the end and compares a strip with the row after removing the head. |
+| [Ring](../COMPASS_RING.md) | Literal signals for empty, head and phase on a one at the start of each step. | Holds a three-entry table, finds the starts and recognizes the returns. Universality of this restricted source class is unknown. |
+
+**Watch an actual step.** With tape 10 the [reader removes a one](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=256).
+The other zero survives and the [new zero follows it](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
+Every cell evolves by Rule 30. No observer writes to the row.
+The reader chooses which states count as instructions. This choice
+can require unbounded memory. A [returning cursor](../COMPASS_SHUTTLE.md)
+can carry that information in its position. A [physical front](../COMPASS_BEAM.md)
+can end the append if the observer places the sensors.
+
+**Watch a false alarm.** Compare [000](https://rule30.computer/#circuits?demo=growth&mode=tagmark&word=000&t=4704)
+and [001](https://rule30.computer/#circuits?demo=growth&mode=tagmark&word=001&t=4704).
+At tick 4,704 site 4,823 lights in both. Only on 001 does that pulse
+report a marked instruction. An [entire moving history](../COMPASS_RING_WINDOW.md)
+can miss the distinction on longer examples.
+
+**Can we skip the reader when detecting a halt?** Yes, if a direct
+signal works for every input to a fixed universal program. The
+observer can still witness the step correspondence. Unfortunately,
+[all finite spatial and temporal words](../COOK.md) recur on every
+input for these encoders at fixed program. A freely located signal
+like Cook’s would require changing the encoding. A prescribed site is
+still open. Halting alone would not specify where to read an output.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=124).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=126)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=134).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=136)
 would settle the question.
 
 | Approach | What the construction still needs |
 | --- | --- |
-| [Cyclic tag systems](../PROOF_PLAN.md) | After reading and deleting the head, append the selected word and restore the representation of the queue. |
-| [Two counters](../WATCH_HEAD_EQUITY.md) | Regenerate arbitrary differences after a tie. Support decrement, increment and a zero branch on either amount. |
+| [Cyclic tag systems](../PROOF_PLAN.md) | Report a marked one directly, without selecting instruction boundaries externally. |
+| [Two counters](../WATCH_HEAD_WALK.md) | A fixed walk covers every pair. Control either number independently and branch at zero. |
 | [Arithmetic search](../Rule30/Diophantine.lean) | Enumerate candidate inputs and test the equation on each one in a single run. |
 | [Growing words](../MOTOR_TRIPLE.md) | Preserve a readable representation of the operands through arbitrarily many resets and detect the source halt. |
 | [Recurrent memory](../QUAD_SHUTTLE.md) | Select, read and rewrite old records repeatedly while keeping all other data usable. |
@@ -119,14 +150,12 @@ any right period, any input-dependent trailer and any pass clock.
 
 ## What remains open
 
-For the cyclic tag route, construct an effective encoder for a
-universal source and prove a relation that handles arbitrary appends,
-including mixed symbols and phase changes, for unbounded time. The generic
-certificate allows varying step durations and discarded information.
-Its abstract function fields alone do not enforce computability or a
-faithful state decoder. Those obligations must be discharged for the
-specific construction. Prescribing an already computed trace would put
-the computation into the encoder.
+For the cyclic tag route, the [source theorem](../PROOF_PLAN.md#1-fix-the-theorem-and-the-source)
+uses a fixed program and a marked instruction. An externally reconstructed
+sequence of valid commands can certify the simulation. A detector must
+still recognize exactly the marked runs on its own, including marks on
+instructions that append nothing. It must never fire on any unmarked run,
+even during initialization or between steps.
 
 For comparison, Cook's [Rule 110 construction](https://arxiv.org/abs/0906.3248)
 uses a compiler and a proof that the encoded structures compose indefinitely.

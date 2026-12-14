@@ -4,7 +4,7 @@ The limits below apply to precise choices of detector, layout or abstract update
 \sectiontitle{An alarm can be too simple}
 On a finite patch between periodic tails, eventual occurrence of a single 0, a single 1 or the pair \code{11} at prescribed sites is decidable. Each has a computable deadline. Simulate through it and a miss is a permanent miss. This rules out those detectors for recognizing arbitrary halting computations.
 
-Location matters. Looking for \code{00} anywhere in three adjacent cells is decidable, as is \code{01} or \code{10} anywhere in four. At one prescribed pair these patterns remain open in general. For \code{01} on the \readat{deadline}{Watched left half}, every first hit is uniformly bounded. An alternating left tail rules out every fixed finite marker, since each fixed window eventually freezes with a computable bound.
+Location matters. Looking for \code{00} anywhere in three adjacent cells is decidable, as is \code{01} or \code{10} anywhere in four. At one prescribed pair these patterns remain open in general. For \code{01} on the \readat{deadline}{Watched left half}, every first hit is uniformly bounded. An alternating left tail rules out every finite marker at fixed sites, since each fixed window eventually freezes with a computable bound.
 
 \sectiontitle{More cells can still leave a finite problem}
 \trial{Watch only the edges}A finite-state observer confined to the two exterior regions moving out at full speed has a computably finite set of views for each seed. The growing interior is essential to escape this bound.
@@ -43,8 +43,8 @@ Input & Padded output & Next phase & Fired this pass?\\
 \end{center}
 The middle two outputs agree, so reading only the final queue loses the halt signal. Lean proves this pass specification and the equivalence of eventual firing for any source program. The reduction from Turing machines is an external theorem.
 
-\sectiontitle{Missing physical construction}
-The \readat{mux}{moving gate} passes on the value it just wrote. A \readat{wall}{growing bank} revisits old records. Make each bit and phase choose the correct appendant, skip padding and mark the new end. Test expansion first with $0\mapsto01,\ 1\mapsto10$. Feed that output into another pass. Then implement the universal table and preserve every marked event.
+\sectiontitle{What still depends on the observer?}
+\readat{tagqueue}{Queue} handles any table and input. \readat{tagmark}{Ring} gives explicit signals for three entries. Both need an external procedure to select the valid steps. A \readat{beam}{physical return signal} simplifies the procedure. Make the cells distinguish real commands, keep the remaining tape and report a marked one even when the output is empty.
 
 \evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
@@ -69,7 +69,7 @@ Decrement $c$, target $q$, if $c>0$ & $c\gets c-1$ & $q$\\
 \end{center}
 A missing instruction halts. The direction of the branch matters for this minimal instruction set. Use a compiler from a fixed universal machine to the chosen semantics. A proof of undecidability by itself would leave the required translation unspecified.
 
-\trial{Already available}A \readat{equity}{recurring comparison} chooses which number grows and reads the changed pair. A \readat{tritloop}{ternary counter} can transfer a digit and then select between decrement and reload.
+\trial{Already available}A \readat{equity}{recurring comparison} chooses which number grows and reads the changed pair. A \readat{walk24}{walk} visits every pair of amounts infinitely often in a prescribed order.
 \trial{Next experiment}Let the difference grow arbitrarily large again after a tie. Add an independent decrement and a zero test for either number.
 
 \sectiontitle{C \quad Search for a solution to an equation}
@@ -94,7 +94,7 @@ The \readat{deadline}{hexadecimal alarm} has a uniform deadline. Its right half 
 \trial{Next experiment}Preserve the interpretation of the operands through arbitrarily many resets. Make each branch supply the next operation or signal a source halt.
 
 \sectiontitle{E \quad Connect a sender, memory and a return path}
-A \readat{threegate}{recurring gate} uses its answer and two new physical operands. A \readat{sweepread}{separate scan} follows a stored result to choose which digit to change.
+A \readat{threegate}{recurring gate} uses its answer and two new physical operands. A \readat{reclaim}{separate scan} reads a released record on its next visit and reuses it.
 \trial{Next experiment}Use a computed address to load an old record, modify it and restore the reader with all remaining data intact. Prove that the next operation can use the changed record at arbitrary depth.
 
 \sectiontitle{What every complete proof must deliver}
@@ -102,10 +102,10 @@ A \readat{threegate}{recurring gate} uses its answer and two new physical operan
 \todoitem{One effective initialization.}{Encode the program and input with fixed periodic tails. No time bound, witness or execution history may be required.}
 \todoitem{An invariant for the whole computation.}{Decode each configuration. Prove that the next step preserves the unread data, the control state and the space needed to continue.}
 \todoitem{Progress on one trajectory.}{Give a computable clock or event rule. Every simulated step takes positive finite time, including growth and any return trip.}
-\todoitem{A fixed, exact alarm.}{Prove eventual detection on every halting input and silence at every tick on every nonhalting input, including initialization and transitions.}
+\todoitem{An exact local alarm.}{Use a fixed site or a word that may occur anywhere. Prove eventual detection on every halting run and silence throughout every nonhalting run.}
 \todoitem{A verified reduction.}{Connect the concrete Rule 30 construction in Lean to an established universal source theorem with exactly the same halting event.}
 
-\aside{\textbf{The central gap.} We can preserve information indefinitely, make decisions from written bits and expose more storage as time passes. We still need one layout in which the program repeatedly directs those operations for as long as its input demands.}
+\aside{\textbf{The central gap.} We can recover arbitrary queue computations with an external reader. We still need to show how Rule 30 itself distinguishes the successive instructions or directly reports a halt without this reader.}
 
 \evidence{\notes{PROOF_PLAN}{Detailed proof plan}\quad\href{\site\#proof}{Live progress}\quad
 \source{Simulation}{Simulation.correct}\quad\source{Plan/Pass}{Construction.correct}}
