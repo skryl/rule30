@@ -200,3 +200,5 @@ import Rule30.JunctionLanguage
 import Rule30.JunctionControl
 import Rule30.WatchFifteenCode
 import Rule30.Quad.CarryRoute
+import Rule30.TransitCost
+import Rule30.CompassRecord
