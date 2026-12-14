@@ -377,3 +377,4 @@ import Rule30.ForwardPace
 import Rule30.CompassTriadFinite
 import Rule30.CompassQueueFilterLimit
 import Rule30.CompassQueueFilterSite
+import Rule30.CompassRingColorLower
