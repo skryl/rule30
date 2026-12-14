@@ -74,14 +74,36 @@ def verify(words, n=WIDTH, backend="auto"):
     print(f"Verified {len(words)} traces and {len(words)*n} physical outputs. Largest input {max(words)}.")
 
 
-def search(n, count, backend="auto"):
-    """Skip only branches with a complete set of earlier witnesses."""
+def run_backend(backend, *args):
     if not EXE.is_file():
         raise FileNotFoundError("build scanner_search with make scanner_search")
     fixed = f"{control():0{PERIOD}b}"[::-1]+" "+f"{MARKER:0202b}"[::-1]+"\n"
-    task = subprocess.run([EXE, backend, str(n), str(count)], input=fixed,
+    task = subprocess.run([EXE, backend, *map(str, args)], input=fixed,
                           check=True, capture_output=True, text=True)
-    header, *matches = task.stdout.splitlines()
+    return task.stdout.splitlines()
+
+
+def chain(g, f, start, stop, backend="auto"):
+    """Find the first witness in [start, stop) for two successive gates.
+
+    Gate bit 2*a+b is the output at inputs a,b. The second gate
+    must also work when the first answer is inverted in isolation.
+    """
+    if not (0 <= g < 16 and 0 <= f < 16 and 0 <= start < stop < 1 << 64):
+        raise ValueError("use two four-bit gates and a nonempty unsigned interval")
+    line, = run_backend(backend, g, f, start, stop)
+    name, value = line.split()
+    if value == "none":
+        return name, None
+    w = int(value)
+    if not start <= w < stop:
+        raise ValueError("out-of-range witness")
+    return name, w
+
+
+def search(n, count, backend="auto"):
+    """Skip only branches with a complete set of earlier witnesses."""
+    header, *matches = run_backend(backend, n, count)
     name, tested = header.split()
     words = [None]*(1 << n)
     for line in matches:
@@ -98,10 +120,19 @@ def main():
     parser.add_argument("--count", type=int, default=1 << 18, help="exclusive input limit")
     parser.add_argument("--backend", default="auto", choices=["auto", "scalar", "avx2", "avx512"])
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--chain", metavar=("G", "F", "START", "STOP"), type=int, nargs=4,
+                       help="search [START, STOP) for two chained gates numbered 0–15")
     group.add_argument("--verify", action="store_true", help="check the published table on full cones")
     group.add_argument("--write", action="store_true", help="regenerate, verify and save the table")
     group.add_argument("--show", metavar="BITS", help="look up an output prefix in the published table")
     args = parser.parse_args()
+    if args.chain is not None:
+        try:
+            name, w = chain(*args.chain, args.backend)
+        except ValueError as err:
+            parser.error(str(err))
+        print(f"{name} found input {w}" if w is not None else f"{name} found no input in range")
+        return
     if (args.verify or args.write or args.show is not None) and args.width != WIDTH:
         parser.error(f"published table has width {WIDTH}")
     if args.show is not None:

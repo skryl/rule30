@@ -83,39 +83,110 @@ struct Scanner {
         std::copy_n(control.begin(),whole,row.begin());
     }
 
-    // Index 1 is the root. A complete subtree means that both choices
-    // for its next bit and all their continuations already have witnesses.
-    int trace(U input, const std::vector<unsigned char> &full, int leaves) {
+    void load_input(U input) {
         std::fill(row.begin(),row.end(),0);
         std::copy(body.begin(),body.end(),row.begin());
         row[header/64] |= input<<(header%64);
         row[header/64+1] = input>>(64-header%64);
-        int length=header+64;
+    }
+
+    static int words(int pass) { return (header+64+pass*period+63)/64; }
+
+    int sample(int pass) {
+        prepend(words(pass-1));
+        step(row.data(),words(pass),write_tick);
+        return int((row[tap/64]>>(tap%64))&1);
+    }
+
+    // Index 1 is the root. A complete subtree means that both choices
+    // for its next bit and all their continuations already have witnesses.
+    int trace(U input, const std::vector<unsigned char> &full, int leaves) {
+        load_input(input);
         int node=1;
-        for (;;) {
-            prepend((length+63)/64);
-            length+=period;
-            int words=(length+63)/64;
-            step(row.data(),words,write_tick);
-            node=2*node+int((row[tap/64]>>(tap%64))&1);
+        for (int pass=1; ; ++pass) {
+            node=2*node+sample(pass);
             if (full[node]) return 0;
             if (node>=leaves) return node;
-            step(row.data(),words,period-write_tick);
+            step(row.data(),words(pass),period-write_tick);
         }
+    }
+};
+
+// Five commands. Set A, set B, sample or invert, set C, sample.
+// Share each common trajectory up through the next sample time.
+// Both values of the intermediate result must feed the second gate.
+struct Chain : Scanner {
+    using State = std::vector<U>;
+    State root, middle, after_gate;
+    std::array<State,4> first;
+
+    explicit Chain(Step op): Scanner(5,op) {}
+
+    int branch(const State &before, int pass, bool replace, int value) {
+        row=before;
+        // Write.Command.tag in Rule30/CompassStore.lean. Replacement
+        // also complements the adjacent bit. Sampling leaves it alone.
+        U mask=U(1)<<(tap%64);
+        if (replace) row[tap/64]^=mask<<1;
+        if (bool(row[tap/64]&mask)!=bool(value)) row[tap/64]^=mask;
+        step(row.data(),words(pass),period-write_tick);
+        return sample(pass+1);
+    }
+
+    bool matches(U seed, int gate, int following) {
+        load_input(seed);
+        sample(1);
+        root=row;
+        for (int a : {1,0}) {
+            branch(root,1,true,a);
+            middle=row;
+            for (int b : {1,0}) {
+                int k=2*a+b;
+                if (branch(middle,2,true,b)!=((gate>>k)&1)) return false;
+                first[k]=row;
+            }
+        }
+        for (int k=3; k>=0; --k) {
+            for (int v : {1,0}) {
+                branch(first[k],3,false,v);
+                after_gate=row;
+                for (int c : {1,0}) {
+                    int y=branch(after_gate,4,true,c);
+                    if (y!=((following>>(2*v+c))&1)) return false;
+                }
+            }
+        }
+        return true;
     }
 };
 } // namespace
 
 int main(int argc, char **argv) try {
-    if (argc!=4) throw std::invalid_argument("usage: scanner_search BACKEND WIDTH COUNT");
+    if (argc!=4 && argc!=6) throw std::invalid_argument(
+        "usage: scanner_search BACKEND WIDTH COUNT or BACKEND FIRST SECOND START STOP");
     std::string backend=argv[1];
-    U n=natural(argv[2]), count=natural(argv[3]);
-    if (!n || n>22 || !count) throw std::invalid_argument("use 1 to 22 samples and a positive count");
     auto advance=simd::select_backend(backend,scalar,avx2,avx512);
 #ifdef X86_DISPATCH
     if (backend=="avx512" && __builtin_cpu_supports("avx512vbmi2"))
         advance=funnels;
 #endif
+    if (argc==6) {
+        U gate=natural(argv[2]), following=natural(argv[3]);
+        U start=natural(argv[4]), stop=natural(argv[5]);
+        if (gate>15 || following>15 || stop<=start)
+            throw std::invalid_argument("use two four-bit gate numbers and a nonempty interval");
+        Chain chain(advance);
+        for (U input=start; input<stop; ++input) {
+            if (chain.matches(input,int(gate),int(following))) {
+                std::cout << backend << ' ' << input << '\n';
+                return 0;
+            }
+        }
+        std::cout << backend << " none\n";
+        return 0;
+    }
+    U n=natural(argv[2]), count=natural(argv[3]);
+    if (!n || n>22 || !count) throw std::invalid_argument("use 1 to 22 samples and a positive count");
     int leaves=1<<n;
     std::vector<unsigned char> full(2*leaves);
     std::vector<U> found(leaves,simd::none);
