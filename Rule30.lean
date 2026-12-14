@@ -329,3 +329,4 @@ import Rule30.WatchHeadFeedRepeat
 import Rule30.ForwardBroadcast
 import Rule30.PortWriteGateWitness
 import Rule30.WatchHeadEquityRepeat
+import Rule30.TransitPanelMemory
