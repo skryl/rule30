@@ -10,7 +10,7 @@ namespace Rule30.Quick.Seven.Library
 open Decade (packed Rail)
 open FiniteDriver (Machine)
 
-def empty : Wire := ⟨0,Machine.identity⟩
+def empty : Wire := Wire.of 0 (fun _ => (false,false))
 
 def times (a : Wire) : Nat → Wire
   | 0 => empty
@@ -43,7 +43,7 @@ theorem repeat_inv (k : Nat) (v : Bool) :
 theorem length (a : Wire) (n : Nat) : (times a n).time=a.time*n := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [times,Wire.thenDo,ih,Nat.mul_succ,Nat.add_comm]
+  | succ n ih => simp only [times,Wire.thenDo,ih,Nat.mul_succ];omega
 
 def extra (q : Bool) := if q then pad else empty
 

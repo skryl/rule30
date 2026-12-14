@@ -1,8 +1,8 @@
 import Rule30.QuickLibrary
 
 /-!
-The shallow and deep configurations share their first four bits.
-Sites 8 and 15 supply the phase in the two positions.
+Site 14 selects a register at site 10 or 17. The low site is
+numbered 1, so the corresponding bit indices are 13, 9 and 16.
 -/
 namespace Rule30.Quick.Seven.Library
 

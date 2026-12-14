@@ -1,4 +1,4 @@
-import Rule30.QuickMixerCode
+import Rule30.QuickMixerClock
 
 /-!
 A variable-width version of the prefix certificate. The first
@@ -6,7 +6,7 @@ few moves may discard a suffix of the tracked block. Afterwards
 the same width can be reused indefinitely.
 -/
 namespace Rule30.Quick.Seven.Library
-open Decade (Rail packed)
+open Decade (Rail packed Schedule rewind)
 open FiniteDriver (Machine)
 open Mixer (mark)
 
@@ -60,9 +60,37 @@ theorem advance {q : Decade.Pair} {x key : Nat} {s d : Bank}
 structure Wire where
   time : Nat
   machine : Machine
+  schedule : Schedule
+  scan : ∀ r, machine.run r=rewind r schedule 0 time
 
-def Wire.of (n : Nat) (f : Decade.Schedule) : Wire := ⟨n,Mixer.engine f 0 n⟩
-def Wire.thenDo (a b : Wire) : Wire := ⟨a.time+b.time,a.machine.comp b.machine⟩
+def Wire.of (n : Nat) (f : Schedule) : Wire :=
+  ⟨n,Mixer.engine f 0 n,f,Mixer.scan f 0 n⟩
+
+def Wire.stitch (a b : Wire) : Schedule := fun i =>
+  if i<a.time then a.schedule i else b.schedule (i-a.time)
+
+private theorem together (a b : Wire) (r : Rail) :
+    (a.machine.comp b.machine).run r=rewind r (a.stitch b) 0 (a.time+b.time) := by
+  have tail (i n : Nat) :
+      rewind r (a.stitch b) (a.time+i) n=rewind r b.schedule i n := by
+    induction n generalizing i with
+    | zero => rfl
+    | succ n ih =>
+      rw [rewind,rewind,show a.time+i+1=a.time+(i+1) by omega,ih,
+        Wire.stitch,if_neg (by omega),Nat.add_sub_cancel_left]
+  have seg (i n : Nat) (h : i+n=a.time) :
+      rewind r (a.stitch b) i (n+b.time)=rewind (b.machine.run r) a.schedule i n := by
+    induction n generalizing i with
+    | zero =>
+      rw [Nat.zero_add,show i=a.time by omega,rewind, b.scan]
+      exact tail 0 _
+    | succ n ih =>
+      rw [Nat.succ_add,rewind,rewind,ih _ (by omega),
+        Wire.stitch,if_pos (by omega)]
+  rw [Machine.combine,a.scan,seg _ _ (by omega)]
+
+def Wire.thenDo (a b : Wire) : Wire :=
+  ⟨a.time+b.time,a.machine.comp b.machine,a.stitch b,together a b⟩
 
 def Quiet (z : Row) (n : Nat) := ∀ t, t<n → ¬ (Mixer.mark false).fires (run z t)
 

@@ -1,4 +1,6 @@
 import Rule30.QuickLibraryRun
+import Rule30.QuickMixerWatch
+import Rule30.QuickMixerFinite
 
 /-!
 The truth-table result is a real input to the next program. In
@@ -50,26 +52,50 @@ theorem Result.online {r : Nat → Rail} {p : Tape} (h : Result z n f a b (r 0))
   rw [←run_add,epoch,←Nat.add_assoc,liveAt] at y
   exact y
 
+theorem Result.active {p : List Mixer.Op} (h : Result z n f a b (Mixer.tape p))
+    (k : Nat) (l : k<p.length) :
+    Mixer.Tick p[k] (run z (time n+54*k)) := by
+  have w := Mixer.traversed h.live k (by omega)
+  rw [List.drop_eq_getElem_cons l,Mixer.tape] at w
+  rw [run_add]
+  exact (Mixer.instruction w).1
+
+theorem Result.finite {p : List Mixer.Op} (h : Result z n f a b (Mixer.tape p)) (t : Nat) :
+    (Mixer.mark false).fires (run z t) ↔
+    ∃ k, ∃ l : k<p.length, p[k]=.emit ∧ run z (time n+54*k) 7=false ∧
+      t=time n+54*k+17 := by
+  constructor
+  · intro y
+    have l : time n≤t := Nat.le_of_not_lt (fun a => h.silent _ a y)
+    have g : t<time n+54*p.length := by
+      apply Nat.lt_of_not_ge
+      intro v
+      have w := Mixer.traversed h.live p.length (by omega)
+      rw [List.drop_length] at w
+      rw [show t=time n+54*p.length+(t-(time n+54*p.length)) by omega,
+        run_add,run_add z] at y
+      exact Mixer.stopped w false _ y
+    let k := (t-time n)/54
+    let d := (t-time n)%54
+    have e : t=time n+54*k+d := by unfold k d;omega
+    have j : k<p.length := by unfold k;omega
+    rw [e,run_add] at y
+    obtain ⟨a,c,f⟩ := ((h.active k j).outputs false d (by unfold d;omega)).mp y
+    exact ⟨k,j,a,c,by rw [e,f];rfl⟩
+  rintro ⟨k,l,a,c,rfl⟩
+  rw [run_add]
+  exact ((h.active k l).outputs false _ (by decide)).mpr ⟨a,c,rfl⟩
+
 theorem Result.once (h : Result z n f a b (Mixer.tape [.emit])) (t : Nat) :
     (Mixer.mark false).fires (run z t) ↔ t=161+8*n ∧ logic f a b=false := by
-  obtain ⟨u,v⟩ := Mixer.instruction (o:=.emit) (r:=Mixer.tape []) h.live
-  by_cases l : t<time n
-  · simp only [iff_false_left (h.silent t l)]
-    unfold time at l
-    omega
-  rw [show t=time n+(t-time n) by omega,run_add]
-  by_cases e : t-time n<54
-  · rw [u.outputs _ _ e,h.out]
-    simp only [Mixer.delay,Bool.false_eq_true,↓reduceIte]
-    unfold time at *
-    constructor
-    · rintro ⟨_,q,k⟩;exact ⟨by omega,q⟩
-    · rintro ⟨k,q⟩;exact ⟨rfl,q,by omega⟩
-  have y := Mixer.stopped v false (t-time n-54)
-  rw [←run_add,show 54+(t-time n-54)=t-time n by omega] at y
-  rw [iff_false_left y]
-  unfold time at *
-  omega
+  rw [h.finite]
+  constructor
+  · rintro ⟨k,l,_,v,rfl⟩
+    have e : k=0 := by simp at l;omega
+    subst k
+    exact ⟨by unfold time;omega,h.out.symm.trans v⟩
+  rintro ⟨rfl,v⟩
+  exact ⟨0,by decide,rfl,h.out.trans v,by unfold time;omega⟩
 
 def sample (z : Row) (n k : Nat) := run z (163+8*n+108*k) 10
 def triggered (z : Row) (n k : Nat) (bit : Bool) := bit=true ∨ ∃ i, i≤k ∧ sample z n i=true
@@ -107,13 +133,13 @@ theorem Result.alarm {r : Nat → Rail} (h : Result z n f a b (r 0)) (w : Wired 
       exact Or.inl (Or.inr ⟨j,by omega,b⟩)
   have atTick (i d : Nat) (l : d<54) : (Mixer.mark false).fires (run z (time n+54*i+d)) ↔
       watch i=.emit ∧ value u i=false ∧ d=17 := by
-    rw [←liveAt, Nat.add_assoc,run_add _ _ d,run_add z (lead n)]
+    rw [run_add _ _ d,←liveAt,Nat.add_assoc,run_add z (lead n)]
     exact (go i).outputs false d l
   have latest (k : Nat) : value u (2*k+1)=false ↔ triggered z n k (logic f a b) := by
-    rw [←seen,Mixer.flag_eq,show 2*(k+1)=2*k+1+1 by omega,value u (_+1+1),
-      Mixer.successor,run_add]
+    rw [←seen,Mixer.flag_eq,show 2*(k+1)=2*k+1+1 by omega,value,value,
+      Mixer.successor (2*k+1),run_add]
     rw [(go (2*k+1)).update,Mixer.odd]
-    simp [Mixer.Op.update,value]
+    simp [Mixer.Op.update,value,u]
   constructor
   · intro y
     have l : time n≤t := Nat.le_of_not_lt (fun a => h.silent _ a y)

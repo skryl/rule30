@@ -37,7 +37,7 @@ private theorem once {r : Rail} {a : Nat} (h : Aligned r a) (p : Pair) :
     exact w
   exact congrArg Prod.fst (y.trans e)
 
-private theorem solo : Effect 1 286 := by
+theorem solo : Effect 1 286 := by
   intro r a h f t
   exact once h _
 

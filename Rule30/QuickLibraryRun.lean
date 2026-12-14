@@ -1,4 +1,5 @@
 import Rule30.QuickLibraryMux
+import Rule30.QuickMixerRun
 
 /-!
 The inputs are prepared once. At every eight-tick return during
