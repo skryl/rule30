@@ -6450,6 +6450,8 @@ audit_batch {
 #print axioms Twin.Dual.Borrow.recurrence
 #print axioms Twin.Dual.Borrow.repeating
 }
+
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Probe.rail.period
 #print axioms Rotor.Front.Pair.Compass.Probe.seed.header
 #print axioms Rotor.Front.Pair.Compass.Probe.Ready.reset
@@ -6700,6 +6702,9 @@ audit_batch {
 #print axioms HeadMux.handoff
 #print axioms HeadMux.Stored.guard
 #print axioms HeadMux.Guard.shield
+}
+
+audit_batch {
 #print axioms HeadMux.guard
 #print axioms HeadMux.shield
 #print axioms HeadMux.Before.switch
@@ -6950,6 +6955,8 @@ audit_batch {
 #print axioms Quad.Glider.Rhythm.send
 #print axioms Quad.Glider.Rhythm.Machine.step
 #print axioms Quad.Glider.Rhythm.Machine.append
+}
+
 #print axioms Quad.Glider.Rhythm.Machine.finish
 #print axioms Quad.Glider.Rhythm.Machine.write
 #print axioms Quad.Glider.Rhythm.Machine.cross
