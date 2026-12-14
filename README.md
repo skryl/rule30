@@ -147,6 +147,30 @@ other encodings load three independent bits. One shows the sum and carry
 of a half-adder. The other applies a Toffoli gate every four ticks,
 flipping the target if both controls are 1. The controls stay fixed.
 
+**[A reversible three-bit router](ROUTING_LOAD.md).** A Toffoli gate
+with two negative controls loads three independent input cells. Two
+commands then generate exactly 192 permutations of the three-bit value.
+
+**[Gates with many inputs](PULSES.md).** Any finite number of physical
+switches can control a toggle. A series of these stages passes the
+result of each operation to the next. The general timing bounds are large.
+
+**[All four-input Boolean functions](LOOKUP.md).** On a common 16-cell
+layout, an observer can select any of 65,536 functions by choosing a
+site and a time. Each answer returns every 16 ticks along a moving line.
+Run `make lookup_fast` and `./lookup_fast replay auto` to replay the
+first 551,896 ticks on all 16 inputs.
+
+**[A computed branch](ADDRESSING.md).** Two input cells control the
+timing of a later read. The result also reaches a common sample point.
+[A wider array](CROSSING.md) and [a growing scan](SWEEP.md) show how a
+moving reader can encounter information written by an earlier one.
+
+**[A growing clock and a transducer](ARITHMETIC.md).** An initial gate
+selects the phase of an unbounded sequence of clock doublings. A separate
+two-cell representation turns a physical observation into a question
+about repeated passes of a three-state transducer.
+
 **[Two copies from a finite seed](COUNTER.md).** A single 1 on a blank
 background generates clocks with unbounded periods at its left edge.
 They form a counter of any requested precision. Lean verifies a finite
@@ -284,6 +308,12 @@ Rows are functions from the integers to bits. The local update is
 | [Weighted](Rule30/Weighted.lean) and [Displacement](Rule30/Displacement.lean) | State-dependent duration, signed accumulation and a decoder recovering both the count and the register. |
 | [Balance](Rule30/Balance.lean) and [Square](Rule30/Square.lean) | Equal counts with two probes or one fixed site, at scheduled ticks. |
 | [OtherAlarm](Rule30/Plan/OtherAlarm.lean), [BlockAction](Rule30/BlockAction.lean) and [QueuePeriod](Rule30/QueuePeriod.lean) | Sliding pair alarms, constraints on exact parallel block updates and the exact periods of ideal NAND queues. |
+| [Routing](Rule30/Routing.lean), [power](Rule30/RoutingPower.lean) and [load](Rule30/RoutingLoad.lean) | Three raw inputs, every program prefix and the exact set of 192 permutations. |
+| [Pulses](Rule30/Pulse.lean), [register](Rule30/PulseRegister.lean) and [chain](Rule30/PulseChain.lean) | Arbitrary-width toggle gates, readout by the instruction set and composition along a finite chain. |
+| [Lookup](Rule30/Lookup.lean) | All 65,536 truth tables with recurring physical output. |
+| [Crossing](Rule30/Crossing) | Conditional updates, delayed reads, a computed selector and a growing scan. |
+| [Diagonal](Rule30/Diagonal.lean) and [Sections](Rule30/Sections.lean) | A transducer encoding and separation of distinct histories on a common suffix. |
+| [Zero return](Rule30/ZeroReturn.lean) and [growing gate](Rule30/GrowingGate.lean) | A permutation on circular words, a doubling rule and a concrete growing clock. |
 | [Polynomial](Rule30/Polynomial.lean) and [Diophantine](Rule30/Diophantine.lean) | A polynomial compiler, a single-site zero test, and an explicit reduction conditional on a Diophantine representation. |
 | [Arithmetic](Rule30/Arithmetic.lean), [Odometer](Rule30/Odometer.lean) and [Accumulator](Rule30/Accumulator.lean) | Adding a countdown to an arbitrary-precision register and a limit on fixed-width serial arithmetic. |
 | [Countdown](Rule30/Countdown.lean), [Preload](Rule30/Preload.lean) and [ZeroTest](Rule30/ZeroTest.lean) | A destructive zero test, an arbitrary continuation on the same orbit and a unary countdown. |

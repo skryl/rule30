@@ -42,3 +42,11 @@ import Rule30.CenterCatalog
 import Rule30.CenterSparse
 import Rule30.Polynomial
 import Rule30.Diophantine
+import Rule30.RoutingPower
+import Rule30.RoutingLoad
+import Rule30.PulseRegister
+import Rule30.PulseChain
+import Rule30.Lookup
+import Rule30.Crossing
+import Rule30.GrowingGate
+import Rule30.Sections

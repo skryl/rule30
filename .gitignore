@@ -14,3 +14,4 @@ __pycache__/
 /wire_machine_fast
 /moving_fast
 /orbit_fast
+/lookup_fast
