@@ -1,9 +1,17 @@
 # A proof plan for Rule 30 universality
 
-**Open problem.** The next result we need is a Rule 30 encoding that repeatedly
-reads and rewrites a word whose length can grow without bound. The proposal is
-to implement **one complete pass over a cyclic tag tape** at a time. This
-avoids trying to update a distant end marker every time a head bit is read.
+**Open problem.** A [growing word](GROWING_WORD.md) already rewrites all
+its digits indefinitely on one Rule 30 orbit. A [marked archive](APPEND.md)
+adds space and [rereads all previous low cells](REREAD.md). The word uses
+one fixed scan, and the archive appends zero and padding in a fixed order.
+What we need next is a way to **use changing data to program the next
+update on growing storage**.
+
+Our primary target is one complete pass over a cyclic tag tape.
+A pass can rebuild the queue from left to right. The active phase,
+the distinction between zero and padding, and every marked event must
+survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=47)
+describes this route and four alternatives.
 
 | Part of the argument | Status |
 | --- | --- |
@@ -57,46 +65,57 @@ avoids trying to update a distant end marker every time a head bit is read.
 | A two-register conditional operation at every counter depth | [Checked in Lean](TAPPED.md). Its schedule remains that of an odometer. |
 | A count selects a word in a separate array at fixed sites | [Checked in Lean](COLLISION_DOT.md), as is [first-match selection](COLLISION_MEMORY.md). The array is read in one direction. |
 | Any three-state finite automaton drives a continuously monitored detector | [Checked in Lean](TRIT_LATCH.md) with an exact 17-tick signal on acceptance. |
+| Two independent masks rewrite a whole vector and a third sweep restores the input | [Checked in Lean](NAND_SWEEPS.md). The controls are fixed when the row is prepared. |
+| A stored triple computes a nonlinear enable for its second operation | [Checked in Lean](NAND_FUSE.md). The target is a Toffoli output. A program still needs to use that target. |
+| The address and both data bits survive until the next visit | [Checked in Lean](RETAINED.md) at arbitrarily many positions. The first address alternates. |
+| A program ends, new records keep appearing, and old lows control new receivers | [Checked in Lean](REREAD.md). The allocation schedule is fixed. |
+| Full-row return with four more digits per scan | [Checked in Lean](GROWING_WORD.md). The carry chooses a block, but the edge gate has only one recurring answer. |
+| A signal returns to its launch site and reaches a stationary detector | [Checked in Lean](ROUND_TRIP.md). [Repeating trips](RETURN_LOOPS.md) use a fixed cycle. |
+| A bit of a running source controls a fixed permanent alarm | [Checked in Lean](CAPTURE.md) with a specified read time. |
 | Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
 
 ## What to try next
 
-**Read an updated tape on a second pass.** The [two banks](TWO_BANKS.md)
-already implement a repeated, selective write and a read that depends on
-only the changed cell. The [routed tape](ROUTED_TAPE.md) can start with
-any finite sequence of independently chosen pairs. In its first pass,
-each output controls what happens at the next pair. A long enough wait
-restores the original preloads. A useful second pass has to start with
-the **outputs**, including every site the first pass preserved.
+**Let an old record decide what goes into a new one.** The earlier
+milestone of rereading the whole first output on a second sweep is now
+[proved for two independent XOR masks](NAND_SWEEPS.md). A
+[two-selector program](DUAL_TAPE.md) uses the same two moving paths
+for both writes and sends the new low result to the next address.
+The [archive](REREAD.md) keeps allocating space and reading old records.
+Its new symbols alternate predictably.
 
-1. Begin with two independently loaded pairs. Prove that the second
-   visit reads the first visit's outputs for every choice of the four
-   data bits and the control. Require at least one fresh control choice
-   that changes the second pass. Compare each original write against
-   a single-site intervention. Rule out copies that regenerate the old
-   data from the original input.
-2. Try a [second receiver](RECURRENT.md) or a [NOR handoff](NOR_HANDOFF.md)
-   that shifts the new decision into fresh cells. For the routed tape,
-   the state at each destination and the new control occupy the same
-   six rays. A proof has to preserve enough of the surrounding row for
-   the same next round to work at an arbitrary number of destinations.
-3. Let a running program allocate a new destination. The [growing
-   counter](TAPPED.md) supplies infinitely many recurrent taps, but
-   their schedule is fixed. A new symbol must survive the next pass
-   without resetting the rest of the tape. Keep old symbols, zero
-   symbols, padding and the end of the word distinguishable.
-4. Use a [computed address](COLLISION_DOT.md) to drive another read
-   inside the orbit. Couple the [stationary detector](TRIT_LATCH.md)
-   to a marked event of the evolving program. The present exact alarm
-   accepts or rejects a finite three-state computation. The unbounded
-   version has to stay silent for every tick of any nonhalting run.
+1. **Choose an old operand.** Start with two independently loaded pairs
+   and a selector computed during the run. Deliver only the selected value
+   to an active controller. Test every combination, including equal values,
+   and vary each stored bit independently. [Retained banks](RETAINED.md)
+   and [chained tables](COLLISION_BANK.md) are existing pieces.
+2. **Use the value to write a fresh record.** Supply distinct entries
+   for zero, one, padding and the marker. Let a computed bit choose what
+   to append or whether to append at all. [Nonlinear updates](NAND_FUSE.md)
+   and the [gate on a growing edge](GROWING_WORD.md) provide two different
+   tests of this interface.
+3. **Close the loop.** Require the new record to affect a later decision
+   with all older unrelated records preserved. Prove the complete invariant
+   at each return. Include both ends of the working word, program phase,
+   available material, clock and any copies in flight. The initial patch
+   must be independent of the number of repetitions.
+4. **Compile an unbounded source.** For the cyclic tag route, verify
+   the pass and the exact mark convention in sections 1–3. Alternatives
+   include executing a two-counter machine, searching witness tuples
+   internally, or finding a universal interpretation of the growing
+   diagonal word. Only one complete reduction is needed.
+5. **Detect the decision at an unknown time.** The
+   [finite search](CAPTURE.md) prepares its receiver for a chosen time.
+   The [distant switch](MARKER_TRACK.md) fixes an event in the initial row.
+   A running simulation has to decide when to send its own signal.
+   Prove both eventual detection on a halt and silence at every tick
+   on any run without a halt.
 
-For each candidate keep the background, unread program and initial
-patch fixed across the full run. In diagnostic copies vary one or two
-writes to establish causal dependence. Then prove that the ordinary run
-itself generates the required writes and restores the invariant. Finally
-show that allocating another address requires no change to the initial
-row. A series of separate finite programs cannot establish this step.
+Keep the same initialization throughout each ordinary run. Use one-site
+changes and whole-vector replacements only as comparisons. Check the
+candidate's causal cones with the native runner before proving its local
+rules and the inductive handoff in Lean.
+
 
 Motion matters. A reader permanently attached to a bounded strip at the
 rightmost speed has a finite search bound on periodic tails. A selector
