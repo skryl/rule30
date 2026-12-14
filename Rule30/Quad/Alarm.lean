@@ -41,7 +41,7 @@ private theorem headMatch (i : Nat) (hi : i<21) :
 
 variable {x : Row} {b : Bool}
 
-private theorem flying (p : Left x (-21) plan) (q : Out x (-21) b)
+theorem flying (p : Left x (-21) plan) (q : Out x (-21) b)
     (i t : Nat) (hi : i<21) (ht : t<10) :
     ¬ Phase (run x (10*i+t)) := by
   unfold plan at p

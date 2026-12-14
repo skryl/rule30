@@ -174,3 +174,7 @@ import Rule30.QuickDispatchLayout
 import Rule30.DispatchPeriod
 import Rule30.QuickEchoPair
 import Rule30.WatchFarCode
+import Rule30.Quad.Reach
+import Rule30.TransitDichotomy
+import Rule30.TransitColumns
+import Rule30.TransitShortOrbits
