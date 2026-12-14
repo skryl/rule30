@@ -224,3 +224,4 @@ import Rule30.QuickLifetimeMemory
 import Rule30.CompassParallel
 import Rule30.TransitEntropy
 import Rule30.Ring
+import Rule30.DuetDirect
