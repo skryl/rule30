@@ -352,3 +352,4 @@ import Rule30.ForwardMux
 import Rule30.Quad.DuplexLayout
 import Rule30.CompassRingTrial
 import Rule30.TransitBurstFeedback
+import Rule30.CompassRingWindow

@@ -11605,3 +11605,16 @@ audit_batch {
 #print axioms Transit.Burst.State.memory
 #print axioms Transit.Burst.State.branch
 #print axioms Transit.Burst.State.carried_access
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.twice
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.base
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.multiple
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.head
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.pad
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.marked
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.stride
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.gap
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.indistinguishable
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.sameTrace
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.noReader
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.shift
+#print axioms Rotor.Front.Pair.Compass.Ring.Window.noPattern
