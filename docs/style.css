@@ -406,7 +406,7 @@ nav a{display:flex;gap:.25em}
 }
 
 /* The moving one-bit loop and its three-site, four-tick close-up. */
-.feedback-tabs{margin:0;flex-wrap:nowrap}
+.feedback-tabs{margin:-5px 0 20px;flex-wrap:wrap}
 .actions:has(.feedback-tabs){flex-shrink:0}
 .feedback-tabs a{white-space:nowrap}
 .feedback-tabs a{padding:10px 15px}

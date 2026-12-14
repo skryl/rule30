@@ -3,6 +3,9 @@ import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.
 import {roadmap, experiments, proof, programRevision} from "./research.mjs";
 
 import {feedback} from "./feedback.mjs";
+import {movingView} from "./moving-view.mjs";
+import {weightedView} from "./weighted-view.mjs";
+import {packetView} from "./packet-view.mjs";
 import {loopView} from "./loop.mjs";
 
 const modal=$("#modal"),main=$("#content");
@@ -114,7 +117,7 @@ function layout(s) {
       proof("Register","Register.computer")+proof("Commands","Commands.restore")+'</details>'+
       '<details><summary>Who stores the output?</summary><p>The program encodes a sequence of results. The page records B at each instruction boundary, taking the first bit of each byte as most significant. The register cannot consult that history.</p>'+
       '<p>In the print example, try changing A. The first character changes. Instruction 8 clears both bits, so later characters stay the same.</p>'+proof("Print","Serial.message",programRevision,56)+'</details></section></div>'+
-      '<div class="next"><div><h2>Can this run any program?</h2><p>Four register states and a fixed command stream give finite control. A separate <a class="source" href="#feedback?demo=loop">one-bit loop</a> reads its own writes indefinitely. Unbounded storage remains open.</p></div><a class="outline" href="#proof">See proof progress '+icon("arrow")+'</a></div>';
+      '<div class="next"><div><h2>Can this run any program?</h2><p>Four register states and a fixed command stream give finite control. A separate <a class="source" href="#feedback?demo=loop">one-bit loop</a> reads its own writes indefinitely. A <a class="source" href="#feedback?demo=weighted">signed counter</a> can record a growing count. It cannot branch on zero.</p></div><a class="outline" href="#proof">See proof progress '+icon("arrow")+'</a></div>';
 }
 function chunk(value) {
   const c=parseInt(value,2);
@@ -262,7 +265,7 @@ function gallery(params) {
   let gate=Number(params.get("gate")??6),s;
   try {s=experiment(key,input,gate);}catch(e){input=demo.bits;gate=6;s=experiment(key,input,gate);notice(e.message);}
   main.innerHTML=intro("Experiments","Explore separate Rule 30 constructions. Each has its own initial row and reader.",shareButton)+
-    '<div class="experiment-links">'+Object.entries(experiments).map(([k,m])=>'<a href="#experiments?demo='+k+'" '+(k===key?'aria-current="true"':'')+'>'+m.title+'</a>').join("")+'<a href="#feedback?demo=loop">One-bit loop →</a><a href="#feedback">Feedback queue →</a></div>'+
+    '<div class="experiment-links">'+Object.entries(experiments).map(([k,m])=>'<a href="#experiments?demo='+k+'" '+(k===key?'aria-current="true"':'')+'>'+m.title+'</a>').join("")+'<a href="#feedback?demo=loop">One-bit loop →</a><a href="#feedback">Feedback queue →</a><a href="#feedback?demo=moving">Moving gates →</a><a href="#feedback?demo=packets">Packet machines →</a><a href="#feedback?demo=weighted">Signed counter →</a></div>'+
     '<section class="bench demo"><div class="bar"><h2>'+demo.title+'</h2><form id="demo-input" class="row">'+
     (key==="unary"?'<label class="preset"><select id="fold" aria-label="Fold gate">'+GATES.map((g,i)=>'<option value="'+i+'" '+(i===gate?"selected":"")+'>'+g.hex+' · '+g.name+'</option>').join("")+'</select>'+icon("down",14)+'</label>':"")+
     '<label for="bits">'+(demo.label??"Input")+'</label><input id="bits" inputmode="numeric" maxlength="64" autocomplete="off" value="'+input+'"><button class="outline">Load</button></form></div>'+
@@ -283,34 +286,39 @@ function gallery(params) {
   if(params.has("t"))player.seek(+params.get("t")||0);else if(!reduceMotion.matches)player.play();
 }
 
-let current,templates;
-function feedbackTabs(loop) {
+let current,templates,packets;
+function feedbackTabs(selected) {
   const links=document.createElement("div");
   links.className="experiment-links feedback-tabs";
-  links.innerHTML='<a href="#feedback?demo=loop" '+(loop?'aria-current="page"':'')+'>One-bit loop</a>'+
-    '<a href="#feedback" '+(loop?'':'aria-current="page"')+'>NAND queue</a>';
-  $(".intro .actions",main).prepend(links);
+  links.innerHTML=[["","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],["packets","Packet machines"],["weighted","Signed counter"]]
+    .map(([key,title])=>'<a href="#feedback'+(key?'?demo='+key:'')+'" '+(key===selected?'aria-current="page"':'')+'>'+title+'</a>').join("");
+  $(".intro",main).after(links);
+}
+async function table(name) {
+  const response=await fetch(new URL("./"+name+".json",import.meta.url));
+  if(!response.ok)throw new Error(name+" data unavailable");
+  return response.json();
 }
 async function loadFeedback(params) {
-  const url=location.href;
-  if(params.get("demo")==="loop"){
-    player=loopView({main,params,share,navTo,shareButton,intro});
-    feedbackTabs(true);
-    return;
-  }
+  const url=location.href, demo=params.get("demo"), ui={main,params,share,navTo,shareButton,intro};
   try {
-    if(!templates){
-      main.innerHTML='<p class="intro" role="status">Loading the queue templates…</p>';
-      const result=await fetch(new URL("./queues.json",import.meta.url));
-      if(!result.ok)throw new Error("Queue data unavailable");
-      templates=await result.json();
+    if(demo==="loop")player=loopView(ui);
+    else if(demo==="moving")player=movingView(ui);
+    else if(demo==="packets" || demo==="weighted"){
+      if(!packets)main.innerHTML='<p class="intro" role="status">Loading the command packets…</p>';
+      packets??=await table("packets");
+      if(location.href!==url)return;
+      player=(demo==="weighted"?weightedView:packetView)({...ui,packets});
+    }else{
+      if(!templates)main.innerHTML='<p class="intro" role="status">Loading the queue templates…</p>';
+      templates??=await table("queues");
+      if(location.href!==url)return;
+      player=feedback({...ui,templates,go});
     }
-    if(location.href!==url)return;
-    player=feedback({main,templates,params,go,share,navTo,shareButton,intro});
-    feedbackTabs(false);
+    feedbackTabs(["loop","moving","packets","weighted"].includes(demo)?demo:"");
   } catch(error) {
     if(location.href!==url)return;
-    main.innerHTML='<div class="intro"><p role="alert">Could not load the queue. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30/blob/main/FEEDBACK.md">Read the experiment →</a></div>';
+    main.innerHTML='<div class="intro"><p role="alert">Could not load the experiment. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30">Read the research →</a></div>';
     console.error(error);
   }
 }

@@ -1,0 +1,199 @@
+import {get, row} from "./engine.mjs";
+import {A as shortTile, B as longTile} from "./packet-engine.mjs";
+
+export const MACRO = {"+":"BP", "-":"NA", ".":"AA"};
+export const SELECTOR = {"+":"AA", "-":"BA", ".":"AB"};
+export const MODES = ["counter", "probes", "packets", "square"];
+export const MAX_SQUARE = 4;
+export const MAX_SIGNS = 12;
+const flip = {"+":"-", "-":"+", ".":"."};
+const expand = word => Array.from(word, c => c === "A" ? shortTile : longTile).join("");
+const reverse = text => [...text].reverse().join("");
+const sign = {"+":1,"-":-1,".":0};
+
+export function opcodes(trit) {
+  const {swap01,swap12,merge} = trit.commands;
+  const base = [trit.ticks,trit.ticks,trit.ticks];
+  return {
+    A: [...swap01, base], B: [...swap12, base], M: [...merge, base],
+    P: ["BBAABBBABABBABABAAA", swap12[1], [216,216,228]],
+    N: ["BBBBABABBAAABBBAAAA", swap01[1], [216,204,216]],
+  };
+}
+
+// Pack 32 adjacent cells per word, with the leftmost site in the low bit.
+// The longest one-probe animation is 19,200 ticks. Store every 16th row
+// and recover intermediate rows with the same Rule 30 update on demand.
+function packedOrbit(seed, end, min, max) {
+  const origin = min-end, width = max-min+1+2*end, stride = 16;
+  const words = t => Math.ceil((width-2*t)/32);
+  const data = new Uint32Array(words(0)), saved = [];
+  for (let i=0; i<width; i++) data[i>>>5] |= get(seed,origin+i) << (i&31);
+  function advance(t) {
+    // Move the row origin one site right. Compute left to right so the
+    // word to the right still belongs to the previous tick.
+    const length = words(t);
+    for (let i=0; i<length; i++) {
+      const a = data[i], b = data[i+1] ?? 0;
+      data[i] = a ^ ((a>>>1) | (b<<31) | (a>>>2) | (b<<30));
+    }
+  }
+  for (let t=0; t<=end; t++) {
+    if (t) advance(t);
+    if (!(t%stride)) saved.push(data.slice(0,words(t)));
+  }
+  let current = end;
+  const cell = (t,x) => {
+    const i = x-origin-t;
+    if (i<0 || i>=width-2*t || t<0 || t>end) throw Error("Site outside the computed cone.");
+    if (current!==t) {
+      const base = t-t%stride;
+      if (current>t || current<base) {
+        current=base;
+        data.set(saved[base/stride]);
+      }
+      while (current<t) advance(++current);
+    }
+    return (data[i>>>5] >>> (i&31)) & 1;
+  };
+  const read = (t,x,n) => {
+    let bits = "";
+    for (let i=0; i<n; i++) bits += cell(t,x+i);
+    return bits;
+  };
+  return {seed, end, origin, cell, read};
+}
+
+// At the common read time, locate the first mismatch with the repeating
+// 20-cell tile. No running balance, transition table or event is consulted.
+export function decodeDisplacement(trit, bits) {
+  const n = (bits.length-16)/40;
+  const offset = [...bits].findIndex((bit,i) => bit !== longTile[i%20]);
+  const phase = offset%20;
+  const state = trit.states.findIndex(word =>
+    [...word].findIndex((bit,j) => bit !== longTile[j]) === phase);
+  const start = offset-phase;
+  const raw = bits.slice(start,start+16);
+  if (offset<0 || !Number.isInteger(n) || state<0 || raw!==trit.states[state])
+    throw Error("No complete trit in the displacement window.");
+  const site = start-20*n;
+  return {state, site, raw, balance:site/20};
+}
+
+export function weighted(trit, word, {mode="counter",state=1,right="0"}={}) {
+  const rawMode = mode==="packets", test = mode==="probes", square = mode==="square";
+  if (!MODES.includes(mode)) throw Error("Choose a counter mode.");
+  if (typeof word!=="string" || !(rawMode?/^[ABMPN]*$/:/^[+.-]*$/).test(word))
+    throw Error(rawMode ? "Use A, B, M, P or N." : "Use +, − or a dot.");
+  if (square && word.length>MAX_SQUARE) throw Error(`Use up to ${MAX_SQUARE} signs for one probe.`);
+  if (word.length>(rawMode?2:1)*MAX_SIGNS)
+    throw Error(rawMode ? `Use up to ${2*MAX_SIGNS} packets.` : `Use up to ${MAX_SIGNS} signs.`);
+  if (!Number.isInteger(state) || !trit.states[state] || (!rawMode && state!==1))
+    throw Error("Signed words start in trit 1. Raw packets allow 0, 1 or 2.");
+  if (typeof right !== "string" || !/^[01]+$/.test(right)) throw Error("Expected a binary tail.");
+
+  const table = opcodes(trit);
+  const m = word.length;
+  const encode = s => [...s].map(c => MACRO[c]).join("");
+  const ordinary = rawMode ? word : encode(word);
+  const inverted = test || square ? encode([...word].map(c => flip[c]).join("")) : "";
+  // One block per outer letter. Only copy the word, flip signs and select
+  // swaps. The compiler never computes a signed count or its square.
+  const first = square ? [...word].map(c =>
+    SELECTOR[c]+ordinary+"B"+inverted+"B"+reverse(SELECTOR[c])).join("") : ordinary;
+  const n = first.length;
+  const start = square ? 110*n+8*m*m : test ? 228*m : 118*n;
+  const end = square ? 216*n+12*m*m : test ? 1332*m : 228*n;
+  const wire = ops => [...ops].reverse().map(op => expand(table[op][0])).join("");
+  const program = (test ? wire(inverted).repeat(2)+longTile.repeat(2*m) : "") + wire(first);
+  const seed = row(program+trit.states[state],start-program.length,reverse(longTile),right);
+
+  // Both the row and the two probe coordinates depend only on the input
+  // letters and length. Run Rule 30 to completion before decoding anything.
+  const base = test ? -456*m : 0, radius = 20*(square?m*m:test?m:n);
+  const sim = packedOrbit(seed,end,base-radius-192,base+radius+16+192);
+  const schedule = square ? [[end,14]] : test ? [[444*m,14],[end,base+14]] : [];
+  const probes = schedule.map(([tick,site]) =>
+    ({tick,site,bit:sim.cell(tick,site),raw:sim.read(tick,site-14,16)}));
+  const accepted = probes.length ? probes.every(p => p.bit===0) : null;
+  const decoded = probes.length ? null : decodeDisplacement(trit,sim.read(end,-20*n,40*n+16));
+
+  // Check the physical state at every boundary against the packet law.
+  // The intermediate positions are an overlay on the already computed orbit.
+  const events = [];
+  let tick=0, site=start, commands=0, tiles=0;
+  function sample(expected, step) {
+    const raw=sim.read(tick,site,16), observed=trit.states.indexOf(raw);
+    if (observed!==expected) throw Error(`Unexpected trit at tick ${tick}.`);
+    const balance=(tick-trit.ticks*commands-12*tiles)/12;
+    events.push({tick,site,state:observed,raw,balance,...step});
+  }
+  sample(state,{op:null,pass:0,duration:0});
+  function pass(ops,number) {
+    for (let i=0; i<ops.length; i++) {
+      const op=ops[i], from=events.at(-1).state;
+      const [,transition,times]=table[op], duration=times[from];
+      tick+=duration;
+      site+=duration-trit.width;
+      commands++;
+      sample(transition[from],{op,pass:number,index:i,duration});
+    }
+  }
+  function pad(until, label) {
+    const duration=until-tick, count=duration/12;
+    if (count<0 || !Number.isInteger(count)) throw Error("Invalid padding interval.");
+    if (!count) return;
+    tiles+=count;
+    tick=until;
+    site-=8*count;
+    sample(events.at(-1).state,{op:"pad",pass:label,duration,count});
+  }
+  pass(first,1);
+  const delay=events.at(-1).balance;
+  if (test) {
+    const afterPadding=tick+24*m;
+    pad(444*m,"gap");
+    pad(afterPadding,"gap");
+    pass(inverted,2);
+    pass(inverted,3);
+  }
+  pad(end,"tail");
+  const balance=rawMode ? delay : [...word].reduce((h,c)=>h+sign[c],0);
+  if (square) {
+    if (delay!==balance*balance || site!==20*delay || events.at(-1).state!==1 || accepted!==(balance===0))
+      throw Error("One-probe check failed.");
+  } else if (delay!==balance) {
+    throw Error("Signed word and trit timing disagree.");
+  } else if (test) {
+    if (accepted!==(balance===0) || site!==base-20*balance)
+      throw Error("Two-probe check failed.");
+  } else if (decoded.site!==site || decoded.state!==events.at(-1).state || decoded.balance!==balance) {
+    throw Error("Displacement and trit timing disagree.");
+  }
+
+  const checkpoints=events.map(e=>e.tick);
+  const stepAt=t=>events.findLastIndex(e=>e.tick<=t);
+  const guide=t=>{
+    const k=stepAt(t), e=events[k], next=events[k+1];
+    return next ? e.site+Math.round((t-e.tick)*(next.site-e.site)/next.duration) : e.site;
+  };
+  const near=t=>probes.find(p=>Math.abs(t-p.tick)<144);
+  const center=t=>{
+    const x=guide(t)+8, p=near(t);
+    return p ? x+(p.site-x)*(1-Math.abs(t-p.tick)/144) : x;
+  };
+  const regions=t=>{
+    const k=stepAt(t), e=events[k], next=events[k+1], x=guide(t);
+    const blocks=[[x,t===e.tick?16:1,"data"]];
+    if (probes.length) {
+      const p=near(t);
+      if (p) blocks.unshift([p.site,1,"pulse"]);
+    } else if (next && next.op!=="pad") {
+      const edge=e.site-trit.width+t-e.tick;
+      blocks.push([edge,x-edge,"pulse"]);
+    }
+    return blocks;
+  };
+  return {...sim,word,mode,initial:state,start,n,events,checkpoints,stepAt,center,regions,
+    span:150,probes,accepted,decoded,balance,score:square?delay:null,ops:[...first]};
+}

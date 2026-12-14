@@ -10,6 +10,9 @@
 [Try the other circuits](https://skryl.github.io/rule30/#experiments) ·
 [Follow the repeating bit](https://skryl.github.io/rule30/#feedback?demo=loop) ·
 [Run the feedback queue](https://skryl.github.io/rule30/#feedback) ·
+[Try moving register gates](https://skryl.github.io/rule30/#feedback?demo=moving&mode=toffoli&bits=110) ·
+[Program a state machine](https://skryl.github.io/rule30/#feedback?demo=packets&machine=trit) ·
+[Test equal counts](https://skryl.github.io/rule30/#feedback?demo=weighted&mode=square&word=%2B%2B--) ·
 [Follow the proof checklist](https://skryl.github.io/rule30/#proof)
 
 **Rule 30 can run a finite program on two bits. Turing universality remains open.**
@@ -242,6 +245,11 @@ Rows are functions from the integers to bits. The local update is
 | [Register](Rule30/Register.lean) and [Nand](Rule30/Nand.lean) | All 16 Boolean gates, composable register instructions, arbitrary finite NAND folds and final carrier readout. |
 | [Print](Rule30/Print.lean) and [RegisterPower](Rule30/RegisterPower.lean) | The 56-bit physical transcript, 28 distinct final-state effects, counting modulo four and the unary modulo-three exclusion. |
 | [Loop](Rule30/Loop.lean) | A conditional load, indefinitely repeated one-bit feedback, and the effect of overwriting its physical write or read. |
+| [MovingCounter](Rule30/MovingCounter.lean) | Eight reversible two-bit effects, a visible half-adder and a repeated encoded Toffoli with three independent inputs. |
+| [Packet](Rule30/Packet.lean), [tables](Rule30/PacketTables.lean) and [programs](Rule30/PacketPrograms.lean) | Every three-state automaton, a tight five-command compiler and a perpetual counter modulo three. |
+| [Weighted](Rule30/Weighted.lean) and [Displacement](Rule30/Displacement.lean) | State-dependent duration, signed accumulation and a decoder recovering both the count and the register. |
+| [Balance](Rule30/Balance.lean) and [Square](Rule30/Square.lean) | Equal counts with two probes or one fixed site, at scheduled ticks. |
+| [OtherAlarm](Rule30/Plan/OtherAlarm.lean), [BlockAction](Rule30/BlockAction.lean) and [QueuePeriod](Rule30/QueuePeriod.lean) | Sliding pair alarms, constraints on exact parallel block updates and the exact periods of ideal NAND queues. |
 | [Edges](Rule30/Edges.lean) | A finite search bound for any finite-memory observer of both outward-moving half-lines on periodic tails. |
 | [FixedQueue](Rule30/FixedQueue.lean) | Fixed-site NAND queue samples, controlled flips and failures beyond the fitted horizon for queue lengths 2, 3 and 4. Length 4 uses an XOR reader. |
 | [Toffoli](Rule30/Toffoli.lean) | Two ticks apply controlled-controlled-NOT to three data bits and preserve both controls. |

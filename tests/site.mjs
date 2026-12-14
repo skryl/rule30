@@ -1,10 +1,13 @@
 // Run with node tests/site.mjs from the repository root. No browser required.
 import {loop} from "../docs/loop-engine.mjs";
+import {moving, act, compileMoving, MAX_ROUNDS} from "../docs/moving-engine.mjs";
+import {packet, compileTrit, maxOps} from "../docs/packet-engine.mjs";
+import {weighted, MAX_SIGNS} from "../docs/weighted-engine.mjs";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {queue, branches} from "../docs/queue.mjs";
 import { spawnSync } from "node:child_process";
-import { GATES, INPUTS, PRINT, program, experiment } from "../docs/engine.mjs";
+import { GATES, INPUTS, PRINT, program, experiment, evolve } from "../docs/engine.mjs";
 
 const cases = [];
 function check(sim, kind, data, arg) {
@@ -136,3 +139,220 @@ for(const [bits,right,flips,events] of runs) {
 }
 assert.equal(runs.length,160);
 console.log("Checked "+runs.length+" selector and feedback loop trajectories against Python");
+
+// Compute with the integer X+2Y, independently of the bitwise update in
+// the example picker. An edit is applied only after its physical sample.
+function checkMoving(options) {
+  const sim=moving(options);
+  const {mode,bits,code,right,rounds,edit}=options;
+  const commands=mode==="program"?code:(mode==="counter"?"0":"1").repeat(rounds);
+  const flips=new Map();
+  if(edit){
+    const k=Number(edit.slice(1));
+    flips.set(4*k+(edit[0]==="Z"?2:0),{X:0,Y:4,Z:2}[edit[0]]-2*k);
+  }
+  assert.deepEqual(sim.flips,flips);
+  assert.equal(sim.end,4*commands.length);
+  assert.equal(sim.events.length,commands.length+1);
+  assert.equal(sim.read(0,5,right.length),right);
+  if(mode==="program"){
+    assert.equal(sim.seed.start,-6*code.length);
+    assert.equal(sim.seed.data,compileMoving(code)+bits[0]+"110"+bits[1]);
+    assert.equal(sim.seed.left,"0");
+  }else assert.equal(sim.read(0,-12,12),mode==="counter"?"010001001110":"111011101110");
+  let value=INPUTS.indexOf(bits);
+  for(const [k,e] of sim.events.entries()) {
+    const before=value, xy=INPUTS[before], c=commands[k], tick=4*k, site=0-2*k;
+    const flip=edit&&Number(edit.slice(1))===k?edit[0]:null;
+    const word=xy[0]+"110"+xy[1];
+    const command=c?c+"01110":null;
+    if(flip==="X")value^=1;
+    if(flip==="Y")value^=2;
+    const xor=c?Number(value===1||value===2):null;
+    assert.deepEqual(e,{k,tick,site,word,xy,command,xor,flip,value:before});
+    assert.equal(sim.read(tick,site,5),word);
+    if(!c)break;
+    assert.equal(sim.read(tick,site-6,6),command);
+    assert.equal(sim.cell(tick+2,site+2),xor);
+    const predicted=act(INPUTS[value],c);
+    if(c==="0")value=(value+3)%4;
+    else if(value%2===0)value^=2;
+    assert.equal(predicted,INPUTS[value]);
+    if(flip==="Z")value^=2;
+    assert.equal(sim.cell(tick+4,site+2),xor^Number(flip!=="Z"));
+  }
+  return value;
+}
+const effects=new Set();
+for(let n=2;n<128;n++) {
+  // Drop the sentinel 1 to enumerate all nonempty binary programs up to six steps.
+  const code=n.toString(2).slice(1);
+  const map=INPUTS.map(bits=>checkMoving({mode:"program",bits,code,right:"0"}));
+  assert.equal(new Set(map).size,4);
+  if(code.length<=3)effects.add(map.join(""));
+  else assert(effects.has(map.join("")));
+}
+assert.equal(effects.size,8);
+for(const mode of ["counter","cnot","program"])for(const bits of INPUTS)
+  for(const right of ["0","1","1011"])for(const edit of [null,"X0","Y4","Z7","Z31"])
+    checkMoving({mode,bits,right,edit,rounds:32,code:"01001101".repeat(4)});
+assert.throws(()=>moving({rounds:MAX_ROUNDS+1}));
+assert.throws(()=>moving({mode:"program",code:"101A"}));
+assert.throws(()=>moving({mode:"program",code:"01",edit:"X2"}));
+console.log("Checked all eight moving register effects and X, Y and XOR interventions");
+
+// relay.py builds its own seed, evolves packed rows and enumerates the
+// reachable maps. Compare every shortest representative on every input, plus
+// a full-length program per machine (including the bit register's hold).
+const specs=JSON.parse(readFileSync(new URL("../docs/packets.json",import.meta.url)));
+const packetRuns=spawnSync(process.env.PYTHON??"python3",["-c",[
+  "import dataclasses, json, relay, sys",
+  "for name,m in relay.machines().items():",
+  "    longest = (list(m.commands)*int(sys.argv[1]))[:int(sys.argv[1])]",
+  "    for outputs, ops in [*m.programs().items(), (None, longest)]:",
+  "        for i in range(len(m.states)):",
+  "            seed = dataclasses.asdict(m.seed(i, ops))",
+  "            print(json.dumps([name, outputs, ops, i, seed, list(m.replay(i, ops))]))"
+].join("\n"),String(maxOps)],{encoding:"utf8"});
+assert.equal(packetRuns.status,0,packetRuns.stderr);
+const counts={};
+let longestTrit=0;
+for(const line of packetRuns.stdout.trim().split("\n")) {
+  const [name,outputs,ops,i,seed,events]=JSON.parse(line);
+  const spec=specs[name], sim=packet(spec,i,ops);
+  assert.deepEqual(sim.seed,seed);
+  assert.deepEqual(sim.events,events);
+  assert.deepEqual(sim.checkpoints,events.map(e=>e.tick));
+  for(const e of events)assert.equal(sim.read(e.tick,e.site,e.raw.length),e.raw);
+  if(!outputs)continue;
+  assert.equal(sim.events.at(-1).state,outputs[i]);
+  if(i===0){
+    counts[name]=(counts[name]??0)+1;
+    if(name==="trit"){
+      assert.deepEqual(compileTrit(spec,outputs),ops);
+      longestTrit=Math.max(longestTrit,ops.length);
+    }
+  }
+}
+assert.deepEqual(counts,{nand:4,bit:4,cycle:24,trit:27});
+assert.equal(longestTrit,5);
+assert.throws(()=>compileTrit(specs.trit,[0,1,3]));
+assert.throws(()=>packet(specs.bit,2,[]));
+assert.throws(()=>packet(specs.bit,0,["__proto__"]));
+assert.throws(()=>packet(specs.cycle,0,Array(maxOps+1).fill("inc")));
+// A bad table must disagree with the physical orbit, never drive the simulation.
+const corrupted=structuredClone(specs.bit);
+corrupted.commands.flip[1]=[0,1];
+assert.throws(()=>packet(corrupted,0,["flip"]),/Register check failed/);
+console.log("Packet seeds and checkpoints match Python on all four machines, including all 27 trit maps");
+
+// Build the physical row independently in execution order. Each new packet
+// goes to the left of all prior packets. The reference evolves one byte per
+// cell, independently of the packed 32-cell runner used in the player.
+const tile="00001000111000", padding=tile+"111111";
+const weightedCodes={
+  A:specs.trit.commands.swap01[0],B:specs.trit.commands.swap12[0],M:specs.trit.commands.merge[0],
+  P:"BBAABBBABABBABABAAA",N:"BBBBABABBAAABBBAAAA",
+};
+const weightedActs={A:"102",B:"021",M:"121",P:"021",N:"102"};
+function checkWeighted(word,mode,state=1,right="0") {
+  const probe=mode==="probes", raw=mode==="packets", m=word.length;
+  const ops=raw?word:word.replace(/[+.-]/g,c=>({"+":"BP","-":"NA",".":"AA"})[c]);
+  const start=probe?228*m:118*ops.length;
+  const end=probe?1332*m:228*ops.length;
+  let data=specs.trit.states[state];
+  function append(commands) {
+    for(const op of commands)data=weightedCodes[op].replace(/[AB]/g,c=>c==="A"?tile:padding)+data;
+  }
+  append(ops);
+  if(probe){
+    data=padding.repeat(2*m)+data;
+    append(word.replace(/[+.-]/g,c=>({"+":"NA","-":"BP",".":"AA"})[c]).repeat(2));
+  }
+  const seed={data,start:start+16-data.length,left:[...padding].reverse().join(""),right};
+  const s=weighted(specs.trit,word,{mode,state,right});
+  assert.deepEqual(s.seed,seed);
+  assert.equal(s.end,end);
+  assert.deepEqual(s.checkpoints,s.events.map(e=>e.tick));
+  const base=probe?-456*m:0, radius=20*(probe?m:ops.length);
+  const reference=evolve(seed,end,base-radius-100,base+radius+100);
+  for(let t=0;t<=end;t++) {
+    const x=Math.floor(s.center(t))-32;
+    assert.equal(s.read(t,x,65),reference.read(t,x,65));
+  }
+  for(const e of s.events){
+    assert.equal(e.raw,reference.read(e.tick,e.site,16));
+    assert.equal(e.raw,specs.trit.states[e.state]);
+  }
+  let tick=0, site=start, h=0, q=state;
+  for(const [i,op] of [...ops].entries()){
+    const delta=op==="P"&&q===2?1:op==="N"&&q===1?-1:0;
+    const duration=216+12*delta;
+    h+=delta;
+    q=+weightedActs[op][q];
+    tick+=duration;
+    site+=duration-326;
+    const e=s.events[i+1];
+    assert.deepEqual([e.op,e.state,e.tick,e.site,e.balance],[op,q,tick,site,h]);
+  }
+  assert.equal(s.balance,h);
+  if(!raw){
+    assert.equal(q,1);
+    assert.equal(h,word.split("+").length-word.split("-").length);
+  }
+  if(!probe){
+    const bits=specs.trit.states[q];
+    assert.equal(reference.read(end,20*h,16),bits);
+    assert.deepEqual(s.decoded,{state:q,site:20*h,raw:bits,balance:h});
+  }else{
+    // Neither probe depends on the balance. The uncontrolled bit in an
+    // unequal run is read directly from the reference, never assumed zero.
+    const samples=[[444*m,14],[1332*m,14-456*m]].map(([tick,site])=>
+      ({tick,site,bit:reference.cell(tick,site),raw:reference.read(tick,site-14,16)}));
+    assert.deepEqual(s.probes,samples);
+    assert.equal(reference.read(444*m,20*h,16),specs.trit.states[1]);
+    assert.equal(reference.read(end,base-20*h,16),specs.trit.states[1]);
+    if(h)assert.equal(samples[h>0?0:1].bit,1);
+    assert.equal(samples.every(p=>p.bit===0),h===0);
+    assert.equal(s.accepted,h===0);
+  }
+}
+for(const op of "ABMPN")for(let q=0;q<3;q++)checkWeighted(op,"packets",q);
+checkWeighted("MBPNAP","packets",0,"10110");
+for(const word of ["+","-",".","++-","--+","+.-"]){
+  checkWeighted(word,"counter");
+  checkWeighted(word,"probes",1,"11001");
+}
+assert.throws(()=>weighted(specs.trit,"+".repeat(MAX_SIGNS+1)));
+assert.throws(()=>weighted(specs.trit,"+",{state:0}));
+assert.throws(()=>weighted(specs.trit,"Q",{mode:"packets"}));
+const badTrit=structuredClone(specs.trit);
+badTrit.commands.swap12[1][2]=0;
+assert.throws(()=>weighted(badTrit,"P",{mode:"packets",state:2}),/Unexpected trit/);
+console.log("Weighted packets, signed displacements and both probes match bytewise Rule 30");
+
+for (const mode of ["three","toffoli"]) for (let i=0;i<8;i++) {
+  const bits=i.toString(2).padStart(3,"0");
+  const sim=moving({mode,bits,right:"10100111",rounds:12});
+  let [a,b,d]=[...bits].map(Number);
+  for (const event of sim.events) {
+    assert.equal(event.abd,[a,b,d].join(""));
+    const at=sim.midpoints[event.k];
+    if(at) {
+      assert.equal(at.and,a&b);
+      if(mode==="three")assert.equal(at.xor,a^b);
+    }
+    if(mode==="toffoli")d^=a&b;
+    else [b,d]=[b^a^1,d^a^b];
+  }
+}
+for (const word of ["","-",".","+-","+.","-.-","++--","+++-","----","...."]) {
+  const s=weighted(specs.trit,word,{mode:"square",right:"00110"});
+  const m=word.length, h=Array.from(word).reduce((n,x)=>n+(x==="+"?1:x==="-"?-1:0),0);
+  assert.equal(s.end,216*m*(4*m+6)+12*m*m);
+  assert.equal(s.cell(s.end,14),Number(h!==0));
+  assert.equal(s.events.at(-1).site,20*h*h);
+  assert.equal(s.accepted,h===0);
+  assert.equal(s.read(s.end,20*h*h,16),specs.trit.states[1]);
+}
+console.log("Three-bit gates, half-adder taps and fixed-site square tests passed");

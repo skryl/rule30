@@ -212,7 +212,7 @@ export class Player {
     }
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     const sim=this.sim, tick=this.tick;
-    const gutter=w<460?34:46;
+    const gutter=w<460 && sim.end<1000?34:46;
     const short=sim.end<18;
     const fit=sim.span>100?(w-gutter-14)/sim.span:short?Math.min(31,(w-gutter-14)/19):w<500?6:8;
     const cw=Math.max((w-gutter-14)/(sim.span>100?sim.span*1.5:280),fit*this.zoom);
