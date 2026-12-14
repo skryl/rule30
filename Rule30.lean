@@ -137,3 +137,9 @@ import Rule30.WatchedTable
 import Rule30.RecurrentCoupleCausal
 import Rule30.PacketWindow
 import Rule30.Crossing.EchoOrbit
+import Rule30.SensorWitness
+import Rule30.QuickProgram
+import Rule30.Crossing.EchoFeedback
+import Rule30.FrontAbsolute
+import Rule30.WatchDetour
+import Rule30.PacketTargetLast
