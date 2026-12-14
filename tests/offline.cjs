@@ -43,6 +43,8 @@ const assert=require("node:assert/strict");
       await go("circuits?demo=growth&mode=compass&t=2690","#c-value","100");
       await go("circuits?demo=growth&mode=marked&t=117","#c-value","1");
       await go("circuits?demo=growth&mode=unary&t=28","#c-live h3 b","3");
+      await go("circuits?demo=growth&mode=watch&word=7A55B613D8377713B264C993264C993264C99&t=580","#c-live .row span","First match at tick 580");
+      await go("circuits?demo=growth&mode=watch&word=3D2ADB09EC1BBB89D93264C993264C993264C99&t=604","#c-live .row span","Silence proved at tick 604");
       await go("circuits?demo=growth&mode=handoff&t=205","#c-value","0");
       await go("circuits?demo=growth&mode=remote&t=3299","#c-value","1");
       await go("circuits?demo=growth&mode=remote&flip=1&t=3299","#c-value","0");

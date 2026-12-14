@@ -255,7 +255,18 @@ const discoveries=[
   const [file,name,line]=growthNotes[mode][5+index];
   return [title,text,[file,name,growthRevision,line],"circuits?demo=growth&mode="+mode+"&t="+t];
 });
-discoveries.splice(3,0,
+discoveries.unshift(
+  ["A zero flag controls a second register","Subtract one from A. If A was zero, preserve B bit for bit. Otherwise decrement B. Both words can have any positive width. The operations wrap at zero, and later sweeps replay the same calculation.",["ForwardBorrow","Borrow.machine",growthRevision,35]],
+  ["A growing word sends its reader back","Every 11 ticks a reader tests seven bits, rewrites the word and advances or turns. A change 113 bits into the input can reverse the nineteenth decision. A fixed pair of sites detects the return.",["QuickLibrarySteerEncode","Motor.encoded_iff",growthRevision,58]],
+  ["A growing word with a decidable stop test","Keep the Watched left half exactly as specified and choose any right half. The first 01 at sites 0 and 1 arrives before 4 × 123⁸⁷ ticks or never arrives. No program in the right half alone can make this test recognize universal halting.",["WatchBound","Bound.deadline",growthRevision,22],"circuits?demo=growth&mode=watch&word=3D2ADB09EC1BBB89D93264C993264C993264C99&t=604"],
+  ["One more block prevents every report","The same data follows a row of seven-cell blocks. Twelve blocks give a first hit at tick 580. Every count from thirteen onward gives permanent silence.",["WatchWitness","Witness.threshold",growthRevision,54],"circuits?demo=growth&mode=watch&word=7A55B613D8377713B264C993264C993264C99&t=580"],
+  ["A write decides where to write next","Every 512 ticks a choice changes one of two records. On the next sweep that written value selects a target in another pair. A gate also controls the timing of a carry scan.",["WatchHeadPipeCounter","HeadPipe.controlled",growthRevision,69]],
+  ["The written pair becomes the command","Every four ticks the two latest bits choose whether to keep the next pair, perform a controlled flip or increment. All unread pairs remain available. Passed records are still outside the reader’s reach.",["TransitStreamMachine","Code.machine",growthRevision,47]],
+  ["A traveling gate reads its own write","In 33 ticks a marker writes one bit, reads it and carries the result to the next instruction. After the finite program it transmits the final answer indefinitely.",["Quad/GliderReads","Courier.forever",growthRevision,81]],
+  ["A signed counter reverses itself","A parity bit and a stored bit select the direction. A fixed detector identifies visits to zero. The directions repeat after four steps, so high digits cannot control the next operation.",["CompassSwitchAlarm","Switch.alarm.exact",growthRevision,86]],
+  ["A moving marker turns or escapes","The same marker can travel in either direction. A control bit determines whether it returns to the detector after an arbitrarily long trip or escapes forever.",["QuickLibrarySteerTurn","Turn.detector",growthRevision,190]],
+);
+discoveries.splice(12,0,
   ["A write selects the next address","A selected bit changes in each new pair. Its new value alone determines which bit to change in the following pair. All older pairs can be read again, in reverse order. Their recorded values stay fixed.",["ForwardStorageSweep","Storage.coupled",growthRevision,76]],
   ["A stored choice returns to one site","A NOR of two inputs selects which of two other inputs to read. The two possible sources arrive 855 ticks apart. Both routes put the selected bit at site 29 on tick 3,037.",["Quad/ShuttleCommon","Join.common",growthRevision,57]],
   ["A selector and a growing word","Every 368 ticks the previous answer selects site 17 or 18. The two routes meet at site 15. All past words have a decoder, but the processor itself only reads the newest record.",["Quad/FunnelMemory","Memory.archive",growthRevision,168]],
@@ -275,9 +286,9 @@ discoveries.push(
 
 const open=[
   ["A · Advance a cyclic tag queue","Use a real head bit and phase to choose an append. Generate the right string on 1 and nothing on 0. Keep zeros distinct from padding. Start the next pass from those actual results and preserve the mark that means halt."],
-  ["B · Control two independent counters","Turn the single signed update into a repeatable branch that can increment, test for zero or decrement. Preserve the other counter and all code, then feed the branch into the next instruction without a fixed bound on either value."],
+  ["B · Control two independent counters","A full zero test can choose whether to decrement a second register. Feed the updated values into a new instruction. Transfer units until one count reaches zero, exchange roles and repeat. Allow both counts to grow without a fixed width."],
   ["C · Search over witnesses","Generate successive candidate tuples and test them against the same fixed equation. Retain the input while the tuple grows. Stop on the first solution without supplying a time bound or a proposed solution."],
-  ["D · Program the growing word","The hexadecimal machine already has a continuous detector and exact growth. Encode a universal program in its digits, show how each source step transforms the word and connect its halting state to the digit test."],
+  ["D · Change the growing word’s stop test","The Watched detector has a uniform bound for every right half. Change the observation or the controller. Prove that the resulting word simulates a universal program and reports exactly when that program halts."],
   ["E · Close the return path","A carry scan already reads and rewrites digits at unbounded depths. Its operation is always increment. Make a stored answer choose the next operation, keep every other record usable and repeat on the same orbit."],
   ["Tie detection to source halting","Fixed detectors now work on specific machines. The successful design must report if and only if the simulated source halts. Its initial row cannot depend on a future halt time."],
   ["A verified reduction","Fix one universal source, vary only the encoded input, and prove that every simulated step finishes in positive finite time. Verify the full Rule 30 construction in Lean and match the exact halting convention of the external theorem."],
@@ -290,7 +301,7 @@ function checklist(items,done) {
 export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
-    '<p>Two cells can run any four-state automaton. Each letter of a finite input becomes one instruction. A final test can report acceptance at two fixed sites, with permanent silence on rejection.</p>'+
+    '<p>A growing word can run forever even when its stop test is decidable. With one fixed left half, Lean proves that <a class="source" href="#circuits?demo=growth&mode=watch&word=3D2ADB09EC1BBB89D93264C993264C993264C99&t=604">the Watched alarm</a> first fires before 4 × 123⁸⁷ ticks or stays silent forever, for every right half. Other controllers and detectors remain open.</p>'+
     '<p>One circuit <a class="source" href="#circuits?demo=growth&mode=routed&t=4096">chooses a record, changes it, reads it and restores both records</a>. Every round repeats the command. On a separate <a class="source" href="#circuits?demo=growth&mode=seam&t=595">tape of commands</a>, each command can control a different write.</p>'+
     '<p>A <a class="source" href="#circuits?demo=growth&mode=carryscan&t=16">carry scan</a> reads and rewrites digits at unbounded depths. It always increments. We still need a machine that chooses its next memory operation from its own results.</p></div>'+
     '<div class="counter-demo"><span>Four states · one input</span><div>00101</div><span>Does this word contain 101?</span><a href="#circuits?demo=growth&mode=dfa&t=15350">Step through the word →</a></div></section>'+

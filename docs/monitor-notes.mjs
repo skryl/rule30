@@ -13,7 +13,7 @@ import {panel as circuitPanel,update as circuitUpdate} from "./controller-panel.
 // Short explanations for the eight decision and growing-memory experiments.
 export const monitorTitles={
   watch:["Will the word ever stop?","Rule 30 rewrites a growing hexadecimal word. A detector watches sites 0 and 1 at every tick. The first 01 ends the computation.",
-    "Enter up to 12 hex digits. The display covers 240 ticks. Try 71A09 and flip site 47, or compare 882A2 with 88AA2 below."],
+    "Enter up to 64 hex digits. Try 71A09 and flip site 47, or compare 12 and 13 leading blocks below. The display covers up to 1,024 ticks."],
   watchgate:["Turn a gate into a stop test","Two input cells decide whether a fixed detector will ever see 01. Every gate has the same reporting time for a positive result.",
     "Choose gate 0 through F and any two input bits. With 7 for NAND, try 10 and then 11. The proof covers every continuation beyond the gate."],
   sensor:["Read the changing row again","A seven-cell sample chooses a branch every 373 ticks. Follow the decision through an AND gate and back to the origin.",
@@ -32,11 +32,11 @@ export const monitorTitles={
 
 export const monitorNotes={
   watch:[
-    "A deadline-free detector",
+    "When can we know it will never stop?",
     "Every four ticks the circuit tests the lowest hex digit. A 4, 8 or C produces the first 01 four ticks later. On a miss the entire row is the encoding of the next word. A nonzero word has gained one digit.",
-    "With 71A09 two identical fifteen-byte runs precede a later exit. Flipping site 47 at tick 28 changes the low byte at tick 124 and gives permanent silence. The same stationary detector works without knowing the exit time. We still need a universal program for this rewrite rule.",
-    "Each digit and its right neighbor choose one of 35 permutations of the left digit. The left input to the first position is 3. Lean verifies all 4,096 neighborhoods and the exact first-hit time. Thirty low twelve-bit patterns certify permanent silence for every higher suffix.",
-    "WATCHED",["WatchedTable","Table.correct",192],["WatchedPass","first_iff",102],["WatchedSafe","Locked.stable",55],
+    "The word can grow forever. With this exact period-seven left half, the first 01 at sites 0 and 1 must arrive before 4 × 123⁸⁷ ticks or never arrive. This holds for every right half. No encoding in the word alone can use this test to decide universal halting.",
+    "Every four ticks the lab reads a score from the row. Along any run that will report, the score must strictly decrease until the first hit. A single failure proves permanent silence. A second test recognizes 30 silent prefixes of twelve bits. Reaching the end of the display alone proves neither outcome.",
+    "WATCH_DEADLINE",["WatchBound","Bound.deadline",22],["WatchWitness","Witness.threshold",54],["WatchedTable","Table.correct",192],["WatchedPass","first_iff",102],["WatchedSafe","Locked.stable",55],
     ["WatchedSwitch","Switch.carried",84],["WatchedEpisodes","Episodes.off",57]],
   watchgate:[
     "A permanent yes or no",
@@ -94,10 +94,13 @@ export function monitorTimeline(s){
       ["88AA2",20,"Follow site 13","Site 33"],
       ["88AA2",108,"Bit starts at 1","01"],
       ["882A2",72,"Bit starts at 0","Silent"],
-      ["52",0,"Start in the silent set","Silent"]
+      ["52",0,"Start in the silent set","Silent"],
+      ["7A55B613D8377713B264C993264C993264C99",580,"12 blocks","01",false,"First hit"],
+      ["3D2ADB09EC1BBB89D93264C993264C993264C99",604,"13 blocks","Silent",false,"Score holds"]
     ];
     return `<h2>Compare the outcomes</h2><p>One bit separates 88AA2 and 882A2. At tick 20 the two rows differ only at site 33, twelve cells beyond their initial patches. The bit returns to site 13 at tick 56.</p>
-      <div class="revisit-list">${links.map(([w,t,name,v,flip])=>`<a href="#circuits?demo=growth&mode=watch&word=${w}${flip?"&flip=1":""}&t=${t}"><span>${name}</span><b>${w}</b><small>${v} · ${t}</small></a>`).join("")}</div>`;
+      <p>In the last two runs the same data follows 12 or 13 copies of 0100110. One extra block turns a first hit at tick 580 into permanent silence. At tick 604 the score stops decreasing.</p>
+      <div class="revisit-list">${links.map(([w,t,name,v,flip,label])=>`<a href="#circuits?demo=growth&mode=watch&word=${w}${flip?"&flip=1":""}&t=${t}"><span>${name}</span><b>${label??w}</b><small>${v} · ${t}</small></a>`).join("")}</div>`;
   }
   if(s.mode==="watchgate")return `<h2>Four possible inputs</h2><p>Choose a row to run the complete circuit. The table shows the expected result for this opcode.</p>
     <div class="revisit-list">${["00","01","10","11"].map((ab,i)=>{
@@ -160,6 +163,7 @@ export function updateLive(panel,s,t) {
     panel.querySelector("b").textContent=s.read(t,0,2);
     status.textContent=s.first!==null&&t>=s.first?"First match at tick "+s.first:
       s.locked!==null&&t>=s.locked?"Silent forever from tick "+s.locked:
+      s.stalled!==null&&t>=s.stalled?"Silence proved at tick "+s.stalled:
       t===s.end?"No match in view":"Watching";
   }else{
     const n=s.hits.filter(x=>x<=t).length;

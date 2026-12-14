@@ -709,6 +709,20 @@ for(const [word,flip,first,locked] of [
   assert.equal(s.locked,locked);
   assert.equal(Array.from({length:s.end+1},(_,i)=>s.read(i,0,2)).indexOf("01"),first??-1);
 }
+{
+  const ticks=[0,32,76,128,180,232,284,336,388,440,492,536,580];
+  let raw=0xf4ab6c27b06eee27n;
+  for(let d=1;d<=14;d++){
+    raw=50n+128n*raw;
+    const s=replayStorage({mode:"watch",word:(raw>>1n).toString(16)});
+    assert.deepEqual([s.first,s.stalled,s.end],[ticks[d]??null,d>=13?604:null,ticks[d]??604]);
+    assert.equal(Array.from({length:s.end+1},(_,i)=>s.read(i,0,2)).indexOf("01"),ticks[d]??-1);
+  }
+  assert.equal(replayStorage({mode:"watch",word:"882A2"}).stalled,68);
+  const edited=replayStorage({mode:"watch",word:"52",flip:true});
+  assert.deepEqual([edited.stalled,edited.locked],[32,32]);
+  assert.throws(()=>storageRun(null,{mode:"watch",word:"1".repeat(65)}));
+}
 for(let op=0;op<16;op++)for(let state=0;state<4;state++){
   const s=replayStorage({mode:"watchgate",word:op.toString(16),state});
   const result=(op>>((state>>1)+2*(state&1)))&1;

@@ -6,6 +6,7 @@ import {point,finish,invertCommands} from "./program-trace.mjs";
 import {freshReplay} from "./fresh.mjs";
 import {programs,adder} from "./controller-data.mjs";
 import * as data from "./growth-data.mjs";
+import {base,depth,root,branches} from "./watch-pace.mjs";
 
 export const monitorModes={
   watch:["First match","71A09","Hex word",0],
@@ -33,23 +34,38 @@ function groups(word,n,max) {
   return list;
 }
 
+// An internal node stores its two child indices. Leaves are ranks 0..122.
+// Read the physical bits at each pass boundary, low bit first. The score
+// is the base-123 integer in Rule30/WatchDeadline.lean.
+export function watchScore(bit){
+  let score=0n,site=1;
+  for(let i=0;i<depth;i++,site+=7){
+    let k=site,node=root;
+    while(node>=base)node=branches[2*(node-base)+bit(k++)];
+    score=score*BigInt(base)+BigInt(node);
+    for(let j=0;j<7;j++)if(bit(site+j)!==((50>>j)&1))
+      return score*BigInt(base)**BigInt(depth-1-i);
+  }
+  return score;
+}
+
 // The detector watches the actual pair at every tick. The word-level
-// comparison and the silent-set certificate are independent checks.
+// comparison and the two permanent-silence certificates are independent.
 function watch(p){
-  const gate=p.mode==="watchgate",limit=gate?52:240;
-  if(!/^[0-9a-f]{1,12}$/i.test(p.word)||gate&&p.word.length!==1)
-    throw Error(gate?"Choose one gate from 0 through F.":"Enter 1 to 12 hexadecimal digits.");
-  const op=parseInt(p.word,16),a=p.state>>1,b=p.state&1;
+  const gate=p.mode==="watchgate",limit=gate?52:1024;
+  if(!/^[0-9a-f]{1,64}$/i.test(p.word)||gate&&p.word.length!==1)
+    throw Error(gate?"Choose one gate from 0 through F.":"Enter 1 to 64 hexadecimal digits.");
+  const op=gate?parseInt(p.word,16):BigInt("0x"+p.word),a=p.state>>1,b=p.state&1;
   const input=gate?data.watchOpcodes[op]|(a<<14)|(b<<15):op;
   const seed=row("00"+little(input,gate?52:4*p.word.length),0,reverse(data.watchWall));
-  const edit=[28,47],sim=packedOrbit(seed,limit,-540,560,flips(p,edit));
-  const switchRun=!gate&&(input===0x882a2||input===0x88aa2);
+  const edit=[28,47],sim=packedOrbit(seed,limit,-540,660,flips(p,edit));
+  const switchRun=!gate&&(input===0x882a2n||input===0x88aa2n);
   const passes=[],events=[],pauses=[];
-  let first=null,locked=null;
+  let first=null,locked=null,stalled=null,prev=null;
   for(let t=0;t<=limit;t++){
     const pair=sim.read(t,0,2);
     if(pair==="01"){
-      check(!(t%4)&&passes.at(-1)?.marked&&locked===null);
+      check(!(t%4)&&passes.at(-1)?.marked&&locked===null&&stalled===null);
       first=t;
       pauses.push(t);
       events.push(point(sim,t,0,2,[0,1],"Hit","First match",
@@ -59,9 +75,18 @@ function watch(p){
     if(t%4)continue;
     check(pair==="00"&&!passes.at(-1)?.marked);
     const low=value(sim.read(t,2,12)),d=low&15,marked=[4,8,12].includes(d);
-    if(data.silent.includes(low))locked??=t;
+    // A diagnostic edit breaks the ordinary orbit. Begin the comparison
+    // again on the edited row, immediately after the tick-28 sample.
+    if(!p.flip||t>=edit[0]){
+      const editing=p.flip&&t===edit[0];
+      const score=watchScore(i=>sim.cell(t,i)^Number(editing&&i===edit[1]));
+      if(prev!==null&&score>=prev)stalled??=t;
+      prev=score;
+      if(!editing&&data.silent.includes(low))locked??=t;
+    }
+    const last=t===limit||(t>=240&&(locked!==null||stalled!==null));
     passes.push({t,d,byte:hex(low&255,2),marked});
-    if(marked||t===locked||t===limit||[0,4,8,20,28,40,56,60,72,80,100,120,124,140,160,180,200,220].includes(t))pauses.push(t);
+    if(marked||t===locked||t===stalled||last||[0,4,8,20,28,40,56,60,72,80,100,120,124,140,160,180,200,220].includes(t))pauses.push(t);
     const sample=(x,n,taps,label,info,role)=>events.push(point(sim,t,x,n,taps,t/4,label,info,role));
     if(gate&&!t){
       sample(16,2,[0,1],"Gate inputs",`Gate ${p.word} reads these two cells. The surrounding program determines which of the four input pairs will eventually report.`,"A · B");
@@ -76,18 +101,22 @@ function watch(p){
         p.flip?"Immediately after this reading only site 47 is inverted. Look for its effect back at the detector.":
         "With input 71A09 these are the two rightmost occupied cells. Try inverting site 47 and compare the low byte at tick 124.","Site 47");
     }else{
-      const label=marked?"Match pending":t===locked?"Silent forever":t===limit?(locked===null?"View ends":"Still silent"):"Read digit "+hex(d);
+      const silent=locked!==null||stalled!==null;
+      const label=marked?"Match pending":t===locked||t===stalled?"Silent forever":last?(silent?"Still silent":"View ends"):"Read digit "+hex(d);
       sample(2,8,[3,2,1,0],label,
         marked?`Digit ${hex(d)} passes the test. Four more physical ticks bring 01 to sites 0 and 1.`:
         t===locked?`The low 12 bits are ${hex(low,3)} in hex. The proof covers all future high bits. No later pass can report.`:
-        t===limit&&locked===null?"There was no hit in the displayed interval. This input has no certificate of permanent silence here.":
+        t===stalled?`Between ticks ${t-4} and ${t} the score did not fall. Every pass leading to a first hit must lower the score. No future pass can report.`:
+        last&&!silent?"There was no hit in the displayed interval. This view has not established permanent silence.":
+        stalled!==null&&locked===null?"A previous pass failed the required score decrease. The word can keep growing, but the alarm stays silent.":
         `The low byte is ${hex(low&255,2)}. Digit ${hex(d)} misses the test. ${locked===null?"The whole word changes together and grows by one hex digit.":"The first digit now alternates between 2 and 5."}`,
         "Low digit");
     }
+    if(last)break;
   }
   if(gate)check((op>>(a+2*b))&1?first===52:locked!==null&&locked<=20);
-  const end=first??limit;
-  const trace=finish(sim,p,events,{span:86,edit,first,locked,passes,checkpoints:pauses,comparison:Math.min(140,end),center:()=>17});
+  const end=events.at(-1).tick;
+  const trace=finish(sim,p,events,{span:86,edit,first,locked,stalled,passes,checkpoints:pauses,comparison:Math.min(140,end),center:()=>17});
   const highlight=trace.regions;
   trace.regions=t=>[[0,2,"pulse"],...highlight(t)];
   return trace;

@@ -577,6 +577,9 @@ async function run() {
     await click("#c-flip");await time(140);await at("#c-live .row span","Silent forever from tick 140");
     await at('[data-pass="124"]',"59");
     await click('.revisit-list a[href*="882A2"]');await time(72);await at("#c-live .row span","Silent forever from tick 72");
+    await setTick(68);await at("#c-live .row span","Silence proved at tick 68");
+    await click('.revisit-list a[href*="7A55B613"]');await time(580);await at("#c-live .row span","First match at tick 580");
+    await click('.revisit-list a[href*="3D2ADB09"]');await time(604);await at("#c-live .row span","Silence proved at tick 604");
     await selectProgram("watchgate",52,"01");await page.selectOption("#c-state","3");await time(52);
     assert.match(await page.textContent("#c-live .row span"),/^Silent forever/);
     await selectProgram("fork",44,"1");await setTick(377);await at("#c-value","0");
@@ -593,7 +596,8 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),194);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),203);
+    assert.match(await page.textContent(".headline"),/4 × 123⁸⁷/);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
