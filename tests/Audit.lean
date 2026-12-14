@@ -9740,6 +9740,7 @@ audit_batch {
 #print axioms HeadEquity.active
 }
 
+audit_batch {
 #print axioms HeadEquity.inhibit
 #print axioms HeadEquity.Engine.suppress
 #print axioms HeadEquity.amplify
@@ -9990,6 +9991,9 @@ audit_batch {
 #print axioms ForwardLanes.writes
 #print axioms ForwardLanes.routes
 #print axioms ForwardLanes.verified0
+}
+
+audit_batch {
 #print axioms ForwardLanes.verified1
 #print axioms ForwardLanes.verified2
 #print axioms ForwardLanes.verified3
@@ -10240,6 +10244,9 @@ audit_batch {
 #print axioms HeadSlots.ordinary
 #print axioms HeadSlots.follow
 #print axioms HeadSlots.fork
+}
+
+audit_batch {
 #print axioms HeadRefund.charged
 #print axioms HeadRefund.scale
 #print axioms HeadRefund.value
@@ -10490,6 +10497,8 @@ audit_batch {
 #print axioms ForwardQuarter.change
 #print axioms ForwardQuarter.get
 #print axioms ForwardQuarter.change_at
+}
+
 #print axioms ForwardQuarter.supported
 #print axioms ForwardQuarter.neighbor
 #print axioms ForwardQuarter.eligible_near
