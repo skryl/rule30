@@ -240,3 +240,5 @@ import Rule30.CompassBand
 import Rule30.TransitTapPhysical
 import Rule30.WatchRayStore
 import Rule30.CompassFourPeriod
+import Rule30.CompassFourRead
+import Rule30.CompassFourEncoding
