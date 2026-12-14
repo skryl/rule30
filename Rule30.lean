@@ -306,3 +306,4 @@ import Rule30.WatchHeadCascadeRepeat
 import Rule30.QuickLibraryPulseDeckStream
 import Rule30.CompassTallyFork
 import Rule30.TransitSweepDemo
+import Rule30.CompassGrayEncoding
