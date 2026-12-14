@@ -304,3 +304,4 @@ import Rule30.WatchHeadCompareCycle
 import Rule30.ForwardCarry
 import Rule30.WatchHeadCascadeRepeat
 import Rule30.QuickLibraryPulseDeckStream
+import Rule30.CompassTallyFork
