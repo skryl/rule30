@@ -24,6 +24,15 @@ would settle the question.
 
 ## What can run repeatedly?
 
+Three experiments isolate different parts of the queue problem.
+The [two-record circuit](../WATCH_HEAD_CHOICE.md) reads a modified
+record on the next sweep, in a fixed alternating order. The
+[traveling pulse](../QUAD_GLIDER.md) preserves an arbitrary unread
+suffix through one scan. The [chain of gates](../FORWARD_CHAIN.md)
+lets the previous answer choose a gate on fresh operands. A single
+queue machine needs all three capabilities, including a way to
+consume the new symbols on later passes.
+
 | Initial row | What Rule 30 does | Limitation |
 | --- | --- | --- |
 | [One changed cell on a period-20 background](../RULER.md) | Visits infinitely many counter digits, each infinitely often. A block carrying each digit controls the next one. | Carries follow a fixed schedule. |

@@ -4,6 +4,18 @@
 
 ## Choosing where to write
 
+**[Change one record and read it back](../WATCH_HEAD_CHOICE.md).**
+Two independent bits start in adjacent cells. Every 32 ticks the
+controller changes one, preserves the other and stores a read in an
+accumulator. The next read uses the changed value. The two addresses
+alternate forever.
+
+**[Send a decision through a tape](../QUAD_GLIDER.md).** Two bits at
+the end of the tape determine whether a pulse travels along it. In
+390 ticks the pulse crosses one record and regenerates itself. Every
+unread record continues its regular motion. A [related bank](../QUAD_HIDDEN.md)
+uses the same storage principle to choose where to start a carry scan.
+
 A [zero test on a field of any width](../WATCH_HEAD_ZERO.md) toggles
 a target if the field is blank and the enable bit is set. The output
 enables the next operation. Every unread field survives. The initial row

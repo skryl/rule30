@@ -16,6 +16,17 @@ are preserved. The operation is always increment. A separate
 into the next while preserving every unread field. Its length is
 specified at initialization.
 
+**The two-record test.** A [32-tick sweep](WATCH_HEAD_CHOICE.md)
+selects a physical cell to change and preserves the other one.
+The next sweep stores the XOR of an accumulator and the modified
+bit. Its selector alternates. A [growing sweep](FORWARD_CHAIN.md)
+lets the preceding answer choose between NAND and OR on independent
+old cells. The operands on each revisit are unchanged. A
+[traveling signal](QUAD_GLIDER.md) processes arbitrarily many records
+under one enable while preserving the entire unread suffix.
+The next step is to use a computed selection on a later sweep that
+can still read a modified record.
+
 **A test on the same register.** The [four-bit program](COMPASS_FOUR.md)
 with key `4111` also drives [an unbounded count](COMPASS_FOUR_COUNTER.md).
 A [stationary seven-cell test](COMPASS_FOUR_ALARM.md) accepts exactly

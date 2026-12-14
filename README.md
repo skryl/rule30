@@ -13,10 +13,10 @@ bit per instruction. All 316 ticks run without outside input.
 [![Rule 30 spells seven characters one bit at a time. Watch the recording.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
 
 **Is Rule 30 Turing universal?** The question is open. One circuit
-[reuses a stored decision](QUAD_SHUTTLE.md) indefinitely. Another can
-[read arbitrarily deep data](WATCH_RAY.md) when prepared for two specific
-histories. We still need a single machine that chooses what to read and
-rewrite as its memory grows.
+[updates two records in turn](WATCH_HEAD_CHOICE.md) and reads each
+change on the next sweep. Another sends a [computed signal through
+arbitrarily many records](QUAD_GLIDER.md). We still need a single
+machine that chooses what to read and rewrite as its memory grows.
 
 ## Reading guide
 

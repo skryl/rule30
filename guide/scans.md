@@ -24,6 +24,11 @@ three-digit code.
 
 ## Which operations can a program supply?
 
+**[Different programs in different records](../QUICK_LIBRARY_TRAIN.md).**
+Each record can run its own gate on two stored bits every 15 ticks.
+Successive results pass one stationary cell. The operands stay the
+same from one round to the next.
+
 [Run a four-bit program](https://rule30.computer/#circuits?demo=growth&mode=fourkey&t=512).
 The key `4111` visits all 16 inputs in turn. Key `0000` preserves the
 input. Every 512 ticks the two spacers and all 48 program cells return
@@ -58,6 +63,13 @@ For example, [all eight gate inputs](../TRANSIT_FRONT.md) occur at
 unboundedly many addresses on every nonempty finite seed with blank
 tails. They recur alongside any chosen values on a finite set of higher
 storage paths. An observer still chooses when to take that sample.
+
+An [instruction sequence](../TRANSIT_INSTRUCTION.md) can prescribe
+whether to use a second operand at each of several different receivers.
+The other parts of the operations remain uncontrolled. A related
+[five-tick register](../TRANSIT_LAG.md) gives a way to recover any
+Boolean predicate by combining observations of one selector. The
+observer performs that final XOR.
 
 ---
 

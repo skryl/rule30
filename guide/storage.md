@@ -4,6 +4,13 @@
 
 ## Adding digits and preserving old results
 
+**[Let an earlier write choose the next gate](../FORWARD_CHAIN.md).**
+Each four-bit record offers two operations. A one from the previous
+record chooses NAND of the first pair. A zero chooses OR of the second.
+The new answer controls the next record. Each sweep revisits the old
+records and adds one. After the last programmed record the remaining
+ones simply invert the incoming decision.
+
 **[Watch a carry return](https://rule30.computer/#circuits?demo=growth&mode=carryscan&t=11).**
 Start from one live cell. Digit 3 is written at tick 11. Follow its
 moving path. The bit changes again at tick 12, then returns to the
@@ -21,6 +28,11 @@ version accepts any integer Y. On input (3, −4) the moving controller
 reaches state (3, 0) at tick 8,192. The nine fixed sites 0 through 8
 then read `111001010` for the only time. The trajectory is predictable
 from the initial rank.
+
+**[Read a signed count in series](../COMPASS_FOUR_SERIAL.md).** One
+column gives the low digits of the count to any precision. A changed
+bit physically selects a gate two addresses deeper. The schedule
+still implements counting.
 
 **[A growing clock and a transducer](../ARITHMETIC.md).** An initial gate
 selects the phase of an unbounded sequence of clock doublings. A separate
