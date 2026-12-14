@@ -180,7 +180,7 @@ private theorem shift (f : Nat → Bool) (q : Op) (k : Nat) :
   | zero => rfl
   | succ k ih => rw [back, ih, back]
 
-private theorem layer_ok (q : Op) (f : Nat → Bool) (n : Nat) :
+theorem layer_ok (q : Op) (f : Nat → Bool) (n : Nat) :
     layer q (List.ofFn fun i : Fin n => f i.val) =
       List.ofFn fun i : Fin n => (back f q i.val).2 := by
   induction n generalizing q f with
