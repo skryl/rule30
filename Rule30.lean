@@ -300,3 +300,4 @@ import Rule30.WatchHeadBalancesDecode
 import Rule30.ForwardReach
 import Rule30.TransitWakeExample
 import Rule30.Quad.GliderTableRun
+import Rule30.WatchHeadCompareCycle
