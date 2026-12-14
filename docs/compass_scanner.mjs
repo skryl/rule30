@@ -78,3 +78,6 @@ export function scannerControl() {
   if(!prepared)prepared=extend("");
   return BigInt("0b"+prepared.slice(0,2634));
 }
+
+// The four write commands share the same counter and two inverse steps.
+export {boot, marker, restore, reverse, sequence, stock};
