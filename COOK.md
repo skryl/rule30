@@ -1,0 +1,90 @@
+# Which words can distinguish a halt?
+
+The [original Rule 110 proof, §4.6](https://content.wolfram.com/sites/13/2023/02/15-1-1.pdf#page=37)
+asks whether an F glider ever appears. In [Cook's compiler, §1](https://arxiv.org/pdf/0906.3248#page=1),
+a spatial word occurs if and only if the simulated Turing machine
+halts. A single cell displaying a time word is another exact signal.
+No one location is prescribed in that statement.
+
+For Rule 30, such a marker would meet the observation requirement
+of our [proof plan](PROOF_PLAN.md). We also accept an exact alarm at
+a preassigned site. A fixed site and a free location are different
+criteria. A false positive elsewhere can spoil the second test while
+leaving the first intact.
+
+**The current [Queue](COMPASS_QUEUE.md) and [Ring](COMPASS_RING.md)
+encoders have no such freely translated marker.** Fix the cyclic tag
+program. Every input produces exactly the same set of finite spatial
+words, and exactly the same set of single-cell time words. The order,
+time and place of occurrence can differ. The proof applies also to
+[Shuttle](COMPASS_SHUTTLE.md) and [Beam](COMPASS_BEAM.md), which
+use Ring's initial rows. It does not apply to Rule 30 in general.
+
+## Recurrence behind a moving boundary
+
+In coordinates moving right at speed one, the update at ray i is
+
+```
+x[i] ← x[i] XOR (x[i+1] OR x[i+2]).
+```
+
+Once the right exterior cycles, each extra ray to its left can at
+most double that period. During a full cycle of the two neighbors a
+bit either returns or toggles. Two cycles always suffice. For a
+period-q right tail the transient takes fewer than 2^q ticks. The
+blank tail cycles from time zero, as does the specific upper board
+used by Ring.
+
+A word at any time and place involves finitely many rays. Choose a
+period p valid for all of them. If the word begins at time t and
+site i after the transient, it begins again at time t+np and site
+i+np for every natural n. The period depends on the occurrence.
+This describes copies of a word. It does not assign a speed to a
+glider.
+
+Two starting phases of this moving trajectory see identical sets
+of words. Starting later might miss an early signal, but a copy
+appears again arbitrarily late. The finite encodings of both queues
+place each input at just such a phase.
+
+* [Cook.Marker.again and phases](Rule30/CookReturn.lean) prove
+  recurrence and invariance under changing the starting phase.
+* [Cook.queue and Cook.ring](Rule30/CookQueue.lean) apply that
+  argument to the two families of Rule 30 seeds.
+* [A moving readout with history](COMPASS_RING_WINDOW.md) gives
+  a separate obstruction for the marked pilot. Even saving every
+  bit of a fixed-width strip moving right at unit speed does not
+  distinguish all inputs.
+
+## Checking an infinite row
+
+[Cook.Marker](Rule30/Cook.lean) specifies both word orientations.
+[Cook.Marker.correct](Rule30/CookSearch.lean) removes the infinite
+search over space at any given start tick. For patch start a, length
+L, period lengths p and q, word length n and start tick t, it
+suffices to try every integer in the inclusive interval
+
+```
+[a − t − n − p, a + L + t + n + q].
+```
+
+Outside this region a whole period can be added or subtracted while
+leaving every sample unchanged, including later samples of a temporal
+word. [Cook.Simulation.correct and Cook.pass](Rule30/Cook.lean)
+give conditional reductions. They require an actual invariant,
+progress, a final report and the exclusion of false alarms. They
+do not establish the existence of a universal Rule 30 layout.
+
+## Reproduce
+
+```sh
+lake build Rule30.CookSearch Rule30.CookQueue
+python3 -m unittest discover -s tests -p 'test_cook.py'
+python3 cook.py 1 01101001101000 256
+python3 cook.py 1 110101010111111 256 --temporal
+```
+
+Cook's particular Rule 110 words both occur even in the ordinary
+single-one Rule 30 example, at starting ticks 73 and 199. The tests
+check the cells with the independent runner. The command line's
+time limit applies only to that replay.
