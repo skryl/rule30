@@ -296,3 +296,4 @@ import Rule30.MotorTripleEdit
 import Rule30.WatchHeadSplitExample
 import Rule30.CompassPulseEncoding
 import Rule30.QuickLibraryPulseLoopArchive
+import Rule30.WatchHeadBalancesDecode
