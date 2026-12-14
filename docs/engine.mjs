@@ -35,19 +35,28 @@ export function get(seed, site) {
 }
 
 // Store the whole dependency cone, dropping the two unsupported edges each
-// tick. No register operation or UI callback can write to the running orbit.
-export function evolve(seed, end, min, max) {
+// tick. For a diagnostic copy only, pass a fixed map of after-sample flips.
+// No register operation or UI callback can write to the running orbit.
+export function evolve(seed, end, min, max, flips) {
   const origin = min - end;
   const initial = Uint8Array.from({length: max - min + 1 + 2 * end}, (_, i) => get(seed, origin+i));
   const rows = [initial];
   for (let t = 1; t <= end; ++t) {
-    const prev = rows[t-1], next = new Uint8Array(prev.length - 2);
+    let prev = rows[t-1];
+    const flip = flips?.get(t-1);
+    if (flip !== undefined) {
+      const index = flip - origin - (t-1);
+      if (index < 0 || index >= prev.length) throw new Error("Flip outside cone");
+      prev = prev.slice();
+      prev[index] ^= 1;
+    }
+    const next = new Uint8Array(prev.length - 2);
     for (let i = 0; i < next.length; ++i) next[i] = prev[i] ^ (prev[i+1] | prev[i+2]);
     rows.push(next);
   }
   const cell = (t, x) => rows[t][x-origin-t];
   const read = (t, x, length) => rows[t].subarray(x-origin-t, x-origin-t+length).join("");
-  return {seed, end, cell, read, origin, rows};
+  return {seed, end, cell, read, origin, rows, flips};
 }
 
 const reverse = s => [...s].reverse().join("");

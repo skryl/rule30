@@ -7,7 +7,8 @@
 [![The Rule 30 computer writing RULE 30 one bit per instruction. Click to play the full recording.](docs/rule30-demo.gif)](https://skryl.github.io/rule30/rule30-demo.mp4)
 
 [Explore all 16 instructions](https://skryl.github.io/rule30/#instructions) ·
-[Try seven experiments](https://skryl.github.io/rule30/#experiments) ·
+[Try the other circuits](https://skryl.github.io/rule30/#experiments) ·
+[Run the feedback queue](https://skryl.github.io/rule30/#feedback) ·
 [Follow the proof checklist](https://skryl.github.io/rule30/#proof)
 
 **Rule 30 can run a finite program on two bits. Turing universality remains open.**
@@ -193,6 +194,7 @@ Rows are functions from the integers to bits. The local update is
 | [Commands](Rule30/Commands.lean) | A compiler for any finite sequence of pairs of control bits, with one-bit folds and a fixed periodic exterior. |
 | [Register](Rule30/Register.lean) and [Nand](Rule30/Nand.lean) | All 16 Boolean gates, composable register instructions, arbitrary finite NAND folds and final carrier readout. |
 | [Print](Rule30/Print.lean) and [RegisterPower](Rule30/RegisterPower.lean) | The 56-bit physical transcript, 28 distinct final-state effects, counting modulo four and the unary modulo-three exclusion. |
+| [FixedQueue](Rule30/FixedQueue.lean) | Fixed-site NAND queue samples, controlled flips and failures beyond the fitted horizon for queue lengths 2, 3 and 4. Length 4 uses an XOR reader. |
 | [Toffoli](Rule30/Toffoli.lean) | Two ticks apply controlled-controlled-NOT to three data bits and preserve both controls. |
 | [Carrier](Rule30/Carrier.lean) | A left-moving bit, two independent inputs, and an AND and persistent NAND gate. Run `python3 carrier.py` to rediscover the background. |
 | [Reader](Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |

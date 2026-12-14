@@ -2,6 +2,8 @@ import {program, PRINT, GATES, INPUTS, expected, experiment} from "./engine.mjs"
 import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.mjs";
 import {roadmap, experiments, proof, programRevision} from "./research.mjs";
 
+import {feedback} from "./feedback.mjs";
+
 const modal=$("#modal"),main=$("#content");
 const defaults=[
   ["Print “RULE 30”",PRINT,"11"],
@@ -42,8 +44,8 @@ function share(hash) {
   const url=location.href.split("#")[0]+hash;
   navigator.clipboard?.writeText(url).then(()=>notice("Link copied with the current input and tick.")).catch(fallback)??fallback();
   function fallback(){
-    dialog("Share this run",'<label>Copy the link<input id="copy" readonly></label>');
-    $("#copy").value=url;$("#copy").select();
+    dialog("Share this run",'<label>Copy the link<input id="copy-link" readonly></label>');
+    $("#copy-link").value=url;$("#copy-link").select();
   }
 }
 const shareButton='<button class="outline" id="share">'+icon("link",17)+'Share</button>';
@@ -111,7 +113,7 @@ function layout(s) {
       proof("Register","Register.computer")+proof("Commands","Commands.restore")+'</details>'+
       '<details><summary>Who stores the output?</summary><p>The program encodes a sequence of results. The page records B at each instruction boundary, taking the first bit of each byte as most significant. The register cannot consult that history.</p>'+
       '<p>In the print example, try changing A. The first character changes. Instruction 8 clears both bits, so later characters stay the same.</p>'+proof("Print","Serial.message",programRevision,56)+'</details></section></div>'+
-      '<div class="next"><div><h2>Can this run any program?</h2><p>Four register states and a fixed command stream give finite control. A writable queue on the same orbit remains an open problem.</p></div><a class="outline" href="#proof">See proof progress '+icon("arrow")+'</a></div>';
+      '<div class="next"><div><h2>Can this run any program?</h2><p>Four register states and a fixed command stream give finite control. A separate <a class="source" href="#feedback">feedback experiment</a> reads its own writes for three rotations. Unbounded storage remains open.</p></div><a class="outline" href="#proof">See proof progress '+icon("arrow")+'</a></div>';
 }
 function chunk(value) {
   const c=parseInt(value,2);
@@ -259,7 +261,7 @@ function gallery(params) {
   let gate=Number(params.get("gate")??6),s;
   try {s=experiment(key,input,gate);}catch(e){input=demo.bits;gate=6;s=experiment(key,input,gate);notice(e.message);}
   main.innerHTML=intro("Experiments","Explore separate Rule 30 constructions. Each has its own initial row and reader.",shareButton)+
-    '<div class="experiment-links">'+Object.entries(experiments).map(([k,m])=>'<a href="#experiments?demo='+k+'" '+(k===key?'aria-current="true"':'')+'>'+m.title+'</a>').join("")+'</div>'+
+    '<div class="experiment-links">'+Object.entries(experiments).map(([k,m])=>'<a href="#experiments?demo='+k+'" '+(k===key?'aria-current="true"':'')+'>'+m.title+'</a>').join("")+'<a href="#feedback">Feedback queue →</a></div>'+
     '<section class="bench demo"><div class="bar"><h2>'+demo.title+'</h2><form id="demo-input" class="row">'+
     (key==="unary"?'<label class="preset"><select id="fold" aria-label="Fold gate">'+GATES.map((g,i)=>'<option value="'+i+'" '+(i===gate?"selected":"")+'>'+g.hex+' · '+g.name+'</option>').join("")+'</select>'+icon("down",14)+'</label>':"")+
     '<label for="bits">'+(demo.label??"Input")+'</label><input id="bits" inputmode="numeric" maxlength="64" autocomplete="off" value="'+input+'"><button class="outline">Load</button></form></div>'+
@@ -280,18 +282,35 @@ function gallery(params) {
   if(params.has("t"))player.seek(+params.get("t")||0);else if(!reduceMotion.matches)player.play();
 }
 
-let current;
+let current,templates;
+async function loadFeedback(params) {
+  const url=location.href;
+  try {
+    if(!templates){
+      main.innerHTML='<p class="intro" role="status">Loading the queue templates…</p>';
+      const result=await fetch(new URL("./queues.json",import.meta.url));
+      if(!result.ok)throw new Error("Queue data unavailable");
+      templates=await result.json();
+    }
+    if(location.href!==url)return;
+    player=feedback({main,templates,params,go,share,navTo,shareButton,intro});
+  } catch(error) {
+    if(location.href!==url)return;
+    main.innerHTML='<div class="intro"><p role="alert">Could not load the queue. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30/blob/main/FEEDBACK.md">Read the experiment →</a></div>';
+    console.error(error);
+  }
+}
 function route() {
   if (location.hash==="#content") {main.focus();return;}
   player?.dispose();player=null;modal.close();
   const [slug,query]=location.hash.slice(1).split("?");
-  const page=["simulator","instructions","experiments","proof"].includes(slug)?slug:"simulator";
+  const page=["simulator","instructions","experiments","feedback","proof"].includes(slug)?slug:"simulator";
   const params=new URLSearchParams(query);
   const active=$('nav a[href="#'+page+'"]');
   for (const a of $$("nav a")) if(a===active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   document.title="Rule 30 Lab · "+active.textContent;
   if(page==="proof")main.innerHTML=roadmap();
-  else ({simulator,instructions,experiments:gallery})[page](params);
+  else ({simulator,instructions,experiments:gallery,feedback:loadFeedback})[page](params);
   if(page!==current)window.scrollTo(0,0);
   current=page;
 }

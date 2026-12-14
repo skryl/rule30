@@ -192,8 +192,12 @@ export class Player {
     this.inspected={t,site};
     const text=$(".inspect");
     text.hidden=false;
-    const [a,b,c]=t?Array.from(this.sim.read(t-1,site-1,3)):[];
-    text.textContent="t "+t+" · site "+site+"    "+(t?a+" XOR ("+b+" OR "+c+") = ":"seed = ")+this.sim.cell(t,site);
+    const parents=t?Array.from(this.sim.read(t-1,site-1,3)):[];
+    const flip=this.sim.flips?.get(t-1);
+    const changed=flip!==undefined&&Math.abs(flip-site)<=1;
+    if(changed)parents[flip-site+1]^=1;
+    const [a,b,c]=parents;
+    text.textContent="t "+t+" · site "+site+"    "+(t?a+" XOR ("+b+" OR "+c+") = ":"seed = ")+this.sim.cell(t,site)+(changed?" · after flip":"");
     text.style.top=t<this.layout.first+this.layout.count/2?"auto":"8px";
     text.style.bottom=t<this.layout.first+this.layout.count/2?"8px":"auto";
     this.draw();

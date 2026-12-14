@@ -1,5 +1,7 @@
 // Run with node tests/site.mjs from the repository root. No browser required.
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {queue, branches} from "../docs/queue.mjs";
 import { spawnSync } from "node:child_process";
 import { GATES, INPUTS, PRINT, program, experiment } from "../docs/engine.mjs";
 
@@ -85,3 +87,33 @@ const result=spawnSync(process.env.PYTHON??"python3",["tests/site_reference.py"]
 if(result.error)throw result.error;
 assert.equal(result.status,0,result.stderr);
 console.log(result.stdout.trim());
+
+// Compare each ordinary and diagnostic run (including the first sample
+// outside the advertised horizon) to the independent Python replay.
+const templates=JSON.parse(readFileSync(new URL("../docs/queues.json",import.meta.url)));
+const expected=spawnSync(process.env.PYTHON??"python3",["-c",[
+  "import json, stationary",
+  "for p in stationary.fixtures():",
+  "    for bits, flags in p.cases():",
+  "        print(json.dumps([p.n, bits, flags, list(p.replay(bits, flags, extra=1))]))"
+].join("\n")],{encoding:"utf8"});
+assert.equal(expected.status,0,expected.stderr);
+const checks=expected.stdout.trim().split("\n").map(line=>JSON.parse(line));
+let total=0;
+for(const [n,input,flags,reference] of checks) {
+  const fixture=templates.find(p=>p.n===n);
+  const s=queue(fixture,input,flags);
+  assert.deepEqual(s.events.map(({raw,second,...e})=>e),reference);
+  total+=reference.length-1;
+  for (const [t,j] of s.flips) {
+    const [a,b,c]=[j-1,j,j+1].map(x=>s.cell(t,x));
+    assert.equal(s.cell(t+1,j),a^((1-b)|c));
+  }
+  if (s.separation&&input.slice(1)==="1111") {
+    for(const [step,j] of [[1,n],[n,1],[n+1,n]])assert.equal(s.events[step].second[j],"0");
+  }
+}
+assert.equal(total,854);
+assert.throws(()=>queue(templates[1],"0100",1));
+assert.deepEqual(branches(templates[0],"101"),[0,1]);
+console.log("All "+checks.length+" queue traces match Python at "+total+" verified checkpoints and the extra samples");

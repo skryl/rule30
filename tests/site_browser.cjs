@@ -8,7 +8,7 @@ const path=require("node:path");
 
 function serve() {
   const root=path.resolve(__dirname,"../docs");
-  const mime={".html":"text/html",".mjs":"text/javascript",".css":"text/css",".woff2":"font/woff2",".svg":"image/svg+xml"};
+  const mime={".json":"application/json",".html":"text/html",".mjs":"text/javascript",".css":"text/css",".woff2":"font/woff2",".svg":"image/svg+xml"};
   return http.createServer((req,res)=>{
     const name=new URL(req.url,"http://localhost").pathname;
     const file=path.resolve(root,name.slice(8)||"index.html");
@@ -101,8 +101,29 @@ async function run() {
       if(name==="counter") assert((await page.textContent("#read-value")).endsWith("/ 7"));
       else await at("#read-value",value);
     }
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),7);
-    const routes=["simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215","proof"];
+    await click('nav a[href="#feedback"]');
+    await page.waitForSelector("#observed");
+    await at("#read-raw","Direct read · 111");
+    await action("next");await time(192);await at("#read-raw","Direct read · 110");
+    await click('.jump[data-sample="2"]');await time(384);await at("#read-raw","Direct read · 100");
+    await page.selectOption("#copy","1");await at("#read-raw","Direct read · 110");await time(384);
+    await action("next");await at("#read-raw","Direct read · 100");
+    await page.selectOption("#copy","3");await at("#read-raw","Direct read · 001");await time(576);
+    await click("#share");
+    const copied=await page.evaluate(()=>navigator.clipboard.readText());
+    assert(copied.endsWith("#feedback?n=2&bits=111&flip=3&strip=0&t=576"));
+    await click("#limit");await time(1344);await at("#queue-match","≠ Expected 0 | 11");
+    await page.selectOption("#size","3");await at("#end","2250");
+    await click("#limit");await time(2250);await at("#queue-match","≠ Expected 0 | 111");
+    await page.selectOption("#size","4");await at("#end","2990");await at("#read-raw","11111 ⊕ 00000 = 11111");
+    await page.selectOption("#strip","1");await at("#read-sites","6074 · 6097 · 6120 · 6143 · 6166");
+    await page.selectOption("#initial","01010");await at("#read-raw","01010 ⊕ 00000 = 01010");
+    assert.equal(await page.locator("#copy option").count(),1);
+    await click("#limit");await time(2990);await at("#queue-match","≠ Expected 0 | 1111");
+    await page.goto(copied);await time(576);await at("#read-raw","Direct read · 001");
+    await page.goto(base+"#feedback?n=4&bits=invalid&flip=40");await at("#read-raw","11111 ⊕ 00000 = 11111");
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),8);
+    const routes=["simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215","feedback?n=4&flip=3&t=230&strip=1","proof"];
     for (const width of [320,390,680,768,1024,1440]) {
       await page.setViewportSize({width,height:820});
       for(const hash of routes) {
@@ -110,7 +131,7 @@ async function run() {
         await page.waitForFunction(slug=>document.querySelector("nav [aria-current]").hash==="#"+slug,hash.split("?")[0]);
         await page.evaluate(()=>document.fonts.ready);
         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
         assert.deepEqual(spill,[],width+" "+hash+" horizontal overflow "+JSON.stringify(spill));
       }
     }
@@ -121,7 +142,7 @@ async function run() {
     await time(316);
     await at("#letters","RULE 30");
     assert.deepEqual(errors,[]);
-    console.log("Chromium passed all 64 gate cases, program playback, keyboard, editing, shared URL, experiments and six viewport widths at "+base);
+    console.log("Chromium passed all 64 gate cases, program playback, keyboard, editing, shared URL, experiments, feedback and six viewport widths at "+base);
   } finally {
     await browser.close();
     server?.close();

@@ -20,7 +20,7 @@
   pdftitle={A two-bit computer in Rule 30},pdfauthor={Rule 30 Lab},
   pdfsubject={A finite program compiler, register semantics, and checked limits}}
 \newcommand{\repo}{https://github.com/skryl/rule30}
-\newcommand{\rev}{e6bf15445ec95d8a9d002dd9975da1c409c8a382}
+\newcommand{\rev}{2e047bbcde1ccc6d5cd662333e0be10f1a266532}
 \newcommand{\site}{https://skryl.github.io/rule30/}
 \newcommand{\code}[1]{{\ttfamily #1}}
 \newcommand{\source}[2]{\href{\repo/blob/\rev/Rule30/#1.lean}{\code{#2}}}
@@ -35,9 +35,9 @@
 \newcommand{\footfield}[1]{\scriptsize\color{graytext}\ttfamily #1}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footfield{RULE 30 LAB\ \ / \ \ TECHNICAL PAPER 01}}
-\fancyhead[R]{\footfield{14 DEC 2026\ \ / \ \ v1.0}}
+\fancyhead[R]{\footfield{14 DEC 2026\ \ / \ \ v1.1}}
 \fancyfoot[L]{\footfield{\href{\site}{skryl.github.io/rule30/}}}
-\fancyfoot[R]{\footfield{REGISTER\quad\thepage\ / 7}}
+\fancyfoot[R]{\footfield{REGISTER\quad\thepage\ / 8}}
 \renewcommand{\headrulewidth}{.45pt}
 \renewcommand{\arraystretch}{1.25}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.1}
@@ -64,7 +64,7 @@ The worked example executes 56 instructions in 316 ticks. A reader samples one b
 \aside{\textbf{Scope.} The program is fixed before execution. The register has four states and no way to rewrite its incoming commands. Turing universality of Rule 30 remains open.}
 \evidence{\href{\site}{Run the simulator}\quad $\cdot$ \quad
 \href{\site rule30-demo.mp4}{Watch the recording}\quad $\cdot$ \quad
-\href{\repo/tree/\rev}{Inspect the proofs at \code{e6bf154}}}
+\href{\repo/tree/\rev}{Inspect the proofs at \code{2e047bb}}}
 
 \chapter{01}{PHYSICAL MODEL}{Eight cells hold two bits}
 A configuration $x_t$ assigns one bit to every integer site at tick $t$. The next row is computed in parallel. Each site uses its left neighbor, itself and its right neighbor.
@@ -217,7 +217,7 @@ One target is to pop the first bit $a$ of a queue, remember $a$ and append a bit
   (r,\ a::w)\quad\longmapsto\quad
   \bigl(a,\ w\mathbin{+\!\!+}[\neg(r\land a)]\bigr).
 \]
-The appended bit must later reach the reader and influence another write. Use one fixed decoding rule and one uninterrupted trajectory. A bounded experiment on several rotations could demonstrate the mechanism. A universal machine also needs storage that can grow without a fixed bound.
+The appended bit must later reach the reader and influence another write. Use one fixed decoding rule and one uninterrupted trajectory. The next page gives a construction for three rotations. Universality also requires unbounded storage.
 
 \sectiontitle{The intended theorem}
 Fix one universal source machine $U$. Seek two fixed periodic backgrounds, an effective finite-patch encoder $E$ and a fixed detector $H$ on an interval $I$ such that, for every input $y$,
@@ -228,7 +228,45 @@ Fix one universal source machine $U$. Seek two fixed periodic backgrounds, an ef
 where $F$ denotes one Rule 30 step. The project reduces cyclic tag computation to padded whole-tape passes. It still needs a concrete Rule 30 representation, a computable clock, a full decoder and an invariant ruling out premature reports at every tick. The planned universal source theorem is external to this Lean development.
 
 \sectiontitle{Reproduce and follow the research}
-Check out \href{\repo/tree/\rev}{revision \code{e6bf154}}, use the pinned Lean 4.19.0 toolchain and install the Python requirements. Run \code{make check} for proofs and reference tests, then \code{make site-browser} with Node, Playwright and Chromium for the browser replay. See the \href{\repo/blob/\rev/PROOF_PLAN.md}{proof plan and source references} and \href{https://arxiv.org/abs/0906.3248}{Cook's Rule 110 comparison}.
+Check out \href{\repo/tree/\rev}{revision \code{2e047bb}}, use the pinned Lean 4.19.0 toolchain and install the Python requirements. Run \code{make check} for proofs and reference tests, then \code{make site-browser} with Node, Playwright and Chromium for the browser replay. See the \href{\repo/blob/\rev/PROOF_PLAN.md}{proof plan and source references} and \href{https://arxiv.org/abs/0906.3248}{Cook's Rule 110 comparison}.
 \evidence{\source{Nand}{Nand.output}\quad
 \source{Plan/Pass}{Construction.correct}\quad\href{\site\#proof}{Live proof checklist}}
+\chapter{07}{FEEDBACK EXPERIMENT}{Does a written bit come back?}
+In a separate construction, the register and the head stay at fixed sites. A shared initial template works for every input of a given size. Only designated input cells vary. All other cells in the template are fixed and both exteriors are zero. The ordinary experiment takes one uninterrupted Rule 30 trajectory.
+
+\begin{center}
+\begin{tabular}{@{}r r l r r@{}}
+\toprule
+Queue & Inputs & Reader sites & Ticks per step & Steps \\
+\midrule
+2 bits & 8 & $0,24,48$ & 192 & 6\\
+3 bits & 16 & $0,25,50,75$ & 225 & 9\\
+4 bits & 32 & $0,23,46,69,92$ and second set & 230 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two readers sample single cells. The four-bit reader takes the XOR of each cell with another cell 6,074 sites to its right. A second copy of each input is present one cell to the right of the corresponding secondary probe. The reader contributes an operation in this case.
+
+\sectiontitle{A controlled test on two queue bits}
+Start with register 1 and queue \code{11}. Sample the tail, the head and then the tail again. On separate copies, flip the first write or its later read just after sampling. Each flip affects one physical cell, leaving all other cells untouched.
+
+\begin{center}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+ & First write & Return to head & Next write\\[-1pt]
+ & \small $t=192,\ i=48$ & \small $t=384,\ i=24$ & \small $t=576,\ i=48$\\
+\midrule
+Ordinary run & 0 & 0 & 1\\
+Flip first write & 0 & 1 & 0\\
+Flip head & 0 & 0 & 0\\
+Flip both & 0 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For an all-ones queue and either starting register $r$, write $u$ and $v$ for the two flip flags. All three sizes give $\neg r$, $(\neg r)\oplus u$ and $r\oplus u\oplus v$. Even in the paired test these three observations hold on the primary strip alone. This demonstrates causal dependence in the tested contexts. It leaves open whether other configurations have the same behavior.
+
+\aside{\textbf{Where the construction stops.} The initial constants were chosen by fitting a finite family of truth tables, one sample after another. Keep the row unchanged and take one more step. On the all-zero input, the two-bit queue reads \code{101} instead of \code{011} at tick 1,344. The other two sizes also fail on the next sample. Repetition without extending the seed remains open.}
+
+\evidence{\source{FixedQueue}{FixedQueue.two\_orbit}\quad\source{FixedQueue}{causal\_three}\quad\source{FixedQueue}{four\_limit}\quad\href{\site\#feedback}{Replay the test}}
 \end{document}
