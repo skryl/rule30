@@ -368,3 +368,4 @@ import Rule30.CompassRingRecover
 import Rule30.CompassRingFilter
 import Rule30.CompassQueueAlarm
 import Rule30.CookClock
+import Rule30.CompassPilotDirect
