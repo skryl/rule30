@@ -21,6 +21,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
 | Indefinite one-bit write and reread after a conditional load | [Checked in Lean](LOOP.md), moving one cell left per three ticks |
 | Three rotations of a NAND queue with fixed readers | [Checked in Lean](FEEDBACK.md) for lengths 2 and 3, plus length 4 with an XOR reader |
+| Bounds on pair alarms, edge readers, the NAND recurrence and exact two-neighbor tile arrays | [Checked in Lean](BOUNDS.md) |
 | Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
 
 ## 1. Fix the theorem and the source

@@ -9,6 +9,12 @@ and no new commands enter during a run.
 This is a different encoding from the [programmable register](REGISTER.md).
 There is no instruction that transfers data between the two constructions.
 
+**Why change the update rule?** Even if this particular queue ran forever,
+[its exact cycle lengths](BOUNDS.md#the-nand-queue-has-short-cycles-even-if-it-runs-forever)
+would be divisors greater than one of $2n+1$ for $n$ queue bits. The
+experiment tests physical feedback. The larger goal needs a richer way
+to process the data.
+
 ## The test
 
 Take a register bit `r`, a queue head `a` and the rest of the queue `w`.

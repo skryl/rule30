@@ -56,6 +56,12 @@ diagnostic copies. The templates were fitted to a finite horizon. Each fails
 on the very next update for the all-zero input. The [research plan](PROOF_PLAN.md)
 explains the missing step of keeping the queue working indefinitely.
 
+**What would a longer queue buy us?** Even a perfect implementation of
+this particular NAND update would cycle in at most $2n+1$ steps once it
+settles, for $n$ queue bits. [Four proved limits](BOUNDS.md) explain why
+we also study new update rules, moving readers and less restrictive ways
+to encode a tape.
+
 ## Constructions and research results
 
 **[A programmable two-bit register](REGISTER.md).** Rule 30 can
