@@ -70,3 +70,4 @@ import Rule30.ActionTiming
 import Rule30.Controlled
 import Rule30.PhaseCompact
 import Rule30.ArithmeticRuler
+import Rule30.Crossing.Parallel
