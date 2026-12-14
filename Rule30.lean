@@ -366,3 +366,4 @@ import Rule30.ForwardQueue
 import Rule30.TransitTimedRing
 import Rule30.CompassRingRecover
 import Rule30.CompassRingFilter
+import Rule30.CompassQueueAlarm
