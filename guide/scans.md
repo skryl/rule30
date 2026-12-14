@@ -17,6 +17,19 @@ operands.
 
 ## Which operations can a program supply?
 
+[Run a four-bit program](https://rule30.computer/#circuits?demo=growth&mode=fourkey&t=512).
+The key `4111` visits all 16 inputs in turn. Key `0000` preserves the
+input. Every 512 ticks the two spacers and all 48 program cells return
+on their moving paths. The [compiler](../COMPASS_FOUR.md) covers all
+32,768 reversible operations in this layout, with a fixed dependency
+order on the four bits.
+
+Why leave two gaps? The [spacing proof](../TRANSIT_FACTORS.md) shows
+that a six-site span is necessary to cover all these operations with
+one common duration. On four consecutive cells, a smaller
+[4,096-operation library](../TRANSIT_RETURN.md) has a sharp worst-case
+duration of 64 ticks.
+
 **[8,192 actions on four cells](../ACTIONS.md).** One fixed 26-bit program
 visits every map that freely supplied boundary signals can induce on a
 four-cell strip. All 16 inputs use the same schedule. The observer chooses

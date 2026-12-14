@@ -8,10 +8,10 @@ for the results that have moved into the main library and theorem audit.
 
 | Directory | Research and verified results |
 | --- | --- |
-| [autonomous](autonomous/) | Repeated rightward readers, the loading and return paths, and the `watch_head.py` replay |
-| [cross-control](cross-control/) | Merging the two shuttle choices onto a common return path, plus funnel gate searches and replays |
-| [forward](forward/) | State and transition searches and the two-register construction in `ready15` |
-| [reversible](reversible/) | Branches, factor encodings and which transformations can occur on a single physical orbit |
+| [autonomous](autonomous/) | [Zero tests](../WATCH_HEAD_ZERO.md), [recurring carry scans](../WATCH_HEAD_CONTACT.md) and reader searches |
+| [cross-control](cross-control/) | [Merging the shuttle choices](../QUAD_SHUTTLE_JOIN.md) and [a 368-tick selector](../QUAD_FUNNEL.md) |
+| [forward](forward/) | [Two writable outputs](../DUAL.md) and [repeated gates on a growing array](../FORWARD_ARRAY.md) |
+| [reversible](reversible/) | [Register actions on return](../TRANSIT_FACTORS.md) and [optimal four-cell programs](../TRANSIT_RETURN.md) |
 | [sections](sections/) | [All 32,768 four-bit programs](../COMPASS_FOUR.md), a proof of repeatability and the matching upper bound |
 | [stationary](stationary/) | Stationary register operations, the QuickLibrary modules and longer alarm searches |
 | [simulator](simulator/) | The reference encoders have been integrated in [storage_reference.py](../tests/storage_reference.py) |

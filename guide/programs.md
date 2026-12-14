@@ -92,6 +92,12 @@ An AVX-512 replay verified all 256 transitions on all four input states.
 
 ## What the state can store
 
+The [two-output compiler](../DUAL.md) accepts a finite sequence of
+arbitrary maps of a pair of bits. Each command writes both results
+back for the next command. When the program ends, a fixed NAND
+recurrence takes over. The [expanding array](../FORWARD_ARRAY.md)
+runs a growing number of old gates again at scheduled visits.
+
 The [two-bit machine](../WATCH_DUET.md) reuses a fixed amount of state.
 A separate [growing register](../QUAD_COMMAND_PAIR.md) recovers two old
 inputs after resets and uses them in five gates. Other verified results

@@ -4,6 +4,11 @@
 
 ## Choosing where to write
 
+A [zero test on a field of any width](../WATCH_HEAD_ZERO.md) toggles
+a target if the field is blank and the enable bit is set. The output
+enables the next operation. Every unread field survives. The initial row
+specifies how many such operations the chain contains.
+
 [Watch two banks interact](https://rule30.computer/#circuits?demo=storage&mode=banks&t=8192).
 X0 became 1 at tick 4,096, so the second write goes to Y1. Click
 **Flip one cell** to see what would have happened if X0 had been 0.

@@ -7,12 +7,34 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
+**Memory that is read and rewritten.** On one orbit a
+[carry scan](WATCH_HEAD_CONTACT.md) reaches an unbounded sequence
+of addresses. It reads each visited digit, rewrites it and recovers the
+written value at the next visit. The logical digits above the carry
+are preserved. The operation is always increment. A separate
+[zero-test chain](WATCH_HEAD_ZERO.md) passes the result of one gate
+into the next while preserving every unread field. Its length is
+specified at initialization.
+
+**A test on the same register.** The [four-bit program](COMPASS_FOUR.md)
+with key `4111` also drives [an unbounded count](COMPASS_FOUR_COUNTER.md).
+A [stationary seven-cell test](COMPASS_FOUR_ALARM.md) accepts exactly
+the positive initial counts at X = 1. First hits have no uniform time
+bound. This predicate accepts multiple patterns. It tests the initial
+count only. An instruction that tests the updated count and chooses
+the next memory operation is still missing.
+
 **Next test for feedback.** The [2,270-tick loop](QUAD_SHUTTLE.md)
 now proves a store, reset, reload and NOR on every visit. The answer
 becomes the next stored decision. On the first selection we can name
 the logical operands. Later visits still take their data from raw cells
 of the evolving row. Track which logical records those cells represent
 and show that an update preserves the other records on every cycle.
+Both initial choices now [return to a common gate](QUAD_SHUTTLE_JOIN.md).
+A shorter [368-tick selector](QUAD_FUNNEL.md) reads a fresh record
+on every visit and retains a recoverable history. Show how a later
+selector could itself address that history. Recovering it externally
+only demonstrates that the information is still there.
 
 The [four transfers](QUAD_COMMAND_RELAY.md) test preservation in
 initially blank space. A different [reader](WATCH_RAY.md) distinguishes

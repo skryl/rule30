@@ -13,6 +13,12 @@ Rows are functions from the integers to bits. The local update is
 
 | Lean module | Theorems and scope |
 | --- | --- |
+| [Four-bit compiler](../Rule30/CompassFourProgram.lean) and [converse](../Rule30/CompassFourComplete.lean) | Exactly 32,768 operations in the four-ray layout with two spacers. |
+| [Counter](../Rule30/CompassFourRead.lean) and [fixed test](../Rule30/CompassFourAlarm.lean) | Reconstruct the register at arbitrary precision. With a period-seven left tail, test positivity of the initial count. |
+| [Zero tests](../Rule30/WatchHeadChain.lean) and [carries](../Rule30/WatchHeadCarry.lean) | A finite chain preserves unread fields. A separate carry scan reuses a written value at every digit. |
+| [Two outputs](../Rule30/Dual.lean) and [expanding array](../Rule30/ForwardArray.lean) | Write both bits in a finite program. On another layout every old register runs again alongside a fresh register. |
+| [Spacers](../Rule30/TransitPinFour.lean) and [minimum time](../Rule30/TransitReturnMinimum.lean) | Minimum span for full four-bit triangular logic and a sharp 64-tick worst case for a smaller library on adjacent bits. |
+| [Shuttle join](../Rule30/Quad/ShuttleCommon.lean) and [growing history](../Rule30/Quad/FunnelMemory.lean) | A common gate after a choice of sources. An independent 368-tick loop preserves recoverable old words. |
 | [Front](../Rule30/Front.lean) | A rightmost difference moves right one site per tick. A localized glider recurring against the same shifted background has that speed. Exact injective block simulation of an erasing automaton is impossible. |
 | [Locality](../Rule30/Locality.lean) | The light cone gives a linear delay lower bound when a head change must modify a distant end marker in a literal queue. Fixed-time updates with fixed displacement fail under these assumptions. |
 | [Cascade](../Rule30/Cascade.lean) | In coordinates `y(j,t) = x(offset+t-j,t)`, each cell toggles when either predecessor is high. For a periodic right tail of period q, any event on the first n cells in this frame occurs, if ever, before tick 2^(q+n). A blank right tail improves the bound to 2^n. A stationary observer falls outside this argument. |

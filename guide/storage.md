@@ -4,6 +4,18 @@
 
 ## Adding digits and preserving old results
 
+**[Watch a carry return](https://rule30.computer/#circuits?demo=growth&mode=carryscan&t=11).**
+Start from one live cell. Digit 3 is written at tick 11. Follow its
+moving path. The bit changes again at tick 12, then returns to the
+written value for the next read at tick 16. The [carry proof](../WATCH_HEAD_CONTACT.md)
+handles all digits and visits. Each scan increments the count.
+
+**[Test the starting count](https://rule30.computer/#circuits?demo=growth&mode=walltest&t=6).**
+A [growing register](../COMPASS_FOUR_COUNTER.md) starts in state X = 1.
+Try Y = 0, 4, 8 and 16. A [fixed observer](../COMPASS_FOUR_ALARM.md)
+reports positive inputs at ticks 2, 6 and 9 respectively. The zero
+input stays silent forever, even as the count increases.
+
 **[A growing clock and a transducer](../ARITHMETIC.md).** An initial gate
 selects the phase of an unbounded sequence of clock doublings. A separate
 two-cell representation turns a physical observation into a question
@@ -164,6 +176,11 @@ inputs. The controller repeats forever. Carrying out this sequence of
 transfers for an unbounded number of cycles remains open.
 
 ## Repeated decisions and deep reads
+
+The [two shuttle branches](../QUAD_SHUTTLE_JOIN.md) return the selected
+value to site 29 at tick 3,037. A [368-tick selector](../QUAD_FUNNEL.md)
+uses its last answer to choose the next source. Its older records
+remain externally decodable.
 
 **[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=81).**
 A [2,270-tick loop](../QUAD_SHUTTLE.md) stores a bit, resets every cell
