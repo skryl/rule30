@@ -1,3 +1,6 @@
+import {subtract} from "./subtract.mjs";
+import {slowdown} from "./counter-time.mjs";
+import {junction,port} from "./junction.mjs";
 import {bearing} from "./bearing.mjs";
 import {borrow,options} from "./written.mjs";
 import {distance,crossing} from "./countdown.mjs";
@@ -16,6 +19,14 @@ import {front,live,twin} from "./routes.mjs";
 import {target} from "./target.mjs";
 
 export const controllerModes={
+  fourpass:["Subtract four times","000011","Digits",0],
+  twopass:["Subtract twice","000001","Digits",0],
+  rate:["AND selects a speed","10/1?","N/ops",4,1],
+  rhythm:["Change the next delay","13","Blocks",4,1],
+  stagger:["Choose a later digit","8","N/ops",8,6],
+  junction:["Compare distances","1/1","k/n",0],
+  eqcounter:["Equality starts a counter","1/1/00101","k/n/ops",0],
+  port:["XOR starts a counter","3/00101","Count/ops",2,1],
   compass:["Read after reset","12/1101","Count/ops",0],
   borrow:["Binary subtraction","101000","Digits",2,1],
   addressed:["Addressed write","111","Choices",2,0],
@@ -70,6 +81,8 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  fourpass:subtract,twopass:subtract,rate:slowdown,rhythm:slowdown,stagger:slowdown,
+  junction,eqcounter:junction,port,
   compass:bearing,borrow,addressed:options,far:crossing,quarter:crossing,distance,
   marked,outpost,remotegate:outpost,returnline:outpost,
   counted,
@@ -81,4 +94,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

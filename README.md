@@ -28,6 +28,62 @@ and the [remaining proof obligations](https://rule30.computer/rule30-computer.pd
 
 ## Latest findings
 
+**Rule 30 compares two unbounded lengths.** Set one flipped bit on
+the left and one 31-cell patch on the right. A fixed nine-cell window
+reports [less than](https://rule30.computer/#circuits?demo=growth&mode=junction&word=1%2F2&t=4141),
+[equal](https://rule30.computer/#circuits?demo=growth&mode=junction&t=4141)
+or [greater than](https://rule30.computer/#circuits?demo=growth&mode=junction&word=2%2F1&t=4141).
+Step forward four ticks. Site 3 now holds the equality bit.
+
+This gives a precise answer to the finite-state question.
+The [Lean proof](JUNCTION.md) shows that no finite automaton reading
+the input once from left to right can reproduce that bit for every
+pair of lengths, even with a separator. The reader watching Rule 30
+needs no deadline. It waits for the first of three local patterns.
+
+**The answer can start another program.** When the left length is at
+most the right, [a receiver](Rule30/JunctionControl.lean) loads the
+answer into a counter. The two examples below use identical control
+cells and the same commands, `00101`.
+
+| Inputs | Site 3 at tick 4,145 | Counts starting at tick 4,983 |
+| --- | --- | --- |
+| [1 and 1](https://rule30.computer/#circuits?demo=growth&mode=eqcounter&t=4983) | 1 | 1 → 2 → 3 → 0 → 0 → 1 |
+| [1 and 2](https://rule30.computer/#circuits?demo=growth&mode=eqcounter&word=1%2F2%2F00101&t=4983) | 0 | 0 → 0 → 0 → 1 → 2 → 0 |
+
+[Flip only the equality bit](https://rule30.computer/#circuits?demo=growth&mode=eqcounter&flip=1&t=4983)
+in a comparison copy. The first run now follows the second sequence.
+
+**Four subtractions use the same digits.** A six-bit example shows
+[3 → 2 → 1 → 0 → 63](https://rule30.computer/#circuits?demo=growth&mode=fourpass&t=1566).
+The [general proof](FOUR.md) covers any finite width. Two low digits
+determine which subtraction borrows from the higher digits. A fifth
+subtraction can require a second such borrow.
+
+| Experiment | What to watch |
+| --- | --- |
+| [A bit changes the delay](https://rule30.computer/#circuits?demo=growth&mode=rhythm&t=738) | Three live cells set a [45, 63 or 81 tick delay](WATCH_FIFTEEN.md). Flip the last decision to report at 808 instead of 819. |
+| [AND sets the speed](https://rule30.computer/#circuits?demo=growth&mode=rate&t=360) | The receiver sees four blocks or zero. The resulting bit feeds a NAND. |
+| [A count selects a digit](https://rule30.computer/#circuits?demo=growth&mode=stagger&t=300) | [One marker](WATCH_STAGGER.md) determines when to remove a block and which moving digit to use. |
+| [Read after reset](https://rule30.computer/#circuits?demo=growth&mode=compass&t=2690) | [Two counts](COMPASS.md) reset to zero. A later XOR still distinguishes them. |
+| [XOR starts a counter](https://rule30.computer/#circuits?demo=growth&mode=port&t=671) | In a [different layout](COMPASS_FEEDBACK.md) the XOR controls the next counter and its later writes. |
+| [Subtract twice](https://rule30.computer/#circuits?demo=growth&mode=twopass&t=1272) | The [low digit](TWICE.md) sets the time of the borrow into all the others. |
+| [Subtract one](https://rule30.computer/#circuits?demo=growth&mode=borrow&t=624) | `101000` becomes `100111`. Each [written digit](DIAMOND.md) controls the next borrow. |
+| [Add one repeatedly](https://rule30.computer/#circuits?demo=growth&mode=quarter&t=180) | Two binary digits [carry](WATCH_QUARTER.md) every other step. Any of 16 instructions can combine them. |
+| [Count twelve-cell blocks](https://rule30.computer/#circuits?demo=growth&mode=distance&t=330) | Twelve blocks give the first report at 360. [Compare two lengths](https://rule30.computer/#circuits?demo=growth&mode=far&t=330) to deliver a [gate into NAND](WATCH_FAR.md). |
+| [Write before choosing](https://rule30.computer/#circuits?demo=growth&mode=addressed&t=1918) | A [moving address](TRAVELING_DISPATCH.md) chooses between a fresh write and the complement of its neighbor. |
+| [Two marked gates](https://rule30.computer/#circuits?demo=growth&mode=marked&t=117) | The [first two hits](QUICK_ECHO.md) deliver any two gates in sequence. The clock keeps running. |
+| [Far NAND](https://rule30.computer/#circuits?demo=growth&mode=outpost&t=274) | A [distant register](QUICK_REMOTE.md) can also [apply OR or NOT](https://rule30.computer/#circuits?demo=growth&mode=remotegate&t=275) or [bring a bit back](https://rule30.computer/#circuits?demo=growth&mode=returnline&t=248). |
+
+**Universality remains open.** An unbounded comparison goes beyond a
+finite scanner. To match a universal machine we still need to reuse
+growing memory under the control of the computation itself for
+arbitrarily many steps. The [proof plan](PROOF_PLAN.md) lists five
+routes and distinguishes them from [finite register control](TRANSIT_PARITY.md).
+
+<details>
+<summary>Countdowns, distant gates and recurring reports</summary>
+
 **A reset can leave a readable record.** Start the same four commands
 from [12](https://rule30.computer/#circuits?demo=growth&mode=compass&t=2690)
 or [13](https://rule30.computer/#circuits?demo=growth&mode=compass&word=13%2F1101&t=2690).
@@ -45,20 +101,13 @@ turns it into state 2. Both reach site 1101 at tick 684. All program
 and receiver cells are identical. Only the second run reports, first
 at tick 2,865. A true XOR would give state 1 on both routes.
 
-| Experiment | What to watch |
-| --- | --- |
-| [Subtract one](https://rule30.computer/#circuits?demo=growth&mode=borrow&t=624) | `101000` becomes `100111`. Each [written digit](DIAMOND.md) controls the next borrow. |
-| [Add one repeatedly](https://rule30.computer/#circuits?demo=growth&mode=quarter&t=180) | Two binary digits [carry](WATCH_QUARTER.md) every other step. Any of 16 instructions can combine them. |
-| [Count twelve-cell blocks](https://rule30.computer/#circuits?demo=growth&mode=distance&t=330) | Twelve blocks give the first report at 360. [Compare two lengths](https://rule30.computer/#circuits?demo=growth&mode=far&t=330) to deliver a [gate into NAND](WATCH_FAR.md). |
-| [Write before choosing](https://rule30.computer/#circuits?demo=growth&mode=addressed&t=1918) | A [moving address](TRAVELING_DISPATCH.md) chooses between a fresh write and the complement of its neighbor. |
-| [Two marked gates](https://rule30.computer/#circuits?demo=growth&mode=marked&t=117) | The [first two hits](QUICK_ECHO.md) deliver any two gates in sequence. The clock keeps running. |
-| [Far NAND](https://rule30.computer/#circuits?demo=growth&mode=outpost&t=274) | A [distant register](QUICK_REMOTE.md) can also [apply OR or NOT](https://rule30.computer/#circuits?demo=growth&mode=remotegate&t=275) or [bring a bit back](https://rule30.computer/#circuits?demo=growth&mode=returnline&t=248). |
+[Distant gates](QUICK_JUMP.md) cover all sixteen Boolean functions
+and choose an 8- or 16-tick return. A [parity detector](QUAD_CARRY.md)
+copies its previous result to two inputs of the next controller.
+[Transfers to increasing sites](QUAD_RISING.md) prove an effect
+between successively farther addresses in separate comparisons.
 
-**Universality remains open.** The old counter value can change a later
-gate. We still need a way for the answer to direct the next operation
-on growing memory, repeatedly, on one undisturbed orbit. The
-[proof plan](PROOF_PLAN.md) separates this goal from a different
-[odd-return question](TRANSIT_PARITY.md) about finite register control.
+</details>
 
 ### A seven-cell counter
 

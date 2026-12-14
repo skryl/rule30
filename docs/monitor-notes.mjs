@@ -1,3 +1,5 @@
+import {minusPanel,updateMinus} from "./subtract.mjs";
+import {meetingPanel,updateMeeting} from "./junction-view.mjs";
 import {subtractPanel,updateSubtract} from "./count-route.mjs";
 import {routePanel,updateRoute} from "./count-route.mjs";
 import {countPanel,updateCount} from "./count-view.mjs";
@@ -113,6 +115,8 @@ export function monitorTimeline(s){
 
 // Keep the byte buttons mounted during playback, including keyboard focus.
 export function livePanel(s) {
+  if(s.minus)return minusPanel(s);
+  if(s.meeting)return meetingPanel(s);
   if(s.digits)return subtractPanel(s);
   if(s.route)return routePanel(s);
   if(s.counts)return countPanel(s);
@@ -129,6 +133,8 @@ export function livePanel(s) {
 
 // The detector state never depends on a later matching tick.
 export function updateLive(panel,s,t) {
+  if(s.minus)return updateMinus(panel,s,t);
+  if(s.meeting)return updateMeeting(panel,s,t);
   if(s.digits)return updateSubtract(panel,s,t);
   if(s.route)return updateRoute(panel,s,t);
   if(s.counts)return updateCount(panel,s,t);

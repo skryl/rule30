@@ -4,11 +4,11 @@ import {row} from "./engine.mjs";
 import {compassSeed} from "./compass.mjs";
 
 const word = 863665196630573900275863889223n;
-const stock = (j,t=0) => Number((word>>BigInt(((95+j+11*t)%101+101)%101))&1n);
+export const stock = (j,t=0) => Number((word>>BigInt(((95+j+11*t)%101+101)%101))&1n);
 const sequence = (n,f) => Array.from({length:n},(_,i)=>f(i)).join("");
 const reverse = s => [...s].reverse().join("");
 
-function inverse(target,n,j,phase=0,toggle=0) {
+export function inverse(target,n,j,phase=0,toggle=0) {
   const timeline = k => BigInt("0b"+reverse(sequence(n,t=>stock(k,phase+t))));
   const mask = (1n<<BigInt(n))-1n, last=BigInt(n-1);
   let a=timeline(j)^(toggle?mask:0n), b=timeline(j+1), out="";
@@ -22,7 +22,7 @@ function inverse(target,n,j,phase=0,toggle=0) {
   return out;
 }
 
-function arm(raw) {
+export function arm(raw) {
   const n=raw.length;
   let x=Uint8Array.from(raw,Number);
   function place(bits) {

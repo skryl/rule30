@@ -540,7 +540,7 @@ function replayStorage(params) {
   const sim=storageRun(null,params);
   for (const e of sim.events.slice().reverse())assert.equal(sim.read(e.tick,e.site,e.raw.length),e.raw);
   const {mode,word,state,seed,flip,edit}=sim;
-  memories.push({mode,word,state,seed,flip,edit,samples:sim.events.map(e=>[e.tick,e.site,e.raw])});
+  memories.push({mode,word,state,seed,flip,edit,samples:sim.events.map(e=>[e.tick,e.site,e.raw]).concat(sim.minus?.records??[]).sort((a,b)=>a[0]-b[0])});
   return sim;
 }
 for(const state of [0,1])for(const flip of [false,true]){
@@ -969,6 +969,35 @@ for(let state=0;state<4;state++)for(const g of GATES)for(const h of GATES)for(co
 }
 for(const [mode,word] of Object.entries({counted:"0/5/4",quarter:"-1/3/F",far:"3/5/Z",distance:"3/2",borrow:"121",compass:"31/1",outpost:"1",remotegate:"AND",addressed:"24",marked:"6/1/D",returnline:"22"}))
   assert.throws(()=>storageRun(null,{mode,word}));
+
+// Observe every digit, countdown, detector and comparison on the physical row.
+for(let k=0;k<=3;k++)for(let n=0;n<=3;n++){
+  const s=replayStorage({mode:"junction",word:k+"/"+n});
+  assert.equal(s.meeting.hit,4141*Math.min(k,n));
+  assert.equal(s.meeting.order,k<n?"<":k===n?"=":">");
+  assert.equal(+s.events.at(-1).value,Number(k===n));
+}
+for(const flip of [false,true]){
+  for(const word of ["0/0/1","1/1/00101","1/2/00101","2/2/01","3/5/001101"]){
+    const s=replayStorage({mode:"eqcounter",word,flip});
+    const [k,n]=word.split("/");
+    assert.equal(s.meeting.visits[0].measured,Number(k===n)^Number(flip));
+  }
+  for(const state of [0,1])for(const word of ["3/00101","4/00101","12/01","30/10"])replayStorage({mode:"port",state,flip,word});
+}
+for(const [mode,word] of [["junction","4/1"],["port","1/101"],["eqcounter","2/1/010"]])assert.throws(()=>storageRun(null,{mode,word}));
+for(const mode of ["twopass","fourpass"]){
+  for(const word of ["11","0000","000011","10110110","010101010101"])for(const flip of [false,true])replayStorage({mode,word,flip});
+}
+for(let state=0;state<8;state++){
+  for(const word of ["6","8/01?","17/1?0-1?"])for(const flip of state>=4?[false,true]:[false])replayStorage({mode:"stagger",word,state,flip});
+  if(state<4){
+    for(const word of ["7","10/1?","29/1?0-1?"])for(const flip of [false,true])replayStorage({mode:"rate",word,state,flip});
+    for(const word of ["4","6","13","23","35"])replayStorage({mode:"rhythm",word,state});
+    if(state<3)for(const word of ["13","24","35"])replayStorage({mode:"rhythm",word,state,flip:true});
+  }
+}
+for(const [mode,word] of [["twopass","1x"],["fourpass","1"],["stagger","5"],["rate","2"],["rhythm","3"]])assert.throws(()=>storageRun(null,{mode,word}));
 
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});

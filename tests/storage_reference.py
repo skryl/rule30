@@ -38,6 +38,49 @@ def radial_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode in ("fourpass", "twopass"):
+        import four
+        import twice
+        engine = four if mode == "fourpass" else twice
+        raw, origin = engine.encode(word)
+        return Row(f"{raw:b}"[::-1], -origin, f"{engine.PACKET:0{engine.WIDTH}b}")
+    if mode in ("rate", "rhythm", "stagger"):
+        import watch_fifteen as f
+        import watch_stagger as h
+        from watch_program import plan
+        from watch_store import left_cone
+        ds, *tail = word.split("/")
+        d, ops = int(ds), "".join(tail)
+        if mode == "stagger":
+            x, cmds = h.pack(d+8, h.load(*map(int, f"{state:03b}"))), h.commands(d, ops)
+        else:
+            x = f.pack(d, f.operand(*divmod(state, 2)))
+            if mode == "rhythm":
+                return Row("0"+f"{x:b}"[::-1], 0, f.WALL[::-1])
+            cmds = f.commands(d, ops)
+        n = len(plan(cmds))+600
+        return Row("".join(map(str, reversed(left_cone(cmds, n))))+f"{x:b}"[::-1], 1-n)
+
+    if mode in ("junction", "eqcounter"):
+        import junction as j
+        from compass import stock
+        a, b, *ops = word.split("/")
+        k, n = int(a), int(b)
+        width, x = j.prepare(k, n, ops[0] if ops else None)
+        size = width+606*n+31
+        data = f"{x % (1 << size):0{size}b}"[::-1]
+        left = "".join(str(stock(-1-width-i-(93 if ops else 0))) for i in range(101))
+        right = "".join(str(stock(606*n+31+i)) for i in range(101))
+        return Row(data, -width, left, right)
+    if mode == "port":
+        import compass_feedback as f
+        from compass import stock
+        c, ops = word.split("/")
+        count = int(c)
+        width, x = f.seed(state, (count-3)//9, count, ops)
+        left = "".join(str(stock(43-width-i)) for i in range(101))
+        return Row(f"{x:b}"[::-1], -width, left)
+
     if mode == "compass":
         import compass
         c, commands = word.split("/")

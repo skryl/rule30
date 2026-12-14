@@ -160,6 +160,11 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["fourpass",1566,"Four subtractions on the same digits"],
+    ["rhythm",738,"A rewritten bit changes the next delay"],["rate",360],["stagger",300],["twopass",1272],
+    ["junction",4141,"Compare two unbounded lengths"],
+    ["eqcounter",4983,"An equality bit starts a counter"],
+    ["port",671,"Hand a delayed XOR to a new program"],
     ["compass",2690,"A reset count changes a later XOR"],
     ["borrow",624,"Subtract one using the digit just written"],
     ["quarter",180,"Two digits count with a carry"],
@@ -247,9 +252,9 @@ function checklist(items,done) {
 export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
-    '<p>A moving counter grows, resets and starts again. An old value can still change a later XOR after a reset. Another circuit subtracts one from a binary word of any width. Each new digit controls the next borrow.</p>'+
-    '<p>A countdown now starts a three-state program with a fixed detector. These circuits use different layouts. We still need one that can repeatedly choose operations on its own growing memory.</p></div>'+
-    '<div class="counter-demo"><span>Old count</span><div>12 or 13?</div><span>Both reset to zero. A later gate tells them apart.</span><a href="#circuits?demo=growth&mode=compass&t=2690">Compare the two runs →</a></div></section>'+
+    '<p>Rule 30 can compare two unbounded lengths. A fixed window reports which is smaller. Four ticks later a cell holds the equality bit. No finite-state scanner can solve this comparison for all input lengths.</p>'+
+    '<p>With the left length at most the right, the answer can start a counter. Another circuit subtracts four times on the same binary digits. We still need repeated control of growing memory that can run an arbitrary computation.</p></div>'+
+    '<div class="counter-demo"><span>One fixed detector</span><div>k = n?</div><span>Two distances enter. One bit starts a counter.</span><a href="#circuits?demo=growth&mode=eqcounter&t=4141">Follow the result →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Five routes to universality</h2><p>One successful route would suffice. Each needs a simulation that works for every step and reports exactly when the source halts.</p>'+checklist(open,false)+'<a class="source" href="./rule30-computer.pdf">Read the whitepaper →</a></section></div>'+
     '<section class="card deep"><h2>Research notes</h2>'+

@@ -36,7 +36,7 @@ export function bearing(p){
     events.push(point(sim,probe,probe-1,3,[0,1,2],"Old","Read the old count",
       `The original command ${ops[0]} is on the left. A zero separates it from the test “initial count above ${threshold}”. The test gives ${bit}.`,"Three cells"),
       point(sim,probe+1,probe,1,[0],"XOR","The old count affects a new bit",
-        "With the center zero, Rule 30 computes XOR of the outer bits. This read works even as new commands run. A connection from here back to those commands remains open.","XOR"));
+        "With the center zero, Rule 30 computes XOR of the outer bits. This read works even as new commands run. In the separate XOR counter example a new receiver uses this bit.","XOR"));
     events.sort((a,b)=>a.tick-b.tick);
   }
   return finish(sim,p,events,{span:114,visitsCompass:visits,probe,threshold,ops});

@@ -7,20 +7,29 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
-**What the latest results connect.** A [moving counter](COMPASS.md)
-can reset while its former value continues to a later XOR. The old
-value is tested against thresholds 9q+3 at delays 2020q+670. A
-[second construction](COUNTED.md) connects a physical length and a
-Boolean gate to a complete three-state automaton. Both routes share
-one receiver that works for all inputs, all sixteen opcodes and every
-finite compiled program. The count is consumed at handoff.
+**What the latest results connect.** A [stationary comparator](JUNCTION.md)
+reads two independently encoded lengths on a fixed period-101
+background. At the first of three report words it knows the order.
+Four more ticks put equality at site 3. A bounded summary of the
+first input cannot reproduce this bit for every second input.
+Under k ≤ n a prepared receiver turns the bit into a new counter and
+runs any supplied Compass program. All pairs retain the original order
+and equality result.
 
-The next test on the first construction is to let the delayed answer
-direct a later write on the same run. On the second it is to recover
-a fresh counter instead of ending at a finite-state register. The
-[binary subtractor](DIAMOND.md) gives a complementary target. Can the
-written digits re-enter the arithmetic operation without an external
-reader or a preassigned number of passes?
+A [delayed XOR](COMPASS_FEEDBACK.md) can also start a counter.
+A [running marker](WATCH_FIFTEEN.md) affects the time of its next read.
+A [third layout](WATCH_STAGGER.md) uses one decision for the next
+decrement and the later operand. [Four subtractions](FOUR.md) on
+the same binary digits still share a single borrow into the high
+part. [Two copies of a prior result](QUAD_CARRY.md) can reach the
+next controller. [A gate at any distance](QUICK_JUMP.md) can select
+the timing of a return.
+
+The priority is to establish a repeatable update that can reuse
+arbitrarily much of the growing data on one orbit. A periodic
+controller that reads a computed result can help if that result
+keeps selecting meaningful operations on the stored data. We need
+a proof that this suffices to simulate a known universal system.
 
 **A separate controllability problem.** For the frame moving right
 one site per tick, [Lean reduces](TRANSIT_PARITY.md) control of all

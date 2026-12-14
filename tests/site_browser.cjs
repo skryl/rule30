@@ -100,7 +100,7 @@ async function run() {
     assert.equal(await page.locator(".circuit-tabs a").count(),17);
     assert.equal(await page.locator(".small-lab option").count(),17);
     await click(".circuit-tabs .index-jump");
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),76);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),84);
     await page.fill(".catalog input","28-tick");
     assert.equal(await page.locator(".catalog a:visible").count(),1);
     await click(".catalog a:visible");await at("#end","252");
@@ -394,7 +394,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),76);
+    assert.equal(await page.locator("#c-mode option").count(),84);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -450,6 +450,20 @@ async function run() {
     await click(".ct-register button:last-child");await time(2865);await at("#c-live h3 b","Accept");
     await click("#c-flip");await time(684);await at("#c-value","1");
     await setTick(2865);await at("#c-live h3 b","Reject");
+    await selectProgram("junction",4141,"1 = 1");
+    await click(".j-triangle button:last-child");await time(4145);await at("#c-value","1");
+    await click('#c-lessons a[href*="word=1%2F2"]');await time(4141);await at("#c-value","1 < 2");
+    await selectProgram("eqcounter",4983,"1");await at(".j-count button b","1");
+    await click("#c-flip");await time(4983);await at(".j-count button b","0");
+    await click(".j-count button:last-child");await time(9083);await at("#c-value","0");
+    await selectProgram("port",671,"1");await click("#c-flip");await time(1509);await at("#c-value","0");
+    await selectProgram("fourpass",1566,"111111");await at(".j-words button:last-child","1");
+    await click("#c-flip");await time(116);await at("#c-value","11");
+    await setTick(1554);await at("#c-value","111110");
+    await selectProgram("twopass",1272,"111111");await click("#c-flip");await time(204);await at("#c-value","····11");
+    for(const [mode,t,v,w] of [["rate",390,"0","1"],["rhythm",808,"00","01"],["stagger",568,"1","0"]]){
+      await selectProgram(mode,t,v);await click("#c-flip");await time(t);await at("#c-value",w);
+    }
     await selectProgram("compose",60,"0");
     await at(".flow-row button:first-child b","0");
     await click(".flow-row button:last-child");await time(140);await at("#c-value","1");
@@ -495,10 +509,18 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),145);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),153);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
+      "circuits?demo=growth&mode=junction&t=4145",
+      "circuits?demo=growth&mode=eqcounter&t=4983",
+      "circuits?demo=growth&mode=port&t=671",
+      "circuits?demo=growth&mode=fourpass&word=101001010001&t=3510",
+      "circuits?demo=growth&mode=twopass&t=1272",
+      "circuits?demo=growth&mode=rate&t=390",
+      "circuits?demo=growth&mode=rhythm&t=738",
+      "circuits?demo=growth&mode=stagger&t=300",
       "circuits?demo=growth&mode=counted&t=684",
       "circuits?demo=growth&mode=counted&word=0%2F6%2F2&state=3&t=120",
       "circuits?demo=growth&mode=compass&t=2690",

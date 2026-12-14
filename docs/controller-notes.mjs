@@ -2,6 +2,22 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  fourpass:["Subtract four times","A binary word counts down on its original digits. A write on the second digit helps decide when all higher digits get the borrow.",
+    "Enter 2–12 binary digits. With 000011 the last subtraction wraps zero to 111111. Flip the second digit at tick 108 to change the timing."],
+  twopass:["Subtract twice","A single set of moving cells shows three words. The same digits hold the input and the results of two subtractions.",
+    "Enter 1–12 binary digits. Try 000001. After the first subtraction every bit is zero. The second subtraction leaves all ones."],
+  stagger:["A countdown chooses a digit","One bit decides when to remove a block and which digit reaches a later NAND accumulator. A two-bit register changes during the countdown.",
+    "Try 8 with ABC = 110. Flip the marker at tick 300. Use 6–36 blocks, optionally followed by a program like /1?0-1?."],
+  rate:["A gate sets the countdown speed","An AND sets how fast blocks disappear. A receiver opens at a fixed tick, reads whether any blocks remain and uses that result in NAND.",
+    "Try 10/1? with AB = 01 or 11. Flip the computed AND at tick 27. Set 7–36 blocks and up to eight commands using 0, 1, − and ?."],
+  rhythm:["A new bit changes the next delay","Three live cells choose when to visit the next block. On the slow path a rewritten marker participates in the next decision.",
+    "Choose AB = 01 for the slow path and 11 for fast. Try 4–36 blocks. With 13, 24 or 35 on the slow path, flip the final control bit."],
+  junction:["Compare two distances","Two signals race toward a fixed window. Their arrival order compares two numbers. Four more ticks put the equality bit at site 3.",
+    "Enter k from 0–3 and n from 0–5. Try 1/2, 1/1 and 2/1. Only two patches interrupt the repeating background. The proof covers all nonnegative lengths."],
+  eqcounter:["Equality starts a counter","A fixed detector compares two distances. Its equality bit becomes the starting count for a program of your choice.",
+    "Try 1/1/00101 and 1/2/00101. Use k from 0–3, n from k to 5, then one to six binary commands. Flip site 3 after the comparison to change the first count."],
+  port:["Pass an XOR to a new counter","An old count meets a switch. Their comparison determines the starting count for a fresh program on the same Rule 30 run.",
+    "Choose switch 1 and compare 3/00101 with 4/00101. Try counts 3–30 and up to six commands. This setup uses a different receiver from Read after reset."],
 
   compass:["Read a count after reset","A register grows, resets and starts again. The old value can still affect a later calculation while new instructions run.",
     "Try 12/1101 and 13/1101. After the same three instructions both counts are 2. Compare the three cells at tick 2,690 and the next row."],
@@ -110,6 +126,46 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  fourpass:["Which subtraction reaches the high digits?",
+    "A low pair advances through a four-step cycle. If it starts at 3, only the last subtraction borrows from the higher digits. Starting at 0 needs that borrow immediately. The register uses different arrival times to encode this choice.",
+    "The ordinary run subtracts four times at any finite width. The optional change at tick 108 can make all high outputs of the third subtraction change. A fifth subtraction may require a second borrow into the high digits.",
+    "The low cells occupy rays 24 and −125. Higher digit k + 2 travels on ray −829 − 500k. Read the five values at ticks 552, 558, 570, 582 and 594 plus 324k. The compact example collects reads. A separate, widely spaced construction gives simultaneous rows.",
+    "FOUR",["FourStream","stream",35],["FourRows","rows",59],["FourLogic","feedback",56],["FourFan","broadcast",78]],
+  twopass:["One borrow, two dates",
+    "An even input borrows from the higher digits in its first subtraction. An odd input waits until the second. Changing just the low write at tick 1 exchanges these two paths.",
+    "For the unedited run each result is its predecessor minus one, modulo the word size. The higher register only sees one borrow. The four-pass example uses another low digit to get four dates.",
+    "The lowest digit travels on ray 24. Digit k + 1 travels on −281 − 404k. The two result times for each high digit are 204 and 216 plus 264k. At the lowest digit use k = 0.",
+    "TWICE",["TwiceRows","rows",45],["TwiceBatch","exact_batch",31],["TwiceChange","borrow_at",18]],
+  stagger:["Use a decision twice",
+    "With a marker of one the count falls by one within three ticks. With zero it stays put for those three ticks. Every complete 30-tick crossing still removes one block.",
+    "The same marker decides whether the receiver loads the high digit or the low digit. Changing the marker to zero with at least six blocks left supplies the low digit. The two digits can agree, in which case the load looks unchanged.",
+    "After eight setup blocks, the value at crossing j is 3 − B − 2C + j modulo four. The low digit lies 22 sites beyond the marker. The receiver takes offset 35. A starting marker of one puts the high digit there.",
+    "WATCH_STAGGER",["WatchStaggerSwitch","Word.choice",116],["WatchStaggerSwitch","decisive",129],["WatchStaggerCode","aligned",46]],
+  rate:["Read a count at a fixed time",
+    "A one at the AND gate makes the 15-cell blocks disappear faster. A zero leaves a positive count when the receiver opens. The same receiver works for both inputs.",
+    "Site 2 holds the original AND thirty ticks after the check. A 1 command then takes NAND with one, so the accumulator flips. A question mark reports if the new value is one. Otherwise the example enters a set of rows that stay silent forever.",
+    "For d ≥ 7, read the AND at site 15d − 7 at tick 27. At tick 36d the fast count is zero. The slow count is at least floor((3d − 2) / 7). The same rule holds if a diagnostic copy changes the computed bit.",
+    "WATCH_FIFTEEN",["WatchFifteenProgram","Data.receive",30],["WatchFifteenProgram","Data.use",59],["WatchFifteenProgram","Data.decisive",85]],
+  rhythm:["The marker decides the next wait",
+    "A fixed fifteen-cell background drives the clock. After the first four blocks, one path always takes 36 ticks per block. The other takes 45, 63 or 81 ticks depending on three cells in the moving data.",
+    "In the default example the next marker changes at tick 819. Flipping site 29 after tick 738 makes the detector report at 808 instead. The slow path has an eleven-phase cycle. The finite starting count still limits the number of steps.",
+    "With k blocks left, Q, A and B are at sites 15k + 1, 15k + 14 and 15k + 19. The next marker is Q′ = Q XOR (A AND NOT B). The delay is 63 + 18(Q′ − Q). The next decision reads that new marker.",
+    "WATCH_FIFTEEN",["WatchFifteenControl","Word.rewrite",89],["WatchFifteenRun","Word.travel",64],["WatchFifteenBit","repeated",122]],
+  junction:["Beyond finite-state recognition",
+    "The left signal moves one site per tick. The right marker moves six sites left every 41 ticks. Their starting distances use blocks of 4,141 and 606 cells. The same nine sites report which signal comes first. The reader can simply wait.",
+    "This tests equal lengths. A finite scanner with m states must reach the same state for two different left lengths i and j between 0 and m. Give both the same right length j. Only one answer is yes. The proof covers the actual input cells, even with a separator. One nonregular comparison still leaves general programmability open.",
+    "The detector watches sites −1 through 7. Its first hit comes at 4,141 × min(k,n). With the leftmost bit low, 426 means k < n, 122 means equality and 123 means k > n. The four-tick local rule writes one at site 3 only on 122.",
+    "JUNCTION",["JunctionMeet","first",62],["JunctionOutcome","junction",89],["JunctionLanguage","noDFA",78]],
+  eqcounter:["A comparison that changes the next write",
+    "Cells strictly to the left of the first input prepare a receiver. The three-way report and equality bit are unchanged. When k ≤ n, the receiver loads the result at tick 4,141k + 842. The first count is one for equality and zero otherwise.",
+    "A zero command advances a positive count and preserves zero. A one resets a positive count and starts zero at one. The same program works for every permitted right input. We still need the count itself to choose further operations on unbounded memory.",
+    "The two rays beginning at −4,141k − 1 and its right neighbor have common histories until the equality bit appears. At tick 4,141k + 842 + 820i the base is −146 − 120i. The marker at offset 3 means zero. At positive c it appears at offset 202c − 2.",
+    "JUNCTION",["JunctionControl","chosen",34],["JunctionControl","edited",40],["JunctionControl","readback",59],["JunctionControl","left",99]],
+  port:["The old value chooses the new one",
+    "The right bit says whether the initial count exceeds the threshold. The left bit is the switch. Rule 30 takes their XOR in a cell that starts the next counter. The same later commands work on either path.",
+    "Try flipping just the XOR. The original marker and switch have already done their work. The changed cell is sufficient to redirect the counter. The earlier reset experiment uses those receiver cells for a different program.",
+    "For c ≥ 9q + 3 compare c to that threshold at L = 2,020q + 670. Site L holds the XOR at tick L + 1. After 838 more ticks the base is L − 149. Each command then takes 820 ticks and the base moves 120 sites left.",
+    "COMPASS_FEEDBACK",["CompassFeedback","resetTest",40],["CompassFeedback","trace",59],["CompassFeedback","controlled",80],["CompassExterior","left",30]],
   marked:["The first two reports",
     "The detectors watch for two patterns, one per answer. The first two hits always return G(A,B), then H(A,R) or H(B,R), where R is the result of G. Later hits are possible.",
     "Flipping site 2 three ticks after the first hit changes the input to H. There is no signal from the simulator to start the next command. The clock continues on its own.",
@@ -132,12 +188,12 @@ export const controllerNotes={
     "QUICK_REMOTE",["QuickRelay","Loaded.storage",106],["QuickRelay","independent",133],["QuickRelayLayout","second",74]],
   compass:["What survives a reset",
     "A zero command leaves zero in place and increases a positive count by one. A one starts a counter at one or resets a positive counter. The marker moves left for zero and right for a positive count.",
-    "A signal from the old marker continues toward the original command. Their later XOR can distinguish counts that reset to the same value. Feeding that answer into a new command is still open.",
+    "A signal from the old marker continues toward the original command. Their later XOR can distinguish counts that reset to the same value. The XOR starts a counter in a separate receiver layout. Preserving this reset and delivering the bit on the same run remains open.",
     "At tick 820i use x = −120i. Count zero has its first difference from the periodic background at x + 3. For positive c it occurs at x + 202c − 2. At delay 2020q + 670 the command and the test c > 9q + 3 meet, provided c ≥ 9q + 3.",
     "COMPASS",["CompassRun","orbit",89],["CompassProbe","gate",19],["CompassProbe","stationary",37]],
   borrow:["A borrow from a written bit",
     "Subtracting one changes each trailing zero to one until the first one becomes zero. The borrow then stops. On all zeros the result wraps to all ones and the final borrow is one.",
-    "The new digit controls a second write. Its complement feeds the borrow in the next register. A single changed digit can alter arbitrarily many later writes. A second pass over the result remains open.",
+    "The new digit controls a second write. Its complement feeds the borrow in the next register. A single changed digit can alter arbitrarily many later writes. The two-pass and four-pass examples show other layouts that read the same digits again.",
     "Let C be the incoming borrow, X the digit and V = X XOR C. A controlled flip writes W = C AND NOT V. Its complement Z controls C′ = C AND Z. The digits satisfy output + initial borrow = input + 2ⁿ × final borrow.",
     "DIAMOND",["DiamondSubtract","arithmetic",32],["DiamondSubtract","subtract",78],["DiamondBatch","batch_live",72]],
   addressed:["Two options in the same row",
@@ -380,6 +436,30 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.minus)return '<h2>Follow the same digits</h2><p>Each example starts with the least significant bit at site 24. The two longer runs use extra timing cells to delay the borrow.</p><div class="revisit-list">'+
+    link("twopass","000001",0,1272,"Subtract twice","1 → 0 → 63")+
+    link("fourpass","000011",0,1566,"Subtract four times","3 → 2 → 1 → 0 → 63")+
+    link("fourpass","10110110",0,2214,"Eight digits","182 → 178")+"</div>";
+  if(s.timing)return inspect(s.mode==="rhythm"?"Next visit":s.mode==="stagger"?"Three ticks per decision":"Two countdown speeds",
+    s.mode==="rhythm"?"A fast path spends 36 ticks per block. On the slower path, Q and the two control cells decide the next delay. Follow the new Q into the next visit.":
+    s.mode==="stagger"?"Each 30-tick crossing removes a block. The marker determines whether that change already happens in the first three ticks. The same choice affects the receiver.":
+    "Each input spends 36 ticks per block on the fast path. On the slow path the receiver meets a positive count. Flip the AND and compare the same three times.",
+    s.timing);
+
+  if(s.mode==="junction")return '<h2>Three ways to reach the window</h2><p>Watch sites −1 to 7. These three inputs all take 4,141 ticks to reach their first report. Step four more ticks to read site 3.</p><div class="revisit-list">'+
+    link("junction","1/2",0,4141,"Left arrives first","1 < 2")+
+    link("junction","1/1",0,4141,"Arrive together","1 = 1")+
+    link("junction","2/1",0,4141,"Right arrives first","2 > 1")+
+    link("eqcounter","1/1/00101",0,4145,"Use the bit","Load 1")+"</div>";
+  if(s.mode==="eqcounter")return '<h2>Change only the right input</h2><p>The program on the left works unchanged for every n at least k. The three-way comparison alone works for either order.</p><div class="revisit-list">'+
+    link("eqcounter","1/1/00101",0,4983,"Equal distances","1 → 2 → 3")+
+    link("eqcounter","1/2/00101",0,4983,"Right farther","0 → 0 → 0")+
+    link("junction","2/1",0,4141,"Compare in reverse","2 > 1")+"</div>";
+  if(s.mode==="port")return '<h2>Give the same code a different count</h2><p>Both examples use switch 1 and commands 00101. A diagnostic flip at the XOR exchanges the two outcomes.</p><div class="revisit-list">'+
+    link("port","3/00101",1,671,"Start from 3","XOR = 1")+
+    link("port","4/00101",1,671,"Start from 4","XOR = 0")+
+    link("port","12/00101",0,2691,"Move the threshold","Compare with 12")+"</div>";
+
   if(s.digits)return inspect("Subtract from right to left",
     "At each step the incoming borrow changes one digit. That new digit then affects the outgoing borrow. Choose a row to inspect the high write.",
     s.digits.map(({t,old,carry,high,next},i)=>[t,"Digit "+(i+1)+" · "+old+" − "+carry,"Write "+high+" · next "+next]));
