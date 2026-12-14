@@ -5148,3 +5148,12 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rotor.Front.Pair.Compass.Four.Signed.prepare
 #print axioms Rotor.Front.Pair.Compass.Four.Signed.simulates
 #print axioms Rotor.Front.Pair.Compass.Four.Signed.halts
+#print axioms Transit.Front.checked
+#print axioms Transit.Front.pairs
+#print axioms Transit.Front.finite
+#print axioms Transit.Front.Rays.finds
+#print axioms Transit.Front.Rays.unique
+#print axioms Transit.Front.Rays.full
+#print axioms Transit.Front.complete
+#print axioms Transit.Front.addresses
+#print axioms Transit.Front.memory_complete
