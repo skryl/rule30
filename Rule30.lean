@@ -317,3 +317,4 @@ import Rule30.QuickLibraryBraidStop
 import Rule30.QuickLibraryBraidRelay
 import Rule30.Quad.GliderBranchSeed
 import Rule30.ForwardSwitch
+import Rule30.WatchHeadRatesEquality
