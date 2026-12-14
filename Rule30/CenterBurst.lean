@@ -1,4 +1,4 @@
-import Rule30.CenterEdge
+import Rule30.CenterLift
 import Rule30.CenterShield
 
 /-!
@@ -14,11 +14,16 @@ variable {x y : Row} {i : Int} {m u h t : Nat}
 /-- Ticks spent building the alternating prefix. -/
 def pad (m : Nat) := 9*(m+1)
 
-/-- Number of states needed for the backward scan of one input cone. -/
-def states (m : Nat) := 2^(2*(pad m+m))
+/-- A high right neighbor this many ticks before the burst is
+enough to protect one site from the entire burst. -/
+def lead (m : Nat) := 7*(m/2+1)+2
+
+/-- The spatial period forced by lifting a hypothetical blank. -/
+def states (m : Nat) := Lift.factor ((lead m+m+1)/2)
 
 /-- A blank interval of this length after an isolated burst is impossible. -/
-def width (m : Nat) := pad m+2*m + edgeWidth (states m) + states m + (pad m+m) + 1
+def width (m : Nat) :=
+  lead m+2*m + edgeWidth (states m) + 12*states m + (lead m+m) + 3
 
 /-- Sufficient separation for any two bursts of length m. -/
 def separation (m : Nat) := width m + pad m
@@ -124,37 +129,40 @@ private theorem pole_or_blank (lo : x (i+1) = false) {n : Nat} :
       exact blank _ lo (by omega)
 
 private theorem old_pole {b : Int} (old : states m + 8 ≤ u)
-    (pole : Pole (run x u) i b) (near : b ≤ i+↑(pad m+2*m))
+    (pole : Pole (run x u) i b) (near : b ≤ i+↑(lead m+2*m))
     (quiet : ∀ t < u, run x t i = false ∧ run x t (i+1) = false)
-    (off : ∀ j, i < j → j ≤ i+↑(width m) → run x (u+pad m+m) j = false) : False := by
+    (off : ∀ j, i < j → j ≤ i+↑(width m) → run x (u+lead m+m) j = false) : False := by
   have left := pole.away
-  have spatial := blank_period (x:=run x u) (t:=pad m+m)
-    (a:=b) (b:=b+edgeWidth (states m)) (by omega) (by
-      intro j lo hi
-      rw [← run_add,← Nat.add_assoc]
-      apply off j (by omega)
-      change j ≤ b+↑(edgeWidth (states m))+↑(states m)+↑(pad m+m) at hi
-      unfold width
-      omega)
-  obtain ⟨p,hp,le,per⟩ := spatial
-  change p ≤ states m at le
-  apply no_spatial_after hp (by omega) pole quiet
-  have monotone : edgeWidth p ≤ edgeWidth (states m) :=
-    Nat.add_le_add_right (Nat.mul_le_mul le (Nat.mul_le_mul_left 9 le)) 7
-  exact fun j hj hk => per _ hj (by omega)
+  apply no_spatial_after (p:=states m) (Lift.factor_pos _) old pole quiet
+  apply Lift.blank (t:=lead m+m)
+  intro j lo hi
+  rw [← run_add,← Nat.add_assoc]
+  apply off j (by omega)
+  change j ≤ b+↑(edgeWidth (states m))+↑(lead m+m)+12*↑(states m)+3 at hi
+  unfold width
+  omega
+
+private theorem survivor (low : ∀ t < lead m, run x t i = false)
+    (first : x (i+1) = true) :
+    run x (lead m+m) (i+1+↑(2*(m/2+1))) = true := by
+  have high (t : Nat) (ht : t < lead m) : run x t (i+1) = true :=
+    stays (s:=0) first (by omega) (fun u _ hu => low _ (by omega))
+  have pin := moving_pin high (lead m+m) (2*(m/2+1))
+    (n:=m/2+1) (by omega) (Or.inr rfl) (by unfold lead;omega) (by omega)
+  rwa [decide_eq_true rfl] at pin
 
 /-- A burst beginning with a rise after a long interval of zeros
 cannot leave a long blank interval immediately on its right. -/
 theorem no_blank (pos : 0 < m) (old : states m + 8 ≤ u)
-    (low : ∀ t < u+pad m, run x t i = false)
-    (rise : run x (u+pad m) i = true)
-    (off : ∀ j, i < j → j ≤ i+↑(width m) → run x (u+pad m+m) j = false) : False := by
-  have tail (k : Nat) (hk : k < pad m) : run (run x u) k i = false := by
+    (low : ∀ t < u+lead m, run x t i = false)
+    (rise : run x (u+lead m) i = true)
+    (off : ∀ j, i < j → j ≤ i+↑(width m) → run x (u+lead m+m) j = false) : False := by
+  have tail (k : Nat) (hk : k < lead m) : run (run x u) k i = false := by
     rw [← run_add,low _ (by omega)]
   cases e : run x u (i+1) with
   | true =>
-    have first := (build tail e).survivor
-    rw [← run_add,← run_add,← Nat.add_assoc,off _ (by omega) (by unfold width; omega)] at first
+    have first := survivor tail e
+    rw [← run_add,← Nat.add_assoc,off _ (by omega) (by unfold width; omega)] at first
     contradiction
   | false =>
     have quiet (v : Nat) (hv : v < u) : run x v i = false ∧ run x v (i+1) = false := by
@@ -165,8 +173,8 @@ theorem no_blank (pos : 0 < m) (old : states m + 8 ≤ u)
         have bad := stays eq (show v ≤ u by omega) (fun w _ hw => low _ (by omega))
         rw [e] at bad
         contradiction
-    rcases pole_or_blank (n:=pad m+2*m) e with ⟨b,near,big,one,blank⟩|blank
-    · have atU : run x u i = false := low _ (by unfold pad; omega)
+    rcases pole_or_blank (n:=lead m+2*m) e with ⟨b,near,big,one,blank⟩|blank
+    · have atU : run x u i = false := low _ (by unfold lead; omega)
       exact old_pole old ⟨big,one,by
         intro j hj hk
         by_cases touch : i=j
@@ -196,10 +204,10 @@ theorem latched (pos : 0 < m) (old : separation m ≤ h)
     | false => rfl
     | true => exact False.elim (absent (stays on (by omega)
         (fun u hu hv => after _ (by omega) (by omega))))
-  have hd : h-pad m + pad m = h := by unfold separation at old; omega
-  have large : states m + 8 ≤ h-pad m := by
+  have hd : h-lead m + lead m = h := by unfold separation pad at old; unfold lead; omega
+  have large : states m + 8 ≤ h-lead m := by
     unfold separation width pad at old
-    unfold pad
+    unfold lead
     omega
   apply no_blank pos large
   · rwa [hd]

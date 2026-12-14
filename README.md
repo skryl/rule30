@@ -518,8 +518,10 @@ uses a compiler and a proof that the encoded structures compose indefinitely.
 With a single black cell on an otherwise blank line, could that cell
 eventually repeat forever? [The center column notes](CENTER.md) give
 necessary conditions for any proposed period and kernel-checked exclusions
-for 50 particular repeating words, including all their rotations. The
-general question remains open here, including the alternating tail.
+for 50 particular repeating words, including all their rotations. For every
+`k ≥ 0`, each repeating block of length at least `8 × 3^k` would need
+[at least `k+1` zeros](LIFT_NOTES.md). Eventual alternation and
+the general question remain open here.
 
 ## Running the site locally
 

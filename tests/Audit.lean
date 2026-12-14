@@ -491,3 +491,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.BranchLoop.checkpoint
 #print axioms Rule30.BranchLoop.advances
 #print axioms Rule30.BranchLoop.overwrite
+#print axioms Rule30.Center.Lift.two
+#print axioms Rule30.Center.Lift.even
+#print axioms Rule30.Center.Lift.blank
+#print axioms Rule30.Center.center_low_weight
+#print axioms Rule30.Center.Lift.global_two
+#print axioms Rule30.Center.Lift.global_even

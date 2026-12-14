@@ -1,0 +1,30 @@
+# Spatial periods and the weight of a temporal cycle
+
+These results leave eventual alternation of the single-seed center open.
+
+## The number of low samples
+
+Let a column repeat with period `p` after an arbitrary transient. Assume the initial row has a leftmost black cell. Theorem `Rule30.Center.low_weight` proves that if `p ≥ 8 · 3^k`, each periodic block of length `p` contains at least `k+1` zeros. The single-seed specialization is `center_low_weight`.
+
+To see this, take a late tick `t` where the column immediately to the left fails to repeat. Such ticks exist arbitrarily late by the moving left edge. The observed bit at `t` must be zero. For every positive `n` that fits in the periodic tail there must also be a zero between `4n` and `11n+1` ticks before `t`. Otherwise the `7n+2` consecutive ones in that interval would force the right neighbor to agree at `t` and `t+p`, contradicting the failure. Taking `n = 2 · 3^j` gives disjoint intervals. The first `k` of them and `t` itself fit in the last `8 · 3^k` ticks.
+
+## Pulling a spatial period backward
+
+Write `F` for a full Rule 30 update on the infinite line. Theorems in `Rule30.Center.Lift` apply to arbitrary rows.
+
+| Theorem | Conclusion |
+| --- | --- |
+| `global_two` | If `F²(x)` has spatial period `p` divisible by three, then `x` has spatial period `2p`. |
+| `global_even` | If `F^(2n)(x)` has spatial period `p`, then `x` has spatial period `3 · 2^n · p`. |
+| `two`, `even` | The corresponding implications hold on finite intervals, with explicit right margins. |
+| `blank` | A blank interval after `t` ticks forces the period `P = 3 · 2^⌈t/2⌉` on an earlier interval with right margin `12P + 3`. |
+
+The first bound is sharp. Repeating `000101` gives the successive rows obtained by repeating `101101` and `001001`. Their periods go from six to three. The divisibility condition matters since repeating `001` becomes all ones and then all zeros.
+
+A scan from right to left recovers one earlier row by remembering a pair of bits and reading one output bit. Only the leading bit of the pair and its OR matter, giving three states. Two successive scans use nine states. Compare the three scanner states at positions `j, j+p, j+2p` on a periodic interval. Advancing all three scanners by the same three input bits cannot increase a rank in the range 0 through 10. Shifting by a whole period changes a triple of the form `(a,b,c)` to one of the form `(d,a,b)`. The ranks of overlapping triples cannot be equal and positive. Consequently some two of the three states must agree within the allotted margin. One further period of matching input then forces agreement at distance `2p`.
+
+Lean checks the rank comparisons with `decide +kernel`. The optional script `scripts/center_lift_ranks.py` regenerates the packed table using the strongly connected components of the graph on ordered triples.
+
+## Application to isolated bursts
+
+A candidate repeating block `0^h w`, where `w` has length `m > 0` and begins with one, is impossible for `h ≥ Burst.separation m`. The sharpened proof of `center_sparse_burst` uses the finite-interval theorem above. It also protects one site beyond the burst by continuing the pinning argument as the input changes. The bound grows on the order of `2^(4.5m)`. At `m=3` the sufficient zero-run length is 84,971,607. The bound remains large and is intended to cover arbitrary words uniformly.
