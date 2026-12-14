@@ -37,3 +37,6 @@ import Rule30.ZeroTest
 import Rule30.Arithmetic
 import Rule30.Odometer
 import Rule30.Accumulator
+import Rule30.CenterBurst
+import Rule30.CenterCatalog
+import Rule30.CenterSparse

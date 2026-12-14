@@ -468,6 +468,14 @@ the computation into the encoder.
 For comparison, Cook's [Rule 110 construction](https://arxiv.org/abs/0906.3248)
 uses a compiler and a proof that the encoded structures compose indefinitely.
 
+## A separate question about the center column
+
+With a single black cell on an otherwise blank line, could that cell
+eventually repeat forever? [The center column notes](CENTER.md) give
+necessary conditions for any proposed period and kernel-checked exclusions
+for 50 particular repeating words, including all their rotations. The
+general question remains open here, including the alternating tail.
+
 ## Running the site locally
 
 Serve the static [docs](docs) folder with `python3 -m http.server 3000 --directory docs`.

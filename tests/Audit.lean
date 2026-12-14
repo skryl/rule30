@@ -393,3 +393,12 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Accumulator.timing
 #print axioms Rule30.Accumulator.transfer
 #print axioms Rule30.Accumulator.add
+#print axioms Rule30.Center.no_pair
+#print axioms Rule30.Center.center_short
+#print axioms Rule30.Center.center_gap
+#print axioms Rule30.Center.center_gap16
+#print axioms Rule30.Center.center_high_plateau
+#print axioms Rule30.Center.center_sparse_burst
+#print axioms Rule30.Center.center_catalog
+#print axioms Rule30.Center.Edge.no_spatial
+#print axioms Rule30.Center.blank_period
