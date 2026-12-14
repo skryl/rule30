@@ -18,21 +18,32 @@ def cone(row, lo, stop):
             repeat(row.right, max(0, lo-b), stop-max(lo, b)))
 
 
-def sample(row, windows, backend="auto"):
-    """Return (selected backend, raw strings), indexed by (tick, site, width)."""
+def sample(row, windows, backend="auto", *, flip=None):
+    """Return (backend, raw strings) for (tick, site, width) windows.
+
+    Optional flip=(tick, physical site) is applied after sampling that tick.
+    """
     windows = list(windows)
     if not windows or any(t < 0 or w < 1 for t, _, w in windows):
         raise ValueError("supply nonempty windows with positive widths at nonnegative ticks")
     if any(a[0] > b[0] for a, b in zip(windows, windows[1:])):
         raise ValueError("times must be nondecreasing")
+    if flip is not None and (len(flip) != 2 or flip[0] < 0):
+        raise ValueError("expected a nonnegative tick and a site for the flip")
     if backend == "python" or (backend == "auto" and not EXE.is_file()):
         from channel import observe
-        return "python", list(observe(row, windows))
+        return "python", list(observe(row, windows, flip))
     left = min(j-t for t, j, _ in windows)
     right = max(j+t+w for t, j, w in windows)
+    args = [EXE, backend]
+    if flip is not None and flip[0] < windows[-1][0]:
+        tick, site = flip
+        left = min(left, site-tick)
+        right = max(right, site+tick+1)
+        args.extend(("--flip", str(tick), str(site-tick-left)))
     text = cone(row, left, right)+"\n"
     text += "".join(f"{t} {j-left-t} {w}\n" for t, j, w in windows)
-    result = run([EXE, backend], input=text, capture_output=True, text=True, check=True)
+    result = run(args, input=text, capture_output=True, text=True, check=True)
     name, *samples = result.stdout.splitlines()
     if [len(s) for s in samples] != [w for _, _, w in windows]:
         raise RuntimeError("incomplete output from orbit_fast")

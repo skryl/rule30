@@ -29,6 +29,21 @@ class Orbits(unittest.TestCase):
                 if backend != "auto":
                     self.assertEqual(name, backend)
                 self.assertEqual(raw, list(observe(row, checks)))
+                flip = (7, width//2 - 17)
+                _, raw = sample(row, checks, backend, flip=flip)
+                self.assertEqual(raw, list(observe(row, checks, flip)))
+
+    def test_flip_in_blank_tail(self):
+        row = Row("0")
+        for flip in [(0, 1023), (2, 511), (2, -1024), (25, 8)]:
+            j = flip[1]
+            checks = [(0, -42, 102), (2, j, 1), (2, j-2, 7),
+                      (3, j-1, 3), (24, j-24, 49)]
+            expected = list(observe(row, checks, flip))
+            for backend in ["auto", "scalar", "python"]:
+                self.assertEqual(sample(row, checks, backend, flip=flip)[1], expected)
+        with self.assertRaises(ValueError):
+            sample(row, checks, flip=(-1, 0))
 
     def test_bad_input(self):
         for data in ("a\n", "001\n1 1 1\n", "01\n1\n", "00100\n2 0 1\n1 0 1\n"):
