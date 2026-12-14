@@ -261,3 +261,4 @@ import Rule30.DiagonalCell
 import Rule30.Quad.HiddenIsolation
 import Rule30.TransitInstructionProgram
 import Rule30.CompassFourSignedScan
+import Rule30.ForwardChain
