@@ -591,7 +591,19 @@ async function run() {
         await page.waitForFunction(slug=>document.querySelector("nav [aria-current]").hash==="#"+slug,hash.split("?")[0]);
         if(hash.includes("demo=growth")||hash.includes("demo=storage")||hash.includes("demo=weighted")||hash.includes("demo=clocks")||hash.includes("demo=programs"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
         await page.evaluate(()=>document.fonts.ready);
-        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+        // A viewport resize can stall the headless compositor. Force a paint
+        // if it goes idle, then require both frames before measuring overflow.
+        const painted=await page.evaluate(()=>new Promise(resolve=>{
+          window.testPainted=false;
+          const timer=setTimeout(()=>resolve(false),1000);
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            clearTimeout(timer);window.testPainted=true;resolve(true);
+          }));
+        }));
+        if(!painted){
+          await page.screenshot({clip:{x:0,y:0,width:1,height:1},timeout:5000});
+          await page.waitForFunction(()=>window.testPainted,null,{polling:50});
+        }
         const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.circuit-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.experiment-links,.small-lab,.store-table,.revisit-list,.scan-grid,.scan-row,.g-board,.catalog,.gate-bank,.clock-grid,.count-grid,.circuit-index")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
         if(hash.includes("demo=growth")||hash.includes("demo=storage")){
           const space=await page.evaluate(()=>document.querySelector(".time").getBoundingClientRect().left-document.querySelector(".seek").getBoundingClientRect().right);
