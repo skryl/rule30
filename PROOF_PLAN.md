@@ -7,6 +7,22 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
+**Two arbitrary gates on one run.** We can now write A and B,
+sample G(A,B) at a stationary site, supply a fresh C and evaluate
+F(G(A,B),C) there for [all 256 gate pairs](SCANNER_CHAIN.md).
+The old answer can be varied independently of every other cell at
+the intermediate tick. A [label](COMPASS_WRITE.md) gives exact
+detection of the final answer throughout the infinite run.
+
+The next step on this path is an invariant on the data word after
+a command. It must allow composition with the next gate on reachable
+states without access to the future answers. Compare the [cyclic
+instructions](QUAD_COMMAND.md), [delayed recovery](QUAD_COMMAND_RECALL.md)
+and [returning speed selector](WATCH_RELAY_CYCLE.md). None supplies
+the general memory invariant yet. In a separate route the
+[register cost bound](TRANSIT_COST.md) and
+[divisor test](TRANSIT_MULTIPLE.md) constrain complete action coverage.
+
 **A second stationary machine.** The [scanner](COMPASS_SCANNER.md)
 returns to the same sites every 2,634 ticks on fixed ultimately periodic
 tails. Its three-cell read sets a counter, then the count returns to one.

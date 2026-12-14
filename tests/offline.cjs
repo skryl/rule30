@@ -48,6 +48,8 @@ const assert=require("node:assert/strict");
       await go("circuits?demo=growth&mode=remote&flip=1&t=3299","#c-value","0");
       await go("circuits?demo=growth&mode=pace&flip=1&t=28","#c-value","1");
       await go("circuits?demo=growth&mode=dyadic&t=1292","#c-value","100");
+      await go("circuits?demo=growth&mode=gatepair&t=11489","#c-value","1");
+      await go("circuits?demo=growth&mode=gatepair&flip=1&t=11489","#c-value","0");
       await go("circuits?demo=growth&mode=contact&t=17968","#c-value","0");
       await go("circuits?demo=growth&mode=compose&t=140","#c-live button:last-child b","1");
       await go("circuits?demo=growth&mode=compose&flip=1&t=100","#c-value","00");

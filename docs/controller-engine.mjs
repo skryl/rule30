@@ -1,3 +1,4 @@
+import {writes} from "./write.mjs";
 import {stationary} from "./stationary.mjs";
 import {subtract} from "./subtract.mjs";
 import {slowdown} from "./counter-time.mjs";
@@ -20,6 +21,9 @@ import {front,live,twin} from "./routes.mjs";
 import {target} from "./target.mjs";
 
 export const controllerModes={
+  gatepair:["Two gates at one site","77","G then F",8,7],
+  writegate:["Write inputs, read a gate","7","Hex gate",4,3],
+  write:["Program four commands","17/11SI","Word/ops",0],
   scanner:["Choose twelve outputs","010101010101","Target bits",0],
   scanraw:["One bit changes a read","0/3","Input/passes",0],
   fourpass:["Subtract four times","000011","Digits",0],
@@ -84,6 +88,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  gatepair:writes,writegate:writes,write:writes,
   scanner:stationary,scanraw:stationary,
   fourpass:subtract,twopass:subtract,rate:slowdown,rhythm:slowdown,stagger:slowdown,
   junction,eqcounter:junction,port,
@@ -98,4 +103,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

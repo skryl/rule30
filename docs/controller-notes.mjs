@@ -2,6 +2,12 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  gatepair:["Two gates at the same site","Choose any pair of opcodes. The first gate computes X from A and B. The second uses that result and a fresh bit C.",
+    "Enter two hexadecimal digits. In 77 with ABC = 111, flip site 296 after tick 6,221. The new input stays at one and the second NAND changes from one to zero."],
+  writegate:["Write two inputs, then compute","Choose any Boolean instruction. The machine writes A and B to site 296 on successive passes. It computes the gate at that site two passes after A.",
+    "Use any hexadecimal digit. Try 7 for NAND and AB = 11. Flip only the first write to see how the answer changes."],
+  write:["Program the stationary scanner","Four commands share a counter and a growing data word. Write zero or one, sample the word or invert the sample. Every command returns to the same station.",
+    "Use a decimal starting word, a slash and 1–8 commands from 0, 1, S and I. Try 17/11S, then change the last command to I."],
   scanner:["Choose the next twelve outputs","Request any sequence of up to twelve bits. The simulator finds a starting word, then reads the changing row at site 296.",
     "Type 1–12 bits or tap the Target row. The first reading is at tick 953. Subsequent readings are 2,634 ticks apart. Each bit loads the counter below it."],
   scanraw:["Change the next read","One counter returns to the same sites forever. Its three inputs come from the changing row. Flip the first result and watch the next gate.",
@@ -130,6 +136,21 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  gatepair:["How two gates share a result",
+    "The compiler selects one of eight data words from the two opcodes. It can keep, complement or fix each input independently. The first sample computes X. Another write carries the encoded C. A second sample gives the answer.",
+    "The middle bit goes directly into the changing row. Lean also checks the diagnostic case. Setting just that bit to V leaves the next write alone and makes the second gate evaluate F(V,C). A chain of arbitrary depth remains open.",
+    "The five commands take 2,634 ticks each. The visible answers occupy site 296 at ticks 6,221 and 11,489. Two trailing commands, S and I, label the final gate. A fixed pattern of 5,269 sites reports exactly when its result is one.",
+    "SCANNER_CHAIN",["CompassCompiler","compiler",154],["CompassChain","Valid.causal",103],["CompassCompiler","detected",164]],
+  writegate:["The gate comes from the initial word",
+    "Selecting a gate changes at most seven data bits. The three active commands stay the same. They write A, write B and sample. The inputs enter as separate commands, so choosing the gate requires no knowledge of their values.",
+    "A fourth command I labels the read. The detector looks for the one result followed by this label. It can watch the whole run without reporting either earlier write.",
+    "One counter returns every 2,634 ticks. Site 296 gives A at 953, B at 3,587 and the desired Boolean function at 6,221. The initial right word above the counter header never exceeds 78.",
+    "COMPASS_WRITE",["CompassTable","realize",81],["CompassTagged","seen",42],["CompassTagged","only",53]],
+  write:["What the four commands change",
+    "S keeps the current sample and I inverts it. Commands 0 and 1 force the requested value. Each has its own two-bit code, which meets the incoming data at the same three sites.",
+    "The initial tape contains all the commands. After each command the count returns to one. The data on the right continue changing. The theorem covers arbitrary finite programs.",
+    "For code bits D and M, the output is D when M is one and sample XOR D otherwise. At tick 952 the three physical inputs are NOT D, M and NOT sample. Rule 30 computes the output on the next tick.",
+    "COMPASS_WRITE",["CompassProgram","At.observe",124],["CompassShort","short_active",22],["CompassSilence","reportsShort",75]],
   scanner:["A finite menu on a repeating machine",
     "All 4,096 twelve-bit patterns occur. An accelerated search chose an input for each pattern. Only the starting word comes from that list. The display measures every result and counter from the evolving cells.",
     "This shows how to arrange twelve outputs in advance. A general compiler would also have to work for arbitrarily long computations, with later instructions responding to earlier data.",
@@ -450,6 +471,13 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.writing)return '<h2>Build the computation</h2><p>All three examples put their answers at site 296. The input word and command tape are installed before the first tick.</p><div class="revisit-list">'+
+    link("write","17/11SI",0,8855,"Sample, then invert","Watch the next read")+
+    link("writegate","6",2,6221,"Write 1 and 0","XOR = 1")+
+    link("gatepair","77",7,6221,"Two NANDs · first gate","X = 0")+
+    link("gatepair","77",7,11489,"Use X and a new one","Y = 1")+
+    link("gatepair","6D",4,11489,"XOR, then implication","Try Flip one cell")+"</div>";
+
   if(s.scanner)return '<h2>What changes on the next pass?</h2><p>The input begins at site 202. The scanner runs every 2,634 ticks. Select a program or compare two passes on input zero.</p><div class="revisit-list">'+
     link("scanraw","0/3",0,3587,"Read after one pass","Try Flip one cell")+
     link("scanner","010101010101",0,29927,"Alternate the result","Input 1,859")+

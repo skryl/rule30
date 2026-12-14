@@ -38,6 +38,19 @@ def radial_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode in ("write", "writegate", "gatepair"):
+        import scanner_chain as sc
+        from compass_write import TABLE
+        def table(code):
+            g = int(code, 16)
+            return (g&9) + ((g&2)<<1) + ((g&4)>>1)
+        if mode == "write":
+            w, p = word.split("/")
+            return sc.seed(int(w), p)
+        if mode == "writegate":
+            return sc.seed(TABLE[table(word)], f"{state:02b}SI")
+        m = sc.layout(*map(table, word))
+        return sc.seed(m.word, m.program(*map(int, f"{state:03b}"))+"SI")
     if mode in ("scanner", "scanraw"):
         import scanner_search as sc
         if mode == "scanner":

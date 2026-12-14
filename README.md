@@ -28,6 +28,41 @@ and the [remaining proof obligations](https://rule30.computer/rule30-computer.pd
 
 ## Latest findings
 
+**[Two gates share one physical cell](https://rule30.computer/#circuits?demo=growth&mode=gatepair&t=11489).**
+Choose any of the 16 instructions for G and any for F. The new
+[compiler](SCANNER_CHAIN.md) handles all **256 pairs**. It chooses
+an initial word and independent encodings of A, B and C from the
+two gate names. The first answer X = G(A,B) is the actual bit that
+the second gate uses to compute F(X,C).
+
+Try two NANDs with all inputs one. The five commands are `11S1S`.
+The S command reads the changing word.
+
+| Tick | Site 296 | Ordinary | [Change just X](https://rule30.computer/#circuits?demo=growth&mode=gatepair&flip=1&t=11489) |
+| ---: | --- | ---: | ---: |
+| 953 | Write A | 1 | 1 |
+| 3,587 | Write B | 1 | 1 |
+| 6,221 | [Compute X](https://rule30.computer/#circuits?demo=growth&mode=gatepair&t=6221) | 0 | 0 → 1 |
+| 8,855 | Write C | 1 | 1 |
+| 11,489 | Compute NAND(X,C) | 1 | 0 |
+
+Lean proves the [two-gate theorem](Rule30/CompassCompiler.lean),
+including the effect of forcing X to either value. An independent
+replay matched all 6,144 ordinary and comparison runs. A single
+detector can ignore all earlier writes and report just a final one.
+[Try all four commands](https://rule30.computer/#circuits?demo=growth&mode=write&t=8855)
+or [build one gate](https://rule30.computer/#circuits?demo=growth&mode=writegate&t=6221).
+
+**Universality remains open.** This compiler handles two dependent
+gates. Keeping the controller running is possible, but its data word
+changes. We have no general rule for passing the resulting word to
+the next computation while preserving access to growing memory.
+
+Other recent results include [eight cyclic instructions](QUAD_COMMAND.md),
+[a stored answer recovered after reset](QUAD_COMMAND_RECALL.md),
+[a loop where a bit changes gate timing](QUICK_TWENTY.md), and
+[a repeating program with a moving reader](WATCH_RELAY_CYCLE.md).
+
 **One scanner keeps coming back.** Every 2,634 ticks the same three
 cells feed a gate. Its result sets a counter. A second gate restores
 the count to one, then the scanner reads the changed word again.

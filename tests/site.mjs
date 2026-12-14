@@ -1015,6 +1015,24 @@ for(const flip of [false,true]){
 for(const [mode,word] of [["scanner","0012"],["scanner","1".repeat(13)],["scanraw","0/13"],["scanraw","262144/2"]])
   assert.throws(()=>storageRun(null,{mode,word}));
 
+for(const state of [0,1,2,3])for(const g of GATES){
+  const s=replayStorage({mode:"writegate",word:g.hex,state});
+  assert.equal(s.writing.steps[2].stored,parseInt(g.hex,16)>>((state>>1)+2*(state&1))&1);
+}
+for(const [word,state] of [["77",7],["6D",4],["8A",6],["16",2],["6C",3],["6B",5],["69",1],["0F",0]]){
+  for(const flip of [false,true]){
+    const s=replayStorage({mode:"gatepair",state,word,flip});
+    const [g,f]=Array.from(word,c=>parseInt(c,16)),[a,b,c]=Array.from(state.toString(2).padStart(3,"0"),Number);
+    const x=(g>>(a+2*b)&1)^Number(flip),answer=f>>(x+2*c)&1;
+    assert.equal(s.writing.steps[2].stored,x);
+    assert.equal(s.writing.steps[4].stored,answer);
+    assert.deepEqual(s.writing.hits,answer?[11489]:[]);
+  }
+}
+for(const word of ["0/S","78/10S","120/10SI00SI","1886975/11S1S"])replayStorage({mode:"write",word});
+for(const [mode,word] of [["write","-1/I"],["write","1/D"],["write","1/111111111"],["gatepair","F"],["writegate","GG"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);

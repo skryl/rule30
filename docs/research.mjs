@@ -160,6 +160,7 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["gatepair",11489,"All 256 ordered pairs of Boolean gates"],["writegate",6221,"Compute from two writes"],["write",8855,"Four commands at one site"],
     ["scanraw",3587,"A bit changes the next read"],["scanner",29927,"Choose any twelve outputs"],
     ["fourpass",1566,"Four subtractions on the same digits"],
     ["rhythm",738,"A rewritten bit changes the next delay"],["rate",360],["stagger",300],["twopass",1272],
