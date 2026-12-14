@@ -225,3 +225,5 @@ import Rule30.CompassParallel
 import Rule30.TransitEntropy
 import Rule30.Ring
 import Rule30.DuetDirect
+import Rule30.Quad.CommandRelayRepeat
+import Rule30.CompassRescan
