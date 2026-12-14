@@ -1,4 +1,4 @@
-import Rule30.DualPorts
+import Rule30.DualPanel
 
 /-!
 Two physical command cells are consumed and written anew at every

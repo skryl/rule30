@@ -13,7 +13,6 @@ from ring_scan import bits, pack, push, scan
 from twin_relay import back_int
 
 STRIDE = 70
-MASK40 = (1 << 40) - 1
 EMIT = 630571666023
 LABEL = (28418207376, 28418207822, 30743053234, 30743049723)
 CURRENT = ((0, 0, 2), (0, 2, 0), (2, 2, 1), (2, 0, 2))
@@ -107,6 +106,22 @@ def action(f, u):
     return f >> (2*u) & 3
 
 
+def literal(mode, value):
+    """Use exactly one fresh operand ray in this instruction."""
+    if mode not in MODES or value not in (0, 1):
+        raise ValueError("Choose an existing mode and a single bit.")
+    return MODES[mode][1 + value]
+
+
+def adder(a, b, n):
+    """Generate the load and add instructions, least significant bit first."""
+    if n < 0 or not (0 <= a < 1 << n and 0 <= b < 1 << n):
+        raise ValueError("Use unsigned operands fitting the chosen width.")
+    return [code for i in range(n) for code in (
+        literal("first", a >> i & 1), literal("add", b >> i & 1)
+    )]
+
+
 def address(k):
     return STRIDE*k
 
@@ -169,6 +184,14 @@ def block(q, x):
     return tuple(state), x
 
 
+def cases():
+    """Return the 110-ray first packet for each native replay test."""
+    for f in range(256):
+        for u in range(4):
+            x = pack(seed([f], u, 110))
+            yield f"{x >> 64:x} {x & ((1 << 64)-1):016x}"
+
+
 def certificate():
     """Check all instructions, all initial states and all incoming carries."""
     triples = list(product(range(3), repeat=3))
@@ -200,6 +223,7 @@ class Step:
     writes: tuple
     result: int
     date: str
+    sum_ray: int
 
 
 def execute(ops, v, count, change=None, default=FEEDBACK):
@@ -224,8 +248,20 @@ def execute(ops, v, count, change=None, default=FEEDBACK):
         u = action(f, v)
         assert writes == [0, 1, pair(1-(u >> 1), 1), u]
         assert pack(x[i+70:i+110]) == LABEL[u]
-        yield Step(k, v, f, tuple(writes), u, sample(h, 6*k+6))
+        yield Step(k, v, f, tuple(writes), u, sample(h, 6*k+6), x[i+70+9])
         v = u
+
+
+def add(a, b, n, carry=0):
+    """Sample the physical sum rays and the last high port."""
+    ops = adder(a, b, n)
+    start = pair(0, carry)
+    result = 0
+    for step in execute(ops, start, 2*n):
+        if step.stage % 2:
+            result |= step.sum_ray << (step.stage//2)
+            carry = step.writes[-1] >> 1
+    return result, carry
 
 
 def main():
@@ -236,10 +272,26 @@ def main():
     parser.add_argument("--set", nargs=2, metavar=("K", "AB"),
                         help="Diagnostic replacement of the raw pair at stage K.")
     parser.add_argument("--check", action="store_true", help="Check the full certificate.")
+    parser.add_argument("--cases", action="store_true",
+                        help="Emit first-packet prefixes for tests/dual_replay.cpp.")
+    parser.add_argument("--add", nargs=2, metavar=("A", "B"), type=int,
+                        help="Add two nonnegative integers using the physical sum rays.")
     args = parser.parse_args()
+    if args.cases:
+        print(*cases(), sep="\n")
+        return
     if args.check:
         certificate()
         print("Checked 256 tables, four input pairs and 27 incoming triples.")
+    if args.add is not None:
+        a, b = args.add
+        if a < 0 or b < 0:
+            parser.error("Use nonnegative integers.")
+        n = max(1, a.bit_length(), b.bit_length())
+        value, carry = add(a, b, n)
+        print(f"{a} + {b} = {value + (carry << n)} "
+              f"({n} low bits {value:0{n}b}, carry {carry})")
+        return
     if args.more < 0:
         parser.error("Use a nonnegative extension.")
     ops = list(bytes.fromhex(args.ops))

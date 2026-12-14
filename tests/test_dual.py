@@ -114,6 +114,46 @@ class Dual(unittest.TestCase):
                 self.assertEqual(d.ports(passes(seed, 6*(k+j)), d.address(k+j)), v)
                 v = d.action(d.FEEDBACK, v)
 
+    def test_panel(self):
+        for a in range(2):
+            for b in range(2):
+                f = ((112, 53), (141, 156))[a][b]
+                self.assertEqual(d.WORDS[f], d.WORDS[112] ^ (a << 2) ^ (b << 13))
+                for u in range(4):
+                    x, y = u & 1, u >> 1
+                    v = (d.pair(y ^ (x | (1-b)), x) if a else
+                         d.pair(not (x and b) if y else b, y and not x))
+                    self.assertEqual(d.action(f, u), v)
+
+    def test_literal_operands(self):
+        for x in range(2):
+            expected = {
+                "first": lambda a, b: (x, b),
+                "second": lambda a, b: (a, x),
+                "right": lambda a, b: (b, x),
+                "left": lambda a, b: (x, a),
+                "guard": lambda a, b: (a if x else not (a and b), b),
+                "add": lambda a, b: (1 ^ a ^ b ^ x, (a+b+x) >> 1),
+                "cell": lambda a, b: (b ^ (a | (1-x)), a),
+            }
+            for mode, truth in expected.items():
+                self.assertEqual(d.literal(mode, x), d.table(truth))
+
+    def test_add(self):
+        for n in (0, 1, 2, 6, 10):
+            for carry in (0, 1):
+                m = (1 << n) - 1
+                for a, b in ((0, m), (m, m), (m//2, m//3)):
+                    low, high = d.add(a, b, n, carry)
+                    self.assertEqual(low + (high << n), a+b+carry)
+
+    def test_native_prefixes(self):
+        rows = list(d.cases())
+        self.assertEqual(len(rows), 1024)
+        for i, row in enumerate(rows):
+            hi, lo = (int(z, 16) for z in row.split())
+            self.assertEqual((hi << 64) | lo, pack(d.seed([i//4], i%4, 110)))
+
     def test_bad_values(self):
         with self.assertRaises(ValueError):
             d.digits("22")
@@ -121,6 +161,10 @@ class Dual(unittest.TestCase):
             list(d.execute([], 1, 3, change=(4, 0)))
         with self.assertRaises(ValueError):
             d.stream([256], 21)
+        with self.assertRaises(ValueError):
+            d.add(0, 4, 2)
+        with self.assertRaises(ValueError):
+            d.literal("add", 2)
 
 
 if __name__ == "__main__":

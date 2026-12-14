@@ -1,4 +1,4 @@
-import Rule30.TwinRelay
+import Rule30.TwinRelayWalk
 
 /-!
 Two independent raw command cells select one of four states. A command

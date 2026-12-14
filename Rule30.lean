@@ -244,3 +244,5 @@ import Rule30.CompassFourRead
 import Rule30.CompassFourEncoding
 import Rule30.WatchHeadChain
 import Rule30.WatchHeadFour
+import Rule30.Dual
+import Rule30.ForwardArray
