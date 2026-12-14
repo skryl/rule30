@@ -221,3 +221,6 @@ import Rule30.CompassCompiler
 import Rule30.WatchDuetAligned
 import Rule30.Quad.CommandPairCause
 import Rule30.QuickLifetimeMemory
+import Rule30.CompassParallel
+import Rule30.TransitEntropy
+import Rule30.Ring
