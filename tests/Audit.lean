@@ -4310,3 +4310,14 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Twin.quiet_two
 #print axioms Twin.physical_tail
 #print axioms Twin.old_ticks
+#print axioms Rotor.Front.Pair.Compass.Cases.actual
+#print axioms Rotor.Front.Pair.Compass.Phase.next
+#print axioms Rotor.Front.Pair.Compass.Phase.sensitive
+#print axioms Rotor.Front.Pair.Compass.Phase.polarity
+#print axioms Rotor.Front.Pair.Compass.Port.Palette.sample
+#print axioms Rotor.Front.Pair.Compass.Port.Palette.Active.inputs
+#print axioms Rotor.Front.Pair.Compass.Port.Palette.choose
+#print axioms Rotor.Front.Pair.Compass.Port.Palette.read_late
+#print axioms Rotor.Front.Pair.Compass.Port.Palette.left
+#print axioms Rotor.Front.Pair.Compass.Port.Palette.right
+#print axioms Rotor.Front.Pair.Compass.Port.Palette.only

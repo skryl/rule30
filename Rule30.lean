@@ -231,3 +231,4 @@ import Rule30.QuickLifetimeInput
 import Rule30.QuickLifetimeSampleInput
 import Rule30.WatchVaultDecisive
 import Rule30.Twin
+import Rule30.CompassSingle
