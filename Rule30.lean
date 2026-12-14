@@ -290,3 +290,4 @@ import Rule30.CompassBorrowRead
 import Rule30.WatchHeadMuxExample
 import Rule30.MotorLoopExample
 import Rule30.ForwardWall
+import Rule30.Quad.GliderRhythmRun
