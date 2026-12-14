@@ -160,6 +160,10 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["compose",140,"Any gate can feed any second gate"],
+    ["travelpair",3807,"Two computed values feed the next NAND forever"],
+    ["outputs",236,"Two inputs, all 256 pairs of answers"],
+    ["frontnor",3893,"A NAND can launch an indefinite NOR chain"],
     ["reload",2900,"Use a saved answer in another write"],
     ["recall",300,"Recover all 16 gate answers after a clear"],
     ["tasks",6001],["storecmd",600,"Recover a completed instruction history",1],
@@ -226,9 +230,9 @@ function checklist(items,done) {
 export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
-    '<p>One run can write two inputs, clear its register, recover any of their 16 Boolean combinations from storage and use the answer in a new write. Another circuit writes every 28 ticks forever on a fixed background.</p>'+
-    '<p>The missing step is to use growing memory to decide what to read and write next, for as long as a universal source program runs. The current loads still take their two input bits from the initial program.</p></div>'+
-    '<div class="counter-demo"><span>After the clear</span><div>206 ticks</div><span>Stored answer to live register</span><a href="#circuits?demo=growth&mode=reload&t=2694">Find the stored bit →</a><a href="#circuits?demo=growth&mode=reload&t=2900">Use it in a NAND →</a><a href="#circuits?demo=growth&mode=tasks&t=6001">Run two loads →</a></div></section>'+
+    '<p>Any of the 16 gates can feed any second gate. Two fixed patterns report both answers in order and stay silent forever. A different circuit passes the last two computed values to another NAND indefinitely.</p>'+
+    '<p>The two-gate circuit has a preset cutoff. The repeating NAND loop keeps only two bits. We still need a program that can use growing memory to decide which operation runs next, for as long as the computation requires.</p></div>'+
+    '<div class="counter-demo"><span>Linked gates</span><div>512 programs</div><span>16 first gates × 16 second gates × 2 inputs to reuse</span><a href="#circuits?demo=growth&mode=compose&t=60">Follow a live operand →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Five routes to universality</h2><p>One successful route would suffice. Each needs a simulation that works for every step and reports exactly when the source halts.</p>'+checklist(open,false)+'<a class="source" href="./rule30-computer.pdf">Read the whitepaper →</a></section></div>'+
     '<section class="card deep"><h2>Research notes</h2>'+

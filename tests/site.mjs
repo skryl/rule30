@@ -824,7 +824,36 @@ for(const [mode,word] of [["schedule","1"],["adder","11a"],["tasks","611/12"],["
   assert.throws(()=>storageRun(null,{mode,word}));
 
 
+// Exercise every gate selection and both branches of the live capture.
+for(const state of [0,1,2,3]){
+  const a=state>>1,b=state&1;
+  for(const flip of [false,true]){
+    for(const {hex:g} of GATES)for(const {hex:h} of GATES){
+      const value=(gate,x,y)=>parseInt(gate,16)>>(x+2*y)&1;
+      for(const input of ["A","B"]){
+        const s=storageRun(null,{mode:"compose",state,word:g+"/"+h+"/"+input,flip});
+        const f=s.flow,v=value(g,a,b)^Number(flip);
+        assert.equal(f.hits.length,2);
+        assert.equal(f.v,v);
+        assert.equal(f.z.bit,value(h,input==="A"?a:b,v));
+        assert.equal(s.cell(s.edit[0]+4,1),v);
+        assert(f.z.t+4<=f.limit&&f.limit<=344);
+      }
+      const s=storageRun(null,{mode:"outputs",state,word:g+"/"+h,flip});
+      const v=b^Number(flip);
+      assert.equal(s.flow.y.bit,value(g,a,v));
+      assert.equal(s.flow.z.bit,value(h,a,v));
+    }
+    for(const word of ["6/2/A","A/B/B","7/7/B","4/8/A"])replayStorage({mode:"compose",state,word,flip});
+    for(const word of ["6/8","F/0","7/9"])replayStorage({mode:"outputs",state,word,flip});
+  }
+  for(const word of ["T","NNNN","TNNNTT"])replayStorage({mode:"travelpair",word,state});
+  for(const word of ["1","010"])replayStorage({mode:"frontnor",word,state});
+}
+for(const [mode,word] of [["compose","6/8"],["compose","6/F/D"],["outputs","B/10"],["frontnor","02"],["travelpair","NA"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);
-console.log("All 63 memory and readback circuits agree with independent physical replays on "+memories.length+" rows");
+console.log("All "+new Set(memories.map(c=>c.mode)).size+" memory and readback circuits agree with independent physical replays on "+memories.length+" rows");

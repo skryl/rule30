@@ -28,9 +28,54 @@ and the [remaining proof obligations](https://rule30.computer/rule30-computer.pd
 
 ## Latest findings
 
-**One Rule 30 run can clear a register, recover a computed answer
-from storage and use it in another write.** Turing universality remains
-open. The [Lean proof](WATCH_LOAD.md) covers all 16 gates, arbitrary
+**One gate can feed any other gate.** Choose G and H from all 16
+instructions. Two fixed patterns report R = G(A,B) and then H(A,R)
+or H(B,R). [Lean checks all 512 programs](QUICK_COMPOSITION.md),
+including a one-cell test of whether the second gate uses the value
+that reached it. Neither detector ever reports again.
+
+[Try the half adder](https://rule30.computer/#circuits?demo=growth&mode=compose&t=60)
+with both inputs set to 1. Gate 6 computes the sum by XOR. Gate 2
+computes carry by testing A AND NOT sum. Both answers travel from
+site 4 to site 2 on the same orbit.
+
+| Tick | What to watch |
+| ---: | --- |
+| [60](https://rule30.computer/#circuits?demo=growth&mode=compose&t=60) | The first 15-cell pattern announces sum 0. |
+| [64](https://rule30.computer/#circuits?demo=growth&mode=compose&t=64) | The sum arrives at site 2, where the second gate takes its operand. |
+| [140](https://rule30.computer/#circuits?demo=growth&mode=compose&t=140) | The second pattern announces carry 1. |
+| [Flip the sum](https://rule30.computer/#circuits?demo=growth&mode=compose&flip=1&t=92) | In a separate copy, change just site 2 after tick 64. Carry is now 0 and arrives at 92. |
+
+**Turing universality remains open.** This program has a preset
+[clock cutoff](QUICK_CUTOFF.md). In a separate
+[two-register loop](https://rule30.computer/#circuits?demo=growth&mode=travelpair&t=3807)
+the last two computed values feed a NAND gate indefinitely. That
+[loop](TRAVELING_PAIR.md) uses only two bits of state. The central
+challenge is to keep making data-dependent decisions with a growing
+supply of writable memory and no preset deadline.
+
+- [Two independent answers](https://rule30.computer/#circuits?demo=growth&mode=outputs&t=236)
+  cover all [256 maps from two bits to two bits](QUICK_RETURN.md).
+- [A traveling NOR chain](https://rule30.computer/#circuits?demo=growth&mode=frontnor&t=3893)
+  starts from [NAND of two literal cells](TRAVELING_NOR.md).
+- [A second decoder](WATCH_DUAL.md) takes two previously computed
+  operands. [Two selectable banks](WATCH_BANKS.md) retain a choice
+  across arbitrarily many visits.
+- [A moving target](MINI_CONTACT.md) receives a new write after
+  642 operations. [A selector](SWITCH_CHAIN.md) can change every
+  subsequent address.
+- [A stationary controller](QUAD_STATION.md) reads a site beyond its
+  finite input. A [programmable detector](QUICK_PRIORITY.md) can
+  report on any chosen round.
+- [Nine-bit coverage](TRANSITIVITY.md) and a [criterion for arbitrary
+  register widths](TRANSIT_WALK.md) concern externally chosen read
+  times. They leave autonomous control open.
+
+### Stored results after a clear
+
+
+One Rule 30 run can clear a register, recover a computed answer
+from storage and use it in another write. The [Lean proof](WATCH_LOAD.md) covers all 16 gates, arbitrary
 finite right words and the remaining commands on the same orbit.
 
 [Run XOR followed by NAND](https://rule30.computer/#circuits?demo=growth&mode=reload&word=6&state=7&t=2394)

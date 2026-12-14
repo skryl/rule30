@@ -1,9 +1,15 @@
+import {compose} from "./compose.mjs";
+import {travel} from "./travel.mjs";
 import {accumulator,reload} from "./commands.mjs";
 import {periodic,choice} from "./quick.mjs";
 import {front,live,twin} from "./routes.mjs";
 import {target} from "./target.mjs";
 
 export const controllerModes={
+  compose:["Two linked gates","6/2/A","G/H/input",4,3],
+  outputs:["Two outputs","6/8","G/H",4,3],
+  travelpair:["Two moving registers","NNNNNN","Commands",4,3],
+  frontnor:["Traveling NOR","00101","Bits",4,3],
   recall:["After a clear","8","Hex gate",4,3],
   reload:["Read and reuse","6","Hex gate",8,7],
   tasks:["Mix loads and writes","610/1/?/811/?","Steps",0],
@@ -23,8 +29,9 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  compose,outputs:compose,travelpair:travel,frontnor:travel,
   recall:accumulator,reload,tasks:reload,storecmd:accumulator,select:accumulator,
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["compose","outputs","recall","quick","live","twin","target","supply","mini"];

@@ -11,6 +11,8 @@ import live_feedback
 import mini
 import packet_target
 import quick_choice
+import quick_composition
+import quick_return
 import quick_clock
 import recurrent_twin
 import sensor_synth
@@ -24,6 +26,8 @@ def digits(s):
 
 
 data = {
+    "twoOutputs": quick_return.PROGRAMS,
+    "compositions": quick_composition.CODES,
     "stopWall": digits(watch_program.WALL),
     "safe": sorted(watch_program.STABLE),
     "select": watch_program.COUNTS,

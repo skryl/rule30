@@ -26,6 +26,20 @@ def branch_prefix():
 
 @cache
 def expected(mode, word, state):
+    if mode == "compose":
+        from quick_composition import Job
+        g, h, use = word.split("/")
+        return Job(int(g, 16), int(h, 16), use == "A", *divmod(state, 2)).seed()
+    if mode == "outputs":
+        from quick_return import seed
+        return seed(*(int(k, 16) for k in word.split("/")), *divmod(state, 2))
+    if mode in ("travelpair", "frontnor"):
+        import front_pair
+        import front_nor
+        module = front_pair if mode == "travelpair" else front_nor
+        width, value = module.prepare(word, *divmod(state, 2))
+        n = width + (763 if mode == "travelpair" else 0)
+        return Row(f"{value:0{n}b}"[::-1], -width)
     if mode in ("recall", "storecmd", "select", "reload", "tasks"):
         import watch_program as wp
         import watch_store as ws

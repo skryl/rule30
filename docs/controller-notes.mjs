@@ -1,6 +1,15 @@
+import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  compose:["Two gates, one live connection","The first gate sends a bit to site 2. The second uses it alongside A or B. Two fixed patterns report the answers in order, then stay silent forever.",
+    "Try 6/2/A with AB = 11. Flip the sum at tick 64. The carry changes from 1 at tick 140 to 0 at tick 92. Pick other gates below."],
+  outputs:["Two answers from the same inputs","The same two cells receive two answers in sequence. Choose two gates independently to try any of the 256 ways to map two bits to two bits.",
+    "Try 6/8 for sum and carry. The first transfer supplies B. Flip that capture to check that both answers use the bit actually stored."],
+  travelpair:["Two registers feed each other","Each NAND writes its answer into X and moves the old X into Y. The next operation sees both. On a repeating background this handoff can continue forever.",
+    "Use N for NAND and T to toggle Y. Try NNNNNN or TNNNTT with any two inputs. Each command is already encoded in the initial row."],
+  frontnor:["A NAND starts a chain of NOR gates","Two cells supply NAND. Its result meets a fresh bit two sites away. The next site receives their NOR and feeds it to another gate.",
+    "Enter up to eight bits. With XY = 11 try 00101. Compare the OR checkpoint with the next NOR output."],
   recall:["What survives a clear?","Run two NANDs and clear the register. Sixteen cells farther right remember the answers to all sixteen two-input gates. One of them decides whether the detector ever fires.",
     "Select a gate below or enter its hex digit. In the AND example, flip site 70 after tick 300 and watch what happens to the first report."],
   reload:["Use the answer after a clear","First erase the register. Then bring a stored gate answer back to the same cell. The next NAND reads that result and writes again on the same run.",
@@ -38,6 +47,26 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  compose:["The sum becomes a carry input",
+    "For 6/2/A the first gate computes A XOR B. The second tests A AND NOT V, where V is the captured sum. That is exactly the carry bit. For input 11 the reports occur at 60 and 140.",
+    "The clock patch has the same length for all four inputs of a program. It gives the circuit time to finish, then prevents every later report. Extending the program while it runs remains open.",
+    "The two patterns on sites −6 through 8 are 101010111001011 and 101010111011100. Four ticks after the first report its bit reaches site 2. Supplying either V here yields H(A,V) or H(B,V) as the only further report. Lean covers all 512 programs and both values at the handoff.",
+    "QUICK_COMPOSITION",["QuickComposition","Code.composition",18],["QuickDependent","Label.circuit",49],["QuickComposition","Code.apart",44]],
+  outputs:["Read two bits in sequence",
+    "For 6/8 the transfer at number 12 carries XOR and number 13 carries AND. These are the low and high bits of the sum. Earlier transfers still happen. The reader counts them to find the two answers.",
+    "Every transfer passes site 4 to site 2 in four ticks. The first of these carries input B. The diagnostic changes only this captured bit. The second transfer gives NAND before either selected result.",
+    "A transfer begins when sites −6 through 3 read 1010101110 and site 4 or 5 is high. Every block of 17 passes contains one. The first-return map is injective. A 23-bit program fixes both opcodes, independent of sites 2 and 8.",
+    "QUICK_RETURN",["QuickPair","Pair.computer",40],["QuickPair","Pair.diagnostic",62],["QuickStop","Return.correct",43]],
+  travelpair:["The last two values of X",
+    "The initial bits at 175 and 177 appear at 0 and 34 after 687 ticks. Each N uses both registers and writes the pair NAND(X,Y), X. A T keeps X and flips Y. The control cell is 29 sites left of X.",
+    "With N alone the state 11 becomes 01, then 10, then 11. The handoff repeats forever on the proved periodic background, with just two registers. The player prepares the finite row for your selected number of commands.",
+    "For a pure NAND loop, X is at −403n and Y at −403n + 34 on tick 687 + 1560n. Toggle takes 195 ticks and moves 48 sites left. Each register is a literal cell.",
+    "TRAVELING_PAIR",["PairComputer","Launch.feedback",41],["PairComputer","Launch.orbit",20],["PairComputer","Launch.common",81]],
+  frontnor:["From a fresh bit to the next NOR",
+    "The state and the incoming bit form OR after 780 ticks. The complement appears 1,170 ticks later. That complement is already in place for the next OR.",
+    "The player compiles enough cells for the finite word shown. The proof also covers a chain supplied forever, with a repeating background for a repeating input stream. The loop carries a single computed bit.",
+    "At tick 1943 + 1950n, read the state at j = −513 − 518n and the operand at j − 2. The OR reaches j − 211. The NOR reaches j − 518.",
+    "TRAVELING_NOR",["PulseComputer","Launch.feedback",35],["PulseComputer","Launch.orbit",21]],
   recall:["Sixteen answers in one row",
     "The initial data word occupies sites 2 through 16. The first two instructions write NAND results at site 2, then a clear writes zero. At tick 300 all four input choices agree everywhere through site 36. The answers lie beyond the old word.",
     "For AND on 11 the first report arrives at tick 626. In a diagnostic copy, changing only the bit at site 70 makes the detector silent forever. Choosing a different gate changes the number of four-tick passes after the clear.",
@@ -133,6 +162,13 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.flow)return flowLesson(s);
+  if(s.mode==="travelpair")return inspect("Trace the two registers",
+    "Jump to each instruction. The pair on the right becomes the input of the next row.",
+    s.history.map(({t,op,x,y,out})=>[t,op==="N"?"NAND":"Toggle",String(x)+y+" → "+out]));
+  if(s.mode==="frontnor")return inspect("Follow the NOR result",
+    "Read each pair and follow its answer into the following gate.",
+    s.sequence.map(({t,x,b,next})=>[t,"NOR("+x+", "+b+")","Next = "+next]));
   if(s.mode==="quick")return `<h2>Two sharp bounds</h2><p>Choose one extreme. The same stationary detector watches both examples.</p><div class="revisit-list">${
     link("quick","4CB3F1163",0,128,"Longest wait","Transfer 17")+
     link("quick","4CB3F1163",0,132,"Capture B","Site 2")+

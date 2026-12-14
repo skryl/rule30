@@ -7,6 +7,23 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
+**What has changed.** There are now two substantially different ways
+to use the result of one gate as the operand of another.
+
+- [Two marked instructions](QUICK_COMPOSITION.md) cover all choices of
+  first gate, second gate and retained input. Every ordinary run gives
+  exactly two reports. A change at a single intermediate site supplies
+  either operand value to the second gate. The clock is programmed to
+  end reporting after a fixed number of ticks. Its alternating background
+  makes this a finite construction.
+- [Two traveling registers](TRAVELING_PAIR.md) can run indefinitely.
+  Each NAND uses two consecutive values of X. The loop by itself cycles
+  through three pairs, and its observations move with the registers.
+- [A second decoder](WATCH_DUAL.md) uses two independent earlier answers,
+  with a stationary alarm. [A selector](SWITCH_CHAIN.md) can redirect
+  every remaining address. The next test is whether an output can change
+  a command that will itself be consumed on a later return.
+
 **A completed return path.** A [fixed-cost load](WATCH_LOAD.md) now
 clears the accumulator, recovers any binary gate from the information
 that survived farther right, and uses it in a new write. This happens
