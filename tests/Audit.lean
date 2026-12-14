@@ -562,3 +562,17 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.PhaseReader.Memory.Route.Connect.fixed_tails
 #print axioms Rule30.PhaseReader.Tail.periodic
 #print axioms Rule30.PhaseReader.Memory.Route.Connect.recurring
+#print axioms Routing.Op.recover
+#print axioms Routing.Sync.check
+#print axioms Routing.Seven.fixed
+#print axioms Routing.Seven.barrier
+#print axioms Routing.Seven.separate
+#print axioms Routing.Seven.return_data
+#print axioms Routing.Seven.literal
+#print axioms Routing.Seven.readout
+#print axioms Routing.Seven.Circuit.correct
+#print axioms Routing.Seven.Circuit.bound
+#print axioms Routing.Seven.Circuit.layout
+#print axioms Routing.Seven.Circuit.finite
+#print axioms Routing.Seven.Circuit.physical
+#print axioms Routing.Seven.Circuit.and_gate
