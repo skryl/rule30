@@ -254,3 +254,4 @@ import Rule30.Quad.FunnelMemory
 import Rule30.Quad.ShuttleCommon
 import Rule30.CompassFourSignedEncoding
 import Rule30.TransitFrontMemory
+import Rule30.WatchHeadWall

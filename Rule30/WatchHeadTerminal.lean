@@ -39,16 +39,17 @@ def finalMargin (n : Nat) := added n+(229+186*280)
 theorem final_wall {n : Nat} (h : n≤229) (e : n%2=0) :
     (finalHead n h).Margin (finalMargin n) := by
   intro p a g f
-  have t := Motion.fixed g lastCode (by rw [last_size.2];decide)
+  have t := Motion.fixed g lastCode (by rw [last_size.2])
   rw [last_size.1,last_size.2] at t
   have u : Tail (compile lastCode p) (229+186*280+a) (decide (n%2=1)) := by
     rw [e];exact t
   rw [finalMargin,Nat.add_assoc]
-  exact wall _ (a:=229+186*280+a) u (by omega) _
+  exact Ray.wall _ (a:=229+186*280+a) u (by omega) _
 
 theorem final_ok {n x : Nat} (h : n≤229) (a : ∀ i<n,readout x i=readout template i) :
     (finalHead n h).good x ∧
     Twelve.Tag ((finalHead n h).update x) ((walk x n).testBit 0) := by
+  dsimp only [finalHead,Block.scan]
   obtain ⟨c,e⟩ := last_ok (walk x n)
   exact ⟨⟨a,c⟩,e⟩
 
@@ -70,7 +71,7 @@ def extension (t : Terminal d) (fs : List α) := (fs.map t.margin).sum+t.size
 theorem bounded (t : Terminal d) (fs : List α) :
     (t.block fs).Margin (t.extension fs) := by
   apply Block.Margin.next
-  · exact Block.Margin.chain (ms:=d.act) (ks:=t.margin) (fun i g e => t.wall i g e) fs
+  · exact Block.Margin.chain (ms:=d.act) (ks:=t.margin) (fun i => t.wall i) fs
   exact t.period
 
 theorem encoded (t : Terminal d) (fs : Code (List α)) (xs : Code Nat)

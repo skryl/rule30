@@ -1,6 +1,7 @@
 import unittest
 
-from watch_head import Cell, channel, cyclic_rail, hidden, replay_channel, replay_hidden, route
+from watch_head import (FRONT, LOW, Cell, channel, check_cycle, check_terminal, cyclic_rail,
+                        hidden, layout, replay_channel, replay_hidden, route, terminal)
 
 
 class Head(unittest.TestCase):
@@ -45,6 +46,31 @@ class Head(unittest.TestCase):
                 self.assertEqual(x.gate, Cell(304, -303, 1-(a | b)))
                 self.assertEqual(x.next, Cell(870, -532, x.gate.bit))
 
+    def test_independent_cycles(self):
+        command = "~0="
+        heads = tuple(map(hidden, command))
+        visits = replay_hidden(command, 2, initial=1)
+        self.assertEqual(check_cycle(heads, LOW | 1 << 50, visits)[1], 30)
+        commands = [(0, 0), (7, 0)]
+        heads = tuple(channel(*cmd) for cmd in commands)
+        visits = replay_channel(commands, 3, extra=0x123)
+        self.assertEqual(check_cycle(heads, 0x123 << 1, visits)[1], 42)
+
+    def test_hidden_terminal(self):
+        trace = replay_hidden("~", initial=1, ops="")
+        self.assertEqual((trace.first, trace.stable), (None, 31964))
+        heads = (hidden("~"), terminal(FRONT))
+        self.assertEqual(layout(heads).deadline, 31904)
+        self.assertEqual(trace.accumulator, (Cell(31904, 2, 0),))
+        self.assertEqual(check_terminal(heads, LOW | 1 << 50, "", trace)[1], 31972)
+
+    def test_channel_terminal(self):
+        trace = replay_channel([(1, 1)], ops="1?")
+        self.assertEqual((trace.first, trace.stable), (23941, None))
+        heads = (channel(1, 1), terminal(()))
+        self.assertEqual(trace.accumulator, (Cell(23840, 2, 0), Cell(23940, 2, 1)))
+        self.assertEqual(check_terminal(heads, 0, "1?", trace)[1], 23951)
+
     def test_errors(self):
         with self.assertRaises(ValueError):
             replay_hidden("~", change=0, initial=1)
@@ -54,3 +80,7 @@ class Head(unittest.TestCase):
             replay_channel([])
         with self.assertRaises(ValueError):
             channel(-1, 0)
+        with self.assertRaises(ValueError):
+            replay_hidden("=", 3, ops="")
+        with self.assertRaises(ValueError):
+            cyclic_rail((), 8)
