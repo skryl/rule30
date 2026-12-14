@@ -2,6 +2,10 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  scanner:["Choose the next twelve outputs","Request any sequence of up to twelve bits. The simulator finds a starting word, then reads the changing row at site 296.",
+    "Type 1–12 bits or tap the Target row. The first reading is at tick 953. Subsequent readings are 2,634 ticks apart. Each bit loads the counter below it."],
+  scanraw:["Change the next read","One counter returns to the same sites forever. Its three inputs come from the changing row. Flip the first result and watch the next gate.",
+    "Use input 0 through 262143 and 2–12 passes. Try 0/3, then flip site 296 immediately after tick 953. Compare the three operands at tick 3,584."],
   fourpass:["Subtract four times","A binary word counts down on its original digits. A write on the second digit helps decide when all higher digits get the borrow.",
     "Enter 2–12 binary digits. With 000011 the last subtraction wraps zero to 111111. Flip the second digit at tick 108 to change the timing."],
   twopass:["Subtract twice","A single set of moving cells shows three words. The same digits hold the input and the results of two subtractions.",
@@ -126,6 +130,16 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  scanner:["A finite menu on a repeating machine",
+    "All 4,096 twelve-bit patterns occur. An accelerated search chose an input for each pattern. Only the starting word comes from that list. The display measures every result and counter from the evolving cells.",
+    "This shows how to arrange twelve outputs in advance. A general compiler would also have to work for arbitrarily long computations, with later instructions responding to earlier data.",
+    "At tick 2,634k + 953 the output is NOT (A AND (B OR C)) using sites 297 through 299 three ticks earlier. One 2,649-cell detector reports exactly the ones. On input 19,449 its first report comes at tick 29,927.",
+    "SCANNER_SEARCH",["CompassPrefixes","correct",44],["CompassExamples","first",23],["CompassExamples","no_report",18]],
+  scanraw:["A computed bit feeds the next visit",
+    "The result sets a count of zero or one. A second gate always restores one. By the time the counter returns, the word to its right has changed. Another three cells enter the gate.",
+    "With input 0 the first two outputs are both one. Flipping just the first result after sampling changes the next inputs from 010 to 101. The new result is zero, even though the controller has returned to the same configuration.",
+    "Write the entire right side as an integer. Each pass prepends a fixed 2,634-bit word and runs 2,634 updates x XOR ((x >> 1) OR (x >> 2)). The high bit moves 2,634 sites right per pass. Reusing arbitrarily old data under program control is open.",
+    "COMPASS_SCANNER",["CompassScanner","Live.gates",84],["CompassChange","influence",42],["CompassWhole","measure",67]],
   fourpass:["Which subtraction reaches the high digits?",
     "A low pair advances through a four-step cycle. If it starts at 3, only the last subtraction borrows from the higher digits. Starting at 0 needs that borrow immediately. The register uses different arrival times to encode this choice.",
     "The ordinary run subtracts four times at any finite width. The optional change at tick 108 can make all high outputs of the third subtraction change. A fifth subtraction may require a second borrow into the high digits.",
@@ -436,6 +450,12 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.scanner)return '<h2>What changes on the next pass?</h2><p>The input begins at site 202. The scanner runs every 2,634 ticks. Select a program or compare two passes on input zero.</p><div class="revisit-list">'+
+    link("scanraw","0/3",0,3587,"Read after one pass","Try Flip one cell")+
+    link("scanner","010101010101",0,29927,"Alternate the result","Input 1,859")+
+    link("scanner","000000000001",0,29927,"First report on pass 12","Input 19,449")+
+    link("scanner","000000000000",0,31608,"Twelve quiet passes","Input 68,012")+"</div>";
+
   if(s.minus)return '<h2>Follow the same digits</h2><p>Each example starts with the least significant bit at site 24. The two longer runs use extra timing cells to delay the borrow.</p><div class="revisit-list">'+
     link("twopass","000001",0,1272,"Subtract twice","1 → 0 → 63")+
     link("fourpass","000011",0,1566,"Subtract four times","3 → 2 → 1 → 0 → 63")+

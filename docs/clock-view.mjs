@@ -31,6 +31,7 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
+  "Stationary scanner":["scanner","scanraw"],
   "Binary subtraction":["borrow","twopass","fourpass"],
   "Control from timing":["stagger","rate","rhythm"],
   "Use a comparison":["junction","eqcounter","port"],
@@ -223,9 +224,9 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       flip?s.flip?`Diagnostic copy · One cell at site ${site(s.edit[1])} changes just after tick ${s.edit[0]}. The rest of the run follows Rule 30.`:
       "The left background repeats forever. This view shows the first few rounds. Try flipping one cell to check which later reads depend on it.":
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
-    $("#c-live").hidden=!s.passes&&!s.minus&&!s.meeting&&!s.digits&&!s.route&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
+    $("#c-live").hidden=!s.passes&&!s.scanner&&!s.minus&&!s.meeting&&!s.digits&&!s.route&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
     $("#c-live").innerHTML=$("#c-live").hidden?"":livePanel(s);
-    $(".bench",main).classList.toggle("long-input",["fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
+    $(".bench",main).classList.toggle("long-input",["scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
     $("#c-scans").hidden=!s.scans;
     $(".clock-tape",main).hidden=!!s.scans||!!s.passes;
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");
@@ -341,6 +342,14 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     player.seek(s.events[s.index(player.tick)+1]?.tick??0);
   };
   $("#c-live").onclick=e=>{
+    const toggle=e.target.closest("[data-goal]");
+    if(toggle){
+      const word=[...player.sim.word],i=+toggle.dataset.goal;
+      word[i]=word[i]==="1"?"0":"1";
+      load({mode:"scanner",word:word.join("")},player.tick);
+      $("#c-live").querySelector('[data-goal="'+i+'"]')?.focus({preventScroll:true});
+      return;
+    }
     const route=e.target.closest("[data-route]");
     if(route){
       const s=player.sim;

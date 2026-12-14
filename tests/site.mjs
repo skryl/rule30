@@ -999,6 +999,22 @@ for(let state=0;state<8;state++){
 }
 for(const [mode,word] of [["twopass","1x"],["fourpass","1"],["stagger","5"],["rate","2"],["rhythm","3"]])assert.throws(()=>storageRun(null,{mode,word}));
 
+for(const [word,value] of [["0",3],["1",0],["110",0],["010101010101",1859],["000000000001",19449],
+                           ["000000000000",68012],["010100110100",2207],["111111111111",2009]]){
+  const s=replayStorage({mode:"scanner",word});
+  assert.equal(s.scanner.value,value);
+  assert.equal(s.scanner.passes.map(r=>r.out).join(""),word);
+  assert.equal(s.scanner.passes.map(r=>r.count).join(""),word);
+}
+for(const flip of [false,true]){
+  const s=replayStorage({mode:"scanraw",word:"0/3",flip});
+  assert.equal(s.scanner.passes[1].raw,flip?"101":"010");
+  assert.equal(s.scanner.passes.map(r=>r.count).join(""),flip?"000":"110");
+  replayStorage({mode:"scanraw",word:"262143/12",flip});
+}
+for(const [mode,word] of [["scanner","0012"],["scanner","1".repeat(13)],["scanraw","0/13"],["scanraw","262144/2"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);

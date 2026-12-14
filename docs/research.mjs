@@ -160,6 +160,7 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["scanraw",3587,"A bit changes the next read"],["scanner",29927,"Choose any twelve outputs"],
     ["fourpass",1566,"Four subtractions on the same digits"],
     ["rhythm",738,"A rewritten bit changes the next delay"],["rate",360],["stagger",300],["twopass",1272],
     ["junction",4141,"Compare two unbounded lengths"],

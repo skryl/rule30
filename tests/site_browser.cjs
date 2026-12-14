@@ -100,7 +100,7 @@ async function run() {
     assert.equal(await page.locator(".circuit-tabs a").count(),17);
     assert.equal(await page.locator(".small-lab option").count(),17);
     await click(".circuit-tabs .index-jump");
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),84);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),86);
     await page.fill(".catalog input","28-tick");
     assert.equal(await page.locator(".catalog a:visible").count(),1);
     await click(".catalog a:visible");await at("#end","252");
@@ -394,7 +394,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),84);
+    assert.equal(await page.locator("#c-mode option").count(),86);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -450,6 +450,14 @@ async function run() {
     await click(".ct-register button:last-child");await time(2865);await at("#c-live h3 b","Accept");
     await click("#c-flip");await time(684);await at("#c-value","1");
     await setTick(2865);await at("#c-live h3 b","Reject");
+    await selectProgram("scanner",29927,"1");await at("#c-live h3 b","1859");
+    await click('[data-goal="11"]');await time(29927);await at("#c-value","0");
+    await click('[data-goal="11"]');await at("#c-value","1");
+    await click('[data-pass="953"]');await time(953);await at("#c-value","0");
+    await click('#c-lessons a[href*="word=000000000001"]');await time(29927);
+    await at("#c-live h3 b","19449");await at("#c-value","1");
+    await selectProgram("scanraw",3587,"1");await click("#c-flip");await time(3587);
+    await at("#c-value","0");await at('[data-pass="1791"]',"0");
     await selectProgram("junction",4141,"1 = 1");
     await click(".j-triangle button:last-child");await time(4145);await at("#c-value","1");
     await click('#c-lessons a[href*="word=1%2F2"]');await time(4141);await at("#c-value","1 < 2");
@@ -509,10 +517,12 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),153);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),155);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
+      "circuits?demo=growth&mode=scanner&t=29927",
+      "circuits?demo=growth&mode=scanraw&flip=1&t=3587",
       "circuits?demo=growth&mode=junction&t=4145",
       "circuits?demo=growth&mode=eqcounter&t=4983",
       "circuits?demo=growth&mode=port&t=671",

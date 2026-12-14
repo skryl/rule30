@@ -257,3 +257,19 @@
 .j-words button[aria-current=step]{color:var(--accent);border-color:var(--accent)}
 .j-words button:hover{background:#163b3a;border-color:var(--aqua)}
 @media(max-width:500px){.j-words{gap:2px}.j-words button{font-size:12px}}
+
+/* The target is editable. Observed bits and counts jump to their measured rows. */
+.scan-rack{display:grid;gap:5px;margin:10px 0}
+.scan-track{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:5px}
+.scan-track>b,.scan-status{font-size:12px;color:var(--muted);font-weight:500}
+.scan-track>div{display:grid;gap:3px;grid-template-columns:repeat(var(--passes),minmax(0,40px))}
+.scan-track button{display:block;min-width:0;border:1px solid var(--line);border-radius:4px;background:#101d24;
+  padding:0;text-align:center;font:600 13px/30px var(--mono);color:var(--text)}
+.scan-track [aria-pressed=true]{background:#443321;color:var(--accent)}
+.scan-track .lit{background:#163b3a;color:var(--aqua)}
+.scan-track [aria-current=step],.scan-track button:hover{border-color:var(--aqua)}
+@media(max-width:440px){
+  .scan-track{grid-template-columns:39px minmax(0,1fr);gap:4px}
+  .scan-track>b{font-size:11px}
+  .scan-track>div{gap:2px}
+}

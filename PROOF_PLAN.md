@@ -7,6 +7,16 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
+**A second stationary machine.** The [scanner](COMPASS_SCANNER.md)
+returns to the same sites every 2,634 ticks on fixed ultimately periodic
+tails. Its three-cell read sets a counter, then the count returns to one.
+Changing a computed cell can change the next three operands. Every old
+result has an address in the growing word and a mathematical decoder.
+[Choosing the first twelve readings](SCANNER_SEARCH.md) tests finite
+control. The open step is for the machine to select and reuse old
+results at unbounded depths. A [temporary write](FETCH.md) separately
+shows how a copied operand can affect arbitrarily many later commands.
+
 **What the latest results connect.** A [stationary comparator](JUNCTION.md)
 reads two independently encoded lengths on a fixed period-101
 background. At the first of three report words it knows the order.

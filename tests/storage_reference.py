@@ -38,6 +38,16 @@ def radial_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode in ("scanner", "scanraw"):
+        import scanner_search as sc
+        if mode == "scanner":
+            n = len(word)
+            size = 1 << (12-n)
+            i = size * int(word, 2)
+            w = min(sc.read_table()[i:i+size])
+        else:
+            w, n = map(int, word.split("/"))
+        return sc.seed(w, n)
     if mode in ("fourpass", "twopass"):
         import four
         import twice

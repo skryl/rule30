@@ -28,6 +28,31 @@ and the [remaining proof obligations](https://rule30.computer/rule30-computer.pd
 
 ## Latest findings
 
+**One scanner keeps coming back.** Every 2,634 ticks the same three
+cells feed a gate. Its result sets a counter. A second gate restores
+the count to one, then the scanner reads the changed word again.
+On [input zero](https://rule30.computer/#circuits?demo=growth&mode=scanraw&t=3587)
+the first two results are both one. [Flip only the first result](https://rule30.computer/#circuits?demo=growth&mode=scanraw&flip=1&t=3587).
+The next operands change from `010` to `101` and the next result is zero.
+
+**[Pick any twelve output bits](https://rule30.computer/#circuits?demo=growth&mode=scanner&t=29927).**
+The [accelerated search](SCANNER_SEARCH.md) found all 4,096 sequences by
+varying just eighteen sites of the initial row. An independent simulation
+replayed all 49,152 outputs. The table supplies a starting word. The
+simulator runs Rule 30 to compute every reading.
+
+| Input | Readings | Detector |
+| ---: | --- | --- |
+| [1,859](https://rule30.computer/#circuits?demo=growth&mode=scanner&t=29927) | `010101010101` | Alternates for twelve visits |
+| [19,449](https://rule30.computer/#circuits?demo=growth&mode=scanner&word=000000000001&t=29927) | `000000000001` | First report at tick 29,927 |
+| [68,012](https://rule30.computer/#circuits?demo=growth&mode=scanner&word=000000000000&t=31608) | `000000000000` | Silent through tick 31,607 |
+
+Lean proves the [return and measurement law](COMPASS_SCANNER.md) for
+**every** pass and the [last two detector results](Rule30/CompassExamples.lean)
+for **every** tick in the displayed interval. Choosing twelve outputs
+in advance is a finite capability. We still need an unbounded way to
+select and reuse earlier results as the program runs.
+
 **Rule 30 compares two unbounded lengths.** Set one flipped bit on
 the left and one 31-cell patch on the right. A fixed nine-cell window
 reports [less than](https://rule30.computer/#circuits?demo=growth&mode=junction&word=1%2F2&t=4141),
