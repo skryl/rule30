@@ -189,7 +189,18 @@ private theorem loaded (u : List Op) (q : Q) (n : Nat) (i : Int) (hi : 0 ≤ i) 
   exact same (fun j (hj : 0 ≤ j) => if_neg (by omega)) _ _ hi
 
 variable {u : List Op} {q : Q} {h : Nat}
-private theorem preserved (s : Square.finish u q = 2) (a : beats u q = 32*h)
+theorem synchronized (s : Square.finish u q = 2) (a : beats u q = 32*h)
+    (n : Nat) (hn : n < 32*h) (z : Int) (lo : 0 ≤ z) (hi : z < 27) :
+    frame (prepared u q) (12*n) z = frame clock (12*n) z := by
+  have actualHead := (Countdown.init 0 (fun _ => false) q u).extended s h a
+    (3+n) (by omega) z.toNat (by omega)
+  have ideal := header n z.toNat (by omega)
+  rw [Countdown.edge,show (0:Int)+↑(12*(3+n))+↑z.toNat=z+↑(12*(3+n)) by omega] at actualHead
+  rw [show (0:Int)+↑z.toNat=z by omega] at ideal
+  rw [loaded u q n z (by omega),← ideal]
+  exact actualHead.symm
+
+theorem preserved (s : Square.finish u q = 2) (a : beats u q = 32*h)
     (k : Nat) (hk : k ≤ 32*h) :
     ∀ j < 0, frame (prepared u q) (12*k) j = frame clock (12*k) j := by
   induction k with
@@ -201,13 +212,7 @@ private theorem preserved (s : Square.finish u q = 2) (a : beats u q = 32*h)
         frame (prepared u q) (12*n) z = frame clock (12*n) z := by
       by_cases neg : z < 0
       · exact ih (by omega) z neg
-      have actualHead := (Countdown.init 0 (fun _ => false) q u).extended s h a
-        (3+n) (by omega) z.toNat (by omega)
-      have ideal := header n z.toNat (by omega)
-      rw [Countdown.edge,show (0:Int)+↑(12*(3+n))+↑z.toNat=z+↑(12*(3+n)) by omega] at actualHead
-      rw [show (0:Int)+↑z.toNat=z by omega] at ideal
-      rw [loaded u q n z (by omega),← ideal]
-      exact actualHead.symm
+      exact synchronized s a n (by omega) z (by omega) hz
     intro j hj
     rw [Nat.mul_succ,add,add]
     exact light_cone (fun i lo hi => eq _ (by omega))
@@ -240,7 +245,7 @@ theorem emitted (s : Square.finish u q = 2) (a : beats u q = 32*h)
   omega
 
 
-private theorem mix (x : Row) (d : Nat) (b c : Bool) (head : Has x 0 27 (path b 0))
+theorem mix (x : Row) (d : Nat) (b c : Bool) (head : Has x 0 27 (path b 0))
     (left : ∀ j, site d < j → j < 0 → x j = background j)
     (data : x (site d) = (background (site d) ^^ c)) :
     frame x (interval d) (site d) = (b ^^ c) := by

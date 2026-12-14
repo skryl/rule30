@@ -27,7 +27,7 @@ def verify():
         assert (evolve(x, u) >> i) & 3 == 1
 
 
-def taps(digits):
+def taps(digits, head=DEFECT):
     """Discover the first changed cells on the full periodic background.
 
     Only retain as much of the left strip as needed. The B tiles on
@@ -37,8 +37,8 @@ def taps(digits):
         raise ValueError("expected a nonnegative digit count")
     size = 1
     while True:
-        initial = packed(B*size + DEFECT)
-        bits = 20*(size+1)
+        initial = packed(B*size + head)
+        bits = 20*size+len(head)
         mask = (1 << bits)-1
         border = packed(B*2) << bits
         x, tick, found = initial, 0, []

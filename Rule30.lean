@@ -68,3 +68,5 @@ import Rule30.FiveFormula
 import Rule30.SevenFormula
 import Rule30.ActionTiming
 import Rule30.Controlled
+import Rule30.PhaseCompact
+import Rule30.ArithmeticRuler
