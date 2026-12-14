@@ -17,3 +17,5 @@ import Rule30.Carrier
 import Rule30.RightDecode
 import Rule30.Toffoli
 import Rule30.Nand
+import Rule30.RegisterPower
+import Rule30.Print

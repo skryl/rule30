@@ -132,3 +132,14 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Nand.read
 #print axioms Rule30.Nand.handoff
 #print axioms Rule30.Nand.output
+#print axioms Rule30.Register.Power.short
+#print axioms Rule30.Register.Power.distinct
+#print axioms Rule30.Register.Power.normal
+#print axioms Rule30.Register.Power.sixth
+#print axioms Rule30.Register.Power.no_mod_three
+#print axioms Rule30.Register.Power.mod_four
+#print axioms Rule30.Register.Serial.read_eq
+#print axioms Rule30.Register.Serial.transcript_eq
+#print axioms Rule30.Register.Serial.schedule
+#print axioms Rule30.Register.Serial.all_gates
+#print axioms Rule30.Register.Serial.message
