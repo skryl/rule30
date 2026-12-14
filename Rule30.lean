@@ -218,3 +218,6 @@ import Rule30.CompassSource
 import Rule30.CompassChain
 import Rule30.CompassChainReport
 import Rule30.CompassCompiler
+import Rule30.WatchDuetAligned
+import Rule30.Quad.CommandPairCause
+import Rule30.QuickLifetimeMemory
