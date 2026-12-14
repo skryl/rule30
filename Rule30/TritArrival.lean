@@ -15,34 +15,42 @@ private theorem at_offset (j : Int) (k : Nat) :
     trit.start j k=j-326*((k:Int)+1) := by rfl
 
 private theorem next_offset (j : Int) (k : Nat) :
-    trit.start j (k+1)+(↑trit.width:Int)=trit.start j k := by
-  rw [at_offset,at_offset,show trit.width=326 by rfl]
+    trit.start j (k+1)+(↑(326:Nat):Int)=trit.start j k := by
+  rw [at_offset,at_offset]
   omega
 
-private theorem two (h : trit.Ready x j s w) (k : Nat) :
-    Has x (trit.start j (k+1)) 652 (trit.prepend (w (k+1)) (trit.command (w k))) :=
-  (h.tape (k+1)).append (b:=trit.command (w k)) (m:=trit.width)
-    (by rw [next_offset];exact h.tape k)
+/-- The quiet region depends on command cells only. It does not need a
+register at the head of the stream yet. -/
+def Material (x : Row) (j : Int) (w : Nat → Fin 3) :=
+  ∀ k, Has x (trit.start j k) 326 (trit.command (w k))
 
-private theorem strip (h : trit.Ready x j s w) (k : Nat) :
+theorem Material.two (h : Material x j w) (k : Nat) :
+    Has x (trit.start j (k+1)) 652 (trit.prepend (w (k+1)) (trit.command (w k))) :=
+  (h (k+1)).append (b:=trit.command (w k)) (m:=trit.width)
+    (by rw [next_offset];exact h k)
+
+private theorem strip (h : Material x j w) (k : Nat) :
     ∃ a b c : Fin 3,
       Has x (trit.start j k) (min (326*(k+1)) 978) (triple a b c) := by
   match k with
-  | 0 => exact ⟨_,_,_,(h.tape 0).replace (by decide) (left1 _)⟩
-  | 1 => exact ⟨_,_,_,(two h 0).replace (by decide) (left2 _ _)⟩
+  | 0 => exact ⟨_,_,_,(h 0).replace (by decide) (left1 _)⟩
+  | 1 => exact ⟨_,_,_,(h.two 0).replace (by decide) (left2 _ _)⟩
   | k+2 =>
     rw [Nat.min_eq_right (by omega)]
-    exact ⟨_,_,_,(h.tape (k+2)).append
+    exact ⟨_,_,_,(h (k+2)).append
       (b:=trit.prepend (w (k+1)) (trit.command (w k))) (m:=652)
-      (by rw [next_offset];exact two h k)⟩
+      (by rw [next_offset];exact h.two k)⟩
 
-theorem quiet_material (h : trit.Ready x j s w) (far : 221≤j) (ht : r<216) :
+theorem Material.quiet (h : Material x j w) (far : 221≤j) (ht : r<216) :
     Clear (run x r) (-6) := by
   let k := (j+5+r).toNat/326
   obtain ⟨a,b,c,u⟩ := strip h k
   let i := (-6-(r:Int)-trit.start j k).toNat
   refine clear_triple (i:=i) u ht ?_ ?_ ?_
   all_goals unfold i k; rw [at_offset]; omega
+
+theorem quiet_material (h : trit.Ready x j s w) (far : 221≤j) (ht : r<216) :
+    Clear (run x r) (-6) := Material.quiet h.tape far ht
 
 def Crossing (x : Row) (d t : Nat) :=
   Edge x (1-d) t ∧ (2≤d → d≠3 → Clear x (1-d))
@@ -63,7 +71,7 @@ private theorem now (m : Nat) (h : trit.Ready x (origin (m+1)) s w) (ht : r<216)
     rw [Last,show 216-(216-r)=r by omega] at u
     exact u
   | succ m =>
-    have v := earlier (c:=w (m+1)) (s:=w m) (two h m) ht
+    have v := earlier (c:=w (m+1)) (s:=w m) (Material.two h.tape m) ht
     rw [at_offset,origin,
       show 1+110*((↑(m+1+1:Nat)):Int)-326*((↑(m+1:Nat):Int)+1)+r =
         1-↑(216*(m+1+1)-r:Nat) by omega] at v

@@ -26,7 +26,7 @@ private theorem table : ∀ g : Op, ∀ a b : Bool,
     x<2^13 ∧ x.testBit 0=true ∧ x.testBit 8=a ∧ x.testBit 9=b ∧
       move (move x)%2^13=pattern (result g a b) := by decide +kernel
 
-private theorem throughBlock {x y n : Nat} (e : Match x y n) :
+theorem throughBlock {x y n : Nat} (e : Match x y n) :
     Match (block x) (block y) (12+n) := by
   intro i hi
   by_cases s : i<12
