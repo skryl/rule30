@@ -30,6 +30,12 @@ is computed, numbering passes from zero.
 | 3,587 | 296 | 1 | 0 |
 | 4,425 | 150 | 0 | 1 |
 
+[Choose any twelve readings](SCANNER_SEARCH.md) by changing up to
+eighteen initial sites. The input is fixed before the first tick.
+[Try it in the simulator](https://rule30.computer/#circuits?demo=growth&mode=scanner&t=29927)
+or [flip only the first result](https://rule30.computer/#circuits?demo=growth&mode=scanraw&flip=1&t=3587)
+and inspect the next pass.
+
 ## One pass
 
 The initial row has one fixed ultimately periodic left part. The

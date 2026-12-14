@@ -1,5 +1,6 @@
 // Compute a finite window of the fixed initial row. The next input
 // word always starts at site 202. Use only through tick 2634*rounds.
+import {scannerWindow} from "./scanner-inputs.mjs";
 import {row} from "./engine.mjs";
 
 const word = 863665196630573900275863889223n;
@@ -54,7 +55,8 @@ const platform="11110000"+sequence(930,i=>stock(-1-i,57));
 const head=sequence(657,i=>stock(-1-i))+String(1-stock(-658));
 const trace=(j,d)=>BigInt("0b1"+"00"+reverse(sequence(950,t=>d^stock(j,t))));
 const right=trace(-658,1), far=trace(-657,0);
-let prepared="";
+// Cache the first thirteen blocks of the fixed left background.
+let prepared=scannerWindow;
 function boot(w) {
   return arm(platform+inverse(w,808,-930,57)+"0".repeat(49));
 }
