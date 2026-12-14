@@ -402,3 +402,17 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Center.center_catalog
 #print axioms Rule30.Center.Edge.no_spatial
 #print axioms Rule30.Center.blank_period
+#print axioms Rule30.Polynomial.unit_ok
+#print axioms Rule30.Polynomial.letter_ok
+#print axioms Rule30.Polynomial.times_ok
+#print axioms Rule30.Polynomial.scale_ok
+#print axioms Rule30.Polynomial.compiled
+#print axioms Rule30.Polynomial.square_ok
+#print axioms Rule30.Polynomial.finite
+#print axioms Rule30.Polynomial.decide_zero
+#print axioms Rule30.Polynomial.probe
+#print axioms Rule30.Diophantine.interpret
+#print axioms Rule30.Diophantine.schedule
+#print axioms Rule30.Diophantine.finite
+#print axioms Rule30.Diophantine.check
+#print axioms Rule30.Diophantine.reduction

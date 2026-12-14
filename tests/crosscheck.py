@@ -176,3 +176,26 @@ for row, (name, bits) in zip(lean.stdout.splitlines(), physical, strict=True):
     if row != f"{len(bits)},{packed(bits)}":
         raise AssertionError(f"clock packet disagreement for {name}")
 print(f"Lean and the simulator agree on all {len(physical)} clock packets and register words")
+
+# Check the actual packet order, including the two conjugations of a block.
+import polynomial
+source = r"""
+import Rule30.Polynomial
+open Rule30 Polynomial
+def args : Inputs
+  | 0 => [.pos, .neg, .dot]
+  | 1 => [.neg]
+  | _ => [.pos]
+def expr : Expr := .add (.mul (.var 0) (.var 1)) (.neg (.var 2))
+def text (e : Expr) := String.mk ((program args e).map (fun op => "ABMPN ".toList[op.val]!))
+#eval IO.println (text expr ++ "\n" ++ text (squared expr))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+expr = polynomial.parse("x*y-z")
+for raw, p in zip(lean.stdout.splitlines(), [expr, expr.squared()], strict=True):
+    if raw != p.program(dict(x="+-.", y="-", z="+")):
+        raise AssertionError("polynomial compiler disagreement")
+print("Lean and Python agree on signed polynomial programs before and after squaring")
