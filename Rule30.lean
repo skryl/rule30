@@ -187,3 +187,6 @@ import Rule30.CompassProbe
 import Rule30.TransitOddFamily
 import Rule30.TransitEvenData
 import Rule30.Quad.ParityMediate
+import Rule30.Quad.RisingSchedule
+import Rule30.TwiceBatch
+import Rule30.WatchStaggerCode
