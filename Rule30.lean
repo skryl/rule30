@@ -202,3 +202,5 @@ import Rule30.WatchFifteenCode
 import Rule30.Quad.CarryRoute
 import Rule30.TransitCost
 import Rule30.CompassRecord
+import Rule30.FetchReuse
+import Rule30.CompassExamples
