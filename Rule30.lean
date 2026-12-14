@@ -342,3 +342,4 @@ import Rule30.TransitJunctionPhysical
 import Rule30.CompassDuetTriad
 import Rule30.Quad.AmpMemory
 import Rule30.QuickLibraryCourierBand
+import Rule30.TransitRouterRoute
