@@ -60,6 +60,13 @@ quadratic-size encoding uses just **site 14** at a tick determined by
 input length. Lean proves both tests. The counter has no internal
 instruction for branching on zero.
 
+**Does the timing information ever reach a physical gate?** Yes. A
+[four-cell clock](WEIGHTED.md#can-a-rule-30-gate-itself-use-the-timing-difference)
+tracks count parity. The final collision computes its NAND with a trit
+predicate. A separate [rolling register](WAKE.md) shows all 16 binary
+gates at once and feeds two results into later gates. An external
+decoder can recover every earlier set of outputs from the final row.
+
 **Can a bit come back and affect a later write?** Yes. A separate
 [one-bit loop](LOOP.md) loads one of two data bits, writes it inverted,
 rereads it at the original site and moves one cell left every three ticks.
@@ -250,6 +257,8 @@ Rows are functions from the integers to bits. The local update is
 | [Weighted](Rule30/Weighted.lean) and [Displacement](Rule30/Displacement.lean) | State-dependent duration, signed accumulation and a decoder recovering both the count and the register. |
 | [Balance](Rule30/Balance.lean) and [Square](Rule30/Square.lean) | Equal counts with two probes or one fixed site, at scheduled ticks. |
 | [OtherAlarm](Rule30/Plan/OtherAlarm.lean), [BlockAction](Rule30/BlockAction.lean) and [QueuePeriod](Rule30/QueuePeriod.lean) | Sliding pair alarms, constraints on exact parallel block updates and the exact periods of ideal NAND queues. |
+| [PhaseGate](Rule30/PhaseGate.lean) | A clock marker and a terminal physical NAND of count parity and a trit predicate. |
+| [Wake](Rule30/Wake.lean) | Five bits of rolling memory, 16 simultaneous gates, two causal links and an externally recoverable history. |
 | [Edges](Rule30/Edges.lean) | A finite search bound for any finite-memory observer of both outward-moving half-lines on periodic tails. |
 | [FixedQueue](Rule30/FixedQueue.lean) | Fixed-site NAND queue samples, controlled flips and failures beyond the fitted horizon for queue lengths 2, 3 and 4. Length 4 uses an XOR reader. |
 | [Toffoli](Rule30/Toffoli.lean) | Two ticks apply controlled-controlled-NOT to three data bits and preserve both controls. |

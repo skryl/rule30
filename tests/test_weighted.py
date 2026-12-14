@@ -49,3 +49,15 @@ class WeightedTest(unittest.TestCase):
         row = w.encoded("P", 118, 2)
         actual = list(w.samples(row, [(tick, 10, 13) for tick in range(229)]))
         self.assertEqual(actual, ["".join(map(str, line)) for line in row.cone(10, 22, 228)])
+
+    def test_terminal_gate(self):
+        for word in words(w.OPS, 2):
+            for q in range(3):
+                state, total = w.reference(word, q)
+                tick = 216*len(word) + 12*total + 24
+                expected = dict(tick=tick, site=tick, nand=int(not(total%2 and state == 2)),
+                                parity=total%2)
+                for right, left in (("0", "0"), ("1", "10100")):
+                    self.assertEqual(w.phase(word, q, right, left), expected)
+        self.assertEqual([w.phase(p)["nand"] for p in ("AAA", "AAB", "NAA", "NAB")],
+                         [1, 1, 1, 0])

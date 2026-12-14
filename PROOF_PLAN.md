@@ -18,6 +18,8 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Finite lists of all binary Boolean instructions on two bits | [Checked in Lean](REGISTER.md) with a fixed periodic left tail |
 | Arbitrary three-state automata with two raw readout cells | [Checked in Lean](PACKETS.md) with at most five command packets per letter |
 | Signed displacement controlled by a three-state machine | [Checked in Lean](WEIGHTED.md), including one fixed-site equality test at a scheduled tick |
+| Physical NAND of elapsed-time parity and the final control state | [Checked in Lean](Rule30/PhaseGate.lean) at a sampled moving marker |
+| Five-bit rolling memory and 16 simultaneous gates with a recoverable output history | [Checked in Lean](WAKE.md), including two feed-forward links |
 | Two-input AND and a persistent NAND output with unrestricted right continuation | [Checked in Lean](Rule30/Carrier.lean) |
 | Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |

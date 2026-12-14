@@ -4,7 +4,7 @@ import json
 
 from relay import evolve, expand, machines, packed
 from rule30 import Row
-from wire import B as BLANK
+from wire import A as SHORT, B as BLANK
 
 TRIT = machines()["trit"]
 A, B, M = TRIT.commands.values()
@@ -95,14 +95,25 @@ def square(word, right="0"):
     return next(samples(row, [(216*n+12*m*m, 14, 1)]))
 
 
+def phase(program, state=1, right="0", left="0"):
+    """Wait for the first high sample of the clock marker, then read two bits."""
+    block = "1001"+SHORT*2+encoded(program, 0, state).data
+    row = Row(block, 0, left, right)
+    checks = [(t, t, 10) for t in range(0, 228*len(program)+25, 12)]
+    for (tick, site, _), raw in zip(checks, samples(row, checks)):
+        if raw[9] == "1":
+            return dict(tick=tick, site=site, nand=int(raw[0]), parity=int(raw[1]))
+    raise ValueError("no clock marker")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["packets", "counter", "probes", "square"])
-    parser.add_argument("word", help="ABMPN for packets or +-. for signs")
+    parser.add_argument("mode", choices=["packets", "counter", "probes", "square", "phase"])
+    parser.add_argument("word", help="ABMPN for packets or phase, +-. for signs")
     parser.add_argument("--state", type=int, choices=range(3), default=1)
     parser.add_argument("--right", default="0")
     args = parser.parse_args()
-    if args.mode == "packets":
+    if args.mode in ("packets", "phase"):
         if not set(args.word) <= OPS.keys():
             parser.error("unknown command")
         program = args.word
@@ -110,7 +121,9 @@ if __name__ == "__main__":
         if not set(args.word) <= MACRO.keys() or args.state != 1:
             parser.error("sign words use +, - and . starting in state 1")
         program = signs(args.word)
-    if args.mode in ("packets", "counter"):
+    if args.mode == "phase":
+        result = phase(program, args.state, args.right)
+    elif args.mode in ("packets", "counter"):
         q, h = read(program, args.state, args.right)
         result = dict(tick=228*len(program), site=20*h, trit=q, count=h)
     else:

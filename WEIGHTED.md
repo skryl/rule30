@@ -118,3 +118,30 @@ The compiler builds repeated copies of the word. Its size and run time
 grow quadratically. Both equality tests use scheduled external readings.
 Seeing a zero at some other time says nothing about acceptance. A fixed
 alarm for an unbounded computation still has to exclude all false hits.
+
+## Can a Rule 30 gate itself use the timing difference?
+
+Yes, for the parity of the count. Put a four-cell clock `1001` and two
+short wire tiles immediately before the leftmost packet. Sample this
+header every twelve ticks in a frame moving right one site per tick.
+The clock alternates between `1001` and `1101` while the register
+consumes the packets. Each baseline command takes 18 clock steps, so
+the second bit of the clock at completion gives $h\bmod 2$.
+
+Twenty-four ticks later, a marker at offset 9 goes high for the first
+time on this sampling schedule. At that tick, offset 1 holds the parity
+and offset 0 holds its NAND with the predicate “the final trit is 2.”
+The marker lets an observer wait for completion without computing $h$.
+
+| Program from state 1 | Parity | Final state | First high tick | NAND |
+| --- | ---: | ---: | ---: | ---: |
+| `AAA` | 0 | 0 | 672 | 1 |
+| `AAB` | 0 | 2 | 672 | 1 |
+| `NAA` | 1 | 0 | 660 | 1 |
+| `NAB` | 1 | 2 | 660 | 0 |
+
+Run `python3 weighted.py phase NAB`. [PhaseGate.lean](Rule30/PhaseGate.lean)
+checks arbitrary finite packet lists, including the timing of the first
+high sample. The finite patch works even when both exteriors are
+arbitrary. The NAND is a terminal output. Its reuse as a later command
+and an internal zero test both remain open.
