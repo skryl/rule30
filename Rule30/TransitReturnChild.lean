@@ -57,12 +57,12 @@ theorem child_period (t : Unitriangular f) (b : Bool) (x : Tape) (n : Nat) :
   induction n with
   | zero =>
     unfold passes
-    rw [period (child b f) x 0,Nat.mul_one,← at_root t (push b x)]
+    rw [period.eq_1,Nat.mul_one,← at_root t (push b x)]
     cases p : tap f (push b x) 0
     · rw [stay p];rfl
     rw [twice p];rfl
   | succ n ih =>
-    rw [period,ih,child_iteration t,push,push,period (child b f) x (n+1)]
+    rw [period,ih,child_iteration t,push,push,period.eq_2 _ _ n]
     split <;> simp only [Nat.mul_add]
 
 theorem child_tap (t : Unitriangular f) (b : Bool) (x : Tape) (n : Nat) :

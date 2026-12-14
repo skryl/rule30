@@ -246,3 +246,7 @@ import Rule30.WatchHeadChain
 import Rule30.WatchHeadFour
 import Rule30.Dual
 import Rule30.ForwardArray
+import Rule30.TransitReturnPhysical
+import Rule30.TransitDispatchWord
+import Rule30.TransitPinFour
+import Rule30.TransitReturnMinimum
