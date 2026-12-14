@@ -6957,6 +6957,7 @@ audit_batch {
 #print axioms Quad.Glider.Rhythm.Machine.append
 }
 
+audit_batch {
 #print axioms Quad.Glider.Rhythm.Machine.finish
 #print axioms Quad.Glider.Rhythm.Machine.write
 #print axioms Quad.Glider.Rhythm.Machine.cross
@@ -7207,6 +7208,9 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Pulse.Job.visit
 #print axioms Rotor.Front.Pair.Compass.Pulse.Job.timely_crossing
 #print axioms Rotor.Front.Pair.Compass.Pulse.Job.nearest
+}
+
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Pulse.Job.continuation
 #print axioms Rotor.Front.Pair.Compass.Pulse.Job.handoff
 #print axioms Rotor.Front.Pair.Compass.Pulse.Job.unbounded
@@ -7457,6 +7461,8 @@ audit_batch {
 #print axioms ForwardReach.Armed.installed
 #print axioms ForwardReach.Prepared.copy
 #print axioms ForwardReach.Prepared.later
+}
+
 #print axioms ForwardReach.Prepared.run
 #print axioms ForwardReach.program_edge
 #print axioms ForwardReach.program_leads
