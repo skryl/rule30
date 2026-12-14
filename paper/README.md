@@ -83,7 +83,9 @@ fallback implementations. Rebuild after changing any simulator file.
 
 Run `make site-storage` to regenerate the storage, memory, growth and
 controller tables in `docs/`. They hold initial conditions, compiler constants and
-tap positions. The browser computes the reported cells from the seed.
-`make site-check` compares 2,060 memory and readback rows against independent
+tap positions. [four-data.py](four-data.py) packs the 48 initial program
+columns from the [Lean dictionary](../Rule30/CompassFourTable.lean).
+The browser computes the reported cells from the seed.
+`make site-check` compares 2,467 memory and readback rows against independent
 Python encoders and the native orbit runner. Use `make site-browser` to
 test the controls and layout, then rebuild the offline copy as above.

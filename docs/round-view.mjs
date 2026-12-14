@@ -1,6 +1,6 @@
 // Gate schedules hold sample times. Only show an operand or result once
 // playback has passed the cell that supplies it.
-export const rounds=new Set(["shuttle","rayread","ribbon","mxprogram","mxloop","mxalarm",
+export const rounds=new Set(["fourkey","carryscan","walltest","shuttle","rayread","ribbon","mxprogram","mxloop","mxalarm",
   "vault","speednand","sampler","cues","journey","lasting"]);
 function schedule(s){
   if(s.schedule)return s.schedule;

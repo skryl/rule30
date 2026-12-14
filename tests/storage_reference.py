@@ -70,6 +70,14 @@ def shuttle_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode == "fourkey":
+        import compass_four
+        return Row(compass_four.state(int(word, 16), state))
+    if mode == "carryscan":
+        return Row("1")
+    if mode == "walltest":
+        import compass_four_alarm
+        return compass_four_alarm.install(1, int(word))
     if mode == "rayread":
         import watch_ray
         pair = tuple(map(int, word.split("/")))

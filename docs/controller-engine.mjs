@@ -25,8 +25,12 @@ import {front,live,twin} from "./routes.mjs";
 import {target} from "./target.mjs";
 import {rayread,ribbon,shuttle} from "./observe.mjs";
 import {arrival,mixer} from "./mixer.mjs";
+import {fourkey,carryscan,walltest} from "./four.mjs";
 
 export const controllerModes={
+  fourkey:["Four-bit programs","4111","Hex key",16,8],
+  carryscan:["Read, write, return","3","Digit",0],
+  walltest:["A fixed counter test","8","Initial Y",0],
   shuttle:["A stored decision","0010","P Q A B",0],
   rayread:["Two deep reads","1/3","Visit pair",2,0],
   ribbon:["Remote Toffoli","111/10","CAB/memory",0],
@@ -115,6 +119,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  fourkey,carryscan,walltest,
   rayread,shuttle,ribbon,mxprogram:mixer,mxloop:mixer,mxalarm:arrival,
   cascade:quad,quadpair:quad,quadrecall:quad,quadlag:quad,quadops:quad,
   vault:repeat,speednand:repeat,sampler,cues,journey:trip,lasting:phase,

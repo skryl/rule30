@@ -160,6 +160,9 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["fourkey",512,"Program 32,768 reversible four-bit operations"],
+    ["carryscan",16,"Read a carry result at the next visit"],
+    ["walltest",6,"Test the initial count with seven fixed cells"],
     ["shuttle",1459,"A stored decision selects the first writable gate"],
     ["rayread",60083,"Read a difference beyond 156 matching cells"],
     ["ribbon",809,"Use a distant control and recover two saved bits",1],
@@ -247,6 +250,14 @@ const discoveries=[
   const [file,name,line]=growthNotes[mode][5+index];
   return [title,text,[file,name,growthRevision,line],"circuits?demo=growth&mode="+mode+"&t="+t];
 });
+discoveries.splice(3,0,
+  ["A stored choice returns to one site","A NOR of two inputs selects which of two other inputs to read. The two possible sources arrive 855 ticks apart. Both routes put the selected bit at site 29 on tick 3,037.",["Quad/ShuttleCommon","Join.common",growthRevision,57]],
+  ["A selector and a growing word","Every 368 ticks the previous answer selects site 17 or 18. The two routes meet at site 15. All past words have a decoder, but the processor itself only reads the newest record.",["Quad/FunnelMemory","Memory.archive",growthRevision,168]],
+  ["Zero tests that pass on a result","A control bit toggles a target when an entire field is zero. The result controls the next test in a finite chain while the unread fields stay intact.",["WatchHeadChain","HeadBoundary.execute",growthRevision,34]],
+  ["Two writable bits per command","Each instruction chooses any of the 256 maps from a pair of bits to a pair of bits. When the supplied commands end, a fixed NAND recurrence takes over.",["Dual","Dual.machine",growthRevision,12]],
+  ["An expanding array of recurring gates","Each checkpoint adds a register. The older registers run again and recover their inputs. The latest result helps choose the next operation. Only a finite prefix of the choices can be programmed freely.",["ForwardArray","Bank.machine",growthRevision,16]],
+  ["A sharp limit on four adjacent cells","All 4,096 four-cell maps in the zero-residue class admit recurring 64-tick programs. At least one requires the full 64 ticks. Two spacers expand the library to 32,768 four-bit maps.",["TransitReturnMinimum","Library.optimal",growthRevision,45]],
+);
 discoveries.push(
   ["A second signal from old records","A later checkpoint keeps every low bit previously written. In a diagnostic copy, invert any subset of them at once. At arbitrarily late checkpoints exactly those receivers change. The receivers occupy prescribed positions.",["RecurrentRereadTrace","Reread.batch",growthRevision,58],"circuits?demo=growth&mode=append&flip=1&t=8374"],
   ["New addresses beyond a finite program","A two-control tape can continue sending a computed pair into fresh positions forever. The new positions receive copies of that pair.",["Crossing/SecondArchive","Dock.archive",growthRevision,102]],
@@ -261,7 +272,7 @@ const open=[
   ["B · Control two independent counters","Turn the single signed update into a repeatable branch that can increment, test for zero or decrement. Preserve the other counter and all code, then feed the branch into the next instruction without a fixed bound on either value."],
   ["C · Search over witnesses","Generate successive candidate tuples and test them against the same fixed equation. Retain the input while the tuple grows. Stop on the first solution without supplying a time bound or a proposed solution."],
   ["D · Program the growing word","The hexadecimal machine already has a continuous detector and exact growth. Encode a universal program in its digits, show how each source step transforms the word and connect its halting state to the digit test."],
-  ["E · Close the return path","Four answers already return to later gates after resets in one cycle. Make computed data select the next record, preserve other needed records and repeat without a finite list of future operands or a bound on the accessible storage."],
+  ["E · Close the return path","A carry scan already reads and rewrites digits at unbounded depths. Its operation is always increment. Make a stored answer choose the next operation, keep every other record usable and repeat on the same orbit."],
   ["Tie detection to source halting","Fixed detectors now work on specific machines. The successful design must report if and only if the simulated source halts. Its initial row cannot depend on a future halt time."],
   ["A verified reduction","Fix one universal source, vary only the encoded input, and prove that every simulated step finishes in positive finite time. Verify the full Rule 30 construction in Lean and match the exact halting convention of the external theorem."],
 ];
@@ -274,7 +285,8 @@ export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
     '<p>Two cells can run any four-state automaton. Each letter of a finite input becomes one instruction. A final test can report acceptance at two fixed sites, with permanent silence on rejection.</p>'+
-    '<p>One circuit <a class="source" href="#circuits?demo=growth&mode=shuttle&t=1459">uses a stored decision to select a read</a>. A separate <a class="source" href="#circuits?demo=growth&mode=rayread&t=871">reader sees past 156 matching cells</a>. The first machine keeps cycling. The second needs a reader prepared for two particular histories. We still need one program that repeatedly chooses what to read and write in growing memory.</p></div>'+
+    '<p>One circuit <a class="source" href="#circuits?demo=growth&mode=shuttle&t=1459">uses a stored decision to select a read</a>. A separate <a class="source" href="#circuits?demo=growth&mode=rayread&t=871">reader sees past 156 matching cells</a>. The second needs a reader prepared for two particular histories.</p>'+
+    '<p>A <a class="source" href="#circuits?demo=growth&mode=carryscan&t=16">carry scan</a> reads and rewrites digits at unbounded depths. It always increments. We still need a machine that chooses its next memory operation from its own results.</p></div>'+
     '<div class="counter-demo"><span>Four states · one input</span><div>00101</div><span>Does this word contain 101?</span><a href="#circuits?demo=growth&mode=dfa&t=15350">Step through the word →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Five routes to universality</h2><p>One successful route would suffice. Each needs a simulation that works for every step and reports exactly when the source halts.</p>'+checklist(open,false)+'<a class="source" href="./rule30-computer.pdf">Read the whitepaper →</a></section></div>'+

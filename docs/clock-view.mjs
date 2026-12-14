@@ -32,6 +32,7 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
+  "Counters and carries":["fourkey","carryscan","walltest"],
   "Read and return":["shuttle","rayread","ribbon"],
   "Stationary latch":["mxprogram","mxloop","mxalarm"],
   "Stored answers":["cascade","quadpair","quadrecall","quadlag","quadops"],
@@ -206,9 +207,10 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
     $("#c-state-label").hidden=!state;
-    $("#c-state-label span").textContent=extended?({rayread:"Visit",recall:"AB",quadops:"Flag",vault:"H",speednand:"Bit",journey:"Bit",lasting:"Bit",dfa:"Start",duetgates:"Start",duetloop:"Start",duetwatch:"Start",gatepair:"ABC",writegate:"AB",rate:"AB",rhythm:"AB",stagger:"ABC",port:"Switch",borrow:"Borrow",addressed:"A",far:"AB",quarter:"AB",marked:"AB",outpost:"VUW",remotegate:"VU",returnline:"V",counted:"Route",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
+    $("#c-state-label span").textContent=extended?({fourkey:"DBAC",rayread:"Visit",recall:"AB",quadops:"Flag",vault:"H",speednand:"Bit",journey:"Bit",lasting:"Bit",dfa:"Start",duetgates:"Start",duetloop:"Start",duetwatch:"Start",gatepair:"ABC",writegate:"AB",rate:"AB",rhythm:"AB",stagger:"ABC",port:"Switch",borrow:"Borrow",addressed:"A",far:"AB",quarter:"AB",marked:"AB",outpost:"VUW",remotegate:"VU",returnline:"V",counted:"Route",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
     const total=extended?options[m][3]:m==="four"?4:2;
-    const label=k=>m==="rayread"?s.word.split("/")[k]:
+    const label=k=>m==="fourkey"?k.toString(2).padStart(4,"0"):
+      m==="rayread"?s.word.split("/")[k]:
       m==="counted"?(k>3?"Long":"Short")+" · "+(k&3).toString(2).padStart(2,"0"):
       ["dfa","duetgates","duetloop","duetwatch"].includes(m)?k+" · "+(k&1)+(k>>1):
       m==="lookup"?[...k.toString(2).padStart(4,"0")].reverse().join(""):

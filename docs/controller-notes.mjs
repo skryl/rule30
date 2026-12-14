@@ -2,6 +2,12 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  fourkey:["Program four reversible bits","Choose one of 32,768 programs. Every 512 ticks the four data cells update and all 48 program cells return, 512 sites farther right.",
+    "Enter a hex key from 0000 to 7FFF. Try 4111 with DBAC = 1000 for a 16-state cycle. Key 0000 leaves the input unchanged."],
+  carryscan:["Read the bit that a carry wrote","Start with one live cell. A moving scan crosses a storage path, writes the opposite bit and reads it back on its next visit.",
+    "Choose digit 0 through 12. For digit 3, compare ticks 11, 12 and 16. The raw bit can change between the write and the next read."],
+  walltest:["Was the initial counter positive?","Watch seven fixed cells while the register moves away. The first word outside a set of eight signals that the starting count was positive.",
+    "Set Y from 0 through 32. Try 0, 4, 8 and 16. The counter continues growing in all four runs."],
   shuttle:["A stored decision selects a read","Follow one bit from home to storage and back. It chooses which of two inputs can affect the next answer. The answer then becomes the next stored bit.",
     "Try 0010. Flip the record at site 43 after tick 1,393 in a diagnostic copy. Watch the first writable read switch from B to A."],
   rayread:["Read beyond matching registers","Two visits can match for 156 cells and still produce opposite decisions. Switch visits to compare the same stage of the read, even when the ticks differ.",
@@ -178,6 +184,21 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  carryscan:["The same path carries successive writes",
+    "A scan starts every tick at the right edge. It travels left across zeros to the first one. Each bit it crosses is rewritten. Shorter scans can be underway while a long scan is still running.",
+    "Digit 3 is six sites behind the source. At tick 8 it holds a raw 1. The crossing writes 0 at tick 11. The bit changes at tick 12 and returns to 0 for the launch at tick 16.",
+    "Every digit is visited again. Each scan increments the logical count, preserving the digits above the carry. Changing the digit in this view only moves the observer. There is no instruction here to choose a different operation.",
+    "WATCH_HEAD_CONTACT",["WatchHeadCarry","Train.reuse",87],["WatchHeadCarry","Train.ripple",133],["WatchHeadReturn","Armed.transfer",114]],
+  walltest:["A fixed test on a growing register",
+    "The 4111 program starts with X = 1. After eight passes X returns to 1 and Y increases by two. The detector stays at sites 0 to 6 and checks every tick, including the initial row.",
+    "With Y = 0, the only possible words are 0010010, 0111110, 0100000, 0110001, 0101011, 1101010, 0001010 and 1011010. Any other word is a report.",
+    "Every positive starting value eventually reports. The first delay can be arbitrarily long. The zero run stays silent even as its counter grows. This test concerns the initial value only.",
+    "COMPASS_FOUR_ALARM",["CompassFourAlarm","Wall.nonzero",76],["CompassFourAlarm","Wall.unbounded",94],["CompassFourEncoding","Wall.test",57]],
+  fourkey:["What makes the program reversible?",
+    "Read D, B, A and C at offsets 5, 4, 1 and 0. A program can toggle D unconditionally. It can toggle B based on D, A based on D and B, and C based on all three earlier inputs.",
+    "That gives 1 + 2 + 4 + 8 independent decisions. Every one of the 32,768 keys has a distinct action. The dependency order lets you undo the toggles one at a time.",
+    "A pass restores both spacers and the program. After 16 passes the data also return. The growing region behind these cells can still change. Key 4111 uses it to store a higher count.",
+    "COMPASS_FOUR",["CompassFour","Four.physical",156],["CompassFourComplete","Four.complete",55],["CompassFourPeriod","Four.period",46]],
   mxloop:["NOR followed by inversion gives OR",
     "The first sample comes from B and the second from C. At tick 246 the ordinary register holds A OR B OR C. Every later sample comes from the evolving row.",
     "The diagnostic flip changes the first NOR at site 7 after tick 54. The second sample still has value C. Compare the two copies of the register at the end of the second pair of commands.",

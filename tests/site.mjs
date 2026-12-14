@@ -1153,6 +1153,36 @@ assert.throws(()=>storageRun(null,{mode:"cascade",word:"10",flip:true}));
   }
 }
 
+// Check the program and spacers as well as the four displayed bits.
+for(const word of ["0000","4111","7FFF","13AF"]){
+  for(let state=0;state<16;state++){
+    const s=replayStorage({mode:"fourkey",word,state});
+    const seen=s.events.map(e=>e.value);
+    assert.equal(seen[0],state.toString(2).padStart(4,"0"));
+    assert.equal(seen[0],seen[16]);
+    assert.equal(new Set(seen).size,s.four.period);
+    if(word==="4111")assert.equal(s.four.period,16);
+    if(word==="0000")assert.equal(s.four.period,1);
+    memories.at(-1).samples=s.events.map(e=>[e.tick,e.tick,s.read(e.tick,e.tick,54)]);
+  }
+}
+for(const [i,d] of [1,3,4,6,7,9,15,16,24,25,27,29,34].entries()){
+  const s=replayStorage({mode:"carryscan",word:String(i)});
+  const n=2**i,read=t=>s.cell(t,t-d);
+  assert.equal(s.carry.d,d);
+  assert.deepEqual([n,s.carry.write,2*n,s.carry.rewrite,3*n].map(read),[1,0,0,1,1]);
+  if(i===3)assert.equal(read(12),1);
+}
+for(let y=0;y<=32;y++){
+  const s=replayStorage({mode:"walltest",word:String(y)});
+  let first=y===0?null:0;
+  if(y&&y%4===0)first=[2,6,9,11][Math.log2((y&-y)/4)];
+  assert.equal(s.wall.first,first);
+}
+for(const [mode,word] of [["fourkey","8000"],["fourkey","-100"],["fourkey","XYZ0"],
+  ["walltest","33"],["walltest","-2"],["carryscan","01"],["carryscan","13"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
 // These six circuits have independent physical seeds and native replays.
 for(const word of ["1/3","0/2","2/4"]){
   const [left,right]=[0,1].map(state=>replayStorage({mode:"rayread",word,state}));
