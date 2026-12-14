@@ -372,3 +372,4 @@ import Rule30.CompassPilotDirect
 import Rule30.WatchHeadEmitterForever
 import Rule30.CompassRingPeakPilot
 import Rule30.TransitDriftMovie
+import Rule30.CompassSpanOutput
