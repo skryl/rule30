@@ -277,3 +277,5 @@ import Rule30.QuickLibrarySteerTurn
 import Rule30.WatchHeadPipeCounter
 import Rule30.WatchBound
 import Rule30.WatchWitness
+import Rule30.TransitStreamMachine
+import Rule30.TransitStreamDeep
