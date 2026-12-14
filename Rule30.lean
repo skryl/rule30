@@ -354,3 +354,4 @@ import Rule30.CompassRingTrial
 import Rule30.TransitBurstFeedback
 import Rule30.CompassRingWindow
 import Rule30.CompassShuttleMemory
+import Rule30.QuickLibraryRank
