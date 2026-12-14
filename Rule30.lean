@@ -263,3 +263,5 @@ import Rule30.TransitInstructionProgram
 import Rule30.CompassFourSignedScan
 import Rule30.ForwardChain
 import Rule30.Quad.GliderRun
+import Rule30.QuickLibraryRewrite
+import Rule30.QuickLibraryProgramClock
