@@ -7969,6 +7969,7 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Tally.due
 }
 
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Tally.Board.height
 #print axioms Rotor.Front.Pair.Compass.Tally.Board.entry
 #print axioms Rotor.Front.Pair.Compass.Tally.Board.countdown
@@ -8219,6 +8220,9 @@ audit_batch {
 #print axioms ForwardBalance.Place.check
 #print axioms ForwardBalance.Circuit.refresh
 #print axioms ForwardBalance.Circuit.operation
+}
+
+audit_batch {
 #print axioms ForwardBalance.Circuit.contact
 #print axioms ForwardBalance.restore
 #print axioms ForwardBalance.Circuit.reloaded
@@ -8469,6 +8473,9 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Turn.Panel.feedback
 #print axioms Rotor.Front.Pair.Compass.Turn.further
 #print axioms Rotor.Front.Pair.Compass.Turn.Panel.stride
+}
+
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Turn.Panel.independent
 #print axioms Rotor.Front.Pair.Compass.Turn.Panel.table
 #print axioms Rotor.Front.Pair.Compass.Turn.Panel.arbitrary
@@ -8719,6 +8726,8 @@ audit_batch {
 #print axioms ForwardSwitch.Active.memory
 #print axioms ForwardSwitch.check24
 #print axioms ForwardSwitch.check25
+}
+
 #print axioms ForwardSwitch.check26
 #print axioms ForwardSwitch.check27
 #print axioms ForwardSwitch.check28
