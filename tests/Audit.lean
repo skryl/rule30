@@ -11511,6 +11511,7 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Ring.suffixHead
 }
 
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Ring.split
 #print axioms Rotor.Front.Pair.Compass.Ring.heavy
 #print axioms Rotor.Front.Pair.Compass.Ring.weight
@@ -11761,6 +11762,9 @@ audit_batch {
 #print axioms Quick.Seven.Library.Rank.Start.ticket
 #print axioms Quick.Seven.Library.Rank.Start.probe
 #print axioms Quick.Seven.Library.Rank.Start.Ready.blocked
+}
+
+audit_batch {
 #print axioms Quick.Seven.Library.Rank.Start.Ready.closed
 #print axioms Quick.Seven.Library.Rank.Start.Ready.cut
 #print axioms Quick.Seven.Library.Rank.Start.Ready.lower
@@ -12011,6 +12015,8 @@ audit_batch {
 #print axioms HeadRom.write
 #print axioms HeadRom.returnBand
 #print axioms HeadRom.lowBits
+}
+
 #print axioms HeadRom.payload
 #print axioms HeadRom.symbol
 #print axioms HeadRom.survives
@@ -12081,3 +12087,72 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Echo.correct
 #print axioms Rotor.Front.Pair.Compass.Queue.Echo.marked
 #print axioms Rotor.Front.Pair.Compass.Queue.Echo.empty
+#print axioms Rotor.Front.Pair.Compass.Race.unique
+#print axioms Rotor.Front.Pair.Compass.Race.contact
+#print axioms Rotor.Front.Pair.Compass.Race.positive
+#print axioms Rotor.Front.Pair.Compass.Race.short
+#print axioms Rotor.Front.Pair.Compass.Race.farther
+#print axioms Rotor.Front.Pair.Compass.Race.ground
+#print axioms Rotor.Front.Pair.Compass.Race.determined
+#print axioms Rotor.Front.Pair.Compass.Race.stream
+#print axioms Rotor.Front.Pair.Compass.Race.pilot
+#print axioms Rotor.Front.Pair.Compass.Race.trace
+#print axioms Rotor.Front.Pair.Compass.Race.speed
+#print axioms Rotor.Front.Pair.Compass.Race.lesser
+#print axioms Rotor.Front.Pair.Compass.Race.wins
+#print axioms Rotor.Front.Pair.Compass.Race.ringGate
+#print axioms Rotor.Front.Pair.Compass.Race.queueGate
+#print axioms Rotor.Front.Pair.Compass.Race.firesUnique
+#print axioms Rotor.Front.Pair.Compass.Race.opens
+#print axioms Rotor.Front.Pair.Compass.Race.starts
+#print axioms Rotor.Front.Pair.Compass.Race.candidates
+#print axioms Rotor.Front.Pair.Compass.Race.entry
+#print axioms Rotor.Front.Pair.Compass.Race.spacing
+#print axioms Rotor.Front.Pair.Compass.Race.ringWin
+#print axioms Rotor.Front.Pair.Compass.Race.ringOnly
+#print axioms Rotor.Front.Pair.Compass.Race.ringPopExact
+#print axioms Rotor.Front.Pair.Compass.Race.ringInTime
+#print axioms Rotor.Front.Pair.Compass.Race.range
+#print axioms Rotor.Front.Pair.Compass.Race.present
+#print axioms Rotor.Front.Pair.Compass.Race.injective
+#print axioms Rotor.Front.Pair.Compass.Race.time
+#print axioms Rotor.Front.Pair.Compass.Race.queueWin
+#print axioms Rotor.Front.Pair.Compass.Race.queueOnly
+#print axioms Rotor.Front.Pair.Compass.Race.queuePopExact
+#print axioms Rotor.Front.Pair.Compass.Race.queueInTime
+#print axioms Rotor.Front.Pair.Compass.Race.traveling
+#print axioms Rotor.Front.Pair.Compass.Race.midpoint
+#print axioms Rotor.Front.Pair.Compass.Race.width
+#print axioms Rotor.Front.Pair.Compass.Race.kept
+#print axioms Rotor.Front.Pair.Compass.Race.ringWidth
+#print axioms Rotor.Front.Pair.Compass.Race.movedGate
+#print axioms Rotor.Front.Pair.Compass.Race.queueWidth
+#print axioms Rotor.Front.Pair.Compass.Race.within
+#print axioms Rotor.Front.Pair.Compass.Race.delay
+#print axioms Rotor.Front.Pair.Compass.Race.carried
+#print axioms Rotor.Front.Pair.Compass.Race.copied
+#print axioms Rotor.Front.Pair.Compass.Race.popped
+#print axioms Rotor.Front.Pair.Compass.Race.current
+#print axioms Rotor.Front.Pair.Compass.Race.firstTest
+#print axioms Rotor.Front.Pair.Compass.Race.contactTest
+#print axioms Rotor.Front.Pair.Compass.Race.seenTest
+#print axioms Rotor.Front.Pair.Compass.Race.test
+#print axioms Rotor.Front.Pair.Compass.Race.ringRead
+#print axioms Rotor.Front.Pair.Compass.Race.queueRead
+#print axioms Rotor.Front.Pair.Compass.Race.chooseQ
+#print axioms Rotor.Front.Pair.Compass.Race.chooseR
+#print axioms Rotor.Front.Pair.Compass.Race.emptyR
+#print axioms Rotor.Front.Pair.Compass.Race.popQ
+#print axioms Rotor.Front.Pair.Compass.Race.popR
+#print axioms Rotor.Front.Pair.Compass.Race.later
+#print axioms Rotor.Front.Pair.Compass.Race.ringNext
+#print axioms Rotor.Front.Pair.Compass.Race.queueNext
+#print axioms Rotor.Front.Pair.Compass.Race.remaining
+#print axioms Rotor.Front.Pair.Compass.Race.oneMoreRing
+#print axioms Rotor.Front.Pair.Compass.Race.oneMoreQueue
+#print axioms Rotor.Front.Pair.Compass.Race.ringOrigin
+#print axioms Rotor.Front.Pair.Compass.Race.queueOrigin
+#print axioms Rotor.Front.Pair.Compass.Race.keptRing
+#print axioms Rotor.Front.Pair.Compass.Race.keptQueue
+#print axioms Rotor.Front.Pair.Compass.Race.multiplyR
+#print axioms Rotor.Front.Pair.Compass.Race.multiplyQ

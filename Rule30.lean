@@ -361,3 +361,4 @@ import Rule30.CookSearch
 import Rule30.ForwardRoutes
 import Rule30.WatchHeadRomTrial
 import Rule30.CompassQueueEchoRun
+import Rule30.CompassRaceStamp
