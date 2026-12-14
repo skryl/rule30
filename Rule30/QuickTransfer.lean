@@ -126,4 +126,20 @@ theorem Ready.recurring {x : Nat} (a : Ready x) (n : Nat) :
   obtain ⟨i,l,r,t,_⟩ := (a.ongoing n).1
   exact ⟨i,l,r,by rw [a.round]; exact (a.stable i).sends t⟩
 
+/-- The finite word after supplying a bit to the second site in phase four. -/
+def capture (x : Nat) (b : Bool) := set x b
+
+theorem capture_state (x : Nat) (b : Bool) :
+    put (state 4 x) b = state 4 (capture x b) := changed x b
+
+theorem capture_bit (x : Nat) (b : Bool) (i : Nat) :
+    (capture x b).testBit i = if i=1 then b else x.testBit i := set_bit x b i
+
+theorem capture_good {x : Nat} (r : Ready x) (t : transfer x=true) (b : Bool) :
+    let z := capture (sweep x 4) b
+    let y := Watched.tick true (Watched.tick true (Watched.tick true z))
+    y.testBit 0=false ∧ Ready (Watched.tick false y) ∧ enable (Watched.tick false y)=b := by
+  obtain ⟨_,p,_,q,h,_⟩ := local_good r t b
+  exact ⟨p,q,h⟩
+
 end Rule30.Quick

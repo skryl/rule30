@@ -159,3 +159,5 @@ import Rule30.PulseComputer
 import Rule30.Quad.Growth
 import Rule30.Quad.Feedback
 import Rule30.QuickTimedGate
+import Rule30.QuickPairLayout
+import Rule30.QuickStop
