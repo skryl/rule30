@@ -1,0 +1,117 @@
+# Lean proof index
+
+[Reading guide](../README.md#reading-guide) · [Run the simulator](https://rule30.computer/)
+
+## What is proved
+
+The [theorem audit](../tests/Audit.lean) lists the results checked by
+`make proofs`. See [Build and run locally](build.md) for the toolchain.
+The table below is a selection organized by Lean module.
+
+Rows are functions from the integers to bits. The local update is
+`left XOR (center OR right)`. Every result below concerns the infinite line.
+
+| Lean module | Theorems and scope |
+| --- | --- |
+| [Front](../Rule30/Front.lean) | A rightmost difference moves right one site per tick. A localized glider recurring against the same shifted background has that speed. Exact injective block simulation of an erasing automaton is impossible. |
+| [Locality](../Rule30/Locality.lean) | The light cone gives a linear delay lower bound when a head change must modify a distant end marker in a literal queue. Fixed-time updates with fixed displacement fail under these assumptions. |
+| [Cascade](../Rule30/Cascade.lean) | In coordinates `y(j,t) = x(offset+t-j,t)`, each cell toggles when either predecessor is high. For a periodic right tail of period q, any event on the first n cells in this frame occurs, if ever, before tick 2^(q+n). A blank right tail improves the bound to 2^n. A stationary observer falls outside this argument. |
+| [Simulation](../Rule30/Simulation.lean) | A cyclic tag system pops its head, appends the current rule on a 1, then advances the phase. Empty tapes halt. A simulation relation with initialization, positive durations, no early alarms and eventual halt signaling implies both directions of halting equivalence. |
+| [Pinned](../Rule30/Plan/Pinned.lean) | A site permanently equal to 1 fixes its next two neighbors within nine ticks. Any fixed detector on an alternating left background has a computable search bound. |
+| [ShortAlarm](../Rule30/Plan/ShortAlarm.lean) and [Probe](../Rule30/Plan/Probe.lean) | A verified executable test for eventual `0`, `1` or `11` on any finite patch between periodic tails. |
+| [Recurrence](../Rule30/Plan/Recurrence.lean) | On any infinite row, `11` returns arbitrarily late at every fixed pair of sites iff the left side has no alternating tail and the orbit never becomes globally zero. This includes every nonempty finite seed on a blank background. |
+| [Quiet](../Rule30/Plan/Quiet.lean) | All eight detector tests are silent forever. Coverage of every pattern excludes every instantaneous predicate of that window. With alternating left tails, common-prefix encodings can give identical infinite traces on opposite pilot outcomes. |
+| [Header](../Rule30/Plan/Header.lean) | No fixed predicate of the five header cells detects the pilot's mark for this family of encoders. [The finite proof](../Rule30/Plan/PackedCheck.lean) uses kernel reduction. |
+| [Pass](../Rule30/Plan/Pass.lean) and [Windows](../Rule30/Plan/Windows.lean) | A complete scan with padding preserves marked-instruction reachability. Local window closure, initialization and decoding suffice for the proposed simulation. The concrete invariant is open. |
+| [TwoBitPilot](../Rule30/Plan/TwoBitPilot.lean) | Six inputs rule out any individual two-bit block lookup table for the pilot under either proposed clock, even with arbitrary fixed shared exteriors. |
+| [Boundary](../Rule30/Plan/Boundary.lean) | Two finite temporal traces suffice to replace any right exterior on the required output window. Lean verifies how to generate every trace class and force a new left bit. |
+| [Growth](../Rule30/Plan/Growth.lean) | A three-instruction source program doubles its logical tape each pass while preserving all input information. A Rule 30 implementation remains open. |
+| [Wire](../Rule30/Wire.lean), [WireTiles](../Rule30/WireTiles.lean) and [WireEncoding](../Rule30/WireEncoding.lean) | A ternary shift, exact continuous detectors, message initialization, preservation of the entire tape, and a time bound for every fixed detector on this channel. |
+| [Two memory banks](../Rule30/TwoBanksRead.lean) and [computed addresses](../Rule30/AddressRead.lean) | Exactly one cell per bank changes. A later read depends on the selected cell. Changing the last X write redirects the next Y write. |
+| [Routed pairs](../Rule30/Crossing/BankPass.lean) and [long links](../Rule30/Crossing/BankCarry.lean) | Any finite sequence of independent preloads on common periodic tails. A single changed output can affect all subsequent pairs. |
+| [Delayed write](../Rule30/RecurrentFlow.lean) and [NOR routing](../Rule30/NorDestination.lean) | Recurring transfer between registers and selection of a destination by a computed gate on a separate single-cell seed. |
+| [Computed index](../Rule30/CollisionDot.lean) and [first match](../Rule30/CollisionMemory.lean) | An input-dependent address routes the selected bit to a stationary gate. |
+| [Stationary alarm](../Rule30/TritProgram.lean) | Exact set of alarm times for every three-state binary automaton, including silence throughout a rejected run. |
+| [Two-register programs](../Rule30/Coupled.lean) and [sequencer](../Rule30/Sequencer.lean) | Conditional arithmetic, a physical carry and a separate eight-cell program visiting every four-bit state. |
+| [Deep registers](../Rule30/TappedCPU.lean) and [copies](../Rule30/ArchiveMemory.lean) | A conditional operation at every depth of the counter. On another orbit, arbitrarily many copies simultaneously retain a finite word. |
+| [NAND commands](../Rule30/NandRewrite.lean) and [loading](../Rule30/NandLoad.lean) | Readback after any finite sequence of diagnostic rewrites, with arbitrary waits between passes. |
+| [Two writes](../Rule30/RulerReturn.lean) and [arithmetic control](../Rule30/ArithmeticRuler.lean) | A physical gate at every digit and a recurring control supplied by a polynomial zero test. |
+| [Signed memory](../Rule30/PhaseMemory.lean) and [continuation](../Rule30/PhaseBranch.lean) | Exact integer increments and a common arrival time for a gate testing nonnegative sums. |
+| [Parallel banks](../Rule30/Crossing/Parallel.lean) | Independent pairs on a finite array and repeated reads after a simultaneous diagnostic change. |
+| [Seven-state compiler](../Rule30/SevenFormula.lean) | Formula-dependent initialization using constants, input bits and their complements. Answers recur indefinitely. |
+| [Action schedule](../Rule30/ActionTiming.lean) | A raw four-cell strip realizes all 8,192 allowed maps within 65,536 ticks. |
+| [Clock](../Rule30/Clock.lean) and [Counter](../Rule30/Counter.lean) | A finite search for a permanent flip at each power-of-two delay and a counter showing every n-bit word exactly once per cycle. |
+| [Fanout](../Rule30/Fanout.lean) and [RightDecode](../Rule30/RightDecode.lean) | Finite seeds with append-compatible prefixes, two independently decodable copies at every time, and periodic simultaneous restoration. |
+| [Commands](../Rule30/Commands.lean) | A compiler for any finite sequence of pairs of control bits, with one-bit folds and a fixed periodic exterior. |
+| [Register](../Rule30/Register.lean) and [Nand](../Rule30/Nand.lean) | All 16 Boolean gates, composable register instructions, arbitrary finite NAND folds and final carrier readout. |
+| [Print](../Rule30/Print.lean) and [RegisterPower](../Rule30/RegisterPower.lean) | The 56-bit physical transcript, 28 distinct final-state effects, counting modulo four and the unary modulo-three exclusion. |
+| [Loop](../Rule30/Loop.lean) | A conditional load, indefinitely repeated one-bit feedback, and the effect of overwriting its physical write or read. |
+| [MovingCounter](../Rule30/MovingCounter.lean) | Eight reversible two-bit effects, a visible half-adder and a repeated encoded Toffoli with three independent inputs. |
+| [Packet](../Rule30/Packet.lean), [tables](../Rule30/PacketTables.lean) and [programs](../Rule30/PacketPrograms.lean) | Every three-state automaton, a tight five-command compiler and a perpetual counter modulo three. |
+| [Weighted](../Rule30/Weighted.lean) and [Displacement](../Rule30/Displacement.lean) | State-dependent duration, signed accumulation and a decoder recovering both the count and the register. |
+| [Balance](../Rule30/Balance.lean) and [Square](../Rule30/Square.lean) | Equal counts with two probes or one fixed site, at scheduled ticks. |
+| [OtherAlarm](../Rule30/Plan/OtherAlarm.lean), [BlockAction](../Rule30/BlockAction.lean) and [QueuePeriod](../Rule30/QueuePeriod.lean) | Sliding pair alarms, constraints on exact parallel block updates and the exact periods of ideal NAND queues. |
+| [Routing](../Rule30/Routing.lean), [power](../Rule30/RoutingPower.lean) and [load](../Rule30/RoutingLoad.lean) | Three raw inputs, every program prefix and the exact set of 192 permutations. |
+| [Pulses](../Rule30/Pulse.lean), [register](../Rule30/PulseRegister.lean) and [chain](../Rule30/PulseChain.lean) | Arbitrary-width toggle gates, readout by the instruction set and composition along a finite chain. |
+| [Lookup](../Rule30/Lookup.lean) | All 65,536 truth tables with recurring physical output. |
+| [Crossing](../Rule30/Crossing) | Conditional updates, delayed reads, a computed selector and a growing scan. |
+| [Diagonal](../Rule30/Diagonal.lean) and [Sections](../Rule30/Sections.lean) | A transducer encoding and separation of distinct histories on a common suffix. |
+| [Zero return](../Rule30/ZeroReturn.lean) and [growing gate](../Rule30/GrowingGate.lean) | A permutation on circular words, a doubling rule and a concrete growing clock. |
+| [Ruler](../Rule30/Ruler.lean), [carries](../Rule30/RulerCarry.lean), [program](../Rule30/RulerProgram.lean) and [exit](../Rule30/RulerExit.lean) | A single defect supplies infinitely many recurring digits with causal carries. A programmed variant repeats a finite packet program. |
+| [Programmable](../Rule30/Programmable.lean) | A 48-cell layout with 512 programs, a proof of restoration and a sharp four-round bound. |
+| [Formula compiler](../Rule30/FiveFormula.lean), [physical steps](../Rule30/FivePulse.lean) and [composition](../Rule30/FiveRun.lean) | Each seed site is a constant or a literal input copy. A raw cell reports the value of any finite Boolean formula. |
+| [Forward](../Rule30/Forward.lean), [parallel array](../Rule30/ClockTiles.lean) and [NAND link](../Rule30/NandLink.lean) | Multiplexing with a two-tick return, parallel gates and an adjustable delay. |
+| [Selectors](../Rule30/Crossing/Infinite.lean) and [periodicity](../Rule30/Crossing/Tail.lean) | An indefinitely reusable read with data-dependent timing. |
+| [Toffoli countdown](../Rule30/ToffoliCountdown.lean) and [counter program](../Rule30/CounterProgram.lean) | Register updates during a countdown and a control bit that adds to or subtracts from another operand. |
+| [Branch](../Rule30/Branch.lean), [handoff](../Rule30/BranchRail.lean), [finite driver](../Rule30/FiniteDriver.lean) and [loop](../Rule30/BranchLoop.lean) | A sequence of conditional tests with both a finite continuation and a repeating version on periodic tails. |
+| [Polynomial](../Rule30/Polynomial.lean) and [Diophantine](../Rule30/Diophantine.lean) | A polynomial compiler, a single-site zero test, and an explicit reduction conditional on a Diophantine representation. |
+| [Arithmetic](../Rule30/Arithmetic.lean), [Odometer](../Rule30/Odometer.lean) and [Accumulator](../Rule30/Accumulator.lean) | Adding a countdown to an arbitrary-precision register and a limit on fixed-width serial arithmetic. |
+| [Countdown](../Rule30/Countdown.lean), [Preload](../Rule30/Preload.lean) and [ZeroTest](../Rule30/ZeroTest.lean) | A destructive zero test, an arbitrary continuation on the same orbit and a unary countdown. |
+| [PhaseGate](../Rule30/PhaseGate.lean) | A clock marker and a terminal physical NAND of count parity and a trit predicate. |
+| [Channel](../Rule30/Channel.lean) and [PeriodicChannel](../Rule30/PeriodicChannel.lean) | Composition with changing register widths, including indefinite execution on a periodic stream. |
+| [PhaseLatch](../Rule30/PhaseLatch.lean) and [ClockLoop](../Rule30/ClockLoop.lean) | Parity-dependent delay, trit transfer, self-timed repeating control and single-site interventions. |
+| [ClockFour](../Rule30/ClockFour.lean) | Physical equality modulo four, conditional write and permanent storage after a single-site switch. |
+| [Wake](../Rule30/Wake.lean) | Five bits of rolling memory, 16 simultaneous gates, two causal links and an externally recoverable history. |
+| [Edges](../Rule30/Edges.lean) | A finite search bound for any finite-memory observer of both outward-moving half-lines on periodic tails. |
+| [FixedQueue](../Rule30/FixedQueue.lean) | Fixed-site NAND queue samples, controlled flips and failures beyond the fitted horizon for queue lengths 2, 3 and 4. Length 4 uses an XOR reader. |
+| [Toffoli](../Rule30/Toffoli.lean) | Two ticks apply controlled-controlled-NOT to three data bits and preserve both controls. |
+| [Carrier](../Rule30/Carrier.lean) | A left-moving bit, two independent inputs, and an AND and persistent NAND gate. Run `python3 carrier.py` to rediscover the background. |
+| [Reader](../Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
+| [Stream](../Rule30/Stream.lean) | Any n prescribed bits followed by ones forever can be compiled into a patch of 4n+1 cells with a fixed alternating left tail and a blank right tail. |
+| [Latch](../Rule30/Latch.lean) and [Tag](../Rule30/Tag.lean) | `Latch.observe` verifies every sampled head and the exact halt tick, including silence between clock ticks. `Latch.correct` proves halting equivalence for any single nonempty all-ones appendant. |
+
+## The latch construction
+
+For an input word, prescribe the site-zero stream by replacing each bit
+`b` by `0bb0`, then adding a single `0` and an infinite run of `1`s.
+The encoder does this without executing the tag program. It first evolves
+the right half from a blank background under the specified boundary bits.
+It then reconstructs the left half backwards from a stationary checkerboard,
+using left permutivity. The actual simulation runs autonomously.
+
+* At the beginning of each packet, either the right half is blank or site
+  one is high. A zero packet preserves this state. A one packet sets site
+  one high at the next boundary and preserves a previously set latch,
+  regardless of the remaining cells on the right.
+* At source step j, test for `01100` at sites −3 through 1 at tick 4j.
+  This means that site one is low and the next four site-zero samples
+  starting now are `0111`. If active, read the head at site zero at tick 4j+1.
+* The latch records whether any 1 has caused an append. After all input
+  bits are consumed, any nonempty remainder consists entirely of ones
+  and stays nonempty. Otherwise the detector fires.
+
+All positive appendant lengths have the same head and halting behavior.
+The latch discards multiplicity, so the full growing tape cannot be decoded.
+This construction computes a simple property of the original input. It
+does not supply arbitrary queue storage.
+
+## Other work
+
+With a single black cell on an otherwise blank line, could that cell
+eventually repeat forever? [The center column notes](../CENTER.md) give
+necessary conditions for any proposed period and kernel-checked exclusions
+for 50 particular repeating words, including all their rotations. The [latest bounds](../HIGH_NOTES.md) require
+at least `k+3` zeros for every period of length at least `24 × 3^k`.
+For either symbol, fixing an upper limit on how often it appears also
+bounds the period length. Eventual alternation and the general question
+remain open here.

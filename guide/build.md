@@ -1,0 +1,71 @@
+# Build and run locally
+
+[Reading guide](../README.md#reading-guide) · [Run the simulator](https://rule30.computer/)
+
+Run the commands from the root of the repository.
+
+## Quick start
+
+The reference simulator needs only Python 3.10 or later.
+
+```sh
+python3 rule30.py 0101 --ones 2 --steps 8
+python3 rule30.py 000
+```
+
+The first command reads a tape that grows indefinitely. The second detects
+the empty tape at tick 12. The printed tape is computed by the independent
+tag interpreter. The Rule 30 simulation supplies the observed bit or halt.
+
+Build the search runner with GNU Make and GCC with OpenMP. It selects
+AVX-512, AVX2 or a 64-bit scalar kernel at runtime.
+
+```sh
+make fast pass_fast
+python3 pass_search.py
+./fast --rules '11,' --width 6 --period 6 --detector 4 --stride 10 --bound 2 --steps 2 --threads 4
+```
+
+To check the proofs, install [Lean via elan](https://lean-lang.org/install/).
+The project pins Lean 4.19.0 and uses only its standard library. Z3 is
+needed for the SMT search and the comparison tests.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+make check
+```
+
+`make proofs` builds the Lean library and prints the axioms of the main
+theorems. A clean build checks more than a thousand modules, including
+all 132 cases of the header theorem in the Lean kernel. Allow time for
+the first build. Lake caches the results for subsequent runs.
+
+`make test` runs the Python and native tests. `make check` also
+compares the Lean and Python latch and wire encoders for all words of
+length at most five, the two-way encoders and decoders through length
+three, 37 command and register encodings and 36 detector cases
+against independent light cones.
+No solver result is assumed by a Lean proof.
+
+## Running the site locally
+
+For offline use, extract [the ZIP](../docs/rule30-lab.zip) and open the single
+HTML file. The simulator, fonts, inputs and interactive lessons are
+self-contained. The source links, recording and PDF open online.
+
+To run directly from this repository, serve the static [docs](../docs) folder with `python3 -m http.server 3000 --directory docs`.
+No build step or server computation is required. The browser uses a
+WebAssembly SIMD kernel for larger runs. An equivalent JavaScript path
+works without SIMD. The [build notes](../paper/README.md) explain how to
+regenerate the kernel and the offline archive.
+GitHub Pages serves this folder from `main`. The local fonts include their licenses.
+
+Run `make site-check` with Node.js 20+ to compare JavaScript with the Python
+encoders and exact physical cones. `make site-browser` also exercises the UI
+with Chromium and the Playwright Node module available to Node. Set
+`CHROMIUM_PATH` for a nonstandard system browser location. To exercise the
+deployed project path, run `node tests/site_browser.cjs https://rule30.computer/`.
+
+The [whitepaper and recording sources](../paper/README.md) include reproduction instructions.

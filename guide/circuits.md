@@ -1,0 +1,107 @@
+# Circuit directory
+
+[Reading guide](../README.md#reading-guide) · [Run the simulator](https://rule30.computer/)
+
+**Reading the simulations.** Each animation computes Rule 30 from an initial
+row. A diagnostic flip changes one site after the indicated sample.
+The nearby visits in the browser let you inspect individual gates. The
+proofs of simultaneous sweeps and archive checkpoints use much longer
+waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
+
+## Feedback and stored bits
+
+| Try the other circuits | What the run establishes |
+| --- | --- |
+| [Eight instructions](https://rule30.computer/#circuits?demo=growth&mode=quadops&t=4352) | A stationary gate reads the flag and the changing word every 272 ticks. |
+| [Forty locations](https://rule30.computer/#circuits?demo=growth&mode=quadlag&flip=1&t=15232) | Choose one site to clear. Its index determines the first changed read. |
+| [One stored bit](https://rule30.computer/#circuits?demo=growth&mode=quadrecall&t=3816) | Twelve intervening reads leave an earlier result recoverable. |
+| [Two records](https://rule30.computer/#circuits?demo=growth&mode=quadpair&t=18504) | The pair supplies five gates after two resets. |
+| [NAND by speed](https://rule30.computer/#circuits?demo=growth&mode=speednand&t=630) | The countdown determines the bit for the next stage. |
+| [Wait for NAND](https://rule30.computer/#circuits?demo=growth&mode=cues&t=4) | The four inputs have four different delays. |
+| [A NOR loop](https://rule30.computer/#circuits?demo=growth&mode=sampler&t=108) | A [stationary register](../QUICK_SAMPLE.md) samples site 10 every 54 ticks. The first two operands are independent. |
+| [Send a bit home](https://rule30.computer/#circuits?demo=growth&mode=journey&t=15900) | A [sequence of trips](../COMPASS_TRIP.md) returns its result to site 149. |
+| [Lasting influence](https://rule30.computer/#circuits?demo=growth&mode=lasting&t=234) | Every twelve samples contain a [copy and a complement](../COMPASS_PHASE.md) of one initial bit. |
+
+| Result | Try it in the simulator | Construction and proof |
+| --- | --- | --- |
+| Every gate can report true at tick 52 or stay silent forever. | [Try NAND](https://rule30.computer/#circuits?demo=growth&mode=watchgate&t=52) | [Gate proof](../Rule30/WatchedGates.lean) |
+| A NAND of four cells chooses a left or right path. Both supply a return bit. | [Choose a direction](https://rule30.computer/#circuits?demo=growth&mode=fork&t=44) | [Branches](../FORK_LOOP.md) |
+| Each NAND selects both operands of the next gate. A separate loop visits all four codes. | [Change the choices](https://rule30.computer/#circuits?demo=growth&mode=echo&t=150) | [Two writes](../ECHO_ARCHIVE.md) and [pair program](../ECHO_PATH.md) |
+| One nonlinear gate sets both fresh cells while old triples compute in parallel. The new pairs alternate. | [Follow both copies](https://rule30.computer/#circuits?demo=growth&mode=couple&t=468) | [Growing array](../COUPLED_READ.md) |
+| A register selects a bit from the remaining program. Its answer moves the boundary by 224, 228 or 232 digits. | [Track the boundary](https://rule30.computer/#circuits?demo=growth&mode=boundary&t=314) | [Moving commands](../PACKET_DIAGONAL.md) |
+| A second sweep uses the entire first vector. A third restores the input. All three repeat. | [Inspect one slot](https://rule30.computer/#circuits?demo=growth&mode=sweeps&t=491) | [Three masks](../NAND_SWEEPS.md) |
+| An incoming NAND bit and an independent program bit steer two writes on each destination. | [Two selectors](https://rule30.computer/#circuits?demo=growth&mode=dual&t=475) | [Two-pass tape](../DUAL_TAPE.md) |
+| A selector changes which of two visits carries a late write. | [Early or late](https://rule30.computer/#circuits?demo=growth&mode=wave&t=65) | [Two controls](../WAVE_TAPE.md) · [Copies at new addresses](../WAVE_ARCHIVE.md) |
+| A signal passes back through its starting site and reaches a stationary alarm. | [Watch the return](https://rule30.computer/#circuits?demo=growth&mode=trip&t=120) | [Round trip](../ROUND_TRIP.md) · [Repeated trips](../RETURN_LOOPS.md) |
+| An adapter turns a comparison on a running source into a fixed alarm. The capture time is supplied. | [Find a pair](https://rule30.computer/#circuits?demo=growth&mode=capture&t=19266) | [Stationary capture](../CAPTURE.md) |
+
+## Controllers and detectors
+
+| Construction | What works |
+| --- | --- |
+| [Two previous operands](../WATCH_DUAL.md) | [Recover Q and R](https://rule30.computer/#circuits?demo=growth&mode=dualread&t=5700), [combine Q with a third bit](https://rule30.computer/#circuits?demo=growth&mode=third&t=5800) or [test each saved bit](https://rule30.computer/#circuits?demo=growth&mode=drive&t=5600). |
+| [Two selectable banks](../WATCH_BANKS.md) | [Hand the selector to NAND](https://rule30.computer/#circuits?demo=growth&mode=bankroute&t=6090), [test both stored values](https://rule30.computer/#circuits?demo=growth&mode=bankpoll&t=45) or [change the selected site](https://rule30.computer/#circuits?demo=growth&mode=bankflip&flip=1&t=45). |
+| [A fresh input to AND](../QUAD_STATION.md) | [Trace site 26 into the fixed detector](https://rule30.computer/#circuits?demo=growth&mode=quad&t=1088). The last occupied site was initially 21. |
+| [NOR selection](../RADIAL_MUX.md) | [Choose between two stored bits](https://rule30.computer/#circuits?demo=growth&mode=radial&t=346) and pass the answer to a new NOR. |
+| [Timed read](../QUICK_PRIORITY.md) | [Select a round](https://rule30.computer/#circuits?demo=growth&mode=timed&t=339) for a single report with no false alarms. |
+| [Conditional switch](../SWITCH_CHAIN.md) | [Change a second write](https://rule30.computer/#circuits?demo=growth&mode=switch&t=12) to redirect later addresses. |
+| [Delayed reuse](../MINI_CONTACT.md) | [Follow a result across 642 links](https://rule30.computer/#circuits?demo=growth&mode=contact&t=17968) to another write on the same moving path. |
+| [Three recurring bits](../DYADIC_CHAIN.md) | [Trace eight different states](https://rule30.computer/#circuits?demo=growth&mode=ripple&t=512) at 256-tick intervals. |
+| [Nine-bit coverage](../TRANSITIVITY.md) | [Choose any nine-bit word](https://rule30.computer/#circuits?demo=growth&mode=transit&t=1345). The same orbit shows all 512 words by tick 1,685. |
+| [Reading after a clear](../WATCH_STORE.md) | [Inspect 16 simultaneous gate answers](https://rule30.computer/#circuits?demo=growth&mode=recall&t=300). [Flip site 70](https://rule30.computer/#circuits?demo=growth&mode=recall&flip=1&t=700) in a separate run to turn an AND report into permanent silence. |
+| [Command stream](../WATCH_PROGRAM.md) | [Choose a gate by the number of passes](https://rule30.computer/#circuits?demo=growth&mode=select&t=100) or [mix NAND, clear and test](https://rule30.computer/#circuits?demo=growth&mode=storecmd&t=600). |
+| [Short write cycle](../MINI.md) | [Write a stored target every 28 ticks](https://rule30.computer/#circuits?demo=growth&mode=mini&t=140). Each actual result feeds the next gate. The same fixed tails supply new records forever. |
+| [Stored targets](../PACKET_TARGET.md) | [Choose a finite program](https://rule30.computer/#circuits?demo=growth&mode=target&t=332) or [repeat a record cycle](https://rule30.computer/#circuits?demo=growth&mode=supply&t=330). The [cyclic proof](../PACKET_SUPPLY.md) allows the left period to depend on the cycle. |
+| [Stationary clock](../QUICK_CLOCK.md) | [Feed a gate to NAND](https://rule30.computer/#circuits?demo=growth&mode=gate8&t=64) or [run two NANDs](https://rule30.computer/#circuits?demo=growth&mode=chain8&t=31). The clock guarantees a [physical data transfer](../QUICK_ACTIVITY.md) in [every 17 rounds](https://rule30.computer/#circuits?demo=growth&mode=quick&t=132). |
+| [Two clock stations](../QUICK_CHOICE.md) | [A gate selects which station will signal forever](https://rule30.computer/#circuits?demo=growth&mode=beacon&t=63). The other is silent even during startup. |
+| [Decisions and arithmetic](../SENSOR_SYNTH.md) | [Program eight branch decisions](https://rule30.computer/#circuits?demo=growth&mode=schedule&t=2617) or [compute a delayed half-adder and recover both inputs](https://rule30.computer/#circuits?demo=growth&mode=adder&t=23878). |
+| [Four-state control](../LIVE_FEEDBACK.md) | [Program any of 256 transitions](https://rule30.computer/#circuits?demo=growth&mode=live&t=155). The first selected read determines the second address. |
+| [Two visits to one target](../TWIN_NAND.md) | [Pass each write to the next NAND](https://rule30.computer/#circuits?demo=growth&mode=twin&t=1165). After the finite program the running bit keeps inverting. |
+| [Traveling gate](../TRAVELING_NAND.md) | [See a new destination every 390 ticks](https://rule30.computer/#circuits?demo=growth&mode=front&t=1990). All earlier ticks matched the background there and farther left. |
+
+## Sweeps, commands and arithmetic
+
+| Result | Try it in the simulator | Construction and proof |
+| --- | --- | --- |
+| The last X write selects the next Y write. A readout then uses just that Y cell. | [Trace four rounds](https://rule30.computer/#circuits?demo=storage&mode=banks&t=8192) | [Two banks](../TWO_BANKS.md) |
+| Each output controls a change to the next independently loaded pair, for a tape of any finite length. | [Follow five pairs](https://rule30.computer/#circuits?demo=storage&mode=tape&t=56) | [Routed tape](../ROUTED_TAPE.md) · [Simultaneous storage](../BANK_SNAPSHOTS.md) |
+| Two vectors have `k` joint ones. A fixed station receives `data[k]` from an independent array. | [Count to an address](https://rule30.computer/#circuits?demo=storage&mode=dot&t=53146) | [Timing and lookup](../COLLISION_DOT.md) |
+| Any three-state automaton can drive an eight-cell detector. Acceptance causes a signal every 17 ticks forever. Rejection leaves it silent at every tick. | [Watch the alarm](https://rule30.computer/#circuits?demo=storage&mode=alarm&t=885) | [Stationary detector](../TRIT_LATCH.md) |
+| A signal travels for 1,293 ticks to a second register. More signals follow every 52 ticks. The receiver combines each bit with its old value. | [Receive an XOR](https://rule30.computer/#circuits?demo=storage&mode=flow&t=4482) | [Recurrent write](../RECURRENT.md) |
+| One command changes in a diagnostic copy. It returns on the next pass with every other command intact. | [Compare the two runs](https://rule30.computer/#circuits?demo=storage&mode=store&word=11111%2F2&flip=1&t=8198) | [NAND store](../NAND_STORE.md) · [Lean](../Rule30/NandRewrite.lean) |
+| A compiler places constants and copies of the inputs in one row. One cell reports the formula's value at a predetermined tick. | [Step through the five-state switch](https://rule30.computer/#circuits?demo=programs&mode=five&word=B&t=1028) | [Formula compiler](../FIVE_PULSE.md) · [Lean](../Rule30/FiveFormula.lean) |
+| One changed cell on a repeating background starts an unbounded counter. Each digit controls a carry and is revisited infinitely often. | [Follow the first eight launches](https://rule30.computer/#circuits?demo=programs&mode=digits&word=8&t=3072) | [Counter](../RULER.md) · [Lean](../Rule30/RulerCarry.lean) |
+| A 43-bit program returns intact every 2,048 ticks. The second gate can read a value the first gate wrote a round earlier. | [Run two linked gates](https://rule30.computer/#circuits?demo=programs&mode=paired&word=88&state=24&t=4096) | [512 programs](../PROGRAMMABLE.md) · [Lean](../Rule30/Programmable.lean) |
+| A computed bit chooses between three and four writes. The next stage reads the result and makes the next choice, indefinitely. | [Trace four decisions](https://rule30.computer/#circuits?demo=programs&mode=chain&word=01&t=157) | [Selector chain](../CHAIN.md) · [Lean](../Rule30/Crossing/Infinite.lean) |
+| A repeating program uses its last result to choose a polynomial zero test. Its operands are fixed at initialization. | [Loop a branch program](https://rule30.computer/#circuits?demo=programs&mode=branch&word=XH&t=12360) | [Branching](../BRANCHES.md) · [Lean](../Rule30/BranchLoop.lean) |
+| A scheduled read of site zero tests any integer polynomial on sign words. | [Check a product](https://rule30.computer/#circuits?demo=programs&mode=product&word=%2B--&t=294564) | [Arithmetic](../POLYNOMIALS.md) · [Lean](../Rule30/Polynomial.lean) |
+
+A second [formula compiler](../SEVEN.md) gives an elementary upper bound on
+runtime. [Its answer reappears](https://rule30.computer/#circuits?demo=storage&mode=seven&word=11&t=6720) every 112 ticks, moving 49 sites left each
+time. A [signed register](../PHASE_MEMORY.md) represents every integer. It
+advances by one every 384 ticks and can [cross zero](https://rule30.computer/#circuits?demo=storage&mode=signed&word=-3&t=1152).
+
+## More circuits to try
+
+| Explore | Try |
+| --- | --- |
+| [NAND queue](https://rule30.computer/#circuits) | [Three-bit queue](https://rule30.computer/#circuits?n=3) · [Flip one write](https://rule30.computer/#circuits?n=2&bits=111&flip=1&t=576) |
+| [One-bit loop](https://rule30.computer/#circuits?demo=loop) | [Select, write and reread](https://rule30.computer/#circuits?demo=loop&bits=001&t=8) |
+| [Moving register](https://rule30.computer/#circuits?demo=moving) | [Toffoli gate](https://rule30.computer/#circuits?demo=moving&mode=toffoli&bits=110) |
+| [Packet machines](https://rule30.computer/#circuits?demo=packets) | [Program a three-state machine](https://rule30.computer/#circuits?demo=packets&machine=trit) |
+| [Signed counter](https://rule30.computer/#circuits?demo=weighted) | [Test equal counts](https://rule30.computer/#circuits?demo=weighted&mode=square&word=%2B%2B--) · [Clocked NAND](https://rule30.computer/#circuits?demo=weighted&mode=phase&word=NAB&state=1&t=660) |
+| [Gate memory](https://rule30.computer/#circuits?demo=wake) | [Inspect five stored bits](https://rule30.computer/#circuits?demo=wake&bits=1101&k=2&t=1102) |
+| [Clock control](https://rule30.computer/#circuits?demo=clocks) | [Test and continue](https://rule30.computer/#circuits?demo=clocks&mode=zero&word=%2B%2B&t=3552) · [Flip a memory bit](https://rule30.computer/#circuits?demo=clocks&mode=memory&flip=1&t=2688) |
+| [Readback](https://rule30.computer/#circuits?demo=storage&mode=store) | [Two stored bits](https://rule30.computer/#circuits?demo=storage&mode=reread&word=3&state=1&t=9221) · [Returning pair](https://rule30.computer/#circuits?demo=storage&mode=bank&word=10&flip=1&t=32) · [Four-cell actions](https://rule30.computer/#circuits?demo=storage&mode=actions&state=5&t=271666) |
+| [Addressing](../SELECTIVE.md) | [16 gates choose an address](https://rule30.computer/#circuits?demo=storage&mode=address&t=16384) · [Register handoff](https://rule30.computer/#circuits?demo=storage&mode=send&t=31) |
+| [NOR circuits](../NOR_HANDOFF.md) | [Read a write twice](https://rule30.computer/#circuits?demo=storage&mode=nor&t=4038) · [Select a command](https://rule30.computer/#circuits?demo=storage&mode=choice&t=2152) · [Redirect the next pair](https://rule30.computer/#circuits?demo=storage&mode=relay&t=819) |
+| [Array lookup](../COLLISION_MEMORY.md) | [Find a shared bit](https://rule30.computer/#circuits?demo=storage&mode=collision&t=996) · [Select data at the first match](https://rule30.computer/#circuits?demo=storage&mode=match&t=2590) |
+| [Arithmetic](../COUPLED.md) | [4,096 two-register instructions](https://rule30.computer/#circuits?demo=storage&mode=coupled&t=3072) · [Eight-cell sequencer](https://rule30.computer/#circuits?demo=storage&mode=sequence&t=6) |
+| [Growing registers](../TAPPED.md) | [A zero branch at every depth](https://rule30.computer/#circuits?demo=storage&mode=scale&t=384) · [Three simultaneous copies](https://rule30.computer/#circuits?demo=storage&mode=archive&t=68) |
+| [Control of stored pairs](../REWRITTEN_TAPE.md) | [Write twice](https://rule30.computer/#circuits?demo=growth&mode=twice&t=43) · [Route a NAND](https://rule30.computer/#circuits?demo=growth&mode=dispatch&t=160) · [Overlap three banks](https://rule30.computer/#circuits?demo=growth&mode=rotor&t=8190) |
+| [Growing edges](../GROWING_WORD.md) | [Choose a block with any gate](https://rule30.computer/#circuits?demo=growth&mode=edge&t=22) · [Turn a signal at one switch](https://rule30.computer/#circuits?demo=growth&mode=marker&flip=1&t=13500) |
+| [Stationary readouts](../POLYNOMIAL_LATCH.md) | [Read a computed address](https://rule30.computer/#circuits?demo=growth&mode=tables&t=5604) · [Compare two signs](https://rule30.computer/#circuits?demo=growth&mode=balance&t=18873) |
+| [Programs](https://rule30.computer/#circuits?demo=programs) | [Edit a four-input truth table](https://rule30.computer/#circuits?demo=programs&mode=lookup&word=6996&state=7&t=551890) · [Trace a returned write](https://rule30.computer/#circuits?demo=programs&mode=forward&flip=1&t=624) |
+
+A flip is a diagnostic intervention. Compare it with the unedited run to see
+whether a later read depends on the changed cell.

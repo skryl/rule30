@@ -1,0 +1,135 @@
+# IV. Timing and arithmetic
+
+[Reading guide](../README.md#reading-guide) · [Paper, p. 45](https://rule30.computer/rule30-computer.pdf#page=45) · [Interactive circuits](https://rule30.computer/#circuits)
+
+## Counting with position and time
+
+**Can it remember more than a fixed number of states?** A
+[signed counter](../WEIGHTED.md) stores an integer in a reader’s
+position. Give it a word of pluses and minuses. A three-pass encoding
+tests equality of their counts with two scheduled cell reads. A
+quadratic-size encoding uses just **site 14** at a tick determined by
+input length. Lean proves both tests.
+
+**Can a later instruction use a zero test?** Yes. A [scheduled zero test](../ZERO.md)
+converts a delay into a fresh trit. With one fixed pair of follow-on
+packets, the zero case takes 432 ticks and the positive case takes 444.
+The test uses up the count. The input length determines when to sample.
+A separate layout emits one trit per unit of delay and finishes with zero.
+
+**Can it branch repeatedly?** A [loop of conditional tests](../BRANCHES.md)
+uses the last result to choose which of two polynomials to test. Any fixed
+nonempty list can repeat indefinitely, with a periodic left tail and a
+blank right tail. The controller carries one bit. The operands in the
+repeating program are fixed.
+
+**How much arithmetic can the machine do?** A [polynomial compiler](../POLYNOMIALS.md)
+supports signed integers, addition, negation and multiplication at arbitrary
+depth. A physical cell at the origin tests whether the result is zero.
+With an externally supplied witness, a fixed polynomial can verify membership
+in any given computably enumerable set. The open step is performing the
+unbounded search within a single orbit.
+
+**Can a count be added to another number?** A [register of any chosen
+precision](../ACCUMULATOR.md) advances at each poll. At the first scheduled
+zero, its phase is the initial value plus the signed count, modulo the
+register size. The observer decodes the bits at this last poll.
+
+**Does the timing information ever reach a physical gate?** Yes. A
+[four-cell clock](../WEIGHTED.md#can-a-rule-30-gate-itself-use-the-timing-difference)
+tracks count parity. The final collision computes its NAND with a trit
+predicate. A separate [rolling register](../WAKE.md) shows all 16 binary
+gates at once and feeds two results into later gates. An external
+decoder can recover every earlier set of outputs from the final row.
+
+**Can the program use a clock again?** Yes. A [40-cell clock](../CLOCKS.md)
+supports seven timing instructions. In a repeating program, a single
+bit selects a delay of 1,524 or 1,548 ticks. A [four-phase clock](../CLOCKS.md#test-a-residue-then-write-it-back)
+can test a count modulo four and write the answer back. Lean proves that
+changing a single site can change every later read of the repeating bit.
+
+## Comparing two lengths
+
+**Rule 30 compares two unbounded lengths.** Set one flipped bit on
+the left and one 31-cell patch on the right. A fixed nine-cell window
+reports [less than](https://rule30.computer/#circuits?demo=growth&mode=junction&word=1%2F2&t=4141),
+[equal](https://rule30.computer/#circuits?demo=growth&mode=junction&t=4141)
+or [greater than](https://rule30.computer/#circuits?demo=growth&mode=junction&word=2%2F1&t=4141).
+Step forward four ticks. Site 3 now holds the equality bit.
+
+This gives a precise answer to the finite-state question.
+The [Lean proof](../JUNCTION.md) shows that no finite automaton reading
+the input once from left to right can reproduce that bit for every
+pair of lengths, even with a separator. The reader watching Rule 30
+needs no deadline. It waits for the first of three local patterns.
+
+**The answer can start another program.** When the left length is at
+most the right, [a receiver](../Rule30/JunctionControl.lean) loads the
+answer into a counter. The two examples below use identical control
+cells and the same commands, `00101`.
+
+| Inputs | Site 3 at tick 4,145 | Counts starting at tick 4,983 |
+| --- | --- | --- |
+| [1 and 1](https://rule30.computer/#circuits?demo=growth&mode=eqcounter&t=4983) | 1 | 1 → 2 → 3 → 0 → 0 → 1 |
+| [1 and 2](https://rule30.computer/#circuits?demo=growth&mode=eqcounter&word=1%2F2%2F00101&t=4983) | 0 | 0 → 0 → 0 → 1 → 2 → 0 |
+
+[Flip only the equality bit](https://rule30.computer/#circuits?demo=growth&mode=eqcounter&flip=1&t=4983)
+in a comparison copy. The first run now follows the second sequence.
+
+## Subtraction and reuse
+
+**Four subtractions use the same digits.** A six-bit example shows
+[3 → 2 → 1 → 0 → 63](https://rule30.computer/#circuits?demo=growth&mode=fourpass&t=1566).
+The [general proof](../FOUR.md) covers any finite width. Two low digits
+determine which subtraction borrows from the higher digits. A fifth
+subtraction can require a second such borrow.
+
+| Experiment | What to watch |
+| --- | --- |
+| [A bit changes the delay](https://rule30.computer/#circuits?demo=growth&mode=rhythm&t=738) | Three live cells set a [45, 63 or 81 tick delay](../WATCH_FIFTEEN.md). Flip the last decision to report at 808 instead of 819. |
+| [AND sets the speed](https://rule30.computer/#circuits?demo=growth&mode=rate&t=360) | The receiver sees four blocks or zero. The resulting bit feeds a NAND. |
+| [A count selects a digit](https://rule30.computer/#circuits?demo=growth&mode=stagger&t=300) | [One marker](../WATCH_STAGGER.md) determines when to remove a block and which moving digit to use. |
+| [Read after reset](https://rule30.computer/#circuits?demo=growth&mode=compass&t=2690) | [Two counts](../COMPASS.md) reset to zero. A later XOR still distinguishes them. |
+| [XOR starts a counter](https://rule30.computer/#circuits?demo=growth&mode=port&t=671) | In a [different layout](../COMPASS_FEEDBACK.md) the XOR controls the next counter and its later writes. |
+| [Subtract twice](https://rule30.computer/#circuits?demo=growth&mode=twopass&t=1272) | The [low digit](../TWICE.md) sets the time of the borrow into all the others. |
+| [Subtract one](https://rule30.computer/#circuits?demo=growth&mode=borrow&t=624) | `101000` becomes `100111`. Each [written digit](../DIAMOND.md) controls the next borrow. |
+| [Add one repeatedly](https://rule30.computer/#circuits?demo=growth&mode=quarter&t=180) | Two binary digits [carry](../WATCH_QUARTER.md) every other step. Any of 16 instructions can combine them. |
+| [Count twelve-cell blocks](https://rule30.computer/#circuits?demo=growth&mode=distance&t=330) | Twelve blocks give the first report at 360. [Compare two lengths](https://rule30.computer/#circuits?demo=growth&mode=far&t=330) to deliver a [gate into NAND](../WATCH_FAR.md). |
+| [Write before choosing](https://rule30.computer/#circuits?demo=growth&mode=addressed&t=1918) | A [moving address](../TRAVELING_DISPATCH.md) chooses between a fresh write and the complement of its neighbor. |
+| [Two marked gates](https://rule30.computer/#circuits?demo=growth&mode=marked&t=117) | The [first two hits](../QUICK_ECHO.md) deliver any two gates in sequence. The clock keeps running. |
+| [Far NAND](https://rule30.computer/#circuits?demo=growth&mode=outpost&t=274) | A [distant register](../QUICK_REMOTE.md) can also [apply OR or NOT](https://rule30.computer/#circuits?demo=growth&mode=remotegate&t=275) or [bring a bit back](https://rule30.computer/#circuits?demo=growth&mode=returnline&t=248). |
+
+**Universality remains open.** An unbounded comparison goes beyond a
+finite scanner. To match a universal machine we still need to reuse
+growing memory under the control of the computation itself for
+arbitrarily many steps. The [proof plan](../PROOF_PLAN.md) lists five
+routes and distinguishes them from [finite register control](../TRANSIT_PARITY.md).
+
+## Countdown circuits and distant gates
+
+**A reset can leave a readable record.** Start the same four commands
+from [12](https://rule30.computer/#circuits?demo=growth&mode=compass&t=2690)
+or [13](https://rule30.computer/#circuits?demo=growth&mode=compass&word=13%2F1101&t=2690).
+Both counters reset to zero, then reach one and two. At tick 2,690
+three cells read `100` or `101`. Step once. The middle cell now gives
+1 or 0, distinguishing the original counts. The [proof](../COMPASS.md)
+covers a family of arbitrarily delayed comparisons.
+
+**Two input lengths can start the same program.** A countdown
+feeds a three-state register through an [89-cell connector](../COUNTED.md).
+With XOR on 11, both routes compute zero.
+The [short route](https://rule30.computer/#circuits?demo=growth&mode=counted&state=3&t=684)
+turns it into state 0. The [long route](https://rule30.computer/#circuits?demo=growth&mode=counted&t=684)
+turns it into state 2. Both reach site 1101 at tick 684. All program
+and receiver cells are identical. Only the second run reports, first
+at tick 2,865. A true XOR would give state 1 on both routes.
+
+[Distant gates](../QUICK_JUMP.md) cover all sixteen Boolean functions
+and choose an 8- or 16-tick return. A [parity detector](../QUAD_CARRY.md)
+copies its previous result to two inputs of the next controller.
+[Transfers to increasing sites](../QUAD_RISING.md) prove an effect
+between successively farther addresses in separate comparisons.
+
+---
+
+Next · [V. Growing storage](storage.md)

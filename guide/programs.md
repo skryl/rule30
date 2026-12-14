@@ -1,0 +1,109 @@
+# I. Programs and finite control
+
+[Reading guide](../README.md#reading-guide) · [Paper, p. 5](https://rule30.computer/rule30-computer.pdf#page=5) · [Interactive circuits](https://rule30.computer/#circuits)
+
+## How the computer works
+
+1. **Encode the data.** Eight cells hold two bits in the pattern `10A1AA0B`.
+   The register moves one site left per tick.
+2. **Write the program.** Each hex digit selects a two-input Boolean function.
+   The compiler turns the program into a finite patch on a repeating left
+   background. Each arriving pair of cells supplies one control pulse.
+3. **Read a result.** After one to eight pulses the register is valid again.
+   B holds the gate result. The instruction also clears, preserves or flips A.
+   The next instruction uses both updated bits.
+
+The [featured program](../REGISTER.md#run-a-56-instruction-program) uses **all
+16 opcodes** to spell `RULE 30` in 56 instructions and 316 ticks. The browser
+groups eight samples of B into each character. It keeps a transcript for the
+viewer. The register retains only A and B. Try changing either initial bit.
+The first byte changes, then instruction eight clears the register.
+
+Lean verifies the [entire physical output](../Rule30/Print.lean) and the
+[exact power of the instruction set](../Rule30/RegisterPower.lean). Arbitrarily
+long programs induce just 28 different maps on the four possible final
+register states. Repeated XOR counts modulo four. With one fixed instruction
+block per letter and a test only on the final pair, even recognizing unary
+lengths divisible by three is impossible. This bound is specific to the register.
+
+## From gates to formulas
+
+**[A programmable two-bit register](../REGISTER.md).** Rule 30 can
+execute any finite sequence of the 16 two-input Boolean functions.
+Lean verifies the whole register after every instruction, successive
+NAND gates on an arbitrary finite input and a persistent final answer.
+The input supplies a finite program. Data-dependent generation of
+further instructions remains open.
+
+```sh
+python3 register.py --gates 76e8a 11
+python3 register.py --nand 11010011
+```
+
+**[A compiler for any finite Boolean formula](../FIVE_PULSE.md).** Give the
+compiler a formula. It fixes where to put ordinary copies of the inputs
+among constant cells. A stream of three physical instructions acts on
+five states. A single cell reports the answer at a time determined by the
+formula alone. The delay bound grows as a tower of exponentials. The
+proof handles formulas too large for direct replay.
+
+## Finite automata
+
+**Can Rule 30 run a state machine?** A separate [packet computer](../PACKETS.md)
+runs **any three-state deterministic finite automaton**. Two swaps and a
+merge implement all 27 transformations of a three-state register, each
+in at most five packets. For example, the two swaps alone let you
+[compute the remainder of a binary number modulo three](../PACKETS.md#try-a-divisibility-test).
+A moving reader consumes the program in the initial row. It cannot edit
+the unread packets.
+
+**[Four packet machines](../PACKETS.md).** One folds NAND, another applies
+any one-bit operation, a third counts modulo three, and a fourth has
+complete three-state control. The [proof](../Rule30/PacketPrograms.lean)
+covers every prefix of every input on one orbit. Reproduce the packet
+search with the AVX-512, AVX2 or scalar runner.
+
+```sh
+make wire_machine_fast
+python3 wire_machine_search.py all
+python3 relay.py trit swap01 swap12 swap12 swap01 swap12
+```
+
+**[Run a four-state automaton](https://rule30.computer/#circuits?demo=growth&mode=dfa&t=18390).**
+The example recognizes words containing `101`. Try
+[`00101`](https://rule30.computer/#circuits?demo=growth&mode=dfa&t=15350)
+and [`00100`](https://rule30.computer/#circuits?demo=growth&mode=dfa&word=00100&t=15350).
+The last letter takes the first run to state 3 and the second to state 0.
+A final test gives the decision at site 4. Change the transition tables
+to [test binary divisibility by three](https://rule30.computer/#circuits?demo=growth&mode=dfa&word=0213%2F1023%2F1%2F110&t=12310).
+
+The [compiler](../DUET_CLOCK.md) handles **every four-state deterministic
+automaton** and arbitrary finite words. The initial row contains one
+action per letter. Each action writes both inputs of the next, in
+3,040 ticks. The two periodic backgrounds are fixed. A second version
+[proves first detection or permanent silence](../Rule30/DuetAutomaton.lean#L98).
+An AVX-512 replay verified all 256 transitions on all four input states.
+
+| Experiment | What to watch |
+| --- | --- |
+| [Six gates in three steps](https://rule30.computer/#circuits?demo=growth&mode=duetgates&t=3190) | AND and XOR write the next q and r simultaneously. |
+| [Indefinite feedback](https://rule30.computer/#circuits?demo=growth&mode=duetloop&t=3310) | A shorter program repeats 2 → 0 → 1 → 3 → 2. This loop uses a program-dependent periodic tail. |
+| [Stationary report](https://rule30.computer/#circuits?demo=growth&mode=duetwatch&t=16780) | The short program stays silent. [Flip one register cell](https://rule30.computer/#circuits?demo=growth&mode=duetwatch&flip=1&t=16721) to make it report. |
+
+## What the state can store
+
+The [two-bit machine](../WATCH_DUET.md) reuses a fixed amount of state.
+A separate [growing register](../QUAD_COMMAND_PAIR.md) recovers two old
+inputs after resets and uses them in five gates. Other verified results
+include [three writes to one comparison address](../TWIN.md),
+[simultaneous scanner readback](../COMPASS_PARALLEL.md),
+[arbitrary-width addition](../RING_SCAN.md),
+[permanent control of a detector’s timing](../QUICK_LIFETIME.md),
+[one-scratch Boolean compilation](../TRANSIT_ACTIONS.md) and a
+[bound on physically reachable actions](../TRANSIT_ENTROPY.md).
+The central open problem is how one finite program can repeatedly
+retrieve and update an unbounded amount of data.
+
+---
+
+Next · [II. Signals and feedback](signals.md)
