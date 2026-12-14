@@ -338,3 +338,4 @@ import Rule30.WatchHeadSlotsFork
 import Rule30.WatchHeadRefundPair
 import Rule30.CompassRadixEncoding
 import Rule30.ForwardQuarter
+import Rule30.TransitJunctionPhysical
