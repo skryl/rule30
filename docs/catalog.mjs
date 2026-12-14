@@ -1,3 +1,4 @@
+import {growthRevision} from "./growth-notes.mjs";
 // Use the same group definitions for direct links and the simulator menus.
 import {groups,newGroups} from "./clock-view.mjs";
 import {storage} from "./storage-engine.mjs";
@@ -25,6 +26,21 @@ export function catalog(main,experiments){
     ["Logic",Object.entries(experiments).map(([k,e])=>[url(k),e.title])],
     ["Programs",modesOf("programs",programs)],
   ];
+  const extra=[
+    ["Growing memory",[
+      ["QUAD_COMMAND","Eight recurring instructions"],["QUAD_COMMAND_RECALL","Read after a reset"],
+      ["QUAD_COMMAND_PAIR","Two stored bits drive five gates"],["QUAD_PARITY","Parity with a detector"],
+      ["QUAD_CARRY","Carry the last result forward"],["QUAD_RISING","Read at increasing addresses"],
+      ["COMPASS_PARALLEL","Simultaneous readback"],["FETCH","Copy an operand for later writes"]]],
+    ["Signals and timers",[
+      ["WATCH_RELAY","Choose a countdown speed"],["WATCH_RELAY_CYCLE","Repeat the countdown"],
+      ["QUICK_WAVE","A single cell sends a signal"],["QUICK_JUMP","Remote gate at a station"],
+      ["QUICK_TWENTY","Choose two gate timings"],["QUICK_LIFETIME","Keep a result indefinitely"]]],
+    ["Programs and arithmetic",[
+      ["RING_SCAN","Growing periods and addition"],["TRANSIT_ACTIONS","Classify controlled actions"],
+      ["TRANSIT_ENTROPY","Measure physical coverage"],["DUET_CLOCK","Four-state word compiler"],
+      ["WATCH_DUET","Repeating two-bit programs"]]]
+  ];
   const count=sections.reduce((n,[,items])=>n+items.length,0);
   const directory=document.createElement("section");
   directory.className="card catalog";
@@ -35,6 +51,13 @@ export function catalog(main,experiments){
     <div class="circuit-index">${sections.map(([label,items])=>`<div>
     <h3>${label}</h3>${items.map(([href,title,info])=>
       `<a href="${href}"${info?' title="'+info+'"':""}>${title}</a>`).join("")}</div>`).join("")}</div>`;
+  const sources=document.createElement("details");
+  sources.className="extra-sources";
+  sources.innerHTML=`<summary>More feedback experiments and proofs on GitHub</summary>
+    <div class="circuit-index">${extra.map(([label,items])=>`<div>
+      <h3>${label}</h3>${items.map(([id,title])=>
+        `<a title="Feedback research" href="https://github.com/skryl/rule30/blob/${growthRevision}/${id}.md">${title} ↗</a>`).join("")}</div>`).join("")}</div>`;
+  directory.append(sources);
   main.append(directory);
   const field=directory.querySelector("input");
   const search=()=>{
@@ -50,6 +73,8 @@ export function catalog(main,experiments){
       group.hidden=!matches;any||=matches;
     }
     directory.querySelector("p").hidden=any;
+    sources.hidden=!sources.querySelector(".circuit-index>div:not([hidden])");
+    if(q)sources.open=!sources.hidden;
   };
   field.oninput=search;
   const jump=document.createElement("button");

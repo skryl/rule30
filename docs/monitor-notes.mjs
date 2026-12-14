@@ -1,3 +1,4 @@
+import {duetPanel,updateDuet} from "./duet.mjs";
 import {writePanel,updateWriting} from "./write.mjs";
 import {scannerPanel,updateScanner} from "./stationary.mjs";
 import {minusPanel,updateMinus} from "./subtract.mjs";
@@ -117,6 +118,7 @@ export function monitorTimeline(s){
 
 // Keep the byte buttons mounted during playback, including keyboard focus.
 export function livePanel(s) {
+  if(s.duet)return duetPanel(s);
   if(s.writing)return writePanel(s);
   if(s.scanner)return scannerPanel(s);
   if(s.minus)return minusPanel(s);
@@ -137,6 +139,7 @@ export function livePanel(s) {
 
 // The detector state never depends on a later matching tick.
 export function updateLive(panel,s,t) {
+  if(s.duet)return updateDuet(panel,s,t);
   if(s.writing)return updateWriting(panel,s,t);
   if(s.scanner)return updateScanner(panel,s,t);
   if(s.minus)return updateMinus(panel,s,t);

@@ -28,6 +28,38 @@ and the [remaining proof obligations](https://rule30.computer/rule30-computer.pd
 
 ## Latest findings
 
+**[Run a four-state automaton](https://rule30.computer/#circuits?demo=growth&mode=dfa&t=18390).**
+The example recognizes words containing `101`. Try
+[`00101`](https://rule30.computer/#circuits?demo=growth&mode=dfa&t=15350)
+and [`00100`](https://rule30.computer/#circuits?demo=growth&mode=dfa&word=00100&t=15350).
+The last letter takes the first run to state 3 and the second to state 0.
+A final test gives the decision at site 4. Change the transition tables
+to [test binary divisibility by three](https://rule30.computer/#circuits?demo=growth&mode=dfa&word=0213%2F1023%2F1%2F110&t=12310).
+
+The [compiler](DUET_CLOCK.md) handles **every four-state deterministic
+automaton** and arbitrary finite words. The initial row contains one
+action per letter. Each action writes both inputs of the next, in
+3,040 ticks. The two periodic backgrounds are fixed. A second version
+[proves first detection or permanent silence](Rule30/DuetAutomaton.lean#L98).
+An AVX-512 replay verified all 256 transitions on all four input states.
+
+| Experiment | What to watch |
+| --- | --- |
+| [Six gates in three steps](https://rule30.computer/#circuits?demo=growth&mode=duetgates&t=3190) | AND and XOR write the next q and r simultaneously. |
+| [Indefinite feedback](https://rule30.computer/#circuits?demo=growth&mode=duetloop&t=3310) | A shorter program repeats 2 → 0 → 1 → 3 → 2. This loop uses a program-dependent periodic tail. |
+| [Stationary report](https://rule30.computer/#circuits?demo=growth&mode=duetwatch&t=16780) | The short program stays silent. [Flip one register cell](https://rule30.computer/#circuits?demo=growth&mode=duetwatch&flip=1&t=16721) to make it report. |
+
+The [two-bit machine](WATCH_DUET.md) reuses a fixed amount of state.
+A separate [growing register](QUAD_COMMAND_PAIR.md) recovers two old
+inputs after resets and uses them in five gates. Other verified results
+include [simultaneous scanner readback](COMPASS_PARALLEL.md),
+[arbitrary-width addition](RING_SCAN.md),
+[permanent control of a detector’s timing](QUICK_LIFETIME.md),
+[one-scratch Boolean compilation](TRANSIT_ACTIONS.md) and a
+[bound on physically reachable actions](TRANSIT_ENTROPY.md).
+The central open problem is how one finite program can repeatedly
+retrieve and update an unbounded amount of data.
+
 **[Two gates share one physical cell](https://rule30.computer/#circuits?demo=growth&mode=gatepair&t=11489).**
 Choose any of the 16 instructions for G and any for F. The new
 [compiler](SCANNER_CHAIN.md) handles all **256 pairs**. It chooses

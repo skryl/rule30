@@ -1,3 +1,4 @@
+import {duet} from "./duet.mjs";
 import {writes} from "./write.mjs";
 import {stationary} from "./stationary.mjs";
 import {subtract} from "./subtract.mjs";
@@ -21,6 +22,10 @@ import {front,live,twin} from "./routes.mjs";
 import {target} from "./target.mjs";
 
 export const controllerModes={
+  dfa:["Find a pattern","00101","Word",4,0],
+  duetgates:["Write two bits at once","86/3A/76","Gate pairs",4,3],
+  duetloop:["Reuse both bits forever","3A","Gate pairs",4,2],
+  duetwatch:["Return a bit to the detector","3A","Gate pair",4,2],
   gatepair:["Two gates at one site","77","G then F",8,7],
   writegate:["Write inputs, read a gate","7","Hex gate",4,3],
   write:["Program four commands","17/11SI","Word/ops",0],
@@ -88,6 +93,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  dfa:duet,duetgates:duet,duetloop:duet,duetwatch:duet,
   gatepair:writes,writegate:writes,write:writes,
   scanner:stationary,scanraw:stationary,
   fourpass:subtract,twopass:subtract,rate:slowdown,rhythm:slowdown,stagger:slowdown,
@@ -103,4 +109,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

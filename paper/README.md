@@ -75,6 +75,6 @@ fallback implementations. Rebuild after changing any simulator file.
 Run `make site-storage` to regenerate the storage, memory, growth and
 controller tables in `docs/`. They hold initial conditions, compiler constants and
 tap positions. The browser computes the reported cells from the seed.
-`make site-check` compares 1,888 memory and readback rows against independent
+`make site-check` compares 1,928 memory and readback rows against independent
 Python encoders and the native orbit runner. Use `make site-browser` to
 test the controls and layout, then rebuild the offline copy as above.

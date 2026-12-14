@@ -1033,6 +1033,35 @@ for(const word of ["0/S","78/10S","120/10SI00SI","1886975/11S1S"])replayStorage(
 for(const [mode,word] of [["write","-1/I"],["write","1/D"],["write","1/111111111"],["gatepair","F"],["writegate","GG"]])
   assert.throws(()=>storageRun(null,{mode,word}));
 
+for(const word of ["1","101","11010","00100","00101","1111111111"]){
+  const s=replayStorage({mode:"dfa",word,state:0});
+  assert.equal(s.duet.steps.at(-1).state,Number(word.includes("101")));
+  assert.equal(s.end,150+3040*(word.length+1));
+  assert.equal(s.cell(s.end,4),Number(word.includes("101")));
+}
+for(const word of ["0","10","110","1011"]){
+  const s=replayStorage({mode:"dfa",word:"0213/1023/1/"+word,state:0});
+  assert.equal(s.duet.steps.at(-1).state,Number(parseInt(word,2)%3===0));
+}
+for(const state of [0,1,2,3]){
+  const s=replayStorage({mode:"duetgates",word:"86/3A/76",state});
+  let i=state;
+  for(const step of s.duet.steps.slice(1)){
+    const [g,h]=Array.from(step.label,c=>parseInt(c,16));
+    i=(g>>i&1)+2*(h>>i&1);
+    assert.equal(i,step.state);
+    assert.equal(step.r*2+step.q,i);
+  }
+  const cyclic=replayStorage({mode:"duetloop",word:"3A",state});
+  assert.equal(cyclic.duet.steps[4].state,state);
+  const final=replayStorage({mode:"duetwatch",word:"3A",state});
+  assert.equal(final.first,state<2?16721:null);
+}
+for(const word of ["AC","76","86/3A","77/88/F0"])replayStorage({mode:"duetloop",word,state:1});
+for(const word of ["AC","86","00"])replayStorage({mode:"duetwatch",word,state:3});
+for(const [mode,word] of [["dfa","A"],["dfa","101<"],["dfa","11111111111"],["dfa","0203/1133/8/"],["duetgates","1G"],["duetloop","AA/BB/CC/DD"],["duetwatch","77/86"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);

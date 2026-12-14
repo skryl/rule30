@@ -7,6 +7,22 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
+**A fixed controller and a growing register.** All four-state
+[finite automata](DUET_CLOCK.md) have the same action clock and
+periodic backgrounds. The [shorter compiler](WATCH_DUET.md) can
+keep both registers in use forever with a program-dependent wall.
+In another layout [two stored bits](QUAD_COMMAND_PAIR.md) return to
+one gate after the flag has been cleared. This gives a finite test
+for an invariant where computed answers are written, retained and
+read back as operands. A map on four states alone cannot close it.
+
+A growing [readback array](COMPASS_PARALLEL.md) gives independent
+physical copies of old answers. A second [arithmetic array](RING_SCAN.md)
+can add at arbitrary widths. The known schedules use very long waits
+and external addresses. A universal construction would have to select
+its own operands. The [action classification](TRANSIT_ACTIONS.md)
+separates freely controlled programs from a [physical coverage test](TRANSIT_ENTROPY.md).
+
 **Two arbitrary gates on one run.** We can now write A and B,
 sample G(A,B) at a stationary site, supply a fresh C and evaluate
 F(G(A,B),C) there for [all 256 gate pairs](SCANNER_CHAIN.md).

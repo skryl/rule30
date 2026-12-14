@@ -295,3 +295,26 @@
   .write-report{margin:2px 0}
   .write-slots>div{min-width:87px}
 }
+
+/* The register pair shares one current symbol and two literal cells. */
+.duet-line,.duet-status,.duet-table{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.duet-line{margin:13px 0 10px}
+.duet-line button{flex:1 1 60px;display:grid;justify-items:center;gap:6px;min-width:61px;padding:0 0 6px;overflow:hidden;border:1px solid var(--line);background:#0b141a;border-radius:6px;font:12px var(--mono);color:var(--muted)}
+.duet-line span{background:#18232c;color:var(--text);width:100%;padding:7px 0}
+.duet-line b{font-size:18px;font-weight:500;line-height:1.1}
+.duet-line button.read b{color:var(--aqua)}
+#c-live .duet-line small{font-size:10px;white-space:pre;line-height:1.4}
+.duet-line button[aria-pressed=true]{border-color:var(--accent)}
+.duet-line button[aria-pressed=true] span{color:var(--accent)}
+.duet-line button:hover{background:#163b3a}
+.duet-status{justify-content:space-between;gap:8px 12px;margin-bottom:10px}
+.duet-rule{display:flex;align-items:baseline;gap:10px;font:13px var(--mono);flex-wrap:wrap}
+.duet-rule span{font:12px var(--mono);color:var(--muted)}
+.duet-table span{padding:6px 8px;border-radius:5px;background:#17212b;color:var(--muted);font:12px var(--mono)}
+.duet-table span.chosen{color:var(--aqua);background:#123c38}
+@media(max-width:540px){
+  .duet-table span{padding:5px;font-size:11px}
+  .duet-line button{flex-basis:55px;min-width:55px}
+  .duet-rule{gap:6px}
+}
+.extra-sources{border-top:1px solid var(--line);margin-top:22px;padding-top:14px}

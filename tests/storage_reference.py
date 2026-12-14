@@ -38,6 +38,27 @@ def radial_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode in ("dfa", "duetgates", "duetloop", "duetwatch"):
+        import duet_clock as sync
+        import watch_duet as wd
+        if mode == "dfa":
+            letters = word.split("/")
+            args = [] if len(letters)==1 else [letters[0],letters[1],int(letters[2],16)]
+            return sync.seed(sync.recognize(letters[-1], *args), state)
+        maps = [sync.transition(w) for w in word.split("/")]
+        if mode == "duetgates":
+            return sync.seed(maps, state)
+        script = "".join(wd.SCRIPTS[f] or "TTTT" for f in maps)
+        if mode == "duetloop":
+            dx, dt = wd.measures(script)
+            n = max(2,min(6,13500//dt))
+            left = 150+n*(dt+dx)+600
+            tape = wd.inverse("I", wd.cyclic_rail(script, left+61))
+        else:
+            layout = wd.Layout.make(script,"")
+            left = layout.deadline+60+600
+            tape = wd.rail(script,"",left+layout.origin+1)
+        return Row("".join(map(str,tape[::-1]))+f"{wd.data(state, packed=mode=='duetwatch'):b}"[::-1], -left)
     if mode in ("write", "writegate", "gatepair"):
         import scanner_chain as sc
         from compass_write import TABLE

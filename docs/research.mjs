@@ -160,6 +160,8 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["dfa",18390,"Recognize a pattern with a four-state automaton"],["duetgates",9270,"Update two bits on the same clock"],
+    ["duetloop",3310,"Repeat a four-state program forever"],["duetwatch",16780,"Return one bit to a stationary detector"],
     ["gatepair",11489,"All 256 ordered pairs of Boolean gates"],["writegate",6221,"Compute from two writes"],["write",8855,"Four commands at one site"],
     ["scanraw",3587,"A bit changes the next read"],["scanner",29927,"Choose any twelve outputs"],
     ["fourpass",1566,"Four subtractions on the same digits"],
@@ -254,9 +256,9 @@ function checklist(items,done) {
 export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
-    '<p>Rule 30 can compare two unbounded lengths. A fixed window reports which is smaller. Four ticks later a cell holds the equality bit. No finite-state scanner can solve this comparison for all input lengths.</p>'+
-    '<p>With the left length at most the right, the answer can start a counter. Another circuit subtracts four times on the same binary digits. We still need repeated control of growing memory that can run an arbitrary computation.</p></div>'+
-    '<div class="counter-demo"><span>One fixed detector</span><div>k = n?</div><span>Two distances enter. One bit starts a counter.</span><a href="#circuits?demo=growth&mode=eqcounter&t=4141">Follow the result →</a></div></section>'+
+    '<p>Two cells can run any four-state automaton. Each letter of a finite input becomes one instruction. A final test can report acceptance at two fixed sites, with permanent silence on rejection.</p>'+
+    '<p>Other circuits <a class="source" href="#circuits?demo=growth&mode=eqcounter&t=4141">compare two unbounded lengths</a> or recover data after a reset. We still need a program that chooses what to read and write in growing memory for as many steps as its input requires.</p></div>'+
+    '<div class="counter-demo"><span>Four states · one input</span><div>00101</div><span>Does this word contain 101?</span><a href="#circuits?demo=growth&mode=dfa&t=15350">Step through the word →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Five routes to universality</h2><p>One successful route would suffice. Each needs a simulation that works for every step and reports exactly when the source halts.</p>'+checklist(open,false)+'<a class="source" href="./rule30-computer.pdf">Read the whitepaper →</a></section></div>'+
     '<section class="card deep"><h2>Research notes</h2>'+

@@ -2,6 +2,14 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  dfa:["Find 101 in a binary word","A four-state machine follows the input one letter at a time. States 1 and 2 remember a trailing 1 or 10. State 3 remembers a match. The final step asks whether the word contains 101.",
+    "Enter 1–10 bits. Try 00101 and 00100 from state 0. To program your own machine enter the 0 table, 1 table, hexadecimal acceptance mask and word, as in 0203/1133/8/00101."],
+  duetgates:["Two gates write at once","Both gates read the same pair of cells. They write both inputs of the next step. Program an arbitrary pair of Boolean functions at each step.",
+    "Use up to seven pairs of hex opcodes separated by /. The first pair 86 writes AND into q and XOR into r. Change 86 to 76 to replace AND with NAND."],
+  duetloop:["Reuse two bits forever","With 3A, the next q is the opposite of r and the next r is the old q. The initial state 2 returns after four rounds. One initial row keeps the loop running.",
+    "Use up to three pairs of hexadecimal opcodes. For the single-cell diagnostic, run 3A from state 2. Flip the high cell at tick 150 and watch the change cycle through the pair."],
+  duetwatch:["Bring an answer to a fixed detector","A moving pair returns its low bit to site 2. The detector always watches the same two neighbors. From state 2, flipping site 6,672 changes permanent silence into a report.",
+    "Enter two hexadecimal gates. Try 3A from state 2, run to the end, then flip one cell. Compare the report at tick 16,721."],
   gatepair:["Two gates at the same site","Choose any pair of opcodes. The first gate computes X from A and B. The second uses that result and a fresh bit C.",
     "Enter two hexadecimal digits. In 77 with ABC = 111, flip site 296 after tick 6,221. The new input stays at one and the second NAND changes from one to zero."],
   writegate:["Write two inputs, then compute","Choose any Boolean instruction. The machine writes A and B to site 296 on successive passes. It computes the gate at that site two passes after A.",
@@ -136,6 +144,26 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  dfa:["How a finite automaton runs",
+    "The default table for 0 is 0203. Each digit is the next state for inputs 0, 1, 2 and 3. For example, from state 1 a zero goes to state 2. The table for 1 is 1133. A one from state 2 completes the pattern.",
+    "A final table 0001 accepts only state 3. The input is compiled into one action per letter before the run. The encoder never needs the answer. The same construction handles every deterministic automaton with four states.",
+    "At tick 150 the two cells hold the initial state q + 2r. Each action takes 3,040 ticks and moves them 1,056 sites left. This timed version ends with the answer at site 4. Another construction adds a guard for a fixed 01 detector. The machine still has only four states.",
+    "DUET_CLOCK",["DuetAutomaton","decides",98],["DuetDirect","timed",72],["DuetDirect","same_left",35]],
+  duetgates:["Choose all 256 simultaneous updates",
+    "The first opcode supplies the low bit of each new state and the second supplies its high bit. Each may be any of the 16 Boolean functions. The gate pair becomes a table of four digits.",
+    "Three short programs suffice to implement every table. S, X and F map states according to 3102, 1023 and 2302. By using exactly eight such programs for every transition, the timing does not depend on the chosen gates.",
+    "The two registers are 32 sites apart after loading. At each boundary Lean verifies the entire 42-cell code for both outputs with arbitrary data to the right. Their values are the actual inputs to the next command.",
+    "DUET_CLOCK",["DuetPulseCheck","sound_key",18],["DuetCode","all",46],["DuetDirect","step_pair",57]],
+  duetloop:["Where the new state goes",
+    "In 3A the two functions are NOT r and q. Following the high bit shows both roles. It decides what is written low next time, then the low result comes back high.",
+    "The input bits enter at sites 62 and 85. At tick 150 the pair is at 4 and 36. In the default loop each return takes 790 ticks and moves both cells 276 sites left. The comparison changes site 36 after the first sample.",
+    "This shorter compiler solves all the controller equations together. A periodic left tail can depend on the program. The finite screen shows a prefix of an infinite proof. A moving pair still has just four possible states.",
+    "WATCH_DUET",["WatchDuetLoop","feedback",83],["WatchDuetFlip","recurrent",130]],
+  duetwatch:["One changed cell, two different futures",
+    "This version starts from a prepared pair. The 3A table sends state 2 to state 0. At tick 790 the low bit is zero. An even number of crossings returns that zero to site 2. The detector enters a set of states that stay silent forever.",
+    "In the comparison copy, changing the high site alone makes the returning low bit one. The next tick has the first 01 at sites 0 and 1. The comparison changes no other site directly.",
+    "The shorter instruction sequence has a different duration for each gate pair. The chosen time sets the length of a guard on the left. Its presence excludes an early report. The uniform compiler in the pattern example uses a longer sequence.",
+    "WATCH_DUET",["WatchDuetFlip","finite",48],["WatchDuetLiteral","accepts_literal",111]],
   gatepair:["How two gates share a result",
     "The compiler selects one of eight data words from the two opcodes. It can keep, complement or fix each input independently. The first sample computes X. Another write carries the encoded C. A second sample gives the answer.",
     "The middle bit goes directly into the changing row. Lean also checks the diagnostic case. Setting just that bit to V leaves the next write alone and makes the second gate evaluate F(V,C). A chain of arbitrary depth remains open.",
@@ -471,6 +499,14 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.duet)return '<h2>Four programs to try</h2><p>Two cells encode a number from zero through three. Use the same cells as two Boolean variables, or as the state of a finite automaton.</p><div class="revisit-list">'+
+    link("dfa","00101",0,15350,"The last bit completes 101","State 3")+
+    link("dfa","00100",0,18390,"Change just the final letter","Reject")+
+    link("dfa","0213/1023/1/110",0,12310,"Binary multiple of three","Accept")+
+    link("duetgates","86/3A/76",3,9270,"Program six gates","Three paired writes")+
+    link("duetloop","3A",2,3310,"Run a four-state loop","Back to 2")+
+    link("duetwatch","3A",2,16780,"Try Flip one cell","Silence or 01")+"</div>";
+
   if(s.writing)return '<h2>Build the computation</h2><p>All three examples put their answers at site 296. The input word and command tape are installed before the first tick.</p><div class="revisit-list">'+
     link("write","17/11SI",0,8855,"Sample, then invert","Watch the next read")+
     link("writegate","6",2,6221,"Write 1 and 0","XOR = 1")+

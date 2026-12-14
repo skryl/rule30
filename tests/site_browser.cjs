@@ -100,7 +100,9 @@ async function run() {
     assert.equal(await page.locator(".circuit-tabs a").count(),17);
     assert.equal(await page.locator(".small-lab option").count(),17);
     await click(".circuit-tabs .index-jump");
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),89);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),93);
+    await page.fill(".catalog input","reset");
+    await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
     assert.equal(await page.locator(".catalog a:visible").count(),1);
     await click(".catalog a:visible");await at("#end","252");
@@ -394,7 +396,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),89);
+    assert.equal(await page.locator("#c-mode option").count(),93);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -450,6 +452,17 @@ async function run() {
     await click(".ct-register button:last-child");await time(2865);await at("#c-live h3 b","Accept");
     await click("#c-flip");await time(684);await at("#c-value","1");
     await setTick(2865);await at("#c-live h3 b","Reject");
+    await selectProgram("dfa",18390,"1");await at(".duet-verdict","Accepted");
+    await click(".duet-line button:nth-child(6)");await time(15350);await at("#c-value","3");
+    await at(".duet-rule span","Found 101");
+    await page.fill("#c-word","00100");await click("#c-run");await setTick(18390);
+    await at(".duet-verdict","Rejected");await at("#c-value","0");
+    await selectProgram("duetgates",3190,"1");await click("#c-flip");await time(3190);
+    await at("#c-value","2");await click(".duet-line button:last-of-type");await time(9270);
+    await selectProgram("duetloop",3310,"2");await click("#c-flip");await time(3310);
+    await at("#c-value","0");
+    await selectProgram("duetwatch",16780,"0");await at(".duet-verdict","Silent");
+    await click("#c-flip");await time(16721);await at("#c-value","01");
     await selectProgram("gatepair",11489,"1");await at("#c-live h3 b","1886975");
     await at(".write-report","Report · 11489");await click(".write-gate:first-of-type");await time(6221);
     await at("#c-value","0");await click("#c-flip");await time(11489);
@@ -526,10 +539,14 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),158);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),162);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
+      "circuits?demo=growth&mode=dfa&t=15350",
+      "circuits?demo=growth&mode=duetgates&t=3190",
+      "circuits?demo=growth&mode=duetloop&flip=1&t=3310",
+      "circuits?demo=growth&mode=duetwatch&t=16780",
       "circuits?demo=growth&mode=gatepair&word=6D&state=4&t=11489",
       "circuits?demo=growth&mode=writegate&flip=1&t=6221",
       "circuits?demo=growth&mode=write&word=120%2F10SI00SI&t=18438",
