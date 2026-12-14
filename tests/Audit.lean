@@ -9233,6 +9233,8 @@ audit_batch {
 #print axioms Quad.Glider.Choice.unbounded
 #print axioms Quad.Glider.Choice.selectedRate
 }
+
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Sweep.bits
 #print axioms Rotor.Front.Pair.Compass.Sweep.valid
 #print axioms Rotor.Front.Pair.Compass.Sweep.minimal
@@ -9483,6 +9485,9 @@ audit_batch {
 #print axioms ForwardBroadcast.Line.no_early
 #print axioms ForwardBroadcast.Line.changed
 #print axioms ForwardBroadcast.Line.kept
+}
+
+audit_batch {
 #print axioms ForwardBroadcast.bounds
 #print axioms ForwardBroadcast.ordered
 #print axioms ForwardBroadcast.entry_at
@@ -9733,6 +9738,8 @@ audit_batch {
 #print axioms HeadEquity.shiftSet
 #print axioms HeadEquity.Engine.amend
 #print axioms HeadEquity.active
+}
+
 #print axioms HeadEquity.inhibit
 #print axioms HeadEquity.Engine.suppress
 #print axioms HeadEquity.amplify
