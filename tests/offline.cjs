@@ -1,0 +1,49 @@
+// Verify the actual downloadable HTML with the browser's network disabled.
+const {chromium}=require("playwright");
+const {execFileSync}=require("node:child_process");
+const {tmpdir}=require("node:os");
+const {join}=require("node:path");
+const fs=require("node:fs");
+const assert=require("node:assert/strict");
+
+(async()=>{
+  const folder=fs.mkdtempSync(join(tmpdir(),"rule30-offline-"));
+  const html=join(folder,"rule30-lab.html");
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||
+    (fs.existsSync("/usr/bin/chromium")?"/usr/bin/chromium":undefined)});
+  try {
+    fs.writeFileSync(html,execFileSync("python3",["-c",
+      'import sys,zipfile;sys.stdout.buffer.write(zipfile.ZipFile("docs/rule30-lab.zip").read("rule30-lab.html"))']));
+    const source=fs.readFileSync(html,"utf8");
+    const errors=[];
+    for(const slow of [false,true]) {
+      const page=await browser.newPage({offline:true,reducedMotion:"reduce"});
+      page.setDefaultTimeout(10000);
+      if(slow)await page.evaluate(()=>{window.WebAssembly=undefined;});
+      page.on("pageerror",err=>errors.push(err.message));
+      page.on("request",r=>{if(r.url().startsWith("http"))errors.push(r.url());});
+      const at=(q,val)=>page.waitForFunction(([sel,v])=>document.querySelector(sel)?.textContent===v,[q,val]);
+      await page.setContent(source);
+      const go=async(hash,sel,val)=>{
+        await page.evaluate(fragment=>{location.hash=fragment;},hash);
+        await at(sel,val);
+      };
+      await go("simulator?t=316","#letters","RULE 30");
+      await go("feedback?demo=programs&mode=paired&t=4096","#c-value","01");
+      await go("feedback?demo=programs&mode=digits&t=3072","#c-value","3");
+      await go("feedback?demo=programs&mode=branch&word=X&t=6180","#c-value","1");
+      await go("feedback?demo=clocks&mode=zero&word=%2B%2B&t=3108","#c-value","1");
+      if(!slow){
+        await go("feedback?demo=programs&mode=product&word=%2B--&t=294564","#c-value","0");
+        await go("feedback?demo=programs&mode=lookup&state=7&t=551890","#c-value","1");
+      }
+      await go("proof","h1","Is Rule 30 universal?");
+      await page.close();
+    }
+    assert.deepEqual(errors,[]);
+    console.log("Offline ZIP passed in Chromium with and without WebAssembly, with no network requests");
+  } finally {
+    await browser.close();
+    fs.rmSync(folder,{recursive:true,force:true});
+  }
+})().catch(error=>{console.error(error);process.exitCode=1;});

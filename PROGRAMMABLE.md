@@ -1,5 +1,7 @@
 # Repeating logic gates in a 48-cell patch
 
+[Run the pair of gates](https://rule30.computer/#feedback?demo=programs&mode=paired&word=88&state=24)
+
 Set five cells individually and choose one 43-cell program. On blank tails, **the entire program returns every 2,048 ticks**, next to its updated register. Each round starts 2,048 sites to the right of the previous one. The same circuit can execute indefinitely.
 
 [Programmable.lean](Rule30/Programmable.lean) checks two program families. Both store the register at sites 0 through 4 in physical order `Z D C B A`, followed by the program at sites 5 through 47. The three controls A, B, C return unchanged. The initial D and Z can be either bit. Everything to the left of Z can be arbitrary.

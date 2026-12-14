@@ -1,23 +1,29 @@
 # A two-bit computer in Rule 30
 
-**[Run the interactive simulator](https://skryl.github.io/rule30/)** ·
-**[Watch the screen recording](https://skryl.github.io/rule30/rule30-demo.mp4)** ·
-**[Read the whitepaper (PDF)](https://skryl.github.io/rule30/rule30-computer.pdf)**
+**[Run the interactive simulator](https://rule30.computer/)** ·
+**[Watch the screen recording](https://rule30.computer/rule30-demo.mp4)** ·
+**[Read the whitepaper (PDF)](https://rule30.computer/rule30-computer.pdf)** ·
+**[Download the offline lab (ZIP)](https://rule30.computer/rule30-lab.zip)**
 
-[![The Rule 30 computer writing RULE 30 one bit per instruction. Click to play the full recording.](docs/rule30-demo.gif)](https://skryl.github.io/rule30/rule30-demo.mp4)
+[![The Rule 30 computer writing RULE 30 one bit per instruction. Click to play the full recording.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
 
-[Explore all 16 instructions](https://skryl.github.io/rule30/#instructions) ·
-[Try the other circuits](https://skryl.github.io/rule30/#experiments) ·
-[Follow the repeating bit](https://skryl.github.io/rule30/#feedback?demo=loop) ·
-[Run the feedback queue](https://skryl.github.io/rule30/#feedback) ·
-[Try moving register gates](https://skryl.github.io/rule30/#feedback?demo=moving&mode=toffoli&bits=110) ·
-[Program a state machine](https://skryl.github.io/rule30/#feedback?demo=packets&machine=trit) ·
-[Test equal counts](https://skryl.github.io/rule30/#feedback?demo=weighted&mode=square&word=%2B%2B--) ·
-[Try a clocked NAND](https://skryl.github.io/rule30/#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660) ·
-[Inspect five bits of memory](https://skryl.github.io/rule30/#feedback?demo=wake&bits=1101&k=2&t=1102) ·
-[Test a count and run the next instruction](https://skryl.github.io/rule30/#feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552) ·
-[Flip a persistent memory bit](https://skryl.github.io/rule30/#feedback?demo=clocks&mode=memory&flip=1&t=2688) ·
-[Follow the proof checklist](https://skryl.github.io/rule30/#proof)
+[Explore all 16 instructions](https://rule30.computer/#instructions) ·
+[Try the other circuits](https://rule30.computer/#experiments) ·
+[Follow the repeating bit](https://rule30.computer/#feedback?demo=loop) ·
+[Run the feedback queue](https://rule30.computer/#feedback) ·
+[Try moving register gates](https://rule30.computer/#feedback?demo=moving&mode=toffoli&bits=110) ·
+[Program a state machine](https://rule30.computer/#feedback?demo=packets&machine=trit) ·
+[Test equal counts](https://rule30.computer/#feedback?demo=weighted&mode=square&word=%2B%2B--) ·
+[Try a clocked NAND](https://rule30.computer/#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660) ·
+[Inspect five bits of memory](https://rule30.computer/#feedback?demo=wake&bits=1101&k=2&t=1102) ·
+[Test a count and run the next instruction](https://rule30.computer/#feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552) ·
+[Flip a persistent memory bit](https://rule30.computer/#feedback?demo=clocks&mode=memory&flip=1&t=2688) ·
+[Run two linked gates](https://rule30.computer/#feedback?demo=programs&mode=paired&word=88&state=24) ·
+[Follow unbounded carries](https://rule30.computer/#feedback?demo=programs&mode=digits&word=8) ·
+[Loop a branch program](https://rule30.computer/#feedback?demo=programs&mode=branch&word=XH) ·
+[Test a product](https://rule30.computer/#feedback?demo=programs&mode=product&word=%2B--) ·
+[Edit a four-input truth table](https://rule30.computer/#feedback?demo=programs&mode=lookup&word=6996&state=7) ·
+[Follow the proof checklist](https://rule30.computer/#proof)
 
 **Rule 30 can evaluate any finite Boolean formula. Turing universality remains open.**
 Start with one row of black and white cells. Every tick, every cell updates by
@@ -569,14 +575,21 @@ the general question remain open here.
 
 ## Running the site locally
 
-Serve the static [docs](docs) folder with `python3 -m http.server 3000 --directory docs`.
-No build step, server computation or runtime network requests to other sites are required.
+For offline use, extract [the ZIP](docs/rule30-lab.zip) and open the single
+HTML file. The simulator, fonts, inputs and interactive lessons are
+self-contained. The source links, recording and PDF open online.
+
+To run directly from this repository, serve the static [docs](docs) folder with `python3 -m http.server 3000 --directory docs`.
+No build step or server computation is required. The browser uses a
+WebAssembly SIMD kernel for larger runs. An equivalent JavaScript path
+works without SIMD. The [build notes](paper/README.md) explain how to
+regenerate the kernel and the offline archive.
 GitHub Pages serves this folder from `main`. The local fonts include their licenses.
 
 Run `make site-check` with Node.js 20+ to compare JavaScript with the Python
 encoders and exact physical cones. `make site-browser` also exercises the UI
 with Chromium and the Playwright Node module available to Node. Set
 `CHROMIUM_PATH` for a nonstandard system browser location. To exercise the
-deployed project path, run `node tests/site_browser.cjs https://skryl.github.io/rule30/`.
+deployed project path, run `node tests/site_browser.cjs https://rule30.computer/`.
 
 The [whitepaper and recording sources](paper/README.md) include reproduction instructions.

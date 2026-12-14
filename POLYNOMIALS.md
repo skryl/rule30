@@ -1,5 +1,7 @@
 # A Rule 30 verifier for integer polynomials
 
+[Check a product at site zero](https://rule30.computer/#feedback?demo=programs&mode=product&word=%2B--)
+
 Give the compiler an expression and a sign word for each variable.
 A plus contributes 1, a minus contributes −1 and a dot contributes 0.
 Use `1`, addition, subtraction, negation and multiplication, at arbitrary

@@ -20,7 +20,7 @@ finite light cone of the original row.
 
 ## Run a 56-instruction program
 
-[Play the program](https://skryl.github.io/rule30/) or sample every instruction
+[Play the program](https://rule30.computer/) or sample every instruction
 from a single initial configuration locally.
 
 ```sh

@@ -61,9 +61,24 @@
   .clock-example{gap:8px}.clock-example span{font-size:11px}
 }
 .small-lab{display:none}
-@media(max-width:760px){
+@media(max-width:970px){
   .feedback-tabs{display:none}
   .small-lab{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px;margin-bottom:12px}
   .small-lab .preset{padding:0 12px;border-radius:7px;background:var(--raised)}
   .small-lab .preset svg{right:9px}
 }
+
+.lookup-table{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:15px}
+.lookup-table button{display:flex;align-items:center;justify-content:space-between;gap:4px;background:#1a2530;padding:8px 10px;font:13px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:6px}
+.lookup-table button b{color:var(--aqua)}
+.lookup-table button.selected,.lookup-table button:hover{color:var(--accent);border-color:#719c56;background:#1a2b1f}
+.preset-list{display:flex;flex-wrap:wrap;gap:6px 16px}
+.preset-list button{background:transparent;padding:0;border:0}
+#c-value{min-width:48px;width:auto}
+@media(max-width:475px){
+  .lookup-table{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lookup-table button{padding:7px 14px}
+}
+
+#c-program span{white-space:nowrap}
+.earlier{margin-top:30px}

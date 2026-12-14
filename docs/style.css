@@ -169,7 +169,7 @@ details .source{display:inline-flex;font:13px var(--mono);margin:14px 14px 0 0;w
 table{text-align:left;width:100%;border-collapse:collapse;margin-top:18px;font:14px var(--mono)}
 th{font-size:12px;font-weight:500;color:var(--muted)}
 td,th{padding:10px 8px;border-bottom:1px solid var(--line)}
-footer.wrap{border-top:1px solid var(--line);margin:46px auto 0;padding:23px 0 30px;color:var(--muted);font-size:14px}
+footer.wrap{flex-wrap:wrap;border-top:1px solid var(--line);margin:46px auto 0;padding:23px 0 30px;color:var(--muted);font-size:14px}
 #notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);opacity:0;padding:12px 24px;border-radius:8px;background:var(--text);color:#121b20;font-size:15px;pointer-events:none;transition:opacity .2s;z-index:20}
 #notice.show{opacity:1}
 dialog{background:var(--panel);color:var(--text);border:1px solid #394856;max-width:min(92vw,560px);width:100%;border-radius:16px;max-height:90dvh;padding:26px;box-shadow:0 20px 60px #0009}

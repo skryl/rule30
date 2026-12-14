@@ -6,8 +6,8 @@ Ten ticks after each checkpoint, sixteen sites show every Boolean function
 of the latest pair. Two later gates read computed values and combine them
 with the next packet on the same Rule 30 orbit.
 
-[Try the sixteen gates](https://skryl.github.io/rule30/#feedback?demo=wake&bits=1101&k=2&t=1102) ·
-[Flip a NAND result](https://skryl.github.io/rule30/#feedback?demo=wake&bits=1101&mode=nand&k=1&t=1097) ·
+[Try the sixteen gates](https://rule30.computer/#feedback?demo=wake&bits=1101&k=2&t=1102) ·
+[Flip a NAND result](https://rule30.computer/#feedback?demo=wake&bits=1101&mode=nand&k=1&t=1097) ·
 [Replay in Python](wake.py) · [Read the Lean proof](Rule30/Wake.lean) ·
 [Inspect the original packets](docs/packets.json)
 

@@ -1,6 +1,6 @@
 # A scheduled zero test with a usable result
 
-[Run the zero case](https://skryl.github.io/rule30/#feedback?demo=clocks&mode=zero&word=%2B-&t=3540) · [Run the positive case](https://skryl.github.io/rule30/#feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552) · [Watch the countdown](https://skryl.github.io/rule30/#feedback?demo=clocks&mode=countdown)
+[Run the zero case](https://rule30.computer/#feedback?demo=clocks&mode=zero&word=%2B-&t=3540) · [Run the positive case](https://rule30.computer/#feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552) · [Watch the countdown](https://rule30.computer/#feedback?demo=clocks&mode=countdown)
 
 A 27-cell clock turns a delay of arbitrary size into a **trit that
 another instruction can consume**. The same initial program can take

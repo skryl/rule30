@@ -1,5 +1,7 @@
 # A single defect carries through infinitely many register sites
 
+[Follow the first eight launches](https://rule30.computer/#feedback?demo=programs&mode=digits&word=8)
+
 Repeat the 20-bit tile `00001000111000111111` on the whole line. At
 site 14 change a single 1 to 0. This **one fixed row** supplies an
 infinite sequence of register positions. Each is used infinitely often.

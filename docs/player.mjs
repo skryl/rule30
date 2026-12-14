@@ -141,8 +141,16 @@ export class Player {
       const ms=1000/(this.tps * Number(this.speed.value));
       const dt=Math.floor((now-this.last)/ms);
       if(dt>0) {
-        this.last+=dt*ms;
-        this.seek(this.tick+dt,false);
+        // On very long runs even a single screen frame can cover thousands
+        // of ticks. Let each marked event become visible during playback.
+        const stop=this.sim.pauseAtSamples&&this.sim.checkpoints.find(t=>t>this.tick);
+        if(stop&&this.tick+dt>=stop){
+          this.last=now+this.sim.pauseAtSamples/Number(this.speed.value);
+          this.seek(stop,false);
+        }else{
+          this.last+=dt*ms;
+          this.seek(this.tick+dt,false);
+        }
       }
       if(this.playing)this.raf=requestAnimationFrame(advance);
     };

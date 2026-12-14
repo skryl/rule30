@@ -1,3 +1,4 @@
+import {packedBuffer} from "./kernel.mjs";
 import {get, row} from "./engine.mjs";
 import {A as shortTile, B as longTile} from "./packet-engine.mjs";
 
@@ -28,8 +29,10 @@ export function packedOrbit(seed, end, min, max, flips) {
   const origin = min-end, width = max-min+1+2*end;
   const stride = Math.max(16,Math.ceil(end*width/300_000_000));
   const words = t => Math.ceil((width-2*t)/32);
-  const data = new Uint32Array(words(0)), saved = [];
+  const {data,kernel}=packedBuffer(words(0)), saved = [];
   for (let i=0; i<width; i++) data[i>>>5] |= get(seed,origin+i) << (i&31);
+  let active=words(0);
+  if(!flips)while(active&&!data[active-1])active--;
   function advance(t) {
     // Move the row origin one site right. Compute left to right so the
     // word to the right still belongs to the previous tick.
@@ -39,17 +42,24 @@ export function packedOrbit(seed, end, min, max, flips) {
       if(i<0 || i>=width-2*(t-1))throw Error("Flip outside the computed cone.");
       data[i>>>5] ^= 1 << (i&31);
     }
-    const length = words(t);
+    const length = Math.min(active,words(t));
     for (let i=0; i<length; i++) {
       const a = data[i], b = data[i+1] ?? 0;
       data[i] = a ^ ((a>>>1) | (b<<31) | (a>>>2) | (b<<30));
     }
   }
-  for (let t=0; t<=end; t++) {
-    if (t) advance(t);
-    if (!(t%stride)) saved.push(data.slice(0,words(t)));
+  let current=0;
+  const move=t=>{
+    if(kernel&&!flips) {
+      kernel.right(data.byteOffset,width-2*current,active,t-current);
+      current=t;
+    }else while(current<t)advance(++current);
+  };
+  for(let t=0;t<=end;t+=stride){
+    move(t);
+    saved.push(data.slice(0,Math.min(active,words(t))));
   }
-  let current = end;
+  move(end);
   const cell = (t,x) => {
     const i = x-origin-t;
     if (i<0 || i>=width-2*t || t<0 || t>end) throw Error("Site outside the computed cone.");
@@ -59,7 +69,7 @@ export function packedOrbit(seed, end, min, max, flips) {
         current=base;
         data.set(saved[base/stride]);
       }
-      while (current<t) advance(++current);
+      move(t);
     }
     return (data[i>>>5] >>> (i&31)) & 1;
   };

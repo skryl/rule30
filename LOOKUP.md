@@ -1,5 +1,7 @@
 # Four raw bits and 65,536 Boolean functions
 
+[Edit a four-input truth table](https://rule30.computer/#feedback?demo=programs&mode=lookup&word=6996&state=7)
+
 A fixed 16-cell patch in Rule 30 exposes every Boolean function of four
 bits. Change only the four indicated physical cells to supply a new
 input. To choose a function, change which cell and tick you read.

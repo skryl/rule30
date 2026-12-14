@@ -1,3 +1,4 @@
+import {accelerated,inverseScan} from "./kernel.mjs";
 import {row} from "./engine.mjs";
 import {A,B} from "./packet-engine.mjs";
 import {opcodes,packedOrbit,MACRO,SELECTOR} from "./weighted-engine.mjs";
@@ -22,7 +23,7 @@ function drive() {
   if(data.slice(0,27).join("")!==HEADER)throw Error("Clock failed to return");
   return out;
 }
-const border=drive();
+export const border=drive();
 // Index each byte by the bits already restored on its right.
 const undo=Uint8Array.from(repeat(1024,x=>{
   let pair=x>>8;
@@ -33,7 +34,8 @@ const undo=Uint8Array.from(repeat(1024,x=>{
 export function preload(tick,target) {
   const data=new Uint8Array(Math.ceil(target.length/8));
   for(let i=0;i<target.length;i++)data[i>>>3]|=Number(target.at(-i-1))<<(7-(i&7));
-  for(let t=tick-1;t>=0;t--){
+  if(accelerated&&tick%3===0&&data.length)inverseScan(data,tick,border,undo);
+  else for(let t=tick-1;t>=0;t--){
     let pair=border[t%384];
     for(let j=0;j<data.length;j++){
       data[j]=undo[(pair<<8)+data[j]];

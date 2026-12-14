@@ -306,7 +306,40 @@ async function run() {
     await page.goto(early);await time(3552);await at("#c-value","1");
     await page.goto(flipped);await time(2688);await at("#c-value","1");
     await click("#c-flip");await at("#c-value","0");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),20);
+    await click('.feedback-tabs a[href$="demo=programs"]');
+    await at("#end","24720");await action("next");await time(6180);await at("#c-value","1");
+    await click('[data-ct="12360"]');await at("#c-value","1");
+    const branch=await shareFeedback({demo:"programs",mode:"branch",word:"XH",state:"0",t:"12360"});
+    await page.fill("#c-word","CX");await click("#c-run");await action("next");await at("#c-value","0");
+    await page.goto(branch);await time(12360);await at("#c-value","1");
+    const selectProgram=async (mode,t,value)=>{
+      await page.selectOption("#c-mode",mode);
+      assert.equal(await page.inputValue("#c-mode"),mode);
+      await setTick(t);await at("#c-value",value);
+    };
+    await selectProgram("choose",74568,"0");await page.fill("#c-word","..");await click("#c-run");
+    await setTick(74568);await at("#c-value","1");
+    await selectProgram("product",294564,"0");await at("#c-action","X × Y = Z");
+    await selectProgram("add",31524,"2");await page.selectOption("#c-state","7");
+    await at("#c-value","1");await action("prev");await time(31140);await at("#c-value","0");
+    await selectProgram("router",49,"100");
+    await selectProgram("selector",286,"1");await click("#c-flip");await at("#c-value","0");
+    await selectProgram("pulses",4,"1");await action("next");await time(36);await at("#c-value","0");
+    await selectProgram("lookup",551890,"0");await page.selectOption("#c-state","7");await at("#c-value","1");
+    await click('[data-mask="7"]');assert.equal(await page.inputValue("#c-word"),"6916");
+    await action("next");await at("#c-value","0");await click('[data-preset="8000"]');
+    assert.equal(await page.inputValue("#c-word"),"8000");
+    await selectProgram("paired",4096,"01");await action("prev");await at("#c-value","10");
+    await selectProgram("single",2048,"01");await page.selectOption("#c-state","16");await at("#c-value","00");
+    await selectProgram("digits",3072,"3");await at("#c-action","Visit digit 3");
+    await selectProgram("chain",157,"1");await click("#c-flip");await time(157);await at("#c-value","0");
+    await selectProgram("forward",624,"1");await click("#c-flip");await at("#c-value","0");
+    await selectProgram("toffoli",3072,"1011");await page.fill("#c-word","E3");await click("#c-run");
+    await setTick(3072);await at("#c-value","0011");await setTick(12288);await at("#c-value","1011");
+    await selectProgram("five",1028,"00011");await at("#c-action","State 3");
+    await selectProgram("tiles",6,"0");await click('[data-opcode="8"]');await time(6);await at("#c-value","1");
+    await page.fill("#c-word","GG");await click("#c-run");assert((await page.textContent("#c-error")).length>0);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),39);
     const routes=["simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215",
       "feedback?n=4&flip=3&t=230&strip=1","feedback?demo=loop&flip=1&t=10",
       "feedback?demo=moving&rounds=256&edit=Z255&t=1024","feedback?demo=moving&mode=program&code=00101101&t=8",
@@ -320,6 +353,14 @@ async function run() {
       "feedback?demo=clocks&mode=latch&word=145620345123&t=1130",
       "feedback?demo=clocks&mode=four&word=2C%200C%203%201%202%200&t=1764",
       "feedback?demo=clocks&mode=memory&flip=1&t=2688",
+      "feedback?demo=programs&mode=branch&word=XH&t=12360",
+      "feedback?demo=programs&mode=selector&flip=1&t=286",
+      "feedback?demo=programs&mode=lookup&state=7&t=551890",
+      "feedback?demo=programs&mode=paired&state=24&t=4096",
+      "feedback?demo=programs&mode=digits&word=16&t=6144",
+      "feedback?demo=programs&mode=forward&flip=1&t=624",
+      "feedback?demo=programs&mode=toffoli&word=E3&t=12288",
+      "feedback?demo=programs&mode=tiles&t=6",
       "feedback?demo=wake&mode=bank&bits=1100101011100001&k=2&t=1102",
       "feedback?demo=wake&mode=right&bits=1101&k=1&flip=1&t=1115",
       "feedback?demo=weighted&mode=packets&state=2&word="+"PMNA".repeat(6)+"&t=5472","proof"];
@@ -328,10 +369,10 @@ async function run() {
       for(const hash of routes) {
         await page.goto(base+"#"+hash);
         await page.waitForFunction(slug=>document.querySelector("nav [aria-current]").hash==="#"+slug,hash.split("?")[0]);
-        if(hash.includes("demo=weighted")||hash.includes("demo=clocks"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
+        if(hash.includes("demo=weighted")||hash.includes("demo=clocks")||hash.includes("demo=programs"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
         await page.evaluate(()=>document.fonts.ready);
         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.feedback-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.feedback-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
         assert.deepEqual(spill,[],width+" "+hash+" horizontal overflow "+JSON.stringify(spill));
       }
     }
@@ -342,7 +383,7 @@ async function run() {
     await time(316);
     await at("#letters","RULE 30");
     assert.deepEqual(errors,[]);
-    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, experiments, feedback, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks and six viewport widths at "+base);
+    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, experiments, feedback, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes and six viewport widths at "+base);
   } finally {
     await browser.close();
     server?.close();

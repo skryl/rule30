@@ -1,5 +1,7 @@
 # Period-17 gates and a delayed NAND link
 
+[Read all sixteen gates](https://rule30.computer/#feedback?demo=programs&mode=tiles&word=7&state=3)
+
 Three layouts use a family of patterns repeating after 17 ticks in
 coordinates moving one cell right per tick. The array returns intact,
 the compact cascade has two stages, and the longer link can carry a

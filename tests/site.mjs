@@ -451,3 +451,85 @@ for(const t of [123,0,1,2,32,33,90,31,32,123,121,12]){
   assert.equal(fastClock.read(t,-111,223),slow.read(t,-111,223));
 }
 console.log("Clock inputs, all seven timed gates, both memory switches and follow-on programs passed");
+
+// Compare the physical input and every marked cell for all 16 longer experiments.
+import {programRun,programs,lookupAddress} from "../docs/program-engine.mjs";
+const traces=[];
+const samples=s=>s.events.map(e=>e.value).join(",");
+function trace(mode, word, state){
+  const run=programRun(specs,{mode,word,state});
+  for (const e of run.events.toReversed()) {
+    assert.equal(run.read(e.tick,e.site,e.raw.length),e.raw);
+    assert.equal(run.events[run.index(e.tick)],e);
+  }
+  traces.push({mode,word:run.word,state:run.state,seed:run.seed,samples:run.events.map(e=>[e.tick,e.site,e.raw])});
+  return run;
+}
+assert.equal(Object.keys(programs).length,16);
+const repeat=trace("branch");
+assert.deepEqual(repeat.checkpoints,[0,6180,12360,18540,24720]);
+assert.equal(samples(repeat),"0,1,1,0,0");
+assert.equal(samples(trace("branch","SCX",1)),"1,1,0,1,1,0,1");
+assert.equal(samples(trace("choose","+.")),"0,1,0");
+assert.equal(samples(trace("choose","..")),"0,0,1");
+for(const [w,z] of [["+--",0],["+-+",1],["-..",0]]){
+  const prod=trace("product",w);
+  assert.equal(prod.seed.data.length,444645);
+  assert.equal(prod.end,294564);
+  assert.equal(prod.cell(prod.end,0),z);
+}
+const adder=trace("add","++",7);
+assert.equal(samples(adder),"7,7,0,1");
+assert.deepEqual(adder.events.slice(1).map(e=>e.flag),[1,1,0]);
+assert.equal(samples(trace("add","-..+",6)),"6,6");
+assert.equal(samples(trace("router")),"000,001,000,101,100");
+for(let st=0;st<8;st++){
+  trace("router","110101001011000",st);
+  for (const w of ["00","01","10","11"]){
+    const edits=trace("pulses",w,st);
+    const target=(st>>>2)^Number((st&3)===0&&w[0]!==w[1]);
+    assert.equal(+edits.events.at(-1).value,target);
+  }
+}
+for (const word of ["00","01","10","11"]){
+  const selector=trace("selector",word);
+  assert.equal(+selector.events.at(-1).value,Number(word==="01"));
+  const chain=trace("chain",word);
+  assert.equal(chain.end,word==="01"?313:297);
+  for (const mode of ["selector","chain"]) {
+    const s=programRun(specs,{mode,word,flip:true});
+    assert.equal(+s.events.at(-1).value,Number(word!=="01"));
+  }
+}
+assert.deepEqual(lookupAddress(0x6996),{column:4915,phase:10});
+for(const [table,input] of [["6996",7],["E880",1],["FFFE",0],["8000",15]]){
+  const q=trace("lookup",table,input);
+  for (const e of q.events.slice(1))assert.equal(+e.value,(parseInt(table,16)>>>input)&1);
+}
+assert.equal(samples(trace("paired")),"00,10,01,11,00");
+assert.equal(samples(trace("single")),"00,01,00,01,00");
+for(const mode of ["paired","single"])for(const state of [1,9,16,31]){
+  const q=trace(mode,"FC",state);
+  assert.equal(q.events.at(-1).raw,q.seed.data);
+}
+const digits=trace("digits","16");
+assert.deepEqual(digits.distances,[0,1,3,5,7]);
+for(let i=1;i<=16;i++)assert.equal(digits.events[i].digit,Math.log2(i&-i));
+assert.equal(trace("forward").cell(624,-288),1);
+assert.equal(programRun(specs,{mode:"forward",flip:true}).cell(624,-288),0);
+trace("forward","F0012181",0);
+assert.equal(samples(trace("toffoli")),"0011,1011,0011,1011,1011");
+assert.equal(samples(trace("toffoli","E3")),"0011,0011,0011,0011,1011");
+for(const [cmd,map] of [["A","41320"],["B","30412"],["C","10432"]]){
+  for(let state=0;state<5;state++)assert.equal(trace("five",cmd,state).events.at(-1).label,"State "+map[state]);
+}
+for(let state=0;state<4;state++){
+  const s=trace("tiles","E",state);
+  for(const e of s.events.slice(1))for(let j=0;j<16;j++)assert.equal(+e.all[j],(j>>>state)&1);
+}
+for(const [mode,word] of [["branch","A"],["digits","17"],["toffoli","B9"],["single","-2"],["add","-."],["tiles","10"],["forward","7F"],["lookup","xxEE"]])
+  assert.throws(()=>programRun(specs,{mode,word}));
+const replayPrograms=spawnSync(process.env.PYTHON??"python3",["tests/program_reference.py"],
+  {input:JSON.stringify(traces),encoding:"utf8",maxBuffer:1<<23});
+assert.equal(replayPrograms.status,0,replayPrograms.stderr);
+console.log("All 16 additional experiments agree with independent encoders and native evolution on "+traces.length+" rows");

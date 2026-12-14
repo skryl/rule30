@@ -39,8 +39,15 @@ sweep: fast
 bench: fast
 	$(PYTHON) experiments.py bench
 
-.PHONY: site-check site-browser
-site-check: clock_fast
+.PHONY: site-check site-browser site-kernel site-offline
+site-kernel:
+	sh paper/build-kernel.sh
+
+site-offline:
+	$(PYTHON) paper/return-data.py
+	node paper/offline.cjs
+
+site-check: clock_fast orbit_fast preload_fast
 	PYTHON=$(PYTHON) node tests/site.mjs
 
 site-browser: site-check

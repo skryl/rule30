@@ -1,3 +1,5 @@
+import {programs,programRun} from "./program-engine.mjs";
+import {headings,caption,programLesson} from "./program-notes.mjs";
 import {$,$$,icon,Player,stage,controls,reduceMotion} from "./player.mjs";
 import {clockRun,modes} from "./clock-engine.mjs";
 import {limits} from "./zero-engine.mjs";
@@ -17,11 +19,11 @@ const tag=(file,name,line,rev=clockRevision)=>proof(file,file+"."+name,rev,line)
 const jump=(mode,title,sub,params="")=>`<a class="clock-example" href="#feedback?demo=clocks&mode=${mode}${params}"><b>${title}</b><span>${sub}</span>${icon("arrow",15)}</a>`;
 const clean=(text,mode)=>text.trim().replaceAll("−","-").replace(/\s+/g,mode==="four"?" ":"").toUpperCase();
 
-function layout(){
+function layout(options){
   return `<section class="bench clocks" aria-label="Clock control simulator">
     <form class="bar" id="c-form">
       <label class="choose">Mode <span class="preset"><select id="c-mode">
-        ${Object.entries(modes).map(([k,[name]])=>`<option value="${k}">${name}</option>`).join("")}
+        ${Object.entries(options).map(([k,[name]])=>`<option value="${k}">${name}</option>`).join("")}
       </select>${icon("down",14)}</span></label>
       <label id="c-state-label" class="choose"><span></span><span class="preset"><select id="c-state"></select>${icon("down",14)}</span></label>
       <label id="c-program"><span></span><input id="c-word" class="mono" type="text" maxlength="64" autocomplete="off" spellcheck="false"></label>
@@ -125,44 +127,51 @@ function registerLesson(s,latch) {
     </section>`;
 }
 
-export function clockView({main,params,share,navTo,shareButton,intro,spec}) {
-  const mode=Object.hasOwn(modes,params.get("mode"))?params.get("mode"):"zero";
-  const word=clean(params.get("word")??modes[mode][1],mode);
+export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="clocks"}) {
+  const extended=demo==="programs";
+  const options=extended?programs:modes;
+  const describe=extended?headings:titles;
+  const runSim=extended?programRun:clockRun;
+  const mode=Object.hasOwn(options,params.get("mode"))?params.get("mode"):Object.keys(options)[0];
+  const word=clean(params.get("word")??options[mode][1],mode);
   let sim;
   try {
-    sim=clockRun(spec,{mode,word,state:Number(params.get("state")),flip:params.get("flip")==="1",
+    sim=runSim(spec,{mode,word,state:params.has("state")?Number(params.get("state")):options[mode][4]??0,flip:params.get("flip")==="1",
       future:clean(params.get("future")??"BP","")});
-  }catch{sim=clockRun(spec,{mode});}
-  main.innerHTML=intro(...titles[mode],shareButton)+layout();
+  }catch{sim=runSim(spec,{mode});}
+  main.innerHTML=intro(...describe[sim.mode],shareButton)+layout(options);
   let player,last;
   function setup(s){
-    const m=s.mode,count=Object.hasOwn(limits,m),flip=m==="loop"||m==="memory";
-    const state=m==="latch"||m==="four"||m==="memory";
-    $(".intro h1").textContent=titles[m][0];
-    $(".intro p").textContent=titles[m][1];
+    const m=s.mode,count=Object.hasOwn(limits,m),flip=["loop","memory","selector","chain","forward"].includes(m);
+    const state=extended?!!options[m][3]:m==="latch"||m==="four"||m==="memory";
+    $(".intro h1").textContent=describe[m][0];
+    $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
     $("#c-state-label").hidden=!state;
-    $("#c-state-label span").textContent=m==="four"?"Phase":"Bit";
-    $("#c-state").innerHTML=(m==="four"?[0,1,2,3]:[0,1]).map(k=>`<option>${k}</option>`).join("");
+    $("#c-state-label span").textContent=extended?({add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
+    const total=extended?options[m][3]:m==="four"?4:2;
+    const label=k=>m==="lookup"?[...k.toString(2).padStart(4,"0")].reverse().join(""):
+      ["pulses","router","paired","single","tiles","toffoli"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
+    $("#c-state").innerHTML=Array.from({length:total},(_,k)=>`<option value="${k}">${label(k)}</option>`).join("");
 
     $("#c-state").value=String(s.state??0);
-    $("#c-program").hidden=flip;
-    $("#c-program span").textContent=count?"Signs":m==="four"?"Dwell counts":"Program";
+    $("#c-program").hidden=flip&&!extended;
+    $("#c-program span").textContent=extended?options[m][2]:count?"Signs":m==="four"?"Dwell counts":"Program";
     $("#c-word").value=s.word;
     $("#c-after").hidden=!["zero","square"].includes(m);
     $("#c-future").value=s.future??"BP";
-    $("#c-run").hidden=flip;
+    $("#c-run").hidden=flip&&!extended;
     $("#c-flip").hidden=!flip;
     $("#c-flip").textContent=s.flip?"Restore ordinary run":"Flip one cell";
     $("#c-flip").setAttribute("aria-pressed",String(!!s.flip));
     $("#c-error").textContent="";
-    $("#c-caption").textContent=count?
+    $("#c-caption").textContent=extended?caption(s):count?
       `Input ${s.word.replaceAll("-","−")} · Starting just before tick ${s.tick}. Rewind for the full run. Use up to ${limits[m]} signs in this mode.`:
       flip?s.flip?`Diagnostic copy · One cell at site ${site(s.edit[1])} changes just after tick ${s.edit[0]}. The rest of the run follows Rule 30.`:
       "The left background repeats forever. This view shows the first few rounds. Try flipping one cell to check which later reads depend on it.":
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");
-    $("#c-lessons").innerHTML=count?countLesson(s):registerLesson(s,spec.latch);
+    $("#c-lessons").innerHTML=extended?programLesson(s):count?countLesson(s):registerLesson(s,spec.latch);
     last=null;
   }
 
@@ -174,7 +183,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec}) {
     $("#c-inspect").textContent="Tick "+e.tick+" ↗";
     $("#c-value").textContent=e.value;
     $("#c-action").textContent=e.label;
-    $("#c-width").textContent=e.raw.length+" cells";
+    $("#c-width").textContent=e.raw.length===1?"1 cell":e.raw.length+" cells";
     $("#c-site").textContent="Site "+site(e.site);
     const grid=$("#c-bits");
     grid.style.setProperty("--columns",e.raw.length<=27?e.raw.length:e.raw.length<=40?20:e.raw.length<=80?20:46);
@@ -182,7 +191,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec}) {
     grid.classList.toggle("c-large",e.raw.length>40);
     grid.setAttribute("aria-label",e.raw);
     grid.innerHTML=[...e.raw].map((b,k)=>`<i class="${b==="1"?"lit":""} ${e.taps.includes(k)?"tap":""}"
-      title="Site ${site(e.site+k)} = ${b}">${e.raw.length===16?b:""}</i>`).join("");
+      title="Site ${site(e.site+k)} = ${b}">${e.raw.length<=20?b:""}</i>`).join("");
     $("#c-number").textContent=`Sample ${i+1} of ${s.events.length}`;
     $("#c-wait").textContent=i?"+"+(e.tick-s.events[i-1].tick)+" ticks":"";
     $("#c-info").textContent=e.info;
@@ -193,7 +202,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec}) {
       $("span",b).textContent=j<=i?s.events[j].value:"·";
     }
   }
-  const speed=s=>Math.max(90,Math.round((s.end-s.lead)/11));
+  const speed=s=>Math.max(extended?3:90,Math.round((s.end-s.lead)/11));
   setup(sim);
   player=new Player(sim,display,speed(sim));
   player.seek(params.has("t")?Number(params.get("t"))||0:sim.lead);
@@ -201,7 +210,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec}) {
 
   function link() {
     const {mode,word,state,flip,future}=player.sim;
-    const data={demo:"clocks",mode};
+    const data={demo,mode};
     if(word)data.word=word;
     if(state!==undefined)data.state=state;
     if(future!==undefined)data.future=future;
@@ -210,7 +219,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec}) {
   }
   function load(options,t=null,run=false) {
     try {
-      const s=clockRun(spec,options);
+      const s=runSim(spec,options);
       setup(s);
       player.tps=speed(s);
       player.load(s,t??s.lead);
@@ -224,7 +233,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec}) {
   const form=()=>{
     const mode=$("#c-mode").value;
     return {mode,word:clean($("#c-word").value,mode),future:clean($("#c-future").value,""),
-      state:+$("#c-state").value};
+      state:+$("#c-state").value||0};
   };
   $("#share").onclick=()=>share(link());
   $("#c-mode").onchange=()=>load({mode:$("#c-mode").value});
@@ -232,7 +241,19 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec}) {
   $("#c-state").onchange=()=>load({...form(),flip:player.sim.flip},player.tick);
   $("#c-flip").onclick=()=>{
     const s=player.sim;
-    load({...form(),flip:!s.flip},s.mode==="memory"?2688:3852);
+    load({...form(),flip:!s.flip},s.mode==="selector"?286:s.mode==="chain"?s.events[3].tick+78:
+      s.mode==="forward"?312*Math.min(2,s.word.length/2):s.mode==="memory"?2688:3852);
+  };
+  $("#c-lessons").onclick=e=>{
+    const button=e.target.closest("[data-mask],[data-preset],[data-opcode]");
+    if(!button)return;
+    const s=player.sim;
+    if(button.dataset.opcode) {
+      load({mode:s.mode,state:s.state,word:button.dataset.opcode},player.tick);
+      return;
+    }
+    const word=button.dataset.preset??(s.table^(1<<Number(button.dataset.mask))).toString(16).padStart(4,"0").toUpperCase();
+    load({mode:"lookup",state:s.state,word});
   };
   $("#c-inspect").onclick=()=>{
     const {tick,site,taps}=last;
