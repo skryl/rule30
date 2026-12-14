@@ -70,6 +70,23 @@ def shuttle_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode == "threegate":
+        from port_write import GATE, initial, repeat
+        inputs, _, d = word.partition("/")
+        return repeat((), GATE, initial(inputs, "0"*(int(d or 64)-9)+str(state)))
+    if mode == "equity":
+        from watch_head_equity import seed
+        u, v = map(int, word.split("/"))
+        return seed(u, v, ("00" if state else "01",))
+    if mode in {"sweepread", "tritloop"}:
+        from compass_chime import encode
+        from compass_gray import Words, state as from_rank
+        from compass_trit import pair
+        data = Words(*map(int, word.split("/")))
+        if mode == "tritloop":
+            data = from_rank(pair(0, 0)[data.x//2])
+        source = encode(data)
+        return Row(orbits.cone(source, -512, 2), -512)
     if mode == "renew":
         from watch_head_renew import Input, seed
         u, v = map(int, word.split("/"))

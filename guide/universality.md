@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 118](https://rule30.computer/rule30-computer.pdf#page=118) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 123](https://rule30.computer/rule30-computer.pdf#page=123) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -10,21 +10,33 @@ sites must appear if and only if the simulated program halts.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=119).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=121)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=124).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=126)
 would settle the question.
 
 | Approach | What the construction still needs |
 | --- | --- |
 | [Cyclic tag systems](../PROOF_PLAN.md) | After reading and deleting the head, append the selected word and restore the representation of the queue. |
-| [Two counters](../WATCH_HEAD_RENEW.md) | Let a comparison select the next increment or decrement, then keep both updated values available for the next test. |
+| [Two counters](../WATCH_HEAD_EQUITY.md) | Regenerate arbitrary differences after a tie. Support decrement, increment and a zero branch on either amount. |
 | [Arithmetic search](../Rule30/Diophantine.lean) | Enumerate candidate inputs and test the equation on each one in a single run. |
 | [Growing words](../MOTOR_TRIPLE.md) | Preserve a readable representation of the operands through arbitrarily many resets and detect the source halt. |
 | [Recurrent memory](../QUAD_SHUTTLE.md) | Select, read and rewrite old records repeatedly while keeping all other data usable. |
 
 ## What can run repeatedly?
 
-Two comparisons and a persistent pair illustrate the gap.
+A [14-tick gate](../PORT_WRITE.md) combines its own answer with
+two physical operands. The input can affect the answer from hundreds
+of cells away. The record grows by 16 cells per visit and contains
+enough information to recover the history. To turn this into a memory,
+let a controller select an old record, modify it and retrieve it
+again while leaving the remaining records usable.
+
+Several circuits now make decisions about growing numbers.
+
+- [Choose an amount and test again](../WATCH_HEAD_EQUITY.md).
+  A larger U increases V by one. Equality increases U by one or two.
+  The changed pair supplies the next comparison. From the first
+  equality onward the gap is at most two.
 
 - [Choose which amount to change](../WATCH_HEAD_CASCADE.md). The
   result of one comparison changes U or V. A second comparison tests
@@ -71,6 +83,15 @@ Can a later pass use the updated records as its own commands?
 | [Countdown with four raw data sites](../CONTROL.md) | A Toffoli acts on each positive step or once at the exit. A separate chain lets a computed bit adjust a later operand. | The operand is used up or reloaded unchanged. |
 
 ## Limits on proposed constructions
+
+The [two-word scan](../COMPASS_SWEEP.md) reaches arbitrary depths.
+Under a [ternary interpretation](../COMPASS_TRIT.md), it transfers
+a digit and uses it to choose a branch. On a single board, any two
+initial ranks eventually have a common future. For each fixed
+computable predicate of the moving row, eventual acceptance in
+this family is decidable. This conclusion uses a constant that
+depends on the predicate. It leaves other boards, other updates
+and tests at fixed absolute sites open.
 
 **[Watched deadline](../WATCH_DEADLINE.md).** With the specified
 period-seven left half, the first `01` at sites 0 and 1 is before

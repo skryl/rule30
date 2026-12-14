@@ -1,0 +1,44 @@
+\chapter{equity}{RECURRENT COMPARISON}{Which amount grows next?}
+Begin with two natural numbers $U\geq V$. Earlier we let the \readat{renew}{two amounts take turns}. Now the comparison itself selects the next update. Both amounts survive and the very next comparison uses their new values.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+Test & New $U$ & New $V$ & Command tape & Ticks\\
+\midrule
+$U>V$ & $U$ & $V+1$ & Wait & 46\\
+$U=V$ & $U+1+\mathrm{NOR}(A,B)$ & $V$ & Advance & 3,818\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The next pair $AB$ comes from a finite list in the input. After the list, \code{01} and \code{00} alternate. A tie therefore gives a gain of one or two. Each gain is followed by exactly that many short visits before the next tie. Neither amount has a fixed maximum.
+
+\sectiontitle{One write changes a later comparison}
+Start with $(1,0)$ and command \code{01}. The table compares ordinary evolution with a separate diagnostic copy. In that copy change just the marked operand from zero to one immediately after tick 1,081.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rlll@{}}
+\toprule
+Tick & Observation & \growlab{equity\&t=3912}{Ordinary} & \growlab{equity\&flip=1\&t=3912}{Diagnostic}\\
+\midrule
+46 & First equality & $(1,1)$ & $(1,1)$\\
+1,081 & Written operand, before the edit & 0 & 0\\
+1,148 & Gate controlling the gain & 0 & 1\\
+3,864 & After the gain & $(2,1)$ & $(3,1)$\\
+3,910 & After one short visit & $(2,2)$ & $(3,2)$\\
+3,912 & Equality signal at the same site & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Where the numbers live}
+At station $r$, the upper bank gives a timing coordinate $T=3818r+46V$. The current station ends at $K=T-38-5048r$. Its marker is due in $46(U-V)$ ticks. A decoder finds $T$ from two deviations from the repeating upper bank, then finds the active station and the remaining delay. A finite window of a single visit suffices. During the run Rule 30 itself supplies the equality bit two ticks into each visit at site $K-1$.
+
+The two periodic backgrounds have lengths 10,096 and 372. Preparing the launch from the raw tape takes $3818U+46V$ ticks, independent of the future computation. The commands reach the gate in order.
+
+\aside{\textbf{What limits these counters?} The initial difference can be arbitrarily large. After the first tie it stays between zero and two. An independent pair needs a way to build up an arbitrary difference again.}
+
+\evidence{\notes{WATCH_HEAD_EQUITY}{Full layout}\quad
+\source{WatchHeadEquityRead}{Engine.parsed}\quad
+\source{WatchHeadEquityRepeat}{Engine.unbounded}\quad
+\source{WatchHeadEquityRepeat}{Engine.last}\quad
+\growlab{equity\&t=1081}{Inspect the write}}

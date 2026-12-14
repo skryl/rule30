@@ -770,6 +770,42 @@ for(const [mode,word] of [["watch","G"],["watchgate","A0"],["sensor","12"],["for
 // Verify the low-level samples independently for every new circuit.
 // Exhaust the small truth tables as well as changing each address bit.
 import {controllerModes} from "../docs/controller-engine.mjs";
+for(const flip of [false,true]){
+  for(let i=0;i<8;i++){
+    const word=i.toString(2).padStart(3,"0");
+    const s=replayStorage({mode:"threegate",word,flip});
+    const launch=i^Number(flip&&s.edit[0]===0);
+    assert.equal(s.cell(14,-1),+(launch!==5));
+  }
+  for(const state of [0,1]){
+    const s=replayStorage({mode:"threegate",word:"101/256",state,flip});
+    assert.equal(s.cell(1330,-189),state^flip);
+    assert.equal(s.cell(1316,-179),1-state);
+    for(const word of ["0/0","1/0","3/2","4/0","6/6"]){
+      const r=replayStorage({mode:"equity",word,state,flip});
+      const [a,b]=word.split("/").map(Number);
+      assert.equal(r.comparison,46*(a-b)+3866);
+      const test=r.equity.tests.find(v=>v.t===r.comparison);
+      assert.equal(test.flag,1^state^flip);
+      assert.equal(test.pair,(a+1+(state^flip))+"/"+(a+1));
+    }
+    const q=replayStorage({mode:"sweepread",word:state?"5/6":"1/2",flip});
+    assert.equal(q.cell(33312,33312-27),state^flip);
+    assert.equal(q.end,flip?33312:state?145344:46528);
+    const d=replayStorage({mode:"tritloop",word:state?"2/2":"0/2",flip});
+    assert.equal(d.cell(12512,12485),1^state^flip);
+    assert.equal(d.end,flip?12512:state?89536:56768);
+  }
+}
+for(const depth of [64,128,256,512,1024,2048,4096,8192,16384]){
+  const traces=[];
+  for(const state of [0,1]){
+    const s=replayStorage({mode:"threegate",word:"101/"+depth,state});
+    traces.push(Array.from({length:s.threegate.visits+1},(_,k)=>s.cell(14*k,1-2*k)));
+  }
+  assert.deepEqual(traces[0].slice(0,-1),traces[1].slice(0,-1));
+  assert.notEqual(traces[0].at(-1),traces[1].at(-1));
+}
 for(const mode of Object.keys(controllerModes)){
   const s=replayStorage({mode});
   assert.equal(s.events[0].tick,0);
@@ -1348,7 +1384,8 @@ for(const state of [0,1])for(const pair of ["00","01","10","11"])for(const tests
   assert.equal(d.s,+pair[state]);
   assert.equal(d.answer,d.s&(1-d.other)&Number(!tests.includes("0")));
 }
-for(const [mode,word] of [["renew","129/258"],["renew","01/2"],["listen","1"],["listen","111111111"],["gray","4/0"],["gray","2"],
+for(const [mode,word] of [["threegate","101/65"],["threegate","1"],["equity","1/2"],["tritloop","3/2"],["sweepread","1/3"],
+  ["renew","129/258"],["renew","01/2"],["listen","1"],["listen","111111111"],["gray","4/0"],["gray","2"],
    ["balances","2/1/1/1"],["balances","3/0/6/5"],["balances","3/2/6/9"],["deck","10/111/0"]])
   assert.throws(()=>storageRun(null,{mode,word}));
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],

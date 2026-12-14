@@ -6,20 +6,19 @@ grows? The goal is a simulation invariant for an entire computation
 of a universal machine. See the [five routes](guide/universality.md)
 for the required encoding, progress and detection guarantees.
 
-**Two counters.** A [comparison](WATCH_HEAD_CASCADE.md) changes one
-amount, leaves the other intact and compares the updated pair. Its
-second decision writes a new bit. In a [separate layout](WATCH_HEAD_RENEW.md)
-one increment every eight ticks builds on all the preceding updates.
-The amounts grow without bound. The comparisons repeat with the same
-difference because the address alternates. A [signed counter](QUAD_TALLY.md)
-adds and subtracts on a prepared schedule and has a physical zero test
-on nonnegative values.
+**Two counters.** A [recurring comparison](WATCH_HEAD_EQUITY.md)
+now selects the amount to increment. When U is larger, V gains one
+in 46 ticks. At equality, U gains one or two in 3,818 ticks. The next
+comparison reads both changed values. The initial difference can be
+arbitrarily large. From the first equality onward it never exceeds two.
+The shared clock and sequential commands restrict these counters.
 
-Try to let a comparison choose the next increment. A first test
-would start with U = V and have the machine increase U. On the next
-visit let the changed difference select V. Vary the starting gap so
-the sequence cannot be reduced to a fixed alternation. Check that
-the same representation also supports decrement on either number.
+Try to regenerate arbitrarily large differences under control of an
+earlier write. Prove that a single layout supports a decrement of either
+number and a genuine branch at zero while preserving the other. A
+[separate comparison](WATCH_HEAD_FEED.md) already controls growth
+of a fifth amount. The [signed timing counter](QUAD_TALLY.md) can
+increase and decrease on a prepared schedule.
 The [unit transfer](WATCH_HEAD_SPLIT.md), [coupled countdown](COMPASS_BORROW.md)
 and [word-wide zero test](COMPASS_PULSE.md) give useful partial operations.
 
@@ -41,15 +40,23 @@ advance a [newly written bit](MOTOR_LOOP.md) can decide whether a
 uses a fresh result beyond another full reset. The next challenge is
 to preserve a usable encoding of the operands for arbitrarily many resets.
 
-**Memory that is read and rewritten.** On one orbit a
-[Gray-code register](COMPASS_GRAY.md) changes one record in two
-interleaved words, preserving every other digit. The changed digit
-controls a write in the other word. Their combined rank always
-advances by one. A [stationary reader](QUICK_LIBRARY_PULSE_DECK.md)
-retrieves both members of a pair after a reset. A [moving receiver](RAY_LISTEN.md)
-distinguishes every word of a given width with one external lookup.
-We need an internal operation that makes the next command depend
-on such a reading.
+**Can a gate address its own history?** Every 14 ticks a
+[three-input gate](PORT_WRITE.md) combines its own answer with two
+physical cells from growing storage. A change confined to input site
+257 changes answer 95. The record retains the original data. An
+external inverse recovers them together with the elapsed command count.
+Find a family of physical tests addressing arbitrary depths while
+leaving the other records available. Distant examples by themselves
+give no such family.
+
+**One write chooses a later address.** In [Sweep](COMPASS_SWEEP.md)
+a new bit controls when a scan stops. Only the final selected record
+changes. Its [ternary interpretation](COMPASS_TRIT.md) admits
+arbitrarily long runs of decrement and reload. Every pair of initial
+ranks on one board eventually shares a future. This makes eventual
+acceptance decidable for any fixed computable test of that moving
+row. Input-dependent headers and absolute sites fall outside this
+obstruction.
 
 **Reading the carry again.** A
 [carry scan](WATCH_HEAD_CONTACT.md) reaches an unbounded sequence
@@ -273,10 +280,10 @@ evolving row every 373 ticks. These layouts do not yet share a clock
 and encoding that lets a program direct successive writes to a growing
 store.
 
-Our primary target is one complete pass over a cyclic tag tape.
+A direct route to the source theorem starts with one complete pass over a cyclic tag tape.
 A pass can rebuild the queue from left to right. The active phase,
 the distinction between zero and padding, and every marked event must
-survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=119)
+survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=124)
 describes this route and four alternatives.
 
 | Part of the argument | Status |

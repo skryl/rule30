@@ -1,8 +1,22 @@
 # V. Growing storage
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 73](https://rule30.computer/rule30-computer.pdf#page=73) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 74](https://rule30.computer/rule30-computer.pdf#page=74) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Adding digits and preserving old results
+
+**[How far away can an operand start?](../PORT_WRITE.md)**
+A single gate runs every 14 ticks. Its answer becomes the next
+first operand. Change the input at site 257 and the first different
+answer appears [at tick 1,330](https://rule30.computer/#circuits?demo=growth&mode=threegate&t=1330).
+Lean verifies this pair. A separate [replay at site 16,385](https://rule30.computer/#circuits?demo=growth&mode=threegate&word=101/16384&t=104076)
+gives a later difference. An external decoder can recover earlier
+data from the growing record. General internal access is open.
+
+**[One reader for all depths](../QUICK_LIBRARY_BRAID.md).**
+This reader revisits every finite prefix of the prepared tape and
+uses bits that it has just changed. A related [gate sequence](../QUICK_LIBRARY_CHAIN.md)
+uses a physical decision to choose a short or long step. The schedule
+of addresses still comes from the program at launch.
 
 **[Rewrite the old records on a growing bank](../FORWARD_WALL.md).**
 Start with one 1 on a blank line. Every sweep adds a new controller.
@@ -250,7 +264,7 @@ value to site 29 at tick 3,037. A [368-tick selector](../QUAD_FUNNEL.md)
 uses its last answer to choose the next source. Its older records
 remain externally decodable.
 
-**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=100).**
+**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=101).**
 A [2,270-tick loop](../QUAD_SHUTTLE.md) stores a bit, resets every cell
 to its left, reloads the bit and uses it to control a NOR. The answer
 becomes the next stored bit. These steps repeat indefinitely. On the
@@ -261,7 +275,7 @@ operands as logical records chosen by the computation.
 The input `0010` selects B. Flip the record in a diagnostic copy to
 see A take its place.
 
-**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=101).**
+**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=102).**
 After one write and after three writes, the first 156 cells agree.
 The [same reader](../WATCH_RAY.md) can tell the two histories apart.
 One run first reports at tick 60,083. The other stays silent forever.

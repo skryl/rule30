@@ -417,3 +417,25 @@ const tablerow=values=>values.join(" & ")+"\\\\";
   assert.deepEqual(solved,[11,11,11,11,11]);
   out("receiver-trace",["\\def\\tracebits{"+film.join(",")+"}"]);
 }
+
+// Physical checks for the four new lab links. Sample both ordinary inputs
+// and use a separate run for the single-bit comparison.
+for(const state of [0,1]){
+  const s=storageRun(null,{mode:"threegate",state});
+  assert.equal(sampleAt(s,1316).raw,state?"111111000":"111111001");
+  assert.equal(s.cell(1330,-189),state);
+  const long=storageRun(null,{mode:"threegate",state,word:"101/16384"});
+  assert.equal(long.cell(104076,-14867),state);
+  const q=storageRun(null,{mode:"equity",flip:!!state});
+  assert.equal(sampleAt(q,1081).value,"0");
+  assert.equal(+sampleAt(q,1148).value,state);
+  assert.equal(+sampleAt(q,3912).value,1-state);
+  const a=storageRun(null,{mode:"sweepread",word:state?"5/6":"1/2"});
+  assert.equal(a.cell(15904,15877),1-state);
+  assert.equal(+sampleAt(a,31776).value,1-state);
+  assert.equal(+sampleAt(a,33312).value,state);
+  assert.deepEqual(a.schedule[1].map(x=>x.result),state?["1/6","1/7","0/7","8/7"]:["5/2","5/3","4/3","4/1"]);
+  const b=storageRun(null,{mode:"tritloop",word:state?"2/2":"0/2"});
+  assert.equal(b.cell(12512,12485),1-state);
+  assert.equal(b.schedule[1][1].result,state?"1/2":"0/1");
+}

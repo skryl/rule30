@@ -27,6 +27,9 @@ import {writeback} from "./writeback.mjs";
 import {balances,renew} from "./balances.mjs";
 import {listen} from "./listener.mjs";
 import {gray} from "./gray.mjs";
+import {threegate} from "./return-gate.mjs";
+import {equity} from "./equity.mjs";
+import {sweepReturn} from "./sweep-return.mjs";
 import {deck} from "./deck.mjs";
 import {rayread,ribbon,shuttle} from "./observe.mjs";
 import {arrival,mixer} from "./mixer.mjs";
@@ -34,6 +37,10 @@ import {fourkey,carryscan,walltest} from "./four.mjs";
 import {twowrites,routed,glider,seam,duplex} from "./record.mjs";
 
 export const controllerModes={
+  threegate:["Gate every 14 ticks","101/256","RST / distance",2,0],
+  equity:["Read both amounts again","1/0","U/V",2,0],
+  sweepread:["A write decides a scan","1/2","X/Y",0],
+  tritloop:["Transfer a ternary digit","0/2","X/Y",0],
   renew:["Keep both balances","129/130","U/V",2,0],
   balances:["Two comparisons","3/2/6/5","A/B/U/V",4,0],
   gray:["A write chooses a digit","0/0","X/Y",0],
@@ -136,6 +143,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  threegate,equity,sweepread:sweepReturn,tritloop:sweepReturn,
   renew,balances,gray,deck,listen,
   writeback,
   twowrites,routed,glider,seam,duplex,
@@ -159,4 +167,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

@@ -12,6 +12,10 @@ waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
 
 | Experiment | What to watch | Proof |
 | --- | --- | --- |
+| [A gate every 14 ticks](https://rule30.computer/#circuits?demo=growth&mode=threegate&t=1330) | Switch the input at site 257. The first 94 answers match. | [Stored operands](../PORT_WRITE.md) |
+| [Repeat the comparison](https://rule30.computer/#circuits?demo=growth&mode=equity&t=3912) | Change the gain command. The same test sees either 2/2 or 3/2. | [Changed amounts](../WATCH_HEAD_EQUITY.md) |
+| [A write directs a scan](https://rule30.computer/#circuits?demo=growth&mode=sweepread&t=33312) | The first result decides whether the fourth scan ends at 3 or 6. | [Sweep](../COMPASS_SWEEP.md) |
+| [Divide and test](https://rule30.computer/#circuits?demo=growth&mode=tritloop&t=12512) | Compare 0/2 and 2/2 at site 12,485. | [Ternary counter](../COMPASS_TRIT.md) |
 | [Keep both balances](https://rule30.computer/#circuits?demo=growth&mode=renew&t=2089) | U and V reach 260 together. Switch the first increment and the final pair changes from 11 to 00. | [Eight-tick updates](../WATCH_HEAD_RENEW.md) |
 | [Compare twice](https://rule30.computer/#circuits?demo=growth&mode=balances&t=1503) | Lower U or V and compare the new values. | [Two comparisons](../WATCH_HEAD_CASCADE.md) |
 | [Follow a write](https://rule30.computer/#circuits?demo=growth&mode=gray&t=224) | A new digit of X selects the next digit of Y. | [Gray code](../COMPASS_GRAY.md) |

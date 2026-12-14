@@ -13,6 +13,11 @@ Rows are functions from the integers to bits. The local update is
 
 | Lean module | Theorems and scope |
 | --- | --- |
+| [14-tick gate](../Rule30/PortWriteGateRun.lean), [distant input](../Rule30/PortWriteGateWitness.lean) and [snapshot](../Rule30/PortWriteGateRead.lean) | The answer returns as an operand on every visit. A framed input can be recovered from a single later register. A change at site 257 changes answer 95. |
+| [Recurring equality](../Rule30/WatchHeadEquityRepeat.lean) | Equality controls which value grows. Both changed values return to the test. After the first equality their difference is bounded. |
+| [Two-word scan](../Rule30/CompassSweepEncoding.lean) and [ternary loop](../Rule30/CompassTritProgram.lean) | A retained digit becomes an operand in a later scan. Division and arbitrarily long sequences of decrement and reload occur. |
+| [Common futures](../Rule30/CompassTritMerge.lean) and [fixed observation](../Rule30/CompassTritMoving.lean) | Initial ranks eventually merge. For each fixed computable predicate of the moving row on one board, eventual acceptance is decidable. |
+| [Overlapping registers](../Rule30/TransitPanelMemory.lean) | One triple passes a computed bit to the next. The observation schedule can be prepared independently of the lower data. |
 | [Repeating comparison](../Rule30/WatchHeadRenewReturn.lean) and [decoder](../Rule30/WatchHeadRenewDecode.lean) | Every eight ticks one balance increases. The comparison writes to a separate pair and repeats at larger amounts with the same difference. |
 | [Two linked tests](../Rule30/WatchHeadCascadeRun.lean) | Test equality, change one of two new amounts, test the updated pair and direct another write. |
 | [Nested count](../Rule30/CompassTallyLevels.lean) and [Gray-code updates](../Rule30/CompassGrayEncoding.lean) | Two interleaved words keep all unselected bits. Each new bit controls a later write in the other word. |

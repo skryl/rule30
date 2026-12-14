@@ -149,6 +149,14 @@ between successively farther addresses in separate comparisons.
 
 ## Arithmetic that changes its next input
 
+**[Choose which amount grows](../WATCH_HEAD_EQUITY.md).**
+Start with U at least V. When they differ, V gains one. When they
+agree, a gate adds one or two to U. The next comparison reads the
+new amounts. [Try the two gains](https://rule30.computer/#circuits?demo=growth&mode=equity&t=3912).
+The gap can start arbitrarily large, but after the first tie it stays
+between zero and two. A separate [wide comparison](../WATCH_HEAD_SCALE.md)
+can [change a fifth amount](../WATCH_HEAD_FEED.md).
+
 **[Compare two changed amounts](../WATCH_HEAD_CASCADE.md).** Start with
 A = 3 and B = 2, then increase B. Equality makes the writer lower V.
 Start with B = 4 and the writer lowers U instead. In both runs U and V

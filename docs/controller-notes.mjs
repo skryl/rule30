@@ -2,6 +2,14 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  threegate:["A distant bit changes the answer","Every 14 ticks the previous answer R and two cells S and T supply the next gate. Only 101 gives zero. Change one distant input and watch T carry the difference.",
+    "Try 101/256 with each remote bit. For a longer run try 101/16384. The distance can be any power of two from 64 to 16,384. Enter any three bits to try the first gate."],
+  equity:["Which amount grows next?","A comparison of U and V selects the next write. A larger U increases V by one. A tie starts a gate that increases U by one or two. The same test reads the changed pair.",
+    "Start with 1/0. Compare commands 01 and 00 at tick 3,912. Enter any U/V with 0 ≤ V ≤ U ≤ 6."],
+  sweepread:["The fourth command uses the first write","A scan compares neighboring records until two agree. One result comes back as an operand three commands later and decides which record to change.",
+    "Compare 1/2 and 5/6. Watch the write at tick 15,904 and its return at 31,776. Flip the write to see the effect on the XOR at 33,312."],
+  tritloop:["Division changes the next instruction","One operation moves a base-three digit from X to Y. A physical cell then distinguishes the two branches. One decreases Y. The other increases X and reloads Y.",
+    "Compare 0/2 with 2/2. Select the test at tick 12,512. A diagnostic change at the first return reverses this test."],
   renew:["The balances keep growing during a test","One amount increases every eight ticks. A comparison of the first changed pair travels to a separate writer. In the meantime both amounts keep growing.",
     "Try 129/130. Change which amount goes first. Then set U to 257 and check whether the parity alone decides equality."],
   balances:["Compare the numbers after a write","The first comparison changes one of two balances. A second comparison reads both updated amounts and controls a final write.",
@@ -206,6 +214,26 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  sweepread:["One comparison sends the scan farther",
+    "Number the bits X₀, Y₀, X₁, Y₁ and so on, starting at address zero. The first command ends at address 4. It writes a one for 1/2 and a zero for 5/6. The next two commands change addresses 1 and 0.",
+    "The fourth command compares addresses 3 and 4. Two ones end the search at 3. A one and a zero extend it to 6. The earlier answer determines whether Y or X changes. Other digits keep their values.",
+    "The observer reads a moving strip. Cells farther left cannot affect it. The word pairs follow the measured addresses. Over the long run the ranks on this board eventually merge, possibly after different numbers of commands.",
+    "COMPASS_SWEEP",["CompassSweepEncoding","loop",38],["CompassSweepRestore","restore",25],["CompassSweepWitness","feedback",44],["CompassTritMerge","coalesce",59]],
+  tritloop:["Two ways through the same scan",
+    "These inputs use a ternary interpretation of the scan. Division by three moves the low digit of X into the position that controls Y. The pairs 0/2 and 2/2 become 0/2 and 0/0.",
+    "In both runs the second command visits addresses 1 and 2. At tick 12,512 site 12,485 is one for a decrement and zero for a reload. The new pairs at the next return are 0/1 and 1/2. This distinction works for arbitrarily large quotients.",
+    "Arbitrarily long stretches of the counter loop occur. For one fixed board, every pair of initial ranks has a common future. A fixed computable test of the moving row has decidable eventual acceptance under that restriction. Absolute site tests are outside this result.",
+    "COMPASS_TRIT",["CompassTritFixed","decideNext",41],["CompassTritEdit","denied",52],["CompassTritProgram","cycles",38],["CompassTritMoving","Panel.moving",57]],
+  threegate:["Three inputs, one growing record",
+    "The first input R is at site 1. The other two are six and eight cells to its right. Each gate moves the answer two sites left. It also grows the memory by 16 cells in the moving frame. A decoder can recover earlier data from that memory.",
+    "The two inputs 101/256 differ only at site 257 when the remote bit changes. The first different answer appears at tick 1,330. In the diagnostic copy, T changes just after the last gate reads its inputs. For other starting triples the diagnostic changes the initial T instead.",
+    "Lean proves the gate rule at every visit and the comparison at distance 256. The other distances are finite replays. A way to request and rewrite an arbitrary earlier record is still missing.",
+    "PORT_WRITE",["PortWriteGateRun","Ready.physical",68],["PortWriteGateChoice","Ready.sensitive",104],["PortWriteGateWitness","answer",56],["PortWriteGateRead","snapshot",62]],
+  equity:["An equality test that keeps running",
+    "A larger U gives a 46-tick visit. On a tie, command 01 increases U by one and 00 increases it by two. Either takes 3,818 ticks. One or two short visits then restore equality. The continuation alternates the two commands.",
+    "For 1/0 and 01 the first tie is at tick 46. At tick 1,081 a new operand is zero. Flipping it changes the gate at 1,148. The two runs reach 2/2 and 3/2 at tick 3,910. The same cell two ticks later distinguishes them. For 00 the diagnostic clears the later gain control instead.",
+    "Both amounts grow without bound. They share a clock, and after the first tie their difference is at most two. This limits their use as independent counters.",
+    "WATCH_HEAD_EQUITY",["WatchHeadEquityRun","Engine.step",46],["WatchHeadEquityRead","Engine.parsed",113],["WatchHeadEquityRepeat","Engine.unbounded",66],["WatchHeadEquityRepeat","Engine.last",79]],
   renew:["Two numbers on one growing row",
     "At each visit the extreme ones give the lengths. Three cells near the right endpoint give the parities and the address. This is enough to recover both amounts directly from one row, even after many operations.",
     "For the comparison, choose U = 128u+1 and V = 128d+2 with d at most u. The lab offers u and d from 0 to 3. After the first increment, NOR of the two parities must arrive at the same time as a second pulse. Both the lengths and the bits matter.",
@@ -716,6 +744,23 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.threegate)return '<h2>Change one input site</h2><div class="revisit-list">'+
+    link("threegate","101/256",0,1330,"Site 257 starts at zero","R = 0")+
+    link("threegate","101/256",1,1330,"Site 257 starts at one","R = 1")+
+    link("threegate","101/16384",0,104076,"Site 16,385 starts at zero","R = 0")+
+    link("threegate","101/16384",1,104076,"Site 16,385 starts at one","R = 1")+"</div>";
+  if(s.equity)return '<h2>One more short visit</h2><div class="revisit-list">'+
+    link("equity","1/0",0,1081,"Probe the operand on 01","Zero")+
+    link("equity","1/0",0,3912,"Read after the smaller gain","2 / 2")+
+    link("equity","1/0",1,3912,"Read after the larger gain","3 / 2")+
+    link("equity","1/0",1,3958,"Test again 46 ticks later","3 / 3")+"</div>";
+  if(s.sweepReturn?.trit)return '<h2>Check site 12,485</h2><div class="revisit-list">'+
+    link("tritloop","0/2",0,12512,"Enter with X = 0","Decrement")+
+    link("tritloop","2/2",0,12512,"Enter with X = 2","Reload")+"</div>";
+  if(s.sweepReturn)return '<h2>Follow record 4</h2><div class="revisit-list">'+
+    link("sweepread","1/2",0,15904,"The first write","One")+
+    link("sweepread","1/2",0,33312,"Address 3 reads a one","Stop")+
+    link("sweepread","5/6",0,33312,"Address 3 reads a zero","Continue")+"</div>";
   if(s.renew)return '<h2>Which amount increases first?</h2><div class="revisit-list">'+
     link("renew","129/130",0,8,"U goes first","130 / 130")+
     link("renew","129/130",1,8,"V goes first","129 / 131")+

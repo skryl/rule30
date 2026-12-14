@@ -1,8 +1,28 @@
 # VI. Scans and transformations
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 106](https://rule30.computer/rule30-computer.pdf#page=106) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 108](https://rule30.computer/rule30-computer.pdf#page=108) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## How a scan uses the previous answer
+
+**[One changed record at a time](../COMPASS_SWEEP.md).** The
+[two-word controller](../COMPASS_TURN.md) gives a scan a choice
+of return dates. A [moving observer](../COMPASS_CHIME.md) recognizes
+them from the physical cells alone. In the extended scan, the
+[fourth command reads the first write](https://rule30.computer/#circuits?demo=growth&mode=sweepread&t=31776)
+and selects which word to change. The skipped digits survive.
+
+**[Interpret the same scan as ternary arithmetic](../COMPASS_TRIT.md).**
+After division by three, one physical bit distinguishes a decrement
+from an increment and reload. Compare [0/2](https://rule30.computer/#circuits?demo=growth&mode=tritloop&t=12512)
+and [2/2](https://rule30.computer/#circuits?demo=growth&mode=tritloop&word=2/2&t=12512)
+at the same tick. Both runs eventually join the same sequence of ranks.
+
+**[Pass a bit between registers](../TRANSIT_PANEL.md).** Two
+triples share a cell. The first changes it using XOR. On a later
+visit the second uses that bit as an operand and a control. The
+observer follows a fixed repeating schedule of dates. Related
+constructions give a [nonlinear carry](../TRANSIT_RIPPLE.md)
+and [all 16 two-input gates](../TRANSIT_RELAY.md).
 
 A [fixed receiver](../TRANSIT_WEST.md) waits through an arbitrarily
 long aligned delay. A [moving probe](../COMPASS_PROBE.md) recovers a
