@@ -7463,6 +7463,7 @@ audit_batch {
 #print axioms ForwardReach.Prepared.later
 }
 
+audit_batch {
 #print axioms ForwardReach.Prepared.run
 #print axioms ForwardReach.program_edge
 #print axioms ForwardReach.program_leads
@@ -7713,6 +7714,9 @@ audit_batch {
 #print axioms ForwardCarry.On.active
 #print axioms ForwardCarry.On.relay
 #print axioms ForwardCarry.On.trigger
+}
+
+audit_batch {
 #print axioms ForwardCarry.compared
 #print axioms ForwardCarry.On.edited
 #print axioms ForwardCarry.On.kept
@@ -7963,6 +7967,8 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Tally.quotient
 #print axioms Rotor.Front.Pair.Compass.Tally.increment
 #print axioms Rotor.Front.Pair.Compass.Tally.due
+}
+
 #print axioms Rotor.Front.Pair.Compass.Tally.Board.height
 #print axioms Rotor.Front.Pair.Compass.Tally.Board.entry
 #print axioms Rotor.Front.Pair.Compass.Tally.Board.countdown
