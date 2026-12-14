@@ -379,3 +379,4 @@ import Rule30.CompassQueueFilterLimit
 import Rule30.CompassQueueFilterSite
 import Rule30.CompassRingColorLower
 import Rule30.TransitFilmAlarm
+import Rule30.CompassTriadSource
