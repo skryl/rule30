@@ -42,3 +42,16 @@ site-check: clock_fast
 
 site-browser: site-check
 	node tests/site_browser.cjs
+
+.PHONY: whitepaper demo-gif
+whitepaper:
+	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
+	node paper/traces.mjs "$$work"; \
+	(cd "$$work" && xelatex -halt-on-error -interaction=nonstopmode "$(CURDIR)/paper/computer.tex" && \
+	 xelatex -halt-on-error -interaction=nonstopmode "$(CURDIR)/paper/computer.tex"); \
+	cp "$$work/computer.pdf" docs/rule30-computer.pdf
+
+demo-gif:
+	ffmpeg -v error -y -i docs/rule30-demo.mp4 -filter_complex \
+	    '[0:v]setpts=PTS/3,fps=6,scale=800:-2:flags=lanczos,tpad=stop_mode=clone:stop_duration=1.5,split[a][b];[a]palettegen=max_colors=96:stats_mode=full[p];[b][p]paletteuse=dither=none' \
+	    -loop 0 docs/rule30-demo.gif

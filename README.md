@@ -1,17 +1,50 @@
-# Rule 30 universality
+# A two-bit computer in Rule 30
 
-A Lean 4 formalization and a bit-parallel search for cyclic tag computations in
-Wolfram's Rule 30. **Turing universality remains open.**
+**[Run the interactive simulator](https://skryl.github.io/rule30/)** ·
+**[Watch the screen recording](https://skryl.github.io/rule30/rule30-demo.mp4)** ·
+**[Read the whitepaper (PDF)](https://skryl.github.io/rule30/rule30-computer.pdf)**
 
-**[Open Rule 30 Lab](https://skryl.github.io/rule30/)** ·
-[16 animated instructions](https://skryl.github.io/rule30/#instructions) ·
-[Experiments](https://skryl.github.io/rule30/#experiments) ·
-[Proof progress](https://skryl.github.io/rule30/#proof)
+[![The Rule 30 computer writing RULE 30 one bit per instruction. Click to play the full recording.](docs/rule30-demo.gif)](https://skryl.github.io/rule30/rule30-demo.mp4)
 
-The featured program emits `RULE 30` in 316 ticks using every opcode.
-Click a cell to inspect its three parents, change the operands or edit the
-program. The browser records the successive output bits. Only A and B are
-live register bits at each instruction boundary.
+[Explore all 16 instructions](https://skryl.github.io/rule30/#instructions) ·
+[Try seven experiments](https://skryl.github.io/rule30/#experiments) ·
+[Follow the proof checklist](https://skryl.github.io/rule30/#proof)
+
+**Rule 30 can run a finite program on two bits. Turing universality remains open.**
+Start with one row of black and white cells. Every tick, every cell updates by
+the same rule, `left XOR (center OR right)`. The program and its operands are
+both present at tick zero. After that, the automaton runs on its own.
+
+## How the computer works
+
+1. **Encode the data.** Eight cells hold two bits in the pattern `10A1AA0B`.
+   The register moves one site left per tick.
+2. **Write the program.** Each hex digit selects a two-input Boolean function.
+   The compiler turns the program into a finite patch on a repeating left
+   background. Each arriving pair of cells supplies one control pulse.
+3. **Read a result.** After one to eight pulses the register is valid again.
+   B holds the gate result. The instruction also clears, preserves or flips A.
+   The next instruction uses both updated bits.
+
+The [featured program](REGISTER.md#run-a-56-instruction-program) uses **all
+16 opcodes** to spell `RULE 30` in 56 instructions and 316 ticks. The browser
+groups eight samples of B into each character. It keeps a transcript for the
+viewer. The register retains only A and B. Try changing either initial bit.
+The first byte changes, then instruction eight clears the register.
+
+Lean verifies the [entire physical output](Rule30/Print.lean) and the
+[exact power of the instruction set](Rule30/RegisterPower.lean). Arbitrarily
+long programs induce just 28 different maps on the four possible final
+register states. Repeated XOR counts modulo four. With one fixed instruction
+block per letter and a test only on the final pair, even recognizing unary
+lengths divisible by three is impossible. This bound is specific to the register.
+
+The next goal is a queue that can read its own previously written bits and
+use them to change future writes. The other constructions below use separate
+encodings. The [research plan](PROOF_PLAN.md) explains what must be proved to
+combine computation and writable memory on a single Rule 30 orbit.
+
+## Constructions and research results
 
 **[A programmable two-bit register](REGISTER.md).** Rule 30 can
 execute any finite sequence of the 16 two-input Boolean functions.
@@ -155,6 +188,7 @@ Rows are functions from the integers to bits. The local update is
 | [Fanout](Rule30/Fanout.lean) and [RightDecode](Rule30/RightDecode.lean) | Finite seeds with append-compatible prefixes, two independently decodable copies at every time, and periodic simultaneous restoration. |
 | [Commands](Rule30/Commands.lean) | A compiler for any finite sequence of pairs of control bits, with one-bit folds and a fixed periodic exterior. |
 | [Register](Rule30/Register.lean) and [Nand](Rule30/Nand.lean) | All 16 Boolean gates, composable register instructions, arbitrary finite NAND folds and final carrier readout. |
+| [Print](Rule30/Print.lean) and [RegisterPower](Rule30/RegisterPower.lean) | The 56-bit physical transcript, 28 distinct final-state effects, counting modulo four and the unary modulo-three exclusion. |
 | [Toffoli](Rule30/Toffoli.lean) | Two ticks apply controlled-controlled-NOT to three data bits and preserve both controls. |
 | [Carrier](Rule30/Carrier.lean) | A left-moving bit, two independent inputs, and an AND and persistent NAND gate. Run `python3 carrier.py` to rediscover the background. |
 | [Reader](Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
@@ -348,3 +382,5 @@ encoders and exact physical cones. `make site-browser` also exercises the UI
 with Chromium and the Playwright Node module available to Node. Set
 `CHROMIUM_PATH` for a nonstandard system browser location. To exercise the
 deployed project path, run `node tests/site_browser.cjs https://skryl.github.io/rule30/`.
+
+The [whitepaper and recording sources](paper/README.md) include reproduction instructions.

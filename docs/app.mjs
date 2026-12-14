@@ -1,6 +1,6 @@
 import {program, PRINT, GATES, INPUTS, expected, experiment} from "./engine.mjs";
 import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.mjs";
-import {roadmap, experiments, proof} from "./research.mjs";
+import {roadmap, experiments, proof, programRevision} from "./research.mjs";
 
 const modal=$("#modal"),main=$("#content");
 const defaults=[
@@ -58,7 +58,7 @@ function runInfo(s) {
     '<li><b>Follow the green cells.</b> The eight-cell register moves one site left per tick. Each purple pair is a command pulse. In the aligned view the register stays in one column. The entire program is present at tick zero.</li>'+
     '<li><b>Read B after each instruction.</b> Each result contributes one bit. The display groups eight bits into a character, high bit first. Only two bits live in the register. The browser keeps the transcript.</li></ol>'+
     '<p class="muted">Space plays or pauses. Arrow keys step through ticks. Hold Shift to jump an instruction. Focus the grid and use the arrows to inspect cells.</p>'+
-    '<a class="text-link" href="#instructions?op=7">Explore the NAND instruction '+icon("arrow")+'</a>');
+    '<a class="text-link" href="#instructions?op=7">Explore the NAND instruction '+icon("arrow")+'</a><a class="text-link" href="./rule30-computer.pdf">Read the whitepaper (PDF) →</a>');
 }
 function edit(s) {
   player.pause();
@@ -110,7 +110,7 @@ function layout(s) {
       '<p>Pulses specify the pair at −1 and 0. The compiler works backward from a repeating background to encode them. The 28 cells per pulse sit entirely to the left of the register.</p>'+
       proof("Register","Register.computer")+proof("Commands","Commands.restore")+'</details>'+
       '<details><summary>Who stores the output?</summary><p>The program encodes a sequence of results. The page records B at each instruction boundary, taking the first bit of each byte as most significant. The register cannot consult that history.</p>'+
-      '<p>In the print example, try changing A. The first character changes. Instruction 8 clears both bits, so later characters stay the same.</p></details></section></div>'+
+      '<p>In the print example, try changing A. The first character changes. Instruction 8 clears both bits, so later characters stay the same.</p>'+proof("Print","Serial.message",programRevision,56)+'</details></section></div>'+
       '<div class="next"><div><h2>Can this run any program?</h2><p>Four register states and a fixed command stream give finite control. A writable queue on the same orbit remains an open problem.</p></div><a class="outline" href="#proof">See proof progress '+icon("arrow")+'</a></div>';
 }
 function chunk(value) {

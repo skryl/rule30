@@ -1,0 +1,234 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=23mm,headheight=16pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,microtype,booktabs,array,fancyhdr,ragged2e,tikz}
+\usepackage{hyperref,bookmark}
+\setmainfont{Open Sans}[ItalicFont=Open Sans Italic,BoldFont=Open Sans Bold]
+\setmonofont{DejaVu Sans Mono}[Scale=.9]
+\definecolor{navy}{HTML}{101B26}
+\definecolor{ink}{HTML}{172A37}
+\definecolor{graytext}{HTML}{465E6C}
+\definecolor{teal}{HTML}{006C62}
+\definecolor{paper}{HTML}{EFF7F4}
+\definecolor{rule}{HTML}{B9CCCE}
+\definecolor{on}{HTML}{41D3C4}
+\definecolor{off}{HTML}{1C303E}
+\definecolor{pOn}{HTML}{CEAAFF}
+\definecolor{pOff}{HTML}{493566}
+\definecolor{dOn}{HTML}{ADFA73}
+\definecolor{dOff}{HTML}{2A502E}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+  pdftitle={A two-bit computer in Rule 30},pdfauthor={Rule 30 Lab},
+  pdfsubject={A finite program compiler, register semantics, and checked limits}}
+\newcommand{\repo}{https://github.com/skryl/rule30}
+\newcommand{\rev}{e6bf15445ec95d8a9d002dd9975da1c409c8a382}
+\newcommand{\site}{https://skryl.github.io/rule30/}
+\newcommand{\code}[1]{{\ttfamily #1}}
+\newcommand{\source}[2]{\href{\repo/blob/\rev/Rule30/#1.lean}{\code{#2}}}
+\newcommand{\kicker}[1]{{\color{teal}\bfseries\small #1}\par}
+\newcommand{\head}[1]{{\color{navy}\fontsize{24}{28}\selectfont\bfseries #1\par}\vspace{2mm}}
+\newcommand{\sectiontitle}[1]{\vspace{1.5mm}\par{\large\bfseries\color{navy}#1\par}}
+\newcommand{\chapter}[3]{\clearpage\pdfbookmark[1]{#3}{ch#1}\kicker{#1\quad / \quad #2}\head{#3}}
+\newcommand{\aside}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent
+  \colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\RaggedRight #1\end{minipage}}\endgroup\par}
+\newcommand{\evidence}[1]{\vfill{\color{rule}\hrule height .6pt}\vspace{2mm}
+  {\small\color{graytext}\textbf{Verify}\enspace #1\par}}
+\newcommand{\footfield}[1]{\scriptsize\color{graytext}\ttfamily #1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footfield{RULE 30 LAB\ \ / \ \ TECHNICAL PAPER 01}}
+\fancyhead[R]{\footfield{14 DEC 2026\ \ / \ \ v1.0}}
+\fancyfoot[L]{\footfield{\href{\site}{skryl.github.io/rule30/}}}
+\fancyfoot[R]{\footfield{REGISTER\quad\thepage\ / 7}}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.1}
+\tikzset{lab/.style={font=\small\ttfamily,text=ink}}
+\makeatletter\let\rawinput\@@input\makeatother
+\begin{document}
+\color{ink}\RaggedRight
+\pdfbookmark[1]{A two-bit computer in Rule 30}{cover}
+\kicker{PROGRAMMABLE CELLULAR AUTOMATA}
+{\fontsize{32}{37}\selectfont\bfseries\color{navy} A two-bit computer\\ in Rule 30\par}
+\vspace{1mm}
+{\large How a single row of bits executes a finite program\par}
+\vspace{3mm}
+\begin{center}
+\input{cover.tex}
+\end{center}
+{\small\color{graytext}The print program, ticks 116--151, sites $-177$ through $-84$.
+Time runs down. Purple marks the incoming pulses and green follows the eight data cells. Every square comes from the same Rule 30 evolution.\par}
+\sectiontitle{Result}
+Choose two inputs and any finite list of two-input Boolean functions. A compiler places the program to the left of the inputs. From then on, Rule 30 runs alone. At every instruction boundary, eight moving cells encode the new register state. The remaining program is already in position to continue.
+
+The worked example executes 56 instructions in 316 ticks. A reader samples one bit per instruction and obtains the seven ASCII characters \code{RULE 30}. Lean 4 verifies the physical samples, the program semantics and the exact set of 28 possible transformations of the two live bits.
+
+\aside{\textbf{Scope.} The program is fixed before execution. The register has four states and no way to rewrite its incoming commands. Turing universality of Rule 30 remains open.}
+\evidence{\href{\site}{Run the simulator}\quad $\cdot$ \quad
+\href{\site rule30-demo.mp4}{Watch the recording}\quad $\cdot$ \quad
+\href{\repo/tree/\rev}{Inspect the proofs at \code{e6bf154}}}
+
+\chapter{01}{PHYSICAL MODEL}{Eight cells hold two bits}
+A configuration $x_t$ assigns one bit to every integer site at tick $t$. The next row is computed in parallel. Each site uses its left neighbor, itself and its right neighbor.
+\[
+ x_{t+1}(i)=x_t(i-1)\oplus\bigl(x_t(i)\lor x_t(i+1)\bigr).
+\]
+For example, the neighborhood \code{101} produces $1\oplus(0\lor1)=0$. The eight possible neighborhoods, from \code{111} down to \code{000}, give \code{00011110}. Read as binary, this is 30.
+
+\sectiontitle{Follow the reader}
+Move one site left per tick. In coordinates $z_t(j)=x_t(j-t)$, substitution gives
+\[
+ z_{t+1}(j)=z_t(j-2)\oplus\bigl(z_t(j-1)\lor z_t(j)\bigr).
+\]
+Everything through coordinate $j$ now depends only on cells through $j$. The pair at $-1,0$ can direct the register on its right. The data cannot reach back into that pair.
+
+At the start and end of an instruction, coordinates 1 through 8 hold the word \code{10A1AA0B}. The three copies of $A$ agree. The last cell stores $B$. During execution these cells can temporarily leave the code.
+
+\sectiontitle{NAND on inputs 11}
+\begin{center}
+\input{nand.tex}
+\end{center}
+{\small\color{graytext}Each row uses moving coordinates. The purple pair is $(u,v)$ in site order. The command is $u+2v$. Tick 7 has no pending command. The eight green cells are \code{10010000}, so $A'=0$ and $B'=0$, as required for NAND of two ones.\par}
+\evidence{\source{Carrier}{Carrier.advance}\quad
+\source{Register}{Register.table}\quad
+\href{\site\#instructions?op=7\&ab=11\&t=0}{Step through NAND}}
+
+\chapter{02}{COMPILER}{Put the program in the seed}
+A pulse is a two-bit command. One instruction is a sequence of one to eight pulses. Concatenate the sequences in execution order. The compiler converts the resulting $N$ pairs into a finite patch that emits them at exactly the intended times.
+
+\sectiontitle{1. Choose the terminal background}
+Repeat \code{0111111001001101101000110000} in increasing site order with its first bit at site zero. This carrier repeats every four ticks in the moving frame. Set the desired row on $j\leq0$ at time $N$ to the carrier at that phase.
+
+\sectiontitle{2. Reconstruct the preceding row}
+Working from $t=N-1$ down to zero, prescribe the scheduled pair at $-1,0$. Then solve the moving-frame equation for the unknown left bit. For $j=0,-1,-2,\ldots$ use
+\[
+ z_t(j-2)=z_{t+1}(j)\oplus\bigl(z_t(j-1)\lor z_t(j)\bigr).
+\]
+Every value on the right is already known. At no point does this calculation ask for the data at positive coordinates or the result of a gate.
+
+\sectiontitle{3. Stop after finitely many sites}
+For every carrier phase, the backward recurrence synchronizes after one full 28-cell period. The incoming pair can be any of four values. Lean checks the finite table and proves that each reversed tick adds at most 28 sites to the disturbed prefix. A convenient uniform seed layout follows.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\textbf{Physical sites at tick zero} & \textbf{Initial content} & \textbf{Width}\\ \midrule
+$i\leq-28N$ & Periodic carrier & infinite\\
+$1-28N\leq i\leq0$ & Compiled command patch & $28N$\\
+$1\leq i\leq8$ & \code{10A1AA0B} & $8$\\
+$i>8$ & Zeros & infinite\\ \bottomrule
+\end{tabular*}
+\end{center}
+
+\aside{\textbf{One autonomous run.} For 316 pulses this layout allocates 8,856 cells. After initialization there are no new inputs, resets or external clock pulses. To render a finite window, the simulator includes its entire backward light cone and discards the unsupported edge cells at every tick.}
+\evidence{\source{Commands}{Commands.restore}\quad
+\source{Commands}{Commands.advance\_undo}\quad
+\source{Register}{Register.Ready.run}}
+
+\chapter{03}{PROGRAMMING}{The complete instruction set}
+One hexadecimal digit selects the truth table for the new $B$. Use the old $A$ as the low bit of the index and the old $B$ as the high bit. For opcode $g$,
+\[
+ B'=\operatorname{bit}_{A+2B}(g).
+\]
+Read the truth table in the order \code{00, 10, 01, 11}. For example, \code{7} has low-to-high bits \code{1110}. Only \code{11} gives zero, so this is NAND. The $A'$ column describes the other output and matters when composing gates.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.41}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcc lr@{}}
+\toprule
+\textbf{Hex} & \textbf{Operation} & $\boldsymbol{B'}$ & $\boldsymbol{A'}$ &
+\textbf{Pulse digits} & \textbf{Ticks}\\ \midrule
+\rawinput opcodes.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+\sectiontitle{How the table was found}
+A breadth-first search evolves all four initial register words together. Each branch tries one of the four command pairs. When every word returns to the code, the outputs define an operation. The search favors clearing $A$ where possible, then shorter pulse sequences.
+
+The recorded run visited 7,360 joint states and found 36 actions returning every input to the code. Those are experimental counts. The Lean kernel independently checks each chosen gate on all four inputs and proves by induction that arbitrary finite lists compose.
+\evidence{\source{Register}{Register.computer}\quad
+\href{\repo/blob/\rev/results/register.json}{Search record}\quad
+\href{\site\#instructions}{Explore the table}}
+
+\chapter{04}{WORKED PROGRAM}{Print seven characters}
+Start with $A=B=1$. Execute the rows below in order, from left to right within each row. Each digit is an instruction. Read the last register cell at every completed instruction, omitting tick zero. Pack eight successive observations into a byte, most significant bit first.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.47}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrlc@{}}
+\toprule
+\textbf{Steps} & \textbf{Instructions} & \textbf{End tick} & \textbf{Observed bits} & \textbf{ASCII}\\ \midrule
+\rawinput bytes.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+\sectiontitle{Where the first byte comes from}
+XOR increments the number $A+2B$ modulo four. XNOR decrements it. The first four commands alternate between those two operations. The following four invert $B$, preserve the pair, copy $A$ into $B$ and clear both bits.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+Instruction & \code{6}&\code{9}&\code{6}&\code{9}&\code{3}&\code{C}&\code{A}&\code{0}\\
+End tick & 1 & 4 & 5 & 8 & 10 & 14 & 21 & 27\\
+New $AB$ & 00 & 11 & 00 & 11 & 10 & 10 & 01 & 00\\
+\textbf{Read $B$} & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{What the observer contributes}
+If $t_i$ is the sum of instruction lengths through instruction $i$, the $i$th bit is $x_{t_i}(8-t_i)$. The page stores these samples and converts them to characters. At tick 316, the register itself contains \code{00}. All seven characters are encoded in the choice of instructions and initial bits.
+
+\aside{\textbf{Try changing the input.} Flip $A$ and rerun the same program. The first byte changes. Opcode \code{0} on step eight erases the initial state, so the last six bytes are unchanged. The compiler produces exactly the same command patch.}
+\evidence{\source{Print}{Serial.message}\quad\source{Print}{Serial.schedule}\quad
+\source{Print}{Serial.all\_gates}\quad\href{\site\#simulator?t=27}{Inspect tick 27}}
+
+\chapter{05}{COMPUTATIONAL POWER}{What the register can remember}
+Every instruction maps the four boundary states to themselves. A finite list of instructions therefore acts as a single function on those states. Its signature is the list of outputs on \code{00, 10, 01, 11}.
+
+\sectiontitle{Exactly 28 final-state transformations}
+There are $4^4=256$ possible functions from four states to four states. The sixteen chosen instructions generate exactly 28 of them under composition. Every one has a representative of length at most two.
+\begin{enumerate}
+\item Take the 16 individual instructions and the 12 pairs formed by following one of \code{0,1,2,4,5,7} with \code{6} or \code{9}. Their signatures are all different.
+\item The identity is \code{C}. Prepending any instruction to any representative produces a signature already on the list.
+\item Induct on program length. The empty list acts as the identity. The closure check reduces every longer program to a representative.
+\end{enumerate}
+This classification concerns the final state. Two programs with the same final state on every input can have different durations, intermediate output streams and surrounding cells.
+
+\sectiontitle{A precise finite-state limitation}
+For any fixed block, the transformation $T$ on the two bits satisfies \mbox{$T^6=T^2$}. Suppose each occurrence of a single input letter executes the same block and acceptance tests only the final two bits. A word of length six always ends in the same state as one of length two. Thus this model cannot recognize lengths divisible by three, even though a three-state finite automaton can. It does count modulo four with repeated XOR.
+\[
+ \mathtt{00}\ \longrightarrow\ \mathtt{10}\ \longrightarrow\
+ \mathtt{01}\ \longrightarrow\ \mathtt{11}\ \longrightarrow\ \mathtt{00}.
+\]
+
+\aside{\textbf{Why NAND alone is insufficient.} NAND can express any Boolean function when arbitrary wires and intermediate storage are available. This register has a specific wiring discipline. A four-state Turing machine, including one in a Busy Beaver search, has a separate unbounded tape. The 28-transform result applies only to this register instruction set.}
+\evidence{\source{RegisterPower}{Power.normal}\quad
+\source{RegisterPower}{Power.distinct}\quad
+\source{RegisterPower}{Power.no\_mod\_three}\quad
+\source{RegisterPower}{Power.mod\_four}}
+
+\chapter{06}{PROOF STATUS}{From a register to a writable queue}
+The register processes fresh operands if their loads are compiled in advance. After NAND, $A=0$. Five pulses, \code{00222} or \code{00012}, load the next bit while preserving $B$. The next NAND consumes both. The running answer is available every twelve ticks after tick seven. One final pulse transfers the result to a carrier that preserves it for an unbounded sequence of reads.
+
+Other verified constructions transport arbitrary binary words, create clocks at arbitrarily large powers of two, copy a message in both directions and implement a right-moving Toffoli gate. They use different encodings. A proof that these mechanisms interact correctly would be a further result.
+
+\sectiontitle{A concrete test for feedback}
+One target is to pop the first bit $a$ of a queue, remember $a$ and append a bit computed from $a$ and the previous register $r$. For a remaining word $w$ the desired update is
+\[
+  (r,\ a::w)\quad\longmapsto\quad
+  \bigl(a,\ w\mathbin{+\!\!+}[\neg(r\land a)]\bigr).
+\]
+The appended bit must later reach the reader and influence another write. Use one fixed decoding rule and one uninterrupted trajectory. A bounded experiment on several rotations could demonstrate the mechanism. A universal machine also needs storage that can grow without a fixed bound.
+
+\sectiontitle{The intended theorem}
+Fix one universal source machine $U$. Seek two fixed periodic backgrounds, an effective finite-patch encoder $E$ and a fixed detector $H$ on an interval $I$ such that, for every input $y$,
+\[
+ U(y)\text{ halts}\quad\Longleftrightarrow\quad
+ \exists\,t\geq0,\quad F^t(E(y))|_I=H ,
+\]
+where $F$ denotes one Rule 30 step. The project reduces cyclic tag computation to padded whole-tape passes. It still needs a concrete Rule 30 representation, a computable clock, a full decoder and an invariant ruling out premature reports at every tick. The planned universal source theorem is external to this Lean development.
+
+\sectiontitle{Reproduce and follow the research}
+Check out \href{\repo/tree/\rev}{revision \code{e6bf154}}, use the pinned Lean 4.19.0 toolchain and install the Python requirements. Run \code{make check} for proofs and reference tests, then \code{make site-browser} with Node, Playwright and Chromium for the browser replay. See the \href{\repo/blob/\rev/PROOF_PLAN.md}{proof plan and source references} and \href{https://arxiv.org/abs/0906.3248}{Cook's Rule 110 comparison}.
+\evidence{\source{Nand}{Nand.output}\quad
+\source{Plan/Pass}{Construction.correct}\quad\href{\site\#proof}{Live proof checklist}}
+\end{document}

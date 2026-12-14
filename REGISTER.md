@@ -40,6 +40,7 @@ one ASCII character, most significant bit first.
 | `6CADB85E` | 273 | `00110011` | 3 |
 | `2674B6C8` | 316 | `00110000` | 0 |
 
+[Serial.message](Rule30/Print.lean) proves the physical output at all 56 checkpoints.
 The program encodes the message. Its first eight instructions reset the
 registers to `00`, so changing the initial pair can only affect the first
 byte. The transcript belongs to the observer. The machine has no access
@@ -138,6 +139,22 @@ by two sites, with arbitrary surroundings. Four more initial zeros
 allow a second application restoring the inputs. A blank right tail
 allows any number of repetitions. [Toffoli.lean](Rule30/Toffoli.lean)
 proves the identity and the gate.
+
+## Exactly what the register can compute
+
+[RegisterPower.lean](Rule30/RegisterPower.lean) classifies the action on
+the final two bits. There are 28 different maps, each realized by at most
+two instructions. The 16 single instructions plus each of `0,1,2,4,5,7`
+followed by `6` or `9` give distinct representatives. The set contains
+the identity and is closed under prepending any instruction.
+
+Every block action T satisfies T⁶ = T². Therefore a fixed block per
+occurrence of a letter, followed by a predicate of the final pair, cannot
+distinguish lengths six and two. In particular the model cannot count
+modulo three under this convention. Repeating `6` does increment A + 2B
+modulo four. These restrictions concern the boundary state of this
+instruction set. They make no claim about the stream of intermediate
+outputs, the elapsed time or other regions of the Rule 30 orbit.
 
 ## What remains
 
