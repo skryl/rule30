@@ -183,3 +183,4 @@ import Rule30.WatchQuarterCode
 import Rule30.CountedProbe
 import Rule30.QuickFarNandLayout
 import Rule30.QuickRemoteLayout
+import Rule30.CompassProbe

@@ -2675,3 +2675,11 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Quick.Dispatch.Feed.Relay.Far.Loaded.natural
 #print axioms Quick.Dispatch.Feed.Relay.Far.independent
 #print axioms Quick.Dispatch.Feed.Relay.Far.same
+#print axioms Rotor.Front.Pair.Compass.orbit
+#print axioms Rotor.Front.Pair.Compass.feedback
+#print axioms Rotor.Front.Pair.Compass.gate
+#print axioms Rotor.Front.Pair.Compass.stationary
+#print axioms Rotor.Front.Pair.Compass.fixed
+#print axioms Rotor.Front.Pair.Compass.Active.arrive
+#print axioms Rotor.Front.Pair.Compass.Active.before
+#print axioms Rotor.Front.Pair.Compass.seed.right
