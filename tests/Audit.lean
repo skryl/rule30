@@ -1,4 +1,12 @@
 import Rule30
+import Lean.Elab.Command
+
+-- Thousands of separate top-level commands exhaust the Lean 4.19
+-- frontend stack on exit. Each group runs the ordinary Lean commands.
+open Lean.Elab.Command in
+elab "audit_batch" "{" commands:command* "}" : command => do
+  for cmd in commands do
+    elabCommand cmd
 
 open Rule30
 
@@ -23,6 +31,8 @@ example : (iterateSource CTS.next (CTS.initial exampleProgram [true]) 2).tape =
 example : (iterateSource CTS.next (CTS.initial exampleProgram [true]) 2).phase.val =
     0 := by decide
 example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
+
+audit_batch {
 #print axioms Latch.observe
 
 #print axioms Rule30.Plan.Pinned.nine
@@ -273,6 +283,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.PhaseGate.gate
 #print axioms Rule30.PhaseGate.truth_table
 #print axioms Rule30.PhaseGate.finite
+}
+
+audit_batch {
 #print axioms Rule30.Packet.Wake.valid
 #print axioms Rule30.Packet.Wake.distinct
 #print axioms Rule30.Packet.Wake.outputs
@@ -523,6 +536,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rule30.Ruler.Exit.act
 #print axioms Rule30.Renewal.wire
 #print axioms Rule30.ClockTiles.parallel
+}
+
+audit_batch {
 #print axioms Rule30.ClockTiles.reused
 #print axioms Rule30.TileCascade.cascade
 #print axioms Rule30.NandLink.forever
@@ -773,6 +789,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Recurrent.Ready.next
 #print axioms Recurrent.Ready.period
 #print axioms Recurrent.Ready.visit
+}
+
+audit_batch {
 #print axioms Recurrent.raw_sites
 #print axioms Recurrent.outside
 #print axioms Recurrent.enter
@@ -1023,6 +1042,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms NandPair.Sweep.Array.forever
 #print axioms Recurrent.Dual.reset
 #print axioms Recurrent.Dual.Words.beyond
+}
+
+audit_batch {
 #print axioms Recurrent.Dual.window
 #print axioms Recurrent.Dual.again
 #print axioms Recurrent.Dual.valid
@@ -1273,6 +1295,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Capture.sensitivity
 #print axioms Capture.Fast.Test.capture
 #print axioms Capture.Fast.encoded
+}
+
+audit_batch {
 #print axioms Capture.Blind.capture
 #print axioms Capture.Scan.Query.compare
 #print axioms Capture.Scan.Query.operations
@@ -1523,6 +1548,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms PhaseReader.Memory.Route.Waves.Dock.Echo.Live.backgrounds
 #print axioms PhaseReader.Memory.Route.Waves.Dock.Echo.Live.measured
 #print axioms PhaseReader.Memory.Route.Waves.Dock.Echo.Live.periodic
+}
+
+audit_batch {
 #print axioms PhaseReader.Memory.Route.Waves.Dock.Echo.Live.fixed_background
 #print axioms PhaseReader.Memory.Route.Waves.Dock.Echo.Live.orbit
 #print axioms PhaseReader.Memory.Route.Waves.Dock.Echo.Live.repeated
@@ -1773,6 +1801,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Diagonal.Packets.Mini.line
 #print axioms Diagonal.Packets.Mini.changed
 #print axioms Diagonal.Packets.Mini.reversed
+}
+
+audit_batch {
 #print axioms Diagonal.Packets.Mini.replacement
 #print axioms StripBits.mask_bit
 #print axioms StripBits.gated
@@ -2023,6 +2054,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Quick.Priority.First.live
 #print axioms Quick.Priority.First.feedback
 #print axioms Quick.Priority.First.reuse
+}
+
+audit_batch {
 #print axioms Quick.Priority.First.bus
 #print axioms Quick.Priority.arrival
 #print axioms Quick.Priority.waiting
@@ -2273,6 +2307,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Watched.Control.Edge.Policy.aligned
 #print axioms Watched.Control.Edge.Policy.perturb
 #print axioms Watched.Control.Edge.Policy.reverse
+}
+
+audit_batch {
 #print axioms Watched.Control.Edge.motion
 #print axioms Watched.Control.Edge.times
 #print axioms Watched.Control.Edge.above_three
@@ -2523,6 +2560,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Diamond.changed
 #print axioms Diamond.toffoli
 #print axioms Diamond.ordinary
+}
+
+audit_batch {
 #print axioms Diamond.resume
 #print axioms Diamond.after_pair
 #print axioms Diamond.after_last
@@ -2773,6 +2813,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Twice.valid
 #print axioms Twice.carry_step
 #print axioms Twice.carried
+}
+
+audit_batch {
 #print axioms Twice.packet
 #print axioms Twice.reg
 #print axioms Twice.blank
@@ -3023,6 +3066,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rotor.Front.Pair.Compass.Junction.report.output
 #print axioms Rotor.Front.Pair.Compass.Junction.compare
 #print axioms Rotor.Front.Pair.Compass.Junction.tails
+}
+
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Junction.junction
 #print axioms Rotor.Front.Pair.Compass.Junction.result.unique
 #print axioms Rotor.Front.Pair.Compass.Junction.decides
@@ -3273,6 +3319,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Fetch.current
 #print axioms Fetch.midway
 #print axioms Fetch.first_gate
+}
+
+audit_batch {
 #print axioms Fetch.committed
 #print axioms Fetch.second_gate
 #print axioms Fetch.no_change
@@ -3523,6 +3572,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rotor.Front.Pair.Compass.Port.Wake.Write.short_active
 #print axioms Rotor.Front.Pair.Compass.Port.Wake.Write.short_left
 #print axioms Rotor.Front.Pair.Compass.Port.Wake.Write.short_right
+}
+
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Port.Wake.Write.reportsShort
 #print axioms Rotor.Front.Pair.Compass.Port.Wake.Write.toggle
 #print axioms Rotor.Front.Pair.Compass.Port.Wake.Write.toggleShort
@@ -3773,6 +3825,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Controlled.Exact.drop_last
 #print axioms Controlled.Exact.small_delta
 #print axioms Controlled.Exact.lower
+}
+
+audit_batch {
 #print axioms Controlled.Exact.small_after
 #print axioms Controlled.Exact.flip_under
 #print axioms Controlled.Exact.Admissible.after
@@ -4023,6 +4078,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms RingScan.Add.observed
 #print axioms RingScan.Add.computed
 #print axioms RingScan.Add.overflow
+}
+
+audit_batch {
 #print axioms RingScan.Add.total
 #print axioms RingScan.Add.addition
 #print axioms RingScan.Add.resumed
@@ -4273,6 +4331,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Twin.override
 #print axioms Twin.repaired
 #print axioms Twin.unchanged
+}
+
+audit_batch {
 #print axioms Twin.finite
 #print axioms Twin.prepared₁
 #print axioms Twin.prepared₂
@@ -4523,6 +4584,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Rotor.Front.Pair.Compass.Ribbon.Outcome.second
 #print axioms Controlled.Exact.Lift.stay
 #print axioms Controlled.Exact.Lift.twice
+}
+
+audit_batch {
 #print axioms Controlled.Exact.Lift.positive
 #print axioms Controlled.Exact.Lift.returns
 #print axioms Controlled.Exact.Lift.again
@@ -4773,6 +4837,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms HeadContact.Train.increment
 #print axioms HeadContact.Train.forever
 #print axioms HeadContact.Train.visit
+}
+
+audit_batch {
 #print axioms HeadContact.Train.ripple
 #print axioms HeadContact.single.finite
 #print axioms HeadContact.Train.contact
@@ -5023,6 +5090,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Twin.Dual.Bank.Gate.independent
 #print axioms Twin.Dual.Bank.operate
 #print axioms Twin.Dual.Bank.allocate
+}
+
+audit_batch {
 #print axioms Twin.Dual.Bank.fresh
 #print axioms Twin.Dual.Bank.earlier
 #print axioms Twin.Dual.Bank.repeated
@@ -5273,6 +5343,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms HeadDispatch.Tail.wind
 #print axioms HeadDispatch.arm.tail
 #print axioms HeadDispatch.arm.header
+}
+
+audit_batch {
 #print axioms HeadDispatch.paired
 #print axioms HeadDispatch.armed
 #print axioms HeadDispatch.Header.station
@@ -5523,6 +5596,9 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Twin.Dual.Chain.Snapshot.congr
 #print axioms Twin.Dual.Chain.fits
 #print axioms Twin.Dual.Chain.swept
+}
+
+audit_batch {
 #print axioms Twin.Dual.Chain.linked
 #print axioms Twin.Dual.Chain.future
 #print axioms Twin.Dual.Chain.wait_later
@@ -5599,3 +5675,4 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Transit.Lag.memory
 #print axioms Transit.Lag.receiver
 #print axioms Transit.Lag.capture
+}

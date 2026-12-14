@@ -37,8 +37,12 @@ python -m pip install -r requirements.txt
 make check
 ```
 
-`make proofs` builds the Lean library and prints the axioms of the main
-theorems. A clean build checks more than a thousand modules, including
+`make proofs` builds the Lean library. The
+[namespace audit](../tests/Namespace.lean) checks the combined dependencies
+of every theorem in `Rule30`, including private lemmas. It fails on any
+axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+[Individual reports](../tests/Audit.lean) give the dependencies of the
+main results. A clean build checks more than a thousand modules, including
 all 132 cases of the header theorem in the Lean kernel. Allow time for
 the first build. Lake caches the results for subsequent runs.
 

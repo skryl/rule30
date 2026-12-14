@@ -29,6 +29,7 @@ replay: exterior_replay
 
 proofs:
 	lake build
+	lake env lean tests/Namespace.lean
 	lake env lean tests/Audit.lean
 
 test: all
