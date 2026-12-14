@@ -161,3 +161,7 @@ import Rule30.Quad.Feedback
 import Rule30.QuickTimedGate
 import Rule30.QuickPairLayout
 import Rule30.QuickStop
+import Rule30.WatchRetention
+import Rule30.PairComputer
+import Rule30.SwitchChain
+import Rule30.TransitWalk
