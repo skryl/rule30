@@ -1153,6 +1153,47 @@ assert.throws(()=>storageRun(null,{mode:"cascade",word:"10",flip:true}));
   }
 }
 
+// Both sweep layouts have two freely chosen records.
+for(let j=0;j<16;j++){
+  const word=j.toString(2).padStart(4,"0");
+  const [a,y,z,w]=Array.from(word,Number);
+  const s=replayStorage({mode:"twowrites",word});
+  assert.equal(s.events[1].value,[1-a,y^a,z^(1-a),w^(a?z:y)].join(""));
+  assert.equal(s.events[4].value,word);
+  assert.equal(s.events[8].value,word);
+  const pair=word.slice(2),g=a&y,bit=g?z:w;
+  const r=replayStorage({mode:"routed",word:word.slice(0,2)+"/"+pair});
+  assert.equal(r.events[2].value,[z^g,w^(1-g)].join(""));
+  assert.equal(+r.events[4].value,g^bit^1);
+  assert.equal(+r.events[8].value,g);
+  for(const t of [4096,8192])assert.equal(r.cell(t,t-27)+""+r.cell(t,t-29),pair);
+}
+for(const cmd of ["00","01","10","11"]){
+  const enabled=Number(cmd==="11");
+  const tape="10100110";
+  const s=replayStorage({mode:"glider",word:cmd+"/"+tape});
+  assert.equal(s.events.filter(e=>e.id==="Out").map(e=>e.value).join(""),enabled?tape:"00000000");
+  for(const triples of ["000001010011","100101110111","010100111001"]){
+    const f=replayStorage({mode:"seam",word:cmd+"/"+triples});
+    const writes=f.events.filter(e=>e.id==="Write");
+    for(const [i,triple] of triples.match(/.../g).entries()){
+      const [p,d,u]=Array.from(triple,Number);
+      const t=595+i*765;
+      assert.deepEqual(writes.slice(2*i,2*i+2).map(e=>[e.tick,+e.value]),
+        [[t,d^(enabled&(1-p))],[t+(d?375:390),(1-d)^(enabled&(1-u))]]);
+    }
+  }
+}
+for(const state of [0,1])for(let n=-4;n<=4;n++){
+  const s=replayStorage({mode:"duplex",word:String(n),state});
+  assert.deepEqual(s.hits,n*(state?1:-1)<=0?[310*Math.abs(n)]:[]);
+  assert.deepEqual(s.schedule[1].map(e=>e.result.replace("−","-")).map(Number),
+    Array.from({length:8},(_,i)=>n+(2*state-1)*(i+1)));
+}
+for(const [mode,word] of [["twowrites","000"],["routed","1/00"],["glider","10/000000000"],
+  ["seam","11/01"],["seam","11/000000000000000"],["duplex","-0"],["duplex","5"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
 // Check the program and spacers as well as the four displayed bits.
 for(const word of ["0000","4111","7FFF","13AF"]){
   for(let state=0;state<16;state++){

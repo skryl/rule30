@@ -160,6 +160,11 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["routed",4096,"Choose a record, read its update and restore both records"],
+    ["seam",595,"A computed command controls a neighboring write"],
+    ["twowrites",64,"Use the bit written on the preceding sweep"],
+    ["glider",396,"Pass a computed pulse through arbitrarily many records"],
+    ["duplex",930,"Detect zero in either counting direction"],
     ["fourkey",512,"Program 32,768 reversible four-bit operations"],
     ["carryscan",16,"Read a carry result at the next visit"],
     ["walltest",6,"Test the initial count with seven fixed cells"],
@@ -251,6 +256,7 @@ const discoveries=[
   return [title,text,[file,name,growthRevision,line],"circuits?demo=growth&mode="+mode+"&t="+t];
 });
 discoveries.splice(3,0,
+  ["A write selects the next address","A selected bit changes in each new pair. Its new value alone determines which bit to change in the following pair. All older pairs can be read again, in reverse order. Their recorded values stay fixed.",["ForwardStorageSweep","Storage.coupled",growthRevision,76]],
   ["A stored choice returns to one site","A NOR of two inputs selects which of two other inputs to read. The two possible sources arrive 855 ticks apart. Both routes put the selected bit at site 29 on tick 3,037.",["Quad/ShuttleCommon","Join.common",growthRevision,57]],
   ["A selector and a growing word","Every 368 ticks the previous answer selects site 17 or 18. The two routes meet at site 15. All past words have a decoder, but the processor itself only reads the newest record.",["Quad/FunnelMemory","Memory.archive",growthRevision,168]],
   ["Zero tests that pass on a result","A control bit toggles a target when an entire field is zero. The result controls the next test in a finite chain while the unread fields stay intact.",["WatchHeadChain","HeadBoundary.execute",growthRevision,34]],
@@ -285,7 +291,7 @@ export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
     '<p>Two cells can run any four-state automaton. Each letter of a finite input becomes one instruction. A final test can report acceptance at two fixed sites, with permanent silence on rejection.</p>'+
-    '<p>One circuit <a class="source" href="#circuits?demo=growth&mode=shuttle&t=1459">uses a stored decision to select a read</a>. A separate <a class="source" href="#circuits?demo=growth&mode=rayread&t=871">reader sees past 156 matching cells</a>. The second needs a reader prepared for two particular histories.</p>'+
+    '<p>One circuit <a class="source" href="#circuits?demo=growth&mode=routed&t=4096">chooses a record, changes it, reads it and restores both records</a>. Every round repeats the command. On a separate <a class="source" href="#circuits?demo=growth&mode=seam&t=595">tape of commands</a>, each command can control a different write.</p>'+
     '<p>A <a class="source" href="#circuits?demo=growth&mode=carryscan&t=16">carry scan</a> reads and rewrites digits at unbounded depths. It always increments. We still need a machine that chooses its next memory operation from its own results.</p></div>'+
     '<div class="counter-demo"><span>Four states · one input</span><div>00101</div><span>Does this word contain 101?</span><a href="#circuits?demo=growth&mode=dfa&t=15350">Step through the word →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+

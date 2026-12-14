@@ -70,6 +70,21 @@ def shuttle_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode == "twowrites":
+        from watch_head_choice import State
+        return State(*map(int, word)).row()
+    if mode == "routed":
+        from watch_head_route import Pair
+        (a, b), (y, z) = (map(int, s) for s in word.split("/"))
+        return Pair(a, b, y, 1, z, 1, 0).row()
+    if mode in {"glider", "seam"}:
+        from quad_glider import initial as train
+        from quad_transfer import initial as pairs
+        command, bits = word.split("/")
+        return (train if mode == "glider" else pairs)(bits, *map(int, command))
+    if mode == "duplex":
+        from compass_duplex import install
+        return install(state, 0, int(word))
     if mode == "fourkey":
         import compass_four
         return Row(compass_four.state(int(word, 16), state))

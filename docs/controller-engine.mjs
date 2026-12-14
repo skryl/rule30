@@ -26,8 +26,14 @@ import {target} from "./target.mjs";
 import {rayread,ribbon,shuttle} from "./observe.mjs";
 import {arrival,mixer} from "./mixer.mjs";
 import {fourkey,carryscan,walltest} from "./four.mjs";
+import {twowrites,routed,glider,seam,duplex} from "./record.mjs";
 
 export const controllerModes={
+  twowrites:["Two alternating writes","1000","A Y Z W",0],
+  routed:["Computed destination","11/01","AB / YZ",0],
+  glider:["A pulse on a tape","11/1010","AB / tape",0],
+  seam:["A neighboring write","11/010100","AB / triples",0],
+  duplex:["Up or down","-3","Initial count",2,1],
   fourkey:["Four-bit programs","4111","Hex key",16,8],
   carryscan:["Read, write, return","3","Digit",0],
   walltest:["A fixed counter test","8","Initial Y",0],
@@ -119,6 +125,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  twowrites,routed,glider,seam,duplex,
   fourkey,carryscan,walltest,
   rayread,shuttle,ribbon,mxprogram:mixer,mxloop:mixer,mxalarm:arrival,
   cascade:quad,quadpair:quad,quadrecall:quad,quadlag:quad,quadops:quad,
