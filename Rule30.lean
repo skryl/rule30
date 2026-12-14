@@ -239,3 +239,4 @@ import Rule30.Quad.ShuttleWatch
 import Rule30.CompassBand
 import Rule30.TransitTapPhysical
 import Rule30.WatchRayStore
+import Rule30.CompassFourPeriod
