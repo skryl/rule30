@@ -1,0 +1,68 @@
+import Rule30.PairGate
+
+/-!
+A record first receives a data-dependent write and then serves as
+an addressed pair. Every operation has the same width and duration.
+-/
+namespace Rule30.Rotor.Front.Pair.Dispatch
+
+def load0 : Nat := 0x807da73064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc1939832730
+def load1 : Nat := 0x887da73064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc193983273064e60c9cc1939832730
+def loadEdges : Nat := 0xccccccdb36e600ce60e58d666cd6636e666660ccdbbb33330cd8e66c3b998e5b0d8d6358d8cd63966ccce58d99b359b980e6566ccdb33983999966366566e6363339833980cc033b98d8d8d8e5b0cccee66396cdb35b0ec3966cc3963b3599998e6360ceecccd8e6656363636ccce63966cd66666663b30e60e5599998d665b0d83333996cdb966cdb96ec3b983399836ccdb0db980cecd8d8ccc0e66636359b3566666c395b3330e5b96c396ecd66cd66366556c396ccd666ccdb0db0e666ccec360ce60ce6398e5bbb363363b30e599998e5b0e5bb358d8d66cd5995b0e66666636ccc0db9958ce656ccce60e66396cd8d8d9999999b36cd6c0396c36330e65b0eccd66666c3bb355666663b336e58d59b36363330cc3333b0cd8e59b96333996c395b0
+
+def choose0 : Nat := 0x13983273064e60c9cc0462e1209c475afc909c864b01286048e67c0714262552c431c43a8591b37983ecaf82f1f16a32b89d2aea2fe4f5f889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e22
+def choose1 : Nat := 0x13983273064e60c9cc039140478001d57e79e75c4a08e921b4acf75c1704ae53183d8ee0af3d7bd24d23b3904b4aba8bf93d7e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e2277d20df889df4837e22
+def chooseEdges : Nat := 0xccccccdb36e600ce60e58d666cd6636e666660ccdbbb33330cd8e66c3b998e5b0d8d6358d8cd63966ccce58d99b359b980e6566ccdb33983999966366566e6363339833980cc033b98d8d8d8e5b0cccee66396cdb35b0ec3966cc3963b3599998e6360ceecccd8e6656363636ccce63966cd66666663b30e60e5599998d665b0d83333996cdb966cdb96ec3b983399836ccdb0db980cecd8d8ccc0e66636359b3566666c395b3330e5b96c396ecd66cd66366556c396ccd666ccdb0db0e666ccec360ce60ce6398e5bbb363363b30e599998e5b0e5bb358d8d66cd5995b0e66666636ccc0db9958ce656ccce60e66396cd8d8d9999999b36cd6c0396c36330e65b0eccd66666c3bb355666663b336e58d59b36363330cc33980ce60ce60ccc3996c3958ce
+
+def before0 : Family := ⟨20,86,0xff907fd7f2f6872f5107f47f2ed7f2e7907e5107e47f2e3907df907df872dd7f2da7f2d97f2d6872d5107d3907cf7f2c77f2c6872c3907bf7f2b6872b27f2ad7f2a6872a5107a47f2a39079f8729d7f29a7f2977f29687295107939078f7f28d7f28b90786872851078390783872817f27d7f27687275107747f26f7f26d7f26790765107647f25f9075f8725a7f2597f256872539074d7f2477f24687245107439073f7f23790736872327f22d7f22687225107247f2239071d7f2177f21687215107139070f7f20d7f20b907077f20510703872017f2⟩
+def before1 : Family := ⟨15,63,0x1ff7be4bfc5ef6b3e17b9ef7359e133ba5f72f6c99d92fb17b5ace966cd2f8f7b04cdfdebacd725ee2f5bdeb0bd5a5e9acd0999d2f397a64ccc5e96b3259a1ef43598132f265dacb3de66b2b25d62f29664d2e8d6504c9fde3acc725ce2f1bde2d2e4d6484c8e971cbc326462f096607bc0e5c1ac8099⟩
+def after0 : Family := ⟨21,101,0x1fd03efdb89fe7c4feb27deb713f501f7a7c4fcb27de203eedb89f5c0fbab27dd203ee501f727c4f8327dbf03edcf89ec7c4f5407da593ed101f687c4f3c07d9b713cb81f6564fb13e278993ec301f6080fb03e278193ebe81f5edc4ef3e277593eb8f89dadc4ed3e276593eb101f5280fa8407d3f03e98f89cb40fa56e272a03e92c9f4880fa36e271203e8501f4264fa0c07d0203e7e81f3edc4deb27cea03e74f89b880f9b6e26d593e6901f3280f993e26bf03e5cf89aadc4d4b27ca1f134f01f25c0f91407c8203e40f89a064f8fa07c7b7133cf899c7c4cd6e2669f1332c9f1880f89407c4203e18f898b40f856e262a03e12c9f0880f836e261203e0501f0264f80c07c01f13⟩
+def after1 : Family := ⟨14,75,0x3f9dfa9fd78f3dfca7efdfb61ea9f9e1e5e38f7de77421cfe3361ca9f29dc8870f7c086f9dba9ee21b3debf7ad869e1a5e2661929e4218fe23f78d862a78a7627888860f78085ea775e1cf76a9da2165e18f75e754a750853f84fdd3614a751e145e10213e74ea73884cf72fdcb61278497819844a70fe03f70d842a709e022103dc021⟩
+
+def card (second b : Bool) :=
+  if second then if b then choose1 else choose0
+  else if b then load1 else load0
+
+def edges (second : Bool) := if second then chooseEdges else loadEdges
+
+def pack (s : State) (second b : Bool) := card second b ||| (head s <<< 1477)
+
+def loaded (addr data : Bool) : State := (addr || !data, addr || data)
+def select (addr high low : Bool) := if addr then !high else low
+
+def earlierGroup (addr : Bool) := if addr then before1 else before0
+def laterGroup (addr : Bool) := if addr then after1 else after0
+
+def earlierSpan (addr data : Bool) : Nat :=
+  if addr then 1446 else if data then 1459 else 1440
+def laterSpan (addr data : Bool) : Nat :=
+  if addr then 1446 else if data then 1457 else 1438
+
+def atWrite (addr data g : Bool) := evolve (pack (loaded addr data) true g) 61
+
+def deposit (w : Nat) (b g : Bool) :=
+  (w &&& mask 1402) ||| (g.toNat <<< 1402) ||| (b.toNat <<< 1403) ||| ((w >>> 1404) <<< 1404)
+
+def changed (addr data b g : Bool) := deposit (atWrite addr data false) b g
+
+def LoadOk (addr data : Bool) : Prop :=
+  Route (group (true,addr)) (group (loaded addr data))
+    (1477+span (true,addr)) (span (loaded addr data))
+    (pack (true,addr) false data) loadEdges 1170
+
+def BeforeOk (addr data g : Bool) : Prop :=
+  Route (group (loaded addr data)) (earlierGroup addr)
+    (1477+span (loaded addr data)) (earlierSpan addr data)
+    (pack (loaded addr data) true g) chooseEdges 60
+
+def WriteOk (addr data g : Bool) : Prop :=
+  Route (earlierGroup addr) (laterGroup addr)
+    (earlierSpan addr data) (laterSpan addr data)
+    (evolve (pack (loaded addr data) true g) 60) (chooseEdges >>> 120) 1
+
+def ChooseOk (addr data b g : Bool) : Prop :=
+  Route (laterGroup addr) (group (true, select addr g b))
+    (laterSpan addr data) (span (true,select addr g b))
+    (changed addr data b g) (chooseEdges >>> 122) 1109
+
+end Rule30.Rotor.Front.Pair.Dispatch
