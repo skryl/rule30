@@ -190,3 +190,11 @@ import Rule30.Quad.ParityMediate
 import Rule30.Quad.RisingSchedule
 import Rule30.TwiceBatch
 import Rule30.WatchStaggerCode
+import Rule30.CompassExterior
+import Rule30.CompassLoop
+import Rule30.QuickJumpLayout
+import Rule30.QuickWaveGate
+import Rule30.QuickWaveScan
+import Rule30.FourFan
+import Rule30.JunctionLanguage
+import Rule30.JunctionControl
