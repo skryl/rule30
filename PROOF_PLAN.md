@@ -19,6 +19,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Two-input AND and a persistent NAND output with unrestricted right continuation | [Checked in Lean](Rule30/Carrier.lean) |
 | Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
+| Three rotations of a NAND queue with fixed readers | [Checked in Lean](FEEDBACK.md) for lengths 2 and 3, plus length 4 with an XOR reader |
 | Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
 
 ## 1. Fix the theorem and the source
@@ -105,6 +106,22 @@ $1\mapsto 10$ and returns to phase zero. Lean proves that on any word of
 length $m$, after $j$ passes the logical tape has length $3m2^j$, never
 fires and still determines the entire input. This is a source benchmark.
 Realizing the same behavior in Rule 30 remains open.
+
+### A bounded feedback test
+
+The [NAND queue experiment](FEEDBACK.md) uses shared templates for all
+initial states. In one uninterrupted orbit, a write at one fixed site is
+read back at another and affects a later write. Crossed interventions on
+separate copies check the dependence. Lengths two and three use single
+sites, and length four uses pairs of sites with XOR. Each runs for three
+rotations and fails on at least one input immediately afterward.
+
+Each template uses new initial constants for later truth tables. The next
+test is to remove that dependence on a prescribed number of steps. Seek
+a recoverable state at the next boundary with a reusable update rule.
+The stationary feedback test and the moving register currently use
+different encodings. Even an indefinitely repeating fixed-length loop
+would still leave arbitrary queue growth and phase control open.
 
 ### Transport before rewriting
 

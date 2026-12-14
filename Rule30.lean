@@ -19,3 +19,4 @@ import Rule30.Toffoli
 import Rule30.Nand
 import Rule30.RegisterPower
 import Rule30.Print
+import Rule30.FixedQueue

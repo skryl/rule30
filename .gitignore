@@ -9,3 +9,5 @@ __pycache__/
 /silence
 /wire_fast
 /clock_fast
+/feedback_fast
+/queue_synth

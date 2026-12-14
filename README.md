@@ -39,10 +39,14 @@ register states. Repeated XOR counts modulo four. With one fixed instruction
 block per letter and a test only on the final pair, even recognizing unary
 lengths divisible by three is impossible. This bound is specific to the register.
 
-The next goal is a queue that can read its own previously written bits and
-use them to change future writes. The other constructions below use separate
-encodings. The [research plan](PROOF_PLAN.md) explains what must be proved to
-combine computation and writable memory on a single Rule 30 orbit.
+**Can a bit come back and affect a later write?** In a separate
+[feedback experiment](FEEDBACK.md), two- and three-bit queues do this for
+three rotations on one Rule 30 orbit, with every bit read at a fixed cell.
+A four-bit version uses the XOR of two cells per bit. Lean checks all
+starting states and the effects of flipping a write or a later read in
+diagnostic copies. The templates were fitted to a finite horizon. Each fails
+on the very next update for the all-zero input. The [research plan](PROOF_PLAN.md)
+explains the missing step of keeping the queue working indefinitely.
 
 ## Constructions and research results
 
