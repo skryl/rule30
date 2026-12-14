@@ -11005,6 +11005,7 @@ audit_batch {
 #print axioms HeadWalk.put_bit
 }
 
+audit_batch {
 #print axioms HeadWalk.pattern
 #print axioms HeadWalk.marker
 #print axioms HeadWalk.empty
@@ -11255,6 +11256,9 @@ audit_batch {
 #print axioms Tide.Board.otherVisit
 #print axioms Tide.Board.comparison
 #print axioms Tide.Board.readBit
+}
+
+audit_batch {
 #print axioms Tide.Board.displays
 #print axioms Tide.Board.fits
 #print axioms Tide.Board.freshBit
@@ -11505,6 +11509,8 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Ring.firstReturn
 #print axioms Rotor.Front.Pair.Compass.Ring.returnTime
 #print axioms Rotor.Front.Pair.Compass.Ring.suffixHead
+}
+
 #print axioms Rotor.Front.Pair.Compass.Ring.split
 #print axioms Rotor.Front.Pair.Compass.Ring.heavy
 #print axioms Rotor.Front.Pair.Compass.Ring.weight
