@@ -622,3 +622,16 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms PhaseReader.Memory.Route.Cycle.many
 #print axioms PhaseReader.Memory.Route.Cycle.parallel
 #print axioms PhaseReader.Memory.Route.Cycle.persistent
+#print axioms NandStore.launch
+#print axioms NandStore.Ready.write
+#print axioms NandStore.Ready.edits
+#print axioms NandStore.checkpoint
+#print axioms NandStore.encoded
+#print axioms NandStore.restored_code
+#print axioms NandStore.ordinary
+#print axioms Writeback.write
+#print axioms Writeback.downstream
+#print axioms Writeback.restored
+#print axioms Writeback.two_writes
+#print axioms Writeback.nand_after
+#print axioms Writeback.two_returns

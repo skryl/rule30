@@ -71,3 +71,5 @@ import Rule30.Controlled
 import Rule30.PhaseCompact
 import Rule30.ArithmeticRuler
 import Rule30.Crossing.Parallel
+import Rule30.NandLoad
+import Rule30.WritePair
