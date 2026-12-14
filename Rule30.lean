@@ -274,3 +274,4 @@ import Rule30.Quad.GliderProgram
 import Rule30.TransitSenseGate
 import Rule30.CompassSwitchFeedback
 import Rule30.QuickLibrarySteerTurn
+import Rule30.WatchHeadPipeCounter
