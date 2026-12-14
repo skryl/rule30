@@ -34,3 +34,6 @@ import Rule30.Wake
 import Rule30.ClockLoop
 import Rule30.ClockFour
 import Rule30.ZeroTest
+import Rule30.Arithmetic
+import Rule30.Odometer
+import Rule30.Accumulator

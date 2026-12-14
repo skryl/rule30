@@ -69,6 +69,11 @@ packets, the zero case takes 432 ticks and the positive case takes 444.
 The test uses up the count. The input length determines when to sample.
 A separate layout emits one trit per unit of delay and finishes with zero.
 
+**Can a count be added to another number?** A [register of any chosen
+precision](ACCUMULATOR.md) advances at each poll. At the first scheduled
+zero, its phase is the initial value plus the signed count, modulo the
+register size. The observer decodes the bits at this last poll.
+
 **Does the timing information ever reach a physical gate?** Yes. A
 [four-cell clock](WEIGHTED.md#can-a-rule-30-gate-itself-use-the-timing-difference)
 tracks count parity. The final collision computes its NAND with a trit
@@ -272,6 +277,7 @@ Rows are functions from the integers to bits. The local update is
 | [Weighted](Rule30/Weighted.lean) and [Displacement](Rule30/Displacement.lean) | State-dependent duration, signed accumulation and a decoder recovering both the count and the register. |
 | [Balance](Rule30/Balance.lean) and [Square](Rule30/Square.lean) | Equal counts with two probes or one fixed site, at scheduled ticks. |
 | [OtherAlarm](Rule30/Plan/OtherAlarm.lean), [BlockAction](Rule30/BlockAction.lean) and [QueuePeriod](Rule30/QueuePeriod.lean) | Sliding pair alarms, constraints on exact parallel block updates and the exact periods of ideal NAND queues. |
+| [Arithmetic](Rule30/Arithmetic.lean), [Odometer](Rule30/Odometer.lean) and [Accumulator](Rule30/Accumulator.lean) | Adding a countdown to an arbitrary-precision register and a limit on fixed-width serial arithmetic. |
 | [Countdown](Rule30/Countdown.lean), [Preload](Rule30/Preload.lean) and [ZeroTest](Rule30/ZeroTest.lean) | A destructive zero test, an arbitrary continuation on the same orbit and a unary countdown. |
 | [PhaseGate](Rule30/PhaseGate.lean) | A clock marker and a terminal physical NAND of count parity and a trit predicate. |
 | [Channel](Rule30/Channel.lean) and [PeriodicChannel](Rule30/PeriodicChannel.lean) | Composition with changing register widths, including indefinite execution on a periodic stream. |
