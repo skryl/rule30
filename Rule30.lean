@@ -33,3 +33,4 @@ import Rule30.PhaseGate
 import Rule30.Wake
 import Rule30.ClockLoop
 import Rule30.ClockFour
+import Rule30.ZeroTest

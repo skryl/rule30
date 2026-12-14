@@ -23,6 +23,8 @@ python3 weighted.py square ++--
 This is a **blind counter**. Register state affects the count, and
 an outside reader can recover it. The instructions do not include
 a way to jump to a different program when the count reaches zero.
+A separate [clock and guard](ZERO.md) let the reader consume the count,
+report zero to a new register and execute follow-on instructions.
 
 ## A packet with a variable running time
 
@@ -146,5 +148,5 @@ The marker lets an observer wait for completion without computing $h$.
 Run `python3 weighted.py phase NAB`. [PhaseGate.lean](Rule30/PhaseGate.lean)
 checks arbitrary finite packet lists, including the timing of the first
 high sample. The finite patch works even when both exteriors are
-arbitrary. The NAND is a terminal output. Its reuse as a later command
-and an internal zero test both remain open.
+arbitrary. The NAND is a terminal output. How to reuse this NAND as a later command
+remains open. The [scheduled zero test](ZERO.md) uses a different header.

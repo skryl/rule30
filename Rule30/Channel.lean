@@ -82,7 +82,8 @@ theorem Tape.shift (h : Tape x j u) (same : ∀ i, j-↑(span u)-24 ≤ i → i 
 private theorem Tape.verify_all {size s target n v t : Nat} (h : Tape x j u)
     (last : Has x (j-24) 24 s) (input : Has x (j-24) n v)
     (ok : verifyWidth size s target n v t = true) :
-    (∀ k ≤ t, Tape (run x (12*k)) (j+↑(12*k)) u) ∧
+    (∀ k ≤ t, Tape (run x (12*k)) (j+↑(12*k)) u ∧
+      ∀ i, j-↑(span u)-24 ≤ i → i < j → run x (12*k) (i+↑(12*k)) = x i) ∧
     Has (run x (12*t)) (j+↑(12*t)) size target := by
   induction t generalizing x j n v with
   | zero =>
@@ -98,22 +99,25 @@ private theorem Tape.verify_all {size s target n v t : Nat} (h : Tape x j u)
     have mid := chunk_sound input 4 (by have := ok.1.1; omega)
     rw [show 3*4 = 12 by decide, show j-24+↑(12:Nat) = j+12-24 by omega] at mid
     have same := mid.replace ok.1.1 ok.1.2
-    have moved : Tape (run x 12) (j+12) u := by
-      apply h.shift
+    have moved : ∀ i, j-↑(span u)-24 ≤ i → i < j → run x 12 (i+12) = x i := by
       intro i lo hi
       by_cases far : i < j-24
       · exact h.safe.2 i lo far
       have eq := (same (i-(j-24)).toNat (by omega)).symm.trans (last _ (by omega))
       rwa [show j+12-24+↑(i-(j-24)).toNat = i+12 by omega,
         show j-24+↑(i-(j-24)).toNat = i by omega] at eq
-    obtain ⟨rail,reg⟩ := ih moved same mid ok.2
+    obtain ⟨rail,reg⟩ := ih (h.shift moved) same mid ok.2
     constructor
     · intro k hk
       cases k with
       | zero => simpa [run]
       | succ k =>
         rw [show 12*(k+1) = 12+12*k by omega, run_add, Int.natCast_add, ← Int.add_assoc]
-        exact rail k (by omega)
+        obtain ⟨tape,kept⟩ := rail k (by omega)
+        refine ⟨tape,?_⟩
+        intro i lo hi
+        rw [← Int.add_assoc,kept _ (by omega) (by omega)]
+        exact moved i lo hi
     · rw [show 12*(t+1) = 12+12*t by omega, run_add, Int.natCast_add, ← Int.add_assoc]
       exact reg
 
@@ -132,8 +136,10 @@ instance (c : Token) (src dst : Word) (units : Nat) :
 
 variable {k : Nat}
 
-theorem Ready.next (h : Ready x j src (c::u)) (ok : Fits c src dst k) :
-    Ready (run x (12*k)) (j+↑(12*k)-c.len) dst u := by
+theorem Ready.watch (h : Ready x j src (c::u)) (ok : Fits c src dst k) :
+    Ready (run x (12*k)) (j+↑(12*k)-c.len) dst u ∧
+    ∀ l ≤ k, ∀ i, j-↑c.len-↑(span u)-24 ≤ i → i < j-↑c.len →
+       run x (12*l) (i+↑(12*l)) = x i := by
   obtain ⟨⟨word,tape⟩,reg⟩ := h
   obtain ⟨⟨r,tail⟩,_⟩ := tape.safe
   have input := word.append (m:=src.len) (b:=src.data) (by rw [Int.sub_add_cancel]; exact reg)
@@ -141,7 +147,10 @@ theorem Ready.next (h : Ready x j src (c::u)) (ok : Fits c src dst k) :
     (by rw [show j-↑c.len-24+↑(24:Nat) = j-↑c.len by omega]; exact input)
   obtain ⟨kept,out⟩ := tape.verify_all tail all (ok r)
   rw [show j+↑(12*k)-↑c.len = j-↑c.len+↑(12*k) by omega]
-  exact ⟨kept _ (Nat.le_refl _),out⟩
+  exact ⟨⟨(kept _ (Nat.le_refl _)).1,out⟩,fun l hl => (kept l hl).2⟩
+
+theorem Ready.next (h : Ready x j src (c::u)) (ok : Fits c src dst k) :
+    Ready (run x (12*k)) (j+↑(12*k)-c.len) dst u := (h.watch ok).1
 
 /-- A composable statement about a program fragment with no assumption
 on the right tail and arbitrary unread packets to the left. -/

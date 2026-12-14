@@ -18,6 +18,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Finite lists of all binary Boolean instructions on two bits | [Checked in Lean](REGISTER.md) with a fixed periodic left tail |
 | Arbitrary three-state automata with two raw readout cells | [Checked in Lean](PACKETS.md) with at most five command packets per letter |
 | Signed displacement controlled by a three-state machine | [Checked in Lean](WEIGHTED.md), including one fixed-site equality test at a scheduled tick |
+| Scheduled zero test with an arbitrary packet continuation and a unary countdown | [Checked in Lean](ZERO.md). The test consumes the count. |
 | Physical NAND of elapsed-time parity and the final control state | [Checked in Lean](Rule30/PhaseGate.lean) at a sampled moving marker |
 | Seven clock operations with phase-controlled delay and an indefinite two-speed loop | [Checked in Lean](CLOCKS.md), including single-cell interventions |
 | Equality modulo four, a timed conditional write and reusable clock storage | [Checked in Lean](Rule30/ClockFour.lean) for any list of dwell counts and writes |
@@ -241,6 +242,21 @@ at these boundaries. An unbounded simulation must do more than
 repeat a finite control sequence on these same eight sites. A useful
 next test is whether results in the wake drive new storage or control
 outside that prefix.
+
+### A scheduled zero test
+
+A [27-cell clock](ZERO.md) converts an arrival delay into a trit. The
+same follow-on program is prepared for either result and can consume it
+on the same orbit. A second layout emits a unary countdown. The clock
+itself repeats every 384 ticks while the incoming guard holds. An
+arbitrary count is represented by the number of remaining periods
+before the guard is consumed.
+
+A useful next target is to move the count into writable storage while
+the clock runs. The zero trit should then trigger another operation on
+that storage. Repeating this step would require a fresh guard and a
+way of producing the next schedule from the data. A compiler that
+prepares a finite number of tests still needs a bound at initialization.
 
 ### A counter and two moving copies
 

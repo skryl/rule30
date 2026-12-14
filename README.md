@@ -59,8 +59,13 @@ the unread packets.
 position. Give it a word of pluses and minuses. A three-pass encoding
 tests equality of their counts with two scheduled cell reads. A
 quadratic-size encoding uses just **site 14** at a tick determined by
-input length. Lean proves both tests. The counter has no internal
-instruction for branching on zero.
+input length. Lean proves both tests.
+
+**Can a later instruction use a zero test?** Yes. A [scheduled zero test](ZERO.md)
+converts a delay into a fresh trit. With one fixed pair of follow-on
+packets, the zero case takes 432 ticks and the positive case takes 444.
+The test uses up the count. The input length determines when to sample.
+A separate layout emits one trit per unit of delay and finishes with zero.
 
 **Does the timing information ever reach a physical gate?** Yes. A
 [four-cell clock](WEIGHTED.md#can-a-rule-30-gate-itself-use-the-timing-difference)
@@ -265,6 +270,7 @@ Rows are functions from the integers to bits. The local update is
 | [Weighted](Rule30/Weighted.lean) and [Displacement](Rule30/Displacement.lean) | State-dependent duration, signed accumulation and a decoder recovering both the count and the register. |
 | [Balance](Rule30/Balance.lean) and [Square](Rule30/Square.lean) | Equal counts with two probes or one fixed site, at scheduled ticks. |
 | [OtherAlarm](Rule30/Plan/OtherAlarm.lean), [BlockAction](Rule30/BlockAction.lean) and [QueuePeriod](Rule30/QueuePeriod.lean) | Sliding pair alarms, constraints on exact parallel block updates and the exact periods of ideal NAND queues. |
+| [Countdown](Rule30/Countdown.lean), [Preload](Rule30/Preload.lean) and [ZeroTest](Rule30/ZeroTest.lean) | A destructive zero test, an arbitrary continuation on the same orbit and a unary countdown. |
 | [PhaseGate](Rule30/PhaseGate.lean) | A clock marker and a terminal physical NAND of count parity and a trit predicate. |
 | [Channel](Rule30/Channel.lean) and [PeriodicChannel](Rule30/PeriodicChannel.lean) | Composition with changing register widths, including indefinite execution on a periodic stream. |
 | [PhaseLatch](Rule30/PhaseLatch.lean) and [ClockLoop](Rule30/ClockLoop.lean) | Parity-dependent delay, trit transfer, self-timed repeating control and single-site interventions. |

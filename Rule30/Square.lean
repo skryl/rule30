@@ -22,7 +22,7 @@ def duration : List Op → Q → Nat
   | [], _ => 0
   | c::cs, q => 12*units c q + duration cs (act c q)
 
-private theorem append (u v : List Op) (q : Q) :
+theorem append (u v : List Op) (q : Q) :
     finish (u++v) q = finish v (finish u q) ∧
     duration (u++v) q = duration u q + duration v (finish u q) ∧
     cells (u++v) = cells u + cells v := by
