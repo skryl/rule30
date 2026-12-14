@@ -286,3 +286,4 @@ import Rule30.CompassProbeNand
 import Rule30.Quad.GliderDelayRun
 import Rule30.TransitWestNand
 import Rule30.QuickLibraryPulseEncoding
+import Rule30.CompassBorrowRead
