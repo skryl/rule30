@@ -283,3 +283,4 @@ import Rule30.Quad.GliderReads
 import Rule30.QuickLibrarySteerRead
 import Rule30.ForwardBorrow
 import Rule30.CompassProbeNand
+import Rule30.Quad.GliderDelayRun
