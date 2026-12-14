@@ -297,3 +297,4 @@ import Rule30.WatchHeadSplitExample
 import Rule30.CompassPulseEncoding
 import Rule30.QuickLibraryPulseLoopArchive
 import Rule30.WatchHeadBalancesDecode
+import Rule30.ForwardReach
