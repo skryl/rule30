@@ -20,7 +20,7 @@
   pdftitle={A two-bit computer in Rule 30},pdfauthor={Rule 30 Lab},
   pdfsubject={Programs, feedback, finite formulas and an unbounded counter}}
 \newcommand{\repo}{https://github.com/skryl/rule30}
-\newcommand{\rev}{78c1d50585766bea0a03b88d1a6896bb98375085}
+\newcommand{\rev}{1205851d8cc546f7ddc8695a34aa09c2984818a2}
 \newcommand{\site}{https://rule30.computer/}
 \newcommand{\code}[1]{{\ttfamily #1}}
 \newcommand{\source}[2]{\href{\repo/blob/\rev/Rule30/#1.lean}{\code{#2}}}
@@ -37,9 +37,9 @@
 \newcommand{\footfield}[1]{\scriptsize\color{graytext}\ttfamily #1}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footfield{RULE 30 LAB\ \ / \ \ TECHNICAL PAPER 01}}
-\fancyhead[R]{\footfield{14 DEC 2026\ \ / \ \ v2.0}}
+\fancyhead[R]{\footfield{14 DEC 2026\ \ / \ \ v2.1}}
 \fancyfoot[L]{\footfield{\href{\site}{rule30.computer/}}}
-\fancyfoot[R]{\footfield{RULE 30\quad\thepage\ / 20}}
+\fancyfoot[R]{\footfield{RULE 30\quad\thepage\ / 22}}
 \renewcommand{\headrulewidth}{.45pt}
 \renewcommand{\arraystretch}{1.25}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.1}
@@ -68,10 +68,10 @@ The worked example executes 56 instructions in 316 ticks. A reader samples one b
 {\small\hyperlink{sec03}{Instructions, p.\ 4}\quad
 \hyperlink{sec08}{Feedback, p.\ 9}\quad \hyperlink{sec12}{Arithmetic, p.\ 13}\quad
 \hyperlink{sec16}{Formulas, p.\ 17}\quad \hyperlink{sec17}{Counter, p.\ 18}\quad
-\hyperlink{sec19}{Open steps, p.\ 20}\par}
+\hyperlink{sec19}{Memory, pp.\ 20--21}\quad \hyperlink{sec21}{Open steps, p.\ 22}\par}
 \evidence{\href{\site}{Run the simulator}\quad $\cdot$ \quad
 \href{\site rule30-demo.mp4}{Watch the recording}\quad $\cdot$ \quad
-\href{\repo/tree/\rev}{Inspect the proofs at \code{78c1d50}}}
+\href{\repo/tree/\rev}{Inspect the proofs at \code{1205851}}}
 
 \chapter{01}{PHYSICAL MODEL}{Eight cells hold two bits}
 A configuration $x_t$ assigns one bit to every integer site at tick $t$. The next row is computed in parallel. Each site uses its left neighbor, itself and its right neighbor.
@@ -235,7 +235,7 @@ Fix one universal source machine $U$. Seek two fixed periodic backgrounds, an ef
 where $F$ denotes one Rule 30 step. The project reduces cyclic tag computation to padded whole-tape passes. It still needs a concrete Rule 30 representation, a computable clock, a full decoder and an invariant ruling out premature reports at every tick. The planned universal source theorem is external to this Lean development.
 
 \sectiontitle{Reproduce and follow the research}
-Check out \href{\repo/tree/\rev}{revision \code{78c1d50}}, use the pinned Lean 4.19.0 toolchain and install the Python requirements. Run \code{make check} for proofs and reference tests, then \code{make site-browser} with Node, Playwright and Chromium for the browser replay. See the \href{\repo/blob/\rev/PROOF_PLAN.md}{proof plan and source references} and \href{https://arxiv.org/abs/0906.3248}{Cook's Rule 110 comparison}.
+Check out \href{\repo/tree/\rev}{revision \code{1205851}}, use the pinned Lean 4.19.0 toolchain and install the Python requirements. Run \code{make check} for proofs and reference tests, then \code{make site-browser} with Node, Playwright and Chromium for the browser replay. See the \href{\repo/blob/\rev/PROOF_PLAN.md}{proof plan and source references} and \href{https://arxiv.org/abs/0906.3248}{Cook's Rule 110 comparison}.
 \evidence{\source{Nand}{Nand.output}\quad
 \source{Plan/Pass}{Construction.correct}\quad\href{\site\#proof}{Live proof checklist}}
 \chapter{07}{FEEDBACK EXPERIMENT}{Does a written bit come back?}
@@ -586,7 +586,87 @@ Allow sixteen more ticks per column up to column 34,860. The proof finds 4,116 c
 \evidence{\source{RoutingLoad}{Triple.execute}\quad\source{ClockTiles}{ClockTiles.parallel}\quad
 \source{Lookup}{Lookup.lookup}\quad\runlab{lookup}{Edit a truth table}}
 
-\chapter{19}{RESEARCH PLAN}{What would prove universality?}
+\chapter{19}{MEMORY}{A write chooses the next address}
+Each of two banks $X$ and $Y$ holds two bits. A clock bit $S$ alternates between the two cells in $X$. The value just written to $X$ picks the cell to change in $Y$ on the next round. A separate bit $R$ reads the new value.
+
+\sectiontitle{Encode six independent bits}
+At ticks $t$ divisible by 4,096, read to the right starting at physical site $t$. The first six cells are
+\[
+ R\quad Y_0\quad Y_1\quad X_0\quad X_1\quad S.
+\]
+The next 44 cells encode \code{e3e2d4aba52} in hexadecimal, lowest bit first. All sites farther right are zero. Sites to the left are free. After 4,096 ticks the same program returns with the new six bits. Using values from the start of a round, let $h=X_{1-S}$. The two simultaneous bank operations are
+\[
+ X_S\gets 1-X_S,\qquad Y_h\gets 1-Y_h .
+\]
+The other cell in each bank keeps its value. The clock bit inverts. As a result, the next $h$ is exactly the $X$ cell just updated. There is no external address calculation.
+
+\sectiontitle{Trace four writes}
+Start all six bits at zero. Each row shows the values just after the writes. The last column samples the same moving register $R$ another 3,404 ticks later.
+
+\begin{center}
+\begin{tabular}{r cc cc c c}
+\toprule
+Tick & Change & $X_0X_1$ & Change & $Y_0Y_1$ & $R$ & Later $R$\\
+\midrule
+4,096 & $X_0$ & \code{10} & $Y_0$ & \code{10} & 1 & 0\\
+8,192 & $X_1$ & \code{11} & $Y_1$ & \code{11} & 1 & 0\\
+12,288 & $X_0$ & \code{01} & $Y_1$ & \code{10} & 1 & 1\\
+16,384 & $X_1$ & \code{00} & $Y_0$ & \code{00} & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The read combines $R$ with the selected $Y$ bit by XOR. At tick 11,596 the value of $R$ has changed because $Y_1$ became 1. The next write clears $Y_1$, so the next read keeps $R$ intact. The \notes{TWO_BANKS}{construction} gives the full update of $R$ between boundaries.
+
+\aside{\textbf{Test the dependence.} In a separate copy, flip only $X_0$ after tick 4,096. The next write goes to $Y_0$ and the pair becomes \code{00}. Flipping $X_1$ at that instant leaves the destination unchanged. Lean checks both alternatives for every starting assignment and every round.}
+
+The operation repeats indefinitely. Information passes from $X$ to $Y$ to $R$. The six state bits return after eight rounds or sooner. This circuit alone has no room for a growing tape.
+\evidence{\source{TwoBanksRead}{TwoBanks.route}\quad\source{TwoBanksRead}{TwoBanks.persistent}\quad
+\href{\site\#circuits?demo=storage\&mode=banks\&t=8192}{Compare the writes}}
+
+\chapter{20}{MEMORY}{A pass through a tape of pairs}
+A different layout gives each write its own pair of independently chosen data bits. Each output becomes the control for the next pair. The length of the tape can be any finite number. The left background has period 2,961 and the right background is blank for every input.
+
+\sectiontitle{Follow one destination}
+The control occupies six cells \code{U111V1}. Starting from site zero at tick zero, call the cells at sites $t-42$ and $t-38$ the next destination. At tick 5 they contain the preloaded bits $A$ and $B$. At tick 28 they contain the result $C$ and $D$. The control determines the new pair.
+
+\begin{center}
+\begin{tabular}{c c c l}
+\toprule
+$UV$ & $C$ & $D$ & Operation\\
+\midrule
+\code{00}, \code{10} & $A$ & $B$ & Retain both cells\\
+\code{01} & $A$ & $1-B$ & Flip the second cell\\
+\code{11} & $A\oplus B$ & $B$ & If $B=1$, flip the first cell\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At tick 28 the control is \code{C111D1} starting at site $-14$. The next round begins here, 14 sites to the left of the first. Three ticks later site $-11$ shows $C\oplus D$. The rest of the program is ready for the next visit regardless of which branch the circuit took.
+
+\sectiontitle{How the first write changes the second}
+Start with control \code{11} and load pairs \code{01} and \code{11}. Compare the actual run with a diagnostic copy that changes the first output bit at site $-14$ just after tick 28.
+
+\begin{center}
+\begin{tabular}{r l cc}
+\toprule
+Tick & Observation & Ordinary & Diagnostic\\
+\midrule
+5 & First preload & \code{01} & \code{01}\\
+28 & First output, before any edit & \code{11} & \code{11}\\
+31 & XOR of the control bits & 0 & 1\\
+33 & Second preload & \code{11} & \code{11}\\
+56 & Second output & \code{01} & \code{10}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second preload survives unchanged in both runs. Only the choice of destination differs. The \notes{ROUTED_TAPE}{compiler} works backward through the tape, one 42-cell block per pair. Its input consists solely of the requested preloads. The two starting control bits are independent.
+
+\aside{\textbf{Why a second pass matters.} With very large gaps, one can observe all inputs simultaneously, and all outputs together 23 ticks later. Waiting for an exact return brings back the original inputs. A new pass must instead start with the data produced by the earlier writes.}
+\evidence{\source{Crossing/BankPass}{Banks.address}\quad\source{Crossing/BankCarry}{Banks.long\_link}\quad
+\notes{BANK_SNAPSHOTS}{Simultaneous reads}\quad\href{\site\#circuits?demo=storage\&mode=tape\&t=56}{Follow the tape}}
+
+
+\chapter{21}{RESEARCH PLAN}{What would prove universality?}
 Rule 30 already supports finite programs, indefinite loops and unboundedly many recurring counter positions. These results concern several different initial layouts. To reach the goal on page 7 we need one construction with a common interface throughout an unbounded computation.
 
 \sectiontitle{Verifying a witness versus finding one}
@@ -604,7 +684,7 @@ A cyclic tag program repeatedly deletes its first bit. On 1 it appends the word 
 \item \textbf{Checked.} A pass over the original queue can collect the new word in order. Padding preserves the real symbols and the marked event.
 \item \textbf{Open.} Encode those passes physically. A later pass must read its predecessor's output, with room to grow and with the correct instruction phase.
 \item \textbf{Open.} Restore the interface after each silent pass. Prove this for every length and give a decoder and a positive clock.
-\item \textbf{Open.} Detect a marked event at a fixed interval. Prove silence at every earlier tick. The single-cell alarms 0 and 1 and the pair 11 already have decidable reachability on periodic tails.
+\item \textbf{Open.} Detect a marked event at a fixed interval. Prove silence at every earlier tick. A \notes{TRIT_LATCH}{stationary alarm} already works for any three-state automaton. Its extension to a growing queue remains open.
 \item \textbf{Open.} Instantiate the Lean reduction and match its marking convention to a fixed universal source program from the external universality theorem.
 \end{enumerate}
 

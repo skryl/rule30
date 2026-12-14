@@ -3,7 +3,7 @@
 **[Run the simulator](https://rule30.computer/)** ·
 **[Explore the circuits](https://rule30.computer/#circuits)** ·
 **[Watch the recording](https://rule30.computer/rule30-demo.mp4)** ·
-**[Whitepaper (20-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
+**[Whitepaper (22-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
 **[Offline lab (ZIP)](https://rule30.computer/rule30-lab.zip)**
 
 One row of black and white cells spells **RULE 30** in 56 instructions.
@@ -21,13 +21,30 @@ feeds the answer back into the row.
 
 ## Latest findings
 
-**Rule 30 can evaluate any finite Boolean formula. Turing universality remains open.**
-The circuits below start from different rows. Each ordinary run evolves
-without external control. The diagnostic copies let you change a cell and
-see which later outputs depend on it.
+**A bit written by Rule 30 can choose the next write. Turing universality is still open.**
+In [two banks of memory](TWO_BANKS.md), the machine flips one cell in X.
+That new bit chooses which cell of Y to flip next. A third register
+reads the new Y value. The machine repeats this process indefinitely
+from one initial row.
+
+[Watch the second write](https://rule30.computer/#circuits?demo=storage&mode=banks&t=8192).
+X0 became 1 at tick 4,096, so the second write goes to Y1. Click
+**Flip one cell** to see what would have happened if X0 had been 0.
+At tick 8,192 the same two Y cells hold `00` instead of `11`. This edit
+is a diagnostic comparison. The original run uses only Rule 30.
+
+Each row below is a separate construction. The [proof plan](PROOF_PLAN.md)
+asks how a single row can combine them. The small banks return to their
+starting state within eight rounds. The tape can have arbitrarily many
+pairs, but the next pass still needs to use the values just written.
 
 | Result | Try it in the simulator | Construction and proof |
 | --- | --- | --- |
+| The last X write selects the next Y write. A readout then uses just that Y cell. | [Trace four rounds](https://rule30.computer/#circuits?demo=storage&mode=banks&t=8192) | [Two banks](TWO_BANKS.md) |
+| Each output controls a change to the next independently loaded pair, for a tape of any finite length. | [Follow five pairs](https://rule30.computer/#circuits?demo=storage&mode=tape&t=56) | [Routed tape](ROUTED_TAPE.md) · [Simultaneous storage](BANK_SNAPSHOTS.md) |
+| Two vectors have `k` joint ones. A fixed station receives `data[k]` from an independent array. | [Count to an address](https://rule30.computer/#circuits?demo=storage&mode=dot&t=53146) | [Timing and lookup](COLLISION_DOT.md) |
+| Any three-state automaton can drive an eight-cell detector. Acceptance causes a signal every 17 ticks forever. Rejection leaves it silent at every tick. | [Watch the alarm](https://rule30.computer/#circuits?demo=storage&mode=alarm&t=885) | [Stationary detector](TRIT_LATCH.md) |
+| A signal travels for 1,293 ticks to a second register. More signals follow every 52 ticks. The receiver combines each bit with its old value. | [Receive an XOR](https://rule30.computer/#circuits?demo=storage&mode=flow&t=4482) | [Recurrent write](RECURRENT.md) |
 | One command changes in a diagnostic copy. It returns on the next pass with every other command intact. | [Compare the two runs](https://rule30.computer/#circuits?demo=storage&mode=store&word=11111%2F2&flip=1&t=8198) | [NAND store](NAND_STORE.md) · [Lean](Rule30/NandRewrite.lean) |
 | A compiler places constants and copies of the inputs in one row. One cell reports the formula's value at a predetermined tick. | [Step through the five-state switch](https://rule30.computer/#circuits?demo=programs&mode=five&word=B&t=1028) | [Formula compiler](FIVE_PULSE.md) · [Lean](Rule30/FiveFormula.lean) |
 | One changed cell on a repeating background starts an unbounded counter. Each digit controls a carry and is revisited infinitely often. | [Follow the first eight launches](https://rule30.computer/#circuits?demo=programs&mode=digits&word=8&t=3072) | [Counter](RULER.md) · [Lean](Rule30/RulerCarry.lean) |
@@ -48,12 +65,11 @@ runtime. [Its answer reappears](https://rule30.computer/#circuits?demo=storage&m
 time. A [signed register](PHASE_MEMORY.md) represents every integer. It
 advances by one every 384 ticks and can [cross zero](https://rule30.computer/#circuits?demo=storage&mode=signed&word=-3&t=1152).
 
-The [proof plan](PROOF_PLAN.md) targets the same standard as Rule 110,
-with a finite input between fixed periodic backgrounds. We still need to
-connect decisions to **unbounded writable memory** on one evolving row.
-The counter follows a fixed schedule. The branch loop carries one changing
-bit. Neither construction yet lets a program choose which growing data to
-rewrite and reread.
+The goal is the same standard as Rule 110. Put a finite input between
+fixed periodic backgrounds and let a single orbit run for as long as
+the computation takes. The main missing step is to **reuse an updated
+tape and let it grow**. A fixed detector also has to report exactly
+when this running computation reaches its marked event.
 
 <details>
 <summary>More circuits to try</summary>
@@ -68,6 +84,11 @@ rewrite and reread.
 | [Gate memory](https://rule30.computer/#circuits?demo=wake) | [Inspect five stored bits](https://rule30.computer/#circuits?demo=wake&bits=1101&k=2&t=1102) |
 | [Clock control](https://rule30.computer/#circuits?demo=clocks) | [Test and continue](https://rule30.computer/#circuits?demo=clocks&mode=zero&word=%2B%2B&t=3552) · [Flip a memory bit](https://rule30.computer/#circuits?demo=clocks&mode=memory&flip=1&t=2688) |
 | [Readback](https://rule30.computer/#circuits?demo=storage&mode=store) | [Two stored bits](https://rule30.computer/#circuits?demo=storage&mode=reread&word=3&state=1&t=9221) · [Returning pair](https://rule30.computer/#circuits?demo=storage&mode=bank&word=10&flip=1&t=32) · [Four-cell actions](https://rule30.computer/#circuits?demo=storage&mode=actions&state=5&t=271666) |
+| [Addressing](SELECTIVE.md) | [16 gates choose an address](https://rule30.computer/#circuits?demo=storage&mode=address&t=16384) · [Register handoff](https://rule30.computer/#circuits?demo=storage&mode=send&t=31) |
+| [NOR circuits](NOR_HANDOFF.md) | [Read a write twice](https://rule30.computer/#circuits?demo=storage&mode=nor&t=4038) · [Select a command](https://rule30.computer/#circuits?demo=storage&mode=choice&t=2152) · [Redirect the next pair](https://rule30.computer/#circuits?demo=storage&mode=relay&t=819) |
+| [Array lookup](COLLISION_MEMORY.md) | [Find a shared bit](https://rule30.computer/#circuits?demo=storage&mode=collision&t=996) · [Select data at the first match](https://rule30.computer/#circuits?demo=storage&mode=match&t=2590) |
+| [Arithmetic](COUPLED.md) | [4,096 two-register instructions](https://rule30.computer/#circuits?demo=storage&mode=coupled&t=3072) · [Eight-cell sequencer](https://rule30.computer/#circuits?demo=storage&mode=sequence&t=6) |
+| [Growing registers](TAPPED.md) | [A zero branch at every depth](https://rule30.computer/#circuits?demo=storage&mode=scale&t=384) · [Three simultaneous copies](https://rule30.computer/#circuits?demo=storage&mode=archive&t=68) |
 | [Programs](https://rule30.computer/#circuits?demo=programs) | [Edit a four-input truth table](https://rule30.computer/#circuits?demo=programs&mode=lookup&word=6996&state=7&t=551890) · [Trace a returned write](https://rule30.computer/#circuits?demo=programs&mode=forward&flip=1&t=624) |
 
 A flip is a diagnostic intervention. Compare it with the unedited run to see
@@ -399,6 +420,13 @@ Rows are functions from the integers to bits. The local update is
 | [Boundary](Rule30/Plan/Boundary.lean) | Two finite temporal traces suffice to replace any right exterior on the required output window. Lean verifies how to generate every trace class and force a new left bit. |
 | [Growth](Rule30/Plan/Growth.lean) | A three-instruction source program doubles its logical tape each pass while preserving all input information. A Rule 30 implementation remains open. |
 | [Wire](Rule30/Wire.lean), [WireTiles](Rule30/WireTiles.lean) and [WireEncoding](Rule30/WireEncoding.lean) | A ternary shift, exact continuous detectors, message initialization, preservation of the entire tape, and a time bound for every fixed detector on this channel. |
+| [Two memory banks](Rule30/TwoBanksRead.lean) and [computed addresses](Rule30/AddressRead.lean) | Exactly one cell per bank changes. A later read depends on the selected cell. Changing the last X write redirects the next Y write. |
+| [Routed pairs](Rule30/Crossing/BankPass.lean) and [long links](Rule30/Crossing/BankCarry.lean) | Any finite sequence of independent preloads on common periodic tails. A single changed output can affect all subsequent pairs. |
+| [Delayed write](Rule30/RecurrentFlow.lean) and [NOR routing](Rule30/NorDestination.lean) | Recurring transfer between registers and selection of a destination by a computed gate on a separate single-cell seed. |
+| [Computed index](Rule30/CollisionDot.lean) and [first match](Rule30/CollisionMemory.lean) | An input-dependent address routes the selected bit to a stationary gate. |
+| [Stationary alarm](Rule30/TritProgram.lean) | Exact set of alarm times for every three-state binary automaton, including silence throughout a rejected run. |
+| [Two-register programs](Rule30/Coupled.lean) and [sequencer](Rule30/Sequencer.lean) | Conditional arithmetic, a physical carry and a separate eight-cell program visiting every four-bit state. |
+| [Deep registers](Rule30/TappedCPU.lean) and [copies](Rule30/ArchiveMemory.lean) | A conditional operation at every depth of the counter. On another orbit, arbitrarily many copies simultaneously retain a finite word. |
 | [NAND commands](Rule30/NandRewrite.lean) and [loading](Rule30/NandLoad.lean) | Readback after any finite sequence of diagnostic rewrites, with arbitrary waits between passes. |
 | [Two writes](Rule30/RulerReturn.lean) and [arithmetic control](Rule30/ArithmeticRuler.lean) | A physical gate at every digit and a recurring control supplied by a polynomial zero test. |
 | [Signed memory](Rule30/PhaseMemory.lean) and [continuation](Rule30/PhaseBranch.lean) | Exact integer increments and a common arrival time for a gate testing nonnegative sums. |
