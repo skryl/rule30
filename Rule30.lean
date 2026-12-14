@@ -326,3 +326,4 @@ import Rule30.TransitRelayTransfer
 import Rule30.Quad.GliderChoiceDrift
 import Rule30.CompassSweepEncoding
 import Rule30.WatchHeadFeedRepeat
+import Rule30.ForwardBroadcast
