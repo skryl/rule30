@@ -96,6 +96,12 @@ python3 wire_machine_search.py all
 python3 relay.py trit swap01 swap12 swap12 swap01 swap12
 ```
 
+**[Moving registers](MOVING.md).** A five-cell register supports two
+different instructions, giving eight reversible transformations. Two
+other encodings load three independent bits. One shows the sum and carry
+of a half-adder. The other applies a Toffoli gate every four ticks,
+flipping the target if both controls are 1. The controls stay fixed.
+
 **[Two copies from a finite seed](COUNTER.md).** A single 1 on a blank
 background generates clocks with unbounded periods at its left edge.
 They form a counter of any requested precision. Lean verifies a finite

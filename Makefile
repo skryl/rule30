@@ -5,9 +5,9 @@ PYTHON ?= python3
 
 .PHONY: all test proofs check sweep bench replay
 
-all: wire_machine_fast queue_synth feedback_fast fast pass_fast exterior silence wire_fast clock_fast
+all: moving_fast wire_machine_fast queue_synth feedback_fast fast pass_fast exterior silence wire_fast clock_fast
 
-wire_machine_fast fast pass_fast silence wire_fast clock_fast feedback_fast queue_synth: %: %.cpp simd.hpp
+moving_fast wire_machine_fast fast pass_fast silence wire_fast clock_fast feedback_fast queue_synth: %: %.cpp simd.hpp
 	$(CXX) $(CXXFLAGS) $(OPENMP) $< -o $@
 
 exterior: exterior.cpp
