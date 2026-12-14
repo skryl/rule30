@@ -131,3 +131,9 @@ import Rule30.TappedSingle
 import Rule30.CaptureLoops
 import Rule30.RetainDemo
 import Rule30.MarkerBitTrack
+import Rule30.SensorWords
+import Rule30.FreshDemo
+import Rule30.WatchedTable
+import Rule30.RecurrentCoupleCausal
+import Rule30.PacketWindow
+import Rule30.Crossing.EchoOrbit
