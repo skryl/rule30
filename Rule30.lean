@@ -232,3 +232,7 @@ import Rule30.QuickLifetimeSampleInput
 import Rule30.WatchVaultDecisive
 import Rule30.Twin
 import Rule30.CompassSingle
+import Rule30.QuickMixerCode
+import Rule30.QuickMixerDelay
+import Rule30.TwinRelay
+import Rule30.Quad.ShuttleWatch
