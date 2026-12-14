@@ -345,3 +345,4 @@ import Rule30.QuickLibraryCourierBand
 import Rule30.TransitRouterRoute
 import Rule30.ForwardRegister
 import Rule30.WatchHeadWalkPair
+import Rule30.CompassQueueMarked
