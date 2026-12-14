@@ -62,7 +62,63 @@ def quad_left(ops, count):
 
 
 @cache
+def shuttle_wall():
+    import quad_shuttle as q
+    n = 3*q.PERIOD + 1
+    return f"{q.controller(3):0{n}b}"[::-1]
+
+
+@cache
 def expected(mode, word, state):
+    if mode == "rayread":
+        import watch_ray
+        pair = tuple(map(int, word.split("/")))
+        r = watch_ray.reader(*pair)
+        k = pair[state]
+        start = -r.deadline(k)-60-600
+        west = r.rail(k, r.origin(k)+1-start)
+        return Row("".join(map(str, west[::-1]))+f"{r.initial:b}"[::-1], start)
+    if mode == "shuttle":
+        import quad_shuttle as q
+        left = shuttle_wall()
+        return Row(left+f"{q.word(*map(int,word)):b}"[::-1], 1-len(left))
+    if mode == "ribbon":
+        import compass_ribbon as r
+        from compass import stock
+        raw, mem, sign = (word.split("/")+["","0"])[:3]
+        mode = "bare" if not mem else ("negative" if sign=="1" else "positive")
+        _, d, n = r.layout(mode, 0)
+        assert n == len(mem)
+        def bed(j):
+            return stock(j-94)
+        body = [bed(j) for j in range(d+1)]
+        body[0], body[1], body[d] = map(int, raw)
+        mask = {"bare": 0, "positive": 38625, "negative": 75489}[mode]
+        for i in range(18):
+            body[d-18+i] ^= (mask >> i) & 1
+        return Row(mem+"".join(map(str, body)), -n,
+                   "".join(str(bed(-n-1-i)) for i in range(101)),
+                   "".join(str(bed(d+1+i)) for i in range(101)))
+    if mode in {"mxprogram","mxloop","mxalarm"}:
+        import quick_mixer as mixer
+        if mode == "mxprogram":
+            ops, bits = word.split("/")
+            names = {op[0].upper():op for op in mixer.PAIRS}
+            end = 30+54*len(ops)+256
+            west = mixer.left_finite([names[c] for c in ops], end+601)
+        else:
+            bits = word
+            end = 4097 if mode=="mxalarm" else 30+108*6
+            west = mixer.left_cycle(["sample","emit"], end+601)
+        if mode == "mxalarm":
+            from quick_arrival import SITES
+            source = (Path(__file__).resolve().parents[1]/"Rule30"/"QuickMixerDelay.lean").read_text()
+            raw = int(source.split("def base := ")[1].splitlines()[0],0)
+            if int(word)<29:
+                raw ^= 1 << (SITES[int(word)]-1)
+        else:
+            raw = mixer.row([], *map(int,bits), 1)
+        return Row("".join(map(str, west[::-1]))+f"{raw:b}"[::-1], 1-len(west))
     if mode in ("quadops", "quadlag", "quadrecall", "quadpair", "cascade"):
         import quad_command as q
         import quad_command_recall as recall

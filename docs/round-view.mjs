@@ -1,7 +1,9 @@
 // Gate schedules hold sample times. Only show an operand or result once
 // playback has passed the cell that supplies it.
-export const rounds=new Set(["vault","speednand","sampler","cues","journey","lasting"]);
+export const rounds=new Set(["shuttle","rayread","ribbon","mxprogram","mxloop","mxalarm",
+  "vault","speednand","sampler","cues","journey","lasting"]);
 function schedule(s){
+  if(s.schedule)return s.schedule;
   const {events}=s;
   switch(s.mode){
     case "vault":case "speednand":{
@@ -64,12 +66,12 @@ export function roundPanel(s){
 
 export function updateRound(panel,s,t){
   const steps=cache.get(s),idx=s.index(t);
-  const i=Math.max(0,steps.findIndex(e=>e.after>=t));
+  const next=steps.findIndex(e=>e.after>=t),i=next<0?steps.length-1:next;
   const key=i+"/"+idx+(s.flip&&t>s.edit[0]?"+":"");
   if(panel.firstElementChild.dataset.round===key)return;
   panel.firstElementChild.dataset.round=key;
   const step=steps[i],base=Math.max(0,i-11);
-  panel.querySelector(".round-clock").textContent=(s.signs?"Sample ":"Round ")+(i+1)+" / "+steps.length;
+  panel.querySelector(".round-clock").textContent=(s.signs?"Sample ":s.schedule?"Step ":"Round ")+(i+1)+" / "+steps.length;
   panel.querySelectorAll(".round-list button").forEach((b,j)=>{
     const {tag,after,result,t:start}=steps[j+base],seen=t>=after;
     b.dataset.pass=String(after);
@@ -84,6 +86,6 @@ export function updateRound(panel,s,t){
       s.mode==="cues"?(seen?"+"+(after-start):"·"):"t "+after;
   });
   const parts=step.reads.filter(([tick])=>tick<=t).map(([,text])=>text);
-  if(t>=step.after&&!s.signs)parts.push("Stored "+step.result);
+  if(t>=step.after&&!s.signs)parts.push((s.schedule?"Result ":"Stored ")+step.result);
   panel.querySelector(".round-detail").textContent=parts.join("    /    ")||"Waiting for the first sample";
 }

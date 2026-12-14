@@ -1153,6 +1153,55 @@ assert.throws(()=>storageRun(null,{mode:"cascade",word:"10",flip:true}));
   }
 }
 
+// These six circuits have independent physical seeds and native replays.
+for(const word of ["1/3","0/2","2/4"]){
+  const [left,right]=[0,1].map(state=>replayStorage({mode:"rayread",word,state}));
+  assert.equal(left.ray.common,right.ray.common);
+  assert.equal(left.ray.depth,right.ray.depth);
+  assert.notEqual(left.cell(left.ray.loaded,left.ray.site),right.cell(right.ray.loaded,right.ray.site));
+  assert.notEqual(left.ray.first===null,right.ray.first===null);
+  for(const s of [left,right])assert.equal(s.end,s.ray.first??s.ray.locked);
+  if(word==="1/3"){
+    assert.deepEqual([left.ray.common,left.ray.depth,left.ray.first,right.ray.locked],[156,123,60083,61638]);
+  }
+}
+for(let k=0;k<16;k++)for(const flip of [false,true]){
+  const word=k.toString(2).padStart(4,"0"),[p,q,a,b]=[...word].map(Number);
+  const s=replayStorage({mode:"shuttle",word,flip});
+  const choose=(1-(p|q))^Number(flip);
+  assert.equal(s.shuttle.choice,choose);
+  assert.equal(s.cell(choose?3081:2270,1),1-(choose?b:a));
+}
+for(let k=0;k<8;k++){
+  const input=k.toString(2).padStart(3,"0"),[c,a,b]=[...input].map(Number);
+  for(const mem of ["","00","01","10","11"])for(const sign of mem?[0,1]:[0]){
+    const word=input+(mem?"/"+mem:"")+(sign?"/1":"");
+    for(const flip of [false,true]){
+      const s=replayStorage({mode:"ribbon",word,flip}),{t,d,out}=s.ribbon;
+      assert.equal(out,c^(a&(b^sign^Number(flip))));
+      assert.equal(s.read(t,t-mem.length,mem.length+2),mem+out+a);
+      if(!mem)assert.equal(s.cell(t,t+d),b^Number(flip));
+    }
+  }
+  for(const flip of [false,true]){
+    const s=replayStorage({mode:"mxloop",word:input,flip});
+    assert.deepEqual(s.mixer.samples.slice(0,2),[a,b]);
+    assert.equal(s.cell(246,7),((c|a)^Number(flip))|b);
+  }
+  for(const ops of ["E","S","C","SECESE","SECSECSECSEC","EEEEEEEEEEEE"]){
+    const s=replayStorage({mode:"mxprogram",word:ops+"/"+input});
+    assert.equal(s.mixer.hits.length,ops.split("E").length-1);
+    assert.equal(s.cell(84+54*ops.length,7),0);
+  }
+}
+for(let k=0;k<30;k++){
+  const s=replayStorage({mode:"mxalarm",word:String(k)});
+  assert.equal(s.arrival.first,101+108*k);
+  assert.deepEqual(s.arrival.hits,Array.from({length:38},(_,i)=>[(i<k?104:101)+108*i,+(i<k)]));
+}
+for(const [mode,word] of [["rayread","0/1"],["shuttle","010"],["ribbon","111/01/2"],["ribbon","00"],
+  ["mxprogram","T/110"],["mxprogram","S".repeat(13)+"/011"],["mxloop","020"],["mxalarm","30"],["mxalarm","-1"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);

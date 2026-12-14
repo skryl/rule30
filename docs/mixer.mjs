@@ -83,7 +83,7 @@ export function mixer(p){
       const [tick,z]=hits[count++];
       check(v===z&&tick===t+(v?20:17)&&result===1-v);
       reads.push([tick,`Emit ${z} · ${report[z]}`]);
-      put(tick,1,5,[0,1,2,3,4],"E"+id,`Emit ${z}, then invert`,
+      put(tick,1,5,[0,1,2,3,4],"Out"+id,`Emit ${z}, then invert`,
         `The word ${report[z]} appears at sites 1–5. ${v?"This is the later pulse for a one.":"This is the earlier pulse for a zero."}`,"Detector");
     }else check(result===0);
     put(after,7,3,[0,2],op+id,`${names[op]} leaves ${result}`,

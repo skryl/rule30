@@ -32,6 +32,8 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
+  "Read and return":["shuttle","rayread","ribbon"],
+  "Stationary latch":["mxprogram","mxloop","mxalarm"],
   "Stored answers":["cascade","quadpair","quadrecall","quadlag","quadops"],
   "Repeating gates":["vault","speednand","sampler","cues","journey","lasting"],
   "Four-state programs":["dfa","duetgates","duetloop","duetwatch"],
@@ -204,9 +206,10 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
     $("#c-state-label").hidden=!state;
-    $("#c-state-label span").textContent=extended?({recall:"AB",quadops:"Flag",vault:"H",speednand:"Bit",journey:"Bit",lasting:"Bit",dfa:"Start",duetgates:"Start",duetloop:"Start",duetwatch:"Start",gatepair:"ABC",writegate:"AB",rate:"AB",rhythm:"AB",stagger:"ABC",port:"Switch",borrow:"Borrow",addressed:"A",far:"AB",quarter:"AB",marked:"AB",outpost:"VUW",remotegate:"VU",returnline:"V",counted:"Route",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
+    $("#c-state-label span").textContent=extended?({rayread:"Visit",recall:"AB",quadops:"Flag",vault:"H",speednand:"Bit",journey:"Bit",lasting:"Bit",dfa:"Start",duetgates:"Start",duetloop:"Start",duetwatch:"Start",gatepair:"ABC",writegate:"AB",rate:"AB",rhythm:"AB",stagger:"ABC",port:"Switch",borrow:"Borrow",addressed:"A",far:"AB",quarter:"AB",marked:"AB",outpost:"VUW",remotegate:"VU",returnline:"V",counted:"Route",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
     const total=extended?options[m][3]:m==="four"?4:2;
-    const label=k=>m==="counted"?(k>3?"Long":"Short")+" · "+(k&3).toString(2).padStart(2,"0"):
+    const label=k=>m==="rayread"?s.word.split("/")[k]:
+      m==="counted"?(k>3?"Long":"Short")+" · "+(k&3).toString(2).padStart(2,"0"):
       ["dfa","duetgates","duetloop","duetwatch"].includes(m)?k+" · "+(k&1)+(k>>1):
       m==="lookup"?[...k.toString(2).padStart(4,"0")].reverse().join(""):
       m==="sensor"?["Rescan","Latch"][k]:
@@ -232,7 +235,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
     $("#c-live").hidden=!s.passes&&!rounds.has(s.mode)&&!s.quad&&!s.duet&&!s.writing&&!s.scanner&&!s.minus&&!s.meeting&&!s.digits&&!s.route&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
     $("#c-live").innerHTML=$("#c-live").hidden?"":livePanel(s);
-    $(".bench",main).classList.toggle("long-input",["quadops","dfa","duetgates","duetloop","write","scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
+    $(".bench",main).classList.toggle("long-input",["mxprogram","ribbon","quadops","dfa","duetgates","duetloop","write","scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
     $("#c-scans").hidden=!s.scans;
     $(".clock-tape",main).hidden=!!s.scans||!!s.passes;
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");
@@ -306,7 +309,16 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
   $("#share").onclick=()=>share(link());
   $("#c-mode").onchange=()=>load({mode:$("#c-mode").value});
   $("#c-form").onsubmit=e=>{e.preventDefault();load(form(),null,true);};
-  $("#c-state").onchange=()=>load({...form(),flip:player.sim.canFlip===undefined&&player.sim.flip},player.tick);
+  $("#c-state").onchange=()=>{
+    const s=player.sim,opts=form();
+    // Compare the same stage despite the different warm-up times.
+    const stage=s.ray&&opts.word===s.word?s.events[s.index(player.tick)].id:null;
+    load({...opts,flip:s.canFlip===undefined&&s.flip},stage?0:player.tick);
+    if(stage&&!$("#c-error").textContent){
+      player.seek(player.sim.events.find(e=>e.id===stage)?.tick??0);
+      history.replaceState(null,"",link());
+    }
+  };
   $("#c-flip").onclick=()=>{
     const s=player.sim;
     if(memory){

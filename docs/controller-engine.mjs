@@ -23,8 +23,16 @@ import {accumulator,reload} from "./commands.mjs";
 import {periodic,choice} from "./quick.mjs";
 import {front,live,twin} from "./routes.mjs";
 import {target} from "./target.mjs";
+import {rayread,ribbon,shuttle} from "./observe.mjs";
+import {arrival,mixer} from "./mixer.mjs";
 
 export const controllerModes={
+  shuttle:["A stored decision","0010","P Q A B",0],
+  rayread:["Two deep reads","1/3","Visit pair",2,0],
+  ribbon:["Remote Toffoli","111/10","CAB/memory",0],
+  mxprogram:["Sample, emit, clear","SECESE/110","Code/input",0],
+  mxloop:["Latch a sample","110","A B C",0],
+  mxalarm:["Delay the alarm","29","First slot",0],
   cascade:["Four stored returns","11","Inputs",0],
   quadpair:["Gates on two records","11","Inputs",0],
   quadrecall:["Recall after reset","1","Input",0],
@@ -107,6 +115,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  rayread,shuttle,ribbon,mxprogram:mixer,mxloop:mixer,mxalarm:arrival,
   cascade:quad,quadpair:quad,quadrecall:quad,quadlag:quad,quadops:quad,
   vault:repeat,speednand:repeat,sampler,cues,journey:trip,lasting:phase,
   dfa:duet,duetgates:duet,duetloop:duet,duetwatch:duet,
@@ -125,4 +134,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

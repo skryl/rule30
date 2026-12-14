@@ -15,12 +15,13 @@ Treat the searches, proofs and tests here as drafts.
 | [reversible](reversible/) | Branches, factor encodings and which transformations can occur on a single physical orbit |
 | [sections](sections/) | Repeated four-bit reversible operations, their program table and a partial Lean proof |
 | [stationary](stationary/) | Stationary register operations, the QuickLibrary modules and longer alarm searches |
-| [simulator](simulator/) | A fragment for the independent Python reference tests |
+| [simulator](simulator/) | The reference encoders have been integrated in [storage_reference.py](../tests/storage_reference.py) |
 
-The new simulator engines [observe.mjs](../docs/observe.mjs) and
-[mixer.mjs](../docs/mixer.mjs) and their [seed generator](../paper/observe-data.py)
-are saved in their working locations. The six new demos have not been
-connected to the public controls or included in the offline bundle.
+The six demos from [observe.mjs](../docs/observe.mjs) and
+[mixer.mjs](../docs/mixer.mjs) are now in the circuit catalog and
+offline bundle. The [seed generator](../paper/observe-data.py)
+builds their data. The site tests compare each displayed sample
+with a separate encoder and a native Rule 30 replay.
 
 ## Four-bit replay
 

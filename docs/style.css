@@ -225,6 +225,7 @@ dialog .row{margin:8px 0}
 #demo-input .preset{margin-right:10px}
 #demo-input .preset select{font-size:15px;color:#e1ebf1}
 .headline{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:40px}
+.headline p .source{display:inline;font:inherit;white-space:normal}
 .eyebrow{color:var(--accent)}
 .eyebrow.pending{color:#ffc579}
 .eyebrow+h2{margin:9px 0 15px;font-size:25px}

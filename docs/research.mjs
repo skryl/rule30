@@ -160,6 +160,12 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["shuttle",1459,"A stored decision selects the first writable gate"],
+    ["rayread",60083,"Read a difference beyond 156 matching cells"],
+    ["ribbon",809,"Use a distant control and recover two saved bits",1],
+    ["mxprogram",317,"Program a register with sample, emit and clear"],
+    ["mxloop",246,"A stationary register remembers a positive sample"],
+    ["mxalarm",3233,"Select the first of thirty possible alarm times",1],
     ["cascade",78072,"Follow four answers from storage into the next gate"],
     ["quadpair",18504,"Read two stored bits at five gates"],
     ["quadrecall",3816,"Recover the first answer after twelve intervening reads"],
@@ -268,7 +274,7 @@ export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
     '<p>Two cells can run any four-state automaton. Each letter of a finite input becomes one instruction. A final test can report acceptance at two fixed sites, with permanent silence on rejection.</p>'+
-    '<p>One circuit <a class="source" href="#circuits?demo=growth&mode=cascade&t=78336">recovers four answers after resets</a>. Another <a class="source" href="#circuits?demo=growth&mode=vault&t=1496">keeps one bit through every reset</a> indefinitely. A separate circuit <a class="source" href="#circuits?demo=growth&mode=eqcounter&t=4141">compares two unbounded lengths</a>. We still need a program that chooses what to read and write in growing memory for as many steps as its input requires.</p></div>'+
+    '<p>One circuit <a class="source" href="#circuits?demo=growth&mode=shuttle&t=1459">uses a stored decision to select a read</a>. A separate <a class="source" href="#circuits?demo=growth&mode=rayread&t=871">reader sees past 156 matching cells</a>. The first machine keeps cycling. The second needs a reader prepared for two particular histories. We still need one program that repeatedly chooses what to read and write in growing memory.</p></div>'+
     '<div class="counter-demo"><span>Four states · one input</span><div>00101</div><span>Does this word contain 101?</span><a href="#circuits?demo=growth&mode=dfa&t=15350">Step through the word →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Five routes to universality</h2><p>One successful route would suffice. Each needs a simulation that works for every step and reports exactly when the source halts.</p>'+checklist(open,false)+'<a class="source" href="./rule30-computer.pdf">Read the whitepaper →</a></section></div>'+

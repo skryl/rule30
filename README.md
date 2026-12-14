@@ -28,6 +28,11 @@ and the [remaining proof obligations](https://rule30.computer/rule30-computer.pd
 
 ## Latest findings
 
+**Turing universality is open.** The [proof plan](PROOF_PLAN.md) asks
+for a single program that can choose which stored data to use, compute
+an update and repeat on growing memory. The examples below address
+different parts of that task on separate Rule 30 orbits.
+
 **[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=81).**
 A [2,270-tick loop](QUAD_SHUTTLE.md) stores a bit, resets every cell
 to its left, reloads the bit and uses it to control a NOR. The answer
@@ -35,6 +40,9 @@ becomes the next stored bit. These steps repeat indefinitely. On the
 first choice, the circuit takes the complement of A or B according
 to the NOR of two other inputs. We still need to identify the later
 operands as logical records chosen by the computation.
+[Follow the record home](https://rule30.computer/#circuits?demo=growth&mode=shuttle&t=1459).
+The input `0010` selects B. Flip the record in a diagnostic copy to
+see A take its place.
 
 **[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=82).**
 After one write and after three writes, the first 156 cells agree.
@@ -43,6 +51,16 @@ One run first reports at tick 60,083. The other stays silent forever.
 For any depth we can find and distinguish two histories that agree
 that far. We prepare the reader for the pair before the run. Getting
 the running machine to choose where to read remains open.
+[Compare the two visits](https://rule30.computer/#circuits?demo=growth&mode=rayread&t=871).
+Change **Visit** from 1 to 3 to see the corresponding read at tick
+2,367. The two cells change from `00` to `01`.
+
+| New replay | What to watch |
+| --- | --- |
+| [A distant control](https://rule30.computer/#circuits?demo=growth&mode=ribbon&t=808) | A [Toffoli gate](COMPASS_RIBBON.md) uses an input from site 750. Two saved bits return in time to use the result one tick later. |
+| [A 54-tick instruction set](https://rule30.computer/#circuits?demo=growth&mode=mxprogram&t=101) | [Sample, emit and clear](QUICK_MIXER.md) operate on two copies of a bit. Try `SECESE/110`. |
+| [A permanent alarm](https://rule30.computer/#circuits?demo=growth&mode=mxloop&t=246) | A register keeps the OR of its initial bit and the samples so far. After its first positive sample a five-cell alarm repeats every 108 ticks. |
+| [Thirty first reports](https://rule30.computer/#circuits?demo=growth&mode=mxalarm&t=3233) | [Change a single input cell](QUICK_ARRIVAL.md) to advance the first alarm by a chosen number of slots. |
 
 **[Four answers come back after resets](https://rule30.computer/#circuits?demo=growth&mode=cascade&t=78336).**
 Start with `11`. A gate writes an answer, its flag resets, and a later
