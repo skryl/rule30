@@ -364,3 +364,5 @@ import Rule30.CompassQueueEchoRun
 import Rule30.CompassRaceStamp
 import Rule30.ForwardQueue
 import Rule30.TransitTimedRing
+import Rule30.CompassRingRecover
+import Rule30.CompassRingFilter
