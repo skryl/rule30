@@ -3,7 +3,7 @@ import {A as shortTile, B as longTile} from "./packet-engine.mjs";
 
 export const MACRO = {"+":"BP", "-":"NA", ".":"AA"};
 export const SELECTOR = {"+":"AA", "-":"BA", ".":"AB"};
-export const MODES = ["counter", "probes", "packets", "square"];
+export const MODES = ["counter", "probes", "packets", "square", "phase"];
 export const MAX_SQUARE = 4;
 export const MAX_SIGNS = 12;
 const flip = {"+":"-", "-":"+", ".":"."};
@@ -80,8 +80,43 @@ export function decodeDisplacement(trit, bits) {
   return {state, site, raw, balance:site/20};
 }
 
+const guard=shortTile.repeat(2);
+
+// Sample a moving row of ten cells. The first high at offset 9 determines
+// the stop time. The reader has no access to a trit or a packet schedule.
+function pollPhase(sim) {
+  const polls=[];
+  for(let tick=0; tick<=sim.end; tick+=12) {
+    const raw=sim.read(tick,tick,10);
+    const marker=+raw[9];
+    polls.push({tick,site:tick+9,marker,raw});
+    if(marker)return {polls,report:{tick,nand:+raw[0],parity:+raw[1]}};
+  }
+  throw Error("No high marker within the packet bound.");
+}
+
+// Use the measured trit checkpoints to validate the independently polled
+// output. There is no further trit checkpoint after packet completion.
+function phaseResult(sim,word,initial,start,events,polled) {
+  const {polls,report}=polled, end=report.tick;
+  const {tick:completed,balance,state}=events.at(-1);
+  const parity=balance&1;
+  if(end!==completed+24 || report.parity!==parity || report.nand!==1-(parity & Number(state===2)))
+    throw Error("Phase NAND check failed.");
+  for(const {tick} of polls) {
+    if(tick>completed)break;
+    const clock=(tick/12)%2?"1101":"1001";
+    if(sim.read(tick,tick,32)!==clock+guard)throw Error(`Clock check failed at tick ${tick}.`);
+  }
+  const checkpoints=[...events.map(e=>e.tick),completed+12,end];
+  const stepAt=t=>events.findLastIndex(e=>e.tick<=t);
+  return {...sim,end,initial,start,word,n:word.length,mode:"phase",ops:[...word],
+    events,checkpoints,stepAt,completed,balance,polls,report,probes:[],
+    center:t=>t+5, regions:t=>[[t+9,1,"pulse"],[t,2,"data"]]};
+}
+
 export function weighted(trit, word, {mode="counter",state=1,right="0"}={}) {
-  const rawMode = mode==="packets", test = mode==="probes", square = mode==="square";
+  const phase = mode==="phase", rawMode = mode==="packets" || phase, test = mode==="probes", square = mode==="square";
   if (!MODES.includes(mode)) throw Error("Choose a counter mode.");
   if (typeof word!=="string" || !(rawMode?/^[ABMPN]*$/:/^[+.-]*$/).test(word))
     throw Error(rawMode ? "Use A, B, M, P or N." : "Use +, − or a dot.");
@@ -102,21 +137,26 @@ export function weighted(trit, word, {mode="counter",state=1,right="0"}={}) {
   const first = square ? [...word].map(c =>
     SELECTOR[c]+ordinary+"B"+inverted+"B"+reverse(SELECTOR[c])).join("") : ordinary;
   const n = first.length;
-  const start = square ? 110*n+8*m*m : test ? 228*m : 118*n;
-  const end = square ? 216*n+12*m*m : test ? 1332*m : 228*n;
+  const start = phase ? 32+326*n : square ? 110*n+8*m*m : test ? 228*m : 118*n;
+  const end = phase ? 228*n+24 : square ? 216*n+12*m*m : test ? 1332*m : 228*n;
   const wire = ops => [...ops].reverse().map(op => expand(table[op][0])).join("");
   const program = (test ? wire(inverted).repeat(2)+longTile.repeat(2*m) : "") + wire(first);
-  const seed = row(program+trit.states[state],start-program.length,reverse(longTile),right);
+  const seed = phase ? row("1001"+guard+program+trit.states[state],0,"0",right)
+    : row(program+trit.states[state],start-program.length,reverse(longTile),right);
 
   // Both the row and the two probe coordinates depend only on the input
   // letters and length. Run Rule 30 to completion before decoding anything.
   const base = test ? -456*m : 0, radius = 20*(square?m*m:test?m:n);
-  const sim = packedOrbit(seed,end,base-radius-192,base+radius+16+192);
+  // In phase mode the moving clock travels right at one site per tick.
+  // Include a margin for both past and future rows at maximum zoom-out.
+  const sim = phase ? packedOrbit(seed,end,end-384,end+384)
+    : packedOrbit(seed,end,base-radius-192,base+radius+16+192);
+  const polled = phase ? pollPhase(sim) : null;
   const schedule = square ? [[end,14]] : test ? [[444*m,14],[end,base+14]] : [];
   const probes = schedule.map(([tick,site]) =>
     ({tick,site,bit:sim.cell(tick,site),raw:sim.read(tick,site-14,16)}));
   const accepted = probes.length ? probes.every(p => p.bit===0) : null;
-  const decoded = probes.length ? null : decodeDisplacement(trit,sim.read(end,-20*n,40*n+16));
+  const decoded = probes.length || phase ? null : decodeDisplacement(trit,sim.read(end,-20*n,40*n+16));
 
   // Check the physical state at every boundary against the packet law.
   // The intermediate positions are an overlay on the already computed orbit.
@@ -149,6 +189,7 @@ export function weighted(trit, word, {mode="counter",state=1,right="0"}={}) {
     sample(events.at(-1).state,{op:"pad",pass:label,duration,count});
   }
   pass(first,1);
+  if(phase)return phaseResult(sim,word,state,start,events,polled);
   const delay=events.at(-1).balance;
   if (test) {
     const afterPadding=tick+24*m;

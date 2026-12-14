@@ -7,6 +7,8 @@ export const packetRevision="85934f751039dade839fa26532f82f4d7e811025";
 export const movingRevision="1035cb3f04c3f5d693b448eda4bf05fc1fb2d388";
 export const weightedRevision="b580b3b645eff1b210953c443d70d64dec397c36";
 export const boundsRevision="dbf9c06c01d6830c6d92c534a3f6f4d6ce40e84a";
+export const wakeRevision="822da64ed0708a490e2be2bbcf4b311cdfb13d0d";
+export const phaseRevision=wakeRevision;
 const home="https://github.com/skryl/rule30";
 const lines={
   "Register.computer":165,"Register.table":112,"Commands.restore":66,"Commands.scan":280,
@@ -88,6 +90,8 @@ const milestones=[
   ["Any three-state automaton","A register holding 0, 1 or 2 reads command packets. Two swaps and one merge implement all 27 possible transitions in at most five commands each. This program works on every starting state and the remaining stream stays intact.",["PacketPrograms","Trit.automaton",packetRevision,275],"feedback?demo=packets&machine=trit"],
   ["A signed count in the reader’s position","Two new packets change duration depending on the current state. Every unit of delay moves the final register 20 sites to the right. The reader can store any signed count across finite inputs.",["Displacement","Weighted.counter",weightedRevision,163],"feedback?demo=weighted"],
   ["Equality from one physical cell","Given a word of pluses, minuses and dots, a quadratic-size arrangement of packets makes the final displacement proportional to the square of the count difference. Site 14 is zero at a scheduled tick exactly when the counts match.",["Square","Square.counts",weightedRevision,231],"feedback?demo=weighted&mode=square&word=%2B%2B--"],
+  ["A clock bit enters a NAND gate","A four-cell clock changes every 12 ticks. When the packet reader arrives, a physical NAND combines count parity and the test for trit 2. A moving marker identifies the output sample.",["PhaseGate","PhaseGate.gate",phaseRevision,422],"feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660"],
+  ["Five hidden bits and sixteen simultaneous gates","Nearby cells retain the last five inputs while the original register stays at 1. All two-input gates appear ten ticks later. Two results feed later gates on the same orbit. An external decoder can recover the whole history from a growing block.",["Wake","Wake.every_clock",wakeRevision,276],"feedback?demo=wake&bits=1101&k=2&t=1102"],
   ["Three rotations of a feedback queue","With a two- or three-bit queue, the same fixed sites show every update on one orbit. A four-bit queue uses an XOR of two sites per bit. Switching a written cell in a diagnostic copy changes the returning bit and a later write. All three templates fail on an extra update for at least one input.",["FixedQueue","FixedQueue.three_orbit",queueRevision,264],"feedback"],
   ["Reduction to complete tape passes","Replace individual cyclic tag steps with a pass over the old tape. Padding preserves the order of real bits and the reachability of a marked instruction. This proves a fact about the source computation.",["Plan/Pass","Target.reach_iff"]],
   ["Exclude specific dead ends","The alarms 0, 1 and 11 are decidable on all periodic tails. An alternating left tail also admits a fixed-window decision procedure. A separate theorem rules out a five-cell pilot header with distinct 1–6 cell blocks, left period at most four and a detector inside the header.",["Plan/Probe","Probe.correct"]],

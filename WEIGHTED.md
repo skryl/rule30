@@ -121,6 +121,9 @@ alarm for an unbounded computation still has to exclude all false hits.
 
 ## Can a Rule 30 gate itself use the timing difference?
 
+[Run the clocked NAND](https://skryl.github.io/rule30/#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660)
+and try the four input combinations below the animation.
+
 Yes, for the parity of the count. Put a four-cell clock `1001` and two
 short wire tiles immediately before the leftmost packet. Sample this
 header every twelve ticks in a frame moving right one site per tick.

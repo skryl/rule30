@@ -260,7 +260,25 @@ async function run() {
       await page.goto(base+"#feedback?demo=weighted&mode=square&word="+word+"&t=19200");
       await time(19200);await at("#w-bit-0",String(bit));await at("#weighted-verdict",answer);
     }
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),14);
+    await page.goto(base+"#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660");
+    await time(660);await at("#w-parity","1");await at("#w-data","1");await at("#weighted-verdict","0");
+    await shareFeedback({demo:"weighted",mode:"phase",word:"NAB",t:"660"});
+    for(const [word,x,y,z,t] of [["AAA","0","0","1",672],["AAB","0","1","1",672],["NAA","1","0","1",660],["NAB","1","1","0",660]]){
+      await click('[data-phase="'+word+'"]');await setTick(t-12);await at("#weighted-verdict","·");
+      await action("next");await time(t);await at("#w-parity",x);await at("#w-data",y);await at("#weighted-verdict",z);
+    }
+    await page.goto(base+"#feedback?demo=wake&bits=1101&mode=bank&gate=7&k=2&t=1102");
+    await time(1102);await at("#wake-visible","1");await at("#wake-history","00011");
+    await at('[data-wake-gate="7"] b',"0");await click('[data-wake-gate="F"]');
+    await at('[data-wake-gate="F"] b',"1");await click("#wake-all");await at("#wake-recovered","1101");
+    await click('[data-wake-mode="right"]');await at("#wake-result b","1");
+    await click("#wake-flip");await at("#wake-result b","1");
+    await click('[data-wake-k="1"]');await click('[data-wake-mode="nand"]');
+    await at("#wake-result b","0");await click("#wake-flip");await at("#wake-result b","1");
+    const rewound=await shareFeedback({demo:"wake",mode:"nand",bits:"1101",k:"1",gate:"F",flip:"1"});
+    await click('[data-wake-mode="bank"]');await page.goto(rewound);await at("#wake-result b","1");
+    await click("#wake-flip");await at("#wake-result b","0");
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),16);
     const routes=["simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215",
       "feedback?n=4&flip=3&t=230&strip=1","feedback?demo=loop&flip=1&t=10",
       "feedback?demo=moving&rounds=256&edit=Z255&t=1024","feedback?demo=moving&mode=program&code=00101101&t=8",
@@ -269,6 +287,9 @@ async function run() {
       "feedback?demo=weighted&mode=probes&word="+"%2B".repeat(12)+"&t=15984",
       "feedback?demo=moving&mode=toffoli&bits=110&t=12","feedback?demo=moving&mode=three&bits=111&t=10",
       "feedback?demo=weighted&mode=square&word=%2B%2B--&t=19200",
+      "feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660",
+      "feedback?demo=wake&mode=bank&bits=1100101011100001&k=2&t=1102",
+      "feedback?demo=wake&mode=right&bits=1101&k=1&flip=1&t=1115",
       "feedback?demo=weighted&mode=packets&state=2&word="+"PMNA".repeat(6)+"&t=5472","proof"];
     for (const width of [320,390,680,768,1024,1440]) {
       await page.setViewportSize({width,height:820});
@@ -289,7 +310,7 @@ async function run() {
     await time(316);
     await at("#letters","RULE 30");
     assert.deepEqual(errors,[]);
-    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, experiments, feedback, moving registers, packets, weighted counters and six viewport widths at "+base);
+    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, experiments, feedback, moving registers, packets, weighted counters, phase NAND, rolling memory and six viewport widths at "+base);
   } finally {
     await browser.close();
     server?.close();

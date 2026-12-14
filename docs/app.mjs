@@ -4,6 +4,7 @@ import {roadmap, experiments, proof, programRevision} from "./research.mjs";
 
 import {feedback} from "./feedback.mjs";
 import {movingView} from "./moving-view.mjs";
+import {wakeView} from "./wake-view.mjs";
 import {weightedView} from "./weighted-view.mjs";
 import {packetView} from "./packet-view.mjs";
 import {loopView} from "./loop.mjs";
@@ -290,7 +291,7 @@ let current,templates,packets;
 function feedbackTabs(selected) {
   const links=document.createElement("div");
   links.className="experiment-links feedback-tabs";
-  links.innerHTML=[["","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],["packets","Packet machines"],["weighted","Signed counter"]]
+  links.innerHTML=[["","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],["packets","Packet machines"],["weighted","Signed counter"],["wake","Gate memory"]]
     .map(([key,title])=>'<a href="#feedback'+(key?'?demo='+key:'')+'" '+(key===selected?'aria-current="page"':'')+'>'+title+'</a>').join("");
   $(".intro",main).after(links);
 }
@@ -304,18 +305,18 @@ async function loadFeedback(params) {
   try {
     if(demo==="loop")player=loopView(ui);
     else if(demo==="moving")player=movingView(ui);
-    else if(demo==="packets" || demo==="weighted"){
+    else if(["packets","weighted","wake"].includes(demo)){
       if(!packets)main.innerHTML='<p class="intro" role="status">Loading the command packets…</p>';
       packets??=await table("packets");
       if(location.href!==url)return;
-      player=(demo==="weighted"?weightedView:packetView)({...ui,packets});
+      player=({weighted:weightedView,packets:packetView,wake:wakeView})[demo]({...ui,packets});
     }else{
       if(!templates)main.innerHTML='<p class="intro" role="status">Loading the queue templates…</p>';
       templates??=await table("queues");
       if(location.href!==url)return;
       player=feedback({...ui,templates,go});
     }
-    feedbackTabs(["loop","moving","packets","weighted"].includes(demo)?demo:"");
+    feedbackTabs(["loop","moving","packets","weighted","wake"].includes(demo)?demo:"");
   } catch(error) {
     if(location.href!==url)return;
     main.innerHTML='<div class="intro"><p role="alert">Could not load the experiment. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30">Read the research →</a></div>';

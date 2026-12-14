@@ -2,7 +2,7 @@ import {weighted, opcodes, MACRO, MODES, MAX_SIGNS, MAX_SQUARE, SELECTOR} from "
 import {$, $$, icon, Player, stage, controls, reduceMotion} from "./player.mjs";
 import * as research from "./research.mjs";
 
-const titles={counter:"Displacement",probes:"Two probes",packets:"Packet timing",square:"One probe"};
+const titles={counter:"Displacement",probes:"Two probes",packets:"Packet timing",square:"One probe",phase:"Phase NAND"};
 const names={A:"Swap 0 and 1",B:"Swap 1 and 2",M:"Merge 0 and 2",P:"Timed B",N:"Timed A"};
 const signed=n=>n<0?"−"+(-n):n>0?"+"+n:"0";
 const clean=text=>text.replace(/\s/g,"").replaceAll("−","-").toUpperCase();
@@ -25,7 +25,7 @@ function timings(table) {
 }
 
 function notes(table) {
-  const rev=research.weightedRevision??"main";
+  const rev=research.weightedRevision??"main", phaseRev=research.phaseRevision??"main";
   return `<section class="card deep weighted-notes"><h2>From time to position</h2>
     <details><summary>How does a sign change the balance?</summary>
     <p>A trit has three possible values. Start at 1. For +, the pair BP runs 1 → 2 → 1 in 216 + 228 = 444 ticks. For −, NA runs 1 → 0 → 1 in 204 + 216 = 420 ticks. For a dot, AA returns to 1 in 432 ticks. Each pair restores the trit and leaves a timing difference of +12, −12 or 0.</p>
@@ -47,6 +47,14 @@ function notes(table) {
     <p>A + enables only the first copy and contributes h units of delay. A − enables only the second and contributes −h. A dot contributes zero. Adding the effects of all blocks gives h × h. The encoder only copies symbols and inserts fixed packets.</p>
     <p>For m signs the program uses L = m(4m + 6) packets. Start at site 110L + 8m². At tick 216L + 12m² the trit starts at site 20h². If h is zero, site 14 holds bit 14 of trit 1, which is 0. Otherwise it holds bit 14 of a padding tile, which is 1.</p>
     ${research.proof("Square","Square.counts",rev,231)}</details>
+    <details><summary>How does the clock produce a NAND bit?</summary>
+    <p>At site 0 put a four-cell clock <code>1001</code>, followed by two copies of the 14-cell guard tile <code>00001000111000</code>. Place all the packets to their right, with the first command next to the starting trit. This demo uses zeros outside the finite patch.</p>
+    <p>At tick t the clock starts at site t. Every 12 ticks it changes between <code>1001</code> and <code>1101</code> until the packets finish. A normal packet takes 18 beats. P can add one beat and N can save one. The clock’s second bit therefore records whether the total delay in beats is odd, including negative delays.</p>
+    <p>Poll site t + 9 every 12 ticks from tick zero. The first high sample comes 24 ticks after the last packet. At that moment site t + 1 holds the delay parity and site t holds its NAND with the bit “final trit equals 2”. The result is zero precisely when both inputs are one.</p>
+    <p>Rule 30 produces the output cell. An external observer watches for the marker. This is a terminal gate. Reusing its output in another instruction remains open.</p>
+    ${research.proof("PhaseGate","PhaseGate.first_high",phaseRev,328)}
+    ${research.proof("PhaseGate","PhaseGate.gate",phaseRev,422)}
+    ${research.proof("PhaseGate","PhaseGate.truth_table",phaseRev,435)}</details>
     <details><summary>What can this counter do?</summary>
     <p>This is a blind counter. The trit controls timing and the prepared packets determine what runs next. The counter has no instruction to branch on zero. The single-site proof covers every finite word. To keep seeking fast the player shows up to ${MAX_SQUARE} signs for one probe and ${MAX_SIGNS} in the other signed modes.</p>
     ${research.proof("Weighted","Weighted.gates",rev,259)}
@@ -91,7 +99,21 @@ function bench() {
   <p class="q-caption" id="weighted-caption"></p>`;
 }
 
+function phaseReadout(s) {
+  const stops=[[s.completed,"Packets done"],[s.end-12,"Last low"],[s.end,"First high"]];
+  return `<div class="w-phase-readout">
+    <div class="w-phase-bits">
+      <div><h3>Odd delay</h3><strong id="w-parity"></strong></div>
+      <div><h3>Trit = 2</h3><strong id="w-data"></strong></div>
+      <div><h3>NAND</h3><strong id="weighted-verdict"></strong></div>
+    </div>
+    <div class="w-phase-stops">${stops.map(([t,title])=>
+      jump(t,`<span>${title}</span><small>Tick ${t}</small>`,"w-phase-stop")).join("")}</div>
+  </div>`;
+}
+
 function readout(s) {
+  if(s.mode==="phase")return phaseReadout(s);
   const square=s.mode==="square";
   if(s.probes.length)return `<div class="w-pair ${square?"w-single":""}">${s.probes.map(({tick,site},k)=>
     jump(tick,`<b id="w-bit-${k}"></b><span>${square?"Read site 14":"Probe "+(k+1)}<small>Tick ${tick}${square?"":" · site "+site}</small></span>${icon("right",15)}<code id="w-probe-word-${k}"></code>`,"w-probe")).join("")}
@@ -124,7 +146,21 @@ function blockLabel(s,index) {
   return `Block ${k+1} · ${label(s.word[k])} · ${stage}`;
 }
 
+function phaseLesson(s) {
+  const examples=[["AAA",0,0,1,672],["AAB",0,1,1,672],["NAA",1,0,1,660],["NAB",1,1,0,660]];
+  return `<h2>Try all four NAND inputs</h2>
+    <p>Choose a row to run three packets starting in trit 1. Replacing the first A with N saves one 12-tick beat. The last A or B sets the final trit to 0 or 2.</p>
+    <div class="w-truth">
+      <div><span>Word</span><span>Odd</span><span>Trit = 2</span><span>NAND</span><span>Tick</span></div>
+      ${examples.map(([word,odd,data,out,t])=>`<button data-phase="${word}" aria-pressed="${s.word===word && s.initial===1}">
+        <code>${word}</code><span>${odd}</span><span>${data}</span><b>${out}</b><span>${t}</span></button>`).join("")}
+    </div>
+    <p>The marker stays low until the output is ready. At the first high sample, read the NAND bit directly from the leftmost green cell.</p>
+    <p>An outside reader detects the marker. The proof ends here. Whether another instruction can use this result remains open.</p>`;
+}
+
 function lesson(s) {
+  if(s.mode==="phase")return phaseLesson(s);
   if(s.mode==="square")return squareLesson(s);
   const test=s.mode==="probes", raw=s.mode==="packets";
   const ends=s.events.filter(e=>e.pass===1 && (raw||e.index%2===1));
@@ -140,7 +176,8 @@ function lesson(s) {
     <h3>Try another word</h3>
     <div class="w-examples">${["++-+", "++--", "--+-"].map(word=>`<button class="outline" data-wword="${word}">${label(word)}</button>`).join("")}</div>
     <div class="w-links"><button class="plain" id="w-switch">${test?"See the displacement":"Try the two probes"} ${icon("arrow",16)}</button>
-    <button class="plain" id="w-square">Try one probe ${icon("arrow",16)}</button></div>`;
+    <button class="plain" id="w-square">Try one probe ${icon("arrow",16)}</button>
+    <button class="plain" id="w-phase">Phase NAND ${icon("arrow",16)}</button></div>`;
 }
 
 function displayReadout(s,t,e) {
@@ -166,16 +203,49 @@ function displayReadout(s,t,e) {
   }
 }
 
+function displayPhase(s,e,next,poll) {
+  const {tick,site,raw,marker}=poll;
+  const done=tick>=s.completed;
+  $("#w-metric").textContent="Marker";
+  $("#weighted-balance").textContent=marker;
+  $("#w-time").textContent=tickTitle(tick);
+  $("#w-trit").textContent="Trit "+e.state;
+  $("#w-site").textContent=`Sites ${tick} to ${site}`;
+  $("#w-raw").innerHTML=[...raw].map(c=>`<span>${c}</span>`).join("");
+  $("#w-parity").textContent=marker?s.report.parity:done?s.polls[s.completed/12].raw[1]:"·";
+  $("#w-data").textContent=done?Number(e.state===2):"·";
+  $("#weighted-verdict").textContent=marker?s.report.nand:"·";
+  $("#weighted-verdict").classList.toggle("w-revealed",!!marker);
+  $("#w-step").textContent=next?`Packet ${next.index+1} of ${s.n}`:marker?"Terminal output":"Packets complete";
+  $("#w-op").textContent=next?next.op:marker?"NAND":"Wait";
+  $("#w-rule").textContent=next?`${e.state} → ${next.state}`:marker?
+    `${s.report.parity}, ${Number(e.state===2)} → ${s.report.nand}`:`Trit ${e.state}`;
+  $("#w-clock").textContent=next?delay(next.duration):marker?`Output site ${tick}`:`Delay ${signed(s.balance)} beats`;
+  $("#w-hint").textContent=marker?`The marker at site ${site} is high. Read the NAND bit now.`:
+    done?"The trit has met the clock. The marker is still low.":
+    next.duration===204?"N saves one beat. The clock changes phase.":
+    next.duration===228?"P adds one beat. The clock changes phase.":
+    "After 18 beats, the clock returns to its starting phase.";
+  for(const b of $$(".w-phase-stop"))b.setAttribute("aria-current",tick===+b.dataset.wtick?"step":"false");
+}
+
 export function weightedView({main,params,share,navTo,shareButton,intro,packets}) {
   const spec=packets.trit, table=opcodes(spec);
   main.innerHTML=intro("Signed counter","Count + and − signs using the trit’s position. Only an outside reader can test the balance for zero.",shareButton)+
     bench()+`<div class="columns weighted-lab"><section class="card" id="weighted-lesson"></section>${timings(table)}</div>`+notes(table);
+  const subtitle=$(".intro p",main), original=subtitle.textContent;
   const mode=$("#weighted-mode"), word=$("#weighted-word"), state=$("#weighted-state"), error=$("#weighted-error");
   let player,last;
   const link=t=>navTo("feedback",{demo:"weighted",mode:player.sim.mode,word:player.sim.word,state:player.sim.initial,t});
   function display(s,t) {
     const k=s.stepAt(t), e=s.events[k], next=s.events[k+1];
     $(".w-meter i").style.width=(next?(t-e.tick)*100/next.duration:100)+"%";
+    if(s.mode==="phase"){
+      const poll=s.polls[Math.floor(t/12)];
+      if(last!==poll)displayPhase(s,e,next,poll);
+      last=poll;
+      return;
+    }
     if(!s.end)$("#scrub").style.setProperty("--pct","0%");
     if(last===e)return;
     last=e;
@@ -200,9 +270,12 @@ export function weightedView({main,params,share,navTo,shareButton,intro,packets}
     displayReadout(s,t,e);
   }
   function load(kind,text,q=1,t=0,run=false) {
-    if(!text && kind!=="square")throw Error("Enter a word to run.");
+    if(!text && kind!=="square" && kind!=="phase")throw Error("Enter a word to run.");
     const s=weighted(spec,text,{mode:kind,state:q});
-    const test=kind==="probes", raw=kind==="packets", square=kind==="square";
+    const phase=kind==="phase", raw=kind==="packets" || phase, test=kind==="probes", square=kind==="square";
+    subtitle.textContent=phase?"A moving clock and a trit produce one NAND bit. Watch for the first high marker.":original;
+    $(".weighted").classList.toggle("w-phase",phase);
+    $(".weighted .legend .data").textContent=phase?"Output":"Trit";
     mode.value=kind;
     state.value=q;
     $("#weighted-start").hidden=!raw;
@@ -210,12 +283,12 @@ export function weightedView({main,params,share,navTo,shareButton,intro,packets}
     word.value=text;
     word.setAttribute("aria-label",raw?"Packet sequence":"Signed word");
     error.textContent="";
-    $(".weighted .legend .pulse").textContent=s.probes.length?"Probe":"Packet";
+    $(".weighted .legend .pulse").textContent=phase?"Marker":s.probes.length?"Probe":"Packet";
     $("#weighted-readout").innerHTML=readout(s);
     $("#weighted-lesson").innerHTML=lesson(s);
-    $("#weighted-caption").textContent=square?"Green follows the trit. Purple marks site 14 near the final tick. The observer reads this one bit. The trit cannot branch on it.":test?"Purple marks the probe column near each scheduled read. Green follows the trit. The displayed balance tracks the first pass.":
+    $("#weighted-caption").textContent=phase?"Sample every 12 ticks. Purple follows the marker. When it rises, the green pair gives NAND on the left and delay parity on the right.":square?"Green follows the trit. Purple marks site 14 near the final tick. The observer reads this one bit. The trit cannot branch on it.":test?"Purple marks the probe column near each scheduled read. Green follows the trit. The displayed balance tracks the first pass.":
       "Purple follows an incoming packet. The green guide lights all 16 trit cells at each read. Only Rule 30 updates the row.";
-    const rate=square?720:test?300:150;
+    const rate=phase?84:square?720:test?300:150;
     if(player){
       player.tps=rate;
       player.load(s,t);
@@ -242,13 +315,13 @@ export function weightedView({main,params,share,navTo,shareButton,intro,packets}
   const signs=()=>validSigns(clean(word.value))?clean(word.value):"++-+";
   const squareWord=()=>signs().length<=MAX_SQUARE?signs():"+-.";
 
-  mode.onchange=()=>load(mode.value,mode.value==="packets"?"BPNA":mode.value==="square"?squareWord():signs());
+  mode.onchange=()=>load(mode.value,mode.value==="phase"?"NAB":mode.value==="packets"?"BPNA":mode.value==="square"?squareWord():signs());
   state.onchange=()=>{
     const draft=word.value;
-    load("packets",player.sim.word,+state.value,player.tick);
+    load(mode.value,player.sim.word,+state.value,player.tick);
     word.value=draft;
   };
-  for(const b of $$(".w-grid button"))b.onclick=()=>execute("packets",b.dataset.wop,+b.dataset.from);
+  for(const b of $$(".w-grid button"))b.onclick=()=>execute(mode.value==="phase"?"phase":"packets",b.dataset.wop,+b.dataset.from);
   for(const area of [$("#weighted-readout"),$("#weighted-lesson")])area.onclick=evt=>{
     const b=evt.target.closest("button");
     if(!b)return;
@@ -258,13 +331,15 @@ export function weightedView({main,params,share,navTo,shareButton,intro,packets}
     }else if(b.dataset.wword)execute(mode.value==="packets"?"counter":mode.value,b.dataset.wword);
     else if(b.id==="w-switch")execute(player.sim.probes.length?"counter":"probes",signs());
     else if(b.id==="w-square")execute("square",squareWord());
+    else if(b.id==="w-phase" || b.dataset.phase)execute("phase",b.dataset.phase || "NAB");
   };
   const kind=MODES.includes(params.get("mode"))?params.get("mode"):"counter";
   // A hand-written hash may include literal plus signs, which URLSearchParams
   // decodes as spaces. Share links use the unambiguous percent encoding.
   const value=clean((params.get("word")??"").replaceAll(" ","+"));
-  const raw=kind==="packets";
-  const text=raw?(/^[ABMPN]+$/.test(value)&&value.length<=2*MAX_SIGNS?value:"BPNA"):
+  const raw=kind==="packets" || kind==="phase";
+  const text=kind==="phase"?(params.has("word")&&/^[ABMPN]*$/.test(value)&&value.length<=2*MAX_SIGNS?value:"NAB"):
+    raw?(/^[ABMPN]+$/.test(value)&&value.length<=2*MAX_SIGNS?value:"BPNA"):
     kind==="square"?(params.has("word") && value.length<=MAX_SQUARE && /^[+.-]*$/.test(value)?value:"+-."):
     validSigns(value)?value:kind==="probes"?"++--":"++-+";
   const q=raw&&["0","1","2"].includes(params.get("state"))?+params.get("state"):1;

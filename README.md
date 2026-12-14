@@ -13,6 +13,8 @@
 [Try moving register gates](https://skryl.github.io/rule30/#feedback?demo=moving&mode=toffoli&bits=110) ·
 [Program a state machine](https://skryl.github.io/rule30/#feedback?demo=packets&machine=trit) ·
 [Test equal counts](https://skryl.github.io/rule30/#feedback?demo=weighted&mode=square&word=%2B%2B--) ·
+[Try a clocked NAND](https://skryl.github.io/rule30/#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660) ·
+[Inspect five bits of memory](https://skryl.github.io/rule30/#feedback?demo=wake&bits=1101&k=2&t=1102) ·
 [Follow the proof checklist](https://skryl.github.io/rule30/#proof)
 
 **Rule 30 can run a finite program on two bits. Turing universality remains open.**

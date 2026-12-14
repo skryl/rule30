@@ -1,4 +1,5 @@
 // Run with node tests/site.mjs from the repository root. No browser required.
+import {wake, history as wakeHistory, probe as wakeProbe} from "../docs/wake-engine.mjs";
 import {loop} from "../docs/loop-engine.mjs";
 import {moving, act, compileMoving, MAX_ROUNDS} from "../docs/moving-engine.mjs";
 import {packet, compileTrit, maxOps} from "../docs/packet-engine.mjs";
@@ -250,6 +251,38 @@ console.log("Packet seeds and checkpoints match Python on all four machines, inc
 // goes to the left of all prior packets. The reference evolves one byte per
 // cell, independently of the packed 32-cell runner used in the player.
 const tile="00001000111000", padding=tile+"111111";
+for(const bits of ["0","1","1101","0101101001110101"]) {
+  const memory=wake(specs.bit,bits);
+  const gates=[...wakeHistory(memory.archive)];
+  assert.deepEqual(gates,memory.events.map(e=>e.gates).reverse());
+  assert.equal(gates.reverse().slice(1).map(row=>row[10]).join(""),bits);
+  for(const [k,e] of memory.events.entries()){
+    assert.equal(e.visible,1);
+    assert.equal(e.history,("00000"+bits.slice(0,k)).slice(-5));
+    const pair=parseInt(e.history.slice(-2),2);
+    assert.deepEqual(e.gates,Array.from({length:16},(_,f)=>(f>>pair)&1));
+  }
+  if(bits!=="1101")continue;
+  for(let k=0;k<bits.length;k++)for(const mode of ["nand","right"]){
+    const normal=wakeProbe(memory,mode,k),changed=wakeProbe(memory,mode,k,true);
+    assert.equal(normal.preserved,specs.bit.states[1]);
+    assert.equal(changed.preserved,specs.bit.states[1]);
+    assert.equal(normal.result^changed.result,+bits[k]);
+    for(const p of [normal,changed]){
+      assert.equal(p.result,mode==="nand"?1-(p.input & +bits[k]):p.input | (1-Number(bits[k])));
+    }
+  }
+}
+assert.throws(()=>wake(specs.bit,"10x1"));
+for(const [word,parity,nand,tick] of [["AAA",0,1,672],["AAB",0,1,672],["NAA",1,1,660],["NAB",1,0,660]]){
+  const s=weighted(specs.trit,word,{mode:"phase",state:1,right:"10100"});
+  assert.deepEqual(s.report,{parity,nand,tick});
+  assert.equal(s.polls.findIndex(r=>r.marker),tick/12);
+  const physical=evolve(s.seed,tick,0,tick+10);
+  assert.equal(physical.read(tick,tick,2),String(nand)+parity);
+  for(const sample of s.polls)assert.equal(sample.raw,physical.read(sample.tick,sample.tick,10));
+}
+
 const weightedCodes={
   A:specs.trit.commands.swap01[0],B:specs.trit.commands.swap12[0],M:specs.trit.commands.merge[0],
   P:"BBAABBBABABBABABAAA",N:"BBBBABABBAAABBBAAAA",
