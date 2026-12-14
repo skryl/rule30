@@ -260,3 +260,4 @@ import Rule30.QuickLibraryAlarm
 import Rule30.DiagonalCell
 import Rule30.Quad.HiddenIsolation
 import Rule30.TransitInstructionProgram
+import Rule30.CompassFourSignedScan
