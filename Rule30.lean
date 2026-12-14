@@ -78,3 +78,13 @@ import Rule30.CenterTwo
 import Rule30.CenterZeros
 import Rule30.CenterAlternating
 import Rule30.CenterLift3
+import Rule30.Coupled
+import Rule30.NorBank
+import Rule30.NorWrite
+import Rule30.GrowingArchive
+import Rule30.Collision
+import Rule30.StationaryAlarm
+import Rule30.Crossing.Readout
+import Rule30.CollisionChain
+import Rule30.Sequencer
+import Rule30.CheckedStrip

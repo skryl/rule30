@@ -17,3 +17,4 @@ __pycache__/
 /lookup_fast
 /preload_fast
 /programmable_search
+/coupled_search
