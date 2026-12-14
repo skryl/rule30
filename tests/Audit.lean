@@ -8728,6 +8728,7 @@ audit_batch {
 #print axioms ForwardSwitch.check25
 }
 
+audit_batch {
 #print axioms ForwardSwitch.check26
 #print axioms ForwardSwitch.check27
 #print axioms ForwardSwitch.check28
@@ -8978,6 +8979,9 @@ audit_batch {
 #print axioms Transit.Ripple.load.handoff
 #print axioms Transit.Ripple.State.fire
 #print axioms Transit.Ripple.State.transfer
+}
+
+audit_batch {
 #print axioms Transit.Ripple.State.digital
 #print axioms Transit.Ripple.State.all
 #print axioms Transit.Ripple.State.gate
@@ -9228,3 +9232,4 @@ audit_batch {
 #print axioms Quad.Glider.Choice.tail_start
 #print axioms Quad.Glider.Choice.unbounded
 #print axioms Quad.Glider.Choice.selectedRate
+}
