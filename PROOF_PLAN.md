@@ -7,6 +7,30 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
+**What the latest results connect.** A [moving counter](COMPASS.md)
+can reset while its former value continues to a later XOR. The old
+value is tested against thresholds 9q+3 at delays 2020q+670. A
+[second construction](COUNTED.md) connects a physical length and a
+Boolean gate to a complete three-state automaton. Both routes share
+one receiver that works for all inputs, all sixteen opcodes and every
+finite compiled program. The count is consumed at handoff.
+
+The next test on the first construction is to let the delayed answer
+direct a later write on the same run. On the second it is to recover
+a fresh counter instead of ending at a finite-state register. The
+[binary subtractor](DIAMOND.md) gives a complementary target. Can the
+written digits re-enter the arithmetic operation without an external
+reader or a preassigned number of passes?
+
+**A separate controllability problem.** For the frame moving right
+one site per tick, [Lean reduces](TRANSIT_PARITY.md) control of all
+finite widths to the existence of an odd-time return of every binary
+prefix. A different finite extension and time can be used for each
+prefix. The finite checks include every word through width 32.
+Requiring every seed at every sufficiently large order to have an
+odd period is too strong. Even a positive solution of the prefix
+question would leave autonomous control and detection open.
+
 **A new counter route.** The [unary counter](WATCH_UNARY.md) is a
 second interpretation of the period-seven machine. An exact count of
 initial seven-cell blocks can change every four ticks. Subtraction at

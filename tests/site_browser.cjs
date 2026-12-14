@@ -100,7 +100,7 @@ async function run() {
     assert.equal(await page.locator(".circuit-tabs a").count(),17);
     assert.equal(await page.locator(".small-lab option").count(),17);
     await click(".circuit-tabs .index-jump");
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),65);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),76);
     await page.fill(".catalog input","28-tick");
     assert.equal(await page.locator(".catalog a:visible").count(),1);
     await click(".catalog a:visible");await at("#end","252");
@@ -394,7 +394,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),65);
+    assert.equal(await page.locator("#c-mode option").count(),76);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -429,6 +429,27 @@ async function run() {
     await selectProgram("transit",1345,"110101001");
     await selectProgram("dyadic",1292,"100");
     await selectProgram("ripple",2048,"111");
+    for(const [mode,t,normal,flipped] of [
+      ["borrow",685,"0","1"],["addressed",3027,"11","01"],["quarter",424,"1","0"],["far",330,"1","0"]]){
+      await selectProgram(mode,t,normal);await click("#c-flip");await time(t);await at("#c-value",flipped);
+    }
+    for(const [mode,t,other,normal,flipped] of [
+      ["marked",117,37,"1","0"],["outpost",613,573,"0","1"],
+      ["remotegate",437,717,"0","1"],["returnline",485,413,"1","0"]]){
+      await selectProgram(mode,t,normal);await click("#c-flip");await time(other);await at("#c-value",flipped);
+    }
+    await selectProgram("borrow",1728,"0");await at("#c-live h3 b","100111");
+    await click("#c-flip");await setTick(1728);await at("#c-live h3 b","101011");
+    await selectProgram("distance",360,"01");
+    await selectProgram("compass",2691,"1");
+    await click('#c-lessons a[href*="word=13%2F1101"]');await time(2690);await at("#c-value","101");
+    await action("next");await time(2691);await at("#c-value","0");
+    await selectProgram("counted",684,"2");await at("#c-live h3 b","Trit 2");
+    await click('[data-route="0"]');await time(684);await at("#c-value","0");
+    await click('[data-route="1"]');await time(684);await at("#c-value","2");
+    await click(".ct-register button:last-child");await time(2865);await at("#c-live h3 b","Accept");
+    await click("#c-flip");await time(684);await at("#c-value","1");
+    await setTick(2865);await at("#c-live h3 b","Reject");
     await selectProgram("compose",60,"0");
     await at(".flow-row button:first-child b","0");
     await click(".flow-row button:last-child");await time(140);await at("#c-value","1");
@@ -474,10 +495,22 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),134);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),145);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
+      "circuits?demo=growth&mode=counted&t=684",
+      "circuits?demo=growth&mode=counted&word=0%2F6%2F2&state=3&t=120",
+      "circuits?demo=growth&mode=compass&t=2690",
+      "circuits?demo=growth&mode=borrow&t=685",
+      "circuits?demo=growth&mode=addressed&t=1918",
+      "circuits?demo=growth&mode=far&t=330",
+      "circuits?demo=growth&mode=quarter&t=120",
+      "circuits?demo=growth&mode=distance&t=330",
+      "circuits?demo=growth&mode=marked&t=117",
+      "circuits?demo=growth&mode=outpost&t=274",
+      "circuits?demo=growth&mode=returnline&t=248",
+      "circuits?demo=growth&mode=remotegate&t=275",
       "circuits?demo=growth&mode=unary&t=28",
       "circuits?demo=growth&mode=policy&word=6%2F8%2F12&t=4",
       "circuits?demo=growth&mode=handoff&t=205",
@@ -574,7 +607,7 @@ async function run() {
     await time(316);
     await at("#letters","RULE 30");
     assert.deepEqual(errors,[]);
-    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes, 46 readback and growing-memory circuits and six viewport widths at "+base);
+    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes, readback and growing-memory circuits and six viewport widths at "+base);
   } finally {
     await browser.close();
     server?.close();

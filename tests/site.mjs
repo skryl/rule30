@@ -929,6 +929,47 @@ for(const word of ["100000000","111111111","000000000"])assert.equal(replayStora
 for(const [mode,word] of [["pace","AB"],["quad","1"],["remote","35"],["radial","11"],["transit","1"],["dyadic","128"],["timed","129"],
    ["switch","4101"],["contact","1011"],["ripple","0"]])assert.throws(()=>storageRun(null,{mode,word}));
 
+// Verify balanced arrivals, the moving counter and the two detector reports.
+for(const state of [0,1,2,3,4,5,6,7]){
+  for(const flip of [false,true]){
+    const s=replayStorage({mode:"counted",state,flip});
+    const value=(state>>1&1)^(state&1)^Number(flip);
+    const start=value?1:(state>>2)*2;
+    assert.equal(s.events[s.index(684)].value,String(start));
+    assert.equal(s.route.hits.length,start===2?3:0);
+    for(const word of ["7","163","274"])replayStorage({mode:"outpost",state,word,flip});
+    if(state<4){
+      for(const word of ["6/2/A","1/F/B","8/6/B"])replayStorage({mode:"marked",state,word,flip});
+      for(const word of ["NOT","OR"])replayStorage({mode:"remotegate",state,word,flip});
+      for(const mode of ["far","quarter"])replayStorage({mode,word:"8/8/6/1?0-1?",state,flip});
+    }
+    if(state<2){
+      for(const word of ["168","248"])replayStorage({mode:"returnline",state,word,flip});
+      replayStorage({mode:"addressed",word:"0123",state,flip});
+    }
+  }
+  if(state<4)for(const mode of ["far","quarter"])for(const word of ["0/0/1","8/9/6","9/8/6"])replayStorage({mode,word,state});
+}
+for(const word of ["16/0/0/ABM","0/8/1","1/F/2/M","12/7/0/ABMMABBBA"])replayStorage({mode:"counted",word});
+for(const word of ["1/1","32/FFFFFFFF"])replayStorage({mode:"distance",word});
+for(const word of ["0/1001","12/1101","13/1101","30/01"]){
+  const s=replayStorage({mode:"compass",word});
+  if(word.startsWith("1"))assert.equal(s.events[s.index(2691)].value,word.startsWith("12")?"1":"0");
+}
+for(const word of ["1","000000","111111","101000","1000000000000000"]){
+  for(const state of [0,1]){
+    const orig=replayStorage({mode:"borrow",word,state});
+    assert.equal(parseInt(orig.result,2)+state,parseInt(word,2)+(orig.carry<<word.length));
+    if(state)replayStorage({mode:"borrow",word,state,flip:true});
+  }
+}
+for(let state=0;state<4;state++)for(const g of GATES)for(const h of GATES)for(const keep of ["A","B"]){
+  const p={mode:"marked",state,word:g.hex+"/"+h.hex+"/"+keep};
+  for(const flip of [false,true])storageRun(null,{...p,flip});
+}
+for(const [mode,word] of Object.entries({counted:"0/5/4",quarter:"-1/3/F",far:"3/5/Z",distance:"3/2",borrow:"121",compass:"31/1",outpost:"1",remotegate:"AND",addressed:"24",marked:"6/1/D",returnline:"22"}))
+  assert.throws(()=>storageRun(null,{mode,word}));
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);

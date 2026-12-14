@@ -31,6 +31,9 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
+  "Moving registers":["compass","borrow","addressed"],
+  "A running clock":["marked","outpost","remotegate","returnline"],
+  "Countdown and control":["counted","distance","far","quarter"],
   "Returning signals":["remote","quad","radial","pace","timed"],
   "Moving targets":["switch","contact","ripple","dyadic","transit"],
   "Counting blocks":["unary","policy","handoff","counterflip"],
@@ -192,12 +195,13 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
     $("#c-state-label").hidden=!state;
-    $("#c-state-label span").textContent=extended?({recall:"AB",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
+    $("#c-state-label span").textContent=extended?({recall:"AB",borrow:"Borrow",addressed:"A",far:"AB",quarter:"AB",marked:"AB",outpost:"VUW",remotegate:"VU",returnline:"V",counted:"Route",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
     const total=extended?options[m][3]:m==="four"?4:2;
-    const label=k=>m==="lookup"?[...k.toString(2).padStart(4,"0")].reverse().join(""):
+    const label=k=>m==="counted"?(k>3?"Long":"Short")+" · "+(k&3).toString(2).padStart(2,"0"):
+      m==="lookup"?[...k.toString(2).padStart(4,"0")].reverse().join(""):
       m==="sensor"?["Rescan","Latch"][k]:
       m==="front"?["NAND","Y → X"][k]:
-      ["recall","reload","select","remote","radial","pace","timed","switch","ripple","policy","handoff","counterflip","dualread","third","drive","bankroute","bankpoll","compose","outputs","travelpair","frontnor","gate8","beacon","live","twin","watchgate","couple","echo","edge","dual","pulses","router","paired","single","tiles","toffoli","actions","banks","address","coupled","sequence","tape"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
+      ["recall","reload","select","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","radial","pace","timed","switch","ripple","policy","handoff","counterflip","dualread","third","drive","bankroute","bankpoll","compose","outputs","travelpair","frontnor","gate8","beacon","live","twin","watchgate","couple","echo","edge","dual","pulses","router","paired","single","tiles","toffoli","actions","banks","address","coupled","sequence","tape"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
     $("#c-state").innerHTML=Array.from({length:total},(_,k)=>`<option value="${k}">${label(k)}</option>`).join("");
 
     $("#c-state").value=String(s.state??0);
@@ -216,9 +220,9 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       flip?s.flip?`Diagnostic copy · One cell at site ${site(s.edit[1])} changes just after tick ${s.edit[0]}. The rest of the run follows Rule 30.`:
       "The left background repeats forever. This view shows the first few rounds. Try flipping one cell to check which later reads depend on it.":
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
-    $("#c-live").hidden=!s.passes&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
+    $("#c-live").hidden=!s.passes&&!s.digits&&!s.route&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
     $("#c-live").innerHTML=$("#c-live").hidden?"":livePanel(s);
-    $(".bench",main).classList.toggle("long-input",["switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
+    $(".bench",main).classList.toggle("long-input",["borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
     $("#c-scans").hidden=!s.scans;
     $(".clock-tape",main).hidden=!!s.scans||!!s.passes;
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");
@@ -334,6 +338,11 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     player.seek(s.events[s.index(player.tick)+1]?.tick??0);
   };
   $("#c-live").onclick=e=>{
+    const route=e.target.closest("[data-route]");
+    if(route){
+      const s=player.sim;
+      return load({mode:s.mode,word:s.word,state:4*(+route.dataset.route)+(s.state&3)},player.tick);
+    }
     const b=e.target.closest("[data-pass]");
     if(b?.dataset.gate)return load({mode:player.sim.mode,state:player.sim.state,word:b.dataset.gate},+b.dataset.pass);
     if(b)player.seek(+b.dataset.pass);

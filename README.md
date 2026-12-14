@@ -28,6 +28,40 @@ and the [remaining proof obligations](https://rule30.computer/rule30-computer.pd
 
 ## Latest findings
 
+**A reset can leave a readable record.** Start the same four commands
+from [12](https://rule30.computer/#circuits?demo=growth&mode=compass&t=2690)
+or [13](https://rule30.computer/#circuits?demo=growth&mode=compass&word=13%2F1101&t=2690).
+Both counters reset to zero, then reach one and two. At tick 2,690
+three cells read `100` or `101`. Step once. The middle cell now gives
+1 or 0, distinguishing the original counts. The [proof](COMPASS.md)
+covers a family of arbitrarily delayed comparisons.
+
+**Two input lengths can start the same program.** A countdown
+feeds a three-state register through an [89-cell connector](COUNTED.md).
+With XOR on 11, both routes compute zero.
+The [short route](https://rule30.computer/#circuits?demo=growth&mode=counted&state=3&t=684)
+turns it into state 0. The [long route](https://rule30.computer/#circuits?demo=growth&mode=counted&t=684)
+turns it into state 2. Both reach site 1101 at tick 684. All program
+and receiver cells are identical. Only the second run reports, first
+at tick 2,865. A true XOR would give state 1 on both routes.
+
+| Experiment | What to watch |
+| --- | --- |
+| [Subtract one](https://rule30.computer/#circuits?demo=growth&mode=borrow&t=624) | `101000` becomes `100111`. Each [written digit](DIAMOND.md) controls the next borrow. |
+| [Add one repeatedly](https://rule30.computer/#circuits?demo=growth&mode=quarter&t=180) | Two binary digits [carry](WATCH_QUARTER.md) every other step. Any of 16 instructions can combine them. |
+| [Count twelve-cell blocks](https://rule30.computer/#circuits?demo=growth&mode=distance&t=330) | Twelve blocks give the first report at 360. [Compare two lengths](https://rule30.computer/#circuits?demo=growth&mode=far&t=330) to deliver a [gate into NAND](WATCH_FAR.md). |
+| [Write before choosing](https://rule30.computer/#circuits?demo=growth&mode=addressed&t=1918) | A [moving address](TRAVELING_DISPATCH.md) chooses between a fresh write and the complement of its neighbor. |
+| [Two marked gates](https://rule30.computer/#circuits?demo=growth&mode=marked&t=117) | The [first two hits](QUICK_ECHO.md) deliver any two gates in sequence. The clock keeps running. |
+| [Far NAND](https://rule30.computer/#circuits?demo=growth&mode=outpost&t=274) | A [distant register](QUICK_REMOTE.md) can also [apply OR or NOT](https://rule30.computer/#circuits?demo=growth&mode=remotegate&t=275) or [bring a bit back](https://rule30.computer/#circuits?demo=growth&mode=returnline&t=248). |
+
+**Universality remains open.** The old counter value can change a later
+gate. We still need a way for the answer to direct the next operation
+on growing memory, repeatedly, on one undisturbed orbit. The
+[proof plan](PROOF_PLAN.md) separates this goal from a different
+[odd-return question](TRANSIT_PARITY.md) about finite register control.
+
+### A seven-cell counter
+
 **A counter can grow, shrink and report at zero.** At site 1, count
 complete copies of `0100110`. Every four ticks the cells that follow
 these blocks decide whether to add up to three units or consume one.
@@ -55,11 +89,6 @@ constructions.
   hands its result to the [next gate](DYADIC_CHAIN.md) at the same
   cell and tick. This chain has no last stage. Its gate times grow
   by a factor of four, and the launch time chooses the operands.
-
-**Universality is open.** The next goal is to let one computed
-result select a new counter operation, then repeat with the updated
-count and all unused memory intact. A universal counter program
-would need two independently controllable unbounded counters.
 
 ### Two programmable gates
 

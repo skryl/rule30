@@ -2,6 +2,29 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+
+  compass:["Read a count after reset","A register grows, resets and starts again. The old value can still affect a later calculation while new instructions run.",
+    "Try 12/1101 and 13/1101. After the same three instructions both counts are 2. Compare the three cells at tick 2,690 and the next row."],
+  borrow:["Subtract one in Rule 30","A borrow travels through a binary number. Each new digit helps decide whether the next digit must change.",
+    "Enter up to sixteen bits. With incoming borrow 1, 101000 becomes 100111. Flip the third write to interrupt the borrow."],
+  addressed:["Write before choosing","A moving address writes an option into a cleared slot. It selects one of two bits and carries that answer into the next record.",
+    "Choose the initial address A. Try 111 from zero and flip the selected cell after tick 1,918."],
+  far:["Carry a gate into NAND","Two physical lengths are compared. On equality a gate result enters a NAND accumulator that can keep computing.",
+    "Enter data count D, left count R and gate 0–F. Try 8/8/6, 8/9/6 or 9/8/6. Add /1?0-1? for more commands."],
+  quarter:["A two-bit register with carry","Two input cells load a moving binary register. Every 30 ticks it adds one. A selected gate then combines both digits and writes an accumulator.",
+    "Try 8/8/C with AB = 11. C selects the high bit. Flip a cell at tick 180 and follow its effect through the next five crossings."],
+  distance:["How far until zero?","Every 30 ticks a twelve-cell block disappears. The detector reads 01 exactly when the last block has gone.",
+    "Enter 1–32 blocks and an odd hexadecimal payload. For 12/9B, the first 01 occurs at tick 360."],
+  marked:["Two gates on a running clock","A first report supplies a gate result to a second gate. The same detectors watch every tick and the clock keeps running.",
+    "Try 6/2/A with AB = 11. This requests XOR, followed by gate 2 on A and the XOR result. Flip the latch and compare the second report."],
+  outpost:["A NAND outside the register","Two distant inputs form an OR. A third input joins it in a NAND well outside the original register. The answer returns to the clock.",
+    "Choose V, U and W. Enter 7, 163 or 274 to change the OR, the traveling V or the NAND result in a diagnostic copy."],
+  remotegate:["Compute away from the receiver","Two possible commands send a bit away and receive a computed answer. The first marked instruction reads V OR U or NOT V.",
+    "Choose OR or NOT. Flip the bit at site 55 on tick 168. When U is one, OR ignores the change."],
+  returnline:["Leave the original register","A bit starts at site 2. It reaches sites 55 and 47 outside the initial 32 cells before returning to the original receiver.",
+    "Choose V and enter 168 or 248 as the comparison time. Flip that cell and inspect the first marked instruction."],
+  counted:["Two routes, one register","Two different countdowns deliver a bit to the same site at the same tick. A shared program uses the result to decide whether a fixed detector will ever light up.",
+    "Choose Long or Short and two input bits. Try 2/6/2 for distance 2, XOR and accepting state 2. Compare the register at tick 684."],
   remote:["Two records come back","Site 1 sends two bits to distant sites 510 and 238. After ten quiet reads the same station computes XNOR of the two records.",
     "Choose PQ to vary the two inputs. With 00, flip record 510 or 238 at tick 544. Compare the reader at 3,299."],
   quad:["Read beyond the seed","A stationary controller reads the same site every 272 ticks. One result affects a new input beyond the last initial bit. That input helps determine a later AND.",
@@ -87,6 +110,61 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  marked:["The first two reports",
+    "The detectors watch for two patterns, one per answer. The first two hits always return G(A,B), then H(A,R) or H(B,R), where R is the result of G. Later hits are possible.",
+    "Flipping site 2 three ticks after the first hit changes the input to H. There is no signal from the simulator to start the next command. The clock continues on its own.",
+    "The selected 25-bit program leaves two physical inputs at sites 7 and 14. All 512 choices of gates and retained input work for all four assignments. A latch replacement works with either value. The second hit occurs by tick 437.",
+    "QUICK_ECHO",["QuickEchoPair","diagnostic",48],["QuickEchoPair","computer",62],["QuickEchoPair","layout",76]],
+  outpost:["A result from beyond site 32",
+    "At tick 7, site 166 holds U OR W. At tick 163, site 73 carries V. Their NAND reaches site 51 at tick 274. Only later does the answer reappear near site 1.",
+    "From tick 144 through 279 all sites through 32 are identical across all inputs and all three latch replacements. The varying data is physically outside the register during that interval.",
+    "The left detector reads sites −6 through 8. The first occurrence of 001010100111000 marks zero, and 001010100011110 marks one. All ordinary runs report at 437, 485 or 613.",
+    "QUICK_REMOTE",["QuickFarNandLayout","independent",105],["QuickFarNandLayout","computer",126]],
+  remotegate:["Compute on a returning path",
+    "The signal V reaches site 55 outside the initial register. Site 35 then holds the command result, which controls the first marked instruction back at the receiver.",
+    "The input U occupies site 156. The OR command can use that bit. The NOT command ignores it. The diagnostic changes just the earlier copy of V.",
+    "The two distant reads occur at ticks 168 and 275. The fixed detector later gives the computed value. After the report, that value supplies both operands of a NAND.",
+    "QUICK_REMOTE",["QuickRemoteLayout","layout",24],["QuickRemoteLayout","independent",89],["QuickRemoteLayout","computer",100]],
+  returnline:["A round trip for one bit",
+    "The initial right word occupies just 32 sites. Two copies starting with different values of V agree on all sites up to 32 during the two later observations.",
+    "A single-cell comparison can change either the first distant copy at site 55 or the next one at site 47. The first marked instruction returns the changed bit.",
+    "The first distant site is read at tick 168 and the next at 248. The ordinary first report occurs at 533 or 485. The subsequent NAND gets the returned value twice.",
+    "QUICK_REMOTE",["QuickRelay","Loaded.storage",106],["QuickRelay","independent",133],["QuickRelayLayout","second",74]],
+  compass:["What survives a reset",
+    "A zero command leaves zero in place and increases a positive count by one. A one starts a counter at one or resets a positive counter. The marker moves left for zero and right for a positive count.",
+    "A signal from the old marker continues toward the original command. Their later XOR can distinguish counts that reset to the same value. Feeding that answer into a new command is still open.",
+    "At tick 820i use x = −120i. Count zero has its first difference from the periodic background at x + 3. For positive c it occurs at x + 202c − 2. At delay 2020q + 670 the command and the test c > 9q + 3 meet, provided c ≥ 9q + 3.",
+    "COMPASS",["CompassRun","orbit",89],["CompassProbe","gate",19],["CompassProbe","stationary",37]],
+  borrow:["A borrow from a written bit",
+    "Subtracting one changes each trailing zero to one until the first one becomes zero. The borrow then stops. On all zeros the result wraps to all ones and the final borrow is one.",
+    "The new digit controls a second write. Its complement feeds the borrow in the next register. A single changed digit can alter arbitrarily many later writes. A second pass over the result remains open.",
+    "Let C be the incoming borrow, X the digit and V = X XOR C. A controlled flip writes W = C AND NOT V. Its complement Z controls C′ = C AND Z. The digits satisfy output + initial borrow = input + 2ⁿ × final borrow.",
+    "DIAMOND",["DiamondSubtract","arithmetic",32],["DiamondSubtract","subtract",78],["DiamondBatch","batch_live",72]],
+  addressed:["Two options in the same row",
+    "The low command bit D and address A write B = A OR D. The other option is the complement of G. On zero read B. On one read NOT G. That answer becomes the address at the next step.",
+    "Changing the selected site reverses the answer. Changing only the unused option does nothing. All later records still work. This is one moving address bit with the commands supplied in advance.",
+    "Round i begins at t = 687 + 2340i and x = −614i. At t + 1231, sites x − 322, x − 321 and x − 312 hold G, B and A. The next address appears at site x − 580.",
+    "TRAVELING_DISPATCH",["DispatchRead","resume",51],["DispatchRead","selective",71],["DispatchRead","feedback",85]],
+  far:["A length comparison with an output",
+    "If D is smaller, the detector sees 01 when the data arrives. If R is smaller, the detector sees 01 one tick after the left program releases. A tie transfers the computed bit instead.",
+    "The carried bit inverts every crossing. For even D the accumulator gets the gate result. For odd D it gets the complement. A comparison can change one site along that path.",
+    "The first report is at 60 + 30D for D < R and 61 + 30R for R < D. On equality the accumulator loads at 90 + 30R. Each following instruction costs 100 ticks unless an earlier test succeeds.",
+    "WATCH_FAR",["WatchFarCode","fixed_program",69],["WatchIntervene","reversal",54]],
+  quarter:["Watch the high bit change",
+    "Four crossings load the low bit NOT A and the high bit A XNOR B. The value runs through 0, 1, 2 and 3 in order, wrapping back to 0. A carry changes the high bit when the low bit was one.",
+    "After matching counts, any of 16 gates can read the pair. A comparison changes just one physical site. Allow five crossings for that change to settle into the opposite high digit.",
+    "At tick 120 + 30j the value is (NOT A + 2 × [A = B] + j) mod 4. Offsets 3 and 28 in the payload carry those bits. The selected gate takes 64 ticks and the next NAND uses its result.",
+    "WATCH_QUARTER",["WatchQuarter","Word.step",43],["WatchQuarterCode","fixed_program",35],["WatchDivert","decisive",73]],
+  distance:["The count is a length",
+    "Count complete 000100111110 blocks starting at site 1. The payload beyond them begins with a one, so the boundary can be read without a stored length.",
+    "The background on the left repeats twelve cells. It works for any count and every odd positive payload. The payload changes and grows as blocks disappear.",
+    "Pack a block by replacing x with 1992 + 4096x. Each crossing takes thirty ticks. The first report at sites 0 and 1 occurs at 30n for n blocks.",
+    "WATCH_FAR",["WatchTransit","transport",49],["WatchTransit","report",56],["WatchFarCode","fixed_count",39]],
+  counted:["How the routes meet",
+    "Every 60 ticks the two fronts close by seven blocks. On a true gate result both routes deliver state 1. A false result gives state 0 on the short route or 2 on the long one. The short route has time for two swaps that undo each other.",
+    "The shared program maps the chosen state to 1 and the others to 0. A final 1 triggers 00101011 at sites −6 through 1 every 17 ticks. A final 0 keeps the detector silent forever. The count is consumed during this run.",
+    "The routes use 7(N + 1) + 2 and 7(N + 8) + 3 blocks. The difference costs 7 × 60 + 12 ticks. Two commands cost 432 ticks and occupy 652 sites. At 60N + 564 the registers coincide in space and time. One diagnostic change during the crossing reverses the bit delivered to the register.",
+    "COUNTED",["CountedMachine","common",24],["CountedBalance","checkpoint",89],["CountedMachine","automatic",90],["CountedProbe","diagnostic",39]],
   remote:["Write twice, then wait",
     "The first two reads occur at 35 and 307. At 544 the results are stored far apart. The ten following samples return zero for all four inputs. The read at 3,299 tells whether P and Q match.",
     "The comparison starts from 00 and changes just one stored record. This reverses the final XNOR. Repeating the read at the original station for an unbounded succession of more distant records remains open.",
@@ -302,6 +380,33 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.digits)return inspect("Subtract from right to left",
+    "At each step the incoming borrow changes one digit. That new digit then affects the outgoing borrow. Choose a row to inspect the high write.",
+    s.digits.map(({t,old,carry,high,next},i)=>[t,"Digit "+(i+1)+" · "+old+" − "+carry,"Write "+high+" · next "+next]));
+  if(s.visitsCompass)return '<h2>Recover an earlier count</h2><p>In the last two trials the same commands reset both counts at tick 820. Watch the old count reach a new XOR after the third command.</p><div class="revisit-list">'+
+    link("compass","0/1001",0,2460,"Start from zero","Grow to 3")+
+    link("compass","12/1101",0,2690,"Start from 12","100 → 1")+
+    link("compass","13/1101",0,2690,"Start from 13","101 → 0")+"</div>";
+  if(s.lengths)return '<h2>Change the left count</h2><p>The data count D is fixed. Compare it with the left count R. Equal lengths continue into the accumulator. Try adding /1?0-1? to the input to run a longer program.</p><div class="revisit-list">'+
+    s.lengths.alternatives.map(([w,t,z])=>link(s.mode,w,s.state,t,"R = "+z,z===s.lengths.d?"Continue":"First 01")).join("")+"</div>";
+  if(s.choices)return inspect("Read the selected option",
+    "Choose 0, 1, 2 or 3 per instruction. The low bit of each digit is data D. The high bit is the answer for address 1. The answer for address 0 is the newly written B.",
+    s.choices.map(({t,s,b,g,ans})=>[t,"A = "+s+" · B = "+b+" · G = "+g,"Next "+ans]));
+  if(s.reports)return inspect("Before and after the report",
+    "A detector compares the same fifteen cells at every tick. The last sample shows a NAND that has already used the answer twice.",
+    s.events.map(e=>[e.tick,e.label,e.value]));
+
+  if(s.route){
+    const {program,ops,guard,stop,sync,padding,registers}=s.route;
+    const state=registers.find(r=>!r.i).state;
+    return inspect("Program the register",
+      "Enter distance 0–16, a gate 0–F and an accepting state 0–2. Optionally add commands, as in 2/6/2/ABM. A swaps 0 and 1. B swaps 1 and 2. M maps 0 and 2 to 1, and 1 to 2.",
+      [[sync,"Common start","State "+state],
+        ...Array.from(ops,(c,i)=>[sync+216*(i+1),"Command "+c,"State "+registers.find(r=>r.i===i+1).state]),
+        [sync+216*(ops.length+guard.length),"Classifier",guard],
+        ...(padding?[[stop-21,"Cancelling pairs",padding+" × AA"]]:[]),
+        [stop,"First pulse test",s.route.hits.length?"Accept":"Reject"]]);
+  }
   if(s.intervals)return inspect("Follow the instruction times",
     "Each eight-cell clock word starts a NAND. A one comes back in eight ticks. A zero takes twice as long.",
     s.intervals.map(({t,u,v,stored,gap})=>[t,"NAND("+u+", "+v+")","Store "+stored+" · next +"+gap]));

@@ -22,6 +22,10 @@ Over a nearby y a single invariant ranking distinguishes both pairs. Rank compar
 
 ## A separate dichotomy
 
+The [subsequent parity proof](TRANSIT_PARITY.md) shows that odd
+returns alone exclude the second obstruction. The dichotomy below
+is an intermediate step in that equivalence.
+
 [Theorem dichotomy](Rule30/TransitDichotomy.lean) gives a second equivalent test. Transitivity holds exactly when both statements below hold.
 
 1. Every finite prefix has some odd-time return.

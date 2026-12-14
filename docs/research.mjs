@@ -160,6 +160,13 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["compass",2690,"A reset count changes a later XOR"],
+    ["borrow",624,"Subtract one using the digit just written"],
+    ["quarter",180,"Two digits count with a carry"],
+    ["outpost",274,"A NAND outside the original register"],
+    ["distance",330],["far",330],["addressed",1918],["marked",117],["remotegate",275],["returnline",248],
+
+    ["counted",684,"Two countdowns reach the same programmable register"],
     ["remote",3299,"Retrieve two distant records at the same reader"],
     ["pace",21,"The result chooses the next instruction time"],
     ["dyadic",1292,"An unlimited chain of controlled flips"],
@@ -240,9 +247,9 @@ function checklist(items,done) {
 export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
-    '<p>A seven-cell block counts as one unit. A growing word adds and removes units. Two fixed cells report an attempted subtraction at zero. Separate circuits bring two saved bits back to one reader and let a NAND set the time of its next instruction.</p>'+
-    '<p>We can program one signed update and a separate output bit. We still need a way for that result to choose a new operation on the updated memory, as many times as the program requires.</p></div>'+
-    '<div class="counter-demo"><span>Counter example</span><div>3 → 0</div><span>Three additions and six subtractions. The first report comes at tick 308.</span><a href="#circuits?demo=growth&mode=unary&t=28">Watch the count change →</a></div></section>'+
+    '<p>A moving counter grows, resets and starts again. An old value can still change a later XOR after a reset. Another circuit subtracts one from a binary word of any width. Each new digit controls the next borrow.</p>'+
+    '<p>A countdown now starts a three-state program with a fixed detector. These circuits use different layouts. We still need one that can repeatedly choose operations on its own growing memory.</p></div>'+
+    '<div class="counter-demo"><span>Old count</span><div>12 or 13?</div><span>Both reset to zero. A later gate tells them apart.</span><a href="#circuits?demo=growth&mode=compass&t=2690">Compare the two runs →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Five routes to universality</h2><p>One successful route would suffice. Each needs a simulation that works for every step and reports exactly when the source halts.</p>'+checklist(open,false)+'<a class="source" href="./rule30-computer.pdf">Read the whitepaper →</a></section></div>'+
     '<section class="card deep"><h2>Research notes</h2>'+

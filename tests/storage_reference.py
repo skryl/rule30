@@ -38,6 +38,64 @@ def radial_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode == "compass":
+        import compass
+        c, commands = word.split("/")
+        n, x = compass.prepare(commands, int(c))
+        left = "".join(str(compass.stock(-1-n-i)) for i in range(101))
+        return Row(f"{x:b}"[::-1], -n, left)
+    if mode == "borrow":
+        import diamond
+        x, n = diamond.encode(diamond.parse(word), state)
+        return Row(f"{x:b}"[::-1], -n)
+    if mode == "addressed":
+        import front_dispatch
+        n, x = front_dispatch.prepare(tuple(map(int, word)), state)
+        return Row(f"{x:0{n+763}b}"[::-1], -n)
+    if mode == "distance":
+        import watch_far as f
+        n, x = word.split("/")
+        return Row("0"+f"{f.pack(int(n), int(x, 16)):b}"[::-1], 0, f.WALL[::-1])
+    if mode in ("far", "quarter"):
+        import watch_far as f
+        import watch_quarter as q
+        from watch_program import plan
+        from watch_store import left_cone
+        ds, rs, gs, *ops = word.split("/")
+        d, r, g = int(ds), int(rs), int(gs, 16)
+        a, b = divmod(state, 2)
+        if mode == "quarter":
+            x, cmds = f.pack(d+4, q.load(a, b)), q.commands(g, r, "".join(ops))
+        else:
+            x, cmds = f.pack(d+2, f.load(g, a, b)), f.commands(r, "".join(ops))
+        n = len(plan(cmds))+600
+        return Row("".join(map(str, reversed(left_cone(cmds, n))))+f"{x:b}"[::-1], 1-n)
+    if mode == "marked":
+        import quick_echo as q
+        g, h, side = word.split("/")
+        x = q.word(int(side == "B"), int(g, 16), int(h, 16), *divmod(state, 2), 0)
+        return Row("01111101"+f"{x:025b}"[::-1], -7, "1011111")
+    if mode in ("outpost", "returnline", "remotegate"):
+        import quick_remote as q
+        if mode == "outpost":
+            v, u, w = map(int, f"{state:03b}")
+            x = q.initial(v) | 1 << 164 | u << 171 | w << 172
+        elif mode == "returnline":
+            x = q.initial(state)
+        else:
+            x = q.initial(state >> 1) | ((state & 1) << 155) | (1874*(word == "NOT") << 112)
+        return Row("01111101"+f"{x:b}"[::-1], -7, "1011111")
+    if mode == "counted":
+        import counted
+        n, g, accept, *extra = word.split("/")
+        ops = tuple(counted.NAMES["ABM".index(c)] for c in "".join(extra))
+        r = counted.prepare(int(n), state >> 2, int(g, 16), *divmod(state & 3, 2),
+                            ops, (int(accept),))
+        # Extend the cone by the same 544 cells as the browser viewport.
+        width = 1-(r.stop-21)-r.first
+        margin = width+544
+        x = counted.controller(r.stop-21, margin) | (r.cells >> width) << margin
+        return Row(f"{x:b}"[::-1], r.first-544)
     if mode in ("remote", "quad", "radial"):
         import quad_remote as f
         import radial_mux as r

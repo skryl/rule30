@@ -1,3 +1,8 @@
+import {bearing} from "./bearing.mjs";
+import {borrow,options} from "./written.mjs";
+import {distance,crossing} from "./countdown.mjs";
+import {marked,outpost} from "./tagged.mjs";
+import {counted} from "./counted.mjs";
 import {pace,timed,transit} from "./dispatch-time.mjs";
 import {station,radial} from "./station.mjs";
 import {switches,contact,ripple,dyadic} from "./returning.mjs";
@@ -11,6 +16,17 @@ import {front,live,twin} from "./routes.mjs";
 import {target} from "./target.mjs";
 
 export const controllerModes={
+  compass:["Read after reset","12/1101","Count/ops",0],
+  borrow:["Binary subtraction","101000","Digits",2,1],
+  addressed:["Addressed write","111","Choices",2,0],
+  far:["Count into NAND","8/8/6","D/R/gate",4,2],
+  quarter:["Addition with carry","8/8/C","D/R/gate",4,3],
+  distance:["Count down to zero","12/9B","N/data",0],
+  marked:["Two marked gates","6/2/A","G/H/input",4,3],
+  outpost:["NAND outside the register","274","Flip tick",8,5],
+  remotegate:["Return OR or NOT","NOT","Gate",4,2],
+  returnline:["Leave and return","168","Flip tick",2,1],
+  counted:["Two routes, one register","2/6/2","N/G/accept",8,7],
   remote:["Two distant records","510","Flip site",4,0],
   quad:["A fresh AND input","35","Flip tick",0],
   radial:["Moving NOR selector","5","Visits",16,14],
@@ -54,6 +70,9 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  compass:bearing,borrow,addressed:options,far:crossing,quarter:crossing,distance,
+  marked,outpost,remotegate:outpost,returnline:outpost,
+  counted,
   remote:station,quad:station,radial,pace,timed,transit,switch:switches,contact,ripple,dyadic,
   unary:counter,policy:counter,handoff:counter,counterflip:counter,
   dualread:decoder,third:decoder,drive:decoder,bankroute:bankRead,bankpoll:bankRead,bankflip:bankRead,
@@ -62,4 +81,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

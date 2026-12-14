@@ -11,7 +11,7 @@ const repeat=n=>Array(n).fill(3);
 export const program=s=>[...s].flatMap(c=>data.packets[c]);
 export const cost=commands=>commands.reduce((t,c)=>t+c+1,0);
 
-export function compile(commands,x,n){
+export function compile(commands,x,n,gap="0"){
   const patch=Uint8Array.from(data.stopWall.repeat(Math.ceil(n/155)).slice(0,n),Number);
   // A command c gives a zero then c ones. Solve for each earlier row
   // from the known right pair, stopping outside the full viewing cone.
@@ -24,7 +24,7 @@ export function compile(commands,x,n){
       }
     }
   }
-  return row(patch.reverse().join("")+"0"+little(x),1-n);
+  return row(patch.reverse().join("")+gap+little(x),1-n);
 }
 
 export function detector(sim,tail){

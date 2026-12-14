@@ -1,3 +1,5 @@
+import {subtractPanel,updateSubtract} from "./count-route.mjs";
+import {routePanel,updateRoute} from "./count-route.mjs";
 import {countPanel,updateCount} from "./count-view.mjs";
 import {setupFlow,updateFlow} from "./flow-view.mjs";
 import {panel as circuitPanel,update as circuitUpdate} from "./controller-panel.mjs";
@@ -111,6 +113,8 @@ export function monitorTimeline(s){
 
 // Keep the byte buttons mounted during playback, including keyboard focus.
 export function livePanel(s) {
+  if(s.digits)return subtractPanel(s);
+  if(s.route)return routePanel(s);
   if(s.counts)return countPanel(s);
   if(s.flow)return setupFlow(s);
   if(s.bank||s.samples)return circuitPanel(s);
@@ -125,6 +129,8 @@ export function livePanel(s) {
 
 // The detector state never depends on a later matching tick.
 export function updateLive(panel,s,t) {
+  if(s.digits)return updateSubtract(panel,s,t);
+  if(s.route)return updateRoute(panel,s,t);
   if(s.counts)return updateCount(panel,s,t);
   if(s.flow)return updateFlow(panel,s,t);
   if(s.bank||s.samples)return circuitUpdate(panel,s,t);
