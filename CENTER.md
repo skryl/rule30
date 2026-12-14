@@ -2,6 +2,8 @@
 
 **The general case remains open here.** Start with a single black cell at position 0 on an otherwise white infinite line. Let `c(t)` be the bit at that same position after `t` steps. [Wolfram Prize Problem 1](https://www.wolframprize.org/) asks whether there are integers `T ≥ 0` and `p > 0` with `c(t+p) = c(t)` for **every** `t ≥ T`. A long repeating stretch in a finite simulation cannot certify that condition.
 
+[New counts and spacings](HIGH_NOTES.md) · [Earlier lifting bounds](LIFT_NOTES.md)
+
 ## What the proofs exclude
 
 The results below apply after any finite transient. Most of their lemmas apply more generally to any fixed column of any configuration with a leftmost black cell, even if the right side is infinite.
@@ -12,6 +14,8 @@ The results below apply after any finite transient. Most of their lemmas apply m
 | `center_gap16` | It must also contain arbitrarily late runs of 1 to 16 zeros bracketed by ones. |
 | `center_high_plateau` | A repeating block of the form `1^h w` is impossible when `h ≥ 7n + 2` and `length(w) ≤ 4n` for some natural number `n`. The intervening bits are arbitrary. |
 | `center_sparse_burst` | For every nonempty word `w` starting in 1, the block `0^h w` cannot repeat forever if `h ≥ Burst.separation (length w)`. This bound is explicit and very large. |
+| `center_zeros` | Every period of length at least `24 × 3^k` contains at least `k + 3` zeros. |
+| `center_high_weight_bound` | Any fixed upper bound on the number of ones gives an explicit upper bound on the period length. |
 | `center_low_weight` | Every periodic block of length `p ≥ 8 · 3^k` must have at least `k+1` zeros. For example, at least four zeros are required if `p ≥ 216`. |
 | `center_catalog` | Each of 50 listed blocks of lengths 8, 10, 11, 12, 13 or 14 is impossible as a repeating tail. The length-8 entries are `10000000`, `11000000` and `11111110`. |
 

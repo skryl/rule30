@@ -1,6 +1,6 @@
 # Registers that change during a countdown
 
-[Try three steps and an exit](https://rule30.computer/#feedback?demo=programs&mode=toffoli&word=B3&state=3)
+[Try three steps and an exit](https://rule30.computer/#circuits?demo=programs&mode=toffoli&word=B3&state=3)
 
 Two circuits use the [zero test](ZERO.md) as part of a longer run.
 Both begin with a finite row on blank backgrounds.

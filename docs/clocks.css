@@ -61,11 +61,12 @@
   .clock-example{gap:8px}.clock-example span{font-size:11px}
 }
 .small-lab{display:none}
-@media(max-width:970px){
-  .feedback-tabs{display:none}
+@media(max-width:1040px){
+  .circuit-tabs{display:none}
   .small-lab{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px;margin-bottom:12px}
-  .small-lab .preset{padding:0 12px;border-radius:7px;background:var(--raised)}
+  .small-lab .preset{min-width:0;padding:0 12px;border-radius:7px;background:var(--raised)}
   .small-lab .preset svg{right:9px}
+  .small-lab select{width:100%;max-width:100%;font-size:15px}
 }
 
 .lookup-table{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:15px}

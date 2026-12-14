@@ -1,6 +1,6 @@
 # Programming Rule 30 with packets
 
-[Run the packet simulator](https://rule30.computer/#feedback?demo=packets) ·
+[Run the packet simulator](https://rule30.computer/#circuits?demo=packets) ·
 [Inspect the command words](docs/packets.json) ·
 [Replay a program in Python](relay.py)
 
@@ -12,7 +12,7 @@ beside the next unread command, so the result becomes the next input.
 
 ## Try a divisibility test
 
-[Run the test on binary `10010`](https://rule30.computer/#feedback?demo=packets&machine=trit&state=0&ops=swap01,swap12,swap12,swap01,swap12).
+[Run the test on binary `10010`](https://rule30.computer/#circuits?demo=packets&machine=trit&state=0&ops=swap01,swap12,swap12,swap01,swap12).
 
 Read a binary number from left to right. If the remainder so far is
 `r`, appending a bit `b` changes it to `(2*r + b) % 3`. For a zero this
@@ -46,10 +46,10 @@ empty program.
 
 | Machine | Register | Cells per packet | Ticks per packet | Site change | Functions |
 |---|---|---:|---:|---:|---:|
-| [`nand`](https://rule30.computer/#feedback?demo=packets&machine=nand) | 1 bit | 144 | 96 | −48 | 4 of 4 |
-| [`bit`](https://rule30.computer/#feedback?demo=packets&machine=bit) | 1 bit | 244 | 156 | −88 | 4 of 4 |
-| [`cycle`](https://rule30.computer/#feedback?demo=packets&machine=cycle) | 1 trit | 218 | 144 | −74 | 24 of 27 |
-| [`trit`](https://rule30.computer/#feedback?demo=packets&machine=trit) | 1 trit | 326 | 216 | −110 | 27 of 27 |
+| [`nand`](https://rule30.computer/#circuits?demo=packets&machine=nand) | 1 bit | 144 | 96 | −48 | 4 of 4 |
+| [`bit`](https://rule30.computer/#circuits?demo=packets&machine=bit) | 1 bit | 244 | 156 | −88 | 4 of 4 |
+| [`cycle`](https://rule30.computer/#circuits?demo=packets&machine=cycle) | 1 trit | 218 | 144 | −74 | 24 of 27 |
+| [`trit`](https://rule30.computer/#circuits?demo=packets&machine=trit) | 1 trit | 326 | 216 | −110 | 27 of 27 |
 
 The output columns below give the new register value for each possible
 input. For example, `merge` sends both 0 and 2 to 1. Those two histories

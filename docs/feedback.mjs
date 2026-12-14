@@ -24,7 +24,7 @@ function lesson(s) {
     <details open><summary>Did the first write matter?</summary>
     <p>Start with all ones. Run an ordinary copy and then flip the cell at site ${sites.at(-1)} just after tick ${p.stride}. The head at tick ${p.stride*p.n} changes from 0 to 1. That changes the next write from 1 to 0. Flip the head too and the next write returns to 1.</p>
     <p>Flips are controlled interventions on separate copies. The ordinary run evolves by Rule 30 alone.</p>
-    <a class="source" href="#feedback?n=${p.n}&amp;t=${p.stride*(p.n+1)}">Compare at the next write →</a></details>
+    <a class="source" href="#circuits?n=${p.n}&amp;t=${p.stride*(p.n+1)}">Compare at the next write →</a></details>
     <details><summary>Where are the bits?</summary>
     <p>Read physical sites ${sites.join(", ")} on every multiple of ${p.stride}. ${separation?
       "XOR each bit with the cell "+separation+" sites to the right. At tick zero a copy of each input sits one site after the corresponding second probe. The two strips share a row and their cones stay separate through this test.":
@@ -83,7 +83,7 @@ export function feedback({main,templates,params,go,share,navTo,shareButton,intro
   const s=queue(p,input,flags);
   s.strip=Number(!!s.separation&&params.get("strip")==="1");
   const words=Array.from({length:2<<p.n},(_,i)=>i.toString(2).padStart(p.n+1,"0"));
-  main.innerHTML=intro("Feedback queue","Watch a NAND result return to the head and change a later write.",shareButton)+
+  main.innerHTML=intro("Circuits","In the NAND queue, a result returns to the head and changes a later write.",shareButton)+
     `<section class="bench queue" aria-label="Fixed-site queue simulation">
     <div class="bar">
     ${choice("size","Queue",templates.map(q=>option(q.n,q.n+" bits",q===p)).join(""))}
@@ -101,8 +101,8 @@ export function feedback({main,templates,params,go,share,navTo,shareButton,intro
     </aside></div>${controls("checkpoint")}</section>
     <p class="q-caption">${flags?"Diagnostic copy · "+copies[flags]+". Samples come before flips.":"One orbit · No interventions."} ${allowed.length<4?'Choose an all-ones queue to compare both flips.':"Switch runs to compare the same checkpoint."} Verified through tick ${s.horizon}.</p>`+lesson(s);
   const player=new Player(s,display,p.stride/2.25);
-  const link=(bits=input,flip=flags,t=player.tick)=>navTo("feedback",{n:p.n,bits,flip,strip:s.strip,t});
-  $("#size").onchange=e=>go(navTo("feedback",{n:e.target.value}));
+  const link=(bits=input,flip=flags,t=player.tick)=>navTo("circuits",{n:p.n,bits,flip,strip:s.strip,t});
+  $("#size").onchange=e=>go(navTo("circuits",{n:e.target.value}));
   $("#initial").onchange=e=>go(link(e.target.value,0,0));
   $("#copy").onchange=e=>go(link(input,+e.target.value));
   if(s.separation)$("#strip").onchange=e=>{

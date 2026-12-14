@@ -124,7 +124,7 @@ export function packetView({main, params, share, navTo, shareButton, intro, pack
   const picker=$("#packet-machine"), start=$("#packet-start"), editor=$("#packet-ops");
   let machine, player, lastRead;
   const target=[1,1,0];
-  const link = t => navTo("feedback",{demo:"packets",machine,state:player.sim.initial,ops:player.sim.ops.join(","),t});
+  const link = t => navTo("circuits",{demo:"packets",machine,state:player.sim.initial,ops:player.sim.ops.join(","),t});
   function compile() {
     const ops = compileTrit(packets.trit,target);
     for (const b of $$(".packet-matrix button"))

@@ -1,6 +1,6 @@
 # A computed selector that feeds the next crossing forever
 
-[Watch four encounters](https://rule30.computer/#feedback?demo=programs&mode=chain&word=01)
+[Watch four encounters](https://rule30.computer/#circuits?demo=programs&mode=chain&word=01)
 
 Two adjacent cells at sites 17 and 18 hold U and V. At tick 11,
 site 11 contains S = (NOT U) AND V. This bit determines which

@@ -1,6 +1,6 @@
 # Repeating logic gates in a 48-cell patch
 
-[Run the pair of gates](https://rule30.computer/#feedback?demo=programs&mode=paired&word=88&state=24)
+[Run the pair of gates](https://rule30.computer/#circuits?demo=programs&mode=paired&word=88&state=24)
 
 Set five cells individually and choose one 43-cell program. On blank tails, **the entire program returns every 2,048 ticks**, next to its updated register. Each round starts 2,048 sites to the right of the previous one. The same circuit can execute indefinitely.
 

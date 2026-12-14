@@ -1,6 +1,6 @@
 # Passing a raw result to the next gate
 
-[Follow the returning bit](https://rule30.computer/#feedback?demo=programs&mode=forward&word=717171707171&state=1)
+[Follow the returning bit](https://rule30.computer/#circuits?demo=programs&mode=forward&word=717171707171&state=1)
 
 At every instruction boundary, one Rule 30 cell holds the previous
 Boolean result. Three cells immediately to its right read `001`.

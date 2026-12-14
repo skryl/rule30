@@ -1,6 +1,6 @@
 # Selector cells change when a register reads a command
 
-[Run a selector](https://rule30.computer/#feedback?demo=programs&mode=selector&word=01)
+[Run a selector](https://rule30.computer/#circuits?demo=programs&mode=selector&word=01)
 
 Put a selector S at site 0 and a fixed zero at site 24. Both sites
 would normally be 1 in the repeating `1110` pattern. If S is 0, the

@@ -29,7 +29,7 @@ function notes(table) {
   return `<section class="card deep weighted-notes"><h2>From time to position</h2>
     <details><summary>How does a sign change the balance?</summary>
     <p>A trit has three possible values. Start at 1. For +, the pair BP runs 1 → 2 → 1 in 216 + 228 = 444 ticks. For −, NA runs 1 → 0 → 1 in 204 + 216 = 420 ticks. For a dot, AA returns to 1 in 432 ticks. Each pair restores the trit and leaves a timing difference of +12, −12 or 0.</p>
-    <p>Each opcode occupies 326 cells. A and B are the two swaps in the <a class="source" href="#feedback?demo=packets&amp;machine=trit">trit register</a>. P and N use the following physical tile sequences. The letters inside a packet denote tiles, separate from the opcode names.</p>
+    <p>Each opcode occupies 326 cells. A and B are the two swaps in the <a class="source" href="#circuits?demo=packets&amp;machine=trit">trit register</a>. P and N use the following physical tile sequences. The letters inside a packet denote tiles, separate from the opcode names.</p>
     <p><code>P · ${table.P[0]}</code><br><code>N · ${table.N[0]}</code></p></details>
     <details><summary>Why is each unit worth 20 sites?</summary>
     <p>For a program of n packets, start the trit at site 118n. The first packet sits directly to its left. Farther left are the remaining packets in execution order, then copies of a 20-cell tile. Zeros fill the right background. All cells evolve by Rule 30 alone.</p>
@@ -56,7 +56,7 @@ function notes(table) {
     ${research.proof("PhaseGate","PhaseGate.gate",phaseRev,422)}
     ${research.proof("PhaseGate","PhaseGate.truth_table",phaseRev,435)}</details>
     <details><summary>What can this counter do?</summary>
-    <p>This is a blind counter. The trit controls timing and the prepared packets determine what runs next. A different <a href="#feedback?demo=clocks">clock setup</a> can consume the count and use a zero test in a later instruction. The single-site proof covers every finite word. To keep seeking fast the player shows up to ${MAX_SQUARE} signs for one probe and ${MAX_SIGNS} in the other signed modes.</p>
+    <p>This is a blind counter. The trit controls timing and the prepared packets determine what runs next. A different <a href="#circuits?demo=clocks">clock setup</a> can consume the count and use a zero test in a later instruction. The single-site proof covers every finite word. To keep seeking fast the player shows up to ${MAX_SQUARE} signs for one probe and ${MAX_SIGNS} in the other signed modes.</p>
     ${research.proof("Weighted","Weighted.gates",rev,259)}
     ${research.proof("Weighted","Weighted.Ready.next",rev,287)}
     <a class="source" href="#proof">Universality →</a></details>
@@ -236,7 +236,7 @@ export function weightedView({main,params,share,navTo,shareButton,intro,packets}
   const subtitle=$(".intro p",main), original=subtitle.textContent;
   const mode=$("#weighted-mode"), word=$("#weighted-word"), state=$("#weighted-state"), error=$("#weighted-error");
   let player,last;
-  const link=t=>navTo("feedback",{demo:"weighted",mode:player.sim.mode,word:player.sim.word,state:player.sim.initial,t});
+  const link=t=>navTo("circuits",{demo:"weighted",mode:player.sim.mode,word:player.sim.word,state:player.sim.initial,t});
   function display(s,t) {
     const k=s.stepAt(t), e=s.events[k], next=s.events[k+1];
     $(".w-meter i").style.width=(next?(t-e.tick)*100/next.duration:100)+"%";

@@ -58,7 +58,7 @@ function lessons() {
   return `<div class="columns wake-lessons">
     <section class="card">
       <h2>A constant reader, a changing history</h2>
-      <p>The original <a href="#feedback?demo=packets&machine=bit">bit reader</a> starts at 1. Five <code>hold</code> packets prepare the memory. Your bits arrive as <code>hold</code> for 0 and <code>set</code> for 1. Both leave the reader at 1.</p>
+      <p>The original <a href="#circuits?demo=packets&machine=bit">bit reader</a> starts at 1. Five <code>hold</code> packets prepare the memory. Your bits arrive as <code>hold</code> for 0 and <code>set</code> for 1. Both leave the reader at 1.</p>
       <div class="row spread wake-row"><h3>245 cells</h3><span class="minor" id="wake-window-label"></span></div>
       <div id="wake-window" role="img"></div>
       <p>The eleven purple cells encode the reader. The remaining 234 cells distinguish all 32 five-bit histories. Each new input drops the oldest bit and joins on the right.</p>
@@ -251,7 +251,7 @@ export function wakeView({main,params,share,navTo,shareButton,intro,packets}) {
     const s=player.sim;
     const data={demo:"wake",bits:base.bits,mode:s.mode,k,gate:hex(gate)};
     if(s.flip)data.flip=1;
-    return navTo("feedback",{...data,t:player.tick});
+    return navTo("circuits",{...data,t:player.tick});
   }
   function reload(mode,flip=false,atResult=false) {
     const s=select(mode,flip);

@@ -66,7 +66,7 @@ function lessons() {
     </section>
   </div>
   <section class="card deep loop-proof"><h2>How far does this go?</h2>
-    <p>The same five-cell patch works for every round. The loop can retain one bit indefinitely. It repeats a fixed update and cannot hold an expanding tape. The longer <a href="#feedback">NAND queues</a> use a separate construction with a finite time limit.</p>
+    <p>The same five-cell patch works for every round. The loop can retain one bit indefinitely. It repeats a fixed update and cannot hold an expanding tape. The longer <a href="#circuits">NAND queues</a> use a separate construction with a finite time limit.</p>
     <details><summary>The repeating pattern and its Lean proof</summary>
       <p>Start a round at tick <code>6 + 3k</code> and site <code>j = −2 − k</code> with value b. The next three samples at j + 1, j and j − 1 are ¬b, b and ¬b. The cells to the left regenerate their original pattern shifted by one. Induction gives the original selection at every tick <code>6 + 6k</code> at site <code>−2 − 2k</code>, for every nonnegative integer k.</p>
       <p>The simulator renders up to ${limit} rounds at a time. Extending a run recomputes a larger portion of the same orbit.</p>
@@ -150,7 +150,7 @@ export function loopView({main,params,share,navTo,shareButton,intro}) {
   function link() {
     const data={demo:"loop",bits:s.bits,rounds:s.rounds,right:s.right};
     if (s.flips.size) data.flip=(s.flips.keys().next().value-7)/3;
-    return navTo("feedback",{...data,t:player.tick});
+    return navTo("circuits",{...data,t:player.tick});
   }
   function reload({bits=s.bits, rounds=s.rounds, right=s.right, flips=[...s.flips.keys()].map(t=>(t-7)/3), tick=player.tick}) {
     s=loop(bits,rounds,right,flips);

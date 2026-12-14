@@ -16,7 +16,7 @@ const titles={
 };
 const site=x=>String(x).replace("-","−");
 const tag=(file,name,line,rev=clockRevision)=>proof(file,file+"."+name,rev,line);
-const jump=(mode,title,sub,params="")=>`<a class="clock-example" href="#feedback?demo=clocks&mode=${mode}${params}"><b>${title}</b><span>${sub}</span>${icon("arrow",15)}</a>`;
+const jump=(mode,title,sub,params="")=>`<a class="clock-example" href="#circuits?demo=clocks&mode=${mode}${params}"><b>${title}</b><span>${sub}</span>${icon("arrow",15)}</a>`;
 const clean=(text,mode)=>text.trim().replaceAll("−","-").replace(/\s+/g,mode==="four"?" ":"").toUpperCase();
 
 function layout(options){
@@ -89,7 +89,7 @@ function registerLesson(s,latch) {
   return small?`<section class="card"><h2>Choose a clock instruction</h2>
     <p>Use up to twelve digits. W writes the starting bit into the clock. R reads it back. Select an input below to try a single instruction.</p>
     <div class="c-ops"><span>Code</span><span>Action</span><span>In 0</span><span>In 1</span>
-    ${Object.entries(latch.ops).map(([name,[,d]],i)=>`<b>${i}</b><span>${name.replaceAll("_"," ")}</span>${d.map((delay,b)=>`<a href="#feedback?demo=clocks&mode=latch&word=${i}&state=${b}&t=${768+delay*12}" title="Run ${name} on ${b}">${change(delay)}</a>`).join("")}`).join("")}</div>
+    ${Object.entries(latch.ops).map(([name,[,d]],i)=>`<b>${i}</b><span>${name.replaceAll("_"," ")}</span>${d.map((delay,b)=>`<a href="#circuits?demo=clocks&mode=latch&word=${i}&state=${b}&t=${768+delay*12}" title="Run ${name} on ${b}">${change(delay)}</a>`).join("")}`).join("")}</div>
     <p>The two columns show the change in delay. Each instruction takes 504 ticks plus 12 per unit of change. Odd changes flip the bit.</p>
     <details><summary>Follow the register</summary>
       <p>Every instruction occupies 760 cells. Read the clock at offset 26. The ending trit holds the same bit at offset 1. After the final wait the total delay h is stored at position 20h.</p>
@@ -215,7 +215,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     if(state!==undefined)data.state=state;
     if(future!==undefined)data.future=future;
     if(flip)data.flip=1;
-    return navTo("feedback",{...data,t:player.tick});
+    return navTo("circuits",{...data,t:player.tick});
   }
   function load(options,t=null,run=false) {
     try {

@@ -1,7 +1,7 @@
 # Rule 30 Programmable Computer
 
 **[Run the simulator](https://rule30.computer/)** ·
-**[Explore all experiments](https://rule30.computer/#experiments)** ·
+**[Explore the circuits](https://rule30.computer/#circuits)** ·
 **[Watch the recording](https://rule30.computer/rule30-demo.mp4)** ·
 **[Whitepaper (20-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
 **[Offline lab (ZIP)](https://rule30.computer/rule30-lab.zip)**
@@ -22,17 +22,30 @@ feeds the answer back into the row.
 ## Latest findings
 
 **Rule 30 can evaluate any finite Boolean formula. Turing universality remains open.**
-The following experiments use different initial layouts. Each runs by the
-same Rule 30 update, with no external controller.
+The circuits below start from different rows. Each ordinary run evolves
+without external control. The diagnostic copies let you change a cell and
+see which later outputs depend on it.
 
 | Result | Try it in the simulator | Construction and proof |
 | --- | --- | --- |
-| A compiler places constants and copies of the inputs in one row. One cell reports the formula's value at a predetermined tick. | [Step through the five-state switch](https://rule30.computer/#feedback?demo=programs&mode=five&word=B&t=1028) | [Formula compiler](FIVE_PULSE.md) · [Lean](Rule30/FiveFormula.lean) |
-| One changed cell on a repeating background starts an unbounded counter. Each digit controls a carry and is revisited infinitely often. | [Follow the first eight launches](https://rule30.computer/#feedback?demo=programs&mode=digits&word=8&t=3072) | [Counter](RULER.md) · [Lean](Rule30/RulerCarry.lean) |
-| A 43-bit program returns intact every 2,048 ticks. The second gate can read a value the first gate wrote a round earlier. | [Run two linked gates](https://rule30.computer/#feedback?demo=programs&mode=paired&word=88&state=24&t=4096) | [512 programs](PROGRAMMABLE.md) · [Lean](Rule30/Programmable.lean) |
-| A computed bit chooses between three and four writes. The next stage reads the result and makes the next choice, indefinitely. | [Trace four decisions](https://rule30.computer/#feedback?demo=programs&mode=chain&word=01&t=157) | [Selector chain](CHAIN.md) · [Lean](Rule30/Crossing/Infinite.lean) |
-| A repeating program uses its last result to choose a polynomial zero test. Its operands are fixed at initialization. | [Loop a branch program](https://rule30.computer/#feedback?demo=programs&mode=branch&word=XH&t=12360) | [Branching](BRANCHES.md) · [Lean](Rule30/BranchLoop.lean) |
-| A scheduled read of site zero tests any integer polynomial on sign words. | [Check a product](https://rule30.computer/#feedback?demo=programs&mode=product&word=%2B--&t=294564) | [Arithmetic](POLYNOMIALS.md) · [Lean](Rule30/Polynomial.lean) |
+| A compiler places constants and copies of the inputs in one row. One cell reports the formula's value at a predetermined tick. | [Step through the five-state switch](https://rule30.computer/#circuits?demo=programs&mode=five&word=B&t=1028) | [Formula compiler](FIVE_PULSE.md) · [Lean](Rule30/FiveFormula.lean) |
+| One changed cell on a repeating background starts an unbounded counter. Each digit controls a carry and is revisited infinitely often. | [Follow the first eight launches](https://rule30.computer/#circuits?demo=programs&mode=digits&word=8&t=3072) | [Counter](RULER.md) · [Lean](Rule30/RulerCarry.lean) |
+| A 43-bit program returns intact every 2,048 ticks. The second gate can read a value the first gate wrote a round earlier. | [Run two linked gates](https://rule30.computer/#circuits?demo=programs&mode=paired&word=88&state=24&t=4096) | [512 programs](PROGRAMMABLE.md) · [Lean](Rule30/Programmable.lean) |
+| A computed bit chooses between three and four writes. The next stage reads the result and makes the next choice, indefinitely. | [Trace four decisions](https://rule30.computer/#circuits?demo=programs&mode=chain&word=01&t=157) | [Selector chain](CHAIN.md) · [Lean](Rule30/Crossing/Infinite.lean) |
+| A repeating program uses its last result to choose a polynomial zero test. Its operands are fixed at initialization. | [Loop a branch program](https://rule30.computer/#circuits?demo=programs&mode=branch&word=XH&t=12360) | [Branching](BRANCHES.md) · [Lean](Rule30/BranchLoop.lean) |
+| A scheduled read of site zero tests any integer polynomial on sign words. | [Check a product](https://rule30.computer/#circuits?demo=programs&mode=product&word=%2B--&t=294564) | [Arithmetic](POLYNOMIALS.md) · [Lean](Rule30/Polynomial.lean) |
+
+**What happens when a command changes?** The [NAND store](NAND_STORE.md)
+needs at most `6m + 1` initial cells for `m` commands. Flip one command at
+its time of use in a diagnostic copy. On the next pass the machine reads
+the changed command, preserves every other command and recomputes the
+affected results. Run `python3 nand_store.py 11111 --write 2 0 --replay`
+to see both passes.
+
+A second [formula compiler](SEVEN.md) gives an elementary upper bound on
+runtime. Its answer reappears every 112 ticks, moving 49 sites left each
+time. A [signed register](PHASE_MEMORY.md) represents every integer. It
+advances by one every 384 ticks and can cross zero.
 
 The [proof plan](PROOF_PLAN.md) targets the same standard as Rule 110,
 with a finite input between fixed periodic backgrounds. We still need to
@@ -42,18 +55,18 @@ bit. Neither construction yet lets a program choose which growing data to
 rewrite and reread.
 
 <details>
-<summary>More live demos from the feedback experiments</summary>
+<summary>More circuits to try</summary>
 
 | Explore | Try |
 | --- | --- |
-| [NAND queue](https://rule30.computer/#feedback) | [Three-bit queue](https://rule30.computer/#feedback?n=3) · [Flip one write](https://rule30.computer/#feedback?n=2&bits=111&flip=1&t=576) |
-| [One-bit loop](https://rule30.computer/#feedback?demo=loop) | [Select, write and reread](https://rule30.computer/#feedback?demo=loop&bits=001&t=8) |
-| [Moving register](https://rule30.computer/#feedback?demo=moving) | [Toffoli gate](https://rule30.computer/#feedback?demo=moving&mode=toffoli&bits=110) |
-| [Packet machines](https://rule30.computer/#feedback?demo=packets) | [Program a three-state machine](https://rule30.computer/#feedback?demo=packets&machine=trit) |
-| [Signed counter](https://rule30.computer/#feedback?demo=weighted) | [Test equal counts](https://rule30.computer/#feedback?demo=weighted&mode=square&word=%2B%2B--) · [Clocked NAND](https://rule30.computer/#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660) |
-| [Gate memory](https://rule30.computer/#feedback?demo=wake) | [Inspect five stored bits](https://rule30.computer/#feedback?demo=wake&bits=1101&k=2&t=1102) |
-| [Clock control](https://rule30.computer/#feedback?demo=clocks) | [Test and continue](https://rule30.computer/#feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552) · [Flip a memory bit](https://rule30.computer/#feedback?demo=clocks&mode=memory&flip=1&t=2688) |
-| [Programs](https://rule30.computer/#feedback?demo=programs) | [Edit a four-input truth table](https://rule30.computer/#feedback?demo=programs&mode=lookup&word=6996&state=7&t=551890) · [Trace a returned write](https://rule30.computer/#feedback?demo=programs&mode=forward&flip=1&t=624) |
+| [NAND queue](https://rule30.computer/#circuits) | [Three-bit queue](https://rule30.computer/#circuits?n=3) · [Flip one write](https://rule30.computer/#circuits?n=2&bits=111&flip=1&t=576) |
+| [One-bit loop](https://rule30.computer/#circuits?demo=loop) | [Select, write and reread](https://rule30.computer/#circuits?demo=loop&bits=001&t=8) |
+| [Moving register](https://rule30.computer/#circuits?demo=moving) | [Toffoli gate](https://rule30.computer/#circuits?demo=moving&mode=toffoli&bits=110) |
+| [Packet machines](https://rule30.computer/#circuits?demo=packets) | [Program a three-state machine](https://rule30.computer/#circuits?demo=packets&machine=trit) |
+| [Signed counter](https://rule30.computer/#circuits?demo=weighted) | [Test equal counts](https://rule30.computer/#circuits?demo=weighted&mode=square&word=%2B%2B--) · [Clocked NAND](https://rule30.computer/#circuits?demo=weighted&mode=phase&word=NAB&state=1&t=660) |
+| [Gate memory](https://rule30.computer/#circuits?demo=wake) | [Inspect five stored bits](https://rule30.computer/#circuits?demo=wake&bits=1101&k=2&t=1102) |
+| [Clock control](https://rule30.computer/#circuits?demo=clocks) | [Test and continue](https://rule30.computer/#circuits?demo=clocks&mode=zero&word=%2B%2B&t=3552) · [Flip a memory bit](https://rule30.computer/#circuits?demo=clocks&mode=memory&flip=1&t=2688) |
+| [Programs](https://rule30.computer/#circuits?demo=programs) | [Edit a four-input truth table](https://rule30.computer/#circuits?demo=programs&mode=lookup&word=6996&state=7&t=551890) · [Trace a returned write](https://rule30.computer/#circuits?demo=programs&mode=forward&flip=1&t=624) |
 
 A flip is a diagnostic intervention. Compare it with the unedited run to see
 whether a later read depends on the changed cell.
@@ -168,6 +181,20 @@ to encode a tape.
 | [Countdown with four raw data sites](CONTROL.md) | A Toffoli acts on each positive step or once at the exit. A separate chain lets a computed bit adjust a later operand. | The operand is used up or reloaded unchanged. |
 
 ## Constructions and research results
+
+**[A gate that reads back two writes](RULER_RETURN.md).** Pick any digit
+on the unbounded clock. After any even number of visits, one stored bit
+controls whether the other changes the next gate. In an independent
+[bank construction](BANK.md), a pair is written five ticks into a visit.
+At tick 32 it changes the result and the timing of the next visit. A
+fixed orbit has arbitrarily many banks active at once. Their separation
+grows extremely quickly.
+
+**[8,192 actions on four cells](ACTIONS.md).** One fixed 26-bit program
+visits every map that freely supplied boundary signals can induce on a
+four-cell strip. All 16 inputs use the same schedule. The observer chooses
+which ticks to sample. An independent replay checks 1,048,576 input and
+time combinations.
 
 **[A compiler for any finite Boolean formula](FIVE_PULSE.md).** Give the
 compiler a formula. It fixes where to put ordinary copies of the inputs
@@ -370,6 +397,12 @@ Rows are functions from the integers to bits. The local update is
 | [Boundary](Rule30/Plan/Boundary.lean) | Two finite temporal traces suffice to replace any right exterior on the required output window. Lean verifies how to generate every trace class and force a new left bit. |
 | [Growth](Rule30/Plan/Growth.lean) | A three-instruction source program doubles its logical tape each pass while preserving all input information. A Rule 30 implementation remains open. |
 | [Wire](Rule30/Wire.lean), [WireTiles](Rule30/WireTiles.lean) and [WireEncoding](Rule30/WireEncoding.lean) | A ternary shift, exact continuous detectors, message initialization, preservation of the entire tape, and a time bound for every fixed detector on this channel. |
+| [NAND commands](Rule30/NandRewrite.lean) and [loading](Rule30/NandLoad.lean) | Readback after any finite sequence of diagnostic rewrites, with arbitrary waits between passes. |
+| [Two writes](Rule30/RulerReturn.lean) and [arithmetic control](Rule30/ArithmeticRuler.lean) | A physical gate at every digit and a recurring control supplied by a polynomial zero test. |
+| [Signed memory](Rule30/PhaseMemory.lean) and [continuation](Rule30/PhaseBranch.lean) | Exact integer increments and a common arrival time for a gate testing nonnegative sums. |
+| [Parallel banks](Rule30/Crossing/Parallel.lean) | Independent pairs on a finite array and repeated reads after a simultaneous diagnostic change. |
+| [Seven-state compiler](Rule30/SevenFormula.lean) | Formula-dependent initialization using constants, input bits and their complements. Answers recur indefinitely. |
+| [Action schedule](Rule30/ActionTiming.lean) | A raw four-cell strip realizes all 8,192 allowed maps within 65,536 ticks. |
 | [Clock](Rule30/Clock.lean) and [Counter](Rule30/Counter.lean) | A finite search for a permanent flip at each power-of-two delay and a counter showing every n-bit word exactly once per cycle. |
 | [Fanout](Rule30/Fanout.lean) and [RightDecode](Rule30/RightDecode.lean) | Finite seeds with append-compatible prefixes, two independently decodable copies at every time, and periodic simultaneous restoration. |
 | [Commands](Rule30/Commands.lean) | A compiler for any finite sequence of pairs of control bits, with one-bit folds and a fixed periodic exterior. |
@@ -591,10 +624,11 @@ uses a compiler and a proof that the encoded structures compose indefinitely.
 With a single black cell on an otherwise blank line, could that cell
 eventually repeat forever? [The center column notes](CENTER.md) give
 necessary conditions for any proposed period and kernel-checked exclusions
-for 50 particular repeating words, including all their rotations. For every
-`k ≥ 0`, each repeating block of length at least `8 × 3^k` would need
-[at least `k+1` zeros](LIFT_NOTES.md). Eventual alternation and
-the general question remain open here.
+for 50 particular repeating words, including all their rotations. The [latest bounds](HIGH_NOTES.md) require
+at least `k+3` zeros for every period of length at least `24 × 3^k`.
+For either symbol, fixing an upper limit on how often it appears also
+bounds the period length. Eventual alternation and the general question
+remain open here.
 
 ## Running the site locally
 

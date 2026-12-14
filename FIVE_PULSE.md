@@ -1,6 +1,6 @@
 # Arbitrary Boolean formulas from individual input cells
 
-[Try the physical switch](https://rule30.computer/#feedback?demo=programs&mode=five&word=B&state=0)
+[Try the physical switch](https://rule30.computer/#circuits?demo=programs&mode=five&word=B&state=0)
 
 A compiler for Rule 30 accepts any finite Boolean formula built from
 variables, false, NOT and AND. Each initial cell is either a constant

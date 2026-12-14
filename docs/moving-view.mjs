@@ -370,7 +370,7 @@ export function movingView({main,params,share,navTo,shareButton,intro}) {
     if(s.mode==="program")data.code=code;
     else data.rounds=s.rounds;
     if(s.edit!==null)data.edit=s.edit;
-    return navTo("feedback",{...data,t:player.tick});
+    return navTo("circuits",{...data,t:player.tick});
   }
   function reload({mode=s.mode,bits=s.bits,right=s.right,edit=s.edit,tick=player.tick}) {
     const previousZoom=initialZoom(s);

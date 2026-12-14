@@ -30,7 +30,7 @@
 \newcommand{\chapter}[3]{\clearpage\pdfbookmark[1]{#3}{ch#1}\hypertarget{sec#1}{}\kicker{#1\quad / \quad #2}\head{#3}}
 \newcommand{\aside}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent
   \colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\RaggedRight #1\end{minipage}}\endgroup\par}
-\newcommand{\runlab}[2]{\href{\site\#feedback?demo=programs\&mode=#1}{#2}}
+\newcommand{\runlab}[2]{\href{\site\#circuits?demo=programs\&mode=#1}{#2}}
 \newcommand{\notes}[2]{\href{\repo/blob/\rev/#1.md}{#2}}
 \newcommand{\evidence}[1]{\vfill{\color{rule}\hrule height .6pt}\vspace{2mm}
   {\small\color{graytext}\textbf{Verify}\enspace #1\par}}
@@ -275,7 +275,7 @@ For an all-ones queue and either starting register $r$, write $u$ and $v$ for th
 
 \aside{\textbf{Where the construction stops.} The initial constants were chosen by fitting a finite family of truth tables, one sample after another. Keep the row unchanged and take one more step. On the all-zero input, the two-bit queue reads \code{101} instead of \code{011} at tick 1,344. The other two sizes also fail on the next sample. These templates alone cannot run indefinitely.}
 
-\evidence{\source{FixedQueue}{FixedQueue.two\_orbit}\quad\source{FixedQueue}{causal\_three}\quad\source{FixedQueue}{four\_limit}\quad\href{\site\#feedback}{Replay the test}}
+\evidence{\source{FixedQueue}{FixedQueue.two\_orbit}\quad\source{FixedQueue}{causal\_three}\quad\source{FixedQueue}{four\_limit}\quad\href{\site\#circuits}{Replay the test}}
 
 \chapter{08}{FEEDBACK}{A write that returns indefinitely}
 The fixed queues stop giving the requested answers after three rotations. A smaller device has a return invariant for every round. Place \code{01RCD} at sites $-2$ through 2. Repeat \code{11100} to the left in increasing site order. The right continuation is arbitrary.
@@ -325,7 +325,7 @@ The final state is 0, as expected for 18. The green cell is offset 8, useful for
 
 \aside{\textbf{Why this matters.} The two-bit instruction set cannot test unary length modulo three by repeating one fixed block. This different register can. Computational limits depend on the encoding and the permitted readout.}
 \evidence{\source{PacketPrograms}{Trit.automaton}\quad\notes{PACKETS}{Packet encodings}\quad
-\href{\site\#feedback?demo=packets\&machine=trit}{Program the trit}}
+\href{\site\#circuits?demo=packets\&machine=trit}{Program the trit}}
 
 \chapter{10}{TIMING}{An integer in a moving position}
 The trit can affect how long a command takes. Retain all three words and add two 326-cell packets. \code{P} acts like \code{B}, taking 228 ticks when it starts in 2. \code{N} acts like \code{A}, taking 204 ticks when it starts in 1. Every other duration is 216 ticks.
@@ -356,7 +356,7 @@ For \code{++-}, six packets give $h=1$. At tick 1,368 the word starts at site 20
 
 \aside{\textbf{Reading versus acting.} An outside observer can decode the count. To make Rule 30 itself use it, the displacement must affect a subsequent interaction. A collision with a clock can do this.}
 \evidence{\source{Displacement}{Weighted.counter}\quad\source{Square}{Square.counts}\quad
-\href{\site\#feedback?demo=weighted}{Try a signed word}}
+\href{\site\#circuits?demo=weighted}{Try a signed word}}
 
 \chapter{11}{ZERO TEST}{A clock that reads a count}
 Place a 27-cell header, \code{101101111000000111000111111}, beside two 20-cell guard tiles. View site $i+t$ at tick $t$ as position $i$. With its guard undisturbed, the header repeats every 384 ticks. Read it 36 ticks after a return. Its first sixteen cells encode trit 1. If trit 2 reached the guard at the return, the same sixteen cells instead encode trit 0.

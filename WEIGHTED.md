@@ -1,8 +1,8 @@
 # Counting by changing the time an instruction takes
 
-[Run the signed counter](https://rule30.computer/#feedback?demo=weighted) ·
-[Try two probes](https://rule30.computer/#feedback?demo=weighted&mode=probes&word=%2B%2B--) ·
-[Read one cell](https://rule30.computer/#feedback?demo=weighted&mode=square&word=%2B%2B--)
+[Run the signed counter](https://rule30.computer/#circuits?demo=weighted) ·
+[Try two probes](https://rule30.computer/#circuits?demo=weighted&mode=probes&word=%2B%2B--) ·
+[Read one cell](https://rule30.computer/#circuits?demo=weighted&mode=square&word=%2B%2B--)
 
 **A three-state register can carry a signed count in its position.**
 Each plus adds one, each minus subtracts one and a dot leaves the count
@@ -123,7 +123,7 @@ alarm for an unbounded computation still has to exclude all false hits.
 
 ## Can a Rule 30 gate itself use the timing difference?
 
-[Run the clocked NAND](https://rule30.computer/#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660)
+[Run the clocked NAND](https://rule30.computer/#circuits?demo=weighted&mode=phase&word=NAB&state=1&t=660)
 and try the four input combinations below the animation.
 
 Yes, for the parity of the count. Put a four-cell clock `1001` and two

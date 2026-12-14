@@ -1,6 +1,6 @@
 # A loop of conditional tests
 
-[Run the repeating program](https://rule30.computer/#feedback?demo=programs&mode=branch&word=XH)
+[Run the repeating program](https://rule30.computer/#circuits?demo=programs&mode=branch&word=XH)
 
 A physical trit carries one bit from one test to the next. Start with
 0 or 1. At each instruction, choose between two polynomial expressions

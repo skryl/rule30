@@ -1,4 +1,3 @@
-import {directory,bindDirectory,feedbackLabs} from "./catalog.mjs";
 import {program, PRINT, GATES, INPUTS, expected, experiment} from "./engine.mjs";
 import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.mjs";
 import {roadmap, experiments, proof, programRevision} from "./research.mjs";
@@ -120,7 +119,7 @@ function layout(s) {
       proof("Register","Register.computer")+proof("Commands","Commands.restore")+'</details>'+
       '<details><summary>Who stores the output?</summary><p>The program encodes a sequence of results. The page records B at each instruction boundary, taking the first bit of each byte as most significant. The register cannot consult that history.</p>'+
       '<p>In the print example, try changing A. The first character changes. Instruction 8 clears both bits, so later characters stay the same.</p>'+proof("Print","Serial.message",programRevision,56)+'</details></section></div>'+
-      '<div class="next"><div><h2>Can this run any program?</h2><p>The two-bit register has four states. Other layouts can <a class="source" href="#feedback?demo=programs&mode=paired">reuse a previous write</a>, <a class="source" href="#feedback?demo=programs&mode=branch">repeat conditional tests</a> or <a class="source" href="#feedback?demo=programs&mode=digits">reach infinitely many counter digits</a>. We still need a program that can control growing memory.</p></div><a class="outline" href="#proof">Explore universality '+icon("arrow")+'</a></div>';
+      '<div class="next"><div><h2>Can this run any program?</h2><p>The two-bit register has four states. Other layouts can <a class="source" href="#circuits?demo=programs&mode=paired">reuse a previous write</a>, <a class="source" href="#circuits?demo=programs&mode=branch">repeat conditional tests</a> or <a class="source" href="#circuits?demo=programs&mode=digits">reach infinitely many counter digits</a>. We still need a program that can control growing memory.</p></div><a class="outline" href="#proof">Explore universality '+icon("arrow")+'</a></div>';
 }
 function chunk(value) {
   const c=parseInt(value,2);
@@ -261,59 +260,57 @@ function instructions(params) {
   if(params.has("t")) player.seek(+params.get("t")||0);else if(!reduceMotion.matches)player.play();
 }
 
-function gallery(params) {
-  const listing=!params.has("demo")&&!params.has("bits")&&!params.has("t");
-  const buttons=active=>'<div class="experiment-links basic-experiments">'+
-    Object.entries(experiments).map(([k,m])=>'<a href="#experiments?demo='+k+'" '+(k===active?'aria-current="true"':'')+'>'+m.title+'</a>').join("")+'</div>';
-  if(listing){
-    main.innerHTML=intro("Experiments","Choose a circuit to run, or find an example that reads its own results.",shareButton)+
-      '<section class="basic-list"><h2>Basic circuits</h2>'+buttons("")+'</section>'+directory();
-    $("#share").onclick=()=>share("#experiments");
-    bindDirectory(main);
-    return;
-  }
-  const key=Object.hasOwn(experiments,params.get("demo"))?params.get("demo"):"nand";
+function basicCircuit(params,key) {
   const demo=experiments[key];
   let input=params.get("bits")??demo.bits;
   let gate=Number(params.get("gate")??6),s;
   try {s=experiment(key,input,gate);}catch(e){input=demo.bits;gate=6;s=experiment(key,input,gate);notice(e.message);}
-  main.innerHTML=intro("Experiments","Explore separate Rule 30 constructions. Each has its own initial row and reader.",shareButton)+
-    '<div class="gallery-pills">'+buttons(key)+'<a class="source" href="#experiments">All feedback examples '+icon("arrow",16)+'</a></div>'+
+  main.innerHTML=intro("Circuits","Choose a circuit, set the inputs and step through the physical cells.",shareButton)+
     '<section class="bench demo"><div class="bar"><h2>'+demo.title+'</h2><form id="demo-input" class="row">'+
     (key==="unary"?'<label class="preset"><select id="fold" aria-label="Fold gate">'+GATES.map((g,i)=>'<option value="'+i+'" '+(i===gate?"selected":"")+'>'+g.hex+' · '+g.name+'</option>').join("")+'</select>'+icon("down",14)+'</label>':"")+
     '<label for="bits">'+(demo.label??"Input")+'</label><input id="bits" inputmode="numeric" maxlength="64" autocomplete="off" value="'+input+'"><button class="outline">Load</button></form></div>'+
     '<div class="workspace">'+stage(...demo.keys)+'<aside class="monitor"><div class="lesson"><h3 id="read-title"></h3><div id="read-value" class="formula"></div><div id="reading"></div></div>'+
     '<div class="lesson"><h3>What to watch</h3><p>'+demo.hint+'</p></div></aside></div>'+controls("checkpoint")+'</section>'+
     '<section class="card deep"><h2>'+demo.head+'</h2><p>'+demo.text+'</p><details><summary>Read the math and Lean proof</summary><p>'+demo.math+'</p>'+demo.sources.map(([file,thm])=>proof(file,thm)).join("")+'</details></section>';
-  main.insertAdjacentHTML("beforeend",directory());
-  bindDirectory(main);
   $("#demo-input").onsubmit=e=>{
     e.preventDefault();
     const next=$("#bits").value, g=Number($("#fold")?.value??6);
     try {experiment(key,next,g);}catch(e){notice(e.message);return;}
-    go(navTo("experiments",{demo:key,bits:next,gate:g}));
+    go(navTo("circuits",{demo:key,bits:next,gate:g}));
   };
   player=new Player(s,(s,t)=>{
     const [title,value,note]=s.observe(t);
     $("#read-title").textContent=title;$("#read-value").textContent=value;$("#reading").textContent=note;
   },demo.rate);
-  $("#share").onclick=()=>share(navTo("experiments",{demo:key,bits:input,gate,t:player.tick}));
+  $("#share").onclick=()=>share(navTo("circuits",{demo:key,bits:input,gate,t:player.tick}));
   if(params.has("t"))player.seek(+params.get("t")||0);else if(!reduceMotion.matches)player.play();
 }
 
 let current,templates,packets,clockSpecs;
-function feedbackTabs(selected) {
+const circuitGroups=[
+  ["Feedback",[
+    ["queue","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],
+    ["packets","Packet machines"],["weighted","Signed counter"],["wake","Gate memory"],
+    ["clocks","Clock control"],["programs","Programs"]
+  ]],
+  ["Basics",Object.entries(experiments).map(([id,entry])=>[id,entry.title])]
+];
+function circuitTabs(selected) {
   const links=document.createElement("div");
-  links.className="experiment-links feedback-tabs";
-  const labs=feedbackLabs;
-  links.innerHTML=labs.map(([key,title])=>'<a href="#feedback'+(key?'?demo='+key:'')+'" '+(key===selected?'aria-current="page"':'')+'>'+title+'</a>').join("");
+  links.className="circuit-tabs";
+  links.innerHTML=circuitGroups.map(([name,items])=>
+    `<div class="experiment-links" role="group" aria-label="${name}"><span>${name}</span>`+
+    items.map(([key,title])=>`<a href="#circuits?demo=${key}" ${key===selected?'aria-current="true"':""}>${title}</a>`).join("")+
+    "</div>").join("");
   const choose=document.createElement("label");
   choose.className="small-lab";
-  choose.innerHTML='Experiment <span class="preset"><select aria-label="Feedback experiment">'+labs.map(([key,title])=>
-    '<option value="'+key+'">'+title+'</option>').join("")+'</select>'+icon("down",14)+'</span>';
+  choose.innerHTML='Circuit <span class="preset"><select aria-label="Circuit">'+
+    circuitGroups.map(([name,items])=>`<optgroup label="${name}">`+
+      items.map(([key,title])=>`<option value="${key}">${title}</option>`).join("")+"</optgroup>").join("")+
+    '</select>'+icon("down",14)+'</span>';
   const select=$("select",choose);
   select.value=selected;
-  select.onchange=()=>go(select.value?navTo("feedback",{demo:select.value}):"#feedback");
+  select.onchange=()=>go(navTo("circuits",{demo:select.value}));
   $(".intro",main).after(links,choose);
 }
 async function table(name) {
@@ -321,10 +318,11 @@ async function table(name) {
   if(!response.ok)throw new Error(name+" data unavailable");
   return response.json();
 }
-async function loadFeedback(params) {
+async function circuits(params) {
   const url=location.href, demo=params.get("demo"), ui={main,params,share,navTo,shareButton,intro};
   try {
-    if(demo==="loop")player=loopView(ui);
+    if(Object.hasOwn(experiments,demo))basicCircuit(params,demo);
+    else if(demo==="loop")player=loopView(ui);
     else if(demo==="moving")player=movingView(ui);
     else if(demo==="clocks"||demo==="programs"){
       if(!clockSpecs)main.innerHTML='<p class="intro" role="status">Loading the clock packets…</p>';
@@ -344,10 +342,10 @@ async function loadFeedback(params) {
       if(location.href!==url)return;
       player=feedback({...ui,templates,go});
     }
-    feedbackTabs(feedbackLabs.some(([id])=>id===demo)?demo:"");
+    circuitTabs(circuitGroups.some(([,items])=>items.some(([id])=>id===demo))?demo:"queue");
   } catch(error) {
     if(location.href!==url)return;
-    main.innerHTML='<div class="intro"><p role="alert">Could not load the experiment. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30">Read the research →</a></div>';
+    main.innerHTML='<div class="intro"><p role="alert">Could not load the circuit. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30">Read the research →</a></div>';
     console.error(error);
   }
 }
@@ -355,14 +353,19 @@ function route() {
   if (location.hash==="#content") {main.focus();return;}
   player?.dispose();player=null;modal.close();
   const [slug,query]=location.hash.slice(1).split("?");
-  const page=["simulator","instructions","experiments","feedback","proof"].includes(slug)?slug:"simulator";
+  const legacy=slug==="feedback"||slug==="experiments";
+  const page=legacy?"circuits":["simulator","instructions","circuits","proof"].includes(slug)?slug:"simulator";
   const params=new URLSearchParams(query);
+  if(legacy) {
+    if(slug==="experiments"&&!params.has("demo")&&(params.has("bits")||params.has("t")))params.set("demo","nand");
+    history.replaceState(null,"","#circuits"+(params.size?"?"+params:""));
+  }
   const active=$('nav a[href="#'+page+'"]');
   for (const a of $$("nav a")) if(a===active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   document.title="Rule 30 Lab · "+active.textContent;
   if(page==="proof")main.innerHTML=roadmap();
-  else ({simulator,instructions,experiments:gallery,feedback:loadFeedback})[page](params);
-  if(page!==current||page==="experiments"&&!params.has("demo"))window.scrollTo(0,0);
+  else ({simulator,instructions,circuits})[page](params);
+  if(page!==current||page==="circuits"&&params.has("demo")&&!params.has("t"))window.scrollTo(0,0);
   current=page;
 }
 $("a.skip").onclick=e=>{e.preventDefault();main.focus();};

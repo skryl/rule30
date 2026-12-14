@@ -1,6 +1,6 @@
 # Adding a countdown to a register
 
-[Add two to seven](https://rule30.computer/#feedback?demo=programs&mode=add&word=%2B%2B&state=7)
+[Add two to seven](https://rule30.computer/#circuits?demo=programs&mode=add&word=%2B%2B&state=7)
 
 Write a short block of data on the left of the [countdown](ZERO.md).
 Initialize it to `m`. On the right, give the countdown a word with

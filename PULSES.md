@@ -1,6 +1,6 @@
 # A target gated by any number of raw switches
 
-[Trigger two pulses](https://rule30.computer/#feedback?demo=programs&mode=pulses&word=11)
+[Trigger two pulses](https://rule30.computer/#circuits?demo=programs&mode=pulses&word=11)
 
 Set a target bit at site 0. Put independent control bits at sites 1, 3,
 5 and so on, leaving the even spacers zero. A pulse bit starts much

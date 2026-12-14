@@ -94,8 +94,27 @@ async function run() {
         await at("#decoded","A′B′ = "+first+((i>>j)&1));
       }
     }
-    await click('nav a[href="#experiments"]');
-    await require("./catalog.cjs")(page);
+    await click('nav a[href="#circuits"]');
+    await at("h1","Circuits");
+    assert.deepEqual(await page.locator("nav a").allTextContents(),["Simulator","Instructions","Circuits","Universality"]);
+    assert.equal(await page.locator(".circuit-tabs a").count(),15);
+    assert.equal(await page.locator(".small-lab option").count(),15);
+    await page.goto(base+"#feedback?demo=programs&mode=paired&word=88&state=24&t=4096");
+    await time(4096);await at("#c-value","01");
+    assert.equal(page.url(),base+"#circuits?demo=programs&mode=paired&word=88&state=24&t=4096");
+    await page.goto(base+"#experiments?demo=copies&t=215");
+    await time(215);await at("#read-value","0110 · 0110");
+    assert.equal(page.url(),base+"#circuits?demo=copies&t=215");
+    await page.goto(base+"#feedback?n=3&t=225");await time(225);
+    assert.equal(await page.inputValue("#size"),"3");
+    await page.goto(base+"#experiments");await time(0);
+    assert.equal(page.url(),base+"#circuits");
+    await page.setViewportSize({width:375,height:820});
+    await page.selectOption(".small-lab select","toffoli");
+    await page.waitForSelector("#read-value");
+    await page.selectOption(".small-lab select","loop");
+    await page.waitForSelector("#loop-mode");
+    await page.setViewportSize({width:1366,height:850});
     for (const [name,value] of Object.entries({nand:"1",unary:"0",carrier:"0",toffoli:"011",wire:"Blank",counter:"1 / 7",copies:"0110 · 0110"})) {
       await click('.experiment-links [href$="='+name+'"]');
       await page.waitForSelector('.experiment-links a[aria-current][href$="='+name+'"]');
@@ -103,7 +122,7 @@ async function run() {
       if(name==="counter") assert((await page.textContent("#read-value")).endsWith("/ 7"));
       else await at("#read-value",value);
     }
-    await click('nav a[href="#feedback"]');
+    await click('.circuit-tabs a[href$="demo=queue"]');
     await page.waitForSelector("#observed");
     await at("#read-raw","Direct read · 111");
     await action("next");await time(192);await at("#read-raw","Direct read · 110");
@@ -113,7 +132,7 @@ async function run() {
     await page.selectOption("#copy","3");await at("#read-raw","Direct read · 001");await time(576);
     await click("#share");
     const copied=await page.evaluate(()=>navigator.clipboard.readText());
-    assert(copied.endsWith("#feedback?n=2&bits=111&flip=3&strip=0&t=576"));
+    assert(copied.endsWith("#circuits?n=2&bits=111&flip=3&strip=0&t=576"));
     await click("#limit");await time(1344);await at("#queue-match","≠ Expected 0 | 11");
     await page.selectOption("#size","3");await at("#end","2250");
     await click("#limit");await time(2250);await at("#queue-match","≠ Expected 0 | 111");
@@ -123,8 +142,8 @@ async function run() {
     assert.equal(await page.locator("#copy option").count(),1);
     await click("#limit");await time(2990);await at("#queue-match","≠ Expected 0 | 1111");
     await page.goto(copied);await time(576);await at("#read-raw","Direct read · 001");
-    await page.goto(base+"#feedback?n=4&bits=invalid&flip=40");await at("#read-raw","11111 ⊕ 00000 = 11111");
-    await click('.feedback-tabs a[href*="demo=loop"]');
+    await page.goto(base+"#circuits?n=4&bits=invalid&flip=40");await at("#read-raw","11111 ⊕ 00000 = 11111");
+    await click('.circuit-tabs a[href*="demo=loop"]');
     await at("#end","30");await setTick(6);await at("#loop-phase","Select");await at("#loop-value","1");
     await click("#loop-c");await at("#loop-value","0");
     await click("#loop-r");await at("#loop-value","1");
@@ -136,12 +155,12 @@ async function run() {
     const shareFeedback=async fields=>{
       await click("#share");
       const url=await page.evaluate(()=>navigator.clipboard.readText());
-      assert(url.startsWith(base+"#feedback?"));
+      assert(url.startsWith(base+"#circuits?"));
       const params=new URLSearchParams(new URL(url).hash.split("?")[1]);
       for(const [key,value] of Object.entries(fields))assert.equal(params.get(key),value);
       return url;
     };
-    await click('.feedback-tabs a[href$="demo=moving"]');
+    await click('.circuit-tabs a[href$="demo=moving"]');
     await at("#moving-xy","00");await at("#end","32");
     await click('[data-moving-point="1"]');await time(2);await at('[data-moving-point="1"] b',"0");
     await click('[data-moving-point="2"]');await time(4);await at("#moving-value","3");
@@ -177,7 +196,7 @@ async function run() {
     }
     await page.goto(mixed);await at("#end","20");await time(8);await at("#moving-xy","11");
 
-    await click('.feedback-tabs a[href$="demo=packets"]');
+    await click('.circuit-tabs a[href$="demo=packets"]');
     await at("#packet-state","0");await at("#end","864");
     await action("next");await time(144);await at("#packet-state","1");
     await setTick(287);await at("#packet-time","Tick 144");await at("#packet-state","1");
@@ -209,10 +228,10 @@ async function run() {
     await click("#packet-count");await at("#end","864");
     await page.goto(packets);await time(216);await at("#packet-state","1");
     assert.equal(await page.inputValue("#packet-ops"),"swap12 swap01");
-    await page.goto(base+"#feedback?demo=packets&machine=bit&ops=__proto__&state=45&t=156");
+    await page.goto(base+"#circuits?demo=packets&machine=bit&ops=__proto__&state=45&t=156");
     await time(156);await at("#end","780");await at("#packet-state","1");
     assert.equal(await page.inputValue("#packet-start"),"0");
-    await click('.feedback-tabs a[href$="demo=weighted"]');
+    await click('.circuit-tabs a[href$="demo=weighted"]');
     await at("#weighted-balance","0");await at("#end","1824");
     await at("#w-site","Read at site 944");
     await action("next");await time(216);await at("#w-trit","Trit 2");
@@ -247,29 +266,29 @@ async function run() {
       await action("restart");await action("next");await time(tick);await at("#w-trit","Trit "+trit);
       assert.equal(await page.inputValue("#weighted-state"),String(input));
     }
-    await page.goto(base+"#feedback?demo=weighted&mode=packets&word=P&state=2&t=228");
+    await page.goto(base+"#circuits?demo=weighted&mode=packets&word=P&state=2&t=228");
     await time(228);await at("#weighted-verdict","+20 sites");await at("#w-trit","Trit 1");
     await page.selectOption("#weighted-state","0");await at("#weighted-verdict","0 sites");
-    await page.goto(base+"#feedback?demo=weighted&word=++-&t=1368");
+    await page.goto(base+"#circuits?demo=weighted&word=++-&t=1368");
     await time(1368);await at("#weighted-verdict","+20 sites");
     assert.equal(await page.inputValue("#weighted-word"),"++-");
 
-    await page.goto(base+"#feedback?demo=moving&mode=toffoli&bits=110&t=12");
+    await page.goto(base+"#circuits?demo=moving&mode=toffoli&bits=110&t=12");
     await time(12);await at("#moving-abd","111");await at("#moving-raw","1110111");
-    await page.goto(base+"#feedback?demo=moving&mode=three&bits=000&t=12");
+    await page.goto(base+"#circuits?demo=moving&mode=three&bits=000&t=12");
     await time(12);await at("#moving-abd","010");
     for(const [word,bit,answer] of [["%2B%2B--",0,"Balanced"],["%2B%2B%2B-",1,"Unequal"]]){
-      await page.goto(base+"#feedback?demo=weighted&mode=square&word="+word+"&t=19200");
+      await page.goto(base+"#circuits?demo=weighted&mode=square&word="+word+"&t=19200");
       await time(19200);await at("#w-bit-0",String(bit));await at("#weighted-verdict",answer);
     }
-    await page.goto(base+"#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660");
+    await page.goto(base+"#circuits?demo=weighted&mode=phase&word=NAB&state=1&t=660");
     await time(660);await at("#w-parity","1");await at("#w-data","1");await at("#weighted-verdict","0");
     await shareFeedback({demo:"weighted",mode:"phase",word:"NAB",t:"660"});
     for(const [word,x,y,z,t] of [["AAA","0","0","1",672],["AAB","0","1","1",672],["NAA","1","0","1",660],["NAB","1","1","0",660]]){
       await click('[data-phase="'+word+'"]');await setTick(t-12);await at("#weighted-verdict","·");
       await action("next");await time(t);await at("#w-parity",x);await at("#w-data",y);await at("#weighted-verdict",z);
     }
-    await page.goto(base+"#feedback?demo=wake&bits=1101&mode=bank&gate=7&k=2&t=1102");
+    await page.goto(base+"#circuits?demo=wake&bits=1101&mode=bank&gate=7&k=2&t=1102");
     await time(1102);await at("#wake-visible","1");await at("#wake-history","00011");
     await at('[data-wake-gate="7"] b',"0");await click('[data-wake-gate="F"]');
     await at('[data-wake-gate="F"] b',"1");await click("#wake-all");await at("#wake-recovered","1101");
@@ -280,7 +299,7 @@ async function run() {
     const rewound=await shareFeedback({demo:"wake",mode:"nand",bits:"1101",k:"1",gate:"F",flip:"1"});
     await click('[data-wake-mode="bank"]');await page.goto(rewound);await at("#wake-result b","1");
     await click("#wake-flip");await at("#wake-result b","0");
-    await click('.feedback-tabs a[href$="demo=clocks"]');
+    await click('.circuit-tabs a[href$="demo=clocks"]');
     await at("#end","3540");
     await click('[data-ct="3108"]');await at("#c-value","0");await at("#c-action","Zero test");
     await action("next");await time(3324);await action("next");await time(3540);await at("#c-value","0");
@@ -308,7 +327,7 @@ async function run() {
     await page.goto(early);await time(3552);await at("#c-value","1");
     await page.goto(flipped);await time(2688);await at("#c-value","1");
     await click("#c-flip");await at("#c-value","0");
-    await click('.feedback-tabs a[href$="demo=programs"]');
+    await click('.circuit-tabs a[href$="demo=programs"]');
     await at("#end","24720");await action("next");await time(6180);await at("#c-value","1");
     await click('[data-ct="12360"]');await at("#c-value","1");
     const branch=await shareFeedback({demo:"programs",mode:"branch",word:"XH",state:"0",t:"12360"});
@@ -343,30 +362,30 @@ async function run() {
     await page.fill("#c-word","GG");await click("#c-run");assert((await page.textContent("#c-error")).length>0);
     await at('nav a[href="#proof"]',"Universality");
     await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),39);
-    const routes=["experiments","simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215",
-      "feedback?n=4&flip=3&t=230&strip=1","feedback?demo=loop&flip=1&t=10",
-      "feedback?demo=moving&rounds=256&edit=Z255&t=1024","feedback?demo=moving&mode=program&code=00101101&t=8",
-      "feedback?demo=packets&machine=trit&state=2&ops="+Array(12).fill("swap12").join(",")+"&t=2592",
-      "feedback?demo=weighted&mode=counter&word="+"-".repeat(12)+"&t=5472",
-      "feedback?demo=weighted&mode=probes&word="+"%2B".repeat(12)+"&t=15984",
-      "feedback?demo=moving&mode=toffoli&bits=110&t=12","feedback?demo=moving&mode=three&bits=111&t=10",
-      "feedback?demo=weighted&mode=square&word=%2B%2B--&t=19200",
-      "feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660",
-      "feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552",
-      "feedback?demo=clocks&mode=latch&word=145620345123&t=1130",
-      "feedback?demo=clocks&mode=four&word=2C%200C%203%201%202%200&t=1764",
-      "feedback?demo=clocks&mode=memory&flip=1&t=2688",
-      "feedback?demo=programs&mode=branch&word=XH&t=12360",
-      "feedback?demo=programs&mode=selector&flip=1&t=286",
-      "feedback?demo=programs&mode=lookup&state=7&t=551890",
-      "feedback?demo=programs&mode=paired&state=24&t=4096",
-      "feedback?demo=programs&mode=digits&word=16&t=6144",
-      "feedback?demo=programs&mode=forward&flip=1&t=624",
-      "feedback?demo=programs&mode=toffoli&word=E3&t=12288",
-      "feedback?demo=programs&mode=tiles&t=6",
-      "feedback?demo=wake&mode=bank&bits=1100101011100001&k=2&t=1102",
-      "feedback?demo=wake&mode=right&bits=1101&k=1&flip=1&t=1115",
-      "feedback?demo=weighted&mode=packets&state=2&word="+"PMNA".repeat(6)+"&t=5472","proof"];
+    const routes=["circuits","simulator?t=316","instructions?op=B&t=3","circuits?demo=nand&t=8","circuits?demo=copies&t=215",
+      "circuits?n=4&flip=3&t=230&strip=1","circuits?demo=loop&flip=1&t=10",
+      "circuits?demo=moving&rounds=256&edit=Z255&t=1024","circuits?demo=moving&mode=program&code=00101101&t=8",
+      "circuits?demo=packets&machine=trit&state=2&ops="+Array(12).fill("swap12").join(",")+"&t=2592",
+      "circuits?demo=weighted&mode=counter&word="+"-".repeat(12)+"&t=5472",
+      "circuits?demo=weighted&mode=probes&word="+"%2B".repeat(12)+"&t=15984",
+      "circuits?demo=moving&mode=toffoli&bits=110&t=12","circuits?demo=moving&mode=three&bits=111&t=10",
+      "circuits?demo=weighted&mode=square&word=%2B%2B--&t=19200",
+      "circuits?demo=weighted&mode=phase&word=NAB&state=1&t=660",
+      "circuits?demo=clocks&mode=zero&word=%2B%2B&t=3552",
+      "circuits?demo=clocks&mode=latch&word=145620345123&t=1130",
+      "circuits?demo=clocks&mode=four&word=2C%200C%203%201%202%200&t=1764",
+      "circuits?demo=clocks&mode=memory&flip=1&t=2688",
+      "circuits?demo=programs&mode=branch&word=XH&t=12360",
+      "circuits?demo=programs&mode=selector&flip=1&t=286",
+      "circuits?demo=programs&mode=lookup&state=7&t=551890",
+      "circuits?demo=programs&mode=paired&state=24&t=4096",
+      "circuits?demo=programs&mode=digits&word=16&t=6144",
+      "circuits?demo=programs&mode=forward&flip=1&t=624",
+      "circuits?demo=programs&mode=toffoli&word=E3&t=12288",
+      "circuits?demo=programs&mode=tiles&t=6",
+      "circuits?demo=wake&mode=bank&bits=1100101011100001&k=2&t=1102",
+      "circuits?demo=wake&mode=right&bits=1101&k=1&flip=1&t=1115",
+      "circuits?demo=weighted&mode=packets&state=2&word="+"PMNA".repeat(6)+"&t=5472","proof"];
     for (const width of [320,390,680,768,1024,1440]) {
       await page.setViewportSize({width,height:820});
       for(const hash of routes) {
@@ -375,7 +394,7 @@ async function run() {
         if(hash.includes("demo=weighted")||hash.includes("demo=clocks")||hash.includes("demo=programs"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
         await page.evaluate(()=>document.fonts.ready);
         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.feedback-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.lab-group,.lab-runs a,.lab-head,#lab-search,.catalog")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.circuit-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.experiment-links,.small-lab")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
         assert.deepEqual(spill,[],width+" "+hash+" horizontal overflow "+JSON.stringify(spill));
       }
     }
@@ -386,7 +405,7 @@ async function run() {
     await time(316);
     await at("#letters","RULE 30");
     assert.deepEqual(errors,[]);
-    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, experiments, feedback, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes and six viewport widths at "+base);
+    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes and six viewport widths at "+base);
   } finally {
     await browser.close();
     server?.close();

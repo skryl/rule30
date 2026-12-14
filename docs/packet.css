@@ -90,9 +90,7 @@
   .packet-words code{overflow-wrap:anywhere}
 }
 @media(max-width:565px){
-  .intro:has(+.packet) .actions,.intro:has(+.packet) .feedback-tabs{flex-wrap:wrap}
+  .intro:has(+.packet) .actions{flex-wrap:wrap}
   .intro:has(+.packet) .actions{gap:8px}
-  .intro:has(+.packet) .feedback-tabs{gap:4px}
-  .intro:has(+.packet) .feedback-tabs a{font-size:12px;padding:9px 7px}
   .intro:has(+.packet) #share{gap:4px;font-size:12px;padding:9px 7px}
 }

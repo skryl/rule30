@@ -212,8 +212,14 @@ dialog .row{margin:8px 0}
 .deep>p{margin:18px 0}
 .deep p{max-width:84ch}
 .deep .minor{font-size:13px}
-.experiment-links{flex-wrap:wrap;gap:8px;margin:0 0 19px}
-.experiment-links a{padding:12px 18px}
+.circuit-tabs{display:grid;gap:8px;margin:-6px 0 20px}
+.experiment-links{gap:7px;flex-wrap:wrap}
+.experiment-links>span{width:86px;font-size:14px;color:var(--muted)}
+.experiment-links a{padding:10px 14px;white-space:nowrap}
+@media(max-width:1200px){
+  .experiment-links a{padding:9px 10px;font-size:13px}
+  .experiment-links>span{width:74px;font-size:13px}
+}
 #bits{width:145px;font-size:15px;text-align:left}
 #demo-input label{color:var(--muted);font-size:14px}
 #demo-input .preset{margin-right:10px}
@@ -285,7 +291,7 @@ dialog .row{margin:8px 0}
   .columns,.headline{grid-template-columns:1fr}.columns{gap:16px;margin-top:16px}
   .inner,.listing,.progress .card,.deep{padding:19px}.code-row{gap:6px}
   .next,footer.wrap{flex-direction:column;align-items:start;gap:15px}
-  .next{margin-top:16px}footer.wrap{margin-top:30px}.experiment-links{gap:7px}.experiment-links a{padding:9px 12px;font-size:13px}
+  .next{margin-top:16px}footer.wrap{margin-top:30px}
   .opcodes{gap:5px}.opcodes a{font-size:12px;padding:6px;gap:5px}.opcodes b{width:20px;height:23px;font-size:13px}
   .inputs{margin-left:auto}.bar .inputs+.outline{font-size:0;gap:0;padding:7px;margin-left:5px}.bit{padding-left:9px;gap:7px}
   .gate-lab .monitor,.demo .monitor{display:grid;grid-template-columns:1fr 1fr}
@@ -394,10 +400,10 @@ nav a{display:flex;gap:.25em}
   #observed b{font-size:16px;line-height:30px}
   .samples td,.samples th{font-size:11px}
   .samples{padding-inline:13px}
-  nav a{font-size:clamp(11px,3.1vw,15px)}
+  nav a{font-size:clamp(12px,3.5vw,15px)}
 }
 @media(max-width:375px){
-  nav a{font-size:10.5px}
+  nav a{font-size:12px}
   .queue .monitor{grid-template-columns:1.16fr 1fr}
   .queue .preset span,.queue .bar select,.queue #initial{font-size:11px}
   .queue .monitor .sites{gap:5px;flex-wrap:wrap}
@@ -408,10 +414,6 @@ nav a{display:flex;gap:.25em}
 }
 
 /* The moving one-bit loop and its three-site, four-tick close-up. */
-.feedback-tabs{margin:-5px 0 20px;flex-wrap:wrap}
-.actions:has(.feedback-tabs){flex-shrink:0}
-.feedback-tabs a{white-space:nowrap}
-.feedback-tabs a{padding:10px 15px}
 .loop .bar{flex-wrap:wrap;gap:10px 26px}
 .loop .bar span{font-size:14px;color:var(--muted)}
 .loop .preset{gap:9px}
@@ -446,26 +448,11 @@ button.loop-line{font:12px var(--mono);color:var(--muted);border:1px solid trans
 .loop-proof p a{color:var(--accent)}
 .loop-proof p a:hover{text-decoration:underline}
 @media(min-width:761px) and (max-height:840px){
-  .intro:has(.feedback-tabs){margin:25px 0 20px}
   .loop .stage{min-height:375px}
   .loop .monitor>div{padding-block:10px}
   .loop #loop-route{gap:2px;margin-top:6px}
   .loop .bar{padding-block:10px;min-height:60px}
   .loop .controls{padding-block:12px}
-}
-@media(max-width:980px){
-  .actions:has(.feedback-tabs){gap:10px}
-  .feedback-tabs a{font-size:13px;padding:9px 10px}
-}
-@media(max-width:760px){
-  .actions:has(.feedback-tabs){margin-top:14px}
-  .feedback-tabs a{padding:9px 12px}
-}
-@media(max-width:380px){
-  .actions:has(.feedback-tabs){gap:6px}
-  .actions .feedback-tabs{gap:4px}
-  .feedback-tabs a{padding:9px 8px;font-size:12px}
-  .feedback-tabs+#share{font-size:12px;padding-inline:8px;gap:5px}
 }
 @media(max-width:890px){
   .loop .bar{gap:8px 15px}
@@ -526,52 +513,4 @@ button.loop-line{font:12px var(--mono);color:var(--muted);border:1px solid trans
   .loop .plot-tools .legend{gap:6px}
   .loop .plot-tools .legend span{font-size:9px}
   button.loop-line{font-size:9px}
-}
-
-/* The experiments directory and all the links work without search. */
-.gallery-pills,.lab-head,.lab-head label,.lab-group h3 a,.lab-runs a,.lab-presets{display:flex;align-items:center}
-.gallery-pills,.lab-head,.lab-runs a,.lab-group h3 a{justify-content:space-between}
-.gallery-pills{flex-wrap:wrap;gap:12px 16px;margin:0 0 19px}
-.gallery-pills .experiment-links{margin:0}
-.gallery-pills .source{margin:0}
-.basic-list{border-bottom:1px solid var(--line);padding:5px 0 10px}
-.basic-list h2{margin-bottom:16px}
-.catalog{margin-top:24px}
-.lab-head{gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.lab-head h2,.lab-group h3,.lab-group p{margin:0}
-.lab-head label{gap:12px;font-size:14px;color:var(--muted)}
-#lab-search{background:var(--panel);color:var(--text);border:1px solid #394a55;padding:10px 13px;font:15px Grotesk,Arial,sans-serif;width:235px;min-width:0;border-radius:8px}
-#lab-search::placeholder{color:#90a3af}
-.lab-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
-.lab-group{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px 20px 10px}
-.lab-group[data-group=programs]{grid-column:span 2}
-.lab-group h3{font:600 19px/1.25 Grotesk,Arial,sans-serif;letter-spacing:-.02em;text-transform:none;color:var(--text)}
-.lab-group h3 a svg{color:var(--accent)}
-.lab-group p{font-size:14px;color:var(--muted);line-height:1.4;margin:5px 0 15px}
-.lab-group h3 a:hover,.lab-runs a:hover,.lab-presets a:hover{color:var(--accent)}
-.lab-runs a{gap:10px;font-size:15px;border-top:1px solid var(--line);padding:10px 2px;line-height:1.4;color:#dce6ed}
-.lab-runs small,.lab-group summary span{color:var(--aqua);font:12px var(--mono);white-space:nowrap}
-.lab-group[data-group=programs] .lab-runs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
-.lab-group details{border-top:1px solid var(--line)}
-.lab-group summary{font-size:14px;font-weight:500;color:var(--muted);padding:11px 2px;cursor:pointer}
-.lab-group summary span{margin-left:5px}
-.lab-group summary:hover,.lab-group details[open] summary{color:var(--accent)}
-.lab-presets{flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.lab-presets a{font-size:13px;color:#cedbe3;border-radius:5px;padding:7px 10px;background:var(--raised)}
-.catalog [hidden],.lab-status:empty{display:none}
-.lab-status{color:var(--muted);font-size:15px;margin:0 0 14px}
-@media(max-width:1060px){
-  .lab-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lab-group[data-group=programs]{grid-column:span 1}
-  .lab-group[data-group=programs] .lab-runs{grid-template-columns:1fr}
-}
-@media(max-width:690px){
-  .lab-groups{grid-template-columns:1fr;gap:12px}
-  .lab-group{padding:16px 16px 7px}
-  .lab-head,.lab-head label{gap:9px}
-  .lab-head label{width:100%}
-  #lab-search{flex:1;font-size:16px}
-  .lab-runs a{min-height:44px}
-  .lab-presets a{padding:10px}
-  .gallery-pills .source{font-size:14px}
 }

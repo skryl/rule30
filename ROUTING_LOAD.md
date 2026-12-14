@@ -1,6 +1,6 @@
 # Three raw inputs for the reversible router
 
-[Try the router](https://rule30.computer/#feedback?demo=programs&mode=router&word=010)
+[Try the router](https://rule30.computer/#circuits?demo=programs&mode=router&word=010)
 
 Place the following word in increasing site order. A is at site 0.
 

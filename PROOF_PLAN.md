@@ -37,34 +37,41 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Conditional return path at every gate, parallel gate arrays and a delayed NAND link | [Checked in Lean](FORWARD.md) and [separate layouts](CLOCK_TILES.md) with prewritten commands |
 | Updates at every positive count or once at exit, and control of a later count | [Checked in Lean](CONTROL.md) on separate layouts |
 | One initial defect producing unboundedly many recurrent digits with physical carries | [Checked in Lean](RULER.md). The sequence of visits is predetermined. |
+| Repeated readback of arbitrary finite command rewrites | [Checked in Lean](NAND_STORE.md). The changes are external diagnostic edits. |
+| Two independent stored bits controlling a later gate at every digit | [Checked in Lean](RULER_RETURN.md), including after arbitrarily many even visits. |
+| Repeated two-bit banks at unboundedly many locations | [Checked in Lean](BANK.md). Simultaneous independent data require initialization of a finite array. |
+| Exact signed phases and arithmetic exits | [Checked in Lean](PHASE_MEMORY.md). A continuation can test a nonnegative result. |
+| Recurring outputs for all finite formulas | [Checked in Lean](SEVEN.md) with constant cells, input bits and their complements. |
+| All 8,192 possible four-cell actions of a boundary controller on a single clock | [Checked in Lean](ACTIONS.md). The observer chooses the samples. |
 | Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
 
 ## What to try next
 
-The most important missing operation is a **write that changes what the
-machine will read on a later pass through growing storage**. Three existing
-proofs isolate the difficulty.
+The next target is **an autonomous write to an independently readable
+command**. We can already change both the value read and the time of a
+later visit. The missing piece is to let the computation decide a write
+while keeping the rest of a growing program intact.
 
-1. [A reusable selector](CHAIN.md) already carries a computed result into
-   the next encounter. It can delay a read by 16 ticks indefinitely. It
-   needs a second independently variable input from an earlier write.
-2. [The carry construction](RULER.md) reaches arbitrarily deep digits on
-   a single fixed background. Its next changed digit at launch k is the
-   exponent of two dividing k. This is a clock. A computation must also
-   be able to record choices and recover them at a later visit.
-3. [The countdown](CONTROL.md) uses a gate during a variable number of
-   steps and [the branch loop](BRANCHES.md) can choose a new test with
-   its own previous result. The countdown consumes its operand. The
-   branch loop restores fixed operands. Neither operation currently
-   leaves a changed number available for the next round.
+1. [The NAND store](NAND_STORE.md) proves the memory test for an arbitrary
+   address, any finite number of writes and any waiting time in whole
+   passes. Replace the external edit with a gate controlled by an earlier
+   result. Test at least two independent addresses. Require that the
+   selected command changes and the other can be reread unchanged.
+2. [The return gate](RULER_RETURN.md) proves two independent bits can
+   affect a different physical gate at the same address after any even
+   number of visits. Use its output to choose between two update targets
+   at a later visit. Keep the target choice observable in the cells.
+3. [The bank construction](BANK.md) gives an unbounded set of simultaneous
+   addresses on one orbit. Route an actual result from one bank to
+   another and retain the receiving interface for another round. The
+   current spacing grows very quickly and the banks lack such routing.
 
-A concrete test is to keep the periodic tails and the unread program
-identical, change a single write, and see whether a **later read of the
-same logical location** affects a different gate. Check this with two
-independently changed data bits and with an adjustable number of intervening
-reads. Prove the complete returned interface including the region needed
-for another write. A finite replay or a decoder that recomputes the desired
-value outside Rule 30 cannot supply this induction.
+For each candidate keep the background, unread program and initial
+patch fixed across the full run. In diagnostic copies vary one or two
+writes to establish causal dependence. Then prove that the ordinary run
+itself generates the required writes and restores the invariant. Finally
+show that allocating another address requires no change to the initial
+row. A series of separate finite programs cannot establish this step.
 
 Motion matters. A reader permanently attached to a bounded strip at the
 rightmost speed has a finite search bound on periodic tails. A selector

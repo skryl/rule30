@@ -1,6 +1,6 @@
 # A clock that can control another instruction
 
-[Program the clock](https://rule30.computer/#feedback?demo=clocks&mode=latch) · [Compare the two loop speeds](https://rule30.computer/#feedback?demo=clocks&mode=loop&t=3852) · [Rewrite and reread a bit](https://rule30.computer/#feedback?demo=clocks&mode=memory&t=2688)
+[Program the clock](https://rule30.computer/#circuits?demo=clocks&mode=latch) · [Compare the two loop speeds](https://rule30.computer/#circuits?demo=clocks&mode=loop&t=3852) · [Rewrite and reread a bit](https://rule30.computer/#circuits?demo=clocks&mode=memory&t=2688)
 
 The [signed counter](WEIGHTED.md) stores an integer in the position of a
 moving reader. A separate 40-cell clock makes one bit of a running count
