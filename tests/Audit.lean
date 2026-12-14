@@ -10499,6 +10499,7 @@ audit_batch {
 #print axioms ForwardQuarter.change_at
 }
 
+audit_batch {
 #print axioms ForwardQuarter.supported
 #print axioms ForwardQuarter.neighbor
 #print axioms ForwardQuarter.eligible_near
@@ -10749,6 +10750,9 @@ audit_batch {
 #print axioms Quick.Seven.Library.Courier.Drive.pair
 #print axioms Quick.Seven.Library.Courier.Drive.compare
 #print axioms Quick.Seven.Library.Courier.Match.quiet
+}
+
+audit_batch {
 #print axioms Quick.Seven.Library.Courier.Match.next
 #print axioms Quick.Seven.Library.Courier.Match.go
 #print axioms Quick.Seven.Library.Courier.delay_lt
@@ -10999,6 +11003,8 @@ audit_batch {
 #print axioms HeadWalk.put_div
 #print axioms HeadWalk.large
 #print axioms HeadWalk.put_bit
+}
+
 #print axioms HeadWalk.pattern
 #print axioms HeadWalk.marker
 #print axioms HeadWalk.empty
