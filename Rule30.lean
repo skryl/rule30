@@ -20,3 +20,5 @@ import Rule30.Nand
 import Rule30.RegisterPower
 import Rule30.Print
 import Rule30.FixedQueue
+import Rule30.Edges
+import Rule30.Loop

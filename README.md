@@ -40,7 +40,13 @@ register states. Repeated XOR counts modulo four. With one fixed instruction
 block per letter and a test only on the final pair, even recognizing unary
 lengths divisible by three is impossible. This bound is specific to the register.
 
-**Can a bit come back and affect a later write?** In a separate
+**Can a bit come back and affect a later write?** Yes. A separate
+[one-bit loop](LOOP.md) loads one of two data bits, writes it inverted,
+rereads it at the original site and moves one cell left every three ticks.
+Lean proves it repeats forever, even with an arbitrary right continuation.
+Its automatic operation after the load is inversion.
+
+In the
 [feedback experiment](FEEDBACK.md), two- and three-bit queues do this for
 three rotations on one Rule 30 orbit, with every bit read at a fixed cell.
 A four-bit version uses the XOR of two cells per bit. Lean checks all
@@ -194,6 +200,8 @@ Rows are functions from the integers to bits. The local update is
 | [Commands](Rule30/Commands.lean) | A compiler for any finite sequence of pairs of control bits, with one-bit folds and a fixed periodic exterior. |
 | [Register](Rule30/Register.lean) and [Nand](Rule30/Nand.lean) | All 16 Boolean gates, composable register instructions, arbitrary finite NAND folds and final carrier readout. |
 | [Print](Rule30/Print.lean) and [RegisterPower](Rule30/RegisterPower.lean) | The 56-bit physical transcript, 28 distinct final-state effects, counting modulo four and the unary modulo-three exclusion. |
+| [Loop](Rule30/Loop.lean) | A conditional load, indefinitely repeated one-bit feedback, and the effect of overwriting its physical write or read. |
+| [Edges](Rule30/Edges.lean) | A finite search bound for any finite-memory observer of both outward-moving half-lines on periodic tails. |
 | [FixedQueue](Rule30/FixedQueue.lean) | Fixed-site NAND queue samples, controlled flips and failures beyond the fitted horizon for queue lengths 2, 3 and 4. Length 4 uses an XOR reader. |
 | [Toffoli](Rule30/Toffoli.lean) | Two ticks apply controlled-controlled-NOT to three data bits and preserve both controls. |
 | [Carrier](Rule30/Carrier.lean) | A left-moving bit, two independent inputs, and an AND and persistent NAND gate. Run `python3 carrier.py` to rediscover the background. |

@@ -19,6 +19,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Two-input AND and a persistent NAND output with unrestricted right continuation | [Checked in Lean](Rule30/Carrier.lean) |
 | Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
+| Indefinite one-bit write and reread after a conditional load | [Checked in Lean](LOOP.md), moving one cell left per three ticks |
 | Three rotations of a NAND queue with fixed readers | [Checked in Lean](FEEDBACK.md) for lengths 2 and 3, plus length 4 with an XOR reader |
 | Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
 
@@ -106,6 +107,16 @@ $1\mapsto 10$ and returns to phase zero. Lean proves that on any word of
 length $m$, after $j$ passes the logical tape has length $3m2^j$, never
 fires and still determines the entire input. This is a source benchmark.
 Realizing the same behavior in Rule 30 remains open.
+
+### Renewable feedback on one bit
+
+[Loop.lean](Rule30/Loop.lean) proves a single physical write travels
+one site to the right and comes back to the original site, after which a
+shifted copy of the same conditions holds. The round takes three ticks.
+The initial six ticks select one of two independent bits. Changing the
+written cell in a diagnostic copy changes arbitrarily late samples.
+The [construction](LOOP.md) inverts one bit indefinitely. The next step
+is to accept fresh data or commands during repeated use.
 
 ### A bounded feedback test
 
@@ -258,6 +269,10 @@ orientations of an alternating left period and for `Stream.encode`.
 With computable inputs these are decidable searches. Exclude those left
 tails. Also keep the detector stationary since
 [the moving-front theorem](Rule30/Cascade.lean) bounds fixed-depth tests.
+[Edges.hit_iff](Rule30/Edges.lean) goes further. Even an observer of both
+complete outward-moving half-lines with finite internal memory has a
+computable search bound when the transitions and alarm are effective.
+Slower moving readers inside the expanding interval are outside that bound.
 
 ### Which alarms could work?
 
