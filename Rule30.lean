@@ -178,3 +178,4 @@ import Rule30.Quad.Reach
 import Rule30.TransitDichotomy
 import Rule30.TransitColumns
 import Rule30.TransitShortOrbits
+import Rule30.DiamondBatch
