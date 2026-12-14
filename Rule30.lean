@@ -169,3 +169,5 @@ import Rule30.QuickComposition
 import Rule30.Quad.RadialMux
 import Rule30.Quad.RemoteFar
 import Rule30.WatchUnaryCode
+import Rule30.DyadicLink
+import Rule30.QuickDispatchLayout
