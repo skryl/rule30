@@ -184,3 +184,6 @@ import Rule30.CountedProbe
 import Rule30.QuickFarNandLayout
 import Rule30.QuickRemoteLayout
 import Rule30.CompassProbe
+import Rule30.TransitOddFamily
+import Rule30.TransitEvenData
+import Rule30.Quad.ParityMediate
