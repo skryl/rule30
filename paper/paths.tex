@@ -4,7 +4,7 @@ The limits below apply to precise choices of detector, layout or abstract update
 \sectiontitle{An alarm can be too simple}
 On a finite patch between periodic tails, eventual occurrence of a single 0, a single 1 or the pair \code{11} at prescribed sites is decidable. Each has a computable deadline. Simulate through it and a miss is a permanent miss. This rules out those detectors for recognizing arbitrary halting computations.
 
-Location matters. Looking for \code{00} anywhere in three adjacent cells is also decidable. The same holds for \code{01} or \code{10} anywhere in four. These results leave open each of \code{00}, \code{01} and \code{10} at one prescribed pair of cells. An alternating left tail rules out every fixed finite marker for this goal, since each fixed window eventually freezes with a computable bound.
+Location matters. Looking for \code{00} anywhere in three adjacent cells is also decidable. The same holds for \code{01} or \code{10} anywhere in four. These bounds leave one prescribed pair open for \code{00}, \code{01} and \code{10}. The \readat{watch}{word machine} uses exactly one such pair. An alternating left tail rules out every fixed finite marker for this goal, since each fixed window eventually freezes with a computable bound.
 
 \sectiontitle{More cells can still leave a finite problem}
 \trial{Watch only the edges}A finite-state observer confined to the two exterior regions moving out at full speed has a computably finite set of views for each seed. The growing interior is essential to escape this bound.
@@ -89,12 +89,12 @@ The \readat{alarm}{polynomial alarm} checks any supplied tuple. This gives a fam
 \chapter{finish}{ROUTES D AND E \quad / \quad THE COMMON GOAL}{What remains to be discovered?}
 The first three routes start with a known model of computation. Two further routes start with the structures that Rule 30 already provides. A complete construction along \emph{one} route would suffice.
 
-\sectiontitle{D \quad Program the diagonal scans}
-The \readat{stock}{growing word} reencodes itself on each seventh pass. The \readat{edge}{gate} chooses a new block, then repeats the same decision. Earlier digits evolve independently of later ones.
-\trial{Next experiment}Make the changing interior deliver a sequence of distinct commands to newly supplied material. Show how later scans consume them. Give an encoding in which every such operation realizes one step of a known universal model.
+\sectiontitle{D \quad Program a growing word}
+The \readat{watch}{hexadecimal machine} has an injective, expanding update and a continuous detector. On a diagonal tape a \readat{boundary}{moving program reader} already implements four commands.
+\trial{Next experiment}Find an encoding in which the changing interior controls the next operation. Show that it simulates a universal model and that the first matching digit represents a genuine halt.
 
 \sectiontitle{E \quad Connect a sender, memory and a return path}
-The \readat{append}{archive} rereads old bits. A \readat{retain}{returning bank} preserves an address and two bits. A \readat{roundtrip}{signal} can come back. These layouts have different clocks and backgrounds.
+On one orbit \readat{fresh}{first writes} affect recurring gates. On another, an \readat{array}{advancing pair} controls new storage beside old gates. The \readat{sensor}{reader} branches and returns on a third.
 \trial{Next experiment}Let an old record choose a new address, then use the answer to direct another write. Vary just that record and verify the change in the next command. Preserve every unrelated record. Restore this capability with space for one more record.
 
 \sectiontitle{What every complete proof must deliver}

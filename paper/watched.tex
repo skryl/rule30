@@ -1,0 +1,56 @@
+\chapter{watch}{A GROWING MACHINE}{A stop test with no deadline}
+Watch just two sites, 0 and 1, on every tick. Call the first occurrence of \code{01} a report. Can we grow memory and run a computation until this happens, even if it never happens? A specific hexadecimal rewrite rule gives an exact example.
+
+\sectiontitle{Encode the word}
+For $i\leq0$, put at site $i$ the bit at index $i\bmod 7$ of \code{0010011}, starting at index zero. Put a zero at site 1. Starting at site 2, write the input low bit first, then zeros forever. For example, \code{71A09} starts with digits \code{9}, \code{0}, \code{A}, \code{1}, \code{7}. The low digit \code{9} occupies sites 2 through 5 as \code{1001}.
+
+\sectiontitle{Every four ticks}
+\trial{Test}Let $A,B,C,D$ be the bits at sites 2 through 5. Four ticks later, site 1 equals
+\[
+  \neg(A\lor B)\ \land\ (C\lor D).
+\]
+This is true exactly for low digit \code{4}, \code{8} or \code{C}. During the four ticks of a live pass, site 0 reads \code{0111}. Only when it returns to 0 can the detector report. No intervening tick can give a false positive.
+
+\trial{Rewrite}At every digit, use the current and next digits to select a permutation of the sixteen symbols. Apply that permutation to the preceding digit. Use 3 as the preceding digit for the first position. All positions update together. The \href{\repo/blob/\rev/watched.py}{two small tables} specify the 35 permutations and their selection. The kernel checks all $16^3$ neighborhoods.
+
+\trial{Grow}Two consecutive zeros select the identity. The old last nonzero digit gets copied to the next position. Each nonzero word grows by exactly one hexadecimal digit. This operation is injective. Starting from the right, two already recovered digits determine which permutation to invert.
+
+\sectiontitle{Why the first hit is exact}
+On every miss, the \emph{whole physical row} four ticks later is the original encoding of the new word. This allows induction through any number of misses. If $n$ is the first index of a matching word, counting the initial word as zero, the first physical report is at $4(n+1)$. If there is no such index, the detector stays silent forever.
+
+\aside{\textbf{What remains open?} This is a concrete simulation of one growing word machine. We know precisely what each check means. We do not yet know how to encode a universal program in its initial word.}
+
+\evidence{\growlab{watch\&t=240}{Run the detector}\quad\notes{WATCHED}{Rewrite tables and examples}\quad
+\source{WatchedTable}{Table.correct}\quad\source{WatchedPass}{first\_iff}}
+
+\chapter{exit}{THE RETURN OF AN INPUT BIT}{A report at tick 108 or never}
+Start the \readat{watch}{hexadecimal machine} twice. The inputs \code{882A2} and \code{88AA2} differ at one site, number 13. The last occupied site on either input is 21. Both computations rewrite and extend their words.
+
+\sectiontitle{Where is the decision?}
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rllp{61mm}@{}}
+\toprule
+Tick & \code{882A2} & \code{88AA2} & What to watch\\
+\midrule
+0 & 0 & 1 & Only site 13 differs.\\
+20 & 0 & 1 & Only site 33 differs.\\
+56 & 1 & 0 & Site 13 now holds the complement.\\
+72 & \code{1010} & \code{1011} & Read sites 2 through 5 in order.\\
+108 & No hit & First \code{01} & Read sites 0 and 1.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At tick 20, \emph{every other cell on the infinite line agrees}. The only distinction is twelve positions beyond the original patch. The later difference in the outcome must therefore pass through this newly occupied site. Both runs start normally. Neither needs an intervention.
+
+\sectiontitle{How do we know one run stays silent?}
+At tick 72 the first input enters a set described by thirty twelve-bit prefixes. Every one misses the test and maps back into the set for all sixteen possible incoming digits. The low digit alternates between \code{2} and \code{5}. The \growlab{watchgate\&t=52}{sixteen gates} exploit this distinction. Every positive answer first reports at tick 52. A negative answer reaches permanent silence by tick 20.
+
+\sectiontitle{A longer example}
+Here are the low bytes for \code{71A09} at four-tick intervals. Each row contains fifteen consecutive passes, read left to right. The first two rows agree completely. The numbers on the left are ticks. Purple marks a difference from the first row. Green marks the byte that triggers the report.
+\begin{center}\input{watch-bytes.tex}\end{center}
+
+The first match is the \code{C} in \code{5C}. It produces the report at tick 240. In a diagnostic copy, flip only site 47 after tick 28. The low bytes agree through tick 120, differ at tick 124 and the copy enters the silent set at tick 140. A long common prefix alone cannot certify the outcome.
+
+\evidence{\growlab{watch\&word=88AA2\&t=20}{Follow site 33}\quad\growlab{watch\&word=882A2\&t=72}{Inspect silence}\quad
+\growlab{watch\&flip=1\&t=140}{Compare the edit}\\
+\source{WatchedSwitch}{Switch.carried}\quad\source{WatchedSafe}{Locked.stable}\quad\source{WatchedEpisodes}{Episodes.off}}

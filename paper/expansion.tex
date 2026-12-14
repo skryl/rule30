@@ -1,32 +1,34 @@
-\chapter{append}{FRESH STORAGE}{After the last instruction}
-A finite input can produce an unlimited sequence of records on one trajectory. The key result is that an old record remains available to later physical gates even after new ones have appeared. The end of the programmed input stays identifiable.
+\chapter{transducer}{REPEATED SCANS}{A tape hidden in the diagonals}
+Read two cells at a time, taking one step left and one tick forward for each new pair. Interpret the bits $(a,b)$ as the base-four digit $2a+b$. This reveals a small machine that transforms a whole tape. Its output becomes the input to the next scan.
 
-\sectiontitle{Four symbols from two bits}
-Use the pair \code{01} for zero, \code{00} for one, \code{11} for padding and \code{10} for the end marker. The \readat{selectors}{two-selector circuit} writes the input and the marker. Its low result supplies the next selector. After the marker the periodic background takes over. For input one, padding, zero, the short replay gives
+\sectiontitle{Three effective carry states}
+Start each scan $T$ with carry $q=0$. Read a digit $x$, emit the entry of this table and set $q$ to the emitted digit. Carries 2 and 3 have identical effects.
 
 \begin{center}
-\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lccccr@{}}
 \toprule
-Record & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+Carry & $x=0$ & 1 & 2 & 3 & Rule modulo 4\\
 \midrule
-Tick & 475 & 1,723 & 2,971 & 4,219 & 6,547 & 7,451 & 9,979\\
-Pair & \code{00} & \code{11} & \code{01} & \code{10} & \code{01} & \code{11} & \code{01}\\
-Meaning & 1 & pad & 0 & end & 0 & pad & 0\\
+0 & 0 & 3 & 2 & 1 & $-x$\\
+1 & 1 & 2 & 3 & 0 & $x+1$\\
+2 or 3 & 3 & 2 & 1 & 0 & $3-x$\\
 \bottomrule
 \end{tabular*}
 \end{center}
+For example, input \code{1023} emits \code{3310}. Each row is a permutation. The previous digit of output supplies the carry needed to undo the next digit. A finite prefix evolves independently of everything that follows it.
 
-The symbols beyond the marker alternate between zero and padding. The initial row sets no last address. Each new pair has a first write and a second write exactly one tick later. Alternating layouts change the distance between the two cells of the pair.
+\sectiontitle{Where is this tape in Rule 30?}
+Append the periodic tail \code{0022} in absolute phase to an arbitrary length-$L$ digit string, obtaining $u$. The physical compiler reserves $28L$ sites between a period-28 left tail and a blank right tail. Digit $i$ of $T^n(u)$ is the pair at sites $n-i-1,n-i$ on tick $n+i$. Scans overlap in physical time.
 
-\sectiontitle{Does anyone read the old cells?}
-At tick 6,547 site $-2948$ holds the low result 0 of record 4. Record 5 is written before the first receiver of record 4 reports. On tick 7,958 this receiver at $-3598$ reads 0. On tick 8,374 another at $-3790$ reads 0. Reverse just the original low result after tick 6,547. Both receivers now give 1, and the next pair changes from \code{11} to \code{00}.
+This gives a readout at the origin on \emph{every} tick. On tick $2n$ read the low bit of digit $n$ of $T^n(u)$. On tick $2n+1$ read the high bit of digit $n$ of $T^{n+1}(u)$. The correspondence extends to fixed markers at nonnegative sites.
 
-\aside{\textbf{The stronger claim uses different spacing.} In the full archive, checkpoint $n$ contains records 0 through $n$ at once. Every low cell feeds its own later gate after 1,411 ticks, then another after 416 more. Any subset of the old lows can change in a diagnostic copy. At arbitrarily late checkpoints the corresponding old receivers change and all the other old receivers agree. The first interval exceeds $2^{36000}$ ticks.}
+\sectiontitle{How much history crosses a cut?}
+Every two distinct histories of the three carry classes act differently on some suffix. For histories of length at most $n$, $n+1$ test digits suffice. This separates programs across initializations. Finding which histories one run can produce and use remains open.
 
-A program still needs to choose an old record, act on it and use the result to write something other than the prescribed alternating sequence.
+\aside{\textbf{Another route to growth.} Two adjacent moving columns can implement a period-doubling clock. A nonlinear two-bit gate decides how it starts. An odd-parity return doubles its certified period, and suitable initial defects force unbounded growth.}
 
-\evidence{\growlab{append\&t=7958}{Inspect the receiver}\quad\notes{APPEND}{Allocation}\quad\notes{REREAD}{Parallel reads}\quad
-\source{RecurrentAppendBoard}{Append.retained}\quad\source{RecurrentRereadTrace}{Reread.batch}}
+\evidence{\source{Diagonal}{Diagonal.spaceTime}\quad\source{Diagonal}{Diagonal.detector}\quad
+\source{Sections}{Sections.distinguish}\quad\notes{ARITHMETIC}{Growing clock}}
 
 \chapter{stock}{GROWING WORDS}{Rewrite the entire word and grow}
 Change the periodic material used by the \readat{transducer}{diagonal scan}. The input can now be any finite word over \code{0}, \code{1}, \code{2}, \code{3}. Each pass rewrites every digit and adds four more. Seven passes later even the complete physical row has the form of a newly encoded word, shifted seven sites to the right.
@@ -72,3 +74,55 @@ One way to see the expansion is to compare each diagonal digit with the digit se
 
 \evidence{\growlab{edge\&flip=1\&t=22}{Flip one answer}\quad\source{DiagonalGates}{Gates.outputs}\quad
 \source{DiagonalFeedback}{Gates.causal}\quad\source{GrowingRead}{GrowingWord.unbounded}\quad\source{GrowingWord}{GrowingWord.boundary}}
+
+\chapter{boundary}{MOVING PROGRAMS}{Read the last nonperiodic digit}
+In a different diagonal layout, four command words of 228 digits each implement the four possible operations on one bit. Each command contains a choice for input 0 and another for input 1. The selected result determines where the next visible boundary lies.
+
+\sectiontitle{One bit of control}
+Call the register $X$. A command digit $c$ supplies the answer $Y$, given by bit $X$ of $c$ with the low bit numbered zero. The operations for $c=0,1,2,3$ respectively clear, invert, preserve and set the bit. Reading a finite list of these columns can also implement binary gates when one operand is programmed into each column.
+
+The moving marker follows an active prefix. This means the last digit of that prefix becomes 0 after one scan and has high bit 1 after two. These two tests hold for the starting prefix \code{23}. After 84 scans the prefix is 228 digits longer and satisfies the same tests. The next command is ready to receive $Y$.
+
+\sectiontitle{Find the register without knowing the cut}
+For a repeating command list, compare the digit sequence with its periodic continuation. Once the first command finishes, let $j$ be the index of the last differing digit. Its low bit is $X$. Read the low bit 125 digits ahead if $X=0$, or the high bit 74 digits ahead if $X=1$. The selected value is $Y$ and the new boundary is
+\[
+ j'=j+228+4X-4Y.
+\]
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+Step & Scan & Cut & $j$ & $X$ & $Y$ & Advance\\
+\midrule
+\rawinput{boundary-table.tex}
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{graytext}An inverter repeats. In step $k$, the marker is a physical cell at site $-2-144k$ on tick $2+312k$. Flip it once in a diagnostic copy and every later boundary moves by four digits relative to the ordinary run.\par}
+
+\sectiontitle{What is left behind?}
+Undo 84 scans on the consumed prefix and remove 228 digits. This recovers the preceding prefix, the old register and both alternatives of the command. In a separate one-step test, replacing the next digit by arbitrary target data gives a Toffoli update on its low bit. The indefinite program needs the marked suffix. Using the recovered history as an input to future commands is still open.
+
+\evidence{\growlab{boundary\&t=314}{Track the boundary}\quad\notes{PACKET_DIAGONAL}{Fields and target}\quad
+\source{PacketMotion}{Frame.motion}\quad\source{PacketEdit}{persistent}\quad\source{PacketArchive}{record}}
+
+\chapter{fresh}{FIRST WRITES}{An expansion changes future choices}
+Compare a period-19 row with a second row in which everything from site 0 to the right is zero. In the same diagonal coordinates as before, describe the difference by its shortest possible initial word. All digits beyond it still agree with the reference.
+
+\sectiontitle{How much space has really changed?}
+The first four minimum words are \code{2}, \code{231333113}, \code{2030103202311} and \code{23003302310321}. A word can shrink. Nevertheless its minimum length eventually exceeds any fixed bound $K$.
+
+The reference phase and the first $K$ digits repeat after $3705\cdot 4^K$ passes. Two short words at the same residue would determine the same entire diagonal. They cannot recur. Arbitrarily distant cells are still undisturbed at any finite time, yet the difference between the moving clock and the periodic reference eventually reaches each one. At most $3705\cdot 4^K$ passes can have length at most $K$.
+
+\sectiontitle{At tick 9 a new bit enters the register}
+At tick 8 sites $-9,-8$ read \code{10} on both rows. Their two neighbors to the right read \code{01} on the cut row and \code{11} on the reference. One tick later sites $-8,-7$ read \code{11} and \code{01} respectively. Site $-8$ differs for the first time. Follow this bit into the moving cell $X$.
+
+\begin{center}\input{fresh-strip.tex}\end{center}
+{\small\color{graytext}Each row shows the four physical cells in increasing site order. The right column reads them from right to left as $A,X,Y,T$. Green marks $X$. Compare the final two bits before and after each write.\par}
+
+At entry ticks $168+256k$ the retained triple updates to $(\neg A,X,Y\oplus A\oplus X)$. After 113 ticks the current $X$ selects a target. By 139 ticks just that target has toggled. Restoring only the first change at tick 9 reverses \emph{every} later destination between $T$ and $Y$.
+
+\aside{\textbf{From growth to control.} At unboundedly many expansions, the old end passes a carry into previously untouched cells. A changed bit there affects recurring physical writes. The reverse connection, from a programmable sequence of retained results to future end carries, is missing.}
+
+\evidence{\growlab{fresh\&t=281}{Follow the selector}\quad\growlab{fresh\&flip=1\&t=281}{Compare}\quad
+\notes{FRESH_STORAGE}{Proof outline}\quad\source{FreshGrowth}{grows}\quad\source{FreshNetwork}{Path.used}\quad\source{FreshDemo}{routes}}

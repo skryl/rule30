@@ -1,16 +1,23 @@
 # A proof plan for Rule 30 universality
 
-**Open problem.** A [growing word](GROWING_WORD.md) already rewrites all
-its digits indefinitely on one Rule 30 orbit. A [marked archive](APPEND.md)
-adds space and [rereads all previous low cells](REREAD.md). The word uses
-one fixed scan, and the archive appends zero and padding in a fixed order.
-What we need next is a way to **use changing data to program the next
-update on growing storage**.
+**Open problem.** The [hexadecimal word machine](WATCHED.md) has fixed
+periodic backgrounds, a whole-row invariant, an injective update that
+adds a digit to each nonzero word and an exact two-site stop test with
+no deadline. Lean proves that Rule 30 simulates this machine on every
+input. What we have yet to show is that this or another such machine
+can simulate a **universal** source.
+
+In other layouts [freshly written bits](FRESH_STORAGE.md) affect
+recurring gates, a [growing array](COUPLED_READ.md) computes beside
+independent old data, and a [return loop](SENSOR_ORBIT.md) reads the
+evolving row every 373 ticks. These layouts do not yet share a clock
+and encoding that lets a program direct successive writes to a growing
+store.
 
 Our primary target is one complete pass over a cyclic tag tape.
 A pass can rebuild the queue from left to right. The active phase,
 the distinction between zero and padding, and every marked event must
-survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=47)
+survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=54)
 describes this route and four alternatives.
 
 | Part of the argument | Status |
@@ -72,7 +79,13 @@ describes this route and four alternatives.
 | Full-row return with four more digits per scan | [Checked in Lean](GROWING_WORD.md). The carry chooses a block, but the edge gate has only one recurring answer. |
 | A signal returns to its launch site and reaches a stationary detector | [Checked in Lean](ROUND_TRIP.md). [Repeating trips](RETURN_LOOPS.md) use a fixed cycle. |
 | A bit of a running source controls a fixed permanent alarm | [Checked in Lean](CAPTURE.md) with a specified read time. |
-| Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
+| A detector watches a growing word every tick and first reports exactly on a matching digit | [Checked in Lean](WATCHED.md), including a bit that leaves the patch and returns. The machine has one fixed rewrite rule. |
+| A controller rereads seven cells, chooses a physical branch and returns the computed bit | [Checked in Lean](SENSOR_ORBIT.md) with a [two-way branch](FORK_LOOP.md). |
+| First changes at unboundedly many locations affect recurring selectors on one orbit | [Checked in Lean](FRESH_STORAGE.md). The minimum length of the word tends to infinity. |
+| Old triples compute independently while a nonlinear result generates new pairs | [Checked in Lean](COUPLED_READ.md). The new pairs alternate. |
+| A NAND result selects both input bits of the next gate | [Checked in Lean](ECHO_PATH.md), using [two writes](ECHO_ARCHIVE.md). One bit crosses each instruction boundary. |
+| Four commands at a moving program boundary and an invertible archive | [Checked in Lean](PACKET_DIAGONAL.md). The active register has two states. |
+| A Rule 30 encoder, decoder and inductive invariant simulating a universal source | **Missing** |
 
 ## What to try next
 
@@ -104,12 +117,13 @@ Its new symbols alternate predictably.
    include executing a two-counter machine, searching witness tuples
    internally, or finding a universal interpretation of the growing
    diagonal word. Only one complete reduction is needed.
-5. **Detect the decision at an unknown time.** The
-   [finite search](CAPTURE.md) prepares its receiver for a chosen time.
-   The [distant switch](MARKER_TRACK.md) fixes an event in the initial row.
-   A running simulation has to decide when to send its own signal.
-   Prove both eventual detection on a halt and silence at every tick
-   on any run without a halt.
+5. **Identify source halting with a physical decision.** For the
+   [hexadecimal machine](Rule30/WatchedTable.lean) the equivalence of
+   word termination and eventual detection is proved. An effective
+   compiler from a fixed universal source into these words, proved
+   correct step by step, would finish this route. On another layout
+   we must prove the corresponding detector theorem with its own
+   clock, including silence on every tick before halting.
 
 Keep the same initialization throughout each ordinary run. Use one-site
 changes and whole-vector replacements only as comparisons. Check the

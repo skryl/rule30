@@ -3,7 +3,7 @@
 **[Run the simulator](https://rule30.computer/)** ·
 **[Explore the circuits](https://rule30.computer/#circuits)** ·
 **[Watch the recording](https://rule30.computer/rule30-demo.mp4)** ·
-**[Whitepaper (49-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
+**[Whitepaper (56-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
 **[Offline lab (ZIP)](https://rule30.computer/rule30-lab.zip)**
 
 One row of black and white cells spells **RULE 30** in 56 instructions.
@@ -22,17 +22,50 @@ feeds the answer back into the row.
 The whitepaper opens with the [universality goal](https://rule30.computer/rule30-computer.pdf#page=2).
 Use its [reading guide](https://rule30.computer/rule30-computer.pdf#page=3)
 to jump to a gate, memory experiment or proof. The last four pages cover
-[proven limits](https://rule30.computer/rule30-computer.pdf#page=46),
-[five routes to universality](https://rule30.computer/rule30-computer.pdf#page=47)
-and the [remaining proof obligations](https://rule30.computer/rule30-computer.pdf#page=49).
+[proven limits](https://rule30.computer/rule30-computer.pdf#page=53),
+[five routes to universality](https://rule30.computer/rule30-computer.pdf#page=54)
+and the [remaining proof obligations](https://rule30.computer/rule30-computer.pdf#page=56).
 
 ## Latest findings
 
-**Rule 30 can grow memory, reread old cells and use a written bit as an
-address. Turing universality remains open.** The proofs below use different
-initial layouts. We still need one program that can use changing data to
-direct a sequence of operations on growing storage.
+**A growing word now has a continuous stop test. Turing universality
+remains open.** Every four ticks Rule 30 rewrites a hexadecimal word
+and checks its first digit. The first `01` at two stationary cells
+is the machine’s report. The word can keep growing forever.
+The [Lean proof](WATCHED.md) covers every input and every live pass.
+The rewrite rule is fixed. We still need an encoding of a universal
+program and a proof that the detector reports exactly when it halts.
 
+### One bit decides whether the machine stops
+
+| Start | Follow the bit | Outcome |
+| --- | --- | --- |
+| [`88AA2`](https://rule30.computer/#circuits?demo=growth&mode=watch&word=88AA2&t=0) | [Site 33 at tick 20](https://rule30.computer/#circuits?demo=growth&mode=watch&word=88AA2&t=20) | [First report at tick 108](https://rule30.computer/#circuits?demo=growth&mode=watch&word=88AA2&t=108) |
+| [`882A2`](https://rule30.computer/#circuits?demo=growth&mode=watch&word=882A2&t=0) | [Site 13 at tick 56](https://rule30.computer/#circuits?demo=growth&mode=watch&word=882A2&t=56) | [Permanent silence proved at tick 72](https://rule30.computer/#circuits?demo=growth&mode=watch&word=882A2&t=72) |
+
+The two initial rows differ only at site 13. At tick 20 they differ
+only at site 33, twelve cells beyond the end of the initial input.
+The difference returns to site 13. Both runs use ordinary Rule 30.
+[Lean checks the entire rows](Rule30/WatchedSwitch.lean).
+
+For a longer example, [follow `71A09`](https://rule30.computer/#circuits?demo=growth&mode=watch&t=240).
+Two identical 15-byte runs precede the first report at tick 240.
+Change [one fresh cell](https://rule30.computer/#circuits?demo=growth&mode=watch&flip=1&t=140)
+at tick 28 in a separate comparison. The low bytes agree through tick
+120, then diverge. The changed run stays silent forever.
+
+### Memory and feedback
+
+- [Watch a first write choose a target](https://rule30.computer/#circuits?demo=growth&mode=fresh&t=281).
+  An expanding word reaches site −8 at tick 9. Restoring that bit to its
+  background value reverses every later choice between two targets.
+  [The proof](FRESH_STORAGE.md) also connects new cells to recurring
+  writes at unboundedly many locations on this same orbit.
+- [Read a changing input again](https://rule30.computer/#circuits?demo=growth&mode=sensor&t=5228).
+  Every 373 ticks the [controller](SENSOR_ORBIT.md) reads seven current
+  sites, branches and sends a gate output back. A stationary detector
+  reports the positive samples. Try [Rescan](https://rule30.computer/#circuits?demo=growth&mode=sensor&state=0&t=379)
+  to let the next read decide afresh.
 - [Watch a word grow](https://rule30.computer/#circuits?demo=growth&mode=grow&t=41).
   Enter `1023`. After padding, the word has 7 digits. Every pass rewrites
   all digits and supplies 4 more. After 7 passes the entire physical row
@@ -61,6 +94,11 @@ waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
 
 | Result | Try it in the simulator | Construction and proof |
 | --- | --- | --- |
+| Every gate can report true at tick 52 or stay silent forever. | [Try NAND](https://rule30.computer/#circuits?demo=growth&mode=watchgate&t=52) | [Gate proof](Rule30/WatchedGates.lean) |
+| A NAND of four cells chooses a left or right path. Both supply a return bit. | [Choose a direction](https://rule30.computer/#circuits?demo=growth&mode=fork&t=44) | [Branches](FORK_LOOP.md) |
+| Each NAND selects both operands of the next gate. A separate loop visits all four codes. | [Change the choices](https://rule30.computer/#circuits?demo=growth&mode=echo&t=150) | [Two writes](ECHO_ARCHIVE.md) and [pair program](ECHO_PATH.md) |
+| One nonlinear gate sets both fresh cells while old triples compute in parallel. The new pairs alternate. | [Follow both copies](https://rule30.computer/#circuits?demo=growth&mode=couple&t=468) | [Growing array](COUPLED_READ.md) |
+| A register selects a bit from the remaining program. Its answer moves the boundary by 224, 228 or 232 digits. | [Track the boundary](https://rule30.computer/#circuits?demo=growth&mode=boundary&t=314) | [Moving commands](PACKET_DIAGONAL.md) |
 | A second sweep uses the entire first vector. A third restores the input. All three repeat. | [Inspect one slot](https://rule30.computer/#circuits?demo=growth&mode=sweeps&t=491) | [Three masks](NAND_SWEEPS.md) |
 | An incoming NAND bit and an independent program bit steer two writes on each destination. | [Two selectors](https://rule30.computer/#circuits?demo=growth&mode=dual&t=475) | [Two-pass tape](DUAL_TAPE.md) |
 | A selector changes which of two visits carries a late write. | [Early or late](https://rule30.computer/#circuits?demo=growth&mode=wave&t=65) | [Two controls](WAVE_TAPE.md) · [Copies at new addresses](WAVE_ARCHIVE.md) |

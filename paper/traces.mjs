@@ -60,11 +60,11 @@ import assert from "node:assert/strict";
 
 const spec=JSON.parse(readFileSync(new URL("../docs/packets.json",import.meta.url)));
 const lab=(mode,word,state)=>programRun(spec,{mode,word,state});
-function strip(name,rows,{title="physical cells",end="result",labels=true,dy=6.7}={}){
+function strip(name,rows,{title="physical cells",end="result",labels=true,dy=6.7,axis="tick"}={}){
   const n=rows[0].raw.length;
   const dx=Math.min(7,90/n);
   const code=["\\begin{tikzpicture}[x=1mm,y=-1mm]",
-    "\\node[lab,anchor=east] at (17,0) {tick};",
+    `\\node[lab,anchor=east] at (17,0) {${axis}};`,
     "\\node[lab,anchor=east] at (38,0) {site};",
     `\\node[lab,anchor=west] at (42,0) {${title}};`,
     `\\node[lab,anchor=west] at (${46+n*dx},0) {${end}};`];
@@ -185,3 +185,57 @@ out("growing",growth);
 const gate=trial("edge"),copy=trial("edge",true);
 assert.deepEqual([12,17,22,27].map(t=>sampleAt(copy,t).value),["0","0","1","1"]);
 strip("edge",gate.events.slice(1,7),{title:"pair",end:"high bit"});
+
+// Feedback on growing data. Each diagram comes from the circuit it links to.
+const echo=trial("echo"),editedEcho=trial("echo",true);
+assert.deepEqual(echo.routes.map(e=>e.next),["11","01","11","11"]);
+assert.deepEqual(editedEcho.routes.map(e=>e.next),["11","11","10","00"]);
+out("echo-table",echo.routes.map(({pair,q,table,next},k)=>
+  [k,...[pair,q,table.slice(0,2),table.slice(2),next,editedEcho.routes[k].next].map(x=>"\\code{"+x+"}")].join(" & ")+"\\\\"));
+strip("echo-strip",echo.events.filter(e=>e.raw.length===14).map(e=>({...e,value:e.label.slice(-2)})),
+  {title:"14 cells at gate entry",end:"pair",dy:6});
+const reader=trial("sensor"),rescan=storageRun(null,{mode:"sensor",state:0});
+assert.deepEqual([reader.hits[0],rescan.hits[0]],[5228,379]);
+const receivers=[reader,rescan].map((s,i)=>({tick:["latch","rescan"][i],site:"1",
+  raw:s.visits.map(r=>r.q).join(""),taps:[s.visits.findIndex(r=>r.q)],value:s.hits.length}));
+strip("sensor-strip",receivers,{axis:"mode",title:"20 decisions in time order",end:"hits",labels:true});
+// The two row names replace the time column in this drawing.
+const active=trial("couple"),inactive=trial("couple",true);
+assert.deepEqual(active.oldTargets.map(e=>e.out),[1,0,0]);
+assert.equal(sampleAt(inactive,468).value,"01");
+strip("couple-strip",active.events.filter(e=>/^P/.test(e.id)).map(e=>({
+  ...e,site:e.site-5,raw:active.read(e.tick,e.site-5,12),taps:[5,6]
+})),{title:"twelve sites at contact",end:"XY",dy:6});
+const edgeSeries=trial("boundary").edges;
+assert.deepEqual(edgeSeries.slice(1,5).map(e=>e.j),[226,458,682,914]);
+out("boundary-table",edgeSeries.slice(1,5).map(({n,j,reg},i)=>{
+  const k=i+1,next=edgeSeries[k+1];
+  return [k,84*k,n,j,reg,next.reg,next.j-j].join(" & ")+"\\\\";
+}));
+const initialWrite=trial("fresh");
+assert.equal(initialWrite.rounds.map(e=>e.changed).join(""),"TYT");
+assert.equal(trial("fresh",true).rounds.map(e=>e.changed).join(""),"YTY");
+strip("fresh-strip",[168,281,307,424,537,563].map(t=>({...sampleAt(initialWrite,t),taps:[2]})),
+  {title:"T Y X A",end:"A X Y T",dy:6.2});
+const watched=trial("watch"),inverted=trial("watch",true);
+assert.equal(watched.first,240);
+assert.equal(inverted.locked,140);
+assert.equal(watched.passes.find((e,i)=>e.byte!==inverted.passes[i].byte).t,124);
+const reports=["882A2","88AA2"].map(word=>storageRun(null,{mode:"watch",word}));
+assert.deepEqual(reports.map(s=>[s.first,s.locked]),[[null,72],[108,null]]);
+for(const [tick,site,w,answers] of [[0,13,1,["0","1"]],[20,33,1,["0","1"]],[56,13,1,["1","0"]],[72,2,4,["1010","1011"]]])
+  assert.deepEqual(reports.map(s=>s.read(tick,site,w)),answers);
+const bytes=["\\begin{tikzpicture}[x=1mm,y=-1mm]"];
+for(let r=0;r<4;r++){
+  const y=r*7.5;
+  bytes.push(`\\node[lab,anchor=east] at (15,${y}) {${60*r}};`);
+  for(let j=0;j<15;j++){
+    const x=17+j*9.15,n=r*15+j,{byte,marked}=watched.passes[n];
+    const equal=watched.passes[j].byte===byte;
+    const color=marked?"dOn":equal?"paper":"pOn";
+    bytes.push(`\\fill[${color},rounded corners=.6pt] (${x},${y-3.25}) rectangle +(8.6,6.5);`,
+      `\\node[lab] at (${x+4.3},${y}) {${byte}};`);
+  }
+}
+bytes.push("\\end{tikzpicture}");
+out("watch-bytes",bytes);

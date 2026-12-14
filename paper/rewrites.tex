@@ -94,3 +94,33 @@ At 289 the enable now equals $\neg(q\land r)$. If exactly one control is high, t
 
 \evidence{\growlab{fuse\&t=291}{Step through the gates}\quad\notes{NAND_FUSE}{Layouts and controls}\quad
 \source{NandFuseWhole}{Triples.toffoli\_array}\quad\source{NandFuseWhole}{Triples.changed\_twice}}
+
+\chapter{echo}{PROGRAMMABLE FEEDBACK}{Choose both inputs of the next gate}
+Take two bits, compute their NAND and use the result to choose the \emph{next} two bits. Each instruction stores two alternatives. For example, \code{0111} means “send \code{01} on zero, send \code{11} on one.” Both alternatives can be any pair.
+
+\sectiontitle{Four instructions, one trajectory}
+Start with \code{00}. The program occupies a finite part of the initial row. In the last column only, reverse the actual NAND result of step 1 at tick 80, site $-40$, in a diagnostic copy. Keep the program identical.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rcccccc@{}}
+\toprule
+Step & Input & NAND & On 0 & On 1 & Next & Next in copy\\
+\midrule
+\rawinput{echo-table.tex}
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The first two steps show why the selector matters. With input \code{00}, the NAND is 1 and the next pair is \code{11}. On \code{11} the NAND is 0. That zero selects \code{01}. In the copy the changed selector chooses \code{11} and the later gates take a different path.
+
+\sectiontitle{How do two bits reach the next gate?}
+A fourteen-cell pattern encodes the pair. For step $k$, take tick $75k$ and site $-45k$ as the origin. The first write exposes one input. The second exposes the NAND and the other input. A sender extracts the result and two programmed operations translate it into the next fourteen-cell pattern.
+
+\begin{center}\input{echo-strip.tex}\end{center}
+{\small\color{graytext}The green sites in each code read the complement of its first bit and that bit. The right column decodes the \emph{whole} pattern. In particular, the two codes for \code{00} and \code{01} differ outside the green pair.\par}
+
+\aside{\textbf{How much state travels?} Both destination cells can change, but one bit decides which pair to send. A separate periodic program visits all four codes in eight steps and repeats indefinitely. Carrying two independent results into the next operation is a stronger requirement.}
+
+\evidence{\growlab{echo\&t=150}{Inspect the next pair}\quad\growlab{echo\&flip=1\&t=150}{Compare the copy}\quad
+\notes{ECHO_ARCHIVE}{Two writes}\quad\notes{ECHO_PATH}{Program}\\
+\source{Crossing/EchoPhysical}{Path.measured}\quad\source{Crossing/EchoOrbit}{Orbit.growing}}

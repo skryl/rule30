@@ -106,34 +106,56 @@ A slower schedule exposes $n+1$ disjoint records at checkpoint $n$. Each can exe
 \evidence{\notes{ARCHIVE}{Copy invariant}\quad\memlab{archive}{Replay tick 68}\quad
 \notes{RECURRENT_PROGRAM}{Gate archive}\quad\source{RecurrentParallel}{Line.parallel}}
 
-\chapter{transducer}{REPEATED SCANS}{A tape hidden in the diagonals}
-Read two cells at a time, taking one step left and one tick forward for each new pair. Interpret the bits $(a,b)$ as the base-four digit $2a+b$. This reveals a small machine that transforms a whole tape. Its output becomes the input to the next scan.
+\chapter{append}{FRESH STORAGE}{After the last instruction}
+A finite input can produce an unlimited sequence of records on one trajectory. The key result is that an old record remains available to later physical gates even after new ones have appeared. The end of the programmed input stays identifiable.
 
-\sectiontitle{Three effective carry states}
-Start each scan $T$ with carry $q=0$. Read a digit $x$, emit the entry of this table and set $q$ to the emitted digit. Carries 2 and 3 have identical effects.
+\sectiontitle{Four symbols from two bits}
+Use the pair \code{01} for zero, \code{00} for one, \code{11} for padding and \code{10} for the end marker. The \readat{selectors}{two-selector circuit} writes the input and the marker. Its low result supplies the next selector. After the marker the periodic background takes over. For input one, padding, zero, the short replay gives
 
 \begin{center}
-\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lccccr@{}}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
 \toprule
-Carry & $x=0$ & 1 & 2 & 3 & Rule modulo 4\\
+Record & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
 \midrule
-0 & 0 & 3 & 2 & 1 & $-x$\\
-1 & 1 & 2 & 3 & 0 & $x+1$\\
-2 or 3 & 3 & 2 & 1 & 0 & $3-x$\\
+Tick & 475 & 1,723 & 2,971 & 4,219 & 6,547 & 7,451 & 9,979\\
+Pair & \code{00} & \code{11} & \code{01} & \code{10} & \code{01} & \code{11} & \code{01}\\
+Meaning & 1 & pad & 0 & end & 0 & pad & 0\\
 \bottomrule
 \end{tabular*}
 \end{center}
-For example, input \code{1023} emits \code{3310}. Each row is a permutation. The previous digit of output supplies the carry needed to undo the next digit. A finite prefix evolves independently of everything that follows it.
 
-\sectiontitle{Where is this tape in Rule 30?}
-Append the periodic tail \code{0022} in absolute phase to an arbitrary length-$L$ digit string, obtaining $u$. The physical compiler reserves $28L$ sites between a period-28 left tail and a blank right tail. Digit $i$ of $T^n(u)$ is the pair at sites $n-i-1,n-i$ on tick $n+i$. Scans overlap in physical time.
+The symbols beyond the marker alternate between zero and padding. The initial row sets no last address. Each new pair has a first write and a second write exactly one tick later. Alternating layouts change the distance between the two cells of the pair.
 
-This gives a readout at the origin on \emph{every} tick. On tick $2n$ read the low bit of digit $n$ of $T^n(u)$. On tick $2n+1$ read the high bit of digit $n$ of $T^{n+1}(u)$. The correspondence extends to fixed markers at nonnegative sites.
+\sectiontitle{Does anyone read the old cells?}
+At tick 6,547 site $-2948$ holds the low result 0 of record 4. Record 5 is written before the first receiver of record 4 reports. On tick 7,958 this receiver at $-3598$ reads 0. On tick 8,374 another at $-3790$ reads 0. Reverse just the original low result after tick 6,547. Both receivers now give 1, and the next pair changes from \code{11} to \code{00}.
 
-\sectiontitle{How much history crosses a cut?}
-Every two distinct histories of the three carry classes act differently on some suffix. For histories of length at most $n$, $n+1$ test digits suffice. This separates programs across initializations. Finding which histories one run can produce and use remains open.
+\aside{\textbf{The stronger claim uses different spacing.} In the full archive, checkpoint $n$ contains records 0 through $n$ at once. Every low cell feeds its own later gate after 1,411 ticks, then another after 416 more. Any subset of the old lows can change in a diagnostic copy. At arbitrarily late checkpoints the corresponding old receivers change and all the other old receivers agree. The first interval exceeds $2^{36000}$ ticks.}
 
-\aside{\textbf{Another route to growth.} Two adjacent moving columns can implement a period-doubling clock. A nonlinear two-bit gate decides how it starts. An odd-parity return doubles its certified period, and suitable initial defects force unbounded growth.}
+A program still needs to choose an old record, act on it and use the result to write something other than the prescribed alternating sequence.
 
-\evidence{\source{Diagonal}{Diagonal.spaceTime}\quad\source{Diagonal}{Diagonal.detector}\quad
-\source{Sections}{Sections.distinguish}\quad\notes{ARITHMETIC}{Growing clock}}
+\evidence{\growlab{append\&t=7958}{Inspect the receiver}\quad\notes{APPEND}{Allocation}\quad\notes{REREAD}{Parallel reads}\quad
+\source{RecurrentAppendBoard}{Append.retained}\quad\source{RecurrentRereadTrace}{Reread.batch}}
+
+\chapter{array}{PARALLEL MEMORY}{New pairs beside old gates}
+Can a growing array use a nonlinear operation while keeping old inputs available? One initial row holds $n$ arbitrary triples and a separate pair. Every triple can update a target. The pair can compute a result and use it to write two new cells. Both processes run on the same row.
+
+\sectiontitle{The old array}
+Number the triples from zero. For triple $i$, put $L=512+128i$. Write $X,Y,Z$ at sites $L+69,L+70,L+16$. At tick 37, read site $L+16+37$. The result is
+\[
+ Z\ \oplus\ ((\neg X)\land Y).
+\]
+The moving target therefore toggles only for \code{01}. All $n$ targets respond together. In the browser example the triples \code{010}, \code{100}, \code{011} give \code{1}, \code{0}, \code{0}. The initial patch needs only 128 additional sites per triple.
+
+\sectiontitle{The active pair}
+The two starting bits at 69 and 70 can be set independently. At tick 3, sites 66 through 69 are $1,\neg(X\lor Y),\neg X,Y$. The next tick gives exact copies $U,V$ of $X,Y$ at 67 and 68. At tick 21, site 59 contains $G=(\neg U)\land V$. The next contact supplies the pair $(G,\neg G)$.
+
+\begin{center}\input{couple-strip.tex}\end{center}
+{\small\color{graytext}Nearby contacts begin 468 ticks apart, each 216 sites farther left. Green shows the input at that contact. Flipping just the first gate result after tick 21 changes both new cells at tick 468.\par}
+
+\sectiontitle{A longer clock for the same initial row}
+There is another schedule for observing the very same trajectory. Checkpoint $r$ includes the $n$ old triples and all $r+1$ active pairs to date. Every triple again has its own 37-tick response. The first gap between checkpoints exceeds $2^{36000}$ ticks. The proof uses the return periods of finite strips to recover the old values simultaneously.
+
+\aside{\textbf{The missing connection.} After the first choice the new pairs alternate between \code{01} and \code{10}. We need a way for the independent old values to choose successive allocations.}
+
+\evidence{\growlab{couple\&t=468}{Follow the new pair}\quad\notes{COUPLED_READ}{Both schedules}\quad
+\source{RecurrentCoupleRun}{Couple.causal}\quad\source{RecurrentCoupleDense}{Couple.schedule}}

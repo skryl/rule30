@@ -9,9 +9,9 @@
 \begin{center}\input{cover.tex}\end{center}
 {\small\color{graytext}The 56-instruction program that prints \code{RULE 30}, ticks 116--151. Time runs down. Purple marks the command and green follows the data. Every square is a cell from the same run.\par}
 \sectiontitle{What works now}
-The two-bit register runs all 16 Boolean gates. A separate compiler evaluates any finite Boolean formula. Other layouts count, test integer polynomials, choose a memory address using a previous result and ring a permanent alarm after a decision.
+The two-bit register runs all 16 Boolean gates. A separate compiler evaluates any finite Boolean formula. Other layouts count, test integer polynomials and use a written bit as a memory address.
 
-One layout grows a word by four digits per pass and rewrites it forever. Another keeps adding records and feeds every old low bit into a later gate. A third lets an earlier write enable a second computation. We still need one program that uses stored results to choose how it updates growing memory.
+A \readat{watch}{growing word} now has an exact stop test. A bit can leave the initial patch, return and decide whether the detector \readat{exit}{fires at tick 108 or stays silent forever}. The word follows one fixed rewrite rule. Finding a way to run arbitrary programs on growing memory remains open.
 
 \sectiontitle{Where to start}
 For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{retain}{follow a write across visits}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
@@ -62,10 +62,10 @@ The simulation and pass theorems already turn these obligations into a halting e
 \href{https://arxiv.org/abs/0906.3248}{Cook on Rule 110}}
 
 \chapter{guide}{CONTENTS}{A guide to the constructions}
-Each entry opens a worked example or a proof. The six sections group circuits by function. A proof applies to its own initial layout. Joining two circuits requires checking their cells, timing and backgrounds at the handoff.
+Choose a chapter to open it. Each proof applies to a particular layout. Combining circuits requires checking their physical cells, timing and backgrounds at the handoff.
 
 \begingroup
-\setlength{\parskip}{1.8pt}
+\setlength{\parskip}{1.15pt}
 \small
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{I\quad Programs and finite control}
@@ -98,6 +98,7 @@ Each entry opens a worked example or a proof. The six sections group circuits by
 \jump{selectors}{Two selectors and two times}
 \jump{sweeps}{Three sweeps over one vector}
 \jump{enable}{Compute a gate's enable bit}
+\jump{echo}{A NAND selects the next pair}
 \end{minipage}\hfill
 \begin{minipage}[t]{.48\linewidth}
 \topic{IV\quad Timing and arithmetic}
@@ -110,6 +111,7 @@ Each entry opens a worked example or a proof. The six sections group circuits by
 \jump{alarm}{A fixed alarm after a decision}
 \jump{roundtrip}{Signals that turn and return}
 \jump{capture}{Capture a generated match}
+\jump{sensor}{Branch and read the input again}
 
 \topic{V\quad Growing storage}
 \jump{17}{An unbounded sequence of digits}
@@ -117,9 +119,14 @@ Each entry opens a worked example or a proof. The six sections group circuits by
 \jump{signed}{A signed register with no width limit}
 \jump{archive}{Preserving old computations}
 \jump{append}{Allocation and parallel rereading}
+\jump{array}{Old gates beside new pairs}
 \jump{transducer}{The diagonal tape}
 \jump{stock}{A word that grows on each scan}
 \jump{edge}{Choose a new block with a gate}
+\jump{boundary}{Read a moving boundary}
+\jump{fresh}{First writes and later decisions}
+\jump{watch}{A stop test with no deadline}
+\jump{exit}{A report at 108 or never}
 
 \topic{VI\quad Paths to universality}
 \jump{limits}{Which shortcuts are ruled out?}
@@ -132,7 +139,7 @@ Each entry opens a worked example or a proof. The six sections group circuits by
 \sectiontitle{How to read the evidence}
 An ordinary run begins with the specified row and uses the same update everywhere. A \textbf{diagnostic copy} changes one or more named cells at a chosen tick. Comparing the copies tests which later values depended on that write. Any universality construction must produce its own writes.
 
-The illustrations show actual cells or labeled mathematical examples. Each page links to a proof, derivation or replay. The search code finds candidates. Lean checks the stated finite identities and the induction steps that justify claims about all future ticks.
+Each page links to a proof, derivation or replay. Search programs find candidates. Lean checks the finite identities and the induction steps that justify claims about all future ticks.
 
 \evidence{Source revision \proofpin\quad\href{\repo/blob/\rev/tests/Audit.lean}{Theorem audit}\quad
 \href{\repo/blob/main/paper/README.md}{Build instructions}}
