@@ -279,3 +279,4 @@ import Rule30.WatchBound
 import Rule30.WatchWitness
 import Rule30.TransitStreamMachine
 import Rule30.TransitStreamDeep
+import Rule30.Quad.GliderReads
