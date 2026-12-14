@@ -150,3 +150,5 @@ import Rule30.PacketSupplyLoad
 import Rule30.WatchForcing
 import Rule30.MiniLoad
 import Rule30.QuickTransfer
+import Rule30.QuickChoice
+import Rule30.WatchBatch
