@@ -299,3 +299,4 @@ import Rule30.QuickLibraryPulseLoopArchive
 import Rule30.WatchHeadBalancesDecode
 import Rule30.ForwardReach
 import Rule30.TransitWakeExample
+import Rule30.Quad.GliderTableRun
