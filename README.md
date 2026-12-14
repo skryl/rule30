@@ -3,7 +3,7 @@
 **[Run the simulator](https://rule30.computer/)** ·
 **[Explore the circuits](https://rule30.computer/#circuits)** ·
 **[Watch the recording](https://rule30.computer/rule30-demo.mp4)** ·
-**[Whitepaper (22-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
+**[Whitepaper (40-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
 **[Offline lab (ZIP)](https://rule30.computer/rule30-lab.zip)**
 
 One row of black and white cells spells **RULE 30** in 56 instructions.
@@ -19,6 +19,13 @@ feeds the answer back into the row.
 [Build and run locally](#quick-start) ·
 [Inspect the Lean proofs](#what-is-proved)
 
+The whitepaper opens with the [universality goal](https://rule30.computer/rule30-computer.pdf#page=2).
+Use its [reading guide](https://rule30.computer/rule30-computer.pdf#page=3)
+to jump to a gate, memory experiment or proof. The last four pages cover
+[proven limits](https://rule30.computer/rule30-computer.pdf#page=37),
+[five routes to universality](https://rule30.computer/rule30-computer.pdf#page=38)
+and the [remaining proof obligations](https://rule30.computer/rule30-computer.pdf#page=40).
+
 ## Latest findings
 
 **A bit written by Rule 30 can choose the next write. Turing universality is still open.**
@@ -32,6 +39,13 @@ X0 became 1 at tick 4,096, so the second write goes to Y1. Click
 **Flip one cell** to see what would have happened if X0 had been 0.
 At tick 8,192 the same two Y cells hold `00` instead of `11`. This edit
 is a diagnostic comparison. The original run uses only Rule 30.
+
+The [two-write tape](REWRITTEN_TAPE.md) now changes both bits of one
+pair in succession. The first write controls the second, and their NAND
+starts the next round. A [lookup chain](COLLISION_BANK.md) uses one
+computed bit to pick the next table entry. An
+[eight-cell alarm](POLYNOMIAL_LATCH.md) reports a polynomial test every
+17 ticks forever, including the result of a finite chain of conditional tests.
 
 Each row below is a separate construction. The [proof plan](PROOF_PLAN.md)
 asks how a single row can combine them. The small banks return to their

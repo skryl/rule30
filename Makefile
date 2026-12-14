@@ -63,7 +63,8 @@ site-browser: site-check
 whitepaper:
 	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
 	node paper/traces.mjs "$$work"; \
-	(cd "$$work" && xelatex -halt-on-error -interaction=nonstopmode "$(CURDIR)/paper/computer.tex" && \
+	(cd "$$work" && export TEXINPUTS="$(CURDIR)/paper:" && \
+	 xelatex -halt-on-error -interaction=nonstopmode "$(CURDIR)/paper/computer.tex" && \
 	 xelatex -halt-on-error -interaction=nonstopmode "$(CURDIR)/paper/computer.tex"); \
 	cp "$$work/computer.pdf" docs/rule30-computer.pdf
 

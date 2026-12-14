@@ -1,0 +1,111 @@
+\chapter{limits}{DESIGN CONSTRAINTS}{Which shortcuts are ruled out?}
+The limits below apply to precise choices of detector, layout or abstract update. They help us decide what to search for next. The universality question remains open.
+
+\sectiontitle{An alarm can be too simple}
+On a finite patch between periodic tails, eventual occurrence of a single 0, a single 1 or the pair \code{11} at prescribed sites is decidable. Each has a computable deadline. Simulate through it and a miss is a permanent miss. This rules out those detectors for recognizing arbitrary halting computations.
+
+Location matters. Looking for \code{00} anywhere in three adjacent cells is also decidable. The same holds for \code{01} or \code{10} anywhere in four. These results leave open each of \code{00}, \code{01} and \code{10} at one prescribed pair of cells. An alternating left tail rules out every fixed finite marker for this goal, since each fixed window eventually freezes with a computable bound.
+
+\sectiontitle{More cells can still leave a finite problem}
+\trial{Watch only the edges}A finite-state observer confined to the two exterior regions moving out at full speed has a computably finite set of views for each seed. The growing interior is essential to escape this bound.
+\trial{Keep the NAND queue}Even an exact implementation of the \readat{07}{queue update} forever, at any fixed length $n\geq1$, would repeat. After at most $n+2$ steps its period divides $2n+1$. Increasing $n$ at initialization still gives a computable stopping bound for that abstract recurrence.
+\trial{Tile the whole line with gates}Encode every bit by a distinct equal-width tile. Allow all concatenations. Require a single fixed time and translation to restore every cell of the updated encoding, with each new bit the NAND of itself and its left neighbor. No such encoding exists. Restrictions on neighboring tiles or partial readouts change the problem.
+
+\sectiontitle{Two further search limits}
+Fixed packets for incoming binary digits on a fixed-width right-moving strip cannot implement every length of $x\mapsto3x+2$ in the tested low-bit-first model. For the cyclic tag pilot, a five-cell header with tile widths 1 through 6 and left period at most four cannot realize the proposed alarm inside that header.
+
+\aside{\textbf{How we check the claims.} Native searches use packed bits and AVX when available. Direct replays check candidate traces. At revision \proofpin, \code{make check} runs 315 tests and a Lean 4.19 build with an axiom audit. The proofs specify what holds beyond those finite tests.}
+
+\evidence{\notes{BOUNDS}{Four limits}\quad\source{Plan/Pinned}{alternating\_bound}\quad
+\source{Arithmetic}{no\_odd\_multiplier}\quad\source{Plan/Header}{no\_construction}\quad\notes{PROOF_PLAN}{Plan}}
+
+\chapter{tags}{ROUTE A \quad / \quad CYCLIC TAGS}{Turn one pass into the next}
+This route has the most explicit proof target. A cyclic tag program has a circular list of $p$ fixed bit strings $A_0,\ldots,A_{p-1}$ and a queue. At phase $q$, remove the front bit. If it was 1, append $A_q$. Advance the phase by one modulo $p$. The rest of the queue stays in order.
+
+\sectiontitle{Which event counts as halting?}
+Fix the universal machine $U$. The repaired Neary--Woods construction gives a fixed program and a distinguished index $h$. Only the starting queue varies with the input. Machine $U$ halts exactly when the phase is $h$ and the head is 1 \emph{before} a step. An empty appendant can fire. An empty queue stays silent.
+
+\sectiontitle{A whole pass has a simple specification}
+Consume exactly the original $m$ bits, before touching newly appended data. The new phase is $(q+m)\bmod p$. Concatenate $A_{(q+i)\bmod p}$ for each old bit $b_i=1$ in increasing order. To align the writes, allocate $D=\max(2,\max_i|A_i|)$ output slots per input slot. Fill unused space with gaps. A gap emits gaps and leaves the phase unchanged.
+
+For a small test use $[\mathtt{10},\mathtt{01},\varepsilon]$ and $h=2$. Start in phase 0. A dot denotes a gap.
+\begin{center}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Input & Padded output & Next phase & Fired this pass?\\
+\midrule
+\code{110} & \code{1001..} & 0 & No\\
+\code{001} & \code{......} & 0 & Yes\\
+\code{000} & \code{......} & 0 & No\\
+\code{11} & \code{1001} & 2 & No, fires next pass\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The middle two outputs agree, so reading only the final queue loses the halt signal. Lean proves this pass specification and the equivalence of eventual firing for any source program. The reduction from Turing machines is an external theorem.
+
+\sectiontitle{Missing physical construction}
+Start with two independently loaded pairs. Make the next pass consume both changed values in order, retain the phase and protect the unread part. Then implement expansion. A stronger source test doubles an arbitrary word by $0\mapsto01,\ 1\mapsto10$ while preserving its information. Finally implement the fixed universal table and route every marked event to a stationary alarm.
+
+\evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
+\href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
+\source{Plan/Pass}{pass\_spec}\quad\source{Plan/Pass}{reach\_iff}\quad\source{Plan/Growth}{Growth.memory}}
+
+\chapter{counters}{ROUTES B AND C \quad / \quad ARITHMETIC}{Two counters or a search for witnesses}
+A machine can store a whole computation in numbers. Two approaches use the arithmetic in this paper in different ways. The first needs repeated updates to persistent numbers. The second needs an inexhaustible source of new inputs for a finite test.
+
+\sectiontitle{B \quad Build a two-counter machine}
+Take a program counter and two independent natural numbers. One established instruction set, CM2, has the following precise branch convention.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Instruction at $p$ & Counter update & Next instruction\\
+\midrule
+Increment $c$ & $c\gets c+1$ & $p+1$\\
+Decrement $c$, target $q$, if $c=0$ & Leave it at zero & $p+1$\\
+Decrement $c$, target $q$, if $c>0$ & $c\gets c-1$ & $q$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+A missing instruction halts. The direction of the branch matters for this minimal instruction set. Use a compiler from a fixed universal machine to the chosen semantics. A proof of undecidability by itself would leave the required translation unspecified.
+
+\trial{Already available}The \readat{11}{countdown} detects zero as it consumes the count. The \readat{coupled}{coupled registers} update numbers conditionally, modulo four. The \readat{signed}{signed register} increments without a width limit.
+\trial{Next experiment}Store two numbers and transfer units from one to the other until the first is zero. Reverse the roles and repeat on the same run. Show that the unused value survives a test. Then allow independent growth and let a stored program choose both branch targets.
+
+\sectiontitle{C \quad Search for a solution to an equation}
+By the Davis--Putnam--Robinson--Matiyasevich theorem, for a suitable fixed integer polynomial $P$, a halting problem can be written as
+\[
+  U(x)\text{ halts}\quad\Longleftrightarrow\quad
+  \exists\,\mathbf w\in\mathbb N^r,\quad P(x,\mathbf w)=0.
+\]
+The \readat{alarm}{polynomial alarm} checks any supplied tuple. This gives a family of seeds $E(x,\mathbf w)$. The goal requires just one seed $E(x)$.
+
+\trial{Missing loop}Generate tuples internally, for example in order of increasing sum. Preserve $x$, prepare the next arithmetic test, reclaim its workspace on a miss and keep the alarm quiet. Prove that every tuple eventually gets a turn and only a genuine solution can signal.
+
+\evidence{\href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Dudenhefner, CM2, Definition 2 and Theorem 6}\quad
+\href{https://doi.org/10.2307/2273588}{Jones, \emph{Universal Diophantine Equation}}\\
+\source{Diophantine}{Diophantine.reduction}\quad\source{PolynomialLatch}{ClockLatch.reduction}\quad\notes{POLYNOMIALS}{Quantifiers}}
+
+\chapter{finish}{ROUTES D AND E \quad / \quad THE COMMON GOAL}{What remains to be discovered?}
+The first three routes start with a known model of computation. Two further routes start with the structures that Rule 30 already provides. A complete construction along \emph{one} route would suffice.
+
+\sectiontitle{D \quad Program the diagonal scans}
+The \readat{transducer}{digit machine} takes back its own output on every scan. Its finite prefixes evolve independently of the suffix. Information can move toward higher indices, so an ordinary tape head moving either way is an awkward fit.
+\trial{Next experiment}Find a repeating suffix that supplies new useful digits indefinitely. Make the carry at the edge of the working word decide what to write there. Then show how a later scan uses these digits as instructions or data. Prove the resulting word implements a known universal update and the stationary marker signals exactly the right event.
+
+\sectiontitle{E \quad Connect a sender, memory and a return path}
+The \readat{registers}{distant receiver} can use an earlier gate result. The \readat{addressing}{table chain} makes one result choose another address. The \readat{archive}{growing archive} retains earlier computations.
+\trial{Next experiment}Make a later answer return to a still active controller and choose an old record. Vary only that record and verify a change in the next command. Restore the rest of the memory. Then prove that the controller can do this again with space for one more record, using compatible backgrounds and clocks.
+
+\sectiontitle{What every complete proof must deliver}
+\newcommand{\todoitem}[2]{\par\noindent\hangindent=5mm\makebox[5mm][l]{$\square$}\textbf{#1}\enspace #2\par}
+\todoitem{One effective initialization.}{Encode the program and input with fixed periodic tails. No time bound, witness or execution history may be required.}
+\todoitem{An invariant for the whole computation.}{Decode each configuration. Prove that the next step preserves the unread data, the control state and the space needed to continue.}
+\todoitem{Progress on one trajectory.}{Give a computable clock or event rule. Every simulated step takes positive finite time, including growth and any return trip.}
+\todoitem{A fixed, exact alarm.}{Prove eventual detection on every halting input and silence at every tick on every nonhalting input, including initialization and transitions.}
+\todoitem{A verified reduction.}{Connect the concrete Rule 30 construction in Lean to an established universal source theorem with exactly the same halting event.}
+
+\aside{\textbf{The central gap.} We can preserve information indefinitely, make decisions from written bits and expose more storage as time passes. We still need one layout in which the program repeatedly directs those operations for as long as its input demands.}
+
+\evidence{\notes{PROOF_PLAN}{Detailed proof plan}\quad\href{\site\#proof}{Live progress}\quad
+\source{Simulation}{Simulation.correct}\quad\source{Plan/Pass}{Construction.correct}}

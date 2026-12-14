@@ -1,0 +1,203 @@
+\chapter{14}{WRITABLE REGISTERS}{Two gates share a register}
+Put five raw bits in physical order $Z,D,C,B,A$ at sites 0 through 4. The next 43 cells hold a program. The right tail is zero. Every 2,048 ticks the entire 43-cell program and the three controls $A,B,C$ return in the frame moving right. The other two bits can change.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Program & Update of $D$ & Update of $Z$ & Choices\\
+\midrule
+Single & $D$ & $Z\oplus p(A,B,C)$ & 256\\
+Paired & $D\oplus g(A,B)$ & $Z\oplus h(B,D)$ & $16\times16$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The paired program uses the old $D$ in the second expression. It therefore reads the first gate's write on the following round. After two rounds the target is
+\[
+ Z_2=Z_0\oplus h(B,D_0)\oplus h\bigl(B,D_0\oplus g(A,B)\bigr).
+\]
+
+\sectiontitle{A four-step cycle}
+Choose \code{88}, so both gates are AND. Set $A=B=1$ and $C=D=Z=0$. The first two cells below, in green, are $Z,D$ in physical order. The report on the right reads them as $D,Z$. Lighter cells are ones. All the purple cells return unchanged.
+
+\begin{center}\input{pair.tex}\end{center}
+
+At tick 2,048 the first gate has set $D$. At tick 4,096 the second gate has used that value to toggle $Z$. On the fourth round the initial register returns. Four rounds always suffice for these circuits. The example shows why two would be insufficient.
+
+\sectiontitle{How to find the programs}
+In right-moving coordinates $y_t(i)=x_t(t+i)$, the update is
+\[
+ y_{t+1}(i)=y_t(i)\oplus\bigl(y_t(i+1)\lor y_t(i+2)\bigr).
+\]
+The program evolves independently of its inputs to the left. Extending a periodic program by one cell on that side preserves or doubles its period. An accelerated search enumerates short cycles. Lean checks the chosen programs on all 16,384 combinations of mode, opcode and register, then uses restoration to prove indefinite repetition.
+
+\evidence{\source{Programmable}{Placed.forever}\quad\source{Programmable}{Programmable.paired}\quad
+\source{Programmable}{Programmable.four}\quad\runlab{paired}{Replay 88}}
+
+\chapter{coupled}{SEQUENCING}{One register controls another}
+A program can use some of its writable bits as an instruction counter. Here are two ways to make the data and the counter interact on a repeating schedule.
+
+\sectiontitle{Eight cells visit all sixteen states}
+Read \code{D C 1 B A 0 0 K} from site $t$ through $t+7$ on even ticks. Start with zeros to the right and any left continuation. Two ticks advance all four data bits together, with the old bits on the right of each equation.
+\[
+\begin{aligned}
+ A'&=A\oplus K &B'&=B\oplus(K\land\neg A)\\
+ C'&=C\oplus(A\land B)&D'&=D\oplus(C\land(A\lor B)).
+\end{aligned}
+\]
+With $K=0$, $A,B$ stay fixed. With $K=1$, the pair $AB$ cycles through \code{00}, \code{11}, \code{01}, \code{10}. Starting at \code{00}, each four-step sweep increments $C+2D$ modulo four. The extra site at the left of the figure toggles exactly when $C=D$ before a step.
+
+\begin{center}\input{sequence.tex}\end{center}
+{\small\color{graytext}Green marks the four writable cells, in physical order $D,C,B,A$. The column at right lists them in logical order $A,B,C,D$. The full cycle takes 32 ticks.\par}
+
+\sectiontitle{A table with four entries}
+A separate 42-cell layout stores two two-bit numbers $X,Y$. Every 1,024 ticks it looks up a permutation of $Y$ at address $X$, then decrements $X$ modulo four. Eight choices at each address give $8^4=4{,}096$ possible instructions. The same table comes back alongside the new data.
+
+Hexadecimal instruction \code{415} decrements $Y$ on 0, increments it on 2 and otherwise holds. Starting with both registers clear gives
+\[
+ (0,0)\longrightarrow(3,3)\longrightarrow(2,3)\longrightarrow(1,0)\longrightarrow(0,0).
+\]
+Flip the low bit of $Y$ after the first step in a copy. The increment now adds one to 2 instead of 3. This changes the high bit at tick 3,072 by preventing a carry.
+
+\evidence{\notes{SEQUENCER}{Sequencer proof}\quad\memlab{sequence}{Step eight cells}\quad
+\notes{COUPLED}{Instruction encoding}\quad\memlab{coupled}{Run \code{415}}}
+
+\chapter{19}{MEMORY}{A write chooses the next address}
+Each of two banks $X$ and $Y$ holds two bits. A clock bit $S$ alternates between the two cells in $X$. The value just written to $X$ picks the cell to change in $Y$ on the next round. A separate bit $R$ reads the new value.
+
+\sectiontitle{Encode six independent bits}
+At ticks $t$ divisible by 4,096, read to the right starting at physical site $t$. The first six cells are
+\[
+ R\quad Y_0\quad Y_1\quad X_0\quad X_1\quad S.
+\]
+The next 44 cells encode \code{e3e2d4aba52} in hexadecimal, lowest bit first. All sites farther right are zero. Sites to the left are free. After 4,096 ticks the same program returns with the new six bits. Using values from the start of a round, let $h=X_{1-S}$. The two simultaneous bank operations are
+\[
+ X_S\gets 1-X_S,\qquad Y_h\gets 1-Y_h .
+\]
+The other cell in each bank keeps its value. The clock bit inverts. As a result, the next $h$ is exactly the $X$ cell just updated. There is no external address calculation.
+
+\sectiontitle{Trace four writes}
+Start all six bits at zero. Each row shows the values just after the writes. The last column samples the same moving register $R$ another 3,404 ticks later.
+
+\begin{center}
+\begin{tabular}{r cc cc c c}
+\toprule
+Tick & Change & $X_0X_1$ & Change & $Y_0Y_1$ & $R$ & Later $R$\\
+\midrule
+4,096 & $X_0$ & \code{10} & $Y_0$ & \code{10} & 1 & 0\\
+8,192 & $X_1$ & \code{11} & $Y_1$ & \code{11} & 1 & 0\\
+12,288 & $X_0$ & \code{01} & $Y_1$ & \code{10} & 1 & 1\\
+16,384 & $X_1$ & \code{00} & $Y_0$ & \code{00} & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The read combines $R$ with the selected $Y$ bit by XOR. At tick 11,596 the value of $R$ has changed because $Y_1$ became 1. The next write clears $Y_1$, so the next read keeps $R$ intact. The \notes{TWO_BANKS}{construction} gives the full update of $R$ between boundaries.
+
+\aside{\textbf{Test the dependence.} In a separate copy, flip only $X_0$ after tick 4,096. The next write goes to $Y_0$ and the pair becomes \code{00}. Flipping $X_1$ at that instant leaves the destination unchanged. Lean checks both alternatives for every starting assignment and every round.}
+
+The operation repeats indefinitely. Information passes from $X$ to $Y$ to $R$. The six state bits return after eight rounds or sooner. In a \notes{SELECTIVE}{related layout}, any of the sixteen gates can steer a write, though its inputs stay fixed.
+\evidence{\source{TwoBanksRead}{TwoBanks.route}\quad\source{TwoBanksRead}{TwoBanks.persistent}\quad
+\href{\site\#circuits?demo=storage\&mode=banks\&t=8192}{Compare the writes}}
+
+\chapter{registers}{COMMUNICATION BETWEEN REGISTERS}{A distant register receives a bit}
+In a small sender and receiver, two independent cells at sites 0 and 8 start as $U,X$. Site 13 computes $\neg X$ at tick 5. Three ticks later the receiver at 12 has the value. A later gate reads a marker for $U\lor X$. The marker and its next gate come back every 108 ticks.
+
+\sectiontitle{The sender can keep working}
+A longer circuit issues a new result every 52 ticks, even while earlier results are traveling. Initialize sites 21 and 24 independently. The first message and the stored value that it will change are $G,H$. Follow one message in an ordinary run.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrl@{}}
+\toprule
+Tick & Physical site & Observation\\
+\midrule
+3,176 & $-1392$ & A gate produces $G$\\
+3,178 & $-1391$ & Local storage holds $G$\\
+3,178 & $-1041$ & The other register holds $H$\\
+4,469 & $-1475,\ -1467$ & The same two bits are eight sites apart\\
+4,480 & $-1474$ & A gate supplies $\neg H$\\
+4,482 & $-1473$ & The receiver writes $H\oplus G$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For message $k$ add $52k$ ticks and subtract $24k$ from the sites. The next pair is $(\neg G,H\oplus G)$. Starting at \code{10} gives \code{01}, \code{11}, \code{00}, then \code{10} again. The long transit time coexists with just four states at issue time.
+
+\sectiontitle{Which later gate actually uses the write?}
+A second receiver on this same row sees $G$ and $H$ at tick 8,640. It writes their XOR at site $-2595$ one tick later. Change just this output on a copy. When $G=1$ the next stored operand changes and the command stays intact. When $G=0$ neither next operand changes. The test works for both values of $H$ on every issue.
+
+\aside{\textbf{A different return clock.} A returning pair takes 36, 72 or 108 ticks to become ready again. Its first update writes $(U\oplus V,V)$ in five ticks. A two-bit marker 27 ticks later determines when the controller returns. This gives a small example of data-dependent access time.}
+
+\evidence{\notes{ROUTED_WRITES}{Short link}\quad\memlab{flow}{Replay}\quad\notes{RECURRENT}{Message timing}\quad
+\notes{RECURRENT_PROGRAM}{Second receiver}\quad\notes{BANK}{Return clock}\quad\memlab{bank}{Replay}}
+
+\chapter{20}{MEMORY}{A pass through a tape of pairs}
+A different layout gives each write its own pair of independently chosen data bits. Each output becomes the control for the next pair. The length of the tape can be any finite number. The left background has period 2,961 and the right background is blank for every input.
+
+\sectiontitle{Follow one destination}
+The control occupies six cells \code{U111V1}. Starting from site zero at tick zero, call the cells at sites $t-42$ and $t-38$ the next destination. At tick 5 they contain the preloaded bits $A$ and $B$. At tick 28 they contain the result $C$ and $D$. The control determines the new pair.
+
+\begin{center}
+\begin{tabular}{c c c l}
+\toprule
+$UV$ & $C$ & $D$ & Operation\\
+\midrule
+\code{00}, \code{10} & $A$ & $B$ & Retain both cells\\
+\code{01} & $A$ & $1-B$ & Flip the second cell\\
+\code{11} & $A\oplus B$ & $B$ & If $B=1$, flip the first cell\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At tick 28 the control is \code{C111D1} starting at site $-14$. The next round begins here, 14 sites to the left of the first. Three ticks later site $-11$ shows $C\oplus D$. The rest of the program is ready for the next visit regardless of which branch the circuit took.
+
+\sectiontitle{How the first write changes the second}
+Start with control \code{11} and load pairs \code{01} and \code{11}. Compare the actual run with a diagnostic copy that changes the first output bit at site $-14$ just after tick 28.
+
+\begin{center}
+\begin{tabular}{r l cc}
+\toprule
+Tick & Observation & Ordinary & Diagnostic\\
+\midrule
+5 & First preload & \code{01} & \code{01}\\
+28 & First output, before any edit & \code{11} & \code{11}\\
+31 & XOR of the control bits & 0 & 1\\
+33 & Second preload & \code{11} & \code{11}\\
+56 & Second output & \code{01} & \code{10}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second preload survives unchanged in both runs. Only the choice of destination differs. The \notes{ROUTED_TAPE}{compiler} works backward through the tape, one 42-cell block per pair. Its input consists solely of the requested preloads. The two starting control bits are independent.
+
+\aside{\textbf{Why a second pass matters.} With very large gaps, one can observe all inputs simultaneously, and all outputs together 23 ticks later. Waiting for an exact return brings back the original inputs. The next pass must start with the data produced by the earlier writes.}
+\evidence{\source{Crossing/BankPass}{Banks.address}\quad\source{Crossing/BankCarry}{Banks.long\_link}\quad
+\notes{BANK_SNAPSHOTS}{Simultaneous reads}\quad\href{\site\#circuits?demo=storage\&mode=tape\&t=56}{Follow the tape}}
+
+\chapter{twice}{REWRITING}{Two writes to the same pair}
+Can a write change what a second write does to the same destination? Yes. Supply a finite list of independently chosen pairs $(A,B)$ and a starting bit $V$. Every round carries a sender packet \code{0111V1}. All inputs share a period-2,961 left background and blank right background.
+
+\sectiontitle{The high bit changes first}
+Write $D=B\oplus V$ and $C=A\oplus D$. A moving address, or ray, is the site minus the tick. At local ticks 27, 35 and 43, the two destination cells stay on rays $-59,-55$. Their physical sites move right. In the example $V=0$ and $(A,B)=(0,1)$.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlll@{}}
+\toprule
+Tick & First site & Meaning & Pair & Example\\
+\midrule
+0 & 0 & Sender & $(0,V)$ & \code{00}\\
+27 & $-32$ & Original pair & $(A,B)$ & \code{01}\\
+35 & $-24$ & Write high & $(A,D)$ & \code{01}\\
+43 & $-16$ & Write low & $(C,D)$ & \code{11}\\
+70 & $-35$ & Next sender & $(0,\neg(C\land D))$ & \code{00}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In the next round add 70 ticks and subtract 35 sites. At the boundary the entire unread part of the tape agrees with the encoding of the remaining list.
+
+\sectiontitle{Two copies of a value have different jobs}
+Change the high bit after tick 35 in a diagnostic copy. It becomes 0, the low write now gives 0 and the outgoing NAND gives 1. Change only the later high copy at tick 43 and the NAND is unchanged. The gate uses the high output from 35 and the low output from 43.
+
+\sectiontitle{Can we see all the writes at once?}
+For the \readat{20}{28-tick tape}, space the addresses so their returns line up. Even the first gap takes $2^{96}$ rounds. One row now shows all the old pairs. Another row 23 ticks later shows every result. Three ticks later each receiver shows the XOR of its outputs. A version with every preload \code{11} keeps writing indefinitely in a three-pair cycle.
+
+\aside{\textbf{Next step.} A snapshot can show the whole updated array. We need those values to become the operands for another programmable pass, including any new destinations it requires.}
+
+\evidence{\notes{REWRITTEN_TAPE}{Two writes}\quad\source{Crossing/RewritePass}{Double.physical}\quad
+\notes{BANK_SNAPSHOTS}{Simultaneous reads}\quad\notes{TARGET_SWITCH}{Repeated selection}}

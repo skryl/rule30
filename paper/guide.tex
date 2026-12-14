@@ -1,0 +1,129 @@
+\pdfbookmark[0]{The universality question}{overview}
+\kicker{THE SEARCH FOR TURING UNIVERSALITY}
+{\fontsize{32}{37}\selectfont\bfseries\color{navy}Programming Rule 30\par}
+\vspace{1.5mm}
+{\large Can one initial row run an arbitrary computation for as long as it takes?\par}
+\vspace{2mm}
+\aside{\textbf{The question remains open.} We want an algorithm that places any input between the same two repeating backgrounds. After that, only Rule 30 runs. A fixed group of cells must signal exactly when the simulated machine halts.}
+
+\begin{center}\input{cover.tex}\end{center}
+{\small\color{graytext}The 56-instruction program that prints \code{RULE 30}, ticks 116--151. Time runs down. Purple marks the command and green follows the data. Every square is a cell from the same run.\par}
+\sectiontitle{What works now}
+The two-bit register runs all 16 Boolean gates. A separate compiler evaluates any finite Boolean formula. Other layouts count, test integer polynomials, choose a memory address using a previous result and ring a permanent alarm after a decision.
+
+The strongest memory examples reveal the difficulty. Two small banks can keep choosing writes indefinitely, but the six live bits repeat within eight rounds. A tape can hold any finite number of independently loaded pairs. Its computed writes guide the next pair. We still need a program that keeps using changed data as its working memory grows.
+
+\sectiontitle{Where to start}
+For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{19}{follow one write into the next}. For the proof, start with the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
+
+The paper closes with five possible routes. We could \readat{tags}{rewrite a queue}, \readat{counters}{operate two counters or search for solutions to an equation}, or \readat{finish}{program a diagonal tape or bring an old value back to a controller}. A proof along any one route would suffice.
+
+\evidence{\href{\site}{Interactive lab}\quad
+\href{\site rule30-demo.mp4}{Screen recording}\quad
+\href{\site\#proof}{Current checklist}\quad
+\href{\repo/tree/\rev}{Lean sources}}
+
+\renewcommand{\partid}{OVERVIEW}
+\chapter{goal}{THE PROOF STANDARD}{What would count as universal?}
+Fix a universal Turing machine $U$. Its input $y$ may encode both a program and the data for that program. An effective encoder $E$ must build a finite patch for $y$ without knowing how long $U$ will run. The infinite strings on either side are periodic and fixed once for the entire construction.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,27);
+\fill[navy,rounded corners=1pt] (50,9) rectangle (107,24);
+\node[lab] at (24,19) {... 0110 0110};
+\node[lab] at (133,19) {001 001 ...};
+\node[font=\bfseries\small,text=white] at (78.5,16.5) {Finite encoding of $y$};
+\node[font=\scriptsize,text=graytext] at (24,6) {Fixed left period};
+\node[font=\scriptsize,text=graytext] at (133,6) {Fixed right period};
+\node[font=\scriptsize,text=teal] at (78.5,4) {Only this part varies};
+\end{tikzpicture}
+\end{center}
+{\small\color{graytext}The periods in the diagram are illustrative. The working circuits in this paper use several different backgrounds.\par}
+
+Let $F$ advance the entire row by one Rule 30 tick. Choose a fixed, nonempty bit pattern $H$ and a fixed interval of sites $I$. The desired theorem holds for \emph{every} input $y$.
+\[
+ U(y)\text{ halts}\quad\Longleftrightarrow\quad
+ \exists\,t\geq0,\qquad F^t(E(y))\big|_I=H .
+\]
+An eventual hit is enough. There is no need to predict the time. Every nonhalting input must avoid the pattern at every tick, even during initialization and between simulated instructions.
+
+\sectiontitle{What a simulation has to preserve}
+\trial{State}An effective reader recovers the complete simulated configuration at each instruction or pass boundary. This includes the program position, the order of the tape and its end.
+\trial{Time}Each completed step takes a positive, finite number of ticks. It restores the conditions needed for the next step. A single initialization must cover arbitrarily long runs.
+\trial{Observation}The detector checks the same physical cells throughout. The simulation proof connects their signal to the source machine in both directions.
+
+\aside{\textbf{Relation to Rule 110.} Cook's construction uses repeating backgrounds and a finite input. We allow the same kind of initialization. The fixed alarm and the configuration reader state exactly what this project aims to verify. Simulation of every cellular automaton is a separate question.}
+
+\sectiontitle{What Lean would prove}
+The simulation and pass theorems already turn these obligations into a halting equivalence, conditional on a working layout. The missing proof is that a concrete Rule 30 encoding preserves such an invariant for a universal program. We would cite the source machine's universality separately.
+
+\evidence{\source{Simulation}{Simulation.correct}\quad\source{Plan/Pass}{Construction.correct}\quad
+\href{https://arxiv.org/abs/0906.3248}{Cook on Rule 110}}
+
+\chapter{guide}{CONTENTS}{A guide to the constructions}
+Each entry opens a worked example or a proof. The six sections group circuits by function. A proof applies to its own initial layout. Joining two circuits requires checking their cells, timing and backgrounds at the handoff.
+
+\begingroup
+\setlength{\parskip}{2.3pt}
+\small
+\noindent\begin{minipage}[t]{.49\linewidth}
+\topic{I\quad Programs and finite control}
+\jump{01}{The local rule and the register}
+\jump{02}{Compile a program into the seed}
+\jump{03}{All sixteen instructions}
+\jump{04}{Print \code{RULE 30}}
+\jump{05}{The register's exact limits}
+\jump{09}{A three-state automaton}
+\jump{16}{Any finite Boolean formula}
+\jump{formulas}{Repeating answers and control}
+
+\topic{II\quad Signals and feedback}
+\jump{transport}{Moving, copying and reading bits}
+\jump{gates}{Toffoli, pulses and rolling memory}
+\jump{18}{Routing and lookup tables}
+\jump{07}{Three turns of a NAND queue}
+\jump{08}{A bit that returns indefinitely}
+\jump{crossing}{Reading a rewritten command}
+\jump{nor}{NOR commands and stored edits}
+
+\topic{III\quad Memory and writes}
+\jump{14}{Two gates share a register}
+\jump{coupled}{Sequencing and arithmetic}
+\jump{19}{A write picks the next address}
+\jump{registers}{A distant register receives a bit}
+\jump{20}{One pass through a tape}
+\jump{twice}{Two writes to the same pair}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\topic{IV\quad Timing and arithmetic}
+\jump{10}{An integer in a position}
+\jump{11}{Zero tests and addition}
+\jump{12}{Polynomial arithmetic}
+\jump{13}{Repeating conditional tests}
+\jump{15}{A bit chooses a receiver}
+\jump{addressing}{A computed array address}
+\jump{alarm}{A fixed alarm after a decision}
+
+\topic{V\quad Growing storage}
+\jump{17}{An unbounded sequence of digits}
+\jump{depth}{A carry changes two decisions}
+\jump{signed}{A signed register with no width limit}
+\jump{archive}{Preserving old computations}
+\jump{transducer}{The diagonal tape}
+
+\topic{VI\quad Paths to universality}
+\jump{limits}{Which shortcuts are ruled out?}
+\jump{tags}{Cyclic tags and the next pass}
+\jump{counters}{Counters and arithmetic search}
+\jump{finish}{Growing words and proof obligations}
+\end{minipage}
+\endgroup
+
+\sectiontitle{How to read the evidence}
+An ordinary run begins with the specified row and uses the same update everywhere. A \textbf{diagnostic copy} changes one or more named cells at a chosen tick. Comparing the copies tests which later values depended on that write. Any universality construction must produce its own writes.
+
+The illustrations show actual cells or labeled mathematical examples. Each page links to a proof, derivation or replay. The search code finds candidates. Lean checks the stated finite identities and the induction steps that justify claims about all future ticks.
+
+\evidence{Source revision \proofpin\quad\href{\repo/blob/\rev/tests/Audit.lean}{Theorem audit}\quad
+\href{\repo/blob/main/paper/README.md}{Build instructions}}

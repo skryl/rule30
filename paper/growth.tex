@@ -1,0 +1,139 @@
+\chapter{17}{UNBOUNDED CARRIES}{One defect, infinitely many digits}
+Repeat the tile \code{00001000111000111111} throughout the line, starting one tile at site 0. Change the 1 at site 14 to 0. This is the entire input, regardless of how many counter digits we want to observe.
+
+At tick $384k$ use site $384k$ as the origin. The half-line on its right, including the origin, has returned. To its left compare the row with the original repeating tiles, starting at distance $d=0$ for the adjacent site. Let $d_i$ be the distance of the nearest mismatch at launch $k=2^i$.
+
+\begin{center}\input{ruler.tex}\end{center}
+Green marks the nearest change. The last column identifies the digit by location. The first four distances are $0,1,3,5$. For every positive $k=2^im$ with $m$ odd, the nearest change is at $d_i$. Thus every digit is reached infinitely often.
+
+\sectiontitle{Why there is always another digit}
+The rightmost difference stays at a fixed index in the moving frame. Its two right neighbors agree in both rows. The next tick therefore changes both bits together or leaves both unchanged. Comparing the clock after one period and two periods shows that the first difference cancels on doubling. The next mismatch must be farther left. A trit moving through the original tiles guarantees that some difference remains.
+
+\sectiontitle{An actual carry}
+At intervals $P=384\cdot2^i$, the block from digit $i$ up to the next digit alternates between two words. Call its phase $b$. The next digit changes from $y$ to $y\oplus b\oplus c$ for a fixed bias $c$. Replacing only that source block by its other phase leaves the receiving cell initially untouched and reverses its readings at odd multiples of $P$.
+
+A \notes{RULER}{programmed version} repeats a finite list of weighted instructions before each launch. Its output and the current phase bit combine by XOR at a tap.
+
+\sectiontitle{A written bit controls a different gate}
+At any depth, after an even number of visits, a local triple $D,C,B$ writes $D\oplus(C\lor B)$. In two copies differing only in the earlier write of $C$, the outputs differ exactly when $B=0$. At digit 3 the first write is at tick 4. The comparison works at 6,148 and 12,292 and continues indefinitely. Both mask values recur. See the \notes{RULER_RETURN}{return proof} or \memlab{reread}{change a stored bit}.
+
+\evidence{\source{Ruler}{Ruler.nearest}\quad\source{RulerCarry}{Engine.carry}\quad
+\source{RulerCarry}{Engine.transmits}\quad\runlab{digits}{Follow the first launches}}
+
+\chapter{depth}{ADDRESS SELECTION}{One borrow makes two decisions}
+Read any four consecutive taps of the ruler, starting at digit $i$, every $384\cdot2^i$ ticks. With the appropriate decoding they form two two-bit numbers $X,Y$. All sixteen states occur every sixteen rounds. $X$ steps forward or backward modulo four. When $X=0$, $Y$ decrements. When $X=2$, $Y$ reflects about a fixed axis.
+
+\sectiontitle{Watch a borrow steer a write}
+These paths interleave on one ordinary run. A moving offset $j$ means site $t+j$. In this example $X$ uses offsets $-4,-8$ and $Y$ uses $-6,-10$, low bit first. Two higher registers start in identical states. Their high bits $D,Z$ are at offsets $-18,-19$.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Event & First path & Second path\\
+\midrule
+$X=0$ tests $Y$ & 350,340 \quad $Y=0$ & 362,628 \quad $Y=2$\\
+New $(X,Y)$ & 351,876 \quad $(3,3)$ & 364,164 \quad $(3,1)$\\
+New high bit $B$ of $Y$ & 1 & 0\\
+Upper instruction & \code{02E} & \code{76D}\\
+Write $DZ$ & 376,452 \quad $10\to00$ & 388,740 \quad $10\to11$\\
+Read $R$ at offset $-20$ & 376,478 \quad 1 & 388,766 \quad 0\\
+Tap that changes next in the test & 10 & 11\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{How do we know the read selected the right bit?}
+The two destinations agree after either write. Merely seeing $R$ cannot tell us which one mattered. Replace the pair by arbitrary $d,z$ on a copy. Ten and 26 ticks later, $R=\neg d$ for $B=1$ and $R=\neg z$ for $B=0$. Only the selected destination affects the result.
+
+Two ticks after the second read, tap 10 becomes its old value XOR $R$. A further 393,216 ticks later tap 11 toggles exactly when the new tap 10 is zero. For these paths tap 10 starts low, so exactly one of the two changes.
+
+\aside{\textbf{What scales?} The same row supports arbitrarily long chains of choices at suitable start times. The ruler follows a fixed counting sequence. We still need a computation that controls the choices at unbounded depth.}
+
+\evidence{\notes{TAPPED}{General taps}\quad\memlab{scale}{See the registers}\quad
+\notes{TAPPED_MUX}{Both paths}\quad\source{TappedChain}{Chain.schedule}}
+
+\chapter{signed}{SIGNED ARITHMETIC}{A register with no preset width}
+For every integer $z$ there is a distinct row $P(z)$ with the same periodic tails. In the frame moving right at one site per tick, 384 Rule 30 steps take $P(z)$ exactly to $P(z+1)$. This works for negative starting values and for arbitrarily many increments.
+
+\begin{center}\input{signed.tex}\end{center}
+{\small\color{graytext}Start at $-3$. These are the twenty cells just left of the moving origin. Five taps distinguish the displayed phases. Their bits require decoding.\par}
+
+\sectiontitle{How the representation works}
+The right half of $P(0)$ is a clock that returns after 384 ticks. Its output drives the cells to the left. For a negative number we run the clock backward during encoding. A recurring \code{010} pattern in the output fixes the unknown predecessor bit. Each reverse tick needs at most 22 more sites, so the difference from the left background stays finite.
+
+At tap $i$, adding $2^i$ flips that bit and preserves all lower taps. To read the value, start with $r=0$. Compare tap $i$ with the same tap in $P(r)$. On a mismatch add $2^i$ to $r$. After $b$ taps the answer is correct modulo $2^b$. If $2|z|<2^b$, the signed reading gives $z$ exactly.
+
+\sectiontitle{Use a computed sum to start another instruction}
+A weighted program takes $216n+12h$ ticks for $n$ packets. Load phase $m-(18n+1)$ beside a countdown. It advances $18n+1+h$ times, leaving $m+h$ on the full left half-line at exit. The initial layout uses the command count and addend, without needing $h$.
+
+If the answer is nonnegative, a following program receives a trit for zero or positive at a common time and place. For $m=0$ and the sign words \code{.} and \code{+}, both arrivals occur at tick 232,320 and site $-131200$. The following \code{BP} finishes twelve ticks later on the positive path than on the zero path.
+
+\aside{\textbf{What a counter machine still needs.} The first layout increments forever. The second delivers a decision after a sum. Its countdown is spent. We need a reusable choice among increment, decrement and test on a stored value.}
+
+\evidence{\source{PhaseMemory}{Memory.increment}\quad\source{PhaseMemory}{Memory.injective}\quad
+\notes{PHASE_MEMORY}{Signed addition}\quad\memlab{signed}{Step through zero}}
+
+\chapter{archive}{GROWING RECORDS}{Preserving old computations}
+The \readat{transport}{two-copy construction} actually gives arbitrarily many copies on one run. This is useful when a program must retain the past while new work continues. The cost is the wait between observations.
+
+\sectiontitle{Keep the old words and add one more}
+For a physical patch of width $W$ set
+\[
+  T_0=0,\qquad T_{i+1}=T_i+2^{W+3T_i}.
+\]
+At tick $T_k$ the entire initial patch occurs at the $k+1$ starting sites $T_k-2T_i$, for $0\leq i\leq k$. All windows are disjoint. A long power-of-two wait restores the old copies. The moving counter creates another copy at the far left. The clear space beside a copy lets it run the same local computation again.
+
+The general bound is generous. For the four cells \code{110d}, tick 68 suffices for copies at $-68,60,68$. Two of them take a counter step together at tick 69 and return to the original bit at tick 70. On a diagnostic copy, changing an old record preserves the change at later checkpoints. Changing the live word instead affects future copies.
+
+\sectiontitle{Archive a gate and its command}
+A second construction starts with NAND on two raw inputs at sites 21 and 32. A command $ab$ selects $a$ if the current result is 0 and $b$ if it is 1. The selection supplies the next result. The table compares the ordinary run to a copy with just the initial NAND answer reversed at tick 420.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Issue & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Command at this issue & \code{10}&\code{01}&\code{10}&\code{11}&\code{00}&\code{01}\\
+Result before selection & 0 & 1 & 1 & 0 & 1 & 0\\
+Edited run & 1 & 0 & 0 & 1 & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Instruction \code{11} erases the difference. After the finite program the repeating command \code{01} holds the current result.
+
+A slower schedule exposes $n+1$ disjoint records at checkpoint $n$. Each can execute its old command again in parallel. The first wait already exceeds $2^{1800}$ turns. The advancing program still lacks a way to request a chosen old record as its next operand.
+
+\evidence{\notes{ARCHIVE}{Copy invariant}\quad\memlab{archive}{Replay tick 68}\quad
+\notes{RECURRENT_PROGRAM}{Gate archive}\quad\source{RecurrentParallel}{Line.parallel}}
+
+\chapter{transducer}{REPEATED SCANS}{A tape hidden in the diagonals}
+Read two cells at a time, taking one step left and one tick forward for each new pair. Interpret the bits $(a,b)$ as the base-four digit $2a+b$. This reveals a small machine that transforms a whole tape. Its output becomes the input to the next scan.
+
+\sectiontitle{Three effective carry states}
+Start each scan $T$ with carry $q=0$. Read a digit $x$, emit the entry of this table and set $q$ to the emitted digit. Carries 2 and 3 have identical effects.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lccccr@{}}
+\toprule
+Carry & $x=0$ & 1 & 2 & 3 & Rule modulo 4\\
+\midrule
+0 & 0 & 3 & 2 & 1 & $-x$\\
+1 & 1 & 2 & 3 & 0 & $x+1$\\
+2 or 3 & 3 & 2 & 1 & 0 & $3-x$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For example, input \code{1023} emits \code{3310}. Each row is a permutation. The previous digit of output supplies the carry needed to undo the next digit. A finite prefix evolves independently of everything that follows it.
+
+\sectiontitle{Where is this tape in Rule 30?}
+Append the periodic tail \code{0022} in absolute phase to an arbitrary length-$L$ digit string, obtaining $u$. The physical compiler reserves $28L$ sites between a period-28 left tail and a blank right tail. Digit $i$ of $T^n(u)$ is the pair at sites $n-i-1,n-i$ on tick $n+i$. Scans overlap in physical time.
+
+This gives a readout at the origin on \emph{every} tick. On tick $2n$ read the low bit of digit $n$ of $T^n(u)$. On tick $2n+1$ read the high bit of digit $n$ of $T^{n+1}(u)$. The correspondence extends to fixed markers at nonnegative sites.
+
+\sectiontitle{How much history crosses a cut?}
+Every two distinct histories of the three carry classes act differently on some suffix. For histories of length at most $n$, $n+1$ test digits suffice. This separates programs across initializations. Finding which histories one run can produce and use remains open.
+
+\aside{\textbf{Another route to growth.} Two adjacent moving columns can implement a period-doubling clock. A nonlinear two-bit gate decides how it starts. An odd-parity return doubles its certified period, and suitable initial defects force unbounded growth.}
+
+\evidence{\source{Diagonal}{Diagonal.spaceTime}\quad\source{Diagonal}{Diagonal.detector}\quad
+\source{Sections}{Sections.distinguish}\quad\notes{ARITHMETIC}{Growing clock}}

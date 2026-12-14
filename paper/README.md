@@ -8,6 +8,24 @@ table are generated from the same Rule 30 engine used by the lab.
 make whitepaper
 ```
 
+The [paper](https://rule30.computer/rule30-computer.pdf) starts with the
+[goal and reading guide](https://rule30.computer/rule30-computer.pdf#page=2).
+The source follows the same order. `computer.tex` sets the proof revision
+and layout. `guide.tex` introduces the question. `programs.tex`,
+`signals.tex`, `memory.tex`, `control.tex` and `growth.tex` group the
+constructions by function. `paths.tex` closes with design limits, five
+research paths and the proof obligations they share.
+
+Each chapter starts a page. A chapter ID links its entry in the guide to
+the text regardless of page order. The figure generator `traces.mjs`
+checks the recurring AND, sequencer, alarm and signed counter samples
+before typesetting. To check the finished PDF's outline, internal links,
+page numbers and source paths locally, install PyMuPDF and run
+`python3 paper/check_pdf.py` from a checkout containing the pinned revision.
+When republishing, update the page links in the root README as needed.
+
+## Recording the simulator
+
 To record the simulator install Playwright and Chromium as described in
 the root README. FFmpeg with libx264 is also required. The recording script
 uses Playwright's virtual clock to capture all 316 ticks exactly once,
@@ -53,5 +71,5 @@ Run `make site-storage` to regenerate `docs/storage-data.mjs` from the
 independent Python encoders. It holds the physical inputs, tap positions
 and calibration bits for the signed register, bank, returning gate and
 seven-state formula. The browser evolves Rule 30 to compute the displayed
-samples. `make site-check` compares 64 rows with independent replays.
+samples. `make site-check` compares 222 Readback rows with independent replays.
 Run `make site-offline` after updating the browser files.

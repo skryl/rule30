@@ -110,3 +110,23 @@ out("chain",lab("chain","11").events.filter(e=>e.role==="Output").map((e,k)=>{
   const b=route.events[3+2*k];
   return [k,e.tick,e.site,e.value,b.tick,b.site,b.value].join(" & ")+"\\\\";
 }));
+
+// The memory panels expose the physical word, the first site and the actual
+// offsets used by the reader. Keep the figures pinned to their worked seeds.
+import {storageRun} from "../docs/storage-engine.mjs";
+const recurring=storageRun(null,{mode:"seven",word:"11"}).events.slice(2,5);
+assert.deepEqual(recurring.map(e=>[e.tick,e.site+e.taps[0],e.value]),
+  [[6720,-2935,"1"],[6832,-2984,"1"],[6944,-3033,"1"]]);
+strip("recurring",recurring,{title:"six cells",end:"AND"});
+const sequence=storageRun(null,{mode:"sequence"}).events;
+assert.equal(new Set(sequence.slice(0,16).map(e=>e.value)).size,16);
+assert.equal(sequence[0].value,sequence[16].value);
+strip("sequence",sequence.slice(0,5),{title:"nine cells",end:"ABCD"});
+const fixed=storageRun(null,{mode:"alarm"}).events.slice(2,5);
+assert.deepEqual(fixed.map(e=>[e.tick,e.site,e.raw]),
+  [885,902,919].map(t=>[t,-6,"00101011"]));
+strip("fixed",fixed,{title:"sites -6 to 1",end:"accept"});
+const signed=storageRun(null,{mode:"signed",word:"-3"}).events.slice(0,5);
+assert.deepEqual(signed.map(e=>[e.tick,Number(e.value)]),
+  [[0,-3],[384,-2],[768,-1],[1152,0],[1536,1]]);
+strip("signed",signed,{title:"register taps in green",end:"value"});
