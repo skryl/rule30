@@ -101,3 +101,15 @@ import Rule30.RecurrentReset
 import Rule30.TritProgram
 import Rule30.Crossing.BankContrast
 import Rule30.TwoBanksRead
+import Rule30.RightMemory
+import Rule30.PolynomialLatch
+import Rule30.BranchAlarm
+import Rule30.CollisionHandoff
+import Rule30.NorInfluence
+import Rule30.NorContinue
+import Rule30.TappedRelay
+import Rule30.TappedChain
+import Rule30.Crossing.RewriteChecks
+import Rule30.RecurrentHistory
+import Rule30.RecurrentWords
+import Rule30.RecurrentDirect
