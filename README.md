@@ -49,6 +49,14 @@ in at most five packets. For example, the two swaps alone let you
 A moving reader consumes the program in the initial row. It cannot edit
 the unread packets.
 
+**Can it remember more than a fixed number of states?** A
+[signed counter](WEIGHTED.md) stores an integer in a reader’s
+position. Give it a word of pluses and minuses. A three-pass encoding
+tests equality of their counts with two scheduled cell reads. A
+quadratic-size encoding uses just **site 14** at a tick determined by
+input length. Lean proves both tests. The counter has no internal
+instruction for branching on zero.
+
 **Can a bit come back and affect a later write?** Yes. A separate
 [one-bit loop](LOOP.md) loads one of two data bits, writes it inverted,
 rereads it at the original site and moves one cell left every three ticks.

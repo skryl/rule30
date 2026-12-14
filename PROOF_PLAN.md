@@ -17,6 +17,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Arbitrary-precision counter and copying on two blank tails | [Checked in Lean](COUNTER.md) with time-dependent moving readers |
 | Finite lists of all binary Boolean instructions on two bits | [Checked in Lean](REGISTER.md) with a fixed periodic left tail |
 | Arbitrary three-state automata with two raw readout cells | [Checked in Lean](PACKETS.md) with at most five command packets per letter |
+| Signed displacement controlled by a three-state machine | [Checked in Lean](WEIGHTED.md), including one fixed-site equality test at a scheduled tick |
 | Two-input AND and a persistent NAND output with unrestricted right continuation | [Checked in Lean](Rule30/Carrier.lean) |
 | Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
