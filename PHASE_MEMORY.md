@@ -1,5 +1,7 @@
 # A signed register with a physical exit
 
+[Follow the register across zero](https://rule30.computer/#circuits?demo=storage&mode=signed&word=-3&t=1152)
+
 The [ruler clock](RULER.md) has a two-sided version. Each integer z,
 including a negative one, has an exact row P(z) differing from fixed
 periodic tails in only finitely many places. In coordinates j = x − t,

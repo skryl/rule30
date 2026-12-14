@@ -1,5 +1,7 @@
 # Every four-cell action on one orbit
 
+[Choose actions and inspect the read times](https://rule30.computer/#circuits?demo=storage&mode=actions&state=5&t=271666)
+
 Rule 30 has a finite seed that visits **all 8,192 possible actions** of a pair of arbitrary boundary signals on four consecutive right-moving cells. These include reversible controlled gates. The same exterior works for every input and every requested action.
 
 Place the data bits D, C, B, A at positions 0, 1, 2, 3. At position 4+j write bit j of 40198734, low bit first, for 0 ≤ j < 26. Fill the rest of the line with zeros. At tick t read A, B, C, D at t+3, t+2, t+1, t. A single tick in this moving frame updates A by XOR with the OR of the right two exterior bits, B by XOR with the OR of A and the nearest exterior bit, C by XOR with A OR B, and D by XOR with B OR C.

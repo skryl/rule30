@@ -97,8 +97,8 @@ async function run() {
     await click('nav a[href="#circuits"]');
     await at("h1","Circuits");
     assert.deepEqual(await page.locator("nav a").allTextContents(),["Simulator","Instructions","Circuits","Universality"]);
-    assert.equal(await page.locator(".circuit-tabs a").count(),15);
-    assert.equal(await page.locator(".small-lab option").count(),15);
+    assert.equal(await page.locator(".circuit-tabs a").count(),16);
+    assert.equal(await page.locator(".small-lab option").count(),16);
     await page.goto(base+"#feedback?demo=programs&mode=paired&word=88&state=24&t=4096");
     await time(4096);await at("#c-value","01");
     assert.equal(page.url(),base+"#circuits?demo=programs&mode=paired&word=88&state=24&t=4096");
@@ -360,9 +360,30 @@ async function run() {
     await selectProgram("five",1028,"00011");await at("#c-action","State 3");
     await selectProgram("tiles",6,"0");await click('[data-opcode="8"]');await time(6);await at("#c-value","1");
     await page.fill("#c-word","GG");await click("#c-run");assert((await page.textContent("#c-error")).length>0);
+    await click('.circuit-tabs a[href$="demo=storage"]');
+    await at("#end","8207");
+    assert.equal(await page.locator(".store-table button").count(),5);
+    await click('.store-table .changed');await time(8198);await at("#c-value","11");
+    await click("#c-flip");await time(8198);await at("#c-value","10");
+    await click("#share");
+    const changedCommand=await page.evaluate(()=>navigator.clipboard.readText());
+    await selectProgram("bank",32,"01");await click("#c-flip");await time(32);await at("#c-value","00");
+    await selectProgram("reread",9221,"1");await click("#c-flip");await time(9221);await at("#c-value","0");
+    await selectProgram("signed",1152,"0");await action("prev");await at("#c-value","-1");
+    await selectProgram("seven",6720,"1");await action("next");await time(6832);await at("#c-value","1");
+    await selectProgram("actions",271666,"1101");await click('[data-action-code="1F80"]');
+    assert.equal(await page.inputValue("#c-word"),"1F80");
+    await page.goto(changedCommand);await time(8198);await at("#c-value","10");
+    await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),39);
-    const routes=["circuits","simulator?t=316","instructions?op=B&t=3","circuits?demo=nand&t=8","circuits?demo=copies&t=215",
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),47);
+    const routes=["circuits",
+      "circuits?demo=storage&mode=store&word=11111%2F2&flip=1&t=8198",
+      "circuits?demo=storage&mode=reread&word=4&state=1&t=18438",
+      "circuits?demo=storage&mode=bank&word=10&flip=1&t=32",
+      "circuits?demo=storage&mode=seven&word=01&t=6720",
+      "circuits?demo=storage&mode=signed&word=-3&t=1152",
+      "circuits?demo=storage&mode=actions&t=271666","simulator?t=316","instructions?op=B&t=3","circuits?demo=nand&t=8","circuits?demo=copies&t=215",
       "circuits?n=4&flip=3&t=230&strip=1","circuits?demo=loop&flip=1&t=10",
       "circuits?demo=moving&rounds=256&edit=Z255&t=1024","circuits?demo=moving&mode=program&code=00101101&t=8",
       "circuits?demo=packets&machine=trit&state=2&ops="+Array(12).fill("swap12").join(",")+"&t=2592",
@@ -391,10 +412,14 @@ async function run() {
       for(const hash of routes) {
         await page.goto(base+"#"+hash);
         await page.waitForFunction(slug=>document.querySelector("nav [aria-current]").hash==="#"+slug,hash.split("?")[0]);
-        if(hash.includes("demo=weighted")||hash.includes("demo=clocks")||hash.includes("demo=programs"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
+        if(hash.includes("demo=storage")||hash.includes("demo=weighted")||hash.includes("demo=clocks")||hash.includes("demo=programs"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
         await page.evaluate(()=>document.fonts.ready);
         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.circuit-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.experiment-links,.small-lab")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.circuit-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.experiment-links,.small-lab,.store-table,.revisit-list")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        if(hash.includes("demo=storage")){
+          const space=await page.evaluate(()=>document.querySelector(".time").getBoundingClientRect().left-document.querySelector(".seek").getBoundingClientRect().right);
+          assert(space>=0,width+" "+hash+" scrubber and timestamp overlap");
+        }
         assert.deepEqual(spill,[],width+" "+hash+" horizontal overflow "+JSON.stringify(spill));
       }
     }
@@ -405,7 +430,7 @@ async function run() {
     await time(316);
     await at("#letters","RULE 30");
     assert.deepEqual(errors,[]);
-    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes and six viewport widths at "+base);
+    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes, six readback circuits and six viewport widths at "+base);
   } finally {
     await browser.close();
     server?.close();

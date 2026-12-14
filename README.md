@@ -28,6 +28,7 @@ see which later outputs depend on it.
 
 | Result | Try it in the simulator | Construction and proof |
 | --- | --- | --- |
+| One command changes in a diagnostic copy. It returns on the next pass with every other command intact. | [Compare the two runs](https://rule30.computer/#circuits?demo=storage&mode=store&word=11111%2F2&flip=1&t=8198) | [NAND store](NAND_STORE.md) · [Lean](Rule30/NandRewrite.lean) |
 | A compiler places constants and copies of the inputs in one row. One cell reports the formula's value at a predetermined tick. | [Step through the five-state switch](https://rule30.computer/#circuits?demo=programs&mode=five&word=B&t=1028) | [Formula compiler](FIVE_PULSE.md) · [Lean](Rule30/FiveFormula.lean) |
 | One changed cell on a repeating background starts an unbounded counter. Each digit controls a carry and is revisited infinitely often. | [Follow the first eight launches](https://rule30.computer/#circuits?demo=programs&mode=digits&word=8&t=3072) | [Counter](RULER.md) · [Lean](Rule30/RulerCarry.lean) |
 | A 43-bit program returns intact every 2,048 ticks. The second gate can read a value the first gate wrote a round earlier. | [Run two linked gates](https://rule30.computer/#circuits?demo=programs&mode=paired&word=88&state=24&t=4096) | [512 programs](PROGRAMMABLE.md) · [Lean](Rule30/Programmable.lean) |
@@ -43,9 +44,9 @@ affected results. Run `python3 nand_store.py 11111 --write 2 0 --replay`
 to see both passes.
 
 A second [formula compiler](SEVEN.md) gives an elementary upper bound on
-runtime. Its answer reappears every 112 ticks, moving 49 sites left each
+runtime. [Its answer reappears](https://rule30.computer/#circuits?demo=storage&mode=seven&word=11&t=6720) every 112 ticks, moving 49 sites left each
 time. A [signed register](PHASE_MEMORY.md) represents every integer. It
-advances by one every 384 ticks and can cross zero.
+advances by one every 384 ticks and can [cross zero](https://rule30.computer/#circuits?demo=storage&mode=signed&word=-3&t=1152).
 
 The [proof plan](PROOF_PLAN.md) targets the same standard as Rule 110,
 with a finite input between fixed periodic backgrounds. We still need to
@@ -66,6 +67,7 @@ rewrite and reread.
 | [Signed counter](https://rule30.computer/#circuits?demo=weighted) | [Test equal counts](https://rule30.computer/#circuits?demo=weighted&mode=square&word=%2B%2B--) · [Clocked NAND](https://rule30.computer/#circuits?demo=weighted&mode=phase&word=NAB&state=1&t=660) |
 | [Gate memory](https://rule30.computer/#circuits?demo=wake) | [Inspect five stored bits](https://rule30.computer/#circuits?demo=wake&bits=1101&k=2&t=1102) |
 | [Clock control](https://rule30.computer/#circuits?demo=clocks) | [Test and continue](https://rule30.computer/#circuits?demo=clocks&mode=zero&word=%2B%2B&t=3552) · [Flip a memory bit](https://rule30.computer/#circuits?demo=clocks&mode=memory&flip=1&t=2688) |
+| [Readback](https://rule30.computer/#circuits?demo=storage&mode=store) | [Two stored bits](https://rule30.computer/#circuits?demo=storage&mode=reread&word=3&state=1&t=9221) · [Returning pair](https://rule30.computer/#circuits?demo=storage&mode=bank&word=10&flip=1&t=32) · [Four-cell actions](https://rule30.computer/#circuits?demo=storage&mode=actions&state=5&t=271666) |
 | [Programs](https://rule30.computer/#circuits?demo=programs) | [Edit a four-input truth table](https://rule30.computer/#circuits?demo=programs&mode=lookup&word=6996&state=7&t=551890) · [Trace a returned write](https://rule30.computer/#circuits?demo=programs&mode=forward&flip=1&t=624) |
 
 A flip is a diagnostic intervention. Compare it with the unedited run to see

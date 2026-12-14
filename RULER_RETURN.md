@@ -1,5 +1,7 @@
 # A write returns to a different gate
 
+[Check the mask on a returning bit](https://rule30.computer/#circuits?demo=storage&mode=reread&word=3&state=1&t=9221)
+
 Start the [ruler](RULER.md) with a single defect. Pick **any** digit
 i, however far along its unbounded sequence of taps. A gate at that
 digit writes two adjacent cells. After any even number of visits,

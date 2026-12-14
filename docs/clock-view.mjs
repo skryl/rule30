@@ -1,3 +1,5 @@
+import {storage,storageRun} from "./storage-engine.mjs";
+import {storageLesson,storageCaption,storageTitles} from "./storage-notes.mjs";
 import {programs,programRun} from "./program-engine.mjs";
 import {headings,caption,programLesson} from "./program-notes.mjs";
 import {$,$$,icon,Player,stage,controls,reduceMotion} from "./player.mjs";
@@ -128,10 +130,10 @@ function registerLesson(s,latch) {
 }
 
 export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="clocks"}) {
-  const extended=demo==="programs";
-  const options=extended?programs:modes;
-  const describe=extended?headings:titles;
-  const runSim=extended?programRun:clockRun;
+  const memory=demo==="storage",extended=memory||demo==="programs";
+  const options=memory?storage:extended?programs:modes;
+  const describe=memory?storageTitles:extended?headings:titles;
+  const runSim=memory?storageRun:extended?programRun:clockRun;
   const mode=Object.hasOwn(options,params.get("mode"))?params.get("mode"):Object.keys(options)[0];
   const word=clean(params.get("word")??options[mode][1],mode);
   let sim;
@@ -140,18 +142,19 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       future:clean(params.get("future")??"BP","")});
   }catch{sim=runSim(spec,{mode});}
   main.innerHTML=intro(...describe[sim.mode],shareButton)+layout(options);
+  $(".bench",main).setAttribute("aria-label",memory?"Readback simulator":extended?"Program simulator":"Clock control simulator");
   let player,last;
   function setup(s){
-    const m=s.mode,count=Object.hasOwn(limits,m),flip=["loop","memory","selector","chain","forward"].includes(m);
+    const m=s.mode,count=Object.hasOwn(limits,m),flip=["loop","memory","selector","chain","forward","store","bank","reread"].includes(m);
     const state=extended?!!options[m][3]:m==="latch"||m==="four"||m==="memory";
     $(".intro h1").textContent=describe[m][0];
     $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
     $("#c-state-label").hidden=!state;
-    $("#c-state-label span").textContent=extended?({add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
+    $("#c-state-label span").textContent=extended?({store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
     const total=extended?options[m][3]:m==="four"?4:2;
     const label=k=>m==="lookup"?[...k.toString(2).padStart(4,"0")].reverse().join(""):
-      ["pulses","router","paired","single","tiles","toffoli"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
+      ["pulses","router","paired","single","tiles","toffoli","actions"].includes(m)?k.toString(2).padStart(Math.log2(total),"0"):k;
     $("#c-state").innerHTML=Array.from({length:total},(_,k)=>`<option value="${k}">${label(k)}</option>`).join("");
 
     $("#c-state").value=String(s.state??0);
@@ -165,13 +168,13 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $("#c-flip").textContent=s.flip?"Restore ordinary run":"Flip one cell";
     $("#c-flip").setAttribute("aria-pressed",String(!!s.flip));
     $("#c-error").textContent="";
-    $("#c-caption").textContent=extended?caption(s):count?
+    $("#c-caption").textContent=memory?storageCaption(s):extended?caption(s):count?
       `Input ${s.word.replaceAll("-","−")} · Starting just before tick ${s.tick}. Rewind for the full run. Use up to ${limits[m]} signs in this mode.`:
       flip?s.flip?`Diagnostic copy · One cell at site ${site(s.edit[1])} changes just after tick ${s.edit[0]}. The rest of the run follows Rule 30.`:
       "The left background repeats forever. This view shows the first few rounds. Try flipping one cell to check which later reads depend on it.":
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");
-    $("#c-lessons").innerHTML=extended?programLesson(s):count?countLesson(s):registerLesson(s,spec.latch);
+    $("#c-lessons").innerHTML=memory?storageLesson(s):extended?programLesson(s):count?countLesson(s):registerLesson(s,spec.latch);
     last=null;
   }
 
@@ -241,10 +244,19 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
   $("#c-state").onchange=()=>load({...form(),flip:player.sim.flip},player.tick);
   $("#c-flip").onclick=()=>{
     const s=player.sim;
+    if(memory){
+      load({...form(),flip:!s.flip});
+      if(!$("#c-error").textContent)player.seek(player.sim.comparison);
+      return;
+    }
     load({...form(),flip:!s.flip},s.mode==="selector"?286:s.mode==="chain"?s.events[3].tick+78:
       s.mode==="forward"?312*Math.min(2,s.word.length/2):s.mode==="memory"?2688:3852);
   };
   $("#c-lessons").onclick=e=>{
+    const jump=e.target.closest("[data-revisit]");
+    if(jump){player.seek(+jump.dataset.revisit);return;}
+    const command=e.target.closest("[data-action-code]");
+    if(command){load({...form(),word:command.dataset.actionCode},0,true);return;}
     const button=e.target.closest("[data-mask],[data-preset],[data-opcode]");
     if(!button)return;
     const s=player.sim;

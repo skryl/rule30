@@ -1,5 +1,7 @@
 # A NAND store that reads a changed command again
 
+[Compare the second pass](https://rule30.computer/#circuits?demo=storage&mode=store&word=11111%2F2&flip=1&t=8198)
+
 Start with four sites `110a` at positions −3 through 0 and blank cells
 elsewhere. Every three ticks a new command site supplies a 1. The first
 gate takes the NAND of a and its command, the next gate uses that result,

@@ -533,3 +533,51 @@ const replayPrograms=spawnSync(process.env.PYTHON??"python3",["tests/program_ref
   {input:JSON.stringify(traces),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayPrograms.status,0,replayPrograms.stderr);
 console.log("All 16 additional experiments agree with independent encoders and native evolution on "+traces.length+" rows");
+
+import {storageRun, actionPhases} from "../docs/storage-engine.mjs";
+const memories=[];
+function replayStorage(params) {
+  const sim=storageRun(null,params);
+  for (const e of sim.events.slice().reverse())assert.equal(sim.read(e.tick,e.site,e.raw.length),e.raw);
+  const {mode,word,state,seed,flip,edit}=sim;
+  memories.push({mode,word,state,seed,flip,edit,samples:sim.events.map(e=>[e.tick,e.site,e.raw])});
+  return sim;
+}
+for(const state of [0,1])for(const flip of [false,true]){
+  for(const word of ["1/0","01/1","010/2","0110/0","11111/2","00100/4"]){
+    const s=replayStorage({mode:"store",word,state,flip});
+    assert.deepEqual(s.comparisonRows.map(({normal,edited})=>normal[0]^edited[0]),
+      [...word.split("/")[0]].map((_,i)=>+(i===+word.at(-1))));
+  }
+  for(const word of ["0","2","3","4"]){
+    const s=replayStorage({mode:"reread",state,word,flip});
+    assert.equal(s.events.at(-2).raw[2],s.events[1].raw[2]);
+  }
+}
+for(const word of ["00","01","10","11"]){
+  for(const flip of [false,true]){
+    const s=replayStorage({mode:"bank",word,flip}),[u,v]=[...word].map(Number);
+    const b=u^v^Number(flip);
+    assert.equal(s.events[2].value,""+((1-u)&v)+(u&(1-v)&b));
+    assert.equal(s.nextVisit,[72,108,36][parseInt(s.events[2].value,2)]);
+  }
+  const s=replayStorage({mode:"seven",word});
+  for(const e of s.events.slice(2))assert.equal(+e.value,+(word==="11"));
+}
+for(let z=-4;z<=4;z++){
+  const s=replayStorage({mode:"signed",word:String(z)});
+  assert.deepEqual(s.events.map(e=>+e.value),Array.from({length:9},(_,i)=>z+i));
+}
+assert.equal(new Set(actionPhases()).size,8192);
+assert.equal(Math.max(...actionPhases()),64604);
+for(const state of [0,5,15]){
+  const s=replayStorage({mode:"actions",state});
+  assert.deepEqual(s.checkpoints,[0,70148,135518,211960,271666]);
+  assert.equal(parseInt(s.events.at(-1).value,2),state^((state&4)<<1));
+}
+for(const [mode,word] of [["store","11/2"],["signed","-5"],["reread","9"],["bank","4"],["seven","010"],["actions","2000"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
+  {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
+assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);
+console.log("All six readback circuits agree with independent physical replays on "+memories.length+" rows");

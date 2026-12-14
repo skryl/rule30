@@ -83,3 +83,17 @@
 
 #c-program span{white-space:nowrap}
 .earlier{margin-top:30px}
+
+.store-table,.revisit-list{margin-top:14px}
+.store-table>:is(div,button),.revisit-list button{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px;border-top:1px solid var(--line);text-align:left;padding:11px 0;width:100%;font-size:14px;color:var(--muted)}
+.store-table button{font-family:var(--mono);color:var(--text)}
+.store-table button.changed span:last-child{color:var(--accent)}
+.revisit-list button{grid-template-columns:1fr auto auto}
+.revisit-list b,.store-table b{color:var(--aqua);font:14px var(--mono)}
+.revisit-list small{color:var(--muted);font:12px var(--mono)}
+.store-table button:hover,.revisit-list button:hover{color:var(--accent)}
+@media(max-width:440px){.revisit-list :is(b,small),.revisit-list button{font-size:12px}}
+
+@media(max-width:600px){
+  #c-form:has(option[value="actions"]:checked) #c-program{flex-basis:262px}
+}

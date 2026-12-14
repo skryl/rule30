@@ -1,5 +1,7 @@
 # Boolean formulas with recurring answers
 
+[Watch the recurring AND result](https://rule30.computer/#circuits?demo=storage&mode=seven&word=11&t=6720)
+
 A finite patch on one fixed period-1099 left tail and a blank right tail
 evaluates **every finite Boolean formula**. The encoder uses constants,
 copies of individual input bits and their complements. A single physical

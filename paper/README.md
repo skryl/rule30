@@ -46,3 +46,12 @@ node tests/offline.cjs
 The last command needs Playwright and Chromium. It extracts the archive,
 disables networking, loads the extracted HTML in memory and checks the fast and
 fallback implementations. Rebuild after changing any simulator file.
+
+## Regenerating the Readback circuits
+
+Run `make site-storage` to regenerate `docs/storage-data.mjs` from the
+independent Python encoders. It holds the physical inputs, tap positions
+and calibration bits for the signed register, bank, returning gate and
+seven-state formula. The browser evolves Rule 30 to compute the displayed
+samples. `make site-check` compares 64 rows with independent replays.
+Run `make site-offline` after updating the browser files.

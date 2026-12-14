@@ -115,6 +115,7 @@ export class Player {
     this.sim=sim;
     this.scrub.max=sim.end;
     $("#end").textContent=sim.end;
+    $(".controls").classList.toggle("long-run",sim.end>=1000);
     const marks=sim.ops?.length>12 ? sim.checkpoints.filter((_,i)=>i%8===0) : sim.checkpoints;
     $(".markers").innerHTML=marks.filter(m=>m>0&&m<sim.end).map(m=>'<i style="left:'+100*m/sim.end+'%"></i>').join("");
     this.seek(t);

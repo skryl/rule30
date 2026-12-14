@@ -291,9 +291,9 @@ const circuitGroups=[
   ["Feedback",[
     ["queue","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],
     ["packets","Packet machines"],["weighted","Signed counter"],["wake","Gate memory"],
-    ["clocks","Clock control"],["programs","Programs"]
+    ["clocks","Clock control"],["storage","Readback"]
   ]],
-  ["Basics",Object.entries(experiments).map(([id,entry])=>[id,entry.title])]
+  ["Logic",[...Object.entries(experiments).map(([id,entry])=>[id,entry.title]),["programs","Programs"]]]
 ];
 function circuitTabs(selected) {
   const links=document.createElement("div");
@@ -324,7 +324,7 @@ async function circuits(params) {
     if(Object.hasOwn(experiments,demo))basicCircuit(params,demo);
     else if(demo==="loop")player=loopView(ui);
     else if(demo==="moving")player=movingView(ui);
-    else if(demo==="clocks"||demo==="programs"){
+    else if(demo==="clocks"||demo==="programs"||demo==="storage"){
       if(!clockSpecs)main.innerHTML='<p class="intro" role="status">Loading the clock packets…</p>';
       clockSpecs??=await Promise.all([packets??table("packets"),table("phase-latch"),table("clock4")]);
       const [models,latch,four]=clockSpecs;

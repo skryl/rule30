@@ -1,5 +1,7 @@
 # Two writes to the same pair and a return to the next gate
 
+[Watch a write change the next visit](https://rule30.computer/#circuits?demo=storage&mode=bank&word=10&flip=1&t=32)
+
 Set U and V at sites 0 and 4. Five ticks later the same two
 right-moving rays carry **U XOR V** and **V**. At tick 32 a gate
 to the left reports **(NOT U) AND V** and **U AND (NOT V)**.
