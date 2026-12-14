@@ -1,3 +1,4 @@
+import {programExamples as examples} from "./catalog.mjs";
 import {icon} from "./player.mjs";
 import {proof,branchRevision,polynomialRevision,labRevision,addRevision,returnRevision} from "./research.mjs";
 
@@ -22,24 +23,6 @@ export const headings={
 const jump=(mode,title,sub,params="")=>`<a class="clock-example" href="#feedback?demo=programs&mode=${mode}${params}"><b>${title}</b><span>${sub}</span>${icon("arrow",15)}</a>`;
 const lean=(file,name,n,revision=labRevision)=>proof(file,name,revision,n);
 const cite=(file,name,n)=>lean(file,name,n,returnRevision);
-const examples=[
-  ["paired","Linked gates","Use a previous write","&word=88&state=24&t=4096"],
-  ["single","Majority","Two controls high","&word=E8&state=24&t=2048"],
-  ["digits","Growing counter","Find digit 3","&word=8&t=3072"],
-  ["chain","Four encounters","Compare 01 and 11","&word=01&t=157"],
-  ["forward","Return path","Flip a written bit","&flip=1&t=624"],
-  ["toffoli","Gate at exit","Wait three rounds","&word=E3&t=12288"],
-  ["five","Five states","Change B to C","&word=B&t=1028"],
-  ["tiles","Parallel gates","Locate NAND","&word=7&t=6"],
-  ["branch","Branch loop","Write and reuse a flag","&word=XH"],
-  ["choose","Two decisions","X = 1, Y = 0","&word=%2B.&t=74568"],
-  ["product","Multiply","Check 1 × −1 = −1","&word=%2B--&t=294564"],
-  ["add","Three-bit sum","Wrap 7 + 2 to 1","&word=%2B%2B&state=7&t=31524"],
-  ["router","Routing","Try commands 010","&word=010&t=49"],
-  ["selector","Computed address","Flip one physical site","&word=01&flip=1&t=286"],
-  ["pulses","Two pulses","Both controls low","&word=11&t=36"],
-  ["lookup","Four-bit parity","Tap 4,915, phase 10","&word=6996&state=7&t=551890"]
-];
 export const caption=s=>({
   paired:"Use one hex digit for each gate. Choose the five initial bits in order A, B, C, D, Z. Try 88 for two AND gates or FC for a counter.",
   single:"Use two hex digits for the eight entries of a truth table. Try E8 for majority, 96 for parity or 80 for AND.",

@@ -1,41 +1,64 @@
-# A two-bit computer in Rule 30
+# Rule 30 Programmable Computer
 
-**[Run the interactive simulator](https://rule30.computer/)** ·
-**[Watch the screen recording](https://rule30.computer/rule30-demo.mp4)** ·
-**[Read the whitepaper (PDF)](https://rule30.computer/rule30-computer.pdf)** ·
-**[Download the offline lab (ZIP)](https://rule30.computer/rule30-lab.zip)**
+**[Run the simulator](https://rule30.computer/)** ·
+**[Explore all experiments](https://rule30.computer/#experiments)** ·
+**[Watch the recording](https://rule30.computer/rule30-demo.mp4)** ·
+**[Whitepaper (20-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
+**[Offline lab (ZIP)](https://rule30.computer/rule30-lab.zip)**
 
-[![The Rule 30 computer writing RULE 30 one bit per instruction. Click to play the full recording.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
+One row of black and white cells spells **RULE 30** in 56 instructions.
+The row holds both the program and its two input bits. At every tick, each
+cell applies the same rule, `left XOR (center OR right)`. The simulator reads
+one output bit per instruction. It never writes the next instruction or
+feeds the answer back into the row.
 
-[Explore all 16 instructions](https://rule30.computer/#instructions) ·
-[Try the other circuits](https://rule30.computer/#experiments) ·
-[Follow the repeating bit](https://rule30.computer/#feedback?demo=loop) ·
-[Run the feedback queue](https://rule30.computer/#feedback) ·
-[Try moving register gates](https://rule30.computer/#feedback?demo=moving&mode=toffoli&bits=110) ·
-[Program a state machine](https://rule30.computer/#feedback?demo=packets&machine=trit) ·
-[Test equal counts](https://rule30.computer/#feedback?demo=weighted&mode=square&word=%2B%2B--) ·
-[Try a clocked NAND](https://rule30.computer/#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660) ·
-[Inspect five bits of memory](https://rule30.computer/#feedback?demo=wake&bits=1101&k=2&t=1102) ·
-[Test a count and run the next instruction](https://rule30.computer/#feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552) ·
-[Flip a persistent memory bit](https://rule30.computer/#feedback?demo=clocks&mode=memory&flip=1&t=2688) ·
-[Run two linked gates](https://rule30.computer/#feedback?demo=programs&mode=paired&word=88&state=24) ·
-[Follow unbounded carries](https://rule30.computer/#feedback?demo=programs&mode=digits&word=8) ·
-[Loop a branch program](https://rule30.computer/#feedback?demo=programs&mode=branch&word=XH) ·
-[Test a product](https://rule30.computer/#feedback?demo=programs&mode=product&word=%2B--) ·
-[Edit a four-input truth table](https://rule30.computer/#feedback?demo=programs&mode=lookup&word=6996&state=7) ·
-[Follow the proof checklist](https://rule30.computer/#proof)
+[![Screen recording of the computer spelling RULE 30 one bit at a time. Click for the full video.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
+
+[Step through all 16 instructions](https://rule30.computer/#instructions) ·
+[See the proof checklist](https://rule30.computer/#proof) ·
+[Build and run locally](#quick-start) ·
+[Inspect the Lean proofs](#what-is-proved)
+
+## Latest findings
 
 **Rule 30 can evaluate any finite Boolean formula. Turing universality remains open.**
-Start with one row of black and white cells. Every tick, every cell updates by
-the same rule, `left XOR (center OR right)`. The program and its operands are
-both present at tick zero. After that, the automaton runs on its own.
+The following experiments use different initial layouts. Each runs by the
+same Rule 30 update, with no external controller.
 
-The featured computer runs programs on two bits. Other layouts in this
-project can [evaluate a formula](FIVE_PULSE.md), [reuse a computed
-bit](CHAIN.md) or [carry through infinitely many counter digits](RULER.md).
-The open problem is to make a program control an unbounded store on
-one orbit. The [proof plan](PROOF_PLAN.md) separates what the Lean kernel
-has checked from what we still need.
+| Result | Try it in the simulator | Construction and proof |
+| --- | --- | --- |
+| A compiler places constants and copies of the inputs in one row. One cell reports the formula's value at a predetermined tick. | [Step through the five-state switch](https://rule30.computer/#feedback?demo=programs&mode=five&word=B&t=1028) | [Formula compiler](FIVE_PULSE.md) · [Lean](Rule30/FiveFormula.lean) |
+| One changed cell on a repeating background starts an unbounded counter. Each digit controls a carry and is revisited infinitely often. | [Follow the first eight launches](https://rule30.computer/#feedback?demo=programs&mode=digits&word=8&t=3072) | [Counter](RULER.md) · [Lean](Rule30/RulerCarry.lean) |
+| A 43-bit program returns intact every 2,048 ticks. The second gate can read a value the first gate wrote a round earlier. | [Run two linked gates](https://rule30.computer/#feedback?demo=programs&mode=paired&word=88&state=24&t=4096) | [512 programs](PROGRAMMABLE.md) · [Lean](Rule30/Programmable.lean) |
+| A computed bit chooses between three and four writes. The next stage reads the result and makes the next choice, indefinitely. | [Trace four decisions](https://rule30.computer/#feedback?demo=programs&mode=chain&word=01&t=157) | [Selector chain](CHAIN.md) · [Lean](Rule30/Crossing/Infinite.lean) |
+| A repeating program uses its last result to choose a polynomial zero test. Its operands are fixed at initialization. | [Loop a branch program](https://rule30.computer/#feedback?demo=programs&mode=branch&word=XH&t=12360) | [Branching](BRANCHES.md) · [Lean](Rule30/BranchLoop.lean) |
+| A scheduled read of site zero tests any integer polynomial on sign words. | [Check a product](https://rule30.computer/#feedback?demo=programs&mode=product&word=%2B--&t=294564) | [Arithmetic](POLYNOMIALS.md) · [Lean](Rule30/Polynomial.lean) |
+
+The [proof plan](PROOF_PLAN.md) targets the same standard as Rule 110,
+with a finite input between fixed periodic backgrounds. We still need to
+connect decisions to **unbounded writable memory** on one evolving row.
+The counter follows a fixed schedule. The branch loop carries one changing
+bit. Neither construction yet lets a program choose which growing data to
+rewrite and reread.
+
+<details>
+<summary>More live demos from the feedback experiments</summary>
+
+| Explore | Try |
+| --- | --- |
+| [NAND queue](https://rule30.computer/#feedback) | [Three-bit queue](https://rule30.computer/#feedback?n=3) · [Flip one write](https://rule30.computer/#feedback?n=2&bits=111&flip=1&t=576) |
+| [One-bit loop](https://rule30.computer/#feedback?demo=loop) | [Select, write and reread](https://rule30.computer/#feedback?demo=loop&bits=001&t=8) |
+| [Moving register](https://rule30.computer/#feedback?demo=moving) | [Toffoli gate](https://rule30.computer/#feedback?demo=moving&mode=toffoli&bits=110) |
+| [Packet machines](https://rule30.computer/#feedback?demo=packets) | [Program a three-state machine](https://rule30.computer/#feedback?demo=packets&machine=trit) |
+| [Signed counter](https://rule30.computer/#feedback?demo=weighted) | [Test equal counts](https://rule30.computer/#feedback?demo=weighted&mode=square&word=%2B%2B--) · [Clocked NAND](https://rule30.computer/#feedback?demo=weighted&mode=phase&word=NAB&state=1&t=660) |
+| [Gate memory](https://rule30.computer/#feedback?demo=wake) | [Inspect five stored bits](https://rule30.computer/#feedback?demo=wake&bits=1101&k=2&t=1102) |
+| [Clock control](https://rule30.computer/#feedback?demo=clocks) | [Test and continue](https://rule30.computer/#feedback?demo=clocks&mode=zero&word=%2B%2B&t=3552) · [Flip a memory bit](https://rule30.computer/#feedback?demo=clocks&mode=memory&flip=1&t=2688) |
+| [Programs](https://rule30.computer/#feedback?demo=programs) | [Edit a four-input truth table](https://rule30.computer/#feedback?demo=programs&mode=lookup&word=6996&state=7&t=551890) · [Trace a returned write](https://rule30.computer/#feedback?demo=programs&mode=forward&flip=1&t=624) |
+
+A flip is a diagnostic intervention. Compare it with the unedited run to see
+whether a later read depends on the changed cell.
+
+</details>
 
 ## How the computer works
 

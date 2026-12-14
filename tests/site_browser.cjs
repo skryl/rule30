@@ -27,7 +27,8 @@ async function run() {
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(fs.existsSync("/usr/bin/chromium")?"/usr/bin/chromium":undefined)});
   try {
     const page=await browser.newPage({viewport:{width:1366,height:850},reducedMotion:"reduce",permissions:["clipboard-write","clipboard-read"]});
-    page.setDefaultTimeout(5000);
+    page.setDefaultTimeout(remote?15000:5000);
+    if(remote)page.setDefaultNavigationTimeout(45000);
     page.on("pageerror",err=>errors.push(err.message));
     page.on("console",msg=>{if(msg.type()==="error")errors.push(msg.text())});
     const at=async (sel,value)=>page.waitForFunction(([sel,value])=>document.querySelector(sel)?.textContent===value,[sel,value]);
@@ -94,6 +95,7 @@ async function run() {
       }
     }
     await click('nav a[href="#experiments"]');
+    await require("./catalog.cjs")(page);
     for (const [name,value] of Object.entries({nand:"1",unary:"0",carrier:"0",toffoli:"011",wire:"Blank",counter:"1 / 7",copies:"0110 · 0110"})) {
       await click('.experiment-links [href$="='+name+'"]');
       await page.waitForSelector('.experiment-links a[aria-current][href$="='+name+'"]');
@@ -340,7 +342,7 @@ async function run() {
     await selectProgram("tiles",6,"0");await click('[data-opcode="8"]');await time(6);await at("#c-value","1");
     await page.fill("#c-word","GG");await click("#c-run");assert((await page.textContent("#c-error")).length>0);
     await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),39);
-    const routes=["simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215",
+    const routes=["experiments","simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215",
       "feedback?n=4&flip=3&t=230&strip=1","feedback?demo=loop&flip=1&t=10",
       "feedback?demo=moving&rounds=256&edit=Z255&t=1024","feedback?demo=moving&mode=program&code=00101101&t=8",
       "feedback?demo=packets&machine=trit&state=2&ops="+Array(12).fill("swap12").join(",")+"&t=2592",
@@ -372,7 +374,7 @@ async function run() {
         if(hash.includes("demo=weighted")||hash.includes("demo=clocks")||hash.includes("demo=programs"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
         await page.evaluate(()=>document.fonts.ready);
         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.feedback-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.feedback-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.lab-group,.lab-runs a,.lab-head,#lab-search,.catalog")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
         assert.deepEqual(spill,[],width+" "+hash+" horizontal overflow "+JSON.stringify(spill));
       }
     }

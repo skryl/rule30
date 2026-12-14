@@ -1,3 +1,4 @@
+import {directory,bindDirectory,feedbackLabs} from "./catalog.mjs";
 import {program, PRINT, GATES, INPUTS, expected, experiment} from "./engine.mjs";
 import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.mjs";
 import {roadmap, experiments, proof, programRevision} from "./research.mjs";
@@ -261,19 +262,31 @@ function instructions(params) {
 }
 
 function gallery(params) {
+  const listing=!params.has("demo")&&!params.has("bits")&&!params.has("t");
+  const buttons=active=>'<div class="experiment-links basic-experiments">'+
+    Object.entries(experiments).map(([k,m])=>'<a href="#experiments?demo='+k+'" '+(k===active?'aria-current="true"':'')+'>'+m.title+'</a>').join("")+'</div>';
+  if(listing){
+    main.innerHTML=intro("Experiments","Choose a circuit to run, or find an example that reads its own results.",shareButton)+
+      '<section class="basic-list"><h2>Basic circuits</h2>'+buttons("")+'</section>'+directory();
+    $("#share").onclick=()=>share("#experiments");
+    bindDirectory(main);
+    return;
+  }
   const key=Object.hasOwn(experiments,params.get("demo"))?params.get("demo"):"nand";
   const demo=experiments[key];
   let input=params.get("bits")??demo.bits;
   let gate=Number(params.get("gate")??6),s;
   try {s=experiment(key,input,gate);}catch(e){input=demo.bits;gate=6;s=experiment(key,input,gate);notice(e.message);}
   main.innerHTML=intro("Experiments","Explore separate Rule 30 constructions. Each has its own initial row and reader.",shareButton)+
-    '<div class="experiment-links">'+Object.entries(experiments).map(([k,m])=>'<a href="#experiments?demo='+k+'" '+(k===key?'aria-current="true"':'')+'>'+m.title+'</a>').join("")+'<a href="#feedback?demo=loop">One-bit loop →</a><a href="#feedback">Feedback queue →</a><a href="#feedback?demo=moving">Moving gates →</a><a href="#feedback?demo=packets">Packet machines →</a><a href="#feedback?demo=weighted">Signed counter →</a></div>'+
+    '<div class="gallery-pills">'+buttons(key)+'<a class="source" href="#experiments">All feedback examples '+icon("arrow",16)+'</a></div>'+
     '<section class="bench demo"><div class="bar"><h2>'+demo.title+'</h2><form id="demo-input" class="row">'+
     (key==="unary"?'<label class="preset"><select id="fold" aria-label="Fold gate">'+GATES.map((g,i)=>'<option value="'+i+'" '+(i===gate?"selected":"")+'>'+g.hex+' · '+g.name+'</option>').join("")+'</select>'+icon("down",14)+'</label>':"")+
     '<label for="bits">'+(demo.label??"Input")+'</label><input id="bits" inputmode="numeric" maxlength="64" autocomplete="off" value="'+input+'"><button class="outline">Load</button></form></div>'+
     '<div class="workspace">'+stage(...demo.keys)+'<aside class="monitor"><div class="lesson"><h3 id="read-title"></h3><div id="read-value" class="formula"></div><div id="reading"></div></div>'+
     '<div class="lesson"><h3>What to watch</h3><p>'+demo.hint+'</p></div></aside></div>'+controls("checkpoint")+'</section>'+
     '<section class="card deep"><h2>'+demo.head+'</h2><p>'+demo.text+'</p><details><summary>Read the math and Lean proof</summary><p>'+demo.math+'</p>'+demo.sources.map(([file,thm])=>proof(file,thm)).join("")+'</details></section>';
+  main.insertAdjacentHTML("beforeend",directory());
+  bindDirectory(main);
   $("#demo-input").onsubmit=e=>{
     e.preventDefault();
     const next=$("#bits").value, g=Number($("#fold")?.value??6);
@@ -292,7 +305,7 @@ let current,templates,packets,clockSpecs;
 function feedbackTabs(selected) {
   const links=document.createElement("div");
   links.className="experiment-links feedback-tabs";
-  const labs=[["","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],["packets","Packet machines"],["weighted","Signed counter"],["wake","Gate memory"],["clocks","Clock control"],["programs","Programs"]];
+  const labs=feedbackLabs;
   links.innerHTML=labs.map(([key,title])=>'<a href="#feedback'+(key?'?demo='+key:'')+'" '+(key===selected?'aria-current="page"':'')+'>'+title+'</a>').join("");
   const choose=document.createElement("label");
   choose.className="small-lab";
@@ -331,7 +344,7 @@ async function loadFeedback(params) {
       if(location.href!==url)return;
       player=feedback({...ui,templates,go});
     }
-    feedbackTabs(["loop","moving","packets","weighted","wake","clocks","programs"].includes(demo)?demo:"");
+    feedbackTabs(feedbackLabs.some(([id])=>id===demo)?demo:"");
   } catch(error) {
     if(location.href!==url)return;
     main.innerHTML='<div class="intro"><p role="alert">Could not load the experiment. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30">Read the research →</a></div>';
@@ -349,7 +362,7 @@ function route() {
   document.title="Rule 30 Lab · "+active.textContent;
   if(page==="proof")main.innerHTML=roadmap();
   else ({simulator,instructions,experiments:gallery,feedback:loadFeedback})[page](params);
-  if(page!==current)window.scrollTo(0,0);
+  if(page!==current||page==="experiments"&&!params.has("demo"))window.scrollTo(0,0);
   current=page;
 }
 $("a.skip").onclick=e=>{e.preventDefault();main.focus();};
