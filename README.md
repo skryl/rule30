@@ -19,10 +19,17 @@
 [Flip a persistent memory bit](https://skryl.github.io/rule30/#feedback?demo=clocks&mode=memory&flip=1&t=2688) ·
 [Follow the proof checklist](https://skryl.github.io/rule30/#proof)
 
-**Rule 30 can run a finite program on two bits. Turing universality remains open.**
+**Rule 30 can evaluate any finite Boolean formula. Turing universality remains open.**
 Start with one row of black and white cells. Every tick, every cell updates by
 the same rule, `left XOR (center OR right)`. The program and its operands are
 both present at tick zero. After that, the automaton runs on its own.
+
+The featured computer runs programs on two bits. Other layouts in this
+project can [evaluate a formula](FIVE_PULSE.md), [reuse a computed
+bit](CHAIN.md) or [carry through infinitely many counter digits](RULER.md).
+The open problem is to make a program control an unbounded store on
+one orbit. The [proof plan](PROOF_PLAN.md) separates what the Lean kernel
+has checked from what we still need.
 
 ## How the computer works
 
@@ -121,7 +128,38 @@ settles, for $n$ queue bits. [Four proved limits](BOUNDS.md) explain why
 we also study new update rules, moving readers and less restrictive ways
 to encode a tape.
 
+## What can run repeatedly?
+
+| Initial row | What Rule 30 does | Limitation |
+| --- | --- | --- |
+| [One changed cell on a period-20 background](RULER.md) | Visits infinitely many counter digits, each infinitely often. A block carrying each digit controls the next one. | Carries follow a fixed schedule. |
+| [Five register bits and 43 program cells](PROGRAMMABLE.md) | Repeats any three-input gate or two linked two-input gates every 2,048 ticks. The second gate can read a value the first gate wrote in the previous round. | The two writable bits return after at most four rounds. |
+| [Two input cells and an unchanging program](CHAIN.md) | A selector controls whether three or four writes occur before a read. The result feeds the next selector forever. | One bit crosses each stage. |
+| [Conditional tests](BRANCHES.md) | A bit selects between two polynomials. A zero test writes the bit for the next instruction, indefinitely. | The same operands return each round. |
+| [Countdown with four raw data sites](CONTROL.md) | A Toffoli acts on each positive step or once at the exit. A separate chain lets a computed bit adjust a later operand. | The operand is used up or reloaded unchanged. |
+
 ## Constructions and research results
+
+**[A compiler for any finite Boolean formula](FIVE_PULSE.md).** Give the
+compiler a formula. It fixes where to put ordinary copies of the inputs
+among constant cells. A stream of three physical instructions acts on
+five states. A single cell reports the answer at a time determined by the
+formula alone. The delay bound grows as a tower of exponentials. The
+proof handles formulas too large for direct replay.
+
+**[A return path into every gate](FORWARD.md).** Each command copies a
+bit, writes its complement to the right, then reads it back. A different
+bit on any leg changes the operand delivered to the remaining program.
+Two independent fields select the next value. A [parallel array](CLOCK_TILES.md)
+also produces every binary gate in each tile every 17 ticks. A separate
+link carries one NAND into a second after an arbitrary number of delays.
+
+```sh
+python3 ruler.py 8
+python3 selector_chain.py 01 --diagnostics
+python3 programmable.py 88 11000
+python3 forward_gate.py 111011 --initial 1 --flip 1 write
+```
 
 **[A programmable two-bit register](REGISTER.md).** Rule 30 can
 execute any finite sequence of the 16 two-input Boolean functions.
@@ -320,6 +358,12 @@ Rows are functions from the integers to bits. The local update is
 | [Crossing](Rule30/Crossing) | Conditional updates, delayed reads, a computed selector and a growing scan. |
 | [Diagonal](Rule30/Diagonal.lean) and [Sections](Rule30/Sections.lean) | A transducer encoding and separation of distinct histories on a common suffix. |
 | [Zero return](Rule30/ZeroReturn.lean) and [growing gate](Rule30/GrowingGate.lean) | A permutation on circular words, a doubling rule and a concrete growing clock. |
+| [Ruler](Rule30/Ruler.lean), [carries](Rule30/RulerCarry.lean), [program](Rule30/RulerProgram.lean) and [exit](Rule30/RulerExit.lean) | A single defect supplies infinitely many recurring digits with causal carries. A programmed variant repeats a finite packet program. |
+| [Programmable](Rule30/Programmable.lean) | A 48-cell layout with 512 programs, a proof of restoration and a sharp four-round bound. |
+| [Formula compiler](Rule30/FiveFormula.lean), [physical steps](Rule30/FivePulse.lean) and [composition](Rule30/FiveRun.lean) | Each seed site is a constant or a literal input copy. A raw cell reports the value of any finite Boolean formula. |
+| [Forward](Rule30/Forward.lean), [parallel array](Rule30/ClockTiles.lean) and [NAND link](Rule30/NandLink.lean) | Multiplexing with a two-tick return, parallel gates and an adjustable delay. |
+| [Selectors](Rule30/Crossing/Infinite.lean) and [periodicity](Rule30/Crossing/Tail.lean) | An indefinitely reusable read with data-dependent timing. |
+| [Toffoli countdown](Rule30/ToffoliCountdown.lean) and [counter program](Rule30/CounterProgram.lean) | Register updates during a countdown and a control bit that adds to or subtracts from another operand. |
 | [Branch](Rule30/Branch.lean), [handoff](Rule30/BranchRail.lean), [finite driver](Rule30/FiniteDriver.lean) and [loop](Rule30/BranchLoop.lean) | A sequence of conditional tests with both a finite continuation and a repeating version on periodic tails. |
 | [Polynomial](Rule30/Polynomial.lean) and [Diophantine](Rule30/Diophantine.lean) | A polynomial compiler, a single-site zero test, and an explicit reduction conditional on a Diophantine representation. |
 | [Arithmetic](Rule30/Arithmetic.lean), [Odometer](Rule30/Odometer.lean) and [Accumulator](Rule30/Accumulator.lean) | Adding a countdown to an arbitrary-precision register and a limit on fixed-width serial arithmetic. |

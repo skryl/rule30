@@ -1,7 +1,7 @@
 # A proof plan for Rule 30 universality
 
-**Open problem.** The next result we need is a Rule 30 encoding that reads a
-word, rewrites it, and can read its own output indefinitely. The proposal is
+**Open problem.** The next result we need is a Rule 30 encoding that repeatedly
+reads and rewrites a word whose length can grow without bound. The proposal is
 to implement **one complete pass over a cyclic tag tape** at a time. This
 avoids trying to update a distant end marker every time a head bit is read.
 
@@ -30,7 +30,47 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Moving two-bit commands, a three-bit counter and an encoded Toffoli | [Checked in Lean](MOVING.md) for separate four-tick designs |
 | Three rotations of a NAND queue with fixed readers | [Checked in Lean](FEEDBACK.md) for lengths 2 and 3, plus length 4 with an XOR reader |
 | Bounds on pair alarms, edge readers, the NAND recurrence and exact two-neighbor tile arrays | [Checked in Lean](BOUNDS.md) |
+| Conditional tests of arbitrary integer polynomials, with an indefinitely repeating controller | [Checked in Lean](BRANCHES.md). The loop restores its operands and carries one flag. |
+| Arbitrary finite Boolean formulas with only constants and copies of input bits | [Checked in Lean](FIVE_PULSE.md). Each formula has a finite, very large horizon. |
+| A computed selector that controls the next physical encounter, indefinitely | [Checked in Lean](CHAIN.md). Each command receives one bit. |
+| All 256 three-input functions and all pairs of two-input gates on a specified wiring | [Checked in Lean](PROGRAMMABLE.md). Four cycles always restore the two writable bits. |
+| Conditional return path at every gate, parallel gate arrays and a delayed NAND link | [Checked in Lean](FORWARD.md) and [separate layouts](CLOCK_TILES.md) with prewritten commands |
+| Updates at every positive count or once at exit, and control of a later count | [Checked in Lean](CONTROL.md) on separate layouts |
+| One initial defect producing unboundedly many recurrent digits with physical carries | [Checked in Lean](RULER.md). The sequence of visits is predetermined. |
 | Concrete Rule 30 code, decoder and inductive invariant satisfying those conditions | **Missing** |
+
+## What to try next
+
+The most important missing operation is a **write that changes what the
+machine will read on a later pass through growing storage**. Three existing
+proofs isolate the difficulty.
+
+1. [A reusable selector](CHAIN.md) already carries a computed result into
+   the next encounter. It can delay a read by 16 ticks indefinitely. It
+   needs a second independently variable input from an earlier write.
+2. [The carry construction](RULER.md) reaches arbitrarily deep digits on
+   a single fixed background. Its next changed digit at launch k is the
+   exponent of two dividing k. This is a clock. A computation must also
+   be able to record choices and recover them at a later visit.
+3. [The countdown](CONTROL.md) uses a gate during a variable number of
+   steps and [the branch loop](BRANCHES.md) can choose a new test with
+   its own previous result. The countdown consumes its operand. The
+   branch loop restores fixed operands. Neither operation currently
+   leaves a changed number available for the next round.
+
+A concrete test is to keep the periodic tails and the unread program
+identical, change a single write, and see whether a **later read of the
+same logical location** affects a different gate. Check this with two
+independently changed data bits and with an adjustable number of intervening
+reads. Prove the complete returned interface including the region needed
+for another write. A finite replay or a decoder that recomputes the desired
+value outside Rule 30 cannot supply this induction.
+
+Motion matters. A reader permanently attached to a bounded strip at the
+rightmost speed has a finite search bound on periodic tails. A selector
+must reach into a growing region or use a slower trajectory. A solution
+also needs a fixed alarm that stays silent between all the scheduled reads.
+Sections 3 and 4 give the concrete pass criteria.
 
 ## 1. Fix the theorem and the source
 

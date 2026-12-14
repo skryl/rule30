@@ -53,3 +53,15 @@ import Rule30.Sections
 import Rule30.BranchLoop
 import Rule30.CenterLift
 import Rule30.CenterWeight
+import Rule30.ToffoliCountdown
+import Rule30.CounterProgram
+import Rule30.RulerProgram
+import Rule30.RulerCarry
+import Rule30.RulerExit
+import Rule30.Forward
+import Rule30.NandLink
+import Rule30.ClockTiles
+import Rule30.TileCascade
+import Rule30.Renewal
+import Rule30.Programmable
+import Rule30.FiveFormula
