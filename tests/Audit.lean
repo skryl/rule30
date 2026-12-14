@@ -702,3 +702,11 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Sequencer.sweep
 #print axioms Sequencer.reread
 #print axioms CheckedStrip.advance
+#print axioms Address.verified
+#print axioms Address.loaded.forever
+#print axioms Address.handoff
+#print axioms Address.compiled
+#print axioms Address.redirect
+#print axioms Address.causal
+#print axioms Address.computed
+#print axioms Address.returns
