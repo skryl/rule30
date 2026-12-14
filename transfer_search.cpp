@@ -1,7 +1,7 @@
 // Find 23-bit programs for pairs of gates on the eight-tick controller.
 // Each lane holds one (a,b,v) assignment, where v replaces the captured b.
 // Ordinary, unedited data are the four lanes with v == b.
-#include "simd.hpp"
+#include "transfer_word.hpp"
 #include <algorithm>
 #include <array>
 #include <iostream>
@@ -12,19 +12,7 @@ using namespace simd;
 constexpr unsigned limit = 1u << 23;
 using Table = std::array<unsigned, 256>;
 
-// First data cell is bit zero. Four initial ticks complete a half pass.
-// Six words suffice: the initial 48-bit word grows by at most 316 bits.
-template<class V>
-__attribute__((always_inline)) inline void tick(V (&x)[6], U clock) {
-    V left = V{} + clock;
-    for (int i = 0; i < 6; ++i) {
-        const V right = i == 5 ? V{} : x[i + 1] << 63;
-        const V old = x[i];
-        x[i] = ((old << 1) | left) ^ (old | (old >> 1) | right);
-        left = old >> 63;
-    }
-}
-
+// Six limbs suffice for the 48-bit word and at most 316 further bits.
 template<class V>
 __attribute__((always_inline)) inline int evaluate(unsigned program) {
     constexpr int width = sizeof(V) / sizeof(U);
@@ -38,10 +26,10 @@ __attribute__((always_inline)) inline int evaluate(unsigned program) {
         }
         V x[6]{};
         std::memcpy(x, words, sizeof(V));
-        for (int d = 0; d < 3; ++d) tick(x, 1);
+        for (int d = 0; d < 3; ++d) clock_word::tick<6>(x, 1);
         std::memcpy(words, x, sizeof(V));
         for (U w : words) if (w & 1) return -1;  // clock safety at phase seven
-        tick(x, 0);
+        clock_word::tick<6>(x, 0);
 
         for (int t = 4; t <= 316; t += 8) {
             std::memcpy(words, x, sizeof(V));
@@ -68,14 +56,14 @@ __attribute__((always_inline)) inline int evaluate(unsigned program) {
             }
             if (finished == width) break;
             if (t == 316) return -1;
-            for (int d = 0; d < 4; ++d) tick(x, 1);
+            for (int d = 0; d < 4; ++d) clock_word::tick<6>(x, 1);
             if (t == 12 || t == 20) {
                 V mask;
                 std::memcpy(&mask, change, sizeof(V));
                 x[0] ^= mask;
             }
-            for (int d = 0; d < 3; ++d) tick(x, 1);
-            tick(x, 0);
+            for (int d = 0; d < 3; ++d) clock_word::tick<6>(x, 1);
+            clock_word::tick<6>(x, 0);
         }
     }
     // The old b must not affect either truth table once v is supplied.

@@ -5,10 +5,12 @@ PYTHON ?= python3
 
 .PHONY: all test proofs check sweep bench replay
 
-all: transfer_search bank_search address_search coupled_search programmable_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast queue_synth feedback_fast fast pass_fast exterior silence wire_fast clock_fast
+all: composition_search transfer_search bank_search address_search coupled_search programmable_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast queue_synth feedback_fast fast pass_fast exterior silence wire_fast clock_fast
 
-transfer_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast fast pass_fast silence wire_fast clock_fast feedback_fast queue_synth: %: %.cpp simd.hpp
+composition_search transfer_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast fast pass_fast silence wire_fast clock_fast feedback_fast queue_synth: %: %.cpp simd.hpp
 	$(CXX) $(CXXFLAGS) $(OPENMP) $< -o $@
+
+composition_search transfer_search: transfer_word.hpp
 
 bank_search address_search coupled_search: program_cycles.hpp
 

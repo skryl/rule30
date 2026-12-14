@@ -165,3 +165,4 @@ import Rule30.WatchRetention
 import Rule30.PairComputer
 import Rule30.SwitchChain
 import Rule30.TransitWalk
+import Rule30.QuickComposition
