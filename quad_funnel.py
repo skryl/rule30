@@ -1,4 +1,9 @@
-"""Replay the stationary two-source selector on one packed Rule 30 row."""
+"""Replay the two-source selector and check the whole right word.
+
+The only inputs to the ordinary orbit are the initial row and elapsed
+time. The separate integer update below follows the moving interface
+and is used to check the simulator, never to modify its row.
+"""
 
 from __future__ import annotations
 
@@ -43,24 +48,123 @@ def controller(count: int) -> int:
     return int(''.join(map(str, field)), 2)
 
 
+def drive(value: int, commands: int, duration: int) -> int:
+    for t in range(duration):
+        value = (value << 1) ^ (commands >> t & 1) ^ (value | value >> 1)
+    return value
+
+
+def outbound(value: int, bank: int = 1, stride: int = 0) -> int:
+    """The bits strictly to the right of the controller at access."""
+    value = evolve(BLOCK | value << 28, 14)
+    for _ in range(15 + 14 * bank + stride):
+        value = drive(value, 509, 10) >> 1
+    return drive(value, CONTROLS, 37)
+
+
+def fold(value: int) -> int:
+    """Five ticks. The selected bit becomes the new low record."""
+    return drive(drive(value, 1, 1) << 1, 11, 4)
+
+
+def collect(value: int, bank: int = 1) -> int:
+    for _ in range(bank):
+        value = drive(evolve(BLOCK | value << 28, 14), 213, 8)
+    return value
+
+
+def advance(value: int, bank: int = 1, stride: int = 0) -> int:
+    return collect(fold(outbound(value, bank, stride)), bank)
+
+
+def _undo_byte(packed: int) -> int:
+    """Inverse of one right-moving tick on eight bits with two high neighbors."""
+    prev = packed & 0x300
+    for i in reversed(range(8)):
+        bit = (packed >> i & 1) ^ bool(prev >> (i+1) & 3)
+        prev |= bit << i
+    return prev & 255
+
+
+UNDO = tuple(map(_undo_byte, range(1024)))
+
+
+def recover(current: int, age: int, bank: int = 1, stride: int = 0) -> int:
+    """Decode the whole previous register externally, including old selectors."""
+    if min(current, age, bank, stride) < 0:
+        raise ValueError('expected nonnegative arguments')
+    period = 206 + 162*bank + 10*stride
+    block = current >> (age * (period-stride))
+    data = bytearray(block.to_bytes((block.bit_length()+7)//8, 'big'))
+    for _ in range(age*period):
+        high = 0
+        for index, byte in enumerate(data):
+            old = UNDO[byte | high]
+            data[index] = old
+            high = (old & 3) << 8
+    return int.from_bytes(data, 'big')
+
+
+def mixed(data: int, schedule: str) -> list[int]:
+    """An ordinary visit is '.', a source replacement 'a' or 'b', a record '0' or '1'."""
+    if data < 0 or set(schedule) - set('.ab01'):
+        raise ValueError('expected a nonnegative word and a schedule over .ab01')
+    width = PERIOD * len(schedule)
+    row = controller(len(schedule)) | (data << (width + 1))
+    words = [data]
+    for code in schedule:
+        row = evolve(row, 341)
+        width -= 341
+        access = outbound(data)
+        assert row >> (width + 16) == access
+        p = data & 1
+        if code in 'ab':
+            logical = int(code == 'b')
+            flip = logical ^ p ^ (access >> (1+p) & 1)
+            row ^= flip << (width+17+p)
+            access ^= flip << (1+p)
+        row = evolve(row, 5)
+        width -= 5
+        stored = fold(access)
+        assert row >> (width + 15) == stored
+        if code in '01':
+            flip = (stored & 1) ^ int(code)
+            row ^= flip << (width+15)
+            stored ^= flip
+        row = evolve(row, 22)
+        width -= 22
+        data = collect(stored)
+        assert row >> (width + 1) == data
+        if code != '.':
+            assert data & 1 == int(code in 'b1')
+        words.append(data)
+    return words
+
+
 def stationary(data: int, count: int) -> list[tuple[int, int, int, int]]:
     """Each tuple gives the selector, raw sites 17 and 18, then the answer."""
+    if data < 0 or count < 0:
+        raise ValueError('expected a nonnegative word and number of visits')
     width = PERIOD * count
     row = controller(count) | (data << (width + 1))
     result = []
-    for k in range(count):
+    for _ in range(count):
         old = row >> (width + 1) & 1
         row = evolve(row, 341)
         width -= 341
         c, a, b = (row >> (width + i) & 1 for i in (16, 17, 18))
         assert c == old and not (c and a)
+        access = outbound(data)
+        assert row >> (width + 16) == access
         v = 1 - b if c else a
         row = evolve(row, 5)
         width -= 5
-        assert row >> (width + 15) & 1 == v
+        stored = fold(access)
+        assert row >> (width + 15) == stored and stored & 1 == v
         row = evolve(row, 22)
         width -= 22
-        assert row >> (width + 1) & 1 == v
+        data = collect(stored)
+        assert row >> (width + 1) == data and data & 1 == v
         result.append((c, a, b, v))
     return result
 
@@ -136,12 +240,23 @@ def main() -> None:
     edits = parser.add_mutually_exclusive_group()
     edits.add_argument('--source', type=int, choices=(0, 1), help='logical bit on the first read')
     edits.add_argument('--record', type=int, choices=(0, 1), help='new value of the first record')
+    edits.add_argument('--archive', metavar='SCHEDULE',
+                       help='reconstruct prior words. Use . for ordinary, a/b for source 0/1, '
+                            '0/1 for record replacement')
     parser.add_argument('bits', nargs='?', default='010', help='three binary digits P A B')
     args = parser.parse_args()
     if len(args.bits) != 3 or set(args.bits) - set('01'):
         parser.error('expected three binary digits')
     if args.check:
         check()
+    elif args.archive is not None:
+        if set(args.archive) - set('.ab01'):
+            parser.error('expected a schedule over .ab01')
+        words = mixed(word(*map(int, args.bits)), args.archive)
+        for age, expected in enumerate(reversed(words)):
+            old = recover(words[-1], age)
+            assert old == expected
+            print(f'Age {age:3}, selector {old & 1}, {old.bit_length()} bits verified')
     else:
         replay(*map(int, args.bits), source=args.source, record=args.record, show=True)
 

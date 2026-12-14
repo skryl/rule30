@@ -66,23 +66,37 @@ theorem Guard.value (h : Guard x i) : Funnel.value x i=input x i := by
     rw [h e,Bool.false_or]
   rfl
 
+variable {v : Tape}
+
+theorem toBank (h : Left x j (load n d v)) :
+    let y := run x (arrival n d)
+    Left y (slot j n d) (observe n v) ∧
+    Out y (slot j n d) (x (j+1)) := by
+  obtain ⟨l,r⟩ := Flight.transmit h
+  have z := r.advance (k:=hops n d) l (high _)
+  rw [←run_add,show j-14+↑(hops n d)=slot j n d by unfold hops slot mark;omega] at z
+  exact z
+
+theorem toGate (h : Left x j (load n d v)) :
+    let y := run x (access n d)
+    let i := slot j n d
+    Left y i (gate (inward n v)) ∧ y (i+1)=x (j+1) ∧ Guard y i := by
+  have z := Funnel.arrive (toBank h).1 (toBank h).2
+  rw [←run_add] at z
+  exact ⟨z.1,z.2.1,fun e => z.2.2.1 (z.2.1.symm.trans e)⟩
+
+theorem Ready.start (h : Ready x j n d) : Left x j (load n d (wire n d)) := by
+  rw [fixed]
+  exact h
+
 theorem Ready.arrive (h : Ready x j n d) :
     let y := run x (arrival n d)
     Left y (slot j n d) (observe n (wire n d)) ∧
-    Out y (slot j n d) (x (j+1)) := by
-  rw [Ready,←fixed] at h
-  obtain ⟨l,r⟩ := Flight.transmit h
-  have z := r.advance (k:=hops n d) l (high _)
-  rw [←run_add,show j-14+↑(hops n d)=slot j n d+0 by unfold hops slot mark; omega,
-    Int.add_zero] at z
-  exact z
+    Out y (slot j n d) (x (j+1)) := toBank h.start
 
 theorem Ready.access (h : Ready x j n d) :
     let y := run x (Funnel.access n d)
-    Armed y j n d ∧ y (slot j n d+1)=x (j+1) ∧ Guard y (slot j n d) := by
-  have z := Funnel.arrive h.arrive.1 h.arrive.2
-  rw [←run_add] at z
-  exact ⟨z.1,z.2.1,fun e => z.2.2.1 (z.2.1.symm.trans e)⟩
+    Armed y j n d ∧ y (slot j n d+1)=x (j+1) ∧ Guard y (slot j n d) := toGate h.start
 
 theorem Armed.write (h : Armed x j n d) :
     Cleared (run x 5) j n d ∧ run x 5 (slot j n d)=value x (slot j n d) := by
@@ -97,18 +111,32 @@ theorem Cleared.reload (h : Cleared x j n d) :
 def answer (x : Row) (j : Int) (n d : Nat) :=
   input (run x (access n d)) (slot j n d)
 
+theorem toRecord (h : Left x j (load n d v)) :
+    Left (run x (record n d)) (j+↑d+mark n) (inward n v) ∧
+    run x (record n d) (slot j n d)=answer x j n d := by
+  obtain ⟨a,_,z⟩ := toGate h
+  have u := execute a
+  rw [show slot j n d-1=j+↑d+mark n by unfold slot;omega] at u
+  rw [record,run_add]
+  exact ⟨u.1,u.2.1.trans z.value⟩
+
+/-- Both choices reach the same address and arbitrary continuation,
+    including one prepared for a different bank or another operation. -/
+theorem transfer (h : Left x j (load n d v)) :
+    Left (run x (period n d)) (j+↑d) v ∧
+    run x (period n d) (j+↑d+1)=answer x j n d := by
+  obtain ⟨c,r⟩ := toRecord h
+  have u := Shuttle.home c
+  rw [period,run_add]
+  exact ⟨u.1,u.2.trans r⟩
+
 theorem Ready.write (h : Ready x j n d) :
     Cleared (run x (record n d)) j n d ∧
-    run x (record n d) (slot j n d)=answer x j n d := by
-  obtain ⟨a,_,z⟩ := h.access
-  rw [record,run_add]
-  exact ⟨a.write.1,a.write.2.trans z.value⟩
+    run x (record n d) (slot j n d)=answer x j n d := toRecord h.start
 
 theorem Ready.next (h : Ready x j n d) :
     Ready (run x (period n d)) (j+↑d) n d ∧
-    run x (period n d) (j+↑d+1)=answer x j n d := by
-  rw [period,run_add]
-  exact ⟨h.write.1.reload.1,h.write.1.reload.2.trans h.write.2⟩
+    run x (period n d) (j+↑d+1)=answer x j n d := transfer h.start
 
 theorem Ready.answer (h : Ready x j n d) :
     let y := run x (Funnel.access n d)

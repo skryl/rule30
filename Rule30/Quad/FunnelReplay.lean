@@ -22,29 +22,39 @@ def history (n d a : Nat) : Nat → Nat
 
 variable {x : Row} {j : Int} {n d a : Nat}
 
-theorem Ready.view (h : Ready x j n d) (s : Suffix x (j+1) a) :
+variable {v : Motion.Tape}
+
+theorem viewWord (h : Motion.Left x j (load n d v)) (s : Suffix x (j+1) a) :
     Suffix (run x (Funnel.access n d)) (slot j n d+1) (outbound n d a) := by
-  have u := h
-  rw [Ready,←fixed] at u
-  obtain ⟨l,r⟩ := Flight.transmit u
-  have z := (Flight.project_ok u s).back (n:=hops n d) r l (high _)
+  obtain ⟨l,r⟩ := Flight.transmit h
+  have z := (Flight.project_ok h s).back (n:=hops n d) r l (high _)
   rw [←run_add,show j-14+↑(hops n d)=slot j n d by unfold hops slot mark;omega] at z
   rw [Funnel.access,run_add]
-  exact z.script (Funnel.arrive h.arrive.1 h.arrive.2).2.2.2
+  exact z.script (Funnel.arrive (toBank h).1 (toBank h).2).2.2.2
 
-theorem Ready.stored (h : Ready x j n d) (s : Suffix x (j+1) a) :
+theorem storeWord (h : Motion.Left x j (load n d v)) (s : Suffix x (j+1) a) :
     Suffix (run x (record n d)) (slot j n d) (Funnel.stored n d a) := by
   rw [record,run_add]
-  exact folded h.access.1 (h.view s)
+  exact folded (toGate h).1 (viewWord h s)
+
+theorem transferWord (h : Motion.Left x j (load n d v)) (s : Suffix x (j+1) a) :
+    Suffix (run x (period n d)) (j+↑d+1) (Funnel.advance n d a) := by
+  rw [period,run_add]
+  exact Shuttle.collected (toRecord h).1 (storeWord h s)
+
+theorem Ready.view (h : Ready x j n d) (s : Suffix x (j+1) a) :
+    Suffix (run x (Funnel.access n d)) (slot j n d+1) (outbound n d a) := viewWord h.start s
+
+theorem Ready.stored (h : Ready x j n d) (s : Suffix x (j+1) a) :
+    Suffix (run x (record n d)) (slot j n d) (Funnel.stored n d a) := storeWord h.start s
 
 theorem Cleared.replay (h : Cleared x j n d) (s : Suffix x (slot j n d) a) :
     Suffix (run x (delay n)) (j+↑d+1) (Shuttle.collect n a) :=
   Shuttle.collected h s
 
 theorem Ready.advance (h : Ready x j n d) (s : Suffix x (j+1) a) :
-    Suffix (run x (period n d)) (j+↑d+1) (Funnel.advance n d a) := by
-  rw [period,run_add]
-  exact h.write.1.replay (h.stored s)
+    Suffix (run x (period n d)) (j+↑d+1) (Funnel.advance n d a) :=
+  transferWord h.start s
 
 theorem replay (n d a k : Nat) :
     Suffix (epoch (seed n d a) n d k) (origin 0 d k+1) (history n d a k) := by

@@ -250,3 +250,5 @@ import Rule30.TransitReturnPhysical
 import Rule30.TransitDispatchWord
 import Rule30.TransitPinFour
 import Rule30.TransitReturnMinimum
+import Rule30.Quad.FunnelMemory
+import Rule30.Quad.ShuttleCommon
