@@ -257,3 +257,4 @@ import Rule30.TransitFrontMemory
 import Rule30.WatchHeadWall
 import Rule30.WatchHeadLedger
 import Rule30.QuickLibraryAlarm
+import Rule30.DiagonalCell
