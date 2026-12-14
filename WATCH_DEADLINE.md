@@ -176,3 +176,34 @@ only needs P. [WatchDecide](Rule30/WatchDecide.lean) proves the
 early stopping rule and [WatchBound](Rule30/WatchBound.lean) specializes
 it to the two checked trees, the raw row and the digit machine.
 Neither external replay is a premise of the Lean proof.
+
+## Reproducing the search
+
+A prefix of width w has up to sixteen successors at that precision.
+The [search](scripts/watch_ranks.cpp) forms the directed graph of these
+possibilities. A cycle charging a positive cost prevents a rank from
+decreasing as required. Such a cycle can be an artifact of forgotten
+high bits. The search splits affected prefixes, analyzes the new
+strongly connected components and repeats. For P it can discard
+cycles with no possible path to an odd word.
+
+The remaining constraints propagate backward from odd words. The
+search then tries to merge siblings while respecting all inequalities.
+These are search choices. The [source generator](scripts/watch_certificates.py)
+packages the two resulting functions and divides the checks into
+lemmas. The verifier checks every prefix even if the search considered
+it irrelevant.
+
+To reproduce the 38 generated files on Linux with GCC, allow about
+a gigabyte for the C++ graph and several minutes for the search.
+
+```sh
+out=$(mktemp -d)
+g++ -std=c++17 -O3 -Wall -Wextra scripts/watch_ranks.cpp -o "$out/search"
+(ulimit -s 65536 && "$out/search" "$out/p.tree" "$out/b.tree")
+python3 scripts/watch_certificates.py "$out/p.tree" "$out/b.tree" "$out"
+cmp Rule30/WatchTreePace.lean "$out/WatchTreePace.lean"
+diff -rq Rule30/WatchCertificate "$out/WatchCertificate"
+```
+
+Rebuilding from the checked-in Lean files skips the search entirely.
