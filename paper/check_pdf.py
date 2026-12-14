@@ -16,8 +16,8 @@ files = set(subprocess.check_output(
 pdf = pymupdf.open(root / "docs" / "rule30-computer.pdf")
 chapters = [page for level, _, page in pdf.get_toc() if level == 2]
 assert chapters == list(range(2, len(pdf) + 1)), "An extra page or a missing chapter"
-guide = {link["page"] for link in pdf[2].get_links() if "page" in link}
-assert guide == set(range(2, len(pdf))), "Check the links on the reading guide"
+guide = {link["page"] for idx in (2, 3) for link in pdf[idx].get_links() if "page" in link}
+assert guide == set(range(1, len(pdf))), "Check the links on the reading guide"
 
 sources, demos = set(), set()
 for n, page in enumerate(pdf, start=1):

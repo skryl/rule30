@@ -1,0 +1,194 @@
+\chapter{quick}{A STATIONARY REGISTER}{Eight ticks from one NAND to the next}
+At tick $8n$ inspect sites 1 to 5 in left-to-right order. Suppose they hold $q,q,A,B,C$ with $A=0$ whenever $q=0$. Set $u=\neg A\land\neg B\land C$. At tick $8n+8$ the first two cells agree again and hold
+\[
+                   q'=\neg(q\land u).
+\]
+The condition on the third site is restored. This is an induction invariant. It gives a gate every eight ticks for the entire future, with the evolving word providing $u$.
+
+\sectiontitle{Inside the eight ticks}
+Site 0 supplies the repeating clock \code{11111110}. Let $x$ pack the positive sites with site 1 as the low bit. One tick with clock bit $c$ sends
+\[
+ x\longmapsto ((2x)\mathbin{\mathrm{OR}}c)\mathbin{\mathrm{XOR}}
+                    (x\mathbin{\mathrm{OR}}\lfloor x/2\rfloor).
+\]
+The eight-tick map is injective. Every pass advances the rightmost occupied site by eight if one was present. For $R=B\lor C$ the intermediate readings at site 1 expose further logic.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+Offset & Site 1 & Interpretation\\
+\midrule
+0, 2 & $q$ & Current state\\
+1 & $\neg q$ & Complement\\
+3, 5 & $\neg q\land B$ & Enable $B$ when $q=0$\\
+4 & $q\land\neg(A\land R)$ & Inverted carry when $q=1$\\
+6 & $q\land(A\oplus R)$ & Sum when $q=1$\\
+7 & 0 & \code{000} at sites 0--2 exactly if $q'=0$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Choosing operands at launch}
+One preparation sets three inputs in independent cells. It gives $p=\neg(a\land b)$ at tick 24 and $\neg(p\land c)$ at tick 32. A second preparation uses any two-input function $g$ and literal inputs $a,b,c$ at sites 22, 23 and 5. It gives $g(a,b)$ at tick 64 and its NAND with $c$ at 72.
+
+\aside{\textbf{What repeats.} The clock and update law continue forever. Arranging independently chosen operands at every future visit is a separate problem.}
+
+\evidence{\growlab{quick\&t=8}{One pass}\quad\growlab{gate8\&t=72}{Choose a gate}\quad\notes{QUICK_CLOCK}{Clock and detector}\\
+\source{QuickProgram}{Program.reuse}\quad\source{QuickChain}{Chain.result}}
+
+\chapter{lifetime}{SIGNALS IN TIME}{A bit changes the timing forever}
+Temporal information is useful even when the next value is predetermined. Here a computed bit chooses the phase of a recurring signal. Two fixed patterns then tell us both when and what to read.
+
+\sectiontitle{Deliver a chosen Boolean result}
+Choose a distance $n\ge0$, a truth table and bits $a,b$ at sites $934+15n$ and $936+15n$. They are the only inputs to the table. The left and right tails have fixed periods 2,145 and 1. If the answer is $r$, at $D=4266+70n$ sites 7 and 9 both hold $r$. At $D+15k$ they both hold $x=r\oplus(k\bmod2)$.
+
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Sites & Pattern & Offset for $x=0$ & Offset for $x=1$\\
+\midrule
+1--7 & \code{0101011} & 13 & 5\\
+5--8 & \code{0100} & 14 & 1\\
+1--8 & \code{10110100} & absent & 1\\
+1--8 & \code{01010111} & 13 & absent\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first pattern gives a lamp with alternating gaps of 7 and 23 ticks. Changing site 7 at one epoch boundary changes the phase of that lamp at every subsequent epoch. The other copy at site 9 need not be changed.
+
+\sectiontitle{Read a NAND when either cue returns}
+The last two patterns also act as cues. At a cue, read site 8. A general interface allows an external command at that cell and yields its NAND with the previous bit at the next cue. In a separate autonomous preparation the complements of two independent operands $a,b$ occupy sites 9 and 10 of the initial row. No external command is required for this first NAND.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}ccrrrr@{}}
+\toprule
+$a$ & $b$ & First cue & Second cue & Gap & Answer at 8\\
+\midrule
+\rawinput cue-delays.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+At every later cue in this preparation, site 8 equals the complement of site 10. NAND now negates the bit. The \readat{sampler}{54-tick loop} takes a fresh physical sample instead.
+
+\evidence{\growlab{cues\&t=4}{Watch the cues}\quad\notes{QUICK_LIFETIME}{Lifetime signal}\quad\notes{QUICK_LIFETIME_INPUT}{Preload}\\
+\source{QuickLifetimeResult}{Active.forever}\quad\source{QuickLifetimeInput}{direct}}
+
+\chapter{sampler}{A REPEATING OPERATION}{A stationary NOR every 54 ticks}
+One input row runs this loop forever. The same cell supplies the next operand on every pass, and an eight-cell pattern announces the result. The only work done outside Rule 30 is reading those cells.
+
+\sectiontitle{An invariant with no final round}
+For $s=30+54k$ let $v_k$ be site 7 at tick $s$, with another copy at site 9. Let $w_k$ be site 10 at $s+19$. At offsets 22 and 24, site 7 holds
+\[
+               v_{k+1}=\neg(v_k\lor w_k).
+\]
+At offset 54 both sites 7 and 9 contain that answer, ready for the next round. The word \code{01010111} occurs on sites 1 through 8 at offsets 22 and 52 for a one, or only at offset 37 for a zero. This describes all 54 ticks, so the pattern itself is enough to recognize a pulse.
+
+
+\sectiontitle{Turn a stored zero into a one}
+Put three literal bits $p,q,r$ at sites 7, 12 and 31. The first two samples are $q$ and $r$ independently of $p$. For input \code{110} the first answer is zero. In a second copy change just that answer after tick 54.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrlcc@{}}
+\toprule
+Tick & Site & Read & Ordinary & Comparison\\
+\midrule
+\rawinput sampler-check.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+The first pulse in the comparison still reflects what happened before the change. The later pulse follows the replacement bit. The next operand is unchanged, so the difference at 108 depends on the stored result. No other intervention is needed to keep either loop running.
+
+\sectiontitle{What the proof leaves free}
+The construction allows an arbitrary finite suffix. The proof works with sets of possible 16-bit prefixes, allowing both values for each new cell that enters from the right. It guarantees the NOR law even when later samples depend on those incoming cells.
+
+\aside{\textbf{The open control problem.} The first two operands are literal input bits. The remaining sequence is the actual output of the evolving right word. A proof that this sequence supplies the commands of a specified unbounded computation would require another invariant.}
+
+\evidence{\growlab{sampler\&t=108}{Ordinary run}\quad\growlab{sampler\&flip=1\&t=108}{One change}\quad\notes{QUICK_SAMPLE}{Stationary sampler}\\
+\source{QuickLifetimeSampleInput}{compiler}\quad\source{QuickLifetimeSampleResult}{Program.pulses}}
+
+\chapter{mixer}{A PROGRAMMABLE ALARM}{Three commands and a lasting alarm}
+A useful halt signal can remember whether a condition has \emph{ever} become true. Three commands operate on the state of the register. Two together turn a stream of samples into such a signal.
+
+\sectiontitle{Three instructions on one clock}
+At $s=30+54k$ the bit $v$ lives at sites 7 and 9. On a sample command the second operand $u$ is site 10 at $s+19$. A detector watches sites 1 through 5 continuously.
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Command & State at $s+54$ & All reports in the 54-tick interval\\
+\midrule
+Sample & $\neg(v\lor u)$ & None\\
+Emit & $\neg v$ & \code{00001} at $+17$ for zero, \code{11000} at $+20$ for one\\
+Clear & 0 & None\\
+\bottomrule
+\end{tabular*}
+\end{center}
+One encoder takes any finite command list and three literal data bits at sites 7, 11 and 44. The two tails have periods 2,145 and 1. After the program a final clear leaves both detectors quiet forever. A separate encoder can repeat any chosen nonempty cycle on a program-dependent periodic supply.
+
+\sectiontitle{Remember the first true sample}
+Repeat Sample and Emit. Denote the register at $30+108k$ by $V_k$ and the next sample at $49+108k$ by $U_k$. NOR followed by negation gives
+\[
+          V_{k+1}=V_k\lor U_k .
+\]
+The pattern \code{00001} fires exactly at $101+108k$ when $V_{k+1}=1$. With a zero start, the first true sample starts an endless train of pulses. With no true sample this pattern stays absent. The proof covers every intervening tick.
+
+\sectiontitle{Thirty choices from one initial row}
+A verified finite row gives the first pulse at 3,233. For each $j$ from 0 to 28, changing a single initial site can instead produce the first pulse at $101+108j$. All thirty rows agree through the first sixteen positive sites and are blank beyond site 922.
+
+\aside{\textbf{What would make this a halt detector?} Show that some sample becomes true exactly when a known universal computation halts. The OR latch already handles remembering and reporting that event. Its later inputs come from the evolving word.}
+
+\evidence{\notes{QUICK_MIXER}{Command encoders}\quad\notes{QUICK_ARRIVAL}{Thirty inputs}\\
+\source{QuickMixerCode}{compile}\quad\source{QuickMixerInput}{alarm}\quad\source{QuickMixerDelay}{trigger}}
+
+\chapter{compare}{TWO UNBOUNDED INPUTS}{Compare two lengths with nine cells}
+A finite automaton can remember whether a pattern occurred. It cannot in general remember the length of one block and compare it to a later block. Rule 30 can do that on a fixed input format.
+
+\sectiontitle{Let two signals race}
+Begin on a period-101 background. One flipped bit marks the left input. A 31-cell patch marks the right input. Vary their distances in independent units of 4,141 and 606 cells. Call the two counts $k$ and $n$. The left signal moves one cell per tick. The right marker covers six cells in 41 ticks. The two units take equal time because $606\cdot41/6=4141$.
+
+Watch sites $-1$ through 7 continuously. The first listed word appears at tick $4141\min(k,n)$. Its identity gives the comparison. Four ticks later the same evolution puts the equality bit at site 3.
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lcrr@{}}
+\toprule
+Relation & Cells, left to right & Low site first & Equality bit\\
+\midrule
+$k<n$ & \code{010101011} & 426 & 0\\
+$k=n$ & \code{010111100} & 122 & 1\\
+$k>n$ & \code{110111100} & 123 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Why this goes beyond finite state}
+Write one left unit as $a$ and one right unit as $b$. Equality then recognizes $\{a^k b^k:k\ge0\}$ on ordered inputs. Suppose a one-pass scanner has $m$ states. Some two left lengths $i<j\le m$ leave it in the same state. Give both a separator and the same $j$ right units. It must give the same answer on both, although only the second input has equal lengths. The Lean theorem applies to the expanded physical input cells.
+
+\aside{\textbf{Use the answer in a computation.} For $k\le n$ a prepared receiver loads the equality bit as a count at tick $4141k+842$. Each 820-tick command then increments or resets a positive count, and can leave zero unchanged or start it at one. This is a nonregular decision followed by programmed arithmetic. Universal simulation remains a stronger goal.}
+
+\evidence{\growlab{junction\&t=4141}{Watch the race}\quad\growlab{eqcounter\&t=4983}{Start a counter}\quad\notes{JUNCTION}{Physical encoding}\\
+\source{JunctionLanguage}{noDFA}\quad\source{JunctionControl}{readback}}
+
+\chapter{decrement}{BINARY ARITHMETIC}{Subtract four times on the same digits}
+One of the difficulties in successive arithmetic operations is that the second borrow must act on an already modified number. Here each digit stays on one ray, the line with constant $j$ through sites $j+t$ at tick $t$. A register of any finite width can perform four consecutive subtractions of one with wraparound.
+
+\sectiontitle{Which step borrows?}
+Let $L$ be the number in the low two bits. Among four decrements exactly one needs to subtract from the higher part, namely step $L+1$. At ticks 100, 108, 116, 124 and 132 the low pair cycles. Its timing controls the borrow. With $L=3$ it reads \code{11}, \code{10}, \code{01}, \code{00}, \code{11}.
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}crlc@{}}
+\toprule
+Step & First read date & Six-bit value & Decimal\\
+\midrule
+0 & 552 & \code{000011} & 3\\
+1 & 558 & \code{000010} & 2\\
+2 & 570 & \code{000001} & 1\\
+3 & 582 & \code{000000} & 0\\
+4 & 594 & \code{111111} & 63\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\trial{Compact replay.}Digits 0 and 1 use rays 24 and $-125$. Digit $k+2$ uses ray $-829-500k$ and adds $324k$ to each listed date. The example therefore finishes at tick $594+3\cdot324=1566$. Its high digits use different dates.
+
+\trial{Whole rows.}A second preparation reads every bit of a number on the same row. Starting at slot zero, each next slot adds $2^{1024+500s}$ to the current slot $s$. The extra space lets the lower cells return to the same phase when a more distant digit is read. The cost grows extremely quickly.
+
+\aside{\textbf{Why four?} A fifth step may need a second borrow into the higher digits. The present proof arranges one such event. Extending the proof requires a mechanism that can handle further borrows on the changed register.}
+
+\evidence{\growlab{fourpass\&t=1566}{Step through the digits}\quad\notes{FOUR}{Two layouts}\\
+\source{FourStream}{stream}\quad\source{FourRows}{rows}\quad\source{FourLogic}{feedback}}

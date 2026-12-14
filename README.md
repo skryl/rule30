@@ -3,7 +3,7 @@
 **[Run the simulator](https://rule30.computer/)** ·
 **[Explore the circuits](https://rule30.computer/#circuits)** ·
 **[Watch the recording](https://rule30.computer/rule30-demo.mp4)** ·
-**[Whitepaper (56-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
+**[Whitepaper (94-page PDF)](https://rule30.computer/rule30-computer.pdf)** ·
 **[Offline lab (ZIP)](https://rule30.computer/rule30-lab.zip)**
 
 One row of black and white cells spells **RULE 30** in 56 instructions.
@@ -22,11 +22,27 @@ feeds the answer back into the row.
 The whitepaper opens with the [universality goal](https://rule30.computer/rule30-computer.pdf#page=2).
 Use its [reading guide](https://rule30.computer/rule30-computer.pdf#page=3)
 to jump to a gate, memory experiment or proof. The last four pages cover
-[proven limits](https://rule30.computer/rule30-computer.pdf#page=53),
-[five routes to universality](https://rule30.computer/rule30-computer.pdf#page=54)
-and the [remaining proof obligations](https://rule30.computer/rule30-computer.pdf#page=56).
+[proven limits](https://rule30.computer/rule30-computer.pdf#page=91),
+[five routes to universality](https://rule30.computer/rule30-computer.pdf#page=92)
+and the [remaining proof obligations](https://rule30.computer/rule30-computer.pdf#page=94).
 
 ## Latest findings
+
+**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=81).**
+A [2,270-tick loop](QUAD_SHUTTLE.md) stores a bit, resets every cell
+to its left, reloads the bit and uses it to control a NOR. The answer
+becomes the next stored bit. These steps repeat indefinitely. On the
+first choice, the circuit takes the complement of A or B according
+to the NOR of two other inputs. We still need to identify the later
+operands as logical records chosen by the computation.
+
+**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=82).**
+After one write and after three writes, the first 156 cells agree.
+The [same reader](WATCH_RAY.md) can tell the two histories apart.
+One run first reports at tick 60,083. The other stays silent forever.
+For any depth we can find and distinguish two histories that agree
+that far. We prepare the reader for the pair before the run. Getting
+the running machine to choose where to read remains open.
 
 **[Four answers come back after resets](https://rule30.computer/#circuits?demo=growth&mode=cascade&t=78336).**
 Start with `11`. A gate writes an answer, its flag resets, and a later

@@ -1,0 +1,307 @@
+\chapter{actions}{A PHYSICAL COUNTER}{Find a count inside the word}
+A word can keep growing while one part behaves like an integer counter. The key is to identify a block that can be added or removed without losing the rest of the word.
+
+\sectiontitle{Count the leading copies}
+Starting at site 1, count consecutive copies of \code{0100110} in increasing site order. The block has value 50 when the first bit is least significant. Let $B(x)=50+128x$. Each right word has a unique description $B^d(x)$ where $x$ does not start with another block. The count is $d$, the first payload site is $1+7d$, and the rest of the integer $x$ is the payload.
+
+One pass $W$ takes four ticks with left inputs 0, 1, 1, 1. The following cases govern the entire word.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Payload & Count & Action\\
+\midrule
+Even & Any & Keep all blocks and add zero to three more\\
+Odd & Positive & Consume one block and form a new payload\\
+Odd & Zero & Report \code{01} at sites 0 and 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Why the update is local}
+If $x$ is even, $W(B(x))=B(W(x))$. Moving this equality through the leading blocks leaves just $W(x)$ to inspect. The first 25 bits of the old payload determine the number of newly formed blocks. A finite check rules out four new blocks. If the payload is odd and a block is available, $W(B(x))$ begins with the seven-bit number 90, so exactly one block is consumed.
+
+The rightmost one in a nonempty word advances four places on each pass. The evolving payload therefore has room for further information even when the decoded count falls. The detector is silent at all earlier ticks before the first attempted subtraction from zero.
+
+\aside{\textbf{How much control is available?} The payload selects the update itself. Another finite construction can read a count in two possible states and supply the result to a NAND. A programmable branch that preserves two independently changing counters is still missing.}
+
+\evidence{\growlab{unary\&t=268}{Count the blocks}\quad\notes{WATCH_UNARY}{Decoding and update}\\
+\source{WatchCounter}{Edge.correct}\quad\source{WatchScale}{Edge.scale}\quad\source{WatchResume}{Policy.consume}}
+
+\chapter{scanner}{THE STATIONARY SCANNER}{The scanner and its memory}
+An ordinary scanner can return to the same control state without seeing the same data. This example gives a precise place to look for an earlier result in the inputs to the next gate.
+
+\sectiontitle{One pass in 2,634 ticks}
+The count starts at one with a marker at site 200. The input word begins at 202, low bit first. An ultimately periodic left side supplies the same controller at every pass. At offset 950 the actual cells 297 through 299 contain $a,b,c$. Two ticks later the three cells centered on 296 hold $1,0,a\land(b\lor c)$. One Rule 30 step now writes
+\[
+                   h=\neg\big(a\land(b\lor c)\big).
+\]
+
+The answer sets a counter. At offset 1,791 the zero indicator at 150 is $\neg h$. At 1,795 the neighborhood centered at 149 is $(0,1,\neg h)$, so both branches produce one. The scanner starts its next pass with count one and the current data word.
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}rlll@{}}
+\toprule
+Tick & Reading & Input zero & Diagnostic copy\\
+\midrule
+950 & Operands & \code{010} & \code{010}\\
+953 & Answer & 1 & $1\to0$\\
+1,791 & Zero indicator & 0 & 1\\
+1,796 & Restart & 1 & 1\\
+3,584 & Next operands & \code{010} & \code{101}\\
+3,587 & Next answer & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The copy changes only site 296 immediately after tick 953. It has the same restart signal, yet all three next operands change. This is a direct test of data coming back through the word.
+
+\sectiontitle{Choose twelve readings}
+Varying eighteen initial sites suffices to arrange every twelve-bit prefix. A packed search found all 4,096 witnesses by input 246,294. An independent replay checked 49,152 readings. A full Lean run assembled 256 groups of sixteen cases, proving every prefix and the detector behavior throughout the twelve passes. The general scanner theorem holds indefinitely. The choice of an arbitrary prefix is verified up to length twelve.
+
+\evidence{\growlab{scanraw\&flip=1\&t=3587}{Change the answer}\quad\growlab{scanner\&t=29927}{Set a target}\quad\notes{SCANNER_SEARCH}{Full certificate}\\
+\source{CompassScanner}{Live.gates}\quad\source{CompassChange}{influence}\quad\source{CompassPrefixes}{all\_programs}}
+
+\chapter{writing}{THE STATIONARY SCANNER}{Write a gate at a fixed station}
+The unmodified scanner evaluates the same local expression at every visit. A more general controller can tell the station to use the sample, negate it or write either constant instead.
+
+\sectiontitle{How a command enters the gate}
+Write $h=\neg(a\land(b\lor c))$ for the current sample. At entry the two sites $-656$ and $-657$ carry the complements of the replace flag $m$ and the bit $d$. At offset 952 the three sites 295 through 297 hold $(1-d,m,1-h)$. Applying Rule 30 gives the following four actions on the next tick.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lccll@{}}
+\toprule
+Instruction & $m$ & $d$ & Site 296 & Meaning\\
+\midrule
+\code{S} & 0 & 0 & $h$ & Use the sample\\
+\code{I} & 0 & 1 & $\neg h$ & Invert the sample\\
+\code{0} & 1 & 0 & 0 & Write zero\\
+\code{1} & 1 & 1 & 1 & Write one\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Two writes and a read}
+Fix an initial word of at most seven bits. Write $A$ and $B$ using the two constant commands. Then execute \code{S}. At ticks 953, 3,587 and 6,221 site 296 holds $A$, $B$ and a function of $A,B$ chosen by the initial word. The following are four examples.
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}rccccc@{}}
+\toprule
+Initial word & Operation & 00 & 01 & 10 & 11\\
+\midrule
+15 & NOR & 1 & 0 & 0 & 0\\
+3 & XOR & 0 & 1 & 1 & 0\\
+17 & NAND & 1 & 1 & 1 & 0\\
+78 & AND & 0 & 0 & 0 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the NAND row the program can append \code{I} to distinguish the answer from the earlier writes. One stationary pattern then occurs at tick 6,221 if either input is zero. On \code{11} the pattern never appears, even though both initial writes are ones.
+
+\aside{\textbf{Why this is a gate.} The same initial word works for all four assignments. Each input controls only its own command. The preparation never has to compute the requested two-bit function. The row supplies the interaction.}
+
+\evidence{\growlab{write\&t=8855}{Try the commands}\quad\growlab{writegate\&t=6221}{Build a gate}\quad\notes{COMPASS_WRITE}{All 16 words}\\
+\source{CompassProgram}{At.observe}\quad\source{CompassShort}{short\_active}\quad\source{CompassSilence}{reportsShort}}
+
+\chapter{chain}{THE STATIONARY SCANNER}{Two dependent gates at one site}
+Pick any two binary Boolean functions $G$ and $F$. We want $X=G(A,B)$ followed by $Y=F(X,C)$, with the actual bit $X$ serving as the next input. There are 256 choices of the two functions. The construction works on all eight assignments for each choice.
+
+\sectiontitle{The double NAND example}
+Choose the starting word 1,886,975 and inputs $A=B=C=1$. Watch site 296. The comparison changes just the intermediate answer $X$ at tick 6,221.
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rlll@{}}
+\toprule
+Tick & Instruction & Ordinary & Comparison\\
+\midrule
+953 & Write $A$ & 1 & 1\\
+3,587 & Write $B$ & 1 & 1\\
+6,221 & Compute NAND & 0 & $0\to1$\\
+8,855 & Write $C$ & 1 & 1\\
+11,489 & Compute NAND again & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+An ordinary alternative changes the third command from \code{S} to \code{I} at initialization. At tick 6,221 the entire infinite rows then agree everywhere except site 296. Taking $C=0$ instead makes the second NAND insensitive to that difference, as expected.
+
+\sectiontitle{How eight starting words cover 256 pairs}
+Each candidate word supplies a pair of basic functions. The compiler can independently copy, invert or replace any one of $A,B,C$. It can also invert either sample. The first sample already is the desired $G(A,B)$, with no intervening conversion. Lean checks that for each pair the second gate works with either possible value substituted for $X$, preserving the encoded $C$. An independent replay checked the ordinary input and both substitutions for all cases, $256\cdot8\cdot3=6144$ runs.
+
+\aside{\textbf{Exact final detection.} A trailing pair of commands labels the final answer. A fixed detector on sites $-4972$ through 296 fires if and only if the time is 11,489 and the result is one. On zero it stays silent forever. The input patch is finite on period-101 and blank tails. Extending this compiler to arbitrary circuit depth remains open.}
+
+\evidence{\growlab{gatepair\&t=11489}{Double NAND}\quad\growlab{gatepair\&flip=1\&t=11489}{Change the first answer}\quad\notes{SCANNER_CHAIN}{Eight words}\\
+\source{CompassCompiler}{compiler}\quad\source{CompassChain}{Valid.causal}\quad\source{CompassCompiler}{detected}}
+
+\chapter{quad}{A CYCLIC PROGRAM}{Eight instructions on a growing word}
+A stationary controller can repeat a list of instructions forever. The previous result determines whether the next instruction is sensitive to its data input. Unlike a fixed register pair, the rest of this word keeps growing.
+
+\sectiontitle{One 272-tick instruction}
+Let $P$ denote the preceding answer and $D$ the data bit at site 7. At a boundary the five cells at sites 1 through 5 are zero and site 6 holds $\neg P$. A command on the left supplies a gate. Eight ticks later site 1 holds the result. After another 264 ticks the five zeros are restored and site 6 holds the complement of that result.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}cllcll@{}}
+\toprule
+Digit & Command & Answer & Digit & Command & Answer\\
+\midrule
+0 & Clear & 0 & 4 & Invert & $\neg P$\\
+1 & Erase & $P\land\neg D$ & 5 & NAND & $\neg(P\land D)$\\
+2 & AND & $P\land D$ & 6 & Imply & $\neg P\lor D$\\
+3 & Keep & $P$ & 7 & Set & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Erase, AND, NAND and Imply depend on $D$ exactly when $P=1$. In particular, implication is a conditional copy of $D$. When $P=0$ it returns one. The next instruction sees the newly evolved value of $D$. No claim of independent inputs after the first visit is needed.
+
+\sectiontitle{Which cells can influence the result?}
+Initialize with flag one and data 19. Repeat implication. No cell to the right of 11 is initially occupied. At tick 4,080 forty particular sites between 42 and 2,701 hold one. Clearing any one of them in its own copy changes the first report time. The ordinary report at 24,208 moves to $272(17+i)$ for record index $i=0,\ldots,39$.
+
+
+\aside{\textbf{What this tells us.} Forty separate tests establish forty distinguishable delays. To use those locations as a memory we need a way to set and select the records during an ordinary computation. The next experiment records two independent values.}
+
+\evidence{\growlab{quadops\&t=4352}{Run all eight}\quad\growlab{quadlag\&flip=1\&t=15232}{Clear record 39}\quad\notes{QUAD_COMMAND}{Program}\\
+\source{Quad/CommandProgram}{computer}\quad\source{Quad/CommandLagTrace}{delayed}}
+
+\chapter{paired}{A CYCLIC PROGRAM}{Retrieve two bits after a reset}
+The previous flag alone cannot tell us which of four possible initial inputs we had. If a program resets the flag before using those inputs, the later gates must obtain information elsewhere.
+
+\sectiontitle{One bit after twelve intervening reads}
+Start with flag one. Implication copies the data bit $d$ at site 7 into the result at site 1. The next instruction sets the flag. At tick 544 site 537 holds $\neg d$. Twelve further data reads all yield one. Then at 3,808 site 7 recovers $\neg d$, which site 1 copies at 3,816. Changing just the record at 537 after tick 544 changes the later answer.
+
+\sectiontitle{Two bits and five gates}
+A longer program has 71 instructions. Only sites 7 and 8 vary between the four ordinary inputs. Site 1 holds $p$ at tick 8 and $q$ at tick 552. Each is followed by a reset. At tick 1,088 the flag is one, but $p$ and $q$ are present at sites 1,081 and 537 respectively. The original rightmost one was at 62.
+
+Let $A=\neg(p\land q)$, $B=p\to q$, $C=q\to p$ and $D=p\lor q$. The next table gives the five implication gates that retrieve and combine those values.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrccrc@{}}
+\toprule
+Index & Read tick & Flag & Site 7 & Answer tick & Site 1\\
+\midrule
+22 & 5,984 & 1 & $A$ & 5,992 & $A$\\
+36 & 9,792 & $A$ & $\neg p$ & 9,800 & $B$\\
+51 & 13,872 & $B$ & $q$ & 13,880 & $D$\\
+66 & 17,952 & $D$ & $p$ & 17,960 & $C$\\
+68 & 18,496 & $C$ & $\neg q$ & 18,504 & $A$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For example, $A\to\neg p$ equals $(p\land q)\lor\neg p$, which is $p\to q$. The last four operations use the preceding answer. Each has an ordinary input on which that answer matters.
+
+\aside{\textbf{Beyond one pass.} A final erase checks the last result. The controller starts the next cycle after 19,312 ticks. The five named functions are established on the first cycle. The entire data word changes before the second.}
+
+\evidence{\growlab{quadrecall\&t=3816}{One record}\quad\growlab{quadpair\&t=18504}{Two records}\quad\notes{QUAD_COMMAND_PAIR}{All inputs}\\
+\source{Quad/CommandRecall}{retained}\quad\source{Quad/CommandPairCause}{causal}}
+
+\chapter{fourreturns}{A CYCLIC PROGRAM}{Four answers come back after resets}
+Can the result of a gate survive the loss of its flag, return as data and cause the next write? A 290-instruction program demonstrates this four times in one cycle. The two inputs again occupy sites 7 and 8.
+
+\sectiontitle{Follow one answer all the way around}
+Set $A=\neg(p\land q)$, $B=p\to q$ and $C=q\to p$. The first joint answer $A$ occurs at site 1 at tick 5,992. A Set instruction resets the flag. A record farther out carries the old answer in complemented form. Site 7 eventually recovers $A$ and site 1 copies it eight ticks later. Keep and Invert instructions deliver it as the flag for the next implication.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrcrcrl@{}}
+\toprule
+Record tick & Site & Stored & Read tick & Site 7 & Gate tick & Answer\\
+\midrule
+7,616 & 1,625 & $\neg A$ & 15,776 & $A$ & 20,136 & $B$\\
+22,304 & 2,169 & $\neg B$ & 33,728 & $B$ & 37,816 & $A$\\
+40,256 & 2,441 & $A$ & 51,408 & $A$ & 57,400 & $C$\\
+60,384 & 2,985 & $C$ & 75,072 & $C$ & 78,072 & $A$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{A change that propagates through all four transfers}
+With $p=q=1$ clear only site 1,625 just after tick 7,616. The four partner operands are all zero in both runs. Each implication therefore negates its flag. The reads and the downstream gates all change.
+\begin{center}\input{quad-returns.tex}\end{center}
+{\small\color{graytext}Each group shows the four successive bits. The diagnostic changes only the first record directly. The last column reports the presence of the fixed detector pattern at tick 78,336.\par}
+
+\aside{\textbf{What remains.} Lean checks the ordinary trajectory for all four input pairs, the single altered trajectory and separate tests of each transfer. The program repeats every 78,880 ticks. A proof of the same four recoveries in every cycle would have to handle the changing data word.}
+
+\evidence{\growlab{cascade\&t=78336}{Trace the chain}\quad\growlab{cascade\&flip=1\&t=78336}{Clear a record}\quad\notes{QUAD_COMMAND_RELAY}{Complete table}\\
+\source{Quad/CommandRelayFinish}{unedited}\quad\source{Quad/CommandRelayAlarm}{different}}
+
+\chapter{shuttle}{REPEATED TRANSFERS}{A record chooses the next operand}
+The \readat{fourreturns}{four returns} operate deep inside growing data. A second layout makes a different tradeoff. Its records are nearby, and the law for storing, reloading and computing holds on \emph{every} visit.
+
+\sectiontitle{Two excursions per operation}
+Let $H$ be the bit at home, site 1. Choose positive integers $n,r$. First send $H$ to site $14n+1$. The whole region through site $14n$ resets to a fixed pattern. A return takes $n$ hops of 14 sites and 22 ticks each. Including the outward trip, $H$ is back home after $162(n+1)$ ticks.
+
+The second excursion meets a bit $D$ at $14r+2$. A NOR returns $\neg(H\lor D)$ to site 1. That answer becomes the next record. The operation costs $162(n+r+2)+1$ ticks. The data site can affect the answer exactly when $H=0$. Call this a writable transfer. With $H=1$ the result must be zero, permitting the next transfer to use its data.
+
+\sectiontitle{A computed choice}
+Alternate $(n,r)=(1,2)$ and $(3,4)$, taking 811 and 1,459 ticks. For a particular input with four independent bits $P,Q,A,B$, a first NOR produces $C=\neg(P\lor Q)$ at tick 767. Site 43 stores $C$ at 1,393 while all sites through 42 agree across all sixteen inputs. Site 1 reloads it at 1,459.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+First writable transfer & $C=0$ & $C=1$\\
+\midrule
+Operand & $A$ at 58, tick 2,181 & $B$ at 30, tick 3,036\\
+Home receives & $\neg A$ at 2,270 & $\neg B$ at 3,081\\
+Stored again & Site 15 at 2,572 & Site 43 at 3,663\\
+Home reloads & Tick 2,594 & Tick 3,729\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\aside{\textbf{What is selected?} Both gates run. $C$ selects the first one that can use its data. The two-stage transfer law holds for every cycle and arbitrary finite right words. The interpretation of its data as $A,B$ is specific to this first choice.}
+
+\evidence{\notes{QUAD_SHUTTLE}{Both transfers and all inputs}\quad\source{Quad/ShuttleOrbit}{stationary}\\
+\source{Quad/ShuttleRead}{autonomous}\quad\source{Quad/ShuttleRead}{select}}
+
+\chapter{deep}{GENERATED MEMORY}{How deep can a decision reach?}
+A fixed number of visible register bits can hide differences farther out in the row. We can now put a decision on those differences. For every requested depth $k$, two visits to the \readat{vault}{side storage loop} can agree throughout the first $k$ payload cells while a common physical reader still makes different decisions.
+
+
+\sectiontitle{Look beyond the common prefix}
+Repeat a fixed delay and a command with argument one. The working bits reset and the side bit alternates. Among $2^k+1$ consecutive visits at least two have identical first $k$ payload bits. Pigeonhole counting alone leaves a possibility that the complete payloads are identical, or that a reader can never see a difference.
+
+The proof rules out both possibilities. Agreement on too long a prefix at two visits would imply a spatial period extending through the next side-bit computation, contradicting its alternation. A right-moving reader observes pairs $(x_0,x_0\lor x_1)$. Agreement of these pairs for too many ticks would force that same forbidden prefix agreement after further visits. Thus there is a first different pair. Its depth $n$ satisfies $k\le 2n+1$.
+
+\sectiontitle{A concrete decision}
+Visit 1 and visit 3 agree on 156 cells. This includes both registers and the side bit. The preparation brings both stores to the same reader starting at 23,554. Only the warm-up duration differs in the table below.
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Reading & Visit 1 & Visit 3\\
+\midrule
+Store complete & 748 & 2,244\\
+Side bit at 23,601 & 1 & 1\\
+Sites 23,678 and 23,679 & \code{00} at 871 & \code{01} at 2,367\\
+Register at 23,616 & 0 at 1,052 & 1 at 2,548\\
+Stationary \code{01} & First at 60,083 & Silent forever\\
+\bottomrule
+\end{tabular*}
+\end{center}
+A separate 614-tick continuation transfers the loaded high bit back to the side cell and restores the common 42-cell word. The next storage commands can start from this new result.
+
+\aside{\textbf{The quantifier matters.} For every pair of different visits we can prepare one reader that works for either payload. The proof uses their common history in that preparation. We still need one reader that can choose how deep to go while it runs.}
+
+\evidence{\notes{WATCH_RAY}{Scan, load and rewrite}\quad\source{WatchRayCompare}{separate}\\
+\source{WatchRayLong}{arbitrarily\_far}\quad\source{WatchRayStore}{written}}
+
+\chapter{simultaneous}{READING A GROWING RECORD}{Many old answers on one row}
+Could a single row display every answer we have selected up to now? A sparse schedule makes this possible. The newest answer stays at the station and each older answer occupies its own cell to the right.
+
+
+\sectiontitle{Choose the visits}
+Use the \readat{scanner}{2,634-tick scanner}. Let the initial word be blank strictly beyond $r$. Set $v_0=0$, $T_i=2634v_i$ and
+\[
+           v_{i+1}=v_i+2^{\,r+T_i+4097}.
+\]
+Denote by $b_i$ the answer at site 296 at tick $T_i+953$. At the checkpoint for visit $k$, let $d_i=T_k-T_i$. For every $i\le k$ the following two readings hold together.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrl@{}}
+\toprule
+Tick & Site & Reading\\
+\midrule
+$T_k+953$ & $296+d_i$ & Old answer $b_i$\\
+$T_k+1791$ & $150+d_i$ & Its zero indicator $\neg b_i$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The increasing delays reproduce a half-row in the right-moving frame. Cell agreement within the needed dependency cones carries the old answers and their following computations to the new positions. The cones for distinct records are disjoint. Replacing all the answer cells at once, with any values, makes the corresponding zero tests give exactly their complements.
+
+\sectiontitle{Two different guarantees}
+\trial{Write a chosen finite list.}For any finite list of bits prepare a row that writes them at the designated visits. Intervening visits use the sample instruction. All lists use the same period-101 and blank tails. The first gap alone is at least $2^{4299}$ passes, so direct simulation is impractical.
+
+\trial{Watch one orbit indefinitely.}Fix one input and a program. Every checkpoint on the same orbit has all the previous selected results available simultaneously. The results now come from the running program itself.
+
+\aside{\textbf{Storage versus retrieval.} The theorem tells an outside observer exactly where to read. It does not yet provide the running program with an instruction that chooses an arbitrary earlier result and brings it back to the station.}
+
+\evidence{\notes{COMPASS_PARALLEL}{Positions and induction}\quad\source{CompassParallel}{many}\quad\source{CompassParallel}{growing}\\
+\source{CompassParallel}{copied}\quad\source{CompassParallel}{parallel}}

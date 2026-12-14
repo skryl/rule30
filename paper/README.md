@@ -10,12 +10,19 @@ make whitepaper
 
 The [paper](https://rule30.computer/rule30-computer.pdf) starts with the
 [goal and reading guide](https://rule30.computer/rule30-computer.pdf#page=2).
-The source follows the same order. `computer.tex` sets the proof revision
-and layout. `guide.tex` introduces the question. `programs.tex`,
-`signals.tex`, `memory.tex`, `rewrites.tex`, `control.tex`, `returns.tex`,
-`growth.tex`, `expansion.tex` and `watched.tex` group the
-constructions by function. `paths.tex` closes with design limits, five
-research paths and the proof obligations they share.
+In `computer.tex` the proof revision pins every source link and the
+chapter order determines the page numbers. `guide.tex` introduces
+the target and provides a two-page directory.
+
+| Part | Source files |
+| --- | --- |
+| Programs and finite control | `programs.tex`, `states.tex` |
+| Signals and feedback | `signals.tex`, `travel.tex` |
+| Memory and writes | `memory.tex`, `rewrites.tex`, `routing.tex` |
+| Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex` |
+| Growing storage | `growth.tex`, `expansion.tex`, `watched.tex`, `stations.tex` |
+| Scans and transformations | `scans.tex` |
+| Five routes and shared proof obligations | `paths.tex` |
 
 Each chapter starts a page. A chapter ID links its entry in the guide to
 the text regardless of page order. The figure generator `traces.mjs`
@@ -24,6 +31,8 @@ includes the returning pair, three sweeps, computed enable, gated edge,
 stationary readouts and all seven passes of the growing word. It also
 checks the new pairs, the returning seven-cell reader, the first write,
 the moving marker and the hexadecimal detector on both outcomes.
+Additional traces check the four-state register, readback after a reset,
+stationary samples and the timing of stored decisions.
 To check the finished PDF's outline, internal links,
 page numbers and source paths locally, install PyMuPDF and run
 `python3 paper/check_pdf.py` from a checkout containing the pinned revision.

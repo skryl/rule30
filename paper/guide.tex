@@ -9,12 +9,12 @@
 \begin{center}\input{cover.tex}\end{center}
 {\small\color{graytext}The 56-instruction program that prints \code{RULE 30}, ticks 116--151. Time runs down. Purple marks the command and green follows the data. Every square is a cell from the same run.\par}
 \sectiontitle{What works now}
-The two-bit register runs all 16 Boolean gates. A separate compiler evaluates any finite Boolean formula. Other layouts count, test integer polynomials and use a written bit as a memory address.
+One register runs all 16 Boolean gates. A second runs \readat{dfa}{any four-state automaton}. Other layouts evaluate Boolean formulas, compare unbounded lengths and use a written bit as a memory address.
 
-A \readat{watch}{growing word} now has an exact stop test. A bit can leave the initial patch, return and decide whether the detector \readat{exit}{fires at tick 108 or stays silent forever}. The word follows one fixed rewrite rule. Finding a way to run arbitrary programs on growing memory remains open.
+A \readat{watch}{growing word} has an exact stop test. A \readat{shuttle}{stored bit can direct later gates} indefinitely. A separate \readat{deep}{reader can reach deeper data} when prepared for a pair of histories. We still need one program to choose and reuse its growing storage through arbitrarily many steps.
 
 \sectiontitle{Where to start}
-For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{retain}{follow a write across visits}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
+For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
 
 The paper closes with five possible routes. We could \readat{tags}{rewrite a queue}, \readat{counters}{operate two counters or search for solutions to an equation}, or \readat{finish}{program a diagonal tape or bring an old value back to a controller}. A proof along any one route would suffice.
 
@@ -61,11 +61,10 @@ The simulation and pass theorems already turn these obligations into a halting e
 \evidence{\source{Simulation}{Simulation.correct}\quad\source{Plan/Pass}{Construction.correct}\quad
 \href{https://arxiv.org/abs/0906.3248}{Cook on Rule 110}}
 
-\chapter{guide}{CONTENTS}{A guide to the constructions}
-Choose a chapter to open it. Each proof applies to a particular layout. Combining circuits requires checking their physical cells, timing and backgrounds at the handoff.
-
-\begingroup
-\setlength{\parskip}{1.15pt}
+\chapter{guide}{CONTENTS \quad / \quad 1 OF 2}{Programs, signals and memory}
+Select a chapter to open it. The \readat{guide2}{next page} covers timing, growing words, the limits of control and the routes to universality.
+\par\begingroup
+\setlength{\parskip}{2.2pt}
 \small
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{I\quad Programs and finite control}
@@ -77,7 +76,9 @@ Choose a chapter to open it. Each proof applies to a particular layout. Combinin
 \jump{09}{A three-state automaton}
 \jump{16}{Any finite Boolean formula}
 \jump{formulas}{Repeating answers and control}
-
+\jump{duet}{Write both registers at once}
+\jump{dfa}{A four-state automaton}
+\jump{feedback4}{Repeating control and a fixed alarm}
 \topic{II\quad Signals and feedback}
 \jump{transport}{Moving, copying and reading bits}
 \jump{gates}{Toffoli, pulses and rolling memory}
@@ -86,7 +87,14 @@ Choose a chapter to open it. Each proof applies to a particular layout. Combinin
 \jump{08}{A bit that returns indefinitely}
 \jump{crossing}{Reading a rewritten command}
 \jump{nor}{NOR commands and stored edits}
-
+\jump{front}{A moving instruction and its input}
+\jump{travel}{Two cells feed each other}
+\jump{streams}{Choose a speed, then repeat}
+\jump{vault}{A bit outside the reset word}
+\jump{journey}{Return to one physical address}
+\jump{lasting}{What one initial cell can do}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
 \topic{III\quad Memory and writes}
 \jump{14}{Two gates share a register}
 \jump{coupled}{Sequencing and arithmetic}
@@ -99,8 +107,32 @@ Choose a chapter to open it. Each proof applies to a particular layout. Combinin
 \jump{sweeps}{Three sweeps over one vector}
 \jump{enable}{Compute a gate's enable bit}
 \jump{echo}{A NAND selects the next pair}
-\end{minipage}\hfill
-\begin{minipage}[t]{.48\linewidth}
+\jump{live}{The first read selects the next}
+\jump{targets}{Write into a moving target}
+\jump{ribbon}{A distant bit controls a reversible gate}
+\jump{record}{Two stored answers meet}
+\jump{reach}{A bit returns across a long delay}
+\topic{Continue reading}
+\jump{guide2}{Timing and growing storage}
+\jump{coverage}{What one orbit can supply}
+\jump{finish}{The remaining obligations}
+\end{minipage}
+\endgroup
+
+\sectiontitle{How to read the evidence}
+An ordinary run begins with the specified row and uses the same update everywhere. A \textbf{diagnostic copy} changes one or more named cells at a chosen tick. Comparing the copies tests which later values depended on that write. Any universality construction must produce its own writes.
+
+Each page links to a proof, derivation or replay. Search programs find candidates. Lean checks the finite identities and the induction steps that justify claims about all future ticks.
+
+\evidence{Source revision \proofpin\quad\href{\repo/blob/\rev/tests/Audit.lean}{Theorem audit}\quad
+\href{\repo/blob/main/paper/README.md}{Build instructions}}
+
+\chapter{guide2}{CONTENTS \quad / \quad 2 OF 2}{From timing to unbounded storage}
+The \readat{guide}{first page of the guide} covers programs and circuits. Here the question is whether the same input can keep working as the computation grows.
+\par\begingroup
+\setlength{\parskip}{2.2pt}
+\small
+\noindent\begin{minipage}[t]{.49\linewidth}
 \topic{IV\quad Timing and arithmetic}
 \jump{10}{An integer in a position}
 \jump{11}{Zero tests and addition}
@@ -112,7 +144,12 @@ Choose a chapter to open it. Each proof applies to a particular layout. Combinin
 \jump{roundtrip}{Signals that turn and return}
 \jump{capture}{Capture a generated match}
 \jump{sensor}{Branch and read the input again}
-
+\jump{quick}{Eight ticks between NAND gates}
+\jump{lifetime}{One bit changes the timing forever}
+\jump{sampler}{A stationary NOR every 54 ticks}
+\jump{mixer}{Three commands and a lasting alarm}
+\jump{compare}{Compare two unbounded lengths}
+\jump{decrement}{Reusing a count for subtraction}
 \topic{V\quad Growing storage}
 \jump{17}{An unbounded sequence of digits}
 \jump{depth}{A carry changes two decisions}
@@ -121,14 +158,34 @@ Choose a chapter to open it. Each proof applies to a particular layout. Combinin
 \jump{append}{Allocation and parallel rereading}
 \jump{array}{Old gates beside new pairs}
 \jump{transducer}{The diagonal tape}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\topic{V\quad Growing storage, continued}
 \jump{stock}{A word that grows on each scan}
 \jump{edge}{Choose a new block with a gate}
 \jump{boundary}{Read a moving boundary}
 \jump{fresh}{First writes and later decisions}
 \jump{watch}{A stop test with no deadline}
 \jump{exit}{A report at 108 or never}
-
-\topic{VI\quad Paths to universality}
+\jump{actions}{Give a word a control program}
+\jump{scanner}{The scanner and its memory}
+\jump{writing}{Write a gate at a fixed station}
+\jump{chain}{Two dependent gates at one site}
+\jump{quad}{Eight instructions on a growing word}
+\jump{paired}{Retrieve two bits after a reset}
+\jump{fourreturns}{Four answers come back after resets}
+\jump{shuttle}{A record chooses the next operand}
+\jump{deep}{A decision from arbitrarily deep data}
+\jump{simultaneous}{Many answers at once}
+\topic{VI\quad Scans and transformations}
+\jump{rings}{Programmable scans and addition}
+\jump{twin}{Three writes at one address}
+\jump{relaychain}{One gate writes the next command}
+\jump{classify}{Which actions can controls express?}
+\jump{coverage}{What can one orbit supply?}
+\jump{periods}{How quickly can periods double?}
+\jump{cost}{How much space does coverage take?}
+\topic{VII\quad Paths to universality}
 \jump{limits}{Which shortcuts are ruled out?}
 \jump{tags}{Cyclic tags and the next pass}
 \jump{counters}{Counters and arithmetic search}
@@ -136,10 +193,12 @@ Choose a chapter to open it. Each proof applies to a particular layout. Combinin
 \end{minipage}
 \endgroup
 
-\sectiontitle{How to read the evidence}
-An ordinary run begins with the specified row and uses the same update everywhere. A \textbf{diagnostic copy} changes one or more named cells at a chosen tick. Comparing the copies tests which later values depended on that write. Any universality construction must produce its own writes.
+\sectiontitle{Three questions to ask about a circuit}
+\trial{Who chooses the operation?}Some programs read commands laid out in advance. Other circuits make a choice from the current state. Look for decisions that can change their own future inputs.
 
-Each page links to a proof, derivation or replay. Search programs find candidates. Lean checks the finite identities and the induction steps that justify claims about all future ticks.
+\trial{Where is the old result?}A written bit can remain detectable forever on a moving ray. A computation needs to bring it within reach of another operation.
 
-\evidence{Source revision \proofpin\quad\href{\repo/blob/\rev/tests/Audit.lean}{Theorem audit}\quad
-\href{\repo/blob/main/paper/README.md}{Build instructions}}
+\trial{How often can that happen?}A proof for an arbitrary number of prearranged operations need not give a single input that can continue without a prearranged stopping time.
+
+\evidence{\readat{goal}{Proof standard}\quad\href{\site\#circuits}{Circuit directory}\quad
+\href{\site\#proof}{Live checklist}\quad\readat{guide}{First contents page}}

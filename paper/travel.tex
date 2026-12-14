@@ -1,0 +1,163 @@
+\chapter{front}{MOVING GATES}{When a result becomes an input}
+Writing one answer in unboundedly many places is a useful first test of a wire. The stronger test is to make the next gate use what has just been written.
+
+\sectiontitle{First arrival on untouched background}
+In the traveling NAND construction, two cells supply $X$ and $Y$. If $R_t(j)$ denotes the cell at site $j$ at tick $t$, then for every $n\ge 0$,
+\[
+  R_{1990+390n}(-522-96n)=\neg(X\land Y).
+\]
+At every earlier tick the indicated site and every site to its left agree with the unmodified periodic background. The background bit would be zero at the instant of arrival. A one therefore makes the arrival visible. A zero leaves the site in its expected state. The infinite sequence carries just one answer.
+
+\sectiontitle{A chain of new answers}
+A different layout takes two ones at sites $-17$ and $-20$. Their NAND gives the starting bit $v_0=0$. At tick $1943+1950n$ read $v_n$ at $j=-513-518n$ and a second bit $b_n$ at $j-2$. After 780 ticks site $j-211$ holds their OR. After a further 1,170 ticks site $j-518$ holds its complement,
+\[
+  v_{n+1}=\neg(v_n\lor b_n).
+\]
+This site and tick coincide with the next gate's first input. No decoder has to carry an answer between successive gates.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrcccc@{}}
+\toprule
+Tick & Site $j$ & $v_n$ & Incoming $b_n$ & OR & Next state\\
+\midrule
+\rawinput front-nor.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+The incoming bits in this run spell \code{00101}. A finite program can select a finite sequence. A periodic controller can also repeat a suitable sequence forever. In either case, the gate carries one bit of working state.
+
+\aside{\textbf{Test the connection.} Change the first NAND input from one to zero. The first state becomes one. Compare where the two runs differ, then find the first incoming bit that forces both outputs to zero.}
+
+\evidence{\growlab{front\&t=1990}{First arrival}\quad\growlab{frontnor\&t=11693}{Run the NOR chain}\quad\notes{TRAVELING_NOR}{Reproduce}\\
+\source{FrontAbsolute}{Gate.new\_site}\quad\source{PulseComputer}{Launch.feedback}}
+
+\chapter{travel}{MOVING GATES}{Two cells feed each other}
+The preceding NOR chain has an input stream and one bit of history. A traveling pair gives the next gate two bits of history. The first output is the new answer. The second saves one of its inputs for the following operation.
+
+\sectiontitle{The rule in register coordinates}
+At launch choose two bits at sites 175 and 177. After 687 ticks the bits occupy sites 0 and 34. Call them $X$ and $Y$. The NAND command N performs
+\[
+                  (X,Y)\longmapsto(\neg(X\land Y),X).
+\]
+After $n$ such commands read the two cells at tick $687+1560n$, starting at $-403n$ and offset by 34. The control site lies 29 places to the left of $X$.
+
+\begin{center}\input{travel-strip.tex}\end{center}
+{\small\color{graytext}The pair from input \code{11}. The two highlighted cells in each 35-cell window are the actual registers. Each row starts at the site listed on the left. The intermediate 1,559 ticks are omitted.\par}
+
+\sectiontitle{Where the history matters}
+From \code{11} the first NAND produces zero. Saving the old $X$ gives \code{01}. The next NAND produces one and saves zero, so the result is \code{10}. One more operation restores \code{11}. The first zero enters two gates, first in $X$ and then in $Y$. The same three states continue around the cycle.
+
+A second command T maps $(X,Y)$ to $(X,\neg Y)$. It takes 195 ticks and moves both cells 48 places left. A finite script of N and T therefore has a predictable timetable. The particular infinite NAND loop uses a repeating supply. It never asks a person to reinsert the two data bits.
+
+\aside{\textbf{Compare the two-register machines.} The \readat{duet}{uniform compiler} can implement any map on the pair. Here the simpler transfer makes it easy to see exactly when an old $X$ becomes the second input. Neither construction alone permits an unbounded number of registers.}
+
+\evidence{\growlab{travelpair\&t=5367}{Follow three NANDs}\quad\notes{TRAVELING_PAIR}{Timings and inputs}\\
+\source{PairComputer}{Launch.orbit}\quad\source{PairComputer}{Launch.feedback}}
+
+\chapter{streams}{MOVING GATES}{A countdown computes NAND}
+A value can control how quickly a computation proceeds. Give a row of blocks a fixed time to disappear, then ask whether any remain. A change in speed can answer a Boolean question.
+
+\sectiontitle{One instruction}
+Let $h$ be the incoming bit at site $x+2$. Put the complement of the command bit $m$ at $x$. A depth $d\ge5$ specifies the number of 15-cell blocks. Each is the low-bit-first encoding of 16,332. Write $y=x-(15d+5)$. The blocks start at $y+1$ and reach $x-5$.
+
+At tick $36d$ within the instruction a count of at least two remains exactly when $h=m=1$. In the other three cases the count is zero. Sites $y+3$ and $y+5$ hold AND and NAND respectively. Thirty ticks later the full input condition has returned, with the new bit $h'=\neg(h\land m)$ at $y+2$. This restores everything needed by the next instruction, even if its depth changes.
+
+\sectiontitle{Six visits on a single orbit}
+Choose $d=5$, $m=1$ and $h=1$. The register moves 80 sites left every 210 ticks. Since NAND with one is negation, the bit alternates.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrcccr@{}}
+\toprule
+Tick & Register & Input & Blocks at $+180$ & New bit & Arrival\\
+\midrule
+\rawinput speed-rounds.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+Changing the register just after tick 420 changes the speed. The two runs now give opposite answers forever under this repeating command. A command with $m=0$ would force both outputs to one.
+
+\aside{\textbf{Where the supply comes from.} The controller equations for a whole cycle are solved together. Moving outward along the left input requires only a finite state, so the supply eventually repeats. A chosen nonempty cycle has one fixed left background, independent of how many rounds we inspect.}
+
+\evidence{\growlab{speednand\&t=630}{Change the speed}\quad\notes{WATCH_RELAY}{One instruction}\quad\notes{WATCH_RELAY_CYCLE}{Periodic supply}\\
+\source{WatchRelayRepeat}{registers}\quad\source{WatchRelayEffect}{decisive}}
+
+\chapter{vault}{STORAGE THROUGH RESET}{A bit outside the reset word}
+If the visible register is identical after every operation, can a previous answer still affect the next one? Yes. At an instruction boundary all 42 cells of the register code have returned to the same pattern. Five sites beyond that code a cell $H$ still holds a bit. The next instruction uses it.
+
+\sectiontitle{Read, use and replace}
+Place the origin at $x$. The two live bits at $x+4$ and $x+36$ encode the number 2. Read $H$ at $x+47$. The command has a delay $d\ge0$ and an argument $b$. Set
+\[
+ k=8d+2(1-b),\qquad y=x-12k.
+\]
+Each 30-tick increment moves the code 12 cells left. After $j$ increments the live pair encodes $(2+j)\bmod 4$. After $k$ increments the high bit at $y+36$ is exactly $b$. The original side bit has survived this whole wait.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrl@{}}
+\toprule
+Elapsed ticks & Site & Reading\\
+\midrule
+$30k+224$ & $y-36$ & $H\land b$\\
+$30k+374$ & $y-96$ & Same answer after five increments\\
+$30k+748$ & $y-260,\ y-228$ & Reset pair $0,1$\\
+$30k+748$ & $y-217$ & Replacement $H'=\neg(H\land b)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The next origin is $y-264$. This puts $H'$ at precisely its required offset of 47. Any finite list of these commands works, and a fixed nonempty list can repeat forever.
+
+\sectiontitle{Change one intermediate product}
+Start with $H=0$ and repeat \code{01}, the command with no wait and $b=1$. The comparison changes only site $-300$ just after tick 972. The live register code in these windows is identical across the two runs.
+\begin{center}\input{vault-strip.tex}\end{center}
+{\small\color{graytext}The three marked cells give the two registers and $H$. The last column gives $H$ on the ordinary and altered runs, in that order. The product changes every later stored bit in this loop.\par}
+
+\evidence{\growlab{vault\&t=1496}{Inspect both registers}\quad\notes{WATCH_VAULT}{Side storage}\\
+\source{WatchVaultCycle}{recurring}\quad\source{WatchVaultDecisive}{decisive}}
+
+\chapter{journey}{RETURNING DATA}{Return to one physical address}
+A moving register needs a clock and a position to find its next input. Here the address stays fixed. Start with a bit $b$ at site 149. All control lies strictly to the left. The instruction works with any choice of cells to the right.
+
+\sectiontitle{Go out, recover the bit and return}
+Choose a distance $n\ge0$. A moving signal encodes the bit by the location of a marker. For $b=0$ a counter reaches two, and for $b=1$ it reaches one. The same continuation takes each count up by $n$ and then down by $n$. The extra motion sets the distance to the intermediate gate.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrl@{}}
+\toprule
+Elapsed ticks & Site & Data\\
+\midrule
+$1769+820n$ & $-121+82n$ & Complement of $b$\\
+$4079+1050n$ & $109+105n$ & Center of $(1,0,\neg b)$\\
+$4080+1050n$ & $109+105n$ & Original bit $b$\\
+$6939+2020n$ & $149$ & Center of $(d\oplus m,m,b)$\\
+$6940+2020n$ & $149$ & Updated bit\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At the first gate, $1\oplus(0\lor\neg b)=b$. At the second, the left two cells specify an operation. For $m=1$ the right input is ignored and the result is $d$. For $m=0$ the result is $b\oplus d$. These are all four Boolean functions on one bit.
+
+\sectiontitle{Invert, then copy}
+Use the two instructions \code{0I/1S} on input one. First, distance zero and inversion give zero at site 149 at tick 6,940. Then distance one takes that zero through a gate at site 214 at tick 12,070. The copy command returns zero to 149 at tick 15,900. Run the same preparation with only the input changed and both returned values reverse.
+
+\aside{\textbf{What composes.} The proof restores the exact entry condition of the next instruction after each return. This permits any finite sequence of distances and operations. A controller that selects its own future destinations from returned data would be a further advance.}
+
+\evidence{\growlab{journey\&t=12070}{Follow the second trip}\quad\notes{COMPASS_TRIP}{Initial row and timeline}\\
+\source{CompassTrip}{Active.gate}\quad\source{CompassStation}{Station.step}\quad\source{CompassStation}{Station.signal}}
+
+\chapter{lasting}{LASTING INFLUENCE}{Where can we find an old bit?}
+Suppose two initial rows differ at exactly one cell. A difference that keeps traveling out of reach is of limited use. Here the difference recurs within a bounded wait along a known line. We can build a gate that uses it after an arbitrarily long delay.
+
+\sectiontitle{Two orbits with a common sampling clock}
+Put the input at 202, with the prescribed periodic patterns of period 101 on either side. At every $k\ge0$ sample site $202+k$ at tick $4+10k$. The two rows below give the first 48 measurements. The bottom line marks where the observed bit is a copy or the complement of the input.
+\begin{center}\input{phase-trace.tex}\end{center}
+{\small\color{graytext}Each column is one sample. Green marks a copy, purple marks a complement, and pale cells show no difference. Every twelve consecutive columns, including overlapping windows, contain both colors.\par}
+
+\sectiontitle{Why the observation holds forever}
+The bit-zero row equals the bit-one row advanced by ten ticks and shifted one site left. Thus the two sample sequences differ by one sample. The local marker starts with \code{10001}. If the next three cells are $a,b,c$, the observed bit four ticks later is $a$ for $b=1$ and $c$ for $b=0$.
+
+A finite proof keeps all possible neighborhoods after each tick, allowing both choices for any fresh incoming cell. Restricting this set to a run of ones makes it empty after three samples. A run of zeros is impossible after eleven samples. So a difference between successive samples occurs in every ten comparisons, and both changes of direction occur in every twelve.
+
+\sectiontitle{Arrange a late return}
+In a second construction the left preparation is common to both input values. For any minimum $m$ there is a suitable $n$ between $m$ and $m+11$. The selected signal reaches site 150 at tick $1944+2020n$. One tick later, site 149 gives the chosen copy, complement or constant. For example, $m=4$ permits $n=6$, so the gate acts at tick 14,065.
+
+\aside{\textbf{The distinction.} The first pair of fixed rows gives observations forever. The late gate uses a preparation chosen for its delay. Recovering an arbitrary sequence of independently written bits would require a stronger construction.}
+
+\evidence{\growlab{lasting\&word=48\&t=474}{Compare both orbits}\quad\notes{COMPASS_PHASE}{Patterns and proof}\\
+\source{CompassPhase}{polarity}\quad\source{CompassSingle}{read\_late}}

@@ -7,20 +7,20 @@ no deadline. Lean proves that Rule 30 simulates this machine on every
 input. What we have yet to show is that this or another such machine
 can simulate a **universal** source.
 
-**Next test for feedback.** The [four transfers](QUAD_COMMAND_RELAY.md)
-are a concrete test of the invariant we want. Write an answer, reset
-the flag, recover the answer and use it in the next gate. Derive a
-condition on the entire word before the first write that implies the
-same condition after every transfer. The condition must track old
-records that the computation will still need. The program already
-repeats, but the proof of those particular transfers ends in cycle one.
+**Next test for feedback.** The [2,270-tick loop](QUAD_SHUTTLE.md)
+now proves a store, reset, reload and NOR on every visit. The answer
+becomes the next stored decision. On the first selection we can name
+the logical operands. Later visits still take their data from raw cells
+of the evolving row. Track which logical records those cells represent
+and show that an update preserves the other records on every cycle.
 
-In parallel, [one stored bit](WATCH_VAULT.md) survives a reset of
-both working registers indefinitely. The [54-tick sampler](QUICK_SAMPLE.md)
-executes a NOR every round and takes a new physical operand. Neither
-result supplies a growing set of independently writable addresses.
-Unbounded access and data-dependent selection must hold together on
-one trajectory to support this route.
+The [four transfers](QUAD_COMMAND_RELAY.md) test preservation in
+initially blank space. A different [reader](WATCH_RAY.md) distinguishes
+generated records even when they agree to any prescribed finite depth.
+Its preparation depends on the pair of histories. Can a stored decision
+choose how far to scan, then restore the reader to use the result again?
+A proof would need a common representation for that reader, its control
+and all the records that a later instruction might use.
 
 **A fixed controller and a growing register.** All four-state
 [finite automata](DUET_CLOCK.md) have the same action clock and
@@ -164,7 +164,7 @@ store.
 Our primary target is one complete pass over a cyclic tag tape.
 A pass can rebuild the queue from left to right. The active phase,
 the distinction between zero and padding, and every marked event must
-survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=54)
+survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=92)
 describes this route and four alternatives.
 
 | Part of the argument | Status |

@@ -239,3 +239,153 @@ for(let r=0;r<4;r++){
 }
 bytes.push("\\end{tikzpicture}");
 out("watch-bytes",bytes);
+
+// Read both cells of the same 42-site payload before each new action.
+{
+  const machine=trial("dfa");
+  const other=storageRun(null,{mode:"dfa",word:"00100"});
+  const observations=machine.events.slice(1);
+  assert.deepEqual(observations.map(e=>+e.value),[0,0,0,1,2,3,1]);
+  assert.deepEqual(observations.map(e=>e.tick),Array.from({length:7},(_,i)=>150+3040*i));
+  for(const [j,e] of observations.entries()){
+    assert.equal(e.site,1056*(6-j)+1);
+    assert.equal(e.value,String(+e.raw[3]+2*Number(e.raw[35])));
+  }
+  assert.equal(machine.cell(18390,4),1);
+  assert.equal(other.cell(18390,4),0);
+  strip("duet-strip",observations,{title:"42 physical cells",end:"state",labels:false,dy:6.2});
+  const loop=trial("duetloop").duet.steps;
+  const flip=trial("duetloop",true).duet.steps;
+  assert.deepEqual(loop.slice(0,5).map(v=>v.state),[2,0,1,3,2]);
+  assert.deepEqual(flip.slice(0,5).map(v=>v.state),[2,1,3,2,0]);
+  out("duet-loop",loop.slice(0,5).map((v,j)=>
+    [v.t,v.x,v.x+32,v.state,flip[j].state].join(" & ")+"\\\\"));
+  assert.equal(trial("duetwatch").locked,16780);
+  assert.equal(trial("duetwatch",true).first,16721);
+  const gates=trial("duetgates");
+  assert.deepEqual(gates.duet.steps.slice(1).map(v=>v.f),["0221","1302","1330"]);
+}
+
+const tablerow=values=>values.join(" & ")+"\\\\";
+{
+  const s=trial("frontnor"),bits="00101";
+  out("front-nor",Array.from(bits,(ch,n)=>{
+    const t=1943+1950*n,j=-513-518*n;
+    const v=s.cell(t,j),b=s.cell(t,j-2),joined=s.cell(t+780,j-211),next=s.cell(t+1950,j-518);
+    assert.equal(b,+ch);
+    assert.equal(joined,v|b);
+    assert.equal(next,1-joined);
+    return tablerow([t,`$${j}$`,v,b,joined,next]);
+  }));
+  const pair=trial("travelpair").events.slice(1);
+  assert.deepEqual(pair.map(r=>r.value),["11","01","10","11","01","10","11"]);
+  assert(pair.every((r,i)=>r.site===-403*i&&r.raw.length===35&&r.tick===687+1560*i));
+  strip("travel-strip",pair,{title:"pair and intervening cells",end:"XY",labels:false});
+  const r=trial("speednand");
+  out("speed-rounds",r.repeat.steps.map(({t,after,h,result},i)=>{
+    const x=2-80*i,blocks=sampleAt(r,t+180).value;
+    assert.equal(r.cell(t,x),h);
+    assert.equal(r.cell(after,x-80),1-h);
+    assert.equal(blocks,h?"≥2":"0");
+    return tablerow([t,"$"+x+"$",h,h?"$\\ge2$":"0",result,after]);
+  }));
+  const vault=trial("vault"),flipped=trial("vault",true);
+  const windows=vault.repeat.steps.slice(0,5).map(({t,h},i)=>{
+    const e=sampleAt(vault,t),other=sampleAt(flipped,t);
+    assert.equal(e.raw.slice(0,42),other.raw.slice(0,42));
+    assert.equal(h,i%2);
+    assert.equal(other.value.at(-1),String(h^Number(i>=2)));
+    return {...e,value:h+" / "+other.value.at(-1)};
+  });
+  strip("vault-strip",windows,{title:"47 cells",end:"H / flip",dy:5.6,labels:false});
+  const trip=trial("journey");
+  for(const [t,x,b] of [[0,149,1],[4080,109,1],[6940,149,0],[12070,214,0],[15900,149,0]])
+    assert.equal(trip.cell(t,x),b);
+}
+{
+  const traces=[0,1].map(state=>storageRun(null,{mode:"lasting",state,word:"48"}));
+  const lines=["\\begin{tikzpicture}[x=1mm,y=-1mm]"];
+  ["bit 0","bit 1","read"].forEach((label,k)=>lines.push(`\\node[lab,anchor=east] at (14,${5*k}) {${label}};`));
+  for(let k=0;k<48;k++){
+    const [a,b]=traces.map(s=>s.cell(4+10*k,202+k));
+    const x=15+2.86*k+Math.floor(k/12)*1.65;
+    const kind=a===b?"paper":b?"dOn":"pOn",sign=a===b?"":b?"+":"$-$";
+    [a,b,sign].forEach((value,i)=>{
+      lines.push(`\\fill[${kind},rounded corners=.3pt] (${x},${5*i-2.25}) rectangle +(2.68,4.5);`,
+        `\\node[font=\\ttfamily\\scriptsize] at (${x+1.34},${5*i}) {${value}};`);
+    });
+  }
+  lines.push("\\end{tikzpicture}");
+  out("phase-trace",lines);
+}
+{
+  const rows=[0,1,2,3].map(state=>{
+    const run=storageRun(null,{mode:"remote",state});
+    const p=run.cell(544,510),q=run.cell(544,238),out=run.cell(3299,1);
+    assert.equal(2*p+q,state);
+    assert.equal(run.cell(35,1),p);
+    assert.equal(run.cell(307,1),q);
+    const gap=Array.from({length:10},(_,i)=>run.cell(579+272*i,1)).join("");
+    assert.equal(gap,"0000000000");
+    assert.equal(out,Number(p===q));
+    return tablerow([p,q,`\\code{${gap}}`,out,out?"Equal":"Different"]);
+  });
+  out("record-xnor",rows);
+  const drive=trial("drive");
+  assert.deepEqual([drive.cell(5600,2),drive.cell(5600,10),drive.cell(5700,64),drive.cell(5700,100)],[1,0,1,0]);
+  for(const word of ["Q","R"])
+    assert.equal(storageRun(null,{mode:"drive",word,flip:true}).cell(6000,2),0);
+  const path=trial("addressed"),change=trial("addressed",true);
+  assert.equal(path.read(1917,-322,3),"001");
+  for(const [i,t] of [3027,5367,7707].entries()){
+    assert.equal(path.cell(t,-580-614*i),1-i%2);
+    assert.equal(change.cell(t,-580-614*i),i%2);
+  }
+}
+{
+  const delays=[];
+  for(const word of ["00","01","10","11"]){
+    const s=storageRun(null,{mode:"cues",word});
+    const [a,b]=Array.from(word,Number),[,first,next]=s.events;
+    assert.equal(+first.value,a);
+    assert.equal(+next.value,1-(a&b));
+    delays.push(tablerow([a,b,first.tick,next.tick,next.tick-first.tick,next.value]));
+  }
+  out("cue-delays",delays);
+  const a=trial("sampler"),b=trial("sampler",true);
+  const points=[[30,7,"Initial state",1,1],[49,10,"First operand",1,1],[54,7,"Result before the edit",0,0],
+    [84,7,"State for round two",0,1],[103,10,"Second operand",0,0],[108,7,"Second result",1,0],[138,9,"Restored copy",1,0]];
+  out("sampler-check",points.map(([t,x,text,p,q])=>{
+    assert.equal(a.cell(t,x),p);
+    assert.equal(b.cell(t,x),q);
+    return tablerow([t,x,text,p,q]);
+  }));
+  for(const [word,bits] of [["1/2","010101011"],["1/1","010111100"],["2/1","110111100"]]){
+    const j=storageRun(null,{mode:"junction",word});
+    assert.equal(j.read(4141,-1,9),bits);
+    assert.equal(j.cell(4145,3),Number(word==="1/1"));
+  }
+  assert.equal(trial("fourpass").events.at(-1).value,"111111");
+}
+
+{
+  const normal=trial("cascade"),alt=trial("cascade",true);
+  const labels=["Records","Recovered","Next gate","Report"];
+  const img=["\\begin{tikzpicture}[x=1mm,y=-1mm]"];
+  labels.forEach((label,i)=>img.push(`\\node[lab] at (${45+31*i},0) {${label}};`));
+  for(const [i,sim] of [normal,alt].entries()){
+    const groups=labels.slice(0,3).map((_,k)=>sim.quad.stages.map(s=>s.values[k]).join(""));
+    assert.deepEqual(groups,i?["0110","1010","0101"]:["1001","0101","1010"]);
+    assert.deepEqual(sim.quad.hits,i?[]:[78336]);
+    const y=8+9*i;
+    img.push(`\\node[lab,anchor=east] at (29,${y}) {${i?"One flip":"Ordinary"}};`);
+    groups.forEach((bits,j)=>Array.from(bits,(b,k)=>{
+      const x=45+31*j+6.7*(k-1.5);
+      img.push(`\\fill[${b==="1"?"dOn":"off"},rounded corners=.6pt] (${x-3.1},${y-3.2}) rectangle +(6.2,6.4);`,
+        `\\node[lab,text=${b==="1"?"navy":"white"}] at (${x},${y}) {${b}};`);
+    }));
+    img.push(`\\node[lab] at (138,${y}) {${sim.quad.hits.length?"yes":"no"}};`);
+  }
+  img.push("\\end{tikzpicture}");
+  out("quad-returns",img);
+}
