@@ -332,3 +332,4 @@ import Rule30.WatchHeadEquityRepeat
 import Rule30.TransitPanelMemory
 import Rule30.CompassTritEncoding
 import Rule30.ForwardLanes
+import Rule30.Quad.WaveMachine
