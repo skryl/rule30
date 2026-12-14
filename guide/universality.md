@@ -31,13 +31,35 @@ At tick 4,704 site 4,823 lights in both. Only on 001 does that pulse
 report a marked instruction. An [entire moving history](../COMPASS_RING_WINDOW.md)
 can miss the distinction on longer examples.
 
+**Where is the output?** At a genuine marked launch, [one width
+measurement](../COMPASS_SPAN.md) gives the phase and entire tape.
+Even at the next launch we can invert the marked operation. This
+answers the readout question when the signal timing is known.
+A [single forward path](../FORWARD_SLICE.md) can also track Queue
+without returning to a previous observation. Its timing computations
+still involve unbounded integers.
+
 **Can we skip the reader when detecting a halt?** Yes, if a direct
 signal works for every input to a fixed universal program. The
 observer can still witness the step correspondence. Unfortunately,
 [all finite spatial and temporal words](../COOK.md) recur on every
 input for these encoders at fixed program. A freely located signal
 like Cook’s would require changing the encoding. A prescribed site is
-still open. Halting alone would not specify where to read an output.
+still open. Even an [extra periodic clock](../COOK_CLOCK.md) does
+not let a test of the current moving row recognize a universal
+marked language on either encoding.
+
+**Which simpler tests work?** A [record of blank runs](../COMPASS_RING_PEAK.md)
+reads the Ring input. The [three-entry pilot](../COMPASS_PILOT.md)
+has a 70-state decision procedure. This gives an exact test for
+that particular program. The [Ring sensor](../COMPASS_RING_SENSOR.md),
+[Queue alarm tests](../COMPASS_QUEUE_ALARM.md) and
+[slower moving paths](../TRANSIT_DRIFT.md) expose false positives
+for several simpler proposals.
+
+Two more approaches use [timed probes](../TRANSIT_TIMED.md)
+to avoid storing a copy of the tape or a [program bit](../WATCH_HEAD_EMITTER.md)
+that affects both growing fronts.
 
 ## Five routes under study
 

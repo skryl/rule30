@@ -12017,6 +12017,7 @@ audit_batch {
 #print axioms HeadRom.lowBits
 }
 
+audit_batch {
 #print axioms HeadRom.payload
 #print axioms HeadRom.symbol
 #print axioms HeadRom.survives
@@ -12267,6 +12268,9 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Ring.Sensor.state
 #print axioms Rotor.Front.Pair.Compass.Ring.Sensor.fast
 #print axioms Rotor.Front.Pair.Compass.Ring.Sensor.confirmed
+}
+
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Ring.Sensor.exact
 #print axioms Rotor.Front.Pair.Compass.Ring.Sensor.finite
 #print axioms Rotor.Front.Pair.Compass.Ring.Sensor.causal
@@ -12517,6 +12521,9 @@ audit_batch {
 #print axioms HeadEmitter.firstClear
 #print axioms HeadEmitter.firstReturn
 #print axioms HeadEmitter.light
+}
+
+audit_batch {
 #print axioms HeadEmitter.empty
 #print axioms HeadEmitter.survives
 #print axioms HeadEmitter.kept
@@ -12767,6 +12774,8 @@ audit_batch {
 #print axioms ForwardPace.same
 #print axioms ForwardPace.checked
 #print axioms ForwardPace.byDepth
+}
+
 #print axioms ForwardPace.upper
 #print axioms ForwardPace.sufficient
 #print axioms ForwardPace.positive

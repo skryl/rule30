@@ -19,6 +19,15 @@ also loses information about the pilot. Look for an exact alarm at
 absolute sites or modify the encoding so that inputs can produce
 different local signals. Test every tick, especially between steps.
 
+**Output at a marked launch.** [One width measurement](COMPASS_SPAN.md)
+now recovers the complete phase and tape on both layouts. It works
+through the first strobe interval. A marked step can also be inverted
+given the next launch. A separate [single moving path](FORWARD_SLICE.md)
+tracks Queue with at most three observations per depth. The timing
+calculation remains external. The priority is an unrestricted signal
+that identifies the event, with a proved timing relation if we want
+to extract the tape directly.
+
 **Two counters.** A [recurring comparison](WATCH_HEAD_EQUITY.md)
 now selects the amount to increment. When U is larger, V gains one
 in 46 ticks. At equality, U gains one or two in 3,818 ticks. The next
