@@ -252,3 +252,4 @@ import Rule30.TransitPinFour
 import Rule30.TransitReturnMinimum
 import Rule30.Quad.FunnelMemory
 import Rule30.Quad.ShuttleCommon
+import Rule30.CompassFourSignedEncoding
