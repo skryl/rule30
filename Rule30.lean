@@ -321,3 +321,4 @@ import Rule30.WatchHeadRatesEquality
 import Rule30.CompassChimeEncoding
 import Rule30.TransitRippleFixed
 import Rule30.WatchHeadScaleRepeat
+import Rule30.QuickLibraryChainCursor
