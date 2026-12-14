@@ -71,6 +71,12 @@ The other parts of the operations remain uncontrolled. A related
 Boolean predicate by combining observations of one selector. The
 observer performs that final XOR.
 
+A [programmable receiver](../TRANSIT_SENSE.md) gives a single physical
+bit sensitive to every low digit of a register of any chosen width.
+Each pair can act as the inputs of an AND, up to polarity, by setting
+the other digits appropriately. The program stays fixed. Its
+preparation can change cells between the data digits.
+
 ---
 
 Next · [VII. Paths to universality](universality.md)

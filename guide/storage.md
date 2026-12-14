@@ -4,6 +4,23 @@
 
 ## Adding digits and preserving old results
 
+**[Let a write choose the next destination](../FORWARD_STORAGE.md).**
+The value written in one pair determines which cell to toggle in the
+next pair. Every new sweep displays all the old writes in reverse
+order, two ticks apart. Those archived values return unchanged.
+
+**[Count up or down](https://rule30.computer/#circuits?demo=growth&mode=duplex&t=930).**
+Start at −3 and count up. At tick 930 sites −7 through 3 signal
+zero. Start at 3 and count down to see exactly the same signal.
+The [proof for either direction](../COMPASS_DUPLEX.md) covers all
+signed initial values.
+
+**[Let the count reverse itself](../COMPASS_SWITCH.md).** A different
+counter computes a new direction every 64 ticks. At tick 50 the parity
+of the count has changed a memory bit if the count is odd. That bit
+controls the reversal 14 ticks later. Every four steps include two
+reversals. A single 18-cell word reports both visits to zero.
+
 **[Let an earlier write choose the next gate](../FORWARD_CHAIN.md).**
 Each four-bit record offers two operations. A one from the previous
 record chooses NAND of the first pair. A zero chooses OR of the second.

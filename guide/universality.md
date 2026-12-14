@@ -24,14 +24,13 @@ would settle the question.
 
 ## What can run repeatedly?
 
-Three experiments isolate different parts of the queue problem.
-The [two-record circuit](../WATCH_HEAD_CHOICE.md) reads a modified
-record on the next sweep, in a fixed alternating order. The
-[traveling pulse](../QUAD_GLIDER.md) preserves an arbitrary unread
-suffix through one scan. The [chain of gates](../FORWARD_CHAIN.md)
-lets the previous answer choose a gate on fresh operands. A single
-queue machine needs all three capabilities, including a way to
-consume the new symbols on later passes.
+A [two-record circuit](../WATCH_HEAD_ROUTE.md) computes which record
+to change. The next sweep uses the change and restores both records.
+The command repeats. On a [growing tape](../FORWARD_STORAGE.md)
+one write determines the next address, but all old writes recur
+unchanged. A [traveling pulse](../QUAD_TRANSFER.md) can take a
+different command from each record and preserve the rest of the tape.
+Can a later pass use the updated records as its own commands?
 
 | Initial row | What Rule 30 does | Limitation |
 | --- | --- | --- |

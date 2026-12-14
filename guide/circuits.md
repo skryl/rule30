@@ -12,6 +12,11 @@ waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
 
 | Try the other circuits | What the run establishes |
 | --- | --- |
+| [Two alternating records](https://rule30.computer/#circuits?demo=growth&mode=twowrites&t=64) | The accumulator reads the bit changed on the preceding sweep. |
+| [A computed destination](https://rule30.computer/#circuits?demo=growth&mode=routed&t=2063) | A NAND selects the write. A second sweep reads it and restores the records. |
+| [A traveling pulse](https://rule30.computer/#circuits?demo=growth&mode=glider&t=396) | A computed enable controls every record on a tape. |
+| [Neighboring records](https://rule30.computer/#circuits?demo=growth&mode=seam&t=595) | A changed command determines a write in another record. |
+| [Signed counter](https://rule30.computer/#circuits?demo=growth&mode=duplex&t=930) | The same eleven sites detect zero in either direction. |
 | [Eight instructions](https://rule30.computer/#circuits?demo=growth&mode=quadops&t=4352) | A stationary gate reads the flag and the changing word every 272 ticks. |
 | [Forty locations](https://rule30.computer/#circuits?demo=growth&mode=quadlag&flip=1&t=15232) | Choose one site to clear. Its index determines the first changed read. |
 | [One stored bit](https://rule30.computer/#circuits?demo=growth&mode=quadrecall&t=3816) | Twelve intervening reads leave an earlier result recoverable. |

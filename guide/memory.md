@@ -4,16 +4,31 @@
 
 ## Choosing where to write
 
+**[Choose the destination with a NAND](../WATCH_HEAD_ROUTE.md).**
+[Run 11/01](https://rule30.computer/#circuits?demo=growth&mode=routed&t=2048).
+The command 11 complements Y. Change it to 10 and the write goes to Z.
+A second sweep reads the changed value and returns both records to
+their starting values. The same command repeats every 4,096 ticks.
+
 **[Change one record and read it back](../WATCH_HEAD_CHOICE.md).**
 Two independent bits start in adjacent cells. Every 32 ticks the
 controller changes one, preserves the other and stores a read in an
 accumulator. The next read uses the changed value. The two addresses
-alternate forever.
+[alternate forever](https://rule30.computer/#circuits?demo=growth&mode=twowrites&t=64).
+
+**[Write into the next record](../QUAD_TRANSFER.md).** A command
+changes, then a copy of its new value controls a write across the
+boundary. A NOR reads the result one tick later. In the
+[first two pairs](https://rule30.computer/#circuits?demo=growth&mode=seam&t=595),
+try changing the first triple from 010 to 000. The second write
+moves from tick 970 to tick 985.
 
 **[Send a decision through a tape](../QUAD_GLIDER.md).** Two bits at
 the end of the tape determine whether a pulse travels along it. In
 390 ticks the pulse crosses one record and regenerates itself. Every
-unread record continues its regular motion. A [related bank](../QUAD_HIDDEN.md)
+unread record continues its regular motion.
+[Follow the first copy](https://rule30.computer/#circuits?demo=growth&mode=glider&t=393).
+A [related bank](../QUAD_HIDDEN.md)
 uses the same storage principle to choose where to start a carry scan.
 
 A [zero test on a field of any width](../WATCH_HEAD_ZERO.md) toggles

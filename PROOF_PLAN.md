@@ -17,15 +17,24 @@ into the next while preserving every unread field. Its length is
 specified at initialization.
 
 **The two-record test.** A [32-tick sweep](WATCH_HEAD_CHOICE.md)
-selects a physical cell to change and preserves the other one.
-The next sweep stores the XOR of an accumulator and the modified
-bit. Its selector alternates. A [growing sweep](FORWARD_CHAIN.md)
-lets the preceding answer choose between NAND and OR on independent
-old cells. The operands on each revisit are unchanged. A
-[traveling signal](QUAD_GLIDER.md) processes arbitrarily many records
-under one enable while preserving the entire unread suffix.
-The next step is to use a computed selection on a later sweep that
-can still read a modified record.
+alternates destinations. A [computed selector](WATCH_HEAD_ROUTE.md)
+uses a NAND to choose between the two records. A second sweep uses
+the written value and restores both records. Its command repeats.
+On a [growing tape](FORWARD_STORAGE.md) each written value selects
+the next destination, while older writes stay unchanged. A separate
+[traveling signal](QUAD_TRANSFER.md) updates one command and uses
+the answer to write an adjacent target without damaging the unread
+suffix. Its next command is supplied in advance. The next test is
+to turn those updated targets into commands for a later pass.
+
+**A zero signal in either direction.** An [up/down register](COMPASS_DUPLEX.md)
+represents any signed integer. Every 310 ticks it takes one step.
+The same eleven fixed sites signal zero whichever direction was
+selected initially. A [second register](COMPASS_SWITCH.md) can
+reverse its own direction. Parity and a stored bit control that
+decision. Its two reversals in four steps are periodic. A counter
+program still needs a branch on the full zero test, including all
+the high digits.
 
 **A test on the same register.** The [four-bit program](COMPASS_FOUR.md)
 with key `4111` also drives [an unbounded count](COMPASS_FOUR_COUNTER.md).
