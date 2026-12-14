@@ -76,3 +76,5 @@ import Rule30.WritePair
 import Rule30.CenterHigh
 import Rule30.CenterTwo
 import Rule30.CenterZeros
+import Rule30.CenterAlternating
+import Rule30.CenterLift3

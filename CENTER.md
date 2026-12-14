@@ -4,6 +4,20 @@
 
 [New counts and spacings](HIGH_NOTES.md) · [Earlier lifting bounds](LIFT_NOTES.md)
 
+## Constraints that still leave period two open
+
+If the center eventually alternates from tick T onward, its left neighbor
+must contain nine consecutive ones, a single zero, then exactly three,
+five or seven consecutive ones, with zeros bracketing the pattern.
+For every N, the first bounding zero must occur at some tick from N to
+8N + 11T + 277. This is a necessary condition. See
+[the period-two proof](Rule30/CenterAlternating.lean).
+
+[The three-step preimage bound](Rule30/CenterLift3.lean) concerns spatial
+periodicity of an entire row. If a row after three ticks has spatial
+period p divisible by 24, its starting row has spatial period 2p.
+This does not establish temporal periodicity of an individual column.
+
 ## What the proofs exclude
 
 The results below apply after any finite transient. Most of their lemmas apply more generally to any fixed column of any configuration with a leftmost black cell, even if the right side is infinite.

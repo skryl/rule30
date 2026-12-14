@@ -643,3 +643,5 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Center.center_three_in_24
 #print axioms Center.center_zeros
 #print axioms Center.center_three_zeros
+#print axioms Center.center_period_two_neighbors
+#print axioms Center.Lift3.global_three
