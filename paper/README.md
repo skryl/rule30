@@ -1,7 +1,7 @@
 # Reproducing the whitepaper and screen recording
 
 Run these commands from the repository root. The PDF uses Node 20+, XeLaTeX,
-TikZ, Open Sans and DejaVu Sans Mono. The figures, opcode table and ASCII
+TikZ, Open Sans and DejaVu Sans Mono. The sample strips, opcode table and ASCII
 table are generated from the same Rule 30 engine used by the lab.
 
 ```sh

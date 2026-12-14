@@ -49,3 +49,64 @@ out("opcodes",GATES.map(({hex,name,pulses,aux,formula})=>{
   const math=formula.replaceAll("¬","\\neg ").replaceAll("⊕","\\oplus ").replaceAll("→","\\to ").replaceAll("∧","\\land ").replaceAll("∨","\\lor ");
   return "\\code{"+hex+"} & "+name+" & $"+math+"$ & $"+aux.replace("¬","\\neg ")+"$ & \\code{"+pulses+"} & "+pulses.length+"\\\\";
 }));
+
+// Each strip has columns for tick, first physical site and a short observation.
+// Input words and highlighted bits come from the corresponding laboratory run.
+import {readFileSync} from "node:fs";
+import {loop} from "../docs/loop-engine.mjs";
+import {packet} from "../docs/packet-engine.mjs";
+import {programRun} from "../docs/program-engine.mjs";
+import assert from "node:assert/strict";
+
+const spec=JSON.parse(readFileSync(new URL("../docs/packets.json",import.meta.url)));
+const lab=(mode,word,state)=>programRun(spec,{mode,word,state});
+function strip(name,rows,{title="physical cells",end="result",labels=true,dy=6.7}={}){
+  const n=rows[0].raw.length;
+  const dx=Math.min(7,90/n);
+  const code=["\\begin{tikzpicture}[x=1mm,y=-1mm]",
+    "\\node[lab,anchor=east] at (17,0) {tick};",
+    "\\node[lab,anchor=east] at (38,0) {site};",
+    `\\node[lab,anchor=west] at (42,0) {${title}};`,
+    `\\node[lab,anchor=west] at (${46+n*dx},0) {${end}};`];
+  rows.forEach(({tick,site,raw,taps,value},i)=>{
+    assert.equal(raw.length,n);
+    const y=(i+1)*dy+.8;
+    code.push(`\\node[lab,anchor=east] at (17,${y}) {${tick}};`,
+      `\\node[lab,anchor=east] at (38,${y}) {${site}};`,
+      `\\node[lab,anchor=west] at (${46+n*dx},${y}) {${value}};`);
+    const h=dy-1;
+    [...raw].forEach((b,k)=>{
+      const x=43+k*dx, color=(taps.includes(k)?"d":"p")+(b==="1"?"On":"Off");
+      code.push(`\\fill[${color},rounded corners=.7pt] (${x},${y-h/2}) rectangle +(${dx-.46},${h});`);
+      if(labels)code.push(`\\node[font=\\scriptsize\\ttfamily,text=${b==="1"?"navy":"white"}] at (${x+(dx-.46)/2},${y}) {${b}};`);
+    });
+  });
+  code.push("\\end{tikzpicture}");
+  out(name,code);
+}
+const latch=loop("001",3);
+strip("loop",latch.events.slice(0,8).map(e=>({
+  ...e,site:-9,taps:[e.site+9],raw:latch.read(e.tick,-9,14),value:e.phase
+})),{title:"sites -9 to 4",end:"action"});
+const dfa=packet(spec.trit,0,["swap01","swap12","swap12","swap01","swap12"]);
+strip("trit",dfa.events.map(e=>({...e,taps:[8],value:e.state})),{title:"register",end:"state"});
+strip("pair",lab("paired","88",24).events,{title:"Z D C B A and the 43-cell program",labels:false,end:"DZ"});
+strip("branch",lab("branch","XH",0).events,{title:"trit",end:"flag"});
+const carry=lab("digits","8");
+strip("ruler",carry.events.slice(1,9),{title:"20 cells left of the origin",end:"digit"});
+assert.deepEqual(carry.distances,[0,1,3,5]);
+const accumulator=lab("add","++",7);
+out("adder",accumulator.events.slice(1).map(e=>{
+  const code=e.taps.slice(0,3).map(j=>e.raw[j]).join("");
+  return `${e.tick} & ${e.flag} & \\code{${code}} & ${e.value}\\\\`;
+}));
+out("product",["+--","+-+"].map((word,k)=>{
+  const run=lab("product",word), e=run.events.at(-1);
+  assert.equal(e.value,k);
+  return `\\code{${word}} & ${run.seed.data.length} & ${e.tick} & \\code{${e.raw}} & ${e.value}\\\\`;
+}));
+const route=lab("chain","01");
+out("chain",lab("chain","11").events.filter(e=>e.role==="Output").map((e,k)=>{
+  const b=route.events[3+2*k];
+  return [k,e.tick,e.site,e.value,b.tick,b.site,b.value].join(" & ")+"\\\\";
+}));

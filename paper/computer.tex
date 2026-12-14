@@ -18,26 +18,28 @@
 \definecolor{dOff}{HTML}{2A502E}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
   pdftitle={A two-bit computer in Rule 30},pdfauthor={Rule 30 Lab},
-  pdfsubject={A finite program compiler, register semantics, and checked limits}}
+  pdfsubject={Programs, feedback, finite formulas and an unbounded counter}}
 \newcommand{\repo}{https://github.com/skryl/rule30}
-\newcommand{\rev}{2e047bbcde1ccc6d5cd662333e0be10f1a266532}
-\newcommand{\site}{https://skryl.github.io/rule30/}
+\newcommand{\rev}{78c1d50585766bea0a03b88d1a6896bb98375085}
+\newcommand{\site}{https://rule30.computer/}
 \newcommand{\code}[1]{{\ttfamily #1}}
 \newcommand{\source}[2]{\href{\repo/blob/\rev/Rule30/#1.lean}{\code{#2}}}
 \newcommand{\kicker}[1]{{\color{teal}\bfseries\small #1}\par}
 \newcommand{\head}[1]{{\color{navy}\fontsize{24}{28}\selectfont\bfseries #1\par}\vspace{2mm}}
 \newcommand{\sectiontitle}[1]{\vspace{1.5mm}\par{\large\bfseries\color{navy}#1\par}}
-\newcommand{\chapter}[3]{\clearpage\pdfbookmark[1]{#3}{ch#1}\kicker{#1\quad / \quad #2}\head{#3}}
+\newcommand{\chapter}[3]{\clearpage\pdfbookmark[1]{#3}{ch#1}\hypertarget{sec#1}{}\kicker{#1\quad / \quad #2}\head{#3}}
 \newcommand{\aside}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent
   \colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\RaggedRight #1\end{minipage}}\endgroup\par}
+\newcommand{\runlab}[2]{\href{\site\#feedback?demo=programs\&mode=#1}{#2}}
+\newcommand{\notes}[2]{\href{\repo/blob/\rev/#1.md}{#2}}
 \newcommand{\evidence}[1]{\vfill{\color{rule}\hrule height .6pt}\vspace{2mm}
   {\small\color{graytext}\textbf{Verify}\enspace #1\par}}
 \newcommand{\footfield}[1]{\scriptsize\color{graytext}\ttfamily #1}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footfield{RULE 30 LAB\ \ / \ \ TECHNICAL PAPER 01}}
-\fancyhead[R]{\footfield{14 DEC 2026\ \ / \ \ v1.1}}
-\fancyfoot[L]{\footfield{\href{\site}{skryl.github.io/rule30/}}}
-\fancyfoot[R]{\footfield{REGISTER\quad\thepage\ / 8}}
+\fancyhead[R]{\footfield{14 DEC 2026\ \ / \ \ v2.0}}
+\fancyfoot[L]{\footfield{\href{\site}{rule30.computer/}}}
+\fancyfoot[R]{\footfield{RULE 30\quad\thepage\ / 20}}
 \renewcommand{\headrulewidth}{.45pt}
 \renewcommand{\arraystretch}{1.25}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.1}
@@ -49,7 +51,7 @@
 \kicker{PROGRAMMABLE CELLULAR AUTOMATA}
 {\fontsize{32}{37}\selectfont\bfseries\color{navy} A two-bit computer\\ in Rule 30\par}
 \vspace{1mm}
-{\large How a single row of bits executes a finite program\par}
+{\large From sixteen instructions to feedback and an unbounded counter\par}
 \vspace{3mm}
 \begin{center}
 \input{cover.tex}
@@ -61,10 +63,15 @@ Choose two inputs and any finite list of two-input Boolean functions. A compiler
 
 The worked example executes 56 instructions in 316 ticks. A reader samples one bit per instruction and obtains the seven ASCII characters \code{RULE 30}. Lean 4 verifies the physical samples, the program semantics and the exact set of 28 possible transformations of the two live bits.
 
-\aside{\textbf{Scope.} The program is fixed before execution. The register has four states and no way to rewrite its incoming commands. Turing universality of Rule 30 remains open.}
+\aside{\textbf{Scope.} The register has four states. Separate constructions can evaluate any finite Boolean formula, repeat a test or carry through infinitely many digits. Turing universality remains open.}
+
+{\small\hyperlink{sec03}{Instructions, p.\ 4}\quad
+\hyperlink{sec08}{Feedback, p.\ 9}\quad \hyperlink{sec12}{Arithmetic, p.\ 13}\quad
+\hyperlink{sec16}{Formulas, p.\ 17}\quad \hyperlink{sec17}{Counter, p.\ 18}\quad
+\hyperlink{sec19}{Open steps, p.\ 20}\par}
 \evidence{\href{\site}{Run the simulator}\quad $\cdot$ \quad
 \href{\site rule30-demo.mp4}{Watch the recording}\quad $\cdot$ \quad
-\href{\repo/tree/\rev}{Inspect the proofs at \code{2e047bb}}}
+\href{\repo/tree/\rev}{Inspect the proofs at \code{78c1d50}}}
 
 \chapter{01}{PHYSICAL MODEL}{Eight cells hold two bits}
 A configuration $x_t$ assigns one bit to every integer site at tick $t$. The next row is computed in parallel. Each site uses its left neighbor, itself and its right neighbor.
@@ -217,7 +224,7 @@ One target is to pop the first bit $a$ of a queue, remember $a$ and append a bit
   (r,\ a::w)\quad\longmapsto\quad
   \bigl(a,\ w\mathbin{+\!\!+}[\neg(r\land a)]\bigr).
 \]
-The appended bit must later reach the reader and influence another write. Use one fixed decoding rule and one uninterrupted trajectory. The next page gives a construction for three rotations. Universality also requires unbounded storage.
+The appended bit must later reach the reader and influence another write. Use one fixed decoding rule and one uninterrupted trajectory. The next page gives a construction for three rotations. Even an indefinite version of this update would eventually cycle with period dividing $2n+1$ for a queue of length $n>0$. A universal simulation needs a way to expand its store.
 
 \sectiontitle{The intended theorem}
 Fix one universal source machine $U$. Seek two fixed periodic backgrounds, an effective finite-patch encoder $E$ and a fixed detector $H$ on an interval $I$ such that, for every input $y$,
@@ -228,7 +235,7 @@ Fix one universal source machine $U$. Seek two fixed periodic backgrounds, an ef
 where $F$ denotes one Rule 30 step. The project reduces cyclic tag computation to padded whole-tape passes. It still needs a concrete Rule 30 representation, a computable clock, a full decoder and an invariant ruling out premature reports at every tick. The planned universal source theorem is external to this Lean development.
 
 \sectiontitle{Reproduce and follow the research}
-Check out \href{\repo/tree/\rev}{revision \code{2e047bb}}, use the pinned Lean 4.19.0 toolchain and install the Python requirements. Run \code{make check} for proofs and reference tests, then \code{make site-browser} with Node, Playwright and Chromium for the browser replay. See the \href{\repo/blob/\rev/PROOF_PLAN.md}{proof plan and source references} and \href{https://arxiv.org/abs/0906.3248}{Cook's Rule 110 comparison}.
+Check out \href{\repo/tree/\rev}{revision \code{78c1d50}}, use the pinned Lean 4.19.0 toolchain and install the Python requirements. Run \code{make check} for proofs and reference tests, then \code{make site-browser} with Node, Playwright and Chromium for the browser replay. See the \href{\repo/blob/\rev/PROOF_PLAN.md}{proof plan and source references} and \href{https://arxiv.org/abs/0906.3248}{Cook's Rule 110 comparison}.
 \evidence{\source{Nand}{Nand.output}\quad
 \source{Plan/Pass}{Construction.correct}\quad\href{\site\#proof}{Live proof checklist}}
 \chapter{07}{FEEDBACK EXPERIMENT}{Does a written bit come back?}
@@ -266,7 +273,344 @@ Flip both & 0 & 1 & 1\\
 
 For an all-ones queue and either starting register $r$, write $u$ and $v$ for the two flip flags. All three sizes give $\neg r$, $(\neg r)\oplus u$ and $r\oplus u\oplus v$. Even in the paired test these three observations hold on the primary strip alone. This demonstrates causal dependence in the tested contexts. It leaves open whether other configurations have the same behavior.
 
-\aside{\textbf{Where the construction stops.} The initial constants were chosen by fitting a finite family of truth tables, one sample after another. Keep the row unchanged and take one more step. On the all-zero input, the two-bit queue reads \code{101} instead of \code{011} at tick 1,344. The other two sizes also fail on the next sample. Repetition without extending the seed remains open.}
+\aside{\textbf{Where the construction stops.} The initial constants were chosen by fitting a finite family of truth tables, one sample after another. Keep the row unchanged and take one more step. On the all-zero input, the two-bit queue reads \code{101} instead of \code{011} at tick 1,344. The other two sizes also fail on the next sample. These templates alone cannot run indefinitely.}
 
 \evidence{\source{FixedQueue}{FixedQueue.two\_orbit}\quad\source{FixedQueue}{causal\_three}\quad\source{FixedQueue}{four\_limit}\quad\href{\site\#feedback}{Replay the test}}
+
+\chapter{08}{FEEDBACK}{A write that returns indefinitely}
+The fixed queues stop giving the requested answers after three rotations. A smaller device has a return invariant for every round. Place \code{01RCD} at sites $-2$ through 2. Repeat \code{11100} to the left in increasing site order. The right continuation is arbitrary.
+
+After three ticks, site $-1$ holds $\neg(R\land(C\lor D))$. Three more ticks load $R$ if $C=1$, otherwise $D$. The example uses $R=0,C=0,D=1$. The green cell follows the active bit. The site column gives the first cell shown in each row.
+
+\begin{center}\input{loop.tex}\end{center}
+
+\sectiontitle{What returns?}
+At the start of a round, a marker \code{01} precedes the selected bit $b$ at site $j$. A 1 follows it. The three subsequent samples are
+\[
+ x_{t+1}(j+1)=\neg b,\quad x_{t+2}(j)=b,\quad x_{t+3}(j-1)=\neg b .
+\]
+The marker, the trailing 1 and the entire periodic left context return, shifted one cell left. This closes an induction for every future round. In a diagnostic copy, changing the first write changes the subsequent read and arbitrarily late samples.
+
+\sectiontitle{Use the returning bit in a chosen gate}
+A second layout begins with \code{x001}. Each command has a 456-cell packet. At tick $t=312k$ the current operand is at $j=-144k$. Its copy at $(t+14,j-8)$ writes the inverse one cell to the right on the next tick. A tick later the operand returns to $j-8$. By $t+312$ a gate has used it to produce a new operand at $j-144$.
+
+Two disjoint fields specify the results for incoming 0 and 1. The returning bit selects between them. Changing any one leg of the return path substitutes an operand for the remaining computation. The unread program stays intact.
+
+\evidence{\source{Loop}{Loop.selector}\quad\source{Loop}{Ready.retain\_write}\quad
+\source{Forward}{Forward.mux}\quad\runlab{forward}{Try the return path}}
+
+\chapter{09}{FINITE CONTROL}{A programmable state machine}
+A trit is a register with states 0, 1 and 2. Each has a 16-cell code. A packet on its left supplies a command. After 216 ticks the register is valid again, 110 sites farther left. Each step consumes 326 initial sites. The unused packets remain ready for the next step.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lc ccc@{}}
+\toprule
+Command & Purpose & From 0 & From 1 & From 2\\
+\midrule
+\code{A} & Exchange 0 and 1 & 1 & 0 & 2\\
+\code{B} & Exchange 1 and 2 & 0 & 2 & 1\\
+\code{M} & Merge 0 and 2 & 1 & 2 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+There are $3^3=27$ possible maps on three states. These commands generate all of them in at most five packets per map. Given any deterministic automaton on three states, substitute the packet list for each letter's transition. The compiler works without knowing the current state.
+
+\sectiontitle{Does the binary number 10010 divide evenly by three?}
+If the previous remainder is $r$, the next input bit $b$ changes it to $(2r+b)\bmod 3$. For 1 use \code{A}. For 0 use \code{B}. The program is therefore \code{ABBAB}. Here are all six register words, including the initial one.
+
+\begin{center}\input{trit.tex}\end{center}
+
+The final state is 0, as expected for 18. The green cell is offset 8, useful for distinguishing 0 and 1. To recognize all three states, match the complete word or use a second tap. The initial row contains the packets in reverse command order so the first one is nearest to the starting trit.
+
+\aside{\textbf{Why this matters.} The two-bit instruction set cannot test unary length modulo three by repeating one fixed block. This different register can. Computational limits depend on the encoding and the permitted readout.}
+\evidence{\source{PacketPrograms}{Trit.automaton}\quad\notes{PACKETS}{Packet encodings}\quad
+\href{\site\#feedback?demo=packets\&machine=trit}{Program the trit}}
+
+\chapter{10}{TIMING}{An integer in a moving position}
+The trit can affect how long a command takes. Retain all three words and add two 326-cell packets. \code{P} acts like \code{B}, taking 228 ticks when it starts in 2. \code{N} acts like \code{A}, taking 204 ticks when it starts in 1. Every other duration is 216 ticks.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}cclrr@{}}
+\toprule
+Sign & Pair & State path & Ticks & Extra beats\\
+\midrule
+\code{+} & \code{BP} & $1\to2\to1$ & 444 & $+1$\\
+\code{-} & \code{NA} & $1\to0\to1$ & 420 & $-1$\\
+\code{.} & \code{AA} & $1\to0\to1$ & 432 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each pair restores the input state. A beat is twelve ticks. Starting from state 1 makes the accumulated delay equal to the number of pluses minus the number of minuses. This can represent any integer across finite inputs.
+
+\sectiontitle{Read at a time independent of the answer}
+For $n$ packets, put the starting trit at site $118n$. Place the commands to its left and repeat the 20-cell tile \code{00001000111000111111} farther left. If the extra time is $h$ beats, the trit arrives after $216n+12h$ ticks. Its site is
+\[
+ 118n+(216n+12h)-326n=8n+12h .
+\]
+Wait until tick $228n$. Since $h\le n$, there are $n-h$ beats left. During each beat a padding tile preserves the state and moves the reader eight sites left. The final position is
+\[
+ 8n+12h-8(n-h)=20h .
+\]
+For \code{++-}, six packets give $h=1$. At tick 1,368 the word starts at site 20. For \code{++.} it starts at 40. The same observation time works for both. A scan comparing the data with the repeating tile finds the first mismatch and recovers the displacement.
+
+\aside{\textbf{Reading versus acting.} An outside observer can decode the count. To make Rule 30 itself use it, the displacement must affect a subsequent interaction. A collision with a clock can do this.}
+\evidence{\source{Displacement}{Weighted.counter}\quad\source{Square}{Square.counts}\quad
+\href{\site\#feedback?demo=weighted}{Try a signed word}}
+
+\chapter{11}{ZERO TEST}{A clock that reads a count}
+Place a 27-cell header, \code{101101111000000111000111111}, beside two 20-cell guard tiles. View site $i+t$ at tick $t$ as position $i$. With its guard undisturbed, the header repeats every 384 ticks. Read it 36 ticks after a return. Its first sixteen cells encode trit 1. If trit 2 reached the guard at the return, the same sixteen cells instead encode trit 0.
+
+\sectiontitle{Make every nonzero delay large enough}
+Suppose $n$ commands restore trit 1 and add $h\ge0$ beats. Use the program three times, then swap trit 1 to 2. Pad the nominal time to $32s$ beats, where
+\[
+ s=\left\lceil\frac{54n+18}{32}\right\rceil .
+\]
+The arrival takes $32s+3h$ beats. At tick $384s+36$, the clock produces trit 0 for $h=0$ and trit 1 for $h>0$. Even $h=1$ works. The late reader first reaches the guard at the sample, too late to change the preceding 36 ticks. Bit 8 of the output word reports the result.
+
+A continuation can start immediately. For example, \code{BP} takes 432 ticks from state 0 and 444 from state 1. The same packets follow both possible outcomes.
+
+\sectiontitle{Add a count to another number}
+A countdown variant polls at intervals of 384 ticks. Each 1 means another unit remains. The first 0 ends the count. A separate register at its left advances once per poll. At the stop it represents $m+h\bmod 2^r$ for any precision $r$ chosen at initialization.
+
+\begin{center}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}rccc@{}}
+\toprule
+Tick & More? & Physical taps & Phase\\
+\midrule
+\rawinput adder.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+These samples use $r=3$, $m=7$ and \code{++}. The three cells at $t-3,t-6,t-7$ distinguish eight phases. The decoder reads a phase code, so \code{010} here means 7. The sum wraps to 1. The first poll time depends on input length and precision alone. The delay determines which poll ends the run.
+
+\evidence{\source{ZeroTest}{ZeroTest.respond}\quad\source{Accumulator}{Accumulator.add}\quad
+\runlab{add\&state=7}{Watch the addition}}
+
+\chapter{12}{ARITHMETIC}{Testing an integer polynomial}
+Represent $z$ by a sequence that preserves its trit and has extra times $(0,z,-z)$ in beats on states $(0,1,2)$. The six packets \code{BPBNAB} represent 1. Concatenation adds times. Wrapping a sequence $V$ between two \code{B} packets exchanges its last two components and represents negation.
+
+\sectiontitle{Multiply without supplying the product}
+Suppose $V$ represents $z$. The compiler reads one sign of the multiplier at a time. It uses the following packet templates in execution order. Spaces separate groups for readability.
+
+\begin{center}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}clc@{}}
+\toprule
+Sign & Two copies and eight swaps & Extra times\\
+\midrule
+\code{+} & \code{A V A\ \ ABA V ABA} & $(0,z,-z)$\\
+\code{-} & \code{AB V BA\ \ BA V AB} & $(0,-z,z)$\\
+\code{.} & \code{AA V B V B AA AA} & $(0,0,0)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Each pair of surrounding swap words permutes the three delays and restores the trit. Concatenating a template per sign multiplies $z$ by the signed total. More generally, compile an expression $P$ as a function on sequences that sends a representation of $z$ to one of $Pz$. Addition concatenates the resulting sequences. Multiplication composes the functions. This induction permits arbitrary nesting.
+
+\sectiontitle{One equation, one physical cell}
+Apply the construction for $P^2$ to the unit sequence and run the zero test. Translate the initial patch so the deciding cell is site zero. For $P=XY-Z$, the rows below differ in the third input sign. Both use blank backgrounds.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}crrcc@{}}
+\toprule
+$XYZ$ & Patch size & Tick & Sites $-8$ to 7 & Site 0\\
+\midrule
+\rawinput product.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The first equation is true and the second is false. Input signs determine choices among fixed-size templates. The expression and word lengths determine the sample time and site. This is a verifier for a given tuple. The final section explains why verifying witnesses leaves an unbounded search problem.
+
+\evidence{\source{Polynomial}{Polynomial.decide\_zero}\quad
+\source{Diophantine}{Diophantine.check}\quad\runlab{product}{Compare the two products}}
+
+\chapter{13}{CONTROL FLOW}{A conditional program that repeats}
+Give an instruction two expressions $P,Q$ and a flag $b$. Test $P$ when $b=0$ and $Q$ when $b=1$. A zero writes 0, and every nonzero value writes 1. The following instruction receives that exact trit. The compiler can chain any finite number of instructions.
+
+Let $U,V$ represent $P^2,Q^2$. The sequence \code{A U A V} moves incoming 0 to 1 for $U$ and back to 0 for $V$. Incoming 1 follows the opposite path. The delay is the selected square. Use three copies, then \code{BMB} to put either flag in trit 2. The header turns this delay back into a flag at a scheduled tick.
+
+\sectiontitle{Flip, hold, repeat}
+The command \code{X} tests constants 1 and 0. The command \code{H} tests 0 and 1. In the trace below both take 6,180 ticks and move the register 3,209 sites left. The green cell carries the flag.
+
+\begin{center}\input{branch.tex}\end{center}
+
+\sectiontitle{Where the next round comes from}
+The clock exposes the same two boundary bits to its left throughout the required interval on either path. In the frame moving right, a previous bit is the desired next bit XOR the OR of the two previous bits on its right. This recovers an earlier tape by a right-to-left scan with four possible memory states per tick.
+
+Let $G$ prepare a whole round from the tape needed after it. Composing the scans and prefixing the literal packets gives a finite machine. A nonempty prefix lets it emit the next bit before reading the current input. Feed each emitted bit back as that input. The generated tape $Y$ satisfies $G(Y)=Y$. The finite generator eventually repeats a state, hence $Y$ has a periodic tail.
+
+The same left tape returns relative to the new trit after every round. It works for both starting flags. The expressions and their operands are fixed. Only one mutable bit crosses this boundary.
+
+\evidence{\source{Branch}{Branch.checkpoint}\quad\source{BranchLoop}{BranchLoop.forever}\quad
+\source{FiniteDriver}{Machine.periodic}\quad\runlab{branch}{Run XH}}
+
+\chapter{14}{WRITABLE REGISTERS}{Two gates share a register}
+Put five raw bits in physical order $Z,D,C,B,A$ at sites 0 through 4. The next 43 cells hold a program. The right tail is zero. Every 2,048 ticks the entire 43-cell program and the three controls $A,B,C$ return in the frame moving right. The other two bits can change.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Program & Update of $D$ & Update of $Z$ & Choices\\
+\midrule
+Single & $D$ & $Z\oplus p(A,B,C)$ & 256\\
+Paired & $D\oplus g(A,B)$ & $Z\oplus h(B,D)$ & $16\times16$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The paired program uses the old $D$ in the second expression. It therefore reads the first gate's write on the following round. After two rounds the target is
+\[
+ Z_2=Z_0\oplus h(B,D_0)\oplus h\bigl(B,D_0\oplus g(A,B)\bigr).
+\]
+
+\sectiontitle{A four-step cycle}
+Choose \code{88}, so both gates are AND. Set $A=B=1$ and $C=D=Z=0$. The first two cells below, in green, are $Z,D$ in physical order. The report on the right reads them as $D,Z$. Lighter cells are ones. All the purple cells return unchanged.
+
+\begin{center}\input{pair.tex}\end{center}
+
+At tick 2,048 the first gate has set $D$. At tick 4,096 the second gate has used that value to toggle $Z$. On the fourth round the initial register returns. Four rounds always suffice for these circuits. The example shows why two would be insufficient.
+
+\sectiontitle{How to find the programs}
+In right-moving coordinates $y_t(i)=x_t(t+i)$, the update is
+\[
+ y_{t+1}(i)=y_t(i)\oplus\bigl(y_t(i+1)\lor y_t(i+2)\bigr).
+\]
+The program evolves independently of its inputs to the left. Extending a periodic program by one cell on that side preserves or doubles its period. An accelerated search enumerates short cycles. Lean checks the chosen programs on all 16,384 combinations of mode, opcode and register, then uses restoration to prove indefinite repetition.
+
+\evidence{\source{Programmable}{Placed.forever}\quad\source{Programmable}{Programmable.paired}\quad
+\source{Programmable}{Programmable.four}\quad\runlab{paired}{Replay 88}}
+
+\chapter{15}{DATA-DEPENDENT TIMING}{A bit chooses the next receiver}
+One way to put a decision back into the machine is to change the time of its next interaction. A 40-cell clock supports hold, flip, clear, set, two conditional delays and a fixed speedup. A repeating program writes a bit, flips it, adds two beats if the new bit is zero and reads the result back. Successive rounds take 1,548 and 1,524 ticks in alternating order.
+
+Changing one written bit reverses the order of the durations. Every pair of rounds takes 3,072 ticks and moves the reader 1,448 sites left. At these aligned samples the ordinary and edited runs disagree forever. Another clock uses 230 cells. It tests for phase 2 of a four-phase cycle and can write the result back.
+
+\sectiontitle{A chain of physical encounters}
+Another circuit starts with two individual cells $U,V$ at sites 17 and 18. At tick 11, site 11 holds $S=(\neg U)\land V$. One value selects a receiver after three writes and the other after four. The last write is read, and the result activates the next receiver.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}r rrc rrc@{}}
+\toprule
+& \multicolumn{3}{c}{\code{11} gives three writes} & \multicolumn{3}{c}{\code{01} gives four writes}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Stage & Tick & Site & Bit & Tick & Site & Bit\\
+\midrule
+\rawinput chain.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+For every $k\ge0$, the output is $S$ at tick $63+78k+16S$ and site $-15-40k+16S$. A high marker four ticks earlier signals which time to use. The observer can follow the marker without computing the selector.
+
+\sectiontitle{Test whether the result matters}
+In a diagnostic copy, invert only the output at any stage. Exactly 78 ticks later and 40 sites to the left, the corresponding output is reversed. This proves an effect on the next result. Indefinite operation is proved for the ordinary run.
+
+A common 178-bit window generates the program to the left, so a finite prefix and a repeating tail suffice for all four inputs. Each encounter has a fresh section of this fixed tape available. The chain carries one bit of state.
+
+\evidence{\source{ClockLoop}{ClockLoop.retention}\quad\source{Crossing/Infinite}{Connect.causal}\quad
+\source{Crossing/Tail}{Connect.fixed\_tails}\quad\runlab{chain}{Watch the chain}}
+
+\chapter{16}{FINITE FORMULAS}{Compute an arbitrary Boolean formula}
+Given a finite formula made of variables, false, NOT and AND, a compiler specifies a finite patch between two blank tails. Every cell is a constant or an unmodified copy of one input bit. An input may appear at many sites. At a time and site fixed by the formula alone, a single physical bit equals its value.
+
+\sectiontitle{Three switches on five states}
+Here the symbols \code{A}, \code{B}, \code{C} refer to a new pulse layout. A state is a five-cell word with the leftmost cell as the low bit. The integers $12,16,19,24,27$ encode states 0 through 4. An 18-cell command consumes a pulse with one of those states.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}crccccc@{}}
+\toprule
+Command & Code & From 0 & From 1 & From 2 & From 3 & From 4\\
+\midrule
+\code{A} & 39168 & 4 & 1 & 3 & 2 & 0\\
+\code{B} & 194048 & 3 & 0 & 4 & 1 & 2\\
+\code{C} & 194304 & 1 & 0 & 4 & 3 & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\code{B} and \code{C} differ only at offset 8. An input switch \code{X} is therefore a command with one raw input cell. For a short physical demo put the command at 0 and the state at 2,048. Read five cells at 1,025 on tick 1,028. State 0 becomes 3 under \code{B} and 1 under \code{C}.
+
+\sectiontitle{Combine two computed answers}
+The compiler follows \href{https://doi.org/10.1016/0022-0000(89)90037-8}{Barrington's width-five construction}. Read command words from right to left. A formula acts by the identity when false and by the cycle $R=(0\ 3\ 4\ 2\ 1)$ when true. The compiler also builds the inverse action. For a variable use \code{ABXXABCXX}. For negation follow the inverse by $R$.
+
+For conjunction, let $F,G$ be the subprograms and write $U=CFC$, $V=AGA$. The word $UVU^{-1}V^{-1}$ is the identity if either subformula is false and gives $R$ if both are true. Lean checks the five-state identities and composes the physical transitions. From state 0, the final state is 0 or 3, distinguished by bit 4.
+
+\aside{\textbf{Cost.} Depth $d$ needs at most $12\cdot4^d-3$ switches. Preserving all earlier commands uses gaps with a tower of exponential upper bounds. The proof covers the full layout. The browser replays one instruction with a shorter gap checked by direct evolution.}
+
+\evidence{\source{FiveFormula}{Five.simple}\quad\source{FiveFormula}{Formula.physical}\quad
+\notes{FIVE_PULSE}{Full construction}\quad\runlab{five}{Try the switch}}
+
+\chapter{17}{UNBOUNDED CARRIES}{One defect, infinitely many digits}
+Repeat the tile \code{00001000111000111111} throughout the line, starting one tile at site 0. Change the 1 at site 14 to 0. This is the entire input, regardless of how many counter digits we want to observe.
+
+At tick $384k$ use site $384k$ as the origin. The half-line on its right, including the origin, has returned. To its left compare the row with the original repeating tiles, starting at distance $d=0$ for the adjacent site. Let $d_i$ be the distance of the nearest mismatch at launch $k=2^i$.
+
+\begin{center}\input{ruler.tex}\end{center}
+The highlighted positions give the nearest changes. The right column is the digit index, a label for a location. The first four distances are $0,1,3,5$. For every positive $k=2^im$ with $m$ odd, the nearest change is at $d_i$. Thus every digit is reached infinitely often.
+
+\sectiontitle{Why there is always another digit}
+The rightmost difference stays at a fixed index in the moving frame. Its two right neighbors agree in both rows. The next tick therefore changes both bits together or leaves both unchanged. Comparing the clock after one period and two periods shows that the first difference cancels on doubling. The next mismatch must be farther left. A trit moving through the original tiles guarantees that some difference remains.
+
+\sectiontitle{An actual carry}
+At intervals $P=384\cdot2^i$, the block from digit $i$ up to the next digit alternates between two words. Call its phase $b$. The next digit changes from $y$ to $y\oplus b\oplus c$ for a fixed bias $c$. Replacing only that source block by its other phase leaves the receiving cell initially untouched and reverses its readings at odd multiples of $P$.
+
+This gives causal carries at unbounded depth on one orbit. The schedule is fixed. An arbitrary program still needs a way to use stored data to redirect subsequent writes.
+
+\evidence{\source{Ruler}{Ruler.nearest}\quad\source{RulerCarry}{Engine.carry}\quad
+\source{RulerCarry}{Engine.transmits}\quad\runlab{digits}{Follow the first launches}}
+
+\chapter{18}{READOUT AND ROUTING}{Where does the computation happen?}
+An output can be a bit used by the next gate, a word decoded by a reader or a cell selected by an outside observer. The distinction matters when connecting circuits.
+
+\sectiontitle{One moving register}
+Use three raw bits $A,B,D$ at sites 0, 2, 3. The initial string in increasing site order is \code{0100110001000 A0BD100000}. Eight ticks later a seven-cell packet starts at site $-5$. Cells at offsets 0, 3 and 6 give
+\[
+ A,\quad B,\quad D\oplus\bigl((\neg A)\land(\neg B)\bigr).
+\]
+Further commands can act on this packet directly. Command 0 takes 15 ticks and moves seven sites left. Command 1 takes 11 ticks and moves five sites left. Together they generate 192 permutations. With input \code{000} and program \code{010} the physical trace is
+\[
+ \mathtt{000}\xrightarrow{8}\mathtt{001}\xrightarrow{15}\mathtt{000}
+ \xrightarrow{11}\mathtt{101}\xrightarrow{15}\mathtt{100}.
+\]
+The numbers above the arrows are elapsed ticks. The result is ready at tick 49.
+
+\sectiontitle{Sixteen outputs at once}
+In a separate arrangement, each 232-cell tile holds an independent pair of inputs. Six ticks into a cycle, sixteen different sites give all sixteen Boolean functions. NAND, NOR and AND occupy three adjacent cells. One ordinary Rule 30 update combines them to give OR. After seventeen ticks the entire array returns, translated seventeen sites right.
+
+\sectiontitle{All four-input truth tables on one patch}
+Choose four individual bits in \code{110AB0110C1101D1}, with zeros everywhere else. In the frame moving left, column $j$ is site $j-t$. By tick 520 the sixteen input choices have reached distinct phases of one 16-tick cycle on the first 401 columns.
+
+Allow sixteen more ticks per column up to column 34,860. The proof finds 4,116 columns whose rotations cover all $65{,}536$ truth tables. For example, column 4,915 gives odd parity at tick 551,890 and every sixteen ticks thereafter.
+
+\aside{\textbf{Who selects the function?} The observer chooses the tap and phase. The patch is unchanged. The router instead produces a packet that another physical command can use immediately.}
+
+\evidence{\source{RoutingLoad}{Triple.execute}\quad\source{ClockTiles}{ClockTiles.parallel}\quad
+\source{Lookup}{Lookup.lookup}\quad\runlab{lookup}{Edit a truth table}}
+
+\chapter{19}{RESEARCH PLAN}{What would prove universality?}
+Rule 30 already supports finite programs, indefinite loops and unboundedly many recurring counter positions. These results concern several different initial layouts. To reach the goal on page 7 we need one construction with a common interface throughout an unbounded computation.
+
+\sectiontitle{Verifying a witness versus finding one}
+By the Davis--Putnam--Robinson--Matiyasevich theorem, every computably enumerable set $S$ has a fixed polynomial representation
+\[
+ x\in S\quad\Longleftrightarrow\quad
+ \exists\,w\in\mathbb N^k,\quad P(x,w)=0 .
+\]
+Supply natural numbers as unary strings of plus signs. Given such a representation, Lean proves the corresponding equivalence using the physical polynomial test on page 13. For each $w$ the sample time is computable. Whether \emph{some} witness seed succeeds can be undecidable. Each new guess changes the initial row. The target theorem in this project instead quantifies over time on the \emph{same} initial row.
+
+\sectiontitle{A concrete route using cyclic tag systems}
+A cyclic tag program repeatedly deletes its first bit. On 1 it appends the word at the current instruction. On 0 it appends nothing. The instruction pointer then advances cyclically. An empty queue stays silent. Use the encounter of a 1 at a designated instruction as the marked event.
+
+\begin{enumerate}
+\item \textbf{Checked.} A pass over the original queue can collect the new word in order. Padding preserves the real symbols and the marked event.
+\item \textbf{Open.} Encode those passes physically. A later pass must read its predecessor's output, with room to grow and with the correct instruction phase.
+\item \textbf{Open.} Restore the interface after each silent pass. Prove this for every length and give a decoder and a positive clock.
+\item \textbf{Open.} Detect a marked event at a fixed interval. Prove silence at every earlier tick. The single-cell alarms 0 and 1 and the pair 11 already have decidable reachability on periodic tails.
+\item \textbf{Open.} Instantiate the Lean reduction and match its marking convention to a fixed universal source program from the external universality theorem.
+\end{enumerate}
+
+{\small Further reading\quad \href{https://doi.org/10.2307/2273588}{Jones on universal Diophantine equations}\quad
+\href{https://arxiv.org/abs/0906.3248}{Cook on Rule 110}\quad
+\notes{PROOF_PLAN}{Source theorem and plan}\par}
+\evidence{\source{Diophantine}{Diophantine.reduction}\quad\source{Plan/Pass}{Construction.correct}\quad
+\href{\site\#proof}{Live proof checklist}}
 \end{document}
