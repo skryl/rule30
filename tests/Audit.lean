@@ -576,3 +576,12 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Routing.Seven.Circuit.finite
 #print axioms Routing.Seven.Circuit.physical
 #print axioms Routing.Seven.Circuit.and_gate
+#print axioms Actions.unique
+#print axioms Actions.encode_decode
+#print axioms Actions.periodic
+#print axioms Actions.realizes
+#print axioms Actions.arbitrary_controls
+#print axioms Actions.next
+#print axioms Actions.every_identifier
+#print axioms Actions.equal_iff
+#print axioms Controlled.Formula.computes
