@@ -242,3 +242,5 @@ import Rule30.WatchRayStore
 import Rule30.CompassFourPeriod
 import Rule30.CompassFourRead
 import Rule30.CompassFourEncoding
+import Rule30.WatchHeadChain
+import Rule30.WatchHeadFour
