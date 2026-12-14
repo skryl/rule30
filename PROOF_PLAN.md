@@ -2,17 +2,25 @@
 
 **Open problem.** Can one Rule 30 orbit repeatedly choose what to
 write, read what it wrote and retain the other records as its storage
-grows? A [zero test on one register](FORWARD_BORROW.md) can now
-control another register. A [computed address](WATCH_HEAD_PIPE.md)
-feeds the next sweep. We still need an invariant for an entire
-computation of a universal machine.
+grows? The goal is a simulation invariant for an entire computation
+of a universal machine. See the [five routes](guide/universality.md)
+for the required encoding, progress and detection guarantees.
 
-**The next two tests.** For counters, make the second instruction
-consume the two updated words. A useful benchmark is to transfer a
-unit until the source register reaches zero, then exchange roles
-without resetting either register. For cyclic tags, let a head bit
-and phase choose an appendant. After one pass the resulting records
-must supply the input to the next pass, including zeros and gaps.
+**Two counters.** The [transfer benchmark](WATCH_HEAD_SPLIT.md)
+now runs indefinitely. At zero the balances exchange roles and the
+machine counts laps. Their sum stays fixed. A [different circuit](COMPASS_BORROW.md)
+returns both updated registers, but they form a single countdown.
+A [test of any finite word](COMPASS_PULSE.md) enables or suppresses
+an unbounded counter. Each visit still tests the same word.
+The next test is to increment one balance while retaining the other,
+then branch on a zero test of a value the machine changed. Both
+registers must eventually support either operation without a width bound.
+
+**Cyclic tags.** A [16-tick selector](WATCH_HEAD_MUX.md) uses its
+last write to choose the next address. A [remote command](QUAD_RHYTHM.md)
+can issue a word test or a write while preserving the remaining program.
+Let a head bit and phase choose an appendant. After one pass the resulting
+records must supply the next input, including zeros and gaps.
 
 **One detector ruled out.** The [hexadecimal word machine](WATCHED.md)
 can grow forever. Yet with its exact period-seven left half and
@@ -20,8 +28,11 @@ stationary `01` at sites 0 and 1, [the first hit is uniformly
 bounded](WATCH_DEADLINE.md) for every right half, even an infinite
 one. Changing the word alone cannot implement arbitrary halting.
 A different [growing word](QUICK_LIBRARY_STEER_WORD.md) chooses
-when to turn a reader back toward a fixed comparison. Its reader
-can return once. A restart on the new data remains open.
+when to turn a reader back toward a fixed comparison. During its
+advance a [newly written bit](MOTOR_LOOP.md) can decide whether a
+92-cell controller resets. A [three-input experiment](MOTOR_TRIPLE.md)
+uses a fresh result beyond another full reset. The next challenge is
+to preserve a usable encoding of the operands for arbitrarily many resets.
 
 **Memory that is read and rewritten.** On one orbit a
 [carry scan](WATCH_HEAD_CONTACT.md) reaches an unbounded sequence
@@ -30,7 +41,10 @@ written value at the next visit. The logical digits above the carry
 are preserved. The operation is always increment. A separate
 [zero-test chain](WATCH_HEAD_ZERO.md) passes the result of one gate
 into the next while preserving every unread field. Its length is
-specified at initialization.
+specified at initialization. A [bank of controllers](FORWARD_WALL.md)
+adds one controller on each sweep and revisits every older one.
+Each can use what it wrote locally. General communication between
+those controllers remains open.
 
 **The two-record test.** A [32-tick sweep](WATCH_HEAD_CHOICE.md)
 alternates destinations. A [computed selector](WATCH_HEAD_ROUTE.md)
@@ -245,7 +259,7 @@ store.
 Our primary target is one complete pass over a cyclic tag tape.
 A pass can rebuild the queue from left to right. The active phase,
 the distinction between zero and padding, and every marked event must
-survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=102)
+survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=112)
 describes this route and four alternatives.
 
 | Part of the argument | Status |

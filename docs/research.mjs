@@ -291,11 +291,20 @@ discoveries.push(
   ["Two NOR commands read at once","A selector toggles one command. Two gates read the command pair simultaneously. A nonlinear operation and a programmed gate then supply the next selector. Ordinary pairs start at zero.",["NorContinue","NorDual.forever",growthRevision,110]],
 );
 
+discoveries.unshift(
+  ["A word decides whether to count","A zero test on any finite word enables an unbounded count. Otherwise the counter retains its original value at the chosen precision. Each branch restores the same test word, and the return times can differ.",["CompassPulseCycle","Job.operation",growthRevision,95]],
+  ["Transfer units and reverse at zero","Two balances trade units until the sender empties. The roles then reverse. An unbounded register counts laps, while the total of the two balances stays fixed.",["WatchHeadSplitWalk","HeadSplit.simulation",growthRevision,41]],
+  ["A gate result survives a reset","The controller resets three times with three independent inputs. At tick 45 a cell holds the third bit flipped exactly when both other inputs are zero. In one example this result affects the fourth reset.",["MotorTriple","Triple.tested",growthRevision,54]],
+  ["New records join a working bank","A single 1 on a blank line supplies a growing bank of controllers. Each sweep adds one and revisits all the old ones. A written bit can direct another write within the same controller.",["ForwardWallGrowth","ForwardWall.grows",growthRevision,69]],
+  ["Interleave remote writes and word tests","A written bit passes into the next test or write. Any finite sequence works, with the remaining instructions intact. The program is supplied at initialization.",["Quad/GliderRhythmChain","Machine.append",growthRevision,120]],
+  ["An infinite sequence of controlled flips","A written XOR result controls the next operation. Every finite input sequence is possible. For any one finite seed and starting launch the incoming bits eventually stay zero.",["TransitLinkLimit","Level.eventually_blank",growthRevision,51]],
+);
+
 const open=[
   ["A · Advance a cyclic tag queue","Use a real head bit and phase to choose an append. Generate the right string on 1 and nothing on 0. Keep zeros distinct from padding. Start the next pass from those actual results and preserve the mark that means halt."],
-  ["B · Control two independent counters","A full zero test can choose whether to decrement a second register. Feed the updated values into a new instruction. Transfer units until one count reaches zero, exchange roles and repeat. Allow both counts to grow without a fixed width."],
+  ["B · Control two independent counters","Transfers already reverse when one balance reaches zero. Break the fixed total by incrementing one balance independently. Use the updated zero flags to choose the next instruction. Allow both numbers to grow without a fixed width."],
   ["C · Search over witnesses","Generate successive candidate tuples and test them against the same fixed equation. Retain the input while the tuple grows. Stop on the first solution without supplying a time bound or a proposed solution."],
-  ["D · Change the growing word’s stop test","The Watched detector has a uniform bound for every right half. Change the observation or the controller. Prove that the resulting word simulates a universal program and reports exactly when that program halts."],
+  ["D · Program a growing word","One word has a bounded first alarm. Another can reset its reader around a new computation. Preserve the meaning of the operands through as many resets as the program needs, and report exactly when it halts."],
   ["E · Close the return path","A carry scan already reads and rewrites digits at unbounded depths. Its operation is always increment. Make a stored answer choose the next operation, keep every other record usable and repeat on the same orbit."],
   ["Tie detection to source halting","Fixed detectors now work on specific machines. The successful design must report if and only if the simulated source halts. Its initial row cannot depend on a future halt time."],
   ["A verified reduction","Fix one universal source, vary only the encoded input, and prove that every simulated step finishes in positive finite time. Verify the full Rule 30 construction in Lean and match the exact halting convention of the external theorem."],

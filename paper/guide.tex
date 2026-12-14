@@ -11,7 +11,7 @@
 \sectiontitle{What works now}
 One register runs all 16 Boolean gates. A second runs \readat{dfa}{any four-state automaton}. Other layouts evaluate Boolean formulas, compare unbounded lengths and use a written bit as a memory address.
 
-A \readat{borrow}{zero test on one register} controls a write on a second. A separate \readat{steer}{growing word} decides when its reader turns back. For another word we can now prove a \readat{deadline}{uniform limit on the first alarm}. We still need the updated data to direct arbitrarily many new instructions.
+A \readat{widepulse}{word-wide zero test} can enable an unbounded count. Two \readat{transfer}{balances} can exchange units indefinitely, with a fixed total. A \readat{writeback}{written bit} decides whether its reader resets. We still need the program to direct repeated updates to independent, growing memory.
 
 \sectiontitle{Where to start}
 For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
@@ -114,6 +114,8 @@ Select a chapter to open it. The \readat{guide2}{next page} covers timing, growi
 \jump{reach}{A bit returns across a long delay}
 \jump{nextwrite}{The next address comes from a write}
 \jump{courier}{A write becomes an instruction}
+\jump{mux}{One address every 16 ticks}
+\jump{rhythm}{A write chooses a word test}
 \topic{Continue reading}
 \jump{guide2}{Timing and growing storage}
 \jump{coverage}{What one orbit can supply}
@@ -132,7 +134,7 @@ Each page links to a proof, derivation or replay. Search programs find candidate
 \chapter{guide2}{CONTENTS \quad / \quad 2 OF 2}{From timing to unbounded storage}
 The \readat{guide}{first page of the guide} covers programs and circuits. Here the question is whether the same input can keep working as the computation grows.
 \par\begingroup
-\setlength{\parskip}{1.5pt}
+\setlength{\parskip}{.9pt}
 \small
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{IV\quad Timing and arithmetic}
@@ -154,6 +156,9 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{decrement}{Reusing a count for subtraction}
 \jump{walk}{A counter that reverses itself}
 \jump{borrow}{A zero flag controls a second register}
+\jump{borrow64}{Two updated registers return}
+\jump{transfer}{Transfer units and reverse}
+\jump{widepulse}{A word decides whether to count}
 \topic{V\quad Growing storage}
 \jump{17}{An unbounded sequence of digits}
 \jump{depth}{A carry changes two decisions}
@@ -163,12 +168,15 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{array}{Old gates beside new pairs}
 \jump{remember}{Reading all earlier writes again}
 \jump{steer}{A growing word turns the reader}
-\jump{transducer}{The diagonal tape}
-\jump{stock}{A word that grows on each scan}
-\jump{edge}{Choose a new block with a gate}
+\jump{writeback}{A write decides the next reset}
+\jump{triple}{Three returns and a zero test}
+\jump{wall}{Keep writing all the old records}
 \end{minipage}\hfill
 \begin{minipage}[t]{.49\linewidth}
 \topic{V\quad Growing storage, continued}
+\jump{transducer}{The diagonal tape}
+\jump{stock}{A word that grows on each scan}
+\jump{edge}{Choose a new block with a gate}
 \jump{boundary}{Read a moving boundary}
 \jump{fresh}{First writes and later decisions}
 \jump{watch}{Testing a growing word on every tick}
@@ -185,6 +193,7 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{shuttle}{A record chooses the next operand}
 \jump{deep}{A decision from arbitrarily deep data}
 \jump{simultaneous}{Many answers at once}
+\jump{pulse}{A repeated choice at one site}
 \topic{VI\quad Scans and transformations}
 \jump{rings}{Programmable scans and addition}
 \jump{twin}{Three writes at one address}
@@ -193,6 +202,7 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \jump{coverage}{What can one orbit supply?}
 \jump{periods}{How quickly can periods double?}
 \jump{cost}{How much space does coverage take?}
+\jump{links}{A write supplies the next control}
 \jump{fourlogic}{Exactly 32,768 four-bit programs}
 \jump{blocks}{What can a command remember?}
 \topic{VII\quad Paths to universality}
@@ -204,11 +214,7 @@ The \readat{guide}{first page of the guide} covers programs and circuits. Here t
 \endgroup
 
 \sectiontitle{Three questions to ask about a circuit}
-\trial{Who chooses the operation?}Some programs read commands laid out in advance. Other circuits make a choice from the current state. Look for decisions that can change their own future inputs.
-
-\trial{Where is the old result?}A written bit can remain detectable forever on a moving ray. A computation needs to bring it within reach of another operation.
-
-\trial{How often can that happen?}A proof for an arbitrary number of prearranged operations need not give a single input that can continue without a prearranged stopping time.
+Who chooses the next operation? Where can we find the previous answer? Can the circuit use that answer again on the same run? A long prearranged program can answer the first two questions without giving one input the ability to compute indefinitely.
 
 \evidence{\readat{goal}{Proof standard}\quad\href{\site\#circuits}{Circuit directory}\quad
 \href{\site\#proof}{Live checklist}\quad\readat{guide}{First contents page}}

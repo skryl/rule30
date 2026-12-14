@@ -13,6 +13,10 @@ Rows are functions from the integers to bits. The local update is
 
 | Lean module | Theorems and scope |
 | --- | --- |
+| [Unit transfer](../Rule30/WatchHeadSplitWalk.lean) | Balances exchange roles at zero and a lap counter grows. Their sum stays fixed. |
+| [Conditional increment](../Rule30/CompassPulseCycle.lean) and [next read](../Rule30/CompassPulseHandoff.lean) | Test any finite word and reuse a changed digit on the next visit. The test word stays constant. |
+| [Growing bank](../Rule30/ForwardWall.lean) | Each controller uses its earlier results. Every sweep adds another controller. |
+| [Write and reset](../Rule30/MotorLoopCausal.lean) and [three inputs](../Rule30/MotorTriple.lean) | A new bit controls a later reset. Three independent operands can be recovered after a controlled flip. |
 | [Subtraction and zero flag](../Rule30/ForwardBorrow.lean) | The first word's zero flag selects whether to decrement the second. Both widths are arbitrary. Readings are serial and recur unchanged. |
 | [Data-dependent turn](../Rule30/QuickLibrarySteerEncode.lean) | A growing word directs a traveling reader. A difference between two fixed sites occurs exactly on the returning branch. |
 | [Watched deadline](../Rule30/WatchBound.lean) and [decision procedure](../Rule30/WatchDecide.lean) | With the specified period-seven left half and any right half, the first `01` at sites 0 and 1 is before 4 × 123⁸⁷ ticks or never occurs. |

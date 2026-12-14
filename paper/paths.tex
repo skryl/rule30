@@ -44,7 +44,7 @@ Input & Padded output & Next phase & Fired this pass?\\
 The middle two outputs agree, so reading only the final queue loses the halt signal. Lean proves this pass specification and the equivalence of eventual firing for any source program. The reduction from Turing machines is an external theorem.
 
 \sectiontitle{Missing physical construction}
-The \readat{courier}{moving gate} passes on the value it just wrote. The \readat{remember}{archive} supplies new locations. Make each bit and phase choose the correct appendant, skip padding and mark the new end. Test expansion first with $0\mapsto01,\ 1\mapsto10$. Feed that output into another pass. Then implement the universal table and preserve every marked event.
+The \readat{mux}{moving gate} passes on the value it just wrote. A \readat{wall}{growing bank} revisits old records. Make each bit and phase choose the correct appendant, skip padding and mark the new end. Test expansion first with $0\mapsto01,\ 1\mapsto10$. Feed that output into another pass. Then implement the universal table and preserve every marked event.
 
 \evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
@@ -69,8 +69,8 @@ Decrement $c$, target $q$, if $c>0$ & $c\gets c-1$ & $q$\\
 \end{center}
 A missing instruction halts. The direction of the branch matters for this minimal instruction set. Use a compiler from a fixed universal machine to the chosen semantics. A proof of undecidability by itself would leave the required translation unspecified.
 
-\trial{Already available}A \readat{borrow}{zero flag on one word} selects the operation on another at arbitrary widths. Later passes replay the same subtraction. An independent \readat{walk}{unbounded signed counter} reverses its direction on a four-step schedule.
-\trial{Next experiment}Make the next instruction consume the updated words. Transfer units until one register reaches zero, reverse the roles and repeat. Then allow independent growth and let the zero flag direct the program.
+\trial{Already available}Two \readat{transfer}{balances} transfer units until one reaches zero, then reverse roles. Their sum stays fixed. A \readat{widepulse}{word-wide test} enables or suppresses counting, but the tested word stays fixed.
+\trial{Next experiment}Change one balance while preserving the other. Use its new zero flag to choose the next instruction, and make either balance available for the next test.
 
 \sectiontitle{C \quad Search for a solution to an equation}
 By the Davis--Putnam--Robinson--Matiyasevich theorem, for a suitable fixed integer polynomial $P$, a halting problem can be written as
@@ -90,11 +90,11 @@ The \readat{alarm}{polynomial alarm} checks any supplied tuple. This gives a fam
 The first three routes start with a known model of computation. Two further routes start with the structures that Rule 30 already provides. A complete construction along \emph{one} route would suffice.
 
 \sectiontitle{D \quad Program a growing word}
-The \readat{deadline}{hexadecimal alarm} has a uniform deadline. Its right half alone cannot encode universal halting. A different \readat{steer}{growing word} already decides whether to send its reader back.
-\trial{Next experiment}Make a return launch the next operation. Preserve a decodable word on both branches. Prove that a fixed detector can distinguish a source halt from all intermediate decisions.
+The \readat{deadline}{hexadecimal alarm} has a uniform deadline. Its right half alone cannot encode universal halting. In a different \readat{triple}{growing word} a gate output affects a later decision even after the controller resets.
+\trial{Next experiment}Preserve the interpretation of the operands through arbitrarily many resets. Make each branch supply the next operation or signal a source halt.
 
 \sectiontitle{E \quad Connect a sender, memory and a return path}
-A \readat{shuttle}{stored decision} can enable the next transfer indefinitely. A \readat{deep}{shared reader} can reach arbitrarily deep generated differences when prepared for a pair of histories.
+A \readat{wall}{growing bank} repeatedly writes and reads old records locally. A \readat{deep}{shared reader} can reach arbitrarily deep generated differences when prepared for a pair of histories.
 \trial{Next experiment}Let a stored result determine how far to scan. Load that bit, write the new result and restore the same reader with the other records intact. Prove this works at every depth needed by one computation.
 
 \sectiontitle{What every complete proof must deliver}

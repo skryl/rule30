@@ -18,10 +18,10 @@ the target and provides a two-page directory.
 | --- | --- |
 | Programs and finite control | `programs.tex`, `states.tex` |
 | Signals and feedback | `signals.tex`, `travel.tex` |
-| Memory and writes | `memory.tex`, `rewrites.tex`, `routing.tex`, `decisions.tex` |
-| Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex`, `branches.tex` |
-| Growing storage | `growth.tex`, `access.tex`, `expansion.tex`, `watched.tex`, `deadline.tex`, `stations.tex` |
-| Scans and transformations | `scans.tex`, `bounds.tex` |
+| Memory and writes | `memory.tex`, `rewrites.tex`, `routing.tex`, `decisions.tex`, `select.tex` |
+| Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex`, `branches.tex`, `transfers.tex` |
+| Growing storage | `growth.tex`, `access.tex`, `wordcycle.tex`, `expansion.tex`, `watched.tex`, `deadline.tex`, `stations.tex`, `pulse.tex` |
+| Scans and transformations | `scans.tex`, `links.tex`, `bounds.tex` |
 | Five routes and shared proof obligations | `paths.tex` |
 
 Each chapter starts a page. A chapter ID links its entry in the guide to

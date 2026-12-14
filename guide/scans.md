@@ -1,8 +1,15 @@
 # VI. Scans and transformations
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 92](https://rule30.computer/rule30-computer.pdf#page=92) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 101](https://rule30.computer/rule30-computer.pdf#page=101) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## How a scan uses the previous answer
+
+A [fixed receiver](../TRANSIT_WEST.md) waits through an arbitrarily
+long aligned delay. A [moving probe](../COMPASS_PROBE.md) recovers a
+temporary write and uses it to change another address. A third layout
+[links infinitely many controlled flips](../TRANSIT_LINK.md). It can
+receive any finite string. For each fixed launch and finite seed the
+incoming bits eventually stay zero.
 
 A [programmable scan](../RING_SCAN.md) visits a finite vector of bits
 in order. Its running state becomes an operand for the next update. A

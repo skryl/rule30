@@ -4,6 +4,15 @@
 
 ## Choosing where to write
 
+**[Use the value just written as an address](../WATCH_HEAD_MUX.md).**
+Every 16 ticks a command toggles one of two bits. The new value
+selects the next target. Later passes reproduce the original choices.
+
+**[Interleave distant writes and whole-word tests](../QUAD_RHYTHM.md).**
+Either instruction restores the starting layout for the next one.
+A [timing comparison](../QUAD_DELAY.md) counts an extra 46 ticks for
+each stored one. Any finite program can be prepared in advance.
+
 **[Write a bit that selects the next destination](../WATCH_HEAD_PIPE.md).**
 Every 512 ticks a circuit changes one bit in each of two pairs.
 The bit just written in the first pair selects a target in the

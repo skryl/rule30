@@ -1,0 +1,50 @@
+\chapter{links}{DISTANT WRITES}{Use a written bit as the next control}
+In a frame moving one site right per tick, data can travel to
+smaller ray numbers. Here are three ways to transport and reuse a
+value. Each is a separate construction.
+
+\sectiontitle{Wait for a message}
+A fixed receiver occupies 32 cells. Let $n$ be any positive
+multiple of 2,048. Place $2n-2$ zeros after the receiver, followed by
+10 to send zero or 01 to send one. The rest is arbitrary.
+The last receiver cell, ray 14, first falls at tick $n$. The next
+cell holds the payload. Sixteen ticks later ordinary site $n-1$
+holds its complement. With a blank right side the receiver waits
+forever. This detector moves with the receiver.
+
+\sectiontitle{Recover a transient write}
+On a periodic left background and a blank right side, change two
+initial cells independently. A scan can then write either bit $W$,
+restore that address, recover $W$ and use it to act on a second
+independent bit $V$. One four-case example has these readings.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}rrll@{}}
+\toprule
+Tick & Site & Value & Operation\\
+\midrule
+453 & 435 & $W$ & First write\\
+458 & 440 & $\neg W$ & Restore the original record\\
+1,024 & 1,004 & $V$ & Read a second record\\
+1,026 & 1,008 & $W$ & Recover the write\\
+1,029 & 1,009 & $V\oplus W$ & Update the second record\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Changing only site 435 at tick 453 reverses both the recovered
+bit and the final result. Other examples place the first operation
+arbitrarily far into memory.
+
+\sectiontitle{Link infinitely many gates}
+Every nonempty finite seed on a blank line admits a schedule of
+successive controlled flips. A pair of cells supplies the control
+across a clear interval. The result becomes the next control at
+the same moving address. The remaining register undergoes an
+invertible change of coordinates for each branch.
+
+Any finite data string can enter such a scan. Yet for any fixed
+starting launch the incoming bits eventually stay zero. Extending
+the computation needs a continuing source of useful data.
+
+\evidence{\notes{TRANSIT_WEST}{Receiver}\quad\notes{COMPASS_PROBE}{Two writes}\quad
+\notes{TRANSIT_LINK}{Infinite scan}\quad\source{TransitLinkLimit}{Eventual zeros}}

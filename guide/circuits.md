@@ -44,6 +44,7 @@ waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
 
 | Construction | What works |
 | --- | --- |
+| [A written bit controls the reset](../MOTOR_LOOP.md) | [Watch the write](https://rule30.computer/#circuits?demo=growth&mode=writeback&word=10&t=22), [check the reset](https://rule30.computer/#circuits?demo=growth&mode=writeback&word=10&t=44) or [follow the first report](https://rule30.computer/#circuits?demo=growth&mode=writeback&word=10&t=351). |
 | [Two previous operands](../WATCH_DUAL.md) | [Recover Q and R](https://rule30.computer/#circuits?demo=growth&mode=dualread&t=5700), [combine Q with a third bit](https://rule30.computer/#circuits?demo=growth&mode=third&t=5800) or [test each saved bit](https://rule30.computer/#circuits?demo=growth&mode=drive&t=5600). |
 | [Two selectable banks](../WATCH_BANKS.md) | [Hand the selector to NAND](https://rule30.computer/#circuits?demo=growth&mode=bankroute&t=6090), [test both stored values](https://rule30.computer/#circuits?demo=growth&mode=bankpoll&t=45) or [change the selected site](https://rule30.computer/#circuits?demo=growth&mode=bankflip&flip=1&t=45). |
 | [A fresh input to AND](../QUAD_STATION.md) | [Trace site 26 into the fixed detector](https://rule30.computer/#circuits?demo=growth&mode=quad&t=1088). The last occupied site was initially 21. |

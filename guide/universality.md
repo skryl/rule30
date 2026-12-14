@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 101](https://rule30.computer/rule30-computer.pdf#page=101) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 111](https://rule30.computer/rule30-computer.pdf#page=111) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -10,33 +10,39 @@ sites must appear if and only if the simulated program halts.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=102).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=104)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=112).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=114)
 would settle the question.
 
 | Approach | What the construction still needs |
 | --- | --- |
 | [Cyclic tag systems](../PROOF_PLAN.md) | After reading and deleting the head, append the selected word and restore the representation of the queue. |
-| [Two counters](../FORWARD_BORROW.md) | Feed both updated registers into the next instruction and allow the program to increase either number without a width bound. |
+| [Two counters](../WATCH_HEAD_SPLIT.md) | Increment one balance without reducing the other. Branch on the newly computed zero flags. |
 | [Arithmetic search](../Rule30/Diophantine.lean) | Enumerate candidate inputs and test the equation on each one in a single run. |
-| [Growing words](../WATCH_DEADLINE.md) | Change the observation or the controller, then prove that the new system can simulate a universal machine. |
+| [Growing words](../MOTOR_TRIPLE.md) | Preserve a readable representation of the operands through arbitrarily many resets and detect the source halt. |
 | [Recurrent memory](../QUAD_SHUTTLE.md) | Select, read and rewrite old records repeatedly while keeping all other data usable. |
 
 ## What can run repeatedly?
 
-The [two-register branch](../FORWARD_BORROW.md) tests the entire
-first word and chooses whether to change the second. It replays the
-same calculation on later sweeps. In another layout, a
-[signed counter](../COMPASS_SWITCH.md) operates on the updated value
-forever. Its directions repeat every four steps. Can a zero test
-on the updated counter itself determine the next instruction?
+Three counter layouts isolate the missing step.
+
+- [Both updated registers return](../COMPASS_BORROW.md) every 64 ticks.
+  Together they encode a single countdown.
+- [Two balances](../WATCH_HEAD_SPLIT.md) exchange units until one
+  empties, then reverse. The lap counter grows. The sum stays fixed.
+- A [word-wide test](../COMPASS_PULSE.md) enables an unbounded count
+  or preserves the initial number. Every test receives the same word.
+
+Can a branch depend on a changing word and still leave the two
+registers independently writable?
 
 A [two-record circuit](../WATCH_HEAD_ROUTE.md) computes which record
 to change. The next sweep uses the change and restores both records.
 In a [second circuit](../WATCH_HEAD_PIPE.md) the newly written value
 chooses a destination on the next sweep. On a [growing tape](../FORWARD_STORAGE.md)
 one write determines the next address, but all old writes recur
-unchanged. A [traveling pulse](../QUAD_TRANSFER.md) can take a
+unchanged. A [growing bank](../FORWARD_WALL.md) rewrites earlier records
+and uses them within each controller. A [traveling pulse](../QUAD_TRANSFER.md) can take a
 different command from each record and preserve the rest of the tape.
 Can a later pass use the updated records as its own commands?
 

@@ -1,8 +1,14 @@
 # V. Growing storage
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 65](https://rule30.computer/rule30-computer.pdf#page=65) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 70](https://rule30.computer/rule30-computer.pdf#page=70) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Adding digits and preserving old results
+
+**[Rewrite the old records on a growing bank](../FORWARD_WALL.md).**
+Start with one 1 on a blank line. Every sweep adds a new controller.
+All older controllers write again and use the changed values. A hand
+alternates between two records. Each controller can use its own result
+to select a second write. Passing a command between controllers remains open.
 
 **[Let a write choose the next destination](../FORWARD_STORAGE.md).**
 The value written in one pair determines which cell to toggle in the
@@ -74,6 +80,13 @@ When the test succeeds, the reader turns back. Changing just one
 cell 113 positions into the data can change the nineteenth decision
 from a return to permanent escape.
 
+A [reset experiment](../MOTOR_LOOP.md) supplies a 62-bit frame
+after the reader. A NAND result helps write a bit that decides
+whether the frame returns again. [Inspect tick 44](https://rule30.computer/#circuits?demo=growth&mode=writeback&word=10&t=44).
+With [three literal inputs](../MOTOR_TRIPLE.md) all eight cases
+reset three times. A gate flips the third input exactly when the
+first two are zero. In one case its output affects the fourth reset.
+
 In a different layout, every four ticks Rule 30 rewrites a hexadecimal word
 and checks its first digit. The first `01` at two stationary cells
 is the machine’s report. The word can keep growing forever.
@@ -139,6 +152,11 @@ constructions.
   by a factor of four, and the launch time chooses the operands.
 
 ## Stationary readers and gates
+
+**[Use a computed address every 33 ticks](../QUICK_LIBRARY_PULSE.md).**
+Three repeating commands compute a selector, check the selected
+response and let the result affect the next write. A fixed twelve-cell
+pattern signals the selected answer, with no hits between instructions.
 
 **One scanner keeps coming back.** Every 2,634 ticks the same three
 cells feed a gate. Its result sets a counter. A second gate restores
@@ -232,7 +250,7 @@ value to site 29 at tick 3,037. A [368-tick selector](../QUAD_FUNNEL.md)
 uses its last answer to choose the next source. Its older records
 remain externally decodable.
 
-**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=89).**
+**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=97).**
 A [2,270-tick loop](../QUAD_SHUTTLE.md) stores a bit, resets every cell
 to its left, reloads the bit and uses it to control a NOR. The answer
 becomes the next stored bit. These steps repeat indefinitely. On the
@@ -243,7 +261,7 @@ operands as logical records chosen by the computation.
 The input `0010` selects B. Flip the record in a diagnostic copy to
 see A take its place.
 
-**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=90).**
+**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=98).**
 After one write and after three writes, the first 156 cells agree.
 The [same reader](../WATCH_RAY.md) can tell the two histories apart.
 One run first reports at tick 60,083. The other stays silent forever.

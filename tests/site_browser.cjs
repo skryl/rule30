@@ -601,7 +601,7 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),210);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),216);
     assert.match(await page.textContent(".headline"),/4 × 123⁸⁷/);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",

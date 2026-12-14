@@ -1,0 +1,101 @@
+\chapter{mux}{A RECURRING ADDRESS}{The new bit selects the next pair}
+One address bit can direct an unlimited sequence of writes. The first
+address and any finite list of pairs fit into a single initial row.
+Only Rule 30 acts on that row. Every 16 ticks, the circuit complements
+one of the two cells in a pair. The value it just wrote becomes the
+address for the next pair.
+
+\sectiontitle{One command}
+Let $p=0$ select $A$ and $p=1$ select $B$. Using $\oplus$ for exclusive
+OR, the complete logical update is
+\[
+ (A',B',p')=
+ \begin{cases}
+ (1-A,B,1-A)&p=0,\\
+ (A,1-B,1-B)&p=1.
+ \end{cases}
+\]
+At the read the physical order places $B$ to the left of $A$.
+The same five-cell pattern identifies the three relevant cells at
+every command. The program does not need to know the sequence of
+addresses when it sets up the pairs.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrcccc@{}}
+\toprule
+Read tick & $p$ & Old $AB$ & New $AB$ & Sent & Next target\\
+\midrule
+12 & 0 & 11 & 01 & 0 & $A$\\
+28 & 0 & 01 & 11 & 1 & $B$\\
+44 & 1 & 01 & 00 & 0 & $A$\\
+60 & 0 & 01 & 11 & 1 & $B$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{What comes back?}
+After the initial list ends, new pairs are always 01. On the same
+orbit a second process brings back arbitrarily long prefixes while
+the first pass is still writing fresh pairs. For the two-pair input
+above, a copy begins after 262,144 ticks. Change a returning operand
+there in a diagnostic run. It redirects a returning write while the
+fresh pass continues with the original values.
+
+\aside{\textbf{What this leaves open.} The ordinary return repeats
+the earlier choices. A queue machine would have to read a changed
+queue on the next pass. Its own updates must determine what comes
+back.}
+
+\evidence{\notes{WATCH_HEAD_MUX}{Example and replays}\quad
+\source{WatchHeadMuxRun}{HeadMux.observe}\quad
+\source{WatchHeadMuxCausal}{Diagnostic}\quad
+\source{WatchHeadMuxReplay}{Return proof}}
+
+\chapter{rhythm}{REMOTE WRITES}{A write chooses the next word test}
+A signal takes 1,886 ticks to cross a stored zero and 1,932 ticks to
+cross a stored one. The records have the same width. Thus crossing
+$n$ records of which $h$ are ones takes exactly $46(41n+h)$ ticks.
+A receiver that knows $n$ can use the arrival time to compare $h$
+with a chosen count. On equality it reaches a designated bit. On
+inequality it clears an earlier one.
+
+\sectiontitle{Two instructions that can follow each other}
+A second construction uses the timing difference to combine a test
+of an entire word with a distant write. The incoming command $q$ is
+a single cell. Measure distances in rays, where ray $j$ is the
+sequence of sites $j+t$ at ticks $t$.
+
+\trial{Write $b$ at distance $D$.}For any positive multiple $D$ of four,
+the circuit writes $b\oplus q$ and sends that result as the new $q$.
+The next instruction begins after $D/2+744$ ticks.
+
+\trial{Test a word $W$.}The new command is one exactly when $q=0$
+and every bit in $W$ is zero. The next launch is scheduled
+$2{,}088+1{,}886\,|W|$ ticks later.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rlcc@{}}
+\toprule
+Tick & Observation & Start at $q=0$ & Start at $q=1$\\
+\midrule
+200 & Write at distance 400, $b=1$ & 1 & 0\\
+944 & Command entering the test of 000 & 1 & 0\\
+8,690 & Command after the test & 0 & 1\\
+9,290 & Write at distance 1,200, $b=1$ & 1 & 0\\
+10,035 & First output marker & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Why a late arrival is safe}
+In the first run the test pulse arrives at tick 8,736. The next
+instruction has already started on the idle path. Its operation is
+proved for every continuation above the interface, so this overlap
+does not corrupt its operands. Either instruction restores the
+interface and preserves the remaining preparation. Any finite
+interleaving is possible. Extending it indefinitely still requires
+a source of new instructions.
+
+\evidence{\notes{QUAD_DELAY}{Count test}\quad\notes{QUAD_RHYTHM}{Combined program}\quad
+\source{Quad/GliderRhythmChain}{Machine.append}\quad
+\source{Quad/GliderRhythmRun}{Launch}}

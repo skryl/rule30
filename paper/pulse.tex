@@ -1,0 +1,51 @@
+\chapter{pulse}{A STATIONARY CONTROL BIT}{Steer a write with a computed address}
+Give each instruction eleven cells on the left of site 0. Store the
+control at site 0 and the data on sites 1 and above. If $x$ is the
+word starting at site 0, least significant bit first, a command
+with code $c$ replaces it by
+\[
+ x'=G^{11}(2^{11}x+c), \qquad
+ G(z)=z\ \mathrm{XOR}\ \big(\lfloor z/2\rfloor\ \mathrm{OR}\ \lfloor z/4\rfloor\big).
+\]
+Only Rule 30 moves the next instruction into place. The initial
+left side can use one fixed periodic tail for the repeating program
+below. A nonzero word grows eleven places per instruction.
+
+\sectiontitle{Three instructions in a loop}
+The sensor $S(y)$ is the low bit of $G^{11}(2^{12}(y\bmod512)+681)$.
+It uses only the first nine data bits. Let $b$ be the current
+control and $y=\lfloor x/2\rfloor$ the current data at each issue.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rllll@{}}
+\toprule
+Tick & Command & Hex code & New control & Report\\
+\midrule
+0 & \code{set0} & 2AB & 0 & Never\\
+11 & \code{hold} & 2A8 & $b\lor\neg S(y)$ & Never\\
+22 & \code{check} & 2A9 & $\neg b\land S(y)$ & If $b=0$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+At tick 11, write $y=2r+a$. Rule 30 has computed $a$ at site 1.
+It selects one entry of the pair $S(2r),S(2r+1)$. The next control
+is the complement of that entry. The check therefore reports
+exactly when the selected answer is one. All eight combinations
+of address and sensor responses occur on ordinary inputs.
+
+\sectiontitle{Check every tick}
+The report is \code{100101010100} on sites $-11$ through 0.
+It cannot appear between instructions. With initial word zero
+the first four reports are at ticks 121, 253, 385 and 583 in a
+direct replay. Reports leave the program running.
+
+Changing just the control at tick 22 changes the write at site 11
+at tick 33. The next cycle uses the complete new word. This gives
+repeated selection under a fixed instruction sequence. How to
+retrieve and use an arbitrary earlier logical operand remains open.
+
+\evidence{\notes{QUICK_LIBRARY_PULSE}{Eight instructions}\quad
+\source{QuickLibraryPulseCycle}{Repeated choice}\quad
+\source{QuickLibraryPulseAlarm}{Report}\quad
+\source{QuickLibraryPulseEncoding}{Periodic tails}}

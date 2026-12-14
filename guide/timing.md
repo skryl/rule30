@@ -1,6 +1,6 @@
 # IV. Timing and arithmetic
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 47](https://rule30.computer/rule30-computer.pdf#page=47) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 49](https://rule30.computer/rule30-computer.pdf#page=49) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Counting with position and time
 
@@ -22,6 +22,17 @@ decrements A modulo its width. A physical bit records whether the
 original A was zero. On zero the circuit preserves every digit of B.
 Otherwise it decrements B modulo its own width. Both widths are
 arbitrary. Later passes repeat this calculation on the original operands.
+
+**Can the next instruction use the new values?** A [two-bit zero
+test](../COMPASS_BORROW.md) controls a signed register. Both new
+values return every 64 ticks. Together they count down by one.
+Another circuit [transfers units](../WATCH_HEAD_SPLIT.md) back
+and forth and counts laps without bound. Its balances have a fixed total.
+
+**Can the tested word have any length?** A [word-wide test](../COMPASS_PULSE.md)
+takes two ticks plus one per bit. On zero, a carry reaches arbitrarily
+distant digits of a second register over time. Otherwise a chosen number
+of digits retain their values between visits. The word under test stays fixed.
 
 **Can it branch repeatedly?** A [loop of conditional tests](../BRANCHES.md)
 uses the last result to choose which of two polynomials to test. Any fixed

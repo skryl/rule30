@@ -1,7 +1,7 @@
 import {controllerTitles,controllerNotes} from "./controller-notes.mjs";
 import {monitorNotes,monitorTitles} from "./monitor-notes.mjs";
 // Proof references use the same checked revision as the research checklist.
-export const growthRevision="a067a66da550b7652efaa2a17f0f26a2c353d4de";
+export const growthRevision="63346d7cba16c71a08235edb728684689654f4f7";
 
 export const growthTitles={
   ...monitorTitles,
