@@ -113,3 +113,15 @@ import Rule30.Crossing.RewriteChecks
 import Rule30.RecurrentHistory
 import Rule30.RecurrentWords
 import Rule30.RecurrentDirect
+import Rule30.DiagonalSweep
+import Rule30.NandArchive
+import Rule30.NandLifetime
+import Rule30.RecurrentFold
+import Rule30.RotatingRoute
+import Rule30.TappedPrefix
+import Rule30.ReturnStream
+import Rule30.ReflectAlarm
+import Rule30.Crossing.SecondGrowth
+import Rule30.Crossing.SecondArchive
+import Rule30.GrowingRead
+import Rule30.DiagonalFeedback
