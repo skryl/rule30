@@ -144,3 +144,9 @@ import Rule30.FrontAbsolute
 import Rule30.WatchDetour
 import Rule30.PacketTargetLast
 import Rule30.RecurrentTwinCausal
+import Rule30.SensorRescan
+import Rule30.SensorAdder
+import Rule30.PacketSupplyLoad
+import Rule30.WatchForcing
+import Rule30.MiniLoad
+import Rule30.QuickTransfer
