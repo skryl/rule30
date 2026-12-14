@@ -302,3 +302,4 @@ import Rule30.TransitWakeExample
 import Rule30.Quad.GliderTableRun
 import Rule30.WatchHeadCompareCycle
 import Rule30.ForwardCarry
+import Rule30.WatchHeadCascadeRepeat
