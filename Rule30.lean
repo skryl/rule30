@@ -315,3 +315,4 @@ import Rule30.Quad.GliderTallyReply
 import Rule30.CompassTurnEncoding
 import Rule30.QuickLibraryBraidStop
 import Rule30.QuickLibraryBraidRelay
+import Rule30.Quad.GliderBranchSeed
