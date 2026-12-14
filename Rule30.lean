@@ -311,3 +311,4 @@ import Rule30.RayListenTape
 import Rule30.ForwardBalance
 import Rule30.TransitPostUse
 import Rule30.WatchHeadRenewReturn
+import Rule30.Quad.GliderTallyReply
