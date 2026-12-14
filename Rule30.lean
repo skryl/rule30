@@ -211,3 +211,10 @@ import Rule30.Quad.CommandLagTrace
 import Rule30.Quad.CommandRecallAlarm
 import Rule30.TransitMultiple
 import Rule30.QuickTwentyMemory
+import Rule30.CompassLocation
+import Rule30.CompassConstant
+import Rule30.CompassTagged
+import Rule30.CompassSource
+import Rule30.CompassChain
+import Rule30.CompassChainReport
+import Rule30.CompassCompiler
