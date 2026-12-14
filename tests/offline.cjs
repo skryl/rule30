@@ -42,6 +42,7 @@ const assert=require("node:assert/strict");
         await go("feedback?demo=programs&mode=product&word=%2B--&t=294564","#c-value","0");
         await go("feedback?demo=programs&mode=lookup&state=7&t=551890","#c-value","1");
       }
+      await at('nav a[href="#proof"]',"Universality");
       await go("proof","h1","Is Rule 30 universal?");
       await page.close();
     }

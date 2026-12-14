@@ -120,7 +120,7 @@ function layout(s) {
       proof("Register","Register.computer")+proof("Commands","Commands.restore")+'</details>'+
       '<details><summary>Who stores the output?</summary><p>The program encodes a sequence of results. The page records B at each instruction boundary, taking the first bit of each byte as most significant. The register cannot consult that history.</p>'+
       '<p>In the print example, try changing A. The first character changes. Instruction 8 clears both bits, so later characters stay the same.</p>'+proof("Print","Serial.message",programRevision,56)+'</details></section></div>'+
-      '<div class="next"><div><h2>Can this run any program?</h2><p>The two-bit register has four states. Other layouts can <a class="source" href="#feedback?demo=programs&mode=paired">reuse a previous write</a>, <a class="source" href="#feedback?demo=programs&mode=branch">repeat conditional tests</a> or <a class="source" href="#feedback?demo=programs&mode=digits">reach infinitely many counter digits</a>. We still need a program that can control growing memory.</p></div><a class="outline" href="#proof">See proof progress '+icon("arrow")+'</a></div>';
+      '<div class="next"><div><h2>Can this run any program?</h2><p>The two-bit register has four states. Other layouts can <a class="source" href="#feedback?demo=programs&mode=paired">reuse a previous write</a>, <a class="source" href="#feedback?demo=programs&mode=branch">repeat conditional tests</a> or <a class="source" href="#feedback?demo=programs&mode=digits">reach infinitely many counter digits</a>. We still need a program that can control growing memory.</p></div><a class="outline" href="#proof">Explore universality '+icon("arrow")+'</a></div>';
 }
 function chunk(value) {
   const c=parseInt(value,2);

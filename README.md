@@ -15,7 +15,7 @@ feeds the answer back into the row.
 [![Screen recording of the computer spelling RULE 30 one bit at a time. Click for the full video.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
 
 [Step through all 16 instructions](https://rule30.computer/#instructions) ·
-[See the proof checklist](https://rule30.computer/#proof) ·
+[Universality checklist](https://rule30.computer/#proof) ·
 [Build and run locally](#quick-start) ·
 [Inspect the Lean proofs](#what-is-proved)
 

@@ -43,7 +43,7 @@ function lesson(s) {
     <table><thead><tr><th>Tick</th><th>Expected</th><th>Read</th><th>Result</th></tr></thead><tbody>${rows(s)}</tbody></table></section>
   </div>
   <div class="next"><div><h2>Why only three rotations?</h2><p>The search chose a single template for all inputs of this size. It fitted the desired truth tables for a fixed number of steps. Keeping the same row and continuing already fails on ${({2:"7 of 8",3:"15 of 16",4:"32 of 32"})[p.n]} ordinary inputs. Reusing one design indefinitely remains open.</p></div>
-  <a class="outline" href="#proof">See proof progress ${icon("arrow")}</a></div>`;
+  <a class="outline" href="#proof">Explore universality ${icon("arrow")}</a></div>`;
 }
 
 function display(s,t) {

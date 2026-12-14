@@ -341,6 +341,7 @@ async function run() {
     await selectProgram("five",1028,"00011");await at("#c-action","State 3");
     await selectProgram("tiles",6,"0");await click('[data-opcode="8"]');await time(6);await at("#c-value","1");
     await page.fill("#c-word","GG");await click("#c-run");assert((await page.textContent("#c-error")).length>0);
+    await at('nav a[href="#proof"]',"Universality");
     await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),39);
     const routes=["experiments","simulator?t=316","instructions?op=B&t=3","experiments?demo=nand&t=8","experiments?demo=copies&t=215",
       "feedback?n=4&flip=3&t=230&strip=1","feedback?demo=loop&flip=1&t=10",

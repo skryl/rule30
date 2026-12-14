@@ -59,7 +59,7 @@ function notes(table) {
     <p>This is a blind counter. The trit controls timing and the prepared packets determine what runs next. A different <a href="#feedback?demo=clocks">clock setup</a> can consume the count and use a zero test in a later instruction. The single-site proof covers every finite word. To keep seeking fast the player shows up to ${MAX_SQUARE} signs for one probe and ${MAX_SIGNS} in the other signed modes.</p>
     ${research.proof("Weighted","Weighted.gates",rev,259)}
     ${research.proof("Weighted","Weighted.Ready.next",rev,287)}
-    <a class="source" href="#proof">Proof progress →</a></details>
+    <a class="source" href="#proof">Universality →</a></details>
   </section>`;
 }
 
