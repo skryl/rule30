@@ -148,4 +148,38 @@ theorem choices {n a t m : Nat} {x : Row} {j : Int} {s : List Nat} (h : Has x j 
     hu (by rw [table,ones_bit,decide_eq_true hu])
   exact ⟨b,hb,fun i hi => (v i hi).trans (lanes start i (by unfold d;omega))⟩
 
+/- Each alternative can have a different length. This lets a small number
+of control symbols use adjacent bits without expanding every branch. -/
+private def variableMask (L z m : Nat) : List (Nat × Nat) → Nat
+  | [] => 0
+  | (k,a)::s => matchMask L z a (min k m) ||| variableMask L z m s
+
+private theorem selected {L z m u : Nat} {s : List (Nat × Nat)} (hu : u<L)
+    (h : (variableMask L z m s).testBit u=true) :
+    ∃ p∈s, ∀ i<min p.1 m, p.2.testBit i=bit L z i u := by
+  induction s with
+  | nil => simp [variableMask] at h
+  | cons p s ih =>
+    rw [variableMask,Nat.testBit_or,Bool.or_eq_true] at h
+    rcases h with h|h
+    · exact ⟨p,List.mem_cons_self,hit hu h⟩
+    obtain ⟨q,hq,e⟩ := ih h
+    exact ⟨q,List.mem_cons_of_mem p hq,e⟩
+
+def variableTest (n a t m : Nat) (s : List (Nat × Nat)) :=
+  let d := m+2*t-n
+  let L := 2^d
+  variableMask L (passes L (cube d n a) t) m s == ones L
+
+theorem variableChoices {n a t m : Nat} {x : Row} {j : Int} {s : List (Nat × Nat)}
+    (h : Has x j n a) (ok : variableTest n a t m s=true) :
+    ∃ p∈s, Has (run x t) (j+t) (min p.1 m) p.2 := by
+  let d := m+2*t-n
+  obtain ⟨u,hu,start⟩ := setup h d
+  have table : variableMask (2^d) (passes (2^d) (cube d n a) t) m s=ones (2^d) :=
+    beq_iff_eq.mp ok
+  obtain ⟨p,hp,v⟩ := selected (s:=s) (z:=passes (2^d) (cube d n a) t) (m:=m)
+    hu (by rw [table,ones_bit,decide_eq_true hu])
+  exact ⟨p,hp,fun i hi => (v i hi).trans (lanes start i (by unfold d;omega))⟩
+
 end Rule30.Quick.Seven.Library.Steer.Cone
