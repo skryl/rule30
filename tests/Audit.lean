@@ -12219,3 +12219,15 @@ audit_batch {
 #print axioms Rightmost.firstAt
 #print axioms Rightmost.reaches
 #print axioms column_xor
+#print axioms Rotor.Front.Pair.Compass.Timed.sight
+#print axioms Rotor.Front.Pair.Compass.Timed.drop
+#print axioms Rotor.Front.Pair.Compass.Timed.unique
+#print axioms Rotor.Front.Pair.Compass.Timed.before
+#print axioms Rotor.Front.Pair.Compass.Timed.Binary.timing
+#print axioms Rotor.Front.Pair.Compass.Timed.Hex.timing
+#print axioms Rotor.Front.Pair.Compass.Timed.Binary.detects
+#print axioms Rotor.Front.Pair.Compass.Timed.Hex.detects
+#print axioms Rotor.Front.Pair.Compass.Timed.Hex.elapsed
+#print axioms Rotor.Front.Pair.Compass.Timed.Binary.correct
+#print axioms Rotor.Front.Pair.Compass.Timed.Hex.correct
+#print axioms Rotor.Front.Pair.Compass.Timed.Hex.pilot
