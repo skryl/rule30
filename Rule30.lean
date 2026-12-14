@@ -259,3 +259,4 @@ import Rule30.WatchHeadLedger
 import Rule30.QuickLibraryAlarm
 import Rule30.DiagonalCell
 import Rule30.Quad.HiddenIsolation
+import Rule30.TransitInstructionProgram
