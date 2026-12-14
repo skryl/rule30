@@ -50,3 +50,4 @@ import Rule30.Lookup
 import Rule30.Crossing
 import Rule30.GrowingGate
 import Rule30.Sections
+import Rule30.BranchLoop

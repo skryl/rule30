@@ -69,6 +69,12 @@ packets, the zero case takes 432 ticks and the positive case takes 444.
 The test uses up the count. The input length determines when to sample.
 A separate layout emits one trit per unit of delay and finishes with zero.
 
+**Can it branch repeatedly?** A [loop of conditional tests](BRANCHES.md)
+uses the last result to choose which of two polynomials to test. Any fixed
+nonempty list can repeat indefinitely, with a periodic left tail and a
+blank right tail. The controller carries one bit. The operands in the
+repeating program are fixed.
+
 **How much arithmetic can the machine do?** A [polynomial compiler](POLYNOMIALS.md)
 supports signed integers, addition, negation and multiplication at arbitrary
 depth. A physical cell at the origin tests whether the result is zero.
@@ -314,6 +320,7 @@ Rows are functions from the integers to bits. The local update is
 | [Crossing](Rule30/Crossing) | Conditional updates, delayed reads, a computed selector and a growing scan. |
 | [Diagonal](Rule30/Diagonal.lean) and [Sections](Rule30/Sections.lean) | A transducer encoding and separation of distinct histories on a common suffix. |
 | [Zero return](Rule30/ZeroReturn.lean) and [growing gate](Rule30/GrowingGate.lean) | A permutation on circular words, a doubling rule and a concrete growing clock. |
+| [Branch](Rule30/Branch.lean), [handoff](Rule30/BranchRail.lean), [finite driver](Rule30/FiniteDriver.lean) and [loop](Rule30/BranchLoop.lean) | A sequence of conditional tests with both a finite continuation and a repeating version on periodic tails. |
 | [Polynomial](Rule30/Polynomial.lean) and [Diophantine](Rule30/Diophantine.lean) | A polynomial compiler, a single-site zero test, and an explicit reduction conditional on a Diophantine representation. |
 | [Arithmetic](Rule30/Arithmetic.lean), [Odometer](Rule30/Odometer.lean) and [Accumulator](Rule30/Accumulator.lean) | Adding a countdown to an arbitrary-precision register and a limit on fixed-width serial arithmetic. |
 | [Countdown](Rule30/Countdown.lean), [Preload](Rule30/Preload.lean) and [ZeroTest](Rule30/ZeroTest.lean) | A destructive zero test, an arbitrary continuation on the same orbit and a unary countdown. |
