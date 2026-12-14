@@ -73,3 +73,6 @@ import Rule30.ArithmeticRuler
 import Rule30.Crossing.Parallel
 import Rule30.NandLoad
 import Rule30.WritePair
+import Rule30.CenterHigh
+import Rule30.CenterTwo
+import Rule30.CenterZeros

@@ -635,3 +635,11 @@ example : (CTS.next (CTS.initial exampleProgram [])).tape = [] := by decide
 #print axioms Writeback.two_writes
 #print axioms Writeback.nand_after
 #print axioms Writeback.two_returns
+#print axioms Center.center_high_distance
+#print axioms Center.center_high_weight
+#print axioms Center.center_high_weight_bound
+#print axioms Center.center_three_in_28
+#print axioms Center.center_three_ones
+#print axioms Center.center_three_in_24
+#print axioms Center.center_zeros
+#print axioms Center.center_three_zeros
