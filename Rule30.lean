@@ -204,3 +204,10 @@ import Rule30.TransitCost
 import Rule30.CompassRecord
 import Rule30.FetchReuse
 import Rule30.CompassExamples
+import Rule30.WatchRelayPeriodic
+import Rule30.Quad.CommandRepeated
+import Rule30.Quad.CommandRoute
+import Rule30.Quad.CommandLagTrace
+import Rule30.Quad.CommandRecallAlarm
+import Rule30.TransitMultiple
+import Rule30.QuickTwentyMemory
