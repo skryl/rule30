@@ -117,16 +117,25 @@ private theorem before : ∀ b : Bool, ∀ i : Fin (2*dur b),
 private theorem after : ∀ b : Bool, ∀ i : Fin (retained b),
     (finalLeft b).testBit i.val=base (↑i.val-↑(retained b)) := by decide +kernel
 
-theorem Present.next (h : Present x j east) :
+private theorem aligns (j : Int) (east : Bool) :
+    wall (j+25*↑(dur east))=wall (j+move east) := by
+  funext i
+  unfold wall base
+  cases east <;> simp only [dur,move,Bool.false_eq_true,↓reduceIte] <;> congr 2 <;> omega
+
+private theorem transition {a : Nat} (h : ∀ i<j, x i=wall j i)
+    (w : Has x j (width east) a)
+    (ok : valid (retained east+width east) (join 1 (retained east) (finalLeft east) (body east))
+      (2*dur east+width east) (join 1 (2*dur east) (left east) a) (plan east)=true) :
     Present (run x (dur east)) (j+move east) east := by
   let s := j-↑(2*dur east:Nat)
   have head : Has x s (2*dur east) (left east) := by
     intro i hi
-    rw [h.below _ (by unfold s;omega),wall,show s+↑i-j=↑i-↑(2*dur east:Nat) by unfold s;omega]
+    rw [h _ (by unfold s;omega),wall,show s+↑i-j=↑i-↑(2*dur east:Nat) by unfold s;omega]
     exact before east ⟨i,hi⟩
-  have win := h.window
+  have win := w
   rw [show j=s+↑(2*dur east:Nat) by unfold s;omega] at win
-  have out := certified (head.append win) (check east)
+  have out := certified (head.append win) ok
   rw [show total (plan east)=dur east by cases east <;> decide] at out
   obtain ⟨lo,hi⟩ := out.split
   have addr : s+↑(dur east)+↑(retained east)=j+move east := by
@@ -136,15 +145,23 @@ theorem Present.next (h : Present x j east) :
   refine ⟨?_,hi⟩
   intro i l
   by_cases far : i+↑(dur east)<j
-  · rw [h.shield _ _ far]
-    unfold wall base
-    cases east <;> simp only [dur,move,Bool.false_eq_true,↓reduceIte] <;>
-      congr 2 <;> omega
+  · have e : run x (dur east) i=run (wall j) (dur east) i :=
+      light_cone (fun k _ _ => h k (by omega))
+    rw [e,run_wall,aligns]
   let k := (i-(s+↑(dur east))).toNat
   have pos : s+↑(dur east)+↑k=i := by unfold k s;omega
   have hk : k<retained east := by omega
   rw [←pos,←lo k hk,wall,show s+↑(dur east)+↑k-(j+move east)=↑k-↑(retained east) by omega]
   exact after east ⟨k,hk⟩
+
+theorem Present.next (h : Present x j east) :
+    Present (run x (dur east)) (j+move east) east :=
+  transition h.below h.window (check east)
+
+/-- A second four-cell entrance joins the same westbound state. -/
+theorem west_entry (h : ∀ i<j, x i=wall j i) (w : Has x j 4 4) :
+    Present (run x 65) (j-19) false :=
+  transition (east:=false) (a:=4) h w (by decide +kernel)
 
 theorem Present.repeat (h : Present x j east) (k : Nat) :
     Present (run x (dur east*k)) (j+move east*↑k) east := by

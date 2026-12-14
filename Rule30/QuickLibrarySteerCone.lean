@@ -60,9 +60,8 @@ def test (n a t m : Nat) :=
   (passes L (cube d n a) t &&& ones (L*m)) ==
   (columns L (fixed L (evolve a t)) m &&& ones (L*m))
 
-theorem sound {n a t m : Nat} {x : Row} {j : Int} (h : Has x j n a)
-    (ok : test n a t m=true) : Has (run x t) (j+t) m (evolve a t) := by
-  let d := m+2*t-n
+private theorem setup {n a : Nat} {x : Row} {j : Int} (h : Has x j n a) (d : Nat) :
+    ∃ u<2^d, ∀ i<n+d, bit (2^d) (cube d n a) i u=x (j+i) := by
   let more (k : Nat) := x (j+n+k)
   let u := pack more d
   have hu : u<2^d := pack_lt more d
@@ -76,6 +75,12 @@ theorem sound {n a t m : Nat} {x : Row} {j : Int} (h : Has x j n a)
       have b : i-n<d := by omega
       rw [Nat.testBit_xor,Center.Masks.zeroes_bit b hu,ones_bit,decide_eq_true hu]
       simp [u,pack_bit,b,more,show j+↑n+↑(i-n)=j+↑i by omega]
+  exact ⟨u,hu,start⟩
+
+theorem sound {n a t m : Nat} {x : Row} {j : Int} (h : Has x j n a)
+    (ok : test n a t m=true) : Has (run x t) (j+t) m (evolve a t) := by
+  let d := m+2*t-n
+  obtain ⟨u,hu,start⟩ := setup h d
   intro i hi
   have hit := congrArg (fun z => Nat.testBit z (2^d*i+u)) (beq_iff_eq.mp ok)
   have fits : 2^d*i+u<2^d*m := by
@@ -89,5 +94,58 @@ theorem sound {n a t m : Nat} {x : Row} {j : Int} (h : Has x j n a)
       bit (2^d) (columns (2^d) (fixed (2^d) (evolve a t)) m) i u := hit
   rw [column hu hi,constant _ _ hu,lanes start i (by unfold d;omega)] at eq
   exact eq.symm
+
+/- A branch can have several valid outputs. Require every extension
+   to agree with at least one of the target words on the full window. -/
+private def matchMask (L z a : Nat) : Nat → Nat
+  | 0 => ones L
+  | k+1 =>
+    let part := z >>> (L*k)
+    matchMask L z a k &&& (if a.testBit k then part else part ^^^ ones L)
+
+private theorem hit {L z a m u : Nat} (hu : u<L) (h : (matchMask L z a m).testBit u=true)
+    (i : Nat) (hi : i<m) : a.testBit i=bit L z i u := by
+  induction m with
+  | zero => omega
+  | succ m ih =>
+    rw [matchMask,Nat.testBit_and,Bool.and_eq_true] at h
+    by_cases top : i=m
+    · subst i
+      have h := h.2
+      unfold bit
+      cases b : a.testBit m <;> simp [b,Nat.testBit_xor,Nat.testBit_shiftRight,hu] at h ⊢ <;>
+        exact h
+    exact ih h.1 (by omega)
+
+private def accepted (L z m : Nat) : List Nat → Nat
+  | [] => 0
+  | a::s => matchMask L z a m ||| accepted L z m s
+
+private theorem found {L z m u : Nat} {s : List Nat} (hu : u<L)
+    (h : (accepted L z m s).testBit u=true) :
+    ∃ a∈s, ∀ i<m, a.testBit i=bit L z i u := by
+  induction s with
+  | nil => simp [accepted] at h
+  | cons a s ih =>
+    rw [accepted,Nat.testBit_or,Bool.or_eq_true] at h
+    rcases h with h|h
+    · exact ⟨a,List.mem_cons_self,hit hu h⟩
+    obtain ⟨y,hy,e⟩ := ih h
+    exact ⟨y,List.mem_cons_of_mem a hy,e⟩
+
+def anyOf (n a t m : Nat) (s : List Nat) :=
+  let d := m+2*t-n
+  let L := 2^d
+  accepted L (passes L (cube d n a) t) m s == ones L
+
+theorem choices {n a t m : Nat} {x : Row} {j : Int} {s : List Nat} (h : Has x j n a)
+    (ok : anyOf n a t m s=true) : ∃ b∈s, Has (run x t) (j+t) m b := by
+  let d := m+2*t-n
+  obtain ⟨u,hu,start⟩ := setup h d
+  have table : accepted (2^d) (passes (2^d) (cube d n a) t) m s=ones (2^d) :=
+    beq_iff_eq.mp ok
+  obtain ⟨b,hb,v⟩ := found (s:=s) (z:=passes (2^d) (cube d n a) t) (m:=m)
+    hu (by rw [table,ones_bit,decide_eq_true hu])
+  exact ⟨b,hb,fun i hi => (v i hi).trans (lanes start i (by unfold d;omega))⟩
 
 end Rule30.Quick.Seven.Library.Steer.Cone
