@@ -107,7 +107,7 @@ theorem prefix_hit_iff (x : Row) (offset : Int) (blank : ∀ i, offset < i → x
   exact prefix_period x offset blank n (0+t) j.val (by omega)
 
 -- Finite pigeonhole principle specialized to binary windows, using Std only.
-private theorem duplicate (m : Nat) (f : Nat → Nat) (bound : ∀ i, f i < m) :
+theorem duplicate (m : Nat) (f : Nat → Nat) (bound : ∀ i, f i < m) :
     ∃ i j, i < j ∧ j ≤ m ∧ f i = f j := by
   induction m generalizing f with
   | zero => exact False.elim (Nat.not_lt_zero _ (bound 0))

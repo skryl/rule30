@@ -1,0 +1,1 @@
+{"backend":"avx512","width":2000000,"max_bits":6,"clocks":[{"delay":1,"tick":2,"site":3},{"delay":2,"tick":2,"site":8},{"delay":4,"tick":31,"site":29},{"delay":8,"tick":501,"site":400},{"delay":16,"tick":117324,"site":87867},{"delay":32,"tick":2642316,"site":null}]}

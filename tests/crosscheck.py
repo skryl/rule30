@@ -6,6 +6,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rule30 import Row, latch_input, words
 from wire import encode as wire_input
+from fanout import code as fanout_code
 
 
 def bitlist(w):
@@ -75,3 +76,32 @@ for case, actual, expected in zip(cases, lean.stdout.splitlines(), answers, stri
     if actual != expected:
         raise AssertionError(f"short alarm disagreement on {case!r}: {actual} != {expected}")
 print(f"Lean and Python agree on {3*len(cases)} short alarm tests")
+
+
+# The C++ clock search stops at the first certified tick. The Lean
+# encoder uses a conservative settling time and a different phase search.
+fanout = """
+import Rule30
+open Rule30 Fanout
+def inspect (w l r : List Bool) (t : Nat) : String :=
+  let showBits := fun bits : List Bool => String.mk (bits.map fun b => if b then '1' else '0')
+  showBits (encoding.data w) ++ "," ++ showBits (decodeLeft t l) ++ "," ++
+    showBits (decodeRight w.length t r)
+def outputs : List String := [%s]
+#eval IO.println (String.intercalate "\\n" outputs)
+"""
+args, expected = [], []
+for i, w in enumerate(words(3)):
+    c = fanout_code(len(w))
+    t = c.width + 2*i + 1
+    left, right = c.observe(w, t)
+    args.append(f"inspect {bitlist(w)} {bitlist(left)} {bitlist(right)} {t}")
+    expected.append(f"{c.encode(w).data},{w},{w}")
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=fanout % ",".join(args),
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+for value, want in zip(lean.stdout.splitlines(), expected, strict=True):
+    if value != want:
+        raise AssertionError(f"fanout disagreement: {value} != {want}")
+print(f"Lean and Python agree on {len(args)} fanout seeds and both moving decoders")

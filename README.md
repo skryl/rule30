@@ -3,6 +3,13 @@
 A Lean 4 formalization and a bit-parallel search for cyclic tag computations in
 Wolfram's Rule 30. **Turing universality remains open.**
 
+**[Two copies from a finite seed](COUNTER.md).** A single 1 on a blank
+background generates clocks with unbounded periods at its left edge.
+They form a counter of any requested precision. Lean verifies a finite
+encoder that sends the same input in both directions, with independent
+readers at every tick. The spacing grows very quickly. Run `make clock_fast`
+and `python3 fanout.py 0110 --ticks 215` for a four-bit demonstration.
+
 **[An exact data channel](#a-moving-tape).** Rule 30 transports arbitrary
 binary messages without distortion on a fixed, nonalternating periodic
 background. Three nine-cell patterns read 0, 1 or blank every 48 ticks.
@@ -95,8 +102,9 @@ make check
 theorems. A clean build recomputes all 132 cases of the header theorem
 in the Lean kernel. Allow about a minute and several GB of memory for
 this step. `make test` runs the Python and native tests. `make check` also
-compares the executable Lean and Python encoders on every word of length
-at most five and checks 36 detector cases against independent light cones.
+compares the Lean and Python latch and wire encoders for all words of
+length at most five, the two-way encoders and decoders through length
+three, and 36 detector cases against independent light cones.
 No solver result is assumed by a Lean proof.
 
 ## What is proved
@@ -120,6 +128,8 @@ Rows are functions from the integers to bits. The local update is
 | [Boundary](Rule30/Plan/Boundary.lean) | Two finite temporal traces suffice to replace any right exterior on the required output window. Lean verifies how to generate every trace class and force a new left bit. |
 | [Growth](Rule30/Plan/Growth.lean) | A three-instruction source program doubles its logical tape each pass while preserving all input information. A Rule 30 implementation remains open. |
 | [Wire](Rule30/Wire.lean), [WireTiles](Rule30/WireTiles.lean) and [WireEncoding](Rule30/WireEncoding.lean) | A ternary shift, exact continuous detectors, message initialization, preservation of the entire tape, and a time bound for every fixed detector on this channel. |
+| [Clock](Rule30/Clock.lean) and [Counter](Rule30/Counter.lean) | A finite search for a permanent flip at each power-of-two delay and a counter showing every n-bit word exactly once per cycle. |
+| [Fanout](Rule30/Fanout.lean) and [RightDecode](Rule30/RightDecode.lean) | Finite seeds with append-compatible prefixes, two independently decodable copies at every time, and periodic simultaneous restoration. |
 | [Carrier](Rule30/Carrier.lean) | A left-moving bit, two independent inputs, and an AND and persistent NAND gate. Run `python3 carrier.py` to rediscover the background. |
 | [Reader](Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
 | [Stream](Rule30/Stream.lean) | Any n prescribed bits followed by ones forever can be compiled into a patch of 4n+1 cells with a fixed alternating left tail and a blank right tail. |

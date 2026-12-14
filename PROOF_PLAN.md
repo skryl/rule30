@@ -14,6 +14,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Five-cell pilot header, widths 1–6, left period up to 4 | [Ruled out in Lean](Rule30/Plan/Header.lean) for an alarm within the header |
 | Two-bit pilot layout with the two proposed clocks | [Ruled out in Lean](Rule30/Plan/TwoBitPilot.lean) |
 | Unbounded transport of arbitrary messages and clocked readout | [Checked in Lean](Rule30/WireEncoding.lean) on a fixed periodic background |
+| Arbitrary-precision counter and copying on two blank tails | [Checked in Lean](COUNTER.md) with time-dependent moving readers |
 | Two-input AND and a persistent NAND output with unrestricted right continuation | [Checked in Lean](Rule30/Carrier.lean) |
 | Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
@@ -184,6 +185,23 @@ This signal may leave a wake on its right, consistent with the
 complete with arbitrary wiring. The experiment provides one gate.
 It remains to show how a result can drive subsequent gates with
 the required background and how to feed data back into storage.
+
+### A counter and two moving copies
+
+[The counter proof](COUNTER.md) gives an arbitrary number of clock
+bits on the left edge of a single-site seed. In order of increasing
+coordinate, a shift of $2^i$ ticks flips tap $i$ and preserves the
+earlier taps. A suitable phase gives a finite prefix containing any
+desired word. The set of these prefixes is closed under time evolution
+in the moving frame. At every tick, the left taps and the right edge
+block each independently determine the input. Appending a word
+preserves the entire earlier prefix.
+
+The [search](clock_fast.cpp) found taps at 3, 8, 29, 400 and 87,867.
+The [decoders](Rule30/RightDecode.lean) can track what information
+survives an interaction behind either edge. A free-running counter
+can supply delays, but the simulation still needs data-dependent
+control and a fixed detector.
 
 ### Screen the backgrounds first
 
