@@ -181,3 +181,5 @@ import Rule30.TransitShortOrbits
 import Rule30.DiamondBatch
 import Rule30.WatchQuarterCode
 import Rule30.CountedProbe
+import Rule30.QuickFarNandLayout
+import Rule30.QuickRemoteLayout
