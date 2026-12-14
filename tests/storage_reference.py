@@ -93,6 +93,10 @@ def expected(mode, word, state):
     if mode == "walltest":
         import compass_four_alarm
         return compass_four_alarm.install(1, int(word))
+    if mode == "writeback":
+        import motor_loop
+        import quick_library_steer_word as motor
+        return motor.seed(motor_loop.load(motor_loop.arguments(*map(int, word))))
     if mode == "rayread":
         import watch_ray
         pair = tuple(map(int, word.split("/")))

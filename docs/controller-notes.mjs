@@ -2,6 +2,8 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  writeback:["Does the controller reset twice?","Two cells feed a NAND gate. The controller writes a bit and resets. That new memory cell decides whether the next reset succeeds.",
+    "Try 10, then 11. Select the write at 113 or the gate at 109 and use Flip one cell to compare the next step."],
   twowrites:["Write one record and read the other","Every 32 ticks one record changes and its neighbor stays put. The next sweep reads the bit just written and adds it to W by XOR.",
     "Enter A Y Z W as four bits. Try 1000, then 0000. A chooses the first destination and alternates after every write."],
   routed:["Which record will the gate change?","Two command cells compute a NAND. It selects one record to change. The next sweep uses that change, restores both records and updates an accumulator.",
@@ -194,6 +196,11 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  writeback:["A decision survives a reset",
+    "Enter two bits A and B. Both copies of NAND appear at tick 11. At tick 22 the controller has moved right by two sites. Its new memory starts with A AND NOT B. For input 10 this is one. For all other inputs it is zero.",
+    "A zero restores the controller again at tick 44. Changing just site 113 reverses this decision for every input. For 10, changing just site 109 at the earlier gate also reverses the decision. The diagnostic takes effect after the selected reading.",
+    "For input 10 without edits the fixed sites −137 and 0 first differ at tick 351. The other three ordinary runs keep those sites equal forever. Each successful reset adds 20 memory cells. The previous contents are recoverable, but a program for reading arbitrary old records remains open.",
+    "MOTOR_LOOP",["MotorLoopCausal","Loop.autonomous",103],["MotorLoopCausal","Loop.second_attempt",89],["MotorLoopFirst","Loop.first_report",50],["MotorLoopAlarm","Loop.alarm",53],["MotorLoop","Loop.orbit",90]],
   twowrites:["The read follows the write",
     "The four cells are shown in A Y Z W order, from right to left. The entire register travels one site right per tick. Read it every 32 ticks.",
     "With A = 1 the machine toggles Y and adds Z to W by XOR. With A = 0 it toggles Z and adds Y to W. A always flips. At tick 64 the default run has used the new Y from tick 32.",
@@ -674,6 +681,11 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.writeback)return '<h2>Follow the unedited run</h2><div class="revisit-list">'+
+    link("writeback","10",1,11,"Watch the NAND gate","Two copies")+
+    link("writeback","10",0,22,"Read the new memory","One")+
+    link("writeback","11",0,44,"Change B and reset again","Match")+
+    link("writeback","10",0,351,"Compare the two fixed sites","First report")+"</div>";
   if(s.quad)return '<h2>From one record to four returns</h2><p>Start with the reset. Then follow the hidden bits back into the stationary gate. Every link runs the actual row.</p><div class="revisit-list">'+
     link("quadops","01234567/19",1,4352,"Eight instructions, twice","Two passes")+
     link("quadlag","39",0,4080,"Select a distant record","Site 2,701")+

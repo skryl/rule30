@@ -1284,7 +1284,22 @@ for(let k=0;k<30;k++){
   assert.equal(s.arrival.first,101+108*k);
   assert.deepEqual(s.arrival.hits,Array.from({length:38},(_,i)=>[(i<k?104:101)+108*i,+(i<k)]));
 }
-for(const [mode,word] of [["rayread","0/1"],["shuttle","010"],["ribbon","111/01/2"],["ribbon","00"],
+for(const word of ["00","01","10","11"])for(const state of [0,1])for(const flip of [false,true]){
+  const s=replayStorage({mode:"writeback",word,state,flip}),r=s.writeback;
+  const [a,b]=[...word].map(Number),gate=1-(a&b),written=a&(gate^Number(flip&&state===1));
+  assert.equal(s.read(0,111,2),word);
+  assert.equal(s.read(11,108,2),String(gate).repeat(2));
+  assert.equal(s.cell(22,113),written);
+  if(!flip||!state||word==="10"){
+    assert.equal(r.rearmed,true);
+    assert.equal(r.reset,!(written^Number(flip&&!state)));
+  }
+  const first=flip?(state&&word==="11"?367:null):(word==="10"?351:null);
+  assert.equal(r.first,first);
+  if(first)assert.equal(s.end,first);
+  else assert.equal(s.read(s.end,r.escape.site,2),"01");
+}
+for(const [mode,word] of [["writeback","100"],["writeback","0A"],["rayread","0/1"],["shuttle","010"],["ribbon","111/01/2"],["ribbon","00"],
   ["mxprogram","T/110"],["mxprogram","S".repeat(13)+"/011"],["mxloop","020"],["mxalarm","30"],["mxalarm","-1"]])
   assert.throws(()=>storageRun(null,{mode,word}));
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],

@@ -160,6 +160,7 @@ const recent=[
 // Each of these links opens the circuit with the input used in the explanation.
 const discoveries=[
   ...[
+    ["writeback",44,"A written bit decides whether the next reset succeeds"],
     ["routed",4096,"Choose a record, read its update and restore both records"],
     ["seam",595,"A computed command controls a neighboring write"],
     ["twowrites",64,"Use the bit written on the preceding sweep"],
@@ -256,6 +257,12 @@ const discoveries=[
   return [title,text,[file,name,growthRevision,line],"circuits?demo=growth&mode="+mode+"&t="+t];
 });
 discoveries.unshift(
+  ["A zero branch on the updated registers","Every 64 ticks a two-bit register counts down modulo four. When it starts at zero, a signed register also steps down by one. Both new values feed the next operation. The pair acts as one countdown.",["CompassBorrowUse","Borrow.command",growthRevision,53]],
+  ["The next address comes from the new value","Every 16 ticks the reader complements the addressed bit of a pair, preserves the other bit and uses the new value to address the next pair. Later passes still repeat earlier choices.",["WatchHeadMuxRun","HeadMux.observe",growthRevision,107]],
+  ["A stationary controller uses its next write","Every 33 ticks a computed bit selects a response from the growing word. The answer feeds a new write. A fixed twelve-cell pattern reports a hit at any time. The three commands repeat in a fixed order.",["QuickLibraryPulseCycle","Cycle.physical",growthRevision,69]],
+  ["A receiver for arbitrarily late data","One 32-cell receiver waits across an arbitrarily long gap, signals when the message arrives and computes its complement. Arrival must be aligned to a multiple of 2,048 ticks.",["TransitWestNand","Nand.wait",growthRevision,64]],
+  ["A count selects a physical record","Each stored one adds 46 ticks to the trip. An exact match to a requested count routes a write to one record. A mismatch sends it to a nearer one.",["Quad/GliderDelayRun","Delay.running",growthRevision,39]],
+  ["A nonlinear gate at arbitrary depth","At the first deviation from a periodic word, two input bits supply a NAND. One tick later the result controls an XOR on a third bit. The gate can recur indefinitely.",["CompassProbe","Compass.gate",growthRevision,19]],
   ["A zero flag controls a second register","Subtract one from A. If A was zero, preserve B bit for bit. Otherwise decrement B. Both words can have any positive width. The operations wrap at zero, and later sweeps replay the same calculation.",["ForwardBorrow","Borrow.machine",growthRevision,35]],
   ["A growing word sends its reader back","Every 11 ticks a reader tests seven bits, rewrites the word and advances or turns. A change 113 bits into the input can reverse the nineteenth decision. A fixed pair of sites detects the return.",["QuickLibrarySteerEncode","Motor.encoded_iff",growthRevision,58]],
   ["A growing word with a decidable stop test","Keep the Watched left half exactly as specified and choose any right half. The first 01 at sites 0 and 1 arrives before 4 × 123⁸⁷ ticks or never arrives. No program in the right half alone can make this test recognize universal halting.",["WatchBound","Bound.deadline",growthRevision,22],"circuits?demo=growth&mode=watch&word=3D2ADB09EC1BBB89D93264C993264C993264C99&t=604"],
@@ -302,9 +309,9 @@ export function roadmap() {
   return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>Still open. Can one finite input run an arbitrary program on a fixed periodic background, with no time limit or outside intervention?</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
     '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>What can Rule 30 compute?</h2>'+
     '<p>A growing word can run forever even when its stop test is decidable. With one fixed left half, Lean proves that <a class="source" href="#circuits?demo=growth&mode=watch&word=3D2ADB09EC1BBB89D93264C993264C993264C99&t=604">the Watched alarm</a> first fires before 4 × 123⁸⁷ ticks or stays silent forever, for every right half. Other controllers and detectors remain open.</p>'+
-    '<p>One circuit <a class="source" href="#circuits?demo=growth&mode=routed&t=4096">chooses a record, changes it, reads it and restores both records</a>. Every round repeats the command. On a separate <a class="source" href="#circuits?demo=growth&mode=seam&t=595">tape of commands</a>, each command can control a different write.</p>'+
-    '<p>A <a class="source" href="#circuits?demo=growth&mode=carryscan&t=16">carry scan</a> reads and rewrites digits at unbounded depths. It always increments. We still need a machine that chooses its next memory operation from its own results.</p></div>'+
-    '<div class="counter-demo"><span>Four states · one input</span><div>00101</div><span>Does this word contain 101?</span><a href="#circuits?demo=growth&mode=dfa&t=15350">Step through the word →</a></div></section>'+
+    '<p>Two inputs feed a NAND gate. Rule 30 <a class="source" href="#circuits?demo=growth&mode=writeback&t=22">writes a new bit and resets its controller</a>. That bit decides whether the controller resets a second time. For input 10 the first report arrives at tick 351. The other three inputs stay silent forever.</p>'+
+    '<p>A <a class="source" href="#circuits?demo=growth&mode=carryscan&t=16">carry scan</a> reads and rewrites digits at unbounded depths. It always increments. The missing step is to choose operations on that growing memory and preserve the meaning of every unread record.</p></div>'+
+    '<div class="counter-demo"><span>Two inputs · one write</span><div>10</div><span>Will the controller reset again?</span><a href="#circuits?demo=growth&mode=writeback&t=44">Inspect the second reset →</a></div></section>'+
     '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Latest results</h2>'+checklist(discoveries,true)+'<h2 class="earlier">Earlier constructions</h2>'+checklist([...recent,...milestones],true)+'</section>'+
     '<section class="card"><span class="eyebrow pending">Open</span><h2>Five routes to universality</h2><p>One successful route would suffice. Each needs a simulation that works for every step and reports exactly when the source halts.</p>'+checklist(open,false)+'<a class="source" href="./rule30-computer.pdf">Read the whitepaper →</a></section></div>'+
     '<section class="card deep"><h2>Research notes</h2>'+
