@@ -307,3 +307,4 @@ import Rule30.QuickLibraryPulseDeckStream
 import Rule30.CompassTallyFork
 import Rule30.TransitSweepDemo
 import Rule30.CompassGrayEncoding
+import Rule30.RayListenTape
