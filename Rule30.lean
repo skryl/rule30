@@ -359,3 +359,4 @@ import Rule30.CompassBeamTrial
 import Rule30.CookQueue
 import Rule30.CookSearch
 import Rule30.ForwardRoutes
+import Rule30.WatchHeadRomTrial
