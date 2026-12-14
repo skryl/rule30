@@ -5676,6 +5676,8 @@ audit_batch {
 #print axioms Transit.Lag.receiver
 #print axioms Transit.Lag.capture
 }
+
+audit_batch {
 #print axioms HeadChoice.loaded
 #print axioms HeadChoice.finite
 #print axioms HeadChoice.shape
@@ -5926,6 +5928,9 @@ audit_batch {
 #print axioms HeadRoute.depths
 #print axioms HeadRoute.common
 #print axioms HeadRoute.farDepths
+}
+
+audit_batch {
 #print axioms HeadRoute.recordDepth
 #print axioms HeadRoute.Loaded.nand
 #print axioms HeadRoute.Loaded.selectWrite
@@ -6176,6 +6181,9 @@ audit_batch {
 #print axioms Watched.Control.Edge.Descent.Pace.first_iff
 #print axioms Watched.Control.Edge.Descent.Witness.hit
 #print axioms Watched.Control.Edge.Descent.Witness.last
+}
+
+audit_batch {
 #print axioms Watched.Control.Edge.Descent.Witness.threshold
 #print axioms Watched.Bound.budget
 #print axioms Watched.Bound.pace
@@ -6426,6 +6434,9 @@ audit_batch {
 #print axioms Twin.Dual.Borrow.First.agree
 #print axioms Twin.Dual.Borrow.Both.agree
 #print axioms Twin.Dual.Borrow.Output.agree
+}
+
+audit_batch {
 #print axioms Twin.Dual.Borrow.Ready.first
 #print axioms Twin.Dual.Borrow.Ready.both
 #print axioms Twin.Dual.Borrow.Ready.output
@@ -6438,3 +6449,4 @@ audit_batch {
 #print axioms Twin.Dual.Borrow.Ready.aligned
 #print axioms Twin.Dual.Borrow.recurrence
 #print axioms Twin.Dual.Borrow.repeating
+}
