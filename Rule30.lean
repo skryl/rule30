@@ -236,3 +236,6 @@ import Rule30.QuickMixerCode
 import Rule30.QuickMixerDelay
 import Rule30.TwinRelay
 import Rule30.Quad.ShuttleWatch
+import Rule30.CompassBand
+import Rule30.TransitTapPhysical
+import Rule30.WatchRayStore
