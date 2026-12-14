@@ -92,6 +92,65 @@ def expected(mode, word, state):
         width = left+right
         middle = raw >> (center-left) & ((1 << width)-1)
         return Row(f"{middle:0{width}b}"[::-1], -left, block[::-1], block)
+    if mode in ("grow", "edge"):
+        import diagonal
+        return diagonal.seed(word) if mode == "grow" else diagonal.gate(int(word, 16), state//2, state%2)
+    if mode in ("sweeps", "dispatch"):
+        import nand_sweeps
+        from nand_pair import PACKETS
+        program = nand_sweeps.encode(*word.split("/")) if mode == "sweeps" else word.split("/")
+        patch = "".join(PACKETS[int(op, 2)] for op in reversed(program))
+        return Row(patch+f"{1 if mode=='sweeps' else state}001", -len(patch), PACKETS[2][::-1])
+    if mode == "fuse":
+        import nand_fuse
+        code = "".join(nand_fuse._packet("triples", item) for item in reversed(word.split("/")))
+        return Row(code+"1001", -len(code), nand_fuse._packet("triples", "000")[::-1])
+    if mode == "twice":
+        import rewritten_tape
+        return rewritten_tape.window(state, [tuple(map(int, x)) for x in word.split("/")], extra=800)
+    if mode == "wave":
+        import wave_tape
+        return wave_tape.window((1, 1), [(state, 1), tuple(map(int, word))], extra=800)
+    if mode in ("dual", "append"):
+        import recurrent_append
+        from recurrent_dual import seed
+        if mode == "append":
+            return seed(recurrent_append.encode(word), 1, 1)
+        return seed(word.split("/"), state//2, state%2)
+    if mode == "rotor":
+        from rotating_loop import DRIVER
+        return Row(word[::-1]+"111", -4, "0", f"{DRIVER:019b}"[::-1])
+    if mode == "retain":
+        return Row(word[::-1]+f"{0xb299a0:024b}"[::-1], -4)
+    if mode == "tables":
+        import collision_bank
+        flags, src, table, memory = [list(map(int, a)) for a in word.split("/")]
+        board = collision_bank.initial(flags, src, [collision_bank.Record(*table)], memory)
+        return Row(board.patch, board.start, block[::-1], block)
+    if mode == "trip":
+        import round_trip
+        n = int(word)
+        k, m = 6*n+10, 180*n+379
+        j, end = 6*m+8-k, 1860*n+3910+51
+        width = j + end + 601
+        x = round_trip.controller(width, k, m) % (1 << width)
+        return Row(f"{x:0{width}b}"+f"{4521+4*state:013b}"[::-1], -end-600)
+    if mode == "marker":
+        import right_memory
+        return Row("1"+f"{4521+4*(1-int(word)):013b}"[::-1], 0,
+                   "".join(map(str, right_memory.clock())))
+    if mode == "capture":
+        from capture import Query, Station, source_at
+        q = Query(tuple(map(int, word)), state, 3)
+        station = Station(q.cutoff)
+        start = -station.first-620
+        x = station.assemble(source_at(q.start), start)
+        return Row(f"{x:0{station.origin-start+5}b}"[::-1], start)
+    if mode == "balance":
+        from weighted import product
+        from polynomial_latch import assemble
+        x, _, end, _ = assemble(product(word, word), 40)
+        return Row(f"{x:0{2*end+8}b}"[::-1], -end-6)
     raise ValueError(mode)
 
 

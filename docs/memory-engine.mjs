@@ -1,5 +1,6 @@
 // These experiments read the actual cells of a Rule 30 orbit. Timetables
 // and layout constants are shared by all assignments to the input sites.
+import {growth,diagnostics,builders} from "./growth-engine.mjs";
 import {row} from "./engine.mjs";
 import {A,B} from "./packet-engine.mjs";
 import {point,finish} from "./program-trace.mjs";
@@ -9,6 +10,7 @@ import {addressCodes,arithmeticCodes,transferPrefix,twoBanks,groundTape,encodedP
   trit,transfer,tapCodes,dotPackets} from "./memory-data.mjs";
 
 export const memory={
+  ...growth,
   banks:["Two banks","50","Width",64,0],
   address:["Computed address","8","Hex gate",64,48],
   tape:["Routed pairs","01/11/00/10/11","Pairs",4,3],
@@ -26,7 +28,7 @@ export const memory={
   send:["Register handoff","01","U and X",0],
   archive:["Three copies","1","Bit",0],
 };
-export const editable=new Set(["banks","address","tape","flow","coupled","sequence","nor","choice","relay","send"]);
+export const editable=new Set([...diagnostics,"banks","address","tape","flow","coupled","sequence","nor","choice","relay","send"]);
 const reverse=s=>[...s].reverse().join("");
 const binary=(v,n)=>v.toString(2).padStart(n,"0");
 const little=(v,n)=>reverse(binary(v,n));
@@ -398,6 +400,6 @@ function single(p){
   return finish(sim,p,events,{span:86,lead:events[1].tick,edit,
     comparison:visits?edit[0]+8:link?838:alternate?4038:4010});
 }
-const makers={banks,address,coupled,sequence,scale,send,flow,archive,tape,dot:queries,match:queries,
+const makers={...builders,banks,address,coupled,sequence,scale,send,flow,archive,tape,dot:queries,match:queries,
   alarm,collision:queries,nor:single,choice:single,relay:single};
 export const buildMemory=p=>makers[p.mode](p);

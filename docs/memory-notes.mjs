@@ -1,7 +1,9 @@
+import {growthNotes,growthTitles,growthRevision} from "./growth-notes.mjs";
 import {proof,memoryRevision} from "./research.mjs";
 
 // Caption text describes the format of the controls above the trace.
 export const memoryTitles={
+  ...growthTitles,
   banks:["A write chooses the next address","Watch a bit move from data to control. Each update to bank X tells bank Y which cell to change next.",
     "Choose 50 or 38 cells. The input bits are S, X0, X1, Y0, Y1 and R. Try a single edit to redirect the second Y write."],
   address:["Write one cell and read it back","A Boolean gate computes an address. The next round changes one memory cell, keeps the other and reads the new bit.",
@@ -43,6 +45,7 @@ export function memoryCaption(s){
 }
 
 const notes={
+  ...growthNotes,
   banks:[
     "Two decisions per round",
     "The clock alternates between X0 and X1. A 0 just written to X directs the following write to Y0. A 1 directs it to Y1. Each write flips one bit and preserves its neighbor.",
@@ -142,6 +145,23 @@ const notes={
 };
 
 function timeline(s) {
+  if(s.slots){
+    return `<h2>Read the three writes</h2><p>Each row follows a single storage path. Select any entry to inspect its tick. ${s.flip?"The first output was reversed after sampling.":"The last column restores the first."}</p>
+      <div class="g-board"><div><b>Slot</b><b>D</b><b>F</b><b>G</b><b>End</b></div>
+      ${s.slots.map((slot,i)=>`<div><b>${i}</b>${slot.map(e=>`<button data-revisit="${e.tick}" title="${e.label} at tick ${e.tick}">${e.value}</button>`).join("")}</div>`).join("")}</div>`;
+  }
+  if(s.scans){
+    return `<h2>Read two cells at a time</h2><p>00 gives 0, 01 gives 1, 10 gives 2 and 11 gives 3. Choose a pass to follow. Green marks the pair that supplies the digit. Purple marks the four newly added digits.</p>
+      <div class="revisit-list">${s.scans.map((word,n)=>`<a href="#circuits?demo=growth&mode=grow&word=${s.word}&state=${n}&t=${n+word.length-1}"><span>Pass ${n}</span><b>${word.length} digits</b><small>t ${n+word.length-1}</small></a>`).join("")}</div>`;
+  }
+  if(s.records){
+    return `<h2>The records in order</h2><p>The first marker separates the input from positions supplied by the background. The later receiver samples appear in the checkpoint strip.</p>
+      <div class="revisit-list">${s.records.map(e=>`<button data-revisit="${e.tick}"><span>${e.label}</span><b>${e.value}</b><small>t ${e.tick}</small></button>`).join("")}</div>`;
+  }
+  if(s.blocks){
+    return `<h2>Read the two high bits</h2><p>The first is the complement. The second is the result. ${s.flip?"The change happens after report 1.":"Select a report, then go back one tick to see its complement."}</p>
+      <div class="revisit-list">${s.blocks.map(([t,x,a,b],i)=>`<button data-revisit="${t}"><span>Report ${i}</span><b>${a} · ${b}</b><small>t ${t}</small></button>`).join("")}</div>`;
+  }
   if(s.writes){
     const banks=s.mode==="banks",tape=s.mode==="tape";
     const headings=banks?["Round","Targets","X · Y"]:tape?["Control","Load","Write"]:["Round","Target","M0 M1"];
@@ -160,9 +180,10 @@ function timeline(s) {
 
 export function memoryLesson(s){
   const [title,a,b,math,file,...refs]=notes[s.mode];
-  const links=refs.map(([file,name,line])=>proof(file,name,memoryRevision,line)).join("");
+  const revision=Object.hasOwn(growthNotes,s.mode)?growthRevision:memoryRevision;
+  const links=refs.map(([file,name,line])=>proof(file,name,revision,line)).join("");
   return `<section class="card"><h2>${title}</h2><p>${a}</p><p>${b}</p>
     <details><summary>Math and Lean proofs</summary><p>${math}</p>${links}
-    <a class="source" href="https://github.com/skryl/rule30/blob/${memoryRevision}/${file}.md">Read the construction →</a></details>
+    <a class="source" href="https://github.com/skryl/rule30/blob/${revision}/${file}.md">Read the construction →</a></details>
     </section><section class="card">${timeline(s)}</section>`;
 }

@@ -119,7 +119,7 @@ function layout(s) {
       proof("Register","Register.computer")+proof("Commands","Commands.restore")+'</details>'+
       '<details><summary>Who stores the output?</summary><p>The program encodes a sequence of results. The page records B at each instruction boundary, taking the first bit of each byte as most significant. The register cannot consult that history.</p>'+
       '<p>In the print example, try changing A. The first character changes. Instruction 8 clears both bits, so later characters stay the same.</p>'+proof("Print","Serial.message",programRevision,56)+'</details></section></div>'+
-      '<div class="next"><div><h2>Can this run any program?</h2><p>The two-bit register has four states. Other layouts can <a class="source" href="#circuits?demo=programs&mode=paired">reuse a previous write</a>, <a class="source" href="#circuits?demo=programs&mode=branch">repeat conditional tests</a> or <a class="source" href="#circuits?demo=programs&mode=digits">reach infinitely many counter digits</a>. We still need a program that can control growing memory.</p></div><a class="outline" href="#proof">Explore universality '+icon("arrow")+'</a></div>';
+      '<div class="next"><div><h2>Can this run any program?</h2><p>The two-bit register has four states. Other layouts can <a class="source" href="#circuits?demo=programs&mode=paired">reuse a previous write</a>, <a class="source" href="#circuits?demo=programs&mode=branch">repeat conditional tests</a> or <a class="source" href="#circuits?demo=growth&mode=append">grow a tape and read old records</a>. Programming those operations together remains open.</p></div><a class="outline" href="#proof">Explore universality '+icon("arrow")+'</a></div>';
 }
 function chunk(value) {
   const c=parseInt(value,2);
@@ -291,7 +291,7 @@ const circuitGroups=[
   ["Feedback",[
     ["queue","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],
     ["packets","Packet machines"],["weighted","Signed counter"],["wake","Gate memory"],
-    ["clocks","Clock control"],["storage","Readback"]
+    ["clocks","Clock control"],["storage","Readback"],["growth","Growing memory"]
   ]],
   ["Logic",[...Object.entries(experiments).map(([id,entry])=>[id,entry.title]),["programs","Programs"]]]
 ];
@@ -324,7 +324,7 @@ async function circuits(params) {
     if(Object.hasOwn(experiments,demo))basicCircuit(params,demo);
     else if(demo==="loop")player=loopView(ui);
     else if(demo==="moving")player=movingView(ui);
-    else if(demo==="clocks"||demo==="programs"||demo==="storage"){
+    else if(demo==="clocks"||demo==="programs"||demo==="storage"||demo==="growth"){
       if(!clockSpecs)main.innerHTML='<p class="intro" role="status">Loading the clock packets…</p>';
       clockSpecs??=await Promise.all([packets??table("packets"),table("phase-latch"),table("clock4")]);
       const [models,latch,four]=clockSpecs;

@@ -642,7 +642,63 @@ for(const [mode,word] of [["banks","1"],["address","10"],["tape","11/01/2"],["do
   ["coupled","1000"],["archive","01"],["scale","3"],["relay","0"],["nor","3"]])
   assert.throws(()=>storageRun(null,{mode,word}));
 
+// Recheck every gate, all five-bit compact banks and all three controls.
+for(let g=0;g<16;g++)for(let state=0;state<4;state++){
+  const word=g.toString(16).toUpperCase(),result=(g>>((state>>1)+2*(state&1)))&1;
+  for(const flip of [false,true]){
+    const s=replayStorage({mode:"edge",word,state,flip});
+    assert(s.blocks.every(([_,x,c,b],i)=>+c===1-b&&+b===(result^(flip&&i>1))));
+  }
+}
+for(const [word,last] of [["1023","33222123203121321221211212012133122"],["0",null],["00",null],["310230000120",null]]){
+  const s=replayStorage({mode:"grow",word});
+  if(last)assert.equal(s.scans[7],last);
+  for(const [n,line] of s.scans.entries())for(const [i,d] of [...line].entries()){
+    assert.equal(parseInt(s.read(n+i,n-i-1,2),2),+d);
+    if(n>0)assert(line.endsWith("3122"));
+  }
+}
+for(let i=0;i<32;i++)for(const flip of [true,false]){
+  const word=i.toString(2).padStart(5,"0");
+  const s=replayStorage({mode:"retain",word,flip});
+  for(const k of [0,1,2]){
+    const w=s.events[s.index(512*k+338)],r=s.events[s.index(512*(k+1))];
+    assert.equal(r.value,w.value[0]+(w.value[1]^(flip&&!k))+w.value[2]);
+  }
+}
+for(let i=0;i<8;i++)for(const flip of [true,false]){
+  const s=replayStorage({mode:"fuse",word:i.toString(2).padStart(3,"0"),flip});
+  const [t,a,b]=s.events[2].value;
+  assert.equal(+s.events[4].value,t^((a^flip)&b));
+}
+for(const word of ["1","0"])for(const flip of [true,false]){
+  const s=replayStorage({mode:"marker",word,flip});
+  assert.deepEqual(s.hits,flip?[13500]:[]);
+}
+for(const state of [0,1])for(const word of ["0","1"]){
+  const s=replayStorage({mode:"trip",word,state});
+  assert.deepEqual(s.hits,state?[0,1,2,3].map(i=>3910+1860*word+17*i):[]);
+  const w=replayStorage({mode:"wave",word:word+"1",state});
+  const d=replayStorage({mode:"wave",word:word+"1",state,flip:true});
+  for(const t of [65,73])assert.equal(+(w.events[w.index(t)].value[1]!==d.events[d.index(t)].value[1]),+(t===65+state*8));
+}
+for(let state=0;state<4;state++)for(const word of ["00","01","10","11"]){
+  const s=replayStorage({mode:"capture",word,state});
+  assert.equal(!!s.hits.length,s.events.slice(0,3).some(e=>e.value===word));
+}
+for(const word of ["++","--","+-","-+"])replayStorage({mode:"balance",word});
+for(const word of ["1/0/10/01","1/1/10/01","0/1/10/11","101/010/11/0011001100"]){
+  const s=replayStorage({mode:"tables",word});
+  assert.equal(!!s.report,word[0]==="1");
+}
+for(const state of [0,1,2,3])replayStorage({mode:"dual",state,word:"000/111"});
+for(const word of ["1","10_1"])replayStorage({mode:"append",word});
+for(const [mode,word] of [["grow","-1"],["edge","10"],["append","1|"],["dual","1"],["twice","0"],
+  ["capture","110"],["wave","11/11"],["fuse","xy"],["balance","+-+"],["marker","2"],["trip","-1"],
+  ["retain","0102"],["rotor","111101"],["dispatch","11/0"],["sweeps","01/10/1"],["tables","1/1/00/1"]])
+  assert.throws(()=>storageRun(null,{mode,word}));
+
 const replayStorageRows=spawnSync(process.env.PYTHON??"python3",["tests/storage_reference.py"],
   {input:JSON.stringify(memories),encoding:"utf8",maxBuffer:1<<23});
 assert.equal(replayStorageRows.status,0,replayStorageRows.stderr);
-console.log("All 22 readback circuits agree with independent physical replays on "+memories.length+" rows");
+console.log("All 38 memory and readback circuits agree with independent physical replays on "+memories.length+" rows");
