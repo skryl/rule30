@@ -152,3 +152,10 @@ import Rule30.MiniLoad
 import Rule30.QuickTransfer
 import Rule30.QuickChoice
 import Rule30.WatchBatch
+import Rule30.WatchDrive
+import Rule30.MiniContacts
+import Rule30.TransitNine
+import Rule30.PulseComputer
+import Rule30.Quad.Growth
+import Rule30.Quad.Feedback
+import Rule30.QuickTimedGate
