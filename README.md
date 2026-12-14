@@ -41,6 +41,14 @@ register states. Repeated XOR counts modulo four. With one fixed instruction
 block per letter and a test only on the final pair, even recognizing unary
 lengths divisible by three is impossible. This bound is specific to the register.
 
+**Can Rule 30 run a state machine?** A separate [packet computer](PACKETS.md)
+runs **any three-state deterministic finite automaton**. Two swaps and a
+merge implement all 27 transformations of a three-state register, each
+in at most five packets. For example, the two swaps alone let you
+[compute the remainder of a binary number modulo three](PACKETS.md#try-a-divisibility-test).
+A moving reader consumes the program in the initial row. It cannot edit
+the unread packets.
+
 **Can a bit come back and affect a later write?** Yes. A separate
 [one-bit loop](LOOP.md) loads one of two data bits, writes it inverted,
 rereads it at the original site and moves one cell left every three ticks.
@@ -74,6 +82,18 @@ further instructions remains open.
 ```sh
 python3 register.py --gates 76e8a 11
 python3 register.py --nand 11010011
+```
+
+**[Four packet machines](PACKETS.md).** One folds NAND, another applies
+any one-bit operation, a third counts modulo three, and a fourth has
+complete three-state control. The [proof](Rule30/PacketPrograms.lean)
+covers every prefix of every input on one orbit. Reproduce the packet
+search with the AVX-512, AVX2 or scalar runner.
+
+```sh
+make wire_machine_fast
+python3 wire_machine_search.py all
+python3 relay.py trit swap01 swap12 swap12 swap01 swap12
 ```
 
 **[Two copies from a finite seed](COUNTER.md).** A single 1 on a blank

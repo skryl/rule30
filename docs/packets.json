@@ -1,0 +1,38 @@
+{
+  "nand": {
+    "width": 144, "ticks": 96,
+    "states": ["01101100101", "00001000010"],
+    "commands": {
+      "0": ["BABAABAAA", [1,1]],
+      "1": ["BAAABBAAA", [1,0]]
+    }
+  },
+  "bit": {
+    "width": 244, "ticks": 156,
+    "states": ["01101100101", "00001000010"],
+    "commands": {
+      "hold": ["BAAAAAAAAAAAAAAAA", [0,1]],
+      "flip": ["BBBBBBAAABBAAA", [1,0]],
+      "set": ["BBBBBBABAABAAA", [1,1]],
+      "clear": ["BBBBBAABBABAAA", [0,0]]
+    }
+  },
+  "cycle": {
+    "width": 218, "ticks": 144,
+    "states": ["0000100001001001", "0000100011100001", "0110110010111001"],
+    "commands": {
+      "inc": ["BBAABABABBAAA", [1,2,0]],
+      "up": ["BBAABAABAAABB", [1,2,1]],
+      "down": ["BBABABAABAAAB", [1,0,1]]
+    }
+  },
+  "trit": {
+    "width": 326, "ticks": 216,
+    "states": ["0000100001001001", "0000100011100001", "0110110010111001"],
+    "commands": {
+      "swap01": ["BBBBABABBABAABBAAAA", [1,0,2]],
+      "swap12": ["BBBAABBABABBABABAAA", [0,2,1]],
+      "merge": ["BBBBAABBABABABABAAA", [1,2,1]]
+    }
+  }
+}
