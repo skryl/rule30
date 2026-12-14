@@ -18,6 +18,33 @@ AND and projection onto the first input. The third folds NAND over a
 sequence, using a new operand for each gate. Both demos simulate the
 finite light cone of the original row.
 
+## Run a 56-instruction program
+
+[Play the program](https://skryl.github.io/rule30/) or sample every instruction
+from a single initial configuration locally.
+
+```sh
+python3 register.py --gates 69693CA02185B72D8F2E14B8672847B186A2C6C86CADB85E2674B6C8 11
+```
+
+Read B after each instruction, excluding tick zero. Every eight bits give
+one ASCII character, most significant bit first.
+
+| Instructions | Last tick | Output bits | Character |
+| --- | ---: | --- | --- |
+| `69693CA0` | 27 | `01010010` | R |
+| `2185B72D` | 82 | `01010101` | U |
+| `8F2E14B8` | 137 | `01001100` | L |
+| `672847B1` | 188 | `01000101` | E |
+| `86A2C6C8` | 226 | `00100000` | space |
+| `6CADB85E` | 273 | `00110011` | 3 |
+| `2674B6C8` | 316 | `00110000` | 0 |
+
+The program encodes the message. Its first eight instructions reset the
+registers to `00`, so changing the initial pair can only affect the first
+byte. The transcript belongs to the observer. The machine has no access
+to previously printed characters.
+
 ## Two bits and a program
 
 Number sites in the frame moving one cell left per tick. At tick $t$,

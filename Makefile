@@ -35,3 +35,10 @@ sweep: fast
 
 bench: fast
 	$(PYTHON) experiments.py bench
+
+.PHONY: site-check site-browser
+site-check: clock_fast
+	PYTHON=$(PYTHON) node tests/site.mjs
+
+site-browser: site-check
+	node tests/site_browser.cjs

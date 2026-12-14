@@ -1,0 +1,110 @@
+// Pin the checked claims to their source. New results get their own revision.
+export const revision="32127e8a22d127e56654c13a6619ab5bd1cba381";
+const home="https://github.com/skryl/rule30";
+const lines={
+  "Register.computer":165,"Register.table":112,"Commands.restore":66,"Commands.scan":280,
+  "Nand.checkpoint":69,"Nand.output":118,"Nand.load_spec":13,"Gate.nand":166,"Word.gate":31,
+  "Wire.tape":86,"Counter.clock":45,"Fanout.recoverLeft":244,"Fanout.recoverRight":59,
+  "Target.reach_iff":175,"Construction.correct":269,"Probe.correct":75,"Header.no_construction":194,
+};
+export function proof(file,name,rev=revision,line=lines[name]) {
+  return '<a class="source" href="'+home+'/blob/'+rev+'/Rule30/'+file+'.lean'+(line?"#L"+line:"")+'">'+name+' →</a>';
+}
+export const experiments={
+  nand:{
+    title:"NAND chain", bits:"11010011", rate:6, keys:["Pulse","Data"], label:"2–32 bits",
+    hint:"A NAND gate takes seven ticks. Each new operand arrives in five ticks. Jump a checkpoint to see the handoff.",
+    head:"How can one gate read a whole word?",
+    text:"NAND the first two bits. Each gate clears A and leaves the running result in B. The next five pulses load A with another bit. Repeat until the last operand. One final pulse passes the result to a moving signal that can be read every four ticks.",
+    math:"Load 0 with 00222 or 1 with 00012, starting with A = 0. On tick t = 7 + 12j, site 8 − t holds the fold through j further operands. For m extra operands, read the final value at every t = 8 + 12m + 4k.",
+    sources:[["Nand","Nand.load_spec"],["Nand","Nand.checkpoint"],["Nand","Nand.output"]]
+  },
+  unary:{
+    title:"Accumulator", bits:"00101101", rate:1, keys:["Pulse","Bit"], label:"2–64 bits",
+    hint:"Start with the first bit. Each remaining bit selects a one-tick action using the chosen gate. Try XOR for running parity.",
+    head:"Four pulses, four possible actions",
+    text:"One bit can stay as it is, flip, become one or become zero. The compiler chooses an action from the gate and the next input bit. Try NAND with alternating bits to see both inversion and setting.",
+    math:"The pair (u, v) represents pulse u + 2v and updates x to u XOR (v OR x). Digits 0, 1, 2 and 3 mean hold, invert, set and clear. Site 1 − t contains the running fold after t pulses.",
+    sources:[["Commands","Commands.scan"]]
+  },
+  carrier:{
+    title:"AND & NAND", bits:"11", rate:2, keys:["Input","Reader"], label:"AB",
+    hint:"The two input sites meet at the reader on tick 4. The first NAND sample is at tick 7. Skip ahead to see it again.",
+    head:"A result that stays readable",
+    text:"Two input bits replace sites on a period-28 background. The first read gives AND, then a moving reader sees NAND every four ticks. Try all four input pairs.",
+    math:"The AND at site 4 on tick 4 equals A ∧ B. At tick 7 + 4k, site 1 − 4k is ¬(A ∧ B), regardless of the cells beyond site 8.",
+    sources:[["Carrier","Gate.nand"]]
+  },
+  toffoli:{
+    title:"Toffoli", bits:"011", rate:1.5, keys:["Controls + spacer","Target"], label:"XAB",
+    hint:"The green target X flips every two ticks if both controls are one. Try 010 and watch it stay fixed.",
+    head:"A reversible gate moving right",
+    text:"Initialize three independent bits X, A and B with a fixed one between the controls. The first application flips X conditionally. The second restores the original data. A blank right tail allows indefinite repetition.",
+    math:"On x a 1 b 0000 the data after two ticks are (x XOR (a AND b)) a 1 b, shifted two sites right. The identity applies with arbitrary exterior bits. Each further gate uses four more initial zeros.",
+    sources:[["Toffoli","Word.gate"],["Toffoli","Toffoli.periodic"]]
+  },
+  wire:{
+    title:"Data wire", bits:"01011", rate:18, keys:["","Reader",false], label:"1–16 bits",
+    hint:"Watch the nine fixed green sites. A bit arrives every 48 ticks, followed by a blank symbol. Jump between readings.",
+    head:"A message with a fixed reader",
+    text:"Each symbol is a different arrangement of three tiles. Each tile moves exactly twelve sites right in twelve ticks. A detector distinguishes 0, 1 and blank with silence between reads. An arbitrary finite message can pass through unchanged.",
+    math:"Sites 26–34 show 000000100 for 0, 001111110 for 1 and 001110000 for blank. The three patterns occur only on ticks 48n. Once the message passes, this encoding gives an eventually periodic trace at every stationary window.",
+    sources:[["WireEncoding","Wire.tape"],["WireEncoding","Wire.bounded"]]
+  },
+  counter:{
+    title:"Counter", bits:"010", rate:1.5, keys:["","Taps"], label:"1–4 bits",
+    hint:"Each additional tap doubles the period. The tap pattern visits every possible word once per cycle. The number shown is the phase.",
+    head:"Where a clock comes from",
+    text:"The left edge of a single one on a blank background generates clocks at different depths. Pick a late phase that shows the requested tap values. Each tick advances the phase by one.",
+    math:"The first four taps occur at offsets 3, 8, 29 and 400 in the left-moving frame. Tap i flips after 2ⁱ steps and earlier taps are unchanged. This proves existence at every precision. The simulator limits the width because spacing grows rapidly.",
+    sources:[["Counter","Counter.clock"],["Counter","Counter.scan"]]
+  },
+  copies:{
+    title:"Two-way copy", bits:"0110", rate:15, keys:["Right block","Left taps",false], label:"1–4 bits",
+    hint:"Each reader uses its own cells and the tick count. Jump to the first time the windows are disjoint. Both still decode the initial word.",
+    head:"Two readers, one initial patch",
+    text:"The left reader undoes the clock phase using just the taps. The right reader reverses its block tick by tick using the known blank tail. Neither decoder reads the growing region between them.",
+    math:"For width W the left window is [−t, W−1−t] and the right window is [t, W−1+t]. The windows are disjoint once 2t ≥ W. The four-bit example starts with 401 cells. The two recovered messages can agree while the raw blocks differ.",
+    sources:[["Fanout","Fanout.recoverLeft"],["RightDecode","Fanout.recoverRight"]]
+  }
+};
+
+const milestones=[
+  ["Exact Rule 30 evolution","A finite patch between two periodic tails defines an entire integer line. Each finite observation needs only its backward light cone.",["Locality","light_cone"]],
+  ["All 16 Boolean instructions","The compiler prepares any finite program independently of its two data bits. After every instruction, all eight data cells encode the correct new pair.",["Register","Register.computer"],"instructions"],
+  ["Operand loading and persistent readout","A NAND chain consumes fresh encoded operands and transfers the answer to a signal that can be read indefinitely.",["Nand","Nand.output"],"experiments?demo=nand"],
+  ["Transport of arbitrary binary messages","A fixed nine-cell detector reads bits and blanks every 48 ticks. The proof covers every unread symbol and every intervening tick.",["WireEncoding","Wire.tape"],"experiments?demo=wire"],
+  ["Counters and two moving copies","Clock taps at the left edge give counters of arbitrary precision. Independent readers at opposite edges recover the same finite word at every tick.",["RightDecode","Fanout.recoverRight"],"experiments?demo=copies"],
+  ["Reduction to complete tape passes","Replace individual cyclic tag steps with a pass over the old tape. Padding preserves the order of real bits and the reachability of a marked instruction. This proves a fact about the source computation.",["Plan/Pass","Target.reach_iff"]],
+  ["Exclude specific dead ends","The alarms 0, 1 and 11 are decidable on all periodic tails. An alternating left tail also admits a fixed-window decision procedure. A separate theorem rules out a five-cell pilot header with distinct 1–6 cell blocks, left period at most four and a detector inside the header.",["Plan/Probe","Probe.correct"]],
+];
+const open=[
+  ["Demonstrate autonomous feedback","Read a bit, compute a replacement and let the replacement return to the reader. Changing that bit must change a later write. The same Rule 30 evolution must run continuously."],
+  ["Expand writable storage","Preserve order, distinguish both bit values and gaps, and make room for an arbitrarily long queue."],
+  ["Make control depend on the data","Read the head and the current phase. Append the correct word only on a 1. Distinguish real zeros from padding when advancing the phase."],
+  ["Compose passes indefinitely","Recover the full tape and phase at each pass boundary. Prove that every silent pass reestablishes the same conditions for the next pass, including at both ends."],
+  ["Detect the marked event","Use a fixed pattern at a fixed physical interval. Prove a hit for the marked event and rule out false reports at every intervening tick."],
+  ["Complete the Rule 30 construction in Lean","Give an effective encoder, reader, positive clock and invariant on fixed periodic backgrounds. Instantiate the conditional simulation theorem for all inputs and all times."],
+  ["Connect the universal source theorem","Match the marked-instruction convention of a published cyclic tag construction. Fix one universal source machine, vary only the encoded input, and prove both directions of halting equivalence."],
+];
+function checklist(items,done) {
+  return '<div class="checklist">'+items.map(([title,note,ref,demo],index)=>
+    '<details '+(!done&&!index?"open":"")+'><summary><span class="box '+(done?'done':'')+'">'+(done?"✓":"")+'</span>'+title+'</summary><div><p>'+note+'</p>'+
+    (ref?proof(...ref):"")+(demo?'<a class="source" href="#'+demo+'">Run it →</a>':"")+'</div></details>').join("")+'</div>';
+}
+export function roadmap() {
+  return '<div class="intro"><div><h1>Is Rule 30 universal?</h1><p>The question is open. The register runs finite programs. The next goal is writable memory.</p></div><a class="outline" href="'+home+'/blob/main/PROOF_PLAN.md">Full proof plan →</a></div>'+
+    '<section class="card headline"><div><span class="eyebrow">Current capability</span><h2>Two live bits. Four states.</h2>'+
+    '<p>The computer runs any finite list of Boolean gates compiled into its initial row. It can count modulo four, combine incoming bits and emit a long stream. Its two bits cannot change future commands. The display remembers earlier samples for you.</p>'+
+    '<p>A four-state Turing machine also has a writable tape. Establishing universality requires a way to continue computing from the machine’s own results for unbounded time.</p></div>'+
+    '<div class="counter-demo"><span>Repeat XOR · 6</span><div>00 → 10 → 01 → 11</div><span>Then return to 00</span><a href="#simulator?code=6666&ab=00">Run the counter →</a></div></section>'+
+    '<div class="columns progress"><section class="card"><span class="eyebrow">Lean verified</span><h2>Established results</h2>'+checklist(milestones,true)+'</section>'+
+    '<section class="card"><span class="eyebrow pending">Open</span><h2>Path to universality</h2>'+checklist(open,false)+'</section></div>'+
+    '<section class="card deep"><h2>Research notes</h2>'+
+    '<details open><summary>Next experiment · close the feedback loop</summary><p>Try a rotating queue. If the stored bit is r and the head is a, keep a as the next stored bit and append NAND(r, a) to the tail. Check every starting state on small words for at least three rotations. A finite success would establish a reproducible example. Induction is needed to extend it to all times.</p></details>'+
+    '<details><summary>Computational evidence · finding the instruction set</summary><p>A breadth-first search visited 7,360 joint states for the four initial inputs and found 36 actions that restore valid data words. We selected one implementation for each truth table. Lean independently verifies those 16 choices. The search counts are experimental.</p><a class="source" href="'+home+'/blob/'+revision+'/results/register.json">Search record →</a></details>'+
+    '<details><summary>Conditional theorem · what remains to be proved</summary><p>Fix a universal machine U. Find two fixed periodic tails and an effective encoder E placing a finite patch between them. For every input y, U(y) must halt exactly when a fixed pattern appears at a fixed interval at some tick of Rule 30 on E(y).</p><p>Lean already derives this kind of equivalence for a source program once a concrete construction satisfies its hypotheses. The missing part is a Rule 30 instance with an effective decoder, clock and invariant.</p>'+proof("Plan/Pass","Construction.correct")+'</details>'+
+    '<details><summary>External theorem · cyclic tag universality</summary><p>The planned reduction uses a fixed cyclic tag program from the repaired Neary–Woods construction. A mark means phase h encounters a 1 before the step. An empty queue stays silent. This source theorem sits outside the local Lean build.</p><a class="source" href="https://arxiv.org/pdf/2611.29559v2#page=3">Halava, §2.1, Lemma 1 →</a></details>'+
+    '<details><summary>Compare with Rule 110</summary><p>Cook’s construction compiles a universal computation into a periodic setting and shows its interactions compose indefinitely. Rule 30 has several working components on different backgrounds. Their compatibility and unbounded composition remain open.</p><a class="source" href="https://arxiv.org/abs/0906.3248">Cook on Rule 110 →</a></details>'+
+    '<p class="minor">Baseline proofs · <a href="'+home+'/commit/'+revision+'">'+revision.slice(0,7)+'</a> · Run <code>make check</code> to verify.</p></section>';
+}

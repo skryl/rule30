@@ -3,6 +3,16 @@
 A Lean 4 formalization and a bit-parallel search for cyclic tag computations in
 Wolfram's Rule 30. **Turing universality remains open.**
 
+**[Open Rule 30 Lab](https://skryl.github.io/rule30/)** ·
+[16 animated instructions](https://skryl.github.io/rule30/#instructions) ·
+[Experiments](https://skryl.github.io/rule30/#experiments) ·
+[Proof progress](https://skryl.github.io/rule30/#proof)
+
+The featured program emits `RULE 30` in 316 ticks using every opcode.
+Click a cell to inspect its three parents, change the operands or edit the
+program. The browser records the successive output bits. Only A and B are
+live register bits at each instruction boundary.
+
 **[A programmable two-bit register](REGISTER.md).** Rule 30 can
 execute any finite sequence of the 16 two-input Boolean functions.
 Lean verifies the whole register after every instruction, successive
@@ -326,3 +336,15 @@ the computation into the encoder.
 
 For comparison, Cook's [Rule 110 construction](https://arxiv.org/abs/0906.3248)
 uses a compiler and a proof that the encoded structures compose indefinitely.
+
+## Running the site locally
+
+Serve the static [docs](docs) folder with `python3 -m http.server 3000 --directory docs`.
+No build step, server computation or runtime network requests to other sites are required.
+GitHub Pages serves this folder from `main`. The local fonts include their licenses.
+
+Run `make site-check` with Node.js 20+ to compare JavaScript with the Python
+encoders and exact physical cones. `make site-browser` also exercises the UI
+with Chromium and the Playwright Node module available to Node. Set
+`CHROMIUM_PATH` for a nonstandard system browser location. To exercise the
+deployed project path, run `node tests/site_browser.cjs https://skryl.github.io/rule30/`.
