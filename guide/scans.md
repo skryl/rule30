@@ -15,6 +15,13 @@ The other input comes from a packet. To program a computation with growing
 memory, the running circuit would also need to choose and fetch new
 operands.
 
+**Why multiple passes?** On the [diagonal tape](../DIAGONAL_BLOCKS.md),
+the last two new digits determine the old digit under the second.
+This local inverse limits how far a carry can change the old word
+without leaving a visible trace. Incrementing five ones followed by
+six zeros, low bit first, takes at least 13 passes in any fixed
+three-digit code.
+
 ## Which operations can a program supply?
 
 [Run a four-bit program](https://rule30.computer/#circuits?demo=growth&mode=fourkey&t=512).
@@ -46,6 +53,11 @@ give necessary conditions for full coverage.
 Three questions distinguish these claims. Who supplies the boundary
 bits? Who chooses the sampling time? After one operation, which data
 are available to the next?
+
+For example, [all eight gate inputs](../TRANSIT_FRONT.md) occur at
+unboundedly many addresses on every nonempty finite seed with blank
+tails. They recur alongside any chosen values on a finite set of higher
+storage paths. An observer still chooses when to take that sample.
 
 ---
 

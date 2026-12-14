@@ -38,6 +38,23 @@ At tick 8,192 the same two Y cells hold `00` instead of `11`.
 
 ## Writing and reading a result
 
+**[Read a hidden bit again](../WATCH_HEAD.md).** A reader loads the
+bit at offset 51. The inverter changes it and restores both visible
+registers in 920 ticks. At tick 954 the same reader encounters the
+modified bit. Every return takes another 920 ticks.
+
+**[Let the bit choose a bank](../QUICK_LIBRARY_RETURN.md).** A 90-tick
+loop uses a stored bit to choose an address. It combines the bit with
+a program bit using NAND, then writes the answer to the next input
+site. A [second circuit](../QUICK_LIBRARY.md) holds two independent
+inputs for a programmed wait and runs any binary gate on them.
+
+**[Bring two distant bits together](../WATCH_HEAD_DISPATCH.md).** A gap
+of arbitrary length separates the operands. After their arrival, a
+selector uses the near bit to choose what to read. Fifteen ticks later
+the record holds the NAND of the original operands. The selector runs
+indefinitely. Later operands come from the evolving word.
+
 **[A gate that reads back two writes](../RULER_RETURN.md).** Pick any digit
 on the unbounded clock. After any even number of visits, one stored bit
 controls whether the other changes the next gate. In an independent

@@ -24,6 +24,20 @@ bound. This predicate accepts multiple patterns. It tests the initial
 count only. An instruction that tests the updated count and chooses
 the next memory operation is still missing.
 
+**One literal stop word.** A [signed register](COMPASS_FOUR_SIGNED.md)
+reaches (3, 0) exactly when sites 0 through 8 display `111001010`.
+The input may have either sign. The complete state is determined
+by an integer rank that advances by one each round. Its sign at
+installation decides whether the run will ever report.
+
+**Arbitrary separation followed by feedback.** The
+[five-tick selector](WATCH_HEAD_DISPATCH.md) receives two distant
+operands and combines them without restricting the upper payload.
+Only the first three gates have proved interpretations on the original
+operands. A [920-tick loop](WATCH_HEAD.md) preserves the meaning of
+one hidden address through every rewrite. Can we make such an address
+depend on the previous gate?
+
 **Next test for feedback.** The [2,270-tick loop](QUAD_SHUTTLE.md)
 now proves a store, reset, reload and NOR on every visit. The answer
 becomes the next stored decision. On the first selection we can name
@@ -300,6 +314,13 @@ Its new symbols alternate predictably.
    correct step by step, would finish this route. On another layout
    we must prove the corresponding detector theorem with its own
    clock, including silence on every tick before halting.
+
+One [diagonal scan restriction](DIAGONAL_BLOCKS.md) concerns step 3.
+With fixed-width symbols and a fixed number of passes, two commands
+that act differently on the data must send the next command as a
+function of the newly written symbol. Ordinary binary carry and borrow
+cannot use that interface. Variable schedules and encodings with
+additional state remain possible.
 
 Keep the same initialization throughout each ordinary run. Use one-site
 changes and whole-vector replacements only as comparisons. Check the

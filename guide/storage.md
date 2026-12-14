@@ -16,6 +16,12 @@ Try Y = 0, 4, 8 and 16. A [fixed observer](../COMPASS_FOUR_ALARM.md)
 reports positive inputs at ticks 2, 6 and 9 respectively. The zero
 input stays silent forever, even as the count increases.
 
+**[Watch for one exact word](../COMPASS_FOUR_SIGNED.md).** A signed
+version accepts any integer Y. On input (3, −4) the moving controller
+reaches state (3, 0) at tick 8,192. The nine fixed sites 0 through 8
+then read `111001010` for the only time. The trajectory is predictable
+from the initial rank.
+
 **[A growing clock and a transducer](../ARITHMETIC.md).** An initial gate
 selects the phase of an unbounded sequence of clock doublings. A separate
 two-cell representation turns a physical observation into a question

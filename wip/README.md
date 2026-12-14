@@ -8,12 +8,12 @@ for the results that have moved into the main library and theorem audit.
 
 | Directory | Research and verified results |
 | --- | --- |
-| [autonomous](autonomous/) | [Zero tests](../WATCH_HEAD_ZERO.md), [recurring carry scans](../WATCH_HEAD_CONTACT.md) and reader searches |
+| [autonomous](autonomous/) | [Zero tests](../WATCH_HEAD_ZERO.md), [carry scans](../WATCH_HEAD_CONTACT.md), [hidden rewrites](../WATCH_HEAD.md) and [distant operands](../WATCH_HEAD_DISPATCH.md) |
 | [cross-control](cross-control/) | [Merging the shuttle choices](../QUAD_SHUTTLE_JOIN.md) and [a 368-tick selector](../QUAD_FUNNEL.md) |
 | [forward](forward/) | [Two writable outputs](../DUAL.md) and [repeated gates on a growing array](../FORWARD_ARRAY.md) |
-| [reversible](reversible/) | [Register actions on return](../TRANSIT_FACTORS.md) and [optimal four-cell programs](../TRANSIT_RETURN.md) |
-| [sections](sections/) | [All 32,768 four-bit programs](../COMPASS_FOUR.md), a proof of repeatability and the matching upper bound |
-| [stationary](stationary/) | Stationary register operations, the QuickLibrary modules and longer alarm searches |
+| [reversible](reversible/) | [Register actions on return](../TRANSIT_FACTORS.md), [optimal programs](../TRANSIT_RETURN.md) and [recurring gate inputs](../TRANSIT_FRONT.md) |
+| [sections](sections/) | [All 32,768 four-bit programs](../COMPASS_FOUR.md) and [a signed register](../COMPASS_FOUR_SIGNED.md) |
+| [stationary](stationary/) | [Gates on two stored bits](../QUICK_LIBRARY.md), [a repeated address selector](../QUICK_LIBRARY_RETURN.md) and longer alarm searches |
 | [simulator](simulator/) | The reference encoders have been integrated in [storage_reference.py](../tests/storage_reference.py) |
 
 The six demos from [observe.mjs](../docs/observe.mjs) and
