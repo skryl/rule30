@@ -3,6 +3,18 @@
 A Lean 4 formalization and a bit-parallel search for cyclic tag computations in
 Wolfram's Rule 30. **Turing universality remains open.**
 
+**[A programmable two-bit register](REGISTER.md).** Rule 30 can
+execute any finite sequence of the 16 two-input Boolean functions.
+Lean verifies the whole register after every instruction, successive
+NAND gates on an arbitrary finite input and a persistent final answer.
+The input supplies a finite program. Data-dependent generation of
+further instructions remains open.
+
+```sh
+python3 register.py --gates 76e8a 11
+python3 register.py --nand 11010011
+```
+
 **[Two copies from a finite seed](COUNTER.md).** A single 1 on a blank
 background generates clocks with unbounded periods at its left edge.
 They form a counter of any requested precision. Lean verifies a finite
@@ -20,7 +32,7 @@ would also need a way to process and rewrite the arriving data.
 **[A persistent NAND output](PROOF_PLAN.md#left-moving-signals-and-a-nand-gate).**
 On a different period-28 background, two single-cell inputs give AND
 at tick 4 and NAND at tick 7. Lean proves the NAND output remains
-readable every four ticks as it moves left. Gate composition is open.
+readable every four ticks as it moves left. The register uses this carrier for output.
 
 **[Read the proof plan](PROOF_PLAN.md).** Lean verifies the reduction to
 whole-tape passes and a bound that rules out the current alternating left
@@ -104,7 +116,8 @@ in the Lean kernel. Allow about a minute and several GB of memory for
 this step. `make test` runs the Python and native tests. `make check` also
 compares the Lean and Python latch and wire encoders for all words of
 length at most five, the two-way encoders and decoders through length
-three, and 36 detector cases against independent light cones.
+three, 37 command and register encodings and 36 detector cases
+against independent light cones.
 No solver result is assumed by a Lean proof.
 
 ## What is proved
@@ -130,6 +143,9 @@ Rows are functions from the integers to bits. The local update is
 | [Wire](Rule30/Wire.lean), [WireTiles](Rule30/WireTiles.lean) and [WireEncoding](Rule30/WireEncoding.lean) | A ternary shift, exact continuous detectors, message initialization, preservation of the entire tape, and a time bound for every fixed detector on this channel. |
 | [Clock](Rule30/Clock.lean) and [Counter](Rule30/Counter.lean) | A finite search for a permanent flip at each power-of-two delay and a counter showing every n-bit word exactly once per cycle. |
 | [Fanout](Rule30/Fanout.lean) and [RightDecode](Rule30/RightDecode.lean) | Finite seeds with append-compatible prefixes, two independently decodable copies at every time, and periodic simultaneous restoration. |
+| [Commands](Rule30/Commands.lean) | A compiler for any finite sequence of pairs of control bits, with one-bit folds and a fixed periodic exterior. |
+| [Register](Rule30/Register.lean) and [Nand](Rule30/Nand.lean) | All 16 Boolean gates, composable register instructions, arbitrary finite NAND folds and final carrier readout. |
+| [Toffoli](Rule30/Toffoli.lean) | Two ticks apply controlled-controlled-NOT to three data bits and preserve both controls. |
 | [Carrier](Rule30/Carrier.lean) | A left-moving bit, two independent inputs, and an AND and persistent NAND gate. Run `python3 carrier.py` to rediscover the background. |
 | [Reader](Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
 | [Stream](Rule30/Stream.lean) | Any n prescribed bits followed by ones forever can be compiled into a patch of 4n+1 cells with a fixed alternating left tail and a blank right tail. |

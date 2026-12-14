@@ -15,6 +15,7 @@ avoids trying to update a distant end marker every time a head bit is read.
 | Two-bit pilot layout with the two proposed clocks | [Ruled out in Lean](Rule30/Plan/TwoBitPilot.lean) |
 | Unbounded transport of arbitrary messages and clocked readout | [Checked in Lean](Rule30/WireEncoding.lean) on a fixed periodic background |
 | Arbitrary-precision counter and copying on two blank tails | [Checked in Lean](COUNTER.md) with time-dependent moving readers |
+| Finite lists of all binary Boolean instructions on two bits | [Checked in Lean](REGISTER.md) with a fixed periodic left tail |
 | Two-input AND and a persistent NAND output with unrestricted right continuation | [Checked in Lean](Rule30/Carrier.lean) |
 | Arbitrary data with sustained doubling in a second source program | [Checked in Lean](Rule30/Plan/Growth.lean) |
 | Local window conditions sufficient for unbounded composition | [Checked in Lean](Rule30/Plan/Windows.lean) |
@@ -181,10 +182,29 @@ the first input site. The checker uses packed bits. The tests also
 evolve ordinary laboratory coordinates with four different right tails.
 
 This signal may leave a wake on its right, consistent with the
-[localized glider theorem](Rule30/Front.lean). NAND is functionally
-complete with arbitrary wiring. The experiment provides one gate.
-It remains to show how a result can drive subsequent gates with
-the required background and how to feed data back into storage.
+[localized glider theorem](Rule30/Front.lean). The [register](REGISTER.md) uses this
+carrier to keep the final answer after a chain of NAND gates.
+
+### Programmed finite computation
+
+[Commands.lean](Rule30/Commands.lean) compiles an arbitrary length-$N$
+sequence of pairs at coordinates $-1,0$ of the left-moving frame into
+a patch of $28N$ cells. A separate register at coordinates 1 through 8
+stores two independent operands. For every two-input Boolean operation,
+a program of one to eight ticks restores a well-formed register with
+the result at coordinate 8. [Register.computer](Rule30/Register.lean)
+proves closure for all instruction lists. [Nand.checkpoint](Rule30/Nand.lean)
+and [Nand.output](Rule30/Nand.lean) prove successive operand loads,
+gate outputs and the final transfer to the carrier.
+
+The register has four states at instruction boundaries and executes
+a stream fixed at initialization. The data cannot change any later
+pulse, since a left-moving prefix depends only on itself. Even a
+repeated instruction list can only give a finite-state trajectory
+at these boundaries. An unbounded simulation must do more than
+repeat a finite control sequence on these same eight sites. A useful
+next test is whether results in the wake drive new storage or control
+outside that prefix.
 
 ### A counter and two moving copies
 

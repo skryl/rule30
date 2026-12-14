@@ -39,7 +39,7 @@ theorem Agree.after (h : Agree i x y) (t : Nat) : Agree i (ray x t) (ray y t) :=
 /-- In increasing site order starting at 0, repeat 0111111001001101101000110000. -/
 def background (j : Int) := (0xc5b27e : Nat).testBit (j%28).toNat
 
-private theorem periodic (t : Nat) (i j : Int) (eq : i%28 = j%28) :
+theorem periodic (t : Nat) (i j : Int) (eq : i%28 = j%28) :
     ray background t i = ray background t j := by
   induction t generalizing i j with
   | zero => simp [ray, run, background, eq]
@@ -168,6 +168,26 @@ theorem Gate.nand (h : Gate x a b) (n : Nat) :
   have hit := ((Agree.after h (7+4*n)) 8 (by decide)).trans (nand_table a b n)
   unfold ray at hit
   rwa [show (8:Int)- ↑(7+4*n) = 1-4*n by omega] at hit
+
+/-- With the first slot high, the second slot is a persistent bit. -/
+theorem Gate.buffer (h : Gate x true b) (n : Nat) : ray x (4*n) 8 = b := by
+  have rep : Agree 8 (ray (input true b) 4) (input true b) := by
+    intro j hj
+    by_cases le : j ≤ 0
+    · rw [field _ _ _ _ le, cycle, input, if_neg (by omega), if_neg (by omega)]
+    have table (v : Bool) (k : Fin 8) :
+        sample (input true v) 4 (k.val+1) = input true v (k.val+1) := by
+      decide +revert +kernel
+    have eq := table b ⟨(j-1).toNat, by omega⟩
+    change sample (input true b) 4 (↑(j-1).toNat+1) = input true b (↑(j-1).toNat+1) at eq
+    rwa [show (↑(j-1).toNat:Int)+1 = j by omega, sample_eq] at eq
+  have same : Gate (ray x (4*n)) true b := by
+    induction n with
+    | zero => rwa [Nat.mul_zero, show ray x 0 = x by funext i; simp [ray, run]]
+    | succ n ih =>
+      rw [Nat.mul_succ, add]
+      exact fun j hj => ((Agree.after ih 4) j hj).trans (rep j hj)
+  exact same 8 (by decide)
 
 /-- Two input cells on a fixed periodic left tail and a zero right tail. -/
 def encoding : Encoding where

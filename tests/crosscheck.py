@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rule30 import Row, latch_input, words
 from wire import encode as wire_input
 from fanout import code as fanout_code
+from register import compile_gates, compile_fold, compile_nand
 
 
 def bitlist(w):
@@ -105,3 +106,36 @@ for value, want in zip(lean.stdout.splitlines(), expected, strict=True):
     if value != want:
         raise AssertionError(f"fanout disagreement: {value} != {want}")
 print(f"Lean and Python agree on {len(args)} fanout seeds and both moving decoders")
+
+
+registers = """
+import Rule30
+open Rule30
+
+def showRow (e : Encoding) (w : List Bool) : String :=
+  let showBits := fun bits : List Bool => String.mk (bits.map fun b => if b then '1' else '0')
+  toString (e.start w) ++ "," ++ showBits (e.data w) ++ "," ++
+    showBits e.left.bits ++ "," ++ showBits e.right.bits
+def rows : List String := [%s]
+#eval IO.println (String.intercalate "\\n" rows)
+"""
+args, expected = [], []
+for g in range(16):
+    ab = f"{g % 4:02b}"
+    args.append(f"showRow (Register.encoder (fun _ => Register.instruction {g})) {bitlist(ab)}")
+    expected.append(compile_gates(f"{g:x}", ab))
+    w = "10101"
+    args.append(f"showRow (Commands.encoding (Register.eval {g})) {bitlist(w)}")
+    expected.append(compile_fold(g, w))
+for w in ["00", "11", "100", "0101", "11110"]:
+    args.append(f"showRow Nand.encoding {bitlist(w)}")
+    expected.append(compile_nand(w))
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=registers % ",".join(args),
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+for actual, want in zip(lean.stdout.splitlines(), expected, strict=True):
+    start, data, left, right = actual.split(",")
+    if Row(data, int(start), left, right) != want:
+        raise AssertionError(f"register encoding disagreement at {start}")
+print(f"Lean and Python agree on {len(args)} complete register and command encodings")

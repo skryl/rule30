@@ -15,3 +15,5 @@ import Rule30.WireEncoding
 import Rule30.WireTiles
 import Rule30.Carrier
 import Rule30.RightDecode
+import Rule30.Toffoli
+import Rule30.Nand
