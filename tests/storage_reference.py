@@ -136,6 +136,16 @@ def expected(mode, word, state):
         if word.startswith("LIVE"):
             return install(SEED)
         return encode(word)
+    if mode == "loopback":
+        from quick_stop_loopback import encode
+        return encode(word.split("/")[0].replace("-", ""))
+    if mode == "reel":
+        from forward_loom_reel import packed
+        bits = word.replace("-", "")
+        size = 442*(len(bits)+1)
+        data = f"{packed(bits, 1-size, 0):0{size}b}"[::-1]
+        right = f"{packed(bits, 1, 442):0442b}"[::-1]
+        return Row(data, 1-size, right[::-1], right)
     if mode == "qreturn":
         from watch_head_canal import lay
         from watch_head_canal_chime import NEGATIVE, POSITIVE
@@ -1070,6 +1080,9 @@ for trace in json.load(sys.stdin):
         continue
     edit = tuple(trace["edit"]) if trace["flip"] else None
     changes = []
+    if mode == "loopback" and "/" in word:
+        _, pin, *laps = word.split("/")
+        changes = [(22*int(laps[0] if laps else 0)+(22 if pin == "23" else 11), int(pin))]
     if mode == "qflag":
         if word in ("H1", "H2"):
             changes = [(182, 212 if word == "H1" else 210)]

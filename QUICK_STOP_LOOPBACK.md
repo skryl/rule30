@@ -1,5 +1,8 @@
 # A two-symbol cyclic tag queue with an eleven-tick turnaround
 
+[Watch a rewrite](https://rule30.computer/#circuits?demo=growth&mode=loopback&t=11) ·
+[Watch the alarm](https://rule30.computer/#circuits?demo=growth&mode=loopback&word=10&t=43)
+
 **Loopback** uses a fixed read head at site 22. Each command consumes
 one bit in eleven ordinary Rule 30 ticks. A one may write two more
 bits. The alarm looks only at site 3, on every tick from startup.

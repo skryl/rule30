@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,707);
+  assert.equal(titles.size,717);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -948,6 +948,25 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     for(let i=0;i<=n;i++)assert.equal(s.read(launch+129*i,41*(n-i)+1,16),"1101101101010000");
   }
   for(const word of ["0","14","1/1","BUILD0","/0"])assert.throws(()=>storageRun(null,{mode:"qreturn",word}));
+  for(const word of ["-","0","1","00","01","10","11","10110","1011".repeat(8)]){
+    const s=replayStorage({mode:"reel",word}),bits=word.replace("-","");
+    assert.deepEqual(s.reel.reads.map(v=>v.first),[...bits,"End","·","·"]);
+    assert.deepEqual(s.reel.reads.map(v=>v.second),["·",...bits,"End","·"]);
+    for(let t=0;t<=s.end;t++)assert.equal(s.read(t,1,7)==="1101000",t%442===0);
+  }
+  for(const word of ["01-","1112","0".repeat(33)])assert.throws(()=>storageRun(null,{mode:"reel",word}));
+  for(const [word,alarm] of [["-",21],["0",32],["1",32],["00",43],["10",43],["01",null],["11",null]]){
+    const s=replayStorage({mode:"loopback",word});
+    assert.equal(s.loopback.alarm,alarm);
+    if(alarm!==null)continue;
+    assert.deepEqual(s.loopback.turns.slice(1,5).map(r=>r.tape),["1","11","1","11"]);
+    for(const pin of [22,23,24])for(const lap of [0,5,99]){
+      const a=replayStorage({mode:"loopback",word:word+"/"+pin+"/"+lap});
+      assert.equal(a.loopback.alarm,22*lap+(pin===23?65:43));
+      assert.equal(a.loopback.empty,a.loopback.alarm-21);
+    }
+  }
+  for(const word of ["01/21","01/22/111","10/22","2","111"])assert.throws(()=>storageRun(null,{mode:"loopback",word}));
   for(const [mode,answers] of Object.entries({
     qduo:{"0":207,"1":714,"01":null,"11":null},
     qneedle:{"-":null,"0":null,"1":null,"00":null,"01":311,"10":1065,"11":493},

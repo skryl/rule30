@@ -42,7 +42,22 @@ cells matter. [Damage and repair](WATCH_HEAD_CANAL_CHIME_REPAIR.md)
 restores one missing data bit and brings back the alarm two beats
 later. This program writes the word on its first step.
 
-**Can we put the head beside the clock?** The current Binary queue
+**[Watch a fixed head rewrite its own queue](https://rule30.computer/#circuits?demo=growth&mode=loopback&t=11).**
+[Loopback](QUICK_STOP_LOOPBACK.md) reads site 22 every 11 ticks.
+On input `01` it writes `11`, reads the new symbols, and repeats
+forever. [Change the input to 10](https://rule30.computer/#circuits?demo=growth&mode=loopback&word=10&t=43)
+to see the clock at site 3 signal with an extra high 21 ticks
+after the queue empties. The detector is proved for all seven inputs
+through length two with the fixed program (ε, 11).
+
+**[Watch two heads read the same stream](https://rule30.computer/#circuits?demo=growth&mode=reel&t=442).**
+[Reel](FORWARD_LOOM_REEL.md) takes any finite input. Site 0 reads
+a bit every 442 ticks. Site 442 reads it again one cycle later.
+The entire word starts on the strip. A proof rules out appending
+new letters while returning to this exact format. Combining
+variable length with autonomous writes remains open.
+
+**Can we keep the growing head beside the clock?** The current Binary queue
 [moves past every fixed site](COMPASS_QUEUE_BINARY_DRIFT.md).
 The first five reads above happen at 33, 201, 212, 218 and 231.
 Lean proves that both ends escape on any periodic left background.

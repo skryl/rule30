@@ -1,4 +1,10 @@
 export const titles={
+  loopback:["Write and reread at the same head",
+    "Every 11 ticks the head at site 22 consumes a bit. On input 01 the queue writes 11 and reads its own output forever. Change the input to 10 and watch the clock at site 3 break.",
+    "Choose ε or up to two bits. On 01 and 11 try one edit on a separate run, for example 01/23 or 01/23/5 for a later visit."],
+  reel:["Read a queue without moving the head",
+    "Letters pass site 0 every 442 ticks. A second head at site 442 reads the same stream one record later. Both use a seven-cell signal to recognize the right instant.",
+    "Enter up to 32 bits or − for an empty queue. Watch the flag, data and key change at both stations."],
   qreturn:["Can a moving queue reach a fixed clock?",
     "The queue writes 0110. Follow a packet back to site 0, where a clock has been ticking all along. It takes 129 ticks to travel the 41 sites between stations.",
     "Choose 1 to 13 hops, or BUILD to watch two stations form in blank space. Add /0 for the quiet input."],
@@ -29,6 +35,22 @@ export const titles={
 };
 
 export const notes={
+  loopback:["Where is the queue?",
+    "The marker 001 at sites −2 to 0 signals a command boundary. Site 18 says whether there is data. Site 21 distinguishes one bit from two. Site 22 gives the head, and the second bit is the inverse of site 23.",
+    "The two slots of the program alternate. The first discards a bit. The second appends 11 only when reading a one. Sites 21, 22 and 24 all being high on a live tape implements that write. Try changing just one of them.",
+    "The last five readings down site 3 equal 11101 exactly once, 21 ticks after the first empty tape. A repeating input keeps its 11-tick rhythm forever. The two-symbol capacity and the program are fixed.",
+    "QUICK_STOP_LOOPBACK",
+    ["QuickStopLoopbackStep","Rel.step",61],
+    ["QuickStopLoopbackCode","Loopback.exact",63],
+    ["QuickStopLoopbackResult","Both.control",53]],
+  reel:["What keeps each read local?",
+    "A record uses 17 tiles of 26 cells. Sites 1 to 7 form the key 1101000 exactly at a read. The high flag at −26 makes site 0 a data bit. With a low flag, the data cell distinguishes the end marker from blank space.",
+    "Follow 10110. Site 0 reads the first 1 at tick zero. At 442 it reads 0 while site 442 reads the first 1 again. One last record passes both heads after the data has run out.",
+    "This implements a cyclic tag program that only removes letters. It works for any finite input. Returning the entire strip to this format forces each later letter to have been there from the start. A general queue needs a place to write new letters.",
+    "FORWARD_LOOM_REEL",
+    ["ForwardLoomReelResult","Reel.fifo",10],
+    ["ForwardLoomReelDrain","Reel.halting",41],
+    ["ForwardLoomReelReturn","Reel.reenter",15]],
   qreturn:["What is a station?",
     "A station is a fixed place in the repeating clock strip. A relay happens when Rule 30 recreates the packet at the next station. A quiet station never has to relay anything.",
     "Each receiving station recreates 0110 on four cells, reads a local one-symbol queue 93 ticks later, then passes on the packet after another 12 ticks. A three-tick test at site 0 sees the clock break.",
@@ -125,6 +147,14 @@ export const notes={
 };
 
 export const steps={
+  loopback:[["01",0,"Two symbols","Start"],["01",11,"Write two ones","Write"],
+    ["01",22,"New pair","Read"],["01",33,"Rewrite","Again"],
+    ["10",22,"Different input empties","Empty"],["10",43,"Alarm at site 3","High"],
+    ["01/23",33,"Flip the rear once","Edit"],["01/23",65,"The change returns","Alarm"]],
+  reel:[["10110",0,"First data bit","Read"],["10110",221,"No key","Wait"],
+    ["10110",442,"Head 2 reads the first bit","Copy"],["10110",1768,"Last data bit","Data"],
+    ["10110",2210,"End at site 0","End"],["10110",2652,"End at site 442","Again"],
+    ["-",0,"Empty at startup","Empty"]],
   qreturn:[["3",170,"Write 0110","Write"],["3",1168,"Send from 123","Launch"],
     ["3",1192,"Marker at station 2","Copy"],["3",1285,"Read the local one","Pop"],
     ["3",1297,"Relay at 82","Hop"],["3",1556,"First clock break","Loss"],
@@ -182,6 +212,20 @@ export const steps={
 
 export function results(rev,run){
   return [
+    ["A fixed head that rewrites its queue",[
+      ["One command every eleven ticks","Rule 30 realizes the actual tape update of the table (ε, 11) at fixed sites.",["QuickStopLoopbackStep","Rel.step",rev,61],run("loopback",11)],
+      ["Seven starting tapes share one detector","For all binary inputs through length two, exhaustion and the alarm are equivalent.",["QuickStopLoopbackCode","Loopback.exact",rev,63],run("loopback",43,"10")],
+      ["Live writes leave the oscillator on time","On 01 and 11 site 3 follows the same eleven-tick rhythm on every tick forever.",["QuickStopLoopbackResult","Loopback.active",rev,23],run("loopback",88)],
+      ["Either control can prevent a rewrite","On a singleton one during the cycle, changing either the head or the rule pin stops the write.",["QuickStopLoopbackResult","Write.control",rev,45],run("loopback",43,"01/24")],
+      ["The rear controls the next head","Changing site 23 on a generated pair changes the following read at site 22. The clock breaks after the new tape empties.",["QuickStopLoopbackResult","Both.control",rev,53],run("loopback",33,"01/23")],
+    ]],
+    ["A stationary head for arbitrary input lengths",[
+      ["A seven-cell key chooses the read ticks","The key occurs exactly every 442 ordinary ticks. A local detector can recognize it without counting.",["ForwardLoomReelKey","Reel.timed",rev,70],run("reel",442)],
+      ["Fixed pins read any finite word","Site 0 carries the next bit when site −26 is high. A single end record follows the word.",["ForwardLoomReelResult","Reel.fifo",rev,10],run("reel",2210)],
+      ["The same stream reaches later stations","The head 442 sites east receives the same records one cycle later.",["ForwardLoomReelResult","Reel.allPorts",rev,24],run("reel",884)],
+      ["A local halt test for the draining program","The complete cyclic tag table has one empty appendant. It consumes a symbol on each step.",["ForwardLoomReelDrain","Reel.halting",rev,41],run("reel",0,"-")],
+      ["Exact return restricts writes","An orbit that returns to a full compatible strip after an integer number of cycles started as its translation.",["ForwardLoomReelReturn","Reel.reenter",rev,15]],
+    ]],
     ["Return a signal to a fixed clock",[
       ["One row can suffice for the return","The packet and a finite stretch of the medium on one row suffice for delivery. The cells farther east are free.",["WatchHeadCanalReturn","Return.passage",rev,53],run("qreturn",1168,"3")],
       ["A relay regenerates 0110","Twenty-four ticks after launch, a marker appears on four cells at the next station.",["CompassBellCrestTempoFieldCarryRondoWave","Arrival.recurrent",rev,82],run("qreturn",1192,"3")],

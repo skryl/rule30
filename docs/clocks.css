@@ -504,3 +504,12 @@
   .direct-chart .row button{padding:3px 7px;min-width:28px;font-size:12px}
   .direct-guide{padding:9px}
 }
+
+.reel-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:10px;margin:12px 0}
+.reel-record{padding:10px 14px;border-radius:8px;background:#101e29}
+.reel-record>div{display:flex;gap:5px 12px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:var(--muted)}
+.reel-record b{letter-spacing:2px;color:var(--text);overflow-wrap:anywhere}
+.reel-record>div:first-child{border-bottom:1px solid var(--line);margin-bottom:7px;padding-bottom:6px}
+.receiving [data-symbol],.receiving [data-key],.receiving [data-reel-phase]{color:var(--accent)}
+.reel-record .reel-history{margin-top:5px}
+.reel-history b{color:var(--aqua);font-size:16px}

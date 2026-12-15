@@ -52,6 +52,8 @@ const assert=require("node:assert/strict");
       await go("circuits?demo=growth&mode=qduo&t=114","[data-direct-tape]","ε");
       await go("circuits?demo=growth&mode=qflag&t=170","[data-flag-live]","0110");
       await go("circuits?demo=growth&mode=qreturn&t=1297","[data-return-bits]","1101101101010000");
+      await go("circuits?demo=growth&mode=reel&t=442",'[data-symbol="442"]',"Read 1");
+      await go("circuits?demo=growth&mode=loopback&word=01%2F23&t=65","[data-loop-hit]","Tick 65");
       await go("circuits?demo=growth&mode=qreturn&word=BUILD&t=19486","[data-port-four]","0010");
       await go("circuits?demo=growth&mode=qflag&word=0100&t=1169","[data-port-four]","0011");
       await go("circuits?demo=growth&mode=fourpass&t=1566","#c-value","111111");

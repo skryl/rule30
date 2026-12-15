@@ -1,5 +1,8 @@
 # Reel and its stationary read head
 
+[Compare two fixed read heads](https://rule30.computer/#circuits?demo=growth&mode=reel&t=442) ·
+[Find the end record](https://rule30.computer/#circuits?demo=growth&mode=reel&t=2210)
+
 Reel makes a FIFO out of compatible 26-cell clock strips. A fixed head
 sees arbitrary letters in order, one every 442 ordinary Rule 30 ticks.
 An end token gives a fixed 34-cell alarm exactly once, including on empty
