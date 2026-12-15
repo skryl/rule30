@@ -1271,3 +1271,6 @@ import Rule30.WatchHeadCanalRepetitionClock
 import Rule30.QuickStopPairFeedResult
 import Rule30.CompassBellApertureSevenSoundPortSpoolControl
 import Rule30.HiddenTileHollyBridgePulse
+import Rule30.HiddenTileHollyHubExample
+import Rule30.ForwardLoomSeamResult
+import Rule30.QuickStopTripwirePulseNatural
