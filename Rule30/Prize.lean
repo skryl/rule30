@@ -1,4 +1,5 @@
 import Rule30.CenterZeros
+import Rule30.PrizeBias
 import Rule30.PrizeCompatibility
 import Rule30.PrizeLinks
 import Rule30.PrizeQuery

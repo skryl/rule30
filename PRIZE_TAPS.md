@@ -105,6 +105,57 @@ unbounded tap numbers. Alternatively, for every odd $q$ one could find
 arbitrarily high taps with arbitrarily late failures of the required
 flip. Both conditions remain unproved.
 
+## Joint balance across correction paths
+
+[PrizeBias.lean](Rule30/PrizeBias.lean) gives an unconditional result
+for a family of paths, with the center included. Choose any increasing
+list of $m$ tap numbers $i<k$ whose positions $r_i$ all have the same
+parity $b$. Use $L=2^k$ consecutive values of $u$ starting at
+
+$$
+s\ge\max\left(R_{k-1},\left\lfloor r_{k-1}/2\right\rfloor\right).
+$$
+
+For a nonempty family $k\ge1$. The physical ticks are $2u+b$.
+For each selected tap define
+
+$$
+Q_i(u)=P_i(u-\lfloor r_i/2\rfloor),\qquad
+A_i(u)=z_{r_i}(u+\lceil r_i/2\rceil).
+$$
+
+The transport identity gives $Q_i(u)=c(2u+b)\mathbin{\mathrm{XOR}}A_i(u)$.
+Taking the XOR of two corrections cancels the common center.
+
+**Exact joint counts.** Choose the earliest selected correction as a
+reference. XOR each later correction with it. Every possible vector of
+the $m-1$ relative bits occurs exactly $2^{k-m+1}$ times. If the center
+is the reference, all $2^m$ relative vectors occur $2^{k-m}$ times each.
+To add tap $i$ to a shorter pattern, pair half-times a distance $2^i$
+apart in consecutive blocks of length $2^{i+1}$. Every earlier clock
+is preserved and the new clock flips. This halves the number of matches
+for either choice of the new bit. See `uniform`.
+
+**Individual biases.** For each observed bit stream use its mean sign,
+assigning $+1$ to zero and $-1$ to one. Write $B_C$ for the center mean
+on these ticks and $B_i$ for the mean of $Q_i$. Then
+
+$$
+B_C^2+\sum_i B_i^2\le 1.
+$$
+
+Indeed the sign vectors are mutually orthogonal by the same flip
+argument. Apply Bessel's inequality to the all-ones vector.
+The proof `bias_bound` works with exact integer sums before dividing
+by $L^2$.
+
+Among any $2m$ consecutive taps starting at $a$, at least $m$ have the
+same parity of position. Thus, for $m>0$ and $k=a+2m$, **each eligible
+window has a tap in this range with $|B_i|\le1/\sqrt m$**. The tap may
+depend on the window (`high_tap`). This leaves open
+whether a particular correction or the center converges to equal
+frequencies.
+
 ## Adaptive queries and arithmetic progressions
 
 [PrizeQuery.lean](Rule30/PrizeQuery.lean) allows a tree to choose any
@@ -150,7 +201,7 @@ derivative sampled at stride $q$ on every sufficiently late window.
 ## Reproduction
 
 ```sh
-lake build Rule30.PrizeAutomata Rule30.PrizeTap Rule30.PrizeQuery
+lake build Rule30.PrizeAutomata Rule30.PrizeTap Rule30.PrizeQuery Rule30.PrizeBias
 python3 prize_automata.py 12 --certificate
 python3 prize_automata.py 17
 python3 prize_automata.py 18

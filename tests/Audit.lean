@@ -16433,6 +16433,12 @@ audit_batch {
 #print axioms Rule30.PrizeTap.physical_parity_bound
 #print axioms Rule30.PrizeTap.parity_criterion
 #print axioms Rule30.PrizeTap.missed_flips
+#print axioms Rule30.PrizeBias.orthogonal
+#print axioms Rule30.PrizeBias.bias_bound
+#print axioms Rule30.PrizeBias.uniform
+#print axioms Rule30.PrizeBias.family_exists
+#print axioms Rule30.PrizeBias.small_bias
+#print axioms Rule30.PrizeBias.high_tap
 #print axioms Rule30.PrizePolynomial.DegreeLE.frequency
 #print axioms Rule30.PrizePolynomial.DegreeLE.lower
 #print axioms Rule30.PrizePolynomial.Formula.lower
