@@ -75,6 +75,15 @@ can recreate the sender's local 01 at the right instant while
 the next station stays silent forever. A pair alone does not
 certify a transmitted packet.
 
+[Two full generations](WATCH_HEAD_CANAL_PARITY.md) now lead to a
+genuine Queue write, followed by a fixed alarm after any requested
+relay distance. For a binary word of length L with H ones there
+are 12L+2H+6 commands before the selected inspection. The newly
+written bit triggers the alarm exactly for odd H. Changing just
+that cell at inspection reverses the outcome. Two passes over the
+initial input still determine when to open the receiver. Replace
+this timing calculation with a gate driven by each command.
+
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
 first phase. The fixed pair at 0 and 1 recognizes every tape through
@@ -275,6 +284,15 @@ breaks down when past writes decide future phase alignment.
 A [chain of aligned rules](COMPASS_BELL_CREST_CHAIN.md) takes
 exponentially many commands to its first mark, or doubles the tape
 forever. The length of the chain is fixed by the program.
+
+[The padded construction](COMPASS_BELL_CREST_PADDED.md) supplies
+the full Lean interface for this aligned family. Either of two
+different stationary detectors works on its own. A [separate
+decoder](COMPASS_BELL_CREST_SCOPE.md) recovers the original input
+and elapsed depth from a finite window, then computes the source
+frame externally. Its window and work can grow without bound.
+The initial installation uses the aligned phase graph and a slot
+for every candidate. General phase drift still needs a new method.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly

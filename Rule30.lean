@@ -524,3 +524,6 @@ import Rule30.HiddenTileDifferencePacket
 import Rule30.CompassQueueFlareFocusLast
 import Rule30.CompassQueueFlareFocusAny
 import Rule30.ForwardLoomAlternatingResult
+import Rule30.WatchHeadCanalPatch
+import Rule30.WatchHeadCanalParityWrite
+import Rule30.CompassBellCrestPadded
