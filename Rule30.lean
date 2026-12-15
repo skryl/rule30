@@ -1106,3 +1106,5 @@ import Rule30.QuickStopFreeVeto
 import Rule30.QuickStopFreeCode
 import Rule30.ForwardLoomFoldSimulation
 import Rule30.CompassBellCrestTempoFieldCarryRecurTagClock
+import Rule30.WatchHeadCanalFerryShield
+import Rule30.QuickStopChordResult
