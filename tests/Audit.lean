@@ -27400,3 +27400,28 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beacon.different
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beacon.incompatible
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.elapsed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.estimate
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.closed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.formulaMinimum
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.endpoint
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.tailRate
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.limit
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.bound
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.searchIff
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.reduction
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.byLength
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.allMarked
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.everyTail
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.minimum
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.attained
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.fits
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.growth
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.longEnough
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.anyRate
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.singleton
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.pair
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.East.Speed.triple
+}

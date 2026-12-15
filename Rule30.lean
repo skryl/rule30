@@ -625,3 +625,4 @@ import Rule30.CompassBellCrestFocusMarker
 import Rule30.HiddenTileTurnTrit
 import Rule30.ForwardLoomWeaveResult
 import Rule30.CompassQueueFlareBeaconBoundary
+import Rule30.WatchHeadCanalSpeedLength

@@ -13,6 +13,18 @@ Lean results.
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
 | [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm. The [011 program](COMPASS_QUEUE_MASK.md) has a stationary alarm for every finite input. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
 
+**A constraint on physical return times.** [East](WATCH_HEAD_CANAL_EAST.md)
+and [Speed](WATCH_HEAD_CANAL_SPEED.md) prove that a fixed detector
+cannot keep meeting the genuine Fast Queue tap on one periodic-tail
+installation. A causal reply from some marked tap on every positive
+input within a computable allowance plus any rational fraction
+strictly below 3/7 of elapsed time would decide the source problem.
+Seek a longer autonomous westward trip or start the computation
+before the actual launch. [Beacon](COMPASS_QUEUE_FLARE_BEACON.md)
+makes the return on two inputs, with different lower strips.
+[Echo](WATCH_HEAD_CANAL_DOCK_ECHO.md) reaches a generated one after
+two misses. Neither result provides indefinitely many live tests.
+
 **Where the next physical link is needed.** [Queue priority](WATCH_HEAD_CANAL_PRIORITY.md)
 accepts the first of two possible marked heads under one fixed
 controller. The [timing obstruction](WATCH_HEAD_CANAL_AGE.md)

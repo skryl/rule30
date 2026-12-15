@@ -40,8 +40,10 @@ after the full proof succeeds.
 **Queue constraint.** [East](WATCH_HEAD_CANAL_EAST.md) rules out
 unbounded coincidences of genuine moving taps and a bounded station
 on any one placement with a periodic western tail. A marked-tap
-influence arriving within a computable allowance plus one third of
-the elapsed ticks would give a finite source decision procedure.
+influence within an effective allowance plus any fixed rational
+fraction strictly below 3/7 of the elapsed ticks gives a finite
+decision procedure. [Speed](WATCH_HEAD_CANAL_SPEED.md) raises
+the threshold to 35/39 if the marked tape has at least two bits.
 Prioritize a long physical return, computation earlier on the rays,
 or a different geometry. More finite trials alone cannot suffice.
 
@@ -69,9 +71,9 @@ examples below explain the original search.
 Read [the plan](PROOF_PLAN.md), [the overview](guide/universality.md),
 [Cook's criterion and the recurrence obstruction](COOK.md), and the
 [Queue construction](COMPASS_QUEUE.md). The
-[whitepaper](https://rule30.computer/rule30-computer.pdf#page=144)
-and [public proof index](https://rule30.computer/#proof) cover an
-earlier revision. Use the linked source files below for newer work.
+[public proof index](https://rule30.computer/#proof) and
+[whitepaper](https://rule30.computer/rule30-computer.pdf) are
+periodic snapshots. Use the linked source files below for newer work.
 
 ### 1. Queue and the recurring stationary receiver
 
