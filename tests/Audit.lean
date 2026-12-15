@@ -14800,6 +14800,7 @@ audit_batch {
 #print axioms Quick.Seven.Library.Braid.Pace.score_bound
 }
 
+audit_batch {
 #print axioms Quick.Seven.Library.Braid.Pace.timing
 #print axioms Quick.Seven.Library.Braid.Pace.delays
 #print axioms Quick.Seven.Library.Braid.Pace.scan
@@ -15011,3 +15012,47 @@ audit_batch {
 #print axioms HeadFuse.everySite
 #print axioms HeadFuse.geometry
 #print axioms HeadFuse.controls
+#print axioms Quick.Seven.Library.Braid.Lookup.cells_width
+#print axioms Quick.Seven.Library.Braid.Lookup.cell_literal
+#print axioms Quick.Seven.Library.Braid.Lookup.cross
+#print axioms Quick.Seven.Library.Braid.Lookup.pulse_read
+#print axioms Quick.Seven.Library.Braid.Lookup.quiet_read
+#print axioms Quick.Seven.Library.Braid.Lookup.still
+#print axioms Quick.Seven.Library.Braid.Lookup.near
+#print axioms Quick.Seven.Library.Braid.Lookup.Wave.advance
+#print axioms Quick.Seven.Library.Braid.Lookup.Wave.quiet
+#print axioms Quick.Seven.Library.Braid.Lookup.Wave.travel
+#print axioms Quick.Seven.Library.Braid.Lookup.Wave.gate
+#print axioms Quick.Seven.Library.Braid.Lookup.script_width
+#print axioms Quick.Seven.Library.Braid.Lookup.script_time
+#print axioms Quick.Seven.Library.Braid.Lookup.contact_time
+#print axioms Quick.Seven.Library.Braid.Lookup.compile
+#print axioms Quick.Seven.Library.Braid.Lookup.Query.arrive
+#print axioms Quick.Seven.Library.Braid.Lookup.Query.at_table
+#print axioms Quick.Seven.Library.Braid.Lookup.Query.at_station
+#print axioms Quick.Seven.Library.Braid.Lookup.Query.read
+#print axioms Quick.Seven.Library.Braid.Lookup.collect
+#print axioms Quick.Seven.Library.Braid.Lookup.placed
+#print axioms Quick.Seven.Library.Braid.Lookup.table
+#print axioms Quick.Seven.Library.Braid.Lookup.loaded
+#print axioms Quick.Seven.Library.Braid.Lookup.literal
+#print axioms Quick.Seven.Library.Braid.Lookup.raw_record
+#print axioms Quick.Seven.Library.Braid.Lookup.blank
+#print axioms Quick.Seven.Library.Braid.Lookup.background
+#print axioms Quick.Seven.Library.Braid.Lookup.encoded
+#print axioms Quick.Seven.Library.Braid.Lookup.Wave.more
+#print axioms Quick.Seven.Library.Braid.Lookup.continued
+#print axioms Quick.Seven.Library.Braid.Lookup.stream
+#print axioms Quick.Seven.Library.Braid.Lookup.copy_bed
+#print axioms Quick.Seven.Library.Braid.Lookup.Query.copy
+#print axioms Quick.Seven.Library.Braid.Lookup.restored
+#print axioms Quick.Seven.Library.Braid.Lookup.views
+#print axioms Quick.Seven.Library.Braid.Lookup.replay
+#print axioms Quick.Seven.Library.Braid.Lookup.unbounded
+#print axioms Quick.Seven.Library.Braid.Lookup.answer
+#print axioms Quick.Seven.Library.Braid.Lookup.complete
+}
+
+#print axioms Quick.Seven.Library.Braid.Lookup.endpoints
+#print axioms Quick.Seven.Library.Braid.Lookup.one_site
+#print axioms Quick.Seven.Library.Braid.Lookup.route
