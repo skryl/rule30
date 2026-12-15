@@ -66,6 +66,23 @@ class PrizeAutomata(unittest.TestCase):
             chunks = literal(name + " : Nat := joinChunks")
             self.assertEqual(expected, sum(x << (320*i) for i, x in enumerate(chunks)))
 
+    def test_census_and_matching_machine(self):
+        # Independently count the response lists in PrizeCensus.lean.
+        # A longer list also covers its truncation at suffix length three.
+        trace = center_trace(32768)
+
+        def levels(p, depth):
+            return tuple(trace[p << d:(p+1) << d] for d in range(depth+1))
+
+        early = {levels(p, 4) for p in range(1, 2048)}
+        covered = {word[:4] for word in early}
+        late = {levels(p, 3) for p in range(2048, 4096)}
+        self.assertEqual((len(early), len(covered), len(late - covered)),
+                         (2047, 1990, 1872))
+        machine = minimize(trace)
+        self.assertEqual(len(machine.output), len(early) + len(late - covered))
+        self.assertEqual(bytes(map(machine.predict, range(len(trace)))), trace)
+
     def test_input_constraints(self):
         for trace in (b"", b"\x01", bytes(3), bytes([0, 2])):
             with self.assertRaises(ValueError):

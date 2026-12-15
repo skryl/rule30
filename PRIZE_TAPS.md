@@ -35,6 +35,7 @@ table. The Python search for witnesses lies outside the trusted proof.
 | Inputs | Minimum states | Verification |
 | --- | ---: | --- |
 | $0\ldots4095$ | 513 | Lean lower and upper bounds |
+| $0\ldots32767$ | 3,919 | Lean lower bound, Python construction and replay |
 | $0\ldots131071$ | 13,867 | Python minimization and replay |
 | $0\ldots262143$ | 24,176 | Python minimization and replay |
 
@@ -46,12 +47,48 @@ any maximal extension of its child list works by induction on the
 remaining suffix length. Finally the search checks whether any forced
 state can serve as the initial state.
 
+[PrizeCensus.lean](Rule30/PrizeCensus.lean) proves the larger lower
+bound directly on the packed orbit. For positive prefixes below 2048 it
+counts responses through suffix length four. For prefixes 2048 through
+4095 it counts responses through length three, skipping any shorter
+response list covered earlier. The checker stores a hash for the long
+lists and marks their shorter versions too. A collision can only
+reduce the lower bound. The 3,919-state Python machine replays all
+32,768 inputs.
+
+## Predicting a shifted table
+
 A tail of period $p$ starting at $T$ would admit a single machine with
 $T+p$ states for every input length. Keep short prefix values exactly
 and reduce later ones to $T+((t-T)\bmod p)$. Appending a bit doubles
 the prefix and adds that bit, preserving equivalence under this reduction.
-Thus unbounded state requirements would imply nonperiodicity. The three
+Thus unbounded state requirements would imply nonperiodicity. The
 finite values in the table leave this open.
+
+An exact converse holds for the family of shifted tables. Fix an offset
+$a$ and length $N$. The machine receives $t$ and predicts $c(a+t)$ for
+$0\le t<N$. Its entire description may depend on $a$ and $N$.
+[PrizeShift.lean](Rule30/PrizeShift.lean) proves that the center is
+nonperiodic exactly when for every $m$ there is a finite table that
+requires more than $m$ states, with
+
+$$
+a\le B_m=m(2m^2)^m.
+$$
+
+Here $B_m$ counts labeled machines. Two different shifts of a
+nonperiodic sequence disagree at some index. A single finite length
+captures all such disagreements among the first $B_m+1$ shifts.
+Conversely a periodic tail gives the same $T+p$ state budget for
+all offsets by changing the output assigned to each state.
+
+The moving left edge gives an unconditional two-column consequence.
+For some $a\le B_m^2$ one of the center or its immediate left neighbor
+requires more than $m$ states on the shifted table of length $B_m^2$,
+even when the two predictors may differ. Otherwise two shifts would
+use the same pair of machines. The [adjacent-column recovery
+argument](Rule30/PrizeLinear.lean) distinguishes these shifts within
+the prescribed length. This leaves open which column incurs the cost.
 
 ## A lower bound at every clock
 
@@ -201,8 +238,9 @@ derivative sampled at stride $q$ on every sufficiently late window.
 ## Reproduction
 
 ```sh
-lake build Rule30.PrizeAutomata Rule30.PrizeTap Rule30.PrizeQuery Rule30.PrizeBias
+lake build Rule30.PrizeCensus Rule30.PrizeShift Rule30.PrizeQuery Rule30.PrizeBias
 python3 prize_automata.py 12 --certificate
+python3 prize_automata.py 15
 python3 prize_automata.py 17
 python3 prize_automata.py 18
 python3 -m unittest discover -s tests -p test_prize_automata.py
