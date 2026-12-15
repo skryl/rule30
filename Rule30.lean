@@ -480,3 +480,5 @@ import Rule30.WatchHeadCycleLoop
 import Rule30.WatchHeadSieveTransmit
 import Rule30.HiddenTileAlarm
 import Rule30.ForwardLoomClock
+import Rule30.CompassQueueFlareRelayResult
+import Rule30.CompassBellCrestStation

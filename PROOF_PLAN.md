@@ -74,6 +74,22 @@ Flipping that physical write delays the report by 1,727 ticks. The
 initial layout depends on t. Replace this prepared delay with a
 sequence of tests that survives earlier writes.
 
+**A generated mark after writes.** [Relay](COMPASS_QUEUE_FLARE_RELAY.md)
+allows an unbounded number of appends before a generated first mark.
+An equal-length negative keeps writing forever without reporting.
+The initial prefix is built backwards using its length. The three
+bits transferred to the Queue come from the ends of the input. The
+test still needs a way to qualify the next launch when the history
+cannot be inferred from the layout.
+
+**A local Bell signal.** [Station](COMPASS_BELL_CREST_STATION.md)
+distinguishes two inputs with one varying site. A generated mark
+controls a stationary pair after 15 earlier raw pulses. Inverting
+a single cell at the mark reverses the answer in both directions.
+The state decoder uses a common external schedule for these bounded
+tapes. The physical pair needs no timetable. Extend to a family with
+unboundedly many possible first-mark times.
+
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly
 six times its source step plus one. A [Loom circuit](FORWARD_LOOM_LATCH.md)

@@ -77,6 +77,15 @@ out using that state to wait for a much later positive. A different
 [guard](../WATCH_HEAD_SIEVE_DRIVEN.md) already rejects four early
 contacts before accepting a generated mark on a short tape.
 
+**How far can a program run before its first mark?** A
+[three-slot Relay](../COMPASS_QUEUE_FLARE_RELAY.md) permits arbitrarily
+many earlier appends, with an equal-length control that continues
+writing silently. The initial layout uses the prefix length.
+On [Bell Station](../COMPASS_BELL_CREST_STATION.md), the same physical
+cell controls the outcome in either direction on two tapes. The
+positive always first marks at tick 396. The missing case is a
+detector that works on unrestricted computations.
+
 **Can a single row tell us which pulses count?** [Seal](../COMPASS_SEAL.md)
 reads the two absolute edge positions and a single cell. The edges
 encode a candidate history. Checking that history gives an exact answer
