@@ -695,3 +695,4 @@ import Rule30.ForwardLoomBarrierReader
 import Rule30.CompassQueueFlareCutSlot
 import Rule30.CompassBellCrestPivotPortRoute
 import Rule30.HiddenTileBirchAgain
+import Rule30.CompassBellApertureSevenFlare

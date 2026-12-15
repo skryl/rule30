@@ -10,12 +10,18 @@ open Harbor (block readAt detector observed out due)
 open Spring (Controls unedited)
 
 def lead (m : Nat) := 15*m+6
-def controller (m : Nat) (b : Bool) : Plan where
-  pulse i := if i<lead m then true else if i=lead m then b else
+def pulses (m : Nat) (b : Bool) (i : Nat) : Bool := if i<lead m then true else if i=lead m then b else
     if i<15*(m+1) then true else Harbor.clock i
+def controller (m : Nat) (b : Bool) : Plan where
+  pulse := pulses m b
   width := 15*(m+1)
   positive := by omega
-  final := by intro i u;simp [lead,show ¬i<15*m+6 by omega,show i≠15*m+6 by omega,show ¬i<15*(m+1) by omega]
+  flags i := pulses m b i ^^ Harbor.clock i
+  shift := by
+    intro i u
+    simp [correcting,pulses,lead,show ¬i+1<15*m+6 by omega,show i+1≠15*m+6 by omega,
+      show ¬i+1<15*(m+1) by omega]
+  issue := by intro t;simp [correcting,update]
 
 def seed (m : Nat) := Harbor.stripe (21+lead m)
 def row (m : Nat) (b : Bool) := Harbor.delay b (lead m)
@@ -73,17 +79,17 @@ theorem early (m : Nat) (b : Bool) {i : Nat} (h : i<15*(m+1)) :
     (i%15=13 → run (row m b) i 3=false) := by
   by_cases l : i<lead m
   · obtain ⟨a,z⟩ := beforeInput m b l
-    exact ⟨by simpa [controller,l] using a,fun _ => z⟩
+    exact ⟨by simpa [controller,pulses,l] using a,fun _ => z⟩
   obtain ⟨q,u,_⟩ := Harbor.wait (r:=Harbor.backing b) (Harbor.striped (21+lead m))
   by_cases g : i=lead m
   · subst i
     rw [row,Harbor.delay,u,Control.center,Harbor.backing,Control.head]
-    refine ⟨by simp [controller],?_⟩
+    refine ⟨by simp [controller,pulses],?_⟩
     unfold lead;omega
   obtain ⟨j,w,rfl⟩ : ∃ j,j<8 ∧ i=lead m+(j+1) :=
     ⟨i-lead m-1,by unfold lead at *;omega,by omega⟩
   rw [row,Harbor.delay,run_add,u]
   obtain ⟨a,z⟩ := pulseAfter b q j w
-  exact ⟨by simpa [controller,l,g,h] using a,fun k => z (by unfold lead at k;omega)⟩
+  exact ⟨by simpa [controller,pulses,l,g,h] using a,fun k => z (by unfold lead at k;omega)⟩
 
 end Rule30.Watched.Control.Seven.Edge.Quay

@@ -50,7 +50,7 @@ theorem flight (h : Untouched m v) (b : Bool) :
   obtain ⟨a,d⟩ := h.active b (Nat.lt_of_not_ge f)
   have e := d.visit (v n)
   refine ⟨(readyPulse d _ u).trans ?_,?_⟩
-  · simp [controller,lead,show ¬15*n+j<15*m+6 by omega,show 15*n+j≠15*m+6 by omega,
+  · simp [controller,pulses,lead,show ¬15*n+j<15*m+6 by omega,show 15*n+j≠15*m+6 by omega,
       show ¬15*n+j<15*(m+1) by omega,Harbor.clock,show (15*n+j)%15=j%15 by omega]
   rw [observed,e.1]
   exact e.2.1 j u

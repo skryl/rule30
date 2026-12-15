@@ -29,18 +29,27 @@ theorem move (t : Nat) : next (phase t)=phase (t+1) := by
 theorem update (t : Nat) : Harbor.clock ((phase t).val+1)=Harbor.clock (t+1) := by
   simp only [phase,Harbor.clock,show (15+t%15+1)%15=(t+1)%15 by omega]
 
-def cell (_ : Twist.Command) (t : Time) (a b c : Digit) : Tape :=
+/-- A one-bit shift register. The leading flag is replaced by
+`fill` of itself. The last flag and phase determine site zero. -/
+structure Driver where
+  fill : Bool → Bool
+  issue : Time → Bool → Bool
+
+def correcting : Driver := ⟨fun _ => false,fun t a => a ^^ Harbor.clock (t.val+1)⟩
+
+def cell (driver : Driver) (_ : Twist.Command) (t : Time) (a b c : Digit) : Tape :=
   let v := localRule (bit a) (bit b) (bit c)
   if tag b then
-    if tag c then [datum (next t) (binary (tag a && bit a) true)]
-    else if tag a then [datum (next t) (binary (bit a ^^ Harbor.clock (t.val+1)) true)]
+    if tag c then [datum (next t) (binary (if tag a then bit a else driver.fill (bit b)) true)]
+    else if tag a then [datum (next t) (binary (driver.issue t (bit a)) true)]
     else if Well.probe t then marked v
     else [datum (next t) (binary v true)]
   else [datum (next t) (binary v false)]
 
-def profile : Profile := ⟨cell,next⟩
-abbrev Device := Engine profile
-def machine : Device := Well.engine profile Spring.swap
+def profile (d : Driver) : Profile := ⟨cell d,next⟩
+abbrev Processor (d : Driver) := Engine (profile d)
+abbrev Device := Processor correcting
+def machine : Device := Well.engine (profile correcting) Spring.swap
 
 theorem period : (Well.scanner machine).program.size=260000 := by
   have h (σ : Device) : (Well.scanner σ).program.size=σ.symbols.length*8 := rfl
@@ -72,7 +81,7 @@ theorem unchanged (t : Time) (e : Bool) (x i : Nat) (h : ¬(i=2 ∧ Well.probe t
     simp [p,Ne.symm p]
   rfl
 
-theorem wrote (σ : Device) (t : Time) (x : Nat) (e : Bool) (n : Nat) :
+theorem wrote {d : Driver} (σ : Processor d) (t : Time) (x : Nat) (e : Bool) (n : Nat) :
     Via σ (report t e x n) 1 (parts n (write t x)) 1
       (cells n (fun i => copyTo (next t) (info (edit t e x) i))) := by
   induction n with

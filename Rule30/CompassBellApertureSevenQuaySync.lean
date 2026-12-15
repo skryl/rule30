@@ -6,13 +6,14 @@ corresponding physical row. Both copies use the same corrections
 and the same single-digit diagnostic choices, if any.
 -/
 namespace Rule30.Watched.Control.Seven.Edge.Quay
+variable {driver : Driver}
 open Well (scanner Config Visit Fires play choose)
 open Harbor (block readAt detector observed out due)
 open Spring (Controls unedited)
 
-variable {c : Plan} {s : Row} {x : Nat} {v : Controls}
+variable {c : Track driver} {s : Row} {x : Nat} {v : Controls}
 
-theorem Flight.all (g : Flight c s v) (a : Placed s x) (σ : Device) :
+theorem Flight.all (g : Flight c s v) (a : Placed s x) (σ : Processor driver) :
     ∃ f : Nat → Config σ,
       f 0=initial σ c x ∧ (∀ n,Linked σ c (15*n) (block s v n) (f n)) ∧
       Nonempty (∀ n,Visit σ (observed s v n) (v n) (f n) (f (n+1))) := by
@@ -27,7 +28,7 @@ theorem Flight.all (g : Flight c s v) (a : Placed s x) (σ : Device) :
     (show path 0=first by rfl),fun n => (path n).property,
     ⟨fun n => Classical.choice (Classical.choose_spec (step n (path n)))⟩⟩
 
-theorem Flight.schedule (g : Flight c s v) (a : Placed s x) (σ : Device) :
+theorem Flight.schedule (g : Flight c s v) (a : Placed s x) (σ : Processor driver) :
     ∃ j : Nat → Nat, (∀ n m,n<m → j n<j m) ∧
       (∀ n,j n+2^(15*(n+1))<j (n+1)) ∧
       let y := play σ (Well.signal j v) (initial σ c x)
@@ -43,7 +44,7 @@ theorem Flight.schedule (g : Flight c s v) (a : Placed s x) (σ : Device) :
   obtain ⟨l,k,b⟩ := u n
   exact ⟨l,k,by rw [b];exact h n⟩
 
-theorem Flight.sync (g : Flight c s v) (a : Placed s x) (σ : Device) :
+theorem Flight.sync (g : Flight c s v) (a : Placed s x) (σ : Processor driver) :
     ∃ j : Nat → Nat, (∀ n m,n<m → j n<j m) ∧
       (∀ n,j n+2^(15*(n+1))<j (n+1)) ∧
       let y := play σ (Well.signal j v) (initial σ c x)
@@ -81,7 +82,7 @@ theorem Flight.sync (g : Flight c s v) (a : Placed s x) (σ : Device) :
   intro k l
   rw [(g n k l).2,(r n).mark]
 
-theorem Flight.ordinary (g : Flight c s unedited) (a : Placed s x) (σ : Device) :
+theorem Flight.ordinary (g : Flight c s unedited) (a : Placed s x) (σ : Processor driver) :
     let y := iterateSource CTS.next (initial σ c x)
     ∃ j : Nat → Nat, (∀ n m,n<m → j n<j m) ∧
       (∀ n,j n+2^(15*(n+1))<j (n+1)) ∧

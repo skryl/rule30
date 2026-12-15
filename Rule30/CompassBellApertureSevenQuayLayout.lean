@@ -1,18 +1,23 @@
 import Rule30.CompassBellApertureSevenQuayChip
 
 namespace Rule30.Watched.Control.Seven.Edge.Quay
+variable {driver : Driver}
 open Well (Time Token Tape datum marked parts cells copyTo Via)
 open Scan (Line Digit binary bit tag lag)
 
-structure Plan where
+structure Track (d : Driver) where
   pulse : Nat → Bool
   width : Nat
   positive : 0<width
-  final : ∀ i,width<i → pulse i=Harbor.clock i
+  flags : Nat → Bool
+  shift : ∀ i,width≤i → d.fill (flags i)=flags (i+1)
+  issue : ∀ t,d.issue (phase t) (flags (t+1))=pulse (t+1)
 
-variable (c : Plan) (r : Nat) (p : Well.Past) (t x : Nat) (σ : Device)
+abbrev Plan := Track correcting
 
-def flag (i : Nat) := c.pulse i ^^ Harbor.clock i
+variable (c : Track driver) (r : Nat) (p : Well.Past) (t x : Nat) (σ : Processor driver)
+
+def flag (i : Nat) := c.flags i
 
 def line : Line := fun i =>
   if i<r then binary (p i) false
@@ -44,7 +49,7 @@ theorem tagged (i : Nat) (l : r≤i) (u : i≤r+c.width) :
 
 theorem result (i : Nat) :
     Well.result σ (phase t) (line c r p t x) i=
-      cell σ.gate (phase t) (lag (line c r p t x) 2 i)
+      cell driver σ.gate (phase t) (lag (line c r p t x) 2 i)
         (lag (line c r p t x) 1 i) (line c r p t x i) := rfl
 
 theorem old (y i : Nat) (u : i<r+1) :
@@ -63,7 +68,7 @@ theorem old (y i : Nat) (u : i<r+1) :
 theorem transport (j : Nat) (h : j<c.width) :
     let z := line c r p t x
     let i := r+1+j
-    (tag (lag z 2 i) && bit (lag z 2 i))=flag c (t+1+(c.width-j)) := by
+    (if tag (lag z 2 i) then bit (lag z 2 i) else driver.fill (bit (lag z 1 i)))=flag c (t+1+(c.width-j)) := by
   dsimp only
   cases j with
   | zero =>
@@ -72,11 +77,12 @@ theorem transport (j : Nat) (h : j<c.width) :
       split
       · rw [line,if_pos (by omega),(Scan.read _ _).2]
       rfl
-    rw [l,flag,c.final _ (by omega),Bool.xor_self]
-    rfl
+    rw [l,if_neg (by decide),lag,if_pos (by omega),show r+1+0-1=r+0 by omega,
+      atMask _ _ _ _ _ 0 c.positive,(Scan.read _ _).1,flag,flag,Nat.sub_zero,c.shift _ (by omega),
+      show t+c.width+1=t+1+c.width by omega]
   | succ j =>
-    rw [lag,if_pos (by omega),show r+1+(j+1)-2=r+j by omega,atMask _ _ _ _ _ _ (by omega),
-      (Scan.read _ _).2,(Scan.read _ _).1,Bool.true_and,show t+1+(c.width-(j+1))=t+(c.width-j) by omega]
+    rw [lag,if_pos (show 2≤r+1+(j+1) by omega),show r+1+(j+1)-2=r+j by omega,atMask _ _ _ _ _ _ (by omega),
+      (Scan.read _ _).2,(Scan.read _ _).1,if_pos rfl,show t+1+(c.width-(j+1))=t+(c.width-j) by omega]
 
 theorem propagate (j : Nat) (u : j<c.width) :
     Well.result σ (phase t) (line c r p t x) (r+1+j)=
@@ -98,8 +104,7 @@ theorem send :
     show line c r p t x (r+c.width+1)=info x 0 from atData _ _ _ _ _ 0]
   have u : tag (info x 0)=false := (Scan.read _ _).2
   simp only [cell,(Scan.read _ _).2,(Scan.read _ _).1,u,Bool.false_eq_true,if_false,
-    if_true,move,update,flag,show c.width-(c.width-1)=1 by omega]
-  cases c.pulse (t+1) <;> cases Harbor.clock (t+1) <;> rfl
+    if_true,move,flag,show c.width-(c.width-1)=1 by omega,c.issue]
 
 
 theorem west (y : Nat) :

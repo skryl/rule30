@@ -1,10 +1,11 @@
 import Rule30.CompassBellApertureSevenQuayLayout
 
 namespace Rule30.Watched.Control.Seven.Edge.Quay
+variable {driver : Driver}
 open Well (Time Token Tape datum parts cells copyTo Via)
 open Scan (Line Digit binary bit tag lag)
 
-variable (c : Plan) (r : Nat) (p : Well.Past) (t x : Nat) (σ : Device)
+variable (c : Track driver) (r : Nat) (p : Well.Past) (t x : Nat) (σ : Processor driver)
 
 theorem localBit (i : Nat) :
     retired c r p t x (r+c.width+2+i)=(tick (c.pulse t) x).testBit i := by
@@ -29,7 +30,7 @@ theorem dataStep (i : Nat) :
     rw [atData,info,(Scan.read _ _).2]
   have a : localRule (bit (lag z 2 (r+c.width+2+i))) (bit (lag z 1 (r+c.width+2+i)))
       (bit (z (r+c.width+2+i)))=(tick (c.pulse t) x).testBit i := localBit _ _ _ _ _ _
-  change cell σ.gate (phase t) (lag z 2 _) (lag z 1 _) (z _)=_
+  change cell driver σ.gate (phase t) (lag z 2 _) (lag z 1 _) (z _)=_
   simp only [cell,a,b,write,info]
   by_cases g : i=2
   · subst i

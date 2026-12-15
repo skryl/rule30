@@ -1,15 +1,16 @@
 import Rule30.CompassBellApertureSevenQuayLive
 
 namespace Rule30.Watched.Control.Seven.Edge.Quay
+variable {driver : Driver}
 open Well (scanner Config Journey)
 open Harbor (block readAt detector observed probe)
 
-def Flight (c : Plan) (s : Row) (v : Spring.Controls) :=
+def Flight (c : Track driver) (s : Row) (v : Spring.Controls) :=
   ∀ n j,j<15 →
     let y := readAt (block s v n) (v n) j
     y 0=c.pulse (15*n+j) ∧ (detector.fires y ↔ j=13 ∧ observed s v n=true)
 
-variable {σ : Device} {c : Plan} {s : Row} {a : Config σ} {t : Nat} {v : Spring.Controls}
+variable {σ : Processor driver} {c : Track driver} {s : Row} {a : Config σ} {t : Nat} {v : Spring.Controls}
 
 theorem Linked.quiet (h : Linked σ c t s a) (n : Nat)
     (p : ∀ j<n,run s j 0=c.pulse (t+j) ∧ (t+j)%15≠12) :
@@ -58,11 +59,11 @@ theorem Flight.cycle (g : Flight c s v) (n : Nat)
   exact ⟨_,(m.before u).after r0,r1⟩
 
 def extent (x : Nat) := max 6 (x.log2+4)
-def launch (c : Plan) (x : Nat) :=
+def launch (c : Track driver) (x : Nat) :=
   let m := 0+c.width+1+extent x
   Well.board (m.log2+1) m (phase 0) (line c 0 (fun _ => false) 0 x)
-def tape (σ : Device) (c : Plan) (x : Nat) := (scanner σ).encode (launch c x)
-def initial (σ : Device) (c : Plan) (x : Nat) := CTS.initial (scanner σ).program (tape σ c x)
+def tape (σ : Processor driver) (c : Track driver) (x : Nat) := (scanner σ).encode (launch c x)
+def initial (σ : Processor driver) (c : Track driver) (x : Nat) := CTS.initial (scanner σ).program (tape σ c x)
 
 theorem start {x : Nat} (w : Placed s x) :
     Linked σ c 0 s (initial σ c x) := by
