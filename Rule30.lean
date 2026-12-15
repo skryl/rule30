@@ -1099,3 +1099,4 @@ import Rule30.QuickMixerBeatMinimal
 import Rule30.ForwardLoomGridSimulation
 import Rule30.CompassBellApertureSevenSoundMinimal
 import Rule30.HiddenTileElmTiming
+import Rule30.QuickStopFreeVeto
