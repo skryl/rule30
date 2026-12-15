@@ -1,0 +1,88 @@
+# One physical cell and one bit of memory
+
+Watch site **2** on every tick, starting at zero. Report the first
+time the same site reads **0 twice in succession**. One remembered
+bit suffices. There is no program counter, row delimiter, armed
+time or moving address.
+
+```python
+previous_zero = False
+for bit in column_two:
+    if previous_zero and bit == 0:
+        return True
+    previous_zero = (bit == 0)
+```
+
+For every input of [Panel](COMPASS_QUEUE_FLARE_PANEL.md), the word
+appears if and only if a one reaches the marked second instruction
+of the cyclic program `(1, 1, 01)`. This includes the empty tape. A
+zero and a one have both appeared at site 2 by tick 1 for every
+such input. Thus neither one-bit test at this same site works.
+
+[Cut](COMPASS_QUEUE_FLARE_CUT.md) on its specified tapes and
+[Grove](COMPASS_QUEUE_FLARE_GROVE.md) on power-of-two flag lists
+also have the exact two-tick alarm. All three observe the existing
+physical layouts unchanged. The observer can call this cell the
+origin by translating the entire installation two sites left.
+
+| Installation | Input | Marked command | First 000 at sites 1–3 | First 00 at site 2 ends | First 0011 at sites −2–1 |
+|---|---|---:|---:|---:|---:|
+| Panel | `0101` | 1 | 38 | 39 | 40 |
+| Panel | `10` | 4 | 324 | 325 | 326 |
+| Panel | `0011` | none | never | never | never |
+| Cut | `01110` | 25 | 4614 | 4615 | 4616 |
+| Grove | `0001` | 287 | 26922 | 26923 | 26924 |
+| Grove | 15 zeros then 1 | 2567 | 244282 | 244283 | 244284 |
+| Grove | 16 zeros | none | never | never | never |
+
+## Why this column is safe
+
+An [armed Flare receiver](Rule30/CompassQueueFlareGate.lean) has
+the specified period-143 western background and four cells 0001
+at position 9+13n. For **every n** and **any cells farther east**,
+site 2 follows a rotation of the period-11 sequence `01111011111`
+while waiting. The sequence excludes 00, including across the
+boundary between repeats. A release can be arbitrarily late.
+
+After a release the wave approaches at one cell every two ticks.
+The quiet trace continues while its front is east of site 2.
+On the last two ticks with the front at site 2, every allowed wave
+profile still gives a one there. When the front reaches site 1 the
+three possible five-cell profiles have low-site-first values 8, 16
+and 24. Each begins with 000. With Rule 30 this forces another zero
+at site 2 one tick later. The spatial 0011 follows on the next tick.
+
+* [Column.waiting, incoming and contact](Rule30/CompassQueueFlareColumn.lean)
+  handle all quiet and contact phases.
+* [Column.time and equivalence](Rule30/CompassQueueFlareColumnTime.lean)
+  prove the equivalence and exact first time, including windows
+  straddling the release. If the spatial test never fires, the
+  column test stays silent forever.
+* [Column.panel, date, cut and grove](Rule30/CompassQueueFlareColumnPrograms.lean)
+  connect this directly to the marked cyclic executions. Panel's
+  first marked command 3k+1 gives the first completed 00 at 39+286k.
+* [Column.three and minimal](Rule30/CompassQueueFlareColumnThree.lean)
+  give the spatial equivalent for first reports and the one-tick
+  lower bound at this site for n=0.
+
+These receivers solve the readout problem for the indicated programs.
+They offer no guarantee for arbitrary Queue installations or universal
+tables. In particular the [short-pattern obstruction](COMPASS_QUEUE_ALARM.md)
+applies to a different encoder and program.
+
+## Reproduce the physical scan
+
+```sh
+lake build Rule30.CompassQueueFlareColumnThree
+make orbit_fast
+python3 compass_queue_flare_column.py panel 10
+python3 compass_queue_flare_column.py cut 01110
+python3 compass_queue_flare_column.py grove 0000000000000001
+python3 compass_queue_flare_column.py grove 0000000000000000
+python3 -m unittest discover -s tests -p test_compass_queue_flare_column.py
+```
+
+The [replay](compass_queue_flare_column.py) passes only site 2 to
+the two-tick matcher. Two spatial scans and a literal command loop
+independently cross-check it. The two 16-flag runs used AVX-512
+through tick 246000. Perpetual silence follows from Lean.

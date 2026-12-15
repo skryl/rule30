@@ -710,3 +710,5 @@ import Rule30.CookScene
 import Rule30.WatchHeadCanalHarvestResult
 import Rule30.ForwardLoomGlassPhysical
 import Rule30.CompassBellCrestTempoRelease
+import Rule30.CompassQueueFlareColumnThree
+import Rule30.CompassBellApertureSevenShore
