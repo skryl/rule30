@@ -75,10 +75,29 @@ cases. Their raw bits may have inverted polarity.
 These interventions compare two evolutions of the port. They do not
 provide an autonomous writer or update the separately stored zero reports.
 
+## Two digits and both borrows on 30 rays
+
+Two additional rays below the 28-ray port give a
+[30-ray encoding](Rule30/DoublePortWide.lean). On the new numbering
+the old rays move up by two. With A and B zero the four seeds have
+the two low C digits on rays 1 and 0 respectively. Each generates a
+64-command orbit. The [signed translation](Rule30/DoublePortLift.lean)
+extends these orbits to every mask.
+
+The [read times](Rule30/DoublePortWideRead.lean) depend only on A
+and the mask. Read B's second bit on ray 1 by tick 46 and C's second
+bit as the XOR of a ray 0 sample and a ray 1 sample by tick 39.
+The [command theorem](Rule30/DoublePortWideCommand.lean) proves that
+each second bit toggles exactly when the corresponding debit is one
+and the old low bit is zero. The next 30 rays encode the new state.
+At fixed mask two words coincide exactly when A and both amounts
+modulo four agree. [Higher precision](DOUBLE_DEPTH.md) uses a moving
+record below these rays and reads the age from period doublings.
+
 ## Replay and independent search
 
 ```sh
-lake build Rule30.DoublePortWindow
+lake build Rule30.DoublePortWindow Rule30.DoublePortWideCommand
 python3 -m unittest discover -s tests -p test_double_port.py
 g++ -O3 -march=native -std=c++17 tests/double_port_search.cpp -o /tmp/double-port
 /tmp/double-port --search

@@ -1,0 +1,108 @@
+from itertools import product
+from unittest import TestCase
+
+from double_counter import CLOCK, MARKER, State
+from double_relay import (HEAD, PROGRAM, amount, command, decode, identify,
+                          install, replay, state, trial)
+from orbits import cone, sample
+from rule30 import Row
+
+
+class DoubleRelayTest(TestCase):
+    def test_common_launch(self):
+        x, y = (install(a) for a in (0, 1))
+        self.assertEqual((x.start, x.left, x.right), (y.start, y.left, y.right))
+        self.assertEqual((x.left, x.right), (CLOCK.left, "0"))
+        self.assertEqual([x.start+k for k, (p, q) in
+                          enumerate(zip(x.data, y.data, strict=True)) if p != q], [10])
+        for a, z in enumerate((x, y)):
+            self.assertEqual(cone(z, 0, 9), MARKER)
+            self.assertEqual(int(cone(z, 0, 108)[::-1], 2), HEAD+1024*a)
+            self.assertEqual(int(cone(z, -128, 0)[::-1], 2), PROGRAM)
+            self.assertEqual(int(cone(z, 80, 108)[::-1], 2), State(0, 0, 0, 0).port())
+
+    def test_intervention_scalar(self):
+        # Independent fixed-site implementation. Set one output on each
+        # successor *after* reading its physical level. No packed sweeps.
+        for a, r, s in product((0, 1), repeat=3):
+            x = install(a)
+            cells = list(map(int, cone(x, -128, 161)))
+            levels, values = [], [amount(cone(x, 0, 33))]
+            for t in range(1, 129):
+                cells = [p ^ (q | u) for p, q, u in zip(cells, cells[1:], cells[2:])]
+                j = 128-t
+                if t in (1, 65):
+                    levels.append(cells[j+9])
+                    cells[j+9] = r if t == 1 else s
+                raw = "".join(map(str, cells[j:j+33]))
+                if t in (64, 128):
+                    values.append(amount(raw))
+                else:
+                    self.assertNotEqual(raw[:9], MARKER)
+            f = trial(a, r, s)
+            self.assertEqual(tuple(levels), f.levels)
+            self.assertEqual(tuple(values), f.amounts)
+            self.assertEqual(f.applied, (r, s))
+            self.assertEqual(f.amounts, (2*a, 2*a-r, 2*a-r-s))
+            self.assertEqual(f.levels, (a, int(2*a != r)))
+            self.assertEqual(f.reports, (3-2*a, 1+2*(2*a == r), 2*(2*a == r+s)))
+
+    def test_reuse(self):
+        for a, r in product((0, 1), repeat=2):
+            g = trial(a, r)
+            self.assertEqual(g, trial(a, r, int(2*a != r)))
+            self.assertEqual(g.amounts[-1], 2*a-r-(2*a != r))
+            self.assertEqual(trial(a), trial(a, a, a, "python"))
+        self.assertEqual(trial(0, 1).levels, (0, 1))
+        self.assertEqual(trial(0, 1).amounts, (0, -1, -2))
+
+    def test_signed_dates_and_fixed_mask_obstruction(self):
+        for a in (0, 1):
+            for i in [*range(-64, 65), 10**40, -10**40]:
+                self.assertEqual(command(state(a, i)), state(a, i+1))
+            n = 10**42
+            self.assertEqual(state(a, -32*n), State(0, 30*n, 16*n+2*a, 0))
+            records = replay(a, -32, 65)
+            self.assertEqual([(p.date, p.report) for p in records if p.report],
+                             [(0, 3-2*a), (1, 3-2*a), (2, 2)])
+            self.assertEqual([p.spend_c for p in records[32:34]], [a, a])
+        for i, debit in ((0, 1), (32, 0)):
+            q = state(1, i)
+            self.assertEqual((q.a, q.b % 2, q.c-command(q).c), (0, 0, debit))
+
+    def test_whole_rows_and_history_decoder(self):
+        for i in (-3, -1, 0, 1, 2, 7):
+            x, y = (install(a, i) for a in (0, 1))
+            edge = 107 + 64*i
+            self.assertEqual(x.data[-97:], y.data[-97:])
+            self.assertNotEqual(x[edge-97], y[edge-97])
+            for a, z in enumerate((x, y)):
+                self.assertEqual(z.start+z.data.rindex("1"), edge)
+                self.assertEqual(identify(edge, z.data[-98:]), (a, i))
+                self.assertEqual(decode(z), state(a, i))
+                q = install(a, i+1)
+                lo = min(z.start-64, q.start)-155
+                stop = edge+65
+                _, (row,) = sample(z, [(64, lo, stop-lo)])
+                self.assertEqual(row, cone(q, lo, stop))
+        self.assertEqual(state(0, 2), state(1, 2))
+        self.assertNotEqual(install(0, 2), install(1, 2))
+
+    def test_backends_and_invalid(self):
+        for a in (0, 1):
+            self.assertEqual(install(a), install(a, backend="python"))
+            self.assertEqual(replay(a, -1, 5), replay(a, -1, 5, "python"))
+        with self.assertRaises(ValueError):
+            decode(Row("000"))
+        with self.assertRaises(ValueError):
+            decode(Row("1"*98, 10))
+        with self.assertRaises(ValueError):
+            identify(108, install(0).data[-98:])
+        with self.assertRaises(ValueError):
+            command(State(0, 0, 0))
+        with self.assertRaises(ValueError):
+            install(2)
+        with self.assertRaises(ValueError):
+            trial(0, -1)
+        with self.assertRaises(ValueError):
+            replay(1, commands=-1)

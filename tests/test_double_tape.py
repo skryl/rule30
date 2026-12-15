@@ -1,0 +1,84 @@
+import unittest
+from itertools import product
+
+import compass
+import double_tape as tape
+from orbits import sample
+
+
+class DoubleTape(unittest.TestCase):
+    def test_literal(self):
+        o = tape.dock(2)
+        for a, b in product(range(3), repeat=2):
+            row = tape.board(a, b, spacing=2)
+            end = o+1684+1818*b
+            self.assertEqual({j for j in range(-250, end+251)
+                              if row[j] != compass.stock(j)},
+                             {200+202*a, o-1, end})
+
+    def test_transfer(self):
+        for a, b in [(0, 0), (0, 2), (1, 0), (2, 5)]:
+            records = tape.replay(a, b, spacing=4)
+            self.assertEqual([(r.tick, r.a, r.b, r.flag_a, r.flag_b, r.write)
+                              for r in records],
+                             [(2020*i, a+i, b-i, int(a+i != 0), int(i < b), int(i == b))
+                              for i in range(b+1)])
+
+    def test_stored_operands(self):
+        for p, r in product(range(2), repeat=2):
+            got = tape.replay(1, 3, data=(p, r))
+            self.assertEqual([s.operands for s in got], [(p, r)]*4)
+            self.assertEqual([s.result for s in got], [(p ^ r, r)]*3+[(p, r)])
+
+    def test_accumulator(self):
+        for p, saved in product(range(2), repeat=2):
+            rows = tape.replay(0, 4, accumulator=(p, saved))
+            self.assertEqual([r.saved for r in rows], [saved ^ (i % 2) for i in range(5)])
+            self.assertEqual([r.delayed for r in rows],
+                             [saved ^ (i % 2) ^ p ^ int(i == 4) for i in range(5)])
+        reset = tape.replay(0, 4, accumulator=(1, 0), edit=(1, "right", 0))
+        self.assertEqual([(r.saved, r.write, r.delayed) for r in reset], [(0, 0, 1), (1, 1, 1)])
+
+    def test_intervention(self):
+        left = tape.replay(2, 3, edit=(1, "left", 0))
+        self.assertEqual([(r.a, r.b) for r in left], [(2, 3), (0, 2), (1, 1), (2, 0)])
+        right = tape.replay(2, 5, edit=(1, "right", 2))
+        self.assertEqual([(r.a, r.b) for r in right], [(2, 5), (3, 2), (4, 1), (5, 0)])
+        cut = tape.replay(1, 3, data=(1, 1), edit=(1, "right", 0))
+        self.assertEqual([r.result for r in cut], [(0, 1), (1, 1)])
+
+    def test_independent_cone(self):
+        o = tape.dock(2)
+        x = tape.board(0, 2, spacing=2, data=(0, 1))
+        windows = []
+        for i in range(3):
+            t, j = 2020*i, o+2020*i
+            windows.extend([(t, 200, 1), (t, j-3, 2), (t, j+1684, 1),
+                            (t+1870, j+1867, 6), (t+1871, j+1870, 1),
+                            (t+1872, j+1869, 2)])
+        self.assertEqual(sample(x, windows, "python")[1],
+                         ["0", "00", "1", "011011", "0", "11",
+                          "1", "00", "1", "011011", "0", "11",
+                          "1", "00", "0", "011001", "1", "01"])
+        self.assertEqual(sample(x, windows[9:12], "python",
+                                flip=(2020, o+2020+1684))[1], ["011001", "1", "01"])
+
+    def test_reversal(self):
+        for a, b in [(0, 0), (0, 1), (1, 0), (1, 2), (2, 1)]:
+            got = tape.sweep(a, b)
+            out = [("out", 7380*i, a-i, b+i, int(i == a)) for i in range(a+1)]
+            back = [("back", 7380*a+820+2020*i, i, a+b-i, int(i == a+b))
+                    for i in range(a+b+1)]
+            self.assertEqual([(r.stage, r.tick, r.a, r.b, r.write) for r in got], out+back)
+
+    def test_invalid(self):
+        for opts in (dict(spacing=0), dict(edit=(0, "left", 1)), dict(edit=(1, "right", 1)),
+                     dict(edit=(3, "left", 0)), dict(data=(2, 1))):
+            with self.assertRaises(ValueError):
+                tape.replay(1, 2, **opts)
+        with self.assertRaises(ValueError):
+            tape.sweep(-1, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

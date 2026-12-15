@@ -483,3 +483,7 @@ import Rule30.DoublePortLive
 import Rule30.DoubleRoute
 import Rule30.TwoCompareInput
 import Rule30.CompassGrowthCounterLoop
+import Rule30.TwoUnaryGate
+import Rule30.DoublePortLocal
+import Rule30.DoubleTape
+import Rule30.DoubleRelay

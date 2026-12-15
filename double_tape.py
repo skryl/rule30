@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Two spatial counters and a live Toffoli gate in Rule 30."""
+
+from argparse import ArgumentParser
+from dataclasses import dataclass
+from functools import lru_cache
+
+import compass
+from orbits import cone
+from relay import evolve, packed
+from rule30 import Row
+
+
+@dataclass(frozen=True)
+class Read:
+    """Measured magnitudes, raw flags and subsequent physical writes."""
+
+    stage: str
+    tick: int
+    a: int
+    b: int
+    flag_a: int
+    flag_b: int
+    write: int
+    operands: tuple[int, int] | None = None
+    result: tuple[int, int] | None = None
+    saved: int | None = None
+    delayed: int | None = None
+
+
+def dock(w):
+    return 233 + 202*w
+
+
+def _natural(*values):
+    if any(not isinstance(n, int) or n < 0 for n in values):
+        raise ValueError("expected natural numbers")
+
+
+def _stock(start, length):
+    return "".join(str(compass.stock(start+i)) for i in range(length))
+
+
+def board(a, b, *, spacing=None, data=None, accumulator=None):
+    """Load the two magnitudes with three flips on one period-101 stock.
+
+    With data=(P,R), also place P and 1-R immediately before the command.
+    With accumulator=(P,S), place S, 1-P, P, 0 in the four cells there.
+    The same spacing may be used for every a no greater than spacing.
+    """
+    w = a if spacing is None else spacing
+    _natural(a, b, w)
+    if w < a:
+        raise ValueError("spacing must be at least the first magnitude")
+    o = dock(w)
+    end = o+1684+1818*b
+    s = list(_stock(0, end+1))
+    for j in (200+202*a, o-1, end):
+        s[j] = str(1-int(s[j]))
+    if accumulator is not None:
+        if data is not None or len(accumulator) != 2 or any(v not in (0, 1) for v in accumulator):
+            raise ValueError("expected exactly two accumulator bits and no other data")
+        p, saved = map(int, accumulator)
+        s[o-5:o-3] = (str(saved), str(1-p))
+        data = (p, 1)
+    if data is not None:
+        if len(data) != 2 or any(v not in (0, 1) for v in data):
+            raise ValueError("expected two data bits")
+        s[o-3:o-1] = (str(int(data[0])), str(1-int(data[1])))
+    return Row("".join(s), left=_stock(-101, 101)[::-1], right=_stock(end+1, 101))
+
+
+@lru_cache(maxsize=64)
+def _pattern(start, width):
+    return packed(_stock(start, 101)*((width+100)//101))
+
+
+def _first(x, j, start=-2):
+    """Distance to the first background disagreement on the right."""
+    if j < 0:
+        raise ValueError("outside the simulated cone")
+    y = x >> j
+    diff = y ^ _pattern(start, y.bit_length()+101)
+    return (diff & -diff).bit_length()-1
+
+
+def _left(x, j):
+    """Distance from j-1 to the first disagreement on its left."""
+    pattern = int(compass.repeat(j).translate(bytes.maketrans(b"\x00\x01", b"01")), 2)
+    diff = (x & ((1 << j)-1)) ^ pattern
+    assert diff
+    return j-diff.bit_length()
+
+
+def _bit(x, j):
+    return (x >> j) & 1
+
+
+def _count(distance, unit):
+    count, rem = divmod(distance, unit)
+    assert distance >= 0 and rem == 0
+    return count
+
+
+def _gate(x, j):
+    """Advance from a checkpoint through the physical gate at ray j."""
+    x = evolve(x, 1870)
+    raw = tuple(_bit(x, j+i) for i in range(-3, 3))
+    x = evolve(x, 1)
+    write = _bit(x, j-1)
+    x = evolve(x, 1)
+    return x, raw, write, (_bit(x, j-3), _bit(x, j-2))
+
+
+def replay(a, b, *, spacing=None, data=None, accumulator=None, edit=None):
+    """Measure one orbit, stopping on a raw zero. No clock table is loaded.
+
+    Optional edit=(checkpoint, 'left' or 'right', smaller_value) clears
+    one endpoint before measuring that checkpoint. This is an intervention.
+    """
+    row = board(a, b, spacing=spacing, data=data, accumulator=accumulator)
+    o = dock(a if spacing is None else spacing)
+    if edit is not None:
+        i, side, d = edit
+        _natural(i, d)
+        if i > b or side not in ("left", "right"):
+            raise ValueError("unknown checkpoint or counter")
+    # At time t index j represents physical site lo+j+t. The rightmost
+    # requested site plus its time is strictly below stop on every read.
+    lo, stop = 200-2020*b, o+4040*b+3744
+    x = packed(cone(row, lo, stop))
+    j = o-lo
+    rows = []
+    for k in range(b+1):
+        t = 2020*k
+        left, right = 200-t-lo, j+1684
+        if edit is not None and k == i:
+            pos, unit = (left, 202) if side == "left" else (right, 1818)
+            if unit*d >= _first(x, pos):
+                raise ValueError("an edit must shorten the selected magnitude")
+            assert _bit(x, pos+unit*d)
+            x ^= 1 << (pos+unit*d)
+        m, n = _count(_first(x, left), 202), _count(_first(x, right), 1818)
+        ca, cb = _bit(x, left), _bit(x, right)
+        p, r = _bit(x, j-3), 1-_bit(x, j-2)
+        saved = delayed = None
+        if accumulator is not None:
+            saved = _bit(x, j-5)
+            assert (_bit(x, j-4), r) == (1-p, 1)
+        x, raw, write, result = _gate(x, j)
+        assert (ca, cb) == (int(m != 0), int(n != 0))
+        assert raw == (p, r, 1, 0, cb, 1)
+        assert write == 1-cb and result == (p ^ (r & cb), r)
+        if saved is not None:
+            assert (_bit(x, j-5), _bit(x, j-4)) == (1-saved, 0)
+            delayed = _bit(evolve(x, 1), j-5)
+            assert delayed == saved ^ p ^ write
+        rows.append(Read("board", t, m, n, ca, cb, write, (p, r), result, saved, delayed))
+        if not cb:
+            return rows
+        x = evolve(x, 2020-1872)
+    raise AssertionError("no zero observed within the allocated cone")
+
+
+def sweep(a, b):
+    """Replay a single automatic reversal from the Compass launch."""
+    _natural(a, b)
+    reach = 8460*a+940+2020*(a+b)+50
+    j, x = compass.prepare("0"*(9*a)+"11", 9*b+12, reach)
+    t, rows = 0, []
+    while True:
+        m = _count(_left(x, j), 8460)
+        n = _count(_first(x, j+2422), 1818)
+        ca, cb = _bit(x, j-1), _bit(x, j+2422)
+        assert (ca, cb) == (int(m != 0), int(n != 0))
+        x = evolve(x, 820)
+        write = _bit(x, j-940+3)
+        assert write == 1-ca
+        rows.append(Read("out", t, m, n, ca, cb, write))
+        if not ca:
+            j -= 940
+            t += 820
+            break
+        x = evolve(x, 7380-820)
+        j -= 8460
+        t += 7380
+    origin = j+940
+    while True:
+        distance = _first(x, j, 0)
+        m = 0 if distance == 3 else _count(distance+2, 202)
+        n = _count(_first(x, origin+1684), 1818)
+        ca, cb = _bit(x, j+3), _bit(x, origin+1684)
+        assert (ca, cb) == (int(m == 0), int(n != 0))
+        x, raw, write, _ = _gate(x, origin)
+        assert raw[2:] == (1, 0, cb, 1) and write == 1-cb
+        rows.append(Read("back", t, m, n, ca, cb, write))
+        if not cb:
+            return rows
+        x = evolve(x, 2020-1872)
+        j -= 2020
+        t += 2020
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("a", type=int)
+    parser.add_argument("b", type=int)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--sweep", action="store_true")
+    mode.add_argument("--data", type=int, nargs=2, metavar=("P", "R"))
+    mode.add_argument("--accumulator", type=int, nargs=2, metavar=("P", "S"))
+    args = parser.parse_args()
+    run = sweep(args.a, args.b) if args.sweep else replay(
+        args.a, args.b, data=args.data, accumulator=args.accumulator)
+    for record in run:
+        print(record)

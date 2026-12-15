@@ -32,6 +32,16 @@ drift of the counters over 32 commands. They can drive physical gates,
 but they do not choose the next counter instruction. The alarm is
 decidable. A general zero-dependent loop remains open.
 
+## Related two-counter machines
+
+| Construction | What it adds | Limit |
+| --- | --- | --- |
+| [Unary](TWO_UNARY.md) | Two raw test bits at one site, exact local halt, physical controls tested independently | Both inputs are consumed |
+| [Relay](DOUBLE_RELAY.md) | The first zero-dependent debit controls the next zero test | Two related input families |
+| [Tape](DOUBLE_TAPE.md) | Two spatial magnitudes, one-cell writes and a live zero controlling a gate | Finite transfer before depletion |
+| [Growing transfer](COMPASS_GROWTH_COUNTER.md) | Repeated transfers and increments, one orbit enumerates all pairs | Moving reader |
+| [Depth](DOUBLE_DEPTH.md) | Exact signed readback from a whole moving finite patch | Unbounded read footprint |
+
 ## Two live bits of each register
 
 ```
