@@ -62,7 +62,7 @@ derive new candidate times from generated letters in the orbit.
 | Bell Crest | [Swap](COMPASS_BELL_CREST_SWAP.md) substitutes a donor carry in a diagnostic run and controls every later sampled head. | Derive a candidate test time from the computation itself. |
 | Bell Aperture | [Torch](COMPASS_BELL_SEVEN_TORCH.md) loads the commands of Rotor by a finite inverse construction with no edits during evolution. | Make generated state choose subsequent commands with an operand-independent clock. |
 | Loom | [Escort](FORWARD_LOOM_ESCORT.md) makes a generated tap choose which letter to count on two physical inputs. | Remove the single scheduled aperture and inverse preparation. |
-| Periodic tiles | [Live](HIDDEN_TILE_LIVE.md) makes one generated NAND output steer the next round indefinitely on a moving route. | Trigger a fixed detector from a qualified event on the route. |
+| Periodic tiles | [Drum](HIDDEN_TILE_DRUM.md) can wait indefinitely for the first local release. A period-512 ray cannot launch directly at 786. | Couple it via a displaced ray to a genuine marked tap. Keep the western side cold until release. |
 
 The [live examples](README.md#which-bits-actually-cause-an-alarm)
 distinguish time of decision from time of arrival. The baseline

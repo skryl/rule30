@@ -44,6 +44,13 @@ general Queue return the [tap geometry](WATCH_HEAD_CANAL_SPEED.md)
 and [fastest packet](WATCH_HEAD_CANAL_FRONTIER.md) constrain how
 quickly a generated bit can affect a fixed detector.
 
+[Span](COMPASS_QUEUE_FLARE_SPAN.md) carries a generated signal
+an arbitrary distance. [Drum](HIDDEN_TILE_DRUM.md) can wait through
+arbitrarily many misses. Their interfaces do not yet fit together.
+The [return-time bound](WATCH_HEAD_CANAL_REVERSE.md) shows why a
+universal alarm using the standard Canal wall needs room for a
+long delay if it depends on the marked tap.
+
 ## Which bits actually cause an alarm?
 
 A cyclic tag program pops one bit, appends the current instruction's
