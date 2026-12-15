@@ -391,3 +391,4 @@ import Rule30.WatchHeadBeaconGrowth
 import Rule30.ForwardPulse
 import Rule30.CompassBellHalfRead
 import Rule30.TransitStrideWitness
+import Rule30.CookMonitorQueue
