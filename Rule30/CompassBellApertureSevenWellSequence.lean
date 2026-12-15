@@ -8,13 +8,14 @@ the first observed instruction, are covered by the equivalence.
 namespace Rule30.Watched.Control.Seven.Edge.Well
 open Spring (Controls)
 
-variable {σ : Scheme} {v w : Controls} {c : Nat → Config σ}
+variable {P : Profile} {σ : Engine P} {v w : Controls} {c : Nat → Config σ}
 
-theorem ledger (z : ∀ n,Visit σ (w n) (v n) (c n) (c (n+1)))
-    (slow : ∀ n,2^(560*n)≤(z n).lead) :
+theorem ledgerFrames {period : Nat} (z : ∀ n,Visit σ (w n) (v n) (c n) (c (n+1)))
+    (slow : ∀ n,2^(period*n)≤(z n).lead) :
     ∃ j : Nat → Nat, (∀ n m,n<m → j n<j m) ∧
-    (∀ n,j n+2^(560*(n+1))<j (n+1)) ∧
+    (∀ n,j n+2^(period*(n+1))<j (n+1)) ∧
     let y := play σ (signal j v) (c 0)
+    (∃ t : Nat → Nat,∀ n,t n≤j n ∧ j n<t (n+1) ∧ y (t n)=c n) ∧
     (∀ n,Fires σ (w n) (y (j n))) ∧
     (∀ i,(scanner σ).Mark (y i) ↔ ∃ n,j n=i ∧ w n=true) := by
   let u n := (z n).lead
@@ -57,12 +58,12 @@ theorem ledger (z : ∀ n,Visit σ (w n) (v n) (c n) (c (n+1)))
     | zero => rfl
     | succ n ih => exact (follow n ih).1
   have fires (n : Nat) : Fires σ (w n) (y (j n)) := (follow n (every n)).2.1
-  have lag (n : Nat) : j n+2^(560*(n+1))<j (n+1) := by
+  have lag (n : Nat) : j n+2^(period*(n+1))<j (n+1) := by
     have l : j n<t (n+1) := (interval u r n).2
-    have m : 2^(560*(n+1))≤u (n+1) := slow _
+    have m : 2^(period*(n+1))≤u (n+1) := slow _
     change _<t (n+1)+u (n+1)
     omega
-  refine ⟨j,fun _ _ h => increasing h,lag,fires,?_⟩
+  refine ⟨j,fun _ _ h => increasing h,lag,⟨t,fun n => ⟨(interval u r n).1,(interval u r n).2,every n⟩⟩,fires,?_⟩
   intro i
   change (scanner σ).Mark (y i) ↔ _
   constructor
@@ -72,6 +73,16 @@ theorem ledger (z : ∀ n,Visit σ (w n) (v n) (c n) (c (n+1)))
     exact ⟨n,q,(fires n).mark.mp (by rw [q];exact a)⟩
   rintro ⟨n,rfl,f⟩
   exact (fires n).mark.mpr f
+
+theorem ledger (z : ∀ n,Visit σ (w n) (v n) (c n) (c (n+1)))
+    (slow : ∀ n,2^(560*n)≤(z n).lead) :
+    ∃ j : Nat → Nat, (∀ n m,n<m → j n<j m) ∧
+    (∀ n,j n+2^(560*(n+1))<j (n+1)) ∧
+    let y := play σ (signal j v) (c 0)
+    (∀ n,Fires σ (w n) (y (j n))) ∧
+    (∀ i,(scanner σ).Mark (y i) ↔ ∃ n,j n=i ∧ w n=true) := by
+  obtain ⟨j,h,f,_,t,q⟩ := ledgerFrames (period:=560) z slow
+  exact ⟨j,h,f,t,q⟩
 
 def observed (g : Twist.Command) (b : Bool) (v : Controls) (n : Nat) :=
   run (Spring.block (Spring.initial g b) v n) 28 (Spring.tap n)

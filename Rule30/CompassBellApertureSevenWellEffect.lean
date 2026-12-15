@@ -8,9 +8,9 @@ namespace Rule30.Watched.Control.Seven.Edge.Well
 open Spring (swap out atRound block tap unedited)
 open FeedRail
 
-variable {σ : Scheme} {j : Nat → Nat} {r : Nat}
+variable {P : Profile} {σ : Engine P} {j : Nat → Nat} {r : Nat}
 
-theorem instructions (σ : Scheme) :
+theorem instructions (σ : Engine P) :
     let t := scanner σ
     ∃ i : Bool → Nat, i false≠i true ∧
       ∀ b, i b<t.size ∧ t.program.rules (port σ b)=

@@ -9,9 +9,11 @@ namespace Rule30.Watched.Control.Seven.Edge.Well
 open Tag Token
 open Scan (binary)
 
-abbrev Config (σ : Scheme) := CTS.Config (scanner σ).program
+variable {P : Profile}
 
-variable (σ : Scheme)
+abbrev Config (σ : Engine P) := CTS.Config (scanner σ).program
+
+variable (σ : Engine P)
 
 def port (b : Bool) := (scanner σ).slot ((scanner σ).position 0 (ticket b))
 def send (b : Bool) :=

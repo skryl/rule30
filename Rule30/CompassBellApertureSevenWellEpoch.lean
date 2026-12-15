@@ -11,7 +11,7 @@ open Scan (Digit Line)
 variable (σ : Scheme)
 variable {n x k : Nat} {t : Time}
 
-theorem reset (k m : Nat) (t : Time) (y : Line) {u : Tape} {ev : Event}
+theorem reset {P : Profile} (σ : Engine P) (k m : Nat) (t : Time) (y : Line) {u : Tape} {ev : Event}
     (h : Via σ ev 1 u 1 (cells m (fun i => copyTo t (y i)))) :
     Journey σ ev
       ((scanner σ).state 1 (cells (Scan.period k) (fun i => ki (Scan.clock i))++[si]++

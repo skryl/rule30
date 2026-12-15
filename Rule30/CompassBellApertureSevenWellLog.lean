@@ -6,7 +6,7 @@ open FeedRail
 
 variable {σ : Scheme}
 
-structure Visit (σ : Scheme) (b e : Bool) (a c : Config σ) where
+structure Visit {P : Profile} (σ : Engine P) (b e : Bool) (a c : Config σ) where
   lead : Nat
   head : Config σ
   rest : Nat

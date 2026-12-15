@@ -7,7 +7,7 @@ open Scan (Digit Line accum carry)
 def board (k m : Nat) (t : Time) (x : Line) (r : Nat := 0) :=
   first (Scan.period k) m t (Scan.stage r) x (Scan.power Scan.P x r)
 
-variable (σ : Scheme)
+variable {P : Profile} (σ : Engine P)
 
 theorem advanceClock (k m : Nat) (t : Time) (x : Line) (r : Nat) (h : r+1<Scan.period k) :
     let b := decide (r+2=Scan.period k)

@@ -4,7 +4,7 @@ namespace Rule30.Watched.Control.Seven.Edge.Well
 open Tag Token
 open Scan (Digit Line accum carry final binary bit tag recover)
 
-variable (σ : Scheme)
+variable {P : Profile} (σ : Engine P)
 
 def ProgressBy (p : Phase) (x : Tape) (q : Phase) (y : Tape) :=
   ∃ n : Nat, 0<n ∧ (scanner σ).Clear ((scanner σ).state p x) n ((scanner σ).state q y)
@@ -46,7 +46,7 @@ theorem continueScan (n m : Nat) (t : Time) (u x y : Line) :
   exact (a.append (data σ false t x y m)).append e
 
 def result (t : Time) (x : Line) (i : Nat) :=
-  cell σ.gate t (Scan.lag x 2 i) (Scan.lag x 1 i) (x i)
+  P.emitCell σ.gate t (Scan.lag x 2 i) (Scan.lag x 1 i) (x i)
 
 theorem evaluated {m k : Nat} (bound : m≤2^k) (t : Time) (x : Line) :
     let y := Scan.power Scan.P x (Scan.period k-2)
@@ -75,7 +75,7 @@ theorem evaluated {m k : Nat} (bound : m≤2^k) (t : Time) (x : Line) :
 
 def issued (n m : Nat) (t : Time) (x : Line) (p : Phase) :=
   cells (2*n) (fun i => ki (Scan.clock i)) ++ [si] ++ parts m (result σ t x) ++
-    (padding t ++ [ei (t+1) p])
+    (blanks (P.advance t) ++ [ei (P.advance t) p])
 
 theorem issueScan {m k : Nat} (bound : m≤2^k) (t : Time) (u x : Line) :
     let y := Scan.power Scan.P x (Scan.period k-2)

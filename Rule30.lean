@@ -685,3 +685,4 @@ import Rule30.CompassBellCrestSelectorGateRedirect
 import Rule30.HiddenTileReedContrast
 import Rule30.ForwardLoomPostingFlight
 import Rule30.WatchHeadCanalWireResult
+import Rule30.CompassBellApertureSevenQuay
