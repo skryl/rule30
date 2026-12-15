@@ -13,7 +13,11 @@ Lean results.
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
 | [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm. The [011 program](COMPASS_QUEUE_MASK.md) has a stationary alarm for every finite input. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
 
-**How close is the reader?** On Queue, [one moving pair and three
+**How close is the reader?** On Queue, a [fixed scan with one external
+counter](ONE_COUNTER.md) recognizes any marked table on all inputs.
+It processes the physical rows in order without steering. Each row
+can be arbitrarily wide and the counter is unbounded. Alternatively,
+[one moving pair and three
 walkers](COMPASS_AXLE.md) recognize marked ones and tape exhaustion.
 With [a different arrangement](FORWARD_WITNESS.md), an empty tape can
 be detected every tick after setup by testing a walker's return to the
@@ -21,6 +25,12 @@ origin and two cells at the front. On [Bell](FORWARD_BELL.md) a moving
 pair, a temporary scout and a timing walker identify the three-tick
 readings that matter. All these readers use unbounded positions and
 communication across arbitrary distances. None changes the cells.
+
+**An alarm without a prepared capture time.** [Sentry](WATCH_HEAD_SENTRY.md)
+waits through 861 cycles and distinguishes a generated one from
+permanent silence with a fixed pair. Its proof covers a copy program
+on two one-bit inputs. Extend this recognition to a universal table
+and every finite input, including arbitrarily late first marks.
 
 **A halt routine.** [Drain](DRAIN.md) compiles any marked table into
 one that presents a unique final one and empties exactly on a source

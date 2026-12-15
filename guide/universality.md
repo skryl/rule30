@@ -17,6 +17,13 @@ prescribed site would suffice.
 | [Bell](../COMPASS_BELL.md), the extended Ring | At every instruction start the head bit and phase feed a one-tick gate. A single cell reports their conjunction for **any table and input**. | [One moving pair, a temporary scout and a timing walker](../FORWARD_BELL.md) tell the reader when to sample one site for three ticks. Some positions and restart distances grow without bound. |
 | [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | [One adjacent pair and three walkers](../COMPASS_AXLE.md) recognize both marked ones and tape exhaustion. A separate [continuous test](../FORWARD_WITNESS.md) detects an empty tape from a moving pair and an external timing marker. |
 
+**Can the reader just watch without steering?** [One counter](../ONE_COUNTER.md)
+suffices if it receives each row once in a fixed order. This detects
+marked events on any table with no deadline. The counter and the
+length of each row are unbounded. Another [reader](../FORWARD_LOOM.md)
+sends three signals along physical pulses and sets one external
+bit at each activated relay.
+
 **Why is halting still open?** One Queue reader can check every tick
 after setup. It reports an empty tape when a timing walker is at
 the origin and the front cells differ from `01`. The walker and
@@ -33,6 +40,13 @@ with no false positives on a [one-bit family](../COMPASS_QUEUE_STATION.md).
 The [growing program](../COMPASS_QUEUE_MASK.md) that appends 011 on
 a one has a stationary test for every finite input. Both experiments
 use a capture time selected during preparation.
+
+**Can we remove the prepared time?** [Sentry](../WATCH_HEAD_SENTRY.md)
+uses the same recurring receiver for both one-bit inputs of a copy
+program. It tests a fixed pair on every tick. The one input produces
+a signal at tick 25,310 after 861 receiver cycles. The zero input
+stays silent forever. The generalization to arbitrary source runs
+is open.
 
 **Can a single row tell us which pulses count?** [Seal](../COMPASS_SEAL.md)
 reads the two absolute edge positions and a single cell. The edges
