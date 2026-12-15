@@ -1108,6 +1108,58 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Gapped.Device.compare
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Gapped.machine.run
 }
+
+audit_batch {
+#print axioms Two.Six.Tile.cone
+#print axioms Two.Six.Tile.Fits.read
+#print axioms Two.Six.Tile.separate
+#print axioms Two.Six.Tile.split
+#print axioms Two.Six.Tile.test
+#print axioms Two.Six.Tile.retain
+#print axioms Two.Six.Tile.merge
+#print axioms Two.Six.Tile.action
+#print axioms Two.Six.Tile.fit
+#print axioms Two.Six.Tile.flags
+#print axioms Two.Six.Tile.parallel
+#print axioms Two.Six.Tile.arithmetic
+#print axioms Two.Six.Tile.finite
+#print axioms Two.Six.Tile.padding
+#print axioms Two.Six.Tile.blank
+#print axioms Two.Six.Tile.ready
+#print axioms Two.Six.Tile.Near.out
+#print axioms Two.Six.Tile.all_modes
+#print axioms Two.Six.Tile.probes
+#print axioms Two.Six.Tile.picked
+#print axioms Two.Six.Tile.collected
+#print axioms Two.Six.Tile.exact
+#print axioms Two.Six.Tile.rounds
+#print axioms Two.Six.Tile.equivalent
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Clock.Walker.slow
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Clock.Walker.near
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Clock.Walker.motion
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Clock.Walker.readback
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Clock.Walker.exact
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Clock.Walker.equivalent
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Clock.Walker.report_at
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Clock.Walker.before_edit
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Clock.Walker.switch
+#print axioms Two.Feedback.Control.Branch.read
+#print axioms Two.Feedback.Control.Branch.single
+#print axioms Two.Feedback.Control.Branch.feedback
+#print axioms Two.Feedback.Control.Branch.physical
+#print axioms Two.Feedback.Control.Branch.execute
+#print axioms Two.Feedback.Control.Branch.advance
+#print axioms Two.Feedback.Control.Branch.simulation
+#print axioms Two.Feedback.Control.Branch.independent
+#print axioms Two.Feedback.Control.Branch.correct
+#print axioms Two.Feedback.Control.Branch.pulse
+#print axioms Two.Feedback.Control.Branch.classification
+#print axioms Two.Feedback.Control.Branch.arbitrary
+#print axioms Two.Feedback.Control.Branch.original
+#print axioms Two.Feedback.Control.Branch.same_y
+#print axioms Two.Feedback.Control.Branch.choices
+#print axioms Two.Feedback.Control.Branch.any_test
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

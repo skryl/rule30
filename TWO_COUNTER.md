@@ -27,12 +27,19 @@ known. A finite transducer puts each new label on the diagonal.
 A direct implementation by exact suffix returns of the Rule 30
 diagonal scan has a proved capacity limit.
 
+[A seven-tick Rule 30 panel](TWO_SIX_TILE.md) now computes
+both positivity tests and every candidate arithmetic result on one
+finite input. An external controller still selects the output, copies
+it into a fresh panel, and supplies the next instruction.
+
 ## What works
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
 | [Short stored program](TWO_RAY_SHORT.md) | Every finite table, both registers arbitrary, every step. A 14-tick physical selector computes the zero branch. The table, active label and unary registers are present at successive checkpoints. | An external reader discovers checkpoints. It uses unbounded timing and spatial reach. |
 | [Single-answer intervention](TWO_RAY_REPLY.md) | For every table the post-test row recovers the old program and registers even after flipping the answer. The new label changes exactly for distinct test exits. | Register arithmetic is unchanged by the edit. The external reader selects dates. |
+| [Unit-speed observer](COMPASS_GROWTH_COUNTER_WALKER.md) | The retained state is just a position and direction, with speed at most one cell per tick. | The outbound turn test still reads the whole crop. |
+| [Live label](TWO_FEEDBACK_BRANCH.md) | Both label values and every X,Y share the command cells. A physical zero result can redirect the label. | The Y trajectory is independent of the label. |
 | [Stored program and clock](COMPASS_GROWTH_COUNTER_STORED.md) | Program, operands and a single gated alarm suffice at every tick. | The external observer reconstructs data from the full row at reload. |
 | [Scheduled transfers](TWO_FEEDBACK_BOUNDARY.md) | Both natural inputs and editable zero responses share a finite-state register. | Only Y ≤ 3 supports the 60 controlled maps. |
 | [Unary growth](DOUBLE_LIVE_LIFT.md) | A single orbit supports repeated growing transfers and a physical test at each empty X. | The observer still selects the delays. |

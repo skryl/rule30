@@ -343,6 +343,77 @@ if lean.stdout.splitlines() != expected_rows:
     raise AssertionError("arithmetic compiler or instruction boundary mismatch")
 print(f"Lean and Python agree on {len(code)} arithmetic instructions and {len(visits)} visits")
 
+# Compare the independent residue table, finite records, and infinite-prefix signals.
+import two_six as six
+
+six_source = r"""
+import Rule30.TwoSixLimit
+open Rule30 Rule30.Two
+def p : Ray.Table 3 := fun q =>
+  match q.val with
+  | 0 => .decX 1 2
+  | 1 => .incY 0
+  | 2 => .decY 3 3
+  | _ => .halt
+def start : Ray.State 3 := ⟨0,2,1⟩
+def lineAt (i : Nat) : String :=
+  match (Residue.compile p).lookup i with
+  | none => "halt"
+  | some line => s!"{line.a} {line.b}"
+def textRow (xs : List Nat) := String.intercalate " " (xs.map toString)
+def finiteAt (i : Nat) : String :=
+  let v := iterateSource (Six.Finite.step p) (Six.Finite.initial start) i
+  textRow (v.1.val :: v.2)
+def signalAt (i : Nat) : String :=
+  let w := iterateSource (Six.Signal.turn p) (Six.Signal.initial start) i
+  textRow ((List.range 17).map fun j => match w j with
+    | .inl q => 6+q.val
+    | .inr d => d.val)
+#eval IO.println (String.intercalate "\n" ((List.range 24).map lineAt))
+#eval IO.println (String.intercalate "\n" ((List.range 7).map finiteAt))
+#eval IO.println (String.intercalate "\n" ((List.range 7).map signalAt))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=six_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+six_start = RayState(0, 2, 1)
+record = six.initial(EXAMPLE, six_start)
+six_rows = ["halt" if row is None else " ".join(map(str, row)) for row in six.rows(EXAMPLE)]
+for k in range(7):
+    six_rows.append(" ".join(map(str, (record[0], *record[1]))))
+    record = six.step(EXAMPLE, record)
+six_rows.extend(" ".join(map(str, w)) for w in six.trace(EXAMPLE, six_start, 6))
+if lean.stdout.splitlines() != six_rows:
+    raise AssertionError("base-six residue rows, finite records or diagonal signals disagree")
+print("Lean and Python agree on 24 residue rows, 7 finite records and 7 diagonal signals")
+
+# Read actual Rule 30 bits from a full finite three-lane panel.
+import two_six_tile as tile
+
+tile_source = r"""
+import Rule30.TwoSixTileStep
+open Rule30 Rule30.Two.Six Rule30.Two.Six.Tile
+def sampleWord := input 2 1
+def bitString (x : Row) :=
+  String.mk ((List.range 360).map fun i : Nat => if x (-90+↑i) then '1' else '0')
+def outputs (m : Mode) := String.intercalate " " ((collect (panel sampleWord) 4 m).map toString)
+#eval IO.println (bitString (panel sampleWord))
+#eval IO.println (String.intercalate "\n" ([.twice, .third, .triple, .half, .stay].map outputs))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=tile_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+digits = six.initial(EXAMPLE, RayState(0, 2, 1))[1]
+panel = tile.panel(digits)
+expected = ["".join(str(panel.at(i)) for i in range(panel.start, panel.stop))]
+for mode in ("twice", "third", "triple", "half", "stay"):
+    expected.append(" ".join(map(str, tile.collect(panel.run(7), len(digits), mode))))
+if lean.stdout.splitlines() != expected:
+    raise AssertionError("Rule 30 digit panel or seven-tick raw output disagrees")
+print("Lean and Python agree on the 360-site operand panel and five seven-tick results")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

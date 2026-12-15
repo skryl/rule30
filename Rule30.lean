@@ -78,6 +78,9 @@ import Rule30.DoubleLiveRouteMix
 import Rule30.TwoFeedbackBoundaryTrace
 import Rule30.DoubleRelayFerry
 import Rule30.DoubleTapeGappedPair
+import Rule30.TwoSixTileStep
+import Rule30.CompassGrowthCounterWalkerSwitch
+import Rule30.TwoFeedbackBranchTrace
 -- End noncyclic research
 
 import Rule30.Cascade

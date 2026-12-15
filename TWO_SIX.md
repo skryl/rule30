@@ -5,7 +5,9 @@ left-to-right finite-state transducer. Its alphabet consists of one
 letter for each program label and six digit letters. The initial word
 is finite with a zero tail. A halt label on the diagonal is equivalent
 to halting in the source program. These statements are about the
-**target transducer**. A Rule 30 implementation is open.
+**target transducer**. The [seven-tick Rule 30 update](TWO_SIX_TILE.md) implements
+the digit operations in parallel on one finite row. Autonomous
+repetition remains open.
 
 ## The register
 
@@ -77,3 +79,25 @@ active suffix for all instructions this way. The [bounded-menu
 theorem](Rule30/TwoSixLimit.lean) allows arbitrary discarded letters.
 It leaves room for multiple physical representations of the same
 state, partial readout, unbounded shifts or other geometries.
+
+## Replay
+
+```sh
+python3 two_six.py 2 1
+python3 two_six.py 1 0 --grow --steps 12
+python3 -m unittest discover -s tests -p test_two_six.py
+```
+
+The first run uses the four-label program from [the arithmetic replay](TWO_QUOTIENT.md).
+It starts at 12, written as 0,2 followed by zeros. The consecutive
+magnitudes are 12, 6, 18, 9, 27, 27 and 9. The repeated 27 is the
+failed X decrement. Label 3 first appears at turn 6, letter 6,
+counting from zero. The second run alternates two increments and
+keeps moving the label to the right. The code uses the integer
+6 + q for a label to distinguish it from every digit.
+
+[The cross-check](tests/crosscheck.py) compares Lean and Python on
+all 24 rows of the scalar machine, seven finite register words and
+the first 17 letters of each of seven signal rows. [The unit tests](tests/test_two_six.py)
+also cover all 169 two-label programs on eight starts, all 216
+three-digit neighborhoods in all five modes, and 200 growing steps.
