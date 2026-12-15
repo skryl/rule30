@@ -1,4 +1,5 @@
 import Rule30.PrizeLift
+import Rule30.PrizePullback
 import Rule30.CenterShield
 
 /-!
@@ -19,11 +20,11 @@ enough to protect one site from the entire burst. -/
 def lead (m : Nat) := 7*(m/2+1)+2 - (m/2+1)/5
 
 /-- The spatial period forced by lifting a hypothetical blank. -/
-def states (m : Nat) := Lift3.scale ((lead m+m-4)/3)
+def states (m : Nat) := Blank.period (lead m+m)
 
 /-- A blank interval of this length after an isolated burst is impossible. -/
 def width (m : Nat) :=
-  lead m+2*m + edgeWidth (states m) + 42*states m + (lead m+m) + 5
+  lead m+2*m + edgeWidth (states m) + states m + Blank.extra (lead m+m) + (lead m+m)
 
 /-- Sufficient separation for any two bursts of length m. -/
 def separation (m : Nat) := width m + pad m
@@ -133,12 +134,12 @@ private theorem old_pole {b : Int} (old : states m + 8 ≤ u)
     (quiet : ∀ t < u, run x t i = false ∧ run x t (i+1) = false)
     (off : ∀ j, i < j → j ≤ i+↑(width m) → run x (u+lead m+m) j = false) : False := by
   have left := pole.away
-  apply no_spatial_after (p:=states m) (Lift3.scale_pos _) old pole quiet
-  apply Lift3.blank (t:=lead m+m) (by unfold lead; omega)
+  apply no_spatial_after (p:=states m) (Blank.period_pos _) old pole quiet
+  apply Blank.pullback (t:=lead m+m)
   intro j lo hi
   rw [← run_add,← Nat.add_assoc]
   apply off j (by omega)
-  change j ≤ b+↑(edgeWidth (states m))+↑(lead m+m)+42*↑(states m)+5 at hi
+  change j ≤ b+↑(edgeWidth (states m))+↑(lead m+m)+↑(Blank.extra (lead m+m))+↑(states m) at hi
   unfold width
   omega
 
