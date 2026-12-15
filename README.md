@@ -21,6 +21,25 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+**Can the oscillator run forever?** Yes, for specific programs we can
+prove it. Try two inputs to the [same three-slot program](FORWARD_LOOM_POCKET.md).
+On [`10`](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69592)
+the program writes a bit, consumes it and empties the queue. Site 2
+misses a high at tick 69,592. On
+[`11`](https://rule30.computer/#circuits?demo=growth&mode=qpocket&word=11&t=69592)
+the queue keeps being rewritten and the same column repeats forever.
+[Lean checks both directions](Rule30/ForwardLoomPocketWatch.lean) for all
+four two-bit inputs. The simulator shows a finite stretch of each orbit.
+The initialization still makes room for specific test times.
+
+**[Break a clock permanently](https://rule30.computer/#circuits?demo=growth&mode=qstop&t=1009).**
+A different [six-slot program](QUICK_STOP.md) copies its flags before
+testing them. The first positive flag breaks the rhythm at site 5.
+Every later 32-tick window contains a disagreement eleven ticks
+apart. On [`0000`](https://rule30.computer/#circuits?demo=growth&mode=qstop&word=0000&t=1166)
+the oscillator keeps going forever. This experiment detects a mark.
+The queue grows on both outcomes.
+
 **[Watch a local oscillator miss a beat](https://rule30.computer/#circuits?demo=growth&mode=qpanel&t=325).**
 Site 0 is the origin. Two cells to its right, [site 2](COMPASS_QUEUE_FLARE_HEARTBEAT.md)
 repeats `01111011111` while waiting. On [Panel](COMPASS_QUEUE_FLARE_PANEL.md)

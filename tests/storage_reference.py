@@ -120,6 +120,12 @@ def expected(mode, word, state):
         initial = int(q.header[::-1], 2) << 512
         raw = evolve(initial, q.P*launch(0, word)+1)
         return Row(f"{raw:0{512+len(q.header)}b}"[::-1], -512)
+    if mode == "qpocket":
+        from forward_loom_pocket import install
+        return install(word).row
+    if mode == "qstop":
+        from quick_stop import install
+        return install(word.split("/")[0])
     if mode == "qpanel":
         from compass_queue_flare_panel import board
         return board(word.split("/")[0].replace("-", ""))

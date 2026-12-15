@@ -37,6 +37,29 @@ after the full proof succeeds.
 
 ## Current experiments
 
+**Highest priority is the oscillator.** Keep the observer at an absolute
+site on every tick. The [Pocket demo](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69592)
+uses the [actual empty test](FORWARD_LOOM_POCKET.md) and has a matching
+productive infinite run. [Pivot](FORWARD_LOOM_PIVOT.md) compares two
+unbounded operands on a triangular promise. [Cadence](FORWARD_LOOM_CADENCE.md)
+gives at least 32^k distinct first breaks for one length and calibration.
+The installation still depends on a known source horizon.
+
+* [Dual](WATCH_HEAD_CANAL_DUAL.md) admits two contact dates separated
+  by four ticks. An unrelated high can be present at a wrong date.
+  Check the phase as well as the bit. [Current](COMPASS_BELL_SEVEN_SOUND_CURRENT.md)
+  brings the same productive source to the Bell oscillator.
+* [Quick Stop](QUICK_STOP.md) keeps the memory of a mark permanently.
+  [Flip a cell](https://rule30.computer/#circuits?demo=growth&mode=qstop&t=1008)
+  one tick before site 5 responds. The earlier spatial report survives.
+  This flag schedule depends on the input size. The source never empties.
+* [Oak](HIDDEN_TILE_OAK_DETECTOR.md) gives a clock-free word on site
+  −8,720 that also handles the gaps between certified intervals.
+  [Mixer](QUICK_MIXER.md) samples the evolving row indefinitely.
+  Work toward an indefinitely reusable contact driven by the tag
+  launches themselves. An unbounded family of prepared dates still
+  leaves this step open.
+
 **A single column.** [Column](COMPASS_QUEUE_FLARE_COLUMN.md) reduces
 the Flare receiver to 00 on site 2, directly applicable to Panel,
 Cut and Grove. This is an all-time test, with one stored bit. Use

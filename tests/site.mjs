@@ -38,7 +38,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,574);
+  assert.equal(titles.size,591);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -878,6 +878,31 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     assert.equal(s.signal.accepts,word==="01");assert.equal(s.events.at(-1).value,"001");
     assert.equal(s.end,word==="01"?180224:409600);
   }
+  for(const word of ["00","01","10","11"])for(const flip of [false,true]){
+    const s=replayStorage({mode:"qpocket",word,flip}),fires=(word[1]==="0")!==flip;
+    const date=word[0]==="0"?4274:69592;
+    assert.equal(s.signal.column.first,fires?date:null);
+    assert.equal(s.signal.first,fires?date+1:null);
+    assert.equal(s.signal.triple,fires?date-1:null);
+    assert.equal(s.seed.data.length,word[0]==="0"?1838:29153);
+    assert.equal(s.signal.column.bits[date],Number(!fires));
+    assert.equal(s.signal.pocket.log.at(-1).tape==="",word[1]==="0");
+  }
+  for(const [word,t,edited] of [["0",null,85],["1",85,null],["0110",1009,1031],["0001",1053,null],
+      ["1111/2",987,987],["00000110",3143,3165],["0000111100001101",9171,9193]]){
+    const s=replayStorage({mode:"qstop",word}),d=replayStorage({mode:"qstop",word,flip:true});
+    assert.equal(s.signal.column.first,t);
+    assert.equal(d.signal.column.first,edited);
+    assert.equal(s.signal.reports.length,word.split("/")[0].split("1").length-1);
+    const v=[...word.split("/")[0]];
+    v[d.signal.selected]=1-v[d.signal.selected];
+    const twin=storageRun(null,{mode:"qstop",word:v.join("")});
+    assert.deepEqual(twin.signal.column.bits,d.signal.column.bits);
+    assert.equal(twin.read(d.end,0,48),d.read(d.end,0,48));
+  }
+  assert.throws(()=>storageRun(null,{mode:"qpocket",word:"010"}));
+  for(const word of ["1/1","010","1102","10000000/8"])
+    assert.throws(()=>storageRun(null,{mode:"qstop",word}));
   for(const [mode,word,expected] of [["qpanel","10",325],["qpanel","0011",null],["qpanel","-",null],
       ["qpanel","0101",39],["qcut","01110",4615],["qcut","01111",null],["qgrove","0001",26923],
       ["qgrove","01",8047],["qgrove","0",null]]){

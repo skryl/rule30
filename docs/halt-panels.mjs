@@ -15,7 +15,7 @@ function make(n,fill,suffix=""){
   return row(xs.join("")+little(176,8)+suffix+"0".repeat(limit-cap-8-suffix.length)+"1",9,west);
 }
 
-function base(m){
+export function groveBase(m){
   let r=m,k=0;
   for(;;){
     k+=r+m;
@@ -55,7 +55,7 @@ function allTapes(w){
 function setup(mode,w){
   if(mode==="qgrove"){
     if(![1,2,4,8].includes(w.length))throw Error("Enter 1, 2, 4 or 8 flag bits.");
-    const m=w.length,n=base(m);
+    const m=w.length,n=groveBase(m);
     const bits=w[0]+[...w.slice(1)].map(b=>1-b).join("")+"1".repeat(n+1-m);
     const tape="100100".repeat(m)+[...w].map(b=>grove[1+Number(b)]).join("");
     return {seed:double(bits),tape,table:grove,n,limit:n+m+1,origin:21+286*n,period:572};
@@ -196,9 +196,18 @@ export function panel(p){
   return replay;
 }
 
-export function columnPanel(){
-  return `<div class="column-meter">
-    <div><h3>Site 2 · local oscillator</h3><small>Compare the purple column with itself 11 ticks earlier.</small></div>
+export function columnPanel(s){
+  const {site=2,bits}=s.signal.column;
+  const scope=bits?`<div class="station-scope">
+      <div><h3>Fixed camera · site ${site}</h3>
+        <small>Time runs down. The purple column stays at site ${site}.</small>
+        <p data-time-range></p><p data-clock-news></p>
+      </div>
+      <div class="station-input"><small></small><div></div><p></p></div>
+      <canvas width="592" height="352" role="img"></canvas>
+    </div>`:"";
+  return scope+`<div class="column-meter">
+    <div><h3>Site ${site} · local oscillator</h3><small>Compare this cell with itself 11 ticks earlier.</small></div>
     <div class="column-bits"><span>Previous <b></b></span><span>Now <b></b></span></div>
     <strong data-column-state></strong>
     <div class="beat-scope">
@@ -210,15 +219,17 @@ export function columnPanel(){
 }
 export function displayColumn(panel,s,t){
   const box=panel.querySelector(".column-meter");
-  const [last,now]=box.querySelectorAll("b"),{first,broken}=s.signal.column;
-  last.textContent=t?s.cell(t-1,2):"–";
-  now.textContent=s.cell(t,2);
+  const [last,now]=box.querySelectorAll("b"),{first,broken,bits,site=2,pattern="00"}=s.signal.column;
+  const read=i=>bits?bits[i]:s.cell(i,site);
+  if(bits)displayScope(panel,s,t);
+  last.textContent=t?read(t-1):"–";
+  now.textContent=read(t);
   const hit=first!==null&&t>=first;
   // Hold the first break in the comparison while the live pair keeps moving.
   const stop=hit?broken.tick:t;
   const line=offset=>Array.from({length:11},(_,i)=>{
     const j=stop-offset-10+i;
-    return j<0?"·":s.cell(j,2);
+    return j<0?"·":read(j);
   }).join("");
   for(const [name,offset] of [["older",11],["newer",0]]){
     const bits=line(offset);
@@ -229,6 +240,54 @@ export function displayColumn(panel,s,t){
     "First break · "+(stop-11)+" → "+stop+" · 1 became 0":
     t<11?"Recording the first cycle":"In sync · ticks "+(t-11)+" and "+t;
   box.classList.toggle("reported",hit);
-  box.querySelector("strong").textContent=hit?"First 00 at "+first:
+  box.querySelector("strong").textContent=hit?"First "+pattern+" at "+first:
+    pattern==="000"&&t&&!read(t)&&!read(t-1)?"Two zeros":
     now.textContent==="0"?"One zero":"Waiting";
+}
+
+// Every pixel uses the orbit, including the cells on either side of the
+// fixed column. Seeking backward also rolls back the visible history.
+function displayScope(panel,s,t){
+  const scope=panel.querySelector(".station-scope"),canvas=scope.querySelector("canvas");
+  const {bits,site=2,first}=s.signal.column,hit=first!==null&&t>=first;
+  const ctx=canvas.getContext("2d");
+  ctx.clearRect(0,0,592,352);
+  const from=Math.max(0,t-21);
+  for(let j=from;j<=t;j++){
+    const y=16*(j+21-t);
+    for(let i=-18;i<=18;i++){
+      const b=s.cell(j,site+i),selected=i===0&&j===first;
+      ctx.fillStyle=selected?"#aafa82":i===0?(b?"#d5a9ff":"#664e85"):(b?"#558c95":"#223341");
+      ctx.fillRect((i+18)*16,y,14,14);
+    }
+  }
+  canvas.setAttribute("aria-label","Site "+site+" from tick "+from+" through "+t+" reads "+bits.slice(from,t+1).join(""));
+  scope.querySelector("[data-time-range]").textContent="Ticks "+from+" – "+t;
+  let news,title,word,caption;
+  if(s.signal.pocket){
+    const {log,tick,pin}=s.signal.pocket;
+    const v=log.findLast(e=>e.tick<=t);
+    const key=s.signal.pocket.key;
+    news=t<tick?"Queue "+v.tape+" · last test at site "+v.site:
+      "Key at site "+pin+" · "+key+(s.flip&&t>tick?" → "+(1-key):"");
+    title="Source queue at tick "+v.tick;
+    word=v.tape||"ε";
+    caption=v.tape?"Slot "+v.slot+" · read "+v.tape[0]+(v.write?" · append "+v.write:" · no write"):"Queue exhausted";
+  }else{
+    const count=s.signal.reports.filter(r=>r<=t).length;
+    news="Reports so far · "+count;
+    title="Tested flags at site 0";
+    word=s.signal.checks.map(v=>22*v.k+14<=t?v.operand:"·").join("");
+    caption="Spatial test · 0001";
+  }
+  const input=scope.querySelector(".station-input");
+  input.querySelector("small").textContent=title;
+  input.querySelector("p").textContent=caption;
+  if(input.dataset.value!==word){
+    input.dataset.value=word;
+    input.querySelector("div").innerHTML=[...word].map(c=>`<b>${c}</b>`).join("");
+  }
+  const label=scope.querySelector("[data-clock-news]");
+  label.textContent=news+(hit?" · Break at "+first:"");
+  label.classList.toggle("active",hit);
 }

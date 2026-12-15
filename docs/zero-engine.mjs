@@ -31,12 +31,12 @@ const undo=Uint8Array.from(repeat(1024,x=>{
   return pair&255;
 }));
 
-export function preload(tick,target) {
+export function preload(tick,target,edges=border) {
   const data=new Uint8Array(Math.ceil(target.length/8));
   for(let i=0;i<target.length;i++)data[i>>>3]|=Number(target.at(-i-1))<<(7-(i&7));
-  if(accelerated&&tick%3===0&&data.length)inverseScan(data,tick,border,undo);
+  if(accelerated&&edges===border&&tick%3===0&&data.length)inverseScan(data,tick,border,undo);
   else for(let t=tick-1;t>=0;t--){
-    let pair=border[t%384];
+    let pair=edges[t%edges.length];
     for(let j=0;j<data.length;j++){
       data[j]=undo[(pair<<8)+data[j]];
       pair=data[j]&3;
