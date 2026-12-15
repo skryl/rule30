@@ -102,6 +102,12 @@ import Rule30.TwoFeedbackCrossChoice
 import Rule30.CompassGrowthCounterGuardCheck
 import Rule30.DoubleRelayAlt
 import Rule30.DoubleTapeCascadePanel
+import Rule30.DoubleLiveRouteMuxSwitch
+import Rule30.TwoSixRailPacked
+import Rule30.TwoDuplexStream
+import Rule30.TwoFeedbackRearOrbit
+import Rule30.DoubleRelayRate
+import Rule30.CompassGrowthCounterCompareGuard
 -- End noncyclic research
 
 import Rule30.Cascade

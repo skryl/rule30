@@ -94,10 +94,16 @@ theorem align_same (h : ∀ i≥a, x i=y i) (w p k : Nat)
       rw [Nat.pow_succ,Nat.mul_add,Nat.add_mul,← Nat.mul_assoc (2*p),Nat.mul_two]
     rw [align,align,f,ih (Ruler.same h _) _ (by rw [e];exact l)]
 
-theorem lane_same (h : ∀ i≥a, x i=y i) (n : Nat)
-    (b : a≤0-3*↑n) : (Lane.mk 0 4096 x).read n=(Lane.mk 0 4096 y).read n := by
-  have e : Near a ⟨0,4096,x⟩ ⟨0,4096,y⟩ := ⟨rfl,rfl,h⟩
+/-- A permanent lane under any fixed reference head needs at most
+three extra cells per recovered bit, at any starting phase. -/
+theorem lane_same_at (h : ∀ i≥a, x i=y i) (j : Int) (p n : Nat)
+    (b : a≤j-3*↑n) : (Lane.mk j p x).read n=(Lane.mk j p y).read n := by
+  have e : Near a ⟨j,p,x⟩ ⟨j,p,y⟩ := ⟨rfl,rfl,h⟩
   exact e.read n b
+
+theorem lane_same (h : ∀ i≥a, x i=y i) (n : Nat)
+    (b : a≤0-3*↑n) : (Lane.mk 0 4096 x).read n=(Lane.mk 0 4096 y).read n :=
+  lane_same_at h 0 4096 n b
 
 private theorem scan_same (h : ∀ i≥a, x i=y i) (n : Nat)
     (b : a≤0-3*↑(n+1:Nat)) : scan x n=scan y n := by

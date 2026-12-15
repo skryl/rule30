@@ -1,5 +1,102 @@
 # Physical feedback in two-counter Rule 30 programs
 
+## A payment changes the totals at every later shared test
+
+[RelayRate](Rule30/DoubleRelayRate.lean) transfers **pairs in X and
+triples in Y**. One fixed two-counter program accepts arbitrary
+independent initial amounts x,y and either starting instruction.
+In a single unedited orbit it visits the same DECJZ X instruction
+D=|x−y| times. The register totals can increase between visits.
+
+At each visit the amount is either `(2w,0)` or `(0,3w)`, with w
+descending from D to one. The program discards the first pair or
+triple, then transfers the remaining groups at the opposite rate.
+The next visit receives `(0,3(w−1))` or `(2(w−1),0)`. Transferring
+pairs to triples increases the total whenever w>3. Each individual
+increment and decrement is a separate ordinary instruction.
+
+For x=0 and y=4, the first shared test sees eight units in X.
+The next sees nine in Y. In a second run, setting **only site
+11,808 to zero at tick 6,764** changes the INC instruction with
+the same two nonzero amounts (2,3). Every subsequent visit to
+DECJZ X now receives a different total.
+
+| Tick | Ordinary | One selector changed |
+|---:|:---|:---|
+| 4,164 | branch (8,0) | branch (8,0) |
+| 6,764 | addX (2,3) | addY (2,3) |
+| 6,765 | add2X (2,4) | add2Y (3,3) |
+| 6,766 | add3 (2,5) | |
+| 7,280 | pullX (2,6) | pullY (4,3) |
+| 8,324 | branch (0,9) | branch (6,0) |
+| 11,444 | branch (4,0) | branch (0,6) |
+| 13,524 | branch (0,3) | branch (2,0) |
+| 14,568 | sink (0,0) | stop (0,0) |
+| 32,192 | no hit at any tick | detector hit |
+
+In the transfer labels the suffix denotes the donor. Thus addX
+increments Y, and addY increments X. The blank entry is an
+intermediate tick. The third command below assigns the next
+selector independently, changing the last test back to branch (0,3).
+
+```sh
+python3 double_relay.py 0 --rate 4
+python3 double_relay.py 0 --rate 4 --set 6 0
+python3 double_relay.py 0 --rate 4 --set 6 0 --set 12 1
+lake build Rule30.DoubleRelayRate
+python3 -m unittest discover -s tests -p test_double_relay.py
+```
+
+### Clock and instruction proof
+
+The [source table](Rule30/DoubleRelayRateProgram.lean) begins with
+the Ferry comparison below. Each unmatched unit adds a pair or
+triple to the empty side, X if x<y or Y if x>y. The [encoder](Rule30/DoubleRelayRateView.lean)
+uses two unary heights. It adds the triangular number `B(D)=D(D+1)/2`
+to the larger input. There are `N=max(x,y)+B(D)` passes in all.
+The second opcode omits an inversion precisely at remaining heights
+`B(w)+1` for `1≤w<D` on the transfer tape. These marks depend only
+on the number of groups. They stay unchanged under all interventions.
+
+* [RelayRate.repeated](Rule30/DoubleRelayRate.lean) gives every common
+  instruction at tick `1040(N−B(w))+4`. Sites c+72 and c+74 report
+  whether X is zero, where c is the center of the current pass.
+  The physical X-zero bit is `(y<x) XOR odd(D−w)`.
+* [RelayRate.exact](Rule30/DoubleRelayRatePath.lean) identifies every
+  label and both amounts at all ticks through `1040N+8`. The observer
+  reads one marked current row. It recovers the group count from the
+  largest triangular number below or equal to the remaining height.
+* [RelayRate.correct](Rule30/DoubleRelayRateView.lean) proves the
+  ordinary simulation with at most 1,040 ticks per instruction.
+  [RelayRate.pulse](Rule30/DoubleRelayRatePhase.lean) gives the same
+  fixed all-time detector as RelayAlt below. The only possible hit
+  on sites −64 through 72 is at tick `13M+4`. For unequal inputs
+  the condition is `(y<x)=odd(D−1)`. For equal inputs the starting
+  direction must equal x modulo two.
+
+### Independent selector assignments
+
+For every q with `2q+2≤D`, the payment in pass
+`k=N−B(2q+1)−q−1` reaches amounts `(2q,3q)`.
+`rate_pass(x,y,q)` returns k. At tick `1040k+524`, site
+`6M−480k−168` alone selects the instruction. Setting it to zero
+selects addY and a next shared test with `(2(2q+1),0)`. Setting
+it to one selects addX and a test with `(0,3(2q+1))`.
+[RelayRate.decisive](Rule30/DoubleRelayRateSelect.lean) proves the
+effect on every remaining shared test and the fixed detector.
+[Live.choose](Rule30/DoubleRelayRateSwitch.lean) proves that the
+new direction and the entire remaining tape are valid together
+516 ticks later.
+
+`RelayRate.independent` allows one assignment per even round. Each
+bit sets the following odd round, and the next even round transfers
+at the opposite rate before another assignment can occur. The last
+bit selects the alarm. These assignments test causality. The ordinary
+program runs autonomously without them. It has a descending group
+count and one prescribed rule for the next instruction, so the
+increase in register totals does not give arbitrary multiplication
+or unbounded growth on a single input.
+
 ## The same physical DECJZ X alternates between both outcomes
 
 [RelayAlt](Rule30/DoubleRelayAlt.lean) reaches **both outcomes of

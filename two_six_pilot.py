@@ -73,12 +73,13 @@ def recover(orbit, table=None, max_rays=DEFAULT_RAYS):
     raise ValueError("missing pilot terminator")
 
 
-def cone(table, root, at, fuel):
+def cone(table, root, at, fuel, *, stop_at_halt=False):
     """Return required prefix lengths for an accepting path, or None.
 
     `at(i)` is a random-access letter reader starting after the ROM.
     Labels determine all record starts. A missing marker ends the path.
     The arithmetic check never scans an entire high field to find a label.
+    The optional early variant stops on a halt or an incomplete record.
     """
     rows = []
     pos = 0
@@ -90,6 +91,8 @@ def cone(table, root, at, fuel):
         while q < len(table)-1 and at(pos+q+1) == 6:
             q += 1
         rows.append(Slice(q, pos+q+1, size))
+        if stop_at_halt and (table[q][0] == "halt" or at(pos+q+1) >= 6):
+            break
         pos += q+1+size
         size += 1
 

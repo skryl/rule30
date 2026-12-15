@@ -49,10 +49,21 @@ decision controls this event and the entire subsequent stream.
 On a particular nonhalting input the receiver first fires at tick
 38, so the deadline cannot simply be removed.
 
+[Two successive instructions](TWO_DUPLEX.md) can also use
+separate base-four registers. A physical X test controls an INC
+or DECJZ of Y. A second terminal cell distinguishes a failed Y
+debit. This works for all register sizes on one installation.
+The returned digits still arrive at staggered times.
+
 ## What works
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
+| [Delayed readback](TWO_FEEDBACK_REAR.md) | A stored bit drives the program bit from 326 cells away. Two raw inputs feed a repeated NAND on a periodic exterior. | The two outputs agree after the first gate and then alternate. |
+| [Changing totals](DOUBLE_RELAY.md) | The live DECJZ receives pairs in X or triples in Y. A single instruction choice can change all subsequent totals and the fixed detector result. | The number of groups decreases each round. |
+| [Stationary comparison](COMPASS_GROWTH_COUNTER_COMPARE.md) | After n transfers or debits, site 0 holds the actual next decision at a common time for every split of the same total. | The origin is calibrated for a chosen visit. Later detector hits are possible. |
+| [Stored edge window](TWO_SIX_RAIL.md) | Every table and both inputs. A sufficiently wide prefix from the rightmost one recognizes a halting record without a clock or earlier samples. | The external reader needs unbounded width. |
+| [One-cell multiplexer](DOUBLE_LIVE_MUX.md) | Simultaneous X and Y tests can select each instruction bit at one site every 96 ticks. | A timer and horizon-dependent installation remain. |
 | [All 256 live transfers](TWO_FEEDBACK_CROSS.md) | Every map of low Y and a program bit takes 6,552 ticks. The next map uses the previous physical result. | The schedule is preloaded, X decreases, and Y above one drains. |
 | [Repeated branch](DOUBLE_RELAY.md) | One stationary detector covers arbitrarily many returns to the same DECJZ. Both copy and doubling occur on one ordinary run. | The program reduces the remaining amount each round. |
 | [Periodic borrow](DOUBLE_TAPE_INFINITE.md) | A finite patch on fixed tails supplies every precision of a live base-four decrement or hold. | The physical joint-zero flag moves, and the result needs a new loader. |

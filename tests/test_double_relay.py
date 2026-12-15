@@ -13,7 +13,8 @@ from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED
                           ferry_replay, identify, install, loop_current, loop_install,
                           loop_pass, loop_replay,
                           pair_decode, pair_install, pair_replay, pair_state,
-                          pair_trial, replay, scale_current, scale_install, scale_replay, state, steer_command, steer_decode,
+                          pair_trial, rate_current, rate_install, rate_pass, rate_replay,
+                          replay, scale_current, scale_install, scale_replay, state, steer_command, steer_decode,
                           steer_install, steer_replay, steer_state, steer_trial, trial)
 from orbits import cone, sample
 from rule30 import Row
@@ -887,3 +888,126 @@ class DoubleRelayTest(TestCase):
         for controls in ((-1,), (2, 2), (0,), (3,), (4,)):
             with self.assertRaises(ValueError):
                 alt_replay(alt_install(0, 1), controls)
+
+    def check_rate(self, x, y, g, trace, settings=()):
+        # Registers are changed by literal INC or DECJZ instructions.
+        # Only the selected add label can be overridden.
+        table = {
+            "branch": (0, "skipX", "other"), "other": (1, "skipY", "sink"),
+            "skip3": (1, "startY", "sink"), "debit3": (1, "addY", "sink"),
+            "pay3": (1, "collectY"), "add3": (1, "pullX"),
+        }
+        for i, a, b, end in ((0, "X", "Y", "stop"), (1, "Y", "X", "sink")):
+            table.update({
+                "first"+a: (i, "second"+a+"+", "second"+a+"0"),
+                "second"+a+"+": (1-i, "first"+b, "pay"+b),
+                "second"+a+"0": (1-i, "pay"+a, end),
+                "pay"+a: (i, "pay2"+a),
+                "pay2"+a: (i, "pay3" if i else "collectX"),
+                "collect"+a: (1-i, "pay"+a, "branch"),
+                "skip"+a: (i, "skip3" if i else "startX", "sink"),
+                "start"+a: (i, "debit"+a, end),
+                "pull"+a: (i, "debit"+a, "branch"),
+                "debit"+a: (i, "debit3" if i else "addX", "sink"),
+                "add"+a: (1-i, "add2"+a),
+                "add2"+a: (1-i, "pullY" if i else "add3"),
+            })
+        registers, label = [x, y], "first"+"XY"[g]
+        d = w = abs(x-y)
+        n = max(x, y)+d*(d+1)//2
+        writes = {1040*k+524: v for k, v in settings}
+        prev = -1
+        for visit in trace.visits:
+            self.assertLess(prev, visit.tick)
+            self.assertLessEqual(visit.tick-prev, 1040)
+            prev = visit.tick
+            if visit.tick in writes:
+                self.assertEqual(3*registers[0], 2*registers[1])
+                self.assertIn(label, ("addX", "addY"))
+                label = "addX" if writes.pop(visit.tick) else "addY"
+            self.assertEqual(visit[1:], (label, *registers))
+            if label == "branch":
+                self.assertEqual(visit.tick, 1040*(n-w*(w+1)//2)+4)
+                self.assertIn(registers, ([0, 3*w], [2*w, 0]))
+                w -= 1
+            if label in ("stop", "sink"):
+                self.assertEqual(visit, trace.visits[-1])
+                break
+            reg, *targets = table[label]
+            if len(targets) == 1:
+                registers[reg] += 1
+                label = targets[0]
+            elif registers[reg]:
+                registers[reg] -= 1
+                label = targets[0]
+            else:
+                label = targets[1]
+        self.assertEqual((writes, w, registers), ({}, 0, [0, 0]))
+        self.assertIn(label, ("stop", "sink"))
+        self.assertEqual(trace.visits[-1].tick, 1040*n+8)
+        self.assertEqual(bool(trace.hits), label == "stop")
+
+    def test_rate_program(self):
+        for x, y, g in ((0, 0, 1), (1, 1, 1), (2, 2, 1), (1, 0, 0), (0, 1, 0),
+                        (2, 4, 1), (4, 1, 1)):
+            row = rate_install(x, y, g)
+            m, d = -row.start//66, abs(x-y)
+            self.assertEqual(m, 176*(x+y+d*(d+1)//2)+12)
+            self.assertEqual(rate_current(row), ("first"+"XY"[g], x, y))
+            trace = rate_replay(row)
+            self.check_rate(x, y, g, trace)
+            tests = [v for v in trace.visits if v.label == "branch"]
+            self.assertEqual([v.x == 0 for v in tests], [(y < x) ^ (i%2) for i in range(d)])
+            halt = ((y < x) == (d-1)%2) if d else g == x%2
+            self.assertEqual(trace.hits, (13*m+4,) if halt else ())
+
+    def test_rate_independent_assignments(self):
+        row = rate_install(0, 4)
+        m = -row.start//66
+        self.assertEqual([rate_pass(0, 4, q) for q in (1, 0)], [6, 12])
+        for a, b in product((0, 1), repeat=2):
+            settings = [(6, a), (12, b)]
+            trace = rate_replay(row, settings)
+            self.check_rate(0, 4, 0, trace, settings)
+            self.assertIn((6764, "addX" if a else "addY", 2, 3), trace.visits)
+            self.assertIn((13004, "addX" if b else "addY", 0, 0), trace.visits)
+            self.assertEqual([(v.x, v.y) for v in trace.visits if v.label == "branch"],
+                             [(8, 0), (0, 9) if a else (6, 0),
+                              (4, 0) if a else (0, 6), (0, 3) if b else (2, 0)])
+            self.assertEqual(trace.hits, () if b else (13*m+4,))
+
+    def test_rate_literal_flip(self):
+        row = rate_install(0, 4)
+        m = -row.start//66
+        b = 18*m+138+1040*14+8
+        t, i = 6764, 6*m-480*6-168
+        ticks = [t, t+1, t+2, t+515, t+516, 8324, 11444, 13524, 14568]
+        windows = [(u, -b, 2*b+1) for u in ticks]
+        for f in (0, 1):
+            _, data = sample(row, windows, flip=(t, i) if f else None)
+            self.assertEqual(data[0][b+i], "1")
+            if f:
+                data[0] = data[0][:b+i]+"0"+data[0][b+i+1:]
+            seen = [rate_current(Row(raw, -b)) for raw in data]
+            self.assertEqual(seen[:5], [("addY", 2, 3), ("add2Y", 3, 3), None,
+                                        None, ("pullY", 4, 3)] if f else
+                             [("addX", 2, 3), ("add2X", 2, 4), ("add3", 2, 5),
+                              None, ("pullX", 2, 6)])
+            self.assertEqual(seen[5:], [("branch", 6, 0), ("branch", 0, 6),
+                                        ("branch", 2, 0), ("stop", 0, 0)] if f else
+                             [("branch", 0, 9), ("branch", 4, 0),
+                              ("branch", 0, 3), ("sink", 0, 0)])
+            for j in (5, 6, 7):
+                c = 6*m-480*(ticks[j]//1040)
+                self.assertEqual(data[j][b+c+72:b+c+75:2], "11" if seen[j][1] == 0 else "00")
+
+    def test_rate_invalid(self):
+        with self.assertRaises(ValueError):
+            rate_install(-1, 0)
+        for args in ((0, 1, 0), (0, 2, 1), (0, 2, -1)):
+            with self.assertRaises(ValueError):
+                rate_pass(*args)
+        row = rate_install(0, 2)
+        for writes in ([(0, 1)], [(-1, 0)], [(3, 2)], [(3, 0), (3, 1)], [(5, 1)]):
+            with self.assertRaises(ValueError):
+                rate_replay(row, writes)

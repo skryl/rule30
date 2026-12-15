@@ -773,14 +773,14 @@ def _transfer_install(x, y, y_first, backend, turns):
     return Row(data, -66*m, "10")
 
 
-def _ferry_amount(row, c, s, k, age, backend, *, now_four=False):
+def _ferry_amount(row, c, s, k, age, backend, *, now_four=False, coming=False):
     # Read each rail up to its first absent unit. At a pay checkpoint
     # count from the next launch, then undo just the pending increment.
     if now_four and age == 4:
         def next_bit(j):
             return row[c+j-1] ^ (row[c+j] | row[c+j+1])
         lanes = [(next_bit(-9), 1-next_bit(-7))]
-    elif age in (4, 524, 525):
+    elif coming or age in (4, 524, 525):
         c -= 480
         k += 1
         age -= 1040
@@ -1042,6 +1042,138 @@ def _iter_replay(row, controls, backend, *, alternate):
                             controls=set(edits), alternate=alternate)
 
 
+def _tri(w):
+    return w*(w+1)//2
+
+
+def _tri_root(h):
+    return (isqrt(8*h+1)-1)//2
+
+
+def rate_install(x, y, y_first=0, backend="auto"):
+    """Pairs in X and triples in Y, using one pass per group."""
+    if not isinstance(x, int) or not isinstance(y, int) or min(x, y) < 0:
+        raise ValueError("expected two natural counters")
+    turns = {_tri(w)+1 for w in range(1, abs(x-y))}
+    return _transfer_install(x+_tri(max(0, x-y)), y+_tri(max(0, y-x)), y_first, backend, turns)
+
+
+def rate_pass(x, y, q):
+    """Pass where assigning the selector preserves amounts 2q and 3q."""
+    if (any(not isinstance(i, int) or i < 0 for i in (x, y, q))
+            or 2*q+2 > abs(x-y)):
+        raise ValueError("expected 0 <= 2*q <= abs(x-y)-2")
+    return max(x, y)+_tri(abs(x-y))-_tri(2*q+1)-q-1
+
+
+def _rate_stage(x, y, h, p):
+    if not p:
+        return ("first", min(x, y)+_tri_root(max(0, x-y)),
+                min(x, y)+_tri_root(max(0, y-x)))
+    k = _tri_root(h)
+    r = h-_tri(k)
+    if k == _tri_root(h+p):
+        return "collect", r, k-r-1
+    return "move", r, k-r
+
+
+def rate_current(row, backend="auto"):
+    """Read the present two-to-three transfer configuration or an intermediate tick."""
+    m, t = choice_position(row)
+    s = m//176 if m % 16 == 12 else m//163360
+    k, age = divmod(t, 1040)
+    c = 6*m-480*k
+    if age not in (0, 4, 5, 6, 7, 8, 524, 525, 526):
+        return None
+    if age in (6, 7, 8):
+        # Look only far enough to see both terminal flags at age eight.
+        def flag(j):
+            cells = [row[i] for i in range(c+j-(8-age), c+j+(8-age)+1)]
+            for _ in range(8-age):
+                cells = [a ^ (b | d) for a, b, d in zip(cells, cells[1:], cells[2:])]
+            return cells[0]
+
+        if not (flag(-8) or flag(-1)):
+            if age == 8:
+                return ("sink" if row[c+76] else "stop"), 0, 0
+            return None
+        if age == 8:
+            return None
+    future = age in (6, 7, 524, 525, 526)
+    job = _ferry_amount(row, c, s, k, age, backend, now_four=True, coming=future)
+    stage, r, u = _rate_stage(*job)
+    if age == 524:
+        g = row[c-168] ^ (1-row[c-252])
+    elif future:
+        if age in (6, 7) and (stage != "move" or u):
+            return None
+        if age in (525, 526) and (stage == "first" or stage == "move" and not u):
+            return None
+        _, (wire,) = sample(row, [(1040-age, c-406, 1)], backend)
+        g = int(wire)
+    elif age == 5:
+        g = 1-row[c+73]
+    else:
+        g = row[c+74]
+
+    def orient(pc, a, b):
+        label = pc+"XY"[g] if pc != "branch" else pc
+        return (label, b, a) if g else (label, a, b)
+
+    if age in (6, 7):
+        if g:
+            return ("skipY", 0, 3*r+2) if age == 6 else ("skip3", 0, 3*r+1)
+        return None
+    if age >= 524:
+        delta = age-524
+        if stage == "collect":
+            if delta == 2:
+                return ("pay3", r, 3*u+2) if g else None
+            return orient("pay" if not delta else "pay2", (2+g)*u+delta, r)
+        if stage == "move" and u:
+            # The final payment already toggled the next packet.
+            g ^= r == 0
+            if delta == 2:
+                return ("add3", 2*r, 3*(u-1)+2) if not g else None
+            return orient("add" if not delta else "add2", (2+g)*r, (3-g)*(u-1)+delta)
+        return None
+    if stage == "first":
+        if age == 0:
+            return "first"+"XY"[g], r, u
+        if age == 5:
+            label = "second"+"XY"[g]+("+" if (u if g else r) else "0")
+            return label, max(0, r-(not g)), max(0, u-g)
+        return None
+    if age == 0:
+        if stage == "collect":
+            return orient("collect", (2+g)*(u+1), r)
+        if u and not r:
+            g ^= 1
+        return orient("pull" if u else "start", (2+g)*r, (3-g)*u)
+    if not r and (stage == "collect" or u):
+        w = u+(stage == "collect")
+        if age == 4:
+            return orient("branch", (2+g)*w, 0)
+        return ("other", 0, 3*w) if g else ("skipX", 2*w-1, 0)
+    if stage == "move" and r:
+        if age == 4:
+            return orient("debit", (2+g)*r-1, (3-g)*u)
+        if g:
+            return "debit3", 2*u, 3*r-2
+    return None
+
+
+def rate_replay(row, assignments=(), backend="auto"):
+    """Assign a bit at each specified (pass, value) in the two-to-three program."""
+    settings = {}
+    for k, v in assignments:
+        if not isinstance(k, int) or k < 0 or k in settings:
+            raise ValueError("expected distinct nonnegative passes")
+        settings[k] = _bit(v)
+    return _transfer_replay(row, None, backend, scaled=False, flip=False,
+                            controls=set(settings), assignments=settings)
+
+
 class FerryVisit(NamedTuple):
     tick: int
     label: str
@@ -1063,15 +1195,20 @@ def ferry_replay(row, edit=None, backend="auto"):
     return _transfer_replay(row, edit, backend, scaled=False, flip=False)
 
 
-def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alternate=False):
+def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alternate=False,
+                     assignments=None):
     from two_feedback import MASK, PACKETS
     from two_feedback_parity import DETECTOR
     loop = controls is not None
-    if loop:
+    if assignments is not None:
+        observe = rate_current
+    elif loop:
         observe = alt_current if alternate else loop_current
     else:
         observe = scale_current if scaled else ferry_current
     ages = (0, 4, 5, 8, 524, 525) if scaled or loop else (0, 5, 8, 524)
+    if assignments is not None:
+        ages = (0, 4, 5, 6, 7, 8, 524, 525, 526)
     reversed_test = False
     m, t = choice_position(row)
     if t or row.start != -66*m or row.left != "10" or len(row.data) != 84*m+139:
@@ -1100,7 +1237,8 @@ def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alterna
                 if (z >> (j-168)) & 1 != selected:
                     raise AssertionError(("branch", k))
                 if k in pending and not alternate:
-                    z ^= 1 << (j-168)
+                    if assignments is None or assignments[k] != selected:
+                        z ^= 1 << (j-168)
                 expected = ((z >> (j-168)) & 1) ^ (1-((z >> (j-252)) & 1))
             if age in ages:
                 q = observe(Row(f"{z:b}"[::-1], lo+t), backend)
@@ -1110,7 +1248,12 @@ def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alterna
                 if age == 524 and k in pending:
                     if q is None:
                         raise ValueError("selected pass has no increment")
-                    if loop and (q[0][:-1] not in ("give", "keep") or q[1] != q[2]):
+                    if assignments is not None:
+                        if q[0] not in ("addX", "addY") or 3*q[1] != 2*q[2]:
+                            raise ValueError("select an increment at balances 2q, 3q")
+                        if q[0] != ("addX" if assignments[k] else "addY"):
+                            raise AssertionError("wrong selected payment")
+                    elif loop and (q[0][:-1] not in ("give", "keep") or q[1] != q[2]):
                         raise ValueError("select a balanced give or keep increment")
                     pending.remove(k)
                 branch = q is not None and q[0] == "branch"
@@ -1155,6 +1298,10 @@ if __name__ == "__main__":
                       help="repeat shared DECJZ X, copy or doubling down to one")
     mode.add_argument("--alternate", type=int, metavar="Y",
                       help="alternate copy and doubling at one shared DECJZ X")
+    mode.add_argument("--rate", type=int, metavar="Y",
+                      help="transfer pairs in X and triples in Y")
+    parser.add_argument("--set", dest="assignments", nargs=2, type=int, action="append",
+                        metavar=("PASS", "BIT"), help="assign one balanced Rate selector")
     parser.add_argument("--controls", nargs="+", type=int, metavar="PASS",
                         help="reverse balanced Loop increments or Alternate +4 selectors by pass")
     parser.add_argument("--flip-branch", action="store_true",
@@ -1174,13 +1321,20 @@ if __name__ == "__main__":
     iterative = args.loop is not None or args.alternate is not None
     if args.controls is not None and not iterative:
         parser.error("--controls applies only to --loop or --alternate")
-    if args.ferry is not None or args.scale is not None or iterative:
+    if args.assignments and args.rate is None:
+        parser.error("--set applies only to --rate")
+    if args.ferry is not None or args.scale is not None or iterative or args.rate is not None:
         if args.edit:
             parser.error("--edit applies only to --choice")
+        if args.rate is not None and args.redirect is not None:
+            parser.error("use --set with --rate")
         if iterative and args.redirect is not None:
             parser.error("use --controls with --loop or --alternate")
         try:
-            if args.alternate is not None:
+            if args.rate is not None:
+                board = rate_install(args.m, args.rate, args.y_first, args.backend)
+                result = rate_replay(board, args.assignments or (), args.backend)
+            elif args.alternate is not None:
                 board = alt_install(args.m, args.alternate, args.y_first, args.backend)
                 result = alt_replay(board, args.controls or (), args.backend)
             elif args.loop is not None:

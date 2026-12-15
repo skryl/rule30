@@ -528,6 +528,46 @@ if lean.stdout.splitlines() != rows:
     raise AssertionError("stationary receiver, intervention, or later alarm certificate disagrees")
 print("Lean and Python agree on 24 serial receiver cases and the tick-38 counterexample")
 
+# Compare whole packed counter boards, including both zero tests and
+# the state and output cells at the bridge. Then check three stored lanes.
+import two_duplex as duplex
+import two_six_rail as rail
+
+duplex_source = r"""
+import Rule30.TwoDuplexPacked
+import Rule30.TwoSixRailPacked
+open Rule30 Rule30.Two
+def rows : List String :=
+  [false,true].flatMap fun c => [0,1,4,64].flatMap fun x => [0,1,16,63].map fun y =>
+    let r := Duplex.bits c 4 4 x y
+    let mid := Packet.evolve r 40
+    let q := (Packet.evolve r 32).testBit 80
+    let e := (Packet.evolve r 72).testBit 0
+    s!"{r} {q.toNat} {(mid.testBit 68).toNat} {(mid.testBit 64).toNat} {e.toNat}"
+#eval IO.println (String.intercalate "\n" rows)
+def seed {m : Nat} (p : Ray.Table m) :=
+  String.mk ((Six.Rail.Packed.patch (Six.Log.input p ⟨0,0,0⟩)).map fun b => if b then '1' else '0')
+#eval IO.println (seed (m:=0) (fun _ => .halt))
+#eval IO.println (seed (m:=1) (fun q => if q=0 then .decX 0 1 else .halt))
+#eval IO.println (seed (m:=1) (fun q => if q=0 then .decY 0 1 else .halt))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=duplex_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+rows = []
+for credit in (False, True):
+    for x in (0, 1, 4, 64):
+        for y in (0, 1, 16, 63):
+            board = duplex.install(x, y, credit=credit, k=4, l=4)
+            v = board.read()
+            rows.append(f"{board.bits} {v.borrow} {v.report} {v.command} {v.rejected}")
+for p in ((("halt",),), (("decX", 0, 1), ("halt",)), (("decY", 0, 1), ("halt",))):
+    rows.append(rail.lane(rail.encode(p, rail.initial(p, RayState(0, 0, 0)))).data)
+if lean.stdout.splitlines() != rows:
+    raise AssertionError("two-counter handoff, input patch, or stored lane disagrees")
+print("Lean and Python agree on 32 two-counter boards and 3 stored input lanes")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""
