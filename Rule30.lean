@@ -313,6 +313,15 @@ import Rule30.DoubleTapePentRewriteChain
 import Rule30.DoubleTapeProbeSupplyClock
 import Rule30.DoubleTapePentRewriteReportCode
 import Rule30.DoubleRelayBlocksOnline
+import Rule30.CompassGrowthCounterRaceStrideReport
+import Rule30.DoubleTapePentDebitCausal
+import Rule30.DoubleTapeQuadLensGap
+import Rule30.DoubleTapePentRewriteWatchCode
+import Rule30.DoubleTapePentFlashArithmetic
+import Rule30.DoubleTapePentFlashDrive
+import Rule30.DoubleTapePentCarryCycle
+import Rule30.DoubleTapeRemoteEdit
+import Rule30.DoubleTapePentContact
 -- End noncyclic research
 
 import Rule30.Cascade

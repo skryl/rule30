@@ -1,4 +1,4 @@
-import Rule30.DoubleTapePentRewrite
+import Rule30.DoubleTapePentContact
 
 /-!
 The first 19-bit command is formed only after the station has
@@ -24,46 +24,15 @@ private theorem valid (b : Bool) : (Dense.cmd (code b)).Safe := by
   rw [codes,List.all_cons,Bool.and_eq_true] at e
   exact Dense.shielded e.1
 
-private def back (x : Row) : Row := fun j => x (j-1)
-
-private theorem shifted (x : Row) (b : Bool) (j : Int) :
-    short.turn (back x) j=(Dense.cmd (code b)).turn x j := by
-  change run (fun i => x (i-1)) 13 (j+13-18)=run x 13 (j+13-19)
-  rw [Recurrent.translate,show j+13-18-1=j+13-19 by omega]
-
 variable {x y z : Row} {q d b : Bool} {n : Nat}
 
 theorem restored (e : ∀ j< -1, x j=Dense.load (codes false) y j) (a : x (-1)=b) :
     LeftEq x (Dense.load (codes b) y) := by
-  let t := Dense.load [295808,140453,140453,140453] y
-  let z := (Dense.cmd (code false)).load t
-  obtain ⟨p,k⟩ := Routing.Op.ready (valid false) t
-  have src : Has z (-19) 19 123171 := p
-  have f : short.Present (back z) := by
-    intro i hi
-    change i<18 at hi
-    change (123171:Nat).testBit i=z (-18+i-1)
-    rw [show (-18:Int)+i-1= -19+i by omega]
-    exact src i (by omega)
-  have g : LeftEq (back z) (back x) := fun j hj => (e (j-1) (by omega)).symm
-  have w : (Dense.cmd (code b)).Present x := by
-    intro i hi
-    change i<19 at hi
-    change (code b).testBit i=x (-19+i)
-    by_cases v : i=18
-    · subst i
-      rw [show (-19:Int)+↑(18:Nat)= -1 by decide,a]
-      cases b <;> rfl
-    rw [e _ (by omega)]
-    exact Has.replace src (m:=18) (b:=code b) (by decide)
-      (by cases b <;> decide) i (by omega)
-  have r := Routing.Op.ready (valid b) t
-  intro i hi
-  apply Routing.Op.recover (valid b) (n:=(-i).toNat) w r.1 _ i (by omega) hi
-  intro j _ hj
-  have u := Routing.Op.shield protect f g j hj
-  rw [shifted z false,shifted x b] at u
-  exact u.symm.trans ((k j hj).trans (r.2 j hj).symm)
+  apply Contact.restored (q:=code false) (r:=code b)
+    (y:=Dense.load [295808,140453,140453,140453] y)
+    protect (valid false) (valid b) (by cases b <;> decide) e
+  rw [a]
+  cases b <;> rfl
 
 theorem pending.pins (d : Bool) (e : Pins x n y) :
     Pins (pending d x) (96+n) (pending d y) := by

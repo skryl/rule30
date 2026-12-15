@@ -77,6 +77,10 @@ pebbles follow this transfer and the subsequent growth.
 handle all input orders without pebbles. On Y > X the total doubles
 on successive passes. A one-site edit at any return changes silence
 to a first report sixteen ticks later. The walker is still external.
+[One inertial frame](COMPASS_GROWTH_COUNTER_RACE_STRIDE.md) replaces
+the walker with a fixed line and a single reader position. Site 7
+detects either the original stop or an injected extra Y, with no
+external timing required at the detector.
 
 ## Unbounded halting at a fixed site
 
@@ -231,6 +235,20 @@ through every subsequent write even as the distances grow.
 [The same final alarm](DOUBLE_TAPE_PENT_REWRITE_REPORT.md) applies
 to rewrites with gaps of at least 142 and passes of at most 9292
 ticks. Reversing a freshly written command preserves the schedule.
+[Read every returning control bit](DOUBLE_TAPE_PENT_REWRITE_WATCH.md)
+by selecting the detector size for a bound on the passes.
+[A live X result](DOUBLE_TAPE_PENT_DEBIT.md) writes the next Y
+command, and changing one actual X digit can reverse the report.
+[A periodic borrow test](DOUBLE_TAPE_PENT_CARRY.md) retains the
+effect of an intervention indefinitely through zero blocks.
+[Five-state readout within the pass](DOUBLE_TAPE_PENT_FLASH.md)
+observes any label before the packet returns.
+
+[A fixed 64-cell detector](DOUBLE_TAPE_REMOTE.md) now handles the
+final answer for **every finite list of rewrites**, without a gap
+or width bound. Only the total duration sets the distance to the
+receiver. It also works after reversing the Y command. The sequence
+and its duration must still be supplied.
 
 [A two-label controller per phase](DOUBLE_TAPE_THREE_SCHEDULE.md)
 accepts any nonempty repeating sequence of INC X, INC Y, DECJZ X

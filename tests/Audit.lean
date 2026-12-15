@@ -4738,6 +4738,70 @@ audit_batch {
 #print axioms Two.Feedback.Five.Watch.Fold.Blocks.exactSize
 #print axioms Two.Feedback.Five.Watch.Fold.Blocks.cost
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Stride.exact
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Stride.realizes
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Stride.ordinary
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Stride.correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Stride.live
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Stride.march
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Job.live
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Job.effect
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Job.pulse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Job.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Cut.last
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Cut.causal
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Cut.pulse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Lens.incompatible
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Lens.across
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Watch.report
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Watch.periodic
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Watch.resume
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Watch.changed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Watch.End.report
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Watch.End.output
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Watch.End.edited
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Watch.End.Patch.finite
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Flash.live
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Flash.specified
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Flash.observed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Flash.enough
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Flash.substitute
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Flash.ordinary
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Cycle.periodic
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Cycle.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Cycle.pulse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Cycle.word
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Cycle.commands
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Cycle.data
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Debit.Cycle.differences
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.Seen.sync
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.Seen.absent
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.west_match
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.west_absent
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.Terminal.stocked
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.Terminal.sound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.Terminal.first
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.Terminal.eventually
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.linear
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.before
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.Ready.done
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.first
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.detect
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.encoded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.output
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.live
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.effect
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.halt
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.iff_halt
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.one
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.change
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.change_hit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Remote.quiet
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Contact.restored
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
