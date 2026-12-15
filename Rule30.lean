@@ -401,3 +401,4 @@ import Rule30.CompassBellDuetVisit
 import Rule30.CompassSealScanResidue
 import Rule30.CompassSealControl
 import Rule30.ForwardDuet
+import Rule30.WatchHeadRelayLimit
