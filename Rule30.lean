@@ -399,3 +399,4 @@ import Rule30.TransitBellWrite
 import Rule30.CompassSentinelSchedule
 import Rule30.CompassBellDuetVisit
 import Rule30.CompassRibbonResidue
+import Rule30.CompassSealControl
