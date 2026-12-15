@@ -94,3 +94,34 @@ The exact threshold law for general suffixes concerns the nine-cell
 detector. The four-cell conclusion above uses the specific Relay
 timings. General intrinsic cyclic tag detection and Rule 30
 universality remain open.
+
+## Verification
+
+* [Valve](Rule30/ForwardLoomValve.lean) and
+  [Contact](Rule30/ForwardLoomContact.lean) prove physical countdown,
+  pulse rejection and renewal.
+* [Merge](Rule30/ForwardLoomMerge.lean),
+  [Threshold](Rule30/ForwardLoomThreshold.lean) and
+  [Live](Rule30/ForwardLoomLive.lean) prove the exact nine-cell
+  comparison, single-site coincidence, physical gap and repeated tests.
+* [Promotion](Rule30/ForwardLoomPromotion.lean),
+  [ValveRow](Rule30/ForwardLoomValveRow.lean) and
+  [ValvePulse](Rule30/ForwardLoomValvePulse.lean) prove the finite
+  encoder, unchanged upper prefix and four-cell statements.
+* [ValveDual](Rule30/ForwardLoomValveDual.lean) proves both readouts
+  on one row, both diagnostic exclusions and the timing alternatives
+  at exact coincidence and one contact later.
+
+~~~sh
+lake build Rule30.ForwardLoomValveDual
+make orbit_fast
+python3 forward_loom_valve.py --count 0
+python3 -m unittest discover -s tests -p test_forward_loom_valve.py
+~~~
+
+For m = 0 the [replay](forward_loom_valve.py) verifies 74 specified
+rejected pulses, with reports at 806 and 832 on the positive run.
+The standard deadline is 850. Changing the initial strip to close at
+806 gives a tie, while 817 allows the nine-cell report. Finite replay
+checks individual trajectories. The Lean theorems establish all-time
+exclusion and arbitrary lengths.

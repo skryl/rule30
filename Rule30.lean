@@ -495,3 +495,4 @@ import Rule30.CompassQueueFlareSwitchResult
 import Rule30.CompassBellApertureReuse
 import Rule30.CompassBellCrestRelay
 import Rule30.ForwardLoomValveDual
+import Rule30.HiddenTileDiagnostic

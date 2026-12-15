@@ -79,7 +79,10 @@ the distance. [A relay](HIDDEN_TILE_RELAY.md) reads successive stored
 bits under any suffix. Its tape is read-only. Seek qualification without
 knowing the contact time. A [half-adder](HIDDEN_TILE_ADDER.md) now
 feeds its sum into a later interaction with a third label. The circuit
-still has fixed depth.
+still has fixed depth. [Its stationary extension](HIDDEN_TILE_WATCH.md)
+recognizes a one written by an earlier generated one. Flipping the
+last source bit changes a unique mark into endless growth with no
+alarm. The only possible report time is still known from the length.
 
 **Comparing unbounded inputs.** [Shutter](FORWARD_LOOM_SHUTTER.md)
 compares two independently encoded counters. A fixed time word at one
