@@ -700,3 +700,4 @@ import Rule30.ForwardLoomStrikeApproach
 import Rule30.CompassQueueFlarePanelRange
 import Rule30.WatchHeadCanalSproutResult
 import Rule30.ForwardLoomRatioCut
+import Rule30.CompassBellCrestFiveSwitch
