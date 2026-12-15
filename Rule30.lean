@@ -546,3 +546,6 @@ import Rule30.CompassBellCrestDrift
 import Rule30.CompassQueueFlareGrowthDelay
 import Rule30.ForwardLoomEmptySignal
 import Rule30.SparseTagConstruction
+import Rule30.WatchHeadCanalPriorityDecision
+import Rule30.CompassQueueFlareGrowthTerminalLive
+import Rule30.ForwardLoomFeedTrial
