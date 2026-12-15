@@ -68,6 +68,16 @@
   .small-lab .preset svg{right:9px}
   .small-lab select{width:100%;max-width:100%;font-size:15px}
 }
+.flag-chart .flag-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.flag-chart .flag-grid button{display:grid;gap:4px;padding:8px 0;justify-items:center;border:1px solid var(--line);border-radius:6px}
+.flag-chart .flag-grid button[aria-pressed=false]:not(:hover){background:#101e29}
+.flag-chart .flag-grid button:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.flag-chart .flag-grid button span{font:11px var(--mono)}
+.flag-chart .flag-grid button b{font:600 21px var(--mono)}
+.flag-chart [data-flag-live]{font:600 18px var(--mono);color:var(--aqua);letter-spacing:3px}
+.flag-chart small{display:block;margin-bottom:12px}
+.flag-chart .row{row-gap:6px}
+.flag-chart .row button{padding:4px 8px}
 
 .lookup-table{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:15px}
 .lookup-table button{display:flex;align-items:center;justify-content:space-between;gap:4px;background:#1a2530;padding:8px 10px;font:13px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:6px}

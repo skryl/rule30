@@ -1,4 +1,7 @@
 export const titles={
+  qflag:["Can a program write its own alarm?",
+    "Starting with one bit, the queue writes 0110 at tick 170. Four cells carry the new data. Site 0 first misses a high at 1,169. Change any of those four bits to keep the clock in phase.",
+    "Try any four bits as a replacement at tick 170. ZERO and RULE change the initial row instead. H1 or H2 tests a later high."],
   qduo:["Can the program stop its own oscillator?",
     "On input 1 the program writes a zero and then consumes it. Watch the queue empty at tick 114. The first 000 down site 0 follows at 714. Switch to 11 to keep writing and keep the clock running forever.",
     "Choose 0, 1, 01 or 11. Select a single-cell edit to compare a separate run, or click an input to reset."],
@@ -23,6 +26,14 @@ export const titles={
 };
 
 export const notes={
+  qflag:["What makes a generated word matter?",
+    "The first rule appends 0110 on a one. The three other rules append nothing. At tick 170 the output is at sites 201, 200, 198 and 195 in tape order. The header already contained 0110 elsewhere at startup.",
+    "All 16 replacement tests share the initial row. Only the natural word sends the signal. In separate copies, changing either high at tick 182 also blocks it. The clock listener checks every tick from startup.",
+    "Both inputs show 0110 at the same moving taps at tick 112. Changing site 40 at startup even preserves the reading at 170 and prevents the alarm. The surrounding cells matter. This short program still leaves open how to deliver the word after arbitrary computation.",
+    "WATCH_HEAD_CANAL_CHIME",
+    ["WatchHeadCanalChimeResult","Chime.issue",26],
+    ["WatchHeadCanalChimeResult","Chime.writes",40],
+    ["WatchHeadCanalChimeControls","Chime.controls",62]],
   qneedle:["Write a pair, consume both bits",
     "Three pins select all seven tapes up to two bits. On a one, slot 0 appends 01 and slot 1 marks the head. On 10 the queue goes from 10 to 001, 01 and finally 1. The second pass through slot 1 finds a one written by slot 0.",
     "On input 1 the head is zero at tick 42 even though its tap reads one. The source guide accounts for that complement. The program keeps writing and never reaches the target. A diagnostic flip of that high makes the clock break at 649.",
@@ -103,6 +114,10 @@ export const notes={
 };
 
 export const steps={
+  qflag:[["0110",0,"Input and rule","Start"],["0110",112,"An early copy","Early"],
+    ["0110",170,"The generated word","Write"],["0110",182,"Reread 110","Head"],
+    ["0110",1169,"Clock breaks","Low"],["0100",1169,"Replace a one","Edit"],
+    ["RULE",170,"Same bits, quiet clock","Rule"],["ZERO",112,"A misleading copy","Zero"]],
   qneedle:[["10",0,"Write 01","Start"],
     ["10",82,"First miss","Miss"],
     ["10",94,"Consume the new zero","New"],
@@ -151,6 +166,19 @@ export const steps={
 
 export function results(rev,run){
   return [
+    ["Write a four-bit signal at runtime",[
+      ["Four taps carry the generated 0110","At tick 170 the new word occupies sites 201, 200, 198 and 195 in tape order.",["WatchHeadCanalChime","Chime.written",rev,60],run("qflag",170)],
+      ["All fifteen alternatives stay quiet","Only the original 0110 sends a signal when those four cells are varied on the same background.",["WatchHeadCanalChimeResult","Chime.writes",rev,40],run("qflag",1169,"0100")],
+      ["The same four digits in a different context","Changing a program bit leaves the four taps intact at tick 170 and still suppresses the break.",["WatchHeadCanalChimeControls","Chime.controls",rev,62],run("qflag",170,"RULE")],
+      ["Carry the signal across repeated stations","The receiver packet travels another 41 sites in 129 ticks per station.",["WatchHeadCanalChime","Chime.first",rev,77],run("qflag",1168)],
+    ]],
+    ["Local tests for different programs",[
+      ["Change the rule with one literal switch","One program bit and two tape bits select eight runs. The fixed oscillator signals exhaustion on each positive run.",["CompassBellApertureSevenSoundPortLogic","Logic.readout",rev,11]],
+      ["Fifteen tapes on a single detector","A 40-cell patch supports every input of length at most three. The two-slot program marks a one in its second slot.",["WatchHeadCanalSpindleResult","Spindle.result",rev,12]],
+      ["Four readings identify an empty register","Two pairs of readings at site 0 catch every empty return. The same delays work across all instruction tables that fit this register.",["HiddenTileIvyFifoLanding","Fifo.fixedProgram",rev,37]],
+      ["One extra bit isolates the transition","A fifth sample distinguishes the first empty return from all later ones. The initial empty tape never makes the transition.",["HiddenTileIvyFifoLanding","Loaded.fresh",rev,25]],
+      ["One fixed test across arbitrary waits","A generated one follows 2n+2 zeros. Five sample positions detect exhaustion across this family. The control cycle stores the wait.",["HiddenTileIvyGapLanding","Loaded.fixed",rev,31]],
+    ]],
     ["Two small programs on the same vertical alarm",[
       ["Read an empty tape from site zero","Three consecutive zeros appear exactly when the queue empties on the four inputs. Two initial pins select the tape.",["CompassBellApertureSevenSoundPortSenders","Vertical.exhaustion",rev,24],run("qduo",714)],
       ["Wait for a freshly written zero","The first command writes 0. Editing the new head at tick 66 or the empty delimiter at tick 114 separately keeps the clock quiet forever.",["CompassBellApertureSevenSoundPortDuo","Duo.slow",rev,63],run("qduo",66)],

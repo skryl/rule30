@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,692);
+  assert.equal(titles.size,701);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -922,6 +922,21 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     assert.equal(a.signal.port.reads[a.edit[0]/11].v^2,b.signal.port.reads.at(a.edit[0]/11).operand);
   }
   for(const word of ["0","1","01011","1".repeat(40)])replayStorage({mode:"qfree",word});
+  const flags=Array.from({length:16},(_,j)=>j.toString(2).padStart(4,"0"));
+  for(const word of [...flags,"ZERO","RULE","H1","H2"]){
+    const a=replayStorage({mode:"qflag",word}),v=a.signal.receiver.flag;
+    assert.equal(v.before,word==="ZERO"?"1011":"0110");
+    assert.equal(a.signal.first,word==="0110"?1169:null);
+    assert.equal(v.lock===null,word==="0110");
+    assert.equal(a.read(1169,-3,4),word==="0110"?"0010":"0011");
+    if(flags.includes(word)){
+      const bits=[...a.read(170,194,9)].map(Number);
+      [7,6,4,1].forEach((index,j)=>bits[index]=Number(word[j]));
+      for(let i=1;i<8;i++)
+        assert.equal(a.cell(171,194+i),bits[i-1]^(bits[i]|bits[i+1]));
+    }
+  }
+  for(const word of ["000","01100","abcd"])assert.throws(()=>storageRun(null,{mode:"qflag",word}));
   for(const [mode,answers] of Object.entries({
     qduo:{"0":207,"1":714,"01":null,"11":null},
     qneedle:{"-":null,"0":null,"1":null,"00":null,"01":311,"10":1065,"11":493},

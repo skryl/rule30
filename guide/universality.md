@@ -18,6 +18,7 @@ a different part of the problem.
 
 | What to try | What it establishes |
 | --- | --- |
+| [Deliver a runtime write](https://rule30.computer/#circuits?demo=growth&mode=qflag&t=170) | The [generated 0110](../WATCH_HEAD_CANAL_CHIME.md) reaches a stationary clock. Try all 16 values at four real data cells. Turning off a rule bit makes the identical four readings insufficient. |
 | [Catch a generated one](https://rule30.computer/#circuits?demo=growth&mode=qneedle&t=118) | [Needle](../WATCH_HEAD_CANAL_NEEDLE.md) checks for a one in slot 1. All seven inputs through length two share the same 51-cell layout. A first visit can miss before a later generated head triggers the alarm. |
 | [Consume a generated zero](https://rule30.computer/#circuits?demo=growth&mode=qduo&t=66) | [Duo](../COMPASS_BELL_SEVEN_SOUND_DUO.md) reports exhaustion. The same site-0 detector works on four inputs to a different program. Both direct installations use literal switches without a command schedule. |
 | [Break at site 0](https://rule30.computer/#circuits?demo=growth&mode=qport&t=3431) | Switch to **Quiet forever** to restore one distant bit. Every cycle then ends in 001. The changed run ends a cycle in 000 for the first time at tick 3,431. |
@@ -31,7 +32,16 @@ approach. A tag step updates the complete two-cell register once per
 turn. A [compressed unary queue](../HIDDEN_TILE_IVY_LITERAL.md)
 can grow with the program length, but the program phase supplies
 much of its state. A fixed program still needs unbounded independent
-storage.
+storage on this route. The [general Queue](../COMPASS_QUEUE.md) already
+supports arbitrary binary tapes. Its challenge is letting only real
+commands trigger a physical alarm. [Chorus](../COMPASS_BELL_SEVEN_SOUND_CHORUS.md)
+shows how a generated bit can drive a short oscillator and why a
+reader still has to pick out its launch.
+
+Each logical step consumes a head, and only a one appends the selected
+word. Command times vary. [Sync](../WATCH_HEAD_CANAL_SYNC.md) uses
+a 26-tick sampling grid so commands always fall at the same phase
+of a 13-tick clock. The clock visits that phase between commands too.
 
 [An arbitrarily long suffix](../QUICK_STOP_SHELF.md) can sustain an
 infinite computation while the output is already settled. Three

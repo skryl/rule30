@@ -1,3 +1,4 @@
+import {flagChart,displayFlag} from "./halt-flag.mjs";
 // Compare three ways to install a four-site test. The source interpreter
 // below annotates the orbit. Neither scanning loop asks for a command time.
 import {row} from "./engine.mjs";
@@ -282,7 +283,7 @@ function verticalReads(scope,s,t,bits){
 
 export function columnPanel(s){
   const {site=2,bits,lag=11}=s.signal.column;
-  const plot=s.signal.receiver?.direct?directChart(s):s.signal.receiver?portChart(s.signal.receiver,s.edit,s.flip):
+  const plot=s.signal.receiver?.flag?flagChart(s):s.signal.receiver?.direct?directChart(s):s.signal.receiver?portChart(s.signal.receiver,s.edit,s.flip):
     s.signal.board?boardChart(s.signal.board):s.signal.span?spanChart(s.signal.span):"";
   const scope=bits?`<div class="station-scope">
       <div><h3>Fixed camera · site ${site}</h3>
@@ -380,6 +381,7 @@ function displayScope(panel,s,t){
   if(s.signal.receiver){
     verticalReads(scope,s,t,bits);
     if(s.signal.receiver.direct)displayDirect(panel,s,t);
+    if(s.signal.receiver.flag)displayFlag(panel,s,t);
     const {reads}=s.signal.receiver,v=reads.findLast(a=>a.t<=t);
     if(v){
       const before=t===v.t&&v.raw!==v.word;

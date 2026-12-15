@@ -10,7 +10,7 @@ import * as canals from "./halt-canal-notes.mjs";
 import * as registers from "./halt-register-notes.mjs";
 import * as live from "./halt-live-notes.mjs";
 import {titles,notes,steps,results} from "./halt-line-notes.mjs";
-export const haltRevision="33e55a4fbc161cd9531750d37560add012d45bbc";
+export const haltRevision="223b94655b55a31cb51bf693d5282bdc0c2d5c1b";
 
 export const haltTitles={
   ...retry.titles, ...autonomous.titles, ...oscillators.titles, ...feedback.titles, ...reading.titles, ...trials.titles, ...receivers.titles, ...contacts.titles, ...canals.titles, ...registers.titles, ...live.titles, ...titles,

@@ -35,10 +35,21 @@ export function packedOrbit(seed, end, min, max, flips) {
   // In the moving frame an occupied cell can only move toward lower
   // indices. Reserve room for later edits even in a currently blank area.
   const changes=[...(flips?.keys()??[])].filter(t=>0<=t&&t<end).sort((a,b)=>a-b);
+  // A diagnostic can substitute a whole field after one sample.
+  // Both the scalar and SIMD paths must apply it before the same step.
+  const patches=new Map();
   for(const t of changes){
-    const i=flips.get(t)-origin-t;
-    if(i<0||i>=width-2*t)throw Error("Flip outside the computed cone.");
-    active=Math.max(active,(i>>>5)+1);
+    const sites=flips.get(t),indices=[];
+    for(const x of Array.isArray(sites)?sites:[sites]){
+      const i=x-origin-t;
+      if(!Number.isInteger(i)||i<0||i>=width-2*t)throw Error("Flip outside the computed cone.");
+      active=Math.max(active,(i>>>5)+1);
+      indices.push(i);
+    }
+    patches.set(t,indices);
+  }
+  function patch(t){
+    for(const i of patches.get(t))data[i>>>5]^=1<<(i&31);
   }
   // Blank words on the right never enter a snapshot. On long sparse
   // flights use the actual stored width to keep seeks responsive.
@@ -46,12 +57,7 @@ export function packedOrbit(seed, end, min, max, flips) {
   function advance(t) {
     // Move the row origin one site right. Compute left to right so the
     // word to the right still belongs to the previous tick.
-    const flip = flips?.get(t-1);
-    if(flip!==undefined) {
-      const i = flip-origin-(t-1);
-      if(i<0 || i>=width-2*(t-1))throw Error("Flip outside the computed cone.");
-      data[i>>>5] ^= 1 << (i&31);
-    }
+    if(patches.size&&patches.has(t-1))patch(t-1);
     const length = Math.min(active,words(t));
     for (let i=0; i<length; i++) {
       const a = data[i], b = data[i+1] ?? 0;
@@ -70,8 +76,7 @@ export function packedOrbit(seed, end, min, max, flips) {
       if(u<current)continue;
       if(u>=t)break;
       kernel.right(data.byteOffset,width-2*current,active,u-current);
-      const i=flips.get(u)-origin-u;
-      data[i>>>5]^=1<<(i&31);
+      patch(u);
       current=u;
     }
     kernel.right(data.byteOffset,width-2*current,active,t-current);

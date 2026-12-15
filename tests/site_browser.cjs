@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),19);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,300);
+    assert.equal(count,301);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -112,7 +112,7 @@ async function run() {
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),218);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),219);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -492,7 +492,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),218);
+    assert.equal(await page.locator("#c-mode option").count(),219);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -578,6 +578,12 @@ async function run() {
     await click('[data-direct-edit="1"]');await time(714);await at("[data-port-four]","0011");
     await click('[data-tape="0"]');await time(207);await at("[data-column-state]","First 000 at 207");
     await click('[data-tape="11"]');await time(714);await at("[data-port-four]","0011");
+    await selectProgram("qflag",170,"0110");
+    await at("[data-flag-live]","0110");
+    await click('[data-flag-bit="2"]');await time(1169);await at("[data-port-four]","0011");
+    await click('[data-flag-bit="2"]');await at("[data-column-state]","First 000 at 1169");
+    await click('[data-flag-choice="RULE"]');await at("[data-port-four]","0011");
+    await setTick(170);await at("[data-flag-live]","0110");
     await selectProgram("qport",3431,"0010");
     await at("[data-column-state]","First 000 at 3431");
     await at("[data-port-two]","00");await at("[data-port-three]","000");

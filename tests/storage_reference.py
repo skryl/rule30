@@ -136,6 +136,10 @@ def expected(mode, word, state):
         if word.startswith("LIVE"):
             return install(SEED)
         return encode(word)
+    if mode == "qflag":
+        from compass_bell_aperture_seven_sound_port import SLAB
+        data = 0x1AF8786329C ^ {"ZERO": 1 << 32, "RULE": 1 << 39}.get(word, 0)
+        return Row(f"{data:041b}"[::-1], 1, f"{SLAB:0533b}")
     if mode in ("qduo", "qneedle"):
         from compass_bell_aperture_seven_sound_port import SLAB
         from compass_bell_aperture_seven_sound_duo import payload
@@ -1059,6 +1063,12 @@ for trace in json.load(sys.stdin):
         continue
     edit = tuple(trace["edit"]) if trace["flip"] else None
     changes = []
+    if mode == "qflag":
+        if word in ("H1", "H2"):
+            changes = [(182, 212 if word == "H1" else 210)]
+        elif word not in ("ZERO", "RULE"):
+            changes = [(170, x) for x, a, b in zip((201, 200, 198, 195), "0110", word, strict=True)
+                       if a != b]
     if mode == "qrestore":
         from watch_head_canal_runway_double import TRIALS
         from watch_head_canal_runway_full import Q

@@ -1200,3 +1200,6 @@ import Rule30.WatchHeadCanalChimeResult
 import Rule30.HiddenTileIvyCurtain
 import Rule30.ForwardLoomOrchardResult
 import Rule30.QuickStopFreeLookQueue
+import Rule30.CompassBellCrestTempoFieldCarryClaveSiren
+import Rule30.CompassBellApertureSevenSoundPortChorus
+import Rule30.HiddenTileIvyBudIsolate

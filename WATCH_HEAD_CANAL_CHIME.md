@@ -1,5 +1,9 @@
 # A Queue write of 0110 reaches the period-13 oscillator
 
+[Watch the write](https://rule30.computer/#circuits?demo=growth&mode=qflag&t=170) ·
+[See the first loss](https://rule30.computer/#circuits?demo=growth&mode=qflag&t=1169) ·
+[Change the rule](https://rule30.computer/#circuits?demo=growth&mode=qflag&word=RULE&t=170)
+
 On this fixed 41-bit installation the marked Queue command appends
 0110. At tick 170 the four generated data cells actually hold
 0110. The first lost return of site 0 occurs at tick 1169. Changing

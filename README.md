@@ -30,6 +30,23 @@ change. To trigger a stationary oscillator, a genuine write has to
 reach its input, and the clock must stay on time at **every** tick
 of any run without such a write.
 
+**[Watch the program write 0110](https://rule30.computer/#circuits?demo=growth&mode=qflag&t=170).**
+On the [41-bit sender](WATCH_HEAD_CANAL_CHIME.md), the first command
+puts the four output bits at sites 201, 200, 198 and 195. Site 0
+[misses its high at 1,169](https://rule30.computer/#circuits?demo=growth&mode=qflag&t=1169).
+Change any combination of those four cells at tick 170. All 15 other
+words keep the oscillator in phase forever. Try
+[turning off a rule bit](https://rule30.computer/#circuits?demo=growth&mode=qflag&word=RULE&t=170)
+to preserve that same `0110` and suppress the alarm. The surrounding
+cells matter. This program writes the word on its first step.
+
+The [general Siren experiment](COMPASS_BELL_SEVEN_SOUND_CHORUS.md)
+can feed a real generated bit to a 13-tick receiver for every marked
+program. An external reader still has to choose the correct launch.
+Even the entire moving half-row at that launch can appear earlier
+at a false one. [Clave](TEMPO_FIELD_CARRY_CLAVE.md) gives a fixed
+oscillator and an actual Siren flag for a restricted growing program.
+
 [Logic](COMPASS_BELL_SEVEN_SOUND_LOGIC.md) connects one program switch
 and two independent input switches to the same oscillator. With tape
 `11`, changing just the program bit switches from a first break at 831
