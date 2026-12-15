@@ -2,7 +2,10 @@ from itertools import product
 from unittest import TestCase
 
 from double_counter import CLOCK, MARKER, State
-from double_relay import (HEAD, LARGE, PAIR, PROGRAM, amount, command, decode,
+from double_relay import (CARRY, HEAD, LARGE, PAIR, PROGRAM, RETURNED,
+                          Carry, amount, amount_b, carry_command, carry_decode,
+                          carry_install, carry_replay, carry_state, carry_trial,
+                          command, decode,
                           family_decode, family_install, family_replay,
                           family_state, family_trial, identify, install,
                           pair_decode, pair_install, pair_replay, pair_state,
@@ -207,3 +210,79 @@ class DoubleRelayTest(TestCase):
             self.assertEqual(out.amounts[1:], tuple(decoded))
             self.assertEqual(out.amounts, (1+a, 1+a-r, 1+a-r-s))
             self.assertEqual(out.reports, (1, 1+2*(1+a == r), 2*(1+a == r+s)))
+
+    def test_carry_branch(self):
+        x, y = carry_install(0), carry_install(1)
+        self.assertEqual((x.start, x.left, x.right), (y.start, y.left, y.right))
+        self.assertEqual([x.start+k for k, (p, q) in
+                          enumerate(zip(x.data, y.data, strict=True)) if p != q], [18])
+        self.assertEqual(int(cone(x, -256, -128)[::-1], 2), CARRY)
+        self.assertEqual(carry_state(0, 2), Carry(State(14, -1, 0, 0), True))
+        self.assertEqual(carry_state(1, 2), Carry(State(14, -1, 0, 0), False))
+        self.assertEqual(carry_trial(0).amounts, ((0, 1), (0, 0), (-1, 0), (0, -1), (-1, -2)))
+        self.assertEqual(carry_trial(1).amounts, ((0, 2), (0, 1), (-1, 0), (-2, -1), (-3, -1)))
+        for a in (0, 1):
+            path = carry_replay(a, -32, 66)
+            self.assertEqual([(r.date, r.report) for r in path if r.report],
+                             [(0, 1), (1, 1), (2, 2)] if a else [(0, 1), (1, 3), (2, 2), (3, 1)])
+            self.assertEqual([r.spend_b for r in path[32:36]], [0, 1, 2*a-1, 1])
+            self.assertEqual([r.spend_c for r in path[32:36]], [1, a, 1, 1-a])
+            for date in (-10**32, *range(-33, 36), 10**32):
+                self.assertEqual(carry_command(carry_state(a, date)), carry_state(a, date+1))
+            for date in (-3, 0, 1, 2, 3, 4, 5, 12):
+                row = carry_install(a, date)
+                self.assertEqual(carry_decode(row), carry_state(a, date))
+                nxt = carry_install(a, date+1)
+                lo = min(row.start-64, nxt.start)-155
+                stop = 172+64*date
+                _, (observed,) = sample(row, [(64, lo, stop-lo)])
+                self.assertEqual(observed, cone(nxt, lo, stop))
+        self.assertEqual(carry_replay(0, 0, 6, "python"), carry_replay(0, 0, 6))
+
+    def test_carry_event(self):
+        self.assertEqual(RETURNED, MARKER+"01101")
+        windows = [(t, 0, 14) for t in range(1025)]
+        for a, flip in product((0, 1), (None, (65, 9))):
+            _, data = sample(carry_install(a), windows, flip=flip)
+            self.assertEqual([i for i, raw in enumerate(data) if raw == RETURNED],
+                             [192] if a == 0 and flip is None else [])
+        _, data = sample(carry_install(0, -32), [(t, 0, 14) for t in range(2451)])
+        self.assertEqual([k for k, raw in enumerate(data) if raw == RETURNED], [2048+192])
+
+    def test_carry_interventions_scalar(self):
+        def step(cells):
+            return [p ^ (q | u) for p, q, u in zip(cells, cells[1:], cells[2:])]
+
+        def read(cells, start):
+            raw = "".join(map(str, cells[start:start+76]))
+            return amount_b(raw), amount(raw, pair=True)
+
+        for a, (s, u) in product((0, 1), ((0, 0), (0, 1), (1, 0))):
+            cells = list(map(int, cone(carry_install(a), -256, 332)))
+            values = [read(cells, 256)]
+            for t in range(1, 257):
+                cells = step(cells)
+                j = 256-t
+                if t == 65:
+                    self.assertEqual(cells[j+9], a)
+                    cells[j+9] = s
+                if t == 193 and s == 0:
+                    self.assertEqual(cells[j+9], 1-a)
+                    cells[j+9] = u
+                if t == 128:
+                    self.assertEqual((cells[j+20], cells[j+26]), (s, 1-s))
+                    for site in (20, 26):
+                        other = cells.copy()
+                        other[j+site] ^= 1
+                        self.assertEqual(read(other, j), read(cells, j))
+                        for _ in range(64):
+                            other = step(other)
+                        self.assertEqual(read(other, j-64)[0], -2*(1-s))
+                if t % 64 == 0:
+                    values.append(read(cells, j))
+                else:
+                    self.assertNotEqual("".join(map(str, cells[j:j+9])), MARKER)
+            out = carry_trial(a, s, u)
+            self.assertEqual(tuple(values), out.amounts)
+            self.assertEqual(values[2:], [(-1, a-s), (-2*s, a-s-1), (-2*s-1, a-s-1-u)])
+            self.assertEqual(out.fourth, u)

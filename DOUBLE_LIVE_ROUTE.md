@@ -13,7 +13,7 @@ row encodes these input pulses using the common Live construction. The
 right half is arbitrary. Each finite job uses the same alternating left
 tail and blank right tail.
 
-`DoubleLiveRouteGate.event` (in namespace `Double.Live.Route` as `event`)
+`Route.event` in `DoubleLiveRouteGate.lean`
 proves that the literal 129-site word on sites −126 through 2 occurs
 exactly on tick 59 of slots starting the sequence **11, 00, 1\***. The
 last C bead is immaterial. The decisive sites are −126, −64, −62, 0 and
@@ -68,11 +68,28 @@ This gives an exact guarded exit on a shared countdown. The program
 entries still come from the input. These results alone do not return
 the exit to a new independent comparison on updated registers.
 
+## Reading finite control from the row
+
+The switched layout leaves the C bead at slot 9n+5 completely free.
+`Clock.free` proves that arbitrary values there cannot introduce or
+erase a match. `DoubleLiveRoutePhase.lean` uses this space for a local
+phase label. For m+1 states, each record occupies m+5 depths. A pair
+of ones marks its start and a single isolated one records the phase
+at the start of the preceding record.
+
+`Clock.phase_at` recovers the current phase from the next complete
+record and the transition table. It works for merging transitions as
+well as cycles. `Clock.phase_local` proves that only the present row
+from site −(1152(m+5)+379) through 0 matters. This bound is independent
+of both registers. Extending the C stream by two records suffices.
+The marker carries finite control and never carries the outcome of
+comparing the registers.
+
 ## Verification
 
 ```sh
-lake build Rule30.DoubleLiveRouteSwitched
-python3 -m unittest discover -s tests -p test_double_live_route.py
+lake build Rule30.DoubleLiveRoutePhase
+python3 -m unittest discover -s tests -p 'test_double_live_route*.py'
 ```
 
 `double_live_route.py` imports the same literal detector as

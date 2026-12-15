@@ -12,6 +12,8 @@ HEAD = 0x804E37C831FD28277AAAAAAB0A7
 PROGRAM = 0x4C3E6A65EDF35DF0829E0E8A532700AE
 LARGE = 0x4C3E6A65EDF35DF09E093293D9CBC913
 PAIR = 0x1B1EAFA5F5D99D5D98EF27D75F2C4344
+CARRY = 0x9375F4B0C6AC674E88DCC156067FF7E2
+RETURNED = f"{0x2CA7:014b}"[::-1]
 
 
 def _bit(x):
@@ -279,21 +281,15 @@ def pair_replay(bit, start=0, commands=3, backend="auto"):
     return _replay(_bit(bit), start, commands, backend, pair=True)
 
 
-def _replay(m, start, commands, backend, *, pair):
-    if commands < 0:
-        raise ValueError("expected a nonnegative command count")
-    setup = pair_install if pair else family_install
-    registers = pair_state if pair else family_state
-    x = setup(m, start, backend)
-    bit = int(m != 0)
-    width = 90 if pair else 98
+def _samples(x, start, commands, backend, width):
+    """One continuous orbit for every command wire and marker tick."""
     windows = []
     for k in range(commands+1):
         t, i = TICKS*k, start+k
         e = 107 + TICKS*i
         j = e-27
         d = delay((-i) % 16, 0)
-        windows += [(t, 0, 57), (t, e+1-width, width), (t+1, 9, 1),
+        windows += [(t, 0, 76), (t, e+1-width, width), (t+1, 9, 1),
                     (t+d, j+d, 1), (t+63, j+65, 2)]
         windows += [(t+u, 0, 11) for u in range(1, TICKS)]
     ordered = sorted(range(len(windows)), key=lambda k: windows[k][0])
@@ -302,11 +298,24 @@ def _replay(m, start, commands, backend, *, pair):
     for index, cells in zip(ordered, data, strict=True):
         raw[index] = cells
     cells = iter(raw)
+    for k in range(commands+1):
+        fixed, strip, gate, moving_q, inputs = (next(cells) for _ in range(5))
+        if any(read_flags(next(cells)) for _ in range(1, TICKS)):
+            raise AssertionError(("intermediate marker", start+k))
+        yield start+k, fixed, strip, gate, moving_q, inputs
+
+
+def _replay(m, start, commands, backend, *, pair):
+    if commands < 0:
+        raise ValueError("expected a nonnegative command count")
+    setup = pair_install if pair else family_install
+    registers = pair_state if pair else family_state
+    x = setup(m, start, backend)
+    bit = int(m != 0)
+    width = 90 if pair else 98
     records = []
     q = registers(m, start)
-    for k in range(commands+1):
-        i = start+k
-        fixed, strip, gate, moving_q, inputs = (next(cells) for _ in range(5))
+    for i, fixed, strip, gate, moving_q, inputs in _samples(x, start, commands, backend, width):
         if identify(107+TICKS*i, strip, pair=pair) != (bit, i) or registers(m, i) != q:
             raise AssertionError(("history", i))
         invert = pair and i < 0 and not bit
@@ -314,7 +323,7 @@ def _replay(m, start, commands, backend, *, pair):
         if int(strip[-28:][::-1], 2) != port or int(strip[-27]) != q.b % 2:
             raise AssertionError(("moving controller", i))
         report = read_flags(fixed)
-        if report != q.tag() or any(read_flags(next(cells)) for _ in range(1, TICKS)):
+        if report != q.tag():
             raise AssertionError(("marker", i))
         if i in (0, 1, 2):
             _station(fixed, q, _extra(m), pair=pair)
@@ -330,22 +339,172 @@ def _replay(m, start, commands, backend, *, pair):
     return records
 
 
+class Carry(NamedTuple):
+    registers: State
+    memory: bool
+
+
+def carry_command(config):
+    """A saved joint zero adds two to B's ordinary result."""
+    q, memory = config
+    nxt = command(q)
+    return Carry(State(nxt.a, nxt.b+2*memory, nxt.c, 0), q.b == q.c == 0)
+
+
+def carry_state(bit, date):
+    """Signed history with a return to B zero on the unit input."""
+    a = _bit(bit)
+    q = pair_state(a, date)
+    if date >= 3 and not a:
+        q = State(q.a, q.b+2, q.c-(date >= 4), 0)
+    return Carry(q, date == 2 and not a)
+
+
+def carry_install(bit, date=0, backend="auto"):
+    """Append the 128 carry-program cells below the unit/two-unit pair."""
+    head = HEAD + (1 << 10) + ((1-_bit(bit)) << 18)
+    word = (head << 256) | (PAIR << 128) | CARRY
+    return _from_terminal(sweep(word, 256), date-4, backend)
+
+
+def amount_b(raw):
+    """Stationary B decoder, valid at dates 0 through 4."""
+    if raw[9] == "0" and (raw[8] == "0" or raw[27] == "0"):
+        return 0
+    if raw[17] == raw[27] == "0":
+        return -2
+    return -3 if raw[75] == "1" else -1
+
+
+def stored(raw):
+    return read_flags(raw) == 2 and raw[26] == "1"
+
+
+def carry_decode(row):
+    """The live stationary amounts replace the suffix decoder at the station."""
+    a, i = _identify_row(row, True)
+    q = carry_state(a, i).registers
+    raw = cone(row, 0, 76)
+    if 0 <= i <= 4:
+        q = State(q.a, amount_b(raw), amount(raw, pair=True), 0)
+    return Carry(q, stored(raw))
+
+
+def carry_replay(bit, start=0, commands=4, backend="auto"):
+    """Replay the complete carry orbit. A negative B debit means increment."""
+    if commands < 0:
+        raise ValueError("expected a nonnegative command count")
+    x = carry_install(bit, start, backend)
+    records = []
+    current = carry_state(bit, start)
+    for i, fixed, strip, gate, moving_q, inputs in _samples(x, start, commands, backend, 90):
+        q, memory = current
+        if identify(107+TICKS*i, strip, pair=True) != (bit, i) or carry_state(bit, i) != current:
+            raise AssertionError(("history", i))
+        upper = state(1, i)
+        port = State(upper.a, upper.b, upper.c if upper.b else 0, 0).port()
+        if int(strip[-28:][::-1], 2) != port or int(strip[-27]) != q.b % 2:
+            raise AssertionError(("moving controller", i))
+        report = read_flags(fixed)
+        if report != q.tag() or stored(fixed) != memory:
+            raise AssertionError(("marker or memory", i))
+        if fixed.startswith(RETURNED) != (q.b == 0 and q.c < 0):
+            raise AssertionError(("return detector", i))
+        if 0 <= i <= 4:
+            if (amount_b(fixed), amount(fixed, pair=True)) != (q.b, q.c):
+                raise AssertionError(("live registers", i))
+            parity = int(fixed[18])
+        else:
+            parity = int(moving_q) ^ (1-bit)
+        if parity != q.c % 2:
+            raise AssertionError(("C parity", i))
+        b = int("1" in inputs)-2*stored(fixed)
+        c = int(gate if report & 1 else strip[-27])
+        nxt = carry_command(current)
+        if (q.b-b, q.c-c) != (nxt.registers.b, nxt.registers.c):
+            raise AssertionError(("debit wires", i))
+        if nxt.memory != bool(report and gate == "0"):
+            raise AssertionError(("control write", i))
+        records.append(Record(i, q, report, b, c))
+        current = nxt
+    return records
+
+
+class CarryTrial(NamedTuple):
+    second: int
+    fourth: int
+    amounts: tuple
+    reports: tuple
+
+
+def carry_trial(bit, second=None, fourth=None, backend="auto"):
+    """Set the tick-65 answer and optionally the enabled tick-193 answer.
+
+    Independently check the two single-cell control flips at tick 128.
+    The fourth debit is zero when B has stayed negative, even if the
+    unqualified gate site is high.
+    """
+    x = carry_install(bit, backend=backend)
+    s = bit if second is None else _bit(second)
+    u = (1-bit) if fourth is None else _bit(fourth)
+    levels = (1, s, None, None if s else u)
+    amounts, reports = [], []
+    for i in range(5):
+        raw = cone(x, 0, 76)
+        pair = amount_b(raw), amount(raw, pair=True)
+        amounts.append(pair)
+        q = State((-i) % 16, *pair, 0)
+        if read_flags(raw) != q.tag() or carry_decode(x).registers != q:
+            raise AssertionError(("station reading", i))
+        reports.append(q.tag())
+        if i == 4:
+            break
+        if i == 2:
+            if (x[20], x[26]) != (s, 1-s):
+                raise AssertionError("wrong carry pair")
+            for j in (20, 26):
+                _, (changed,) = sample(x, [(64, 0, 76)], backend, flip=(0, j))
+                if amount_b(changed) != -2*(1-s):
+                    raise AssertionError(("carry flip", j))
+        gate = x[8] ^ (x[9] | x[10])
+        level = levels[i]
+        flip = (1, 9) if level is not None and gate != level else None
+        lo, stop = -512+64*(i+1), 108+64*(i+1)
+        windows = [(1, 9, 1)] + [(t, 0, 11) for t in range(1, TICKS)]
+        windows.append((TICKS, lo, stop-lo))
+        _, data = sample(x, windows, backend, flip=flip)
+        if int(data[0]) != gate or any(map(read_flags, data[1:-1])):
+            raise AssertionError(("gate or marker", i))
+        if (i == 1 and gate != bit) or (i == 3 and gate != (s or 1-bit)):
+            raise AssertionError(("unexpected control level", i))
+        x = Row(data[-1], lo)
+    expected = [(0, 1+bit), (0, bit), (-1, bit-s), (-2*s, bit-s-1),
+                (-2*s-1, bit-s-1-(not s and u))]
+    if amounts != expected:
+        raise AssertionError((amounts, expected))
+    if cone(x, -256, 0) != cone(CLOCK, -256, 0) or raw[:2] != "11":
+        raise AssertionError("terminal clock disagrees")
+    return CarryTrial(s, int(not s and u), tuple(amounts), tuple(reports))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("m", nargs="?", type=int, default=1, help="C is 2m on date zero")
-    parser.add_argument("--pair", action="store_true", help="use the 1+m pair with m=0 or 1")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pair", action="store_true", help="use the 1+m pair with m=0 or 1")
+    mode.add_argument("--carry", action="store_true", help="use the 1+m carry program")
     parser.add_argument("--start", type=int, default=0)
-    parser.add_argument("--commands", type=int, default=3)
+    parser.add_argument("--commands", type=int, default=4)
     parser.add_argument("--backend", default="auto",
                         choices=["auto", "avx512", "avx2", "scalar", "python"])
     args = parser.parse_args()
-    if args.m < 0 or (args.pair and args.m > 1):
-        parser.error("m must be nonnegative, and at most one with --pair")
-    simulate = pair_replay if args.pair else family_replay
-    compare = pair_trial if args.pair else family_trial
+    if args.m < 0 or ((args.pair or args.carry) and args.m > 1):
+        parser.error("m must be nonnegative, and at most one with --pair or --carry")
+    simulate = carry_replay if args.carry else pair_replay if args.pair else family_replay
+    compare = carry_trial if args.carry else pair_trial if args.pair else family_trial
     print(" date   A     B     C   tag   debit B  debit C")
     for date, q, tag, b, c in simulate(args.m, args.start, args.commands, args.backend):
         print(f"{date:5} {q.a:3} {q.b:5} {q.c:5} {tag:5} {b:9} {c:8}")
     for first in (0, 1):
-        for second in (0, 1):
+        for second in ((0,) if args.carry and first else (0, 1)):
             print(compare(args.m, first, second, args.backend))

@@ -1,0 +1,95 @@
+# All two-counter tables with an external clock
+
+[TwoRayWalk](Rule30/TwoRayWalk.lean) proves that a reader can follow
+**every finite two-counter program**, starting from either register
+at any natural value, for any number of instructions. It observes
+one unmodified Rule 30 trajectory, a single 1 at site 14 between blank
+tails. The changing initial phase represents the input and program
+counter. The reader knows the finite program.
+
+The distinction between a physical gate and an external clock matters
+here. Rule 30 really computes the zero branch on three raw cells. The
+reader uses that result, shifts two unary words according to the
+instruction, and finds the first later phase matching the new record.
+It can require unbounded observation, memory and waiting. The construction
+does **not** give a fixed stationary halt alarm.
+
+```
+lake build Rule30.TwoRayWalk
+python two_ray.py 2 1
+python -m unittest discover -s tests -p 'test_two_ray.py'
+```
+
+## A zero test in fourteen ticks
+
+In right-moving coordinates, site *j* means physical cell *j+t* at
+the start of an instruction at tick *t*. The [gate](Rule30/TwoRayGate.lean)
+uses a 29-site cone starting at site 5. Only the first ten sites can
+be nonzero.
+
+| Site | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Value | 0 | any | Y positive | select X | 1 | 1 | X positive | 1 | 1 | 1 |
+
+At tick *t*+14 the physical cell *t*+19 is high exactly when the
+selected register is zero. `Gate.force` proves the same truth table
+after assigning just the three input cells independently. In
+particular, flipping the selected positive bit alone reverses the
+result. The scalar replay exercises all 64 combinations of original
+and substituted inputs.
+
+[TwoRayHead](Rule30/TwoRayHead.lean) proves these contexts actually
+occur on the marker orbit. The first six [carry rays](TRANSIT_FRONT.md)
+are at 13, 11, 10, 8, 7, 5. Fixing the three spacers leaves the other
+three inputs free, simultaneously with any finite data on higher rays.
+
+## What the reader does
+
+The [record](Rule30/TwoRayCode.lean) contains the six gate bits, one
+halt bit, a one-hot instruction label, and interleaved unary data.
+The leading unary beads are the X and Y inputs to the gate. Each
+register ends at its first missing bead. Higher bits of that lane can
+be arbitrary. A record for *M* labels needs 7 + *M* + 2 max(X,Y)
+carry rays. The same code applies at every instruction.
+
+[TwoRayTransfer](Rule30/TwoRayTransfer.lean) uses the measured gate
+output to choose the next label on DECJZ. Its data operations are
+prefixing a one, removing a leading bit, or copying. The reader sees
+the current record and the emerging candidate record. It can scan
+both registers as unary words, without converting them to integers.
+The starting search uses only the initial configuration.
+
+After the gate, begin a candidate at tick *t*+15. Compare the
+requested record in increasing ray index. If bit *i* disagrees, wait
+2^*i* ticks. This complements that bit and preserves the whole
+already matched prefix. Continue at the next bit. The result is the
+first matching tick at or beyond *t*+15. For a new record of width *w*
+the extra delay is less than 2^*w*. The time jumps, sparse addresses
+and need to refer to the previous record are real costs of the reader.
+
+For the example that transfers X into Y and then debits Y once, the
+reader sees the following checkpoints.
+
+| Tick | Label | X | Y | Gate result |
+| ---: | ---: | ---: | ---: | --- |
+| 7263 | 0 | 2 | 1 | positive |
+| 12567 | 1 | 1 | 1 | increment |
+| 25695 | 0 | 1 | 2 | positive |
+| 50045 | 1 | 0 | 2 | increment |
+| 72293 | 0 | 0 | 3 | zero |
+| 192637 | 2 | 0 | 3 | positive |
+| 221245 | 3 | 0 | 2 | halt |
+
+The example implementation evaluates the exact finite rightmost part
+of the moving row. No higher bit can alter those cells. Its runtime
+grows exponentially with record width.
+
+## What remains open
+
+`trajectory` proves the simulation at the chosen checkpoints and
+`correct` proves equivalence to a high halt tap at one of them.
+`alias` also proves that ignoring qualification fails, since the same
+tap goes high within 64 ticks of **any** time even for an infinite
+loop. A genuine universality proof still needs the physical system
+to enforce which transitions count, together with a fixed detector
+that is silent at all intervening times.

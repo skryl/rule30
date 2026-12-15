@@ -1,4 +1,104 @@
-# Two consecutive joint-zero decisions
+# A stored joint-zero result reverses a B update
+
+[Rule30.Double.Relay.Carry](Rule30/DoubleRelayCarry.lean) proves a
+two-counter program with a **physical feedback path from C to B and
+back to C**. The two Rule 30 launches differ at one cell. After two
+commands they have the same phase and signed counters. A saved zero
+test makes one B increment and the other decrement. The increment
+returns B to zero and changes the next C debit.
+
+## Program with one bit of memory
+
+Each instruction takes 64 ticks. K is a Boolean, and square brackets
+convert a Boolean to 0 or 1. All right-hand sides use old values.
+
+```
+A' = (A - 1) mod 16
+B' = B - [A ≠ 0] + 2[K]
+C' = C - (if B = 0 then [C ≠ 0] else B mod 2)
+K' = [B = 0 and C = 0]
+```
+
+The two histories are indexed by a=0,1. At date -32n the state is
+`(A,B,C,K) = (0,30n,16n+1+a,0)` for any natural n. At date zero
+the inputs have C=1 and C=2. The same physical row moves through
+all commands without replacing any cells.
+
+| Tick from date zero | A | B, C, K on the unit input | B, C, K on the two-unit input |
+|---:|---:|:---|:---|
+| 0 | 0 | 0, 1, 0 | 0, 2, 0 |
+| 64 | 15 | 0, 0, 0 | 0, 1, 0 |
+| 128 | 14 | −1, 0, **1** | −1, 0, **0** |
+| 192 | 13 | **0**, −1, 0 | **−2**, −1, 0 |
+| 256 | 12 | −1, **−2**, 0 | −3, **−1**, 0 |
+
+The fourteen-site detector `11100101001101` recognizes B returning to
+zero while C is negative. It fires exactly at tick 2048n+192 on the
+unit branch and never on the other. This differs from the earlier
+eleven-site joint-zero test. Both are fixed at site zero.
+
+### Causal checks
+
+* At tick 65 the second joint gate writes s at site 9. On the ordinary
+  run s=a. Changing only this site on the unit branch eliminates the
+  later detector event forever. `Carry.response` proves the complete
+  event schedule from either choice of the successor cell.
+* At tick 128 sites 20 and 26 hold s and NOT s. With the earlier gate
+  forced either way, flipping **either one** of these sites separately
+  leaves both current signed amounts unchanged and changes the next B
+  from −2s to −2(1−s). `Carry.route` proves these eight comparisons.
+  The check concerns the next B. It does not impose any condition on C
+  after these additional flips.
+* At tick 192 B is −2s and C is a−s−1. When s=0, B is back at zero.
+  The next gate appears at site 9 on tick 193. Its level u controls
+  the next C debit. If s=1 the debit is zero because B is even and
+  nonzero. In all six relevant comparisons the final values are
+  `B = −2s−1` and `C = a−s−1−[s=0 and u=1]`.
+
+The six comparisons cover both inputs and both gate levels at each
+enabled later visit. All return to the same period-155 left clock by
+tick 256. The marker cannot occur between commands or after tick 256.
+The comparisons diagnose dependencies. Only the ordinary histories
+are claimed to satisfy the infinite source relation.
+
+### Physical encoding
+
+At date zero the right half-line and sites -128 through -1 are the
+unit/two-unit pair below. Prepend the shared 128-bit word
+`9375f4b0c6ac674e88dcc156067ff7e2` on sites -256 through -129, with
+the low bit at -256. Advance this packed word through tick 256,
+attach the Decade clock below site zero and use the signed inverse to
+prepare the earlier rows. The full launches still differ only at
+site 18.
+
+The same nine stationary sites decode both signed amounts on every
+row of the table, including the forced comparisons. Write x[j] for
+the raw cell at site j.
+
+```
+if x[9] OR (x[8] AND x[27]):
+    if x[17] OR x[27]:
+        B = -3 if x[75] else -1
+    else:
+        B = -2
+else:
+    B = 0
+
+C = 0 if x[10] is low
+    otherwise magnitude 1 if x[18] else 2, negative if x[11] XOR x[56]
+```
+
+For the ordinary rows K is high exactly when the marker reports C
+alone and site 26 is high. `Carry.store` proves that this stored level
+is the previous enabled active-low gate output, inverted. The moving
+port continues to provide the same phase and B parity as in the
+unit/two-unit program. On the unit branch its C parity is inverted
+before the first and beyond the fourth command. The final 90 cells
+and their address identify the branch and date. `Carry.recover` uses
+these for the general decoder, replacing the signed amounts by the
+local readings in the table.
+
+## The two-debit program without the extra bit
 
 [Rule30.Double.Relay.Family](Rule30/DoubleRelayFamily.lean) gives a
 64-tick instruction whose C debit depends on a zero test. Two independent
@@ -237,8 +337,15 @@ The unit pair adds `Pair.independent`, `Pair.control`, `Pair.switch`,
 `Pair.physical`, `Pair.parities`, `Pair.track`, `Pair.times`,
 `Pair.recover` and `Pair.halts`.
 
+The feedback program adds `Carry.independent`, `Carry.route`,
+`Carry.feedback`, `Carry.store`, `Carry.fork`, `Carry.physical`,
+`Carry.track`, `Carry.response`, `Carry.decisive`, `Carry.times`,
+`Carry.recover`, `Carry.halts` and `Carry.launch_halts`.
+
 ```sh
-lake build Rule30.DoubleRelayFamily Rule30.DoubleRelayPair
+lake build Rule30.DoubleRelayFamily Rule30.DoubleRelayCarry
+python3 double_relay.py 0 --carry --start -1 --commands 6
+python3 double_relay.py 1 --carry --start -1 --commands 6
 python3 double_relay.py 0 --pair --start -1 --commands 4
 python3 double_relay.py 9 --start -1 --commands 36
 python3 double_relay.py 1 --start -32 --commands 65
@@ -250,16 +357,19 @@ The tests include a separate scalar Rule 30 implementation of all
 sixteen intervention cones for the two pairs, a comparison of complete
 successive patches plus one left period, and direct sampling of signed
 histories. A single continuous sample checks the detector for 1,024 ticks
-with and without the edit in `Pair.decisive`.
+with and without the edits in `Pair.decisive` and `Carry.decisive`. The
+scalar check also covers all six carry comparisons and both individual
+control flips on the intermediate rows.
 
 ## Scope
 
-For nonnegative B divisible by 30, the phase-zero launches cover every
-even C at least 16(B/30), and C=16(B/30)+1. B reaches zero once for two
-consecutive commands. The tests with imposed gate outputs establish
+Without the extra bit, for nonnegative B divisible by 30, the
+phase-zero launches cover every even C at least 16(B/30), and
+C=16(B/30)+1. With the extra bit the covered inputs are the unit
+and two-unit branches. B can return to zero on the unit branch. The tests with imposed gate outputs establish
 causal dependence, including a changed second test on the zero and unit
 inputs. For the larger family they do not establish that a forced
 execution can keep using the original later event schedule.
-Arbitrary signed operand pairs, a return to another B-zero phase and
-a program counter controlled by the branch remain open. This result
-does not prove universality.
+Arbitrary signed operand pairs, unbounded repetition of the feedback
+cycle and branch-controlled changes to the sixteen-phase clock remain
+open. This result does not prove universality.

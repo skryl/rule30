@@ -427,6 +427,75 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.pulse
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.fire
 }
+
+audit_batch {
+#print axioms Two.Ray.positions
+#print axioms Two.Ray.gate
+#print axioms Two.Ray.Gate.inputs
+#print axioms Two.Ray.Gate.output
+#print axioms Two.Ray.Gate.force
+#print axioms Two.Ray.Gate.toggle
+#print axioms Two.Ray.Holds.bit
+#print axioms Two.Ray.Holds.lane
+#print axioms Two.Ray.Holds.label
+#print axioms Two.Ray.Holds.halt
+#print axioms Two.Ray.Holds.gate
+#print axioms Two.Ray.Holds.output
+#print axioms Two.Ray.Holds.next
+#print axioms Two.Ray.Holds.send
+#print axioms Two.Ray.Holds.request
+#print axioms Two.Ray.Holds.span
+#print axioms Two.Ray.lock
+#print axioms Two.Ray.first
+#print axioms Two.Ray.progress
+#print axioms Two.Ray.Holds.advance
+#print axioms Two.Ray.Holds.upper
+#print axioms Two.Ray.Holds.first
+#print axioms Two.Ray.Holds.signal
+#print axioms Two.Ray.init
+#print axioms Two.Ray.follows
+#print axioms Two.Ray.trajectory
+#print axioms Two.Ray.correct
+#print axioms Two.Ray.alias
+#print axioms Two.Drain.simulation
+#print axioms Two.Drain.initial
+#print axioms Two.Drain.classification
+#print axioms Two.Drain.label
+#print axioms Two.Drain.instruction
+#print axioms Two.Drain.choose
+#print axioms Two.Drain.steer
+#print axioms Two.Drain.changed_test
+#print axioms Two.Drain.x_read
+#print axioms Two.Drain.y_read
+#print axioms Two.Drain.unique
+#print axioms Two.Drain.decode
+#print axioms Double.Relay.Carry.independent
+#print axioms Double.Relay.Carry.store
+#print axioms Double.Relay.Carry.route
+#print axioms Double.Relay.Carry.feedback
+#print axioms Double.Relay.Carry.fork
+#print axioms Double.Relay.Carry.physical
+#print axioms Double.Relay.Carry.track
+#print axioms Double.Relay.Carry.recover
+#print axioms Double.Relay.Carry.response
+#print axioms Double.Relay.Carry.decisive
+#print axioms Double.Relay.Carry.halts
+#print axioms Double.Relay.Carry.times
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.trigger
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.finiteTrigger
+#print axioms Two.Feedback.single
+#print axioms Two.Feedback.return_control
+#print axioms Two.Feedback.wires
+#print axioms Two.Feedback.Ready.feedback
+#print axioms Two.Feedback.Ready.decision
+#print axioms Two.Feedback.View.step
+#print axioms Two.Feedback.Ready.repeated
+#print axioms Two.Feedback.Ready.persistent
+#print axioms Two.Feedback.tracks
+#print axioms Two.Feedback.encoding_row
+#print axioms Two.Feedback.launch
+#print axioms Two.Feedback.initialized
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
