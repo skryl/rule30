@@ -1,3 +1,4 @@
+import {haltNotes,haltRevision} from "./halt-notes.mjs";
 import {controllerTimeline} from "./controller-notes.mjs";
 import {monitorTimeline} from "./monitor-notes.mjs";
 import {growthNotes,growthTitles,growthRevision} from "./growth-notes.mjs";
@@ -184,7 +185,7 @@ function timeline(s) {
 
 export function memoryLesson(s){
   const [title,a,b,math,file,...refs]=notes[s.mode];
-  const revision=Object.hasOwn(growthNotes,s.mode)?growthRevision:memoryRevision;
+  const revision=Object.hasOwn(haltNotes,s.mode)?haltRevision:Object.hasOwn(growthNotes,s.mode)?growthRevision:memoryRevision;
   const links=refs.map(([file,name,line])=>proof(file,name,revision,line)).join("");
   return `<section class="card"><h2>${title}</h2><p>${a}</p><p>${b}</p>
     <details><summary>Math and Lean proofs</summary><p>${math}</p>${links}

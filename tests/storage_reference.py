@@ -81,6 +81,17 @@ def expected(mode, word, state):
         from compass_ring import BASE, clipped
         p = Target(Program(("1", "", "", "")), 1)
         return clipped(BASE, 32*launch(p, 0, 0, "" if word == "-" else word)+1, 512)
+    if mode in ("qcycle", "qfirst", "qsieve"):
+        from watch_head_cycle import install as cycle
+        from watch_head_first import install as first
+        from watch_head_sieve_driven import install as sieve
+        return {"qcycle": cycle, "qfirst": first, "qsieve": sieve}[mode]("" if word == "-" else word)
+    if mode == "aperture":
+        from compass_bell_aperture import encode
+        return encode(word)
+    if mode == "bstation":
+        from compass_bell_crest_station import board
+        return board(word)
     if mode == "qcontact":
         from compass_queue_station import Request, bits
         r = Request().history(int(word))

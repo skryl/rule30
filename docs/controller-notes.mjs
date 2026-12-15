@@ -1,7 +1,9 @@
+import {haltTitles,haltNotes,haltTimeline} from "./halt-notes.mjs";
 import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  ...haltTitles,
   stopcell:["A halt signal at just one site","Two runs differ at site 183. Site 0 reports the choice hundreds of ticks later. Watch for 10, any nine bits, then 0.",
     "Change the input bit to 1 and compare the last twelve readings. The detector checks every tick."],
   siren:["Hear a reserved word","A program can write 0110 when it halts. Compare this flag with ordinary outputs. A reader waits for the first clear band, then listens to one cell.",
@@ -234,6 +236,7 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  ...haltNotes,
   stopcell:["Why can only a turn complete the pattern?",
     "The word grows by ten bits in each eleven-tick pass. A test of its low bits can send a signal back to the left. On these two inputs the first 23 decisions agree.",
     "The intact background repeats every 137 sites and shifts 25 sites per tick. Eleven shifts move it one site modulo 137. If site 0 goes from 1 to 0, its left neighbor started high. So on intact background the last reading must be 1.",
@@ -814,6 +817,7 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(Object.hasOwn(haltNotes,s.mode))return haltTimeline(s,link);
   if(s.stopcell)return '<h2>Change one input bit</h2><div class="revisit-list">'+
     link("stopcell","0",0,264,"A turn at site 69","Turn")+
     link("stopcell","1",0,264,"Same place and time","Continue")+

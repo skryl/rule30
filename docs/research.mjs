@@ -1,3 +1,4 @@
+import {haltRevision,haltResults} from "./halt-notes.mjs";
 import {controllerTitles} from "./controller-notes.mjs";
 import {growthNotes,growthRevision} from "./growth-notes.mjs";
 // Pin the checked claims to their source. New results get their own revision.
@@ -92,7 +93,7 @@ export const experiments={
 
 // Group the original Lean citations with the question each one addresses.
 // The simulator and this index share the same readback descriptions and links.
-export const proofRevision="1398808eca6afafe3b59f734e6e146b387b3f915";
+export const proofRevision=haltRevision;
 function lab(mode,t,label,index=0,description) {
   const [file,name,line]=growthNotes[mode][5+index];
   const note=description??(mode==="storecmd"?
@@ -108,11 +109,12 @@ export const approaches=[
     gap:"A reliable halt signal",
     summary:"Queue and Bell can each represent every step of an arbitrary cyclic tag program in one Rule 30 run. An external reader still tracks positions that can grow without bound to tell genuine commands from lookalikes.",
     needs:[
-      ["Queue", "Make a generated halt flag trigger a local signal at any depth. A reader can already check every tick, but its timing marker and the tape front can be arbitrarily far apart."],
+      ["Queue", "After arbitrarily many misses and writes, keep the receiver ready for a first mark. The live negative example locks into permanent silence too early to do that."],
       ["Bell", "Rule out false alarms from internal scans. A detector at a fixed site remains possible. Detecting a word anywhere in a row would require a different encoding."],
       ["Either layout", "For one universal table, prove that the physical signal appears exactly when the source reaches its marked instruction, including silence on every nonhalting input."],
     ],
     groups:[
+      ...haltResults,
       ["Queue and its moving readers",[
         ["A continuous Queue halt test","After setup, check every tick whether one external walker is at the origin and the front pair differs from 01. This detects an empty queue exactly. Steering the walkers still takes unbounded positions.",["ForwardWitness","ForwardWitness.correct",proofRevision,71]],
         ["A Queue halt in one pair reading","At a return chosen by external clocks, the two front cells differ from 01 exactly when the queue is empty. The clocks retain positions that can grow without bound.",["ForwardKnock","ForwardKnock.correct",proofRevision,65]],

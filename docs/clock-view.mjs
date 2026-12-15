@@ -32,6 +32,7 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
+  "Stationary halt tests":["qcycle","qfirst","qsieve","bstation","aperture"],
   "Cyclic tag systems":["siren","bell","qcontact","tagqueue","tagmark"],
   "Allocation and width":["tide","walk","slots","reclaim"],
   "Repeated decisions":["stopcell","threegate","equity","sweepread","tritloop"],

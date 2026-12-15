@@ -37,7 +37,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,311);
+  assert.equal(titles.size,331);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -836,6 +836,49 @@ import {controllerModes} from "../docs/controller-engine.mjs";
   assert.deepEqual([b.events.at(-1).value,c.events.at(-1).value],["0","1"]);
   assert.throws(()=>storageRun(null,{mode:"bell",word:"01"}));
   assert.throws(()=>storageRun(null,{mode:"qcontact",word:"-"}));
+  for(const word of ["1","10"])for(const flip of [false,true]){
+    const s=replayStorage({mode:"bstation",word,flip});
+    assert.deepEqual(s.signal.pulses,Array.from({length:15},(_,i)=>6+26*i));
+    assert.equal(s.end,word==="1"?(flip?2830:3740):(flip?3110:3880));
+    assert.equal(s.events.at(-1).value,(word==="1")!==flip?"01":"00");
+    assert.equal(s.events.find(e=>e.tick===396).value,word==="1"?"011":"111");
+  }
+  for(const [word,trigger,lock,edited] of [
+    ["-",null,3140],["0",null,2220],["1",2140,null,5520],["00",null,4780,330],
+    ["01",12186,null,15980],["10",null,3330,3330],["11",16670,null,29130]
+  ]){
+    const s=replayStorage({mode:"qcycle",word});
+    assert.deepEqual([s.signal.first,s.signal.locked],[trigger,lock]);
+    assert.equal(s.canFlip,!!edited);
+    for(let t=0;t<s.end;t++)assert.notEqual(s.read(t,0,2),"01");
+    if(edited){
+      const d=replayStorage({mode:"qcycle",word,flip:true});
+      assert.equal(d.end,edited);
+      assert.equal(d.signal.first,word==="00"?330:null);
+    }
+  }
+  for(const [word,when] of [["-",6060],["0",3980],["1",15390],["00",1120],["01",1630],["10",18260],["11",4370]]){
+    const s=replayStorage({mode:"qfirst",word});
+    assert.equal(s.end,when);
+    assert.equal(s.signal.first!==null,word.includes("1"));
+    if(s.canFlip)assert.equal(replayStorage({mode:"qfirst",word,flip:true}).signal.first,null);
+  }
+  for(const [word,flip,when] of [["-",false,2390],["0",false,1260],["1",false,3036],["1",true,4180]]){
+    const s=replayStorage({mode:"qsieve",word,flip});
+    assert.equal(s.end,when);
+    assert.deepEqual(s.signal.returns,when===3036?[16,2756]:[16]);
+    assert.equal(s.signal.first,when===3036?3036:null);
+    if(s.signal.first)assert.equal(s.events.at(-1).raw,"111100010111010101001000000");
+  }
+  for(const word of ["1","0","0010","0000","0".repeat(31)+"1"])for(const flip of [false,true]){
+    const s=replayStorage({mode:"aperture",word,flip});
+    const i=word.includes("1")?word.indexOf("1"):word.length-1;
+    const report=6*(5*word.length+5*i+9)+1;
+    assert.equal(s.signal.first,word.includes("1")?report+(flip?3:0):flip?report:null);
+    if(s.signal.first)assert.deepEqual(s.events.filter(e=>e.id!=="Check").slice(-4).map(e=>e.raw),["10","01","00","01"]);
+  }
+  for(const mode of ["qcycle","qfirst","qsieve","aperture"])
+    assert.throws(()=>storageRun(null,{mode,word:"010?"}));
   for(const s of [a,b,c])for(const t of [0,1,31,32,63,64,s.end-1]){
     for(const r of [-512,-31,-3,0,7,9,32,149,150,292,370]){
       const x=t+r;

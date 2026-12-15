@@ -20,12 +20,14 @@ at one fixed cell. The [open problem](guide/universality.md) is to
 get an unmistakable signal for arbitrary programs.
 
 **One receiver, two outcomes.** In a [two-command Queue](WATCH_HEAD_CYCLE.md),
-input `1` generates the first marked one at tick 305. A fixed pair
-reports at 2,140. Input `10` keeps rewriting forever and never reports.
+[input `1`](https://rule30.computer/#circuits?demo=growth&mode=qcycle&t=2140) generates the first marked one at tick 305. A fixed pair
+reports at 2,140. [Input `10`](https://rule30.computer/#circuits?demo=growth&mode=qcycle&word=10&t=3330) keeps rewriting forever and never reports.
 The proof covers all seven tapes through length two. A separate
 [guard](WATCH_HEAD_SIEVE_DRIVEN.md) rejects four early contacts.
 [Flare](COMPASS_QUEUE_FLARE_PREFIX.md) handles any number of initial
 zeros with a delay prepared from the input length.
+
+**Try the physical tests** · [Which write?](https://rule30.computer/#circuits?demo=growth&mode=qfirst&t=14180) · [Four false starts](https://rule30.computer/#circuits?demo=growth&mode=qsieve&t=3036) · [Flip a Bell signal](https://rule30.computer/#circuits?demo=growth&mode=bstation&t=396) · [A second pass](https://rule30.computer/#circuits?demo=growth&mode=aperture&t=235)
 
 Two more stationary alarms cover inputs of unbounded length.
 [Aperture](COMPASS_BELL_APERTURE.md) reports at a time determined by
