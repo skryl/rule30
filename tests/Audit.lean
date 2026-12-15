@@ -2737,6 +2737,17 @@ audit_batch {
 #print axioms Two.SignedRelay.editedPulse
 #print axioms Two.SignedRelay.exterior
 }
+
+audit_batch {
+#print axioms Two.Six.Valve.Learn.clock_exact
+#print axioms Two.Six.Valve.Learn.exact_clock
+#print axioms Two.Six.Valve.Learn.routed
+#print axioms Two.Six.Valve.Learn.position_eq
+#print axioms Two.Six.Valve.Learn.position_first
+#print axioms Two.Six.Valve.Learn.position_launch
+#print axioms Two.Six.Valve.Learn.erase
+#print axioms Two.Six.Valve.Learn.executes
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

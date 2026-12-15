@@ -194,6 +194,7 @@ import Rule30.TwoSixValveLearnLatch
 import Rule30.TwoFiveVelocityChain
 import Rule30.TwoFiveVelocityPort
 import Rule30.DoubleRelaySignedAlarm
+import Rule30.TwoSixValveLearnPort
 -- End noncyclic research
 
 import Rule30.Cascade
