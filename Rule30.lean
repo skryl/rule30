@@ -1120,3 +1120,6 @@ import Rule30.QuickStopChordResult
 import Rule30.QuickStopQueueResult
 import Rule30.ForwardLoomSpoolSimulation
 import Rule30.CompassBellApertureSevenSoundFamily
+import Rule30.CompassBellCrestTempoFieldCarryChimeBell
+import Rule30.ForwardLoomEchoVeto
+import Rule30.HiddenTileYewVeto
