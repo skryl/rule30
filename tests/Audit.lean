@@ -28566,3 +28566,16 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Coast.separation
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Coast.visible
 }
+
+audit_batch {
+#print axioms HiddenTile.Drum.phaseMatch
+#print axioms HiddenTile.Drum.reading
+#print axioms HiddenTile.Drum.coincide
+#print axioms HiddenTile.Drum.alike.spec
+#print axioms HiddenTile.Drum.matched
+#print axioms HiddenTile.Drum.Until.line
+#print axioms HiddenTile.Drum.Until.cone
+#print axioms HiddenTile.Drum.Until.clearance
+#print axioms HiddenTile.Drum.delay
+#print axioms HiddenTile.Drum.relayed
+}

@@ -647,3 +647,4 @@ import Rule30.CompassBellApertureSevenTwistControl
 import Rule30.WatchHeadCanalLaneResult
 import Rule30.CompassQueueFlareCoastGenerated
 import Rule30.CompassQueueFlareCoastDrum
+import Rule30.HiddenTileDrumDelay

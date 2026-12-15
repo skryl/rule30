@@ -118,3 +118,6 @@ twelve inverse cells needed for those cones. The all-time
 claims and the complete lower continuation are proved in Lean.
 Use `python watch_head_canal_lane.py --scale 1 --extra 7`
 to check a stretched example by the high-ray period.
+
+See the [complete installation and detector scan](WATCH_HEAD_CANAL_LANE_FULL.md)
+for an independent check at minimum period.
