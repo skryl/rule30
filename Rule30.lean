@@ -409,3 +409,4 @@ import Rule30.CompassBellHeadsLimit
 import Rule30.QuickLibraryPaceLanguage
 import Rule30.ForwardBounce
 import Rule30.QuickLibrarySteerSignalRead
+import Rule30.WatchHeadFusePulse
