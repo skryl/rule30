@@ -1039,3 +1039,8 @@ import Rule30.WatchHeadCanalOscillatorResult
 import Rule30.HiddenTileMapleLiteral
 import Rule30.WatchHeadCanalNearCommon
 import Rule30.QuickIslandsRingChange
+import Rule30.CompassBellCrestTempoFieldTapBeat
+import Rule30.CompassBellCrestTempoFieldDuoRun
+import Rule30.CompassBellApertureSevenSoundExit
+import Rule30.CompassBellApertureSevenSoundLayers
+import Rule30.ForwardLoomSparkSimulation
