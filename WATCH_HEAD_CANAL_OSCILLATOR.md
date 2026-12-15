@@ -5,6 +5,10 @@ input is a missed high. One tick later the four sites from −2 to 1
 read 0011 for the first time. A negative input leaves the oscillator
 intact forever, including while its Queue keeps writing.
 
+The [compact version](WATCH_HEAD_CANAL_NEAR.md) reuses the two-counter
+Watch receiver. The same site 2 sees the break earlier, with a
+smaller patch and the same moving computation.
+
 The oscillator starts at tick zero and reads
 
 ```text

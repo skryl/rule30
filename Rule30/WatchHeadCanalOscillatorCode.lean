@@ -99,7 +99,7 @@ theorem blank (i : Int) (h : boundary B≤i) : start B xs n b i=false := by
   exact Fixed.remoteEast xs n b _ (by omega)
 
 omit a in
-private theorem assemble (B : Int) (f : Bits → Row) (w : Bits) (x : Row) (e : f w=x)
+theorem assemble (B : Int) (f : Bits → Row) (w : Bits) (x : Row) (e : f w=x)
     (l : Base x (site 0) 47) (r : ∀i≥B,x i=false) :
     (encode (B-site 0).toNat f).row w=x := by
   funext i

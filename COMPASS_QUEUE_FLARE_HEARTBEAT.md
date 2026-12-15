@@ -4,6 +4,12 @@ Use one physical cell. Site 0 is the origin. Site **2** is two
 places to the right, or the center column if the whole installation
 is translated left by two. Read it every tick, including tick 0.
 
+This column is vertical and fixed for all input widths. The
+[two-counter clock](DOUBLE_RELAY_WATCH_BEAT.md) and
+[compact Queue receiver](WATCH_HEAD_CANAL_NEAR.md) give identical
+traces on negative inputs. [Maple](HIDDEN_TILE_MAPLE.md) shows
+how a generated result can select the next job before a break.
+
 The waiting trace is a rotation of the eleven bits
 `01111011111`. The same cell provides both the clock and its check.
 Store the previous eleven samples. As soon as the current bit
