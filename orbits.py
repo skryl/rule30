@@ -18,28 +18,39 @@ def cone(row, lo, stop):
             repeat(row.right, max(0, lo-b), stop-max(lo, b)))
 
 
-def sample(row, windows, backend="auto", *, flip=None):
+def _changes(flip, flips, end):
+    result = []
+    for change in [*flips] + ([] if flip is None else [flip]):
+        if len(change) != 2 or change[0] < 0:
+            raise ValueError("expected a nonnegative tick and a site for each flip")
+        if change[0] < end:
+            result.append(tuple(change))
+    return result
+
+
+def sample(row, windows, backend="auto", *, flip=None, flips=()):
     """Return (backend, raw strings) for (tick, site, width) windows.
 
-    Optional flip=(tick, physical site) is applied after sampling that tick.
+    Optional flip=(tick, physical site) and flips=[...] apply after sampling
+    the specified tick. Repeated changes to one site on one tick toggle it
+    once each, so pairs cancel.
     """
     windows = list(windows)
     if not windows or any(t < 0 or w < 1 for t, _, w in windows):
         raise ValueError("supply nonempty windows with positive widths at nonnegative ticks")
     if any(a[0] > b[0] for a, b in zip(windows, windows[1:])):
         raise ValueError("times must be nondecreasing")
-    if flip is not None and (len(flip) != 2 or flip[0] < 0):
-        raise ValueError("expected a nonnegative tick and a site for the flip")
+    changes = _changes(flip, flips, windows[-1][0])
     if backend == "python" or (backend == "auto" and not EXE.is_file()):
         from channel import observe
-        return "python", list(observe(row, windows, flip))
+        return "python", list(observe(row, windows, flips=changes))
     left = min(j-t for t, j, _ in windows)
     right = max(j+t+w for t, j, w in windows)
     args = [EXE, backend]
-    if flip is not None and flip[0] < windows[-1][0]:
-        tick, site = flip
+    for tick, site in changes:
         left = min(left, site-tick)
         right = max(right, site+tick+1)
+    for tick, site in changes:
         args.extend(("--flip", str(tick), str(site-tick-left)))
     text = cone(row, left, right)+"\n"
     text += "".join(f"{t} {j-left-t} {w}\n" for t, j, w in windows)
@@ -85,30 +96,27 @@ def rewind(commands, terminal, width, backend="auto", *, drive_east=False):
     return cells.decode("ascii")
 
 
-def first(row, word, through, backend="auto", *, site=0, flip=None):
+def first(row, word, through, backend="auto", *, site=0, flip=None, flips=()):
     """Check a stationary detector every tick from 0 through the given time.
 
-    The initial cone fixes the stopping tick. A diagnostic flip at a given
-    tick is applied after checking that tick. An absent match in this
-    finite interval is returned as None.
+    The initial cone fixes the stopping tick. Diagnostic changes via
+    flip=(tick, site) or flips=[...] are applied after checking that
+    tick. An absent match in this finite interval is returned as None.
     """
     if not 1 <= len(word) <= 64 or set(word) - {"0", "1"} or through < 0:
         raise ValueError("expected one to 64 bits and a nonnegative horizon")
-    if flip is not None and (len(flip) != 2 or flip[0] < 0):
-        raise ValueError("expected a nonnegative tick and a site for the flip")
+    left = site-through
+    changes = [(t, x) for t, x in _changes(flip, flips, through)
+               if left <= x-t and x+t < site+len(word)+through]
     if backend == "python" or (backend == "auto" and not EXE.is_file()):
         from channel import observe
         windows = [(t, site, len(word)) for t in range(through+1)]
-        return "python", next((i for i, v in enumerate(observe(row, windows, flip))
+        return "python", next((i for i, v in enumerate(observe(row, windows, flips=changes))
                                if v == word), None)
-    left = site-through
     bits = cone(row, left, site+len(word)+through)
     args = [EXE, backend, "--first", word]
-    if flip is not None and flip[0] < through:
-        tick, x = flip
-        ray = x-tick-left
-        if 0 <= ray < len(bits)-2*tick:
-            args.extend(("--flip", str(tick), str(ray)))
+    for tick, x in changes:
+        args.extend(("--flip", str(tick), str(x-tick-left)))
     proc = run(args, input=bits+"\n", text=True, capture_output=True, check=True)
     name, output = proc.stdout.splitlines()
     t = int(output)

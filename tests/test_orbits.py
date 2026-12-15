@@ -72,3 +72,30 @@ class Orbits(unittest.TestCase):
             r = subprocess.run([EXE, "auto", "--first", word], text=True, input="01\n",
                                capture_output=True)
             self.assertNotEqual(r.returncode, 0)
+
+    def test_multiple_changes(self):
+        # The order of unrelated edits is immaterial. At a shared tick all
+        # samples read the old values and double flips cancel.
+        checks = [(0, -2, 5), (1, -2, 5), (1, -2, 5), (2, -2, 5), (8, -2, 5),
+                  (9, -2, 5), (10, -2, 5)]
+        edits = [(8, 2), (1, 0), (1, 1), (0, 0), (1, 0), (2, -7)]
+        row = Row("0")
+        live = set()
+        reference = []
+        for t in range(11):
+            reference.append("".join(str(int(i in live)) for i in range(-2, 3)))
+            for u, site in edits:
+                if u == t:
+                    live.symmetric_difference_update({site})
+            live = {i for i in range(-20, 21)
+                    if (i-1 in live) != (i in live or i+1 in live)}
+        for engine in ("auto", "python", "scalar"):
+            self.assertEqual(sample(row, checks, engine, flips=edits)[1],
+                             [reference[t] for t, _, _ in checks])
+            for value in set(reference):
+                got = first(row, value, 10, engine, site=-2,
+                            flip=edits[0], flips=edits[1:]+[(0, 3000000)])
+                self.assertEqual(got[1], reference.index(value))
+            self.assertIsNone(first(row, "1", 10, engine, flips=[(2, 0), (2, 0)])[1])
+            with self.assertRaises(ValueError):
+                sample(row, checks, engine, flips=[(1, 1), (-2, 0)])

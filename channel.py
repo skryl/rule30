@@ -37,12 +37,11 @@ def encode(source, packets, site=0, right="0", repeat=False):
     return Row(text+source, site-len(text), B[::-1], right)
 
 
-def observe(row, windows, flip=None):
-    """Read the exact orbit. Optionally toggle one site after sampling a tick."""
+def observe(row, windows, flip=None, *, flips=()):
+    """Read the exact orbit. All changes apply after samples at their tick."""
     windows = list(windows)
-    points = windows.copy()
-    if flip is not None:
-        points.append((*flip, 1))
+    changes = sorted([*flips] + ([] if flip is None else [flip]), reverse=True)
+    points = windows + [(t, j, 1) for t, j in changes]
     if not points:
         return
     left = min(site-t for t, site, _ in points)
@@ -52,10 +51,10 @@ def observe(row, windows, flip=None):
     for t, site, width in windows:
         if t < clock:
             raise ValueError("sample ticks must be nondecreasing")
-        if flip is not None and clock <= flip[0] < t:
-            clock, previous = flip[0], clock
-            x = evolve(x, clock-previous) ^ (1 << (flip[1]-left-clock))
-            flip = None
+        while changes and changes[-1][0] < t:
+            tick, j = changes.pop()
+            x = evolve(x, tick-clock) ^ (1 << (j-left-tick))
+            clock = tick
         x = evolve(x, t-clock)
         start = site-left-t
         yield f"{(x >> start) & ((1 << width)-1):0{width}b}"[::-1]
