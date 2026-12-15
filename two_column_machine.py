@@ -4,6 +4,7 @@ A finite schedule is an exact prefix of a single infinite schedule.
 A row for the entire orbit is specified cellwise. A finite cut replaces
 later trials by idle pulses, even when there are more active trials.
 For two or three labels, the complete encoders have sharp stopping rules.
+For four labels, a sufficient cutoff of 40 times the capacity is proved.
 """
 from argparse import ArgumentParser
 from functools import lru_cache
@@ -71,20 +72,49 @@ def _box(prefix, pc):
                  for kind in ("entry", "first", "second")), tests[-1])
 
 
-def _triple_blocks(pc, size):
+def _repeats(pc, path):
+    """A suffix ending at its starting label satisfies Height.skip."""
+    end = path[-1][1]
+    dx = dy = 0
+    zero_x = zero_y = False
+    for i in reversed(range(len(path))):
+        move = path[i][0]
+        dx += (move == "incX")-(move == "decX")
+        dy += (move == "incY")-(move == "decY")
+        zero_x |= move == "zeroX"
+        zero_y |= move == "zeroY"
+        if (pc if i == 0 else path[i-1][1]) != end:
+            continue
+        if dx >= 0 and dy >= 0 and not (dx and zero_x) and not (dy and zero_y):
+            return True
+    return False
+
+
+def _blocks(labels, pc, size, stages):
     """Extend live prefixes only, preserving the original sieve's order."""
     if size < 1:
         raise ValueError("expected a nonempty operand range")
-    frontier = prefixes(3, pc, 0)
-    for _ in range(max(3*size, size+3)):
+    frontier = prefixes(labels, pc, 0)
+    for _ in range(stages):
         yield tuple(p for p in frontier if p.rows[p.place[0]] & 1)
-        frontier = [c for p in frontier for c in _extend(3, p) if _live(c, size)]
+        frontier = [c for p in frontier for c in _extend(labels, p)
+                    if _live(c, size) and not _repeats(pc, c.path)]
+
+
+def _triple_blocks(pc, size):
+    return _blocks(3, pc, size, max(3*size, size+3))
 
 
 @lru_cache(maxsize=24)
 def triple_layout(pc, size):
     """All three-label path jobs, independent of the table and operand pair."""
     return tuple(tuple(_box(p, pc) for p in block) for block in _triple_blocks(pc, size))
+
+
+@lru_cache(maxsize=4)
+def four_layout(pc, size):
+    """All four-label jobs, including empty stages after the last live path."""
+    return tuple(tuple(_box(p, pc) for p in block) for block in _blocks(4, pc, size, 40*size))
 
 
 def decode_pair(pc, size, tick):
@@ -116,19 +146,35 @@ def _validate(program):
             raise ValueError("invalid zero exit")
 
 
-def triple_schedule(program, state, size=None):
-    """An exact source-independent cutoff for every three-label program."""
+def _table_schedule(program, state, size, labels, build):
     if size is None:
         size = capacity(state)
-    if len(program) != 3 or not (0 <= state.pc < 3 and 0 <= state.x < size and 0 <= state.y < size):
-        raise ValueError("expected a three-label program and covered initial state")
+    if len(program) != labels or not (0 <= state.pc < labels and
+                                      0 <= state.x < size and 0 <= state.y < size):
+        raise ValueError(f"expected a {labels}-label program and covered initial state")
     _validate(program)
     trials, ends = [], []
-    for block in triple_layout(state.pc, size):
+    for block in build(state.pc, size):
         trials.extend(job.trial(program, state.x, state.y) for job in block)
         trials.append(IDLE)
         ends.append(13*len(trials))
     return tuple(trials), tuple(ends)
+
+
+def triple_schedule(program, state, size=None):
+    """An exact source-independent cutoff for every three-label program."""
+    return _table_schedule(program, state, size, 3, triple_layout)
+
+
+def four_schedule(program, state, size=None):
+    """A sufficient source-independent cutoff for every four-label program."""
+    return _table_schedule(program, state, size, 4, four_layout)
+
+
+def complete_four(program, state, size=None):
+    """The full finite four-label input, independent of any halting answer."""
+    trials, _ = four_schedule(program, state, size)
+    return prescribe(wire(trials))
 
 
 def complete_triple(program, state, size=None):
@@ -208,10 +254,18 @@ if __name__ == "__main__":
     parser.add_argument("stages", type=int, nargs="?",
                         help="stop after this many stages (default: exact row)")
     parser.add_argument("--size", type=int)
-    parser.add_argument("--drain", metavar="Y", type=int,
-                        help="use the three-label table with second operand Y")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--drain", metavar="Y", type=int,
+                      help="use the three-label table with second operand Y")
+    mode.add_argument("--transfer", metavar="Y", type=int,
+                      help="use the four-label transfer with second operand Y")
     args = parser.parse_args()
-    if args.drain is None:
+    if args.transfer is not None:
+        program = (Instruction("incX", 1), Instruction("decY", 0, 2),
+                   Instruction("decX", 1, 3), Instruction("halt"))
+        start = State(0, args.x, args.transfer)
+        compile_all = four_schedule
+    elif args.drain is None:
         program = (Instruction("decX", 0, 1), Instruction("halt"))
         start = State(0, args.x, 0)
         compile_all = pair_schedule

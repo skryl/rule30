@@ -12,6 +12,14 @@ contract](Rule30/Simulation.lean), every continuing source step takes
 a positive number of ticks and every intervening tick must be silent.
 A halting source state may incur a finite reporting delay.
 
+## Two independent input halves and one fixed detector
+
+[One twenty-label program](COMPASS_GROWTH_COUNTER_RACE.md) reads
+X from the negative half of the input and Y from the nonnegative
+half. Its first 0011 occurs at tick 286Y+26 if Y ≤ X. Otherwise
+it enters an infinite transfer loop with Y−X, staying silent.
+The split and the comparisons hold for arbitrary natural operands.
+
 ## Unbounded halting at a fixed site
 
 [The stationary construction](TWO_COLUMN_MACHINE.md) proves
@@ -24,6 +32,9 @@ shared cutoff is known and the patch has 156B+313 sites at operand
 capacity B ≥ 2. [For all three-label tables](TWO_COLUMN_ROUTE.md),
 the shared cutoff is exactly 3B stages. One table transmits both
 starting counters in the single detector date.
+[For all four-label tables](TWO_COLUMN_HEIGHT.md), 40B stages
+suffice. For any label count an effective bound on the smaller
+counter throughout first-halt paths would make halting decidable.
 
 ## Unbounded halting on a moving ray
 
@@ -66,6 +77,10 @@ requires an infinite input-dependent left tape and a moving sampler.
 
 ## Arithmetic and feedback on one orbit
 
+* [A recurring borrow](TWO_FIVE_REARM.md) starts the next geometric
+  countdown on one periodic-tail input. [A written binary digit](DOUBLE_RELAY_GUARD.md)
+  also drives a second bank and returns to the packet. These loops
+  carry one bit between fresh banks.
 * [A live joint zero](TWO_FIVE_JOINT.md) conditionally decrements
   an arbitrary-width base-four register from a geometric marker.
   The resulting borrow reaches a stationary detector.
@@ -82,6 +97,9 @@ requires an infinite input-dependent left tape and a moving sampler.
 * [A controller with an eastern archive](TWO_REACH_EAST.md) puts
   arbitrary payload bits on an unbounded family of rays while an
   independent program still controls the stationary detector.
+* [Interleaved commands and data](TWO_REACH_DUPLEX.md) let the
+  moving packet test a live answer while a stationary time column
+  retains information about both streams.
 * [A self-delimiting channel](TWO_SIX_VALVE_LOADER.md) supplies
   the program and initial counters from a stationary site while
   [online tap discovery](TWO_SIX_VALVE_SCOUT.md) locates the readout.

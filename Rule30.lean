@@ -166,6 +166,12 @@ import Rule30.DoubleTapeWaveInput
 import Rule30.CompassGrowthCounterDigitsJoint
 import Rule30.TwoSixValveLoaderFast
 import Rule30.TwoReachEastPayload
+import Rule30.TwoColumnHeightLong
+import Rule30.TwoFiveRearmEdit
+import Rule30.TwoFiveGuardedAlarm
+import Rule30.DoubleRelayGuardJoint
+import Rule30.TwoReachEastGate
+import Rule30.CompassGrowthCounterRaceCode
 -- End noncyclic research
 
 import Rule30.Cascade

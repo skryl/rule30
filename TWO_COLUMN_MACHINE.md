@@ -13,7 +13,8 @@ problem.
 [All two-label machines](TWO_COLUMN_TWIN.md) admit an explicit
 sharp cutoff and a linear-width finite input for this construction.
 [All three-label machines](TWO_COLUMN_ROUTE.md) have a sharp cutoff
-and quadratic width.
+and quadratic width. [Four labels](TWO_COLUMN_HEIGHT.md) also
+have an effective finite input, with a sufficient cutoff of 40B.
 
 ## What goes into the row
 
