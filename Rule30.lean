@@ -1062,3 +1062,4 @@ import Rule30.ForwardLoomSparkShortCycle
 import Rule30.HiddenTileAshCode
 import Rule30.ForwardLoomCadenceSimulation
 import Rule30.CompassBellCrestTempoFieldCarryScan
+import Rule30.WatchHeadCanalDualResult
