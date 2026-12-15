@@ -467,3 +467,10 @@ import Rule30.WatchHeadSentryReturn
 import Rule30.ForwardLoom
 import Rule30.OneClock
 import Rule30.CompassQueueFlareWire
+import Rule30.DoubleCounter
+import Rule30.DoublePulseBranch
+import Rule30.CompassGrowthLoop
+import Rule30.CompassGrowthChoiceLoop
+import Rule30.PortRemote
+import Rule30.MotorProgramControl
+import Rule30.MotorProgramCascade
