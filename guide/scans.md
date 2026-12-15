@@ -4,6 +4,8 @@
 
 ## A scan that changes a queue
 
+[Follow a generated bit through four physical readouts](../FORWARD_LOCAL.md#direct-replay).
+
 [Queue](../COMPASS_QUEUE.md) uses a moving header to hold a cyclic
 tag program. An external observer can follow every step, including
 [the return of a surviving zero](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).

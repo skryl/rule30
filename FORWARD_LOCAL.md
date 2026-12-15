@@ -124,6 +124,20 @@ the rise is still ahead and the fall precedes the return.
 
 ## Direct replay
 
+![Four physical windows and the Queue steps they encode](docs/queue-readout.svg)
+
+Each strip contains eleven successive rows in the moving frame,
+from ray −54 at the left through ray 5. Dark cells are ones. The
+last row in each strip is the report tick. The front pair reads
+`01` in all four cases. The first contact phase of 1 gives a one.
+After a first phase of 2, the next phase distinguishes zero from
+empty. The rear pair supplies contacts for timing the writes.
+Neither pair alters any cell. This example tests for an empty tape.
+
+To reproduce all four windows, run `make orbit_fast`, then
+`python3 paper/queue-diagram.py --check`. The generator checks
+both probes against an independent replay before drawing them.
+
 ~~~bash
 python3 forward_local.py --rules 1,0 --word 1 --events 4 --verify
 python3 -m unittest discover -s tests -p 'test_forward_local.py'
