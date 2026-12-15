@@ -644,3 +644,6 @@ import Rule30.CompassBellCrestTrainStream
 import Rule30.HiddenTileDrumQueue
 import Rule30.ForwardLoomRigidityEast
 import Rule30.CompassBellApertureSevenTwistControl
+import Rule30.WatchHeadCanalLaneResult
+import Rule30.CompassQueueFlareCoastGenerated
+import Rule30.CompassQueueFlareCoastDrum
