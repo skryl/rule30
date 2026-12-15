@@ -536,3 +536,6 @@ import Rule30.CompassBellCrestProjection
 import Rule30.SparseTagSpace
 import Rule30.ForwardLoomSwitchBlock
 import Rule30.HiddenTileRestartReading
+import Rule30.CompassBellCrestUniformSize
+import Rule30.CompassQueueFlareGrowthSwitch
+import Rule30.ForwardLoomPairSignal

@@ -101,6 +101,13 @@ fixed alarm stays silent. Both receivers are timed for a selected
 visit. The immediate goal is to repeat a qualified test without
 knowing which visit matters.
 
+A [different detector for Growth](COMPASS_QUEUE_FLARE_GROWTH_SWITCH.md)
+works on every binary input. It computes a regular property of the
+tape with one three-state command per bit. The fixed alarm works
+without a prepared visit. The moving Queue in the preceding
+construction and this finite-state detector run on different
+installations. Combine them so that actual launches control the test.
+
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
 first phase. The fixed pair at 0 and 1 recognizes every tape through
@@ -219,7 +226,10 @@ select one command in advance.
 A [three-state register](FORWARD_LOOM_SWITCH.md) now supports
 all 27 transformations in any finite order. Each costs 312 ticks,
 and the rewritten state travels into the next command. Find a way
-to generate these commands from the current tape.
+to generate these commands from the current tape. In [a four-rule
+program](FORWARD_LOOM_PAIR.md), the register carries the parity
+of earlier writes. A single changed cell can reverse the final
+verdict. The compiler still prepares two literal passes.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -327,6 +337,13 @@ slot independently by its path through the padded records. This
 removes source replay from the reader for the aligned family.
 The initial installation uses the aligned phase graph and a slot
 for every candidate. General phase drift still needs a new method.
+
+[Uniform residues](COMPASS_BELL_CREST_UNIFORM.md) allow phase
+drift. Each unmarked appendant has the same length residue as the
+others, and all have the same residue for the number of ones. A
+four-coordinate finite graph then tracks each potential ancestor.
+One program doubles its ones forever on input 10 and reports a
+generated mark on input 01. The graph still bounds reporting depth.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly
