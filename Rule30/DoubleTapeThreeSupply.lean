@@ -38,7 +38,7 @@ theorem Down.drive (l : Down x (make k y)) : Drive x k := by
     exact (e.trans v).trans (by rw [card,if_pos (by omega)])
   rwa [show i+2-2=i by omega] at e
 
-private theorem base.full (y : Row) :
+theorem base.full (y : Row) :
     Fits (base y) (-404) 808 stockWord ∧ LeftEq (Guarded.after (base y) 404 404) y := by
   have f : Fits (base y) (-404) 808 stockWord := by
     have v := (Loop.load.full (v:=stockWord) (t:=404) (y:=y)
@@ -64,39 +64,45 @@ private theorem base.edge (y : Row) (t : Nat) (lt : t<404)
   rw [eq,move,shift,phase,Nat.zero_add]
   rfl
 
-private theorem lower (l : Down x (make k y)) (h : Mode x q) :
+private theorem lower (a : Arrival x q) (l : ∀ i< -404, shift x (-2) i=base y i) :
     ∀ u≤404, ∀ i< -404, frame (shift x (-2)) u i=frame (base y) u i := by
   intro u
   induction u with
   | zero =>
     intro _ i hi
-    rw [Ruler.origin,Ruler.origin,l i (by omega),make,if_pos (by omega)]
+    rw [Ruler.origin,Ruler.origin,l i hi]
   | succ u ih =>
     intro le i hi
     have lo := ih (by omega)
-    have a := base.edge y u (by omega) (-404) (by decide) (by decide)
+    have a₀ := base.edge y u (by omega) (-404) (by decide) (by decide)
     have b := base.edge y u (by omega) (-403) (by decide) (by decide)
-    have c := l.drive.border h u (by omega)
+    have c := a.border u (by omega)
     have more : ∀ j≤ -404, frame (shift x (-2)) u j=frame (base y) u j := by
       intro j hj
       by_cases lt : j< -404
       · exact lo j lt
-      rw [show j= -404 by omega,move,shift,a]
+      rw [show j= -404 by omega,move,shift,a₀]
       exact c.1
     rw [Ruler.add,Ruler.add,tick,tick,lo _ hi]
     by_cases e : i= -405
     · rw [e,show (-405:Int)+1= -404 by decide,show (-405:Int)+2= -403 by decide,
-        move,shift,shift,a,b]
+        move,shift,shift,a₀,b]
       exact congrArg (fun z => frame (base y) u (-405) ^^ z) c.2
     rw [more _ (by omega),more _ (by omega)]
 
-theorem Down.lower (l : Down x (make k y)) (h : Mode x q) :
+theorem Arrival.lower (a : Arrival x q) (l : ∀ i< -404, shift x (-2) i=base y i) :
     Down (run x 404) y := by
   intro i hi
   have v := (base.full y).2 i hi
-  rw [Guarded.after,shift,←Three.lower l h 404 (Nat.le_refl _) _ (by omega),move,shift,frame,
+  rw [Guarded.after,shift,←Three.lower a l 404 (Nat.le_refl _) _ (by omega),move,shift,frame,
     show i+ -↑(404:Nat)+ -2+↑(404:Nat)=i+ -2 by omega] at v
   exact v
+
+theorem Down.lower (l : Down x (make k y)) (h : Mode x q) :
+    Down (run x 404) y := by
+  apply (l.drive.arrive h).lower
+  intro i hi
+  rw [l i (by omega),make,if_pos (by omega)]
 
 theorem Down.send (l : Down x (make k y)) (h : Mode x q) :
     Down (run x 404) y ∧ Mode (run x 404) (next k q) :=

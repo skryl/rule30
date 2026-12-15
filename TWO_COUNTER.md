@@ -127,6 +127,19 @@ last-zero comparisons. In a continuing sequence the previous reply
 selects which comparison to perform on the next pair. The start of
 each job is fixed by its supplied width.
 
+## Repeating register operations at a stationary controller
+
+[A two-label controller per phase](DOUBLE_TAPE_THREE_SCHEDULE.md)
+accepts any nonempty repeating sequence of INC X, INC Y, DECJZ X
+and DECJZ Y. Each label and each exit can select either next label
+or halt. Arbitrary natural inputs have a proved finite bound even
+when a register grows forever. The operation order is fixed and
+the encoder supplies its two independent flag streams.
+
+[Finite trit programs](DOUBLE_TAPE_THREE_END.md) cost 4239 sites
+plus 33128 per instruction on common period-101 and blank tails.
+After their last state report they stay silent for the entire future.
+
 ## Arithmetic and feedback on one orbit
 
 * [Two instructions per round](TWO_REACH_PAIR.md) carry the actual

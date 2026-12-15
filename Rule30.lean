@@ -241,6 +241,7 @@ import Rule30.DoubleTapeStationTap
 import Rule30.DoubleRelayBalanceResult
 import Rule30.TwoReachMarker
 import Rule30.CompassGrowthCounterRaceStoreCrop
+import Rule30.DoubleTapeThreeScheduleRun
 -- End noncyclic research
 
 import Rule30.Cascade

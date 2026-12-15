@@ -3474,6 +3474,54 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.count
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.finiteRead
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.card_one
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.away
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.silent
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.match_prefix
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.consume
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.extend
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.sample
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.continued
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.ready
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.exact_time
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.rewind
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.preimage
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.one
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.packed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.left
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.right
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Finish.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.Ordered.forward
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.Ordered.rising
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.Ordered.bounded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.Ordered.zero
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.walk.ordered
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.loc.rep
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.line.rep
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.X.ordered
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.Y.ordered
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.stable
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.recur
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.bound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.done
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.loc.next
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.advance
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.trace
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.current
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.sim
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.counts
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.row
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.initial
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule.size
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Arrival.ofLane
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Arrival.next
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Arrival.border
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.base.full
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Arrival.lower
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
