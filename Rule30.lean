@@ -1239,3 +1239,5 @@ import Rule30.CompassBellApertureSevenSoundPortPilot
 import Rule30.ForwardLoomForgeResult
 import Rule30.ForwardLoomBendWheelTag
 import Rule30.CompassBellApertureSevenSoundPortPilotCopies
+import Rule30.WatchHeadCanalBetweenResult
+import Rule30.QuickStopAperture

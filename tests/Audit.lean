@@ -52159,3 +52159,86 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Pilot.Twins.equal
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Pilot.Twins.different
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Marks.seen
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Marks.settled
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Clocks.settled
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Strip.link
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Strip.rigid
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Clocks.quiet
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.width
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Seen.replay
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Seen.valid
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Seen.inside
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.lanes
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.uniform
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Seen.high
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Seen.pick
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.join
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.nextBit
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.front
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.lengths
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Seen.fan
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.certify
+}
+
+audit_batch {
+#print axioms Quick.Stop.Free.Port.Aperture.original
+#print axioms Quick.Stop.Free.Port.Aperture.Matches.bit
+#print axioms Quick.Stop.Free.Port.Aperture.noReader
+#print axioms Quick.Stop.Free.Port.Aperture.noCompiler
+#print axioms Quick.Stop.Free.Port.Aperture.Quiet.clock
+#print axioms Quick.Stop.Free.Port.Aperture.beginAt
+#print axioms Quick.Stop.Free.Port.Aperture.At.ordinary
+#print axioms Quick.Stop.Free.Port.Aperture.path
+#print axioms Quick.Stop.Free.Port.Aperture.Language.lt
+#print axioms Quick.Stop.Free.Port.Aperture.Language.last
+#print axioms Quick.Stop.Free.Port.Aperture.Language.pair
+#print axioms Quick.Stop.Free.Port.Aperture.Language.triple
+#print axioms Quick.Stop.Free.Port.Aperture.Language.bounded
+#print axioms Quick.Stop.Free.Port.Aperture.same
+#print axioms Quick.Stop.Free.Port.Aperture.check12
+#print axioms Quick.Stop.Free.Port.Aperture.check13
+#print axioms Quick.Stop.Free.Port.Aperture.check14
+#print axioms Quick.Stop.Free.Port.Aperture.check15
+#print axioms Quick.Stop.Free.Port.Aperture.check16
+#print axioms Quick.Stop.Free.Port.Aperture.check17
+#print axioms Quick.Stop.Free.Port.Aperture.check18
+#print axioms Quick.Stop.Free.Port.Aperture.check19
+#print axioms Quick.Stop.Free.Port.Aperture.check20
+#print axioms Quick.Stop.Free.Port.Aperture.check21
+#print axioms Quick.Stop.Free.Port.Aperture.check22
+#print axioms Quick.Stop.Free.Port.Aperture.check23
+#print axioms Quick.Stop.Free.Port.Aperture.check24
+#print axioms Quick.Stop.Free.Port.Aperture.check25
+#print axioms Quick.Stop.Free.Port.Aperture.check26
+#print axioms Quick.Stop.Free.Port.Aperture.check27
+#print axioms Quick.Stop.Free.Port.Aperture.check28
+#print axioms Quick.Stop.Free.Port.Aperture.check29
+#print axioms Quick.Stop.Free.Port.Aperture.check30
+#print axioms Quick.Stop.Free.Port.Aperture.check31
+#print axioms Quick.Stop.Free.Port.Aperture.check32
+#print axioms Quick.Stop.Free.Port.Aperture.check33
+#print axioms Quick.Stop.Free.Port.Aperture.impB_iff
+#print axioms Quick.Stop.Free.Port.Aperture.scan_read
+#print axioms Quick.Stop.Free.Port.Aperture.works
+#print axioms Quick.Stop.Free.Port.Aperture.validColor
+#print axioms Quick.Stop.Free.Port.Aperture.pair
+#print axioms Quick.Stop.Free.Port.Aperture.triple
+#print axioms Quick.Stop.Free.Port.Aperture.add
+#print axioms Quick.Stop.Free.Port.Aperture.bit
+#print axioms Quick.Stop.Free.Port.Aperture.At.extend
+#print axioms Quick.Stop.Free.Port.Aperture.At.pass
+#print axioms Quick.Stop.Free.Port.Aperture.At.next
+#print axioms Quick.Stop.Free.Port.Aperture.Path.grow
+#print axioms Quick.Stop.Free.Port.Aperture.interior
+#print axioms Quick.Stop.Free.Port.Aperture.allows
+#print axioms Quick.Stop.Free.Port.Aperture.wide
+#print axioms Quick.Stop.Free.Port.Aperture.Safe.quiet
+#print axioms Quick.Stop.Free.Port.Aperture.Interior.index
+#print axioms Quick.Stop.Free.Port.Aperture.collision
+#print axioms Quick.Stop.Free.Port.Aperture.missing
+#print axioms Quick.Stop.Free.Port.Aperture.site
+#print axioms Quick.Stop.Free.Port.Aperture.consecutive
+}
