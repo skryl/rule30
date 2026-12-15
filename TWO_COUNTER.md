@@ -63,6 +63,10 @@ outward trip. Its distance still acts as external memory.
 can shorten an arbitrarily long X transfer and change the subsequent
 instruction from INC Y to DEC Y. The edited trace is a reader test.
 
+[A late debit on a second transfer](COMPASS_GROWTH_COUNTER_RACE_RELAY.md)
+selects between a stationary report and a run in which the total
+grows by one at every pass.
+
 ## Unbounded halting at a fixed site
 
 [The stationary construction](TWO_COLUMN_MACHINE.md) proves
@@ -233,6 +237,9 @@ in the fixed command width, and the readout moves.
 now uses the very same returns. A mode bit selects subtraction of
 one or addition of three modulo eight. A low write can change the
 physical carry and the next high bit.
+[Higher digits on the same orbit](DOUBLE_TAPE_PROBE_COUNTER.md)
+give the increasing residue at any requested precision while a
+second register measures the distance left to the marker.
 [At a chosen opening](DOUBLE_TAPE_PROBE_OBSERVED.md) the same write
 also controls a fixed detector. Its lower tape is independent of the
 initial count once that opening is chosen.
@@ -279,6 +286,8 @@ word now tests whether Y covers min(X, 2).
   Y test to choose one or three credits per X debit. They return
   the amount to X and compute parity. One stationary column reports
   both the halting answer and the negative answer.
+  [Three samples on one site](TWO_QUICK_SPARSE.md) suffice.
+  Two cannot work even with an adaptive second probe.
 * [One register controls the rate](TWO_FIVE_RATE.md) of transfer
   from X to Y. An edit to the initial Y test produces two Y amounts
   differing by X, which disagree on exactly X later physical tests.
@@ -288,6 +297,12 @@ word now tests whether Y covers min(X, 2).
   [A one-column version](DOUBLE_RELAY_WATCH_COLUMN.md) watches site
   2 continuously for two successive zeros. Three adjacent zeros on
   one row at sites 1–3 also identify the first report.
+  [A missing high](DOUBLE_RELAY_WATCH_BEAT.md) identifies the
+  exact starting counters. All nonhalting inputs have the same
+  infinite trace on that column.
+* [Feeding a sign back to Y](DOUBLE_RELAY_WIRE.md) on every X debit
+  changes the next Y test for arbitrarily many returns. The initial
+  registers are arbitrary and Y takes values zero or one on return.
 * [A conditional X credit](TWO_FEEDBACK_COUPLED.md) follows two tests
   at the same moving site six ticks apart. Changing the credit can
   propagate across arbitrarily many launches to the last X-zero test.

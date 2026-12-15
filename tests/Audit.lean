@@ -4408,6 +4408,63 @@ audit_batch {
 #print axioms Two.Quick.late
 #print axioms Two.Quick.disagrees
 }
+
+audit_batch {
+#print axioms Two.Feedback.Five.Watch.Window.setup
+#print axioms Two.Feedback.Five.Watch.Window.sounds
+#print axioms Two.Feedback.Five.Watch.Window.waiting
+#print axioms Two.Feedback.Five.Watch.Window.firstLost
+#print axioms Two.Feedback.Five.Watch.Window.inverse
+#print axioms Two.Feedback.Five.Watch.Window.decoded
+#print axioms Two.Feedback.Five.Watch.Window.separates
+#print axioms Two.Feedback.Five.Watch.Window.traces
+#print axioms Two.Feedback.Five.Watch.Window.Rhythm.first
+#print axioms Two.Feedback.Five.Watch.Window.Rhythm.after
+#print axioms Two.Feedback.Five.Watch.Window.beat
+#print axioms Two.Feedback.Five.Watch.Window.beatLate
+#print axioms Two.Feedback.Five.Watch.Wire.At.beat
+#print axioms Two.Feedback.Five.Watch.Wire.At.forcedBeat
+#print axioms Two.Feedback.Five.Watch.Wire.At.missing
+#print axioms Two.Feedback.Five.Watch.Wire.At.forcedMissing
+#print axioms Two.Feedback.Five.Watch.Wire.pair
+#print axioms Two.Feedback.Five.Watch.Wire.cost
+#print axioms Two.Feedback.Five.Watch.Wire.install
+#print axioms Two.Feedback.Five.Watch.Wire.Live.unique
+#print axioms Two.Feedback.Five.Watch.Wire.At.feedback
+#print axioms Two.Feedback.Five.Watch.Wire.At.reroute
+#print axioms Two.Feedback.Five.Watch.Wire.Fork.read
+#print axioms Two.Feedback.Five.Watch.Wire.Fork.later
+#print axioms Two.Feedback.Five.Watch.Wire.paired
+#print axioms Two.Feedback.Five.Watch.Wire.At.zeroY
+#print axioms Two.Feedback.Five.Watch.Wire.At.firstX
+#print axioms Two.Feedback.Five.Watch.Wire.At.markX
+#print axioms Two.Feedback.Five.Watch.Wire.At.forcedReport
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Relay.uniform
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Relay.alternative
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Relay.protectedFlight
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Relay.contactState
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Relay.testing
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Relay.growing
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Relay.At.advance
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.load.live
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Live.advance
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Live.contact
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Live.carry
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Live.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Live.nextBit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Band.persist
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Live.coupled
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.load.coupled
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Live.path
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Path.returned
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Path.helper
+#print axioms Two.Quick.Sparse.correctFour
+#print axioms Two.Quick.Sparse.positive
+#print axioms Two.Quick.Sparse.negative
+#print axioms Two.Quick.Sparse.no_pair
+#print axioms Two.Quick.Sparse.no_adaptive
+#print axioms Two.Quick.Sparse.no_short
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

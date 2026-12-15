@@ -286,6 +286,11 @@ import Rule30.DoubleTapeProbeObserved
 import Rule30.DoubleTapeThreeTandemSim
 import Rule30.TwoRenewPipeline
 import Rule30.TwoQuickBranch
+import Rule30.DoubleRelayWireBeat
+import Rule30.DoubleRelayWireInput
+import Rule30.CompassGrowthCounterRaceRelayResult
+import Rule30.DoubleTapeProbePath
+import Rule30.TwoQuickSpan
 -- End noncyclic research
 
 import Rule30.Cascade
