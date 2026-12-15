@@ -1227,3 +1227,6 @@ import Rule30.WatchHeadCanalAnthemResult
 import Rule30.ForwardLoomReelResult
 import Rule30.QuickStopLoopbackResult
 import Rule30.CompassBellApertureSevenSoundPortEscort
+import Rule30.HiddenTileHollyPass
+import Rule30.HiddenTileHollyPeriod
+import Rule30.ForwardLoomBendCode

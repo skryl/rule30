@@ -1,0 +1,100 @@
+import Rule30.HiddenTileHollyTack
+
+/-! A blank 1,280-cell spacer leaves 308 certified cells at
+the beginning of the eastward part of the trip. -/
+namespace Rule30.HiddenTile.Holly.Home
+open Ivy.Bud (Stored)
+open Plan.Packed (join)
+open Rule30.Packet (Has evolve)
+open Stride (elapsed checkSteps parse sound)
+open Fir (view)
+open Routing.Op (LeftEq)
+open Restart (under)
+open Recurrent (frame)
+
+def pulse (i : Value) : Nat := [
+  0x4d687c0e90779a7a005edf5e59b96b6e18540554155409e2ebe6d6c6d0b16c706606c34737b00,
+  0xa6b43e07483bcd3d002f6faf2cdcb5b70c2a02aa0aaa04f175f36b636858b638330361a39bd80,
+  0x15e7cb3e0df928d98167e36472d1eff5e7531553555323536c4bdfabcee9faed899bbd2e59ec0,
+  0xe082e43fee642d043492b5dab47d66e0d900a92aa91aa930cd8ef5c19ea57c19c9f49e972cf6,
+  0x2638c7c80477ccb1caffd28952d0a74629f035fd55f555fb2e9a428c5c57a0c5cfc2fc5e3ce26,
+  0x3820b90ffb990b410d24ad76ad1f59b836402a4aaa46aa4c3363bd7067a95f06727d27a5cb3d8,
+  0x6d0e1e70c503fb53b0ce0d4fa79688050e576d5755577d5749be102a1c8b828937ba2178f3898,
+  0x964c8e65b610257265cc55c2e3cb70364f44954555441545fa0ce1ac9f631b7f422dcc34737b0][i.val]!
+def sector (i : Value) := join 1 1280 0 (stem i)
+private def path (i : Value) := parse [
+  "3333333333333113133113333333333133333333333333133333331313333333333333333333333333131333333333333331333333333333313333333333333333333333333333133331333333333333333331333333333333333333333333333333333333333333333333313333333311",
+  "33333333133113133313333333313333333333333333333333333333313333333333333333333333333131333333333333331333333333333313333333333333333333333333333133331333333333333333331333333333333333333333333333333333333333333333333313333331",
+  "333333333333333333131333333333333333333333333333331333333333333333333333333313133333333333333133333333333331333333333333333333333333333313333133333333333333333133333333333333333333333333333333333333333333333331333333333311",
+  "333331333333333313333333333133333333333333333333331333333333333333333333333313133333333333333133333333333331333333333333333333333333333313333133333333333333333133333333333333333333333333333333333333333333333331333333333331",
+  "333333333333331333331333333331333333333333333333333313333333333333333333333333131333333333333331333333333333313333333333333333333333333333133331333333333333333331333333333333333333333333333333333333333333333333313333333331",
+  "3333331313313311313331333333331333333333333333333333333333331333333333333333333333333313133333333333333133333333333331333333333333333333333333333313333133333333333333333133333333333333333333333333333333333333333333333331333311",
+  "3333333333333333333333313333333333333333333333333333333133333333333333333333333331313333333333333313333333333333133333333333333333333333333331333313333333333333333313333333333333333333333333333333333333333333333333133333",
+  "333333333333331333331333333331333333333333333333333313333333333333333333333333131333333333333331333333333333313333333333333333333333333333133331333333333333333331333333333333333333333333333333333333333333333333313333333331"][i.val]!
+
+def cold (y : Row) : Row := fun j =>
+  if j< -1280 then under (fun _ => 0) (-640) 640 (view y 640) j else false
+
+def Launch (y : Row) := batch send (cold y)
+def start (x : Row) := view (run x 965) (-790)
+
+set_option maxRecDepth 8000
+set_option maxHeartbeats 40000000
+
+private theorem test (i : Value) :
+    elapsed (path i)=640 ∧
+    checkSteps (pulse (label i)) 308 (1280+length i) (sector i) (path i)=true := by
+  decide +revert +kernel
+
+private theorem blank (t : Nat) : evolve 0 t=0 := by
+  induction t with
+  | zero => rfl
+  | succ t ih => exact ih
+
+variable {x y : Row} {i : Value}
+
+theorem zeros (g : LeftEq x (cold y)) : Has x (-1280) 1280 0 := by
+  intro j h
+  rw [g _ (by omega),cold,if_neg (by omega)]
+  simp
+
+theorem preserved (g : LeftEq x (cold y)) :
+    LeftEq (view (run x 640) (-640)) y := by
+  have h := Restart.realized (x:=x) (t:=0) (d:=640) (j:= -640)
+    (c:=fun _ => 0) (y:=view y 640) (by
+      intro j l
+      rw [run,g _ (by omega),cold,if_pos (by omega)]) (by
+      intro t l r q
+      have z := (zeros g).after (m:=2) t (by omega) r q
+      rw [blank] at z
+      rw [Nat.zero_add,Ruler.frame]
+      rw [z]
+      congr 1
+      omega)
+  intro j l
+  rw [view,←Nat.zero_add 640,h _ (by omega),view,show (640:Int)+(-640+j)=j by omega]
+
+theorem climbed (g : Stored x (cold y) (length i) (stem i)) :
+    LeftEq (view (run x 640) (-640)) y ∧ Strip (view (run x 640) (-640)) 0 308 (pulse (label i)) := by
+  have w : Has x (-1280+↑(1280:Nat)) (length i) (stem i) := by simpa using g.word
+  have h := sound ((zeros g.base).append w) (test i).2
+  rw [(test i).1] at h
+  refine ⟨preserved g.base,?_⟩
+  intro k l
+  rw [view,h _ l]
+  congr 1
+  omega
+
+theorem launch (g : Packet x (Launch y) i) :
+    LeftEq (start x) y ∧ Strip (start x) 0 308 (pulse (label i)) := by
+  have h : view (run (frame x 25) 640) (-640)=start x := by
+    have e : frame x 25=view (run x 325) (-150) := by
+      funext k
+      rw [frame,view]
+      congr 1;omega
+    funext k
+    rw [e,Fir.view_run,←run_add,start,view,view,view]
+    congr 1 <;> omega
+  exact h ▸ climbed (sent (y:=cold y) g)
+
+end Rule30.HiddenTile.Holly.Home
