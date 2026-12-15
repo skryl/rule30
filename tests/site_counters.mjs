@@ -16,7 +16,15 @@ for(const [,entries] of counterGroups){
       const p=new URLSearchParams(demo.split("?")[1]);
       assert.equal(p.get("demo"),"counters");
       const s=twoCounter(p.get("mode"),+p.get("x"),+p.get("y"),p.get("edit")??"none");
-      assert.deepEqual(s.hits,[+p.get("t")],title);
+      const t=+p.get("t");
+      if(ref==="Serial.read")assert.equal(s.serial[t].hit,true,title);
+      else if(ref==="Serial.first")assert.equal(s.serial[t].done,true,title);
+      else if(ref==="Serial.edited"){
+        const w=s.writes.find(w=>w.name===s.edit);
+        assert.equal(t,w.returnTick,title);
+        assert.equal(s.serial[t].gate,true,title);
+        assert.equal(s.serial[t].b,1-w.sign,title);
+      }else assert.deepEqual(s.hits,[t],title);
     }
   }
 }
@@ -131,6 +139,23 @@ assert.throws(()=>twoCounter("beat",0,32));
 assert.throws(()=>twoCounter("beat",0,0,"transfer"));
 for(const t of [0,160,314,511,513])assert.throws(()=>recoverY(t));
 assert.equal(recoverY(512),2);
+// Compare every live probe and trigger against the opening digit cells.
+function checkSerial(s){
+  assert.equal(s.serial.length,s.T+2);
+  assert.equal(s.serial.at(-1).done,true);
+  const gates=s.serial.filter(a=>a.gate);
+  assert.equal(gates.length,s.T/13+1);
+  for(let i=0;i<s.serial.length;i++){
+    const a=s.serial[i],site=s.station-9*Math.floor(i/13);
+    assert.equal(a.j,i%13===0?site:site-11);
+    assert.equal(a.b,s.cell(i,a.j));
+    assert.equal(!!a.hit,i%13===12);
+    if(a.hit){
+      assert.match(a.window,/^[01]1[01]001$/);
+      assert.equal(a.last,2*s.cell(i-12,site-18)+s.cell(i-12,site-13));
+    }
+  }
+}
 // Compare the full initial patch and continuous measurement with reference
 // hashes from double_relay_fold.install and replay(...,extra=0).
 const digest=s=>createHash("sha256").update(s).digest("hex").slice(0,18);
@@ -152,6 +177,7 @@ for(const [x,y] of [...Array.from({length:10},(_,i)=>[0,i]),[2,0],[1,2],[3,9]]){
   let baseline;
   for(const edit of foldEdits(x,y)){
     const s=twoCounter("fold",x,y,edit);
+    checkSerial(s);
     if(edit==="none")baseline=s;
     const accept=(parity(x+(y>>2))!==parity(y%4))!==(edit!=="none");
     assert.equal(s.loss,accept?s.end:null);
@@ -198,6 +224,7 @@ for(let x=0;x<4;x++)for(let y=0;y<4;y++){
     const s=twoCounter("fixed",x,y,edit);
     assert.equal(s.end,13899);
     assert.equal(s.T,741);
+    checkSerial(s);
     assert.equal(s.records[0].x,x);
     assert.equal(s.records[0].y,y);
     assert.deepEqual(s.hits,parity(4*x+y)!==(edit!=="none")?[13899]:[]);

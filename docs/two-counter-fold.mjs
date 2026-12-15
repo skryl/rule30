@@ -143,6 +143,32 @@ function fixedGroup(bank,n,q,k,slot,fields){
 
 // Bits are packed in increasing site order with a moving origin. The
 // eastern half-line is all zero, so the right shift is exact there too.
+// One measurement per tick, including the actual gate on arrival.
+// At the first a1b001 the next tick opens a gate nine cells west.
+// A high on the first sample after a gate confirms the terminal key.
+function listener(start){
+  let site=start,window="",gate=true,done=false,last=null;
+  return (raw,lo)=>{
+    if(done)return null;
+    const j=gate?site:site-11,b=bit(raw,j-lo);
+    if(gate){
+      gate=false;
+      window="";
+      return {j,b,gate:true,last,window};
+    }
+    if(!window&&b)done=true;
+    window=(window+b).slice(-6);
+    const hit=/^.1.001$/.test(window);
+    if(hit){
+      const a=+window[0],c=+window[2];
+      last=2*(a^c)+1-c;
+      gate=true;
+      site-=9;
+    }
+    return {j,b,window,hit,last,done};
+  };
+}
+
 export function foldCounter(x,y,edit="none",fixed=false){
   if(![x,y].every(n=>Number.isInteger(n)&&n>=0&&n<=(fixed?3:foldMax))||
     !(fixed?fixedEdits:foldEdits(x,y)).includes(edit))throw new Error("Invalid fold input");
@@ -156,19 +182,22 @@ export function foldCounter(x,y,edit="none",fixed=false){
   let raw=pack(prefix+seed.data),spatial=null,source;
   const records=[],writes=[],edits={},column=[],flips=new Map(),chunks=[];
   const chunk=64,fields=slots();
-  let active=true,field,group,input,incoming;
+  let active=true,field,group,input,incoming,opening,k=-1;
+  const serial=[],listen=listener(seed.start+seed.data.length-2);
   // Diagnostic flips apply after the displayed row and before its successor.
   const advance=(a,t)=>step(flips.has(t)?a^(1n<<BigInt(flips.get(t)-origin-t)):a);
   for(let t=0;t<=end;t++){
     if(t%chunk===0)chunks.push(raw);
     const lo=origin+t;
-    if(t<=T&&t%13===0){
-      const edge=lo+raw.toString(2).length-1;
-      const n=(station+1+T-edge)/13;
-      if(!Number.isInteger(n)||n<0||n>ds.length)throw new Error("Unaligned fold clock");
-      const site=pin+9*n;
+    const sample=listen(raw,lo);
+    if(sample)serial.push(sample);
+    if(sample?.gate){
+      opening=t;
+      k++;
+      const site=sample.j,n=(site-pin)/9;
+      if(n<0||!Number.isInteger(n))throw new Error("Misaligned serial opening");
       const bank=(raw>>BigInt(site-22*n-lo))&((1n<<BigInt(22*n+2))-1n);
-      const q=bit(raw,site-lo),k=ds.length-n;
+      const q=sample.b;
       source=null;
       if(!fixed||n===0)source={t,site,...decode(bank,n,q)};
       else if(n<=2)source={t,site,pc:n===2?"scan":"judge",x:0,y:q};
@@ -185,8 +214,7 @@ export function foldCounter(x,y,edit="none",fixed=false){
       }
       if(source)records.push(source);
     }
-    const k=Math.floor(t/13);
-    if(t<T&&t%13===11&&(fixed?k===field.k+1:["keep","add"].includes(source.pc))){
+    if(sample&&!sample.done&&t-opening===11&&(fixed?k===field.k+1:["keep","add"].includes(source.pc))){
       const j=station-9*k-7,name="w"+writes.length,sign=bit(raw,j-lo);
       if(edit===name)flips.set(t,j);
       edits[name]=[t,j];
@@ -203,6 +231,7 @@ export function foldCounter(x,y,edit="none",fixed=false){
     if(spatial===null&&!three)spatial=t;
     raw=advance(raw,t);
   }
+  if(k!==ds.length||!serial.at(-1).done||serial.length!==T+2)throw new Error("Incomplete serial trace");
   const clock=measureClock(column.join(""),spatial);
   const flip=edits[edit];
   let cached=-1,rows;
@@ -235,7 +264,7 @@ export function foldCounter(x,y,edit="none",fixed=false){
     writing.set(w.open,w.site);
     writing.set(w.returnTick,w.site);
   }
-  return {...clock,seed,end,cell,read,origin,flips,records,writes,edits,flip,edit,x,y,T,station,pin,
+  return {...clock,serial,seed,end,cell,read,origin,flips,records,writes,edits,flip,edit,x,y,T,station,pin,
     mode:fixed?"fixed":"fold",turn:writes[0].t,checkpoints,center,
-    regions:t=>[...(writing.has(t)?[[writing.get(t),1,"pulse"]]:[]),[t<=T?center(t):2,1,"data"]]};
+    regions:t=>[...(writing.has(t)?[[writing.get(t),1,"pulse"]]:[]),[serial[t]?.j??2,1,"data"]]};
 }

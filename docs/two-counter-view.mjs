@@ -47,6 +47,25 @@ function returnPanel(s){
       ${s.x<=s.y+1?'<button type="button" class="outline" data-count-example>Load 4, 1</button>':""}</div>`;
 }
 
+function serialLesson(s){
+  return `<h3>Listen for the next digit</h3>
+    <p>Read the gate, then sample one cell eleven sites west. The first six readings that fit <code>a1b001</code> give the digit. Its high bit is a XOR b and its low bit is 1 − b. The next tick opens a new gate nine sites west of the old one.</p>
+    <div class="jumps">${seek(12,"First digit")}${seek(13,"Next gate")}${seek(s.T+1,"Confirm the key")}</div>
+    <p>A high immediately after a gate ends the tape. This one-cell reader times the instruction list. The register values use a wider view of each opening.</p>
+    ${proof("DoubleRelayPulseSerialRead","Serial.read",counterRevision,49)}
+    ${proof("DoubleRelayPulseSerialEdit","Serial.edited",counterRevision,32)}`;
+}
+
+function serialReport(s,t){
+  const a=s.serial[t];
+  const cells=$("#count-bits");
+  cells.innerHTML=digits((a?.window??"").padStart(6,"·"));
+  cells.classList.toggle("matched",!!a?.hit);
+  $("#count-probe").textContent=!a?"Key confirmed at tick "+(s.T+1):
+    "Site "+a.j+" · "+(a.done?"Key confirmed":a.gate?"Gate "+a.b:
+      a.hit?"Digit "+a.last:"Listening");
+}
+
 function foldDetails(s){
   const pass=s.writes.map((w,i)=>{
     const r=s.records[(w.t+2)/13];
@@ -59,6 +78,7 @@ function foldDetails(s){
     <p>Each write above shows the bit sent and the registers two ticks later. The instruction list reads the actual row every 13 ticks. At tick ${s.T} the row reaches ${s.records.at(-1).pc==="halt"?"HALT":"an infinite loop"}. Site 2 reports with two consecutive lows, ending at tick ${s.end} if the run halts.</p>
     ${proof("DoubleRelayFoldRead","Fold.trace",counterRevision,73)}
     ${proof("DoubleRelayFoldLoop","Fold.propagate",counterRevision,49)}
+    ${serialLesson(s)}
   </section>
   <section class="card">
     <h2>Change a later pass</h2>
@@ -83,6 +103,7 @@ function fixedDetails(s){
     <p>Each slot combines its input with the incoming bit by XOR. Two ticks after the sign is sent, the result occupies the input’s original site. Track it over all 26 ticks.</p>
     ${entries}
     ${proof("DoubleRelayFixedContact","Fixed.overwrite",counterRevision,69)}
+    ${serialLesson(s)}
   </section>
   <section class="card">
     <h2>Follow one changed bit</h2>
@@ -204,6 +225,7 @@ function report(s,t){
   for(const button of $$("[data-count-record]"))
     button.setAttribute("aria-current",String(+button.dataset.countRecord===sample?.t));
   if(["return","beat","fold","fixed"].includes(s.mode)&&sample)scrollRecords();
+  if(s.serial)serialReport(s,t);
   if(s.mode==="fixed")return fixedReport(s,t);
   if(s.mode==="fold")return foldReport(s,t);
   if(s.mode==="beat")return beatReport(s,t);
@@ -221,6 +243,9 @@ function monitor(s){
       <div class="row"><div class="count-digits" id="count-window"></div>
         <span>Target <code>${s.pattern}</code></span></div>
       ${s.mode==="beat"||s.mode==="fold"||s.mode==="fixed"?'<div id="count-strip" aria-label="Last twelve samples at site two"></div>':""}
+      ${s.serial?`<div class="count-serial"><h3>Moving probe</h3><span id="count-probe"></span>
+        <div class="row"><div id="count-bits" class="count-digits" aria-label="Six samples at the probe"></div>
+          <span>Seek <code>a1b001</code></span></div></div>`:""}
     </div>
     <div class="count-records">
       <h3>Decoded instructions</h3>

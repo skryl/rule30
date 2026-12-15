@@ -521,6 +521,9 @@ button.loop-line{font:12px var(--mono);color:var(--muted);border:1px solid trans
 .count-digits{display:flex;gap:3px}
 .count-digits b{font:16px var(--mono);padding:4px 7px;background:var(--raised);border:1px solid #375042;border-radius:4px;color:var(--accent)}
 .count-digits.matched b{background:var(--accent);color:var(--bg)}
+.count-serial{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.count-serial .count-digits b{padding:3px 5px;font-size:14px}
+#count-probe{font:13px var(--mono);color:var(--accent)}
 .count-bench .monitor .count-records{gap:3px}
 .count-list{max-height:155px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;position:relative}
 .count-record{display:grid;grid-template-columns:4ch 1fr 5ch 5ch;gap:6px;width:100%;font:13px var(--mono);text-align:right;padding:6px}

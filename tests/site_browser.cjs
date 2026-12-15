@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),18);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,289);
+    assert.equal(count,291);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -224,6 +224,13 @@ async function run() {
     await page.selectOption("#count-mode","fixed");
     await page.fill("#count-x","3");await page.fill("#count-y","1");
     await click("#count-input button");await time(0);await at("#end","13899");
+    await click('[data-count-t="12"]');await time(12);
+    await at("#count-probe","Site 7083 · Digit 0");
+    await at("#count-bits","111001");
+    await click('[data-count-t="13"]');await time(13);
+    await at("#count-probe","Site 7085 · Gate 1");
+    await click('[data-count-t="742"]');await time(742);
+    await at("#count-probe","Site 6570 · Key confirmed");
     await click('[data-count-t="559"]');await time(559);
     await at("#count-sample","Site 6689 reads 1. Incoming bit 1.");
     await click('[data-count-t="585"]');await time(585);

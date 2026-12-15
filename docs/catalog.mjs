@@ -18,7 +18,9 @@ export function catalog(main,experiments){
     ["Start here",[
       [url("queue","n",2),"Two-slot NAND queue"],[url("queue","n",3),"Three-slot NAND queue"],
       [url("queue","n",4),"Four-slot NAND queue"],[url("loop"),"One-bit loop"]]],
-    ["Two-counter machines",modesOf("counters",counterModes)],
+    ["Two-counter machines",[...modesOf("counters",counterModes),
+      [url("counters","mode","fixed&x=3&y=1&t=12"),"Read a digit at one cell"],
+      [url("counters","mode","fixed&x=3&y=1&edit=w1&t=585"),"Hear a changed gate"]]],
     ...families("growth",newGroups),
     ...families("storage",groups),
     ["Clock control",modesOf("clocks",modes)],
