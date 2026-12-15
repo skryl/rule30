@@ -127,6 +127,14 @@ arbitrary sequences of data and separators. Its signed rank halves
 at each successful return. A two-cell detector handles the resulting
 nonregular language with two lengths prepared before the run.
 Different queues can still have the same pair of lengths.
+[A second layout](HIDDEN_TILE_BALANCE.md) prepares no counts. Each
+of the quadratically many position pairs selects a fixed packet
+using the XOR of two signs. Rule 30 performs the population test.
+
+[Five-state programs](COMPASS_BELL_FIVE.md) implement any finite
+Boolean formula with a stationary alarm, using a register and a
+controller prepared for all occurrences. Find a way to generate
+the next instruction on demand from the state of the queue.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -207,6 +215,12 @@ an infinite family of tables. On silent runs a repeated triple can
 grow by any fixed number of copies every three commands. One changed
 input bit can lead to an arbitrarily late generated mark. The growth
 is repetitive. Seek independent data in the returning symbols.
+
+[Phase-aligned tables](COMPASS_BELL_CREST_ALIGNED.md) allow any
+number of rules, any marked phase and every finite input. The
+unmarked rules must append whole multiples of the period. A finite
+graph then bounds the first reporting generation. That reasoning
+breaks down when past writes decide future phase alignment.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly

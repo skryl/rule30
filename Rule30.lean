@@ -507,3 +507,8 @@ import Rule30.CompassBellReflectRoute
 import Rule30.CompassBellCrestGrowth
 import Rule30.WatchHeadCanalKey
 import Rule30.ForwardLoomMemoryCascade
+import Rule30.HiddenTilePacket
+import Rule30.HiddenTileFirst
+import Rule30.CompassBellReflectTiles
+import Rule30.CompassBellApertureFive
+import Rule30.CompassBellCrestAligned

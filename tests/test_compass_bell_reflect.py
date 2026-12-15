@@ -1,7 +1,9 @@
 from itertools import product
-from unittest import TestCase
+from unittest import TestCase, skipUnless
 
-from compass_bell_reflect import budget, encode, extract, lengths, rank, replay, route, source, walk
+from hidden_tile_balance import PIN
+
+from compass_bell_reflect import budget, encode, extract, lengths, packets, rank, replay, route, source, walk
 from rule30 import words
 
 
@@ -55,6 +57,12 @@ class TestBellReflect(TestCase):
         t = replay(walk("111101"))
         self.assertEqual((t.mark, t.first), (194, 1321))
         self.assertEqual([rank(x) for _, x in t.waves], [4, 2, 1])
+
+    @skipUnless(PIN.is_file(), "build hidden_tile_pin for physical packet comparisons")
+    def test_packets(self):
+        for bits, literal in (("0", False), ("10", False), ("000101", True), ("010001", True)):
+            _, mark, data = packets(bits, literal=literal)
+            self.assertEqual(bool(data.hits), mark is not None)
 
     def test_reject(self):
         for invalid in ("", "001", "000000", "000001000001", "001001", "a00001", "0000010"):
