@@ -52379,3 +52379,37 @@ audit_batch {
 #print axioms Quick.Stop.Free.Tripwire.transfer
 #print axioms Quick.Stop.Free.Tripwire.initial
 }
+
+audit_batch {
+#print axioms HiddenTile.Holly.Home.Direct.restores
+#print axioms HiddenTile.Holly.Home.Direct.reserved
+#print axioms HiddenTile.Holly.Home.Direct.bits
+#print axioms HiddenTile.Holly.Home.Direct.direct
+#print axioms HiddenTile.Holly.Home.Direct.safe
+#print axioms HiddenTile.Holly.Home.Direct.checked
+#print axioms HiddenTile.Holly.Home.Direct.mounted
+#print axioms HiddenTile.Holly.Home.Direct.Ready.after
+#print axioms HiddenTile.Holly.Home.Direct.Ready.read
+#print axioms HiddenTile.Holly.Home.Direct.exterior
+#print axioms HiddenTile.Holly.Home.Direct.material
+#print axioms HiddenTile.Holly.Home.Direct.loaded
+#print axioms HiddenTile.Holly.Home.Direct.literal
+#print axioms HiddenTile.Holly.Home.Direct.installation
+#print axioms HiddenTile.Holly.Home.Direct.cyclic
+#print axioms HiddenTile.Holly.Home.Direct.stateAt
+#print axioms HiddenTile.Holly.Home.Direct.Ready.early
+#print axioms HiddenTile.Holly.Home.Direct.Loaded.vertical
+#print axioms HiddenTile.Holly.Home.Direct.Loaded.spatial
+#print axioms HiddenTile.Holly.Home.Direct.Loaded.missing
+#print axioms HiddenTile.Holly.Home.Direct.Loaded.read
+#print axioms HiddenTile.Holly.Home.Direct.fixedProgram
+#print axioms HiddenTile.Holly.Home.Direct.Closed.before
+#print axioms HiddenTile.Holly.Home.Direct.Ready.initial
+#print axioms HiddenTile.Holly.Home.Direct.Loaded.live
+#print axioms HiddenTile.Holly.Home.Direct.Ready.same
+#print axioms HiddenTile.Holly.Home.Direct.Loaded.difference
+#print axioms HiddenTile.Holly.Home.Direct.closed
+#print axioms HiddenTile.Holly.Home.Direct.running
+#print axioms HiddenTile.Holly.Home.Direct.experiment
+#print axioms HiddenTile.Holly.Home.Direct.switch
+}
