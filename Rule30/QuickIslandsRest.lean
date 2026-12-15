@@ -86,12 +86,32 @@ private theorem restChecked : ∀ v : Bool, ∀ i : Fin 15,
 private theorem restMisses : ∀ v : Bool, ∀ i : Fin 15, ∀ j : Fin (restPhases v i.val).size,
     (restPhases v i.val).get j.val%32≠16 := by decide +kernel
 
-theorem rest_quiet {v : Bool} {x : Nat} (g : Good v x) :
-    Quiet rest 15 v (!v) x := by
-  have a (t : Nat) (l : t≤15) : InBox (Decade.word x rest t) (restPhases v t) := by
+private theorem restReach {v : Bool} {x : Nat} (g : Good v x)
+    (t : Nat) (l : t≤15) : InBox (Decade.word x rest t) (restPhases v t) := by
     induction t with
     | zero => cases v <;> exact g
     | succ t ih => exact (Lifetime.advance (ih (by omega)) (restChecked v ⟨t,l⟩)).2
+
+def restTrace : Nat × Nat :=
+  (0x4006,0x7ff0)
+
+private theorem restView : ∀ v : Bool, ∀ t : Fin 15, ∀ j : Fin (restPhases v t.val).size,
+    ((restPhases v t.val).get j.val).testBit 0=(restTrace).1.testBit t.val ∧
+    ((restPhases v t.val).get j.val).testBit 1=(restTrace).2.testBit t.val := by
+  decide +kernel
+
+theorem rest_columns {v : Bool} {x : Nat} (g : Good v x) {t : Nat} (l : t<15) :
+    (Decade.word x rest t).testBit 0=(restTrace).1.testBit t ∧
+    (Decade.word x rest t).testBit 1=(restTrace).2.testBit t := by
+  obtain ⟨j,e⟩ := restReach g t (by omega)
+  have a := restView v ⟨t,l⟩ j
+  rw [Agree.truncate _ 16 0 (by decide),Agree.truncate _ 16 1 (by decide)]
+  rw [show 2^16=65536 by decide,e]
+  exact a
+
+theorem rest_quiet {v : Bool} {x : Nat} (g : Good v x) :
+    Quiet rest 15 v (!v) x := by
+  have a := restReach g
   refine ⟨fun t l => (Lifetime.advance (a t (by omega)) (restChecked v ⟨t,l⟩)).1,
     ?_,?_⟩
   · cases v <;> exact a 15 (by decide)

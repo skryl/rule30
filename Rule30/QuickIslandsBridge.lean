@@ -290,12 +290,32 @@ private theorem checked : ∀ v : Bool, ∀ i : Fin 66,
 private theorem misses : ∀ v : Bool, ∀ i : Fin 66, ∀ j : Fin (phases v i.val).size,
     (phases v i.val).get j.val%32≠16 := by decide +kernel
 
-theorem bridge_quiet {v : Bool} {x : Nat} (g : Good v x) :
-    Quiet bridge 66 v v x := by
-  have a (t : Nat) (l : t≤66) : InBox (Decade.word x bridge t) (phases v t) := by
+private theorem bridgeReach {v : Bool} {x : Nat} (g : Good v x)
+    (t : Nat) (l : t≤66) : InBox (Decade.word x bridge t) (phases v t) := by
     induction t with
     | zero => cases v <;> exact g
     | succ t ih => exact (Lifetime.advance (ih (by omega)) (checked v ⟨t,l⟩)).2
+
+def bridgeTrace : Nat × Nat :=
+  (0x20034006800d000a6,0x3ff87ff0ffe1ffe30)
+
+private theorem bridgeView : ∀ v : Bool, ∀ t : Fin 66, ∀ j : Fin (phases v t.val).size,
+    ((phases v t.val).get j.val).testBit 0=(bridgeTrace).1.testBit t.val ∧
+    ((phases v t.val).get j.val).testBit 1=(bridgeTrace).2.testBit t.val := by
+  decide +kernel
+
+theorem bridge_columns {v : Bool} {x : Nat} (g : Good v x) {t : Nat} (l : t<66) :
+    (Decade.word x bridge t).testBit 0=(bridgeTrace).1.testBit t ∧
+    (Decade.word x bridge t).testBit 1=(bridgeTrace).2.testBit t := by
+  obtain ⟨j,e⟩ := bridgeReach g t (by omega)
+  have a := bridgeView v ⟨t,l⟩ j
+  rw [Agree.truncate _ 16 0 (by decide),Agree.truncate _ 16 1 (by decide)]
+  rw [show 2^16=65536 by decide,e]
+  exact a
+
+theorem bridge_quiet {v : Bool} {x : Nat} (g : Good v x) :
+    Quiet bridge 66 v v x := by
+  have a := bridgeReach g
   refine ⟨fun t l => (Lifetime.advance (a t (by omega)) (checked v ⟨t,l⟩)).1,
     ?_,?_⟩
   · cases v <;> exact a 66 (by decide)

@@ -1000,3 +1000,6 @@ import Rule30.QuickIslandsRange
 import Rule30.CompassQueueFlareColumnTested
 import Rule30.WatchHeadCanalSluiceResult
 import Rule30.HiddenTilePineRetain
+import Rule30.QuickIslandsSignalResult
+import Rule30.CompassBellCrestTempoFieldArchive
+import Rule30.ForwardLoomDialSimulation

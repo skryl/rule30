@@ -209,9 +209,8 @@ private theorem switchEditCheck : ∀ v : Bool, ∀ i : Fin 45,
 private theorem switchMuted : ∀ v : Bool, ∀ i : Fin 45, ∀ j : Fin (switchEditBoxes v i.val).size,
     (switchEditBoxes v i.val).get j.val%32≠16 := by decide +kernel
 
-theorem switch_edit {v : Bool} {x : Nat} (g : Good v x) :
-    Quiet switch 45 v (!v) (x ^^^ 64) := by
-  have a (t : Nat) (l : t≤45) :
+private theorem switchEditReach {v : Bool} {x : Nat} (g : Good v x)
+    (t : Nat) (l : t≤45) :
       InBox (Decade.word (x ^^^ 64) switch t) (switchEditBoxes v t) := by
     induction t with
     | zero =>
@@ -221,6 +220,24 @@ theorem switch_edit {v : Bool} {x : Nat} (g : Good v x) :
       rw [Nat.xor_mod_two_pow,show 2^16=65536 by decide,h]
       exact (switchRawEdit _ j).2
     | succ t ih => exact (Lifetime.advance (ih (by omega)) (switchEditCheck v ⟨t,l⟩)).2
+
+private theorem switchEditView : ∀ v : Bool, ∀ t : Fin 45, ∀ j : Fin (switchEditBoxes v t.val).size,
+    ((switchEditBoxes v t.val).get j.val).testBit 0=(switchTrace).1.testBit t.val ∧
+    ((switchEditBoxes v t.val).get j.val).testBit 1=(switchTrace).2.testBit t.val := by
+  decide +kernel
+
+theorem switchEdit_columns {v : Bool} {x : Nat} (g : Good v x) {t : Nat} (l : t<45) :
+    (Decade.word (x ^^^ 64) switch t).testBit 0=(switchTrace).1.testBit t ∧
+    (Decade.word (x ^^^ 64) switch t).testBit 1=(switchTrace).2.testBit t := by
+  obtain ⟨j,e⟩ := switchEditReach g t (by omega)
+  have a := switchEditView v ⟨t,l⟩ j
+  rw [Agree.truncate _ 16 0 (by decide),Agree.truncate _ 16 1 (by decide)]
+  rw [show 2^16=65536 by decide,e]
+  exact a
+
+theorem switch_edit {v : Bool} {x : Nat} (g : Good v x) :
+    Quiet switch 45 v (!v) (x ^^^ 64) := by
+  have a := switchEditReach g
   refine ⟨fun t l => (Lifetime.advance (a t (by omega)) (switchEditCheck v ⟨t,l⟩)).1,
     ?_,?_⟩
   · cases v <;> exact a 45 (by decide)
