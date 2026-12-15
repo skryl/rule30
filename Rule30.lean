@@ -461,3 +461,4 @@ import Rule30.ForwardWeave
 import Rule30.WatchHeadSirenEcho
 import Rule30.CompassQueueLampCommand
 import Rule30.CompassBellPort
+import Rule30.CompassBellShore
