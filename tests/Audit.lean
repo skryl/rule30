@@ -1745,6 +1745,39 @@ audit_batch {
 #print axioms Two.Six.Final.regression
 #print axioms Two.Six.Final.pivot
 }
+
+audit_batch {
+#print axioms Two.Reach.Pool.feasible_iff
+#print axioms Two.Reach.Pool.exact_pool
+#print axioms Two.Reach.Pool.member_history
+#print axioms Two.Reach.Pool.footprint
+#print axioms Two.Reach.Pool.pool_bound
+#print axioms Two.Reach.Pool.quadratic
+#print axioms Two.Reach.Pool.bounded
+#print axioms Two.Reach.Pool.pulse
+#print axioms Two.Reach.Pool.family
+#print axioms Two.Reach.Pool.geometry
+#print axioms Two.Reach.Pool.resources
+#print axioms Two.Reach.Pool.critical
+#print axioms Two.Reach.Pool.reverse
+#print axioms Two.Reach.Pool.lower
+#print axioms Two.Reach.Pool.pool_lower
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Twin.shared
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Twin.correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Twin.visits
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Twin.branch
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Twin.boundary
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Twin.same_length
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Twin.shared_lower
+#print axioms Two.Six.Valve.Relay.cycle
+#print axioms Two.Six.Valve.Relay.Live.repeat
+#print axioms Two.Six.Valve.Relay.Loop.changed
+#print axioms Two.Six.Valve.Relay.Loop.physical
+#print axioms Two.Six.Valve.Relay.Loop.branch
+#print axioms Two.Six.Valve.Relay.Loop.persistent
+#print axioms Two.Six.Valve.Relay.Loop.identical
+#print axioms Two.Six.Valve.Relay.Loop.timing
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

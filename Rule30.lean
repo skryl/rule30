@@ -124,6 +124,10 @@ import Rule30.DoubleTapeReceiverLive
 import Rule30.TwoBarringtonFiniteEdits
 import Rule30.DoubleRelayRuler
 import Rule30.TwoSixFinalLimit
+import Rule30.TwoReachPoolCausal
+import Rule30.TwoReachPoolLower
+import Rule30.CompassGrowthCounterTwinBoundary
+import Rule30.TwoSixValveRelayWorld
 -- End noncyclic research
 
 import Rule30.Cascade
