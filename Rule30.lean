@@ -393,3 +393,4 @@ import Rule30.CompassBellHalfRead
 import Rule30.TransitStrideWitness
 import Rule30.CookMonitorQueue
 import Rule30.CompassBellHalfTandem
+import Rule30.CompassSealExample
