@@ -38,7 +38,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,512);
+  assert.equal(titles.size,526);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -888,6 +888,25 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     assert.equal(altered.signal.column.first,expected===null?altered.edit[0]+15:null);
   }
   assert.equal(replayStorage({mode:"qpanel",word:"10/0",flip:true}).signal.column.first,39);
+  assert.deepEqual(replayStorage({mode:"qpanel",word:"10"}).signal.column.broken,{tick:325,old:1,bit:0});
+  assert.equal(replayStorage({mode:"qpanel",word:"0011"}).signal.column.broken,null);
+  for(const flip of [false,true]){
+    const one=replayStorage({mode:"qislands",word:"11001100",flip});
+    assert.deepEqual(one.signal.hits,[flip?3677:2717]);
+    assert.deepEqual(one.signal.frames.map(f=>f.bit),flip?[0,1]:[1,0]);
+    const pairs=replayStorage({mode:"qmatch",word:"111/101",flip});
+    assert.deepEqual(pairs.signal.hits,flip?[15197]:[18077,20957]);
+    assert.deepEqual(pairs.signal.trials.map(f=>f.j),[914,929,949]);
+  }
+  assert.deepEqual(replayStorage({mode:"qmatch",word:"11/11/0"}).signal.hits,[]);
+  assert.deepEqual(replayStorage({mode:"qislands",word:"-"}).signal.frames,[]);
+  for(const word of ["0","1","1/0","1/1","1/2"]){
+    const sim=replayStorage({mode:"qspruce",word,flip:word.includes("/")});
+    assert.deepEqual(sim.signal.hits,word==="1"?[6255]:[]);
+    assert.equal(sim.signal.second,Number(word==="1"||word==="1/2"));
+  }
+  assert.throws(()=>storageRun(null,{mode:"qmatch",word:"1/101"}));
+  assert.throws(()=>storageRun(null,{mode:"qspruce",word:"1/3"}));
   for(const [word,hits,flipHits] of [["00",[]],["10",[221],[]],["01",[2936],[]],
       ["01/2",[2936],[]],["11/1",[221,2936],[2936]],["11/2",[221,2936],[221]],["11/3",[221,2936],[221]]]){
     assert.deepEqual(replayStorage({mode:"qduet",word}).signal.hits,hits);

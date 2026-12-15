@@ -21,16 +21,28 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
-**[Watch a single cell announce a mark](https://rule30.computer/#circuits?demo=growth&mode=qpanel&t=325).**
-On [three restricted constructions](COMPASS_QUEUE_FLARE_COLUMN.md),
-watch one cell for two consecutive zeros. That is the whole test.
-On [Panel](COMPASS_QUEUE_FLARE_PANEL.md) input `10`, site 2 first
-reads `00` at ticks 324 and 325. On [`0011`](https://rule30.computer/#circuits?demo=growth&mode=qpanel&word=0011&t=1836) it never does.
+**[Watch a local oscillator miss a beat](https://rule30.computer/#circuits?demo=growth&mode=qpanel&t=325).**
+Site 0 is the origin. Two cells to its right, [site 2](COMPASS_QUEUE_FLARE_HEARTBEAT.md)
+repeats `01111011111` while waiting. On [Panel](COMPASS_QUEUE_FLARE_PANEL.md)
+input `10`, it reads 1 at tick 314. Eleven ticks later the expected
+1 is missing. This first break is also the first pair of consecutive
+zeros. On [`0011`](https://rule30.computer/#circuits?demo=growth&mode=qpanel&word=0011&t=1836)
+the cycle continues forever.
 The [Lean proof](Rule30/CompassQueueFlareColumnPrograms.lean)
 covers every tape for this program. The fixed location matters.
 On the original Queue encoding [even a whole movie of a collision](COOK.md)
 recurs somewhere on every other input to the same program.
 
+* [Read every test at one cell](https://rule30.computer/#circuits?demo=growth&mode=qislands&t=2718).
+  In [Islands](QUICK_ISLANDS_SIGNAL.md), site 1 sends `11100` followed
+  by the answer. A flip at site 7 reverses only the later answer bits.
+* [Compare two strings](https://rule30.computer/#circuits?demo=growth&mode=qmatch&t=18078).
+  After three generations of copying, the [ten-phase system](QUICK_ISLANDS_GROVE.md)
+  reports the first mismatch and keeps testing the running parity.
+* [Feed a second Queue](https://rule30.computer/#circuits?demo=growth&mode=qspruce&t=6255).
+  [Spruce](HIDDEN_TILE_SPRUCE_ALARM.md) gives a fixed alarm for two
+  stages. [Cedar](HIDDEN_TILE_CEDAR.md) reuses a generated bit
+  forever at a moving window.
 * [Run the external reader](https://rule30.computer/#circuits?demo=growth&mode=qreader&t=2305).
   Follow its unbounded counter through a write and a later read.
 * Compare [a genuine marked opening](https://rule30.computer/#circuits?demo=growth&mode=qalias&word=01&t=180224)

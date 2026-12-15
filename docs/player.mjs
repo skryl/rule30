@@ -229,9 +229,10 @@ export class Player {
     const cw=Math.max((w-gutter-14)/(sim.span>100?sim.span*1.5:280),fit*this.zoom);
     const ch=Math.min(Math.max(2.5,cw),Math.max(13,(h-16)/(sim.end+1)));
     const cols=Math.floor((w-gutter-10)/cw);
-    const count=Math.max(1,Math.min(sim.end+1,Math.floor((h-14)/ch)));
+    const axis=sim.siteAxis?22:0;
+    const count=Math.max(1,Math.min(sim.end+1,Math.floor((h-14-axis)/ch)));
     const first=clamp(tick-Math.floor(count*.65),0,sim.end-count+1), last=first+count;
-    const x0=gutter+(w-gutter-10-cols*cw)/2, y0=(h-count*ch)/2;
+    const x0=gutter+(w-gutter-10-cols*cw)/2, y0=(h+axis-count*ch)/2;
     const start=t=>Math.floor(sim.center(this.follow?t:tick))-Math.floor(cols/2);
     this.layout={first,last,x0,y0,cw,ch,cols,count,start};
     const step=ch>19?1:ch>9?4:ch>5?8:16;
@@ -239,6 +240,18 @@ export class Player {
     const hot=y0+(tick-first)*ch;
     ctx.fillStyle="#baff5a13";ctx.fillRect(x0,hot,w-x0,ch);
     ctx.textAlign="right";ctx.textBaseline="middle";ctx.font="11px Plex,monospace";
+    if(axis){
+      ctx.fillStyle="#a3b4c1";ctx.fillText("Site",x0-10,y0-14);
+      ctx.textAlign="center";
+      const every=cw>=14?3:cw>=6?6:cw>=3?12:24;
+      for(let i=1;i<cols-1;i++){
+        const j=start(tick)+i;
+        if(j%every)continue;
+        ctx.fillStyle=j?"#a3b4c1":"#ffffff";
+        ctx.fillText(j,x0+i*cw+(cw-gap)/2,y0-14);
+      }
+      ctx.textAlign="right";
+    }
     for (let t=first;t<last;++t) {
       const py=y0+(t-first)*ch;
       const future=t>tick;

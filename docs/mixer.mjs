@@ -10,7 +10,7 @@ const pairs=op=>data.pairs[op].map(BigInt);
 const report=["00001","11000"];
 const names={S:"Sample",E:"Emit",C:"Clear"};
 
-function periodic(c,q,phase,high,size){
+export function periodic(c,q,phase,high,size){
   const bits=new Uint8Array(size);
   for(let i=0;i<size;i++){
     bits[i]=Number(c>>phase&1n);

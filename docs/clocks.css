@@ -352,3 +352,37 @@
   .column-meter small{display:block;max-width:142px}
   .column-meter strong{flex-basis:100%}
 }
+
+.reply-scope{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--raised);margin-bottom:16px}
+.reply-scope h3{margin-bottom:4px}
+.reply-scope small{display:block;max-width:260px}
+.reply-lines{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:5px 12px;
+  font:13px var(--mono);color:var(--muted);min-width:min(100%,258px)}
+.reply-lines b{color:var(--text);letter-spacing:.18em;font-size:16px;background:var(--bg);
+  padding:6px 7px;text-align:right;border-radius:5px}
+.reply-scope.sent [data-reply-one],.reply-scope.sent [data-reply-state],.reply-scope.matched [data-reply-two],
+.reply-scope.matched [data-hit-state]{color:var(--accent)}
+.reply-scope.armed [data-reply-one],.reply-scope.armed [data-reply-state]{color:var(--purple)}
+.reply-history{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:13px}
+.reply-history strong{font:17px var(--mono);color:var(--aqua)}
+@media(max-width:600px){
+  .reply-scope{padding:11px}
+  .reply-lines{gap:5px 8px;grid-template-columns:auto auto minmax(76px,1fr)}
+  .reply-history{flex-basis:100%;flex-direction:row;align-items:center;justify-content:space-between}
+}
+
+.beat-scope{flex-basis:100%;display:grid;grid-template-columns:max-content max-content 1fr;
+  align-items:center;gap:3px 14px;padding-top:8px;border-top:1px solid var(--line);
+  font:13px var(--mono);color:var(--muted)}
+.beat-scope code{color:var(--text);font:16px var(--mono);letter-spacing:.18em}
+.beat-scope em{font-style:normal;letter-spacing:0;color:var(--purple);
+  padding:1px 3px;border-radius:3px;background:var(--bg)}
+.beat-scope [data-beat]{grid-column:3;grid-row:1/3;justify-self:end}
+.reported .beat-scope [data-newer] em{color:var(--bg);background:var(--accent);font-weight:700}
+.reported [data-beat]{color:var(--accent)}
+@media(max-width:700px){
+  .beat-scope{grid-template-columns:max-content 1fr;column-gap:8px}
+  .beat-scope [data-beat]{grid-column:1/-1;grid-row:auto;justify-self:start;margin-top:6px}
+  .beat-scope code{font-size:15px;letter-spacing:.14em}
+}
