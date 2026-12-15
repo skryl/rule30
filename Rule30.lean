@@ -78,6 +78,7 @@ import Rule30.CenterTwo
 import Rule30.CenterZeros
 import Rule30.CenterAlternating
 import Rule30.CenterLift3
+import Rule30.Prize
 import Rule30.Coupled
 import Rule30.NorBank
 import Rule30.NorWrite

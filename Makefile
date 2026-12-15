@@ -34,6 +34,16 @@ watch-replay: tests/watch_certificate.cpp
 	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
 	$(CXX) $(CXXFLAGS) $< -o "$$work/watch"; "$$work/watch"
 
+.PHONY: prize-check prize-review
+prize-check:
+	lake build Rule30.Prize
+	sed '1s/^import Rule30$$/import Rule30.Prize/' tests/Namespace.lean | lake env lean --stdin
+	$(PYTHON) -m unittest discover -s tests -p 'test_prize*.py' -v
+
+prize-review:
+	lake build Rule30
+	lake env lean tests/PrizeReview.lean
+
 proofs:
 	lake build
 	lake env lean tests/Namespace.lean
