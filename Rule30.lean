@@ -270,6 +270,11 @@ import Rule30.TwoRenewChain
 import Rule30.DoubleTapeProbeDistanceAlarm
 import Rule30.DoubleTapeProbeAutonomous
 import Rule30.CompassGrowthCounterRaceChasePark
+import Rule30.TwoAffinePeriod
+import Rule30.TwoFeedbackCoupledCycle
+import Rule30.CompassGrowthCounterRaceSoloChoice
+import Rule30.TwoRenewBinary
+import Rule30.DoubleRelayWatchClockInput
 -- End noncyclic research
 
 import Rule30.Cascade

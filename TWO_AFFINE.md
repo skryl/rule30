@@ -102,6 +102,53 @@ dispatch and disables exactly the two cases at phase 3 with trit 1
 and B positive, regardless of A. The inference and the check run before
 the input is installed.
 
+## Finding the layout from the program
+
+[The search](two_affine_find.py) takes a program, a period and one or two
+entry labels. It requires direct entry with A = X and B = Y at each
+requested label. At every other phase it chooses both labels, all
+nonnegative coefficients without an upper bound, the two bank
+operations, the guards and the dispatch. Available operations are hold,
+saturating decrement and increment. The Python API also accepts other
+finite menus of updates.
+
+Each grid point is concrete. A finite set of cases for each bank
+operation reduces all the equations to linear integer arithmetic.
+After Z3 supplies labels, frames and updates, the program discards
+the proposed routing, infers the largest guard and rechecks every
+transition. The optional Lean output contains the program itself,
+a certificate checked by kernel reduction and a halting equivalence
+for **all** natural operands at each entry. No solver result or
+timeout is used as a proof.
+
+```sh
+lake build Rule30.TwoAffineSim
+python3 two_affine_find.py 6 --lean > /tmp/Found.lean
+lake env lean /tmp/Found.lean
+python3 two_affine_find.py 1 --program '[["decY",0,1],["halt"]]' --entry 0
+```
+
+Labels are indices starting at zero. An increment takes one destination,
+a decrement takes its positive and zero destinations, and halt takes none.
+With no program argument the search uses the 13-label example and both
+entries. Failure is specific to the period, entry convention and update
+menu. An inconclusive solver run is reported separately.
+
+## Exactly which periods work
+
+[Choice.periods](Rule30/TwoAffinePeriod.lean) proves that the example
+admits a layout of positive period D **if and only if 6 divides D**.
+For necessity, even a separate choice of initial trit and bank values
+for every input at label 0 with Y = 0 cannot help.
+
+At phase zero the two live trits must represent labels 0 and 1. The
+first is required at entry. Starting with X = D−1 gives the second
+after 6D steps. Now start with X = floor(D/6). After D steps the
+program is at label 2(D mod 6), again in phase zero. The only even
+label available there is 0. Conversely, repeating the six-phase
+certificate works at every multiple of six by `Valid.tile_of`.
+This lower bound allows **all** updates of the stated monotone form.
+
 ## The physical contract and the restriction
 
 Let D be the number of phases and N = (max(A,B)+3)D. Each bank
@@ -125,9 +172,9 @@ registers. The amounts are recovered from the phase, trit and banks
 in the simulation relation.
 
 ```sh
-lake build Rule30.TwoAffineChoiceTime Rule30.TwoAffineMax
+lake build Rule30.TwoAffinePeriod Rule30.TwoAffineMax
 make preload_fast
-python3 -m unittest tests.test_two_affine
+python3 -m unittest tests.test_two_affine tests.test_two_affine_find
 python3 two_affine.py 0 1 --replay
 ```
 

@@ -55,6 +55,9 @@ The encoder supplies the successive Y prefixes.
 [A reader with four fixed taps](COMPASS_GROWTH_COUNTER_RACE_CHASE.md)
 tracks the instructions one tick at a time. Two moving positions
 serve as external memory. The observer never changes the row.
+[One moving read head](COMPASS_GROWTH_COUNTER_RACE_SOLO.md)
+can replace these two positions by sampling the Y-zero ray on its
+outward trip. Its distance still acts as external memory.
 
 ## Unbounded halting at a fixed site
 
@@ -154,6 +157,9 @@ followed by a test of the updated Y and a signed change to X. Each
 new high bit has a physical use two ticks after it was written.
 [A single Y bit](TWO_RENEW_CHAIN.md) can reverse both the X
 operation and the stationary alarm at the end of this chain.
+[One literal per binary place](TWO_RENEW_BINARY.md) now suffices
+for both directions of both register operations. Flipping an operand
+bit at the read changes the result without changing subsequent commands.
 
 ## Repeating register operations at a stationary controller
 
@@ -188,6 +194,10 @@ phase and live label proves the simulation for every natural input.
 The two underlying banks still follow a fixed schedule. For given
 register formulas and bank updates, [a finite search](TWO_AFFINE.md#inferring-the-dispatch-and-the-largest-guard)
 infers the dispatch and all possible valid starting cases.
+[A program search](TWO_AFFINE.md#finding-the-layout-from-the-program)
+can also choose the formulas and updates and export a Lean proof.
+[Precisely the multiples of six](TWO_AFFINE.md#exactly-which-periods-work)
+work as periods for this example, even with arbitrary input recoding.
 
 [A recurring probe](DOUBLE_TAPE_PROBE.md) samples a fresh eastern
 cell every 404 ticks and returns that bit to site 7. One fixed
@@ -233,6 +243,12 @@ A single earlier bit can swap both decisions on the next pair.
   [A third loop](DOUBLE_RELAY_RETURN.md) drains this amount.
   A one-site edit can redistribute live units and change the third
   loop length while leaving the final alarm date unchanged.
+* [A live program counter](DOUBLE_RELAY_WATCH.md) alternates between
+  two DECJZ Y instructions at one tick per debit. The stationary
+  detector fires exactly when Y is even and X is zero.
+* [A conditional X credit](TWO_FEEDBACK_COUPLED.md) follows two tests
+  at the same moving site six ticks apart. Changing the credit can
+  propagate across arbitrarily many launches to the last X-zero test.
 * [A repeating conditional loop](DOUBLE_RELAY_JOINT.md) reuses both
   written digits on the next command. It accepts X in {0,1} and any
   natural Y. A one-cell change at either write can persist forever.
