@@ -51,6 +51,13 @@ result stays silent forever. The detector has no clock input or
 closing time. Applying this to the [Rise program](COMPASS_BELL_CREST_RISE.md)
 uses the two counts of input steps and loses their order.
 
+[Split](WATCH_HEAD_CANAL_SPLIT.md) uses these two positions for a
+36-command cyclic tag program. On every live visit to command 15,
+site 2 holds the actual queue head one tick before the corresponding
+readout. An external schedule aligns the two traces. The stationary
+detector runs continuously, including between those observations.
+The valid tapes encode a comparison, so this is a restricted program.
+
 ## How much can the machine recognize?
 
 * **Queue.** [Three independent inputs](WATCH_HEAD_CANAL_TRIPLE.md)

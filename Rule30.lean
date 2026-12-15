@@ -592,3 +592,6 @@ import Rule30.CompassBellApertureSevenCircuitSource
 import Rule30.HiddenTileRegisterDiagnostic
 import Rule30.WatchHeadCanalGridWindow
 import Rule30.CompassQueueFlareLateResume
+import Rule30.WatchHeadCanalSplitSimulation
+import Rule30.ForwardLoomStrideHistory
+import Rule30.CompassBellApertureSevenCircuitPhases
