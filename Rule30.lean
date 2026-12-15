@@ -292,6 +292,13 @@ import Rule30.CompassGrowthCounterRaceRelayResult
 import Rule30.DoubleTapeProbePath
 import Rule30.TwoQuickSpan
 import Rule30.DoubleTapeQuad
+import Rule30.DoubleTapeQuadReportCode
+import Rule30.CompassGrowthCounterRaceBridgeResult
+import Rule30.DoubleTapeProbeLogicContact
+import Rule30.DoubleTapeQuadWatchPeriod
+import Rule30.DoubleRelayFoldLocal
+import Rule30.DoubleTapePent
+import Rule30.DoubleTapePentReportCode
 -- End noncyclic research
 
 import Rule30.Cascade

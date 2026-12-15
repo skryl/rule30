@@ -68,6 +68,10 @@ instruction from INC Y to DEC Y. The edited trace is a reader test.
 selects between a stationary report and a run in which the total
 grows by one at every pass.
 
+[Reusing the original Y wave](COMPASS_GROWTH_COUNTER_RACE_BRIDGE.md)
+reads every unit of Y−X for X ≤ Y. One read head and two external
+pebbles follow this transfer and the subsequent growth.
+
 ## Unbounded halting at a fixed site
 
 [The stationary construction](TWO_COLUMN_MACHINE.md) proves
@@ -185,6 +189,16 @@ state at the same three fixed sites. With no payload all 256 maps
 take 3330 ticks each. A payload adds 73 ticks per turn, and the
 same row can handle arbitrarily many passes of different lengths.
 The operation stream is supplied separately from the live state.
+[A fixed terminal detector](DOUBLE_TAPE_QUAD_REPORT.md) checks every
+tick on programs of arbitrary length with up to 81 commands per pass.
+[Repeated tests](DOUBLE_TAPE_QUAD_WATCH.md) can instead mark an input
+state at each of an infinite sequence of four-state table transitions.
+
+[A fifth state](DOUBLE_TAPE_PENT.md) allows all five packet values
+to survive a return. All 3125 maps on five values fit one pass.
+The [same terminal detector](DOUBLE_TAPE_PENT_REPORT.md) watches
+any finite list of devices with up to 47 payload commands per pass.
+One literal cell at tick 533 can change the terminal state.
 
 [A two-label controller per phase](DOUBLE_TAPE_THREE_SCHEDULE.md)
 accepts any nonempty repeating sequence of INC X, INC Y, DECJZ X
@@ -248,6 +262,9 @@ physical carry and the next high bit.
 [Higher digits on the same orbit](DOUBLE_TAPE_PROBE_COUNTER.md)
 give the increasing residue at any requested precision while a
 second register measures the distance left to the marker.
+[A three-cell register](DOUBLE_TAPE_PROBE_LOGIC.md) retains an actual
+nonlinear gate result for 517,099 ticks. The same written bit drives
+a stationary detector.
 [At a chosen opening](DOUBLE_TAPE_PROBE_OBSERVED.md) the same write
 also controls a fixed detector. Its lower tape is independent of the
 initial count once that opening is chosen.
@@ -311,6 +328,10 @@ word now tests whether Y covers min(X, 2).
 * [Feeding a sign back to Y](DOUBLE_RELAY_WIRE.md) on every X debit
   changes the next Y test for arbitrarily many returns. The initial
   registers are arbitrary and Y takes values zero or one on return.
+* [Repeated X and Y exchanges](DOUBLE_RELAY_FOLD.md) feed a sign
+  from each pass back into the next Y count. On unary Y with X zero
+  the detector recognizes odd binary digit sum, a set with no
+  eventual period. The input still supplies the upper block lengths.
 * [A conditional X credit](TWO_FEEDBACK_COUPLED.md) follows two tests
   at the same moving site six ticks apart. Changing the credit can
   propagate across arbitrarily many launches to the last X-zero test.
