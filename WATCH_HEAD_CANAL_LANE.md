@@ -85,7 +85,10 @@ kernel reductions and also works for the edited words.
   child bit zero and prevents any marked parse at T using
   the same reader. These early edits can disturb the western
   preparation. The parse test alone says nothing about a
-  later alarm on those edited rows.
+  later alarm on those edited rows. For period 18 the separate
+  [early intervention proof](WATCH_HEAD_CANAL_LANE_EARLY.md) also
+  excludes every future alarm, including after changing the newly
+  written one at tick 6930.
 * Compare the actual first write, which takes 385 P, with a
   hypothetical zero write taking 257 P. Their rightmost
   difference stays on the parent ray. Four ticks before T
@@ -118,3 +121,6 @@ twelve inverse cells needed for those cones. The all-time
 claims and the complete lower continuation are proved in Lean.
 Use `python watch_head_canal_lane.py --scale 1 --extra 7`
 to check a stretched example by the high-ray period.
+
+See the [complete installation and detector scan](WATCH_HEAD_CANAL_LANE_FULL.md)
+for an independent check at minimum period.

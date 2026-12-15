@@ -851,3 +851,11 @@ import Rule30.CompassBellApertureSevenTwistControl
 import Rule30.WatchHeadCanalLaneResult
 import Rule30.CompassQueueFlareCoastGenerated
 import Rule30.CompassQueueFlareCoastDrum
+import Rule30.HiddenTileDrumDelay
+import Rule30.CompassBellCrestFoldCancel
+import Rule30.CompassBellCrestFoldRegular
+import Rule30.WatchHeadCanalLaneEarly
+import Rule30.HiddenTileDrumFull
+import Rule30.CompassQueueFlareRetryRun
+import Rule30.CompassBellApertureSevenRippleControl
+import Rule30.ForwardLoomBalanceCompare
