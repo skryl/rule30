@@ -13,6 +13,24 @@ Lean results.
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
 | [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm. The [011 program](COMPASS_QUEUE_MASK.md) has a stationary alarm for every finite input. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
 
+**Two tests to combine.** [Growth](WATCH_HEAD_CANAL_LANE_GROWTH.md)
+starts with the two real Queue taps and a common background. Only one
+of the four tapes has a first mark, after two generations. The negative
+inputs include two growing sources. The receiver is already locked by
+tick 63810 on both. [Retry](COMPASS_QUEUE_FLARE_RETRY.md) allows two
+different successful visits without an inverse strip. Its
+[moving reader](COMPASS_QUEUE_FLARE_RETRY_TAGS.md) loses every report
+after a generated-head edit while the stationary receiver still fires.
+Seek a fixed alarm that depends on the later head, with arbitrarily many
+real missed visits. The source must choose the successful visit.
+
+**Check the quiet cases first.** The [Drum gate](HIDDEN_TILE_DRUM_FULL.md)
+recognizes all unmasked changes. That includes too many events. The
+[decision theorem](HIDDEN_TILE_DRUM_DECISION.md) excludes this exact
+protected configuration for Queue. The parallel [Bell route](COMPASS_BELL_SEVEN_SPRING.md)
+can deliver a moving state repeatedly on a periodic supply. Couple
+the state to a changing next command and a fixed alarm.
+
 **A constraint on physical return times.** [East](WATCH_HEAD_CANAL_EAST.md)
 and [Speed](WATCH_HEAD_CANAL_SPEED.md) prove that a fixed detector
 cannot keep meeting the genuine Fast Queue tap on one periodic-tail

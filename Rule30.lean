@@ -869,3 +869,10 @@ import Rule30.HiddenTileDrumFull
 import Rule30.CompassQueueFlareRetryRun
 import Rule30.CompassBellApertureSevenRippleControl
 import Rule30.ForwardLoomBalanceCompare
+import Rule30.HiddenTileDrumDecision
+import Rule30.ForwardLoomRecordWeights
+import Rule30.CompassQueueFlareRetryMatch
+import Rule30.CompassBellApertureSevenSpringEffect
+import Rule30.CompassBellCrestLoomRegular
+import Rule30.WatchHeadCanalLaneGrowthResult
+import Rule30.ForwardLoomBooksHistory

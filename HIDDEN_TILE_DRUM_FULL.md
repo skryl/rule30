@@ -14,8 +14,9 @@ prove the equivalence of these three events on that ordinary Rule 30 orbit.
 The initial copy gives nine protected ticks. **No phase condition or
 subsequent protection hypothesis is required.** A source can keep
 the detector silent indefinitely exactly by passing the stated tests.
-This gives a receiver interface. It still takes a source construction
-to tie the tests to generated tag symbols.
+There is a [further obstruction](HIDDEN_TILE_DRUM_DECISION.md).
+For this protected installation any Fast Queue clock triggers the
+detector, even when the source never marks a head.
 
 ## Timing of the first report
 

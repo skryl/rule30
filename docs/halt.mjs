@@ -31,7 +31,7 @@ function lesson(sim,p,events,edit,title,note,signal){
   events.sort((a,b)=>a.tick-b.tick);
   const stages=events.slice(1).map((e,i)=>({t:events[i].tick,after:e.tick,
     tag:e.id,reads:[[e.tick,e.label]],result:e.value}));
-  const comparison=events.at(-1).tick;
+  const comparison=signal?.compareAt??events.at(-1).tick;
   return finish(sim,{...p,flip:!!(edit&&p.flip)},events,{span:100,
     edit,canFlip:!!edit,comparison,signal,schedule:[title,stages,note]});
 }

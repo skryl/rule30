@@ -36,6 +36,7 @@ import {priority,copy,approach,collide,selected} from "./halt-live.mjs";
 import {register} from "./halt-register.mjs";
 import {compare,splitHead,direct,replaceHead,syncHead} from "./halt-canals.mjs";
 import {dock,beat,gap,octo,quint,railMemory} from "./halt-contacts.mjs";
+import {growing,retry,lane,generations,remoteHead,fastest,drum,liveSwitch,twist,torch} from "./halt-receivers.mjs";
 import {sparse} from "./halt-packets.mjs";
 import {queueTwin,queueSwitch,shutter,bellRelay,batch} from "./halt-lab.mjs";
 import {sentry,sieve,aperture,bellStation} from "./halt.mjs";
@@ -82,6 +83,16 @@ export const controllerModes={
   bocto:["Program three bits","9/110/e8","Span / abc / hex",0],
   bquint:["Change the fifth outcome","24/010/10","Span / abz / hex",0],
   rrail:["Keep a moving bit","0/4","Bit / sample",0],
+  qgrow:["Silent growing queues","10","Two-bit tape",0],
+  qlane:["63,823 stations","10","Queue tape",0],
+  qretry:["Retry a marked slot","2/01","Distance / tape",0],
+  qseed:["Two generations at one alarm","10","Queue tape",0],
+  qspan:["A remote Queue signal","4/11","Distance / tape",0],
+  qfront:["Race the fastest packet","0/5","Phase / stations",0],
+  rdrum:["Wait through missed trials","4/1","Misses / bit",0],
+  rlive:["Rewrite a NAND switch","1/2","Bit / round",0],
+  btwist:["A regenerated register","IX","Operations",0],
+  btorch:["Count autonomous commands","101/2/4","Bits / K / gate",0],
   qcanal:["A packet through relays","3/1","Relays / tape",0],
   qnor:["Two cells accept a head","100110101","Queue tape",0],
   qrearm:["A clock can fire too often","1","Tape",0],
@@ -214,6 +225,7 @@ export const controllerBuilders={
   qsum:register,qthree:register,bglimpse:glimpse,bselect:selected,bpair:selected,
   qcompare:compare,qsplit:splitHead,qpace:splitHead,qdirect:direct,qchild:direct,qswap:replaceHead,qsync:syncHead,
   qecho:dock,qdock:dock,qbeat:beat,qgap:gap,bocto:octo,bquint:quint,rrail:railMemory,
+  qgrow:growing,qlane:lane,qretry:retry,qseed:generations,qspan:remoteHead,qfront:fastest,rdrum:drum,rlive:liveSwitch,btwist:twist,btorch:torch,
   qcanal:canal,qnor:queueNor,qrearm:rearm,bgrow:growth,sparse,
   qtwin:queueTwin,qswitch:queueSwitch,shutter,brelay:bellRelay,batch,
   qcycle:sentry,qfirst:sentry,qsieve:sieve,aperture,bstation:bellStation,
@@ -242,4 +254,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["qecho","qdock","qbeat","bquint","rrail","qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap","qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bcollide","bcut","qcanal","qnor","qrearm","qtwin","qswitch","brelay","qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["qgrow","qlane","qretry","btwist","qseed","qspan","rdrum","rlive","qecho","qdock","qbeat","bquint","rrail","qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap","qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bcollide","bcut","qcanal","qnor","qrearm","qtwin","qswitch","brelay","qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

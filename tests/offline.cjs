@@ -83,6 +83,8 @@ const assert=require("node:assert/strict");
       await go("circuits?demo=growth&mode=qcompare&t=46","#c-value","0");
       await go("circuits?demo=growth&mode=qsplit&t=5236","#c-value","1");
       await go("circuits?demo=growth&mode=qpace&t=60578","#c-value","01");
+      for(const [mode,t,v] of [["qgrow",63810,"1"],["qlane",63834,"1101101101010000"],["qretry",790,"0"],["qseed",7090,"011010111010000011000011"],["qspan",7701,"0011"],["qfront",643,"01101101101010000"],["rdrum",546,"11001"],["rlive",186,"101"],["btwist",71196,"01"],["btorch",47678,"00"]])
+        await go("circuits?demo=growth&mode="+mode+"&t="+t,"#c-value",v);
       await go("circuits?demo=growth&mode=qecho&t=39346","#c-value","0");
       await go("circuits?demo=growth&mode=qbeat&t=24783","#c-value","01");
       await go("circuits?demo=growth&mode=bocto&t=799","#c-value","01");

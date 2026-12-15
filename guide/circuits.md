@@ -12,6 +12,16 @@ waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
 
 | Run the experiment | What to try | Proof |
 | --- | --- | --- |
+| [A growing queue](https://rule30.computer/#circuits?demo=growth&mode=qgrow&t=63810) | On `10` a generated one writes the marked child. Compare `01` and `11`. Both grow forever while the detector remains silent. | [Proof](../WATCH_HEAD_CANAL_LANE_GROWTH.md) |
+| [A packet sent home](https://rule30.computer/#circuits?demo=growth&mode=qlane&t=63834) | Follow the first three of 63,823 hops. Flip one cell four ticks before the child reaches the station. | [Proof](../WATCH_HEAD_CANAL_LANE_FULL.md) |
+| [Two tries at one instruction](https://rule30.computer/#circuits?demo=growth&mode=qretry&t=790) | Flip a generated head on `2/01`. The moving 22-cell reader stays silent. The fixed alarm arrives 77 ticks late. | [Proof](../COMPASS_QUEUE_FLARE_RETRY_TAGS.md) |
+| [A false alarm](https://rule30.computer/#circuits?demo=growth&mode=qseed&word=000&t=1022) | After `000` empties, the detector still reports. Inspect the extra cells and compare `10`. | [Proof](../WATCH_HEAD_CANAL_DOCK_SEED.md) |
+| [A remote Queue mark](https://rule30.computer/#circuits?demo=growth&mode=qspan&t=786) | On `4/11` flip the generated one and measure the delay. On `4/01` the receiver never fires. | [Proof](../COMPASS_QUEUE_FLARE_SPAN.md) |
+| [A race between phases](https://rule30.computer/#circuits?demo=growth&mode=qfront&t=643) | Vary the background phase. Each seed achieves the earliest possible arrival on this wall. | [Proof](../WATCH_HEAD_CANAL_FRONTIER.md) |
+| [Wait for a disturbance](https://rule30.computer/#circuits?demo=growth&mode=rdrum&t=451) | A high cell is masked two ticks before the trial. Clear the bit at the trial to change its neighbor. The rest of the incoming front can still trigger the alarm. | [Proof](../HIDDEN_TILE_DRUM_DECISION.md) |
+| [A switch that rewrites itself](https://rule30.computer/#circuits?demo=growth&mode=rlive&t=186) | Each NAND result controls the next read. Try clearing the datum on an enabled round, then on a masked round. | [Proof](../HIDDEN_TILE_LIVE.md) |
+| [A register with four commands](https://rule30.computer/#circuits?demo=growth&mode=btwist&t=84) | Try `IX`. Flip the bit generated during I and watch X consume the new value. | [Proof](../COMPASS_BELL_SEVEN_RIPPLE.md) |
+| [Count by travel time](https://rule30.computer/#circuits?demo=growth&mode=btorch&t=47678) | Compare `101/2/4` with `101/2/2`. The same input arrives on time and only the second gate accepts a tie. | [Proof](../COMPASS_BELL_SEVEN_TORCH.md) |
 | [Read the head itself](https://rule30.computer/#circuits?demo=growth&mode=bglimpse&t=598) | A bit at site 17 reaches the detector through its complement. Flip either stage and the report reverses. | [Construction](../COMPASS_BELL_CREST_GLIMPSE.md) |
 | [Use a collision result](https://rule30.computer/#circuits?demo=growth&mode=bselect&t=5901) | The distant inputs have just computed equality. Flip only that new cell before a second gate reads it. | [Construction](../COMPASS_BELL_SEVEN_FEEDBACK.md) |
 | [Program the next gate](https://rule30.computer/#circuits?demo=growth&mode=bpair&t=5956) | Choose any of 16 tables on implication and equality. Three of the four operand pairs occur naturally. | [Construction](../COMPASS_BELL_SEVEN_FEEDBACK.md) |
