@@ -3,7 +3,7 @@ import subprocess
 import unittest
 
 from channel import observe
-from orbits import cone, sample, EXE
+from orbits import cone, first, sample, EXE
 from rule30 import Row
 
 
@@ -48,4 +48,27 @@ class Orbits(unittest.TestCase):
     def test_bad_input(self):
         for data in ("a\n", "001\n1 1 1\n", "01\n1\n", "00100\n2 0 1\n1 0 1\n"):
             r = subprocess.run([EXE, "auto"], text=True, input=data, capture_output=True)
+            self.assertNotEqual(r.returncode, 0)
+
+    def test_stationary_scan(self):
+        row = Row("0110110110110010", -3, "1101", "10010")
+        for ticks, n in ((0, 1), (31, 15), (63, 64), (64, 63), (511, 33), (512, 64)):
+            for edit in (None, (0, -7), (ticks//2, -6+ticks//2), (4, 998)):
+                windows = [(t, -7, n) for t in range(ticks+1)]
+                raw = list(observe(row, windows, edit))
+                for target in (raw[-1], "0"*n):
+                    expected = raw.index(target) if target in raw else None
+                    for backend in ("auto", "scalar", "python"):
+                        _, t = first(row, target, ticks, backend, site=-7, flip=edit)
+                        self.assertEqual(t, expected, (backend, target, ticks, edit))
+        self.assertEqual(first(Row("0"), "1", 6, flip=(2, 0))[1], 3)
+        self.assertIsNone(first(Row("0"), "1", 2, flip=(2, 0))[1])
+
+    def test_bad_scan(self):
+        for word, stop in (("", 1), ("0"*65, 4), ("1", -1), ("x", 0)):
+            with self.assertRaises(ValueError):
+                first(Row("0"), word, stop)
+        for word in ("", "1"*65, "000", "##"):
+            r = subprocess.run([EXE, "auto", "--first", word], text=True, input="01\n",
+                               capture_output=True)
             self.assertNotEqual(r.returncode, 0)

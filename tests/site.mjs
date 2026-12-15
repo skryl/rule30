@@ -37,7 +37,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,414);
+  assert.equal(titles.size,425);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -836,6 +836,51 @@ import {controllerModes} from "../docs/controller-engine.mjs";
   assert.deepEqual([b.events.at(-1).value,c.events.at(-1).value],["0","1"]);
   assert.throws(()=>storageRun(null,{mode:"bell",word:"01"}));
   assert.throws(()=>storageRun(null,{mode:"qcontact",word:"-"}));
+  for(const flip of [false,true]){
+    for(const [word,t] of [["1",610],["100",39346],["110",38914],["10000",2518450]]){
+      const q=replayStorage({mode:"qecho",word,flip});
+      assert.equal(q.signal.first,flip?null:t);
+      assert.equal(q.signal.labels.at(-1)[1],word==="110"?4:3*word.length+1);
+      assert.equal(q.signal.generated,word!=="110");
+    }
+    for(const word of ["00","01","10","11"]){
+      const d=replayStorage({mode:"qdock",word,flip});
+      assert.equal(d.signal.first,(word!=="00")!==flip?(word[0]==="1"?32770:33202):null);
+    }
+    for(const word of ["1/1","1/0","0/1","0/0"]){
+      const d=replayStorage({mode:"qbeat",word,flip});
+      assert.equal(d.signal.first,(word==="1/1")!==flip?24783:null);
+      assert.equal(d.signal.visits,flip||word==="1/1"?689:992);
+    }
+    for(const word of ["0/0","0/4","0/99","1/3"]){
+      const q=replayStorage({mode:"rrail",word,flip});
+      assert.equal(q.signal.stored,word[0]==="1"||flip?"1":"0");
+    }
+    for(const word of ["24/000/0f","24/010/10","40/110/08","25/101/1f"]){
+      const q=replayStorage({mode:"bquint",word,flip});
+      const [n,s,g]=word.split("/");
+      const i=s[2]==="1"||flip?4:+s[0]+2*s[1];
+      assert.equal(q.signal.first,parseInt(g,16)>>i&1?70*n+62:null);
+    }
+  }
+  for(const word of ["0/1","5/0001001","0/000","5/000001","40/1000","1/01"]){
+    const q=replayStorage({mode:"qgap",word});
+    const [n,bits]=word.split("/"),i=bits.slice(0,+n).indexOf("1");
+    assert.equal(q.signal.first,i===-1?null:i);
+  }
+  for(let i=0;i<8;i++){
+    const bits=i.toString(2).padStart(3,"0").split("").reverse().join("");
+    for(const gate of [0,0xe8,0x69,255]){
+      const n=6+i;
+      const q=replayStorage({mode:"bocto",word:n+"/"+bits+"/"+gate.toString(16)});
+      assert.equal(q.signal.choices,3*(n-5));
+      assert.equal(q.signal.first,gate>>i&1?169+70*n:null);
+      assert.equal(q.signal.triple,[23,210,180].map(g=>g>>i&1).join(""));
+    }
+  }
+  for(const [mode,word] of [["qecho","00"],["qecho","100000"],["qdock","001"],["qbeat","1/01"],
+    ["qgap","42/1"],["bocto","5/101/10"],["bquint","24/010/20"],["rrail","1/111"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
   for(const flip of [false,true]){
     for(const op of ["eq","ne","gt"])for(const [m,n] of [[0,0],[0,1],[2,0],[3,3],[1,4],[4,1]]){
       const s=replayStorage({mode:"qcompare",word:[op,m,n].join("/"),flip});

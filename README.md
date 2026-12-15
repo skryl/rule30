@@ -21,6 +21,20 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+[One command per Rule 30 tick](WATCH_HEAD_CANAL_BEAT.md) now works
+on a restricted 36-phase family. At each live visit to phase 15,
+site 1 is the head bit. The first stationary pair `01` at sites
+0 and 1 reports the first marked command at that exact tick.
+The installation uses a known formula for candidate positions.
+The proof covers unbounded input sizes and infinite silent runs.
+
+[A generated letter now trips a fixed detector](WATCH_HEAD_CANAL_DOCK_ECHO.md).
+On `10000` two original letters miss before a one written by the
+first command reaches the third trial. The length-dependent placement
+and three-trial limit are still part of this construction.
+[Why a longer return is needed](WATCH_HEAD_CANAL_EAST.md)
+explains a geometric limit on this kind of direct contact.
+
 ## Which bits actually cause an alarm?
 
 A cyclic tag program pops one bit, appends the current instruction's
@@ -30,6 +44,13 @@ instruction. An empty queue is silent.
 
 | Run the experiment | What to try |
 | --- | --- |
+| [Trigger a written one](https://rule30.computer/#circuits?demo=growth&mode=qecho&word=10000&t=2490370) | Change one generated bit after the write. Follow it through the second miss to the third trial. |
+| [Label a Queue tap](https://rule30.computer/#circuits?demo=growth&mode=qdock&t=33202) | Read the inverted head on site 0. Compare two input letters reaching the same detector. |
+| [One tick per command](https://rule30.computer/#circuits?demo=growth&mode=qbeat&t=24782) | Inspect the actual head one tick early, then compare `1/1` with `0/1`. |
+| [Shut the gate](https://rule30.computer/#circuits?demo=growth&mode=qgap&t=3) | Move the deadline onto an arriving one. Watch what that does to later requests. |
+| [Pick any three-input function](https://rule30.computer/#circuits?demo=growth&mode=bocto&t=549) | Watch the three control bits move left. Change e8 for majority to 96 for parity. |
+| [Redirect a generated choice](https://rule30.computer/#circuits?demo=growth&mode=bquint&t=443) | Flip a computed XOR to select a fifth outcome. |
+| [Store a moving bit](https://rule30.computer/#circuits?demo=growth&mode=rrail&t=272) | Write a one at tick 272. Follow it ten sites left every 68 ticks. |
 | [Follow 130 visits](https://rule30.computer/#circuits?demo=growth&mode=qpace&t=60577) | Each command takes 13 ticks. Site 2 holds the marked head a tick before the alarm. Compare the [variable schedule](https://rule30.computer/#circuits?demo=growth&mode=qsplit&t=5236). |
 | [Change a generated record](https://rule30.computer/#circuits?demo=growth&mode=qswap&t=98) | Flip the bit to make a valid zero tape. The next command empties at tick 146 instead of 114. |
 | [One head, two histories](https://rule30.computer/#circuits?demo=growth&mode=qchild&t=98) | A high cell can outlive the queue. Compare with [two tapes that append the same zero](https://rule30.computer/#circuits?demo=growth&mode=qdirect&t=514). |

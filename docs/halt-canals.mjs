@@ -70,13 +70,13 @@ export function compare(p){
 const token=(length,i)=>"0".repeat(i)+"1"+"0".repeat(length-1-i);
 const C=token(12,0),G=token(24,1),U=token(18,2),D=token(18,3),P=token(36,4),Q=token(36,5);
 const V=token(18,10),W=token(18,16),N=token(36,11),X=token(36,7);
-const grid={24:C,1:G,20:U,3:D,15:D,4:P+Q,5:Q+P,11:N,29:N,10:N,34:N,28:V,16:W};
+export const grid={24:C,1:G,20:U,3:D,15:D,4:P+Q,5:Q+P,11:N,29:N,10:N,34:N,28:V,16:W};
 function production(pace,i){
   if(pace)return grid[i]??"";
   const k=Math.floor(i/6);
   return [k===4?C:"",k===0?G:"",k%2?U:"",k%2?"":D,P+Q,Q+P][i%6];
 }
-function fuel(h){
+export function fuel(h){
   let k=15;
   for(let i=0;i<h;i++)k+=36*(3**(h-i)+2*2**h+2**i);
   return k;
@@ -86,12 +86,12 @@ function offset(h){
   for(let i=0;i<h;i++)k=Math.max(k+2**i+1,Math.floor(fuel(i+1)/129)+1);
   return k;
 }
-function tape(h,m,n,pace){
+export function tape(h,m,n,pace,padded=true){
   const limit=2**h;
   const data=pace?
     N.repeat(limit-n)+V.repeat(n)+N.repeat(limit-m)+W.repeat(m):
     U.repeat(n)+D.repeat(m);
-  const pad=pace?X.repeat(43*(offset(h)+m)-Math.floor(fuel(h)/36)):"";
+  const pad=pace&&padded?X.repeat(43*(offset(h)+m)-Math.floor(fuel(h)/36)):"";
   return C.repeat(3**h)+U.repeat(m)+D.repeat(n)+data+G.repeat(3**h)+P+pad;
 }
 function date(h,m,n){

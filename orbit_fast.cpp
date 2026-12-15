@@ -46,22 +46,82 @@ __attribute__((target("avx512f"))) void avx512(U *x, U w, U n, U t) {
 #else
 constexpr auto avx2 = scalar, avx512 = scalar;
 #endif
+// Restore a western strip given the column at zero and a terminal row.
+// Each lane holds 64 successive ticks. The unknown left column is the
+// next-time center XOR (center OR right), including word boundaries.
+template<class V>
+__attribute__((always_inline)) inline void inverse(
+        U *a, U *b, U ticks, const std::string &terminal, std::string &out) {
+    constexpr U lanes = sizeof(V)/sizeof(U);
+    const U word = ticks/64, high = U(1) << (ticks%64);
+    U r = 0;
+    for (U j = out.size(); j > 0; --j) {
+        a[word] = (a[word] & (high-1)) | (terminal[r] == '1' ? high : 0);
+        if (++r == terminal.size()) r = 0;
+        out[j-1] = char('0'+(a[0]&1));
+        for (U i = 0; i <= word; i += lanes) {
+            V now, later, right;
+            std::memcpy(&now, a+i, sizeof(V));
+            std::memcpy(&later, a+i+1, sizeof(V));
+            std::memcpy(&right, b+i, sizeof(V));
+            V left = ((now >> 1) | (later << 63)) ^ (now | right);
+            std::memcpy(b+i, &left, sizeof(V));
+        }
+        std::swap(a,b);
+    }
+}
+
+void west(U *a, U *b, U t, const std::string &last, std::string &out) {
+    inverse<U>(a,b,t,last,out);
+}
+#ifdef X86_DISPATCH
+__attribute__((target("avx2"))) void west2(
+        U *a, U *b, U t, const std::string &last, std::string &out) {
+    inverse<V256>(a,b,t,last,out);
+}
+__attribute__((target("avx512f"))) void west512(
+        U *a, U *b, U t, const std::string &last, std::string &out) {
+    inverse<V512>(a,b,t,last,out);
+}
+#else
+constexpr auto west2 = west, west512 = west;
+#endif
+
+int rewind_strip(std::string backend, U width) {
+    auto fill = select_backend(backend, west, west2, west512);
+    std::string commands, terminal;
+    if (!std::getline(std::cin, commands) || !std::getline(std::cin, terminal) ||
+        commands.find_first_not_of("01") != std::string::npos || terminal.empty() ||
+        terminal.find_first_not_of("01") != std::string::npos || width > std::string().max_size())
+        throw std::invalid_argument("expected binary drive and nonempty terminal row");
+    Row a(commands.size()/64+9), b(a.size());
+    for (U t = 0; t < commands.size(); ++t)
+        if (commands[t] == '1') a[t/64] |= U(1) << (t%64);
+    std::string out(width,'0');
+    fill(a.data(), b.data(), commands.size(), terminal, out);
+    std::cout << backend << '\n' << out << '\n';
+    return 0;
+}
 } // namespace
 
 int main(int argc, char **argv) try {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
-    bool change = argc == 5 && std::string(argv[2]) == "--flip";
-    if (argc != 2 && !change)
-        throw std::invalid_argument("usage: orbit_fast backend [--flip tick ray]");
+    if (argc == 4 && std::string(argv[2]) == "--west")
+        return rewind_strip(argv[1],natural(argv[3]));
+    bool scan = argc >= 4 && std::string(argv[2]) == "--first";
+    int pos_arg = scan ? 4 : 2;
+    bool change = argc == pos_arg+3 && std::string(argv[pos_arg]) == "--flip";
+    if (argc != pos_arg && !change)
+        throw std::invalid_argument("usage: orbit_fast backend [--first word] [--flip tick ray] or backend --west width");
     std::string backend = argv[1];
     auto update = select_backend(backend, scalar, avx2, avx512);
     std::string bits;
     if (!(std::cin >> bits) || bits.find_first_not_of("01") != std::string::npos)
         throw std::invalid_argument("expected binary initial cone");
     U width = bits.size(), last = 0, time = 0;
-    U tick = change ? natural(argv[3]) : 0;
-    U ray = change ? natural(argv[4]) : 0;
+    U tick = change ? natural(argv[pos_arg+1]) : 0;
+    U ray = change ? natural(argv[pos_arg+2]) : 0;
     if (change && (tick > width/2 || ray >= width-2*tick))
         throw std::invalid_argument("flip outside the cone");
     Row row((width+63)/64+8);
@@ -71,7 +131,35 @@ int main(int argc, char **argv) try {
             last = i/64+1;
         }
     }
+    auto edit = [&]() {
+        row[ray/64] ^= U(1) << (ray%64);
+        last = std::max(last, ray/64+1);
+        change = false;
+    };
     std::cout << backend << '\n';
+    if (scan) {
+        std::string target = argv[3];
+        U n = target.size();
+        if (n == 0 || n > 64 || n > width || (width-n)%2 ||
+                target.find_first_not_of("01") != std::string::npos)
+            throw std::invalid_argument("expected 1 to 64 bits and an exact stationary cone");
+        U mask = none >> (64-n), wanted = 0;
+        for (U i = 0; i < n; ++i) wanted |= U(target[i]-'0') << i;
+        for (U j = (width-n)/2;; --j) {
+            U field = row[j/64] >> (j%64);
+            if (j%64) field |= row[j/64+1] << (64-j%64);
+            if ((field & mask) == wanted) {
+                std::cout << time << '\n';
+                return 0;
+            }
+            if (!j) break;
+            if (change && tick == time) edit();
+            update(row.data(), last, width-2*time, 1);
+            ++time;
+        }
+        std::cout << "-1\n";
+        return 0;
+    }
     U t, pos, len;
     while (std::cin >> std::ws && !std::cin.eof()) {
         if (!(std::cin >> t >> pos >> len) || t < time || t > width/2 ||
@@ -82,9 +170,7 @@ int main(int argc, char **argv) try {
         if (change && tick < t) {
             update(row.data(), last, width-2*time, tick-time);
             time = tick;
-            row[ray/64] ^= U(1) << (ray%64);
-            last = std::max(last, ray/64+1);
-            change = false;
+            edit();
         }
         update(row.data(), last, width-2*time, t-time);
         time = t;

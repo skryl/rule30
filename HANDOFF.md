@@ -37,14 +37,30 @@ after the full proof succeeds.
 
 ## Current experiments
 
+**Queue constraint.** [East](WATCH_HEAD_CANAL_EAST.md) rules out
+unbounded coincidences of genuine moving taps and a bounded station
+on any one placement with a periodic western tail. A marked-tap
+influence within an effective allowance plus any fixed rational
+fraction strictly below 3/7 of the elapsed ticks gives a finite
+decision procedure. [Speed](WATCH_HEAD_CANAL_SPEED.md) raises
+the threshold to 35/39 if the marked tape has at least two bits.
+Prioritize a long physical return, computation earlier on the rays,
+or a different geometry. More finite trials alone cannot suffice.
+
+[Beat](WATCH_HEAD_CANAL_BEAT.md) gives a stationary two-site alarm
+on the Grid Series source, with one Rule 30 tick per command and
+a single-valued simulation relation. The input layout uses a known
+schedule for all potential tests. A major remaining goal is to
+derive new candidate times from generated letters in the orbit.
+
 | Track | What to build on | Next test |
 | --- | --- | --- |
-| Queue Sentry | [Dock](WATCH_HEAD_CANAL_DOCK.md) brings three successive genuine taps to one fixed detector. [Sync](WATCH_HEAD_CANAL_SYNC.md) has any number of trials on copies of inputs. | Prove that the Dock word can be extended indefinitely and account for generated letters. |
-| Queue Flare | [Rejoin](COMPASS_QUEUE_FLARE_REJOIN.md) aligns two whole rows differing only in a generated head after two writes. Both commands have a full parse. | Remove input-dependent arrival alignment and the inverse preparation for one selected contact. |
-| Bell Crest | [Pace](COMPASS_BELL_CREST_GRID_PACE.md) gives 13 ticks per command. [Series](COMPASS_BELL_CREST_GRID_SERIES.md) allows many independent tests under one threshold. | Go beyond the earliest occupied period deciding everything at tick 151. |
-| Bell Aperture | [Anchor](COMPASS_BELL_SEVEN_ANCHOR.md) ties all selectors to a fixed program that simulates Rule 30. [Revise](COMPASS_BELL_SEVEN_REVISE.md) changes the final verdict through arbitrarily many transits. | Make the generated source token itself cause the change. Keep the direction of the Anchor simulation explicit. |
-| Loom | [Reader](FORWARD_LOOM_READER.md) recovers a full launch from a moving band of provably minimal width on the specified family. | Detect a genuine launch without supplying it. The band still needs its right edge. |
-| Periodic tiles | [Buffer](HIDDEN_TILE_BUFFER.md) regenerates carry. [A single cell](HIDDEN_TILE_BUFFER_CLEAR.md) can change the report through arbitrarily many later stages. | Reuse a generated control on an indefinitely renewed orbit. |
+| Queue Sentry | [Echo](WATCH_HEAD_CANAL_DOCK_ECHO.md) makes the first generated one reach the same [Dock](WATCH_HEAD_CANAL_DOCK.md) alarm after two misses. [Tag](WATCH_HEAD_CANAL_DOCK_TAG.md) exposes the active tap locally. | Seek an autonomous westward return beyond the East bound. |
+| Queue Flare | [Beacon](COMPASS_QUEUE_FLARE_BEACON.md) brings the second generated head to an eight-cell detector and separately to a westward return. | Combine the one-cell input change and the long return on a common preparation. |
+| Bell Crest | [Focus](COMPASS_BELL_CREST_FOCUS.md) reads the phase-15 head throughout all 13 ticks and reports at command start. [Series](COMPASS_BELL_CREST_GRID_SERIES.md) allows many independent tests under one threshold. | Go beyond the earliest occupied period deciding everything at tick 151. |
+| Bell Aperture | [Anchor](COMPASS_BELL_SEVEN_ANCHOR.md) ties all selectors to a fixed program that simulates Rule 30. [Octo](COMPASS_BELL_SEVEN_OCTO.md) implements all three-input maps on eight generated triples. | Make the generated source token itself cause the change. Keep the direction of the Anchor simulation explicit. |
+| Loom | [Weave](FORWARD_LOOM_WEAVE.md) counts matches with a changing physical bit in a moving arrival time. | Convert the moving result to a stationary decision and supply its pin from a genuine generated head. |
+| Periodic tiles | [Turn](HIDDEN_TILE_TURN.md) converts a single input into a new operation in 78 ticks. [Rail](HIDDEN_TILE_RAIL.md) stores a bit indefinitely across moving samples. | Reuse a generated control on an indefinitely renewed orbit. |
 
 The [live examples](README.md#which-bits-actually-cause-an-alarm)
 distinguish time of decision from time of arrival. The baseline
@@ -55,9 +71,9 @@ examples below explain the original search.
 Read [the plan](PROOF_PLAN.md), [the overview](guide/universality.md),
 [Cook's criterion and the recurrence obstruction](COOK.md), and the
 [Queue construction](COMPASS_QUEUE.md). The
-[whitepaper](https://rule30.computer/rule30-computer.pdf#page=144)
-and [public proof index](https://rule30.computer/#proof) cover an
-earlier revision. Use the linked source files below for newer work.
+[public proof index](https://rule30.computer/#proof) and
+[whitepaper](https://rule30.computer/rule30-computer.pdf) are
+periodic snapshots. Use the linked source files below for newer work.
 
 ### 1. Queue and the recurring stationary receiver
 

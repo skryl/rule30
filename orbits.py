@@ -48,3 +48,63 @@ def sample(row, windows, backend="auto", *, flip=None):
     if [len(s) for s in samples] != [w for _, _, w in windows]:
         raise RuntimeError("incomplete output from orbit_fast")
     return name, samples
+
+
+def rewind(commands, terminal, width, backend="auto"):
+    """Bit-parallel temporal columns, from site zero to the west.
+
+    Low bits are early. The top bit in each column comes from the
+    required last row. Commands prescribe site zero only until a hit.
+    """
+    if width < 0 or not terminal or set(terminal) - {"0", "1"} or set(commands) - {"0", "1"}:
+        raise ValueError("expected binary drive, nonempty terminal and nonnegative width")
+    if backend != "python" and (backend != "auto" or EXE.is_file()):
+        proc = run([EXE, backend, "--west", str(width)], input=commands+"\n"+terminal+"\n",
+                   text=True, capture_output=True, check=True)
+        name, result = proc.stdout.splitlines()
+        if len(result) != width or (backend != "auto" and name != backend):
+            raise RuntimeError("incomplete inverse strip from orbit_fast")
+        return result
+    ticks = len(commands)
+    high = 1 << ticks
+    mask = high-1
+    a, b = int(commands[::-1] or "0", 2), 0
+    cells = bytearray(width)
+    for j in range(width):
+        if terminal[j % len(terminal)] == "1":
+            a |= high
+        cells[width-j-1] = 48+(a & 1)
+        a, b = ((a >> 1) ^ (a | b)) & mask, a
+    return cells.decode("ascii")
+
+
+def first(row, word, through, backend="auto", *, site=0, flip=None):
+    """Check a stationary detector every tick from 0 through the given time.
+
+    The initial cone fixes the stopping tick. A diagnostic flip at a given
+    tick is applied after checking that tick. An absent match in this
+    finite interval is returned as None.
+    """
+    if not 1 <= len(word) <= 64 or set(word) - {"0", "1"} or through < 0:
+        raise ValueError("expected one to 64 bits and a nonnegative horizon")
+    if flip is not None and (len(flip) != 2 or flip[0] < 0):
+        raise ValueError("expected a nonnegative tick and a site for the flip")
+    if backend == "python" or (backend == "auto" and not EXE.is_file()):
+        from channel import observe
+        windows = [(t, site, len(word)) for t in range(through+1)]
+        return "python", next((i for i, v in enumerate(observe(row, windows, flip))
+                               if v == word), None)
+    left = site-through
+    bits = cone(row, left, site+len(word)+through)
+    args = [EXE, backend, "--first", word]
+    if flip is not None and flip[0] < through:
+        tick, x = flip
+        ray = x-tick-left
+        if 0 <= ray < len(bits)-2*tick:
+            args.extend(("--flip", str(tick), str(ray)))
+    proc = run(args, input=bits+"\n", text=True, capture_output=True, check=True)
+    name, output = proc.stdout.splitlines()
+    t = int(output)
+    if t < -1 or t > through:
+        raise RuntimeError("invalid first hit from orbit_fast")
+    return name, None if t == -1 else t

@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),17);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,245);
+    assert.equal(count,252);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -112,7 +112,7 @@ async function run() {
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),172);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),179);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -408,7 +408,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),172);
+    assert.equal(await page.locator("#c-mode option").count(),179);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -440,6 +440,14 @@ async function run() {
     await selectProgram("qcompare",46,"0");
     await selectProgram("qsplit",5236,"1");
     await selectProgram("qpace",60578,"01");
+    await selectProgram("qecho",39346,"0");
+    await selectProgram("qdock",33202,"0");
+    await selectProgram("qbeat",24783,"01");
+    await selectProgram("qgap",3,"01");
+    await selectProgram("bocto",799,"01");
+    await selectProgram("bquint",443,"1");
+    await selectProgram("rrail",1088,"0");
+    await click("#c-flip");await setTick(340);await at("#c-value","1");
     await selectProgram("qdirect",514,"1");
     await selectProgram("qchild",98,"1");
     await selectProgram("qswap",499,"0011");
