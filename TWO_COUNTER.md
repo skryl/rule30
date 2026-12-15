@@ -41,6 +41,9 @@ keeps only a label and a countdown.
 [Reading the quotient from earlier writes](COMPASS_GROWTH_COUNTER_RACE_STORE.md)
 removes every X-zero probe while preserving the stationary alarm.
 This version searches a finite suffix of unbounded length.
+[Two legitimate inputs](COMPASS_GROWTH_COUNTER_RACE_INTERLOCK.md)
+can differ in an eleven-site interval and change an arbitrarily late
+DEC Y, a following write, and the first stationary alarm.
 
 ## Unbounded halting at a fixed site
 
@@ -127,6 +130,11 @@ last-zero comparisons. In a continuing sequence the previous reply
 selects which comparison to perform on the next pair. The start of
 each job is fixed by its supplied width.
 
+[Joint zero after independent reloads](TWO_RENEWAL.md) realizes
+an ordinary program with an arbitrary number of increments per
+reload. Undoing either input at the first collision delays its
+moving pulse by one least common multiple of the two periods.
+
 ## Repeating register operations at a stationary controller
 
 [A two-label controller per phase](DOUBLE_TAPE_THREE_SCHEDULE.md)
@@ -139,6 +147,10 @@ the encoder supplies its two independent flag streams.
 [Finite trit programs](DOUBLE_TAPE_THREE_END.md) cost 4239 sites
 plus 33128 per instruction on common period-101 and blank tails.
 After their last state report they stay silent for the entire future.
+[A live subtraction](DOUBLE_TAPE_TRIT.md) can supply an enable bit
+to rotate, swap or retain the initial label. [An arithmetic return](DOUBLE_TAPE_THREE_CYCLE.md)
+can also carry the label into a fresh subtraction and return a function
+of its written digit and wrap to the same stationary sites.
 
 ## Arithmetic and feedback on one orbit
 
@@ -154,6 +166,9 @@ After their last state report they stay silent for the entire future.
 * [A five-label comparison](DOUBLE_RELAY_BALANCE.md) reuses both low
   digits in repeated subtraction. The fixed word 00101 reports X ≠ Y.
   Editing either just-written digit can break the silence on equal inputs.
+* [Independent register heads](DOUBLE_RELAY_SPLIT.md) give the physical
+  X and Y zero flags at sites 20 and 19. Strict comparison, XOR and OR
+  follow in two ticks. A fixed five-site alarm accepts exactly X < Y.
 * [A repeating conditional loop](DOUBLE_RELAY_JOINT.md) reuses both
   written digits on the next command. It accepts X in {0,1} and any
   natural Y. A one-cell change at either write can persist forever.
@@ -273,6 +288,10 @@ one sample is needed per decision. Timing and sequencing remain external.
 Y predicate into the next X test. A fixed sequence of equality checks
 turns a two-step halt into a countdown of arbitrary length. The timing
 and comparison protocol is external.
+[Five fixed transfers](TWO_SIX_VALVE_NOR.md) implement NOR by the
+duration of a sequence of equality tests. This gives a uniform
+observer for every finite two-counter table and all instruction
+counts. It still uses a moving scanner and external dividers.
 [A one-tick warning](TWO_SIX_VALVE_DUAL_PULSE.md) lets an observer
 reverse a decision while preserving the time of its first acceptance.
 [A two-sweep encoding](TWO_SIX_VALVE_SQUARE.md) restores a legal

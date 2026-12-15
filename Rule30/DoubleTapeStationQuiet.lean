@@ -38,25 +38,55 @@ theorem key (a : alarm.fires x) : Fits x (-30) 16 7070 := by
   intro i hi
   exact ((alarm.hit.mp a).1 _ (by omega) (by omega)).trans (h ⟨i,hi⟩)
 
-theorem Wired.profile (h : Wired x n p y) (i : Int) (lo : -16*↑n≤i) (hi : i<0) :
-    x i=Direction.Cascade.profile 0 i := by
-  have a : LeftEq x (Loop.pad n (feed p y)) := h.1
+/-- A section of the all-zero profile, independent of the later receiver. -/
+def Strip (x : Row) (n : Nat) :=
+  ∀ i : Int, -16*↑n≤i → i<0 → x i=Direction.Cascade.profile 0 i
+
+theorem Strip.ofPad (a : LeftEq x (Loop.pad n y)) : Strip x n := by
+  intro i lo hi
   have u := (Loop.load.full a).1 (i+16*n).toNat (by omega)
   rw [Loop.material,Rule30.Plan.Packed.pack_bit,decide_eq_true (by omega),Bool.true_and,
       show -↑(2*(8*n):Nat)+↑(i+16*n).toNat=i by omega,
       show -16*(n:Int)+↑(i+16*n).toNat=i by omega] at u
   exact u
 
-theorem Wired.track (h : Wired x n p y) (v : Nat) (i : Int) (lo : -16*↑n≤i)
+theorem Strip.track (h : Strip x n) (v : Nat) (i : Int) (lo : -16*↑n≤i)
     (hi : i< -16*↑v) :
     frame x (8*v) i=Direction.Cascade.profile (-16*↑v) i := by
   induction v generalizing i with
   | zero => simp only [Int.natCast_zero,Int.mul_zero,Nat.mul_zero,Ruler.origin] at hi ⊢
-            exact h.profile i lo hi
+            exact h i lo hi
   | succ v ih =>
     rw [Nat.mul_succ,add,
       show -16*↑(v+1:Nat)= -16*(v:Int)-16 by omega,←profile.advance _ _ (by omega)]
     exact light_cone (fun _ _ _ => ih _ (by omega) (by omega))
+
+theorem Strip.quiet (h : Strip x n) (lt : t+30≤8*n)
+    {w : Nat} (e : Direction.Cascade.Alarm.Window.Excludes w) :
+    ¬ Fits (run (focus x n) t) (-30) 16 w := by
+  intro a
+  let i : Int := -30-8*n-↑t
+  apply Direction.Cascade.Alarm.Window.quiet e (x:=frame x (8*(t/8))) (i:=i)
+    (j:=-16*↑(t/8:Nat)) (r:=t%8) (by omega)
+    (by unfold i;omega) (by unfold i;omega) (fun _ _ _ =>
+      h.track _ _ (by unfold i at *;omega) (by unfold i at *;omega))
+  intro j hi
+  rw [←add,show 8*(t/8)+t%8=t by omega,←a _ hi]
+  rw [focus,show run (shift x (-↑(8*n:Nat))) t (-30+↑j)=
+    frame (shift x (-↑(8*n:Nat))) t (-30+↑j-↑t) by rw [frame,Int.sub_add_cancel],
+    move,shift]
+  congr 1
+  unfold i
+  omega
+
+theorem Wired.profile (h : Wired x n p y) (i : Int) (lo : -16*↑n≤i) (hi : i<0) :
+    x i=Direction.Cascade.profile 0 i :=
+  Strip.ofPad (y:=feed p y) h.1 i lo hi
+
+theorem Wired.track (h : Wired x n p y) (v : Nat) (i : Int) (lo : -16*↑n≤i)
+    (hi : i< -16*↑v) :
+    frame x (8*v) i=Direction.Cascade.profile (-16*↑v) i :=
+  Strip.track h.profile v i lo hi
 
 theorem Wired.pad (h : Wired x n p y) (lt : t<8*n) :
     ¬alarm.fires (run (focus x n) t) := by
@@ -64,20 +94,7 @@ theorem Wired.pad (h : Wired x n p y) (lt : t<8*n) :
   · obtain ⟨_,a⟩ := h.hit
     rw [show 8*n=t+(8*n-t) by omega,run_add] at a
     exact a.before (by omega) (by omega)
-  intro a
-  let i : Int := -30-8*n-↑t
-  apply Direction.Cascade.Alarm.Window.quiet excluded (x:=frame x (8*(t/8))) (i:=i)
-    (j:=-16*↑(t/8:Nat)) (r:=t%8) (by omega)
-    (by unfold i;omega) (by unfold i;omega) (fun _ _ _ =>
-      h.track _ _ (by unfold i at *;omega) (by unfold i at *;omega))
-  intro j hi
-  rw [←add,show 8*(t/8)+t%8=t by omega,←key a _ hi]
-  rw [focus,show run (shift x (-↑(8*n:Nat))) t (-30+↑j)=
-    frame (shift x (-↑(8*n:Nat))) t (-30+↑j-↑t) by rw [frame,Int.sub_add_cancel],
-    move,shift]
-  congr 1
-  unfold i
-  omega
+  exact fun a => Strip.quiet h.profile (by omega : t+30≤8*n) excluded (key a)
 
 theorem Ready.quiet (h : Ready x n p s) (lt : t<wait n) :
     ¬alarm.fires (run (focus x n) t) := by

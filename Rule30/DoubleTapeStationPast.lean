@@ -34,8 +34,9 @@ private theorem reconstruct (h : ∀ i : Int, 200-16*↑n≤i → i<200 →
   rw [uniqueBand high low _ lo (by unfold Direction.Cascade.anchor at hi;omega),
     Direction.Cascade.Alarm.pull.short _ _ _ hi]
 
-theorem Wired.past (h : Wired y n p z) (atEnd : run x t=focus y n)
-    (wide : 13*((t+7)/8)+4≤n) : ¬alarm.fires x := by
+theorem Strip.past (h : Strip y n) (atEnd : run x t=focus y n)
+    (wide : 13*((t+7)/8)+4≤n) {w : Nat} (ex : Direction.Cascade.Alarm.Window.Excludes w) :
+    ¬ Fits x (-30) 16 w := by
   let r := (t+7)/8
   let v := 8*r-t
   let b : Int := 8*n-t-200
@@ -48,16 +49,20 @@ theorem Wired.past (h : Wired y n p z) (atEnd : run x t=focus y n)
       light_cone (fun _ _ _ => back _ (by omega))
     rw [show 8*r=v+t by unfold v r;omega,add,e,move,shift,frame,atEnd,focus,shift,
       show j+b+↑t+ -↑(8*n:Nat)=j-200 by unfold b;omega,
-      h.profile _ (by omega) (by omega),Direction.Cascade.profile,Direction.Cascade.profile,Int.sub_zero]
+      h _ (by omega) (by omega),Direction.Cascade.profile,Direction.Cascade.profile,Int.sub_zero]
   intro a
-  apply Direction.Cascade.Alarm.Window.quiet excluded (x:=z) (i:=i)
+  apply Direction.Cascade.Alarm.Window.quiet ex (x:=z) (i:=i)
     (j:=Direction.Cascade.anchor r) small (by unfold i b Direction.Cascade.anchor r;omega)
     (by unfold i b Direction.Cascade.anchor r;omega)
     (fun _ l u => reconstruct endBand _ (by unfold i b at *;omega)
       (by unfold i b at *;unfold Direction.Cascade.anchor r;omega))
   intro j hi
   rw [back _ (by unfold i b;omega),shift,show i+↑j+b= -30+↑j by unfold i;omega]
-  exact key a _ hi
+  exact a _ hi
+
+theorem Wired.past (h : Wired y n p z) (atEnd : run x t=focus y n)
+    (wide : 13*((t+7)/8)+4≤n) : ¬alarm.fires x :=
+  fun a => Strip.past h.profile atEnd wide excluded (key a)
 
 theorem Wired.prior (h : Wired y n p z) (atEnd : run x t=focus y n)
     (wide : 13*((t+7)/8)+4≤n) {u : Nat} (lt : u<t) : ¬alarm.fires (run x u) := by
