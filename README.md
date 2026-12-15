@@ -52,6 +52,15 @@ every 129 ticks. If the required strip is present at launch, the
 clock misses a high by the next tick after arrival. The rest of
 the computation can continue moving right.
 
+**Can the queue leave stations in its wake?** [Prepared runs
+build new stations](WATCH_HEAD_CANAL_EXTENSION.md) on initially blank
+cells and send a real return packet over them. During long appends,
+the exact strip has to fall behind the Binary head for arbitrarily
+many consecutive ticks. An intact strip only at a halt remains
+possible. A [stationary queue](HIDDEN_TILE_IVY_RIM.md) already brings
+live data to site 1 beside a clock at site 0. It stores up to two
+symbols.
+
 We can [align every command](COMPASS_QUEUE_BINARY_SYNCHRONY.md)
 to one phase of any odd-period clock while preserving a chosen
 number of leading raw bits. An example also shows why phase alone

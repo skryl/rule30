@@ -1214,3 +1214,8 @@ import Rule30.WatchHeadCanalChimeSynchrony
 import Rule30.WatchHeadCanalChimeLeadIdle
 import Rule30.CompassBellCrestTempoFieldCarryCarolResult
 import Rule30.QuickStopBeatPhase
+import Rule30.WatchHeadCanalChimeExtensionReturn
+import Rule30.WatchHeadCanalEscortRoad
+import Rule30.HiddenTileIvyRimVeto
+import Rule30.CompassBellApertureSevenSoundPortTideLate
+import Rule30.ForwardLoomFunnelResult

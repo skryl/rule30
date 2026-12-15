@@ -43,6 +43,16 @@ optional. A moving sender can release a single westbound packet.
 at launch suffices. No known bound on the launch time or distance
 is required. The unsolved part is an autonomous transmitter for
 the first real mark, with all unmarked infinite executions quiet.
+The [extension theorem](WATCH_HEAD_CANAL_EXTENSION.md) gives
+newly formed stations on a prepared trajectory. A continuously
+complete Canal strip at bounded distance from the head is
+impossible across arbitrarily long Binary appends. Concentrate
+on a handoff at actual events, an alternative carrier or wider
+[stationary storage](HIDDEN_TILE_IVY_RIM.md). Compare
+[Funnel](FORWARD_LOOM_FUNNEL.md) for the generated causal tap and
+[Tide](COMPASS_BELL_SEVEN_SOUND_TIDE.md) for the surviving
+same-phase counterfeits.
+
 The [direct Binary taps escape](COMPASS_QUEUE_BINARY_DRIFT.md) on
 every periodic left background. Aligning launches to a fixed
 clock phase does not by itself align arrival or identify genuine
