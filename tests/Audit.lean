@@ -14907,3 +14907,16 @@ audit_batch {
 #print axioms ForwardBounce.Home.arrive
 #print axioms ForwardBounce.travel_unit
 #print axioms ForwardBounce.travel_span
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.delay
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.arrives
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.plateQuiet
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.witness
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.afterDecision
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.returnMatch
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.exactSignal
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.literalSignal
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.Deep.one_site
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.Deep.beforeTurn
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.Deep.decision
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.Deep.arrives
+#print axioms Quick.Seven.Library.Steer.Motor.Signal.Deep.silent
