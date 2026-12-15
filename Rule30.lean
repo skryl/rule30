@@ -451,3 +451,4 @@ import Rule30.TransitFetch
 import Rule30.CompassDuoContinuous
 import Rule30.Quad.GliderPulseSensor
 import Rule30.Quad.GliderPulseDiagnostic
+import Rule30.CompassQueueSpliceEncoding

@@ -17077,6 +17077,7 @@ audit_batch {
 #print axioms ForwardJoin.arrival
 }
 
+audit_batch {
 #print axioms ForwardJoin.init
 #print axioms ForwardJoin.near
 #print axioms ForwardJoin.far
@@ -17273,3 +17274,60 @@ audit_batch {
 #print axioms Quad.Glider.Pulse.restored
 #print axioms Quad.Glider.Pulse.unchanged
 #print axioms Quad.Glider.Pulse.diagnostic
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.zero
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.add
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.preserved
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.alive
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.change
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.front
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.early
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.decrease
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.decreasing
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.below
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.band
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.stride
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.periodic
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.period
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.origin
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.reset
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.active
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.raw
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.tagged
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.firstClear
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.travel
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.coprime
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.speed
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.interior
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.changed
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.reference
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.polarity
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.equality
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.unique
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.uniquePop
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.touched
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.cleared
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.silent
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.advance
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.symbol
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.endMark
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.firstRestore
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.measured
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.marks
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.exactExtension
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.appended
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.table
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.signal
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.move
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.result
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.transition
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.mark
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.markedStep
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.marked
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.installed
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.literal
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.before
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.after
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.encoded
+}
+
+#print axioms Rotor.Front.Pair.Compass.Queue.Splice.observer
