@@ -445,3 +445,4 @@ import Rule30.CompassAxleMotion
 import Rule30.Quad.GliderFetchWord
 import Rule30.Quad.GliderFetchResume
 import Rule30.ForwardWitness
+import Rule30.MotorRipple
