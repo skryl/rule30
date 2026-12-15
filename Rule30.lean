@@ -614,3 +614,6 @@ import Rule30.ForwardLoomPhaseInterval
 import Rule30.WatchHeadCanalBeatRequests
 import Rule30.CompassQueueFlareDockLoss
 import Rule30.CompassQueueFlareCascadeDockPair
+import Rule30.HiddenTileRailEffect
+import Rule30.ForwardLoomPhaseContrast
+import Rule30.CompassBellApertureSevenQuintSource
