@@ -456,3 +456,4 @@ import Rule30.CompassAbacusPulse
 import Rule30.ForwardWave
 import Rule30.CompassBellBridge
 import Rule30.DrainQueue
+import Rule30.CompassSieveCode
