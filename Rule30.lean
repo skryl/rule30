@@ -404,3 +404,5 @@ import Rule30.ForwardDuet
 import Rule30.WatchHeadRelayLimit
 import Rule30.TransitBracketSensor
 import Rule30.CompassSirenGate
+import Rule30.CompassBellHeadsVisit
+import Rule30.CompassBellHeadsLimit
