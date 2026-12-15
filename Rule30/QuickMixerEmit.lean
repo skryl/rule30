@@ -240,12 +240,32 @@ private theorem views : ∀ v : Bool, ∀ d : Fin 54, ∀ i : Fin (phases v d.va
 
 private theorem final (v : Bool) : phases v 54=Sampler.front (!v) 0 := by cases v <;> rfl
 
-theorem emit {v : Bool} {x : Nat} (h : Good v x) : Contract .emit v x := by
-  have a (d : Nat) (l : d≤54) :
+private theorem emitReach {v : Bool} {x : Nat} (h : Good v x)
+    (d : Nat) (l : d≤54) :
       InBox (Decade.word x Op.emit.schedule d) (phases v d) := by
     induction d with
     | zero => cases v <;> exact h
     | succ d ih => exact (Lifetime.advance (ih (by omega)) (routes v ⟨d,l⟩)).2
+
+def emitTrace (v : Bool) : Nat × Nat :=
+  if v then (0x20034006b0e9a6,0x3ff87ff09e0c30) else (0x20034006b4e9a6,0x3ff87ff498ac30)
+
+private theorem emitView : ∀ v : Bool, ∀ t : Fin 54, ∀ j : Fin (phases v t.val).size,
+    ((phases v t.val).get j.val).testBit 0=(emitTrace v).1.testBit t.val ∧
+    ((phases v t.val).get j.val).testBit 1=(emitTrace v).2.testBit t.val := by
+  decide +kernel
+
+theorem emit_columns {v : Bool} {x : Nat} (h : Good v x) {t : Nat} (l : t<54) :
+    (Decade.word x Op.emit.schedule t).testBit 0=(emitTrace v).1.testBit t ∧
+    (Decade.word x Op.emit.schedule t).testBit 1=(emitTrace v).2.testBit t := by
+  obtain ⟨j,e⟩ := emitReach h t (by omega)
+  have a := emitView v ⟨t,l⟩ j
+  rw [Agree.truncate _ 16 0 (by decide),Agree.truncate _ 16 1 (by decide)]
+  rw [show 2^16=65536 by decide,e]
+  exact a
+
+theorem emit {v : Bool} {x : Nat} (h : Good v x) : Contract .emit v x := by
+  have a := emitReach h
   refine ⟨fun d l => (Lifetime.advance (a d (by omega)) (routes v ⟨d,l⟩)).1,?_,?_⟩
   · have p := a 54 (by decide)
     rw [final] at p

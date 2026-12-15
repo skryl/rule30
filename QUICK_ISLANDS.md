@@ -24,6 +24,10 @@ state transitions. The compact patch grows linearly with tape length.
 The separated patch grows geometrically and gives each input bit its
 own disjoint region. Both run by ordinary Rule 30 after installation.
 
+You can also [read a single column](QUICK_ISLANDS_SIGNAL.md).
+Site 1 announces a test with 11100 and gives its answer one tick
+later. Site 2 reads 10100 exactly at a hit. Both work without a clock.
+
 ## What a generated report depends on
 
 Let n be the input length. If a one at original position i in phase 1

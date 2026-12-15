@@ -89,9 +89,8 @@ private theorem restEditCheck : ∀ v : Bool, ∀ i : Fin 15,
 private theorem restMuted : ∀ v : Bool, ∀ i : Fin 15, ∀ j : Fin (restEditBoxes v i.val).size,
     (restEditBoxes v i.val).get j.val%32≠16 := by decide +kernel
 
-theorem rest_edit {v : Bool} {x : Nat} (g : Good v x) :
-    Quiet rest 15 v v (x ^^^ 64) := by
-  have a (t : Nat) (l : t≤15) :
+private theorem restEditReach {v : Bool} {x : Nat} (g : Good v x)
+    (t : Nat) (l : t≤15) :
       InBox (Decade.word (x ^^^ 64) rest t) (restEditBoxes v t) := by
     induction t with
     | zero =>
@@ -101,6 +100,24 @@ theorem rest_edit {v : Bool} {x : Nat} (g : Good v x) :
       rw [Nat.xor_mod_two_pow,show 2^16=65536 by decide,h]
       exact (restRawEdit _ j).2
     | succ t ih => exact (Lifetime.advance (ih (by omega)) (restEditCheck v ⟨t,l⟩)).2
+
+private theorem restEditView : ∀ v : Bool, ∀ t : Fin 15, ∀ j : Fin (restEditBoxes v t.val).size,
+    ((restEditBoxes v t.val).get j.val).testBit 0=(restTrace).1.testBit t.val ∧
+    ((restEditBoxes v t.val).get j.val).testBit 1=(restTrace).2.testBit t.val := by
+  decide +kernel
+
+theorem restEdit_columns {v : Bool} {x : Nat} (g : Good v x) {t : Nat} (l : t<15) :
+    (Decade.word (x ^^^ 64) rest t).testBit 0=(restTrace).1.testBit t ∧
+    (Decade.word (x ^^^ 64) rest t).testBit 1=(restTrace).2.testBit t := by
+  obtain ⟨j,e⟩ := restEditReach g t (by omega)
+  have a := restEditView v ⟨t,l⟩ j
+  rw [Agree.truncate _ 16 0 (by decide),Agree.truncate _ 16 1 (by decide)]
+  rw [show 2^16=65536 by decide,e]
+  exact a
+
+theorem rest_edit {v : Bool} {x : Nat} (g : Good v x) :
+    Quiet rest 15 v v (x ^^^ 64) := by
+  have a := restEditReach g
   refine ⟨fun t l => (Lifetime.advance (a t (by omega)) (restEditCheck v ⟨t,l⟩)).1,
     ?_,?_⟩
   · cases v <;> exact a 15 (by decide)

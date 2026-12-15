@@ -18,11 +18,14 @@ fixed window, with no report at any time on every unmarked input.
 1. Send a genuine marked head through a protected path to a fixed
    alarm. [Lens](FORWARD_LOOM_LENS.md) does this on two families of
    sparse-tag inputs that have no regular separator. Its receiver
-   still has a length-dependent appointment.
+   still has a length-dependent appointment. [Sluice](WATCH_HEAD_CANAL_SLUICE.md)
+   brings many possible marked launches to a common receiver. The
+   prefix determines where the installer places the contact.
 2. Keep testing after a miss. [Islands](QUICK_ISLANDS.md) lets
    earlier writes decide which generated heads report. One live bit
    selects all later tests. It gives the exact list of marks on
-   every tape of one four-entry program. The number of active
+   every tape of one four-entry program. [Site 1](QUICK_ISLANDS_SIGNAL.md)
+   even distinguishes failed tests from gaps. The number of active
    opportunities is still bounded by the input length. Make a new
    opportunity from the generated tape itself.
 3. Turn the terminal singleton of [Drain](DRAIN.md) into an exclusive

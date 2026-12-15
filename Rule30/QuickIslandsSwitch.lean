@@ -206,12 +206,32 @@ private theorem switchChecked : ∀ v : Bool, ∀ i : Fin 45,
 private theorem switchMisses : ∀ v : Bool, ∀ i : Fin 45, ∀ j : Fin (switchPhases v i.val).size,
     (switchPhases v i.val).get j.val%32≠16 := by decide +kernel
 
-theorem switch_quiet {v : Bool} {x : Nat} (g : Good v x) :
-    Quiet switch 45 v v x := by
-  have a (t : Nat) (l : t≤45) : InBox (Decade.word x switch t) (switchPhases v t) := by
+private theorem switchReach {v : Bool} {x : Nat} (g : Good v x)
+    (t : Nat) (l : t≤45) : InBox (Decade.word x switch t) (switchPhases v t) := by
     induction t with
     | zero => cases v <;> exact g
     | succ t ih => exact (Lifetime.advance (ih (by omega)) (switchChecked v ⟨t,l⟩)).2
+
+def switchTrace : Nat × Nat :=
+  (0x1001a06fb006,0x1ffc3fa0dff0)
+
+private theorem switchView : ∀ v : Bool, ∀ t : Fin 45, ∀ j : Fin (switchPhases v t.val).size,
+    ((switchPhases v t.val).get j.val).testBit 0=(switchTrace).1.testBit t.val ∧
+    ((switchPhases v t.val).get j.val).testBit 1=(switchTrace).2.testBit t.val := by
+  decide +kernel
+
+theorem switch_columns {v : Bool} {x : Nat} (g : Good v x) {t : Nat} (l : t<45) :
+    (Decade.word x switch t).testBit 0=(switchTrace).1.testBit t ∧
+    (Decade.word x switch t).testBit 1=(switchTrace).2.testBit t := by
+  obtain ⟨j,e⟩ := switchReach g t (by omega)
+  have a := switchView v ⟨t,l⟩ j
+  rw [Agree.truncate _ 16 0 (by decide),Agree.truncate _ 16 1 (by decide)]
+  rw [show 2^16=65536 by decide,e]
+  exact a
+
+theorem switch_quiet {v : Bool} {x : Nat} (g : Good v x) :
+    Quiet switch 45 v v x := by
+  have a := switchReach g
   refine ⟨fun t l => (Lifetime.advance (a t (by omega)) (switchChecked v ⟨t,l⟩)).1,
     ?_,?_⟩
   · cases v <;> exact a 45 (by decide)
