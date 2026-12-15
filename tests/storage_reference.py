@@ -96,6 +96,27 @@ def expected(mode, word, state):
             return install(428, word)
         n, tape = word.split("/")
         return (common if mode == "qcommon" else install)(int(n), tape)
+    if mode == "qreader":
+        from compass_queue import Program, encode
+        return encode(Program((word, "")), "1")
+    if mode == "qalias":
+        from compass_queue import Board, Program, evolve, header, launch
+        # The 512 right-moving rays are closed on their eastern side.
+        q = Board(0, header(Program(("10", ""))))
+        initial = int(q.header[::-1], 2) << 512
+        raw = evolve(initial, q.P*launch(0, word)+1)
+        return Row(f"{raw:0{512+len(q.header)}b}"[::-1], -512)
+    if mode == "qpanel":
+        from compass_queue_flare_panel import board
+        return board(word.split("/")[0].replace("-", ""))
+    if mode == "qcut":
+        from compass_queue_flare_cut import board
+        from compass_bell_crest_relay import tape
+        w = word.split("/")[0]
+        return board(tape(w[:-1], w[-1]))
+    if mode == "qgrove":
+        from compass_queue_flare_grove import install
+        return install(word.split("/")[0])
     if mode == "qduet":
         from compass_queue_flare_retry_duet import encode
         return encode(word.split("/")[0])

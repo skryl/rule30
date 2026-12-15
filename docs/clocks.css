@@ -335,3 +335,20 @@
 .renew-tiles b{font-size:14px}
 @media(max-width:600px){.renew-tiles button{flex-basis:calc(33% - 5px)}}
 @media(max-width:600px){.listen-tiles button{flex-basis:calc(25% - 6px)}}
+
+.counter-panel{display:grid;grid-template-columns:1.25fr repeat(3,1fr);gap:6px;margin:12px 0}
+.counter-panel div,.column-meter{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:10px}
+.counter-panel dt,.column-bits{color:var(--muted);font:13px var(--mono)}
+.counter-panel dd{font:19px var(--mono);margin:5px 0 0;color:var(--accent)}
+.reader-status{font-size:15px;margin:8px 0}
+.column-meter{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;margin:0 0 16px;flex-wrap:wrap}
+.column-bits{display:grid;gap:3px;text-align:right}
+.column-bits b{display:inline-block;padding:4px 7px;border-radius:4px;background:var(--bg);color:var(--text);font-size:14px}
+.column-meter strong{font:14px var(--mono);color:var(--muted)}
+.column-meter.reported{background:#203123;border-color:#719c56}
+.column-meter.reported strong,.column-meter.reported b{color:var(--accent)}
+@media(max-width:600px){
+  .counter-panel{grid-template-columns:1fr 1fr}
+  .column-meter small{display:block;max-width:142px}
+  .column-meter strong{flex-basis:100%}
+}

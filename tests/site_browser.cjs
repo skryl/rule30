@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),17);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,273);
+    assert.equal(count,278);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -112,7 +112,7 @@ async function run() {
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),200);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),205);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -408,7 +408,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),200);
+    assert.equal(await page.locator("#c-mode option").count(),205);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -440,6 +440,15 @@ async function run() {
     await selectProgram("qcompare",46,"0");
     await selectProgram("qsplit",5236,"1");
     await selectProgram("qpace",60578,"01");
+    for(const [mode,t,v] of [["qreader",30977,"1"],["qalias",409600,"001"],["qpanel",310,"1100"],["qcut",4600,"1100"],["qgrove",26908,"1100"]]){
+      await selectProgram(mode,t,v);
+      if(mode==="qreader")await at("[data-count]","25");
+      if(mode==="qpanel"){
+        await setTick(324);await at("[data-column-state]","One zero");
+        await setTick(325);await at("[data-column-state]","First 00 at 325");
+        await click("#c-flip");await setTick(326);await at("#c-value","0010");
+      }
+    }
     for(const [mode,t,v] of [["qduet",2936,"1011000100000"],["qmast",3733,"0010001101100010101"],["qrunway",27326,"1010001110011100"],["qendless",4914,"0"],["qcanopy",33533,"1101101101010000"],["qrestore",33415,"1101101101010000"],["qfork",770,"1"],["racorn",42,"0111"],["bwell",588,"1"],["bchain2",1903,"0"],["rpair",22,"10"]]){
       await selectProgram(mode,t,v);
       if(mode==="qduet"){

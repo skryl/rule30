@@ -37,7 +37,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,465);
+  assert.equal(titles.size,478);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -866,6 +866,27 @@ import {controllerModes} from "../docs/controller-engine.mjs";
       assert.equal(q.signal.states,bits);
     }
   }
+  for(const [word,mode,c,end] of [["1","hit",25,30977],["0","dead",36,129281]]){
+    const s=replayStorage({mode:"qreader",word});
+    assert.equal(s.end,end);assert.equal(s.readerAt(end).mode,mode);
+    assert.equal(s.readerAt(end).c,c);
+    assert.equal(s.readerAt(2305).c,word==="1"?196608:131072);
+  }
+  for(const word of ["01","10"]){
+    const s=replayStorage({mode:"qalias",word});
+    assert.equal(s.signal.accepts,word==="01");assert.equal(s.events.at(-1).value,"001");
+    assert.equal(s.end,word==="01"?180224:409600);
+  }
+  for(const [mode,word,expected] of [["qpanel","10",325],["qpanel","0011",null],["qpanel","-",null],
+      ["qpanel","0101",39],["qcut","01110",4615],["qcut","01111",null],["qgrove","0001",26923],
+      ["qgrove","01",8047],["qgrove","0",null]]){
+    const s=replayStorage({mode,word});
+    assert.equal(s.signal.column.first,expected);
+    if(expected!==null)assert.equal(s.signal.first,expected+1);
+    const altered=replayStorage({mode,word,flip:true});
+    assert.equal(altered.signal.column.first,expected===null?altered.edit[0]+15:null);
+  }
+  assert.equal(replayStorage({mode:"qpanel",word:"10/0",flip:true}).signal.column.first,39);
   for(const [word,hits,flipHits] of [["00",[]],["10",[221],[]],["01",[2936],[]],
       ["01/2",[2936],[]],["11/1",[221,2936],[2936]],["11/2",[221,2936],[221]],["11/3",[221,2936],[221]]]){
     assert.deepEqual(replayStorage({mode:"qduet",word}).signal.hits,hits);
