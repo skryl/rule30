@@ -32,6 +32,23 @@ the queue keeps being rewritten and the same column repeats forever.
 four two-bit inputs. The simulator shows a finite stretch of each orbit.
 The initialization still makes room for specific test times.
 
+**How long can a receiver wait?** A [period-13 oscillator](COMPASS_BELL_SEVEN_SOUND_PORT.md)
+at site 0 can first miss a high at **any tick 25 + 13k**, or stay
+on time forever. One initial bit arbitrarily far away can decide
+between a break and silence. The same four sites show `0010` on
+the first break. The sender still needs to deliver a signal from a
+general computation whose stopping time is unknown.
+
+**What can a fixed detector read?** [Three readings](HIDDEN_TILE_IVY_THREE.md)
+of site 0 identify every marked child of the XOR register. Two
+cannot do that, even on input `10`. A [different program](HIDDEN_TILE_IVY_CLOCK.md)
+misses just two periodic comparisons after a new bit arrives.
+[Median](FORWARD_LOOM_MEDIAN.md) compares the number of ones in two
+fields through repeated tag passes, with a prepared final test.
+[Fresh](QUICK_STOP_FREE_FRESH.md) tracks changing inputs to a quiet
+period-11 receiver. [Arco](TEMPO_FIELD_CARRY_ARCO.md) shows how a
+single edit at a moving test can change every later return.
+
 **[Follow a new bit to site 3](https://rule30.computer/#circuits?demo=growth&mode=qtrigger&t=98).**
 In a different [three-slot program](QUICK_STOP_QUEUE.md), a 1 in
 the second slot is the target. On input `1`, site 86 starts a write.

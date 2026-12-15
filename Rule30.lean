@@ -1171,3 +1171,9 @@ import Rule30.QuickStopFreeSpanExit
 import Rule30.WatchHeadCanalBarsDecode
 import Rule30.CompassBellCrestTempoFieldCarryTrillGrowth
 import Rule30.CompassBellApertureSevenSoundRelayEarly
+import Rule30.CompassBellApertureSevenSoundPortTag
+import Rule30.HiddenTileIvyShortFast
+import Rule30.HiddenTileIvyOscillator
+import Rule30.QuickStopFreeFreshContact
+import Rule30.ForwardLoomMedianResult
+import Rule30.CompassBellCrestTempoFieldCarryArcoLive
