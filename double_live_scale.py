@@ -35,6 +35,10 @@ def install(p, m, n, word=0):
 
 
 def _prefix(p, m, n, word, ticks):
+    return _prefix_from_streams(ruler(p, m), operand(p, m, n), word, ticks)
+
+
+def _prefix_from_streams(b, c, word, ticks):
     """Exactly the initial cone needed by observe through a bounded time.
 
     Only the western cells from -123-ticks through 0 can matter. Their
@@ -45,7 +49,7 @@ def _prefix(p, m, n, word, ticks):
         raise ValueError("expected a nonnegative right word")
     count = ticks+124
     timeline = (1 << count)-1
-    for beads, delay in ((ruler(p, m), 57), (operand(p, m, n), 59)):
+    for beads, delay in ((b, 57), (c, 59)):
         for i, bead in enumerate(beads):
             t = 64*i+delay
             if t >= count:

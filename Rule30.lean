@@ -55,6 +55,10 @@ import Rule30.DoubleLiveRouteScale
 import Rule30.CompassGrowthCounterFreshSwitch
 import Rule30.DoubleTapeBranchFixed
 import Rule30.TwoRaySuffix
+import Rule30.TwoRaySeparate
+import Rule30.DoubleLiveRouteParity
+import Rule30.DoubleTapeReach
+import Rule30.TwoFeedbackQuadSimulation
 -- End noncyclic research
 
 import Rule30.Cascade

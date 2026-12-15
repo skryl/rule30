@@ -267,6 +267,7 @@ print(f"Lean and Python agree on {len(rows)} halving machine inputs and the halt
 
 # Check ROM order, the phase, and every bit of the resulting finite patch.
 import two_ray_stored as stored
+import two_ray_short as short
 from two_ray import State as RayState
 
 stored_cases = [((("halt",),), RayState(0, 0, 0)),
@@ -274,14 +275,14 @@ stored_cases = [((("halt",),), RayState(0, 0, 0)),
                 ((("incX", 0),), RayState(0, 1, 1)),
                 ((("decY", 0, 0),), RayState(0, 1, 0))]
 stored_source = r"""
-import Rule30.TwoRayFast
+import Rule30.TwoRayShort
 open Rule30.Two.Ray
 def small (q : Rule30.Two.Instr (Label 0)) (x y : Nat) :=
   Stored.input (m:=0) (fun _ => q) ⟨0,x,y⟩
 def records := [small .halt 0 0, small (.incX 0) 0 0, small (.incX 0) 1 1, small (.decY 0 0) 1 0]
 def digits (w : List Bool) := String.mk (w.map fun b => if b then '1' else '0')
 def emit (w : List Bool) :=
-  s!"{digits w},{Fast.encoder.start w},{digits (Fast.encoder.data w)},{digits Fast.encoder.left.bits},{digits Fast.encoder.right.bits}"
+  s!"{digits w},{Fast.encoder.start w},{digits (Fast.encoder.data w)},{digits Fast.encoder.left.bits},{digits Fast.encoder.right.bits},{Field.encoder.start w},{digits (Field.encoder.data w)}"
 #eval IO.println (String.intercalate "\n" (records.map emit))
 #eval IO.println (digits (Stored.input (m:=1) (fun q => if q.val=0 then .decX 0 1 else .halt) ⟨0,1,1⟩))
 """
@@ -291,13 +292,15 @@ if lean.returncode:
     sys.exit(lean.stdout)
 *rows, multi = lean.stdout.splitlines()
 for c, line in zip(stored_cases, rows, strict=True):
-    w, start, data, left, right = line.split(",")
+    w, start, data, left, right, short_start, short_data = line.split(",")
     record = stored.encode(*c)
     if tuple(map(int, w)) != record or Row(data, int(start), left, right) != stored.install(record):
         raise AssertionError(f"stored two-counter input disagreement on {c}")
+    if Row(short_data, int(short_start)) != short.install(record):
+        raise AssertionError(f"short two-counter input disagreement on {c}")
 if tuple(map(int, multi)) != stored.encode((("decX", 0, 1), ("halt",)), RayState(0, 1, 1)):
     raise AssertionError("stored two-label input disagreement")
-print(f"Lean and Python agree on {len(rows)} complete stored patches and a two-label record")
+print(f"Lean and Python agree on {len(rows)} complete stored and shortened patch pairs and a two-label record")
 
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial

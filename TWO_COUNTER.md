@@ -16,11 +16,13 @@ A halting source state may incur a finite reporting delay.
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
-| [Stored program](TWO_RAY.md) | Every finite table, both registers arbitrary, every step. A 14-tick physical selector computes the zero branch. The table, active label and unary registers are present at successive checkpoints. | An external reader discovers checkpoints. It uses unbounded timing and spatial reach. |
+| [Short stored program](TWO_RAY_SHORT.md) | Every finite table, both registers arbitrary, every step. A 14-tick physical selector computes the zero branch. The table, active label and unary registers are present at successive checkpoints. | An external reader discovers checkpoints. It uses unbounded timing and spatial reach. |
 | [Programmable exits](TWO_PROGRAM.md) | A common stationary detector for arbitrary finite phase tables with three independent comparison exits per phase. | The continuing path alternately drains the two inputs. |
 | [Live feedback](TWO_FEEDBACK_FULL.md) | A six-instruction machine on every X,Y. The physical zero flag affects later register values. A fixed 137-cell detector accepts exactly Y ≤ X with even X−Y. | A specific update on Y and a single descending X clock. |
+| [Four-state feedback](TWO_FEEDBACK_QUAD.md) | A single computed zero result controls the higher of two live bits. All natural X,Y are supported under one fixed detector. | Only the low four states repeat after the high part drains. |
 | [Repeated halving](TWO_HALVE.md) | A fixed 67-cell detector accepts exactly the powers of two. Every intermediate source step and all ticks are covered. | The encoder repeats copies of the original input and supplies a dyadic ruler. |
 | [Growing reloads](DOUBLE_LIVE_SCALE.md) | Consuming each pair can earn any fixed odd number of increments. The fast program can grow for arbitrarily many passes under a stationary detector. | The observation stride depends on earlier rates. Multiple rates can explain the same physical history. |
+| [Rate selection](DOUBLE_LIVE_PARITY.md) | A raw cell at zero determines the rate or result. Switching growth modes changes halting on an infinite input family. | A restricted finite controller and a capacity-dependent board. |
 | [Rerouting](COMPASS_GROWTH_COUNTER_FRESH.md) | At every completed growth selector, changing one physical cell redirects the whole following trajectory with unchanged balances. | A moving observer recalibrates on each round. The waits become very large. |
 | [Cascaded write](DOUBLE_TAPE_BRANCH.md) | An autonomous decrement changes a real zero result, which controls a fixed target on an unbounded carry register. | The two leading operands have only two bits each. |
 
@@ -33,10 +35,10 @@ literal alarm that stays silent between instructions. A single fixed
 universal source program would suffice if its input compiler, return
 invariant and alarm were all verified.
 
-For the stored encoding, a bounded strip along the advancing edge
+For the [original stored encoding](TWO_RAY.md), a bounded strip along the advancing edge
 provably loses information about halting, even if it is observed
 forever. Searching for an unqualified word anywhere in space fails
 on the same encoding. [The two obstructions](TWO_RAY.md#two-limits-on-detecting-halt)
-leave open a physically stationary detector or a different encoding
-that separates the orbits. None of these constructions establishes
+leave open a physically stationary detector. The [shortened encoding](TWO_RAY_SHORT.md)
+now provably separates the orbits of distinct inputs. None of these constructions establishes
 universality.

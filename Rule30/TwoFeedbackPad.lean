@@ -82,7 +82,7 @@ def scan (z : Nat) : Nat → Bool
   | 0 => !(agree 64 z 0xaaaaaaaaaaaaaaaa)
   | t+1 => !(agree 64 (z >>> (t+1)) 0xaaaaaaaaaaaaaaaa) && scan (update 1 z) t
 
-private theorem scan_at {z n : Nat} (a : scan z n=true) (t : Nat) (l : t≤n) :
+theorem scan_at {z n : Nat} (a : scan z n=true) (t : Nat) (l : t≤n) :
     agree 64 (evolve z t >>> (n-t)) 0xaaaaaaaaaaaaaaaa=false := by
   induction n generalizing z t with
   | zero =>
@@ -217,7 +217,7 @@ private theorem stable {r : Row} {d : Int} (h : ∀ j<d, ¬Plan.ShortAlarm.Equal
 
 def Fixed (r : Row) (k : Nat) := ∀ i : Int, i< -72*k → r i=stripe i
 
-private theorem pull {k : Nat} {r y : Row} (a : LeftEq (frame r 1) y)
+theorem pull {k : Nat} {r y : Row} (a : LeftEq (frame r 1) y)
     (h : Fixed y k) : Fixed r (k+1) := by
   intro i l
   have g (j : Int) (u : j< -72*k-6) : run r 13 j=stripe j := by
@@ -234,7 +234,7 @@ private theorem pull {k : Nat} {r y : Row} (a : LeftEq (frame r 1) y)
     exact adjacent s v
   exact (stable f i 13 (by omega)).symm.trans (g _ (by omega))
 
-private theorem pull_clock {k : Nat} {y : Row} (h : Fixed y k) (n : Nat) :
+theorem pull_clock {k : Nat} {y : Row} (h : Fixed y k) (n : Nat) :
     Fixed (Line.clock n y) (k+n) := by
   induction n with
   | zero => exact h

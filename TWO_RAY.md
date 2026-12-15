@@ -1,5 +1,8 @@
 # All two-counter tables with an external clock
 
+The [short input](TWO_RAY_SHORT.md) below this construction keeps the
+same initial data on a separate orbit for each program and input.
+
 [TwoRayWalk](Rule30/TwoRayWalk.lean) proves that a reader can follow
 **every finite two-counter program**, starting from either register
 at any natural value, for any number of instructions. It observes
