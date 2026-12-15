@@ -655,3 +655,5 @@ import Rule30.HiddenTileDrumFull
 import Rule30.CompassQueueFlareRetryRun
 import Rule30.CompassBellApertureSevenRippleControl
 import Rule30.ForwardLoomBalanceCompare
+import Rule30.HiddenTileDrumDecision
+import Rule30.ForwardLoomRecordWeights
