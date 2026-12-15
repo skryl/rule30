@@ -1055,3 +1055,4 @@ import Rule30.CompassBellApertureSevenSoundLayers
 import Rule30.ForwardLoomSparkSimulation
 import Rule30.ForwardLoomSparkShortCycle
 import Rule30.HiddenTileAshCode
+import Rule30.ForwardLoomCadenceSimulation
