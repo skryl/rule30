@@ -21415,3 +21415,82 @@ audit_batch {
 #print axioms SparseTag.openEnd
 #print axioms SparseTag.decideLine
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.full
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.basic
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.size
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.aligned
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.zeros
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.atUnit
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.twice
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.step
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.initial
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.alignedStart
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.movement
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.orbit
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.hit
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.quiet
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.silent
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.leading
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.signal
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.written
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.output
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.count
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.emitted
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.nextTape
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.initialQueue
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.silentTape
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.doubling
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.liveCount
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.plus
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.arrival
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.past
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.length
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.last
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.coloursBlocks
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.weight
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.reaches
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.waits
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.queueEnd
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.transition
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.actual
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.fresh
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.certified
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Chain.example12
+}
+
+audit_batch {
+#print axioms Watched.Control.Motion.Quint.Space.passes
+#print axioms Watched.Control.Motion.Quint.Space.size
+#print axioms Watched.Control.Motion.Quint.Space.packed
+#print axioms Watched.Control.Motion.Quint.Space.effect
+#print axioms Watched.Control.Motion.Quint.Space.start_strip
+#print axioms Watched.Control.Motion.Quint.Space.rest
+#print axioms Watched.Control.Motion.Quint.Space.separate
+#print axioms Watched.Control.Motion.Quint.Space.nearby
+#print axioms Watched.Control.Motion.Quint.Space.lengthens
+#print axioms Watched.Control.Motion.Quint.Space.geometry
+#print axioms Watched.Control.Motion.Quint.Space.lengths
+#print axioms Watched.Control.Motion.Quint.Space.run_ok
+#print axioms Watched.Control.Motion.Quint.Space.Signed.equal
+#print axioms Watched.Control.Motion.Quint.Space.lookup
+#print axioms Watched.Control.Motion.Quint.Space.shape
+#print axioms Watched.Control.Motion.Quint.Space.prepared
+#print axioms Watched.Control.Motion.Quint.Space.controller
+#print axioms Watched.Control.Motion.Quint.Space.raw
+#print axioms Watched.Control.Motion.Quint.Space.program
+#print axioms Watched.Control.Motion.Quint.Space.two
+#print axioms Watched.Control.Motion.Quint.Space.layout
+#print axioms Watched.Control.Motion.Quint.Space.literal
+#print axioms Watched.Control.Motion.Quint.Space.normal
+#print axioms Watched.Control.Motion.Quint.Space.reaches
+#print axioms Watched.Control.Motion.Quint.Space.installed
+#print axioms Watched.Control.Motion.Quint.Space.alarm_iff
+#print axioms Watched.Control.Motion.Quint.Space.aligned
+#print axioms Watched.Control.Motion.Quint.Space.blank
+#print axioms Watched.Control.Motion.Quint.Space.read_template
+#print axioms Watched.Control.Motion.Quint.Space.wired
+#print axioms Watched.Control.Motion.Quint.Space.computed
+#print axioms Watched.Control.Motion.Quint.Space.decided
+}

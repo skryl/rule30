@@ -13,7 +13,8 @@ zero inputs the detector remains silent forever.
 
 The positive input now runs indefinitely. Both appendants start and
 end with one, and neither contains consecutive zeros. The evolving
-nonempty tape retains these properties, allowing a zero at its head.
+tape stays nonempty, ends in one and never has consecutive zeros.
+Its head can be zero.
 Every two successive commands include a nonempty append.
 
 | Commands completed | Next tape | Ordinary tick |

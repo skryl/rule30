@@ -518,3 +518,5 @@ import Rule30.HiddenTileTraversal
 import Rule30.CompassBellApertureFiveMaps
 import Rule30.CompassQueueFlareNorResult
 import Rule30.SparseTagLanguage
+import Rule30.CompassBellCrestChain
+import Rule30.CompassBellApertureFiveWire

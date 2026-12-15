@@ -151,8 +151,10 @@ using the XOR of two signs. Rule 30 performs the population test.
 Boolean formula with a stationary alarm, using a register and a
 controller prepared for all occurrences. All 3,125 functions from
 the five states to themselves now have scripts of equal size.
-Find a way to generate
-the next instruction on demand from the state of the queue.
+An [alternative layout](COMPASS_BELL_FIVE_WIRE.md) only uses
+constants and copies of one input bit or its complement at each
+site. Its controller grows exponentially in the instruction count.
+Find a way to generate the next instruction on demand from the state of the queue.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -245,6 +247,9 @@ number of rules, any marked phase and every finite input. The
 unmarked rules must append whole multiples of the period. A finite
 graph then bounds the first reporting generation. That reasoning
 breaks down when past writes decide future phase alignment.
+A [chain of aligned rules](COMPASS_BELL_CREST_CHAIN.md) takes
+exponentially many commands to its first mark, or doubles the tape
+forever. The length of the chain is fixed by the program.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly
