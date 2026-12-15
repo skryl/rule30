@@ -90,6 +90,17 @@ that cell at inspection reverses the outcome. Two passes over the
 initial input still determine when to open the receiver. Replace
 this timing calculation with a gate driven by each command.
 
+**Unbounded generations on one clock.** [Layers](WATCH_HEAD_CANAL_LAYERS.md)
+expands the four-phase inputs by mapping 0 to 0100 and 1 to 0001.
+Each expansion adds one full generation of genuine Queue launches
+before the final test. The layout recovers the expansion depth
+from the input length. [Growth](COMPASS_QUEUE_FLARE_GROWTH.md)
+uses a different four-phase program. For each depth d the first
+mark follows d+1 generations, or the queue grows forever and the
+fixed alarm stays silent. Both receivers are timed for a selected
+visit. The immediate goal is to repeat a qualified test without
+knowing which visit matters.
+
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
 first phase. The fixed pair at 0 and 1 recognizes every tape through
@@ -301,6 +312,9 @@ different stationary detectors works on its own. A [separate
 decoder](COMPASS_BELL_CREST_SCOPE.md) recovers the original input
 and elapsed depth from a finite window, then computes the source
 frame externally. Its window and work can grow without bound.
+[Projection](COMPASS_BELL_CREST_PROJECTION.md) now decodes each
+slot independently by its path through the padded records. This
+removes source replay from the reader for the aligned family.
 The initial installation uses the aligned phase graph and a slot
 for every candidate. General phase drift still needs a new method.
 
@@ -891,6 +905,13 @@ firing, including the all-gap case. This part does not depend on Rule 30.
 
 ## 3. Find a self-reproducing frame
 
+**Pilot completed with a different encoding.** [Crest](COMPASS_BELL_CREST_PILOT.md)
+now meets the full construction interface for all pilot inputs.
+The physical detectors check every tick. The compiler loads
+three lists of modular tests and the separate decoder recovers
+the source frame from input and elapsed depth. The original
+obstructions below still apply to their particular layouts.
+
 **First milestone.** Use the small program `[10, 01, ε]`, mark instruction
 2, and take $D=2$. This pilot tests order, phase and reporting. It has no
 universality claim. Starting at phase zero gives the following examples.
@@ -1422,7 +1443,8 @@ the missing correlation. A reachable failure rejects the code.
 
 ## 5. Close the reduction
 
-Once the pilot composes, generalize the phase and output tables. Either
+The pilot now composes using the bound of three generations.
+Remove this bound while generalizing the phase and output tables. Either
 prove the construction for all finite programs or instantiate it for the
 one fixed repaired universal program. The pilot alone cannot suffice.
 If the spatial layout fails, keep the pass theorem and try a different

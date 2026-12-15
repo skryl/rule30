@@ -72,3 +72,18 @@ Import [WatchHeadCanalParityWrite](Rule30/WatchHeadCanalParityWrite.lean).
 In Sentry.Canal.Latch.Parity use `live`, `finalMove`, `writesBit`,
 `tap`, `contrast`, `decision`, `first` and `outside`. The general
 results are `Scan.generation` and `Scan.Rounds.exact`.
+
+## Independent replay
+
+Run `python watch_head_canal_parity.py 1 --physical`. The first
+lines check the parity example algebraically, and the switch check
+covers all continuations beyond its 36 sites.
+
+The physical comparison uses the smaller one-rule program (1)
+on tape 01. It selects one complete generation. The final command
+writes 1 at tick 1,580, the local packet forms at 1,635, and the
+stationary pair first reports on tick **206,100**. The comparison
+changes only the written tap. It reaches permanent lock at tick
+1,624. The replay constructs the finite patch by solving one byte
+at a time to the west from the two boundary values, and checks the
+result by a separate ordinary forward run through every detector tick.
