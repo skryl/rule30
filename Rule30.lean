@@ -447,3 +447,4 @@ import Rule30.Quad.GliderFetchResume
 import Rule30.ForwardWitness
 import Rule30.MotorRipple
 import Rule30.ForwardJoin
+import Rule30.TransitFetch
