@@ -26926,3 +26926,49 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Dock.Echo.issue
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Dock.Echo.travel
 }
+
+audit_batch {
+#print axioms Watched.Control.Seven.Edge.Octo.shiftFlight
+#print axioms Watched.Control.Seven.Edge.Octo.ready
+#print axioms Watched.Control.Seven.Edge.Octo.times
+#print axioms Watched.Control.Seven.Edge.Octo.distinct
+#print axioms Watched.Control.Seven.Edge.Octo.valid
+#print axioms Watched.Control.Seven.Edge.Octo.natural
+#print axioms Watched.Control.Seven.Edge.Octo.quiet
+#print axioms Watched.Control.Seven.Edge.Octo.stableTick
+#print axioms Watched.Control.Seven.Edge.Octo.traceSound
+#print axioms Watched.Control.Seven.Edge.Octo.checked
+#print axioms Watched.Control.Seven.Edge.Octo.sliced
+#print axioms Watched.Control.Seven.Edge.Octo.information
+#print axioms Watched.Control.Seven.Edge.Octo.coded
+#print axioms Watched.Control.Seven.Edge.Octo.distinguish
+#print axioms Watched.Control.Seven.Edge.Octo.majority
+#print axioms Watched.Control.Seven.Edge.Octo.movedCode
+#print axioms Watched.Control.Seven.Edge.Octo.routes
+#print axioms Watched.Control.Seven.Edge.Octo.choice
+#print axioms Watched.Control.Seven.Edge.Octo.normal
+#print axioms Watched.Control.Seven.Edge.Octo.ordinary
+#print axioms Watched.Control.Seven.Edge.Octo.exposed
+#print axioms Watched.Control.Seven.Edge.Octo.recurrent
+#print axioms Watched.Control.Seven.Edge.Octo.tail
+#print axioms Watched.Control.Seven.Edge.Octo.exterior
+#print axioms Watched.Control.Seven.Edge.Octo.leftEnd
+#print axioms Watched.Control.Seven.Edge.Octo.supported
+#print axioms Watched.Control.Seven.Edge.Octo.wired
+#print axioms Watched.Control.Seven.Edge.Octo.disjoint
+#print axioms Watched.Control.Seven.Edge.Octo.literal
+#print axioms Watched.Control.Seven.Edge.Octo.fixed
+#print axioms Watched.Control.Seven.Edge.Octo.positions
+#print axioms Watched.Control.Seven.Edge.Octo.ordered
+#print axioms Watched.Control.Seven.Edge.Octo.offsetEq
+#print axioms Watched.Control.Seven.Edge.Octo.instructions
+#print axioms Watched.Control.Seven.Edge.Octo.inOrder
+#print axioms Watched.Control.Seven.Edge.Octo.silence
+#print axioms Watched.Control.Seven.Edge.Octo.generated
+#print axioms Watched.Control.Seven.Edge.Octo.active
+#print axioms Watched.Control.Seven.Edge.Octo.allMaps
+#print axioms Watched.Control.Seven.Edge.Octo.options
+#print axioms Watched.Control.Seven.Edge.Octo.joint
+#print axioms Watched.Control.Seven.Edge.Octo.every
+#print axioms Watched.Control.Seven.Edge.Octo.generatedChoice
+}
