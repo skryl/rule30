@@ -1232,3 +1232,4 @@ import Rule30.HiddenTileHollyPeriod
 import Rule30.ForwardLoomBendCode
 import Rule30.QuickStopTripletResult
 import Rule30.WatchHeadCanalCounterpointResult
+import Rule30.QuickStopTripletLimit

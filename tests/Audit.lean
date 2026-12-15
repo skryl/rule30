@@ -51721,3 +51721,17 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Counterpoint.Tail.visible
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Counterpoint.Tail.mute
 }
+
+audit_batch {
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.sharp
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.current
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.shorter
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.capacity
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.four
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.Full.packed
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.admit
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.follow
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.limit
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.start
+#print axioms Quick.Stop.Free.Port.Triplet.Limit.route
+}
