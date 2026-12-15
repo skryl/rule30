@@ -533,3 +533,6 @@ import Rule30.WatchHeadCanalLayersReport
 import Rule30.CompassQueueFlareGrowthResult
 import Rule30.CompassBellCrestPilot
 import Rule30.CompassBellCrestProjection
+import Rule30.SparseTagSpace
+import Rule30.ForwardLoomSwitchBlock
+import Rule30.HiddenTileRestartReading

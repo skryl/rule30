@@ -156,6 +156,11 @@ stationary detector reports at 832+286n if n is smaller or both
 levels equal the same even number. Odd ties keep rewriting in
 silence. The installer computes the two levels independently.
 
+[A tied population test](HIDDEN_TILE_RESTART.md) now physically
+installs the next comparison. One arbitrary record can be followed
+by an unbounded list of records up to four bits each. Extend the
+quiet transition proof to later records of arbitrary length.
+
 **Rearming on a miss.** [A six-command table](COMPASS_BELL_DIGITS.md)
 compares regenerated counts one binary digit at a time. Equal counts
 loop forever. The first physical implementation compares the two
@@ -210,6 +215,11 @@ a single uninterrupted clock. Timing and space can be exponential.
 A particular selector works on all 15 tapes through length three
 for a four-phase program. It misses `1010`. Remove the need to
 select one command in advance.
+
+A [three-state register](FORWARD_LOOM_SWITCH.md) now supports
+all 27 transformations in any finite order. Each costs 312 ticks,
+and the rewritten state travels into the next command. Find a way
+to generate these commands from the current tape.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
