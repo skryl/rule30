@@ -103,3 +103,27 @@ python watch_head_canal_sprout_strip.py 010
 python watch_head_canal_sprout_strip.py 110 --extra 7
 python watch_head_canal_sprout_strip.py 001
 ```
+
+### Replay from the entire initial row
+
+The [full replay](watch_head_canal_sprout_full.py) constructs the
+1,073,690-cell patch using the native inverse. Its last 52,454 cells
+before the 54-cell input field agree bit for bit with the independently
+checked Lean preparation. The short replay checks the input and
+generated contacts, then follows the outermost intact station to
+a launch or lock. With `--scan`, it checks sites 0 and 1 directly
+at every tick, including tick zero. There is no imposed contact
+time or supplied boundary during the scan.
+
+```sh
+make preload_fast orbit_fast
+python watch_head_canal_sprout_full.py all --preview
+python watch_head_canal_sprout_full.py 010 --edit cross --scan
+python watch_head_canal_sprout_full.py all --scan
+```
+
+The AVX-512 run with n = 0 checked all 22 trajectories through the
+first report or tick 3,411,939. In addition to the two ordinary hits,
+both `cross` edits first reported at 3,411,718. All other runs stayed
+quiet through the horizon. Each output includes the SHA-256 hash of
+the finite patch. The all-time claims use the Lean proof.
