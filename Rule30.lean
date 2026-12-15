@@ -1180,3 +1180,5 @@ import Rule30.CompassBellCrestTempoFieldCarryArcoLive
 import Rule30.CompassBellApertureSevenSoundPortVertical
 import Rule30.HiddenTileIvyReplay
 import Rule30.WatchHeadCanalDilationResult
+import Rule30.QuickStopFreePerchResult
+import Rule30.HiddenTileIvyDrain

@@ -441,3 +441,16 @@
   .choice-chart{padding:10px}
   .choice-bars{height:80px}
 }
+
+.port-chart button[data-port]:not([aria-pressed=true]){
+  border:1px solid #3b555e;border-radius:6px;background:var(--bg)}
+.port-chart button[data-port]:hover{border-color:var(--aqua);color:var(--text)}
+.port-lights{justify-content:space-between;gap:5px 10px}
+.port-lights span{white-space:nowrap}
+.port-lights code{color:var(--purple);font-size:15px;padding:1px 3px}
+.port-lights code.match{background:var(--accent);color:var(--bg);border-radius:3px}
+@media(max-width:440px){
+  .port-chart label{font-size:12px}
+  .beat-scope code{font-size:14px;letter-spacing:.09em}
+  .port-lights span{white-space:normal}
+}

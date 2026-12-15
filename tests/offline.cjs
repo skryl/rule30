@@ -45,6 +45,9 @@ const assert=require("node:assert/strict");
       await go("circuits?demo=growth&mode=qchord&word=500&t=5505","[data-lead-bits]","11100");
       await page.click('.span-chart [data-pass="5532"]');
       await at("[data-column-state]","First 11101 at 5532");
+
+      await go("circuits?demo=growth&mode=qport&t=3431","[data-column-state]","First 000 at 3431");
+      await go("circuits?demo=growth&mode=qport&word=2%2F0&t=3431","[data-port-four]","0011");
       await go("circuits?demo=growth&mode=fourpass&t=1566","#c-value","111111");
       await go("circuits?demo=growth&mode=rhythm&flip=1&t=808","#c-value","01");
       await go("circuits?demo=growth&mode=counted&t=684","#c-value","2");

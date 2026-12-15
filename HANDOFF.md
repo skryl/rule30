@@ -37,6 +37,26 @@ after the full proof succeeds.
 
 ## Current experiments
 
+**The receiver can wait without a deadline.** Use the
+[period-13 port](COMPASS_BELL_SEVEN_SOUND_PORT.md) on the 533-cell
+Canal medium. Watch for the first `000` at x = 0. Two zeros nine
+ticks apart also work. [Toggle one initial bit](https://rule30.computer/#circuits?demo=growth&mode=qport&t=3431)
+or [pick a delay](https://rule30.computer/#circuits?demo=growth&mode=qport&word=1500&t=19525).
+Lean covers every first date 25 + 13k and permanent silence. The
+challenge is the eastern sender. Check the five-bit return law at
+17 + 13j on a genuine Queue orbit. A prepared restart, counting
+misses externally or editing a quiet operand cannot supply the
+missing source coupling.
+
+The [two-cell tape](HIDDEN_TILE_IVY_FIFO.md) implements full cyclic
+tag steps and a stationary empty test on four possible tapes.
+[Reserve](HIDDEN_TILE_IVY_RESERVE.md) renews a pending symbol each
+pass and survives arbitrarily late diagnostic edits until a later
+deletion. Here the queue capacity is bounded. On the separate
+period-11 port, [Perch](QUICK_STOP_FREE_PERCH.md) certifies
+permanent silence once a local pattern appears. Check for that
+trap when searching for longer waits.
+
 The [oscillator chapters](https://rule30.computer/rule30-computer.pdf#page=167)
 separate exhaustion, a marked 1, and a change caused by a particular
 physical read. The leading open test is a generated mark after

@@ -48049,3 +48049,82 @@ audit_batch {
 #print axioms SparseTag.Square.Dilation.span
 #print axioms SparseTag.Square.Dilation.length
 }
+
+audit_batch {
+#print axioms Quick.Stop.Free.Port.Perch.Track.neutral
+#print axioms Quick.Stop.Free.Port.Perch.capture
+#print axioms Quick.Stop.Free.Port.Perch.quiet
+#print axioms Quick.Stop.Free.Port.Perch.Clock.sync
+#print axioms Quick.Stop.Free.Port.Perch.terminal
+#print axioms Quick.Stop.Free.Port.Perch.Mark.sound
+#print axioms Quick.Stop.Free.Port.Perch.Mark.later
+#print axioms Quick.Stop.Free.Port.Perch.occurs
+#print axioms Quick.Stop.Free.Port.Perch.exact
+#print axioms Quick.Stop.Free.Port.Perch.one
+#print axioms Quick.Stop.Free.Port.Perch.ready
+#print axioms Quick.Stop.Free.Port.Perch.three
+#print axioms Quick.Stop.Free.Port.Perch.settled
+#print axioms Quick.Stop.Free.Port.Perch.escape
+#print axioms Quick.Stop.Free.Port.Perch.exact_pair
+#print axioms Quick.Stop.Free.Port.Perch.initial
+#print axioms Quick.Stop.Free.Port.Perch.bound
+#print axioms Quick.Stop.Free.Port.Perch.next
+#print axioms Quick.Stop.Free.Port.Perch.phase
+#print axioms Quick.Stop.Free.Port.Perch.Track.drive
+#print axioms Quick.Stop.Free.Port.Perch.Track.visit
+#print axioms Quick.Stop.Free.Port.Perch.Track.route
+#print axioms Quick.Stop.Free.Port.Perch.stripe_of
+#print axioms Quick.Stop.Free.Port.Perch.read
+#print axioms Quick.Stop.Free.Port.Perch.two
+#print axioms Quick.Stop.Free.Port.Perch.all_four
+#print axioms Quick.Stop.Free.Port.Perch.empty
+#print axioms Quick.Stop.Free.Port.Perch.boundary
+#print axioms Quick.Stop.Free.Port.Perch.gap
+#print axioms Quick.Stop.Free.Port.Perch.exit
+}
+
+audit_batch {
+#print axioms HiddenTile.Ivy.Aligned.schedule
+#print axioms HiddenTile.Ivy.Aligned.filteredSchedule
+#print axioms HiddenTile.Ivy.Schedule.compare
+#print axioms HiddenTile.Ivy.Ready.compareClock
+#print axioms HiddenTile.Ivy.Ready.changedCompare
+#print axioms HiddenTile.Ivy.Fifo.Reserve.fullStep
+#print axioms HiddenTile.Ivy.Fifo.Reserve.afterVeto
+#print axioms HiddenTile.Ivy.Fifo.Reserve.unchanged
+#print axioms HiddenTile.Ivy.Fifo.Reserve.exhaustion
+#print axioms HiddenTile.Ivy.Fifo.Reserve.experiment
+#print axioms HiddenTile.Ivy.Fifo.Drain.rule
+#print axioms HiddenTile.Ivy.Fifo.Drain.guarded
+#print axioms HiddenTile.Ivy.Fifo.Drain.tape
+#print axioms HiddenTile.Ivy.Fifo.Drain.plain
+#print axioms HiddenTile.Ivy.Fifo.Drain.twoPass
+#print axioms HiddenTile.Ivy.Fifo.Drain.clock
+#print axioms HiddenTile.Ivy.Fifo.Drain.experiment
+#print axioms HiddenTile.Ivy.Fifo.Ended.positive
+#print axioms HiddenTile.Ivy.Fifo.ended
+#print axioms HiddenTile.Ivy.Fifo.Loaded.switch
+#print axioms HiddenTile.Ivy.Fifo.Loaded.catches
+#print axioms HiddenTile.Ivy.Fifo.Loaded.clockStart
+#print axioms HiddenTile.Ivy.Fifo.Reserve.rule
+#print axioms HiddenTile.Ivy.Fifo.Reserve.atStart
+#print axioms HiddenTile.Ivy.Fifo.Reserve.delete
+#print axioms HiddenTile.Ivy.Fifo.Reserve.before
+#print axioms HiddenTile.Ivy.Fifo.Reserve.guarded
+#print axioms HiddenTile.Ivy.Fifo.Reserve.short
+#print axioms HiddenTile.Ivy.Fifo.Reserve.long
+#print axioms HiddenTile.Ivy.Fifo.Unary.fits
+#print axioms HiddenTile.Ivy.Fifo.line.done
+#print axioms HiddenTile.Ivy.Fifo.unary.compare
+#print axioms HiddenTile.Ivy.Fifo.Loaded.lossAt
+#print axioms HiddenTile.Ivy.Fifo.Loaded.loss
+#print axioms HiddenTile.Ivy.Fifo.Loaded.continuous
+#print axioms HiddenTile.Ivy.Fifo.Reserve.shortUnary
+#print axioms HiddenTile.Ivy.Fifo.Reserve.longUnary
+#print axioms HiddenTile.Ivy.Fifo.Reserve.runs
+#print axioms HiddenTile.Ivy.Fifo.Reserve.dies
+#print axioms HiddenTile.Ivy.Fifo.Reserve.alive
+#print axioms HiddenTile.Ivy.Fifo.Reserve.copy
+#print axioms HiddenTile.Ivy.Fifo.Reserve.future
+#print axioms HiddenTile.Ivy.Fifo.Reserve.delayed
+}

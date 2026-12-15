@@ -1,4 +1,7 @@
 export const titles={
+  qport:["Can one distant bit stop a clock?",
+    "Site 0 repeats 0110101111001. Switch between two rows that differ only at site 1,085. The quiet one keeps time forever. The other misses its first high at tick 3,431.",
+    "Use 2/0 for quiet or 2/1 to change one bit. Choose a block from 0 to 15, or enter a delay of 0 to 2048 trials. Try 2/0/117 to test a flip at trial 117."],
   qtrigger:["Can a bit the queue just wrote break a clock?",
     "On input 1 the program writes a 1 and reads it back in the next slot. Watch site 3 on every tick. The extra high that completes 11101 is the alarm.",
     "Try 1, 01, 10, 11 or − for empty. Flip the marked bit on 1. Use 1/1 to flip its writer or 11/1 to test a distant read."],
@@ -14,6 +17,17 @@ export const titles={
 };
 
 export const notes={
+  qport:["How three zeros reveal the first missing high",
+    "The clock ends each cycle in 001. Change that final one to zero and three tests agree. Look for 000 down site 0, two zeros nine ticks apart there, or 0010 across sites −3 through 0. The first match is enough.",
+    "Starting at tick 17, read a through e from sites 4 through 8 every thirteen ticks. A high a and either a high b, a high c or two low bits d and e give another cycle. Otherwise the first high goes missing eight ticks later. Flip changes a after a quiet sample on a separate diagnostic run.",
+    "Set any k quiet trials by changing the starting row. The first missing high comes at 25 + 13k. The slider shows a finite range. Lean proves every k and a quiet run that never breaks. We still need a sender for an unbounded program whose halt time is unknown.",
+    "COMPASS_BELL_SEVEN_SOUND_PORT",
+    ["CompassBellApertureSevenSoundPortLoop","Port.characterize",91],
+    ["CompassBellApertureSevenSoundPortLive","Port.live",50],
+    ["CompassBellApertureSevenSoundPortSpan","Port.unlimited",75],
+    ["CompassBellApertureSevenSoundPortLimit","Port.sensitive",55],
+    ["CompassBellApertureSevenSoundPortVertical","Vertical.verdict",63],
+    ["CompassBellApertureSevenSoundPortVertical","Vertical.optimal",102]],
   qtrigger:["A marked command has its own signal",
     "Each step removes one bit. On a 1 the three slots append 1, nothing and nothing. The target is a 1 in slot 1. On 10 a new 1 reaches slot 2 instead. The queue empties and the clock keeps going.",
     "Site 86 starts the write on 1. The new 1 reaches site 176 at tick 98. Flipping either of those cells at its read keeps the clock going forever. On 11 the read at site 848 is too far away to cause the break. The initial second bit can still change it.",
@@ -65,6 +79,12 @@ export const notes={
 };
 
 export const steps={
+  qport:[["2/1",0,"Only site 1085 changes","Bit"],
+    ["2/1",3423,"The signal starts","Send"],
+    ["2/1",3431,"Three tests agree","000"],
+    ["2/0",3431,"Quiet forever","Live"],
+    ["0",25,"The earliest break","Fast"],
+    ["1500",19525,"1,500 quiet trials","Late"]],
   qtrigger:[["1",98,"Read the new bit","Write"],
     ["1",616,"Accept 125","Send"],
     ["1",648,"Hear the mark","11101"],
@@ -93,6 +113,15 @@ export const steps={
 
 export function results(rev,run){
   return [
+    ["A period-13 clock with no deadline",[
+      ["A receiver that can wait forever","Thirteen of the 32 five-bit inputs permit another cycle. The first other input causes a missing high eight ticks later.",["CompassBellApertureSevenSoundPortLoop","Port.characterize",rev,91],run("qport",3423)],
+      ["A single bit arbitrarily far away","A change at site 533m + 19 switches the clock from quiet forever to a first break at 77 + 1677m.",["CompassBellApertureSevenSoundPortLimit","Port.sensitive",rev,55],run("qport",3431,"2/0")],
+      ["All trial counts on one receiver","A finite patch for each k supplies exactly k quiet trials before the break request. The first break is at tick 25 + 13k.",["CompassBellApertureSevenSoundPortSpan","Port.unlimited",rev,75],run("qport",19525,"1500")],
+      ["An intervention at any quiet trial","On a separate copy changing site 4 after a quiet trial forces a missing high eight ticks later.",["CompassBellApertureSevenSoundPortLive","Port.live",rev,50],run("qport",1538,"2/0/117")],
+      ["The shortest immediate tests at site 0","Three consecutive zeros work, as do two zeros nine ticks apart. With a shorter gap the same pair has already occurred.",["CompassBellApertureSevenSoundPortVertical","Vertical.optimal",rev,102],run("qport",3431)],
+      ["An infinite sequence of earlier returns","A compatible chain of complete rows has arbitrarily many earlier trials leading to the same first break.",["CompassBellApertureSevenSoundPortPast","Port.infinitePast",rev,82]],
+      ["A prepared contact on this clock","A generated Queue mark can trigger the receiver. The construction still selects a candidate contact in advance.",["CompassBellApertureSevenSoundPortTag","Port.current",rev,54]],
+    ]],
     ["A generated bit reaches site 3",[
       ["Seven short inputs on one installation","The oscillator raises a physical alarm exactly when slot 1 reads a 1. The moving guide certifies the source steps.",["QuickStopQueueSimulation","Queue.correct",rev,101],run("qtrigger",648)],
       ["Locate the written bit","The bit written from site 86 becomes the head at site 176 at tick 98.",["QuickStopQueueTrials","Queue.generated",rev,44],run("qtrigger",98)],

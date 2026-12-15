@@ -1,3 +1,4 @@
+import {portClock} from "./halt-port.mjs";
 import {freeClock,triggerClock,retriedClock} from "./halt-free.mjs";
 import {pocket} from "./halt-pocket.mjs";
 import {stopClock} from "./halt-stop.mjs";
@@ -108,6 +109,7 @@ export const controllerModes={
   qtrigger:["Trace a generated mark","1","Tape / edit",0],
   qfree:["Wait for a live operand","LATE","Bits or LIVE / trial",0],
   qchord:["Pick a first break","67/66","Board / choice or misses",0],
+  qport:["Wait without a deadline","2/1","Block / bit or quiet trials",0],
   qpocket:["Stop on an empty queue","10","Two input bits",0],
   qstop:["Break the clock permanently","0110","Flags / edit index",0],
   qmatch:["Compare two strings over many generations","111/101","Left / right / depth",0],
@@ -261,7 +263,7 @@ export const controllerBuilders={
   qecho:dock,qdock:dock,qbeat:beat,qgap:gap,bocto:octo,bquint:quint,rrail:railMemory,
   qgrow:growing,qlane:lane,qretry:retry,qseed:generations,qspan:remoteHead,qfront:fastest,rdrum:drum,rlive:liveSwitch,btwist:twist,btorch:torch,
   qbinary:retriedClock,qfour:retriedClock,
-  qtrigger:triggerClock,qfree:freeClock,qchord:freeClock,
+  qtrigger:triggerClock,qfree:freeClock,qchord:freeClock,qport:portClock,
   qpocket:pocket,qstop:stopClock,
   qmatch:islands,qislands:islands,qspruce:spruce,
   qreader:reader,qalias:alias,qpanel:panel,qcut:panel,qgrove:panel,
@@ -294,4 +296,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["qbinary","qfour","qtrigger","qfree","qpocket","qstop","qmatch","qislands","qspruce","qpanel","qcut","qgrove","qendless","qduet","qmast","qrunway","qcanopy","qfork","racorn","bwell","bchain2","qgrow","qlane","qretry","btwist","qseed","qspan","rdrum","rlive","qecho","qdock","qbeat","bquint","rrail","qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap","qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bcollide","bcut","qcanal","qnor","qrearm","qtwin","qswitch","brelay","qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["qbinary","qfour","qtrigger","qfree","qport","qpocket","qstop","qmatch","qislands","qspruce","qpanel","qcut","qgrove","qendless","qduet","qmast","qrunway","qcanopy","qfork","racorn","bwell","bchain2","qgrow","qlane","qretry","btwist","qseed","qspan","rdrum","rlive","qecho","qdock","qbeat","bquint","rrail","qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap","qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bcollide","bcut","qcanal","qnor","qrearm","qtwin","qswitch","brelay","qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

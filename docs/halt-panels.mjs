@@ -232,9 +232,56 @@ function spanChart({misses,start,width}){
   </div>`;
 }
 
+function portChart({k,m,site,request,target},edit,flip){
+  const pair=m!==undefined,max=pair?15:2048,n=pair?m:k;
+  const text=pair?"Site "+site+" · "+(request?"break at ":"high at ")+target:
+    k+" · first break at "+target;
+  const short=flip?edit[0]+8:target;
+  return `<div class="choice-chart span-chart port-chart">
+    <div class="row spread">
+      <h3>Period 13 · ${pair?"one starting bit":"choose the delay"}</h3>
+      <button data-port="${pair?k:"2/1"}">${pair?"Every delay":"One starting bit"}</button>
+    </div>
+    <div class="row spread"><label for="port-depth">${pair?"Block "+m:"Quiet trials"}</label>
+      <output for="port-depth" data-depth-output>${text}</output></div>
+    <input type="range" id="port-depth" min="0" max="${max}" step="1" value="${n}" style="--pct:${100*n/max}%">
+    <div class="row spread">
+      ${pair?`<button data-port="${m}/0" aria-pressed="${!request&&!flip}">Quiet forever</button>
+        <button data-port="${m}/1" aria-pressed="${request&&!flip}">Change one bit</button>`:
+        `<button data-port="0">No wait</button><button data-port="2048">2,048 trials</button>`}
+      <button data-pass="${short-8}">Trial · ${short-8}</button>
+      <button data-pass="${short}">${flip||request?"Break":"High"} · ${short}</button>
+    </div>
+    <small>${flip?"Diagnostic copy · Flip site 4 after tick "+edit[0]+". The slider selects a new unedited run.":
+      pair?"Both rows start with the same cells except at site "+site+". Moving one block farther adds 533 sites and 1,677 ticks.":
+      "Prepare "+target.toLocaleString("en-US")+" cells before startup. Each extra trial adds 13 ticks. Lean proves the formula for every delay beyond the slider."}</small>
+  </div>`;
+}
+
+function verticalPanel(){
+  return `<div class="advance-signal port-lights">
+    <span>Down site 0 <code data-port-three></code></span>
+    <span>9 apart <code data-port-two></code></span>
+    <span>Across −3…0 <code data-port-four></code></span>
+  </div>`;
+}
+
+function verticalReads(scope,s,t,bits){
+  const bit=i=>i<0?"·":bits[i];
+  const lights=scope.querySelector(".port-lights");
+  const show=(name,word,match)=>{
+    const code=lights.querySelector("[data-port-"+name+"]");
+    code.textContent=word;
+    code.classList.toggle("match",word===match);
+  };
+  show("three",[bit(t-2),bit(t-1),bit(t)].join(""),"000");
+  show("two",[bit(t-9),bit(t)].join(""),"00");
+  show("four",s.read(t,-3,4),"0010");
+}
+
 export function columnPanel(s){
   const {site=2,bits,lag=11}=s.signal.column;
-  const plot=s.signal.board?boardChart(s.signal.board):s.signal.span?spanChart(s.signal.span):"";
+  const plot=s.signal.receiver?portChart(s.signal.receiver,s.edit,s.flip):s.signal.board?boardChart(s.signal.board):s.signal.span?spanChart(s.signal.span):"";
   const scope=bits?`<div class="station-scope">
       <div><h3>Fixed camera · site ${site}</h3>
         <small>Time runs down. Purple tracks site ${site}.${s.signal.lead?" Gold tracks site 20.":""}</small>
@@ -242,6 +289,7 @@ export function columnPanel(s){
       </div>
       <div class="station-input"><small></small><div></div><p></p></div>
       <canvas width="592" height="352" role="img"></canvas>
+      ${s.signal.receiver?verticalPanel():""}
       ${s.signal.lead?`<div class="advance-signal"><span>Site 20 · last 5</span>
         <code data-lead-bits></code><span data-lead-state></span></div>`:""}
     </div>`:"";
@@ -251,7 +299,7 @@ export function columnPanel(s){
     <strong data-column-state></strong>
     <div class="beat-scope">
       <span>Earlier</span><code data-older></code>
-      <span>Last 11</span><code data-newer></code>
+      <span>Last ${lag===13?13:11}</span><code data-newer></code>
       <span data-beat></span>
     </div>
     ${s.signal.chorus?`<div class="beat-scope">
@@ -276,14 +324,15 @@ export function displayColumn(panel,s,t){
   const hit=first!==null&&t>=first;
   // Hold the first break in the comparison while the live pair keeps moving.
   const stop=hit?broken.tick:t;
-  const line=offset=>Array.from({length:11},(_,i)=>{
-    const j=stop-offset-10+i;
+  const count=lag===13?13:11;
+  const line=offset=>Array.from({length:count},(_,i)=>{
+    const j=stop-offset-count+1+i;
     return j<0?"·":read(j);
   }).join("");
   for(const [name,offset] of [["older",lag],["newer",0]]){
     const bits=line(offset);
     const view=box.querySelector("[data-"+name+"]");
-    view.innerHTML=bits.slice(0,10)+"<em>"+bits[10]+"</em>";
+    view.innerHTML=bits.slice(0,-1)+"<em>"+bits.at(-1)+"</em>";
   }
   box.querySelector("[data-beat]").textContent=hit?
     "First break · "+(stop<lag?"startup":stop-lag)+" → "+stop+" · "+broken.old+" became "+broken.bit:
@@ -326,7 +375,22 @@ function displayScope(panel,s,t){
   canvas.setAttribute("aria-label","Site "+site+" from tick "+from+" through "+t+" reads "+bits.slice(from,t+1).join(""));
   scope.querySelector("[data-time-range]").textContent="Ticks "+from+" – "+t;
   let news,title,word,caption;
-  if(s.signal.port){
+  if(s.signal.receiver){
+    verticalReads(scope,s,t,bits);
+    const {reads}=s.signal.receiver,v=reads.findLast(a=>a.t<=t);
+    if(v){
+      const before=t===v.t&&v.raw!==v.word;
+      title="Sites 4–8 · trial "+(v.t-17)/13;
+      word=before?v.raw:v.word;
+      caption="At "+v.t+" · "+(before?"before edit":v.stay?"keep time":"send signal");
+      news=before||v.stay?"Listening every tick":t<v.t+8?"Missing high in "+(v.t+8-t)+" ticks":"Signal received";
+    }else{
+      title="Sites 4–8 · live";
+      word=s.read(t,4,5);
+      caption="First trial at tick 17";
+      news="Waiting for 000";
+    }
+  }else if(s.signal.port){
     const {reads}=s.signal.port,v=reads.findLast(a=>a.t<=t);
     const effective=t===v.t?v.v:v.operand;
     title="Sites 21–27 · trial "+v.t/11;

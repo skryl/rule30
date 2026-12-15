@@ -35,11 +35,13 @@ The initialization still makes room for specific test times.
 **How long can a receiver wait?** A [period-13 oscillator](COMPASS_BELL_SEVEN_SOUND_PORT.md)
 at site 0 can first miss a high at **any tick 25 + 13k**, or stay
 on time forever. One initial bit arbitrarily far away can decide
-between a break and silence. The same four sites show `0010` on
-the first break. At site 0 alone, either `000` or two zeros nine ticks
+between [a break](https://rule30.computer/#circuits?demo=growth&mode=qport&t=3431)
+and [silence](https://rule30.computer/#circuits?demo=growth&mode=qport&word=2%2F0&t=3431).
+[Set a delay](https://rule30.computer/#circuits?demo=growth&mode=qport&word=1500&t=19525)
+and look for `0010` across sites −3 to 0. At site 0 alone, either `000` or two zeros nine ticks
 apart suffice. [Lean verifies the shortest tests](Rule30/CompassBellApertureSevenSoundPortVertical.lean).
-The sender still needs to deliver a signal from a
-general computation whose stopping time is unknown.
+The sender still needs to deliver a signal from a general
+computation whose stopping time is unknown.
 
 **What can a fixed detector read?** [Three readings](HIDDEN_TILE_IVY_THREE.md)
 of site 0 identify every marked child of the XOR register. Two
@@ -55,7 +57,9 @@ single edit at a moving test can change every later return.
 updates a complete cyclic tag queue every 194,945 ticks, provided it
 stays among four tapes (`ε`, `01`, `1`, `11`). A single edit can cancel
 a write while preserving an earlier waiting bit. The capacity bound is
-still two symbols. [Dilation](WATCH_HEAD_CANAL_DILATION.md) gives a
+still two symbols. [Reserve](HIDDEN_TILE_IVY_RESERVE.md) periodically
+restores one waiting symbol, so one input runs forever and another
+empties. [Dilation](WATCH_HEAD_CANAL_DILATION.md) gives a
 separate family with many distinct command times, a common physical
 future from contact onward, and one prepared reference launch.
 

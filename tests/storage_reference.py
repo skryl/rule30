@@ -136,6 +136,14 @@ def expected(mode, word, state):
         if word.startswith("LIVE"):
             return install(SEED)
         return encode(word)
+    if mode == "qport":
+        from compass_bell_aperture_seven_sound_port import SLAB, at_date, pair
+        if word.isdigit():
+            data, size = at_date(int(word)), 25+13*int(word)
+        else:
+            m, toggle, *_ = map(int, word.split("/"))
+            data, size = pair(m)[toggle], 533*(m+1)+6
+        return Row(f"{data:0{size}b}"[::-1], 1, f"{SLAB:0533b}")
     if mode == "qchord":
         if word.isdigit():
             from quick_stop_free import encode

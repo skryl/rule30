@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,679);
+  assert.equal(titles.size,686);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -922,6 +922,26 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     assert.equal(a.signal.port.reads[a.edit[0]/11].v^2,b.signal.port.reads.at(a.edit[0]/11).operand);
   }
   for(const word of ["0","1","01011","1".repeat(40)])replayStorage({mode:"qfree",word});
+  for(const k of [0,1,4,5,132,133,134,1500,2048]){
+    const a=replayStorage({mode:"qport",word:String(k)});
+    assert.equal(a.seed.data.length,25+13*k);
+    assert.equal(a.signal.first,25+13*k);
+    assert.equal(a.signal.receiver.reads.length,k+1);
+  }
+  for(const m of [0,2,15]){
+    const quiet=replayStorage({mode:"qport",word:m+"/0"});
+    const send=replayStorage({mode:"qport",word:m+"/1"});
+    assert.equal(quiet.signal.first,null);
+    assert.equal(send.signal.first,77+1677*m);
+    const diff=Array.from(quiet.seed.data,(b,i)=>b===send.seed.data[i]?0:i+1).filter(Boolean);
+    assert.deepEqual(diff,[533*m+19]);
+  }
+  for(const word of ["2/0/117","2/1/117"]){
+    const a=replayStorage({mode:"qport",word,flip:true});
+    assert.deepEqual(a.edit,[1538,4]);
+    assert.equal(a.signal.first,1546);
+  }
+  for(const word of ["2049","16/1","0/1/4","1/2","abc"])assert.throws(()=>replayStorage({mode:"qport",word}));
   const trunk=replayStorage({mode:"qchord",word:"67/66"});
   for(const misses of [0,1,2,367,500,1005,1006]){
     const s=replayStorage({mode:"qchord",word:String(misses)}),radius=11*misses+5;

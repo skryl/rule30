@@ -1,5 +1,9 @@
 # A period-13 receiver that can wait indefinitely
 
+[Watch the break](https://rule30.computer/#circuits?demo=growth&mode=qport&t=3431) ·
+[Compare the quiet row](https://rule30.computer/#circuits?demo=growth&mode=qport&word=2%2F0&t=3431) ·
+[Pick a delay](https://rule30.computer/#circuits?demo=growth&mode=qport&word=1500&t=19525)
+
 Watch **0010 at absolute sites −3 through 0** on every Rule 30 tick.
 All first dates **25 + 13k** occur with finite inputs between the same
 periodic backgrounds, for every k from zero on. On such a run the
@@ -147,6 +151,7 @@ general tag computation remains open.
 ## Reproduction
 
 ```sh
+node tests/site_port.mjs
 python compass_bell_aperture_seven_sound_port.py 1000
 python compass_bell_aperture_seven_sound_port.py 2 --remote
 python compass_bell_aperture_seven_sound_port.py 2 --remote --edit 117
@@ -154,7 +159,8 @@ python -m unittest discover -s tests -p 'test_compass_bell_aperture_seven_sound_
 lake build Rule30.CompassBellApertureSevenSoundPortTag
 ```
 
-The first run returns 1000 times and breaks at tick 13025. The
+The browser engine checks all 2,049 delays on the slider and all
+16 one-cell pairs. The first Python run returns 1000 times and breaks at tick 13025. The
 second shows the one-bit pair. The last replay flips site 4 on
 trial 117 on each copy. The Python runs sample every tick through
 their stated horizons or the first break. Lean proves indefinite

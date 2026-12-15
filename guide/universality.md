@@ -18,6 +18,8 @@ a different part of the problem.
 
 | What to try | What it establishes |
 | --- | --- |
+| [Break at site 0](https://rule30.computer/#circuits?demo=growth&mode=qport&t=3431) | Switch to **Quiet forever** to restore one distant bit. Every cycle then ends in 001. The changed run ends a cycle in 000 for the first time at tick 3,431. |
+| [Choose 1,500 quiet trials](https://rule30.computer/#circuits?demo=growth&mode=qport&word=1500&t=19525) | The [period-13 proof](../COMPASS_BELL_SEVEN_SOUND_PORT.md) works for every finite delay. Here the initial row is prepared for the chosen time. A universal tag computation needs to supply its own signal. |
 | [Wait for exhaustion](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69592) | On `10` site 2 misses a beat. On `11` the queue writes forever and that column keeps time forever. [Four sites](../FORWARD_LOOM_QUARTET.md) also allow a late start. |
 | [Follow the third visit](https://rule30.computer/#circuits?demo=growth&mode=qbinary&t=157) | Slot 0 misses twice. A newly written 1 returns. On `0001` flipping either the write or the head cancels every future report. [Thirteen inputs](../QUICK_STOP_BINARY.md) are covered. |
 | [Trigger a live port](https://rule30.computer/#circuits?demo=growth&mode=qfree&word=LIVE%2F123&t=1353) | One diagnostic edit at a chosen trial causes a signal. This shows indefinite sensitivity to intervention. [An ordinary board](../QUICK_STOP_CHORD.md) gives a finite set of 67 choices at initialization. |
