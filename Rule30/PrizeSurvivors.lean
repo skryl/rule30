@@ -490,6 +490,21 @@ private theorem distinct (s n : Nat) (j : Nat) (hj : j < n) (k : Nat) (hk : k < 
       omega,Nat.add_mod_right,Nat.mod_eq_of_lt hv]
   exact (eq j hj).symm.trans (by rw [same,eq k hk])
 
+/-- The count uses distinct low-bit residues in any interval of length 2^n. -/
+theorem residue_count (s n : Nat) (l : List Nat) :
+    count s n (fun z => decide (z % 2^n ∈ l)) ≤ l.length :=
+  list_count _ _ (distinct s _) l
+
+theorem residue_word {z : Nat} (code : Encodes x i z) :
+    z % 2^n = leftWord x i n := by
+    apply Nat.eq_of_testBit_eq
+    intro j
+    rw [Nat.testBit_mod_two_pow,leftWord]
+    by_cases lt : j < n
+    · rw [word_bit _ _ lt,Int.zero_add,code,decide_eq_true lt,Bool.true_and]
+    rw [decide_eq_false lt,Bool.false_and,Nat.testBit_lt_two_pow
+      (Nat.lt_of_lt_of_le (short _ _ _) (Nat.pow_le_pow_right (by decide) (by omega)))]
+
 /-- A necessary residue test for an integer to produce 2n+1 alternating
 samples starting at a low, under some choice of the right ray. -/
 def candidate (n z : Nat) := decide (z % 2^(2*n) ∈ cover n)
@@ -497,14 +512,7 @@ def candidate (n z : Nat) := decide (z % 2^(2*n) ∈ cover n)
 theorem candidate_necessary {z : Nat} (code : Encodes x i z)
     (trace : ∀ t ≤ 2*n, run x t i = decide (t%2 = 1)) :
     candidate n z = true := by
-  have eq : z % 2^(2*n) = leftWord x i (2*n) := by
-    apply Nat.eq_of_testBit_eq
-    intro j
-    rw [Nat.testBit_mod_two_pow,leftWord]
-    by_cases lt : j < 2*n
-    · rw [word_bit _ _ lt,Int.zero_add,code,decide_eq_true lt,Bool.true_and]
-    rw [decide_eq_false lt,Bool.false_and,Nat.testBit_lt_two_pow
-      (Nat.lt_of_lt_of_le (short _ _ _) (Nat.pow_le_pow_right (by decide) (by omega)))]
+  have eq := residue_word (n:=2*n) code
   rw [candidate,decide_eq_true_eq,eq]
   exact cover_complete trace
 
@@ -512,8 +520,7 @@ theorem candidate_necessary {z : Nat} (code : Encodes x i z)
 two-sided necessary test, a fraction at most 7·(13/40)^n. -/
 theorem candidate_count (s n : Nat) :
     count s (2*n) (candidate n) * 10^n ≤ 7 * 13^n := by
-  have h := list_count (fun j => (s+j) % 2^(2*n)) (2^(2*n))
-    (distinct s _) (cover n)
+  have h := residue_count s (2*n) (cover n)
   exact Nat.le_trans (Nat.mul_le_mul_right _ h) (cover_size n)
 
 end Rule30.Center.Survivors
