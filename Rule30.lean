@@ -666,3 +666,4 @@ import Rule30.CompassQueueFlareRetryTrace
 import Rule30.ForwardLoomDepthHistory
 import Rule30.HiddenTileAcornInputs
 import Rule30.CompassBellCrestSelectorSlot
+import Rule30.WatchHeadCanalForkResult

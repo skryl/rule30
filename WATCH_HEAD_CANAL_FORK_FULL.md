@@ -59,5 +59,6 @@ The scan uses the ordinary forward light cone of the two fixed
 sites, including both tails. No packet timing or precomputed control
 sequence is used to advance these rows. The tests also sample six
 contacts and the local packet or lock. The replay proves only the
-stated finite observations. An all-time negative requires a lock
+stated finite observations. The [Lean proof](WATCH_HEAD_CANAL_FORK.md) extends
+the negative cases to all ticks using a lock
 invariant.
