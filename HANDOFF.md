@@ -37,6 +37,14 @@ after the full proof succeeds.
 
 ## Current experiments
 
+**Queue constraint.** [East](WATCH_HEAD_CANAL_EAST.md) rules out
+unbounded coincidences of genuine moving taps and a bounded station
+on any one placement with a periodic western tail. A marked-tap
+influence arriving within a computable allowance plus one third of
+the elapsed ticks would give a finite source decision procedure.
+Prioritize a long physical return, computation earlier on the rays,
+or a different geometry. More finite trials alone cannot suffice.
+
 [Beat](WATCH_HEAD_CANAL_BEAT.md) gives a stationary two-site alarm
 on the Grid Series source, with one Rule 30 tick per command and
 a single-valued simulation relation. The input layout uses a known
@@ -45,9 +53,9 @@ derive new candidate times from generated letters in the orbit.
 
 | Track | What to build on | Next test |
 | --- | --- | --- |
-| Queue Sentry | [Echo](WATCH_HEAD_CANAL_DOCK_ECHO.md) makes the first generated one reach the same [Dock](WATCH_HEAD_CANAL_DOCK.md) alarm after two misses. [Tag](WATCH_HEAD_CANAL_DOCK_TAG.md) exposes the active tap locally. | Extend three taps to unbounded reuse and remove length-dependent translation. |
+| Queue Sentry | [Echo](WATCH_HEAD_CANAL_DOCK_ECHO.md) makes the first generated one reach the same [Dock](WATCH_HEAD_CANAL_DOCK.md) alarm after two misses. [Tag](WATCH_HEAD_CANAL_DOCK_TAG.md) exposes the active tap locally. | Seek an autonomous westward return beyond the East bound. |
 | Queue Flare | [Rejoin](COMPASS_QUEUE_FLARE_REJOIN.md) aligns two whole rows differing only in a generated head after two writes. Both commands have a full parse. | Remove input-dependent arrival alignment and the inverse preparation for one selected contact. |
-| Bell Crest | [Pace](COMPASS_BELL_CREST_GRID_PACE.md) gives 13 ticks per command. [Series](COMPASS_BELL_CREST_GRID_SERIES.md) allows many independent tests under one threshold. | Go beyond the earliest occupied period deciding everything at tick 151. |
+| Bell Crest | [Focus](COMPASS_BELL_CREST_FOCUS.md) reads the phase-15 head throughout all 13 ticks and reports at command start. [Series](COMPASS_BELL_CREST_GRID_SERIES.md) allows many independent tests under one threshold. | Go beyond the earliest occupied period deciding everything at tick 151. |
 | Bell Aperture | [Anchor](COMPASS_BELL_SEVEN_ANCHOR.md) ties all selectors to a fixed program that simulates Rule 30. [Revise](COMPASS_BELL_SEVEN_REVISE.md) changes the final verdict through arbitrarily many transits. | Make the generated source token itself cause the change. Keep the direction of the Anchor simulation explicit. |
 | Loom | [Reader](FORWARD_LOOM_READER.md) recovers a full launch from a moving band of provably minimal width on the specified family. | Detect a genuine launch without supplying it. The band still needs its right edge. |
 | Periodic tiles | [Buffer](HIDDEN_TILE_BUFFER.md) regenerates carry. [A single cell](HIDDEN_TILE_BUFFER_CLEAR.md) can change the report through arbitrarily many later stages. | Reuse a generated control on an indefinitely renewed orbit. |

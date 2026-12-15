@@ -32,6 +32,8 @@ The proof covers unbounded input sizes and infinite silent runs.
 On `10000` two original letters miss before a one written by the
 first command reaches the third trial. The length-dependent placement
 and three-trial limit are still part of this construction.
+[Why a longer return is needed](WATCH_HEAD_CANAL_EAST.md)
+explains a geometric limit on this kind of direct contact.
 
 ## Which bits actually cause an alarm?
 
