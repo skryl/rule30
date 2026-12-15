@@ -1,3 +1,4 @@
+import {counterGroups,counterRevision} from "./two-counter-notes.mjs";
 import {haltRevision,haltResults} from "./halt-notes.mjs";
 import {controllerTitles} from "./controller-notes.mjs";
 import {growthNotes,growthRevision} from "./growth-notes.mjs";
@@ -176,14 +177,15 @@ export const approaches=[
 
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
-    gap:"Independent control",
-    summary:"Rule 30 can compare two growing counts, change one and compare again. A zero test can also start a second computation while the first count is still draining. Each new branch needs fresh space prepared in advance.",
+    gap:"Reusing both registers",
+    summary:"Every two-counter program with at most six labels, including HALT, has an effective finite Rule 30 input and a fixed halt detector. Larger examples can branch on fresh arithmetic. A universal program still needs a way to carry both updated amounts into an unbounded sequence of instructions.",
     needs:[
-      ["Control both registers", "Independently increment either counter or test it for zero and decrement it when positive. Preserve the other count."],
-      ["Feed the result back", "Use each zero test to choose the next instruction. Prove that both values remain readable through arbitrarily many branches."],
-      ["Recognize the halt instruction", "Simulate a universal two-counter program step by step and prove that only its halt instruction can trigger the detector."],
+      ["Reuse both writes", "Feed the actual updated digits into the next operation on the same row. Current scans can still require a fresh copy of the operands."],
+      ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
+      ["Keep one halt detector", "For a universal program, construct the finite input effectively and prove that the same stationary detector reports exactly its halts."],
     ],
     groups:[
+      ...counterGroups,
       ["Independent counts and comparisons",[
         ["Two counts control a stationary response","Two independent countdowns compete. Their order selects whether a separate bit reaches a later NAND. A fixed alarm distinguishes equal counts from unequal ones.",["TransitGaugeAlarm","Gauge.exact",proofRevision,61]],
         ["Walk through every pair of natural numbers","Every 24 ticks one amount changes by one. Every pair occurs infinitely often. One increasing rank fixes the order.",["WatchHeadWalkDecode","Machine.visits",growthRevision,73],"circuits?demo=growth&mode=walk&t=144"],
@@ -246,6 +248,7 @@ export const approaches=[
       ]],
     ],
     notes:[
+      '<details><summary>What changes at six labels?</summary><p>The worst-case first halt already takes a quadratic number of instructions. We can still calculate a safe bound from the starting counters. Extending an effective deadline to every finite table would decide the two-counter halting problem. The finite deadline method therefore has a limit.</p><a class="source" href="'+home+'/blob/'+counterRevision+'/TWO_COUNTER.md">Two-counter research guide →</a><a class="source" href="'+home+'/blob/'+counterRevision+'/TWO_AFFINE.md">Check a register representation →</a></details>',
       '<details><summary>What does an unbounded counter buy us?</summary><p>The background repeats every 20 cells. Change site 14. At launch 2ⁱ, a new digit appears farther left in the moving frame. The same digit is the nearest mismatch again at every odd multiple of 2ⁱ. A block carrying it controls the next digit. Each launch is 384 ticks after the previous one.</p><p>Other layouts support data-dependent timing and repeated conditional tests. Combining these ingredients into a store a program can modify and revisit remains open.</p>'+proof("Ruler","Ruler.nearest",returnRevision,487)+proof("RulerCarry","Engine.transmits",returnRevision,132)+'<a class="source" href="'+home+'/blob/'+returnRevision+'/RULER.md">Read the construction →</a></details>',
     ],
   },

@@ -204,8 +204,9 @@ export class Player {
     text.hidden=false;
     const parents=t?Array.from(this.sim.read(t-1,site-1,3)):[];
     const flip=this.sim.flips?.get(t-1);
-    const changed=flip!==undefined&&Math.abs(flip-site)<=1;
-    if(changed)parents[flip-site+1]^=1;
+    const edits=Array.isArray(flip)?flip:flip===undefined?[]:[flip];
+    const changed=edits.some(x=>Math.abs(x-site)<=1);
+    for(const x of edits)if(Math.abs(x-site)<=1)parents[x-site+1]^=1;
     const [a,b,c]=parents;
     text.textContent="t "+t+" · site "+site+"    "+(t?a+" XOR ("+b+" OR "+c+") = ":"seed = ")+this.sim.cell(t,site)+(changed?" · after flip":"");
     text.style.top=t<this.layout.first+this.layout.count/2?"auto":"8px";

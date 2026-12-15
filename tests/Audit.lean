@@ -4146,6 +4146,32 @@ audit_batch {
 #print axioms Two.Renewal.Sign.Chain.single
 #print axioms Two.Renewal.Sign.Chain.effect
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Stored.tick
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Stored.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Mounted.arithmetic
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.board.stream
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.control.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.control.exact
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.control.eventually
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Ready.restored
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Ready.advance
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Above.debit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Above.pair
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Ready.arithmetic
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.disk.every
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.disk.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.disk.onlyZero
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.disk.positive
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Chase.speed
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Chase.meet
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Chase.same
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Chase.At.instruction
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Chase.agreement
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Chase.realizes
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Chase.finite
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

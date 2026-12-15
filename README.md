@@ -150,6 +150,21 @@ instruction. An empty queue is silent.
 See the [circuit directory](guide/circuits.md) for travelling signals,
 timing guards and the other experiments.
 
+## Can Rule 30 run a two-counter machine?
+
+[Watch X and Y control a halt](https://rule30.computer/#circuits?demo=counters&mode=joint&x=3&y=0&t=10).
+Step from tick 10 to tick 11. Sites 5 through 8 show `1101` when X
+started positive and Y was zero. Flip either signal to see which
+cell was decisive. [A second layout](https://rule30.computer/#circuits?demo=counters&mode=early&x=13&y=0&t=7)
+uses five sites and reports four ticks earlier.
+
+For every program with [at most six labels including HALT](TWO_COLUMN_TRANSFER.md),
+a finite input and a fixed detector suffice for arbitrary natural
+starting counters. [Larger examples](TWO_AFFINE.md) support live
+branches under restrictions on the register updates. The
+[proof index](https://rule30.computer/#proof?route=counters) and
+[research guide](TWO_COUNTER.md) explain what remains open.
+
 ## Can two changed cells compare numbers?
 
 [Yes, on one fixed repeating background](WATCH_HEAD_CANAL_COMPARE.md).

@@ -509,3 +509,40 @@ button.loop-line{font:12px var(--mono);color:var(--muted);border:1px solid trans
   .loop .plot-tools .legend span{font-size:9px}
   button.loop-line{font-size:9px}
 }
+
+/* Two-counter register samples and the stationary detector. */
+.count-bench .bar,.count-compare .row,.count-window .row{flex-wrap:wrap}
+.count-bench .bar input{width:7em}
+.count-bench .bar select{max-width:100%}
+.count-bench .monitor>div{padding:15px 18px;gap:9px}
+.count-window h3{letter-spacing:.035em}
+.count-window strong{font:12px var(--mono);color:var(--accent)}
+.count-window .row>span,.count-compare p,.count-reset{font-size:13px;color:var(--muted)}
+.count-digits{display:flex;gap:3px}
+.count-digits b{font:16px var(--mono);padding:4px 7px;background:var(--raised);border:1px solid #375042;border-radius:4px;color:var(--accent)}
+.count-digits.matched b{background:var(--accent);color:var(--bg)}
+.count-bench .monitor .count-records{gap:3px}
+.count-record{display:grid;grid-template-columns:3em 1fr 5ch 5ch;gap:6px;width:100%;font:13px var(--mono);text-align:right;padding:6px}
+.count-record span:nth-child(-n+2){text-align:left}
+button.count-record:hover{background:var(--raised)}
+button.count-record[aria-current=true]{color:var(--accent);background:#203526}
+.count-record.minor{color:var(--muted);font-size:12px}
+.count-compare .outline{padding:7px 10px;font-size:13px}
+.count-compare .outline[aria-pressed=true]{color:var(--purple);border-color:currentColor}
+.count-lessons .source{margin-right:14px}
+@media(max-width:760px){
+  .count-bench .monitor{grid-template-columns:minmax(0,1fr) minmax(285px,1fr)}
+  .count-bench .monitor>div{display:flex;gap:6px}
+  .count-bench .monitor .count-compare{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+  .count-bench .monitor{display:flex;flex-direction:column}
+  .count-bench .monitor>div+div{border-left:0;border-top:1px solid var(--line)}
+  .count-bench .monitor>div{padding-block:10px}
+}
+@media(max-width:480px){
+  .count-bench .bar form{width:100%;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .count-bench .bar input{width:5.6em;padding:7px}
+  .count-bench .monitor>div{padding:9px 13px}
+  .count-bench .stage .legend{gap:8px}
+}

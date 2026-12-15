@@ -97,11 +97,11 @@ async function run() {
     await click('nav a[href="#circuits"]');
     await at("h1","Circuits");
     assert.deepEqual(await page.locator("nav a").allTextContents(),["Simulator","Instructions","Circuits","Universality"]);
-    assert.equal(await page.locator(".circuit-tabs a").count(),17);
-    assert.equal(await page.locator(".small-lab option").count(),17);
+    assert.equal(await page.locator(".circuit-tabs a").count(),18);
+    assert.equal(await page.locator(".small-lab option").count(),18);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,273);
+    assert.equal(count,275);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -179,6 +179,18 @@ async function run() {
       for(const [key,value] of Object.entries(fields))assert.equal(params.get(key),value);
       return url;
     };
+    await click('.circuit-tabs a[href$="demo=counters"]');
+    await time(10);await action("step");await at("#count-status","Match now");
+    await click('[data-count-edit=x]');await at("#count-status","Silent forever");
+    await click('[data-count-edit=none]');await at("#count-status","Match now");
+    await page.fill("#count-x","0");await page.fill("#count-y","4");
+    await click("#count-input button");await time(0);
+    await click('[data-count-edit=y]');await at("#count-status","Silent forever");
+    await click('[data-count-edit=x]');await at("#count-status","Match now");
+    await shareFeedback({demo:"counters",mode:"joint",x:"0",y:"4",edit:"xy",t:"11"});
+    await page.selectOption("#count-mode","early");await time(6);
+    await page.fill("#count-y","0");await click("#count-input button");await time(0);
+    await click('[data-count-edit=x]');await time(7);await at("#count-status","Match now");
     await click('.circuit-tabs a[href$="demo=moving"]');
     await at("#moving-xy","00");await at("#end","32");
     await click('[data-moving-point="1"]');await time(2);await at('[data-moving-point="1"] b',"0");
@@ -806,6 +818,8 @@ async function run() {
     await page.waitForSelector("#title-counters:focus");
     assert.equal(await page.locator(".proof-topic[open]").count(),1);
     const routes=["circuits",
+      "circuits?demo=counters&mode=joint&x=65535&y=65535&t=12",
+      "circuits?demo=counters&mode=early&x=0&y=0&edit=x&t=7",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
       "circuits?demo=growth&mode=twowrites&t=64",

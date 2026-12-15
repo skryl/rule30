@@ -45,10 +45,12 @@ export function evolve(seed, end, min, max, flips) {
     let prev = rows[t-1];
     const flip = flips?.get(t-1);
     if (flip !== undefined) {
-      const index = flip - origin - (t-1);
-      if (index < 0 || index >= prev.length) throw new Error("Flip outside cone");
       prev = prev.slice();
-      prev[index] ^= 1;
+      for (const site of Array.isArray(flip) ? flip : [flip]) {
+        const index = site - origin - (t-1);
+        if (index < 0 || index >= prev.length) throw new Error("Flip outside cone");
+        prev[index] ^= 1;
+      }
     }
     const next = new Uint8Array(prev.length - 2);
     for (let i = 0; i < next.length; ++i) next[i] = prev[i] ^ (prev[i+1] | prev[i+2]);

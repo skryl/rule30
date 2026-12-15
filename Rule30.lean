@@ -267,6 +267,9 @@ import Rule30.DoubleRelayReturnZero
 import Rule30.TwoSixValveJointSharp
 import Rule30.DoubleTapeThreePickPair
 import Rule30.TwoRenewChain
+import Rule30.DoubleTapeProbeDistanceAlarm
+import Rule30.DoubleTapeProbeAutonomous
+import Rule30.CompassGrowthCounterRaceChasePark
 -- End noncyclic research
 
 import Rule30.Cascade

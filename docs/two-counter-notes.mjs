@@ -1,0 +1,31 @@
+// The links resolve to the checked theorem even if main moves.
+export const counterRevision="6df104a98fcbc238f90df43c6ec16a515c4e6d2c";
+export const counterGroups=[
+  ["Two live tests and a stationary alarm",[
+    ["A four-cell halt signal","A six-label program decrements X, then tests Y on the nonzero branch. At sites 5–8 the word 1101 occurs exactly at tick 11 if X was positive and Y zero. All other inputs stay silent.",["TwoSixValveJointSimulation","Joint.exact",counterRevision,36],"circuits?demo=counters&mode=joint&x=3&y=0&t=11"],
+    ["Change either branch signal","At tick 10 the two neighboring bits at sites 8 and 9 carry the X-zero and Y-positive tests. Overwrite either or both. The detector now fires exactly when both supplied bits are zero.",["TwoSixValveJointSimulation","Joint.independent",counterRevision,22],"circuits?demo=counters&mode=joint&x=0&y=4&edit=xy&t=11"],
+    ["Four cells are necessary here","On this encoding, no shorter stationary word anywhere can report the (1,0) halt at tick 11 and remain silent on (0,0).",["TwoSixValveJointSharp","Joint.minimum",counterRevision,52],"circuits?demo=counters&mode=joint&x=1&y=0&t=11"],
+    ["Read the same answer four ticks earlier","Another encoding of the same restoring loop uses the five-bit word 10111 at sites 3–7. Both input registers can be arbitrarily large.",["TwoSixValveFixedSimulation","Fixed.exact",counterRevision,27],"circuits?demo=counters&mode=early&x=13&y=0&t=7"],
+    ["Flip the X exit at tick 6","Complementing just site 8 makes the seven-tick alarm accept X = Y = 0. A pinned cell prevents any later report.",["TwoSixValveFixedSimulation","Fixed.changed_exit",counterRevision,22],"circuits?demo=counters&mode=early&x=0&y=0&edit=x&t=7"],
+    ["The price of an earlier report","At tick 7 the second encoding needs at least five adjacent cells for a stationary word that accepts (1,0) and never reports any of the three other Boolean pairs.",["TwoSixValveFixedSharp","Fixed.minimum",counterRevision,51],"circuits?demo=counters&mode=early&x=1&y=0&t=7"],
+  ]],
+  ["Which programs have finite inputs?",[
+    ["One detector for every finite table","The same eleven sites detect halting for arbitrary two-counter tables. Each input cell can be computed on demand. Finding a finite boundary for the whole input remains open in general.",["TwoColumnMachine","Path.correct",counterRevision,50]],
+    ["All programs with at most six labels","Counting HALT as a label, every such table admits an effective finite Rule 30 input for arbitrary starting counters. The encoder needs no simulation deadline from the user.",["TwoColumnTransferInput","Six.correct",counterRevision,24]],
+    ["A quadratic deadline suffices","For six labels and both counters below B, a quadratic number of source steps suffices to catch every first halt, whatever the starting label.",["TwoColumnTransferBound","Transfer.all_six",counterRevision,59]],
+    ["A linear deadline would miss halts","A single transfer program forces a quadratic worst case. With both inputs below B, any common exclusive bound must be at least 8B² − 4B + 3 for positive B.",["TwoColumnTransferDate","Six.lower",counterRevision,83]],
+    ["Check nine small pairs for unbounded inputs","Represent each source amount as a nonnegative affine function of two banks. Testing each phase and label on every bank pair in {0,1,2}² proves the transition on all natural pairs.",["TwoAffineGrid","Valid.all",counterRevision,104]],
+    ["Find all valid starting cases","Given the register formulas and independent bank updates, a finite search computes a branch table that admits every starting case possible for that representation.",["TwoAffineMax","Search.admitted",counterRevision,66]],
+    ["One input cell changes a 13-label run","From the same counters, a live label chooses INC Y or DEC Y. For every 1 ≤ Y ≤ X + 1, clearing site −2 changes a first report at tick 27,876 into permanent silence.",["TwoAffineChoiceTime","Choice.intervention",counterRevision,87]],
+  ]],
+  ["Arithmetic controlled by an earlier write",[
+    ["All 6,561 two-test dispatch tables","Two live labels and two Boolean answers give eight cases with three possible destinations each. Three successive maps read X, Y and X separately to implement any table.",["DoubleTapeThreePairTest","PairTest.correct",counterRevision,56]],
+    ["Read both operands in either order","A live label selects X first or Y first. The two results jointly select the next label or halt. Both counters follow a periodic update schedule.",["DoubleTapeThreePairSim","Machine.correct",counterRevision,89]],
+    ["Select the register to decrement","A binary scan interleaves X and Y. A trit chooses which register can be debited while the other is copied exactly. Both branches return to the same site at the same time.",["DoubleTapeThreePick","Pick.send",counterRevision,103]],
+    ["A written X bit changes a later Y debit","Change a single digit just after subtraction. The borrow changes, the program label survives and the second instruction changes its Y result by one.",["DoubleTapeThreeBorrowPair","Borrow.sensitive",counterRevision,60]],
+    ["Exchange the next two register writes","In a two-command scan, changing one written bit of the first operand can exchange the selected and untouched banks in the next pair. The second pair is supplied in advance.",["DoubleTapeThreePickPair","Pick.sensitive",counterRevision,58]],
+    ["A borrow inhibits the next operation","A recurring station samples an eastern cell before two subtractions. The previous joint borrow can block this sample. The next two operands come from the prepared tape.",["DoubleTapeProbeStream","Node.feedback",counterRevision,105]],
+    ["Drain a computed difference","After cancellation a second loop transfers alternate remaining X units to Y. A third loop consumes that quotient. All inputs halt, with the first report at 512X + 11 or 512X + 73.",["DoubleRelayReturnMotion","Return.timing",counterRevision,109]],
+    ["Opposite signed changes to Y","The last X debit of a pass chooses a real INC Y or DEC Y. The program tests the running sum of base-13 digits. The initial row supplies successive numeral prefixes.",["CompassGrowthCounterRaceSumDigits","Sum.criterion",counterRevision,30]],
+  ]],
+];

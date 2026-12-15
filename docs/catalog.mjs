@@ -1,3 +1,4 @@
+import {counterModes} from "./two-counter-engine.mjs";
 import {growthRevision} from "./growth-notes.mjs";
 import {icon} from "./player.mjs";
 // Use the same group definitions for direct links and the simulator menus.
@@ -17,6 +18,7 @@ export function catalog(main,experiments){
     ["Start here",[
       [url("queue","n",2),"Two-slot NAND queue"],[url("queue","n",3),"Three-slot NAND queue"],
       [url("queue","n",4),"Four-slot NAND queue"],[url("loop"),"One-bit loop"]]],
+    ["Two-counter machines",modesOf("counters",counterModes)],
     ...families("growth",newGroups),
     ...families("storage",groups),
     ["Clock control",modesOf("clocks",modes)],

@@ -1,3 +1,4 @@
+import {counterRevision} from "./two-counter-notes.mjs";
 import {approaches,proof,proofRevision} from "./research.mjs";
 
 const home="https://github.com/skryl/rule30";
@@ -30,7 +31,7 @@ function comparison(){
 
 const demos={
   tags:["qcanal&t=1142","Follow a generated signal"],
-  counters:["equity","Compare two counts"],
+  counters:["joint&x=3&y=0&t=10","Step through two zero tests","counters"],
   memory:["shuttle&t=1459","Follow a stored result"],
   words:["stopcell&t=485","See a stop signal"],
   arithmetic:["balance","Test an equation"]
@@ -48,7 +49,7 @@ function section(route,index){
   return `<section class="card proof-route${index===0?" headline":""}" data-route="${id}" aria-labelledby="title-${id}">
     <div class="proof-heading">
       <h2 id="title-${id}" tabindex="-1">${needs?`<span>${rank(index)}</span>`:""}${name}</h2>
-      ${demo?`<a class="source" href="#circuits?demo=growth&mode=${demo[0]}">${demo[1]} →</a>`:""}
+      ${demo?`<a class="source" href="#circuits?demo=${demo[2]??"growth"}&mode=${demo[0]}">${demo[1]} →</a>`:""}
     </div>
     <div class="route-overview">
       <p>${summary}</p>
@@ -98,7 +99,7 @@ export function roadmap(){
     <div id="proof-sections">
       <p hidden id="no-results">No matching Lean results. <button type="button">Clear search</button></p>
       ${approaches.map(section).join("")}
-      <p class="minor">Proof index through · <a href="${home}/commit/${proofRevision}">${proofRevision.slice(0,7)}</a> · Run <code>make check</code> to verify.</p>
+      <p class="minor">Proof sources · <a href="${home}/commit/${proofRevision}">${proofRevision.slice(0,7)}</a> · <a href="${home}/commit/${counterRevision}">Two counters ${counterRevision.slice(0,7)}</a> · Run <code>make check</code> to verify.</p>
     </div>
   </div>`;
 }

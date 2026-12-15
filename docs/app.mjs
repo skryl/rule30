@@ -10,6 +10,7 @@ import {clockView} from "./clock-view.mjs";
 import {wakeView} from "./wake-view.mjs";
 import {weightedView} from "./weighted-view.mjs";
 import {packetView} from "./packet-view.mjs";
+import {counterView} from "./two-counter-view.mjs";
 import {loopView} from "./loop.mjs";
 
 const modal=$("#modal"),main=$("#content");
@@ -293,7 +294,7 @@ const circuitGroups=[
   ["Feedback",[
     ["queue","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],
     ["packets","Packet machines"],["weighted","Signed counter"],["wake","Gate memory"],
-    ["clocks","Clock control"],["storage","Readback"],["growth","Growing memory"]
+    ["clocks","Clock control"],["storage","Readback"],["growth","Growing memory"],["counters","Two counters"]
   ]],
   ["Logic",[...Object.entries(experiments).map(([id,entry])=>[id,entry.title]),["programs","Programs"]]]
 ];
@@ -325,6 +326,7 @@ async function circuits(params) {
   const url=location.href, demo=params.get("demo"), ui={main,params,share,navTo,shareButton,intro};
   try {
     if(Object.hasOwn(experiments,demo))basicCircuit(params,demo);
+    else if(demo==="counters")player=counterView(ui);
     else if(demo==="loop")player=loopView(ui);
     else if(demo==="moving")player=movingView(ui);
     else if(demo==="clocks"||demo==="programs"||demo==="storage"||demo==="growth"){

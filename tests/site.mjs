@@ -1,4 +1,5 @@
 // Run with node tests/site.mjs from the repository root. No browser required.
+import "./site_counters.mjs";
 import {wake, history as wakeHistory, probe as wakeProbe} from "../docs/wake-engine.mjs";
 import {loop} from "../docs/loop-engine.mjs";
 import {moving, act, compileMoving, MAX_ROUNDS} from "../docs/moving-engine.mjs";
@@ -37,7 +38,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,465);
+  assert.equal(titles.size,486);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 

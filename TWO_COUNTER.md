@@ -12,6 +12,10 @@ contract](Rule30/Simulation.lean), every continuing source step takes
 a positive number of ticks and every intervening tick must be silent.
 A halting source state may incur a finite reporting delay.
 
+[Try both live controls](https://rule30.computer/#circuits?demo=counters&mode=joint&x=3&y=0&t=10),
+[try the earlier detector](https://rule30.computer/#circuits?demo=counters&mode=early&x=13&y=0&t=7),
+or [browse the checked results](https://rule30.computer/#proof?route=counters).
+
 ## Two independent input halves and one fixed detector
 
 [One twenty-label program](COMPASS_GROWTH_COUNTER_RACE.md) reads
@@ -48,6 +52,9 @@ DEC Y, a following write, and the first stationary alarm.
 uses the last X debit of each pass to select addition or subtraction
 on Y. The number of direction changes before the verdict is unbounded.
 The encoder supplies the successive Y prefixes.
+[A reader with four fixed taps](COMPASS_GROWTH_COUNTER_RACE_CHASE.md)
+tracks the instructions one tick at a time. Two moving positions
+serve as external memory. The observer never changes the row.
 
 ## Unbounded halting at a fixed site
 
@@ -189,6 +196,11 @@ can jointly determine a later alarm on this orbit.
 [Paired subtractions](DOUBLE_TAPE_PROBE_MACHINE.md) take this
 sample as their actual enable. A joint borrow inhibits the next
 sample. Each pass receives a fresh pair of operands.
+[A single remote marker](DOUBLE_TAPE_PROBE_DISTANCE.md) stores a
+natural counter. It moves closer by 58,176 sites every 64,640 ticks
+in the moving frame. [One finite program](DOUBLE_TAPE_PROBE_AUTONOMOUS.md)
+can run at every observation through zero. Its return time is exponential
+in the fixed command width, and the readout moves.
 
 [A label-preserving binary debit](DOUBLE_TAPE_THREE_BORROW.md)
 retains the live label alongside the borrow through arbitrarily
