@@ -196,8 +196,27 @@ export function panel(p){
   return replay;
 }
 
+function boardChart({i,size,site,dates,settle}){
+  const data=(j,n=size)=>'data-board="'+n+'/'+(j<0?"-":j)+'"';
+  return `<div class="choice-chart">
+    <div class="row spread"><h3>One initial change · ${size} choices</h3>
+      <div class="row"><button ${data(-1)} aria-pressed="${i<0}">Reference</button>
+        <button ${data(62,63)} aria-pressed="${size===63}">63</button>
+        <button ${data(66,67)} aria-pressed="${size===67}">67</button>
+      </div>
+    </div>
+    <div class="choice-bars" aria-label="Proved first break times">${dates.map((t,j)=>
+      `<button ${data(j)} style="--size:${100*t/dates.at(-1)}%" aria-pressed="${j===i}"
+        aria-label="Choice ${j}, first report at tick ${t}" title="${j} · tick ${t}"></button>`).join("")}</div>
+    <div class="row spread"><span>${i<0?"Protected by trial "+settle:"Choice "+i+" · site "+site}</span>
+      <span>${i<0?"No break, ever":"Proved first break · "+dates[i]}</span></div>
+    <small>Pick a bar to replay a different initial row. Height shows the first break time.</small>
+  </div>`;
+}
+
 export function columnPanel(s){
-  const {site=2,bits}=s.signal.column;
+  const {site=2,bits,lag=11}=s.signal.column;
+  const plot=s.signal.board?boardChart(s.signal.board):"";
   const scope=bits?`<div class="station-scope">
       <div><h3>Fixed camera · site ${site}</h3>
         <small>Time runs down. The purple column stays at site ${site}.</small>
@@ -206,8 +225,8 @@ export function columnPanel(s){
       <div class="station-input"><small></small><div></div><p></p></div>
       <canvas width="592" height="352" role="img"></canvas>
     </div>`:"";
-  return scope+`<div class="column-meter">
-    <div><h3>Site ${site} · local oscillator</h3><small>Compare this cell with itself 11 ticks earlier.</small></div>
+  return plot+scope+`<div class="column-meter">
+    <div><h3>Site ${site} · local oscillator</h3><small>Compare this cell with itself ${lag} ticks earlier.</small></div>
     <div class="column-bits"><span>Previous <b></b></span><span>Now <b></b></span></div>
     <strong data-column-state></strong>
     <div class="beat-scope">
@@ -219,7 +238,7 @@ export function columnPanel(s){
 }
 export function displayColumn(panel,s,t){
   const box=panel.querySelector(".column-meter");
-  const [last,now]=box.querySelectorAll("b"),{first,broken,bits,site=2,pattern="00"}=s.signal.column;
+  const [last,now]=box.querySelectorAll("b"),{first,broken,bits,site=2,pattern="00",lag=11}=s.signal.column;
   const read=i=>bits?bits[i]:s.cell(i,site);
   if(bits)displayScope(panel,s,t);
   last.textContent=t?read(t-1):"–";
@@ -231,16 +250,17 @@ export function displayColumn(panel,s,t){
     const j=stop-offset-10+i;
     return j<0?"·":read(j);
   }).join("");
-  for(const [name,offset] of [["older",11],["newer",0]]){
+  for(const [name,offset] of [["older",lag],["newer",0]]){
     const bits=line(offset);
     const view=box.querySelector("[data-"+name+"]");
     view.innerHTML=bits.slice(0,10)+"<em>"+bits[10]+"</em>";
   }
   box.querySelector("[data-beat]").textContent=hit?
-    "First break · "+(stop-11)+" → "+stop+" · 1 became 0":
-    t<11?"Recording the first cycle":"In sync · ticks "+(t-11)+" and "+t;
+    "First break · "+(stop<lag?"startup":stop-lag)+" → "+stop+" · "+broken.old+" became "+broken.bit:
+    t<lag?"Recording the first cycle":"In sync · ticks "+(t-lag)+" and "+t;
   box.classList.toggle("reported",hit);
   box.querySelector("strong").textContent=hit?"First "+pattern+" at "+first:
+    pattern.startsWith("1")?"Reading "+line(0).slice(-pattern.length):
     pattern==="000"&&t&&!read(t)&&!read(t-1)?"Two zeros":
     now.textContent==="0"?"One zero":"Waiting";
 }
@@ -264,7 +284,23 @@ function displayScope(panel,s,t){
   canvas.setAttribute("aria-label","Site "+site+" from tick "+from+" through "+t+" reads "+bits.slice(from,t+1).join(""));
   scope.querySelector("[data-time-range]").textContent="Ticks "+from+" – "+t;
   let news,title,word,caption;
-  if(s.signal.pocket){
+  if(s.signal.port){
+    const {reads}=s.signal.port,v=reads.findLast(a=>a.t<=t);
+    const effective=t===v.t?v.v:v.operand;
+    title="Sites 21–27 · trial "+v.t/11;
+    word=effective.toString(2).padStart(7,"0").split("").reverse().join("");
+    const accepted=v.gap>0&&effective===v.operand;
+    caption="Operand "+effective+" · "+(effective!==v.operand?"before edit":accepted?"accepted":"wait");
+    const step=s.signal.path?.findLast(e=>e.tick<=t);
+    news=step&&(!s.flip||s.edit[0]>=t)?(step.mark?"Marked read at "+step.tick:
+      step.tape?"Queue "+step.tape+" · slot "+step.slot:"Queue empty"):
+      accepted?"Response from tick "+v.t:"Listening every tick";
+  }else if(s.arrival){
+    title="Site 1 · six most recent bits";
+    word=bits.slice(Math.max(0,t-5),t+1).join("").padStart(6,"·");
+    caption="Listen for 111001";
+    news="Reports so far · "+s.arrival.alarms.filter(a=>a<=t).length;
+  }else if(s.signal.pocket){
     const {log,tick,pin}=s.signal.pocket;
     const v=log.findLast(e=>e.tick<=t);
     const key=s.signal.pocket.key;

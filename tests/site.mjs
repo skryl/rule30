@@ -38,7 +38,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,605);
+  assert.equal(titles.size,631);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -877,6 +877,35 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     const s=replayStorage({mode:"qalias",word});
     assert.equal(s.signal.accepts,word==="01");assert.equal(s.events.at(-1).value,"001");
     assert.equal(s.end,word==="01"?180224:409600);
+  }
+  for(const [word,t] of [["-",null],["0",null],["1",648],["00",null],["01",395],
+      ["10",null],["11",901],["1/1",648],["11/1",901]]){
+    const a=replayStorage({mode:"qtrigger",word});
+    assert.equal(a.signal.column.first,t);
+    assert.equal(a.signal.path.at(-1).mark,t!==null);
+    assert.equal(a.seed.data.length,95);
+    if(a.edit){
+      const b=replayStorage({mode:"qtrigger",word,flip:true});
+      assert.equal(b.signal.first,word==="11/1"?901:null);
+    }
+  }
+  for(const [word,t,f] of [["LATE",1385,null],["LIVE",null,1385],["LIVE/0",null,43],
+      ["LIVE/122",null,1385],["LIVE/1200",null,13243]]){
+    const a=replayStorage({mode:"qfree",word}),b=replayStorage({mode:"qfree",word,flip:true});
+    assert.equal(a.signal.first,t);
+    assert.equal(b.signal.first,f);
+    assert.deepEqual(a.seed,b.seed);
+    assert.equal(a.signal.port.reads[a.edit[0]/11].v^2,b.signal.port.reads.at(a.edit[0]/11).operand);
+  }
+  for(const word of ["0","1","01011","1".repeat(40)])replayStorage({mode:"qfree",word});
+  for(const n of [63,67]){
+    const a=replayStorage({mode:"qchord",word:n+"/-"});
+    assert.equal(a.signal.first,null);
+    for(const i of [0,17,n-1]){
+      const b=replayStorage({mode:"qchord",word:n+"/"+i});
+      assert.equal(b.signal.first,a.signal.board.dates[i]);
+      assert.equal([...a.seed.data].filter((c,k)=>c!==b.seed.data[k]).length,1);
+    }
   }
   for(const word of ["00","01","10","11"])for(const flip of [false,true]){
     const s=replayStorage({mode:"qpocket",word,flip}),fires=(word[1]==="0")!==flip;
@@ -1922,6 +1951,8 @@ for(let k=0;k<8;k++){
 for(let k=0;k<30;k++){
   const s=replayStorage({mode:"mxalarm",word:String(k)});
   assert.equal(s.arrival.first,101+108*k);
+  assert.equal(s.signal.column.first,102+108*k);
+  assert.deepEqual(s.arrival.alarms,Array.from({length:38-k},(_,i)=>102+108*(i+k)));
   assert.deepEqual(s.arrival.hits,Array.from({length:38},(_,i)=>[(i<k?104:101)+108*i,+(i<k)]));
 }
 for(const word of ["00","01","10","11"])for(const state of [0,1])for(const flip of [false,true]){

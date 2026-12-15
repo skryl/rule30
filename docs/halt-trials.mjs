@@ -16,12 +16,15 @@ function observe(sim,site,pattern){
   return found;
 }
 const plate=(0x616731d99ced277392fc8e7f03e9c0c217n).toString(2).padStart(137,"0");
-function direct(w,pad){
+export function runwayBits(w){
   const a=w[0]==="1",b=w[1]!=="0";
   let x=0x1e5f68ec78n^(a?1n<<32n:0n)^(b?0n:1n<<(a?24n:21n));
   if(w.length<2)x^=512n;
   if(!w)x^=1024n;
-  return row(little(0xaa9c7f2a,32)+little(pad,10)+little(x,37),0,plate);
+  return x;
+}
+function direct(w,pad){
+  return row(little(0xaa9c7f2a,32)+little(pad,10)+little(runwayBits(w),37),0,plate);
 }
 function choose(d,options){
   if(d&&!options[Number(d)])throw Error("Choose a diagnostic available for this tape.");

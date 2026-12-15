@@ -120,6 +120,20 @@ def expected(mode, word, state):
         initial = int(q.header[::-1], 2) << 512
         raw = evolve(initial, q.P*launch(0, word)+1)
         return Row(f"{raw:0{512+len(q.header)}b}"[::-1], -512)
+    if mode == "qtrigger":
+        from quick_stop_queue import encode
+        return encode(word.split("/")[0].replace("-", ""))
+    if mode == "qfree":
+        from quick_stop_free import encode, install, SEED
+        if word == "LATE":
+            return install()
+        if word.startswith("LIVE"):
+            return install(SEED)
+        return encode(word)
+    if mode == "qchord":
+        from quick_stop_chord import board, install
+        n, i = word.split("/")
+        return install(board(int(n)).initial(None if i == "-" else int(i)))
     if mode == "qpocket":
         from forward_loom_pocket import install
         return install(word).row
@@ -462,7 +476,7 @@ def expected(mode, word, state):
             west = mixer.left_finite([names[c] for c in ops], end+601)
         else:
             bits = word
-            end = 4097 if mode=="mxalarm" else 30+108*6
+            end = 4098 if mode=="mxalarm" else 30+108*6
             west = mixer.left_cycle(["sample","emit"], end+601)
         if mode == "mxalarm":
             from quick_arrival import SITES

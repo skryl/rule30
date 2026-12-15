@@ -110,7 +110,7 @@ export function mixer(p){
 
 export function arrival(p){
   if(!/^(?:0|[12]?\d)$/.test(p.word))throw Error("Choose a first alarm slot from 0 through 29.");
-  const k=+p.word,site=data.sites[k],end=4097;
+  const k=+p.word,site=data.sites[k],end=4098;
   const word=BigInt(data.arrival)^(site?1n<<BigInt(site-1):0n);
   const seed=initial(cycle(end+601),word),sim=packedOrbit(seed,end,-520,1500);
   const hits=reports(sim),first=hits.find(([,v])=>!v)[0];
@@ -130,6 +130,20 @@ export function arrival(p){
       "Exactly 108 ticks have elapsed since the previous 00001.","Detector");
     steps.push({t,after:tick,result:1-v,tag:"Slot "+i,reads:[[t+19,"Sample "+u],[tick,"Sites 1–5 · "+report[v]]]});
   }
-  return finish(sim,p,events,{span:96,arrival:{hits,first,site},
+  // The listener runs without seeing the slot, the input or the five-cell readout.
+  const bits=new Uint8Array(end+1),alarms=[];
+  let recent=0;
+  for(let t=0;t<=end;t++){
+    bits[t]=sim.cell(t,1);
+    recent=(2*recent+bits[t])&63;
+    if(t>=5&&recent===57)alarms.push(t);
+  }
+  check(alarms.length===38-k&&alarms.every((t,j)=>t===first+1+108*j));
+  const tick=alarms[0],old=tick<108?0:bits[tick-108];
+  check(old===0&&bits[tick]===1);
+  const column={bits,first:tick,site:1,lag:108,pattern:"111001",broken:{tick,old,bit:bits[tick]}};
+  put(end,1,1,[0],"Heard","Another 111001 at site 1",
+    "The same column reports a high one tick after every 00001 at sites 1 through 5.","Clock");
+  return finish(sim,p,events,{span:96,arrival:{hits,first,site,alarms},signal:{column},
     schedule:["Has the alarm fired?",steps,"Each tile shows whether 00001 has occurred by that slot. The observer checks every tick, including those between slots."]});
 }

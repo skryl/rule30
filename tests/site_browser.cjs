@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),18);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,291);
+    assert.equal(count,294);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -112,7 +112,7 @@ async function run() {
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),210);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),213);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -472,7 +472,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),210);
+    assert.equal(await page.locator("#c-mode option").count(),213);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -500,6 +500,22 @@ async function run() {
     await setTick(1671969);await at("#c-action","A real marked one");
     await page.fill("#c-word","-");await click("#c-run");await setTick(97);
     await at("#c-action","A false alarm");
+    await selectProgram("qtrigger",648,"1");
+    await at("[data-column-state]","First 11101 at 648");
+    await click("#c-flip");await setTick(648);await at("#c-value","0");
+    await at("[data-column-state]","Reading 11100");
+    await selectProgram("qfree",1385,"1");
+    await at("[data-column-state]","First 11101 at 1385");
+    await page.fill("#c-word","LIVE/123");await click("#c-run");await setTick(1385);
+    await at("[data-column-state]","Reading 11100");
+    await click("#c-flip");await setTick(1385);await at("[data-column-state]","First 11101 at 1385");
+    await selectProgram("qchord",11098,"1");
+    await at("[data-column-state]","First 11101 at 11098");
+    await click('[data-board="67/0"]');await time(32);
+    await at("[data-column-state]","First 11101 at 32");
+    await click('[data-board="63/62"]');await time(10350);
+    await at("[data-column-state]","First 11101 at 10350");
+    await click('[data-board="63/-"]');assert.equal(await page.inputValue("#c-word"),"63/-");
     await selectProgram("qpocket",3272,"0");
     await at("[data-clock-news]","Queue 1 · last test at site 32402");
     await setTick(69592);
@@ -703,6 +719,8 @@ async function run() {
     await page.fill("#c-word","E/100");await click("#c-run");await setTick(50);await at("#c-value","11000");
     await selectProgram("mxloop",84,"00");await click("#c-flip");await time(84);await at("#c-value","11");
     await selectProgram("mxalarm",3233,"00001");await at(".round-clock","Step 30 / 38");
+    await setTick(3234);await at("[data-column-state]","First 111001 at 3234");
+    await setTick(3342);await at("[data-clock-news]","Reports so far · 2 · Break at 3234");
     await page.fill("#c-word","28");await click("#c-run");await setTick(3125);await at("#c-value","00001");
     for(const [mode,t,normal,flipped] of [
       ["fresh",281,"0101","0011"],["couple",468,"10","01"],["boundary",314,"1","0"],["echo",92,"10","11"],

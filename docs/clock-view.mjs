@@ -32,7 +32,7 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
-  "Stationary oscillators":["qpocket","qstop"],
+  "Stationary oscillators":["qtrigger","qfree","qchord","qpocket","qstop"],
   "Generated inputs and repeated tests":["qmatch","qislands","qspruce"],
   "External reading and physical alarms":["qreader","qalias","qpanel","qcut","qgrove"],
   "Queue and Bell signals":["qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut"],
@@ -259,7 +259,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
     $("#c-live").hidden=!s.renew&&!s.listener&&!s.passes&&!rounds.has(s.mode)&&!s.quad&&!s.duet&&!s.writing&&!s.scanner&&!s.minus&&!s.meeting&&!s.digits&&!s.route&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
     $("#c-live").innerHTML=$("#c-live").hidden?"":livePanel(s);
-    $(".bench",main).classList.toggle("long-input",["qpocket","qstop","qmatch","qislands","qspruce","qreader","qalias","qpanel","qcut","qgrove","qduet","qmast","qrunway","qendless","qcanopy","qrestore","qfork","racorn","bwell","bchain2","rpair","qgrow","qlane","qretry","qseed","qspan","qfront","rdrum","rlive","btwist","btorch","qecho","qdock","qbeat","qgap","bocto","bquint","rrail","qcompare","qsplit","qpace","qdirect","qchild","qsync","qsum","qthree","bglimpse","bselect","bpair","balances","deck","glider","seam","mxprogram","ribbon","quadops","dfa","duetgates","duetloop","write","scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
+    $(".bench",main).classList.toggle("long-input",["qtrigger","qfree","qchord","qpocket","qstop","qmatch","qislands","qspruce","qreader","qalias","qpanel","qcut","qgrove","qduet","qmast","qrunway","qendless","qcanopy","qrestore","qfork","racorn","bwell","bchain2","rpair","qgrow","qlane","qretry","qseed","qspan","qfront","rdrum","rlive","btwist","btorch","qecho","qdock","qbeat","qgap","bocto","bquint","rrail","qcompare","qsplit","qpace","qdirect","qchild","qsync","qsum","qthree","bglimpse","bselect","bpair","balances","deck","glider","seam","mxprogram","ribbon","quadops","dfa","duetgates","duetloop","write","scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
     $("#c-scans").hidden=!s.scans;
     $(".clock-tape",main).hidden=!!s.scans||!!s.passes;
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");
@@ -390,6 +390,17 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       word[i]=word[i]==="1"?"0":"1";
       load({mode:"scanner",word:word.join("")},player.tick);
       $("#c-live").querySelector('[data-goal="'+i+'"]')?.focus({preventScroll:true});
+      return;
+    }
+    const target=e.target.closest("[data-board]");
+    if(target){
+      const word=target.dataset.board;
+      load({mode:"qchord",word},0);
+      if(!$("#c-error").textContent){
+        player.seek(player.sim.comparison);
+        history.replaceState(null,"",link());
+        $("#c-live").querySelector('[data-board="'+word+'"]')?.focus({preventScroll:true});
+      }
       return;
     }
     const route=e.target.closest("[data-route]");

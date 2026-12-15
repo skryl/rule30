@@ -32,6 +32,27 @@ the queue keeps being rewritten and the same column repeats forever.
 four two-bit inputs. The simulator shows a finite stretch of each orbit.
 The initialization still makes room for specific test times.
 
+**[Follow a new bit to site 3](https://rule30.computer/#circuits?demo=growth&mode=qtrigger&t=98).**
+In a different [three-slot program](QUICK_STOP_QUEUE.md), a 1 in
+the second slot is the target. On input `1`, site 86 starts a write.
+The new bit is read at site 176 at tick 98. An extra high completes
+[`11101` at site 3](https://rule30.computer/#circuits?demo=growth&mode=qtrigger&t=648)
+at tick 648. Flip just the new bit in a diagnostic copy and the
+original rhythm lasts forever. The proof covers all seven inputs of
+length at most two. On `11` the later marked read lies outside the
+past light cone of the alarm. The earlier input matters there.
+
+**[Test an oscillator that stays ready](https://rule30.computer/#circuits?demo=growth&mode=qfree&word=LIVE%2F1200&t=13200).**
+This [receiver](QUICK_STOP_FREE.md) tests seven live cells every
+eleven ticks. On `LIVE` it can wait forever. A single diagnostic
+change on **any** trial triggers a break. On
+[`LATE`](https://rule30.computer/#circuits?demo=growth&mode=qfree&t=1385)
+the row triggers it on its own after 123 misses. Or
+[pick a bar](https://rule30.computer/#circuits?demo=growth&mode=qchord&t=11098)
+to select one of [67 first-break times](QUICK_STOP_CHORD.md) by changing
+one starting cell. What remains is to make an arbitrary tag program
+drive the receiver when it halts.
+
 **[Break a clock permanently](https://rule30.computer/#circuits?demo=growth&mode=qstop&t=1009).**
 A different [six-slot program](QUICK_STOP.md) copies its flags before
 testing them. The first positive flag breaks the rhythm at site 5.

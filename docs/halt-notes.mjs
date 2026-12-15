@@ -1,3 +1,4 @@
+import * as autonomous from "./halt-autonomous-notes.mjs";
 import * as oscillators from "./halt-oscillator-notes.mjs";
 import * as feedback from "./halt-feedback-notes.mjs";
 import * as reading from "./halt-reading-notes.mjs";
@@ -8,10 +9,10 @@ import * as canals from "./halt-canal-notes.mjs";
 import * as registers from "./halt-register-notes.mjs";
 import * as live from "./halt-live-notes.mjs";
 import {titles,notes,steps,results} from "./halt-line-notes.mjs";
-export const haltRevision="7ff09fef32d13e2dd64491b251141ec188f29ec7";
+export const haltRevision="1ddbd65d316e8431c57313876118b87ebbb4a025";
 
 export const haltTitles={
-  ...oscillators.titles, ...feedback.titles, ...reading.titles, ...trials.titles, ...receivers.titles, ...contacts.titles, ...canals.titles, ...registers.titles, ...live.titles, ...titles,
+  ...autonomous.titles, ...oscillators.titles, ...feedback.titles, ...reading.titles, ...trials.titles, ...receivers.titles, ...contacts.titles, ...canals.titles, ...registers.titles, ...live.titles, ...titles,
   qtwin:["Can either bit trigger a report?",
     "Two independently chosen letters survive a series of writes. A one in either position makes a new symbol that can set off a nine-cell alarm.",
     "Enter the number of prior appends and two bits. Try 2/10, 2/01 and 2/00. Use counts from 0 to 20."],
@@ -45,7 +46,7 @@ export const haltTitles={
 };
 
 export const haltNotes={
-  ...oscillators.notes, ...feedback.notes, ...reading.notes, ...trials.notes, ...receivers.notes, ...contacts.notes, ...canals.notes, ...registers.notes, ...live.notes, ...notes,
+  ...autonomous.notes, ...oscillators.notes, ...feedback.notes, ...reading.notes, ...trials.notes, ...receivers.notes, ...contacts.notes, ...canals.notes, ...registers.notes, ...live.notes, ...notes,
   batch:["What is prepared in advance?",
     "During the first pass of the six-command table, every one in a field appends 100. A separator writes 010 and an end marker writes 001. This leaves a queue of records containing the counts.",
     "Read a record with counts m and n. Equal parities generate a new record with both counts divided by two, rounded down. Different parities mark the final bit. The two low digits meet at sites −1 and 2 and the XOR appears at site 2.",
@@ -100,7 +101,7 @@ export const haltNotes={
 
 export function haltTimeline(s,link){
   const list={
-    ...oscillators.steps, ...feedback.steps, ...reading.steps, ...trials.steps, ...receivers.steps, ...contacts.steps, ...canals.steps, ...registers.steps, ...live.steps, ...steps,
+    ...autonomous.steps, ...oscillators.steps, ...feedback.steps, ...reading.steps, ...trials.steps, ...receivers.steps, ...contacts.steps, ...canals.steps, ...registers.steps, ...live.steps, ...steps,
     qtwin:[["2/10",1560,"First fresh one","Write"],["2/10",11250,"Left input alone","Alarm"],["2/01",9110,"Right input alone","Alarm"],
       ["2/11",14230,"Both inputs","Alarm"],["2/00",2750,"No write","Quiet"]],
     brelay:[["11111",1184,"Step 13","Early"],["00111",1470,"Step 16","Alarm"],["01011",1756,"Step 19","Alarm"],
@@ -129,7 +130,7 @@ export function haltTimeline(s,link){
 
 const run=(mode,t,word="")=>"circuits?demo=growth&mode="+mode+"&t="+t+(word?"&word="+encodeURIComponent(word):"");
 export const haltResults=[
-  ...oscillators.results(haltRevision,run), ...feedback.results(haltRevision,run), ...reading.results(haltRevision,run), ...trials.results(haltRevision,run), ...receivers.results(haltRevision,run), ...contacts.results(haltRevision,run), ...canals.results(haltRevision,run), ...registers.results(haltRevision,run), ...live.results(haltRevision,run), ...results(haltRevision,run),
+  ...autonomous.results(haltRevision,run), ...oscillators.results(haltRevision,run), ...feedback.results(haltRevision,run), ...reading.results(haltRevision,run), ...trials.results(haltRevision,run), ...receivers.results(haltRevision,run), ...contacts.results(haltRevision,run), ...canals.results(haltRevision,run), ...registers.results(haltRevision,run), ...live.results(haltRevision,run), ...results(haltRevision,run),
   ["How late can the first report be?",[
     ["A pair of independent source letters","One stationary test recognizes a generated one after either of two original letters caused a write, even when the source positions are arbitrarily far apart.",["WatchHeadTwinVerdict","Twin.truth",haltRevision,93],run("qtwin",11250)],
     ["One changed write suppresses each positive","At the end of the prepared prefix change only the first new one. On all three positive inputs the nine-cell alarm stays silent forever.",["WatchHeadTwinVerdict","Twin.transmitted",haltRevision,100],run("qtwin",1560)],
