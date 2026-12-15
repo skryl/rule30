@@ -1253,6 +1253,73 @@ audit_batch {
 #print axioms Two.RelayScale.pulse
 #print axioms Two.RelayScale.classification
 }
+
+audit_batch {
+#print axioms Two.Six.Chain.Block.run
+#print axioms Two.Six.Chain.Block.data
+#print axioms Two.Six.Chain.disjoint
+#print axioms Two.Six.Chain.Ready.block
+#print axioms Two.Six.Chain.Ready.selected
+#print axioms Two.Six.Chain.Ready.physical
+#print axioms Two.Six.Chain.Ready.choice
+#print axioms Two.Six.Chain.compiled
+#print axioms Two.Six.Chain.support
+#print axioms Two.Six.Chain.independent
+#print axioms Two.Six.Chain.launch
+#print axioms Two.Six.Chain.lower
+#print axioms Two.Six.Chain.ready
+#print axioms Two.Six.Chain.Ready.redirect
+#print axioms Two.Six.Chain.Ready.other
+#print axioms Two.Six.Chain.inverse
+#print axioms Two.Six.Chain.fields
+#print axioms Two.Six.Chain.chosen
+#print axioms Two.Six.Chain.timing
+#print axioms Two.Six.Chain.finite
+#print axioms Two.Six.Chain.physical
+#print axioms Two.Six.Chain.ordinary
+#print axioms Two.Six.Chain.one
+#print axioms Two.Six.Chain.forced
+#print axioms Two.Six.Chain.Shows.result
+#print axioms Two.Six.Chain.instruction
+#print axioms Two.Six.Chain.change
+#print axioms Two.Six.Chain.rounds
+#print axioms Two.Six.Chain.equivalent
+#print axioms Two.Six.Chain.Ready.suffix
+#print axioms Two.Six.Chain.Ready.intervene
+#print axioms Two.Six.Chain.sole
+#print axioms Two.Six.Chain.handoff
+#print axioms Two.Six.Chain.redirect
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Stage.run
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Train.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.compile.train
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.start.compare
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Ready.restore
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Ready.launch
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Tape.sample
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.machine.run
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.unrestricted
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.firstReturn
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Train.intervene
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.period.bound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.detector
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Beacon.shape
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Beacon.first_light
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Beacon.gate
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Beacon.forced
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Beacon.reach
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Beacon.switch
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Beacon.equivalent
+#print axioms Two.Grid.Mirror.family
+#print axioms Two.Grid.Mirror.report
+#print axioms Two.Grid.Mirror.returns
+#print axioms Two.Grid.Mirror.Visit.orbit
+#print axioms Two.Grid.Mirror.Position.advance
+#print axioms Two.Grid.Mirror.Column.read
+#print axioms Two.Grid.Mirror.Column.aligned
+#print axioms Two.Grid.Mirror.Column.complete
+#print axioms Two.Grid.Mirror.Column.report
+#print axioms Two.Grid.Mirror.Column.bounded
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

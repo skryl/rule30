@@ -15,6 +15,9 @@ This circuit takes one step. Repeating it still requires external
 copying into a new circuit. The halt bit is sampled at tick 8.
 A fixed all-tick detector for an arbitrary program remains open.
 
+The [serial version](TWO_SIX_CHAIN.md) uses just one physical decision
+for the entire instruction. It emits one bit every eight ticks.
+
 ## Layout
 
 For M labels and n [base-six digits](TWO_SIX.md) there are

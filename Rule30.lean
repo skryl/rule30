@@ -89,6 +89,10 @@ import Rule30.DoubleTapeBytePair
 import Rule30.DoubleRelayScale
 import Rule30.DoubleTapeByteLatch
 import Rule30.CompassGrowthCounterTimerProgram
+import Rule30.TwoSixChainSwitch
+import Rule30.DoubleTapeCascadeSize
+import Rule30.CompassGrowthCounterBeaconClock
+import Rule30.DoubleLiveRouteMirrorColumn
 -- End noncyclic research
 
 import Rule30.Cascade

@@ -38,10 +38,18 @@ the next label, all register digits and a sampled destination-halt
 bit. Each output has its own physical copy of the decision. The
 remaining task is to produce the next installation autonomously.
 
+[One decision can instead control the whole instruction](TWO_SIX_CHAIN.md).
+A single physical test at tick one selects every output in an
+arbitrarily long stream. Its destination-halt bit reaches site 0
+on tick 17. Earlier high bits still require timing qualification.
+
 ## What works
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
+| [Single-column grid](DOUBLE_LIVE_MIRROR.md) | The trace of site 1 and the label count give all labels, zero tests and sampled results through any finite horizon. | The observer counts intervals. Installation still uses the horizon. |
+| [Sparse alarm](COMPASS_GROWTH_COUNTER_BEACON.md) | The first test in a stored program has a stationary deadline. First light measures the selected register. | Only the first decision has this deadline. |
+| [Unbounded borrow](DOUBLE_TAPE_CASCADE.md) | A geometric zero launches a physical borrow across an arbitrarily long base-four operand. | The final altered operand has no proved automatic reload. |
 | [Base-six history](TWO_SIX_LOG.md) | One program-independent Boolean function of the current support detects halting for every table. No clock or earlier samples are supplied. | The observer can inspect an unbounded history and replay a candidate root. |
 | [Finite instruction grid](DOUBLE_LIVE_GRID.md) | Every table and input through any prescribed horizon with a local return rule. Its radius depends only on the label count. | The installation and lag table depend on the horizon. |
 | [Programmable handoff](COMPASS_GROWTH_COUNTER_DELAY.md) | A single input site can delay a chosen handoff without changing any decoded instruction. | The stationary timer is supplied in the input. |

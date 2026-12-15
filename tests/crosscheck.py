@@ -452,6 +452,46 @@ if lean.stdout.splitlines() != expected:
     raise AssertionError("selected Rule 30 instruction, branch flag or output bit disagrees")
 print("Lean and Python agree on all inputs, decision copies and results of 7 physical instructions")
 
+# Check all serial pairs and compare those with raw Rule 30 samples of the
+# separately implemented triangular loader. Neither implementation reads the
+# test to choose which pairs to prepare.
+import two_six_chain as chain
+
+chain_source = r"""
+import Rule30.TwoSixChainSwitch
+open Rule30 Rule30.Two
+def p : Ray.Table 3 := fun q =>
+  match q.val with
+  | 0 => .decX 1 2
+  | 1 => .incY 0
+  | 2 => .decY 3 3
+  | _ => .halt
+def init : Ray.State 3 := ⟨0,2,1⟩
+def rowAt (i : Nat) : String :=
+  let v := iterateSource (Six.Finite.step p) (Six.Finite.initial init) i
+  let j : Six.Cell.Job 3 := ⟨p,v.1,v.2⟩
+  let emit := fun k =>
+    let pair := Six.Chain.bus j k
+    s!"{Six.Chain.word pair}/{(Six.Chain.pick pair j.answer).toNat}"
+  String.intercalate " " ((List.range (Six.Chain.size j)).map emit)
+#eval IO.println (String.intercalate "\n" ((List.range 7).map rowAt))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=chain_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+record = six.initial(EXAMPLE, RayState(0, 2, 1))
+rows = []
+for k in range(7):
+    bits, n = chain.install(EXAMPLE, record)
+    trace = tuple(chain.stream(bits, n))
+    rows.append(" ".join(f"{chain.word(*pair)}/{b}" for pair, b in
+                         zip(chain.bus(EXAMPLE, record), trace, strict=True)))
+    record = chain.decode(trace, len(EXAMPLE))[1:]
+if lean.stdout.splitlines() != rows:
+    raise AssertionError("serial decision wiring or physical output disagrees")
+print("Lean and Python agree on 7 serial buses and all their selected bits")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""
