@@ -601,3 +601,5 @@ import Rule30.ForwardLoomHistoryStrip
 import Rule30.CompassBellApertureSevenAnchorOrder
 import Rule30.HiddenTileBufferDigits
 import Rule30.ForwardLoomHistoryMinimum
+import Rule30.CompassQueueFlareRejoinAlarm
+import Rule30.CompassBellApertureSevenReviseControl
