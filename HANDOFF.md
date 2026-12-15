@@ -41,7 +41,9 @@ after the full proof succeeds.
 a second-generation mark to the fixed pair at sites 0 and 1. The
 [complete replay](WATCH_HEAD_CANAL_LANE_FULL.md) first finds 01
 at tick 8297001 on `10`. Lean proves perpetual silence on `00` and
-after either of the two late vetoes. The positive and negative
+after either of the two late vetoes. At minimum period it also
+proves [silence after changing any of three earlier
+contacts](WATCH_HEAD_CANAL_LANE_EARLY.md). The positive and negative
 installations differ at the last cell, separate from the initial
 head. One candidate time is prepared. The next goal is to let
 generated data choose the launch from an unbounded sequence.
@@ -67,11 +69,11 @@ derive new candidate times from generated letters in the orbit.
 | Track | What to build on | Next test |
 | --- | --- | --- |
 | Queue Sentry | [Seed](WATCH_HEAD_CANAL_DOCK_SEED.md) gives two generations at one alarm and a false positive on `000`. [Frontier](WATCH_HEAD_CANAL_FRONTIER.md) proves the sharp 41-site propagation limit. | Seek a qualified launch after repeated trials and a long westward return. |
-| Queue Flare | [Span](COMPASS_QUEUE_FLARE_SPAN.md) connects one literal input change, a generated mark and an arbitrarily distant receiver. [Coast](COMPASS_QUEUE_FLARE_COAST.md) bounds cold relays. | Convert the delayed false positive after a diagnostic veto into permanent silence without inverse preparation. |
+| Queue Flare | [Retry](COMPASS_QUEUE_FLARE_RETRY.md) handles an original miss and a generated mark on the same phase without inverse preparation. [Span](COMPASS_QUEUE_FLARE_SPAN.md) connects one literal input change, a generated mark and an arbitrarily distant receiver. [Coast](COMPASS_QUEUE_FLARE_COAST.md) bounds cold relays. | Convert the delayed false positive after a diagnostic veto into permanent silence without inverse preparation. |
 | Bell Crest | [Fold](COMPASS_BELL_CREST_FOLD.md) recomputes successive digits of unbounded unary pairs on a live eight-phase table. A one-cell cancellation preserves the next test. [Train](COMPASS_BELL_CREST_TRAIN.md) limits every simulated command to 1–1020 ticks and preserves the donor-head test. | Derive the first candidate time from the computation itself. |
-| Bell Aperture | [Twist](COMPASS_BELL_SEVEN_TWIST.md) executes all four unary operations on a regenerated bit at 280 ticks each. | Find a recurring supply of commands beyond the finite installation. |
-| Loom | [Rigidity](FORWARD_LOOM_RIGIDITY.md) excludes a higher Queue tap on three exact periodic carriers. [Escort](FORWARD_LOOM_ESCORT.md) handles one scheduled test. | Find a less constrained carrier and qualify repeated tests. |
-| Periodic tiles | [Drum](HIDDEN_TILE_DRUM.md) can wait indefinitely for a local release. [Generated Queue heads](HIDDEN_TILE_DRUM_QUEUE.md) need a [long relay](HIDDEN_TILE_DRUM_DELAY.md) into its waiting edge. | Couple it via a displaced ray and keep the western side cold until release. |
+| Bell Aperture | [Ripple](COMPASS_BELL_SEVEN_RIPPLE.md) follows a one-cell change of the computed state through the remaining program. [Twist](COMPASS_BELL_SEVEN_TWIST.md) executes all four unary operations on a regenerated bit at 280 ticks each. | Find a recurring supply of commands beyond the finite installation. |
+| Loom | [Balance](FORWARD_LOOM_BALANCE.md) physically tests inequality of a score and a threshold. [Rigidity](FORWARD_LOOM_RIGIDITY.md) excludes a higher Queue tap on three exact periodic carriers. [Escort](FORWARD_LOOM_ESCORT.md) handles one scheduled test. | Find a less constrained carrier and qualify repeated tests. |
+| Periodic tiles | [Drum](HIDDEN_TILE_DRUM_FULL.md) responds to every first unmasked difference after nine protected cells. [Generated Queue heads](HIDDEN_TILE_DRUM_QUEUE.md) need a [long relay](HIDDEN_TILE_DRUM_DELAY.md) into its waiting edge. | Couple it via a displaced ray and keep the western side cold until release. |
 
 The [live examples](README.md#which-bits-actually-cause-an-alarm)
 distinguish time of decision from time of arrival. The baseline
