@@ -1071,3 +1071,7 @@ import Rule30.ForwardLoomCadenceSimulation
 import Rule30.CompassBellCrestTempoFieldCarryScan
 import Rule30.WatchHeadCanalDualResult
 import Rule30.HiddenTileOakAlarm
+import Rule30.ForwardLoomPivotSimulation
+import Rule30.CompassBellApertureSevenSoundBatch
+import Rule30.ForwardLoomPocketEdit
+import Rule30.HiddenTileOakTriple

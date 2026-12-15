@@ -58,8 +58,9 @@ also allows the last wave to continue on stock forever.
 This construction supports unbounded preset delays and a recurrent
 one-bit selector. For ultimately repeating menus, [the encoding
 theorem](Rule30/HiddenTileOakCode.lean) supplies a periodic exterior
-which may depend on the menu. A common background for a finite
-choice of cards requires another argument. The response reports
+which may depend on the menu. The [finite menu construction](HIDDEN_TILE_OAK.md)
+now uses one fixed period-101 west and blank east across all
+delays and all parity inputs. The response reports
 occupancy of a job. Relating that event to an unbounded tag
 computation with unknown halt time remains open.
 
