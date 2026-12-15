@@ -23262,3 +23262,129 @@ audit_batch {
 #print axioms Watched.Control.Seven.Edge.enlarges
 #print axioms Watched.Control.Seven.Edge.program
 }
+
+audit_batch {
+#print axioms HiddenTile.Curtain.fires
+#print axioms HiddenTile.Curtain.narrow
+#print axioms HiddenTile.Curtain.offsets
+#print axioms HiddenTile.Curtain.noRepeat
+#print axioms HiddenTile.Curtain.belt
+#print axioms HiddenTile.Curtain.modeled
+#print axioms HiddenTile.Curtain.arrived
+#print axioms HiddenTile.Curtain.reached
+#print axioms HiddenTile.Curtain.Track.equal
+#print axioms HiddenTile.Curtain.Track.different
+#print axioms HiddenTile.Curtain.tested
+#print axioms HiddenTile.Curtain.transfer
+#print axioms HiddenTile.Curtain.conflict
+#print axioms HiddenTile.Curtain.choose
+#print axioms HiddenTile.Curtain.printed
+#print axioms HiddenTile.Curtain.Printed.hot
+#print axioms HiddenTile.Curtain.trim
+#print axioms HiddenTile.Curtain.Printed.trim
+#print axioms HiddenTile.Curtain.prefixEq
+#print axioms HiddenTile.Curtain.connector
+#print axioms HiddenTile.Curtain.Printed.bitAt
+#print axioms HiddenTile.Curtain.shared
+#print axioms HiddenTile.Curtain.apart
+#print axioms HiddenTile.Curtain.Printed.congr
+#print axioms HiddenTile.Curtain.start
+#print axioms HiddenTile.Curtain.valid
+#print axioms HiddenTile.Curtain.ahead
+#print axioms HiddenTile.Curtain.preferred
+#print axioms HiddenTile.Curtain.next
+#print axioms HiddenTile.Curtain.guarded
+#print axioms HiddenTile.Curtain.pairs
+#print axioms HiddenTile.Curtain.padded
+#print axioms HiddenTile.Curtain.silent
+#print axioms HiddenTile.Curtain.shape
+#print axioms HiddenTile.Curtain.layout
+#print axioms HiddenTile.Curtain.covered
+#print axioms HiddenTile.Curtain.alarm
+#print axioms HiddenTile.Curtain.Linked.hit
+#print axioms HiddenTile.Curtain.slice
+#print axioms HiddenTile.Curtain.Linked.low
+#print axioms HiddenTile.Curtain.Linked.shield
+#print axioms HiddenTile.Curtain.Linked.before
+#print axioms HiddenTile.Curtain.quiet
+#print axioms HiddenTile.Curtain.Ready.high
+#print axioms HiddenTile.Curtain.Ready.enter
+#print axioms HiddenTile.Curtain.Ready.bar
+#print axioms HiddenTile.Curtain.Ready.track
+#print axioms HiddenTile.Curtain.Ready.restart
+#print axioms HiddenTile.Curtain.Ready.hold
+#print axioms HiddenTile.Curtain.validChain
+#print axioms HiddenTile.Curtain.ready
+#print axioms HiddenTile.Curtain.idle
+#print axioms HiddenTile.Curtain.blank
+#print axioms HiddenTile.Curtain.source
+#print axioms HiddenTile.Curtain.west
+#print axioms HiddenTile.Curtain.initial
+#print axioms HiddenTile.Curtain.correct
+#print axioms HiddenTile.Curtain.counts
+#print axioms HiddenTile.Curtain.either
+#print axioms HiddenTile.Curtain.any
+#print axioms HiddenTile.Curtain.detects
+#print axioms HiddenTile.Curtain.cost
+#print axioms HiddenTile.Curtain.space
+}
+
+audit_batch {
+#print axioms HiddenTile.Curtain.Linked.early
+#print axioms HiddenTile.Curtain.resume
+#print axioms HiddenTile.Curtain.reading
+#print axioms HiddenTile.Curtain.firstReport
+#print axioms HiddenTile.Curtain.deadline
+#print axioms HiddenTile.Curtain.firstExists
+#print axioms HiddenTile.Curtain.finite
+#print axioms HiddenTile.Curtain.reach
+#print axioms HiddenTile.Curtain.inner
+#print axioms HiddenTile.Curtain.outer
+#print axioms HiddenTile.Curtain.middleData
+#print axioms HiddenTile.Curtain.Linked.data
+#print axioms HiddenTile.Curtain.places
+#print axioms HiddenTile.Curtain.Ready.packet
+#print axioms HiddenTile.Curtain.topData
+#print axioms HiddenTile.Curtain.cap
+#print axioms HiddenTile.Curtain.replace
+#print axioms HiddenTile.Curtain.exposed
+#print axioms HiddenTile.Curtain.exterior
+#print axioms HiddenTile.Curtain.east
+#print axioms HiddenTile.Curtain.independent
+}
+
+audit_batch {
+#print axioms CTS.lastStep
+#print axioms CTS.lengthAfter
+#print axioms CTS.frontierMono
+#print axioms CTS.later
+#print axioms CTS.firstPass
+#print axioms CTS.offset
+#print axioms CTS.horizonMono
+#print axioms SparseTag.nextPass
+#print axioms SparseTag.beginning
+#print axioms SparseTag.wholePass
+#print axioms SparseTag.bookPasses
+#print axioms SparseTag.coveredBook
+#print axioms SparseTag.cutPasses
+#print axioms SparseTag.latter
+#print axioms SparseTag.logarithmic
+#print axioms SparseTag.boundary
+#print axioms SparseTag.away
+#print axioms SparseTag.depthBound
+}
+
+audit_batch {
+#print axioms SparseTag.Shared.budget
+#print axioms SparseTag.Shared.extent
+#print axioms SparseTag.Shared.width
+#print axioms SparseTag.Shared.tally
+#print axioms SparseTag.Shared.first
+#print axioms SparseTag.Shared.answer
+#print axioms SparseTag.Shared.tailSize
+#print axioms SparseTag.Shared.cost
+#print axioms SparseTag.Linear.correct
+#print axioms SparseTag.Linear.total
+#print axioms SparseTag.Linear.space
+#print axioms SparseTag.Linear.nonregular
+}

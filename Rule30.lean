@@ -551,3 +551,7 @@ import Rule30.CompassQueueFlareGrowthTerminalLive
 import Rule30.ForwardLoomFeedTrial
 import Rule30.CompassBellCrestPotentialSize
 import Rule30.CompassBellApertureSevenChallenge
+import Rule30.HiddenTileCurtainSigns
+import Rule30.HiddenTileCurtainPacket
+import Rule30.SparseTagHorizon
+import Rule30.SparseTagJob

@@ -18,6 +18,32 @@ at the moving right edge. Its passive reader recovers every live
 source frame by computing the passes externally. The physical
 detector is still independent of all reader calculations.
 
+A [linear-space installation](Rule30/SparseTagLinear.lean) sends
+each sign field and its complement through a [chain of physical
+comparisons](HIDDEN_TILE_CURTAIN.md). A fixed 171-cell detector
+reports exactly the same language on every tape. The finite patch
+has length at most 220519 + 880000n. The installer never counts
+the signs or expands ordered pairs. It prepares later fields by
+inverting through the earlier stages. The stages load themselves
+on one orbit.
+
+## How long can the source take to report?
+
+For a nonempty input of length n, a first mark must occur in the
+first **⌊log₂ n⌋ + 3 complete passes** if it occurs at all.
+A pass consumes the whole current tape once. The initial scan and
+the prefix up to the first record boundary cost at most two passes
+together. Each further silent round halves every signed rank. A
+nonzero one has absolute value at most n. The empty input never reports.
+
+The [pass bound](Rule30/SparseTagHorizon.lean) uses a general
+[boundary lemma](Rule30/Plan/Horizon.lean). Starting a whole pass
+at an earlier command can only move its end earlier, since each
+command removes at most one bit. Thus the alignment prefix can be
+charged as one full pass even if its end cuts across the natural
+generations. Physical ticks have a different timing formula in
+each installation.
+
 ## Run the table
 
 Read one bit at a time starting at phase 0. Consume the bit, append
