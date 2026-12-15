@@ -699,3 +699,4 @@ import Rule30.CompassBellApertureSevenFlare
 import Rule30.ForwardLoomStrikeApproach
 import Rule30.CompassQueueFlarePanelRange
 import Rule30.WatchHeadCanalSproutResult
+import Rule30.ForwardLoomRatioCut
