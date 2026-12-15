@@ -31172,3 +31172,29 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.straySet
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.strayClear
 }
+
+audit_batch {
+#print axioms Watched.Control.Seven.Edge.Spark.concrete
+#print axioms Watched.Control.Seven.Edge.Spark.western
+#print axioms Watched.Control.Seven.Edge.Spark.site
+#print axioms Watched.Control.Seven.Edge.Spark.elsewhere
+#print axioms Watched.Control.Seven.Edge.Spark.encoded
+#print axioms Watched.Control.Seven.Edge.Spark.exactTimes
+#print axioms Watched.Control.Seven.Edge.Spark.decision
+#print axioms Watched.Control.Seven.Edge.Spark.layout
+#print axioms Watched.Control.Seven.Edge.Spark.whole
+#print axioms Watched.Control.Seven.Edge.Spark.diff
+#print axioms Watched.Control.Seven.Edge.Spark.edited
+#print axioms Watched.Control.Seven.Edge.Spark.initial16
+#print axioms Watched.Control.Seven.Edge.Spark.four
+#print axioms Watched.Control.Seven.Edge.Spark.ready
+#print axioms Watched.Control.Seven.Edge.Spark.early
+#print axioms Watched.Control.Seven.Edge.Spark.phaseTrue
+#print axioms Watched.Control.Seven.Edge.Spark.fires
+#print axioms Watched.Control.Seven.Edge.Spark.switch
+#print axioms Watched.Control.Seven.Edge.Spark.support
+#print axioms Watched.Control.Seven.Edge.Spark.phase
+#print axioms Watched.Control.Seven.Edge.Spark.silent
+#print axioms Watched.Control.Seven.Edge.Spark.forever
+#print axioms Watched.Control.Seven.Edge.Spark.waiting
+}

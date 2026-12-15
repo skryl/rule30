@@ -689,3 +689,4 @@ import Rule30.CompassBellApertureSevenQuay
 import Rule30.CompassBellCrestPivotRise
 import Rule30.CompassQueueFlareRunwayBarrierResult
 import Rule30.WatchHeadCanalWireSteer
+import Rule30.CompassBellApertureSevenSpark
