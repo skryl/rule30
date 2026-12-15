@@ -21,6 +21,9 @@ class AffineFind(unittest.TestCase):
         self.assertIn("by decide +kernel", text)
         self.assertNotIn("native_decide", text)
         self.assertNotIn("sorry", text)
+        short = emit(CHOICE, plan, (0, 1), short=True)
+        self.assertIn("Brief.code", short)
+        self.assertIn("apply Brief.correct valid", short)
 
     def test_impossible(self):
         for d in (1, 2, 3, 4, 5):

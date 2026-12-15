@@ -153,7 +153,7 @@ def parse_program(rows):
     return tuple(program)
 
 
-def emit(program, plan, entries):
+def emit(program, plan, entries, *, short=False):
     """Produce a Lean certificate for all natural inputs to every requested entry."""
     if check(program, plan) is not None:
         raise ValueError("invalid certificate")
@@ -182,7 +182,9 @@ def emit(program, plan, entries):
     def fan(values):
         return "⟨"+",".join(map(str, values))+"⟩"
 
-    lines = [f"""import Rule30.TwoAffineSim
+    module = "TwoAffineBrief" if short else "TwoAffineSim"
+    prefix = "Brief." if short else ""
+    lines = [f"""import Rule30.{module}
 
 namespace Rule30.Two.Affine.Found
 open Rule30.Rotor.Front.Pair.Compass.DoubleTape.Three
@@ -219,12 +221,12 @@ theorem valid : Valid source (d:={d}) result := by decide +kernel""")
         lines.append(f"""
 theorem entry{q} (a b : Nat) :
     Halts (step source) (stopped source) ⟨{start},a,b⟩ ↔
-      PairTest.watch.eventually ((code (d:={d}) result {q}).row (Schedule.input a b)) := by
+      PairTest.watch.eventually (({prefix}code (d:={d}) result {q}).row (Schedule.input a b)) := by
   have e : ((phase (d:={d}) result 0).frame {q}).atBank a b=⟨{start},a,b⟩ := by
     change (⟨{start},0+1*a+0*b,0+0*a+1*b⟩ : Config (Fin {n}))=_
     simp
   rw [←e]
-  apply correct valid
+  apply {prefix}correct valid
   refine ⟨by decide,?_⟩
   cases pos a <;> cases pos b <;> rfl""")
     lines.append("\nend Rule30.Two.Affine.Found")
@@ -238,7 +240,10 @@ def main():
     parser.add_argument("--program", type=str, help="JSON array of instructions")
     parser.add_argument("--entry", type=int, action="append", help="one or two starting labels")
     parser.add_argument("--lean", action="store_true", help="emit a Lean certificate")
+    parser.add_argument("--short", action="store_true", help="target 11-key instructions with --lean")
     args = parser.parse_args()
+    if args.short and not args.lean:
+        parser.error("--short needs --lean")
     try:
         program = parse_program(json.loads(args.program)) if args.program is not None else CHOICE
         entries = args.entry or ((0, 1) if args.program is None else (0,))
@@ -248,7 +253,7 @@ def main():
     if plan is None:
         parser.exit(1, "no layout at this period with hold, debit and credit\n")
     if args.lean:
-        print(emit(program, plan, entries))
+        print(emit(program, plan, entries, short=args.short))
         return
     for i, phase in enumerate(plan):
         print(i, phase.shape)

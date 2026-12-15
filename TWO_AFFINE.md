@@ -149,6 +149,15 @@ label available there is 0. Conversely, repeating the six-phase
 certificate works at every multiple of six by `Valid.tile_of`.
 This lower bound allows **all** updates of the stated monotone form.
 
+## A faster installation
+
+[The eleven-command compiler](DOUBLE_TAPE_THREE_SHORT.md) accepts
+the same certificates. It keeps the 427-site detector, changes the
+duration per instruction to 4,444 ticks and needs just 16,662+45,551N
+patch sites. To use it with a synthesized proof, add `--short` to
+`two_affine_find.py --lean`. The original three-map compiler and its
+timings follow below.
+
 ## The physical contract and the restriction
 
 Let D be the number of phases and N = (max(A,B)+3)D. Each bank

@@ -814,6 +814,15 @@ have fixed stationary alarms. The challenge is to obtain both
 properties for a universal program. A bounded moving strip provably
 cannot distinguish all inputs of the stored-program encoding.
 
+Three results give concrete targets for combining the two properties.
+[All 6,561 decisions](DOUBLE_TAPE_THREE_SHORT.md) on a live label and
+two flags now take 4,444 ticks at a stationary controller. A computed
+[number of X debits](DOUBLE_TAPE_THREE_TRANSFER.md) controls Y at that
+controller. [An infinite sequence of binary jobs](TWO_RENEW_PIPELINE.md)
+carries a result-dependent sign into fresh arithmetic. What remains is
+to carry the full rewritten magnitudes into successive tests without
+loading a fresh operand or choosing the number of visits in advance.
+
 For a chosen finite horizon, [a five-state branching program](TWO_BARRINGTON.md)
 handles arbitrary tables under a single fixed detector at every tick.
 Each command takes 39 ticks and has one raw choice cell at launch.

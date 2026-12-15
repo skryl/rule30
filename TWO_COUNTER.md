@@ -168,6 +168,9 @@ operation and the stationary alarm at the end of this chain.
 [One literal per binary place](TWO_RENEW_BINARY.md) now suffices
 for both directions of both register operations. Flipping an operand
 bit at the read changes the result without changing subsequent commands.
+[An infinite pipeline](TWO_RENEW_PIPELINE.md) lets each new result
+choose a sign for the next fresh operand. One edited write can change
+every later choice on the same ultimately periodic tape.
 
 ## Repeating register operations at a stationary controller
 
@@ -193,6 +196,9 @@ to choose X first or Y first. Three physical maps implement all 6561
 dispatch tables using independent copies of the two flags. A change
 to site −2 can select the other order and change halting. Each completed
 pair still updates each register once.
+[A shorter dispatch](DOUBLE_TAPE_THREE_SHORT.md) implements every
+one of these tables with nine single-flag commands and a two-key
+marker. It keeps the detector and takes 4,444 ticks.
 
 [A finite certificate](TWO_AFFINE.md) allows the two labels to select
 different arithmetic. In a 13-label program, one chooses INC Y and
@@ -206,6 +212,8 @@ infers the dispatch and all possible valid starting cases.
 can also choose the formulas and updates and export a Lean proof.
 [Precisely the multiples of six](TWO_AFFINE.md#exactly-which-periods-work)
 work as periods for this example, even with arbitrary input recoding.
+[The shorter simulation](Rule30/TwoAffineBriefTime.lean) is available
+for all certified layouts. Use `two_affine_find.py --short --lean`.
 
 [A recurring probe](DOUBLE_TAPE_PROBE.md) samples a fresh eastern
 cell every 404 ticks and returns that bit to site 7. One fixed
@@ -225,6 +233,9 @@ in the fixed command width, and the readout moves.
 now uses the very same returns. A mode bit selects subtraction of
 one or addition of three modulo eight. A low write can change the
 physical carry and the next high bit.
+[At a chosen opening](DOUBLE_TAPE_PROBE_OBSERVED.md) the same write
+also controls a fixed detector. Its lower tape is independent of the
+initial count once that opening is chosen.
 
 [A label-preserving binary debit](DOUBLE_TAPE_THREE_BORROW.md)
 retains the live label alongside the borrow through arbitrarily
@@ -238,6 +249,9 @@ A single earlier bit can swap both decisions on the next pair.
 copy of an arbitrary-width operand. The first written digit feeds
 the second subtraction one tick later. One initial bit chooses a
 stationary test for zero or one.
+[A second bank](DOUBLE_TAPE_THREE_TRANSFER.md) receives the number
+of successful X decrements directly as its Y request. A stationary
+word now tests whether Y covers min(X, 2).
 
 ## Arithmetic and feedback on one orbit
 
@@ -261,12 +275,19 @@ stationary test for zero or one.
   [A third loop](DOUBLE_RELAY_RETURN.md) drains this amount.
   A one-site edit can redistribute live units and change the third
   loop length while leaving the final alarm date unchanged.
+* [Three transfers at fixed sites](TWO_QUICK.md) use the initial
+  Y test to choose one or three credits per X debit. They return
+  the amount to X and compute parity. One stationary column reports
+  both the halting answer and the negative answer.
 * [One register controls the rate](TWO_FIVE_RATE.md) of transfer
   from X to Y. An edit to the initial Y test produces two Y amounts
   differing by X, which disagree on exactly X later physical tests.
 * [A live program counter](DOUBLE_RELAY_WATCH.md) alternates between
   two DECJZ Y instructions at one tick per debit. The stationary
   detector fires exactly when Y is even and X is zero.
+  [A one-column version](DOUBLE_RELAY_WATCH_COLUMN.md) watches site
+  2 continuously for two successive zeros. Three adjacent zeros on
+  one row at sites 1–3 also identify the first report.
 * [A conditional X credit](TWO_FEEDBACK_COUPLED.md) follows two tests
   at the same moving site six ticks apart. Changing the credit can
   propagate across arbitrarily many launches to the last X-zero test.

@@ -148,18 +148,24 @@ def _windows(board, program, edit):
         windows.extend(_mode(tick))
     if edit is not None and flip is None:
         raise ValueError("select a global digit index and write 1 or 2")
+    if len(board.ticks) == len(program)+2:
+        windows.extend(_mode(board.ticks[-1]-PERIOD))
+        windows.extend(_mode(board.ticks[-1]))
     if board.full:
         windows.extend(_mode(board.terminal))
     return windows, flip
 
 
-def replay(program, state, *, marks=(), m=6, edit=None, full=True, backend="auto"):
+def replay(program, state, *, marks=(), m=6, edit=None, full=True, rotate=False, backend="auto"):
     """Read one raw cone. An edit=(digit, 1 or 2) changes the first or
     second write at a position where the original first result is zero.
     Measurements include the changed value at the intervention tick.
+    With rotate=True the station executes one final key 0 before
+    reporting, so a final return of 2 triggers the detector.
     """
     program = tuple(program)
-    board = patch(program, state, marks=marks, m=m, full=full, backend=backend)
+    wire = program+(0,) if rotate else program
+    board = patch(wire, state, marks=marks, m=m, full=full, backend=backend)
     windows, flip = _windows(board, program, edit)
     words = iter(sample(board.row, windows, backend, flip=flip)[1])
     if _read(words)[0] != state:
@@ -208,6 +214,9 @@ def replay(program, state, *, marks=(), m=6, edit=None, full=True, backend="auto
             raise AssertionError("wrong routing or glide")
         out.append(Reading(p.width, board.ticks[j+1], state, enables, a, mid, y, (b, c), final))
         state = final
+    if rotate:
+        if _read(words) != (state, CODE[0]) or _read(words)[0] != (state+1) % 3:
+            raise AssertionError("wrong reporting rotation")
     if full and _read(words)[1] != CODE[1]:
         raise AssertionError("missing final key")
     return Run(board, tuple(out), flip)

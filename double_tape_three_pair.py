@@ -85,11 +85,11 @@ def clear(row: Row) -> Row:
     return Row(row.data[:i]+"0"+row.data[i+1:], row.start, row.left, row.right)
 
 
-def scan(row, rounds, extra=3*PERIOD):
+def scan(row, rounds, extra=3*PERIOD, *, turn=TURN):
     """Read every boundary and test the entire alarm on every tick."""
-    if min(rounds, extra) < 0:
-        raise ValueError("negative observation length")
-    ticks = TURN*rounds + 5*PERIOD + extra
+    if min(rounds, extra) < 0 or turn <= 0:
+        raise ValueError("invalid observation length or turn")
+    ticks = turn*rounds + 5*PERIOD + extra
     target = int(WORD[::-1], 2)
     mask = (1 << len(WORD))-1
     data = int(cone(row, -407-ticks, -407+len(WORD)+ticks)[::-1], 2)
@@ -99,7 +99,7 @@ def scan(row, rounds, extra=3*PERIOD):
         window = (data >> (ticks-t)) & mask
         if window == target:
             hits.append(t)
-        if t % TURN == 0 and t <= rounds*TURN:
+        if t % turn == 0 and t <= rounds*turn:
             states.append(0 if not window >> 405 & 1 else 1+((window >> 414) & 1))
         data ^= data >> 1 | data >> 2
     return states, hits

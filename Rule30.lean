@@ -280,6 +280,12 @@ import Rule30.DoubleTapeThreeTandemFinite
 import Rule30.TwoFiveRateCompact
 import Rule30.DoubleTapeProbeControl
 import Rule30.TwoFiveDevicePeriod
+import Rule30.TwoAffineBriefTime
+import Rule30.DoubleRelayWatchColumnTransfer
+import Rule30.DoubleTapeProbeObserved
+import Rule30.DoubleTapeThreeTandemSim
+import Rule30.TwoRenewPipeline
+import Rule30.TwoQuickBranch
 -- End noncyclic research
 
 import Rule30.Cascade
