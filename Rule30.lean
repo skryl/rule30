@@ -617,3 +617,4 @@ import Rule30.CompassQueueFlareCascadeDockPair
 import Rule30.HiddenTileRailEffect
 import Rule30.ForwardLoomPhaseContrast
 import Rule30.CompassBellApertureSevenQuintSource
+import Rule30.WatchHeadCanalBeatUnique

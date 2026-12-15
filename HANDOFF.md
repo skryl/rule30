@@ -37,6 +37,12 @@ after the full proof succeeds.
 
 ## Current experiments
 
+[Beat](WATCH_HEAD_CANAL_BEAT.md) gives a stationary two-site alarm
+on the Grid Series source, with one Rule 30 tick per command and
+a single-valued simulation relation. The input layout uses a known
+schedule for all potential tests. A major remaining goal is to
+derive new candidate times from generated letters in the orbit.
+
 | Track | What to build on | Next test |
 | --- | --- | --- |
 | Queue Sentry | [Dock](WATCH_HEAD_CANAL_DOCK.md) brings three successive genuine taps to one fixed detector. [Sync](WATCH_HEAD_CANAL_SYNC.md) has any number of trials on copies of inputs. | Prove that the Dock word can be extended indefinitely and account for generated letters. |

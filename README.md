@@ -21,6 +21,13 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+[One command per Rule 30 tick](WATCH_HEAD_CANAL_BEAT.md) now works
+on a restricted 36-phase family. At each live visit to phase 15,
+site 1 is the head bit. The first stationary pair `01` at sites
+0 and 1 reports the first marked command at that exact tick.
+The installation uses a known formula for candidate positions.
+The proof covers unbounded input sizes and infinite silent runs.
+
 ## Which bits actually cause an alarm?
 
 A cyclic tag program pops one bit, appends the current instruction's

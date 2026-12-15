@@ -26813,3 +26813,54 @@ audit_batch {
 #print axioms Watched.Control.Seven.Edge.Quint.active
 #print axioms Watched.Control.Seven.Edge.Quint.joint
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.high
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.exposed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.distinguishing
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.recover
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.distinct
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.decode
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.closedAt
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.periodicHigh
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.vacant
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.quietBand
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.fresh
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.before
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.indexed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.visible
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.endOf
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.outside
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.nextTip
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.ahead
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.cancel
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.age
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.time
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.zero
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.carries
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.earlier
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.change
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.probe
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.installed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.mountedAt
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.prior
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.immediate
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.monotone
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.ordered
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.aligned
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.least
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.selected
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.yes
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.quiet
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.verdict
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.advance
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.init
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.head
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.now
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.everyTick
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.exact
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.nonregular
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.later
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.identifies
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Beat.functional
+}
