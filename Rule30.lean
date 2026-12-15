@@ -466,3 +466,4 @@ import Rule30.CompassPerchReceiver
 import Rule30.WatchHeadSentryReturn
 import Rule30.ForwardLoom
 import Rule30.OneClock
+import Rule30.CompassQueueFlareWire
