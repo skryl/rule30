@@ -1241,6 +1241,13 @@ import Rule30.QuickStopFreeTraceStatus
 import Rule30.ForwardLoomBeaconResult
 import Rule30.HiddenTileIvyGapResult
 import Rule30.CompassBellApertureSevenSoundPortLogic
+import Rule30.QueueVeto
+import Rule30.QueueVetoSample
+import Rule30.CouplerWakeVeto
+import Rule30.QueueDialWidth
+import Rule30.CanalAncestryPorts
+import Rule30.CanalAncestryAlarm
+import Rule30.MovingLinkTerminal
 import Rule30.WatchHeadCanalSpindleResult
 import Rule30.HiddenTileIvyGapTrip
 import Rule30.HiddenTileIvyGapLanding
