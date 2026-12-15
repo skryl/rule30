@@ -19,6 +19,8 @@ X from the negative half of the input and Y from the nonnegative
 half. Its first 0011 occurs at tick 286Y+26 if Y ≤ X. Otherwise
 it enters an infinite transfer loop with Y−X, staying silent.
 The split and the comparisons hold for arbitrary natural operands.
+[A sequence of refills](COMPASS_GROWTH_COUNTER_RACE_SERIES.md) can
+reuse the unspent Y across any finite list of comparisons.
 
 ## Unbounded halting at a fixed site
 
@@ -37,6 +39,8 @@ suffice. For any label count an effective bound on the smaller
 counter throughout first-halt paths would make halting decidable.
 [Five labels](TWO_COLUMN_BLIND.md) admit a quadratic cutoff. An
 exceptionally late first halt would require six distinct labels.
+[At six labels](TWO_COLUMN_TRANSFER.md) such a path would need
+two one-for-one transfer loops running in opposite directions.
 
 ## Unbounded halting on a moving ray
 
@@ -60,6 +64,10 @@ query schedule uniform across table sizes. Both use a computable
 left tape of unbounded extent and a moving readout. Neither satisfies the
 finite encoder and fixed detector contract above.
 
+[A race between two programs](TWO_REACH_RACE.md) detects the earlier
+first halt or an exact tie on one orbit. An effective cutoff for one
+program suffices to decide whether it wins or ties an arbitrary rival.
+
 ## Bounded halting for arbitrary programs
 
 [The five-state compiler](TWO_BARRINGTON.md) gives a fixed detector
@@ -79,6 +87,12 @@ requires an infinite input-dependent left tape and a moving sampler.
 
 ## Arithmetic and feedback on one orbit
 
+* [A physical borrow](TWO_FIVE_VELOCITY.md) selects whether a spatial
+  counter grows. [Its magnitude](TWO_FIVE_ARRIVAL.md) can determine
+  how many countdowns precede the next signed write.
+* [Two writes to a single digit](DOUBLE_RELAY_REUSE.md) feed the second
+  result into a subtraction and the next round. One independent bit
+  persists across arbitrarily many rounds.
 * [A recurring borrow](TWO_FIVE_REARM.md) starts the next geometric
   countdown on one periodic-tail input. [A written binary digit](DOUBLE_RELAY_GUARD.md)
   also drives a second bank and returns to the packet. These loops

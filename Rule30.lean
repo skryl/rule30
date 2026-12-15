@@ -176,6 +176,12 @@ import Rule30.TwoColumnBlindClosed
 import Rule30.TwoSixValveMuxResult
 import Rule30.CompassGrowthCounterRaceEdit
 import Rule30.DoubleTapeDispatchCounter
+import Rule30.TwoColumnTransferSix
+import Rule30.TwoFiveVelocityEdit
+import Rule30.TwoFiveVelocityPulse
+import Rule30.TwoReachRaceFive
+import Rule30.CompassGrowthCounterRaceHandoff
+import Rule30.DoubleRelayReusePersistent
 -- End noncyclic research
 
 import Rule30.Cascade
