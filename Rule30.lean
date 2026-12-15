@@ -371,6 +371,11 @@ import Rule30.DoubleRelayAlternateSimulation
 import Rule30.DoubleRelayBeaconTiming
 import Rule30.DoubleTapePentRadixClockExample
 import Rule30.CompassGrowthCounterRacePairTagGuardResult
+import Rule30.DoubleRelayAlternateColumn
+import Rule30.TagRelayPermitEcho
+import Rule30.DoubleTapePentRadixSerialExample
+import Rule30.DoubleRelayAdmissionReach
+import Rule30.CompassQueueFlareFinalBitRescue
 -- End noncyclic research
 
 import Rule30.Cascade
