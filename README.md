@@ -28,6 +28,11 @@ site 1 is the head bit. The first stationary pair `01` at sites
 The installation uses a known formula for candidate positions.
 The proof covers unbounded input sizes and infinite silent runs.
 
+[A generated letter now trips a fixed detector](WATCH_HEAD_CANAL_DOCK_ECHO.md).
+On `10000` two original letters miss before a one written by the
+first command reaches the third trial. The length-dependent placement
+and three-trial limit are still part of this construction.
+
 ## Which bits actually cause an alarm?
 
 A cyclic tag program pops one bit, appends the current instruction's

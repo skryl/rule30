@@ -109,17 +109,19 @@ int main(int argc, char **argv) try {
     std::cin.tie(nullptr);
     if (argc == 4 && std::string(argv[2]) == "--west")
         return rewind_strip(argv[1],natural(argv[3]));
-    bool change = argc == 5 && std::string(argv[2]) == "--flip";
-    if (argc != 2 && !change)
-        throw std::invalid_argument("usage: orbit_fast backend [--flip tick ray | --west width]");
+    bool scan = argc >= 4 && std::string(argv[2]) == "--first";
+    int pos_arg = scan ? 4 : 2;
+    bool change = argc == pos_arg+3 && std::string(argv[pos_arg]) == "--flip";
+    if (argc != pos_arg && !change)
+        throw std::invalid_argument("usage: orbit_fast backend [--first word] [--flip tick ray] or backend --west width");
     std::string backend = argv[1];
     auto update = select_backend(backend, scalar, avx2, avx512);
     std::string bits;
     if (!(std::cin >> bits) || bits.find_first_not_of("01") != std::string::npos)
         throw std::invalid_argument("expected binary initial cone");
     U width = bits.size(), last = 0, time = 0;
-    U tick = change ? natural(argv[3]) : 0;
-    U ray = change ? natural(argv[4]) : 0;
+    U tick = change ? natural(argv[pos_arg+1]) : 0;
+    U ray = change ? natural(argv[pos_arg+2]) : 0;
     if (change && (tick > width/2 || ray >= width-2*tick))
         throw std::invalid_argument("flip outside the cone");
     Row row((width+63)/64+8);
@@ -129,7 +131,35 @@ int main(int argc, char **argv) try {
             last = i/64+1;
         }
     }
+    auto edit = [&]() {
+        row[ray/64] ^= U(1) << (ray%64);
+        last = std::max(last, ray/64+1);
+        change = false;
+    };
     std::cout << backend << '\n';
+    if (scan) {
+        std::string target = argv[3];
+        U n = target.size();
+        if (n == 0 || n > 64 || n > width || (width-n)%2 ||
+                target.find_first_not_of("01") != std::string::npos)
+            throw std::invalid_argument("expected 1 to 64 bits and an exact stationary cone");
+        U mask = none >> (64-n), wanted = 0;
+        for (U i = 0; i < n; ++i) wanted |= U(target[i]-'0') << i;
+        for (U j = (width-n)/2;; --j) {
+            U field = row[j/64] >> (j%64);
+            if (j%64) field |= row[j/64+1] << (64-j%64);
+            if ((field & mask) == wanted) {
+                std::cout << time << '\n';
+                return 0;
+            }
+            if (!j) break;
+            if (change && tick == time) edit();
+            update(row.data(), last, width-2*time, 1);
+            ++time;
+        }
+        std::cout << "-1\n";
+        return 0;
+    }
     U t, pos, len;
     while (std::cin >> std::ws && !std::cin.eof()) {
         if (!(std::cin >> t >> pos >> len) || t < time || t > width/2 ||
@@ -140,9 +170,7 @@ int main(int argc, char **argv) try {
         if (change && tick < t) {
             update(row.data(), last, width-2*time, tick-time);
             time = tick;
-            row[ray/64] ^= U(1) << (ray%64);
-            last = std::max(last, ray/64+1);
-            change = false;
+            edit();
         }
         update(row.data(), last, width-2*time, t-time);
         time = t;

@@ -45,7 +45,7 @@ derive new candidate times from generated letters in the orbit.
 
 | Track | What to build on | Next test |
 | --- | --- | --- |
-| Queue Sentry | [Dock](WATCH_HEAD_CANAL_DOCK.md) brings three successive genuine taps to one fixed detector. [Sync](WATCH_HEAD_CANAL_SYNC.md) has any number of trials on copies of inputs. | Prove that the Dock word can be extended indefinitely and account for generated letters. |
+| Queue Sentry | [Echo](WATCH_HEAD_CANAL_DOCK_ECHO.md) makes the first generated one reach the same [Dock](WATCH_HEAD_CANAL_DOCK.md) alarm after two misses. [Tag](WATCH_HEAD_CANAL_DOCK_TAG.md) exposes the active tap locally. | Extend three taps to unbounded reuse and remove length-dependent translation. |
 | Queue Flare | [Rejoin](COMPASS_QUEUE_FLARE_REJOIN.md) aligns two whole rows differing only in a generated head after two writes. Both commands have a full parse. | Remove input-dependent arrival alignment and the inverse preparation for one selected contact. |
 | Bell Crest | [Pace](COMPASS_BELL_CREST_GRID_PACE.md) gives 13 ticks per command. [Series](COMPASS_BELL_CREST_GRID_SERIES.md) allows many independent tests under one threshold. | Go beyond the earliest occupied period deciding everything at tick 151. |
 | Bell Aperture | [Anchor](COMPASS_BELL_SEVEN_ANCHOR.md) ties all selectors to a fixed program that simulates Rule 30. [Revise](COMPASS_BELL_SEVEN_REVISE.md) changes the final verdict through arbitrarily many transits. | Make the generated source token itself cause the change. Keep the direction of the Anchor simulation explicit. |
