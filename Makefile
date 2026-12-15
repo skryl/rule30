@@ -90,3 +90,10 @@ demo-gif:
 	ffmpeg -v error -y -i docs/rule30-demo.mp4 -filter_complex \
 	    '[0:v]setpts=PTS/3,fps=6,scale=800:-2:flags=lanczos,tpad=stop_mode=clone:stop_duration=1.5,split[a][b];[a]palettegen=max_colors=96:stats_mode=full[p];[b][p]paletteuse=dither=none' \
 	    -loop 0 docs/rule30-demo.gif
+
+.PHONY: canal-rigidity
+canal-rigidity:
+	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
+	$(CXX) $(CXXFLAGS) watch_head_canal_rigidity.cpp -o "$$work/search"; \
+	"$$work/search" "$$work/canal.bin"; \
+	$(PYTHON) watch_head_canal_rigidity.py "$$work/canal.bin"
