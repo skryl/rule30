@@ -206,6 +206,10 @@ import Rule30.DoubleTapeBeaconCounter
 import Rule30.DoubleRelayRestoreAlarm
 import Rule30.TwoReachRaceRelay
 import Rule30.TwoSixValveParallelResult
+import Rule30.TwoExpandReceiver
+import Rule30.TwoFiveToffoliArithmetic
+import Rule30.CompassGrowthCounterRaceCancelWake
+import Rule30.TwoSixValveNativeDispatch
 -- End noncyclic research
 
 import Rule30.Cascade

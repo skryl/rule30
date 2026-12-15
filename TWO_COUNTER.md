@@ -26,6 +26,8 @@ the pulse only if an input bit agrees with the parity of Y.
 [A second physical decision](COMPASS_GROWTH_COUNTER_RACE_DUAL.md)
 can then drain X and test it at the same fixed detector. Two separate
 one-site interventions select between two hit dates and silence.
+[Simultaneous arrivals](COMPASS_GROWTH_COUNTER_RACE_CANCEL.md)
+can instead cancel. The detector then fires exactly on inequality.
 
 ## Unbounded halting at a fixed site
 
@@ -104,6 +106,8 @@ requires an infinite input-dependent left tape and a moving sampler.
   use the same ten cells for all three operations.
   [Two restorations](DOUBLE_RELAY_RESTORE.md) let one X register
   survive two DECJZ tests before selecting one of two Y operations.
+  [A 14-tick switch](TWO_FIVE_TOFFOLI.md) also lets a physical
+  borrow control the following operand on a stationary loop.
 * [A variable delay](TWO_FIVE_RESUME.md) can return to a common
   continuation after either branch. Timing alignment can make the
   required preparation very large.
@@ -158,6 +162,12 @@ requires an infinite input-dependent left tape and a moving sampler.
 
 ## A smaller physical target
 
+[One growing distance](TWO_EXPAND.md) can carry both counters.
+A nearest-neighbor reference automaton has one stationary controller,
+one mirror and one pulse. Three possible return speeds suffice for
+arbitrary two-counter tables. The input has two occupied sites.
+Translating this sparse dynamics into Rule 30 remains open.
+
 [Four arithmetic instructions suffice](TWO_QUOTIENT.md). Encoding the
 two counters in the exponents of 2 and 3 gives a single positive
 magnitude with multiplication and exact division by either prime.
@@ -168,6 +178,9 @@ machines with all intervening detector checks preserved.
 [A single base-six scan](TWO_SIX.md) suffices for each instruction.
 Two adjacent digits determine each updated digit once the mode is
 known. A finite transducer puts each new label on the diagonal.
+[On the stored DECY loop](TWO_SIX_VALVE_NATIVE.md), a raw cell three
+ticks after loading selects the first command and affects a later
+joint-zero test.
 A direct implementation by exact suffix returns of the Rule 30
 diagonal scan has a proved capacity limit.
 
