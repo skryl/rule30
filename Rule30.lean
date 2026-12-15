@@ -228,6 +228,11 @@ import Rule30.TwoSixValveDualPulsePredict
 import Rule30.DoubleRelayJointResult
 import Rule30.CompassGrowthCounterRaceDivisionMarker
 import Rule30.TwoExpandSignalRecord
+import Rule30.TwoReachFinish
+import Rule30.CompassGrowthCounterRaceReaderRank
+import Rule30.DoubleRelayContactResult
+import Rule30.TwoSixValveSquareResponse
+import Rule30.TwoExpandSignalHalt
 -- End noncyclic research
 
 import Rule30.Cascade

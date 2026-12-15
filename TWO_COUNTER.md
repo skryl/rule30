@@ -35,6 +35,9 @@ reports halting or restores the marker and starts unbounded transfers.
 allows arbitrarily many refills and visits to this same marker.
 The four-cell detector accepts when a selected digit appears. The
 encoder supplies overlapping prefixes of the initial operand.
+[A finite reader](COMPASS_GROWTH_COUNTER_RACE_READER.md) follows every
+instruction before the verdict from four stationary sites. The reader
+keeps only a label and a countdown.
 
 ## Unbounded halting at a fixed site
 
@@ -111,6 +114,11 @@ requires an infinite input-dependent left tape and a moving sampler.
 [An addressed branch](TWO_REACH_REGISTER.md) carries a two-bit program
 counter between rounds and uses it to select among four physical tests.
 
+[The final two instructions](TWO_REACH_FINISH.md) can run on the
+actual threshold flags. Editing one of them can change either the
+stationary halt signal or the arrival time at a further arithmetic
+program, depending on the selected ending.
+
 ## Arithmetic and feedback on one orbit
 
 * [Two instructions per round](TWO_REACH_PAIR.md) carry the actual
@@ -119,6 +127,9 @@ counter between rounds and uses it to select among four physical tests.
   [Two threshold flags](TWO_REACH_HIGH.md) can instead represent
   X ≥ T and Y ≥ T. A six-label example needs only three enabled
   commands on a fixed periodic exterior.
+* [A transfer with independent inputs](DOUBLE_RELAY_CONTACT.md) lets
+  the X test control a reloading Y adder. A fixed six-site detector
+  reports at 512X+2. The terminal registers are 0 and X+Y.
 * [A repeating conditional loop](DOUBLE_RELAY_JOINT.md) reuses both
   written digits on the next command. It accepts X in {0,1} and any
   natural Y. A one-cell change at either write can persist forever.
@@ -207,6 +218,9 @@ of the updated length remains open.
 [One pulse for a full instruction](TWO_EXPAND_SIGNAL_RECORD.md)
 identifies the next label, both registers and the exponent of five.
 A live exit bit returns at a common time for both branches.
+[A second stationary word](TWO_EXPAND_SIGNAL_HALT.md) uses that bit
+to report whether the next label halts. The two words are checked on
+one orbit for all time.
 
 [Four arithmetic instructions suffice](TWO_QUOTIENT.md). Encoding the
 two counters in the exponents of 2 and 3 gives a single positive
@@ -232,6 +246,8 @@ predicates on separate physical sites after every instruction. Only
 one sample is needed per decision. Timing and sequencing remain external.
 [A one-tick warning](TWO_SIX_VALVE_DUAL_PULSE.md) lets an observer
 reverse a decision while preserving the time of its first acceptance.
+[A two-sweep encoding](TWO_SIX_VALVE_SQUARE.md) restores a legal
+computation on the changed row. Recovery uses external requests.
 A direct implementation by exact suffix returns of the Rule 30
 diagonal scan has a proved capacity limit.
 

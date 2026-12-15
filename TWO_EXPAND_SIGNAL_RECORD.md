@@ -26,7 +26,8 @@ This is one instruction per installation. A receiver that recovers
 the configuration uses time and arithmetic. Autonomously converting
 the pulse into a new strip for the following instruction remains open.
 This pulse is a data record, so even an instruction that continues
-can produce a pulse.
+can produce a pulse. [A separate halt signal](TWO_EXPAND_SIGNAL_HALT.md)
+on the same orbit now distinguishes the halting exits.
 
 ## Reproduce
 

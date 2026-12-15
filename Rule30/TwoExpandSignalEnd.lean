@@ -6,17 +6,17 @@ variable {x : Row} {b : Bool} {y : Tape} {k n w z : Nat}
 
 def finish := (cmd .hold).load ((cmd .hold).load destination)
 
-private def root := 0x6ff1c4c48348a8b214de45eefbfe79178617f8ef3a23682628f6615
+def root := 0x6ff1c4c48348a8b214de45eefbfe79178617f8ef3a23682628f6615
 
-private def destCheck : Check :=
+def destCheck : Check :=
   fun w z => decide (w≤220) && (z%2^w==root%2^w)
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 10000000 in
-private theorem initial : ∀ i : Fin 220, root.testBit i.val=destination i.val := by
+theorem initial : ∀ i : Fin 220, root.testBit i.val=destination i.val := by
   decide +kernel
 
-private theorem dest_ok : Sound destCheck destination := by
+theorem dest_ok : Sound destCheck destination := by
   intro w z h i l
   simp only [destCheck,Bool.and_eq_true,beq_iff_eq,decide_eq_true_eq] at h
   have e := congrArg (fun u : Nat => u.testBit i) h.2
@@ -47,7 +47,7 @@ private theorem resting {c : Check} {t : Nat} (q : Live x 0 b y)
   rw [only_start a h.2.2 (by decide) lt,h.2.1]
   simp
 
-private theorem shut (q : Live x 0 b destination) (t : Nat) : ¬alarm.fires (run x t) := by
+theorem shut (q : Live x 0 b destination) (t : Nat) : ¬alarm.fires (run x t) := by
   intro h
   have e : ∀ j : Fin 17, ¬∀ i : Fin 16, Latched.col i.val j.val=marker.testBit i.val := by
     decide +kernel

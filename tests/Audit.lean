@@ -3255,6 +3255,58 @@ audit_batch {
 #print axioms Two.Expand.Signal.Key.installed
 #print axioms Two.Expand.Signal.Key.unique
 }
+
+audit_batch {
+#print axioms Two.Reach.High.Finish.bounded
+#print axioms Two.Reach.High.Finish.Select.alarm
+#print axioms Two.Reach.High.Finish.blank
+#print axioms Two.Reach.High.Finish.execute
+#print axioms Two.Reach.High.Finish.revise
+#print axioms Two.Reach.High.Finish.separation
+#print axioms Two.Reach.High.Finish.Select.travels
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Reader.finite
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Reader.recognizes
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Reader.small
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Reader.four
+#print axioms Two.SignedRelay.Restore.Orbit.Joint.Machine.Contact.sim
+#print axioms Two.SignedRelay.Restore.Orbit.Joint.Machine.Contact.initial
+#print axioms Two.SignedRelay.Restore.Orbit.Joint.Machine.Contact.station
+#print axioms Two.SignedRelay.Restore.Orbit.Joint.Machine.Contact.terminal
+#print axioms Two.SignedRelay.Restore.Orbit.Joint.Machine.Contact.trace
+#print axioms Two.SignedRelay.Restore.Orbit.Joint.Machine.Contact.unique
+#print axioms Two.SignedRelay.Restore.Orbit.Joint.Machine.Contact.branch
+#print axioms Two.SignedRelay.Restore.Orbit.Joint.Machine.Contact.Ready.reloaded
+#print axioms Two.SignedRelay.Restore.Orbit.Joint.Machine.Contact.Ready.future
+#print axioms Two.SignedRelay.Restore.Orbit.Joint.Machine.Contact.Ready.sumEdited
+#print axioms Two.Six.Valve.Square.correct
+#print axioms Two.Six.Valve.Square.equivalent
+#print axioms Two.Six.Valve.Square.physical
+#print axioms Two.Six.Valve.Square.finite
+#print axioms Two.Six.Valve.Square.launches
+#print axioms Two.Six.Valve.Square.correct_response
+#print axioms Two.Six.Valve.Square.reusable
+#print axioms Two.Expand.Signal.Stop.bell_iff
+#print axioms Two.Expand.Signal.Stop.permanent
+#print axioms Two.Expand.Signal.Stop.restrict
+#print axioms Two.Expand.Signal.Stop.inside
+#print axioms Two.Expand.Signal.Stop.quiet
+#print axioms Two.Expand.Signal.Stop.penultimate
+#print axioms Two.Expand.Signal.Stop.last
+#print axioms Two.Expand.Signal.Stop.exceptions
+#print axioms Two.Expand.Signal.Stop.terminal
+#print axioms Two.Expand.Signal.Stop.truth
+#print axioms Two.Expand.Signal.Stop.two_end
+#print axioms Two.Expand.Signal.Stop.land
+#print axioms Two.Expand.Signal.Stop.broadcast
+#print axioms Two.Expand.Signal.Stop.delivered
+#print axioms Two.Expand.Signal.Stop.taper
+#print axioms Two.Expand.Signal.Stop.loaded
+#print axioms Two.Expand.Signal.Stop.physical
+#print axioms Two.Expand.Signal.Stop.verdict
+#print axioms Two.Expand.Signal.Stop.both
+#print axioms Two.Expand.Signal.Stop.accepts
+#print axioms Two.Expand.Signal.Stop.order
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
