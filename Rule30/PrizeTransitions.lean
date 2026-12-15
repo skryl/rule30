@@ -1,5 +1,6 @@
 import Rule30.PrizeWindows
 import Rule30.PrizeRigidity
+import Rule30.PrizeDiscrepancy
 
 /-!
 Both orientations of a center color change occur at least logarithmically
@@ -264,5 +265,187 @@ theorem center_crossings {N : Nat} (room : 8*8^k ≤ N*5^k) :
   rw [show Counter.one 0 = true by decide,Bool.toNat_true] at diff
   cases hit : run Counter.one (N-1) 0 <;> rw [hit] at diff <;>
     simp only [Bool.toNat_true,Bool.toNat_false] at diff <;> omega
+
+end Rule30.Prize.Transitions
+
+/-! Compare lag counts by sharing one endpoint. Repeated subtraction
+then bounds the mismatch count at the gcd of any two positive lags. -/
+namespace Rule30.Prize.Transitions
+open Discrepancy Rigidity
+
+variable {d e n k : Nat}
+
+private def miss (d t : Nat) : Int :=
+  if run Counter.one (t+d) 0 = run Counter.one t 0 then 0 else 1
+
+private theorem miss_nonneg (d t : Nat) : 0 ≤ miss d t := by
+  unfold miss
+  split <;> decide
+
+theorem mismatches_nonneg (n d : Nat) : 0 ≤ mismatches n d := by
+  change 0 ≤ total (miss d) (n-d)
+  generalize n-d = t
+  induction t with
+  | zero => exact Int.le_refl _
+  | succ t ih => rw [total];exact Int.add_nonneg ih (miss_nonneg d t)
+
+theorem mismatches_mono {a b : Nat} (d : Nat) (le : a ≤ b) :
+    mismatches a d ≤ mismatches b d := by
+  change total (miss d) (a-d) ≤ total (miss d) (b-d)
+  have ord : a-d ≤ b-d := by omega
+  generalize b-d = t at ord ⊢
+  induction t with
+  | zero => simp [show a-d=0 by omega]
+  | succ t ih =>
+    by_cases eq : a-d=t+1
+    · simp [eq]
+    have h := ih (by omega)
+    have pos := miss_nonneg d t
+    rw [total]
+    omega
+
+/-- Lag-one mismatches are exactly the changes between the n samples. -/
+theorem lag_one (n : Nat) :
+    mismatches n 1 = (changes Counter.one 0 (n-1) : Int) := by
+  change total (miss 1) (n-1) = _
+  generalize n-1 = t
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    rw [total,changes_next,ih,Int.natCast_add,miss,Rigidity.change]
+    cases run Counter.one t 0 <;> cases run Counter.one (t+1) 0 <;> simp
+
+private theorem three (a b c : Bool) :
+    (if b=a then (0 : Int) else 1) ≤
+      (if c=b then (0 : Int) else 1) + (if c=a then (0 : Int) else 1) ∧
+    (if c=b then (0 : Int) else 1) + (if c=a then (0 : Int) else 1) +
+      (if b=a then (0 : Int) else 1) ≤ 2 := by
+  decide +revert
+
+private theorem compare_sums (d g n : Nat) :
+    total (miss g) n + total (miss d) g ≤
+        total (miss d) (g+n) + total (miss (g+d)) n ∧
+    total (miss d) (g+n) + total (miss (g+d)) n + total (miss g) n ≤
+        2*(n : Int) + total (miss d) g := by
+  induction n with
+  | zero => simp [total]
+  | succ n ih =>
+    have point : miss g n ≤ miss d (g+n) + miss (g+d) n ∧
+        miss d (g+n) + miss (g+d) n + miss g n ≤ 2 := by
+      simp only [miss,Nat.add_comm g n,Nat.add_assoc n g d]
+      exact three _ _ _
+    rw [show g+(n+1)=g+n+1 by omega]
+    simp only [total]
+    omega
+
+/-- Triangle inequalities with an exact boundary term. For every
+t < n−e, compare sites t and t+e−d through their common endpoint t+e. -/
+theorem lag_triangle (ord : d ≤ e) (fits : e ≤ n) :
+    mismatches (n-d) (e-d) + mismatches e d ≤ mismatches n d + mismatches n e ∧
+    mismatches n d + mismatches n e + mismatches (n-d) (e-d) ≤
+      2*((n-e : Nat) : Int) + mismatches e d := by
+  have h := compare_sums d (e-d) (n-e)
+  rw [show e-d+(n-e)=n-d by omega, Nat.sub_add_cancel ord] at h
+  have len : n-d-(e-d) = n-e := by omega
+  unfold mismatches
+  rw [len]
+  exact h
+
+/-- The same estimate as a bound on the sum of two autocorrelations,
+subtracting the prefix that is present only in the shorter lag. -/
+theorem lag_correlation (ord : d ≤ e) (fits : e ≤ n) :
+    ((correlation n d + correlation n e - correlation e d).natAbs : Int) +
+      2*mismatches (n-d) (e-d) ≤ 2*((n-e : Nat) : Int) := by
+  have h := lag_triangle ord fits
+  rw [correlation_mismatches,correlation_mismatches,correlation_mismatches]
+  omega
+
+/-- Two adjacent lags cannot both agree with their shifts on all but a
+bounded number of samples. -/
+theorem adjacent_lags (room : 8*8^k ≤ (n-d)*5^k) :
+    (3+k : Nat) + mismatches (d+1) d ≤ mismatches n d + mismatches n (d+1) := by
+  have fits : d+1 ≤ n := by
+    by_cases h : n ≤ d
+    · rw [Nat.sub_eq_zero_of_le h,Nat.zero_mul] at room
+      have hp := Nat.pow_pos (n:=k) (by decide : 0 < 8)
+      omega
+    omega
+  have h := (lag_triangle (e:=d+1) (Nat.le_succ d) fits).1
+  rw [show d+1-d=1 by omega,lag_one] at h
+  have m := (center_crossings room).1
+  omega
+
+private theorem lag_reduction (n : Nat) (ord : d ≤ e) :
+    mismatches (n-d) (e-d) ≤ mismatches n d + mismatches n e := by
+  by_cases fits : e ≤ n
+  · have h := (lag_triangle ord fits).1
+    have nonneg := mismatches_nonneg e d
+    omega
+  have blank : mismatches (n-d) (e-d) = 0 := by
+    rw [mismatches,show n-d-(e-d)=0 by omega,total]
+  rw [blank]
+  exact Int.add_nonneg (mismatches_nonneg ..) (mismatches_nonneg ..)
+
+/-- During subtraction, remove d from the larger lag and the sample
+length together. The final prefix length is symmetric in the two lags. -/
+private def Bound (n d e : Nat) : Prop :=
+  let g := Nat.gcd d e
+  (g : Int) * mismatches (n+2*g-(d+e)) g ≤
+    (e : Int) * mismatches n d + (d : Int) * mismatches n e
+
+private theorem Bound.swap (h : Bound n d e) : Bound n e d := by
+  unfold Bound at *
+  rw [Nat.gcd_comm e d]
+  simpa only [Nat.add_comm e d,Int.add_comm ((d : Int) * mismatches n e)] using h
+
+private theorem Bound.lift (pos : 0 < d) (lt : d < e) (prev : Bound (n-d) d (e-d)) : Bound n d e := by
+  have gcd : Nat.gcd d (e-d) = Nat.gcd d e := by
+    rw [← Nat.gcd_add_self_right, Nat.sub_add_cancel (by omega : d ≤ e)]
+  have small := Nat.gcd_le_right (m:=d) (e-d) (by omega : 0 < e-d)
+  rw [gcd] at small
+  have left := Nat.gcd_le_left e pos
+  unfold Bound at *
+  simp only [gcd] at prev
+  rw [show n-d+2*Nat.gcd d e-(d+(e-d))=n+2*Nat.gcd d e-(d+e) by omega] at prev
+  apply Int.le_trans prev
+  have one := Int.mul_le_mul_of_nonneg_left
+    (mismatches_mono d (show n-d ≤ n by omega)) (Int.ofNat_nonneg (e-d))
+  have two := Int.mul_le_mul_of_nonneg_left
+    (lag_reduction n (show d ≤ e by omega)) (Int.ofNat_nonneg d)
+  have sum := Int.add_le_add one two
+  rw [Int.mul_add,← Int.add_assoc,← Int.add_mul,← Int.natCast_add,
+      Nat.sub_add_cancel (by omega : d ≤ e)] at sum
+  exact sum
+
+/-- A quantitative Euclidean algorithm for two approximate periods.
+No hypothesis of periodicity, exact or eventual, is required. -/
+theorem gcd_lags (n : Nat) (hd : 0 < d) (he : 0 < e) :
+    let g := Nat.gcd d e
+    (g : Int) * mismatches (n+2*g-(d+e)) g ≤
+      (e : Int) * mismatches n d + (d : Int) * mismatches n e := by
+  suffices all : ∀ t u v N : Nat, u+v=t → 0 < u → 0 < v → Bound N u v from
+    all (d+e) d e n rfl hd he
+  intro t
+  induction t using Nat.strongRecOn with
+  | ind t ih =>
+    intro u v N sum up vp
+    rcases Nat.lt_trichotomy u v with less|eq|more
+    · exact Bound.lift up less (ih (u+(v-u)) (by omega) _ _ _ rfl up (by omega))
+    · subst v
+      unfold Bound
+      simp only [Nat.gcd_self,show N+2*u-(u+u)=N by omega]
+      exact Int.le_add_of_nonneg_right
+        (Int.mul_nonneg (Int.ofNat_nonneg _) (mismatches_nonneg ..))
+    · exact Bound.swap (Bound.lift vp more (ih (v+(u-v)) (by omega) _ _ _ rfl vp (by omega)))
+
+/-- For any fixed coprime positive lags, at least one mismatch count
+grows at least logarithmically along each prefix scale. -/
+theorem coprime_lags (hd : 0 < d) (he : 0 < e) (coprime : Nat.gcd d e = 1)
+    (room : 8*8^k ≤ (n+2-(d+e))*5^k) :
+    ((3+k : Nat) : Int) ≤ (e : Int)*mismatches n d + (d : Int)*mismatches n e := by
+  have h := gcd_lags n hd he
+  simp only [coprime,Nat.mul_one,Int.natCast_one,Int.one_mul,lag_one] at h
+  have changes := (center_crossings room).1
+  omega
 
 end Rule30.Prize.Transitions
