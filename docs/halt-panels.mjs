@@ -95,6 +95,18 @@ function firstPair(sim){
   return null;
 }
 
+// Independent of the two-zero matcher. No predicted launch, phase
+// or template. The delay contains the last eleven actual samples.
+function clockBreak(sim){
+  const delay=new Uint8Array(11);
+  for(let t=0;t<=sim.end;t++){
+    const bit=sim.cell(t,2);
+    if(t>=11&&delay[t%11]!==bit)return {tick:t,old:delay[t%11],bit};
+    delay[t%11]=bit;
+  }
+  return null;
+}
+
 export function panel(p){
   if(!/^(?:-|[01]+)(?:\/\d{1,3})?$/.test(p.word))throw Error("Use a binary input, optionally followed by / and the trial number.");
   const [letters,which]=p.word.split("/"),w=letters==="-"?"":letters;
@@ -112,7 +124,9 @@ export function panel(p){
   if(trial>last)throw Error("Choose a trial from 0 through "+last+" for this input.");
   const edit=[time(trial),10],sim=p.flip?run(changes(p,edit)):normal;
   const first=p.flip?scan(sim,-2,"0011"):delayed;
-  const pair=firstPair(sim);
+  const pair=firstPair(sim),broken=clockBreak(sim);
+  check((broken?.tick??null)===pair);
+  if(broken)check(broken.old===1&&broken.bit===0);
   if(!p.flip)check(pair===(first===null?null:first-1));
   const veto=p.flip&&samples[trial].head==="1";
   if(p.flip)check(first===(veto?null:edit[0]+16));
@@ -156,7 +170,7 @@ export function panel(p){
     events.push(at(pair-1,1,3,"Low","A zero reaches site 2",
       "Remember just the middle cell of these three. One zero alone occurs even while the receiver waits.","Sites 1–3"));
     events.push(at(pair,2,1,"00","Two zeros in one column",
-      "The same site was zero on the last tick. This is its first 00. The one-cell detector needs no table, launch list or counter.","Site 2"));
+      "The first missing beat. Site 2 read 1 at tick "+(pair-11)+". Now it reads 0, breaking the eleven-tick cycle. The last two samples are also 00.","Site 2"));
   }
   events.push(at(compareAt,-2,4,"Echo",first===compareAt?"First 0011":"No echo sixteen ticks later",
     first===compareAt?"The detector at sites −2 through 1 has its first match. Every preceding tick was checked.":
@@ -171,8 +185,12 @@ export function panel(p){
       "The animation ends here. The all-time proof shows that neither detector can fire later.","Second test"));
   const replay=lesson(sim,p,events,edit,"Every trial uses the same four cells",
     "The timeline shows selected trials. Compare 1101 on a miss with 1100 on success. A diagnostic changes the last bit after this reading.",
-    {direct,delayed,first,column:{first:pair},compareAt,trial,mark:success?samples[last].j:null,trials:samples.length,period});
+    {direct,delayed,first,column:{first:pair,broken},compareAt,trial,mark:success?samples[last].j:null,trials:samples.length,period});
   const samplesAt=replay.regions;
+  if(unrestricted){
+    replay.center=()=>0;
+    replay.siteAxis=true;
+  }
   // Keep the watched column distinct from the selected panel or trial.
   replay.regions=t=>[[2,1,pair!==null&&(t===pair||t===pair-1)?"data":"pulse"],...samplesAt(t)];
   return replay;
@@ -180,17 +198,36 @@ export function panel(p){
 
 export function columnPanel(){
   return `<div class="column-meter">
-    <div><h3>One cell at site 2</h3><small>The purple column turns green at its first 00.</small></div>
+    <div><h3>Site 2 · local oscillator</h3><small>Compare the purple column with itself 11 ticks earlier.</small></div>
     <div class="column-bits"><span>Previous <b></b></span><span>Now <b></b></span></div>
     <strong data-column-state></strong>
+    <div class="beat-scope">
+      <span>Earlier</span><code data-older></code>
+      <span>Last 11</span><code data-newer></code>
+      <span data-beat></span>
+    </div>
   </div>`;
 }
 export function displayColumn(panel,s,t){
   const box=panel.querySelector(".column-meter");
-  const [last,now]=box.querySelectorAll("b"),{first}=s.signal.column;
+  const [last,now]=box.querySelectorAll("b"),{first,broken}=s.signal.column;
   last.textContent=t?s.cell(t-1,2):"–";
   now.textContent=s.cell(t,2);
   const hit=first!==null&&t>=first;
+  // Hold the first break in the comparison while the live pair keeps moving.
+  const stop=hit?broken.tick:t;
+  const line=offset=>Array.from({length:11},(_,i)=>{
+    const j=stop-offset-10+i;
+    return j<0?"·":s.cell(j,2);
+  }).join("");
+  for(const [name,offset] of [["older",11],["newer",0]]){
+    const bits=line(offset);
+    const view=box.querySelector("[data-"+name+"]");
+    view.innerHTML=bits.slice(0,10)+"<em>"+bits[10]+"</em>";
+  }
+  box.querySelector("[data-beat]").textContent=hit?
+    "First break · "+(stop-11)+" → "+stop+" · 1 became 0":
+    t<11?"Recording the first cycle":"In sync · ticks "+(t-11)+" and "+t;
   box.classList.toggle("reported",hit);
   box.querySelector("strong").textContent=hit?"First 00 at "+first:
     now.textContent==="0"?"One zero":"Waiting";

@@ -1026,3 +1026,4 @@ import Rule30.CompassQueueFlareHeartbeatPrograms
 import Rule30.WatchHeadCanalCablePacket
 import Rule30.HiddenTileCedarReplay
 import Rule30.ForwardLoomBlinkSimulation
+import Rule30.CompassBellCrestTempoFieldTapRead

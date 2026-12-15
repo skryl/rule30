@@ -99,6 +99,20 @@ def expected(mode, word, state):
     if mode == "qreader":
         from compass_queue import Program, encode
         return encode(Program((word, "")), "1")
+    if mode == "qspruce":
+        from hidden_tile_spruce import load
+        return load(int(word[0]))
+    if mode in ("qislands", "qmatch"):
+        from quick_islands import board, loader
+        from quick_islands_grove import coded, paired
+        tape = word.replace("-", "")
+        if mode == "qmatch":
+            a, b, *depth = word.split("/")
+            tape = coded(int(depth[0]) if depth else 1, paired(a, b))
+        full = board(tape)
+        # The browser synthesizes only the dependency cone's western strip.
+        first = -540-240*(len(loader(tape))+1)
+        return Row(full.data[first-full.start:], first)
     if mode == "qalias":
         from compass_queue import Board, Program, evolve, header, launch
         # The 512 right-moving rays are closed on their eastern side.

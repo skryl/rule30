@@ -1,3 +1,5 @@
+import {spruce} from "./halt-transfer.mjs";
+import {islands} from "./halt-islands.mjs";
 import {quad} from "./quad.mjs";
 import {repeat} from "./repeat.mjs";
 import {cues,sampler,trip,phase} from "./taps.mjs";
@@ -98,6 +100,9 @@ export const controllerModes={
   btorch:["Count autonomous commands","101/2/4","Bits / K / gate",0],
   qendless:["A four-cell program change","10","Tape / edit",0],
   qrestore:["Two changes bring the signal back","10/11","Tape / flips",0],
+  qmatch:["Compare two strings over many generations","111/101","Left / right / depth",0],
+  qislands:["Read every test from one cell","11001100","Binary tape",0],
+  qspruce:["Feed a second Queue from a generated bit","1","Bit / contact",0],
   qreader:["Watch the one-counter reader","1","Append 0 or 1",0],
   qalias:["When the halt pattern lies","10","01 or 10",0],
   qpanel:["Two zeros at one fixed cell","10","Tape / trial",0],
@@ -245,6 +250,7 @@ export const controllerBuilders={
   qcompare:compare,qsplit:splitHead,qpace:splitHead,qdirect:direct,qchild:direct,qswap:replaceHead,qsync:syncHead,
   qecho:dock,qdock:dock,qbeat:beat,qgap:gap,bocto:octo,bquint:quint,rrail:railMemory,
   qgrow:growing,qlane:lane,qretry:retry,qseed:generations,qspan:remoteHead,qfront:fastest,rdrum:drum,rlive:liveSwitch,btwist:twist,btorch:torch,
+  qmatch:islands,qislands:islands,qspruce:spruce,
   qreader:reader,qalias:alias,qpanel:panel,qcut:panel,qgrove:panel,
   qendless:productive,qrestore:restored,qduet:duetWord,qmast:mast,qrunway:runway,qcanopy:runway,qfork:fork,racorn:acorn,bwell:well,bchain2:selectNext,rpair:diagonal,
   qcanal:canal,qnor:queueNor,qrearm:rearm,bgrow:growth,sparse,
@@ -275,4 +281,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["qpanel","qcut","qgrove","qendless","qduet","qmast","qrunway","qcanopy","qfork","racorn","bwell","bchain2","qgrow","qlane","qretry","btwist","qseed","qspan","rdrum","rlive","qecho","qdock","qbeat","bquint","rrail","qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap","qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bcollide","bcut","qcanal","qnor","qrearm","qtwin","qswitch","brelay","qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["qmatch","qislands","qspruce","qpanel","qcut","qgrove","qendless","qduet","qmast","qrunway","qcanopy","qfork","racorn","bwell","bchain2","qgrow","qlane","qretry","btwist","qseed","qspan","rdrum","rlive","qecho","qdock","qbeat","bquint","rrail","qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap","qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bcollide","bcut","qcanal","qnor","qrearm","qtwin","qswitch","brelay","qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
