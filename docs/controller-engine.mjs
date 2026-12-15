@@ -29,6 +29,8 @@ import {listen} from "./listener.mjs";
 import {gray} from "./gray.mjs";
 import {threegate} from "./return-gate.mjs";
 import {tagqueue} from "./tag-queue.mjs";
+import {bell} from "./bell.mjs";
+import {qcontact} from "./queue-contact.mjs";
 import {tagmark} from "./tag-mark.mjs";
 import {tide} from "./tide.mjs";
 import {walk} from "./walk.mjs";
@@ -42,6 +44,8 @@ import {fourkey,carryscan,walltest} from "./four.mjs";
 import {twowrites,routed,glider,seam,duplex} from "./record.mjs";
 
 export const controllerModes={
+  bell:["One tick to mark a halt","1","Tape",0],
+  qcontact:["A stationary queue alarm","0","Tape",0],
   tagqueue:["Cyclic tag observer","1","Tape",3,0],
   tagmark:["Is this the halt signal?","001","Tape",0],
   tide:["A remote shortening","1/1101","Index / tail",2,0],
@@ -154,7 +158,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
-  tagqueue,tagmark,tide,walk,slots,reclaim:slots,
+  bell,qcontact,tagqueue,tagmark,tide,walk,slots,reclaim:slots,
   threegate,equity,sweepread:sweepReturn,tritloop:sweepReturn,
   renew,balances,gray,deck,listen,
   writeback,
@@ -179,4 +183,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

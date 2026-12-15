@@ -44,7 +44,7 @@ Input & Padded output & Next phase & Fired this pass?\\
 The middle two outputs agree, so reading only the final queue loses the halt signal. Lean proves this pass specification and the equivalence of eventual firing for any source program. The reduction from Turing machines is an external theorem.
 
 \sectiontitle{What still depends on the observer?}
-\readat{tagqueue}{Queue} handles any table and input. \readat{tagmark}{Ring} gives explicit signals for three entries. Both need an external procedure to select the valid steps. A \readat{beam}{physical return signal} simplifies the procedure. Make the cells distinguish real commands, keep the remaining tape and report a marked one even when the output is empty.
+\readat{tagqueue}{Queue} and \readat{bell}{Bell} both handle arbitrary programs. Bell computes the mark at each recognized launch. A \readat{seal}{single-row test} still needs a history check. Can a final routine write a unique stop symbol that a physical detector can recognize on every tick?
 
 \evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad

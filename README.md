@@ -14,10 +14,9 @@ bit per instruction. All 316 ticks run without outside input.
 
 **Is Rule 30 Turing universal?** Still open. An observer can follow
 any cyclic tag program on one run. A [one-tick gate](COMPASS_BELL.md)
-reports a halt at recognized instruction starts. Watch the [original zero survive
-an append](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
-The [same pulse on two inputs](https://rule30.computer/#circuits?demo=growth&mode=tagmark&t=4704)
-shows why [detecting a halt](guide/universality.md) is harder.
+reports a marked instruction. Compare a [false alarm at tick 65](https://rule30.computer/#circuits?demo=growth&mode=bell&t=65)
+with a [real mark at tick 1,671,969](https://rule30.computer/#circuits?demo=growth&mode=bell&t=1671969).
+The [open question](guide/universality.md) is how the cells can distinguish them.
 
 ## Reading guide
 
@@ -34,7 +33,7 @@ The guides below follow the same order.
 | [IV. Timing and arithmetic](guide/timing.md) | Use delays to count, test for zero and compare two lengths. | [49](https://rule30.computer/rule30-computer.pdf#page=49) |
 | [V. Growing storage](guide/storage.md) | Recover old records after a reset and watch a growing word trigger a stop signal. | [75](https://rule30.computer/rule30-computer.pdf#page=75) |
 | [VI. Scans and transformations](guide/scans.md) | Add numbers of any width and follow cyclic tag programs. | [113](https://rule30.computer/rule30-computer.pdf#page=113) |
-| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [133](https://rule30.computer/rule30-computer.pdf#page=133) |
+| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [139](https://rule30.computer/rule30-computer.pdf#page=139) |
 
 <a name="what-is-proved"></a>
 

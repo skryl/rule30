@@ -1,8 +1,7 @@
 // The two examples use the three-entry pilot with appendants 10, 01
 // and empty. Both start with two zeros. A possible one occurs only at
 // the marked empty appendant, so every pop ends on its first clearance.
-import {row} from "./engine.mjs";
-import {packedOrbit} from "./weighted-engine.mjs";
+import {pilotOrbit} from "./pilot-strip.mjs";
 import {point,finish} from "./program-trace.mjs";
 import {check} from "./readback.mjs";
 
@@ -12,21 +11,7 @@ function install(tape){
     n=16*n+next+2*Number(b);
     next=b==="0"?12:6;
   }
-  const ticks=32*(n+1)+1;
-  // Keep the closed moving suffix from −512 and a whole period at
-  // 7..149. Copy its first ten bits above 149 before every update.
-  const tail=[...0x67ed771fce0944681cc7dbab09da122a6792n.toString(2).padStart(143,"0")].reverse();
-  const words=new Uint32Array(21);
-  for(const [i,b] of [..."1010000",...tail].entries())words[16+(i>>>5)]|=Number(b)<<(i&31);
-  for(let t=0;t<ticks;t++){
-    words[20]=(words[20]&0x3fffff)|(words[16]>>>7)<<22;
-    for(let i=0;i<=20;i++){
-      const a=words[i],b=words[i+1]??0;
-      words[i]=a^((a>>>1)|(b<<31)|(a>>>2)|(b<<30));
-    }
-  }
-  const bits=Array.from({length:662},(_,i)=>(words[i>>>5]>>>(i&31))&1).join("");
-  return row(bits,-512,"0",bits.slice(-143));
+  return pilotOrbit(n+1,43000);
 }
 
 const taps=[9,25,36,43];
@@ -39,7 +24,7 @@ function pop(sim,t){
 }
 export function tagmark(p){
   if(!/^00[01]$/.test(p.word))throw Error("Enter 001 or 000.");
-  const sim=packedOrbit(install(p.word),43000,-140,43300);
+  const sim=install(p.word);
   const events=[],launches=[],stages=[];
   function pointAt(t,id,title,info){
     events.push(point(sim,t,t+70,50,[49],id,title,info,"Line 119"));

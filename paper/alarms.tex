@@ -1,0 +1,209 @@
+\chapter{triad}{SOURCE MODELS}{What can three instructions do?}
+The first \readat{tagmark}{Ring} board takes three instructions. Could we choose their appendants carefully and get a universal machine? For the convention of reporting a one at a designated instruction, the answer is no. There is a single decision procedure for all three-entry tables and all inputs.
+
+\sectiontitle{A deadline in passes}
+A pass consumes the entire tape present at its beginning. Number the first pass zero. Let $n$ be the number of ones in the original tape. If a mark ever occurs, the index of the first marked pass is at most
+\[
+    \max\bigl(12,\;2\lfloor\log_2(\max(1,n))\rfloor+6\bigr).
+\]
+The tape can grow dramatically during these passes. The bound concerns the source program, independently of how many Rule 30 ticks a pass would take.
+
+\sectiontitle{Is a finite automaton enough?}
+For a fixed table, consider the set of original tapes that eventually mark. The marked appendant has no effect on this question. Call the other two appendants $A$ and $B$. Test both orders. The language is nonregular exactly when one ordering meets all four conditions below.
+
+\begin{enumerate}
+\item $A$ has no ones and its length is not divisible by three.
+\item All positions of ones in $B$ agree modulo three.
+\item Their count $k$ is not divisible by three.
+\item Either $k=1$ or the length of $B$ is divisible by three.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+\toprule
+$A$ & $B$ & Reason & Language\\
+\midrule
+\code{10} & \code{01} & Both write ones & Regular\\
+\code{0} & \code{100} & A single productive position & Nonregular\\
+\code{0} & \code{100100} & Two ones and length six & Nonregular\\
+\code{0} & \code{1001000} & Two ones and length seven & Regular\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\aside{In the regular cases the same bound of 13 passes suffices. In each nonregular case the first mark can occur arbitrarily late. A decision algorithm still exists. To use an established universal source we need a larger program family.}
+
+\evidence{\notes{COMPASS_TRIAD}{Three-entry decision}\quad\source{CompassTrimBound}{Trim.allTables}\quad
+\notes{COMPASS_CLASS}{Classification}\quad\source{CompassClassTest}{boundedIff}}
+
+\chapter{bell}{BELL \quad / \quad A GATE FOR ANY TABLE}{A one-tick test at every launch}
+Bell extends Ring to any number of instructions. The program and tape fit into a finite patch between zeros on the left and a repeating 143-cell background on the right. Let $H$ mean that the head is a one and $M$ mean that the tape is nonempty and the current instruction is marked.
+
+\sectiontitle{Three cells, one update}
+At each genuine instruction start $t$, read three adjacent sites. The left site is high. The other two carry the complements of $H$ and $M$. The next value of the center site is their NOR, which equals $H\land M$.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=3pt] (0,0) rectangle (155,38);
+\foreach \x/\txt/\val in {35/{t+9}/1,55/{t+10}/{\neg H},75/{t+11}/{\neg M}}{
+  \node[font=\small,text=ink] at (\x,33) {$\txt$};
+  \fill[navy,rounded corners=1pt] (\x-9,19) rectangle (\x+9,29);
+  \node[font=\bfseries,text=white] at (\x,24) {$\val$};
+  \draw[graytext,thick,->] (\x,18.2) -- (55+.44*\x-24.2,13.1);
+}
+\fill[teal,rounded corners=1pt] (41,2) rectangle (69,12);
+\node[text=white] at (55,7) {$H\land M$};
+\node[anchor=west] at (90,24) {Tick $t$};
+\node[anchor=west] at (90,7) {Tick $t+1$, site $t+10$};
+\end{tikzpicture}
+\end{center}
+
+\sectiontitle{A generated one reaches the gate}
+Use four entries, \code{1} followed by three empty strings. Mark instruction 1, numbering from zero. Start with tape \code{1}. The first instruction consumes that bit and appends another one. When the new one reaches the head, the marked instruction has an empty appendant. Its input still counts.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrcl@{}}
+\toprule
+Gate inputs at tick & Triple & Output & Meaning\\
+\midrule
+\growlab{bell\&t=0}{0} & \code{101} & 0 & Head one, phase zero\\
+\growlab{bell\&t=65}{64} & \code{100} & 1 & Between commands\\
+\growlab{bell\&t=1671969}{1,671,968} & \code{100} & 1 & The new one is marked\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These are compact runs with the table fixed in the reader. Packing the whole program into the row moves the genuine high output to tick 232,138,298,145.
+
+\aside{\textbf{Where is the final tape?} At a known gate output the distance between two physical edges recovers the program, phase and entire tape before the marked step. Identifying the correct pulse is a separate problem.}
+
+\evidence{\notes{COMPASS_BELL}{Encoding}\quad\source{CompassBellSignal}{Bell.visible}\quad
+\source{CompassBellExample}{generated}\quad\source{CompassBellOutput}{onPulse}\quad
+\growlab{bell\&word=-\&t=97}{False alarm on empty input}}
+
+\chapter{duetreader}{BELL \quad / \quad TIMING}{Two cursors follow a growing tape}
+There is another way to find the \readat{bell}{gate}. For a fixed table the reader needs no numerical clock, tape length, address or distance between cursors. It advances two cursors through the same space-time diagram. Each can wait while the other moves ahead.
+
+\sectiontitle{A record that selects the next reading}
+Sample every 32 ticks. From ray $-3$, look left to the first one. Keep a sample when this blank run sets a new length record. A five-cell display gives a color modulo 13. A change of $+1$ or $-1$ between records identifies a digit boundary. The reader uses the second of the two records and takes the gate bit seven or twenty-one ticks later, according to parity.
+
+\sectiontitle{Six records for each new bit}
+The first cursor follows the head. The second scans the original input once to find the end and advances a fixed number of additional records. The next six record intervals have lengths
+\[
+  H,\quad 2H,\quad 4H,\quad 8H,\quad 16H,\quad 32H .
+\]
+The unknown scale $H$ depends on the end address. During these intervals the first cursor advances for a fixed fraction of the second cursor's steps. The controller selects the fraction using the new bit, the end slot parity and whether any older data remain. The six intervals move the second cursor to the next end address, multiplying the scale by 64. Each further appended bit uses the same procedure.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Input \code{1} & Head strobe & End strobe & Gate tick & Bit\\
+\midrule
+Phase 0 & 1 & 217 & 53 & 0\\
+Phase 1 & 52,313 & 64,729 & 1,674,023 & 1\\
+Empty & 56,537 & 64,729 & 1,809,205 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+This is the same compact four-rule example. The readout is later because the second record identifies the first. At phase 1 the newly appended one triggers the gate.
+
+\aside{\textbf{What does the reader remember?} In addition to a fixed control table, the reader has two record lengths and access to two different times. The lengths and the separation in time can grow without bound. Neither cursor ever moves back.}
+
+\evidence{\notes{COMPASS_BELL_DUET}{Two-cursor replay}\quad\source{CompassBellDuetRate}{Rate}\quad
+\source{CompassBellDuetVisit}{Visit.output}\quad\source{CompassBellDuetVisit}{detection}}
+
+\chapter{seal}{SINGLE-ROW OBSERVATION}{What do the edges tell us?}
+Can the reader arrive late, look at just one row and decide if this is a marked instruction? Yes, if it can measure two absolute positions and verify an entire candidate history. This interpretation of \readat{bell}{Bell} is called Seal.
+
+\sectiontitle{The two measurements}
+Let $L$ be the leftmost one and $R$ the rightmost site that disagrees with the site 143 cells farther right. Write $s$ for the input's initial index. The edges obey
+\[
+ L=-64s-2-t,\qquad R=6+t .
+\]
+Thus $4-L-R$ gives $64s$ and $R-L-8$ gives $64s+2t$. The first number supplies the program and input. The second, at suitable residues, offers a candidate command with consumed prefix $u$ and surviving tape $v$.
+
+\sectiontitle{Checking a candidate}
+Start a fast cursor on $uv$ and match the original input. For each successive bit of $u$, a slow cursor reads the bit. For a one, the fast cursor must match the corresponding appendant. Reject any attempt to read when the cursors coincide. Require the fast cursor to finish at the end of $uv$. Check the full encoding and read the actual bit at $R+3$.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rcl@{}}
+\toprule
+Tick & Gate & Result on packed four-rule input \code{1}\\
+\midrule
+1 & 0 & Initial command\\
+232,138,298,145 & 1 & Fails the history check\\
+467,966,448,417 & 1 & Reads the generated one\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Carrying the consumed bits in the terminal field changes the dates of valid commands. The earlier high pulse is correct for the original Bell schedule. Seal selects the later one.
+
+\aside{\textbf{What can be recovered?} Every valid row determines the program, input, entire consumed prefix, phase and current tape. The predicate works at every tick. Its verification cost can increase with the length of the history.}
+
+\evidence{\notes{COMPASS_SEAL}{Single-row test}\quad\source{CompassSealAlarm}{Seal.detects}\quad
+\source{CompassSealOrder}{adjacent}\quad\notes{COMPASS_SENTINEL}{Remove the coincidence test}\quad
+\notes{COMPASS_SEAL_SCAN}{Binary reader}}
+
+\chapter{stripe}{CONTROL EXPERIMENT}{A block and a stationary stripe}
+Does an exact answer from the \readat{seal}{edge reader} establish that Rule 30 is doing the computation? Consider a control experiment. Replace Rule 30 by a system that only expands a solid interval over a stationary stripe. Feed the resulting rows to the \emph{same} reader.
+
+\sectiontitle{Reproduce all three observations}
+The raw gate trace along $R+3$ repeats the word \code{1001011010010} with starting offset $32s$ modulo 13. Its entire future comes from the periodic background. Put a solid block on the first track, from $-64s-2$ to 6. Every tick each bit becomes the OR of itself and its two neighbors. This grows the interval by one on either side.
+
+On a second track paint the repeating word, starting at site 6 with phase $32s-3$. Keep this track fixed. The visible bit at each site uses only the tracks here and the block bit immediately to the right.
+
+\begin{center}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}ccl@{}}
+\toprule
+Block here & Block to the right & Show\\
+\midrule
+0 & Either & Stationary bit, blank below site 6\\
+1 & 1 & One\\
+1 & 0 & Complement of stationary bit\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The inversion locates the last disagreement because 143 is a multiple of 13. The two edges and the gate bit agree with Bell at every tick. Lean proves equality of the command and alarm verdicts on all programs and inputs. The history check explains how these simple measurements can give such powerful answers.
+
+\sectiontitle{Could a small memory replace the history?}
+On Bell, and on Queue at fixed program, every input starts at some age of the same moving trajectory. Give a detector the whole moving row at each tick and $n$ states between ticks. Compare paths at equal ages of that trajectory. Once their states agree, their futures agree.
+
+At most $n$ silent paths can avoid each other forever. Choose a maximal such collection. A query either alarms or joins a listed silent path. This gives a terminating decision procedure for each fixed computable detector, using a finite list whose existence is nonuniform. A universal halt language cannot work this way. Absolute sites and independent cursors lie outside this argument.
+
+\evidence{\source{CompassSealClock}{periodic}\quad\notes{COMPASS_SEAL_CONTROL}{Control experiment}\quad
+\source{CompassSealControl}{identical}\quad\notes{COOK_MONITOR}{Finite memory}\quad
+\source{CookMonitorSearch}{total}}
+
+\chapter{qcontact}{STATIONARY DETECTION}{A fixed alarm after a generated read}
+Modify the \readat{tagqueue}{Queue} board to send a signal back to sites 0 and 1. Watch this pair at every tick. The first appearance of \code{01} is an alarm. The reader is now part of the initial row.
+
+\sectiontitle{A one-bit experiment}
+A single instruction consumes one bit. On a one it appends another one. The zero input empties. The one input keeps producing a new one. The prepared reader travels to a cell moving right from site 45,502. At tick 5,824 the reader captures it at site 51,326.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rccl@{}}
+\toprule
+Tick & Input 0 & Input 1 & Observation\\
+\midrule
+\growlab{qcontact\&word=1\&t=1600}{1,600} & 0 & 1 & On 1, search finds the old end\\
+\growlab{qcontact\&word=1\&t=3648}{3,648} & 1 & 0 & A new one has been read\\
+5,696 & 0 & 1 & The same moving tap\\
+\growlab{qcontact\&t=5824}{5,824} & 1 & 0 & Reader captures the bit\\
+134,154 & 1 & 0 & Signal reaches site 2\\
+\growlab{qcontact\&t=134155}{134,155} & \code{01} & \code{00} & Sites 0 and 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+There is no earlier alarm. On input 1 the detector stays silent forever. At capture the two rows agree everywhere to the left of the contact. In a diagnostic copy, flipping only the captured bit reverses the outcome on both inputs.
+
+\sectiontitle{All input lengths and actual growth}
+A second theorem covers every binary input for the one-rule program that writes \code{011} on a one. Each such write increases the number of ones by one. The source empties exactly on tapes containing no ones.
+
+The encoder places literal copies of the input among zero blocks. The choice of blocks and the capture time are the same for every input of a given length and choice of delay. On the growing branch a tap that saw the old end later distinguishes a generated zero. The fixed alarm is exact. With two literal input bits the tap at tick 117,579,776 computes NOR.
+
+\aside{We can choose arbitrarily many prior growth commands when preparing the board. The contact time is still fixed in advance. A universal program must be able to report a halt after an unknown amount of work.}
+
+\evidence{\notes{COMPASS_QUEUE_STATION}{One-bit replay}\quad
+\source{CompassQueueStationRead}{singleCell}\quad
+\notes{COMPASS_QUEUE_MASK}{All input lengths}\quad\source{CompassQueueMaskCode}{Mask.exact}}

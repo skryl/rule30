@@ -15,6 +15,9 @@ Rows are functions from the integers to bits. The local update is
 | --- | --- |
 | [Bell gate](../Rule30/CompassBellGate.lean), [orbit](../Rule30/CompassBellOrbit.lean) and [output](../Rule30/CompassBellOutput.lean) | Every table and input. At a recognized launch one tick computes the marked event. The output row encodes the program, phase and tape. |
 | [Single row](../Rule30/CompassSealAlarm.lean) and [order](../Rule30/CompassSealOrder.lean) | Two absolute edges and one raw bit give an exact marked event when a reader checks the candidate history. |
+| [Control experiment](../Rule30/CompassSealControl.lean) | The same reader returns identical answers at every tick on a solid interval expanding over a fixed stripe. |
+| [Bell cursors](../Rule30/CompassBellDuetVisit.lean) and [Queue cursors](../Rule30/ForwardDuetRead.lean) | Two observers moving forward through the same history suffice. They may read rows arbitrarily far apart in time. |
+| [Stationary alarm](../Rule30/CompassQueueMaskCode.lean) | For the one-rule program appending 011, an alarm at sites 0 and 1 detects eventual emptiness for any input. The capture time is set in advance. |
 | [Finite-memory test](../Rule30/CookMonitorSearch.lean) and [applications](../Rule30/CookMonitorQueue.lean) | Eventual acceptance by any fixed computable finite controller that sees each moving row is decidable on the installed layouts, at fixed program on Queue. |
 | [Stationary Queue](../Rule30/CompassQueueStation.lean) | A prescribed generated read controls a permanent alarm on a one-rule family with one variable bit. |
 | [Three-entry decision](../Rule30/CompassTriadSource.lean), [pass bound](../Rule30/CompassTrimBound.lean) and [classification](../Rule30/CompassClassTest.lean) | Marked reachability is decidable for every three-entry table. A test on the two unmarked entries decides regularity. |

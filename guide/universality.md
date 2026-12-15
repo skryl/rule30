@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 133](https://rule30.computer/rule30-computer.pdf#page=133) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 139](https://rule30.computer/rule30-computer.pdf#page=139) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -17,20 +17,31 @@ prescribed site would suffice.
 | [Bell](../COMPASS_BELL.md), the extended Ring | At every instruction start the head bit and phase feed a one-tick gate. A single cell reports their conjunction for **any table and input**. | Recognizes starts by measuring the width and waiting for the correct pop and append. |
 | [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | Uses the table dimensions and head address. It finds the end and compares a strip with the row after removing the head. |
 
-**The two strongest signals so far.** On [Bell](../COMPASS_BELL.md)
-a generated one reaches the designated phase and lights the gate at
-tick 1,671,969. On an empty tape the same gate pulses at tick 97.
-A modified [Queue](../COMPASS_QUEUE_STATION.md) does have a stationary
-alarm with no false positives for a one-rule family. It samples a
-generated symbol at a time chosen during preparation. The open step
-is detecting an arbitrarily late event on an arbitrary program.
+**Compare two signals.** On Bell a generated one reaches the
+[marked phase at tick 1,671,969](https://rule30.computer/#circuits?demo=growth&mode=bell&t=1671969).
+On an [empty tape](https://rule30.computer/#circuits?demo=growth&mode=bell&word=-&t=97)
+the same gate pulses at tick 97. A modified Queue has a [stationary
+alarm](https://rule30.computer/#circuits?demo=growth&mode=qcontact&t=134155)
+with no false positives on a [one-bit family](../COMPASS_QUEUE_STATION.md).
+The [growing program](../COMPASS_QUEUE_MASK.md) that appends 011 on
+a one has a stationary test for every finite input. Both experiments
+use a capture time selected during preparation.
 
 **Can a single row tell us which pulses count?** [Seal](../COMPASS_SEAL.md)
 reads the two absolute edge positions and a single cell. The edges
 encode a candidate history. Checking that history gives an exact answer
 on every tick, even if we have never seen an earlier row. The length of
 the history check can grow without bound. A local alarm would remove
-this external computation.
+this external computation. A [control experiment](../COMPASS_SEAL_CONTROL.md)
+replaces the queue with an expanding solid block on a stripe. The
+same reader still accepts exactly the same commands on every input.
+
+**What if the program writes a stop symbol?** A final instruction
+can write a reserved word in the encoded tape. We still need a way
+to distinguish that write from incidental appearances of the same
+pattern during other updates. [Two forward cursors on Bell](../COMPASS_BELL_DUET.md)
+or [two moving sensors on Queue](../FORWARD_DUET.md) can follow the
+legal steps. Their observations may be arbitrarily far apart in time.
 
 **Watch an actual step.** With tape 10 the [reader removes a one](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=256).
 The other zero survives and the [new zero follows it](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
@@ -92,8 +103,8 @@ a four-rule queue empties or grows forever.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=134).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=136)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=140).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=142)
 would settle the question.
 
 | Approach | What the construction still needs |

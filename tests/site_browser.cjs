@@ -100,7 +100,7 @@ async function run() {
     assert.equal(await page.locator(".circuit-tabs a").count(),17);
     assert.equal(await page.locator(".small-lab option").count(),17);
     await click(".circuit-tabs .index-jump");
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),134);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),136);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -396,7 +396,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),134);
+    assert.equal(await page.locator("#c-mode option").count(),136);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -411,6 +411,14 @@ async function run() {
     await click("#c-flip");await time(3584);await at("#c-value","11");
     await page.fill("#c-word","3/4/6/5");await click("#c-run");await setTick(3584);await at("#c-value","11");
     assert.equal(await page.locator("#c-flip").isVisible(),false);
+    await selectProgram("bell",65,"1");
+    await at("#c-action","A false alarm");
+    await setTick(1671969);await at("#c-action","A real marked one");
+    await page.fill("#c-word","-");await click("#c-run");await setTick(97);
+    await at("#c-action","A false alarm");
+    await selectProgram("qcontact",134155,"01");
+    await click("#c-flip");await time(134154);await at("#c-value","0");
+    await setTick(134214);await at("#c-action","Permanent silence");
     await selectProgram("tagmark",4704,"1");
     await setTick(29280);assert.match(await page.textContent(".round-detail"),/Marked/);
     await page.fill("#c-word","000");await click("#c-run");await setTick(4704);await at("#c-value","1");
@@ -645,8 +653,9 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),257);
-    assert.match(await page.textContent(".headline"),/4 × 123⁸⁷/);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),267);
+    assert.match(await page.textContent(".progress"),/4 × 123⁸⁷/);
+    assert.match(await page.textContent(".headline"),/A mark at 1,671,969/);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
@@ -662,6 +671,9 @@ async function run() {
       "circuits?demo=growth&mode=renew&word=385/386&state=1&flip=1&t=6185",
       "circuits?demo=growth&mode=balances&t=1493",
       "circuits?demo=growth&mode=balances&word=5/4/10/9&state=3&flip=1&t=5632",
+      "circuits?demo=growth&mode=bell&t=1671969",
+      "circuits?demo=growth&mode=bell&word=-&t=97",
+      "circuits?demo=growth&mode=qcontact&t=134155",
       "circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792",
       "circuits?demo=growth&mode=tagmark&word=000&t=4704",
       "circuits?demo=growth&mode=tide&word=32/1101&state=1&t=1369",

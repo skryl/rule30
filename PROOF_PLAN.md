@@ -8,15 +8,25 @@ allow the observer to remain a tool for verifying the simulation.
 | Construction | Verified | Still required |
 | --- | --- | --- |
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
-| [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. The reader finds each step. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm for a one-rule family. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
+| [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm. The [011 program](COMPASS_QUEUE_MASK.md) has a stationary alarm for every finite input. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
+
+**A halt register.** A simulator could stop the first time sites 0 and
+1 read `01`. A single tick suffices. A compiler may include a final
+routine to write the signal. The proof must exclude accidental matches
+at every earlier tick and forever on nonhalting inputs. The 011 example
+meets this condition for a program that halts exactly on all-zero tapes.
+The open goal is a register that works for arbitrary computations.
 
 **Can the signal be checked on a single row?** [Seal](COMPASS_SEAL.md)
 does this for every program and input on Bell. It measures both
 absolute edges and reads one gate bit. The distances encode a candidate
 history. Two forward cursors verify it. The result is exact, including
 the order of all commands, without a supplied observation schedule.
-The verification still performs an unbounded computation. The goal
-is a physical signal with no such validation.
+The verification still performs an unbounded computation, even with
+a [forward scan of binary measurements](COMPASS_SEAL_SCAN.md). A
+[control experiment](COMPASS_SEAL_CONTROL.md) gives the reader an
+expanding solid interval and a stationary stripe. It accepts the same
+events at the same ticks. The raw gate follows a 13-tick cycle.
 
 **What to keep from the original Ring.** The [three-entry layout](COMPASS_RING.md)
 has a [returning cursor](COMPASS_SHUTTLE.md) and [two sensors](COMPASS_BEAM.md)
@@ -52,6 +62,10 @@ uses relative delays. A [pair of pulse timers](FORWARD_PULSE.md)
 avoids an input length measurement. The timers can grow without bound.
 On a four-entry nonregular example, [three cursors](COMPASS_BELL_HALF.md)
 or [two cursors](COMPASS_BELL_TANDEM.md) suffice for all binary inputs.
+For any fixed table, [two forward cursors on Bell](COMPASS_BELL_DUET.md)
+use records of increasingly long blank runs. [Two views on Queue](FORWARD_DUET.md)
+use a regular test of a right half-row. Both require access to rows
+that can be arbitrarily far apart in time.
 
 **Two counters.** A [recurring comparison](WATCH_HEAD_EQUITY.md)
 now selects the amount to increment. When U is larger, V gains one

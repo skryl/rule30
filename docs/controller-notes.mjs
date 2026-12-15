@@ -2,6 +2,10 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  bell:["A new one fires the gate","A program writes a one. The next instruction reads it. Three adjacent cells produce the marked result in a single tick.",
+    "Choose 1 to follow the new one, 0 to empty the tape or − to start empty. Compare the two identical triples on input 1."],
+  qcontact:["Listen at two fixed sites","A traveling reader carries one bit back from a queue. Watch sites 0 and 1 for the first 01. The simulator checks every tick.",
+    "Enter 0 for an emptying queue or 1 for a repeated append. Flip the captured bit to test its influence."],
   tagmark:["The same pulse can mean two things","Watch one moving cell. Both tapes give a one at tick 4,704. Only on tape 001 does that tick start a marked instruction.",
     "Compare 001 and 000 at ticks 32 and 4,704. These two runs need no edits. The external reader decides which pulses count."],
   tagqueue:["A queue on one Rule 30 run","A cyclic tag program takes one bit off the front. On a one, it also copies the current program entry to the back. An external observer finds each new step by comparing moving strips of cells.",
@@ -226,6 +230,16 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  bell:["Which pulse belongs to the program?",
+    "The first of four instructions appends a one when it reads a one. The remaining three append nothing. The second instruction is marked. The program reports if this instruction consumes a one.",
+    "At a launch, cells t + 10 and t + 11 are both zero exactly when the tape starts with a one in the marked phase. Cell t + 9 is high. Rule 30 computes NOR at site t + 10 on the next tick. The same triple appears between commands.",
+    "This compact example uses a fixed table. The general construction can put an arbitrary program into the row. The gate output repeats every 13 ticks, so an observer must still identify the launches. The simulator updates a moving strip with a 143-cell repeating tail.",
+    "COMPASS_BELL",["CompassBellSignal","visible",16],["CompassBellExample","generated",35],["CompassBellExample","early",41],["CompassBellOutput","onPulse",52]],
+  qcontact:["The first 01 or silence forever",
+    "On input 1 the only instruction consumes one and appends one. On input 0 it consumes zero and the tape empties. This is a modified Queue board with a return path to two fixed sites.",
+    "The prepared reader captures a cell at tick 5,824. Try both inputs. The detector fires on 0. On 1 it reaches a region of states proved to stay silent. Flipping just the captured cell reverses the answer in a diagnostic run.",
+    "The proof allows arbitrary runs of zeros around one variable bit and any prescribed number of prior re-appends. The read time depends on these parameters. A general program would need a trigger that can respond at an unknown time.",
+    "COMPASS_QUEUE_STATION",["CompassQueueStationChoice","exact",111],["CompassQueueStationRead","reread",33],["CompassQueueStationRead","singleCell",52]],
   tagmark:["A marked one at the start of a step",
     "Three instructions repeat. On a one they append 10, 01 and the empty string. A one at the start of instruction 2 is the marked event. The first two bits here are both zero, so these examples require no appends.",
     "At an instruction boundary, sites t + 70 to t + 72 give the phase and head. Site t + 119 alone signals a marked one. On either tape it also lights at tick 32, between instructions. Watched continuously, this line lights within 384 ticks for every input.",
@@ -786,6 +800,18 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.bell)return '<h2>Compare the same gate</h2><div class="revisit-list">'+
+    link("bell","1",0,65,"A pulse between commands","Ignore")+
+    link("bell","-",0,97,"A pulse on the empty tape","Ignore")+
+    link("bell","0",0,97,"No new symbol","Low")+
+    link("bell","1",0,800,"The old one is gone","Pop")+
+    link("bell","1",0,1671969,"The written one returns","Mark")+"</div>";
+  if(s.qcontact)return '<h2>Follow the returning bit</h2><div class="revisit-list">'+
+    link("qcontact","1",0,3648,"Read a generated one","Probe")+
+    link("qcontact","0",0,5824,"Capture on input 0","High")+
+    link("qcontact","1",0,5824,"Capture on input 1","Low")+
+    link("qcontact","0",0,134155,"The first 01","Alarm")+
+    link("qcontact","1",0,134214,"No future 01","Silent")+"</div>";
   if(s.tagmark)return '<h2>Check the same physical cell</h2><div class="revisit-list">'+
     link("tagmark","001",0,32,"Site 151 lights early","Ignore")+
     link("tagmark","000",0,1632,"Third instruction on 000","Zero")+

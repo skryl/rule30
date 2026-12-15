@@ -771,6 +771,30 @@ for(const [mode,word] of [["watch","G"],["watchgate","A0"],["sensor","12"],["for
 // Exhaust the small truth tables as well as changing each address bit.
 import {controllerModes} from "../docs/controller-engine.mjs";
 {
+  const [a,b,c]=["1","0","-"].map(word=>replayStorage({mode:"bell",word}));
+  assert.deepEqual(a.checkpoints,[0,1,64,65,800,1671968,1671969]);
+  assert.deepEqual(a.events.map(e=>e.value),["101","0","100","1","11","100","1"]);
+  assert.deepEqual(b.bell,{pop:96,launch:96});
+  assert.deepEqual(c.bell,{pop:null,launch:null});
+  assert.deepEqual([b.events.at(-1).value,c.events.at(-1).value],["0","1"]);
+  assert.throws(()=>storageRun(null,{mode:"bell",word:"01"}));
+  assert.throws(()=>storageRun(null,{mode:"qcontact",word:"-"}));
+  for(const s of [a,b,c])for(const t of [0,1,31,32,63,64,s.end-1]){
+    for(const r of [-512,-31,-3,0,7,9,32,149,150,292,370]){
+      const x=t+r;
+      assert.equal(s.cell(t+1,x+1),s.cell(t,x)^(s.cell(t,x+1)|s.cell(t,x+2)));
+    }
+  }
+  for(const word of ["0","1"])for(const flip of [false,true]){
+    const s=replayStorage({mode:"qcontact",word,flip});
+    assert.deepEqual(s.edit,[5824,51326]);
+    assert.equal(s.events[4].value,word==="1"?"0":"1");
+    const on=(word==="0")!==flip;
+    assert.deepEqual(s.qcontact,{first:on?134155:null,locked:on?null:134214,capture:5824});
+    assert.equal(s.events.at(-1).value,on?"01":"00");
+  }
+}
+{
   const [a,b]=["000","001"].map(word=>replayStorage({mode:"tagmark",word}));
   assert.deepEqual(a.tagmark.launches.map(s=>s.t),[0,96,1632,42592]);
   assert.deepEqual(b.tagmark.launches.map(s=>s.t),[0,96,4704,29280]);

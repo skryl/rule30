@@ -14,6 +14,11 @@ particular the same orbit has high gate bits that the comparison
 rejects. Every installed input still has the same freely located
 finite word language.
 
+**How much does the reader do?** In a [control experiment](COMPASS_SEAL_CONTROL.md)
+it reports exactly the same commands at exactly the same ticks on a
+solid block expanding over a stationary stripe. The measurements supply
+the initial data and a clock. The reader validates the computation.
+
 ## What the reader sees
 
 Let L be the leftmost one and R the last site whose cell disagrees

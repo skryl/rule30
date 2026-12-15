@@ -32,7 +32,8 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
-  "Queue and memory":["tagqueue","tagmark","tide","walk","slots","reclaim"],
+  "Cyclic tag systems":["bell","qcontact","tagqueue","tagmark"],
+  "Allocation and width":["tide","walk","slots","reclaim"],
   "Repeated decisions":["threegate","equity","sweepread","tritloop"],
   "Memory and control":["renew","balances","gray","deck","listen"],
   "Writing and reading":["writeback","twowrites","routed","glider","seam"],

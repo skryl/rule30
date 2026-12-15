@@ -1,6 +1,6 @@
 // Gate schedules hold sample times. Only show an operand or result once
 // playback has passed the cell that supplies it.
-export const rounds=new Set(["tagqueue","tagmark","walk","slots","reclaim","threegate","equity","sweepread","tritloop","balances","deck","gray","writeback","twowrites","routed","glider","seam","duplex",
+export const rounds=new Set(["bell","qcontact","tagqueue","tagmark","walk","slots","reclaim","threegate","equity","sweepread","tritloop","balances","deck","gray","writeback","twowrites","routed","glider","seam","duplex",
   "fourkey","carryscan","walltest","shuttle","rayread","ribbon","mxprogram","mxloop","mxalarm",
   "vault","speednand","sampler","cues","journey","lasting"]);
 function schedule(s){

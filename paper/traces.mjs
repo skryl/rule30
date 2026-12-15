@@ -442,6 +442,20 @@ for(const state of [0,1]){
 
 // Check the two kinds of return and the pulse between commands.
 {
+  const bell=storageRun(null,{mode:"bell",word:"1"});
+  assert.deepEqual(bell.checkpoints,[0,1,64,65,800,1671968,1671969]);
+  assert.deepEqual(bell.events.map(e=>e.value),["101","0","100","1","11","100","1"]);
+  const silent=storageRun(null,{mode:"bell",word:"-"});
+  assert.equal(silent.cell(97,106),1);
+  for(const word of ["0","1"])for(const flip of [false,true]){
+    const v=storageRun(null,{mode:"qcontact",word,flip});
+    const hit=(word==="0")!==flip;
+    assert.deepEqual([1600,3648,5696,5824].map(t=>v.cell(t,t+45502)),word==="1"?[1,0,1,0]:[0,1,0,1]);
+    assert.equal(v.cell(134154,2),Number(hit));
+    assert.equal(v.read(134155,0,2),hit?"01":"00");
+    assert.equal(v.qcontact.first,hit?134155:null);
+    assert.equal(v.qcontact.locked,hit?null:134214);
+  }
   const q=storageRun(null,{mode:"tagqueue",word:"1",state:0});
   assert.deepEqual(q.tagqueue.steps.map(s=>s.end),[12544,80128,129280,522496]);
   const z=storageRun(null,{mode:"tagqueue",word:"10",state:1});

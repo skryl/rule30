@@ -10,6 +10,18 @@ import quad_shuttle
 import quick_arrival
 import quick_mixer
 import watch_ray
+from compass_queue_station import Request
+
+
+def queue_contact(v):
+    """Initial cone for the stationary detector and moving contact."""
+    r = Request().history(v)
+    origin, due = r.origin(0)+1, r.deadline(0)
+    start = -due-60-600
+    west = r.rail(0, origin-start)
+    assert len(west) == origin-start
+    return dict(start=start, origin=origin, due=due, capture=r.depth,
+                word=hex(r.initial), west=hex(int("".join(map(str, west)), 2)))
 
 
 def ray_pair(i, j):
@@ -29,6 +41,7 @@ lean = (root/"Rule30"/"QuickMixerDelay.lean").read_text()
 base = int(lean.split("def base := ")[1].splitlines()[0], 0)
 
 values = dict(
+    contact=[queue_contact(b) for b in (0, 1)],
     rays={f"{i}/{j}": ray_pair(i, j) for i, j in ((1, 3), (0, 2), (2, 4))},
     shuttle=hex(quad_shuttle.controller(3)),
     period=quad_shuttle.PERIOD,

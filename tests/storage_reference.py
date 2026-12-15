@@ -70,6 +70,18 @@ def shuttle_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode == "bell":
+        from compass_bell import Target, Program, launch
+        from compass_ring import BASE, clipped
+        p = Target(Program(("1", "", "", "")), 1)
+        return clipped(BASE, 32*launch(p, 0, 0, "" if word == "-" else word)+1, 512)
+    if mode == "qcontact":
+        from compass_queue_station import Request, bits
+        r = Request().history(int(word))
+        start = -r.deadline(0)-660
+        rail = r.rail(0, r.origin(0)+1-start)
+        data = rail[::-1]+bits(r.initial, r.initial.bit_length())
+        return Row("".join(map(str, data)), start)
     if mode == "tagmark":
         from compass_ring import BASE, launch, clipped
         return clipped(BASE, 32*launch(0, word)+1, 512)
@@ -742,6 +754,10 @@ for trace in json.load(sys.stdin):
     else:
         assert seed == Row(**trace["seed"]), (mode, word, state, "seed")
     windows = [(t, x, len(s)) for t, x, s in trace["samples"]]
+    if mode == "bell":
+        from compass_ring import verify
+        verify(seed, {(t, x-t, len(s)): s for t, x, s in trace["samples"]}, 512)
+        continue
     edit = tuple(trace["edit"]) if trace["flip"] else None
     _, readings = orbits.sample(seed, windows, flip=edit)
     for (tick, site, shown), actual in zip(trace["samples"], readings, strict=True):

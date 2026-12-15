@@ -11,7 +11,7 @@
 \sectiontitle{What works now}
 One register runs all 16 Boolean gates. A second runs \readat{dfa}{any four-state automaton}. Other layouts evaluate Boolean formulas, compare unbounded lengths and use a written bit as a memory address.
 
-An observer can recover every step of an \readat{tagqueue}{arbitrary cyclic tag program} on one Rule 30 run. It has to decide which rows start instructions. A \readat{tagmark}{physical pulse} can mean two different things. Can the cells make that distinction themselves?
+An observer can recover every step of an \readat{tagqueue}{arbitrary cyclic tag program} on one Rule 30 run. A \readat{bell}{physical gate} reports a marked instruction in one tick. The same pulse appears between commands. Can the cells distinguish the two?
 
 \sectiontitle{Where to start}
 For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
@@ -64,7 +64,7 @@ The simulation and pass theorems already turn these obligations into a halting e
 \chapter{guide}{CONTENTS \quad / \quad 1 OF 2}{Programs, signals and memory}
 Select a chapter to open it. The \readat{guide2}{next page} covers timing, growing words, the limits of control and the routes to universality.
 \par\begingroup
-\setlength{\parskip}{2.2pt}
+\setlength{\parskip}{.85pt}
 \small
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{I\quad Programs and finite control}
@@ -116,6 +116,16 @@ Select a chapter to open it. The \readat{guide2}{next page} covers timing, growi
 \jump{courier}{A write becomes an instruction}
 \jump{mux}{One address every 16 ticks}
 \jump{rhythm}{A write chooses a word test}
+\topic{IV\quad Timing and arithmetic}
+\jump{10}{An integer in a position}
+\jump{11}{Zero tests and addition}
+\jump{12}{Polynomial arithmetic}
+\jump{13}{Repeating conditional tests}
+\jump{15}{A bit chooses a receiver}
+\jump{addressing}{A computed array address}
+\jump{alarm}{A fixed alarm after a decision}
+\jump{roundtrip}{Signals that turn and return}
+\jump{capture}{Capture a generated match}
 \topic{Continue reading}
 \jump{guide2}{Timing and growing storage}
 \jump{coverage}{What one orbit can supply}
@@ -137,16 +147,7 @@ Who chooses the next operation? Where is the previous answer? Can the circuit us
 \setlength{\parskip}{.45pt}
 \fontsize{9.0}{10.3}\selectfont
 \noindent\begin{minipage}[t]{.49\linewidth}
-\topic{IV\quad Timing and arithmetic}
-\jump{10}{An integer in a position}
-\jump{11}{Zero tests and addition}
-\jump{12}{Polynomial arithmetic}
-\jump{13}{Repeating conditional tests}
-\jump{15}{A bit chooses a receiver}
-\jump{addressing}{A computed array address}
-\jump{alarm}{A fixed alarm after a decision}
-\jump{roundtrip}{Signals that turn and return}
-\jump{capture}{Capture a generated match}
+\topic{IV\quad Timing and arithmetic, continued}
 \jump{sensor}{Branch and read the input again}
 \jump{quick}{Eight ticks between NAND gates}
 \jump{lifetime}{One bit changes the timing forever}
@@ -183,9 +184,6 @@ Who chooses the next operation? Where is the previous answer? Can the circuit us
 \jump{fresh}{First writes and later decisions}
 \jump{watch}{Testing a growing word on every tick}
 \jump{exit}{A report at 108 or never}
-\end{minipage}\hfill
-\begin{minipage}[t]{.49\linewidth}
-\topic{V\quad Growing storage, continued}
 \jump{deadline}{Can a first hit take arbitrarily long?}
 \jump{ranks}{Two tables bound the first hit}
 \jump{actions}{Give a word a control program}
@@ -193,6 +191,9 @@ Who chooses the next operation? Where is the previous answer? Can the circuit us
 \jump{writing}{Write a gate at a fixed station}
 \jump{chain}{Two dependent gates at one site}
 \jump{quad}{Eight instructions on a growing word}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\topic{V\quad Growing storage, continued}
 \jump{paired}{Retrieve two bits after a reset}
 \jump{fourreturns}{Four answers come back after resets}
 \jump{shuttle}{A record chooses the next operand}
@@ -227,6 +228,12 @@ Who chooses the next operation? Where is the previous answer? Can the circuit us
 \jump{tagmark}{When does a pulse count?}
 \jump{beam}{Two cells that end an append}
 \jump{cook}{Can we look for a word anywhere?}
+\jump{triad}{What can three instructions do?}
+\jump{bell}{A one-tick test at every launch}
+\jump{duetreader}{Two cursors follow a growing tape}
+\jump{seal}{What do the edges tell us?}
+\jump{stripe}{A block and a stationary stripe}
+\jump{qcontact}{A fixed alarm after a generated read}
 \topic{VII\quad Paths to universality}
 \jump{limits}{Which shortcuts are ruled out?}
 \jump{tags}{Cyclic tags and the next pass}

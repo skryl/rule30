@@ -12,7 +12,8 @@ conditions for a marked event, both complemented. One Rule 30 update
 computes their NOR. The output is one exactly when a one is about to
 be consumed in the designated phase.
 
-**The gate also fires between instructions.** The observer chooses the
+**The gate also fires between instructions.** Its full output repeats
+[every 13 ticks](COMPASS_SEAL_CONTROL.md). The observer chooses the
 instants that count. It performs arithmetic on a distance that grows
 without bound. The theorem establishes an exact signal at recognized
 launches. A local test that works continuously remains open.
