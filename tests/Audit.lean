@@ -18731,3 +18731,35 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Sieve.sent
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Sieve.received
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.firstSender
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.survivor
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.original
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.later
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.made
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.twice
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.covers
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.classification
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.pulse
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.unqualified
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.exactAlarm
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.runOne
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.runTen
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.lastRay
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.lastWrite
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.unchanged
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.tooLate
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.prepared
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.charged
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.top
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.wall
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.commands
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.table
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.retained
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.senderRay
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.reader
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.firstWrite
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.secondWrite
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.FirstMark.bits
+}

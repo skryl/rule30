@@ -19,6 +19,14 @@ writes a permanent stop symbol on the simulated tape. A separate
 at one fixed cell. The [open problem](guide/universality.md) is to
 get an unmistakable signal for arbitrary programs.
 
+**A generated first mark.** In a [two-command Queue](WATCH_HEAD_FIRST.md),
+the first instruction can generate the first marked one. A fixed pair of
+cells reports correctly on all seven tapes of length zero through two.
+On input `1`, changing the generated cell at tick 196 prevents the report
+at 15,390. On input `10`, an earlier write determines the outcome before
+the final mark could reach the detector. The result covers a finite
+family. A [separate reader](COMPASS_QUEUE_FAST.md) verifies the commands.
+
 ## Reading guide
 
 The [whitepaper](https://rule30.computer/rule30-computer.pdf) opens with

@@ -48,6 +48,14 @@ a signal at tick 25,310 after 861 receiver cycles. The zero input
 stays silent forever. The generalization to arbitrary source runs
 is open.
 
+**Can a generated one cause the first alarm?** With two different
+instructions and a [four-tick clock](../COMPASS_QUEUE_FAST.md), the
+first command can be unmarked and write the first marked symbol.
+[One stationary pair](../WATCH_HEAD_FIRST.md) works on every tape up
+to length two. A single-site test at the first write on input 1 changes
+the answer. On input 10 the later marked site falls outside the
+alarm’s light cone. An earlier generated bit controls the answer.
+
 **Can a single row tell us which pulses count?** [Seal](../COMPASS_SEAL.md)
 reads the two absolute edge positions and a single cell. The edges
 encode a candidate history. Checking that history gives an exact answer

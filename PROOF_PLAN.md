@@ -32,6 +32,19 @@ permanent silence with a fixed pair. Its proof covers a copy program
 on two one-bit inputs. Extend this recognition to a universal table
 and every finite input, including arbitrarily late first marks.
 
+A [second guard](WATCH_HEAD_SIEVE.md) on this copy layout now rejects
+the first positive contact, rearms and reports at tick 24,676. The
+negative case produces a similar pulse and stays silent forever.
+
+**First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
+supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
+first phase. The fixed pair at 0 and 1 recognizes every tape through
+length two. Changing the generated one on input 1 suppresses the
+alarm. For 10 a prior write can control the alarm, but the later marked
+site cannot reach it before it fires. Next test a productive, infinite
+unmarked orbit on the same receiver as a generated positive. Seek a
+guard that works for unboundedly many prior misses.
+
 **A halt routine.** [Drain](DRAIN.md) compiles any marked table into
 one that presents a unique final one and empties exactly on a source
 mark. This holds even if the unmarked source runs out of data.
