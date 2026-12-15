@@ -1234,3 +1234,5 @@ import Rule30.QuickStopTripletResult
 import Rule30.WatchHeadCanalCounterpointResult
 import Rule30.QuickStopTripletLimit
 import Rule30.ForwardLoomBendPatch
+import Rule30.HiddenTileHollySix
+import Rule30.CompassBellApertureSevenSoundPortPilot
