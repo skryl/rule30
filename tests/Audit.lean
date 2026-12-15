@@ -26275,3 +26275,78 @@ audit_batch {
 #print axioms HiddenTile.Buffer.independent
 #print axioms HiddenTile.Buffer.enableOnly
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.capacity
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.settles
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.front
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.Origin.low
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.Origin.restart
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.Origin.closed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.never
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.inspectOne
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.untouched
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.answer
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.first
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.small
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.mounted
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.loaded
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.bitAt
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.West.head
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.West.start
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.West.step
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.fixed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.held
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.hold
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.shield
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.empty
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.earliest
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.report
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.Blank.moves
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.travels
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.pulse
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.checked
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.length
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.shape
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.admitsPrefix
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.secure
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.permanent
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.frame
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Gap.tail
+}
+
+audit_batch {
+#print axioms Watched.Control.Seven.Edge.Anchor.Link.current
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.selected
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.isolated
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.next
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.test
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.appended
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.track
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.marked
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.exact
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.forever
+#print axioms Watched.Control.Seven.Edge.Anchor.Matches.iff
+#print axioms Watched.Control.Seven.Edge.Anchor.Matches.before
+#print axioms Watched.Control.Seven.Edge.Anchor.turn
+#print axioms Watched.Control.Seven.Edge.Anchor.substitute
+#print axioms Watched.Control.Seven.Edge.Anchor.Cross.single
+#print axioms Watched.Control.Seven.Edge.Anchor.Cross.append
+#print axioms Watched.Control.Seven.Edge.Anchor.Cross.cells
+#print axioms Watched.Control.Seven.Edge.Anchor.counted
+#print axioms Watched.Control.Seven.Edge.Anchor.frameSplit
+#print axioms Watched.Control.Seven.Edge.Anchor.common
+#print axioms Watched.Control.Seven.Edge.Anchor.oneDigit
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.value
+#print axioms Watched.Control.Seven.Edge.Anchor.Mirror.alter
+#print axioms Watched.Control.Seven.Edge.Anchor.Matches.alive
+#print axioms Watched.Control.Seven.Edge.Anchor.atFrame
+#print axioms Watched.Control.Seven.Edge.Anchor.replace
+#print axioms Watched.Control.Seven.Edge.Anchor.optionPhase
+#print axioms Watched.Control.Seven.Edge.Anchor.optionWidth
+#print axioms Watched.Control.Seven.Edge.Anchor.alternative
+#print axioms Watched.Control.Seven.Edge.Anchor.portIndex
+#print axioms Watched.Control.Seven.Edge.Anchor.redirected
+#print axioms Watched.Control.Seven.Edge.Anchor.changes
+#print axioms Watched.Control.Seven.Edge.Anchor.causal
+}

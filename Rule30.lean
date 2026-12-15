@@ -606,3 +606,5 @@ import Rule30.CompassBellApertureSevenReviseControl
 import Rule30.WatchHeadCanalDockResult
 import Rule30.CompassBellCrestGridSeriesInputs
 import Rule30.HiddenTileBufferPacket
+import Rule30.WatchHeadCanalGapList
+import Rule30.CompassBellApertureSevenMirrorControl
