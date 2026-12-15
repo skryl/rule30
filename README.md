@@ -165,7 +165,7 @@ The guides below follow the same order.
 | [IV. Timing and arithmetic](guide/timing.md) | Use delays to count, test for zero and compare two lengths. | [49](https://rule30.computer/rule30-computer.pdf#page=49) |
 | [V. Growing storage](guide/storage.md) | Recover old records after a reset and watch a growing word trigger a stop signal. | [75](https://rule30.computer/rule30-computer.pdf#page=75) |
 | [VI. Scans and transformations](guide/scans.md) | Add numbers of any width and follow cyclic tag programs. | [113](https://rule30.computer/rule30-computer.pdf#page=113) |
-| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [144](https://rule30.computer/rule30-computer.pdf#page=144) |
+| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [153](https://rule30.computer/rule30-computer.pdf#page=153) |
 
 <a name="what-is-proved"></a>
 

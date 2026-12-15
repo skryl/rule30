@@ -11,7 +11,7 @@
 \sectiontitle{What works now}
 One register runs all 16 Boolean gates. A second runs \readat{dfa}{any four-state automaton}. Other layouts evaluate Boolean formulas, compare unbounded lengths and use a written bit as a memory address.
 
-An observer can follow every step of an \readat{tagqueue}{arbitrary cyclic tag program}. The program can \readat{siren}{write a halt flag}. On a separate growing register, \readat{stopcell}{one physical cell} reports a decision. Can one layout do both?
+An observer can follow every step of an \readat{tagqueue}{arbitrary cyclic tag program}. The program can \readat{siren}{write a halt flag}. Two \readat{seedtwo}{generations of writes} can trigger a fixed alarm on short tapes. Can a local detector handle any program?
 
 \sectiontitle{Where to start}
 For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
@@ -64,8 +64,8 @@ The simulation and pass theorems already turn these obligations into a halting e
 \chapter{guide}{CONTENTS \quad / \quad 1 OF 2}{Programs, signals and memory}
 Select a chapter to open it. The \readat{guide2}{next page} covers timing, growing words, the limits of control and the routes to universality.
 \par\begingroup
-\setlength{\parskip}{.85pt}
-\small
+\setlength{\parskip}{.45pt}
+\fontsize{9.0}{10.2}\selectfont
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{I\quad Programs and finite control}
 \jump{01}{The local rule and the register}
@@ -93,8 +93,6 @@ Select a chapter to open it. The \readat{guide2}{next page} covers timing, growi
 \jump{vault}{A bit outside the reset word}
 \jump{journey}{Return to one physical address}
 \jump{lasting}{What one initial cell can do}
-\end{minipage}\hfill
-\begin{minipage}[t]{.49\linewidth}
 \topic{III\quad Memory and writes}
 \jump{14}{Two gates share a register}
 \jump{coupled}{Sequencing and arithmetic}
@@ -103,6 +101,9 @@ Select a chapter to open it. The \readat{guide2}{next page} covers timing, growi
 \jump{20}{One pass through a tape}
 \jump{twice}{Two writes to the same pair}
 \jump{retain}{A pair survives its next visit}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\topic{III\quad Memory and writes, continued}
 \jump{selectors}{Two selectors and two times}
 \jump{sweeps}{Three sweeps over one vector}
 \jump{enable}{Compute a gate's enable bit}
@@ -126,6 +127,14 @@ Select a chapter to open it. The \readat{guide2}{next page} covers timing, growi
 \jump{alarm}{A fixed alarm after a decision}
 \jump{roundtrip}{Signals that turn and return}
 \jump{capture}{Capture a generated match}
+\jump{sensor}{Branch and read the input again}
+\jump{quick}{Eight ticks between NAND gates}
+\jump{lifetime}{One bit changes the timing forever}
+\jump{sampler}{A stationary NOR every 54 ticks}
+\jump{mixer}{Three commands and a lasting alarm}
+\jump{compare}{Compare two unbounded lengths}
+\jump{decrement}{Reusing a count for subtraction}
+\jump{walk}{A counter that reverses itself}
 \topic{Continue reading}
 \jump{guide2}{Timing and growing storage}
 \jump{coverage}{What one orbit can supply}
@@ -148,14 +157,6 @@ See the \readat{guide}{first page} for programs and circuits. Select any title f
 \fontsize{9.0}{10.0}\selectfont
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{IV\quad Timing and arithmetic, continued}
-\jump{sensor}{Branch and read the input again}
-\jump{quick}{Eight ticks between NAND gates}
-\jump{lifetime}{One bit changes the timing forever}
-\jump{sampler}{A stationary NOR every 54 ticks}
-\jump{mixer}{Three commands and a lasting alarm}
-\jump{compare}{Compare two unbounded lengths}
-\jump{decrement}{Reusing a count for subtraction}
-\jump{walk}{A counter that reverses itself}
 \jump{borrow}{A zero flag controls a second register}
 \jump{borrow64}{Two updated registers return}
 \jump{transfer}{Transfer units and reverse}
@@ -194,9 +195,6 @@ See the \readat{guide}{first page} for programs and circuits. Select any title f
 \jump{paired}{Retrieve two bits after a reset}
 \jump{fourreturns}{Four answers come back after resets}
 \jump{shuttle}{A record chooses the next operand}
-\end{minipage}\hfill
-\begin{minipage}[t]{.49\linewidth}
-\topic{V\quad Growing storage, continued}
 \jump{deep}{A decision from arbitrarily deep data}
 \jump{simultaneous}{Many answers at once}
 \jump{pulse}{A repeated choice at one site}
@@ -207,6 +205,9 @@ See the \readat{guide}{first page} for programs and circuits. Select any title f
 \jump{reclaim}{The next scan reads the release}
 \jump{tide}{Two faraway bits choose a width}
 \jump{tidegrow}{Why the word keeps growing}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+
 \topic{VI\quad Scans and transformations}
 \jump{rings}{Programmable scans and addition}
 \jump{twin}{Three writes at one address}
@@ -239,6 +240,15 @@ See the \readat{guide}{first page} for programs and circuits. Select any title f
 \jump{tapeends}{Which edge should we follow?}
 \jump{stopcell}{One cell can give a reliable answer}
 \jump{contacts}{Two decisions a station can report}
+\jump{seedtwo}{Two generations reach one alarm}
+\jump{spanreturn}{A long return to a fixed detector}
+\jump{canalspeed}{How fast can a packet travel?}
+\jump{reversetime}{A bound from both directions}
+\jump{beatone}{One tick per cyclic tag command}
+\jump{borrowswap}{Can one bit replace a whole pass?}
+\jump{torchlist}{Commands from the initial row}
+\jump{livechain}{A gate that writes its own switch}
+\jump{drum91}{A receiver that waits for a release}
 \topic{VII\quad Paths to universality}
 \jump{limits}{Which shortcuts are ruled out?}
 \jump{tags}{Cyclic tags and the next pass}
