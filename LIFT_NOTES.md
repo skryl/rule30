@@ -43,6 +43,51 @@ on the initial row for every j in `[a,b]`. Successive margins form a
 geometric sum. This step needs the local lifting theorem because the
 rest of the row can be arbitrary.
 
+## Four reverse steps per doubling
+
+[PrizeLiftFour](Rule30/PrizeLiftFour.lean) proves that if 24 divides p
+and the row after four ticks agrees at j and j+p for every j in
+`[a+4, b+74p+4]`, then the initial row agrees at j and j+2p for every
+j in `[a,b]`. In particular the implication holds on the whole line.
+
+Compare the three inverse scans already covered by the three-tick
+theorem, followed by a fourth scan at offsets 0 and 2p. A second copy
+compares offsets p and 3p. As long as a disagreement survives, the
+first rank table confines each scanner to 40 states when its rank
+stays constant. On this smaller set a joint rank and phase separate
+each pair of states from its rotation by one period. The phase returns
+after p steps because its cycles have lengths dividing eight. The
+resulting contradiction is checked in `agree`. The kernel verifies the
+local inequalities at all 243 single states and all 1,600 live pairs.
+Run `python3 scripts/prize_lift_four.py --check` to regenerate the tables.
+
+There is an obstruction to replacing four by five. Repeat the word
+`0xe094ccf9f100172222040a7f` with bit zero at the origin, reading from
+the least significant bit. The initial sites 0 and 48 differ. After
+five ticks the entire row has period 24.
+[PrizeLiftLimit](Rule30/PrizeLiftLimit.lean) checks this on all 96 residues
+and transfers it to the infinite line.
+
+## Blank intervals have a smaller preimage tree
+
+For a blank output block, [PrizeBlank](Rule30/PrizeBlank.lean) tracks only
+preimages that actually occur in the inverse tree. Each branch uses one
+of four possible two-bit starting states. Two passes settle the state and
+a third copy accommodates rotation of the word. The kernel checks that
+period 12 suffices through 17 reverse ticks and period 24 through 65.
+[PrizePullback](Rule30/PrizePullback.lean) handles longer times by
+removing groups of four until 62 to 65 ticks remain.
+
+| Time t | Period P | Extra margin E |
+| --- | --- | --- |
+| 0 to 17 | 12 | 36t |
+| 18 to 65 | 24 | 72t |
+| 66 or more | 24 · 2^⌊(t−62)/4⌋ | 4680 + 73P |
+
+Blankness on `[a+t, b+t+E+P]` at tick t gives equality of sites j
+and j+P on the initial row for every j in `[a,b]`. The right margin
+accounts for unknown exterior data at every inverse step.
+
 ## A shorter contradiction at a moving edge
 
 When a marker occurs at both b and b+p, the corresponding bits at
@@ -62,15 +107,15 @@ A candidate repeating block `0^h w`, where w has length m > 0 and
 begins with one, is impossible for `h ≥ Burst.separation m`. The
 [burst theorem](Rule30/CenterBurst.lean) combines both improvements
 with [faster propagation under a held one](Rule30/PrizePin.lean).
-The sufficient gap grows on the order of `2^(44m/15)`. The earlier
+The sufficient gap grows on the order of `2^(11m/5)`. The earlier
 two-tick argument gave `2^(4.5m)`.
 
 | Burst width m | Earlier sufficient gap | New sufficient gap |
 | ---: | ---: | ---: |
-| 1 | 84,145 | 8,691 |
-| 2 | 21,252,171 | 89,933 |
-| 3 | 84,971,607 | 327,257 |
-| 4 | 21,743,861,873 | 4,847,730 |
+| 1 | 84,145 | 490 |
+| 2 | 21,252,171 | 1,680 |
+| 3 | 84,971,607 | 1,764 |
+| 4 | 21,743,861,873 | 2,365 |
 
 These uniform bounds can be much larger than the best checks for
 particular words. The [distinct-start argument](HIGH_NOTES.md)
