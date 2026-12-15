@@ -641,3 +641,6 @@ import Rule30.CompassBellApertureSevenTorchControl
 import Rule30.WatchHeadCanalFrontierBounds
 import Rule30.HiddenTileDrumRay
 import Rule30.CompassBellCrestTrainStream
+import Rule30.HiddenTileDrumQueue
+import Rule30.ForwardLoomRigidityEast
+import Rule30.CompassBellApertureSevenTwistControl
