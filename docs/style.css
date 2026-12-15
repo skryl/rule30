@@ -529,7 +529,7 @@ button.count-record[aria-current=true]{color:var(--accent);background:#203526}
 .count-record.minor{color:var(--muted);font-size:12px}
 .count-compare .outline{padding:7px 10px;font-size:13px}
 .count-compare .outline[aria-pressed=true]{color:var(--purple);border-color:currentColor}
-.count-lessons .source{margin-right:14px}
+.count-lessons .source{max-width:100%;margin-right:12px;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:760px){
   .count-bench .monitor{grid-template-columns:minmax(0,1fr) minmax(285px,1fr)}
   .count-bench .monitor>div{display:flex;gap:6px}

@@ -9,8 +9,16 @@ comparison between two independently placed fronts.
 for Rule 30. The scanner can be started on a raw binary tape, and one
 fixed encoding maps that tape back to an entire physical row. We obtain
 an exact correspondence on a family of tapes, including at every later
-epoch. Universality of the scanner on these tapes is open. The result
-does not compile arbitrary cyclic tag programs into Rule 30.
+epoch. The scanner has a decidable alarm language on these tapes.
+The result does not compile arbitrary cyclic tag programs into Rule 30.
+
+**Finite bound.** [ShoreBound](Rule30/CompassBellApertureSevenShoreBound.lean) applies `Plan.Pinned` to the whole
+decoder. For any raw input with decoded offset `d`, site 2 stays
+high from tick `9*((d+d%2)/2+2)` on. Only earlier ticks can report.
+This also bounds physical search for marks on every prepared scanner
+input, including cases outside the comparison family. The detector
+language is decidable and nonregular. This alternating western
+exterior rules out a halting reduction for an undecidable source.
 
 ## Two fronts
 

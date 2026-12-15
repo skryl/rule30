@@ -66,7 +66,7 @@ function details(s){
         ${tag(joint?"independent":"changed_exit",22,22)}
         ${proof(file+"Sharp",(joint?"Joint":"Fixed")+".minimum",counterRevision,joint?52:51)}
       </details>
-      <a class="source" href="#proof?route=counters">Two-counter proofs and open steps →</a>
+      <a class="source" href="#proof?route=counters">Two-counter proofs →</a>
     </section>`;
 }
 

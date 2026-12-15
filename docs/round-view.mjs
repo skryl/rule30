@@ -1,6 +1,8 @@
 // Gate schedules hold sample times. Only show an operand or result once
 // playback has passed the cell that supplies it.
-export const rounds=new Set(["qduet","qmast","qrunway","qendless","qcanopy","qrestore","qfork","racorn","bwell","bchain2","rpair","qgrow","qlane","qretry","qseed","qspan","qfront","rdrum","rlive","btwist","btorch","qecho","qdock","qbeat","qgap","bocto","bquint","rrail","qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap","qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut","qcanal","qnor","qrearm","bgrow","sparse","qtwin","brelay","qswitch","batch","shutter","qcycle","qfirst","qsieve","bstation","aperture","stopcell","siren","bell","qcontact","tagqueue","tagmark","walk","slots","reclaim","threegate","equity","sweepread","tritloop","balances","deck","gray","writeback","twowrites","routed","glider","seam","duplex",
+import {readerPanel,displayReader} from "./halt-reader.mjs";
+import {columnPanel,displayColumn} from "./halt-panels.mjs";
+export const rounds=new Set(["qreader","qalias","qpanel","qcut","qgrove","qduet","qmast","qrunway","qendless","qcanopy","qrestore","qfork","racorn","bwell","bchain2","rpair","qgrow","qlane","qretry","qseed","qspan","qfront","rdrum","rlive","btwist","btorch","qecho","qdock","qbeat","qgap","bocto","bquint","rrail","qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap","qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut","qcanal","qnor","qrearm","bgrow","sparse","qtwin","brelay","qswitch","batch","shutter","qcycle","qfirst","qsieve","bstation","aperture","stopcell","siren","bell","qcontact","tagqueue","tagmark","walk","slots","reclaim","threegate","equity","sweepread","tritloop","balances","deck","gray","writeback","twowrites","routed","glider","seam","duplex",
   "fourkey","carryscan","walltest","shuttle","rayread","ribbon","mxprogram","mxloop","mxalarm",
   "vault","speednand","sampler","cues","journey","lasting"]);
 function schedule(s){
@@ -57,15 +59,18 @@ function schedule(s){
 
 const cache=new WeakMap();
 export function roundPanel(s){
+  if(s.readerAt)return readerPanel();
   const [title,steps,hint]=schedule(s);
   cache.set(s,steps);
-  return `<div class="row spread"><h3>${title}</h3><span class="scan-status round-clock"></span></div>
+  return (s.signal?.column?columnPanel():"")+`<div class="row spread"><h3>${title}</h3><span class="scan-status round-clock"></span></div>
     <div class="duet-line round-list">${steps.slice(0,12).map(()=>'<button data-pass><span></span><b>·</b><small></small></button>').join("")}</div>
     <div class="duet-status"><div class="duet-rule round-detail" aria-live="off"></div></div>
     <small>${hint}</small>`;
 }
 
 export function updateRound(panel,s,t){
+  if(s.readerAt)return displayReader(panel,s,t);
+  if(s.signal?.column)displayColumn(panel,s,t);
   const steps=cache.get(s),idx=s.index(t);
   const next=steps.findIndex(e=>e.after>=t),i=next<0?steps.length-1:next;
   const key=i+"/"+idx+(s.flip&&t>s.edit[0]?"+":"");

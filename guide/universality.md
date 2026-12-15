@@ -12,6 +12,26 @@ prescribed site would suffice.
 
 ## See the difference
 
+The [external reader](https://rule30.computer/#circuits?demo=growth&mode=qreader&t=2305)
+uses a single counter. After reading one symbol, it has loaded
+196,608. It measures a width and counts down to a new reading.
+[One](../ONE_COUNTER.md) proves the general algorithm. Counter size
+and row width can both grow without limit. Removing the timing
+test can give [a false positive](https://rule30.computer/#circuits?demo=growth&mode=qalias&t=409600)
+on an input that cycles forever.
+
+The [two-tick test](https://rule30.computer/#circuits?demo=growth&mode=qpanel&t=325)
+keeps one bit of history. It recognizes the first consecutive
+zeros at site 2. This is a physical alarm for every input of
+[one three-entry program](../COMPASS_QUEUE_FLARE_PANEL.md).
+On [a different program](https://rule30.computer/#circuits?demo=growth&mode=qgrove&t=26923)
+the [same fixed test](../COMPASS_QUEUE_FLARE_COLUMN.md) works after
+arbitrarily many complete rewrites. Neither program is a universal
+source. [Glass](../FORWARD_LOOM_GLASS.md) covers arbitrary programs
+through any chosen finite number of commands. Its two cells move
+and require correctly timed readings. Combining the generality of
+the reader with the simplicity of the alarm is open.
+
 Run [Bell on input 1](https://rule30.computer/#circuits?demo=growth&mode=bstation&t=396) and pause at tick 396.
 A moving observer sees a possible launch. From here, Rule 30 runs
 alone. Two cells at 0 and 1 first show `01` at tick 3,740.

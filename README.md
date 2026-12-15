@@ -21,14 +21,24 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
-**How little can an observer do?** On [three restricted constructions](COMPASS_QUEUE_FLARE_COLUMN.md),
+**[Watch a single cell announce a mark](https://rule30.computer/#circuits?demo=growth&mode=qpanel&t=325).**
+On [three restricted constructions](COMPASS_QUEUE_FLARE_COLUMN.md),
 watch one cell for two consecutive zeros. That is the whole test.
 On [Panel](COMPASS_QUEUE_FLARE_PANEL.md) input `10`, site 2 first
-reads `00` at ticks 324 and 325. On `0011` it never does.
+reads `00` at ticks 324 and 325. On [`0011`](https://rule30.computer/#circuits?demo=growth&mode=qpanel&word=0011&t=1836) it never does.
 The [Lean proof](Rule30/CompassQueueFlareColumnPrograms.lean)
 covers every tape for this program. The fixed location matters.
 On the original Queue encoding [even a whole movie of a collision](COOK.md)
 recurs somewhere on every other input to the same program.
+
+* [Run the external reader](https://rule30.computer/#circuits?demo=growth&mode=qreader&t=2305).
+  Follow its unbounded counter through a write and a later read.
+* Compare [a genuine marked opening](https://rule30.computer/#circuits?demo=growth&mode=qalias&word=01&t=180224)
+  with [a false positive](https://rule30.computer/#circuits?demo=growth&mode=qalias&t=409600).
+  Three moving taps show `001` on both inputs.
+* [Choose the first report with one bit](https://rule30.computer/#circuits?demo=growth&mode=qcut&t=4615)
+  or [watch a list get rewritten three times](https://rule30.computer/#circuits?demo=growth&mode=qgrove&t=26923).
+  Both versions use the same two-tick test.
 
 **[Follow a written bit to the alarm](https://rule30.computer/#circuits?demo=growth&mode=qrunway&t=27326).**
 The Queue program cycles through “append 1” and “append nothing”.
