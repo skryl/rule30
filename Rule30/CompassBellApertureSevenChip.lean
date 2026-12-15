@@ -94,11 +94,27 @@ def offset : Token → Phase
 
 def alert := List.replicate 8 flag
 
+
+/-- The terminal pass can use another local test and replenish a
+periodic tail. Both choices are fixed in the finite program table. -/
+structure Scheme where
+  test : Time → Digit → Digit → Digit → Bool
+  extra : Nat
+  fill : Time → Nat → Digit
+
+def plain : Scheme := ⟨gate,2,fun _ _ => 0⟩
+
+variable (σ : Scheme)
+
+def padding (t : Time) :=
+  (List.range σ.extra).flatMap
+    (fun i => [di (t+1) (σ.fill t i) (σ.fill t i)])
+
 def finish (t : Time) (x y z : Digit) : List Token :=
   let a := x-2*z+y
   let b := x-z
   let v := cell t a b x
-  (if gate t a b x then alert else []) ++ [di (t+1) v v]
+  (if σ.test t a b x then alert else []) ++ [di (t+1) v v]
 
 def emit (p : Phase) : Token → List Token
   | kc x => [kd (half p+x)]
@@ -109,66 +125,70 @@ def emit (p : Phase) : Token → List Token
   | sd _ => [si]
   | dd t x y =>
     let z := half p+y
-    if final p then finish t x y z else [di t x z]
+    if final p then finish σ t x y z else [di t x z]
   | ed t =>
-    if final p then [di (t+1) 0 0,di (t+1) 0 0,ei (t+1) p] else [ei t p]
+    if final p then padding σ t ++ [ei (t+1) p] else [ei t p]
   | ki x => [kc x]
   | si => [sc]
   | di t x y => [dc t x y]
   | ei t _ => [ec t]
   | flag => []
 
-def chip : Table Token := ⟨alphabet,all,flag,offset,emit⟩
+def scanner : Table Token := ⟨alphabet,all,flag,offset,emit σ⟩
 
-theorem chip_size : chip.program.size=3384 := by decide +kernel
+
 
 theorem item (q : Phase) (a : Token) (e : a≠flag) :
-    chip.Pass q [a] (q+offset a) (emit q a) := chip.single q a e
+    (scanner σ).Pass q [a] (q+offset a) (emit σ q a) := (scanner σ).single q a e
 
-theorem alarm_now (as : List Token) : chip.reach 0 (flag::as) :=
-  (chip.empty 0).expose as
+theorem alarm_now (as : List Token) : (scanner σ).reach 0 (flag::as) :=
+  ((scanner σ).empty 0).expose as
 
 theorem proceed (p : Phase) (a : Token) (as : List Token)
-    (h : chip.reach (p+offset a) (as++emit p a)) : chip.reach p (a::as) := by
+    (h : (scanner σ).reach (p+offset a) (as++emit σ p a)) : (scanner σ).reach p (a::as) := by
   by_cases v : p=0 ∧ a=flag
-  · rcases v with ⟨rfl,rfl⟩;exact alarm_now _
-  obtain ⟨_,_,e⟩ := chip.step _ _ v as
+  · rcases v with ⟨rfl,rfl⟩;exact alarm_now σ _
+  obtain ⟨_,_,e⟩ := (scanner σ).step _ _ v as
   exact e.push h
 
 private theorem fire (p : Phase) (n : Nat) (h : p=0 ∨ 8<n+p.val) (e : n>0)
-    (xs : List Token) : chip.reach p (List.replicate n flag++xs) := by
+    (xs : List Token) : (scanner σ).reach p (List.replicate n flag++xs) := by
   induction n generalizing p with
   | zero => omega
   | succ n ih =>
     rw [List.replicate_succ,List.cons_append]
     by_cases a : p=0
-    · subst p;exact alarm_now _
+    · subst p;exact alarm_now σ _
     have hr : 8<n+1+p.val := h.resolve_left a
     have l : p.val>0 := Nat.pos_of_ne_zero (fun u => a (Fin.ext u))
-    apply proceed
+    apply proceed σ
     rw [emit,List.append_nil,offset]
     by_cases b : p.val=7
     · rw [show p+1=0 by apply Fin.ext;rw [Fin.val_add,b];rfl]
       have : n>0 := by omega
       obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n≠0)
       rw [List.replicate_succ,List.cons_append]
-      exact alarm_now _
+      exact alarm_now σ _
     apply ih
     · right;rw [Fin.val_add,show (1:Phase).val=1 by rfl];omega
     omega
 
 theorem fired (q : Phase) (xs ys : List Token) :
-    chip.reach q (xs++alert++ys) := by
+    (scanner σ).reach q (xs++alert++ys) := by
   induction xs generalizing q ys with
   | nil =>
     by_cases e : q=0
-    · exact fire q 8 (.inl e) (by decide) ys
+    · exact fire σ q 8 (.inl e) (by decide) ys
     have z : q.val>0 := Nat.pos_of_ne_zero (fun g => e (Fin.ext g))
-    exact fire q 8 (.inr (by omega)) (by decide) ys
+    exact fire σ q 8 (.inr (by omega)) (by decide) ys
   | cons a xs ih =>
     rw [List.cons_append,List.cons_append]
-    apply proceed
+    apply proceed σ
     rw [List.append_assoc]
     exact ih _ _
+
+abbrev chip := scanner plain
+
+theorem chip_size : chip.program.size=3384 := by decide +kernel
 
 end Rule30.Watched.Control.Seven.Scan

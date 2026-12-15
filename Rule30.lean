@@ -549,3 +549,5 @@ import Rule30.SparseTagConstruction
 import Rule30.WatchHeadCanalPriorityDecision
 import Rule30.CompassQueueFlareGrowthTerminalLive
 import Rule30.ForwardLoomFeedTrial
+import Rule30.CompassBellCrestPotentialSize
+import Rule30.CompassBellApertureSevenChallenge

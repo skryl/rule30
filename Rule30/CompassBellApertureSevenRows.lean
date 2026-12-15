@@ -35,18 +35,20 @@ theorem expand {n i : Nat} {a : Nat → Tape} (h : i<n) :
     obtain ⟨l,r,z⟩ := ih (by omega)
     exact ⟨l,r++a n,by rw [more,z,List.append_assoc]⟩
 
+variable (σ : Scheme)
+
 theorem scan (n : Nat) (q : Nat → Phase) (a b : Nat → Tape)
-    (h : ∀ i<n,chip.Pass (q i) (a i) (q (i+1)) (b i)) :
-    chip.Pass (q 0) (parts n a) (q n) (parts n b) := by
+    (h : ∀ i<n,(scanner σ).Pass (q i) (a i) (q (i+1)) (b i)) :
+    (scanner σ).Pass (q 0) (parts n a) (q n) (parts n b) := by
   induction n with
-  | zero => exact chip.empty _
+  | zero => exact (scanner σ).empty _
   | succ n ih =>
     rw [more,more]
     exact (ih (fun i l => h i (by omega))).append (h n (by omega))
 
 theorem copy (n : Nat) (q : Phase) (a b : Nat → Token)
-    (h : ∀ i, chip.Pass q [a i] q [b i]) : chip.Pass q (cells n a) q (cells n b) :=
-  scan n (fun _ => q) (fun i => [a i]) (fun i => [b i]) (fun i _ => h i)
+    (h : ∀ i, (scanner σ).Pass q [a i] q [b i]) : (scanner σ).Pass q (cells n a) q (cells n b) :=
+  scan σ n (fun _ => q) (fun i => [a i]) (fun i => [b i]) (fun i _ => h i)
 
 def accum (x : Line) : Line
   | 0 => 0
@@ -58,11 +60,11 @@ theorem sum (x : Line) (i : Nat) : accum x i+x i=P x i := by
   rfl
 
 theorem collect (n : Nat) (x : Line) :
-    chip.Pass 0 (cells n (fun i => kc (x i))) (phase (accum x n))
+    (scanner σ).Pass 0 (cells n (fun i => kc (x i))) (phase (accum x n))
       (cells n (fun i => kd (P x i))) := by
-  apply scan n (fun i => phase (accum x i)) (fun i => [kc (x i)]) (fun i => [kd (P x i)])
+  apply scan σ n (fun i => phase (accum x i)) (fun i => [kc (x i)]) (fun i => [kd (P x i)])
   intro i _
-  have e := item (phase (accum x i)) (kc (x i)) (by simp)
+  have e := item σ (phase (accum x i)) (kc (x i)) (by simp)
   have j (z : Digit) : half (phase z)=z :=
     (show ∀ u : Digit, half (phase u)=u by decide) z
   rw [emit,j,sum,offset,plus,sum] at e
@@ -77,14 +79,14 @@ theorem double (n : Nat) :
     simp [List.append_assoc,alternates,show 2*n%2=0 by omega,show (2*n+1)%2≠0 by omega]
 
 theorem keep (n : Nat) (x : Line) :
-    chip.Pass 0 (cells n (fun i => kd (x i))) 0 (cells n (fun i => ki (x i))) :=
-  copy _ _ _ _ (fun i => item 0 (kd (x i)) (by simp))
+    (scanner σ).Pass 0 (cells n (fun i => kd (x i))) 0 (cells n (fun i => ki (x i))) :=
+  copy σ _ _ _ _ (fun i => item σ 0 (kd (x i)) (by simp))
 
 theorem grow (n : Nat) (x : Line) :
-    chip.Pass 4 (cells n (fun i => kd (x i))) 4 (cells (2*n) (fun i => ki (clock i))) := by
+    (scanner σ).Pass 4 (cells n (fun i => kd (x i))) 4 (cells (2*n) (fun i => ki (clock i))) := by
   rw [←double]
-  exact scan n (fun _ => 4) (fun i => [kd (x i)]) (fun _ => [ki 2,ki 0])
-    (fun i _ => item 4 (kd (x i)) (by simp))
+  exact scan σ n (fun _ => 4) (fun i => [kd (x i)]) (fun _ => [ki 2,ki 0])
+    (fun i _ => item σ 4 (kd (x i)) (by simp))
 
 def first (n m : Nat) (t : Time) (u x y : Line) :=
   cells n (fun i => kc (u i)) ++ [sc] ++ cells m (fun i => dc t (x i) (y i)) ++ [ec t]
@@ -98,30 +100,30 @@ def third (n m : Nat) (t : Time) (u x y : Line) (p : Phase) :=
 def mode (b : Bool) : Phase := if b then 4 else 0
 
 theorem hold (p : Phase) (a : Token) (e : a≠flag) (z : offset a=0) :
-    chip.Pass p [a] p (emit p a) := by
-  have b := item p a e
+    (scanner σ).Pass p [a] p (emit σ p a) := by
+  have b := item σ p a e
   rw [z,Fin.add_zero] at b
   exact b
 
 theorem clockPass {n : Nat} {u : Line} {b : Bool} (h : phase (accum u n)=mode b)
     (m : Nat) (t : Time) (x y : Line) :
-    chip.Pass 0 (first n m t u x y) (mode b) (second n m t (P u) x y b) := by
-  have a := collect n u
+    (scanner σ).Pass 0 (first n m t u x y) (mode b) (second n m t (P u) x y b) := by
+  have a := collect σ n u
   rw [h] at a
-  have c : chip.Pass (mode b) [sc] (mode b) [sd b] := by
-    cases b <;> exact item _ sc (by simp)
-  have d := copy m (mode b) (fun i => dc t (x i) (y i)) (fun i => dd t (x i) (y i))
-    (fun i => hold (mode b) (dc t (x i) (y i)) (by simp) rfl)
-  exact ((a.append c).append d).append (hold (mode b) (ec t) (by simp) rfl)
+  have c : (scanner σ).Pass (mode b) [sc] (mode b) [sd b] := by
+    cases b <;> exact item σ _ sc (by simp)
+  have d := copy σ m (mode b) (fun i => dc t (x i) (y i)) (fun i => dd t (x i) (y i))
+    (fun i => hold σ (mode b) (dc t (x i) (y i)) (by simp) rfl)
+  exact ((a.append c).append d).append (hold σ (mode b) (ec t) (by simp) rfl)
 
 theorem again (n m : Nat) (t : Time) (u x y : Line) (p : Phase) :
-    chip.Pass p (third n m t u x y p) 0 (first n m t u x y) := by
-  have a := copy n p (fun i => ki (u i)) (fun i => kc (u i))
-    (fun i => hold p (ki (u i)) (by simp) rfl)
-  have d := copy m p (fun i => di t (x i) (y i)) (fun i => dc t (x i) (y i))
-    (fun i => hold p (di t (x i) (y i)) (by simp) rfl)
-  have b := item p (ei t p) (by simp)
+    (scanner σ).Pass p (third n m t u x y p) 0 (first n m t u x y) := by
+  have a := copy σ n p (fun i => ki (u i)) (fun i => kc (u i))
+    (fun i => hold σ p (ki (u i)) (by simp) rfl)
+  have d := copy σ m p (fun i => di t (x i) (y i)) (fun i => dc t (x i) (y i))
+    (fun i => hold σ p (di t (x i) (y i)) (by simp) rfl)
+  have b := item σ p (ei t p) (by simp)
   rw [offset,(show ∀ r : Phase,r+(0-r)=0 by decide) p] at b
-  exact ((a.append (hold p si (by simp) rfl)).append d).append b
+  exact ((a.append (hold σ p si (by simp) rfl)).append d).append b
 
 end Rule30.Watched.Control.Seven.Scan
