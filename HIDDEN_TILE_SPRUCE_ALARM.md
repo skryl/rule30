@@ -12,6 +12,10 @@ has exactly one hit, at tick 6255 on input 1. Input 0 stays silent
 forever. The two rows differ only at site 66. The observer has no
 clock, enable input or launch schedule.
 
+[One column or 13 adjacent cells](HIDDEN_TILE_SPRUCE_SCOPE.md) gives
+the same answer on both inputs and all four edits. The one-column
+test needs 16 ticks to distinguish a delayed false hit after a veto.
+
 Import Rule30.HiddenTileSpruceAlarm. The namespace is
 Rule30.HiddenTile.Spruce. [alarm, detects and detectsSecond](Rule30/HiddenTileSpruceAlarm.lean)
 prove the entire hit schedule and agreement with both source
