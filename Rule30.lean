@@ -1105,3 +1105,4 @@ import Rule30.HiddenTileElmTiming
 import Rule30.QuickStopFreeVeto
 import Rule30.QuickStopFreeCode
 import Rule30.ForwardLoomFoldSimulation
+import Rule30.CompassBellCrestTempoFieldCarryRecurTagClock
