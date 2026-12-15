@@ -208,4 +208,26 @@ theorem tail (w : List Bool) : Tail (load w profile) (3*w.length) := by
     rw [List.length_cons,Nat.mul_succ]
     exact slot_tail (b:=b) ih (fun _ _ => rfl)
 
+/-- Every safe 19-site command uses the same westward return law. -/
+theorem prefix_tail {qs : List Nat} (h : qs.all Dense.safe=true) :
+    Tail (Dense.load qs profile) qs.length := by
+  induction qs with
+  | nil => exact fun _ _ => rfl
+  | cons q qs ih =>
+    rw [List.all_cons,Bool.and_eq_true] at h
+    apply after (ih h.2)
+    intro i l
+    have a := (ready (Dense.shielded h.1) (Dense.load qs profile)).2 i l
+    change run _ 13 (i+13-19)=_ at a
+    rw [show i+13-19=i-6 by omega] at a
+    exact a
+
+theorem rotations (n : Nat) :
+    LeftEq (Dense.load (List.replicate n 140453) profile) profile := by
+  induction n with
+  | zero => exact fun _ _ => rfl
+  | succ n ih =>
+    rw [List.replicate_succ]
+    exact one ih
+
 end Rule30.Two.Feedback.Five.Dwell

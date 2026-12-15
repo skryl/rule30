@@ -139,6 +139,11 @@ import Rule30.TwoSixValveCursorLoop
 import Rule30.DoubleTapeRhythmCounter
 import Rule30.CompassGrowthCounterSwitchEffect
 import Rule30.TwoFiveGateTap
+import Rule30.CompassGrowthCounterArmsSpan
+import Rule30.TwoReachDwellBound
+import Rule30.TwoReachSparseAlarm
+import Rule30.TwoSixValveGridHeader
+import Rule30.DoubleTapeSocketEpoch
 -- End noncyclic research
 
 import Rule30.Cascade

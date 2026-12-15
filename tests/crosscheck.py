@@ -732,6 +732,33 @@ if lean.stdout.splitlines() != rows:
     raise AssertionError("first-halt stream or stage positions disagree")
 print("Lean and Python agree on all 208 first-halt commands and 20 stage positions")
 
+# Compare the physical words and cumulative times on the periodic-tail
+# version, both at a late first-halt candidate and on empty stages.
+import two_reach_sparse as sp
+sparse_source = r"""
+import Rule30.TwoReachSparseAlarm
+open Rule30 Rule30.Two Rule30.Two.Reach.Fast.Sparse
+def p : Ray.Table 1 := fun q => if q=0 then .decX 0 1 else .halt
+def line (x : Nat) :=
+  let s : Ray.State 1 := ⟨0,x,0⟩
+  let code := (guide p s 8).tape.map toString
+  let ends := (List.range 8).map fun i => toString (tick s (i+1))
+  s!"{String.intercalate "," code} {String.intercalate "," ends}"
+#eval IO.println (String.intercalate "\n" ([0,1,5].map line))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=sparse_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+p = (Instruction("decX", 0, 1), Instruction("halt"))
+rows = []
+for x in (0, 1, 5):
+    u, ends = sp.schedule(p, GridState(0, x, 0), 8)
+    rows.append(f"{','.join(map(str, u))} {','.join(str(13*k) for k in ends)}")
+if lean.stdout.splitlines() != rows:
+    raise AssertionError("periodic-tail commands or stage ticks disagree")
+print("Lean and Python agree on the once-only detector programs and all 24 stage boundaries")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

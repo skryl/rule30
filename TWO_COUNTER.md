@@ -14,6 +14,15 @@ A halting source state may incur a finite reporting delay.
 
 ## Unbounded halting on a moving ray
 
+[One twelve-site pattern](TWO_REACH_SPARSE.md) gives exactly one
+halt pulse on a row with fixed periodic exteriors. With M labels the
+physical delay is at most 65 ticks per source step plus a constant
+depending only on M. Any individual input cell can be computed, but
+the proof supplies no algorithm for finding the end of the finite
+patch. The word moves left six sites per thirteen ticks. The
+[permutation construction](TWO_REACH_DWELL.md) makes the radius
+obstruction explicit and uses one query schedule across table sizes.
+
 [One raw bit checked every 26 ticks](TWO_REACH_STREAM.md) suffices for
 any two-counter machine and any input. On a single prepared orbit, the
 bit at site `2 − 12k` at tick `26k` is initially low, goes high iff

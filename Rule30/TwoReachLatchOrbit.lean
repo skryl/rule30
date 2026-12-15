@@ -20,7 +20,7 @@ def high (x : Row) (i : Nat) := run x (26*i) (address i)=true
 def count (q : Label m) (h : Nat) := (layout q h).length
 def limit (m h : Nat) := (2*(m+1)+5)*Pool.cap m h+(h+1)
 
-private theorem cost_path {q : Label m} {w : Path m} {h : Nat} (g : w ∈ First.batch q h) :
+theorem cost_path {q : Label m} {w : Path m} {h : Nat} (g : w ∈ First.batch q h) :
     (path q w).length≤2*(m+1)+5 := by
   have b := Pool.clause_size true (First.member g).2.1
   rw [form,List.length_append] at b
