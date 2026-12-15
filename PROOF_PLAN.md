@@ -10,12 +10,20 @@ allow the observer to remain a tool for verifying the simulation.
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
 | [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm. The [011 program](COMPASS_QUEUE_MASK.md) has a stationary alarm for every finite input. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
 
-**A halt register.** A simulator could stop the first time sites 0 and
-1 read `01`. A single tick suffices. A compiler may include a final
-routine to write the signal. The proof must exclude accidental matches
-at every earlier tick and forever on nonhalting inputs. The 011 example
-meets this condition for a program that halts exactly on all-zero tapes.
-The open goal is a register that works for arbitrary computations.
+**A halt routine.** [Siren](COMPASS_SIREN.md) compiles any marked
+table to a queue that writes `0110` at its first marked one. Every
+subsequent logical tape contains `11`. Each flag produces two more.
+At a qualified write one physical bit reports the flag. Connect this
+bit to a station that stays silent between valid writes, including
+arbitrarily late writes.
+
+**A halt register.** The simulator can stop on a single positive
+reading of an exact test. A different [growing word machine](QUICK_LIBRARY_STEER_SIGNAL.md)
+uses three samples of site zero, at offsets 0, 1 and 11. It reports
+precisely when the controller turns. A [ten-cell detector](QUICK_LIBRARY_PACE.md)
+recognizes when a finite scan makes enough high choices. The remaining
+challenge is to connect a continuously armed detector to a universal
+source.
 
 **Can the signal be checked on a single row?** [Seal](COMPASS_SEAL.md)
 does this for every program and input on Bell. It measures both
@@ -46,6 +54,7 @@ Even [arbitrary finite memory](COOK_MONITOR.md) between observations
 of that entire row cannot recognize a universal halting language.
 On the [prescribed logarithmic walk](TRANSIT_STRIDE.md), every
 continuously armed local test of fixed size fails on the original layouts.
+[Speed bounds](TRANSIT_BRACKET.md) exclude other tests near the front.
 Try an absolute site or change the encoding so that different inputs
 can produce different local signals. An [active word](WATCH_HEAD_BEACON.md)
 can already separate histories at both fronts of a four-entry queue.
@@ -65,7 +74,11 @@ or [two cursors](COMPASS_BELL_TANDEM.md) suffice for all binary inputs.
 For any fixed table, [two forward cursors on Bell](COMPASS_BELL_DUET.md)
 use records of increasingly long blank runs. [Two views on Queue](FORWARD_DUET.md)
 use a regular test of a right half-row. Both require access to rows
-that can be arbitrarily far apart in time.
+that can be arbitrarily far apart in time. [Three one-cell heads](COMPASS_BELL_HEADS.md)
+can follow Bell without measuring coordinates. On Queue the
+[simultaneous reader](FORWARD_BOUNCE.md) eliminates the time separation.
+It still uses an unbounded suffix test and a walker whose position
+stores information.
 
 **Two counters.** A [recurring comparison](WATCH_HEAD_EQUITY.md)
 now selects the amount to increment. When U is larger, V gains one

@@ -138,6 +138,16 @@ uses the answer at the next stage. In a [different layout](../TRANSIT_POST.md)
 a delayed packet can subtract one from a word of any width. The borrow
 itself finds the first one.
 
+## Decisions that change the timing
+
+Each [Braid](../QUICK_LIBRARY_BRAID.md) record offers two bits.
+The chosen bit supplies the address at the next record. The
+[timed scan](../QUICK_LIBRARY_PACE.md) also takes a shorter route
+for each high choice. A fixed ten-cell pattern appears exactly
+when the total number of high choices reaches a programmed threshold.
+With just two records, the first signal can arrive at tick 7,415,
+at tick 7,655 or never.
+
 ---
 
 Next · [VII. Paths to universality](universality.md)

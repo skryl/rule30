@@ -13,10 +13,11 @@ bit per instruction. All 316 ticks run without outside input.
 [![Rule 30 spells seven characters one bit at a time. Watch the recording.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
 
 **Is Rule 30 Turing universal?** Still open. An observer can follow
-any cyclic tag program on one run. A [one-tick gate](COMPASS_BELL.md)
-reports a marked instruction. Compare a [false alarm at tick 65](https://rule30.computer/#circuits?demo=growth&mode=bell&t=65)
-with a [real mark at tick 1,671,969](https://rule30.computer/#circuits?demo=growth&mode=bell&t=1671969).
-The [open question](guide/universality.md) is how the cells can distinguish them.
+any cyclic tag program on a single run. A [halt routine](COMPASS_SIREN.md)
+writes a permanent stop symbol on the simulated tape. A separate
+[growing word machine](QUICK_LIBRARY_STEER_SIGNAL.md) signals a stop
+at one fixed cell. The [open problem](guide/universality.md) is to
+get an unmistakable signal for arbitrary programs.
 
 ## Reading guide
 

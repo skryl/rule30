@@ -14,6 +14,9 @@ Rows are functions from the integers to bits. The local update is
 | Lean module | Theorems and scope |
 | --- | --- |
 | [Bell gate](../Rule30/CompassBellGate.lean), [orbit](../Rule30/CompassBellOrbit.lean) and [output](../Rule30/CompassBellOutput.lean) | Every table and input. At a recognized launch one tick computes the marked event. The output row encodes the program, phase and tape. |
+| [Stop flag](../Rule30/CompassSirenGate.lean) and [persistence](../Rule30/CompassSirenGrow.lean) | A first marked one writes 0110. A pair of ones persists on all later logical queues. One physical tap reports a flag at qualified reads. |
+| [Simultaneous Queue reader](../Rule30/ForwardBounce.lean) and [three Bell heads](../Rule30/CompassBellHeadsVisit.lean) | The Queue reader uses only the current row but retains positions. Bell's one-cell readers can be far apart in time. |
+| [One-cell detector](../Rule30/QuickLibrarySteerHeard.lean) and [counting choices](../Rule30/QuickLibraryPace.lean) | A steering return is detected by three samples of one cell. A separate threshold scan reports at ten fixed sites. |
 | [Single row](../Rule30/CompassSealAlarm.lean) and [order](../Rule30/CompassSealOrder.lean) | Two absolute edges and one raw bit give an exact marked event when a reader checks the candidate history. |
 | [Control experiment](../Rule30/CompassSealControl.lean) | The same reader returns identical answers at every tick on a solid interval expanding over a fixed stripe. |
 | [Bell cursors](../Rule30/CompassBellDuetVisit.lean) and [Queue cursors](../Rule30/ForwardDuetRead.lean) | Two observers moving forward through the same history suffice. They may read rows arbitrarily far apart in time. |

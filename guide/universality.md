@@ -15,7 +15,7 @@ prescribed site would suffice.
 | Layout | What the cells supply | What the external reader does |
 | --- | --- | --- |
 | [Bell](../COMPASS_BELL.md), the extended Ring | At every instruction start the head bit and phase feed a one-tick gate. A single cell reports their conjunction for **any table and input**. | Recognizes starts by measuring the width and waiting for the correct pop and append. |
-| [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | Uses the table dimensions and head address. It finds the end and compares a strip with the row after removing the head. |
+| [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | The [simultaneous reader](../FORWARD_BOUNCE.md) uses two pairs of cells, a test of an unbounded part of the same row and a walker that can return to its starting site. |
 
 **Compare two signals.** On Bell a generated one reaches the
 [marked phase at tick 1,671,969](https://rule30.computer/#circuits?demo=growth&mode=bell&t=1671969).
@@ -36,12 +36,19 @@ this external computation. A [control experiment](../COMPASS_SEAL_CONTROL.md)
 replaces the queue with an expanding solid block on a stripe. The
 same reader still accepts exactly the same commands on every input.
 
-**What if the program writes a stop symbol?** A final instruction
-can write a reserved word in the encoded tape. We still need a way
-to distinguish that write from incidental appearances of the same
-pattern during other updates. [Two forward cursors on Bell](../COMPASS_BELL_DUET.md)
-or [two moving sensors on Queue](../FORWARD_DUET.md) can follow the
-legal steps. Their observations may be arbitrarily far apart in time.
+**What if the program writes a stop symbol?** The [Siren compiler](../COMPASS_SIREN.md)
+encodes 0 as `0000` and 1 as `1000`. The first marked one writes `0110`.
+Two adjacent ones now persist on the logical tape, even while the
+machine consumes a flag and produces two more. A physical cell reports
+the write when the reader checks the correct end of the queue at the
+right instant. An unrestricted test of the physical row is still open.
+
+**How small can the detector be?** On the [steering word](../QUICK_LIBRARY_STEER_SIGNAL.md)
+the simulator checks one cell for `10?????????0` at every tick, ignoring
+the nine intermediate bits. A match always follows a genuine turn.
+A [running count](../QUICK_LIBRARY_PACE.md) can also trigger a fixed
+ten-cell word at a time chosen by earlier decisions. These detectors
+belong to different machines with more limited instruction sets.
 
 **Watch an actual step.** With tape 10 the [reader removes a one](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=256).
 The other zero survives and the [new zero follows it](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
