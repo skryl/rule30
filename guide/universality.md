@@ -25,6 +25,13 @@ alarm with no false positives for a one-rule family. It samples a
 generated symbol at a time chosen during preparation. The open step
 is detecting an arbitrarily late event on an arbitrary program.
 
+**Can a single row tell us which pulses count?** [Seal](../COMPASS_SEAL.md)
+reads the two absolute edge positions and a single cell. The edges
+encode a candidate history. Checking that history gives an exact answer
+on every tick, even if we have never seen an earlier row. The length of
+the history check can grow without bound. A local alarm would remove
+this external computation.
+
 **Watch an actual step.** With tape 10 the [reader removes a one](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=256).
 The other zero survives and the [new zero follows it](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
 Every cell evolves by Rule 30. No observer writes to the row.
@@ -57,7 +64,9 @@ input for these encoders at fixed program. A freely located signal
 like Cook’s would require changing the encoding. A prescribed site is
 still open. Even an [extra periodic clock](../COOK_CLOCK.md) does
 not let a test of the current moving row recognize a universal
-marked language on either encoding.
+marked language on either encoding. The same limitation holds for
+[any finite memory](../COOK_MONITOR.md) between observations of the
+entire moving row. Absolute positions supply extra information.
 
 **Why extend Ring?** For the [original Ring](../COMPASS_RING.md),
 [every three-entry marked program is decidable](../COMPASS_TRIAD.md).
@@ -67,11 +76,15 @@ passes](../COMPASS_TRIM.md) in the initial number of ones. A
 admit a finite automaton reading the input. Those are exactly the
 cases accessible to a [finite reader of record colours](../COMPASS_RING_COLOR.md).
 [Three forward cursors](../COMPASS_QUEUE_HALF.md) can recognize
-a nonregular example on a four-rule family.
+a nonregular example on a four-rule family. On Bell the result
+extends to [all tapes](../COMPASS_BELL_HALF.md), even with
+[two cursors](../COMPASS_BELL_TANDEM.md) and two depth records.
 
 **What other tests have been tried?** A [three-timer reader](../FORWARD_DELAY.md)
-can follow Queue without saving the tape. It still needs arbitrarily
-large timers. A [finite filter at a fixed site](../COMPASS_QUEUE_FILTER.md)
+can follow Queue without saving the tape. [Two pulse timers](../FORWARD_PULSE.md)
+also suffice. Their delays grow without bound. On one [prescribed
+walk](../TRANSIT_STRIDE.md) every fixed-size local test misses
+information. A [finite filter at a fixed site](../COMPASS_QUEUE_FILTER.md)
 and [two readings on a moving path](../TRANSIT_FILM.md) face explicit
 limitations on test programs. A different [active word](../WATCH_HEAD_BEACON.md)
 can change the orbit near both fronts. Every bit can decide whether

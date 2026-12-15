@@ -13535,6 +13535,7 @@ audit_batch {
 #print axioms HeadBeacon.prepare
 }
 
+audit_batch {
 #print axioms HeadBeacon.instant
 #print axioms HeadBeacon.raw
 #print axioms HeadBeacon.space
@@ -13785,6 +13786,8 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Bell.Halve.Fits.two
 #print axioms Rotor.Front.Pair.Compass.Bell.Halve.allowed0
 #print axioms Rotor.Front.Pair.Compass.Bell.Halve.allowed2
+}
+
 #print axioms Rotor.Front.Pair.Compass.Bell.Halve.phase0
 #print axioms Rotor.Front.Pair.Compass.Bell.Halve.phase2
 #print axioms Rotor.Front.Pair.Compass.Bell.Halve.Hop.forward

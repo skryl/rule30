@@ -10,6 +10,14 @@ allow the observer to remain a tool for verifying the simulation.
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
 | [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. The reader finds each step. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm for a one-rule family. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
 
+**Can the signal be checked on a single row?** [Seal](COMPASS_SEAL.md)
+does this for every program and input on Bell. It measures both
+absolute edges and reads one gate bit. The distances encode a candidate
+history. Two forward cursors verify it. The result is exact, including
+the order of all commands, without a supplied observation schedule.
+The verification still performs an unbounded computation. The goal
+is a physical signal with no such validation.
+
 **What to keep from the original Ring.** The [three-entry layout](COMPASS_RING.md)
 has a [returning cursor](COMPASS_SHUTTLE.md) and [two sensors](COMPASS_BEAM.md)
 that replace a saved strip of tape. But marked reachability for
@@ -24,6 +32,10 @@ of finite spatial and temporal words for every input. This holds even
 across different programs on Bell. The [moving edge](COMPASS_RING_WINDOW.md)
 can lose all information about a marked event. Adding a [finite clock](COOK_CLOCK.md)
 to a test of the current moving row still gives a decidable language.
+Even [arbitrary finite memory](COOK_MONITOR.md) between observations
+of that entire row cannot recognize a universal halting language.
+On the [prescribed logarithmic walk](TRANSIT_STRIDE.md), every
+continuously armed local test of fixed size fails on the original layouts.
 Try an absolute site or change the encoding so that different inputs
 can produce different local signals. An [active word](WATCH_HEAD_BEACON.md)
 can already separate histories at both fronts of a four-entry queue.
@@ -36,7 +48,10 @@ next launch. On [Bell](Rule30/CompassBellOutput.lean) the measurement
 also recovers the program from the gate output row. No earlier rows
 are needed. A [single moving path](FORWARD_SLICE.md) follows Queue
 with at most three observations per depth. A [three-timer reader](FORWARD_DELAY.md)
-uses relative delays. Both require unbounded timing information.
+uses relative delays. A [pair of pulse timers](FORWARD_PULSE.md)
+avoids an input length measurement. The timers can grow without bound.
+On a four-entry nonregular example, [three cursors](COMPASS_BELL_HALF.md)
+or [two cursors](COMPASS_BELL_TANDEM.md) suffice for all binary inputs.
 
 **Two counters.** A [recurring comparison](WATCH_HEAD_EQUITY.md)
 now selects the amount to increment. When U is larger, V gains one
