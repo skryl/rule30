@@ -576,6 +576,132 @@ def _feedback_trial(bit, second, fourth, backend, *, steer, down):
     return CarryTrial(s, int(not s and u), tuple(amounts), tuple(reports))
 
 
+def choice_install(x, y, y_first=0, backend="auto"):
+    """Two independent unary inputs and a separately chosen starting PC."""
+    from two_feedback import PACKETS
+    from two_feedback_compile import compact, fast
+    if not isinstance(x, int) or not isinstance(y, int) or min(x, y) < 0:
+        raise ValueError("expected two natural counters")
+    g = _bit(y_first)
+    qs = []
+    for k in range(max(x, y)):
+        qs.extend((f"{int(k < x)}{int(y <= k)}", "01"))
+    tape = compact(qs, 12+48*len(qs), backend=backend)
+    if tape is None:
+        tape = fast(qs, 12+81640*len(qs), backend=backend)
+    return Row(tape + f"{PACKETS[1-g]:0102b}"[::-1], -66*(len(tape)//72), "10")
+
+
+def _choice_read(bit):
+    """Read the current label and the two unary flags at a checkpoint."""
+    phase = bit(27)+2*bit(28)
+    age = (0, 5, 6, 7)[phase]
+    g = bit((74, 73, 74, 75)[phase]) ^ (phase & 1)
+    x_live = bit((-13, -9, -9, -8)[phase]) ^ (phase == 3)
+    y_live = 1-bit((-11, -7, -5, -2)[phase])
+    label = ("entry", "test", "spare", "other")[phase] + "XY"[g]
+    if phase >= 2:
+        label += "+" if (y_live if g else x_live) else "0"
+    return age, label, g, x_live, y_live
+
+
+def choice_decode(row, center, backend="auto"):
+    """Bounded snapshot decoder. No current phase or counters are supplied."""
+    age, label, g, xp, yp = _choice_read(lambda j: row[center+j])
+    windows = [(1040*k-age, center-480*k-13, 3) for k in range(1, center//480)]
+    lanes = [(xp, yp)]
+    if windows:
+        _, trace = sample(row, windows, backend)
+        lanes.extend((int(bits[0]), 1-int(bits[2])) for bits in trace)
+    x, y = (next((k for k, bits in enumerate(lanes) if not bits[i]), len(lanes))
+            for i in (0, 1))
+    if age == 5:
+        x, y = x+g, y+1-g
+    if age in (6, 7):
+        if g:
+            x, y = x+(age == 6), max(0, y-1)
+        else:
+            x, y = max(0, x-1), y+(age == 6)
+    return label, x, y
+
+
+class ChoicePass(NamedTuple):
+    tick: int
+    center: int
+    x_live: int
+    y_live: int
+    selector: int
+    output: int | None
+    labels: tuple
+
+
+class ChoiceTrace(NamedTuple):
+    passes: tuple
+    hits: tuple
+
+
+def choice_replay(row, edit=None):
+    """Watch an uninterrupted board. edit=(pass, late) flips one site.
+
+    The selector and the output are reported after any specified change.
+    The fixed detector is checked at every tick through the permanent pin.
+    """
+    from two_feedback import MASK, PACKETS
+    from two_feedback_parity import DETECTOR
+    total, rem = divmod(len(row.data)-102, 72)
+    if rem or total < 6 or row.start != -66*total or row.left != "10" or row.right != "0":
+        raise ValueError("invalid choice board")
+    if edit is not None:
+        k, late = edit
+        if not isinstance(k, int) or k < 0:
+            raise ValueError("expected a nonnegative pass")
+        edit = k, _bit(late)
+    end = 13*total+27
+    lo = -64-end
+    z = int(cone(row, lo, 6*total+102)[::-1], 2)
+    hits, visits = [], []
+    active, expected = True, None
+    for t in range(end+1):
+        if active:
+            k, dt = divmod(t, 1040)
+            c = 6*total-480*k
+            j = c-lo-t
+            if dt in (0, 5, 6, 7):
+                age, label, g, a, b = _choice_read(lambda i: (z >> (j+i)) & 1)
+                if dt == 0:
+                    if (z >> j) & MASK != PACKETS[1-g] or (expected is not None and expected != g):
+                        raise AssertionError(("packet", k))
+                    xp, yp, selector, labels = a, b, g, []
+                if (age, a, b, g) != (dt, xp, yp, selector):
+                    raise AssertionError(("command", k, dt))
+                labels.append(label)
+            if dt == 4:
+                if (z >> (j+72)) & 1 != selector:
+                    raise AssertionError(("selector", k))
+                if edit == (k, 0):
+                    selector ^= 1
+                    z ^= 1 << (j+72)
+            if dt == 7 and not (xp or yp):
+                visits.append(ChoicePass(t-dt, c, xp, yp, selector, None, tuple(labels)))
+                active = False
+            if dt == 524:
+                expected = (z >> (j-168)) & 1
+                if expected != (1-yp if selector else xp):
+                    raise AssertionError(("choice", k))
+                if edit == (k, 1):
+                    expected ^= 1
+                    z ^= 1 << (j-168)
+                visits.append(ChoicePass(t-dt, c, xp, yp, selector, expected, tuple(labels)))
+        if ((z >> (-64-lo-t)) & ((1 << 137)-1)) == DETECTOR:
+            hits.append(t)
+        z ^= (z >> 1) | (z >> 2)
+    if active:
+        raise AssertionError("missing terminal clock")
+    if edit is not None and edit[0] >= len(visits)-1:
+        raise ValueError("edit must select an active pass")
+    return ChoiceTrace(tuple(visits), tuple(hits))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("m", nargs="?", type=int, default=1, help="C is 2m on date zero")
@@ -583,11 +709,28 @@ if __name__ == "__main__":
     mode.add_argument("--pair", action="store_true", help="use the 1+m pair with m=0 or 1")
     mode.add_argument("--carry", action="store_true", help="use the 1+m carry program")
     mode.add_argument("--steer", action="store_true", help="use signed feedback with C=1+m")
+    mode.add_argument("--choice", type=int, metavar="Y",
+                      help="run both counters with X=m, Y as supplied")
+    parser.add_argument("--y-first", action="store_true", help="start Choice with Y selected")
+    parser.add_argument("--edit", nargs=2, type=int, metavar=("PASS", "LATE"),
+                        help="change a Choice selector (0) or its result (1)")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--commands", type=int, default=4)
     parser.add_argument("--backend", default="auto",
                         choices=["auto", "avx512", "avx2", "scalar", "python"])
     args = parser.parse_args()
+    if args.choice is not None:
+        try:
+            board = choice_install(args.m, args.choice, args.y_first, args.backend)
+            result = choice_replay(board, args.edit)
+        except ValueError as e:
+            parser.error(str(e))
+        for visit in result.passes:
+            print(visit)
+        print("Detector hits", result.hits)
+        raise SystemExit
+    if args.y_first or args.edit:
+        parser.error("--y-first and --edit apply only to --choice")
     if args.m < 0 or ((args.pair or args.carry or args.steer) and args.m > 1):
         parser.error("m must be nonnegative, and at most one with --pair, --carry or --steer")
     simulate = carry_replay if args.carry else pair_replay if args.pair else family_replay

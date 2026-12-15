@@ -11,6 +11,9 @@ is occupied and its immediate right neighbor is empty.
 of steps**. An external observer chooses the dates. The evolution
 it observes is ordinary Rule 30 without intervention.
 
+[The post-test reader](TWO_RAY_REPLY.md) also handles a single changed
+answer and proves exact continuation from the resulting row.
+
 ## Reproduce the two-label example
 
 ```

@@ -1,4 +1,133 @@
-# A stored joint-zero result reverses a B update
+# Physical feedback in two-counter Rule 30 programs
+
+## Repeated conditional branches on independent natural inputs
+
+[Choice](Rule30/DoubleRelayChoice.lean) realizes a fixed two-counter
+INC/DECJZ program with **two independent unbounded inputs and a
+physical choice of the next instruction**. One Rule 30 run performs
+all the branches. The initial instruction can be chosen independently
+of the operands. On equal positive inputs, reversing a single selector
+bit at **any** active pass reverses halting. This gives arbitrarily
+many individually decisive branches in the same run.
+
+### Source program
+
+Let `g=0` select X first and `g=1` select Y first. Call the selected
+register S and the other one T. Each row below stands for the indicated
+instances of the [ordinary instruction table](Rule30/DoubleRelayChoiceProgram.lean).
+DECJZ decrements a positive register and leaves zero unchanged.
+
+| Label | Instruction | Successor on a positive value or after INC | Successor on zero |
+|---|---|---|---|
+| entry(g) | INC T | test(g) | |
+| test(g) | DECJZ S | spare(g,0) | spare(g,1) |
+| spare(g,z) | DECJZ T | other(g,z) | sink |
+| other(g,0) | DECJZ T | entry(1−g) | entry(1−g) |
+| other(g,1) | DECJZ T | entry(g) | stop if g=0, sink if g=1 |
+| stop | HALT | | |
+| sink | DECJZ X | sink | sink |
+
+The first decrement of T spends the extra unit. The second tests its
+original amount. Each active pass brings both operands one step closer to
+zero, with subtraction saturated at zero. A positive first test switches
+the next instruction, and a zero first test repeats it. Starting with
+`(x,y,g)`, there are `n=max(x,y)` active passes and one final pass on
+zeros. The program halts exactly when
+
+```
+x < y   or   (x = y and g = x mod 2).
+```
+
+`Choice.View.step` proves a delay of 1 to 1,033 ticks per nonterminal
+instruction. `Choice.correct` relates source halting to an eventual
+fixed detector hit. `Choice.classification` proves the formula above.
+
+### Physical lookup, feedback and intervention
+
+One pass takes 1,040 ticks and moves the center 480 cells west. All
+offsets below are relative to the *same* launch center c. A and g are
+single cells. P and Z are two independent unary flags.
+
+| Tick | Offset from c | Meaning |
+|---:|---:|---|
+| 0 | −13, −11 | P = [X > 0], Z = [Y = 0] |
+| 0 | 74 | incoming g |
+| 4 | 72 | selector g |
+| 524 | −168 | A = Z if g=1, P if g=0 |
+| 1,040 | −406 | next entry label bit A |
+| 1,044 | −408 | next selector A |
+
+Each pair of flags supplies one 520-tick slot. The next slot copies the
+chosen result. [Ready.feedback](Rule30/DoubleRelayChoiceGate.lean)
+proves recovery of a legal 102-cell packet and the entire remaining
+western tape after independently flipping the selector and the chosen
+output. The flags in later slots are unchanged. The tape is just the
+zipped unary inputs interleaved with copy slots. Its construction
+never uses g or the route taken by the machine.
+
+For active pass k numbered from zero, the absolute center is
+`c = 6M − 480k` and the start tick is `1040k`.
+[Ready.anyPass](Rule30/DoubleRelayChoiceEdit.lean) gives the exact
+response at **every** subsequent tick to either one-cell edit.
+On equal inputs either edit reverses whether the detector ever fires.
+On unequal inputs only the output edit on the last active pass reverses
+that outcome. The theorem excludes extra pulses in the edited run.
+
+### Reading an instruction and both registers
+
+The four source checkpoints within a pass are at offsets 0, 5, 6 and
+7 ticks. [Ready.labels](Rule30/DoubleRelayChoiceRead.lean) identifies the
+label from two phase cells at c+27 and c+28, a selector descendant,
+and at most one flag. A change at tick 4, c+72 changes the register
+choice at each of the next three checkpoints.
+[Ready.recover](Rule30/DoubleRelayChoiceDecode.lean) recovers the
+label **and both full register values** from one current row and c.
+For `B = floor(max(c,0)/480)`, the window from `c−1520B−13` to
+`c+560B+75` suffices. The decoder computes finite Rule 30 cones within
+that window to read the lengths of the remaining unary inputs. It
+requires neither the instruction number nor the initial counts.
+
+### Patch, detector and replay
+
+[Choice.encoding](Rule30/DoubleRelayChoiceInput.lean) puts a patch of
+`72M+102` sites starting at `−66M` between a fixed alternating left
+exterior and blank right exterior. Here `M = 80n+d`. The compiler tries
+`d = 12+96n` and falls back to the proved clearance bound
+`12+163280n` if necessary. A fixed 137-site detector on −64 through
+72 fires at tick `13M+4` exactly on the halting inputs and at no
+other time. Both choices of the initial instruction have the same
+padding and differ only inside the packet.
+
+[The shared tape compiler](two_feedback_compile.py) builds a temporary
+19-bit command sequence on a blank right side and performs one packed
+inverse scan for the full western patch.
+[Compile.exact](Rule30/DoubleRelayChoiceCompile.lean) proves the packed
+construction for any list of shielded commands. `Compile.recurrent`
+specializes it to the 40-turn tapes. [Compile.single](Rule30/DoubleRelayChoiceClear.lean)
+proves that one clearance scan under the required margin is equivalent
+to checking every suffix separately. Python also accepts other slot
+lengths, including odd lengths, and raw 19-bit commands.
+
+```sh
+python3 double_relay.py 3 --choice 3 --y-first
+python3 double_relay.py 3 --choice 3 --y-first --edit 0 0
+python3 double_relay.py 1 --choice 4
+python3 -m unittest discover -s tests -p test_double_relay.py
+python3 -m unittest discover -s tests -p test_two_feedback_compile.py
+lake build Rule30.DoubleRelayChoice
+```
+
+The first example gives one hit at 7,024. The second flips the first
+selector and removes the hit. Use `--edit k 1` to flip the output of
+pass k. Tests compare the four labels and both amounts on cropped
+physical rows against a separate INC/DECJZ interpreter.
+
+The repeated branch chooses which register to increment and test
+first. The net decrement of both operands at each pass is fixed.
+The run length grows with the inputs. There is no simulation here of
+arbitrary counter programs or of feedback-controlled unbounded growth.
+
+## A stored joint-zero result reverses a B update
 
 [Rule30.Double.Relay.Carry](Rule30/DoubleRelayCarry.lean) proves a
 two-counter program with a **physical feedback path from C to B and
@@ -436,7 +565,7 @@ direction and gate experiments, including the 256 western cells in
 the affected cone. Separate samples check each of the four isolated
 completion vetoes.
 
-## Scope
+## Scope of the signed-register results
 
 Without the extra bit, for nonnegative B divisible by 30, the
 phase-zero launches cover every even C at least 16(B/30), and

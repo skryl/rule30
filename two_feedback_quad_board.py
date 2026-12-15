@@ -3,47 +3,18 @@ import argparse
 from functools import lru_cache
 from typing import NamedTuple
 
-from recurrent_program import CLOCK, _ground
 from rule30 import Row
 from two_feedback import MASK
-from two_feedback_full import _prepend
+from two_feedback_compile import compact, fast
 from two_feedback_parity import DETECTOR
 from two_feedback_quad import LEVELS, letters
-
-
-def _clear(tape, n, d):
-    t, offset = 546*n, 6*(42*n+d)
-    if offset < t:
-        return False
-    z = int(tape[offset-t:offset+64+t], 2)
-    for j in range(t, -1, -1):
-        if (z >> j) & ((1 << 64)-1) == 0xaaaaaaaaaaaaaaaa:
-            return False
-        z ^= (z >> 1) | (z >> 2)
-    return True
-
-
-def _build(qs, d, check):
-    total = d+42*len(qs)
-    stripe = "10"*(36*total)
-    ground = _ground(19*total)
-    tail, clocks = "", 0
-    cmds = [CLOCK]*d
-    for q in reversed(qs):
-        cmds.extend([CLOCK]*41 + [q])
-    for k, q in enumerate(cmds, 1):
-        tail, clocks = _prepend(q, tail, clocks, ground, stripe, k)
-        if check and k > d and (k-d) % 42 == 0:
-            if not _clear(tail + stripe[len(tail):], (k-d)//42, d):
-                return None
-    return (tail + stripe[len(tail):])[::-1]
 
 
 @lru_cache(maxsize=16)
 def _tape(qs):
     n = len(qs)
-    compact = _build(qs, 10+56*n, True)
-    return compact if compact is not None else _build(qs, 10+85720*n, False)
+    tape = compact(qs, 10+56*n, 42)
+    return tape if tape is not None else fast(qs, 10+85720*n, 42)
 
 
 def seed(x, h, high=0):

@@ -5,7 +5,7 @@ from double_counter import CLOCK, MARKER, State
 from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED, STEER,
                           Carry, amount, amount_b, carry_command, carry_decode,
                           carry_install, carry_replay, carry_state, carry_trial,
-                          command, decode,
+                          choice_decode, choice_install, choice_replay, command, decode,
                           family_decode, family_install, family_replay,
                           family_state, family_trial, identify, install,
                           pair_decode, pair_install, pair_replay, pair_state,
@@ -365,3 +365,83 @@ class DoubleRelayTest(TestCase):
                        dict(bit=0, second=1, fourth=0), dict(bit=0, down=2)):
             with self.assertRaises(ValueError):
                 steer_trial(**params)
+
+    def test_choice_local_instructions(self):
+        # Independent ordinary two-counter interpreter. The arity of a
+        # table entry distinguishes INC from DECJZ.
+        table = {
+            "entryX": (1, "testX"), "entryY": (0, "testY"),
+            "testX": (0, "spareX+", "spareX0"), "testY": (1, "spareY+", "spareY0"),
+            "spareX+": (1, "otherX+", "sink"), "spareX0": (1, "otherX0", "sink"),
+            "spareY+": (0, "otherY+", "sink"), "spareY0": (0, "otherY0", "sink"),
+            "otherX+": (1, "entryY", "entryY"), "otherX0": (1, "entryX", "stop"),
+            "otherY+": (0, "entryX", "entryX"), "otherY0": (0, "entryY", "sink"),
+        }
+        for (x, y), g in product(((0, 0), (1, 2), (2, 1), (2, 2)), (0, 1)):
+            row = choice_install(x, y, g)
+            self.assertEqual(row.data[:-102], choice_install(x, y, 1-g).data[:-102])
+            trace = choice_replay(row)
+            self.assertEqual(len(trace.passes), max(x, y)+1)
+            pc, q = "entry"+"XY"[g], [x, y]
+            for k, visit in enumerate(trace.passes):
+                self.assertEqual((visit.tick, visit.x_live, visit.y_live), (1040*k, k < x, k < y))
+                c = visit.center
+                lo, hi = c-1520*(c//480)-13, c+560*(c//480)+76
+                windows = [(visit.tick+s, lo, hi-lo) for s in (0, 5, 6, 7)]
+                _, snapshots = sample(row, windows)
+                for raw, label in zip(snapshots, visit.labels, strict=True):
+                    self.assertEqual(label, pc)
+                    # Discard the entire exterior of the proved crop.
+                    self.assertEqual(choice_decode(Row(raw, lo), c), (pc, *q))
+                    reg, *targets = table[pc]
+                    if len(targets) == 1:
+                        q[reg] += 1
+                        pc = targets[0]
+                    elif q[reg]:
+                        q[reg] -= 1
+                        pc = targets[0]
+                    else:
+                        pc = targets[1]
+            self.assertEqual(q, [0, 0])
+            self.assertEqual(pc == "stop", x < y or (x == y and g == x % 2))
+            total = (len(row.data)-102)//72
+            self.assertEqual(trace.hits, (13*total+4,) if pc == "stop" else ())
+
+    def test_choice_two_independent_edits(self):
+        for (x, y), g in product(((1, 2), (2, 1), (2, 2)), (0, 1)):
+            row = choice_install(x, y, g)
+            plain = choice_replay(row)
+            for k, late in product(range(max(x, y)), (0, 1)):
+                changed = choice_replay(row, (k, late))
+                self.assertEqual(plain.passes[:k], changed.passes[:k])
+                opposite = x == y or (late and k+1 == max(x, y))
+                self.assertEqual(bool(changed.hits), bool(plain.hits) ^ opposite)
+                for i, (p, q) in enumerate(zip(plain.passes, changed.passes, strict=True)):
+                    self.assertEqual((p.x_live, p.y_live), (q.x_live, q.y_live))
+                    if i == k:
+                        self.assertEqual(q.selector, p.selector ^ (1-late))
+                        self.assertEqual(q.labels[0], p.labels[0])
+                        expected = (1-p.y_live if q.selector else p.x_live) ^ late
+                        self.assertEqual(q.output, expected)
+                        self.assertEqual(changed.passes[i+1].selector, expected)
+                    if i > k and x == y:
+                        self.assertNotEqual(q.selector, p.selector)
+
+    def test_choice_single_cell_alignment(self):
+        # Independent detector stream via the orbit sampler. The only
+        # change is one physical bit at the specified time and coordinate.
+        pattern = f"{0x1c94c45ffcb049e330aaaaaaaaaaaaaaaaa:0137b}"[::-1]
+        row = choice_install(2, 2)
+        end = 13*((len(row.data)-102)//72)+27
+        for k, late in product(range(2), (0, 1)):
+            run = choice_replay(row, (k, late))
+            c = run.passes[k].center
+            flip = (1040*k+(524 if late else 4), c+(-168 if late else 72))
+            _, data = sample(row, [(t, -64, 137) for t in range(end+1)], flip=flip)
+            self.assertEqual(tuple(t for t, raw in enumerate(data) if raw == pattern), run.hits)
+        for args in ((-1, 0), (0, -1), (1, 1, 2)):
+            with self.assertRaises(ValueError):
+                choice_install(*args)
+        for edit in ((0, 2), (-1, 0), (2, 0)):
+            with self.assertRaises(ValueError):
+                choice_replay(row, edit)

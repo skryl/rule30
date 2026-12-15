@@ -59,6 +59,12 @@ import Rule30.TwoRaySeparate
 import Rule30.DoubleLiveRouteParity
 import Rule30.DoubleTapeReach
 import Rule30.TwoFeedbackQuadSimulation
+import Rule30.TwoRayReturn
+import Rule30.DoubleTapeControl
+import Rule30.CompassGrowthCounterTableFastReject
+import Rule30.DoubleLiveLadderFirst
+import Rule30.DoubleRelayChoice
+import Rule30.DoubleLiveRouteParity
 -- End noncyclic research
 
 import Rule30.Cascade

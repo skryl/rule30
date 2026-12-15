@@ -35,8 +35,21 @@ class Orbit:
         if seed <= 0 or not seed & 1:
             raise ValueError("expected a positive odd packed row")
         self.seed = seed
+        self.width = seed.bit_length()-1
+        self.source = lambda d: (seed >> d) & 1
         self.columns = [(1, 1)]
         self.rays = []
+
+    @classmethod
+    def projected(cls, width, source):
+        """Supply a finite row one bit at a time, from its rightmost 1."""
+        if width < 0 or source(0) != 1:
+            raise ValueError("invalid projected row")
+        orbit = cls()
+        orbit.seed = None
+        orbit.width = width
+        orbit.source = lambda d: source(d) if d <= width else 0
+        return orbit
 
     def column(self, d):
         """Period of sites 0..d and packed values of site d at times 0..P-1."""
@@ -45,7 +58,7 @@ class Orbit:
         while d >= len(self.columns):
             k = len(self.columns)
             pair = self.columns[-2] if k > 1 else (1, 0)
-            col = extend(self.columns[-1], pair, (self.seed >> k) & 1)
+            col = extend(self.columns[-1], pair, self.source(k))
             if col[0] > self.columns[-1][0]:
                 self.rays.append(k)
             self.columns.append(col)

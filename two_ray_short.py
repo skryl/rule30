@@ -23,7 +23,7 @@ def install(record, prefix="10"):
 
 def read(orbit, t):
     """Read just through the last unary terminator. No counter supplied."""
-    width = orbit.seed.bit_length()-1+2*t
+    width = orbit.width+2*t
     m = 0
     while not orbit.digit(t, 7+m):
         if m >= width:

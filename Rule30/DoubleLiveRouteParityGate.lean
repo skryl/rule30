@@ -70,10 +70,8 @@ theorem update (k d y : Nat) (mode : Bool) (h : y=base 1^(stage mode k)*d) :
 
 theorem Ready.live_column (a : Ready mode m n z) (h : n≤m) (l : k≤m.log2) :
     run z (endTick 1 m n k+58) 1=stripe mode k (n/2^k) := by
-  have t : endTick 1 m n k=64*slot m k (size 1 m n) := by
-    unfold endTick Halve.tick slot;omega
-  rw [t,Route.first a,(ruler_at mode (fits 1 h) (Nat.le_trans l (logs 1 m))).1,
-    size,Nat.mul_div_cancel_left _ (long _ _)]
+  have u := Stripes.Ready.tap (mask:=pattern mode m) a (fits 1 h) l
+  simpa only [pattern,size,Nat.mul_div_cancel_left _ (long _ _)] using u
 
 theorem Ready.live_gate (a : Ready mode m n z) (h : n≤m) (v : Val n k) :
     run z (endTick 1 m n k+58) 1=gate mode k (n/2^k) := by
@@ -84,29 +82,6 @@ direction there is no later false alarm. -/
 theorem Ready.steer (a : Ready mode m n z) (h : n≤m) (v : Val n k) (u : Bool) (t : Nat) :
     Halve.alarm.fires (run (Route.write (run z (endTick 1 m n k+58)) u) t) ↔
       t=1 ∧ u=true := by
-  let i := slot m k (size 1 m n)
-  let b : Train := fun j => if j=i then u else ruler mode m j
-  let w : Row := fun j => if j≤0 then seed b (operand m n) 0 j else z j
-  have a' : Fits w b (operand m n) := by
-    intro j
-    rw [show w (-↑j)=seed b (operand m n) 0 (-↑j) by simp [w]]
-    exact fits_seed _ _ _ j
-  have r : ∀ j>0, z j=w j := by intro j l;simp [w,(show ¬ j≤0 by omega)]
-  have g : ∀ j, j≠i → ruler mode m j=b j := by intro j l;simp [b,l]
-  have e := Route.write_eq a a' r g
-  rw [show b i=u by simp [b],show 64*i=endTick 1 m n k by
-    unfold i endTick Halve.tick slot;omega] at e
-  have veto : Veto m b := by
-    intro j x l c
-    rw [show b (slot m j x+1)=ruler mode m (slot m j x+1) by
-      exact if_neg (by unfold i slot;omega)]
-    exact (ruler_at _ l c).2
-  rw [e,← run_add,qualified a' veto h]
-  constructor
-  · rintro ⟨j,s,f,d⟩
-    rw [s.unique v] at f d
-    exact ⟨by omega,by simpa [b,i] using f⟩
-  rintro ⟨rfl,rfl⟩
-  exact ⟨k,v,by simp [b,i],rfl⟩
+  exact Stripes.Ready.steer (mask:=pattern mode m) a h v u t
 
 end Rule30.Two.Scale.Switch

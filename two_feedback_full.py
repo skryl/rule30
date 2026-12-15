@@ -7,6 +7,7 @@ from recurrent import _evolve
 from recurrent_program import CODE, CLOCK, _ground
 from rule30 import Row
 from two_feedback import PACKETS, MASK
+from two_feedback_compile import compact, fast
 from two_feedback_parity import DETECTOR
 
 
@@ -51,6 +52,7 @@ def _clear(tape, n, d):
 
 
 def _build(qs, d, check):
+    """Independent scalar inverse retained as a compiler test oracle."""
     total = d+40*len(qs)
     stripe = "10"*(36*total)
     ground = _ground(19*total)
@@ -69,10 +71,10 @@ def _build(qs, d, check):
 @lru_cache(maxsize=32)
 def _tape(qs):
     n = len(qs)
-    tape = _build(qs, 12+48*n, True)
+    tape = compact(qs, 12+48*n)
     if tape is None:
         # Unconditional bound from Pad.wide. This branch can be expensive.
-        tape = _build(qs, 12+81640*n, False)
+        tape = fast(qs, 12+81640*n)
     return tape
 
 
