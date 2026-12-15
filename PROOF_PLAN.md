@@ -66,6 +66,13 @@ A [substitution family](WATCH_HEAD_SIEVE_BLOCKS.md) now makes any
 number n of nonempty appends before reaching the same final test.
 Every block restores the whole moving row after 48 ticks. The encoder
 knows n and which single bit will survive. Remove that dependence.
+
+[Twin](WATCH_HEAD_TWIN.md) replaces that singleton with two independent
+source letters. They can be arbitrarily far apart. A single nine-cell
+detector recognizes the OR of their generated writes. The length still
+sets the return time. The next test is to keep this guard available
+for a variable number of candidate writes at the same length.
+
 A [hidden tile](HIDDEN_TILE.md) also qualifies a launch by a stored
 bit over arbitrary distances. Its lower receiver is calibrated to
 the distance. [A relay](HIDDEN_TILE_RELAY.md) reads successive stored

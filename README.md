@@ -41,7 +41,9 @@ checks whether the first of two unbounded counts is smaller by watching for
 77 zeros followed by `110`. A finite automaton reading the initial
 patch once cannot do this for every size. The test still has a
 decidable rule. [Sieve](WATCH_HEAD_SIEVE_BLOCKS.md) now handles
-arbitrarily many earlier writes on a prepared family.
+arbitrarily many earlier writes on a prepared family. In
+[Twin](WATCH_HEAD_TWIN.md), two input bits can be arbitrarily far
+apart. A fixed nine-cell alarm reports if either makes a fresh one.
 
 ## Reading guide
 

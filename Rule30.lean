@@ -487,3 +487,4 @@ import Rule30.ForwardLoomGuard
 import Rule30.WatchHeadSieveAppends
 import Rule30.CompassBellApertureSplit
 import Rule30.CompassBellApertureXor
+import Rule30.WatchHeadTwinIndependence
