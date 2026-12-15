@@ -11,7 +11,7 @@ open Well (Config Fires scanner)
 open Quay (Leg Linked)
 open Harbor (detector)
 
-variable {σ : Device} {a z : Config σ}
+variable {d : Quay.Driver} {σ : Quay.Processor d} {a z : Config σ}
 
 private theorem join (a : Config σ) (i j : Nat) :
     iterateSource CTS.next (iterateSource CTS.next a i) j=
