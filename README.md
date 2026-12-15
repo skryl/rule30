@@ -41,8 +41,10 @@ instruction. An empty queue is silent.
 ## How much can the machine recognize?
 
 * **Queue.** [Three independent inputs](WATCH_HEAD_CANAL_TRIPLE.md)
-  occupy three sites. One command can append a nonempty word before
-  the marked head. The sender can decide early. A different
+  occupy three sites. [Cadence](WATCH_HEAD_CANAL_CADENCE.md)
+  allows arbitrarily many nonempty writes before the first generated
+  mark. The sender decides at tick 180. Distance delays delivery
+  until the marked command. A different
   [Relay construction](FORWARD_LOOM_RELAY_PROBE.md) uses the
   actual Queue on every tape. A
   preselected contact and a prepared register still do part of the work.

@@ -44,6 +44,16 @@ lets the same edit exchange both outcomes at an identical command
 onset. The comparison uses a diagnostic copy. The ordinary alarm
 never needs an edit.
 
+[Cadence](../WATCH_HEAD_CANAL_CADENCE.md) shows why the time of
+receipt alone can mislead. Start with three bits, three zeros and
+any number of copies of 0010000. Each copy writes another copy.
+After the original input, 011 needs seven extra commands to expose
+the marked one. On 010 the queue keeps writing forever in silence.
+Both share a sender that decides at tick 180. A distance chosen from
+input length places every positive receipt inside its first marked
+command. This still leaves the problem of letting a generated head
+cause that decision.
+
 [Change the marked phase](https://rule30.computer/#circuits?demo=growth&mode=qcopy&t=6578).
 Only a generated one can now mark. On 100, the signal leaves
 at tick 297. The write finishes at 6,146 and the read occurs

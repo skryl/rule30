@@ -571,3 +571,4 @@ import Rule30.WatchHeadCanalTripleEarly
 import Rule30.HiddenTileCurtainPreview
 import Rule30.CompassBellCrestClimbSeparate
 import Rule30.CompassQueueFlareThreeExamples
+import Rule30.WatchHeadCanalCadenceAlarm
