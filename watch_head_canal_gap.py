@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import dataclass
 from functools import lru_cache
 
-from orbits import sample
+from orbits import rewind, sample
 from rule30 import Row, binary
 from watch_head_canal import SAFE, WALL
 
@@ -21,25 +21,6 @@ def verify():
     if not states <= SAFE:
         raise AssertionError("missed the permanent lock")
     return states
-
-
-def rewind(commands, terminal, width):
-    """Bit-parallel temporal columns, from site zero to the west.
-
-    Low bits are early. The top bit in each column comes from the
-    required last row. Commands prescribe site zero only until a hit.
-    """
-    ticks = len(commands)
-    high = 1 << ticks
-    mask = high-1
-    a, b = int(commands[::-1] or "0", 2), 0
-    cells = bytearray(width)
-    for j in range(width):
-        if terminal[j % len(terminal)] == "1":
-            a |= high
-        cells[width-j-1] = 48+(a & 1)
-        a, b = ((a >> 1) ^ (a | b)) & mask, a
-    return cells.decode("ascii")
 
 
 @lru_cache(maxsize=8)

@@ -48,3 +48,31 @@ def sample(row, windows, backend="auto", *, flip=None):
     if [len(s) for s in samples] != [w for _, _, w in windows]:
         raise RuntimeError("incomplete output from orbit_fast")
     return name, samples
+
+
+def rewind(commands, terminal, width, backend="auto"):
+    """Bit-parallel temporal columns, from site zero to the west.
+
+    Low bits are early. The top bit in each column comes from the
+    required last row. Commands prescribe site zero only until a hit.
+    """
+    if width < 0 or not terminal or set(terminal) - {"0", "1"} or set(commands) - {"0", "1"}:
+        raise ValueError("expected binary drive, nonempty terminal and nonnegative width")
+    if backend != "python" and (backend != "auto" or EXE.is_file()):
+        proc = run([EXE, backend, "--west", str(width)], input=commands+"\n"+terminal+"\n",
+                   text=True, capture_output=True, check=True)
+        name, result = proc.stdout.splitlines()
+        if len(result) != width or (backend != "auto" and name != backend):
+            raise RuntimeError("incomplete inverse strip from orbit_fast")
+        return result
+    ticks = len(commands)
+    high = 1 << ticks
+    mask = high-1
+    a, b = int(commands[::-1] or "0", 2), 0
+    cells = bytearray(width)
+    for j in range(width):
+        if terminal[j % len(terminal)] == "1":
+            a |= high
+        cells[width-j-1] = 48+(a & 1)
+        a, b = ((a >> 1) ^ (a | b)) & mask, a
+    return cells.decode("ascii")
