@@ -142,6 +142,9 @@ moving pulse by one least common multiple of the two periods.
 initial values with q residue comparisons, where q is the second
 period. The number of physical turns is independent of the first
 period. An alternative stationary detector reports existence of a match.
+[The comparison result](TWO_RENEW_SIGN.md) can select INC Y or DEC Y,
+followed by a test of the updated Y and a signed change to X. Each
+new high bit has a physical use two ticks after it was written.
 
 ## Repeating register operations at a stationary controller
 
@@ -168,10 +171,26 @@ dispatch tables using independent copies of the two flags. A change
 to site −2 can select the other order and change halting. Each completed
 pair still updates each register once.
 
+[A finite certificate](TWO_AFFINE.md) allows the two labels to select
+different arithmetic. In a 13-label program, one chooses INC Y and
+the other DEC Y from the same amounts. The next instruction can
+distinguish their results. Checking the nine pairs in {0,1,2}² per
+phase and live label proves the simulation for every natural input.
+The two underlying banks still follow a fixed schedule.
+
 [A recurring probe](DOUBLE_TAPE_PROBE.md) samples a fresh eastern
 cell every 404 ticks and returns that bit to site 7. One fixed
 lower tape works indefinitely. Two input cells at sites 10 and 211
 can jointly determine a later alarm on this orbit.
+[Paired subtractions](DOUBLE_TAPE_PROBE_MACHINE.md) take this
+sample as their actual enable. A joint borrow inhibits the next
+sample. Each pass receives a fresh pair of operands.
+
+[A label-preserving binary debit](DOUBLE_TAPE_THREE_BORROW.md)
+retains the live label alongside the borrow through arbitrarily
+many digits and returns to the same trit station. In a two-command
+program, toggling one freshly written bit of X can change the
+amount written on Y without touching its input.
 
 ## Arithmetic and feedback on one orbit
 
@@ -325,6 +344,9 @@ diagonal scan has a proved capacity limit.
 [A restoring four-instruction loop](TWO_SIX_VALVE_ROTOR.md)
 reuses the same eleven cells every 64 ticks in a moving frame.
 Its alarm tests X positive and Y zero on arbitrary natural inputs.
+[A stationary detector](TWO_SIX_VALVE_FIXED.md) checks the same
+condition with five cells at tick 7. The finite input uses a
+logarithmic number of cells in the larger counter.
 
 [A seven-tick Rule 30 panel](TWO_SIX_TILE.md) now computes
 both positivity tests and every candidate arithmetic result on one

@@ -1,0 +1,105 @@
+# Checking a two-counter simulation at nine pairs of inputs
+
+An ordinary finite table can give the two live labels **different
+arithmetic instructions**. A certificate specifies a representation
+at each phase of a repeated sequence. The checker needs just the nine
+pairs in `{0,1,2}²` per phase and live label, even for unbounded
+initial values. [The grid theorem](Rule30/TwoAffineGrid.lean) proves why
+the test is sufficient. [The simulation](Rule30/TwoAffineSim.lean)
+turns a passing certificate into `Two.Realizes`.
+
+## A 13-label example
+
+[Choice.valid](Rule30/TwoAffineChoice.lean) checks this program by
+kernel reduction. A DEC instruction takes the first destination after
+decrementing and the second on zero. Label 12 halts.
+
+| Phase | Trit 0 | Trit 1 | Y at entry, by trit |
+|---|---|---|---|
+| 0 | 0. INC Y → 2 | 1. INC Y → 3 | B, B |
+| 1 | 2. INC Y → 4 | 3. DEC Y → 5, 5 | B+1, B+1 |
+| 2 | 4. DEC Y → 6, 6 | 5. DEC Y → 12, 7 | B+2, B |
+| 3 | 6. DEC Y → 8, 8 | 7. DEC Y → 9, 9 | B+1, B with B=0 |
+| 4 | 8. DEC Y → 10, 10 | 9. DEC Y → 10, 11 | B, B |
+| 5 | 10. DEC X → 0, 1 | 11. DEC X → 0, 0 | B, B |
+
+X equals the first bank A throughout. Decrement A at phase 5 and
+the second bank B at phase 4, saturating at zero. The independent
+bank streams leave the instruction at phase 1 undecided. From
+the same Y = B+1, one live label increments and the other decrements.
+On the next instruction the latter path halts if B is positive.
+Its surviving path into label 7 guarantees B=0. The grid checks
+both the use and the establishment of this guard.
+
+`Choice.realizes` covers **every** starting pair of naturals in either
+label. `Choice.switch` clears only physical site −2 of the label 1
+input and enters label 0 with both original amounts. There are no
+further interventions.
+
+[Choice.dates](Rule30/TwoAffineChoiceTime.lean) gives the exact
+first hit. With trit 1 the detector first fires at tick 27876 if
+Y > 0. With the one-site edit the first hit is at
+55752(X+1)+27876 if Y > X+1. Each orbit stays silent forever if
+its respective inequality fails. Thus for every 1 ≤ Y ≤ X+1
+one physical cell changes a halt into permanent silence.
+
+To see why, a trit-0 pass takes six instructions, decreases both
+amounts with saturation and selects trit 1 precisely if X was zero
+on entry. A trit-1 pass takes three instructions to reach halt when
+Y is positive. At Y=0 it takes six to return to trit 0 with Y=0.
+
+## What the certificate says
+
+Each phase specifies the following finite data.
+
+* Two readouts mapping the bank pair A,B to the source configuration.
+  Each has a fixed source label. Each counter is a form c+aA+bB,
+  with arbitrary natural coefficients.
+* A guard on the live label and positivity of the two banks.
+* Two independent updates. Each maps zero to u and n+1 to u+j+rn,
+  for arbitrary natural u,j,r. This includes hold, increment,
+  saturating decrement, reset and multiplication by a constant.
+* Eight next trits, indexed by the live label and the two bank flags.
+  Trit 2 means halt.
+
+The test starts in each enabled representation, requires a live source
+instruction, and executes one ordinary step. A proposed halt must lead
+to a halt instruction. Otherwise the next representation must be
+enabled and reproduce **the entire** new configuration, including the
+program counter and both counter amounts.
+
+Fix B and vary A along 1,2,3,… . Every pre-step form has constant
+zero status. The source therefore takes one fixed instruction exit.
+Its two resulting amounts and the candidate next representation have
+the form f(n) = f(0)+sn for n = A−1. Agreement at n=0,1 fixes the
+intercept and slope. The two updated banks are also of that form.
+Their zero predicates may change between n=0 and n=1 but are constant
+from n=1 onwards. Thus the next guard is checked everywhere too.
+The test at A=0 covers the detached zero case. Repeat the argument
+along B. This proves `Valid.all` on every natural pair.
+
+## The physical contract and the restriction
+
+Let D be the number of phases and N = (max(A,B)+3)D. Each bank
+update is order preserving. The [recurrence proof](Rule30/DoubleTapeThreeStable.lean)
+makes both flags periodic after (max(A,B)+1)D instructions.
+With two continuing trits, a first halt must occur by N.
+
+The encoder loads the [stationary controller](DOUBLE_TAPE_THREE_PAIR.md)
+with a sequence of independent flag reads in A,B,A order. It uses
+16662+95243N sites between a common period-101 tail and a blank tail.
+The detector occupies sites −407 through 19. [Rel.by_tick](Rule30/TwoAffineTime.lean)
+says that a hit has occurred by **any** tick t exactly when the ordinary
+machine is stopped after floor(t/9292) instructions.
+
+The bank updates are independent of the live trit. It can change the
+decoded amounts and their use in later instructions, but its actions
+must admit this periodic representation. The finite bound rules out
+using this certificate family alone to simulate arbitrary two-counter
+programs. The physical controller does not store two growing binary
+registers. The amounts are recovered from the phase, trit and banks
+in the simulation relation.
+
+```sh
+lake build Rule30.TwoAffineChoiceTime
+```

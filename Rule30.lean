@@ -255,6 +255,13 @@ import Rule30.DoubleTapeProbeRelay
 import Rule30.TwoRenewCompare
 import Rule30.TwoSixValveRotorSimulation
 import Rule30.CompassGrowthCounterRaceSumDigits
+import Rule30.DoubleTapeThreeBorrowPair
+import Rule30.DoubleTapeProbeMachine
+import Rule30.TwoAffineSim
+import Rule30.TwoAffineChoiceTime
+import Rule30.TwoSixValveFixedSharp
+import Rule30.TwoRenewSign
+import Rule30.TwoAffineTime
 -- End noncyclic research
 
 import Rule30.Cascade

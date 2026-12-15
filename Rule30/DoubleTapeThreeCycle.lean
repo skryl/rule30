@@ -1,4 +1,5 @@
 import Rule30.DoubleTapeThreeDebit
+import Rule30.DoubleTapeThreeLoop
 
 /-!
 Ordinary permutation and merger cards interleave with stationary
@@ -15,36 +16,43 @@ set_option Elab.async false
 inductive Op where
   | key : Key → Op
   | debit : Debit → Op
+  | loop : Three.Loop → Op
 
 namespace Op
 
 def period : Op → Nat
   | .key _ => 404
   | .debit p => p.period
+  | .loop p => p.period
 
 def next : Op → State → State
   | .key k => Three.next k
   | .debit p => p.next
+  | .loop p => p.next
 
 def make : Op → Row → Row
   | .key k => Three.make k
   | .debit p => p.make
+  | .loop p => p.make
 
 def Trace (o : Op) (x : Row) (q : State) : Prop :=
   match o with
   | .key k => Drive x k ∧ Mode x q ∧ Three.read (run x 404)=Three.next k q
   | .debit p => p.Trace x q
+  | .loop p => p.Trace x q
 
 theorem pos (o : Op) : 0<o.period := by
   cases o with
   | key => rw [period];decide
   | debit => rw [period,Debit.period];omega
+  | loop => rw [period,Three.Loop.period];omega
 
 theorem preserve (o : Op) {x y : Row} {n : Nat} (a : Pins x n y) :
     Pins (o.make x) (o.period+n) (o.make y) := by
   cases o with
   | key k => exact Three.make.pins k a
   | debit p => exact p.preserve a
+  | loop p => exact p.preserve a
 
 theorem send {x y : Row} {o : Op} {q : State} (l : Down x (o.make y)) (h : Mode x q) :
     o.Trace x q ∧ Down (run x o.period) y ∧ Mode (run x o.period) (o.next q) := by
@@ -53,6 +61,7 @@ theorem send {x y : Row} {o : Op} {q : State} (l : Down x (o.make y)) (h : Mode 
     change Down x (Three.make k y) at l
     exact ⟨⟨l.drive,h,(l.drive.next h).readout⟩,l.send h⟩
   | debit p => exact Debit.send (p:=p) l h
+  | loop p => exact Three.Loop.send (p:=p) l h
 
 end Op
 namespace Cycle
