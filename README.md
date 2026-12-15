@@ -19,6 +19,13 @@ writes a permanent stop symbol on the simulated tape. A separate
 at one fixed cell. The [open problem](guide/universality.md) is to
 get an unmistakable signal for arbitrary programs.
 
+**One program, every binary input.** [Ribbon](COMPASS_BELL_CREST_RIBBON.md)
+covers the cyclic appendants `1, 1, 01`, with a one in the middle slot
+marked. Five adjacent cells report on the first marked command. A
+second fixed alarm reports 29 ticks later. Both stay silent if the
+tape empties without a mark or keeps running unmarked. The installer
+uses two finite-state passes specific to this program.
+
 **One receiver, two outcomes.** In a [two-command Queue](WATCH_HEAD_CYCLE.md),
 [input `1`](https://rule30.computer/#circuits?demo=growth&mode=qcycle&t=2140) generates the first marked one at tick 305. A fixed pair
 reports at 2,140. [Input `10`](https://rule30.computer/#circuits?demo=growth&mode=qcycle&word=10&t=3330) keeps rewriting forever and never reports.

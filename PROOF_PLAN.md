@@ -109,7 +109,10 @@ the fixed pair reports a first mark at step j on tick 100j+1.
 All operand digits are preloaded. Seek a way to obtain these bits
 from each evolving queue in time for the next test. A [two-gate
 example](COMPASS_BELL_REUSE.md) uses the same recovered bit in a
-later comparison. The number of comparisons is fixed.
+later comparison. The number of comparisons is fixed. All
+[256 ternary functions](COMPASS_BELL_TERNARY.md) now work at the same
+operand sites. A moving register carries one input and the result
+through an arbitrary preset number of turns before release.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -155,6 +158,17 @@ The fixed guard listens continuously. The external proof reader uses
 a distant clock marker to recover source states. Extend beyond the
 grammar of b01 blocks. A proved alias shows why this exact layout
 cannot cover every tape.
+
+**All inputs of one table.** [Ribbon](COMPASS_BELL_CREST_RIBBON.md)
+repairs the alias for the three-rule program 1, 1, 01. On every
+binary tape, site 17 carries the actual phase-one head at a live
+comparison. The five cells at 13 through 17 report 11101 on the
+first marked command. Four other cells report 29 ticks later.
+Either detector works alone. A separate external proof recovers
+the input and elapsed time from the full row. Two finite-state
+passes over the input suffice to prepare the needed pairs for
+this table. Find a way to generate those pairs during execution
+for a universal program.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly

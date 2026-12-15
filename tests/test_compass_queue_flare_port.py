@@ -1,0 +1,86 @@
+"""Free upper continuations, recurrent waits and real Queue launches."""
+from random import Random
+from unittest import TestCase
+
+from compass_queue_flare import bit
+from compass_queue_flare_port import advance, install, invariant, replay, scan
+from compass_queue_flare_switch import tape
+
+
+class TestQueueFlarePort(TestCase):
+    def test_masks(self):
+        phases = invariant()
+        self.assertEqual(list(map(len, phases)),
+                         [143, 117, 111, 123, 133, 135, 126, 125, 123, 120, 128, 139])
+        self.assertEqual({x % 512 for x in phases[0]}, {120, 504})
+        self.assertTrue(all(x in phases[0] or x % 512 == 376 for x in phases[-1]))
+        for t, words in enumerate(phases):
+            wall = sum(int(bit(47+i+39*t)) << i for i in range(5))
+            self.assertEqual({x % 32 for x in words}, {wall})
+        for x in phases[9]:
+            outputs = advance(advance({x}, 9), 10)
+            self.assertEqual({(y >> 7) % 4 == 2 for y in outputs}, {(x >> 9) % 4 == 0})
+        words = {376}
+        for t in range(11):
+            words = advance(words, t, 9)
+        self.assertEqual({x % 16 for x in words}, {0})
+
+    def test_inner_veto(self):
+        phases = invariant()
+        exceptional = set()
+        for x in phases[0]:
+            words = {x}
+            for t in range(11):
+                words = advance(words, t)
+            if any(v % 512 == 504 for v in words):
+                exceptional.add(x)
+                self.assertTrue(all(v % 512 == 504 for v in words))
+        self.assertEqual(exceptional, {0x7078, 0xb078, 0xf078})
+        self.assertTrue(exceptional.isdisjoint(phases[-1]))
+
+    def test_first(self):
+        for n in (0, 3, 9):
+            for tail in ("0", "1", "1010101"):
+                x = install("01000", n, tail)
+                self.assertIsNone(scan(x, 8, n).first_pulse)
+                self.assertEqual(scan(x, 9, n).first_pulse, 9)
+                self.assertEqual(scan(x, 11, n).first_request, 11)
+                self.assertIsNone(scan(x, 39+26*n, n).first_alarm)
+                self.assertEqual(scan(x, 40+26*n, n).first_alarm, 40+26*n)
+
+    def test_single_lows(self):
+        for x, count in ((0x278, 34), (0x3e78, 49), (0x10678, 91)):
+            y = scan(install(bin(x >> 9)[2:][::-1]), 1100)
+            self.assertEqual(y.single_lows, count)
+            self.assertEqual(y.first_pulse, 11*count+9)
+            self.assertEqual(y.first_alarm, 11*count+40)
+
+    def test_arbitrary(self):
+        rng = Random(143)
+        for n in range(10):
+            x = install(f"{rng.getrandbits(200):0200b}", n, "00101")
+            self.assertEqual(scan(x, 60, n).first_alarm,
+                             scan(x, 60, n, backend="python").first_alarm)
+            scan(x, 700, n)
+
+    def test_switch(self):
+        for w in ("", "0", "1"):
+            r = replay(w)
+            self.assertGreater(r.blocked, 300)
+            self.assertEqual(r.first_pulse, 1890 if w == "1" else None)
+        for m in (0, 2, 6):
+            t = 3*(m+1)
+            for b in (0, 1):
+                r = replay(tape(m, b))
+                self.assertGreater(r.blocked, 2*m)
+                self.assertEqual(r.first_pulse, 394+209*t if b else None)
+                self.assertEqual(r.first_request, 396+209*t if b else None)
+                self.assertEqual(r.first_alarm, 425+209*t if b else None)
+
+    def test_bad(self):
+        with self.assertRaises(ValueError):
+            replay("0101")
+        with self.assertRaises(ValueError):
+            scan(install(), -1)
+        with self.assertRaises(ValueError):
+            scan(install(), 100, 1)

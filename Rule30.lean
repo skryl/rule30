@@ -497,3 +497,6 @@ import Rule30.CompassBellCrestRelay
 import Rule30.ForwardLoomValveDual
 import Rule30.HiddenTileDiagnostic
 import Rule30.WatchHeadRearmEdit
+import Rule30.CompassQueueFlarePortResult
+import Rule30.CompassBellCrestRibbonWire
+import Rule30.CompassBellApertureTernary

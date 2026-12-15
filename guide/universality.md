@@ -86,6 +86,14 @@ The alarm watches only sites −2 to 1, every tick. The criterion is
 regular on this family. Outside it, 0101 and 0011 give the very same
 installed row despite having different marked outcomes.
 
+[Ribbon](../COMPASS_BELL_CREST_RIBBON.md) separates those inputs with
+a new two-pass encoder for every tape of this one table. At every
+live phase-one comparison, site 17 holds the head bit. Its four
+neighbors qualify that bit. The resulting five-cell signal and a
+separate four-cell alarm 29 ticks later each work on their own.
+The encoder exploits a finite-state description of this program
+before its first mark.
+
 **Why is halting still open?** One Queue reader can check every tick
 after setup. It reports an empty tape when a timing walker is at
 the origin and the front cells differ from `01`. The walker and
