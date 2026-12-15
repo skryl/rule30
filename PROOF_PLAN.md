@@ -36,6 +36,14 @@ fixed window, with no report at any time on every unmarked input.
    singleton on the same reader forever. Its window moves west and
    its data amount to one bit. Connect that kind of recurrence to
    unbounded changing tape and a stationary detector.
+   [Twig](HIDDEN_TILE_TWIG.md) now returns two live bits to new
+   writers. A fixed oscillator receives the result at a preinstalled
+   ending. The indefinite version uses a moving path.
+   [Sieve](FORWARD_LOOM_SIEVE.md) rejects even an identical parsed
+   payload at a false date after multiple generated passes. It
+   requires a separately installed comparison.
+   [Offset](WATCH_HEAD_CANAL_OFFSET.md) gives exponentially many
+   dates at one length for a single positive source command.
 2. Keep testing after a miss. [Islands](QUICK_ISLANDS.md) lets
    earlier writes decide which generated heads report. One live bit
    selects all later tests. It gives the exact list of marks on

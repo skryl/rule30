@@ -1152,3 +1152,8 @@ import Rule30.ForwardLoomMirrorResult
 import Rule30.CompassBellCrestTempoFieldCarryPingSlice
 import Rule30.CompassBellCrestTempoFieldCarryDuetDecision
 import Rule30.QuickStopFreeLeadSharp
+import Rule30.QuickStopFreeSpanBoard
+import Rule30.HiddenTileTwigCritical
+import Rule30.WatchHeadCanalOffsetResult
+import Rule30.ForwardLoomSieveResult
+import Rule30.QuickStopFreeWavePair

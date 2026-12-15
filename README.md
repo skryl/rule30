@@ -127,6 +127,25 @@ at the site-3 receiver. Exactly one forces permanent waiting, 462
 force a break and 561 admit both outcomes depending on later bits.
 Five successive readings at [site 20](QUICK_STOP_FREE_LEAD.md)
 predict the first break at site 3 either 27 or 35 ticks ahead.
+After three misses, [only two successful operands remain](QUICK_STOP_FREE_WAVE.md).
+[Every shorter delay is possible](QUICK_STOP_FREE_SPAN.md) once
+one long delay is known. Lean and the packed replay cover all
+1,007 choices from tick 32 to tick 11,098 in steps of eleven.
+The setup chooses the delay. Whether arbitrary delays are possible
+on this receiver remains open.
+
+**[A generated child controls the next writer](HIDDEN_TILE_TWIG.md).**
+Every 23,509 ticks a Boolean function combines the last two
+physical results. XOR repeats 110 indefinitely with periodic tails.
+In a version with a prepared ending, changing any one occupied
+child or its writer prevents the eventual site-zero alarm.
+The infinite version still reads along a moving path.
+
+**[Distinguish a real marked command from an identical decoy](FORWARD_LOOM_SIEVE.md).**
+On a 24-slot table the mark can follow arbitrarily many full
+division passes. An identical payload between commands can be
+misleading. A separate physical comparison of the two bit fields
+guards the clock. The installation still prepares a candidate time.
 
 **[Compare two populations at site zero](FORWARD_LOOM_MIRROR.md).**
 With two equal-length bit fields, the initializer copies individual
