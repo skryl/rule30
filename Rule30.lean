@@ -1219,3 +1219,6 @@ import Rule30.WatchHeadCanalEscortRoad
 import Rule30.HiddenTileIvyRimVeto
 import Rule30.CompassBellApertureSevenSoundPortTideLate
 import Rule30.ForwardLoomFunnelResult
+import Rule30.WatchHeadCanalPrimeWireLead
+import Rule30.CompassBellCrestTempoFieldCarryRondoResult
+import Rule30.CompassQueueFlareDispatchCode
