@@ -40,4 +40,5 @@ class LaneInstallation(TestCase):
             probe(pos, "head")
         wide = preview(1, 77070)
         self.assertEqual(probe(wide, "head")[3:], (-13242, 63816, 1116))
+        self.assertEqual(probe(wide, "birth")[3:], (-4755, 63815, 1372))
         self.assertEqual(probe(wide, "parent")[3:], (-4304, 63813, 1372))

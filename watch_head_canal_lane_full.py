@@ -65,7 +65,8 @@ def change(row, edit):
     b, q, p = coordinates(row)
     if edit is not None and not row[p]:
         raise ValueError("diagnostic flips require the positive installation")
-    choices = {None: None, "head": (0, q+17), "parent": (7362, q+7362+7),
+    choices = {None: None, "head": (0, q+17), "birth": (6930, q+6930+7),
+               "parent": (7362, q+7362+7),
                "late": (t-4, b+16), "child": (t, b+13)}
     if edit not in choices:
         raise ValueError("unknown change")
@@ -86,6 +87,7 @@ def probe(row, edit=None, backend="auto"):
         "positive": ("1011", 0xA23800, 0, 24),
         "negative": ("1010", 0xA3E800, 0, 13),
         "head": ("1000", 0x4E82F5, 77039, 6),
+        "birth": ("1000", 0xA9C2BD, 68552, 5),
         "parent": ("1010", 0xAB09EE, 68101, 3),
         "late": ("1010", 0xA8C800, 0, 13),
         "child": ("1011", 0xA22800, 0, 13),
@@ -113,7 +115,7 @@ def probe(row, edit=None, backend="auto"):
             raise AssertionError("packet missing in first four stations")
     elif local not in SAFE:
         raise AssertionError(f"missing local lock at station {station}")
-    if distance and front != {"head": 0x3FA7, "parent": 0x38D4}[edit]:
+    if distance and front != {"head": 0x3FA7, "birth": 0x5CB8, "parent": 0x38D4}[edit]:
         raise AssertionError(f"unexpected veto front {front:#x}")
     return engine, taps, field, station, t+steps, local
 
@@ -123,7 +125,7 @@ def main():
 
     args = ArgumentParser(description=__doc__)
     args.add_argument("tape", choices=("10", "00"))
-    args.add_argument("--edit", choices=("head", "parent", "late", "child"))
+    args.add_argument("--edit", choices=("head", "birth", "parent", "late", "child"))
     args.add_argument("--extra", type=int, default=0, help="additional western stations")
     args.add_argument("--backend", choices=("auto", "scalar", "avx2", "avx512"), default="auto")
     args.add_argument("--scan", action="store_true", help="check every tick at absolute sites 0,1")

@@ -650,3 +650,4 @@ import Rule30.CompassQueueFlareCoastDrum
 import Rule30.HiddenTileDrumDelay
 import Rule30.CompassBellCrestFoldCancel
 import Rule30.CompassBellCrestFoldRegular
+import Rule30.WatchHeadCanalLaneEarly

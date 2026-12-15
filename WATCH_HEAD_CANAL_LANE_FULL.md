@@ -16,6 +16,7 @@ make preload_fast orbit_fast
 python watch_head_canal_lane_full.py 10 --scan
 python watch_head_canal_lane_full.py 00 --scan
 python watch_head_canal_lane_full.py 10 --edit head --scan
+python watch_head_canal_lane_full.py 10 --edit birth --scan
 python watch_head_canal_lane_full.py 10 --edit parent --scan
 ```
 
@@ -40,6 +41,7 @@ The station column gives the site immediately west of the local word.
 | 10 | none | 1011 | 0xa23800 | 2616743 | 63834 | packet 0xadb |
 | 00 | none | 1010 | 0xa3e800 | 2616743 | 63823 | lock 0x75c |
 | 10 | head | 1000 | 0x4e82f5 | 2539704 | 63816 | lock 0x45c |
+| 10 | birth | 1000 | 0xa9c2bd | 2548191 | 63815 | lock 0x55c |
 | 10 | parent | 1010 | 0xab09ee | 2548642 | 63813 | lock 0x55c |
 | 10 | late | 1010 | 0xa8c800 | 2616743 | 63823 | lock 0x25c |
 | 10 | child | 1011 | 0xa22800 | 2616743 | 63823 | lock 0x25c |
@@ -61,3 +63,9 @@ The full AVX-512 runs at zero extra stations gave a first match at
 [physical result](Rule30/WatchHeadCanalLaneResult.lean) proves
 silence for all future ticks on `00`. Each scan uses the ordinary
 cone of the two detector cells and examines 8297002 rows.
+
+The same full scans found no match on the three separate early copies.
+The [early intervention proof](WATCH_HEAD_CANAL_LANE_EARLY.md) covers
+every future tick. It locates each lock at tick 63810 in its actual
+phase. The table above follows that station a few ticks longer to
+give the phase-zero word used by the replay.

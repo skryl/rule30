@@ -28701,3 +28701,42 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Fold.off
 #print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Fold.retarget
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.checked
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.Across.join
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.receipt_certified
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.phase_certified
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.through
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.target_certified
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.full
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.changeParent
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.outputParent_certified
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.heldParent
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.changeBirth
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.outputBirth_certified
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.heldBirth
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.changeHead
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.outputHead_certified
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.heldHead
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.inputAt
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.outputAt
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.endAt
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.aligns
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.recover
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.switched
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.common
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.parentCone
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.birthCone
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.headCone
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.parentLock
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.birthLock
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.headLock
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.parentSilence
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.birthSilence
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.Slice.headSilence
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.issueTime
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.receipt
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.removeIssue
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Lane.early
+}
