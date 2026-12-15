@@ -1189,3 +1189,10 @@ import Rule30.CompassBellCrestTempoFieldCarryAltoDecision
 import Rule30.HiddenTileIvySummit
 import Rule30.HiddenTileIvyBit
 import Rule30.CompassBellCrestTempoFieldCarryCantoLate
+import Rule30.QuickStopFreeTraceStatus
+import Rule30.ForwardLoomBeaconResult
+import Rule30.HiddenTileIvyGapResult
+import Rule30.CompassBellApertureSevenSoundPortLogic
+import Rule30.WatchHeadCanalSpindleResult
+import Rule30.HiddenTileIvyGapTrip
+import Rule30.HiddenTileIvyGapLanding

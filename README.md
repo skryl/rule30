@@ -21,6 +21,24 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+**Can the queue write its halt signal at runtime?** Yes. The
+[general queue](COMPASS_QUEUE.md) accepts any binary input. On the first
+marked step [Siren](COMPASS_SIREN.md) appends `0110`. Every subsequent
+logical queue contains `11`, which was absent on every earlier one.
+The four bits occupy an encoded queue whose position and spacing
+change. To trigger a stationary oscillator, a genuine write has to
+reach its input, and the clock must stay on time at **every** tick
+of any run without such a write.
+
+[Logic](COMPASS_BELL_SEVEN_SOUND_LOGIC.md) connects one program switch
+and two independent input switches to the same oscillator. With tape
+`11`, changing just the program bit switches from a first break at 831
+to an infinite quiet run. [Spindle](WATCH_HEAD_CANAL_SPINDLE.md)
+detects generated marks on all 15 tapes of length at most three.
+[Beacon](FORWARD_LOOM_BEACON.md) lets arbitrarily many separate jobs
+reach a receiver. [Trace](QUICK_STOP_FREE_TRACE.md) recovers the result
+of a different clock from any eleven consecutive readings after a break.
+
 **Can a program trigger the alarm without a preset time?** Two
 short programs now use the [same detector at site 0](Rule30/CompassBellApertureSevenSoundPortSenders.lean).
 Both load the input by setting two or three starting bits.
@@ -83,6 +101,13 @@ With [unary data](HIDDEN_TILE_IVY_COUNT.md) the peak queue length
 grows with program size. Its length is compressed into the phase
 and two bits. [Alto](TEMPO_FIELD_CARRY_ALTO.md) reads every mark
 of a growing Chime run whose generated tail is periodic.
+
+**Can the same detector work for different program lengths?** On
+Ivy, [four fixed readings](HIDDEN_TILE_IVY_LANDING.md) of site 0 detect
+an empty slot. A fifth gives a single report when the queue becomes
+empty. The same five readings work when a generated one must wait
+behind [arbitrarily many zeros](HIDDEN_TILE_IVY_GAP.md). The control
+cycle holds the count in this example.
 
 **[Follow a new bit to site 3](https://rule30.computer/#circuits?demo=growth&mode=qtrigger&t=98).**
 In a different [three-slot program](QUICK_STOP_QUEUE.md), a 1 in
