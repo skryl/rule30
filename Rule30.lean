@@ -1226,3 +1226,4 @@ import Rule30.HiddenTileHolly
 import Rule30.WatchHeadCanalAnthemResult
 import Rule30.ForwardLoomReelResult
 import Rule30.QuickStopLoopbackResult
+import Rule30.CompassBellApertureSevenSoundPortEscort
