@@ -8,6 +8,29 @@ The [Universality page](https://rule30.computer/#proof) ranks the five
 approaches, lists the missing steps for each and links to the checked
 Lean results.
 
+**Immediate target.** Use a generated command to decide when the
+receiver should listen again. Make this work after arbitrarily many
+failed attempts on the same orbit. A first mark must still reach a
+fixed window, with no report at any time on every unmarked input.
+The active experiments test three parts of that requirement.
+
+* [Runway](WATCH_HEAD_CANAL_RUNWAY.md) orders four distinct first
+  reports at the same two sites. Even a veto at an earlier miss can
+  suppress every report. [Restoration](WATCH_HEAD_CANAL_RUNWAY_FULL.md)
+  shows why individual vetoes alone cannot prove faithful detection.
+* [Duet](COMPASS_QUEUE_FLARE_RETRY_DUET.md) sends two separate reports to
+  one thirteen-cell window. [Mast](HIDDEN_TILE_MAST.md) remembers a
+  generated mark forever. In both cases the number of opportunities
+  to capture new data is bounded.
+  [Leading zero pairs](COMPASS_QUEUE_FLARE_RUNWAY_ZERO.md) can
+  postpone Runway indefinitely across inputs. The external reader
+  changes its calibration once and every prefix has a known length.
+* [Harbor](COMPASS_BELL_SEVEN_HARBOR.md) has infinitely many fresh
+  trials with stationary output. Its single bit alternates. The proof
+  matches the ordered choices of a restricted Bell source. Both
+  starts lead to a report. Find a mechanism that uses unbounded
+  generated data and permits permanent silence.
+
 | Construction | Verified | Still required |
 | --- | --- | --- |
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |

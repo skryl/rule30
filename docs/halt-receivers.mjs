@@ -239,7 +239,7 @@ function programStrip(word,n,twist){
   return x.subarray(1).join("");
 }
 
-const glyphs={"0":0x30c935de,"I":0x2bc7d974,"X":0x076035de,"1":0x1a63fc80};
+export const glyphs={"0":0x30c935de,"I":0x2bc7d974,"X":0x076035de,"1":0x1a63fc80};
 const selectors=[2061475241468,2189526040572,1909816295420,1094923943932,
   2059298979836,2194435571708,1924036287996,1090014412796];
 function load(word,n,gateTime,bits,end,isTwist,flips){
