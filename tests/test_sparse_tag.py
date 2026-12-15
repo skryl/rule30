@@ -3,7 +3,7 @@ from unittest import TestCase, skipUnless
 
 from hidden_tile_balance import PIN
 from rule30 import words
-from sparse_tag import encode, fields, packets, replay, source, write
+from sparse_tag import deadline, encode, fields, packets, replay, source, write
 
 
 class SparseTagTest(TestCase):
@@ -13,6 +13,9 @@ class SparseTagTest(TestCase):
         observed = source(word)
         tests = fields(word)
         data = packets(word)
+        if observed.mark is not None:
+            self.assertLess(observed.mark, deadline(len(word)))
+        self.assertLessEqual(len(data), (4*len(word)+1)**2)
         self.assertEqual(len(data), sum(len(s)**2 for s in tests))
         self.assertEqual(2*data.count("1") < len(data), observed.mark is not None)
         self.assertEqual(observed.mark is not None, any(2*x.count("1") != len(x) for x in tests))

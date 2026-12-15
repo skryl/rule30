@@ -133,6 +133,26 @@ inputs through length 14 and all sequences of up to five tokens
 in each of fourteen starting phases. The standard [cross-check](tests/crosscheck.py)
 compares the complete packet order against Lean.
 
+## A bound on the first mark
+
+If a tape of length n > 0 ever reaches a mark, its first such
+command, numbered from zero, is strictly below
+
+    n + 7n (2 + floor(log₂ n)).
+
+The [deadline proof](Rule30/SparseTagDeadline.lean) charges n
+commands for the input scan and 7n for closing a partial record
+or checking the misaligned symbols. Each later unmarked pass
+[halves all signed ranks](Rule30/SparseTagLimit.lean). Ranks
+start with magnitude at most n, and these passes cannot increase
+the number of symbols. The empty tape stays silent.
+
+[The total size proof](Rule30/SparseTagSpace.lean) bounds the
+number of packets by (4n+1)². The source deadline is independent
+of the physical tick count. A [frame schedule](Rule30/SparseTagClock.lean)
+for an auxiliary reader uses the width of the padded source
+frame. It does not supply a trigger to the detector.
+
 ## One packet per free bit
 
 [Direct](Rule30/SparseTagDirect.lean) gives a smaller installation

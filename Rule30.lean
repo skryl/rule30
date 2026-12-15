@@ -622,3 +622,15 @@ import Rule30.WatchHeadCanalParityWrite
 import Rule30.CompassBellCrestPadded
 import Rule30.SparseTagDirectBound
 import Rule30.CompassBellApertureSevenTrial
+import Rule30.WatchHeadCanalLayersReport
+import Rule30.CompassQueueFlareGrowthResult
+import Rule30.CompassBellCrestPilot
+import Rule30.CompassBellCrestProjection
+import Rule30.SparseTagSpace
+import Rule30.ForwardLoomSwitchBlock
+import Rule30.HiddenTileRestartReading
+import Rule30.CompassBellCrestUniformSize
+import Rule30.CompassQueueFlareGrowthSwitch
+import Rule30.ForwardLoomPairSignal
+import Rule30.HiddenTileCarryFront
+import Rule30.CompassBellApertureSevenSync

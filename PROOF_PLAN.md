@@ -63,8 +63,12 @@ and preserve the renewal for an unknown number of commands.
 [A seven-tick Bell receiver](COMPASS_BELL_SEVEN.md) listens to
 three cells of a growing word. Each rejected request restores the
 entrance, with no extra prepared material consumed by the receiver.
-A 19-bit example waits through 527 rejections. Find a cyclic
-program whose live commands supply exactly those three inputs.
+A 19-bit example waits through 527 rejections. A [fixed cyclic
+tag program](COMPASS_BELL_SEVEN_SOURCE.md) now generates these
+decisions using a growing clock. The tag program was designed
+around the receiver. Neither an infinite silent input nor unbounded
+accepted latencies have been established for that recurrence.
+Test its dynamics independently before seeking a universal encoding.
 
 **Transmission without a time limit.** [Canal](WATCH_HEAD_CANAL.md)
 sends a generated Queue write through any number n of identical
@@ -89,6 +93,24 @@ written bit triggers the alarm exactly for odd H. Changing just
 that cell at inspection reverses the outcome. Two passes over the
 initial input still determine when to open the receiver. Replace
 this timing calculation with a gate driven by each command.
+
+**Unbounded generations on one clock.** [Layers](WATCH_HEAD_CANAL_LAYERS.md)
+expands the four-phase inputs by mapping 0 to 0100 and 1 to 0001.
+Each expansion adds one full generation of genuine Queue launches
+before the final test. The layout recovers the expansion depth
+from the input length. [Growth](COMPASS_QUEUE_FLARE_GROWTH.md)
+uses a different four-phase program. For each depth d the first
+mark follows d+1 generations, or the queue grows forever and the
+fixed alarm stays silent. Both receivers are timed for a selected
+visit. The immediate goal is to repeat a qualified test without
+knowing which visit matters.
+
+A [different detector for Growth](COMPASS_QUEUE_FLARE_GROWTH_SWITCH.md)
+works on every binary input. It computes a regular property of the
+tape with one three-state command per bit. The fixed alarm works
+without a prepared visit. The moving Queue in the preceding
+construction and this finite-state detector run on different
+installations. Combine them so that actual launches control the test.
 
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
@@ -145,6 +167,15 @@ stationary detector reports at 832+286n if n is smaller or both
 levels equal the same even number. Odd ties keep rewriting in
 silence. The installer computes the two levels independently.
 
+[A tied population test](HIDDEN_TILE_RESTART.md) now physically
+installs the next comparison. One arbitrary record can be followed
+by an unbounded list of records up to four bits each. Extend the
+quiet transition proof to later records of arbitrary length.
+[Carry-save arithmetic](HIDDEN_TILE_CARRY.md) in the installer
+does permit arbitrarily long later records at linear total cost in
+space. It reduces them to shorter columns for physical comparison.
+Seek the same result using only literal later packets.
+
 **Rearming on a miss.** [A six-command table](COMPASS_BELL_DIGITS.md)
 compares regenerated counts one binary digit at a time. Equal counts
 loop forever. The first physical implementation compares the two
@@ -199,6 +230,14 @@ a single uninterrupted clock. Timing and space can be exponential.
 A particular selector works on all 15 tapes through length three
 for a four-phase program. It misses `1010`. Remove the need to
 select one command in advance.
+
+A [three-state register](FORWARD_LOOM_SWITCH.md) now supports
+all 27 transformations in any finite order. Each costs 312 ticks,
+and the rewritten state travels into the next command. Find a way
+to generate these commands from the current tape. In [a four-rule
+program](FORWARD_LOOM_PAIR.md), the register carries the parity
+of earlier writes. A single changed cell can reverse the final
+verdict. The compiler still prepares two literal passes.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -301,8 +340,18 @@ different stationary detectors works on its own. A [separate
 decoder](COMPASS_BELL_CREST_SCOPE.md) recovers the original input
 and elapsed depth from a finite window, then computes the source
 frame externally. Its window and work can grow without bound.
+[Projection](COMPASS_BELL_CREST_PROJECTION.md) now decodes each
+slot independently by its path through the padded records. This
+removes source replay from the reader for the aligned family.
 The initial installation uses the aligned phase graph and a slot
 for every candidate. General phase drift still needs a new method.
+
+[Uniform residues](COMPASS_BELL_CREST_UNIFORM.md) allow phase
+drift. Each unmarked appendant has the same length residue as the
+others, and all have the same residue for the number of ones. A
+four-coordinate finite graph then tracks each potential ancestor.
+One program doubles its ones forever on input 10 and reports a
+generated mark on input 01. The graph still bounds reporting depth.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly
@@ -899,6 +948,13 @@ firing, including the all-gap case. This part does not depend on Rule 30.
 
 ## 3. Find a self-reproducing frame
 
+**Pilot completed with a different encoding.** [Crest](COMPASS_BELL_CREST_PILOT.md)
+now meets the full construction interface for all pilot inputs.
+The physical detectors check every tick. The compiler loads
+three lists of modular tests and the separate decoder recovers
+the source frame from input and elapsed depth. The original
+obstructions below still apply to their particular layouts.
+
 **First milestone.** Use the small program `[10, 01, ε]`, mark instruction
 2, and take $D=2$. This pilot tests order, phase and reporting. It has no
 universality claim. Starting at phase zero gives the following examples.
@@ -1430,7 +1486,8 @@ the missing correlation. A reachable failure rejects the code.
 
 ## 5. Close the reduction
 
-Once the pilot composes, generalize the phase and output tables. Either
+The pilot now composes using the bound of three generations.
+Remove this bound while generalizing the phase and output tables. Either
 prove the construction for all finite programs or instantiate it for the
 one fixed repaired universal program. The pilot alone cannot suffice.
 If the spatial layout fails, keep the pass theorem and try a different

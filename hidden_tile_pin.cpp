@@ -1,5 +1,5 @@
-// Prepare the timing stripe for the two population tests. Only a length,
-// a mode and seventeen clock pairs enter the inverse. No data packet is read.
+// The population tests take just a duration and seventeen clock pairs.
+// Restart mode also takes a later row and inverts it under a known clock.
 #include <array>
 #include <cstdint>
 #include <iostream>
@@ -29,41 +29,50 @@ std::array<Unit, 4 << width> inverse() {
 }  // namespace
 
 int main(int argc, char **argv) {
+    using Index = std::int64_t;
     const bool difference = argc == 2 && std::string(argv[1]) == "--difference";
-    if (argc > 1 && !difference) {
-        std::cerr << "usage: hidden_tile_pin [--difference]\n";
+    const bool load = argc == 2 && std::string(argv[1]) == "--load";
+    if (argc > 1 && !difference && !load) {
+        std::cerr << "usage: hidden_tile_pin [--difference | --load]\n";
         return 1;
     }
-    std::int64_t ticks;
-    std::string clock;
+    Index ticks;
+    std::string clock, target = difference ? "10000010" : "01111111";
     if (!(std::cin >> ticks >> clock) || ticks < 0 ||
-        ticks > (std::numeric_limits<std::int64_t>::max() - 32) / 3 ||
-        clock.size() != 17 || clock.find_first_not_of("0123") != std::string::npos) {
-        std::cerr << "Expected a nonnegative time and 17 base-four digits\n";
+        (clock.size() != 17 && !(load && clock.size() == 2)) ||
+        clock.find_first_not_of("0123") != std::string::npos ||
+        (load && !(std::cin >> target)) || target.find_first_not_of("01") != std::string::npos ||
+        target.size() > std::size_t(std::numeric_limits<Index>::max() - 32) ||
+        ticks > (std::numeric_limits<Index>::max() - 32 - Index(target.size())) / 3) {
+        std::cerr << "Expected a duration, clock in base four and binary target in load mode\n";
         return 1;
     }
     const auto table = inverse();
-    const auto n = 3 * ticks + 8;
-    std::vector<Unit> cells((n + width - 1) / width, difference ? 0xaaa : 0x555);
-    cells[0] = difference ? 0xa82 : 0x57f;
-    for (std::int64_t u = 0; u < ticks; ++u) {
-        // See Station.tail and Difference.tail. Rays i >= 6+3*(u+1) are
-        // alternating, so the additional chunk (if any) is known.
-        const auto len = (9 + 3 * u + width - 1) / width;
-        if (u && len > (6 + 3 * u + width - 1) / width)
-            cells[len - 1] = ((u & 1) != difference) ? 0xaaa : 0x555;
-        unsigned carry = unsigned(clock[(ticks - 1 - u) % 17] - '0') << width;
-        for (std::int64_t j = 0; j < len; ++j) {
+    const Index count = Index(target.size());
+    const auto n = 3 * ticks + count;
+    // In --load mode the westernmost target site is even, with the first
+    // stripe bit (at the site immediately west of that) equal to zero.
+    const Index phase = load ? 1 - count % 2 : difference;
+    std::vector<Unit> cells((n + width - 1) / width, 0);
+    for (Index i = 0; i < count; ++i)
+        cells[i / width] |= unsigned(target[count - 1 - i] - '0') << (i % width);
+    for (Index u = 0; u < ticks; ++u) {
+        // Restart.tail bounds the additional width by three sites per age.
+        const Index live = count + 3 * u;
+        const Index len = (live + 3 + width - 1) / width;
+        for (Index i = live; i < live + 3; ++i) {
+            cells[i / width] &= ~(1u << (i % width));
+            cells[i / width] |= unsigned(((u ^ i) % 2) == phase) << (i % width);
+        }
+        unsigned carry = unsigned(clock[(ticks - 1 - u) % clock.size()] - '0') << width;
+        for (Index j = 0; j < len; ++j) {
             unsigned z = table[carry | cells[j]];
             cells[j] = z & mask;
             carry = z & ~mask;
         }
     }
     std::string out(n, '0');
-    for (std::int64_t i = 0; i < n; ++i) {
-        unsigned bit = i >= 6 + 3 * ticks ? ((ticks ^ i) % 2 == difference)
-                                          : (cells[i / width] >> (i % width)) & 1;
-        out[n - 1 - i] += char(bit);
-    }
+    for (Index i = 0; i < n; ++i)
+        out[n - 1 - i] += char((cells[i / width] >> (i % width)) & 1);
     std::cout << out << '\n';
 }

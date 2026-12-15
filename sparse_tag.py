@@ -73,6 +73,13 @@ class Source:
     end: str
 
 
+def deadline(n):
+    """Exclusive upper bound on the first source mark, measured in commands."""
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("expected a nonnegative tape length")
+    return n + 7*n*(1 + max(1, n.bit_length()))
+
+
 def source(w):
     """Check every source command independently, to a mark, drain or exact cycle."""
     q = binary(w)
