@@ -96,6 +96,28 @@ def expected(mode, word, state):
             return install(428, word)
         n, tape = word.split("/")
         return (common if mode == "qcommon" else install)(int(n), tape)
+    if mode == "qcompare":
+        from watch_head_canal_compare import encode
+        op, m, n = word.lower().split("/")
+        return encode(op, int(m), int(n))
+    if mode in ("qsplit", "qpace"):
+        import watch_head_canal_split as split
+        import compass_bell_crest_grid_pace as pace
+        run = split if mode == "qsplit" else pace
+        return run.encode(run.seed(*map(int, word.split("/"))))
+    if mode in ("qdirect", "qchild"):
+        from watch_head_canal_direct import install
+        n, tape = word.split("/")
+        return install("child" if mode == "qchild" else "prior", int(n), int(tape[-1]))
+    if mode == "qswap":
+        from compass_queue_flare_late_swap import encode
+        return encode("" if word == "-" else word)
+    if mode == "qsync":
+        from watch_head_canal_sync import patch, STRIDE, field, WALL
+        cells = patch(word[-1])
+        t = -next(iter(cells))
+        start = 28-41*(13*(t//STRIDE+1)+5)
+        return Row("".join(str(cells.get(i, field(i-20))) for i in range(start, 43)), start, WALL)
     if mode in ("qsum", "qthree"):
         import compass_queue_flare_twin as twin
         import compass_queue_flare_three as three

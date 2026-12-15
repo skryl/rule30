@@ -37,7 +37,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,405);
+  assert.equal(titles.size,414);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -836,6 +836,41 @@ import {controllerModes} from "../docs/controller-engine.mjs";
   assert.deepEqual([b.events.at(-1).value,c.events.at(-1).value],["0","1"]);
   assert.throws(()=>storageRun(null,{mode:"bell",word:"01"}));
   assert.throws(()=>storageRun(null,{mode:"qcontact",word:"-"}));
+  for(const flip of [false,true]){
+    for(const op of ["eq","ne","gt"])for(const [m,n] of [[0,0],[0,1],[2,0],[3,3],[1,4],[4,1]]){
+      const s=replayStorage({mode:"qcompare",word:[op,m,n].join("/"),flip});
+      const yes={eq:m===n,ne:m!==n,gt:m>n}[op];
+      assert.equal(s.signal.first!==null,yes!==flip);
+    }
+    for(const bit of [0,1]){
+      for(const n of [0,10]){
+        const d=replayStorage({mode:"qdirect",word:n+"/1"+bit,flip});
+        const c=replayStorage({mode:"qchild",word:n+"/"+bit,flip});
+        assert.equal(d.signal.first,bit&&!flip?13856+129*n:null);
+        assert.equal(c.signal.first,bit&&!flip?3378+129*n:null);
+      }
+      const u=replayStorage({mode:"qsync",word:"5000/"+bit,flip});
+      assert.equal(u.signal.first,!!bit!==flip?6682:null);
+    }
+    const r=replayStorage({mode:"qswap",word:"1",flip});
+    assert.equal(r.signal.first,flip?null:499);
+    assert.equal(r.signal.empty,flip?146:114);
+    assert.equal(r.signal.packet,flip?429:49);
+    for(const [word,t] of [["0/0/1",1883],["1/0/1",5237],["1/0/0",5237],["2/3/4",20330],["2/3/2",20330]]){
+      const s=replayStorage({mode:"qsplit",word,flip});
+      assert.equal(s.signal.first,(word[2]<word[4])!==flip?t:null);
+    }
+    for(const [word,t] of [["1/0/1",60578],["1/0/0",60578],["1/1/2",80702]]){
+      const s=replayStorage({mode:"qpace",word,flip});
+      assert.equal(s.signal.command*13+11,t);
+      assert.equal(s.signal.visits,1+(s.signal.command-15)/36);
+      assert.equal(s.signal.first,(word[2]<word[4])!==flip?t:null);
+    }
+  }
+  for(const word of ["0","-"])assert.equal(replayStorage({mode:"qswap",word}).signal.first,null);
+  for(const [mode,word] of [["qcompare","lt/1/1"],["qcompare","eq/21/0"],["qsplit","1/2/1"],
+    ["qpace","2/0/1"],["qdirect","0/01"],["qchild","11/1"],["qswap","00"],["qsync","6682/0"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
   for(const a of [0,1])for(const b of [0,1]){
     const bits=""+a+b;
     const s=replayStorage({mode:"qsum",word:bits+"/ssss"});

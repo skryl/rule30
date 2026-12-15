@@ -30,6 +30,10 @@ instruction. An empty queue is silent.
 
 | Run the experiment | What to try |
 | --- | --- |
+| [Follow 130 visits](https://rule30.computer/#circuits?demo=growth&mode=qpace&t=60577) | Each command takes 13 ticks. Site 2 holds the marked head a tick before the alarm. Compare the [variable schedule](https://rule30.computer/#circuits?demo=growth&mode=qsplit&t=5236). |
+| [Change a generated record](https://rule30.computer/#circuits?demo=growth&mode=qswap&t=98) | Flip the bit to make a valid zero tape. The next command empties at tick 146 instead of 114. |
+| [One head, two histories](https://rule30.computer/#circuits?demo=growth&mode=qchild&t=98) | A high cell can outlive the queue. Compare with [two tapes that append the same zero](https://rule30.computer/#circuits?demo=growth&mode=qdirect&t=514). |
+| [Intercept a letter](https://rule30.computer/#circuits?demo=growth&mode=qsync&t=5000) | Change an input copy along its rightward path to the detector. |
 | [Read the head itself](https://rule30.computer/#circuits?demo=growth&mode=bglimpse&t=598) | A bit at site 17 reaches the detector through its complement. Flip either stage and the report reverses. |
 | [Use a collision result](https://rule30.computer/#circuits?demo=growth&mode=bselect&t=5901) | The distant inputs have just computed equality. Flip only that new cell before a second gate reads it. |
 | [Program the next gate](https://rule30.computer/#circuits?demo=growth&mode=bpair&t=5956) | Choose any of 16 tables on implication and equality. Three of the four operand pairs occur naturally. |
@@ -44,6 +48,7 @@ timing guards and the other experiments.
 ## Can two changed cells compare numbers?
 
 [Yes, on one fixed repeating background](WATCH_HEAD_CANAL_COMPARE.md).
+[Run the experiment](https://rule30.computer/#circuits?demo=growth&mode=qcompare&t=46).
 Move one defect by 533 sites per unit of m and the other by 533 sites
 per unit of n. Their offsets choose equality, inequality or greater-than.
 Sites 0 and 1 first show `01` exactly on true comparisons. A false

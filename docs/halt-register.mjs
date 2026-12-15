@@ -7,8 +7,8 @@ import {check} from "./readback.mjs";
 import {little,changes,lesson,taps,scan} from "./halt.mjs";
 import {phase} from "./halt-lab.mjs";
 
-const plate=(p,n)=>Array.from({length:n},(_,i)=>phase(p+i)).join("");
-function invert(target,ticks){
+export const plate=(p,n)=>Array.from({length:n},(_,i)=>phase(p+i)).join("");
+export function invert(target,ticks){
   // Each BigInt is a reverse-time column in the frame moving right.
   // Prefix XOR reconstructs an entire adjacent column in log(ticks) shifts.
   function boundary(p){
