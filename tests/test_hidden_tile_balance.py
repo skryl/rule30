@@ -71,6 +71,22 @@ class HiddenTileBalanceTest(unittest.TestCase):
             _, r = balance.replay("01", k)
             self.assertEqual(bool(r.hits), 1 < k)
 
+    @unittest.skipUnless(balance.PIN.is_file(), "build hidden_tile_pin for longer cases")
+    def test_rearming_at_each_prefix(self):
+        word = "001"
+        row = balance.install(word)
+        data = "".join(balance.BLOCKS[int(b)] for b in word[::-1])
+        for i in range(len(word) + 1):
+            tick = 68 + 7140 * i + 170 * word[:i].count("1")
+            ray = 90 + 1140 * len(word) - 8280 * i
+            unused = data[:8280 * (len(word) - i)]
+            windows = [(t, ray + t, 1) for t in range(tick + 10)]
+            windows.insert(tick, (tick, ray + tick - len(unused), len(unused) + 13))
+            _, observed = sample(row, windows)
+            self.assertEqual(observed.pop(tick), unused + balance.MARKER)
+            first = next(t for t, b in enumerate(observed) if int(b) != balance.CLOCK[t % 17] & 1)
+            self.assertEqual(first, tick + 9)
+
     def test_invalid_parameters(self):
         for f in (balance.install, balance.nonzero, balance.pairs):
             with self.assertRaises(ValueError):

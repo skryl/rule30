@@ -512,3 +512,7 @@ import Rule30.HiddenTileFirst
 import Rule30.CompassBellReflectTiles
 import Rule30.CompassBellApertureFive
 import Rule30.CompassBellCrestAligned
+import Rule30.WatchHeadCanalVisits
+import Rule30.WatchHeadCanalDeflect
+import Rule30.HiddenTileTraversal
+import Rule30.CompassBellApertureFiveMaps

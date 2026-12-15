@@ -21194,3 +21194,64 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Aligned.active
 #print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Aligned.direct
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.loaded
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.reader
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.exact
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.generated
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.live
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.writes
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.Visit.actual
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.Visit.next
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.Visit.agree
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.Visit.relocate
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.Visit.earlier
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Stream.unbounded
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.launchKey
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.lockKey
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.keyBit
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.present
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.pin
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.contrast
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.rejected
+}
+
+audit_batch {
+#print axioms HiddenTile.Balance.duration_of
+#print axioms HiddenTile.Balance.beginPath
+#print axioms HiddenTile.Balance.rearm
+#print axioms HiddenTile.Balance.starting
+#print axioms HiddenTile.Balance.readClock
+#print axioms HiddenTile.Balance.departure
+}
+
+audit_batch {
+#print axioms Watched.Control.Motion.Quint.checkpoint
+#print axioms Watched.Control.Motion.Quint.text_append
+#print axioms Watched.Control.Motion.Quint.visits
+#print axioms Watched.Control.Motion.Quint.site
+#print axioms Watched.Control.Motion.Quint.merged
+#print axioms Watched.Control.Motion.Quint.merge_size
+#print axioms Watched.Control.Motion.Quint.Maps.bound
+#print axioms Watched.Control.Motion.Quint.Maps.unique
+#print axioms Watched.Control.Motion.Quint.Maps.correct
+#print axioms Watched.Control.Motion.Quint.Maps.sizes
+#print axioms Watched.Control.Motion.Quint.Maps.lengths
+#print axioms Watched.Control.Motion.Quint.Maps.run_script
+#print axioms Watched.Control.Motion.Quint.Maps.block_size
+#print axioms Watched.Control.Motion.Quint.Maps.step_ok
+#print axioms Watched.Control.Motion.Quint.Maps.append
+#print axioms Watched.Control.Motion.Quint.Maps.size
+#print axioms Watched.Control.Motion.Quint.Maps.run_ok
+#print axioms Watched.Control.Motion.Quint.Maps.visits
+#print axioms Watched.Control.Motion.Quint.Maps.tag
+#print axioms Watched.Control.Motion.Quint.Maps.normal
+#print axioms Watched.Control.Motion.Quint.Maps.initial
+#print axioms Watched.Control.Motion.Quint.Maps.reports
+#print axioms Watched.Control.Motion.Quint.Maps.installed
+#print axioms Watched.Control.Motion.Quint.Maps.alarm_iff
+}

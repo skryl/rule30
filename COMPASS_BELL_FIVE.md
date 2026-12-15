@@ -86,3 +86,35 @@ By default the replay truncates compilation to the light cone required
 for all samples. Use `--full` to construct the entire periodic patch.
 The replay checks the final silent family on a miss. The permanent
 silence statement follows from Lean.
+
+## All five-state transitions
+
+`Rule30.CompassBellApertureFiveMaps` adds the fourth packet. It merges
+state 2 into state 0 and leaves the other four inputs unchanged.
+With the first three packets this realizes all 3125 functions on the
+five register values with a single common geometry.
+
+`Quint.Maps.compile` indexes a table by the five output digits in
+base 5, with the image of 0 least significant. Each entry is 15
+two-bit letters in time order from low to high, using 0 for p, 1
+for q, 2 for r and 3 for m. Every entry takes exactly 370 crossings,
+11820 ticks and 4440 sites. The script for a list of functions
+executes in list order. `Maps.visits` verifies all intermediate words
+for any upper suffix and any accumulator continuation.
+
+With no accumulator continuation, `Maps.normal` proves the stationary
+test for bit 3 of the final word, with first alarm at
+`248220 n + 91` for `n` functions or permanent silence. For an arbitrary
+acceptance predicate, `Maps.reports` installs one extra transformation,
+taking a state to 1 if accepted and to 0 otherwise. In this case
+`n` counts the extra transformation too. `Maps.alarm_iff` gives a
+finite-patch encoding theorem.
+
+Regenerate the packed table with
+`python3 compass_bell_aperture_five_maps.py`. The search keeps the first
+script found for each triple of length, crossing count and function,
+discarding crossing counts that cannot reach the final total.
+Lean checks each entry against the four certified actions and its
+required crossing count. The search is outside the trusted proof.
+For a direct Rule 30 check on all five input states, run
+`python3 compass_bell_aperture_five_maps.py 10142`.

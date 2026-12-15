@@ -59,6 +59,13 @@ changed all stay silent forever. The transmitter still handles
 only the empty and one-bit tapes. Increase the number of commands
 before the mark while keeping the relays independent of the sender.
 
+[Stream](WATCH_HEAD_CANAL_STREAM.md) lets the queue complete
+arbitrarily many writes while this packet travels. The first mark
+is still on command one. [Two interventions](WATCH_HEAD_CANAL_GATE.md)
+can recreate the sender's local 01 at the right instant while
+the next station stays silent forever. A pair alone does not
+certify a transmitted packet.
+
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
 first phase. The fixed pair at 0 and 1 recognizes every tape through
@@ -133,7 +140,9 @@ using the XOR of two signs. Rule 30 performs the population test.
 
 [Five-state programs](COMPASS_BELL_FIVE.md) implement any finite
 Boolean formula with a stationary alarm, using a register and a
-controller prepared for all occurrences. Find a way to generate
+controller prepared for all occurrences. All 3,125 functions from
+the five states to themselves now have scripts of equal size.
+Find a way to generate
 the next instruction on demand from the state of the queue.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)

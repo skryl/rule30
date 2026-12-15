@@ -79,6 +79,14 @@ starts a pulse. Its entry at d takes 68 ticks. After all n bits
 the elapsed time is 68 + 7140n + 170h and the physical position of
 the pulse is 158 + 170h.
 
+[Balance.rearm and Balance.departure](Rule30/HiddenTileTraversal.lean)
+also describe every intermediate packet boundary. After i bits
+containing a ones, the marker reappears at ray d−8280i at tick
+68 + 7140i + 170a. All unconsumed blocks then have their literal
+initial contents in moving coordinates. The first bit of this ray
+follows the idle clock until exactly nine ticks after that crossing,
+when it differs for the first time.
+
 After the data, 17k ordinary M segments give the pulse room to
 travel. Each moves it ten physical sites west in 68 ticks. If h < k,
 exactly 17(h+1) of them bring its 13-site prefix to −12 through 0.
