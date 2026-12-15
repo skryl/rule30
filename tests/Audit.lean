@@ -51735,3 +51735,55 @@ audit_batch {
 #print axioms Quick.Stop.Free.Port.Triplet.Limit.start
 #print axioms Quick.Stop.Free.Port.Triplet.Limit.route
 }
+
+audit_batch {
+#print axioms ForwardLoom.Bend.Intake.Turn.program
+#print axioms ForwardLoom.Bend.Intake.Turn.natural
+#print axioms ForwardLoom.Bend.Intake.Contact.program
+#print axioms ForwardLoom.Bend.Intake.Contact.natural
+#print axioms ForwardLoom.Bend.Intake.Contact.writer
+#print axioms ForwardLoom.Bend.Intake.switch
+#print axioms ForwardLoom.Bend.Intake.upper
+#print axioms ForwardLoom.Bend.Intake.launch
+#print axioms ForwardLoom.Bend.Intake.writing
+#print axioms ForwardLoom.Bend.Intake.onboard
+#print axioms ForwardLoom.Bend.Intake.Armed.strip
+#print axioms ForwardLoom.Bend.Intake.Armed.first
+#print axioms ForwardLoom.Bend.Intake.Armed.firstEdit
+#print axioms ForwardLoom.Bend.Intake.Armed.secondEdit
+#print axioms ForwardLoom.Bend.Intake.Armed.guard
+#print axioms ForwardLoom.Bend.Intake.Armed.receive
+#print axioms ForwardLoom.Bend.Intake.Armed.edit
+#print axioms ForwardLoom.Bend.Intake.ready
+#print axioms ForwardLoom.Bend.Intake.Starts.before
+#print axioms ForwardLoom.Bend.Intake.Starts.exactly
+#print axioms ForwardLoom.Bend.Intake.laneAt
+#print axioms ForwardLoom.Bend.Intake.approach
+#print axioms ForwardLoom.Bend.Intake.start
+#print axioms ForwardLoom.Bend.Intake.reports
+#print axioms ForwardLoom.Bend.Intake.Starts.west
+#print axioms ForwardLoom.Bend.Intake.Starts.exterior
+#print axioms ForwardLoom.Bend.Intake.one
+#print axioms ForwardLoom.Bend.Intake.stable
+#print axioms ForwardLoom.Bend.Intake.east
+#print axioms ForwardLoom.Bend.Intake.rows
+#print axioms ForwardLoom.Bend.Intake.periodic
+#print axioms ForwardLoom.Bend.Intake.reserve
+#print axioms ForwardLoom.Bend.Intake.Loaded.all
+#print axioms ForwardLoom.Bend.Intake.Loaded.action
+#print axioms ForwardLoom.Bend.Intake.Loaded.report
+#print axioms ForwardLoom.Bend.Intake.Loaded.halts
+#print axioms ForwardLoom.Bend.Intake.loaded
+#print axioms ForwardLoom.Bend.Intake.Reserve.clear
+#print axioms ForwardLoom.Bend.Intake.Reserve.expire
+#print axioms ForwardLoom.Bend.Intake.Reserve.answer
+#print axioms ForwardLoom.Bend.Intake.Reserve.both
+#print axioms ForwardLoom.Bend.Intake.Reserve.causal
+#print axioms ForwardLoom.Bend.Intake.fromPacket
+#print axioms ForwardLoom.Bend.Intake.Armed.changed
+#print axioms ForwardLoom.Bend.Intake.Contact.change
+#print axioms ForwardLoom.Bend.Intake.Turn.change
+#print axioms ForwardLoom.Bend.Intake.Contact.replay
+#print axioms ForwardLoom.Bend.Intake.stored
+#print axioms ForwardLoom.Bend.Intake.addresses
+}
