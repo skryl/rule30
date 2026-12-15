@@ -440,6 +440,30 @@ for(const state of [0,1]){
   assert.equal(b.schedule[1][1].result,state?"1/2":"0/1");
 }
 
+// Compact flag panel and the continuous station in the halt chapters.
+{
+  for(const [word,launch,gap,bit] of [["-",33,15,1],["0000",74913,11,1],
+      ["1000",74977,9,1],["0110",79521,11,0]]){
+    const s=storageRun(null,{mode:"siren",word});
+    assert.deepEqual(s.siren,{launch,heard:launch+32*gap,bit});
+    for(let i=1;i<=gap;i++){
+      const t=launch+32*i;
+      assert.equal(s.read(t,t-24,23)==="0".repeat(22)+"1",i===gap);
+    }
+    assert.equal(s.cell(s.end,s.end-25),bit);
+    assert.equal(s.cell(33,8),0);
+  }
+  for(const word of ["0","1"]){
+    const s=storageRun(null,{mode:"stopcell",word});
+    assert.equal(s.cell(0,183),+word);
+    assert.equal(s.cell(264,69),1-Number(word));
+    const bits=Array.from({length:486},(_,t)=>s.cell(t,0)).join("");
+    assert.equal(bits.slice(474),word==="0"?"101101001110":"101101000101");
+    const windows=[...bits.matchAll(/(?=10.{9}0)/g)];
+    assert.deepEqual(windows.map(m=>m.index+11),word==="0"?[485]:[]);
+  }
+}
+
 // Check the two kinds of return and the pulse between commands.
 {
   const bell=storageRun(null,{mode:"bell",word:"1"});

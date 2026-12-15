@@ -6,6 +6,34 @@ a spatial word occurs if and only if the simulated Turing machine
 halts. A single cell displaying a time word is another exact signal.
 No one location is prescribed in that statement.
 
+## Why the collision means halt
+
+Cook's Turing machine compiler makes the following two guarantees
+work together.
+
+1. Before halting, every cycle supplies some moving data. Groups of
+   gliders called ossifiers meet these data and turn them into tape
+   symbols. A bound on the gaps lets Cook choose a fixed spacing so
+   the ossifiers never reach the stationary tape.
+2. The halt instructions produce no fresh data. After the supply runs
+   out, an ossifier hits the tape. The first group of four A gliders
+   changes a neighboring symbol from C₂ to C₁. The second restores
+   the target C₂. The third hits it again, and the altered neighbor
+   now produces an F.
+
+Cook identifies the spatial word `01101001101000` and the single-cell
+time word `110101010111111` with this event. Either test works without
+finding instruction boundaries. Their exclusivity concerns the legal
+compiled starts. An arbitrary initial row could already contain the
+spatial word. An arbitrary cyclic tag table also need not supply the
+bound on gaps that Cook uses.
+
+[Spacing and fixed backgrounds, §2.3](https://content.wolfram.com/sites/13/2023/02/15-1-1.pdf#page=10)
+· [Compiler assumptions](https://arxiv.org/pdf/0906.3248#page=7)
+· [F-producing collision, Fig. 12(z)](https://arxiv.org/pdf/0906.3248#page=19)
+
+## What would work on Rule 30?
+
 For Rule 30, such a marker would meet the observation requirement
 of our [proof plan](PROOF_PLAN.md). We also accept an exact alarm at
 a preassigned site. A fixed site and a free location are different
@@ -19,6 +47,17 @@ words, and exactly the same set of single-cell time words. The order,
 time and place of occurrence can differ. The proof applies also to
 [Shuttle](COMPASS_SHUTTLE.md) and [Beam](COMPASS_BEAM.md), which
 use Ring's initial rows. It does not apply to Rule 30 in general.
+
+An edge can specify where to look if the cells there carry a genuine
+signal. The two [Bell exterior edges](COMPASS_SEAL_CONTROL.md)
+only encode the initial index and elapsed time. Even an expanding
+solid block on a stripe has the same edge observations. The
+[logical end of Queue](FORWARD_LOCAL.md) changes by three addresses
+per written bit. Two local probes can track writes with unbounded
+external counts. The [Siren compiler](COMPASS_SIREN.md) writes a
+permanent pair of adjacent logical ones but a raw pair in the physical
+row is ambiguous. On a different machine we have a genuine
+[one-site test](QUICK_LIBRARY_STEER_SIGNAL.md) with no timing input.
 
 ## Recurrence behind a moving boundary
 

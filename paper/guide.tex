@@ -11,7 +11,7 @@
 \sectiontitle{What works now}
 One register runs all 16 Boolean gates. A second runs \readat{dfa}{any four-state automaton}. Other layouts evaluate Boolean formulas, compare unbounded lengths and use a written bit as a memory address.
 
-An observer can recover every step of an \readat{tagqueue}{arbitrary cyclic tag program} on one Rule 30 run. A \readat{bell}{physical gate} reports a marked instruction in one tick. The same pulse appears between commands. Can the cells distinguish the two?
+An observer can follow every step of an \readat{tagqueue}{arbitrary cyclic tag program}. The program can \readat{siren}{write a halt flag}. On a separate growing register, \readat{stopcell}{one physical cell} reports a decision. Can one layout do both?
 
 \sectiontitle{Where to start}
 For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
@@ -142,10 +142,10 @@ Each page links to a proof, derivation or replay. Search programs find candidate
 \href{\repo/blob/main/paper/README.md}{Build instructions}}
 
 \chapter{guide2}{CONTENTS \quad / \quad 2 OF 2}{From timing to unbounded storage}
-Who chooses the next operation? Where is the previous answer? Can the circuit use it again on the same run? See the \readat{guide}{first page of the guide} for programs and circuits.
+See the \readat{guide}{first page} for programs and circuits. Select any title for its proof and replay.
 \par\begingroup
 \setlength{\parskip}{.45pt}
-\fontsize{9.0}{10.3}\selectfont
+\fontsize{9.0}{10.0}\selectfont
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{IV\quad Timing and arithmetic, continued}
 \jump{sensor}{Branch and read the input again}
@@ -191,12 +191,12 @@ Who chooses the next operation? Where is the previous answer? Can the circuit us
 \jump{writing}{Write a gate at a fixed station}
 \jump{chain}{Two dependent gates at one site}
 \jump{quad}{Eight instructions on a growing word}
-\end{minipage}\hfill
-\begin{minipage}[t]{.49\linewidth}
-\topic{V\quad Growing storage, continued}
 \jump{paired}{Retrieve two bits after a reset}
 \jump{fourreturns}{Four answers come back after resets}
 \jump{shuttle}{A record chooses the next operand}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\topic{V\quad Growing storage, continued}
 \jump{deep}{A decision from arbitrarily deep data}
 \jump{simultaneous}{Many answers at once}
 \jump{pulse}{A repeated choice at one site}
@@ -234,6 +234,11 @@ Who chooses the next operation? Where is the previous answer? Can the circuit us
 \jump{seal}{What do the edges tell us?}
 \jump{stripe}{A block and a stationary stripe}
 \jump{qcontact}{A fixed alarm after a generated read}
+\jump{siren}{Ask the program to write a flag}
+\jump{flagbit}{Listen at the end of the queue}
+\jump{tapeends}{Which edge should we follow?}
+\jump{stopcell}{One cell can give a reliable answer}
+\jump{contacts}{Two decisions a station can report}
 \topic{VII\quad Paths to universality}
 \jump{limits}{Which shortcuts are ruled out?}
 \jump{tags}{Cyclic tags and the next pass}

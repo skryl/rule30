@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 139](https://rule30.computer/rule30-computer.pdf#page=139) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Paper, p. 144](https://rule30.computer/rule30-computer.pdf#page=144) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -14,8 +14,8 @@ prescribed site would suffice.
 
 | Layout | What the cells supply | What the external reader does |
 | --- | --- | --- |
-| [Bell](../COMPASS_BELL.md), the extended Ring | At every instruction start the head bit and phase feed a one-tick gate. A single cell reports their conjunction for **any table and input**. | Recognizes starts by measuring the width and waiting for the correct pop and append. |
-| [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | The [simultaneous reader](../FORWARD_BOUNCE.md) uses two pairs of cells, a test of an unbounded part of the same row and a walker that can return to its starting site. |
+| [Bell](../COMPASS_BELL.md), the extended Ring | At every instruction start the head bit and phase feed a one-tick gate. A single cell reports their conjunction for **any table and input**. | [Three synchronized heads](../COMPASS_BELL_SYNC.md) recognize launches on the current row. Two positions and the distance scanned between ticks can grow without bound. |
+| [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | The [local reader](../FORWARD_LOCAL.md) follows two pairs of neighboring cells at up to one site per tick. It counts movements and runs of zeros and uses a walker that can recognize its origin. |
 
 **Compare two signals.** On Bell a generated one reaches the
 [marked phase at tick 1,671,969](https://rule30.computer/#circuits?demo=growth&mode=bell&t=1671969).
@@ -41,14 +41,20 @@ encodes 0 as `0000` and 1 as `1000`. The first marked one writes `0110`.
 Two adjacent ones now persist on the logical tape, even while the
 machine consumes a flag and produces two more. A physical cell reports
 the write when the reader checks the correct end of the queue at the
-right instant. An unrestricted test of the physical row is still open.
+right instant. [Compare four outputs](https://rule30.computer/#circuits?demo=growth&mode=siren&t=79873)
+at the same address. [Swing](../COMPASS_SWING.md) uses a signed count and
+a marked position to recognize the first flag write and later read the
+pair back. It can scan arbitrarily many cells within a single tick.
 
 **How small can the detector be?** On the [steering word](../QUICK_LIBRARY_STEER_SIGNAL.md)
 the simulator checks one cell for `10?????????0` at every tick, ignoring
 the nine intermediate bits. A match always follows a genuine turn.
+Change one input bit to compare [a first signal at tick 485](https://rule30.computer/#circuits?demo=growth&mode=stopcell&t=485)
+with [permanent silence](https://rule30.computer/#circuits?demo=growth&mode=stopcell&word=1&t=485).
 A [running count](../QUICK_LIBRARY_PACE.md) can also trigger a fixed
-ten-cell word at a time chosen by earlier decisions. These detectors
-belong to different machines with more limited instruction sets.
+ten-cell word at a time chosen by earlier decisions. Thirteen ticks later
+site 0 reads a [table entry at the computed address](../QUICK_LIBRARY_LOOKUP.md).
+These detectors belong to different machines with more limited instruction sets.
 
 **Watch an actual step.** With tape 10 the [reader removes a one](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=256).
 The other zero survives and the [new zero follows it](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
@@ -110,8 +116,8 @@ a four-rule queue empties or grows forever.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=140).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=142)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=145).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=147)
 would settle the question.
 
 | Approach | What the construction still needs |
