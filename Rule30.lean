@@ -437,3 +437,4 @@ import Rule30.CompassWinchMotion
 import Rule30.ForwardBeat
 import Rule30.Quad.GliderThresholdWord
 import Rule30.TransitSpool
+import Rule30.ForwardBell
