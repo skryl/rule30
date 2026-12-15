@@ -4599,6 +4599,64 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Gate.pulses
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Gate.edited
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Seven.Ready.forceZero
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Seven.Ready.copy
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.startPair.ready
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Twin.advance
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Twin.transfer
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Twin.endAt
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.gap.free
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Distances.transfer
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Distances.monotone
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Observe.Loaded.shared
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Observe.station.ready
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Observe.station.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Observe.station.event
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.startPair.noZero
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.March.splitAt
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.March.realizes
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.March.outcome
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.March.growing
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.March.endpoint_eq
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.March.redirect
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.March.arbitrarily_late
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Word.driven
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Word.substitute
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Word.autonomous
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Circuit.evaluate
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Circuit.geometry
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Circuit.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Flow.sample
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Flow.state
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Flow.pulse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Flow.substitute
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Machine.encoded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Machine.family
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Machine.on_pin
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Machine.resources
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Universal.halts
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Universal.stable
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Universal.family
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Universal.on_pin
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.binary
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.pair
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.independent
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.pay
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.transfer
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.reloaded
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.overwrite
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.fork
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.changed
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.intervention
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.rhythm
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.cost
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.separation
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.exactSize
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.unmask
+#print axioms Two.Feedback.Five.Watch.Fold.Fixed.active
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

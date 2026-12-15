@@ -72,6 +72,10 @@ grows by one at every pass.
 [Reusing the original Y wave](COMPASS_GROWTH_COUNTER_RACE_BRIDGE.md)
 reads every unit of Y−X for X ≤ Y. One read head and two external
 pebbles follow this transfer and the subsequent growth.
+[One reader and a blind walker](COMPASS_GROWTH_COUNTER_RACE_MARCH.md)
+handle all input orders without pebbles. On Y > X the total doubles
+on successive passes. A one-site edit at any return changes silence
+to a first report sixteen ticks later. The walker is still external.
 
 ## Unbounded halting at a fixed site
 
@@ -207,6 +211,10 @@ to survive a return. All 3125 maps on five values fit one pass.
 The [same terminal detector](DOUBLE_TAPE_PENT_REPORT.md) watches
 any finite list of devices with up to 47 payload commands per pass.
 One literal cell at tick 533 can change the terminal state.
+[A bounded halting test](DOUBLE_TAPE_PENT_CIRCUIT.md) for arbitrary
+two-counter tables sends every query to that same physical pin.
+Extending the tests to unbounded time still requires a supplied
+infinite sequence of queries.
 
 [A two-label controller per phase](DOUBLE_TAPE_THREE_SCHEDULE.md)
 accepts any nonempty repeating sequence of INC X, INC Y, DECJZ X
@@ -276,6 +284,9 @@ a stationary detector.
 [At a chosen opening](DOUBLE_TAPE_PROBE_OBSERVED.md) the same write
 also controls a fixed detector. Its lower tape is independent of the
 initial count once that opening is chosen.
+[Two distances on the same row](DOUBLE_TAPE_PROBE_TWIN.md) implement
+(A,N) → (A+1,N−1) for arbitrary A and positive N. Three taps write
+before each return and hold at zero. The proof stops at exhaustion.
 
 [A label-preserving binary debit](DOUBLE_TAPE_THREE_BORROW.md)
 retains the live label alongside the borrow through arbitrarily
@@ -340,6 +351,9 @@ word now tests whether Y covers min(X, 2).
   from each pass back into the next Y count. On unary Y with X zero
   the detector recognizes odd binary digit sum, a set with no
   eventual period. The input still supplies the upper block lengths.
+  [A fixed-width installation](DOUBLE_RELAY_FIXED.md) gives each
+  upper digit a raw input slot, including leading zeros. The field
+  split and the waits still encode information about the inputs.
 * [A conditional X credit](TWO_FEEDBACK_COUPLED.md) follows two tests
   at the same moving site six ticks apart. Changing the credit can
   propagate across arbitrarily many launches to the last X-zero test.

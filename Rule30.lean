@@ -301,6 +301,11 @@ import Rule30.DoubleTapePent
 import Rule30.DoubleTapePentReportCode
 import Rule30.DoubleTapeQuadCode
 import Rule30.DoubleTapeQuadGateEdit
+import Rule30.DoubleTapeProbeTwinLimits
+import Rule30.CompassGrowthCounterRaceMarchResult
+import Rule30.DoubleTapePentMachine
+import Rule30.DoubleTapePentUniversal
+import Rule30.DoubleRelayFixedSource
 -- End noncyclic research
 
 import Rule30.Cascade
