@@ -222,6 +222,12 @@ import Rule30.CompassGrowthCounterRaceFeedbackIntervene
 import Rule30.TwoExpandSignalEdit
 import Rule30.TwoSixValveDualResult
 import Rule30.DoubleTapeStridePair
+import Rule30.TwoReachHigh
+import Rule30.TwoFiveWrittenOrbit
+import Rule30.TwoSixValveDualPulsePredict
+import Rule30.DoubleRelayJointResult
+import Rule30.CompassGrowthCounterRaceDivisionMarker
+import Rule30.TwoExpandSignalRecord
 -- End noncyclic research
 
 import Rule30.Cascade

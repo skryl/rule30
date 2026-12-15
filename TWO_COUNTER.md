@@ -31,6 +31,10 @@ can instead cancel. The detector then fires exactly on inequality.
 [A surviving equality marker](COMPASS_GROWTH_COUNTER_RACE_FEEDBACK.md)
 can receive a separate signal from Y. Their joint contact either
 reports halting or restores the marker and starts unbounded transfers.
+[Repeated division by thirteen](COMPASS_GROWTH_COUNTER_RACE_DIVISION.md)
+allows arbitrarily many refills and visits to this same marker.
+The four-cell detector accepts when a selected digit appears. The
+encoder supplies overlapping prefixes of the initial operand.
 
 ## Unbounded halting at a fixed site
 
@@ -112,6 +116,15 @@ counter between rounds and uses it to select among four physical tests.
 * [Two instructions per round](TWO_REACH_PAIR.md) carry the actual
   low bits of both counters through every round for arbitrary tables.
   The label and high-part tests still use an unbounded input stream.
+  [Two threshold flags](TWO_REACH_HIGH.md) can instead represent
+  X ≥ T and Y ≥ T. A six-label example needs only three enabled
+  commands on a fixed periodic exterior.
+* [A repeating conditional loop](DOUBLE_RELAY_JOINT.md) reuses both
+  written digits on the next command. It accepts X in {0,1} and any
+  natural Y. A one-cell change at either write can persist forever.
+* [A five-way arithmetic return](TWO_FIVE_PASS.md) brings the leading
+  digit and final borrow back to the same eight sites. A fresh
+  selector there controls the following subtraction.
 * [A nine-tick reader](TWO_FIVE_WRITTEN.md) takes a threshold bit
   directly from a digit just written. Changing that site changes the
   next subtraction even though both final borrow bits stay zero.
@@ -191,6 +204,9 @@ one bit at all three required rates.
 the exact delay of any one expanding operation. Periodic command strips
 compute both divisibility tests. An autonomous return to a new strip
 of the updated length remains open.
+[One pulse for a full instruction](TWO_EXPAND_SIGNAL_RECORD.md)
+identifies the next label, both registers and the exponent of five.
+A live exit bit returns at a common time for both branches.
 
 [Four arithmetic instructions suffice](TWO_QUOTIENT.md). Encoding the
 two counters in the exponents of 2 and 3 gives a single positive
@@ -214,6 +230,8 @@ or halts.
 [A different digit code](TWO_SIX_VALVE_DUAL.md) puts both register
 predicates on separate physical sites after every instruction. Only
 one sample is needed per decision. Timing and sequencing remain external.
+[A one-tick warning](TWO_SIX_VALVE_DUAL_PULSE.md) lets an observer
+reverse a decision while preserving the time of its first acceptance.
 A direct implementation by exact suffix returns of the Rule 30
 diagonal scan has a proved capacity limit.
 

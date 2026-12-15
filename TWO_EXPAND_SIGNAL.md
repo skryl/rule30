@@ -23,7 +23,9 @@ The encoder takes the untested magnitude and the operation. It cuts
 a fixed periodic command strip to a length linear in N. Neither the
 successor magnitude nor the divisibility verdict is an input. The
 event word reports a date. Feeding this date into a new instruction
-and regenerating the required strip remain open.
+and regenerating the required strip remain open. A [full instruction
+record](TWO_EXPAND_SIGNAL_RECORD.md) now puts the next label and both
+counter values in the same date and restores the selected bit.
 
 ## Run it
 
