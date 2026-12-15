@@ -13,6 +13,9 @@ the initial state, the mask, a clock value or a list of zero dates.
   one suffices. Its left end must include the full patch. Any amount
   of leading zero padding is harmless. Reading B and C gives both
   individual zero tests and their conjunction.
+* For **exact zero flags**, a bounded moving suffix and one bit of
+  memory suffice. With an alternating left exterior the reader can
+  instead sample a single stationary cell and retain no memory.
 
 These are external arithmetic readers. The underlying command still
 has its [32-command drift](Rule30/DoublePortMaskState.lean). The
@@ -125,10 +128,97 @@ The Python readers stop early when all required rays fit and return
 `None` if the observed window is too short. The 64-cell suffix in
 this example is specific to the data and precision.
 
+## A one-bit solution for zero flags
+
+The [short signed reader](Rule30/DoublePortCutoff.lean) extracts the
+aligned amounts and chooses the least k with
+`32·2^k > max(B,C)+1`. Its age measurement is exact before the
+first possible wrap at `D = 64·2^k` commands from the aligned state.
+At age D both registers are already below −1 because each block of
+64 commands subtracts 60 from B and 32 from C. Thus a moving suffix
+of input-dependent size recovers both signed values through the
+first observation of two negative amounts. Later the same reader
+can report an earlier state.
+
+One option is to [retain one bit](Rule30/DoublePortLatch.lean).
+Begin with it clear. On each command, read the suffix, report the
+zero flags and set the bit if both amounts are negative. Once set,
+report zero forever. Neither amount ever increases. The
+`Signed.report_exact` theorem proves both flags at every command.
+The recurrence obstruction above rules out zero retained bits under
+this same restriction to moving observations.
+
+The [stationary alternative](Rule30/DoublePortStation.lean) uses one
+ordinary Rule 30 cell at site zero to suppress every alias. Let b be
+the number of commands from the aligned state to the input. Set
+`L = 64·(D−b)` ticks. Arrange the following initial row.
+
+1. Alternate zeros and ones from the far left through a one at −L.
+2. Leave zeros through +L.
+3. Place the signed patch far enough right that all needed moving
+   rays start strictly beyond +L. For h message bits allow
+   `3(h+1)+8192·2^k` cells below the port.
+
+The [timer proof](Rule30/DoublePortTimer.lean) works for any even
+delay L. The alternating region advances two sites every two ticks
+into a blank interval. The light cone through tick L keeps the
+right continuation out of this calculation. Site zero is low before
+tick L and goes permanently high at L when the entire left ray is
+alternating. This remains true for **arbitrary data beyond +L**.
+The moving port is likewise independent of everything to its left.
+
+At any command boundary `Station.answer` reads both flags from these
+two observations without history. If site zero is high, both flags
+are off. Otherwise the suffix gives the current state exactly.
+The spacing uses the magnitude bound and the alignment offset. No
+individual zero dates enter the preparation. The stationary bit
+does not distinguish B from C on its own. Combining it with the
+moving observation still requires an external reader.
+
+```python
+from double_counter import State
+from double_depth import station, snapshot, sense
+from orbits import sample
+
+row = station(State(0, 0, 1))
+p = row.start + len(row.data) - 1
+windows = [(64*n, j, width) for n in (1, 65)
+           for j, width in ((0, 1), (p+64*n-63, 64))]
+_, (a, w, b, v) = sample(row, windows)
+assert snapshot(w).tag() == snapshot(v).tag() == 3
+assert sense(w, int(a)) == 3
+assert sense(v, int(b)) == 0
+```
+
+## An independent write at the station
+
+Place three independent bits g, p and q at sites `−2d`, `2d+1`
+and `2d+2`, with `d>0` and a blank interval between the two sides.
+The [collision proof](Rule30/DoublePortTimerGate.lean) allows arbitrary
+exteriors. At tick `2d`, sites 0 through 2 hold g, p and `p OR q`.
+One tick later site 1 holds `g XOR (p OR q)`. Flipping the western
+input exchanges OR and NOR of the eastern pair.
+
+The [combined row](Rule30/DoublePortStationGate.lean) uses `2d=L−10`.
+The three inputs can vary independently while every command still
+sees the original stationary bit and both zero flags. For g=0 the
+stripe ends two sites earlier and reaches site −2 by tick `2d`.
+The [nine-tick reset](Rule30/Plan/Pinned.lean) forces site zero
+high by tick `2d+9`, in time for the next command. The extra write
+uses site zero and its two neighbors on the right. Its inputs are
+independent data, and its result does not steer the signed counters.
+
+The [finite encoders](Rule30/DoublePortStationEncoding.lean) accept
+the existing binary `Double.input` with the full table, phase and
+signed pair. The controlled variant prefixes g, p and q in that
+order. The sequential observer has blank tails. Both station layouts
+use the same alternating left period and blank right period for every
+input.
+
 ## Replay
 
 ```sh
-lake build Rule30.DoublePortLinear
+lake build Rule30.DoublePortLinear Rule30.DoublePortStationEncoding
 python3 -m unittest discover -s tests -p test_double_depth.py
 python3 double_depth.py 0 0 1 --rounds 1
 python3 double_depth.py 15 -8 -3 --rounds 80

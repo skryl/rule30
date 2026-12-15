@@ -206,6 +206,36 @@ if detectors.split(",") != [live_detector(False), live_detector(True)]:
     raise AssertionError("unary counter detector disagreement")
 print(f"Lean and Python agree on {len(pairs)} complete unary counter inputs and both halt words")
 
+# The input itself contains a finite table and an entry point.
+import two_program as tp
+
+phase_cases = [(tp.EXAMPLE, q, x, y, w) for q, x, y, w in
+               [(0, 0, 0, 0), (2, 0, 1, 3), (0, 2, 1, 7), (1, 1, 1, 138)]]
+phase_cases.append(((tp.Line(0, True, False, True),), 0, 1, 2, 9))
+phase_source = r"""
+import Rule30.TwoProgramInput
+open Rule30 Rule30.Two.Program
+def digits (w : List Bool) : String := String.mk (w.map fun b => if b then '1' else '0')
+def emit (v : List Bool) : String :=
+  s!"{encoder.start v},{digits (encoder.data v)},{digits encoder.left.bits},{digits encoder.right.bits}"
+def words : List (List Bool) := [%s]
+#eval IO.println (String.intercalate "\n" (words.map emit))
+#eval IO.println (digits Double.Live.Route.alarm.pattern)
+"""
+codes = ",".join(bitlist(tp.encode(*c)) for c in phase_cases)
+lean = subprocess.run(["lake", "env", "lean", "-s", "131072", "--stdin"], input=phase_source % codes,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+*rows, pattern = lean.stdout.splitlines()
+for c, line in zip(phase_cases, rows, strict=True):
+    start, data, left, right = line.split(",")
+    if Row(data, int(start), left, right) != tp.install(*c):
+        raise AssertionError(f"phase table encoding disagreement on {c}")
+if pattern != tp.DETECTOR:
+    raise AssertionError("phase table detector disagreement")
+print(f"Lean and Python agree on {len(rows)} binary phase table programs and the shared halt word")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

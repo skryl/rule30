@@ -119,20 +119,99 @@ def taps(a, width, *, spacing=None, accumulator=(0, 0)):
     return Taps(tuple(rays), lo, seed)
 
 
-def memory(a, b, width, *, spacing=None, accumulator=(0, 0)):
-    """Read all taps through the positive zero report on the finite run."""
+def memory(a, b, width, *, spacing=None, accumulator=(0, 0), increment=None):
+    """Read the taps through the zero. Optionally flip the highest selected tap."""
     row = board(a, b, spacing=spacing, accumulator=accumulator)
     bank = taps(a, width, spacing=spacing, accumulator=accumulator)
     o = dock(a if spacing is None else spacing)
+    if increment is not None:
+        _natural(increment)
+        if not width or increment > b or 201+202*a >= bank.rays[-1]+1818*increment:
+            raise ValueError("no room for that one-cell change")
     x = packed(cone(row, bank.left, o+4040*b+3744))
     results = []
-    for _ in range(b+1):
+    for i in range(b+1):
+        if i == increment:
+            x ^= 1 << (bank.rays[-1]-bank.left)
         word = tuple(_bit(x, j-bank.left) for j in bank.rays)
         results.append((word, bank.decode(word)))
         if not _bit(x, o-bank.left+1684):
             assert _gate(x, o-bank.left)[2] == 1
             return results
         x = evolve(x, 2020)
+    raise AssertionError("no zero observed within the allocated cone")
+
+
+def lower(w, width):
+    return 200+202*w-(1818 << width)-1684
+
+
+def triple(a, b, c, width, *, spacing=None, accumulator=(0, 0), saved=0):
+    """Load a growing A and two independent countdowns B and C.
+
+    The middle is a finite slice of the infinite stream after 2**width-C
+    periods. Both command regions receive actual moving zero tests.
+    """
+    _natural(a, b, c, width)
+    size = 1 << width
+    w = a+9*size+9 if spacing is None else spacing
+    _natural(w)
+    if w < a+9*size+9 or c >= size or saved not in (0, 1):
+        raise ValueError("invalid spacing, countdown width or saved bit")
+    o, q = dock(w), lower(w, width)
+    high = board(w, b, spacing=w, accumulator=accumulator)
+    reference = stream(w, spacing=w, accumulator=accumulator)
+    x = packed(cone(reference, q, o+4040*(size-c)))
+    mid = evolve(x, 2020*(size-c)) & ((1 << (o-q))-1)
+    low = list(_stock(0, q))
+    low[200+202*a] = "0"
+    low[-5:] = str(int(saved))+"1001"
+    data = "".join(low)+f"{mid:0{o-q}b}"[::-1]+high.data[o:]
+    return Row(data, left=high.left, right=high.right)
+
+
+@dataclass(frozen=True)
+class Countdown:
+    tick: int
+    a: int
+    b: int
+    c: int
+    binary: int
+    zero_b: int
+    zero_c: int
+    saved: int
+    write: int
+
+
+def decrement(a, b, c, width, *, spacing=None, accumulator=(0, 0), saved=0):
+    """Measure both commands and all binary taps through the first zero."""
+    row = triple(a, b, c, width, spacing=spacing, accumulator=accumulator, saved=saved)
+    size = 1 << width
+    w = a+9*size+9 if spacing is None else spacing
+    bank = taps(w, width, spacing=w, accumulator=accumulator)
+    lo = 200-2020*min(b, c)
+    o, q = dock(w)-lo, lower(w, width)-lo
+    x = packed(cone(row, lo, dock(w)+4040*max(b, c)+3744))
+    results = []
+    for i in range(min(b, c)+1):
+        t = 2020*i
+        ma = _count(_first(x, 200-lo-t), 202)
+        mb = _count(_first(x, o+1684), 1818)
+        mc = _count(_first(x, q+1684), 1818)
+        word = tuple(_bit(x, j-lo) for j in bank.rays)
+        binary = (-bank.decode(word)) % size
+        assert binary == mc
+        bit = _bit(x, q-5)
+        x = evolve(x, 1871)
+        zb, zc = _bit(x, o-1), _bit(x, q-1)
+        assert (zb, zc) == (int(mb == 0), int(mc == 0))
+        x = evolve(x, 2)
+        write = _bit(x, q-5)
+        assert write == bit ^ zc
+        results.append(Countdown(t, ma, mb, mc, binary, zb, zc, bit, write))
+        if zb or zc:
+            return results
+        x = evolve(x, 2020-1873)
     raise AssertionError("no zero observed within the allocated cone")
 
 
@@ -276,8 +355,11 @@ if __name__ == "__main__":
     mode.add_argument("--data", type=int, nargs=2, metavar=("P", "R"))
     mode.add_argument("--accumulator", type=int, nargs=2, metavar=("P", "S"))
     mode.add_argument("--memory", type=int, metavar="WIDTH")
+    mode.add_argument("--decrement", type=int, nargs=2, metavar=("C", "WIDTH"))
     args = parser.parse_args()
-    if args.memory is not None:
+    if args.decrement is not None:
+        run = decrement(args.a, args.b, *args.decrement)
+    elif args.memory is not None:
         run = memory(args.a, args.b, args.memory)
     elif args.sweep:
         run = sweep(args.a, args.b)

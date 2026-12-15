@@ -111,6 +111,53 @@ The first eight raw words in tap order are
 Finding the taps and decoding the word are external observations.
 Only the first tap has a proved connection to the live gate here.
 
+## A persistent one-cell write
+
+Theorem `increment` changes one physical site on ray `r[n]` at a chosen
+checkpoint `i > 2^n` through the B zero. The delay guarantees clearance
+from A. Theorem `Registers.addBit` also permits earlier writes when the
+tap is already clear. For all subsequent checkpoints through B's zero
+the decoded value on the first `n+1` taps is increased by `2^n` modulo
+`2^(n+1)`. The earlier taps are unchanged. At every subsequent tick,
+including after zero, the changed ray remains the rightmost difference
+from the unedited trajectory. This arithmetic edit is an intervention.
+
+Theorem `Registers.readModifyWrite` separately treats an autonomous
+update. With `P = 0` the +1873 operation holds the saved bit on a
+positive count and complements it at zero. A diagnostic one-cell
+clearing of the B probe reverses the write without changing the
+initial saved bit.
+
+## Two independently initialized decrements
+
+[DoubleTapeThird](Rule30/DoubleTapeThird.lean) adds an independent
+incoming register C. Choose a binary width `n`, `C < 2^n` and
+`w ≥ a + 9·2^n + 9`. The second command origin is
+`l = 200 + 202w − 1818·2^n − 1684`. The constructor `triple` joins
+three disjoint pieces of one ordinary row.
+
+* Below `l`, place the growing A marker on stock and the lower
+  command with a saved bit.
+* Between `l` and `o − 1` inclusive, take the stream with initial
+  left input w at phase `2^n − C` in the moving frame. This is
+  forward preparation of one interval from a fixed orbit.
+* Starting at `o`, install the independent B marker on the stock.
+
+The shifted stream's advancing boundary now approaches the lower
+command. This gives C a spatial gap and a second representation
+on the carry taps. The decoder negates the recovered phase modulo
+`2^n`. The phase is loaded once, with no intervening edits.
+
+Theorem `decrement` proves that at every checkpoint
+`i ≤ min(B,C)` the three physical magnitudes are `a+i, B−i, C−i`.
+The decoded taps also equal `C−i`. At +1871 the two command sites
+report their own zeros independently, and at +1873 C controls the
+lower saved-bit operation. Either spatial transfer is separately
+valid through its own zero by `triple.start` and `Registers.transfer`.
+The binary recovery guarantee stops at the first of the two zeros.
+The two countdowns have fixed rates. Selecting which register to
+modify next in response to a zero remains open.
+
 ## Replacement and an obstruction to feedback
 
 `Registers.leftWrite` and `Registers.rightWrite` are valid at any
@@ -162,6 +209,7 @@ python3 -B -m unittest discover -s tests -p test_double_tape.py -v
 python3 double_tape.py 1 3 --data 1 1
 python3 double_tape.py 1 3 --accumulator 0 0
 python3 double_tape.py 0 10 --memory 3
+python3 double_tape.py 1 4 --decrement 3 2
 python3 double_tape.py 1 2 --sweep
 ```
 

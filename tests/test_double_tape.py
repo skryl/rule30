@@ -63,6 +63,34 @@ class DoubleTape(unittest.TestCase):
         self.assertEqual(sample(row, windows, "python"), sample(twin, windows, "python"))
         self.assertEqual(sample(row, [(2020*4, o+2020*4-5, 4)], "python")[1], ["1010"])
 
+    def test_persistent_increment(self):
+        before = tape.memory(0, 5, 2)
+        after = tape.memory(0, 5, 2, increment=3)
+        self.assertEqual(before[:3], after[:3])
+        self.assertEqual([val for _, val in after], [0, 1, 2, 1, 2, 3])
+        for (old, _), (new, _) in zip(before[3:], after[3:]):
+            self.assertEqual(new, (old[0], 1-old[1]))
+
+    def test_independent_decrements(self):
+        for b, c, width in [(3, 0, 0), (0, 2, 2), (2, 3, 2), (3, 3, 2), (5, 3, 2)]:
+            reads = tape.decrement(1, b, c, width, saved=1)
+            self.assertEqual([(r.a, r.b, r.c, r.binary) for r in reads],
+                             [(1+i, b-i, c-i, c-i) for i in range(min(b, c)+1)])
+            for i, row in enumerate(reads):
+                self.assertEqual((row.zero_b, row.zero_c), (int(i == b), int(i == c)))
+                self.assertEqual((row.saved, row.write), (1 ^ (i % 2), 1 ^ (i % 2) ^ int(i == c)))
+
+    def test_zero_gate_on_lower_command(self):
+        w = 9*4+9
+        q = tape.lower(w, 2)
+        x = tape.triple(0, 2, 1, 2, spacing=w)
+        windows = [(0, q-5, 1), (1871, q+1870, 1), (1873, q+1868, 1),
+                   (2020, q+2020-5, 1), (3891, q+2020+1870, 1),
+                   (3893, q+2020+1868, 1)]
+        self.assertEqual(sample(x, windows, "python")[1], ["0", "0", "0", "1", "1", "0"])
+        self.assertEqual(sample(x, windows[:3], "python", flip=(0, q+1684))[1],
+                         ["0", "1", "1"])
+
     def test_intervention(self):
         left = tape.replay(2, 3, edit=(1, "left", 0))
         self.assertEqual([(r.a, r.b) for r in left], [(2, 3), (0, 2), (1, 1), (2, 0)])
@@ -102,6 +130,10 @@ class DoubleTape(unittest.TestCase):
                 tape.replay(1, 2, **opts)
         with self.assertRaises(ValueError):
             tape.sweep(-1, 2)
+        with self.assertRaises(ValueError):
+            tape.decrement(0, 1, 4, 2)
+        with self.assertRaises(ValueError):
+            tape.memory(0, 0, 0, increment=0)
 
 
 if __name__ == "__main__":

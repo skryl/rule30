@@ -18,14 +18,14 @@ theorem independent :
     launch true=Switch.flip (launch false) 10 := rfl
 
 private def west : Nat := 0xaac3d34f577d8a36b71e92bdf56c059c
-private def endWord (w : Nat) := (w <<< 128) ||| west
+def endWord (w : Nat) := (w <<< 128) ||| west
 private def wide (a : Bool) := (input a <<< 128) ||| 0x70beb10be558e5ec80c75c65254bb5b1
 
 private theorem pattern : ∀ i : Fin 128,
     Quick.Decade.ground 0 (127-i.val)=west.testBit i.val := by
   decide +kernel
 
-private theorem end_strip (w : Nat) : Strip (seed w) (-128) (endWord w) := by
+theorem end_strip (w : Nat) : Strip (seed w) (-128) (endWord w) := by
   intro i
   rw [endWord,Nat.testBit_or,Nat.testBit_shiftLeft]
   by_cases small : i<128
@@ -38,7 +38,7 @@ private theorem end_strip (w : Nat) : Strip (seed w) (-128) (endWord w) := by
   rw [b,Bool.or_false,decide_eq_true (by omega),Bool.true_and,
       show -128+(i:Int)=↑(i-128:Nat) by omega,seed.low]
 
-private theorem flipped {x : Row} {j : Int} {w : Nat} (h : Strip x j w) (i : Nat) :
+theorem flipped {x : Row} {j : Int} {w : Nat} (h : Strip x j w) (i : Nat) :
     Strip (Switch.flip x (j+i)) j (w ^^^ 2^i) := by
   intro k
   rw [Switch.flip,h,Nat.testBit_xor,Nat.testBit_two_pow]
@@ -73,7 +73,7 @@ theorem above (a : Bool) : Strip (launch a) 0 (head a) := by
   rw [show head a=input a >>> 128 by cases a <;> decide +kernel]
   exact drop (ready a) 128
 
-private theorem before {x y : Row} {p : Int} (h : ∀ i<p, x i=y i)
+theorem before {x y : Row} {p : Int} (h : ∀ i<p, x i=y i)
     (r : Bool) (bound : p≤10) :
     ∀ i<p-64, turn x r i=run y 64 i := by
   intro i hi
@@ -151,16 +151,10 @@ theorem epoch (a : Bool) : launch a=world (last a a a) (-128) := by
   have f := (h (i-j).toNat).trans (e _).symm
   rwa [show j+↑(i-j).toNat=i by unfold j;omega] at f
 
-/-- For all eight runs the last marker decision is final.
-The two low ones are enough to start the common silent clock. -/
-theorem silent (a r s : Bool) {t : Nat} (ht : 0<t) :
-    Report (run (turn (turn (launch a) r) s) t) 0 := by
-  rw [terminal]
+/-- Two low ones start a silent clock, whether or not the word is marked. -/
+theorem seed_quiet {w : Nat} (first : w.testBit 0=true ∧ w.testBit 1=true)
+    {t : Nat} (ht : 0<t) : Report (run (seed w) t) 0 := by
   apply Report.absent
-  let w := last a r s
-  have first : w.testBit 0=true ∧ w.testBit 1=true := by
-    unfold w
-    decide +revert +kernel
   have h : Quick.Ready w := by simp [Quick.Ready,first]
   obtain ⟨n,u,lo,hi,rfl⟩ : ∃ n u : Nat, 0<u ∧ u≤10 ∧ t=10*n+u :=
     ⟨(t-1)/10,(t-1)%10+1,by omega,by omega,by omega⟩
@@ -180,5 +174,12 @@ theorem silent (a r s : Bool) {t : Nat} (ht : 0<t) :
     from Switch.translate _ _ _ _,Quick.Decade.phase h n u hi,show (i:Int)+1=1+i by omega,
     Quick.Decade.east] at e
   exact e
+
+/-- For all eight runs the last marker decision is final. -/
+theorem silent (a r s : Bool) {t : Nat} (ht : 0<t) :
+    Report (run (turn (turn (launch a) r) s) t) 0 := by
+  rw [terminal]
+  apply seed_quiet _ ht
+  cases a <;> cases r <;> cases s <;> decide +kernel
 
 end Rule30.Double.Relay

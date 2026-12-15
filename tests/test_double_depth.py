@@ -1,8 +1,11 @@
+from itertools import product
 from unittest import TestCase
 
 from double_counter import State
-from double_depth import HEADER, PERIOD, decode, evolve, install, probe, weigh
+from double_depth import (HEADER, PERIOD, decode, evolve, install, panel, probe, sense,
+                          snapshot, station, trial, weigh)
 from double_port import sweep
+from orbits import sample
 from rule30 import Row
 
 
@@ -59,6 +62,64 @@ class DoubleDepthTest(TestCase):
         self.assertEqual(weigh(curr[-35:]), 0)
         with self.assertRaises(ValueError):
             weigh(curr[-35:], 1, -1)
+
+    def test_sticky_observer(self):
+        for s in (State(0, 0, 1), State(0, 32, 0), State(0, 0, 0, 0)):
+            word = install(s, limit=self.limit).rjust(64, "0")
+            stopped = False
+            for n in range(140):
+                window = word[-64:]
+                tag, stopped = trial(window, stopped, limit=self.limit)
+                self.assertEqual(tag, s.at(n).tag())
+                self.assertEqual(stopped, max(s.at(n).b, s.at(n).c) < 0)
+                word = evolve(window)
+
+    def test_physical_timer(self):
+        # The right continuation beyond the timer interval is arbitrary.
+        for d in (0, 1, 2, 5):
+            row = Row("0"*(4*d)+"111101001", 1-2*d, "10", "011")
+            bits = [u[0] for u in row.cone(0, 0, 4*d+20)]
+            self.assertEqual(bits, [0]*(2*d)+[1]*(2*d+21))
+
+    def test_timer_collision(self):
+        for g, p, q in product(range(2), repeat=3):
+            for d in (1, 2, 9):
+                row = Row(str(g)+"0"*(4*d)+str(p)+str(q), -2*d, "01110", "111001")
+                cells = list(row.cone(0, 2, 2*d+1))
+                self.assertEqual(cells[-2], (g, p, p | q))
+                self.assertEqual(cells[-1][1], g ^ (p | q))
+
+    def test_station_panel(self):
+        # Starting 63 commands after alignment puts the gate at tick 54
+        # and the first alias at tick 64. All inputs preserve both reads.
+        s = State(0, 0, 1).at(63)
+        for g, p, q in product(range(2), repeat=3):
+            row = panel(s, g, p, q, limit=self.limit)
+            cells = list(row.cone(0, 2, 64))
+            self.assertEqual(cells[54], (g, p, p | q))
+            self.assertEqual(cells[55][1], g ^ (p | q))
+            self.assertEqual(cells[0][0], 0)
+            self.assertEqual(cells[64][0], 1)
+            self.assertEqual(sense(row.data[-64:], cells[0][0]), s.tag())
+            self.assertEqual(sense(evolve(row.data[-64:])[-64:], cells[64][0]), 0)
+
+    def test_station(self):
+        # Both windows are read on the very same unedited orbit.
+        for s in (State(0, 0, 1), State(0, 32, 0), State(15, -8, -3)):
+            row = station(s, limit=self.limit)
+            p = row.start+len(row.data)-1
+            d = (1-row.start)//64
+            times = (0, 1, 2, 35, d-1, d, d+1)
+            windows = [u for n in times for u in ((64*n, 0, 1), (64*n, p+64*n-63, 64))]
+            _, raw = sample(row, windows)
+            for n, a, w in zip(times, raw[::2], raw[1::2]):
+                self.assertEqual(int(a), int(n >= d))
+                self.assertEqual(sense(w, int(a), limit=self.limit), s.at(n).tag())
+                if n < d:
+                    self.assertEqual(snapshot(w, limit=self.limit), s.at(n))
+                if n == 65 and s == State(0, 0, 1):
+                    self.assertEqual(snapshot(w).tag(), 3)
+                    self.assertEqual(sense(w, int(a)), 0)
 
     def test_record_from_direct_periods(self):
         # A separate slow construction by testing each whole period.

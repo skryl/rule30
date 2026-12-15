@@ -2,10 +2,11 @@ from itertools import product
 from unittest import TestCase
 
 from double_counter import CLOCK, MARKER, State
-from double_relay import (HEAD, LARGE, PROGRAM, amount, command, decode,
+from double_relay import (HEAD, LARGE, PAIR, PROGRAM, amount, command, decode,
                           family_decode, family_install, family_replay,
                           family_state, family_trial, identify, install,
-                          replay, state, trial)
+                          pair_decode, pair_install, pair_replay, pair_state,
+                          pair_trial, replay, state, trial)
 from orbits import cone, sample
 from rule30 import Row
 
@@ -154,3 +155,55 @@ class DoubleRelayTest(TestCase):
             lo = min(x.start-64, y.start)-155
             _, (observed,) = sample(x, [(64, lo, 172-lo)])
             self.assertEqual(observed, cone(y, lo, 172))
+
+    def test_unit_pair(self):
+        x, y = pair_install(0), pair_install(1)
+        self.assertEqual((x.start, x.left, x.right), (y.start, y.left, y.right))
+        self.assertEqual([x.start+k for k, (p, q) in
+                          enumerate(zip(x.data, y.data, strict=True)) if p != q], [18])
+        for a, z in enumerate((x, y)):
+            self.assertEqual(cone(z, 0, 11), MARKER+"01")
+            self.assertEqual(int(cone(z, -128, 0)[::-1], 2), PAIR)
+            self.assertEqual(pair_trial(a).levels, (1, a))
+            self.assertEqual(pair_trial(a).amounts, (1+a, a, 0))
+            for i in (-4, -1, 0, 1, 2, 9):
+                p = pair_install(a, i)
+                self.assertEqual(pair_decode(p), pair_state(a, i))
+                self.assertEqual(pair_state(a, i+1), command(pair_state(a, i)))
+            self.assertEqual(pair_state(a, -32), State(0, 30, 17+a, 0))
+            records = pair_replay(a, -32, 36)
+            self.assertEqual([(p.date, p.report) for p in records if p.report],
+                             [(0, 1), (1, 3-2*a), (2, 2)])
+        self.assertEqual(pair_replay(0, -2, 6, "python"), pair_replay(0, -2, 6))
+
+    def test_single_gate_suppresses_event(self):
+        windows = [(t, 0, 11) for t in range(1, 1025)]
+        for a, flip in product((0, 1), (None, (1, 9))):
+            _, data = sample(pair_install(a), windows, flip=flip)
+            self.assertEqual([k for k, raw in enumerate(data, 1) if raw == MARKER+"00"],
+                             [64] if a == 0 and flip is None else [])
+            self.assertEqual(data[0][9], "1")  # A sample precedes its same-tick flip.
+            self.assertEqual(int(data[64][9]), int(a or flip is not None))
+        self.assertEqual(pair_trial(0, 0).amounts, (1, 1, 0))
+        self.assertEqual(pair_trial(0, 0).levels, (1, 1))
+
+    def test_pair_scalar_interventions(self):
+        for a, r, s in product((0, 1), repeat=3):
+            x = pair_install(a)
+            cells = list(map(int, cone(x, -128, 185)))
+            levels, decoded = [], []
+            for t in range(1, 129):
+                cells = [p ^ (q | u) for p, q, u in zip(cells, cells[1:], cells[2:])]
+                j = 128-t
+                if t in (1, 65):
+                    levels.append(cells[j+9])
+                    cells[j+9] = r if t == 1 else s
+                if t in (64, 128):
+                    raw = "".join(map(str, cells[j:j+57]))
+                    decoded.append(amount(raw, pair=True))
+            out = pair_trial(a, r, s)
+            self.assertEqual(out.levels, (1, int(a or not r)))
+            self.assertEqual(tuple(levels), out.levels)
+            self.assertEqual(out.amounts[1:], tuple(decoded))
+            self.assertEqual(out.amounts, (1+a, 1+a-r, 1+a-r-s))
+            self.assertEqual(out.reports, (1, 1+2*(1+a == r), 2*(1+a == r+s)))

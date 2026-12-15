@@ -227,8 +227,8 @@ def weigh(window, i=8, j=-15, *, limit=DEFAULT_LIMIT):
     return i*s.b+j*s.c
 
 
-def _scale(start):
-    return max(1, (max(0, start.b+1, start.c+1)//32).bit_length())
+def _rank(start):
+    return (max(0, start.b+1, start.c+1)//32).bit_length()
 
 
 def snapshot(window, *, limit=DEFAULT_LIMIT):
@@ -240,7 +240,7 @@ def snapshot(window, *, limit=DEFAULT_LIMIT):
     if data is None:
         return None
     start, x, lower, wait = data
-    n = _age(x, lower, wait, _scale(start)+3, 0, observed_only=True)
+    n = _age(x, lower, wait, _rank(start), 0, observed_only=True)
     return None if n is None else start.at(n)
 
 
@@ -258,11 +258,26 @@ def station(s, *, limit=DEFAULT_LIMIT):
     """Alternating left exterior, blank corridor and signed moving patch."""
     _, n = s.coordinates(0)
     start = s.at(-n)
-    p = _scale(start)
-    gap = PERIOD << p
-    span = 3*(len(_payload(start))+1) + (8192 << (p+3))
+    p = _rank(start)
+    gap = (PERIOD << p) - 64*n
+    span = 3*(len(_payload(start))+1) + (8192 << p)
     word = install(s, limit=limit)
     return Row(word.rjust(2*gap+span+HEADER, "0"), 1-gap, left="10")
+
+
+def panel(s, g, p, q, *, limit=DEFAULT_LIMIT):
+    """Add an independent controlled OR ten ticks before the first alias."""
+    if any(b not in (0, 1) for b in (g, p, q)):
+        raise ValueError("expected three bits")
+    row = station(s, limit=limit)
+    distance = 1-row.start-10
+    # Keep the same exterior and extend the stripe to the new control site.
+    data = bytearray(row.data, "ascii")
+    for i in range(row.start, -distance):
+        data[i-row.start] = ord("0") + (i % 2 == 0)
+    for i, b in ((-distance, g), (distance+1, p), (distance+2, q)):
+        data[i-row.start] = ord("0") + b
+    return Row(data.decode("ascii"), row.start, row.left, row.right)
 
 
 def sense(window, site_zero, *, limit=DEFAULT_LIMIT):

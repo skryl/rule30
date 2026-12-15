@@ -21,7 +21,51 @@ m=0 and never if m>0. At every date, a later C-zero event and 98 cells at
 the right edge suffice to recover the ordinary simulated state. The live
 decoder also reads the C value at the station from its local wires.
 
-## The single-cell pair
+## A one-cell edit decides eventual detection
+
+[Rule30.Double.Relay.Pair](Rule30/DoubleRelayPair.lean) gives the same
+instruction on C=1 and C=2, two infinite rows differing only at site 18.
+The marker and both zero flags on the initial row are identical. The
+first joint test produces 1 in both cases. That debit writes C=0 or C=1,
+which makes the second joint test yield 0 or 1.
+
+| Input | First answer at tick 1 | C at tick 64 | Second answer at tick 65 | C at tick 128 | All joint-zero events |
+|---|---:|---:|---:|---:|---|
+| C=1 | 1 | 0 | 0 | 0 | Tick 64 |
+| C=2 | 1 | 1 | 1 | 0 | None |
+| C=1, first answer flipped | 0 | 1 | 1 | 0 | None |
+
+In the last row, change **only site 9 of the tick-1 row** and run Rule 30
+unaltered forever. This single change suppresses the sole joint-zero
+event. It also reverses the second debit. The two C=1 runs end with the
+same signed registers and different event histories. `Pair.decisive`
+proves the difference in eventual detection. `Pair.response` characterizes
+all ticks from the edited or unedited successor.
+
+Write a=0 for the unit input and a=1 for two units. At date -32n the
+launch is `(0,30n,16n+1+a)`. The unedited joint event occurs precisely
+when a=0 and the elapsed time is 2048n+64. The fixed program and its
+terminal clock also work with either answer independently forced.
+For levels r and s the three C amounts are `1+a, 1+a-r, 1+a-r-s`, and
+the second answer before any edit is `a OR (NOT r)`.
+
+| Sites at date zero | Little-endian packed word |
+|---|---|
+| -128 through -1 | `1b1eafa5f5d99d5d98ef27d75f2c4344` |
+| 0 through 107 | `804e37c831fd28277aaaaaab4a7 + 262144*(1-a)` |
+| Above 107 | All zero |
+
+The unit pair uses sites 10 and 18 for nonzero and parity and the XOR
+of sites 11 and 56 for the sign of a nonzero value. The same decoder
+reads all eight forced comparisons. At tick 128 sites 146, 136 and 72
+carry `a`, `a XOR r` and `NOT s` respectively. The final 90 cells
+recover the branch on ordinary rows. Before date 0 the moving C tap
+is complemented for the unit input, with the correction determined by
+this suffix. The upper 28 cells evolve exactly as for the earlier C=2
+program. As in the other runs, the B and C debits are read directly
+from the controller and station.
+
+## The zero and two-unit pair
 
 The [basic pair](Rule30/DoubleRelay.lean) consists of m=0 and m=1.
 For each input bit `a = m`, date 0 means `(A,B,C) = (0,0,2a)`. Date -32n
@@ -70,8 +114,8 @@ signed C from the same cells, including the diagnostic runs below.
 * For a nonzero value, site 18 high selects magnitude 1 and low selects 2.
 * The XOR of sites 26 and 32 is the negative sign bit.
 
-The marker occurs only at ticks 0, 64 and 128 in the unedited signed
-trajectory. Starting at date -32n the eleven-site joint detector fires
+For this pair the marker occurs only at ticks 0, 64 and 128 in the
+unedited signed trajectory. Starting at date -32n the eleven-site joint detector fires
 exactly at ticks 2048n and 2048n+64 if a=0, and never if a=1.
 
 ## Causal comparison
@@ -188,26 +232,34 @@ The extension in `Rule30.Double.Relay.Family` proves `early`, `step`,
 `halts` and `launch` for all m. Its two-sided simulation includes both
 members of the single-cell pair.
 
+The unit pair adds `Pair.independent`, `Pair.control`, `Pair.switch`,
+`Pair.alternate`, `Pair.log`, `Pair.response`, `Pair.decisive`,
+`Pair.physical`, `Pair.parities`, `Pair.track`, `Pair.times`,
+`Pair.recover` and `Pair.halts`.
+
 ```sh
-lake build Rule30.DoubleRelayFamily
+lake build Rule30.DoubleRelayFamily Rule30.DoubleRelayPair
+python3 double_relay.py 0 --pair --start -1 --commands 4
 python3 double_relay.py 9 --start -1 --commands 36
 python3 double_relay.py 1 --start -32 --commands 65
 python3 double_relay.py 0 --backend python
 python3 -m unittest discover -s tests -p test_double_relay.py -v
 ```
 
-The tests include a separate scalar Rule 30 implementation of all eight
-intervention cones, a comparison of complete successive patches plus one
-left period, and direct sampling of both signed histories.
+The tests include a separate scalar Rule 30 implementation of all
+sixteen intervention cones for the two pairs, a comparison of complete
+successive patches plus one left period, and direct sampling of signed
+histories. A single continuous sample checks the detector for 1,024 ticks
+with and without the edit in `Pair.decisive`.
 
 ## Scope
 
-The phase-zero launches cover B divisible by 30 and even C at least
-16(B/30). B reaches zero once for two consecutive commands. Both
-positive-branch debits are 1 on the ordinary trajectories. The tests
-with imposed gate outputs establish local causal dependence, including
-a changed second test on the zero input. They do not establish that a
-forced execution can keep using the original later event schedule.
+For nonnegative B divisible by 30, the phase-zero launches cover every
+even C at least 16(B/30), and C=16(B/30)+1. B reaches zero once for two
+consecutive commands. The tests with imposed gate outputs establish
+causal dependence, including a changed second test on the zero and unit
+inputs. For the larger family they do not establish that a forced
+execution can keep using the original later event schedule.
 Arbitrary signed operand pairs, a return to another B-zero phase and
 a program counter controlled by the branch remain open. This result
 does not prove universality.

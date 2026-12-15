@@ -1,4 +1,4 @@
-import Rule30.DoubleTapeEndless
+import Rule30.DoubleTapeThird
 
 /-!
 Two unbounded spatial magnitudes. In the three-edit board a unit moves
@@ -262,5 +262,68 @@ theorem increment (w a : Nat) (le : a≤w) (p s : Bool) :
   have low := (d n).1
   exact (start w a b le p s).1.addBit (drivingStream w a le p s)
     (matchStream _ _ _ _ _) v f i n hi (by unfold leftCell at *;omega)
+
+
+/-- A lower bank and two independent countdowns, each with its own
+command. The middle of the row is the fixed stream at phase 2^n−C. -/
+def triple (w a n b c : Nat) (p s d : Bool) : Row :=
+  stack (stream w w p s) (accumulator w w b p s) (dock w) w a n c d
+
+theorem triple.start (w a n b c : Nat) (p s d : Bool)
+    (room : a+9*2^n+9≤w) (lt : c<2^n) :
+    let x := triple w a n b c p s d
+    Registers x (dock w) a b ∧ Registers x (lower w n) a c ∧
+    Store x (lower w n) false d := by
+  have bank := (DoubleTape.start w w 0 (by omega) p s).1.left.unlimited
+    (o:=dock w) (by unfold leftCell dock;omega)
+  exact stacked bank (drivingStream w w (by omega) p s)
+    (DoubleTape.start w w b (by omega) p s).1.right
+    (by unfold leftCell dock;omega) (by unfold lower leftCell;omega) (Nat.le_of_lt lt) d
+
+def remaining (z : Row) (r : Nat → Int) (v : Arithmetic.Tape) (n : Nat) :=
+  (2^n-Transit.Front.find z 2020 r 0 0 v n)%2^n
+
+private theorem value (n c i : Nat) (lt : c<2^n) :
+    (2^n-((2^n-(c-i))%2^n))%2^n=c-i := by
+  by_cases emp : c-i=0
+  · simp [emp]
+  rw [Nat.mod_eq_of_lt (by omega : 2^n-(c-i)<2^n),
+    Nat.sub_sub_self (by omega),Nat.mod_eq_of_lt (by omega)]
+
+/-- A single orbit with two independent live decrement gates. The
+second countdown also decrements in the finite binary register, as
+read by a decoder fixed independently of the two input values. -/
+theorem decrement (w a n : Nat) (p s : Bool) (room : a+9*2^n+9≤w) :
+    let z := stream w w p s
+    ∃ r, Transit.Front.Rays z 2020 r ∧
+      ∀ b c : Nat, c<2^n → ∀ (d : Bool) (i : Nat), i≤b → i≤c →
+        let x := triple w a n b c p s d
+        let t := 2020*i
+        let j := dock w+2020*i
+        let l := lower w n+2020*i
+        Registers (run x t) j (a+i) (b-i) ∧
+        Registers (run x t) l (a+i) (c-i) ∧
+        remaining z r (digits x r i) n=c-i ∧
+        run x (t+1871) (j+1870)=decide (i=b) ∧
+        run x (t+1871) (l+1870)=decide (i=c) ∧
+        run x (t+1873) (l+1868)=(d ^^ decide (i%2=1) ^^ decide (i=c)) := by
+  obtain ⟨r,v,_,g,_⟩ := binary w w (by omega) p s
+  refine ⟨r,v,?_⟩
+  intro b c lt d i hi lo
+  obtain ⟨u,f,e⟩ := triple.start w a n b c p s d room lt
+  have a₁ := u.transfer i hi
+  have a₂ := f.transfer i lo
+  have st := e.accumulate f.right i lo
+  have down := difference (drivingStream w w (by omega) p s)
+    (start w w b (by omega) p s).1.right v g a d (Nat.le_of_lt lt) i hi lo
+  have zero : decide (c-i=0)=decide (i=c) := decide_eq_decide.mpr (by omega)
+  refine ⟨a₁,a₂,?_,?_,?_,?_⟩
+  · rw [remaining,triple,down]
+    exact value n c i lt
+  · rw [run_add]
+    exact a₁.right.write.2.2.2.trans (decide_eq_decide.mpr (by omega))
+  · rw [run_add]
+    exact a₂.right.write.2.2.2.trans zero
+  rw [run_add,(st.read a₂.right).2.2.2,zero,Bool.xor_false]
 
 end Rule30.Rotor.Front.Pair.Compass.DoubleTape

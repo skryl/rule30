@@ -24,6 +24,12 @@ import Rule30.DoublePortLinear
 import Rule30.DoubleRouteAlarm
 import Rule30.CompassGrowthCounterStopEdit
 import Rule30.DoubleRelayFamily
+import Rule30.TwoProgramObserver
+import Rule30.DoublePortStationEncoding
+import Rule30.DoubleTapeSwitch
+import Rule30.DoubleLiveTransferEdit
+import Rule30.DoubleRelayPair
+import Rule30.DoubleLiveRouteSwitched
 -- End noncyclic research
 
 import Rule30.Cascade
