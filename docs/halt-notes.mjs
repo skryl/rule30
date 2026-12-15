@@ -1,6 +1,21 @@
-export const haltRevision="40a62d36a6d29567164dcf708da6ad4a29264406";
+export const haltRevision="6a28b19e738f047732438327a0d0d8be82a30619";
 
 export const haltTitles={
+  qtwin:["Can either bit trigger a report?",
+    "Two independently chosen letters survive a series of writes. A one in either position makes a new symbol that can set off a nine-cell alarm.",
+    "Enter the number of prior appends and two bits. Try 2/10, 2/01 and 2/00. Use counts from 0 to 20."],
+  brelay:["Where will the first mark arrive?",
+    "Each free input bit sets one physical site. Move the first mismatch and see the alarm move in time. The same four cells listen throughout.",
+    "Enter 2 to 16 bits. Try 11111 for an early report, 01110 for a late one and 01111 for an endless silent cycle."],
+  qswitch:["A single cell switches the verdict",
+    "A special 17-bit pattern meets the moving head. Test both alarm outcomes by flipping the tap at the moment of contact.",
+    "Compare 1011010 and 0011011. Also try 1, 0 or − for empty. Use the flip control for a separate diagnostic run."],
+  batch:["Do the two fields have equally many ones?",
+    "The machine compares the counts one binary digit at a time. Each match resets the register for the next record. A mismatch produces 01 at sites 0 and 1.",
+    "Separate pairs with spaces. Try 101/11 1111/0000 and then 101/11 1111/1111. Up to 3 pairs, 8 bits per field and 16 bits total."],
+  shutter:["Can one cell compare two counts?",
+    "Site zero eventually goes high for every input. The next two ticks tell you whether the first count is smaller. Watch for 77 zeros followed by 110.",
+    "Try 5/6, 6/5 and 6/6. Enter levels from 0 to 9."],
   bstation:["One cell changes the verdict",
     "Two starting rows differ only at site 48. One generates a mark. The other keeps writing forever. Watch how the fixed alarm ignores earlier pulses.",
     "Enter 1 or 10. Flip site 444 at tick 396 in a diagnostic copy to switch the outcome on either tape."],
@@ -19,6 +34,31 @@ export const haltTitles={
 };
 
 export const haltNotes={
+  batch:["What is prepared in advance?",
+    "During the first pass of the six-command table, every one in a field appends 100. A separator writes 010 and an end marker writes 001. This leaves a queue of records containing the counts.",
+    "Read a record with counts m and n. Equal parities generate a new record with both counts divided by two, rounded down. Different parities mark the final bit. The two low digits meet at sites −1 and 2 and the XOR appears at site 2.",
+    "A first mark at step j gives the first 01 at tick 100j + 1. The installer counts ones and lays out all digits and durations, without testing equality. The station makes each reached comparison. It has no way to request new operands from an arbitrary program.",
+    "COMPASS_BELL_BATCH",["CompassBellBatchPass","Pass.sync",91],["CompassBellBatchAlarm","Batch.report",41],["CompassBellBatchAlarm","Batch.verdict",27]],
+  shutter:["Why wait for three readings?",
+    "A single one on the right and a guard on the left race toward zero. Each count costs 137 ticks. If the right signal wins, site zero first produces 110. Otherwise it first produces 111.",
+    "The spatial detector checks for 64 zeros followed by one at sites −64 through 0. It reports two ticks before the time word completes. Both detectors check every tick. A tie produces no match, even though the tag machine continues indefinitely.",
+    "The underlying three-command table uses a special substitution family. Its first marked generation is n + 1 when n is less than m. A finite-state reader scanning the input patch once cannot decide this comparison for all sizes. The two counters still have a decidable order.",
+    "FORWARD_LOOM_SHUTTER",["ForwardLoomTrace","Counters.trace",120],["ForwardLoomGuard","Shutter.equivalence",118],["ForwardLoomGuard","Shutter.unending",162]],
+  qtwin:["What do the two letters control?",
+    "The initial tape has four extra symbols per prior append. After five commands per group only the chosen pair remains. Two more commands consume both letters. Each one writes a fresh one.",
+    "The stationary detector looks for 000101101 at sites −7 through 1. In a diagnostic copy, inverting the first new one after the return prevents every report. On 00 there is no such write.",
+    "The two free positions on the source tape can be arbitrarily far apart. For every covered length, no Boolean function of a single source letter predicts the answer. The encoder uses the length to prepare the return time.",
+    "WATCH_HEAD_TWIN",["WatchHeadTwinVerdict","Twin.truth",93],["WatchHeadTwinVerdict","Twin.transmitted",100],["WatchHeadTwinIndependence","Twin.noSingle",63]],
+  brelay:["What does the observer contribute?",
+    "Append 01 to each input bit except the last. For example, 011 becomes 0011011. Commands at phases 0 and 1 append 1 on a one. Phase 2 appends 01 on a one. A one at phase 1 is marked. Every mark on this family uses a newly written symbol.",
+    "Site 12 shows the complement of the current head at each marked-phase check. Those readings verify the computation. The alarm itself only looks for 0011 at sites −2 through 1. A single-cell diagnostic at the last displayed check can delay or induce a report.",
+    "For n blocks and a final bit, the first marked step can be any 3(n + i) + 1 with i from 0 to n. The alarm first reports at 40 + 286(n + i). The only silent choice starts with zero followed by all ones. A distant marker records elapsed time for the proof reader. The detector ignores it.",
+    "COMPASS_BELL_CREST_RELAY",["CompassBellCrestRelay","Relay.contacts",58],["CompassBellCrestRelay","Relay.range",69],["CompassBellCrestRelaySimulation","Relay.localized",133]],
+  qswitch:["Why does one changed cell matter?",
+    "The table appends 1, nothing or 01 when it reads a one. Read a one in phase 1 to mark. In a long input, each three-letter block contributes an earlier write before the guard reaches the moving head.",
+    "Three ticks after the contact, two possible profiles differ at just one site. One sends the report to the stationary test for 0011. The other keeps that test silent forever. Flipping one tap exchanges the profiles.",
+    "The supported long tapes are 101 followed by any number of 101 groups then 0, or 001 followed by those groups then 1. The head arrival time depends on input length. A bound on how long a single key can wait rules out a direct extension to an unknown-time alarm.",
+    "COMPASS_QUEUE_FLARE_SWITCH",["CompassQueueFlareSwitchResult","Switch.unbounded",41],["CompassQueueFlareSwitchOutput","Switch.changed",75],["CompassQueueFlareKeyBound","Key.horizon",52]],
   bstation:["Where the mark is made",
     "On input 1 the first slot consumes the one and writes a new one. The marked slot then sees that new one. On input 10 it sees the zero from the original tape, and the tape returns to 10 after three commands.",
     "Compare tick 136 on input 10 with 396 on input 1. Every moving site from the first selected tap to the right agrees. The pair at sites 0 and 1 distinguishes the trajectories later. It checks every tick.",
@@ -48,6 +88,17 @@ export const haltNotes={
 
 export function haltTimeline(s,link){
   const list={
+    qtwin:[["2/10",1560,"First fresh one","Write"],["2/10",11250,"Left input alone","Alarm"],["2/01",9110,"Right input alone","Alarm"],
+      ["2/11",14230,"Both inputs","Alarm"],["2/00",2750,"No write","Quiet"]],
+    brelay:[["11111",1184,"Step 13","Early"],["00111",1470,"Step 16","Alarm"],["01011",1756,"Step 19","Alarm"],
+      ["01101",2024,"Step 22","Head"],["01110",2328,"Step 25","Late"],["01111",2900,"Still writing","Quiet"]],
+    qswitch:[["1",98,"One new head bit","Read"],["1",1921,"One-bit tape","Alarm"],["1011010",12,"After two writes","Read"],
+      ["1011010",1679,"Fixed 0011","Alarm"],["0011011",1690,"Still writing","Quiet"]],
+    batch:[["101/11 1111/0000",10200,"Weights 2, 2 and 4, 0","Load"],["101/11 1111/0000",14896,"Two high digits","Pair"],
+      ["101/11 1111/0000",14900,"XOR gives zero","Miss"],["101/11 1111/0000",17601,"A late mismatch","Alarm"],
+      ["101/11 1111/1111",19860,"All digits equal","Quiet"]],
+    shutter:[["5/6",886,"Spatial match","High"],["5/6",888,"Time word completed","110"],["6/6",959,"A misleading high","Tie"],
+      ["6/6",961,"Time word rejected","111"],["6/5",824,"Guard arrives first","Quiet"]],
     bstation:[["1",6,"An early pulse","Ignore"],["10",136,"Same upper half","Ignore"],["1",396,"A fresh marked one","Read"],
       ["10",396,"A zero at the head","Miss"],["1",3740,"The stationary pair","Alarm"],["10",3880,"A silent cycle","Quiet"]],
     qcycle:[["1",305,"A generated one","Write"],["1",2140,"First report","01"],["10",2433,"Tape 010","Zero"],
@@ -63,8 +114,30 @@ export function haltTimeline(s,link){
     list[s.mode].map(([word,t,name,tag])=>link(s.mode,word,0,t,name,tag)).join("")+"</div>";
 }
 
-const run=(mode,t,word="")=>"circuits?demo=growth&mode="+mode+"&t="+t+(word?"&word="+word:"");
+const run=(mode,t,word="")=>"circuits?demo=growth&mode="+mode+"&t="+t+(word?"&word="+encodeURIComponent(word):"");
 export const haltResults=[
+  ["How late can the first report be?",[
+    ["A pair of independent source letters","One stationary test recognizes a generated one after either of two original letters caused a write, even when the source positions are arbitrarily far apart.",["WatchHeadTwinVerdict","Twin.truth",haltRevision,93],run("qtwin",11250)],
+    ["One changed write suppresses each positive","At the end of the prepared prefix change only the first new one. On all three positive inputs the nine-cell alarm stays silent forever.",["WatchHeadTwinVerdict","Twin.transmitted",haltRevision,100],run("qtwin",1560)],
+    ["A switch works in both directions","A 17-bit guard qualifies one tap. Changing that cell reverses the alarm on a marked input and a productive silent input. The layout uses the input length.",["CompassQueueFlareSwitchResult","Switch.unbounded",haltRevision,41],run("qswitch",12)],
+    ["A bound on a single guard","A key with fixed initial width cannot wait indefinitely. Extending the listening period requires more than increasing the selected opening time.",["CompassQueueFlareKeyBound","Key.horizon",haltRevision,52]],
+    ["Two reports on the same trajectory","A physical closing signal preserves the first report and suppresses later contacts. A second alarm agrees 26 ticks earlier.",["ForwardLoomValveDual","Valve.dual",haltRevision,62]],
+    ["Arbitrarily many prior nonempty appends","A substitution family makes n appends before the final write. Each block exactly restores a shorter whole row. The return time is prepared from length.",["WatchHeadSieveSubstitution","Blocks.unbounded",haltRevision,83]],
+    ["Many possible first marks at one length","For n blocks and a final bit the first mark has n + 1 possible dates. The one silent choice keeps writing. Every variable letter occupies its own raw site.",["CompassBellCrestRelay","Relay.range",haltRevision,69],run("brelay",2042)],
+    ["The live head at one cell","At each candidate, site 12 holds the complement of the live head. A generated one causes the first four-cell alarm 18 ticks later.",["CompassBellCrestRelay","Relay.contacts",haltRevision,58],run("brelay",2024)],
+    ["What a distant marker proves","The input and elapsed time are uniquely determined by every relevant full row. A distant marker supports this external decoding. The alarm ignores it.",["CompassBellCrestRelayUnique","Relay.uniqueRow",haltRevision,59],run("brelay",2900,"01111")],
+    ["Why this grammar matters","The marked tape 0101 shares its installed row with the unmarked tape 0011. The former lies outside the proved family.",["CompassBellCrestRelay","Relay.alias",haltRevision,33]],
+  ]],
+  ["What happens after a comparison?",[
+    ["One test for each generated record","A six-slot program compares the weights of two bit strings in every record. A first mark at step j gives the first alarm at tick 100j + 1.",["CompassBellBatchAlarm","Batch.report",haltRevision,41],run("batch",17601)],
+    ["Both digits and the XOR","Prepared low digits meet at sites −1 and 2. The physical XOR at site 2 agrees with the actual marked head at the end of each reached record.",["CompassBellBatchPass","Pass.sync",haltRevision,91],run("batch",14896)],
+    ["Beyond finite-state reading","A finite automaton reading the original tape once cannot predict the alarm even when the records surrounding a free pair are fixed and balanced.",["CompassBellBatchLanguage","Batch.nonregular",haltRevision,50],run("batch",19860,"101/11 1111/1111")],
+    ["Two levels in 80 readings","Site zero first produces 110 if n is smaller than m and 111 otherwise. Two independently installed physical fronts decide which arrives first.",["ForwardLoomTrace","Counters.trace",haltRevision,120],run("shutter",888)],
+    ["A tie keeps writing","Equal levels give a live source with no alarm. A high pulse still arrives, so reporting on the first high would be wrong.",["ForwardLoomGuard","Shutter.unending",haltRevision,162],run("shutter",961,"6/6")],
+    ["Two comparisons reuse a recovered bit","The first gate computes x XOR y. A recovered copy of x interacts with z. A stationary alarm reports precisely when x equals y and differs from z.",["CompassBellApertureReuse","Reuse.alarm_iff",haltRevision,81]],
+    ["A half-adder after an arbitrary transit","A moving signal carries one bit to an independent stored bit. Adjacent cells give their sum and carry at a fixed station.",["HiddenTileAdderCode","Phase.compute",haltRevision,119]],
+    ["A sum controls a third input","The generated sum participates in two more gates. Separate one-cell interventions reveal which intermediate result controls the final output.",["HiddenTileCascadeCode","Cascade.transport",haltRevision,93]],
+  ]],
   ["First marks and live negative tests",[
     ["A generated Bell mark and a stationary pair","Two inputs differ at one site. A mark on input 1 gives the first report at tick 3,740. Input 10 repeats forever without reporting.",["CompassBellCrestStationProof","Station.intrinsic",haltRevision,26],run("bstation",3740)],
     ["One diagnostic bit can switch either verdict","At tick 396 set site 444 to zero or one. On either of the two tapes this determines the future alarm. The ordinary trajectories need no change.",["CompassBellCrestStation","Station.lowerWire",haltRevision,59],run("bstation",396,"10")],

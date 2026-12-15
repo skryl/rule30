@@ -37,7 +37,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,331);
+  assert.equal(titles.size,349);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -836,6 +836,44 @@ import {controllerModes} from "../docs/controller-engine.mjs";
   assert.deepEqual([b.events.at(-1).value,c.events.at(-1).value],["0","1"]);
   assert.throws(()=>storageRun(null,{mode:"bell",word:"01"}));
   assert.throws(()=>storageRun(null,{mode:"qcontact",word:"-"}));
+  for(const [word,first,changed] of [["0/00",null],["2/00",null],["2/10",11250,9740],
+      ["2/01",9110,16030],["2/11",14230,20800],["20/11",14410,20980]]){
+    const s=replayStorage({mode:"qtwin",word});
+    assert.equal(s.signal.first,first);
+    if(first){
+      assert.equal(s.events.at(-1).raw,"000101101");
+      const d=replayStorage({mode:"qtwin",word,flip:true});
+      assert.deepEqual([d.signal.first,d.signal.locked],[null,changed]);
+    }
+  }
+  for(const [word,first,step] of [["11111",1184,13],["00111",1470,16],["01011",1756,19],
+    ["01101",2042,22],["01110",2328,25],["01111",null,null],["00",612,7],["01",null,null]]){
+    const s=replayStorage({mode:"brelay",word});
+    assert.deepEqual([s.signal.first,s.signal.mark],[first,step]);
+    const e=replayStorage({mode:"brelay",word,flip:true});
+    assert.equal(e.signal.first,first?first+11:e.edit[0]+18);
+    for(const t of s.signal.pins)assert.equal(s.cell(t-1,12),1);
+  }
+  for(const [word,first,mark] of [["1",1921,true],["0",1921,false],["-",1921,false],["1010",1052,true],
+      ["0011",1052,false],["1011010",1679,true],["0011011",1679,false]])for(const flip of [false,true]){
+    const s=replayStorage({mode:"qswitch",word,flip});
+    assert.equal(s.signal.first,mark!==flip?first:null);
+    assert.equal(s.signal.socket,mark!==flip?48:176);
+  }
+  for(const [word,first,lead] of [["0/1",201,201],["1/0",null,137],["5/6",886,886],
+      ["6/6",null,959],["6/5",null,822],["9/9",null,1370]]){
+    const s=replayStorage({mode:"shutter",word});
+    assert.deepEqual(s.signal,{lead,first,temporal:first&&first+2,signature:first?"110":"111"});
+  }
+  for(const [word,first] of [["101/11 1111/0000",17601],["101/11 1111/1111",null],
+    ["0/1",3201],["1/1",null],["/",null],["/ 0/1",5001]]){
+    const s=replayStorage({mode:"batch",word});
+    assert.equal(s.signal.first,first);
+    if(first)assert.equal(s.cell(first-1,2),1);
+    assert(s.events.every((e,i)=>!i||e.tick>s.events[i-1].tick));
+  }
+  for(const mode of ["qtwin","brelay","qswitch","shutter","batch"])
+    assert.throws(()=>storageRun(null,{mode,word:"110?"}));
   for(const word of ["1","10"])for(const flip of [false,true]){
     const s=replayStorage({mode:"bstation",word,flip});
     assert.deepEqual(s.signal.pulses,Array.from({length:15},(_,i)=>6+26*i));

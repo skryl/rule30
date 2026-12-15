@@ -19,6 +19,13 @@ writes a permanent stop symbol on the simulated tape. A separate
 at one fixed cell. The [open problem](guide/universality.md) is to
 get an unmistakable signal for arbitrary programs.
 
+**One program, every binary input.** [Ribbon](COMPASS_BELL_CREST_RIBBON.md)
+covers the cyclic appendants `1, 1, 01`, with a one in the middle slot
+marked. Five adjacent cells report on the first marked command. A
+second fixed alarm reports 29 ticks later. Both stay silent if the
+tape empties without a mark or keeps running unmarked. The installer
+uses two finite-state passes specific to this program.
+
 **One receiver, two outcomes.** In a [two-command Queue](WATCH_HEAD_CYCLE.md),
 [input `1`](https://rule30.computer/#circuits?demo=growth&mode=qcycle&t=2140) generates the first marked one at tick 305. A fixed pair
 reports at 2,140. [Input `10`](https://rule30.computer/#circuits?demo=growth&mode=qcycle&word=10&t=3330) keeps rewriting forever and never reports.
@@ -41,7 +48,29 @@ checks whether the first of two unbounded counts is smaller by watching for
 77 zeros followed by `110`. A finite automaton reading the initial
 patch once cannot do this for every size. The test still has a
 decidable rule. [Sieve](WATCH_HEAD_SIEVE_BLOCKS.md) now handles
-arbitrarily many earlier writes on a prepared family.
+arbitrarily many earlier writes on a prepared family. In
+[Twin](WATCH_HEAD_TWIN.md), two input bits can be arbitrarily far
+apart. A fixed nine-cell alarm reports if either makes a fresh one.
+
+**Can the mark time vary at the same length?** [Crest Relay](COMPASS_BELL_CREST_RELAY.md)
+has n+1 independent input sites, n+1 possible first-mark times and
+one endless silent run. The same four cells listen throughout.
+[Move the first mark](https://rule30.computer/#circuits?demo=growth&mode=brelay&t=2024) by changing one bit.
+This version covers a restricted grammar for a single three-rule table.
+
+**What happens after a miss?** [Batch](COMPASS_BELL_BATCH.md)
+checks any list of paired bit strings. Each successful equality test
+resets the receiver. The first unequal digit causes a report one
+tick after its comparison. The encoder prepares all operand digits
+in advance.
+
+| Try an experiment | Watch for |
+| --- | --- |
+| [Queue Twin](https://rule30.computer/#circuits?demo=growth&mode=qtwin&t=1560) | Either of two surviving letters can cause a fresh write. |
+| [Queue Switch](https://rule30.computer/#circuits?demo=growth&mode=qswitch&t=12) | One changed tap reverses the verdict on a separate copy. |
+| [Crest Relay](https://rule30.computer/#circuits?demo=growth&mode=brelay&t=2024) | Site 12 shows the inverted head 18 ticks before the fixed report. |
+| [Compare records](https://rule30.computer/#circuits?demo=growth&mode=batch&t=14896) | Two matching ones reset the register before a later mismatch. |
+| [Race two counters](https://rule30.computer/#circuits?demo=growth&mode=shutter&t=886) | Site zero goes high on both branches. The third reading distinguishes them. |
 
 ## Reading guide
 

@@ -25,6 +25,13 @@ The other experiments show [all seven short Queue tapes](https://rule30.computer
 and [a variable-length first pass](https://rule30.computer/#circuits?demo=growth&mode=aperture&t=235).
 Each experiment has its own proved input family.
 
+[Queue Twin](https://rule30.computer/#circuits?demo=growth&mode=qtwin&t=11250) and [Switch](https://rule30.computer/#circuits?demo=growth&mode=qswitch&t=12)
+isolate causal writes. [Crest Relay](https://rule30.computer/#circuits?demo=growth&mode=brelay&t=2024)
+moves the first mark without changing the tape length. The
+[record comparison](https://rule30.computer/#circuits?demo=growth&mode=batch&t=14896) and
+[counter race](https://rule30.computer/#circuits?demo=growth&mode=shutter&t=886) show two ways to test a
+nonregular input language with a fixed detector.
+
 ## Two ways to read a cyclic tag computation
 
 | Layout | What the cells supply | What the external reader does |
@@ -60,6 +67,32 @@ patch. The underlying comparison is decidable. [Sieve](../WATCH_HEAD_SIEVE_BLOCK
 also permits any number of prior appends on two prepared tapes of
 each odd length. A [relay](../HIDDEN_TILE_RELAY.md) reads arbitrarily
 many stored bits. It still needs a way to change those bits.
+
+[A list of records](../COMPASS_BELL_BATCH.md) gives a finer time match.
+Each record holds two bit strings. The source counts the ones in each
+field over several generations. Rule 30 compares the low digits with
+a [stationary XOR test](../COMPASS_BELL_XOR.md). On a mismatch the first
+alarm is at tick 100j+1 for a first mark at step j.
+The initial row contains digits of the field weights for every test.
+A separate [half-adder](../HIDDEN_TILE_ADDER.md) physically reuses its
+sum in a later gate. Extending that connection to every comparison
+without loading all the digits in advance remains open.
+
+[Crest Relay](../COMPASS_BELL_CREST_RELAY.md) needs no preselected
+arrival time. On tapes made of n blocks of the form b01 followed by a
+bit c, the installer copies the n+1 free bits into individual cells.
+Site 12 supplies the complement of the active head at each candidate.
+The alarm watches only sites −2 to 1, every tick. The criterion is
+regular on this family. Outside it, 0101 and 0011 give the very same
+installed row despite having different marked outcomes.
+
+[Ribbon](../COMPASS_BELL_CREST_RIBBON.md) separates those inputs with
+a new two-pass encoder for every tape of this one table. At every
+live phase-one comparison, site 17 holds the head bit. Its four
+neighbors qualify that bit. The resulting five-cell signal and a
+separate four-cell alarm 29 ticks later each work on their own.
+The encoder exploits a finite-state description of this program
+before its first mark.
 
 **Why is halting still open?** One Queue reader can check every tick
 after setup. It reports an empty tape when a timing walker is at

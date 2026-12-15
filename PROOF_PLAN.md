@@ -43,6 +43,14 @@ A [second guard](WATCH_HEAD_SIEVE.md) on this copy layout now rejects
 the first positive contact, rearms and reports at tick 24,676. The
 negative case produces a similar pulse and stays silent forever.
 
+**A receiver that stays ready.** [Rearm](WATCH_HEAD_REARM.md) resets
+every 20 ticks even after a report. The entire eastern continuation
+past site 9 is free. Any live command interval in a general Queue
+mount contains a sample. The unguarded receiver also reports at
+tick 1,296 on an unmarked one-bit input. A cutoff fixes three short
+cases. The next goal is to qualify samples from the command itself
+and preserve the renewal for an unknown number of commands.
+
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
 first phase. The fixed pair at 0 and 1 recognizes every tape through
@@ -66,11 +74,23 @@ A [substitution family](WATCH_HEAD_SIEVE_BLOCKS.md) now makes any
 number n of nonempty appends before reaching the same final test.
 Every block restores the whole moving row after 48 ticks. The encoder
 knows n and which single bit will survive. Remove that dependence.
+
+[Twin](WATCH_HEAD_TWIN.md) replaces that singleton with two independent
+source letters. They can be arbitrarily far apart. A single nine-cell
+detector recognizes the OR of their generated writes. The length still
+sets the return time. The next test is to keep this guard available
+for a variable number of candidate writes at the same length.
+
 A [hidden tile](HIDDEN_TILE.md) also qualifies a launch by a stored
 bit over arbitrary distances. Its lower receiver is calibrated to
 the distance. [A relay](HIDDEN_TILE_RELAY.md) reads successive stored
 bits under any suffix. Its tape is read-only. Seek qualification without
-knowing the contact time.
+knowing the contact time. A [half-adder](HIDDEN_TILE_ADDER.md) now
+feeds its sum into a later interaction with a third label. The circuit
+still has fixed depth. [Its stationary extension](HIDDEN_TILE_WATCH.md)
+recognizes a one written by an earlier generated one. Flipping the
+last source bit changes a unique mark into endless growth with no
+alarm. The only possible report time is still known from the length.
 
 **Comparing unbounded inputs.** [Shutter](FORWARD_LOOM_SHUTTER.md)
 compares two independently encoded counters. A fixed time word at one
@@ -84,8 +104,21 @@ compares regenerated counts one binary digit at a time. Equal counts
 loop forever. The first physical implementation compares the two
 counts directly. A separate [XOR station](COMPASS_BELL_XOR.md) checks
 any list of literal pairs. It resets on a miss and continues with
-the rest of the program intact. Seek a way to obtain those operands
-from each evolving queue in time for the next test.
+the rest of the program intact. On [any list of records](COMPASS_BELL_BATCH.md)
+the fixed pair reports a first mark at step j on tick 100j+1.
+All operand digits are preloaded. Seek a way to obtain these bits
+from each evolving queue in time for the next test. A [two-gate
+example](COMPASS_BELL_REUSE.md) uses the same recovered bit in a
+later comparison. The number of comparisons is fixed. All
+[256 ternary functions](COMPASS_BELL_TERNARY.md) now work at the same
+operand sites. A moving register carries one input and the result
+through an arbitrary preset number of turns before release.
+
+[Reflect](COMPASS_BELL_REFLECT.md) generalizes a single record to
+arbitrary sequences of data and separators. Its signed rank halves
+at each successful return. A two-cell detector handles the resulting
+nonregular language with two lengths prepared before the run.
+Different queues can still have the same pair of lengths.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -103,13 +136,64 @@ bits transferred to the Queue come from the ends of the input. The
 test still needs a way to qualify the next launch when the history
 cannot be inferred from the layout.
 
+[Switch](COMPASS_QUEUE_FLARE_SWITCH.md) gives Relay a stronger causal
+test. Inverting a single tap at the generated head suppresses every
+later alarm on the positive branch. The corresponding edit makes
+the infinite negative report. The same 17-bit guard works with
+arbitrary upper data, provided its time and alignment are prepared.
+A finite horizon for one such guard rules out simply waiting longer.
+
+[Port](COMPASS_QUEUE_FLARE_PORT.md) locates a two-input NOR inside
+each rejected wait on Switch. At the base alignment, replacing the
+upper suffix with one starting in 00 causes the first report 30 ticks
+later. Each other pair restores the entrance in one tick. This
+intervention tests the receiver. Connecting the two inputs to a
+live command with no prepared alignment is still open.
+
+[Valve](FORWARD_LOOM_VALVE.md) adds a physical closing signal to
+the original Relay. Two stationary alarms agree, 26 ticks apart.
+The receiver can miss repeatedly while retaining the updated state.
+In one diagnostic a former 352-tick delay becomes permanent silence.
+The closing time still comes from the input length. A general guard
+must allow late writes whose times are unknown at installation.
+
+A [two-cell register](FORWARD_LOOM_REGISTER.md) on the same line
+can reject a five-sample pulse and accept its next occurrence.
+The two outcomes occur on one orbit, three rounds apart. The update
+rule holds under arbitrary continuations. A source still has to
+supply the right pulses on every round.
+
 **A local Bell signal.** [Station](COMPASS_BELL_CREST_STATION.md)
 distinguishes two inputs with one varying site. A generated mark
 controls a stationary pair after 15 earlier raw pulses. Inverting
 a single cell at the mark reverses the answer in both directions.
 The state decoder uses a common external schedule for these bounded
-tapes. The physical pair needs no timetable. Extend to a family with
-unboundedly many possible first-mark times.
+tapes. The physical pair needs no timetable. [Crest Relay](COMPASS_BELL_CREST_RELAY.md)
+covers a separate unbounded family for the three commands 1, 1 and 01.
+At length 3n+1, one fixed layout permits n+1 different first-mark times
+and a productive silent tape. Each variable letter controls one raw
+site. The first anomaly in those letters determines the verdict.
+The fixed guard listens continuously. The external proof reader uses
+a distant clock marker to recover source states. Extend beyond the
+grammar of b01 blocks. A proved alias shows why this exact layout
+cannot cover every tape.
+
+**All inputs of one table.** [Ribbon](COMPASS_BELL_CREST_RIBBON.md)
+repairs the alias for the three-rule program 1, 1, 01. On every
+binary tape, site 17 carries the actual phase-one head at a live
+comparison. The five cells at 13 through 17 report 11101 on the
+first marked command. Four other cells report 29 ticks later.
+Either detector works alone. A separate external proof recovers
+the input and elapsed time from the full row. Two finite-state
+passes over the input suffice to prepare the needed pairs for
+this table. Find a way to generate those pairs during execution
+for a universal program.
+
+[Growth](COMPASS_BELL_CREST_GROWTH.md) extends the same detectors to
+an infinite family of tables. On silent runs a repeated triple can
+grow by any fixed number of copies every three commands. One changed
+input bit can lead to an arbitrarily late generated mark. The growth
+is repetitive. Seek independent data in the returning symbols.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly

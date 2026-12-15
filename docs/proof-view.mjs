@@ -29,7 +29,7 @@ function comparison(){
 }
 
 const demos={
-  tags:["qcycle&t=2140","Run the fixed alarm"],
+  tags:["brelay&t=2024","See a generated mark"],
   counters:["equity","Compare two counts"],
   memory:["shuttle&t=1459","Follow a stored result"],
   words:["stopcell&t=485","See a stop signal"],
