@@ -575,3 +575,5 @@ import Rule30.WatchHeadCanalCadenceAlarm
 import Rule30.CompassQueueFlareCascadePair
 import Rule30.CompassBellCrestGlimpseHead
 import Rule30.CompassBellApertureSevenPairCircuit
+import Rule30.WatchHeadCanalDirectLive
+import Rule30.HiddenTileSirenCode

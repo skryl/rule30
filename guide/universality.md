@@ -72,6 +72,15 @@ uses one selected generated symbol at different times on two tapes
 with a common control script. A fully general receiver must also
 handle an unknown number of such selections.
 
+[Direct](../WATCH_HEAD_CANAL_DIRECT.md) makes a generated bit
+necessary. In the program 1, 00, start on a single one. It appends
+one. At tick 98 that new bit reaches the marked command. Suppress
+just this cell and the first report at tick 3,378 disappears for
+good. On input zero the tape empties. Even though the same site is
+high at tick 98, it cannot trigger the detector. The two initial
+rows differ at just one site. The patch still prepares a single
+inspection time.
+
 ## Distance, collision and closure
 
 On [Bell's period-fifteen background](../COMPASS_BELL_SEVEN_EDGE.md)
@@ -145,6 +154,12 @@ After 28 commands a generated head triggers a five-cell signal.
 and the queue grows indefinitely in a repeating pattern. Both alarms
 stay silent on that input. The [proof](../COMPASS_BELL_CREST_GROWTH.md)
 uses this family’s regular structure.
+
+A [false alarm every fourteen ticks](../HIDDEN_TILE_SIREN.md)
+can persist after an arbitrary finite list of successful population
+comparisons. A short 13-site word appears indefinitely. The full
+171-site detector remains silent forever. Both situations use a
+single fixed pair of backgrounds across programs and inputs.
 
 ## Two ways to read a cyclic tag computation
 
