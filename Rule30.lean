@@ -1258,3 +1258,8 @@ import Rule30.QuickStopAperture
 import Rule30.QuickStopTripwireResult
 import Rule30.HiddenTileHollySwitch
 import Rule30.ForwardLoomForgeDriveResult
+import Rule30.QuickStopTripwireWindowResult
+import Rule30.QuickStopTandemResult
+import Rule30.CompassBellApertureSevenSoundPortStrideCode
+import Rule30.HiddenTileHollySerialMachine
+import Rule30.ForwardLoomBendWheelFilter
