@@ -1196,3 +1196,7 @@ import Rule30.CompassBellApertureSevenSoundPortLogic
 import Rule30.WatchHeadCanalSpindleResult
 import Rule30.HiddenTileIvyGapTrip
 import Rule30.HiddenTileIvyGapLanding
+import Rule30.WatchHeadCanalChimeResult
+import Rule30.HiddenTileIvyCurtain
+import Rule30.ForwardLoomOrchardResult
+import Rule30.QuickStopFreeLookQueue
