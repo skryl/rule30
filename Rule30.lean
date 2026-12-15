@@ -210,6 +210,11 @@ import Rule30.TwoExpandReceiver
 import Rule30.TwoFiveToffoliArithmetic
 import Rule30.CompassGrowthCounterRaceCancelWake
 import Rule30.TwoSixValveNativeDispatch
+import Rule30.DoubleRelayOrbitResult
+import Rule30.DoubleTapeSensorCounter
+import Rule30.TwoReachRegister
+import Rule30.TwoSixValveNativePriorityResult
+import Rule30.TwoExpandTail
 -- End noncyclic research
 
 import Rule30.Cascade

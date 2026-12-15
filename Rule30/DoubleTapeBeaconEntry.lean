@@ -16,14 +16,19 @@ def Incoming (x : Row) (t : Nat) (q : Bool) :=
 
 variable {x : Row} {t : Nat} {q : Bool}
 
-theorem Ready.profile (h : Ready x) (i : Int) (lo : -1328≤i) (hi : i<0) :
+theorem padded {y : Row} (h : LeftEq x (Loop.pad 83 y)) (i : Int)
+    (lo : -1328≤i) (hi : i<0) :
     x i=Direction.Cascade.profile 0 i := by
-  have f := (Loop.load.full (show LeftEq x (Loop.pad 83 _) from h.input)).1
+  have f := (Loop.load.full h).1
   have u := f (i+1328).toNat (by omega)
   rw [Loop.material,Rule30.Plan.Packed.pack_bit,decide_eq_true (by omega),Bool.true_and,
     show -↑(2*(8*83):Nat)+↑(i+1328).toNat=i by omega,
     show -16*↑(83:Nat)+↑(i+1328).toNat=i by omega] at u
   exact u
+
+theorem Ready.profile (h : Ready x) (i : Int) (lo : -1328≤i) (hi : i<0) :
+    x i=Direction.Cascade.profile 0 i :=
+  padded h.input i lo hi
 
 theorem mount.high (x : Row) (t u : Nat) (i : Int) (lo : -(t:Int)+u≤i) :
     run (mount x t) u i=run x u i := by
@@ -41,33 +46,46 @@ theorem Incoming.arrive (h : Incoming x t q) :
   · exact (mount.high _ _ _ _ (by omega)).trans h.1.2.2
   exact (mount.high _ _ _ _ (by omega)).trans h.1.2.1
 
-theorem Incoming.same (h : Incoming x t q) (i : Int) (lo : -(t:Int)-1328≤i) :
-    mount x t i=x i := by
-  have same (n : Nat) (le : n≤1328) : ∀ j : Int, -(t:Int)-n≤j → mount x t j=x j := by
+theorem Incoming.agree {y : Row} (h : Incoming x t q)
+    (high : ∀ j≥ -(t:Int), y j=x j)
+    (low : ∀ j : Int, -1328≤j → j<0 → run y t j=Direction.Cascade.profile 0 j)
+    (i : Int) (lo : -(t:Int)-1328≤i) : y i=x i := by
+  have same (n : Nat) (le : n≤1328) : ∀ j : Int, -(t:Int)-n≤j → y j=x j := by
     induction n with
-    | zero => exact fun j l => FromRay.high _ _ _ _ _ (by omega)
+    | zero => exact fun j l => high _ (by omega)
     | succ n ih =>
       intro j l
       by_cases e : -(t:Int)-n≤j
       · exact ih (by omega) j e
       apply Pulse.finite_unique (n:=t) (fun k _ _ => ih (by omega) k (by omega))
-      rw [frame,frame,h.arrive.1.profile _ (by omega) (by omega),h.1.1 _ (by omega)]
+      rw [frame,frame,low _ (by omega) (by omega),h.1.1 _ (by omega)]
   exact same 1328 (by decide) _ lo
+
+theorem Incoming.same (h : Incoming x t q) (i : Int) (lo : -(t:Int)-1328≤i) :
+    mount x t i=x i :=
+  h.agree (FromRay.high _ _ _ _) h.arrive.1.profile i lo
+
+theorem Incoming.excludes {y : Row} (h : Incoming x t q)
+    (same : ∀ i : Int, -(t:Int)-1328≤i → y i=x i) {u : Nat} (lt : u<t)
+    (trigger : ∀ j : Int, -33≤j → j<0 → run y u j=Direction.Cascade.profile 0 j) : False := by
+  apply h.2.2.1 (u+7) (by omega)
+  intro i hi
+  have eq : run x (u+7+i) (-17)=run y (u+7+i) (-17) := by
+    apply light_cone
+    intro j _ _
+    exact (same _ (by omega)).symm
+  rw [eq,←h.2.1 i hi,Nat.add_assoc,Nat.add_assoc,run_add _ u,run_add _ t]
+  apply light_cone
+  intro j _ _
+  exact (trigger j (by omega) (by omega)).trans (h.1.1 j (by omega)).symm
 
 theorem Incoming.early (h : Incoming x t q) {u : Nat} (lt : u<t) :
     ¬alarm.fires (run (mount x t) u) := by
   intro alarmed
-  apply h.2.2.1 (u+7) (by omega)
-  intro i hi
-  have eq : run x (u+7+i) (-17)=run (mount x t) (u+7+i) (-17) := by
-    apply light_cone
-    intro j _ _
-    exact (h.same _ (by omega)).symm
-  rw [eq,←h.2.1 i hi,Nat.add_assoc,Nat.add_assoc,run_add _ u,run_add _ t]
-  apply light_cone
+  apply h.excludes h.same lt
   intro j _ _
   exact (alarm.hit.mp alarmed j (by omega) (by omega)).trans
-    ((reference.ready.profile j (by omega) (by omega)).trans (h.1.1 j (by omega)).symm)
+    (reference.ready.profile j (by omega) (by omega))
 
 theorem Incoming.detect (h : Incoming x t q) (u : Nat) :
     alarm.fires (run (mount x t) u) ↔ t≤u ∧ period ∣ (u-t) ∧ q=true := by

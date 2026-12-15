@@ -71,11 +71,15 @@ private theorem darkEast (i : Int)
     rw [show i+↑(n+1:Nat)=i+n+1 by omega]
     exact ⟨(ih t).2,by simpa using b⟩
 
-theorem Ready.varies (h : Ready x) (a : ∀ t, watch x t=watch x 0) : False := by
+theorem watch.varies (g : x 1=true) {u : Nat} (d : watch x u=(false,false))
+    (a : ∀ t, watch x t=watch x 0) : False := by
   have z (t : Nat) : run x t (-14000)=false ∧ run x t (-13999)=false := by
-    have e := (a t).trans ((a 1314).symm.trans h.dark)
+    have e := (a t).trans ((a u).symm.trans d)
     exact ⟨congrArg Prod.fst e,congrArg Prod.snd e⟩
   have r : x 1=false := (darkEast (x:=x) (-14000) z 14001 0).1
-  exact Bool.false_ne_true (r.symm.trans h.2)
+  exact Bool.false_ne_true (r.symm.trans g)
+
+theorem Ready.varies (h : Ready x) (a : ∀ t, watch x t=watch x 0) : False :=
+  watch.varies h.2 h.dark a
 
 end Rule30.Rotor.Front.Pair.Compass.DoubleTape.Receiver.Wave.Dispatch.Beacon

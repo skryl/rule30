@@ -10,13 +10,14 @@ set_option maxRecDepth 4096 in
 private theorem trial : ∀ d : Fin 303, 2≤d.val → period%d.val≠0 := by
   decide +kernel
 
-private theorem factor {d : Nat} (p : d ∣ period) : d=1 ∨ d=period := by
+private theorem factor {period d : Nat} (a : 0<period) (lt : period<303*303)
+    (check : ∀ i : Fin 303, 2≤i.val → period%i.val≠0)
+    (p : d ∣ period) : d=1 ∨ d=period := by
   have big (n : Nat) (lo : 2≤n) (e : n ∣ period) : 303≤n := by
     by_cases lt : n<303
-    · exact False.elim (trial ⟨n,lt⟩ lo (Nat.dvd_iff_mod_eq_zero.mp e))
+    · exact False.elim (check ⟨n,lt⟩ lo (Nat.dvd_iff_mod_eq_zero.mp e))
     omega
   obtain ⟨k,e⟩ := p
-  have a : 0<period := by decide
   by_cases d1 : d≤1
   · left
     cases d with
@@ -30,8 +31,7 @@ private theorem factor {d : Nat} (p : d ∣ period) : d=1 ∨ d=period := by
   have r := Nat.mul_le_mul (big d (by omega) ⟨k,e⟩)
     (big k (by omega) ⟨d,e.trans (Nat.mul_comm _ _)⟩)
   rw [←e] at r
-  unfold period at r
-  omega
+  exact False.elim (Nat.not_lt_of_ge r lt)
 
 private def repeats (f : Nat → Bool × Bool) (d : Nat) := ∀ i, f (i+d)=f i
 
@@ -52,22 +52,31 @@ private theorem common {f : Nat → Bool × Bool} {d k : Nat} (a : repeats f d) 
     intro i
     rw [←repetitions a (k/d) (i+k%d),Nat.add_assoc,Nat.mod_add_div,b]
 
-theorem Ready.phase {x : Row} (h : Ready x) {t : Nat}
+theorem watch.phase {x : Row} {t period : Nat}
+    (pos : 0<period) (lt : period<303*303)
+    (check : ∀ i : Fin 303, 2≤i.val → period%i.val≠0)
+    (rotate : ∀ u, watch x u=watch x (u%period))
+    (clock : ∀ u, watch x (u+period)=watch x u)
+    (changes : (∀ u, watch x u=watch x 0) → False)
     (matchTurn : ∀ u, u<period → watch x (t+u)=watch x u) : period ∣ t := by
   have all : repeats (watch x) t := by
     intro i
-    rw [h.rotate h (i+t),h.rotate h i,←matchTurn (i%period) (Nat.mod_lt _ (by decide))]
-    rw [h.rotate h (t+i%period),Nat.add_comm i t,Nat.add_mod t (i%period),
+    rw [rotate (i+t),rotate i,←matchTurn (i%period) (Nat.mod_lt _ pos)]
+    rw [rotate (t+i%period),Nat.add_comm i t,Nat.add_mod t (i%period),
       Nat.mod_mod,←Nat.add_mod]
-  have s := common all (show repeats (watch x) period from h.periodic)
-  rcases factor (Nat.gcd_dvd_right t period) with r|r
+  have s := common all (show repeats (watch x) period from clock)
+  rcases factor pos lt check (Nat.gcd_dvd_right t period) with r|r
   · rw [r] at s
     apply False.elim
-    apply h.varies
+    apply changes
     intro n
     induction n with
     | zero => rfl
     | succ n ih => exact (s n).trans ih
   exact Nat.gcd_eq_right_iff_dvd.mp r
+
+theorem Ready.phase {x : Row} (h : Ready x) {t : Nat}
+    (matchTurn : ∀ u, u<period → watch x (t+u)=watch x u) : period ∣ t :=
+  watch.phase (by decide) (by decide) trial (h.rotate h) h.periodic h.varies matchTurn
 
 end Rule30.Rotor.Front.Pair.Compass.DoubleTape.Receiver.Wave.Dispatch.Beacon

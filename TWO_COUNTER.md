@@ -92,12 +92,17 @@ tests one literal per pair of commands and retains any success at a
 single raw site of the moving packet. The installed row still depends
 on H. [A recurring detector](DOUBLE_TAPE_BEACON.md) reissues a
 positive answer every 91,639 ticks and is silent on all other ticks.
+[A sensor](DOUBLE_TAPE_SENSOR.md) can sample eight cells from the
+running orbit before each later signal and retire a positive answer.
 
 [Disjoint midpoint programs](TWO_REACH.md) exploit deterministic
 execution. On a two-label, two-step example they reduce the command
 count from 27,801,648,795 to 11,341. [Sparse command sites](TWO_FEEDBACK_SERIAL.md)
 also allow one orbit to answer every horizon for any input. The latter
 requires an infinite input-dependent left tape and a moving sampler.
+
+[An addressed branch](TWO_REACH_REGISTER.md) carries a two-bit program
+counter between rounds and uses it to select among four physical tests.
 
 ## Arithmetic and feedback on one orbit
 
@@ -106,6 +111,8 @@ requires an infinite input-dependent left tape and a moving sampler.
   use the same ten cells for all three operations.
   [Two restorations](DOUBLE_RELAY_RESTORE.md) let one X register
   survive two DECJZ tests before selecting one of two Y operations.
+  [Repeated tests](DOUBLE_RELAY_ORBIT.md) reach arbitrarily distant
+  digits in a growing phase register.
   [A 14-tick switch](TWO_FIVE_TOFFOLI.md) also lets a physical
   borrow control the following operand on a stationary loop.
 * [A variable delay](TWO_FIVE_RESUME.md) can return to a common
@@ -166,7 +173,9 @@ requires an infinite input-dependent left tape and a moving sampler.
 A nearest-neighbor reference automaton has one stationary controller,
 one mirror and one pulse. Three possible return speeds suffice for
 arbitrary two-counter tables. The input has two occupied sites.
-Translating this sparse dynamics into Rule 30 remains open.
+[Programmed Rule 30 routes](TWO_EXPAND_FLIGHT.md) now transport
+one bit at all three required rates. Choosing the return route
+during a running simulation remains open.
 
 [Four arithmetic instructions suffice](TWO_QUOTIENT.md). Encoding the
 two counters in the exponents of 2 and 3 gives a single positive
@@ -181,6 +190,9 @@ known. A finite transducer puts each new label on the diagonal.
 [On the stored DECY loop](TWO_SIX_VALVE_NATIVE.md), a raw cell three
 ticks after loading selects the first command and affects a later
 joint-zero test.
+[A three-way selector](TWO_SIX_VALVE_NATIVE_PRIORITY.md) uses
+the same launch for a first pass that decrements Y, decrements X
+or halts.
 A direct implementation by exact suffix returns of the Rule 30
 diagonal scan has a proved capacity limit.
 

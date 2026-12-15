@@ -93,6 +93,7 @@ or arithmetic register is available to the local transition.
 prove the exact next pulse, every intervening quiet tick and the
 unbounded source halting equivalence. `Line.input` transfers a
 hypothetical fixed-detector Rule 30 simulation from the two-site
-input. The moving mirror and repeatable speed selection still need
-a Rule 30 implementation. The distances grow exponentially in both
+input. [Programmed flights](TWO_EXPAND_FLIGHT.md) realize the three
+rates in Rule 30 with a slower outbound register. Repeatable speed
+selection by a live controller remains open. The distances grow exponentially in both
 the initial exponents and the number of events.
