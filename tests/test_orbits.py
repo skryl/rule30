@@ -64,6 +64,21 @@ class Orbits(unittest.TestCase):
         self.assertEqual(first(Row("0"), "1", 6, flip=(2, 0))[1], 3)
         self.assertIsNone(first(Row("0"), "1", 2, flip=(2, 0))[1])
 
+    def test_column_scan(self):
+        row = Row("0110110110110010", -3, "1101", "10010")
+        for end, n in ((0, 1), (0, 64), (15, 16), (63, 64), (64, 63), (512, 64)):
+            for edits in ([], [(0, -7)], [(0, 800)], [(5, -8), (7, 0), (7, 0), (0, -7)]):
+                raw = "".join(observe(row, [(t, -7, 1) for t in range(end+1)], flips=edits))
+                for target in (raw[-n:], "0"*n, "1"*n):
+                    expected = raw.index(target)+len(target)-1 if target in raw else None
+                    for backend in ("auto", "scalar", "python"):
+                        _, t = first(row, target, end, backend, site=-7, flips=edits, vertical=True)
+                        self.assertEqual(t, expected, (backend, target, end, edits))
+        for backend in ("auto", "python"):
+            self.assertIsNone(first(Row("0"), "00", 0, backend, vertical=True)[1])
+            self.assertEqual(first(Row("0"), "00", 1, backend, vertical=True)[1], 1)
+            self.assertEqual(first(Row("0"), "01", 1, backend, vertical=True, flip=(0, 0))[1], 1)
+
     def test_bad_scan(self):
         for word, stop in (("", 1), ("0"*65, 4), ("1", -1), ("x", 0)):
             with self.assertRaises(ValueError):

@@ -20,6 +20,27 @@ A halting source state may incur a finite reporting delay.
 [read back a binary input at the same site](https://rule30.computer/#circuits?demo=counters&mode=fixed&x=3&y=1&t=585),
 or [browse the checked results](https://rule30.computer/#proof?route=counters).
 
+## Two inputs and a physical branch
+
+[One 32-label table](DOUBLE_RELAY_FRAME_PAIR.md) takes every pair
+of ordinary natural inputs. A mode from X meets two Y bits in a
+single remainder operation. The stationary halt condition is
+(X mod 2) XOR the parity of the ones in Y. On the same rows,
+[a 40-label table](DOUBLE_RELAY_SLOPE.md) lets the mode enable a
+second INCY and two extra DECY instructions. A single sign change
+can alter the size of each of arbitrarily many later transfers.
+
+[The ternary program](COMPASS_GROWTH_COUNTER_RACE_GRID.md) gives
+a separate nonregular comparison on independent grids. A reader
+follows repeated division on a single incoming wave. The detector
+compares arrival times chosen by the encoder. It does not receive
+the final remainder directly.
+
+[A two-register interface](DOUBLE_TAPE_PROBE_DUO.md) supports
+arbitrary instruction tables on one unedited orbit. An external
+controller chooses the sampling dates and tracks the instruction
+label. Closing this control loop within Rule 30 remains open.
+
 ## Reading and changing the live registers
 
 [Four sites](DOUBLE_RELAY_PULSE.md) identify the next digit at its
@@ -46,6 +67,19 @@ and at most one changed cell per operation.
 uses a single incoming wave. Each pass encounters the wave again.
 No quotient digits or list of pass lengths are encoded. For X = 0
 these inputs all halt, with Y controlling the number of passes.
+
+[Two adder outputs](DOUBLE_TAPE_PENT_SAVED.md) become the next
+pair of live operands every 8,245 ticks. In a separate
+[arbitrary-width circuit](DOUBLE_TAPE_PENT_SERIAL_ADD.md), the
+physical bits of X + 1 feed a second adder. The resulting carry
+tests X ≥ Y using complemented Y. [Packing twelve literals](DOUBLE_TAPE_PENT_PARCEL.md)
+per full pass speeds up bounded queries. An unbounded query stream
+still requires an infinite input program.
+
+[Five cells or six samples at one site](DOUBLE_TAPE_REMOTE_BEAT.md)
+replace the 64-cell receiver on the same finite rewrite inputs.
+The first small reports precede the original one by 40 and 31 ticks,
+respectively. Both sizes are minimal for their specified windows.
 
 ## Two independent input halves and one fixed detector
 

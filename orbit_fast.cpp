@@ -128,10 +128,11 @@ int main(int argc, char **argv) try {
     std::cin.tie(nullptr);
     if (argc == 4 && (std::string(argv[2]) == "--west" || std::string(argv[2]) == "--west-driven"))
         return rewind_strip(argv[1],natural(argv[3]),std::string(argv[2]) == "--west-driven");
-    bool scan = argc >= 4 && std::string(argv[2]) == "--first";
+    const bool temporal = argc >= 4 && std::string(argv[2]) == "--column";
+    const bool scan = temporal || (argc >= 4 && std::string(argv[2]) == "--first");
     int pos_arg = scan ? 4 : 2;
     if (argc < pos_arg || (argc-pos_arg)%3 != 0)
-        throw std::invalid_argument("usage: orbit_fast backend [--first word] [--flip tick ray]... or backend (--west|--west-driven) width");
+        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word] [--flip tick ray]... or backend (--west|--west-driven) width");
     struct Edit { U tick, ray; };
     std::vector<Edit> changes;
     for (int i = pos_arg; i < argc; i += 3) {
@@ -168,15 +169,23 @@ int main(int argc, char **argv) try {
     if (scan) {
         std::string target = argv[3];
         U n = target.size();
-        if (n == 0 || n > 64 || n > width || (width-n)%2 ||
+        const U span = temporal ? 1 : n;
+        if (n == 0 || n > 64 || span > width || (width-span)%2 ||
                 target.find_first_not_of("01") != std::string::npos)
             throw std::invalid_argument("expected 1 to 64 bits and an exact stationary cone");
         U mask = none >> (64-n), wanted = 0;
         for (U i = 0; i < n; ++i) wanted |= U(target[i]-'0') << i;
-        for (U j = (width-n)/2;; --j) {
+        U history = 0;
+        for (U j = (width-span)/2;; --j) {
             U field = row[j/64] >> (j%64);
-            if (j%64) field |= row[j/64+1] << (64-j%64);
-            if ((field & mask) == wanted) {
+            if (temporal) {
+                // The oldest real sample is bit zero once n samples exist.
+                history = (history >> 1) | ((field & 1) << (n-1));
+                field = history;
+            } else if (j%64) {
+                field |= row[j/64+1] << (64-j%64);
+            }
+            if ((!temporal || time+1 >= n) && (field & mask) == wanted) {
                 std::cout << time << '\n';
                 return 0;
             }

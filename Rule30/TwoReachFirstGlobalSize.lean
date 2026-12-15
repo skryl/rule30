@@ -11,12 +11,12 @@ def total (d : Nat) : Nat → Nat
   | 0 => 0
   | n+1 => total d n+bill d n
 
-private theorem step_total (t n : Nat) :
-    total t n+(Unique.choose (List.range n) (table t) .a).length≤total (t+1) n := by
+theorem step_total (cycle : Barrington.Cycle) (t n : Nat) :
+    total t n+(Unique.choose (List.range n) (table t) cycle).length≤total (t+1) n := by
   induction n with
   | zero => simp [total,Unique.choose]
   | succ n ih =>
-    have b := bill_step t n
+    have b := bill_step_cycle cycle t n
     unfold Unique.choose at *
     rw [List.range_succ,List.flatMap_append,List.length_append,List.flatMap_cons,
       List.flatMap_nil,List.append_nil,total,total]
@@ -40,12 +40,12 @@ theorem used (t : Nat) : Flow.count stages t≤total (t+1) (t+1)+2*(t+1) := by
   unfold Flow.count
   induction t with
   | zero =>
-    have g := step_total 0 1
+    have g := step_total .a 0 1
     rw [Flow.series,List.length_append,show (Flow.mark (α:=Barrington.Uniform.Atom)).length=2 by rfl]
     change (Unique.choose (List.range 1) (table 0) .a).length+2≤total (0+1) 1+2
     omega
   | succ t ih =>
-    have g := step_total (t+1) (t+1+1)
+    have g := step_total .a (t+1) (t+1+1)
     rw [total] at g
     rw [Flow.series,List.length_append,List.length_append,
       show (Flow.mark (α:=Barrington.Uniform.Atom)).length=2 by rfl]

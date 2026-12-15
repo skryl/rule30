@@ -331,6 +331,15 @@ import Rule30.CompassGrowthCounterRaceReboundResult
 import Rule30.DoubleRelayPulseSerialFrame
 import Rule30.DoubleTapePentFrontEdit
 import Rule30.DoubleTapeProbeMirrorBudget
+import Rule30.CompassGrowthCounterRaceGridResult
+import Rule30.DoubleRelayFramePairContact
+import Rule30.DoubleTapePentParcelPair
+import Rule30.DoubleTapePentParcelLocal
+import Rule30.DoubleTapePentSavedFeedback
+import Rule30.DoubleTapePentSerialAddAlarm
+import Rule30.DoubleTapeProbeDuoPassRun
+import Rule30.DoubleTapeRemoteBeatChange
+import Rule30.DoubleRelaySlopeChain
 -- End noncyclic research
 
 import Rule30.Cascade

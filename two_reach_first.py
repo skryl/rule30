@@ -103,8 +103,8 @@ def release(m, h):
     return (h+1)*stride(m)
 
 
-def global_pins(t):
-    """All dimensions at zero-based global stage t, skipping provably idle sizes."""
+def global_script(t, cycle=0):
+    """All dimensions at zero-based global stage t, without delimiter pins."""
     if t < 0:
         raise ValueError("negative stage")
     n = 0
@@ -115,8 +115,13 @@ def global_pins(t):
                 entry = "atom", ("entry", n, q)
                 for checks in batch(n+1, q, index-1):
                     lifted = term(("input", n, a) for a in checks)
-                    yield from barrington.script(("both", entry, lifted))
+                    yield from barrington.script(("both", entry, lifted), cycle=cycle)
         n += 1
+
+
+def global_pins(t):
+    """The default cycle followed by two high delimiter pins."""
+    yield from global_script(t)
     yield 1
     yield 1
 

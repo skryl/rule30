@@ -96,30 +96,38 @@ def rewind(commands, terminal, width, backend="auto", *, drive_east=False):
     return cells.decode("ascii")
 
 
-def first(row, word, through, backend="auto", *, site=0, flip=None, flips=()):
+def first(row, word, through, backend="auto", *, site=0, flip=None, flips=(), vertical=False):
     """Check a stationary detector every tick from 0 through the given time.
 
+    With vertical=True, match consecutive readings of one cell, oldest
+    first, and return the tick of the final bit. The default reads a
+    simultaneous spatial word beginning at site.
     The initial cone fixes the stopping tick. Diagnostic changes via
     flip=(tick, site) or flips=[...] are applied after checking that
     tick. An absent match in this finite interval is returned as None.
     """
     if not 1 <= len(word) <= 64 or set(word) - {"0", "1"} or through < 0:
         raise ValueError("expected one to 64 bits and a nonnegative horizon")
+    span = 1 if vertical else len(word)
     left = site-through
     changes = [(t, x) for t, x in _changes(flip, flips, through)
-               if left <= x-t and x+t < site+len(word)+through]
+               if left <= x-t and x+t < site+span+through]
     if backend == "python" or (backend == "auto" and not EXE.is_file()):
         from channel import observe
-        windows = [(t, site, len(word)) for t in range(through+1)]
-        return "python", next((i for i, v in enumerate(observe(row, windows, flips=changes))
-                               if v == word), None)
-    bits = cone(row, left, site+len(word)+through)
-    args = [EXE, backend, "--first", word]
+        windows = [(t, site, span) for t in range(through+1)]
+        history = ""
+        for i, v in enumerate(observe(row, windows, flips=changes)):
+            history = (history+v)[-len(word):] if vertical else v
+            if history == word:
+                return "python", i
+        return "python", None
+    bits = cone(row, left, site+span+through)
+    args = [EXE, backend, "--column" if vertical else "--first", word]
     for tick, x in changes:
         args.extend(("--flip", str(tick), str(x-tick-left)))
     proc = run(args, input=bits+"\n", text=True, capture_output=True, check=True)
     name, output = proc.stdout.splitlines()
     t = int(output)
-    if t < -1 or t > through:
+    if t < -1 or t > through or (vertical and 0 <= t < len(word)-1):
         raise RuntimeError("invalid first hit from orbit_fast")
     return name, None if t == -1 else t

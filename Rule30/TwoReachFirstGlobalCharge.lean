@@ -46,13 +46,13 @@ private theorem gate_bound {q : Label n} {w : Path n} {h : Nat} (u : w∈Pool.po
   unfold gateCost unit clause
   omega
 
-private theorem group_bound (n h : Nat) (q : Label n) (ws : List (Path n))
+private theorem group_bound (cycle : Cycle) (n h : Nat) (q : Label n) (ws : List (Path n))
     (u : ∀ w∈ws, w∈Pool.pool q h) :
-    (Unique.choose ws (clause n q) .a).length≤ws.length*gateCost n := by
+    (Unique.choose ws (clause n q) cycle).length≤ws.length*gateCost n := by
   induction ws with
   | nil => simp [Unique.choose]
   | cons w ws ih =>
-    have e := gate_bound (u w List.mem_cons_self) .a
+    have e := gate_bound (u w List.mem_cons_self) cycle
     have z := ih (fun i g => u i (List.mem_cons_of_mem w g))
     unfold Unique.choose at *
     rw [List.flatMap_cons,List.length_append,List.length_cons,Nat.succ_mul]
@@ -81,24 +81,28 @@ private theorem prior_bound (q : Label n) (i : Nat) :
 
 def charge (d : Nat) (q : Label n) := (prior q (seen d n)).length*gateCost n
 
-theorem charge_step (t n : Nat) (q : Label n) :
-    charge t q+(group t n q .a).length≤charge (t+1) q := by
+theorem charge_step_cycle (cycle : Cycle) (t n : Nat) (q : Label n) :
+    charge t q+(group t n q cycle).length≤charge (t+1) q := by
   rw [charge,charge,group,batchAt,seen_step]
   split
   · rw [prior_step,List.length_append,Nat.add_mul]
-    exact Nat.add_le_add_left (group_bound n (seen t n) q _ fun _ e => (member e).2.1) _
+    exact Nat.add_le_add_left (group_bound cycle n (seen t n) q _ fun _ e => (member e).2.1) _
   simp [Unique.choose]
+
+theorem charge_step (t n : Nat) (q : Label n) :
+    charge t q+(group t n q .a).length≤charge (t+1) q :=
+  charge_step_cycle .a t n q
 
 def ledger (d : Nat) : List (Label n) → Nat
   | [] => 0
   | q::qs => charge d q+ledger d qs
 
-private theorem ledger_step (t n : Nat) (qs : List (Label n)) :
-    ledger t qs+(Unique.choose qs (group t n) .a).length≤ledger (t+1) qs := by
+private theorem ledger_step (cycle : Cycle) (t n : Nat) (qs : List (Label n)) :
+    ledger t qs+(Unique.choose qs (group t n) cycle).length≤ledger (t+1) qs := by
   induction qs with
   | nil => simp [ledger,Unique.choose]
   | cons q qs ih =>
-    have u := charge_step t n q
+    have u := charge_step_cycle cycle t n q
     unfold Unique.choose at *
     rw [ledger,ledger,List.flatMap_cons,List.length_append]
     omega
@@ -113,8 +117,12 @@ private theorem ledger_bound (d n : Nat) (qs : List (Label n)) :
 
 def bill (d n : Nat) := ledger d (Paths.labels n)
 
+theorem bill_step_cycle (cycle : Cycle) (t n : Nat) :
+    bill t n+(table t n cycle).length≤bill (t+1) n :=
+  ledger_step cycle t n _
+
 theorem bill_step (t n : Nat) : bill t n+(table t n .a).length≤bill (t+1) n :=
-  ledger_step t n _
+  bill_step_cycle .a t n
 
 theorem bill_bound (d n : Nat) : 2^(n+1)*bill d n≤d*d := by
   have g := ledger_bound d n (Paths.labels n)
