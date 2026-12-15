@@ -5155,6 +5155,67 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.stops
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.grows
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.faithful
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.generated
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.readback
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.only
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.quiet
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.emitted
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.emptyAfter
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.history
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.intervention
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Tag.delayed
+#print axioms TagRelay.Socket.launch
+#print axioms TagRelay.Socket.flip
+#print axioms TagRelay.Inputs.raw
+#print axioms TagRelay.Inputs.gate
+#print axioms TagRelay.Inputs.launch
+#print axioms TagRelay.Track.append
+#print axioms TagRelay.Track.vertical
+#print axioms TagRelay.Track.column
+#print axioms TagRelay.clock.periodic
+#print axioms TagRelay.Inputs.track
+#print axioms TagRelay.Inputs.live
+#print axioms TagRelay.Inputs.first
+#print axioms TagRelay.experiment
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.shield
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.early
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.output
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Answer.late
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.exceptional
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.later_sample
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.compare
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.break_iff
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.all_ticks
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.tested
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Clean.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Checked.view
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Checked.pass
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Checked.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.same
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Answer.same
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.formed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Slot.accept
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Slot.answer
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Ready.causal
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Open.feedback
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Open.rearm
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Open.source_flip
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Open.slot_flip
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Alarm.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Alarm.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Alarm.first
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Alarm.At.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Alarm.At.first
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Intake.Alarm.control
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

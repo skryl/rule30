@@ -354,6 +354,10 @@ import Rule30.DoubleTapeProbeBeamCost
 import Rule30.TwoFeedbackOctGate
 import Rule30.TwoNineDebit
 import Rule30.CompassGrowthCounterRaceImpulseResult
+import Rule30.DoubleTapePentTagEdit
+import Rule30.TagRelayInstall
+import Rule30.DoubleTapePentColumnAgreement
+import Rule30.DoubleTapePentRadixIntakeAlarm
 -- End noncyclic research
 
 import Rule30.Cascade
