@@ -21,7 +21,7 @@ the target and provides a two-page directory.
 | Memory and writes | `memory.tex`, `rewrites.tex`, `routing.tex`, `decisions.tex`, `select.tex` |
 | Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex`, `branches.tex`, `transfers.tex`, `comparisons.tex`, `equality.tex`, `walk24.tex` |
 | Growing storage | `growth.tex`, `access.tex`, `wordcycle.tex`, `expansion.tex`, `watched.tex`, `deadline.tex`, `stations.tex`, `pulse.tex`, `pairread.tex`, `feedback14.tex`, `slots.tex`, `tide.tex` |
-| Scans and transformations | `scans.tex`, `links.tex`, `observation.tex`, `bounds.tex`, `sweeps.tex`, `tagqueue.tex`, `alarms.tex`, `flags.tex`, `detection.tex`, `trials.tex` |
+| Scans and transformations | `scans.tex`, `links.tex`, `observation.tex`, `bounds.tex`, `sweeps.tex`, `tagqueue.tex`, `alarms.tex`, `flags.tex`, `detection.tex`, `trials.tex`, `oscillators.tex` |
 | Five routes and shared proof obligations | `paths.tex` |
 
 Each chapter starts a page. A chapter ID links its entry in the guide to
@@ -44,6 +44,9 @@ The Seed comparison reconstructs both detector histories from the
 common Lean strip, checks the two first contacts and draws the last
 ten rows of each window.
 The single-site example checks all 486 readings for each input.
+The oscillator chapters draw two pairs of 13-cell windows on consecutive
+ticks. The generator checks both eleven-tick blocks on each central
+column and the first disagreement in each ordinary and edited run.
 To check the finished PDF's outline, internal links,
 page numbers and source paths locally, install PyMuPDF and run
 `python3 paper/check_pdf.py` from a checkout containing the pinned revision.

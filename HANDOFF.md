@@ -37,6 +37,33 @@ after the full proof succeeds.
 
 ## Current experiments
 
+The [oscillator chapters](https://rule30.computer/rule30-computer.pdf#page=167)
+separate exhaustion, a marked 1, and a change caused by a particular
+physical read. The leading open test is a generated mark after
+arbitrarily many genuine misses, without a prepared command horizon.
+
+* [Binary](QUICK_STOP_BINARY.md) reaches the third visit to slot zero.
+  On `0001` and `0100`, either the writer or the generated head is
+  individually necessary. [Shelf](QUICK_STOP_SHELF.md) also handles an
+  unbounded suffix but a triple miss locks the oscillator. No change
+  east of site 464 can then supply a late hit. The [live port](QUICK_STOP_FREE.md)
+  admits a one-cell trigger after any wait in a separate edited run.
+  [Chord](QUICK_STOP_CHORD.md) has 67 distinct unedited first-hit dates.
+* [Octet](WATCH_HEAD_CANAL_OCTET.md) keeps all comparison sites and timing
+  fixed per length. A high decoy can survive until an unknown comparison
+  rejects it. [Transfer](COMPASS_BELL_SEVEN_SOUND_TRANSFER.md) gives a
+  nonregular promise with arbitrarily many productive negative companions
+  at one candidate date. Both still have a planned candidate.
+* [Ear](QUICK_CHIME.md) reports each genuine Chime contact using 277
+  samples at one stationary site. Its optimality is for the stated
+  signal model. [Choral](TEMPO_FIELD_CARRY_CHORAL.md) breaks 101 ticks
+  after the joint high but 746 sites away. Do not attribute that first
+  loss to the later tap. Test causality separately.
+* [Quartet](FORWARD_LOOM_QUARTET.md) and [Echo](FORWARD_LOOM_ECHO.md)
+  allow arbitrarily late restarts of a Flare listener. Quartet needs
+  four simultaneous samples, Echo two adjacent columns. Single-column
+  detection of the first event at site 2 remains the simplest test.
+
 **Highest priority is the oscillator.** Keep the observer at an absolute
 site on every tick. The [Pocket demo](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69592)
 uses the [actual empty test](FORWARD_LOOM_POCKET.md) and has a matching

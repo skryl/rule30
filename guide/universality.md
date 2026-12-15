@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 167](https://rule30.computer/rule30-computer.pdf#page=167) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 172](https://rule30.computer/rule30-computer.pdf#page=172) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -11,6 +11,22 @@ somewhere in a row, a time word at some cell, or a marker at a
 prescribed site would suffice.
 
 ## See the difference
+
+The [oscillator experiments](https://rule30.computer/rule30-computer.pdf#page=167)
+keep the listener at an absolute site throughout a run. Each tests
+a different part of the problem.
+
+| What to try | What it establishes |
+| --- | --- |
+| [Wait for exhaustion](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69592) | On `10` site 2 misses a beat. On `11` the queue writes forever and that column keeps time forever. [Four sites](../FORWARD_LOOM_QUARTET.md) also allow a late start. |
+| [Follow the third visit](https://rule30.computer/#circuits?demo=growth&mode=qbinary&t=157) | Slot 0 misses twice. A newly written 1 returns. On `0001` flipping either the write or the head cancels every future report. [Thirteen inputs](../QUICK_STOP_BINARY.md) are covered. |
+| [Trigger a live port](https://rule30.computer/#circuits?demo=growth&mode=qfree&word=LIVE%2F123&t=1353) | One diagnostic edit at a chosen trial causes a signal. This shows indefinite sensitivity to intervention. [An ordinary board](../QUICK_STOP_CHORD.md) gives a finite set of 67 choices at initialization. |
+
+[An arbitrarily long suffix](../QUICK_STOP_SHELF.md) can sustain an
+infinite computation while the output is already settled. Three
+initial misses in that layout protect the clock from any initial
+change beyond site 464. The challenge is to keep the detector
+responsive to marks generated later in the same computation.
 
 The [external reader](https://rule30.computer/#circuits?demo=growth&mode=qreader&t=2305)
 uses a single counter. After reading one symbol, it has loaded
@@ -444,8 +460,8 @@ a four-rule queue empties or grows forever.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=168).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=170)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=173).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=175)
 would settle the question. These are our current priorities, based on
 which parts of a proof already work together in a single run. Each
 link in the first column opens the Lean results for that approach.

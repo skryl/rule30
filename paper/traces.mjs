@@ -611,3 +611,41 @@ function trialPair(key,n,h,panels) {
       mark:(t,j)=>t===9&&j>=6&&j<10?"d":""};
   }));
 }
+
+// A pair of actual space-time windows for each oscillator. Time goes
+// down and both windows use the same sites and absolute tick labels.
+function clockPair(file,mode,site,date,rows){
+  const fig=["\\begin{tikzpicture}[x=1mm,y=-1mm]"];
+  for(const [i,[word,flip,title,expected]] of rows.entries()){
+    const s=storageRun(null,{mode,word,flip}),col=s.signal.column;
+    const trace=col.bits.slice(date-21,date+1).join("");
+    assert.equal(trace,expected);
+    assert.equal(col.first,expected[10]===expected[21]?null:date);
+    assert.equal(col.site??2,site);
+    const base=1+i*80;
+    fig.push("\\node[font=\\small\\bfseries,text=navy,anchor=west] at ("+base+",0) {"+title+"};");
+    for(let j=0;j<11;j++){
+      const t=date-10+j,x=base+18,y=5+j*3.85;
+      fig.push("\\node[font=\\scriptsize\\ttfamily,text=ink,anchor=east] at ("+(x-1)+","+(y+1.7)+") {"+t+"};");
+      for(let k=-6;k<=6;k++){
+        const bit=s.cell(t,site+k);
+        const shade=k?(bit?"on":"off"):(j===10?"d":"p")+(bit?"On":"Off");
+        fig.push("\\fill["+shade+"] ("+(x+4.25*(k+6))+","+y+") rectangle +(3.93,3.54);");
+        if(!k){
+          assert.equal(bit,col.bits[t]);
+          fig.push("\\node[font=\\scriptsize\\ttfamily,text="+(bit?"navy":"white")+"] at ("+(x+27.45)+","+(y+1.74)+") {"+bit+"};");
+        }
+      }
+    }
+  }
+  fig.push("\\end{tikzpicture}");
+  out(file,fig);
+}
+clockPair("empty-trace","qpocket",2,69592,[
+  ["10",false,"10 / Queue exhausted","1111011110111110111100"],
+  ["11",false,"11 / Writes continue","1111011110111110111101"]
+]);
+clockPair("third-trace","qbinary",3,1319,[
+  ["0001",false,"0001 / Ordinary run","1010111110010101111101"],
+  ["0001",true,"0001 / Edit at tick 157","1010111110010101111100"]
+]);

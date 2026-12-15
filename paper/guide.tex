@@ -11,7 +11,7 @@
 \sectiontitle{What works now}
 One register runs all 16 Boolean gates. A second runs \readat{dfa}{any four-state automaton}. Other layouts evaluate Boolean formulas, compare unbounded lengths and use a written bit as a memory address.
 
-A reader can follow \readat{tagqueue}{any cyclic tag program} if it tracks moving addresses. On short inputs, \readat{threepins}{three cells} load a program and tape whose generated mark triggers a stationary alarm. Can one alarm cover a universal program on all inputs?
+A reader can follow \readat{tagqueue}{any cyclic tag program} by tracking moving addresses. On some programs, one fixed cell \readat{emptyclock}{keeps time forever} or \readat{thirdclock}{signals a generated mark}. Can a local alarm cover a universal program on every input?
 
 \sectiontitle{Where to start}
 For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
@@ -159,7 +159,7 @@ Each page links to a proof, derivation or replay. Search programs find candidate
 See the \readat{guide}{first page} for programs and circuits. Select any title for its proof and replay.
 \par\begingroup
 \setlength{\parskip}{.45pt}
-\fontsize{9.0}{10.0}\selectfont
+\fontsize{9.0}{9.8}\selectfont
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{V\quad Growing storage}
 \jump{17}{An unbounded sequence of digits}
@@ -259,6 +259,11 @@ See the \readat{guide}{first page} for programs and circuits. Select any title f
 \jump{rigidpair}{How long can two columns follow?}
 \jump{cuttrial}{A live trial on every pass}
 \jump{birchlist}{A list of independent Queue jobs}
+\jump{emptyclock}{One cell misses a beat}
+\jump{thirdclock}{Try the marked slot again}
+\jump{armedclock}{Can the receiver stay ready?}
+\jump{decoyclock}{A high cell can be a decoy}
+\jump{chimeclock}{Did the mark cause the break?}
 \topic{VII\quad Paths to universality}
 \jump{limits}{Which shortcuts are ruled out?}
 \jump{tags}{Cyclic tags and the next pass}
