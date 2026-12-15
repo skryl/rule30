@@ -414,3 +414,4 @@ import Rule30.QuickLibraryLookup
 import Rule30.CompassSwingTwin
 import Rule30.CompassBellSyncVisit
 import Rule30.ForwardLocal
+import Rule30.TransitSingleWindow
