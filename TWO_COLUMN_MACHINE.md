@@ -15,6 +15,9 @@ sharp cutoff and a linear-width finite input for this construction.
 [All three-label machines](TWO_COLUMN_ROUTE.md) have a sharp cutoff
 and quadratic width. [Four labels](TWO_COLUMN_HEIGHT.md) also
 have an effective finite input, with a sufficient cutoff of 40B.
+[Five](TWO_COLUMN_BLIND.md) and [six](TWO_COLUMN_TRANSFER.md)
+labels admit quadratic cutoffs. The [specialized layout](TWO_COLUMN_SHEET.md)
+can fix individual instructions and leave others free.
 
 ## What goes into the row
 

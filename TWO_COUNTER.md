@@ -21,6 +21,8 @@ it enters an infinite transfer loop with Y−X, staying silent.
 The split and the comparisons hold for arbitrary natural operands.
 [A sequence of refills](COMPASS_GROWTH_COUNTER_RACE_SERIES.md) can
 reuse the unspent Y across any finite list of comparisons.
+[A computed selector](COMPASS_GROWTH_COUNTER_RACE_SELECT.md) releases
+the pulse only if an input bit agrees with the parity of Y.
 
 ## Unbounded halting at a fixed site
 
@@ -39,8 +41,10 @@ suffice. For any label count an effective bound on the smaller
 counter throughout first-halt paths would make halting decidable.
 [Five labels](TWO_COLUMN_BLIND.md) admit a quadratic cutoff. An
 exceptionally late first halt would require six distinct labels.
-[At six labels](TWO_COLUMN_TRANSFER.md) such a path would need
-two one-for-one transfer loops running in opposite directions.
+[At six labels](TWO_COLUMN_TRANSFER.md) a quadratic bound is both
+sufficient and necessary. [A smaller installer](TWO_COLUMN_SHEET.md)
+can leave individual instructions programmable. It also handles
+arbitrary table sizes with one usable increment per register.
 
 ## Unbounded halting on a moving ray
 
@@ -87,6 +91,11 @@ requires an infinite input-dependent left tape and a moving sampler.
 
 ## Arithmetic and feedback on one orbit
 
+* [Two full debits](DOUBLE_RELAY_TWICE.md) act on the same arbitrary-width
+  binary register. Their borrows authorize further debits of Y.
+* [The carry from a write](DOUBLE_TAPE_DISPATCH_LOOP.md) operates the
+  next guarded digit indefinitely. [A two-program race](TWO_REACH_RACE_FEEDBACK.md)
+  can also control repeated arithmetic on the same orbit.
 * [A physical borrow](TWO_FIVE_VELOCITY.md) selects whether a spatial
   counter grows. [Its magnitude](TWO_FIVE_ARRIVAL.md) can determine
   how many countdowns precede the next signed write.
@@ -119,7 +128,8 @@ requires an infinite input-dependent left tape and a moving sampler.
 * [A self-delimiting channel](TWO_SIX_VALVE_LOADER.md) supplies
   the program and initial counters from a stationary site while
   [online tap discovery](TWO_SIX_VALVE_SCOUT.md) locates the readout.
-  That reader still uses growing external storage and probes.
+  [Unit-speed probes](TWO_SIX_VALVE_TRACK.md) now suffice to read
+  every step. The reader still uses growing external storage.
 
 ## A smaller physical target
 
