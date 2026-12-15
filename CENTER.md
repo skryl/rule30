@@ -1,17 +1,40 @@
 # Can Rule 30's center eventually repeat?
 
-**The general case remains open here.** Start with a single black cell at position 0 on an otherwise white infinite line. Let `c(t)` be the bit at that same position after `t` steps. [Wolfram Prize Problem 1](https://www.wolframprize.org/) asks whether there are integers `T ≥ 0` and `p > 0` with `c(t+p) = c(t)` for **every** `t ≥ T`. A long repeating stretch in a finite simulation cannot certify that condition.
+**The general case remains open here.** Start with a single black cell at position 0 on an otherwise white infinite line. Let `c(t)` be the bit at that same position after `t` steps. [Wolfram Prize Problem 1](https://rule30prize.org/) asks whether there are integers `T ≥ 0` and `p > 0` with `c(t+p) = c(t)` for **every** `t ≥ T`. A long repeating stretch in a finite simulation cannot certify that condition.
 
-[New counts and spacings](HIGH_NOTES.md) · [Earlier lifting bounds](LIFT_NOTES.md)
+[All three problems](PRIZES.md) · [New counts and spacings](HIGH_NOTES.md) · [Earlier lifting bounds](LIFT_NOTES.md)
 
 ## Constraints that still leave period two open
 
-If the center eventually alternates from tick T onward, its left neighbor
-must contain nine consecutive ones, a single zero, then exactly three,
-five or seven consecutive ones, with zeros bracketing the pattern.
-For every N, the first bounding zero must occur at some tick from N to
-8N + 11T + 277. This is a necessary condition. See
-[the period-two proof](Rule30/CenterAlternating.lean).
+If the center eventually alternates from tick T onward, the left
+neighbor must display `0 111111111 0 111 0` or
+`0 111111111 0 11111 0` arbitrarily late. For every N the first
+bounding zero occurs at some t ≥ N satisfying both upper bounds
+
+- `t ≤ max(4N + 66, 4T + 466)` by [the gap proof](Rule30/PrizeGaps.lean),
+- `35t ≤ 124 max(N, T + 100) + 3112` by [the strip proof](Rule30/PrizeFive.lean).
+
+Take the earlier of the two witnesses. The [original
+argument](Rule30/CenterAlternating.lean) also allowed seven ones in the
+second run. A width-17 calculation after 29 pairs excludes the
+corresponding gap after a run of nine. The second bound uses a strip
+of temporal period 10 and spatial period 155 to control how long the
+nine-bit runs can continue.
+
+[Irreversible restrictions](Rule30/PrizeThree.lean) also exclude two
+patterns after some finite time. List the lengths of successive runs
+of ones on the left, bracketed and separated by individual zeros.
+Neither eight consecutive fives nor the string `5,9,5,9,5,9,5` can
+recur arbitrarily late. Seven consecutive nines after T force all
+subsequent run lengths to be five or nine, with a nine immediately
+followed by a five arbitrarily late.
+
+An independent [integer formulation](PRIZE_HIT.md) asks whether every
+positive starting value eventually reaches a multiple of four.
+[The reduction](Rule30/PrizeBoundary.lean) proves that a positive answer
+would rule out period two. The [Fibonacci count](Rule30/PrizeSurvivors.lean)
+bounds how many integers survive a finite number of steps. Exceptional
+integers are still possible.
 
 [The three-step preimage bound](Rule30/CenterLift3.lean) concerns spatial
 periodicity of an entire row. If a row after three ticks has spatial
@@ -29,7 +52,7 @@ The results below apply after any finite transient. Most of their lemmas apply m
 | `center_high_plateau_fast` | A repeating block of the form `1^h w` is impossible when `h ≥ 7n + 2 − ⌊n/5⌋` and `length(w) ≤ 4n` for some natural number `n`. The intervening bits are arbitrary. |
 | `center_sparse_burst` | For every nonempty word `w` starting in 1, the block `0^h w` cannot repeat forever if `h ≥ Burst.separation (length w)`. This bound is explicit and very large. |
 | `center_zeros_fast` | Every period of length at least `Zeros.span k` contains at least `k + 3` zeros. The first thresholds are 24, 67, 186, 510, 1385 and 3750. |
-| `center_high_weight_bound` | Any fixed upper bound on the number of ones gives an explicit upper bound on the period length. |
+| `center_span_bound` | With at most k ones the period is shorter than `Spacing.span k`, computed by k iterations of the separation bound. |
 | `center_low_weight` | Every periodic block of length `p ≥ 8 · 3^k` must have at least `k+1` zeros. For example, at least four zeros are required if `p ≥ 216`. |
 | `center_catalog` | Each of 50 listed blocks of lengths 8, 10, 11, 12, 13 or 14 is impossible as a repeating tail. The length-8 entries are `10000000`, `11000000` and `11111110`. |
 

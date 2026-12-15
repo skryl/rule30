@@ -19,6 +19,13 @@ writes a permanent stop symbol on the simulated tape. A separate
 at one fixed cell. The [open problem](guide/universality.md) is to
 get an unmistakable signal for arbitrary programs.
 
+**What happens at the center of a single black cell?** The
+[Rule 30 prize research](PRIZES.md) covers eventual repetition,
+equal frequencies and the cost of predicting a bit. It includes
+[which universality proofs apply](guide/prize-transfer.md) and
+a focused Lean build with `make prize-check`. All three questions
+remain open here.
+
 ## Reading guide
 
 The [whitepaper](https://rule30.computer/rule30-computer.pdf) opens with

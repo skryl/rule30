@@ -151,11 +151,12 @@ does not supply arbitrary queue storage.
 
 ## Other work
 
-With a single black cell on an otherwise blank line, could that cell
-eventually repeat forever? [The center column notes](../CENTER.md) give
-necessary conditions for any proposed period and kernel-checked exclusions
-for 50 particular repeating words, including all their rotations. The [latest bounds](../HIGH_NOTES.md) require
-at least `k+3` zeros for every period of length at least `24 × 3^k`.
-For either symbol, fixing an upper limit on how often it appears also
-bounds the period length. Eventual alternation and the general question
-remain open here.
+The [single-seed prize proofs](../PRIZES.md) concern the trace at site
+zero starting from one black cell. [Period constraints](../CENTER.md)
+include kernel-checked exclusions for 50 particular repeating words
+and their rotations. [The weight bounds](../HIGH_NOTES.md) restrict
+both colors in any periodic tail. The new arguments also count both
+colors without assuming repetition and give exact prediction costs in
+several restricted models. [The transfer review](prize-transfer.md)
+tracks the use of the counter, alarms, fronts and finite readers.
+All three prize problems remain open here.
