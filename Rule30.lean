@@ -1267,3 +1267,7 @@ import Rule30.QuickStopTandemResult
 import Rule30.CompassBellApertureSevenSoundPortStrideCode
 import Rule30.HiddenTileHollySerialMachine
 import Rule30.ForwardLoomBendWheelFilter
+import Rule30.WatchHeadCanalRepetitionClock
+import Rule30.QuickStopPairFeedResult
+import Rule30.CompassBellApertureSevenSoundPortSpoolControl
+import Rule30.HiddenTileHollyBridgePulse
