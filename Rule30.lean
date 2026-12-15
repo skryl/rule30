@@ -584,3 +584,8 @@ import Rule30.HiddenTileSweepPacket
 import Rule30.WatchHeadCanalCompareRise
 import Rule30.WatchHeadCanalEdgeWrites
 import Rule30.CompassBellApertureSevenDuetCircuit
+import Rule30.WatchHeadCanalCompareUnique
+import Rule30.CompassBellCrestSplitEncoding
+import Rule30.CompassQueueFlareLateRoute
+import Rule30.ForwardLoomAgeLayout
+import Rule30.CompassBellApertureSevenCircuitSource

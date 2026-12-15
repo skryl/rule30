@@ -83,3 +83,31 @@ see [recognized and reports](Rule30/WatchHeadCanalCompareReport.lean),
 [computed and controls](Rule30/WatchHeadCanalCompareControl.lean),
 [installed](Rule30/WatchHeadCanalCompareCode.lean) and
 [riseAlarm, riseLanguage, riseLong and forgets](Rule30/WatchHeadCanalCompareRise.lean).
+
+## Can two histories meet?
+
+For the greater-than layout, [unique](Rule30/WatchHeadCanalCompareUnique.lean)
+says that the full row fixes m, n and the elapsed tick through the
+first report. This holds forever on each negative trajectory. It is
+a statement about the whole bi-infinite configuration. It supplies
+no local decoder for these three numbers.
+
+1. Rightmost differences travel at unit speed. The unmodified
+   medium itself shifts 41 sites east per tick. Cancelling the
+   common duration of two histories reduces a putative collision to
+   a later row that is itself a fresh input.
+2. On two negative histories a nonzero elapsed time to a fresh row
+   must be at least 533 ticks, by the rightmost changed site. Yet
+   the first occupied period locks by tick 260. Its eleven protected
+   bits differ from the fresh background at every phase thereafter.
+3. On positive histories, equality of remaining time to the first
+   alarm would require a shift of 1,677 ticks per period. At exactly
+   that shift a travelling packet is 52 ticks into a 129-tick transfer.
+   The [intermediate prefix](Rule30/WatchHeadCanalCompareBadge.lean)
+   forces a zero at offset 60 in the new candidate period.
+   Every fresh row has a one there.
+
+No part of this proof requests an edit or a check at a special
+tick to operate the detector. The intervening rows in the proof
+establish uniqueness. The observable halt signal remains 01 at
+sites 0 and 1.

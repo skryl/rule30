@@ -124,6 +124,19 @@ The [two-defect comparison](../WATCH_HEAD_CANAL_COMPARE.md) drops
 that strip for three predicates on arbitrary natural numbers.
 The two input positions are independent. The receiver has no deadline.
 
+[Bell Loop](../COMPASS_BELL_SEVEN_LOOP.md) has ten linked operations
+during each transit of a 22-cell patch. A separate one-cell edit at
+any link reverses the next bit. The unprepared circuit eventually
+reports for all four input pairs. A related growing source,
+[Split](../COMPASS_BELL_CREST_SPLIT.md), has a real phase-15 head and
+a two-cell alarm. Its first implementation prepares a closing time.
+
+[Queue Late](../COMPASS_QUEUE_FLARE_LATE.md) proves a stationary
+alarm on every input of the table 1, empty. A tick-98 edit can
+remove the first bit's contribution without silencing later ones.
+For [Duel](../FORWARD_LOOM_WEIGHTS.md), three input weights give
+the original contact time without calculating the generated tape.
+
 ## Decidable tables with no finite-state test on raw inputs
 
 | Table | Verified scope | Prepared work |
