@@ -100,7 +100,7 @@ theorem right (q : Nat) : ∀ i>(29:Int), frame (install m s) (64*q) i=false := 
   exact Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (Wide.lead ..).2
     (Nat.pow_le_pow_right (by decide : 0<2) (by omega)))
 
-private theorem epoch_eq (q u k : Nat) (short : q<64*2^k)
+theorem epoch_eq (q u k : Nat) (short : q<64*2^k)
     (d : 4096*2^k ∣ 64*q+u) :
     (-↑(u/64:Nat):Int)%↑(64*2^k:Nat)=q := by
   obtain ⟨b,e⟩ := d

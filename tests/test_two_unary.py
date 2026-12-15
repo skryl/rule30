@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from two_unary import State, TEST, evolve, force, install, replay
+from two_unary import State, TEST, decode, evolve, force, install, replay
 
 
 class TwoUnaryTest(TestCase):
@@ -34,6 +34,20 @@ class TwoUnaryTest(TestCase):
                 other = replay(x, y, 220, strict=strict, word=(1 << 140)+55, backend="python")
                 self.assertEqual(early, other)
 
+    def test_snapshots(self):
+        # No original register values or time go to the current-row decoder.
+        for x, y, word in ((0, 0, 0), (0, 4, 3), (4, 0, 0), (2, 2, 0), (3, 5, 0x358)):
+            row = install(x, y, word)
+            for strict in (False, True):
+                visits = replay(x, y, 500, word=word, strict=strict)
+                by_time = {t: s for t, s, _ in visits}
+                for t in sorted(set(by_time) | {1, 3, 59, 64, 123, 187, 320}):
+                    now = evolve(row, t)
+                    self.assertEqual(decode(now, strict=strict, width=word.bit_length()),
+                                     by_time.get(t), (x, y, word, strict, t))
+
     def test_invalid(self):
         with self.assertRaises(ValueError):
             replay(0, 0, -1)
+        with self.assertRaises(ValueError):
+            decode(install(0, 0), width=1)

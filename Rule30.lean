@@ -19,6 +19,11 @@ import Rule30.TwoUnaryGate
 import Rule30.DoublePortLocal
 import Rule30.DoubleTape
 import Rule30.DoubleRelay
+import Rule30.TwoUnaryRecognize
+import Rule30.DoublePortLinear
+import Rule30.DoubleRouteAlarm
+import Rule30.CompassGrowthCounterStopEdit
+import Rule30.DoubleRelayFamily
 -- End noncyclic research
 
 import Rule30.Cascade

@@ -1,7 +1,7 @@
 from unittest import TestCase
 
 from double_counter import State
-from double_depth import HEADER, PERIOD, decode, evolve, install
+from double_depth import HEADER, PERIOD, decode, evolve, install, probe, weigh
 from double_port import sweep
 from rule30 import Row
 
@@ -36,6 +36,29 @@ class DoubleDepthTest(TestCase):
             self.assertEqual(got.tag(), alarm)
             if n % 64 == 1:
                 self.assertEqual(curr[-HEADER:], evolve(word)[-HEADER:])
+
+    def test_signed_windows(self):
+        # Suffixes much shorter than the current word suffice for residues
+        # and for exact tests whose block drifts cancel.
+        for s in (State(0, 0, 0), State(0, 4, 4), State(15, -8, -3), State(0, 0, 0, 0)):
+            curr = evolve(install(s, limit=self.limit), 64*257)
+            now = s.at(257)
+            self.assertGreater(len(curr), 32000)
+            self.assertIsNone(probe(curr[-30:], 4, limit=self.limit))
+            self.assertIsNone(weigh(curr[-30:], limit=self.limit))
+            self.assertEqual(probe(curr[-64:], 6, limit=self.limit), now.residue(6))
+            self.assertEqual(weigh(curr[-64:], limit=self.limit), 8*now.b - 15*now.c)
+
+    def test_witnesses(self):
+        # Both amounts return modulo four after 64 commands, but a deeper
+        # suffix certifies nonzero. A missing carry must not be read as 0.
+        curr = evolve(install(State(0, 0, 0), limit=self.limit), PERIOD)
+        self.assertEqual(probe(curr[-35:], 0), State(0, 0, 0))
+        self.assertIsNone(probe(curr[-35:], 6))
+        self.assertEqual(probe(curr[-64:], 6), State(0, 196, 224))
+        self.assertEqual(weigh(curr[-35:]), 0)
+        with self.assertRaises(ValueError):
+            weigh(curr[-35:], 1, -1)
 
     def test_record_from_direct_periods(self):
         # A separate slow construction by testing each whole period.

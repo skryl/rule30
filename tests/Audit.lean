@@ -224,6 +224,51 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Incoming.toffoli
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.parity
 }
+
+audit_batch {
+#print axioms Two.Unary.after_edge
+#print axioms Two.Unary.counts
+#print axioms Two.Unary.decoded
+#print axioms Two.Unary.functional
+#print axioms Two.Unary.separated
+#print axioms Two.Unary.at_tick
+#print axioms Two.Unary.recognizes
+#print axioms Double.Depth.Signed.probe_local
+#print axioms Double.Depth.Signed.probe_result
+#print axioms Double.Depth.Signed.weigh_local
+#print axioms Double.Depth.Signed.weigh_result
+#print axioms Double.Depth.Signed.zero_iff
+#print axioms Double.Depth.Signed.nonzero
+#print axioms Double.Route.Toffoli.Alarm.exactly
+#print axioms Double.Route.Toffoli.Alarm.halts
+#print axioms Double.Route.Toffoli.Alarm.unique
+#print axioms Double.Route.Toffoli.Alarm.sensitive
+#print axioms Double.Route.Toffoli.Alarm.steer
+#print axioms Double.Route.Toffoli.Alarm.selective
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.simulation
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.prepared
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.classification
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.loop
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.On.live
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.first_halt
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.no_halt
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.final_test
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.signal
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.quiet
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.flipped
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.causal
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.running
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.binary
+#print axioms Double.Relay.Family.size
+#print axioms Double.Relay.Family.early
+#print axioms Double.Relay.Family.intervention
+#print axioms Double.Relay.Family.physical
+#print axioms Double.Relay.Family.track
+#print axioms Double.Relay.Family.recover
+#print axioms Double.Relay.Family.halts
+#print axioms Double.Relay.Family.launch
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

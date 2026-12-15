@@ -1,4 +1,4 @@
-import Rule30.DoubleTapeParity
+import Rule30.DoubleTapeEndless
 
 /-!
 Two unbounded spatial magnitudes. In the three-edit board a unit moves
@@ -147,5 +147,120 @@ theorem parity (w a b : Nat) (le : a≤w) (p s : Bool) (i : Nat) (hi : i≤b) :
   dsimp only
   rw [run_add _ _ 1871,run_add _ _ 1872,run_add _ _ 1873]
   exact ⟨r,v,z.trans e,f⟩
+
+
+/-- Remove the right marker. The same row runs indefinitely. -/
+def stream (w a : Nat) (p s : Bool) : Row :=
+  unlimited (accumulator w a 0 p s) (dock w)
+
+private theorem matchStream (w a b : Nat) (p s : Bool) (j : Int) (lt : j<dock w) :
+    accumulator w a b p s j=stream w a p s j := by
+  rw [stream,unlimited,if_pos lt]
+  simp only [accumulator,loaded,board,clear,
+    if_neg (by unfold rightCell;omega : j≠rightCell (dock w) b),
+    if_neg (by unfold rightCell;omega : j≠rightCell (dock w) 0)]
+
+private theorem drivingStream (w a : Nat) (le : a≤w) (p s : Bool) :
+    Rightmost (shift (stream w a p s) (dock w)) (stock 820) (-1) :=
+  upper (start w a 0 le p s).1.right.command (by unfold dock;omega)
+
+/-- The simultaneous growing marker and parity toggle have no bound
+on their run length on this one fixed finite modification of stock. -/
+theorem running (w a : Nat) (le : a≤w) (p s : Bool) (i : Nat) :
+    let z := stream w a p s
+    let t := 2020*i
+    let j := dock w+2020*i
+    let v := s ^^ decide (i%2=1)
+    Bank (run z t) (a+i) ∧ Store (run z t) j p v ∧
+    run z (t+1873) (j+1868)=(v ^^ p) := by
+  have h := (start w a (i+1) le p s).1.right
+  have q := drivingStream w a le p s
+  have e (t : Nat) (ht : t<2020*(i+1)+1870) (j : Int) (hj : j<dock w+↑t) :
+      run (stream w a p s) t j=run (accumulator w a (i+1) p s) t j := by
+    have y := h.sameLower q (matchStream _ _ _ _ _) t ht (j-t) (by omega)
+    rw [Ruler.frame,Ruler.frame,Int.sub_add_cancel] at y
+    exact y.symm
+  have g := parity w a (i+1) le p s i (by omega)
+  have bank := (start w a 0 le p s).1.left.unlimited
+    (o:=dock w) (by unfold leftCell dock;omega)
+  refine ⟨bank.grow i,?_,?_⟩
+  · unfold Store
+    rw [e _ (by omega) _ (by omega),e _ (by omega) _ (by omega),
+      e _ (by omega) _ (by omega),e _ (by omega) _ (by omega)]
+    exact g.2.1
+  rw [e _ (by omega) _ (by omega)]
+  exact g.2.2.2.2.2.2.trans (by simp)
+
+private theorem firstRay (w a : Nat) (le : a≤w) (p s : Bool) :
+    Rightmost (Ruler.frame (stream w a p s) 2020) (stream w a p s) (dock w-5) := by
+  have z := (running w a le p s 0).2.1
+  have u := (running w a le p s 1).2.1
+  simp only [Store,run,Nat.mul_zero,Nat.mul_one,Int.natCast_zero,Int.mul_zero,
+    Int.mul_one,Int.add_zero] at z
+  obtain ⟨a₀,a₁,a₂,a₃⟩ := z
+  obtain ⟨b₀,b₁,b₂,b₃⟩ := u
+  have e (j : Int) : Ruler.frame (stream w a p s) 2020 (dock w-j)=
+      run (stream w a p s) (2020*1) (dock w+2020*↑(1:Nat)-j) := by
+    rw [Ruler.frame,show dock w-j+↑(2020:Nat)=dock w+2020*↑(1:Nat)-j by omega]
+  constructor
+  · rw [e,b₀,a₀]
+    simp
+  intro j hj
+  by_cases hi : dock w≤j
+  · exact unlimited.right _ _ 1 _ hi
+  rcases (show j=dock w-4 ∨ j=dock w-3 ∨ j=dock w-2 ∨ j=dock w-1 by omega) with e'|e'|e'|e'
+  · rw [e',e,b₁,a₁]
+  · rw [e',e,b₂,a₂]
+  · rw [e',e,b₃,a₃]
+  rw [e']
+  have h := (start w a 1 le p s).1.right
+  have y := h.sameLower (drivingStream w a le p s) (matchStream _ _ _ _ _) 2020
+    (by omega) (dock w-1) (by omega)
+  rw [←y,←matchStream w a 1 p s _ (by omega),Ruler.frame,
+    show dock w-1+↑(2020:Nat)=dock w+2020*↑(1:Nat)-1 by omega]
+  exact (h.step 1 (by omega)).command.trans h.command.symm
+
+/-- The taps are fixed before choosing the incoming magnitude. Every
+finite number of bits is available right through the live zero. -/
+theorem binary (w a : Nat) (le : a≤w) (p s : Bool) :
+    let z := stream w a p s
+    ∃ r, Transit.Front.Rays z 2020 r ∧ r 0=dock w-5 ∧
+      (∀ k : Nat, leftCell a-1818*↑(2^k:Nat)≤r k ∧ r k<dock w) ∧
+      ∀ b : Nat, let x := accumulator w a b p s
+        (∀ i≤b, ∀ n, Transit.Front.find z 2020 r 0 0 (digits x r i) n=i%2^n) ∧
+        (∀ i k, i+2^k≤b → digits x r (i+2^k) k=(!digits x r i k)) ∧
+        run x (2020*b+1871) (dock w+2020*b+1870)=true := by
+  obtain ⟨r,v,d⟩ := rays (start w a 0 le p s).1.left (o:=dock w)
+    (by unfold leftCell dock;omega)
+  refine ⟨r,v,(v 0).unique (firstRay w a le p s),d,?_⟩
+  intro b
+  have h := (start w a b le p s).1.right
+  have u := drivingStream w a le p s
+  have e := matchStream w a b p s
+  have lo (k : Nat) := (d k).2
+  refine ⟨h.decode u e v lo,h.toggle u e v lo,?_⟩
+  exact (parity w a b le p s b (by omega)).2.2.1.trans (decide_eq_true rfl)
+
+
+/-- For a selected n+1 bit memory, one changed cell adds 2^n
+modulo 2^(n+1). Earlier taps, both spatial counters, and the
+incoming zero detector retain their usual action. -/
+theorem increment (w a : Nat) (le : a≤w) (p s : Bool) :
+    let z := stream w a p s
+    ∃ r, Transit.Front.Rays z 2020 r ∧
+      ∀ b i n : Nat, i≤b → 2^n<i →
+        let x := accumulator w a b p s
+        let y := edit x r i n
+        Registers y (dock w+2020*i) (a+i) (b-i) ∧
+        (∀ t, Rightmost (Ruler.frame y t) (Ruler.frame (run x (2020*i)) t) (r n+2020*i)) ∧
+        ∀ t, i+t≤b →
+          Transit.Front.find z 2020 r 0 0 (editedDigits x r i n t) (n+1) =
+            (i+t+2^n)%2^(n+1) := by
+  obtain ⟨r,v,f,d,_⟩ := binary w a le p s
+  refine ⟨r,v,?_⟩
+  intro b i n hi lt
+  have low := (d n).1
+  exact (start w a b le p s).1.addBit (drivingStream w a le p s)
+    (matchStream _ _ _ _ _) v f i n hi (by unfold leftCell at *;omega)
 
 end Rule30.Rotor.Front.Pair.Compass.DoubleTape

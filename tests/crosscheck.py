@@ -177,6 +177,35 @@ for row, (name, bits) in zip(lean.stdout.splitlines(), physical, strict=True):
         raise AssertionError(f"clock packet disagreement for {name}")
 print(f"Lean and the simulator agree on all {len(physical)} clock packets and register words")
 
+# Two independent unary inputs, with arbitrary data to the right of the test.
+from double_live import detector as live_detector, install as live_install
+
+pairs = [(x, y, w) for x in range(4) for y in range(4) for w in (0, 1, 39)]
+check_live = r"""
+import Rule30.DoubleLiveEncoding
+open Rule30.Double.Live
+def digits (w : List Bool) : String := String.mk (w.map fun b => if b then '1' else '0')
+def emit (p : Nat × Nat × Nat) : String :=
+  let v := input p.1 p.2.1 p.2.2
+  s!"{encoder.start v},{digits (encoder.data v)},{digits encoder.left.bits},{digits encoder.right.bits}"
+def pairs : List (Nat × Nat × Nat) := [%s]
+#eval IO.println (String.intercalate "\n" (pairs.map emit))
+#eval IO.println (digits (detector false).pattern ++ "," ++ digits (detector true).pattern)
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"],
+                      input=check_live % ",".join(str(p) for p in pairs),
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+*rows, detectors = lean.stdout.splitlines()
+for p, line in zip(pairs, rows, strict=True):
+    start, data, left, right = line.split(",")
+    if Row(data, int(start), left, right) != live_install(*p):
+        raise AssertionError(f"unary counter encoding disagreement on {p}")
+if detectors.split(",") != [live_detector(False), live_detector(True)]:
+    raise AssertionError("unary counter detector disagreement")
+print(f"Lean and Python agree on {len(pairs)} complete unary counter inputs and both halt words")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

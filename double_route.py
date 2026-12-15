@@ -7,6 +7,21 @@ from orbits import sample
 
 # Row index W, column index D. The same four masks serve all input dates.
 MASKS = ((43643, 15632), (14226, 45525))
+DETECTOR = f"{0xdaaaaaaaaaaaaaaa:065b}"[::-1]
+
+
+def alarm_time(i, j, w, d, *, flip=False):
+    """The unique firing time or None. Flip means site 71 at report +65."""
+    if min(i, j) < 0:
+        raise ValueError("the detector replay needs nonnegative inputs")
+    t = 2048*min(i, j)
+    if flip:
+        return t+137 if i < j and w and not d else None
+    if i < j and d:
+        return t+(188 if w else 146)
+    if j < i and w:
+        return t+(169 if d else 133)
+    return None
 
 
 def source(i, j, w, d):
@@ -71,6 +86,8 @@ def main():
     state = source(args.i, args.j, args.w, args.d)
     t = 2048*min(args.i, args.j)
     print("mask", state.mask, "first report", t)
+    print("detector", alarm_time(args.i, args.j, args.w, args.d))
+    print("after target flip", alarm_time(args.i, args.j, args.w, args.d, flip=True))
     print("tick  site  value")
     for (offset, site), value in zip(PATH, read(first_word(state), PATH)):
         print(f"{t+offset:4d}  {site:4d}  {value:5d}")

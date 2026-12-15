@@ -2,7 +2,7 @@
 """Two spatial counters and a live Toffoli gate in Rule 30."""
 
 from argparse import ArgumentParser
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 
 import compass
@@ -68,6 +68,72 @@ def board(a, b, *, spacing=None, data=None, accumulator=None):
             raise ValueError("expected two data bits")
         s[o-3:o-1] = (str(int(data[0])), str(1-int(data[1])))
     return Row("".join(s), left=_stock(-101, 101)[::-1], right=_stock(end+1, 101))
+
+
+def stream(a, *, spacing=None, accumulator=(0, 0)):
+    """Omit the incoming marker. This is one fixed, unbounded orbit."""
+    row = board(a, 0, spacing=spacing, accumulator=accumulator)
+    return Row(row.data[:-1]+"1", left=row.left, right=row.right)
+
+
+@dataclass(frozen=True)
+class Taps:
+    """Raw carry rays of the infinite orbit. The kth one flips after 2**k transfers."""
+
+    rays: tuple[int, ...]
+    left: int
+    seed: int = field(repr=False)
+
+    def decode(self, bits):
+        """Reproduce Transit.Front.find from the infinite reference run."""
+        if len(bits) != len(self.rays) or any(v not in (0, 1) for v in bits):
+            raise ValueError("one bit per tap required")
+        m, x = 0, self.seed
+        for k, (j, v) in enumerate(zip(self.rays, bits)):
+            if _bit(x, j-self.left) != v:
+                m += 1 << k
+                if k+1 < len(bits):
+                    x = evolve(x, 2020 << k)
+        return m
+
+
+def taps(a, width, *, spacing=None, accumulator=(0, 0)):
+    """Locate taps by bounded comparisons, without choosing any incoming B."""
+    _natural(width)
+    row = stream(a, spacing=spacing, accumulator=accumulator)
+    o = dock(a if spacing is None else spacing)
+    horizon = 1 << max(0, width-1)
+    lo = 200+202*a-1818*horizon
+    seed = packed(cone(row, lo, o+4040*horizon))
+    below = (1 << (o-lo))-1
+    x, previous, rays = seed, 0, []
+    for k in range(width):
+        n = 1 << k
+        x = evolve(x, 2020*(n-previous))
+        diff = (x ^ seed) & below
+        j = lo+diff.bit_length()-1
+        assert 200+202*a-1818*n <= j < o
+        assert j < rays[-1] if rays else j == o-5
+        rays.append(j)
+        previous = n
+    return Taps(tuple(rays), lo, seed)
+
+
+def memory(a, b, width, *, spacing=None, accumulator=(0, 0)):
+    """Read all taps through the positive zero report on the finite run."""
+    row = board(a, b, spacing=spacing, accumulator=accumulator)
+    bank = taps(a, width, spacing=spacing, accumulator=accumulator)
+    o = dock(a if spacing is None else spacing)
+    x = packed(cone(row, bank.left, o+4040*b+3744))
+    results = []
+    for _ in range(b+1):
+        word = tuple(_bit(x, j-bank.left) for j in bank.rays)
+        results.append((word, bank.decode(word)))
+        if not _bit(x, o-bank.left+1684):
+            assert _gate(x, o-bank.left)[2] == 1
+            return results
+        x = evolve(x, 2020)
+    raise AssertionError("no zero observed within the allocated cone")
 
 
 @lru_cache(maxsize=64)
@@ -209,8 +275,13 @@ if __name__ == "__main__":
     mode.add_argument("--sweep", action="store_true")
     mode.add_argument("--data", type=int, nargs=2, metavar=("P", "R"))
     mode.add_argument("--accumulator", type=int, nargs=2, metavar=("P", "S"))
+    mode.add_argument("--memory", type=int, metavar="WIDTH")
     args = parser.parse_args()
-    run = sweep(args.a, args.b) if args.sweep else replay(
-        args.a, args.b, data=args.data, accumulator=args.accumulator)
+    if args.memory is not None:
+        run = memory(args.a, args.b, args.memory)
+    elif args.sweep:
+        run = sweep(args.a, args.b)
+    else:
+        run = replay(args.a, args.b, data=args.data, accumulator=args.accumulator)
     for record in run:
         print(record)

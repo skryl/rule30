@@ -2,7 +2,7 @@ from itertools import product
 from unittest import TestCase
 
 from double_counter import install
-from double_route import PATH, WRITE, first_word, read, source, xor_source
+from double_route import DETECTOR, PATH, WRITE, alarm_time, first_word, read, source, xor_source
 from orbits import sample
 
 ORDERS = ((0, 0), (0, 1), (1, 0))
@@ -10,6 +10,21 @@ BITS = (0, 1)
 
 
 class DoubleRouteTest(TestCase):
+    def test_detector_and_flip(self):
+        # Independently observe the entire approach, wait and terminal clock.
+        for (i, j), w, d in product(ORDERS+((1, 2), (2, 1), (1, 1)), BITS, BITS):
+            x = install(source(i, j, w, d))
+            start = 2048*min(i, j)
+            windows = [(t, 0, 65) for t in range(2048*max(i, j)+300)]
+            for edited in (False, True):
+                change = (start+65, 71) if edited else None
+                _, bits = sample(x, windows, "python", flip=change)
+                hits = [k for k, word in enumerate(bits) if word == DETECTOR]
+                expected = alarm_time(i, j, w, d, flip=edited)
+                self.assertEqual(hits, [] if expected is None else [expected])
+                if w and not d:
+                    self.assertEqual(bool(hits), i < j if edited else j < i)
+
     def test_signed_schedule(self):
         for (i, j), w, d in product(((-8, -2), (3, 3), (10**45, -2)), BITS, BITS):
             s = source(i, j, w, d)

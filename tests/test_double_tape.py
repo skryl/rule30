@@ -39,6 +39,30 @@ class DoubleTape(unittest.TestCase):
         reset = tape.replay(0, 4, accumulator=(1, 0), edit=(1, "right", 0))
         self.assertEqual([(r.saved, r.write, r.delayed) for r in reset], [(0, 0, 1), (1, 1, 1)])
 
+    def test_binary(self):
+        bank = tape.taps(0, 3)
+        self.assertEqual(bank.rays, (228, 223, 221))
+        got = tape.memory(0, 10, 3)
+        self.assertEqual([m for _, m in got], [i % 8 for i in range(11)])
+        self.assertEqual(len({bits for bits, _ in got}), 8)
+        self.assertEqual(got[:3], got[8:])
+        for i, (bits, _) in enumerate(got):
+            for k in range(3):
+                if i+(1 << k) < len(got):
+                    self.assertNotEqual(bits[k], got[i+(1 << k)][0][k])
+        self.assertEqual(tape.memory(1, 0, 0), [((), 0)])
+
+    def test_stream(self):
+        o = tape.dock(2)
+        row = tape.stream(1, spacing=2, accumulator=(1, 1))
+        twin = tape.board(1, 2, spacing=2, accumulator=(1, 1))
+        self.assertEqual({j for j in range(-110, o+6000) if row[j] != twin[j]},
+                         {o+1684+2*1818})
+        windows = [(0, o-15, 15), (2100, o+2100-15, 15),
+                   (4040, o+4040-15, 15), (5909, o+5909-15, 15)]
+        self.assertEqual(sample(row, windows, "python"), sample(twin, windows, "python"))
+        self.assertEqual(sample(row, [(2020*4, o+2020*4-5, 4)], "python")[1], ["1010"])
+
     def test_intervention(self):
         left = tape.replay(2, 3, edit=(1, "left", 0))
         self.assertEqual([(r.a, r.b) for r in left], [(2, 3), (0, 2), (1, 1), (2, 0)])

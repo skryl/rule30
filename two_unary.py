@@ -3,7 +3,8 @@ import argparse
 from typing import NamedTuple
 
 from double_live import detector, install, probe
-from orbits import sample
+from compass_four_signed import inverse
+from orbits import cone, sample
 from rule30 import Row
 from two_compare import evolve
 
@@ -74,6 +75,56 @@ def replay(x, y, ticks, *, strict=False, word=0, backend="auto"):
         if hits != (stop == t) or hits != (probe(cells[-67:]) == strict):
             raise AssertionError(("halt", t, cells[-67:], stop))
     return visits
+
+
+def _snapshot(i, j, t, strict):
+    n, phase = divmod(t, 64)
+    if n <= min(i, j):
+        if phase == 0:
+            return State("x", i-n, j-n)
+        if phase == 2:
+            return State("check" if n == i else "y", max(i-n-1, 0), j-n)
+    if phase == 59 and n >= min(i, j):
+        if j < i:
+            return State("growY", i-j-1, n-j)
+        if (i < j) != strict:
+            return State("growX", n-i, max(j-i-1, 0))
+        if n == i:
+            return State("stop", 0, max(j-i-1, 0))
+    return None
+
+
+def decode(row, *, strict=False, width=0, backend="auto"):
+    """Read one present row at any instruction, or None between instructions.
+
+    The initial right payload has the given bit length. No input values
+    or instruction count are used. The patch length bounds the search
+    for both ends, even when the input included leading padding.
+    """
+    if width < 0 or "1" in row.right or "1" not in row.data:
+        raise ValueError("expected a finite right edge and nonnegative payload width")
+    edge = row.start+row.data.rindex("1")
+    t = edge-width
+    if t < 0:
+        raise ValueError("edge precedes the initial payload")
+    if t % 64 not in (0, 2, 59):
+        return None
+    # In the moving frame each output bit of the inverse depends only on
+    # the current suffix. Try larger suffixes until both holes appear.
+    bound = max(1, (len(row.data)+2*t)//64+1)
+    fuel = 1
+    while True:
+        last = 64*fuel+59
+        suffix = cone(row, t-last, edge+1)
+        seed = Row(inverse(t, suffix, backend) if t else suffix, -last)
+        _, bits = sample(seed, [(64*n+d, 0, 1) for n in range(1, fuel+1)
+                                for d in (57, 59)], backend)
+        if "1" in bits[::2] and "1" in bits[1::2]:
+            i, j = (bits[a::2].index("1") for a in (0, 1))
+            return _snapshot(i, j, t, strict)
+        if fuel >= bound:
+            raise ValueError("expected both unary streams to terminate")
+        fuel = min(bound, 2*fuel)
 
 
 def with_bits(row, patch):

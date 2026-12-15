@@ -90,15 +90,23 @@ def parse : List Bool → Table × State
   | true::w => (readTable w,body (w.drop 16))
   | [] => (Mask.base,start 0)
 
-theorem parse_payload (m : Table) (s : State) (a : s.a=0) (b : s.b%4=0) :
-    parse (payload m s)=(m,s) := by
-  let v := field (scalar (s.b/4)) (field (scalar s.c) [])
+private theorem field_append (u v w : List Bool) :
+    field u v ++ w=field u (v++w) := by
+  induction u with
+  | nil => rfl
+  | cons a u ih => rw [field,List.cons_append,List.cons_append,ih,field]
+
+theorem parse_payload_append (m : Table) (s : State) (a : s.a=0) (b : s.b%4=0)
+    (w : List Bool) : parse (payload m s++w)=(m,s) := by
+  let v := field (scalar (s.b/4)) (field (scalar s.c) w)
   have e : body v=s := by
     simp only [body,v,take_field,scalar_ok,show 4*(s.b/4)=s.b by omega,← a]
   rw [payload]
   split
   · rename_i h
+    rw [List.cons_append,field_append,field_append,List.nil_append]
     exact Prod.ext (funext h).symm e
+  rw [List.cons_append,List.append_assoc,field_append,field_append,List.nil_append]
   have r : readTable (List.ofFn m++v)=m := by
     funext i
     have h : i.val<(List.ofFn m).length := by rw [List.length_ofFn];exact i.isLt
@@ -106,5 +114,9 @@ theorem parse_payload (m : Table) (s : State) (a : s.a=0) (b : s.b%4=0) :
     rfl
   change (readTable (List.ofFn m++v),body ((List.ofFn m++v).drop 16))=(m,s)
   rw [r,List.drop_left' List.length_ofFn,e]
+
+theorem parse_payload (m : Table) (s : State) (a : s.a=0) (b : s.b%4=0) :
+    parse (payload m s)=(m,s) := by
+  simpa using parse_payload_append m s a b []
 
 end Rule30.Double.Depth.Signed

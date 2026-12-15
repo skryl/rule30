@@ -57,3 +57,17 @@ successful loops and independently check the complete instruction trace.
 The construction consumes two unary counts. It does not yet grow a
 fresh unary operand that is subsequently tested. It proves two specific
 decidable programs, leaving a reusable arbitrary program table open.
+
+## Reading a snapshot
+
+[TwoUnaryRead](Rule30/TwoUnaryRead.lean) recovers the instruction and both
+register values, including on either infinite increment exit. The last one
+moves one site per tick. Its displacement from the initial right payload's
+bit length determines the age. Rewind the finite right suffix and locate
+the first missing bead of each train.
+[TwoUnaryRecognize](Rule30/TwoUnaryRecognize.lean) rejects intermediate
+ticks and all ticks after a halt. Increasing the search bound cannot change
+a successful answer. Use `two_unary.decode(row, strict=False, width=0)`
+for a blank payload, or supply its original bit length. This extra reader
+may inspect an unbounded window. Neither the control taps nor the halt
+detector needs it.

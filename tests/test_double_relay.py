@@ -2,8 +2,10 @@ from itertools import product
 from unittest import TestCase
 
 from double_counter import CLOCK, MARKER, State
-from double_relay import (HEAD, PROGRAM, amount, command, decode, identify,
-                          install, replay, state, trial)
+from double_relay import (HEAD, LARGE, PROGRAM, amount, command, decode,
+                          family_decode, family_install, family_replay,
+                          family_state, family_trial, identify, install,
+                          replay, state, trial)
 from orbits import cone, sample
 from rule30 import Row
 
@@ -106,3 +108,49 @@ class DoubleRelayTest(TestCase):
             trial(0, -1)
         with self.assertRaises(ValueError):
             replay(1, commands=-1)
+
+    def test_two_parameters(self):
+        for n, m in product((0, 1, 3, 10**40), (0, 1, 2, 5, 9, 10**42)):
+            self.assertEqual(family_state(m, -32*n), State(0, 30*n, 16*n+2*m, 0))
+            for i in (-32*n, -1, 0, 1, 2, 2*m):
+                self.assertEqual(command(family_state(m, i)), family_state(m, i+1))
+            wait = max(family_state(m, 2).events())
+            self.assertLessEqual(2*max(0, m-1), wait)
+            self.assertLessEqual(wait, 32*(max(0, m-1)//8+1))
+
+    def test_later_markers_and_decoder(self):
+        for m, start in ((0, 0), (1, 0), (2, -3), (3, 1), (9, -1)):
+            events = family_state(m, 2).events()
+            last = 2+max(events)
+            history = family_replay(m, start, last+2-start)
+            self.assertEqual([(r.date, r.report) for r in history if r.report],
+                             [(i, family_state(m, i).tag()) for i in range(start, last+1)
+                              if family_state(m, i).tag()])
+            self.assertEqual(history[-3].report, 2)
+            for i in (start, 2, last, last+2):
+                x = family_install(m, i)
+                self.assertEqual(family_decode(x), family_state(m, i))
+                self.assertEqual(identify(x.start+len(x.data)-1, x.data[-98:]),
+                                 (int(m != 0), i))
+            if m == 9:
+                self.assertEqual([p.date for p in history if p.report == 2], [32, 33, 34])
+        self.assertEqual(family_replay(2, 1, 6, "python"), family_replay(2, 1, 6))
+        for i in (1, 8):
+            self.assertEqual(family_decode(family_install(2, i), "python"), family_state(2, i))
+        with self.assertRaises(ValueError):
+            family_install(-1)
+
+    def test_common_large_program(self):
+        for m in (2, 3):
+            x = family_install(m)
+            self.assertEqual(int(cone(x, -128, 0)[::-1], 2), LARGE)
+            self.assertEqual(int(cone(x, 0, 108)[::-1], 2), HEAD+1024)
+            for r, s in product((0, 1), repeat=2):
+                outcome = family_trial(m, r, s)
+                self.assertEqual(outcome.amounts, (2*m, 2*m-r, 2*m-r-s))
+                self.assertEqual(outcome.levels, (1, 1))
+                self.assertEqual(outcome.reports, (1, 1, 0))
+            y = family_install(m, 1)
+            lo = min(x.start-64, y.start)-155
+            _, (observed,) = sample(x, [(64, lo, 172-lo)])
+            self.assertEqual(observed, cone(y, lo, 172))

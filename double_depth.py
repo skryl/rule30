@@ -1,4 +1,4 @@
-"""Moving signed and modular Rule 30 readers from Rule30.DoublePortLive.
+"""Signed and modular Rule 30 readers from Rule30.DoublePortStation.
 
 Words are finite blank-tail rows in increasing site order, ending at the
 rightmost one. Signed decoding accepts extra zeros at the left. All clock
@@ -10,6 +10,7 @@ from itertools import islice
 
 from double_counter import State
 from double_port import BASE, sweep
+from rule30 import Row
 
 PERIOD = 4096
 HEADER = 30
@@ -92,7 +93,6 @@ def _fields(x, lower, limit):
             lag += previous*bit
         else:
             yield bit
-    raise ValueError("ran out of record cells")
 
 
 def _field(z):
@@ -110,6 +110,20 @@ def _take_field(stream):
     return -value if raw and raw[0] else value
 
 
+def _signed_start(stream):
+    mask = BASE
+    if next(stream):
+        mask = 0
+        for i in range(16):
+            mask |= next(stream) << i
+    return State(0, 4*_take_field(stream), _take_field(stream), mask)
+
+
+def _payload(s):
+    table = "0" if s.mask == BASE else "1" + f"{s.mask:016b}"[::-1]
+    return table + _field(s.b//4) + _field(s.c)
+
+
 def install(s, k=None, *, limit=DEFAULT_LIMIT):
     """Signed installation, or modular installation for k+2 low bits.
 
@@ -120,8 +134,7 @@ def install(s, k=None, *, limit=DEFAULT_LIMIT):
     if k is None:
         _, n = s.coordinates(0)
         start = s.at(-n)
-        table = "0" if s.mask == BASE else "1" + f"{s.mask:016b}"[::-1]
-        data = table + _field(start.b//4) + _field(start.c)
+        data = _payload(start)
     else:
         c, n = s.coordinates(k)
         start = State(0, 0, c, s.mask)
@@ -145,11 +158,11 @@ def _slice(x, old, new):
     return x >> (old-new) if old >= new else x << (new-old)
 
 
-def _age(x, lower, wait, k, budget):
+def _age(x, lower, wait, k, budget, *, observed_only=False):
     """Use only the observed bits and their evolution, at doubling delays."""
     # Every truncated right section evolves independently. Enlarge it
     # if the next carry lies outside the section.
-    bound = budget + (PERIOD << k)
+    bound = lower if observed_only else budget + (PERIOD << k)
     span = min(64, bound)
     while True:
         y = sweep(_slice(x, lower, span), wait)
@@ -166,8 +179,100 @@ def _age(x, lower, wait, k, budget):
         else:
             return (-lag//64) % (64 << k)
         if span == bound:
+            if observed_only:
+                return None
             raise ValueError("missing carry within the finite search bound")
         span = min(2*span, bound)
+
+
+def _observe(window, limit):
+    if not window or window[-1] != "1" or set(window) - {"0", "1"}:
+        raise ValueError("expected a window ending at the rightmost one")
+    if len(window) < HEADER:
+        return None
+    x, lower = int(window[::-1], 2), len(window)-HEADER
+    wait = _wait(x >> lower)
+    try:
+        start = _signed_start(_fields(sweep(x, wait), lower, limit))
+    except StopIteration:
+        return None
+    return start, x, lower, wait
+
+
+def probe(window, k, *, limit=DEFAULT_LIMIT):
+    """Read k+2 low bits from a signed window. None asks for more cells.
+
+    No assumption about any cell to the left of the observed interval.
+    The self-delimiting fields and the necessary carries must all fit.
+    """
+    if k < 0:
+        raise ValueError("expected a nonnegative precision index")
+    data = _observe(window, limit)
+    if data is None:
+        return None
+    start, x, lower, wait = data
+    n = _age(x, lower, wait, k, 0, observed_only=True)
+    return None if n is None else start.at(n).residue(k)
+
+
+def weigh(window, i=8, j=-15, *, limit=DEFAULT_LIMIT):
+    """Read iB+jC exactly when its 32-command drift cancels."""
+    if 30*i+16*j != 0:
+        raise ValueError("the requested linear form has nonzero drift")
+    data = _observe(window, limit)
+    if data is None:
+        return None
+    start, _, _, wait = data
+    s = start.at(-wait//64)
+    return i*s.b+j*s.c
+
+
+def _scale(start):
+    return max(1, (max(0, start.b+1, start.c+1)//32).bit_length())
+
+
+def snapshot(window, *, limit=DEFAULT_LIMIT):
+    """Exact until both registers are below -1. Later aliases are possible.
+
+    Use trial() or sense() to suppress all aliases in zero detection.
+    """
+    data = _observe(window, limit)
+    if data is None:
+        return None
+    start, x, lower, wait = data
+    n = _age(x, lower, wait, _scale(start)+3, 0, observed_only=True)
+    return None if n is None else start.at(n)
+
+
+def trial(window, stopped, *, limit=DEFAULT_LIMIT):
+    """Sequential reader. Start with False and keep the returned bit."""
+    if stopped:
+        return 0, True
+    state = snapshot(window, limit=limit)
+    if state is None:
+        return None
+    return state.tag(), state.b < 0 and state.c < 0
+
+
+def station(s, *, limit=DEFAULT_LIMIT):
+    """Alternating left exterior, blank corridor and signed moving patch."""
+    _, n = s.coordinates(0)
+    start = s.at(-n)
+    p = _scale(start)
+    gap = PERIOD << p
+    span = 3*(len(_payload(start))+1) + (8192 << (p+3))
+    word = install(s, limit=limit)
+    return Row(word.rjust(2*gap+span+HEADER, "0"), 1-gap, left="10")
+
+
+def sense(window, site_zero, *, limit=DEFAULT_LIMIT):
+    """Independent observation at any command date on station(s)."""
+    if site_zero == 1:
+        return 0
+    if site_zero != 0:
+        raise ValueError("expected the bit at site zero")
+    state = snapshot(window, limit=limit)
+    return None if state is None else state.tag()
 
 
 def decode(word, k=None, *, limit=DEFAULT_LIMIT):
@@ -182,9 +287,11 @@ def decode(word, k=None, *, limit=DEFAULT_LIMIT):
         # Signed fields terminate themselves, so stop as soon as both
         # fields and the final sentinel have been read.
         stream = _fields(sweep(x, wait), lower, limit)
-        mask = sum(next(stream) << i for i in range(16)) if next(stream) else BASE
-        start = State(0, 4*_take_field(stream), _take_field(stream), mask)
-        if next(stream) != 1:
+        try:
+            start = _signed_start(stream)
+        except StopIteration as exc:
+            raise ValueError("ran out of record cells") from exc
+        if next(stream, None) != 1:
             raise ValueError("missing sentinel")
         precision = max(1, (lower//8192).bit_length())
         return start.at(_age(x, lower, wait, precision, 3*(lower+1)))

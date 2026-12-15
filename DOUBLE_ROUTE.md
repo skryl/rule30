@@ -72,6 +72,44 @@ controller. The debit cell carries the actual arithmetic decision and
 affects the register. Changing it cannot redirect the source C counter.
 A reusable register-controlled counter update remains open.
 
+## A fixed halt detector selected by the data
+
+[DoubleRouteAlarm](Rule30/DoubleRouteAlarm.lean) adds a literal
+65-cell word at sites 0 through 64. Its little-endian value is
+`0xdaaaaaaaaaaaaaaa`, including a zero at site 64. Write F for the
+first report time. The same detector serves all inputs and all
+four choices of W and D.
+
+| W | D | Acceptance | Exact firing time |
+|---|---|---|---|
+| 0 | 0 | Never | — |
+| 0 | 1 | i < j | F + 146 |
+| 1 | 0 | j < i | F + 133 |
+| 1 | 1 | i ≠ j | F + 188 for i < j, F + 169 for j < i |
+
+`Toffoli.Alarm.exactly` and `Toffoli.Alarm.unique` exclude every
+other tick, including the infinite future. At equal inputs the
+detector stays silent. The two dates are still compiled by the original
+signed counter schedule.
+
+The written target directly affects halting. With W = 1 and D = 0,
+set just site 71 on the row at F + 65. A zero selects j < i and a one
+selects i < j. The corresponding unique matches occur 68 and 72 ticks
+after that row. This separate experiment changes no other cell or
+part of the program. `Toffoli.Alarm.steer` and
+`Toffoli.Alarm.selective` cover both initial levels and all inputs.
+
+The proof checks the finite header on approach to the first report.
+During the dark interval between unequal reports, the first 64 cells
+settle into a permanent alternating prefix by offset 209, until the
+next pulse arrives. This bounds the search independently of the
+difference between i and j. Five alternating cells force the preceding
+value at the first of them. The long alternating prefix of the detector
+therefore requires at least 14 preceding dark ticks once that much time
+has elapsed. This excludes the final high pulse and the terminal
+ten-tick clock. Even after the separate cell edit, the last high pulse
+resets enough cells to restore the clock.
+
 ## Proofs and replay
 
 * [DoubleRouteSeed](Rule30/DoubleRouteSeed.lean) proves the dates,
@@ -94,8 +132,9 @@ A reusable register-controlled counter update remains open.
   result and tick 8 data produces their XOR at site 72.
 
 ```sh
-lake build Rule30.DoubleRoute
+lake build Rule30.DoubleRouteAlarm
 python3 double_route.py 1 1 1 0
+python3 double_route.py 1 2 1 0
 python3 -m unittest discover -s tests -p test_double_route.py
 ```
 

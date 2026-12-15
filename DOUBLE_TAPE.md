@@ -73,6 +73,44 @@ The proof of the gate uses a ten-tick moving cut near the marker and a
 periodic two- or four-bit calculation on the command's lower neighbors.
 The upper tail beyond the incoming head is unrestricted.
 
+## Unbounded memory on the command side
+
+Remove the right marker from the accumulator board. The resulting
+`stream` is a fixed finite modification of the same stock. Theorem
+`running` gives a growing A, a toggling accumulator, and the last
+physical write for every checkpoint on this one infinite trajectory.
+For any restored right marker, theorem `Incoming.sameLower` proves
+agreement with this stream on **all** rays below the command origin
+at every tick before `2020b + 1870`.
+
+Theorem `binary` takes the spacing, A and the data bits before choosing
+B. For each `k` compare the stream with itself after `2^k` transfers
+in the frame moving right at speed one. Its rightmost difference
+`r[k]` exists in the finite interval
+
+```
+200 + 202a − 1818·2^k  ≤  r[k]  <  o.
+```
+
+The lower bound follows from the moving left marker. The upper suffix
+returns exactly. The first ray is the accumulator at `o − 5`, and each
+subsequent ray lies strictly farther left. The
+[carry-ray register](Rule30/TransitFrontRegister.lean) then supplies
+one new bit per doubling. At checkpoint `i` read the physical sites
+`2020i + r[k]` for `0 ≤ k < n`. Each kth bit complements after
+`2^k` transfers. Together the first n bits visit every n-bit word once
+in each block of `2^n` transfers.
+
+The same probes work on every finite countdown through its first zero.
+At that zero, the raw word recovers `b mod 2^n` for any width n.
+The bits form a permuted encoding. The decoder `Transit.Front.find`
+uses the fixed stream to determine the phase. For example, with
+`a = w = P = S = 0` the first three rays are 228, 223 and 221.
+The first eight raw words in tap order are
+`011, 111, 001, 100, 010, 110, 000, 101`.
+Finding the taps and decoding the word are external observations.
+Only the first tap has a proved connection to the live gate here.
+
 ## Replacement and an obstruction to feedback
 
 `Registers.leftWrite` and `Registers.rightWrite` are valid at any
@@ -123,6 +161,7 @@ lake build Rule30.DoubleTape
 python3 -B -m unittest discover -s tests -p test_double_tape.py -v
 python3 double_tape.py 1 3 --data 1 1
 python3 double_tape.py 1 3 --accumulator 0 0
+python3 double_tape.py 0 10 --memory 3
 python3 double_tape.py 1 2 --sweep
 ```
 

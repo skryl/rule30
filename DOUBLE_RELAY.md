@@ -1,10 +1,10 @@
 # Two consecutive joint-zero decisions
 
-[Rule30.Double.Relay](Rule30/DoubleRelay.lean) gives a 64-tick two-counter
-instruction whose C debit can depend on a zero test. One fixed program
-works for two families of signed launch states. Its first two B-zero
-commands run on the same Rule 30 trajectory. The first gate changes the
-next C register, which supplies the input to the second gate.
+[Rule30.Double.Relay.Family](Rule30/DoubleRelayFamily.lean) gives a
+64-tick instruction whose C debit depends on a zero test. Two independent
+naturals n and m give phase-zero launches with **B = 30n and C = 16n + 2m**.
+The first two B-zero commands run on the same Rule 30 trajectory. The first
+gate changes the next C register, which supplies the second gate's input.
 
 All right-hand sides below use the old values. Square brackets denote a
 Boolean converted to 0 or 1.
@@ -15,7 +15,16 @@ B' = B - [A ≠ 0]
 C' = C - (if B = 0 then [C ≠ 0] else B mod 2)
 ```
 
-For each input bit `a`, date 0 means `(A,B,C) = (0,0,2a)`. Date -32n
+At date 0 the registers are `(0,0,2m)`. Starting 32n commands earlier, the
+eleven-site joint detector fires exactly at ticks 2048n and 2048n+64 if
+m=0 and never if m>0. At every date, a later C-zero event and 98 cells at
+the right edge suffice to recover the ordinary simulated state. The live
+decoder also reads the C value at the station from its local wires.
+
+## The single-cell pair
+
+The [basic pair](Rule30/DoubleRelay.lean) consists of m=0 and m=1.
+For each input bit `a = m`, date 0 means `(A,B,C) = (0,0,2a)`. Date -32n
 has `(0,30n,16n+2a)` for any natural n. At dates 0, 1 and 2 the physical
 outcomes are as follows.
 
@@ -100,6 +109,43 @@ These three levels distinguish all eight histories. Every comparison
 restores the common period-155 left clock at tick 128. No marker occurs
 between the three command rows or at any later tick.
 
+## Larger station amounts
+
+For m ≥ 2 keep the positive input head and use
+`4c3e6a65edf35df09e093293d9cbc913` on sites -128 through -1.
+The two 64-bit halves separate the jobs of the two instructions. The
+first half, on sites -64 through -1, stays identical for every m.
+The new lower half suppresses the marker at tick 128 since C is still
+positive. For all forced levels r and s, the same four local wires now
+encode residuals `2, 2-r, 2-r-s`. Adding the constant high amount
+`h = 2(m-1)` gives the signed sequence `2m, 2m-r, 2m-r-s`. At date 2,
+when the marker is absent, site 10 describes the low residual only.
+
+After date 2 the ordinary state follows the unmasked parity program
+from `(14,-1,h)`. Append 64-bit guarded slots below the two live
+commands to signal all its later zero events. The high controller is
+untouched. If L counts commands from date 2 to the final event and
+`u = max(0,m-1)`, the kernel-checked bounds are
+
+```
+2u ≤ L ≤ 32(floor(u/8) + 1).
+```
+
+For example, m=9 gives C=18 at date 0. The B-zero markers occur at
+dates 0 and 1. The three C-zero markers occur at dates 32, 33 and 34.
+No other tick carries the marker.
+
+To recover m, the same 98-cell suffix as in the basic pair gives the
+bit `[m ≠ 0]`. Read any C-zero date j ≥ 2 from the ordinary trajectory.
+Run the **source** parity program from `(14,-1,0)` for j-2 commands.
+Its final C is minus the high amount, because the two trajectories have
+the same phase and B. On the positive branch m is one plus half that
+amount. The zero branch gives m=0 directly. This works for every signed
+row, using the signed inverse when a needed marker has passed.
+`family_decode` implements this procedure with a bounded search.
+The local forced comparisons hold the original high amount fixed.
+The subsequent guarded slots are certified on the ordinary trajectories.
+
 ## Construction and checks
 
 The 128 command bits were found by searching moving rows. A packed
@@ -111,8 +157,9 @@ chosen higher columns fixed. The finite verification in
 words with kernel reduction. It does not rely on the search.
 
 To prepare any signed date, advance the displayed 236-bit word in the
-moving frame by 128 ticks and attach the Decade clock below site 0.
-Use the signed inverse or forward evolution from this terminal row.
+moving frame by 128 ticks. Append the later slots if needed and attach
+the Decade clock below site 0. Use the signed inverse or forward
+evolution from this terminal row.
 [DoubleRelayRows](Rule30/DoubleRelayRows.lean) proves that the two
 preimages at date 0 differ only in the input cell. The unedited rows
 have a rightmost one at `107+64*i`. Its absolute address gives the date.
@@ -136,8 +183,14 @@ The Lean results are in namespace `Rule30.Double.Relay`.
 | Physical debits, parities, all-tick reports | `physical`, `parities`, `track`, `times` |
 | Restricted simulation and halting equivalence | `simulation`, `halts` |
 
+The extension in `Rule30.Double.Relay.Family` proves `early`, `step`,
+`intervention`, `physical`, `parities`, `track`, `times`, `recover`, `size`,
+`halts` and `launch` for all m. Its two-sided simulation includes both
+members of the single-cell pair.
+
 ```sh
-lake build Rule30.DoubleRelay
+lake build Rule30.DoubleRelayFamily
+python3 double_relay.py 9 --start -1 --commands 36
 python3 double_relay.py 1 --start -32 --commands 65
 python3 double_relay.py 0 --backend python
 python3 -m unittest discover -s tests -p test_double_relay.py -v
@@ -149,9 +202,12 @@ left period, and direct sampling of both signed histories.
 
 ## Scope
 
-The two inputs have correlated counter magnitudes. B reaches zero once
-for two consecutive commands. The full source relation covers those two
-signed histories, and the diagnostic overrides establish local causal
-dependence only. A construction for arbitrary independent B and C, a
-return to a later B-zero phase and a program counter controlled by the
-branch remain open. This result does not prove universality.
+The phase-zero launches cover B divisible by 30 and even C at least
+16(B/30). B reaches zero once for two consecutive commands. Both
+positive-branch debits are 1 on the ordinary trajectories. The tests
+with imposed gate outputs establish local causal dependence, including
+a changed second test on the zero input. They do not establish that a
+forced execution can keep using the original later event schedule.
+Arbitrary signed operand pairs, a return to another B-zero phase and
+a program counter controlled by the branch remain open. This result
+does not prove universality.

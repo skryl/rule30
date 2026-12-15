@@ -90,10 +90,45 @@ when both signed values have changed. The same queries would give
 the same answer. This obstruction concerns moving observations
 without a patch bound. Stationary detectors are a separate case.
 
+## What can be read without a patch bound?
+
+On the **same signed installation**, [probe](Rule30/DoublePortProbe.lean)
+reads low digits from a suffix of the current row. A trial with room
+for h message bits succeeds exactly when the complete signed fields
+fit. The trial needs at most `3(h+1)+8192·2^k` rays below the port.
+The first success certifies the record size independently of k and
+the command date. Increasing the precision now certifies any nonzero
+linear combination `iB+jC`, since a nonzero integer eventually has a
+nonzero residue. Such a search runs forever on a true zero.
+
+There is a sharp [classification for zero](Rule30/DoublePortLinear.lean).
+Finite moving observations can certify `iB+jC=0` on every positive
+instance **if and only if** `30i+16j=0`. For nonzero drift, the
+joint-zero start and a later return of the observed suffix require
+opposite answers. When drift cancels, the six taps and the signed
+fields recover the exact integer value, even if it is unbounded over
+inputs. For example `weigh` computes `8B−15C` by taking the aligned
+pair back the measured number of commands to the next checkpoint.
+Any omitted 64-command blocks contribute zero to that difference.
+
+```python
+from double_counter import State
+from double_depth import install, evolve, probe, weigh
+
+w = evolve(install(State(0, 4, 4)), 64*257)
+assert len(w) == 32948
+assert probe(w[-64:], 6) == State(15, 20, 131)  # both amounts modulo 256
+assert weigh(w[-64:]) == -13                    # exact signed 8B−15C
+```
+
+The Python readers stop early when all required rays fit and return
+`None` if the observed window is too short. The 64-cell suffix in
+this example is specific to the data and precision.
+
 ## Replay
 
 ```sh
-lake build Rule30.DoublePortLocal Rule30.DoublePortLive
+lake build Rule30.DoublePortLinear
 python3 -m unittest discover -s tests -p test_double_depth.py
 python3 double_depth.py 0 0 1 --rounds 1
 python3 double_depth.py 15 -8 -3 --rounds 80
