@@ -11,7 +11,7 @@ open Plan.Packed
 /-- Traverse the packed orbit once, keeping the position of the center
 in m. The all-zero shortcut also forces kernel evaluation of the three
 accumulators at each step, avoiding a deep stack of postponed shifts. -/
-private def trace : Nat → Nat → Nat → Nat → Nat
+def trace : Nat → Nat → Nat → Nat → Nat
   | 0, _, _, y => y
   | n+1, x, m, y => if x+m+y = 0 then 0 else
       trace n ((x <<< 2) ^^^ ((x <<< 1) ||| x)) (m <<< 1) (y ||| (x &&& m))
@@ -37,7 +37,7 @@ private theorem collect (s : Nat) :
       simp [off]
     simp [e]
 
-private theorem trace_ok (n s : Nat) :
+theorem trace_ok (n s : Nat) :
     trace n (Counter.orbit s) (2^s) (history s) = history (s+n) := by
   induction n generalizing s with
   | zero => rfl
