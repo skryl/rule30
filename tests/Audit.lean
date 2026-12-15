@@ -5411,6 +5411,107 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Block.terminal
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.insert
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.ordinary
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.segment
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.built
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.bound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.written
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.commonLower
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.heads
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.quiet
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.selector
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.letters
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.fifo
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.delay
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.replacement
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.unchanged
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.editEvents
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.editQuiet
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.reverse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.terminal
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.stopped
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.cutStops
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.admissible
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.gap
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.alternating
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.both
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.finalChange
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.runs
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Flow.Gate.path
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Flow.Path.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Flow.Path.shared
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Flow.Path.packets
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Flow.Path.splicePackets
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Flow.Path.column
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Flow.Path.spliceColumnHits
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Flow.initialAgreement
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Flow.Path.spliceAgreement
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Flow.compare
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.time
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.inverse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.reaches
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.next
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.hits
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.interval
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.monotone
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.repeats
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.built
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.selector
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.continuation
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.track
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.decoded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.orderTime
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.consecutive
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.generated
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.sourceBit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.replacement
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.changedView
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.editEvents
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.toggled
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.seeds
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.changed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.shift
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.different
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.letters
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.fifo
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Alternate.Beacon.lastAtPort
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.built
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.budget
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.heartbeat
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.after_halt
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.sound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.uniform
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.Staged.same
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.Target.splice
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.Target.change_live
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.Target.pulse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.Demo.header
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.Demo.regular
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.Demo.serial
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.Demo.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.Demo.gap
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Clock.Demo.persistent
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Guard.short
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Guard.cold
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Guard.live
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Guard.erased
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Guard.ordinary
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Guard.inserted
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Guard.Returning.lap
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Guard.Returning.erase
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Guard.after_laps
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

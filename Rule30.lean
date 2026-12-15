@@ -367,6 +367,10 @@ import Rule30.CompassQueueFlareDrainRawEdit
 import Rule30.DoubleTapePentPulseDelay
 import Rule30.CyclicBankResult
 import Rule30.CompassGrowthCounterRacePairTagResult
+import Rule30.DoubleRelayAlternateSimulation
+import Rule30.DoubleRelayBeaconTiming
+import Rule30.DoubleTapePentRadixClockExample
+import Rule30.CompassGrowthCounterRacePairTagGuardResult
 -- End noncyclic research
 
 import Rule30.Cascade
