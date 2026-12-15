@@ -611,3 +611,6 @@ import Rule30.CompassBellApertureSevenMirrorControl
 import Rule30.WatchHeadCanalDockTagResult
 import Rule30.HiddenTileLoopCycle
 import Rule30.ForwardLoomPhaseInterval
+import Rule30.WatchHeadCanalBeatRequests
+import Rule30.CompassQueueFlareDockLoss
+import Rule30.CompassQueueFlareCascadeDockPair
