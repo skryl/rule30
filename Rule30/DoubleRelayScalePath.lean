@@ -6,7 +6,7 @@ surplus represented twice. After q further transfers the two legal
 orbits enter one common DECJZ X instruction. The ensuing arithmetic
 paths have different lengths in source instructions.
 -/
-namespace Rule30.Two.Scale
+namespace Rule30.Two.RelayScale
 open Choice (board center distance)
 open Choice.Index (tag)
 open Ferry (payRow Matches Valid)
@@ -121,4 +121,4 @@ theorem path (x y q : Nat) (g f : Bool) (p : 0<q) (h : max x y=min x y+2*q+1)
   change 524+t=13*distance (3*q+1+1) (padding x y)+4 ↔ _=13*distance (slots x y) (padding x y)+4
   unfold distance;omega
 
-end Rule30.Two.Scale
+end Rule30.Two.RelayScale

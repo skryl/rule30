@@ -5,7 +5,7 @@ Equal unbounded amounts at the intervention, one shared DECJZ X,
 then a copy versus a doubling. The terminal register sums and the
 numbers of executed source instructions differ.
 -/
-namespace Rule30.Two.Scale
+namespace Rule30.Two.RelayScale
 open Choice (board center)
 open Choice.Index (tag)
 open Feedback.Wall
@@ -179,4 +179,4 @@ theorem zeroResponse {r : Row} {q d s k : Nat} {g : Bool}
   rw [show t=1036+(t-1036) by omega,run_add,flip_resume,p.alarm,Choice.later]
   exact and_congr (by omega) Iff.rfl
 
-end Rule30.Two.Scale
+end Rule30.Two.RelayScale

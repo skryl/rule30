@@ -1238,20 +1238,20 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Gapped.Ripple.Byte.Latch.fire
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Gapped.Ripple.Byte.Ready.launch
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Gapped.Ripple.Byte.Ready.forceFlag
-#print axioms Two.Scale.decisive
-#print axioms Two.Scale.path
-#print axioms Two.Scale.exact
-#print axioms Two.Scale.test
-#print axioms Two.Scale.zeroResponse
-#print axioms Two.Scale.count
-#print axioms Two.Scale.correct
-#print axioms Two.Scale.pulse
-#print axioms Two.Scale.classification
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Timer.Pad.one_site
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Timer.Pad.detector
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Timer.Pad.equivalent
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Delay.diverge
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Fast.Delay.delayed
+#print axioms Two.RelayScale.decisive
+#print axioms Two.RelayScale.path
+#print axioms Two.RelayScale.exact
+#print axioms Two.RelayScale.test
+#print axioms Two.RelayScale.zeroResponse
+#print axioms Two.RelayScale.count
+#print axioms Two.RelayScale.correct
+#print axioms Two.RelayScale.pulse
+#print axioms Two.RelayScale.classification
 }
 -- End noncyclic research audit
 

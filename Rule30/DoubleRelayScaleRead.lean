@@ -6,7 +6,7 @@ Only the timing marker and the current counter tracks are needed.
 The two cells that decode the incoming branch direction are separate
 from the X-zero wire.
 -/
-namespace Rule30.Two.Scale
+namespace Rule30.Two.RelayScale
 open Choice (board center distance)
 open Ferry (payRow receiver readJob Valid Matches)
 open Recurrent
@@ -190,4 +190,4 @@ theorem exact (x y : Nat) (g : Bool) {t b : Nat} (ht : t≤1040*slots x y+8)
   rw [physical _ _ _ p] at b0
   exact located v b0 u (by change u≤1040*(slots x y-k)+8;omega)
 
-end Rule30.Two.Scale
+end Rule30.Two.RelayScale

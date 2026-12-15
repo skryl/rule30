@@ -5,7 +5,7 @@ Exact timing of the source instruction table. Each transfer occupies
 the same physical slot for either direction. In the second transfer
 the doubling path issues one extra increment on each unit.
 -/
-namespace Rule30.Two.Scale
+namespace Rule30.Two.RelayScale
 open Choice (board center distance)
 open Ferry (payRow receiver)
 open Feedback.Wall Recurrent
@@ -19,9 +19,9 @@ inductive View : Config PC → Row → Prop where
   | compare {r n x y g d} (a : Ready r n (.pair x y) g d) :
       View (second x y g) (run (board r n d) 5)
   | branch {r n q g d} (a : Ready r (n+1) (.send 0 q) g d) :
-      View (Scale.branch q g) (run (board r (n+1) d) 4)
+      View (RelayScale.branch q g) (run (board r (n+1) d) 4)
   | take {r n q d} (a : Ready r (n+1) (.send 0 q) true d) :
-      View (Two.step program (Scale.branch q true)) (run (board r (n+1) d) 5)
+      View (Two.step program (RelayScale.branch q true)) (run (board r (n+1) d) 5)
   | pay {r n j g d} (a : Ready r (n+1) j g d) (p : j.next.pays=true) (f : Bool) :
       View (j.next.pending (j.raw.pick g ^^ f)) (payRow r n d f)
   | again {r n j g d} (a : Ready r (n+1) j g d)
@@ -95,14 +95,14 @@ theorem View.step (v : View q z) (h : ¬stopped program q) :
         rw [moved];exact ⟨4,by decide,by decide,.branch a,fun _ l => small a (by omega)⟩
       | succ k =>
         refine ⟨524,by decide,by decide,?_,fun _ l => a.early (by omega)⟩
-        cases g <;> exact Scale.pay a rfl
+        cases g <;> exact RelayScale.pay a rfl
     | scale k u =>
       change n=k at e;subst n
       cases k with
-      | zero => rw [ended];exact ⟨8,by decide,by decide,Scale.done a,fun _ => small a⟩
+      | zero => rw [ended];exact ⟨8,by decide,by decide,RelayScale.done a,fun _ => small a⟩
       | succ k =>
         refine ⟨524,by decide,by decide,?_,fun _ l => a.early (by omega)⟩
-        cases g <;> exact Scale.pay a rfl
+        cases g <;> exact RelayScale.pay a rfl
   | @compare r n x y g d a =>
     have e : n=max (up x y) (up y x) := a.exactSize
     unfold up at e
@@ -111,14 +111,14 @@ theorem View.step (v : View q z) (h : ¬stopped program q) :
       obtain ⟨rfl,rfl⟩ : x=0 ∧ y=0 := by omega
       rw [terminal]
       refine ⟨3,by decide,by decide,?_,?_⟩
-      · rw [← run_add];exact Scale.done a
+      · rw [← run_add];exact RelayScale.done a
       intro i l;rw [← run_add];exact small a (by omega)
     | succ n =>
       by_cases b : x=0 ∨ y=0
       · rw [unpaired _ _ _ (by omega) b]
         refine ⟨519,by decide,by decide,?_,?_⟩
         · rw [← run_add]
-          exact Scale.pay a (by cases x <;> cases y <;> first | rfl | omega)
+          exact RelayScale.pay a (by cases x <;> cases y <;> first | rfl | omega)
         intro i l;rw [← run_add];exact a.early (by omega)
       obtain ⟨x,rfl⟩ : ∃ k, x=k+1 := ⟨x-1,by omega⟩
       obtain ⟨y,rfl⟩ : ∃ k, y=k+1 := ⟨y-1,by omega⟩
@@ -132,14 +132,14 @@ theorem View.step (v : View q z) (h : ¬stopped program q) :
   | @branch r n q g d a =>
     cases g
     · refine ⟨520,by decide,by decide,?_,?_⟩
-      · rw [← run_add];exact Scale.pay a rfl
+      · rw [← run_add];exact RelayScale.pay a rfl
       intro i l;rw [← run_add];exact a.early (by omega)
     refine ⟨1,by decide,by decide,?_,?_⟩
     · rw [← run_add];exact View.take a
     intro i l;rw [← run_add];exact a.early (by omega)
   | take a =>
     refine ⟨519,by decide,by decide,?_,?_⟩
-    · rw [← run_add];exact Scale.pay a rfl
+    · rw [← run_add];exact RelayScale.pay a rfl
     intro i l;rw [← run_add];exact a.early (by omega)
   | @pay r n j g d a p f =>
     by_cases e : (j.next.pending (j.raw.pick g ^^ f)).pc=.twice
@@ -163,4 +163,4 @@ def simulation : Realizes program detector where
     obtain ⟨t,l,_,w,u⟩ := v.step h
     exact ⟨t,l,w,u⟩
 
-end Rule30.Two.Scale
+end Rule30.Two.RelayScale

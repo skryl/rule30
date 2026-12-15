@@ -5,7 +5,7 @@ Doubling only the surplus reserves the second group of slots.
 Neither operand order nor the starting instruction affects the
 total stored height, which is twice the larger input.
 -/
-namespace Rule30.Two.Scale
+namespace Rule30.Two.RelayScale
 open Feedback (input args args_input)
 open Feedback.Wall
 
@@ -76,4 +76,4 @@ theorem direction (x y k : Nat) (g : Bool) :
   simp only [Choice.pointer,show min (up x y) (up y x)=min x y by unfold up;omega,
     show (up y x<up x y ↔ y<x) by unfold up;omega]
 
-end Rule30.Two.Scale
+end Rule30.Two.RelayScale

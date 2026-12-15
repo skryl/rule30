@@ -6,7 +6,7 @@ One bit records the side occupied by the surplus, the other is
 the X-zero signal. Reversing just the latter leaves the occupied
 side bit intact and selects the opposite arithmetic path.
 -/
-namespace Rule30.Two.Scale
+namespace Rule30.Two.RelayScale
 open Choice (board center distance)
 open Ferry (payRow receiver)
 open Recurrent Recurrent.Line Packet
@@ -111,4 +111,4 @@ theorem later_eq (a : Ready r (n+1) j g d) (f : Bool) :
   · rw [b,Bool.xor_false]
   rw [edited,reverseWire,b]
 
-end Rule30.Two.Scale
+end Rule30.Two.RelayScale

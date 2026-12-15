@@ -5,7 +5,7 @@ A common DECJZ X instruction is reached with the surplus on one
 side or the other. The X-positive path copies the surplus to Y.
 The X-zero path doubles the surplus while transferring it to X.
 -/
-namespace Rule30.Two.Scale
+namespace Rule30.Two.RelayScale
 
 inductive PC
   | first (yFirst : Bool)
@@ -160,4 +160,4 @@ theorem moved (q : Nat) (g : Bool) :
 theorem doubled (q : Nat) :
     Two.step program (Two.step program (branch q true))=(Task.scale q 0).pending true := rfl
 
-end Rule30.Two.Scale
+end Rule30.Two.RelayScale
