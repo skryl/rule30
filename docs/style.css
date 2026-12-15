@@ -522,8 +522,10 @@ button.loop-line{font:12px var(--mono);color:var(--muted);border:1px solid trans
 .count-digits b{font:16px var(--mono);padding:4px 7px;background:var(--raised);border:1px solid #375042;border-radius:4px;color:var(--accent)}
 .count-digits.matched b{background:var(--accent);color:var(--bg)}
 .count-bench .monitor .count-records{gap:3px}
-.count-record{display:grid;grid-template-columns:3em 1fr 5ch 5ch;gap:6px;width:100%;font:13px var(--mono);text-align:right;padding:6px}
+.count-list{max-height:155px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;position:relative}
+.count-record{display:grid;grid-template-columns:4ch 1fr 5ch 5ch;gap:6px;width:100%;font:13px var(--mono);text-align:right;padding:6px}
 .count-record span:nth-child(-n+2){text-align:left}
+.count-record span:nth-child(2){font-size:12px}
 button.count-record:hover{background:var(--raised)}
 button.count-record[aria-current=true]{color:var(--accent);background:#203526}
 .count-record.minor{color:var(--muted);font-size:12px}

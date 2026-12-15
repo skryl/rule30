@@ -1,5 +1,6 @@
 import {$,$$,icon,Player,stage,controls} from "./player.mjs";
 import {twoCounter,counterModes,instructions} from "./two-counter-engine.mjs";
+import {returnEdits,returnMax,returnOps} from "./two-counter-return.mjs";
 import {counterRevision} from "./two-counter-notes.mjs";
 import {proof} from "./research.mjs";
 
@@ -7,16 +8,66 @@ const integer=(v,fallback)=>/^\d{1,5}$/.test(v)&&Number(v)<=65535?Number(v):fall
 const digits=value=>[...value].map(bit=>`<b>${bit}</b>`).join("");
 const seek=(t,label)=>`<button type="button" class="jump" data-count-t="${t}"><span>${label}</span><b>t ${t}</b>${icon("right",14)}</button>`;
 
+function returnDetails(s){
+  const more=s.x>s.y,transfer=s.x>s.y+1;
+  const firstDrain=s.records.find(r=>r.pc==="drain");
+  return `<section class="card">
+      <h2>Cancel, transfer and count down</h2>
+      <p>The first loop subtracts one from each nonzero counter. If X runs out first or both reach zero together, the last Y test leads to HALT. Otherwise, the next loop adds one to Y for every other unit left in X, starting with the first. The final loop spends the new Y.</p>
+      <div class="jumps">${seek(0,"Start")}
+        ${seek(512*Math.min(s.x,s.y),"Leave the first loop")}
+        ${more?seek(firstDrain.t,"Read Y = "+firstDrain.y):""}
+        ${seek(s.end,"First 1101")}</div>
+      <p>The first match occurs at tick <b>${s.end}</b>. ${s.edit==="drain"?"The edit forced the last loop to exit early.":s.x<s.y?"X was smaller. The delay is 512X + 11.":"X was at least Y. The delay is 512X + 73."} The detector always reads sites 9–12.</p>
+      ${proof("DoubleRelayReturnMotion","Return.timing",counterRevision,109)}
+    </section>
+    <section class="card">
+      <h2>Two ways to change the run</h2>
+      <p>Try X = 4 and Y = 1. Moving the two remaining X units into Y at tick 768 starts the countdown at three instead of two. It starts earlier and ends at the same tick. Forcing Y to zero at the first countdown test brings the report forward by 768 ticks.</p>
+      <p>${transfer?"At tick "+s.transfer+", site 276 can shorten X. ":"Use X ≥ Y + 2 to move units. "}${more?"At tick "+s.drain+", site −48 can zero Y.":"Use X > Y for a countdown."} The camera centers on the purple cell at a test. The diagram shows the bit before a flip. The table reads the edited row and its successors.</p>
+      <details><summary>What does the reader know?</summary>
+        <p>Each line comes from the current row. The reader measures marker distances from a striped background and fixed sites. The browser uses capacity 6. The Lean proof applies to arbitrary natural inputs with capacity at least X. Both operands are encoded twice. This particular program always halts.</p>
+        ${proof("DoubleRelayReturnEdit","Ride.redistribute",counterRevision,53)}
+        ${proof("DoubleRelayReturnZero","Down.intervene",counterRevision,59)}
+      </details>
+      <a class="source" href="#proof?route=counters">Two-counter proofs →</a>
+    </section>`;
+}
+
+function returnPanel(s){
+  const edit=(key,label)=>`<button type="button" class="outline" data-count-edit="${key}"
+    aria-pressed="${s.edit===key}">${label}</button>`;
+  return `<h3>${s.flip?"Edited copy · site "+s.flip[1]:"Change a single cell"}</h3>
+    <p id="count-sample"></p>
+    <div class="row">${s.x>s.y+1?edit("transfer","Move X to Y"):""}
+      ${s.x>s.y?edit("drain","Zero Y"):""}
+      ${s.flip?'<button type="button" class="count-reset" data-count-edit="none">Reset</button>':""}
+      ${s.x<=s.y+1?'<button type="button" class="outline" data-count-example>Load 4, 1</button>':""}</div>`;
+}
+
+function returnReport(s,t){
+  const cur=$('.count-list [aria-current="true"]'),list=$(".count-list");
+  const a=cur.getBoundingClientRect(),b=list.getBoundingClientRect();
+  if(a.top<b.top||a.bottom>b.bottom)list.scrollTop+=a.top-b.top-list.clientHeight/2+a.height/2;
+  const pin=s.marks.get(t);
+  $("#count-sample").textContent=s.flip?.[0]===t?
+    `Tick ${t} · site ${pin} changes from ${s.cell(t,pin)} to ${1-s.cell(t,pin)}.`:
+    pin===276?"The eastern marker can move here. The western sum stays fixed.":
+    pin===-48?`Site −48 reads ${s.cell(t,-48)}. The countdown ${s.cell(t,-48)?"continues":"ends"}.`:
+    s.x<=s.y?"No transfer on this input. Try a larger X.":`Countdown starts at tick ${s.records.find(r=>r.pc==="drain").t}.`;
+}
+
 function report(s,t){
   const word=s.window(t);
   $("#count-window").innerHTML=digits(word);
   $("#count-window").classList.toggle("matched",word===s.pattern);
   $("#count-status").textContent=word===s.pattern?"Match now":
-    s.hits[0]<t?`Hit at ${s.hits[0]}`:t>s.turn?"Silent forever":"No hit yet";
+    s.hits[0]<t?`Hit at ${s.hits[0]}`:s.mode!=="return"&&t>s.turn?"Silent forever":"No hit yet";
   $("#count-now").textContent=`Tick ${t} · sites ${s.site}–${s.site+s.pattern.length-1}`;
   const sample=s.records.findLast(r=>r.t<=t);
   for(const button of $$("[data-count-record]"))
     button.setAttribute("aria-current",String(+button.dataset.countRecord===sample.t));
+  if(s.mode==="return")return returnReport(s,t);
   $("#count-sample").textContent=t<s.turn?"The two signals are still forming.":
     t===s.turn?`Read X zero = ${s.controls[0]} and Y positive = ${s.controls[1]}.`:
     `The gate received ${s.sent.join("")}. Site ${s.site+s.pattern.length-1} became ${s.cell(s.turn+1,s.site+s.pattern.length-1)}.`;
@@ -33,19 +84,20 @@ function monitor(s){
     <div class="count-records">
       <h3>Decoded instructions</h3>
       <div class="count-record minor"><span>Tick</span><span>Label · operation</span><span>X</span><span>Y</span></div>
-      ${s.records.map(r=>`<button type="button" class="count-record" data-count-record="${r.t}" data-count-t="${r.t}">
-        <span>${r.t}</span><span>${r.pc} · ${instructions[r.pc]}</span><span>${r.x}</span><span>${r.y}</span></button>`).join("")}
+      <div class="count-list">${s.records.map(r=>`<button type="button" class="count-record" data-count-record="${r.t}" data-count-t="${r.t}">
+        <span>${r.t}</span><span>${r.pc} · ${s.mode==="return"?returnOps[r.pc]:instructions[r.pc]}</span><span>${r.x}</span><span>${r.y}</span></button>`).join("")}</div>
     </div>
     <div class="count-compare">
-      <h3>${s.edit==="none"?"Ordinary run":"Edited copy"} · tick ${s.turn}</h3>
+      ${s.mode==="return"?returnPanel(s):`<h3>${s.edit==="none"?"Ordinary run":"Edited copy"} · tick ${s.turn}</h3>
       <p id="count-sample"></p>
       <div class="row">${edit("x","X exit")}
         ${s.mode==="joint"?edit("y","Y flag"):""}
-        ${s.edit!=="none"?'<button type="button" class="count-reset" data-count-edit="none">Reset</button>':""}</div>
+        ${s.edit!=="none"?'<button type="button" class="count-reset" data-count-edit="none">Reset</button>':""}</div>`}
     </div>`;
 }
 
 function details(s){
+  if(s.mode==="return")return returnDetails(s);
   const joint=s.mode==="joint",file="TwoSixValve"+(joint?"Joint":"Fixed");
   const tag=(name,j,f)=>proof(file+"Simulation",(joint?"Joint.":"Fixed.")+name,counterRevision,joint?j:f);
   return `<section class="card">
@@ -72,12 +124,17 @@ function details(s){
 
 export function counterView({main,params,share,navTo,shareButton,intro}){
   const mode=Object.hasOwn(counterModes,params.get("mode"))?params.get("mode"):"joint";
-  const options=mode==="joint"?["x","y","xy"]:["x"];
-  let s=twoCounter(mode,integer(params.get("x"),3),integer(params.get("y"),0),
+  const long=mode=>"return"===mode;
+  const max=mode=>long(mode)?returnMax:65535;
+  const fit=(mode,v,f)=>v<=max(mode)?v:f;
+  const x=fit(mode,integer(params.get("x"),long(mode)?4:3),4);
+  const y=fit(mode,integer(params.get("y"),long(mode)?1:0),1);
+  const options=long(mode)?returnEdits(x,y):mode==="joint"?["x","y","xy"]:["x"];
+  let s=twoCounter(mode,x,y,
     options.includes(params.get("edit"))?params.get("edit"):"none");
   const field=(label,value)=>`<label>${label} <input type="number" id="count-${label.toLowerCase()}" inputmode="numeric"
-    min="0" max="65535" step="1" required value="${value}"></label>`;
-  main.innerHTML=intro("Two counters","Follow two tests from the instruction label to a stationary halt signal.",shareButton)+`
+    min="0" max="${max(mode)}" step="1" required value="${value}"></label>`;
+  main.innerHTML=intro("Two counters","Read the labels and registers from Rule 30 and watch for a stationary halt signal.",shareButton)+`
     <section class="bench count-bench">
       <div class="bar">
         <label class="preset"><select id="count-mode" aria-label="Counter layout">
@@ -89,18 +146,25 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
       ${controls("instruction")}
     </section>
     <div class="columns count-lessons">${details(s)}</div>`;
-  const player=new Player(s,report,4);
+  const player=new Player(s,report,long(mode)?128:4);
   const link=()=>navTo("circuits",{demo:"counters",mode:s.mode,x:s.x,y:s.y,edit:s.edit,t:player.tick});
   const load=(next,t)=>{
     player.pause();
     s=next;
+    for(const key of ["x","y"]){
+      const field=$("#count-"+key);
+      field.max=max(s.mode);
+      field.value=s[key];
+    }
+    player.tps=long(s.mode)?128:4;
     $(".count-bench .monitor").innerHTML=monitor(s);
     $(".count-lessons").innerHTML=details(s);
     player.load(s,t);
     history.replaceState(null,"",link());
   };
   $("#count-mode").onchange=e=>{
-    const next=twoCounter(e.target.value,s.x,s.y);
+    const mode=e.target.value;
+    const next=twoCounter(mode,fit(mode,s.x,4),fit(mode,s.y,1));
     load(next,next.turn);
   };
   $("#count-input").onsubmit=e=>{
@@ -108,11 +172,19 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
     load(twoCounter(s.mode,+$("#count-x").value,+$("#count-y").value),0);
   };
   const click=e=>{
+    if(e.target.closest("[data-count-example]")){load(twoCounter("return",4,1),768);return;}
     const jump=e.target.closest("[data-count-t]");
     if(jump){player.pause();player.seek(+jump.dataset.countT);return;}
     const button=e.target.closest("[data-count-edit]");
     if(!button)return;
     const k=button.dataset.countEdit;
+    if(long(s.mode)){
+      const focus=k==="none"?s.edit:k;
+      const t=focus==="transfer"?s.transfer:s.drain;
+      load(twoCounter(s.mode,s.x,s.y,s.edit===k?"none":k),t);
+      $("[data-count-edit="+focus+"]").focus({preventScroll:true});
+      return;
+    }
     const keys=[..."xy"].filter(v=>s.edit.includes(v)!==(k===v)).join("");
     load(twoCounter(s.mode,s.x,s.y,k==="none"?"none":keys||"none"),s.turn+1);
     $("[data-count-edit="+(k==="none"?"x":k)+"]").focus({preventScroll:true});

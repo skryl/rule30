@@ -45,4 +45,53 @@ for(const mode of ["early","joint"])for(const x of input)for(const y of input){
 }
 for(const args of [["early",0,1,"xy"],["bad",0,1],["joint",1.5,0],["joint",-1,0],["joint",0,65536]])
   assert.throws(()=>twoCounter(...args));
-console.log("Both counter encoders, source instructions, diagnostic edits and linked proof examples passed");
+
+// Independent transition table for the eight-label machine. Read all
+// instructions, even on copies with a changed marker at a boundary.
+const nextReturn=({pc,x,y})=>{
+  const decX=(yes,no)=>x?[yes,x-1,y]:[no,0,y];
+  const decY=(yes,no)=>y?[yes,x,y-1]:[no,x,0];
+  switch(pc){
+    case "first":return decX("second","last");
+    case "second":return decY("first","bump");
+    case "last":return ["halt",0,Math.max(0,y-1)];
+    case "bump":return ["odd",x,y+1];
+    case "odd":return decX("even","drain");
+    case "even":return decX("bump","drain");
+    case "drain":return decY("drain","halt");
+  }
+};
+for(let x=0;x<=6;x++)for(let y=0;y<=6;y++){
+  const d=x-y;
+  const ordinary=512*x+(d<0?11:73);
+  for(const edit of ["none",...(d>=2?["transfer"]:[]),...(d>0?["drain"]:[])]){
+    const s=twoCounter("return",x,y,edit);
+    assert.deepEqual(s.hits,[ordinary-(edit==="drain"?256*d:0)]);
+    assert.equal(s.window(s.end),"1101");
+    assert.equal(s.seed.start,-65-512*x-2048*y);
+    assert.equal(s.seed.data.length,136+512*x+1024*6+2560*y);
+    let next=["first",x,y];
+    for(const record of s.records){
+      if(record.t===s.flip?.[0]){
+        if(edit==="transfer"){
+          assert.deepEqual(next,["odd",d-1,1]);
+          next=["odd",0,d];
+          assert.equal(s.cell(record.t,276),0);
+        }else{
+          assert.deepEqual(next,["drain",0,Math.ceil(d/2)]);
+          next=["drain",0,0];
+          assert.equal(s.cell(record.t,-48),1);
+          assert.equal(s.cell(record.t+1,-47),1);
+        }
+      }
+      assert.deepEqual([record.pc,record.x,record.y],next);
+      next=nextReturn(record);
+    }
+    assert.equal(next[0],"halt");
+    assert.deepEqual(s.checkpoints,[...new Set(s.checkpoints)].sort((a,b)=>a-b));
+  }
+}
+assert.throws(()=>twoCounter("return",7,0));
+assert.throws(()=>twoCounter("return",1,0,"transfer"));
+assert.throws(()=>twoCounter("return",1,1,"drain"));
+console.log("Three two-counter circuits, source instructions, diagnostic edits and linked proof examples passed");
