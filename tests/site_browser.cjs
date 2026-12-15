@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),18);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,284);
+    assert.equal(count,285);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -201,6 +201,16 @@ async function run() {
     await click('[data-count-edit=drain]');await time(1296);await at("#end","1353");
     await action("next");await time(1353);await at("#count-status","Match now");
     await click('[data-count-edit=none]');await time(1296);await at("#end","2121");
+    await page.selectOption("#count-mode","beat");
+    await page.fill("#count-x","0");await page.fill("#count-y","2");
+    await click("#count-input button");await time(0);await setTick(512);
+    await at("#count-status","Missing high");
+    await at("#count-sample","Decoded from timing · X = 0, Y = 2");
+    await click('[data-count-edit=pin]');await time(16);
+    await setTick(512);await at("#count-status","Silent forever");
+    await shareFeedback({demo:"counters",mode:"beat",x:"0",y:"2",edit:"pin",t:"512"});
+    await click('[data-count-edit=none]');await time(16);
+    await action("next");await time(17);
     await page.selectOption("#count-mode","joint");await time(10);
     assert.equal(await page.getAttribute("#count-x","max"),"65535");
     await click('.circuit-tabs a[href$="demo=moving"]');
@@ -852,6 +862,8 @@ async function run() {
       "circuits?demo=counters&mode=early&x=0&y=0&edit=x&t=7",
       "circuits?demo=counters&mode=return&x=4&y=1&edit=transfer&t=768",
       "circuits?demo=counters&mode=return&x=6&y=5&edit=drain&t=2832",
+      "circuits?demo=counters&mode=beat&x=0&y=2&t=512",
+      "circuits?demo=counters&mode=beat&x=31&y=31&edit=sign&t=43",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
       "circuits?demo=growth&mode=twowrites&t=64",

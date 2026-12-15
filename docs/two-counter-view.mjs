@@ -1,5 +1,6 @@
 import {$,$$,icon,Player,stage,controls} from "./player.mjs";
 import {twoCounter,counterModes,instructions} from "./two-counter-engine.mjs";
+import {beatOps,beatEdits,beatMax} from "./two-counter-beat.mjs";
 import {returnEdits,returnMax,returnOps} from "./two-counter-return.mjs";
 import {counterRevision} from "./two-counter-notes.mjs";
 import {proof} from "./research.mjs";
@@ -45,10 +46,60 @@ function returnPanel(s){
       ${s.x<=s.y+1?'<button type="button" class="outline" data-count-example>Load 4, 1</button>':""}</div>`;
 }
 
-function returnReport(s,t){
+function beatDetails(s){
+  return `<section class="card">
+      <h2>Count down to one missing bit</h2>
+      <p>Site 2 repeats <code>01111011111</code> until a high bit goes missing. Compare the first and last bits of the 12-sample strip. A first disagreement is also the first time the site has been zero twice in a row.</p>
+      <div class="jumps">${seek(s.y,"Read the last Y label")}
+        ${seek(s.T,"Check the final borrow")}
+        ${seek(s.end-11,"Earlier high")}
+        ${seek(s.end,"Compare site 2")}</div>
+      <p>On ordinary inputs the detector breaks its rhythm exactly when X starts at zero and Y is even. Every other input gives the same infinite 11-tick pattern. For X = 0 and Y = 2 the first missing high is at tick 512. Its date alone gives back both starting counters.</p>
+      ${proof("DoubleRelayWatchBeat","Window.firstLost",counterRevision,28)}
+      ${proof("DoubleRelayWatchBeat","Window.decoded",counterRevision,74)}
+    </section>
+    <section class="card">
+      <h2>Interrupt a live signal</h2>
+      <p>Two labels alternate while Y counts down, one tick per unit. At tick ${s.y} the bit at site ${s.station-1} chooses whether X is tested. At tick ${s.y+12} the low digit sends a borrow to the next position. At tick ${s.T} the final borrow at site ${s.pin} drives the receiver.</p>
+      <p>Each edit starts a new copy. The purple cell shows its original value. The instruction table includes the edited label. For a borrow edit it ends before that write. The clock still uses every earlier sample.</p>
+      <details><summary>What is fixed?</summary><p>The browser accepts 0–31 in each register. This patch has ${s.seed.data.length} cells between a 143-cell period and a blank right side. The detector watches only site 2. The proof covers arbitrary natural inputs. Decoding the input from a hit requires an unedited run.</p>
+        ${proof("DoubleRelayWatchColumnSwitch","Rig.select",counterRevision,76)}
+        ${proof("DoubleRelayWatchColumnBorrow","Rig.signEdit",counterRevision,70)}
+        ${proof("DoubleRelayWatchColumnHistory","Rig.pinEdit",counterRevision,69)}
+      </details>
+      <a class="source" href="#proof?route=counters">Two-counter proofs →</a>
+    </section>`;
+}
+
+function beatPanel(s){
+  return `<h3>${s.flip?"Edited copy · site "+s.flip[1]:"Change a single cell"}</h3>
+    <p id="count-sample"></p>
+    <div class="row">${[["pc","Label"],["sign","Low borrow"],["pin","Final bit"]].map(([key,label])=>
+      `<button type="button" class="outline" data-count-edit="${key}" aria-pressed="${s.edit===key}">${label}</button>`).join("")}
+    ${s.flip?'<button type="button" class="count-reset" data-count-edit="none">Reset</button>':""}</div>`;
+}
+
+function beatReport(s,t){
+  const strip=s.column.slice(Math.max(t-11,0),t+1).padStart(12,"·");
+  $("#count-strip").innerHTML=digits(strip);
+  $("#count-strip").classList.toggle("lost",s.loss===t);
+  $("#count-now").textContent="Tick "+t+" · site 2";
+  $("#count-status").textContent=s.loss===t?"Missing high":t===s.end?"Silent forever":"Waiting";
+  const edit=Object.values(s.edits).find(([u])=>u===t);
+  $("#count-sample").textContent=t===s.end?
+    s.decoded!==null?"Decoded from timing · X = 0, Y = "+s.decoded:
+    s.loss===null?"The 11-tick rhythm continues forever.":"The edited copy reports at tick "+s.loss+".":
+    edit?`Site ${edit[1]} reads ${s.cell(t,edit[1])}.${s.flip?.[0]===t?" Flipped on this copy.":""}`:
+    t<11?"Collecting the first 11 samples.":`Site 2 reads ${strip[11]}, matching tick ${t-11}.`;
+}
+
+function scrollRecords(){
   const cur=$('.count-list [aria-current="true"]'),list=$(".count-list");
   const a=cur.getBoundingClientRect(),b=list.getBoundingClientRect();
   if(a.top<b.top||a.bottom>b.bottom)list.scrollTop+=a.top-b.top-list.clientHeight/2+a.height/2;
+}
+
+function returnReport(s,t){
   const pin=s.marks.get(t);
   $("#count-sample").textContent=s.flip?.[0]===t?
     `Tick ${t} · site ${pin} changes from ${s.cell(t,pin)} to ${1-s.cell(t,pin)}.`:
@@ -67,6 +118,8 @@ function report(s,t){
   const sample=s.records.findLast(r=>r.t<=t);
   for(const button of $$("[data-count-record]"))
     button.setAttribute("aria-current",String(+button.dataset.countRecord===sample.t));
+  if(s.mode==="return"||s.mode==="beat")scrollRecords();
+  if(s.mode==="beat")return beatReport(s,t);
   if(s.mode==="return")return returnReport(s,t);
   $("#count-sample").textContent=t<s.turn?"The two signals are still forming.":
     t===s.turn?`Read X zero = ${s.controls[0]} and Y positive = ${s.controls[1]}.`:
@@ -80,15 +133,16 @@ function monitor(s){
       <div class="row spread"><h3 id="count-now"></h3><strong id="count-status"></strong></div>
       <div class="row"><div class="count-digits" id="count-window"></div>
         <span>Target <code>${s.pattern}</code></span></div>
+      ${s.mode==="beat"?'<div id="count-strip" aria-label="Last twelve samples at site two"></div>':""}
     </div>
     <div class="count-records">
       <h3>Decoded instructions</h3>
       <div class="count-record minor"><span>Tick</span><span>Label · operation</span><span>X</span><span>Y</span></div>
       <div class="count-list">${s.records.map(r=>`<button type="button" class="count-record" data-count-record="${r.t}" data-count-t="${r.t}">
-        <span>${r.t}</span><span>${r.pc} · ${s.mode==="return"?returnOps[r.pc]:instructions[r.pc]}</span><span>${r.x}</span><span>${r.y}</span></button>`).join("")}</div>
+        <span>${r.t}</span><span>${r.pc} · ${s.mode==="return"?returnOps[r.pc]:s.mode==="beat"?beatOps[r.pc]:instructions[r.pc]}</span><span>${r.x}</span><span>${r.y}</span></button>`).join("")}</div>
     </div>
     <div class="count-compare">
-      ${s.mode==="return"?returnPanel(s):`<h3>${s.edit==="none"?"Ordinary run":"Edited copy"} · tick ${s.turn}</h3>
+      ${s.mode==="beat"?beatPanel(s):s.mode==="return"?returnPanel(s):`<h3>${s.edit==="none"?"Ordinary run":"Edited copy"} · tick ${s.turn}</h3>
       <p id="count-sample"></p>
       <div class="row">${edit("x","X exit")}
         ${s.mode==="joint"?edit("y","Y flag"):""}
@@ -97,6 +151,7 @@ function monitor(s){
 }
 
 function details(s){
+  if(s.mode==="beat")return beatDetails(s);
   if(s.mode==="return")return returnDetails(s);
   const joint=s.mode==="joint",file="TwoSixValve"+(joint?"Joint":"Fixed");
   const tag=(name,j,f)=>proof(file+"Simulation",(joint?"Joint.":"Fixed.")+name,counterRevision,joint?j:f);
@@ -124,12 +179,12 @@ function details(s){
 
 export function counterView({main,params,share,navTo,shareButton,intro}){
   const mode=Object.hasOwn(counterModes,params.get("mode"))?params.get("mode"):"joint";
-  const long=mode=>"return"===mode;
-  const max=mode=>long(mode)?returnMax:65535;
+  const long=mode=>mode==="return"||mode==="beat";
+  const max=mode=>mode==="beat"?beatMax:mode==="return"?returnMax:65535;
   const fit=(mode,v,f)=>v<=max(mode)?v:f;
-  const x=fit(mode,integer(params.get("x"),long(mode)?4:3),4);
-  const y=fit(mode,integer(params.get("y"),long(mode)?1:0),1);
-  const options=long(mode)?returnEdits(x,y):mode==="joint"?["x","y","xy"]:["x"];
+  const x=fit(mode,integer(params.get("x"),mode==="beat"?0:long(mode)?4:3),4);
+  const y=fit(mode,integer(params.get("y"),mode==="beat"?2:long(mode)?1:0),1);
+  const options=mode==="beat"?beatEdits:long(mode)?returnEdits(x,y):mode==="joint"?["x","y","xy"]:["x"];
   let s=twoCounter(mode,x,y,
     options.includes(params.get("edit"))?params.get("edit"):"none");
   const field=(label,value)=>`<label>${label} <input type="number" id="count-${label.toLowerCase()}" inputmode="numeric"
@@ -180,7 +235,7 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
     const k=button.dataset.countEdit;
     if(long(s.mode)){
       const focus=k==="none"?s.edit:k;
-      const t=focus==="transfer"?s.transfer:s.drain;
+      const t=s.mode==="beat"?s.edits[focus][0]:focus==="transfer"?s.transfer:s.drain;
       load(twoCounter(s.mode,s.x,s.y,s.edit===k?"none":k),t);
       $("[data-count-edit="+focus+"]").focus({preventScroll:true});
       return;

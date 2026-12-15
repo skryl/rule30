@@ -1,5 +1,5 @@
 // The links resolve to the checked theorem even if main moves.
-export const counterRevision="315cda04a82a0f13314feaf14813153a3a778dc0";
+export const counterRevision="2cfe8ecf7898568c7112deec09f06e162d5b48b5";
 export const counterGroups=[
   ["Two live tests and a stationary alarm",[
     ["A four-cell halt signal","A six-label program decrements X, then tests Y on the nonzero branch. At sites 5–8 the word 1101 occurs exactly at tick 11 if X was positive and Y zero. All other inputs stay silent.",["TwoSixValveJointSimulation","Joint.exact",counterRevision,36],"circuits?demo=counters&mode=joint&x=3&y=0&t=11"],
@@ -9,12 +9,25 @@ export const counterGroups=[
     ["Flip the X exit at tick 6","Complementing just site 8 makes the seven-tick alarm accept X = Y = 0. A pinned cell prevents any later report.",["TwoSixValveFixedSimulation","Fixed.changed_exit",counterRevision,22],"circuits?demo=counters&mode=early&x=0&y=0&edit=x&t=7"],
     ["The price of an earlier report","At tick 7 the second encoding needs at least five adjacent cells for a stationary word that accepts (1,0) and never reports any of the three other Boolean pairs.",["TwoSixValveFixedSharp","Fixed.minimum",counterRevision,51],"circuits?demo=counters&mode=early&x=1&y=0&t=7"],
   ]],
+  ["Listen to one site",[
+    ["The first missing high","Compare site 2 with its value eleven ticks earlier. The first discrepancy occurs exactly when X starts at zero and Y is even. For (0,2) it lands at tick 512.",["DoubleRelayWatchBeat","Window.firstLost",counterRevision,28],"circuits?demo=counters&mode=beat&x=0&y=2&t=512"],
+    ["Recover both counters from the date","The first missing bit on an ordinary compact input gives X = 0. Its time modulo 55 selects one of three formulas for Y.",["DoubleRelayWatchBeat","Window.decoded",counterRevision,74],"circuits?demo=counters&mode=beat&x=0&y=2&t=512"],
+    ["What a silent column hides","All nonhalting inputs produce the same repeating sequence at site 2. Every halting input produces a trace distinct from every other input.",["DoubleRelayWatchBeat","Window.traces",counterRevision,88]],
+    ["Swap the final Y label","Changing one cell on the last Y test selects the X test on an odd countdown. Both counter readings stay the same at the switch.",["DoubleRelayWatchColumnSwitch","Rig.select",counterRevision,76],"circuits?demo=counters&mode=beat&x=0&y=5&edit=pc&t=567"],
+    ["Turn a written borrow around","Reversing the low borrow can change what reaches the receiver after the higher digits. The example with X = 1 and Y = 3 now reports.",["DoubleRelayWatchColumnBorrow","Rig.signEdit",counterRevision,70],"circuits?demo=counters&mode=beat&x=1&y=3&edit=sign&t=435"],
+    ["Invert the final report","A change at the final borrow flips the verdict. The proof keeps the full earlier column, so it also checks the pair across the edit.",["DoubleRelayWatchColumnHistory","Rig.pinEdit",counterRevision,69],"circuits?demo=counters&mode=beat&x=5&y=18&edit=pin&t=1282"],
+    ["Write back to Y on every pass","On each positive X record the generated bit becomes the next Y value two ticks later. The next instruction actually reads it. After the first drain Y is restricted to zero or one.",["DoubleRelayWireLoop","At.feedback",counterRevision,45]],
+    ["Reverse a feedback bit","The same eleven-tick comparison works on the remaining program after reversing a sign. The altered bit can switch the run from a report to an infinite silent loop.",["DoubleRelayWireBeat","At.forcedMissing",counterRevision,33]],
+  ]],
   ["Three loops on a single row",[
     ["Drain a computed difference","After cancellation a second loop transfers alternate remaining X units to Y. A third loop consumes that quotient. All inputs halt, with the first report at 512X + 11 or 512X + 73.",["DoubleRelayReturnMotion","Return.timing",counterRevision,109],"circuits?demo=counters&mode=return&x=4&y=1&t=2121"],
     ["Read the transfer from a snapshot","Two distances in the current row give the remaining X and accumulated Y. The position of the western discrepancy encodes their rounded sum.",["DoubleRelayReturnDrain","Return.transfer",counterRevision,45],"circuits?demo=counters&mode=return&x=5&y=2&t=2633"],
     ["Follow the last Y units","The same reader recovers each value of the final countdown. A repeated test consumes the amount that the second loop produced.",["DoubleRelayReturnDrain","Return.consume",counterRevision,56],"circuits?demo=counters&mode=return&x=5&y=0&t=2633"],
     ["Change the count and preserve the date","With X = 4 and Y = 1, changing only site 276 at tick 768 moves two remaining X units into Y. The last loop starts earlier with three units in place of two. The first hit remains at tick 2,121.",["DoubleRelayReturnEdit","Ride.redistribute",counterRevision,53],"circuits?demo=counters&mode=return&x=4&y=1&edit=transfer&t=2121"],
     ["Force the final zero test","At the start of a positive countdown, changing just site −48 forces Y to zero. The next tick gives the opposite answer at −47. The first alarm is now 57 ticks after the edit.",["DoubleRelayReturnZero","Down.intervene",counterRevision,59],"circuits?demo=counters&mode=return&x=4&y=1&edit=drain&t=1353"],
+    ["Four adjacent zeros on the mixer","A separate three-loop machine halts on even X + Y. A stationary run of four zeros detects its halt during the full instruction simulation.",["TwoQuickFour","Sparse.correctFour",counterRevision,80]],
+    ["Why two probes fail","On mixer sites 1 and 2 no two-sample test suffices, even if the first value chooses the delay and location of the second sample.",["TwoQuickSpan","Sparse.no_adaptive",counterRevision,124]],
+    ["The shortest span for three readings","At site 1 three highs at offsets 0, 5 and 22 suffice. At site 2 use lows at 0, 17 and 25. No three readings on either single site work in a shorter span there.",["TwoQuickSpan","Sparse.no_short",counterRevision,105]],
   ]],
   ["Which programs have finite inputs?",[
     ["One detector for every finite table","The same eleven sites detect halting for arbitrary two-counter tables. Each input cell can be computed on demand. Finding a finite boundary for the whole input remains open in general.",["TwoColumnMachine","Path.correct",counterRevision,50]],
@@ -28,6 +41,8 @@ export const counterGroups=[
   ]],
   ["Arithmetic controlled by an earlier write",[
     ["All 6,561 two-test dispatch tables","Two live labels and two Boolean answers give eight cases with three possible destinations each. Three successive maps read X, Y and X separately to implement any table.",["DoubleTapeThreePairTest","PairTest.correct",counterRevision,56]],
+    ["Nine keys for two flags","Each of the 6,561 transitions has a nine-key payload. Each key reads at most one of the flags. Two fixed keys delimit the instruction.",["DoubleTapeThreeShortWord","Short.independent",counterRevision,34]],
+    ["A return every 4,444 ticks","The shortened encoding allows a fixed 427-cell detector. The proof covers all intervening ticks and the infinite future after the finite program ends.",["DoubleTapeThreeShortPhysical","Ready.exact",counterRevision,44]],
     ["Read both operands in either order","A live label selects X first or Y first. The two results jointly select the next label or halt. Both counters follow a periodic update schedule.",["DoubleTapeThreePairSim","Machine.correct",counterRevision,89]],
     ["Select the register to decrement","A binary scan interleaves X and Y. A trit chooses which register can be debited while the other is copied exactly. Both branches return to the same site at the same time.",["DoubleTapeThreePick","Pick.send",counterRevision,103]],
     ["A written X bit changes a later Y debit","Change a single digit just after subtraction. The borrow changes, the program label survives and the second instruction changes its Y result by one.",["DoubleTapeThreeBorrowPair","Borrow.sensitive",counterRevision,60]],
@@ -44,5 +59,8 @@ export const counterGroups=[
     ["One binary literal per position","An ordinary four-instruction sequence changes Y, branches on its result, then changes and tests X. Both signs read the same input bits. These two binary banks are consumed once.",["TwoRenewBinaryProgram","Binary.program",counterRevision,30]],
     ["A written digit changes the second operation","One physical edit to a Y digit after its write yields the same four-step computation as a different legal operand. The result selects which signed operation reaches X.",["TwoRenewBinaryProgram","Binary.revised_program",counterRevision,39]],
     ["One read head for the digit sum","A finite control with four fixed taps and one external moving position follows the digit-sum program. Its eventual answer agrees with the stationary alarm on the original row.",["CompassGrowthCounterRaceSoloResult","Solo.correct",counterRevision,30]],
+    ["A debit can release unbounded growth","On the second transfer of a 13-label program, the same physical test distinguishes halting from a loop that adds a unit on every pass. One stationary detector serves both outcomes.",["CompassGrowthCounterRaceRelayResult","Relay.alternative",counterRevision,94]],
+    ["A growing count beside a shrinking distance","A marker counts down while a second register increments. A single snapshot gives the running age modulo 8 times any power of two. The readout moves with the orbit.",["DoubleTapeProbeBinary","Live.read",counterRevision,49]],
+    ["Trace the effect of a high digit","At any requested precision a one-bit change can propagate to a higher tap. The proof follows the changed cells to the end of the opening interval.",["DoubleTapeProbePath","Live.path",counterRevision,84]],
   ]],
 ];

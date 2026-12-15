@@ -291,6 +291,7 @@ import Rule30.DoubleRelayWireInput
 import Rule30.CompassGrowthCounterRaceRelayResult
 import Rule30.DoubleTapeProbePath
 import Rule30.TwoQuickSpan
+import Rule30.DoubleTapeQuad
 -- End noncyclic research
 
 import Rule30.Cascade

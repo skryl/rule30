@@ -4465,6 +4465,22 @@ audit_batch {
 #print axioms Two.Quick.Sparse.no_adaptive
 #print axioms Two.Quick.Sparse.no_short
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Loop.send
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Loop.released
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Impact.lane
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Mode.readout
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.transfer
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Stream.execute
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Stream.Patch.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Stream.Repeats.run
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.table_next
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.table_period
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Stream.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Stream.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Stream.blank
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

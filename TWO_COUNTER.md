@@ -15,6 +15,7 @@ A halting source state may incur a finite reporting delay.
 [Try both live controls](https://rule30.computer/#circuits?demo=counters&mode=joint&x=3&y=0&t=10),
 [try the earlier detector](https://rule30.computer/#circuits?demo=counters&mode=early&x=13&y=0&t=7),
 [run all three transfer loops](https://rule30.computer/#circuits?demo=counters&mode=return&x=4&y=1&t=768),
+[read the missing high](https://rule30.computer/#circuits?demo=counters&mode=beat&x=0&y=2&t=512),
 or [browse the checked results](https://rule30.computer/#proof?route=counters).
 
 ## Two independent input halves and one fixed detector
@@ -177,6 +178,13 @@ choose a sign for the next fresh operand. One edited write can change
 every later choice on the same ultimately periodic tape.
 
 ## Repeating register operations at a stationary controller
+
+[A four-state station](DOUBLE_TAPE_QUAD.md) releases any of four
+different packets into a five-state device and recovers a new
+state at the same three fixed sites. With no payload all 256 maps
+take 3330 ticks each. A payload adds 73 ticks per turn, and the
+same row can handle arbitrarily many passes of different lengths.
+The operation stream is supplied separately from the live state.
 
 [A two-label controller per phase](DOUBLE_TAPE_THREE_SCHEDULE.md)
 accepts any nonempty repeating sequence of INC X, INC Y, DECJZ X

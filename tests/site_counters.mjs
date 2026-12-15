@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {twoCounter} from "../docs/two-counter-engine.mjs";
+import {recoverY} from "../docs/two-counter-beat.mjs";
 import {counterGroups} from "../docs/two-counter-notes.mjs";
 
 // Detect wrong links as well as links missing a file or a line number.
@@ -94,4 +95,38 @@ for(let x=0;x<=6;x++)for(let y=0;y<=6;y++){
 assert.throws(()=>twoCounter("return",7,0));
 assert.throws(()=>twoCounter("return",1,0,"transfer"));
 assert.throws(()=>twoCounter("return",1,1,"drain"));
-console.log("Three two-counter circuits, source instructions, diagnostic edits and linked proof examples passed");
+// Watch every tick of one site. Only an ordinary hit has an input inverse.
+for(const x of [0,1,2,3,4,7,8,16,31])for(const y of [0,1,2,3,5,6,14,18,31]){
+  for(const edit of ["none","pc","sign","pin"]){
+    const s=twoCounter("beat",x,y,edit);
+    const enabled=!(y%2)!==(edit==="pc"),plain=x===0&&!(y%2);
+    const expected=edit==="pin"?!plain:edit==="sign"?x===1||(x===0&&!!(y%2)):enabled&&x===0;
+    assert.equal(s.enable,+enabled);
+    assert.equal(s.terminal,+expected);
+    assert.equal(s.loss,expected?s.end:null);
+    assert.equal(s.spatial,expected?s.end-1:null);
+    assert.deepEqual(s.hits,expected?[s.end]:[]);
+    assert.equal(s.decoded,plain&&edit==="none"?y:null);
+    for(let t=0;t<s.end;t++)assert.equal(s.column[t],"01111011111"[t%11]);
+    assert.equal(s.column[s.end],expected?"0":"1");
+    assert.equal(s.window(0),"·0");
+    const complete=["none","pc"].includes(edit);
+    assert.equal(s.records.length,y+2+Number(complete));
+    for(let t=0;t<=y;t++){
+      const second=!!(t%2)!==(t===y&&edit==="pc");
+      assert.deepEqual(s.records[t],{t,x,y:y-t,pc:second?"second":"first"});
+    }
+    assert.deepEqual(s.records[y+1],{t:y+1,x,y:0,pc:enabled?"test":"spin"});
+    if(complete)assert.deepEqual(s.records.at(-1),{
+      t:s.T+1,x:Math.max(0,x-Number(enabled)),y:0,pc:expected?"halt":"spin",
+    });
+    if(s.flip)assert.equal(s.cell(...s.flip),twoCounter("beat",x,y).cell(...s.flip));
+    assert.deepEqual(s.checkpoints,[...new Set(s.checkpoints)].sort((a,b)=>a-b));
+  }
+}
+assert.throws(()=>twoCounter("beat",32,0));
+assert.throws(()=>twoCounter("beat",0,32));
+assert.throws(()=>twoCounter("beat",0,0,"transfer"));
+for(const t of [0,160,314,511,513])assert.throws(()=>recoverY(t));
+assert.equal(recoverY(512),2);
+console.log("Four two-counter circuits, source instructions, diagnostic edits and linked proof examples passed");
