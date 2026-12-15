@@ -29,7 +29,7 @@ function comparison(){
 }
 
 const demos={
-  tags:["tagqueue&word=10&state=1&t=65792","Watch a queue step"],
+  tags:["qcycle&t=2140","Run the fixed alarm"],
   counters:["equity","Compare two counts"],
   memory:["shuttle&t=1459","Follow a stored result"],
   words:["stopcell&t=485","See a stop signal"],

@@ -10,6 +10,21 @@ appear if and only if the simulated program halts. A fixed word
 somewhere in a row, a time word at some cell, or a marker at a
 prescribed site would suffice.
 
+## See the difference
+
+Run [Bell on input 1](https://rule30.computer/#circuits?demo=growth&mode=bstation&t=396) and pause at tick 396.
+A moving observer sees a possible launch. From here, Rule 30 runs
+alone. Two cells at 0 and 1 first show `01` at tick 3,740.
+[Input 10](https://rule30.computer/#circuits?demo=growth&mode=bstation&word=10&t=136) keeps rewriting and the
+same pair stays silent forever. Flip the highlighted cell in the
+diagnostic copy to exchange the outcomes. That experiment tests
+causation. The original runs need no changes after tick zero.
+
+The other experiments show [all seven short Queue tapes](https://rule30.computer/#circuits?demo=growth&mode=qcycle&t=2140),
+[a generated write](https://rule30.computer/#circuits?demo=growth&mode=qfirst&t=14180), [rejected early contacts](https://rule30.computer/#circuits?demo=growth&mode=qsieve&t=3036)
+and [a variable-length first pass](https://rule30.computer/#circuits?demo=growth&mode=aperture&t=235).
+Each experiment has its own proved input family.
+
 ## Two ways to read a cyclic tag computation
 
 | Layout | What the cells supply | What the external reader does |
@@ -36,6 +51,15 @@ A [Flare receiver](../COMPASS_QUEUE_FLARE_PREFIX.md) handles any number
 of leading zero commands before the final input bit. Its fixed detector
 checks every tick. The installation depends on the prefix length, and
 all those leading commands consume a zero without writing anything.
+
+[Shutter](../FORWARD_LOOM_SHUTTER.md) compares two counts n and m.
+An 80-tick word at site zero reports n < m. Even equality can yield a
+high pulse there, so stopping on the first one would give a false alarm.
+The language needs unbounded memory in a one-pass scan of the initial
+patch. The underlying comparison is decidable. [Sieve](../WATCH_HEAD_SIEVE_BLOCKS.md)
+also permits any number of prior appends on two prepared tapes of
+each odd length. A [relay](../HIDDEN_TILE_RELAY.md) reads arbitrarily
+many stored bits. It still needs a way to change those bits.
 
 **Why is halting still open?** One Queue reader can check every tick
 after setup. It reports an empty tape when a timing walker is at

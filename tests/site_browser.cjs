@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),17);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,211);
+    assert.equal(count,216);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -112,7 +112,7 @@ async function run() {
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),138);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),143);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -408,7 +408,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),138);
+    assert.equal(await page.locator("#c-mode option").count(),143);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -436,6 +436,20 @@ async function run() {
     await setTick(1671969);await at("#c-action","A real marked one");
     await page.fill("#c-word","-");await click("#c-run");await setTick(97);
     await at("#c-action","A false alarm");
+    await selectProgram("bstation",396,"011");
+    await click("#c-flip");await time(2830);await at("#c-value","00");
+    await page.fill("#c-word","10");await click("#c-run");await setTick(3880);await at("#c-value","00");
+    await click("#c-flip");await time(3110);await at("#c-value","01");
+    await selectProgram("qcycle",2140,"01");
+    await click("#c-flip");await time(5520);await at("#c-value","00");
+    await click("#c-flip");await time(2140);await at("#c-value","01");
+    await page.fill("#c-word","10");await click("#c-run");await setTick(3330);
+    await at("#c-action","Quiet forever");
+    await selectProgram("qfirst",14180,"0");
+    await selectProgram("qsieve",3036,"0");
+    await click("#c-flip");await time(4180);await at("#c-action","No future match");
+    await selectProgram("aperture",235,"01");
+    await click("#c-flip");await time(238);await at("#c-value","01");
     await selectProgram("qcontact",134155,"01");
     await click("#c-flip");await time(134154);await at("#c-value","0");
     await setTick(134214);await at("#c-action","Permanent silence");

@@ -31,6 +31,7 @@ import {threegate} from "./return-gate.mjs";
 import {tagqueue} from "./tag-queue.mjs";
 import {bell} from "./bell.mjs";
 import {siren,stopcell} from "./stop-signals.mjs";
+import {sentry,sieve,aperture,bellStation} from "./halt.mjs";
 import {qcontact} from "./queue-contact.mjs";
 import {tagmark} from "./tag-mark.mjs";
 import {tide} from "./tide.mjs";
@@ -48,6 +49,11 @@ export const controllerModes={
   stopcell:["Listen at one cell","0","Site 183",0],
   siren:["A reserved halt flag","0110","Output",0],
   bell:["One tick to mark a halt","1","Tape",0],
+  qcycle:["A productive silent loop","1","Tape",0],
+  qfirst:["The first generated mark","10","Tape",0],
+  bstation:["Bell at a fixed pair","1","Tape",0],
+  qsieve:["A recurring receiver","1","Tape",0],
+  aperture:["A timed second pass","0010","Bits",0],
   qcontact:["A stationary queue alarm","0","Tape",0],
   tagqueue:["Cyclic tag observer","1","Tape",3,0],
   tagmark:["Is this the halt signal?","001","Tape",0],
@@ -161,6 +167,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  qcycle:sentry,qfirst:sentry,qsieve:sieve,aperture,bstation:bellStation,
   stopcell,siren,bell,qcontact,tagqueue,tagmark,tide,walk,slots,reclaim:slots,
   threegate,equity,sweepread:sweepReturn,tritloop:sweepReturn,
   renew,balances,gray,deck,listen,
@@ -186,4 +193,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
