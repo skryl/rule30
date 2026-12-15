@@ -1,0 +1,3 @@
+# Optional, only for prize_components.py and its exhaustive cross-check.
+numpy>=1.23
+scipy>=1.10
