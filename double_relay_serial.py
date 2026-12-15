@@ -66,8 +66,8 @@ def scan(row, *, flips=()):
     return reader(hi-2, sample)
 
 
-def frames(entries):
-    """Decode the eight Fold roles from the digit stream in constant space."""
+def _fields(entries):
+    """Recover the masked role and the extra mode of each 11-digit group."""
     group = []
     for e in entries:
         if e.digit is None:
@@ -81,8 +81,25 @@ def frames(entries):
                 code = 2*code+((a.digit >> 1) ^ _mask(pre))
                 pre += (a.digit,)
             f = group[0]
-            yield Frame(f.tick, f.site, code, f.gate)
+            mode = int(group[2].digit != group[3].digit)
+            yield f, code, mode
             group.clear()
+
+
+def frames(entries):
+    """Decode the eight Fold roles from the digit stream in constant space."""
+    for f, code, _ in _fields(entries):
+        yield Frame(f.tick, f.site, code, f.gate)
+
+
+def paired(entries):
+    """Decode the independent X,Y installation for both instruction tables."""
+    from double_relay_frame_pair import Frame as PairFrame
+    from double_relay_slope import Frame as RateFrame
+
+    for f, code, mode in _fields(entries):
+        first = PairFrame(f.tick, f.site, code + 8*mode, f.gate)
+        yield first, RateFrame(*first)
 
 
 def main():

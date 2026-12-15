@@ -20,6 +20,17 @@ A halting source state may incur a finite reporting delay.
 [read back a binary input at the same site](https://rule30.computer/#circuits?demo=counters&mode=fixed&x=3&y=1&t=585),
 or [browse the checked results](https://rule30.computer/#proof?route=counters).
 
+## Two small registers on a common clock
+
+[Four literal input cells](TWO_NINE_PORT.md) set X and Y independently
+in {0,1,2}. A moving [nine-state packet](TWO_NINE.md) then executes
+[thirteen instructions](TWO_NINE_PAIR.md) on either register every
+559 ticks, including conditional transfer and addition with carry.
+Any map on all nine pairs takes 5,031 ticks. Every eventually
+repeating program has a finite encoding independent of its execution.
+Both registers remain bounded, and the program specifies the sequence
+of instructions in advance.
+
 ## Two inputs and a physical branch
 
 [One 32-label table](DOUBLE_RELAY_FRAME_PAIR.md) takes every pair
@@ -29,17 +40,29 @@ single remainder operation. The stationary halt condition is
 [a 40-label table](DOUBLE_RELAY_SLOPE.md) lets the mode enable a
 second INCY and two extra DECY instructions. A single sign change
 can alter the size of each of arbitrarily many later transfers.
+[One sample per tick](DOUBLE_RELAY_SERIAL.md) recovers both instruction
+streams from a single trajectory.
 
 [The ternary program](COMPASS_GROWTH_COUNTER_RACE_GRID.md) gives
 a separate nonregular comparison on independent grids. A reader
 follows repeated division on a single incoming wave. The detector
 compares arrival times chosen by the encoder. It does not receive
-the final remainder directly.
+the final remainder directly. A [single changed debit](COMPASS_GROWTH_COUNTER_RACE_GATE.md)
+after arbitrarily many passes redirects the rest of the computation
+to the continuation of a legal accepting run.
 
 [A two-register interface](DOUBLE_TAPE_PROBE_DUO.md) supports
 arbitrary instruction tables on one unedited orbit. An external
 controller chooses the sampling dates and tracks the instruction
-label. Closing this control loop within Rule 30 remains open.
+label. A [single moving head](DOUBLE_TAPE_PROBE_SWEEP.md) also suffices
+for this external protocol. Closing this control loop within Rule 30
+remains open.
+
+[Multiplication and division by three](DOUBLE_TAPE_PENT_PRIME.md)
+reuse each newly computed quotient digit on a live return.
+A separate [one-site detector](DOUBLE_TAPE_PENT_BEAT.md) reads
+eleven samples at site −535 to recognize marked zeros in an
+arbitrary mixed stream of literal operations.
 
 ## Reading and changing the live registers
 

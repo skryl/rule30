@@ -52,13 +52,23 @@ and branch decisions. The final gate is the binary digit parity of Y.
 This uses the current prepared sequence of frames. It leaves open
 the construction of a general two-counter interpreter.
 
+[Serial.both](Rule30/DoubleRelayPulseSerialPair.lean) covers independent
+binary X and Y on the [paired installation](DOUBLE_RELAY_FRAME_PAIR.md).
+Each group of eleven digits takes 143 ticks. Comparing the third and
+fourth digits supplies a fourth command bit. The same single-cell log
+then decodes the complete 32-label execution and, under the
+[second interpretation](DOUBLE_RELAY_SLOPE.md), the complete 40-label
+execution with two transfer rates. This extra bit costs no extra sample.
+The two tables have the same final answer, and their intermediate
+register values can differ.
+
 The [Mixer column](QUICK_MIXER_BEAT.md) suggested searching temporal
 windows. Its stationary detector and this moving digit reader use
 different Rule 30 trajectories. The Python checks also replay actual
 edits and check all 48 local cones and every requested coordinate.
 
 ```sh
-lake build Rule30.DoubleRelayPulseSerialFrame
+lake build Rule30.DoubleRelayPulseSerialFrame Rule30.DoubleRelayPulseSerialPair
 python3 double_relay_serial.py 9
 python3 double_relay_serial.py 9 --digits
 python3 -m unittest tests.test_double_relay_serial

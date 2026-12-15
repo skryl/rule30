@@ -340,6 +340,13 @@ import Rule30.DoubleTapePentSerialAddAlarm
 import Rule30.DoubleTapeProbeDuoPassRun
 import Rule30.DoubleTapeRemoteBeatChange
 import Rule30.DoubleRelaySlopeChain
+import Rule30.DoubleTapePentBeatMinimal
+import Rule30.DoubleTapePentPrimeAlarm
+import Rule30.DoubleTapeProbeSweepReader
+import Rule30.CompassGrowthCounterRaceGateDepth
+import Rule30.DoubleRelayPulseSerialPair
+import Rule30.TwoNinePortTable
+import Rule30.TwoNinePortProgram
 -- End noncyclic research
 
 import Rule30.Cascade

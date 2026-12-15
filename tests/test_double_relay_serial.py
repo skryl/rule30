@@ -3,7 +3,7 @@ import unittest
 
 from double_relay_frame import install, observe, record, replay
 from double_relay_guard import _bits, _digit, _step
-from double_relay_serial import decode, frames, reader, scan
+from double_relay_serial import decode, frames, paired, reader, scan
 from orbits import sample
 
 
@@ -21,6 +21,20 @@ class SerialTests(unittest.TestCase):
             for i in range(7):
                 self.assertIsNone(decode(col[i:i+6]))
             self.assertEqual(decode(col[7:13]), d)
+
+    def test_independent_inputs_and_two_instruction_tables(self):
+        import double_relay_frame_pair as pair
+        import double_relay_slope as slope
+
+        for x, y in itertools.product((0, 1, 2, 3, 6), (0, 1, 2, 3, 5, 9, 28)):
+            row = pair.install(x, y).row
+            groups = tuple(paired(scan(row)))
+            left, right = zip(*groups)
+            self.assertEqual(left, tuple(pair.observe(row)))
+            self.assertEqual(right, tuple(slope.observe(row)))
+            for frameset, module in ((left, pair), (right, slope)):
+                self.assertEqual([item for f in frameset for item in f.emit()],
+                                 [item for f in module.observe(row) for item in f.emit()])
 
     def test_full_program_and_repeated_edits(self):
         for y in (*range(16), 24, 31):
