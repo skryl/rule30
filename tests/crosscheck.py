@@ -199,3 +199,30 @@ for raw, p in zip(lean.stdout.splitlines(), [expr, expr.squared()], strict=True)
     if raw != p.program(dict(x="+-.", y="-", z="+")):
         raise AssertionError("polynomial compiler disagreement")
 print("Lean and Python agree on signed polynomial programs before and after squaring")
+
+
+# Check the entire sparse tag packet order, including every tape residue,
+# both wraparound phases and repeated terminators. These are data packets
+# before the common threshold clock is installed.
+import sparse_tag
+
+samples = [*words(6)]
+for line in ("U", "D", "E", "EU", "DE", "UDE", "DEEDUE", "DUUEU", "DUDDEUDDU"):
+    samples.extend(sparse_tag.write(line) + "0"*i for i in range(14))
+proof = r"""
+import Rule30.SparseTagAlarm
+open Rule30.SparseTag
+def bits (w : String) : Bits := w.toList.map (· == '1')
+def text (xs : Bits) : String := String.mk (xs.map fun b => if b then '1' else '0')
+def sampleTapes : List String := [%s]
+#eval IO.println (String.intercalate "\n" (sampleTapes.map fun w => text (data (bits w))))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"],
+                      input=proof % ",".join(f'"{s}"' for s in samples),
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+for w, row in zip(samples, lean.stdout.splitlines(), strict=True):
+    if row != sparse_tag.packets(w):
+        raise AssertionError(f"sparse packet order on {w!r}")
+print(f"Lean and Python agree on {len(samples)} sparse cyclic tag packet layouts")

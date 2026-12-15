@@ -13,6 +13,15 @@ Lean results.
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
 | [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm. The [011 program](COMPASS_QUEUE_MASK.md) has a stationary alarm for every finite input. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
 
+**A nonregular table on all inputs.** [The sparse 14-phase
+program](SPARSE_TAG.md) has a stationary 13-site pattern for every
+finite binary tape. A finite automaton reading the source tape
+cannot recognize its marked inputs. Its installer extracts sign
+lists and lays out all pairwise XORs within each list. Rule 30
+makes the population comparison. This table is decidable. We still
+need a mechanism that works when the tests themselves depend on
+an unbounded history of earlier results.
+
 **How close is the reader?** On Queue, a [fixed scan with one external
 counter](ONE_COUNTER.md) recognizes any marked table on all inputs.
 It processes the physical rows in order without steering. Each row
@@ -174,6 +183,12 @@ upper suffix with one starting in 00 causes the first report 30 ticks
 later. Each other pair restores the entrance in one tick. This
 intervention tests the receiver. Connecting the two inputs to a
 live command with no prepared alignment is still open.
+
+A [direct Queue driver](COMPASS_QUEUE_FLARE_NOR.md) supplies
+the two NOR inputs after a promotion. For this four-phase program
+a report implies a genuine mark on every tape. The converse fails
+on 01. A second construction recognizes longer tapes after a
+prefix prepared from their length and two input bits.
 
 [Valve](FORWARD_LOOM_VALVE.md) adds a physical closing signal to
 the original Relay. Two stationary alarms agree, 26 ticks apart.

@@ -516,3 +516,5 @@ import Rule30.WatchHeadCanalVisits
 import Rule30.WatchHeadCanalDeflect
 import Rule30.HiddenTileTraversal
 import Rule30.CompassBellApertureFiveMaps
+import Rule30.CompassQueueFlareNorResult
+import Rule30.SparseTagLanguage
