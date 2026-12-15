@@ -1,5 +1,10 @@
 # Three physical queue bits at fixed sites
 
+[Watch the write at tick 11](https://rule30.computer/#circuits?demo=growth&mode=triplet&t=11) ·
+[Read the new pair](https://rule30.computer/#circuits?demo=growth&mode=triplet&t=33) ·
+[Block one write](https://rule30.computer/#circuits?demo=growth&mode=triplet&word=011%2F24&t=54) ·
+[Why the flags fail at length four](QUICK_STOP_TRIPLET_LIMIT.md)
+
 **Triplet** implements the cyclic tag table **(ε, 01)** on all
 15 initial tapes through length three. Each command takes eleven
 ordinary Rule 30 ticks. The head is always at site **23**.

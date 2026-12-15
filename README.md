@@ -59,6 +59,15 @@ to see the clock at site 3 signal with an extra high 21 ticks
 after the queue empties. The detector is proved for all seven inputs
 through length two with the fixed program (ε, 11).
 
+**[Follow a write behind an older bit](https://rule30.computer/#circuits?demo=growth&mode=triplet&t=22).**
+[Triplet](QUICK_STOP_TRIPLET.md) uses three slots and the table (ε, 01).
+On input `010`, the tape goes from `10` to `001` at tick 22.
+The original third item comes first, followed by both generated bits.
+All 15 starting tapes through length three share a detector at site 3.
+The [two length flags](QUICK_STOP_TRIPLET_LIMIT.md) pass at most
+[six consecutive tests](https://rule30.computer/#circuits?demo=growth&mode=triplet&word=LIMIT&t=66).
+Some four-bit inputs require seven.
+
 **[Watch two heads read the same stream](https://rule30.computer/#circuits?demo=growth&mode=reel&t=442).**
 [Reel](FORWARD_LOOM_REEL.md) takes any finite input. Site 0 reads
 a bit every 442 ticks. Site 442 reads it again one cycle later.

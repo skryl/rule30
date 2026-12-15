@@ -114,7 +114,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),19);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,304);
+    assert.equal(count,305);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -125,7 +125,7 @@ async function run() {
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),222);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),223);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -505,7 +505,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),222);
+    assert.equal(await page.locator("#c-mode option").count(),223);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -591,6 +591,16 @@ async function run() {
     await click('[data-direct-edit="1"]');await time(714);await at("[data-port-four]","0011");
     await click('[data-tape="0"]');await time(207);await at("[data-column-state]","First 000 at 207");
     await click('[data-tape="11"]');await time(714);await at("[data-port-four]","0011");
+    await selectProgram("triplet",11,"10010");
+    await at("[data-loop-act]","Pop + write 01");
+    await setTick(22);await at("[data-loop-tape]","001");await at("[data-loop-third]","1");
+    await setTick(76);await at("[data-loop-hit]","Tick 76");
+    await click('[data-loop-input="011"]');await time(0);
+    await click('[data-loop-input="011/24"]');await time(11);await at("[data-loop-tape]","11");
+    await setTick(22);await at("[data-loop-tape]","1");
+    await setTick(54);await at("[data-loop-hit]","Tick 54");
+    await click('[data-loop-input="LIMIT"]');await time(0);await at("[data-limit-read]","00");
+    await setTick(66);await at("[data-limit-read]","11");
     await selectProgram("loopback",11,"11111");
     await at("[data-loop-act]","Pop + write 11");
     await setTick(22);await at("[data-loop-tape]","11");

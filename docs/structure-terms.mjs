@@ -152,6 +152,22 @@ topic="queue";
 entry("Queue","loopback",22,[22,23],
   "First-in, first-out storage. A read removes a symbol from the front, and a write adds symbols at the back.",
   "At tick 11 the queue consumes 1 and appends 11. At tick 22 the new pair is present at the same two sites.",fifo,"FIFO cyclic tag");
+entry("Triplet","triplet",22,[23,22,19],
+  "Three fixed slots put an older item in front of a newly written pair. The head is always at site 23.",
+  "On 010 the tape becomes 10 at tick 11. Now the slots read 001. The last original zero precedes the new 01.",
+  "QUICK_STOP_TRIPLET","stationary queue fixed head fifo write behind a third bit",22);
+entry("Write gate","triplet:011",11,[23,11,24],
+  "A contact that decides whether to append. A high at the head and unequal values at 11 and 24 cause a write.",
+  "The probes read 110. Open the simulator and flip site 24 in a copy. The tape at 11 stays the same and the alarm arrives 22 ticks earlier.",
+  "QUICK_STOP_TRIPLET","triplet control pin append inhibit",11);
+entry("Length flag","triplet",22,[12,14,21],
+  "A signal that says which slots contain items. On a live Triplet tape, three lows here mean all three slots are occupied.",
+  "The probes read 000 at tick 22. Keeping the two low flags at 12 and 14 for arbitrarily many commands is impossible in this layout.",
+  "QUICK_STOP_TRIPLET_LIMIT","third slot occupancy vacancy presence",22);
+entry("Flag limit","triplet:LIMIT",66,[12,14],
+  "A stress test of the two length flags without any queue data. They can pass six consecutive checks on this clock.",
+  "At 0, 11, 22, 33, 44 and 55 the two flags are low. At the seventh trial they rise. No allowed tail can pass all seven checks.",
+  "QUICK_STOP_TRIPLET_LIMIT","trial stationary clock capacity bound",66);
 entry("Loopback","loopback",33,[18,21,22,23,24],
   "A two-slot queue with a fixed head, a real rewrite cycle and a local empty signal.",
   "Input 01 settles into 1 → 11 → 1. Try 10 in the player to empty it and break the clock.",fifo,"stationary head queue feedback");

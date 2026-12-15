@@ -1,4 +1,7 @@
 export const titles={
+  triplet:["Follow a write behind an older bit",
+    "The queue has three fixed slots. With input 010, a command adds 01 behind the last original zero. Watch both new bits return to site 23 before the clock at site 3 breaks.",
+    "Choose ε or up to three bits. Compare 011 with 011/24 to block one write in a separate copy."],
   loopback:["Write and reread at the same head",
     "Every 11 ticks the head at site 22 consumes a bit. On input 01 the queue writes 11 and reads its own output forever. Change the input to 10 and watch the clock at site 3 break.",
     "Choose ε or up to two bits. On 01 and 11 try one edit on a separate run, for example 01/23 or 01/23/5 for a later visit."],
@@ -35,6 +38,14 @@ export const titles={
 };
 
 export const notes={
+  triplet:["How do we tell an old bit from a new one?",
+    "The marker 001 at sites −2 through 0 returns every eleven ticks. Nine short prefixes starting at site 7 recognize empty tapes. Otherwise the head is at site 23. A zero at 21 means there is a second item at 22. If sites 12 and 14 are also low, the third item is at 19.",
+    "The two commands alternate between dropping the head and appending 01 when the head is one. On a live tape the write requires a high at 23 and different readings at 11 and 24. With 011, flipping site 24 at tick 11 keeps both items intact and suppresses the append.",
+    "Three input bits can reach this head, and the newly written bits follow them. Starting at 01 or 11 keeps the clock on time forever. On every draining input it first breaks 21 ticks after the tape empties. The capacity is fixed at three bits.",
+    "QUICK_STOP_TRIPLET",
+    ["QuickStopTripletResult","Triplet.rotate",41],
+    ["QuickStopTripletContact","Triplet.control",55],
+    ["QuickStopTripletCode","Triplet.exact",66]],
   loopback:["Where is the queue?",
     "The marker 001 at sites −2 to 0 signals a command boundary. Site 18 says whether there is data. Site 21 distinguishes one bit from two. Site 22 gives the head, and the second bit is the inverse of site 23.",
     "The two slots of the program alternate. The first discards a bit. The second appends 11 only when reading a one. Sites 21, 22 and 24 all being high on a live tape implements that write. Try changing just one of them.",
@@ -147,6 +158,11 @@ export const notes={
 };
 
 export const steps={
+  triplet:[["010",0,"Three symbols","Start"],["010",11,"Append 01","Write"],
+    ["010",22,"Original third item","Older"],["010",33,"Generated zero","Read"],
+    ["010",44,"Generated one","Read"],["010",55,"Tape empties","Empty"],
+    ["010",76,"Extra high","Alarm"],["011/24",54,"One change saves 22 ticks","Edit"],
+    ["01",88,"Repeated writes","Loop"],["LIMIT",66,"The seventh test fails","Flags"]],
   loopback:[["01",0,"Two symbols","Start"],["01",11,"Write two ones","Write"],
     ["01",22,"New pair","Read"],["01",33,"Rewrite","Again"],
     ["10",22,"Different input empties","Empty"],["10",43,"Alarm at site 3","High"],
@@ -212,6 +228,18 @@ export const steps={
 
 export function results(rev,run){
   return [
+    ["Three queue slots at fixed sites",[
+      ["A head at 23 reads all fifteen starting tapes","For every input of length at most three, the fixed table (ε, 01) empties exactly when its local alarm occurs.",["QuickStopTripletCode","Triplet.exact",rev,66],run("triplet",76)],
+      ["A third bit survives a new write","At tick 22 the original third item is the head. If the middle bit was one, the new pair follows behind it.",["QuickStopTripletResult","Triplet.rotate",rev,41],run("triplet",22)],
+      ["Both newly written symbols reach the head","The head reads zero and then one, emptying the tape at tick 55. The oscillator reports at 76.",["QuickStopTripletResult","Triplet.issued",rev,56],run("triplet",44)],
+      ["Two independent pins can suppress the same append","With the pair 11, changing either 11 or 24 leaves the data alone and prevents the write.",["QuickStopTripletContact","Triplet.control",rev,55],run("triplet",22,"011/24")],
+      ["A generated pair circulates indefinitely","Starting with 01 or 11, every 22 ticks the program writes 01 again.",["QuickStopTripletResult","Triplet.renew",rev,73],run("triplet",88,"01")],
+    ]],
+    ["How long can the two length flags stay low?",[
+      ["Six successive flag tests can pass","A separate example holds the flags low at each of six visits, without claiming to implement a queue.",["QuickStopTripletLimit","Limit.sharp",rev,11],run("triplet",55,"LIMIT")],
+      ["Seven successive flag tests cannot pass","Every allowed continuation fails the seventh test or an earlier one. This result uses the same clock and flag positions.",["QuickStopTripletLimitReach","Limit.limit",rev,58],run("triplet",66,"LIMIT")],
+      ["Four inputs already conflict with those flags","For each four-bit tape a1b1, table (ε, 01) needs seven such tests. A wider initial patch cannot fix this particular encoding.",["QuickStopTripletLimit","Limit.four",rev,74],run("triplet",66,"LIMIT")],
+    ]],
     ["A fixed head that rewrites its queue",[
       ["One command every eleven ticks","Rule 30 realizes the actual tape update of the table (ε, 11) at fixed sites.",["QuickStopLoopbackStep","Rel.step",rev,61],run("loopback",11)],
       ["Seven starting tapes share one detector","For all binary inputs through length two, exhaustion and the alarm are equivalent.",["QuickStopLoopbackCode","Loopback.exact",rev,63],run("loopback",43,"10")],

@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,717);
+  assert.equal(titles.size,725);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -967,6 +967,24 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     }
   }
   for(const word of ["01/21","01/22/111","10/22","2","111"])assert.throws(()=>storageRun(null,{mode:"loopback",word}));
+  for(const [alarm,inputs] of [[21,["-"]],[32,["0","1"]],[43,["00","10"]],[null,["01","11"]],
+      [54,["000","001","100","101"]],[76,["010","011","110","111"]]]){
+    for(const word of inputs){
+      const {loopback:s}=replayStorage({mode:"triplet",word});
+      assert.equal(s.alarm,alarm);
+      if(alarm===76)assert.deepEqual(s.turns.map(r=>r.tape),[word,word.slice(1),word[2]+"01","01","1",""]);
+      if(alarm===null)assert.deepEqual(s.turns.slice(1,5).map(r=>r.tape),["1","01","1","01"]);
+    }
+  }
+  for(const word of ["000/22","001/22","010/23","110/23","011/11","011/24","111/11","111/24"]){
+    const {loopback:s}=replayStorage({mode:"triplet",word});
+    assert.equal(s.alarm,54);
+    assert.ok(s.turns.every(r=>!r.append));
+    assert.equal(s.turns[2].tape,String(+word[2]^Number(word.endsWith("/22"))));
+  }
+  for(const word of ["0000","001/24","01/22","010/11","2"])assert.throws(()=>storageRun(null,{mode:"triplet",word}));
+  assert.deepEqual(replayStorage({mode:"triplet",word:"LIMIT"}).events.map(e=>e.value),
+    ["00","00","00","00","00","00","11"]);
   for(const [mode,answers] of Object.entries({
     qduo:{"0":207,"1":714,"01":null,"11":null},
     qneedle:{"-":null,"0":null,"1":null,"00":null,"01":311,"10":1065,"11":493},

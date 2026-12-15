@@ -13,6 +13,7 @@ assert.deepEqual(new Set(terms.map(t=>t.topic)),new Set(Object.keys(topics)));
 const expected={
   station:"01",relay:"1101101101010000",rondo:"0110",receiver:"0010",
   reel:"01",loopback:"11111",tap:"110","empty-marker":"01",
+  triplet:"001","write-gate":"110","length-flag":"000","flag-limit":"11",
   "clock-break":"1","diagnostic-copy":"0","spatial-pattern":"11011",
   "nand-queue":"110","vertical-pattern":"0"
 };

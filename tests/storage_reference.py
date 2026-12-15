@@ -136,6 +136,13 @@ def expected(mode, word, state):
         if word.startswith("LIVE"):
             return install(SEED)
         return encode(word)
+    if mode == "triplet":
+        from quick_stop_triplet import encode
+        if word == "LIMIT":
+            from quick_stop import PRELUDE, TAIL
+            from quick_stop_triplet_limit import WITNESS
+            return Row(PRELUDE[::-1]+f"{WITNESS:050b}"[::-1], -4, TAIL)
+        return encode(word.split("/")[0].replace("-", ""))
     if mode == "loopback":
         from quick_stop_loopback import encode
         return encode(word.split("/")[0].replace("-", ""))
@@ -1080,6 +1087,8 @@ for trace in json.load(sys.stdin):
         continue
     edit = tuple(trace["edit"]) if trace["flip"] else None
     changes = []
+    if mode == "triplet" and "/" in word:
+        changes = [(11, int(word.split("/")[1]))]
     if mode == "loopback" and "/" in word:
         _, pin, *laps = word.split("/")
         changes = [(22*int(laps[0] if laps else 0)+(22 if pin == "23" else 11), int(pin))]

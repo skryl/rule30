@@ -1,5 +1,8 @@
 # Why the three-bit queue needs a new length flag
 
+[Step through all seven tests](https://rule30.computer/#circuits?demo=growth&mode=triplet&word=LIMIT&t=0)
+or [jump to the failed test](https://rule30.computer/#circuits?demo=growth&mode=triplet&word=LIMIT&t=66).
+
 [Triplet](QUICK_STOP_TRIPLET.md) puts the first three bits at fixed sites.
 When at least three items remain, sites 12 and 14 both read zero.
 That particular signal has a sharp lifetime under the eleven-tick clock.
