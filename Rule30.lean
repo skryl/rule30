@@ -562,3 +562,6 @@ import Rule30.ForwardLoomRelayAllRead
 import Rule30.CompassBellApertureSevenSwitch
 import Rule30.SparseTagOperand
 import Rule30.SparseTagShared
+import Rule30.CompassBellCrestRiseSeparate
+import Rule30.WatchHeadCanalPriorityCounter
+import Rule30.HiddenTileCurtainSeed
