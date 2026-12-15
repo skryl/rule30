@@ -703,3 +703,4 @@ import Rule30.ForwardLoomRatioCut
 import Rule30.CompassBellCrestFiveSwitch
 import Rule30.HiddenTileAlderIntervene
 import Rule30.CompassBellApertureSevenAsk
+import Rule30.CompassQueueFlareGrovePins
