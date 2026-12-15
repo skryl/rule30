@@ -1,12 +1,10 @@
 # Rule 30 universality research handoff
 
 Resume [skryl/rule30](https://github.com/skryl/rule30) on `main`.
-The last integrated research revision is [`de89a79`](https://github.com/skryl/rule30/commit/de89a79).
-The [December 15 draft snapshot](https://github.com/skryl/rule30/tree/77162ea/wip/checkpoint)
-is `77162ea`. Use the latest `main` and check for later commits before
-resuming. The six research tracks were paused for this handoff. Of 44 saved
-Lean drafts, 42 compiled individually. Start with the two failures
-listed in the [checkpoint index](wip/checkpoint/README.md).
+Use the current root modules and test suite. The
+[December 15 draft snapshot](https://github.com/skryl/rule30/tree/77162ea/wip/checkpoint)
+at `77162ea` predates the results below. Keep it as a historical
+record. The six tracks have since resumed.
 
 **Rule 30 universality is open.** Focus all available research agents on
 a **physical local halt signal for cyclic tag computation**. Keep Queue
@@ -37,6 +35,21 @@ label can still perform essential work. Account for each such resource
 before claiming a physical detector. Write an arXiv preprint only
 after the full proof succeeds.
 
+## Current experiments
+
+| Track | What to build on | Next test |
+| --- | --- | --- |
+| Queue Sentry | [Priority](WATCH_HEAD_CANAL_PRIORITY.md) changes a live third head. [Cadence](WATCH_HEAD_CANAL_CADENCE.md) delivers inside a generated mark after arbitrarily many writes. | Make the later head cause the decision. Cadence decides at tick 180. |
+| Queue Flare | [Cascade](COMPASS_QUEUE_FLARE_CASCADE.md) distinguishes a perpetual writer from a mark after two generations by one cell, with an all-input theorem. | Move the three-tap test beyond tick 22. Separate contact from the long register delay. |
+| Bell Crest | [Glimpse](COMPASS_BELL_CREST_GLIMPSE.md) exposes the literal Ribbon head beside zero. [Climb](COMPASS_BELL_CREST_CLIMB.md) handles a nonregular language by prepared digit pairs. | Obtain literal live heads in a growing construction without precomputing the comparison schedule. |
+| Bell Aperture | [Socket](COMPASS_BELL_SEVEN_SOCKET.md) combines two signals after arbitrarily many vetoes. | Admit later pulses repeatedly without a closing time. |
+| Loom | [Relay](FORWARD_LOOM_RELAY_PROBE.md) steers a register with an evolving Queue tap. | Replace timed contact with physical qualification. |
+| Periodic tiles | [Shared](SPARSE_TAG_SHARED.md) uses the alarm packets themselves as a source for the frame reader. | Regenerate fresh packets on the orbit. The frame calculation is external. |
+
+The [live examples](README.md#which-bits-actually-cause-an-alarm)
+distinguish time of decision from time of arrival. The baseline
+examples below explain the original search.
+
 ## Start here
 
 Read [the plan](PROOF_PLAN.md), [the overview](guide/universality.md),
@@ -48,7 +61,7 @@ earlier revision. Use the linked source files below for newer work.
 
 ### 1. Queue and the recurring stationary receiver
 
-[Sentry](WATCH_HEAD_SENTRY.md) is the best direct example so far.
+[Sentry](WATCH_HEAD_SENTRY.md) was the original example.
 A one-rule copy program on the two one-bit inputs uses the same
 receiver, spacer and backgrounds. Read `01` at sites 0 and 1 every
 tick. On input 1 a generated bit at tick 3,136 affects the receiver
@@ -124,15 +137,6 @@ agent its own files, and commit verified changes promptly. Direct
 pushes to `main` are authorized for this project. Check for other
 writers before pushing and preserve their work. Keep the center-column
 periodicity question suspended.
-
-| Track | First action |
-| --- | --- |
-| Queue Sentry | Lift the finite guard to arbitrary upper words and explain rejection of the first false contact. |
-| Queue Flare | Drive the station from an evolving Queue tap and check that empty and unmarked histories stay quiet. |
-| Bell Crest | Finish the installation and replace the source schedule with observations of the actual orbit. |
-| Bell Aperture | Find a stationary mask that can see later launches after arbitrary misses. |
-| Loom | Replace the arming and delay signals in the pulse chain with Rule 30 cells. |
-| Periodic tiles | Test hidden-state transmission across intact carriers. Check the full evolution independently. |
 
 Follow [the build guide](guide/build.md). Use Lean 4.19.0 from
 `lean-toolchain`, Python 3.10+, the pinned Z3 package, GCC and OpenMP.
