@@ -1,0 +1,357 @@
+import {GATES} from "./engine.mjs";
+
+// One entry describes a physical example. The term and the experiment
+// have separate names because a circuit can use several structures.
+const span=(lo,n)=>Array.from({length:n},(_,i)=>lo+i);
+const strip="WATCH_HEAD_CANAL_RETURN",stations="WATCH_HEAD_CANAL_EXTENSION";
+const flag="WATCH_HEAD_CANAL_CHIME",fifo="QUICK_STOP_LOOPBACK",tape="FORWARD_LOOM_REEL";
+const port="COMPASS_BELL_SEVEN_SOUND_PORT",queue="COMPASS_QUEUE";
+export const topics={
+  signals:"Move signals",time:"Keep time",memory:"Store data",queue:"Run a queue",
+  logic:"Compute",control:"Choose a path",read:"Read a result",space:"Build a row",
+};
+export const terms=[];
+let topic="signals";
+function entry(name,scene,tick,sites,meaning,watch,file,aliases="",back=32){
+  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
+  terms.push({id,topic,name,meaning,watch,file,aliases,scene,tick,sites,back});
+}
+
+entry("Station","qreturn",1297,[82,83],
+  "A fixed place where a signal can arrive. In Canal, neighboring stations are 41 cells apart.",
+  "Watch sites 82 and 83. Their first 01 marks arrival at station 2. The cells change while the address stays put.",strip,"waypoint fixed location");
+entry("Relay","qreturn",1297,span(83,16),
+  "A transfer in which one station recreates a signal sent from another.",
+  "The packet starts at sites 124–139. After 129 ticks the same 16 bits appear at 83–98. This is one hop.",strip,"hop handoff transmission",129);
+entry("Packet","qreturn",1168,span(124,16),
+  "A group of cells that carries information together. This one triggers a return to the left.",
+  "Read 1101101101010000 just east of site 123. With the right strip behind it, these 16 bits suffice for delivery.",strip,"0xadb pulse return signal");
+entry("Canal","qcanal",1529,[0,1],
+  "The 533-cell repeating medium that carries a particular alarm to the west. Its clock repeats every 13 ticks.",
+  "The sending station is 123. Three hops bring the first 01 to the pair at 0 and 1.","WATCH_HEAD_CANAL","wall station clock strip");
+entry("Clock strip","qreturn:BUILD",128,span(5766,16),
+  "An interval of cells that follow a common clock pattern. Repeated sections can provide places for a packet to land.",
+  "The last two 41-cell blocks start blank. A prepared patch brings both into phase by tick 128. The preparation time was set in advance.",stations,"extension medium road corridor growing",128);
+entry("Sender","qreturn",1168,[123,124],
+  "The part of a run where a local event starts a traveling signal.",
+  "The queue wrote four bits at tick 170. Now the pair at the sending station turns to 01 and a westbound packet forms.",strip,"launch transmitter");
+entry("Receiver","qreturn",1556,[-3,-2,-1,0],
+  "A fixed region whose cells respond to an incoming signal.",
+  "The packet arrives at site 0 on tick 1555. One tick later 0011 has changed to 0010.",strip,"listener detector");
+entry("Wake","qreturn",1426,span(83,16),
+  "The cells left behind by a passing signal. Their later state matters if the same path must carry another packet.",
+  "Start with the packet at sites 83–98. These cells keep changing while a copy reaches 42–57.",strip,"trail residue regeneration",129);
+entry("Rondo","qreturn",1192,[112,88,89,90],
+  "An experiment where the four-bit marker reappears inside a Canal relay, followed by a local one-symbol queue.",
+  "Read offsets 30, 6, 7 and 8 from station 82. They give 0110 just 24 ticks after the sender fires.","TEMPO_FIELD_CARRY_RONDO","regeneration marker local pop",24);
+entry("Data wire","wire",96,span(26,9),
+  "A channel that preserves the order and value of input bits while moving them past a reader.",
+  "Sites 26–34 distinguish a zero, a one and a blank every 48 ticks. This wire uses groups of three tiles.","guide/signals","wire channel transport transmission",48);
+entry("Tile","wire",48,span(26,9),
+  "A finite block of cells that fits next to other blocks under a specific evolution rule.",
+  "Two blocks of 14 cells and one of 20 make each 48-cell symbol. Their order selects the symbol.","guide/signals","clock tile compatible tiling");
+entry("Carrier","carrier",19,[-11],
+  "A repeating background that preserves a particular moving result.",
+  "The two inputs interact once. Read the NAND result again at site 8 minus the tick, every four ticks starting at 7.","guide/signals","glider background");
+entry("Port","qflag",1161,[4,5,6,7,8],
+  "A group of cells through which a device receives or sends information.",
+  "At this input to the clock, the five cells read 00010. The next missing high follows eight ticks later.","WATCH_HEAD_CANAL_PRIME_WIRE","receiver inlet pins");
+entry("Pulse","qcanal",1142,[123,124],
+  "A short event that can trigger a change elsewhere. On this strip the first 01 marks the front of a packet.",
+  "Read the pair at the sender before following the same event to the three stations to its left.","WATCH_HEAD_CANAL","front signal");
+entry("Shuttle","shuttle",324,[1],
+  "A write and return path that brings a bit back to the same physical site.",
+  "Site 1 receives a write at 302 and is read again at 324. Open the full program to see the later gate.","QUAD_SHUTTLE","reread return");
+entry("Copy","glider",393,[135,136],
+  "A transfer that makes a second physical reading of a bit available.",
+  "A write at site 136 on tick 392 is copied to site 135 on tick 393. Watch the two neighboring cells.","QUAD_GLIDER","fanout glider");
+
+topic="time";
+entry("Oscillator","qreturn:3/0",52,[0],
+  "A fixed site or region whose pattern repeats in time. A clock uses that repetition as its reference.",
+  "Site 0 repeats a 13-tick pattern forever on this input. The highlighted column stays at the same address.",port,"clock heartbeat timing vertical",52);
+entry("Heartbeat","loopback",44,[3],
+  "One complete cycle of an oscillator. A departure from the expected cycle can signal a result.",
+  "Site 3 repeats 10101111100 as the same two letters are written again. One command fits in one beat.",fifo,"clock rhythm period",44);
+entry("Phase","qreturn",39,[0,41],
+  "Where a clock is in its cycle. Two sites can have the same period and reach the same state at different times.",
+  "The station at 0 leads the one at 41 by one tick. Compare the two highlighted time columns.","WATCH_HEAD_CANAL","offset skew synchronization",39);
+entry("Period","reel",442,[0,1,2,3,4,5,6,7],
+  "The number of ticks between repetitions of a given pattern or event.",
+  "The seven-bit key returns every 442 ticks. The data bit beside it may change at the same instant.",tape,"cycle cadence");
+entry("Strobe","loopback",33,[-2,-1,0],
+  "A recurring signal that selects an instant to read or update data.",
+  "The pattern 001 at sites −2 to 0 identifies every live command boundary, exactly 11 ticks apart.",fifo,"sample mark tick synchronization");
+entry("Key","reel",884,span(1,7),
+  "A local pattern that announces when nearby data has meaning.",
+  "Only sample the letter if these sites read 1101000. The next check uses the same seven sites.",tape,"framing marker clock");
+entry("Trial","qport",3423,span(4,5),
+  "A recurring chance for a signal to affect an oscillator.",
+  "Read the five port cells. Earlier trials pass. This one sends a signal, and the clock loses its high at tick 3431.",port,"pass quiet clock test");
+entry("Delay","qport:0",25,[0],
+  "Elapsed time between a cause and its observable effect. Here a finite input selects the first missing high.",
+  "This is the shortest prepared wait. Change the number of quiet trials in the simulator to delay the loss by multiples of 13.",port,"timer countdown");
+entry("Lock","qflag:0100",1169,[0],
+  "A set of local states that guarantees the receiver will keep time on every later tick.",
+  "This diagnostic changes a written one at tick 170. The receiver enters a quiet set. At 1169 its expected high is still present.","WATCH_HEAD_CANAL_CHIME","silent safe absorbing");
+entry("Clock break","loopback:10",43,[3],
+  "The first disagreement between an oscillator and its expected sequence.",
+  "Site 3 gains an extra high. The last five bits read 11101. Other clocks, including Canal, signal with a missing high.",fifo,"alarm missing high extra high failure",43);
+entry("Clocked return","qreturn",1555,[0,1],
+  "A transfer whose arrival is aligned with the receiving clock.",
+  "Each 129-tick hop takes one tick less than ten full periods. The one-tick lead of the next station compensates.",strip,"phase match align synchronization");
+
+topic="memory";
+entry("Register","print",8,[-5,0],
+  "A small set of cells whose values represent the working state of a program.",
+  "The two-bit register moves west. At tick 8 sample sites 3−8 and 8−8. Open the full program to see all 56 instructions.","REGISTER","A B state two bit");
+entry("Moving register","moving",12,[-6,-5,-4,-3,-2],
+  "A register that is read at a new location after each update.",
+  "The five-cell code moves two sites west every four ticks. Its position at tick 12 starts at −6.","MOVING","address relocation displacement");
+entry("Trit","packets:trit",216,span(-110,16),
+  "A register with three logical values. Two swaps and a merge can realize any of its 27 possible update functions.",
+  "At tick 216 the 16-cell register starts at −110. The first swap leaves its initial state of zero unchanged.","PACKETS","ternary three state");
+entry("Bit register","packets:bit",156,span(-88,11),
+  "Storage for one logical bit. Several cells can encode that single bit.",
+  "A set command writes one. At tick 156 the eleven cells starting at −88 hold its code.","PACKETS","state memory");
+entry("Latch","deck",104,[0],
+  "Storage that keeps a chosen value available for a later operation.",
+  "A selector first chooses a value. Site 0 holds the saved result at tick 104. Follow its next two visits in the circuit.","guide/memory","hold remember deck");
+entry("Memory bank","bank",5,[5,9],
+  "A group of storage locations used by several writes or reads.",
+  "The bits started at sites 0 and 4. The same moving paths now hold U XOR V and V at 5 and 9.","BANK","pair save write");
+entry("Write","qflag",170,[201,200,198,195],
+  "An update that places data in the physical encoding so a later operation can use it.",
+  "Four sites in tape order now hold 0110. Changing any one of these four bits in a diagnostic copy stops the later alarm.",flag,"append generated output");
+entry("Readback","loopback",33,[22],
+  "Using a value that a prior command wrote. A change to the earlier write can test the dependence.",
+  "The previous pair carried its second bit at 23 in inverted form. Now site 22 reads that bit as the new head.",fifo,"reread read after write");
+entry("Feedback loop","loop",12,[-4],
+  "A path that brings an output back as a later input on the same run.",
+  "This circuit uses one bit repeatedly. The full simulator lets you flip a stored result once and follow later visits.","LOOP","cycle recirculation");
+entry("Storage slot","loopback",22,[18,21,22,23],
+  "A place for one logical item. A slot can use separate cells to say whether it is occupied and what it contains.",
+  "The first two highlighted cells say there are two items. The next two encode 11 with the second bit inverted.",fifo,"validity flag occupancy capacity");
+entry("Record","reel",442,[-26,0],
+  "A group of fields that travel together. Reel uses a validity flag and a payload bit.",
+  "Flag 1 and payload 0 encode a real zero. A low flag would give a control record instead.",tape,"frame slot");
+entry("Tape","reel",884,[-26,0],
+  "An ordered sequence of symbols, represented here by successive sections of a repeating strip.",
+  "The third bit reaches the same head as the first two. All the letters were present in the starting row.",tape,"stream preloaded word");
+entry("Glider","glider",396,[139],
+  "A traveling pattern. In this example a four-cell marker re-forms as it passes each stored record.",
+  "The marker controls a write at 392, a copy at 393 and an output at 396. Open the full scan for the next record.","QUAD_GLIDER","regeneration moving pulse");
+entry("Writeback","writeback",33,[106,107],
+  "Storing a computed value where it can be read by the next part of the circuit.",
+  "A write at tick 22 is followed by a two-cell read at tick 33. The program uses that read in another test.","guide/storage","rewrite");
+entry("Clock tile","reel",442,[-26,0],
+  "One of two compatible 26-cell patterns in Reel. A single distinguishing cell selects which label it carries.",
+  "The marked sites are 26 cells apart. Each is the end of a tile, one carrying a flag and the other a bit.",tape,"HiddenTile hidden tile 26");
+
+topic="queue";
+entry("Queue","loopback",22,[22,23],
+  "First-in, first-out storage. A read removes a symbol from the front, and a write adds symbols at the back.",
+  "At tick 11 the queue consumes 1 and appends 11. At tick 22 the new pair is present at the same two sites.",fifo,"FIFO cyclic tag");
+entry("Loopback","loopback",33,[18,21,22,23,24],
+  "A two-slot queue with a fixed head, a real rewrite cycle and a local empty signal.",
+  "Input 01 settles into 1 → 11 → 1. Try 10 in the player to empty it and break the clock.",fifo,"stationary head queue feedback");
+entry("Reel","reel",442,[0,442],
+  "A fixed-head queue of preloaded records. It accepts any finite input and shifts it past a series of read stations.",
+  "At tick 442 the first head reads the second letter, 0. The second head rereads the first letter, 1. Appending a new item requires a different mechanism.",tape,"stationary FIFO clock strip");
+entry("Head","loopback",11,[22],
+  "The next queue item to consume. The read head is the location where that item is sampled.",
+  "On this stationary queue site 22 changes from the first letter of 01 to the second letter, 1.",fifo,"front fixed stationary head");
+entry("Tail","loopback",22,[23],
+  "The end of the queue where a new item joins. Here the last item of a two-letter tape is encoded by one inverted bit.",
+  "Site 23 is low. Invert it to read the second 1 in the freshly written pair.",fifo,"rear append back");
+entry("Pop","loopback:10",11,[18,21,22],
+  "Remove the first symbol. The next symbol, if present, becomes the new head.",
+  "Input 10 loses the leading one. Sites 18 and 21 say one letter remains. Site 22 gives its value, zero.",fifo,"dequeue consume");
+entry("Append","loopback",11,[21,22,24],
+  "Add a word after all remaining symbols. In this table, the only nonempty word to add is 11.",
+  "All three control cells read high. The next boundary at 22 will show the new pair.",fifo,"enqueue appendant write");
+entry("Cyclic tag system","loopback",44,[18,21,22,23,24],
+  "A queue plus a cycling list of words. Remove a bit, append the current word if the bit was 1, then advance the list. An empty queue halts.",
+  "This example alternates the empty word and 11. The two starting bits decide whether the queue empties or cycles.",fifo,"CTS tag program table",44);
+entry("Appendant","qflag",2,[41,42,43,44],
+  "The word a cyclic tag instruction adds when it consumes a one.",
+  "The header carries 0110 at tick 2. The queue writes its copy at different sites on tick 170.",flag,"rule table program");
+entry("Empty marker","reel",2210,[-26,0],
+  "A distinct record that means no data remains. The value zero alone cannot serve this purpose because it is also a data bit.",
+  "The final flag and data pair is 01. One record later the same two sites show 00 for blank space.",tape,"end token EOF terminator exhaustion");
+entry("Validity flag","reel",442,[-26],
+  "A bit that distinguishes a real letter from a control record.",
+  "Site −26 is high, so the zero at site 0 is a data bit. The key at sites 1–7 tells us when to check.",tape,"size data presence");
+entry("NAND queue","queue",192,[0,24,48],
+  "A fixed set of slots that shifts its contents and writes the NAND of the first two input bits into the last slot.",
+  "Starting from 111, the three samples read 110 after one round. Follow the new zero through later rounds.","FEEDBACK","FIFO gate",72);
+entry("Binary queue","qflag",182,[212,210,207],
+  "An encoding of a cyclic tag tape using moving cells at changing spacings. The current construction can represent unbounded growth.",
+  "After writing 0110, the first zero leaves. These three taps now hold 110. Their addresses change at the next step.",queue,"Compass Queue moving strobe tap");
+entry("Singleton","qreturn",1285,span(83,7),
+  "A queue holding exactly one item. Consuming that item can create an empty tape.",
+  "The relay at station 82 presents the local code 1100010. That local queue holds one final 1.","TEMPO_FIELD_CARRY_RONDO","local drain single");
+entry("Marked command","qneedle",118,[155],
+  "A chosen program slot reading a one. A mark can trigger a signal even when the program continues.",
+  "The earlier read missed. The generated one reaches the selected slot at tick 118.","WATCH_HEAD_CANAL_NEEDLE","target mark trigger");
+entry("Chime","qflag",170,[201,200,198,195],
+  "The 41-cell Canal sender whose first instruction writes a four-bit signal into its queue.",
+  "This is the genuine write. Try replacing any of the four bits at 170 to see why each matters to the later clock break.",flag,"Queue Sentry 0110");
+entry("Needle","qneedle",82,[124],
+  "A clock that responds to the first marked one in a small queue, even after a failed visit.",
+  "On input 10, a zero at the head misses the mark here. The queue returns to that slot with a one at tick 118.","WATCH_HEAD_CANAL_NEEDLE","stationary oscillator");
+entry("Siren","siren",79873,[79848],
+  "A compiler that reserves 0110 for a marked event. Once generated, every later logical tape contains adjacent ones.",
+  "This example samples one encoded bit of a prepared word. Its address comes from a reader. The reserved word lives on the logical tape.","COMPASS_SIREN","delimiter flag output");
+entry("Bell","bell",65,[74],
+  "A one-tick gate for a marked command. Its output is meaningful when sampled at genuine instruction starts.",
+  "This early high occurs between commands. The same value also occurs at the real mark. The external reader distinguishes them.","COMPASS_BELL","false positive mark");
+entry("Queue Sentry","qcanal",196,[371],
+  "A family of experiments that connect a generated queue bit to a stationary detector.",
+  "This is the Canal variant. The generated low at 371 matters to the first 01 that will appear at sites 0 and 1.","WATCH_HEAD_CANAL","watch head sentry");
+entry("Generated symbol","qduo",66,[93],
+  "A letter written during the run, which a later instruction can consume.",
+  "This program starts with a one. The zero now at site 93 was written by the program and is consumed by the next command.","COMPASS_BELL_SEVEN_SOUND_DUO","runtime write append");
+entry("Draining queue","reel",2210,[-26,0],
+  "The process of consuming a queue until it is empty. Reel implements the one-entry table whose only appendant is empty.",
+  "The 34-cell end record now appears. This example drains preloaded data.",tape,"dequeue exhaust");
+
+topic="logic";
+entry("Logic gate","carrier",7,[1],
+  "A local operation that turns input bits into an output bit.",
+  "The same two starting bits give AND at tick 4 and NAND at 7. At tick 7 the output is at site 1.","guide/signals","logic primitive Boolean");
+entry("Instruction","op:7",7,[-4,1],
+  "A command that updates the working register. The two-bit computer has 16 instructions, one for each Boolean function of two inputs.",
+  "Opcode 7 uses seven pulses. The inputs 11 give NAND output 0 in the second register cell.","REGISTER","opcode program command");
+entry("Program tape","print",4,[-5,-4],
+  "An encoding of instructions placed in the starting row. Their order determines which operations reach the register.",
+  "The first two instructions finish by tick 4. The next pulse pair lies just west of the register. Open the simulator to watch all 56 instructions.","REGISTER","program header code sequence");
+entry("Accumulator","unary",7,[-6],
+  "A running result combined with each new input in turn.",
+  "Seven updates fold eight input bits into a single XOR result. The sample travels one site west per tick.","ACCUMULATOR","parity fold");
+entry("NAND chain","nand",19,[-11],
+  "A sequence of NAND gates in which one result supplies the next input.",
+  "The first NAND finished at 7. Another input was loaded and this second NAND finishes at 19.","guide/circuits","composition logic cascade");
+entry("Toffoli gate","toffoli",2,[2,3,5],
+  "A reversible three-bit gate. It flips the target only when both controls are one.",
+  "The target starts at zero and the two controls at one. The highlighted sites now give 111. Both controls survive.","guide/circuits","controlled controlled not reversible");
+entry("Counter","counter",7,[-4,1,22],
+  "A sequence of physical states that represent successive integers or positions in a cycle.",
+  "Read the three taps on the left-moving edge. The program labels each distinct pattern by its position in the cycle.","COUNTER","binary edge clock");
+entry("Borrow","borrow",48,[47],
+  "The one bit carried from a lower digit to a higher digit when subtracting across a zero.",
+  "This circuit reads the digit pair on tick 47. The next tick supplies the local result used by the subtraction.","guide/programs","subtract arithmetic");
+entry("Finite-state machine","dfa",9270,[3169],
+  "A computation that carries one of a fixed number of states from one input symbol to the next.",
+  "In the four-state run on 00101, the third symbol takes the machine to state 1. The full player decodes the state at each visit.","guide/programs","automaton DFA regex finite state");
+entry("Signed counter","signed",1152,[1132],
+  "A register with an encoding for positive and negative counts as well as zero.",
+  "Starting at −3, three increments bring the count to zero. The selected cell is part of the moving code. Open the program for the full readout.","guide/storage","integer count");
+entry("Two-counter machine","counters",13899,[2],
+  "A machine with two nonnegative counters and instructions for arithmetic and branching. This circuit handles one particular program.",
+  "With initial counters 3 and 1, the fixed detector at site 2 reports at tick 13899. Its test is specific to the implemented program.","guide/universality","Minsky alarm two counter");
+entry("Zero test","zero",3108,[3108],
+  "A test of whether a count is zero. An encoded difference of zero can express equality.",
+  "The input +− has equal numbers of the two signs. A packet tests the result and affects the timing of the return.","guide/timing","equality comparison");
+for(const gate of GATES){
+  const n=gate.pulses.length;
+  entry(gate.name,"op:"+gate.hex,n,[3-n,8-n],gate.description,
+    "Opcode "+gate.hex+" on input 11. Read A and B after "+n+(n===1?" tick.":" ticks.")+" Change either input in the instruction player.",
+    "REGISTER","gate opcode "+gate.hex+" "+gate.formula);
+}
+
+topic="control";
+entry("Selector","deck",11,[2],
+  "A control that chooses one of two possible values or actions.",
+  "Two candidate bits and an address arrive first. The selected value is read at site 2 three ticks after that meeting.","guide/memory","multiplexer mux choice");
+entry("Branch","fork",44,[-6],
+  "A decision that changes which path the computation follows.",
+  "The branch bit comes from the preceding gate. Change the input and see how a later register travels in the other direction.","guide/circuits","fork direction route");
+entry("Router","router",34,[-17,-16,-15],
+  "A circuit that sends data along a selected path.",
+  "A control word selects successive transfers. Inspect the three cells at this stop, then compare the previous and next stops.","guide/circuits","route switch");
+entry("Switch","qport:2/1",0,[1085],
+  "A cell whose value selects between two different later behaviors.",
+  "This single input bit decides whether a clock more than a thousand sites away will break. Compare 2/1 and 2/0.",port,"one bit control");
+entry("Rule pin","loopback",11,[24],
+  "An input cell that helps decide which write operation will happen.",
+  "Site 24 is high. In the simulator flip only the rule pin. The tape still reads 1, but the pair is no longer appended.",fifo,"selector control program");
+entry("Scanner","scanner",953,[296],
+  "A moving or recurring process that inspects a sequence of records.",
+  "At the first visit a gate produces the bit at 296. The same circuit later comes back to its read area.","guide/storage","scan repeat");
+entry("Address","address",8192,[8192],
+  "The location of a value in a physical storage scheme. Some circuits compute where the next read should occur.",
+  "Follow the write on the right-moving path. The full example shows how the address controls the later read.","ADDRESSING","lookup memory address");
+entry("Command boundary","loopback",22,[-2,-1,0],
+  "The instant one logical step has finished and the next state is available.",
+  "At this return of 001 the new tape is 11. In between, the same cells need not encode a tape at all.",fifo,"checkpoint launch control");
+
+topic="read";
+entry("Physical alarm","loopback:10",43,[3],
+  "A fixed local observation that the evolution itself produces. Its meaning depends on the program and proof.",
+  "For this two-slot program the first 11101 down site 3 means the queue emptied 21 ticks earlier. On continuing runs it never appears.",fifo,"intrinsic halt detector oscillator",43);
+entry("External reader","qreader",2304,[2284],
+  "Outside logic that locates and interprets operations on the evolving row. It need not change any cells.",
+  "The reader uses a growing count to tell a real command from intermediate activity. At this tick it identifies a pop at site 2284.","ONE_COUNTER","observer interpreter decode unbounded");
+entry("Detector","qreturn",1556,[-3,-2,-1,0],
+  "A specified test on a fixed group of cells. A detector can be checked on every tick without tracking a moving queue.",
+  "The four cells read 0010 at the first clock break. The same event is visible as three successive zeros at site 0.",port,"spatial alarm pattern fixed");
+entry("Vertical pattern","qreturn",1556,[0],
+  "A sequence of readings at the same site over consecutive ticks.",
+  "Read down the highlighted column. Site 0 gives 000 on ticks 1554, 1555 and 1556 for the first time.",port,"column temporal local time history trace");
+entry("Spatial pattern","loopback:10",43,span(0,5),
+  "A sequence of neighboring bits read on one row.",
+  "The five cells read 11011 from left to right on the exact tick when the vertical alarm reports at site 3.",fifo,"horizontal word row");
+entry("Tap","qflag",182,[212,210,207],
+  "A cell selected for reading. Multiple taps can be nonadjacent and have a logical order different from their spatial order.",
+  "Read in the order 212, 210, 207. The three taps give 110 at this command boundary.",flag,"probe pin sample");
+entry("Marker","qflag",112,[143,142,140,137],
+  "A pattern intended to identify an event. A marker needs context if the same bits can occur early.",
+  "These four taps already read 0110. The real write is still 58 ticks away.",flag,"false alarm alias false positive");
+entry("Diagnostic copy","loopback:01/23",33,[22],
+  "A comparison run with one or more recorded changes. It tests which cells matter to a future reading.",
+  "Just after tick 22, this copy flips only site 23. The next head reads 0, and the queue will empty. The original run continues forever.",fifo,"edit flip intervention causation",10);
+entry("Halt detector","qduo",714,[0],
+  "A local alarm proved to occur exactly on halting inputs to the specified computation.",
+  "For this small program the queue empties at 114. Three lows at site 0 end at 714. Input 11 keeps running and stays quiet.","COMPASS_BELL_SEVEN_SOUND_DUO","exhaustion stationary intrinsic halt signal");
+entry("Quiet run","qduo:11",714,[-3,-2,-1,0],
+  "A trajectory on which the designated alarm never occurs. This claim needs an infinite-time argument.",
+  "The observed clock still has its high on tick 714. The proof shows it will keep its rhythm indefinitely.","COMPASS_BELL_SEVEN_SOUND_DUO","negative branch forever silent");
+entry("Trace","loopback:10",43,[3],
+  "The successive values read from a site or region as time passes.",
+  "Read the column at site 3. It repeats its eleven-tick phrase until the expected zero at 43 becomes a one.",fifo,"time column observation",43);
+
+topic="space";
+entry("Site","loopback",11,[22],
+  "One cell address on the infinite line. We choose site 0 as a reference. Negative sites lie west and positive sites east.",
+  "The highlighted site is 22. Its value changes while its address stays fixed. It is the read head at command boundaries.",fifo,"coordinate index column");
+entry("Neighbor","carrier",4,[3,4,5],
+  "One of the two cells immediately beside a site. The next center value depends on the left, center and right bits together.",
+  "Step from tick 3 to 4. The three cells at 3, 4 and 5 determine the new value at 4.","guide/signals","local rule XOR OR");
+entry("Row","qflag",0,span(33,10),
+  "The whole line of cells at one tick. A view shows a finite piece of that line.",
+  "At startup, the input at 33 and the program near 39 already share one row. The simulator advances every site together.",flag,"configuration space time");
+entry("Tick","op:6",1,[2,7],
+  "One simultaneous Rule 30 update of the whole row. A logical instruction may need more than one tick.",
+  "XOR is a one-tick instruction in this register. Input 11 gives output bit 0 at site 7.","REGISTER","step update");
+entry("Orbit","loopback",66,[18,21,22,23,24],
+  "All rows obtained by repeatedly applying Rule 30 to one starting row.",
+  "Six commands share one uninterrupted run. The register changes with no outside write between ticks.",fifo,"trajectory autonomous unedited spacetime",66);
+entry("Seed","qflag",0,[33,39,40,41,42],
+  "The initial row. The encoded input and program are chosen here, before Rule 30 starts.",
+  "Site 33 is high. The other four sites carry program data. Compare the original with the low-input copy.",flag,"initial condition patch installation");
+entry("Periodic background","qreturn",39,[0,41],
+  "An endlessly repeated pattern outside the finite input patch.",
+  "These two sites belong to the same western medium. The repeating pattern lets a stationary receiver keep time.",strip,"ether exterior wall",39);
+entry("Light cone","carrier",7,[1],
+  "The set of cells that can affect an observation. In one tick an influence can move at most one site left or right.",
+  "Only sites −6 through 8 of row zero can affect site 1 at tick 7. The two input bits fall in that interval.","guide/signals","causal cone speed");
+entry("Ray","toffoli",12,[12,13,15],
+  "A line of sample positions that moves by the same amount each tick.",
+  "At tick t, the target is at site t. The other bits are at t+1 and t+3. Rewind and follow their diagonal motion.","guide/signals","diagonal moving frame tap");
+entry("Finite patch","loopback",0,[18,21,22,23,24],
+  "The part of the initial row we install between the two repeating backgrounds.",
+  "All seven tapes use the same 40-site interval from −4 through 35. These five cells hold the initial tape and its controls.",fifo,"seed input");
+entry("Header","qflag",2,[41,42,43,44],
+  "Program data stored alongside the input so that particular cells encode the instruction table.",
+  "The word 0110 is already in the moving header. Its later appearance at the four queue taps is a separate event.",flag,"program word rule");

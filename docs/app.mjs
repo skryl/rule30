@@ -1,4 +1,5 @@
 import {catalog} from "./catalog.mjs";
+import {structureBrowser} from "./structures.mjs";
 import {pingView} from "./ping-view.mjs";
 import {program, PRINT, GATES, INPUTS, expected, experiment} from "./engine.mjs";
 import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.mjs";
@@ -362,12 +363,29 @@ async function circuits(params) {
     console.error(error);
   }
 }
+async function structures(params){
+  const url=location.href;
+  main.innerHTML='<p class="intro" role="status">Loading the structures…</p>';
+  try{
+    clockSpecs??=await Promise.all([packets??table("packets"),table("phase-latch"),table("clock4")]);
+    templates??=await table("queues");
+    if(location.href!==url)return;
+    const [models,latch,four]=clockSpecs;
+    packets??=models;
+    player=structureBrowser({main,params,share,shareButton,intro,
+      model:{packets,trit:models.trit,latch,four,queues:templates}});
+  }catch(error){
+    if(location.href!==url)return;
+    main.innerHTML='<div class="intro" role="alert">Could not load the structures. Reload the page to retry.</div>';
+    console.error(error);
+  }
+}
 function route() {
   if (location.hash==="#content") {main.focus();return;}
   modal.close();
   const [slug,query]=location.hash.slice(1).split("?");
   const legacy=slug==="feedback"||slug==="experiments";
-  const page=legacy?"circuits":["simulator","instructions","circuits","proof"].includes(slug)?slug:"simulator";
+  const page=legacy?"circuits":["simulator","instructions","circuits","structures","proof"].includes(slug)?slug:"simulator";
   const params=new URLSearchParams(query);
   if(page==="proof"&&current==="proof"){
     player.jump(params);
@@ -385,7 +403,7 @@ function route() {
     main.innerHTML=roadmap();
     player=showProofs(main,params);
   }else{
-    ({simulator,instructions,circuits})[page](params);
+    ({simulator,instructions,circuits,structures})[page](params);
     if(page!==current||page==="circuits"&&params.has("demo")&&!params.has("t"))window.scrollTo(0,0);
   }
   current=page;

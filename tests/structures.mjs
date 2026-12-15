@@ -1,0 +1,38 @@
+import {strict as assert} from "node:assert";
+import {readFileSync,existsSync} from "node:fs";
+import {terms,topics} from "../docs/structure-terms.mjs";
+import {studies} from "../docs/structure-studies.mjs";
+import {labRun,sampleStructure} from "../docs/structure-scenes.mjs";
+
+const json=name=>JSON.parse(readFileSync(new URL("../docs/"+name+".json",import.meta.url)));
+const packets=json("packets");
+const spec={packets,trit:packets.trit,latch:json("phase-latch"),four:json("clock4"),queues:json("queues")};
+const items=new Map(terms.map(t=>[t.id,t]));
+assert.equal(items.size,terms.length);
+assert.deepEqual(new Set(terms.map(t=>t.topic)),new Set(Object.keys(topics)));
+const expected={
+  station:"01",relay:"1101101101010000",rondo:"0110",receiver:"0010",
+  reel:"01",loopback:"11111",tap:"110","empty-marker":"01",
+  "clock-break":"1","diagnostic-copy":"0","spatial-pattern":"11011",
+  "nand-queue":"110","vertical-pattern":"0"
+};
+for(const term of terms){
+  const {id,scene,tick,sites,file}=term;
+  assert.ok(existsSync(file+".md"),file);
+  assert.ok(sites.length>0&&sites.every(Number.isInteger),id);
+  const run=labRun(scene,spec),sample=sampleStructure(term,run);
+  assert.ok(sample.first<=tick&&tick<=sample.last&&sample.last>sample.first,id);
+  assert.match(sample.href,/^#(circuits|instructions|simulator)\?[^#]+&t=\d+$/);
+  assert.equal(sample.bits(tick),sites.map(x=>run.sim.cell(tick,x)).join(""),id);
+  if(Object.hasOwn(expected,id))assert.equal(sample.bits(tick),expected[id],id);
+  // Check the actual picture, independently of engine labels and dates.
+  for(let j=1;j<sample.rows.length;j++){
+    const [a,b]=[sample.rows[j-1],sample.rows[j]];
+    for(let k=1;k+1<a.length;k++)assert.equal(+b[k],a[k-1]^(a[k]|a[k+1]),id);
+  }
+}
+for(const [file,title,url] of studies){
+  assert.ok(existsSync(file+".md")&&title,file);
+  if(url)assert.match(url,/^#(circuits|instructions|simulator)\?/);
+}
+console.log("Verified every visible interior Rule 30 update for "+terms.length+" entries and "+studies.length+" study links");

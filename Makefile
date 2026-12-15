@@ -75,6 +75,7 @@ site-offline:
 	node paper/offline.cjs
 
 site-check: clock_fast orbit_fast preload_fast hidden_tile_pin
+	node tests/structures.mjs
 	PYTHON=$(PYTHON) node tests/site.mjs
 
 site-browser: site-check

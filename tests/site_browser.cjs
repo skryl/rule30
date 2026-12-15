@@ -94,9 +94,22 @@ async function run() {
         await at("#decoded","A′B′ = "+first+((i>>j)&1));
       }
     }
+    await click('nav a[href="#structures"]');
+    await at("#structure-name","Station");
+    await at("#structure-bits","01");
+    await click('[data-find="Relay"]');
+    await at("#structure-bits","1101101101010000");
+    await click('[data-move="start"]');await at("#structure-tick","Tick 1168");
+    await click('[data-move="next"]');await at("#structure-tick","Tick 1169");
+    await click("#structure-run");await time(1297);
+    await page.goBack();await at("#structure-tick","Tick 1169");
+    await page.fill("#structure-search","");await click('[data-topic="queue"]');
+    await click('[data-term="reel"]');await at("#structure-name","Reel");
+    await page.fill("#structure-search","zzzzzz");await at("#structure-count","0 entries");
+    await click("#structure-clear");await at("#structure-name","Station");
     await click('nav a[href="#circuits"]');
     await at("h1","Circuits");
-    assert.deepEqual(await page.locator("nav a").allTextContents(),["Simulator","Instructions","Circuits","Universality"]);
+    assert.deepEqual(await page.locator("nav a").allTextContents(),["Simulator","Instructions","Circuits","Structures","Universality"]);
     assert.equal(await page.locator(".circuit-tabs a").count(),19);
     assert.equal(await page.locator(".small-lab option").count(),19);
     const all=page.locator(".intro .index-jump");

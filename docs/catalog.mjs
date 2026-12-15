@@ -13,8 +13,8 @@ const modesOf=(d,options,keys=Object.keys(options),param="mode")=>
   keys.map(k=>[url(d,param,k),Array.isArray(options[k])?options[k][0]:options[k],storageTitles[k]?.[0]]);
 const families=(d,sections)=>Object.entries(sections).map(([label,list])=>[label,modesOf(d,storage,list)]);
 
-export function catalog(main,experiments){
-  const sections=[
+export function circuitSections(experiments){
+  return [
     ["Start here",[
       [url("ping"),"Four readings, one column","Marked commands at a stationary cell"],
       [url("queue","n",2),"Two-slot NAND queue"],[url("queue","n",3),"Three-slot NAND queue"],
@@ -32,6 +32,9 @@ export function catalog(main,experiments){
     ["Logic",Object.entries(experiments).map(([k,e])=>[url(k),e.title])],
     ["Programs",modesOf("programs",programs)],
   ];
+}
+export function catalog(main,experiments){
+  const sections=circuitSections(experiments);
   const extra=[
     ["Growing memory",[
       ["QUAD_COMMAND","Eight recurring instructions"],["QUAD_COMMAND_RECALL","Read after a reset"],

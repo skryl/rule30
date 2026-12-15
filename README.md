@@ -3,6 +3,7 @@
 **[Simulator](https://rule30.computer/)** ·
 **[Instructions](https://rule30.computer/#instructions)** ·
 **[Circuits](https://rule30.computer/#circuits)** ·
+**[Structures](https://rule30.computer/#structures)** ·
 **[Universality](https://rule30.computer/#proof)** ·
 **[Whitepaper](https://rule30.computer/rule30-computer.pdf)**
 
@@ -10,6 +11,14 @@ One row of black and white cells spells **RULE 30** in 56 instructions.
 The initial row holds the program and two input bits. Every tick, every
 cell applies `left XOR (center OR right)`. The simulator reads one output
 bit per instruction. All 316 ticks run without outside input.
+
+**[Search the structure dictionary](https://rule30.computer/#structures)** or
+[read it here](guide/structures.md). Choose a function such as moving
+signals or storing data, then play the cells one tick at a time.
+Compare a [station](https://rule30.computer/#structures?term=station)
+with a [relay](https://rule30.computer/#structures?term=relay), or an
+[external reader](https://rule30.computer/#structures?term=external-reader)
+with a [physical alarm](https://rule30.computer/#structures?term=physical-alarm).
 
 [![Rule 30 spells seven characters one bit at a time. Watch the recording.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
 
@@ -86,9 +95,10 @@ the exact strip has to fall behind the Binary head for arbitrarily
 many consecutive ticks. An intact strip only at a halt remains
 possible. A [stationary queue](HIDDEN_TILE_IVY_RIM.md) already brings
 live data to site 1 beside a clock at site 0. It stores up to two
-symbols. The [three-bit register](HIDDEN_TILE_HOLLY.md) supports
-every one of the 16,777,216 updates of its eight states. Its
-output moves 4,752 sites west on each update.
+symbols. The [three-bit register](HIDDEN_TILE_HOLLY_HOME.md) supports
+all 16,777,216 functions on its eight states. It now returns to sites
+4, 6 and 7 every 69,537 ticks. We can repeat these updates indefinitely
+with a periodic supply of commands. Its capacity stays at three bits.
 
 We can [align every command](COMPASS_QUEUE_BINARY_SYNCHRONY.md)
 to one phase of any odd-period clock while preserving a chosen
