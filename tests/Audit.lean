@@ -15306,6 +15306,7 @@ audit_batch {
 #print axioms Quad.Glider.Echo.onward
 }
 
+audit_batch {
 #print axioms Quad.Glider.Echo.moving
 #print axioms Quad.Glider.Echo.visit
 #print axioms Quad.Glider.Echo.receive
@@ -15531,3 +15532,45 @@ audit_batch {
 #print axioms HeadLift.Wave.Pulse.restoreAt
 #print axioms HeadLift.Wave.Pulse.sensitive
 #print axioms HeadLift.control
+#print axioms ForwardScout.correct
+#print axioms ForwardScout.ordinary
+#print axioms ForwardScout.marked
+#print axioms ForwardScout.find
+#print axioms ForwardScout.early
+#print axioms ForwardScout.launchable
+#print axioms ForwardScout.free
+#print axioms ForwardScout.patrol
+#print axioms ForwardScout.hit_not_miss
+#print axioms ForwardScout.miss_unique
+#print axioms ForwardScout.meeting
+#print axioms ForwardScout.deeper
+#print axioms ForwardScout.shallow
+#print axioms ForwardScout.Fits.sound_back
+#print axioms ForwardScout.Fits.load_back
+#print axioms ForwardScout.Fits.sound_out
+#print axioms ForwardScout.Fits.load_out
+#print axioms ForwardScout.Fits.prime
+#print axioms ForwardScout.Fits.seen
+#print axioms ForwardScout.Fits.command
+#print axioms ForwardScout.Fits.reports
+#print axioms ForwardScout.Next.pos
+#print axioms ForwardScout.Next.unique
+#print axioms ForwardScout.upcoming
+#print axioms ForwardScout.Patrol.unique
+}
+
+#print axioms ForwardScout.schedule
+#print axioms ForwardScout.unique
+#print axioms ForwardScout.same
+#print axioms ForwardScout.fits
+#print axioms ForwardScout.Fits.back
+#print axioms ForwardScout.Fits.out
+#print axioms ForwardScout.Transfer.read
+#print axioms ForwardScout.Transfer.survey
+#print axioms ForwardScout.Transfer.beat
+#print axioms ForwardScout.Fits.read
+#print axioms ForwardScout.Fits.beat
+#print axioms ForwardScout.Fits.rise
+#print axioms ForwardScout.Fits.first
+#print axioms ForwardScout.Fits.write
+#print axioms ForwardScout.Fits.emit
