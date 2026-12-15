@@ -1133,3 +1133,5 @@ import Rule30.WatchHeadCanalDuplexVerified
 import Rule30.HiddenTileLarchIdleCode
 import Rule30.QuickStopBinaryResult
 import Rule30.CompassBellCrestTempoFieldCarryChoralTests
+import Rule30.CompassBellApertureSevenSoundSlotFamily
+import Rule30.WatchHeadCanalOctetResult
