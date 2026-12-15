@@ -1,5 +1,111 @@
 # Physical feedback in two-counter Rule 30 programs
 
+## An unbounded number of visits to one DECJZ X
+
+[Loop](Rule30/DoubleRelayLoop.lean) is a fixed ordinary two-counter
+program on arbitrary initial X=x and Y=y. Set D=|x−y|. One uninterrupted
+Rule 30 orbit visits the **same DECJZ X instruction D times**, with
+the occupied register holding D, D−1, …, 1. At each visit the actual
+X-zero output chooses between copying to Y and doubling into X. The
+new amount then supplies the debits of the return sweep. All amounts
+are natural numbers.
+
+For x=0 and y=4, changing just site 31,680 at tick 14,044 redirects
+**all three remaining tests**. Both registers contain one at the
+change. Here and below changes are applied after the indicated
+Rule 30 update and before the next one.
+
+| Tick | Unedited | One reversed increment |
+|---:|:---|:---|
+| 4,164 | branch (4,0) | branch (4,0) |
+| 14,044 | giveX (1,1) | giveY (1,1) |
+| 14,560 | crossX (1,2) | crossY (2,1) |
+| 18,724 | branch (3,0) | branch (0,3) |
+| 21,844 | reliefX (0,3) | reliefY (6,0) |
+| 29,124 | branch (2,0) | branch (0,2) |
+| 31,204 | reliefX (0,2) | reliefY (4,0) |
+| 35,364 | branch (1,0) | branch (0,1) |
+| 36,404 | reliefX (0,1) | reliefY (2,0) |
+| 37,448 | stop (0,0) | sink (0,0) |
+| 82,528 | detector hit | no hit at any tick |
+
+The third command below also reverses the return increment at pass
+16, then another increment at pass 32. The shared tests see X equal
+to 4, 3, 2 and 0 in that run.
+
+```sh
+python3 double_relay.py 0 --loop 4
+python3 double_relay.py 0 --loop 4 --controls 13
+python3 double_relay.py 0 --loop 4 --controls 13 16 32
+lake build Rule30.DoubleRelayLoop
+python3 -m unittest discover -s tests -p test_double_relay.py
+```
+
+### Ordinary program and clock
+
+The [instruction table](Rule30/DoubleRelayLoopProgram.lean) uses only
+INC, DECJZ and HALT, with a separate nonhalting sink. It starts with
+the comparison described under Ferry. Once one side empties, the
+remaining units go into that side. Call it S and the other register T.
+The packet bit g selects S, with false for X and true for Y. Suffixes
+X and Y on labels denote S. For example, giveX increments Y.
+
+For each w from D down to one the program performs these operations.
+
+1. Test X at the shared label. With X nonempty, copy w units from X
+   to Y. With X empty, double w units from Y into X.
+2. Take one unit from T per copy or two per doubling. Skip the first
+   reimbursement and deposit each subsequent unit into S. The result
+   in S is w−1. At zero exit to stop for g=false and sink for g=true.
+3. Transfer w−1 units from S to T and then back to S. Return to the
+   shared label. A pair of physical inversions retains g through each
+   arithmetic pass.
+
+The [encoder](Rule30/DoubleRelayLoopView.lean) calls Ferry with unary
+heights `x+2 max(x−y,0)²` and `y+2 max(y−x,0)²`. It supplies no list
+of source configurations or test results. Each round uses
+`w+w+(w−1)+(w−1)=4w−2` passes. The total is `N=max(x,y)+2D²`,
+including the initial comparison and collection. Each pass takes
+1,040 ticks. The common test for w occurs at `1040(N−2w²)+4`. If c
+is the launch center of that pass, sites c+72 and c+74 both equal
+the X-zero bit. [Loop.repeated](Rule30/DoubleRelayLoopPath.lean)
+proves this at all D occurrences.
+
+[Loop.exact](Rule30/DoubleRelayLoopPath.lean) gives the label and
+both amounts, or no instruction, at every tick through `1040N+8`.
+The observer uses one current row with any bound covering its right
+edge. It recovers time and width M from the two fronts and reads the
+remaining rails by finite cones. For a post-comparison height h,
+`floor(sqrt(h/2))` and the offset above that square recover the
+[stage](Rule30/DoubleRelayLoopClock.lean). The packet supplies the
+direction. [Loop.correct and Loop.pulse](Rule30/DoubleRelayLoopView.lean)
+prove the simulation and the fixed detector at sites −64 through 72.
+The only possible hit is at `13M+4`. On unedited inputs it occurs
+when x<y or when x=y and the initial direction equals x modulo two.
+
+### Independently reusable controls
+
+Each odd normalization amount `w=2q+1<D` has two balanced increments,
+one in each direction. [Loop.decisive](Rule30/DoubleRelayLoop.lean)
+shows that one changed bit at either such increment leaves q units in
+each register, swaps the INC label, and selects the opposite direction
+at every one of the w subsequent common tests. The next launch is
+516 ticks later. It again satisfies the [live invariant](Rule30/DoubleRelayLoopLive.lean).
+The outbound pass index is `N−(2w²+q+w+1)` and the return pass index
+is `N−(2w²+q+1)`. The function `loop_pass(x,y,q,late)` gives these
+indices for late equal to zero and one. In pass k the single changed
+site is `6M−480k−168` at tick `1040k+524`.
+
+[Loop.Live.choose](Rule30/DoubleRelayLoopSwitch.lean) works after
+earlier changes too. `Loop.scheduled` and `Loop.sequence` compose
+any subset of the `2 floor(D/2)` opportunities. The final branch
+bit is the initial post-comparison bit XOR the parity of all the
+changes. The fixed detector fires exactly for final bit zero.
+The edits are diagnostic interventions. The unedited program retains
+its comparison direction throughout the arithmetic rounds. Neither
+the controls nor the quadratic clock provide a compiler for arbitrary
+two-counter programs.
+
 ## A shared zero test selects copy or doubling
 
 [RelayScale](Rule30/DoubleRelayScale.lean) reuses the result of the first

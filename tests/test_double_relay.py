@@ -9,7 +9,8 @@ from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED
                           choice_position, choice_replay, command, decode,
                           family_decode, family_install, family_replay,
                           family_state, family_trial, ferry_current, ferry_install,
-                          ferry_replay, identify, install,
+                          ferry_replay, identify, install, loop_current, loop_install,
+                          loop_pass, loop_replay,
                           pair_decode, pair_install, pair_replay, pair_state,
                           pair_trial, replay, scale_current, scale_install, scale_replay, state, steer_command, steer_decode,
                           steer_install, steer_replay, steer_state, steer_trial, trial)
@@ -670,3 +671,138 @@ class DoubleRelayTest(TestCase):
                     j = c+72+b
                     edited = Row(test.data[:j]+str(1-test[c+72])+test.data[j+1:], -b)
                     self.assertEqual(scale_current(edited), scale_current(test))
+
+    def check_loop(self, x, y, g, trace, controls=()):
+        # A literal INC / DECJZ interpreter. Build each orientation
+        # independently of the normalization clock and unary decoder.
+        table = {
+            "branch": (0, "raiseX", "pull"), "pull": (1, "raiseY", "sink"),
+            "twice": (0, "outY"), "relief2": (0, "backY", "sink"),
+            "debit2": (0, "refundY", "sink"),
+        }
+        for i, a, b, end in ((0, "X", "Y", "stop"), (1, "Y", "X", "sink")):
+            table.update({
+                "first"+a: (i, "second"+a+"+", "second"+a+"0"),
+                "second"+a+"+": (1-i, "first"+b, "pay"+b),
+                "second"+a+"0": (1-i, "pay"+a, end),
+                "pay"+a: (i, "collect"+a),
+                "collect"+a: (1-i, "pay"+a, "branch"),
+                "raise"+a: (1-i, "twice" if i else "outX"),
+                "out"+a: (i, "raise"+a, "relief"+a),
+                "relief"+a: (1-i, "relief2" if i else "backX", "sink"),
+                "back"+a: (1-i, "debit2" if i else "refundX", "crossStart"+a),
+                "refund"+a: (i, "back"+a),
+                "crossStart"+a: (i, "give"+a, end),
+                "give"+a: (1-i, "cross"+a),
+                "cross"+a: (i, "give"+a, "homeStart"+a),
+                "homeStart"+a: (1-i, "keep"+a, "sink"),
+                "keep"+a: (i, "home"+a),
+                "home"+a: (1-i, "keep"+a, "branch"),
+            })
+        registers, label = [x, y], "first"+"XY"[g]
+        d = w = abs(x-y)
+        n = max(x, y)+2*d*d
+        edits = {1040*k+524 for k in controls}
+        prev = -1
+        for visit in trace.visits:
+            self.assertLess(prev, visit.tick)
+            self.assertLessEqual(visit.tick-prev, 1040)
+            prev = visit.tick
+            if visit.tick in edits:
+                self.assertEqual(registers[0], registers[1])
+                self.assertIn(label[:-1], ("give", "keep"))
+                label = label[:-1]+("X" if label[-1] == "Y" else "Y")
+                edits.remove(visit.tick)
+            self.assertEqual(visit[1:], (label, *registers))
+            if label == "branch":
+                self.assertEqual(visit.tick, 1040*(n-2*w*w)+4)
+                self.assertIn(registers, ([0, w], [w, 0]))
+                w -= 1
+            if label in ("stop", "sink"):
+                self.assertEqual(visit, trace.visits[-1])
+                break
+            reg, *targets = table[label]
+            if len(targets) == 1:
+                registers[reg] += 1
+                label = targets[0]
+            elif registers[reg]:
+                registers[reg] -= 1
+                label = targets[0]
+            else:
+                label = targets[1]
+        self.assertEqual((edits, w, registers), (set(), 0, [0, 0]))
+        self.assertIn(label, ("stop", "sink"))
+        self.assertEqual(trace.visits[-1].tick, 1040*n+8)
+        self.assertEqual(bool(trace.hits), label == "stop")
+
+    def test_loop_instructions(self):
+        for x, y, g in ((0, 0, 0), (1, 1, 0), (1, 1, 1), (2, 1, 0), (0, 1, 1),
+                        (1, 3, 0), (3, 1, 1)):
+            row = loop_install(x, y, g)
+            self.assertEqual(loop_current(row), ("first"+"XY"[g], x, y))
+            m = 176*(x+y+2*(x-y)**2)+12
+            self.assertEqual(choice_position(row), (m, 0))
+            trace = loop_replay(row)
+            self.check_loop(x, y, g, trace)
+            halt = x < y or (x == y and g == x % 2)
+            self.assertEqual(trace.hits, (13*m+4,) if halt else ())
+
+    def test_loop_composed_changes(self):
+        row = loop_install(0, 2)
+        m = -row.start//66
+        passes = [loop_pass(0, 2, 0, late) for late in (0, 1)]
+        self.assertEqual(passes, [6, 7])
+        for controls in [passes[:1], passes[1:], passes]:
+            trace = loop_replay(row, controls)
+            self.check_loop(0, 2, 0, trace, controls)
+            self.assertEqual(trace.hits, () if len(controls) == 1 else (13*m+4,))
+            branches = [(v.x, v.y) for v in trace.visits if v.label == "branch"]
+            self.assertEqual(branches, [(2, 0), (0, 1) if len(controls) == 1 else (1, 0)])
+
+    def test_loop_nonzero_balance(self):
+        # Flip one physical site with both amounts one. Read the three
+        # later occurrences of the shared test, their actual wires,
+        # and each copy versus doubling result just before its return.
+        row = loop_install(0, 4)
+        m, n = -row.start//66, 36
+        b = 18*m+138+1040*n+8
+        self.assertEqual([loop_pass(0, 4, q, late) for q in (1, 0) for late in (0, 1)],
+                         [13, 16, 32, 33])
+        k = 13
+        t, i = 1040*k+524, 6*m-480*k-168
+        later = [(w, 1040*(n-2*w*w)+4) for w in (3, 2, 1)]
+        ticks = [t, t+1, t+515, t+516, *(s for w, j in later for s in (j, j+1040*w))]
+        windows = [(u, -b, 2*b+1) for u in ticks]
+        normal = None
+        for toggle in (False, True):
+            _, data = sample(row, windows, flip=(t, i) if toggle else None)
+            if toggle:
+                self.assertEqual(data[0], normal)
+                a = data[0]
+                data[0] = a[:b+i]+str(1-int(a[b+i]))+a[b+i+1:]
+            else:
+                normal = data[0]
+            self.assertEqual(loop_current(Row(data[0], -b)), ("giveY" if toggle else "giveX", 1, 1))
+            self.assertIsNone(loop_current(Row(data[1], -b)))
+            self.assertIsNone(loop_current(Row(data[2], -b)))
+            self.assertEqual(loop_current(Row(data[3], -b)),
+                             ("crossY", 2, 1) if toggle else ("crossX", 1, 2))
+            for a, (w, j) in enumerate(later):
+                test = Row(data[4+2*a], -b)
+                c = 6*m-480*(j//1040)
+                self.assertEqual((test[c+72], test[c+74]), (toggle, toggle))
+                self.assertEqual(loop_current(test), ("branch", 0, w) if toggle else ("branch", w, 0))
+                self.assertEqual(loop_current(Row(data[5+2*a], -b)),
+                                 ("reliefY", 2*w, 0) if toggle else ("reliefX", 0, w))
+
+    def test_loop_invalid(self):
+        for args in ((0, -1), (-1, 0), (0, 0, 2)):
+            with self.assertRaises(ValueError):
+                loop_install(*args)
+        for args in ((0, 1, 0, 0), (0, 2, 1, 0), (0, 2, -1, 0), (0, 2, 0, 2)):
+            with self.assertRaises(ValueError):
+                loop_pass(*args)
+        row = loop_install(0, 1)
+        for controls in ((-1,), (0, 0), (0,), (4,)):
+            with self.assertRaises(ValueError):
+                loop_replay(row, controls)

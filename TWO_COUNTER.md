@@ -43,10 +43,21 @@ A single physical test at tick one selects every output in an
 arbitrarily long stream. Its destination-halt bit reaches site 0
 on tick 17. Earlier high bits still require timing qualification.
 
+[A fixed four-cell receiver](TWO_SIX_ALERT.md) now stays quiet
+through tick 12 and reports the chosen exit at tick 13. A single
+decision controls this event and the entire subsequent stream.
+On a particular nonhalting input the receiver first fires at tick
+38, so the deadline cannot simply be removed.
+
 ## What works
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
+| [All 256 live transfers](TWO_FEEDBACK_CROSS.md) | Every map of low Y and a program bit takes 6,552 ticks. The next map uses the previous physical result. | The schedule is preloaded, X decreases, and Y above one drains. |
+| [Repeated branch](DOUBLE_RELAY.md) | One stationary detector covers arbitrarily many returns to the same DECJZ with live copy or doubling. | The program reduces the remaining amount each round. |
+| [Periodic borrow](DOUBLE_TAPE_INFINITE.md) | A finite patch on fixed tails supplies every precision of a live base-four decrement or hold. | The physical joint-zero flag moves, and the result needs a new loader. |
+| [Persistent input record](TWO_SIX_PILOT.md) | For every table, a whole-support observer checks a partial register history without recomputing an initial trajectory. | Its readout is unbounded in space and computation. |
+| [Joint tests](DOUBLE_LIVE_TRIPLE.md) | Both zero tests can select any instruction at each label. One column and one phase suffice to read a bounded run. | The initial row depends on the execution horizon. |
 | [Single-column grid](DOUBLE_LIVE_MIRROR.md) | The trace of site 1 and the label count give all labels, zero tests and sampled results through any finite horizon. | The observer counts intervals. Installation still uses the horizon. |
 | [Sparse alarm](COMPASS_GROWTH_COUNTER_BEACON.md) | The first test in a stored program has a stationary deadline. First light measures the selected register. | Only the first decision has this deadline. |
 | [Unbounded borrow](DOUBLE_TAPE_CASCADE.md) | A geometric zero launches a physical borrow across an arbitrarily long base-four operand. | The final altered operand has no proved automatic reload. |

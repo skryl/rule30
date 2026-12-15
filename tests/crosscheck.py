@@ -492,6 +492,42 @@ if lean.stdout.splitlines() != rows:
     raise AssertionError("serial decision wiring or physical output disagrees")
 print("Lean and Python agree on 7 serial buses and all their selected bits")
 
+# Physical receiver through tick 13, including both polarities of the
+# single-cell intervention. Check the lower prefix for a later false hit.
+import two_six_alert as alert
+
+alert_source = r"""
+import Rule30.TwoSixAlertLimit
+open Rule30 Rule30.Two.Six.Chain Rule30.Two.Six.Chain.Alert
+def bools := [false, true]
+def casesA : List String :=
+  bools.flatMap fun yes => bools.flatMap fun no =>
+  [(false,false),(false,true),(true,false)].flatMap fun (a,b) => bools.map fun flip =>
+  let c := (!(a || b)) ^^ flip
+  let w := second (yes,no) a b c
+  let hits := (List.range 13).filter fun t => decide (result (Packet.evolve w t) (18-t))
+  s!"{Alert.word (yes,no) a b} {hits.map (· + 1)}"
+#eval IO.println (String.intercalate "\n" casesA)
+#eval IO.println Limit.bits
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=alert_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+rows = []
+for yes in [0, 1]:
+    for no in [0, 1]:
+        for a, b in [(0, 0), (0, 1), (1, 0)]:
+            for flip in [False, True]:
+                bits = alert.header(yes, no, a, b)
+                rows.append(f"{bits} {alert.probe(bits, 0, flip)[0]}")
+example = (("decY", 1, 0), ("halt",))
+bits, n = alert.install(example, six.initial(example, RayState(0, 0, 0)))
+rows.append(str(bits >> (16*n+19-38)))
+if lean.stdout.splitlines() != rows:
+    raise AssertionError("stationary receiver, intervention, or later alarm certificate disagrees")
+print("Lean and Python agree on 24 serial receiver cases and the tick-38 counterexample")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

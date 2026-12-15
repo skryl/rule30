@@ -77,6 +77,10 @@ earlier observations alone.
 
 ## Limits and replay
 
+A [four-site receiver](TWO_SIX_ALERT.md) with a different header
+now gives a clean deadline on tick 13 and relays its decision into
+this same serial selector. A later false hit is also proved.
+
 The destination bit is only meaningful at its sample time. In the
 two-label program DECY(1,0), HALT with both counters empty, site 0
 reads `011010110101011000` from ticks 0 through 17. Its early high

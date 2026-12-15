@@ -25,7 +25,8 @@ def _layers(count, horizon, q, words, program):
         if program:
             markers = [4*layer-1+(a if back else -a) for a in offsets]
             for j in range(2*layer, 6*layer):
-                out.append("0"+"".join(str(int(r == j)) for r in markers)+"0"*(s-7))
+                pad = str(int(j == markers[3]))*(s-7)
+                out.append("0"+"".join(str(int(r == j)) for r in markers)+pad)
         else:
             out.append((str(back)+str(int(t == horizon))+"0"*(s-2))*(4*layer))
     return "".join(out)[2*centre*s:]

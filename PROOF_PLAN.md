@@ -679,6 +679,14 @@ have fixed stationary alarms. The challenge is to obtain both
 properties for a universal program. A bounded moving strip provably
 cannot distinguish all inputs of the stored-program encoding.
 
+A [serial update](TWO_SIX_ALERT.md) for any table now sends one
+physical decision to a four-site receiver and to every updated digit.
+It still needs external loading between instructions and observes a
+fixed deadline. In a separate construction [all 256 transfers](TWO_FEEDBACK_CROSS.md)
+on a live pair of bits return to the same interface. The open step
+is to make the live control update an unbounded register and reuse
+that result to supply the next test.
+
 Three other layouts isolate parts of the problem. [Two records](QUAD_REMOTE.md)
 return to a fixed detector after ten intervening reads. A
 [result-controlled clock](QUICK_DISPATCH.md) advances in eight or

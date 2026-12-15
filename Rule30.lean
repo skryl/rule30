@@ -93,6 +93,12 @@ import Rule30.TwoSixChainSwitch
 import Rule30.DoubleTapeCascadeSize
 import Rule30.CompassGrowthCounterBeaconClock
 import Rule30.DoubleLiveRouteMirrorColumn
+import Rule30.TwoSixAlertLimit
+import Rule30.DoubleTapeCascadeInfinite
+import Rule30.TwoSixPilotBound
+import Rule30.DoubleRelayLoop
+import Rule30.DoubleLiveRouteTripleSwitch
+import Rule30.TwoFeedbackCrossChoice
 -- End noncyclic research
 
 import Rule30.Cascade
