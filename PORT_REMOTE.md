@@ -11,6 +11,13 @@ of 8,192 and every continuation beyond the packet. A separate
 [one-cell intervention](Rule30/PortRemoteEdit.lean) changes which
 record is read. The ordinary runs use no interventions.
 
+Two further layouts use the selected bit in later writes.
+[The finite chain](#use-a-distant-record-to-choose-the-next-write)
+has four literal inputs and blank backgrounds. [The infinite
+chain](#fly-a-nand-into-an-infinite-command-tape) has two literal
+operands, a compiled record pair and a periodic left background.
+It can be simulated directly even for a long flight.
+
 ## Try the two choices
 
 ```sh
@@ -213,3 +220,96 @@ Separate one-cell diagnostics isolate three dependencies.
 Each command visits a fresh prepared pair. The updated bit is reused
 as an address. This gives no general return path to a previously
 written pair, unbounded writable storage, or autonomous halt test.
+
+## Fly a NAND into an infinite command tape
+
+The [third layout](Rule30/PortRemoteFlight.lean) sends the NAND
+itself across the gap. Its arrival selects which of two physical
+bits will change. The new bit goes straight to the next write,
+and writes continue every 16 ticks forever. Flipping the NAND
+just after tick 3 can reverse **every one of those writes**.
+
+```sh
+python3 port_remote.py 0010 --flight --pairs 01 10 11
+python3 port_remote.py 0010 --flight --pairs 01 10 11 --flip
+python3 port_remote.py 1101 --flight --multiple 224 --extra 50
+```
+
+These examples simulate the entire flight from tick zero. The first
+two put AB = 00 in the packet and prepare CD = 10 as the first
+command. The last example uses a 7,168-cell gap.
+
+| Tick | Observation | Ordinary | After the single edit |
+| --- | --- | --- | --- |
+| 3 | NAND at site 16, sampled before the edit | 1 | 1 |
+| 16 | Destination at site 3 | 0 | 1 |
+| 28 | First pair 10 after the write | 00 | 11 |
+| 44 | Second pair 01 after the write | 11 | 00 |
+| 60 | Third pair 10 after the write | 11 | 00 |
+| 76 | Fourth pair 11 after the write | 10 | 01 |
+| 92 | First automatic pair 01 after the write | 11 | 11 |
+
+The first unequal pair passes the difference to the next command,
+and so does each subsequent unequal pair. An equal pair absorbs
+the difference **after** its own write. Here the two copies send
+the same address from the fourth pair. With `--flight` and CD = 01
+and no additional pairs, every command has unequal bits. Lean
+proves that the two writes and their common destination bit differ
+between the runs on every visit.
+
+### Why the packet works
+
+Take `N = 16 k` with positive k. The prepared tape ends at −N−1.
+Sites −N through N−1 are blank. Starting at N put the four cells
+`1AB0`, followed by zeros. The only input-dependent sites for a
+fixed tape are N+1 and N+2. CD is the first compiled pair, followed
+by any further supplied pairs, then automatic 01 pairs forever.
+
+The four leftmost packet bits at time t begin at N−t. In this frame
+the packet update is L modulo 16. The four initial words all give
+`110W` at tick 3, where `W = NAND(A,B)`. The first three cells
+stay 110 and the last cell alternates. The diagnostic flip at site N
+changes just W and reverses the arriving address.
+At the even arrival time N the physical sites 0 through 3 read
+`110(1−W)`. The first two ones complete the 24-bit command code
+for **any** first pair. Site 2 supplies the marker zero, and site 3
+provides the actual destination.
+
+| Tick | Sites | Action |
+| --- | --- | --- |
+| N | −15, −17 | C, D |
+| N+12 | −3, −5 | C XOR W, D XOR (1−W) |
+| N+16 | −5 | 1−C if W, otherwise 1−D |
+| N+28 | −12 | This same value controls the following write |
+
+For later commands subtract 8 from each site and add 16 to each
+tick per command. The initial list and the infinite periodic supply
+agree between the two runs. The `Flight.control` theorem gives the
+exact criterion for when a difference survives.
+
+### Compiling the infinite supply
+
+Let m count the supplied pairs, including CD. At arrival, sites
+strictly below 0 must equal the standard tape shifted right by two.
+The 2N zeros ensure that this region is independent of the incoming
+packet. Solve backwards through N iterations of H from the required
+tape, from right to left. The [inverse synchronization
+proof](Rule30/WatchHeadMuxTape.lean) can be applied k times.
+It shows the initial row equals `ground(j−2−8k)` at every site
+
+```
+j < 2 + 8k − 1002 − 1784(m+k).
+```
+
+Thus the initial tape needs only a finite patch before the blank
+gap. Choosing `k = 1 + 223 q` gives the same absolute phase
+`ground(j−10)` on the far left for every q, with zeros on the far
+right. The Python compiler tries a shorter patch first. It checks
+the whole affected region and one additional period against the
+required tape, extending the patch if necessary up to the proved
+bound.
+
+The infinite supply repeats a fixed pair. Each write still uses a
+fresh record, and the control passed between writes is one bit.
+A way to revisit and extend writable storage under program control
+remains open.

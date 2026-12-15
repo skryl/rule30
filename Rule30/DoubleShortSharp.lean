@@ -39,7 +39,8 @@ private theorem controller (s : State) (date : first table s=4) (t : Nat)
     (a : 85≤t) (b : t<120) : run (warm table s) t 0=lead s t := by
   have c := span_eq table s
   have g : (stored table).gap table s=208+64*span table s := by
-    rw [Compiler.gap,show (stored table).padding=2 by rfl]
+    rw [Compiler.gap,show (stored table).padding=2 by rfl,
+      show (stored table).panel.extra=0 by rfl]
     omega
   rw [warm_at,lead]
   split

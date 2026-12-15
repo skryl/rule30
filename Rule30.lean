@@ -474,3 +474,6 @@ import Rule30.CompassGrowthChoiceLoop
 import Rule30.PortRemote
 import Rule30.MotorProgramControl
 import Rule30.MotorProgramCascade
+import Rule30.TwoMachine
+import Rule30.DoubleWideEncoding
+import Rule30.DoubleWideShort

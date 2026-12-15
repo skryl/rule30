@@ -18,14 +18,14 @@ open Mask
 variable (c : Compiler) (m : Table) (s : State)
 
 /-- Leftmost site of the 28-cell controller. -/
-def position : Int := 80-64*c.origin m s
+def position : Int := 80+↑(c.panel.extra+c.panel.low)-64*c.origin m s
 
 theorem position_atTime (t : Int) :
     c.position m (atTime m s t)=c.position m s+64*t := by
   rw [position,position,origin,origin,first_atTime]
   omega
 
-theorem position_eq : c.position m s=↑(c.gap m s)-64*last m s := by
+theorem position_eq : c.position m s-↑c.panel.low=↑(c.gap m s)-64*last m s := by
   have := span_eq m s
   unfold position origin gap
   omega
@@ -48,25 +48,31 @@ theorem forever (n : Nat) :
 
 /-- At each launch all rays of the port, including its infinite blank
 right exterior, are the ones selected by the current source state. -/
-theorem controller : Strip (c.install m s) (c.position m s) (code m s) := by
+theorem full : Strip (c.install m s) (c.position m s-↑c.panel.low) (c.panel.word m s) := by
   rw [position_eq,install]
   by_cases a : 0≤last m s
   · obtain ⟨q,h⟩ := world.strip (c.terminal m s) (64*(-last m s)) (↑(c.gap m s)-64*last m s)
     have e := strip_after h (64*(last m s).toNat)
     rw [world.after,show 64* -last m s+↑(64*(last m s).toNat:Nat)=0 by omega,world.zero,
       show (c.gap m s:Int)-64*last m s+↑(64*(last m s).toNat:Nat)=↑(c.gap m s) by omega] at e
-    have k : q=code m s := by
+    have k : q=c.panel.word m s := by
       apply power_inj (n:=64*(last m s).toNat)
-      rw [strip_unique e (c.terminal_strip m s),power_sweep,code_steps,← atTime_nat,
+      rw [strip_unique e (c.terminal_strip m s),c.panel.steps,← atTime_nat,
         Int.toNat_of_nonneg a]
     rwa [← k]
   let n := (-last m s).toNat
   have e := strip_after (c.terminal_strip m s) (64*n)
   rw [← world.pos,show (↑(64*n:Nat):Int)=64* -last m s by unfold n;omega,
     show (c.gap m s:Int)+64* -last m s=↑(c.gap m s)-64*last m s by omega,
-    power_sweep,code_steps,← atTime_nat,atTime_add,
+    c.panel.steps,← atTime_nat,atTime_add,
     show last m s+↑n=0 by unfold n;omega,atTime_zero] at e
   exact e
+
+theorem controller : Strip (c.install m s) (c.position m s) (code m s) := by
+  intro i
+  rw [← c.panel.high m s,Nat.testBit_shiftRight,← c.full m s]
+  congr 1
+  omega
 
 theorem all_ticks (t : Nat) : Report (run (c.install m s) t) (value m s t) := by
   rw [install,world.after,show 64* -last m s+↑t=↑t-64*last m s by omega]

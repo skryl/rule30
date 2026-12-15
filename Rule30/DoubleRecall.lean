@@ -80,7 +80,7 @@ def recall (x : Row) (r z : Int) :=
 
 /-- The first date is encoded by the edge. The reader only needs
 a bound on the gap to the second interval. -/
-def firstDate (r : Int) : Int := (107-r)/64
+def firstDate (r : Int) : Int := (170-r)/64
 
 def findDate (x : Row) (r : Int) (fuel : Nat) (f : Nat → Bool) : Option Int :=
   let date := fun k : Nat => firstDate r+↑k

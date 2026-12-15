@@ -3,7 +3,7 @@ import argparse
 from dataclasses import dataclass
 
 from compass_four_signed import BASE as CLOCK, MARKER, inverse
-from double_port import BASE, code, debit, delay, read_a, sweep
+from double_port import BASE, b_delay, c_delay, code, debit, delay, read_a, sweep, wide_code
 from orbits import cone, sample
 from rule30 import Row
 
@@ -52,11 +52,14 @@ class State:
             u = u.advance()
         return reports
 
-    def port(self):
-        return code(self.a, self.b, self.c, self.mask)
+    def port(self, wide=False):
+        return (wide_code if wide else code)(self.a, self.b, self.c, self.mask)
 
-    def position(self, guarded=False):
-        return (80 if guarded else 208) - TICKS*min(self.events())
+    def position(self, guarded=False, *, wide=False):
+        """Leftmost physical cell of the entire 28- or 30-ray port."""
+        if guarded and wide:
+            raise ValueError("the wide port requires the pulse layout")
+        return (80 if guarded else 222 if wide else 208) - TICKS*min(self.events())
 
     def binary(self):
         """Input format of Rule30.Double.input, separate from the physical patch."""
@@ -91,14 +94,17 @@ def _guard(x, tag):
     raise AssertionError("uncovered guard case")
 
 
-def terminal(s, *, guarded=False):
+def terminal(s, *, guarded=False, wide=False):
     """Physical row at the final marker. Its right edge is determined by the gap."""
     events = s.events()
     first, last = min(events), max(events)
     origin = first if guarded else first-2
-    x = sweep(s.at(origin).port(), 1968)
+    if guarded and wide:
+        raise ValueError("the wide port requires the pulse layout")
+    x = sweep(s.at(origin).port(wide), 4002 if wide else 1968)
     if not guarded:
-        x = _write(x, "".join("0000000"+b for b in f"{s.mask:016b}"))
+        bits = "".join("0000000"+b for b in f"{s.mask:016b}")
+        x = _write(x, bits[2:] + "0"*16 if wide else bits)
     x = _write(x, "0"*16)
     for date in range(first, last+1):
         tag = events.get(date, 0)
@@ -108,19 +114,20 @@ def terminal(s, *, guarded=False):
             x = _guard(_write(x, "0"*51), tag)
         else:
             x = _write(x, "0"*8 + "1"*45 + ENDINGS[tag])
-    if (x >> (80+TICKS*(last-origin))) != s.at(last).port():
+    if (x >> (80+TICKS*(last-origin)+14*wide)) != s.at(last).port(wide):
         raise AssertionError("marker preparation changed the upper rays")
     return Row(f"{x:b}"[::-1], left=CLOCK.left)
 
 
-def install(s, backend="auto", *, guarded=False):
+def install(s, backend="auto", *, guarded=False, wide=False):
     """The whole row at the requested launch, with fixed period-155 and blank tails.
 
     The default includes a mask record and the nine-sample temporal signal.
     guarded=True is the shorter spatial-only construction. Its decoder needs
-    the mask convention as an additional argument.
+    the mask convention as an additional argument. wide=True selects the
+    30-ray layout with two physical digits per signed register.
     """
-    anchor = terminal(s, guarded=guarded)
+    anchor = terminal(s, guarded=guarded, wide=wide)
     z = -max(s.events())
     if z == 0:
         return anchor
@@ -143,14 +150,17 @@ def _edge(row):
 def read_mask(row, backend="auto"):
     """Recover the 16 fields using only the rightmost 156 cells and their address."""
     r = _edge(row)
-    t = TICKS*((107-r)//TICKS - 2)
+    offset = (r-107) % TICKS
+    if offset not in (0, 16):
+        raise ValueError("misaligned controller")
+    t = TICKS*((170-r)//TICKS - 2)
     bits = cone(row, r-155, r+1)
     if t < 0:
         bits = inverse(-t, bits, backend)
     x = sweep(int(bits[::-1], 2), max(t, 0))
-    # At that launch the upper bit is at -21 and the low one at -176.
+    # At this launch the sampled rays start at -176 or -160.
     mask = 0
-    x = sweep(x, 56)
+    x = sweep(x, 56-offset)
     for k in reversed(range(16)):
         mask |= ((x >> (8*k)) & 1) << k
         x = sweep(x, 8)
@@ -181,11 +191,11 @@ def _dates(row, lo, hi, backend):
 def decode(row, backend="auto", *, guarded_mask=None):
     """Recover the launch state from its canonical patch. No launch date is given."""
     r = _edge(row)
-    if (107-r) % TICKS:
+    if (r-107) % TICKS not in ((0, 16) if guarded_mask is None else (0,)):
         raise ValueError("misaligned controller")
     a = read_a(int(cone(row, r-27, r+1)[::-1], 2))
     mask = read_mask(row, backend) if guarded_mask is None else guarded_mask
-    first = (107-r)//TICKS + (2 if guarded_mask is None else 0)
+    first = (170-r)//TICKS + (2 if guarded_mask is None else 0)
     # The patch length bounds the separation. Doubling the search avoids
     # scanning the much longer guard region on large positive inputs.
     limit = first+len(row.data)//TICKS
@@ -205,10 +215,10 @@ def decode(row, backend="auto", *, guarded_mask=None):
     raise ValueError("missing zero dates in launch patch")
 
 
-def whole_step(s, backend="auto", *, guarded=False):
+def whole_step(s, backend="auto", *, guarded=False, wide=False):
     """Compare the next encoding on a full finite patch and one left period."""
-    x = install(s, backend, guarded=guarded)
-    y = install(s.advance(), backend, guarded=guarded)
+    x = install(s, backend, guarded=guarded, wide=wide)
+    y = install(s.advance(), backend, guarded=guarded, wide=wide)
     left = min(x.start-TICKS, y.start)-len(x.left)
     stop = max(_edge(x)+TICKS, _edge(y))+1
     _, (result,) = sample(x, [(TICKS, left, stop-left)], backend)
@@ -238,7 +248,18 @@ class Replay:
     reports: dict
 
 
-def replay(s, rounds=8, backend="auto", *, guarded=False):
+def six_read(bits):
+    """Adaptive report decoder on a chronological nine-tick window (wide layout)."""
+    if len(bits) != 9:
+        raise ValueError("expected a nine-tick window")
+    b, c = bits[1] == "1", bits[2] == "1"
+    selected = bits[5 if b and c else 3]
+    if bits[0] == "0" and bits[8] == "1" and bits[4] != bits[2] and selected == "1":
+        return int(b) + 2*int(c)
+    return 0
+
+
+def replay(s, rounds=8, backend="auto", *, guarded=False, wide=False):
     """Replay a single unedited cone. Tick zero here is the requested launch.
 
     Start 64 ticks earlier for a complete observation window even at zero.
@@ -246,8 +267,9 @@ def replay(s, rounds=8, backend="auto", *, guarded=False):
     """
     if rounds < 0:
         raise ValueError("expected nonnegative command count")
-    row = install(s.at(-1), backend, guarded=guarded)
-    position = _edge(row)-27
+    row = install(s.at(-1), backend, guarded=guarded, wide=wide)
+    width = WIDTH+2*wide
+    position = _edge(row)-width+1
     finish = (rounds+1)*TICKS+1
     launches = []
     windows = [(k, 0, 11) for k in range(finish+1)]
@@ -256,9 +278,14 @@ def replay(s, rounds=8, backend="auto", *, guarded=False):
         t = (n+1)*TICKS
         j = position+t
         launches.append((n*TICKS, j, u))
-        windows.append((t, j, WIDTH))
+        windows.append((t, j, width))
         if n < rounds:
             d = delay(u.a, u.mask)
+            if wide:
+                b = b_delay(u.a)
+                c, e = c_delay(u.a, u.mask)
+                windows.extend(((t+b, j+b+1, 1), (t+c, j+c, 1), (t+e, j+e+1, 1)))
+                j += 2
             windows.extend(((t+d, j+d, 1), (t+63, j+64, 3)))
             if u.mask == BASE:
                 windows.append((t+27, j+27, 1))
@@ -285,17 +312,27 @@ def replay(s, rounds=8, backend="auto", *, guarded=False):
             recent = recent[-8:] + window[0]
             if k >= 8 and RECEIVE.get(recent, 0) != expect:
                 raise AssertionError(("temporal", tick, recent, expect))
-            if k >= 7:
+            if wide and k >= 8 and six_read(recent) != expect:
+                raise AssertionError(("six-read", tick, recent, expect))
+            if not wide and k >= 7:
                 word = recent[-8:]
                 six = word[:2]+word[3:5]+word[6:]
                 if (word == "11101001") != (expect == 3) or (six == "110101") != (expect == 3):
                     raise AssertionError(("coincidence", tick, word))
     for tick, j, u in launches:
         t = tick+TICKS
-        if int(seen[t, j, WIDTH][::-1], 2) != u.port():
+        if int(seen[t, j, width][::-1], 2) != u.port(wide):
             raise AssertionError(("controller", tick))
         if tick < rounds*TICKS:
             d = delay(u.a, u.mask)
+            if wide:
+                b = b_delay(u.a)
+                c, e = c_delay(u.a, u.mask)
+                hb = int(seen[t+b, j+b+1, 1])
+                hc = int(seen[t+c, j+c, 1]) ^ int(seen[t+e, j+e+1, 1])
+                if (hb, hc) != (u.b >> 1 & 1, u.c >> 1 & 1):
+                    raise AssertionError(("high digits", tick, hb, hc))
+                j += 2
             cell = seen[t+d, j+d, 1]
             low = seen[t+63, j+64, 3]
             if (int(cell), int(low[0]), "1" in low[1:]) != (u.c & 1, u.b & 1, u.a != 0):
@@ -314,16 +351,18 @@ if __name__ == "__main__":
     parser.add_argument("--rounds", type=int, default=8)
     parser.add_argument("--backend", default="auto",
                         choices=["auto", "avx512", "avx2", "scalar", "python"])
-    parser.add_argument("--guarded", action="store_true", help="short spatial-only layout")
+    layouts = parser.add_mutually_exclusive_group()
+    layouts.add_argument("--wide", action="store_true", help="two live bits per register")
+    layouts.add_argument("--guarded", action="store_true", help="short spatial-only layout")
     parser.add_argument("--edit", action="store_true", help="separate one-cell comparisons")
     args = parser.parse_args()
     state = State(args.a, args.b, args.c, args.mask)
-    data = install(state, args.backend, guarded=args.guarded)
+    data = install(state, args.backend, guarded=args.guarded, wide=args.wide)
     recovered = decode(data, args.backend, guarded_mask=state.mask if args.guarded else None)
-    if recovered != state or not whole_step(state, args.backend, guarded=args.guarded):
+    if recovered != state or not whole_step(state, args.backend, guarded=args.guarded, wide=args.wide):
         raise AssertionError("failed to decode or return the complete state")
     print(f"{len(data.data)} cells starting at {data.start}, decoded {recovered}")
-    run = replay(state, args.rounds, args.backend, guarded=args.guarded)
+    run = replay(state, args.rounds, args.backend, guarded=args.guarded, wide=args.wide)
     print("    tick    port    A       B       C   flags")
     for t, pos, u in run.launches:
         print(f"{t:8d} {pos:7d} {u.a:4d} {u.b:7d} {u.c:7d}   {('-', 'B', 'C', 'BC')[u.tag()]}")

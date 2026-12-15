@@ -85,3 +85,60 @@ def pair_time(a, mask=BASE):
     """Choose a one-cell B intervention on one side of the two-tick gate."""
     _, twist = _calibration(a, mask)
     return 21 if (a % 8 == 4) ^ twist else 23
+
+
+@lru_cache(maxsize=512)
+def _translation(a, p, mask):
+    # Make C agree with its base-table value at the next A=0, B even.
+    delta = 0
+    for _ in range(a + 16*(p ^ (a & 1))):
+        delta += debit(a, p) - debit(a, p, mask)
+        p ^= a != 0
+        a = (a - 1) % 16
+    return delta
+
+
+def wide_code(a, b, c, mask=BASE):
+    """Thirty rays encoding A and the two low digits of each register."""
+    _check(a, mask)
+    c += _translation(a, b & 1, mask)
+    i = 4*a + 2*(b & 1) + (c & 1)
+    u = (b >> 1) & 1
+    low_b = u ^ ((0xffa5cc639cf96006 >> i) & 1)
+    low_c = ((c >> 1) ^ (0x8d128b8217be7172474124441d7be112 >> (2*i+u))) & 1
+    return 4*code(a, b, c) + 2*low_b + low_c
+
+
+def b_delay(a):
+    """Offset of B digit one on ray 1 of the 30-ray port."""
+    _check(a, BASE)
+    return (14, 0, 0, 2, 26, 30, 46, 2, 4, 2, 14, 40, 4, 30, 10, 26)[a]
+
+
+@lru_cache(maxsize=16)
+def _pairs(a):
+    # Pack the two raw bits at each time over all B mod 4 and C mod 2.
+    # Adding two to C just complements the low ray at every time.
+    rows = [wide_code(a, b, c) for b in range(4) for c in range(2)]
+    taps = []
+    for _ in range(40):
+        taps.append([sum(((v >> j) & 1) << k for k, v in enumerate(rows))
+                     for j in (0, 1)])
+        rows = [sweep(v, 1) for v in rows]
+    # Minimize the later read time, then the total delay.
+    best = {}
+    for t, (x, _) in enumerate(taps):
+        for u, (_, y) in enumerate(taps):
+            score = (max(t, u), t+u, t, u)
+            if x ^ y not in best or score < best[x ^ y]:
+                best[x ^ y] = score
+    return {key: score[2:] for key, score in best.items()}
+
+
+def c_delay(a, mask=BASE):
+    """XOR rays 0 and 1 at these offsets for C digit one."""
+    _check(a, mask)
+    shifts = [_translation(a, p, mask) for p in (0, 1)]
+    key = sum((((c-shifts[b & 1]) >> 1) & 1) << (2*b+c)
+              for b in range(4) for c in range(2))
+    return _pairs(a)[key]

@@ -39,7 +39,7 @@ theorem loaded_read (x n : Nat) (tag : Nat → Fin 4) {d q : Nat}
 end Pulse
 
 def stored (m : Table) : Compiler :=
-  ⟨2,Pulse.loaded m,Pulse.loaded_top m,Pulse.loaded_read m⟩
+  ⟨narrow,2,Pulse.loaded m,Pulse.loaded_top m,Pulse.loaded_read m⟩
 
 def install (m : Table) (s : State) := (stored m).install m s
 

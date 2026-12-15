@@ -31,3 +31,63 @@ The zero reports are compiled into a finite region using the exact
 drift of the counters over 32 commands. They can drive physical gates,
 but they do not choose the next counter instruction. The alarm is
 decidable. A general zero-dependent loop remains open.
+
+## Two live bits of each register
+
+```
+python double_counter.py 9 5 2 --wide --rounds 8 --edit
+python tests/double_counter_sweep.py
+```
+
+The [wide port](Rule30/DoublePortWideCommand.lean) is a 30-cell word
+followed by blank cells. At a given table, two words are equal exactly
+when their phases, B modulo 4 and C modulo 4 agree. The upper 28 cells
+are the earlier port. The lower two rays carry the second digits.
+
+| Bit | Read relative to the left end of the moving port | Latest tick |
+| --- | --- | ---: |
+| B mod 2 | ray 3 | 0 |
+| C mod 2 | ray 2 | 8 |
+| floor(B/2) mod 2 | ray 1 | 46 |
+| floor(C/2) mod 2 | XOR of rays 0 and 1 at two selected times | 39 |
+
+Ray `i` at tick `t` means site `j+i+t` if the port began at `j`.
+Only the table and phase choose the sample times. The arithmetic uses
+Euclidean residues even for negative registers. The next high bit is
+the old one XOR the borrow, where a borrow needs a debit and an even
+old value. [The full launch theorem](Rule30/DoubleWideEncoding.lean)
+applies at every instruction of one unmodified orbit.
+
+The wide controller has a 4,096-tick return. Its prefix length is
+142 instead of 128, so start its sweep at 4,096 − 80 − 14 = 4,002.
+Each field is sixteen ticks earlier relative to the first report.
+For first active command `f` the rightmost cell is at `251−64f`
+instead of `235−64f`. This distinguishes the two stored layouts.
+Both use the same finite input language and fixed tails. The decoder
+first recovers the table and phase, then locates any B and C zero
+dates and reconstructs both signed integers. Its search is bounded by
+the patch length divided by 64.
+
+### A false positive to check
+
+In the example above, warm tick 98 and warm tick 384 both end in
+`11101001`. Only tick 384 is a joint zero. The [wide decoder](Rule30/DoubleWideShort.lean)
+uses six observations spanning nine ticks. Number the newest sample 0
+and the oldest 8. Read 8, 7, 6, 4 and 0. Read 3 if both 7 and 6 are
+high, otherwise read 5. These choices can be made in time order.
+Accept if 8 is low, 0 and the selected tap are high, and 4 differs
+from 6. On acceptance, 7 and 6 give the B and C flags respectively.
+The [test](tests/test_double_wide.py) includes the alias and full
+terminal integers computed independently by Lean.
+
+## What a simulation must do
+
+[TwoMachine](Rule30/TwoMachine.lean) defines independent increments,
+decrement-or-branch on either natural register and halt. The nonzero
+exit subtracts one. The zero exit preserves both registers. A proof
+of `Two.Realizes p d` together with a valid input relation must account
+for a positive duration of **every** executed instruction and exclude
+all premature appearances of detector `d`. This is a stronger target
+than a coincidence program or a sequence of observations at selected
+times. Universality additionally needs an effective input encoding and
+an appropriate universal source.

@@ -18705,3 +18705,32 @@ audit_batch {
 #print axioms Quick.Seven.Library.Steer.Motor.Loop.Program.Cascade.programmable
 #print axioms Quick.Seven.Library.Steer.Motor.Loop.Program.Cascade.guarded_alarm
 }
+
+audit_batch {
+#print axioms Two.fixed
+#print axioms Double.Compiler.full
+#print axioms Double.Compiler.controller
+#print axioms Double.Compiler.temporal_of
+#print axioms Double.Wide.code_steps
+#print axioms Double.Wide.code_period
+#print axioms Double.Wide.same_residues
+#print axioms Double.Wide.bDelay_short
+#print axioms Double.Wide.cDelay_short
+#print axioms Double.Wide.command
+#print axioms Double.Wide.borrows
+#print axioms Double.Wide.alignment
+#print axioms Double.Wide.recover
+#print axioms Double.Wide.injective
+#print axioms Double.Wide.readback
+#print axioms Double.Wide.simulates
+#print axioms Double.Wide.low_digits
+#print axioms Double.Wide.spatial
+#print axioms Double.Wide.startup
+#print axioms Double.Wide.temporal
+#print axioms Double.Wide.temporal_halt
+#print axioms Double.Wide.feedback
+#print axioms Double.Wide.short_temporal
+#print axioms Double.Wide.short_all
+#print axioms Double.Wide.short_receives
+#print axioms Double.Wide.short_halt
+}

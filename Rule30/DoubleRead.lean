@@ -15,6 +15,7 @@ variable (c : Compiler) (m : Table) (s : State)
 def edge := c.position m s+27
 
 theorem first_edge : firstDate (c.edge m s)=c.origin m s := by
+  have := c.panel.short
   unfold firstDate edge position
   omega
 

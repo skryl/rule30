@@ -40,13 +40,15 @@ theorem broadcast (i : Fin 16) (k t : Nat)
   have g : run (install m u) d 0=m i := h
   have p : (stored m).position m u= -48 := by
     unfold u a
-    rw [Compiler.position_atTime,Compiler.position]
+    rw [Compiler.position_atTime,Compiler.position,
+      show (stored m).panel.extra+(stored m).panel.low=0 by rfl]
     omega
   have r := cycles m u k d (-↑d) (by rw [p];unfold d;omega)
   rw [frame,frame,show -(d:Int)+↑(d+period*k:Nat)=↑(period*k:Nat) by omega,
     show -(d:Int)+↑d=0 by omega,g] at r
   have b : 64*a+↑(d+period*k:Nat)=↑t := by
     unfold Compiler.edge Compiler.position at ht
+    rw [show (stored m).panel.extra+(stored m).panel.low=0 by rfl] at ht
     unfold a d
     omega
   rw [install,show u=atTime m s a by rfl,Compiler.install_atTime,world.after,
