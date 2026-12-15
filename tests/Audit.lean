@@ -14547,6 +14547,7 @@ audit_batch {
 #print axioms Transit.Bracket.Chime.compactSpeed
 }
 
+audit_batch {
 #print axioms Transit.Bracket.Chime.writtenSpeed
 #print axioms Transit.Bracket.Binary.stops
 #print axioms Transit.Bracket.Binary.four
@@ -14776,3 +14777,68 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Bell.Heads.stationary
 #print axioms Rotor.Front.Pair.Compass.Bell.Heads.afterPop
 #print axioms Rotor.Front.Pair.Compass.Bell.Heads.follow
+#print axioms Quick.Seven.Library.Braid.Pace.Tile.init_eq
+#print axioms Quick.Seven.Library.Braid.Pace.Tile.view_mod
+#print axioms Quick.Seven.Library.Braid.Pace.Tile.periodic
+#print axioms Quick.Seven.Library.Braid.Pace.Tile.lower
+#print axioms Quick.Seven.Library.Braid.Pace.Tile.slide
+#print axioms Quick.Seven.Library.Braid.Pace.Bed.head
+#print axioms Quick.Seven.Library.Braid.Pace.Bed.tail
+#print axioms Quick.Seven.Library.Braid.Pace.Bed.phase
+#print axioms Quick.Seven.Library.Braid.Pace.Bed.step
+#print axioms Quick.Seven.Library.Braid.Pace.Bed.after
+#print axioms Quick.Seven.Library.Braid.Pace.Bed.guard
+#print axioms Quick.Seven.Library.Braid.Pace.guard_prefix
+#print axioms Quick.Seven.Library.Braid.Pace.track_cons
+#print axioms Quick.Seven.Library.Braid.Pace.track_width
+#print axioms Quick.Seven.Library.Braid.Pace.Cross.cons
+#print axioms Quick.Seven.Library.Braid.Pace.data
+#print axioms Quick.Seven.Library.Braid.Pace.delay
+#print axioms Quick.Seven.Library.Braid.Pace.merge
+#print axioms Quick.Seven.Library.Braid.Pace.cue
+#print axioms Quick.Seven.Library.Braid.Pace.body_width
+#print axioms Quick.Seven.Library.Braid.Pace.score_bound
+}
+
+#print axioms Quick.Seven.Library.Braid.Pace.timing
+#print axioms Quick.Seven.Library.Braid.Pace.delays
+#print axioms Quick.Seven.Library.Braid.Pace.scan
+#print axioms Quick.Seven.Library.Braid.Pace.run_time
+#print axioms Quick.Seven.Library.Braid.Pace.Loaded.arrive
+#print axioms Quick.Seven.Library.Braid.Pace.fires
+#print axioms Quick.Seven.Library.Braid.Pace.no_pulse
+#print axioms Quick.Seven.Library.Braid.Pace.still
+#print axioms Quick.Seven.Library.Braid.Pace.near
+#print axioms Quick.Seven.Library.Braid.Pace.Wave.advance
+#print axioms Quick.Seven.Library.Braid.Pace.Wave.quiet
+#print axioms Quick.Seven.Library.Braid.Pace.Wave.travel
+#print axioms Quick.Seven.Library.Braid.Pace.painted
+#print axioms Quick.Seven.Library.Braid.Pace.program
+#print axioms Quick.Seven.Library.Braid.Pace.line
+#print axioms Quick.Seven.Library.Braid.Pace.blank
+#print axioms Quick.Seven.Library.Braid.Pace.finish_site
+#print axioms Quick.Seven.Library.Braid.Pace.fixed
+#print axioms Quick.Seven.Library.Braid.Pace.western
+#print axioms Quick.Seven.Library.Braid.Pace.west_clock
+#print axioms Quick.Seven.Library.Braid.Pace.held
+#print axioms Quick.Seven.Library.Braid.Pace.on_line
+#print axioms Quick.Seven.Library.Braid.Pace.approach
+#print axioms Quick.Seven.Library.Braid.Pace.hit_time
+#print axioms Quick.Seven.Library.Braid.Pace.first_hit
+#print axioms Quick.Seven.Library.Braid.Pace.locked
+#print axioms Quick.Seven.Library.Braid.Pace.silent
+#print axioms Quick.Seven.Library.Braid.Pace.threshold
+#print axioms Quick.Seven.Library.Braid.Pace.encoded
+#print axioms Quick.Seven.Library.Braid.Pace.raw_record
+#print axioms Quick.Seven.Library.Braid.Pace.literal
+#print axioms Quick.Seven.Library.Braid.Pace.complete
+#print axioms Quick.Seven.Library.Braid.Pace.toggled
+#print axioms Quick.Seven.Library.Braid.Pace.parity_score
+#print axioms Quick.Seven.Library.Braid.Pace.parity_threshold
+#print axioms Quick.Seven.Library.Braid.Pace.differences_length
+#print axioms Quick.Seven.Library.Braid.Pace.undo
+#print axioms Quick.Seven.Library.Braid.Pace.reset
+#print axioms Quick.Seven.Library.Braid.Pace.block_weight
+#print axioms Quick.Seven.Library.Braid.Pace.halves
+#print axioms Quick.Seven.Library.Braid.Pace.strict
+#print axioms Quick.Seven.Library.Braid.Pace.distinguish
