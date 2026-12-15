@@ -81,12 +81,32 @@ The alarm recurs infinitely often on a halt and never on a nonhalt.
 Alternatively, compare [sites 1 and 2](FORWARD_LOOM_ECHO.md) with
 the same pair eleven ticks earlier.
 
+You can also [AND sites 0 and 2](FORWARD_LOOM_CHORUS.md) into a
+single bit per row. Starting at tick zero, watch for `0100` to
+catch the first missed high. Starting at any tick, check the last
+five bits against the eleven allowed windows. A halt guarantees
+another violation, even if you missed the first one.
+
+**[Watch a generated queue run out](FORWARD_LOOM_DRUM.md).**
+A 20-slot program drives an oscillator at site 0. Two header bits
+decide whether it stops. The payload affects how many blank records
+it writes. Each extra record delays the alarm by 1,401 ticks.
+In a [separate memory experiment](HIDDEN_TILE_WILLOW.md), two
+successive writes must both supply a high for site 0 to break.
+
 **[Hear newly written marks forever](QUICK_CHIME.md).**
 On another program the detector tests 277 fixed offsets in the
 history of site −8,720. Its signal arrives 8,127 ticks after each
 marked contact. The two [Chime](TEMPO_FIELD_CARRY_CHIME.md)
 inputs differ at just one cell. One gives an infinite series of
 reports, the other permanent silence. Both source tapes grow.
+
+On the [two-contact oscillator](TEMPO_FIELD_CARRY_LILT.md),
+the [Echo test](TEMPO_FIELD_CARRY_ECHO.md) compares up to four
+eleven-bit windows from one column. It detects every marked reply
+613 ticks after the second contact on the uncut Peal installation.
+The fixed-tail encoding preserves all replies through a chosen
+margin and the existence of a report over the infinite run.
 
 **[Break a clock permanently](https://rule30.computer/#circuits?demo=growth&mode=qstop&t=1009).**
 A different [six-slot program](QUICK_STOP.md) copies its flags before

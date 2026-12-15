@@ -1139,3 +1139,7 @@ import Rule30.QuickStopShelfRadius
 import Rule30.ForwardLoomDrumResult
 import Rule30.CompassBellCrestTempoFieldCarryLiltDecision
 import Rule30.HiddenTileWillowBoth
+import Rule30.WatchHeadCanalPivotResult
+import Rule30.CompassBellCrestTempoFieldCarryEchoGeneral
+import Rule30.ForwardLoomChorusResult
+import Rule30.ForwardLoomDrumRetime
