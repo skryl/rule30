@@ -111,19 +111,25 @@ int main(int argc, char **argv) try {
         return rewind_strip(argv[1],natural(argv[3]));
     bool scan = argc >= 4 && std::string(argv[2]) == "--first";
     int pos_arg = scan ? 4 : 2;
-    bool change = argc == pos_arg+3 && std::string(argv[pos_arg]) == "--flip";
-    if (argc != pos_arg && !change)
-        throw std::invalid_argument("usage: orbit_fast backend [--first word] [--flip tick ray] or backend --west width");
+    if (argc < pos_arg || (argc-pos_arg)%3 != 0)
+        throw std::invalid_argument("usage: orbit_fast backend [--first word] [--flip tick ray]... or backend --west width");
+    struct Edit { U tick, ray; };
+    std::vector<Edit> changes;
+    for (int i = pos_arg; i < argc; i += 3) {
+        if (std::string(argv[i]) != "--flip")
+            throw std::invalid_argument("expected --flip tick ray");
+        changes.push_back({natural(argv[i+1]), natural(argv[i+2])});
+    }
+    std::sort(changes.begin(), changes.end(), [](Edit a, Edit b) { return a.tick < b.tick; });
     std::string backend = argv[1];
     auto update = select_backend(backend, scalar, avx2, avx512);
     std::string bits;
     if (!(std::cin >> bits) || bits.find_first_not_of("01") != std::string::npos)
         throw std::invalid_argument("expected binary initial cone");
     U width = bits.size(), last = 0, time = 0;
-    U tick = change ? natural(argv[pos_arg+1]) : 0;
-    U ray = change ? natural(argv[pos_arg+2]) : 0;
-    if (change && (tick > width/2 || ray >= width-2*tick))
-        throw std::invalid_argument("flip outside the cone");
+    for (const auto &e : changes)
+        if (e.tick > width/2 || e.ray >= width-2*e.tick)
+            throw std::invalid_argument("flip outside the cone");
     Row row((width+63)/64+8);
     for (U i = 0; i < width; ++i) {
         if (bits[i] == '1') {
@@ -131,10 +137,13 @@ int main(int argc, char **argv) try {
             last = i/64+1;
         }
     }
+    std::size_t next = 0;
     auto edit = [&]() {
-        row[ray/64] ^= U(1) << (ray%64);
-        last = std::max(last, ray/64+1);
-        change = false;
+        while (next < changes.size() && changes[next].tick == time) {
+            U ray = changes[next++].ray;
+            row[ray/64] ^= U(1) << (ray%64);
+            last = std::max(last, ray/64+1);
+        }
     };
     std::cout << backend << '\n';
     if (scan) {
@@ -153,7 +162,7 @@ int main(int argc, char **argv) try {
                 return 0;
             }
             if (!j) break;
-            if (change && tick == time) edit();
+            edit();
             update(row.data(), last, width-2*time, 1);
             ++time;
         }
@@ -167,7 +176,8 @@ int main(int argc, char **argv) try {
             throw std::invalid_argument("invalid sample or insufficient cone");
         // All samples at the chosen tick precede the intervention. A flip
         // can activate a new word far beyond the old nonzero suffix.
-        if (change && tick < t) {
+        while (next < changes.size() && changes[next].tick < t) {
+            U tick = changes[next].tick;
             update(row.data(), last, width-2*time, tick-time);
             time = tick;
             edit();
