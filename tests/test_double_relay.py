@@ -15,7 +15,8 @@ from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED
                           loop_pass, loop_replay,
                           pair_decode, pair_install, pair_replay, pair_state,
                           pair_trial, rate_current, rate_install, rate_pass, rate_replay,
-                          replay, scale_current, scale_install, scale_replay, state, steer_command, steer_decode,
+                          replay, ruler_current, ruler_install, ruler_library, ruler_mark, ruler_replay,
+                          scale_current, scale_install, scale_replay, state, steer_command, steer_decode,
                           steer_install, steer_replay, steer_state, steer_trial, trial)
 from orbits import cone, sample
 from rule30 import Row
@@ -1154,3 +1155,79 @@ class DoubleRelayTest(TestCase):
         for controls in ((-1,), (1, 1), (0,), (2,), (5,)):
             with self.assertRaises(ValueError):
                 bits_replay(row, controls)
+
+    def test_ruler_background(self):
+        # Every partial XOR is correct, independently of any program input.
+        parity = 0
+        for h in range(1, 4097):
+            parity ^= ruler_mark(h)
+            self.assertEqual(parity, (((h+1)//2).bit_count()-1) % 2)
+        self.assertEqual(ruler_library(ruler_install(0, 0)), ())
+        self.assertNotEqual(ruler_install(0, 4), bits_install(0, 4))
+        for x, y, g in ((0, 0, 0), (1, 1, 1), (1, 2, 1), (0, 4, 0), (5, 1, 1)):
+            row = ruler_install(x, y, g)
+            self.assertEqual(ruler_current(row), ("first"+"XY"[g], x, y))
+            trace = ruler_replay(row)
+            self.check_bits(x, y, g, trace)
+            self.assertEqual(trace, bits_replay(bits_install(x, y, g)))
+
+    def test_ruler_one_orbit(self):
+        row = ruler_install(0, 8)
+        m = -row.start//66
+        entries = ruler_library(row)
+        self.assertEqual([e.word for e in entries],
+                         ["0000", "010", "110", "100", "000", "10", "00", "0"])
+        self.assertEqual([e.groups for e in entries], list(range(8, 0, -1)))
+        self.assertEqual(entries[0][1:3], (8324, 21648))
+        self.assertEqual({e.word for e in entries[1:]},
+                         {"".join(p)+"0" for n in range(3) for p in product("01", repeat=n)})
+        self.assertEqual([e.word for e in ruler_library(ruler_install(8, 0))],
+                         ["".join(str(1-int(v)) for v in e.word) for e in entries])
+
+        # One uninterrupted sampling call. Every smaller group count is
+        # a legal shared instruction, including those skipped by halving 8.
+        b = 18*m+138+1040*24+8
+        windows = [(e.tick, -b, 2*b+1) for e in entries]
+        for edit in (False, True):
+            _, data = sample(row, windows, flip=(8324, 21648) if edit else None)
+            for i, (raw, e) in enumerate(zip(data, entries, strict=True)):
+                g = int(e.word[0]) ^ (edit and i > 0)
+                self.assertEqual(raw[b+e.selector_site:b+e.selector_site+3:2], str(g)*2)
+                if edit and i == 0:
+                    raw = raw[:b+21648]+"1"+raw[b+21649:]
+                observed = ruler_current(Row(raw, -b), restart=e.groups)
+                self.assertEqual(observed, ("branch", 0, 3*e.groups) if g else
+                                 ("branch", 2*e.groups, 0))
+
+    def test_ruler_restart(self):
+        row = ruler_install(0, 4)
+        m = -row.start//66
+        for flip in (False, True):
+            suffix = ruler_replay(row, (4,) if flip else (), restart=3)
+            self.assertEqual(suffix.hits, () if flip else (13*m+4,))
+            self.assertEqual([v[1:] for v in suffix.visits if v.label == "branch"],
+                             [("branch", 6, 0), ("branch", 0, 3)] if flip else
+                             [("branch", 0, 9), ("branch", 2, 0)])
+            # Compare every instruction and its exact relative time with
+            # the ordinary fresh input. Both include intermediate phases.
+            fresh = bits_replay(bits_install(*bits_input("01" if flip else "10")))
+            expected = [(v.tick+3120, *v[1:]) for v in fresh.visits if v.tick >= 3120]
+            self.assertEqual(list(suffix.visits), expected)
+            self.assertEqual(suffix.visits[0].tick, 6240)
+        self.assertEqual(ruler_replay(row, restart=4).visits,
+                         tuple(v for v in ruler_replay(row).visits if v.tick >= 4160))
+
+    def test_ruler_invalid(self):
+        with self.assertRaises(ValueError):
+            ruler_install(-1, 0)
+        with self.assertRaises(ValueError):
+            ruler_mark(-1)
+        row = ruler_install(0, 2)
+        for w in (-1, 0, 3):
+            with self.assertRaises(ValueError):
+                ruler_replay(row, restart=w)
+        with self.assertRaises(ValueError):
+            ruler_current(row, restart=1)
+        for controls in ((0,), (1,), (3,), (6,), (2, 2)):
+            with self.assertRaises(ValueError):
+                ruler_replay(row, controls)

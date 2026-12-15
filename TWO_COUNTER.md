@@ -22,6 +22,12 @@ quasipolynomial in H for a fixed number of labels. The remaining
 dependence of the installed row on H prevents this from establishing
 universality.
 
+[Disjoint midpoint programs](TWO_REACH.md) exploit deterministic
+execution. On a two-label, two-step example they reduce the command
+count from 27,801,648,795 to 11,341. [Sparse command sites](TWO_FEEDBACK_SERIAL.md)
+also allow one orbit to answer every horizon for any input. The latter
+requires an infinite input-dependent left tape and a moving sampler.
+
 ## A smaller physical target
 
 [Four arithmetic instructions suffice](TWO_QUOTIENT.md). Encoding the
@@ -59,6 +65,12 @@ decision controls this event and the entire subsequent stream.
 On a particular nonhalting input the receiver first fires at tick
 38, so the deadline cannot simply be removed.
 
+[A seven-tick closing gate](TWO_SIX_FINAL.md) routes the final bus
+command to a stationary 17-site detector. It is silent forever on
+that same nonhalting example. For every program, the record encodes
+the full next state and the detector fires exactly for a halted
+destination. A new instruction still requires reloading.
+
 [Two successive instructions](TWO_DUPLEX.md) can also use
 separate base-four registers. A physical X test controls an INC
 or DECJZ of Y. A second terminal cell distinguishes a failed Y
@@ -74,7 +86,10 @@ reversed at the actual handoff.
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
-| [Every finite X-zero trace](DOUBLE_RELAY.md) | A fixed program realizes any nonempty finite sequence at a shared DECJZ. One answer can change every later visit and stationary detection. | The seed marks binary prefixes of the initial difference. |
+| [Recurrent alarm](DOUBLE_TAPE_RECEIVER.md) | One fixed site sampled every 11 ticks can trigger an all-time four-cell detector after arbitrarily many failed samples. | The source of a repeated arbitrary-program halt signal remains open. |
+| [Counter race](COMPASS_GROWTH_COUNTER_SEAL.md) | A fixed detector distinguishes X > Y after a simultaneous countdown. | The program and the observed test are specific to the comparison. |
+| [Stored arithmetic](TWO_SIX_VALVE_ALU.md) | All five modes and both zero tests use physical Rule 30 samples on one orbit. | The external observer schedules their reads and writes. |
+| [Every finite X-zero trace](DOUBLE_RELAY.md) | A fixed program realizes any nonempty finite sequence at a shared DECJZ. One answer can change every later visit and stationary detection. | A common ruler covers all trace lengths, but the number of remaining groups decreases. |
 | [Physical selector on a stored orbit](TWO_SIX_VALVE.md) | For every instruction, three low-digit bits and one axis determine the actual zero answer after 77 ticks. | An external controller still schedules each launch and write. |
 | [Guarded stationary alarm](DOUBLE_TAPE_ALARM.md) | One raw bit at tick 8n with a high neighbor suffices for a fixed 17-site detector. A low answer is silent forever. | One scheduled question per installation. |
 | [Delayed readback](TWO_FEEDBACK_REAR.md) | A stored bit drives the program bit from 326 cells away. Two raw inputs feed a repeated NAND on a periodic exterior. | The two outputs agree after the first gate and then alternate. |

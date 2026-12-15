@@ -120,6 +120,10 @@ import Rule30.TwoSixValveSelector
 import Rule30.TwoReachUniqueMachine
 import Rule30.TwoSixValveALURun
 import Rule30.CompassGrowthCounterSealReplay
+import Rule30.DoubleTapeReceiverLive
+import Rule30.TwoBarringtonFiniteEdits
+import Rule30.DoubleRelayRuler
+import Rule30.TwoSixFinalLimit
 -- End noncyclic research
 
 import Rule30.Cascade

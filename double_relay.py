@@ -1203,6 +1203,66 @@ def bits_install(x, y, y_first=0, backend="auto"):
     return _transfer_install(x+2*max(0, x-y), y+2*max(0, y-x), y_first, backend, turns)
 
 
+def ruler_mark(h):
+    """Fixed automatic command at remaining height h, independent of both inputs."""
+    if not isinstance(h, int) or h < 0:
+        raise ValueError("expected a natural height")
+    if h <= 1 or h % 2 == 0:
+        return False
+    k = (h+1)//2
+    return (k & -k).bit_length() % 2 == 1
+
+
+def ruler_install(x, y, y_first=0, backend="auto"):
+    """Use the first 2*abs(x-y) commands of one fixed tape, read backwards."""
+    if not isinstance(x, int) or not isinstance(y, int) or min(x, y) < 0:
+        raise ValueError("expected two natural counters")
+    turns = {h for h in range(3, 2*abs(x-y), 2) if ruler_mark(h)}
+    return _transfer_install(x+2*max(0, x-y), y+2*max(0, y-x), y_first, backend, turns)
+
+
+def _bits_round(d, h):
+    while h <= 2*(d//2):
+        d //= 2
+    return d
+
+
+def _ruler_bias(h, p):
+    if not h or h > 2*p:
+        return 0
+    w = _bits_round((h+p)//3, h)
+    return (w.bit_count() ^ ((h+1)//2).bit_count()) & 1
+
+
+class RulerEntry(NamedTuple):
+    groups: int
+    tick: int
+    selector_site: int
+    word: str
+
+
+def ruler_library(row, backend="auto"):
+    """Read all overlapping strings directly from one run's two physical wires."""
+    m, t = choice_position(row)
+    if t:
+        raise ValueError("expected an initial row")
+    _, x, y = ruler_current(row, backend)
+    d = abs(x-y)
+    n = max(x, y)+2*d
+    if not d:
+        return ()
+    windows = [(1040*(n-2*w)+4, 6*m-480*(n-2*w)+72, 3) for w in range(1, d+1)]
+    _, wires = sample(row, windows[::-1], backend)
+    entries, words = [], [""]
+    for w, ((tick, site, _), pair) in enumerate(zip(windows, reversed(wires), strict=True), 1):
+        if pair[0] != pair[2]:
+            raise AssertionError(("selector and occupied side differ", w))
+        word = pair[0]+words[w//2]
+        words.append(word)
+        entries.append(RulerEntry(w, tick, site, word))
+    return tuple(reversed(entries))
+
+
 def _bits_stage(x, y, h, p):
     if not p:
         return ("first", min(x, y)+max(0, x-y)//3, min(x, y)+max(0, y-x)//3)
@@ -1211,9 +1271,7 @@ def _bits_stage(x, y, h, p):
     d = (h+p)//3
     if h > 2*d:
         return "collect", h-2*d-1, 3*d-h-1
-    w = d
-    while h <= 2*(w//2):
-        w //= 2
+    w = _bits_round(d, h)
     k = w//2
     if h == 2*w:
         return "begin", w, 0
@@ -1309,6 +1367,17 @@ def _bits_source(stage, r, u, g):
 
 def bits_current(row, backend="auto"):
     """Decode a marked row. The bounded label table starts from this pass alone."""
+    return _bits_current(row, backend, automatic=False, restart=None)
+
+
+def ruler_current(row, backend="auto", *, restart=None):
+    """Decode one automatic tape row, optionally from a chosen group-count restart."""
+    if restart is not None and (not isinstance(restart, int) or restart <= 0):
+        raise ValueError("expected a positive restart group count")
+    return _bits_current(row, backend, automatic=True, restart=restart)
+
+
+def _bits_current(row, backend, *, automatic, restart):
     m, t = choice_position(row)
     s = m//176 if m % 16 == 12 else m//163360
     k, age = divmod(t, 1040)
@@ -1321,11 +1390,16 @@ def bits_current(row, backend="auto"):
                 return ("sink" if row[c+76] else "stop"), 0, 0
             return None
     x, y, h, p = _ferry_amount(row, c, s, k, age, backend, now_four=True, coming=age >= 6)
+    if restart is not None:
+        if h+(age >= 6) > 2*restart or p == 0 or 3*restart > h+p:
+            raise ValueError("outside this restart's binary rounds")
+        p = 3*restart-h
+    bias = _ruler_bias(h, p) if automatic else 0
     if age >= 6:
         if not p:
             return None
         _, (wire,) = sample(row, [(1040-age, c-406, 1)], backend)
-        g = int(wire)
+        g = int(wire) ^ bias
         if p == 1:
             # Either first PC produces the same payment after the comparison.
             w = (h+1)//3
@@ -1336,7 +1410,7 @@ def bits_current(row, backend="auto"):
             g ^= stage == "second" and r == 0 and u > 0
     else:
         stage, r, u = _bits_stage(x, y, h, p)
-        g = 1-row[c+73] if age == 5 else row[c+74]
+        g = (1-row[c+73] if age == 5 else row[c+74]) ^ bias
     label, registers, times = _bits_source(stage, r, u, g)
     if age == 0:
         return label, *registers
@@ -1358,11 +1432,21 @@ def bits_current(row, backend="auto"):
 
 def bits_replay(row, controls=(), backend="auto"):
     """Replay the binary rounds, reversing selectors on specified shared-test passes."""
+    return _bits_replay(row, controls, backend, automatic=False, restart=None)
+
+
+def ruler_replay(row, controls=(), backend="auto", *, restart=None):
+    """Decode a complete run or its suffix from a specified master tape entry."""
+    return _bits_replay(row, controls, backend, automatic=True, restart=restart)
+
+
+def _bits_replay(row, controls, backend, *, automatic, restart):
     edits = tuple(controls)
     if any(not isinstance(i, int) or i < 0 for i in edits) or len(set(edits)) != len(edits):
         raise ValueError("expected distinct nonnegative passes")
     return _transfer_replay(row, None, backend, scaled=False, flip=False,
-                            controls=set(edits), alternate=True, bits=True)
+                            controls=set(edits), alternate=True, bits=True,
+                            automatic=automatic, restart=restart)
 
 
 class FerryVisit(NamedTuple):
@@ -1387,11 +1471,26 @@ def ferry_replay(row, edit=None, backend="auto"):
 
 
 def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alternate=False,
-                     assignments=None, bits=False):
+                     assignments=None, bits=False, automatic=False, restart=None):
     from two_feedback import MASK, PACKETS
     from two_feedback_parity import DETECTOR
     loop = controls is not None
-    if bits:
+    first_pass = 0
+    if automatic:
+        def observe(z, engine):
+            return ruler_current(z, engine, restart=restart)
+
+        _, x, y = ruler_current(row, backend)
+        delta = abs(x-y)
+        passes = max(x, y)+2*delta
+        if restart is not None:
+            if not isinstance(restart, int) or not 1 <= restart <= delta:
+                raise ValueError("restart must lie between one and the input difference")
+            first_pass = passes-2*restart
+        for k in controls:
+            if not 0 < passes-k <= 2*delta or (passes-k) % 2:
+                raise ValueError("select an even-height master tape pass")
+    elif bits:
         observe = bits_current
     elif assignments is not None:
         observe = rate_current
@@ -1436,8 +1535,8 @@ def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alterna
                         z ^= 1 << (j-168)
                 expected = ((z >> (j-168)) & 1) ^ (1-((z >> (j-252)) & 1))
             if age in ages:
-                q = observe(Row(f"{z:b}"[::-1], lo+t), backend)
-                if alternate and age == 0 and k in pending:
+                q = None if k < first_pass else observe(Row(f"{z:b}"[::-1], lo+t), backend)
+                if alternate and not automatic and age == 0 and k in pending:
                     if q[0].startswith("first") or not ((z >> (j-13)) & 1):
                         raise ValueError("select an active post-comparison pass")
                 if age == 524 and k in pending:
@@ -1452,7 +1551,7 @@ def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alterna
                         raise ValueError("select a balanced give or keep increment")
                     pending.remove(k)
                 branch = q is not None and q[0] == "branch"
-                if bits and age == 4 and k in pending and not branch:
+                if bits and not automatic and age == 4 and k in pending and not branch:
                     raise ValueError("select a shared X-zero test pass")
                 if branch and (q[1] == 0) != g:
                     raise AssertionError(("zero test", k))
@@ -1461,7 +1560,7 @@ def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alterna
                     reversed_test = True
                     z ^= 1 << (j+72)
                     selected ^= 1
-                    if observe(Row(f"{z:b}"[::-1], lo+t), backend) != q:
+                    if k >= first_pass and observe(Row(f"{z:b}"[::-1], lo+t), backend) != q:
                         raise AssertionError("selector edit changed the current instruction")
                 if q is not None:
                     visits.append(FerryVisit(t, *q))
@@ -1501,10 +1600,16 @@ if __name__ == "__main__":
                       help="divide the input difference by two at each shared test")
     mode.add_argument("--trace", metavar="WORD",
                       help="choose the binary program inputs for these X-zero bits with offset m")
+    mode.add_argument("--ruler", type=int, metavar="Y",
+                      help="read binary rounds on one fixed command background")
+    parser.add_argument("--restart", type=int, metavar="W",
+                        help="decode the ruler suffix starting at W groups")
+    parser.add_argument("--library", action="store_true",
+                        help="show all ruler strings from the physical selector bits")
     parser.add_argument("--set", dest="assignments", nargs=2, type=int, action="append",
                         metavar=("PASS", "BIT"), help="assign one balanced Rate selector")
     parser.add_argument("--controls", nargs="+", type=int, metavar="PASS",
-                        help="reverse balanced Loop increments or Alternate and Bits +4 selectors by pass")
+                        help="reverse balanced Loop increments or Alternate, Bits and Ruler +4 selectors by pass")
     parser.add_argument("--flip-branch", action="store_true",
                         help="reverse only the later Scale zero-test output")
     parser.add_argument("--redirect", type=int, metavar="PASS",
@@ -1519,10 +1624,14 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.flip_branch and args.scale is None:
         parser.error("--flip-branch applies only to --scale")
-    binary = args.bits is not None or args.trace is not None
+    if (args.library or args.restart is not None) and args.ruler is None:
+        parser.error("--library and --restart apply only to --ruler")
+    if args.library and (args.controls or args.restart is not None):
+        parser.error("--library shows the complete unedited run")
+    binary = args.bits is not None or args.trace is not None or args.ruler is not None
     iterative = args.loop is not None or args.alternate is not None or binary
     if args.controls is not None and not iterative:
-        parser.error("--controls applies only to --loop, --alternate, --trace or --bits")
+        parser.error("--controls applies only to --loop, --alternate, --trace, --bits or --ruler")
     if args.assignments and args.rate is None:
         parser.error("--set applies only to --rate")
     if args.ferry is not None or args.scale is not None or iterative or args.rate is not None:
@@ -1531,9 +1640,16 @@ if __name__ == "__main__":
         if args.rate is not None and args.redirect is not None:
             parser.error("use --set with --rate")
         if iterative and args.redirect is not None:
-            parser.error("use --controls with --loop, --alternate, --trace or --bits")
+            parser.error("use --controls with --loop, --alternate, --trace, --bits or --ruler")
         try:
-            if binary:
+            if args.ruler is not None:
+                board = ruler_install(args.m, args.ruler, args.y_first, args.backend)
+                if args.library:
+                    for entry in ruler_library(board, args.backend):
+                        print(entry)
+                    raise SystemExit
+                result = ruler_replay(board, args.controls or (), args.backend, restart=args.restart)
+            elif binary:
                 x, y = bits_input(args.trace, args.m) if args.trace is not None else (args.m, args.bits)
                 board = bits_install(x, y, args.y_first, args.backend)
                 print("Initial counters", (x, y))

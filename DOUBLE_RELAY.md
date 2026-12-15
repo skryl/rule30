@@ -1,5 +1,101 @@
 # Physical feedback in two-counter Rule 30 programs
 
+## One fixed command tape, many starting points
+
+[RelayRuler](Rule30/DoubleRelayRuler.lean) runs the binary division
+program below with a single fixed sequence of command pairs. The
+inputs determine how much of the sequence to use. Every even remaining
+height is a legal place to start reading the same two-counter program,
+including heights the original execution skips. Each start uses the
+row already present in the uninterrupted Rule 30 orbit.
+
+For example, with x=0 and y=8 the original shared X-zero tests read
+0000. The same run also contains all seven nonempty words of length
+up to three ending in zero. Starting at seven groups gives 010,
+starting at six gives 110, and both visits share the final zero.
+
+| Start in groups | First shared test tick | Selector site | X-zero word |
+|---:|---:|---:|:---|
+| 8 | 8,324 | 21,648 | 0000 |
+| 7 | 10,404 | 20,688 | 010 |
+| 6 | 12,484 | 19,728 | 110 |
+| 5 | 14,564 | 18,768 | 100 |
+| 4 | 16,644 | 17,808 | 000 |
+| 3 | 18,724 | 16,848 | 10 |
+| 2 | 20,804 | 15,888 | 00 |
+| 1 | 22,884 | 14,928 | 0 |
+
+```sh
+python3 double_relay.py 0 --ruler 8 --library
+python3 double_relay.py 0 --ruler 8 --restart 7
+python3 double_relay.py 0 --ruler 8 --restart 7 --controls 8
+lake build Rule30.DoubleRelayRuler
+python3 -m unittest discover -s tests -p test_double_relay.py -k ruler
+```
+
+The first command samples the two literal wires together in one run.
+The second decodes the full program suffix at seven groups.
+It visits branch (14,0), branch (0,9), branch (2,0), then stop.
+The third flips only site 21,648 at tick 8,324. This overrides the
+selector on pass 8 before the seven-group start. The later tests now
+visit branch (0,21), branch (6,0), branch (0,3), then sink.
+The stationary detector goes from a single hit at tick 55,072 to silence.
+
+### What the encoder and observer do
+
+For D=|x−y|>0, the two command slots in each pass hold one of
+four pairs of two-bit opcodes.
+
+| Number of passes | First opcode | Second opcode |
+|---:|:---|:---|
+| min(x,y) | 10 | 01 |
+| 1 | 11 if x>y, otherwise 00 | 01 |
+| D−1 | 10 | 10 |
+| 2D | 10 | 01 when marked, otherwise 10 |
+
+When D=0 only the first line occurs. In the last segment count
+remaining passes h down from 2D to one. Mark h=2k−1 when k>1 has
+an even number of trailing binary zeroes. The first marks are at
+heights 5, 7, 9, 13, 17. Each mark omits one physical inversion.
+[RelayRuler.layout and nesting](Rule30/DoubleRelayRulerTape.lean)
+prove the table and the common suffix property. The same set of
+marks works at every width. This statement concerns the commands.
+The finite preimage compiler still constructs the actual Rule 30 row.
+
+Write P(w) for the XOR of the binary digits below the leading one,
+with P(0)=0. [RelayRuler.train](Rule30/DoubleRelayRulerMask.lean)
+proves that the mark at height h is
+`P(ceil(h/2)) XOR P(floor(h/2))`. The live selector accumulates
+these marks. At height h its value is the final side XOR P(ceil(h/2)).
+For a program round with w groups the internal instruction observer
+corrects this by XOR with `P(w) XOR P(ceil(h/2))`. The correction
+vanishes at **every** shared branch, where h=2w. The two sites
+c+72 and c+74 report the actual X-zero bit directly.
+
+* [RelayRuler.correct and pulse](Rule30/DoubleRelayRulerView.lean)
+  prove instruction simulation and the exact stationary detector on
+  the fixed tape. [RelayRuler.agreement](Rule30/DoubleRelayRulerPath.lean)
+  proves identical decoded instructions, amounts and times to RelayBits
+  through the terminal decision. The padding lengths can differ.
+  The detector still has no eventual period on the unary family (0,n).
+* [RelayRuler.Stream.ready](Rule30/DoubleRelayRulerStream.lean) puts
+  the entire row at height 2w in the program entry relation. A restart
+  at w uses the same number as the reference for all later decoding.
+  [RelayRuler.shifted](Rule30/DoubleRelayRulerChart.lean) reads the
+  current row with this number and a bound on the right edge.
+* [RelayRuler.suffix](Rule30/DoubleRelayRulerRestart.lean) equates
+  every decoded tick from that entry onward to a fresh ordinary run
+  beginning its first division. [RelayRuler.library](Rule30/DoubleRelayRulerRestart.lean)
+  proves that (0,2^(n+1)) admits every word through length n+1 ending
+  in zero. Swapping inputs gives every such word ending in one.
+  These interpretations overlap. They all have the same final side
+  and share one stationary detector.
+* [RelayRuler.decisive](Rule30/DoubleRelayRuler.lean) proves that a
+  single selector flip at any restart preserves that decoded branch
+  and complements all smaller restart outcomes, even off the original
+  halving sequence. The alternate orbit has the opposite detector
+  outcome. The choice to intervene is an external experiment.
+
 ## Every finite string at one X-zero instruction
 
 [RelayBits](Rule30/DoubleRelayBits.lean) is one fixed two-counter
