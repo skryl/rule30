@@ -43,9 +43,8 @@ theorem consume (d : Down x (load s i n)) (m : Mode x q) :
     rw [Nat.mul_succ,Nat.add_comm,run_add]
     exact ih a b
 
-theorem extend (d : Down x (load (Sync.stream p) 0 (8*n+1))) (m : Mode x q) :
-    ∃ y, Live y (Sync.stream p) 0 q ∧ ∀ j : Int, -810-3232*n≤j → x j=y j := by
-  let s := Sync.stream p
+theorem cover (stop : s n=1) (d : Down x (load s 0 n)) (m : Mode x q) :
+    ∃ y, Live y s 0 q ∧ ∀ j : Int, -406-404*n≤j → x j=y j := by
   let y : Row := fun j => if j< -2 then tape s 0 (j+2) else x j
   refine ⟨y,⟨?_,m.copy (fun _ _ => if_neg (by omega))⟩,?_⟩
   · intro j hi
@@ -54,14 +53,20 @@ theorem extend (d : Down x (load (Sync.stream p) 0 (8*n+1))) (m : Mode x q) :
   intro j lo
   unfold y
   split
-  · have e : s (0+(8*n+1))=1 := by
+  · have e : s (0+n)=1 := by
       rw [Nat.zero_add]
-      exact ((Sync.delimiter p _).mpr (by omega)).2
+      exact stop
     have a := d (j+2) (by omega)
     rw [shift,show j+2+ -2=j by omega] at a
     exact a.trans ((match_prefix e (j+2) (by omega) (by omega)).trans
-      (tape.prefix s 0 (8*n+2) _ (by omega) (by omega)).symm)
+      (tape.prefix s 0 (n+1) _ (by omega) (by omega)).symm)
   rfl
+
+theorem extend (d : Down x (load (Sync.stream p) 0 (8*n+1))) (m : Mode x q) :
+    ∃ y, Live y (Sync.stream p) 0 q ∧ ∀ j : Int, -810-3232*n≤j → x j=y j := by
+  have b := ((Sync.delimiter p (8*n)).mpr (by omega)).2
+  obtain ⟨y,v,e⟩ := cover b d m
+  exact ⟨y,v,fun _ _ => e _ (by omega)⟩
 
 theorem sample (d : Down x (load (Sync.stream p) 0 (8*n+1))) (m : Mode x q) (u : i≤n) :
     Mode (run x (3232*i)) (eval p q i) := by
@@ -96,14 +101,20 @@ theorem continued (d : Down x (load (Sync.stream p) 0 (8*n+1))) (m : Mode x q)
   rw [g,Sync.exact_time a]
   exact ⟨fun ⟨j,h,u⟩ => ⟨j,by omega,h,u⟩,fun ⟨j,_,h,u⟩ => ⟨j,h,u⟩⟩
 
-def row (p : Program) (q : State) (n : Nat) : Row :=
-  fun j => if j< -2 then load (Sync.stream p) 0 (8*n+1) (j+2) else select (seed 2) q j
+def mount (s : Script) (q : State) (n : Nat) : Row :=
+  fun j => if j< -2 then load s 0 n (j+2) else select (seed 2) q j
 
-theorem ready (p : Program) (q : State) (n : Nat) :
-    Down (row p q n) (load (Sync.stream p) 0 (8*n+1)) ∧ Mode (row p q n) q := by
+theorem mounted (s : Script) (q : State) (n : Nat) :
+    Down (mount s q n) (load s 0 n) ∧ Mode (mount s q n) q := by
   refine ⟨?_,((seed_ready 2).select q).copy (fun _ _ => if_neg (by omega))⟩
   intro j hi
-  rw [shift,row,if_pos (by omega),show j+ -2+2=j by omega]
+  rw [shift,mount,if_pos (by omega),show j+ -2+2=j by omega]
+
+def row (p : Program) (q : State) (n : Nat) := mount (Sync.stream p) q (8*n+1)
+
+theorem ready (p : Program) (q : State) (n : Nat) :
+    Down (row p q n) (load (Sync.stream p) 0 (8*n+1)) ∧ Mode (row p q n) q :=
+  mounted _ _ _
 
 theorem exact_time (p : Program) (q z : State) (n t : Nat) :
     (bell z).fires (run (row p q n) t) ↔

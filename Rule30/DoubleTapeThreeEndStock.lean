@@ -40,46 +40,63 @@ theorem packed (s : Script) (i n : Nat) : Tail (load s i n) n := by
     rw [load,last,card,if_pos (by omega)]
   | succ n ih => exact one (ih (i+1)) (s i)
 
-def start (n : Nat) : Int := -2-↑(spanLeft (8*n+1))
+def cut (n : Nat) : Int := -2-↑(spanLeft n)
 
 def west : Period := ⟨List.ofFn (fun i : Fin 101 => stock 0 (-77-i.val)),by rw [List.length_ofFn];decide⟩
 
-theorem left (p : Program) (q : State) {j : Int} (lo : j<start n) :
-    west.read (start n-j-1).toNat=row p q n j := by
-  rw [row,if_pos (by unfold start at lo;omega),packed _ _ _ _ (by unfold start at lo;omega),
+theorem lower_stock (p : Script) (q : State) {j : Int} (lo : j<cut n) :
+    west.read (cut n-j-1).toNat=mount p q n j := by
+  rw [mount,if_pos (by unfold cut at lo;omega),packed _ _ _ _ (by unfold cut at lo;omega),
     Period.read]
   simp only [west,List.length_ofFn,List.get_eq_getElem,List.getElem_ofFn,stock]
   apply bit.same
-  unfold start spanLeft at *
+  unfold cut spanLeft at *
   omega
 
-theorem right (p : Program) (q : State) (n : Nat) {j : Int} (hi : 22≤j) :
-    row p q n j=false := by
-  have h := input.blank (Sync.stream p) q j hi
+theorem upper_stock (p : Script) (q : State) (n : Nat) {j : Int} (hi : 22≤j) :
+    mount p q n j=false := by
+  have h := input.blank p q j hi
   rw [input,if_neg (by omega)] at h
-  rwa [row,if_neg (by omega)]
+  rwa [mount,if_neg (by omega)]
 
-@[irreducible] def patchSize (n : Nat) := spanLeft (8*n+1)+24
+@[irreducible] def rawSize (n : Nat) := spanLeft n+24
 
-def encoder (f : List Bool → Program) (a : List Bool → State) (b : List Bool → Nat) :
+def rawEncoder (f : List Bool → Script) (a : List Bool → State) (b : List Bool → Nat) :
     Encoding where
   left := west
   right := ⟨[false],by decide⟩
-  start w := start (b w)
-  data w := List.ofFn fun i : Fin (patchSize (b w)) =>
-    row (f w) (a w) (b w) (start (b w)+i.val)
+  start w := cut (b w)
+  data w := List.ofFn fun i : Fin (rawSize (b w)) =>
+    mount (f w) (a w) (b w) (cut (b w)+i.val)
 
-theorem physical (f : List Bool → Program) (a : List Bool → State) (b : List Bool → Nat)
+theorem rawPhysical (f : List Bool → Script) (a : List Bool → State) (b : List Bool → Nat)
     (w : List Bool) :
-    (encoder f a b).row w=row (f w) (a w) (b w) := by
+    (rawEncoder f a b).row w=mount (f w) (a w) (b w) := by
   funext j
-  simp only [Encoding.row,encoder,List.length_ofFn]
+  simp only [Encoding.row,rawEncoder,List.length_ofFn]
   split
-  · exact left _ _ (by assumption)
+  · exact lower_stock _ _ (by assumption)
   split
   · simp only [List.get_eq_getElem,List.getElem_ofFn]
     congr 1;omega
-  rw [right _ _ _ (by unfold start patchSize at *;omega)]
+  rw [upper_stock _ _ _ (by unfold cut rawSize at *;omega)]
   simp [Period.read]
+
+def start (n : Nat) := cut (8*n+1)
+
+theorem left (p : Program) (q : State) {j : Int} (lo : j<start n) :
+    west.read (start n-j-1).toNat=row p q n j := lower_stock _ _ lo
+
+theorem right (p : Program) (q : State) (n : Nat) {j : Int} (hi : 22≤j) :
+    row p q n j=false := upper_stock _ _ _ hi
+
+def patchSize (n : Nat) := rawSize (8*n+1)
+
+def encoder (f : List Bool → Program) (a : List Bool → State) (b : List Bool → Nat) :=
+  rawEncoder (fun w => Sync.stream (f w)) a (fun w => 8*b w+1)
+
+theorem physical (f : List Bool → Program) (a : List Bool → State) (b : List Bool → Nat)
+    (w : List Bool) :
+    (encoder f a b).row w=row (f w) (a w) (b w) := rawPhysical _ _ _ _
 
 end Rule30.Rotor.Front.Pair.Compass.DoubleTape.Three.Finish

@@ -67,8 +67,8 @@ theorem correct (p : Table d) (q : State) (x y : Nat) :
 
 theorem size (p : Table d) (q : State) (x y : Nat) :
     ((code p q).data (input x y)).length=4239+33128*limit d x y := by
-  simp only [code,Finish.encoder,List.length_ofFn,(counts x y).1,(counts x y).2]
-  unfold Finish.patchSize Finish.spanLeft
+  simp only [code,Finish.encoder,Finish.rawEncoder,List.length_ofFn,(counts x y).1,(counts x y).2]
+  unfold Finish.rawSize Finish.spanLeft
   omega
 
 end Rule30.Rotor.Front.Pair.Compass.DoubleTape.Three.Schedule

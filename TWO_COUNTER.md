@@ -151,6 +151,14 @@ After their last state report they stay silent for the entire future.
 to rotate, swap or retain the initial label. [An arithmetic return](DOUBLE_TAPE_THREE_CYCLE.md)
 can also carry the label into a fresh subtraction and return a function
 of its written digit and wrap to the same stationary sites.
+[A fixed detector across bounded-duration arithmetic](DOUBLE_TAPE_THREE_SIGNAL.md)
+checks every tick, including the intervals spent away from the station.
+
+[Paired instructions](DOUBLE_TAPE_THREE_PAIR.md) allow the live label
+to choose X first or Y first. Three physical maps implement all 6561
+dispatch tables using independent copies of the two flags. A change
+to site −2 can select the other order and change halting. Each completed
+pair still updates each register once.
 
 ## Arithmetic and feedback on one orbit
 
@@ -169,6 +177,8 @@ of its written digit and wrap to the same stationary sites.
 * [Independent register heads](DOUBLE_RELAY_SPLIT.md) give the physical
   X and Y zero flags at sites 20 and 19. Strict comparison, XOR and OR
   follow in two ticks. A fixed five-site alarm accepts exactly X < Y.
+  [A second loop](DOUBLE_RELAY_DRIFT.md) uses the remaining X units
+  to write ⌈(X−Y)/2⌉ into Y on the silent arm.
 * [A repeating conditional loop](DOUBLE_RELAY_JOINT.md) reuses both
   written digits on the next command. It accepts X in {0,1} and any
   natural Y. A one-cell change at either write can persist forever.

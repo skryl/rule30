@@ -77,8 +77,9 @@ instructions. Ordinary execution requires no edit.
 A fixed arithmetic instruction has at most two successors
 (`Debit.range`). The other instructions can preserve all three trits.
 Fresh operands come from the common tape. Reusing both unbounded
-post-subtraction quantities and excluding spurious detector hits during
-the arithmetic interval remain open.
+post-subtraction quantities remains open. For any chosen upper bound
+on instruction duration, the [guarded version](DOUBLE_TAPE_THREE_SIGNAL.md)
+excludes spurious detector hits throughout every arithmetic interval.
 
 ## Replay
 

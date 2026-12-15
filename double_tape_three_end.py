@@ -11,9 +11,11 @@ STRIDE = 4141
 WEST = "".join(str(stock(-77-i)) for i in range(101))
 
 
-def lower(program: Sequence[Sequence[int]], backend="auto") -> str:
+def load(keys: Sequence[int], backend="auto") -> str:
     """Splice a finite number of inverse steps into the common period-101 tail."""
-    keys = [k for f in program for k in opcode(f)] + [0]
+    # Key 1 follows the supplied keys and is the last physical command.
+    if any(k not in (0, 1, 2) for k in keys):
+        raise ValueError("expected trit keys")
     tape = "".join(str(stock(i)) for i in range(-76, -28)) + f"{CODE[1]:026b}"[::-1]
     padding = WEST[::-1] * ((STRIDE-PERIOD)//101)
     for k in reversed(keys):
@@ -21,11 +23,18 @@ def lower(program: Sequence[Sequence[int]], backend="auto") -> str:
     return tape
 
 
-def install(program: Sequence[Sequence[int]], q: int, backend="auto") -> Row:
+def lower(program: Sequence[Sequence[int]], backend="auto") -> str:
+    return load([k for f in program for k in opcode(f)] + [0], backend)
+
+
+def mount(data: str, q: int) -> Row:
     if q not in (0, 1, 2):
         raise ValueError("expected a trit")
-    data = lower(program, backend)
     return Row(data + f"{INITIAL[q]:024b}"[::-1], -2-len(data), WEST, "0")
+
+
+def install(program: Sequence[Sequence[int]], q: int, backend="auto") -> Row:
+    return mount(lower(program, backend), q)
 
 
 if __name__ == "__main__":

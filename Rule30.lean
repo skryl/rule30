@@ -248,6 +248,9 @@ import Rule30.DoubleRelaySplitInput
 import Rule30.CompassGrowthCounterRaceInterlockEcho
 import Rule30.TwoRenewal
 import Rule30.TwoSixValveNorResult
+import Rule30.DoubleTapeThreePairEdit
+import Rule30.DoubleTapeThreeSignal
+import Rule30.DoubleRelayDriftResult
 -- End noncyclic research
 
 import Rule30.Cascade
