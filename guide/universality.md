@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 144](https://rule30.computer/rule30-computer.pdf#page=144) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 153](https://rule30.computer/rule30-computer.pdf#page=153) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -406,8 +406,8 @@ a four-rule queue empties or grows forever.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=145).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=147)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=154).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=156)
 would settle the question. These are our current priorities, based on
 which parts of a proof already work together in a single run. Each
 link in the first column opens the Lean results for that approach.

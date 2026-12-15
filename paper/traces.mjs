@@ -518,3 +518,31 @@ for(const state of [0,1])for(const c of [0,1]){
   assert.equal(s.tide.loss,state?0:1+c);
   assert.equal(s.read(67,0,2),String(1-state)+String(state|c));
 }
+
+// Same fifteen detector cells in a real contact and a false positive.
+// All plotted cells are in the known upper cone of the common seed.
+{
+  const src=readFileSync(new URL("../Rule30/WatchHeadCanalDockSeedWord.lean",import.meta.url),"utf8");
+  const bits=BigInt(/^def seed : Nat := (0x[0-9a-f]+)$/m.exec(src)[1]);
+  const diagram=["\\begin{tikzpicture}[x=2.67mm,y=-2.67mm]"];
+  for(const [input,age,site,time,tag,left] of [["10",78,768,7090,6390507,0],["000",586,512,1022,1737451,31]]){
+    diagram.push("\\node[font=\\small\\ttfamily,text=ink] at ("+(left+12)+",-2.3) {"+input+" / tick "+time+"};",
+      "\\fill[navy,rounded corners=2pt] ("+(left-.65)+",-.65) rectangle +(25.1,11.1);");
+    let v=bits;
+    for(let t=0;t<=age+time;t++){
+      const delta=site+6479-t;
+      assert(delta>=0);
+      const s=Number(v>>BigInt(delta)&0xffffffn);
+      if(t>=age)assert.equal((s&32767)===1494,t===age+time);
+      const y=t-age-time+9;
+      if(y>=0)for(let j=0;j<24;j++){
+        const hue=(y===9?(j<15?"d":"p"):"")+((s>>j)&1?"On":"Off");
+        diagram.push("\\fill["+hue[0].toLowerCase()+hue.slice(1)+"] ("+(left+j)+","+y+") rectangle +(.84,.84);");
+      }
+      if(y===9)assert.equal(s>>1,tag);
+      v^=(v>>1n)|(v>>2n);
+    }
+  }
+  diagram.push("\\end{tikzpicture}");
+  out("seedtwo-contact",diagram);
+}

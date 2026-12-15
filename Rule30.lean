@@ -837,3 +837,11 @@ import Rule30.ForwardLoomEscortCode
 import Rule30.CompassQueueFlareSpanCode
 import Rule30.CompassBellApertureSevenTorchControl
 import Rule30.WatchHeadCanalFrontierBounds
+import Rule30.HiddenTileDrumRay
+import Rule30.CompassBellCrestTrainStream
+import Rule30.HiddenTileDrumQueue
+import Rule30.ForwardLoomRigidityEast
+import Rule30.CompassBellApertureSevenTwistControl
+import Rule30.WatchHeadCanalLaneResult
+import Rule30.CompassQueueFlareCoastGenerated
+import Rule30.CompassQueueFlareCoastDrum

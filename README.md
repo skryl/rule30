@@ -44,6 +44,13 @@ general Queue return the [tap geometry](WATCH_HEAD_CANAL_SPEED.md)
 and [fastest packet](WATCH_HEAD_CANAL_FRONTIER.md) constrain how
 quickly a generated bit can affect a fixed detector.
 
+[Span](COMPASS_QUEUE_FLARE_SPAN.md) carries a generated signal
+an arbitrary distance. [Drum](HIDDEN_TILE_DRUM.md) can wait through
+arbitrarily many misses. Their interfaces do not yet fit together.
+The [return-time bound](WATCH_HEAD_CANAL_REVERSE.md) shows why a
+universal alarm using the standard Canal wall needs room for a
+long delay if it depends on the marked tap.
+
 ## Which bits actually cause an alarm?
 
 A cyclic tag program pops one bit, appends the current instruction's
@@ -158,7 +165,7 @@ The guides below follow the same order.
 | [IV. Timing and arithmetic](guide/timing.md) | Use delays to count, test for zero and compare two lengths. | [49](https://rule30.computer/rule30-computer.pdf#page=49) |
 | [V. Growing storage](guide/storage.md) | Recover old records after a reset and watch a growing word trigger a stop signal. | [75](https://rule30.computer/rule30-computer.pdf#page=75) |
 | [VI. Scans and transformations](guide/scans.md) | Add numbers of any width and follow cyclic tag programs. | [113](https://rule30.computer/rule30-computer.pdf#page=113) |
-| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [144](https://rule30.computer/rule30-computer.pdf#page=144) |
+| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [153](https://rule30.computer/rule30-computer.pdf#page=153) |
 
 <a name="what-is-proved"></a>
 
