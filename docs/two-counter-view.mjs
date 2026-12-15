@@ -1,6 +1,7 @@
 import {$,$$,icon,Player,stage,controls} from "./player.mjs";
 import {twoCounter,counterModes,instructions} from "./two-counter-engine.mjs";
 import {beatOps,beatEdits,beatMax} from "./two-counter-beat.mjs";
+import {foldOps,foldEdits,foldMax} from "./two-counter-fold.mjs";
 import {returnEdits,returnMax,returnOps} from "./two-counter-return.mjs";
 import {counterRevision} from "./two-counter-notes.mjs";
 import {proof} from "./research.mjs";
@@ -46,6 +47,47 @@ function returnPanel(s){
       ${s.x<=s.y+1?'<button type="button" class="outline" data-count-example>Load 4, 1</button>':""}</div>`;
 }
 
+function foldDetails(s){
+  const pass=s.writes.map((w,i)=>{
+    const r=s.records[(w.t+2)/13];
+    return seek(w.t,"Write "+(i+1)+" · "+w.sent+" → ("+r.x+", "+r.y+")");
+  });
+  return `<section class="card">
+    <h2>Pass a bit between two counters</h2>
+    <p>Drain Y, adding one to X for every group of four. The last two bits of Y decide whether the next Y starts at zero or one. Now empty X, adding two to Y per unit. Repeat until X is zero after the drain.</p>
+    <div class="jumps">${seek(0,"Start")}${pass.join("")}${seek(s.T,"Read the final label")}${seek(s.end,"Check site 2")}</div>
+    <p>Each write above shows the bit sent and the registers two ticks later. The instruction list reads the actual row every 13 ticks. At tick ${s.T} the row reaches ${s.records.at(-1).pc==="halt"?"HALT":"an infinite loop"}. Site 2 reports with two consecutive lows, ending at tick ${s.end} if the run halts.</p>
+    ${proof("DoubleRelayFoldRead","Fold.trace",counterRevision,73)}
+    ${proof("DoubleRelayFoldLoop","Fold.propagate",counterRevision,49)}
+  </section>
+  <section class="card">
+    <h2>Change a later pass</h2>
+    <p>Try X = 3, Y = 9. The four writes are 1, 0, 0, 1. Flip the second at tick 713. The first write stays put, the others become 1, 1, 0 and the report disappears. Each flip starts a fresh copy. The display shows the cell before the change.</p>
+    <p>With X = 0, the unedited machine halts exactly when Y has an odd number of ones in binary. This is the Thue–Morse sequence. No fixed period works even after discarding a finite beginning.</p>
+    <details><summary>Which values are prepared?</summary><p>The ${s.seed.data.length.toLocaleString("en-US")}-cell patch includes the upper block sizes for each transfer. Each new low bit comes from the preceding pass. The browser accepts 0–9 in each register. The proofs apply to all natural inputs of this fixed program.</p>
+    ${proof("DoubleRelayFoldLoop","Fold.later",counterRevision,92)}
+    ${proof("DoubleRelayFoldInput","Fold.irregular",counterRevision,106)}</details>
+    <a class="source" href="#proof?route=counters">Two-counter proofs →</a>
+  </section>`;
+}
+
+function foldPanel(s){
+  return `<h3>Flip one write</h3><p id="count-sample"></p>
+    <div class="row">${s.writes.map((w,i)=>`<button type="button" class="outline" data-count-edit="${w.name}"
+      aria-label="Flip write ${i+1}, sending ${1-w.sign}" aria-pressed="${w.name===s.edit}">${i+1} · ${w.sent}</button>`).join("")}
+      ${s.flip?'<button type="button" class="count-reset" data-count-edit="none">Reset</button>':""}</div>`;
+}
+
+function foldReport(s,t){
+  beatReport(s,t);
+  const w=s.writes.find(w=>w.t===t),r=s.records.findLast(r=>r.t<=t);
+  if(t<=s.T)$("#count-sample").textContent=w?
+    `Site ${w.j} reads ${w.sign}. ${w.name===s.edit?"Flipped to "+w.sent+".":"Sent unchanged."}`:
+    `Instruction ${r.t/13+1} · ${r.pc} at site ${r.site}. Each button shows the write number and bit sent.`;
+  if(t===s.end)$("#count-sample").textContent=s.loss?
+    "Site 2 missed a high. The last write sent 1.":"The last write sent 0. Site 2 keeps the 11-tick rhythm.";
+}
+
 function beatDetails(s){
   return `<section class="card">
       <h2>Count down to one missing bit</h2>
@@ -87,7 +129,7 @@ function beatReport(s,t){
   $("#count-status").textContent=s.loss===t?"Missing high":t===s.end?"Silent forever":"Waiting";
   const edit=Object.values(s.edits).find(([u])=>u===t);
   $("#count-sample").textContent=t===s.end?
-    s.decoded!==null?"Decoded from timing · X = 0, Y = "+s.decoded:
+    s.decoded!=null?"Decoded from timing · X = 0, Y = "+s.decoded:
     s.loss===null?"The 11-tick rhythm continues forever.":"The edited copy reports at tick "+s.loss+".":
     edit?`Site ${edit[1]} reads ${s.cell(t,edit[1])}.${s.flip?.[0]===t?" Flipped on this copy.":""}`:
     t<11?"Collecting the first 11 samples.":`Site 2 reads ${strip[11]}, matching tick ${t-11}.`;
@@ -118,7 +160,8 @@ function report(s,t){
   const sample=s.records.findLast(r=>r.t<=t);
   for(const button of $$("[data-count-record]"))
     button.setAttribute("aria-current",String(+button.dataset.countRecord===sample.t));
-  if(s.mode==="return"||s.mode==="beat")scrollRecords();
+  if(["return","beat","fold"].includes(s.mode))scrollRecords();
+  if(s.mode==="fold")return foldReport(s,t);
   if(s.mode==="beat")return beatReport(s,t);
   if(s.mode==="return")return returnReport(s,t);
   $("#count-sample").textContent=t<s.turn?"The two signals are still forming.":
@@ -133,16 +176,16 @@ function monitor(s){
       <div class="row spread"><h3 id="count-now"></h3><strong id="count-status"></strong></div>
       <div class="row"><div class="count-digits" id="count-window"></div>
         <span>Target <code>${s.pattern}</code></span></div>
-      ${s.mode==="beat"?'<div id="count-strip" aria-label="Last twelve samples at site two"></div>':""}
+      ${s.mode==="beat"||s.mode==="fold"?'<div id="count-strip" aria-label="Last twelve samples at site two"></div>':""}
     </div>
     <div class="count-records">
       <h3>Decoded instructions</h3>
       <div class="count-record minor"><span>Tick</span><span>Label · operation</span><span>X</span><span>Y</span></div>
       <div class="count-list">${s.records.map(r=>`<button type="button" class="count-record" data-count-record="${r.t}" data-count-t="${r.t}">
-        <span>${r.t}</span><span>${r.pc} · ${s.mode==="return"?returnOps[r.pc]:s.mode==="beat"?beatOps[r.pc]:instructions[r.pc]}</span><span>${r.x}</span><span>${r.y}</span></button>`).join("")}</div>
+        <span>${r.t}</span><span>${r.pc} · ${s.mode==="fold"?foldOps[r.pc]:s.mode==="return"?returnOps[r.pc]:s.mode==="beat"?beatOps[r.pc]:instructions[r.pc]}</span><span>${r.x}</span><span>${r.y}</span></button>`).join("")}</div>
     </div>
     <div class="count-compare">
-      ${s.mode==="beat"?beatPanel(s):s.mode==="return"?returnPanel(s):`<h3>${s.edit==="none"?"Ordinary run":"Edited copy"} · tick ${s.turn}</h3>
+      ${s.mode==="fold"?foldPanel(s):s.mode==="beat"?beatPanel(s):s.mode==="return"?returnPanel(s):`<h3>${s.edit==="none"?"Ordinary run":"Edited copy"} · tick ${s.turn}</h3>
       <p id="count-sample"></p>
       <div class="row">${edit("x","X exit")}
         ${s.mode==="joint"?edit("y","Y flag"):""}
@@ -151,6 +194,7 @@ function monitor(s){
 }
 
 function details(s){
+  if(s.mode==="fold")return foldDetails(s);
   if(s.mode==="beat")return beatDetails(s);
   if(s.mode==="return")return returnDetails(s);
   const joint=s.mode==="joint",file="TwoSixValve"+(joint?"Joint":"Fixed");
@@ -179,12 +223,13 @@ function details(s){
 
 export function counterView({main,params,share,navTo,shareButton,intro}){
   const mode=Object.hasOwn(counterModes,params.get("mode"))?params.get("mode"):"joint";
-  const long=mode=>mode==="return"||mode==="beat";
-  const max=mode=>mode==="beat"?beatMax:mode==="return"?returnMax:65535;
+  const long=mode=>["return","beat","fold"].includes(mode);
+  const speed=mode=>mode==="fold"?2400:long(mode)?128:4;
+  const max=mode=>mode==="fold"?foldMax:mode==="beat"?beatMax:mode==="return"?returnMax:65535;
   const fit=(mode,v,f)=>v<=max(mode)?v:f;
-  const x=fit(mode,integer(params.get("x"),mode==="beat"?0:long(mode)?4:3),4);
-  const y=fit(mode,integer(params.get("y"),mode==="beat"?2:long(mode)?1:0),1);
-  const options=mode==="beat"?beatEdits:long(mode)?returnEdits(x,y):mode==="joint"?["x","y","xy"]:["x"];
+  const x=fit(mode,integer(params.get("x"),mode==="fold"?3:mode==="beat"?0:long(mode)?4:3),4);
+  const y=fit(mode,integer(params.get("y"),mode==="fold"?9:mode==="beat"?2:long(mode)?1:0),1);
+  const options=mode==="fold"?foldEdits(x,y):mode==="beat"?beatEdits:long(mode)?returnEdits(x,y):mode==="joint"?["x","y","xy"]:["x"];
   let s=twoCounter(mode,x,y,
     options.includes(params.get("edit"))?params.get("edit"):"none");
   const field=(label,value)=>`<label>${label} <input type="number" id="count-${label.toLowerCase()}" inputmode="numeric"
@@ -201,7 +246,7 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
       ${controls("instruction")}
     </section>
     <div class="columns count-lessons">${details(s)}</div>`;
-  const player=new Player(s,report,long(mode)?128:4);
+  const player=new Player(s,report,speed(mode));
   const link=()=>navTo("circuits",{demo:"counters",mode:s.mode,x:s.x,y:s.y,edit:s.edit,t:player.tick});
   const load=(next,t)=>{
     player.pause();
@@ -211,7 +256,7 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
       field.max=max(s.mode);
       field.value=s[key];
     }
-    player.tps=long(s.mode)?128:4;
+    player.tps=speed(s.mode);
     $(".count-bench .monitor").innerHTML=monitor(s);
     $(".count-lessons").innerHTML=details(s);
     player.load(s,t);
@@ -235,7 +280,7 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
     const k=button.dataset.countEdit;
     if(long(s.mode)){
       const focus=k==="none"?s.edit:k;
-      const t=s.mode==="beat"?s.edits[focus][0]:focus==="transfer"?s.transfer:s.drain;
+      const t=s.edits?s.edits[focus][0]:focus==="transfer"?s.transfer:s.drain;
       load(twoCounter(s.mode,s.x,s.y,s.edit===k?"none":k),t);
       $("[data-count-edit="+focus+"]").focus({preventScroll:true});
       return;

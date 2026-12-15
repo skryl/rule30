@@ -16,6 +16,7 @@ A halting source state may incur a finite reporting delay.
 [try the earlier detector](https://rule30.computer/#circuits?demo=counters&mode=early&x=13&y=0&t=7),
 [run all three transfer loops](https://rule30.computer/#circuits?demo=counters&mode=return&x=4&y=1&t=768),
 [read the missing high](https://rule30.computer/#circuits?demo=counters&mode=beat&x=0&y=2&t=512),
+[reverse the second write](https://rule30.computer/#circuits?demo=counters&mode=fold&x=3&y=9&edit=w1&t=713),
 or [browse the checked results](https://rule30.computer/#proof?route=counters).
 
 ## Two independent input halves and one fixed detector
@@ -193,6 +194,13 @@ The operation stream is supplied separately from the live state.
 tick on programs of arbitrary length with up to 81 commands per pass.
 [Repeated tests](DOUBLE_TAPE_QUAD_WATCH.md) can instead mark an input
 state at each of an infinite sequence of four-state table transitions.
+
+[Three debits per literal](DOUBLE_TAPE_QUAD_ARITHMETIC.md) can
+request min(X,3) debits from Y, with both inputs supplied as
+arbitrarily many bytes. [A test at every byte](DOUBLE_TAPE_QUAD_GATE.md)
+also gives the complete stream of reports. For X = 2 and Y = 1
+one changed X write can suppress all subsequent reports, even
+when the chosen digit is in a higher padding byte.
 
 [A fifth state](DOUBLE_TAPE_PENT.md) allows all five packet values
 to survive a return. All 3125 maps on five values fit one pass.

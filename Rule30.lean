@@ -299,6 +299,8 @@ import Rule30.DoubleTapeQuadWatchPeriod
 import Rule30.DoubleRelayFoldLocal
 import Rule30.DoubleTapePent
 import Rule30.DoubleTapePentReportCode
+import Rule30.DoubleTapeQuadCode
+import Rule30.DoubleTapeQuadGateEdit
 -- End noncyclic research
 
 import Rule30.Cascade

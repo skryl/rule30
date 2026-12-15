@@ -2,6 +2,7 @@
 // samples and alarm dates come from cells of the same Rule 30 cone.
 import {evolve,row} from "./engine.mjs";
 import {beatCounter} from "./two-counter-beat.mjs";
+import {foldCounter} from "./two-counter-fold.mjs";
 import {returnCounter} from "./two-counter-return.mjs";
 
 export const counterModes={
@@ -9,6 +10,7 @@ export const counterModes={
   early:"A seven-tick halt",
   return:"Three loops and a live transfer",
   beat:"The missing beat at site 2",
+  fold:"Repeated X and Y transfers",
 };
 export const instructions=["DEC X","DEC Y","DEC X","INC X","HALT","INC Y"];
 
@@ -62,6 +64,7 @@ function decode(sim,spec,[t,loX,loY,labels]){
 
 export function twoCounter(mode="joint",x=3,y=0,edit="none"){
   if(mode==="beat")return beatCounter(x,y,edit);
+  if(mode==="fold")return foldCounter(x,y,edit);
   if(mode==="return")return returnCounter(x,y,edit);
   if(!Object.hasOwn(counterModes,mode))throw new Error("Unknown counter layout");
   if(![x,y].every(n=>Number.isInteger(n)&&n>=0&&n<=65535))throw new Error("Use counters from 0 to 65535");

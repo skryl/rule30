@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),18);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,285);
+    assert.equal(count,286);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -211,6 +211,16 @@ async function run() {
     await shareFeedback({demo:"counters",mode:"beat",x:"0",y:"2",edit:"pin",t:"512"});
     await click('[data-count-edit=none]');await time(16);
     await action("next");await time(17);
+    await page.selectOption("#count-mode","fold");
+    await page.fill("#count-x","3");await page.fill("#count-y","9");
+    await click("#count-input button");await time(0);await at("#end","21049");
+    await click('[data-count-edit=w1]');await time(713);
+    await at("#count-sample","Site 10251 reads 0. Flipped to 1.");
+    await action("next");await time(715);
+    await setTick(21049);await at("#count-status","Silent forever");
+    await shareFeedback({demo:"counters",mode:"fold",x:"3",y:"9",edit:"w1",t:"21049"});
+    await click('[data-count-edit=none]');await time(713);
+    await setTick(21049);await at("#count-status","Missing high");
     await page.selectOption("#count-mode","joint");await time(10);
     assert.equal(await page.getAttribute("#count-x","max"),"65535");
     await click('.circuit-tabs a[href$="demo=moving"]');
@@ -864,6 +874,8 @@ async function run() {
       "circuits?demo=counters&mode=return&x=6&y=5&edit=drain&t=2832",
       "circuits?demo=counters&mode=beat&x=0&y=2&t=512",
       "circuits?demo=counters&mode=beat&x=31&y=31&edit=sign&t=43",
+      "circuits?demo=counters&mode=fold&x=3&y=9&edit=w1&t=713",
+      "circuits?demo=counters&mode=fold&x=9&y=9&edit=w4&t=41212",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
       "circuits?demo=growth&mode=twowrites&t=64",

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {twoCounter} from "../docs/two-counter-engine.mjs";
+import {createHash} from "node:crypto";
+import {foldEdits,foldOps} from "../docs/two-counter-fold.mjs";
 import {recoverY} from "../docs/two-counter-beat.mjs";
 import {counterGroups} from "../docs/two-counter-notes.mjs";
 
@@ -129,4 +131,61 @@ assert.throws(()=>twoCounter("beat",0,32));
 assert.throws(()=>twoCounter("beat",0,0,"transfer"));
 for(const t of [0,160,314,511,513])assert.throws(()=>recoverY(t));
 assert.equal(recoverY(512),2);
-console.log("Four two-counter circuits, source instructions, diagnostic edits and linked proof examples passed");
+// Compare the full initial patch and continuous measurement with reference
+// hashes from double_relay_fold.install and replay(...,extra=0).
+const digest=s=>createHash("sha256").update(s).digest("hex").slice(0,18);
+for(const [x,y,edit,seed,column,signs] of [
+  [0,1,"none","4e2aef92bafeeb10ab","596db7f074d40068a6","1"],
+  [3,9,"none","e4355f0d2518398c72","56d163b1d33d3a87d8","1001"],
+  [3,9,"w1","e4355f0d2518398c72","fa24689c42a5bd902e","1110"],
+  [9,9,"none","12c929954b713bd1b4","8d8cbec49e0c7cdbeb","10110"],
+  [9,9,"w1","12c929954b713bd1b4","c77216378fc9fe4d63","11001"],
+]){
+  const s=twoCounter("fold",x,y,edit);
+  assert.equal(digest(s.seed.data),seed);
+  assert.equal(digest(s.column),column);
+  assert.equal(s.writes.map(w=>w.sent).join(""),signs);
+}
+const parity=n=>n.toString(2).split("1").length%2===0;
+const seen=new Set();
+for(const [x,y] of [...Array.from({length:10},(_,i)=>[0,i]),[2,0],[1,2],[3,9]]){
+  let baseline;
+  for(const edit of foldEdits(x,y)){
+    const s=twoCounter("fold",x,y,edit);
+    if(edit==="none")baseline=s;
+    const accept=(parity(x+(y>>2))!==parity(y%4))!==(edit!=="none");
+    assert.equal(s.loss,accept?s.end:null);
+    assert.equal(s.spatial,accept?s.end-1:null);
+    assert.equal(s.records.at(-1).pc,accept?"halt":"spin");
+    assert.equal(s.seed.data,baseline.seed.data);
+    assert.deepEqual(s.checkpoints,[...new Set(s.checkpoints)].sort((a,b)=>a-b));
+    for(const [i,w] of s.writes.entries()){
+      const changed=s.flip&&w.t>=s.flip[0];
+      assert.equal(w.sent,baseline.writes[i].sent^Number(!!changed));
+      assert.equal(w.sign,s.cell(w.t,w.j));
+      assert.equal(w.sent,s.cell(w.t+2,w.j-2));
+      assert.equal(s.records[(w.t+2)/13].y,w.sent);
+    }
+    for(const [i,r] of s.records.entries()){
+      assert.equal(r.t,13*i);
+      seen.add(r.pc);
+      const next=s.records[i+1];
+      if(!next)continue;
+      const op=foldOps[r.pc];
+      const after=(v,k)=>op==="INC "+k?v+1:op==="DEC "+k?Math.max(0,v-1):v;
+      assert.equal(next.x,after(r.x,"X"));
+      assert.equal(next.y,after(r.y,"Y")^Number(s.flip?.[0]===r.t+11));
+    }
+    for(const t of [0,13,s.end-1,s.end,...s.checkpoints].reverse()){
+      assert.equal(s.cell(t,2),Number(s.column[t]));
+      if(!t)continue;
+      const j=s.center(t);
+      const [a,b,c]=[j-1,j,j+1].map(k=>s.cell(t-1,k)^Number(s.flips.get(t-1)===k));
+      assert.equal(s.cell(t,j),a^(b|c));
+    }
+  }
+}
+assert.deepEqual([...seen].sort(),Object.keys(foldOps).sort());
+assert.throws(()=>twoCounter("fold",10,0));
+assert.throws(()=>twoCounter("fold",0,0,"w1"));
+console.log("Five two-counter circuits, source instructions, diagnostic edits and linked proof examples passed");

@@ -4586,6 +4586,19 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Report.output
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Report.linear
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Arithmetic.Job.sensitive
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Arithmetic.Job.suppress
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Arithmetic.Bytes.values
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Arithmetic.Bytes.exact_time
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Arithmetic.Bytes.all_edits
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Arithmetic.Bytes.pin
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Gate.watch
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Gate.recurrent
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Gate.pulses
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Gate.edited
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
