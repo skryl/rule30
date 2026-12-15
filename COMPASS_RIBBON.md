@@ -1,97 +1,94 @@
-# A raw remote Toffoli and its next target
+# Checking binary edge measurements with forward positions
 
-At tick 202 the initial cells at 0, 1 and 184 reappear at 202, 203 and
-386 with just the first of these three values updated. In input order
-`C, A, B` the new values are `C XOR (A AND B), A, B`. All three inputs
-are independently chosen ordinary bits. Every site from 2 onward except
-184 is bit `(1+j) mod 101` of `863665196630573900275863889223`, read
-least significant bit first. The entire left exterior is arbitrary.
+Fix a marked program and apply the [Sentinel](COMPASS_SENTINEL.md)
+compiler. The resulting test on binary edge measurements needs only
+forward reads and finite control for this fixed table. There is no
+reconstruction of a large candidate number for comparison, nor a
+counter for the instruction index.
 
-In the long version, at tick 3232 the remote control is at initial site
-2911. The four arbitrary initial cells at −4 through −1 are restored at
-sites 3228 through 3231. For every nonnegative integer r the duration is
-`202·16^r`, the remote site is `(9·duration+22)/10`, and the preceding
-`4r` cells are restored. Intervening cells in the carrier may change.
+The inputs to this part of the reader are the two integers s and e
+from [Seal](COMPASS_SEAL.md), presented **least significant bit first**.
+The physical gate bit and the alignment test remain the same.
+Measuring the two absolute edges L and R and supplying
 
-## Using a previous result
+```
+s = (4 − L − R) / 64
+e = floor((R − L − 8) / 64)
+```
 
-A fixed 18-cell launcher immediately before the remote bit gives a
-stronger interface. Everything beyond that bit can be arbitrary, even
-the wake of a previous calculation. The distance is now
-`57 + 9·(duration−38)/10` with `duration = 808·16^r`. Flip the bed
-cells in the final 18 sites before the remote bit according to the
-low-to-high bits of 38625 for positive control, or 75489 for negative
-control. The target becomes `C XOR (A AND (negative XOR B))`. The
-adjacent control A and the preceding `4r+2` raw cells return intact.
-This version makes no promise about the remote cell after it is read.
+are still external operations. The program is fixed in the reader.
+This differs from Seal's single reader that recovers the program
+from the measured initial index.
 
-For example at duration 808 the remote input is cell 750. On tick 808
-the recovered bits at 806 and 807 stand beside the new value at 808.
-On tick 809, site 807 is the XOR of the first recovered bit with the OR
-of the second and the computed value. Setting the first recovered bit
-to one makes this a NOR. Both layers execute on one orbit.
+## Reading a tape
 
-## Composing the gates
+Each number has six-bit groups. Take its residue modulo 13 in a
+forward pass, adding and subtracting successive groups alternately
+since 64 = −1 modulo 13. Another position skips the initial zero
+groups, advancing the cyclic phase and alternating a sign. The next
+group must be odd. Clear its low bit to undo Bell's increment.
 
-`Train.compile` places an arbitrary finite list of stages left of site
-zero, where the starting input lives. Each stage has a signed launcher,
-a literal side bit and a literal target bit. Each computed target becomes
-the next remote operand. At every stage boundary `Train.compile.execute`
-proves that the moving register has the prefix value and the entire
-unread suffix is physically present in the current row. Both exterior
-half-lines may be arbitrary. With the period-101 bed outside the finite
-patch, `Train.compile.repeat` gives the final answer every common period
-on the same moving ray.
+At every data group d the current residue r gives a proposed bit.
+Residues 1 and 3 mean one, 4 and 10 mean zero, and 0 ends the tape.
+The table's designated phase distinguishes the two choices in each
+pair. Reject other combinations. Update the residue by adding the
+current sign times 63−d modulo 13. The new residue supplies the
+lookahead. Require d to agree exactly with Bell's digit rule on
+the two consecutive symbols and phases.
 
-Each stage length depends only on the number of stages left.
-`Train.compile.toggle` proves that toggling any side or target changes
-only its own initial site. At the common setting with initial input one,
-all side bits one, all targets zero and positive control, the output is
-one. Flipping any single one of these 2n+1 input bits makes the answer
-zero. The two launchers and any periodic spacers remain untouched.
+## Reading the history
 
-The bounds grow extremely quickly. To protect L unread physical cells
-we take `r = floor((L+1)/4)`. Even two full stages use a very large
-duration. This proves a finite cascade with a one-bit running state.
-It supplies no procedure for increasing the number of gates during
-the run or for using unbounded writable memory in one computation.
+The unconsumed suffix is a binary terminal. Write T(u) for the
+terminal containing history u followed by the fixed program. Its
+recurrences are
 
-## Why the data return
+```
+T(0u) = 2T(u) + 14
+T(1u) = 2T(u) + 40
+```
 
-Write ray j at time t for site j+t. In this frame each bit toggles
-by the OR of its two right neighbours. Compare the row with a second
-row differing only by replacement of sites 2 onward by the unmodified
-bed. On the comparison row, rays 1 and above repeat every 101 ticks.
-The period may double at most once per further arbitrary bit toward
-the left. Choose the duration to restore the intended memory strip.
+All terminals are even. At a suffix x = T(u)+c the carry c is
+initially zero and never exceeds 40. For each history bit, check
+the parity of x against c. The next bit is one exactly when x and c
+agree modulo four. Skip one bit of x and replace c by the integer
+quotient of c plus 14 or 40 on division by two.
 
-A single changed bed cell or one of the two short launchers sends a
-right-going signal whose first arrival is at the final update. The
-comparison still holds to the left during all earlier ticks. Just
-before the last update the three consecutive rays at 0, 1 and 2 are
-the complements of C, A and the selected remote control. Rule 30 now
-gives exactly the desired toggle. The launcher verification allows
-every continuation to the right of B.
+A separate position at the start of the same index consumes one
+six-bit zero group per history bit. As soon as this position sees
+an odd group, compare the remaining suffix to the fixed empty
+terminal plus the carry. Thus the number of decoded bits matches
+the address without storing the length.
 
-## Checks
+## Comparing streams
 
-All Lean names below are under `Rule30.Rotor.Front.Pair.Compass.Ribbon`.
+Read the history u then the tape v on one side. Read the initial
+tape then the output selected by a second copy of u on the other
+side. Require equality bit by bit and simultaneous exhaustion.
+Independent positions on the unchanged binary inputs supply all
+repeated streams. At fixed table size each component uses only a
+cyclic phase, a bounded carry or residue, and fixed-size digit and
+appendant buffers.
 
-| File | Result |
-| --- | --- |
-| CompassRibbon | `Signal.fire` gives the controlled write and memory restoration |
-| CompassStockPulse | `single.signal` transports the literal isolated bit |
-| CompassToffoli | `Mounted.toffoli` also retains the remote control |
-| CompassCargo | `Cargo.launch` verifies both 18-site launchers |
-| CompassCable | `Cargo.Wired.fire` permits an arbitrary wake |
-| CompassTrain | `Train.compile.execute` and `Train.compile.final` run every finite stage list |
-| CompassPins | `Train.compile.toggle` and `Train.specimen.essential` verify raw input changes |
-| CompassBand | `Outcome.second`, `Outcome.reuse` and `Train.compile.repeat` verify subsequent operations and repetition |
+The Lean proofs establish exact decoding even on malformed candidate
+indices. [Tail](Rule30/CompassRibbonTail.lean) handles the terminal,
+[Parse](Rule30/CompassRibbonParse.lean) the tape grammar,
+[Shift](Rule30/CompassRibbonShift.lean) the address, and
+[Read](Rule30/CompassRibbonRead.lean) their composition.
+[Rows](Rule30/CompassRibbonRows.lean) gives the equivalence with
+marked reachability at every input. [Residue](Rule30/CompassRibbonResidue.lean)
+supplies the forward modular scan. The formalization uses natural
+numbers for unread suffixes and lists for the emitted streams.
+It does not formalize a separate hardware cost model.
 
-Run `python compass_ribbon.py` for all input triples at the first two
-sizes of each variant. `docs/compass_ribbon.mjs` exports
-`ribbonSeed(c,a,b,mode,memory,wake)` and
-`ribbonLayout(mode,memory.length)`. Modes are `bare`, `positive` and
-`negative`. Memory and wake strings are ordered by increasing site.
-The bare variant requires an empty wake. The layout chooses the first
-of the two tested sizes that can restore the supplied memory.
+The Python reader implements the component streams as generators.
+Replays use the proved periodic representatives for the upper gate
+and the two edge laws. The second tick below is the first accepted
+high on the compiled four-rule example.
+
+```sh
+lake build Rule30.CompassRibbonResidue
+python3 -m unittest discover -s tests -p 'test_compass_ribbon.py'
+python3 compass_ribbon.py 1 3349817324370788507912580200773431674521024752882942598236554345445289889
+```
+
+The test is global. It does not give a finite local halt signal.
