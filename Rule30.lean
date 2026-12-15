@@ -669,3 +669,5 @@ import Rule30.CompassBellCrestSelectorSlot
 import Rule30.WatchHeadCanalForkResult
 import Rule30.WatchHeadCanalDiagonalPeriod
 import Rule30.ForwardLoomLiftLanguage
+import Rule30.CompassBellApertureSevenWellEffect
+import Rule30.CompassBellCrestSelectorNextSwitch
