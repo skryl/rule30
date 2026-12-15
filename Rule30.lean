@@ -1226,6 +1226,10 @@ import Rule30.CompassBellApertureSevenSoundPortSenders
 import Rule30.CompassBellCrestTempoFieldCarryAltoDecision
 import Rule30.HiddenTileIvySummit
 import Rule30.HiddenTileIvyBit
+import Rule30.CopperActual
+import Rule30.CopperGuardGate
+import Rule30.CouplerClock
+import Rule30.MovingLinkRoad
 import Rule30.CompassBellCrestTempoFieldCarryCantoLate
 import Rule30.QuickStopFreeTraceStatus
 import Rule30.ForwardLoomBeaconResult
