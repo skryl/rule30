@@ -47,6 +47,36 @@ private theorem pair (t : Nat) :
   have h := test ⟨t%10,by omega⟩
   simpa only [bit,Nat.mod_mod,show t%10%2 = t%2 by omega] using h
 
+private def periodicRow (t : Nat) : Row := fun j => bit t ((-j % 155).toNat)
+
+private theorem periodic_step (t : Nat) :
+    step (periodicRow t) = periodicRow (t+1) := by
+  funext j
+  let k := ((-(j+1)) % 155).toNat
+  have h := rule t k
+  simp only [step,periodicRow,bit] at h ⊢
+  rw [show ((-(j-1))%155).toNat%155 = (k+2)%155 by unfold k;omega,
+    show ((-j)%155).toNat%155 = (k+1)%155 by unfold k;omega]
+  exact h.symm
+
+/-- A two-sided periodic background genuinely realizes consecutive
+five-gaps forever. The edge hypothesis in the finite-duration bound
+therefore matters. -/
+theorem orbit :
+    ∃ x : Row, (∀ j, x (j+155) = x j) ∧
+      (∀ t, run x t 0 = decide (t%2=1) ∧ run x t (-1) = decide (t%10≠0)) := by
+  have atTime (t : Nat) : run (periodicRow 0) t = periodicRow t := by
+    induction t with
+    | zero => rfl
+    | succ t ih => rw [run,ih,periodic_step]
+  refine ⟨periodicRow 0,?_,?_⟩
+  · intro j
+    unfold periodicRow
+    rw [show (-(j+155))%155=(-j)%155 by omega]
+  intro t
+  rw [atTime]
+  exact pair t
+
 private theorem short_zero (u : Nat) :
     ∃ j, u ≤ j ∧ j < u+7 ∧ bit 0 j = true := by
   have test : ∀ i : Fin 155, (∀ k : Fin 7, bit 0 (i.val+k.val) = false) → False := by
