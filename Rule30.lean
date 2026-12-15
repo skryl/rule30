@@ -423,3 +423,4 @@ import Rule30.MotorRoute
 import Rule30.ForwardEdge
 import Rule30.Quad.GliderGuardReach
 import Rule30.TransitGaugeRelay
+import Rule30.CompassTrestleAlarm

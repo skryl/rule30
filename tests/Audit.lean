@@ -15559,6 +15559,7 @@ audit_batch {
 #print axioms ForwardScout.Patrol.unique
 }
 
+audit_batch {
 #print axioms ForwardScout.schedule
 #print axioms ForwardScout.unique
 #print axioms ForwardScout.same
@@ -15788,3 +15789,56 @@ audit_batch {
 #print axioms Transit.Gauge.Holds.invert
 #print axioms Transit.Gauge.Holds.emit
 #print axioms Transit.Gauge.Holds.transmit
+#print axioms Rotor.Front.Pair.Compass.Trestle.speed
+#print axioms Rotor.Front.Pair.Compass.Trestle.coincide
+#print axioms Rotor.Front.Pair.Compass.Trestle.update
+#print axioms Rotor.Front.Pair.Compass.Trestle.nextTint
+#print axioms Rotor.Front.Pair.Compass.Trestle.nextPeriod
+#print axioms Rotor.Front.Pair.Compass.Trestle.positive
+#print axioms Rotor.Front.Pair.Compass.Trestle.carry
+#print axioms Rotor.Front.Pair.Compass.Trestle.rest
+#print axioms Rotor.Front.Pair.Compass.Trestle.tick
+#print axioms Rotor.Front.Pair.Compass.Trestle.exchange
+#print axioms Rotor.Front.Pair.Compass.Trestle.Seek.unique
+#print axioms Rotor.Front.Pair.Compass.Trestle.seek
+#print axioms Rotor.Front.Pair.Compass.Trestle.Flight.unique
+#print axioms Rotor.Front.Pair.Compass.Trestle.flight
+#print axioms Rotor.Front.Pair.Compass.Trestle.Series.unique
+#print axioms Rotor.Front.Pair.Compass.Trestle.readWindow
+#print axioms Rotor.Front.Pair.Compass.Trestle.endTime
+#print axioms Rotor.Front.Pair.Compass.Trestle.series
+#print axioms Rotor.Front.Pair.Compass.Trestle.Run.unique
+#print axioms Rotor.Front.Pair.Compass.Trestle.record
+#print axioms Rotor.Front.Pair.Compass.Trestle.Step.unique
+}
+
+#print axioms Rotor.Front.Pair.Compass.Trestle.divisor
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.move
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.run
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.advance
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.lift
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.read
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.loadRead
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.survey
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.loadSurvey
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.sound
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.loadSound
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.loading
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.primer
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.prime
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.beat
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.loadBeat
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.rise
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.loadRise
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.write
+#print axioms Rotor.Front.Pair.Compass.Trestle.Armed.emit
+#print axioms Rotor.Front.Pair.Compass.Trestle.preserve
+#print axioms Rotor.Front.Pair.Compass.Trestle.coast
+#print axioms Rotor.Front.Pair.Compass.Trestle.advance
+#print axioms Rotor.Front.Pair.Compass.Trestle.load
+#print axioms Rotor.Front.Pair.Compass.Trestle.starting
+#print axioms Rotor.Front.Pair.Compass.Trestle.sound
+#print axioms Rotor.Front.Pair.Compass.Trestle.complete
+#print axioms Rotor.Front.Pair.Compass.Trestle.correct
+#print axioms Rotor.Front.Pair.Compass.Trestle.ordinary
+#print axioms Rotor.Front.Pair.Compass.Trestle.marked
