@@ -28,6 +28,9 @@ can then drain X and test it at the same fixed detector. Two separate
 one-site interventions select between two hit dates and silence.
 [Simultaneous arrivals](COMPASS_GROWTH_COUNTER_RACE_CANCEL.md)
 can instead cancel. The detector then fires exactly on inequality.
+[A surviving equality marker](COMPASS_GROWTH_COUNTER_RACE_FEEDBACK.md)
+can receive a separate signal from Y. Their joint contact either
+reports halting or restores the marker and starts unbounded transfers.
 
 ## Unbounded halting at a fixed site
 
@@ -105,6 +108,13 @@ requires an infinite input-dependent left tape and a moving sampler.
 counter between rounds and uses it to select among four physical tests.
 
 ## Arithmetic and feedback on one orbit
+
+* [Two instructions per round](TWO_REACH_PAIR.md) carry the actual
+  low bits of both counters through every round for arbitrary tables.
+  The label and high-part tests still use an unbounded input stream.
+* [A nine-tick reader](TWO_FIVE_WRITTEN.md) takes a threshold bit
+  directly from a digit just written. Changing that site changes the
+  next subtraction even though both final borrow bits stay zero.
 
 * [A signed binary register](DOUBLE_RELAY_SIGNED.md) receives an
   increment, hold or decrement from the actual X result. Its digits
@@ -190,6 +200,9 @@ known. A finite transducer puts each new label on the diagonal.
 [On the stored DECY loop](TWO_SIX_VALVE_NATIVE.md), a raw cell three
 ticks after loading selects the first command and affects a later
 joint-zero test.
+[Two successive Y decisions](TWO_SIX_VALVE_NATIVE_NEXT.md) depend on
+three samples by one walker. Editing the first answer can reverse
+the second decision for arbitrarily large Y.
 [A three-way selector](TWO_SIX_VALVE_NATIVE_PRIORITY.md) uses
 the same launch for a first pass that decrements Y, decrements X
 or halts.

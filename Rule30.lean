@@ -215,6 +215,10 @@ import Rule30.DoubleTapeSensorCounter
 import Rule30.TwoReachRegister
 import Rule30.TwoSixValveNativePriorityResult
 import Rule30.TwoExpandTail
+import Rule30.TwoFiveWrittenCausal
+import Rule30.TwoReachPair
+import Rule30.TwoSixValveNativeNextRun
+import Rule30.CompassGrowthCounterRaceFeedbackIntervene
 -- End noncyclic research
 
 import Rule30.Cascade

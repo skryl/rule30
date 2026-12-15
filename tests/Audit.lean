@@ -3075,6 +3075,48 @@ audit_batch {
 #print axioms Two.Expand.Road.physical
 #print axioms Two.Expand.Road.delivered
 }
+
+audit_batch {
+#print axioms Two.Feedback.Five.Written.Loop.periodic
+#print axioms Two.Feedback.Five.Written.Loop.physical
+#print axioms Two.Feedback.Five.Written.Loop.all
+#print axioms Two.Feedback.Five.Written.Loop.Trace.logic
+#print axioms Two.Feedback.Five.Written.Loop.Trace.zero
+#print axioms Two.Feedback.Five.Written.Loop.Trace.measure
+#print axioms Two.Feedback.Five.Written.Loop.intervention.only
+#print axioms Two.Feedback.Five.Written.Loop.Ready.changed
+#print axioms Two.Feedback.Five.Written.Loop.Ready.decoded
+#print axioms Two.Feedback.Five.Written.Loop.Critical.phase
+#print axioms Two.Feedback.Five.Written.Loop.response
+#print axioms Two.Reach.Pair.transition
+#print axioms Two.Reach.Pair.control
+#print axioms Two.Reach.Pair.full
+#print axioms Two.Reach.Pair.finite_read
+#print axioms Two.Reach.Pair.all_steps
+#print axioms Two.Reach.Pair.steer
+#print axioms Two.Reach.Pair.alternate
+#print axioms Two.Reach.Pair.altered_iff
+#print axioms Two.Reach.Pair.Loop.influence
+#print axioms Two.Reach.Pair.Grow.influence
+#print axioms Two.Reach.Pair.Grow.two_sites
+#print axioms Two.Reach.Pair.Grow.both_unbounded
+#print axioms Two.Reach.Pair.Grow.raw_nonperiodic
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.sourceHalts
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.simulation
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.jointly
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.splitFields
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.raw
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.compareRead
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.enter
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.renewed
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.causal
+#print axioms Two.Six.Valve.Native.Next.loaded
+#print axioms Two.Six.Valve.Native.Next.speed
+#print axioms Two.Six.Valve.Native.Next.commands
+#print axioms Two.Six.Valve.Native.Next.equivalent
+#print axioms Two.Six.Valve.Native.Next.records
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
