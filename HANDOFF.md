@@ -1,0 +1,171 @@
+# Rule 30 universality research handoff
+
+Resume [skryl/rule30](https://github.com/skryl/rule30) on `main`.
+The last integrated research revision is [`de89a79`](https://github.com/skryl/rule30/commit/de89a79).
+The [December 15 draft snapshot](https://github.com/skryl/rule30/tree/77162ea/wip/checkpoint)
+is `77162ea`. Use the latest `main` and check for later commits before
+resuming. The six research tracks were paused for this handoff. Of 44 saved
+Lean drafts, 42 compiled individually. Start with the two failures
+listed in the [checkpoint index](wip/checkpoint/README.md).
+
+**Rule 30 universality is open.** Focus all available research agents on
+a **physical local halt signal for cyclic tag computation**. Keep Queue
+as the leading route and Bell as the parallel route. The immediate
+problem is to detect a genuine marked command at an unknown time while
+rejecting every unrelated pulse, including all pulses on infinite
+nonhalting runs.
+
+## What would finish the proof
+
+Use an effective finite patch between fixed periodic backgrounds.
+Run Rule 30 alone with unbounded storage. Prove an invariant relating
+physical configurations to a universal source machine. Cite the
+established source universality theorem and check that its exact halt
+convention matches the compiler. Verify the construction in Lean 4.
+
+A fixed spatial word anywhere, a fixed temporal word at some cell,
+or an exact alarm at a prescribed site is acceptable. Prove occurrence
+if and only if the simulated source halts. The signal must be
+distinguishable on every ordinary tick, including initialization and
+writes. There is no execution deadline. Reading the signal may stop
+the simulator. Never edit the evolving row. Treat single-cell
+interventions as separate diagnostic runs.
+
+A passive observer can help prove the simulation. A counter, a
+steered probe, an externally supplied launch schedule or a relay
+label can still perform essential work. Account for each such resource
+before claiming a physical detector. Write an arXiv preprint only
+after the full proof succeeds.
+
+## Start here
+
+Read [the plan](PROOF_PLAN.md), [the overview](guide/universality.md),
+[Cook's criterion and the recurrence obstruction](COOK.md), and the
+[Queue construction](COMPASS_QUEUE.md). The
+[whitepaper](https://rule30.computer/rule30-computer.pdf#page=144)
+and [public proof index](https://rule30.computer/#proof) cover an
+earlier revision. Use the linked source files below for newer work.
+
+### 1. Queue and the recurring stationary receiver
+
+[Sentry](WATCH_HEAD_SENTRY.md) is the best direct example so far.
+A one-rule copy program on the two one-bit inputs uses the same
+receiver, spacer and backgrounds. Read `01` at sites 0 and 1 every
+tick. On input 1 a generated bit at tick 3,136 affects the receiver
+after 861 cycles and the first alarm occurs at 25,310. On input 0
+the detector is silent forever. No capture time is supplied. The
+input one is itself already marked. This does not cover an arbitrarily
+late first mark.
+
+**First experiment.** Reproduce the two trajectories, then test a
+generated first mark with no earlier marked input. On the one branch
+the first `0110` appears at 17,239 and the receiver returns at 17,260.
+A later `0110` occurs at 24,659. The zero branch also has `0110` at
+22,159. These follow-up timings are numerical. Prove a recurring
+guard that rejects the early and silent-branch pulses and accepts
+a genuine later one. A proposed `10100` test also occurs on both
+branches. Start with the [Sentry notes](wip/checkpoint/sentry/README.md).
+
+[Flare](COMPASS_QUEUE_FLARE.md) transports the first low contact to
+a fixed `0011` at sites −2 through 1. It can wait indefinitely. The
+current sender samples a tap at installation. The bare contact can
+fire at tick 73 on an empty tape. Feed this receiver from a **generated
+and qualified** event on [a modified Queue](COMPASS_QUEUE_SPLICE.md).
+
+### 2. Bell and the launch problem
+
+[Bell](COMPASS_BELL.md) exposes a marked-one gate at genuine launches.
+The same output can occur between commands. [Port](COMPASS_BELL_PORT.md)
+uses one test at every tick, but an external reader chooses its
+address and the tested region can grow. [Shore](COMPASS_BELL_SHORE.md)
+delivers a launch signal to one fixed site if supplied the right
+records. Creating those records may already require knowing the answer.
+
+The [Crest draft](wip/checkpoint/crest/README.md) follows a physical
+pulse to an advancing post. Its `wire` still looks up genuine openings
+from the source execution. Remove that dependency, then account for
+the post, the pulse labels and the credit used to advance the post.
+The [Aperture draft](wip/checkpoint/bell-station/README.md) rules out
+later reports for its simple stationary NOR design with spacing
+T ≥ 10. Reproduce the T = 9, input 34 exception before trying other
+masks.
+
+### 3. What is already general
+
+* [Drain](DRAIN.md) translates every marked cyclic tag program into a
+  binary one that reaches a **unique singleton one** immediately
+  before emptying exactly on a source mark. Unmarked source exhaustion
+  leaves it running silently. [Abacus](COMPASS_ABACUS.md) gives a
+  direct two-counter route. At a genuine opening the power-of-eight
+  signature detects the singleton. Testing every power of eight gives
+  false positives.
+* [One counter](ONE_COUNTER.md) reads every framed Rule 30 row once
+  in a fixed order. [One.exact_signal](Rule30/OneClock.lean) covers
+  every marked table and finite input. It needs one unbounded external
+  counter and potentially arbitrarily wide rows. Use this as a reference
+  for timing and exact comparisons. Local detection remains open.
+* [Loom](FORWARD_LOOM.md) uses one write-once choice per activated
+  relay and three auxiliary signal lines. The physical collision is
+  real. The auxiliary arming already implies the event. Search for
+  actual Rule 30 carriers using the [relay](wip/checkpoint/loom/README.md)
+  and [periodic tile](wip/checkpoint/tiles/README.md) experiments.
+
+For each fixed program the unmodified Queue inputs are different
+starting phases on a common moving orbit. They share all freely
+translated finite words. [Finite memory across moving rows](COOK_MONITOR.md)
+also has a decidable alarm language for a fixed table. Change the
+encoding or use a genuinely different observation geometry. These
+obstructions do not rule out an absolute stationary detector.
+
+## How to resume
+
+Use six parallel tracks if available. Keep one integrator, give each
+agent its own files, and commit verified changes promptly. Direct
+pushes to `main` are authorized for this project. Check for other
+writers before pushing and preserve their work. Keep the center-column
+periodicity question suspended.
+
+| Track | First action |
+| --- | --- |
+| Queue Sentry | Lift the finite guard to arbitrary upper words and explain rejection of the first false contact. |
+| Queue Flare | Drive the station from an evolving Queue tap and check that empty and unmarked histories stay quiet. |
+| Bell Crest | Finish the installation and replace the source schedule with observations of the actual orbit. |
+| Bell Aperture | Find a stationary mask that can see later launches after arbitrary misses. |
+| Loom | Replace the arming and delay signals in the pulse chain with Rule 30 cells. |
+| Periodic tiles | Test hidden-state transmission across intact carriers. Check the full evolution independently. |
+
+Follow [the build guide](guide/build.md). Use Lean 4.19.0 from
+`lean-toolchain`, Python 3.10+, the pinned Z3 package, GCC and OpenMP.
+The native runner selects AVX-512, AVX2 or scalar code. Run from the
+repository root.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+make -j2 all
+make check
+python3 watch_head_sentry.py --diagnostic
+python3 one_counter.py --verify
+python3 forward_loom.py --mark 1 --verify
+```
+
+`make check` includes the Lean build, namespace and individual theorem
+audits, Python tests and independent replays. A previous full pass at
+[`1da2d7d`](https://github.com/skryl/rule30/commit/1da2d7d) covered
+2,105 tests and 17,395 individual Lean dependency reports. The
+[checkpoint instructions](wip/checkpoint/README.md) list the separate
+draft checks. Only import finished modules into `Rule30.lean` and add
+their public results to `tests/Audit.lean` after review. Use no proof
+holes, new axioms or externally supplied computation as a proof. Label
+finite replays, exhaustive finite checks and infinite proofs separately.
+
+Keep the [simulator](https://rule30.computer/), circuits, proof page,
+offline download and paper consistent with verified milestones.
+Navigation stays **Simulator · Instructions · Circuits · Universality**.
+The site lists 211 circuits and its grouped index links 311 selected
+results at `1398808`. The paper is version 4.0. Include the newer
+verified results at the next publication update. Use
+[the publishing guide](paper/README.md), `make site-offline`,
+`make site-browser`, `node tests/offline.cjs`, `make whitepaper` and
+`python3 paper/check_pdf.py` when those artifacts change.

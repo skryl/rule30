@@ -1,5 +1,11 @@
 # Unfinished Rule 30 research
 
+**Latest handoff.** Read the [agent brief](../HANDOFF.md) and
+[cyclic tag halt checkpoint](checkpoint/README.md) for the six
+active research directions, proof status and restart commands.
+
+## Earlier work
+
 The [December checkpoint](https://github.com/skryl/rule30/tree/63fe4bd/wip)
 preserved six research workspaces and a simulator draft. The files still
 under `wip/` are outside the main Lean build. Some searches assume the
