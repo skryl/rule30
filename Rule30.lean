@@ -488,3 +488,6 @@ import Rule30.WatchHeadSieveAppends
 import Rule30.CompassBellApertureSplit
 import Rule30.CompassBellApertureXor
 import Rule30.WatchHeadTwinIndependence
+import Rule30.CompassBellBatchLanguage
+import Rule30.HiddenTileCascadeCode
+import Rule30.HiddenTileAdderCode

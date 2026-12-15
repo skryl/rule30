@@ -61,6 +61,16 @@ also permits any number of prior appends on two prepared tapes of
 each odd length. A [relay](../HIDDEN_TILE_RELAY.md) reads arbitrarily
 many stored bits. It still needs a way to change those bits.
 
+[A list of records](../COMPASS_BELL_BATCH.md) gives a finer time match.
+Each record holds two bit strings. The source counts the ones in each
+field over several generations. Rule 30 compares the low digits with
+a [stationary XOR test](../COMPASS_BELL_XOR.md). On a mismatch the first
+alarm is at tick 100j+1 for a first mark at step j.
+The initial row contains digits of the field weights for every test.
+A separate [half-adder](../HIDDEN_TILE_ADDER.md) physically reuses its
+sum in a later gate. Extending that connection to every comparison
+without loading all the digits in advance remains open.
+
 **Why is halting still open?** One Queue reader can check every tick
 after setup. It reports an empty tape when a timing walker is at
 the origin and the front cells differ from `01`. The walker and

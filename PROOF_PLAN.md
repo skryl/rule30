@@ -77,7 +77,9 @@ A [hidden tile](HIDDEN_TILE.md) also qualifies a launch by a stored
 bit over arbitrary distances. Its lower receiver is calibrated to
 the distance. [A relay](HIDDEN_TILE_RELAY.md) reads successive stored
 bits under any suffix. Its tape is read-only. Seek qualification without
-knowing the contact time.
+knowing the contact time. A [half-adder](HIDDEN_TILE_ADDER.md) now
+feeds its sum into a later interaction with a third label. The circuit
+still has fixed depth.
 
 **Comparing unbounded inputs.** [Shutter](FORWARD_LOOM_SHUTTER.md)
 compares two independently encoded counters. A fixed time word at one
@@ -91,7 +93,9 @@ compares regenerated counts one binary digit at a time. Equal counts
 loop forever. The first physical implementation compares the two
 counts directly. A separate [XOR station](COMPASS_BELL_XOR.md) checks
 any list of literal pairs. It resets on a miss and continues with
-the rest of the program intact. Seek a way to obtain those operands
+the rest of the program intact. On [any list of records](COMPASS_BELL_BATCH.md)
+the fixed pair reports a first mark at step j on tick 100j+1.
+All operand digits are preloaded. Seek a way to obtain these bits
 from each evolving queue in time for the next test.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)

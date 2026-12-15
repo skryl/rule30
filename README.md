@@ -45,6 +45,12 @@ arbitrarily many earlier writes on a prepared family. In
 [Twin](WATCH_HEAD_TWIN.md), two input bits can be arbitrarily far
 apart. A fixed nine-cell alarm reports if either makes a fresh one.
 
+**What happens after a miss?** [Batch](COMPASS_BELL_BATCH.md)
+checks any list of paired bit strings. Each successful equality test
+resets the receiver. The first unequal digit causes a report one
+tick after its comparison. The encoder prepares all operand digits
+in advance.
+
 ## Reading guide
 
 The [whitepaper](https://rule30.computer/rule30-computer.pdf) opens with
