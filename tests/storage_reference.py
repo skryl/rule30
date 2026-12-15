@@ -96,6 +96,24 @@ def expected(mode, word, state):
             return install(428, word)
         n, tape = word.split("/")
         return (common if mode == "qcommon" else install)(int(n), tape)
+    if mode in ("qsum", "qthree"):
+        import compass_queue_flare_twin as twin
+        import compass_queue_flare_three as three
+        bits, ops = word.lower().split("/")
+        circuit, ticks = (twin, 20) if mode == "qsum" else (three, 23)
+        return circuit.row(ops, *map(int, bits), through=ticks+5434*len(ops)+610)
+    if mode == "bglimpse":
+        from compass_bell_crest_ribbon import board
+        tape = word.split("/")[-1]
+        return board("" if tape == "-" else tape)
+    if mode == "bselect":
+        from compass_bell_aperture_seven_feedback import encode
+        n, op, bits = word.lower().split("/")
+        return encode(int(n), *map(int, bits), equal=op == "xnor")
+    if mode == "bpair":
+        from compass_bell_aperture_seven_pair import encode
+        n, gate, _, bits = word.split("/")
+        return encode(int(n), int(gate), *map(int, bits))
     if mode == "bdot":
         from compass_bell_aperture_seven_dot import dot
         n, bit = word.split("/")

@@ -33,6 +33,7 @@ export const groups={
 };
 export const newGroups={
   "Queue and Bell signals":["qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut"],
+  "Live register inputs":["qsum","qthree","bglimpse","bselect","bpair"],
   "Stationary halt tests":["qcanal","qnor","qrearm","bgrow","sparse","qtwin","brelay","qswitch","batch","shutter","qcycle","qfirst","qsieve","bstation","aperture"],
   "Cyclic tag systems":["siren","bell","qcontact","tagqueue","tagmark"],
   "Allocation and width":["tide","walk","slots","reclaim"],
@@ -251,7 +252,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
     $("#c-live").hidden=!s.renew&&!s.listener&&!s.passes&&!rounds.has(s.mode)&&!s.quad&&!s.duet&&!s.writing&&!s.scanner&&!s.minus&&!s.meeting&&!s.digits&&!s.route&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
     $("#c-live").innerHTML=$("#c-live").hidden?"":livePanel(s);
-    $(".bench",main).classList.toggle("long-input",["balances","deck","glider","seam","mxprogram","ribbon","quadops","dfa","duetgates","duetloop","write","scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
+    $(".bench",main).classList.toggle("long-input",["qsum","qthree","bglimpse","bselect","bpair","balances","deck","glider","seam","mxprogram","ribbon","quadops","dfa","duetgates","duetloop","write","scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
     $("#c-scans").hidden=!s.scans;
     $(".clock-tape",main).hidden=!!s.scans||!!s.passes;
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");

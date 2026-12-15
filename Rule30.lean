@@ -577,3 +577,4 @@ import Rule30.CompassBellCrestGlimpseHead
 import Rule30.CompassBellApertureSevenPairCircuit
 import Rule30.WatchHeadCanalDirectLive
 import Rule30.HiddenTileSirenCode
+import Rule30.CompassBellCrestClimbFrame

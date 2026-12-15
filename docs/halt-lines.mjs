@@ -195,3 +195,51 @@ export function growth(p){
   return lesson(sim,p,events,undefined,"Compare the head with both detectors",
     "Queue lengths come from a separate tag interpreter. All highlighted bits come from the Rule 30 orbit.",{first,sign,mark,visits});
 }
+
+// Read the stationary pair on every tick, including between source commands.
+export function glimpse(p){
+  if(!/^(?:17|12)\/(?:[0-9]|1[0-9]|20)\/(?:[01]{1,20}|-)$/.test(p.word))
+    throw Error("Use 17 or 12, /, visit 0 to 20, /, and 1 to 20 bits or −.");
+  const [x,v,raw]=p.word.split("/"),w=blank(raw),k=Number(v);
+  const t0=11+286*k,edit=[t0+(x==="12"?11:0),Number(x)];
+  const end=p.flip?t0+25:286*Math.max(k,w.length+2)+40;
+  const sim=packedOrbit(ribbon(0,w),end,-540,560,changes(p,edit));
+  const first=scan(sim,7,"01");
+  if(first!==null&&first<t0)throw Error("The board reports sooner. Choose visit "+Math.floor(first/286)+" or earlier.");
+  const events=[span(sim,0,7,2,"Start","Watch two adjacent sites",
+    "The fixed detector watches 7 and 8 on every tick. At phase one it sees zero beside the current head. The selected diagnostic changes site "+x+" after sampling.", "Detector")];
+  let tape=w,mark=null;
+  const visits=[];
+  const pop=word=>{tape=tape.slice(1)+(tape.startsWith("1")?word:"");};
+  for(let i=0;11+286*i+15<=end;i++){
+    const t=11+286*i,tick=t+15;
+    pop("1");
+    const head=tape[0]||"0",detail=tape?"Tape "+tape.slice(0,12)+(tape.length>12?"…":"")+". ":"The queue has drained. ";
+    const altered=!!p.flip&&i===k;
+    visits.push(head);
+    check(sim.read(t,17,1)===head);
+    if(head==="1")mark=3*i+1;
+    const mid=sim.read(t+11,12,1),pair=sim.read(tick,7,2);
+    check(mid===String((1-Number(head))^Number(altered&&x==="17")));
+    check(pair==="0"+(Number(head)^Number(altered)));
+    if(i<=k||head==="1"){
+      events.push(span(sim,t,17,1,"Head","Visit "+i+" · site 17",
+        detail+"The first tap carries "+head+"."+(altered&&x==="17"?" The diagnostic now reverses this bit.":""),"Head bit"));
+      events.push(span(sim,t+11,12,1,"Invert","Eleven ticks later",
+        "Site 12 is the complement of the transmitted bit."+(altered&&x==="12"?" The diagnostic now reverses this bit.":""),"Complement"));
+      events.push(span(sim,tick,7,2,pair==="01"?"Alarm":"Miss",pair==="01"?"First 01 at sites 7 and 8":"No report on this visit",
+        "The pair now reads "+pair+". "+(altered?"The edit exchanged the outcomes at this visit.":"Site 8 shows the head at command "+(3*i+1)+"."),"Detector"));
+    }
+    if(pair==="01"||altered)break;
+    pop("1");pop("01");
+  }
+  check(first===(events.at(-1).id==="Alarm"?events.at(-1).tick:null));
+  if(first===null)events.push(span(sim,end,7,2,"Quiet",p.flip?"The comparison window closes":"Silent for every tick",
+    p.flip?"The edit prevents this hit. This short diagnostic makes no claim about later visits.":
+    "The proof rules out every future 01 on this ordinary run.","Detector"));
+  const result=lesson(sim,p,events,edit,"A head reaches the alarm in fifteen ticks",
+    "The labels follow a separate cyclic tag interpreter. The three readings come directly from Rule 30. The input was arranged for this one program.",
+    {first,visits,mark});
+  result.comparison=t0+15;
+  return result;
+}
