@@ -1,7 +1,8 @@
 import Rule30.CompassBellCrestRelay
 
 /-! Two exact ten-bit wave profiles alternate on every 13-site
-passage. Both tolerate arbitrary extensions to the east. -/
+passage. A transient third word joins the second profile after five ticks.
+All tolerate arbitrary extensions to the east. -/
 namespace Rule30.Rotor.Front.Pair.Compass.Queue.Flare.Cut
 open Center.Reverse (word)
 
@@ -12,11 +13,11 @@ def PulseAt (x : Row) (a : Int) (b : Bool) :=
 
 private def fronts (b : Bool) (t : Nat) : List Nat :=
   (if b then
-    [[800],
-    [496],
-    [49],
-    [90, 602],
-    [406, 918],
+    [[800, 544],
+    [496, 880],
+    [49, 561],
+    [90, 602, 858],
+    [406, 918, 662],
     [242, 754],
     [60, 572],
     [71, 583, 839],
@@ -112,14 +113,12 @@ private theorem valid : ∀ b : Bool, ∀ t : Fin 26,
 
 variable {x : Row} {a : Int} {b : Bool}
 
-private theorem stage (h : PulseAt x a b) (t : Nat) (l : t≤26) :
+private theorem stage (h : Base x a 47 ∧ word x a 10 ∈ fronts b 0) (t : Nat) (l : t≤26) :
     Keeps (run x t) (center a t) (Flare.phase t) (fronts b t) := by
   induction t with
   | zero =>
     rw [run,show center a 0=a by simp [center]]
-    refine ⟨h.1,?_⟩
-    rw [h.2]
-    cases b <;> decide +kernel
+    exact h
   | succ t ih =>
     have u := next (ih (by omega)) (valid b ⟨t,by omega⟩)
     have d : center a t-back (decide (t%2=1))=center a (t+1) := by
@@ -131,12 +130,20 @@ private theorem stage (h : PulseAt x a b) (t : Nat) (l : t≤26) :
     rw [run,←d,←p]
     exact u
 
-theorem PulseAt.travel (h : PulseAt x a b) :
+theorem travelFrom (h : Base x a 47)
+    (g : word x a 10=profile b ∨ (b=true ∧ word x a 10=544)) :
     PulseAt (run x 26) (a-13) (!b) := by
-  have v := stage h 26 (by decide)
+  have e : word x a 10 ∈ fronts b 0 := by
+    rcases g with u|⟨rfl,u⟩ <;> rw [u]
+    · cases b <;> decide +kernel
+    decide +kernel
+  have v := stage (b:=b) ⟨h,e⟩ 26 (by decide)
   rw [show center a 26=a-13 by unfold center;omega] at v
   have s : ∀ b : Bool,fronts b 26=[profile (!b)] := by decide +kernel
   exact ⟨v.1.phase (by decide),List.mem_singleton.mp (by rw [←s];exact v.2)⟩
+
+theorem PulseAt.travel (h : PulseAt x a b) :
+    PulseAt (run x 26) (a-13) (!b) := travelFrom h.1 (.inl h.2)
 
 theorem PulseAt.flight (h : PulseAt x a b) (k : Nat) :
     PulseAt (run x (26*k)) (a-13*↑k) (b ^^ decide (k%2=1)) := by

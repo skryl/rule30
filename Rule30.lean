@@ -697,3 +697,4 @@ import Rule30.CompassBellCrestPivotPortRoute
 import Rule30.HiddenTileBirchAgain
 import Rule30.CompassBellApertureSevenFlare
 import Rule30.ForwardLoomStrikeApproach
+import Rule30.CompassQueueFlarePanelRange

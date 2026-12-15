@@ -31745,3 +31745,49 @@ audit_batch {
 #print axioms SparseTag.Strike.neighborOnly
 #print axioms SparseTag.Strike.nonregular
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.initial
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.localized
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.functional
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.immediate
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.empty
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.accounting
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.symbols
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.generated
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.exact
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.certificate
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.clean
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.Cell.armed
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.Cell.profile
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.Cell.onset
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.Cell.report
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.Cell.arrive
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.lower
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.tail
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.upper
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.encoded
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.budget
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.intact
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.selected
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.ready
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.called
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.fired
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.sent
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.silent
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.generatedHit
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.grandchild
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.range
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.cycle
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.schedule
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.atPin
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.quiet
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.noEarlier
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.signal
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.readAt
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.edited
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.hit
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.miss
+#print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Panel.unique
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Cut.travelFrom
+}
