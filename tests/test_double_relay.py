@@ -8,7 +8,8 @@ from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED
                           choice_current, choice_decode, choice_indexed, choice_install,
                           choice_position, choice_replay, command, decode,
                           family_decode, family_install, family_replay,
-                          family_state, family_trial, identify, install,
+                          family_state, family_trial, ferry_current, ferry_install,
+                          ferry_replay, identify, install,
                           pair_decode, pair_install, pair_replay, pair_state,
                           pair_trial, replay, state, steer_command, steer_decode,
                           steer_install, steer_replay, steer_state, steer_trial, trial)
@@ -484,3 +485,97 @@ class DoubleRelayTest(TestCase):
         for invalid in (Row("000"), Row("11"), Row("11", right="1"), choice_install(1, 2)):
             with self.assertRaises(ValueError):
                 choice_current(invalid)
+
+    def check_ferry(self, x, y, g, trace, reverse=None):
+        # A separate literal two-counter interpreter. The intervention
+        # changes only the selected label on an equal-amount pay row.
+        table = {
+            "firstX": (0, "secondX+", "secondX0"), "firstY": (1, "secondY+", "secondY0"),
+            "secondX+": (1, "firstY", "payY"), "secondY+": (0, "firstX", "payX"),
+            "secondX0": (1, "payX", "stop"), "secondY0": (0, "payY", "sink"),
+            "payX": (0, "moveX"), "payY": (1, "moveY"),
+            "moveX": (1, "payX", "stop"), "moveY": (0, "payY", "sink"),
+        }
+        registers, label = [x, y], "first"+"XY"[g]
+        for visit in trace.visits:
+            if visit.tick == reverse:
+                self.assertEqual(registers[0], registers[1])
+                label = {"payX": "payY", "payY": "payX"}[label]
+            self.assertEqual(visit[1:], (label, *registers))
+            if label in ("stop", "sink"):
+                self.assertEqual(visit, trace.visits[-1])
+                break
+            reg, *targets = table[label]
+            if len(targets) == 1:
+                registers[reg] += 1
+                label = targets[0]
+            elif registers[reg]:
+                registers[reg] -= 1
+                label = targets[0]
+            else:
+                label = targets[1]
+        self.assertIn(label, ("stop", "sink"))
+        self.assertEqual(trace.visits[-1].tick, 1040*max(x, y)+8)
+        self.assertEqual(sum(registers), abs(x-y))
+        self.assertEqual(len(trace.hits), int(label == "stop"))
+
+    def test_ferry_all_instructions(self):
+        for (x, y), g in product(((0, 0), (1, 1), (0, 1), (1, 0), (2, 4), (4, 2)), (0, 1)):
+            row = ferry_install(x, y, g)
+            m = -row.start//66
+            self.assertEqual(m, 176*(x+y)+12)
+            self.assertEqual(len(row.data), 84*m+139)
+            other = ferry_install(x, y, 1-g)
+            self.assertEqual(row.data[:72*m], other.data[:72*m])
+            self.assertEqual(row.data[72*m+102:], other.data[72*m+102:])
+            trace = ferry_replay(row)
+            self.check_ferry(x, y, g, trace)
+            self.assertEqual(trace.hits, (13*m+4,) if x < y or (x == y and g == x % 2) else ())
+        row = ferry_install(0, 1)
+        self.assertEqual(ferry_replay(row), ferry_replay(row, backend="python"))
+
+    def test_ferry_balanced_redirect(self):
+        for x, y, g in ((0, 3, 1), (4, 1, 0), (1, 6, 0)):
+            row = ferry_install(x, y, g)
+            m = -row.start//66
+            q = (abs(x-y)-1)//2
+            k = min(x, y)+q
+            t, i = 1040*k+524, 6*m-480*k-168
+            plain, alternate = ferry_replay(row), ferry_replay(row, k)
+            self.check_ferry(x, y, g, plain)
+            self.check_ferry(x, y, g, alternate, t)
+            self.assertEqual(sorted(plain.hits+alternate.hits), [13*m+4])
+            for a, b in zip(plain.visits, alternate.visits, strict=True):
+                if a.tick < t:
+                    self.assertEqual(a, b)
+                else:
+                    self.assertNotEqual(a.label, b.label)
+                    self.assertEqual((a.x, a.y), (b.y, b.x))
+                    if a.tick == t:
+                        self.assertEqual((a.x, a.y), (q, q))
+            # Independently sample the literal single-cell experiment.
+            # The crop starts and ends at fixed absolute coordinates.
+            bound = 18*m+138+1040*max(x, y)+8
+            ticks = [t, t+1, t+515, t+516, 1040*max(x, y)+8]
+            windows = [(u, -bound, 2*bound+1) for u in ticks]
+            _, normal = sample(row, windows)
+            _, changed = sample(row, windows, flip=(t, i))
+            # sample reports tick t immediately before its edit.
+            self.assertEqual(normal[0], changed[0])
+            j = i+bound
+            raw = changed[0]
+            changed[0] = raw[:j]+str(1-int(raw[j]))+raw[j+1:]
+            _, (after,) = sample(Row(changed[0], -bound), [(1, 1-bound, 2*bound-1)])
+            self.assertEqual(after, changed[1][1:-1])
+            for trace, data in ((plain, normal), (alternate, changed)):
+                expected = {v.tick: v[1:] for v in trace.visits}
+                for u, raw in zip(ticks, data):
+                    self.assertEqual(ferry_current(Row(raw, -bound)), expected.get(u))
+
+    def test_ferry_invalid(self):
+        for args in ((-1, 0), (0, -1), (1, 1, 2)):
+            with self.assertRaises(ValueError):
+                ferry_install(*args)
+        for k in (-1, 0, 2):
+            with self.assertRaises(ValueError):
+                ferry_replay(ferry_install(1, 2), k)

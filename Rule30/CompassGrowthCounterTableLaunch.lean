@@ -81,6 +81,7 @@ theorem duration (h : Ready z (-(w:Int))) (c : State k) :
   obtain ⟨_,g,e⟩ := enough h k (total c)
   have f : k<a ∧ total c<a := by
     have l : w+level k (total c)<a := Nat.lt_two_pow_self
+    refine ⟨payload_fit k w _,?_⟩
     unfold level at l
     omega
   have u : c.pc.val≤k := Nat.le_of_lt_succ c.pc.isLt

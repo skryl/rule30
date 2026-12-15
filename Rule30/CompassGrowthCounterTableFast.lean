@@ -62,7 +62,11 @@ theorem after (w : Nat) (c : State k) : w<2*date p w c := by
   have r : b=2^i := by rw [show i=2*a+level k (total c)+1 from rfl,Nat.pow_succ,Nat.mul_comm];rfl
   have y : c.pc.val≤k := Nat.le_of_lt_succ c.pc.isLt
   have z : i<b := by rw [r];exact Nat.lt_two_pow_self
-  have j : total c≤i ∧ k≤i := by unfold i level;omega
+  have j : total c≤i := by unfold i level;omega
+  have fit : k<b := by
+    have := payload_fit k (2*a) (total c)
+    unfold b radix
+    omega
   have v : d<b := (enough (fresh a) k _).2.1
   have g : b^3≤u := (pack_size (show c.pc.val<b by omega) (show total c<b by omega) v).1
   have m := Nat.mul_le_mul_left b g

@@ -46,7 +46,8 @@ theorem digits {k : Nat} (p : Program k) (c : State k) {z : Row} {w : Nat}
   let g := finish d-amount p c
   have e : b=2^(n+1) := by rw [Nat.pow_succ,Nat.mul_comm];rfl
   have l : n<2^n := Nat.lt_two_pow_self
-  have j : k≤n ∧ total c≤n ∧ w≤n := by unfold n level;omega
+  have j : total c≤n ∧ w≤n := by unfold n level;omega
+  have fit : k<2^n := payload_fit k w (total c)
   have b2 : b=2*2^n := rfl
   have v : d<b := (enough h k _).2.1
   have y : c.pc.val≤k := Nat.le_of_lt_succ c.pc.isLt

@@ -744,6 +744,148 @@ def choice_replay(row, edit=None):
     return ChoiceTrace(tuple(visits), tuple(hits))
 
 
+def ferry_install(x, y, y_first=0, backend="auto"):
+    """Pair the unary heights, then keep two physical inversion slots per transfer."""
+    from two_feedback import PACKETS
+    from two_feedback_compile import compact, fast
+    if not isinstance(x, int) or not isinstance(y, int) or min(x, y) < 0:
+        raise ValueError("expected two natural counters")
+    g = _bit(y_first)
+    n, s = max(x, y), x+y
+    qs = []
+    for k in range(n):
+        if k <= min(x, y):
+            qs.extend((f"{int(k < x)}{int(y <= k)}", "01"))
+        else:
+            qs.extend(("10", "10"))
+    m = 176*s+12
+    tape = compact(qs, m-80*n, backend=backend)
+    if tape is None:
+        m = 163360*s+20
+        tape = fast(qs, m-80*n, backend=backend)
+    data = tape+f"{PACKETS[1-g]:0102b}"[::-1]+"0"*(12*m+36)+"1"
+    return Row(data, -66*m, "10")
+
+
+def _ferry_amount(row, c, s, k, age, backend):
+    # Read each rail up to its first absent unit. At a pay checkpoint
+    # count from the next launch, then undo just the pending increment.
+    if age == 524:
+        c -= 480
+        k += 1
+        age = -516
+        lanes = []
+    elif age == 5:
+        lanes = [(row[c-9], 1-row[c-7])]
+    else:
+        lanes = [(row[c-13], 1-row[c-11])]
+    windows = [(1040*i-age, c-480*i-13, 3) for i in range(len(lanes), c//480)]
+    if windows:
+        _, trace = sample(row, windows, backend)
+        lanes.extend((int(bits[0]), 1-int(bits[2])) for bits in trace)
+    x, y = (next((i for i, bits in enumerate(lanes) if not bits[j]), len(lanes))
+            for j in (0, 1))
+    r = max(x, y)
+    return x, y, r, max(0, 2*k+r-s)
+
+
+def ferry_current(row, backend="auto"):
+    """Decode (label, X, Y) on a current marked row, or None between instructions."""
+    m, t = choice_position(row)
+    s = m//176 if m % 16 == 12 else m//163360
+    k, age = divmod(t, 1040)
+    c = 6*m-480*k
+    if age == 8:
+        if row[c-8] or row[c-1]:
+            return None
+        q = 2*k-s
+        return ("sink", 0, q) if row[c+76] else ("stop", q, 0)
+    if age not in (0, 5, 524):
+        return None
+    x, y, r, q = _ferry_amount(row, c, s, k, age, backend)
+    if age == 524:
+        if not q:
+            return None
+        g = row[c-168] ^ (1-row[c-252])
+        return ("payY", r, q-1) if g else ("payX", q-1, r)
+    if age == 0:
+        g = row[c+74]
+        if not q:
+            return "first"+"XY"[g], x, y
+        return ("moveY", r, q) if g else ("moveX", q, r)
+    if q:
+        return None
+    g = 1-row[c+73]
+    label = "second"+"XY"[g]+("+" if (y if g else x) else "0")
+    return label, max(0, x-(not g)), max(0, y-g)
+
+
+class FerryVisit(NamedTuple):
+    tick: int
+    label: str
+    x: int
+    y: int
+
+
+class FerryTrace(NamedTuple):
+    visits: tuple
+    hits: tuple
+
+
+def ferry_replay(row, edit=None, backend="auto"):
+    """Replay one uninterrupted physical run and decode each checkpoint.
+
+    edit=k complements just the increment selector in pass k. The
+    observer checks the fixed detector at every tick through the pin.
+    """
+    from two_feedback import MASK, PACKETS
+    from two_feedback_parity import DETECTOR
+    m, t = choice_position(row)
+    if t or row.start != -66*m or row.left != "10" or len(row.data) != 84*m+139:
+        raise ValueError("invalid Ferry launch")
+    if edit is not None and (not isinstance(edit, int) or edit < 0):
+        raise ValueError("expected a nonnegative pass")
+    end = 13*m+27
+    lo = -30*m-138
+    z = int(cone(row, lo, 18*m+139)[::-1], 2)
+    visits, hits = [], []
+    active, expected, changed = True, None, False
+    for t in range(end+1):
+        if active:
+            k, age = divmod(t, 1040)
+            c = 6*m-480*k
+            j = c-lo-t
+            if age == 0:
+                g = (z >> (j+74)) & 1
+                if (z >> j) & MASK != PACKETS[1-g] or (expected is not None and g != expected):
+                    raise AssertionError(("packet", k))
+                selected = (z >> (j-11 if g else j-13)) & 1
+            elif age == 4 and (z >> (j+72)) & 1 != g:
+                raise AssertionError(("selector", k))
+            elif age == 524:
+                if (z >> (j-168)) & 1 != selected:
+                    raise AssertionError(("branch", k))
+                if edit == k:
+                    z ^= 1 << (j-168)
+                    changed = True
+                expected = ((z >> (j-168)) & 1) ^ (1-((z >> (j-252)) & 1))
+            if age in (0, 5, 8, 524):
+                q = ferry_current(Row(f"{z:b}"[::-1], lo+t), backend)
+                if q is not None:
+                    visits.append(FerryVisit(t, *q))
+                    active = q[0] not in ("stop", "sink")
+                elif age == 524 and edit == k:
+                    raise ValueError("selected pass has no increment")
+        if ((z >> (-64-lo-t)) & ((1 << 137)-1)) == DETECTOR:
+            hits.append(t)
+        z ^= (z >> 1) | (z >> 2)
+    if active:
+        raise AssertionError("missing terminal decision")
+    if edit is not None and not changed:
+        raise ValueError("selected pass has no increment")
+    return FerryTrace(tuple(visits), tuple(hits))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("m", nargs="?", type=int, default=1, help="C is 2m on date zero")
@@ -753,7 +895,11 @@ if __name__ == "__main__":
     mode.add_argument("--steer", action="store_true", help="use signed feedback with C=1+m")
     mode.add_argument("--choice", type=int, metavar="Y",
                       help="run both counters with X=m, Y as supplied")
-    parser.add_argument("--y-first", action="store_true", help="start Choice with Y selected")
+    mode.add_argument("--ferry", type=int, metavar="Y",
+                      help="compare both inputs and transfer the residual")
+    parser.add_argument("--redirect", type=int, metavar="PASS",
+                        help="reverse one Ferry increment selector")
+    parser.add_argument("--y-first", action="store_true", help="start Choice or Ferry with Y selected")
     parser.add_argument("--edit", nargs=2, type=int, metavar=("PASS", "LATE"),
                         help="change a Choice selector (0) or its result (1)")
     parser.add_argument("--start", type=int, default=0)
@@ -761,6 +907,20 @@ if __name__ == "__main__":
     parser.add_argument("--backend", default="auto",
                         choices=["auto", "avx512", "avx2", "scalar", "python"])
     args = parser.parse_args()
+    if args.ferry is not None:
+        if args.edit:
+            parser.error("use --redirect with --ferry")
+        try:
+            board = ferry_install(args.m, args.ferry, args.y_first, args.backend)
+            result = ferry_replay(board, args.redirect, args.backend)
+        except ValueError as e:
+            parser.error(str(e))
+        for visit in result.visits:
+            print(visit)
+        print("Detector hits", result.hits)
+        raise SystemExit
+    if args.redirect is not None:
+        parser.error("--redirect applies only to --ferry")
     if args.choice is not None:
         try:
             board = choice_install(args.m, args.choice, args.y_first, args.backend)
@@ -772,7 +932,7 @@ if __name__ == "__main__":
         print("Detector hits", result.hits)
         raise SystemExit
     if args.y_first or args.edit:
-        parser.error("--y-first and --edit apply only to --choice")
+        parser.error("use --choice or --ferry with --y-first, and --choice with --edit")
     if args.m < 0 or ((args.pair or args.carry or args.steer) and args.m > 1):
         parser.error("m must be nonnegative, and at most one with --pair, --carry or --steer")
     simulate = carry_replay if args.carry else pair_replay if args.pair else family_replay

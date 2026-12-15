@@ -16,9 +16,17 @@ structure Header where
   deriving DecidableEq, Repr
 
 def Header.ray (h : Header) : Int := -↑h.prior-↑h.distance
-def level (k m : Nat) := max (2*m+4) k
+def level (k m : Nat) := max (2*m+4) (k.log2+1)
 def pulse (k w m : Nat) := 2^(w+level k m)
 def radix (k w m : Nat) := 2*pulse k w m
+
+theorem payload_fit (k w m : Nat) : k<pulse k w m := by
+  by_cases z : k=0
+  · rw [z]
+    exact Nat.two_pow_pos _
+  apply (Nat.log2_lt z).mp
+  unfold level
+  omega
 
 def pack (b q m d : Nat) := b*(b*(b+q)+m)+d
 
@@ -78,7 +86,8 @@ theorem unpack {k w q m d a : Nat} (p : q≤k) (v : d<radix k w m) (r : a<pulse 
   let n := w+level k m
   have e : b=2^(n+1) := by rw [Nat.pow_succ,Nat.mul_comm];rfl
   have l : n<2^n := Nat.lt_two_pow_self
-  have j : k≤n ∧ m≤n ∧ w≤n := by unfold n level;omega
+  have j : m≤n ∧ w≤n := by unfold n level;omega
+  have fit : k<2^n := payload_fit k w m
   have b2 : b=2*2^n := rfl
   have u : m<b := by omega
   have g : q<b := by omega

@@ -71,6 +71,13 @@ import Rule30.DoubleLiveRouteModCycle
 import Rule30.DoubleRelayChoiceCurrent
 import Rule30.DoubleTapeGeometricPair
 import Rule30.TwoFeedbackControlInput
+import Rule30.TwoSixLimit
+import Rule30.DoubleLiveLiftRun
+import Rule30.CompassGrowthCounterCursorTrack
+import Rule30.DoubleLiveRouteMix
+import Rule30.TwoFeedbackBoundaryTrace
+import Rule30.DoubleRelayFerry
+import Rule30.DoubleTapeGappedPair
 -- End noncyclic research
 
 import Rule30.Cascade

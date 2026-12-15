@@ -17,7 +17,7 @@ from two_ray import State, snapshot, validate
 
 
 def level(k, m):
-    return max(k, 2*m+4)
+    return max(k.bit_length(), 2*m+4)
 
 
 def encode(c):
@@ -93,15 +93,20 @@ class Launch:
 def plan(table, c, width=0):
     """Plan one launch from a decoded target and measured post-write width."""
     validate(table, c)
+    return place(len(table)-1, c, table[c.pc][0], width)
+
+
+def place(k, c, opcode, width):
+    """The header label may include the program as well as the active PC."""
     if width < 0:
         raise ValueError("negative width")
-    k, m = len(table)-1, c.x+c.y
+    m = c.x+c.y
     l = level(k, m)
     a = max(0, max(0, width.bit_length()-1)//4+1-l)//2
     index = 2*a+l
     d = calibration(a, index)
     addr = Header(2*a, c.pc, m, d, 2 << index)
-    active = c.y if table[c.pc][0].endswith("Y") else c.x
+    active = c.y if opcode.endswith("Y") else c.x
     tick = a+addr.start+(d-1)//2-active
     if 2*tick <= width or header(k, 2*tick) != addr:
         raise AssertionError("date or radix")
@@ -148,9 +153,14 @@ class Decision:
 
 def observe(table, post):
     """Read a post-write row, including the case of a one-site override."""
+    h = header(len(table)-1, post.width-2)
+    return read_instruction(table, h, h.label, post)
+
+
+def read_instruction(table, h, label, post):
+    """The unwrapped label is separate from the raw header digit."""
     width = post.width-2
-    h = header(len(table)-1, width)
-    op, *args = table[h.label]
+    op, *args = table[label]
     ray = h.ray
     tip = 2*h.start-width
     port = ray if op.startswith("dec") else tip-1
@@ -167,7 +177,7 @@ def observe(table, post):
         raise ValueError("invalid recovered marker")
     a = gap//2
     x, y = (h.total-a, a) if op.endswith("Y") else (a, h.total-a)
-    c = State(h.label, x, y)
+    c = State(label, x, y)
     validate(table, c)
     if op == "incX":
         target = State(args[0], x+bit, y)

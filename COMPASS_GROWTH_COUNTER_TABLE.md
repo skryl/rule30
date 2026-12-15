@@ -26,7 +26,7 @@ row with a leftmost one at −w, blank beyond ray zero, write M=X+Y.
 The active amount A is Y on a Y instruction and X otherwise. Set
 
 ```text
-L = max(k, 2M+4)
+L = max(1 + floor(log₂(max(1,k))), 2M+4)
 P = 2^(w+L)
 B = 2P
 ```
@@ -50,7 +50,7 @@ H = floor(W / (2B))
 D = H mod B
 M = floor(H / B) mod B
 q = floor(H / B²) mod B
-w = log₂ B − 1 − max(k, 2M+4)
+w = log₂ B − 1 − L
 ```
 
 The active address r=−w−D is blank. Above it the first occupied

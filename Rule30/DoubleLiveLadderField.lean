@@ -75,7 +75,7 @@ theorem Tail.west_at (h : Tail x d) (t : Nat) (j : Int) (l : j+2*↑t≤d) :
     frame x t j=frame (wall d) t j :=
   light_cone (fun k _ b => h.west k (by omega))
 
-private theorem nonzero (i : Nat) : P i%5≠0 := by
+theorem dyadic_nonzero (i : Nat) : P i%5≠0 := by
   induction i with
   | zero => decide
   | succ i ih =>
@@ -97,12 +97,12 @@ theorem Tail.no_return (h : Tail x d) (i : Nat) : frame x (2*P i)≠x := by
       show ((d-j)%155).toNat=k.val by unfold j;omega,
       show ((d+29*↑m-j)%155).toNat=(s.val+k.val)%155 by unfold j s;dsimp;omega] at t
     exact t.symm
-  have p := nonzero i
+  have p := dyadic_nonzero i
   unfold s m at g
   dsimp at g
   omega
 
-private theorem odd_repeat {u : Nat} {a : Int} (h : Rightmost (frame x u) x a) (m : Nat) :
+theorem odd_repeat {u : Nat} {a : Int} (h : Rightmost (frame x u) x a) (m : Nat) :
     Rightmost (frame x (u*(2*m+1))) x a := by
   have twice : ∀ j≥a, frame x (u+u) j=x j := by
     intro j l

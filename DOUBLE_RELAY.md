@@ -1,5 +1,131 @@
 # Physical feedback in two-counter Rule 30 programs
 
+## One physical bit directs an unbounded transfer
+
+[Ferry](Rule30/DoubleRelayFerry.lean) is an ordinary two-counter
+program on arbitrary natural inputs X and Y. It consumes one unit
+from each while both are positive. When one runs out, the program
+transfers the entire remaining amount into that emptied register.
+The direction lives in a packet that survives every increment.
+
+**A single physical edit changes which register receives the next
+q+1 increments, for any positive q.** Start with any x,y whose
+difference in magnitude is `2q+1`. At the middle increment the two
+registers both contain q. The ordinary and edited rows differ at
+one cell. Each decodes to the same two amounts with a different
+INC label. One path ends at stop with `(2q+1,0)`. The other ends at
+sink with `(0,2q+1)`. Neither path needs further edits.
+
+For example, start at X=1, Y=6 and select X first. The sole change
+in the second run is to complement site 5,856 at tick 3,644, **after**
+the Rule 30 update producing that row and before the next update.
+
+| Tick | Ordinary row | Row with that single change |
+|---:|:---|:---|
+| 3,120 | moveX (2,3) | moveX (2,3) |
+| 3,644 | **payX (2,2)** | **payY (2,2)** |
+| 4,160 | moveX (3,2) | moveY (2,3) |
+| 4,684 | payX (3,1) | payY (1,3) |
+| 5,200 | moveX (4,1) | moveY (1,4) |
+| 5,724 | payX (4,0) | payY (0,4) |
+| 6,240 | moveX (5,0) | moveY (0,5) |
+| 6,248 | stop (5,0) | sink (0,5) |
+| 16,176 | detector hit | no hit at any tick |
+
+```sh
+python3 double_relay.py 1 --ferry 6
+python3 double_relay.py 1 --ferry 6 --redirect 3
+python3 -m unittest discover -s tests -p test_double_relay.py
+lake build Rule30.DoubleRelayFerry
+```
+
+### Ordinary instruction table
+
+Let g select S (X for 0, Y for 1), with T the other register. Write
+`end(g)` for stop when g=0 and sink when g=1. The table expands to
+twelve labels in [Ferry.program](Rule30/DoubleRelayFerryProgram.lean).
+
+| Label | Instruction | Successor after decrement or increment | Successor on zero |
+|---|---|---|---|
+| first(g) | DECJZ S | second(g,+) | second(g,0) |
+| second(g,+) | DECJZ T | first(1−g) | pay(1−g) |
+| second(g,0) | DECJZ T | pay(g) | end(g) |
+| pay(g) | INC S | move(g) | |
+| move(g) | DECJZ T | pay(g) | end(g) |
+| stop | HALT | | |
+| sink | DECJZ X | sink | sink |
+
+[View.step](Rule30/DoubleRelayFerryView.lean) gives 1 through 1,035
+ticks per nonterminal instruction. `Ferry.correct` relates source
+halting to the fixed detector. The unedited program halts exactly on
+`x<y` or `x=y and g=x mod 2`. The starting g is independent of both
+registers.
+
+### How the reversal works
+
+There are n = max(x,y) active passes of 1,040 ticks and one terminal
+decision. Each pass uses two 520-tick slots. At the start of pass k,
+the center is c = 6M − 480k and the packet bit is at c+74.
+Each slot selects one of two supplied bits using its incoming bit.
+The four possible pairs give a constant zero, a copy, an inversion
+and a constant one.
+
+* Through the first depletion, slot one uses the two unary flags
+  `[k<x]` and `[y≤k]`. Slot two copies the selected bit. This
+  alternates the first register while both are positive and selects
+  the empty register on the first unmatched unit.
+* Every later active pass uses **two inversions**. These preserve the
+  live direction for either choice. The entire remaining tape is the
+  same in the two paths.
+* At relative tick 524 the increment direction is the XOR of c−168
+  and the complement of c−252. The first is the selector of the second
+  slot. The second distinguishes a copy from an inversion. Reversing
+  c−168 alone switches the next full packet, without changing the tape.
+  [Ready.redirect](Rule30/DoubleRelayFerryPath.lean) proves the legal
+  continuation for both values and for every remaining transfer.
+
+The balanced intervention occurs at pass `k=min(x,y)+q`, at tick
+`1040k+524` and site `6M−480k−168`. `Ferry.justOne` identifies the
+unique edited site. `Ferry.decisive` proves the two current readings,
+every subsequent transfer, the final amounts and the all-time detector
+condition. Away from this balanced point a reversal can also exchange
+the two current amounts. Only the balanced claim keeps both amounts
+fixed at the instant of reversal.
+
+### What the observer reads
+
+[The patch](Rule30/DoubleRelayFerryInput.lean) starts at −66M and
+has width 84M+139. Its alternating left exterior and blank right
+exterior are fixed. With S=x+y, the compiler tries M=176S+12 and
+uses M=163360S+20 if the clearance test fails. The residue of M
+modulo 16 tells which formula was used. The final clock tail has
+M−80n turns. A fixed 137-site detector at −64 through 72 sees the
+only possible hit at `13M+4`.
+
+[The timing marker](Rule30/DoubleRelayFerryIndex.lean) gives M and
+the present tick by the same two-front measurement as Choice.Index
+below. Given any finite right support bound, `Ferry.current` uses
+one present row. It counts the two remaining unary lengths by
+computing finite cones and sets r to their maximum. Before transfer
+these lengths are the two current operands. During transfer both
+lengths give the remaining amount r, and the accumulated credit is
+`2k+r−S`. The positive part of this expression is zero during
+comparison. At a pay checkpoint the observer measures the upcoming
+launch and subtracts the pending credit. The two physical selector
+cells tell which register receives it.
+
+[Ferry.exact](Rule30/DoubleRelayFerryRead.lean) gives the full
+configuration or no checkpoint at every tick through the decision.
+The tests compare current-row readings on ordinary and modified runs
+against a separate INC/DECJZ interpreter and check the single-cell
+alignment with an independent orbit sampler.
+
+The direction can control an arbitrarily long transfer. The number of
+available transfers still comes from the initial unary inputs. This
+construction has one comparison phase and one transfer phase. Repeated
+fresh comparisons after the transfer and a compiler for an arbitrary
+instruction table remain open.
+
 ## Repeated conditional branches on independent natural inputs
 
 [Choice](Rule30/DoubleRelayChoice.lean) realizes a fixed two-counter

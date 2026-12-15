@@ -21,12 +21,23 @@ A failed division keeps the number and takes a different exit.
 A stationary implementation would transfer to ordinary two-counter
 machines with all intervening detector checks preserved.
 
+[A single base-six scan](TWO_SIX.md) suffices for each instruction.
+Two adjacent digits determine each updated digit once the mode is
+known. A finite transducer puts each new label on the diagonal.
+A direct implementation by exact suffix returns of the Rule 30
+diagonal scan has a proved capacity limit.
+
 ## What works
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
 | [Short stored program](TWO_RAY_SHORT.md) | Every finite table, both registers arbitrary, every step. A 14-tick physical selector computes the zero branch. The table, active label and unary registers are present at successive checkpoints. | An external reader discovers checkpoints. It uses unbounded timing and spatial reach. |
 | [Single-answer intervention](TWO_RAY_REPLY.md) | For every table the post-test row recovers the old program and registers even after flipping the answer. The new label changes exactly for distinct test exits. | Register arithmetic is unchanged by the edit. The external reader selects dates. |
+| [Stored program and clock](COMPASS_GROWTH_COUNTER_STORED.md) | Program, operands and a single gated alarm suffice at every tick. | The external observer reconstructs data from the full row at reload. |
+| [Scheduled transfers](TWO_FEEDBACK_BOUNDARY.md) | Both natural inputs and editable zero responses share a finite-state register. | Only Y ≤ 3 supports the 60 controlled maps. |
+| [Unary growth](DOUBLE_LIVE_LIFT.md) | A single orbit supports repeated growing transfers and a physical test at each empty X. | The observer still selects the delays. |
+| [Mixed rates](DOUBLE_LIVE_MIX.md) | Finite control can alternate division by 2 with payment of 3 and the reverse. | The readout uses moving checkpoints. |
+| [Signed control](DOUBLE_TAPE_GAPPED.md) | The physical zero decision can increment, decrement or hold a three-bit field. | The write occurs at the end of the transfer. |
 | [Arbitrary-table growth observer](COMPASS_GROWTH_COUNTER_TABLE.md) | A second construction recovers the label and both amounts from a moving gate and the extent of a finite row. | Its observer uses the program and arithmetic on the measured extent. |
 | [Programmable exits](TWO_PROGRAM.md) | A common stationary detector for arbitrary finite phase tables with three independent comparison exits per phase. | The continuing path alternately drains the two inputs. |
 | [Live feedback](TWO_FEEDBACK_FULL.md) | A six-instruction machine on every X,Y. The physical zero flag affects later register values. A fixed 137-cell detector accepts exactly Y ≤ X with even X−Y. | A specific update on Y and a single descending X clock. |
