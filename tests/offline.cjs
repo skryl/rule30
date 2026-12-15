@@ -55,6 +55,8 @@ const assert=require("node:assert/strict");
       await go("circuits?demo=growth&mode=reel&t=442",'[data-symbol="442"]',"Read 1");
       await go("circuits?demo=growth&mode=loopback&word=01%2F23&t=65","[data-loop-hit]","Tick 65");
       await go("circuits?demo=growth&mode=triplet&word=011%2F24&t=54","[data-loop-hit]","Tick 54");
+      await go("circuits?demo=growth&mode=repetition&word=101&t=389","[data-rep-first]","Tick 389");
+      await go("circuits?demo=growth&mode=pairfeed&t=88","[data-pf-queue]","00101");
       await go("circuits?demo=growth&mode=tripwire&t=978","[data-tw-report]","Tick 978");
       await go("circuits?demo=growth&mode=forge&t=1699","[data-forge-reports]","1699");
       await go("circuits?demo=growth&mode=wheel&word=10%2F1&t=429575","[data-wheel-child]","1 → 0 → 1");

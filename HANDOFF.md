@@ -13,6 +13,37 @@ problem is to detect a genuine marked command at an unknown time while
 rejecting every unrelated pulse, including all pulses on infinite
 nonhalting runs.
 
+## Current starting points for the oscillator work
+
+Two groups coordinate via [issue 1](https://github.com/skryl/rule30/issues/1).
+Both publish to main. Fetch before integrating and preserve both lists of
+Lean imports and declaration checks. The [Structures page](https://rule30.computer/#structures)
+links the physical examples to their replays.
+
+* [Tripwire Pulse](QUICK_STOP_TRIPWIRE_PULSE.md) accepts 0101 at sites
+  28 through 31 throughout all 22 phases of a continuing loop. A natural
+  sender produces it at tick 904. Find an indefinitely live control, then
+  a sender that acts only on the actual source event.
+* [Pair Feed](QUICK_STOP_PAIR_FEED.md) independently chooses two writes
+  and has both generated pairs pending on tick 88. Generalize the
+  22-tick head and obtain a uniform compiler for longer tapes.
+* [Bell Spool](COMPASS_BELL_SEVEN_SOUND_SPOOL.md) builds an unbounded
+  number of pending 10 pairs on a restricted family. The pure input
+  length already predicts the branch. Try independently varying their
+  contents or lengths while preserving local decisions.
+* [Holly Hub](HIDDEN_TILE_HOLLY_HUB.md) has a fresh admission and three
+  simultaneous slots. [Bridge](HIDDEN_TILE_HOLLY_BRIDGE.md) keeps two
+  decisions through arbitrary older blocks. [Fixed](HIDDEN_TILE_HOLLY_FIXED.md)
+  uses common backgrounds for any chosen finite number of extra turns.
+  The infinite Bridge still has a varying western tail.
+* [Pent](DOUBLE_RELAY_PORT_COLUMN.md) is the companion team's recurrent
+  three-symbol switch. A late generated-bit intervention produces the
+  same fixed word as an unedited positive input.
+* [Repetition](WATCH_HEAD_CANAL_REPETITION.md) repairs one of three
+  input cells, even allowing a fresh exterior on every tick.
+  [Capacity](STATION_CAPACITY.md) rules out hiding an unlimited tape
+  west of a fixed pair of prescribed synchronized columns.
+
 ## What would finish the proof
 
 Use an effective finite patch between fixed periodic backgrounds.

@@ -53640,3 +53640,94 @@ audit_batch {
 #print axioms Quick.Stop.Free.Tripwire.Pulse.receive
 #print axioms Quick.Stop.Free.Tripwire.Pulse.exit
 }
+
+audit_batch {
+#print axioms StationCapacity.cost
+#print axioms StationCapacity.bound
+#print axioms StationCapacity.EqualAt.count
+#print axioms StationCapacity.EqualAt.decode
+#print axioms StationCapacity.EqualAt.left
+#print axioms StationCapacity.EqualAt.cone
+#print axioms StationCapacity.Clamps.inside
+#print axioms StationCapacity.Clamps.agree
+#print axioms StationCapacity.capacity
+#print axioms StationCapacity.bits
+#print axioms StationCapacity.unbounded
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.Clocks.triangle
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.disturbed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Between.settledWest
+}
+
+audit_batch {
+#print axioms HiddenTile.Holly.Home.Hub.enough
+#print axioms HiddenTile.Holly.Home.Hub.zero
+#print axioms HiddenTile.Holly.Home.Hub.history
+#print axioms HiddenTile.Holly.Home.Hub.samePins
+#print axioms HiddenTile.Holly.Home.Hub.sameAlarm
+#print axioms HiddenTile.Holly.Home.Hub.westShield
+#print axioms HiddenTile.Holly.Home.Hub.sameWestward
+#print axioms HiddenTile.Holly.Home.Hub.sameSlots
+#print axioms HiddenTile.Holly.Home.Hub.distinguish
+#print axioms HiddenTile.Holly.Home.Hub.minimal
+#print axioms HiddenTile.Holly.Home.Hub.beforeMiss
+#print axioms HiddenTile.Holly.Home.Hub.nextEdit
+#print axioms HiddenTile.Holly.Home.Hub.equivalent
+#print axioms HiddenTile.Holly.Home.Hub.eight
+#print axioms HiddenTile.Holly.Home.Hub.four
+}
+
+audit_batch {
+#print axioms HiddenTile.Holly.Home.Serial.segment.length
+#print axioms HiddenTile.Holly.Home.Serial.segment.join
+#print axioms HiddenTile.Holly.Home.Serial.segment.eval
+#print axioms HiddenTile.Holly.Home.Serial.segment.value
+#print axioms HiddenTile.Holly.Home.Serial.mounted
+#print axioms HiddenTile.Holly.Home.Serial.carry
+#print axioms HiddenTile.Holly.Home.Serial.Pins.after
+#print axioms HiddenTile.Holly.Home.Serial.Pins.final
+#print axioms HiddenTile.Holly.Home.Serial.Pins.exterior
+#print axioms HiddenTile.Holly.Home.Serial.Pins.early
+#print axioms HiddenTile.Holly.Home.Serial.Pins.vertical
+#print axioms HiddenTile.Holly.Home.Serial.Pins.spatial
+#print axioms HiddenTile.Holly.Home.Serial.Pins.finalSpatial
+#print axioms HiddenTile.Holly.Home.Serial.sameLaunch
+#print axioms HiddenTile.Holly.Home.Serial.sameTape
+#print axioms HiddenTile.Holly.Home.Serial.sameRow
+#print axioms HiddenTile.Holly.Home.Serial.sameCone
+#print axioms HiddenTile.Holly.Home.Serial.widthPins.bound
+#print axioms HiddenTile.Holly.Home.Serial.install.size
+#print axioms HiddenTile.Holly.Home.Serial.row.east
+#print axioms HiddenTile.Holly.Home.Serial.plate.pinned
+#print axioms HiddenTile.Holly.Home.Serial.install.row
+#print axioms HiddenTile.Holly.Home.Serial.install.loaded
+#print axioms HiddenTile.Holly.Home.Serial.early
+#print axioms HiddenTile.Holly.Home.Serial.Loaded.same
+#print axioms HiddenTile.Holly.Home.Serial.Loaded.difference
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.parsed
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.count
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.size
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.actual
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.ready
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.common
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.cone
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.slotAt
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.spatial
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.vertical
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.ended
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.final
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.sourceOutcome
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.fixed
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.enough
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.original
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.crossing
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.pin
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.shadow
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.restart
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.stateAt
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.read
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.emptyAt
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.originalAt
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.unmarked
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.difference
+#print axioms HiddenTile.Holly.Home.Bridge.Fixed.finalAt
+}

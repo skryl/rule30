@@ -32,10 +32,30 @@ when a universal source program halts.
 
 | Try a run | What the proof gives | What remains |
 | --- | --- | --- |
+| [Error correction](https://rule30.computer/#circuits?demo=growth&mode=repetition&word=101&t=389) | Flip any one copy of `111`. [All four versions](WATCH_HEAD_CANAL_REPETITION.md) send the same packet and miss the same high. Every version of `000` with at most one error stays quiet forever. | The frame must be intact. A running program still has to supply the message. |
+| [Pair Feed](https://rule30.computer/#circuits?demo=growth&mode=pairfeed&t=88) | [Two generated pairs](QUICK_STOP_PAIR_FEED.md) wait together in a five-slot queue. Change either input at initialization. Both pairs are later read in order. | Four initial tapes are covered. All four empty. |
 | [Holly](https://rule30.computer/#circuits?demo=growth&mode=holly&t=210058) | Change only site 73 and [switch a live queue to halt](HIDDEN_TILE_HOLLY_SWITCH.md). A fixed word at −850 identifies every empty turn. | The queue uses eight tape codes. |
 | [Wheel](https://rule30.computer/#circuits?demo=growth&mode=wheel&t=429575) | [The same port](FORWARD_LOOM_WHEEL.md) admits another bit every 206,750 ticks. Invert the first arrival and compare the third read. | Only two items fit at once. The XOR example reports state 00 and keeps running. |
 | [Forge](https://rule30.computer/#circuits?demo=growth&mode=forge&t=1699) | On `01010`, [a generated one](FORWARD_LOOM_FORGE.md) issues 11 after the original tape has been read. Compare `010100`. | The mark means a write. [Repeated unmarked passes](FORWARD_LOOM_FORGE_DRIVE.md) use stations farther east. |
 | [Tripwire](https://rule30.computer/#circuits?demo=growth&mode=tripwire&t=704) | [One queue controls another](QUICK_STOP_TRIPWIRE.md). The delivered word picks an exit after 42 or 46 laps. | Every tested delivery eventually signals. |
+
+**Can the alarm listen continuously?** Yes for restricted machines.
+[Tripwire](QUICK_STOP_TRIPWIRE_PULSE.md) accepts a four-cell stop
+word at any phase of a continuing lap. [Hub](HIDDEN_TILE_HOLLY_HUB.md)
+returns three waiting bits to the same sites and responds to a late
+change in a regenerated one. [Pent](DOUBLE_RELAY_PORT_COLUMN.md)
+has an eleven-tick pattern at site −535, with permanent silence on
+its live input and a physical response to changing a generated bit
+arbitrarily late.
+
+**Where is the storage limit?** [Holly Bridge](HIDDEN_TILE_HOLLY_BRIDGE.md)
+holds two independently generated decisions across an arbitrary
+input stream. [Bell Spool](COMPASS_BELL_SEVEN_SOUND_SPOOL.md)
+handles arbitrarily many identical pending pairs. No construction
+yet combines arbitrary independently generated data, indefinite
+operation and a fixed alarm for a universal program. Two uninterrupted
+[station clocks](STATION_CAPACITY.md) bound how much independent
+information can survive to their west.
 
 **Can the queue write its halt signal at runtime?** Yes. The
 [general queue](COMPASS_QUEUE.md) accepts any binary input. On the first

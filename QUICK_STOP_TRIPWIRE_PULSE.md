@@ -1,5 +1,7 @@
 # A stop packet that needs no clock phase
 
+[Watch the arrival](https://rule30.computer/#circuits?demo=growth&mode=tripwire&t=904) · [Compare the other route](https://rule30.computer/#circuits?demo=growth&mode=tripwire&word=101&t=904)
+
 Read sites 28, 29, 30 and 31 from left to right. **A single row
 containing 0101 there can stop the [Tripwire queue](QUICK_STOP_TRIPWIRE.md)
 at any phase of its 22-tick loop.** The packet may arrive between

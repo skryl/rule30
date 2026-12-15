@@ -81,6 +81,18 @@ entry("Outlet","forge:010100",1971,[62,64],
   "The two sites where another writer emits the pair that will continue along the strip.",
   "Read 01 here. The nine bits starting at site 64 certify a real write. The separate 11 alarm stays quiet.",
   "FORWARD_LOOM_FORGE_DRIVE","moving signal output validity",51);
+entry("Repetition code","repetition:101",0,[126,127,128],
+  "Three copies of one bit. The middle copy of 111 has been flipped here.",
+  "Input 101 still launches the complete send packet on tick 130. Two flipped copies would reverse the decision.",
+  "WATCH_HEAD_CANAL_REPETITION","redundancy noise damage bit error correction vote signal");
+entry("Corrected packet","repetition:110",259,span(42,16),
+  "The same 16 cells reach this relay despite a bad third copy on the input.",
+  "All four noisy or clean sends have this exact word. It reaches site 0 another 129 ticks later.",
+  "WATCH_HEAD_CANAL_REPETITION","protection correction majority error redundancy noise repair regeneration");
+entry("Stop packet","tripwire",904,span(28,4),
+  "The four sites read 0101 two ticks into a lap. The ordinary release has already begun.",
+  "In a separate test, inserting this word forces a stop at any of 22 phases on a continuing lap. Here the extra high arrives at 978.",
+  "QUICK_STOP_TRIPWIRE_PULSE","asynchronous Tripwire arrival phase free stop word release");
 
 topic="time";
 entry("Oscillator","qreturn:3/0",52,[0],
@@ -120,6 +132,10 @@ entry("Missing high","holly",210058,[-850],
   "A tick when an oscillator should produce one and produces zero instead.",
   "In Holly, 101 empties. Compare 111 at the same tick to restore the high. The full vertical word identifies the event without knowing the time.",
   "HIDDEN_TILE_HOLLY_SWITCH","clock break extra low empty tape heartbeat");
+entry("Thirteen-tick comparison","repetition:110",389,[0],
+  "A single column suffices to detect the message. Compare every reading with one 13 ticks earlier.",
+  "This cell was high at tick 376. It is low now. The first mismatch is the same even with one bad input copy.",
+  "WATCH_HEAD_CANAL_REPETITION","heartbeat oscillator mismatch corrected signal noise error clock",39);
 
 topic="memory";
 entry("Register","print",8,[-5,0],
@@ -187,6 +203,10 @@ entry("Child","wheel:10/1",429575,[1733],
   "A later read of the bit from a writer. This one reads the bit admitted two turns earlier in Wheel.",
   "An inverted first arrival changes this read to 1. The middle read stayed 0. Switch back to the ordinary input 10 to compare.",
   "FORWARD_LOOM_WHEEL_RUN","reread copy memory child newly written");
+entry("Two pending pairs","pairfeed",88,[36,34],
+  "Two generated pairs of 01 coexist behind one older zero.",
+  "The flags read 11. Compare the 10 and 01 controls. They finish together but these sites still tell them apart.",
+  "QUICK_STOP_PAIR_FEED","simultaneous storage Tandem queue FIFO write pair");
 
 topic="queue";
 entry("Queue","loopback",22,[22,23],
@@ -287,6 +307,10 @@ entry("Second generation","forge",1699,[-1,0],
   "A later write caused by an item that the computation itself appended.",
   "The first pass on 01010 writes only 01 pairs. Now a generated one causes 11. That marked write leaves the tape live.",
   "FORWARD_LOOM_FORGE","marked command generated symbol",58);
+entry("Pair Feed","pairfeed",44,[30,34],
+  "Two switches select two separate writes. The rule table alternates between ε and 01.",
+  "The first pair is now present. At 88 both generated pairs are waiting. After 110 they pass through the head in order.",
+  "QUICK_STOP_PAIR_FEED","Tandem queue enqueue append independently writable bits FIFO");
 
 topic="logic";
 entry("Logic gate","carrier",7,[1],
@@ -331,6 +355,14 @@ for(const gate of GATES){
     "Opcode "+gate.hex+" on input 11. Read A and B after "+n+(n===1?" tick.":" ticks.")+" Change either input in the instruction player.",
     "REGISTER","gate opcode "+gate.hex+" "+gate.formula);
 }
+entry("Majority transmitter","repetition:011",130,span(83,16),
+  "At least two high input cells produce this same 16-bit message. Two lows keep the receiver quiet.",
+  "No observer votes on the data cells. Rule 30 produces this packet before the remote receiver detects the missing high.",
+  "WATCH_HEAD_CANAL_REPETITION","majority gate error correcting code fault tolerant noise");
+entry("Write sum","pairfeed",88,[21,46],
+  "A pair of cells stores the sum of the two write switches.",
+  "Both writes give binary 10. The carry is at 21, the low bit at 46. The original flags remain accessible on this same row.",
+  "QUICK_STOP_PAIR_FEED","binary add carry half adder independent switches");
 
 topic="control";
 entry("Selector","deck",11,[2],
@@ -365,6 +397,10 @@ entry("Exit branch","tripwire",924,[21,24,25],
   "An alternative write that takes the stationary queue out of its repeating loop.",
   "After 42 laps these three zeros select 10. Change the earlier delivery and the queue writes 11 for four more laps.",
   "QUICK_STOP_TRIPWIRE","tripwire decision selector stop command");
+entry("Write enable","pairfeed",66,[21,35,38],
+  "The write is enabled when sites 21 and 35 agree. Site 38 gives the second input here.",
+  "The head is a one. The selected rule appends 01. With the second input switched off, the same step only removes the head.",
+  "QUICK_STOP_PAIR_FEED","selector delivery queue two independent writes");
 
 topic="read";
 entry("Physical alarm","loopback:10",43,[3],
@@ -408,6 +444,10 @@ entry("Holly gate","holly",210057,[-851,-850,-849],
   "Three adjacent cells that determine whether the next high is missing at site −850.",
   "Read 101. The two high neighbors cancel at the next tick. In the live run these cells read 100 and the high arrives.",
   "HIDDEN_TILE_HOLLY_SWITCH","clock break physical empty control");
+entry("Silent set","repetition:001",217,span(83,11),
+  "A set of 11-cell words that block all future transmissions.",
+  "The last copy is damaged. The sender still reaches the quiet set. Every possible continuation to the east leaves the receiver silent.",
+  "WATCH_HEAD_CANAL_REPETITION","noise correction lock rejection invariant quiet control");
 
 topic="space";
 entry("Site","loopback",11,[22],

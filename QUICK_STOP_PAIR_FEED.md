@@ -1,5 +1,7 @@
 # Two input bits choose both writes at initialization
 
+[See both pairs at tick 88](https://rule30.computer/#circuits?demo=growth&mode=pairfeed&t=88) · [Switch off the first write](https://rule30.computer/#circuits?demo=growth&mode=pairfeed&word=01&t=88)
+
 Each of four initial rows runs on its own. **Only sites 36 and 48
 vary.** They start at `a` and `b` and select the two possible writes
 in the cyclic tag input `0a0b0` for table `(ε, 01)`.

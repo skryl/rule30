@@ -1,3 +1,5 @@
+import {repetitionRun} from "./repetition.mjs";
+import {pairfeedRun} from "./pairfeed.mjs";
 import {forgeRun} from "./forge.mjs";
 import {tripwireRun} from "./tripwire.mjs";
 import {wheelRun} from "./wheel.mjs";
@@ -127,6 +129,8 @@ export const controllerModes={
   tripwire:["Drive a queue from a moving sender","100","Bits / relay",0],
   wheel:["Read a fresh write two turns later","10","Bits / edit",0],
   holly:["Run six rules with a missing beat","101","Input tape",0],
+  repetition:["Correct one damaged signal copy","111","Copies / links",0],
+  pairfeed:["Keep two generated pairs together","11","Switches A B",0],
   triplet:["Write behind a third bit at site 23","010","Tape / pin",0],
   qduo:["Stop after consuming a zero","1","Tape / edit",0],
   qneedle:["Wait for a generated one","10","Tape / edit",0],
@@ -283,7 +287,7 @@ export const controllerBuilders={
   qecho:dock,qdock:dock,qbeat:beat,qgap:gap,bocto:octo,bquint:quint,rrail:railMemory,
   qgrow:growing,qlane:lane,qretry:retry,qseed:generations,qspan:remoteHead,qfront:fastest,rdrum:drum,rlive:liveSwitch,btwist:twist,btorch:torch,
   qbinary:retriedClock,qfour:retriedClock,
-  qtrigger:triggerClock,qfree:freeClock,qchord:freeClock,qport:portClock,qflag:flagClock,qreturn:returnClock,reel:reelClock,loopback,triplet,forge:forgeRun,tripwire:tripwireRun,wheel:wheelRun,holly:hollyRun,qduo:directClock,qneedle:directClock,
+  qtrigger:triggerClock,qfree:freeClock,qchord:freeClock,qport:portClock,qflag:flagClock,qreturn:returnClock,reel:reelClock,loopback,triplet,repetition:repetitionRun,pairfeed:pairfeedRun,forge:forgeRun,tripwire:tripwireRun,wheel:wheelRun,holly:hollyRun,qduo:directClock,qneedle:directClock,
   qpocket:pocket,qstop:stopClock,
   qmatch:islands,qislands:islands,qspruce:spruce,
   qreader:reader,qalias:alias,qpanel:panel,qcut:panel,qgrove:panel,

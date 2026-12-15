@@ -1,5 +1,7 @@
 # A three-cell code that repairs one wrong bit
 
+[Try a damaged copy](https://rule30.computer/#circuits?demo=growth&mode=repetition&word=101&t=389) · [Compare a damaged quiet word](https://rule30.computer/#circuits?demo=growth&mode=repetition&word=001&t=389)
+
 Encode **send** as `111` and **quiet** as `000`. Change any one of
 the three cells, or leave them alone. The ordinary Rule 30 evolution
 produces the same answer. Even the first packet time is unchanged.

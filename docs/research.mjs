@@ -110,8 +110,8 @@ export const approaches=[
     gap:"A reliable halt signal",
     summary:"Queue and Bell represent arbitrary tag programs using an external reader. Fixed detectors now work on every input of several decidable tables, including one with a nonregular marked language. A universal table remains open.",
     needs:[
-      ["Queue", "Keep a receiver ready through unboundedly many generated writes on a universal table. Current guards use special input families or a prepared time."],
-      ["Bell", "Generate the next comparison from live data even when earlier writes alter later phases. The all-input constructions still prepare a finite list of tests."],
+      ["Queue", "Keep a receiver ready through unboundedly many generated writes. Tripwire accepts a stop at every phase, but both demonstrated branches still exit."],
+      ["Bell", "Generate the next comparison from live data. Spool can wait for arbitrarily many pairs. Those pairs are all identical and its input family is restricted."],
       ["Either layout", "For one universal table, prove that the physical signal appears exactly when the source reaches its marked instruction, including silence on every nonhalting input."],
     ],
     groups:[

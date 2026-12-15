@@ -136,6 +136,15 @@ def expected(mode, word, state):
         if word.startswith("LIVE"):
             return install(SEED)
         return encode(word)
+    if mode == "repetition":
+        from watch_head_canal_repetition import install as repeated
+        parts = word.split("/")
+        n = int(parts[1]) if len(parts) > 1 else 2
+        return repeated(parts[0], n, "011101" if len(parts) == 3 else "0")
+    if mode == "pairfeed":
+        from quick_stop_pair_feed import seed as switched
+        from quick_stop_free import install as pair_feed
+        return pair_feed(switched(int(word[0]), int(word[1])))
     if mode == "holly":
         from hidden_tile_holly_switch import board, RULES
         return board(word.replace("-", ""), len(RULES))

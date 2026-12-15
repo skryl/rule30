@@ -45,6 +45,10 @@ export function tripwireRun(p){
     flag?"All three sites come from the moving computation.":"This copy replaces the delivered word with "+word+" just after this sample.","224, 220, 219");
   add(704,63,1,[0],"Relay","A single cell selects the path",
     "The stationary queue has finished 32 laps. "+(control===null?"The relay is high exactly for 100.":"After sampling, set the relay to "+control+" on this copy."),"Site 63");
+  const pulse=sim.read(904,28,4);
+  check((pulse==="0101")===(rewrite===924));
+  add(904,28,4,[0,1,2,3],"Pulse",pulse==="0101"?"A stop word arrives":"The stop word is absent",
+    "In a continuing lap, inserting 0101 at these sites can force a stop at any phase. In the ordinary run the release has already begun when 0101 appears.","28 to 31");
   if(rewrite!==924)add(924,21,5,[0,3,4],"Wait","Four more laps","The control still selects 11 here. Four more laps precede the exit.","21, 24, 25");
   add(rewrite,21,5,[0,3,4],"Write","Write 10 after "+rewrite/22+" laps",
     "Three lows make the singleton write 10 in place of its usual 11. The queue now drains.","21, 24, 25");
@@ -78,7 +82,7 @@ export function tripwirePanel(s){
         <div><span>Alarm · 11101</span><b data-tw-report></b></div>
       </div>
     </div>
-    <div class="row"><span>Jump to</span>${[[154,"Delivery"],[704,"Relay"],[rewrite,"Write 10"],[empty,"Empty"],[report,"Alarm"]].map(([t,label])=>`<button data-pass="${t}">${label}</button>`).join("")}</div>
+    <div class="row"><span>Jump to</span>${[[154,"Delivery"],[704,"Relay"],[904,"Pulse"],[rewrite,"Write 10"],[empty,"Empty"],[report,"Alarm"]].map(([t,label])=>`<button data-pass="${t}">${label}</button>`).join("")}</div>
     <small>100 with the automatic relay is the ordinary orbit. Other settings compare copies just after a sample. All of them eventually signal.</small>
   </div>`;
 }

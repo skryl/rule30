@@ -1,3 +1,5 @@
+import {repetitionPanel,displayRepetition} from "./repetition.mjs";
+import {pairfeedPanel,displayPairfeed} from "./pairfeed.mjs";
 import {forgePanel,displayForge} from "./forge.mjs";
 import {tripwirePanel,displayTripwire} from "./tripwire.mjs";
 import {wheelPanel,displayWheel} from "./wheel.mjs";
@@ -9,7 +11,7 @@ import {reelPanel,displayReel} from "./reel.mjs";
 import {readerPanel,displayReader} from "./halt-reader.mjs";
 import {columnPanel,displayColumn} from "./halt-panels.mjs";
 import {replyPanel,displayReplies} from "./halt-islands.mjs";
-export const rounds=new Set(["qbinary","qfour","qtrigger","qfree","qchord","qport","qflag","qreturn","reel","loopback","triplet","forge","tripwire","wheel","holly","qduo","qneedle","qpocket","qstop","qmatch","qislands","qspruce","qreader","qalias","qpanel","qcut","qgrove","qduet","qmast","qrunway","qendless","qcanopy","qrestore","qfork","racorn","bwell","bchain2","rpair","qgrow","qlane","qretry","qseed","qspan","qfront","rdrum","rlive","btwist","btorch","qecho","qdock","qbeat","qgap","bocto","bquint","rrail","qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap","qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut","qcanal","qnor","qrearm","bgrow","sparse","qtwin","brelay","qswitch","batch","shutter","qcycle","qfirst","qsieve","bstation","aperture","stopcell","siren","bell","qcontact","tagqueue","tagmark","walk","slots","reclaim","threegate","equity","sweepread","tritloop","balances","deck","gray","writeback","twowrites","routed","glider","seam","duplex",
+export const rounds=new Set(["qbinary","qfour","qtrigger","qfree","qchord","qport","qflag","qreturn","reel","loopback","triplet","repetition","pairfeed","forge","tripwire","wheel","holly","qduo","qneedle","qpocket","qstop","qmatch","qislands","qspruce","qreader","qalias","qpanel","qcut","qgrove","qduet","qmast","qrunway","qendless","qcanopy","qrestore","qfork","racorn","bwell","bchain2","rpair","qgrow","qlane","qretry","qseed","qspan","qfront","rdrum","rlive","btwist","btorch","qecho","qdock","qbeat","qgap","bocto","bquint","rrail","qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap","qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut","qcanal","qnor","qrearm","bgrow","sparse","qtwin","brelay","qswitch","batch","shutter","qcycle","qfirst","qsieve","bstation","aperture","stopcell","siren","bell","qcontact","tagqueue","tagmark","walk","slots","reclaim","threegate","equity","sweepread","tritloop","balances","deck","gray","writeback","twowrites","routed","glider","seam","duplex",
   "fourkey","carryscan","walltest","shuttle","rayread","ribbon","mxprogram","mxloop","mxalarm",
   "vault","speednand","sampler","cues","journey","lasting"]);
 function schedule(s){
@@ -70,6 +72,8 @@ export function roundPanel(s){
   if(s.tripwire)return tripwirePanel(s);
   if(s.wheel)return wheelPanel(s);
   if(s.holly)return hollyPanel(s);
+  if(s.repetition)return repetitionPanel(s);
+  if(s.pairfeed)return pairfeedPanel(s);
   if(s.loopback)return loopbackPanel(s);
   if(s.reel)return reelPanel(s);
   if(s.readerAt)return readerPanel();
@@ -86,6 +90,8 @@ export function updateRound(panel,s,t){
   if(s.tripwire)return displayTripwire(panel,s,t);
   if(s.wheel)return displayWheel(panel,s,t);
   if(s.holly)return displayHolly(panel,s,t);
+  if(s.repetition)return displayRepetition(panel,s,t);
+  if(s.pairfeed)return displayPairfeed(panel,s,t);
   if(s.loopback)return displayLoopback(panel,s,t);
   if(s.reel)return displayReel(panel,s,t);
   if(s.readerAt)return displayReader(panel,s,t);

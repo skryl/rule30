@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,775);
+  assert.equal(titles.size,788);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -955,6 +955,23 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     for(let t=0;t<=s.end;t++)assert.equal(s.read(t,1,7)==="1101000",t%442===0);
   }
   for(const word of ["01-","1112","0".repeat(33)])assert.throws(()=>storageRun(null,{mode:"reel",word}));
+  for(let j=0;j<8;j++)for(const [tail,n] of [["",2],["/0",0],["/6/N",6]]){
+    const bits=j.toString(2).padStart(3,"0"),word=bits+tail;
+    const {repetition:r}=replayStorage({mode:"repetition",word});
+    const on=bits.split("1").length>=3;
+    assert.equal(r.first,on?131+129*n:-1);
+    assert.equal(r.times.length,on?n+1:0);
+    assert.equal(r.trace[r.beat],on?"0":"1");
+  }
+  for(const [word,arrivals,report] of [["00",[],142],["10",[44],186],["01",[88],186],["11",[44,88],230]]){
+    const {pairfeed:r}=replayStorage({mode:"pairfeed",word});
+    assert.deepEqual(r.arrivals,arrivals);
+    assert.equal(r.report,report);
+    assert.equal(r.empty,report-32);
+    assert.equal(r.turns[4].queue,["0","001","001","00101"][parseInt(word,2)]);
+  }
+  for(const [mode,word] of [["repetition","00"],["repetition","111/33"],["pairfeed","000"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
   for(const [word,dates] of [["-",[]],["01010",[1699,2243]],["010100",[]],["011",[1155,1369]],["1",[281]]]){
     const {forge}=replayStorage({mode:"forge",word});
     assert.deepEqual(forge.reports.map(r=>r.t),dates);

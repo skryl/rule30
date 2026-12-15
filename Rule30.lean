@@ -1283,3 +1283,6 @@ import Rule30.HiddenTileHollyBridgePulse
 import Rule30.HiddenTileHollyHubExample
 import Rule30.ForwardLoomSeamResult
 import Rule30.QuickStopTripwirePulseNatural
+import Rule30.WatchHeadCanalBetweenWest
+import Rule30.HiddenTileHollyHubLimit
+import Rule30.HiddenTileHollyBridgeFixedPulse

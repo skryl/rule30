@@ -513,3 +513,17 @@
 .receiving [data-symbol],.receiving [data-key],.receiving [data-reel-phase]{color:var(--accent)}
 .reel-record .reel-history{margin-top:5px}
 .reel-history b{color:var(--aqua);font-size:16px}
+
+/* A matched pair of thirteen-tick comparisons. */
+.rep-copies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rep-copies button{display:grid;gap:3px;justify-items:center;height:auto;padding:.55em .25em;line-height:1.3;border:1px solid var(--line)}
+.rep-copies button small{color:inherit;font:500 11px var(--mono)}
+.rep-copies button b{font:500 22px var(--mono)}
+.repetition-chart [data-rep-scope]{width:100%;display:block;max-width:610px;margin:5px auto 10px}
+[data-rep-scope] text{fill:var(--muted);font:500 11px var(--mono)}
+[data-rep-scope] path{fill:none;stroke-width:1.8;stroke-linejoin:round}
+.rep-then{stroke:var(--aqua)}
+.rep-now{stroke:var(--accent)}
+[data-rep-scope] rect{fill:var(--purple);fill-opacity:.34}
+.repetition-chart .reel-record{margin:9px 0}
+.repetition-chart .reel-record b{letter-spacing:0}

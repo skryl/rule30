@@ -1,4 +1,10 @@
 export const titles={
+  repetition:["Repair a damaged signal",
+    "Three adjacent cells carry one bit. The sender converts a majority of ones into an identical packet. A majority of zeroes leaves the receiver quiet forever.",
+    "Try 111, then flip any copy. Compare 000 and 001. Add /6 for six links and /6/N for a patterned eastern tail."],
+  pairfeed:["Read back two separate writes",
+    "A five-place queue can keep two new pairs pending together. Only two sites vary across all four input rows. No edits occur during the run.",
+    "Choose 11 for both writes, 01 or 10 for one and 00 for neither. Compare the two one-write runs on tick 88."],
   forge:["Read the queue a second time",
     "The sender writes a pair on every one. On input 01010 two writes of 01 travel back to one of two receiving sites. Their second bits issue 11. A single fixed pattern detects those writes.",
     "Enter at most 24 bits or − for empty. Add one final zero to 01010 and compare the return pass."],
@@ -50,6 +56,18 @@ export const titles={
 };
 
 export const notes={
+  repetition:["Where does the error get corrected?",
+    "Put 000 or 111 in three adjacent cells. At two links these are sites 126 to 128. A single bad copy still leaves two cells carrying the intended bit. Only the initial row changes. The clock comparison uses site 0 alone.",
+    "For send, all four variants produce the same 16-bit word at tick 130. It travels 41 sites west every 129 ticks. One tick after it arrives the clock misses a high. The plot compares each value with the same site 13 ticks earlier. Purple marks differences.",
+    "Every quiet variant enters a closed set by tick 217. Arbitrary changes strictly east of the protected 228 cells cannot defeat either result. The simulation offers two initial eastern backgrounds. Two wrong data copies reverse the decision. The theorem assumes the rest of the transmitter is intact.",
+    "WATCH_HEAD_CANAL_REPETITION",["WatchHeadCanalRepetitionClock","Repetition.receiver",94],
+    ["WatchHeadCanalRepetitionTransmission","Follows.recover",69],["WatchHeadCanalRepetitionClock","Follows.correct",81]],
+  pairfeed:["How do we know both writes survived?",
+    "The input is 0a0b0. Sites 36 and 48 hold a and b initially. The cyclic rules are ε and 01. Each step removes one symbol. On a one the active rule appends its string. The input bits reach site 38 at ticks 22 and 66.",
+    "At 44 and 88, a successful write places 0 and 1 at sites 30 and 34. On tick 88 sites 36 and 34 still tell us which writes took place. Sites 21 and 46 give their two-bit sum. With both writes, the generated symbols reach the head at 110, 132, 154 and 176.",
+    "The interpreter for the tape uses sites 1 through 51 on one row. The independent stop test scans site 3 every tick for 11101. It fires 32 ticks after the queue empties. The proof covers these four inputs, with room for five symbols.",
+    "QUICK_STOP_PAIR_FEED",["QuickStopPairFeedTape","PairFeed.simulation",57],
+    ["QuickStopPairFeedAlarm","PairFeed.joint",55],["QuickStopPairFeedAlarm","PairFeed.finish",16]],
   forge:["How can a new bit make another write?",
     "The program alternates 11 and 01. Every command takes one input bit and appends its current pair on a one. There is one 272-cell record per original item. The first head stays at one site or alternates between two sites 64 cells apart.",
     "Every slot moves right. After the first pass the nonvacant slots form the new tape on one row. On 01010 the two pairs are both 01. Each generated one is now in the 11 phase. This produces 11011110011 at sites −10 to 0 on ticks 1699 and 2243.",
@@ -194,12 +212,18 @@ export const notes={
 };
 
 export const steps={
+  repetition:[["111",0,"Three copies","Input"],["101",130,"Single error","Send"],["101",259,"Regenerate","Link"],
+    ["101",389,"Missing high","Beat"],["010",217,"The quiet set","Lock"],["010",389,"Clock holds","Beat"],
+    ["111/6/N",905,"Six links and a patterned tail","Beat"]],
+  pairfeed:[["11",0,"Both switches","Input"],["11",22,"First append","Write"],["11",44,"First arrival","Slot"],
+    ["11",66,"Second append","Write"],["11",88,"Two pending pairs","Both"],["11",110,"Reread generated zero","Read"],
+    ["11",230,"Five-tick alarm","Alarm"],["01",88,"Second write only","Both"],["10",88,"First write only","Both"]],
   forge:[["01010",0,"First input","Start"],["01010",281,"Write 01","Write"],
     ["01010",1369,"All output slots","Tape"],["01010",1641,"Return from slot 1","Read"],
     ["01010",1698,"Generated one","Gate"],["01010",1699,"First 11","Mark"],
     ["01010",2243,"Second 11","Mark"],["010100",1971,"Another 01 instead","Quiet"]],
   tripwire:[["100",22,"Reread a new one","Read"],["100",154,"Generate 100","Write"],
-    ["100",704,"Relay after 32 laps","Relay"],["100",924,"Choose 10","Exit"],["100",978,"Extra high","Alarm"],
+    ["100",704,"Relay after 32 laps","Relay"],["100",904,"Stop word 0101","Pulse"],["100",924,"Choose 10","Exit"],["100",978,"Extra high","Alarm"],
     ["101",924,"Changed delivery","Wait"],["101",1066,"Four laps later","Alarm"],["101/1",978,"Restore high","Relay"]],
   wheel:[["10",0,"Two bits","Start"],["10",16075,"First read","Child"],
     ["10",206739,"First arrival","Pin"],["10",206750,"New pair","Pair"],
@@ -280,6 +304,25 @@ export const steps={
 
 export function results(rev,run){
   return [
+    ["One wrong data copy is corrected",[
+      ["Only three data sites vary","The framing bits agree for all eight versions of the input.",["WatchHeadCanalRepetitionClock","Repetition.outside",rev,8],run("repetition",0)],
+      ["A damaged send recovers the whole packet","Any two highs suffice for the same pulse at tick 130. Each link regenerates all 16 bits.",["WatchHeadCanalRepetitionTransmission","Follows.recover",rev,69],run("repetition",130,"101")],
+      ["A damaged quiet word stays silent","Every version with at least two zeroes locks permanently. The uncontrolled eastern exterior can change on every tick.",["WatchHeadCanalRepetitionTransmission","Follows.quiet",rev,97],run("repetition",217,"001")],
+      ["One stationary comparison detects the answer","A mismatch at site 0 thirteen ticks apart suffices at any distance. The receiver never inspects the three data cells.",["WatchHeadCanalRepetitionClock","Repetition.receiver",rev,94],run("repetition",389,"110")],
+      ["The corrected pulse keeps its exact time","The first missed high follows tick 130 plus 129 per link. Neither the bad input position nor the eastern tail changes that time.",["WatchHeadCanalRepetitionClock","Follows.missing",rev,63],run("repetition",905,"011/6/N")],
+    ]],
+    ["Two generated pairs in the same queue",[
+      ["Two independent switches set four inputs","Only sites 36 and 48 vary in the initial row.",["QuickStopPairFeedPins","PairFeed.switches",rev,10],run("pairfeed",0)],
+      ["Both choices survive until tick 88","Sites 36 and 34 hold the first and second choices together.",["QuickStopPairFeedAlarm","PairFeed.joint",rev,55],run("pairfeed",88)],
+      ["The same row also holds their sum","Sites 21 and 46 hold carry and low bit of the sum.",["QuickStopPairFeedAlarm","PairFeed.sum",rev,41],run("pairfeed",88,"01")],
+      ["Both new pairs reach the head in order","On input 01010, the four generated symbols return after the five original ones.",["QuickStopPairFeedTape","PairFeed.reread",rev,63],run("pairfeed",154)],
+      ["A fixed column reports exhaustion","The first 11101 completes at tick 142 plus 44 per successful write.",["QuickStopPairFeedAlarm","PairFeed.date",rev,32],run("pairfeed",230)],
+    ]],
+    ["Tripwire accepts a stop at any phase",[
+      ["One four-site word forces a release","If the current lap and two more would write 11, placing 0101 at sites 28 to 31 suffices at any tick of this lap.",["QuickStopTripwirePulseResult","Pulse.available",rev,10],run("tripwire",904)],
+      ["An unedited occurrence is a warning","On these starts the alarm must already have occurred or follow within 98 ticks.",["QuickStopTripwirePulseResult","Pulse.warning",rev,21],run("tripwire",978)],
+      ["A stop in progress produces the word","The ordinary row shows 0101 at tick 904. The stop sequence has already begun. A different test establishes the effect of inserting the word during a continuing lap.",["QuickStopTripwirePulseNatural","Pulse.actual",rev,51],run("tripwire",904)],
+    ]],
     ["One stationary clock and eight tape codes",[
       ["One input cell changes the entire verdict","On inputs 101 and 111 only site 73 differs. The traces at −850 first diverge at tick 210,058.",["HiddenTileHollySwitch","Direct.switch",rev,41],run("holly",210058)],
       ["Six cyclic rules fit on eight starting tapes","The program admits four halting inputs and four that continue forever.",["HiddenTileHollySix","Six.experiment",rev,82],run("holly",417378,"111")],
