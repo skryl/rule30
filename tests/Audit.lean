@@ -15053,6 +15053,7 @@ audit_batch {
 #print axioms Quick.Seven.Library.Braid.Lookup.complete
 }
 
+audit_batch {
 #print axioms Quick.Seven.Library.Braid.Lookup.endpoints
 #print axioms Quick.Seven.Library.Braid.Lookup.one_site
 #print axioms Quick.Seven.Library.Braid.Lookup.route
@@ -15293,3 +15294,46 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Four.Counter.Wall.Single.initial
 #print axioms Rotor.Front.Pair.Compass.Four.Counter.Wall.Single.exact
 #print axioms Rotor.Front.Pair.Compass.Four.Counter.Wall.Single.pair
+#print axioms Quad.Glider.Echo.start
+#print axioms Quad.Glider.Echo.left_period
+#print axioms Quad.Glider.Echo.tails
+#print axioms Quad.Glider.Echo.passive
+#print axioms Quad.Glider.Echo.later
+#print axioms Quad.Glider.Echo.command
+#print axioms Quad.Glider.Echo.waits
+#print axioms Quad.Glider.Echo.arrival
+#print axioms Quad.Glider.Echo.slow
+#print axioms Quad.Glider.Echo.onward
+}
+
+#print axioms Quad.Glider.Echo.moving
+#print axioms Quad.Glider.Echo.visit
+#print axioms Quad.Glider.Echo.receive
+#print axioms Quad.Glider.Echo.restore
+#print axioms Quad.Glider.Echo.consume
+#print axioms Quad.Glider.Echo.Line.ahead
+#print axioms Quad.Glider.Echo.Line.block
+#print axioms Quad.Glider.Echo.Line.speed
+#print axioms Quad.Glider.Echo.Line.exact
+#print axioms Quad.Glider.Echo.Line.alarm
+#print axioms Quad.Glider.Echo.Line.first
+#print axioms Quad.Glider.Echo.Line.ratio
+#print axioms Quad.Glider.Echo.turn
+#print axioms Quad.Glider.Echo.selector
+#print axioms Quad.Glider.Echo.deviation
+#print axioms Quad.Glider.Echo.send
+#print axioms Quad.Glider.Echo.release_bit
+#print axioms Quad.Glider.Echo.write
+#print axioms Quad.Glider.Echo.quiet_forever
+#print axioms Quad.Glider.Echo.hold
+#print axioms Quad.Glider.Echo.early
+#print axioms Quad.Glider.Echo.change
+#print axioms Quad.Glider.Echo.rest
+#print axioms Quad.Glider.Echo.straight
+#print axioms Quad.Glider.Echo.handoff
+#print axioms Quad.Glider.Echo.only_one
+#print axioms Quad.Glider.Echo.unmodified
+#print axioms Quad.Glider.Echo.speed
+#print axioms Quad.Glider.Echo.response
+#print axioms Quad.Glider.Echo.Line.beyond
+#print axioms Quad.Glider.Echo.Line.causal

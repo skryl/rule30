@@ -415,3 +415,4 @@ import Rule30.CompassSwingTwin
 import Rule30.CompassBellSyncVisit
 import Rule30.ForwardLocal
 import Rule30.TransitSingleWindow
+import Rule30.Quad.GliderEchoCausal
