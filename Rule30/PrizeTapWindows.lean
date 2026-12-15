@@ -78,25 +78,40 @@ theorem spacing {l : Nat} (a : Tap x p k) (b : Tap x q l) (ord : k < l) :
       permanent a (by omega), echo a (by omega), first, high] at next
     contradiction
 
-/-- In physical coordinates the equal pair starts at the tap or just before it. -/
-theorem flank (h : Tap x p k) (late : live p k ≤ t) :
+/-- A low site and a high site with one arbitrary bit between them.
+The center of a marker need not be a tap. -/
+structure Marker (x : Row) (k start : Nat) : Prop where
+  low : ∀ {t}, start ≤ t → ray x t (k-1 : Int) = false
+  high : ∀ {t}, start ≤ t → ray x t (k+1) = true
+
+theorem marker (h : Tap x p k) : Marker x k (live p k) :=
+  ⟨fun late => h.guard (by unfold live at late; omega), fun late => permanent h late⟩
+
+variable {start : Nat}
+
+theorem Marker.flank (h : Marker x k start) (late : start ≤ t) :
     ∃ j : Int, (k : Int)-t-1 ≤ j ∧ j ≤ (k : Int)-t ∧ run x t j = run x t (j+1) := by
   cases b : ray x t k with
   | true =>
     refine ⟨(k : Int)-t, by omega, by omega, ?_⟩
     rw [show (k : Int)-t+1 = (k : Int)+1-t by omega]
-    exact b.trans (permanent h late).symm
+    exact b.trans (h.high late).symm
   | false =>
     refine ⟨(k : Int)-t-1, by omega, by omega, ?_⟩
     rw [Int.sub_add_cancel, show (k : Int)-t-1 = (k : Int)-1-t by omega]
-    exact (h.guard (show (k-1)*p ≤ t by unfold live at late; omega)).trans b.symm
+    exact (h.low late).trans b.symm
 
-private theorem zero (h : Tap x p k) (near : (q : Int) = s+i-k)
-    (pos : 0 < q) (late : live p k + (q-1)/5 ≤ s) :
+/-- In physical coordinates the equal pair starts at the tap or just before it. -/
+theorem flank (h : Tap x p k) (late : live p k ≤ t) :
+    ∃ j : Int, (k : Int)-t-1 ≤ j ∧ j ≤ (k : Int)-t ∧ run x t j = run x t (j+1) :=
+  (marker h).flank late
+
+private theorem zero (h : Marker x k start) (near : (q : Int) = s+i-k)
+    (pos : 0 < q) (late : start + (q-1)/5 ≤ s) :
     ∃ d : Nat, 5*d ≤ 3*q+15 ∧ run x (s+d) i = false := by
   let m := (q-1)/5
   let d := q+1-2*m
-  obtain ⟨j,lo,hi,equal⟩ := flank h (show live p k ≤ s-m by unfold m; omega)
+  obtain ⟨j,lo,hi,equal⟩ := h.flank (show start ≤ s-m by unfold m; omega)
   apply Classical.byContradiction
   intro no
   apply Windows.pair_limit (s:=s) (k:=m) (d:=d) (i:=i) equal _
@@ -106,8 +121,8 @@ private theorem zero (h : Tap x p k) (near : (q : Int) = s+i-k)
   | true => rfl
   | false => exact False.elim (no ⟨u,by unfold d m at *;omega,b⟩)
 
-private theorem one (h : Tap x p k) (near : (q : Int) = s+i-k)
-    (pos : 0 < q) (late : live p k + (q-1)/5 ≤ s) :
+private theorem one (h : Marker x k start) (near : (q : Int) = s+i-k)
+    (pos : 0 < q) (late : start + (q-1)/5 ≤ s) :
     ∃ d : Nat, 5*d ≤ 11*q+10 ∧ run x (s+d) i = true := by
   apply Classical.byContradiction
   intro no
@@ -131,7 +146,7 @@ private theorem one (h : Tap x p k) (near : (q : Int) = s+i-k)
             (fun v l r => low v (by omega) (by unfold a at *; omega))
           exact False.elim (Bool.false_ne_true (b.symm.trans bad))
       have off := Plan.ShortAlarm.blank (q-1) blank ((k : Int)+1-s) (by omega) (by omega)
-      exact False.elim (Bool.false_ne_true (off.symm.trans (permanent h (by omega))))
+      exact False.elim (Bool.false_ne_true (off.symm.trans (h.high (by omega))))
   have fits : (2*q-1)/5 < q := (Nat.div_lt_iff_lt_mul (by decide : 0 < 5)).mpr (by omega)
   obtain ⟨d,bound,off⟩ := zero (s:=a) (i:=i+1) (q:=2*q) h
     (by unfold a;omega) (by omega) (by unfold a;omega)
@@ -139,14 +154,20 @@ private theorem one (h : Tap x p k) (near : (q : Int) = s+i-k)
     (fun v l r => low v (by unfold a at *; omega) (by unfold a at *; omega))
   exact Bool.false_ne_true (off.symm.trans bad)
 
-/-- A fixed column q sites to the right of a sufficiently old tap at
-time s must display the requested color within this many further ticks. -/
-theorem window (h : Tap x p k) (near : (q : Int) = s+i-k)
-    (pos : 0 < q) (late : live p k + (q-1)/5 ≤ s) (v : Bool) :
+/-- The waiting-time bounds use only the marker's two permanent sites. -/
+theorem Marker.window (h : Marker x k start) (near : (q : Int) = s+i-k)
+    (pos : 0 < q) (late : start + (q-1)/5 ≤ s) (v : Bool) :
     ∃ d : Nat, 5*d ≤ (if v then 11*q+10 else 3*q+15) ∧ run x (s+d) i = v := by
   cases v with
   | true => exact one h near pos late
   | false => exact zero h near pos late
+
+/-- A fixed column q sites to the right of a sufficiently old tap at
+time s must display the requested color within this many further ticks. -/
+theorem window (h : Tap x p k) (near : (q : Int) = s+i-k)
+    (pos : 0 < q) (late : live p k + (q-1)/5 ≤ s) (v : Bool) :
+    ∃ d : Nat, 5*d ≤ (if v then 11*q+10 else 3*q+15) ∧ run x (s+d) i = v :=
+  (marker h).window near pos late v
 
 theorem far_tap (root : Root x) (n : Nat) : ∃ k, Tap x (2^n) k ∧ 5*n < k := by
   induction n with
