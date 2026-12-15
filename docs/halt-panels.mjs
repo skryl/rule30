@@ -234,12 +234,22 @@ export function columnPanel(s){
       <span>Last 11</span><code data-newer></code>
       <span data-beat></span>
     </div>
+    ${s.signal.chorus?`<div class="beat-scope">
+      <span>0 AND 2</span><code data-chorus></code><span data-heard></span>
+      <span>Cycle</span><code>01101011100</code>
+    </div>`:""}
   </div>`;
 }
 export function displayColumn(panel,s,t){
   const box=panel.querySelector(".column-meter");
   const [last,now]=box.querySelectorAll("b"),{first,broken,bits,site=2,pattern="00",lag=11}=s.signal.column;
   const read=i=>bits?bits[i]:s.cell(i,site);
+  if(s.signal.chorus){
+    const {joined,breaks}=s.signal.chorus;
+    box.querySelector("[data-chorus]").textContent=joined.subarray(Math.max(0,t-4),t+1).join("").padStart(5,"·");
+    box.querySelector("[data-heard]").textContent=t<4?"Collecting five readings":
+      breaks.includes(t)?"Outside cycle · report at "+t:"Within cycle · no report at "+t;
+  }
   if(bits)displayScope(panel,s,t);
   last.textContent=t?read(t-1):"–";
   now.textContent=read(t);

@@ -1,5 +1,6 @@
 // Run with node tests/site.mjs from the repository root. No browser required.
 import "./site_counters.mjs";
+import "./site_ping.mjs";
 import {wake, history as wakeHistory, probe as wakeProbe} from "../docs/wake-engine.mjs";
 import {loop} from "../docs/loop-engine.mjs";
 import {moving, act, compileMoving, MAX_ROUNDS} from "../docs/moving-engine.mjs";
@@ -38,7 +39,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,661);
+  assert.equal(titles.size,674);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -936,6 +937,11 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     assert.equal(s.signal.first,fires?date+1:null);
     assert.equal(s.signal.triple,fires?date-1:null);
     assert.deepEqual(s.signal.quartet.slice(0,2),fires?[date+5,date+7]:[]);
+    assert.equal(s.signal.chorus.breaks[0]??null,fires?date:null);
+    if(fires){
+      assert.equal(s.signal.chorus.joined.slice(date-4,date+1).join(""),"10100");
+      assert(s.signal.chorus.breaks.some(t=>t>=date+5));
+    }
     if(fires)assert.equal(s.events.find(e=>e.id==="Four").value,"1111");
     assert.equal(s.seed.data.length,word[0]==="0"?1838:29153);
     assert.equal(s.signal.column.bits[date],Number(!fires));

@@ -33,9 +33,16 @@ function build(w){
 function observe(sim){
   let triple=null,pair=null,broken=null,echo=null;
   const column=new Uint8Array(sim.end+1),quartet=[];
+  const joined=new Uint8Array(sim.end+1),breaks=[];
+  const cycle="01101011100".repeat(2);
+  const quiet=new Set(Array.from({length:11},(_,i)=>parseInt(cycle.slice(i,i+5),2)));
+  let window=0;
   for(let t=0;t<=sim.end;t++){
     const b=sim.cell(t,2);
     column[t]=b;
+    joined[t]=b&sim.cell(t,0);
+    window=(2*window+joined[t])&31;
+    if(t>=4&&!quiet.has(window))breaks.push(t);
     if(pair===null&&t&&!b&&!column[t-1])pair=t;
     if(!broken&&t>=11&&column[t-11]!==b)broken={tick:t,old:column[t-11],bit:b};
     if(triple===null&&!b&&!sim.cell(t,1)&&!sim.cell(t,3))triple=t;
@@ -47,7 +54,8 @@ function observe(sim){
   check(pair===null?triple===null&&echo===null:
     triple===pair-1&&echo===pair+1&&broken.old===1&&broken.bit===0);
   check(pair===null?!quartet.length:quartet[0]===pair+5);
-  return {triple,pair,broken,echo,column,quartet};
+  check((breaks[0]??null)===pair);
+  return {triple,pair,broken,echo,column,quartet,chorus:{joined,breaks}};
 }
 
 function visits(w,layout){
@@ -70,7 +78,7 @@ export function pocket(p){
   if(!/^[01]{2}$/.test(w))throw Error("Enter exactly two bits. Try 00, 01, 10 or 11.");
   const setup=build(w),{seed,tick,pin,end}=setup,edit=[tick,pin];
   const sim=packedOrbit(seed,end,-540,pin+540,changes(p,edit));
-  const {triple,pair,broken,echo,column,quartet}=observe(sim);
+  const {triple,pair,broken,echo,column,quartet,chorus}=observe(sim);
   const log=visits(w,setup),empty=!log.at(-1).tape;
   check(empty===(w[1]==="0")&&sim.cell(tick,pin)===Number(empty));
   check(pair===(empty!==!!p.flip?end-22:null));
@@ -119,7 +127,7 @@ export function pocket(p){
   }
   const result=lesson(sim,p,events,edit,"Moving queue · stationary clock",
     "The moving empty test and the fixed column use different sites. Only site 2 is needed to recognize two zeros.",
-    {first:echo,triple,quartet,compareAt:reading,column:{first:pair,broken,bits:column},pocket:{log,pin,tick,empty,key:sim.cell(tick,pin)}});
+    {first:echo,triple,quartet,chorus,compareAt:reading,column:{first:pair,broken,bits:column},pocket:{log,pin,tick,empty,key:sim.cell(tick,pin)}});
   const regions=result.regions;
   result.regions=t=>[[2,1,pair!==null&&(t===pair||t===pair-1)?"data":"pulse"],...regions(t)];
   result.siteAxis=true;

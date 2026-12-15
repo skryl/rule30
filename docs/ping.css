@@ -1,0 +1,73 @@
+.ping-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,30%)}
+.ping-config{justify-content:space-between;flex-wrap:wrap}
+.ping-config form{display:flex;gap:12px;align-items:center;margin-left:0}
+.ping-config input{font:16px var(--mono);color:var(--accent);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 12px;width:15ch}
+.ping-example{font-size:14px;color:var(--muted)}
+.ping-example b{font:14px var(--mono);color:var(--text)}
+.ping-example:hover,.ping-example:hover b{color:var(--accent)}
+.ping-tracks{min-width:0;padding:21px 24px;background:#0e151c}
+.ping-title,.ping-choice{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ping h2{font-size:22px}
+.ping-choice{gap:3px;padding:3px;background:#080e13;border-radius:8px}
+.ping-choice button{font-size:14px;padding:9px 13px;border-radius:6px;color:var(--muted)}
+.ping-choice [aria-pressed=true]{background:#263740;color:var(--text)}
+.ping-choice button:hover{color:var(--accent)}
+.ping-track,.ping-header{display:grid;grid-template-columns:110px 1fr 75px;gap:12px;align-items:center}
+.ping-header{margin:23px 0 10px;font-size:13px;color:var(--muted)}
+.ping-header span:nth-child(2){text-align:center}
+.ping-header span:last-child{text-align:right}
+.ping-set{border-top:1px solid var(--line);padding:10px 0 12px}
+.ping-set p,.ping-label{font-size:13px;letter-spacing:.025em;color:var(--muted)}
+.ping-set.matched p{color:var(--accent)}
+.ping-track{margin-top:9px;--status:var(--muted)}
+.ping-track[data-match=yes]{--status:var(--accent)}
+.ping-track[data-match=no]{--status:#f9b279}
+.ping-when,.ping-match{font:14px var(--mono)}
+.ping-when small{display:block;color:var(--faint);font-size:11px;white-space:nowrap}
+.ping-match{color:var(--muted);text-align:right}
+.ping-match b{color:var(--status);font-size:19px}
+.ping-ribbon{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px;align-items:center}
+.ping-ribbon i{height:26px;background:#21303e;border-radius:3px}
+.ping-ribbon i[data-bit="1"]{background:var(--aqua)}
+.ping-ribbon i[data-bit="-"]{opacity:.25}
+.ping-ribbon i:nth-child(11){outline:2px solid var(--status);outline-offset:1px;box-shadow:inset 0 0 0 2px #0e151c}
+.ping-ribbon i:nth-child(n+12){opacity:.44}
+.ping-key{font-size:13px;margin:4px 0 0}
+.ping-summary{border-left:1px solid var(--line);padding:23px}
+.ping-summary h2{margin:6px 0 8px}
+.ping-summary .hit,.ping-guide a{color:var(--accent)}
+.ping-summary p{font-size:14px}
+.ping-label{color:var(--aqua)}
+.ping-summary p+.ping-label{margin-top:18px;border-top:1px solid var(--line);padding-top:17px}
+#ping-pair{margin-top:6px}
+.ping-list{display:grid;gap:5px;margin-top:8px;max-height:198px;overflow:auto}
+.ping-list .jump{font-size:14px;padding:10px;gap:7px}
+.ping .time{font:13px var(--mono)}
+.ping-guide{margin-top:18px}
+.ping-guide details{margin-top:15px}
+.ping-guide .row{flex-wrap:wrap;margin-top:13px}
+@media(max-width:930px){
+  .ping-main{grid-template-columns:1fr}
+  .ping-summary{border-top:1px solid var(--line);border-left:0}
+  .ping .controls{flex-wrap:wrap}
+}
+@media(max-width:620px){
+  .ping-tracks,.ping-summary{padding:16px}
+  .ping-config{gap:12px;padding:14px 16px}
+  .ping-config form,.ping-config .row{gap:10px;justify-content:space-between;width:100%;font-size:14px}
+  .ping-config input{flex:1;min-width:0}
+  .ping-config .outline{padding:9px 12px}
+  .ping-example,.ping-example b{font-size:12px}
+  .ping-track,.ping-header{grid-template-columns:91px 1fr 62px;gap:6px}
+  .ping-header span:nth-child(2){font-size:0}
+  .ping-header span:nth-child(2)::after{content:"Time →";font-size:12px}
+  .ping-when,.ping-match,.ping-header{font-size:12px}
+  .ping-when small{font-size:10px}
+  .ping-ribbon{gap:2px;grid-template-columns:repeat(11,minmax(0,1fr))}
+  .ping-ribbon i:nth-child(-n+5),.ping-ribbon i:nth-child(n+17){display:none}
+  .ping-ribbon i{height:22px;border-radius:1px}
+  .ping-title,.ping-choice{justify-content:center}
+  .ping-title{flex-direction:column}
+  .ping-choice button{font-size:13px;padding:9px}
+  .ping .time{font-size:12px}
+}

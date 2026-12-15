@@ -16,6 +16,7 @@ const families=(d,sections)=>Object.entries(sections).map(([label,list])=>[label
 export function catalog(main,experiments){
   const sections=[
     ["Start here",[
+      [url("ping"),"Four readings, one column","Marked commands at a stationary cell"],
       [url("queue","n",2),"Two-slot NAND queue"],[url("queue","n",3),"Three-slot NAND queue"],
       [url("queue","n",4),"Four-slot NAND queue"],[url("loop"),"One-bit loop"]]],
     ["Two-counter machines",[...modesOf("counters",counterModes),

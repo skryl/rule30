@@ -10,7 +10,7 @@ import * as canals from "./halt-canal-notes.mjs";
 import * as registers from "./halt-register-notes.mjs";
 import * as live from "./halt-live-notes.mjs";
 import {titles,notes,steps,results} from "./halt-line-notes.mjs";
-export const haltRevision="bb75d41276b6686ba0ff5c886ca3ae6d1bc8ab15";
+export const haltRevision="c4ed4de4486e317a7b2f92accc7e52d83677cb16";
 
 export const haltTitles={
   ...retry.titles, ...autonomous.titles, ...oscillators.titles, ...feedback.titles, ...reading.titles, ...trials.titles, ...receivers.titles, ...contacts.titles, ...canals.titles, ...registers.titles, ...live.titles, ...titles,
@@ -131,6 +131,23 @@ export function haltTimeline(s,link){
 
 const run=(mode,t,word="")=>"circuits?demo=growth&mode="+mode+"&t="+t+(word?"&word="+encodeURIComponent(word):"");
 export const haltResults=[
+  ["Four readings of one fixed cell",[
+    ["Two changes identify the phase","Only one pair of variable moments can be 793 ticks apart on the Choral column. The comparison needs no turn counter.",["CompassBellCrestTempoFieldCarryPing","Ping.synced",haltRevision,70],"circuits?demo=ping&word=1&t=755333"],
+    ["Four readings identify the start of a marked run","Two older highs and two recent lows report the first in each consecutive group of marks. Prepending one high works for any Chime operand word.",["CompassBellCrestTempoFieldCarryPingOnset","Ping.general",haltRevision,38],"circuits?demo=ping&word=0&t=755333"],
+    ["Two more readings catch consecutive replies","On the Peal code an earlier transition covers the second mark. Each report comes 613 ticks after its physical second contact.",["CompassBellCrestTempoFieldCarryPingFixed","Ping.contact",haltRevision,22],"circuits?demo=ping&word=1&size=6&t=904554"],
+    ["A full trace from four recorded turns","The returning bit and next operand determine an entire turn of site −8,720. Reading that bit back from the trace selects the following turn.",["CompassBellCrestTempoFieldCarryPingSlice","Ping.fixedReplay",haltRevision,56],"circuits?demo=ping&word=101&size=6&t=1352217"],
+    ["What fixed backgrounds preserve","A single encoding covers all Peal words. It preserves every report through a chosen margin and whether any report occurs over the infinite orbit.",["CompassBellCrestTempoFieldCarryPingFixed","Ping.encoded",haltRevision,83]],
+  ]],
+  ["Which inputs can the oscillator distinguish?",[
+    ["Listen late with two sites","Combine sites 0 and 2 by AND on each tick. Five consecutive results detect a departure from the quiet cycle even if the first alarm has already gone by.",["ForwardLoomChorusWave","Chorus.restart",haltRevision,82],run("qpocket",69597)],
+    ["What four AND outputs can do","From initialization the first 0100 detects exactly the first missed high. Any test of three consecutive AND outputs would also see its target during the quiet cycle.",["ForwardLoomChorusFirst","Chorus.firstFour",haltRevision,59],run("qpocket",69592)],
+    ["How many raw inputs force a break?","At site 3, ten initial bits farther east give 1,024 cases. Exactly 462 force a break. One forces silence forever and the rest admit both outcomes.",["QuickStopFreeMapResult","Map.bothIff",haltRevision,54],run("qfree",32)],
+    ["A single cell can reverse the next reading","After any number of missed trials, inverting site 10 at the next trial boundary reverses the site 3 sample exactly 32 ticks later. This is a separate edited run.",["QuickStopFreeTen","Ten.trials",haltRevision,82]],
+    ["Real marks and indistinguishable decoys","A stationary clock separates a generated mark from false highs even when every one-pass finite-state scanner up to a chosen size gives the same result. The setup still prepares a contact from the input length.",["WatchHeadCanalSquareAdvice","Square.Pivot.uniformSize",haltRevision,19]],
+    ["A clock for a nonregular language","A reduction maps every tape of the sparse 14-slot program to a comparison at site 0. The 101-tick clock breaks exactly on marked inputs. The construction does not reproduce each source sweep.",["ForwardLoomMirrorResult","Mirror.nonregular",haltRevision,46]],
+    ["How long does a generated queue last?","In Drum one changed pulse reverses all remaining payload tests. Each extra blank delays site 0 by 1,401 ticks. The header still determines whether exhaustion happens.",["ForwardLoomDrumRetime","Drum.Relay.physical",haltRevision,75]],
+    ["Repeated halving drives a 13-tick clock","A queue with two fixed symbols plus one per high bit empties exactly at powers of two. The installation uses the range between successive powers to prepare one contact.",["CompassBellApertureSevenSoundPowerFamily","Population.family",haltRevision,11]],
+  ]],
   ["Which contact makes the clock break?",[
     ["A high head can be misleading","The Tide installation checks a real Queue tap and a sequence of physical comparisons. A high tap by itself would give false alarms.",["WatchHeadCanalDuplexVerified","Challenge.works",haltRevision,19]],
     ["A single changed comparison can cancel the signal","On a positive run, flip the marked head or either operand at any one comparison. The clock then keeps running.",["WatchHeadCanalDuplexVerified","Challenge.veto",haltRevision,46]],

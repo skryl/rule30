@@ -1150,3 +1150,5 @@ import Rule30.CompassBellApertureSevenSoundPowerFamily
 import Rule30.QuickStopFreeTenSharp
 import Rule30.ForwardLoomMirrorResult
 import Rule30.CompassBellCrestTempoFieldCarryPingSlice
+import Rule30.CompassBellCrestTempoFieldCarryDuetDecision
+import Rule30.QuickStopFreeLeadSharp

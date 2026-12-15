@@ -108,16 +108,25 @@ eleven-bit windows from one column. It detects every marked reply
 The fixed-tail encoding preserves all replies through a chosen
 margin and the existence of a report over the infinite run.
 
-**[Four readings catch the start of a marked run](TEMPO_FIELD_CARRY_PING.md).**
+**[Try four readings of one column](https://rule30.computer/#circuits?demo=ping&word=1&t=755333).**
 At site −8,720 look for two highs 298,442 and 150,014 ticks ago
 and two lows 793 ticks ago and now. Two extra samples catch
-consecutive marks on the Peal code. A fixed external comparison
-still performs the test. The two Queue contacts and their returning
-value evolve inside Rule 30.
+[consecutive marks](https://rule30.computer/#circuits?demo=ping&word=1&size=6&t=904554)
+on the Peal code. A fixed external comparison still performs the
+[test](TEMPO_FIELD_CARRY_PING.md). The two Queue contacts and
+their returning value evolve inside Rule 30. The browser joins
+recorded turns by reading the returned bit from the same column.
+
+[Duet](TEMPO_FIELD_CARRY_DUET.md) applies this test to a conversion
+of every sparse 14-slot input. The setup counts the two populations
+separately. Rule 30 checks the paired digits. The uncut western
+background can still depend on the input.
 
 We also [classified all 1,024 ten-bit prefixes](QUICK_STOP_FREE_MAP.md)
 at the site-3 receiver. Exactly one forces permanent waiting, 462
 force a break and 561 admit both outcomes depending on later bits.
+Five successive readings at [site 20](QUICK_STOP_FREE_LEAD.md)
+predict the first break at site 3 either 27 or 35 ticks ahead.
 
 **[Compare two populations at site zero](FORWARD_LOOM_MIRROR.md).**
 With two equal-length bit fields, the initializer copies individual

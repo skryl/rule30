@@ -1,4 +1,5 @@
 import {catalog} from "./catalog.mjs";
+import {pingView} from "./ping-view.mjs";
 import {program, PRINT, GATES, INPUTS, expected, experiment} from "./engine.mjs";
 import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.mjs";
 import {experiments, proof, programRevision} from "./research.mjs";
@@ -289,12 +290,13 @@ function basicCircuit(params,key) {
   if(params.has("t"))player.seek(+params.get("t")||0);else if(!reduceMotion.matches)player.play();
 }
 
-let current,templates,packets,clockSpecs;
+let current,templates,packets,clockSpecs,pingSpec;
 const circuitGroups=[
   ["Feedback",[
     ["queue","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],
     ["packets","Packet machines"],["weighted","Signed counter"],["wake","Gate memory"],
-    ["clocks","Clock control"],["storage","Readback"],["growth","Growing memory"],["counters","Two counters"]
+    ["clocks","Clock control"],["storage","Readback"],["growth","Growing memory"],["counters","Two counters"],
+    ["ping","Four readings"]
   ]],
   ["Logic",[...Object.entries(experiments).map(([id,entry])=>[id,entry.title]),["programs","Programs"]]]
 ];
@@ -326,6 +328,12 @@ async function circuits(params) {
   const url=location.href, demo=params.get("demo"), ui={main,params,share,navTo,shareButton,intro};
   try {
     if(Object.hasOwn(experiments,demo))basicCircuit(params,demo);
+    else if(demo==="ping"){
+      if(!pingSpec)main.innerHTML='<p class="intro" role="status">Loading the column traces…</p>';
+      pingSpec??=await table("ping");
+      if(location.href!==url)return;
+      player=pingView({...ui,go,spec:pingSpec});
+    }
     else if(demo==="counters")player=counterView(ui);
     else if(demo==="loop")player=loopView(ui);
     else if(demo==="moving")player=movingView(ui);

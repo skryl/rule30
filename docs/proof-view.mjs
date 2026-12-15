@@ -30,7 +30,7 @@ function comparison(){
 }
 
 const demos={
-  tags:["qcanal&t=1142","Follow a generated signal"],
+  tags:["","Try the four-reading test","ping"],
   counters:["joint&x=3&y=0&t=10","Step through two zero tests","counters"],
   memory:["shuttle&t=1459","Follow a stored result"],
   words:["stopcell&t=485","See a stop signal"],
@@ -49,7 +49,7 @@ function section(route,index){
   return `<section class="card proof-route${index===0?" headline":""}" data-route="${id}" aria-labelledby="title-${id}">
     <div class="proof-heading">
       <h2 id="title-${id}" tabindex="-1">${needs?`<span>${rank(index)}</span>`:""}${name}</h2>
-      ${demo?`<a class="source" href="#circuits?demo=${demo[2]??"growth"}&mode=${demo[0]}">${demo[1]} →</a>`:""}
+      ${demo?`<a class="source" href="#circuits?demo=${demo[2]??"growth"}${demo[0]?"&mode="+demo[0]:""}">${demo[1]} →</a>`:""}
     </div>
     <div class="route-overview">
       <p>${summary}</p>
