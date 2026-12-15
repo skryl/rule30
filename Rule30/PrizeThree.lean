@@ -153,17 +153,14 @@ private theorem excluded {ds : List Nat} (ph : Phase x i T) (h : At x i T k safe
   rw [At,Member,Nat.zero_testBit] at bad
   contradiction
 
-private theorem enter {ds : List Nat} (ph : Phase x i T)
-    (test : scan safe ds = full 18) (path : Train (q x i T) k ds) :
-    Locked (q x i T) (k+ds.sum) := by
-  have start : At x i T k (scan safe ds) := by
-    rw [test,At,Member,full_bit,decide_eq_true (short _ _ _)]
-  have all (m : Nat) : At x i T (k+ds.sum+m) safe := by
+private theorem stable (ph : Phase x i T) (start : At x i T k safe) :
+    Locked (q x i T) k := by
+  have all (m : Nat) : At x i T (k+m) safe := by
     induction m with
-    | zero => exact follow ph start path
+    | zero => exact start
     | succ m ih => exact move ph (subset ih closed)
   intro j late
-  have h := all (j-(k+ds.sum))
+  have h := all (j-(k))
   rw [Nat.add_sub_of_le late] at h
   refine ⟨?_,excluded ph h doubled,excluded ph h second,excluded ph h third⟩
   intro d g
@@ -175,6 +172,13 @@ private theorem enter {ds : List Nat} (ph : Phase x i T)
     rintro rfl
     exact excluded ph h singles.2 ⟨g,g.last⟩
   omega
+
+private theorem enter {ds : List Nat} (ph : Phase x i T)
+    (test : scan safe ds = full 18) (path : Train (q x i T) k ds) :
+    Locked (q x i T) (k+ds.sum) := by
+  have start : At x i T k (scan safe ds) := by
+    rw [test,At,Member,full_bit,decide_eq_true (short _ _ _)]
+  exact stable ph (follow ph start path)
 
 end Lock
 
@@ -296,5 +300,360 @@ theorem center_period_two_seven {T t : Nat} (rep : Repeats Counter.one 0 T 2)
   have left := ph.translate b
   rw [show s+2*(u+5)=s+2*u+10 by omega] at left
   exact ⟨s+2*u,by omega,ph.translate a,left⟩
+
+end Rule30.Center
+
+namespace Rule30.Center.Alt.Lock
+open Masks Cycle Reverse
+
+/- A long run of threes has an irreversible exit. Work with two
+overlapping prefixes instead of a single 23-cell mask. If the 18-cell
+model could miss the safe set at this exit, it would force a particular
+trace at sites +10,+11. The 13-cell model based at +10 rejects it.
+
+Each event is one low/high pair, with its required near response and two
+predicted far samples. At the far boundary, 'lo' and 'hi' are low with
+a specified right neighbor, 'on' is high and 'any' is unconstrained. -/
+
+private abbrev Label := Option (Bool × Bool)
+private abbrev Event := Bool × Label × Label
+
+private def any : Label := none
+private def lo : Label := some (false,false)
+private def hi : Label := some (false,true)
+private def on : Label := some (true,false)
+
+private def first : List Event :=
+  [(true,any,any),(false,any,any),(false,on,lo),(true,lo,hi),
+   (false,hi,hi),(false,on,lo),(true,lo,hi),(false,hi,hi),
+   (false,on,lo),(true,hi,on)]
+
+private def rest : List Event :=
+  [(false,lo,on),(false,on,on),(true,on,lo),(false,hi,on),
+   (false,on,hi),(true,on,on),(false,lo,on),(false,on,hi),
+   (true,on,on),(false,hi,hi),(false,on,on),(true,on,lo),
+   (false,on,on),(false,on,on),(true,lo,on),(false,lo,lo),
+   (false,lo,hi),(false,any,any),(false,any,any)]
+
+private def labels : List Event → List Label
+  | [] => []
+  | (_,u,v)::w => u::v::labels w
+
+private def requested : List Event → List Bool
+  | [] => []
+  | (b,_,_)::w => b::requested w
+
+private def saw (x : Row) (i : Int) : Label → Prop
+  | none => True
+  | some (c,r) => x i = c ∧ (c=false → x (i+1) = r)
+
+private def Trace (i : Int) : Row → List Label → Prop
+  | _, [] => True
+  | x, b::w => saw x i b ∧ Trace i (step x) w
+
+private def reject : List Label → Nat
+  | [] => 0
+  | none::w => pre 13 false (reject w) &&& pre 13 true (reject w)
+  | some (c,r)::w =>
+    pre 13 c (reject w) ||| (if c then 0 else mask 13 false (!r))
+
+private def site (n j : Nat) (b : Bool) :=
+  if b then full n ^^^ zeroes n j else zeroes n j
+
+private def mark : Label → Nat
+  | none => full 18
+  | some (c,r) => site 18 9 c &&& (if c then full 18 else site 18 10 r)
+
+/-- The smaller set guarantees the target. The larger one guarantees
+the target or the far trace, provided the near responses match. -/
+private def survey (target : Nat × Nat) : List Event → Nat × Nat
+  | [] => target
+  | (b,u,v)::w =>
+    let a := survey target w
+    let low := read b a.1
+    let high := pre 18 true a.1 ||| (mark v &&& pre 18 true a.2)
+    (low, low ||| (mark u &&& pre 18 false high))
+
+private def finish := (mask 18 false false ||| safe,full 18)
+private def delay (a : Nat) : Nat → Nat
+  | 0 => a
+  | d+1 => back (delay a d)
+
+elab "lockSurvey%" : term => do
+  let pair := survey finish rest
+  return Lean.mkApp4 (Lean.mkConst ``Prod.mk [.zero,.zero])
+    (Lean.mkConst ``Nat) (Lean.mkConst ``Nat)
+    (Lean.mkRawNatLit pair.1) (Lean.mkRawNatLit pair.2)
+
+private def middle : Nat × Nat := lockSurvey%
+
+section
+set_option Elab.async false
+set_option maxRecDepth 40000
+set_option maxHeartbeats 14000000
+
+private theorem last_checked : survey finish rest = middle := by decide +kernel
+
+private theorem first_checked :
+    delay (survey middle first).2 15 = full 18 := by decide +kernel
+
+private theorem impossible : reject (labels (first ++ rest)) = full 13 := by decide +kernel
+
+private theorem ends_three :
+    back (scan 0 [3,2]) = full 18 ∧ back (scan 0 [3,4]) = full 18 := by
+  decide +kernel
+end
+
+variable {x : Row} {i : Int} {T k j a d n : Nat}
+
+private theorem reject_ok {w : List Label} (h : Member x i 13 (reject w))
+    (seen : Trace i x w) : False := by
+  induction w generalizing x with
+  | nil =>
+    rw [Member,reject,Nat.zero_testBit] at h
+    contradiction
+  | cons b w ih =>
+    rw [Trace] at seen
+    cases b with
+    | none =>
+      rw [Member,reject,Nat.testBit_and,Bool.and_eq_true] at h
+      apply ih _ seen.2
+      apply pre_step
+      cases x i
+      · exact h.1
+      exact h.2
+    | some b =>
+      obtain ⟨c,r⟩ := b
+      have obs := seen.1
+      rw [saw] at obs
+      rw [Member,reject,Nat.testBit_or,Bool.or_eq_true] at h
+      rcases h with next|opp
+      · rw [← obs.1] at next
+        exact ih (pre_step _ _ _ _ next) seen.2
+      cases c with
+      | true =>
+        rw [if_pos rfl,Nat.zero_testBit] at opp
+        contradiction
+      | false =>
+        have opposite : x (i+1) = !r := by
+          apply mask_ok (by decide : 0 < 13) obs.1
+          rw [obs.1,Member]
+          rw [if_neg (by decide : ¬false = true)] at opp
+          exact opp
+        rw [obs.2 rfl] at opposite
+        cases r <;> contradiction
+
+private theorem site_ok {b : Bool} (lt : j < n) (h : Member x i n (site n j b)) :
+    x (i+1+j) = b := by
+  cases b <;> simp [Member,site,Nat.testBit_xor,full_bit,short,
+    zeroes_bit lt (short x (i+1) n),word_bit _ _ lt] at h <;> exact h
+
+private theorem mark_ok {l : Label} (h : Member x i 18 (mark l)) : saw x (i+10) l := by
+  cases l with
+  | none => trivial
+  | some b =>
+    obtain ⟨c,r⟩ := b
+    rw [Member,mark,Nat.testBit_and,Bool.and_eq_true] at h
+    have initial := site_ok (x:=x) (i:=i) (b:=c) (by decide : 9 < 18) h.1
+    rw [show i+1+↑(9:Nat) = i+10 by omega] at initial
+    refine ⟨initial,fun low => ?_⟩
+    have right := h.2
+    rw [low,if_neg (by decide)] at right
+    rw [show i+10+1 = i+1+↑(10:Nat) by omega]
+    exact site_ok (by decide : 10 < 18) right
+
+private def Samples (r : Nat → Bool) : Nat → List Bool → Prop
+  | k, [] => r k = true
+  | k, b::w => r k = b ∧ Samples r (k+1) w
+
+private def bits : List Nat → List Bool
+  | [] => []
+  | d::ds => true :: (List.replicate (d-1) false ++ bits ds)
+
+private theorem low_run {r : Nat → Bool} {w : List Bool}
+    (off : ∀ j, k ≤ j → j < k+n → r j = false)
+    (last : Samples r (k+n) w) : Samples r k (List.replicate n false ++ w) := by
+  induction n generalizing k with
+  | zero => exact last
+  | succ n ih =>
+    rw [List.replicate_succ,List.cons_append,Samples]
+    refine ⟨off _ (by omega) (by omega),ih (fun j l u => off j (by omega) (by omega)) ?_⟩
+    rwa [show k+1+n=k+(n+1) by omega]
+
+private theorem samples {r : Nat → Bool} {ds : List Nat} (h : Train r k ds) :
+    Samples r k (bits ds) := by
+  induction ds generalizing k with
+  | nil => exact h
+  | cons d ds ih =>
+    rw [Train] at h
+    have pos := h.1.pos
+    rw [bits,Samples]
+    refine ⟨h.1.first,low_run (fun j l u => h.1.zeros j (by omega) (by omega)) ?_⟩
+    rw [show k+1+(d-1)=k+d by omega]
+    exact ih h.2
+
+private theorem survey_ok {w : List Event} (ph : Phase x i T)
+    (matchQ : Samples (q x i T) k (requested w)) :
+    (At x i T k (survey finish w).1 → At x i T (k+w.length) safe) ∧
+    (At x i T k (survey finish w).2 → At x i T (k+w.length) safe ∨
+      Trace (i+10) (run x (T+2*k)) (labels w)) := by
+  induction w generalizing k with
+  | nil =>
+    refine ⟨?_,fun _ => .inr trivial⟩
+    intro h
+    rw [At,Member,survey,finish,Nat.testBit_or,Bool.or_eq_true] at h
+    rcases h with off|ok
+    · have low := match_bit (k:=k) (b:=false) ph off
+      rw [requested,Samples,low] at matchQ
+      contradiction
+    exact ok
+  | cons b w ih =>
+    obtain ⟨qbit,u,v⟩ := b
+    rw [requested,Samples] at matchQ
+    obtain ⟨nxt,branch⟩ := ih matchQ.2
+    rw [List.length_cons,show k+(w.length+1)=k+1+w.length by omega]
+    have lower (h : At x i T k (read qbit (survey finish w).1)) :=
+      nxt (advance ph h matchQ.1)
+    refine ⟨lower,fun h => ?_⟩
+    rw [At,Member,survey,Nat.testBit_or,Bool.or_eq_true] at h
+    rcases h with done|seen
+    · exact .inl (lower done)
+    rw [Nat.testBit_and,Bool.and_eq_true] at seen
+    have here := mark_ok (x:=run x (T+2*k)) (i:=i) (l:=u) seen.1
+    have odd := pass (x:=x) (i:=i) (t:=T+2*k)
+      (a:=pre 18 true (survey finish w).1 ||| (mark v &&& pre 18 true (survey finish w).2))
+      seen.2 (ph k).1
+    rw [Member,Nat.testBit_or,Bool.or_eq_true] at odd
+    have next (m : Nat)
+        (h : Member (run x (T+2*k+1)) i 18 (pre 18 true m)) :
+        At x i T (k+1) m := by
+      rw [At,show T+2*(k+1)=T+2*k+1+1 by omega]
+      exact pass h (ph k).2
+    rcases odd with done|more
+    · exact .inl (nxt (next _ done))
+    rw [Nat.testBit_and,Bool.and_eq_true] at more
+    rcases branch (next _ more.2) with done|tail
+    · exact .inl done
+    rw [show T+2*(k+1)=T+2*k+1+1 by omega] at tail
+    exact .inr ⟨here,mark_ok more.1,tail⟩
+
+private theorem survey_append (s : Nat × Nat) (a b : List Event) :
+    survey s (a++b) = survey (survey s b) a := by
+  induction a with
+  | nil => rfl
+  | cons event w ih =>
+    obtain ⟨c,u,v⟩ := event
+    rw [List.cons_append,survey,survey,ih]
+
+private theorem delayed (ph : Phase x i T) (h : At x i T k (delay a j)) : At x i T (k+j) a := by
+  induction j generalizing k with
+  | zero => exact h
+  | succ j ih =>
+    rw [delay] at h
+    rw [show k+(j+1)=k+1+j by omega]
+    exact ih (move ph h)
+
+private theorem output (ph : Phase x i T) (late : 15 ≤ k)
+    (path : Train (q x i T) k [3,3,3,3,3,3,3,3,5]) :
+    At x i T (k+29) safe := by
+  have start : At x i T (k-15) (delay (survey finish (first ++ rest)).2 15) := by
+    rw [survey_append,last_checked,first_checked,At,Member,full_bit,decide_eq_true (short _ _ _)]
+  have h := delayed ph start
+  rw [Nat.sub_add_cancel late] at h
+  have bits : Samples (q x i T) k (requested (first ++ rest)) := samples path
+  rcases (survey_ok (w:=first ++ rest) ph bits).2 h with good|bad
+  · exact good
+  exact False.elim (reject_ok
+    (by rw [impossible,Member,full_bit,decide_eq_true (short _ _ _)]) bad)
+
+private theorem short_exit {ds : List Nat} (ph : Phase x i T) (late : 0 < k)
+    (check : back (scan 0 ds) = full 18) (g : Train (q x i T) k ds) : False := by
+  have start : At x i T (k-1) (back (scan 0 ds)) := by
+    rw [check,At,Member,full_bit,decide_eq_true (short _ _ _)]
+  have after := move ph start
+  rw [Nat.sub_add_cancel late] at after
+  have bad := follow ph after g
+  rw [At,Member,Nat.zero_testBit] at bad
+  contradiction
+
+end Rule30.Center.Alt.Lock
+
+namespace Rule30.Center.Alt
+variable {x : Row} {i z : Int} {T k d : Nat}
+
+/-- On exiting a train of eight threes the prefix enters the same
+invariant as after seven fives. In particular no double three can
+occur at or beyond the end of this exit. -/
+theorem Phase.lock_eight (ph : Phase x i T) (late : 15 ≤ k)
+    (path : Train (q x i T) k [3,3,3,3,3,3,3,3,5]) :
+    Locked (q x i T) (k+29) :=
+  Lock.stable ph (Lock.output ph late path)
+
+theorem Phase.after_three (ph : Phase x i T) (late : 0 < k)
+    (g : Gap (q x i T) k 3) (h : Gap (q x i T) (k+3) d) :
+    d=3 ∨ d=5 := by
+  have b := ph.bounds h
+  have two : d ≠ 2 := by
+    rintro rfl
+    exact Lock.short_exit ph late Lock.ends_three.1 ⟨g,h,h.last⟩
+  have four : d ≠ 4 := by
+    rintro rfl
+    exact Lock.short_exit ph late Lock.ends_three.2 ⟨g,h,h.last⟩
+  omega
+
+/-- Eight consecutive threes cannot recur arbitrarily late. Without
+entry into the invariant, each such train would have to extend forever,
+violating aperiodicity of the response. -/
+theorem Phase.no_late_eight (ph : Phase x i T) (edge : Edge x z) :
+    ∃ N, ∀ j ≥ N, ¬Train (q x i T) j [3,3,3,3,3,3,3,3] := by
+  by_cases reached : ∃ u, Locked (q x i T) u
+  · obtain ⟨u,state⟩ := reached
+    refine ⟨u,?_⟩
+    intro j late h
+    exact (state j late).2.1 ⟨h.1,h.2.1,h.2.1.last⟩
+  refine ⟨15,?_⟩
+  intro j late h
+  have train (m : Nat) : Train (q x i T) (j+3*m) [3,3,3,3,3,3,3,3] := by
+    induction m with
+    | zero => simpa using h
+    | succ m ih =>
+      let s := j+3*m
+      have now : Train (q x i T) s [3,3,3,3,3,3,3,3] := ih
+      simp only [Train] at now
+      obtain ⟨a,b,c,d,e,f,g,h',hit⟩ := now
+      obtain ⟨u,next⟩ := ph.next hit
+      rw [show j+3*(m+1)=s+3 by unfold s;omega]
+      rcases ph.after_three (k:=s+21) (by unfold s;omega) h' next with rfl|rfl
+      · exact ⟨b,c,d,e,f,g,h',next,next.last⟩
+      exact False.elim (reached ⟨s+29,ph.lock_eight (k:=s) (by unfold s;omega)
+        ⟨a,b,c,d,e,f,g,h',next,next.last⟩⟩)
+  have periodic (t : Nat) (lo : j ≤ t) :
+      q x i T t = decide ((t-j)%3=0) := by
+    have g := (train ((t-j)/3)).1
+    by_cases eq : (t-j)%3=0
+    · rw [decide_eq_true eq]
+      exact (show t=j+3*((t-j)/3) by omega) ▸ g.first
+    rw [decide_eq_false eq]
+    exact g.zeros t (by omega) (by omega)
+  obtain ⟨t,lo,ne⟩ := ph.aperiodic edge (d:=3) (by decide) j
+  rw [periodic _ (by omega),periodic t lo,show (t+3-j)%3=(t-j)%3 by omega] at ne
+  exact ne rfl
+
+end Rule30.Center.Alt
+
+namespace Rule30.Center
+open Alt
+
+/-- If the center alternates eventually, its left neighbor eventually
+avoids eight consecutive runs of five ones with a single zero between
+each pair and zeros at the two ends. -/
+theorem center_period_two_no_eight {T : Nat} (rep : Repeats Counter.one 0 T 2) :
+    ∃ N, ∀ t ≥ N, ¬Train (leftLow Counter.one 0) t [6,6,6,6,6,6,6,6] := by
+  obtain ⟨s,_,_,ph⟩ := phase single rep
+  obtain ⟨K,excl⟩ := ph.no_late_eight single
+  refine ⟨s+2*K,?_⟩
+  intro t late train
+  obtain ⟨u,rfl⟩ := ph.left_index (t:=t) (by omega) train.1.first
+  exact excl u (by omega) (ph.decode_train (k:=u) [3,3,3,3,3,3,3,3] train)
 
 end Rule30.Center
