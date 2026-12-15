@@ -43,6 +43,14 @@ A [second guard](WATCH_HEAD_SIEVE.md) on this copy layout now rejects
 the first positive contact, rearms and reports at tick 24,676. The
 negative case produces a similar pulse and stays silent forever.
 
+**A receiver that stays ready.** [Rearm](WATCH_HEAD_REARM.md) resets
+every 20 ticks even after a report. The entire eastern continuation
+past site 9 is free. Any live command interval in a general Queue
+mount contains a sample. The unguarded receiver also reports at
+tick 1,296 on an unmarked one-bit input. A cutoff fixes three short
+cases. The next goal is to qualify samples from the command itself
+and preserve the renewal for an unknown number of commands.
+
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
 first phase. The fixed pair at 0 and 1 recognizes every tape through
