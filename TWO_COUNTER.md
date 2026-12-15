@@ -31,10 +31,18 @@ repeating program has a finite encoding independent of its execution.
 Both registers remain bounded, and the program specifies the sequence
 of instructions in advance.
 
+An [eight-level register](Rule30/TwoFeedbackOctGate.lean) has a
+separate live gate. At tick 104 a zero test can change the most
+significant stored bit. The return proof covers both settings of
+the gate on all ten legal cases.
+
 [All 512 final tests](TWO_NINE_ALARM.md) can use the same stationary
 alarm. After a finite program, the first 011101 at site 8 reports that
 the resulting pair belongs to the selected subset. Every rejected
-input stays silent forever.
+input stays silent forever. A [six-turn receiver](TWO_NINE_DEBIT.md)
+returns a live borrow to the packet after an arbitrary-width subtraction.
+The bits of each bank are consumed once. A direct ninth-label
+extension of the stationary Holly patch [loses information](TWO_NINE_HOLLY.md).
 
 ## Two inputs and a physical branch
 
@@ -46,7 +54,9 @@ single remainder operation. The stationary halt condition is
 second INCY and two extra DECY instructions. A single sign change
 can alter the size of each of arbitrarily many later transfers.
 [One sample per tick](DOUBLE_RELAY_SERIAL.md) recovers both instruction
-streams from a single trajectory.
+streams from a single trajectory. A separate [19-label program](DOUBLE_RELAY_SKIP.md)
+selects division by two or four. One sign edit can reverse arbitrarily
+many later choices and the stationary detector.
 
 [The ternary program](COMPASS_GROWTH_COUNTER_RACE_GRID.md) gives
 a separate nonregular comparison on independent grids. A reader
@@ -54,14 +64,18 @@ follows repeated division on a single incoming wave. The detector
 compares arrival times chosen by the encoder. It does not receive
 the final remainder directly. A [single changed debit](COMPASS_GROWTH_COUNTER_RACE_GATE.md)
 after arbitrarily many passes redirects the rest of the computation
-to the continuation of a legal accepting run.
+to the continuation of a legal accepting run. On the
+[split installation](COMPASS_GROWTH_COUNTER_RACE_IMPULSE.md), one
+generated high at the first Y test supplies the entire later wave.
+Deleting it removes every later endpoint on the original path.
 
 [A two-register interface](DOUBLE_TAPE_PROBE_DUO.md) supports
 arbitrary instruction tables on one unedited orbit. An external
 controller chooses the sampling dates and tracks the instruction
 label. A [single moving head](DOUBLE_TAPE_PROBE_SWEEP.md) also suffices
-for this external protocol. Closing this control loop within Rule 30
-remains open.
+for this external protocol. A [slower head](DOUBLE_TAPE_PROBE_BEAM.md)
+can also stay at one physical cell or move east one site per tick.
+Closing this control loop within Rule 30 remains open.
 
 [Multiplication and division by three](DOUBLE_TAPE_PENT_PRIME.md)
 reuse each newly computed quotient digit on a live return.

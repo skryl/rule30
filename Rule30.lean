@@ -349,6 +349,11 @@ import Rule30.TwoNinePortTable
 import Rule30.TwoNinePortProgram
 import Rule30.DoubleTapePentRadixAlarmEdit
 import Rule30.TwoNineAlarmRun
+import Rule30.DoubleRelaySkipRead
+import Rule30.DoubleTapeProbeBeamCost
+import Rule30.TwoFeedbackOctGate
+import Rule30.TwoNineDebit
+import Rule30.CompassGrowthCounterRaceImpulseResult
 -- End noncyclic research
 
 import Rule30.Cascade

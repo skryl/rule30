@@ -5094,6 +5094,67 @@ audit_batch {
 #print axioms Two.Feedback.Nine.Alarm.program_accepts
 #print axioms Two.Feedback.Nine.Alarm.both_zero
 }
+
+audit_batch {
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.binary
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.intervention
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.Decision.zero
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.Decision.common
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.write
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.writeHistory
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.repeated
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.Fork.chain
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.Fork.amounts
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.Fork.pulses
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.Fork.merge
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.Fork.registers
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.Register.unique
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.beforeWrite
+#print axioms Two.Feedback.Five.Watch.Fold.Skip.large
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Duo.Beam.streak
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Duo.Beam.pulse.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Duo.Beam.scan.local
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Duo.Beam.response.room
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Duo.Beam.site.live
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Duo.Beam.site.speed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Duo.Beam.continuous
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Duo.Beam.simulate
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Duo.Beam.extent
+#print axioms Two.Feedback.Oct.entry
+#print axioms Two.Feedback.Oct.taps
+#print axioms Two.Feedback.Oct.return_control
+#print axioms Two.Feedback.Oct.wires
+}
+
+audit_batch {
+#print axioms Two.Feedback.Nine.Receive.resume
+#print axioms Two.Feedback.Nine.Pipe.cut
+#print axioms Two.Feedback.Nine.Pipe.evaluated
+#print axioms Two.Feedback.Nine.Debit.live
+#print axioms Two.Feedback.Nine.Debit.branch
+#print axioms Two.Feedback.Nine.Debit.again
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.encoded
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.uniform
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.separate
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.faithful
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.realizes
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.classification
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.hardAlarm
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.At.advance
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.Valid.contact
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.Valid.veto
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.Visit.caught
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.Visit.echo
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.Pass.returns
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.trigger
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.echo
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.deep
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.stops
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Impulse.grows
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
