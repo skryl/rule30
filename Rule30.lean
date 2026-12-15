@@ -1303,3 +1303,8 @@ import Rule30.CompassBellApertureSevenSoundPortMeetRaw
 import Rule30.ForwardLoomSeamScope
 import Rule30.ForwardLoomSeamCycling
 import Rule30.QuickStopCadenceInputsCausal
+import Rule30.ForwardLoomOctetPeriod
+import Rule30.ForwardLoomOctetNand
+import Rule30.HiddenTileHollySpanOrbit
+import Rule30.CompassBellApertureSevenSoundPortClashCausal
+import Rule30.HiddenTileHollySpanEdit
