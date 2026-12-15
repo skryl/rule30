@@ -706,3 +706,5 @@ import Rule30.CompassBellApertureSevenAsk
 import Rule30.CompassQueueFlareGrovePins
 import Rule30.WatchHeadCanalStemResult
 import Rule30.HiddenTileFirEntries
+import Rule30.CookScene
+import Rule30.WatchHeadCanalHarvestResult

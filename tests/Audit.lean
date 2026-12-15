@@ -32413,3 +32413,52 @@ audit_batch {
 #print axioms HiddenTile.Fir.Set.child
 #print axioms HiddenTile.Fir.Veto.opposite
 }
+
+audit_batch {
+#print axioms Cook.Scene.phases
+#print axioms Cook.Scene.queue
+#print axioms Cook.Scene.bell
+#print axioms Cook.Scene.ring
+#print axioms Cook.Scene.replay
+#print axioms Cook.Scene.transfer
+#print axioms Cook.Scene.sameQueue
+#print axioms Cook.Scene.sameBell
+#print axioms Cook.Scene.sameRing
+#print axioms Cook.Scene.noRepeat
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.decode
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.initial
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.off
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.three
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.transfer
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.generations
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.before
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.lap
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.atLap
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.prior
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.event
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.answer
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.shape
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.raw
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.loaded
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.seen
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.launch
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.scale
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.startAge
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.atEnd
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.timed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.bounds
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.separate
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.earlyLost
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.early
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.distant
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.committed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.late
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.exactStep
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.works
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.positive
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.constant
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Harvest.casesAtZero
+}

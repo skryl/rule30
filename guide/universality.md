@@ -387,10 +387,14 @@ still involve unbounded integers.
 **Can we skip the reader when detecting a halt?** Yes, if a direct
 signal works for every input to a fixed universal program. The
 observer can still witness the step correspondence. Unfortunately,
-[all finite spatial and temporal words](../COOK.md) recur on every
-input for these encoders at fixed program. A freely located signal
-like Cook’s would require changing the encoding. A prescribed site is
-still open. Even an [extra periodic clock](../COOK_CLOCK.md) does
+[every finite movie of a collision](../COOK.md#what-if-we-recognize-a-collision-instead-of-a-word)
+recurs on every input of the original Queue at a fixed program.
+The [Lean proof](../Rule30/CookScene.lean) also covers Ring and the
+original Bell across all its programs. A freely located signal
+like Cook’s would require changing the encoding. A prescribed site
+allows a [four-bit detector](../COMPASS_QUEUE_FLARE_PANEL.md) on
+one three-command program. Achieving this on a universal program
+is open. Even an [extra periodic clock](../COOK_CLOCK.md) does
 not let a test of the current moving row recognize a universal
 marked language on either encoding. The same limitation holds for
 [any finite memory](../COOK_MONITOR.md) between observations of the

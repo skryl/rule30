@@ -48,6 +48,40 @@ time and place of occurrence can differ. The proof applies also to
 [Shuttle](COMPASS_SHUTTLE.md) and [Beam](COMPASS_BEAM.md), which
 use Ring's initial rows. It does not apply to Rule 30 in general.
 
+### What if we recognize a collision instead of a word?
+
+Take a movie of **any finite duration** on one Queue input. Include
+the incoming objects, their relative spacing, every cell of the
+collision, and the departing objects. For the same program on
+any other input, the entire movie recurs. One and the same shift
+moves *every* pixel right by n cells and forward by n ticks.
+The shift can exceed any bound. Even including every cell to the
+right of the movie leaves this conclusion intact.
+
+[Scene.replay and Scene.sameQueue](Rule30/CookScene.lean) prove this
+in Lean. They allow an arbitrary test of the movie, including a
+family with no predetermined maximum duration. The observer may
+check for required absences as well as presences. It must accept
+on a finite clip, and the test must be independent of its absolute
+position and start time. The same conclusion holds across inputs
+on Ring and even across programs on the original Bell installation.
+
+The proof chooses a common period for all rays from the leftmost
+ray of the movie eastward. To cover h ticks beginning at site i,
+start the wedge h sites farther left. Every later pixel lies in
+that wedge. Adding enough periods gets past the target input's
+start while preserving every relative coordinate.
+
+There are two ways around this particular theorem.
+Change the installation so that the inputs **do not** merely select
+phases of one recurrent trajectory, or anchor the observation to a
+physical place. [Panel](COMPASS_QUEUE_FLARE_PANEL.md) does both.
+Its four-bit alarm cannot occur at the specified sites on any
+unmarked input of its three-command program. Changing the location
+or the program invalidates that guarantee. Excluding a word from
+the undisturbed background alone would leave false positives during
+writes or in debris from earlier commands.
+
 An edge can specify where to look if the cells there carry a genuine
 signal. The two [Bell exterior edges](COMPASS_SEAL_CONTROL.md)
 only encode the initial index and elapsed time. Even an expanding
@@ -117,7 +151,7 @@ do not establish the existence of a universal Rule 30 layout.
 ## Reproduce
 
 ```sh
-lake build Rule30.CookSearch Rule30.CookQueue
+lake build Rule30.CookSearch Rule30.CookQueue Rule30.CookScene
 python3 -m unittest discover -s tests -p 'test_cook.py'
 python3 cook.py 1 01101001101000 256
 python3 cook.py 1 110101010111111 256 --temporal
