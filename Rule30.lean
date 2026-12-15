@@ -626,3 +626,6 @@ import Rule30.HiddenTileTurnTrit
 import Rule30.ForwardLoomWeaveResult
 import Rule30.CompassQueueFlareBeaconBoundary
 import Rule30.WatchHeadCanalSpeedLength
+import Rule30.ForwardLoomScaleLayout
+import Rule30.HiddenTileLivePreview
+import Rule30.CompassBellApertureSevenRotorOrder
