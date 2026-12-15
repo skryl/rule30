@@ -30,6 +30,8 @@ witnessing marked launch**, including the one at its head.
 | 3 | 295 | a/b < 291/295 |
 | 4 | 2343 | a/b < 2339/2343 |
 
+On the specific phase-zero Canal wall, [using both time directions](WATCH_HEAD_CANAL_REVERSE.md) strengthens the first two fractions to 14713/21853 and 267429/284089.
+
 The length-one bound applies to all marked launches.
 For every fixed fraction strictly below one there is a sufficient
 minimum length. The length assumptions for the other rows matter.

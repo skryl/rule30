@@ -636,3 +636,6 @@ import Rule30.WatchHeadCanalFrontierFast
 import Rule30.WatchHeadCanalFrontierCone
 import Rule30.CompassBellCrestSwapStream
 import Rule30.ForwardLoomEscortCode
+import Rule30.CompassQueueFlareSpanCode
+import Rule30.CompassBellApertureSevenTorchControl
+import Rule30.WatchHeadCanalFrontierBounds
