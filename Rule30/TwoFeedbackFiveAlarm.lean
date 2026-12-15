@@ -71,7 +71,7 @@ theorem guarded (w : List Bool) :
     Guard.Clear (strip w (delay w.length)) (turns w.length) (delay w.length) :=
   Guard.far (pins _ _) (tail _) (by unfold delay turns;omega) (by unfold delay;omega)
 
-private theorem finish {r : Row} {d : Nat} {b : Bool}
+theorem finish {r : Row} {d : Nat} {b : Bool}
     (a : At r (Line.clock d stripe) (Feedback.packet b)) (u : d%8=0) (t : Nat) :
     detector.fires (run (place r d) t) ↔ t=13*d+4 ∧ b=false := by
   by_cases e : t<13*d

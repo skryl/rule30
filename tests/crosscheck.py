@@ -678,6 +678,34 @@ if lean.stdout.splitlines() != rows:
     raise AssertionError("disjoint midpoint command, answer or date disagrees")
 print("Lean and Python agree on all pins, results and dates for 8 two-step width-five programs")
 
+# All 405 raw literal and terminal opcodes on a two-step countdown,
+# plus the same compact layout under the envelope of remaining guards.
+import two_reach_latch as latched
+latch_source = r"""
+import Rule30.TwoReachLatchInput
+open Rule30 Rule30.Two Rule30.Two.Reach.Fast
+def table : Ray.Table 1 := fun q => if q=0 then .decX 0 1 else .halt
+def line (b : Bool) (x : Nat) :=
+  let u := script b table ⟨0,x,0⟩ 2
+  let text := String.intercalate "," (u.map fun a => toString a.code)
+  s!"{text} {deadline b (m:=1) 0 2}"
+#eval IO.println (String.intercalate "\n" ([false,true].flatMap fun b =>
+  [1,2].map fun x => line b x))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=latch_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+p = (Instruction("decX", 0, 1), Instruction("halt"))
+rows = []
+for b in (False, True):
+    for x in (1, 2):
+        u = latched.script(p, GridState(0, x, 0), 2, compact=b)
+        rows.append(f"{','.join(map(str, u))} {latched.deadline(len(u))}")
+if lean.stdout.splitlines() != rows:
+    raise AssertionError("latched two-counter opcodes or uniform alarm date disagree")
+print("Lean and Python agree on all 2,268 latched commands and 4 stationary alarm dates")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

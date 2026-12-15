@@ -17,10 +17,11 @@ A halting source state may incur a finite reporting delay.
 [The five-state compiler](TWO_BARRINGTON.md) gives a fixed detector
 for every program, both inputs and any chosen horizon H. It covers
 every tick, including the whole future after the decision. One initial
-cell selects the complementary question. The number of commands is
-quasipolynomial in H for a fixed number of labels. The remaining
-dependence of the installed row on H prevents this from establishing
-universality.
+cell selects the complementary question. The [compatible path verifier](TWO_REACH_POOL.md) has a quadratic
+bound in H at a fixed label count. Its [26-tick version](TWO_FIVE_MAPS.md)
+tests one literal per pair of commands and retains any success at a
+single raw site of the moving packet. The installed row still depends
+on H.
 
 [Disjoint midpoint programs](TWO_REACH.md) exploit deterministic
 execution. On a two-label, two-step example they reduce the command

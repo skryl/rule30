@@ -38,9 +38,9 @@ word with that instruction complemented, at the same absolute date.
 
 The input compiler inverts the command stream on the left. Changing
 a later bit can change several initial cells. The one-site theorem
-for later instructions applies at their launch times. An encoding
-with independent literal copies of every instruction on the initial
-row remains a separate requirement.
+for later instructions applies at their launch times. [A slower tape](TWO_FEEDBACK_SERIAL.md) also exposes simultaneous
+literal copies of every choice in the initial row. [Nine more keys](TWO_FIVE_MAPS.md)
+give all 3,125 transformations in 130 ticks per full update.
 
 ## A stationary answer
 

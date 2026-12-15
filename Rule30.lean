@@ -128,6 +128,8 @@ import Rule30.TwoReachPoolCausal
 import Rule30.TwoReachPoolLower
 import Rule30.CompassGrowthCounterTwinBoundary
 import Rule30.TwoSixValveRelayWorld
+import Rule30.TwoReachLatchInput
+import Rule30.TwoSixValveEchoLoop
 -- End noncyclic research
 
 import Rule30.Cascade

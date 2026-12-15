@@ -1778,6 +1778,38 @@ audit_batch {
 #print axioms Two.Six.Valve.Relay.Loop.identical
 #print axioms Two.Six.Valve.Relay.Loop.timing
 }
+
+audit_batch {
+#print axioms Two.Feedback.Five.Maps.Live.route
+#print axioms Two.Feedback.Five.Maps.Live.execute
+#print axioms Two.Feedback.Five.Maps.compiler
+#print axioms Two.Feedback.Five.Device.Live.front
+#print axioms Two.Feedback.Five.Device.trajectory
+#print axioms Two.Feedback.Five.Device.automaton
+#print axioms Two.Feedback.Five.Device.pulseAt
+#print axioms Two.Feedback.Five.Device.eventually
+#print axioms Two.Feedback.Five.Device.encoded
+#print axioms Two.Feedback.Five.Latch.gate
+#print axioms Two.Feedback.Five.Latch.raw
+#print axioms Two.Feedback.Five.Latch.wire
+#print axioms Two.Feedback.Five.Latch.visible
+#print axioms Two.Feedback.Five.Latch.probe
+#print axioms Two.Reach.Fast.branch
+#print axioms Two.Reach.Fast.folded
+#print axioms Two.Reach.Fast.terminal
+#print axioms Two.Reach.Fast.quadratic
+#print axioms Two.Reach.Fast.pulse
+#print axioms Two.Reach.Fast.bounded
+#print axioms Two.Reach.Fast.geometry
+#print axioms Two.Reach.Fast.input
+#print axioms Two.Reach.Fast.family
+#print axioms Two.Six.Valve.Echo.trace
+#print axioms Two.Six.Valve.Echo.independent
+#print axioms Two.Six.Valve.Echo.Valid.run
+#print axioms Two.Six.Valve.Echo.opposite
+#print axioms Two.Six.Valve.Echo.branch
+#print axioms Two.Six.Valve.Echo.persistent
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

@@ -50,7 +50,7 @@ private def plans (b : Bool) (s : State) : Dense.Steps := [
   [(6,"13333"),(9,"31333"),(8,"13333")],
   [(12,"31333"),(15,"13333"),(15,"31333")]][5*b.toNat+s.val]!
 
-private def check (s : State) : List Nat → Dense.Steps → Nat → Nat → Bool
+def check (s : State) : List Nat → Dense.Steps → Nat → Nat → Bool
   | [],[],n,a => decide (8≤n) && agree 8 a (packet s)
   | q::qs,(m,p)::ps,n,a =>
     let z := join 1 19 q a
@@ -62,7 +62,7 @@ private def check (s : State) : List Nat → Dense.Steps → Nat → Nat → Boo
 private theorem checked (b : Bool) (s : State) :
     check (act b s) (commands b) (plans b s) 8 (packet s)=true := by decide +revert +kernel
 
-private theorem run_all {s : State} {qs : List Nat} {ps : Dense.Steps}
+theorem run_all {s : State} {qs : List Nat} {ps : Dense.Steps}
     {x y : Row} {n a : Nat} (u : qs.all Dense.safe=true)
     (h : LeftEq x (Dense.load qs y)) (v : Has x 0 n a)
     (ok : check s qs ps n a=true) : Held (frame x qs.length) y s := by
