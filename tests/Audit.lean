@@ -38311,3 +38311,25 @@ audit_batch {
 #print axioms HiddenTile.Difference.Pivot.Tempo.Field.Exit.selection
 #print axioms HiddenTile.Difference.Pivot.Tempo.Field.Exit.polarity
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.cycle
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.prior
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.phase
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.clock
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.missing
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.forever
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.incompatible
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.exact_clock
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.event
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.first_miss
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.pair_time
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.local_test
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.pattern
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.least
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.rhythm
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.panel_clock
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.panel_break
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.cut_clock
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Column.Heartbeat.grove_clock
+}

@@ -41,7 +41,10 @@ fixed window, with no report at any time on every unmarked input.
    event. A [one-bit memory](COMPASS_QUEUE_FLARE_COLUMN.md) can
    detect a selected head of any table at site 2. Replace the
    selected opening with a channel that ordinary execution keeps
-   blocked for as long as it continues. Account for unbounded gaps.
+   blocked for as long as it continues. A [period-11 oscillator](COMPASS_QUEUE_FLARE_HEARTBEAT.md)
+   already runs through arbitrary waits in a Flare receiver. A report
+   kills an expected high bit. Send the true final symbol to this
+   oscillator without computing a contact time during installation.
 4. Use [Bell](COMPASS_BELL.md) in parallel. Seek a physical test
    for a real command opening that rejects every intervening pulse.
    A longer freely placed pattern on the same moving clock fails

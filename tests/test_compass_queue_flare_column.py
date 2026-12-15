@@ -4,12 +4,24 @@ import compass_queue_flare_cut as cut
 import compass_queue_flare_grove as grove
 import compass_queue_flare_panel as panel
 from compass_bell_crest_relay import tape
-from compass_queue_flare_column import replay, watch
+from compass_queue_flare_column import clock_break, replay, watch
 from orbits import sample
 from rule30 import words
 
 
 class Column(unittest.TestCase):
+    def test_clock(self):
+        base = "01111011111"
+        for i in range(11):
+            cycle = base[i:]+base[:i]
+            self.assertIsNone(clock_break(iter(cycle*1000)))
+        self.assertEqual(clock_break(base*3+"0111100"), (39, "1", "0"))
+        self.assertEqual(clock_break(base+"1"), (11, "0", "1"))
+        self.assertEqual(replay("10").missed, 325)
+        self.assertIsNone(replay("0011").missed)
+        with self.assertRaises(ValueError):
+            clock_break("-")
+
     def test_reader(self):
         self.assertIsNone(watch(""))
         self.assertIsNone(watch("0"))

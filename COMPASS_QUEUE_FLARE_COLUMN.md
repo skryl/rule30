@@ -5,6 +5,10 @@ time the same site reads **0 twice in succession**. One remembered
 bit suffices. There is no program counter, row delimiter, armed
 time or moving address.
 
+The same event is the [first missed beat of a local oscillator](COMPASS_QUEUE_FLARE_HEARTBEAT.md).
+The column repeats every eleven ticks until an expected high bit
+goes missing. The two-zero test is a shorter way to detect the break.
+
 ```python
 previous_zero = False
 for bit in column_two:

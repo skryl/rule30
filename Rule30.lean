@@ -1016,3 +1016,4 @@ import Rule30.WatchHeadCanalTideResult
 import Rule30.CompassBellApertureSevenShoal
 import Rule30.HiddenTileSpruceAlarm
 import Rule30.CompassBellCrestTempoFieldEffect
+import Rule30.CompassQueueFlareHeartbeatPrograms

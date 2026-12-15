@@ -23,11 +23,25 @@ def watch(bits):
     return None
 
 
+def clock_break(bits):
+    """First departure from period 11, using a single cell and no phase."""
+    delay = [None]*11
+    for t, b in enumerate(bits):
+        if b not in ("0", "1"):
+            raise ValueError("expected single bits")
+        old = delay[t % 11]
+        if old is not None and old != b:
+            return t, old, b
+        delay[t % 11] = b
+    return None
+
+
 @dataclass(frozen=True)
 class Scan:
     command: int | None
     triple: int | None
     pair: int | None
+    missed: int | None
     echo: int | None
     through: int
     engine: str
@@ -57,6 +71,9 @@ def replay(word, family="panel", backend="auto", extra=2):
     end = 40+period*last
     engine, rows = sample(x, ((t, -2, 6) for t in range(end+1)), backend)
     pair = watch(row[4] for row in rows)
+    broken = clock_break(row[4] for row in rows)
+    if broken != (None if pair is None else (pair, "1", "0")):
+        raise AssertionError(("clock", broken, pair))
     triple = next((t for t, s in enumerate(rows) if s[3:] == "000"), None)
     echo = next((t for t, s in enumerate(rows) if s[:4] == "0011"), None)
     command = next((j for j, (q, v) in enumerate(table.states(w, len(table.rules)*last+slot))
@@ -67,7 +84,7 @@ def replay(word, family="panel", backend="auto", extra=2):
         expected = (t-1, t, t+1)
     if (triple, pair, echo) != expected:
         raise AssertionError((word, family, expected, triple, pair, echo))
-    return Scan(command, triple, pair, echo, end, engine)
+    return Scan(command, triple, pair, None if broken is None else broken[0], echo, end, engine)
 
 
 if __name__ == "__main__":
