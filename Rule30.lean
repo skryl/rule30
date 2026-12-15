@@ -440,3 +440,4 @@ import Rule30.TransitSpool
 import Rule30.ForwardBell
 import Rule30.MotorEcho
 import Rule30.ForwardKnock
+import Rule30.WatchHeadForkCompiler
