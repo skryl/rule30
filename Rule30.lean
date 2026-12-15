@@ -306,6 +306,8 @@ import Rule30.CompassGrowthCounterRaceMarchResult
 import Rule30.DoubleTapePentMachine
 import Rule30.DoubleTapePentUniversal
 import Rule30.DoubleRelayFixedSource
+import Rule30.DoubleTapePentWatchDrive
+import Rule30.DoubleTapePentOptimal
 -- End noncyclic research
 
 import Rule30.Cascade

@@ -215,6 +215,12 @@ One literal cell at tick 533 can change the terminal state.
 two-counter tables sends every query to that same physical pin.
 Extending the tests to unbounded time still requires a supplied
 infinite sequence of queries.
+[A recurring five-state alarm](DOUBLE_TAPE_PENT_WATCH.md) uses one
+6568-cell pattern to report all positive stages, with no off-phase
+matches. A stream supplied on one physical pin gives the same events.
+[Four successive debits](DOUBLE_TAPE_PENT_ARITHMETIC.md) on each
+binary digit pass the live value min(X,4) to Y. A single changed
+write high in X can change the amount subtracted and the final alarm.
 
 [A two-label controller per phase](DOUBLE_TAPE_THREE_SCHEDULE.md)
 accepts any nonempty repeating sequence of INC X, INC Y, DECJZ X

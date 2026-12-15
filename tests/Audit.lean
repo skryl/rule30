@@ -4657,6 +4657,44 @@ audit_batch {
 #print axioms Two.Feedback.Five.Watch.Fold.Fixed.unmask
 #print axioms Two.Feedback.Five.Watch.Fold.Fixed.active
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.Site.output
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.Site.gap
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.fires
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.Site.aligned
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.command_action
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.ask_action
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.step
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.report
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.compiled
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.budget
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.hits
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.exact_time
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.eventually
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.pin
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.unbounded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.written
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.Input.finish
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.Input.quiet
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.Ready.late
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.driven
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.supplied
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.live
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Watch.issues
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Arithmetic.Code.data
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Arithmetic.Code.pin
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Arithmetic.Code.exact_time
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Arithmetic.Trial.causal
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Arithmetic.Train.executes
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Arithmetic.Train.compiled
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Arithmetic.Train.exact_time
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Arithmetic.Optimal.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Arithmetic.Optimal.sharp
+#print axioms Two.DebitCut.necessary
+#print axioms Two.DebitCut.no_fifth
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
