@@ -49,6 +49,12 @@ import Rule30.CompassGrowthCounterScaleOne
 import Rule30.TwoRayInput
 import Rule30.DoubleLiveCycleRelayRun
 import Rule30.DoubleRelaySteer
+import Rule30.TwoRayFast
+import Rule30.TwoFeedbackFullSimulation
+import Rule30.DoubleLiveRouteScale
+import Rule30.CompassGrowthCounterFreshSwitch
+import Rule30.DoubleTapeBranchFixed
+import Rule30.TwoRaySuffix
 -- End noncyclic research
 
 import Rule30.Cascade

@@ -1,0 +1,42 @@
+# The two-counter route to Rule 30 universality
+
+[The source](Rule30/TwoMachine.lean) has a finite instruction pointer
+and two independent natural numbers. An instruction increments a
+register and jumps, tests a register and decrements it on the
+nonzero exit, or halts. The zero exit preserves both registers.
+
+The goal is a single effective binary input encoder between fixed
+periodic tails and a fixed finite halt detector. Once installed the
+row evolves under Rule 30 alone. In the [simulation
+contract](Rule30/Simulation.lean), every continuing source step takes
+a positive number of ticks and every intervening tick must be silent.
+A halting source state may incur a finite reporting delay.
+
+## What works
+
+| Result | Verified range | Remaining restriction |
+| --- | --- | --- |
+| [Stored program](TWO_RAY.md) | Every finite table, both registers arbitrary, every step. A 14-tick physical selector computes the zero branch. The table, active label and unary registers are present at successive checkpoints. | An external reader discovers checkpoints. It uses unbounded timing and spatial reach. |
+| [Programmable exits](TWO_PROGRAM.md) | A common stationary detector for arbitrary finite phase tables with three independent comparison exits per phase. | The continuing path alternately drains the two inputs. |
+| [Live feedback](TWO_FEEDBACK_FULL.md) | A six-instruction machine on every X,Y. The physical zero flag affects later register values. A fixed 137-cell detector accepts exactly Y ≤ X with even X−Y. | A specific update on Y and a single descending X clock. |
+| [Repeated halving](TWO_HALVE.md) | A fixed 67-cell detector accepts exactly the powers of two. Every intermediate source step and all ticks are covered. | The encoder repeats copies of the original input and supplies a dyadic ruler. |
+| [Growing reloads](DOUBLE_LIVE_SCALE.md) | Consuming each pair can earn any fixed odd number of increments. The fast program can grow for arbitrarily many passes under a stationary detector. | The observation stride depends on earlier rates. Multiple rates can explain the same physical history. |
+| [Rerouting](COMPASS_GROWTH_COUNTER_FRESH.md) | At every completed growth selector, changing one physical cell redirects the whole following trajectory with unchanged balances. | A moving observer recalibrates on each round. The waits become very large. |
+| [Cascaded write](DOUBLE_TAPE_BRANCH.md) | An autonomous decrement changes a real zero result, which controls a fixed target on an unbounded carry register. | The two leading operands have only two bits each. |
+
+## What would close the gap
+
+For a universal program, let the cells themselves qualify the next
+instruction and carry a zero decision into the update of an unbounded
+register. Either branch must restore that same interface, with a
+literal alarm that stays silent between instructions. A single fixed
+universal source program would suffice if its input compiler, return
+invariant and alarm were all verified.
+
+For the stored encoding, a bounded strip along the advancing edge
+provably loses information about halting, even if it is observed
+forever. Searching for an unqualified word anywhere in space fails
+on the same encoding. [The two obstructions](TWO_RAY.md#two-limits-on-detecting-halt)
+leave open a physically stationary detector or a different encoding
+that separates the orbits. None of these constructions establishes
+universality.

@@ -54,13 +54,14 @@ def initial(table, head, zero):
     return op, fixed, new
 
 
-def sweep(table, head, zero, t, read):
+def sweep(table, head, zero, t, read, *, rom=()):
     """Return the next date using only chronological read(t,d) calls.
 
     The last five distances suffice for the current probe and both
     neighbouring data slots. No register length or previous row is supplied.
     """
     op, fixed, active = initial(table, head, zero)
+    fixed[7:7] = rom  # Optional immutable instruction fields precede the PC.
     recent = deque([1, 3], maxlen=5)
     i, delta, base, half = 0, 1, t+64, 1
     while True:

@@ -641,6 +641,104 @@ audit_batch {
 #print axioms Double.Relay.Steer.halts
 #print axioms Double.Relay.Steer.launch_halts
 }
+
+audit_batch {
+#print axioms Two.Feedback.Full.Ready.test
+#print axioms Two.Feedback.Full.Ready.feedback
+#print axioms Two.Feedback.Full.Ready.next
+#print axioms Two.Feedback.Full.Ready.decision
+#print axioms Two.Feedback.Full.Ready.alarm
+#print axioms Two.Feedback.Full.Ready.operands
+#print axioms Two.Feedback.Full.compiled
+#print axioms Two.Feedback.Full.encoding_row
+#print axioms Two.Feedback.Full.launch
+#print axioms Two.Feedback.Full.pulse
+#print axioms Two.Feedback.Full.changed
+#print axioms Two.Feedback.Full.advance
+#print axioms Two.Feedback.Full.init
+#print axioms Two.Feedback.Full.correct
+#print axioms Two.Feedback.Full.classification
+#print axioms Two.Feedback.Full.sensitive
+#print axioms Two.Feedback.Pad.quiet
+#print axioms Two.Feedback.Pad.silent
+#print axioms Two.Feedback.Pad.changed_silent
+#print axioms Two.Feedback.Pad.finite
+#print axioms Two.Scale.Ready.event
+#print axioms Two.Scale.Ready.read
+#print axioms Two.Scale.At.test
+#print axioms Two.Scale.At.next
+#print axioms Two.Scale.At.turn
+#print axioms Two.Scale.At.pass
+#print axioms Two.Scale.live
+#print axioms Two.Scale.instruction
+#print axioms Two.Scale.simulation
+#print axioms Two.Scale.reload
+#print axioms Two.Scale.valid
+#print axioms Two.Scale.fixed_size
+#print axioms Two.Scale.at_tick
+#print axioms Two.Scale.classification
+#print axioms Two.Scale.reached
+#print axioms Two.Scale.growing
+#print axioms Two.Scale.increasing
+#print axioms Two.Scale.terminal
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.scanned
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.Ready.calibrated
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.Ready.finished
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.Ready.live
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.Ready.received
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.Ready.observed
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.Legal.advance
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.Legal.readout
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.Legal.trajectory
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.prepare
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.loop
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.Legal.persist
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.Legal.contrast
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.reached
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.measured
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.aperiodic
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.Fresh.switch
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Pair.next
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Pair.bits
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Pair.flags
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.branch
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Pair.write
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Pair.sixteen
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Pair.pulses
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Pair.sequence
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.machine.rays
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Pair.forward
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.cascade
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.contrast
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Odd.position
+#print axioms Two.Ray.Fast.cell_eq
+#print axioms Two.Ray.Fast.scan_eq
+#print axioms Two.Ray.Fast.coordinate
+#print axioms Two.Ray.Fast.find_eq
+#print axioms Two.Ray.Fast.packed
+#print axioms Two.Ray.Fast.encoder_eq
+}
+
+audit_batch {
+#print axioms Two.Ray.Boundary.reduce
+#print axioms Two.Ray.Boundary.recover
+#print axioms Two.Ray.Boundary.congruent
+#print axioms Two.Ray.Boundary.frontier
+#print axioms Two.Ray.Boundary.pair
+#print axioms Two.Ray.Boundary.even
+#print axioms Two.Ray.Boundary.odd
+#print axioms Two.Ray.Boundary.common
+#print axioms Two.Ray.Boundary.different
+#print axioms Two.Ray.Boundary.boundary
+#print axioms Two.Ray.Boundary.blind
+#print axioms Two.Ray.Boundary.impossible
+#print axioms Two.Ray.Boundary.later
+#print axioms Two.Ray.Boundary.arbitrarily_late
+#print axioms Two.Ray.Boundary.contamination
+#print axioms Two.Ray.Boundary.no_frame_event
+#print axioms Two.Ray.Boundary.translation
+#print axioms Two.Ray.Boundary.no_anywhere
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

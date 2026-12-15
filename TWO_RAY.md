@@ -181,3 +181,75 @@ A table and a configuration are thus present at every selected date.
 **Selecting those dates remains external.** The reader can scan
 arbitrarily far, retain a table of arbitrary size and keep unbounded
 timers. The halt trace at all intervening ticks is unconstrained.
+
+## Replaying a stored program
+
+```
+lake build Rule30.TwoRayFast
+python two_ray_stored.py
+python two_ray_stored.py --axis Y
+python -m unittest discover -s tests -p 'test_two_ray*.py'
+```
+
+The two-label example starts both registers at 1. Instruction 0
+decrements X and repeats on a nonzero test, or jumps to halt at
+instruction 1 on zero. The optional flag selects Y instead.
+
+| Absolute phase | PC | X | Y | Gate result |
+| ---: | ---: | ---: | ---: | --- |
+| 4,621,791 | 0 | 1 | 1 | nonzero |
+| 8,596,963,045 | 0 | 0 | 1 | zero |
+| 17,187,837,245 | 1 | 0 | 1 | halted |
+
+[The reader](two_ray_stored.py) uses 361 chronological probes.
+`observe` receives a phase and a probe function. `replay` checks
+each recovered table, label, complete record and branch against a
+separate source run. Only the checker steps the source machine.
+
+[The replay backend](two_ray_columns.py) avoids billions of scalar
+ticks. For each distance from the right edge, store its time series
+over one period of the prefix through that distance. The next
+column starts low, then toggles on the OR of the previous two
+columns. A parallel prefix XOR computes the block. If its last
+update leaves the new cell high, append the complemented block and
+double the period. The reader still sees only the requested cells.
+Space here is exponential in the number of carry rays. The example
+skips directly to the initial marker phase, so it does not need to
+materialize millions of initial cells.
+
+[TwoRayFast](Rule30/TwoRayFast.lean) gives a packed Lean evaluator
+and proves equality with the original encoding. The repository
+cross-check compares all bits of four smaller finite input patches
+and the entire two-label binary record between Lean and Python.
+
+## Two limits on detecting halt
+
+[Boundary](Rule30/TwoRayBoundary.lean) identifies the rightmost
+physical difference between any two phases disagreeing first at
+carry index *k*. It is exactly ray *k* at **every** later tick, even
+though the remaining cells between carry positions were never assigned.
+
+Consider this [fixed table](Rule30/TwoRayBlind.lean) starting at 0
+with Y empty. State 0 tests X, going to 1 on positive and halting on
+zero. State 1 tests X, returning to 0 on positive and staying at 1 on
+zero. Even X halts. Odd X loops.
+
+* Compare X = 2*n*+1 and X = 2*n*+2. The first unequal carry digit is
+  34+4*n*, the first X slot after their common positive prefix.
+  Everything strictly to its right agrees forever. For **any** fixed
+  moving cut, `Boundary.impossible` rules out even a predicate on
+  the entire infinite history of the half-line to its right.
+* [Suffix](Rule30/TwoRaySuffix.lean) removes the spatial bound for a
+  different class of observations. Every starting row is another
+  phase of the same moving trajectory. Halting starts occur at
+  arbitrarily large phases. Any instantaneous moving-frame test
+  that eventually succeeds on every halting input must therefore
+  succeed arbitrarily late on **every** input. In particular
+  `no_anywhere` excludes any fixed word sought anywhere in space
+  over all ticks. A finite spacetime pattern also gives such a
+  predicate by evolving the given row for its finite duration.
+
+These restrictions concern this compiler. A detector at a fixed
+physical location moves farther from the right edge every tick.
+Neither theorem rules it out. The external observation dates also
+use information outside the bounded moving strip.

@@ -513,6 +513,14 @@ preserve all unread data, work at arbitrary depth and direct the next
 operation. Two independent counters and a finite instruction pointer
 with a reliable zero branch would suffice for the counter route.
 
+The [two-counter results](TWO_COUNTER.md) now cover every finite
+table with an external observation schedule. Both the table and
+registers are read from the evolving row. For restricted programs,
+[repeated halving](TWO_HALVE.md) and [live zero feedback](TWO_FEEDBACK_FULL.md)
+have fixed stationary alarms. The challenge is to obtain both
+properties for a universal program. A bounded moving strip provably
+cannot distinguish all inputs of the stored-program encoding.
+
 Three other layouts isolate parts of the problem. [Two records](QUAD_REMOTE.md)
 return to a fixed detector after ten intervening reads. A
 [result-controlled clock](QUICK_DISPATCH.md) advances in eight or
