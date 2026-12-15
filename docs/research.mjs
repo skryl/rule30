@@ -178,7 +178,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Reusing both registers",
-    summary:"Every two-counter program with at most six labels, including HALT, has an effective finite Rule 30 input and a fixed halt detector. One 21-label program writes a new register bit back onto an input site. For arbitrary programs a recurring alarm can report all successful halting tests, but its query stream can extend infinitely far west.",
+    summary:"Every two-counter program with at most six labels, including HALT, has an effective finite Rule 30 input and a fixed halt detector. A nine-state packet loads two trits from four cells, runs every update table and reports any chosen set of final pairs at site 8. The two trits are bounded. For arbitrary programs a recurring alarm can report all successful halting tests, but its query stream can extend infinitely far west.",
     needs:[
       ["Reuse both writes", "Feed the actual updated digits into the next operation on the same row. Current scans can still require a fresh copy of the operands."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],

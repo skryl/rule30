@@ -4,6 +4,7 @@ import {twoCounter} from "../docs/two-counter-engine.mjs";
 import {createHash} from "node:crypto";
 import {foldEdits,foldOps} from "../docs/two-counter-fold.mjs";
 import {recoverY} from "../docs/two-counter-beat.mjs";
+import {nineOptions,nineDefault} from "../docs/two-counter-nine.mjs";
 import {counterGroups} from "../docs/two-counter-notes.mjs";
 
 // Detect wrong links as well as links missing a file or a line number.
@@ -15,9 +16,10 @@ for(const [,entries] of counterGroups){
     if(demo){
       const p=new URLSearchParams(demo.split("?")[1]);
       assert.equal(p.get("demo"),"counters");
-      const s=twoCounter(p.get("mode"),+p.get("x"),+p.get("y"),p.get("edit")??"none");
+      const s=twoCounter(p.get("mode"),+p.get("x"),+p.get("y"),p.get("edit")??"none",p.get("program")??undefined);
       const t=+p.get("t");
-      if(ref==="Serial.read")assert.equal(s.serial[t].hit,true,title);
+      if(s.mode==="nine")assert.ok(s.checkpoints.includes(t),title);
+      else if(ref==="Serial.read")assert.equal(s.serial[t].hit,true,title);
       else if(ref==="Serial.first")assert.equal(s.serial[t].done,true,title);
       else if(ref==="Serial.edited"){
         const w=s.writes.find(w=>w.name===s.edit);
@@ -243,4 +245,35 @@ for(let x=0;x<4;x++)for(let y=0;y<4;y++){
 assert.equal(reference.digest("hex"),"fb08afee0ad04c25a785af7c4e6caa3afd4f08ee217cd761e03a0b8cf24ba333");
 assert.throws(()=>twoCounter("fixed",4,0));
 assert.throws(()=>twoCounter("fixed",2,2,"w3"));
-console.log("Six two-counter circuits, source instructions, diagnostic edits and linked proof examples passed");
+// Hash every physical program tape and decoded pair against the two_nine_port
+// prefix and replay functions in x, y, operation, selector order.
+const tritHash=createHash("sha256");
+for(let x=0;x<3;x++)for(let y=0;y<3;y++){
+  for(const op of Object.keys(nineOptions)){
+    const s=twoCounter("nine",x,y,"none",op);
+    assert.deepEqual(s.checkpoints,[0,39,598]);
+    assert.deepEqual(s.records.map(r=>r.origin),[-18,-276]);
+    assert.deepEqual(s.records[0].sites,[-14,-13,-10,-9]);
+    tritHash.update(JSON.stringify([s.seed.data,s.records.map(r=>[r.x,r.y])]));
+  }
+  const s=twoCounter("nine",x,y);
+  assert.equal(s.program,nineDefault);
+  const origin=twoCounter("nine",0,0).seed;
+  const diffs=[...s.seed.data].flatMap((a,i)=>a===origin.data[i]?[]:[i+s.seed.start]);
+  assert.deepEqual(diffs,[2,5,7,4].filter((_,i)=>(x+4*y)>>i&1).sort((a,b)=>a-b));
+  for(const r of [...s.records].reverse()){
+    assert.equal(s.sample(r.t),r);
+    assert.equal(s.sample(r.t-1).t,r.t===39?0:r.t-559);
+    for(const j of r.sites){
+      assert.equal(s.cell(r.t,j),s.cell(r.t-1,j-1)^(s.cell(r.t-1,j)|s.cell(r.t-1,j+1)));
+    }
+  }
+}
+assert.equal(tritHash.digest("hex"),"cd7ce807557b93636cdff856ad2bb4c2e76b7707a141fe2922d0673de138edaf");
+assert.deepEqual(twoCounter("nine",2,0).records.map(r=>[r.x,r.y]),
+  [[2,0],[1,1],[0,2],[0,0],[0,0],[0,1]]);
+for(const p of ["","none","constructor","swap,",Array(9).fill("inc").join(",")])
+  assert.throws(()=>twoCounter("nine",0,2,"none",p));
+assert.throws(()=>twoCounter("nine",3,0));
+assert.throws(()=>twoCounter("nine",0,1,"x"));
+console.log("Seven two-counter circuits, source instructions, diagnostic edits and linked proof examples passed");

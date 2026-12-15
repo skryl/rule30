@@ -3,6 +3,7 @@ import {twoCounter,counterModes,instructions} from "./two-counter-engine.mjs";
 import {beatOps,beatEdits,beatMax} from "./two-counter-beat.mjs";
 import {foldOps,foldEdits,foldMax,fixedEdits} from "./two-counter-fold.mjs";
 import {returnEdits,returnMax,returnOps} from "./two-counter-return.mjs";
+import {nineOptions,nineMax,nineDefault,nineValid} from "./two-counter-nine.mjs";
 import {counterRevision} from "./two-counter-notes.mjs";
 import {proof} from "./research.mjs";
 
@@ -214,7 +215,67 @@ function returnReport(s,t){
     s.x<=s.y?"No transfer on this input. Try a larger X.":`Countdown starts at tick ${s.records.find(r=>r.pc==="drain").t}.`;
 }
 
+function nineReport(s,t){
+  const r=s.sample(t);
+  $("#count-now").textContent=(t===r.t?"Reading":"Last read")+" · tick "+r.t;
+  $("#count-status").textContent="X = "+r.x+" · Y = "+r.y;
+  $("#count-window").innerHTML=digits(r.bits);
+  $("#count-window").classList.toggle("matched",r.t===t);
+  $("#count-sites").textContent="Sites "+r.sites.join(", ");
+  $("#count-sample").textContent=r.t===0?"The four input cells hold the low and high bits of X, then Y.":
+    "Packet "+r.packet+" at origin "+r.origin+". "+(r.t===s.end?"Program complete.":"Next read at tick "+(r.t+559)+".");
+  for(const button of $$("[data-count-record]"))
+    button.setAttribute("aria-current",String(+button.dataset.countRecord===r.t));
+  if(r.t)scrollRecords();
+}
+
+function nineMonitor(s){
+  const ops=s.program.split(",");
+  return `<div class="count-window">
+      <div class="row spread"><h3 id="count-now"></h3><strong id="count-status"></strong></div>
+      <div class="row"><div class="count-digits" id="count-window"></div><span id="count-sites"></span></div>
+      <p id="count-sample"></p>
+    </div>
+    <div class="count-records count-registers">
+      <h3>Measured register values</h3>
+      <div class="count-record minor"><span>Tick</span><span>Instruction</span><span>X</span><span>Y</span></div>
+      <div class="count-list">${s.records.map(r=>`<button type="button" class="count-record" data-count-record="${r.t}" data-count-t="${r.t}">
+        <span>${r.t}</span><span>${nineOptions[r.op]??"Load"}</span><span>${r.x}</span><span>${r.y}</span></button>`).join("")}</div>
+    </div>
+    <div class="count-compare">
+      <div class="row spread"><h3>Program · ${ops.length} / ${nineMax}</h3><button type="button" class="count-reset" data-nine="reset">Example</button></div>
+      <div class="nine-editor">${ops.map((op,i)=>`<label><span>${i+1}</span><select data-nine-line="${i}" aria-label="Instruction ${i+1}">
+        ${Object.entries(nineOptions).filter(([key])=>key!=="idle.Y"||op==="idle.Y").map(([key,name])=>`<option value="${key}"${key===op?" selected":""}>${name}</option>`).join("")}
+        </select></label>`).join("")}</div>
+      <div class="row"><button type="button" class="outline" data-nine="add" ${ops.length>=nineMax?"disabled":""}>Add step</button>
+        <button type="button" class="outline" data-nine="remove" ${ops.length<=1?"disabled":""}>Remove last</button></div>
+    </div>`;
+}
+
+function nineDetails(s){
+  return `<section class="card">
+      <h2>Move two units from X to Y</h2>
+      <p>Set X = 2, Y = 0 and try the example. A move spends one X and adds one Y when X is positive. Two moves give (0, 2). The next instruction tests X. Since X is zero, Y increases and wraps to zero.</p>
+      <div class="jumps"><button class="jump" type="button" data-nine="example"><span>Load the example</span>${icon("right",14)}</button>
+        ${seek(0,"Inspect the four input bits")}${seek(39,"Read the first packet")}${seek(s.end,"Read the output")}</div>
+      <p>The purple cells at tick zero are sites 2 and 5 for X, 7 and 4 for Y. Change either register and press Load. Every other initial cell stays the same for a fixed program.</p>
+      ${proof("TwoNinePortRun","Port.common",counterRevision,32)}
+    </section>
+    <section class="card">
+      <h2>Which cells give the answer?</h2>
+      <p>Each instruction takes 559 ticks and moves the register 258 sites west. The green cells at offsets 4, 5, 8 and 9 identify one of nine packets. Choose a row in the table to inspect those cells.</p>
+      <details><summary>How the instructions work</summary>
+        <p>Both registers hold 0, 1 or 2. Increment and subtract wrap. Decrement stops at zero. Branch decrements a positive register or increments the other at zero. An addition stores the remainder modulo three in the first register and the carry in the other. Count treats the pair as a single number modulo nine.</p>
+        <p>Changing an instruction builds a new starting row. Rule 30 then runs without edits. The browser shows up to eight steps. The proof also covers indefinitely repeating programs. The registers stay bounded and the next instruction is set in advance.</p>
+        ${proof("TwoNinePortProgram","Fast.finite",counterRevision,60)}
+      </details>
+      ${proof("TwoNinePortProgram","Fast.read",counterRevision,46)}
+      <a class="source" href="#proof?route=counters">Two-counter proofs →</a>
+    </section>`;
+}
+
 function report(s,t){
+  if(s.mode==="nine")return nineReport(s,t);
   const word=s.window(t);
   $("#count-window").innerHTML=digits(word);
   $("#count-window").classList.toggle("matched",word===s.pattern);
@@ -236,6 +297,7 @@ function report(s,t){
 }
 
 function monitor(s){
+  if(s.mode==="nine")return nineMonitor(s);
   const edit=(key,label)=>`<button type="button" class="outline" data-count-edit="${key}"
     aria-pressed="${s.edit.includes(key)}">Flip ${label}</button>`;
   return `<div class="count-window">
@@ -263,6 +325,7 @@ function monitor(s){
 }
 
 function details(s){
+  if(s.mode==="nine")return nineDetails(s);
   if(s.mode==="fixed")return fixedDetails(s);
   if(s.mode==="fold")return foldDetails(s);
   if(s.mode==="beat")return beatDetails(s);
@@ -294,17 +357,18 @@ function details(s){
 export function counterView({main,params,share,navTo,shareButton,intro}){
   const mode=Object.hasOwn(counterModes,params.get("mode"))?params.get("mode"):"joint";
   const long=mode=>["return","beat","fold","fixed"].includes(mode);
-  const speed=mode=>mode==="fold"||mode==="fixed"?2400:long(mode)?128:4;
-  const max=mode=>mode==="fixed"?3:mode==="fold"?foldMax:mode==="beat"?beatMax:mode==="return"?returnMax:65535;
+  const speed=mode=>mode==="nine"?640:mode==="fold"||mode==="fixed"?2400:long(mode)?128:4;
+  const max=mode=>mode==="nine"?2:mode==="fixed"?3:mode==="fold"?foldMax:mode==="beat"?beatMax:mode==="return"?returnMax:65535;
   const fit=(mode,v,f)=>v<=max(mode)?v:Math.min(max(mode),f);
   const x=fit(mode,integer(params.get("x"),mode==="fold"?3:mode==="beat"?0:long(mode)?4:3),4);
   const y=fit(mode,integer(params.get("y"),mode==="fold"?9:mode==="beat"?2:long(mode)?1:0),1);
-  const options=mode==="fixed"?fixedEdits:mode==="fold"?foldEdits(x,y):mode==="beat"?beatEdits:long(mode)?returnEdits(x,y):mode==="joint"?["x","y","xy"]:["x"];
+  const options=mode==="nine"?[]:mode==="fixed"?fixedEdits:mode==="fold"?foldEdits(x,y):mode==="beat"?beatEdits:long(mode)?returnEdits(x,y):mode==="joint"?["x","y","xy"]:["x"];
   let s=twoCounter(mode,x,y,
-    options.includes(params.get("edit"))?params.get("edit"):"none");
+    options.includes(params.get("edit"))?params.get("edit"):"none",
+    nineValid(params.get("program"))?params.get("program"):undefined);
   const field=(label,value)=>`<label>${label} <input type="number" id="count-${label.toLowerCase()}" inputmode="numeric"
     min="0" max="${max(mode)}" step="1" required value="${value}"></label>`;
-  main.innerHTML=intro("Two counters","Read the labels and registers from Rule 30 and watch for a stationary halt signal.",shareButton)+`
+  main.innerHTML=intro("Two counters","Read two registers from Rule 30, program a transfer or watch for a stationary halt signal.",shareButton)+`
     <section class="bench count-bench">
       <div class="bar">
         <label class="preset"><select id="count-mode" aria-label="Counter layout">
@@ -312,12 +376,12 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
         </select>${icon("down",14)}</label>
         <form id="count-input" class="row">${field("X",s.x)}${field("Y",s.y)}<button class="outline">Load</button></form>
       </div>
-      <div class="workspace">${stage("Controls","Detector",false)}<aside class="monitor">${monitor(s)}</aside></div>
+      <div class="workspace">${stage(mode==="nine"?"Input":"Controls",mode==="nine"?"Readout":"Detector",false)}<aside class="monitor">${monitor(s)}</aside></div>
       ${controls("instruction")}
     </section>
     <div class="columns count-lessons">${details(s)}</div>`;
   const player=new Player(s,report,speed(mode));
-  const link=()=>navTo("circuits",{demo:"counters",mode:s.mode,x:s.x,y:s.y,edit:s.edit,t:player.tick});
+  const link=()=>navTo("circuits",{demo:"counters",mode:s.mode,x:s.x,y:s.y,...(s.mode==="nine"?{program:s.program}:{edit:s.edit}),t:player.tick});
   const load=(next,t)=>{
     player.pause();
     s=next;
@@ -326,6 +390,8 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
       field.max=max(s.mode);
       field.value=s[key];
     }
+    $(".count-bench .legend .pulse").textContent=s.mode==="nine"?"Input":"Controls";
+    $(".count-bench .legend .data").textContent=s.mode==="nine"?"Readout":"Detector";
     player.tps=speed(s.mode);
     $(".count-bench .monitor").innerHTML=monitor(s);
     $(".count-lessons").innerHTML=details(s);
@@ -339,9 +405,27 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
   };
   $("#count-input").onsubmit=e=>{
     e.preventDefault();
-    load(twoCounter(s.mode,+$("#count-x").value,+$("#count-y").value),0);
+    load(twoCounter(s.mode,+$("#count-x").value,+$("#count-y").value,"none",s.program),0);
+  };
+  $(".count-bench .monitor").onchange=e=>{
+    if(!e.target.matches("[data-nine-line]"))return;
+    const i=+e.target.dataset.nineLine,ops=s.program.split(",");
+    ops[i]=e.target.value;
+    load(twoCounter("nine",s.x,s.y,"none",ops.join(",")),s.records[i+1].t);
+    $("[data-nine-line='"+i+"']").focus({preventScroll:true});
   };
   const click=e=>{
+    const change=e.target.closest("[data-nine]");
+    if(change){
+      const action=change.dataset.nine,example=action==="example";
+      const ops=s.program.split(",");
+      if(action==="add")ops.push("inc");
+      if(action==="remove")ops.pop();
+      const program=example||action==="reset"?nineDefault:ops.join(",");
+      const next=twoCounter("nine",example?2:s.x,example?0:s.y,"none",program);
+      load(next,example||action==="reset"?39:next.end);
+      return;
+    }
     if(e.target.closest("[data-count-example]")){load(twoCounter("return",4,1),768);return;}
     const jump=e.target.closest("[data-count-t]");
     if(jump){player.pause();player.seek(+jump.dataset.countT);return;}

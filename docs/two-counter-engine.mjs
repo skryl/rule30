@@ -1,6 +1,7 @@
 // Binary layouts in TwoSixValveJoint and TwoSixValveFixed. Register
 // samples and alarm dates come from cells of the same Rule 30 cone.
 import {evolve,row} from "./engine.mjs";
+import {nineCounter} from "./two-counter-nine.mjs";
 import {beatCounter} from "./two-counter-beat.mjs";
 import {foldCounter} from "./two-counter-fold.mjs";
 import {returnCounter} from "./two-counter-return.mjs";
@@ -8,6 +9,7 @@ import {returnCounter} from "./two-counter-return.mjs";
 export const counterModes={
   joint:"Two independent controls",
   early:"A seven-tick halt",
+  nine:"Program two trits",
   return:"Three loops and a live transfer",
   beat:"The missing beat at site 2",
   fold:"Repeated X and Y transfers",
@@ -63,7 +65,11 @@ function decode(sim,spec,[t,loX,loY,labels]){
   throw new Error("Missing counter terminator");
 }
 
-export function twoCounter(mode="joint",x=3,y=0,edit="none"){
+export function twoCounter(mode="joint",x=3,y=0,edit="none",program){
+  if(mode==="nine"){
+    if(edit!=="none")throw Error("This mode takes a program, with no diagnostic edits.");
+    return nineCounter(x,y,program);
+  }
   if(mode==="beat")return beatCounter(x,y,edit);
   if(mode==="fold"||mode==="fixed")return foldCounter(x,y,edit,mode==="fixed");
   if(mode==="return")return returnCounter(x,y,edit);

@@ -20,6 +20,7 @@ export function circuitSections(experiments){
       [url("queue","n",2),"Two-slot NAND queue"],[url("queue","n",3),"Three-slot NAND queue"],
       [url("queue","n",4),"Four-slot NAND queue"],[url("loop"),"One-bit loop"]]],
     ["Two-counter machines",[...modesOf("counters",counterModes),
+      [url("counters","mode","nine&x=2&y=0&t=1157"),"Move two units into Y"],
       [url("counters","mode","fixed&x=3&y=1&t=12"),"Read a digit at one cell"],
       [url("counters","mode","fixed&x=3&y=1&edit=w1&t=585"),"Hear a changed gate"]]],
     ...families("growth",newGroups),

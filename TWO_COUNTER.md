@@ -13,6 +13,7 @@ a positive number of ticks and every intervening tick must be silent.
 A halting source state may incur a finite reporting delay.
 
 [Try both live controls](https://rule30.computer/#circuits?demo=counters&mode=joint&x=3&y=0&t=10),
+[program two trits](https://rule30.computer/#circuits?demo=counters&mode=nine&x=2&y=0&t=1157),
 [try the earlier detector](https://rule30.computer/#circuits?demo=counters&mode=early&x=13&y=0&t=7),
 [run all three transfer loops](https://rule30.computer/#circuits?demo=counters&mode=return&x=4&y=1&t=768),
 [read the missing high](https://rule30.computer/#circuits?demo=counters&mode=beat&x=0&y=2&t=512),

@@ -114,7 +114,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),19);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,309);
+    assert.equal(count,311);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -274,6 +274,19 @@ async function run() {
     await at("#count-sample","Site 6689 now reads 1 after 26 ticks.");
     await setTick(13899);await at("#count-status","Silent forever");
     await shareFeedback({demo:"counters",mode:"fixed",x:"3",y:"1",edit:"w1",t:"13899"});
+    await page.selectOption("#count-mode","nine");await time(39);
+    assert.equal(await page.getAttribute("#count-x","max"),"2");
+    await click('[data-nine="example"]');await time(39);await at("#count-status","X = 2 · Y = 0");
+    await action("next");await time(598);await at("#count-window","1110");
+    await action("next");await time(1157);await at("#count-status","X = 0 · Y = 2");
+    await page.selectOption('[data-nine-line="2"]',"swap");await time(1716);
+    await at("#count-status","X = 2 · Y = 0");
+    await click('[data-nine="add"]');await time(3393);
+    await click('[data-nine="remove"]');await time(2834);
+    await shareFeedback({demo:"counters",mode:"nine",x:"2",y:"0",program:"move,move,swap,swap,inc.Y",t:"2834"});
+    await page.fill("#count-x","1");await click("#count-input button");await time(0);
+    await at("#count-window","1000");
+    assert.equal(await page.inputValue('[data-nine-line="2"]'),"swap");
     await page.selectOption("#count-mode","joint");await time(10);
     assert.equal(await page.getAttribute("#count-x","max"),"65535");
     await click('.circuit-tabs a[href$="demo=moving"]');
@@ -1078,6 +1091,8 @@ async function run() {
       "circuits?demo=counters&mode=fold&x=9&y=9&edit=w4&t=41212",
       "circuits?demo=counters&mode=fixed&x=3&y=1&edit=w1&t=585",
       "circuits?demo=counters&mode=fixed&x=0&y=0&t=0",
+      "circuits?demo=counters&mode=nine&x=2&y=0&t=1157",
+      "circuits?demo=counters&mode=nine&x=2&y=2&program=carryOne,swap,inc.Y,sub,fill,move,branch,packed&t=4511",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
       "circuits?demo=growth&mode=twowrites&t=64",
