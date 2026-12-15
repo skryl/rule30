@@ -17,7 +17,7 @@ open ForwardDuet (Seat drive entry)
 def Live (p : Program) (L : Film) (O : Nat) (a : Desk) :=
   ∃ r, Aligned p L ⟨a.time,r⟩ (O+a.time) ∧ Seat L ⟨a.time,r⟩ a.scene
 
-def start (d : Nat) (x : Row) : Desk := ⟨1,entry d x⟩
+def start (d : Nat) (x : Row) : Desk := ⟨1,entry d x,0⟩
 
 variable {p : Program} {L : Film} {O t j : Nat}
 
@@ -42,7 +42,7 @@ theorem follows (h : ∀ k, L k=(panel p).stream (O+k)) :
         rw [o] at i
         contradiction
       omega
-    exact ⟨_,search f g e,⟨s,z,ForwardDuet.handoff f g rfl l u⟩,by simp [Nat.add_assoc]⟩
+    exact ⟨_,search (lag:=a.lag) f g e,⟨s,z,ForwardDuet.handoff f g rfl l u⟩,by simp [Nat.add_assoc]⟩
   rintro a j u k ⟨r,f,g⟩ ⟨m,e⟩ v ⟨n,z⟩ q
   have y := f.positive
   obtain ⟨s,b⟩ := high h (t:=u) (by omega)

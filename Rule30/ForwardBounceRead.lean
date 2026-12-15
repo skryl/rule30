@@ -17,9 +17,11 @@ open Ruler (frame)
 structure Desk where
   time : Nat
   scene : Row
+  /-- Additional ordinary ticks after the strobe, zero for Bounce. -/
+  lag : Nat
 
 def coast (d : Nat) (a : Desk) (u : Nat) : Desk :=
-  ⟨u,frame a.scene (budget d (u-a.time))⟩
+  ⟨u,frame a.scene (budget d (u-a.time)),a.lag⟩
 
 abbrev Search := Desk → Desk → Nat → Prop
 

@@ -31,7 +31,7 @@ inductive Pass (d : Nat) : Probe → Nat → Probe → Prop
       Pass d (tick d p) n q → Pass d p (n+1) q
 
 def chase (d : Nat) : Search := fun a b k =>
-  ∃ n p, Pass d (fromStart d a.scene 0) n p ∧ b=⟨a.time+n,p.pair.scene⟩ ∧ k=p.phase.val
+  ∃ n p, Pass d (fromStart d a.scene 0) n p ∧ b=⟨a.time+n,p.pair.scene,a.lag⟩ ∧ k=p.phase.val
 
 variable {d i j n m : Nat} {p q r : Probe} {x : Row} {a b c : Desk}
 
@@ -78,10 +78,10 @@ private theorem arrive (h : m<n) (u : signal d (drive d x n))
     rw [strobe]
     exact ih (m:=m+1) (by omega) (fun k r => a k (by omega)) (by omega)
 
-theorem search {P : Program} {L : Film} {t s : Nat} {r : Int}
+theorem search {P : Program} {L : Film} {t s lag : Nat} {r : Int}
     (f : Aligned P L ⟨t,r⟩ s) (g : Seat L ⟨t,r⟩ x) (z : s=2^j*(2*m+1)) :
-    chase (data P).length ⟨t,x⟩
-      ⟨t+2^j,(drive (data P).length x (2^j)).scene⟩ (2^j%7) := by
+    chase (data P).length ⟨t,x,lag⟩
+      ⟨t+2^j,(drive (data P).length x (2^j)).scene,lag⟩ (2^j%7) := by
   refine ⟨2^j,fromStart _ _ (2^j),?_,rfl,rfl⟩
   have k := arrive (Nat.two_pow_pos j) ((test f g _).mpr (f.new z))
     (fun i h l a => by
