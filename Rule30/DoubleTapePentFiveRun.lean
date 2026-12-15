@@ -8,18 +8,21 @@ open Two.Feedback Control Routing.Op Ruler
 set_option Elab.async false
 
 open Relay
-variable {f : Relay.Flow.Commands} {s r : Nat → State} {b : Bool} {m : Nat}
+variable {f : Relay.Flow.Commands} {s r : Nat → State} {x : Row} {m : Nat}
 
-theorem track (h : Relay.Flow.Path f 0 (run (Relay.Flow.input f b) 663) s) :
-    Emissions (run (Relay.Flow.input f b)) s := by
+theorem track (h : Relay.Flow.Path f 0 (run x 663) s) :
+    Emissions (run x) s := by
   intro i
-  refine ⟨Relay.Flow.script f,i+1,_,h.written i,?_⟩
+  have v : Relay.Flow.Gate f i (run x (Serial.writeTime i)) (s i) := by
+    have e := h i
+    rwa [Nat.zero_add,←run_add,Nat.add_comm] at e
+  refine ⟨Relay.Flow.script f,i+1,_,v,?_⟩
   intro t l u
   rw [←run_add,show Serial.writeTime i+(t-663)=6566*i+t by unfold Serial.writeTime;omega]
 
-theorem edited (h : Relay.Flow.Path f 0 (run (Relay.Flow.input f b) 663) s)
-    (a : Relay.Flow.Path f m (flip (run (Relay.Flow.input f b) (Serial.writeTime m))) r) :
-    Emissions (Relay.splice (Relay.Flow.input f b) (Serial.writeTime m))
+theorem edited (h : Relay.Flow.Path f 0 (run x 663) s)
+    (a : Relay.Flow.Path f m (flip (run x (Serial.writeTime m))) r) :
+    Emissions (Relay.splice x (Serial.writeTime m))
       (fun i => if i<m then s i else r (i-m)) := by
   intro i
   dsimp only
@@ -36,9 +39,9 @@ theorem edited (h : Relay.Flow.Path f 0 (run (Relay.Flow.input f b) 663) s)
   rw [Relay.splice,if_neg (by unfold Serial.writeTime;omega),←run_add,
       show 6566*i+t-Serial.writeTime m=6566*(i-m)+(t-663) by unfold Serial.writeTime;omega]
 
-theorem afterEdit (h : Relay.Flow.Path f 0 (run (Relay.Flow.input f b) 663) s)
-    (a : Relay.Flow.Path f m (flip (run (Relay.Flow.input f b) (Serial.writeTime m))) r) (q : State) (t : Nat) :
-    complete q (read (Relay.splice (Relay.Flow.input f b) (Serial.writeTime m))) t ↔
+theorem afterEdit (h : Relay.Flow.Path f 0 (run x 663) s)
+    (a : Relay.Flow.Path f m (flip (run x (Serial.writeTime m))) r) (q : State) (t : Nat) :
+    complete q (read (Relay.splice x (Serial.writeTime m))) t ↔
       (∃ i<m,t=6566*i+6069 ∧ s i=q) ∨ ∃ j,t=6566*(m+j)+6069 ∧ r j=q := by
   rw [(edited h a).view.events]
   constructor

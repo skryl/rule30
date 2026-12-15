@@ -5608,6 +5608,42 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.FinalBit.causal
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.FinalBit.matched
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.injective
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.triple
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.decoded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.Execution.next
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.Execution.path
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.Execution.written
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.Execution.decoded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.Execution.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.exterior
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.Repeats.expanded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.Repeats.encoded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.redirected
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.changed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Mealy.changedEvents
+#print axioms CyclicScan.crossed
+#print axioms CyclicScan.generated
+#print axioms CyclicScan.arrival
+#print axioms CyclicScan.heads
+#print axioms CyclicScan.fifo
+#print axioms CyclicScan.head
+#print axioms CyclicScan.switched
+#print axioms CyclicScan.replace
+#print axioms CyclicScan.reset
+#print axioms CyclicScan.date.step
+#print axioms CyclicScan.advance
+#print axioms CyclicScan.correct
+#print axioms CyclicScan.firstReport
+#print axioms CyclicScan.Column.correct
+#print axioms CyclicScan.Column.pulse
+#print axioms CyclicScan.Column.silent
+#print axioms CyclicScan.certificate
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

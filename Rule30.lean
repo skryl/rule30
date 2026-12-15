@@ -376,6 +376,8 @@ import Rule30.TagRelayPermitEcho
 import Rule30.DoubleTapePentRadixSerialExample
 import Rule30.DoubleRelayAdmissionReach
 import Rule30.CompassQueueFlareFinalBitRescue
+import Rule30.DoubleRelayMealySwitch
+import Rule30.CyclicScanReplace
 -- End noncyclic research
 
 import Rule30.Cascade
