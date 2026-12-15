@@ -430,3 +430,4 @@ import Rule30.Quad.GliderLampSignal
 import Rule30.CompassTridentAlarm
 import Rule30.WatchHeadChipValue
 import Rule30.ForwardRhythm
+import Rule30.CompassBellTrio
