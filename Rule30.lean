@@ -1290,3 +1290,9 @@ import Rule30.QuickStopTripwirePulseNatural
 import Rule30.WatchHeadCanalBetweenWest
 import Rule30.HiddenTileHollyHubLimit
 import Rule30.HiddenTileHollyBridgeFixedPulse
+import Rule30.HiddenTileHollyToggleExample
+import Rule30.HiddenTileHollyVoteLimit
+import Rule30.QuickStopCadenceResult
+import Rule30.QuickStopTripwireExchangeResult
+import Rule30.CompassBellApertureSevenSoundPortMeetRaw
+import Rule30.ForwardLoomSeamScope

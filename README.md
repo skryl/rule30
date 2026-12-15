@@ -39,14 +39,28 @@ when a universal source program halts.
 | [Forge](https://rule30.computer/#circuits?demo=growth&mode=forge&t=1699) | On `01010`, [a generated one](FORWARD_LOOM_FORGE.md) issues 11 after the original tape has been read. Compare `010100`. | The mark means a write. [Repeated unmarked passes](FORWARD_LOOM_FORGE_DRIVE.md) use stations farther east. |
 | [Tripwire](https://rule30.computer/#circuits?demo=growth&mode=tripwire&t=704) | [One queue controls another](QUICK_STOP_TRIPWIRE.md). The delivered word picks an exit after 42 or 46 laps. | Every tested delivery eventually signals. |
 
+**Can it correct errors while running?** [Toggle](HIDDEN_TILE_HOLLY_TOGGLE.md)
+computes any Boolean function of three queued bits and writes the
+result back. [Vote](HIDDEN_TILE_HOLLY_VOTE.md) uses those slots to protect
+one changing bit. Hold, invert, clear or set it in any order. Read
+site 1188 once per instruction. One bad write in any three consecutive
+writes at site 1184 leaves every output correct, even indefinitely.
+Two adjacent errors can defeat it.
+
 **Can the alarm listen continuously?** Yes for restricted machines.
-[Tripwire](QUICK_STOP_TRIPWIRE_PULSE.md) accepts a four-cell stop
-word at any phase of a continuing lap. [Hub](HIDDEN_TILE_HOLLY_HUB.md)
-returns three waiting bits to the same sites and responds to a late
-change in a regenerated one. [Pent](DOUBLE_RELAY_PORT_COLUMN.md)
-has an eleven-tick pattern at site −535, with permanent silence on
-its live input and a physical response to changing a generated bit
-arbitrarily late.
+[Tripwire](QUICK_STOP_TRIPWIRE_EXCHANGE.md) receives a packet from a
+moving queue at tick 770. Exchanging three cells swaps alarm ticks
+846 and 890. [Cadence](QUICK_STOP_CADENCE.md) alternates its head
+between sites 31 and 30. On all 63 fitted inputs through length five,
+site 3 reports once on each of the 49 halts and stays periodic forever
+on the other 14. [Pent](DOUBLE_TAPE_PENT_PULSE.md) can check one column
+at four fixed offsets on every tick, even through changes of program.
+
+**Can an alarm compare two growing inputs?** [Bell Meet](COMPASS_BELL_SEVEN_SOUND_MEET.md)
+starts two tag runs on separate sides of a fixed boundary. The four
+cells from −3 through 0 show `0010` exactly if the eastern tape
+empties first. Either side can start with arbitrarily many copies
+of `10`. Each half is prepared without knowing the other length.
 
 **Where is the storage limit?** [Holly Bridge](HIDDEN_TILE_HOLLY_BRIDGE.md)
 holds two independently generated decisions across an arbitrary

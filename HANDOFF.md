@@ -20,25 +20,28 @@ Both publish to main. Fetch before integrating and preserve both lists of
 Lean imports and declaration checks. The [Structures page](https://rule30.computer/#structures)
 links the physical examples to their replays.
 
-* [Tripwire Pulse](QUICK_STOP_TRIPWIRE_PULSE.md) accepts 0101 at sites
-  28 through 31 throughout all 22 phases of a continuing loop. A natural
-  sender produces it at tick 904. Find an indefinitely live control, then
-  a sender that acts only on the actual source event.
-* [Pair Feed](QUICK_STOP_PAIR_FEED.md) independently chooses two writes
-  and has both generated pairs pending on tick 88. Generalize the
-  22-tick head and obtain a uniform compiler for longer tapes.
-* [Bell Spool](COMPASS_BELL_SEVEN_SOUND_SPOOL.md) builds an unbounded
-  number of pending 10 pairs on a restricted family. The pure input
-  length already predicts the branch. Try independently varying their
-  contents or lengths while preserving local decisions.
-* [Holly Hub](HIDDEN_TILE_HOLLY_HUB.md) has a fresh admission and three
-  simultaneous slots. [Bridge](HIDDEN_TILE_HOLLY_BRIDGE.md) keeps two
-  decisions through arbitrary older blocks. [Fixed](HIDDEN_TILE_HOLLY_FIXED.md)
+* [Tripwire Exchange](QUICK_STOP_TRIPWIRE_EXCHANGE.md) sends a natural
+  0101 to the [phase-independent receiver](QUICK_STOP_TRIPWIRE_PULSE.md)
+  on tick 770. Exchanging sites 29–31 exchanges alarm dates 846 and 890.
+  Find an indefinitely live control and tie delivery to a source halt.
+* [Cadence](QUICK_STOP_CADENCE.md) has a two-site head, 63 fitted inputs,
+  49 halts and 14 perpetual clocks. Remove fitted support. [Seam](FORWARD_LOOM_SEAM_READER.md)
+  has a whole-queue reader, but erasing its archive can leave the entire
+  first-report outcome unchanged. Seek physical rereads.
+* [Bell Meet](COMPASS_BELL_SEVEN_SOUND_MEET.md) compares independent
+  unbounded pair counts. One fixed alarm signals eastern exhaustion
+  strictly before western exhaustion. [Spool](COMPASS_BELL_SEVEN_SOUND_SPOOL.md)
+  builds arbitrarily many pending 10 pairs. Vary generated contents.
+* [Toggle](HIDDEN_TILE_HOLLY_TOGGLE.md) can admit any Boolean table
+  of its three slots. [Vote](HIDDEN_TILE_HOLLY_VOTE.md) corrects recurring
+  write errors. Seek scalable storage. [Bridge](HIDDEN_TILE_HOLLY_BRIDGE.md)
+  keeps two decisions through arbitrary older blocks. [Fixed](HIDDEN_TILE_HOLLY_FIXED.md)
   uses common backgrounds for any chosen finite number of extra turns.
   The infinite Bridge still has a varying western tail.
-* [Pent](DOUBLE_RELAY_PORT_COLUMN.md) is the companion team's recurrent
-  three-symbol switch. A late generated-bit intervention produces the
-  same fixed word as an unedited positive input.
+* [Pent Pulse](DOUBLE_TAPE_PENT_PULSE.md) detects all 3,125 Pent maps.
+  [Beacon](DOUBLE_RELAY_BEACON.md) marks generated payload ends.
+  [Radix Clock](DOUBLE_TAPE_PENT_RADIX_CLOCK.md) targets actual emptiness
+  on a closed FIFO family.
 * [Repetition](WATCH_HEAD_CANAL_REPETITION.md) repairs one of three
   input cells, even allowing a fresh exterior on every tick.
   [Capacity](STATION_CAPACITY.md) rules out hiding an unlimited tape
