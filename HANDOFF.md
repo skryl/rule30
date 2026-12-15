@@ -54,11 +54,11 @@ derive new candidate times from generated letters in the orbit.
 | Track | What to build on | Next test |
 | --- | --- | --- |
 | Queue Sentry | [Echo](WATCH_HEAD_CANAL_DOCK_ECHO.md) makes the first generated one reach the same [Dock](WATCH_HEAD_CANAL_DOCK.md) alarm after two misses. [Tag](WATCH_HEAD_CANAL_DOCK_TAG.md) exposes the active tap locally. | Seek an autonomous westward return beyond the East bound. |
-| Queue Flare | [Rejoin](COMPASS_QUEUE_FLARE_REJOIN.md) aligns two whole rows differing only in a generated head after two writes. Both commands have a full parse. | Remove input-dependent arrival alignment and the inverse preparation for one selected contact. |
+| Queue Flare | [Beacon](COMPASS_QUEUE_FLARE_BEACON.md) brings the second generated head to an eight-cell detector and separately to a westward return. | Combine the one-cell input change and the long return on a common preparation. |
 | Bell Crest | [Focus](COMPASS_BELL_CREST_FOCUS.md) reads the phase-15 head throughout all 13 ticks and reports at command start. [Series](COMPASS_BELL_CREST_GRID_SERIES.md) allows many independent tests under one threshold. | Go beyond the earliest occupied period deciding everything at tick 151. |
-| Bell Aperture | [Anchor](COMPASS_BELL_SEVEN_ANCHOR.md) ties all selectors to a fixed program that simulates Rule 30. [Revise](COMPASS_BELL_SEVEN_REVISE.md) changes the final verdict through arbitrarily many transits. | Make the generated source token itself cause the change. Keep the direction of the Anchor simulation explicit. |
-| Loom | [Reader](FORWARD_LOOM_READER.md) recovers a full launch from a moving band of provably minimal width on the specified family. | Detect a genuine launch without supplying it. The band still needs its right edge. |
-| Periodic tiles | [Buffer](HIDDEN_TILE_BUFFER.md) regenerates carry. [A single cell](HIDDEN_TILE_BUFFER_CLEAR.md) can change the report through arbitrarily many later stages. | Reuse a generated control on an indefinitely renewed orbit. |
+| Bell Aperture | [Anchor](COMPASS_BELL_SEVEN_ANCHOR.md) ties all selectors to a fixed program that simulates Rule 30. [Octo](COMPASS_BELL_SEVEN_OCTO.md) implements all three-input maps on eight generated triples. | Make the generated source token itself cause the change. Keep the direction of the Anchor simulation explicit. |
+| Loom | [Weave](FORWARD_LOOM_WEAVE.md) counts matches with a changing physical bit in a moving arrival time. | Convert the moving result to a stationary decision and supply its pin from a genuine generated head. |
+| Periodic tiles | [Turn](HIDDEN_TILE_TURN.md) converts a single input into a new operation in 78 ticks. [Rail](HIDDEN_TILE_RAIL.md) stores a bit indefinitely across moving samples. | Reuse a generated control on an indefinitely renewed orbit. |
 
 The [live examples](README.md#which-bits-actually-cause-an-alarm)
 distinguish time of decision from time of arrival. The baseline

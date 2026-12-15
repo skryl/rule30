@@ -623,3 +623,5 @@ import Rule30.CompassBellApertureSevenOctoControl
 import Rule30.WatchHeadCanalEastResult
 import Rule30.CompassBellCrestFocusMarker
 import Rule30.HiddenTileTurnTrit
+import Rule30.ForwardLoomWeaveResult
+import Rule30.CompassQueueFlareBeaconBoundary
