@@ -12,6 +12,11 @@ waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
 
 | Run the experiment | What to try | Proof |
 | --- | --- | --- |
+| [Read the head itself](https://rule30.computer/#circuits?demo=growth&mode=bglimpse&t=598) | A bit at site 17 reaches the detector through its complement. Flip either stage and the report reverses. | [Construction](../COMPASS_BELL_CREST_GLIMPSE.md) |
+| [Use a collision result](https://rule30.computer/#circuits?demo=growth&mode=bselect&t=5901) | The distant inputs have just computed equality. Flip only that new cell before a second gate reads it. | [Construction](../COMPASS_BELL_SEVEN_FEEDBACK.md) |
+| [Program the next gate](https://rule30.computer/#circuits?demo=growth&mode=bpair&t=5956) | Choose any of 16 tables on implication and equality. Three of the four operand pairs occur naturally. | [Construction](../COMPASS_BELL_SEVEN_FEEDBACK.md) |
+| [Queue half adder](https://rule30.computer/#circuits?demo=growth&mode=qsum&t=20) | Use the sum and carry as the starting state of a program. Compare `11/ssss` with `10/scms`. | [Construction](../COMPASS_QUEUE_FLARE_TWIN.md) |
+| [Three Queue taps](https://rule30.computer/#circuits?demo=growth&mode=qthree&t=23) | Apply six swaps to a three-bit test. Only 010 produces a report. | [Construction](../COMPASS_QUEUE_FLARE_THREE.md) |
 | [First of two heads](https://rule30.computer/#circuits?demo=growth&mode=qpriority&t=54) | Flip the later tap. On `001` the report disappears. On `101` the earlier mark still wins. | [Construction](../WATCH_HEAD_CANAL_PRIORITY.md) |
 | [Shared clock](https://rule30.computer/#circuits?demo=growth&mode=qcommon&t=54) | Reverse the third head after two ordinary commands. Watch the same two detector cells. | [Construction](../WATCH_HEAD_CANAL_COMMON.md) |
 | [Read after a write](https://rule30.computer/#circuits?demo=growth&mode=qcopy&t=6578) | Flip the generated bit. The read changes, yet the packet still arrives at tick 55,509. The earlier decision caused it. | [Construction](../WATCH_HEAD_CANAL_COPY.md) |

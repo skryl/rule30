@@ -30,13 +30,26 @@ instruction. An empty queue is silent.
 
 | Run the experiment | What to try |
 | --- | --- |
+| [Read the head itself](https://rule30.computer/#circuits?demo=growth&mode=bglimpse&t=598) | A bit at site 17 reaches the detector through its complement. Flip either stage and the report reverses. |
+| [Use a collision result](https://rule30.computer/#circuits?demo=growth&mode=bselect&t=5901) | The distant inputs have just computed equality. Flip only that new cell before a second gate reads it. |
+| [Program the next gate](https://rule30.computer/#circuits?demo=growth&mode=bpair&t=5956) | Choose any of 16 tables on implication and equality. Three of the four operand pairs occur naturally. |
+| [Queue half adder](https://rule30.computer/#circuits?demo=growth&mode=qsum&t=20) | Use the sum and carry as the starting state of a program. Compare `11/ssss` with `10/scms`. |
+| [Three Queue taps](https://rule30.computer/#circuits?demo=growth&mode=qthree&t=23) | Apply six swaps to a three-bit test. Only 010 produces a report. |
 | [First of two heads](https://rule30.computer/#circuits?demo=growth&mode=qpriority&t=54) | Flip the later tap. On `001` the report disappears. On `101` the earlier mark still wins. |
-| [Shared clock](https://rule30.computer/#circuits?demo=growth&mode=qcommon&t=54) | Reverse the third head after two ordinary commands. Watch the same two detector cells. |
 | [Read after a write](https://rule30.computer/#circuits?demo=growth&mode=qcopy&t=6578) | Flip the generated bit. The read changes, yet the packet still arrives at tick 55,509. The earlier decision caused it. |
-| [One changed cell](https://rule30.computer/#circuits?demo=growth&mode=bdot&t=1630) | See 232 vetoes before the last request succeeds. Remove the disturbance and the vetoes continue forever. |
-| [Travelling patch](https://rule30.computer/#circuits?demo=growth&mode=bedge&t=280) | Follow the front through eight periods. It moves fifteen cells west every seventy ticks. |
-| [Two disturbances](https://rule30.computer/#circuits?demo=growth&mode=bcollide&t=3549) | Two signals together arrive later than either would alone. |
-| [Physical XOR](https://rule30.computer/#circuits?demo=growth&mode=bcut&t=1912) | A scheduled closing stripe admits both single arrivals and blocks the late one. |
+
+See the [circuit directory](guide/circuits.md) for travelling signals,
+timing guards and the other experiments.
+
+## Can two changed cells compare numbers?
+
+[Yes, on one fixed repeating background](WATCH_HEAD_CANAL_COMPARE.md).
+Move one defect by 533 sites per unit of m and the other by 533 sites
+per unit of n. Their offsets choose equality, inequality or greater-than.
+Sites 0 and 1 first show `01` exactly on true comparisons. A false
+result stays silent forever. The detector has no clock input or
+closing time. Applying this to the [Rise program](COMPASS_BELL_CREST_RISE.md)
+uses the two counts of input steps and loses their order.
 
 ## How much can the machine recognize?
 

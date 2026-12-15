@@ -150,7 +150,7 @@
   .byte-grid button{font-size:13px}
 }
 @media(max-width:389px){.byte-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
-@media(max-width:640px){.clocks.long-input #c-program{flex-basis:100%}}
+@media(max-width:640px){.clocks.long-input #c-program{flex-basis:100%;flex-wrap:wrap}.clocks.long-input #c-word{flex:1 1 148px}}
 .byte-grid.gate-bank{grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
 .gate-bank button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px}
 .gate-bank b{font:22px var(--mono)}

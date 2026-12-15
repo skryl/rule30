@@ -37,7 +37,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,395);
+  assert.equal(titles.size,405);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -836,6 +836,37 @@ import {controllerModes} from "../docs/controller-engine.mjs";
   assert.deepEqual([b.events.at(-1).value,c.events.at(-1).value],["0","1"]);
   assert.throws(()=>storageRun(null,{mode:"bell",word:"01"}));
   assert.throws(()=>storageRun(null,{mode:"qcontact",word:"-"}));
+  for(const a of [0,1])for(const b of [0,1]){
+    const bits=""+a+b;
+    const s=replayStorage({mode:"qsum",word:bits+"/ssss"});
+    assert.equal(s.signal.sum,a^b);
+    assert.equal(s.signal.carry,a&b);
+    assert.equal(s.signal.first,(a&b)?21772:null);
+    for(const c of [0,1]){
+      const q=replayStorage({mode:"qthree",word:bits+c+"/ssssss"});
+      assert.equal(q.signal.first,!a&&b&&!c?32643:null);
+    }
+    for(const flip of [true,false])for(const op of ["xor","xnor"]){
+      const q=replayStorage({mode:"bselect",word:"0/"+op+"/"+bits,flip});
+      assert.equal(q.signal.first,((a!==b)===(op==="xor"))!==flip?5954:null);
+    }
+    for(let gate=0;gate<16;gate++)for(const site of [2,17]){
+      const flip=site===17||gate%2===1;
+      const q=replayStorage({mode:"bpair",word:"1/"+gate+"/"+site+"/"+bits,flip});
+      const index=(Number(!a||b)+2*Number(a===b))^(flip?(site===2?1:2):0);
+      assert.equal(q.signal.index,index);
+      assert.equal(q.signal.first,(gate>>index)&1?6026:null);
+    }
+  }
+  for(const site of [12,17])for(const tape of ["1011010","0011","-"])for(const flip of [false,true]){
+    const run=replayStorage({mode:"bglimpse",word:site+"/2/"+tape,flip});
+    assert.equal(run.signal.first,(tape==="1011010")!==flip?598:null);
+  }
+  assert.equal(replayStorage({mode:"qsum",word:"10/scms"}).signal.first,21772);
+  assert.equal(replayStorage({mode:"qsum",word:"11/ssss",flip:true}).signal.first,null);
+  assert.equal(replayStorage({mode:"qthree",word:"010/ssssss",flip:true}).signal.first,null);
+  for(const [mode,word] of [["bpair","0/16/2/01"],["bselect","1/or/11"],["bglimpse","17/2/01"],
+    ["qsum","1/ssss"],["qthree","110/ssmm"]])assert.throws(()=>storageRun(null,{mode,word}));
   for(const k of [0,3,13,20])for(const w of ["000","001","100","101"]){
     const word=k+"/"+w;
     for(const flip of [false,true]){

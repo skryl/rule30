@@ -31,8 +31,9 @@ import {threegate} from "./return-gate.mjs";
 import {tagqueue} from "./tag-queue.mjs";
 import {bell} from "./bell.mjs";
 import {siren,stopcell} from "./stop-signals.mjs";
-import {canal,rearm,queueNor,growth} from "./halt-lines.mjs";
-import {priority,copy,approach,collide} from "./halt-live.mjs";
+import {canal,rearm,queueNor,growth,glimpse} from "./halt-lines.mjs";
+import {priority,copy,approach,collide,selected} from "./halt-live.mjs";
+import {register} from "./halt-register.mjs";
 import {sparse} from "./halt-packets.mjs";
 import {queueTwin,queueSwitch,shutter,bellRelay,batch} from "./halt-lab.mjs";
 import {sentry,sieve,aperture,bellStation} from "./halt.mjs";
@@ -60,6 +61,11 @@ export const controllerModes={
   bedge:["A travelling disturbance","8","Periods",0],
   bcollide:["Two signals collide","0/11","Distance / bits",0],
   bcut:["Close the gate for XOR","0/11","Distance / bits",0],
+  qsum:["A Queue half adder","11/ssss","Bits / program",0],
+  qthree:["Three Queue taps","010/ssssss","Bits / program",0],
+  bglimpse:["See the head at the alarm","17/2/1011010","Site / visit / tape",0],
+  bselect:["Reuse the collision bit","0/xor/10","Delay / test / bits",0],
+  bpair:["Compute on two live cells","0/6/2/01","Delay / gate / site / bits",0],
   qcanal:["A packet through relays","3/1","Relays / tape",0],
   qnor:["Two cells accept a head","100110101","Queue tape",0],
   qrearm:["A clock can fire too often","1","Tape",0],
@@ -189,6 +195,7 @@ export const controllerModes={
 };
 export const controllerBuilders={
   qpriority:priority,qcommon:priority,qcopy:copy,bdot:approach,bedge:approach,bcollide:collide,bcut:collide,
+  qsum:register,qthree:register,bglimpse:glimpse,bselect:selected,bpair:selected,
   qcanal:canal,qnor:queueNor,qrearm:rearm,bgrow:growth,sparse,
   qtwin:queueTwin,qswitch:queueSwitch,shutter,brelay:bellRelay,batch,
   qcycle:sentry,qfirst:sentry,qsieve:sieve,aperture,bstation:bellStation,
@@ -217,4 +224,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["qpriority","qcommon","qcopy","bdot","bcollide","bcut","qcanal","qnor","qrearm","qtwin","qswitch","brelay","qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["qsum","qthree","bglimpse","bselect","bpair","qpriority","qcommon","qcopy","bdot","bcollide","bcut","qcanal","qnor","qrearm","qtwin","qswitch","brelay","qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

@@ -164,15 +164,21 @@ const transfers=Uint16Array.from({length:1024},(_,v)=>{
   }
   return data+(a<<8)+(b<<9);
 });
-function rail(n){
+function rail(n,tail=""){
+  const start=n;
+  n+=tail.length;
+  let end=0;
   const data=new Uint8Array(Math.ceil(6*n/8)).fill(85);
   for(let t=n-1;t>=0;t--){
-    let q=t%7?256:0;
-    for(let i=0;i<data.length;i++){
+    let q=(t<start?t%7!==0:tail[t-start]==="1")?256:0;
+    // One further alternating byte synchronizes all possible inputs.
+    end=Math.min(data.length,end+1);
+    for(let i=0;i<end;i++){
       const u=transfers[q+data[i]];
       data[i]=u;
       q=u&768;
     }
+    while(end&&data[end-1]===85)end--;
   }
   return Array.from({length:6*n},(_,i)=>{
     const j=6*n-1-i;
@@ -215,5 +221,52 @@ export function collide(p){
     closed?"The input bits do not set the closing time. Distance sets it.":"Compare 10 and 01 with 11. Two changes push the first hit past both single arrivals.",
     {first,closed,stop});
   result.comparison=(a?1771:1911)+70*n;
+  return result;
+}
+
+// The truth table selects the western program. The two input bits
+// enter only at the two eastern sites, over a thousand cells away.
+const program=[
+  0x7cbf97fa97fbbfn,0x7f5d2ffeefbfbfn,0x4bfd7fecbffbbfn,0x7effaef97ddfffn,
+  0x6f5bbfe5ffbfbfn,0x6eeeffae97fbbfn,0x57fb5eeffdebffn,0x1277ffeaeffbbfn,
+  0x5277ffeaeffbbfn,0x17fb5eeffdebffn,0x65ff77fa97fbbfn,0x6fbbe5feefbfbfn,
+  0x57a4effd5febffn,0x7bfd7fecbffbbfn,0x245e5ffeefbfbfn,0x7bff97fa97fbbfn,
+];
+export function selected(p){
+  const both=p.mode==="bpair";
+  if(both?!/^(?:[0-9]|1[0-9]|20)\/(?:[0-9]|1[0-5])\/(?:2|17)\/[01]{2}$/.test(p.word):
+    !/^(?:[0-9]|1[0-9]|20)\/(?:xor|xnor)\/[01]{2}$/i.test(p.word))
+    throw Error(both?"Use distance 0 to 20, gate 0 to 15, site 2 or 17 and two bits. Separate with /.":
+      "Use distance 0 to 20, xor or xnor and two bits. Separate with /.");
+  const parts=p.word.toLowerCase().split("/"),n=Number(parts[0]),op=parts[1],w=parts.at(-1);
+  const [a,b]=[...w].map(Number),j=1037+15*n,t=5901+70*n;
+  const slot=both?Number(parts[2]):17,edit=[t,slot];
+  const delay=both?55:53,read=t+delay,gate=both?Number(op):op==="xor"?3:12;
+  const head=rail(t,little(both?program[gate]:gate===3?0x0fbfbffe177d45n:0x1fbfbffe177d45n,delay)+"0");
+  const cells=Array.from({length:j+15},(_,i)=>period[i%15]);
+  cells[j-1]=1-a;cells[j+14]=1-b;
+  const seed=row(head+cells.join(""),1-head.length,"10",turn(period,2));
+  const sim=packedOrbit(seed,read+34,-540,j+580,changes(p,edit));
+  const first=scan(sim,0,"01"),u=sim.cell(t,2),v=sim.cell(t,17);
+  check(u===Number(!a||b)&&v===Number(a===b));
+  const index=(u+2*v)^(p.flip?(slot===2?1:2):0);
+  check(first===((gate>>index)&1?read:null));
+  const events=[point(sim,0,j,16,[0,15],"Load","Two sites, fifteen cells apart",
+    "A low site represents a logical one. The inputs are "+a+" and "+b+". The western control is identical for all four inputs.","Raw inputs"),
+    at(sim,6,1,2,"Wait","The first veto",
+      "The repeating background blocks the first request. The pair at sites 0 and 1 has to stay quiet even while the input travels.","Sites 1–2"),
+    point(sim,t,2,16,both?[0,15]:[15],"Read",both?"Implication and equality":"The equality bit",
+      (both?"Site 2 holds "+u+" for a implies b. ":"")+"Site 17 holds "+v+" for a equals b."+
+      (p.flip?" The diagnostic flips site "+slot+" just after this sample.":" Both inputs started over a thousand cells away."),
+      both?"u · v":"a equals b"),
+    at(sim,t+1,0,2,"Select",both?"Entry "+index+" of table "+gate:op.toUpperCase()+" selected",
+      (both?"Use index u + 2v. Table "+gate+" has entries "+little(gate,4).split("").join(", ")+" in order.":
+      "Choose whether to report equality or inequality.")+" The control is already in the initial row.","Detector")];
+  events.push(at(sim,read,0,2,first?"Alarm":"Quiet",first?"First 01 at the origin":"No report, ever",
+    first?"The fixed detector first matches "+delay+" ticks after the read.":
+    "A closing pattern excludes all later reports. The proof also covers the diagnostic.","Sites 0–1"));
+  const result=lesson(sim,p,events,edit,both?"Program the gate on two generated bits":"Read the result of a collision",
+    "The gate reads at a fixed time set by distance. It cannot yet wait for an unknown command.",{first,u,v,index,gate});
+  result.comparison=read;
   return result;
 }
