@@ -117,6 +117,9 @@ import Rule30.TwoDuplexSignInput
 import Rule30.DoubleRelayBits
 import Rule30.TwoReachLocalMachine
 import Rule30.TwoSixValveSelector
+import Rule30.TwoReachUniqueMachine
+import Rule30.TwoSixValveALURun
+import Rule30.CompassGrowthCounterSealReplay
 -- End noncyclic research
 
 import Rule30.Cascade

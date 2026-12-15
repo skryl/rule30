@@ -647,6 +647,37 @@ if lean.stdout.splitlines() != rows:
     raise AssertionError("signed branch wiring, handoff, terminal, or detector date disagrees")
 print("Lean and Python agree on 32 signed two-counter transfers and their detector dates")
 
+# Test the disjoint-midpoint compiler on a path that consults both registers.
+import two_reach_unique as unique
+from double_live_grid import State as GridState
+
+unique_source = r"""
+import Rule30.TwoReachUniqueMachine
+open Rule30 Rule30.Two Rule30.Two.Reach.Unique
+def prog : Ray.Table 2 := fun q => if q=0 then .decX 1 0 else if q=1 then .decY 0 2 else .halt
+def line (x y : Nat) (b : Bool) :=
+  let pins := Machine.pins (m:=2) 0 2
+  let w := Board.word pins (Paths.read prog x y) b
+  let text := String.mk (w.map fun c => if c then '1' else '0')
+  s!"{text} {Feedback.Five.eval w 2} {Board.deadline pins}"
+#eval IO.println (String.intercalate "\n" ([0,1].flatMap fun x => [0,1].flatMap fun y =>
+  [false,true].map fun b => line x y b))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=unique_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+p = (Instruction("decX", 1, 0), Instruction("decY", 0, 2), Instruction("halt"))
+rows = []
+for x in range(2):
+    for y in range(2):
+        for b in range(2):
+            w = tuple(unique.commands(p, GridState(0, x, y), 2, b))
+            rows.append(f"{''.join(map(str, w))} {five.evaluate(w)} {unique.deadline(unique.plan(3, 0, 2))}")
+if lean.stdout.splitlines() != rows:
+    raise AssertionError("disjoint midpoint command, answer or date disagrees")
+print("Lean and Python agree on all pins, results and dates for 8 two-step width-five programs")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

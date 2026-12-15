@@ -1648,6 +1648,30 @@ audit_batch {
 #print axioms Two.Six.Valve.unbounded
 #print axioms Two.Six.Valve.accepted
 }
+
+audit_batch {
+#print axioms Two.Reach.Unique.Machine.pulse
+#print axioms Two.Reach.Unique.Machine.request
+#print axioms Two.Reach.Unique.Machine.literal
+#print axioms Two.Reach.Unique.Machine.family
+#print axioms Two.Reach.Unique.Machine.resources
+#print axioms Two.Six.Valve.ALU.computed
+#print axioms Two.Six.Valve.ALU.fork
+#print axioms Two.Six.Valve.ALU.put_eq
+#print axioms Two.Six.Valve.ALU.trace
+#print axioms Two.Six.Valve.ALU.stream
+#print axioms Two.Six.Valve.ALU.equivalent
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Race.prepared
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Race.correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Race.compares
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Race.visits
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Race.branch
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Race.terminal
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Race.second
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Race.swapped
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Race.diagnostic
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Seal.Race.later
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
