@@ -31157,3 +31157,18 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Retry.Anchor.Runway.third
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Retry.Anchor.Runway.sharp
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.field
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.early
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.exactChange
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.allFuture
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.requiresData
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.rawChange
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.stray
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.rawChange_ne
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.unusedLow
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.unusedHigh
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.straySet
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Wire.strayClear
+}

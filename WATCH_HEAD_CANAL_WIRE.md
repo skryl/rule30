@@ -75,6 +75,9 @@ notation `pab` places the program bit first.
   are distinct experiments. With `a=0`, a read-time change on `001`
   or `101` produces a stray report. Both ordinary installations
   remain silent. Damaged rows need not encode legal Queue states.
+  The [full replay and exchange proof](WATCH_HEAD_CANAL_WIRE_FULL.md)
+  give the exact times and the five or six cells needed to exchange
+  the entire program state.
 
 ## Verification and reuse
 
