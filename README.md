@@ -26,6 +26,10 @@ detector. The [proof](SPARSE_TAG.md) covers every finite binary tape.
 No finite automaton reading the original input once can predict all
 the outcomes. The installer builds a comparison specific to this
 decidable program. The detector needs no clock or moving reader.
+[A second installation](SPARSE_TAG_FRAMES.md) meets the full Lean
+construction checklist for this table. It also supports a separate
+reader that recovers the input and elapsed depth from cells, then
+reconstructs the source frame externally.
 
 **Can the tape grow forever without a false report?** [Ribbon](COMPASS_BELL_CREST_RIBBON.md)
 covers the cyclic appendants `1, 1, 01`, with a one in the middle slot

@@ -13,14 +13,45 @@ Lean results.
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
 | [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm. The [011 program](COMPASS_QUEUE_MASK.md) has a stationary alarm for every finite input. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
 
+**Where the next physical link is needed.** [Queue priority](WATCH_HEAD_CANAL_PRIORITY.md)
+accepts the first of two possible marked heads under one fixed
+controller. The [timing obstruction](WATCH_HEAD_CANAL_AGE.md)
+rules out aligning a generated positive and a distinct negative
+at the same natural command boundary with equal clock periods
+on a fixed table. Octal digits of the elapsed strobe count reveal
+the consumed prefix. Concentrate on circuits whose contact time
+is chosen by the evolving data.
+
+[Two Queue taps](COMPASS_QUEUE_FLARE_TWIN.md) can supply both
+sum and carry to a register. A [generated promotion](FORWARD_LOOM_FEED.md)
+can also drive that register. The [full Relay classification](FORWARD_LOOM_RELAY_ALL.md)
+uses an auxiliary launcher on some tapes. The [Bell edge](COMPASS_BELL_SEVEN_EDGE.md)
+provides infinitely many vetoes and arbitrarily late positives.
+[Dial](COMPASS_BELL_CREST_DIAL.md) gives exact stationary timing
+for a finite list of comparisons. A general solution needs fresh
+tests whose operands arise from earlier writes, including when
+the stopping time cannot be bounded from the input.
+
+
 **A nonregular table on all inputs.** [The sparse 14-phase
 program](SPARSE_TAG.md) has a stationary 13-site pattern for every
 finite binary tape. A finite automaton reading the source tape
 cannot recognize its marked inputs. Its installer extracts sign
 lists and lays out all pairwise XORs within each list. Rule 30
-makes the population comparison. This table is decidable. We still
+makes the population comparison. A [linear alternative](Rule30/SparseTagLinear.lean)
+uses [successive literal comparisons](HIDDEN_TILE_CURTAIN.md) with
+one 171-site detector. On either layout the source must report
+within [⌊log₂ n⌋ + 3 passes](Rule30/SparseTagHorizon.lean) or stay silent
+forever. This table is decidable. We still
 need a mechanism that works when the tests themselves depend on
 an unbounded history of earlier results.
+
+[The archived installation](SPARSE_TAG_FRAMES.md) now meets the
+full construction interface for this nonregular language. Its
+independent reader infers elapsed time and original input from
+a finite window and computes the padded frame externally. The
+stationary alarm still uses only 13 actual cells, every tick.
+No first-report depth is supplied to the encoder.
 
 **How close is the reader?** On Queue, a [fixed scan with one external
 counter](ONE_COUNTER.md) recognizes any marked table on all inputs.
@@ -70,6 +101,13 @@ around the receiver. Neither an infinite silent input nor unbounded
 accepted latencies have been established for that recurrence.
 Test its dynamics independently before seeking a universal encoding.
 
+**One clock on both branches.** [Common](WATCH_HEAD_CANAL_COMMON.md)
+uses a recurring thirteen-tick receiver on two three-bit inputs
+that differ in one physical cell. The last initial head at tick 54
+controls a release after 38 rejections or permanent silence. Both
+trajectories have the same two prior zero pops. Add earlier writes
+without preparing different receiver schedules for the two outcomes.
+
 **Transmission without a time limit.** [Canal](WATCH_HEAD_CANAL.md)
 sends a generated Queue write through any number n of identical
 relays. The pair at sites 0 and 1 first reads 01 at tick 1,142+129n.
@@ -110,7 +148,11 @@ works on every binary input. It computes a regular property of the
 tape with one three-state command per bit. The fixed alarm works
 without a prepared visit. The moving Queue in the preceding
 construction and this finite-state detector run on different
-installations. Combine them so that actual launches control the test.
+installations. [Couple](COMPASS_QUEUE_FLARE_COUPLE.md) now puts
+both on one row. Its delayed variant ensures a genuine first mark
+precedes every positive alarm. The register still receives its own
+copy of the input. The earlier mark has no proved causal role.
+Make the launch itself control the register.
 
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
@@ -238,6 +280,9 @@ to generate these commands from the current tape. In [a four-rule
 program](FORWARD_LOOM_PAIR.md), the register carries the parity
 of earlier writes. A single changed cell can reverse the final
 verdict. The compiler still prepares two literal passes.
+[Empty](FORWARD_LOOM_EMPTY.md) recognizes actual tape exhaustion
+for that same program on all inputs, using a distinct installation.
+All four combinations of marking and exhaustion occur.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -352,6 +397,9 @@ others, and all have the same residue for the number of ones. A
 four-coordinate finite graph then tracks each potential ancestor.
 One program doubles its ones forever on input 10 and reports a
 generated mark on input 01. The graph still bounds reporting depth.
+[Drift](COMPASS_BELL_CREST_DRIFT.md) decodes each frame slot
+directly for both the pilot and the uniform family. The separate
+reader follows the history of one position per requested slot.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly

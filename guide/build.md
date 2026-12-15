@@ -26,6 +26,25 @@ python3 pass_search.py
 ./fast --rules '11,' --width 6 --period 6 --detector 4 --stride 10 --bound 2 --steps 2 --threads 4
 ```
 
+Population and signed comparison experiments also use a reverse sweep
+to prepare their timing stripes. Run the same example on two backends
+and compare the hashes.
+
+```sh
+make hidden_tile_pin
+for backend in scalar auto; do
+    printf '124916 01230123012301230\n' | ./hidden_tile_pin --backend "$backend" | sha256sum
+done
+```
+
+The optional first argument is `--difference` for a signed comparison
+or `--load` to supply a binary target after the clock. The default
+`--backend auto` checks the CPU at runtime. With AVX-512 VBMI it
+processes four cells at each of 64 consecutive inverse ticks in one
+diagonal. AVX2 processes two cells at each of 32 ticks. The scalar
+fallback processes 12 cells of one tick. To select a specific vector
+kernel use `--backend avx512` or `--backend avx2`.
+
 To check the proofs, install [Lean via elan](https://lean-lang.org/install/).
 The project pins Lean 4.19.0 and uses only its standard library. Z3 is
 needed for the SMT search and the comparison tests.

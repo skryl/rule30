@@ -17,6 +17,7 @@ bank_search address_search coupled_search: program_cycles.hpp
 duet_search bank_search address_search coupled_search programmable_search: %: %.cpp
 	$(CXX) $(CXXFLAGS) -std=c++20 -march=native $< -o $@
 
+hidden_tile_pin: simd.hpp
 tide_seed hidden_tile_pin: %: %.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
 
