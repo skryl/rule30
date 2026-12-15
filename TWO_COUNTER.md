@@ -32,10 +32,21 @@ both positivity tests and every candidate arithmetic result on one
 finite input. An external controller still selects the output, copies
 it into a fresh panel, and supplies the next instruction.
 
+[A physically selected eight-tick instruction](TWO_SIX_CELL.md)
+removes the external choice of lane. A single installation emits
+the next label, all register digits and a sampled destination-halt
+bit. Each output has its own physical copy of the decision. The
+remaining task is to produce the next installation autonomously.
+
 ## What works
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
+| [Base-six history](TWO_SIX_LOG.md) | One program-independent Boolean function of the current support detects halting for every table. No clock or earlier samples are supplied. | The observer can inspect an unbounded history and replay a candidate root. |
+| [Finite instruction grid](DOUBLE_LIVE_GRID.md) | Every table and input through any prescribed horizon with a local return rule. Its radius depends only on the label count. | The installation and lag table depend on the horizon. |
+| [Programmable handoff](COMPASS_GROWTH_COUNTER_DELAY.md) | A single input site can delay a chosen handoff without changing any decoded instruction. | The stationary timer is supplied in the input. |
+| [Two-way control](TWO_FEEDBACK_SWITCH.md) | Both a live label and Y can change one another under a fixed stationary detector. | Their XOR has autonomous dynamics, and high Y drains. |
+| [Byte update](DOUBLE_TAPE_BYTE.md) | A physical zero flag controls an eight-bit increment or decrement with individually causal carries. | Output bits arrive at staggered times after the transfer. |
 | [Short stored program](TWO_RAY_SHORT.md) | Every finite table, both registers arbitrary, every step. A 14-tick physical selector computes the zero branch. The table, active label and unary registers are present at successive checkpoints. | An external reader discovers checkpoints. It uses unbounded timing and spatial reach. |
 | [Single-answer intervention](TWO_RAY_REPLY.md) | For every table the post-test row recovers the old program and registers even after flipping the answer. The new label changes exactly for distinct test exits. | Register arithmetic is unchanged by the edit. The external reader selects dates. |
 | [Unit-speed observer](COMPASS_GROWTH_COUNTER_WALKER.md) | The retained state is just a position and direction, with speed at most one cell per tick. | The outbound turn test still reads the whole crop. |

@@ -770,10 +770,10 @@ def ferry_install(x, y, y_first=0, backend="auto"):
 def _ferry_amount(row, c, s, k, age, backend):
     # Read each rail up to its first absent unit. At a pay checkpoint
     # count from the next launch, then undo just the pending increment.
-    if age == 524:
+    if age in (4, 524, 525):
         c -= 480
         k += 1
-        age = -516
+        age -= 1040
         lanes = []
     elif age == 5:
         lanes = [(row[c-9], 1-row[c-7])]
@@ -820,6 +820,62 @@ def ferry_current(row, backend="auto"):
     return label, max(0, x-(not g)), max(0, y-g)
 
 
+def scale_install(x, y, y_first=0, backend="auto"):
+    """Reserve a second transfer by doubling only the initial surplus."""
+    if not isinstance(x, int) or not isinstance(y, int) or min(x, y) < 0:
+        raise ValueError("expected two natural counters")
+    return ferry_install(x+max(0, x-y), y+max(0, y-x), y_first, backend)
+
+
+def scale_current(row, backend="auto"):
+    """Present-row observer for the shared DECJZ X and the two arithmetic paths."""
+    m, t = choice_position(row)
+    s = m//176 if m % 16 == 12 else m//163360
+    k, age = divmod(t, 1040)
+    c = 6*m-480*k
+    if age == 8:
+        if row[c-8] or row[c-1]:
+            return None
+        q = 2*k-s
+        return ("sink", q, 0) if row[c+76] else ("stop", 0, q//2)
+    if age not in (0, 4, 5, 524, 525) or (age == 4 and row[c-12]):
+        return None
+    x, y, r, q = _ferry_amount(row, c, s, k, age, backend)
+    if age == 4:
+        if q == r+2:
+            return ("branch", 0, r+1) if row[c+74] else ("branch", r+1, 0)
+        return None
+    if age == 525:
+        g = row[c-167] ^ row[c-247]
+        return ("again", q-r-1, r) if q > r and g else None
+    if age == 524:
+        if not q:
+            return None
+        g = row[c-168] ^ (1-row[c-252])
+        if q > r:
+            return ("twice", q-r-2, r) if g else ("copy", r, (q-r)//2-1)
+        t = (r-q)//2
+        return ("payY", t, q-1) if g else ("payX", q-1, t)
+    g = row[c+74] if age == 0 else 1-row[c+73]
+    if not q:
+        x, y = x-max(0, x-y)//2, y-max(0, y-x)//2
+        if age == 0:
+            return "first"+"XY"[g], x, y
+        label = "second"+"XY"[g]+("+" if (y if g else x) else "0")
+        return label, max(0, x-(not g)), max(0, y-g)
+    if age == 5:
+        return ("takeY", 0, q) if q == r and g else None
+    if q > r:
+        return ("takeY", q-r, r) if g else ("takeX", r, (q-r)//2)
+    t = (r-q)//2
+    return ("moveY", t, q) if g else ("moveX", q, t)
+
+
+def scale_replay(row, edit=None, backend="auto", *, flip=False):
+    """A pay edit changes direction. flip reverses only the later X-zero output."""
+    return _transfer_replay(row, edit, backend, scaled=True, flip=flip)
+
+
 class FerryVisit(NamedTuple):
     tick: int
     label: str
@@ -838,8 +894,15 @@ def ferry_replay(row, edit=None, backend="auto"):
     edit=k complements just the increment selector in pass k. The
     observer checks the fixed detector at every tick through the pin.
     """
+    return _transfer_replay(row, edit, backend, scaled=False, flip=False)
+
+
+def _transfer_replay(row, edit, backend, *, scaled, flip):
     from two_feedback import MASK, PACKETS
     from two_feedback_parity import DETECTOR
+    observe = scale_current if scaled else ferry_current
+    ages = (0, 4, 5, 8, 524, 525) if scaled else (0, 5, 8, 524)
+    reversed_test = False
     m, t = choice_position(row)
     if t or row.start != -66*m or row.left != "10" or len(row.data) != 84*m+139:
         raise ValueError("invalid Ferry launch")
@@ -869,8 +932,17 @@ def ferry_replay(row, edit=None, backend="auto"):
                     z ^= 1 << (j-168)
                     changed = True
                 expected = ((z >> (j-168)) & 1) ^ (1-((z >> (j-252)) & 1))
-            if age in (0, 5, 8, 524):
-                q = ferry_current(Row(f"{z:b}"[::-1], lo+t), backend)
+            if age in ages:
+                q = observe(Row(f"{z:b}"[::-1], lo+t), backend)
+                if q and q[0] == "branch":
+                    if (q[1] == 0) != g:
+                        raise AssertionError(("zero test", k))
+                    if flip:
+                        reversed_test = True
+                        z ^= 1 << (j+72)
+                        selected ^= 1
+                        if observe(Row(f"{z:b}"[::-1], lo+t), backend) != q:
+                            raise AssertionError("test edit changed the shared instruction")
                 if q is not None:
                     visits.append(FerryVisit(t, *q))
                     active = q[0] not in ("stop", "sink")
@@ -881,6 +953,8 @@ def ferry_replay(row, edit=None, backend="auto"):
         z ^= (z >> 1) | (z >> 2)
     if active:
         raise AssertionError("missing terminal decision")
+    if flip and not reversed_test:
+        raise ValueError("equal inputs have no shared branch")
     if edit is not None and not changed:
         raise ValueError("selected pass has no increment")
     return FerryTrace(tuple(visits), tuple(hits))
@@ -897,9 +971,13 @@ if __name__ == "__main__":
                       help="run both counters with X=m, Y as supplied")
     mode.add_argument("--ferry", type=int, metavar="Y",
                       help="compare both inputs and transfer the residual")
+    mode.add_argument("--scale", type=int, metavar="Y",
+                      help="follow one transfer by a shared zero test and copy or doubling")
+    parser.add_argument("--flip-branch", action="store_true",
+                        help="reverse only the later Scale zero-test output")
     parser.add_argument("--redirect", type=int, metavar="PASS",
-                        help="reverse one Ferry increment selector")
-    parser.add_argument("--y-first", action="store_true", help="start Choice or Ferry with Y selected")
+                        help="reverse one Ferry or Scale increment selector")
+    parser.add_argument("--y-first", action="store_true", help="select Y first for Choice, Ferry or Scale")
     parser.add_argument("--edit", nargs=2, type=int, metavar=("PASS", "LATE"),
                         help="change a Choice selector (0) or its result (1)")
     parser.add_argument("--start", type=int, default=0)
@@ -907,12 +985,18 @@ if __name__ == "__main__":
     parser.add_argument("--backend", default="auto",
                         choices=["auto", "avx512", "avx2", "scalar", "python"])
     args = parser.parse_args()
-    if args.ferry is not None:
+    if args.flip_branch and args.scale is None:
+        parser.error("--flip-branch applies only to --scale")
+    if args.ferry is not None or args.scale is not None:
         if args.edit:
-            parser.error("use --redirect with --ferry")
+            parser.error("use --redirect with --ferry or --scale")
         try:
-            board = ferry_install(args.m, args.ferry, args.y_first, args.backend)
-            result = ferry_replay(board, args.redirect, args.backend)
+            if args.scale is not None:
+                board = scale_install(args.m, args.scale, args.y_first, args.backend)
+                result = scale_replay(board, args.redirect, args.backend, flip=args.flip_branch)
+            else:
+                board = ferry_install(args.m, args.ferry, args.y_first, args.backend)
+                result = ferry_replay(board, args.redirect, args.backend)
         except ValueError as e:
             parser.error(str(e))
         for visit in result.visits:
@@ -920,7 +1004,7 @@ if __name__ == "__main__":
         print("Detector hits", result.hits)
         raise SystemExit
     if args.redirect is not None:
-        parser.error("--redirect applies only to --ferry")
+        parser.error("--redirect applies only to --ferry or --scale")
     if args.choice is not None:
         try:
             board = choice_install(args.m, args.choice, args.y_first, args.backend)
@@ -932,7 +1016,7 @@ if __name__ == "__main__":
         print("Detector hits", result.hits)
         raise SystemExit
     if args.y_first or args.edit:
-        parser.error("use --choice or --ferry with --y-first, and --choice with --edit")
+        parser.error("use --choice, --ferry or --scale with --y-first, and --choice with --edit")
     if args.m < 0 or ((args.pair or args.carry or args.steer) and args.m > 1):
         parser.error("m must be nonnegative, and at most one with --pair, --carry or --steer")
     simulate = carry_replay if args.carry else pair_replay if args.pair else family_replay

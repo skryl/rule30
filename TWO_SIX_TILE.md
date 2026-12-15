@@ -58,6 +58,10 @@ between the three lanes.
 
 ## What still needs a physical implementation
 
+The [eight-tick circuit](TWO_SIX_CELL.md) now selects one complete
+result on the row using separate copies of the condition. It still
+requires a fresh installation between instructions.
+
 [Tile.exact](Rule30/TwoSixTileStep.lean) proves that selecting the
 lane and reading those raw cells gives precisely the next finite
 record. Tile.rounds and Tile.equivalent iterate with **external

@@ -11,7 +11,7 @@ from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED
                           family_state, family_trial, ferry_current, ferry_install,
                           ferry_replay, identify, install,
                           pair_decode, pair_install, pair_replay, pair_state,
-                          pair_trial, replay, state, steer_command, steer_decode,
+                          pair_trial, replay, scale_current, scale_install, scale_replay, state, steer_command, steer_decode,
                           steer_install, steer_replay, steer_state, steer_trial, trial)
 from orbits import cone, sample
 from rule30 import Row
@@ -579,3 +579,94 @@ class DoubleRelayTest(TestCase):
         for k in (-1, 0, 2):
             with self.assertRaises(ValueError):
                 ferry_replay(ferry_install(1, 2), k)
+
+    def check_scale(self, x, y, g, trace, reverse=None):
+        table = {
+            "firstX": (0, "secondX+", "secondX0"), "firstY": (1, "secondY+", "secondY0"),
+            "secondX+": (1, "firstY", "payY"), "secondY+": (0, "firstX", "payX"),
+            "secondX0": (1, "payX", "stop"), "secondY0": (0, "payY", "sink"),
+            "payX": (0, "moveX"), "payY": (1, "moveY"),
+            "moveX": (1, "payX", "branch"), "moveY": (0, "payY", "branch"),
+            "branch": (0, "copy", "takeY"), "copy": (1, "takeX"),
+            "takeX": (0, "copy", "stop"), "takeY": (1, "twice", "sink"),
+            "twice": (0, "again"), "again": (0, "takeY"),
+        }
+        registers, label = [x, y], "first"+"XY"[g]
+        d = abs(x-y)
+        for i, visit in enumerate(trace.visits):
+            if visit.tick == reverse:
+                self.assertEqual(registers[0], registers[1])
+                label = {"payX": "payY", "payY": "payX"}[label]
+            self.assertEqual(visit[1:], (label, *registers))
+            if label == "branch":
+                self.assertEqual(visit.tick, 1040*max(x, y)+4)
+                self.assertEqual(len(trace.visits)-i-1, 2*d+1 if visit.x else 3*d+2)
+            if label in ("stop", "sink"):
+                self.assertEqual(visit, trace.visits[-1])
+                break
+            reg, *targets = table[label]
+            if len(targets) == 1:
+                registers[reg] += 1
+                label = targets[0]
+            elif registers[reg]:
+                registers[reg] -= 1
+                label = targets[0]
+            else:
+                label = targets[1]
+        self.assertIn(label, ("stop", "sink"))
+        self.assertEqual(trace.visits[-1].tick, 1040*(max(x, y)+d)+8)
+        self.assertEqual(registers, [0, d] if label == "stop" else [2*d, 0])
+        self.assertEqual(len(trace.hits), int(label == "stop"))
+
+    def test_scale_instructions(self):
+        for x, y, g in ((0, 0, 0), (0, 0, 1), (1, 1, 0), (2, 2, 1), (1, 0, 0),
+                        (0, 1, 1), (2, 3, 0), (3, 1, 1)):
+            row = scale_install(x, y, g)
+            self.assertEqual(choice_position(row), (352*max(x, y)+12, 0))
+            trace = scale_replay(row)
+            self.check_scale(x, y, g, trace)
+            halt = x < y or x == y and g == x % 2
+            self.assertEqual(trace.hits, (13*(-row.start//66)+4,) if halt else ())
+        with self.assertRaises(ValueError):
+            scale_replay(scale_install(1, 1), flip=True)
+        with self.assertRaises(ValueError):
+            scale_install(-1, 0)
+
+    def test_scale_shared_zero_branch(self):
+        for x, y, g in ((1, 4, 0), (3, 0, 1)):
+            row = scale_install(x, y, g)
+            m = -row.start//66
+            k = min(x, y)+1
+            first = 1040*k+524
+            branch = 1040*max(x, y)+4
+            plain = scale_replay(row)
+            routed = scale_replay(row, k)
+            flipped = scale_replay(row, flip=True)
+            self.check_scale(x, y, g, plain)
+            self.check_scale(x, y, g, routed, first)
+            self.assertEqual(sum((t.hits for t in (plain, routed)), ()), (13*m+4,))
+            self.assertEqual(flipped.hits, routed.hits)
+            self.assertEqual([v for v in flipped.visits if v.tick <= branch],
+                             [v for v in plain.visits if v.tick <= branch])
+            self.assertEqual([v for v in flipped.visits if v.tick > branch],
+                             [v for v in routed.visits if v.tick > branch])
+            # A separate run for each isolated change. The command bit
+            # remains the same after reversing only the second zero wire.
+            c = 6*m-480*max(x, y)
+            b = 18*m+138+1040*(max(x, y)+3)+8
+            ticks = [branch, branch+1, branch+520, branch+521, branch+1036,
+                     1040*(max(x, y)+3)+8]
+            windows = [(t, -b, 2*b+1) for t in ticks]
+            for change, trace in ((None, plain), ((first, 6*m-480*k-168), routed),
+                                  ((branch, c+72), flipped)):
+                _, cells = sample(row, windows, flip=change)
+                expected = {v.tick: v[1:] for v in trace.visits}
+                for t, raw in zip(ticks, cells):
+                    self.assertEqual(scale_current(Row(raw, -b)), expected.get(t))
+                test = Row(cells[0], -b)
+                self.assertEqual(test[c+72], expected[branch][1] == 0)
+                self.assertEqual(test[c+74], test[c+72])
+                if change == (branch, c+72):
+                    j = c+72+b
+                    edited = Row(test.data[:j]+str(1-test[c+72])+test.data[j+1:], -b)
+                    self.assertEqual(scale_current(edited), scale_current(test))

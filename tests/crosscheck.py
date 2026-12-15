@@ -414,6 +414,44 @@ if lean.stdout.splitlines() != expected:
     raise AssertionError("Rule 30 digit panel or seven-tick raw output disagrees")
 print("Lean and Python agree on the 360-site operand panel and five seven-tick results")
 
+# Compare every installed input bit, decision copy and output bit over a complete run.
+import two_six_cell as cell
+
+cell_source = r"""
+import Rule30.TwoSixCellRead
+open Rule30 Rule30.Two
+def p : Ray.Table 3 := fun q =>
+  match q.val with
+  | 0 => .decX 1 2
+  | 1 => .incY 0
+  | 2 => .decY 3 3
+  | _ => .halt
+def init : Ray.State 3 := ⟨0,2,1⟩
+def bits (n : Nat) (f : Nat → Bool) :=
+  String.mk ((List.range n).map fun i => if f i then '1' else '0')
+def rowAt (i : Nat) : String :=
+  let v := iterateSource (Six.Finite.step p) (Six.Finite.initial init) i
+  let j : Six.Cell.Job 3 := ⟨p,v.1,v.2⟩
+  String.intercalate " " [bits (17*j.count) (fun i => j.seed i),
+    bits j.count (Six.Cell.pulse (run j.seed 1)), bits j.count (Six.Cell.read (run j.seed 8))]
+#eval IO.println (String.intercalate "\n" ((List.range 7).map rowAt))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=cell_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+record = six.initial(EXAMPLE, RayState(0, 2, 1))
+expected = []
+for k in range(7):
+    x = cell.install(EXAMPLE, record)
+    f, y = x.tick(), x.run(8)
+    expected.append(" ".join("".join(str(row.at(i)) for i in range(start, x.stop, step))
+                             for row, start, step in [(x, 0, 1), (f, 11, 17), (y, 8, 17)]))
+    record = cell.decode(y, len(EXAMPLE), len(record[1]))[1:]
+if lean.stdout.splitlines() != expected:
+    raise AssertionError("selected Rule 30 instruction, branch flag or output bit disagrees")
+print("Lean and Python agree on all inputs, decision copies and results of 7 physical instructions")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

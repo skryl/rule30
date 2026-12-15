@@ -1,5 +1,104 @@
 # Physical feedback in two-counter Rule 30 programs
 
+## A shared zero test selects copy or doubling
+
+[Scale](Rule30/DoubleRelayScale.lean) reuses the result of the first
+transfer in a **common DECJZ X instruction**. Both paths reach this
+same label at the same physical tick. On one path the program copies
+D units from X to Y. On the other it doubles D units from Y into X.
+The number of source instructions, final total and halting result all
+differ. Here D is the absolute difference of the input amounts.
+
+If D=2q+1 with q positive, changing **one cell** while the current
+amounts are both q selects between these paths. The earlier increment
+writes a direction. Subsequent increments retain it until all D units
+are on one side. The common test then reads X=D or X=0. One path
+ends at stop with `(0,D)`, the other at sink with `(2D,0)`.
+
+For x=1, y=4 and X selected first, complementing site 7,392 at
+tick 2,604 changes the following readings. No other edits are made.
+
+| Tick | Ordinary | Earlier increment reversed |
+|---:|:---|:---|
+| 2,604 | payX (1,1) | payY (1,1) |
+| 3,120 | moveX (2,1) | moveY (1,2) |
+| 4,164 | **branch (3,0)** | **branch (0,3)** |
+| 4,165 | | takeY (0,3) |
+| 4,684 | copy (2,0) | twice (0,2) |
+| 4,685 | | again (1,2) |
+| 5,200 | takeX (2,1) | takeY (2,2) |
+| 7,288 | stop (0,3) | sink (6,0) |
+| 18,464 | detector hit | no hit at any tick |
+
+The blank entries are intermediate ticks with no source instruction.
+The first two commands below replay those runs. The third makes a
+separate diagnostic change only at the later X-zero output.
+
+```sh
+python3 double_relay.py 1 --scale 4
+python3 double_relay.py 1 --scale 4 --redirect 2
+python3 double_relay.py 1 --scale 4 --flip-branch
+lake build Rule30.DoubleRelayScale
+```
+
+### Two separate causal checks
+
+* [Scale.path](Rule30/DoubleRelayScalePath.lean) and `Scale.decisive`
+  start with any two independent natural inputs of odd difference at
+  least three, in either order. In pass `k=min(x,y)+q`, the changed
+  cell is at `6M−480k−168` at tick `1040k+524`. Both current readings
+  have the same amounts and different INC labels. The theorem covers
+  every decoded tick through the decision on both continuations.
+* The common test occurs at tick `1040 max(x,y)+4` when D>0.
+  With c the center of that pass, c+74 records the occupied side.
+  The cell at c+72 is the X-zero output. [Scale.test](Rule30/DoubleRelayScaleGate.lean)
+  and `Scale.zeroResponse` show that changing c+72 alone preserves
+  the current decoded configuration, returns a legal packet for the
+  other arithmetic path after 1,036 ticks and reverses the fixed
+  detector outcome. In the example this is site 6,672 at tick 4,164.
+  This second intervention deliberately forces a test outcome
+  inconsistent with the current X. The earlier balanced change gives
+  two legal source continuations starting at the changed instruction.
+
+### Program and encoder
+
+The first part uses the comparison and pay instructions of Ferry
+below. The zero exits from moveX and moveY now lead to the same
+branch. The extra [instructions](Rule30/DoubleRelayScaleProgram.lean)
+are as follows.
+
+| Label | Instruction | Successor after decrement or increment | Successor on zero |
+|---|---|---|---|
+| branch | DECJZ X | copy | takeY |
+| copy | INC Y | takeX | |
+| takeX | DECJZ X | copy | stop |
+| takeY | DECJZ Y | twice | sink |
+| twice | INC X | again | |
+| again | INC X | takeY | |
+| stop | HALT | | |
+| sink | DECJZ Y | sink | sink |
+
+`Scale.count` proves exact lengths from the common instruction through
+the first stop or sink for D=2q+1. Copy takes 2D+1 source steps and
+doubling takes 3D+2. [View.step](Rule30/DoubleRelayScaleView.lean)
+bounds each nonterminal instruction by 1,035 ticks. The extra
+increment in each doubling pass takes its own tick.
+
+[The encoder](Rule30/DoubleRelayScaleInput.lean) uses Ferry unchanged
+on unary heights `x+max(x−y,0)` and `y+max(y−x,0)`. This doubles
+the surplus and reserves exactly D further passes. Their sum is
+`2 max(x,y)`. The marker and the same stationary detector still work.
+[Scale.exact](Rule30/DoubleRelayScaleRead.lean) recovers all labels
+and amounts from one present row with any finite right support bound.
+`Scale.correct` and `Scale.pulse` give the full ordinary simulation and
+all-time fixed detector guarantee. The ordinary acceptance condition
+is the same as Ferry's, including equal inputs.
+
+This is a fixed instruction table, with two successive transfers
+and a fresh zero test between them. The amount allocated for the
+second pass group is fixed by the two input heights. Reusing the
+branch-dependent total for an arbitrary next instruction is open.
+
 ## One physical bit directs an unbounded transfer
 
 [Ferry](Rule30/DoubleRelayFerry.lean) is an ordinary two-counter
@@ -122,9 +221,8 @@ alignment with an independent orbit sampler.
 
 The direction can control an arbitrarily long transfer. The number of
 available transfers still comes from the initial unary inputs. This
-construction has one comparison phase and one transfer phase. Repeated
-fresh comparisons after the transfer and a compiler for an arbitrary
-instruction table remain open.
+construction has one comparison phase and one transfer phase. Scale above adds one
+further comparison and a second transfer with two possible rates.
 
 ## Repeated conditional branches on independent natural inputs
 

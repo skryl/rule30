@@ -81,6 +81,14 @@ import Rule30.DoubleTapeGappedPair
 import Rule30.TwoSixTileStep
 import Rule30.CompassGrowthCounterWalkerSwitch
 import Rule30.TwoFeedbackBranchTrace
+import Rule30.TwoSixCellRead
+import Rule30.TwoSixLogSupport
+import Rule30.TwoFeedbackSwitchTrace
+import Rule30.DoubleLiveRouteGridEdit
+import Rule30.DoubleTapeBytePair
+import Rule30.DoubleRelayScale
+import Rule30.DoubleTapeByteLatch
+import Rule30.CompassGrowthCounterTimerProgram
 -- End noncyclic research
 
 import Rule30.Cascade
