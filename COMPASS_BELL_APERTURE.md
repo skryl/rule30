@@ -91,6 +91,51 @@ A finite first report on it would have to be 30 ticks later than itself.
 [Delay](Rule30/CompassBellApertureDelay.lean) ·
 [Encoding and detector](Rule30/CompassBellApertureTrain.lean)
 
+## What happens at a write
+
+On the same five-rule board the shorter alarm **01 at sites −1 and
+0** suffices, still checked every tick. At each command through the
+first mark, site −1 is high. At the first marked command j, the last
+three input pairs at sites 0 and 1 show why one low alone is premature.
+
+| Tick | Sites 0 and 1 | Source |
+| ---: | --- | --- |
+| 6j−6 | 10 | Previous command |
+| 6j−3 | 01 | Between commands |
+| 6j | 00 | First mark |
+
+The next update gives the first 01 at the alarm sites. These contacts
+and the absence of any earlier report follow from
+[Probe.contacts](Rule30/CompassBellApertureContact.lean).
+[Generated.launch](Rule30/CompassBellApertureLaunch.lean) also covers
+the infinite sequence of unmarked commands.
+
+The sender is fixed at site P=12(n+1)+5 for each data length n.
+For every index i up to and including the first data one, site P+3
+carries that bit at tick 30i+6, the beginning of source command 5i+1.
+Site P is low. At tick 30i+12, P holds the bit that selects whether
+the source appends 00001. All later input bits are free.
+[Probe.live](Rule30/CompassBellApertureWrite.lean) and
+[Probe.writes](Rule30/CompassBellApertureTrial.lean) give the literal
+readings and source update.
+
+In a **separate diagnostic**, flip only P on the write row. Changing
+a zero to one makes this group's report arrive at its normal positive
+time. Changing a one to zero delays the first report by exactly three
+ticks. This proves influence on timing. Clearing P alone does not
+prevent a later report. The unedited runs use no intervention.
+
+With 1,023 zeros and one final data bit, P is 12,305 and the write tick
+is 30,702. The final one gives the first report at 61,465, or 61,468
+in the separate diagnostic. The final zero gives an infinite unmarked
+cycle with permanent silence, or a first report at 61,465 when flipped.
+
+~~~sh
+lake build Rule30.CompassBellApertureContact
+python3 compass_bell_aperture_trial.py --zeros 1023 --suffix ''
+python3 -m unittest discover -s tests -p test_compass_bell_aperture_trial.py
+~~~
+
 ## Separate tests of an installed Bell launch
 
 The same aperture with T≥10 can only report on the initial comparison.

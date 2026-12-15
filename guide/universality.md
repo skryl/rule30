@@ -32,6 +32,11 @@ mark at a fixed triple of cells. [Loom](../FORWARD_LOOM_LATCH.md) uses
 a finite chain of gates followed by a single-cell alarm. Both exploit
 decidable properties of particular programs.
 
+A [Flare receiver](../COMPASS_QUEUE_FLARE_PREFIX.md) handles any number
+of leading zero commands before the final input bit. Its fixed detector
+checks every tick. The installation depends on the prefix length, and
+all those leading commands consume a zero without writing anything.
+
 **Why is halting still open?** One Queue reader can check every tick
 after setup. It reports an empty tape when a timing walker is at
 the origin and the front cells differ from `01`. The walker and

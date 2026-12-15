@@ -52,6 +52,14 @@ site cannot reach it before it fires. Next test a productive, infinite
 unmarked orbit on the same receiver as a generated positive. Seek a
 guard that works for unboundedly many prior misses.
 
+**Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
+recognizes the two-command program on the empty input and on every tape
+of zeros followed by a single bit. When the number t of leading zeros
+is even, a final one produces the first genuine mark at tick t+196.
+Flipping that physical write delays the report by 1,727 ticks. The
+initial layout depends on t. Replace this prepared delay with a
+sequence of tests that survives earlier writes.
+
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly
 six times its source step plus one. A [Loom circuit](FORWARD_LOOM_LATCH.md)

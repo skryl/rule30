@@ -473,3 +473,5 @@ import Rule30.WatchHeadFirstReach
 import Rule30.ForwardLoomGenerated
 import Rule30.CompassBellAperture
 import Rule30.CompassBellCrestExample
+import Rule30.CompassBellApertureContact
+import Rule30.CompassQueueFlareWidth
