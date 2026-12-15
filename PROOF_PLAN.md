@@ -51,6 +51,14 @@ tick 1,296 on an unmarked one-bit input. A cutoff fixes three short
 cases. The next goal is to qualify samples from the command itself
 and preserve the renewal for an unknown number of commands.
 
+**Transmission without a time limit.** [Canal](WATCH_HEAD_CANAL.md)
+sends a generated Queue write through any number n of identical
+relays. The pair at sites 0 and 1 first reads 01 at tick 1,142+129n.
+The empty tape, 0 and a separate orbit with one generated cell
+changed all stay silent forever. The transmitter still handles
+only the empty and one-bit tapes. Increase the number of commands
+before the mark while keeping the relays independent of the sender.
+
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
 first phase. The fixed pair at 0 and 1 recognizes every tape through
@@ -162,6 +170,11 @@ can reject a five-sample pulse and accept its next occurrence.
 The two outcomes occur on one orbit, three rounds apart. The update
 rule holds under arbitrary continuations. A source still has to
 supply the right pulses on every round.
+
+[Memory](FORWARD_LOOM_MEMORY.md) follows a promoted head through
+a second write to a physical memory cell. A detector 300 ticks
+later can be suppressed by changing that cell alone. This still
+uses a cutoff set from the source length.
 
 **A local Bell signal.** [Station](COMPASS_BELL_CREST_STATION.md)
 distinguishes two inputs with one varying site. A generated mark
