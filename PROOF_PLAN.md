@@ -123,6 +123,13 @@ The alarm language on these inputs is nonregular. This reduction
 uses a special lifting of Trim. Extend it to a tape on which each
 comparison changes the operands of a subsequent comparison.
 
+A [returning packet](FORWARD_LOOM_TOGGLE.md) carries a bit that
+changes on every crossing. On a [family of Trim tapes](FORWARD_LOOM_ALTERNATING.md)
+two levels n and m decrease while the packet bit alternates. A
+stationary detector reports at 832+286n if n is smaller or both
+levels equal the same even number. Odd ties keep rewriting in
+silence. The installer computes the two levels independently.
+
 **Rearming on a miss.** [A six-command table](COMPASS_BELL_DIGITS.md)
 compares regenerated counts one binary digit at a time. Equal counts
 loop forever. The first physical implementation compares the two
@@ -162,6 +169,17 @@ An [alternative layout](COMPASS_BELL_FIVE_WIRE.md) only uses
 constants and copies of one input bit or its complement at each
 site. Its controller grows exponentially in the instruction count.
 Find a way to generate the next instruction on demand from the state of the queue.
+
+**An arbitrary table at a selected command.** [Focus](COMPASS_QUEUE_FLARE_FOCUS.md)
+takes a count k of initial bits to process. With k no larger than
+the input, its stationary four-cell alarm reports exactly when that
+command is marked. Processing the entire initial tape can therefore
+test a generated head. With k fixed, the timing ignores all remaining
+input bits. The earlier Queue launches and the selected one share
+a single uninterrupted clock. Timing and space can be exponential.
+A particular selector works on all 15 tapes through length three
+for a four-phase program. It misses `1010`. Remove the need to
+select one command in advance.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape

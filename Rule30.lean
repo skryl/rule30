@@ -521,3 +521,6 @@ import Rule30.SparseTagLanguage
 import Rule30.CompassBellCrestChain
 import Rule30.CompassBellApertureFiveWire
 import Rule30.HiddenTileDifferencePacket
+import Rule30.CompassQueueFlareFocusLast
+import Rule30.CompassQueueFlareFocusAny
+import Rule30.ForwardLoomAlternatingResult
