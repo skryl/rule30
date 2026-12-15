@@ -18,7 +18,9 @@ const assert=require("node:assert/strict");
     const errors=[];
     for(const slow of [false,true]) {
       const page=await browser.newPage({offline:true,reducedMotion:"reduce"});
-      page.setDefaultTimeout(10000);
+      // The 134,155-tick contact replay can take over 18 seconds with
+      // the JavaScript fallback while the native verification suite runs.
+      page.setDefaultTimeout(slow?45000:10000);
       if(slow)await page.evaluate(()=>{window.WebAssembly=undefined;});
       page.on("pageerror",err=>errors.push(err.message));
       page.on("request",r=>{if(r.url().startsWith("http"))errors.push(r.url());});
