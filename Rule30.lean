@@ -705,3 +705,4 @@ import Rule30.HiddenTileAlderIntervene
 import Rule30.CompassBellApertureSevenAsk
 import Rule30.CompassQueueFlareGrovePins
 import Rule30.WatchHeadCanalStemResult
+import Rule30.HiddenTileFirEntries
