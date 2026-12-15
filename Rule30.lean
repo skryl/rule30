@@ -1090,3 +1090,5 @@ import Rule30.QuickStopFlagsEdit
 import Rule30.WatchHeadCanalLatchMemory
 import Rule30.CompassBellCrestTempoFieldCarryHeadsAlternate
 import Rule30.QuickMixerBeatMinimal
+import Rule30.ForwardLoomGridSimulation
+import Rule30.CompassBellApertureSevenSoundMinimal
