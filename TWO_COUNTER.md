@@ -20,6 +20,26 @@ A halting source state may incur a finite reporting delay.
 [read back a binary input at the same site](https://rule30.computer/#circuits?demo=counters&mode=fixed&x=3&y=1&t=585),
 or [browse the checked results](https://rule30.computer/#proof?route=counters).
 
+## Reading and changing the live registers
+
+[Four sites](DOUBLE_RELAY_PULSE.md) identify the next digit at its
+first opening, including the final key. Counting eleven such events
+between [instruction headers](DOUBLE_RELAY_FRAME.md) recovers the
+Fold trace for X = 0 and every natural Y without a supplied clock
+period. The timing survives a change to the live sign.
+
+[A full adder](DOUBLE_TAPE_REMOTE_ADDER.md) takes independent X and Y
+bits and exposes the sum on the Y ray. Changing the sum changes
+the outgoing carry in all eight cases. A [three-bit register](DOUBLE_TAPE_PROBE_DRIVE.md)
+can instead run indefinitely with a one-site direction control.
+[Variable-length control](DOUBLE_TAPE_PENT_TEMPO.md) supplies 205
+disjoint stationary reports for the five-state machine.
+
+[Repeated division by three](COMPASS_GROWTH_COUNTER_RACE_REBOUND.md)
+uses a single incoming wave. Each pass encounters the wave again.
+No quotient digits or list of pass lengths are encoded. For X = 0
+these inputs all halt, with Y controlling the number of passes.
+
 ## Two independent input halves and one fixed detector
 
 [One twenty-label program](COMPASS_GROWTH_COUNTER_RACE.md) reads

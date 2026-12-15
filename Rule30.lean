@@ -322,6 +322,12 @@ import Rule30.DoubleTapePentFlashDrive
 import Rule30.DoubleTapePentCarryCycle
 import Rule30.DoubleTapeRemoteEdit
 import Rule30.DoubleTapePentContact
+import Rule30.DoubleRelayFrameEdit
+import Rule30.DoubleTapePentTempoCode
+import Rule30.DoubleTapeProbeDriveStart
+import Rule30.DoubleRelayPulseFrame
+import Rule30.DoubleTapeRemoteAdderEdit
+import Rule30.CompassGrowthCounterRaceReboundResult
 -- End noncyclic research
 
 import Rule30.Cascade
