@@ -425,3 +425,4 @@ import Rule30.Quad.GliderGuardReach
 import Rule30.TransitGaugeRelay
 import Rule30.CompassTrestleAlarm
 import Rule30.MotorSearch
+import Rule30.ForwardSolo
