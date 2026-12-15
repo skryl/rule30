@@ -13,6 +13,11 @@ performs the final population test. The proof concerns recognition
 of the marked event. It does not recover successive tag configurations
 from these rows, support arbitrary programs or prove universality.
 
+[A second installation](SPARSE_TAG_FRAMES.md) retains the input
+at the moving right edge. Its passive reader recovers every live
+source frame by computing the passes externally. The physical
+detector is still independent of all reader calculations.
+
 ## Run the table
 
 Read one bit at a time starting at phase 0. Consume the bit, append

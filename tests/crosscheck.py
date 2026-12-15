@@ -226,3 +226,42 @@ for w, row in zip(samples, lean.stdout.splitlines(), strict=True):
     if row != sparse_tag.packets(w):
         raise AssertionError(f"sparse packet order on {w!r}")
 print(f"Lean and Python agree on {len(samples)} sparse cyclic tag packet layouts")
+
+import sparse_tag_frames as sparse_frames
+
+proof = r"""
+import Rule30.SparseTagConstruction
+open Rule30.SparseTag
+def bits (w : String) : Bits := w.toList.map (· == '1')
+def text (xs : Bits) : String := String.mk (xs.map fun b => if b then '1' else '0')
+def inputsHere : List String := [%s]
+def checkHere (w : Bits) :=
+  let n := w.length
+  let f := stage w 2
+  let cells := String.mk (f.cells.map fun a => match a with
+    | some true => '1'
+    | some false => '0'
+    | none => '.')
+  String.intercalate "," [toString (deadline n),toString (Preview.capacity w),
+    text (Preview.packets w),toString (Preview.edge w), toString (Preview.age n 731),
+    text (Archive.ahead (Archive.message w) 113),toString f.q.val,cells]
+#eval IO.println (String.intercalate "\n" (inputsHere.map fun s => checkHere (bits s)))
+"""
+cases = [*words(4), *(sparse_tag.write(s) for s in ("E", "DE", "DUUE", "EUDE", "DUDDUDE"))]
+lean = subprocess.run(["lake", "env", "lean", "--stdin"],
+                      input=proof % ",".join(f'"{s}"' for s in cases),
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+for w, row in zip(cases, lean.stdout.splitlines(), strict=True):
+    n = len(w)
+    clock, k, packed, end, age, prefix, phase, cells = row.split(",")
+    observed = sparse_frames.stage(w, 2)
+    if (int(clock) != sparse_tag.deadline(n) or
+            int(k) != sparse_frames.capacity(n, len(sparse_tag.packets(w))) or
+            packed != sparse_frames.packed(w) or int(end) != sparse_frames.edge(w) or
+            int(age) != sparse_frames.age(n, 731) or
+            sparse_frames.inverse(prefix, 113) != "1"+"".join("1"+b for b in w)+"0" or
+            int(phase) != observed.phase or cells != observed.render(observed.width)):
+        raise AssertionError(f"sparse frame layout on {w!r}")
+print(f"Lean and Python agree on {len(cases)} sparse archives, schedules and padded frames")

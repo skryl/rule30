@@ -88,8 +88,8 @@ theorem spread (n d : Nat) :
       omega
     omega
 
-def need (w : Bits) := max (data w).length ((w.length+1+3*deadline w.length)/256+1)
-def capacity (w : Bits) := cover (need w)
+def need (w : Bits) := max (((data w).length+3)/4) ((w.length+1+3*deadline w.length)/256+1)
+def capacity (w : Bits) := max (cover (need w)) (data w).length
 def level (m : Nat) := band m.log2
 def span (m : Nat) := 1+256*(level (7*m)-level m)
 def age (n d : Nat) := d+256*(level (cells n d)-level (cells n 0))
@@ -115,13 +115,14 @@ theorem room (w : Bits) : 8≤capacity w ∧ (data w).length≤capacity w ∧
   omega
 
 theorem early (w : Bits) (d : Nat) (h : d≤deadline w.length) :
-    level (cells w.length d)≤capacity w := by
+    level (cells w.length d)≤cover (need w) := by
   have e := (spread w.length d).2
   have l := low (cells w.length d).log2
-  have r := room w
+  have r := fit (need w)
+  have m : (w.length+1+3*deadline w.length)/256+1≤need w := Nat.le_max_right ..
   rcases gap (cells w.length d).log2 (256*(need w-1)) with a|a
   · exact a
-  change 256*capacity w≤_ at a
+  change 256*cover (need w)≤_ at a
   omega
 
 theorem shortAge (w : Bits) (d : Nat) (h : level (cells w.length d)≤capacity w) :
@@ -132,15 +133,19 @@ theorem shortAge (w : Bits) (d : Nat) (h : level (cells w.length d)≤capacity w
   omega
 
 theorem times (w : Bits) (d : Nat) :
-    age w.length d≤512*capacity w ∨ 65280*capacity w≤age w.length d := by
+    age w.length d≤512*capacity w ∨ 16320*capacity w≤age w.length d := by
   have := early w 0 (Nat.zero_le _)
   rcases gap (cells w.length d).log2 (256*(need w-1)) with a|a
-  · exact .inl (shortAge w d a)
-  change 256*capacity w≤level (cells w.length d) at a
+  · exact .inl (shortAge w d (Nat.le_trans a (Nat.le_max_left ..)))
+  change 256*cover (need w)≤level (cells w.length d) at a
+  have l : capacity w≤4*cover (need w) := by
+    have := fit (need w)
+    unfold capacity need at *
+    omega
   right;unfold age;omega
 
 theorem timely {w : Bits} {d : Nat} (p : prior w d) (a : Reaches (CTS.initial program w)) :
     age w.length d≤512*capacity w :=
-  shortAge w d (early w _ (Nat.le_of_lt (boundedDepth p a)))
+  shortAge w d (Nat.le_trans (early w _ (Nat.le_of_lt (boundedDepth p a))) (Nat.le_max_left ..))
 
 end Rule30.SparseTag.Preview

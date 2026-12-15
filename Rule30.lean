@@ -545,3 +545,4 @@ import Rule30.WatchHeadCanalCommonSamples
 import Rule30.CompassBellCrestDrift
 import Rule30.CompassQueueFlareGrowthDelay
 import Rule30.ForwardLoomEmptySignal
+import Rule30.SparseTagConstruction

@@ -22,6 +22,13 @@ makes the population comparison. This table is decidable. We still
 need a mechanism that works when the tests themselves depend on
 an unbounded history of earlier results.
 
+[The archived installation](SPARSE_TAG_FRAMES.md) now meets the
+full construction interface for this nonregular language. Its
+independent reader infers elapsed time and original input from
+a finite window and computes the padded frame externally. The
+stationary alarm still uses only 13 actual cells, every tick.
+No first-report depth is supplied to the encoder.
+
 **How close is the reader?** On Queue, a [fixed scan with one external
 counter](ONE_COUNTER.md) recognizes any marked table on all inputs.
 It processes the physical rows in order without steering. Each row
