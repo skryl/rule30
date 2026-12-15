@@ -30,6 +30,13 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+| Try a run | What the proof gives | What remains |
+| --- | --- | --- |
+| [Holly](https://rule30.computer/#circuits?demo=growth&mode=holly&t=210058) | Change only site 73 and [switch a live queue to halt](HIDDEN_TILE_HOLLY_SWITCH.md). A fixed word at −850 identifies every empty turn. | The queue uses eight tape codes. |
+| [Wheel](https://rule30.computer/#circuits?demo=growth&mode=wheel&t=429575) | [The same port](FORWARD_LOOM_WHEEL.md) admits another bit every 206,750 ticks. Invert the first arrival and compare the third read. | Only two items fit at once. The XOR example reports state 00 and keeps running. |
+| [Forge](https://rule30.computer/#circuits?demo=growth&mode=forge&t=1699) | On `01010`, [a generated one](FORWARD_LOOM_FORGE.md) issues 11 after the original tape has been read. Compare `010100`. | The mark means a write. [Repeated unmarked passes](FORWARD_LOOM_FORGE_DRIVE.md) use stations farther east. |
+| [Tripwire](https://rule30.computer/#circuits?demo=growth&mode=tripwire&t=704) | [One queue controls another](QUICK_STOP_TRIPWIRE.md). The delivered word picks an exit after 42 or 46 laps. | Every tested delivery eventually signals. |
+
 **Can the queue write its halt signal at runtime?** Yes. The
 [general queue](COMPASS_QUEUE.md) accepts any binary input. On the first
 marked step [Siren](COMPASS_SIREN.md) appends `0110`. Every subsequent
@@ -67,6 +74,8 @@ All 15 starting tapes through length three share a detector at site 3.
 The [two length flags](QUICK_STOP_TRIPLET_LIMIT.md) pass at most
 [six consecutive tests](https://rule30.computer/#circuits?demo=growth&mode=triplet&word=LIMIT&t=66).
 Some four-bit inputs require seven.
+Even if we replace the flags, the [23-site read window](QUICK_STOP_APERTURE.md)
+cannot recover one arbitrary bit per eleven ticks during a long quiet run.
 
 **[Watch two heads read the same stream](https://rule30.computer/#circuits?demo=growth&mode=reel&t=442).**
 [Reel](FORWARD_LOOM_REEL.md) takes any finite input. Site 0 reads
@@ -94,6 +103,10 @@ site 123, the packet appears at 82, 41 and 0 on ticks 1,297, 1,426
 and 1,555. One tick later the clock at site 0 misses a high.
 The [quiet input](https://rule30.computer/#circuits?demo=growth&mode=qreturn&word=3%2F0&t=1556)
 keeps the clock in phase forever.
+
+**Can the stations themselves store the queue?** [Two synchronized columns](WATCH_HEAD_CANAL_BETWEEN.md)
+41 sites apart force every cell in between once they have run long enough.
+Any independent data would need to interrupt that rhythm or use a different layout.
 
 **Can the queue leave stations in its wake?** [Prepared runs
 build new stations](WATCH_HEAD_CANAL_EXTENSION.md) on initially blank

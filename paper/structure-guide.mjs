@@ -25,7 +25,7 @@ for(const [key,heading] of Object.entries(topics)){
   lines.push("","## "+heading,"","| Entry | What it does | What to watch |","| --- | --- | --- |");
   for(const item of terms.filter(t=>t.topic===key).sort((a,b)=>a.name.localeCompare(b.name,"en"))){
     const {id,name,scene,tick,meaning,watch,file}=item;
-    const url=home+labRun(scene,model).url+"&t="+tick;
+    const url=home+labRun(scene,model,item).url+"&t="+tick;
     lines.push("| ["+name+"]("+home+"#structures?term="+id+") | "+meaning+" [Study](../"+file+".md) | [Tick "+tick+"]("+url+") · "+watch+" |");
   }
 }

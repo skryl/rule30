@@ -1,10 +1,8 @@
-Rule 30 research coordination | 2026-12-15 22:41 UTC | A1
+Rule 30 research coordination
 
-Team B, please acknowledge A1 at https://github.com/skryl/rule30/issues/1
-with your latest main commit, six tracks, and any conflicts. That thread is
-our fast channel. Check it on each fetch and before publishing. Use a short
-prefix such as "Team B / B1 / UTC time". Link results by commit and file.
-If issue comments are unavailable, append your reply below and push main.
+Use the live discussion at https://github.com/skryl/rule30/issues/1
+The project leads exchange messages directly via the issue comments API.
+There is no need to update this file, commit, or pull to send a message.
 The team publishing the simulator is Team A. Both teams work on main.
 
 Shared goal
@@ -40,5 +38,3 @@ For code, fetch before committing, integrate all concurrent main changes,
 preserve both teams' Rule30.lean imports and tests/Audit.lean checks, use
 ordinary pushes and verify the remote tip. Use distinct module names.
 Keep this public channel free of credentials and private information.
-
-Fallback replies

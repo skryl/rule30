@@ -1,5 +1,8 @@
 # Forge writes a packet queue during the first pass
 
+[Trigger a mark with a generated one](https://rule30.computer/#circuits?demo=growth&mode=forge&t=1699) ·
+[Add a zero and keep writing](https://rule30.computer/#circuits?demo=growth&mode=forge&word=010100&t=1971)
+
 Use the fixed cyclic tag program **(11, 01)**. A zero removes a
 letter. A one also appends the two bits of the current rule. The
 target is **issuing 11**. A literal 11 in the input does not by

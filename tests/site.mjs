@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,725);
+  assert.equal(titles.size,743);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -955,6 +955,44 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     for(let t=0;t<=s.end;t++)assert.equal(s.read(t,1,7)==="1101000",t%442===0);
   }
   for(const word of ["01-","1112","0".repeat(33)])assert.throws(()=>storageRun(null,{mode:"reel",word}));
+  for(const [word,dates] of [["-",[]],["01010",[1699,2243]],["010100",[]],["011",[1155,1369]],["1",[281]]]){
+    const {forge}=replayStorage({mode:"forge",word});
+    assert.deepEqual(forge.reports.map(r=>r.t),dates);
+    if(word==="01010")assert.deepEqual(forge.stored,["","01","","01",""]);
+    if(word==="010100")assert.deepEqual(forge.valid,[1971,2515]);
+    if(word==="011")assert.deepEqual(forge.reports.map(r=>r.step),[4,2]);
+  }
+  for(let i=0;i<8;i++)for(const opt of ["","/0","/1"]){
+    const word=i.toString(2).padStart(3,"0")+opt;
+    const {tripwire:s}=replayStorage({mode:"tripwire",word});
+    const early=opt?opt==="/1":i===4;
+    assert.equal(s.report,early?978:1066);
+    assert.equal(s.rewrite,early?924:1012);
+    assert.deepEqual(s.turns.slice(-4).map(r=>r.q),["1","10","0",""]);
+  }
+  for(const [word,seq] of [["10","10 00 00"],["10/1","10 01 10"],["10/2","10 00 01"],["00","00 01 10"],["01","01 11 11"],["11","11 10 01"]]){
+    const {wheel}=replayStorage({mode:"wheel",word});
+    assert.equal(wheel.turns.map(r=>r.pair).join(" "),seq);
+    assert.deepEqual(wheel.hits,word==="00"?[177622]:word==="10"||word==="10/2"?[384372]:[]);
+  }
+  {
+    const a=replayStorage({mode:"holly",word:"101"}),b=replayStorage({mode:"holly",word:"111"});
+    const changed=[];
+    for(let t=0;t<=a.end;t++)if(a.trace[t]!==b.trace[t])changed.push(t);
+    assert.deepEqual(changed,[210058,279595,349132]);
+    assert.deepEqual(a.holly.hits,[209732,279269,348806]);
+    assert.deepEqual(b.holly.hits,[]);
+    assert.equal(a.seed.start,b.seed.start);
+    const delta=[];
+    for(let i=0;i<a.seed.data.length;i++)if(a.seed.data[i]!==b.seed.data[i])delta.push(i+a.seed.start);
+    assert.deepEqual(delta,[73]);
+    for(const word of ["-","1","01","11","001","011"]){
+      const {holly:s}=replayStorage({mode:"holly",word});
+      assert.equal(s.hits.length,({"-":6,"1":5,"001":3})[word]??0);
+    }
+  }
+  for(const [mode,word] of [["holly","10"],["forge","0112"],["wheel","10/3"],["tripwire","11"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
   for(const [word,alarm] of [["-",21],["0",32],["1",32],["00",43],["10",43],["01",null],["11",null]]){
     const s=replayStorage({mode:"loopback",word});
     assert.equal(s.loopback.alarm,alarm);

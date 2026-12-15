@@ -1,5 +1,8 @@
 # Forge Drive passes a generated pair to another writer
 
+[Watch 01 return](https://rule30.computer/#circuits?demo=growth&mode=forge&word=010100&t=1971) ·
+[Watch 11 appear](https://rule30.computer/#circuits?demo=growth&mode=forge&t=1699)
+
 Use the [Forge encoder](FORWARD_LOOM_FORGE.md) with cyclic tag rules
 **(11, 01)** and any finite input whose ones occur only at odd
 zero-based indices. The first sweep can write 01 or leave a slot

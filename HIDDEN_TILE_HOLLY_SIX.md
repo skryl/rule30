@@ -1,5 +1,7 @@
 # A missing high for the empty queue
 
+[Run the three-switch version with a 156-tick startup](https://rule30.computer/#circuits?demo=growth&mode=holly&t=156)
+
 A single Rule 30 column distinguishes the empty tape from **seven**
 different live tapes. The queue rewrites the
 [three-bit register](HIDDEN_TILE_HOLLY_HOME.md) at the same sites

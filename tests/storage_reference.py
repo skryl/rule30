@@ -136,6 +136,24 @@ def expected(mode, word, state):
         if word.startswith("LIVE"):
             return install(SEED)
         return encode(word)
+    if mode == "holly":
+        from hidden_tile_holly_switch import board, RULES
+        return board(word.replace("-", ""), len(RULES))
+    if mode == "wheel":
+        from forward_loom_wheel_run import board
+        return board(int(word[0]), int(word[1]))
+    if mode == "tripwire":
+        from quick_stop import PRELUDE, TAIL
+        from quick_stop_tripwire import ORIGIN
+        return Row(PRELUDE[::-1]+f"{ORIGIN:080b}"[::-1], -4, TAIL)
+    if mode == "forge":
+        from forward_loom_forge import PERIOD, STRIPS, packed
+        w = word.replace("-", "")
+        width = len(w)*PERIOD
+        start = 28-2*width
+        blank = f"{STRIPS[0]:0272b}"
+        bits = f"{packed(w, start, start+width-1):0{width}b}"[::-1] if w else ""
+        return Row(bits, start, blank, blank[::-1])
     if mode == "triplet":
         from quick_stop_triplet import encode
         if word == "LIMIT":
@@ -1087,6 +1105,14 @@ for trace in json.load(sys.stdin):
         continue
     edit = tuple(trace["edit"]) if trace["flip"] else None
     changes = []
+    if mode == "wheel" and "/" in word:
+        from forward_loom_wheel_run import ADMIT, PERIOD, PIN
+        changes = [(ADMIT+PERIOD*(int(word[-1])-1), PIN)]
+    if mode == "tripwire":
+        from quick_stop_tripwire import DATA
+        changes = [(154, x) for x, a, b in zip(DATA, word[:3], "100", strict=True) if a != b]
+        if "/" in word and int(word[-1]) != int(word[:3] == "100"):
+            changes.append((704, 63))
     if mode == "triplet" and "/" in word:
         changes = [(11, int(word.split("/")[1]))]
     if mode == "loopback" and "/" in word:

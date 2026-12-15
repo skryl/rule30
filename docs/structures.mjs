@@ -225,7 +225,7 @@ export function structureBrowser({main,model,params,share,intro,shareButton}){
     preview.hidden=!term;
     get(".structure-none").hidden=!!term;
     if(!term){frame=null;sim=null;return;}
-    if(sim?.scene!==term.scene)sim={scene:term.scene,...labRun(term.scene,model)};
+    if(sim?.scene!==term.scene||(sim.clip&&sim.clip!==term))sim={scene:term.scene,...labRun(term.scene,model,term)};
     frame=sampleStructure(term,sim);
     get("#structure-name").textContent=term.name;
     get("#structure-meaning").textContent=term.meaning;

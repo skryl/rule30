@@ -1,5 +1,7 @@
 # A fresh admission every turn at the same head
 
+[Watch two new items arrive](https://rule30.computer/#circuits?demo=growth&mode=wheel&t=206739)
+
 [The first intake](FORWARD_LOOM_INTAKE.md) captured a returning
 signal once. Wheel regenerates the receiver and delivers another
 item every **206750 ticks**, indefinitely. The same physical cells

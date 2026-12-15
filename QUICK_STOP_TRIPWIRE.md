@@ -1,5 +1,8 @@
 # Tripwire
 
+[Watch the delivery](https://rule30.computer/#circuits?demo=growth&mode=tripwire&t=154) ·
+[Change the relay](https://rule30.computer/#circuits?demo=growth&mode=tripwire&word=100%2F0&t=924)
+
 A write from a moving Queue changes the next instructions of a second,
 stationary queue on the **same Rule 30 orbit**. The stationary queue
 finishes 42 laps of a two-command loop before it takes the stop branch.

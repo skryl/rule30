@@ -11,6 +11,9 @@ import {packet} from "./packet-engine.mjs";
 import {twoCounter} from "./two-counter-engine.mjs";
 import {modes,clockRun} from "./clock-engine.mjs";
 import {programRun,programs} from "./program-engine.mjs";
+import {packedOrbit} from "./weighted-engine.mjs";
+import {hollySeed} from "./holly.mjs";
+import {wheelSeed} from "./wheel.mjs";
 
 const packets={
   trit:["swap12","merge","swap01","swap12","swap01"],
@@ -19,8 +22,17 @@ const packets={
 };
 const has=(obj,k)=>Object.hasOwn(obj,k);
 const circuit=(demo,params)=>"#circuits?"+new URLSearchParams({demo,...params});
-export function labRun(scene,model){
+export function labRun(scene,model,clip){
   const [mode,word]=scene.split(":");
+  // For long orbits a preview needs only the past light cone of its
+  // own window. Use precisely the same seed and edits as the full run.
+  if(clip&&(mode==="holly"||mode==="wheel")){
+    const options={mode,word:word??growth[mode][1]};
+    const {initial,changes}=mode==="wheel"?wheelSeed(options.word):
+      {initial:hollySeed(options.word.replace("-",""))};
+    const {left,width,last}=bounds(clip,Infinity);
+    return {clip,url:circuit("growth",options),sim:packedOrbit(initial,last,left,left+width-1,changes)};
+  }
   if(mode==="op")return {url:"#instructions?op="+word+"&ab=11",sim:program(word,"11")};
   if(mode==="print")return {url:"#simulator?code="+PRINT+"&ab=11",sim:program(PRINT,"11")};
   if(mode==="queue"){
@@ -43,13 +55,18 @@ export function labRun(scene,model){
   return {url:circuit(family,options),sim:run(model,options)};
 }
 
-export function sampleStructure(term,run){
-  const {sim,url}=run;
+function bounds(term,end){
   const {tick,sites,back=32}=term;
   const low=Math.min(...sites),high=Math.max(...sites);
-  const first=Math.max(0,tick-back),last=tick===0?Math.min(sim.end,24):tick;
+  const first=Math.max(0,tick-back),last=tick===0?Math.min(end,24):tick;
   const width=Math.max(45,high-low+19,Math.ceil((last-first+1)*1.55));
   const left=Math.floor((low+high-width+1)/2);
+  return {left,width,first,last};
+}
+export function sampleStructure(term,run){
+  const {sim,url}=run;
+  const {tick,sites}=term;
+  const {left,width,first,last}=bounds(term,sim.end);
   const rows=Array.from({length:last-first+1},(_,i)=>sim.read(first+i,left,width));
   if(rows.some(r=>r.length!==width||/[^01]/.test(r))||tick>sim.end)throw Error("Invalid sample in "+term.id);
   return {first,last,left,width,rows,href:url+"&t="+tick,

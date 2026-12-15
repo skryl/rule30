@@ -14,6 +14,9 @@ const expected={
   station:"01",relay:"1101101101010000",rondo:"0110",receiver:"0010",
   reel:"01",loopback:"11111",tap:"110","empty-marker":"01",
   triplet:"001","write-gate":"110","length-flag":"000","flag-limit":"11",
+  "input-switch":"101",holly:"001","holly-gate":"101","missing-high":"0",
+  wheel:"00","admission-pin":"01",child:"1",tripwire:"1","exit-branch":"000",
+  beat:"100",forge:"01",inlet:"01",outlet:"01","second-generation":"11","forge-drive":"111010101",
   "clock-break":"1","diagnostic-copy":"0","spatial-pattern":"11011",
   "nand-queue":"110","vertical-pattern":"0"
 };
@@ -22,6 +25,10 @@ for(const term of terms){
   assert.ok(existsSync(file+".md"),file);
   assert.ok(sites.length>0&&sites.every(Number.isInteger),id);
   const run=labRun(scene,spec),sample=sampleStructure(term,run);
+  if(run.sim.holly||run.sim.wheel){
+    const clipped=sampleStructure(term,labRun(scene,spec,term));
+    assert.deepEqual(clipped.rows,sample.rows,id+" past light cone");
+  }
   assert.ok(sample.first<=tick&&tick<=sample.last&&sample.last>sample.first,id);
   assert.match(sample.href,/^#(circuits|instructions|simulator)\?[^#]+&t=\d+$/);
   assert.equal(sample.bits(tick),sites.map(x=>run.sim.cell(tick,x)).join(""),id);

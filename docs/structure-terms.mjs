@@ -65,6 +65,22 @@ entry("Shuttle","shuttle",324,[1],
 entry("Copy","glider",393,[135,136],
   "A transfer that makes a second physical reading of a bit available.",
   "A write at site 136 on tick 392 is copied to site 135 on tick 393. Watch the two neighboring cells.","QUAD_GLIDER","fanout glider");
+entry("Canal link","qreturn:1/0",65,[0,41],
+  "The interval between two adjacent stations. The clock on the west leads the other by one tick.",
+  "Two uninterrupted columns through tick 65 force all 40 interior sites from tick 12 in this phase. They leave no independent bit there.",
+  "WATCH_HEAD_CANAL_BETWEEN","synchronized clocks station strip rigidity",65);
+entry("Tripwire","tripwire",704,[63],
+  "A moving computation changes a relay that controls a stationary queue.",
+  "The word 100 produced at tick 154 makes site 63 high. In a copy, change the delivery to delay the alarm by four laps. Both runs signal.",
+  "QUICK_STOP_TRIPWIRE","moving sender waiting stationary signal");
+entry("Inlet","forge",1648,[-53,-51],
+  "A pair of sites where a generated record reaches the next writer.",
+  "At the inlet these two bits read 01. After 51 ticks, the local output at −1 and 0 reads 11.",
+  "FORWARD_LOOM_FORGE_DRIVE","forge input packet second sweep");
+entry("Outlet","forge:010100",1971,[62,64],
+  "The two sites where another writer emits the pair that will continue along the strip.",
+  "Read 01 here. The nine bits starting at site 64 certify a real write. The separate 11 alarm stays quiet.",
+  "FORWARD_LOOM_FORGE_DRIVE","moving signal output validity",51);
 
 topic="time";
 entry("Oscillator","qreturn:3/0",52,[0],
@@ -100,6 +116,10 @@ entry("Clock break","loopback:10",43,[3],
 entry("Clocked return","qreturn",1555,[0,1],
   "A transfer whose arrival is aligned with the receiving clock.",
   "Each 129-tick hop takes one tick less than ten full periods. The one-tick lead of the next station compensates.",strip,"phase match align synchronization");
+entry("Missing high","holly",210058,[-850],
+  "A tick when an oscillator should produce one and produces zero instead.",
+  "In Holly, 101 empties. Compare 111 at the same tick to restore the high. The full vertical word identifies the event without knowing the time.",
+  "HIDDEN_TILE_HOLLY_SWITCH","clock break extra low empty tape heartbeat");
 
 topic="memory";
 entry("Register","print",8,[-5,0],
@@ -147,6 +167,26 @@ entry("Writeback","writeback",33,[106,107],
 entry("Clock tile","reel",442,[-26,0],
   "One of two compatible 26-cell patterns in Reel. A single distinguishing cell selects which label it carries.",
   "The marked sites are 26 cells apart. Each is the end of a tile, one carrying a flag and the other a bit.",tape,"HiddenTile hidden tile 26");
+entry("Holly","holly",156,[4,6,7],
+  "A stationary register with eight possible states. It can apply any function of its three bits and return to the same sites.",
+  "Here three input switches load tape 101 as code 001. The next read at the same address is 69,537 ticks later.",
+  "HIDDEN_TILE_HOLLY_HOME","three bit register arbitrary functions truth table");
+entry("Ivy","wheel",0,[16860,16863],
+  "A stationary two-bit register. Wheel uses its four packet states to carry a head and a waiting item.",
+  "The first packet reads 10. The following map preserves the waiting zero and introduces a new zero.",
+  "HIDDEN_TILE_IVY_FIFO","two bit register stationary storage");
+entry("Wheel","wheel",206750,[16860,16863],
+  "A two-slot queue that repeatedly opens the same physical port for fresh data.",
+  "The two bits now read 00. Compare a copy with the first arrival inverted. The waiting item stays in front and only the second bit changes.",
+  "FORWARD_LOOM_WHEEL","queue stationary head repeated write xor admission");
+entry("Admission pin","wheel",206739,[16863,16868],
+  "A cell that supplies the next queue item. Wheel uses an inverted bit and keeps the waiting item separate.",
+  "The waiting zero is at 16,863. The high at 16,868 supplies another zero. Eleven ticks later the two-bit packet is back.",
+  "FORWARD_LOOM_WHEEL_RUN","inverted pin active low write input");
+entry("Child","wheel:10/1",429575,[1733],
+  "A later read of the bit from a writer. This one reads the bit admitted two turns earlier in Wheel.",
+  "An inverted first arrival changes this read to 1. The middle read stayed 0. Switch back to the ordinary input 10 to compare.",
+  "FORWARD_LOOM_WHEEL_RUN","reread copy memory child newly written");
 
 topic="queue";
 entry("Queue","loopback",22,[22,23],
@@ -231,6 +271,22 @@ entry("Generated symbol","qduo",66,[93],
 entry("Draining queue","reel",2210,[-26,0],
   "The process of consuming a queue until it is empty. Reel implements the one-entry table whose only appendant is empty.",
   "The 34-cell end record now appears. This example drains preloaded data.",tape,"dequeue exhaust");
+entry("Forge","forge",281,[-1424,-1418],
+  "A sender with one or two read positions that writes a train of pairs. The receiver also uses at most two positions.",
+  "Record 1 writes 01 here. The pair will reach sites −64 and −58 on tick 1641. Its one then causes an 11 write.",
+  "FORWARD_LOOM_FORGE","stationary head cycling bounded position generated bit packet");
+entry("Forge Drive","forge:010100",1971,span(64,9),
+  "A generated pair selects a new output on the same orbit. On this input the ordinary 01 write repeats at later stations.",
+  "The nine-site validity word reads 111010101. Later passes move farther east. This does not show unlimited feedback at the first station.",
+  "FORWARD_LOOM_FORGE_DRIVE","repeated sweep record validity tag",51);
+entry("Beat","tripwire",154,[224,220,219],
+  "A moving cyclic tag program that appends 1 and then uses that generated item to write 100.",
+  "Read the new word in the given site order. It travels toward the relay of the other queue on this same orbit.",
+  "QUICK_STOP_TRIPWIRE","moving queue tripwire write");
+entry("Second generation","forge",1699,[-1,0],
+  "A later write caused by an item that the computation itself appended.",
+  "The first pass on 01010 writes only 01 pairs. Now a generated one causes 11. That marked write leaves the tape live.",
+  "FORWARD_LOOM_FORGE","marked command generated symbol",58);
 
 topic="logic";
 entry("Logic gate","carrier",7,[1],
@@ -301,6 +357,14 @@ entry("Address","address",8192,[8192],
 entry("Command boundary","loopback",22,[-2,-1,0],
   "The instant one logical step has finished and the next state is available.",
   "At this return of 001 the new tape is 11. In between, the same cells need not encode a tape at all.",fifo,"checkpoint launch control");
+entry("Input switch","holly",0,[72,73,78],
+  "A single site chosen at initialization. In this layout only three such cells encode the input.",
+  "Compare 101 with 111. Site 73 is the only difference anywhere on the two initial rows. That one change decides whether the queue empties.",
+  "HIDDEN_TILE_HOLLY_SWITCH","literal pins free independent input bits");
+entry("Exit branch","tripwire",924,[21,24,25],
+  "An alternative write that takes the stationary queue out of its repeating loop.",
+  "After 42 laps these three zeros select 10. Change the earlier delivery and the queue writes 11 for four more laps.",
+  "QUICK_STOP_TRIPWIRE","tripwire decision selector stop command");
 
 topic="read";
 entry("Physical alarm","loopback:10",43,[3],
@@ -336,6 +400,14 @@ entry("Quiet run","qduo:11",714,[-3,-2,-1,0],
 entry("Trace","loopback:10",43,[3],
   "The successive values read from a site or region as time passes.",
   "Read the column at site 3. It repeats its eleven-tick phrase until the expected zero at 43 becomes a one.",fifo,"time column observation",43);
+entry("Vertical alarm","holly",227811,[-850],
+  "One fixed word of successive readings down the same column. A match needs no command number or clock phase.",
+  "This sample finishes the first 18,080-bit match on input 101. The preview shows its last 33 ticks. The simulator tests every complete window.",
+  "HIDDEN_TILE_HOLLY_SIX","time pattern local detector phase free halt empty");
+entry("Holly gate","holly",210057,[-851,-850,-849],
+  "Three adjacent cells that determine whether the next high is missing at site −850.",
+  "Read 101. The two high neighbors cancel at the next tick. In the live run these cells read 100 and the high arrives.",
+  "HIDDEN_TILE_HOLLY_SWITCH","clock break physical empty control");
 
 topic="space";
 entry("Site","loopback",11,[22],

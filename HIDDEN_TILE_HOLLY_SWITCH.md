@@ -1,5 +1,8 @@
 # A one-cell change switches a live three-bit queue to halt
 
+[See the missing high](https://rule30.computer/#circuits?demo=growth&mode=holly&t=210058) ·
+[Check the same tick on the live input](https://rule30.computer/#circuits?demo=growth&mode=holly&word=111&t=210058)
+
 Load the [same six-rule program](HIDDEN_TILE_HOLLY_SIX.md) twice.
 Set site 73 high in one initial row and low in the other. Every
 other cell is identical, including both periodic exteriors. No cell

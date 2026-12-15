@@ -1,5 +1,8 @@
 # Watch a child reread a newly admitted bit
 
+[Read the first arrival again](https://rule30.computer/#circuits?demo=growth&mode=wheel&t=429575) ·
+[Invert only that arrival](https://rule30.computer/#circuits?demo=growth&mode=wheel&word=10%2F1&t=429575)
+
 Start [Wheel](FORWARD_LOOM_WHEEL.md) at its first eight-cell packet.
 The default input is head 1 and waiting bit 0. Two successive
 instructions append the head XOR 1 and then the head XOR 0.
