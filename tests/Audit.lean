@@ -54238,3 +54238,79 @@ audit_batch {
 #print axioms ForwardLoom.Seam.Prefix.insensitive
 #print axioms ForwardLoom.Seam.beyond
 }
+
+audit_batch {
+#print axioms ForwardLoom.Strip.Repeated.start
+#print axioms ForwardLoom.Strip.Repeated.later
+#print axioms ForwardLoom.Strip.shiftLeft
+#print axioms ForwardLoom.Strip.Repeated.force
+#print axioms ForwardLoom.Strip.Repeated.now
+#print axioms ForwardLoom.Strip.moved_run
+#print axioms ForwardLoom.Strip.Stock.agree
+#print axioms ForwardLoom.Strip.Stock.back
+#print axioms ForwardLoom.Strip.indistinguishable
+#print axioms ForwardLoom.Strip.at_head
+#print axioms ForwardLoom.Strip.ballistic
+#print axioms ForwardLoom.Strip.wall
+#print axioms ForwardLoom.Strip.mismatch
+#print axioms ForwardLoom.Strip.fails
+#print axioms ForwardLoom.Strip.revised_waiting
+#print axioms ForwardLoom.Strip.revised_shape
+#print axioms ForwardLoom.Strip.old_shape
+#print axioms ForwardLoom.Strip.split_new
+#print axioms ForwardLoom.Strip.split_old
+#print axioms ForwardLoom.Strip.opposite
+#print axioms ForwardLoom.Strip.at_two
+#print axioms ForwardLoom.Strip.phase_barrier
+#print axioms ForwardLoom.Strip.fast
+#print axioms ForwardLoom.Strip.eventual
+#print axioms ForwardLoom.Strip.quiet
+#print axioms ForwardLoom.Strip.finite_window
+#print axioms ForwardLoom.Strip.earlySix
+#print axioms ForwardLoom.Strip.lateSix
+#print axioms ForwardLoom.Strip.no_wall
+#print axioms ForwardLoom.Strip.Cycling.inner
+#print axioms ForwardLoom.Strip.constant
+#print axioms ForwardLoom.Strip.fixed
+#print axioms ForwardLoom.Strip.single_column
+#print axioms ForwardLoom.Strip.example17
+#print axioms ForwardLoom.Strip.any_p
+}
+
+audit_batch {
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.separate
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.literal
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.complement
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.layout
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.bounded
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.tail
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.load
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.firstRow
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.atThirty
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.one
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.restoreNext
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.rejoin
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.target
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.noStop
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.selector
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.witness
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.filled
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.compare
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.quiet
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.veto
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.Entire.step
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.Entire.change
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.Entire.path
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.shielding
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.restore
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.locate
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.inspect
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.progress
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.outputs
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.stored
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.halted
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.forever
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.exact
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.returning
+#print axioms Quick.Stop.Free.Port.Cadence.Independent.marker
+}

@@ -1296,3 +1296,5 @@ import Rule30.QuickStopCadenceResult
 import Rule30.QuickStopTripwireExchangeResult
 import Rule30.CompassBellApertureSevenSoundPortMeetRaw
 import Rule30.ForwardLoomSeamScope
+import Rule30.ForwardLoomSeamCycling
+import Rule30.QuickStopCadenceInputsCausal
