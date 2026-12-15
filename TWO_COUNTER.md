@@ -12,6 +12,16 @@ contract](Rule30/Simulation.lean), every continuing source step takes
 a positive number of ticks and every intervening tick must be silent.
 A halting source state may incur a finite reporting delay.
 
+## Bounded halting for arbitrary programs
+
+[The five-state compiler](TWO_BARRINGTON.md) gives a fixed detector
+for every program, both inputs and any chosen horizon H. It covers
+every tick, including the whole future after the decision. One initial
+cell selects the complementary question. The number of commands is
+quasipolynomial in H for a fixed number of labels. The remaining
+dependence of the installed row on H prevents this from establishing
+universality.
+
 ## A smaller physical target
 
 [Four arithmetic instructions suffice](TWO_QUOTIENT.md). Encoding the
@@ -59,6 +69,7 @@ The returned digits still arrive at staggered times.
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
+| [Guarded stationary alarm](DOUBLE_TAPE_ALARM.md) | One raw bit at tick 8n with a high neighbor suffices for a fixed 17-site detector. A low answer is silent forever. | One scheduled question per installation. |
 | [Delayed readback](TWO_FEEDBACK_REAR.md) | A stored bit drives the program bit from 326 cells away. Two raw inputs feed a repeated NAND on a periodic exterior. | The two outputs agree after the first gate and then alternate. |
 | [Changing totals](DOUBLE_RELAY.md) | The live DECJZ receives pairs in X or triples in Y. A single instruction choice can change all subsequent totals and the fixed detector result. | The number of groups decreases each round. |
 | [Stationary comparison](COMPASS_GROWTH_COUNTER_COMPARE.md) | After n transfers or debits, site 0 holds the actual next decision at a common time for every split of the same total. | The origin is calibrated for a chosen visit. Later detector hits are possible. |

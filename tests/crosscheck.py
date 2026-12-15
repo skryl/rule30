@@ -568,6 +568,47 @@ if lean.stdout.splitlines() != rows:
     raise AssertionError("two-counter handoff, input patch, or stored lane disagrees")
 print("Lean and Python agree on 32 two-counter boards and 3 stored input lanes")
 
+# Compare every command for both requests, including an unsimplified
+# reachability formula. Also check the final five-state raw result.
+import two_barrington as barrington
+import two_feedback_five as five
+import two_reach as reach
+from double_live_grid import Instruction
+
+barrington_source = r"""
+import Rule30.TwoBarringtonMachine
+open Rule30 Rule30.Two Rule30.Two.Barrington
+open Pulse.Five (Formula)
+def line {α : Type} (f : Formula α) (v : α → Bool) (b : Bool) :=
+  let w := commands f v b
+  let text := String.mk (w.map fun c => if c then '1' else '0')
+  s!"{text} {Feedback.Five.eval w 2} {deadline f}"
+def e : Formula Bool := .both (.atom false) (.neg (.atom true))
+def p : Ray.Table 1 := fun q => if q=0 then .decX 0 1 else .halt
+def vals := [false,true]
+#eval IO.println (String.intercalate "\n" (vals.flatMap fun x => vals.flatMap fun y =>
+  vals.map fun b => line e (fun u => if u then y else x) b))
+#eval IO.println (line (Reach.formula (m:=1) 0 0) (Paths.read p 2 0) true)
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=barrington_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+
+
+def five_line(f, read, request):
+    w = tuple(barrington.commands(f, read, request))
+    return f"{''.join(map(str, w))} {five.execute(w)} {barrington.deadline(f)}"
+
+
+e = ("both", ("atom", 0), ("neg", ("atom", 1)))
+rows = [five_line(e, (x, y).__getitem__, b) for x in range(2) for y in range(2) for b in range(2)]
+p = (Instruction("decX", 0, 1), Instruction("halt"))
+rows.append(five_line(reach.formula(2, 0, 0), lambda a: reach.read(p, 2, 0, a), True))
+if lean.stdout.splitlines() != rows:
+    raise AssertionError("width-five command, answer or uniform date disagrees")
+print("Lean and Python agree on 9 complete width-five programs, answers and alarm dates")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

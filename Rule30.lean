@@ -108,6 +108,11 @@ import Rule30.TwoDuplexStream
 import Rule30.TwoFeedbackRearOrbit
 import Rule30.DoubleRelayRate
 import Rule30.CompassGrowthCounterCompareGuard
+import Rule30.DoubleTapeCascadeTerminal
+import Rule30.DoubleLiveRoutePathsCausal
+import Rule30.TwoBarringtonMachine
+import Rule30.TwoFeedbackFiveProbe
+import Rule30.TwoReachTrim
 -- End noncyclic research
 
 import Rule30.Cascade

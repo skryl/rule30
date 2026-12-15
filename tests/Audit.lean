@@ -1512,6 +1512,81 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Compare.independent
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Compare.equivalent
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.trigger
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.silent
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.install
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.mount.eventually
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.mount.before
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.mount.after
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.mount.fires
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.mount.upper
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.mount.lower
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.mount.patch
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.mount.preserve
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.finish.bound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.terminal.eventually
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm.terminal.edit
+#print axioms Two.Paths.geometry
+#print axioms Two.Paths.encoded
+#print axioms Two.Paths.pulse
+#print axioms Two.Paths.bounded
+#print axioms Two.Paths.family
+#print axioms Two.Paths.compact_pulse
+#print axioms Two.Paths.critical
+#print axioms Two.Paths.reverse
+#print axioms Two.Feedback.Five.Held.next
+#print axioms Two.Feedback.Five.Live.execute
+#print axioms Two.Feedback.Five.Seal.transfer
+#print axioms Two.Feedback.Five.exterior
+#print axioms Two.Feedback.Five.pulseAt
+#print axioms Two.Feedback.Five.pulse
+#print axioms Two.Feedback.Five.eventually
+#print axioms Two.Feedback.Five.wire
+#print axioms Two.Feedback.Five.Live.reverse
+#print axioms Two.Feedback.Five.single
+#print axioms Two.Reach.endpoint
+#print axioms Two.Reach.correct
+#print axioms Two.Reach.size
+#print axioms Two.Reach.rank_size
+#print axioms Two.Barrington.Cycle.inverse
+#print axioms Two.Barrington.Cycle.commutator
+#print axioms Two.Barrington.test_ok
+#print axioms Two.Barrington.correct
+#print axioms Two.Barrington.cost
+#print axioms Two.Barrington.depth_cost
+#print axioms Two.Barrington.bounds
+#print axioms Two.Barrington.literal
+#print axioms Two.Barrington.result
+#print axioms Two.Barrington.count_eq
+#print axioms Two.Barrington.evaluate
+#print axioms Two.Barrington.pulse
+#print axioms Two.Barrington.eventually
+#print axioms Two.Barrington.fast
+#print axioms Two.Barrington.geometry
+#print axioms Two.Barrington.encoded
+#print axioms Two.Barrington.switch
+#print axioms Two.Barrington.leading
+#print axioms Two.Barrington.physical
+#print axioms Two.Barrington.Machine.input
+#print axioms Two.Barrington.Machine.pulse
+#print axioms Two.Barrington.Machine.bounded
+#print axioms Two.Barrington.Machine.complement
+#print axioms Two.Barrington.Machine.one_cell
+#print axioms Two.Barrington.Machine.query_bit
+#print axioms Two.Barrington.Machine.family
+#print axioms Two.Barrington.Machine.length_bound
+#print axioms Two.Barrington.Machine.resources
+}
+
+audit_batch {
+#print axioms Two.Feedback.Five.probe
+#print axioms Two.Reach.trim_spec
+#print axioms Two.Reach.trim_correct
+#print axioms Two.Reach.trim_size
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

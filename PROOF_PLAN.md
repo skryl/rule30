@@ -727,6 +727,13 @@ have fixed stationary alarms. The challenge is to obtain both
 properties for a universal program. A bounded moving strip provably
 cannot distinguish all inputs of the stored-program encoding.
 
+For a chosen finite horizon, [a five-state branching program](TWO_BARRINGTON.md)
+handles arbitrary tables under a single fixed detector at every tick.
+Each command takes 39 ticks and has one raw choice cell at launch.
+The proof uses a balanced graph reachability formula. Even with a
+quasipolynomial bound for fixed label count, each larger horizon
+still needs a new installation.
+
 A [serial update](TWO_SIX_ALERT.md) for any table now sends one
 physical decision to a four-site receiver and to every updated digit.
 It still needs external loading between instructions and observes a
