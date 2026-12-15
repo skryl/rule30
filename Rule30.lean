@@ -527,3 +527,5 @@ import Rule30.ForwardLoomAlternatingResult
 import Rule30.WatchHeadCanalPatch
 import Rule30.WatchHeadCanalParityWrite
 import Rule30.CompassBellCrestPadded
+import Rule30.SparseTagDirectBound
+import Rule30.CompassBellApertureSevenTrial

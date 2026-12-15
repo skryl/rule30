@@ -21993,3 +21993,66 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Padded.certificate
 #print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Padded.direct
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Reflect.routedRow
+#print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Reflect.direct
+#print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Reflect.directWalk
+#print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Reflect.directTime
+#print axioms HiddenTile.Difference.outside
+#print axioms HiddenTile.Difference.location
+#print axioms HiddenTile.Difference.westCut
+#print axioms HiddenTile.Difference.eastCut
+#print axioms HiddenTile.Difference.partition
+#print axioms SparseTag.single
+#print axioms SparseTag.direct
+#print axioms SparseTag.withBit
+#print axioms SparseTag.together
+#print axioms SparseTag.writeField
+#print axioms SparseTag.produce
+#print axioms SparseTag.weights
+#print axioms SparseTag.negativeCount
+#print axioms SparseTag.reports
+#print axioms SparseTag.firstReport
+#print axioms SparseTag.family
+#print axioms SparseTag.sizeCount
+#print axioms SparseTag.boundaryBound
+#print axioms SparseTag.sourceBound
+#print axioms SparseTag.patchBound
+#print axioms SparseTag.patchHard
+}
+
+audit_batch {
+#print axioms Watched.Control.Seven.left
+#print axioms Watched.Control.Seven.right
+#print axioms Watched.Control.Seven.edge
+#print axioms Watched.Control.Seven.center
+#print axioms Watched.Control.Seven.behind
+#print axioms Watched.Control.Seven.one
+#print axioms Watched.Control.Seven.gate
+#print axioms Watched.Control.Seven.pulse
+#print axioms Watched.Control.Seven.clipped
+#print axioms Watched.Control.Seven.sites
+#print axioms Watched.Control.Seven.Ready.low
+#print axioms Watched.Control.Seven.Ready.transition
+#print axioms Watched.Control.Seven.finish
+#print axioms Watched.Control.Seven.miss
+#print axioms Watched.Control.Seven.hit
+#print axioms Watched.Control.Seven.exact_alarm
+#print axioms Watched.Control.Seven.exact_time
+#print axioms Watched.Control.Seven.encoded
+#print axioms Watched.Control.Seven.header
+#print axioms Watched.Control.Seven.literal
+#print axioms Watched.Control.Seven.every
+#print axioms Watched.Control.Seven.revisit
+#print axioms Watched.Control.Seven.choice
+#print axioms Watched.Control.Seven.counted
+#print axioms Watched.Control.Seven.delayed
+#print axioms Watched.Control.Seven.sample
+#print axioms Watched.Control.Seven.noEarly
+#print axioms Watched.Control.Seven.delay
+#print axioms Watched.Control.Seven.change
+#print axioms Watched.Control.Seven.intervene
+#print axioms Watched.Control.Seven.diagnostic
+#print axioms Watched.Control.Seven.growth
+}

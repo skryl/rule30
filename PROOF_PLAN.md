@@ -60,6 +60,12 @@ tick 1,296 on an unmarked one-bit input. A cutoff fixes three short
 cases. The next goal is to qualify samples from the command itself
 and preserve the renewal for an unknown number of commands.
 
+[A seven-tick Bell receiver](COMPASS_BELL_SEVEN.md) listens to
+three cells of a growing word. Each rejected request restores the
+entrance, with no extra prepared material consumed by the receiver.
+A 19-bit example waits through 527 rejections. Find a cyclic
+program whose live commands supply exactly those three inputs.
+
 **Transmission without a time limit.** [Canal](WATCH_HEAD_CANAL.md)
 sends a generated Queue write through any number n of identical
 relays. The pair at sites 0 and 1 first reads 01 at tick 1,142+129n.
@@ -169,6 +175,10 @@ pulse and too many produce a delayed contact. An exact tie pins a
 stripe across the detector forever. Duplicating each bit and setting
 the threshold to the original length tests for unequal populations.
 The length still determines a deadline for every possible report.
+On [two literal fields](SPARSE_TAG.md#one-packet-per-free-bit) of
+length n, use a single 8,280-cell packet per free bit. Even a
+length-specific scanner reading the entire installed patch once
+needs at least n+1 states. The same bound holds on the source.
 
 [Five-state programs](COMPASS_BELL_FIVE.md) implement any finite
 Boolean formula with a stationary alarm, using a register and a

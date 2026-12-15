@@ -129,13 +129,19 @@ def replay(word, backend="auto", *, compact=False):
     return Trace(engine, (m, n), waves, mark, first, through)
 
 
-def packets(bits, backend="auto", *, literal=False):
-    """Use one fixed packet per ordered pair, with no precomputed lengths."""
-    from hidden_tile_balance import replay as test_packets
+def packets(bits, backend="auto", *, literal=False, direct=False):
+    """Use a packet per ordered pair, or two consecutive packets per sign."""
+    if direct:
+        from hidden_tile_difference import replay as test_packets
+    else:
+        from hidden_tile_balance import replay as test_packets
 
     word = bits if literal else walk(bits)
     signs = route(word) if literal else bits
-    engine, result = test_packets(signs, backend=backend, unequal=True)
+    if direct:
+        engine, result = test_packets(signs, backend=backend)
+    else:
+        engine, result = test_packets(signs, backend=backend, unequal=True)
     mark, _ = source(word)
     if (mark is None) != (not result.hits):
         raise AssertionError((word, mark, result))
@@ -148,11 +154,12 @@ def main():
     parser.add_argument("--literal", action="store_true", help="use the raw tag tape instead")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--packets", action="store_true", help="use the quadratic packet encoder")
+    mode.add_argument("--direct", action="store_true", help="use a pair of adjacent blocks per sign")
     mode.add_argument("--compact", action="store_true", help="drop common time padding")
     parser.add_argument("--backend", choices=("auto", "python", "scalar", "avx2", "avx512"), default="auto")
     args = parser.parse_args()
-    if args.packets:
-        engine, mark, result = packets(args.bits, args.backend, literal=args.literal)
+    if args.packets or args.direct:
+        engine, mark, result = packets(args.bits, args.backend, literal=args.literal, direct=args.direct)
         print("mark", mark)
         print(engine, result)
         return

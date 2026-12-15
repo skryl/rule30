@@ -132,3 +132,55 @@ silent. The [tests](tests/test_sparse_tag.py) include all raw
 inputs through length 14 and all sequences of up to five tokens
 in each of fourteen starting phases. The standard [cross-check](tests/crosscheck.py)
 compares the complete packet order against Lean.
+
+## One packet per free bit
+
+[Direct](Rule30/SparseTagDirect.lean) gives a smaller installation
+for a family of tapes from this same program. Write two arbitrary
+bit strings x and y as 14-command blocks. Only slot 7 of a block
+varies. All other slots are zero. Between the fields put a block
+with its one in slot 1, and finish with a block with its one in
+slot 10. After one generation the tape reads
+
+    U^a D U^b E
+
+where a and b are the respective numbers of ones. A mark will
+occur exactly if a differs from b. The initial pass cannot mark.
+
+Give [the direct comparator](HIDDEN_TILE_DIFFERENCE.md) the bits
+of x, then the complements of the bits of y. Set the threshold to
+the length of y. That takes one 8,280-cell packet per free bit.
+No count or pairwise XOR is prepared. The detector tests
+`010101101` at sites −11 through −3 every tick. Let N = |x|+|y|.
+
+| Source | First report |
+| --- | --- |
+| a < b | 1224 + 7140N + 1326(a + \|y\| − b) |
+| a = b | Never |
+| a > b | 1274 + 7140N + 1326\|y\| |
+
+For x = 010 and y = 00, the first marked read is command 115,
+numbering from zero. The first stationary report is at 39,626.
+Change y to 01 and the alarm stays silent forever.
+
+[Lean also proves](Rule30/SparseTagDirectBound.lean) that if
+both fields have length n, a one-pass deterministic scanner needs
+at least n+1 states, even if it is designed for that n. This holds
+both on the literal tape and on the installed finite patch. On
+the patch, [cut between the two sets of packets](Rule30/HiddenTileDifferenceSplit.lean).
+The west part depends on y and the common length, the east part
+on x and that length. Two different counts in y cannot leave the
+scanner in the same state. Choosing x to match just one of them
+would then give the same answer for different outcomes.
+
+~~~sh
+make orbit_fast hidden_tile_pin
+python3 sparse_tag_direct.py 010 00
+python3 sparse_tag_direct.py 010 01
+lake build Rule30.SparseTagDirectBound
+~~~
+
+On arbitrary closed records `X E`, where X is any string of U and
+D, the same nine-cell test works after routing one sign per token
+and an extra starting sign. The quadratic installation above still
+handles unstructured input with multiple records or incomplete blocks.

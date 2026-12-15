@@ -64,6 +64,15 @@ class TestBellReflect(TestCase):
             _, mark, data = packets(bits, literal=literal)
             self.assertEqual(bool(data.hits), mark is not None)
 
+    @skipUnless(PIN.is_file(), "build hidden_tile_pin for direct packet comparisons")
+    def test_direct(self):
+        for steps, first in (("", None), ("00", 29784), ("01", None), ("11", 32486)):
+            _, _, result = packets(steps, direct=True)
+            self.assertEqual(result.first, first)
+        for record in ("000001", "010001", "010101"):
+            _, mark, result = packets(record, literal=True, direct=True)
+            self.assertEqual(result.first is None, mark is None)
+
     def test_reject(self):
         for invalid in ("", "001", "000000", "000001000001", "001001", "a00001", "0000010"):
             with self.assertRaises(ValueError):
