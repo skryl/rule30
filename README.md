@@ -19,6 +19,21 @@ writes a permanent stop symbol on the simulated tape. A separate
 at one fixed cell. The [open problem](guide/universality.md) is to
 get an unmistakable signal for arbitrary programs.
 
+**One receiver, two outcomes.** In a [two-command Queue](WATCH_HEAD_CYCLE.md),
+input `1` generates the first marked one at tick 305. A fixed pair
+reports at 2,140. Input `10` keeps rewriting forever and never reports.
+The proof covers all seven tapes through length two. A separate
+[guard](WATCH_HEAD_SIEVE_DRIVEN.md) rejects four early contacts.
+[Flare](COMPASS_QUEUE_FLARE_PREFIX.md) handles any number of initial
+zeros with a delay prepared from the input length.
+
+Two more stationary alarms cover inputs of unbounded length.
+[Aperture](COMPASS_BELL_APERTURE.md) reports at a time determined by
+the first generated mark. [Loom](FORWARD_LOOM_LATCH.md) stays silent
+even on a family whose tape doubles forever. Each handles a particular
+decidable program. For arbitrary programs [Crest](COMPASS_BELL_CREST.md)
+still needs an external reader with unbounded memory.
+
 ## Reading guide
 
 The [whitepaper](https://rule30.computer/rule30-computer.pdf) opens with

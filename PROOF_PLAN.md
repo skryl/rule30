@@ -26,11 +26,78 @@ pair, a temporary scout and a timing walker identify the three-tick
 readings that matter. All these readers use unbounded positions and
 communication across arbitrary distances. None changes the cells.
 
+**Bell without a launch schedule.** [Crest](COMPASS_BELL_CREST.md)
+follows the actual rows in order and tests a stationary pair during
+each candidate opening. It covers all tables via Drain. Its external
+addresses, saved records and test durations can grow without bound.
+In one example the same moving row appears at both a genuine pulse
+and a false one. A later address must be selected by the physics.
+
 **An alarm without a prepared capture time.** [Sentry](WATCH_HEAD_SENTRY.md)
 waits through 861 cycles and distinguishes a generated one from
 permanent silence with a fixed pair. Its proof covers a copy program
 on two one-bit inputs. Extend this recognition to a universal table
 and every finite input, including arbitrarily late first marks.
+
+A [second guard](WATCH_HEAD_SIEVE.md) on this copy layout now rejects
+the first positive contact, rearms and reports at tick 24,676. The
+negative case produces a similar pulse and stays silent forever.
+
+**First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
+supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
+first phase. The fixed pair at 0 and 1 recognizes every tape through
+length two. Changing the generated one on input 1 suppresses the
+alarm. For 10 a prior write can control the alarm, but the later marked
+site cannot reach it before it fires.
+
+**A productive unmarked orbit.** A [second program](WATCH_HEAD_CYCLE.md)
+with instructions 10 and 00 generates the first mark on tape 1.
+The same receiver remains silent while tape 10 cycles and rewrites
+forever. Inverting the head at the first mark suppresses every
+positive in the seven-tape family. The quiet receiver seals early.
+Next require an unbounded series of genuine misses after which a
+mark can still reach the detector.
+
+A [recurring guard](WATCH_HEAD_SIEVE_DRIVEN.md) rejects four contacts
+before accepting a generated mark. Its abstract proof allows any
+number of returns subject to local prefix conditions. Prove these
+conditions on all physical histories of a universal program.
+A [hidden tile](HIDDEN_TILE.md) also qualifies a launch by a stored
+bit over arbitrary distances. Its lower receiver is calibrated to
+the distance. Seek qualification without knowing the contact time.
+
+**Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
+recognizes the two-command program on the empty input and on every tape
+of zeros followed by a single bit. When the number t of leading zeros
+is even, a final one produces the first genuine mark at tick t+196.
+Flipping that physical write delays the report by 1,727 ticks. The
+initial layout depends on t. Replace this prepared delay with a
+sequence of tests that survives earlier writes.
+
+**A generated mark after writes.** [Relay](COMPASS_QUEUE_FLARE_RELAY.md)
+allows an unbounded number of appends before a generated first mark.
+An equal-length negative keeps writing forever without reporting.
+The initial prefix is built backwards using its length. The three
+bits transferred to the Queue come from the ends of the input. The
+test still needs a way to qualify the next launch when the history
+cannot be inferred from the layout.
+
+**A local Bell signal.** [Station](COMPASS_BELL_CREST_STATION.md)
+distinguishes two inputs with one varying site. A generated mark
+controls a stationary pair after 15 earlier raw pulses. Inverting
+a single cell at the mark reverses the answer in both directions.
+The state decoder uses a common external schedule for these bounded
+tapes. The physical pair needs no timetable. Extend to a family with
+unboundedly many possible first-mark times.
+
+**Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
+reports the first generated mark of a five-command family at exactly
+six times its source step plus one. A [Loom circuit](FORWARD_LOOM_LATCH.md)
+decides the marked language of a different three-command program on
+all tapes, including a family that grows forever without marking.
+Both reduce to finite tests of input positions. To extend these results,
+make the next qualified test depend on the current tape through
+arbitrarily many rounds of writing and reading.
 
 **A halt routine.** [Drain](DRAIN.md) compiles any marked table into
 one that presents a unique final one and empties exactly on a source

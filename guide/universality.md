@@ -24,6 +24,19 @@ length of each row are unbounded. Another [reader](../FORWARD_LOOM.md)
 sends three signals along physical pulses and sets one external
 bit at each activated relay.
 
+[Crest](../COMPASS_BELL_CREST.md) now follows Bell without a list of
+command times. Its external reader saves a snapshot and chooses the
+next pair of cells. In two special cases we can remove the reader.
+[Aperture](../COMPASS_BELL_APERTURE.md) recognizes a generated first
+mark at a fixed triple of cells. [Loom](../FORWARD_LOOM_LATCH.md) uses
+a finite chain of gates followed by a single-cell alarm. Both exploit
+decidable properties of particular programs.
+
+A [Flare receiver](../COMPASS_QUEUE_FLARE_PREFIX.md) handles any number
+of leading zero commands before the final input bit. Its fixed detector
+checks every tick. The installation depends on the prefix length, and
+all those leading commands consume a zero without writing anything.
+
 **Why is halting still open?** One Queue reader can check every tick
 after setup. It reports an empty tape when a timing walker is at
 the origin and the front cells differ from `01`. The walker and
@@ -47,6 +60,31 @@ program. It tests a fixed pair on every tick. The one input produces
 a signal at tick 25,310 after 861 receiver cycles. The zero input
 stays silent forever. The generalization to arbitrary source runs
 is open.
+
+**Can a generated one cause the first alarm?** With two different
+instructions and a [four-tick clock](../COMPASS_QUEUE_FAST.md), the
+first command can be unmarked and write the first marked symbol.
+[One stationary pair](../WATCH_HEAD_FIRST.md) works on every tape up
+to length two. A single-site test at the first write on input 1 changes
+the answer. On input 10 the later marked site falls outside the
+alarm’s light cone. An earlier generated bit controls the answer.
+
+**Can it stay quiet on a live loop?** With [instructions 10 and 00](../WATCH_HEAD_CYCLE.md),
+tape 1 generates the first mark and reports at 2,140. On tape 10
+the system alternates between 10 and 010 forever. The same detector
+stays silent. This receiver locks into silence by 3,330, which rules
+out using that state to wait for a much later positive. A different
+[guard](../WATCH_HEAD_SIEVE_DRIVEN.md) already rejects four early
+contacts before accepting a generated mark on a short tape.
+
+**How far can a program run before its first mark?** A
+[three-slot Relay](../COMPASS_QUEUE_FLARE_RELAY.md) permits arbitrarily
+many earlier appends, with an equal-length control that continues
+writing silently. The initial layout uses the prefix length.
+On [Bell Station](../COMPASS_BELL_CREST_STATION.md), the same physical
+cell controls the outcome in either direction on two tapes. The
+positive always first marks at tick 396. The missing case is a
+detector that works on unrestricted computations.
 
 **Can a single row tell us which pulses count?** [Seal](../COMPASS_SEAL.md)
 reads the two absolute edge positions and a single cell. The edges
