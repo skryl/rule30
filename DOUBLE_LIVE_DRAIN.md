@@ -58,14 +58,45 @@ layout and can continue for another k loops. The next Y tests at those
 loop entries are opposite by `changed_test`. The read times are
 128+128k and 256+128k from launch. The two paths consume different
 portions of a common Y stream. They do not rewrite that stream at equal
-absolute time. The construction has no increment instruction and gives
-a decidable program family.
+absolute time. This first program uses decrements only.
+
+## Complete state recovery
+
+`Drain.unique` proves that a row at an instruction boundary determines
+exactly one configuration. `Drain.decode` reads the PC and both counters
+from packed finite cones. A known start of the alternating western tail
+gives the search bound. In particular, if the tail starts at −2u with a
+high cell, it forces site 0 high permanently after at most 9u ticks.
+The decoder needs no initial configuration or elapsed time.
+
+## Repeated increments
+
+`Rule30.Two.Bounce` adds a seventh instruction. The zero exit of
+`test` now increments X before returning to `loop`. Site 2 distinguishes
+that increment from a halt. Physical control and every operand are
+still read directly from the row.
+
+The X lane appends y+1 fixed copies of `010` after the x copies of
+`10`, inserting a leading blank before each bit to put the X pulse
+in the second slot. The Y lane stays unchanged. At X=0 the first
+`010` spends a single frame and leaves `10`, exactly a new X unit.
+The next positive X test consumes that unit in two frames.
+`Bounce.credit`, `Bounce.debit` and `Bounce.cycles` prove that from
+(0,j+3k) the program returns to (0,j) on the same layout after 384k
+ticks, executing k increments and k positive X decrements.
+
+The stationary alarm still has just one candidate tick, 128y+123.
+Below 2x it fires for even y. From 2x onward it fires exactly when
+(y−2x) mod 3 is one. The recharging program uses a finite supply of
+blocks and has a decidable halting set. The single-site reprogramming
+result above pertains to the original drain layout.
 
 ## Verification
 
 ```sh
-lake build Rule30.DoubleLiveRouteDrain
+lake build Rule30.DoubleLiveRouteDrainRead Rule30.DoubleLiveRouteBounce
 python3 -m unittest discover -s tests -p test_double_live_drain.py
+python3 -m unittest discover -s tests -p test_double_live_bounce.py
 ```
 
 `double_live_drain.py` reads the instruction and its operand directly

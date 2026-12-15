@@ -93,3 +93,46 @@ tap goes high within 64 ticks of **any** time even for an infinite
 loop. A genuine universality proof still needs the physical system
 to enforce which transitions count, together with a fixed detector
 that is silent at all intervening times.
+
+## Chronological reader
+
+[TwoRayOnline](Rule30/TwoRayOnline.lean) gives a different clock for
+the same tables, initial phases, selector and data format. This reader
+never returns to an earlier time. It has a finite header for the fixed
+table and keeps a live bit for each lane. It requires unbounded clocks
+and addresses. All its operations are on read-only measurements.
+
+```
+python two_ray_stream.py 2 1
+python -m unittest discover -s tests -p 'test_two_ray*.py'
+```
+
+The sample reaches exactly the same seven configurations with 709
+measurements, ending at tick 284385341. Only the fixed header uses known
+distances. The test for the growing program blocks all lookups beyond
+its header. Earlier-row accesses raise an error in the replay backend.
+
+**Find the next position.** To discover carry ray *i*+2, begin one cell
+left of the last known ray in the moving frame. Compare that site twice
+with a separation of 4·2^*i* ticks. Equality advances the search by
+one cell, with 16·2^*i* ticks from one trial start to the next.
+The first difference is exactly the new ray. This works at any starting
+time by [the rightmost-difference proof](Rule30/TwoRayHunt.lean).
+Five consecutive distances suffice to select the previous, current
+or following slot of a lane.
+
+**Read the original operand again.** At the end of this search the
+time since the instruction began is a multiple of 16·2^*i*. The bits
+through index *i*+2 have all returned to their original values. Read
+the one needed for this slot. The previous bit of the same lane keeps
+the output zero once a terminator has been seen. The first two beads
+per lane are available in the finite header. See
+[TwoRayStream](Rule30/TwoRayStream.lean) for the actual operations.
+
+**Test the candidate.** Start the trial clock one tick behind the
+reference clock. On a mismatch at bit *i* increase this gap by 2^*i*.
+The gap stays smaller than the time to the next address search.
+The checked prefix remains intact, and the first jointly exhausted
+pair ends the data scan. The following trial starts the next
+instruction. `Hunt.trajectory` proves all step counts. The earlier
+alias obstruction still applies to every unqualified halt reading.

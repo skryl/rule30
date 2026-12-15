@@ -39,6 +39,13 @@ import Rule30.DoubleTapeTrigger
 import Rule30.DoubleLiveRouteDrainRead
 import Rule30.DoubleRelayCarry
 import Rule30.TwoFeedbackInput
+import Rule30.TwoRayOnline
+import Rule30.DoubleTapeDigits
+import Rule30.DoubleLiveRouteBounce
+import Rule30.DoubleLiveCycleRead
+import Rule30.DoubleLiveCycleFast
+import Rule30.TwoFeedbackSimulation
+import Rule30.CompassGrowthCounterScaleOne
 -- End noncyclic research
 
 import Rule30.Cascade
