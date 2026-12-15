@@ -32,6 +32,7 @@ import {tagqueue} from "./tag-queue.mjs";
 import {bell} from "./bell.mjs";
 import {siren,stopcell} from "./stop-signals.mjs";
 import {canal,rearm,queueNor,growth} from "./halt-lines.mjs";
+import {priority,copy,approach,collide} from "./halt-live.mjs";
 import {sparse} from "./halt-packets.mjs";
 import {queueTwin,queueSwitch,shutter,bellRelay,batch} from "./halt-lab.mjs";
 import {sentry,sieve,aperture,bellStation} from "./halt.mjs";
@@ -52,6 +53,13 @@ export const controllerModes={
   stopcell:["Listen at one cell","0","Site 183",0],
   siren:["A reserved halt flag","0110","Output",0],
   bell:["One tick to mark a halt","1","Tape",0],
+  qpriority:["Which head wins?","3/001","Relays / tape",0],
+  qcommon:["Change a live head","3/001","Relays / tape",0],
+  qcopy:["What caused the report?","100","Queue tape",0],
+  bdot:["A one-cell delay","3/0","Distance / bit",0],
+  bedge:["A travelling disturbance","8","Periods",0],
+  bcollide:["Two signals collide","0/11","Distance / bits",0],
+  bcut:["Close the gate for XOR","0/11","Distance / bits",0],
   qcanal:["A packet through relays","3/1","Relays / tape",0],
   qnor:["Two cells accept a head","100110101","Queue tape",0],
   qrearm:["A clock can fire too often","1","Tape",0],
@@ -180,6 +188,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  qpriority:priority,qcommon:priority,qcopy:copy,bdot:approach,bedge:approach,bcollide:collide,bcut:collide,
   qcanal:canal,qnor:queueNor,qrearm:rearm,bgrow:growth,sparse,
   qtwin:queueTwin,qswitch:queueSwitch,shutter,brelay:bellRelay,batch,
   qcycle:sentry,qfirst:sentry,qsieve:sieve,aperture,bstation:bellStation,
@@ -208,4 +217,4 @@ export const controllerBuilders={
   quick:periodic,gate8:periodic,chain8:periodic,beacon:choice,
   front,live,twin,target,supply:target,mini:target
 };
-export const controllerEdits=["qcanal","qnor","qrearm","qtwin","qswitch","brelay","qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];
+export const controllerEdits=["qpriority","qcommon","qcopy","bdot","bcollide","bcut","qcanal","qnor","qrearm","qtwin","qswitch","brelay","qcycle","qfirst","qsieve","bstation","aperture","qcontact","walk","slots","reclaim","threegate","equity","sweepread","tritloop","renew","balances","gray","writeback","shuttle","ribbon","mxloop","cascade","quadpair","quadrecall","quadlag","vault","speednand","sampler","journey","duetgates","duetloop","duetwatch","gatepair","writegate","scanraw","fourpass","twopass","rate","rhythm","stagger","eqcounter","port","borrow","addressed","far","quarter","marked","outpost","remotegate","returnline","counted","remote","quad","radial","pace","switch","contact","counterflip","drive","bankflip","compose","outputs","recall","quick","live","twin","target","supply","mini"];

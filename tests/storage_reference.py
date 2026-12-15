@@ -89,6 +89,24 @@ def expected(mode, word, state):
     if mode == "aperture":
         from compass_bell_aperture import encode
         return encode(word)
+    if mode in ("qpriority", "qcommon", "qcopy"):
+        from watch_head_canal_priority import install
+        from watch_head_canal_common import install as common
+        if mode == "qcopy":
+            return install(428, word)
+        n, tape = word.split("/")
+        return (common if mode == "qcommon" else install)(int(n), tape)
+    if mode == "bdot":
+        from compass_bell_aperture_seven_dot import dot
+        n, bit = word.split("/")
+        return dot(int(n), bit == "1")
+    if mode == "bedge":
+        from compass_bell_aperture_seven_edge import pulse
+        return pulse(int(word))
+    if mode in ("bcollide", "bcut"):
+        from compass_bell_aperture_seven_socket import encode
+        n, bits = word.split("/")
+        return encode(int(n), *map(int, bits), raw=mode == "bcollide")
     if mode == "qcanal":
         from watch_head_canal import install
         n, tape = word.split("/")

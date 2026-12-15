@@ -37,7 +37,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,373);
+  assert.equal(titles.size,395);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -836,6 +836,51 @@ import {controllerModes} from "../docs/controller-engine.mjs";
   assert.deepEqual([b.events.at(-1).value,c.events.at(-1).value],["0","1"]);
   assert.throws(()=>storageRun(null,{mode:"bell",word:"01"}));
   assert.throws(()=>storageRun(null,{mode:"qcontact",word:"-"}));
+  for(const k of [0,3,13,20])for(const w of ["000","001","100","101"]){
+    const word=k+"/"+w;
+    for(const flip of [false,true]){
+      const s=replayStorage({mode:"qpriority",word,flip});
+      const a=w[0]==="1",b=w[2]==="1";
+      assert.equal(s.signal.first,a?297+129*k:b&&!flip?583+129*k:null);
+      assert.equal(s.signal.pin,w[2]);
+      if(!a){
+        const c=replayStorage({mode:"qcommon",word,flip});
+        assert.equal(c.signal.first,b!==flip?505+129*k:null);
+        assert.equal(c.signal.pin,String(1-Number(w[2])));
+      }
+    }
+  }
+  for(const word of ["000","001","100","101"]){
+    const s=replayStorage({mode:"qcopy",word});
+    assert.equal(s.signal.first,word==="000"?null:word==="001"?55795:55509);
+    if(word[0]==="1"){
+      const d=replayStorage({mode:"qcopy",word,flip:true});
+      assert.equal(d.signal.first,s.signal.first);
+      assert.notEqual(d.events.at(-2).value,s.events.at(-2).value);
+    }
+  }
+  for(const n of [0,1,3,20])for(const v of [0,1])for(const flip of [false,true]){
+    const s=replayStorage({mode:"bdot",word:n+"/"+v,flip});
+    const active=v===Number(flip);
+    assert.equal(s.signal.first,active?1421+70*n:null);
+    assert.equal(s.signal.vetoes,203+10*n-Number(active));
+  }
+  for(const n of [1,8,31]){
+    const s=replayStorage({mode:"bedge",word:String(n)});
+    assert.equal(s.signal.first,70*n);
+    assert.equal(s.signal.vetoes,10*n-1);
+  }
+  for(const mode of ["bcollide","bcut"])for(const pair of ["00","01","10","11"]){
+    for(const flip of [false,true]){
+      const s=replayStorage({mode,word:"0/"+pair,flip});
+      const a=Number(pair[0]),b=Number(pair[1])^Number(flip);
+      assert.equal(s.signal.first,a?(b?(mode==="bcut"?null:3549):1771):(b?1911:null));
+    }
+  }
+  for(const [mode,word] of [["qpriority","3/111"],["qcommon","1/100"],["qcopy","11"],
+    ["bdot","7"],["bedge","0"],["bcut","3/111"],["bcollide","50/01"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
+
   for(const [word,arrivals] of [["0/1",[1142]],["3/1",[1142,1271,1400,1529]],["20/1",Array.from({length:21},(_,i)=>1142+129*i)],["3/0",[]],["3/-",[]]]){
     const s=replayStorage({mode:"qcanal",word});
     assert.deepEqual(s.signal.arrivals,arrivals);

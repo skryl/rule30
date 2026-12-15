@@ -32,6 +32,7 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
+  "Queue and Bell signals":["qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut"],
   "Stationary halt tests":["qcanal","qnor","qrearm","bgrow","sparse","qtwin","brelay","qswitch","batch","shutter","qcycle","qfirst","qsieve","bstation","aperture"],
   "Cyclic tag systems":["siren","bell","qcontact","tagqueue","tagmark"],
   "Allocation and width":["tide","walk","slots","reclaim"],

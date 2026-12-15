@@ -8,6 +8,31 @@ The nearby visits in the browser let you inspect individual gates. The
 proofs of simultaneous sweeps and archive checkpoints use much longer
 waits. For example, the first archive interval exceeds 2<sup>36000</sup> ticks.
 
+## What triggers a fixed alarm?
+
+| Run the experiment | What to try | Proof |
+| --- | --- | --- |
+| [First of two heads](https://rule30.computer/#circuits?demo=growth&mode=qpriority&t=54) | Flip the later tap. On `001` the report disappears. On `101` the earlier mark still wins. | [Construction](../WATCH_HEAD_CANAL_PRIORITY.md) |
+| [Shared clock](https://rule30.computer/#circuits?demo=growth&mode=qcommon&t=54) | Reverse the third head after two ordinary commands. Watch the same two detector cells. | [Construction](../WATCH_HEAD_CANAL_COMMON.md) |
+| [Read after a write](https://rule30.computer/#circuits?demo=growth&mode=qcopy&t=6578) | Flip the generated bit. The read changes, yet the packet still arrives at tick 55,509. The earlier decision caused it. | [Construction](../WATCH_HEAD_CANAL_COPY.md) |
+| [One changed cell](https://rule30.computer/#circuits?demo=growth&mode=bdot&t=1630) | See 232 vetoes before the last request succeeds. Remove the disturbance and the vetoes continue forever. | [Construction](../COMPASS_BELL_SEVEN_DOT.md) |
+| [Travelling patch](https://rule30.computer/#circuits?demo=growth&mode=bedge&t=280) | Follow the front through eight periods. It moves fifteen cells west every seventy ticks. | [Construction](../COMPASS_BELL_SEVEN_EDGE.md) |
+| [Two disturbances](https://rule30.computer/#circuits?demo=growth&mode=bcollide&t=3549) | Two signals together arrive later than either would alone. | [Construction](../COMPASS_BELL_SEVEN_SOCKET.md) |
+| [Physical XOR](https://rule30.computer/#circuits?demo=growth&mode=bcut&t=1912) | A scheduled closing stripe admits both single arrivals and blocks the late one. | [Construction](../COMPASS_BELL_SEVEN_SOCKET.md) |
+
+| Try an experiment | Watch for |
+| --- | --- |
+| [Queue relays](https://rule30.computer/#circuits?demo=growth&mode=qcanal&t=1529) | A new bit controls a packet. Each relay adds 129 ticks. |
+| [Two-input guard](https://rule30.computer/#circuits?demo=growth&mode=qnor&t=1800) | Two low inputs release a signal after earlier writes. |
+| [False alarm](https://rule30.computer/#circuits?demo=growth&mode=qrearm&word=0&t=1296) | A periodic receiver fires even though the source tape emptied. |
+| [Bell growth](https://rule30.computer/#circuits?demo=growth&mode=bgrow&t=4301) | A generated head at command 28 triggers a second alarm 29 ticks later. |
+| [14-phase loop](https://rule30.computer/#circuits?demo=growth&mode=sparse&word=01000000001000&t=156129) | The source keeps rewriting and the detector stays silent forever. |
+| [Queue Twin](https://rule30.computer/#circuits?demo=growth&mode=qtwin&t=1560) | Either of two surviving letters can cause a fresh write. |
+| [Queue Switch](https://rule30.computer/#circuits?demo=growth&mode=qswitch&t=12) | One changed tap reverses the verdict on a separate copy. |
+| [Crest Relay](https://rule30.computer/#circuits?demo=growth&mode=brelay&t=2024) | Site 12 shows the inverted head 18 ticks before the fixed report. |
+| [Compare records](https://rule30.computer/#circuits?demo=growth&mode=batch&t=14896) | Two matching ones reset the register before a later mismatch. |
+| [Race two counters](https://rule30.computer/#circuits?demo=growth&mode=shutter&t=886) | Site zero goes high on both branches. The third reading distinguishes them. |
+
 ## From a stored value to a new decision
 
 | Experiment | What to watch | Proof |

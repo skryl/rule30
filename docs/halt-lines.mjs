@@ -7,7 +7,7 @@ import {check} from "./readback.mjs";
 import {age,little,changes,lesson,taps,scan} from "./halt.mjs";
 import {advance,phase,west,undo} from "./halt-lab.mjs";
 
-function columns(bits,a,b,count){
+export function columns(bits,a,b,count){
   let s="";
   for(let i=0;i<count;i++){
     s+=a&1;
