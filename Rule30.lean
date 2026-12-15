@@ -1117,3 +1117,6 @@ import Rule30.ForwardLoomFoldSimulation
 import Rule30.CompassBellCrestTempoFieldCarryRecurTagClock
 import Rule30.WatchHeadCanalFerryShield
 import Rule30.QuickStopChordResult
+import Rule30.QuickStopQueueResult
+import Rule30.ForwardLoomSpoolSimulation
+import Rule30.CompassBellApertureSevenSoundFamily
