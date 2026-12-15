@@ -1,7 +1,7 @@
 import unittest
 from collections import Counter
 
-from quick_stop_free import (ARMED, FAST, LATE, SEED, SLOW, choose, install,
+from quick_stop_free import (ARMED, FAST, LATE, SEED, SLOW, choose, encode, install,
                              operands, raw, replay, validate, verify)
 
 
@@ -18,6 +18,15 @@ class FreeClock(unittest.TestCase):
         self.assertEqual((len(x.left), x.start, x.right), (143, -4, "0"))
         self.assertTrue(all(x[i] == y[i] for i in range(-300, 21)))
         self.assertEqual(sum(x[i+1] << i for i in range(35)), LATE)
+
+    def test_perturbations(self):
+        zero = encode("")
+        for word in ("0", "10001", "0011000", "1"*90):
+            x = encode(word)
+            changes = [i for i in range(-100, 150) if x[i] != zero[i]]
+            self.assertEqual(changes, [21+j for j, b in enumerate(word) if b == "1"])
+        self.assertEqual(list(operands(raw(encode("0"*32), 80)[1])), [42, 79]*40)
+        self.assertEqual(verify(*raw(encode("01"), 8)).stop, 43)
 
     def test_late(self):
         r = replay()

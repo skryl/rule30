@@ -31,6 +31,14 @@ def install(z=LATE, tail="0"):
     return Row(PRELUDE[::-1] + f"{z:020b}"[::-1], 1-len(PRELUDE), TAIL, tail)
 
 
+def encode(bits):
+    """One initial inversion at site 21+j for each high input j."""
+    if any(b not in "01" for b in bits):
+        raise ValueError("expected binary input")
+    z = SEED ^ (int(bits[::-1] or "0", 2) << 20)
+    return Row(PRELUDE[::-1]+format(z, f"0{35+len(bits)}b")[::-1], 1-len(PRELUDE), TAIL)
+
+
 def _table(words, widths):
     yield widths[0], words, None
     w = widths[0]

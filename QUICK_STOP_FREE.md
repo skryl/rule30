@@ -16,7 +16,7 @@ a disagreement eleven ticks apart**. A shifted version of the original
 rhythm cannot resume. Any eventual positive period must be a multiple
 of eleven and at least 22. Other long-term behavior remains possible.
 
-The [Lean entry point](Rule30/QuickStopFreeVeto.lean) uses the namespace
+The [Lean entry point](Rule30/QuickStopFreeCode.lean) uses the namespace
 `Rule30.Quick.Stop.Free`. The [replay](quick_stop_free.py) checks the
 finite tables and reads the ordinary Rule 30 light cone.
 
@@ -103,6 +103,15 @@ finite checks allow both possibilities for the first free cell at
 every ordinary step, using the [receiver](Rule30/QuickStopFreeTable.lean)
 and [sender](Rule30/QuickStopFreePortTable.lean) tables.
 
+## A finite input format
+
+The optional `Port.code` encoding begins with the permanent negative.
+For every input bit j that is high, invert the initial cell at site
+21+j. These are changes at initialization only. The empty input and
+any all-zero input preserve the infinite negative. The encoding covers
+every primed row that eventually agrees with the blank right tail.
+Python `encode(bits)` uses the same low-site-first convention.
+
 ## Scope and proof guide
 
 The tests can continue indefinitely. There is no assumed upper
@@ -119,6 +128,7 @@ unrestricted cyclic-tag halting.
 | `Armed.irreversible`, `Armed.lower` | 45-sample bound and restriction on all eventual periods |
 | `Port.Primed.reset`, `Port.Primed.flight`, `Port.Primed.exact` | Every seven-bit trial and its exact delay |
 | `Port.late_first`, `Port.late_break`, `Port.veto` | Trial 123, break at 1,385 and the all-time veto |
+| `Port.encoded`, `Port.literal`, `Port.finite`, `Port.capture` | Fixed exteriors, one-cell input bits, finite coverage and empty-input silence |
 | `Port.alternating`, `Port.Neutral.history`, `Port.neutral_lag` | Infinite negative orbit and causal inversion at every trial |
 
 ```sh
@@ -128,5 +138,5 @@ python3 quick_stop_free.py --edit 123
 python3 quick_stop_free.py --neutral
 python3 quick_stop_free.py --neutral --edit 122
 python3 -m unittest discover -s tests -p test_quick_stop_free.py
-lake build Rule30.QuickStopFreeVeto
+lake build Rule30.QuickStopFreeCode
 ```
