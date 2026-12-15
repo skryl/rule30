@@ -416,3 +416,4 @@ import Rule30.CompassBellSyncVisit
 import Rule30.ForwardLocal
 import Rule30.TransitSingleWindow
 import Rule30.Quad.GliderEchoCausal
+import Rule30.CompassCaliperContact
