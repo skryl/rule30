@@ -120,6 +120,12 @@ def expected(mode, word, state):
         initial = int(q.header[::-1], 2) << 512
         raw = evolve(initial, q.P*launch(0, word)+1)
         return Row(f"{raw:0{512+len(q.header)}b}"[::-1], -512)
+    if mode == "qbinary":
+        from quick_stop_binary import encode
+        return encode(word.split("/")[0].replace("-", ""))
+    if mode == "qfour":
+        from quick_stop_four import encode
+        return encode(word.split("/")[0].replace("-", ""))
     if mode == "qtrigger":
         from quick_stop_queue import encode
         return encode(word.split("/")[0].replace("-", ""))

@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),18);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,294);
+    assert.equal(count,296);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -112,7 +112,7 @@ async function run() {
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),213);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),215);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -472,7 +472,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),213);
+    assert.equal(await page.locator("#c-mode option").count(),215);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -500,6 +500,17 @@ async function run() {
     await setTick(1671969);await at("#c-action","A real marked one");
     await page.fill("#c-word","-");await click("#c-run");await setTick(97);
     await at("#c-action","A false alarm");
+    await selectProgram("qbinary",1319,"1");
+    await at("[data-column-state]","First 11101 at 1319");
+    await click("#c-flip");await setTick(1319);await at("#c-value","0");
+    await at("[data-column-state]","Reading 11100");
+    await page.fill("#c-word","0100");await click("#c-run");await setTick(169);
+    await at("#c-value","0");await at("[data-clock-news]","Marked read at 169");
+    await setTick(1110);await at("[data-column-state]","First 11101 at 1110");
+    await selectProgram("qfour",1616,"1");
+    await at("[data-column-state]","First 11101 at 1616");
+    await click("#c-flip");await setTick(1616);await at("#c-value","0");
+    await at("[data-column-state]","Reading 11100");
     await selectProgram("qtrigger",648,"1");
     await at("[data-column-state]","First 11101 at 648");
     await click("#c-flip");await setTick(648);await at("#c-value","0");
@@ -521,6 +532,8 @@ async function run() {
     await setTick(69592);
     await at("[data-column-state]","First 00 at 69592");
     await at("[data-beat]","First break · 69581 → 69592 · 1 became 0");
+    await setTick(69597);await at("#c-value","1111");await at(".station-input p","Report · 1 so far");
+    await setTick(69599);await at("#c-value","1000");await at(".station-input p","Report · 2 so far");
     await click("#c-flip");await setTick(69592);
     await at("[data-column-state]","Waiting");
     await selectProgram("qstop",1008,"0");

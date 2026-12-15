@@ -309,6 +309,12 @@ function displayScope(panel,s,t){
     title="Source queue at tick "+v.tick;
     word=v.tape||"ε";
     caption=v.tape?"Slot "+v.slot+" · read "+v.tape[0]+(v.write?" · append "+v.write:" · no write"):"Queue exhausted";
+    if(t>=s.comparison){
+      title="Sites −11, −8, −7, −1";
+      word=[-11,-8,-7,-1].map(x=>s.cell(t,x)).join("");
+      const count=s.signal.quartet.filter(k=>k<=t).length;
+      caption=(s.signal.quartet.includes(t)?"Report":"Waiting")+" · "+count+" so far";
+    }
   }else{
     const count=s.signal.reports.filter(r=>r<=t).length;
     news="Reports so far · "+count;

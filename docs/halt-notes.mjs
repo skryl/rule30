@@ -1,3 +1,4 @@
+import * as retry from "./halt-retry-notes.mjs";
 import * as autonomous from "./halt-autonomous-notes.mjs";
 import * as oscillators from "./halt-oscillator-notes.mjs";
 import * as feedback from "./halt-feedback-notes.mjs";
@@ -9,10 +10,10 @@ import * as canals from "./halt-canal-notes.mjs";
 import * as registers from "./halt-register-notes.mjs";
 import * as live from "./halt-live-notes.mjs";
 import {titles,notes,steps,results} from "./halt-line-notes.mjs";
-export const haltRevision="1ddbd65d316e8431c57313876118b87ebbb4a025";
+export const haltRevision="bb75d41276b6686ba0ff5c886ca3ae6d1bc8ab15";
 
 export const haltTitles={
-  ...autonomous.titles, ...oscillators.titles, ...feedback.titles, ...reading.titles, ...trials.titles, ...receivers.titles, ...contacts.titles, ...canals.titles, ...registers.titles, ...live.titles, ...titles,
+  ...retry.titles, ...autonomous.titles, ...oscillators.titles, ...feedback.titles, ...reading.titles, ...trials.titles, ...receivers.titles, ...contacts.titles, ...canals.titles, ...registers.titles, ...live.titles, ...titles,
   qtwin:["Can either bit trigger a report?",
     "Two independently chosen letters survive a series of writes. A one in either position makes a new symbol that can set off a nine-cell alarm.",
     "Enter the number of prior appends and two bits. Try 2/10, 2/01 and 2/00. Use counts from 0 to 20."],
@@ -46,7 +47,7 @@ export const haltTitles={
 };
 
 export const haltNotes={
-  ...autonomous.notes, ...oscillators.notes, ...feedback.notes, ...reading.notes, ...trials.notes, ...receivers.notes, ...contacts.notes, ...canals.notes, ...registers.notes, ...live.notes, ...notes,
+  ...retry.notes, ...autonomous.notes, ...oscillators.notes, ...feedback.notes, ...reading.notes, ...trials.notes, ...receivers.notes, ...contacts.notes, ...canals.notes, ...registers.notes, ...live.notes, ...notes,
   batch:["What is prepared in advance?",
     "During the first pass of the six-command table, every one in a field appends 100. A separator writes 010 and an end marker writes 001. This leaves a queue of records containing the counts.",
     "Read a record with counts m and n. Equal parities generate a new record with both counts divided by two, rounded down. Different parities mark the final bit. The two low digits meet at sites −1 and 2 and the XOR appears at site 2.",
@@ -101,7 +102,7 @@ export const haltNotes={
 
 export function haltTimeline(s,link){
   const list={
-    ...autonomous.steps, ...oscillators.steps, ...feedback.steps, ...reading.steps, ...trials.steps, ...receivers.steps, ...contacts.steps, ...canals.steps, ...registers.steps, ...live.steps, ...steps,
+    ...retry.steps, ...autonomous.steps, ...oscillators.steps, ...feedback.steps, ...reading.steps, ...trials.steps, ...receivers.steps, ...contacts.steps, ...canals.steps, ...registers.steps, ...live.steps, ...steps,
     qtwin:[["2/10",1560,"First fresh one","Write"],["2/10",11250,"Left input alone","Alarm"],["2/01",9110,"Right input alone","Alarm"],
       ["2/11",14230,"Both inputs","Alarm"],["2/00",2750,"No write","Quiet"]],
     brelay:[["11111",1184,"Step 13","Early"],["00111",1470,"Step 16","Alarm"],["01011",1756,"Step 19","Alarm"],
@@ -130,7 +131,21 @@ export function haltTimeline(s,link){
 
 const run=(mode,t,word="")=>"circuits?demo=growth&mode="+mode+"&t="+t+(word?"&word="+encodeURIComponent(word):"");
 export const haltResults=[
-  ...autonomous.results(haltRevision,run), ...oscillators.results(haltRevision,run), ...feedback.results(haltRevision,run), ...reading.results(haltRevision,run), ...trials.results(haltRevision,run), ...receivers.results(haltRevision,run), ...contacts.results(haltRevision,run), ...canals.results(haltRevision,run), ...registers.results(haltRevision,run), ...live.results(haltRevision,run), ...results(haltRevision,run),
+  ["Which contact makes the clock break?",[
+    ["A high head can be misleading","The Tide installation checks a real Queue tap and a sequence of physical comparisons. A high tap by itself would give false alarms.",["WatchHeadCanalDuplexVerified","Challenge.works",haltRevision,19]],
+    ["A single changed comparison can cancel the signal","On a positive run, flip the marked head or either operand at any one comparison. The clock then keeps running.",["WatchHeadCanalDuplexVerified","Challenge.veto",haltRevision,46]],
+    ["A moving receiver waits for an arrival","After any number of empty jobs, a new head can wake a receiver that moves one cell right per tick. Its two inputs move with it.",["HiddenTileLarchAlarm","Larch.decisions",haltRevision,34]],
+    ["Stop that arrival with a one-cell edit","Changing the occupied writer or its generated child separately suppresses the positive alarm.",["HiddenTileLarchAlarm","Larch.vetoQuiet",haltRevision,43]],
+  ]],
+  ["Timing a growing program by one column",[
+    ["A faster report for every Chime mark","Site −8720 gives a report 8,127 ticks after each contact. No source clock enters the detector.",["QuickChimeTag","Ear.generated",haltRevision,46]],
+    ["Only one starting cell changes","One oscillator tape gives a report every 447,663 ticks from 158,449 onward. The other trajectory stays silent forever.",["QuickChimeTag","Ear.twins",haltRevision,66]],
+    ["A sharp time bound for the signal model","Any detector required to handle every allowed filling between Chime signals must span at least 149,218 ticks. Actual Rule 30 rows could allow a shorter test.",["QuickChimeLimit","Ear.minimum",haltRevision,92]],
+    ["A sharp sample count at that width","For this same model and the shortest window, at least 277 fixed samples are needed. The detector uses exactly that many.",["QuickChimeCount","Ear.atLeast",haltRevision,55]],
+    ["One pair of periodic exteriors for Peal","A length-independent choice of tails preserves the first oscillator break for any input and the entire quiet trace on zero words.",["CompassBellCrestTempoFieldCarryPealEncoding","Peal.encoded",haltRevision,88]],
+    ["A later clock break on Choral","Site −7834 first loses its period 101 ticks after the joint high at −8580. An earlier signal in the circuit explains the timing. The mark is too far away to cause that first break.",["CompassBellCrestTempoFieldCarryChoralTests","Choral.dates",haltRevision,52]],
+  ]],
+  ...retry.results(haltRevision,run), ...autonomous.results(haltRevision,run), ...oscillators.results(haltRevision,run), ...feedback.results(haltRevision,run), ...reading.results(haltRevision,run), ...trials.results(haltRevision,run), ...receivers.results(haltRevision,run), ...contacts.results(haltRevision,run), ...canals.results(haltRevision,run), ...registers.results(haltRevision,run), ...live.results(haltRevision,run), ...results(haltRevision,run),
   ["How late can the first report be?",[
     ["A pair of independent source letters","One stationary test recognizes a generated one after either of two original letters caused a write, even when the source positions are arbitrarily far apart.",["WatchHeadTwinVerdict","Twin.truth",haltRevision,93],run("qtwin",11250)],
     ["One changed write suppresses each positive","At the end of the prepared prefix change only the first new one. On all three positive inputs the nine-cell alarm stays silent forever.",["WatchHeadTwinVerdict","Twin.transmitted",haltRevision,100],run("qtwin",1560)],

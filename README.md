@@ -53,17 +53,31 @@ to select one of [67 first-break times](QUICK_STOP_CHORD.md) by changing
 one starting cell. What remains is to make an arbitrary tag program
 drive the receiver when it halts.
 
-**[Can the clock catch a second attempt?](QUICK_STOP_FOUR.md)**
-On input `01`, the first test misses. A write at tick 4 supplies
-a new head at tick 204. Site 3 breaks at tick 1,616. On `010`
+**[Try a second visit](https://rule30.computer/#circuits?demo=growth&mode=qfour&t=204).**
+On `01`, the first test misses. A write at tick 4 supplies a new
+head at tick 204. Site 3 breaks at tick 1,616. On
+[`010`](https://rule30.computer/#circuits?demo=growth&mode=qfour&word=010&t=844)
 the source writes forever. The waiting clock becomes insensitive
-to later data by tick 264 on that input. The same two-slot table
+to later data by tick 264 on that input. The [same two-slot table](QUICK_STOP_FOUR.md)
 works on all tapes through length three.
+
+**[Try the third visit](https://rule30.computer/#circuits?demo=growth&mode=qbinary&t=157).**
+On `0001` the marked slot skips two zeros. A write at tick 21
+supplies a 1 at tick 157. Site 3 breaks at tick 1,319. On
+[`0100`](https://rule30.computer/#circuits?demo=growth&mode=qbinary&word=0100&t=169)
+the earlier writer supplies that 1. In either case, flipping the
+writer or the returning bit keeps site 3 on its rhythm forever.
+The [binary encoding](QUICK_STOP_BINARY.md) covers 13 inputs,
+including [a queue that keeps writing](https://rule30.computer/#circuits?demo=growth&mode=qbinary&word=01000&t=1593).
+These experiments detect a marked command. They leave open whether
+the same detector can respond after arbitrarily many missed visits.
 
 **[Can we start watching late?](FORWARD_LOOM_QUARTET.md)**
 For the covered Flare exhaustion programs, a fixed test checks
-sites −11, −8, −7 and −1 on the current row. The
-alarm recurs infinitely often on a halt and never on a nonhalt.
+sites −11, −8, −7 and −1 on the current row. Watch it
+[first fire](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69597)
+and [fire again](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69599).
+The alarm recurs infinitely often on a halt and never on a nonhalt.
 Alternatively, compare [sites 1 and 2](FORWARD_LOOM_ECHO.md) with
 the same pair eleven ticks earlier.
 

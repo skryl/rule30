@@ -20,7 +20,10 @@ export const notes={
     ["ForwardLoomPocketEdit","Pocket.veto",80],
     ["ForwardLoomPocketEdit","Pocket.force",83],
     ["ForwardLoomPocketSimulation","Pocket.initialized",57],
-    ["ForwardLoomPocketCode","Pocket.size",54]],
+    ["ForwardLoomPocketCode","Pocket.size",54],
+    ["ForwardLoomQuartetWave","Quartet.first",74],
+    ["ForwardLoomQuartetRestart","Quartet.restart",29],
+    ["ForwardLoomEchoGap","Echo.separate",37]],
   qstop:["A permanent memory of the first hit",
     "The program has six slots. The sixth marks a 1. A growing prefix keeps the flags away from that slot while they are being copied. The number of flags sets the test positions. No first-hit time is supplied.",
     "Site 5 repeats 01100100111 until a high is missing, completing 000. On 0110 the first spatial report comes at tick 1,005. Flip site 4 at 1,008. The earlier report remains, but site 5 now misses its first high on the next flag.",
@@ -41,6 +44,8 @@ export const steps={
   qpocket:[["10",3272,"Read the generated one","Read"],
     ["10",3784,"The empty test","Key"],
     ["10",69592,"Miss the high","00"],
+    ["10",69597,"Check four sites","1111"],
+    ["10",69599,"Hear it again","1000"],
     ["11",69592,"The high returns","Live"],
     ["00",4274,"Earlier exhaustion","00"],
     ["01",4296,"Keep writing","Live"]],
@@ -55,6 +60,9 @@ export const steps={
 export function results(rev,run){
   return [
     ["True exhaustion at site 2",[
+      ["Four sites report together","Five ticks after the first missing high, sites −11, −8, −7 and −1 all read 1. This is their first report.",["ForwardLoomQuartetWave","Quartet.first",rev,74],run("qpocket",69597)],
+      ["Listen whenever you like","A test of those four sites on the same row fires infinitely often after a break and stays silent forever on the waiting orbit.",["ForwardLoomQuartetRestart","Quartet.restart",rev,29],run("qpocket",69599)],
+      ["Every adjacent pair loses periodicity","After a break no pair of neighboring columns can repeat forever. A proof for a single column remains open for this receiver.",["ForwardLoomEchoGap","Echo.separate",rev,37],run("qpocket",69613)],
       ["The same column for every input","The clock at site 2 repeats 01111011111 forever exactly when this two-bit program never empties.",["ForwardLoomPocketWatch","Pocket.forever",rev,61],run("qpocket",69592,"11")],
       ["Two zeros mean exhaustion","In each of the four executions the first pair of zeros ends on the first missing high.",["ForwardLoomPocketWatch","Pocket.twoZeros",rev,53],run("qpocket",4274,"00")],
       ["The real empty bit starts the wave","On 10 the queue writes one new symbol, consumes it and sends the terminal test directly into the key.",["ForwardLoomPocketRun","Pocket.highAtEnd",rev,69],run("qpocket",3784)],

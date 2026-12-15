@@ -1,0 +1,80 @@
+export const titles={
+  qbinary:["Can a clock catch the third visit?",
+    "On 0001 the marked slot skips two zeros. The second writer adds 10. Watch the new 1 reach the front, then listen for an extra high at site 3. Compare 0100, where the first writer supplies the bit.",
+    "Use 0b0c or 0b0cd with binary digits, or − for empty. Try 01000 for endless writes. Flip a marked head, or add /1 to 0001 or 0100 to change its writer."],
+  qfour:["Can a program get a second chance?",
+    "The marked slot misses on the first bit of 01. A write at tick 4 supplies a new head. Follow it back to the marked slot at tick 204, then watch site 3 until tick 1616.",
+    "Use − for empty or up to three bits. On 01 flip the generated head. Use 01/1 to flip its writer or 01/2 for the input. Compare 011 and 011/1."],
+};
+
+export const notes={
+  qbinary:["Two writers can reach one clock",
+    "Slots 0 and 1 take turns. Each consumes a bit. Slot 0 marks a 1. Slot 1 writes 10 on a 1. On 0001 the writer at tick 21 supplies the head at 157. On 0100 the writer at tick 3 supplies the head at 169. One head is physically high and the other low.",
+    "Both runs deliver 39 to sites 21–27. Thirty-two ticks later the 11-tick rhythm at site 3 breaks. Changing either writer or its generated head keeps the clock going forever. On 0101 even the fastest signal from the marked head arrives too late to explain the alarm.",
+    "The moving guide uses a binary encoding to locate each head. The fixed alarm sees only 11101 at site 3. Lean covers the empty tape, four tapes of length four and eight of length five. Some of the silent queues write forever. Arbitrarily many misses followed by a successful write remain open here.",
+    "QUICK_STOP_BINARY",
+    ["QuickStopBinarySimulation","Pairs.correct",110],
+    ["QuickStopBinaryTrial","Pairs.either",52],
+    ["QuickStopBinaryTrial","Pairs.first_path",63],
+    ["QuickStopBinaryTrial","Pairs.second_path",72],
+    ["QuickStopBinaryResult","Pairs.first_reject",18],
+    ["QuickStopBinaryResult","Pairs.second_reject",25],
+    ["QuickStopBinaryTrial","Pairs.fifth",91],
+    ["QuickStopBinaryCycle","Pairs.productive",56],
+    ["QuickStopBinaryCut","Pairs.late",66]],
+  qfour:["One marked slot, one writer",
+    "Every command removes the first bit. Slot 0 marks a 1. Slot 1 appends 10 for a 1. The two slots alternate. On 010 the tape returns to 010 after two commands. Each return takes longer. The clock keeps time through infinitely many writes.",
+    "On 01 changing the writer at site 83 or the returning head at 280 keeps site 3 in phase forever. On 011 the head at 856 is too far away. Flip the third input bit instead to see how early information changes the outcome.",
+    "The moving Queue guide stores each letter in a radix-four digit and calculates the head address. The alarm watches a single absolute column for 11101. Lean proves agreement on every tape through length three. The short input bound matters.",
+    "QUICK_STOP_FOUR",
+    ["QuickStopFourSimulation","Loop.correct",111],
+    ["QuickStopFourTrial","Loop.generated",35],
+    ["QuickStopFourResult","Loop.writer_reject",79],
+    ["QuickStopFourResult","Loop.child_reject",83],
+    ["QuickStopFourTrial","Loop.initial_edits",99],
+    ["QuickStopFourCycle","Loop.unbounded",80],
+    ["QuickStopFourSimulation","Loop.liveVisit",115],
+    ["QuickStopFourTrial","Loop.late_survives",114]],
+};
+
+export const steps={
+  qbinary:[["0001",21,"Write on the second turn","Write"],
+    ["0001",157,"Read a high","244"],
+    ["0001",1319,"Break the rhythm","11101"],
+    ["0100",169,"Read a low","256"],
+    ["0100",1110,"An earlier alarm","1110"],
+    ["01000",1593,"Keep writing","Loop"],
+    ["0101",665,"Too far away","Far"]],
+  qfour:[["01",4,"Make a new 1","Write"],
+    ["01",204,"Give it a second try","Read"],
+    ["01",1584,"Accept 125","Send"],
+    ["01",1616,"See the extra high","11101"],
+    ["010",844,"Another write","Loop"],
+    ["011",780,"Beyond reach","Far"]],
+};
+
+export function results(rev,run){
+  return [
+    ["Two writes can supply the third visit",[
+      ["A third visit on 13 tapes","The moving Queue follows two instructions. A five-sample history at site 3 gives the verdict.",["QuickStopBinarySimulation","Pairs.correct",rev,110],run("qbinary",1319)],
+      ["Two different opportunities to write","On 0b0c the third visit finds a generated 1 if either b or c was high.",["QuickStopBinaryTrial","Pairs.either",rev,52],run("qbinary",157)],
+      ["A 1 from the second writer","The writer at 110 feeds the high head at 244. The first alarm is at tick 1319.",["QuickStopBinaryTrial","Pairs.first_path",rev,63],run("qbinary",21,"0001/1")],
+      ["A 1 from the first writer","The writer at 95 feeds the low head at 256. The guide reads the complement here.",["QuickStopBinaryTrial","Pairs.second_path",rev,72],run("qbinary",169,"0100")],
+      ["Remove the later write","Changing either the writer at tick 21 or the head at 157 prevents the alarm permanently.",["QuickStopBinaryResult","Pairs.first_reject",rev,18],run("qbinary",157)],
+      ["Remove the earlier write","On 0100 the writer at tick 3 and head at 169 can each prevent the report.",["QuickStopBinaryResult","Pairs.second_reject",rev,25],run("qbinary",3,"0100/1")],
+      ["An original fifth bit reaches the front","On 0b0cd, d supplies the decision. A single initial site holds it.",["QuickStopBinaryTrial","Pairs.fifth",rev,91],run("qbinary",45,"00001")],
+      ["A program keeps writing in silence","The writer keeps appending 10 on 01000. The oscillator keeps time forever.",["QuickStopBinaryCycle","Pairs.productive",rev,56],run("qbinary",1593,"01000")],
+      ["The head can be too far away","On four inputs the marked head cannot affect the first report. The flip leaves that report in place.",["QuickStopBinaryCut","Pairs.late",rev,66],run("qbinary",665,"0101")],
+    ]],
+    ["A second chance for the queue",[
+      ["A second visit on every short tape","For every input through three bits, a fixed site reports exactly when the marked slot reads a 1.",["QuickStopFourSimulation","Loop.correct",rev,111],run("qfour",1616)],
+      ["Track a generated bit through a write","On 01 a zero passes. The writer appends 10. Its first bit meets slot 0 at tick 204.",["QuickStopFourTrial","Loop.generated",rev,35],run("qfour",204)],
+      ["Change the writer at tick 4","One edit to site 83 suppresses every future report and prevents a marked reading at tick 204.",["QuickStopFourResult","Loop.writer_reject",rev,79],run("qfour",4,"01/1")],
+      ["Change the new head at tick 204","One edit to the generated head also suffices to keep the clock beating.",["QuickStopFourResult","Loop.child_reject",rev,83],run("qfour",204)],
+      ["Move the mark into the future","Changing site 82 on 11 gives 01. The first report moves from tick 890 to 1616.",["QuickStopFourTrial","Loop.initial_edits",rev,99],run("qfour",890,"11")],
+      ["Longer and longer command times","The tape 010 reappears after every two commands. Its visit times have no upper bound.",["QuickStopFourCycle","Loop.unbounded",rev,80],run("qfour",780,"010")],
+      ["The moving reader keeps working","On 010 every future command has a physical reading. The oscillator stays in phase through all of them.",["QuickStopFourSimulation","Loop.liveVisit",rev,115],run("qfour",844,"010")],
+      ["An early switch and a late one","On 011 the third input can prevent the signal. The marked head at tick 780 can no longer do so.",["QuickStopFourTrial","Loop.late_survives",rev,114],run("qfour",780,"011")],
+    ]],
+  ];
+}

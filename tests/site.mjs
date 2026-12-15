@@ -38,7 +38,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,631);
+  assert.equal(titles.size,661);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -878,6 +878,28 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     assert.equal(s.signal.accepts,word==="01");assert.equal(s.events.at(-1).value,"001");
     assert.equal(s.end,word==="01"?180224:409600);
   }
+  for(const [mode,cases] of [
+    ["qfour",[["-",null],["0",null],["1",307],["00",null],["01",1616,null],["01/1",1616,null],
+      ["01/2",1616,null],["10",648],["11",890,1616],["000",null],["001",307,null],
+      ["010",null],["011",912,912],["011/1",912,null],["100",362],["101",494],["110",307],["111",307]]],
+    ["qbinary",[["-",null],["0000",null],["0001",1319,null],["0001/1",1319,null],["0100",1110,null],
+      ["0100/1",1110,null],["0101",1055,1055],["00000",null],["00001",604,null],["00010",null],
+      ["00011",417,417],["01000",null],["01001",582,582],["01010",null],["01011",1462,1462]]]
+  ])for(const [word,t,f] of cases){
+    const s=replayStorage({mode,word});
+    assert.equal(s.signal.column.first,t);
+    assert.equal(s.signal.path.at(-1).mark,t!==null);
+    assert.equal(s.seed.data.length,mode==="qfour"?90:101);
+    if(f!==undefined){
+      const b=replayStorage({mode,word,flip:true});
+      assert.equal(b.signal.first,f);
+      assert.equal(b.comparison,t);
+      assert.deepEqual(b.seed,s.seed);
+      assert.equal(b.signal.path.at(-1).tick,b.edit[0]);
+    }else assert.equal(s.canFlip,false);
+  }
+  for(const [mode,word] of [["qfour","0010"],["qbinary","010"],["qbinary","1010"],["qfour","1/1"],["qbinary","0001/2"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
   for(const [word,t] of [["-",null],["0",null],["1",648],["00",null],["01",395],
       ["10",null],["11",901],["1/1",648],["11/1",901]]){
     const a=replayStorage({mode:"qtrigger",word});
@@ -913,6 +935,8 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     assert.equal(s.signal.column.first,fires?date:null);
     assert.equal(s.signal.first,fires?date+1:null);
     assert.equal(s.signal.triple,fires?date-1:null);
+    assert.deepEqual(s.signal.quartet.slice(0,2),fires?[date+5,date+7]:[]);
+    if(fires)assert.equal(s.events.find(e=>e.id==="Four").value,"1111");
     assert.equal(s.seed.data.length,word[0]==="0"?1838:29153);
     assert.equal(s.signal.column.bits[date],Number(!fires));
     assert.equal(s.signal.pocket.log.at(-1).tape==="",word[1]==="0");

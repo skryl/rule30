@@ -32,7 +32,7 @@ function build(w){
 // source steps, the appointed time, the chosen input or the selected pin.
 function observe(sim){
   let triple=null,pair=null,broken=null,echo=null;
-  const column=new Uint8Array(sim.end+1);
+  const column=new Uint8Array(sim.end+1),quartet=[];
   for(let t=0;t<=sim.end;t++){
     const b=sim.cell(t,2);
     column[t]=b;
@@ -40,11 +40,14 @@ function observe(sim){
     if(!broken&&t>=11&&column[t-11]!==b)broken={tick:t,old:column[t-11],bit:b};
     if(triple===null&&!b&&!sim.cell(t,1)&&!sim.cell(t,3))triple=t;
     if(echo===null&&sim.read(t,-2,4)==="0011")echo=t;
+    const a=sim.cell(t,-11),u=sim.cell(t,-8),c=sim.cell(t,-7),d=sim.cell(t,-1);
+    if(!(a||u)||!(a||c)||!(u||d)||a&&u&&d)quartet.push(t);
   }
   check(pair===(broken?.tick??null));
   check(pair===null?triple===null&&echo===null:
     triple===pair-1&&echo===pair+1&&broken.old===1&&broken.bit===0);
-  return {triple,pair,broken,echo,column};
+  check(pair===null?!quartet.length:quartet[0]===pair+5);
+  return {triple,pair,broken,echo,column,quartet};
 }
 
 function visits(w,layout){
@@ -67,7 +70,7 @@ export function pocket(p){
   if(!/^[01]{2}$/.test(w))throw Error("Enter exactly two bits. Try 00, 01, 10 or 11.");
   const setup=build(w),{seed,tick,pin,end}=setup,edit=[tick,pin];
   const sim=packedOrbit(seed,end,-540,pin+540,changes(p,edit));
-  const {triple,pair,broken,echo,column}=observe(sim);
+  const {triple,pair,broken,echo,column,quartet}=observe(sim);
   const log=visits(w,setup),empty=!log.at(-1).tape;
   check(empty===(w[1]==="0")&&sim.cell(tick,pin)===Number(empty));
   check(pair===(empty!==!!p.flip?end-22:null));
@@ -100,6 +103,13 @@ export function pocket(p){
       "The two latest readings are 00. Site 2 was high eleven ticks ago. The receiver only has to remember the previous bit to detect this break.","Site 2"));
     events.push(at(echo,-2,4,"Echo","The second alarm",
       "One tick later sites −2 through 1 first show 0011. All three tests scanned every tick from the initial row.","Sites −2 to 1"));
+    const report=(t,id,title,info)=>point(sim,t,-11,11,[0,3,4,10],id,title,info,"Four sites");
+    events.push(report(quartet[0],"Four","An alarm you can join late",
+      "Read A, B, C, D at sites −11, −8, −7 and −1. Report for AB, AC or BD equal to 00, or for ABD equal to 111. All four bits are high now."));
+    events.push(report(quartet[1],"Again","The alarm repeats",
+      "This time B and D are both low. Start listening at any later tick and these four sites will eventually report again. No record of the first break is needed."));
+    events.push(report(quartet.at(-1),"More","Another report",
+      "These four samples come from one row. The proof guarantees infinitely many reports without assuming regular gaps between them."));
   }else{
     events.push(at(reading,2,1,"High","The high returns",
       "The previous bit was 0. The current bit is 1, exactly as it was one period ago. No 00 has appeared.","Site 2"));
@@ -109,7 +119,7 @@ export function pocket(p){
   }
   const result=lesson(sim,p,events,edit,"Moving queue · stationary clock",
     "The moving empty test and the fixed column use different sites. Only site 2 is needed to recognize two zeros.",
-    {first:echo,triple,compareAt:reading,column:{first:pair,broken,bits:column},pocket:{log,pin,tick,empty,key:sim.cell(tick,pin)}});
+    {first:echo,triple,quartet,compareAt:reading,column:{first:pair,broken,bits:column},pocket:{log,pin,tick,empty,key:sim.cell(tick,pin)}});
   const regions=result.regions;
   result.regions=t=>[[2,1,pair!==null&&(t===pair||t===pair-1)?"data":"pulse"],...regions(t)];
   result.siteAxis=true;

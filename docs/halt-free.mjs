@@ -140,22 +140,28 @@ export function freeClock(p){
 
 // Reconstruct the moving Queue visits for the guide. The stationary
 // listener above operates on the raw orbit before this guide runs.
-function visits(w,x){
+function visits(w,x,end,kind="octal"){
   const evolve=t=>{
     let z=x;
     for(let i=0;i<t;i++)z^=(z>>1n)|(z>>2n);
     return z;
   };
-  const path=[];
+  const original=kind==="octal",binary=kind==="qbinary";
+  const stamp=original?(k,s)=>2*8**k*age(s):binary?
+    (k,s)=>2**k*(5+2*[...s].reduceRight((v,b)=>1+Number(b)+2*v,0)):
+    (k,s)=>4**k*2*(1+[...s].reduceRight((v,b)=>1+Number(b)+4*v,0));
+  const path=[],start=stamp(0,w);
   let tape=w;
   for(let j=0;;j++){
-    const tick=2*(8**j*age(tape)-age(w));
-    const mark=j%3===1&&tape.startsWith("1");
-    const distance=tape?(evolve(4*8**j)^x).toString(2).length-1:0;
-    const site=54+distance+tick,raw=Number(evolve(tick)>>BigInt(distance)&1n);
-    path.push({tick,site,tape,mark,raw,slot:j%3});
+    const tick=stamp(j,tape)-start;
+    if(tick>end)return path;
+    const slot=j%(original?3:2),mark=slot===(original?1:0)&&tape.startsWith("1");
+    const stride=original?4*8**j:binary?2*2**j:2*4**j;
+    const distance=tape?(evolve(stride)^x).toString(2).length-1:0;
+    const site=(original?54:binary?60:49)+distance+tick,raw=Number(evolve(tick)>>BigInt(distance)&1n);
+    path.push({tick,site,tape,mark,raw,slot,generated:j>=w.length&&!!tape});
     if(!tape||mark)return path;
-    tape=tape.slice(1)+(j%3===0&&tape[0]==="1"?"1":"");
+    tape=tape.slice(1)+(tape[0]==="1"?(original?["1","",""]:["","10"])[slot]:"");
   }
 }
 
@@ -167,21 +173,20 @@ export function triggerClock(p){
   const edit={"1":option?[0,86]:[98,176],"01":[6,81],"11":option?[770,848]:[0,78]}[w];
   const end=1100,sim=packedOrbit(seed,end,-540,1550,changes(p,edit));
   const column=listen(sim),port=portReads(sim),first=column.first;
-  const path=visits(w,x),ref={"1":648,"01":395,"11":901}[w]??null;
+  const path=visits(w,x,end),ref={"1":648,"01":395,"11":901}[w]??null;
   const cut=edit&&p.flip,far=w==="11"&&option;
   check(first===port.arrival&&first===(cut&&!far?null:ref));
   const events=[];
   function at(t,x,n,id,title,info,role){
     events.push(point(sim,t,x,n,taps(n),id,title,info,role));
   }
-  for(const {tick,site,tape,mark,slot,raw} of path){
+  for(const {tick,site,tape,mark,slot,raw,generated} of path){
     if(cut&&tick>edit[0])break;
     if(!tape){
       at(tick,3,1,"End","No more data","The tape is empty. No 1 appeared in slot 1. The waiting clock continues.","Site 3");
       break;
     }
     check(sim.cell(tick,site)===raw);
-    const generated=tick===98||tick===818;
     const dataBit=raw===+tape[0]?"The cell stores the bit directly. ":"This tap stores its complement. ";
     const text=slot===0?(tape[0]==="1"?"Write a new 1 at the back. ":"Discard the zero. "):
       mark?"This is a 1 in the marked slot. ":slot===2?"The write came back in slot 2, so it passes unmarked. ":
@@ -214,6 +219,98 @@ export function triggerClock(p){
   const signal={column,first,port,path,compareAt:ref??end};
   const view=lesson(sim,p,events,edit,"Follow a single written bit",
     "The moving guide labels commands. The fixed detector only sees site 3.",signal);
+  view.siteAxis=true;
+  return view;
+}
+
+// Two more installations run the same ε,10 Queue. The only inputs to
+// the encoder are the literal tape and the choice of digit representation.
+function retryBits(w,binary){
+  if(binary){
+    if(!w)return 0x100553be04n;
+    if(!/^0[01]0[01]{1,2}$/.test(w))throw Error("Use −, 0b0c or 0b0cd with b, c and d each 0 or 1.");
+    const bits=0x100553be06n|(BigInt(w[1])<<32n)|(BigInt(w[3])<<29n);
+    return w.length===4?bits:(bits^0x5e4a14cn)|(BigInt(w[4])<<27n);
+  }
+  if(!/^[01]{0,3}$/.test(w))throw Error("Enter up to three bits, or − for empty.");
+  const [a,b,c]=[...w.padEnd(3,"0")].map(BigInt);
+  let bits=0x1c1768ec78n|(a<<33n)|(b<<30n);
+  if(w.length<2)bits^=0x20000n;
+  if(w.length%2)bits^=0x84433n;
+  if(w.length===3)bits^=(a^c)<<(a?(b?25n:21n):27n);
+  return bits;
+}
+
+// Index a diagnostic copy by the command to change. Some alternatives
+// change a literal tape bit before the first update, away from the head.
+const edits={
+  qfour:{"01":[[204,280],[4,83],[0,79]],"11":[[0,82]],"001":[[20,96]],"011":[[780,856],[0,76]]},
+  qbinary:{"0001":[[157,244],[21,110]],"0100":[[169,256],[3,95]],"0101":[[665,752]],
+    "00001":[[45,132]],"00011":[[285,372]],"01001":[[297,384]],"01011":[[1305,1392]]},
+};
+export function retriedClock(p){
+  const m=/^(-|[01]+)(?:\/([12]))?$/.exec(p.word);
+  if(!m)throw Error("Use − or a binary tape. Add /1 or /2 only for an available diagnostic.");
+  const w=m[1]==="-"?"":m[1],binary=p.mode==="qbinary",x=retryBits(w,binary);
+  const edit=edits[p.mode][w]?.[+(m[2]??0)];
+  if(m[2]&&!edit)throw Error("No such diagnostic on this tape. Remove the slash and try again.");
+  const seed=seedOf(binary?0x995825fa1a5a8en|(x<<59n):0x386a8e1a5a8en|(x<<48n));
+  const end=1759,run=change=>packedOrbit(seed,end,-540,2000,change);
+  const cut=!!(p.flip&&edit),sim=run(changes(p,edit));
+  const column=listen(sim),port=portReads(sim),first=column.first;
+  const ref=cut?listen(run()).first:first;
+  check(first===port.arrival);
+  const path=visits(w,x,end,p.mode),events=[];
+  const marked=path.at(-1).mark;
+  check((ref!==null)===marked);
+  const far=edit&&edit[0]+edit[1]-4>ref;
+  const shifted=!binary&&w==="11";
+  if(cut)check(far?first===ref:shifted?first>ref:first===null);
+  function at(t,x,n,id,title,info,role){
+    events.push(point(sim,t,x,n,taps(n),id,title,info,role));
+  }
+  for(const [i,{tick,site,tape,mark,slot,raw,generated}] of path.entries()){
+    if(cut&&tick>edit[0])break;
+    if(!tape){
+      at(tick,3,1,"Empty","The queue is empty",
+        "There are no more commands. The receiver keeps waiting forever.","Site 3");
+      break;
+    }
+    check(sim.cell(tick,site)===raw);
+    const write=slot===1&&tape[0]==="1",selected=edit?.[0]===tick,initial=selected&&site!==edit[1];
+    const read="Queue "+tape+". Site "+site+" reads "+raw+
+      (raw===+tape[0]?", the head bit. ":", the complement of the head bit. ");
+    const what=mark?"The marked slot reads a 1. ":write?"Remove the 1 and append 10. ":
+      slot?"A zero in the writing slot adds nothing. ":"Discard the zero and wait for the next visit. ";
+    const change=selected?(initial?"The highlighted input bit is at site "+edit[1]+". ":"")+
+      (far?"Even the fastest signal from this cell cannot reach the receiver by tick "+ref+". ":"")+
+      (cut?"Invert this one cell after sampling. The guide stops here.":"Use Flip to test this cell."):"";
+    at(tick,initial?edit[1]:site,1,mark?"Mark":write?"Write":slot?"Skip":"Miss",
+      (slot?"Writer":"Visit "+(1+i/2))+" · "+(generated?"generated ":"")+"head "+tape[0],
+      read+what+change,initial?"Input bit":"Head tap");
+  }
+  if(cut&&first!==ref){
+    at(ref,3,1,"Low",first===null?"The clock keeps time":"The alarm moves later",
+      "The original clock breaks now. "+(first===null?"The edited copy stays in phase forever.":
+        "Changing the first bit gives the input 01. A later write supplies the marked one."),"Site 3");
+  }
+  if(first!==null){
+    const r=port.reads.at(-1);
+    at(r.t,21,7,"Send","Operand "+r.v+" reaches the receiver",
+      "The previous "+r.t/11+" trials all missed. Site 21 is the low bit. The signal takes "+(first-r.t)+" ticks.","Sites 21–27");
+    at(first-1,0,5,"Near","One tick left","The four most recent samples at site 3 spell 1110.","Sites 0–4");
+    at(first,3,1,"High","An extra high completes 11101",
+      "A second check across sites 0 through 4 reads 11011. Both events are unique."+
+      (far?" The distant head is too late to explain this report.":""),"Site 3");
+  }
+  const busy=!marked&&path.at(-1).tape;
+  at(end,3,1,"Later",first!==null?"The old rhythm stays broken":busy?"Writes keep coming":"In phase forever",
+    first!==null?"Every subsequent window of 45 samples breaks period eleven.":
+      busy?"The queue keeps generating data. Every later marked slot sees zero. Site 3 stays on its eleven-tick rhythm.":
+        "The simulator stops here. The proof covers every future tick.","Site 3");
+  const signal={column,first,port,path:cut?path.filter(e=>e.tick<=edit[0]):path,compareAt:ref??end};
+  const view=lesson(sim,p,events,edit,"Try the marked slot again",
+    "The guide follows the moving queue. The alarm only watches the five latest bits at site 3.",signal);
   view.siteAxis=true;
   return view;
 }
