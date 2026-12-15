@@ -1,0 +1,8 @@
+0 j1 best 946 triple 946 stable 633 matched 163 unknown 0
+0 j2 best 814 triple 792 stable 626 matched 150 unknown 0
+0 j3 best 198 triple 198 stable 633 matched 29 unknown 1
+0 j4 best 528 triple 528 stable 626 matched 160 unknown 1
+0 j5 best 1430 triple 1430 stable 626 matched 46 unknown 1
+0 j6 best 770 triple 770 stable 634 matched 136 unknown 0
+0 j7 best 770 triple 770 stable 621 matched 105 unknown 0
+0 j8 best 1188 triple 1188 stable 629 matched 141 unknown 0
