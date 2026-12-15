@@ -37,15 +37,22 @@ after the full proof succeeds.
 
 ## Current experiments
 
-**Prioritize a reusable clock input.** Seek a read head or local
-copy that repeatedly visits a bounded region, with harmless
-ordinary commands and a distinct break on a genuine halt. The
-[direct Binary taps escape](COMPASS_QUEUE_BINARY_DRIFT.md) on
+**Prioritize one terminal delivery.** A stationary queue head is
+optional. A moving sender can release a single westbound packet.
+[Return](WATCH_HEAD_CANAL_RETURN.md) proves that one intact interval
+at launch suffices. No known bound on the launch time or distance
+is required. The unsolved part is an autonomous transmitter for
+the first real mark, with all unmarked infinite executions quiet.
+The [direct Binary taps escape](COMPASS_QUEUE_BINARY_DRIFT.md) on
 every periodic left background. Aligning launches to a fixed
 clock phase does not by itself align arrival or identify genuine
 launches. Try a separate return path. Preserve the difference
 between a clock that merely stays quiet and ordinary data that
-actually reaches it without disturbing it.
+actually reaches it without disturbing it. See the
+[general synchronization result](COMPASS_QUEUE_BINARY_SYNCHRONY.md),
+[two aligned writes](QUICK_STOP_BEAT.md),
+[the prepared prefix](WATCH_HEAD_CANAL_CHIME_LEAD.md) and
+[the growing Clave input](TEMPO_FIELD_CARRY_CAROL.md).
 
 Compare [one-bit repair](WATCH_HEAD_CANAL_CHIME_REPAIR.md),
 [Capsule](FORWARD_LOOM_CAPSULE.md), [an eleven-tick clock](QUICK_STOP_CHIME.md),

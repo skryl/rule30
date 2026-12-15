@@ -46,8 +46,20 @@ later. This program writes the word on its first step.
 [moves past every fixed site](COMPASS_QUEUE_BINARY_DRIFT.md).
 The first five reads above happen at 33, 201, 212, 218 and 231.
 Lean proves that both ends escape on any periodic left background.
-The clock needs a returning signal, a local copy of the head or
-a different way to store the queue.
+**A single returning signal is enough.** On the [Canal
+background](WATCH_HEAD_CANAL_RETURN.md), a packet returns 41 sites
+every 129 ticks. If the required strip is present at launch, the
+clock misses a high by the next tick after arrival. The rest of
+the computation can continue moving right.
+
+We can [align every command](COMPASS_QUEUE_BINARY_SYNCHRONY.md)
+to one phase of any odd-period clock while preserving a chosen
+number of leading raw bits. An example also shows why phase alone
+can be misleading. [Beat](QUICK_STOP_BEAT.md) goes further on
+a particular program. Two causal writes land at beats 2 and 14
+of an eleven-tick clock. [Lead](WATCH_HEAD_CANAL_CHIME_LEAD.md)
+permits an arbitrary prepared prefix. [Carol](TEMPO_FIELD_CARRY_CAROL.md)
+repeats a test indefinitely on a restricted growing source.
 
 [Capsule](FORWARD_LOOM_CAPSULE.md) sends a reserved pair from a
 growing run. [Chime on an 11-tick clock](QUICK_STOP_CHIME.md)

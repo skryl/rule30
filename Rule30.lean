@@ -1209,3 +1209,8 @@ import Rule30.ForwardLoomCapsuleResult
 import Rule30.QuickStopChimeAbsent
 import Rule30.QuickStopChimeStreamResult
 import Rule30.HiddenTileIvyBudZero
+import Rule30.WatchHeadCanalReturnSignal
+import Rule30.WatchHeadCanalChimeSynchrony
+import Rule30.WatchHeadCanalChimeLeadIdle
+import Rule30.CompassBellCrestTempoFieldCarryCarolResult
+import Rule30.QuickStopBeatPhase
