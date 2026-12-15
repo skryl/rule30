@@ -87,6 +87,16 @@ at tick 1,912, the two single arrivals pass and the later joint
 arrival is excluded forever. This gives [XOR](../COMPASS_BELL_SEVEN_SOCKET.md)
 for every distance using a length-dependent timing strip.
 
+[A generated pair](../COMPASS_BELL_SEVEN_FEEDBACK.md) goes a step
+further. Two distant input bits set just two cells. For each extra
+period of distance add 70 ticks. At tick 5,901 plus that delay, site
+2 holds implication and site 17 holds equality. Choose any of the 16
+two-input operations on these two new bits. A fixed detector reports
+a true output 55 ticks later and stays silent forever on false.
+Only three operand pairs occur in ordinary runs, giving eight distinct
+predicates of the original inputs. A separate intervention tests every
+entry in the gate. The receiver still reads at a time fixed by distance.
+
 ## Decidable tables with no finite-state test on raw inputs
 
 | Table | Verified scope | Prepared work |

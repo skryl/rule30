@@ -574,3 +574,4 @@ import Rule30.CompassQueueFlareThreeExamples
 import Rule30.WatchHeadCanalCadenceAlarm
 import Rule30.CompassQueueFlareCascadePair
 import Rule30.CompassBellCrestGlimpseHead
+import Rule30.CompassBellApertureSevenPairCircuit

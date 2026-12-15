@@ -24408,3 +24408,52 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Glimpse.raw
 #print axioms Rotor.Front.Pair.Compass.Bell.Crest.Scan.Glimpse.line
 }
+
+audit_batch {
+#print axioms Watched.Control.Seven.Edge.adjCheck
+#print axioms Watched.Control.Seven.Edge.transit
+#print axioms Watched.Control.Seven.Edge.winner
+#print axioms Watched.Control.Seven.Edge.runner
+#print axioms Watched.Control.Seven.Edge.doubleRun
+#print axioms Watched.Control.Seven.Edge.panel
+#print axioms Watched.Control.Seven.Edge.standard
+#print axioms Watched.Control.Seven.Edge.wallWord
+#print axioms Watched.Control.Seven.Edge.Crossing.word
+#print axioms Watched.Control.Seven.Edge.equalWord
+#print axioms Watched.Control.Seven.Edge.assembled
+#print axioms Watched.Control.Seven.Edge.generated
+#print axioms Watched.Control.Seven.Edge.certified
+#print axioms Watched.Control.Seven.Edge.travelBits
+#print axioms Watched.Control.Seven.Edge.routes
+#print axioms Watched.Control.Seven.Edge.capturedInput
+#print axioms Watched.Control.Seven.Edge.finishAt
+#print axioms Watched.Control.Seven.Edge.selected
+#print axioms Watched.Control.Seven.Edge.shiftOne
+#print axioms Watched.Control.Seven.Edge.prelude
+#print axioms Watched.Control.Seven.Edge.written
+#print axioms Watched.Control.Seven.Edge.decision
+#print axioms Watched.Control.Seven.Edge.Tail.grow
+#print axioms Watched.Control.Seven.Edge.away
+#print axioms Watched.Control.Seven.Edge.past
+#print axioms Watched.Control.Seven.Edge.unchanged
+#print axioms Watched.Control.Seven.Edge.literalPorts
+#print axioms Watched.Control.Seven.Edge.leftEnd
+#print axioms Watched.Control.Seven.Edge.rightEnd
+#print axioms Watched.Control.Seven.Edge.shell_eq
+#print axioms Watched.Control.Seven.Edge.mounted
+#print axioms Watched.Control.Seven.Edge.programmed
+#print axioms Watched.Control.Seven.Edge.PairGate.verified
+#print axioms Watched.Control.Seven.Edge.PairGate.routes
+#print axioms Watched.Control.Seven.Edge.PairGate.altered
+#print axioms Watched.Control.Seven.Edge.PairGate.choose
+#print axioms Watched.Control.Seven.Edge.PairGate.computed
+#print axioms Watched.Control.Seven.Edge.PairGate.writes
+#print axioms Watched.Control.Seven.Edge.PairGate.ordinary
+#print axioms Watched.Control.Seven.Edge.PairGate.arbitrary
+#print axioms Watched.Control.Seven.Edge.PairGate.tail
+#print axioms Watched.Control.Seven.Edge.PairGate.fixedElsewhere
+#print axioms Watched.Control.Seven.Edge.PairGate.wired
+#print axioms Watched.Control.Seven.Edge.PairGate.inputsAt
+#print axioms Watched.Control.Seven.Edge.PairGate.final
+#print axioms Watched.Control.Seven.Edge.PairGate.allMaps
+}
