@@ -2,6 +2,7 @@ import unittest
 
 import compass_bell_crest_tempo_field_carry_chime as chime
 from orbits import EXE
+from quick_chime import reports
 from rule30 import words
 from watch_head_fork import PRELOAD
 
@@ -35,10 +36,13 @@ class ChimeTests(unittest.TestCase):
         dark = chime.replay("1", 5, use_twin=True)
         self.assertEqual(base.reports, (189740, 637403))
         self.assertEqual(dark.reports, ())
+        self.assertEqual(tuple(reports(base.column)), (158449, 606112))
+        self.assertEqual(tuple(reports(dark.column)), ())
         changes = [chime.PERIOD*j+i for j in range(5) for i in (9228, 9230, 9232)]
         self.assertEqual(differences(base, dark), changes)
         for a, b in ((1, 0), (0, 1), (1, 1)):
             alt = chime.replay("0", 5, use_twin=True, edit=(1, a, b))
             self.assertEqual(alt.reports, () if a != b else base.reports)
+            self.assertEqual(tuple(reports(alt.column)), () if a != b else (158449, 606112))
             self.assertEqual(differences(base, alt), changes[3:] if a != b else [])
             self.assertEqual(alt.second[2], 2*149221+(1103 if a != b else 1101))

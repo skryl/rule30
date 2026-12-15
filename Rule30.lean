@@ -1125,3 +1125,6 @@ import Rule30.ForwardLoomEchoVeto
 import Rule30.HiddenTileYewVeto
 import Rule30.QuickStopFourResult
 import Rule30.CompassBellApertureSevenSoundFrameFamily
+import Rule30.QuickChimeCount
+import Rule30.CompassBellCrestTempoFieldCarryPealTests
+import Rule30.ForwardLoomQuartetResult

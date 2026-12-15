@@ -1,5 +1,9 @@
 # Two generated tag heads return to the same sites forever
 
+The [faster detector](QUICK_CHIME.md) observes the same pulses
+and completes its report 8,127 ticks after the live marked reply.
+The figures below are for the original detector.
+
 The stationary alarm watches **one column, site −8720**. On every
 tick check for two copies of the [Oak word](HIDDEN_TILE_OAK_DETECTOR.md)
 starting 149221 ticks apart. A report is complete at the final bit

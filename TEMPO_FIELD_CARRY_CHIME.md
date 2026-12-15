@@ -1,5 +1,9 @@
 # The same site reports newly generated commands forever
 
+The [faster detector](QUICK_CHIME.md) now completes each report
+31,291 ticks earlier on this same column. The timings below use
+the original pair of full Oak words.
+
 The Rule 30 sensor is the [Recur](TEMPO_FIELD_CARRY_RECUR.md)
 test on site −8720. Its two Oak words start 149221 ticks apart.
 The observer tests every start and completes its report at the

@@ -53,6 +53,27 @@ to select one of [67 first-break times](QUICK_STOP_CHORD.md) by changing
 one starting cell. What remains is to make an arbitrary tag program
 drive the receiver when it halts.
 
+**[Can the clock catch a second attempt?](QUICK_STOP_FOUR.md)**
+On input `01`, the first test misses. A write at tick 4 supplies
+a new head at tick 204. Site 3 breaks at tick 1,616. On `010`
+the source writes forever. The waiting clock becomes insensitive
+to later data by tick 264 on that input. The same two-slot table
+works on all tapes through length three.
+
+**[Can we start watching late?](FORWARD_LOOM_QUARTET.md)**
+For the covered Flare exhaustion programs, a fixed test checks
+sites −11, −8, −7 and −1 on the current row. The
+alarm recurs infinitely often on a halt and never on a nonhalt.
+Alternatively, compare [sites 1 and 2](FORWARD_LOOM_ECHO.md) with
+the same pair eleven ticks earlier.
+
+**[Hear newly written marks forever](QUICK_CHIME.md).**
+On another program the detector tests 277 fixed offsets in the
+history of site −8,720. Its signal arrives 8,127 ticks after each
+marked contact. The two [Chime](TEMPO_FIELD_CARRY_CHIME.md)
+inputs differ at just one cell. One gives an infinite series of
+reports, the other permanent silence. Both source tapes grow.
+
 **[Break a clock permanently](https://rule30.computer/#circuits?demo=growth&mode=qstop&t=1009).**
 A different [six-slot program](QUICK_STOP.md) copies its flags before
 testing them. The first positive flag breaks the rhythm at site 5.
