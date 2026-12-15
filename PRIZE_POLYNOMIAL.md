@@ -1,9 +1,20 @@
-# Scalar arithmetic formulas for the Rule 30 center
+# Arithmetic formulas and binary tests for the Rule 30 center
 
 [Prize Problem 3](https://rule30prize.org/#problem3) asks how much work it takes
 to compute one center bit. Let $c(t)$ be the bit at the origin at tick $t$ from
 one black cell. We include $c(0)=1$ and use **$N$ samples**, at indices
 $0,\ldots,N-1$.
+
+**A binary test can help choose the formula.** For $N=2^n$ with $n\ge15$,
+allow up to $q\le14$ adaptive queries. Each query can ask for the parity
+of any subset of the $n$ input bits. At some leaf, an exact rational
+formula for the remaining computation needs at least $N/2^{q+1}$ copies
+of its numerical input. This [Lean result](Rule30/PrizeHybrid.lean)
+also permits tests of higher binary degree under the same total budget.
+It gives a tradeoff for this model. Unrestricted algorithms can inspect all
+$n$ bits and use other operations.
+
+## Scalar formulas
 
 Consider a formula that receives the **numerical value** of $t$ as a single
 variable. It may use arbitrary constants, addition, subtraction and multiplication.
@@ -78,6 +89,68 @@ $\binom{p-1}{j}\equiv(-1)^j\pmod p$. The sum then counts the ones modulo
 $p$, impossible because both colors occur. This prime bound is a paper
 argument. The Lean proof above uses root counting.
 
+## Exact formulas after adaptive binary tests
+
+Let the input be $n$ bits, including any leading zeros, representing one
+index $0\le t<2^n$. A decision tree can inspect these bits, then choose
+a rational formula in the scalar value of $t$. The tree and all formulas
+may depend on $n$. The choice of each test can depend on earlier answers.
+The formula must be correct only where the path selects it.
+
+Charge each test its degree in the multilinear polynomial representation
+over $\mathbb F_2$. An individual bit, any XOR of bits and the complement
+of any such XOR cost at most one. Let $q$ bound the sum of test degrees
+on every path, and $D$ bound the number of time leaves in every terminal
+formula. In [PrizeHybrid.lean](Rule30/PrizeHybrid.lean),
+`Rule30.PrizeHybrid.center_bound` proves
+
+$$
+n\ge15,\quad q<15\qquad\Longrightarrow\qquad
+2^{n-q}\le 2D.
+$$
+
+Here is the proof.
+
+1. **Track an odd number of ones.** The XOR of all 32,768 center outputs
+   at ticks $0,\ldots,32767$ is one. The theorem `odd_center` checks this
+   by folding equal halves of the packed orbit from `PrizeSuffix`.
+   In this 15-bit subcube, start at the root and repeatedly select a child
+   containing an odd number of those positive outputs.
+2. **Force two colors.** The indicator of a path is the product of its
+   test literals. Its binary degree is at most $q$, even for adaptive
+   tests. Restricting the high bits to zero preserves this bound.
+   A polynomial of degree less than 15 on 15 bits has even weight, because
+   each monomial omits a variable. Thus the selected leaf contains an even
+   number of indices there and an odd number of positive labels. It must
+   contain at least one negative label too.
+3. **Bound the size of the leaf.** A nonzero indicator of degree $q$ or
+   less selects at least $2^{n-q}$ indices on the full cube. This is the
+   Reed–Muller minimum-weight bound, proved here in `BitDegree.minimum`.
+   For the induction, split on the high bit. If the two halves agree,
+   the weight doubles. If they differ, their XOR has degree at most
+   $q-1$ and its weight is at most their combined weight.
+4. **Count roots on just those indices.** The selected formula $P/Q$
+   sees both labels. Its zeros are roots of $P$ and its ones are roots
+   of $P-Q$. Neither polynomial vanishes identically. Each has degree at
+   most $D$, so the leaf contains at most $2D$ indices.
+
+**A general threshold.** The theorem `small_iff` gives a stronger
+alternative for arbitrary binary outputs $f$. If $2D<2^{n-q}$, the model
+can compute $f$ exactly if and only if the binary degree of $f$ is at
+most $q$. Every reachable terminal formula must give a constant answer on
+its leaf, by steps 3 and 4. The result is then the XOR of the path
+indicators of the positive leaves, of degree at most $q$. Conversely, a
+single test of $f$ itself suffices when its degree fits the budget. This
+model charges a test by degree alone, with no limit on its description
+length. The proof does not assert that all low-degree tests are cheap to
+evaluate in an ordinary machine model.
+
+The general theorem `hybrid_bound` works for any output with odd weight
+on an initial $r$-bit subcube and any $q<r\le n$. The center certificate
+fixes $r=15$. It gives no restriction once this budget is exhausted.
+The interior-change argument below is separate and does not assume an
+odd-weight prefix.
+
 ## Bounded-error arithmetic
 
 The Rule 30 input is the following kernel-checked fact.
@@ -143,6 +216,53 @@ $$
 Therefore $\sum_{a>1}R_a\le11/81+1/80<1/5$. The vanishing coefficient
 would imply $1/3\le(5/3)\sum_{a>1}R_a<1/3$. This contradiction proves
 the claimed degree bound.
+
+## Piecewise formulas and comparisons
+
+A formula can instead select a polynomial using comparisons of the
+numerical index with cut points. Suppose the prefix has at most $B$
+breaks between consecutive indices. On each contiguous piece let the
+output be a real polynomial of degree at most $d$ that approximates
+$c$ with pointwise error at most $1/3$. For $N\ge256\cdot4^B$,
+
+$$
+d > \frac{N}{256\cdot4^B}.
+$$
+
+This paper corollary allows the break locations and polynomials to change
+with $N$. It applies to an adaptive tree with at most $B$ distinct cuts
+across **all** nodes. Requiring at most $b$ comparisons on each path
+instead gives $B\le2^b-1$.
+
+Set $s=\lfloor N/(32\cdot4^B)\rfloor\ge8$. Consider the $B+1$
+disjoint half-open integer intervals
+
+$$
+[8u,32u),\qquad u=4^j s,\quad j=0,\ldots,B.
+$$
+
+The last upper endpoint is at most $N$. A break between two members of
+one interval cannot lie inside another. A break at the common boundary
+of adjacent intervals cuts neither interior. At least one interval is
+contained in a single polynomial piece.
+
+Apply the two color windows at $9u$. Both colors appear at indices in
+$[9u,144u/5)$, so consecutive values differ at some $t,t+1$ there.
+The same interpolation nodes fit with $m=\lfloor u/16\rfloor$.
+Indeed $t-4\ge8u$ and $t+5<32u$ since $u\ge8$. For $1\le i\le m$,
+the other endpoints satisfy $t+1-16i\ge8u$ and $t+16i<32u$.
+The proof above yields
+
+$$
+d\ge2\lfloor u/16\rfloor+3 > u/8+1
+\ge s/8+1 > N/(256\cdot4^B).
+$$
+
+Thus for a fixed number of breaks the largest polynomial formula still
+needs linearly many time leaves. For exact rational formulas in place of
+the polynomial approximants, the same unbroken interval contains $24u$
+indices and both colors. Counting roots gives at least $12u$ time leaves.
+This comparison model and the binary tests above are separate restrictions.
 
 ## Independent check using approximate degree
 

@@ -350,33 +350,67 @@ inductive Routed (n D : Nat) (f : Mask) : Mask → Nat → Prop
 
 variable {D q : Nat}
 
-/-- Follow an odd child at each decision to obtain a large mixed leaf. -/
+/-- Below the minimum-weight threshold every reachable arithmetic leaf
+is constant. The selected output then has small binary degree as well. -/
+theorem Routed.collapse (tree : Routed n D f p q)
+    (h : BitDegree n d p) (small : 2*D < 2^(n-(d+q))) :
+    BitDegree n (d+q) (fun t => p t && f t) := by
+  induction tree generalizing d with
+  | @leaf p u v k q form cost fit =>
+    have flat : ∃ b : Bool, ∀ i < 2^n, p i = true → f i = b := by
+      apply Classical.byContradiction
+      intro varies
+      have both (b : Bool) : ∃ i < 2^n, p i = true ∧ f i = b := by
+        apply Classical.byContradiction
+        intro absent
+        apply varies
+        refine ⟨!b, ?_⟩
+        intro i hi on
+        have ne : f i ≠ b := fun eq => absent ⟨i,hi,on,eq⟩
+        exact (show ∀ x y : Bool, x ≠ y → x = !y by decide) _ _ ne
+      obtain ⟨i,lt,yes,_⟩ := both true
+      have size := (h.mono (show d ≤ d+q by omega)).minimum ⟨i,lt,yes⟩
+      have := capacity form fit both
+      omega
+    obtain ⟨b,eq⟩ := flat
+    apply (h.mul (BitDegree.const n q b)).congr
+    intro i hi
+    cases hp : p i with
+    | false => rfl
+    | true => rw [eq i hi hp]
+  | @branch p test e q degree yes no left right =>
+    rw [← Nat.add_assoc] at small ⊢
+    apply ((left (h.mul degree) small).add (right (h.mul degree.neg) small)).congr
+    intro t _
+    cases ht : test t <;> simp [ht]
+
+/-- Tests may use arbitrary Boolean polynomials and are charged only by
+degree. Thus a low-degree output itself can be the sole test. -/
+theorem small_iff (small : 2*D < 2^(n-q)) :
+    Routed n D f (fun _ => true) q ↔ BitDegree n q f := by
+  constructor
+  · intro tree
+    simpa using tree.collapse (BitDegree.const n 0 true) (by simpa using small)
+  · intro degree
+    refine Routed.branch (q:=0) degree ?_ ?_
+    · apply Routed.leaf (Fraction.constant 1) (Nat.zero_le D)
+      intro t _ on
+      simp at on
+      simp [on]
+    · apply Routed.leaf (Fraction.constant 0) (Nat.zero_le D)
+      intro t _ on
+      simp at on
+      simp [on]
+
+/-- A mask with odd positive weight rules out collapse to lower degree. -/
 theorem Routed.lower (tree : Routed n D f p q)
     (h : BitDegree n d p) (budget : d+q < r) (le : r ≤ n)
     (odd : parity (fun t => p t && f t) (2^r) = true) :
     2^(n-(d+q)) ≤ 2*D := by
-  induction tree generalizing d with
-  | @leaf p u v k q form cost fit =>
-    have both (b : Bool) : ∃ i < 2^n, p i = true ∧ f i = b := by
-      obtain ⟨i,lt,yes,label⟩ := mixed h (by omega) le odd b
-      exact ⟨i,Nat.lt_of_lt_of_le lt (Nat.pow_le_pow_right (by decide) le),yes,label⟩
-    obtain ⟨i,lt,yes,_⟩ := both true
-    have size := (h.mono (show d ≤ d+q by omega)).minimum ⟨i,lt,yes⟩
-    have := capacity form fit both
-    omega
-  | @branch p test e q degree yes no left right =>
-    have split : (fun t => p t && f t) =
-        fun t => ((p t && test t) && f t) ^^ ((p t && !test t) && f t) := by
-      funext t
-      cases test t <;> simp
-    rw [split,← parity_pair (fun t => (p t && test t) && f t)
-      (fun t => (p t && !test t) && f t)] at odd
-    rw [← Nat.add_assoc]
-    cases bit : parity (fun t => (p t && test t) && f t) (2^r) with
-    | true => exact left (h.mul degree) (by omega) bit
-    | false =>
-      rw [bit,Bool.false_xor] at odd
-      exact right (h.mul degree.neg) (by omega) odd
+  apply Nat.le_of_not_gt
+  intro small
+  have := odd_degree odd ((tree.collapse h small).restrict le)
+  omega
 
 theorem hybrid_bound (tree : Routed n D f (fun _ => true) q)
     (odd : parity f (2^r) = true) (small : q < r) (le : r ≤ n) :
