@@ -63,7 +63,7 @@ private def bRead (w : Nat) : Int :=
     if w.testBit 17 || w.testBit 27 then (if w.testBit 75 then -3 else -1) else -2
   else 0
 
-private def Good (w : Nat) (q : State) :=
+def Good (w : Nat) (q : State) :=
   bRead w=q.b ∧
   (if w.testBit 10 then (if w.testBit 11 ^^ w.testBit 56 then -1 else 1) *
     (if w.testBit 18 then 1 else 2) else 0 : Int)=q.c ∧
@@ -74,7 +74,7 @@ private theorem readB (h : Strip x 0 w) : amountB x=bRead w := by
     show x 27=w.testBit 27 from h 27,show x 17=w.testBit 17 from h 17,
     show x 75=w.testBit 75 from h 75]
 
-private theorem read (h : Strip x 0 w) (g : Good w q) : Reading x q := by
+theorem read (h : Strip x 0 w) (g : Good w q) : Reading x q := by
   refine ⟨(readB h).trans g.1,?_,(show x 18=w.testBit 18 from h 18).trans g.2.2.1,
     report_word h g.2.2.2⟩
   rw [Pair.amount,show x 10=w.testBit 10 from h 10,show x 11=w.testBit 11 from h 11,

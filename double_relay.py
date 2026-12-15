@@ -1,4 +1,4 @@
-"""Two consecutive Rule 30 joint-zero tests controlling signed debits."""
+"""Physical Rule 30 joint-zero tests and feedback on signed counters."""
 import argparse
 from typing import NamedTuple
 
@@ -13,6 +13,8 @@ PROGRAM = 0x4C3E6A65EDF35DF0829E0E8A532700AE
 LARGE = 0x4C3E6A65EDF35DF09E093293D9CBC913
 PAIR = 0x1B1EAFA5F5D99D5D98EF27D75F2C4344
 CARRY = 0x9375F4B0C6AC674E88DCC156067FF7E2
+STEER = 0x9375F4B0C6AC674E204D6CF16AE5B669
+COMPLETED = f"{0x3AA7:015b}"[::-1]
 RETURNED = f"{0x2CA7:014b}"[::-1]
 
 
@@ -360,11 +362,33 @@ def carry_state(bit, date):
     return Carry(q, date == 2 and not a)
 
 
+def steer_command(config):
+    """Move C towards zero when B is zero. Keep the saved B direction."""
+    nxt, memory = carry_command(config)
+    q = config.registers
+    return Carry(State(nxt.a, nxt.b, nxt.c+2*(q.b == 0 and q.c < 0), 0), memory)
+
+
+def steer_state(bit, date):
+    """The signed unit trajectory increments C on the fourth command."""
+    q, memory = carry_state(bit, date)
+    return Carry(State(q.a, q.b, q.c+2*(not bit and date >= 4), 0), memory)
+
+
+def _feedback_install(bit, date, backend, program):
+    head = HEAD + (1 << 10) + ((1-_bit(bit)) << 18)
+    word = (head << 256) | (PAIR << 128) | program
+    return _from_terminal(sweep(word, 256), date-4, backend)
+
+
 def carry_install(bit, date=0, backend="auto"):
     """Append the 128 carry-program cells below the unit/two-unit pair."""
-    head = HEAD + (1 << 10) + ((1-_bit(bit)) << 18)
-    word = (head << 256) | (PAIR << 128) | CARRY
-    return _from_terminal(sweep(word, 256), date-4, backend)
+    return _feedback_install(bit, date, backend, CARRY)
+
+
+def steer_install(bit, date=0, backend="auto"):
+    """Change the low 64 program bits to enable signed direction control."""
+    return _feedback_install(bit, date, backend, STEER)
 
 
 def amount_b(raw):
@@ -382,8 +406,17 @@ def stored(raw):
 
 def carry_decode(row):
     """The live stationary amounts replace the suffix decoder at the station."""
+    return _feedback_decode(row, carry_state)
+
+
+def steer_decode(row):
+    """Same nine live taps as carry_decode, with the Steer history outside."""
+    return _feedback_decode(row, steer_state)
+
+
+def _feedback_decode(row, history):
     a, i = _identify_row(row, True)
-    q = carry_state(a, i).registers
+    q = history(a, i).registers
     raw = cone(row, 0, 76)
     if 0 <= i <= 4:
         q = State(q.a, amount_b(raw), amount(raw, pair=True), 0)
@@ -392,14 +425,26 @@ def carry_decode(row):
 
 def carry_replay(bit, start=0, commands=4, backend="auto"):
     """Replay the complete carry orbit. A negative B debit means increment."""
+    return _feedback_replay(bit, start, commands, backend, steer=False)
+
+
+def steer_replay(bit, start=0, commands=4, backend="auto"):
+    """Both debit signs are physical. Negative means increment."""
+    return _feedback_replay(bit, start, commands, backend, steer=True)
+
+
+def _feedback_replay(bit, start, commands, backend, *, steer):
+    history = steer_state if steer else carry_state
+    advance = steer_command if steer else carry_command
+    build = steer_install if steer else carry_install
     if commands < 0:
         raise ValueError("expected a nonnegative command count")
-    x = carry_install(bit, start, backend)
+    x = build(bit, start, backend)
     records = []
-    current = carry_state(bit, start)
+    current = history(bit, start)
     for i, fixed, strip, gate, moving_q, inputs in _samples(x, start, commands, backend, 90):
         q, memory = current
-        if identify(107+TICKS*i, strip, pair=True) != (bit, i) or carry_state(bit, i) != current:
+        if identify(107+TICKS*i, strip, pair=True) != (bit, i) or history(bit, i) != current:
             raise AssertionError(("history", i))
         upper = state(1, i)
         port = State(upper.a, upper.b, upper.c if upper.b else 0, 0).port()
@@ -410,6 +455,8 @@ def carry_replay(bit, start=0, commands=4, backend="auto"):
             raise AssertionError(("marker or memory", i))
         if fixed.startswith(RETURNED) != (q.b == 0 and q.c < 0):
             raise AssertionError(("return detector", i))
+        if steer and fixed.startswith(COMPLETED) != (q.a == 12 and q.c == 0):
+            raise AssertionError(("C return detector", i))
         if 0 <= i <= 4:
             if (amount_b(fixed), amount(fixed, pair=True)) != (q.b, q.c):
                 raise AssertionError(("live registers", i))
@@ -420,7 +467,12 @@ def carry_replay(bit, start=0, commands=4, backend="auto"):
             raise AssertionError(("C parity", i))
         b = int("1" in inputs)-2*stored(fixed)
         c = int(gate if report & 1 else strip[-27])
-        nxt = carry_command(current)
+        if steer and report & 1:
+            if int(fixed[19]) != (q.c > 0):
+                raise AssertionError(("C direction", i))
+            if fixed[19] == "0":
+                c = -c
+        nxt = advance(current)
         if (q.b-b, q.c-c) != (nxt.registers.b, nxt.registers.c):
             raise AssertionError(("debit wires", i))
         if nxt.memory != bool(report and gate == "0"):
@@ -444,9 +496,33 @@ def carry_trial(bit, second=None, fourth=None, backend="auto"):
     The fourth debit is zero when B has stayed negative, even if the
     unqualified gate site is high.
     """
-    x = carry_install(bit, backend=backend)
+    return _feedback_trial(bit, second, fourth, backend, steer=False, down=0)
+
+
+class SteerTrial(NamedTuple):
+    second: int
+    down: int
+    fourth: int
+    amounts: tuple
+    reports: tuple
+
+
+def steer_trial(bit, second=None, fourth=None, backend="auto", *, down=0):
+    """The six proved trials. On the unit branch, vary independently
+    site 19 on tick 192 (down) and site 9 on tick 193 (fourth). The
+    second gate can instead send the unit branch past the C station.
+    """
+    return _feedback_trial(bit, second, fourth, backend, steer=True, down=_bit(down))
+
+
+def _feedback_trial(bit, second, fourth, backend, *, steer, down):
+    build = steer_install if steer else carry_install
+    read = steer_decode if steer else carry_decode
+    x = build(bit, backend=backend)
     s = bit if second is None else _bit(second)
-    u = (1-bit) if fourth is None else _bit(fourth)
+    u = (1 if steer else 1-bit) if fourth is None else _bit(fourth)
+    if steer and ((bit and not s) or (s and (down or not u))):
+        raise ValueError("Steer interventions require the enabled unit branch")
     levels = (1, s, None, None if s else u)
     amounts, reports = [], []
     for i in range(5):
@@ -454,7 +530,7 @@ def carry_trial(bit, second=None, fourth=None, backend="auto"):
         pair = amount_b(raw), amount(raw, pair=True)
         amounts.append(pair)
         q = State((-i) % 16, *pair, 0)
-        if read_flags(raw) != q.tag() or carry_decode(x).registers != q:
+        if read_flags(raw) != q.tag() or read(x).registers != q:
             raise AssertionError(("station reading", i))
         reports.append(q.tag())
         if i == 4:
@@ -466,6 +542,14 @@ def carry_trial(bit, second=None, fourth=None, backend="auto"):
                 _, (changed,) = sample(x, [(64, 0, 76)], backend, flip=(0, j))
                 if amount_b(changed) != -2*(1-s):
                     raise AssertionError(("carry flip", j))
+        if i == 3 and steer and not s:
+            if x[19] != 0:
+                raise AssertionError("unexpected C direction")
+            if down:
+                pos = 19-x.start
+                x = Row(x.data[:pos]+"1"+x.data[pos+1:], x.start, x.left, x.right)
+                if read(x).registers != q:
+                    raise AssertionError("direction changed the current registers")
         gate = x[8] ^ (x[9] | x[10])
         level = levels[i]
         flip = (1, 9) if level is not None and gate != level else None
@@ -478,12 +562,17 @@ def carry_trial(bit, second=None, fourth=None, backend="auto"):
         if (i == 1 and gate != bit) or (i == 3 and gate != (s or 1-bit)):
             raise AssertionError(("unexpected control level", i))
         x = Row(data[-1], lo)
+    delta = (1 if steer and not down else -1) * (not s and u)
     expected = [(0, 1+bit), (0, bit), (-1, bit-s), (-2*s, bit-s-1),
-                (-2*s-1, bit-s-1-(not s and u))]
+                (-2*s-1, bit-s-1+delta)]
     if amounts != expected:
         raise AssertionError((amounts, expected))
     if cone(x, -256, 0) != cone(CLOCK, -256, 0) or raw[:2] != "11":
         raise AssertionError("terminal clock disagrees")
+    if steer:
+        if raw.startswith(COMPLETED) != (not s and not down and bool(u)):
+            raise AssertionError("wrong completion event")
+        return SteerTrial(s, down, u, tuple(amounts), tuple(reports))
     return CarryTrial(s, int(not s and u), tuple(amounts), tuple(reports))
 
 
@@ -493,18 +582,28 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--pair", action="store_true", help="use the 1+m pair with m=0 or 1")
     mode.add_argument("--carry", action="store_true", help="use the 1+m carry program")
+    mode.add_argument("--steer", action="store_true", help="use signed feedback with C=1+m")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--commands", type=int, default=4)
     parser.add_argument("--backend", default="auto",
                         choices=["auto", "avx512", "avx2", "scalar", "python"])
     args = parser.parse_args()
-    if args.m < 0 or ((args.pair or args.carry) and args.m > 1):
-        parser.error("m must be nonnegative, and at most one with --pair or --carry")
+    if args.m < 0 or ((args.pair or args.carry or args.steer) and args.m > 1):
+        parser.error("m must be nonnegative, and at most one with --pair, --carry or --steer")
     simulate = carry_replay if args.carry else pair_replay if args.pair else family_replay
     compare = carry_trial if args.carry else pair_trial if args.pair else family_trial
+    if args.steer:
+        simulate = steer_replay
     print(" date   A     B     C   tag   debit B  debit C")
     for date, q, tag, b, c in simulate(args.m, args.start, args.commands, args.backend):
         print(f"{date:5} {q.a:3} {q.b:5} {q.c:5} {tag:5} {b:9} {c:8}")
-    for first in (0, 1):
-        for second in ((0,) if args.carry and first else (0, 1)):
-            print(compare(args.m, first, second, args.backend))
+    if args.steer:
+        if args.m == 0:
+            for down in (0, 1):
+                for gate in (0, 1):
+                    print(steer_trial(0, 0, gate, args.backend, down=down))
+        print(steer_trial(args.m, 1, backend=args.backend))
+    else:
+        for first in (0, 1):
+            for second in ((0,) if args.carry and first else (0, 1)):
+                print(compare(args.m, first, second, args.backend))

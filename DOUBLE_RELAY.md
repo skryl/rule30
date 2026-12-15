@@ -7,6 +7,12 @@ commands they have the same phase and signed counters. A saved zero
 test makes one B increment and the other decrement. The increment
 returns B to zero and changes the next C debit.
 
+[Rule30.Double.Relay.Steer](Rule30/DoubleRelaySteer.lean) extends this
+to **physical increments and decrements of both signed registers**.
+A single unedited run reverses B from −1 to 0, then C from −1 to 0.
+The C return has a fixed detector. Four separate one-cell changes can
+each remove that event forever.
+
 ## Program with one bit of memory
 
 Each instruction takes 64 ticks. K is a Boolean, and square brackets
@@ -97,6 +103,64 @@ before the first and beyond the fourth command. The final 90 cells
 and their address identify the branch and date. `Carry.recover` uses
 these for the general decoder, replacing the signed amounts by the
 local readings in the table.
+
+## A signed direction for the C update
+
+Steer keeps the rules for A, B and K. When B is zero, C now steps
+towards zero. The update for nonzero B is unchanged.
+
+```
+C' = C - (if B = 0 then sign(C) else B mod 2)
+```
+
+The date −32n states are still `(0,30n,16n+1+a,0)`. For this program
+replace the preceding 128-bit word by
+`9375f4b0c6ac674e204d6cf16ae5b669` and recompute the left extension.
+The two new launches again differ only at site 18. At every signed
+tick t the entire strip of sites j ≥ t−192 agrees with Carry, so the
+same stationary taps read the first three commands. The table changes
+only at its last row. At tick 256 the unit branch now has B=−1 and
+**C=0**, while the two-unit input still gives B=−3 and C=−1. The same
+nine sites read both amounts through tick 256.
+
+Whenever B=0 the current cell at site 19 is exactly `[C>0]`. The
+successor cell at site 9 gives `[C≠0]`. The latter enables a signed
+unit change, with site 19 high selecting decrement. On the ordinary
+unit branch the state at tick 192 has B=0 and C=−1. Vary these two
+cells independently and evolve all other cells normally.
+
+| Tick 192 site 19 | Tick 193 site 9 | B at 256 | C at 256 |
+|---:|---:|---:|---:|
+| 0 | 1 | −1 | 0 |
+| 1 | 1 | −1 | −2 |
+| 0 | 0 | −1 | −1 |
+| 1 | 0 | −1 | −1 |
+
+The first line requires no edits. Changing site 19 leaves both
+current amounts and the natural successor gate intact. Both ordinary
+inputs and the unit input with the tick-65 gate forced high yield six
+distinct experiments in total when combined with the four rows above.
+In all six, no extra marker appears between commands. The entire
+period-155 west clock returns at tick 256 and suppresses all future
+markers.
+
+The fifteen-site detector `111001010101110` at site zero recognizes
+phase 12 with C=0 on these ordinary histories. It fires exactly at
+tick 2048n+256 from the date −32n unit launch. The two-unit trajectory
+never triggers it. On the unit input, **each** of the following changes
+made alone removes the completion event forever. Ticks are relative
+to date zero.
+
+| Tick | Site | Effect |
+|---:|---:|---|
+| 65 | 9 | The earlier joint test bypasses the return to B=0. |
+| 128 | 26 | The stored bit changes while B and C stay fixed. The next B becomes −2. |
+| 192 | 19 | The direction changes from increment to decrement. |
+| 193 | 9 | The enabled change of C is suppressed. |
+
+The stored-bit edit is a separate detector check outside the six
+gate experiments. It can also disturb the following C and flags.
+Only the two unedited trajectories are used in the source simulation.
 
 ## The two-debit program without the extra bit
 
@@ -342,8 +406,16 @@ The feedback program adds `Carry.independent`, `Carry.route`,
 `Carry.track`, `Carry.response`, `Carry.decisive`, `Carry.times`,
 `Carry.recover`, `Carry.halts` and `Carry.launch_halts`.
 
+The signed program adds `Steer.independent`, `Steer.shared`,
+`Steer.directions`, `Steer.switch`, `Steer.measure`, `Steer.terminal`,
+`Steer.track`, `Steer.detected`, `Steer.bypass`, `Steer.carrier`,
+`Steer.veto`, `Steer.times`, `Steer.physical`, `Steer.recover`,
+`Steer.halts` and `Steer.launch_halts`.
+
 ```sh
-lake build Rule30.DoubleRelayFamily Rule30.DoubleRelayCarry
+lake build Rule30.DoubleRelayFamily Rule30.DoubleRelaySteer
+python3 double_relay.py 0 --steer --start -1 --commands 6
+python3 double_relay.py 1 --steer --start -1 --commands 6
 python3 double_relay.py 0 --carry --start -1 --commands 6
 python3 double_relay.py 1 --carry --start -1 --commands 6
 python3 double_relay.py 0 --pair --start -1 --commands 4
@@ -359,15 +431,18 @@ successive patches plus one left period, and direct sampling of signed
 histories. A single continuous sample checks the detector for 1,024 ticks
 with and without the edits in `Pair.decisive` and `Carry.decisive`. The
 scalar check also covers all six carry comparisons and both individual
-control flips on the intermediate rows.
+control flips on the intermediate rows. For Steer it checks the six
+direction and gate experiments, including the 256 western cells in
+the affected cone. Separate samples check each of the four isolated
+completion vetoes.
 
 ## Scope
 
 Without the extra bit, for nonnegative B divisible by 30, the
 phase-zero launches cover every even C at least 16(B/30), and
 C=16(B/30)+1. With the extra bit the covered inputs are the unit
-and two-unit branches. B can return to zero on the unit branch. The tests with imposed gate outputs establish
-causal dependence, including a changed second test on the zero and unit
+and two-unit branches. B and C can each return to zero on the unit
+branch. The tests with imposed gate outputs establish causal dependence, including a changed second test on the zero and unit
 inputs. For the larger family they do not establish that a forced
 execution can keep using the original later event schedule.
 Arbitrary signed operand pairs, unbounded repetition of the feedback

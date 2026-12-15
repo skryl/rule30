@@ -117,3 +117,46 @@ shows the raw zero flag. Both are relevant at test instructions.
 The optional `--ticks` cap limits the observed horizon for large P.
 Tests also compare Lean encoding residues, crop the first-phase
 snapshots and perform the separate last-sensor intervention.
+
+## Unaligned version with just one positive 1
+
+[Relay](Rule30/DoubleLiveCycleRelayRun.lean) gives a stronger input
+and a shorter cycle for the same seven labels. The nonpositive half
+is unchanged. The entire positive input is blank except for a 1 at
+`1-R`. Its position depends only on the initial total. In particular
+the encoder does not calculate the decision tick D. The moving
+observer needs no auxiliary ray.
+
+After the physical restart indication, check a finite word on
+sites `t+1` through `t+1-R` at every tick t. The word is the
+S-tick moving-frame image of the single 1, with its lowest bit
+set. `Hot.acquire` proves that the first match arrives in fewer
+than 2P ticks starting at any phase. The observer uses that first
+match. The remainder of the source run is decoded from the
+direction, distance to the first pair of ones and zero flag.
+Each leg now takes P ticks. The final test of each leg takes
+`P-2*n` ticks and every other instruction takes one.
+
+The theorem `decision` identifies the physical branch on this
+encoding. `acquire` and `recurring` prove the first launch, every
+later X and Y launch and the recurring empty tests. `simulation`,
+`valid` and `correct` are the corresponding instruction and halting
+theorems, all in `Rule30.Two.LiveCycle.Relay`. The restart still
+selects a separately evolving suffix. Within the suffix, the direction
+write is causal. [redirect](Rule30/DoubleLiveCycleRelayEdit.lean)
+flips only the freshly written direction bit after a zero test.
+The next launch executes a valid transfer in the opposite direction.
+Both paths remain valid on every later leg and the stationary detector
+stays silent. The intervention is a separate experiment.
+
+For `(1, 2)`, restart is enabled at 443. The first launch word arrives
+at 449. The zero test at 455 writes the direction used at 513 and
+the next full cycle starts at 577. The program observer takes just
+the row, total and sample horizon. In the replay the source and input
+split are used separately for verification.
+
+```sh
+lake build Rule30.DoubleLiveCycleRelayRun
+python3 double_live_cycle_relay.py 1 2 --rounds 2 --backend python
+python3 -m unittest discover -s tests -p test_double_live_cycle_relay.py
+```

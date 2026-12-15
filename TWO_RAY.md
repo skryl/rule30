@@ -5,7 +5,9 @@
 at any natural value, for any number of instructions. It observes
 one unmodified Rule 30 trajectory, a single 1 at site 14 between blank
 tails. The changing initial phase represents the input and program
-counter. The reader knows the finite program.
+counter. In that version the reader knows the finite program. The
+[stored version](#a-program-inside-the-initial-patch) below also
+recovers the program from the row at each step.
 
 The distinction between a physical gate and an external clock matters
 here. Rule 30 really computes the zero branch on three raw cells. The
@@ -136,3 +138,46 @@ The checked prefix remains intact, and the first jointly exhausted
 pair ends the data scan. The following trial starts the next
 instruction. `Hunt.trajectory` proves all step counts. The earlier
 alias obstruction still applies to every unqualified halt reading.
+
+## A program inside the initial patch
+
+[TwoRayInput](Rule30/TwoRayInput.lean) supplies a single binary
+`Encoding` with blank left and right tails. Given a finite table and
+an initial configuration, `Stored.input` forms the record below. Set
+*m* to the highest label, so that there are *m*+1 instructions.
+
+| Rays in order | Length | Purpose |
+| --- | ---: | --- |
+| Control and data header | 7 | fixed gate, two positivity bits, selector and halt |
+| Size | *m*+1 | *m* zeroes and a one |
+| Instruction table | (3+2*m*)(*m*+1) | three flags then two destination fields per instruction |
+| Active label | *m*+1 | one hot |
+| Remaining unary slots | 2 max(*X*, *Y*) | interleaved through the longer terminator |
+
+The flags are halt, decrement and select X. A destination field has
+one bit per label strictly below *m*, with all zeroes denoting *m*.
+Decrement stores the nonzero destination first. Increment repeats
+the same destination. Halt uses label 0 for both unused fields.
+[ROM.recover](Rule30/TwoRayROM.lean) recovers even a one-label table,
+whose destination fields have length zero.
+
+The encoder finds the first phase *a* matching just this initial
+record. It places the finite Rule 30 patch of width 2*a*+1 ending
+at 14. `Stored.prepare` proves equality on the entire line. Under
+the subsequent unmodified evolution, `Stored.observed` relates
+elapsed ticks to the absolute marker phases. No future instruction
+dates are part of the patch.
+
+[Stored.advance](Rule30/TwoRayInterpreter.lean) takes one argument,
+the current phase. The first high bit after the header determines
+*m*. The finite control then comes from the table and active label
+at that phase. The 14-tick test is unchanged. The reader copies
+the table while scanning for the next record in the same orbit.
+`Ready.advance` preserves the full record, `size_unique` and
+`unique` exclude ambiguity, and `Stored.accepts` proves that the
+halt bit at one of these dates is high exactly for halting inputs.
+
+A table and a configuration are thus present at every selected date.
+**Selecting those dates remains external.** The reader can scan
+arbitrarily far, retain a table of arbitrary size and keep unbounded
+timers. The halt trace at all intervening ticks is unconstrained.

@@ -578,6 +578,69 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.reroute
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Scale.three
 }
+
+audit_batch {
+#print axioms Two.Ray.ROM.placed
+#print axioms Two.Ray.ROM.take_eq
+#print axioms Two.Ray.ROM.recover
+#print axioms Two.Ray.ROM.header
+#print axioms Two.Ray.Stored.Ready.read
+#print axioms Two.Ray.Stored.Ready.rom
+#print axioms Two.Ray.Stored.Ready.table
+#print axioms Two.Ray.Stored.Ready.label
+#print axioms Two.Ray.Stored.Ready.header
+#print axioms Two.Ray.Stored.Ready.bit
+#print axioms Two.Ray.Stored.Ready.length
+#print axioms Two.Ray.Stored.Ready.gate
+#print axioms Two.Ray.Stored.Ready.halt
+#print axioms Two.Ray.Stored.Ready.choose
+#print axioms Two.Ray.Stored.emitted
+#print axioms Two.Ray.Stored.wired
+#print axioms Two.Ray.Stored.width_eq
+#print axioms Two.Ray.Stored.progress
+#print axioms Two.Ray.Stored.Ready.dispatch
+#print axioms Two.Ray.Stored.Ready.advance
+#print axioms Two.Ray.Stored.trajectory
+#print axioms Two.Ray.Stored.init
+#print axioms Two.Ray.Stored.stored
+#print axioms Two.Ray.Stored.correct
+#print axioms Two.Ray.Stored.causal
+#print axioms Two.Ray.Stored.size_unique
+#print axioms Two.Ray.Stored.unique
+#print axioms Two.Ray.Stored.encoded
+#print axioms Two.Ray.Stored.phase_input
+#print axioms Two.Ray.Stored.prepare
+#print axioms Two.Ray.Stored.observed
+#print axioms Two.Ray.Stored.record
+#print axioms Two.Ray.Stored.accepts
+#print axioms Two.LiveCycle.Relay.simulation
+#print axioms Two.LiveCycle.Relay.valid
+#print axioms Two.LiveCycle.Relay.correct
+#print axioms Two.LiveCycle.Relay.single_one
+#print axioms Two.LiveCycle.Relay.Hot.acquire
+#print axioms Two.LiveCycle.Relay.Arm.instruction
+#print axioms Two.LiveCycle.Relay.Arm.half
+#print axioms Two.LiveCycle.Relay.decision
+#print axioms Two.LiveCycle.Relay.acquire
+#print axioms Two.LiveCycle.Relay.recurring
+#print axioms Two.LiveCycle.Relay.redirect
+#print axioms Double.Relay.Steer.physical
+#print axioms Double.Relay.Steer.recover
+#print axioms Double.Relay.Steer.parities
+#print axioms Double.Relay.Steer.directions
+#print axioms Double.Relay.Steer.measure
+#print axioms Double.Relay.Steer.switch
+#print axioms Double.Relay.Steer.independent
+#print axioms Double.Relay.Steer.track
+#print axioms Double.Relay.Steer.response
+#print axioms Double.Relay.Steer.detected
+#print axioms Double.Relay.Steer.bypass
+#print axioms Double.Relay.Steer.carrier
+#print axioms Double.Relay.Steer.veto
+#print axioms Double.Relay.Steer.times
+#print axioms Double.Relay.Steer.halts
+#print axioms Double.Relay.Steer.launch_halts
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

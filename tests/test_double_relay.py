@@ -2,14 +2,15 @@ from itertools import product
 from unittest import TestCase
 
 from double_counter import CLOCK, MARKER, State
-from double_relay import (CARRY, HEAD, LARGE, PAIR, PROGRAM, RETURNED,
+from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED, STEER,
                           Carry, amount, amount_b, carry_command, carry_decode,
                           carry_install, carry_replay, carry_state, carry_trial,
                           command, decode,
                           family_decode, family_install, family_replay,
                           family_state, family_trial, identify, install,
                           pair_decode, pair_install, pair_replay, pair_state,
-                          pair_trial, replay, state, trial)
+                          pair_trial, replay, state, steer_command, steer_decode,
+                          steer_install, steer_replay, steer_state, steer_trial, trial)
 from orbits import cone, sample
 from rule30 import Row
 
@@ -286,3 +287,81 @@ class DoubleRelayTest(TestCase):
             self.assertEqual(tuple(values), out.amounts)
             self.assertEqual(values[2:], [(-1, a-s), (-2*s, a-s-1), (-2*s-1, a-s-1-u)])
             self.assertEqual(out.fourth, u)
+
+    def test_steer_branch(self):
+        x, y = steer_install(0), steer_install(1)
+        self.assertEqual((x.start, x.left, x.right), (y.start, y.left, y.right))
+        self.assertEqual([x.start+k for k, (p, q) in
+                          enumerate(zip(x.data, y.data, strict=True)) if p != q], [18])
+        self.assertEqual(int(cone(x, -256, -128)[::-1], 2), STEER)
+        for a in (0, 1):
+            path = steer_replay(a, -32, 66)
+            reports = [(0, 1), (1, 1), (2, 2)] if a else [(0, 1), (1, 3), (2, 2), (3, 1), (4, 2)]
+            self.assertEqual([(r.date, r.report) for r in path if r.report], reports)
+            self.assertEqual([r.spend_b for r in path[32:36]], [0, 1, 2*a-1, 1])
+            self.assertEqual([r.spend_c for r in path[32:36]], [1, a, 1, a-1])
+            for date in (-10**32, *range(-33, 36), 10**32):
+                self.assertEqual(steer_command(steer_state(a, date)), steer_state(a, date+1))
+            for date in (-3, 0, 1, 2, 3, 4, 5, 12):
+                row = steer_install(a, date)
+                self.assertEqual(steer_decode(row), steer_state(a, date))
+                nxt = steer_install(a, date+1)
+                lo = min(row.start-64, nxt.start)-155
+                stop = 172+64*date
+                _, (observed,) = sample(row, [(64, lo, stop-lo)])
+                self.assertEqual(observed, cone(nxt, lo, stop))
+                self.assertEqual(cone(row, 64*date-192, stop), cone(carry_install(a, date), 64*date-192, stop))
+        self.assertEqual(steer_replay(0, 0, 6, "python"), steer_replay(0, 0, 6))
+
+    def test_steer_veto(self):
+        self.assertEqual(COMPLETED, MARKER+"101110")
+        windows = [(t, 0, 15) for t in range(1025)]
+        x = steer_install(0)
+        for flip in (None, (65, 9), (128, 26), (192, 19), (193, 9)):
+            _, data = sample(x, windows, flip=flip)
+            self.assertEqual([k for k, raw in enumerate(data) if raw == COMPLETED],
+                             [256] if flip is None else [])
+        for bit in (0, 1):
+            _, data = sample(steer_install(bit, -32), [(t, 0, 15) for t in range(2451)])
+            self.assertEqual([k for k, raw in enumerate(data) if raw == COMPLETED],
+                             [] if bit else [2048+256])
+        _, (alternate,) = sample(x, [(192, 0, 76)], flip=(128, 26))
+        self.assertEqual(amount_b(alternate), -2)
+
+    def test_steer_scalar(self):
+        # Independent scalar computation including the entire 256-cell
+        # left clock suffix susceptible to these single-cell perturbations.
+        selected = [(0, 0, d, u) for d, u in product((0, 1), repeat=2)]
+        for a, s, d, u in selected+[(0, 1, 0, 1), (1, 1, 0, 1)]:
+            x = steer_install(a)
+            cells = list(map(int, cone(x, -512, 332)))
+            amounts = []
+            for t in range(257):
+                j = 512-t
+                if t == 65:
+                    self.assertEqual(cells[j+9], a)
+                    cells[j+9] = s
+                if t == 192 and s == 0:
+                    self.assertEqual(cells[j+19], 0)
+                    cells[j+19] = d
+                if t == 193:
+                    self.assertEqual(cells[j+9], 1)
+                    cells[j+9] = u
+                raw = "".join(map(str, cells[j:j+76]))
+                if t % 64 == 0:
+                    amounts.append((amount_b(raw), amount(raw, pair=True)))
+                else:
+                    self.assertFalse(raw.startswith(MARKER))
+                self.assertEqual(raw.startswith(COMPLETED), t == 256 and not s and not d and bool(u))
+                if t != 256:
+                    cells = [p ^ (q | r) for p, q, r in zip(cells, cells[1:], cells[2:])]
+            self.assertEqual("".join(map(str, cells[:256])), cone(CLOCK, -256, 0))
+            out = steer_trial(a, s, u, down=d)
+            self.assertEqual(out, steer_trial(a, s, u, "python", down=d))
+            self.assertEqual(out.amounts, tuple(amounts))
+            self.assertEqual(out.amounts[3], (-2*s, a-s-1))
+            self.assertEqual(out.amounts[4], (-1-2*s, a-s-1+(1-s)*u*(1-2*d)))
+        for params in (dict(bit=1, second=0), dict(bit=1, down=1),
+                       dict(bit=0, second=1, fourth=0), dict(bit=0, down=2)):
+            with self.assertRaises(ValueError):
+                steer_trial(**params)

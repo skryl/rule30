@@ -53,7 +53,7 @@ def wire (p : Table m) (t : Nat) :=
 
 variable {p : Table m} {t : Nat} {c : State m}
 
-private theorem source (p : Table m) (c : State m) (x : Bool) (i : Nat)
+theorem source (p : Table m) (c : State m) (x : Bool) (i : Nat)
     (l : i<count (step p c) x) :
     fromSlot (p c.pc) x i≤count c x ∧
     (fromSlot (p c.pc) x i<count c x ↔ i+1<count (step p c) x) := by

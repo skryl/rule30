@@ -12,7 +12,7 @@ open Switch (Strip)
 def launch (a : Bool) := world (finalWord a a true) (-256)
 
 private def west : Nat := 0xaac3d34f577d8a36b71e92bdf56c059c6bf62e75587a69eaefb146d6e3d257be
-private def ending (w : Nat) := (w <<< 256) ||| west
+def ending (w : Nat) := (w <<< 256) ||| west
 private def wide (a : Bool) := (input a <<< 256) |||
   0x1af615a4823643c6bcb697cfb75dd45be2e7e16890bc80ed6579b1928b57613d
 
@@ -20,7 +20,7 @@ private theorem pattern : ∀ i : Fin 256,
     Quick.Decade.ground 0 (255-i.val)=west.testBit i.val := by
   decide +kernel
 
-private theorem end_strip (w : Nat) : Strip (seed w) (-256) (ending w) := by
+theorem end_strip (w : Nat) : Strip (seed w) (-256) (ending w) := by
   intro i
   rw [ending,Nat.testBit_or,Nat.testBit_shiftLeft]
   by_cases small : i<256
@@ -55,7 +55,7 @@ private theorem returning (a s u : Bool) :
       ending (finalWord a s u) := by
   decide +revert +kernel
 
-private theorem left64 {x y : Row} {p : Int} (h : ∀ i<p, x i=y i) :
+theorem left64 {x y : Row} {p : Int} (h : ∀ i<p, x i=y i) :
     ∀ i<p-64, run x 64 i=run y 64 i := by
   intro i hi
   apply light_cone

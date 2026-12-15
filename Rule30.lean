@@ -46,6 +46,9 @@ import Rule30.DoubleLiveCycleRead
 import Rule30.DoubleLiveCycleFast
 import Rule30.TwoFeedbackSimulation
 import Rule30.CompassGrowthCounterScaleOne
+import Rule30.TwoRayInput
+import Rule30.DoubleLiveCycleRelayRun
+import Rule30.DoubleRelaySteer
 -- End noncyclic research
 
 import Rule30.Cascade
