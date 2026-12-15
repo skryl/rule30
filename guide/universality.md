@@ -81,6 +81,12 @@ high at tick 98, it cannot trigger the detector. The two initial
 rows differ at just one site. The patch still prepares a single
 inspection time.
 
+[Duel](../FORWARD_LOOM_DUEL.md) connects a generated Queue tap to
+a comparison on a nonregular family. Two opposing lengths encode
+m and n. A mismatch reports upon comparison. On a tie a generated
+bit decides. The construction calculates the contact time from the
+structured input. Finding it autonomously is still open.
+
 ## Distance, collision and closure
 
 On [Bell's period-fifteen background](../COMPASS_BELL_SEVEN_EDGE.md)
@@ -160,6 +166,12 @@ can persist after an arbitrary finite list of successful population
 comparisons. A short 13-site word appears indefinitely. The full
 171-site detector remains silent forever. Both situations use a
 single fixed pair of backgrounds across programs and inputs.
+
+[Sweep](../HIDDEN_TILE_SWEEP.md) goes through a whole list of
+comparisons even if some of them report. The same 171 sites serve
+again after either outcome. On the threshold-one NOR experiments
+the proof gives every firing tick. The initial patch contains all
+of the comparisons.
 
 ## Two ways to read a cyclic tag computation
 
