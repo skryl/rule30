@@ -42,15 +42,15 @@ theorem weight_period (rep : Repeats x i T p) (v : Bool) (late : T ≤ s) :
     omega
 
 /-- At any late failure of the neighbor's period, there is a low sample
-between 4n and 11n+1 ticks earlier, for every n in range. -/
-theorem low_distance (rep : Repeats x i T p) (pos : 0 < n)
-    (late : T+11*n+1 ≤ t)
+between 4n and 11n+1−⌊n/5⌋ ticks earlier, for every n in range. -/
+theorem low_distance_fast (rep : Repeats x i T p) (pos : 0 < n)
+    (late : T+(11*n+1-n/5) ≤ t)
     (fail : run x (t+p) (i-1) ≠ run x t (i-1)) :
-    ∃ d, 4*n ≤ d ∧ d ≤ 11*n+1 ∧ run x (t-d) i = false := by
+    ∃ d, 4*n ≤ d ∧ d ≤ (11*n+1-n/5) ∧ run x (t-d) i = false := by
   apply Classical.byContradiction
   intro none
-  let r := t-(11*n+1)
-  have high (k : Nat) (hk : k < 7*n+2) : run (run x r) k i = true := by
+  let r := t-((11*n+1-n/5))
+  have high (k : Nat) (hk : k < (7*n+2-n/5)) : run (run x r) k i = true := by
     rw [← run_add]
     cases h : run x (r+k) i with
     | true => rfl
@@ -60,13 +60,22 @@ theorem low_distance (rep : Repeats x i T p) (pos : 0 < n)
       refine ⟨t-(r+k),by unfold r; omega,by unfold r; omega,?_⟩
       rwa [show t-(t-(r+k))=r+k by unfold r; omega]
   obtain ⟨_,ne⟩ := leak rep (by omega) fail
-  have eq := shield (x:=run x r) (y:=run x (r+p)) high (by
+  have eq := shield_fast (x:=run x r) (y:=run x (r+p)) high (by
     intro u
     rw [← run_add,← run_add,show r+p+u = r+u+p by omega,rep _ (by unfold r; omega)])
     (n:=n) (by omega) (4*n-1) 1 (by omega) (by omega)
-  rw [← run_add,← run_add,show r+(7*n+2+(4*n-1))=t by unfold r; omega,
-    show r+p+(7*n+2+(4*n-1))=t+p by unfold r;omega,Int.natCast_one] at eq
+  rw [← run_add,← run_add,show r+((7*n+2-n/5)+(4*n-1))=t by unfold r; omega,
+    show r+p+((7*n+2-n/5)+(4*n-1))=t+p by unfold r;omega,Int.natCast_one] at eq
   exact ne eq.symm
+
+/-- At any late failure of the neighbor's period, there is a low sample
+between 4n and 11n+1 ticks earlier, for every n in range. -/
+theorem low_distance (rep : Repeats x i T p) (pos : 0 < n)
+    (late : T+11*n+1 ≤ t)
+    (fail : run x (t+p) (i-1) ≠ run x t (i-1)) :
+    ∃ d, 4*n ≤ d ∧ d ≤ 11*n+1 ∧ run x (t-d) i = false := by
+  obtain ⟨d,lo,hi,bit⟩ := low_distance_fast rep pos (by omega) fail
+  exact ⟨d,lo,by omega,bit⟩
 
 private theorem many_low (rep : Repeats x i T p)
     (fail : run x (t+p) (i-1) ≠ run x t (i-1))

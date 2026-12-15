@@ -7,6 +7,7 @@ Suppose the center trace from a single black cell has period `p > 0` after some 
 | `center_three_in_28` | Arbitrarily late 28-tick intervals contain at least three ones. |
 | `center_three_in_24` | Arbitrarily late 24-tick intervals contain at least three zeros. |
 | `center_three_ones`, `center_three_zeros` | Every period of length at least 28 has at least three ones. Every period of length at least 24 has at least three zeros. |
+| `center_zeros_fast` | At least `k+3` zeros are necessary for `p ≥ Zeros.span k`. |
 | `center_zeros` | Every period of length at least `24 · 3^k` has at least `k+3` zeros. |
 | `center_high_distance` | For each positive integer `m`, two ones in the infinite tail occur at distance `d` with `m ≤ d < m + Burst.separation m`. |
 | `center_high_weight` | Write `H(0)=1` and `H(k+1)=H(k)+Burst.separation(H(k))`. If `p+1 ≥ 2H(k)`, the number of ones `w` satisfies `w(w−1) ≥ 2k`. |
@@ -23,6 +24,39 @@ Suppose every pair of successive gaps between ones contains at least 26 zeros in
 ## Three zeros
 
 Take a late tick when the left neighbor fails to repeat. The observed bit must be zero. If the preceding 23 observed bits are all ones, the right neighbor is forced low. If there is just one zero among them, write `g` for the number of intervening ones. The right neighbor is forced high exactly when `g` is 0, 2, 4, or 6. Either case again forces the left neighbor to repeat. `CenterZeros.lean` verifies the second case on seven right cells. Adding disjoint earlier intervals from `low_distance` sharpens the logarithmic count bound.
+
+## Faster propagation under a held one
+
+Nine ticks is a sharp bound for forcing the next pair to become
+`01` to the right of a cell held high. But five such delays cannot
+occur in succession. [The proof](Rule30/PrizePin.lean) works backward
+from the condition that sites 9 and 10 read `01`. At width 18,
+44 applications of the universal preimage with high input give every
+possible starting prefix. Each preimage allows either value of the
+exterior bit. Lean checks the entire equality in the kernel.
+
+Restarting the argument at site 10 saves one tick per five pairs.
+Pair `n` has settled by tick `9n − ⌊n/5⌋`. In the [shield
+argument](Rule30/CenterShield.lean), this reduces the necessary high
+pulse to `7n + 2 − ⌊n/5⌋` ticks for the same subsequent `4n` samples.
+For example, 36 ones followed by 20 arbitrary bits cannot be a period.
+
+At a late mismatch, [low_distance_fast](Rule30/CenterWeight.lean)
+therefore forces a zero at a distance between `4r` and
+`11r + 1 − ⌊r/5⌋` inclusive, for each positive `r` with enough history.
+Start with the 24 ticks containing three zeros. For a window of
+length `s` take `r = ⌈s/4⌉`, so the new zero lies strictly outside it.
+This gives the recurrence
+
+```text
+span(0)   = 24
+span(k+1) = 11r + 2 − ⌊r/5⌋,  r = ⌈span(k)/4⌉.
+```
+
+The thresholds begin 24, 67, 186, 510, 1385 and 3750. Thus a
+period of length 3750 would require at least eight zeros. The proof
+`Zeros.span_bounds` verifies the comparison with the earlier
+`24 · 3^k` bound for all k.
 
 ## More ones at large scales
 

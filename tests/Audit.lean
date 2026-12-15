@@ -411,6 +411,11 @@ audit_batch {
 #print axioms Rule30.Center.center_gap
 #print axioms Rule30.Center.center_gap16
 #print axioms Rule30.Center.center_high_plateau
+#print axioms Rule30.Plan.Pinned.five_pairs
+#print axioms Rule30.Plan.Pinned.fast_pair
+#print axioms Rule30.Center.center_high_plateau_fast
+#print axioms Rule30.Center.low_distance_fast
+#print axioms Rule30.Center.center_zeros_fast
 #print axioms Rule30.Center.center_sparse_burst
 #print axioms Rule30.Center.center_catalog
 #print axioms Rule30.Center.Edge.no_spatial

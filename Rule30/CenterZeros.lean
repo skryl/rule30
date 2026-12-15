@@ -110,13 +110,28 @@ theorem triples {z : Int} (edge : Edge x z) (hp : 0 < p)
   obtain ⟨a,b,lo,ab,bt,atA,atB,atT⟩ := near rep (by omega) fail
   exact ⟨a,b,t,by omega,ab,bt,by omega,atA,atB,atT⟩
 
+/-- At successive scales look for another zero strictly before the
+previous window. The first thresholds are 24, 67, 186, 510. -/
+def span : Nat → Nat
+  | 0 => 24
+  | k+1 =>
+    let r := (span k + 3)/4
+    11*r + 2 - r/5
+
+theorem span_bounds (k : Nat) : 24 ≤ span k ∧ span k ≤ 24*3^k := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    rw [span, Nat.pow_succ]
+    omega
+
 private theorem many (rep : Repeats x i T p)
     (fail : run x (t+p) (i-1) ≠ run x t (i-1))
-    (k : Nat) (late : T+n ≤ t+1) (room : 24*3^k ≤ n) :
+    (k : Nat) (late : T+n ≤ t+1) (room : span k ≤ n) :
     k+3 ≤ weight x i false (t+1-n) n := by
   induction k generalizing n with
   | zero =>
-    simp only [Nat.pow_zero,Nat.mul_one] at room
+    rw [span] at room
     obtain ⟨a,b,lo,ab,bt,atA,atB,atT⟩ := near rep (by omega) fail
     let s := t+1-n
     have first := weight_of_hit (s:=s) (n:=b-s) (by omega) (by omega) atA
@@ -129,22 +144,28 @@ private theorem many (rep : Repeats x i T p)
     change 3 ≤ weight x i false s n
     omega
   | succ k ih =>
-    rw [Nat.pow_succ] at room
-    let m := 24*3^k
-    have pos : 0 < 3^k := Nat.pow_pos (by decide)
-    obtain ⟨d,lo,hi,zero⟩ := low_distance (n:=6*3^k) rep (by omega) (by omega) fail
+    let m := span k
+    let r := (m+3)/4
+    have pos : 24 ≤ m := (span_bounds k).1
+    change 11*r+2-r/5 ≤ n at room
+    have fit : m ≤ 4*r := by unfold r; omega
+    obtain ⟨d,lo,hi,zero⟩ := low_distance_fast (n:=r) rep (by omega) (by omega) fail
     have now := weight_of_hit (s:=t+1-n) (n:=n-m) (by omega) (by omega) zero
     have more := ih (n:=m) (by omega) (Nat.le_refl _)
     have split := weight_add x i false (t+1-n) (n-m) m
     rw [show n-m+m=n by omega,show t+1-n+(n-m)=t+1-m by omega] at split
     omega
 
-theorem weight_bound {z : Int} (edge : Edge x z) (rep : Repeats x i T p)
-    (k : Nat) (length : 24*3^k ≤ p) : k+3 ≤ weight x i false T p := by
-  have pp : 0 < 3^k := Nat.pow_pos (by decide)
+theorem weight_bound_fast {z : Int} (edge : Edge x z) (rep : Repeats x i T p)
+    (k : Nat) (length : span k ≤ p) : k+3 ≤ weight x i false T p := by
+  have pp := (span_bounds k).1
   obtain ⟨t,late,_,fail⟩ := conflict edge (by omega) rep (T+p+(z-i).toNat) (by omega) (by omega)
   have w := many rep fail k (n:=p) (by omega) length
   rwa [weight_period rep false (by omega)] at w
+
+theorem weight_bound {z : Int} (edge : Edge x z) (rep : Repeats x i T p)
+    (k : Nat) (length : 24*3^k ≤ p) : k+3 ≤ weight x i false T p :=
+  weight_bound_fast edge rep k (Nat.le_trans (span_bounds k).2 length)
 
 end Rule30.Center.Zeros
 
@@ -155,6 +176,10 @@ theorem center_three_in_24 (hp : 0 < p) (rep : Repeats Counter.one 0 T p) (N : N
     ∃ a b c, N ≤ a ∧ a < b ∧ b < c ∧ c < a+24 ∧ run Counter.one a 0 = false ∧
       run Counter.one b 0 = false ∧ run Counter.one c 0 = false :=
   Zeros.triples single hp rep N
+
+theorem center_zeros_fast (rep : Repeats Counter.one 0 T p)
+    (k : Nat) (length : Zeros.span k ≤ p) : k+3 ≤ weight Counter.one 0 false T p :=
+  Zeros.weight_bound_fast single rep k length
 
 theorem center_zeros (rep : Repeats Counter.one 0 T p)
     (k : Nat) (length : 24*3^k ≤ p) : k+3 ≤ weight Counter.one 0 false T p :=
