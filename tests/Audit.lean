@@ -12776,6 +12776,7 @@ audit_batch {
 #print axioms ForwardPace.byDepth
 }
 
+audit_batch {
 #print axioms ForwardPace.upper
 #print axioms ForwardPace.sufficient
 #print axioms ForwardPace.positive
@@ -13026,6 +13027,9 @@ audit_batch {
 #print axioms Transit.Film.Mark.both_bit
 #print axioms Transit.Film.avoid_bit
 #print axioms Transit.Film.cut
+}
+
+audit_batch {
 #print axioms Transit.Film.roll_bit
 #print axioms Transit.Film.turn_bit
 #print axioms Transit.Film.Cut.closed
@@ -13276,6 +13280,9 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Station.Choice.loaded
 #print axioms Rotor.Front.Pair.Compass.Queue.Station.Choice.period
 #print axioms Rotor.Front.Pair.Compass.Queue.Station.Choice.even
+}
+
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Station.Choice.sensor
 #print axioms Rotor.Front.Pair.Compass.Queue.Station.Choice.reads
 #print axioms Rotor.Front.Pair.Compass.Queue.Station.Choice.drains
@@ -13526,6 +13533,8 @@ audit_batch {
 #print axioms HeadBeacon.exactPrefix
 #print axioms HeadBeacon.sameLength
 #print axioms HeadBeacon.prepare
+}
+
 #print axioms HeadBeacon.instant
 #print axioms HeadBeacon.raw
 #print axioms HeadBeacon.space

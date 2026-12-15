@@ -8,7 +8,9 @@
 tag program. An external observer can follow every step, including
 [the return of a surviving zero](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
 [Ring](../COMPASS_RING.md) puts a [13-phase clock](../WATCH_HEAD_PILOT.md)
-beside the register. It exposes a one-cell mark at step boundaries.
+beside the register. Its extension
+[Bell](../COMPASS_BELL.md) computes the mark in a single tick at the
+start of every instruction for arbitrary programs.
 The [two encodings](universality.md) face the same problem of telling
 the true marks apart from pulses between steps.
 

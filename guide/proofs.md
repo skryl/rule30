@@ -13,6 +13,10 @@ Rows are functions from the integers to bits. The local update is
 
 | Lean module | Theorems and scope |
 | --- | --- |
+| [Bell gate](../Rule30/CompassBellGate.lean), [orbit](../Rule30/CompassBellOrbit.lean) and [output](../Rule30/CompassBellOutput.lean) | Every table and input. At a recognized launch one tick computes the marked event. The output row encodes the program, phase and tape. |
+| [Stationary Queue](../Rule30/CompassQueueStation.lean) | A prescribed generated read controls a permanent alarm on a one-rule family with one variable bit. |
+| [Three-entry decision](../Rule30/CompassTriadSource.lean), [pass bound](../Rule30/CompassTrimBound.lean) and [classification](../Rule30/CompassClassTest.lean) | Marked reachability is decidable for every three-entry table. A test on the two unmarked entries decides regularity. |
+| [Active word](../Rule30/WatchHeadBeaconGrowth.lean) | Every bit can affect whether an externally read queue drains or grows without bound. |
 | [Queue steps](../Rule30/CompassQueueState.lean), [empty tape](../Rule30/CompassQueueTrial.lean) and [marked one](../Rule30/CompassQueueMarked.lean) | Every cyclic tag table and tape. An external observer selects the steps on one trajectory. |
 | [Ring signals](../Rule30/CompassRingSignal.lean) and [three cells](../Rule30/CompassRingTriple.lean) | At a recognized start, read the phase and the head or detect emptiness. |
 | [Cursor](../Rule30/CompassShuttleTrial.lean), [memory bound](../Rule30/CompassShuttleMemory.lean) and [sensor](../Rule30/CompassBeamTrial.lean) | Alternate ways to find the end of a Ring command. The sensor positions encode information from earlier rows. |

@@ -13,7 +13,8 @@ bit per instruction. All 316 ticks run without outside input.
 [![Rule 30 spells seven characters one bit at a time. Watch the recording.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
 
 **Is Rule 30 Turing universal?** Still open. An observer can follow
-any cyclic tag program on one run. Watch the [original zero survive
+any cyclic tag program on one run. A [one-tick gate](COMPASS_BELL.md)
+reports a halt at recognized instruction starts. Watch the [original zero survive
 an append](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
 The [same pulse on two inputs](https://rule30.computer/#circuits?demo=growth&mode=tagmark&t=4704)
 shows why [detecting a halt](guide/universality.md) is harder.

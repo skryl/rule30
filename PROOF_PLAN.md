@@ -7,26 +7,36 @@ allow the observer to remain a tool for verifying the simulation.
 
 | Construction | Verified | Still required |
 | --- | --- | --- |
-| [Queue](COMPASS_QUEUE.md) | Any cyclic tag program and input. The program is in the finite patch. The observer recognizes every step and preserves the entire tape. | Recover the marked event without externally selected launches. |
-| [Ring](COMPASS_RING.md) | A three-entry program supplied to the observer. Individual cells signal the head and each marked one at launches. | Separate these pulses from identical pulses between commands. Prove a universal source or extend the program class. |
-| [Shuttle](COMPASS_SHUTTLE.md) and [Beam](COMPASS_BEAM.md) | A cursor or a pair of sensors replaces a saved strip of the Ring tape. | The observer still carries information in positions and chooses what to measure. |
+| [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
+| [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. The reader finds each step. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm for a one-rule family. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
 
-[Cook's halt words](COOK.md) motivate a direct test. At fixed program
-the two installed layouts have exactly the same set of finite spatial
-and temporal words for every input. This rules out a freely located
-word on those encodings. The [moving edge](COMPASS_RING_WINDOW.md)
-also loses information about the pilot. Look for an exact alarm at
-absolute sites or modify the encoding so that inputs can produce
-different local signals. Test every tick, especially between steps.
+**What to keep from the original Ring.** The [three-entry layout](COMPASS_RING.md)
+has a [returning cursor](COMPASS_SHUTTLE.md) and [two sensors](COMPASS_BEAM.md)
+that replace a saved strip of tape. But marked reachability for
+[every three-entry program is decidable](COMPASS_TRIAD.md). The first
+marked pass has a [logarithmic bound](COMPASS_TRIM.md) in the initial
+number of ones. We also know [exactly when the language is regular](COMPASS_CLASS.md).
+Use Bell for arbitrary programs.
+
+**Where to look for an alarm.** [Cook's halt words](COOK.md) motivate a
+direct test. At fixed program the installed layouts have the same set
+of finite spatial and temporal words for every input. This holds even
+across different programs on Bell. The [moving edge](COMPASS_RING_WINDOW.md)
+can lose all information about a marked event. Adding a [finite clock](COOK_CLOCK.md)
+to a test of the current moving row still gives a decidable language.
+Try an absolute site or change the encoding so that different inputs
+can produce different local signals. An [active word](WATCH_HEAD_BEACON.md)
+can already separate histories at both fronts of a four-entry queue.
+Every bit can influence whether the queue drains or grows without bound.
 
 **Output at a marked launch.** [One width measurement](COMPASS_SPAN.md)
-now recovers the complete phase and tape on both layouts. It works
-through the first strobe interval. A marked step can also be inverted
-given the next launch. A separate [single moving path](FORWARD_SLICE.md)
-tracks Queue with at most three observations per depth. The timing
-calculation remains external. The priority is an unrestricted signal
-that identifies the event, with a proved timing relation if we want
-to extract the tape directly.
+recovers the phase and tape on Queue and Ring. It works through the
+first strobe interval. A marked step can also be inverted given the
+next launch. On [Bell](Rule30/CompassBellOutput.lean) the measurement
+also recovers the program from the gate output row. No earlier rows
+are needed. A [single moving path](FORWARD_SLICE.md) follows Queue
+with at most three observations per depth. A [three-timer reader](FORWARD_DELAY.md)
+uses relative delays. Both require unbounded timing information.
 
 **Two counters.** A [recurring comparison](WATCH_HEAD_EQUITY.md)
 now selects the amount to increment. When U is larger, V gains one
@@ -380,16 +390,20 @@ describes this route and four alternatives.
 | Old triples compute independently while a nonlinear result generates new pairs | [Checked in Lean](COUPLED_READ.md). The new pairs alternate. |
 | A NAND result selects both input bits of the next gate | [Checked in Lean](ECHO_PATH.md), using [two writes](ECHO_ARCHIVE.md). One bit crosses each instruction boundary. |
 | Four commands at a moving program boundary and an invertible archive | [Checked in Lean](PACKET_DIAGONAL.md). The active register has two states. |
-| A Rule 30 encoder, decoder and inductive invariant simulating a universal source | **Missing** |
+| Every step of an arbitrary marked cyclic tag system at externally selected times | [Queue](COMPASS_QUEUE.md) and [Bell](COMPASS_BELL.md) have a proved invariant on one unedited orbit. |
+| The same simulation with an exact halt signal independent of the external schedule | **Missing** |
 
 ## What to try next
 
-**Test the signal independently of the reader.** First distinguish the
-three-entry pilot inputs 000 and 001. Both light the same moving cell
-at tick 4,704. Then prepend arbitrary groups of three zeros and verify
-the whole family. Require both soundness and eventual reporting on
-arbitrary inputs. Transfer the result to the universal table. The
-following experiments pursue alternative control mechanisms.
+**Test the signal independently of the reader.** On compact Bell the
+four-entry example starts with a single one. A newly generated one fires
+the gate at tick 1,671,969. On empty input the gate already pulses at
+tick 97. Demand a proof of silence for every nonmarking input. For
+Queue, test a [stationary contact](COMPASS_QUEUE_STATION.md) with
+several unknown bits and a data-dependent arrival time. A [finite
+filter](COMPASS_QUEUE_FILTER.md) at a single site must remember enough
+to handle long shared prefixes. A [two-bit window](TRANSIT_FILM.md)
+on an interior walk fails on two specific programs.
 
 **Let an old record decide what goes into a new one.** The earlier
 milestone of rereading the whole first output on a second sweep is now

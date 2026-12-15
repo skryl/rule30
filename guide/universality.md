@@ -14,8 +14,16 @@ prescribed site would suffice.
 
 | Layout | What the cells supply | What the external reader does |
 | --- | --- | --- |
+| [Bell](../COMPASS_BELL.md), the extended Ring | At every instruction start the head bit and phase feed a one-tick gate. A single cell reports their conjunction for **any table and input**. | Recognizes starts by measuring the width and waiting for the correct pop and append. |
 | [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | Uses the table dimensions and head address. It finds the end and compares a strip with the row after removing the head. |
-| [Ring](../COMPASS_RING.md) | Literal signals for empty, head and phase on a one at the start of each step. | Holds a three-entry table, finds the starts and recognizes the returns. Universality of this restricted source class is unknown. |
+
+**The two strongest signals so far.** On [Bell](../COMPASS_BELL.md)
+a generated one reaches the designated phase and lights the gate at
+tick 1,671,969. On an empty tape the same gate pulses at tick 97.
+A modified [Queue](../COMPASS_QUEUE_STATION.md) does have a stationary
+alarm with no false positives for a one-rule family. It samples a
+generated symbol at a time chosen during preparation. The open step
+is detecting an arbitrarily late event on an arbitrary program.
 
 **Watch an actual step.** With tape 10 the [reader removes a one](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=256).
 The other zero survives and the [new zero follows it](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
@@ -33,7 +41,9 @@ can miss the distinction on longer examples.
 
 **Where is the output?** At a genuine marked launch, [one width
 measurement](../COMPASS_SPAN.md) gives the phase and entire tape.
-Even at the next launch we can invert the marked operation. This
+On [Bell](../Rule30/CompassBellOutput.lean) the same row as the gate
+output gives the entire program as well. On Queue and the original
+Ring we can also invert a marked step at the next launch. This
 answers the readout question when the signal timing is known.
 A [single forward path](../FORWARD_SLICE.md) can also track Queue
 without returning to a previous observation. Its timing computations
@@ -49,17 +59,23 @@ still open. Even an [extra periodic clock](../COOK_CLOCK.md) does
 not let a test of the current moving row recognize a universal
 marked language on either encoding.
 
-**Which simpler tests work?** A [record of blank runs](../COMPASS_RING_PEAK.md)
-reads the Ring input. The [three-entry pilot](../COMPASS_PILOT.md)
-has a 70-state decision procedure. This gives an exact test for
-that particular program. The [Ring sensor](../COMPASS_RING_SENSOR.md),
-[Queue alarm tests](../COMPASS_QUEUE_ALARM.md) and
-[slower moving paths](../TRANSIT_DRIFT.md) expose false positives
-for several simpler proposals.
+**Why extend Ring?** For the [original Ring](../COMPASS_RING.md),
+[every three-entry marked program is decidable](../COMPASS_TRIAD.md).
+The first mark, if any, comes within a [logarithmic number of
+passes](../COMPASS_TRIM.md) in the initial number of ones. A
+[complete classification](../COMPASS_CLASS.md) tells which tables
+admit a finite automaton reading the input. Those are exactly the
+cases accessible to a [finite reader of record colours](../COMPASS_RING_COLOR.md).
+[Three forward cursors](../COMPASS_QUEUE_HALF.md) can recognize
+a nonregular example on a four-rule family.
 
-Two more approaches use [timed probes](../TRANSIT_TIMED.md)
-to avoid storing a copy of the tape or a [program bit](../WATCH_HEAD_EMITTER.md)
-that affects both growing fronts.
+**What other tests have been tried?** A [three-timer reader](../FORWARD_DELAY.md)
+can follow Queue without saving the tape. It still needs arbitrarily
+large timers. A [finite filter at a fixed site](../COMPASS_QUEUE_FILTER.md)
+and [two readings on a moving path](../TRANSIT_FILM.md) face explicit
+limitations on test programs. A different [active word](../WATCH_HEAD_BEACON.md)
+can change the orbit near both fronts. Every bit can decide whether
+a four-rule queue empties or grows forever.
 
 ## Five routes under study
 
