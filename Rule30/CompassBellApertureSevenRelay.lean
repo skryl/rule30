@@ -18,7 +18,7 @@ theorem later (d : Nat) : phase (d+1)=phase d+1 := by
 
 def signal (t : Time) (_ b c : Digit) := decide (t=6) && tag b && !bit b && !bit c
 def fill (t : Time) (i : Nat) := binary (wall (t.val+1) i) false
-def model : Scheme := ⟨signal,16,fill⟩
+def model : Scheme := ⟨signal,16,fill,fun t => decide (t≠0)⟩
 abbrev reader := scanner model
 
 def extent (w : List Bool) (d : Nat) := width w+15+16*d

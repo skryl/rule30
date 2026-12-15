@@ -598,3 +598,6 @@ import Rule30.CompassBellApertureSevenCircuitPhases
 import Rule30.WatchHeadCanalSyncEdit
 import Rule30.CompassBellCrestGridPaceRegular
 import Rule30.ForwardLoomHistoryStrip
+import Rule30.CompassBellApertureSevenAnchorOrder
+import Rule30.HiddenTileBufferDigits
+import Rule30.ForwardLoomHistoryMinimum
