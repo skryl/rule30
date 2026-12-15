@@ -37,6 +37,22 @@ after the full proof succeeds.
 
 ## Current experiments
 
+**Prioritize a reusable clock input.** Seek a read head or local
+copy that repeatedly visits a bounded region, with harmless
+ordinary commands and a distinct break on a genuine halt. The
+[direct Binary taps escape](COMPASS_QUEUE_BINARY_DRIFT.md) on
+every periodic left background. Aligning launches to a fixed
+clock phase does not by itself align arrival or identify genuine
+launches. Try a separate return path. Preserve the difference
+between a clock that merely stays quiet and ordinary data that
+actually reaches it without disturbing it.
+
+Compare [one-bit repair](WATCH_HEAD_CANAL_CHIME_REPAIR.md),
+[Capsule](FORWARD_LOOM_CAPSULE.md), [an eleven-tick clock](QUICK_STOP_CHIME.md),
+[repeated ordinary writes](QUICK_STOP_CHIME_STREAM.md) and
+[the Bud alarm](HIDDEN_TILE_IVY_BUD_ALARM.md). Check whether
+the proposed cause precedes the break on every input.
+
 **The receiver can wait without a deadline.** Use the
 [period-13 port](COMPASS_BELL_SEVEN_SOUND_PORT.md) on the 533-cell
 Canal medium. Watch for the first `000` at x = 0. Two zeros nine

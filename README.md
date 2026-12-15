@@ -38,7 +38,23 @@ Change any combination of those four cells at tick 170. All 15 other
 words keep the oscillator in phase forever. Try
 [turning off a rule bit](https://rule30.computer/#circuits?demo=growth&mode=qflag&word=RULE&t=170)
 to preserve that same `0110` and suppress the alarm. The surrounding
-cells matter. This program writes the word on its first step.
+cells matter. [Damage and repair](WATCH_HEAD_CANAL_CHIME_REPAIR.md)
+restores one missing data bit and brings back the alarm two beats
+later. This program writes the word on its first step.
+
+**Can we put the head beside the clock?** The current Binary queue
+[moves past every fixed site](COMPASS_QUEUE_BINARY_DRIFT.md).
+The first five reads above happen at 33, 201, 212, 218 and 231.
+Lean proves that both ends escape on any periodic left background.
+The clock needs a returning signal, a local copy of the head or
+a different way to store the queue.
+
+[Capsule](FORWARD_LOOM_CAPSULE.md) sends a reserved pair from a
+growing run. [Chime on an 11-tick clock](QUICK_STOP_CHIME.md)
+responds to a generated pair after an initial pop. Its
+[stream variant](QUICK_STOP_CHIME_STREAM.md) admits infinitely
+many ordinary writes with perpetual silence. With a long payload
+the positive alarm precedes completion of the marked append.
 
 The [general Siren experiment](COMPASS_BELL_SEVEN_SOUND_CHORUS.md)
 can feed a real generated bit to a 13-tick receiver for every marked

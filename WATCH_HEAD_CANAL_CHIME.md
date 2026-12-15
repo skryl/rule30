@@ -14,6 +14,9 @@ This uses the same reserved word as [Siren](COMPASS_SIREN.md) in a
 one-command experiment. It does not implement Siren's reproducing
 table or identify the first mark of an arbitrary cyclic tag program.
 
+See the [damaged and repaired write](WATCH_HEAD_CANAL_CHIME_REPAIR.md)
+and [the positions of both queue ends](COMPASS_QUEUE_BINARY_DRIFT.md).
+
 ## Initial row and actual write
 
 Use the period-533 Canal wall through site 0, the low bit of
