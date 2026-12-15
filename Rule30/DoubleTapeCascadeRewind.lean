@@ -116,11 +116,11 @@ theorem rewind.done (x : Row) (c : Int) (t r : Nat) (i : Int) (lo : i<c) :
 
 /-- Agreement of the output below a cut plus 2t input bits at the cut
 determines the whole lower input. In particular the bit at c+2t is free. -/
-theorem unique {x y : Row} {c : Int} {t : Nat}
+theorem uniqueBand {x y : Row} {a c : Int} {t : Nat}
     (upper : ∀ i, c≤i → i<c+2*t → x i=y i)
-    (lower : ∀ i<c, frame x t i=frame y t i) :
-    ∀ i<c, x i=y i := by
-  have go (d : Nat) (i : Int) (lo : c-d≤i) (hi : i<c+2*t) : x i=y i := by
+    (lower : ∀ i, a≤i → i<c → frame x t i=frame y t i) :
+    ∀ i, a≤i → i<c → x i=y i := by
+  have go (d : Nat) (i : Int) (l : a≤i) (lo : c-d≤i) (hi : i<c+2*t) : x i=y i := by
     induction d generalizing i with
     | zero => exact upper _ (by omega) hi
     | succ d ih =>
@@ -131,9 +131,15 @@ theorem unique {x y : Row} {c : Int} {t : Nat}
         intro j l h
         by_cases eq : j=i
         · simp [attach,eq]
-        rw [attach,if_pos (by omega),ih j (by omega) (by omega)]
-      rw [attach.response,lower i (by omega)] at a
+        rw [attach,if_pos (by omega),ih j (by omega) (by omega) (by omega)]
+      rw [attach.response,lower i l (by omega)] at a
       exact (show ∀ u v w : Bool, (u ^^ (v ^^ w))=w → u=v by decide) _ _ _ a
-  exact fun i hi => go (c-i).toNat i (by omega) (by omega)
+  exact fun i l hi => go (c-i).toNat i l (by omega) (by omega)
+
+theorem unique {x y : Row} {c : Int} {t : Nat}
+    (upper : ∀ i, c≤i → i<c+2*t → x i=y i)
+    (lower : ∀ i<c, frame x t i=frame y t i) :
+    ∀ i<c, x i=y i :=
+  fun i hi => uniqueBand (a:=i) upper (fun k _ => lower k) i (Int.le_refl _) hi
 
 end Rule30.Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm

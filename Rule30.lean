@@ -113,6 +113,10 @@ import Rule30.DoubleLiveRoutePathsCausal
 import Rule30.TwoBarringtonMachine
 import Rule30.TwoFeedbackFiveProbe
 import Rule30.TwoReachTrim
+import Rule30.TwoDuplexSignInput
+import Rule30.DoubleRelayBits
+import Rule30.TwoReachLocalMachine
+import Rule30.TwoSixValveSelector
 -- End noncyclic research
 
 import Rule30.Cascade

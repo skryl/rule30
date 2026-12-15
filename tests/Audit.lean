@@ -1587,6 +1587,67 @@ audit_batch {
 #print axioms Two.Reach.trim_correct
 #print axioms Two.Reach.trim_size
 }
+
+audit_batch {
+#print axioms Two.Duplex.Signed.arithmetic
+#print axioms Two.Duplex.Signed.low
+#print axioms Two.Duplex.Signed.signed
+#print axioms Two.Duplex.Signed.enough
+#print axioms Two.Duplex.Signed.link
+#print axioms Two.Duplex.Signed.chain
+#print axioms Two.Duplex.Signed.terminal
+#print axioms Two.Duplex.Signed.finite
+#print axioms Two.Duplex.Signed.source
+#print axioms Two.Duplex.Signed.opposed
+#print axioms Two.Duplex.Signed.replies
+#print axioms Two.Duplex.Signed.single
+#print axioms Two.Duplex.Signed.patch
+#print axioms Two.Duplex.Signed.runs
+#print axioms Two.Duplex.Signed.detected
+#print axioms Two.Duplex.Signed.quiet
+#print axioms Two.Duplex.Signed.deadline
+#print axioms Two.Duplex.Signed.neutral
+#print axioms Two.Duplex.Signed.continuation
+#print axioms Two.Duplex.Signed.residual
+#print axioms Two.Duplex.Signed.response
+#print axioms Two.Duplex.Signed.altered
+#print axioms Two.Duplex.Signed.encoded
+#print axioms Two.Duplex.Signed.launch
+#print axioms Two.Duplex.Signed.size_bound
+#print axioms Two.Duplex.Signed.machine
+#print axioms Two.RelayBits.correct
+#print axioms Two.RelayBits.exact
+#print axioms Two.RelayBits.pulse
+#print axioms Two.RelayBits.classification
+#print axioms Two.RelayBits.marker
+#print axioms Two.RelayBits.prescribed
+#print axioms Two.RelayBits.repeated
+#print axioms Two.RelayBits.only
+#print axioms Two.RelayBits.exhaustive
+#print axioms Two.RelayBits.nonperiodic
+#print axioms Two.RelayBits.separates
+#print axioms Two.RelayBits.decisive
+#print axioms Two.RelayBits.Live.respond
+#print axioms Two.Reach.Local.correct
+#print axioms Two.Reach.Local.size
+#print axioms Two.Reach.Local.rank_size
+#print axioms Two.Reach.Local.Machine.pulse
+#print axioms Two.Reach.Local.Machine.request
+#print axioms Two.Reach.Local.Machine.literal
+#print axioms Two.Reach.Local.Machine.bounded
+#print axioms Two.Reach.Local.Machine.family
+#print axioms Two.Reach.Local.Machine.length_bound
+#print axioms Two.Reach.Local.Machine.resources
+#print axioms Two.Six.Valve.controlled
+#print axioms Two.Six.Valve.actual
+#print axioms Two.Six.Valve.fork
+#print axioms Two.Six.Valve.trace
+#print axioms Two.Six.Valve.schedule
+#print axioms Two.Six.Valve.single_window
+#print axioms Two.Six.Valve.recurring
+#print axioms Two.Six.Valve.unbounded
+#print axioms Two.Six.Valve.accepted
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

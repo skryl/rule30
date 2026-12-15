@@ -4,7 +4,8 @@ from unittest import TestCase
 from double_counter import CLOCK, MARKER, State
 from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED, STEER,
                           Carry, alt_current, alt_install, alt_pass, alt_replay, amount,
-                          amount_b, carry_command, carry_decode,
+                          amount_b, bits_current, bits_input, bits_install, bits_replay,
+                          carry_command, carry_decode,
                           carry_install, carry_replay, carry_state, carry_trial,
                           choice_current, choice_decode, choice_indexed, choice_install,
                           choice_position, choice_replay, command, decode,
@@ -1011,3 +1012,145 @@ class DoubleRelayTest(TestCase):
         for writes in ([(0, 1)], [(-1, 0)], [(3, 2)], [(3, 0), (3, 1)], [(5, 1)]):
             with self.assertRaises(ValueError):
                 rate_replay(row, writes)
+
+    def test_bits_language(self):
+        for n in range(1, 9):
+            for digits in product("01", repeat=n):
+                word = "".join(digits)
+                x, y = bits_input(word, 123)
+                self.assertEqual(min(x, y), 123)
+                d = abs(x-y)
+                self.assertEqual(d.bit_length(), n)
+                g = int(y < x)
+                seen = ""
+                while d:
+                    seen += str(g)
+                    g ^= d % 2
+                    d //= 2
+                self.assertEqual(seen, word)
+
+    def check_bits(self, x, y, g, trace):
+        # Independent instruction trace, without the physical stage decoder.
+        registers, visits = [x, y], []
+
+        def step(pc, i, delta=-1):
+            visits.append((pc, *registers))
+            before = registers[i]
+            registers[i] = max(0, before+delta)
+            return before
+
+        d = w = abs(x-y)
+        n = max(x, y)+2*d
+        for i in range(min(x, y)+1):
+            a = "XY"[g]
+            nonzero = step("first"+a, g)
+            step("second"+a+("+" if nonzero else "0"), 1-g)
+            if i < min(x, y):
+                g ^= 1
+        if d:
+            g = int(y < x)
+            a = "XY"[g]
+            for _ in range(d):
+                step("pay"+a, g, 1)
+                step("pay2"+a, g, 1)
+                if g:
+                    step("pay3", 1, 1)
+                step("collect"+a, 1-g)
+        while w:
+            a = "XY"[g]
+            self.assertEqual(registers, [0, 3*w] if g else [2*w, 0])
+            step("branch", 0)
+            if g:
+                step("other", 1)
+            for i in range((w+1)//2):
+                if i:
+                    step("scan"+a, g)
+                step("take"+a, g)
+                if g:
+                    step("take3", 1)
+                if not step("pair"+a, g):
+                    if step("check"+a, 1-g):
+                        step("replace"+a, 1-g, 1)
+                        g ^= 1
+                        step("collect"+"XY"[g], 1-g)
+                    break
+                step("debit"+a, g)
+                if g:
+                    step("debit3", 1)
+                step("add"+a, 1-g, 1)
+                step("add2"+a, 1-g, 1)
+                if not g:
+                    step("add3", 1, 1)
+            if w % 2 == 0:
+                step("scan"+a, g)
+                while step("back"+a, 1-g):
+                    step("undo"+a, 1-g)
+                    if not g:
+                        step("undo3", 1)
+                    step("put"+a, g, 1)
+                    step("put2"+a, g, 1)
+                    if g:
+                        step("put3", 1, 1)
+                step("collect"+a, 1-g)
+            w //= 2
+        visits.append(("sink" if g else "stop", 0, 0))
+        self.assertEqual([v[1:] for v in trace.visits], visits)
+        ticks = [v.tick for v in trace.visits]
+        self.assertEqual((ticks[0], ticks[-1]), (0, 1040*n+8))
+        self.assertTrue(all(0 < q-p <= 1040 for p, q in zip(ticks, ticks[1:])))
+        self.assertEqual([v.tick for v in trace.visits if v.label == "branch"],
+                         [1040*(n-2*(d >> i))+4 for i in range(d.bit_length())])
+        self.assertEqual(bool(trace.hits), not g)
+
+    def test_bits_program(self):
+        for x, y, g in ((0, 0, 1), (1, 1, 1), (1, 0, 0), (1, 3, 1), (4, 1, 1),
+                        (0, 4, 0), (5, 0, 1)):
+            with self.subTest(x=x, y=y, g=g):
+                row = bits_install(x, y, g)
+                d, m = abs(x-y), -row.start//66
+                self.assertEqual(m, 176*(x+y+2*d)+12)
+                self.assertEqual(bits_current(row), ("first"+"XY"[g], x, y))
+                trace = bits_replay(row)
+                self.check_bits(x, y, g, trace)
+                result = ((y < x) ^ ((d.bit_count()-1) % 2)) if d else (g ^ x%2)
+                self.assertEqual(trace.hits, () if result else (13*m+4,))
+
+    def test_bits_physical(self):
+        self.assertEqual(bits_input("011"), (0, 5))
+        row = bits_install(*bits_input("011"))
+        m, n = -row.start//66, 15
+        b = 18*m+138+1040*n+8
+        t, i = 5204, 6*m-480*5+72
+        ticks = [t, t+1, t+2, t+1036, 11444, 13524, 15608]
+        for f in (0, 1):
+            trace = bits_replay(row, (5,) if f else ())
+            self.assertEqual(trace.hits, (13*m+4,) if f else ())
+            self.assertEqual([(v.x, v.y) for v in trace.visits if v.label == "branch"],
+                             [(10, 0), (4, 0), (2, 0)] if f else [(10, 0), (0, 6), (0, 3)])
+            _, data = sample(row, [(u, -b, 2*b+1) for u in ticks], flip=(t, i) if f else None)
+            self.assertEqual(data[0][b+i:b+i+3:2], "00")
+            if f:
+                data[0] = data[0][:b+i]+"1"+data[0][b+i+1:]
+            expected = {v.tick: v[1:] for v in trace.visits}
+            self.assertEqual([bits_current(Row(raw, -b)) for raw in data],
+                             [expected.get(u) for u in ticks])
+            for j in (4, 5):
+                c = 6*m-480*(ticks[j]//1040)
+                self.assertEqual(data[j][b+c+72:b+c+75:2], "00" if f else "11")
+        forced = bits_replay(row, (5, 11))
+        self.assertEqual([(v.x, v.y) for v in forced.visits if v.label == "branch"],
+                         [(10, 0), (4, 0), (0, 3)])
+        self.assertEqual(forced.hits, ())
+
+    def test_bits_invalid(self):
+        for value in ("", "021", None, 1):
+            with self.assertRaises(ValueError):
+                bits_input(value)
+        with self.assertRaises(ValueError):
+            bits_input("1", -1)
+        with self.assertRaises(ValueError):
+            bits_install(0, -1)
+        row = bits_install(0, 1)
+        for controls in ((-1,), (1, 1), (0,), (2,), (5,)):
+            with self.assertRaises(ValueError):
+                bits_replay(row, controls)

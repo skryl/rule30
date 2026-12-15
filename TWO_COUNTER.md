@@ -65,10 +65,17 @@ or DECJZ of Y. A second terminal cell distinguishes a failed Y
 debit. This works for all register sizes on one installation.
 The returned digits still arrive at staggered times.
 
+[Opposite updates on Y](TWO_DUPLEX_SIGNED.md) now work on the
+same bank. Both X exits execute a second instruction. A fixed
+17-site alarm reports a failed Y debit even when the X answer is
+reversed at the actual handoff.
+
 ## What works
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
+| [Every finite X-zero trace](DOUBLE_RELAY.md) | A fixed program realizes any nonempty finite sequence at a shared DECJZ. One answer can change every later visit and stationary detection. | The seed marks binary prefixes of the initial difference. |
+| [Physical selector on a stored orbit](TWO_SIX_VALVE.md) | For every instruction, three low-digit bits and one axis determine the actual zero answer after 77 ticks. | An external controller still schedules each launch and write. |
 | [Guarded stationary alarm](DOUBLE_TAPE_ALARM.md) | One raw bit at tick 8n with a high neighbor suffices for a fixed 17-site detector. A low answer is silent forever. | One scheduled question per installation. |
 | [Delayed readback](TWO_FEEDBACK_REAR.md) | A stored bit drives the program bit from 326 cells away. Two raw inputs feed a repeated NAND on a periodic exterior. | The two outputs agree after the first gate and then alternate. |
 | [Changing totals](DOUBLE_RELAY.md) | The live DECJZ receives pairs in X or triples in Y. A single instruction choice can change all subsequent totals and the fixed detector result. | The number of groups decreases each round. |

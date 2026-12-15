@@ -1,5 +1,100 @@
 # Physical feedback in two-counter Rule 30 programs
 
+## Every finite string at one X-zero instruction
+
+[RelayBits](Rule30/DoubleRelayBits.lean) is one fixed two-counter
+program. In one uninterrupted Rule 30 orbit its shared DECJZ X
+instruction can see **any prescribed nonempty binary string**, in order,
+with no extra visits before the final stop or sink. A one means X is zero.
+The two input counters determine the string. Both the occupied side
+and the selector are literal Rule 30 bits at every visit.
+
+For example, the counters (0,5) give 011. Changing **only site 13,584
+at tick 5,204** preserves the decoded branch (10,0) and reverses both
+subsequent tests. This also changes whether the fixed detector ever
+fires. A second reversal on pass 11 restores the last result.
+
+| Tick | Ordinary trajectory | Pass 5 reversed | Passes 5 and 11 reversed |
+|---:|:---|:---|:---|
+| 5,204 | branch (10,0) | branch (10,0) | branch (10,0) |
+| 6,240 | pairX (8,0) | pairY (0,12) | pairY (0,12) |
+| 11,444 | branch (0,6) | branch (4,0) | branch (4,0) |
+| 13,524 | branch (0,3) | branch (2,0) | branch (0,3) |
+| 15,608 | sink (0,0) | stop (0,0) | sink (0,0) |
+| 34,480 | no hit at any tick | detector hit | no hit at any tick |
+
+```sh
+python3 double_relay.py 0 --trace 011
+python3 double_relay.py 0 --bits 5 --controls 5
+python3 double_relay.py 0 --bits 5 --controls 5 11
+lake build Rule30.DoubleRelayBits
+python3 -m unittest discover -s tests -p test_double_relay.py -k bits
+```
+
+With `--trace` the positional argument gives the minimum of the two
+counters. With `--bits` the two numbers give x and y directly. Either
+initial instruction is allowed. Use `--y-first` to start on Y.
+
+### Input, computation and physical clock
+
+The [program](Rule30/DoubleRelayBitsProgram.lean) removes matching
+units and collects the excess into the initially smaller side, paying
+pairs into X or triples into Y. For D=|x−y|>0, each visit has either
+(2w,0) or (0,3w). The successive values of w are D and its nonempty
+binary prefixes in decreasing order. At each round the program
+transfers one group to the opposite register for each two consumed.
+An exact division returns the quotient to the original side. A single
+leftover group leaves the quotient on the opposite side. The last
+singleton gives stop from X and sink from Y. Equal inputs skip these
+rounds and stop precisely when the initial Y-first bit equals x mod 2.
+
+To prescribe a string, start D at one. Read the adjacent pairs of
+requested bits in reverse chronological order. Append a binary one to
+D for a change, zero otherwise. Choose x>y for an initial one and x<y
+for an initial zero. Any common offset is allowed. For length n+1
+the construction uses 2^n ≤ D < 2^(n+1).
+
+* [RelayBits.prescribed](Rule30/DoubleRelayBitsTrace.lean) proves
+  every requested visit and the exact fixed detector outcome.
+  [RelayBits.exhaustive](Rule30/DoubleRelayBitsLanguage.lean) excludes
+  any other shared branch during the computation. Lean indexes the
+  requested bits from the end, so s n is first and s 0 last.
+* [RelayBits.marker](Rule30/DoubleRelayBitsTrace.lean) identifies the
+  entire set of omitted inversions on the transfer tape. They occur
+  at remaining heights h that are odd binary prefixes of D above one.
+  The compiler adds 2D to the larger unary height. There are
+  N=max(x,y)+2D passes, linear in the unary input size.
+* [RelayBits.repeated](Rule30/DoubleRelayBitsLive.lean) identifies the
+  branch at pass k=N−2w, tick 1040k+4. At c=6M−480k, sites c+72 and
+  c+74 both give the X-zero bit. The marked width M is normally
+  176(x+y+2D)+12. The same fallback compiler as Ferry applies.
+* [RelayBits.exact](Rule30/DoubleRelayBitsPath.lean) gives every
+  ordinary configuration through tick 1040N+8. The
+  [observer](Rule30/DoubleRelayBitsRead.lean) reads one current row,
+  decodes a pass from its two unary rails and packet, then uses at
+  most ten local instructions to label internal checkpoints.
+  [RelayBits.correct](Rule30/DoubleRelayBitsView.lean) proves at most
+  1,040 Rule 30 ticks per simulated instruction.
+* [RelayBits.decisive](Rule30/DoubleRelayBits.lean) proves that
+  complementing c+72 preserves c+74 and the current configuration,
+  then complements both wires at every later shared test and reverses
+  the eventual detector outcome. [Live.respond](Rule30/DoubleRelayBitsWire.lean)
+  recovers a legal continuation at the next launch, 1,036 ticks after
+  each edit. Each external edit deliberately overrides the ordinary
+  transition at that test.
+* [RelayBits.pulse](Rule30/DoubleRelayBitsPhase.lean) fixes the only
+  possible detector time at 13M+4. For unequal inputs it fires exactly
+  when the final shared test reports zero for the X-zero bit.
+  On (0,n), n>0, this means the binary digits below the leading one
+  have even parity. [RelayBits.separates](Rule30/DoubleRelayBitsLanguage.lean)
+  proves no eventual period in n for either initial instruction.
+
+The construction encodes the digits of the difference in the initial
+tape. The physical selector accumulates their XOR with the initial
+occupied side. Thus the finite branch language is complete even though
+the two-counter program is fixed and its halting problem is decidable.
+The result leaves open simulation of arbitrary two-counter programs.
+
 ## A payment changes the totals at every later shared test
 
 [RelayRate](Rule30/DoubleRelayRate.lean) transfers **pairs in X and

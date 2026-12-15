@@ -1077,6 +1077,17 @@ def _rate_stage(x, y, h, p):
     return "move", r, k-r
 
 
+def _ferry_closed(row, c, age):
+    """Check the two terminal flags at age eight from ages six, seven or eight."""
+    def flag(j):
+        cells = [row[i] for i in range(c+j-(8-age), c+j+(8-age)+1)]
+        for _ in range(8-age):
+            cells = [a ^ (b | d) for a, b, d in zip(cells, cells[1:], cells[2:])]
+        return cells[0]
+
+    return not (flag(-8) or flag(-1))
+
+
 def rate_current(row, backend="auto"):
     """Read the present two-to-three transfer configuration or an intermediate tick."""
     m, t = choice_position(row)
@@ -1087,13 +1098,7 @@ def rate_current(row, backend="auto"):
         return None
     if age in (6, 7, 8):
         # Look only far enough to see both terminal flags at age eight.
-        def flag(j):
-            cells = [row[i] for i in range(c+j-(8-age), c+j+(8-age)+1)]
-            for _ in range(8-age):
-                cells = [a ^ (b | d) for a, b, d in zip(cells, cells[1:], cells[2:])]
-            return cells[0]
-
-        if not (flag(-8) or flag(-1)):
+        if _ferry_closed(row, c, age):
             if age == 8:
                 return ("sink" if row[c+76] else "stop"), 0, 0
             return None
@@ -1174,6 +1179,192 @@ def rate_replay(row, assignments=(), backend="auto"):
                             controls=set(settings), assignments=settings)
 
 
+def bits_input(word, offset=0):
+    """Choose the two counters for a chronological sequence of shared X-zero outcomes."""
+    if not isinstance(word, str) or not word or set(word) - {"0", "1"}:
+        raise ValueError("expected a nonempty binary word")
+    if not isinstance(offset, int) or offset < 0:
+        raise ValueError("expected a natural offset")
+    d = 1
+    for i in range(len(word)-1, 0, -1):
+        d = 2*d + (word[i] != word[i-1])
+    return (offset+d, offset) if word[0] == "1" else (offset, offset+d)
+
+
+def bits_install(x, y, y_first=0, backend="auto"):
+    """Program the odd prefixes of the input difference, omitting its leading one."""
+    if not isinstance(x, int) or not isinstance(y, int) or min(x, y) < 0:
+        raise ValueError("expected two natural counters")
+    turns, w = set(), abs(x-y)
+    while w > 1:
+        if w % 2:
+            turns.add(w)
+        w //= 2
+    return _transfer_install(x+2*max(0, x-y), y+2*max(0, y-x), y_first, backend, turns)
+
+
+def _bits_stage(x, y, h, p):
+    if not p:
+        return ("first", min(x, y)+max(0, x-y)//3, min(x, y)+max(0, y-x)//3)
+    if h == 0:
+        return "done", 0, 0
+    d = (h+p)//3
+    if h > 2*d:
+        return "collect", h-2*d-1, 3*d-h-1
+    w = d
+    while h <= 2*(w//2):
+        w //= 2
+    k = w//2
+    if h == 2*w:
+        return "begin", w, 0
+    if w % 2 == 0:
+        if h > 3*k:
+            return "even", h-3*k-1, 4*k-h-1
+        if h == 3*k:
+            return "restore", k-1, 0
+        return "back", h-2*k-1, 3*k-h-1
+    if h % 2 == 0:
+        return "odd", (h-2*k-2)//2, (4*k+2-h)//2-1
+    return "second", (h-2*k-1)//2, (4*k+1-h)//2
+
+
+def _bits_table():
+    # The tuple gives a register, then one INC target or the nonzero
+    # and zero targets of a DECJZ. Suffixes name the active side.
+    table = {
+        "branch": (0, "takeX", "other"), "other": (1, "takeY", "sink"),
+        "take3": (1, "pairY", "sink"), "debit3": (1, "addY", "sink"),
+        "pay3": (1, "collectY"), "add3": (1, "scanX"),
+        "undo3": (1, "putX", "sink"), "put3": (1, "backY"),
+    }
+    for g, a, b, end in ((0, "X", "Y", "stop"), (1, "Y", "X", "sink")):
+        table.update({
+            "first"+a: (g, "second"+a+"+", "second"+a+"0"),
+            "second"+a+"+": (1-g, "first"+b, "pay"+b),
+            "second"+a+"0": (1-g, "pay"+a, end),
+            "pay"+a: (g, "pay2"+a),
+            "pay2"+a: (g, "pay3" if g else "collectX"),
+            "collect"+a: (1-g, "pay"+a, "branch"),
+            "scan"+a: (g, "take"+a, "back"+a),
+            "take"+a: (g, "take3" if g else "pairX", "sink"),
+            "pair"+a: (g, "debit"+a, "check"+a),
+            "debit"+a: (g, "debit3" if g else "addX", "sink"),
+            "add"+a: (1-g, "add2"+a),
+            "add2"+a: (1-g, "scanY" if g else "add3"),
+            "check"+a: (1-g, "replace"+a, end),
+            "replace"+a: (1-g, "collect"+b),
+            "back"+a: (1-g, "undo"+a, "collect"+a),
+            "undo"+a: (1-g, "putY" if g else "undo3", "sink"),
+            "put"+a: (g, "put2"+a),
+            "put2"+a: (g, "put3" if g else "backX"),
+        })
+    return table
+
+
+_BITS_TABLE = _bits_table()
+_BITS_AGES = (0, 4, 5, 6, 7, 8, 9, 10, 524, 525, 526, 527)
+
+
+def _bits_source(stage, r, u, g):
+    """Launch configuration and local times of at most ten more instructions."""
+    a, b = 2+g, 3-g
+    pay = (524, 525, 526) if g else (524, 525)
+    credit = (524, 525) if g else (524, 525, 526)
+    head = (4, 5) if g else (4,)
+    more = (8, 9, 10) if g else (8, 9)
+
+    def orient(label, s, t, times):
+        return (label+"XY"[g], [t, s] if g else [s, t], times)
+
+    if stage == "first":
+        if not (r or u):
+            times = (5, 8)
+        elif r and u:
+            times = (5,)
+        else:
+            times = (5, 524, 525, 526) if r else (5, 524, 525)
+        return "first"+"XY"[g], [r, u], times
+    if stage == "collect":
+        return orient("collect", a*(u+1), r+1, pay)
+    if stage == "begin":
+        times = (4, 5, 6, 7) if g else (4, 5)
+        if r % 2 == 0:
+            times += more+credit
+        return orient("collect", a*r, 0, times)
+    if stage == "even":
+        return orient("scan", a*2*(r+1), b*(u+1), head+more+credit)
+    if stage == "odd":
+        return orient("scan", a*(2*r+1), b*(u+1), head)
+    if stage == "second":
+        times = head+credit if r else ((4, 524) if u else ())
+        return orient("pair", a*2*r, b*u, times)
+    if stage == "restore":
+        times = (4, 5) if g else (4, 5, 6)
+        return orient("scan", 0, b*(r+1), times+pay+(527,))
+    if stage == "back":
+        times = () if g else (4,)
+        return orient("undo", a*(u+1), b*(r+1)-1, times+pay+(527,))
+    return orient("check", 0, 0, (8,))
+
+
+def bits_current(row, backend="auto"):
+    """Decode a marked row. The bounded label table starts from this pass alone."""
+    m, t = choice_position(row)
+    s = m//176 if m % 16 == 12 else m//163360
+    k, age = divmod(t, 1040)
+    c = 6*m-480*k
+    if age not in _BITS_AGES:
+        return None
+    if 6 <= age <= 8:
+        if _ferry_closed(row, c, age):
+            if age == 8:
+                return ("sink" if row[c+76] else "stop"), 0, 0
+            return None
+    x, y, h, p = _ferry_amount(row, c, s, k, age, backend, now_four=True, coming=age >= 6)
+    if age >= 6:
+        if not p:
+            return None
+        _, (wire,) = sample(row, [(1040-age, c-406, 1)], backend)
+        g = int(wire)
+        if p == 1:
+            # Either first PC produces the same payment after the comparison.
+            w = (h+1)//3
+            stage, r, u = ("first", w, 0) if g else ("first", 0, w)
+            g = 0
+        else:
+            stage, r, u = _bits_stage(x, y, h+1, p-1)
+            g ^= stage == "second" and r == 0 and u > 0
+    else:
+        stage, r, u = _bits_stage(x, y, h, p)
+        g = 1-row[c+73] if age == 5 else row[c+74]
+    label, registers, times = _bits_source(stage, r, u, g)
+    if age == 0:
+        return label, *registers
+    if age not in times:
+        return None
+    for dt in times:
+        reg, *targets = _BITS_TABLE[label]
+        if len(targets) == 1:
+            registers[reg] += 1
+            label = targets[0]
+        elif registers[reg]:
+            registers[reg] -= 1
+            label = targets[0]
+        else:
+            label = targets[1]
+        if age == dt:
+            return label, *registers
+
+
+def bits_replay(row, controls=(), backend="auto"):
+    """Replay the binary rounds, reversing selectors on specified shared-test passes."""
+    edits = tuple(controls)
+    if any(not isinstance(i, int) or i < 0 for i in edits) or len(set(edits)) != len(edits):
+        raise ValueError("expected distinct nonnegative passes")
+    return _transfer_replay(row, None, backend, scaled=False, flip=False,
+                            controls=set(edits), alternate=True, bits=True)
+
+
 class FerryVisit(NamedTuple):
     tick: int
     label: str
@@ -1196,11 +1387,13 @@ def ferry_replay(row, edit=None, backend="auto"):
 
 
 def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alternate=False,
-                     assignments=None):
+                     assignments=None, bits=False):
     from two_feedback import MASK, PACKETS
     from two_feedback_parity import DETECTOR
     loop = controls is not None
-    if assignments is not None:
+    if bits:
+        observe = bits_current
+    elif assignments is not None:
         observe = rate_current
     elif loop:
         observe = alt_current if alternate else loop_current
@@ -1209,6 +1402,8 @@ def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alterna
     ages = (0, 4, 5, 8, 524, 525) if scaled or loop else (0, 5, 8, 524)
     if assignments is not None:
         ages = (0, 4, 5, 6, 7, 8, 524, 525, 526)
+    if bits:
+        ages = _BITS_AGES
     reversed_test = False
     m, t = choice_position(row)
     if t or row.start != -66*m or row.left != "10" or len(row.data) != 84*m+139:
@@ -1257,6 +1452,8 @@ def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alterna
                         raise ValueError("select a balanced give or keep increment")
                     pending.remove(k)
                 branch = q is not None and q[0] == "branch"
+                if bits and age == 4 and k in pending and not branch:
+                    raise ValueError("select a shared X-zero test pass")
                 if branch and (q[1] == 0) != g:
                     raise AssertionError(("zero test", k))
                 if (branch and flip) or (alternate and age == 4 and k in pending):
@@ -1300,10 +1497,14 @@ if __name__ == "__main__":
                       help="alternate copy and doubling at one shared DECJZ X")
     mode.add_argument("--rate", type=int, metavar="Y",
                       help="transfer pairs in X and triples in Y")
+    mode.add_argument("--bits", type=int, metavar="Y",
+                      help="divide the input difference by two at each shared test")
+    mode.add_argument("--trace", metavar="WORD",
+                      help="choose the binary program inputs for these X-zero bits with offset m")
     parser.add_argument("--set", dest="assignments", nargs=2, type=int, action="append",
                         metavar=("PASS", "BIT"), help="assign one balanced Rate selector")
     parser.add_argument("--controls", nargs="+", type=int, metavar="PASS",
-                        help="reverse balanced Loop increments or Alternate +4 selectors by pass")
+                        help="reverse balanced Loop increments or Alternate and Bits +4 selectors by pass")
     parser.add_argument("--flip-branch", action="store_true",
                         help="reverse only the later Scale zero-test output")
     parser.add_argument("--redirect", type=int, metavar="PASS",
@@ -1318,9 +1519,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.flip_branch and args.scale is None:
         parser.error("--flip-branch applies only to --scale")
-    iterative = args.loop is not None or args.alternate is not None
+    binary = args.bits is not None or args.trace is not None
+    iterative = args.loop is not None or args.alternate is not None or binary
     if args.controls is not None and not iterative:
-        parser.error("--controls applies only to --loop or --alternate")
+        parser.error("--controls applies only to --loop, --alternate, --trace or --bits")
     if args.assignments and args.rate is None:
         parser.error("--set applies only to --rate")
     if args.ferry is not None or args.scale is not None or iterative or args.rate is not None:
@@ -1329,9 +1531,14 @@ if __name__ == "__main__":
         if args.rate is not None and args.redirect is not None:
             parser.error("use --set with --rate")
         if iterative and args.redirect is not None:
-            parser.error("use --controls with --loop or --alternate")
+            parser.error("use --controls with --loop, --alternate, --trace or --bits")
         try:
-            if args.rate is not None:
+            if binary:
+                x, y = bits_input(args.trace, args.m) if args.trace is not None else (args.m, args.bits)
+                board = bits_install(x, y, args.y_first, args.backend)
+                print("Initial counters", (x, y))
+                result = bits_replay(board, args.controls or (), args.backend)
+            elif args.rate is not None:
                 board = rate_install(args.m, args.rate, args.y_first, args.backend)
                 result = rate_replay(board, args.assignments or (), args.backend)
             elif args.alternate is not None:

@@ -609,6 +609,44 @@ if lean.stdout.splitlines() != rows:
     raise AssertionError("width-five command, answer or uniform date disagrees")
 print("Lean and Python agree on 9 complete width-five programs, answers and alarm dates")
 
+# Compare signed Y-bank preimages with all four X-exit policies.
+import two_duplex_signed as signed
+
+signed_source = r"""
+import Rule30.TwoDuplexSignInput
+open Rule30 Rule30.Two.Duplex Rule30.Two.Duplex.Signed
+open Rule30.Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Alarm (time)
+def bools := [false,true]
+def casesS : List String :=
+  bools.flatMap fun nz => bools.flatMap fun z =>
+  [0,64].flatMap fun x => [0,1,63,64].map fun y =>
+    let k := width x
+    let l := width y
+    let n := stages k l
+    let ws := body (fun b => if b then z else nz) k l x y
+    let r := packed ws ||| (3 <<< (16*n))
+    let q := (Packet.evolve r (8*n)).testBit 0
+    s!"{r} {site k l} {q.toNat} {time n}"
+#eval IO.println (String.intercalate "\n" casesS)
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=signed_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+rows = []
+for nz in (0, 1):
+    for z in (0, 1):
+        for x in (0, 64):
+            for y in (0, 1, 63, 64):
+                k, l = signed.width(x), signed.width(y)
+                r = signed.load(tuple(signed.words(x, y, k, l, (nz, z))))
+                n = k+2+l
+                terminal = duplex.evolve(r, 8*n) & 1
+                rows.append(f"{r} {200+signed.finish(n)-8*k} {terminal} {signed.finish(n)-8}")
+if lean.stdout.splitlines() != rows:
+    raise AssertionError("signed branch wiring, handoff, terminal, or detector date disagrees")
+print("Lean and Python agree on 32 signed two-counter transfers and their detector dates")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""
