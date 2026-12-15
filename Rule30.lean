@@ -195,6 +195,11 @@ import Rule30.TwoFiveVelocityChain
 import Rule30.TwoFiveVelocityPort
 import Rule30.DoubleRelaySignedAlarm
 import Rule30.TwoSixValveLearnPort
+import Rule30.TwoColumnRegionScale
+import Rule30.TwoFiveVelocityCarryLive
+import Rule30.TwoReachRaceTiming
+import Rule30.CompassGrowthCounterRaceDualTwice
+import Rule30.TwoSixValveLearnLocal
 -- End noncyclic research
 
 import Rule30.Cascade

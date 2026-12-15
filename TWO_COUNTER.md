@@ -45,6 +45,8 @@ exceptionally late first halt would require six distinct labels.
 sufficient and necessary. [A smaller installer](TWO_COLUMN_SHEET.md)
 can leave individual instructions programmable. It also handles
 arbitrary table sizes with one usable increment per register.
+[A rank certificate](TWO_COLUMN_REGIONS.md) now permits any number of
+strongly connected components of up to five running labels each.
 
 ## Unbounded halting on a moving ray
 

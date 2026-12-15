@@ -45,8 +45,8 @@ def recover(size, tick):
     return None
 
 
-def limit(program, size):
-    """All tables through six labels, or at most one usable INC per axis."""
+def limit(program, size, pc=0):
+    """Uniform, paired-increment and component-wise sufficient cutoffs."""
     _validate(program)
     m = len(program)
     if not m or size < 1:
@@ -59,7 +59,11 @@ def limit(program, size):
     for name in ("incX", "incY"):
         if sum(op.kind == name and program[op.positive].kind != "halt"
                for op in program) > 1:
-            raise ValueError("above six labels, expected at most one usable INC per axis")
+            from two_column_regions import limit as ranked
+            bound = ranked(program, pc, size)
+            if bound is None:
+                raise ValueError("no first-halt certificate for this table")
+            return bound
     return narrow
 
 
@@ -131,7 +135,7 @@ def _layout(template, pc, size, cutoff):
 
 def layout(program, pc, size, free=()):
     """List only the non-idle jobs, retaining their source dates."""
-    cutoff = limit(program, size)
+    cutoff = limit(program, size, pc)
     free = frozenset(free)
     if not all(0 <= q < len(program) for q in free) or not 0 <= pc < len(program):
         raise ValueError("label outside the table")

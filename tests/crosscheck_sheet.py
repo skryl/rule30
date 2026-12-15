@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from double_live_grid import State
 from two_column import wire
 from two_column_sheet import TRANSFER, schedule
+from two_column_regions import cascade, check as ranked, limit as budget, ranks
 from two_reach_pool import catalog
 
 
@@ -42,5 +43,33 @@ def emitAll (f : Frames) : IO Unit := do
     print(f"Lean and Python agree on {total:,} ticks across {jobs} six-label schedules")
 
 
+def check_ranks():
+    source = r"""
+import Rule30.TwoColumnRegionScale
+open Rule30 Rule30.Two Rule30.Two.Column.Path.Region
+def two (a b : Instr (Ray.Label 1)) : Ray.Table 1 := fun q => if q=0 then a else b
+def bits (u : Bool) := if u then "1" else "0"
+#eval IO.println (String.join ((Reach.Pool.catalog 1).flatMap fun a =>
+  (Reach.Pool.catalog 1).flatMap fun b => [bits (check (two a b) Fin.val),
+    bits (check (two a b) (fun i => 1-i.val))]))
+#eval IO.println (bits (check Cascade.table Cascade.rank))
+#eval IO.println (bits (check Cascade.table (fun _ => 0)))
+#eval IO.println (limit Cascade.rank 0 2)
+"""
+    lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=source,
+                          stdout=subprocess.PIPE, text=True)
+    if lean.returncode:
+        sys.exit(lean.stdout)
+    digits = "".join(str(int(ranked(p, r))) for p in product(catalog(2), repeat=2)
+                     for r in ((0, 1), (1, 0)))
+    p = cascade(2)
+    expected = [digits, str(int(ranked(p, ranks(p)))), str(int(ranked(p, (0,)*len(p)))),
+                str(budget(p, 0, 2))]
+    if lean.stdout.splitlines() != expected:
+        raise AssertionError("region certificate disagreement")
+    print("Lean and Python agree on 340 rank certificates and the cascade cutoff")
+
+
 if __name__ == "__main__":
     check()
+    check_ranks()

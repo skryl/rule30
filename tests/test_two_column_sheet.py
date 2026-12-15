@@ -61,7 +61,7 @@ class SheetTests(unittest.TestCase):
 
     def test_validation(self):
         with self.assertRaises(ValueError):
-            limit(TRANSFER+(Instruction("incX", 0),), 2)
+            limit((Instruction("incX", 6),)+TRANSFER[1:]+(Instruction("incX", 1),), 2)
         with self.assertRaises(ValueError):
             schedule(TRANSFER, State(0, 2, 0), 2)
         with self.assertRaises(ValueError):
