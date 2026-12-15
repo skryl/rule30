@@ -3117,6 +3117,63 @@ audit_batch {
 #print axioms Two.Six.Valve.Native.Next.equivalent
 #print axioms Two.Six.Valve.Native.Next.records
 }
+
+audit_batch {
+#print axioms Two.Expand.Signal.check_ok
+#print axioms Two.Expand.Signal.verify
+#print axioms Two.Expand.Signal.alarm_iff
+#print axioms Two.Expand.Signal.tracked
+#print axioms Two.Expand.Signal.tests_ok
+#print axioms Two.Expand.Signal.absent
+#print axioms Two.Expand.Signal.only_start
+#print axioms Two.Expand.Signal.pulse
+#print axioms Two.Expand.Signal.finished
+#print axioms Two.Expand.Signal.trace
+#print axioms Two.Expand.Signal.waits
+#print axioms Two.Expand.Signal.flips
+#print axioms Two.Expand.Signal.dates
+#print axioms Two.Expand.Signal.strip_spec
+#print axioms Two.Expand.Signal.output
+#print axioms Two.Expand.Signal.by_three
+#print axioms Two.Expand.Signal.by_two
+#print axioms Two.Expand.Signal.binary_gain
+#print axioms Two.Expand.Signal.triple_gain
+#print axioms Two.Expand.Signal.gain
+#print axioms Two.Expand.Signal.event
+#print axioms Two.Expand.Signal.western
+#print axioms Two.Expand.Signal.prepared
+#print axioms Two.Expand.Signal.physical
+#print axioms Two.Expand.Signal.exact_time
+#print axioms Two.Expand.Signal.switch
+#print axioms Two.Expand.Signal.advanced
+#print axioms Two.Expand.Signal.redirect
+#print axioms Two.Expand.Signal.earlier
+#print axioms Two.Expand.Signal.alternate_date
+#print axioms Two.Six.Valve.Dual.valid
+#print axioms Two.Six.Valve.Dual.coded_valid
+#print axioms Two.Six.Valve.Dual.physical
+#print axioms Two.Six.Valve.Dual.addresses
+#print axioms Two.Six.Valve.Dual.recover
+#print axioms Two.Six.Valve.Dual.correct
+#print axioms Two.Six.Valve.Dual.equivalent
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Acts.rigid
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Acts.total
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.no_debit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.feed.shift
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.feed.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.inc
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.hold
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.dec
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Echo.Flight.echo
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Echo.Flight.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Echo.Flight.moved
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Echo.reflection
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Echo.Flight.linear
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Echo.Flight.pairNand
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Echo.Flight.guarded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Echo.pair.edits
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Stride.Echo.Flight.both
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

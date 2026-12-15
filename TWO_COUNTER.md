@@ -115,7 +115,9 @@ counter between rounds and uses it to select among four physical tests.
 * [A nine-tick reader](TWO_FIVE_WRITTEN.md) takes a threshold bit
   directly from a digit just written. Changing that site changes the
   next subtraction even though both final borrow bits stay zero.
-
+* [Two one-site inputs](DOUBLE_TAPE_STRIDE.md) on period-101 stock
+  compute a NAND after 1010n+6 ticks. A longer pulse can also send a
+  westward response over an arbitrarily long interval.
 * [A signed binary register](DOUBLE_RELAY_SIGNED.md) receives an
   increment, hold or decrement from the actual X result. Its digits
   use the same ten cells for all three operations.
@@ -184,8 +186,11 @@ A nearest-neighbor reference automaton has one stationary controller,
 one mirror and one pulse. Three possible return speeds suffice for
 arbitrary two-counter tables. The input has two occupied sites.
 [Programmed Rule 30 routes](TWO_EXPAND_FLIGHT.md) now transport
-one bit at all three required rates. Choosing the return route
-during a running simulation remains open.
+one bit at all three required rates.
+[A stationary Rule 30 detector](TWO_EXPAND_SIGNAL.md) fires once at
+the exact delay of any one expanding operation. Periodic command strips
+compute both divisibility tests. An autonomous return to a new strip
+of the updated length remains open.
 
 [Four arithmetic instructions suffice](TWO_QUOTIENT.md). Encoding the
 two counters in the exponents of 2 and 3 gives a single positive
@@ -206,6 +211,9 @@ the second decision for arbitrarily large Y.
 [A three-way selector](TWO_SIX_VALVE_NATIVE_PRIORITY.md) uses
 the same launch for a first pass that decrements Y, decrements X
 or halts.
+[A different digit code](TWO_SIX_VALVE_DUAL.md) puts both register
+predicates on separate physical sites after every instruction. Only
+one sample is needed per decision. Timing and sequencing remain external.
 A direct implementation by exact suffix returns of the Rule 30
 diagonal scan has a proved capacity limit.
 

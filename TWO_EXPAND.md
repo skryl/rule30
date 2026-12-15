@@ -94,6 +94,8 @@ prove the exact next pulse, every intervening quiet tick and the
 unbounded source halting equivalence. `Line.input` transfers a
 hypothetical fixed-detector Rule 30 simulation from the two-site
 input. [Programmed flights](TWO_EXPAND_FLIGHT.md) realize the three
-rates in Rule 30 with a slower outbound register. Repeatable speed
-selection by a live controller remains open. The distances grow exponentially in both
-the initial exponents and the number of events.
+rates in Rule 30 with a slower outbound register. A [stationary
+pulse](TWO_EXPAND_SIGNAL.md) now gives the exact delay of a single
+event including its physical divisibility test. Repeatable selection
+by a live controller remains open. The distances grow exponentially
+in both the initial exponents and the number of events.

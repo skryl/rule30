@@ -219,6 +219,9 @@ import Rule30.TwoFiveWrittenCausal
 import Rule30.TwoReachPair
 import Rule30.TwoSixValveNativeNextRun
 import Rule30.CompassGrowthCounterRaceFeedbackIntervene
+import Rule30.TwoExpandSignalEdit
+import Rule30.TwoSixValveDualResult
+import Rule30.DoubleTapeStridePair
 -- End noncyclic research
 
 import Rule30.Cascade
