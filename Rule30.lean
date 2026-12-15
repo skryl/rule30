@@ -1128,3 +1128,7 @@ import Rule30.CompassBellApertureSevenSoundFrameFamily
 import Rule30.QuickChimeCount
 import Rule30.CompassBellCrestTempoFieldCarryPealTests
 import Rule30.ForwardLoomQuartetResult
+import Rule30.CompassBellApertureSevenSoundParityFamily
+import Rule30.WatchHeadCanalDuplexVerified
+import Rule30.HiddenTileLarchIdleCode
+import Rule30.QuickStopBinaryResult
