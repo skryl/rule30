@@ -388,3 +388,4 @@ import Rule30.CompassTrimSeparate
 import Rule30.CompassClassTest
 import Rule30.CompassBellExample
 import Rule30.WatchHeadBeaconGrowth
+import Rule30.ForwardPulse
