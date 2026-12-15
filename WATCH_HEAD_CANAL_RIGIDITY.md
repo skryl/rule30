@@ -51,6 +51,10 @@ intact forever immediately west of the tap or at any fixed distance
 farther west. This complements the [absolute return bound](WATCH_HEAD_CANAL_REVERSE.md).
 It does not preclude a different signal path or a different field.
 
+A [separate Lean proof](WATCH_HEAD_CANAL_DIAGONAL.md) gives a sharper
+bound when the tap is adjacent, and an independent phase obstruction
+for every clock whose period is indivisible by 533.
+
 ## How to audit the certificate
 
 Run `make canal-rigidity` on a little-endian machine with a C++17

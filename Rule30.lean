@@ -885,3 +885,12 @@ import Rule30.CompassBellApertureSevenSpringEffect
 import Rule30.CompassBellCrestLoomRegular
 import Rule30.WatchHeadCanalLaneGrowthResult
 import Rule30.ForwardLoomBooksHistory
+import Rule30.CompassQueueFlareRetryTrace
+import Rule30.ForwardLoomDepthHistory
+import Rule30.HiddenTileAcornInputs
+import Rule30.CompassBellCrestSelectorSlot
+import Rule30.WatchHeadCanalForkResult
+import Rule30.WatchHeadCanalDiagonalPeriod
+import Rule30.ForwardLoomLiftLanguage
+import Rule30.CompassBellApertureSevenWellEffect
+import Rule30.CompassBellCrestSelectorNextSwitch

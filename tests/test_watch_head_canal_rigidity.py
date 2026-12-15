@@ -1,5 +1,6 @@
 from unittest import TestCase
 
+from watch_head_canal_diagonal import hop, jointly, survivors, witness
 from watch_head_canal_rigidity import B, ENTRY, possible, predecessor, verify
 
 
@@ -43,3 +44,17 @@ class CanalRigidity(TestCase):
             verify(start+node(i, 1, 1, z, 0, 1))
         with self.assertRaisesRegex(ValueError, "bad implication"):
             verify(start+node(i, 1, 1, z, 1, 0))
+
+    def test_local_separation(self):
+        pairs = ((439, 491, 3, 7), (479, 531, 3, 8), (143, 408, 5, 13))
+        candidates = {(i, j) for i, j, _, _ in pairs}
+        self.assertEqual(set(survivors(22)), candidates | {(j, i) for i, j in candidates})
+        for i, j, width, t in pairs:
+            self.assertEqual(jointly(j-i, width) >> ((i-40*t) % 533) & 1, 0)
+        seeds = witness(44, 308, 21)
+        self.assertEqual(seeds, (0x1604073, 0x1604077))
+        for z, p in zip(seeds, (44, 308)):
+            for t in range(22):
+                a = (p-40*t) % 533
+                self.assertEqual(z & 3, B[a-2] | (B[a-1] << 1))
+                z = hop(z)
