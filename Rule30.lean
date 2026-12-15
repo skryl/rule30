@@ -1035,3 +1035,4 @@ import Rule30.CompassBellCrestTempoFieldTapRead
 import Rule30.HiddenTileSpruceScopeResult
 import Rule30.CompassBellApertureSevenSoundWave
 import Rule30.WatchHeadCanalOscillatorResult
+import Rule30.HiddenTileMapleLiteral
