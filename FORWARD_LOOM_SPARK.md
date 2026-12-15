@@ -1,5 +1,9 @@
 # A stationary oscillator for true empty tape
 
+The [compact Watch version](FORWARD_LOOM_SPARK_SHORT.md) proves
+that every silent input in this family settles into the same
+four-command cycle. Two commands in each cycle write new bits.
+
 Import `Rule30.ForwardLoomSparkSimulation`. In namespace
 `Rule30.ForwardLoom.Spark.Source`, `correct` says that the stationary
 site 2 loses a high exactly when the cyclic tag tape eventually

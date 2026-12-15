@@ -39767,3 +39767,37 @@ audit_batch {
 #print axioms ForwardLoom.Spark.Source.clear
 #print axioms ForwardLoom.Spark.Source.initialized
 }
+
+audit_batch {
+#print axioms ForwardLoom.Spark.Source.Short.appointment
+#print axioms ForwardLoom.Spark.Source.Short.layout
+#print axioms ForwardLoom.Spark.Source.Short.historyAt
+#print axioms ForwardLoom.Spark.Source.Short.terminalPin
+#print axioms ForwardLoom.Spark.Source.Short.contact
+#print axioms ForwardLoom.Spark.Source.Short.reportAt
+#print axioms ForwardLoom.Spark.Source.Short.event
+#print axioms ForwardLoom.Spark.Source.Short.correct
+#print axioms ForwardLoom.Spark.Source.Short.fixed
+#print axioms ForwardLoom.Spark.Source.Short.firstLost
+#print axioms ForwardLoom.Spark.Source.Short.silence
+#print axioms ForwardLoom.Spark.Source.Short.perpetual
+#print axioms ForwardLoom.Spark.Source.Short.hard
+#print axioms ForwardLoom.Spark.Source.Short.arrive
+#print axioms ForwardLoom.Spark.Source.Short.writesForever
+#print axioms ForwardLoom.Spark.Source.Short.productive
+#print axioms ForwardLoom.Spark.Source.Short.loop
+#print axioms ForwardLoom.Spark.Source.Short.safe
+#print axioms ForwardLoom.Spark.Source.Short.initialized
+#print axioms ForwardLoom.Spark.Source.Short.original
+#print axioms ForwardLoom.Spark.Source.Short.single
+#print axioms ForwardLoom.Spark.Source.Short.sameEdit
+#print axioms ForwardLoom.Spark.Source.Short.blocked
+#print axioms ForwardLoom.Spark.Source.Short.veto
+#print axioms SparseTag.Tide.Near.lengthOfTrim
+#print axioms SparseTag.Tide.Near.trailing
+#print axioms SparseTag.Tide.Near.compact
+#print axioms SparseTag.Tide.Near.activate
+#print axioms SparseTag.Tide.Near.observation
+#print axioms SparseTag.Tide.Near.unrestricted
+#print axioms SparseTag.Tide.Near.freeze
+}

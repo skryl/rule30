@@ -1,5 +1,8 @@
 # One vertical clock for Queue and the two-counter Watch machine
 
+For an application to actual empty tape, see
+[the Spark clock](FORWARD_LOOM_SPARK_SHORT.md).
+
 Keep looking at **site 2**, whatever the input width. The two-counter
 [Watch receiver](DOUBLE_RELAY_WATCH_BEAT.md) also works on the
 [Cable tag construction](WATCH_HEAD_CANAL_OSCILLATOR.md). Until the
