@@ -134,6 +134,11 @@ import Rule30.CompassGrowthCounterLineInput
 import Rule30.DoubleRelayBypassCodeList
 import Rule30.TwoReachFirstGlobalMachine
 import Rule30.TwoReachLatchOrbit
+import Rule30.TwoReachLatchMarker
+import Rule30.TwoSixValveCursorLoop
+import Rule30.DoubleTapeRhythmCounter
+import Rule30.CompassGrowthCounterSwitchEffect
+import Rule30.TwoFiveGateTap
 -- End noncyclic research
 
 import Rule30.Cascade

@@ -11,8 +11,44 @@ Once one, it remains one at all subsequent checks, also in the middle
 of tests for unrelated paths. The clock and site rule do not depend
 on the machine, inputs, source time, clause boundaries or results.
 No row is reinstalled. The left input is computable cell by cell
-and can be infinite. This readout moves and samples only specific
-ticks. Both restrictions matter for [universality](TWO_COUNTER.md).
+and can be infinite. The readout moves. A second readout below
+works on every tick, also on a moving line. Both leave open the
+effective finite input and stationary detector in the
+[universality contract](TWO_COUNTER.md).
+
+## A ten-site pattern on every tick
+
+At every ordinary tick t, look for the word `1000011100` starting at
+
+    −4 − ⌊6t/13⌋.
+
+Read from left to right. No test of t modulo 26 is needed. A hit
+occurs iff the machine halts, in which case there are arbitrarily
+late hits. This is a fixed word with a prescribed moving origin.
+
+* [Marker.exact](Rule30/TwoFiveLatchMarker.lean) checks all four
+  commands and all five packet states. At a turn boundary there are
+  at least 26 specified sites. At elapsed tick j from 0 to 12,
+  take the overlap between their guaranteed descendants and the ten
+  sites being read. Except on state 0 with a false terminal just
+  about to execute, some overlapping bit contradicts the word.
+  Both exteriors are arbitrary. The finite check runs in the Lean kernel.
+* [Series.watch](Rule30/TwoFiveLatchWatch.lean) extends this local
+  result to every tick of the infinite input. In particular, the
+  false terminal at the end of each stage produces a hit exactly
+  when success has been latched.
+* [Stream.interval, date, silent and moving](Rule30/TwoReachLatchMarker.lean)
+  give positive-length source intervals with silence at every tick
+  of every continuing instruction. For cumulative stage length N,
+  that stage ends just before tick 26N. Its mandatory marker hits
+  at 26(N−1) iff the corresponding source prefix has reached HALT.
+
+For X=1 in the example below, all hits through tick 1351 are at
+754, 1040 and 1326. For X=5 there are none. The first hit can
+follow the first high raw bit because the detector also waits for
+a false terminal. The replay uses an extra dummy test to supply the
+last two ticks' left margin. The exclusion proof applies regardless
+of those extra cells.
 
 ## Input and proof
 

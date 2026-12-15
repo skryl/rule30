@@ -1869,6 +1869,71 @@ audit_batch {
 #print axioms Two.RelayBypass.Code.length
 #print axioms Two.RelayBypass.Code.count
 }
+
+audit_batch {
+#print axioms Two.Feedback.Five.Latch.windows
+#print axioms Two.Feedback.Five.Latch.Marker.read
+#print axioms Two.Feedback.Five.Latch.Marker.advance
+#print axioms Two.Feedback.Five.Latch.Marker.exact
+#print axioms Two.Feedback.Five.Latch.Series.gate
+#print axioms Two.Feedback.Five.Latch.Series.watch
+#print axioms Two.Reach.Fast.Stream.interval
+#print axioms Two.Reach.Fast.Stream.date
+#print axioms Two.Reach.Fast.Stream.anyTick
+#print axioms Two.Reach.Fast.Stream.bounded
+#print axioms Two.Reach.Fast.Stream.silent
+#print axioms Two.Reach.Fast.Stream.recurring
+#print axioms Two.Reach.Fast.Stream.moving
+#print axioms Two.Six.Valve.Cursor.initial
+#print axioms Two.Six.Valve.Cursor.Ready.run
+#print axioms Two.Six.Valve.Cursor.Ready.forward
+#print axioms Two.Six.Valve.Cursor.Ready.same_lengths
+#print axioms Two.Six.Valve.Cursor.orbit
+#print axioms Two.Six.Valve.Cursor.full
+#print axioms Two.Six.Valve.Cursor.equivalent
+#print axioms Two.Six.Valve.Cursor.Loop.either
+#print axioms Two.Six.Valve.Cursor.Loop.persistent
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Core.hold
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Core.raw
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Core.mux
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Core.input
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Core.progress
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Core.both
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Core.causal
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Core.feedback
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Core.rays
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Core.compare
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.Comparison.digits
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.feeder.command
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.feeder.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.feeder.switch
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Rhythm.feeder.unbounded
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Switch.simulation
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Switch.single
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Switch.correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Switch.restart
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Switch.rescheduled
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Switch.Parity.alarm
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Switch.Parity.washed
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Switch.Parity.reversed
+#print axioms Two.Feedback.Five.Handoff.pulse
+#print axioms Two.Feedback.Five.Receiver.pulse
+#print axioms Two.Feedback.Five.Receiver.edited
+#print axioms Two.Feedback.Five.Meter.recurrence
+#print axioms Two.Feedback.Five.Meter.through
+#print axioms Two.Feedback.Five.Meter.pulse
+#print axioms Two.Feedback.Five.Meter.edited
+#print axioms Two.Feedback.Five.Meter.remote_pulse
+#print axioms Two.Feedback.Five.Classes.necessary
+#print axioms Two.Feedback.Five.Classes.arbitrary
+#print axioms Two.Feedback.Five.Classes.exact_set
+#print axioms Two.Feedback.Five.Classes.fire
+#print axioms Two.Feedback.Five.Classes.classification
+#print axioms Two.Feedback.Five.Classes.contact
+#print axioms Two.Feedback.Five.Classes.pulse
+#print axioms Two.Feedback.Five.Classes.edited
+#print axioms Two.Feedback.Five.Classes.exact_alarm
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

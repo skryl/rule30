@@ -17,10 +17,12 @@ A halting source state may incur a finite reporting delay.
 [One raw bit checked every 26 ticks](TWO_REACH_STREAM.md) suffices for
 any two-counter machine and any input. On a single prepared orbit, the
 bit at site `2 − 12k` at tick `26k` is initially low, goes high iff
-the machine halts and then stays high at all later checks. The
-[permutation version](TWO_REACH_FIRST.md) also makes the entire input
-query schedule uniform across table sizes. Both need an infinite
-computable left tape and a moving readout. Neither satisfies the
+the machine halts and then stays high at all later checks. A
+[ten-site word](TWO_REACH_STREAM.md#a-ten-site-pattern-on-every-tick)
+also detects halting on every ordinary tick along this line, without
+a clock filter. The [permutation version](TWO_REACH_FIRST.md) also makes the entire input
+query schedule uniform across table sizes. Both use a computable
+left tape of unbounded extent and a moving readout. Neither satisfies the
 finite encoder and fixed detector contract above.
 
 ## Bounded halting for arbitrary programs

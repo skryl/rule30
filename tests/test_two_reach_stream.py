@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from double_live_grid import Instruction as I, State
 from two_reach_pool import catalog
-from two_reach_stream import limit, prefix, replay, schedule
+from two_reach_stream import limit, prefix, replay, schedule, watch
 
 COUNTDOWN = I("decX", 0, 1), I("halt")
 
@@ -65,6 +65,21 @@ class StreamTest(TestCase):
         self.assertEqual(r.commands, w)
         self.assertFalse(any(r.high))
         self.assertEqual(normal.high, replay(w, flip=24).high)
+
+    def test_no_clock(self):
+        for x, hits in ((0, (468, 754, 1040, 1326)), (1, (754, 1040, 1326)), (5, ())):
+            w, _ = schedule(COUNTDOWN, State(0, x, 0), 4)
+            self.assertEqual(watch(w), hits)
+            self.assertEqual(watch(w, backend="python"), hits)
+        self.assertEqual(watch(()), ())
+
+    def test_unrestricted_commands(self):
+        # A victory followed by every ordered pair of opcodes. False
+        # terminals after the victory must give exactly the hits.
+        words = (26602, 288746, 61660, 323804)
+        w = (323804,)+tuple(a for pair in product(words, repeat=2) for a in pair)
+        self.assertEqual(watch(w), tuple(26*i for i, a in enumerate(w) if a == 61660))
+        self.assertEqual(watch((26602, 323804)*6), ())
 
     def test_invalid(self):
         with self.assertRaises(ValueError):

@@ -124,4 +124,39 @@ theorem wire {a : Test} {x y : Row} (h : LeftEq x (Dense.load a.codes y)) :
   rw [shifted x,show short a=short a.change by rfl,shifted _ a.change,k j hj] at v
   exact v.symm.trans (r.2 j hj).symm
 
+/-- The first half-turn retains seven data cells even in the worst case.
+This suffix lets us check every intermediate tick of both turns. -/
+def Test.first (a : Test) (s : State) := Plan.Packed.join 1 19 a.code (packet s)
+
+private def firstPlan (a : Test) (s : State) := Stride.parse ((plans a s)[0]!).2
+
+set_option maxHeartbeats 2000000 in
+private theorem front_ok (a : Test) (s : State) :
+    Stride.elapsed (firstPlan a s)=13 ∧
+    Stride.checkSteps (evolve (a.first s) 13) 7 27 (a.first s) (firstPlan a s)=true := by
+  rcases a with ⟨u,v⟩
+  decide +revert +kernel
+
+theorem windows {x y : Row} {s : State} {a : Test} (h : a.gate.Live x y s) :
+    Has x (-19) 27 (a.first s) ∧
+    Has (frame x 1) (-19) 26 (Plan.Packed.join 1 19 140453 (evolve (a.first s) 13)) := by
+  obtain ⟨f,g⟩ := readied (y:=Dense.load [140453] y) (valid a) h.base
+  have z : Has x (-19) 19 a.code := f
+  have u : Has x (-19) 27 (a.first s) := z.append h.data
+  refine ⟨u,?_⟩
+  have p : LeftEq (frame x 1) ((Dense.cmd 140453).load y) := by
+    intro i l
+    have k := g i l
+    change run x 13 (i+13-19)=_ at k
+    rw [show i+13-19=i-6 by omega] at k
+    exact k
+  have v : Has (frame x 1) (-19) 19 140453 :=
+    (readied (Dense.shielded (by decide +kernel)) p).1
+  apply v.append (m:=7)
+  have k := Stride.sound u (front_ok a s).2
+  rw [(front_ok a s).1] at k
+  intro i hi
+  rw [k _ hi,frame]
+  congr 1 <;> omega
+
 end Rule30.Two.Feedback.Five.Latch

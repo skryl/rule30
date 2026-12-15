@@ -61,6 +61,23 @@ def replay(commands, *, flip=None, backend="auto"):
                  tuple(s[-6] == "1" for s in raw))
 
 
+MARKER = "1000011100"
+
+
+def watch(commands, *, backend="auto"):
+    """Test the same ten cells in the moving frame on every tick, without a clock.
+
+    The last two ticks can reach two extra left sites. A dummy next test
+    fills that margin. The local exclusion proof covers any continuation.
+    """
+    commands = tuple(commands)
+    if not commands:
+        return ()
+    windows = [(t, -4-6*t//13, 10) for t in range(26*len(commands))]
+    _, raw = sample(prefix(commands+(latch(True, False),)), windows, backend)
+    return tuple(t for t, bits in enumerate(raw) if bits == MARKER)
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("x", type=int)
@@ -72,6 +89,7 @@ if __name__ == "__main__":
     assert tr.commands == w
     print(f"{len(w)} tests, {38*len(w)} left cells, through tick {26*len(w)}")
     print(f"stage ends {ends}, bits {tuple(int(tr.high[i]) for i in ends)}")
+    print(f"all-tick marker hits {watch(w)}")
     if any(tr.high):
         k = tr.high.index(True)
         print(f"first high at check {k}, tick {26*k}, site {2-12*k}")
