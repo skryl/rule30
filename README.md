@@ -76,6 +76,21 @@ any number of misses. Six stationary sites give the decision at the
 start of each reached phase-one test. The input positions encode
 the spacing between tests. Each signal is a copy of an original bit.
 
+[Dock](WATCH_HEAD_CANAL_DOCK.md) brings the actual moving Queue taps
+to one stationary detector. On `1a0b0c` followed by any number of
+zeros, the detector tests a, b and c in turn until the first one.
+Each letter changes exactly one initial cell. All three are original
+letters. [Twenty-three adjacent cells](WATCH_HEAD_CANAL_DOCK_TAG.md)
+identify which of the three commands is being read without timing
+or size information. The [Rejoin experiment](COMPASS_QUEUE_FLARE_REJOIN.md) reaches
+a generated head after two writes, using prepared alignment.
+
+[Series](COMPASS_BELL_CREST_GRID_SERIES.md) extends the 13-tick
+clock to arbitrarily many selected comparisons against a common
+threshold. An earlier occupied position decides the eventual
+verdict. A [reusable carry](HIDDEN_TILE_BUFFER_CLEAR.md) explores
+how a later operation can clear or regenerate a decision.
+
 ## How much can the machine recognize?
 
 * **Queue.** [Three independent inputs](WATCH_HEAD_CANAL_TRIPLE.md)

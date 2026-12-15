@@ -36,9 +36,9 @@ theorem read (a b : Bool) : bit (binary a b)=a ∧ tag (binary a b)=b := by
 def gate (t : Time) (a b c : Digit) :=
   decide (t=0) && tag b && tag c && !bit a && (bit b || bit c)
 
-def cell (t : Time) (a b c : Digit) :=
+def cell (t : Time) (a b c : Digit) (boundary : Bool := decide (t≠0)) :=
   let first := tag b && !(tag a || tag c)
-  let left := if first then decide (t≠0) else bit a
+  let left := if first then boundary else bit a
   binary (localRule left (bit b) (bit c)) (tag b)
 
 inductive Token
@@ -101,8 +101,9 @@ structure Scheme where
   test : Time → Digit → Digit → Digit → Bool
   extra : Nat
   fill : Time → Nat → Digit
+  boundary : Time → Bool
 
-def plain : Scheme := ⟨gate,2,fun _ _ => 0⟩
+def plain : Scheme := ⟨gate,2,(fun _ _ => 0),fun t => decide (t≠0)⟩
 
 variable (σ : Scheme)
 
@@ -113,7 +114,7 @@ def padding (t : Time) :=
 def finish (t : Time) (x y z : Digit) : List Token :=
   let a := x-2*z+y
   let b := x-z
-  let v := cell t a b x
+  let v := cell t a b x (σ.boundary t)
   (if σ.test t a b x then alert else []) ++ [di (t+1) v v]
 
 def emit (p : Phase) : Token → List Token

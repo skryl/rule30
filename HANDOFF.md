@@ -39,12 +39,12 @@ after the full proof succeeds.
 
 | Track | What to build on | Next test |
 | --- | --- | --- |
-| Queue Sentry | [Priority](WATCH_HEAD_CANAL_PRIORITY.md) changes a live third head. [Cadence](WATCH_HEAD_CANAL_CADENCE.md) delivers inside a generated mark after arbitrarily many writes. | Make the later head cause the decision. Cadence decides at tick 180. |
-| Queue Flare | [Cascade](COMPASS_QUEUE_FLARE_CASCADE.md) distinguishes a perpetual writer from a mark after two generations by one cell, with an all-input theorem. | Move the three-tap test beyond tick 22. Separate contact from the long register delay. |
-| Bell Crest | [Glimpse](COMPASS_BELL_CREST_GLIMPSE.md) exposes the literal Ribbon head beside zero. [Climb](COMPASS_BELL_CREST_CLIMB.md) handles a nonregular language by prepared digit pairs. | Obtain literal live heads in a growing construction without precomputing the comparison schedule. |
-| Bell Aperture | [Socket](COMPASS_BELL_SEVEN_SOCKET.md) combines two signals after arbitrarily many vetoes. | Admit later pulses repeatedly without a closing time. |
-| Loom | [Relay](FORWARD_LOOM_RELAY_PROBE.md) steers a register with an evolving Queue tap. | Replace timed contact with physical qualification. |
-| Periodic tiles | [Shared](SPARSE_TAG_SHARED.md) uses the alarm packets themselves as a source for the frame reader. | Regenerate fresh packets on the orbit. The frame calculation is external. |
+| Queue Sentry | [Dock](WATCH_HEAD_CANAL_DOCK.md) brings three successive genuine taps to one fixed detector. [Sync](WATCH_HEAD_CANAL_SYNC.md) has any number of trials on copies of inputs. | Prove that the Dock word can be extended indefinitely and account for generated letters. |
+| Queue Flare | [Rejoin](COMPASS_QUEUE_FLARE_REJOIN.md) aligns two whole rows differing only in a generated head after two writes. Both commands have a full parse. | Remove input-dependent arrival alignment and the inverse preparation for one selected contact. |
+| Bell Crest | [Pace](COMPASS_BELL_CREST_GRID_PACE.md) gives 13 ticks per command. [Series](COMPASS_BELL_CREST_GRID_SERIES.md) allows many independent tests under one threshold. | Go beyond the earliest occupied period deciding everything at tick 151. |
+| Bell Aperture | [Anchor](COMPASS_BELL_SEVEN_ANCHOR.md) ties all selectors to a fixed program that simulates Rule 30. [Revise](COMPASS_BELL_SEVEN_REVISE.md) changes the final verdict through arbitrarily many transits. | Make the generated source token itself cause the change. Keep the direction of the Anchor simulation explicit. |
+| Loom | [Reader](FORWARD_LOOM_READER.md) recovers a full launch from a moving band of provably minimal width on the specified family. | Detect a genuine launch without supplying it. The band still needs its right edge. |
+| Periodic tiles | [Buffer](HIDDEN_TILE_BUFFER.md) regenerates carry. [A single cell](HIDDEN_TILE_BUFFER_CLEAR.md) can change the report through arbitrarily many later stages. | Reuse a generated control on an indefinitely renewed orbit. |
 
 The [live examples](README.md#which-bits-actually-cause-an-alarm)
 distinguish time of decision from time of arrival. The baseline

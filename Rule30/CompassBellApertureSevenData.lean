@@ -54,10 +54,12 @@ theorem continueScan (n m : Nat) (t : Time) (u x y : Line) :
 
 def produce (t : Time) (x : Line) : Line :=
   fun i => cell t (lag x 2 i) (lag x 1 i) (x i)
+def produceBy (t : Time) (x : Line) : Line :=
+  fun i => cell t (lag x 2 i) (lag x 1 i) (x i) (σ.boundary t)
 def probe (t : Time) (x : Line) (i : Nat) :=
   σ.test t (lag x 2 i) (lag x 1 i) (x i)
 def result (t : Time) (x : Line) (i : Nat) : Tape :=
-  (if probe σ t x i then alert else []) ++ [di (t+1) (produce t x i) (produce t x i)]
+  (if probe σ t x i then alert else []) ++ [di (t+1) (produceBy σ t x i) (produceBy σ t x i)]
 
 theorem evaluated {m k : Nat} (bound : m≤2^k) (t : Time) (x : Line) :
     let y := power P x (period k-2)
@@ -117,14 +119,14 @@ theorem splitCells (m n : Nat) (a : Nat → Token) :
 
 theorem notMarked {t : Time} {x : Line} {m : Nat}
     (h : ∀ i<m, probe σ t x i=false) (n : Nat) (p : Phase)
-    (tail : ∀ i<σ.extra,produce t x (m+i)=σ.fill t i) :
-    issued σ n m t x p=third (2*n) (m+σ.extra) (t+1) clock (produce t x) (produce t x) p := by
+    (tail : ∀ i<σ.extra,produceBy σ t x (m+i)=σ.fill t i) :
+    issued σ n m t x p=third (2*n) (m+σ.extra) (t+1) clock (produceBy σ t x) (produceBy σ t x) p := by
   have a : parts m (result σ t x)=cells m
-      (fun i => di (t+1) (produce t x i) (produce t x i)) := by
+      (fun i => di (t+1) (produceBy σ t x i) (produceBy σ t x i)) := by
     apply congr
     intro i l
     rw [result,h i l,if_neg (by decide),List.nil_append]
-  have b : cells σ.extra (fun i => di (t+1) (produce t x (m+i)) (produce t x (m+i))) =
+  have b : cells σ.extra (fun i => di (t+1) (produceBy σ t x (m+i)) (produceBy σ t x (m+i))) =
       padding σ t := by
     apply congr
     intro i l

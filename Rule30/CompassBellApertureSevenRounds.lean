@@ -65,8 +65,8 @@ theorem foundBy {m k : Nat} (l : m≤2^k) {t : Time} {x : Line} {i : Nat}
 
 theorem refreshBy {m k : Nat} (l : m≤2^k) {t : Time} {x : Line}
     (b : ∀ i<m,probe σ t x i=false)
-    (tail : ∀ i<σ.extra,produce t x (m+i)=σ.fill t i) :
-    ProgressBy σ 0 (board k m t x) 0 (board (k+1) (m+σ.extra) (t+1) (produce t x)) := by
+    (tail : ∀ i<σ.extra,produceBy σ t x (m+i)=σ.fill t i) :
+    ProgressBy σ 0 (board k m t x) 0 (board (k+1) (m+σ.extra) (t+1) (produceBy σ t x)) := by
   have a := rounds σ l t x
   rw [notMarked σ b _ _ tail,←twice] at a
   exact a.trans (progress σ (again σ _ _ _ _ _ _ _) (by simp [board,third];omega))
