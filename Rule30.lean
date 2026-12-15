@@ -251,6 +251,10 @@ import Rule30.TwoSixValveNorResult
 import Rule30.DoubleTapeThreePairEdit
 import Rule30.DoubleTapeThreeSignal
 import Rule30.DoubleRelayDriftResult
+import Rule30.DoubleTapeProbeRelay
+import Rule30.TwoRenewCompare
+import Rule30.TwoSixValveRotorSimulation
+import Rule30.CompassGrowthCounterRaceSumDigits
 -- End noncyclic research
 
 import Rule30.Cascade

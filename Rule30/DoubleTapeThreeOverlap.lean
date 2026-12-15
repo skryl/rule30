@@ -69,7 +69,7 @@ private theorem cleared (i : Fin (extra.count*2^8)) :
     7≤Quick.clear (extra.extend i) (extra.width+8) 8 ∧
     LowEq (evolve (extra.extend i) 8) 39 7 := by decide +revert +kernel
 
-private theorem short {a : Int} (h : Fits x a 15 18087) :
+theorem overlap_short {a : Int} (h : Fits x a 15 18087) :
     Fits (frame x 8) a 7 39 := by
   have g : Guard extra x a := ⟨0,by decide,h⟩
   obtain ⟨i,u⟩ := g.extend 8
@@ -121,7 +121,7 @@ private theorem gathered (d : Drive x k) (h : Mode x q) (u : Fin 3)
     change n=10 at f
     change z=18087 at g
     rw [f,g] at y
-    have full := short y
+    have full := overlap_short y
     rw [←Ruler.add,show v+8=t by unfold v at *;omega] at full
     apply mismatch full (by decide)
     exact (show ∀ a : Key, ¬∀ i : Fin 7, (39:Nat).testBit i.val=(code a).testBit i.val by decide) r

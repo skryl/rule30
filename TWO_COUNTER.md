@@ -44,6 +44,10 @@ This version searches a finite suffix of unbounded length.
 [Two legitimate inputs](COMPASS_GROWTH_COUNTER_RACE_INTERLOCK.md)
 can differ in an eleven-site interval and change an arbitrarily late
 DEC Y, a following write, and the first stationary alarm.
+[A running sum of base-13 digits](COMPASS_GROWTH_COUNTER_RACE_SUM.md)
+uses the last X debit of each pass to select addition or subtraction
+on Y. The number of direction changes before the verdict is unbounded.
+The encoder supplies the successive Y prefixes.
 
 ## Unbounded halting at a fixed site
 
@@ -134,6 +138,10 @@ each job is fixed by its supplied width.
 an ordinary program with an arbitrary number of increments per
 reload. Undoing either input at the first collision delays its
 moving pulse by one least common multiple of the two periods.
+[A compressed comparison](TWO_RENEW_COMPARE.md) handles arbitrary
+initial values with q residue comparisons, where q is the second
+period. The number of physical turns is independent of the first
+period. An alternative stationary detector reports existence of a match.
 
 ## Repeating register operations at a stationary controller
 
@@ -159,6 +167,11 @@ to choose X first or Y first. Three physical maps implement all 6561
 dispatch tables using independent copies of the two flags. A change
 to site −2 can select the other order and change halting. Each completed
 pair still updates each register once.
+
+[A recurring probe](DOUBLE_TAPE_PROBE.md) samples a fresh eastern
+cell every 404 ticks and returns that bit to site 7. One fixed
+lower tape works indefinitely. Two input cells at sites 10 and 211
+can jointly determine a later alarm on this orbit.
 
 ## Arithmetic and feedback on one orbit
 
@@ -308,6 +321,10 @@ reverse a decision while preserving the time of its first acceptance.
 computation on the changed row. Recovery uses external requests.
 A direct implementation by exact suffix returns of the Rule 30
 diagonal scan has a proved capacity limit.
+
+[A restoring four-instruction loop](TWO_SIX_VALVE_ROTOR.md)
+reuses the same eleven cells every 64 ticks in a moving frame.
+Its alarm tests X positive and Y zero on arbitrary natural inputs.
 
 [A seven-tick Rule 30 panel](TWO_SIX_TILE.md) now computes
 both positivity tests and every candidate arithmetic result on one
