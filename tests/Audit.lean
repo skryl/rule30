@@ -41520,3 +41520,38 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Carry.Heads.changed
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Carry.Heads.alternate
 }
+
+audit_batch {
+#print axioms Quick.Seven.Mixer.Beat.tail
+#print axioms Quick.Seven.Mixer.Beat.sampling
+#print axioms Quick.Seven.Mixer.Beat.full
+#print axioms Quick.Seven.Mixer.Beat.spatial
+#print axioms Quick.Seven.Mixer.Beat.rise
+#print axioms Quick.Seven.Mixer.Beat.earlier
+#print axioms Quick.Seven.Mixer.Beat.five
+#print axioms Quick.Seven.Mixer.Beat.first
+#print axioms Quick.Seven.Mixer.Beat.delayed
+#print axioms Quick.Seven.Mixer.Beat.reference
+#print axioms Quick.Seven.Mixer.Beat.replacement
+#print axioms Quick.Seven.Mixer.Beat.beginning
+#print axioms Quick.Seven.Mixer.Beat.listen
+#print axioms Quick.Seven.Mixer.Beat.broadcast
+#print axioms Quick.Seven.Mixer.Beat.exactClock
+#print axioms Quick.Seven.Mixer.Beat.before
+#print axioms Quick.Seven.Mixer.Beat.matchPrefix
+#print axioms Quick.Seven.Mixer.Beat.fiveSamples
+#print axioms Quick.Seven.Mixer.Beat.uniqueWord
+#print axioms Quick.Seven.Mixer.Beat.bound
+#print axioms Quick.Seven.Mixer.Beat.imitate
+#print axioms Quick.Seven.Mixer.Beat.openClock
+#print axioms Quick.Seven.Mixer.Beat.initial
+#print axioms Quick.Seven.Mixer.Beat.inStep
+#print axioms Quick.Seven.Mixer.Beat.reads
+#print axioms Quick.Seven.Mixer.Beat.silent
+#print axioms Quick.Seven.Mixer.Beat.repeatAfter
+#print axioms Quick.Seven.Mixer.Beat.between
+#print axioms Quick.Seven.Mixer.Beat.Changed.phase
+#print axioms Quick.Seven.Mixer.Beat.view
+#print axioms Quick.Seven.Mixer.Beat.detector
+#print axioms Quick.Seven.Mixer.Beat.perpetual
+}
