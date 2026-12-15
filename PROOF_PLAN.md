@@ -21,12 +21,20 @@ fixed window, with no report at any time on every unmarked input.
    still has a length-dependent appointment. [Sluice](WATCH_HEAD_CANAL_SLUICE.md)
    brings many possible marked launches to a common receiver. The
    prefix determines where the installer places the contact.
+   [Tide](WATCH_HEAD_CANAL_TIDE.md) allows varying numbers of complete
+   generations at the same length. [Spruce](HIDDEN_TILE_SPRUCE.md)
+   takes a step toward feedback. A generated bit sets the raw input
+   of a second Queue on the same orbit. Try closing this connection
+   so it supplies the next test repeatedly.
 2. Keep testing after a miss. [Islands](QUICK_ISLANDS.md) lets
    earlier writes decide which generated heads report. One live bit
    selects all later tests. It gives the exact list of marks on
    every tape of one four-entry program. [Site 1](QUICK_ISLANDS_SIGNAL.md)
    even distinguishes failed tests from gaps. The number of active
-   opportunities is still bounded by the input length. Make a new
+   opportunities is still bounded by the input length. A
+   [ten-phase comparator](QUICK_ISLANDS_GROVE.md) now performs tests
+   after arbitrarily many rewrite generations. Its trial slots are
+   determined by lengths and depth. Make a new
    opportunity from the generated tape itself.
 3. Turn the terminal singleton of [Drain](DRAIN.md) into an exclusive
    event. A [one-bit memory](COMPASS_QUEUE_FLARE_COLUMN.md) can
