@@ -23588,3 +23588,77 @@ audit_batch {
 #print axioms ForwardLoom.RelayAll.moving
 #print axioms ForwardLoom.RelayAll.aliasResolved
 }
+
+audit_batch {
+#print axioms Watched.Control.Seven.Edge.fleetCheck
+#print axioms Watched.Control.Seven.Edge.single
+#print axioms Watched.Control.Seven.Edge.Onward.next
+#print axioms Watched.Control.Seven.Edge.Onward.odd
+#print axioms Watched.Control.Seven.Edge.Onward.delayed
+#print axioms Watched.Control.Seven.Edge.journey_ok
+#print axioms Watched.Control.Seven.Edge.launches
+#print axioms Watched.Control.Seven.Edge.shiftTrain
+#print axioms Watched.Control.Seven.Edge.shiftDot
+#print axioms Watched.Control.Seven.Edge.capturedDot
+#print axioms Watched.Control.Seven.Edge.initialDot
+#print axioms Watched.Control.Seven.Edge.trigger
+#print axioms Watched.Control.Seven.Edge.inserted
+#print axioms Watched.Control.Seven.Edge.literalTrigger
+#print axioms Watched.Control.Seven.Edge.reading
+#print axioms Watched.Control.Seven.Edge.checkedAttempts
+#print axioms Watched.Control.Seven.Edge.Onward.last
+#print axioms Watched.Control.Seven.Edge.reads_ok
+#print axioms Watched.Control.Seven.Edge.firstSet
+#print axioms Watched.Control.Seven.Edge.Onward.carry
+#print axioms Watched.Control.Seven.Edge.lastTen
+#print axioms Watched.Control.Seven.Edge.priorSet
+#print axioms Watched.Control.Seven.Edge.allRequests
+#print axioms Watched.Control.Seven.Edge.atReturn
+}
+
+audit_batch {
+#print axioms SparseTag.Shared.topAt
+#print axioms SparseTag.Shared.margin
+#print axioms SparseTag.Shared.patchSize
+#print axioms SparseTag.Shared.linear
+#print axioms SparseTag.Shared.placed
+#print axioms SparseTag.Shared.installed
+#print axioms SparseTag.Shared.held
+#print axioms SparseTag.Shared.stored
+#print axioms SparseTag.Shared.single
+#print axioms SparseTag.Shared.inBounds
+#print axioms SparseTag.Shared.exactBit
+#print axioms SparseTag.Shared.visible
+#print axioms SparseTag.Shared.start
+#print axioms SparseTag.Shared.step
+#print axioms SparseTag.Shared.early
+#print axioms SparseTag.Shared.short
+#print axioms SparseTag.Shared.times
+#print axioms SparseTag.Shared.timely
+#print axioms SparseTag.Shared.increasing
+#print axioms SparseTag.Shared.Loaded.ready
+#print axioms SparseTag.Shared.Loaded.correct
+#print axioms SparseTag.Shared.Loaded.first
+#print axioms SparseTag.Shared.terminal
+#print axioms SparseTag.Shared.Loaded.pin
+#print axioms SparseTag.Shared.Loaded.late
+#print axioms SparseTag.Shared.Loaded.early
+}
+
+audit_batch {
+#print axioms SparseTag.Shared.check
+#print axioms SparseTag.Shared.raysSeen
+#print axioms SparseTag.Shared.priorCells
+#print axioms SparseTag.Shared.recovered
+#print axioms SparseTag.Shared.enoughEventually
+#print axioms SparseTag.Shared.found
+#print axioms SparseTag.Shared.recoveredDepth
+#print axioms SparseTag.Shared.reading
+#print axioms SparseTag.Shared.eventually
+#print axioms SparseTag.Shared.unique
+#print axioms SparseTag.Shared.ticksPos
+#print axioms SparseTag.Shared.onTime
+#print axioms SparseTag.Shared.offTime
+#print axioms SparseTag.Shared.viaPlan
+#print axioms SparseTag.Shared.nonregular
+}

@@ -559,3 +559,6 @@ import Rule30.WatchHeadCanalAgeDigits
 import Rule30.CompassQueueFlareGrowthTwin
 import Rule30.CompassBellCrestDial
 import Rule30.ForwardLoomRelayAllRead
+import Rule30.CompassBellApertureSevenSwitch
+import Rule30.SparseTagOperand
+import Rule30.SparseTagShared

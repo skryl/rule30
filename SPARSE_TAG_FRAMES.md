@@ -25,6 +25,17 @@ nor a causal link from an independently evolving tag head to the
 alarm. It recognizes a decidable language by a comparison prepared
 from the input.
 
+## Can the reader use the alarm's own inputs?
+
+[Shared.construction](Rule30/SparseTagShared.lean) now gives a
+second full construction with linear patch size. The right edge
+depends only on the input length. The reader recovers the original
+bits from a [specific site](Rule30/SparseTagOperand.lean) inside
+each of the physical first-comparison packets. The 171-site
+[Curtain detector](HIDDEN_TILE_CURTAIN.md) operates independently.
+Later tests are prepared during installation. The windows,
+reader computation and matching of frames remain external.
+
 ## Reproduce the checks
 
 ~~~sh
