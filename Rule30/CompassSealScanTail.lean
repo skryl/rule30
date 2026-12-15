@@ -5,7 +5,7 @@ Reading the terminal payload one low bit at a time. The
 reader keeps a carry between zero and forty. A second position
 reads one zero digit of the original address per output bit.
 -/
-namespace Rule30.Rotor.Front.Pair.Compass.Ribbon
+namespace Rule30.Rotor.Front.Pair.Compass.SealScan
 
 open Pulse (Word)
 open Plan (Target)
@@ -85,4 +85,4 @@ theorem extracted (j d : Nat) (h : d%2=1) (c : Fin 41) (x : Nat) :
     have := even p u
     simp;omega
 
-end Rule30.Rotor.Front.Pair.Compass.Ribbon
+end Rule30.Rotor.Front.Pair.Compass.SealScan

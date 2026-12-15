@@ -1,11 +1,11 @@
-import Rule30.CompassRibbonParse
+import Rule30.CompassSealScanParse
 
 /-!
 Skip the initial run of six-bit zero groups, advancing the
 cyclic phase and parity, without keeping the number skipped.
 Malformed alignment is rejected before tape decoding.
 -/
-namespace Rule30.Rotor.Front.Pair.Compass.Ribbon
+namespace Rule30.Rotor.Front.Pair.Compass.SealScan
 
 open Pulse (Word)
 open Plan (Target)
@@ -64,4 +64,4 @@ theorem launch (z e : Nat) (v : Word) :
   rw [h,Bell.launch,strip _ _ _ (by omega),Nat.zero_add,Nat.add_sub_cancel,parsed]
   exact ⟨rfl,rfl⟩
 
-end Rule30.Rotor.Front.Pair.Compass.Ribbon
+end Rule30.Rotor.Front.Pair.Compass.SealScan

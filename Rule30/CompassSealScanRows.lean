@@ -1,11 +1,11 @@
-import Rule30.CompassRibbonRead
+import Rule30.CompassSealScanRead
 
 /-!
 The index reader can replace Seal's unbounded repacking check
 on the compiled source. There is no iteration of source steps.
 The absolute positions still have to be measured externally.
 -/
-namespace Rule30.Rotor.Front.Pair.Compass.Ribbon
+namespace Rule30.Rotor.Front.Pair.Compass.SealScan
 
 open Pulse (Word)
 open Plan (Target)
@@ -43,4 +43,4 @@ theorem detects (w : Word) :
   rw [Sentinel.reaches,Seal.detects]
   exact exists_congr fun t => (row _ _ (Sentinel.endless p w) t).symm
 
-end Rule30.Rotor.Front.Pair.Compass.Ribbon
+end Rule30.Rotor.Front.Pair.Compass.SealScan

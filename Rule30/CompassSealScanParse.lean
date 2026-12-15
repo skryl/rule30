@@ -1,10 +1,10 @@
-import Rule30.CompassRibbonDigits
+import Rule30.CompassSealScanDigits
 
 /-!
 Exactness of the finite per-digit checks on every putative
 encoding, including irregular bit streams and guessed boundaries.
 -/
-namespace Rule30.Rotor.Front.Pair.Compass.Ribbon
+namespace Rule30.Rotor.Front.Pair.Compass.SealScan
 
 open Pulse (Word)
 open Plan (Target)
@@ -89,4 +89,4 @@ theorem parsed (z j n : Nat) (r : Fin 13) (v : Word) :
     rw [Bell.terminal] at h
     exact ⟨rfl,by omega,rfl,rfl,rfl⟩
 
-end Rule30.Rotor.Front.Pair.Compass.Ribbon
+end Rule30.Rotor.Front.Pair.Compass.SealScan

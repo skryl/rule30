@@ -13788,6 +13788,7 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Bell.Halve.allowed2
 }
 
+audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Bell.Halve.phase0
 #print axioms Rotor.Front.Pair.Compass.Bell.Halve.phase2
 #print axioms Rotor.Front.Pair.Compass.Bell.Halve.Hop.forward
@@ -14038,6 +14039,8 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Mask.Trial.exact
 #print axioms Rotor.Front.Pair.Compass.Queue.Mask.Trial.possible
 #print axioms Rotor.Front.Pair.Compass.Queue.Mask.Trial.periodic
+}
+
 #print axioms Rotor.Front.Pair.Compass.Queue.Mask.Trial.reduced
 #print axioms Rotor.Front.Pair.Compass.Queue.Mask.listed
 #print axioms Rotor.Front.Pair.Compass.Queue.Mask.presentTrial
@@ -14210,37 +14213,37 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Bell.Duet.Visit.reached
 #print axioms Rotor.Front.Pair.Compass.Bell.Duet.exact
 #print axioms Rotor.Front.Pair.Compass.Bell.Duet.detection
-#print axioms Rotor.Front.Pair.Compass.Ribbon.even
-#print axioms Rotor.Front.Pair.Compass.Ribbon.cons
-#print axioms Rotor.Front.Pair.Compass.Ribbon.little
-#print axioms Rotor.Front.Pair.Compass.Ribbon.next
-#print axioms Rotor.Front.Pair.Compass.Ribbon.shift
-#print axioms Rotor.Front.Pair.Compass.Ribbon.pushed
-#print axioms Rotor.Front.Pair.Compass.Ribbon.extracted
-#print axioms Rotor.Front.Pair.Compass.Ribbon.name
-#print axioms Rotor.Front.Pair.Compass.Ribbon.nonzero
-#print axioms Rotor.Front.Pair.Compass.Ribbon.symbol
-#print axioms Rotor.Front.Pair.Compass.Ribbon.color
-#print axioms Rotor.Front.Pair.Compass.Ribbon.turn
-#print axioms Rotor.Front.Pair.Compass.Ribbon.digit
-#print axioms Rotor.Front.Pair.Compass.Ribbon.put
-#print axioms Rotor.Front.Pair.Compass.Ribbon.noPut
-#print axioms Rotor.Front.Pair.Compass.Ribbon.empty
-#print axioms Rotor.Front.Pair.Compass.Ribbon.more
-#print axioms Rotor.Front.Pair.Compass.Ribbon.parsed
-#print axioms Rotor.Front.Pair.Compass.Ribbon.aligned
-#print axioms Rotor.Front.Pair.Compass.Ribbon.strip
-#print axioms Rotor.Front.Pair.Compass.Ribbon.launch
-#print axioms Rotor.Front.Pair.Compass.Ribbon.part
-#print axioms Rotor.Front.Pair.Compass.Ribbon.decoded
-#print axioms Rotor.Front.Pair.Compass.Ribbon.start
-#print axioms Rotor.Front.Pair.Compass.Ribbon.checked
-#print axioms Rotor.Front.Pair.Compass.Ribbon.agrees
-#print axioms Rotor.Front.Pair.Compass.Ribbon.row
-#print axioms Rotor.Front.Pair.Compass.Ribbon.detects
-#print axioms Rotor.Front.Pair.Compass.Ribbon.sum
-#print axioms Rotor.Front.Pair.Compass.Ribbon.modulus
-#print axioms Rotor.Front.Pair.Compass.Ribbon.stream
+#print axioms Rotor.Front.Pair.Compass.SealScan.even
+#print axioms Rotor.Front.Pair.Compass.SealScan.cons
+#print axioms Rotor.Front.Pair.Compass.SealScan.little
+#print axioms Rotor.Front.Pair.Compass.SealScan.next
+#print axioms Rotor.Front.Pair.Compass.SealScan.shift
+#print axioms Rotor.Front.Pair.Compass.SealScan.pushed
+#print axioms Rotor.Front.Pair.Compass.SealScan.extracted
+#print axioms Rotor.Front.Pair.Compass.SealScan.name
+#print axioms Rotor.Front.Pair.Compass.SealScan.nonzero
+#print axioms Rotor.Front.Pair.Compass.SealScan.symbol
+#print axioms Rotor.Front.Pair.Compass.SealScan.color
+#print axioms Rotor.Front.Pair.Compass.SealScan.turn
+#print axioms Rotor.Front.Pair.Compass.SealScan.digit
+#print axioms Rotor.Front.Pair.Compass.SealScan.put
+#print axioms Rotor.Front.Pair.Compass.SealScan.noPut
+#print axioms Rotor.Front.Pair.Compass.SealScan.empty
+#print axioms Rotor.Front.Pair.Compass.SealScan.more
+#print axioms Rotor.Front.Pair.Compass.SealScan.parsed
+#print axioms Rotor.Front.Pair.Compass.SealScan.aligned
+#print axioms Rotor.Front.Pair.Compass.SealScan.strip
+#print axioms Rotor.Front.Pair.Compass.SealScan.launch
+#print axioms Rotor.Front.Pair.Compass.SealScan.part
+#print axioms Rotor.Front.Pair.Compass.SealScan.decoded
+#print axioms Rotor.Front.Pair.Compass.SealScan.start
+#print axioms Rotor.Front.Pair.Compass.SealScan.checked
+#print axioms Rotor.Front.Pair.Compass.SealScan.agrees
+#print axioms Rotor.Front.Pair.Compass.SealScan.row
+#print axioms Rotor.Front.Pair.Compass.SealScan.detects
+#print axioms Rotor.Front.Pair.Compass.SealScan.sum
+#print axioms Rotor.Front.Pair.Compass.SealScan.modulus
+#print axioms Rotor.Front.Pair.Compass.SealScan.stream
 #print axioms Rotor.Front.Pair.Compass.Seal.Clock.repeatAt
 #print axioms Rotor.Front.Pair.Compass.Seal.Clock.copied
 #print axioms Rotor.Front.Pair.Compass.Seal.Clock.gate

@@ -1,4 +1,4 @@
-import Rule30.CompassRibbonShift
+import Rule30.CompassSealScanShift
 
 /-!
 Composition of two forward positions on a binary index. The
@@ -6,7 +6,7 @@ first parses the address and tape. The second starts at the
 low end and consumes one zero digit per history bit. All carries
 and cyclic phases are finite for each fixed program.
 -/
-namespace Rule30.Rotor.Front.Pair.Compass.Ribbon
+namespace Rule30.Rotor.Front.Pair.Compass.SealScan
 
 open Pulse (Word)
 open Plan (Target)
@@ -71,4 +71,4 @@ theorem checked (w : Word) (e : Nat) :
   rw [(decoded ..).mpr g]
   exact f
 
-end Rule30.Rotor.Front.Pair.Compass.Ribbon
+end Rule30.Rotor.Front.Pair.Compass.SealScan

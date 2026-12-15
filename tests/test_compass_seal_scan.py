@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-import compass_ribbon as reader
+import compass_seal_scan as reader
 import compass_sentinel as sentinel
 from compass_bell import Target
 from compass_seal import replay, serial
@@ -15,7 +15,7 @@ def decoded(p, e):
         return None
 
 
-class TestRibbon(TestCase):
+class TestSealScan(TestCase):
     def test_residue(self):
         for n in [*range(4096), 2**137+1, 5**871, 3**3011]:
             self.assertEqual(reader.total(n), n % 13)

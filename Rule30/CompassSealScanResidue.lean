@@ -1,4 +1,4 @@
-import Rule30.CompassRibbonRows
+import Rule30.CompassSealScanRows
 
 /-!
 Compute the initial residue by a forward base-64 scan. The
@@ -6,7 +6,7 @@ phase alternates because 64 is −1 modulo thirteen. All other
 operations on the unread indices use only their low bits or
 check against fixed constants.
 -/
-namespace Rule30.Rotor.Front.Pair.Compass.Ribbon
+namespace Rule30.Rotor.Front.Pair.Compass.SealScan
 
 open Pulse (Word)
 open Plan (Target)
@@ -40,4 +40,4 @@ theorem stream (p : Target) (n : Nat) :
     tape p n=read p (Bell.phase p 0) false (total 0 false n) n := by
   rw [modulus]; rfl
 
-end Rule30.Rotor.Front.Pair.Compass.Ribbon
+end Rule30.Rotor.Front.Pair.Compass.SealScan

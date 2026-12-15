@@ -1,4 +1,4 @@
-import Rule30.CompassRibbonTail
+import Rule30.CompassSealScanTail
 
 /-!
 The residual tape uses base 64. Starting with the total
@@ -6,7 +6,7 @@ residue modulo 13, a finite state updates that residue at each
 digit. The current and next residues determine the expected
 digit. Residue zero begins the terminal.
 -/
-namespace Rule30.Rotor.Front.Pair.Compass.Ribbon
+namespace Rule30.Rotor.Front.Pair.Compass.SealScan
 
 open Pulse (Word)
 open Plan (Target)
@@ -74,4 +74,4 @@ theorem digit (j : Nat) (b : Bool) (v : Word) :
   dsimp only [code]
   rw [color];rfl
 
-end Rule30.Rotor.Front.Pair.Compass.Ribbon
+end Rule30.Rotor.Front.Pair.Compass.SealScan
