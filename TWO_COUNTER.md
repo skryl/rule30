@@ -31,6 +31,11 @@ repeating program has a finite encoding independent of its execution.
 Both registers remain bounded, and the program specifies the sequence
 of instructions in advance.
 
+[All 512 final tests](TWO_NINE_ALARM.md) can use the same stationary
+alarm. After a finite program, the first 011101 at site 8 reports that
+the resulting pair belongs to the selected subset. Every rejected
+input stays silent forever.
+
 ## Two inputs and a physical branch
 
 [One 32-label table](DOUBLE_RELAY_FRAME_PAIR.md) takes every pair
@@ -60,6 +65,9 @@ remains open.
 
 [Multiplication and division by three](DOUBLE_TAPE_PENT_PRIME.md)
 reuse each newly computed quotient digit on a live return.
+[A fixed three-site station](DOUBLE_TAPE_PENT_RADIX.md) receives both
+the previous quotient digit and the carry on every pass. One station
+bit tests divisibility by three for each prefix.
 A separate [one-site detector](DOUBLE_TAPE_PENT_BEAT.md) reads
 eleven samples at site −535 to recognize marked zeros in an
 arbitrary mixed stream of literal operations.

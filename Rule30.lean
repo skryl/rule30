@@ -347,6 +347,8 @@ import Rule30.CompassGrowthCounterRaceGateDepth
 import Rule30.DoubleRelayPulseSerialPair
 import Rule30.TwoNinePortTable
 import Rule30.TwoNinePortProgram
+import Rule30.DoubleTapePentRadixAlarmEdit
+import Rule30.TwoNineAlarmRun
 -- End noncyclic research
 
 import Rule30.Cascade

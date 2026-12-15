@@ -1,0 +1,93 @@
+import Rule30.TwoNineSense
+
+/-! Twenty-one existing turns and one terminal command suffice
+for every predicate on the nine states. Complementary predicates
+share all keys and differ only in the final decision. -/
+namespace Rule30.Two.Feedback.Nine.Sense
+open Recurrent Control
+set_option Elab.async false
+
+abbrev Mask := Fin 512
+def test (m : Mask) (s : State) := m.val.testBit s.val
+
+/-- Low four bits choose the last command. The remaining base-four
+digits give keys, earliest first, terminated by a leading one. -/
+private def plans : Array Nat := #[
+  0x400000000000,0x400000000001,0x400000000002,0x400000000003,0x400000000004,0x400000000005,0x400000000006,0x400000000007,
+  0x44000000004,0x44000000005,0x1700000006,0x54110007,0x550000005,0x445000007,0x544000007,0x52d0007,
+  0x41000000001,0x5040000006,0x41000000003,0x411400007,0x5400000006,0x5040000007,0x45044007,0x44b4007,
+  0x1420000003,0x1420000007,0x1430000006,0x14530007,0x104810007,0x5c31007,0x5230407,0x111800008,
+  0x50000000001,0x4500000005,0x14c0000006,0x4410000007,0x50000000005,0x14580007,0x141c00007,0x412d007,
+  0x4100400006,0x140090007,0x112400007,0x170cc08,0x500110007,0x10471007,0x143100007,0x111c00008,
+  0x1108000006,0x50f00007,0x1108000007,0x1510c007,0x110c000005,0x448c107,0x1114c007,0x104600008,
+  0x110070003,0x523147,0x4123107,0x52300008,0x5270007,0x41080308,0x54c0309,0x111c0000a,
+  0x44000000002,0x44000000003,0x1700000005,0x504100007,0x550000006,0x110700007,0x4104000007,0x500b407,
+  0x44000000006,0x44000000007,0x1700000007,0x114200007,0x550000007,0x114d0007,0x5e04007,0x14102408,
+  0x5100000006,0x50cc0006,0x14844007,0x50cc403,0x104900007,0x110c40007,0x148c808,0x104700008,
+  0x51500007,0x111200007,0x5e40007,0x1100300008,0x500b0007,0x15700008,0x5c300008,0x4440000008,
+  0x1480000003,0x1480000007,0x153000006,0x50c80008,0x1042000007,0x1782007,0x143004007,0x50c8000c,
+  0x1043000005,0x1043000007,0x153000007,0x50c08008,0x54c8006,0x11184008,0x44b00008,0x450400008,
+  0x14910007,0x449c007,0x448c57,0x5231008,0x50803007,0x14110308,0x448c0008,0x10470000c,
+  0x410c8005,0x14604008,0x410c8007,0x1048000008,0x15310008,0x148400008,0x148100008,0x444000000c,
+  0x41000000004,0x454000005,0x41000000006,0x52200007,0x5400000005,0x5001000007,0x441040007,0x51c8008,
+  0x5004000005,0x441100007,0x110900007,0x14710007,0x110c04005,0x110031007,0x54cc008,0x410cc00a,
+  0x41000000005,0x454000007,0x41000000007,0x15480007,0x5400000007,0x15180007,0x5e000007,0x51c8009,
+  0x1430000003,0x11190007,0x1430000007,0x50c20008,0x50c80006,0x50820008,0x50c30008,0x174000008,
+  0x4440000005,0x140240007,0x44330005,0x104310007,0x11211007,0x14481007,0x50cc0008,0x50cc000c,
+  0x4433405,0x448c047,0x1471047,0x5230108,0x50cc408,0x4123018,0x4433107,0x50cd009,
+  0x146000006,0x50c0c006,0x104480007,0x14640008,0x15090007,0x1500c0008,0x10400c0008,0x4110000008,
+  0x44330006,0x1400c4008,0x44330007,0x504400008,0x11120408,0x143010009,0x142400008,0x411000000c,
+  0x5100000005,0x1400800007,0x1120000007,0x5420807,0x114c00005,0x110c01007,0x44320008,0x44320009,
+  0x541000007,0x14610007,0x4430c007,0x110c000008,0x52c00007,0x10464008,0x4432000a,0x110c000009,
+  0x5100000007,0x4532005,0x1400c00007,0x144800008,0x114c00007,0x412c0008,0x14701008,0x14480000a,
+  0x1519007,0x15340008,0x150800008,0x50000000008,0x141020008,0x171000008,0x4500000008,0x5000000000c,
+  0x147000006,0x44200c07,0x4127007,0x110440c8,0x143cc07,0x41230008,0x448c408,0x1401c000a,
+  0x147000007,0x111c4008,0x4533007,0x104240008,0x50c9007,0x410440008,0x149000008,0x440100000c,
+  0x146000007,0x114c4008,0x11181008,0x112100008,0x5122008,0x112040008,0x1402000008,0x4110000009,
+  0x4472007,0x514000008,0x17440008,0x50000000009,0x4400400008,0x51400000a,0x450000000c,0x5000000000d]
+
+def entry (m : Mask) := plans[if m.val<256 then m.val else 511-m.val]!
+def keys (m : Mask) := Switch.decode (entry m/16) 21
+def tip (m : Mask) : Tip :=
+  ⟨if m.val<256 then entry m%16 else 15-entry m%16,by split <;> omega⟩
+
+private def chunk (h i : Nat) : Mask := ⟨(64*h+i)%512,by omega⟩
+
+/- Separate kernel checks keep the proof memory bounded. -/
+set_option maxHeartbeats 70000000 in
+set_option maxRecDepth 8192 in
+private theorem checked (h : Fin 8) :
+    ∀ i : Fin 64, cost (keys (chunk h.val i.val))=21 ∧
+      ∀ s,accepts (tip (chunk h.val i.val)) (eval (keys (chunk h.val i.val)) s)=
+        test (chunk h.val i.val) s := by
+  have a : h.val=0 ∨ h.val=1 ∨ h.val=2 ∨ h.val=3 ∨ h.val=4 ∨ h.val=5 ∨ h.val=6 ∨ h.val=7 := by omega
+  rcases a with a|a|a|a|a|a|a|a <;> rw [a] <;> decide +kernel
+
+theorem valid (m : Mask) :
+    cost (keys m)=21 ∧ ∀ s,accepts (tip m) (eval (keys m) s)=test m s := by
+  have e : chunk (m.val/64) (m.val%64)=m := by apply Fin.ext;dsimp [chunk];omega
+  have v := checked ⟨m.val/64,by omega⟩ ⟨m.val%64,by omega⟩
+  dsimp only at v
+  rwa [e] at v
+
+def lower (m : Mask) (y : Row) :=
+  Dense.load (Device.keys (keys m)).tape (load (tip m) y)
+
+theorem separate {x y : Row} {m : Mask} {s : State} (h : Held x (lower m y) s) :
+    Output (frame x 22) y (test m s) := by
+  have a := (Device.keys (keys m)).run (y:=load (tip m) y) h
+  have e : (Device.keys (keys m)).tape.length=21 :=
+    (Device.keys_law _).1.trans (valid m).1
+  rw [e,(Device.keys_law _).2] at a
+  rw [show 22=21+1 by decide,frame_add,←(valid m).2 s]
+  exact read a
+
+def choose (f : State → Bool) : Mask :=
+  ⟨Plan.Packed.pack (fun i => f ⟨i%9,by omega⟩) 9,Plan.Packed.pack_lt _ _⟩
+
+theorem chosen (f : State → Bool) (s : State) : test (choose f) s=f s := by
+  rw [test,choose]
+  dsimp only
+  simp [Plan.Packed.pack_bit,s.isLt,Nat.mod_eq_of_lt s.isLt]
+
+end Rule30.Two.Feedback.Nine.Sense

@@ -5072,6 +5072,28 @@ audit_batch {
 #print axioms Two.Feedback.Nine.Port.Fast.read
 #print axioms Two.Feedback.Nine.Port.Fast.finite
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Ready.reuse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.execute
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Repeats.built
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Ready.division
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Ready.multiplication
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Ready.reset_forever
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.intervention
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.board_exact
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Alarm.exact
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Alarm.suppress
+#print axioms Two.Feedback.Nine.Sense.separate
+#print axioms Two.Feedback.Nine.Alarm.first
+#print axioms Two.Feedback.Nine.Alarm.spatial
+#print axioms Two.Feedback.Nine.Alarm.temporal
+#print axioms Two.Feedback.Nine.Alarm.encoded
+#print axioms Two.Feedback.Nine.Alarm.common
+#print axioms Two.Feedback.Nine.Alarm.program_first
+#print axioms Two.Feedback.Nine.Alarm.program_accepts
+#print axioms Two.Feedback.Nine.Alarm.both_zero
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
