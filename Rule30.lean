@@ -1224,3 +1224,4 @@ import Rule30.CompassBellCrestTempoFieldCarryRondoResult
 import Rule30.CompassQueueFlareDispatchCode
 import Rule30.HiddenTileHolly
 import Rule30.WatchHeadCanalAnthemResult
+import Rule30.ForwardLoomReelResult
