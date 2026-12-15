@@ -603,3 +603,6 @@ import Rule30.HiddenTileBufferDigits
 import Rule30.ForwardLoomHistoryMinimum
 import Rule30.CompassQueueFlareRejoinAlarm
 import Rule30.CompassBellApertureSevenReviseControl
+import Rule30.WatchHeadCanalDockResult
+import Rule30.CompassBellCrestGridSeriesInputs
+import Rule30.HiddenTileBufferPacket
