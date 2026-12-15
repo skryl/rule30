@@ -411,3 +411,4 @@ import Rule30.ForwardBounce
 import Rule30.QuickLibrarySteerSignalRead
 import Rule30.WatchHeadFusePulse
 import Rule30.QuickLibraryLookup
+import Rule30.CompassSwingTwin
