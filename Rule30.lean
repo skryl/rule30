@@ -412,3 +412,4 @@ import Rule30.QuickLibrarySteerSignalRead
 import Rule30.WatchHeadFusePulse
 import Rule30.QuickLibraryLookup
 import Rule30.CompassSwingTwin
+import Rule30.CompassBellSyncVisit
