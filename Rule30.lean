@@ -467,3 +467,5 @@ import Rule30.WatchHeadSentryReturn
 import Rule30.ForwardLoom
 import Rule30.OneClock
 import Rule30.CompassQueueFlareWire
+import Rule30.CompassQueueFastRun
+import Rule30.WatchHeadSieveEdit
