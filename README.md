@@ -21,6 +21,15 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+**How little can an observer do?** On [three restricted constructions](COMPASS_QUEUE_FLARE_COLUMN.md),
+watch one cell for two consecutive zeros. That is the whole test.
+On [Panel](COMPASS_QUEUE_FLARE_PANEL.md) input `10`, site 2 first
+reads `00` at ticks 324 and 325. On `0011` it never does.
+The [Lean proof](Rule30/CompassQueueFlareColumnPrograms.lean)
+covers every tape for this program. The fixed location matters.
+On the original Queue encoding [even a whole movie of a collision](COOK.md)
+recurs somewhere on every other input to the same program.
+
 **[Follow a written bit to the alarm](https://rule30.computer/#circuits?demo=growth&mode=qrunway&t=27326).**
 The Queue program cycles through “append 1” and “append nothing”.
 Each instruction consumes a bit. Only a one triggers an append.

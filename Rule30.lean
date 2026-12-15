@@ -975,3 +975,11 @@ import Rule30.CompassBellCrestFiveSwitch
 import Rule30.HiddenTileAlderIntervene
 import Rule30.CompassBellApertureSevenAsk
 import Rule30.CompassQueueFlareGrovePins
+import Rule30.WatchHeadCanalStemResult
+import Rule30.HiddenTileFirEntries
+import Rule30.CookScene
+import Rule30.WatchHeadCanalHarvestResult
+import Rule30.ForwardLoomGlassPhysical
+import Rule30.CompassBellCrestTempoRelease
+import Rule30.CompassQueueFlareColumnThree
+import Rule30.CompassBellApertureSevenShore

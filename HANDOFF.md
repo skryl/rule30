@@ -37,6 +37,20 @@ after the full proof succeeds.
 
 ## Current experiments
 
+**A single column.** [Column](COMPASS_QUEUE_FLARE_COLUMN.md) reduces
+the Flare receiver to 00 on site 2, directly applicable to Panel,
+Cut and Grove. This is an all-time test, with one stored bit. Use
+it as a target for new encodings. [Glass](FORWARD_LOOM_GLASS.md)
+places 11 on two moving cells at genuine marked launches subject
+to a finite command bound. The challenge is physically suppressing
+nonlaunches and removing the bound. [Harvest](WATCH_HEAD_CANAL_HARVEST.md)
+shows why agreement within a constant delay can still come from
+a much earlier command. [Scene](Rule30/CookScene.lean) excludes
+any freely translated finite movie on the original shared orbits.
+The alarm in [Shore](COMPASS_BELL_SEVEN_SHORE.md) goes with a
+cyclic tag system that simulates Rule 30. Check the direction before
+using that construction.
+
 **Queue Sentry first.** [Runway](WATCH_HEAD_CANAL_RUNWAY.md)
 reports at the origin for a single program on every tape of length
 at most two. Four distinct first marked dates give four ordered
