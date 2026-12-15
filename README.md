@@ -27,6 +27,13 @@ at 15,390. On input `10`, an earlier write determines the outcome before
 the final mark could reach the detector. The result covers a finite
 family. A [separate reader](COMPASS_QUEUE_FAST.md) verifies the commands.
 
+Two more stationary alarms cover inputs of unbounded length.
+[Aperture](COMPASS_BELL_APERTURE.md) reports at a time determined by
+the first generated mark. [Loom](FORWARD_LOOM_LATCH.md) stays silent
+even on a family whose tape doubles forever. Each handles a particular
+decidable program. For arbitrary programs [Crest](COMPASS_BELL_CREST.md)
+still needs an external reader with unbounded memory.
+
 ## Reading guide
 
 The [whitepaper](https://rule30.computer/rule30-computer.pdf) opens with

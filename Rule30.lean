@@ -470,3 +470,6 @@ import Rule30.CompassQueueFlareWire
 import Rule30.CompassQueueFastRun
 import Rule30.WatchHeadSieveEdit
 import Rule30.WatchHeadFirstReach
+import Rule30.ForwardLoomGenerated
+import Rule30.CompassBellAperture
+import Rule30.CompassBellCrestExample

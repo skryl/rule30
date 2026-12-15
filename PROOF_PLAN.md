@@ -26,6 +26,13 @@ pair, a temporary scout and a timing walker identify the three-tick
 readings that matter. All these readers use unbounded positions and
 communication across arbitrary distances. None changes the cells.
 
+**Bell without a launch schedule.** [Crest](COMPASS_BELL_CREST.md)
+follows the actual rows in order and tests a stationary pair during
+each candidate opening. It covers all tables via Drain. Its external
+addresses, saved records and test durations can grow without bound.
+In one example the same moving row appears at both a genuine pulse
+and a false one. A later address must be selected by the physics.
+
 **An alarm without a prepared capture time.** [Sentry](WATCH_HEAD_SENTRY.md)
 waits through 861 cycles and distinguishes a generated one from
 permanent silence with a fixed pair. Its proof covers a copy program
@@ -44,6 +51,15 @@ alarm. For 10 a prior write can control the alarm, but the later marked
 site cannot reach it before it fires. Next test a productive, infinite
 unmarked orbit on the same receiver as a generated positive. Seek a
 guard that works for unboundedly many prior misses.
+
+**Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
+reports the first generated mark of a five-command family at exactly
+six times its source step plus one. A [Loom circuit](FORWARD_LOOM_LATCH.md)
+decides the marked language of a different three-command program on
+all tapes, including a family that grows forever without marking.
+Both reduce to finite tests of input positions. To extend these results,
+make the next qualified test depend on the current tape through
+arbitrarily many rounds of writing and reading.
 
 **A halt routine.** [Drain](DRAIN.md) compiles any marked table into
 one that presents a unique final one and empties exactly on a source

@@ -24,6 +24,14 @@ length of each row are unbounded. Another [reader](../FORWARD_LOOM.md)
 sends three signals along physical pulses and sets one external
 bit at each activated relay.
 
+[Crest](../COMPASS_BELL_CREST.md) now follows Bell without a list of
+command times. Its external reader saves a snapshot and chooses the
+next pair of cells. In two special cases we can remove the reader.
+[Aperture](../COMPASS_BELL_APERTURE.md) recognizes a generated first
+mark at a fixed triple of cells. [Loom](../FORWARD_LOOM_LATCH.md) uses
+a finite chain of gates followed by a single-cell alarm. Both exploit
+decidable properties of particular programs.
+
 **Why is halting still open?** One Queue reader can check every tick
 after setup. It reports an empty tape when a timing walker is at
 the origin and the front cells differ from `01`. The walker and
