@@ -662,3 +662,5 @@ import Rule30.CompassBellApertureSevenSpringEffect
 import Rule30.CompassBellCrestLoomRegular
 import Rule30.WatchHeadCanalLaneGrowthResult
 import Rule30.ForwardLoomBooksHistory
+import Rule30.CompassQueueFlareRetryTrace
+import Rule30.ForwardLoomDepthHistory
