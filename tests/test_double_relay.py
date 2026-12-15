@@ -5,7 +5,8 @@ from double_counter import CLOCK, MARKER, State
 from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED, STEER,
                           Carry, alt_current, alt_install, alt_pass, alt_replay, amount,
                           amount_b, bits_current, bits_input, bits_install, bits_replay,
-                          carry_command, carry_decode,
+                          bypass_code, bypass_current, bypass_replay, bypass_seed, bypass_seed_current,
+                          bypass_seed_replay, bypass_symbols, bypass_times, carry_command, carry_decode,
                           carry_install, carry_replay, carry_state, carry_trial,
                           choice_current, choice_decode, choice_indexed, choice_install,
                           choice_position, choice_replay, command, decode,
@@ -1231,3 +1232,200 @@ class DoubleRelayTest(TestCase):
         for controls in ((0,), (1,), (3,), (6,), (2, 2)):
             with self.assertRaises(ValueError):
                 ruler_replay(row, controls)
+
+    def check_bypass(self, d, g, trace):
+        # Independent instruction interpreter starting on the common test.
+        # No stage, decoding, marker or division calculations enter this loop.
+        registers = [0, 3*d] if g else [2*d, 0]
+        seen = []
+
+        def step(pc, i, inc=False):
+            seen.append((pc, *registers))
+            value = registers[i]
+            registers[i] += 1 if inc else -int(value > 0)
+            return value
+
+        single = False
+        while True:
+            a = "XY"[g]
+            if single:
+                step("single", 1)
+            elif not step("branch", 0):
+                step("other", 1)
+            while True:
+                if not single:
+                    step("take"+a, g)
+                    if g:
+                        step("take3", 1)
+                if not step("unitPair" if single else "pair"+a, g):
+                    if not step("check"+a, 1-g):
+                        seen.append(("sink" if g else "stop", *registers))
+                        self.assertEqual(registers, [0, 0])
+                        self.assertEqual([v[1:] for v in trace.visits], seen)
+                        self.assertEqual(bool(trace.hits), not g)
+                        self.assertEqual(trace.visits[-1].tick, 2080*d+4)
+                        self.assertTrue(all(0 < b.tick-a.tick <= 1040 for a, b in
+                                            zip(trace.visits, trace.visits[1:])))
+                        return
+                    step("replace"+a, 1-g, True)
+                    single, g = False, 1-g
+                    step("collect"+"XY"[g], 1-g)
+                    break
+                if single:
+                    step("supply", 0, True)
+                    step("supply2", 0, True)
+                else:
+                    step("debit"+a, g)
+                    if g:
+                        step("debit3", 1)
+                    step("add"+a, 1-g, True)
+                    step("add2"+a, 1-g, True)
+                    if not g:
+                        step("add3", 1, True)
+                if not step("single" if single else "scan"+a, g):
+                    while step("back"+a, 1-g):
+                        step("undo"+a, 1-g)
+                        if not g:
+                            step("undo3", 1)
+                        step("put"+a, g, True)
+                        if not g:
+                            step("put2", 0, True)
+                    single = bool(g)
+                    if not g:
+                        step("collectX", 1)
+                    break
+
+    def test_bypass_pair(self):
+        for x, y, g in ((0, 0, 1), (1, 1, 1), (3, 1, 0), (1, 4, 1)):
+            row = ruler_install(x, y, g)
+            self.assertEqual(bypass_current(row), ("first"+"XY"[g], x, y))
+            ordinary = bypass_replay(row)
+            if x == y:
+                self.assertEqual(ordinary, ruler_replay(row))
+                continue
+            t = 1040*max(x, y)+4
+            edited = bypass_replay(row, flip=True)
+            self.assertEqual([v for v in ordinary.visits if v.tick <= t],
+                             [v for v in edited.visits if v.tick <= t])
+            self.assertEqual(ordinary.visits[-1].tick, edited.visits[-1].tick)
+            self.assertNotEqual(ordinary.hits, edited.hits)
+            for e, trace in enumerate((ordinary, edited)):
+                side = (y < x) ^ e
+                d = abs(x-y)
+                seed = bypass_seed_replay(bypass_seed(d, side))
+                self.check_bypass(d, side, seed)
+                self.assertEqual([(v.tick-t, *v[1:]) for v in trace.visits if v.tick > t],
+                                 list(seed.visits[1:]))
+
+    def test_bypass_seed(self):
+        d = 6
+        zero, one = (bypass_seed(d, e) for e in (0, 1))
+        self.assertEqual((zero.left, zero.right, zero.start), ("10", "0", -216124))
+        self.assertEqual((one.left, one.right, one.start), (zero.left, zero.right, zero.start))
+        self.assertEqual([i+one.start for i, (a, b) in
+                          enumerate(zip(zero.data, one.data, strict=True)) if a != b], [16272])
+        for e, row in enumerate((zero, one)):
+            self.assertEqual(choice_position(row), (3180, 6244))
+            trace = bypass_seed_replay(row)
+            self.check_bypass(d, e, trace)
+            self.assertEqual(trace.hits, (35100,) if e else ())
+            seen = {v.tick: v[1:] for v in trace.visits}
+            self.assertEqual(seen[0], ("branch", 0, 18) if e else ("branch", 12, 0))
+            self.assertEqual(seen[6236], ("single", 0, 3) if e else ("collectX", 6, 0))
+            self.assertEqual(seen.get(6240), None if e else ("branch", 6, 0))
+            self.assertEqual(seen[10400], ("branch", 2, 0) if e else ("branch", 0, 3))
+            ticks = (0, 1, 2, 3, 5, 6, 7, 520, 1035, 1036, 6236, 6240, 10400, 12484)
+            b = 18*3180+138+6244+max(ticks)
+            _, raw = sample(row, [(t, -b, 2*b+1) for t in ticks])
+            self.assertEqual([bypass_seed_current(Row(z, -b)) for z in raw],
+                             [seen.get(t) for t in ticks])
+            # The untouched data site at t=0 is still zero in both cases.
+            self.assertEqual(raw[0][b+16272:b+16275:2], str(e)+"0")
+            for t in (6240, 10400):
+                site = 16272-480*(t//1040)
+                self.assertEqual(raw[ticks.index(t)][b+site:b+site+3:2],
+                                 str(e ^ (t == 10400))*2)
+
+    def test_bypass_multiple_rounds(self):
+        d = 12
+        for e in (0, 1):
+            row = bypass_seed(d, e)
+            m, age = choice_position(row)
+            visits = {}
+            # Exact halves 6 and 3 both bypass. The odd remainder rejoins at 1.
+            for w in (6, 3, 1):
+                t = 2080*(d-w)
+                visits[t-4] = (("single", 0, w) if e else ("collectX", 2*w, 0)) if w > 1 else (
+                    ("collectX", 2, 0) if e else ("collectY", 0, 3))
+                visits[t] = (None if e else ("branch", 2*w, 0)) if w > 1 else (
+                    ("branch", 2, 0) if e else ("branch", 0, 3))
+            b = 18*m+138+age+max(visits)
+            _, rows = sample(row, [(t, -b, 2*b+1) for t in visits])
+            self.assertEqual([bypass_seed_current(Row(r, -b)) for r in rows],
+                             list(visits.values()))
+
+    def test_bypass_invalid(self):
+        for d, e in ((0, 0), (-1, 1), (1, 2)):
+            with self.assertRaises(ValueError):
+                bypass_seed(d, e)
+        row = ruler_install(0, 0)
+        with self.assertRaises(ValueError):
+            bypass_replay(row, flip=True)
+        with self.assertRaises(ValueError):
+            bypass_seed_current(row)
+        with self.assertRaises(ValueError):
+            bypass_seed_replay(row)
+
+    def test_bypass_code(self):
+        for n in range(9):
+            for digits in product("01", repeat=n):
+                word = "".join(digits)
+                d = bypass_code(word, 7)
+                self.assertTrue(7*8**n <= d < 8**(n+1))
+                for e in (0, 1):
+                    # Independent division loop with a fresh side and amount.
+                    w, g, single = d, e, False
+                    visits = []
+                    while True:
+                        if not single:
+                            visits.append(2080*(d-w))
+                        if w == 7:
+                            break
+                        single = g and w % 2 == 0
+                        g ^= w % 2
+                        w //= 2
+                    self.assertEqual(g, e)
+                    self.assertEqual(len(visits), 1+2*n+word.count(str(1-e)))
+                    self.assertEqual(tuple(visits), bypass_times(word, e, 7))
+
+    def test_bypass_wires(self):
+        for b in (0, 1):
+            d = bypass_code(str(b))
+            row = bypass_seed(d, 0)
+            m, age = choice_position(row)
+            j = 6*m-480*d+72
+            for e in (0, 1):
+                i = j-row.start
+                seed = Row(row.data[:i]+str(e)+row.data[i+1:], row.start, row.left)
+                self.assertEqual(bypass_symbols(seed), ((14560, j-6720, int(b == e), b),))
+                # Compare wire-based scheduling with actual current instructions.
+                times = [2080*(d-(d >> i)) for i in range(4)]
+                bound = 18*m+138+age+times[-1]
+                _, rows = sample(seed, [(t, -bound, 2*bound+1) for t in times])
+                pcs = [bypass_seed_current(Row(data, -bound)) for data in rows]
+                self.assertEqual([t for t, q in zip(times, pcs) if q],
+                                 list(bypass_times(str(b), e)))
+                self.assertTrue(all(q is None or q[0] == "branch" for q in pcs))
+                self.assertEqual(pcs[-1], ("branch", 0, 3) if e else ("branch", 2, 0))
+
+    def test_bypass_code_invalid(self):
+        for args in (("021",), (None,), ("", 0)):
+            with self.assertRaises(ValueError):
+                bypass_code(*args)
+        with self.assertRaises(ValueError):
+            bypass_times("01", -1)
+        seed = bypass_seed(2)
+        self.assertEqual(bypass_symbols(seed, 2), ())
+        for tail in (1, -2, 4):
+            with self.assertRaises(ValueError):
+                bypass_symbols(seed, tail)

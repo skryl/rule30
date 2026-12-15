@@ -1,5 +1,159 @@
 # Physical feedback in two-counter Rule 30 programs
 
+## A single input cell controls how often a shared test runs
+
+[RelayBypass](Rule30/DoubleRelayBypass.lean) runs a fixed two-counter
+program on the command sequence described below. It changes both the
+amount transferred and the next instruction after exact division on
+Y. One input bit can skip arbitrarily many visits to a shared
+`DECJZ X`, then return to that instruction with a different operand.
+The bit also determines whether a fixed detector ever fires.
+
+For example, these two finite initial patches differ **only at site
+16,272**. Both start at the same instruction. Neither run uses any
+later edits.
+
+| Tick | Bit 0 | Bit 1 |
+|---:|:---|:---|
+| 0 | branch (12,0) | branch (0,18) |
+| 1 | takeX (11,0) | other (0,18) |
+| 6,236 | collectX (6,0) | single (0,3) |
+| 6,240 | branch (6,0) | no instruction |
+| 10,400 | branch (0,3) | branch (2,0) |
+| 12,484 | sink (0,0) | stop (0,0) |
+| 35,100 | silent | detector fires |
+
+```sh
+python3 double_relay.py 6 --seed 0
+python3 double_relay.py 6 --seed 1
+python3 double_relay.py 8 --bypass 2
+python3 double_relay.py 8 --bypass 2 --flip-branch
+lake build Rule30.DoubleRelayBypassImmediate
+python3 -m unittest discover -s tests -p test_double_relay.py -k bypass
+```
+
+### Which instruction runs
+
+The [program](Rule30/DoubleRelayBypassProgram.lean) compares arbitrary
+unary inputs x and y, then converts the difference D=|x−y| into
+groups. If x<y the first shared test sees (2D,0). If x>y it sees
+(0,3D). Equal inputs finish without entering this loop. X groups have
+two units each. Fresh Y groups have three units each. A round pairs
+groups and produces one group on the opposite side for every pair.
+
+* An odd leftover group is discarded. A positive quotient stays on
+  the opposite side and goes through the shared test.
+* After an exact division on X, each Y triple is converted back to
+  two X units, then the program returns to the shared test.
+* After an exact division on Y, each X pair pays only **one** Y unit.
+  The next instruction is `single`, a direct Y test. This loop keeps
+  using single Y units until an odd remainder or termination.
+
+At one group, X ends in `stop` and Y in a nonhalting `sink`.
+[View.step and correct](Rule30/DoubleRelayBypassView.lean) prove the
+instruction simulation with a bound of 1,040 Rule 30 ticks per step.
+[The reader](Rule30/DoubleRelayBypassRead.lean) recovers the instruction
+and both amounts from one row, including all intervening checkpoints.
+It reads the timing markers, counts the rails and uses a short
+instruction table. The rail lengths recover D. At a round of w groups
+the [mode](Rule30/DoubleRelayBypassMode.lean) is true exactly when
+the preceding round had 2w groups. The live side bit then decides
+whether the Y loop is active. At the start of a round the two physical
+side wires need no parity correction. The reader can use finite forward
+cones from the row and needs a window wide enough to include the markers.
+
+### Two uses of the selector
+
+In `--bypass`, the optional `--flip-branch` reverses site c+72 at
+the first shared test. The data at c+74 and the instruction being
+tested stay fixed. [comparison](Rule30/DoubleRelayBypassRoute.lean)
+proves this separation. The intervention changes the execution from
+the following tick onward. It is a causal experiment.
+
+In `--seed`, the encoder prepares a common row by running the (0,D)
+installation with X first up to that test, A=1,040D+4 ticks. It
+sets the initial input at c+72 to e. For the installation width
+parameter M, the patch starts at −66M−A, has length 84M+139+2A
+and places the input at 6M−480D+72. The left exterior alternates
+and the right exterior is blank. [Seed.oneSite and Seed.realizes](Rule30/DoubleRelayBypassInput.lean) prove the exact single-cell
+difference and the halting equivalence for both choices. Here e
+defines the **initial operands**, (2D,0) or (0,3D). Site c+74 is
+still zero for both choices. During the opening pass the
+[seed reader](Rule30/DoubleRelayBypassImmediate.lean) uses c+72 at
+time zero and the next complete packet for the remaining instructions.
+[Seed.Full.step](Rule30/DoubleRelayBypassSeed.lean) covers the first
+1,036 ticks and the handoff to the ordinary simulation. Seed.exact
+covers every tick through the decision at 2,080D+4. Seed.pulse proves
+that the fixed detector fires exactly at time 13M−1,040D if e=P(D),
+where P is the XOR of all binary digits below the leading one.
+Otherwise it never fires.
+
+### Exact visit count
+
+Choose any k>0 and a≥0, and set D=(2k+1)·2ᵃ. Measure times from
+the first shared test. Write T(w)=2,080(D−w). At each of the a
+intermediate values w=(2k+1)·2ⁱ for i=a−1 down to 0, the two paths
+reach `collectX (2w,0)` and `single (0,w)` at T(w)−4. At T(w)
+only the first executes `branch`. Both side wires at these times
+equal e. At T(k) both paths return to `branch`, with (0,3k) and
+(2k,0) respectively, and both wires equal 1−e.
+
+[split and rejoin](Rule30/DoubleRelayBypass.lean) give those physical
+sites and operands. [count](Rule30/DoubleRelayBypassSchedule.lean)
+and [Seed.count](Rule30/DoubleRelayBypassImmediate.lean) prove that
+the sorted list is exhaustive across **all** ticks in (0,T(k)].
+There are a+1 visits for bit 0 and one for bit 1. The magnitude still
+decreases every round. This fixed program has a decidable outcome
+and does not yet simulate an arbitrary two-counter program.
+
+### A sequence of independent choices
+
+The same program accepts an arbitrary binary word and a separate
+one-cell input e. Start with any positive tail k. Read the word
+backwards and replace the current magnitude u by 8u+5+b for each
+symbol b. In the actual orbit the symbols appear in forward order.
+Three halvings consume one symbol and restore the original side e at
+the common test with u groups.
+
+At the first interior half both physical wires say whether b=e.
+Even if the symbol changes, the equality bit arrives **2,080(4u+3)
+ticks later and 960(4u+3) sites to the left** of the block's initial
+test. The other two wire values are 1−e and e. A match skips exactly
+one shared instruction in the block. The following table gives the
+decoded instruction at each candidate test time, with a dash for
+the absence of a checkpoint at that tick.
+
+| e | b | First interior half | Second interior half | Return |
+|---:|---:|:---|:---|:---|
+| 0 | 0 | branch (0,3(4u+2)) | — | branch (2u,0) |
+| 0 | 1 | branch (2(4u+3),0) | branch (0,3(2u+1)) | branch (2u,0) |
+| 1 | 0 | branch (2(4u+2),0) | branch (2(2u+1),0) | branch (0,3u) |
+| 1 | 1 | — | branch (2(2u+1),0) | branch (0,3u) |
+
+[Code.letter](Rule30/DoubleRelayBypassCodeRun.lean) proves all three
+rounds at every split of the word. [Code.wire and Code.count](Rule30/DoubleRelayBypassCodeList.lean) give the relative wire
+coordinates and an exhaustive sorted list of all shared test visits.
+Including the initial test and the final return to k, there are
+**1+2n+count(1−e)** visits for n symbols. Changing only e selects
+the complementary subset of blocks. The detector depends on e=P(k)
+after all blocks. It does not report the number of matches.
+
+```sh
+python3 double_relay.py 1 --seed 0 --symbols 0
+python3 double_relay.py 1 --seed 1 --symbols 0
+python3 double_relay.py 1 --seed 1 --symbols 1
+lake build Rule30.DoubleRelayBypassCodeList
+```
+
+The commands sample both wires at every half and print the predicted
+test times. For k=1 the two symbols use D=13 and D=14. Try
+`python3 double_relay.py 13 --seed 0` to replay every instruction
+and the stationary detector for the first example.
+[Code.bounds](Rule30/DoubleRelayBypassCode.lean) gives
+k·8ⁿ ≤ D < (k+1)·8ⁿ, so direct physical replay becomes expensive
+quickly. The word is encoded in the initial magnitude and the allowed
+control flow remains the fixed division program.
+
 ## One fixed command tape, many starting points
 
 [RelayRuler](Rule30/DoubleRelayRuler.lean) runs the binary division

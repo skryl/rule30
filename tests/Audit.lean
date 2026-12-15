@@ -1810,6 +1810,65 @@ audit_batch {
 #print axioms Two.Six.Valve.Echo.branch
 #print axioms Two.Six.Valve.Echo.persistent
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.gate
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.intervene
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Latch.simulation
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Latch.correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Latch.observed
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Latch.alternative
+#print axioms Two.RelayBypass.correct
+#print axioms Two.RelayBypass.exact
+#print axioms Two.RelayBypass.comparison
+#print axioms Two.RelayBypass.read
+#print axioms Two.RelayBypass.visit
+#print axioms Two.RelayBypass.isolated
+#print axioms Two.RelayBypass.fork
+#print axioms Two.RelayBypass.split
+#print axioms Two.RelayBypass.rejoin
+#print axioms Two.RelayBypass.count
+#print axioms Two.RelayBypass.Seed.initialized
+#print axioms Two.RelayBypass.Seed.realizes
+#print axioms Two.RelayBypass.Seed.oneSite
+#print axioms Two.RelayBypass.Seed.first
+#print axioms Two.RelayBypass.Seed.exact
+#print axioms Two.RelayBypass.Seed.count
+#print axioms Two.RelayBypass.Seed.pulse
+#print axioms Two.Feedback.Five.Latch.Series.segment
+#print axioms Two.Feedback.Five.Latch.Series.sample
+#print axioms Two.Feedback.Five.Latch.Series.command
+#print axioms Two.Feedback.Five.Latch.Series.sticky
+#print axioms Two.Reach.Fast.Stream.endState
+#print axioms Two.Reach.Fast.Stream.quadratic
+#print axioms Two.Reach.Fast.Stream.command
+#print axioms Two.Reach.Fast.Stream.stage
+#print axioms Two.Reach.Fast.Stream.holds
+#print axioms Two.Reach.Fast.Stream.halts
+#print axioms Two.Reach.Fast.Stream.permanent
+#print axioms Two.Reach.Fast.Stream.latency
+#print axioms Two.Reach.First.Machine.sample
+#print axioms Two.Reach.First.Machine.halts
+#print axioms Two.Reach.First.Machine.permanent
+#print axioms Two.Reach.First.Machine.intervened
+#print axioms Two.Reach.First.Machine.separated
+#print axioms Two.Reach.First.Machine.pulse
+#print axioms Two.Reach.First.Global.bounded
+#print axioms Two.Reach.First.Global.resources
+#print axioms Two.Reach.First.Global.halts
+#print axioms Two.Reach.First.Global.stable
+#print axioms Two.Reach.First.Global.raw
+#print axioms Two.Reach.First.Global.intervened
+#print axioms Two.Reach.First.Global.separated
+#print axioms Two.Reach.First.Global.pulse
+#print axioms Two.Reach.First.Global.finite_time
+#print axioms Two.Reach.First.Global.size
+#print axioms Two.Reach.First.Global.time
+#print axioms Two.RelayBypass.Code.letter
+#print axioms Two.RelayBypass.Code.output
+#print axioms Two.RelayBypass.Code.length
+#print axioms Two.RelayBypass.Code.count
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

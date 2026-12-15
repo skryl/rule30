@@ -1377,7 +1377,45 @@ def ruler_current(row, backend="auto", *, restart=None):
     return _bits_current(row, backend, automatic=True, restart=restart)
 
 
-def _bits_current(row, backend, *, automatic, restart):
+_BYPASS_TABLE = {
+    label: action for label, action in _BITS_TABLE.items()
+    if label not in ("put2X", "put2Y", "put3")
+}
+_BYPASS_TABLE.update({
+    "backY": (0, "undoY", "single"), "putY": (1, "backY"),
+    "putX": (0, "put2"), "put2": (0, "backX"),
+    "single": (1, "unitPair", "backY"), "unitPair": (1, "supply", "checkY"),
+    "supply": (0, "supply2"), "supply2": (0, "single"),
+})
+
+
+def _bypass_source(stage, r, u, g, d, h):
+    # An exact preceding division left single Y units in place of triples.
+    if g and stage == "back":
+        return "undoY", [2*r+1, u+1], (524, 527)
+    if g and stage in ("begin", "even", "odd", "second", "restore"):
+        w = _bits_round(d, h)
+        single = _bits_round(d, 2*w+1) == 2*w
+        if stage == "restore":
+            return "single" if single else "scanY", [2*(r+1), 0], (4, 5, 524, 527)
+        if single:
+            if stage == "begin":
+                return "single", [0, r], (8, 524, 525) if r % 2 == 0 else ()
+            if stage == "even":
+                return "single", [2*(u+1), 2*(r+1)], (8, 524, 525)
+            if stage == "odd":
+                return "single", [2*(u+1), 2*r+1], ()
+            times = (524, 525) if r else ((4, 524) if u else ())
+            return "unitPair", [2*u, 2*r], times
+    return _bits_source(stage, r, u, g)
+
+
+def bypass_current(row, backend="auto"):
+    """Decode the program that bypasses the X test on exact Y quotients."""
+    return _bits_current(row, backend, automatic=True, restart=None, bypass=True)
+
+
+def _bits_current(row, backend, *, automatic, restart, bypass=False):
     m, t = choice_position(row)
     s = m//176 if m % 16 == 12 else m//163360
     k, age = divmod(t, 1040)
@@ -1411,13 +1449,19 @@ def _bits_current(row, backend, *, automatic, restart):
     else:
         stage, r, u = _bits_stage(x, y, h, p)
         g = (1-row[c+73] if age == 5 else row[c+74]) ^ bias
-    label, registers, times = _bits_source(stage, r, u, g)
+    if bypass:
+        source = _bypass_source(stage, r, u, g, (h+p)//3, h+(age >= 6))
+        return _at_age(*source, age, _BYPASS_TABLE)
+    return _at_age(*_bits_source(stage, r, u, g), age, _BITS_TABLE)
+
+
+def _at_age(label, registers, times, age, table):
     if age == 0:
         return label, *registers
     if age not in times:
         return None
     for dt in times:
-        reg, *targets = _BITS_TABLE[label]
+        reg, *targets = table[label]
         if len(targets) == 1:
             registers[reg] += 1
             label = targets[0]
@@ -1428,6 +1472,140 @@ def _bits_current(row, backend, *, automatic, restart):
             label = targets[1]
         if age == dt:
             return label, *registers
+
+
+def bypass_code(word, tail=1):
+    """Encode chronological data in octal digits 5 and 6 above a positive tail."""
+    if not isinstance(word, str) or set(word) - {"0", "1"}:
+        raise ValueError("expected a binary word")
+    if not isinstance(tail, int) or tail <= 0:
+        raise ValueError("expected a positive terminal magnitude")
+    d = tail
+    for b in reversed(word):
+        d = 8*d+5+int(b)
+    return d
+
+
+def bypass_times(word, bit, tail=1):
+    """Predict all common instruction times through the return to tail."""
+    d = w = bypass_code(word, tail)
+    e = _bit(bit)
+    visits = [0]
+    for b in map(int, word):
+        if not (b and e):
+            visits.append(2080*(d-w//2))
+        if b or e:
+            visits.append(2080*(d-w//4))
+        w //= 8
+        visits.append(2080*(d-w))
+    return tuple(visits)
+
+
+class BypassSymbol(NamedTuple):
+    tick: int
+    site: int
+    match: int
+    symbol: int
+
+
+def bypass_symbols(row, tail=1, backend="auto"):
+    """Recover the data from the equality wires on an immutable seed.
+
+    Each probe's relative delay and site use only the remaining higher
+    digits. Read both physical wires at this and the next two rounds.
+    """
+    if not isinstance(tail, int) or tail <= 0:
+        raise ValueError("expected a positive terminal magnitude")
+    m, t = choice_position(row)
+    d, elapsed = _seed_position(m, t)
+    if elapsed:
+        raise ValueError("expected an initial bypass seed")
+    site = 6*m-480*d+72
+    e = row[site]
+    windows = []
+    w = d
+    while w > tail:
+        u = w//8
+        if u < tail:
+            raise ValueError("invalid terminal magnitude")
+        for offset in (d-w+4*u+3, d-(2*u+1), d-u):
+            windows.append((2080*offset, site-960*offset, 3))
+        w = u
+    if w != tail:
+        raise ValueError("invalid terminal magnitude")
+    if not windows:
+        return ()
+    _, data = sample(row, windows, backend)
+    symbols = []
+    for i in range(0, len(data), 3):
+        front, middle, last = (raw[::2] for raw in data[i:i+3])
+        if front[0] != front[1] or middle != str(1-e)*2 or last != str(e)*2:
+            raise ValueError("bad bypass wires")
+        match = int(front[0])
+        symbols.append(BypassSymbol(*windows[i][:2], match, e ^ (1-match)))
+    if bypass_code("".join(str(s.symbol) for s in symbols), tail) != d:
+        raise ValueError("invalid bypass code")
+    return tuple(symbols)
+
+
+def bypass_seed(d, bit=0, backend="auto"):
+    """Encode a positive magnitude and one bit into an immutable patch.
+
+    Calibration ends at the first shared test. Its selector is the only
+    site depending on bit. There are no further edits during the run.
+    """
+    if not isinstance(d, int) or d <= 0:
+        raise ValueError("expected a positive magnitude")
+    e = _bit(bit)
+    base = ruler_install(0, d, 0, backend)
+    m, age = -base.start//66, 1040*d+4
+    lo = -66*m-age
+    _, (data,) = sample(base, [(age, lo, 84*m+139+2*age)], backend)
+    j = 6*m-480*d+72-lo
+    if data[j] != "0":
+        raise AssertionError("initial selector")
+    return Row(data[:j]+str(e)+data[j+1:], lo, "10")
+
+
+def _seed_position(m, t):
+    s = m//176 if m % 16 == 12 else m//163360
+    if not s or s % 3 or t < 1040*(s//3)+4:
+        raise ValueError("expected a calibrated bypass seed or a later row")
+    return s//3, t-1040*(s//3)-4
+
+
+def bypass_seed_current(row, backend="auto"):
+    """Read one seed row, including the new initial X-zero instruction."""
+    m, t = choice_position(row)
+    d, elapsed = _seed_position(m, t)
+    if elapsed >= 1036:
+        return bypass_current(row, backend)
+    if elapsed+4 not in _BITS_AGES:
+        return None
+    c = 6*m-480*d
+    if elapsed:
+        _, (wire,) = sample(row, [(1036-elapsed, c-406, 1)], backend)
+        g = int(wire)
+    else:
+        g = row[c+72]
+    return _at_age(*_bits_source("begin", d, 0, g), elapsed+4, _BYPASS_TABLE)
+
+
+def bypass_seed_replay(row, backend="auto"):
+    """Follow the two immutable input choices with no runtime controls."""
+    return _transfer_replay(row, None, backend, scaled=False, flip=False,
+                            bits=True, automatic=True, bypass=True, immediate=True)
+
+
+def bypass_replay(row, backend="auto", *, flip=False):
+    """Read the full Bypass program on a ruler_install row.
+
+    Optionally reverse the first shared selector after reading its
+    operands. This intervention holds the current instruction fixed.
+    """
+    return _transfer_replay(row, None, backend, scaled=False, flip=False,
+                            controls=set(), alternate=True, bits=True,
+                            automatic=True, bypass=True, switch=flip)
 
 
 def bits_replay(row, controls=(), backend="auto"):
@@ -1471,18 +1649,27 @@ def ferry_replay(row, edit=None, backend="auto"):
 
 
 def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alternate=False,
-                     assignments=None, bits=False, automatic=False, restart=None):
+                     assignments=None, bits=False, automatic=False, restart=None,
+                     bypass=False, immediate=False, switch=False):
     from two_feedback import MASK, PACKETS
     from two_feedback_parity import DETECTOR
     loop = controls is not None
     first_pass = 0
-    if automatic:
+    if immediate:
+        observe = bypass_seed_current
+    elif automatic:
         def observe(z, engine):
             return ruler_current(z, engine, restart=restart)
 
+        if bypass:
+            observe = bypass_current
         _, x, y = ruler_current(row, backend)
         delta = abs(x-y)
         passes = max(x, y)+2*delta
+        if switch:
+            if not delta:
+                raise ValueError("equal inputs have no shared branch")
+            controls.add(max(x, y))
         if restart is not None:
             if not isinstance(restart, int) or not 1 <= restart <= delta:
                 raise ValueError("restart must lie between one and the input difference")
@@ -1504,23 +1691,31 @@ def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alterna
     if bits:
         ages = _BITS_AGES
     reversed_test = False
-    m, t = choice_position(row)
-    if t or row.start != -66*m or row.left != "10" or len(row.data) != 84*m+139:
+    m, origin = choice_position(row)
+    if immediate:
+        _, elapsed = _seed_position(m, origin)
+    else:
+        elapsed = origin
+    if (elapsed or row.start != -66*m-origin or row.left != "10"
+            or len(row.data) != 84*m+139+2*origin):
         raise ValueError("invalid Ferry launch")
     if edit is not None and (not isinstance(edit, int) or edit < 0):
         raise ValueError("expected a nonnegative pass")
-    end = 13*m+27
-    lo = -30*m-138
-    z = int(cone(row, lo, 18*m+139)[::-1], 2)
+    end = 13*m+27-origin
+    lo = -30*m-138+origin
+    z = int(cone(row, lo, 18*m+139+origin)[::-1], 2)
     visits, hits = [], []
     pending = controls if loop else ({edit} if edit is not None else set())
     active, expected = True, None
     for t in range(end+1):
         if active:
-            k, age = divmod(t, 1040)
+            k, age = divmod(origin+t, 1040)
             c = 6*m-480*k
             j = c-lo-t
-            if age == 0:
+            if immediate and not t:
+                g = (z >> (j+72)) & 1
+                selected = 1-g
+            elif age == 0:
                 g = (z >> (j+74)) & 1
                 if (z >> j) & MASK != PACKETS[1-g] or (expected is not None and g != expected):
                     raise AssertionError(("packet", k))
@@ -1602,6 +1797,12 @@ if __name__ == "__main__":
                       help="choose the binary program inputs for these X-zero bits with offset m")
     mode.add_argument("--ruler", type=int, metavar="Y",
                       help="read binary rounds on one fixed command background")
+    mode.add_argument("--bypass", type=int, metavar="Y",
+                      help="use single Y units after exact divisions")
+    mode.add_argument("--seed", type=int, choices=(0, 1), metavar="BIT",
+                      help="read an immutable Bypass seed starting at m groups")
+    parser.add_argument("--symbols", metavar="WORD",
+                        help="with --seed, read equality wires for WORD using tail m")
     parser.add_argument("--restart", type=int, metavar="W",
                         help="decode the ruler suffix starting at W groups")
     parser.add_argument("--library", action="store_true",
@@ -1611,7 +1812,7 @@ if __name__ == "__main__":
     parser.add_argument("--controls", nargs="+", type=int, metavar="PASS",
                         help="reverse balanced Loop increments or Alternate, Bits and Ruler +4 selectors by pass")
     parser.add_argument("--flip-branch", action="store_true",
-                        help="reverse only the later Scale zero-test output")
+                        help="reverse only the first Scale or Bypass shared zero-test output")
     parser.add_argument("--redirect", type=int, metavar="PASS",
                         help="reverse one Ferry or Scale increment selector")
     parser.add_argument("--y-first", action="store_true", help="select Y first for the unary programs")
@@ -1622,8 +1823,12 @@ if __name__ == "__main__":
     parser.add_argument("--backend", default="auto",
                         choices=["auto", "avx512", "avx2", "scalar", "python"])
     args = parser.parse_args()
-    if args.flip_branch and args.scale is None:
-        parser.error("--flip-branch applies only to --scale")
+    if args.flip_branch and args.scale is None and args.bypass is None:
+        parser.error("--flip-branch applies only to --scale or --bypass")
+    if args.symbols is not None and args.seed is None:
+        parser.error("--symbols applies only to --seed")
+    if args.seed is not None and args.y_first:
+        parser.error("--seed begins at the common X test")
     if (args.library or args.restart is not None) and args.ruler is None:
         parser.error("--library and --restart apply only to --ruler")
     if args.library and (args.controls or args.restart is not None):
@@ -1634,15 +1839,32 @@ if __name__ == "__main__":
         parser.error("--controls applies only to --loop, --alternate, --trace, --bits or --ruler")
     if args.assignments and args.rate is None:
         parser.error("--set applies only to --rate")
-    if args.ferry is not None or args.scale is not None or iterative or args.rate is not None:
+    bypass = args.seed is not None or args.bypass is not None
+    if args.ferry is not None or args.scale is not None or iterative or args.rate is not None or bypass:
         if args.edit:
             parser.error("--edit applies only to --choice")
+        if bypass and args.redirect is not None:
+            parser.error("--redirect applies only to --ferry or --scale")
         if args.rate is not None and args.redirect is not None:
             parser.error("use --set with --rate")
         if iterative and args.redirect is not None:
             parser.error("use --controls with --loop, --alternate, --trace, --bits or --ruler")
         try:
-            if args.ruler is not None:
+            if args.symbols is not None:
+                d = bypass_code(args.symbols, args.m)
+                board = bypass_seed(d, args.seed, args.backend)
+                print("Magnitude", d)
+                for item in bypass_symbols(board, args.m, args.backend):
+                    print(item)
+                print("Predicted branch ticks", bypass_times(args.symbols, args.seed, args.m))
+                raise SystemExit
+            if args.seed is not None:
+                board = bypass_seed(args.m, args.seed, args.backend)
+                result = bypass_seed_replay(board, args.backend)
+            elif args.bypass is not None:
+                board = ruler_install(args.m, args.bypass, args.y_first, args.backend)
+                result = bypass_replay(board, args.backend, flip=args.flip_branch)
+            elif args.ruler is not None:
                 board = ruler_install(args.m, args.ruler, args.y_first, args.backend)
                 if args.library:
                     for entry in ruler_library(board, args.backend):

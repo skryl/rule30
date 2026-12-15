@@ -706,6 +706,32 @@ if lean.stdout.splitlines() != rows:
     raise AssertionError("latched two-counter opcodes or uniform alarm date disagree")
 print("Lean and Python agree on all 2,268 latched commands and 4 stationary alarm dates")
 
+# The same left tape answers all horizons. Check the chronological test
+# sequence, not just the final answer, on both sides of a register guard.
+import two_reach_stream as streaming
+stream_source = r"""
+import Rule30.TwoReachLatchOrbit
+open Rule30 Rule30.Two Rule30.Two.Reach.Fast.Stream
+def program : Ray.Table 1 := fun q => if q=0 then .decX 0 1 else .halt
+def line (x : Nat) :=
+  let u := (schedule program ⟨0,x,0⟩).word 4
+  let ends := (List.range 5).map fun h => toString (count (m:=1) 0 h)
+  s!"{String.intercalate "," (u.map fun a => toString a.code)} {String.intercalate "," ends}"
+#eval IO.println (String.intercalate "\n" ([0,1,2,5].map line))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=stream_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+p = (Instruction("decX", 0, 1), Instruction("halt"))
+rows = []
+for x in (0, 1, 2, 5):
+    u, ends = streaming.schedule(p, GridState(0, x, 0), 4)
+    rows.append(f"{','.join(map(str, u))} {','.join(map(str, ends))}")
+if lean.stdout.splitlines() != rows:
+    raise AssertionError("first-halt stream or stage positions disagree")
+print("Lean and Python agree on all 208 first-halt commands and 20 stage positions")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

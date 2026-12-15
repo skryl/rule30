@@ -130,6 +130,10 @@ import Rule30.CompassGrowthCounterTwinBoundary
 import Rule30.TwoSixValveRelayWorld
 import Rule30.TwoReachLatchInput
 import Rule30.TwoSixValveEchoLoop
+import Rule30.CompassGrowthCounterLineInput
+import Rule30.DoubleRelayBypassCodeList
+import Rule30.TwoReachFirstGlobalMachine
+import Rule30.TwoReachLatchOrbit
 -- End noncyclic research
 
 import Rule30.Cascade
