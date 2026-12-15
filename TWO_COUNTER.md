@@ -14,6 +14,7 @@ A halting source state may incur a finite reporting delay.
 
 [Try both live controls](https://rule30.computer/#circuits?demo=counters&mode=joint&x=3&y=0&t=10),
 [try the earlier detector](https://rule30.computer/#circuits?demo=counters&mode=early&x=13&y=0&t=7),
+[run all three transfer loops](https://rule30.computer/#circuits?demo=counters&mode=return&x=4&y=1&t=768),
 or [browse the checked results](https://rule30.computer/#proof?route=counters).
 
 ## Two independent input halves and one fixed detector
@@ -58,6 +59,9 @@ serve as external memory. The observer never changes the row.
 [One moving read head](COMPASS_GROWTH_COUNTER_RACE_SOLO.md)
 can replace these two positions by sampling the Y-zero ray on its
 outward trip. Its distance still acts as external memory.
+[A bit under the moving head](COMPASS_GROWTH_COUNTER_RACE_SHORTEN.md)
+can shorten an arbitrarily long X transfer and change the subsequent
+instruction from INC Y to DEC Y. The edited trace is a reader test.
 
 ## Unbounded halting at a fixed site
 
@@ -133,6 +137,10 @@ requires an infinite input-dependent left tape and a moving sampler.
 
 [An addressed branch](TWO_REACH_REGISTER.md) carries a two-bit program
 counter between rounds and uses it to select among four physical tests.
+[Periodic device programs](TWO_FIVE_DEVICE_PERIOD.md) now have a
+computable western period and patch bound. The construction recovers
+the input from a repeating command stream, independently of all five
+possible packet states. It still requires that repeating schedule.
 
 [The final two instructions](TWO_REACH_FINISH.md) can run on the
 actual threshold flags. Editing one of them can change either the
@@ -206,11 +214,17 @@ can jointly determine a later alarm on this orbit.
 [Paired subtractions](DOUBLE_TAPE_PROBE_MACHINE.md) take this
 sample as their actual enable. A joint borrow inhibits the next
 sample. Each pass receives a fresh pair of operands.
+[A return flag](DOUBLE_TAPE_THREE_REPORT.md) can also enable stationary
+reporting just at selected boundaries, leaving the trit unchanged.
 [A single remote marker](DOUBLE_TAPE_PROBE_DISTANCE.md) stores a
 natural counter. It moves closer by 58,176 sites every 64,640 ticks
 in the moving frame. [One finite program](DOUBLE_TAPE_PROBE_AUTONOMOUS.md)
 can run at every observation through zero. Its return time is exponential
 in the fixed command width, and the readout moves.
+[A retained three-bit register](DOUBLE_TAPE_PROBE_WHEEL.md)
+now uses the very same returns. A mode bit selects subtraction of
+one or addition of three modulo eight. A low write can change the
+physical carry and the next high bit.
 
 [A label-preserving binary debit](DOUBLE_TAPE_THREE_BORROW.md)
 retains the live label alongside the borrow through arbitrarily
@@ -220,6 +234,10 @@ amount written on Y without touching its input.
 [An interleaved scan](DOUBLE_TAPE_THREE_PICK.md) lets the label
 choose which operand to decrement. The other is copied intact.
 A single earlier bit can swap both decisions on the next pair.
+[Two consecutive debits](DOUBLE_TAPE_THREE_TANDEM.md) use a single
+copy of an arbitrary-width operand. The first written digit feeds
+the second subtraction one tick later. One initial bit chooses a
+stationary test for zero or one.
 
 ## Arithmetic and feedback on one orbit
 
@@ -243,6 +261,9 @@ A single earlier bit can swap both decisions on the next pair.
   [A third loop](DOUBLE_RELAY_RETURN.md) drains this amount.
   A one-site edit can redistribute live units and change the third
   loop length while leaving the final alarm date unchanged.
+* [One register controls the rate](TWO_FIVE_RATE.md) of transfer
+  from X to Y. An edit to the initial Y test produces two Y amounts
+  differing by X, which disagree on exactly X later physical tests.
 * [A live program counter](DOUBLE_RELAY_WATCH.md) alternates between
   two DECJZ Y instructions at one tick per debit. The stationary
   detector fires exactly when Y is even and X is zero.

@@ -275,6 +275,11 @@ import Rule30.TwoFeedbackCoupledCycle
 import Rule30.CompassGrowthCounterRaceSoloChoice
 import Rule30.TwoRenewBinary
 import Rule30.DoubleRelayWatchClockInput
+import Rule30.CompassGrowthCounterRaceShortenSeed
+import Rule30.DoubleTapeThreeTandemFinite
+import Rule30.TwoFiveRateCompact
+import Rule30.DoubleTapeProbeControl
+import Rule30.TwoFiveDevicePeriod
 -- End noncyclic research
 
 import Rule30.Cascade

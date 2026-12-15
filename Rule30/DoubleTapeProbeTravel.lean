@@ -16,7 +16,7 @@ private def tiles : Nat → Nat
   | 0 => 0
   | n+1 => tile ||| (tiles n <<< 101)
 private def first (p : Bool) := pack (fun i => seed p i) 11
-private def block (p : Bool) := first p ||| (tiles 64 <<< 11)
+def eastBlock (p : Bool) := first p ||| (tiles 64 <<< 11)
 
 private theorem tiles.stocked (p : Bool) (n k : Nat) :
     Fits (seed p) (11+101*(k:Int)) (101*n) (tiles n) := by
@@ -32,7 +32,7 @@ private theorem tiles.stocked (p : Bool) (n k : Nat) :
     rw [show 101*(n+1)=101+101*n by omega]
     exact a.join b (pack_lt _ _)
 
-private theorem block.fits (p : Bool) : Fits (seed p) 0 (11+2*3232) (block p) := by
+theorem eastBlock.fits (p : Bool) : Fits (seed p) 0 (11+2*3232) (eastBlock p) := by
   have a : Fits (seed p) 0 11 (first p) := by
     intro i hi
     rw [first,pack_bit,decide_eq_true hi,Bool.true_and,Int.zero_add]
@@ -40,7 +40,7 @@ private theorem block.fits (p : Bool) : Fits (seed p) 0 (11+2*3232) (block p) :=
 
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 4000000 in
-private theorem period (p : Bool) : LowEq (evolve (block p) 3232) (block p) 11 := by
+private theorem period (p : Bool) : LowEq (evolve (eastBlock p) 3232) (eastBlock p) 11 := by
   decide +revert +kernel
 
 theorem seed.short (p : Bool) : Returns (seed p) 0 3232 := by
@@ -50,7 +50,7 @@ theorem seed.short (p : Bool) : Returns (seed p) 0 3232 := by
       rw [seed,if_neg (by omega),shift];rfl
     rw [Ruler.same same _ _ hi,move,phase,same i hi,shift,shift,stock,stock]
     exact bit.same (by omega)
-  have f := block.fits p
+  have f := eastBlock.fits p
   have v := (Receiver.Wave.Dispatch.read f 3232 i.toNat (by omega)).trans
     (((period p).read _ (by omega)).trans (f _ (by omega)).symm)
   rwa [show (0:Int)+↑i.toNat=i by omega] at v

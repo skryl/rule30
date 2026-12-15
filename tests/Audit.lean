@@ -4249,6 +4249,68 @@ audit_batch {
 #print axioms Two.Feedback.Five.Watch.Clock.proceed
 #print axioms Rule30.Two.Renewal.Literal.edit
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Solo.Shorten.initial
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Solo.Shorten.twoCells
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Solo.Shorten.oneCell
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Solo.Shorten.opposite
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Solo.Shorten.visits
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Cancel.Feedback.Cascade.Division.Store.Sum.Solo.Shorten.initialBit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Tandem.Bank.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Tandem.Bank.finite_pin
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Tandem.Bank.finite_once
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Tandem.Bank.finite_words
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Tandem.Bank.finite_equations
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Tandem.Bank.finite_suppress
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Tandem.Bank.handoff
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Report.End.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Report.End.stock_bound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Report.End.exact_time
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Report.End.payload
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Report.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Report.exact_time
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Report.periodic
+#print axioms Two.Feedback.Five.Tandem.digit
+#print axioms Two.Feedback.Five.Tandem.Active.flip
+#print axioms Two.Feedback.Five.Rate.decideY
+#print axioms Two.Feedback.Five.Rate.tested
+#print axioms Two.Feedback.Five.Rate.loaded
+#print axioms Two.Feedback.Five.Rate.opening
+#print axioms Two.Feedback.Five.Rate.Forward.test
+#print axioms Two.Feedback.Five.Rate.Back.read
+#print axioms Two.Feedback.Five.Rate.Reads.unique
+#print axioms Two.Feedback.Five.Rate.Forward.read
+#print axioms Two.Feedback.Five.Rate.Back.config
+#print axioms Two.Feedback.Five.Rate.apart
+#print axioms Two.Feedback.Five.Rate.returning
+#print axioms Two.Feedback.Five.Rate.disagree
+#print axioms Two.Feedback.Five.Rate.simulation
+#print axioms Two.Feedback.Five.Rate.correct
+#print axioms Two.Feedback.Five.Rate.redirected
+#print axioms Two.Feedback.Five.Rate.classification
+#print axioms Two.Feedback.Five.Rate.reverses
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Ready.visit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Ready.select
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Ready.retain
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.init.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Ready.advance
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Ready.program
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Ready.write
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Ready.retain
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Ready.reverse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Ready.lowFlip
+#print axioms Two.Feedback.Five.Device.Stream.supply
+#print axioms Two.Feedback.Five.Device.Stream.Ready.live
+#print axioms Two.Feedback.Five.Device.Stream.Ready.next
+#print axioms Two.Feedback.Five.Device.Stream.execute
+#print axioms Two.Feedback.Five.Device.Stream.Repeats.same
+#print axioms Two.Feedback.Five.Device.Stream.Repeats.determined
+#print axioms Two.Feedback.Five.Device.Stream.Repeats.built
+#print axioms Two.Feedback.Five.Device.Stream.budget
+#print axioms Two.Feedback.Five.Device.Stream.Repeats.run
+#print axioms Diagonal.Packets.Spatial.Determined.encoded
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
