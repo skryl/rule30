@@ -708,3 +708,5 @@ import Rule30.WatchHeadCanalStemResult
 import Rule30.HiddenTileFirEntries
 import Rule30.CookScene
 import Rule30.WatchHeadCanalHarvestResult
+import Rule30.ForwardLoomGlassPhysical
+import Rule30.CompassBellCrestTempoRelease
