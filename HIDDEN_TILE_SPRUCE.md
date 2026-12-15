@@ -5,6 +5,10 @@ The later reader is fixed for both branches. Its complete tape,
 raw appendant bit, wait and generated head are read from the
 ordinary Rule 30 orbit. Nothing is inserted after tick zero.
 
+The [stationary alarm](HIDDEN_TILE_SPRUCE_ALARM.md) is the full
+generated comparison band of the second Queue. It occurs at the
+same nineteen sites exactly once on input 1 and never on input 0.
+
 Import Rule30.HiddenTileSpruceCode. The namespace is
 Rule30.HiddenTile.Spruce.
 

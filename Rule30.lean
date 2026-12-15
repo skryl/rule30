@@ -1014,3 +1014,5 @@ import Rule30.QuickIslandsSignalGrove
 import Rule30.HiddenTileSpruceCode
 import Rule30.WatchHeadCanalTideResult
 import Rule30.CompassBellApertureSevenShoal
+import Rule30.HiddenTileSpruceAlarm
+import Rule30.CompassBellCrestTempoFieldEffect
