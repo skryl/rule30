@@ -96,6 +96,29 @@ def expected(mode, word, state):
             return install(428, word)
         n, tape = word.split("/")
         return (common if mode == "qcommon" else install)(int(n), tape)
+    if mode == "qecho":
+        from watch_head_canal_dock_echo import install
+        return install(word)
+    if mode == "qdock":
+        from watch_head_canal_dock import patch
+        return patch(word)
+    if mode == "qgap":
+        from watch_head_canal_gap import install
+        n, bits = word.split("/")
+        return install(int(n), bits)
+    if mode == "qbeat":
+        from watch_head_canal_beat import encode, series
+        bound, mask = word.split("/")
+        return encode(series.seed(1, int(bound), mask))
+    if mode in ("bocto", "bquint"):
+        import compass_bell_aperture_seven_octo as octo
+        import compass_bell_aperture_seven_quint as quint
+        n, bits, gate = word.split("/")
+        return (octo if mode == "bocto" else quint).encode(
+            int(n), *map(int, bits), int(gate, 16))
+    if mode == "rrail":
+        from hidden_tile_rail import direct
+        return direct(int(word[0]))
     if mode == "qcompare":
         from watch_head_canal_compare import encode
         op, m, n = word.lower().split("/")

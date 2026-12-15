@@ -39,3 +39,22 @@ void undo(Byte *data, U size, U ticks, U16 *table, Byte *drive) {
         }
     }
 }
+
+// Successive time bits fill the lanes. Recover the next western column
+// from the current column, its neighbor and the specified terminal bit.
+// Each column has at least four zero padding words after the last word.
+void west(U *a, U *b, U ticks, Byte *target, U count, Byte *out, U width) {
+    U word=ticks/32, high=1u<<(ticks%32), r=0;
+    for (U j=width;j>0;--j) {
+        a[word]=(a[word] & (high-1)) | (target[r] ? high : 0);
+        if (++r==count) r=0;
+        out[j-1]=(Byte)(48+(a[0]&1));
+        for (U i=0;i<=word;i+=4) {
+            Vec now=*(Vec*)(a+i), later=*(Vec*)(a+i+1), right=*(Vec*)(b+i);
+            *(Vec*)(b+i)=((now>>1) | (later<<31)) ^ (now | right);
+        }
+        U *tmp=a;
+        a=b;
+        b=tmp;
+    }
+}

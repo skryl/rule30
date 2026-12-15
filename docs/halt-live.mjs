@@ -164,7 +164,7 @@ const transfers=Uint16Array.from({length:1024},(_,v)=>{
   }
   return data+(a<<8)+(b<<9);
 });
-function rail(n,tail=""){
+export function rail(n,tail=""){
   const start=n;
   n+=tail.length;
   let end=0;

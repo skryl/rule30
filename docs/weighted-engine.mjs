@@ -27,7 +27,6 @@ export function opcodes(trit) {
 // Long clock experiments get a wider stride to bound replay memory.
 export function packedOrbit(seed, end, min, max, flips) {
   const origin = min-end, width = max-min+1+2*end;
-  const stride = Math.max(16,Math.ceil(end*width/300_000_000));
   const words = t => Math.ceil((width-2*t)/32);
   const {data,kernel}=packedBuffer(words(0)), saved = [];
   for (let i=0; i<width; i++) data[i>>>5] |= get(seed,origin+i) << (i&31);
@@ -41,6 +40,9 @@ export function packedOrbit(seed, end, min, max, flips) {
     if(i<0||i>=width-2*t)throw Error("Flip outside the computed cone.");
     active=Math.max(active,(i>>>5)+1);
   }
+  // Blank words on the right never enter a snapshot. On long sparse
+  // flights use the actual stored width to keep seeks responsive.
+  const stride = Math.max(16,Math.ceil(end*Math.min(width,32*active)/300_000_000));
   function advance(t) {
     // Move the row origin one site right. Compute left to right so the
     // word to the right still belongs to the previous tick.
