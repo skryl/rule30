@@ -20,6 +20,10 @@ alarm in [Fork](WATCH_HEAD_CANAL_FORK.md). Five more diagnostics
 change the first writer on 1 or 10, or the first miss, written
 parent or parent read on 10. All five reach locks.
 
+The [Lean proofs](WATCH_HEAD_CANAL_RUNWAY.md) cover the full arrival
+times and permanent locks. Two interventions in the
+same run can restore the signal without restoring the final parse.
+
 ## Reproduction
 
 ~~~sh
