@@ -1,10 +1,11 @@
-// Optional offline spacer search for WatchHeadFirstRow.lean. No candidate
+// Optional offline spacer search for WatchHeadFirstRow and WatchHeadCycleRow. No candidate
 // is certified by this program. Check every returned seed on a full cone.
 #include <algorithm>
 #include <array>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #if defined(__AVX512VBMI2__)
 #include <immintrin.h>
 #endif
@@ -19,9 +20,10 @@ constexpr unsigned stable[] = {164,420,676,1188,1700,2212,2724,3236,3748,4260,45
                                 4772,5284,5796,6052,6308,6564,6820,7332,7844,8100};
 std::array<bool,8192> closed{};
 
-constexpr Word high(int age) {
-    Word x = 55ULL << 17;
-    for (int t = 0; t < 1+4*age; ++t)
+constexpr Word high(int age, bool cycle = false) {
+    Word x = cycle ? 1ULL << 16 : 55ULL << 17;
+    int period = cycle ? 1 : 4;
+    for (int t = 0; t < 1+period*age; ++t)
         x ^= (x >> 1) | (x >> 2);
     return x;
 }
@@ -81,14 +83,32 @@ int replay(int n, Word u, Word source, int guard = 0, Edit edit = {}) {
 }
 
 int main(int argc, char** argv) {
-    int n = argc == 2 ? std::atoi(argv[1]) : 17;
-    if (n < 4 || n > 25 || argc > 2) {
-        std::fprintf(stderr,"usage: %s [spacer-width 4..25]\n",argv[0]);
+    const bool cycle = argc > 1 && std::strcmp(argv[1],"--cycle") == 0;
+    int index = cycle ? 2 : 1;
+    int n = argc > index ? std::atoi(argv[index]) : (cycle ? 19 : 17);
+    if (n < 4 || n > 25 || argc > index+1) {
+        std::fprintf(stderr,"usage: %s [--cycle] [spacer-width 4..25]\n",argv[0]);
         return 2;
     }
     for (auto v : stable) closed[v] = true;
     for (unsigned u = 0; u < (1U<<n); ++u) {
         if (!(valid & (1U<<(u%16)))) continue;
+        if (cycle) {
+            // A productive negative loop and all three one-cell suppressions.
+            const int ray = 29+n+9;
+            const int one = replay(n,u,high(7,true),305);
+            if (one <= 305 || replay(n,u,high(39,true)) >= 0) continue;
+            if (replay(n,u,high(7,true),0,{305,ray}) >= 0) continue;
+            if (replay(n,u,high(53,true),0,{3,ray}) >= 0) continue;
+            if (replay(n,u,high(55,true),0,{2433,ray}) >= 0) continue;
+            if (replay(n,u,high(1,true)) >= 0 || replay(n,u,high(5,true)) >= 0 ||
+                replay(n,u,high(37,true)) >= 0) continue;
+            int zi = replay(n,u,high(53,true)), ii = replay(n,u,high(55,true));
+            if (zi <= 3 || ii <= 2433) continue;
+            std::printf("width %d spacer 0x%x first(1) %d first(01) %d first(11) %d\n",
+                        n,u,one,zi,ii);
+            continue;
+        }
         // Require a delayed first contact on 10 and both one-cell controls.
         const int ten = replay(n,u,high(39),14180);
         if (ten <= 14180) continue;

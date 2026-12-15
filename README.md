@@ -19,13 +19,13 @@ writes a permanent stop symbol on the simulated tape. A separate
 at one fixed cell. The [open problem](guide/universality.md) is to
 get an unmistakable signal for arbitrary programs.
 
-**A generated first mark.** In a [two-command Queue](WATCH_HEAD_FIRST.md),
-the first instruction can generate the first marked one. A fixed pair of
-cells reports correctly on all seven tapes of length zero through two.
-On input `1`, changing the generated cell at tick 196 prevents the report
-at 15,390. On input `10`, an earlier write determines the outcome before
-the final mark could reach the detector. The result covers a finite
-family. A [separate reader](COMPASS_QUEUE_FAST.md) verifies the commands.
+**One receiver, two outcomes.** In a [two-command Queue](WATCH_HEAD_CYCLE.md),
+input `1` generates the first marked one at tick 305. A fixed pair
+reports at 2,140. Input `10` keeps rewriting forever and never reports.
+The proof covers all seven tapes through length two. A separate
+[guard](WATCH_HEAD_SIEVE_DRIVEN.md) rejects four early contacts.
+[Flare](COMPASS_QUEUE_FLARE_PREFIX.md) handles any number of initial
+zeros with a delay prepared from the input length.
 
 Two more stationary alarms cover inputs of unbounded length.
 [Aperture](COMPASS_BELL_APERTURE.md) reports at a time determined by

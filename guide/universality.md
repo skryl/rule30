@@ -69,6 +69,14 @@ to length two. A single-site test at the first write on input 1 changes
 the answer. On input 10 the later marked site falls outside the
 alarm’s light cone. An earlier generated bit controls the answer.
 
+**Can it stay quiet on a live loop?** With [instructions 10 and 00](../WATCH_HEAD_CYCLE.md),
+tape 1 generates the first mark and reports at 2,140. On tape 10
+the system alternates between 10 and 010 forever. The same detector
+stays silent. This receiver locks into silence by 3,330, which rules
+out using that state to wait for a much later positive. A different
+[guard](../WATCH_HEAD_SIEVE_DRIVEN.md) already rejects four early
+contacts before accepting a generated mark on a short tape.
+
 **Can a single row tell us which pulses count?** [Seal](../COMPASS_SEAL.md)
 reads the two absolute edge positions and a single cell. The edges
 encode a candidate history. Checking that history gives an exact answer

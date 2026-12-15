@@ -475,3 +475,7 @@ import Rule30.CompassBellAperture
 import Rule30.CompassBellCrestExample
 import Rule30.CompassBellApertureContact
 import Rule30.CompassQueueFlareWidth
+import Rule30.WatchHeadCycleTap
+import Rule30.WatchHeadCycleLoop
+import Rule30.WatchHeadSieveTransmit
+import Rule30.HiddenTileAlarm

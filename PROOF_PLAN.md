@@ -48,9 +48,23 @@ supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
 first phase. The fixed pair at 0 and 1 recognizes every tape through
 length two. Changing the generated one on input 1 suppresses the
 alarm. For 10 a prior write can control the alarm, but the later marked
-site cannot reach it before it fires. Next test a productive, infinite
-unmarked orbit on the same receiver as a generated positive. Seek a
-guard that works for unboundedly many prior misses.
+site cannot reach it before it fires.
+
+**A productive unmarked orbit.** A [second program](WATCH_HEAD_CYCLE.md)
+with instructions 10 and 00 generates the first mark on tape 1.
+The same receiver remains silent while tape 10 cycles and rewrites
+forever. Inverting the head at the first mark suppresses every
+positive in the seven-tape family. The quiet receiver seals early.
+Next require an unbounded series of genuine misses after which a
+mark can still reach the detector.
+
+A [recurring guard](WATCH_HEAD_SIEVE_DRIVEN.md) rejects four contacts
+before accepting a generated mark. Its abstract proof allows any
+number of returns subject to local prefix conditions. Prove these
+conditions on all physical histories of a universal program.
+A [hidden tile](HIDDEN_TILE.md) also qualifies a launch by a stored
+bit over arbitrary distances. Its lower receiver is calibrated to
+the distance. Seek qualification without knowing the contact time.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
