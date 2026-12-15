@@ -382,6 +382,8 @@ import Rule30.CyclicScanContact
 import Rule30.DoubleTapePentRadixRegisterExample
 import Rule30.CompassGrowthCounterRacePairTagNandResult
 import Rule30.TagRelayStockFixed
+import Rule30.DoubleRelayFreshHeads
+import Rule30.DoubleRelayDialSwitch
 -- End noncyclic research
 
 import Rule30.Cascade

@@ -5700,6 +5700,60 @@ audit_batch {
 #print axioms TagRelay.Stock.History.finalVertical
 #print axioms TagRelay.Stock.Change.finalSpatial
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.singleton
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.generated
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.ordinary
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.reset
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.reached
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.live
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.faithful
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.encoded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.bound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.initialCommon
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.recurrence
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.written
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.twoPins
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.received
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.common
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.detect
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.fifo
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.writes
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.crossed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.fifoInput
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.fifoUse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.behind
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.returned
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.emitted
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.signalAt
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.independent
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.moved
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.unchanged
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.eventsAfter
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.readAfter
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.preserved
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.consumed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.detectAfter
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.changedSignal
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.exactHead
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.inverse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.execution
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.repeats
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.predicted
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.compiled
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.common
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.every
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.stored
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.pendingAt
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.atGate
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.exchangeable
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.pin
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.changed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.after
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.replaced
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
