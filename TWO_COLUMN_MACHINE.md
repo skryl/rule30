@@ -12,6 +12,8 @@ problem.
 
 [All two-label machines](TWO_COLUMN_TWIN.md) admit an explicit
 sharp cutoff and a linear-width finite input for this construction.
+[All three-label machines](TWO_COLUMN_ROUTE.md) have a sharp cutoff
+and quadratic width.
 
 ## What goes into the row
 

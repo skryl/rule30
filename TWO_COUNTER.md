@@ -21,7 +21,9 @@ periodic tails. A boundary of even one such row would decide halting
 for its entire size class. An effective finite encoder remains open
 in general. [For all two-label tables](TWO_COLUMN_TWIN.md), the exact
 shared cutoff is known and the patch has 156B+313 sites at operand
-capacity B ≥ 2.
+capacity B ≥ 2. [For all three-label tables](TWO_COLUMN_ROUTE.md),
+the shared cutoff is exactly 3B stages. One table transmits both
+starting counters in the single detector date.
 
 ## Unbounded halting on a moving ray
 
@@ -74,9 +76,16 @@ requires an infinite input-dependent left tape and a moving sampler.
   repeatedly triples the balance. Its unedited continuation stays
   silent. One physical selector controls release at arbitrarily
   late returns under intervention.
-* [Online tap discovery](TWO_SIX_VALVE_SCOUT.md) removes precomputed
-  addresses for the general base-six reader. That reader still uses
-  growing external storage and probes.
+* [A conditional wave](DOUBLE_TAPE_WAVE.md) carries the joint zero
+  into infinitely many moving rays. The first tagged answer is
+  readable at one stationary site.
+* [A controller with an eastern archive](TWO_REACH_EAST.md) puts
+  arbitrary payload bits on an unbounded family of rays while an
+  independent program still controls the stationary detector.
+* [A self-delimiting channel](TWO_SIX_VALVE_LOADER.md) supplies
+  the program and initial counters from a stationary site while
+  [online tap discovery](TWO_SIX_VALVE_SCOUT.md) locates the readout.
+  That reader still uses growing external storage and probes.
 
 ## A smaller physical target
 

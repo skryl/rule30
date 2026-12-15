@@ -3,7 +3,7 @@
 A finite schedule is an exact prefix of a single infinite schedule.
 A row for the entire orbit is specified cellwise. A finite cut replaces
 later trials by idle pulses, even when there are more active trials.
-For two labels only, complete_pair has a proved sharp stopping rule.
+For two or three labels, the complete encoders have sharp stopping rules.
 """
 from argparse import ArgumentParser
 from functools import lru_cache
@@ -14,6 +14,7 @@ from double_live_grid import Instruction, State
 from double_live_paths import read
 from two_column import IDLE, Trial, prescribe, replay, wire
 from two_reach_first import batch
+from two_reach_pool import _extend, clause, prefixes
 
 
 class Box(NamedTuple):
@@ -54,6 +55,86 @@ def layout(labels, pc, size, depth):
             rows = tuple(a for a in checks if a[0] == "entry")
             result.append(Box(rows, xs, ys, checks[-1]))
     return tuple(result)
+
+
+def _live(prefix, size):
+    # A first halt must still have an unused table row. Waits and violated
+    # lower bounds are irreversible, even if more edges are later appended.
+    return (prefix.path[-1][0] != "wait"
+            and any(mask & 1 for mask in prefix.rows)
+            and all(d is None or 1-d < size for d in prefix.bounds[::2]))
+
+
+def _box(prefix, pc):
+    tests = clause(prefix, pc)
+    return Box(*(tuple(a for a in tests if a[0] == kind)
+                 for kind in ("entry", "first", "second")), tests[-1])
+
+
+def _triple_blocks(pc, size):
+    """Extend live prefixes only, preserving the original sieve's order."""
+    if size < 1:
+        raise ValueError("expected a nonempty operand range")
+    frontier = prefixes(3, pc, 0)
+    for _ in range(max(3*size, size+3)):
+        yield tuple(p for p in frontier if p.rows[p.place[0]] & 1)
+        frontier = [c for p in frontier for c in _extend(3, p) if _live(c, size)]
+
+
+@lru_cache(maxsize=24)
+def triple_layout(pc, size):
+    """All three-label path jobs, independent of the table and operand pair."""
+    return tuple(tuple(_box(p, pc) for p in block) for block in _triple_blocks(pc, size))
+
+
+def decode_pair(pc, size, tick):
+    """Read both operands of Route.long from a real detector tick.
+
+    At another table's tick the counts describe the path and need not
+    be the initial values. No check of the table or actual orbit is made.
+    """
+    slot, offset = divmod(tick, 13)
+    if slot < 0 or offset != 1:
+        return None
+    for block in _triple_blocks(pc, size):
+        if slot < len(block):
+            moves = [e[0] for e in block[slot].path]
+            return moves.count("decX"), moves.count("decY")
+        if slot == len(block):
+            return None
+        slot -= len(block)+1
+    return None
+
+
+def _validate(program):
+    for op, nxt, zero in program:
+        if op not in ("halt", "incX", "incY", "decX", "decY"):
+            raise ValueError("unknown operation")
+        if op != "halt" and not 0 <= nxt < len(program):
+            raise ValueError("invalid destination")
+        if op.startswith("dec") and not 0 <= zero < len(program):
+            raise ValueError("invalid zero exit")
+
+
+def triple_schedule(program, state, size=None):
+    """An exact source-independent cutoff for every three-label program."""
+    if size is None:
+        size = capacity(state)
+    if len(program) != 3 or not (0 <= state.pc < 3 and 0 <= state.x < size and 0 <= state.y < size):
+        raise ValueError("expected a three-label program and covered initial state")
+    _validate(program)
+    trials, ends = [], []
+    for block in triple_layout(state.pc, size):
+        trials.extend(job.trial(program, state.x, state.y) for job in block)
+        trials.append(IDLE)
+        ends.append(13*len(trials))
+    return tuple(trials), tuple(ends)
+
+
+def complete_triple(program, state, size=None):
+    """Exact finite row for every three-label table, with no horizon argument."""
+    trials, _ = triple_schedule(program, state, size)
+    return prescribe(wire(trials))
 
 
 def stages(program, state, size=None):
@@ -98,6 +179,7 @@ def pair_schedule(program, state, size=None):
     """The entire non-idle part for two labels, including the last delimiter."""
     if len(program) != 2:
         raise ValueError("pair schedule requires two labels")
+    _validate(program)
     if size is None:
         size = capacity(state)
     return schedule(program, state, size+1, size)
@@ -124,13 +206,21 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("x", type=int)
     parser.add_argument("stages", type=int, nargs="?",
-                        help="stop after this many stages (default: exact two-label row)")
+                        help="stop after this many stages (default: exact row)")
     parser.add_argument("--size", type=int)
+    parser.add_argument("--drain", metavar="Y", type=int,
+                        help="use the three-label table with second operand Y")
     args = parser.parse_args()
-    program = (Instruction("decX", 0, 1), Instruction("halt"))
-    start = State(0, args.x, 0)
+    if args.drain is None:
+        program = (Instruction("decX", 0, 1), Instruction("halt"))
+        start = State(0, args.x, 0)
+        compile_all = pair_schedule
+    else:
+        program = (Instruction("decX", 0, 1), Instruction("decY", 0, 2), Instruction("halt"))
+        start = State(0, args.x, args.drain)
+        compile_all = triple_schedule
     if args.stages is None:
-        trials, ends = pair_schedule(program, start, args.size)
+        trials, ends = compile_all(program, start, args.size)
     else:
         trials, ends = schedule(program, start, args.stages, args.size)
     r = replay(trials)
@@ -138,3 +228,6 @@ if __name__ == "__main__":
     print(f"{len(trials)} trials, {52*len(trials)+1} cells in the finite cut")
     print(f"stage endpoints {ends}")
     print(f"stationary hits {r.hits}")
+    if args.drain is not None and r.hits:
+        size = capacity(start) if args.size is None else args.size
+        print(f"decoded operands {decode_pair(0, size, r.hits[0])}")

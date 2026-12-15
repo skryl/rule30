@@ -160,6 +160,12 @@ import Rule30.DoubleRelayRadix
 import Rule30.TwoFiveJointMachine
 import Rule30.TwoSixValveScoutMarker
 import Rule30.CompassGrowthCounterRatesJointLate
+import Rule30.TwoColumnRouteDate
+import Rule30.DoubleRelayMass
+import Rule30.DoubleTapeWaveInput
+import Rule30.CompassGrowthCounterDigitsJoint
+import Rule30.TwoSixValveLoaderFast
+import Rule30.TwoReachEastPayload
 -- End noncyclic research
 
 import Rule30.Cascade

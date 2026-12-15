@@ -12,6 +12,9 @@ This covers a decidable class. The [general cutoff
 obstruction](Rule30/TwoColumnSeam.lean) still applies for unrestricted
 table sizes.
 
+[The three-label extension](TWO_COLUMN_ROUTE.md) allows one
+register to control repeated tests of the other.
+
 ## The exact cutoff
 
 Let q be the initial label and r the other label. A first halt after
