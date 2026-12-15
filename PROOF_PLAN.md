@@ -12,7 +12,30 @@ Lean results.
 receiver should listen again. Make this work after arbitrarily many
 failed attempts on the same orbit. A first mark must still reach a
 fixed window, with no report at any time on every unmarked input.
-The active experiments test three parts of that requirement.
+
+**Most promising combinations for cyclic tag halting**
+
+1. Send a genuine marked head through a protected path to a fixed
+   alarm. [Lens](FORWARD_LOOM_LENS.md) does this on two families of
+   sparse-tag inputs that have no regular separator. Its receiver
+   still has a length-dependent appointment.
+2. Keep testing after a miss. [Islands](QUICK_ISLANDS.md) lets
+   earlier writes decide which generated heads report. One live bit
+   selects all later tests. It gives the exact list of marks on
+   every tape of one four-entry program. The number of active
+   opportunities is still bounded by the input length. Make a new
+   opportunity from the generated tape itself.
+3. Turn the terminal singleton of [Drain](DRAIN.md) into an exclusive
+   event. A [one-bit memory](COMPASS_QUEUE_FLARE_COLUMN.md) can
+   detect a selected head of any table at site 2. Replace the
+   selected opening with a channel that ordinary execution keeps
+   blocked for as long as it continues. Account for unbounded gaps.
+4. Use [Bell](COMPASS_BELL.md) in parallel. Seek a physical test
+   for a real command opening that rejects every intervening pulse.
+   A longer freely placed pattern on the same moving clock fails
+   even for [whole movies](COOK.md).
+
+The earlier experiments below isolate individual parts of the problem.
 
 * [Runway](WATCH_HEAD_CANAL_RUNWAY.md) orders four distinct first
   reports at the same two sites. Even a veto at an earlier miss can

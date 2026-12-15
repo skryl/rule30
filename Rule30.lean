@@ -988,3 +988,4 @@ import Rule30.ForwardLoomLensReference
 import Rule30.HiddenTilePineLiteral
 import Rule30.CompassQueueFlareColumnScheduled
 import Rule30.CompassBellApertureSevenShoreBound
+import Rule30.QuickIslandsRange
