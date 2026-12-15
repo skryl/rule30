@@ -96,7 +96,9 @@ any list of literal pairs. It resets on a miss and continues with
 the rest of the program intact. On [any list of records](COMPASS_BELL_BATCH.md)
 the fixed pair reports a first mark at step j on tick 100j+1.
 All operand digits are preloaded. Seek a way to obtain these bits
-from each evolving queue in time for the next test.
+from each evolving queue in time for the next test. A [two-gate
+example](COMPASS_BELL_REUSE.md) uses the same recovered bit in a
+later comparison. The number of comparisons is fixed.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -113,6 +115,13 @@ The initial prefix is built backwards using its length. The three
 bits transferred to the Queue come from the ends of the input. The
 test still needs a way to qualify the next launch when the history
 cannot be inferred from the layout.
+
+[Switch](COMPASS_QUEUE_FLARE_SWITCH.md) gives Relay a stronger causal
+test. Inverting a single tap at the generated head suppresses every
+later alarm on the positive branch. The corresponding edit makes
+the infinite negative report. The same 17-bit guard works with
+arbitrary upper data, provided its time and alignment are prepared.
+A finite horizon for one such guard rules out simply waiting longer.
 
 **A local Bell signal.** [Station](COMPASS_BELL_CREST_STATION.md)
 distinguishes two inputs with one varying site. A generated mark

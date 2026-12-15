@@ -491,3 +491,5 @@ import Rule30.WatchHeadTwinIndependence
 import Rule30.CompassBellBatchLanguage
 import Rule30.HiddenTileCascadeCode
 import Rule30.HiddenTileAdderCode
+import Rule30.CompassQueueFlareSwitchResult
+import Rule30.CompassBellApertureReuse
