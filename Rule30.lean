@@ -479,3 +479,4 @@ import Rule30.WatchHeadCycleTap
 import Rule30.WatchHeadCycleLoop
 import Rule30.WatchHeadSieveTransmit
 import Rule30.HiddenTileAlarm
+import Rule30.ForwardLoomClock

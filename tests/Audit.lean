@@ -19445,3 +19445,47 @@ audit_batch {
 #print axioms HiddenTile.Ready.zero
 #print axioms HiddenTile.Ready.one
 }
+
+audit_batch {
+#print axioms ForwardLoom.Corridor.period
+#print axioms ForwardLoom.Corridor.update
+#print axioms ForwardLoom.Corridor.travel
+#print axioms ForwardLoom.Corridor.translate
+#print axioms ForwardLoom.Corridor.Pulse.segment
+#print axioms ForwardLoom.Corridor.Pulse.next
+#print axioms ForwardLoom.Corridor.Pulse.flight
+#print axioms ForwardLoom.Corridor.Pulse.before
+#print axioms ForwardLoom.Corridor.quiet
+#print axioms ForwardLoom.Corridor.silence
+#print axioms ForwardLoom.Corridor.report
+#print axioms ForwardLoom.Corridor.arrival
+#print axioms ForwardLoom.Corridor.Sender.merge
+#print axioms ForwardLoom.Corridor.Sender.send
+#print axioms ForwardLoom.Corridor.Sender.alarm
+#print axioms ForwardLoom.Corridor.space
+#print axioms ForwardLoom.Corridor.background
+#print axioms ForwardLoom.Corridor.interior
+#print axioms ForwardLoom.Corridor.sample
+#print axioms ForwardLoom.Corridor.neutral
+#print axioms ForwardLoom.Corridor.blank
+#print axioms ForwardLoom.Corridor.wire
+#print axioms ForwardLoom.Corridor.width
+#print axioms ForwardLoom.Corridor.triple
+#print axioms ForwardLoom.Corridor.six
+#print axioms ForwardLoom.Corridor.full
+#print axioms ForwardLoom.Corridor.whole
+#print axioms ForwardLoom.Corridor.split
+#print axioms ForwardLoom.Corridor.Charge.generated
+#print axioms ForwardLoom.Corridor.Charge.alarm
+#print axioms ForwardLoom.Corridor.Empty.never
+#print axioms ForwardLoom.Corridor.Empty.unbounded
+#print axioms ForwardLoom.Corridor.literal
+#print axioms ForwardLoom.Corridor.clock
+#print axioms ForwardLoom.Corridor.alternatives
+#print axioms ForwardLoom.Corridor.First.unique
+#print axioms ForwardLoom.Corridor.exact_date
+#print axioms ForwardLoom.Corridor.exact_halt
+#print axioms ForwardLoom.Corridor.init
+#print axioms ForwardLoom.Corridor.finish
+#print axioms ForwardLoom.Corridor.advance_clock
+}

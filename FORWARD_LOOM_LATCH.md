@@ -15,6 +15,11 @@ actual step of the first mark. Extending the [original Loom](FORWARD_LOOM.md)
 to universal tables still needs physical qualification at arbitrarily
 many new commands.
 
+A [second installation](FORWARD_LOOM_CORRIDOR.md) on a paired input
+family links the exact time of the first mark to two continuously
+enabled detectors. It tests a spatial word and a single-cell time
+word. Both first appear at tick 47(q+1) for first marked step q.
+
 ## An indefinitely delayed collision
 
 Ray r at tick t is the cell at site r+t. For any n ≥ 0, place this
