@@ -54,18 +54,15 @@ class Program:
         return Row(self.tape+cone(x, 184, end)+"0", -66*self.turns, "10", stock58(end+1, 101))
 
 
-@lru_cache(maxsize=4)
-def _compile(index, device):
-    if not isinstance(index, int) or index < 0:
-        raise ValueError("expected a nonnegative instruction index")
-    t = PERIOD*index+5919
+def _prepare(x, floor, t, device):
+    """Compile the terminal device for a ray measurement at a known tick."""
     chunks = (t+12)//13
     slack = 13*chunks-t
     rounds = chunks+len(RECEIVER)
     span = rounds+len(device)+len(SEAL)+41
     # The known cone occupies 2*t sites, giving a zero-reach first
     # command. Extract the left inverse only. No mark is present here.
-    known = cone(source(), 184, 184+2*t)
+    known = cone(x, floor, floor+2*t)
     lead = ((t, 2*t, int(known[::-1], 2)),)+((1, 2, 0),)*slack
     tail = tuple((13, 19, q) for q in RECEIVER+device+SEAL)
     origin = -6*chunks+slack-t
@@ -77,10 +74,18 @@ def _compile(index, device):
             raise AssertionError("inverse changed the right input")
         tape = tape[:-2*t]
         if _clear(tape, turns, span):
-            return Program(index, tape, turns, rounds, len(device))
+            return tape, turns, rounds
         if delay >= 2048*span:
             raise AssertionError("uniform guard failed")
         delay = min(2*delay, 2048*span)
+
+
+@lru_cache(maxsize=4)
+def _compile(index, device):
+    if not isinstance(index, int) or index < 0:
+        raise ValueError("expected a nonnegative instruction index")
+    t = PERIOD*index+5919
+    return Program(index, *_prepare(source(), 184, t, device), len(device))
 
 
 def program(index=0, maps=()):

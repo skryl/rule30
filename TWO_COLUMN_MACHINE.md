@@ -10,6 +10,9 @@ the finite middle. [Path.reduce](Rule30/TwoColumnSeam.lean) shows why
 even finding a left boundary here would resolve the source halting
 problem.
 
+[All two-label machines](TWO_COLUMN_TWIN.md) admit an explicit
+sharp cutoff and a linear-width finite input for this construction.
+
 ## What goes into the row
 
 Fix M labels, an initial label q and a declared capacity B with

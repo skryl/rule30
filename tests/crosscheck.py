@@ -782,30 +782,26 @@ if lean.stdout.splitlines() != rows:
     raise AssertionError("stationary time-column compiler disagreement")
 print("Lean and Python agree on all 314 installed stationary detector input bits")
 
-# Each stage uses the same candidate order for both input pairs.
+# Include the complete installation code for the sharp two-label cutoff.
 import two_column_machine as column_machine
 column_program = r"""
-import Rule30.TwoColumnCost
-open Rule30 Rule30.Two Rule30.Two.Column Rule30.Two.Column.Path
+import Rule30.TwoColumnTwinRead
+open Rule30 Rule30.Two Rule30.Two.Column.Path
 def p : Ray.Table 1 := fun q => if q=0 then .decX 0 1 else .halt
 def line (x : Nat) :=
-  let s : Ray.State 1 := ⟨0,x,0⟩
-  let u := (List.range 3).flatMap fun h =>
-    (batch s.pc 2 h).map (trial p s) ++ [idle]
-  String.join ((u.flatMap fun a => (List.range 13).map a.bit).map fun b =>
-    if b then "1" else "0")
-#eval IO.println (String.intercalate "\n" ([0,1].map line))
+  String.join ((Twin.program p ⟨0,x,0⟩).map fun b => if b then "1" else "0")
+#eval IO.println (String.intercalate "\n" ([0,1,2,3].map line))
 """
 lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=column_program,
                       stdout=subprocess.PIPE, text=True)
 if lean.returncode:
     sys.exit(lean.stdout)
 program = (Instruction("decX", 0, 1), Instruction("halt"))
-traces = [column_machine.wire(column_machine.schedule(
-    program, GridState(0, x, 0), 3, 2)[0]) for x in (0, 1)]
+traces = [column_machine.wire(column_machine.pair_schedule(
+    program, GridState(0, x, 0))[0]) for x in range(4)]
 if lean.stdout.splitlines() != traces:
     raise AssertionError("stationary machine trial disagreement")
-print("Lean and Python agree on every tick of two stationary counter schedules")
+print("Lean and Python agree on every tick of four complete two-label schedules")
 
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial

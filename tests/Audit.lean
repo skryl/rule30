@@ -2130,6 +2130,67 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Socket.Transfer.install.run
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Socket.Transfer.Add.subtract
 }
+
+audit_batch {
+#print axioms Two.Column.Path.prepared
+#print axioms Two.Column.Path.installed
+#print axioms Two.Column.Path.launch_cut
+#print axioms Two.Column.Path.space
+#print axioms Two.Column.Path.Twin.delayed
+#print axioms Two.Column.Path.Twin.bound
+#print axioms Two.Column.Path.Twin.cutoff
+#print axioms Two.Column.Path.Twin.exact_delay
+#print axioms Two.Column.Path.Twin.sharp
+#print axioms Two.Column.Path.Twin.only
+#print axioms Two.Column.Path.Twin.both
+#print axioms Two.Column.Path.Twin.two
+#print axioms Two.Column.Path.Twin.total
+#print axioms Two.Column.Path.Twin.size
+#print axioms Two.Column.Path.Twin.start
+#print axioms Two.Column.Path.Twin.correct
+#print axioms Two.Column.Path.Twin.single
+#print axioms Two.Column.Path.Twin.linear
+#print axioms Two.Column.Path.Twin.late
+#print axioms Two.Column.Path.Twin.axisX
+#print axioms Two.Column.Path.Twin.axisY
+#print axioms Two.Column.Path.Twin.direct
+#print axioms Two.Column.Path.Twin.inject
+#print axioms Two.Column.Path.Twin.read
+#print axioms Two.Column.Path.Twin.value
+#print axioms Two.RelayRadix.read
+#print axioms Two.RelayRadix.exact
+#print axioms Two.RelayRadix.correct
+#print axioms Two.RelayRadix.round
+#print axioms Two.RelayRadix.oneSite
+#print axioms Two.RelayRadix.Active.reverse
+#print axioms Two.RelayRadix.Dual.later
+#print axioms Two.RelayRadix.Dual.amounts
+#print axioms Two.RelayRadix.switch
+#print axioms Two.RelayRadix.reverse
+#print axioms Two.Feedback.Five.Joint.arithmetic
+#print axioms Two.Feedback.Five.Joint.pulse
+#print axioms Two.Feedback.Five.Joint.alarm
+#print axioms Two.Feedback.Five.Joint.joint_zero
+#print axioms Two.Feedback.Five.Joint.branch
+#print axioms Two.Feedback.Five.Joint.changed_arithmetic
+#print axioms Two.Feedback.Five.Joint.shared
+#print axioms Two.Six.Valve.Scout.Sound.find
+#print axioms Two.Six.Valve.Scout.Found.taps
+#print axioms Two.Six.Valve.Scout.Found.agree
+#print axioms Two.Six.Valve.Scout.Ready.write
+#print axioms Two.Six.Valve.Scout.Reach.correct
+#print axioms Two.Six.Valve.Scout.equivalent
+#print axioms Two.Six.Valve.Scout.installed
+#print axioms Two.Six.Valve.Scout.single
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Joint.simulation
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Joint.correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Joint.late_return
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Joint.release
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Beacon.Armed.scan
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Beacon.VisitAt.stream
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Beacon.speed
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Beacon.rounds
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

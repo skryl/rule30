@@ -155,6 +155,11 @@ import Rule30.CompassGrowthCounterRatesInput
 import Rule30.TwoFiveZeroMachine
 import Rule30.TwoSixValvePipeResult
 import Rule30.DoubleTapeSocketAdd
+import Rule30.TwoColumnTwinRead
+import Rule30.DoubleRelayRadix
+import Rule30.TwoFiveJointMachine
+import Rule30.TwoSixValveScoutMarker
+import Rule30.CompassGrowthCounterRatesJointLate
 -- End noncyclic research
 
 import Rule30.Cascade

@@ -3,6 +3,7 @@
 A finite schedule is an exact prefix of a single infinite schedule.
 A row for the entire orbit is specified cellwise. A finite cut replaces
 later trials by idle pulses, even when there are more active trials.
+For two labels only, complete_pair has a proved sharp stopping rule.
 """
 from argparse import ArgumentParser
 from functools import lru_cache
@@ -63,8 +64,22 @@ def stages(program, state, size=None):
         raise ValueError("label or operand outside the declared range")
     h = 0
     while True:
-        jobs = layout(len(program), state.pc, size, h)
-        yield tuple(job.trial(program, state.x, state.y) for job in jobs)+(IDLE,)
+        if len(program) == 2 and h >= 2:
+            if h > size:
+                yield (IDLE,)
+            else:
+                # Twin.direct proves the two remaining paths and their order.
+                q, x, y = state
+                r = 1-q
+                halt = program[r].kind == "halt"
+                yield (Trial(True, program[q] == Instruction("decX", q, r),
+                             x == h-1, True, halt),
+                       Trial(True, program[q] == Instruction("decY", q, r),
+                             True, y == h-1, halt),
+                       IDLE)
+        else:
+            jobs = layout(len(program), state.pc, size, h)
+            yield tuple(job.trial(program, state.x, state.y) for job in jobs)+(IDLE,)
         h += 1
 
 
@@ -77,6 +92,21 @@ def schedule(program, state, n, size=None):
         trials.extend(block)
         ends.append(13*len(trials))
     return tuple(trials), tuple(ends)
+
+
+def pair_schedule(program, state, size=None):
+    """The entire non-idle part for two labels, including the last delimiter."""
+    if len(program) != 2:
+        raise ValueError("pair schedule requires two labels")
+    if size is None:
+        size = capacity(state)
+    return schedule(program, state, size+1, size)
+
+
+def complete_pair(program, state, size=None):
+    """Exact finite row for every two-label table, with no horizon argument."""
+    trials, _ = pair_schedule(program, state, size)
+    return prescribe(wire(trials))
 
 
 def cell(program, state, site, size=None):
@@ -93,11 +123,16 @@ def cell(program, state, site, size=None):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("x", type=int)
-    parser.add_argument("stages", type=int)
+    parser.add_argument("stages", type=int, nargs="?",
+                        help="stop after this many stages (default: exact two-label row)")
     parser.add_argument("--size", type=int)
     args = parser.parse_args()
     program = (Instruction("decX", 0, 1), Instruction("halt"))
-    trials, ends = schedule(program, State(0, args.x, 0), args.stages, args.size)
+    start = State(0, args.x, 0)
+    if args.stages is None:
+        trials, ends = pair_schedule(program, start, args.size)
+    else:
+        trials, ends = schedule(program, start, args.stages, args.size)
     r = replay(trials)
     assert r.column == wire(trials)+"1"*21
     print(f"{len(trials)} trials, {52*len(trials)+1} cells in the finite cut")

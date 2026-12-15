@@ -18,7 +18,10 @@ A halting source state may incur a finite reporting delay.
 `Two.Realizes` for every table with a single eleven-site word checked
 on every tick. Each input cell is computable and the row has fixed
 periodic tails. A boundary of even one such row would decide halting
-for its entire size class. An effective finite encoder remains open.
+for its entire size class. An effective finite encoder remains open
+in general. [For all two-label tables](TWO_COLUMN_TWIN.md), the exact
+shared cutoff is known and the patch has 156B+313 sites at operand
+capacity B ≥ 2.
 
 ## Unbounded halting on a moving ray
 
@@ -58,6 +61,22 @@ execution. On a two-label, two-step example they reduce the command
 count from 27,801,648,795 to 11,341. [Sparse command sites](TWO_FEEDBACK_SERIAL.md)
 also allow one orbit to answer every horizon for any input. The latter
 requires an infinite input-dependent left tape and a moving sampler.
+
+## Arithmetic and feedback on one orbit
+
+* [A live joint zero](TWO_FIVE_JOINT.md) conditionally decrements
+  an arbitrary-width base-four register from a geometric marker.
+  The resulting borrow reaches a stationary detector.
+* [A mutable low digit](DOUBLE_RELAY_RADIX.md) steers the next
+  transfer and changes the later counter values. A single initial
+  cell can change the final outcome.
+* [An infinite growth phase](COMPASS_GROWTH_COUNTER_JOINT.md)
+  repeatedly triples the balance. Its unedited continuation stays
+  silent. One physical selector controls release at arbitrarily
+  late returns under intervention.
+* [Online tap discovery](TWO_SIX_VALVE_SCOUT.md) removes precomputed
+  addresses for the general base-six reader. That reader still uses
+  growing external storage and probes.
 
 ## A smaller physical target
 

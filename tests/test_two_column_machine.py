@@ -3,8 +3,8 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from double_live_grid import Instruction as I, State
-from two_column import prescribe, replay, wire
-from two_column_machine import capacity, cell, layout, schedule
+from two_column import IDLE, prescribe, replay, wire
+from two_column_machine import capacity, cell, complete_pair, layout, pair_schedule, schedule
 from two_reach_pool import catalog
 
 COUNTDOWN = I("decX", 0, 1), I("halt")
@@ -16,7 +16,7 @@ class StationaryMachine(TestCase):
         for p in product(catalog(2), repeat=2):
             for pc, x, y in product(range(2), repeat=3):
                 s = State(pc, x, y)
-                u, ends = schedule(p, s, 3, 2)
+                u, ends = pair_schedule(p, s)
                 self.assertEqual(ends, (26, 117, 156))
                 trace = replay(u)
                 self.assertEqual(trace.column, wire(u)+"1"*21)
@@ -24,6 +24,49 @@ class StationaryMachine(TestCase):
                 for end in ends:
                     self.assertEqual(any(t < end for t in trace.hits), p[s.pc].kind == "halt")
                     s = s.step(p)
+
+    def test_closed_schedule(self):
+        # Compare the late path formulas with the original independent sieve.
+        for q, b in product(range(2), (1, 2, 5)):
+            for op in catalog(2):
+                p = [I("halt"), I("halt")]
+                p[q] = op
+                for x in range(b):
+                    s = State(q, x, b-x-1)
+                    u, ends = pair_schedule(p, s, b)
+                    self.assertEqual(len(ends), b+1)
+                    expected = []
+                    for h in range(b+1):
+                        expected.extend(job.trial(p, s.x, s.y) for job in layout(2, q, b, h))
+                        expected.append(IDLE)
+                    self.assertEqual(u, tuple(expected))
+                    self.assertEqual(schedule(p, s, b+4, b)[0], u+(IDLE,)*3)
+
+    def test_firing_date(self):
+        for q, k, axis in product((0, 1), (1, 4, 9), ("X", "Y")):
+            r = 1-q
+            p = [I("halt"), I("halt")]
+            p[q] = I("dec"+axis, q, r)
+            for b in (k+1, 2*k+1):
+                u, _ = pair_schedule(p, State(q, k, k), b)
+                self.assertEqual(replay(u).hits, (39*k+(79 if axis == "X" else 92),))
+
+    def test_complete_pair(self):
+        with patch.object(State, "step", side_effect=AssertionError("source executed")):
+            for n in (0, 1, 2, 3, 7, 16, 31):
+                s = State(0, n, 0)
+                b = capacity(s)
+                u, ends = pair_schedule(COUNTDOWN, s)
+                self.assertEqual(len(u), 3*b+6)
+                self.assertEqual(ends[-1], 39*b+78)
+                row = complete_pair(COUNTDOWN, s)
+                self.assertEqual((row.left, row.right), ("01", "0"))
+                self.assertEqual(len(row.data), 156*b+313)
+                self.assertEqual(row, prescribe(wire(u)))
+                (hit,) = replay(u).hits
+                self.assertTrue(ends[n] <= hit < ends[n+1])
+        with self.assertRaises(ValueError):
+            complete_pair(COUNTDOWN+(I("halt"),), State(0, 0, 0))
 
     def test_one_column_for_all_depths(self):
         s = State(0, 5, 0)
