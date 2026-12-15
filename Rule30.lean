@@ -235,6 +235,12 @@ import Rule30.TwoSixValveSquareResponse
 import Rule30.TwoExpandSignalHalt
 import Rule30.TwoExpandSignalCause
 import Rule30.DoubleTapeThreePatch
+import Rule30.DoubleTapeThreeSync
+import Rule30.TwoSixValveArchiveLoopResult
+import Rule30.DoubleTapeStationTap
+import Rule30.DoubleRelayBalanceResult
+import Rule30.TwoReachMarker
+import Rule30.CompassGrowthCounterRaceStoreCrop
 -- End noncyclic research
 
 import Rule30.Cascade

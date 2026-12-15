@@ -38,6 +38,9 @@ encoder supplies overlapping prefixes of the initial operand.
 [A finite reader](COMPASS_GROWTH_COUNTER_RACE_READER.md) follows every
 instruction before the verdict from four stationary sites. The reader
 keeps only a label and a countdown.
+[Reading the quotient from earlier writes](COMPASS_GROWTH_COUNTER_RACE_STORE.md)
+removes every X-zero probe while preserving the stationary alarm.
+This version searches a finite suffix of unbounded length.
 
 ## Unbounded halting at a fixed site
 
@@ -119,6 +122,11 @@ actual threshold flags. Editing one of them can change either the
 stationary halt signal or the arrival time at a further arithmetic
 program, depending on the selected ending.
 
+[Two independent marks](TWO_REACH_MARKER.md) implement first-zero and
+last-zero comparisons. In a continuing sequence the previous reply
+selects which comparison to perform on the next pair. The start of
+each job is fixed by its supplied width.
+
 ## Arithmetic and feedback on one orbit
 
 * [Two instructions per round](TWO_REACH_PAIR.md) carry the actual
@@ -130,6 +138,9 @@ program, depending on the selected ending.
 * [A transfer with independent inputs](DOUBLE_RELAY_CONTACT.md) lets
   the X test control a reloading Y adder. A fixed six-site detector
   reports at 512X+2. The terminal registers are 0 and X+Y.
+* [A five-label comparison](DOUBLE_RELAY_BALANCE.md) reuses both low
+  digits in repeated subtraction. The fixed word 00101 reports X ≠ Y.
+  Editing either just-written digit can break the silence on equal inputs.
 * [A repeating conditional loop](DOUBLE_RELAY_JOINT.md) reuses both
   written digits on the next command. It accepts X in {0,1} and any
   natural Y. A one-cell change at either write can persist forever.
@@ -245,6 +256,10 @@ or halts.
 [A different digit code](TWO_SIX_VALVE_DUAL.md) puts both register
 predicates on separate physical sites after every instruction. Only
 one sample is needed per decision. Timing and sequencing remain external.
+[A transfer between two taps](TWO_SIX_VALVE_ARCHIVE.md) copies a live
+Y predicate into the next X test. A fixed sequence of equality checks
+turns a two-step halt into a countdown of arbitrary length. The timing
+and comparison protocol is external.
 [A one-tick warning](TWO_SIX_VALVE_DUAL_PULSE.md) lets an observer
 reverse a decision while preserving the time of its first acceptance.
 [A two-sweep encoding](TWO_SIX_VALVE_SQUARE.md) restores a legal
@@ -295,6 +310,8 @@ reversed at the actual handoff.
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
+| [Three-state detector](DOUBLE_TAPE_THREE_SYNC.md) | One fixed pattern reports the selected state at 3232-tick instruction boundaries and nowhere else. | An infinite program needs a supplied sequence of ternary maps. |
+| [Stationary arithmetic alarm](DOUBLE_TAPE_STATION.md) | A geometric test and a carry chain can start an alarm every 606 ticks, or leave it silent forever. | The terminal signal is retained. Further arithmetic needs a new interface. |
 | [Stationary three-state control](DOUBLE_TAPE_THREE.md) | Two stationary state bits and two control bits support all 27 maps and 162 single-pin branches. | The future instruction stream and pins are supplied externally. |
 | [Recurrent alarm](DOUBLE_TAPE_RECEIVER.md) | One fixed site sampled every 11 ticks can trigger an all-time four-cell detector after arbitrarily many failed samples. | The source of a repeated arbitrary-program halt signal remains open. |
 | [Counter race](COMPASS_GROWTH_COUNTER_SEAL.md) | A fixed detector distinguishes X > Y after a simultaneous countdown. | The program and the observed test are specific to the comparison. |
