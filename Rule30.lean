@@ -432,3 +432,4 @@ import Rule30.WatchHeadChipValue
 import Rule30.ForwardRhythm
 import Rule30.CompassBellTrio
 import Rule30.MotorLanding
+import Rule30.WatchHeadGaugeBits
