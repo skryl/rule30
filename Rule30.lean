@@ -427,3 +427,4 @@ import Rule30.CompassTrestleAlarm
 import Rule30.MotorSearch
 import Rule30.ForwardSolo
 import Rule30.Quad.GliderLampSignal
+import Rule30.CompassTridentAlarm
