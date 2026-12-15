@@ -37,7 +37,18 @@ after the full proof succeeds.
 
 ## Current experiments
 
-**Latest Queue return.** [Lane](WATCH_HEAD_CANAL_LANE.md) sends
+**Current leading case.** [Growth](WATCH_HEAD_CANAL_LANE_GROWTH.md)
+has four two-bit inputs with both original letters on actual taps.
+The second address depends on the first letter. On `10` a generated
+one writes the marked child. On `00` the source empties. On `01` and
+`11` it grows forever and never marks. The fixed pair reports only
+on `10`. Five one-cell interventions on separate positive copies
+each prevent every future report. The two growing cases enter a lock
+before their first long write completes. The positive launch still
+uses one prepared time. Find multiple positive times controlled by
+generated letters without losing the growing negative cases.
+
+**Earlier Queue return.** [Lane](WATCH_HEAD_CANAL_LANE.md) sends
 a second-generation mark to the fixed pair at sites 0 and 1. The
 [complete replay](WATCH_HEAD_CANAL_LANE_FULL.md) first finds 01
 at tick 8297001 on `10`. Lean proves perpetual silence on `00` and
@@ -68,7 +79,7 @@ derive new candidate times from generated letters in the orbit.
 
 | Track | What to build on | Next test |
 | --- | --- | --- |
-| Queue Sentry | [Seed](WATCH_HEAD_CANAL_DOCK_SEED.md) gives two generations at one alarm and a false positive on `000`. [Frontier](WATCH_HEAD_CANAL_FRONTIER.md) proves the sharp 41-site propagation limit. | Seek a qualified launch after repeated trials and a long westward return. |
+| Queue Sentry | [Seed](WATCH_HEAD_CANAL_DOCK_SEED.md) gives two generations at one alarm and a false positive on `000`. [Frontier](WATCH_HEAD_CANAL_FRONTIER.md) proves the sharp 41-site propagation limit. | Extend [Growth](WATCH_HEAD_CANAL_LANE_GROWTH.md) to multiple positive times. |
 | Queue Flare | [Retry](COMPASS_QUEUE_FLARE_RETRY.md) uses one phase twice. Its [moving tags](COMPASS_QUEUE_FLARE_RETRY_TAGS.md) survive the causal test that the stationary detector fails. | Obtain permanent suppression on the stationary detector after a generated-head edit. |
 | Bell Crest | [Loom](COMPASS_BELL_CREST_LOOM.md) uses fixed positions and times at any specified dimensions. One edit redirects a report to a later genuine marked command. | Make one result change a subsequent test on the unedited row. |
 | Bell Aperture | [Spring](COMPASS_BELL_SEVEN_SPRING.md) runs a periodic supply of [Twist](COMPASS_BELL_SEVEN_TWIST.md) commands indefinitely. The generated probes move. | Couple recurrent commands to generated inputs and a stationary decision. |
