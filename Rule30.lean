@@ -597,3 +597,4 @@ import Rule30.ForwardLoomStrideHistory
 import Rule30.CompassBellApertureSevenCircuitPhases
 import Rule30.WatchHeadCanalSyncEdit
 import Rule30.CompassBellCrestGridPaceRegular
+import Rule30.ForwardLoomHistoryStrip
