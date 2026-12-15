@@ -589,3 +589,6 @@ import Rule30.CompassBellCrestSplitEncoding
 import Rule30.CompassQueueFlareLateRoute
 import Rule30.ForwardLoomAgeLayout
 import Rule30.CompassBellApertureSevenCircuitSource
+import Rule30.HiddenTileRegisterDiagnostic
+import Rule30.WatchHeadCanalGridWindow
+import Rule30.CompassQueueFlareLateResume
