@@ -69,6 +69,22 @@ def _transition(prefix, port, flip):
     return count, (row >> 384) & 8191, tuple(a), tuple(b)
 
 
+def intervention(code):
+    """Locate the one-cell edit using the physical port before the last two gates.
+
+    The code must come from commands(). Only the prefix is replayed. An
+    incoming one permits changing F to S immediately. Otherwise the next
+    gate receives a one. The index addresses a handoff, as in replay().
+    """
+    j = code.index("H") - 3
+    if j < 0 or code[j:j+3] not in ("FFF", "SFF"):
+        raise ValueError("expected an installed decision strip")
+    port = 87
+    for i in range(j):
+        _, port, _, _ = _transition(code[i:i+3], port, False)
+    return j if code[j] == "F" and port & 1 else j + 1
+
+
 def replay(code, edit=None):
     """Sample both words at every command tick, then three latch phases."""
     if edit is not None and (not 0 <= edit < len(code) or code[edit] != "F"):

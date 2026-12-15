@@ -220,7 +220,8 @@ identifies the next label, both registers and the exponent of five.
 A live exit bit returns at a common time for both branches.
 [A second stationary word](TWO_EXPAND_SIGNAL_HALT.md) uses that bit
 to report whether the next label halts. The two words are checked on
-one orbit for all time.
+one orbit for all time. Where exactly one exit halts, a one-cell
+edit changes the data date and reverses the halt signal.
 
 [Four arithmetic instructions suffice](TWO_QUOTIENT.md). Encoding the
 two counters in the exponents of 2 and 3 gives a single positive
@@ -294,6 +295,7 @@ reversed at the actual handoff.
 
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
+| [Stationary three-state control](DOUBLE_TAPE_THREE.md) | Two stationary state bits and two control bits support all 27 maps and 162 single-pin branches. | The future instruction stream and pins are supplied externally. |
 | [Recurrent alarm](DOUBLE_TAPE_RECEIVER.md) | One fixed site sampled every 11 ticks can trigger an all-time four-cell detector after arbitrarily many failed samples. | The source of a repeated arbitrary-program halt signal remains open. |
 | [Counter race](COMPASS_GROWTH_COUNTER_SEAL.md) | A fixed detector distinguishes X > Y after a simultaneous countdown. | The program and the observed test are specific to the comparison. |
 | [Stored arithmetic](TWO_SIX_VALVE_ALU.md) | All five modes and both zero tests use physical Rule 30 samples on one orbit. | The external observer schedules their reads and writes. |

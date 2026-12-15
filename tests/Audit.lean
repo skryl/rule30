@@ -3307,6 +3307,62 @@ audit_batch {
 #print axioms Two.Expand.Signal.Stop.accepts
 #print axioms Two.Expand.Signal.Stop.order
 }
+
+audit_batch {
+#print axioms Two.Expand.Signal.Stop.strip_live
+#print axioms Two.Expand.Signal.Stop.before
+#print axioms Two.Expand.Signal.Stop.suffix_time
+#print axioms Two.Expand.Signal.Stop.suffix_bit
+#print axioms Two.Expand.Signal.Stop.suffix_date
+#print axioms Two.Expand.Signal.Stop.exchange
+#print axioms Two.Expand.Signal.Stop.displaced
+#print axioms Two.Expand.Signal.Stop.fork
+#print axioms Two.Expand.Signal.Stop.different
+#print axioms Two.Expand.Signal.Stop.other_truth
+#print axioms Two.Expand.Signal.Stop.shifted
+#print axioms Two.Expand.Signal.Stop.inside_dates
+#print axioms Two.Expand.Signal.Stop.coupling
+#print axioms Two.Expand.Signal.Stop.coupled_exits
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Mode.readout
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Mode.copy
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.emerge
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.seed_ready
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.seed_blank
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Drive.first
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Drive.arrive
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Drive.next
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Drive.border
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.switched
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.pivotal
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.tape.supply
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Mode.select
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.input.live
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.input.finite
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.input.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Live.next
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Live.advance
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.input.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Live.periodic
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.compiled
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.compile.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.controller
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.periodic
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Branch.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Branch.split
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.program.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.branch
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.probe
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.intervention
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Drive.control
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Live.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Mode.window
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Patch.complete
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Patch.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Patch.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Patch.tables
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Patch.branches
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

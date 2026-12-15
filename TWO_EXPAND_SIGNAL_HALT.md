@@ -18,7 +18,7 @@ no autonomous installation of the next counter update.
 ## Reproduce
 
 ```sh
-lake build Rule30.TwoExpandSignalHalt
+lake build Rule30.TwoExpandSignalCause
 python -m unittest tests.test_two_expand_signal_halt
 python two_expand_signal_halt.py 0 0
 python two_expand_signal_halt.py 1 0
@@ -81,3 +81,29 @@ the two all-time detector specifications and their strict order
 on the same installed row. The Python tests exercise all four
 tests with direct light cones, compare the cached command replay,
 and show examples where one changed cell affects both signals.
+
+## One cell controls both reports
+
+[Coupling](Rule30/TwoExpandSignalCause.lean) now specifies both
+readings **at every tick**, also for a diagnostic intervention.
+Just before the first of the two possible data dates, a single
+high cell at site −3 is set low. There are two candidate times,
+354 or 177 ticks before that date. At the earlier time use a
+physical F gate if the incoming port at site 1 is high. Otherwise
+wait one gate. [The two cases](Rule30/TwoExpandSignalRedirect.lean)
+ensure that a high port meets F. The edit replaces F by S on the
+actual row and changes no remaining command.
+
+* The record moves to the other scheduled date. Both dates fall
+  strictly after the intervention and strictly before the final test.
+* The new halt signal describes the opposite exit. If exactly one
+  exit halts, the answer reverses. The test deadline is unchanged.
+* When both exits agree about halting the record still moves, and
+  the halt detector has exactly its original history.
+
+The theorem `coupled_exits` includes the entire unedited prefix.
+The helper `intervention(code)` returns a command index for
+`replay`. Multiplying that index by 177 gives its tick for `raw`.
+The intervention demonstrates physical dependence. It can force an
+impossible exit such as a successful decrement of zero, in which
+case the alternate date need not encode any legal successor.

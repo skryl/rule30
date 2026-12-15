@@ -233,6 +233,8 @@ import Rule30.CompassGrowthCounterRaceReaderRank
 import Rule30.DoubleRelayContactResult
 import Rule30.TwoSixValveSquareResponse
 import Rule30.TwoExpandSignalHalt
+import Rule30.TwoExpandSignalCause
+import Rule30.DoubleTapeThreePatch
 -- End noncyclic research
 
 import Rule30.Cascade

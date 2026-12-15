@@ -2,7 +2,7 @@ import unittest
 from itertools import product
 
 from two_expand_signal import window
-from two_expand_signal_halt import BELL, SWITCH, Instruction, State, commands, raw, read, replay
+from two_expand_signal_halt import BELL, SWITCH, Instruction, State, commands, intervention, raw, read, replay
 
 
 class TwoWindows(unittest.TestCase):
@@ -29,13 +29,26 @@ class TwoWindows(unittest.TestCase):
                 self.assertEqual(read(3, actual.messages[0]), (s.step(program), 1))
                 self.assertLess(actual.messages[0], actual.deadline)
                 hit = yes if x or y else no
-                self.assertEqual(actual.halts, tuple(actual.deadline + 17*j for j in range(3)) if hit else ())
+                rings = tuple(actual.deadline + 17*j for j in range(3))
+                self.assertEqual(actual.halts, rings if hit else ())
+                edit = intervention(code)
+                t = 177*edit
+                altered = replay(code, edit)
+                self.assertEqual(actual.deadline, altered.deadline)
+                self.assertEqual(len(altered.messages), 1)
+                self.assertNotEqual(actual.messages, altered.messages)
+                self.assertIn(min(*actual.messages, *altered.messages)-t, (177, 354))
+                self.assertEqual(altered.halts, rings if (no if x or y else yes) else ())
 
     def test_unconditional(self):
         for op in ("halt", "incX", "incY"):
             program = (Instruction(op, 1), Instruction("incY"))
             s = State(0, 1, 0)
-            actual = replay(commands(program, s))
+            code = commands(program, s)
+            actual = replay(code)
+            altered = replay(code, intervention(code))
+            self.assertEqual(actual.halts, altered.halts)
+            self.assertNotEqual(actual.messages, altered.messages)
             self.assertEqual(read(2, actual.messages[0]), (s.step(program), 0))
             self.assertEqual(bool(actual.halts), op == "halt")
 
@@ -44,7 +57,8 @@ class TwoWindows(unittest.TestCase):
             p = (Instruction("decX", 1, 2), Instruction("incY"), Instruction("halt"))
             code = commands(p, State(0, x, 0))
             original = replay(code)
-            altered = replay(code, code.index("H") - (3 if x else 2))
+            self.assertEqual(intervention(code), code.index("H") - (3 if x else 2))
+            altered = replay(code, intervention(code))
             self.assertNotEqual(original.messages, altered.messages)
             self.assertNotEqual(bool(original.halts), bool(altered.halts))
             self.assertEqual(original.deadline, altered.deadline)
