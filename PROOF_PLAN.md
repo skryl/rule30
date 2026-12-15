@@ -114,6 +114,12 @@ later comparison. The number of comparisons is fixed. All
 operand sites. A moving register carries one input and the result
 through an arbitrary preset number of turns before release.
 
+[Reflect](COMPASS_BELL_REFLECT.md) generalizes a single record to
+arbitrary sequences of data and separators. Its signed rank halves
+at each successful return. A two-cell detector handles the resulting
+nonregular language with two lengths prepared before the run.
+Different queues can still have the same pair of lengths.
+
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
 of zeros followed by a single bit. When the number t of leading zeros
@@ -182,6 +188,12 @@ the input and elapsed time from the full row. Two finite-state
 passes over the input suffice to prepare the needed pairs for
 this table. Find a way to generate those pairs during execution
 for a universal program.
+
+[Growth](COMPASS_BELL_CREST_GROWTH.md) extends the same detectors to
+an infinite family of tables. On silent runs a repeated triple can
+grow by any fixed number of copies every three commands. One changed
+input bit can lead to an arbitrarily late generated mark. The growth
+is repetitive. Seek independent data in the returning symbols.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly
