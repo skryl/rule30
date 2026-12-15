@@ -89,18 +89,44 @@ private theorem right_step (x : Row) (i : Int) (t : Nat) :
     have := bit_le (!run x (t+1) (i+1))
     cases run x (t+1) i <;> simp <;> omega
 
+theorem change_parity (x : Row) (i : Int) (n : Nat) :
+    changes x i n % 2 = (x i ^^ run x n i).toNat := by
+  induction n with
+  | zero =>
+    simp [changes, tally, run]
+  | succ n ih =>
+    rw [changes_next, Nat.add_mod, ih, change]
+    cases x i <;> cases run x n i <;> cases run x (n+1) i <;> decide
+
+/-- An odd number of changes starts and ends in different runs, so
+either the initial budget is at most five or at least four units remain. -/
+def rightMax (m : Nat) := 5*m + if m%2=0 then 9 else 5
+
+theorem right_parity (x : Row) (i : Int) (n : Nat) :
+    changes x (i+1) n ≤ rightMax (changes x i n) := by
+  have pay : changes x (i+1) n + budget x i n ≤ 5 * changes x i n + budget x i 0 := by
+    induction n with
+    | zero => simp [changes, tally]
+    | succ n ih =>
+      have := right_step x i n
+      rw [changes_next, changes_next]
+      omega
+  have start : budget x i 0 ≤ if x i then 9 else 5 := by
+    simp only [budget, age, run]
+    cases x i <;> cases x (i+1) <;> decide
+  have finish : (if run x n i then 0 else 4) ≤ budget x i n := by
+    rw [budget]
+    split <;> omega
+  rw [rightMax, change_parity]
+  cases a : x i <;> cases b : run x n i <;>
+    rw [a] at start <;> rw [b] at finish <;> simp at start finish ⊢ <;> omega
+
 /-- Variation propagates to the right, uniformly over the unknown exterior. -/
 theorem right (x : Row) (i : Int) (n : Nat) :
     changes x (i+1) n ≤ 5 * changes x i n + 9 := by
-  suffices changes x (i+1) n + budget x i n ≤ 5 * changes x i n + 9 by omega
-  induction n with
-  | zero =>
-    simp only [changes, tally, budget, age]
-    cases run x 0 i <;> cases run x 0 (i+1) <;> decide
-  | succ n ih =>
-    have := right_step x i n
-    rw [changes_next, changes_next]
-    omega
+  apply Nat.le_trans (right_parity x i n)
+  rw [rightMax]
+  split <;> omega
 
 /-! The left neighbor. An input OR can fall only if the center falls.
 The extra term counts a high OR while the center is low. -/
