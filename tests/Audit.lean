@@ -54957,3 +54957,82 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Meter.Stored.set
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Meter.Ready.controls
 }
+
+audit_batch {
+#print axioms ForwardLoom.Probe.course_length
+#print axioms ForwardLoom.Probe.route_length
+#print axioms ForwardLoom.Probe.advance
+#print axioms ForwardLoom.Probe.first
+#print axioms ForwardLoom.Probe.next
+#print axioms ForwardLoom.Probe.follows
+#print axioms ForwardLoom.Probe.aligned
+#print axioms ForwardLoom.Probe.clears
+#print axioms ForwardLoom.Probe.high
+#print axioms ForwardLoom.Probe.Blank.prepend
+#print axioms ForwardLoom.Probe.quiet
+#print axioms ForwardLoom.Probe.skip
+#print axioms ForwardLoom.Probe.stays
+#print axioms ForwardLoom.Probe.always
+#print axioms ForwardLoom.Probe.physical
+#print axioms ForwardLoom.Probe.common_until
+#print axioms ForwardLoom.Probe.Split.common
+#print axioms ForwardLoom.Probe.Split.fork
+#print axioms ForwardLoom.Probe.transfer
+#print axioms ForwardLoom.Probe.crossing
+#print axioms ForwardLoom.Probe.diagonal
+#print axioms ForwardLoom.Probe.Split.at_stop
+#print axioms ForwardLoom.Probe.intact
+#print axioms ForwardLoom.Probe.Split.minimum
+#print axioms ForwardLoom.Probe.Split.signal
+#print axioms ForwardLoom.Probe.settles
+#print axioms ForwardLoom.Probe.Fixed.more
+#print axioms ForwardLoom.Probe.Fixed.prepend
+#print axioms ForwardLoom.Probe.fixed
+#print axioms ForwardLoom.Probe.wall_read
+#print axioms ForwardLoom.Probe.encoded
+#print axioms ForwardLoom.Probe.first_change
+#print axioms ForwardLoom.Probe.hidden
+#print axioms ForwardLoom.Probe.physical_iff
+#print axioms ForwardLoom.Probe.optimal
+#print axioms ForwardLoom.Probe.depart
+#print axioms ForwardLoom.Probe.shut
+#print axioms ForwardLoom.Probe.quiet_side
+#print axioms ForwardLoom.Probe.loud_side
+#print axioms ForwardLoom.Probe.Split.robust
+#print axioms ForwardLoom.Probe.zero
+#print axioms ForwardLoom.Probe.front
+#print axioms ForwardLoom.Probe.pin
+#print axioms ForwardLoom.Probe.address_tail
+#print axioms ForwardLoom.Probe.isolated
+#print axioms ForwardLoom.Probe.saved
+}
+
+audit_batch {
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.unmodified
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.upper
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.output
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.latched
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.transit
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.signal
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.isolated
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.through
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.fire
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.pulse
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.permanent
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.west
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.continueFrame
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.tripFrame
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.prior
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.forever
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.intact
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.report
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.firstBreak
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.observe
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.start
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.stepAt
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.retain
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.reads
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.clock
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.launch
+#print axioms Quick.Stop.Free.Port.Cadence.Memory.tested
+}

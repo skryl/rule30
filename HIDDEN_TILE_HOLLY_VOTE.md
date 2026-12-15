@@ -1,5 +1,7 @@
 # Correcting repeated write errors in a running Rule 30 machine
 
+[Invert with a faulty write](https://rule30.computer/#circuits?demo=growth&mode=vote&t=136514) · [Break the code](https://rule30.computer/#circuits?demo=growth&mode=vote&word=1%2FHHH%2F110&t=206051) · [Nine instructions](https://rule30.computer/#circuits?demo=growth&mode=vote&word=1%2FXHHX01XHH%2F100100100&t=625833)
+
 **A bit can change on every instruction and still survive a bad write
 in every three consecutive writes.** The output is one physical cell.
 A controller can hold the bit, invert it, set it to one or clear it.

@@ -1319,3 +1319,5 @@ import Rule30.HiddenTileHollySpanOrbit
 import Rule30.CompassBellApertureSevenSoundPortClashCausal
 import Rule30.HiddenTileHollySpanEdit
 import Rule30.WatchHeadCanalMeterResult
+import Rule30.ForwardLoomProbeStore
+import Rule30.QuickStopCadenceMemoryLoss

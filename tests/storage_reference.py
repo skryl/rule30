@@ -136,6 +136,22 @@ def expected(mode, word, state):
         if word.startswith("LIVE"):
             return install(SEED)
         return encode(word)
+    if mode == "vote":
+        from hidden_tile_holly_vote import packet, tables, tape as vote_tape
+        bit, code, *_ = word.split("/")
+        west = vote_tape(tables(code), "auto")
+        return Row(west+packet(int(bit)*7 ^ 4), -len(west))
+    if mode == "cadence":
+        from quick_stop_cadence import seed as fitted
+        from quick_stop_cadence_inputs import seed as independent
+        from quick_stop import PRELUDE, TAIL
+        w = word.split("/")[0].replace("-", "")
+        bits = independent(w) if len(w) == 4 else fitted(w)
+        return Row(PRELUDE[::-1]+f"{bits:056b}"[::-1], -4, TAIL)
+    if mode == "exchange":
+        from quick_stop import PRELUDE, TAIL
+        from quick_stop_tripwire_exchange import SEED as exchange
+        return Row(PRELUDE[::-1]+f"{exchange:080b}"[::-1], -4, TAIL)
     if mode == "repetition":
         from watch_head_canal_repetition import install as repeated
         parts = word.split("/")
@@ -1117,6 +1133,16 @@ for trace in json.load(sys.stdin):
     if mode == "wheel" and "/" in word:
         from forward_loom_wheel_run import ADMIT, PERIOD, PIN
         changes = [(ADMIT+PERIOD*(int(word[-1])-1), PIN)]
+    if mode == "cadence" and word.endswith("/X"):
+        changes = [(30, 30)]
+    if mode == "vote" and word.count("/") == 2:
+        from hidden_tile_holly_vote import PERIOD, ADMIT, PIN
+        changes = [(PERIOD*j+ADMIT, PIN) for j, c in enumerate(word.split("/")[2]) if c == "1"]
+    if mode == "exchange":
+        from quick_stop_tripwire import DATA
+        changes = [(154, x) for x, a, b in zip(DATA, word[:3], "100", strict=True) if a != b]
+        if "/" in word and int(word[-1]) != int(word[1:3] == "00"):
+            changes.extend((770, x) for x in (29, 30, 31))
     if mode == "tripwire":
         from quick_stop_tripwire import DATA
         changes = [(154, x) for x, a, b in zip(DATA, word[:3], "100", strict=True) if a != b]

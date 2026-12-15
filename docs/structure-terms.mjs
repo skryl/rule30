@@ -94,6 +94,14 @@ entry("Stop packet","tripwire",904,span(28,4),
   "In a separate test, inserting this word forces a stop at any of 22 phases on a continuing lap. Here the extra high arrives at 978.",
   "QUICK_STOP_TRIPWIRE_PULSE","asynchronous Tripwire arrival phase free stop word release");
 
+entry("Packet exchange","exchange",770,span(28,4),
+  "A control packet delivered by a moving queue to a stationary queue that can still keep looping.",
+  "Compare 100 and 101. At tick 770 only the last three sites here differ. Exchange them to swap the alarm times.",
+  "QUICK_STOP_TRIPWIRE_EXCHANGE","moving sender packet transfer delivery stop command 0101");
+entry("Early copy","vote",66977,[1188],
+  "A second occurrence of the result at a different cell before the vulnerable write.",
+  "Site 1188 gives zero for the first inversion. It is already visible ten ticks before the write at 1184.",
+  "HIDDEN_TILE_HOLLY_VOTE","prediction early output tap corrected error noise");
 topic="time";
 entry("Oscillator","qreturn:3/0",52,[0],
   "A fixed site or region whose pattern repeats in time. A clock uses that repetition as its reference.",
@@ -137,6 +145,10 @@ entry("Thirteen-tick comparison","repetition:110",389,[0],
   "This cell was high at tick 376. It is low now. The first mismatch is the same even with one bad input copy.",
   "WATCH_HEAD_CANAL_REPETITION","heartbeat oscillator mismatch corrected signal noise error clock",39);
 
+entry("Cadence","cadence",30,[3,30],
+  "One stationary oscillator whose phase identifies which of two nearby head sites is active.",
+  "A high at site 3 selects site 30. Here the head is high too. A 27-tick wait has ended and the next wait is 17 ticks.",
+  "QUICK_STOP_CADENCE","synchronized read timing 27 17 head alternation clock");
 topic="memory";
 entry("Register","print",8,[-5,0],
   "A small set of cells whose values represent the working state of a program.",
@@ -208,6 +220,14 @@ entry("Two pending pairs","pairfeed",88,[36,34],
   "The flags read 11. Compare the 10 and 01 controls. They finish together but these sites still tell them apart.",
   "QUICK_STOP_PAIR_FEED","simultaneous storage Tandem queue FIFO write pair");
 
+entry("Toggle","vote",66987,[1184],
+  "A three-bit queue whose next admission can depend on all three stored bits.",
+  "The first write here inverts a one. In this diagnostic copy a fault flips the zero just after this tick.",
+  "HIDDEN_TILE_HOLLY_TOGGLE","admission write fault shift register feedback fifo");
+entry("Rolling history","vote",69537,[4,6,7],
+  "Three slots storing readings made on different turns. Earlier values survive long enough to check each new result.",
+  "Invert the first site. Raw 011 means all three slots contain ones. Two came from before the inversion and one was damaged.",
+  "HIDDEN_TILE_HOLLY_VOTE","sliding window redundancy noise resistant prediction");
 topic="queue";
 entry("Queue","loopback",22,[22,23],
   "First-in, first-out storage. A read removes a symbol from the front, and a write adds symbols at the back.",
@@ -312,6 +332,14 @@ entry("Pair Feed","pairfeed",44,[30,34],
   "The first pair is now present. At 88 both generated pairs are waiting. After 110 they pass through the head in order.",
   "QUICK_STOP_PAIR_FEED","Tandem queue enqueue append independently writable bits FIFO");
 
+entry("Two-site head","cadence",3,[3,31],
+  "A queue head that returns alternately to two absolute addresses.",
+  "At tick 3 the clock is low and site 31 reads the first zero. Site 30 takes the next contact on tick 30.",
+  "QUICK_STOP_CADENCE","stationary cycling stationary head clocked queue");
+entry("Recurring pair","cadence:0100",91,[3,31],
+  "An appended 01 that returns to the head. On the next high contact the one generates its replacement.",
+  "Site 31 reads the first generated zero. Try 0101 to keep two such pairs in circulation indefinitely.",
+  "QUICK_STOP_CADENCE_INPUTS","cycle reread fresh generation bounded memory");
 topic="logic";
 entry("Logic gate","carrier",7,[1],
   "A local operation that turns input bits into an output bit.",
@@ -364,6 +392,10 @@ entry("Write sum","pairfeed",88,[21,46],
   "Both writes give binary 10. The carry is at 21, the low bit at 46. The original flags remain accessible on this same row.",
   "QUICK_STOP_PAIR_FEED","binary add carry half adder independent switches");
 
+entry("Prediction vote","vote",136514,[1188],
+  "Majority after accounting for the instructions between each saved value and the current date.",
+  "The stored bits were all high. The earlier inversion makes their three predictions 0, 0 and 1. Site 1188 gives zero.",
+  "HIDDEN_TILE_HOLLY_VOTE","correct errors fault noise resistance code majority");
 topic="control";
 entry("Selector","deck",11,[2],
   "A control that chooses one of two possible values or actions.",
@@ -402,6 +434,10 @@ entry("Write enable","pairfeed",66,[21,35,38],
   "The head is a one. The selected rule appends 01. With the second input switched off, the same step only removes the head.",
   "QUICK_STOP_PAIR_FEED","selector delivery queue two independent writes");
 
+entry("Independent write selectors","cadence",0,[35,43],
+  "Two literal cells that choose between no new pair, a single 01 and two recurring pairs.",
+  "Both are high. The first arrives at the head on tick 30, the second on tick 74. Either can be cleared independently.",
+  "QUICK_STOP_CADENCE_INPUTS","switch admission input queue control");
 topic="read";
 entry("Physical alarm","loopback:10",43,[3],
   "A fixed local observation that the evolution itself produces. Its meaning depends on the program and proof.",
@@ -449,6 +485,14 @@ entry("Silent set","repetition:001",217,span(83,11),
   "The last copy is damaged. The sender still reaches the quiet set. Every possible continuation to the east leaves the receiver silent.",
   "WATCH_HEAD_CANAL_REPETITION","noise correction lock rejection invariant quiet control");
 
+entry("Failed correction","vote:1/HHH/110",206051,[1188],
+  "Two consecutive write faults can defeat a code designed to tolerate one in any three.",
+  "The program should hold a one. The third output goes low after both earlier writes were damaged.",
+  "HIDDEN_TILE_HOLLY_VOTE","two errors noise protection limit");
+entry("Cadence alarm","cadence:0000",120,[3],
+  "Five consecutive readings at one site announce an empty tag tape.",
+  "Watch 11101 end on tick 120. Flipping one head reading in the diagnostic run 0000/X keeps the clock periodic forever.",
+  "QUICK_STOP_CADENCE_INPUTS","detector silence branch heartbeat oscillator");
 topic="space";
 entry("Site","loopback",11,[22],
   "One cell address on the infinite line. We choose site 0 as a reference. Negative sites lie west and positive sites east.",

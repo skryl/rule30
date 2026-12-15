@@ -114,7 +114,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),19);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,313);
+    assert.equal(count,316);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -125,7 +125,7 @@ async function run() {
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),229);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),232);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -518,7 +518,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),229);
+    assert.equal(await page.locator("#c-mode option").count(),232);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -608,6 +608,16 @@ async function run() {
     await at("[data-forge-reports]","1699");await setTick(2243);await at("[data-forge-reports]","1699, 2243");
     await click('[data-loop-input="010100"]');await time(0);await setTick(1971);await at("#c-value","111010101");
     await at("[data-forge-reports]","Quiet");
+    await selectProgram("vote",136514,"0");await at("[data-v-stored]","111");
+    await at("[data-v-predict]","0 0 1");await at("[data-v-seen]","00·");
+    await click('[data-loop-input="1/HHH/110"]');await setTick(206051);await at("[data-v-status]","Mismatch");
+    await click('[data-fault="1"]');await at("[data-v-status]","Match");await at("[data-v-seen]","111");
+    await selectProgram("cadence",91,"0");await at("[data-cad-queue]","0101");
+    await click('[data-loop-input="0000"]');await setTick(120);await at("[data-cad-alarm]","Tick 120");
+    await click('[data-loop-input="0000/X"]');await at("[data-cad-alarm]","Quiet");
+    await selectProgram("exchange",770,"0101");await setTick(846);await at("[data-tw-report]","Tick 846");
+    await click('[data-loop-input="101"]');await at("[data-tw-report]","Quiet");
+    await click('[data-loop-input="101/1"]');await at("[data-tw-report]","Tick 846");
     await selectProgram("repetition",389,"0");await at("[data-rep-first]","Tick 389");
     await click('[data-copy="1"]');await at("[data-rep-raw]","101");await at("[data-rep-first]","Tick 389");
     await click('[data-copy="2"]');await at("[data-rep-raw]","100");await at("[data-rep-first]","Quiet");

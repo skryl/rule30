@@ -15,11 +15,25 @@ nonhalting runs.
 
 ## Current starting points for the oscillator work
 
-Two groups coordinate via [issue 1](https://github.com/skryl/rule30/issues/1).
-Both publish to main. Fetch before integrating and preserve both lists of
+Three groups coordinate via [issue 1](https://github.com/skryl/rule30/issues/1).
+All publish to main. Team C owns the moving sender and guarded codes. Fetch before integrating and preserve both lists of
 Lean imports and declaration checks. The [Structures page](https://rule30.computer/#structures)
 links the physical examples to their replays.
 
+* [Meter](WATCH_HEAD_CANAL_METER.md) gives a stationary queue and
+  continuous detector at −26. Its moving source emits on a fixed mark.
+  Team C has [a one-bit sender](COUPLER.md) and a [guarded source](COPPER_GUARD.md).
+  The signal from a real marked write still needs to reach that sender.
+  [CyclicScan](CYCLIC_SCAN.md) reads unboundedly many generated pairs on
+  a second sweep. Further rounds still need fresh physical records.
+* [Span](HIDDEN_TILE_HOLLY_SPAN.md) retains three generated decisions
+  behind arbitrary d00000 blocks. The older stream affects the western
+  tail. [Octet](FORWARD_LOOM_OCTET.md) holds eight bits and computes a
+  [NAND](FORWARD_LOOM_OCTET_GATES.md) with the oldest one. Seek a path
+  from this physical output to another write.
+* [Clash](COMPASS_BELL_SEVEN_SOUND_CLASH.md) detects a population
+  imbalance with a single stationary clock and a tie cancels the break.
+  Input order is lost. Seek an order-sensitive second decision.
 * [Tripwire Exchange](QUICK_STOP_TRIPWIRE_EXCHANGE.md) sends a natural
   0101 to the [phase-independent receiver](QUICK_STOP_TRIPWIRE_PULSE.md)
   on tick 770. Exchanging sites 29–31 exchanges alarm dates 846 and 890.

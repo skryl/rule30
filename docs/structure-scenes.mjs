@@ -12,6 +12,7 @@ import {twoCounter} from "./two-counter-engine.mjs";
 import {modes,clockRun} from "./clock-engine.mjs";
 import {programRun,programs} from "./program-engine.mjs";
 import {packedOrbit} from "./weighted-engine.mjs";
+import {voteSeed} from "./vote.mjs";
 import {hollySeed} from "./holly.mjs";
 import {wheelSeed} from "./wheel.mjs";
 
@@ -26,9 +27,9 @@ export function labRun(scene,model,clip){
   const [mode,word]=scene.split(":");
   // For long orbits a preview needs only the past light cone of its
   // own window. Use precisely the same seed and edits as the full run.
-  if(clip&&(mode==="holly"||mode==="wheel")){
+  if(clip&&(mode==="vote"||mode==="holly"||mode==="wheel")){
     const options={mode,word:word??growth[mode][1]};
-    const {initial,changes}=mode==="wheel"?wheelSeed(options.word):
+    const {initial,changes}=mode==="vote"?voteSeed(options.word):mode==="wheel"?wheelSeed(options.word):
       {initial:hollySeed(options.word.replace("-",""))};
     const {left,width,last}=bounds(clip,Infinity);
     return {clip,url:circuit("growth",options),sim:packedOrbit(initial,last,left,left+width-1,changes)};

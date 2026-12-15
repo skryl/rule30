@@ -1,5 +1,7 @@
 # Toggle gives the three-slot FIFO a programmable admission cell
 
+[Watch the admission cell](https://rule30.computer/#circuits?demo=growth&mode=vote&t=66987)
+
 A fixed cell now receives **any Boolean function of the three queued bits**
 once per turn. One program can rotate all three bits indefinitely. Another
 computes an XOR on every turn, visits all seven nonzero triples, and keeps a

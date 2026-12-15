@@ -1,3 +1,5 @@
+import {voteRun} from "./vote.mjs";
+import {cadenceRun} from "./cadence.mjs";
 import {repetitionRun} from "./repetition.mjs";
 import {pairfeedRun} from "./pairfeed.mjs";
 import {forgeRun} from "./forge.mjs";
@@ -129,6 +131,9 @@ export const controllerModes={
   tripwire:["Drive a queue from a moving sender","100","Bits / relay",0],
   wheel:["Read a fresh write two turns later","10","Bits / edit",0],
   holly:["Run six rules with a missing beat","101","Input tape",0],
+  vote:["Protect a changing bit from repeated errors","1/XHH/100","Bit / code / errors",0],
+  cadence:["Let one clock select two head sites","0101","Input tape",0],
+  exchange:["Pass a stop packet between queues","100","Bits / packet",0],
   repetition:["Correct one damaged signal copy","111","Copies / links",0],
   pairfeed:["Keep two generated pairs together","11","Switches A B",0],
   triplet:["Write behind a third bit at site 23","010","Tape / pin",0],
@@ -287,7 +292,7 @@ export const controllerBuilders={
   qecho:dock,qdock:dock,qbeat:beat,qgap:gap,bocto:octo,bquint:quint,rrail:railMemory,
   qgrow:growing,qlane:lane,qretry:retry,qseed:generations,qspan:remoteHead,qfront:fastest,rdrum:drum,rlive:liveSwitch,btwist:twist,btorch:torch,
   qbinary:retriedClock,qfour:retriedClock,
-  qtrigger:triggerClock,qfree:freeClock,qchord:freeClock,qport:portClock,qflag:flagClock,qreturn:returnClock,reel:reelClock,loopback,triplet,repetition:repetitionRun,pairfeed:pairfeedRun,forge:forgeRun,tripwire:tripwireRun,wheel:wheelRun,holly:hollyRun,qduo:directClock,qneedle:directClock,
+  qtrigger:triggerClock,qfree:freeClock,qchord:freeClock,qport:portClock,qflag:flagClock,qreturn:returnClock,reel:reelClock,loopback,triplet,vote:voteRun,cadence:cadenceRun,exchange:tripwireRun,repetition:repetitionRun,pairfeed:pairfeedRun,forge:forgeRun,tripwire:tripwireRun,wheel:wheelRun,holly:hollyRun,qduo:directClock,qneedle:directClock,
   qpocket:pocket,qstop:stopClock,
   qmatch:islands,qislands:islands,qspruce:spruce,
   qreader:reader,qalias:alias,qpanel:panel,qcut:panel,qgrove:panel,

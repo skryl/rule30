@@ -1,5 +1,7 @@
 # Two independent write selectors in one Rule 30 installation
 
+[Keep two pairs](https://rule30.computer/#circuits?demo=growth&mode=cadence&t=91) · [Watch the halt](https://rule30.computer/#circuits?demo=growth&mode=cadence&word=0000&t=120) · [Prevent it with one edit](https://rule30.computer/#circuits?demo=growth&mode=cadence&word=0000%2FX&t=120)
+
 All sixteen four-bit inputs `abcd` use the same [Cadence head and
 clock](QUICK_STOP_CADENCE.md). A new input format separates **both**
 write-selecting bits from the precomputed support. With a and c

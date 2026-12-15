@@ -1,5 +1,7 @@
 # A two-site head timed by the alarm clock
 
+[Follow five input bits](https://rule30.computer/#circuits?demo=growth&mode=cadence&word=01010&t=91) · [See the alarm](https://rule30.computer/#circuits?demo=growth&mode=cadence&word=01010&t=230)
+
 **Cadence** runs the cyclic tag table `(ε, 01)` on all 63 input
 tapes of length zero through five. The head alternates between
 **sites 31 and 30**. Site 3 selects the active site, the wait to

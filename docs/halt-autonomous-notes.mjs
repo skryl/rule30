@@ -1,4 +1,13 @@
 export const titles={
+  vote:["Protect a bit while it changes",
+    "One bad write in any three consecutive instructions can be corrected. Site 1188 gives the answer before the write. Try flipping the next write too.",
+    "Enter a bit, three operations and a fault mask. For 1/XHH/100, invert 1, hold twice and flip the first write. H holds, X inverts, 0 clears and 1 sets."],
+  cadence:["One clock times two head sites",
+    "A low clock selects site 31 and a high selects site 30. Two inputs independently control writes. Both can return and repeat forever. Only site 3 is needed for the alarm.",
+    "Try any tape up to five bits or − for empty. Compare 0000 with 0100 and 0101. Use 0000/X to flip the read at tick 30 in a diagnostic copy."],
+  exchange:["Can a generated packet stop a waiting queue?",
+    "The sender generates 100 at tick 154. Look for 0101 at the receiving queue on tick 770. The arrival changes the date of its alarm.",
+    "Compare 100 with 101. Add /1 to impose 0101 or /0 for 0010 just after tick 770. Both routes eventually signal."],
   repetition:["Repair a damaged signal",
     "Three adjacent cells carry one bit. The sender converts a majority of ones into an identical packet. A majority of zeroes leaves the receiver quiet forever.",
     "Try 111, then flip any copy. Compare 000 and 001. Add /6 for six links and /6/N for a patterned eastern tail."],
@@ -56,6 +65,24 @@ export const titles={
 };
 
 export const notes={
+  vote:["Why would three ones predict a zero?",
+    "The three stored bits were written at different times. Apply just the instructions that have happened since each reading. A single table in Rule 30 implements a majority of these predictions.",
+    "Start with 111 and invert. If the first write flips back to 1, the stored triple is still 111. For the next hold, two readings predate the inversion. Their predictions are 0 and 0. Only the damaged reading predicts 1.",
+    "Read site 1188 on tick 66977 of each turn. Ten ticks later site 1184 receives the write. The proof permits repeated errors here, with two good writes between them. Other internal damage is outside the guarantee. This is one protected bit.",
+    "HIDDEN_TILE_HOLLY_VOTE",["HiddenTileHollyVoteMachine","Vote.fixed",33],
+    ["HiddenTileHollyVoteTap","Round.early",26],["HiddenTileHollyVoteRun","Installed.read",31]],
+  cadence:["How is a contact timed?",
+    "The first read is on tick 3. If site 3 is low, read site 31 and wait 27 ticks. If site 3 is high, read site 30, append 01 for a one and wait 17 ticks. This proves synchronization. The clock and distant sites can share a cause.",
+    "On four-bit inputs ABCD, A and C set the supporting cells. B and D are just sites 35 and 43. Hold A and C fixed and choose both writes independently. All other lengths use a support table fitted to the input.",
+    "The queue display uses up to nine later contacts. A separate detector just tests the last five samples at site 3 for 11101. It is exact on these 63 inputs. Longer tapes still need a general construction.",
+    "QUICK_STOP_CADENCE_INPUTS",["QuickStopCadenceInputsResult","Independent.exact",22],
+    ["QuickStopCadenceResult","Cadence.live",25],["QuickStopCadenceInputsCausal","Independent.compare",30]],
+  exchange:["What makes these four cells a signal?",
+    "The moving source writes 100. In a diagnostic copy flip just site 219 to obtain 101. Every cell at or west of 28 remains identical through tick 770.",
+    "At tick 770 the arrival sites 28 through 31 show 0101 or 0010. Exchange only the last three sites and the alarm times exchange too. No later interventions are needed.",
+    "The receiver can still keep going at the time of arrival. The earlier exit gives an alarm at 846. The other exit gives one at 890. This controls timing. An indefinitely silent partner for this sender is still missing.",
+    "QUICK_STOP_TRIPWIRE_EXCHANGE",["QuickStopTripwireExchangeResult","Exchange.actual",89],
+    ["QuickStopTripwireExchangeResult","Exchange.same",29],["QuickStopTripwireExchangeResult","Exchange.selected",76]],
   repetition:["Where does the error get corrected?",
     "Put 000 or 111 in three adjacent cells. At two links these are sites 126 to 128. A single bad copy still leaves two cells carrying the intended bit. Only the initial row changes. The clock comparison uses site 0 alone.",
     "For send, all four variants produce the same 16-bit word at tick 130. It travels 41 sites west every 129 ticks. One tick after it arrives the clock misses a high. The plot compares each value with the same site 13 ticks earlier. Purple marks differences.",
@@ -212,6 +239,16 @@ export const notes={
 };
 
 export const steps={
+  vote:[["1/XHH/100",0,"Three copies","Start"],["1/XHH/100",66977,"Correct output","Read"],
+    ["1/XHH/100",66987,"Damage the write","Flip"],["1/XHH/100",69537,"All slots high","Store"],
+    ["1/XHH/100",136514,"Correct zero","Read"],["1/HHH/110",206051,"Two bad writes","Limit"],
+    ["1/XHHX01XHH/100100100",625833,"Three repairs","End"]],
+  cadence:[["0101",3,"Head at 31","Pop"],["0101",30,"Head at 30","Write"],["0101",74,"Second write","Write"],
+    ["0101",91,"Two new pairs","Read"],["0100",91,"One pair","Read"],["0000",120,"Unique alarm","Halt"],
+    ["0000/X",120,"One changed read","Live"]],
+  exchange:[["100",154,"Generated 100","Send"],["100",770,"Stop packet","Receive"],
+    ["100",792,"Write 10","Write"],["100",846,"Early alarm","Alarm"],["101",890,"Later alarm","Alarm"],
+    ["101/1",846,"Exchange three cells","Alarm"]],
   repetition:[["111",0,"Three copies","Input"],["101",130,"Single error","Send"],["101",259,"Regenerate","Link"],
     ["101",389,"Missing high","Beat"],["010",217,"The quiet set","Lock"],["010",389,"Clock holds","Beat"],
     ["111/6/N",905,"Six links and a patterned tail","Beat"]],
@@ -304,6 +341,19 @@ export const steps={
 
 export function results(rev,run){
   return [
+    ["A changing bit can survive repeated write errors",[
+      ["The computer corrects its own writes","Two recent values always give correct predictions when any three writes have at most one error.",["HiddenTileHollyVoteCode","Vote.correct",rev,47],run("vote",136514)],
+      ["One cell reads the result","Site 1188 gives the answer ten ticks before the vulnerable write at 1184.",["HiddenTileHollyVoteTap","Round.early",rev,26],run("vote",66977)],
+      ["The eastern background may change","At each turn boundary cells from 11 eastward can be replaced arbitrarily.",["HiddenTileHollyVoteExterior","Disturbed.read",rev,32],run("vote",69537)],
+      ["Two adjacent writes can defeat the code","Hold a one and damage both first writes. The third read is wrong.",["HiddenTileHollyVoteLimit","Vote.twoBad",rev,16],run("vote",206051,"1/HHH/110")],
+    ]],
+    ["Generated data change a stationary alarm",[
+      ["The stop packet arrives at tick 770","The moving queue delivers 0101 while the receiver is still in its ordinary cycle.",["QuickStopTripwireExchangeResult","Exchange.actual",rev,89],run("exchange",770)],
+      ["Three cells select one of two dates","Replace only the last three sites of the packet. The alarm moves from 846 to 890.",["QuickStopTripwireExchangeResult","Exchange.selected",rev,76],run("exchange",890,"100/0")],
+      ["Two write selectors work independently","At sites 35 and 43 choose whether the queue adds 01 at each of two contacts.",["QuickStopCadenceInputsResult","Independent.returning",rev,36],run("cadence",91)],
+      ["A live read can change the verdict","Flipping site 30 after tick 30 switches 0000 from one alarm to perpetual silence.",["QuickStopCadenceInputsCausal","Independent.quiet",rev,43],run("cadence",120,"0000/X")],
+      ["One clock covers all short inputs","All 63 tapes through length five have exact alarms. The support region is fitted.",["QuickStopCadenceResult","Cadence.exact",rev,10],run("cadence",230,"01010")],
+    ]],
     ["One wrong data copy is corrected",[
       ["Only three data sites vary","The framing bits agree for all eight versions of the input.",["WatchHeadCanalRepetitionClock","Repetition.outside",rev,8],run("repetition",0)],
       ["A damaged send recovers the whole packet","Any two highs suffice for the same pulse at tick 130. Each link regenerates all 16 bits.",["WatchHeadCanalRepetitionTransmission","Follows.recover",rev,69],run("repetition",130,"101")],

@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,788);
+  assert.equal(titles.size,797);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -955,6 +955,35 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     for(let t=0;t<=s.end;t++)assert.equal(s.read(t,1,7)==="1101000",t%442===0);
   }
   for(const word of ["01-","1112","0".repeat(33)])assert.throws(()=>storageRun(null,{mode:"reel",word}));
+  for(const [word,result,safe] of [["1/XHH/100","000",true],["1/HHH/110","110",false],
+      ["0/01X/010","010",true],["1/XHHX01XHH/100100100","000101000",true]]){
+    const {vote:v}=replayStorage({mode:"vote",word});
+    assert.equal(v.observed,result);
+    assert.equal(v.protectedRun,safe);
+    assert.equal(v.expected===result,safe);
+  }
+  for(let k=0;k<8;k++)for(const suffix of ["","/0","/1"]){
+    const word=k.toString(2).padStart(3,"0")+suffix;
+    const {tripwire:r}=replayStorage({mode:"exchange",word});
+    const early=suffix?suffix==="/1":k%4===0;
+    assert.equal(r.report,early?846:890);
+    assert.equal(r.empty,early?825:869);
+  }
+  let reports=0;
+  for(let k=1;k<64;k++){
+    const word=k.toString(2).slice(1)||"-";
+    const {cadence:c}=replayStorage({mode:"cadence",word});
+    assert.equal(c.turns[0].queue,word.replace("-",""));
+    if(c.report!==null)reports++;
+    if(word.length===4)assert.equal(c.report,word[1]+word[3]==="00"?120:null);
+  }
+  assert.equal(reports,49);
+  for(const [word,value] of [["0000/X","01"],["1001/X","0101"],["1111/X","01"]]){
+    const {cadence:c}=replayStorage({mode:"cadence",word});
+    assert.equal(c.turns[4].queue,value);assert.equal(c.report,null);
+  }
+  for(const [mode,word] of [["vote","1/LXH"],["vote","0/HHH/0"],["exchange","0"],["cadence","0100/X"],["cadence","010101"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
   for(let j=0;j<8;j++)for(const [tail,n] of [["",2],["/0",0],["/6/N",6]]){
     const bits=j.toString(2).padStart(3,"0"),word=bits+tail;
     const {repetition:r}=replayStorage({mode:"repetition",word});

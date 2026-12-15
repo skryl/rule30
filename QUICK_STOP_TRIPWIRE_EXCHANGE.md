@@ -1,5 +1,7 @@
 # The moving queue sends a stop packet
 
+[See the first packet](https://rule30.computer/#circuits?demo=growth&mode=exchange&t=770) · [Remove the signal](https://rule30.computer/#circuits?demo=growth&mode=exchange&word=101&t=770) · [Restore the early alarm](https://rule30.computer/#circuits?demo=growth&mode=exchange&word=101%2F1&t=846)
+
 The moving queue generates `100` on tick 154. On tick 770, the first
 `0101` arrives at sites 28 through 31. The stationary queue finishes
 one ordinary lap, writes `10` on tick 792 and empties at 825. Site 3

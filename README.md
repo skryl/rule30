@@ -32,6 +32,9 @@ when a universal source program halts.
 
 | Try a run | What the proof gives | What remains |
 | --- | --- | --- |
+| [Live vote](https://rule30.computer/#circuits?demo=growth&mode=vote&t=136514) | Program a bit with three instructions. Toggle any one write error and watch the next read stay correct. | Protection applies to one write cell at specific ticks. |
+| [Cadence](https://rule30.computer/#circuits?demo=growth&mode=cadence&t=91) | Two independent bits select zero, one or two recurring pairs. Site 3 signals only in the first case. | The four-bit code uses four support rows. |
+| [Stop packet](https://rule30.computer/#circuits?demo=growth&mode=exchange&t=770) | Change one generated bit. Then exchange just the arrival packet to restore the earlier alarm. | Both branches signal. |
 | [Error correction](https://rule30.computer/#circuits?demo=growth&mode=repetition&word=101&t=389) | Flip any one copy of `111`. [All four versions](WATCH_HEAD_CANAL_REPETITION.md) send the same packet and miss the same high. Every version of `000` with at most one error stays quiet forever. | The frame must be intact. A running program still has to supply the message. |
 | [Pair Feed](https://rule30.computer/#circuits?demo=growth&mode=pairfeed&t=88) | [Two generated pairs](QUICK_STOP_PAIR_FEED.md) wait together in a five-slot queue. Change either input at initialization. Both pairs are later read in order. | Four initial tapes are covered. All four empty. |
 | [Holly](https://rule30.computer/#circuits?demo=growth&mode=holly&t=210058) | Change only site 73 and [switch a live queue to halt](HIDDEN_TILE_HOLLY_SWITCH.md). A fixed word at −850 identifies every empty turn. | The queue uses eight tape codes. |
@@ -47,11 +50,18 @@ site 1188 once per instruction. One bad write in any three consecutive
 writes at site 1184 leaves every output correct, even indefinitely.
 Two adjacent errors can defeat it.
 
+**Can a moving sender stop a stationary queue?** [Meter](WATCH_HEAD_CANAL_METER.md)
+writes 11 and rereads its one forever. One change at initialization lets
+a growing queue send a packet. The stationary queue writes 10, drains,
+and site −26 shows its first `00`. Restoring just the incoming bit
+keeps it running forever. This sender marks a fixed early event. The
+[general delimiter](COMPASS_SIREN.md) still needs a physical connection.
+
 **Can the alarm listen continuously?** Yes for restricted machines.
 [Tripwire](QUICK_STOP_TRIPWIRE_EXCHANGE.md) receives a packet from a
 moving queue at tick 770. Exchanging three cells swaps alarm ticks
 846 and 890. [Cadence](QUICK_STOP_CADENCE.md) alternates its head
-between sites 31 and 30. On all 63 fitted inputs through length five,
+between sites 31 and 30. On all 63 inputs through length five,
 site 3 reports once on each of the 49 halts and stays periodic forever
 on the other 14. [Pent](DOUBLE_TAPE_PENT_PULSE.md) can check one column
 at four fixed offsets on every tick, even through changes of program.
@@ -61,10 +71,14 @@ starts two tag runs on separate sides of a fixed boundary. The four
 cells from −3 through 0 show `0010` exactly if the eastern tape
 empties first. Either side can start with arbitrarily many copies
 of `10`. Each half is prepared without knowing the other length.
+In [Clash](COMPASS_BELL_SEVEN_SOUND_CLASH.md) a tie cancels the signal
+and preserves the clock. This compares populations and loses their order.
 
-**Where is the storage limit?** [Holly Bridge](HIDDEN_TILE_HOLLY_BRIDGE.md)
-holds two independently generated decisions across an arbitrary
-input stream. [Bell Spool](COMPASS_BELL_SEVEN_SOUND_SPOOL.md)
+**Where is the storage limit?** [Holly Span](HIDDEN_TILE_HOLLY_SPAN.md)
+retains three generated decisions across an arbitrary number of older
+blocks. [A single column](HIDDEN_TILE_HOLLY_SPAN_PLATE.md) reports exhaustion. [Octet](FORWARD_LOOM_OCTET.md) holds eight admissions in a
+moving window. A [NAND gate](FORWARD_LOOM_OCTET_GATES.md) combines
+the oldest one with a second one written 50 ticks later. [Bell Spool](COMPASS_BELL_SEVEN_SOUND_SPOOL.md)
 handles arbitrarily many identical pending pairs. No construction
 yet combines arbitrary independently generated data, indefinite
 operation and a fixed alarm for a universal program. Two uninterrupted
