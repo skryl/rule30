@@ -68,8 +68,8 @@ def inverse(word, steps):
     return "".join(f"{b:08b}"[::-1] for b in cells)[:len(word)]
 
 
-def recover(visible):
-    """Return a tape and elapsed physical time after certifying the right edge."""
+def message(visible):
+    """Invert progressively more of the right edge until the first terminator."""
     right = visible.rfind("1")
     if right < 0:
         raise ValueError("missing edge")
@@ -82,10 +82,16 @@ def recover(visible):
         for j in range(1, len(message), 2):
             if message[j] == "0":
                 w = message[2:j:2]
-                return w, right - edge(w)
+                return w, right
         if first == 0:
             raise ValueError("missing terminator")
         width *= 2
+
+
+def recover(visible):
+    """Return a tape and elapsed physical time after certifying the right edge."""
+    w, right = message(visible)
+    return w, right - edge(w)
 
 
 @dataclass(frozen=True)

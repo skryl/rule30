@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),17);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,226);
+    assert.equal(count,233);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -112,7 +112,7 @@ async function run() {
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),153);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),160);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -408,7 +408,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),153);
+    assert.equal(await page.locator("#c-mode option").count(),160);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -436,6 +436,17 @@ async function run() {
     await setTick(1671969);await at("#c-action","A real marked one");
     await page.fill("#c-word","-");await click("#c-run");await setTick(97);
     await at("#c-action","A false alarm");
+    await selectProgram("qpriority",970,"01");
+    await click("#c-flip");await time(1075);await at("#c-action","No report at either station");
+    await selectProgram("qcommon",892,"01");
+    await selectProgram("qcopy",55509,"01");
+    await setTick(6578);await at("#c-value","0");
+    await click("#c-flip");await time(6578);await at("#c-value","1");
+    await setTick(55509);await at("#c-value","01");
+    await selectProgram("bdot",1631,"01");
+    await selectProgram("bedge",560,"01");
+    await selectProgram("bcollide",3549,"01");
+    await selectProgram("bcut",1912,"010101");
     await selectProgram("qcanal",1529,"01");
     await setTick(1142);await at("#c-action","Packet at site 123");
     await click("#c-flip");await time(1532);await at("#c-action","Silent at every distance");

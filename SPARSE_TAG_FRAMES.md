@@ -25,7 +25,7 @@ nor a causal link from an independently evolving tag head to the
 alarm. It recognizes a decidable language by a comparison prepared
 from the input.
 
-## Can the reader use the alarm's own inputs?
+## [Can the reader use the alarm's own inputs?](SPARSE_TAG_SHARED.md)
 
 [Shared.construction](Rule30/SparseTagShared.lean) now gives a
 second full construction with linear patch size. The right edge

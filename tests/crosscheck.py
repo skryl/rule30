@@ -698,9 +698,11 @@ for w, row in zip(samples, lean.stdout.splitlines(), strict=True):
 print(f"Lean and Python agree on {len(samples)} sparse cyclic tag packet layouts")
 
 import sparse_tag_frames as sparse_frames
+import sparse_tag_shared as shared
 
 proof = r"""
 import Rule30.SparseTagConstruction
+import Rule30.SparseTagShared
 open Rule30.SparseTag
 def bits (w : String) : Bits := w.toList.map (· == '1')
 def text (xs : Bits) : String := String.mk (xs.map fun b => if b then '1' else '0')
@@ -714,7 +716,10 @@ def checkHere (w : Bits) :=
     | none => '.')
   String.intercalate "," [toString (deadline n),toString (Preview.capacity w),
     text (Preview.packets w),toString (Preview.edge w), toString (Preview.age n 731),
-    text (Archive.ahead (Archive.message w) 113),toString f.q.val,cells]
+    text (Archive.ahead (Archive.message w) 113),toString f.q.val,cells,
+    toString (Shared.edge n),toString (Shared.age n 731),toString (Shared.length w),
+    String.intercalate ";" ((Shared.plan w).map fun a => text a.word++":"++toString a.threshold),
+    String.intercalate ";" ((List.range n).map fun i => toString (Shared.address n i))]
 #eval IO.println (String.intercalate "\n" (inputsHere.map fun s => checkHere (bits s)))
 """
 cases = [*words(4), *(sparse_tag.write(s) for s in ("E", "DE", "DUUE", "EUDE", "DUDDUDE"))]
@@ -725,7 +730,13 @@ if lean.returncode:
     sys.exit(lean.stdout)
 for w, row in zip(cases, lean.stdout.splitlines(), strict=True):
     n = len(w)
-    clock, k, packed, end, age, prefix, phase, cells = row.split(",")
+    clock, k, packed, end, age, prefix, phase, cells, tip, later, cost, plan, sites = row.split(",")
+    jobs = shared.plan(w)
+    if (int(tip) != shared.edge(n) or int(later) != shared.age(n, 731) or
+            int(cost)+68 != shared.prediction(jobs)[1] or
+            plan != ";".join(f"{bits}:{threshold}" for bits, threshold in jobs) or
+            sites != ";".join(str(shared.address(n, i)) for i in range(n))):
+        raise AssertionError(f"shared physical inputs on {w!r}")
     observed = sparse_frames.stage(w, 2)
     if (int(clock) != sparse_tag.deadline(n) or
             int(k) != sparse_frames.capacity(n, len(sparse_tag.packets(w))) or
@@ -734,4 +745,4 @@ for w, row in zip(cases, lean.stdout.splitlines(), strict=True):
             sparse_frames.inverse(prefix, 113) != "1"+"".join("1"+b for b in w)+"0" or
             int(phase) != observed.phase or cells != observed.render(observed.width)):
         raise AssertionError(f"sparse frame layout on {w!r}")
-print(f"Lean and Python agree on {len(cases)} sparse archives, schedules and padded frames")
+print(f"Lean and Python agree on {len(cases)} sparse archives, shared packets, schedules and padded frames")

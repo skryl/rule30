@@ -32,6 +32,89 @@ moves the first mark without changing the tape length. The
 [counter race](https://rule30.computer/#circuits?demo=growth&mode=shutter&t=886) show two ways to test a
 nonregular input language with a fixed detector.
 
+## A causal check on a live Queue
+
+[Queue priority](../WATCH_HEAD_CANAL_PRIORITY.md) tests the
+first and third positions of a three-bit input. Two independent
+sites are the only initial differences on the four allowed tapes.
+[Flip the third head](https://rule30.computer/#circuits?demo=growth&mode=qpriority&t=54)
+after it becomes visible. On 001 the later report disappears.
+On 101 the first head still wins. [A related layout](../WATCH_HEAD_CANAL_COMMON.md)
+lets the same edit exchange both outcomes at an identical command
+onset. The comparison uses a diagnostic copy. The ordinary alarm
+never needs an edit.
+
+[Cadence](../WATCH_HEAD_CANAL_CADENCE.md) shows why the time of
+receipt alone can mislead. Start with three bits, three zeros and
+any number of copies of 0010000. Each copy writes another copy.
+After the original input, 011 needs seven extra commands to expose
+the marked one. On 010 the queue keeps writing forever in silence.
+Both share a sender that decides at tick 180. A distance chosen from
+input length places every positive receipt inside its first marked
+command. This still leaves the problem of letting a generated head
+cause that decision.
+
+[Change the marked phase](https://rule30.computer/#circuits?demo=growth&mode=qcopy&t=6578).
+Only a generated one can now mark. On 100, the signal leaves
+at tick 297. The write finishes at 6,146 and the read occurs
+at 6,578. The packet arrives at 55,509. [The proof](../WATCH_HEAD_CANAL_COPY.md)
+shows an intervention anywhere from the write through the read
+reverses the tap and preserves the exact first alarm. The
+read is real and the alarm is correct. Their order alone cannot
+show causality.
+
+[Three independent input taps](../WATCH_HEAD_CANAL_TRIPLE.md)
+permit a nonempty intervening append. [Clock rigidity](../WATCH_HEAD_CANAL_AGE.md)
+explains why synchronizing two generated commands is difficult.
+At a natural Queue launch, the elapsed strobe count in base eight
+reveals the past tape prefix. A [physical Relay](../FORWARD_LOOM_RELAY_PROBE.md)
+uses one selected generated symbol at different times on two tapes
+with a common control script. A fully general receiver must also
+handle an unknown number of such selections.
+
+[Direct](../WATCH_HEAD_CANAL_DIRECT.md) makes a generated bit
+necessary. In the program 1, 00, start on a single one. It appends
+one. At tick 98 that new bit reaches the marked command. Suppress
+just this cell and the first report at tick 3,378 disappears for
+good. On input zero the tape empties. Even though the same site is
+high at tick 98, it cannot trigger the detector. The two initial
+rows differ at just one site. The patch still prepares a single
+inspection time.
+
+## Distance, collision and closure
+
+On [Bell's period-fifteen background](../COMPASS_BELL_SEVEN_EDGE.md)
+an untouched row blocks a request every seven ticks forever.
+[Lower a single cell](https://rule30.computer/#circuits?demo=growth&mode=bdot&t=1630)
+at site 77 + 15n. The first 01 appears at sites 0 and 1 at tick
+1,421 + 70n. The [single-site result](../COMPASS_BELL_SEVEN_DOT.md)
+permits arbitrarily long waits using the input position.
+
+Two disturbances at sites 152 and 182 have a [later joint arrival](https://rule30.computer/#circuits?demo=growth&mode=bcollide&t=3549)
+than either disturbance alone. With a [prepared closure](https://rule30.computer/#circuits?demo=growth&mode=bcut&t=1912)
+at tick 1,912, the two single arrivals pass and the later joint
+arrival is excluded forever. This gives [XOR](../COMPASS_BELL_SEVEN_SOCKET.md)
+for every distance using a length-dependent timing strip.
+
+[A generated pair](../COMPASS_BELL_SEVEN_FEEDBACK.md) goes a step
+further. Two distant input bits set just two cells. For each extra
+period of distance add 70 ticks. At tick 5,901 plus that delay, site
+2 holds implication and site 17 holds equality. Choose any of the 16
+two-input operations on these two new bits. A fixed detector reports
+a true output 55 ticks later and stays silent forever on false.
+Only three operand pairs occur in ordinary runs, giving eight distinct
+predicates of the original inputs. A separate intervention tests every
+entry in the gate. The receiver still reads at a time fixed by distance.
+
+## Decidable tables with no finite-state test on raw inputs
+
+| Table | Verified scope | Prepared work |
+| --- | --- | --- |
+| [Sparse with a shared operand](../SPARSE_TAG_SHARED.md) | Every tape, a linear patch and a physical alarm independent of the passive reader | The first packet list carries every raw input bit. A finite list of signed comparisons loads in sequence. |
+| [Rise](../COMPASS_BELL_CREST_RISE.md) | Encoded signed walks, including exponential growth during arbitrarily many passes before a first mark | A pair of initial populations supplies digits to physical XOR gates. |
+| [Climb](../COMPASS_BELL_CREST_CLIMB.md) | Every tape of a growing 14-phase table, including silent and late positive examples of equal length | A finite projection supplies pairs of operands. The register compares them every 400 ticks. |
+
+
 ## A fixed detector on every input of a nonregular program
 
 [Try the 14-phase table](https://rule30.computer/#circuits?demo=growth&mode=sparse&t=29784).
@@ -71,6 +154,12 @@ After 28 commands a generated head triggers a five-cell signal.
 and the queue grows indefinitely in a repeating pattern. Both alarms
 stay silent on that input. The [proof](../COMPASS_BELL_CREST_GROWTH.md)
 uses this family’s regular structure.
+
+A [false alarm every fourteen ticks](../HIDDEN_TILE_SIREN.md)
+can persist after an arbitrary finite list of successful population
+comparisons. A short 13-site word appears indefinitely. The full
+171-site detector remains silent forever. Both situations use a
+single fixed pair of backgrounds across programs and inputs.
 
 ## Two ways to read a cyclic tag computation
 

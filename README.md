@@ -3,7 +3,8 @@
 **[Simulator](https://rule30.computer/)** ·
 **[Instructions](https://rule30.computer/#instructions)** ·
 **[Circuits](https://rule30.computer/#circuits)** ·
-**[Universality](https://rule30.computer/#proof)**
+**[Universality](https://rule30.computer/#proof)** ·
+**[Whitepaper](https://rule30.computer/rule30-computer.pdf)**
 
 One row of black and white cells spells **RULE 30** in 56 instructions.
 The initial row holds the program and two input bits. Every tick, every
@@ -12,84 +13,52 @@ bit per instruction. All 316 ticks run without outside input.
 
 [![Rule 30 spells seven characters one bit at a time. Watch the recording.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
 
-**Is Rule 30 Turing universal?** Still open. An observer can follow
-any cyclic tag program on a single run. A [halt routine](COMPASS_SIREN.md)
-writes a permanent stop symbol on the simulated tape. A separate
-[growing word machine](QUICK_LIBRARY_STEER_SIGNAL.md) signals a stop
-at one fixed cell. The [open problem](guide/universality.md) is to
-get an unmistakable signal for arbitrary programs.
+**Is Rule 30 Turing universal?** Still open. An [external reader](guide/universality.md)
+can follow any cyclic tag program on a single unedited run. A
+[halt routine](COMPASS_SIREN.md) writes a stop symbol on the
+simulated tape. Locating that symbol can require unbounded work.
+A **physical alarm** is a pattern of cells that Rule 30 produces
+on its own. The missing step is an alarm that reports exactly
+when a universal source program halts.
 
-**A fixed alarm beyond finite-state recognition.**
-[Run the 14-phase program](https://rule30.computer/#circuits?demo=growth&mode=sparse&t=29784).
-It writes a new bit, reads it at phase 3 and triggers a 13-cell
-detector. The [proof](SPARSE_TAG.md) covers every finite binary tape.
-No finite automaton reading the original input once can predict all
-the outcomes. The installer builds a comparison specific to this
-decidable program. The detector needs no clock or moving reader.
-[A second installation](SPARSE_TAG_FRAMES.md) meets the full Lean
-construction checklist for this table. It also supports a separate
-reader that recovers the input and elapsed depth from cells, then
-reconstructs the source frame externally.
+## Which bits actually cause an alarm?
 
-**Can the tape grow forever without a false report?** [Ribbon](COMPASS_BELL_CREST_RIBBON.md)
-covers the cyclic appendants `1, 1, 01`, with a one in the middle slot
-marked. Five adjacent cells report on the first marked command. A
-second fixed alarm reports 29 ticks later. Both stay silent if the
-tape empties without a mark or keeps running unmarked. The installer
-uses two finite-state passes specific to this program. A
-[growing version](https://rule30.computer/#circuits?demo=growth&mode=bgrow&word=2%2F101101101&t=4330)
-can keep appending forever while both detectors stay silent.
+A cyclic tag program pops one bit, appends the current instruction's
+word if that bit was one, then rotates to the next instruction.
+In these experiments the event to signal is a one at a designated
+instruction. An empty queue is silent.
 
-**One receiver, two outcomes.** In a [two-command Queue](WATCH_HEAD_CYCLE.md),
-[input `1`](https://rule30.computer/#circuits?demo=growth&mode=qcycle&t=2140) generates the first marked one at tick 305. A fixed pair
-reports at 2,140. [Input `10`](https://rule30.computer/#circuits?demo=growth&mode=qcycle&word=10&t=3330) keeps rewriting forever and never reports.
-The proof covers all seven tapes through length two. A separate
-[guard](WATCH_HEAD_SIEVE_DRIVEN.md) rejects four early contacts.
-[Flare](COMPASS_QUEUE_FLARE_PREFIX.md) handles any number of initial
-zeros with a delay prepared from the input length.
-
-**Try the physical tests** · [Which write?](https://rule30.computer/#circuits?demo=growth&mode=qfirst&t=14180) · [Four false starts](https://rule30.computer/#circuits?demo=growth&mode=qsieve&t=3036) · [Flip a Bell signal](https://rule30.computer/#circuits?demo=growth&mode=bstation&t=396) · [A second pass](https://rule30.computer/#circuits?demo=growth&mode=aperture&t=235)
-
-Two more stationary alarms cover inputs of unbounded length.
-[Aperture](COMPASS_BELL_APERTURE.md) reports at a time determined by
-the first generated mark. [Loom](FORWARD_LOOM_LATCH.md) stays silent
-even on a family whose tape doubles forever. Each handles a particular
-decidable program. For arbitrary programs [Crest](COMPASS_BELL_CREST.md)
-still needs an external reader with unbounded memory.
-
-**How much can one cell tell us?** [Shutter](FORWARD_LOOM_SHUTTER.md)
-checks whether the first of two unbounded counts is smaller by watching for
-77 zeros followed by `110`. A finite automaton reading the initial
-patch once cannot do this for every size. The test still has a
-decidable rule. [Sieve](WATCH_HEAD_SIEVE_BLOCKS.md) now handles
-arbitrarily many earlier writes on a prepared family. In
-[Twin](WATCH_HEAD_TWIN.md), two input bits can be arbitrarily far
-apart. A fixed nine-cell alarm reports if either makes a fresh one.
-
-**Can the mark time vary at the same length?** [Crest Relay](COMPASS_BELL_CREST_RELAY.md)
-has n+1 independent input sites, n+1 possible first-mark times and
-one endless silent run. The same four cells listen throughout.
-[Move the first mark](https://rule30.computer/#circuits?demo=growth&mode=brelay&t=2024) by changing one bit.
-This version covers a restricted grammar for a single three-rule table.
-
-**What happens after a miss?** [Batch](COMPASS_BELL_BATCH.md)
-checks any list of paired bit strings. Each successful equality test
-resets the receiver. The first unequal digit causes a report one
-tick after its comparison. The encoder prepares all operand digits
-in advance.
-
-| Try an experiment | Watch for |
+| Run the experiment | What to try |
 | --- | --- |
-| [Queue relays](https://rule30.computer/#circuits?demo=growth&mode=qcanal&t=1529) | A new bit controls a packet. Each relay adds 129 ticks. |
-| [Two-input guard](https://rule30.computer/#circuits?demo=growth&mode=qnor&t=1800) | Two low inputs release a signal after earlier writes. |
-| [False alarm](https://rule30.computer/#circuits?demo=growth&mode=qrearm&word=0&t=1296) | A periodic receiver fires even though the source tape emptied. |
-| [Bell growth](https://rule30.computer/#circuits?demo=growth&mode=bgrow&t=4301) | A generated head at command 28 triggers a second alarm 29 ticks later. |
-| [14-phase loop](https://rule30.computer/#circuits?demo=growth&mode=sparse&word=01000000001000&t=156129) | The source keeps rewriting and the detector stays silent forever. |
-| [Queue Twin](https://rule30.computer/#circuits?demo=growth&mode=qtwin&t=1560) | Either of two surviving letters can cause a fresh write. |
-| [Queue Switch](https://rule30.computer/#circuits?demo=growth&mode=qswitch&t=12) | One changed tap reverses the verdict on a separate copy. |
-| [Crest Relay](https://rule30.computer/#circuits?demo=growth&mode=brelay&t=2024) | Site 12 shows the inverted head 18 ticks before the fixed report. |
-| [Compare records](https://rule30.computer/#circuits?demo=growth&mode=batch&t=14896) | Two matching ones reset the register before a later mismatch. |
-| [Race two counters](https://rule30.computer/#circuits?demo=growth&mode=shutter&t=886) | Site zero goes high on both branches. The third reading distinguishes them. |
+| [First of two heads](https://rule30.computer/#circuits?demo=growth&mode=qpriority&t=54) | Flip the later tap. On `001` the report disappears. On `101` the earlier mark still wins. |
+| [Shared clock](https://rule30.computer/#circuits?demo=growth&mode=qcommon&t=54) | Reverse the third head after two ordinary commands. Watch the same two detector cells. |
+| [Read after a write](https://rule30.computer/#circuits?demo=growth&mode=qcopy&t=6578) | Flip the generated bit. The read changes, yet the packet still arrives at tick 55,509. The earlier decision caused it. |
+| [One changed cell](https://rule30.computer/#circuits?demo=growth&mode=bdot&t=1630) | See 232 vetoes before the last request succeeds. Remove the disturbance and the vetoes continue forever. |
+| [Travelling patch](https://rule30.computer/#circuits?demo=growth&mode=bedge&t=280) | Follow the front through eight periods. It moves fifteen cells west every seventy ticks. |
+| [Two disturbances](https://rule30.computer/#circuits?demo=growth&mode=bcollide&t=3549) | Two signals together arrive later than either would alone. |
+| [Physical XOR](https://rule30.computer/#circuits?demo=growth&mode=bcut&t=1912) | A scheduled closing stripe admits both single arrivals and blocks the late one. |
+
+## How much can the machine recognize?
+
+* **Queue.** [Three independent inputs](WATCH_HEAD_CANAL_TRIPLE.md)
+  occupy three sites. [Cadence](WATCH_HEAD_CANAL_CADENCE.md)
+  allows arbitrarily many nonempty writes before the first generated
+  mark. The sender decides at tick 180. Distance delays delivery
+  until the marked command. A different
+  [Relay construction](FORWARD_LOOM_RELAY_PROBE.md) uses the
+  actual Queue on every tape. A
+  preselected contact and a prepared register still do part of the work.
+* **Sparse tag.** [Run the 14-phase program](https://rule30.computer/#circuits?demo=growth&mode=sparse&t=29784).
+  Every finite tape has the correct alarm verdict. No finite automaton
+  reading the original input once can decide all outcomes. A second
+  [linear-space implementation](SPARSE_TAG_SHARED.md) uses the
+  alarm's own input packets for an independent frame reader.
+* **Bell.** [Climb](COMPASS_BELL_CREST_CLIMB.md) gives a two-cell
+  alarm on every tape of a different 14-phase table. Some queues
+  grow exponentially before a first mark. Others of the same length
+  grow forever in silence. The installer prepares pairs of digits.
+  Rule 30 tests them. This program is still decidable.
+
 
 ## Reading guide
 
