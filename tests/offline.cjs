@@ -143,6 +143,11 @@ const assert=require("node:assert/strict");
       }
       await at('nav a[href="#proof"]',"Universality");
       await go("proof","h1","Is Rule 30 universal?");
+      await page.fill("#find-results","ForwardBell");
+      assert.equal(await page.locator(".proof-item:visible").count(),1);
+      await page.click('[data-jump="counters"]');
+      await page.waitForSelector("#title-counters:focus");
+      assert.equal(await page.inputValue("#find-results"),"");
       await page.close();
     }
     assert.deepEqual(errors,[]);

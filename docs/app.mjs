@@ -1,7 +1,8 @@
 import {catalog} from "./catalog.mjs";
 import {program, PRINT, GATES, INPUTS, expected, experiment} from "./engine.mjs";
 import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.mjs";
-import {roadmap, experiments, proof, programRevision} from "./research.mjs";
+import {experiments, proof, programRevision} from "./research.mjs";
+import {roadmap,showProofs} from "./proof-view.mjs";
 
 import {feedback} from "./feedback.mjs";
 import {movingView} from "./moving-view.mjs";
@@ -353,11 +354,16 @@ async function circuits(params) {
 }
 function route() {
   if (location.hash==="#content") {main.focus();return;}
-  player?.dispose();player=null;modal.close();
+  modal.close();
   const [slug,query]=location.hash.slice(1).split("?");
   const legacy=slug==="feedback"||slug==="experiments";
   const page=legacy?"circuits":["simulator","instructions","circuits","proof"].includes(slug)?slug:"simulator";
   const params=new URLSearchParams(query);
+  if(page==="proof"&&current==="proof"){
+    player.jump(params);
+    return;
+  }
+  player?.dispose();player=null;
   if(legacy) {
     if(slug==="experiments"&&!params.has("demo")&&(params.has("bits")||params.has("t")))params.set("demo","nand");
     history.replaceState(null,"","#circuits"+(params.size?"?"+params:""));
@@ -365,9 +371,13 @@ function route() {
   const active=$('nav a[href="#'+page+'"]');
   for (const a of $$("nav a")) if(a===active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   document.title="Rule 30 Lab · "+active.textContent;
-  if(page==="proof")main.innerHTML=roadmap();
-  else ({simulator,instructions,circuits})[page](params);
-  if(page!==current||page==="circuits"&&params.has("demo")&&!params.has("t"))window.scrollTo(0,0);
+  if(page==="proof"){
+    main.innerHTML=roadmap();
+    player=showProofs(main,params);
+  }else{
+    ({simulator,instructions,circuits})[page](params);
+    if(page!==current||page==="circuits"&&params.has("demo")&&!params.has("t"))window.scrollTo(0,0);
+  }
   current=page;
 }
 $("a.skip").onclick=e=>{e.preventDefault();main.focus();};

@@ -673,9 +673,41 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),275);
+    await click('nav a[href="#proof"]');
+    await page.waitForSelector(".proof-route");
+    const routesInOrder=["tags","counters","memory","words","arithmetic","misc"];
+    const routesShown=()=>page.locator(".proof-route:visible").evaluateAll(nodes=>nodes.map(el=>el.dataset.route));
+    assert.deepEqual(await routesShown(),routesInOrder);
+    assert.deepEqual(await page.locator(".proof-route").evaluateAll(cards=>cards.map(card=>card.querySelectorAll(".proof-gaps li").length)),[3,3,3,3,3,0]);
+    const total=await page.locator(".done").count();
+    await at("#proof-matches",total+" results across all groups");
     assert.match(await page.textContent(".progress"),/4 × 123⁸⁷/);
     assert.match(await page.textContent(".headline"),/A mark at 1,671,969/);
+    await click(".proof-topic > summary");
+    await click(".proof-item > summary");
+    assert.match(await page.getAttribute(".proof-item[open] .source","href"),/\/Rule30\/.+\.lean#L\d+$/);
+    await page.fill("#find-results","ForwardBell");
+    await at("#proof-matches","1 of "+total+" results");
+    assert.deepEqual(await routesShown(),["tags"]);
+    assert.equal(await page.getAttribute(".proof-item:visible","data-module"),"ForwardBell");
+    await page.fill("#find-results","no-such-theorem");
+    assert(await page.isVisible("#no-results"));
+    await click("#no-results button");
+    assert.deepEqual(await routesShown(),routesInOrder);
+    assert.equal(await page.locator(".proof-topic[open] .proof-item[open]:visible").count(),1);
+    await page.fill("#find-results","ForwardBell");
+    await click('a[data-jump="memory"]');
+    await page.waitForSelector("#title-memory:focus");
+    assert(page.url().endsWith("#proof?route=memory"));
+    assert.equal(await page.inputValue("#find-results"),"");
+    await page.setViewportSize({width:360,height:800});
+    await click('[data-route="memory"] .proof-top');
+    await page.waitForFunction(()=>location.hash==="#proof"&&window.scrollY===0);
+    await click('a[data-jump="misc"]');
+    await page.waitForSelector("#title-misc:focus");
+    await page.goto(base+"#proof?route=counters");
+    await page.waitForSelector("#title-counters:focus");
+    assert.equal(await page.locator(".proof-topic[open]").count(),1);
     const routes=["circuits",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
@@ -827,7 +859,7 @@ async function run() {
       "circuits?demo=programs&mode=tiles&t=6",
       "circuits?demo=wake&mode=bank&bits=1100101011100001&k=2&t=1102",
       "circuits?demo=wake&mode=right&bits=1101&k=1&flip=1&t=1115",
-      "circuits?demo=weighted&mode=packets&state=2&word="+"PMNA".repeat(6)+"&t=5472","proof"];
+      "circuits?demo=weighted&mode=packets&state=2&word="+"PMNA".repeat(6)+"&t=5472","proof","proof?route=counters"];
     for (const width of [320,390,680,768,1024,1440]) {
       await page.setViewportSize({width,height:820});
       for(const hash of routes) {
@@ -848,7 +880,7 @@ async function run() {
           await page.screenshot({clip:{x:0,y:0,width:1,height:1},timeout:5000});
           await page.waitForFunction(()=>window.testPainted,null,{polling:50});
         }
-        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.circuit-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.experiment-links,.small-lab,.store-table,.revisit-list,.scan-grid,.scan-row,.g-board,.catalog,.gate-bank,.clock-grid,.count-grid,.circuit-index")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.circuit-tabs,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.experiment-links,.small-lab,.store-table,.revisit-list,.scan-grid,.scan-row,.g-board,.catalog,.gate-bank,.clock-grid,.count-grid,.circuit-index,.proof-index,.proof-topic,.proof-route")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
         if(hash.includes("demo=growth")||hash.includes("demo=storage")){
           const space=await page.evaluate(()=>document.querySelector(".time").getBoundingClientRect().left-document.querySelector(".seek").getBoundingClientRect().right);
           assert(space>=0,width+" "+hash+" scrubber and timestamp overlap");
@@ -863,7 +895,7 @@ async function run() {
     await time(316);
     await at("#letters","RULE 30");
     assert.deepEqual(errors,[]);
-    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes, readback and growing-memory circuits and six viewport widths at "+base);
+    console.log("Chromium passed all 64 gate cases, playback, keyboard, editing, shared URLs, unified circuit navigation, moving registers, packets, weighted counters, phase NAND, rolling memory, control clocks, sixteen program modes, readback and growing-memory circuits, ranked Lean results and six viewport widths at "+base);
   } finally {
     await browser.close();
     server?.close();

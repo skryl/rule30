@@ -10,6 +10,37 @@ import {queue, branches} from "../docs/queue.mjs";
 import { spawnSync } from "node:child_process";
 import { GATES, INPUTS, PRINT, program, experiment, evolve } from "../docs/engine.mjs";
 
+import {approaches,proof,proofRevision} from "../docs/research.mjs";
+import {roadmap} from "../docs/proof-view.mjs";
+
+// Each result has one home in the index and a line in a specific revision.
+// Keep the proof inventory separate from counts of runnable circuits.
+{
+  const ids=["tags","counters","memory","words","arithmetic","misc"];
+  assert.deepEqual(approaches.map(route=>route.id),ids);
+  assert.match(proofRevision,/^[a-f0-9]{40}$/);
+  const titles=new Set(),sources=new Set();
+  for(const {id,summary,needs,groups} of approaches){
+    assert(summary&&groups.length>0);
+    if(id==="misc")assert.equal(needs,undefined);
+    else assert(needs.length>0&&needs.every(([step,text])=>step&&text));
+    for(const [topic,entries] of groups){
+      assert(topic&&entries.length>0);
+      for(const [title,note,ref,demo] of entries){
+        assert(title&&note&&!titles.has(title),title);
+        titles.add(title);
+        const [,link]=proof(...ref).match(/href="([^"]+)"/);
+        assert.match(link,/^https:\/\/github\.com\/skryl\/rule30\/blob\/[a-f0-9]{40}\/Rule30\/[\w/]+\.lean#L[1-9]\d*$/);
+        assert(!sources.has(link),link);
+        sources.add(link);
+        if(demo)assert.match(demo,/^(circuits\?|feedback$|instructions$)/);
+      }
+    }
+  }
+  assert.equal(titles.size,311);
+  assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
+}
+
 const cases = [];
 function check(sim, kind, data, arg) {
   let frames=[];

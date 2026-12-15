@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 144](https://rule30.computer/rule30-computer.pdf#page=144) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 144](https://rule30.computer/rule30-computer.pdf#page=144) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -14,8 +14,15 @@ prescribed site would suffice.
 
 | Layout | What the cells supply | What the external reader does |
 | --- | --- | --- |
-| [Bell](../COMPASS_BELL.md), the extended Ring | At every instruction start the head bit and phase feed a one-tick gate. A single cell reports their conjunction for **any table and input**. | [Three synchronized heads](../COMPASS_BELL_SYNC.md) recognize launches on the current row. Two positions and the distance scanned between ticks can grow without bound. |
-| [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | The [local reader](../FORWARD_LOCAL.md) follows two pairs of neighboring cells at up to one site per tick. It counts movements and runs of zeros and uses a walker that can recognize its origin. |
+| [Bell](../COMPASS_BELL.md), the extended Ring | At every instruction start the head bit and phase feed a one-tick gate. A single cell reports their conjunction for **any table and input**. | [One moving pair, a temporary scout and a timing walker](../FORWARD_BELL.md) tell the reader when to sample one site for three ticks. Some positions and restart distances grow without bound. |
+| [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | [One adjacent pair and three walkers](../COMPASS_AXLE.md) recognize both marked ones and tape exhaustion. A separate [continuous test](../FORWARD_WITNESS.md) detects an empty tape from a moving pair and an external timing marker. |
+
+**Why is halting still open?** One Queue reader can check every tick
+after setup. It reports an empty tape when a timing walker is at
+the origin and the front cells differ from `01`. The walker and
+front can be arbitrarily far apart. Both positions still have to be
+tracked externally. A local signal produced by Rule 30 when the
+simulated program halts would remove this dependence.
 
 **Compare two signals.** On Bell a generated one reaches the
 [marked phase at tick 1,671,969](https://rule30.computer/#circuits?demo=growth&mode=bell&t=1671969).
@@ -118,15 +125,20 @@ a four-rule queue empties or grows forever.
 
 The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=145).
 One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=147)
-would settle the question.
+would settle the question. These are our current priorities, based on
+which parts of a proof already work together in a single run. Each
+link in the first column opens the Lean results for that approach.
 
-| Approach | What the construction still needs |
-| --- | --- |
-| [Cyclic tag systems](../PROOF_PLAN.md) | Report a marked one directly, without selecting instruction boundaries externally. |
-| [Two counters](../WATCH_HEAD_WALK.md) | A fixed walk covers every pair. Control either number independently and branch at zero. |
-| [Arithmetic search](../Rule30/Diophantine.lean) | Enumerate candidate inputs and test the equation on each one in a single run. |
-| [Growing words](../MOTOR_TRIPLE.md) | Preserve a readable representation of the operands through arbitrarily many resets and detect the source halt. |
-| [Recurrent memory](../QUAD_SHUTTLE.md) | Select, read and rewrite old records repeatedly while keeping all other data usable. |
+| Approach | What works | Next step toward a proof |
+| --- | --- | --- |
+| [1. Cyclic tag systems](https://rule30.computer/#proof?route=tags) | [Queue](../COMPASS_QUEUE.md) and [Bell](../COMPASS_BELL.md) support arbitrary cyclic tag programs with a reader. | Detect a marked one directly, including arbitrarily late marks. Exclude false positives on every nonhalting input. |
+| [2. Two-counter machines](https://rule30.computer/#proof?route=counters) | [A zero test starts another computation](../WATCH_HEAD_FORK.md) while a count is still readable. | Increment, test and decrement either count independently. Reuse the same controller after every branch. |
+| [3. Recurrent memory and control](https://rule30.computer/#proof?route=memory) | A [signed result](../QUAD_FETCH.md) selects and changes one record. A [feedback loop](../QUAD_SHUTTLE.md) reuses its answer. | Repeat the entire read, compute and write cycle over growing storage while preserving every other record. |
+| [4. Growing word machines](https://rule30.computer/#proof?route=words) | A [single cell](../QUICK_LIBRARY_STEER_SIGNAL.md) signals a genuine turn of the growing register. | Encode a universal program whose data survive each rewrite. Make the turn correspond exactly to halting. |
+| [5. Arithmetic search](https://rule30.computer/#proof?route=arithmetic) | [One proposed solution](../Rule30/Diophantine.lean) can be tested on each run. | Generate every candidate and repeat the equation test on the same run until a solution is found. |
+
+[Misc](https://rule30.computer/#proof?route=misc) collects the shared
+results on logic, information flow and detector limits.
 
 ## What can run repeatedly?
 

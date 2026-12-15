@@ -4,11 +4,23 @@
 An external observer can recover an unbounded sequence of steps on a
 single unedited Rule 30 trajectory. A direct local halt signal would
 allow the observer to remain a tool for verifying the simulation.
+The [Universality page](https://rule30.computer/#proof) ranks the five
+approaches, lists the missing steps for each and links to the checked
+Lean results.
 
 | Construction | Verified | Still required |
 | --- | --- | --- |
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
 | [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm. The [011 program](COMPASS_QUEUE_MASK.md) has a stationary alarm for every finite input. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
+
+**How close is the reader?** On Queue, [one moving pair and three
+walkers](COMPASS_AXLE.md) recognize marked ones and tape exhaustion.
+With [a different arrangement](FORWARD_WITNESS.md), an empty tape can
+be detected every tick after setup by testing a walker's return to the
+origin and two cells at the front. On [Bell](FORWARD_BELL.md) a moving
+pair, a temporary scout and a timing walker identify the three-tick
+readings that matter. All these readers use unbounded positions and
+communication across arbitrary distances. None changes the cells.
 
 **A halt routine.** [Siren](COMPASS_SIREN.md) compiles any marked
 table to a queue that writes `0110` at its first marked one. Every
@@ -86,6 +98,9 @@ in 46 ticks. At equality, U gains one or two in 3,818 ticks. The next
 comparison reads both changed values. The initial difference can be
 arbitrarily large. From the first equality onward it never exceeds two.
 The shared clock and sequential commands restrict these counters.
+A [one-tick connection](WATCH_HEAD_FORK.md) lets a zero test start a
+second computation while the original count remains readable. This
+still needs fresh space for each comparison.
 
 Try to regenerate arbitrarily large differences under control of an
 earlier write. Prove that a single layout supports a decrement of either
@@ -121,7 +136,10 @@ physical cells from growing storage. A change confined to input site
 external inverse recovers them together with the elapsed command count.
 Find a family of physical tests addressing arbitrary depths while
 leaving the other records available. Distant examples by themselves
-give no such family.
+give no such family. A [signed sum](QUAD_FETCH.md) can now select
+one record from an arbitrarily long prepared array, change a bit
+and present the answer at a fixed site. Repeating that operation
+on the updated array is open.
 
 **One write chooses a later address.** In [Sweep](COMPASS_SWEEP.md)
 a new bit controls when a scan stops. Only the final selected record

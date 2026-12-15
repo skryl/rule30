@@ -1,0 +1,202 @@
+import {approaches,proof,proofRevision} from "./research.mjs";
+
+const home="https://github.com/skryl/rule30";
+const size=route=>route.groups.reduce((sum,[,entries])=>sum+entries.length,0);
+const total=approaches.reduce((n,route)=>n+size(route),0);
+const rank=i=>String(i+1).padStart(2,"0");
+const routeLink=id=>"#proof?route="+id;
+
+function result([title,note,ref,demo]){
+  return `<details class="proof-item" data-module="${ref[0]}">
+    <summary><span class="box done" aria-hidden="true">✓</span>${title}</summary>
+    <div><p>${note}</p>${proof(...ref)}${demo?'<a class="source" href="#'+demo+'">Run it →</a>':""}</div>
+  </details>`;
+}
+
+function topic([name,entries]){
+  return `<details class="proof-topic">
+    <summary><span>${name}</span><span class="proof-count">${entries.length}</span></summary>
+    <div class="checklist">${entries.map(result).join("")}</div>
+  </details>`;
+}
+
+function comparison(){
+  return `<div class="pulse-comparison">
+    <span>Same Bell gate, two outcomes</span>
+    <a href="#circuits?demo=growth&mode=bell&t=65">False alarm at 65 →</a>
+    <a href="#circuits?demo=growth&mode=bell&t=1671969">A mark at 1,671,969 →</a>
+  </div>`;
+}
+
+const demos={
+  tags:["tagqueue&word=10&state=1&t=65792","Watch a queue step"],
+  counters:["equity","Compare two counts"],
+  memory:["shuttle&t=1459","Follow a stored result"],
+  words:["stopcell&t=485","See a stop signal"],
+  arithmetic:["balance","Test an equation"]
+};
+
+function missing(needs){
+  return `<div class="proof-gaps"><h3>Missing steps</h3>
+    <ul>${needs.map(([label,text])=>`<li><strong>${label}</strong> · ${text}</li>`).join("")}</ul>
+  </div>`;
+}
+
+function section(route,index){
+  const {id,name,summary,needs,groups,notes}=route;
+  const demo=demos[id];
+  return `<section class="card proof-route${index===0?" headline":""}" data-route="${id}" aria-labelledby="title-${id}">
+    <div class="proof-heading">
+      <h2 id="title-${id}" tabindex="-1">${needs?`<span>${rank(index)}</span>`:""}${name}</h2>
+      ${demo?`<a class="source" href="#circuits?demo=growth&mode=${demo[0]}">${demo[1]} →</a>`:""}
+    </div>
+    <div class="route-overview">
+      <p>${summary}</p>
+      ${id==="tags"?comparison():""}
+      ${needs?missing(needs):""}
+    </div>
+    <h3 class="verified">Lean results <span>${size(route)}</span></h3>
+    ${groups.map(topic).join("")}
+    ${notes.length?`<details class="proof-notes">
+      <summary>Research notes and references</summary>
+      <div>${notes.join("")}</div>
+    </details>`:""}
+    <a class="proof-top" href="#proof">Back to approaches ↑</a>
+  </section>`;
+}
+
+function jump({id,name,short,needs,gap},i){
+  return `<li><a href="${routeLink(id)}" data-jump="${id}" aria-label="${name}">
+    <span class="proof-rank">${needs?rank(i):"–"}</span>
+    <span>${short}<small>${gap}</small></span>
+  </a></li>`;
+}
+
+export function roadmap(){
+  return `<div class="intro proof-intro">
+    <div><h1>Is Rule 30 universal?</h1>
+      <p><strong>Still open.</strong> Five approaches, ranked by how close each is to a complete proof.</p>
+    </div>
+    <div class="actions"><a class="outline" href="${home}/blob/main/PROOF_PLAN.md">Proof plan ↗</a>
+      <a class="outline" href="./rule30-computer.pdf">Whitepaper ↓</a></div>
+  </div>
+  <div class="progress">
+    <aside class="proof-index" aria-label="Approaches to universality">
+      <h2>Approaches</h2>
+      <ol>${approaches.map(jump).join("")}</ol>
+      <div class="proof-search">
+        <label for="find-results">Search Lean results</label>
+        <input type="search" id="find-results" placeholder="Title, topic or theorem" aria-controls="proof-sections">
+        <p id="proof-matches" role="status">${total} results across all groups</p>
+      </div>
+      <details class="proof-standard"><summary>What would prove it?</summary>
+        <p>Choose a known universal source. Encode its program and input in a finite patch between fixed periodic backgrounds. Let Rule 30 run alone.</p>
+        <p>Prove in Lean that each simulated step finishes, preserves all required data and can use unbounded memory. A fixed local signal must occur if and only if the source halts, with no deadline.</p>
+        <p>For example, watch for a finite word anywhere in a row, a pattern at a fixed site, or a sequence at one cell over time.</p>
+      </details>
+    </aside>
+    <div id="proof-sections">
+      <p hidden id="no-results">No matching Lean results. <button type="button">Clear search</button></p>
+      ${approaches.map(section).join("")}
+      <p class="minor">Proof index through · <a href="${home}/commit/${proofRevision}">${proofRevision.slice(0,7)}</a> · Run <code>make check</code> to verify.</p>
+    </div>
+  </div>`;
+}
+
+// Keep the details a reader opened when they jump between approaches or
+// clear a search. Filtering temporarily reveals only matching topics.
+export function showProofs(root,params){
+  const field=root.querySelector("#find-results");
+  const panel=root.querySelector("#proof-sections");
+  const status=root.querySelector("#proof-matches");
+  const empty=root.querySelector("#no-results");
+  const list=[...panel.querySelectorAll(".proof-route")].map(card=>{
+    const link=root.querySelector('[data-jump="'+card.dataset.route+'"]');
+    const topics=[...card.querySelectorAll(".proof-topic")].map(topic=>{
+      const title=topic.querySelector("summary span").textContent;
+      const entries=[...topic.querySelectorAll(".proof-item")].map(item=>({
+        item, text:[title,item.dataset.module,item.textContent].join(" ").toLowerCase()
+      }));
+      return {topic,entries,count:topic.querySelector(".proof-count")};
+    });
+    return {card,link,topics};
+  });
+  function highlight(){
+    const line=window.innerHeight*.25;
+    const visible=list.filter(({card})=>!card.hidden);
+    const atEnd=window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-1;
+    const active=atEnd?visible.at(-1):visible.findLast(({card})=>card.getBoundingClientRect().top<=line)??visible[0];
+    for(const row of list){
+      if(active===row)row.link.setAttribute("aria-current","location");
+      else row.link.removeAttribute("aria-current");
+    }
+  }
+  let saved;
+  function search(){
+    const query=field.value.toLowerCase().trim();
+    const words=query.split(/\s+/);
+    if(query&&!saved)saved=new Set(panel.querySelectorAll(".proof-topic[open]"));
+    let matches=0;
+    panel.classList.toggle("filtering",Boolean(query));
+    for(const {card,topics,link} of list){
+      let found=0;
+      for(const {topic,entries,count} of topics){
+        let n=0;
+        for(const {item,text} of entries){
+          item.hidden=!words.every(w=>text.includes(w));
+          if(!item.hidden)n++;
+        }
+        count.textContent=n;
+        found+=n;
+        topic.hidden=!n;
+        if(query)topic.open=n>0;
+        else if(saved)topic.open=saved.has(topic);
+      }
+      card.hidden=!found;
+      // Leave the index in place while typing. Every link can exit a search.
+      link.classList.toggle("unmatched",!found);
+      card.querySelector(".verified span").textContent=found;
+      matches+=found;
+    }
+    empty.hidden=matches>0;
+    if(!query)saved=null;
+    status.textContent=query?`${matches} of ${total} results`:`${total} results across all groups`;
+    if(panel.getBoundingClientRect().top<0&&field.getBoundingClientRect().top>0){
+      panel.scrollIntoView({block:"start"});
+    }
+    highlight();
+  }
+
+  function jump(query){
+    const target=list.find(({card})=>card.dataset.route===query.get("route"));
+    if(!target){
+      field.value="";
+      search();
+      window.scrollTo(0,0);
+    }else{
+      if(field.value){
+        field.value="";
+        search();
+      }
+      target.card.scrollIntoView({block:"start"});
+      target.card.querySelector("h2").focus({preventScroll:true});
+    }
+    highlight();
+  }
+  field.oninput=search;
+  empty.querySelector("button").onclick=()=>{
+    field.value="";
+    search();
+    field.focus();
+  };
+  // Clicking a link already in the address bar does not fire hashchange.
+  for(const {link} of list)link.onclick=()=>{
+    if(link.hash===location.hash)jump(new URLSearchParams(link.hash.split("?")[1]));
+  };
+  for(const top of panel.querySelectorAll(".proof-top"))top.onclick=()=>{
+    if(location.hash==="#proof")jump(new URLSearchParams());
+  };
+  window.addEventListener("scroll",highlight,{passive:true});
+  jump(params);
+  return {jump,dispose(){window.removeEventListener("scroll",highlight);}};
+}
