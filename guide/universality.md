@@ -43,6 +43,14 @@ this external computation. A [control experiment](../COMPASS_SEAL_CONTROL.md)
 replaces the queue with an expanding solid block on a stripe. The
 same reader still accepts exactly the same commands on every input.
 
+**Can the program arrange a unique final state?** [Drain](../DRAIN.md)
+translates any marked cyclic tag program into one that reaches a
+lone one at its final instruction and then empties exactly when the
+source hits its mark. On the Rule 30 layout, [two probes](../FORWARD_JOIN.md)
+meeting on a zero detect the empty queue. Their paths still depend
+on an external reader. A local signal must carry the distinction
+without the probe labels.
+
 **What if the program writes a stop symbol?** The [Siren compiler](../COMPASS_SIREN.md)
 encodes 0 as `0000` and 1 as `1000`. The first marked one writes `0110`.
 Two adjacent ones now persist on the logical tape, even while the

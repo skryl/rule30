@@ -22,7 +22,17 @@ pair, a temporary scout and a timing walker identify the three-tick
 readings that matter. All these readers use unbounded positions and
 communication across arbitrary distances. None changes the cells.
 
-**A halt routine.** [Siren](COMPASS_SIREN.md) compiles any marked
+**A halt routine.** [Drain](DRAIN.md) compiles any marked table into
+one that presents a unique final one and empties exactly on a source
+mark. This holds even if the unmarked source runs out of data.
+[Join](FORWARD_JOIN.md) now needs only two labelled probes meeting
+on a zero. The four walkers that steer them can still range
+arbitrarily far apart. [Duo](COMPASS_DUO.md) gives another continuous
+alarm with external positions. Replace that steering with a physical
+interaction, or give a local test that identifies the one genuine
+terminal opening.
+
+**A persistent flag.** [Siren](COMPASS_SIREN.md) compiles any marked
 table to a queue that writes `0110` at its first marked one. Every
 subsequent logical tape contains `11`. Each flag produces two more.
 At a qualified write one physical bit reports the flag. Connect this
@@ -561,7 +571,10 @@ The source starts in phase zero. Instruction $h$ fires when the phase
 **before** a step is $h$ and the head is 1. Even an empty appendant can
 fire. An empty queue is silent. Extending the source by a self-loop on an
 empty queue preserves this event. The original `CTS.halted` predicate tests
-emptiness, so this plan uses `Target.marked` instead.
+emptiness. Test `Target.marked` on the original table. Alternatively,
+[Drain.exhaustion](Rule30/DrainCompiled.lean) proves that `CTS.halted`
+on the transformed table is equivalent to the original mark. Its
+[Queue application](Rule30/DrainQueue.lean) retains external sensors.
 
 ## 2. Reduce to a pass over the original word
 
