@@ -1,0 +1,164 @@
+# Scalar arithmetic formulas for the Rule 30 center
+
+[Prize Problem 3](https://rule30prize.org/#problem3) asks how much work it takes
+to compute one center bit. Let $c(t)$ be the bit at the origin at tick $t$ from
+one black cell. We include $c(0)=1$ and use **$N$ samples**, at indices
+$0,\ldots,N-1$.
+
+Consider a formula that receives the **numerical value** of $t$ as a single
+variable. It may use arbitrary constants, addition, subtraction and multiplication.
+A different formula is allowed for each $N$. It must give the specified accuracy
+at **every integer index** in the prefix. No condition is imposed between indices.
+
+| Requirement | Lower bound on degree | Justification |
+| --- | --- | --- |
+| Exact, $N\ge3$ | Number of occurrences of the more common bit, at least $N/2$ | Root count, formalized for integer numerators in [Lean](Rule30/PrizePolynomial.lean) |
+| Absolute error $\le1/3$, $N\ge32$ | $2\lfloor N/80\rfloor+3>N/40$ | Lean interior change and the interpolation proof below |
+
+A formula tree of degree $d$ must have at least $d$ occurrences of $t$.
+Thus both requirements force linear tree size. Horner evaluation of the
+degree-at-most-$N-1$ interpolant shows that linear size suffices if arbitrary
+constants depending on the prefix are free.
+
+For **exact** formulas, the linear size bound also survives arbitrary
+division wherever the expression is defined. See the fraction proof below.
+The approximation bound here only concerns polynomials.
+
+Shared polynomial circuits can reuse a product. With binary multiplication gates,
+multiplicative depth $h$ bounds the degree by $2^h$, so this argument gives
+a logarithmic depth bound there. The input convention matters. An algorithm
+with access to the binary digits of $t$ can extract a bit or branch. Neither
+operation is included here. Even the parity of $t$ would be expensive in this
+scalar formula model. **The general random-access problem remains open.**
+
+## Exact arithmetic and the Lean proof
+
+If a polynomial $P$ takes two distinct values $a,b$ on the prefix, then
+$P-a$ and $P-b$ are both nonzero polynomials. Their respective root counts
+give the two frequency bounds. The first three center samples are $110$,
+so both values occur. This argument works over the reals.
+
+[PrizePolynomial.lean](Rule30/PrizePolynomial.lean) uses only the Lean
+standard library. In the namespace `Rule30.PrizePolynomial`, `DegreeLE`
+expresses the factorization of $P(t)-P(u)$ by $t-u$ with a degree drop.
+`DegreeLE.frequency` applies it once per matching sample.
+`Formula.lower` proves $N\le2L$ and $N\le 2^{h+1}$ for a formula with
+$L$ time leaves and multiplication depth $h$.
+
+The formal syntax uses integer constants, sums and products, and permits any
+two distinct integer output labels. Rational coefficients are covered by
+clearing denominators. For a rational formula, track an integer numerator
+and a positive constant denominator at each node. At a sum, multiply the
+two numerators by the opposite denominators and add. At a product, multiply
+the numerators. Negation uses the constant $-1$. This conversion preserves
+the number of time leaves. To bound depth for the original rational circuit,
+use its degree directly, since the final constant denominator has no effect
+on degree.
+
+**Exact division.** The Lean theorem `Fraction.lower` allows the time
+variable in denominators. Write each subexpression as $P/Q$. A reciprocal
+swaps the polynomials. Addition by cross multiplication and multiplication
+of fractions keep the degrees of both resulting polynomials at most the sum
+of the two children’s time-leaf counts. At the root, $Q$ must be nonzero at
+every sample. Each zero of the trace is a root of $P$, and each one is a
+root of $P-Q$. Both polynomials are nonzero since both colors occur.
+Consequently at least $N/2$ time leaves are required. This establishes a
+formula-tree lower bound even when division is available at unit cost.
+
+For an additional exact **polynomial** bound, let $p\ge3$ be prime with $p\le N$.
+Every real polynomial matching $c$ on the prefix has degree at least $p-1$.
+Otherwise its $(p-1)$st forward difference at zero would vanish, giving
+
+$$
+0=\sum_{j=0}^{p-1}(-1)^{p-1-j}\binom{p-1}{j} c(j).
+$$
+
+The coefficients are all $1$ modulo $p$, since
+$\binom{p-1}{j}\equiv(-1)^j\pmod p$. The sum then counts the ones modulo
+$p$, impossible because both colors occur. This prime bound is a paper
+argument. The Lean proof above uses root counting.
+
+## Bounded-error arithmetic
+
+The Rule 30 input is the following kernel-checked fact.
+
+**Interior change.** For $N\ge32$, there is some $t$ with
+$N\le5t$, $5(t+1)<4N$ and $c(t)\ne c(t+1)$.
+The theorem `interior_change` applies [the two color windows](Rule30/PrizeWindows.lean)
+at $\lfloor N/4\rfloor$. Both colors occur before $4N/5$, hence some
+adjacent samples there differ. This argument does not assume balance or
+nonperiodicity.
+
+Here is a direct interpolation proof of the remaining claim, outside Lean.
+Suppose $|P(j)-c(j)|\le1/3$ at the $N$ sample indices. Center coordinates
+on the transition and double the spacing by defining
+
+$$
+Q(z)=P\left(t+\frac{1+z}{2}\right),\qquad m=\lfloor N/80\rfloor,
+\qquad A=\{1,9\}\cup\{a_i=32i-1:1\le i\le m\}.
+$$
+
+Use both signs of every node in $A$. All evaluation indices are integers
+in the prefix. The pair $\pm9$ uses $t-4,t+5$. Pair $\pm a_i$ uses
+$t+1-16i,t+16i$, and $16m\le N/5$. Thus
+
+$$
+|Q(1)-Q(-1)|\ge 1/3,
+\qquad |Q(a)-Q(-a)|\le5/3\quad(a\in A).
+$$
+
+If $\deg P<2m+3$, the coefficient of $z^{2m+3}$ in the Lagrange interpolant
+on these $2m+4$ distinct nodes vanishes. Write
+$w_a=1/(2a\prod_{b\in A\setminus\{a\}}(a^2-b^2))$.
+The coefficients for opposite nodes have opposite signs, so
+
+$$
+0=\sum_{a\in A} w_a\big(Q(a)-Q(-a)\big).
+$$
+
+We show that the central pair dominates. For $a>1$ let
+$R_a=|w_a/w_1|$. Cancelling the mutual factor gives
+
+$$
+R_a=\frac1a\prod_{b\in A\setminus\{1,a\}}\frac{b^2-1}{|b^2-a^2|}.
+$$
+
+* For $a=9$, each factor is $1+80/(a_i^2-81)\le1+1/(11i^2)$,
+  since $a_i\ge31i$. The positive increments sum to at most $2/11$,
+  using $1/i^2\le1/(i(i-1))$ for $i\ge2$. For nonnegative $u_i$
+  with $\sum u_i<1$, $\prod(1+u_i)\le1/(1-\sum u_i)$, by multiplying
+  $(1+u_i)^{-1}\ge1-u_i$ and using induction. Hence $R_9\le11/81$.
+* For $a=a_i$, each factor from another outer pair $j\ne i$ satisfies
+
+  $$
+  \frac{a_j^2-1}{|a_j^2-a_i^2|}
+  =\frac{j(16j-1)}{|j-i|(16(j+i)-1)}
+  \le\frac{j^2}{|j-i|(j+i)}.
+  $$
+
+  Multiplying the last expression over $1\le j\le m$, $j\ne i$, gives
+  $2(m!)^2/((m-i)!(m+i)!)\le2$. The remaining factor comes from $9$,
+  so $R_{a_i}\le160/(a_i(a_i^2-81))\le1/(160i^2)$.
+
+Therefore $\sum_{a>1}R_a\le11/81+1/80<1/5$. The vanishing coefficient
+would imply $1/3\le(5/3)\sum_{a>1}R_a<1/3$. This contradiction proves
+the claimed degree bound.
+
+## Independent check using approximate degree
+
+[Paturi's theorem](https://doi.org/10.1145/129712.129758) also gives the
+asymptotic lower bound. See the error convention and Theorem 3.3 in
+[Beals, Buhrman, Cleve, Mosca and de Wolf](https://arxiv.org/abs/quant-ph/9802049).
+For the symmetric Boolean function $F(x)=c(|x|)$ on $M=N-1$ bits, set
+
+$$
+\Gamma(F)=\min_{0\le k<M,\ c(k)\ne c(k+1)}|2k-M+1|.
+$$
+
+Its real approximate degree at pointwise error $1/3$ is
+$\Theta(\sqrt{M(M-\Gamma(F))})$. The interior change gives
+$M-\Gamma(F)=\Omega(N)$. Substituting $t=\sum_i x_i$ into an approximating
+scalar polynomial produces an approximant to $F$ of at most the same
+degree, including after multilinearization. This proves the scalar
+$\Omega(N)$ bound. The substitution is a proof device. It gives no such
+bound for polynomials in the $\lceil\log_2 N\rceil$ individual input bits.
