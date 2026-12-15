@@ -30620,3 +30620,48 @@ audit_batch {
 #print axioms HiddenTile.Selector.Cascade.controls
 #print axioms HiddenTile.Selector.Cascade.directs
 }
+
+audit_batch {
+#print axioms Watched.Control.Seven.Edge.Harbor.stationary
+#print axioms Watched.Control.Seven.Edge.Harbor.cycle
+#print axioms Watched.Control.Seven.Edge.Harbor.activate
+#print axioms Watched.Control.Seven.Edge.Harbor.delayed
+#print axioms Watched.Control.Seven.Edge.Harbor.allTimes
+#print axioms Watched.Control.Seven.Edge.Harbor.first
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.edited
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.effect
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.opposite
+#print axioms Watched.Control.Seven.Edge.Harbor.western
+#print axioms Watched.Control.Seven.Edge.Harbor.encoded
+#print axioms Watched.Control.Seven.Edge.Harbor.word
+#print axioms Watched.Control.Seven.Edge.Harbor.when
+#print axioms Watched.Control.Seven.Edge.Harbor.move
+#print axioms Watched.Control.Seven.Edge.Harbor.walk
+#print axioms Watched.Control.Seven.Edge.Harbor.change
+#print axioms Watched.Control.Seven.Edge.Harbor.period
+#print axioms Watched.Control.Seven.Edge.Harbor.backward
+#print axioms Watched.Control.Seven.Edge.Harbor.restore
+#print axioms Watched.Control.Seven.Edge.Harbor.skew
+#print axioms Watched.Control.Seven.Edge.Harbor.periodic
+#print axioms Watched.Control.Seven.Edge.Harbor.phase
+#print axioms Watched.Control.Seven.Edge.Harbor.start
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.visit
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.all
+#print axioms Watched.Control.Seven.Edge.Harbor.normal
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.output
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.window
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.every
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.turn
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.agree
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.link
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.sync
+#print axioms Watched.Control.Seven.Edge.Harbor.Ready.ordinary
+#print axioms Watched.Control.Seven.Edge.Harbor.Follows.shove
+#print axioms Watched.Control.Seven.Edge.Harbor.Follows.coast
+#print axioms Watched.Control.Seven.Edge.Harbor.follows
+#print axioms Watched.Control.Seven.Edge.Harbor.striped
+#print axioms Watched.Control.Seven.Edge.Harbor.Striped.step
+#print axioms Watched.Control.Seven.Edge.Harbor.roll
+#print axioms Watched.Control.Seven.Edge.Harbor.moveMatch
+#print axioms Watched.Control.Seven.Edge.Harbor.wait
+}

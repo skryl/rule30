@@ -679,3 +679,4 @@ import Rule30.WatchHeadCanalRunwayResult
 import Rule30.CompassQueueFlareRunwayLiveResult
 import Rule30.ForwardLoomOffsetHistory
 import Rule30.CompassBellCrestSelectorCarryControl
+import Rule30.CompassBellApertureSevenHarbor
