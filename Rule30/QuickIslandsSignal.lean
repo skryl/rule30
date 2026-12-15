@@ -34,7 +34,6 @@ theorem sees.add (a : sees u m p) (b : sees (run u m) n q) :
   by_cases e : t<m
   · rw [earlier e,earlier e]
     exact a _ e
-
   have g : m≤t := by omega
   rw [later g,later g]
   have c := b (t-m) (by omega)

@@ -23,6 +23,26 @@ for bit in site_one:
     last_five = ((last_five << 1) | bit) & 31
 ```
 
+## Which column is zero?
+
+The physical coordinate increases to the right. Time runs down.
+Site 0 is the origin, the center column for a single seed placed at
+zero. On Islands we place 0 at the right edge of the control region.
+It need not bisect the finite input.
+
+```text
+site     …  −2 −1  0  1  2  3  4  5  6  7  8  9  …
+                   │  │  │              │     │
+                control  │              └──┬──┘
+                      │  hit           register at
+                   reply                slot start
+```
+
+Translating the whole initial row one place left moves the reply
+column to 0. Translating it two places left moves the hit column to
+0 instead. The [update rule](Rule30/Basic.lean) uses only relative
+positions i−1, i and i+1. The signal words and dates stay the same.
+
 ## Try a real generated mark
 
 On input `11001100`, each of two writers appends `1000`. The first
@@ -47,7 +67,7 @@ make orbit_fast
 python3 quick_islands_signal.py 11001100
 python3 quick_islands_signal.py 11001100 --flip 10 --written
 python3 -m unittest discover -s tests -p 'test_quick_islands*.py'
-lake build Rule30.QuickIslandsSignalResult
+lake build Rule30.QuickIslandsSignalOnly
 ```
 
 ## Why the words are safe
@@ -70,6 +90,14 @@ prove the exact dictionary on an ordinary orbit for any plan, even
 an infinite one. Signal.all_marks and correct apply it to both tag
 layouts and all tapes of the four-rule system. The proof covers
 all ticks after the last input slot as well.
+
+[Signal.only and alternative](Rule30/QuickIslandsSignalOnly.lean)
+give an exact account of the one-cell change for all future time.
+On a separate orbit, flip site 7 once at a slot boundary or just
+after a write at offset 60 in a slot without a test. Precisely the
+later answer ticks at site 1 change, including the current answer
+if a test is still due. Every header remains intact. This covers
+all time windows, including those that straddle the edit.
 
 The stationary cell emits its own test flag and answer. The input
 encoder still supplies the opportunities. A universal construction

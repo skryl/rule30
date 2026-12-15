@@ -1,6 +1,7 @@
 import unittest
 
 from quick_islands_signal import frames, hits, replay
+from quick_islands_grove import coded, paired
 from rule30 import words
 
 
@@ -35,3 +36,10 @@ class Signal(unittest.TestCase):
             x = replay("10001100"*n+"1100")
             self.assertEqual(tuple(b for _, b in x.replies), (0,)*n+(1,))
             self.assertEqual(x.alarms, (3840*n+1757,))
+
+    def test_odd_mismatches(self):
+        tape = coded(1, paired("111", "101"))
+        self.assertEqual(replay(tape).replies, ((15198, 0), (18078, 1), (20958, 1)))
+        edited = replay(tape, 54, True)
+        self.assertEqual(edited.replies, ((15198, 1), (18078, 0), (20958, 0)))
+        self.assertEqual(edited.changed, (15198, 18078, 20958))
