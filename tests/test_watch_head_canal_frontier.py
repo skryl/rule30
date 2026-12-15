@@ -31,3 +31,17 @@ class FrontierTest(TestCase):
         self.assertEqual(f.replay(4, backend="python"), ("python", 516))
         if EXE.is_file():
             self.assertEqual(f.replay(1000)[1], 129000)
+
+    def test_all_phases(self):
+        p = Path(f.__file__).with_name("Rule30") / "WatchHeadCanalFrontierPhases.lean"
+        self.assertEqual(f.phase_table(), p.read_text())
+        rng = Random(533)
+        for phase in range(13):
+            for n in (1, 4):
+                t = 129*n + 10 - (phase - 1) % 13
+                self.assertEqual(f.phase_replay(n, phase)[1], t)
+                east = f"{rng.getrandbits(320):0320b}"
+                self.assertIn(f.phase_replay(n, phase, east)[1], (None, t))
+        self.assertEqual(f.phase_replay(2, 0, backend="python"), ("python", 256))
+        with self.assertRaises(ValueError):
+            f.phase_replay(0, 12)

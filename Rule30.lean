@@ -632,3 +632,5 @@ import Rule30.CompassBellApertureSevenRotorOrder
 import Rule30.WatchHeadCanalDockSeedSpaceResult
 import Rule30.CompassBellCrestBorrowStream
 import Rule30.WatchHeadCanalFrontierLimit
+import Rule30.WatchHeadCanalFrontierFast
+import Rule30.WatchHeadCanalFrontierCone

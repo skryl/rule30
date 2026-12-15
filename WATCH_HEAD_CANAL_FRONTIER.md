@@ -53,3 +53,28 @@ lake build Rule30.WatchHeadCanalFrontierLimit
 The replay locates b at 41n and checks sites 0 and 1 on every
 ordinary tick. Its finite horizon comes from the theorem. A missed
 contact at that horizon does not imply permanent silence.
+
+## All thirteen starting phases
+
+Let p be 1 through 13, using 13 for phase zero. At station n ≥ 1
+the earliest possible tick is **129n + 11 − p**. On the ordinary
+phase-zero wall this gives 127, 256, 385 and so on. Only the first
+hop depends on the launch phase.
+
+| p | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| First hop | 139 | 138 | 137 | 136 | 135 | 134 | 133 | 132 | 131 | 130 | 129 | 128 | 127 |
+| Eastern seed | 37 | 9 | 14 | 19 | 7 | 9 | 28 | 7 | 0 | 1 | 16 | 8 | 29 |
+
+Write the integer in little-endian order starting at b+1 and
+fill the east with zeros. Each example needs at most six bits.
+The free continuation guarantee for the longer sixteen-bit packet
+above applies at phase 11. The shorter examples use the specified
+zero continuation.
+
+[The phase bound](Rule30/WatchHeadCanalFrontierWindow.lean) enters
+one certificate at thirteen different bands, sharing the last 120
+entries with the phase-11 check. [The construction](Rule30/WatchHeadCanalFrontierFast.lean)
+checks each seed, including the complete transition to a regenerated
+packet at the first station. Use `--phase 0 --stations 1000` for the
+standard wall and `--phase-table` to regenerate the extra entries.

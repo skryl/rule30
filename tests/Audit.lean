@@ -27846,3 +27846,29 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.checked
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.duration
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.drop
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.startHere
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.complete
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.length
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.covers
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.bits
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.dispatched
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.layout
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.east
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.west
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.attained
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.passage
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.guarded
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.standard
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.aligned
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.cold
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.repeats
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.front
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.region
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Frontier.motion
+}
