@@ -58,6 +58,19 @@ readout. An external schedule aligns the two traces. The stationary
 detector runs continuously, including between those observations.
 The valid tapes encode a comparison, so this is a restricted program.
 
+[Pace](COMPASS_BELL_CREST_GRID_PACE.md) uses two changed cells with
+**exactly 13 ticks per binary command**. The 36-phase source has
+padding to align the two clocks. On each live visit to phase 15,
+site 2 gives the head at offset 10. At offset 11 the detector shows
+`01` exactly on a mark. It never reports earlier. This is a second
+restricted comparison family with a permanent silent case.
+
+[Sync](WATCH_HEAD_CANAL_SYNC.md) handles any number of independent
+letters in a two-phase program. The first success can occur after
+any number of misses. Six stationary sites give the decision at the
+start of each reached phase-one test. The input positions encode
+the spacing between tests. Each signal is a copy of an original bit.
+
 ## How much can the machine recognize?
 
 * **Queue.** [Three independent inputs](WATCH_HEAD_CANAL_TRIPLE.md)

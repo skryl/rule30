@@ -595,3 +595,5 @@ import Rule30.CompassQueueFlareLateResume
 import Rule30.WatchHeadCanalSplitSimulation
 import Rule30.ForwardLoomStrideHistory
 import Rule30.CompassBellApertureSevenCircuitPhases
+import Rule30.WatchHeadCanalSyncEdit
+import Rule30.CompassBellCrestGridPaceRegular
