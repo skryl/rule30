@@ -1135,3 +1135,4 @@ import Rule30.QuickStopBinaryResult
 import Rule30.CompassBellCrestTempoFieldCarryChoralTests
 import Rule30.CompassBellApertureSevenSoundSlotFamily
 import Rule30.WatchHeadCanalOctetResult
+import Rule30.QuickStopShelfRadius
