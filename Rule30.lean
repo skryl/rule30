@@ -664,3 +664,5 @@ import Rule30.WatchHeadCanalLaneGrowthResult
 import Rule30.ForwardLoomBooksHistory
 import Rule30.CompassQueueFlareRetryTrace
 import Rule30.ForwardLoomDepthHistory
+import Rule30.HiddenTileAcornInputs
+import Rule30.CompassBellCrestSelectorSlot
