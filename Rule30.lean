@@ -262,6 +262,11 @@ import Rule30.TwoAffineChoiceTime
 import Rule30.TwoSixValveFixedSharp
 import Rule30.TwoRenewSign
 import Rule30.TwoAffineTime
+import Rule30.TwoAffineMax
+import Rule30.DoubleRelayReturnZero
+import Rule30.TwoSixValveJointSharp
+import Rule30.DoubleTapeThreePickPair
+import Rule30.TwoRenewChain
 -- End noncyclic research
 
 import Rule30.Cascade

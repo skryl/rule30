@@ -78,6 +78,30 @@ from n=1 onwards. Thus the next guard is checked everywhere too.
 The test at A=0 covers the detached zero case. Repeat the argument
 along B. This proves `Valid.all` on every natural pair.
 
+## Inferring the dispatch and the largest guard
+
+Given the readouts and updates, [Search.plan](Rule30/TwoAffineSearch.lean)
+discards any supplied guard and dispatch. Start with all 8D combinations
+of phase, live trit and bank flags. For each combination try all three
+exits. An exit must work on every grid point with these flags and lead
+either to a genuine halt or to a surviving combination with exactly the
+required configuration. Remove combinations that have no exit and repeat
+until stable. Every changing pass removes at least one combination.
+Choose the first surviving exit for each remaining combination.
+
+[Search.admitted](Rule30/TwoAffineMax.lean) characterizes the result.
+A starting point is enabled exactly if **some** valid guard and
+dispatch on the same readouts and updates admits it. Every valid
+guard survives each deletion by induction. At convergence the choices
+pass the grid, so one plan admits all such points together.
+An empty guard is possible. The compiler checks the requested entry.
+
+[The Python implementation](two_affine.py) uses the ordinary interpreter
+from `double_live_grid.py`. On the example it recovers the Lean
+dispatch and disables exactly the two cases at phase 3 with trit 1
+and B positive, regardless of A. The inference and the check run before
+the input is installed.
+
 ## The physical contract and the restriction
 
 Let D be the number of phases and N = (max(A,B)+3)D. Each bank
@@ -101,5 +125,13 @@ registers. The amounts are recovered from the phase, trit and banks
 in the simulation relation.
 
 ```sh
-lake build Rule30.TwoAffineChoiceTime
+lake build Rule30.TwoAffineChoiceTime Rule30.TwoAffineMax
+make preload_fast
+python3 -m unittest tests.test_two_affine
+python3 two_affine.py 0 1 --replay
 ```
+
+The replay builds 2,302,494 input sites, checks the 427-cell pattern
+at every tick through shutdown and samples 25 instruction boundaries.
+The original row first fires at 27876. Clearing site −2 produces no
+match. The proof extends the finite observation to the infinite future.
