@@ -1310,3 +1310,4 @@ import Rule30.ForwardLoomOctetNand
 import Rule30.HiddenTileHollySpanOrbit
 import Rule30.CompassBellApertureSevenSoundPortClashCausal
 import Rule30.HiddenTileHollySpanEdit
+import Rule30.WatchHeadCanalMeterResult
