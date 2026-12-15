@@ -66,4 +66,40 @@ theorem pack_eq (a : Train) (k : Nat) :
     pack a k=List.ofFn (fun i : Fin (k+1) => west a (k-i.val) 0) :=
   assembled a (k+1) k (by omega)
 
+/- Unrolling the proof recursion in the interpreter uses one stack
+frame per cell. Compute the very same patch with a tail-recursive loop
+instead, using the library's stack-safe right fold for the first column. -/
+private def advance (s : Stack) : Stack :=
+  ⟨s.next,(s.next >>> 1) ^^^ (s.next ||| s.current),s.next.testBit 0 :: s.row⟩
+
+private def loop : Nat → Stack → Stack
+  | 0, s => s
+  | k+1, s => loop k (advance s)
+
+private theorem loop_columns (a : Train) (n k i : Nat) :
+    loop k (columns a n i)=columns a n (i+k) := by
+  induction k generalizing i with
+  | zero => rfl
+  | succ k ih =>
+    change loop k (columns a n (i+1))=_
+    rw [ih,show i+1+k=i+(k+1) by omega]
+
+private def bits (w : List Bool) :=
+  w.foldr (fun b u => b.toNat ||| (u <<< 1)) (0 : Nat)
+
+private theorem bits_pack (w : List Bool) : bits w=Watched.pack w := by
+  induction w with
+  | nil => rfl
+  | cons b w ih => rw [Watched.pack,← ih];rfl
+
+def fastPack (a : Train) (k : Nat) : List Bool :=
+  let u := bits (List.ofFn fun i : Fin (k+1) => a i.val)
+  (loop k ⟨u,(u >>> 1) ^^^ u,[a 0]⟩).row
+
+@[csimp] theorem pack_fast : pack=fastPack := by
+  funext a k
+  rw [fastPack,bits_pack]
+  change (columns a (k+1) k).row=(loop k (columns a (k+1) 0)).row
+  rw [loop_columns,Nat.zero_add]
+
 end Rule30.Double.Live

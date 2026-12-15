@@ -376,6 +376,57 @@ audit_batch {
 #print axioms Double.Relay.Pair.halts
 #print axioms Double.Relay.Pair.times
 }
+
+audit_batch {
+#print axioms Double.Live.pack_fast
+#print axioms Two.Halve.event
+#print axioms Two.Halve.read
+#print axioms Two.Halve.At.test
+#print axioms Two.Halve.At.next
+#print axioms Two.Halve.At.moving
+#print axioms Two.Halve.At.turn
+#print axioms Two.Halve.At.accept
+#print axioms Two.Halve.At.odd
+#print axioms Two.Halve.live
+#print axioms Two.Halve.instruction
+#print axioms Two.Halve.simulation
+#print axioms Two.Halve.fixed_size
+#print axioms Two.Halve.prepared
+#print axioms Two.Halve.correct
+#print axioms Two.Halve.at_tick
+#print axioms Two.Halve.accepts
+#print axioms Two.Halve.accepts_binary
+#print axioms Two.Halve.classification
+#print axioms Two.Halve.separation
+#print axioms Two.Halve.nonperiodic
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.simulation
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.prepared
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.loop
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.signal
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.quiet
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.detector_iff
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.duration
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.decision
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.erase
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.one_site
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.causal
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.identical
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.direct_correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Stop.Wave.same_guard
+#print axioms Double.Live.Route.Clock.free
+#print axioms Double.Live.Route.Clock.report
+#print axioms Double.Live.Route.Clock.phase_at
+#print axioms Double.Live.Route.Clock.phase_local
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.restored
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.recurring
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.cycles
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.carry
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.controlled
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.downstream
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.pulse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.fire
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

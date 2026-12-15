@@ -14,10 +14,12 @@ any nonhalting input, including the long waits between instructions.
 The precise limitation matters. **The detector is wired to a
 control bit that already exists at installation.** That same bit
 persists on a moving ray and selects the branch at Y-zero. The
-stationary signal starts from its initial value. It does not wait
-for the final Y-zero to send a new message. The construction
-handles this particular program. General two-counter control and
-a fixed detector launched by a newly computed halt remain open.
+stationary signal starts from its initial value. The separate
+[downstream construction](COMPASS_GROWTH_COUNTER_WAVE.md) waits
+for the final Y-zero marker to write the receiver, and proves
+that removing the marker cancels the positive detection forever.
+Both handle this particular program. General two-counter control
+remains open.
 
 ## Ordinary instruction table
 

@@ -30,6 +30,10 @@ import Rule30.DoubleTapeSwitch
 import Rule30.DoubleLiveTransferEdit
 import Rule30.DoubleRelayPair
 import Rule30.DoubleLiveRouteSwitched
+import Rule30.TwoHalveInput
+import Rule30.CompassGrowthCounterWaveSeed
+import Rule30.DoubleLiveRoutePhase
+import Rule30.DoubleTapeFire
 -- End noncyclic research
 
 import Rule30.Cascade
