@@ -357,4 +357,298 @@ theorem rare_center_color (v : Bool) (h : Sparse (Center.weight Counter.one 0 v 
   apply (sparse_changes_iff Counter.one 0).mp
   exact h.majorant 2 1 (changes_weight Counter.one 0 v)
 
+/-! A joint estimate for growing windows. The two observations
+(center, center OR right) distinguish the three stationary phases.
+The pinning law propagates these phases in time linear in the radius. -/
+
+private def phase (y : Row) (i : Int) : Bool × Bool := (y i, y i || y (i+1))
+
+private def switched (x : Row) (i : Int) (t : Nat) :=
+  decide (phase (run x t) i ≠ phase (run x (t+1)) i)
+
+private def credit (y : Row) (i : Int) := (y i).toNat + 2 * (!y i && y (i+1)).toNat
+
+private theorem switches_bound (x : Row) (i : Int) (n : Nat) :
+    2 * tally (switched x i) n ≤ 3 * changes x i n + 2 := by
+  have stronger :
+      2 * tally (switched x i) n ≤ 3 * changes x i n + credit (run x n) i := by
+    induction n with
+    | zero => exact Nat.zero_le _
+    | succ n ih =>
+      have le : 2 * (switched x i n).toNat + credit (run x n) i ≤
+          3 * (change x i n).toNat + credit (run x (n+1)) i := by
+        simp only [switched, phase, change, credit, run, step, Int.add_sub_cancel,
+          show i+1+1 = i+2 by omega]
+        cases run x n (i-1) <;> cases run x n i <;> cases run x n (i+1) <;>
+          cases run x n (i+2) <;> decide
+      rw [tally, changes_next]
+      omega
+  have small : credit (run x n) i ≤ 2 := by
+    unfold credit
+    cases run x n i <;> cases run x n (i+1) <;> decide
+  omega
+
+private def mirror (p : Bool × Bool) := (p.1 ^^ p.2, p.2)
+
+private theorem reflect_phase (y : Row) (i : Int) (still : step y i = y i) :
+    phase y (i-1) = mirror (phase y i) := by
+  simp only [phase, step, mirror, Int.sub_add_cancel] at *
+  revert still
+  cases y (i-1) <;> cases y i <;> cases y (i+1) <;> decide
+
+private theorem west (x : Row) (i : Int) (t d : Nat) (p : Bool × Bool)
+    (h : ∀ k ≤ d, phase (run x (t+k)) i = p) :
+    phase (run x t) (i-d) = (if d%2 = 0 then p else mirror p) := by
+  induction d generalizing i p with
+  | zero => simpa using h 0 (by omega)
+  | succ d ih =>
+    have prev (k : Nat) (hk : k ≤ d) : phase (run x (t+k)) (i-1) = mirror p := by
+      have eq := congrArg Prod.fst ((h (k+1) (by omega)).trans (h k (by omega)).symm)
+      rw [← Nat.add_assoc, run] at eq
+      rw [reflect_phase _ _ eq, h k (by omega)]
+    rw [show i-↑(d+1) = i-1-d by omega, ih _ _ prev]
+    have twice : mirror (mirror p) = p := by
+      rcases p with ⟨a,b⟩
+      cases a <;> cases b <;> decide
+    by_cases z : d%2 = 0
+    · simp [z, show (d+1)%2 ≠ 0 by omega]
+    · simp [z, show (d+1)%2 = 0 by omega, twice]
+
+private theorem blank_east (x : Row) (i : Int) (t d : Nat)
+    (h : ∀ k ≤ d, phase (run x (t+k)) i = (false, false)) :
+    run x t (i+d) = false := by
+  induction d generalizing i with
+  | zero => simpa [phase] using congrArg Prod.fst (h 0 (by omega))
+  | succ d ih =>
+    rw [show i+↑(d+1) = i+1+d by omega]
+    apply ih
+    intro k hk
+    have a := h k (by omega)
+    have b := h (k+1) (by omega)
+    rw [← Nat.add_assoc, run] at b
+    simp only [phase, step, Int.add_sub_cancel] at *
+    revert a b
+    cases run x (t+k) (i-1) <;> cases run x (t+k) i <;> cases run x (t+k) (i+1) <;>
+      cases run x (t+k) (i+1+1) <;> decide
+
+/-- Waiting time supplied by the faster five-pair pinning lemma. -/
+def waitTicks (r : Nat) := 9 * ((r+2)/2) - ((r+2)/2)/5
+
+private theorem pin_east (x : Row) (i : Int) (r t d : Nat)
+    (late : waitTicks r ≤ t) (pos : 0 < d) (near : d ≤ r+1)
+    (pulse : ∀ u, t ≤ u + waitTicks r → u ≤ t → run x u i = true) :
+    run x t (i+d) = decide (d%2 = 0) := by
+  let k := (d+1)/2
+  have p := Center.moving_pin_fast (n:=k) (x:=run x (t-waitTicks r))
+    (i:=i) (h:=waitTicks r) (by
+      intro j hj
+      rw [← run_add]
+      exact pulse _ (by omega) (by omega))
+    (waitTicks r) d (by unfold k; omega) (by unfold k; omega)
+    (by unfold k waitTicks; omega) (by omega)
+  rw [← run_add, Nat.sub_add_cancel late] at p
+  rw [p]
+  by_cases even : d%2 = 0
+  · rw [decide_eq_true even, decide_eq_true (show d = 2*k by unfold k; omega)]
+  · rw [decide_eq_false even, decide_eq_false (show d ≠ 2*k by unfold k; omega)]
+
+private theorem stable (x : Row) (i : Int) (t r : Nat) (late : waitTicks r ≤ t)
+    (quiet : ∀ u, t ≤ u+waitTicks r → u ≤ t+r → switched x i u = false)
+    (v : Nat) (lo : t ≤ v+waitTicks r) (hi : v ≤ t+r+1) :
+    phase (run x v) i = phase (run x t) i := by
+  have same (w : Nat) (hw : t-waitTicks r ≤ w) (hw' : w ≤ t+r+1) :
+      phase (run x w) i = phase (run x (t-waitTicks r)) i := by
+    induction w with
+    | zero => rw [show t-waitTicks r = 0 by omega]
+    | succ w ih =>
+      by_cases eq : t-waitTicks r = w+1
+      · rw [eq]
+      have step := quiet w (by omega) (by omega)
+      simp only [switched, decide_eq_false_iff_not, ne_eq, Classical.not_not] at step
+      exact step.symm.trans (ih (by omega) (by omega))
+  exact (same v (by omega) hi).trans (same t (by omega) (by omega)).symm
+
+private theorem east (x : Row) (i : Int) (t r d : Nat) (late : waitTicks r ≤ t)
+    (quiet : ∀ u, t ≤ u+waitTicks r → u ≤ t+r → switched x i u = false)
+    (near : d ≤ r+1) :
+    run x t (i+d) = (if d%2 = 0 then run x t i else !run x t i && run x t (i+1)) := by
+  have same := stable x i t r late quiet
+  by_cases here : d = 0
+  · simp [here]
+  cases c : run x t i with
+  | true =>
+    have on_ (u : Nat) (lo : t ≤ u + waitTicks r) (hi : u ≤ t) : run x u i = true :=
+      (congrArg Prod.fst (same u lo (by omega))).trans c
+    rw [pin_east _ _ _ _ _ late (by omega) near on_]
+    by_cases z : d%2 = 0 <;> simp [z]
+  | false =>
+    cases b : run x t (i+1) with
+    | false =>
+      have clear (k : Nat) (hk : k ≤ d) : phase (run x (t+k)) i = (false,false) := by
+        rw [same _ (by omega) (by omega), phase, c, b]
+        rfl
+      rw [blank_east _ _ _ _ clear]
+      simp
+    | true =>
+      by_cases one : d = 1
+      · simp [one, b]
+      have on_ (u : Nat) (lo : t ≤ u + waitTicks r) (hi : u ≤ t) : run x u (i+1) = true := by
+        have h := same u lo (by omega)
+        simp [phase, c, b] at h
+        simpa [h.1] using h.2
+      rw [show i+(d : Int) = i+1+↑(d-1) by omega,
+          pin_east _ _ _ _ _ late (by omega) (by omega) on_]
+      by_cases z : d%2 = 0
+      · simp [z, show (d-1)%2 ≠ 0 by omega]
+      · simp [z, show (d-1)%2 = 0 by omega]
+
+private theorem quiet_profile (x : Row) (i : Int) (t r : Nat) (late : waitTicks r ≤ t)
+    (quiet : ∀ u, t ≤ u+waitTicks r → u ≤ t+r → switched x i u = false)
+    (j : Int) (lo : i-r-1 ≤ j) (hi : j ≤ i+r+1) :
+    run x t j = (if (j-i)%2 = 0 then run x t i else !run x t i && run x t (i+1)) := by
+  by_cases side : i ≤ j
+  · have e := east x i t r (j-i).toNat late quiet (by omega)
+    rw [show i+↑(j-i).toNat = j by omega] at e
+    simpa only [show ((j-i).toNat%2 = 0) = ((j-i)%2 = 0) by exact propext (by omega)] using e
+  · have w := west x i t (i-j).toNat (phase (run x t) i) (by
+      intro k hk
+      exact stable x i t r late quiet _ (by omega) (by omega))
+    rw [show i-↑(i-j).toNat = j by omega] at w
+    have p := congrArg Prod.fst w
+    by_cases z : (j-i)%2 = 0
+    · simpa [phase, z, show (i-j).toNat%2 = 0 by omega] using p
+    · simp only [if_neg z]
+      rw [if_neg (show (i-j).toNat%2 ≠ 0 by omega)] at p
+      simp only [mirror, phase] at p
+      rw [p]
+      cases run x t i <;> cases run x t (i+1) <;> decide
+
+private theorem quiet_window (x : Row) (i : Int) (t r : Nat) (late : waitTicks r ≤ t)
+    (quiet : ∀ u, t ≤ u+waitTicks r → u ≤ t+r → switched x i u = false) :
+    abnormal (run x t) (i-r) (2*r) = false := by
+  rw [all_faults]
+  intro k hk
+  have shape := quiet_profile x i t r late quiet
+  let j := i-r+k
+  change fault (run x t) j = false
+  rw [fault, shape (j-1) (by unfold j; omega) (by unfold j; omega),
+      shape (j+1) (by unfold j; omega) (by unfold j; omega),
+      shape j (by unfold j; omega) (by unfold j; omega)]
+  by_cases even : (j-i)%2 = 0
+  · rw [if_pos even, if_neg (show (j-1-i)%2 ≠ 0 by omega),
+        if_neg (show (j+1-i)%2 ≠ 0 by omega)]
+    cases run x t i <;> cases run x t (i+1) <;> decide
+  · rw [if_neg even, if_pos (show (j-1-i)%2 = 0 by omega),
+        if_pos (show (j+1-i)%2 = 0 by omega)]
+    cases run x t i <;> cases run x t (i+1) <;> decide
+
+private theorem tally_add (f : Nat → Bool) (a b : Nat) :
+    tally f (a+b) = tally f a + tally (fun k => f (a+k)) b := by
+  induction b with
+  | zero => simp [tally]
+  | succ b ih => rw [← Nat.add_assoc, tally, ih, tally, Nat.add_assoc]
+
+private theorem tally_le (f : Nat → Bool) (n : Nat) : tally f n ≤ n := by
+  induction n with
+  | zero => exact Nat.le_refl _
+  | succ n ih => exact Nat.add_le_add ih (bit_le _)
+
+private theorem slice_le (f : Nat → Bool) (a b n : Nat) (fit : a+b ≤ n) :
+    tally (fun k => f (a+k)) b ≤ tally f n := by
+  rw [← Nat.add_sub_of_le fit, tally_add, tally_add]
+  omega
+
+private theorem tally_or (f g : Nat → Bool) (n : Nat) :
+    tally (fun t => f t || g t) n ≤ tally f n + tally g n := by
+  induction n with
+  | zero => exact Nat.le_refl _
+  | succ n ih =>
+    simp only [tally]
+    cases f n <;> cases g n <;> simp only [Bool.toNat_false, Bool.toNat_true,
+      Bool.false_or, Bool.true_or] <;> omega
+
+private def hit (g : Nat → Bool) (t : Nat) : Nat → Bool
+  | 0 => false
+  | w+1 => hit g t w || g (t+w)
+
+private theorem hit_zero (g : Nat → Bool) (t w : Nat) (h : hit g t w = false) :
+    ∀ j < w, g (t+j) = false := by
+  induction w with
+  | zero => intro j hj; omega
+  | succ w ih =>
+    rw [hit, Bool.or_eq_false_iff] at h
+    intro j hj
+    by_cases eq : j = w
+    · rw [eq]; exact h.2
+    exact ih h.1 _ (by omega)
+
+private theorem hit_sum (g : Nat → Bool) (m w n : Nat) (fit : m+w ≤ n+1) :
+    tally (fun t => hit g t w) m ≤ w * tally g n := by
+  induction w with
+  | zero =>
+    have eq : tally (fun _ => false) m = 0 := by
+      induction m with
+      | zero => rfl
+      | succ m ih => rw [tally, ih (by omega)]; rfl
+    simp only [hit, eq, Nat.zero_mul, Nat.le_refl]
+  | succ w ih =>
+    have a := ih (by omega)
+    have b := slice_le g w m n (by omega)
+    have c := tally_or (fun t => hit g t w) (fun t => g (w+t)) m
+    simp only [hit, Nat.add_comm _ w, Nat.succ_mul]
+    omega
+
+private theorem charge_window (f g : Nat → Bool) (a b n : Nat)
+    (clear : ∀ t, a ≤ t → (∀ u, t ≤ u+a → u ≤ t+b → g u = false) → f t = false) :
+    tally f n ≤ a+b + (a+b+1) * tally g n := by
+  by_cases short : n ≤ a+b
+  · exact Nat.le_trans (tally_le _ _) (by omega)
+  let m := n-a-b
+  let w := a+b+1
+  have middle (k : Nat) : tally (fun t => f (a+t)) k ≤ tally (fun t => hit g t w) k := by
+    induction k with
+    | zero => exact Nat.le_refl _
+    | succ k ih =>
+      apply Nat.add_le_add ih
+      change (f (a+k)).toNat ≤ (hit g k w).toNat
+      cases h : hit g k w with
+      | true => exact bit_le _
+      | false =>
+        have silent : f (a+k) = false := by
+          apply clear _ (by omega)
+          intro u lo hi
+          have u0 := hit_zero _ _ _ h (u-k) (by unfold w; omega)
+          rwa [Nat.add_sub_of_le (show k ≤ u by omega)] at u0
+        rw [silent]
+        exact Nat.le_refl _
+  have covered := Nat.le_trans (middle m) (hit_sum g m w n (by unfold m w; omega))
+  have ends := tally_le f a
+  have tail := tally_le (fun k => f (a+m+k)) b
+  have eq : tally f n = tally f (a+m+b) := by rw [show a+m+b = n by unfold m; omega]
+  rw [tally_add, tally_add] at eq
+  unfold w at covered
+  omega
+
+/-- A joint estimate for a strip of 2r+3 sites centered at i. Each
+change of phase can affect at most waitTicks r + r + 1 observations. -/
+theorem linear_exceptions (x : Row) (i : Int) (r n : Nat) :
+    2 * exceptions x (i-r) (2*r) n ≤ (waitTicks r+r+1) * (3 * changes x i n + 4) := by
+  have raw := charge_window (fun t => abnormal (run x t) (i-r) (2*r)) (switched x i)
+    (waitTicks r) r n (fun t => quiet_window x i t r)
+  have paid := Nat.mul_le_mul_left (waitTicks r+r+1) (switches_bound x i n)
+  rw [Nat.mul_left_comm _ 2, Nat.mul_add, Nat.mul_comm _ 2] at paid
+  rw [Nat.mul_add, Nat.mul_comm _ 4]
+  unfold exceptions
+  omega
+
+/-- Explicitly linear in the radius, even if the radius depends on n. -/
+theorem linear_weight (x : Row) (i : Int) (v : Bool) (r n : Nat) :
+    10 * exceptions x (i-r) (2*r) n ≤
+      (27*r+53) * (6 * Center.weight x i v 0 n + 7) := by
+  have a := Nat.mul_le_mul_left 5 (linear_exceptions x i r n)
+  rw [← Nat.mul_assoc, ← Nat.mul_assoc] at a
+  apply Nat.le_trans a
+  exact Nat.mul_le_mul (by unfold waitTicks; omega)
+    (by have := changes_weight x i v n; omega)
+
 end Rule30.Prize.Rigidity
