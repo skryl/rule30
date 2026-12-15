@@ -477,3 +477,9 @@ import Rule30.MotorProgramCascade
 import Rule30.TwoMachine
 import Rule30.DoubleWideEncoding
 import Rule30.DoubleWideShort
+import Rule30.DoubleWideShortSharp
+import Rule30.DoublePortLoad
+import Rule30.DoublePortLive
+import Rule30.DoubleRoute
+import Rule30.TwoCompareInput
+import Rule30.CompassGrowthCounterLoop

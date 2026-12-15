@@ -91,3 +91,43 @@ all premature appearances of detector `d`. This is a stronger target
 than a coincidence program or a sequence of observations at selected
 times. Universality additionally needs an effective input encoding and
 an appropriate universal source.
+
+## Further checks and instruction programs
+
+* [An equality program](TWO_COMPARE.md) realizes both independent
+  zero branches, two infinite increment continuations and one fixed
+  halt detector. [A separate circuit](DOUBLE_ROUTE.md) uses a comparison
+  as an input to a later physical register operation.
+* [The growth program](Rule30/CompassGrowthCounterLoop.lean) implements
+  two transfers and an extra increment under a moving observer. A single
+  orbit from zero visits every pair of natural registers at both test
+  labels. Its program has no halting state.
+* [The wide decoder optimum](Rule30/DoubleWideShortSharp.lean) is six
+  adaptive queries for both flags in a nine-tick window. Even joint
+  zero requires six. A fixed set recovering both flags requires seven.
+  These minima concern this trace family and alignment.
+
+### Arbitrary precision
+
+For a modulus M = 4·2^k, start with A = B = 0, choose 0 ≤ C < M and
+run for 0 ≤ n < 16M commands. Every phase and pair of residues occurs
+**exactly once** across these choices, for every mask. To invert the map,
+use the phase to obtain n modulo 16. Each further 16 commands subtracts
+15 from B. Since 15 is odd it is invertible modulo M. Solve this
+congruence, then use a single signed jump to recover the initial C.
+
+[The proof](Rule30/DoublePortReach.lean) gives formulas, uniqueness and
+the exact return period. The Python methods `State.coordinates(k)`
+and `State.residue(k)` implement them. [Tests](tests/test_double_coordinates.py)
+check every orbit position at three small widths and inputs of over a
+thousand bits.
+
+[The arbitrary-width reader](Rule30/DoublePortLoad.lean) stores its
+initial C and table in a finite record below the 30-ray controller.
+It can compare a row to its own future to determine carry positions.
+[The signed reader](Rule30/DoublePortLive.lean) uses a different record
+and reads a whole finite moving patch, with arbitrary left zero padding.
+It recovers the table, the exact signed state and both zero flags without
+preparing the event dates. The cost is unbounded. The same file proves
+that even an adaptive observation restricted to finitely many moving
+rays on the zero input cannot implement that joint test.

@@ -61,6 +61,28 @@ class State:
             raise ValueError("the wide port requires the pulse layout")
         return (80 if guarded else 222 if wide else 208) - TICKS*min(self.events())
 
+    def residue(self, k):
+        """The phase and the low k+2 digits of each register."""
+        if k < 0:
+            raise ValueError("expected a nonnegative precision index")
+        modulus = 4 << k
+        return State(self.a, self.b % modulus, self.c % modulus, self.mask)
+
+    def coordinates(self, k):
+        """Unique seed C and elapsed commands giving these low k+2 digits.
+
+        Start at phase 0 with B=0. This solves two congruences directly
+        without iterating through the orbit or the possible C seeds.
+        """
+        if k < 0:
+            raise ValueError("expected a nonnegative precision index")
+        modulus = 4 << k
+        origin = State(0, 0, 0, self.mask)
+        phase = (-self.a) % 16
+        turns = (self.b-origin.at(phase).b)*pow(-15, -1, modulus) % modulus
+        age = phase + 16*turns
+        return (self.c-origin.at(age).c) % modulus, age
+
     def binary(self):
         """Input format of Rule30.Double.input, separate from the physical patch."""
         def signed(x):

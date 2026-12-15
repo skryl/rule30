@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_port import (BASE, _calibration, code, debit, delay, pair_time,
-                         read_a, sweep, window)
+from double_port import (BASE, _calibration, _pairs, b_delay, c_delay, code,
+                         debit, delay, pair_time, read_a, sweep, wide_code, window)
 from rule30 import Row
 
 
@@ -102,6 +102,47 @@ class DoublePortTest(TestCase):
             self.assertEqual((early ^ late) & 1, same)
             self.assertIn(pair_time(a, mask), (21, 23))
         self.assertEqual(window(7, 0x64e7), 26)
+
+    def test_wide_orbits(self):
+        # Four seeds generate the entire 256-state port. Start at A=B=0,
+        # with the two unmodified C digits on the two extra rays.
+        for initial_c in range(4):
+            a, b, c = 0, 0, initial_c
+            x = 4*code(0, 0, c) + 2*(c & 1) + c//2
+            seed = x
+            for _ in range(64):
+                self.assertEqual(wide_code(a, b, c), x)
+                x = sweep(x, 64)
+                a, b, c = (a-1) % 16, b-(a != 0), c-debit(a, b)
+            self.assertEqual(x, seed)
+            self.assertEqual((b, c), (-60, initial_c-32))
+
+    def test_second_digits(self):
+        for a, b, c in product(range(16), range(-2, 2), range(-3, 1)):
+            for mask in (BASE, 0x8000, 1, 0, 0x1234, 0xffff):
+                x = wide_code(a, b, c, mask)
+                self.assertEqual(x >> 2, code(a, b, c, mask))
+                t, u = c_delay(a, mask)
+                self.assertLessEqual(max(t, u), 39)
+                self.assertLessEqual(b_delay(a), 46)
+                self.assertEqual((sweep(x, b_delay(a)) >> 1) & 1, (b >> 1) & 1)
+                self.assertEqual((sweep(x, t) ^ (sweep(x, u) >> 1)) & 1, (c >> 1) & 1)
+                self.assertEqual(sweep(x, 64), wide_code((a-1) % 16, b-(a != 0),
+                                                        c-debit(a, b, mask), mask))
+
+    def test_pair_generation(self):
+        # Generate every delay pair used in DoublePortWideRead.lean.
+        latest = 0
+        for a, i, j in product(range(16), range(4), range(4)):
+            key = sum((((c-(j if b % 2 else i)) >> 1) & 1) << (2*b+c)
+                      for b, c in product(range(4), range(2)))
+            t, u = _pairs(a)[key]
+            latest = max(latest, t, u)
+            for b, c in product(range(4), repeat=2):
+                x = wide_code(a, b, c)
+                self.assertEqual((sweep(x, t) ^ (sweep(x, u) >> 1)) & 1,
+                                 ((c-(j if b % 2 else i)) >> 1) & 1)
+        self.assertEqual(latest, 39)
 
     def test_boundaries(self):
         for a, mask in ((16, BASE), (-1, BASE), (0, -1), (1, 65536)):
