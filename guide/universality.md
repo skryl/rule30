@@ -32,6 +32,46 @@ moves the first mark without changing the tape length. The
 [counter race](https://rule30.computer/#circuits?demo=growth&mode=shutter&t=886) show two ways to test a
 nonregular input language with a fixed detector.
 
+## A fixed detector on every input of a nonregular program
+
+[Try the 14-phase table](https://rule30.computer/#circuits?demo=growth&mode=sparse&t=29784).
+A one at phase 3 marks. On input `01`, phase 1 writes seven bits.
+One of those bits supplies the first mark. The fixed word
+`0010101101010` first appears at sites −12 through 0 at tick 29,784.
+
+* [One new record](https://rule30.computer/#circuits?demo=growth&mode=sparse&word=00000000001000&t=102000)
+  marks on command 17. The detector reports at 102,000.
+* [One extra bit](https://rule30.computer/#circuits?demo=growth&mode=sparse&word=01000000001000&t=156129)
+  makes the queue loop. The detector stays silent forever.
+
+[Lean proves both directions](../SPARSE_TAG.md) for every finite
+binary tape. No one-pass finite automaton on the original input can
+solve this problem. The installer rewrites the bits as lists of
+signs, then installs a packet for each ordered pair within a list.
+Rule 30 tests the aggregate imbalance. This program has a decidable
+criterion. The simulator runs the tag interpreter separately to
+explain the computation. Only the Rule 30 cells determine the alarm.
+
+## What happens if we listen continuously?
+
+In [Queue Canal](https://rule30.computer/#circuits?demo=growth&mode=qcanal&t=1529)
+a generated bit controls a packet that can travel through arbitrarily
+many relays. [Changing one cell](../WATCH_HEAD_CANAL.md) in a separate
+run prevents the packet from leaving. The first mark still comes
+early. A [two-input guard](https://rule30.computer/#circuits?demo=growth&mode=qnor&t=1800)
+can wait through earlier writes but misses the marked tape `01`.
+A [repeating clock](https://rule30.computer/#circuits?demo=growth&mode=qrearm&word=0&t=1296)
+has the opposite problem. It reports on an emptying tape without
+a mark. In both cases we can test the proposed detector directly.
+
+[Bell growth](https://rule30.computer/#circuits?demo=growth&mode=bgrow&t=4301)
+has a correct continuous detector for a particular family of tables.
+After 28 commands a generated head triggers a five-cell signal.
+[Change a bit](https://rule30.computer/#circuits?demo=growth&mode=bgrow&word=2%2F101101101&t=4330)
+and the queue grows indefinitely in a repeating pattern. Both alarms
+stay silent on that input. The [proof](../COMPASS_BELL_CREST_GROWTH.md)
+uses this family’s regular structure.
+
 ## Two ways to read a cyclic tag computation
 
 | Layout | What the cells supply | What the external reader does |

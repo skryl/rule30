@@ -270,3 +270,5 @@ export function queueSwitch(p){
     "The ordinary run needs no intervention. The diagnostic copy changes just one site at the opening.",
     {first,open,sample,socket});
 }
+
+export {advance,phase,west,undo};

@@ -19,12 +19,22 @@ writes a permanent stop symbol on the simulated tape. A separate
 at one fixed cell. The [open problem](guide/universality.md) is to
 get an unmistakable signal for arbitrary programs.
 
-**One program, every binary input.** [Ribbon](COMPASS_BELL_CREST_RIBBON.md)
+**A fixed alarm beyond finite-state recognition.**
+[Run the 14-phase program](https://rule30.computer/#circuits?demo=growth&mode=sparse&t=29784).
+It writes a new bit, reads it at phase 3 and triggers a 13-cell
+detector. The [proof](SPARSE_TAG.md) covers every finite binary tape.
+No finite automaton reading the original input once can predict all
+the outcomes. The installer builds a comparison specific to this
+decidable program. The detector needs no clock or moving reader.
+
+**Can the tape grow forever without a false report?** [Ribbon](COMPASS_BELL_CREST_RIBBON.md)
 covers the cyclic appendants `1, 1, 01`, with a one in the middle slot
 marked. Five adjacent cells report on the first marked command. A
 second fixed alarm reports 29 ticks later. Both stay silent if the
 tape empties without a mark or keeps running unmarked. The installer
-uses two finite-state passes specific to this program.
+uses two finite-state passes specific to this program. A
+[growing version](https://rule30.computer/#circuits?demo=growth&mode=bgrow&word=2%2F101101101&t=4330)
+can keep appending forever while both detectors stay silent.
 
 **One receiver, two outcomes.** In a [two-command Queue](WATCH_HEAD_CYCLE.md),
 [input `1`](https://rule30.computer/#circuits?demo=growth&mode=qcycle&t=2140) generates the first marked one at tick 305. A fixed pair
@@ -66,6 +76,11 @@ in advance.
 
 | Try an experiment | Watch for |
 | --- | --- |
+| [Queue relays](https://rule30.computer/#circuits?demo=growth&mode=qcanal&t=1529) | A new bit controls a packet. Each relay adds 129 ticks. |
+| [Two-input guard](https://rule30.computer/#circuits?demo=growth&mode=qnor&t=1800) | Two low inputs release a signal after earlier writes. |
+| [False alarm](https://rule30.computer/#circuits?demo=growth&mode=qrearm&word=0&t=1296) | A periodic receiver fires even though the source tape emptied. |
+| [Bell growth](https://rule30.computer/#circuits?demo=growth&mode=bgrow&t=4301) | A generated head at command 28 triggers a second alarm 29 ticks later. |
+| [14-phase loop](https://rule30.computer/#circuits?demo=growth&mode=sparse&word=01000000001000&t=156129) | The source keeps rewriting and the detector stays silent forever. |
 | [Queue Twin](https://rule30.computer/#circuits?demo=growth&mode=qtwin&t=1560) | Either of two surviving letters can cause a fresh write. |
 | [Queue Switch](https://rule30.computer/#circuits?demo=growth&mode=qswitch&t=12) | One changed tap reverses the verdict on a separate copy. |
 | [Crest Relay](https://rule30.computer/#circuits?demo=growth&mode=brelay&t=2024) | Site 12 shows the inverted head 18 ticks before the fixed report. |

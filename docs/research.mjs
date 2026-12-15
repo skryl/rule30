@@ -107,10 +107,10 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"A reliable halt signal",
-    summary:"Queue and Bell can each represent every step of an arbitrary cyclic tag program in one Rule 30 run. An external reader still tracks positions that can grow without bound to tell genuine commands from lookalikes.",
+    summary:"Queue and Bell represent arbitrary tag programs using an external reader. Fixed detectors now work on every input of several decidable tables, including one with a nonregular marked language. A universal table remains open.",
     needs:[
       ["Queue", "Keep a receiver ready through unboundedly many generated writes on a universal table. Current guards use special input families or a prepared time."],
-      ["Bell", "Extend the fixed alarm beyond b01 blocks. On arbitrary input tapes, exclude every false pulse from internal scans."],
+      ["Bell", "Generate the next comparison from live data even when earlier writes alter later phases. The all-input constructions still prepare a finite list of tests."],
       ["Either layout", "For one universal table, prove that the physical signal appears exactly when the source reaches its marked instruction, including silence on every nonhalting input."],
     ],
     groups:[

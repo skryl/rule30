@@ -69,7 +69,7 @@ site-offline:
 	$(PYTHON) paper/return-data.py
 	node paper/offline.cjs
 
-site-check: clock_fast orbit_fast preload_fast
+site-check: clock_fast orbit_fast preload_fast hidden_tile_pin
 	PYTHON=$(PYTHON) node tests/site.mjs
 
 site-browser: site-check

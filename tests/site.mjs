@@ -37,7 +37,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,349);
+  assert.equal(titles.size,373);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -836,6 +836,36 @@ import {controllerModes} from "../docs/controller-engine.mjs";
   assert.deepEqual([b.events.at(-1).value,c.events.at(-1).value],["0","1"]);
   assert.throws(()=>storageRun(null,{mode:"bell",word:"01"}));
   assert.throws(()=>storageRun(null,{mode:"qcontact",word:"-"}));
+  for(const [word,arrivals] of [["0/1",[1142]],["3/1",[1142,1271,1400,1529]],["20/1",Array.from({length:21},(_,i)=>1142+129*i)],["3/0",[]],["3/-",[]]]){
+    const s=replayStorage({mode:"qcanal",word});
+    assert.deepEqual(s.signal.arrivals,arrivals);
+    if(arrivals.length)assert.equal(replayStorage({mode:"qcanal",word,flip:true}).signal.first,null);
+  }
+  for(const [word,hits] of [["0",[1296]],["1",[976,1536]],["-",[]]]){
+    const s=replayStorage({mode:"qrearm",word});
+    assert.deepEqual(s.signal.hits,hits);
+    for(const t of hits)assert.equal(s.read(t+4,1,9),s.read(0,1,9));
+  }
+  assert.deepEqual(replayStorage({mode:"qrearm",word:"1",flip:true}).signal.hits,[1276]);
+  for(const [word,first,canChange] of [["-",null],["01",null],["11",128,128],["10",null,128],["100110101",1800,1800],["100010101",null,1800]]){
+    const s=replayStorage({mode:"qnor",word});
+    assert.equal(s.signal.first,first);
+    assert.equal(s.signal.miss,word==="01");
+    assert.deepEqual(s.signal.contacts,first?["11","11",...Array(6).fill("01"),"00"]:Array(9).fill("11"));
+    if(canChange)assert.equal(replayStorage({mode:"qnor",word,flip:true}).signal.first,first?null:canChange);
+  }
+  for(const [word,mark,sign] of [["0/1",1,11],["2/101101001",28,4301],["2/101101101",null,null],["3/-",null,null],["3/10",4,297]]){
+    const s=replayStorage({mode:"bgrow",word});
+    assert.deepEqual([s.signal.mark,s.signal.sign,s.signal.first],[mark,sign,sign===null?null:sign+29]);
+    if(word==="2/101101101")assert.deepEqual(s.signal.visits.at(-1),[67,8019,141]);
+  }
+  for(const [word,n,first] of [["-",0,null],["01",4,29784],["0000",4,null],["00000000001000",13,102000],["01000000001000",20,null]]){
+    const s=replayStorage({mode:"sparse",word});
+    assert.deepEqual([s.signal.data.length,s.signal.first],[n,first]);
+    if(first!==null)assert.equal(s.events.at(-1).value,"0010101101010");
+  }
+  for(const [mode,word] of [["qcanal","21/1"],["qnor","100100000"],["qrearm","00"],["bgrow","5/1"],["sparse","1".repeat(56)]])
+    assert.throws(()=>storageRun(null,{mode,word}));
   for(const [word,first,changed] of [["0/00",null],["2/00",null],["2/10",11250,9740],
       ["2/01",9110,16030],["2/11",14230,20800],["20/11",14410,20980]]){
     const s=replayStorage({mode:"qtwin",word});
