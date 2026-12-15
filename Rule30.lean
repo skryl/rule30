@@ -99,6 +99,9 @@ import Rule30.TwoSixPilotBound
 import Rule30.DoubleRelayLoop
 import Rule30.DoubleLiveRouteTripleSwitch
 import Rule30.TwoFeedbackCrossChoice
+import Rule30.CompassGrowthCounterGuardCheck
+import Rule30.DoubleRelayAlt
+import Rule30.DoubleTapeCascadePanel
 -- End noncyclic research
 
 import Rule30.Cascade

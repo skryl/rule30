@@ -54,12 +54,14 @@ On a particular nonhalting input the receiver first fires at tick
 | Result | Verified range | Remaining restriction |
 | --- | --- | --- |
 | [All 256 live transfers](TWO_FEEDBACK_CROSS.md) | Every map of low Y and a program bit takes 6,552 ticks. The next map uses the previous physical result. | The schedule is preloaded, X decreases, and Y above one drains. |
-| [Repeated branch](DOUBLE_RELAY.md) | One stationary detector covers arbitrarily many returns to the same DECJZ with live copy or doubling. | The program reduces the remaining amount each round. |
+| [Repeated branch](DOUBLE_RELAY.md) | One stationary detector covers arbitrarily many returns to the same DECJZ. Both copy and doubling occur on one ordinary run. | The program reduces the remaining amount each round. |
 | [Periodic borrow](DOUBLE_TAPE_INFINITE.md) | A finite patch on fixed tails supplies every precision of a live base-four decrement or hold. | The physical joint-zero flag moves, and the result needs a new loader. |
 | [Persistent input record](TWO_SIX_PILOT.md) | For every table, a whole-support observer checks a partial register history without recomputing an initial trajectory. | Its readout is unbounded in space and computation. |
 | [Joint tests](DOUBLE_LIVE_TRIPLE.md) | Both zero tests can select any instruction at each label. One column and one phase suffice to read a bounded run. | The initial row depends on the execution horizon. |
 | [Single-column grid](DOUBLE_LIVE_MIRROR.md) | The trace of site 1 and the label count give all labels, zero tests and sampled results through any finite horizon. | The observer counts intervals. Installation still uses the horizon. |
 | [Sparse alarm](COMPASS_GROWTH_COUNTER_BEACON.md) | The first test in a stored program has a stationary deadline. First light measures the selected register. | Only the first decision has this deadline. |
+| [Delayed write](DOUBLE_TAPE_PANEL.md) | A geometric endpoint commands an infinite base-four borrow chain on fixed periodic tails. One physical edit changes every sufficiently long result. | The input schedules one operation. |
+| [Stationary record of edits](COMPASS_GROWTH_COUNTER_GUARD.md) | One site reports interventions at all test visits in a chosen prefix. A longer guard excludes earlier hits for a selected visit. | The calibrated signal reports a change to the test. It does not by itself tell which exit was taken. |
 | [Unbounded borrow](DOUBLE_TAPE_CASCADE.md) | A geometric zero launches a physical borrow across an arbitrarily long base-four operand. | The final altered operand has no proved automatic reload. |
 | [Base-six history](TWO_SIX_LOG.md) | One program-independent Boolean function of the current support detects halting for every table. No clock or earlier samples are supplied. | The observer can inspect an unbounded history and replay a candidate root. |
 | [Finite instruction grid](DOUBLE_LIVE_GRID.md) | Every table and input through any prescribed horizon with a local return rule. Its radius depends only on the label count. | The installation and lag table depend on the horizon. |

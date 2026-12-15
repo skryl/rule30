@@ -3,7 +3,8 @@ from unittest import TestCase
 
 from double_counter import CLOCK, MARKER, State
 from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED, STEER,
-                          Carry, amount, amount_b, carry_command, carry_decode,
+                          Carry, alt_current, alt_install, alt_pass, alt_replay, amount,
+                          amount_b, carry_command, carry_decode,
                           carry_install, carry_replay, carry_state, carry_trial,
                           choice_current, choice_decode, choice_indexed, choice_install,
                           choice_position, choice_replay, command, decode,
@@ -672,7 +673,7 @@ class DoubleRelayTest(TestCase):
                     edited = Row(test.data[:j]+str(1-test[c+72])+test.data[j+1:], -b)
                     self.assertEqual(scale_current(edited), scale_current(test))
 
-    def check_loop(self, x, y, g, trace, controls=()):
+    def check_loop(self, x, y, g, trace, controls=(), *, alternate=False):
         # A literal INC / DECJZ interpreter. Build each orientation
         # independently of the normalization clock and unary decoder.
         table = {
@@ -694,7 +695,7 @@ class DoubleRelayTest(TestCase):
                 "refund"+a: (i, "back"+a),
                 "crossStart"+a: (i, "give"+a, end),
                 "give"+a: (1-i, "cross"+a),
-                "cross"+a: (i, "give"+a, "homeStart"+a),
+                "cross"+a: (i, "give"+a, "branch" if alternate else "homeStart"+a),
                 "homeStart"+a: (1-i, "keep"+a, "sink"),
                 "keep"+a: (i, "home"+a),
                 "home"+a: (1-i, "keep"+a, "branch"),
@@ -702,7 +703,7 @@ class DoubleRelayTest(TestCase):
         registers, label = [x, y], "first"+"XY"[g]
         d = w = abs(x-y)
         n = max(x, y)+2*d*d
-        edits = {1040*k+524 for k in controls}
+        edits = {1040*k+(1040 if alternate else 524) for k in controls}
         prev = -1
         for visit in trace.visits:
             self.assertLess(prev, visit.tick)
@@ -806,3 +807,83 @@ class DoubleRelayTest(TestCase):
         for controls in ((-1,), (0, 0), (0,), (4,)):
             with self.assertRaises(ValueError):
                 loop_replay(row, controls)
+
+    def test_alternating_physical_branches(self):
+        for x, y, g in ((0, 0, 0), (1, 1, 0), (1, 1, 1), (2, 1, 1),
+                        (1, 3, 0), (2, 0, 0), (0, 3, 1)):
+            row = alt_install(x, y, g)
+            m, d = -row.start//66, abs(x-y)
+            self.assertEqual(choice_position(row), (176*(x+y+2*d*d)+12, 0))
+            trace = alt_replay(row)
+            self.check_loop(x, y, g, trace, alternate=True)
+            tests = [v for v in trace.visits if v.label == "branch"]
+            self.assertEqual([v.x == 0 for v in tests], [(y < x) ^ (i%2) for i in range(d)])
+            halt = ((y < x) == (d-1)%2) if d else g == x%2
+            self.assertEqual(trace.hits, (13*m+4,) if halt else ())
+            if d:
+                # Probe both physical wires. The final opcode of each
+                # normalizing transfer is the only extra turn.
+                windows = []
+                n = max(x, y)+2*d*d
+                for k in range(min(x, y)+1, n):
+                    c = 6*m-480*k
+                    windows.extend(((1040*k+4, c+72, 3), (1040*k+524, c-252, 1)))
+                _, data = sample(row, windows)
+                for k in range(min(x, y)+1, n):
+                    tap, turn = data[:2]
+                    data = data[2:]
+                    self.assertEqual(int(turn), n-k in {2*w*w+1 for w in range(1, d)})
+                    for v in tests:
+                        if v.tick == 1040*k+4:
+                            self.assertEqual((int(tap[0]), int(tap[2])), (v.x == 0, v.x == 0))
+
+    def test_alternating_causal_wire(self):
+        row = alt_install(0, 2)
+        m = -row.start//66
+        # X=2 at the initial common test. Reversing only the output
+        # there keeps the decoded test, chooses double and changes
+        # the next test. Compare the whole suffix to the mirror input.
+        normal = alt_replay(row)
+        mirrored = alt_replay(alt_install(2, 0))
+        forced = alt_replay(row, [2])
+        t = 1040*2+4
+        i = 6*m-480*2+72
+        self.assertEqual([v for v in forced.visits if v.tick <= t],
+                         [v for v in normal.visits if v.tick <= t])
+        self.assertEqual([v for v in forced.visits if v.tick > t],
+                         [v for v in mirrored.visits if v.tick > t])
+        self.assertEqual(normal.hits, ())
+        self.assertEqual(forced.hits, (13*m+4,))
+        self.assertIn((t+1040*2, "reliefY", 4, 0), forced.visits)
+        self.assertIn((1040*8+4, "branch", 1, 0), forced.visits)
+        b = 18*m+138+1040*10+8
+        ticks = [t, t+1, t+520, t+521, t+1036, t+2080, 1040*8+4, 1040*10+8]
+        _, rows = sample(row, [(u, -b, 2*b+1) for u in ticks], flip=(t, i))
+        edited = rows[0]
+        self.assertEqual(edited[b+i:b+i+3:2], "00")
+        rows[0] = edited[:b+i]+"1"+edited[b+i+1:]
+        expected = {v.tick: v[1:] for v in forced.visits}
+        for u, raw in zip(ticks, rows, strict=True):
+            self.assertEqual(alt_current(Row(raw, -b)), expected.get(u))
+
+    def test_alternating_balanced_give(self):
+        # Two equal nonzero registers at the next INC, reached by
+        # changing only the selector on the preceding launch.
+        row = alt_install(0, 4)
+        m, n = -row.start//66, 36
+        b = 18*m+138+1040*n+8
+        k = alt_pass(0, 4, 1)
+        self.assertEqual(k, 14)
+        t, i = 1040*k+4, 6*m-480*k+72
+        ticks = [t+1036, t+2076, 1040*18+4, 1040*28+4, 1040*34+4, 1040*n+8]
+        for f in (0, 1):
+            _, data = sample(row, [(u, -b, 2*b+1) for u in ticks], flip=(t, i) if f else None)
+            seen = [alt_current(Row(raw, -b)) for raw in data]
+            self.assertEqual(seen[0], ("giveY" if f else "giveX", 1, 1))
+            self.assertEqual(seen[1], ("crossY", 2, 1) if f else ("crossX", 1, 2))
+            self.assertEqual(seen[2:5], [("branch", 3, 0), ("branch", 0, 2), ("branch", 1, 0)]
+                             if f else [("branch", 0, 3), ("branch", 2, 0), ("branch", 0, 1)])
+            self.assertEqual(seen[5], ("stop" if f else "sink", 0, 0))
+        for controls in ((-1,), (2, 2), (0,), (3,), (4,)):
+            with self.assertRaises(ValueError):
+                alt_replay(alt_install(0, 1), controls)

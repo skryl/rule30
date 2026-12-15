@@ -747,6 +747,11 @@ def choice_replay(row, edit=None):
 
 def ferry_install(x, y, y_first=0, backend="auto"):
     """Pair the unary heights, then keep two physical inversion slots per transfer."""
+    return _transfer_install(x, y, y_first, backend, ())
+
+
+def _transfer_install(x, y, y_first, backend, turns):
+    # A turn omits the second inversion when this much height remains.
     from two_feedback import PACKETS
     from two_feedback_compile import compact, fast
     if not isinstance(x, int) or not isinstance(y, int) or min(x, y) < 0:
@@ -758,7 +763,7 @@ def ferry_install(x, y, y_first=0, backend="auto"):
         if k <= min(x, y):
             qs.extend((f"{int(k < x)}{int(y <= k)}", "01"))
         else:
-            qs.extend(("10", "10"))
+            qs.extend(("10", "01" if n-k in turns else "10"))
     m = 176*s+12
     tape = compact(qs, m-80*n, backend=backend)
     if tape is None:
@@ -899,12 +904,27 @@ def loop_pass(x, y, q, late):
     return max(x, y)+2*(x-y)**2-(2*w*w+q+(1-_bit(late))*w+1)
 
 
-def _loop_stage(x, y, h, p):
+def alt_install(x, y, y_first=0, backend="auto"):
+    """Put one direction change before each return to the common X test."""
+    if not isinstance(x, int) or not isinstance(y, int) or min(x, y) < 0:
+        raise ValueError("expected two natural counters")
+    turns = {2*w*w+1 for w in range(1, abs(x-y))}
+    return _transfer_install(x+2*max(0, x-y)**2, y+2*max(0, y-x)**2, y_first, backend, turns)
+
+
+def alt_pass(x, y, q):
+    """Pass whose +4 selector chooses a give INC with both registers q."""
+    return loop_pass(x, y, q, False)+q
+
+
+def _loop_stage(x, y, h, p, *, alternate):
     # Inverse of the quadratic clock, including the initial comparison.
     if not p:
         return "first", min(x, y)+isqrt(max(0, x-y)//2), min(x, y)+isqrt(max(0, y-x)//2)
     k = isqrt(h//2)
     v = h-2*k*k
+    if alternate and v < 2*k and k != isqrt((h+p)//2):
+        return ("give" if v % 2 else "move"), v//2, k-v//2-1
     if v < k:
         return ("collect" if k == isqrt((h+p)//2) else "home"), v, k-v-1
     if v < 2*k:
@@ -916,6 +936,15 @@ def _loop_stage(x, y, h, p):
 
 def loop_current(row, backend="auto"):
     """Observe the current arithmetic round without initial counters or a clock."""
+    return _iter_current(row, backend, alternate=False)
+
+
+def alt_current(row, backend="auto"):
+    """Read the alternating program using the shared marked row format."""
+    return _iter_current(row, backend, alternate=True)
+
+
+def _iter_current(row, backend, *, alternate):
     m, t = choice_position(row)
     s = m//176 if m % 16 == 12 else m//163360
     k, age = divmod(t, 1040)
@@ -926,7 +955,8 @@ def loop_current(row, backend="auto"):
         return ("sink" if row[c+76] else "stop"), 0, 0
     if age not in (0, 4, 5, 524, 525):
         return None
-    stage, r, u = _loop_stage(*_ferry_amount(row, c, s, k, age, backend, now_four=True))
+    job = _ferry_amount(row, c, s, k, age, backend, now_four=True)
+    stage, r, u = _loop_stage(*job, alternate=alternate)
     if age == 525:
         if stage != "out":
             return None
@@ -956,9 +986,9 @@ def loop_current(row, backend="auto"):
             return orient("keep", u, r)
         return None
     if age == 4:
-        if stage == "first" or r:
+        if stage in ("first", "give") or r:
             return None
-        if stage in ("collect", "home"):
+        if stage in ("collect", "home", "move"):
             return orient("branch", u+1, 0)
         if stage == "out":
             return orient("relief", 0, (1+g)*(u+1))
@@ -970,7 +1000,7 @@ def loop_current(row, backend="auto"):
             label = "second"+"XY"[g]+("+" if (u if g else r) else "0")
             return label, max(0, r-(not g)), max(0, u-g)
         if g and not r:
-            if stage in ("collect", "home"):
+            if stage in ("collect", "home", "move"):
                 return "pull", 0, u+1
             if stage == "out":
                 return "relief2", 2*u+1, 0
@@ -985,15 +1015,31 @@ def loop_current(row, backend="auto"):
         return orient(stage, r, (1+g)*(u+1))
     if stage == "back":
         return orient(stage, u, (1+g)*r)
+    if stage == "give":
+        return orient("give", r, u)
+    if stage == "move":
+        if not r:
+            return ("crossX", 0, u+1) if g else ("crossY", u+1, 0)
+        return orient("cross", r, u+1)
     return orient(stage, r, u+1)
 
 
 def loop_replay(row, controls=(), backend="auto"):
     """Follow the iterated table, optionally reversing balanced INCs by pass number."""
+    return _iter_replay(row, controls, backend, alternate=False)
+
+
+def alt_replay(row, controls=(), backend="auto"):
+    """Complement +4 selectors only on the listed active post-comparison passes."""
+    return _iter_replay(row, controls, backend, alternate=True)
+
+
+def _iter_replay(row, controls, backend, *, alternate):
     edits = tuple(controls)
     if any(not isinstance(i, int) or i < 0 for i in edits) or len(set(edits)) != len(edits):
         raise ValueError("expected distinct nonnegative passes")
-    return _transfer_replay(row, None, backend, scaled=False, flip=False, controls=set(edits))
+    return _transfer_replay(row, None, backend, scaled=False, flip=False,
+                            controls=set(edits), alternate=alternate)
 
 
 class FerryVisit(NamedTuple):
@@ -1017,11 +1063,14 @@ def ferry_replay(row, edit=None, backend="auto"):
     return _transfer_replay(row, edit, backend, scaled=False, flip=False)
 
 
-def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None):
+def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None, alternate=False):
     from two_feedback import MASK, PACKETS
     from two_feedback_parity import DETECTOR
     loop = controls is not None
-    observe = loop_current if loop else scale_current if scaled else ferry_current
+    if loop:
+        observe = alt_current if alternate else loop_current
+    else:
+        observe = scale_current if scaled else ferry_current
     ages = (0, 4, 5, 8, 524, 525) if scaled or loop else (0, 5, 8, 524)
     reversed_test = False
     m, t = choice_position(row)
@@ -1050,26 +1099,30 @@ def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None):
             elif age == 524:
                 if (z >> (j-168)) & 1 != selected:
                     raise AssertionError(("branch", k))
-                if k in pending:
+                if k in pending and not alternate:
                     z ^= 1 << (j-168)
                 expected = ((z >> (j-168)) & 1) ^ (1-((z >> (j-252)) & 1))
             if age in ages:
                 q = observe(Row(f"{z:b}"[::-1], lo+t), backend)
+                if alternate and age == 0 and k in pending:
+                    if q[0].startswith("first") or not ((z >> (j-13)) & 1):
+                        raise ValueError("select an active post-comparison pass")
                 if age == 524 and k in pending:
                     if q is None:
                         raise ValueError("selected pass has no increment")
                     if loop and (q[0][:-1] not in ("give", "keep") or q[1] != q[2]):
                         raise ValueError("select a balanced give or keep increment")
                     pending.remove(k)
-                if q and q[0] == "branch":
-                    if (q[1] == 0) != g:
-                        raise AssertionError(("zero test", k))
-                    if flip:
-                        reversed_test = True
-                        z ^= 1 << (j+72)
-                        selected ^= 1
-                        if observe(Row(f"{z:b}"[::-1], lo+t), backend) != q:
-                            raise AssertionError("test edit changed the shared instruction")
+                branch = q is not None and q[0] == "branch"
+                if branch and (q[1] == 0) != g:
+                    raise AssertionError(("zero test", k))
+                if (branch and flip) or (alternate and age == 4 and k in pending):
+                    pending.discard(k)
+                    reversed_test = True
+                    z ^= 1 << (j+72)
+                    selected ^= 1
+                    if observe(Row(f"{z:b}"[::-1], lo+t), backend) != q:
+                        raise AssertionError("selector edit changed the current instruction")
                 if q is not None:
                     visits.append(FerryVisit(t, *q))
                     active = q[0] not in ("stop", "sink")
@@ -1081,7 +1134,7 @@ def _transfer_replay(row, edit, backend, *, scaled, flip, controls=None):
     if flip and not reversed_test:
         raise ValueError("equal inputs have no shared branch")
     if pending:
-        raise ValueError("selected pass has no increment")
+        raise ValueError("selected pass has no selector")
     return FerryTrace(tuple(visits), tuple(hits))
 
 
@@ -1100,13 +1153,15 @@ if __name__ == "__main__":
                       help="follow one transfer by a shared zero test and copy or doubling")
     mode.add_argument("--loop", type=int, metavar="Y",
                       help="repeat shared DECJZ X, copy or doubling down to one")
+    mode.add_argument("--alternate", type=int, metavar="Y",
+                      help="alternate copy and doubling at one shared DECJZ X")
     parser.add_argument("--controls", nargs="+", type=int, metavar="PASS",
-                        help="reverse balanced Loop increment selectors at the listed passes")
+                        help="reverse balanced Loop increments or Alternate +4 selectors by pass")
     parser.add_argument("--flip-branch", action="store_true",
                         help="reverse only the later Scale zero-test output")
     parser.add_argument("--redirect", type=int, metavar="PASS",
                         help="reverse one Ferry or Scale increment selector")
-    parser.add_argument("--y-first", action="store_true", help="select Y first for Choice, Ferry, Scale or Loop")
+    parser.add_argument("--y-first", action="store_true", help="select Y first for the unary programs")
     parser.add_argument("--edit", nargs=2, type=int, metavar=("PASS", "LATE"),
                         help="change a Choice selector (0) or its result (1)")
     parser.add_argument("--start", type=int, default=0)
@@ -1116,15 +1171,19 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.flip_branch and args.scale is None:
         parser.error("--flip-branch applies only to --scale")
-    if args.controls is not None and args.loop is None:
-        parser.error("--controls applies only to --loop")
-    if args.ferry is not None or args.scale is not None or args.loop is not None:
+    iterative = args.loop is not None or args.alternate is not None
+    if args.controls is not None and not iterative:
+        parser.error("--controls applies only to --loop or --alternate")
+    if args.ferry is not None or args.scale is not None or iterative:
         if args.edit:
             parser.error("--edit applies only to --choice")
-        if args.loop is not None and args.redirect is not None:
-            parser.error("use --controls with --loop")
+        if iterative and args.redirect is not None:
+            parser.error("use --controls with --loop or --alternate")
         try:
-            if args.loop is not None:
+            if args.alternate is not None:
+                board = alt_install(args.m, args.alternate, args.y_first, args.backend)
+                result = alt_replay(board, args.controls or (), args.backend)
+            elif args.loop is not None:
                 board = loop_install(args.m, args.loop, args.y_first, args.backend)
                 result = loop_replay(board, args.controls or (), args.backend)
             elif args.scale is not None:
@@ -1152,7 +1211,7 @@ if __name__ == "__main__":
         print("Detector hits", result.hits)
         raise SystemExit
     if args.y_first or args.edit:
-        parser.error("use --choice, --ferry, --scale or --loop with --y-first, and --choice with --edit")
+        parser.error("use a unary program with --y-first, and --choice with --edit")
     if args.m < 0 or ((args.pair or args.carry or args.steer) and args.m > 1):
         parser.error("m must be nonnegative, and at most one with --pair, --carry or --steer")
     simulate = carry_replay if args.carry else pair_replay if args.pair else family_replay

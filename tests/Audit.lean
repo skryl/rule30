@@ -1406,6 +1406,32 @@ audit_batch {
 #print axioms Two.Feedback.Control.Cross.classification
 #print axioms Two.Feedback.Control.Cross.any_test
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Guard.slots
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Guard.fixed
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Guard.guarded
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Guard.observed
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Guard.equivalent
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Guard.certified
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Table.Stored.Guard.early_free
+#print axioms Two.RelayAlt.correct
+#print axioms Two.RelayAlt.exact
+#print axioms Two.RelayAlt.pulse
+#print axioms Two.RelayAlt.classification
+#print axioms Two.RelayAlt.repeated
+#print axioms Two.RelayAlt.alternates
+#print axioms Two.RelayAlt.decisive
+#print axioms Two.RelayAlt.marker
+#print axioms Two.RelayAlt.balanced
+#print axioms Two.RelayAlt.Live.tested
+#print axioms Two.RelayAlt.Live.respond
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.pull.step
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.Armed.launch
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.panel.patch
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.panel.run
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Direction.Cascade.panel.compare
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

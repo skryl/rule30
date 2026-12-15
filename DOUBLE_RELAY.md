@@ -1,5 +1,88 @@
 # Physical feedback in two-counter Rule 30 programs
 
+## The same physical DECJZ X alternates between both outcomes
+
+[RelayAlt](Rule30/DoubleRelayAlt.lean) reaches **both outcomes of
+one shared instruction on the same autonomous orbit**. On inputs x
+and y, the two-counter program comes back to DECJZ X exactly
+D=|x−y| times. It copies or doubles D, D−1, …, 1, alternating the
+choice on every visit. The branch bit is a physical cell. The
+stationary detector still uses sites −64 through 72.
+
+For X=0 and Y=3, the ordinary run copies three, doubles two and
+copies one. A separate diagnostic run reverses only site 20,880 at
+tick 3,124. The test still reads the same two amounts at that tick.
+The changed output reverses all three arithmetic choices.
+
+| Tick | Ordinary run | First test output reversed |
+|---:|:---|:---|
+| 3,124 | branch (3,0) | branch (3,0) |
+| 6,244 | reliefX (0,3) | reliefY (6,0) |
+| 13,524 | branch (0,2) | branch (2,0) |
+| 15,604 | reliefY (4,0) | reliefX (0,2) |
+| 19,764 | branch (1,0) | branch (0,1) |
+| 20,804 | reliefX (0,1) | reliefY (2,0) |
+| 21,848 | stop (0,0) | sink (0,0) |
+| 48,208 | detector hit | no hit at any tick |
+
+```sh
+python3 double_relay.py 0 --alternate 3
+python3 double_relay.py 0 --alternate 3 --controls 3
+python3 double_relay.py 0 --alternate 4 --controls 14
+lake build Rule30.DoubleRelayAlt
+```
+
+The [program](Rule30/DoubleRelayAltProgram.lean) changes one zero
+exit in Loop below. After the return debits bring the amount down
+to w−1, transfer that amount just once. Each DEC and INC in this
+transfer now gets a separate launch. At the end the opposite register
+is occupied. The cross test jumps directly to the same DECJZ X.
+The number of physical passes stays `N=max(x,y)+2D²`.
+
+[RelayTrack](Rule30/DoubleRelayAltGate.lean) allows an independent
+choice of the second opcode in each pair while preserving the two
+unary rails. For RelayAlt it changes from 10 to 01 when the remaining
+physical height equals `2w²+1` for `1≤w<D`.
+[RelayAlt.marker](Rule30/DoubleRelayAlt.lean) proves this arithmetic
+formula. These positions depend only on the magnitude of the input
+difference. The direction in the packet determines which amount is
+doubled. Reversing the selector does not require replacing any of
+the marked opcodes.
+
+At amount w the shared test is at `1040(N−2w²)+4` and its center is
+`c=6M−480(N−2w²)`. Here M is the width parameter recovered from the
+row. Sites c+72 and c+74 both read `(y<x) XOR odd(D−w)`.
+`RelayAlt.repeated` and `RelayAlt.alternates` prove this for every
+w from D down to one. [RelayAlt.exact](Rule30/DoubleRelayAltPath.lean)
+gives the decoder at every tick through the decision.
+[RelayAlt.correct](Rule30/DoubleRelayAltView.lean) proves the ordinary
+simulation. [RelayAlt.pulse and classification](Rule30/DoubleRelayAltPhase.lean)
+give the all-time detector and the halt condition. For unequal inputs
+the only hit is at `13M+4` when `(y<x)=odd(D−1)`. For equal inputs
+the original direction must equal x modulo two.
+
+Two interventions separate the physical effects.
+
+* [RelayAlt.decisive](Rule30/DoubleRelayAlt.lean) reverses c+72 alone
+  at a shared test. This deliberately forces an outcome inconsistent
+  with the current X. Site c+74 and the decoded label and amounts
+  stay fixed. After 1,036 ticks the packet is valid for the other
+  arithmetic path. At 1,040w ticks the return debits receive the
+  opposite total, w or 2w. Every later test and the detector outcome
+  change. [Live.respond](Rule30/DoubleRelayAltWire.lean) works after
+  earlier changes too.
+* `RelayAlt.balanced` changes a selector before an INC with equal
+  register amounts q, for any `2q+2≤D`. Both continuations from
+  the INC are legal ordinary source runs. With x=0, y=4 and q=1 the
+  selector is site 31,440 at tick 14,564, in pass 14. Tick 15,600
+  reads giveX (1,1) or giveY (1,1). Tick 16,640 reads crossX (1,2)
+  or crossY (2,1). The final three tests and the detector reverse.
+  `alt_pass(x,y,q)` computes this pass.
+
+These are fixed programs with closed-form round lengths. The live
+direction survives through real counter operations, but the
+alternation rule does not express arbitrary program flow.
+
 ## An unbounded number of visits to one DECJZ X
 
 [Loop](Rule30/DoubleRelayLoop.lean) is a fixed ordinary two-counter
