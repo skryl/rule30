@@ -48,6 +48,16 @@ challenge is the eastern sender. Check the five-bit return law at
 misses externally or editing a quiet operand cannot supply the
 missing source coupling.
 
+**Direct senders.** [Needle](WATCH_HEAD_CANAL_NEEDLE.md) and
+[Duo](COMPASS_BELL_SEVEN_SOUND_DUO.md) deliver real Queue events
+without fitting a launch date. The same vertical test recognizes
+the [two source predicates](Rule30/CompassBellApertureSevenSoundPortSenders.lean).
+Start with Needle on `10`. It misses at 82 and reads a generated
+one at 118. Six individual interventions block the report.
+For Duo compare the two productive negatives with both dates of
+actual exhaustion. Scale past these short tapes without adding
+a command bound to the input.
+
 The [two-cell tape](HIDDEN_TILE_IVY_FIFO.md) implements full cyclic
 tag steps and a stationary empty test on four possible tapes.
 [Reserve](HIDDEN_TILE_IVY_RESERVE.md) renews a pending symbol each

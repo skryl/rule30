@@ -21,6 +21,16 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+**Can a program trigger the alarm without a preset time?** Two
+short programs now use the [same detector at site 0](Rule30/CompassBellApertureSevenSoundPortSenders.lean).
+Both load the input by setting two or three starting bits.
+[Duo](COMPASS_BELL_SEVEN_SOUND_DUO.md) detects an empty queue on
+four tapes. [Needle](WATCH_HEAD_CANAL_NEEDLE.md) detects a one in
+slot 1 on all seven tapes of length at most two. On input `10`,
+Needle misses at tick 82, consumes a generated zero at 94 and
+reads the generated one at 118. The clock first breaks at 1,065.
+Each of six separate one-cell changes blocks the alarm forever.
+
 **Can the oscillator run forever?** Yes, for specific programs we can
 prove it. Try two inputs to the [same three-slot program](FORWARD_LOOM_POCKET.md).
 On [`10`](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69592)
@@ -62,6 +72,10 @@ restores one waiting symbol, so one input runs forever and another
 empties. [Dilation](WATCH_HEAD_CANAL_DILATION.md) gives a
 separate family with many distinct command times, a common physical
 future from contact onward, and one prepared reference launch.
+With [unary data](HIDDEN_TILE_IVY_COUNT.md) the peak queue length
+grows with program size. Its length is compressed into the phase
+and two bits. [Alto](TEMPO_FIELD_CARRY_ALTO.md) reads every mark
+of a growing Chime run whose generated tail is periodic.
 
 **[Follow a new bit to site 3](https://rule30.computer/#circuits?demo=growth&mode=qtrigger&t=98).**
 In a different [three-slot program](QUICK_STOP_QUEUE.md), a 1 in

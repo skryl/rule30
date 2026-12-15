@@ -1182,3 +1182,8 @@ import Rule30.HiddenTileIvyReplay
 import Rule30.WatchHeadCanalDilationResult
 import Rule30.QuickStopFreePerchResult
 import Rule30.HiddenTileIvyDrain
+import Rule30.CompassBellApertureSevenSoundPortDuo
+import Rule30.WatchHeadCanalNeedleResult
+import Rule30.CompassBellApertureSevenSoundPortSenders
+import Rule30.CompassBellCrestTempoFieldCarryAltoDecision
+import Rule30.HiddenTileIvySummit

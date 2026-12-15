@@ -134,6 +134,21 @@ The finite input for each date above is explicit.
 
 ## Connection to a running tag system
 
+Two senders now use the same receiver without preparing an
+inspection time. Each input changes only literal data pins.
+
+| Program | Condition | First break |
+| --- | --- | --- |
+| [Duo](COMPASS_BELL_SEVEN_SOUND_DUO.md) | Empty tape | 207 on `0`, 714 on `1`, never on `01` or `11` |
+| [Needle](WATCH_HEAD_CANAL_NEEDLE.md) | A one in slot 1 | 311 on `01`, 493 on `11`, 1065 on `10`, never on `ε`, `0`, `1` or `00` |
+
+In [Senders](Rule30/CompassBellApertureSevenSoundPortSenders.lean)
+Lean proves both single-column tests equivalent to each respective
+source predicate. Reading the same one-symbol input `1` illustrates
+the difference. Duo empties after consuming a generated zero.
+Needle writes `01`, misses at slot 1 and repeats that process forever.
+The largest marked command index in these two tables is three.
+
 The same trial theorem applies to all the prepared
 [Current](COMPASS_BELL_SEVEN_SOUND_CURRENT.md) installations.
 With T the existing selected Queue contact tick, the first
