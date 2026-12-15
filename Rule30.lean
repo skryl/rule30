@@ -684,3 +684,4 @@ import Rule30.CompassQueueFlareRunwayZeroResult
 import Rule30.CompassBellCrestSelectorGateRedirect
 import Rule30.HiddenTileReedContrast
 import Rule30.ForwardLoomPostingFlight
+import Rule30.WatchHeadCanalWireResult
