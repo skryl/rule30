@@ -137,12 +137,25 @@ the infinite negative report. The same 17-bit guard works with
 arbitrary upper data, provided its time and alignment are prepared.
 A finite horizon for one such guard rules out simply waiting longer.
 
+[Port](COMPASS_QUEUE_FLARE_PORT.md) locates a two-input NOR inside
+each rejected wait on Switch. At the base alignment, replacing the
+upper suffix with one starting in 00 causes the first report 30 ticks
+later. Each other pair restores the entrance in one tick. This
+intervention tests the receiver. Connecting the two inputs to a
+live command with no prepared alignment is still open.
+
 [Valve](FORWARD_LOOM_VALVE.md) adds a physical closing signal to
 the original Relay. Two stationary alarms agree, 26 ticks apart.
 The receiver can miss repeatedly while retaining the updated state.
 In one diagnostic a former 352-tick delay becomes permanent silence.
 The closing time still comes from the input length. A general guard
 must allow late writes whose times are unknown at installation.
+
+A [two-cell register](FORWARD_LOOM_REGISTER.md) on the same line
+can reject a five-sample pulse and accept its next occurrence.
+The two outcomes occur on one orbit, three rounds apart. The update
+rule holds under arbitrary continuations. A source still has to
+supply the right pulses on every round.
 
 **A local Bell signal.** [Station](COMPASS_BELL_CREST_STATION.md)
 distinguishes two inputs with one varying site. A generated mark

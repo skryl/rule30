@@ -81,6 +81,29 @@ deadline. When it is negative the detector stays silent forever.
 The choice of diagnostic site depends on the two current digits.
 The ordinary row has no intervention or external reader.
 
+### A fixed site chosen before the inputs
+
+The phase of one edit suffices to select any unary function of x.
+Take n ≥ 2 and a turn j with j + 2 ≤ n. Choose a phase h in the
+table, then flip the single site in that row on a separate copy.
+Both the time and the site are independent of x, y, z and the
+operation. The tick uses t = 270 + 120j.
+
+| h | Tick | Absolute site | Final bit |
+| --- | --- | --- | --- |
+| 0 | t | 18 + 48(n−j) | NOT x |
+| 1 | t+30 | 6 + 48(n−j) | 0 |
+| 2 | t+60 | −6 + 48(n−j) | x |
+| 3 | t+90 | −18 + 48(n−j) | 1 |
+
+Each site is O′+17 in the moving coordinates at the chosen phase.
+It carries NOT u. Changing that one cell to u leaves the two usual
+digit sites intact. Four crossings later the pair is (u, NOT u)
+regardless of the earlier high digit. The remaining additions then
+produce the indicated final bit. The absolute deadline is unchanged.
+This test separates the continuing influence of the literal x from
+the value of the installed truth table.
+
 ### Shorter comparison payload
 
 Without a gate argument the replay uses a second implementation of
@@ -104,14 +127,16 @@ python3 compass_bell_aperture_ternary.py 1024 110 --gate 0x18
 python3 compass_bell_aperture_ternary.py 1024 110 --gate 0x18 --change 511
 python3 compass_bell_aperture_ternary.py 4 111 --gate 0x96 --change 2 --full
 python3 compass_bell_aperture_ternary.py 1024 110 --change 512
+python3 compass_bell_aperture_ternary.py 4 110 --gate 0x18 --project 1 0
 python3 -m unittest discover -s tests -p test_compass_bell_aperture_ternary.py
-lake build Rule30.CompassBellApertureTernary
+lake build Rule30.CompassBellApertureProjection
 ```
 
 The first run reports at tick 123239. The second changes site 24642
 at tick 61590, keeps the original digit sites intact and ends in
-permanent silence. The final run reaches the same intervention with
-the shorter comparison payload. The default replay generates the
+permanent silence. The fourth run reaches the same intervention with
+the shorter comparison payload. The fixed-site trial changes site
+162 at tick 390 and forces NOT x, giving permanent silence. The default replay generates the
 observed light cone. The full option constructs the entire patch.
 The tests cover every operation on every input, and every available
 turn on several operations. Negative cases check the certified
@@ -143,6 +168,11 @@ two installations specialize these theorems.
 * [Ternary](Rule30/CompassBellApertureTernary.lean) gives
   `Ternary.common`, `inputs`, `normal`, `alarm_iff`, `repeated`
   and `reversed` for an arbitrary Boolean function of three arguments.
+
+* [ProjectionCore](Rule30/CompassBellApertureProjectionCore.lean)
+  and [Projection](Rule30/CompassBellApertureProjection.lean) prove
+  the input-independent switch. `Projection.fixed` and
+  `Projection.outcome` accept any unary Boolean function.
 
 The number of turns is finite and chosen at installation. The data
 pair repeats every four additions, with fresh physical positions

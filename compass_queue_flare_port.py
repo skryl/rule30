@@ -6,6 +6,7 @@ every tick. The output detector observes only sites -2 through 1.
 
 from argparse import ArgumentParser
 from dataclasses import dataclass
+from math import lcm
 
 from compass_queue_flare import bit, site
 from compass_queue_flare_prefix import LEFT
@@ -17,6 +18,14 @@ from rule30 import Row, binary
 def install(suffix="", n=0, right="0"):
     """All bits from site(n)+9 on are arbitrary."""
     return Row("000111100"+binary(suffix), site(n), LEFT, right)
+
+
+def pin_row(pair, suffix="", n=0, right="0"):
+    """A separate run from a tenth-tick NOR with arbitrary upper bits."""
+    if len(binary(pair)) != 2:
+        raise ValueError("expected two pins")
+    left = "".join(bit(444-i) for i in range(143))
+    return Row(pair+binary(suffix), site(n)+8, left, right)
 
 
 def advance(states, t, width=16):
@@ -58,11 +67,14 @@ def scan(row, ticks, n=0, backend="auto"):
     if ticks < 0:
         raise ValueError("negative replay duration")
     a = site(n)
-    if any(row[a+i] != int(bit(47+i)) for i in range(-143, 9)):
+    start = min(0, row.start-a)-lcm(143, len(row.left))
+    if any(row[a+i] != int(bit(47+i)) for i in range(start, 9)):
         raise ValueError("expected a resting entrance")
     windows = [(t, j, w) for t in range(ticks+1) for j, w in ((-2, 4), (a-6, 17))]
     mode, values = sample(row, windows, backend)
     first = request = alarm = None
+    pin_prefix = "".join(bit(47+i+39*10) for i in range(8))
+    initial = sum(row[a+i] << i for i in range(16))
     blocked = singles = 0
     for u, (light, word) in enumerate(zip(values[::2], values[1::2], strict=True)):
         if alarm is None and light == "0011":
@@ -73,6 +85,9 @@ def scan(row, ticks, n=0, backend="auto"):
             elif word[13] != word[14]:
                 raise AssertionError(("mismatched guard", u, word))
         if first is None:
+            if u % 11 == 10 and (u > 10 or initial not in (0x7078, 0xB078, 0xF078)):
+                if word[6:14] != pin_prefix or word[14:16] == "00":
+                    raise AssertionError(("missed NOR", u, word))
             armed = word[0] == word[3] == "0"
             both = word[15:17] == "00"
             if armed != (u % 11 == 9):

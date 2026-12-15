@@ -52,3 +52,23 @@ class TestBellApertureTernary(TestCase):
             replay(0, 1, 0, 0, gate=256)
         with self.assertRaises(ValueError):
             replay(0, 1, 0, 0, gate=0x96, change=0)
+
+    def test_fixed_projection(self):
+        for j in range(3):
+            for phase in range(4):
+                edits = set()
+                for gate in (0x18, 0x96, 0xe8):
+                    for x, y, z in product(range(2), repeat=3):
+                        t = replay(4, x, y, z, "python", gate=gate, project=(j, phase))
+                        bit = (1-x, 0, x, 1)[phase]
+                        self.assertEqual(t.first, 839 if bit else None)
+                        edits.add(t.edited)
+                step = 4*j+phase
+                self.assertEqual(edits, {(270+30*step, 18+12*(16-step))})
+
+    def test_bad_project(self):
+        for p in ((-1, 0), (0, 4), (1, 1)):
+            with self.assertRaises(ValueError):
+                replay(2, 1, 0, 1, gate=0x96, project=p)
+        with self.assertRaises(ValueError):
+            replay(4, 1, 0, 1, gate=0x96, change=0, project=(1, 0))

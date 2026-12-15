@@ -3,8 +3,9 @@ from random import Random
 from unittest import TestCase
 
 from compass_queue_flare import bit
-from compass_queue_flare_port import advance, install, invariant, replay, scan
-from compass_queue_flare_switch import tape
+from compass_queue_flare_port import advance, install, invariant, pin_row, replay, scan
+from compass_queue_flare_switch import encode, tape
+from orbits import sample
 
 
 class TestQueueFlarePort(TestCase):
@@ -62,6 +63,30 @@ class TestQueueFlarePort(TestCase):
             self.assertEqual(scan(x, 60, n).first_alarm,
                              scan(x, 60, n, backend="python").first_alarm)
             scan(x, 700, n)
+
+    def test_nor(self):
+        for pair in ("00", "01", "10", "11"):
+            for n in (0, 3):
+                for high in ("", "11011", "01110001110111"):
+                    x = pin_row(pair, high, n, right="101")
+                    _, seq = sample(x, [(0, -2, 4), (1, 9+13*n, 9)] +
+                                    [(t, -2, 4) for t in range(1, 41+26*n)])
+                    hit = next((i for i, v in enumerate(seq[:1]+seq[2:]) if v == "0011"), None)
+                    self.assertEqual(hit, 30+26*n if pair == "00" else None)
+                    self.assertEqual(seq[1], "00011110"+str(int(pair == "00")))
+
+    def test_physical_replacement(self):
+        for word in ("", "0", "1", tape(1, 0), tape(1, 1)):
+            for j in (0, 5, 100):
+                _, (prefix,) = sample(encode(word), [(11*j+10, 17-143, 143)])
+                self.assertEqual(prefix[::-1], pin_row("00").left)
+
+    def test_predictor(self):
+        x = encode("1")
+        times = [(t, -2, 4) for t in range(1922)]
+        for i in (18, 19):
+            _, seq = sample(x, times, flip=(1890, i))
+            self.assertEqual(seq.index("0011"), 1921)
 
     def test_switch(self):
         for w in ("", "0", "1"):

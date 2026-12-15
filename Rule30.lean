@@ -500,3 +500,6 @@ import Rule30.WatchHeadRearmEdit
 import Rule30.CompassQueueFlarePortResult
 import Rule30.CompassBellCrestRibbonWire
 import Rule30.CompassBellApertureTernary
+import Rule30.ForwardLoomRegisterPair
+import Rule30.CompassBellApertureProjection
+import Rule30.CompassQueueFlarePortControl

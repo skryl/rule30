@@ -20689,3 +20689,82 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Ternary.enters
 #print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Ternary.literals
 }
+
+audit_batch {
+#print axioms ForwardLoom.Register.checked
+#print axioms ForwardLoom.Register.clip
+#print axioms ForwardLoom.Register.Ready.armed
+#print axioms ForwardLoom.Register.Call.armed
+#print axioms ForwardLoom.Register.bits
+#print axioms ForwardLoom.Register.agrees
+#print axioms ForwardLoom.Register.words
+#print axioms ForwardLoom.Register.observed
+#print axioms ForwardLoom.Register.changed
+#print axioms ForwardLoom.Register.gate
+#print axioms ForwardLoom.Register.Call.launch
+#print axioms ForwardLoom.Register.recur
+#print axioms ForwardLoom.Register.writes
+#print axioms ForwardLoom.Register.after
+#print axioms ForwardLoom.Register.released
+#print axioms ForwardLoom.Register.First.report
+#print axioms ForwardLoom.Register.heard
+#print axioms ForwardLoom.Register.exact
+#print axioms ForwardLoom.Register.Merged.live
+#print axioms ForwardLoom.Register.memory
+#print axioms ForwardLoom.Register.sampleAt
+#print axioms ForwardLoom.Register.same
+#print axioms ForwardLoom.Register.earliest
+#print axioms ForwardLoom.Register.Merged.next
+#print axioms ForwardLoom.Register.Merged.time
+#print axioms ForwardLoom.Register.Merged.heard
+#print axioms ForwardLoom.Register.layout
+#print axioms ForwardLoom.Register.encode
+#print axioms ForwardLoom.Register.initial
+#print axioms ForwardLoom.Register.placed
+#print axioms ForwardLoom.Register.live
+#print axioms ForwardLoom.Register.one
+#print axioms ForwardLoom.Register.table
+#print axioms ForwardLoom.Register.fires
+#print axioms ForwardLoom.Register.history
+#print axioms ForwardLoom.Register.route
+#print axioms ForwardLoom.Register.difference
+}
+
+audit_batch {
+#print axioms Watched.Control.Twelve.Stagger.Return.overwritten
+#print axioms Watched.Control.Twelve.Stagger.Return.Position.write
+#print axioms Watched.Control.Twelve.Stagger.Return.Position.find
+#print axioms Watched.Control.Twelve.Stagger.Return.Position.written
+#print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Projection.deadline
+#print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Projection.projection
+#print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Projection.visit
+#print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Projection.fixed
+#print axioms Rotor.Front.Pair.Compass.Bell.Aperture.Digits.Projection.outcome
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Waiting.cleared
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Waiting.veto
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.resting
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.once
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.normal
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.single
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Pin.fresh
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Pin.ready
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Pin.value
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Pin.contact
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Pin.rest
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Pin.first
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Pin.deferred
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Pin.response
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Waiting.frame
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.Waiting.pin
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.recurring
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.replace
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.ordinary
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.controls
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.all
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.runUp
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.runOn
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Port.testUpper
+}

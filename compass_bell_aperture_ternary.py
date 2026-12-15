@@ -80,7 +80,7 @@ class Trace:
     through: int
 
 
-def replay(n, x, y, z, backend="auto", *, gate=None, change=None, full=False):
+def replay(n, x, y, z, backend="auto", *, gate=None, change=None, project=None, full=False):
     """For the special comparator add one turn before the common clock."""
     row = encode(n, x, y, z, gate=gate, full=full)
     offset = 1+12*(4*n+9)
@@ -89,11 +89,23 @@ def replay(n, x, y, z, backend="auto", *, gate=None, change=None, full=False):
     turns = n + int(gate is None)
     value = int(x == y != z) if gate is None else (gate >> (x+2*y+4*z)) & 1
     flip = None
-    if change is not None:
+    expected = value
+    if project is not None:
+        if change is not None:
+            raise ValueError("choose at most one diagnostic")
+        j, angle = project
+        if angle not in range(4) or j < 0 or 4*j+angle+4 > 4*turns:
+            raise ValueError("expected a phase 0..3 and four remaining crossings")
+        edit = 4*j+angle
+        flip = (start+30*edit, 1+12*(4*turns-edit)+17)
+        expected = (1-x, 0, x, 1)[angle]
+    elif change is not None:
         if not 0 <= change < turns:
             raise ValueError("change requires at least one remaining turn")
         pin = 17 if x == value else 21
+        edit = 4*change
         flip = (start+120*change, 1+48*(turns-change)+pin)
+        expected = 1-value
 
     windows = [(t, 0, 3) for t in range(through+1)]
     visits = [(start+30*i, 1+12*(4*turns-i), 43) for i in range(4*turns+1)]
@@ -113,10 +125,10 @@ def replay(n, x, y, z, backend="auto", *, gate=None, change=None, full=False):
             raise AssertionError(("unexpected comparison", early))
 
     for i, window in enumerate(visits):
-        r = i - 4*change if flip else 0
+        r = i - edit if flip else 0
         if 1 <= r < 4:
             continue
-        pair = (x+2*(value ^ int(r >= 4))+i) % 4
+        pair = (x+2*(expected if r >= 4 else value)+i) % 4
         low = pair & 1
         high = pair >> 1
         bits = obs[window]
@@ -128,7 +140,6 @@ def replay(n, x, y, z, backend="auto", *, gate=None, change=None, full=False):
     answer = int(obs[through-60, 0, 3][2])
     first = next((t for t in range(through+1) if obs[t, 0, 3][:2] == "01"), None)
     terminal = int(obs[through, 1, 13][::-1], 2)
-    expected = value ^ int(flip is not None)
     if answer != expected or first != (through-59 if expected else None):
         raise AssertionError((answer, first, expected))
     if not expected and terminal not in STABLE:
@@ -141,9 +152,12 @@ if __name__ == "__main__":
     parser.add_argument("n", type=int)
     parser.add_argument("xyz", choices=[f"{i:03b}" for i in range(8)])
     parser.add_argument("--gate", type=lambda s: int(s, 0))
-    parser.add_argument("--change", type=int)
+    diagnostics = parser.add_mutually_exclusive_group()
+    diagnostics.add_argument("--change", type=int)
+    diagnostics.add_argument("--project", type=int, nargs=2, metavar=("TURN", "PHASE"),
+                             help="phase 0,1,2,3 selects NOT x, zero, x, one")
     parser.add_argument("--backend", default="auto")
     parser.add_argument("--full", action="store_true")
     args = parser.parse_args()
     print(replay(args.n, *map(int, args.xyz), args.backend,
-                 gate=args.gate, change=args.change, full=args.full))
+                 gate=args.gate, change=args.change, project=args.project, full=args.full))
