@@ -44,7 +44,7 @@ Input & Padded output & Next phase & Fired this pass?\\
 The middle two outputs agree, so reading only the final queue loses the halt signal. Lean proves this pass specification and the equivalence of eventual firing for any source program. The reduction from Turing machines is an external theorem.
 
 \sectiontitle{What still depends on the observer?}
-\readat{tagqueue}{Queue} and \readat{bell}{Bell} both handle arbitrary programs. The \readat{siren}{flag routine} writes a reserved symbol on the logical queue. Recognizing it in the physical cells still takes \readat{tapeends}{external memory}. The \readat{beatone}{one-tick alarm} relies on known candidate times. Connect genuine marks to a \readat{drum91}{waiting receiver} after arbitrarily many misses, allowing for the \readat{reversetime}{return time}.
+\readat{tagqueue}{Queue} and \readat{bell}{Bell} both handle arbitrary programs. The \readat{siren}{flag routine} writes a reserved symbol on the logical queue. Recognizing it in the physical cells still takes \readat{tapeends}{external memory}. The \readat{cuttrial}{four-cell alarm} survives arbitrarily many misses on restricted inputs. A \readat{birchlist}{rearming receiver} accepts a prescribed schedule of jobs. The next step is to connect generated heads to a receiver for an arbitrary program with no advance schedule.
 
 \evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad

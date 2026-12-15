@@ -546,3 +546,68 @@ for(const state of [0,1])for(const c of [0,1]){
   diagram.push("\\end{tikzpicture}");
   out("seedtwo-contact",diagram);
 }
+
+// Paired windows have one time direction and the same magnification.
+// A highlight always colors the actual bit taken from the orbit.
+function trialPair(key,n,h,panels) {
+  const scale=(154/(2*n+6)).toFixed(3);
+  const d=["\\begin{tikzpicture}[x="+scale+"mm,y=-"+scale+"mm]"];
+  for (const [index,{title,cell,mark}] of panels.entries()){
+    const u=(n+6)*index;
+    d.push("\\node[font=\\small\\ttfamily,text=ink] at ("+(u+n/2-.1)+",-2.0) {"+title+"};",
+      "\\fill[navy,rounded corners=2pt] ("+(u-.65)+",-.65) rectangle +("+(n+1.1)+","+(h+1.1)+");");
+    for(let t=0;t<h;t++) for(let j=0;j<n;j++){
+      const color=mark(t,j),bit=Number(cell(t,j));
+      assert(bit===1||bit===0);
+      const hue=color?color+(bit?"On":"Off"):(bit?"on":"off");
+      d.push("\\fill["+hue+"] ("+(u+j)+","+t+") rectangle +(.84,.84);");
+    }
+  }
+  d.push("\\end{tikzpicture}");
+  out(key,d);
+}
+{
+  const a=storageRun(null,{mode:"qduet",word:"11"});
+  assert.deepEqual(a.signal.hits,[221,2936]);
+  trialPair("duet-reports",21,9,a.signal.hits.map(end=>{
+    assert.equal(a.read(end,292,13),"1011000100000");
+    return {title:"11 / tick "+end,cell:(t,j)=>a.cell(end-8+t,288+j),
+      mark:(t,j)=>t===8&&j>=4&&j<17?"d":""};
+  }));
+}
+
+{
+  // The 41 eastern Wire sites suffice for seven ordinary updates.
+  const pass=(p,a,b)=>{
+    let z=0x1d8e724ed38n | (BigInt(p)<<37n) | (BigInt(a)<<33n) | (BigInt(b)<<27n);
+    const result=[];
+    for(let t=0;t<8;t++){
+      result.push(Array.from({length:25},(_,j)=>Number((z>>BigInt(21+j-t))&1n)));
+      z^=z>>1n | z>>2n;
+    }
+    assert.deepEqual([23,36,39,40,44].map(j=>result[7][j-21]),[b,a,p&a,p^a,p]);
+    return result;
+  };
+  for(let bits=0;bits<8;bits++)pass(bits&1,bits>>1&1,bits>>2);
+  trialPair("wire-choices",25,8,[0,1].map(a=>{
+    const off=pass(0,a,1),on=pass(1,a,1);
+    assert.equal(on[7].filter((v,j)=>v!==off[7][j]).length,6-a);
+    return {title:"p = 1 / tape "+a+"1",cell:(t,j)=>on[t][j],
+      mark:(t,j)=>off[t][j]!==on[t][j]?"p":t===7&&[23,36].includes(j+21)?"d":""};
+  }));
+}
+{
+  const rowZero = trial("rpair");
+  trialPair("moving-limits",29,23,["0","1"].map(word=>{
+    const s=storageRun(null,{mode:"rpair",word});
+    for(let t=0;t<=22;t++)assert.equal(s.cell(t,t+2),Number(word)^rowZero.cell(t,t+2));
+    return {title:"Row "+word+" / phase "+s.signal.phase,cell:(t,j)=>s.cell(t,j),
+      mark:(t,j)=>j===t+2?"p":j===t||j===t+1?"d":""};
+  }));
+  trialPair("acorn-choice",19,10,[false,true].map(flip=>{
+    const s=storageRun(null,{mode:"racorn",word:"00",flip});
+    assert.equal(s.read(42,-1,4),flip?"0110":"0111");
+    return {title:flip?"Memory changed":"Ordinary run",cell:(t,j)=>s.cell(t+33,j-7),
+      mark:(t,j)=>t===9&&j>=6&&j<10?"d":""};
+  }));
+}

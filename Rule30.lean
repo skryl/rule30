@@ -956,3 +956,10 @@ import Rule30.CompassBellCrestPivotPortRoute
 import Rule30.HiddenTileBirchAgain
 import Rule30.CompassBellApertureSevenFlare
 import Rule30.ForwardLoomStrikeApproach
+import Rule30.CompassQueueFlarePanelRange
+import Rule30.WatchHeadCanalSproutResult
+import Rule30.ForwardLoomRatioCut
+import Rule30.CompassBellCrestFiveSwitch
+import Rule30.HiddenTileAlderIntervene
+import Rule30.CompassBellApertureSevenAsk
+import Rule30.CompassQueueFlareGrovePins
