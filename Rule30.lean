@@ -622,3 +622,4 @@ import Rule30.WatchHeadCanalDockEchoResult
 import Rule30.CompassBellApertureSevenOctoControl
 import Rule30.WatchHeadCanalEastResult
 import Rule30.CompassBellCrestFocusMarker
+import Rule30.HiddenTileTurnTrit
