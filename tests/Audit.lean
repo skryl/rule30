@@ -16824,6 +16824,7 @@ audit_batch {
 #print axioms HeadFork.deckEqual
 }
 
+audit_batch {
 #print axioms HeadFork.naturalDeck
 #print axioms HeadFork.naturalRail
 #print axioms HeadFork.previous
@@ -17037,3 +17038,49 @@ audit_batch {
 #print axioms Quick.Seven.Library.Steer.Motor.Landing.Counter.Ripple.sensitivity
 #print axioms Quick.Seven.Library.Steer.Motor.Landing.Counter.Ripple.any_tick
 #print axioms Quick.Seven.Library.Steer.Motor.Landing.Counter.Ripple.blank_chain
+#print axioms ForwardJoin.sound
+#print axioms ForwardJoin.complete
+#print axioms ForwardJoin.correct
+#print axioms ForwardJoin.room
+#print axioms ForwardJoin.neighbour
+#print axioms ForwardJoin.flip
+#print axioms ForwardJoin.move
+#print axioms ForwardJoin.column
+#print axioms ForwardJoin.place
+#print axioms ForwardJoin.entry
+#print axioms ForwardJoin.safe
+#print axioms ForwardJoin.local_iff
+#print axioms ForwardJoin.origin
+#print axioms ForwardJoin.source
+#print axioms ForwardJoin.Real.port
+#print axioms ForwardJoin.Real.coast
+#print axioms ForwardJoin.Real.out
+#print axioms ForwardJoin.Real.follow
+#print axioms ForwardJoin.Real.read
+#print axioms ForwardJoin.Real.localRead
+#print axioms ForwardJoin.Real.localWrite
+#print axioms ForwardJoin.close
+#print axioms ForwardJoin.scan
+#print axioms ForwardJoin.early
+#print axioms ForwardJoin.first
+#print axioms ForwardJoin.gap
+#print axioms ForwardJoin.silent
+#print axioms ForwardJoin.final
+#print axioms ForwardJoin.crosses
+#print axioms ForwardJoin.speed
+#print axioms ForwardJoin.swept_end
+#print axioms ForwardJoin.safeStart
+#print axioms ForwardJoin.left
+#print axioms ForwardJoin.survey
+#print axioms ForwardJoin.hold
+#print axioms ForwardJoin.setup
+#print axioms ForwardJoin.arrival
+}
+
+#print axioms ForwardJoin.init
+#print axioms ForwardJoin.near
+#print axioms ForwardJoin.far
+#print axioms ForwardJoin.driven
+#print axioms ForwardJoin.Driven.path
+#print axioms ForwardJoin.speedRear
+#print axioms ForwardJoin.During.separate
