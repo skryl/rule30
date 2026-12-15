@@ -539,3 +539,5 @@ import Rule30.HiddenTileRestartReading
 import Rule30.CompassBellCrestUniformSize
 import Rule30.CompassQueueFlareGrowthSwitch
 import Rule30.ForwardLoomPairSignal
+import Rule30.HiddenTileCarryFront
+import Rule30.CompassBellApertureSevenSync

@@ -63,8 +63,12 @@ and preserve the renewal for an unknown number of commands.
 [A seven-tick Bell receiver](COMPASS_BELL_SEVEN.md) listens to
 three cells of a growing word. Each rejected request restores the
 entrance, with no extra prepared material consumed by the receiver.
-A 19-bit example waits through 527 rejections. Find a cyclic
-program whose live commands supply exactly those three inputs.
+A 19-bit example waits through 527 rejections. A [fixed cyclic
+tag program](COMPASS_BELL_SEVEN_SOURCE.md) now generates these
+decisions using a growing clock. The tag program was designed
+around the receiver. Neither an infinite silent input nor unbounded
+accepted latencies have been established for that recurrence.
+Test its dynamics independently before seeking a universal encoding.
 
 **Transmission without a time limit.** [Canal](WATCH_HEAD_CANAL.md)
 sends a generated Queue write through any number n of identical
@@ -167,6 +171,10 @@ silence. The installer computes the two levels independently.
 installs the next comparison. One arbitrary record can be followed
 by an unbounded list of records up to four bits each. Extend the
 quiet transition proof to later records of arbitrary length.
+[Carry-save arithmetic](HIDDEN_TILE_CARRY.md) in the installer
+does permit arbitrarily long later records at linear total cost in
+space. It reduces them to shorter columns for physical comparison.
+Seek the same result using only literal later packets.
 
 **Rearming on a miss.** [A six-command table](COMPASS_BELL_DIGITS.md)
 compares regenerated counts one binary digit at a time. Equal counts
