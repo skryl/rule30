@@ -541,3 +541,7 @@ import Rule30.CompassQueueFlareGrowthSwitch
 import Rule30.ForwardLoomPairSignal
 import Rule30.HiddenTileCarryFront
 import Rule30.CompassBellApertureSevenSync
+import Rule30.WatchHeadCanalCommonSamples
+import Rule30.CompassBellCrestDrift
+import Rule30.CompassQueueFlareGrowthDelay
+import Rule30.ForwardLoomEmptySignal

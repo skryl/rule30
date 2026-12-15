@@ -70,6 +70,13 @@ around the receiver. Neither an infinite silent input nor unbounded
 accepted latencies have been established for that recurrence.
 Test its dynamics independently before seeking a universal encoding.
 
+**One clock on both branches.** [Common](WATCH_HEAD_CANAL_COMMON.md)
+uses a recurring thirteen-tick receiver on two three-bit inputs
+that differ in one physical cell. The last initial head at tick 54
+controls a release after 38 rejections or permanent silence. Both
+trajectories have the same two prior zero pops. Add earlier writes
+without preparing different receiver schedules for the two outcomes.
+
 **Transmission without a time limit.** [Canal](WATCH_HEAD_CANAL.md)
 sends a generated Queue write through any number n of identical
 relays. The pair at sites 0 and 1 first reads 01 at tick 1,142+129n.
@@ -110,7 +117,11 @@ works on every binary input. It computes a regular property of the
 tape with one three-state command per bit. The fixed alarm works
 without a prepared visit. The moving Queue in the preceding
 construction and this finite-state detector run on different
-installations. Combine them so that actual launches control the test.
+installations. [Couple](COMPASS_QUEUE_FLARE_COUPLE.md) now puts
+both on one row. Its delayed variant ensures a genuine first mark
+precedes every positive alarm. The register still receives its own
+copy of the input. The earlier mark has no proved causal role.
+Make the launch itself control the register.
 
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
@@ -238,6 +249,9 @@ to generate these commands from the current tape. In [a four-rule
 program](FORWARD_LOOM_PAIR.md), the register carries the parity
 of earlier writes. A single changed cell can reverse the final
 verdict. The compiler still prepares two literal passes.
+[Empty](FORWARD_LOOM_EMPTY.md) recognizes actual tape exhaustion
+for that same program on all inputs, using a distinct installation.
+All four combinations of marking and exhaustion occur.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -352,6 +366,9 @@ others, and all have the same residue for the number of ones. A
 four-coordinate finite graph then tracks each potential ancestor.
 One program doubles its ones forever on input 10 and reports a
 generated mark on input 01. The graph still bounds reporting depth.
+[Drift](COMPASS_BELL_CREST_DRIFT.md) decodes each frame slot
+directly for both the pilot and the uniform family. The separate
+reader follows the history of one position per requested slot.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly
