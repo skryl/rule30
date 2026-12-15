@@ -22,7 +22,13 @@ fixed window, with no report at any time on every unmarked input.
    brings many possible marked launches to a common receiver. The
    prefix determines where the installer places the contact.
    [Tide](WATCH_HEAD_CANAL_TIDE.md) allows varying numbers of complete
-   generations at the same length. [Spruce](HIDDEN_TILE_SPRUCE.md)
+   generations at the same length. [Square](WATCH_HEAD_CANAL_SQUARE.md)
+   separates a generated mark after arbitrarily many halving
+   passes from high decoys that no fixed finite-state scanner of
+   the raw input can distinguish. The installation prepares one
+   contact from the length and loads later comparisons. Replace
+   those comparisons with tests driven by the live tape.
+   [Spruce](HIDDEN_TILE_SPRUCE.md)
    takes a step toward feedback. A generated bit sets the raw input
    of a second Queue on the same orbit. The second generated head
    [gives a stationary alarm](HIDDEN_TILE_SPRUCE_ALARM.md) directly.
@@ -55,7 +61,11 @@ fixed window, with no report at any time on every unmarked input.
 4. Use [Bell](COMPASS_BELL.md) in parallel. Seek a physical test
    for a real command opening that rejects every intervening pulse.
    A longer freely placed pattern on the same moving clock fails
-   even for [whole movies](COOK.md).
+   even for [whole movies](COOK.md). The [Ping test](TEMPO_FIELD_CARRY_PING.md)
+   uses four fixed samples of one column to recognize the first in
+   a run of marks on Chime. This tests a restricted program using a
+   real returning bit. The next challenge is to expose the right
+   contacts on an unbounded sequence of changing queue generations.
 
 The earlier experiments below isolate individual parts of the problem.
 

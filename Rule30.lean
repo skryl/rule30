@@ -1143,3 +1143,6 @@ import Rule30.WatchHeadCanalPivotResult
 import Rule30.CompassBellCrestTempoFieldCarryEchoGeneral
 import Rule30.ForwardLoomChorusResult
 import Rule30.ForwardLoomDrumRetime
+import Rule30.QuickStopFreeMapReader
+import Rule30.CompassBellCrestTempoFieldCarryPingFixed
+import Rule30.WatchHeadCanalSquareAdvice

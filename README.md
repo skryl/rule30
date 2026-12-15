@@ -108,6 +108,17 @@ eleven-bit windows from one column. It detects every marked reply
 The fixed-tail encoding preserves all replies through a chosen
 margin and the existence of a report over the infinite run.
 
+**[Four readings catch the start of a marked run](TEMPO_FIELD_CARRY_PING.md).**
+At site −8,720 look for two highs 298,442 and 150,014 ticks ago
+and two lows 793 ticks ago and now. Two extra samples catch
+consecutive marks on the Peal code. A fixed external comparison
+still performs the test. The two Queue contacts and their returning
+value evolve inside Rule 30.
+
+We also [classified all 1,024 ten-bit prefixes](QUICK_STOP_FREE_MAP.md)
+at the site-3 receiver. Exactly one forces permanent waiting, 462
+force a break and 561 admit both outcomes depending on later bits.
+
 **[Break a clock permanently](https://rule30.computer/#circuits?demo=growth&mode=qstop&t=1009).**
 A different [six-slot program](QUICK_STOP.md) copies its flags before
 testing them. The first positive flag breaks the rhythm at site 5.
