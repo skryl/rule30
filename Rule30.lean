@@ -935,3 +935,11 @@ import Rule30.CompassBellApertureSevenQuay
 import Rule30.CompassBellCrestPivotRise
 import Rule30.CompassQueueFlareRunwayBarrierResult
 import Rule30.WatchHeadCanalWireSteer
+import Rule30.CompassBellApertureSevenSpark
+import Rule30.WatchHeadCanalMinimum
+import Rule30.ForwardLoomBarrierReader
+import Rule30.CompassQueueFlareCutSlot
+import Rule30.CompassBellCrestPivotPortRoute
+import Rule30.HiddenTileBirchAgain
+import Rule30.CompassBellApertureSevenFlare
+import Rule30.ForwardLoomStrikeApproach

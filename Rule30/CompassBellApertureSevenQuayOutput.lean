@@ -1,10 +1,19 @@
 import Rule30.CompassBellApertureSevenQuayLocal
 
 namespace Rule30.Watched.Control.Seven.Edge.Quay
+variable {driver : Driver}
 open Well (Time Token Tape datum parts cells copyTo Via)
 open Scan (Line Digit binary bit tag lag)
 
-variable (c : Plan) (r : Nat) (p : Well.Past) (t : Nat) (σ : Device)
+def Leg (σ : Processor driver) (v : Well.Event) (a b : Well.Config σ) :=
+  ∃ d z,0<d ∧ (Well.scanner σ).Clear a d z ∧ Well.Journey σ v z b
+
+theorem Leg.journey {σ : Processor driver} {v : Well.Event} {a b : Well.Config σ}
+    (h : Leg σ v a b) : Well.Journey σ v a b := by
+  obtain ⟨d,z,_,f,g⟩ := h
+  exact g.pre ⟨d,f⟩
+
+variable (c : Track driver) (r : Nat) (p : Well.Past) (t : Nat) (σ : Processor driver)
 variable {n x k : Nat}
 
 private theorem pad (h : Well.Blank n x) (l : 6≤n) :
@@ -49,6 +58,23 @@ theorem outputs (h : Well.Blank n x) (l : 6≤n) (e : Bool) :
   simp only [atData]
   exact u.pre (Well.strand σ (phase (t+1)) (r+1+c.width+1) z)
 
+theorem epochLeg (h : Well.Blank n x) (l : 6≤n)
+    (q : r+c.width+1+n≤2^k) (e : Bool) :
+    let y := tick (c.pulse t) x
+    let z := line c (r+1) (retired c r p t x) (t+1) (edit (phase t) e y)
+    Leg σ (report (phase t) e y (n+1))
+      ((Well.scanner σ).state 0 (Well.board k (r+c.width+1+n) (phase t) (line c r p t x)))
+      ((Well.scanner σ).state 0 (Well.board (k+1) (r+1+c.width+1+(n+1)) (phase (t+1)) z)) := by
+  have a := Well.rounds σ q (phase t) (line c r p t x)
+  rw [endPhase c r p t h l q,Well.issued,←Scan.twice] at a
+  obtain ⟨d,w,v⟩ := a
+  have u := Well.reset σ (k+1) _ _ _ (outputs c r p t σ h l e)
+  simp only [List.append_assoc] at v u
+  rw [←move t] at u
+  dsimp only
+  rw [←move t]
+  exact ⟨d,_,w,v,u⟩
+
 theorem epoch (h : Well.Blank n x) (l : 6≤n)
     (q : r+c.width+1+n≤2^k) (e : Bool) :
     let y := tick (c.pulse t) x
@@ -56,14 +82,6 @@ theorem epoch (h : Well.Blank n x) (l : 6≤n)
     Well.Journey σ (report (phase t) e y (n+1))
       ((Well.scanner σ).state 0 (Well.board k (r+c.width+1+n) (phase t) (line c r p t x)))
       ((Well.scanner σ).state 0 (Well.board (k+1) (r+1+c.width+1+(n+1)) (phase (t+1)) z)) := by
-  have a := Well.rounds σ q (phase t) (line c r p t x)
-  rw [endPhase c r p t h l q,Well.issued,←Scan.twice] at a
-  obtain ⟨d,_,v⟩ := a
-  have u := Well.reset σ (k+1) _ _ _ (outputs c r p t σ h l e)
-  simp only [List.append_assoc] at v u
-  rw [←move t] at u
-  dsimp only
-  rw [←move t]
-  exact u.pre ⟨d,v⟩
+  exact (epochLeg c r p t σ h l q e).journey
 
 end Rule30.Watched.Control.Seven.Edge.Quay

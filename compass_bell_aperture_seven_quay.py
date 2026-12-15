@@ -42,7 +42,7 @@ def _cell(t, a, b, c):
 
 
 @lru_cache(maxsize=None)
-def appendant(phase):
+def appendant(phase, *, cell=_cell):
     """Use Well's shared scanner kernels and the Quay final pass."""
     p, code = divmod(phase, well.BASE)
     if code < 20 or p % 2 == 0:
@@ -56,11 +56,11 @@ def appendant(phase):
         return well.appendant("X", phase)
     x, y = divmod((i-10)//3, 4)
     z = (p//2+y) % 4
-    output = _cell(t, (x-2*z+y) % 4, (x-z) % 4, x)
+    output = cell(t, (x-2*z+y) % 4, (x-z) % 4, x)
     return tuple(-1-q if q < 0 else well._dc(u, q, q)+2 for q in output)
 
 
-def direct(frame, edit=False):
+def direct(frame, edit=False, *, cell=_cell):
     """Literal passes with only the binary zero runs compressed."""
     k, t, data = frame
     n = 2 << k
@@ -78,7 +78,7 @@ def direct(frame, edit=False):
                     raise AssertionError("duplicate ticket")
                 pulse = well.Pulse(phase, 2+(phase ^ edit), elapsed+code)
                 phase ^= edit
-            emitted.extend(appendant(phase))
+            emitted.extend(appendant(phase, cell=cell))
             elapsed += well.width(code)
         word = emitted
     u = _next(t)
@@ -88,7 +88,7 @@ def direct(frame, edit=False):
     return result, pulse, elapsed
 
 
-def advance(frame, edit=False, timed=False):
+def advance(frame, edit=False, timed=False, *, cell=_cell):
     """Apply the final local pass and optionally count all preceding scans."""
     k, t, data = frame
     result = []
@@ -96,7 +96,7 @@ def advance(frame, edit=False, timed=False):
     a = b = 0
     pulse = None
     for c in data:
-        update = _cell(t, a, b, c)
+        update = cell(t, a, b, c)
         if len(update) == 3:
             if pulse is not None:
                 raise AssertionError("duplicate ticket")
