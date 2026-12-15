@@ -128,8 +128,15 @@ distinguishes two inputs with one varying site. A generated mark
 controls a stationary pair after 15 earlier raw pulses. Inverting
 a single cell at the mark reverses the answer in both directions.
 The state decoder uses a common external schedule for these bounded
-tapes. The physical pair needs no timetable. Extend to a family with
-unboundedly many possible first-mark times.
+tapes. The physical pair needs no timetable. [Crest Relay](COMPASS_BELL_CREST_RELAY.md)
+covers a separate unbounded family for the three commands 1, 1 and 01.
+At length 3n+1, one fixed layout permits n+1 different first-mark times
+and a productive silent tape. Each variable letter controls one raw
+site. The first anomaly in those letters determines the verdict.
+The fixed guard listens continuously. The external proof reader uses
+a distant clock marker to recover source states. Extend beyond the
+grammar of b01 blocks. A proved alias shows why this exact layout
+cannot cover every tape.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly

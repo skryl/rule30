@@ -45,6 +45,11 @@ arbitrarily many earlier writes on a prepared family. In
 [Twin](WATCH_HEAD_TWIN.md), two input bits can be arbitrarily far
 apart. A fixed nine-cell alarm reports if either makes a fresh one.
 
+**Can the mark time vary at the same length?** [Crest Relay](COMPASS_BELL_CREST_RELAY.md)
+has n+1 independent input sites, n+1 possible first-mark times and
+one endless silent run. The same four cells listen throughout.
+The result covers a restricted grammar for a single three-rule table.
+
 **What happens after a miss?** [Batch](COMPASS_BELL_BATCH.md)
 checks any list of paired bit strings. Each successful equality test
 resets the receiver. The first unequal digit causes a report one

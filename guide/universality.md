@@ -71,6 +71,14 @@ A separate [half-adder](../HIDDEN_TILE_ADDER.md) physically reuses its
 sum in a later gate. Extending that connection to every comparison
 without loading all the digits in advance remains open.
 
+[Crest Relay](../COMPASS_BELL_CREST_RELAY.md) needs no preselected
+arrival time. On tapes made of n blocks of the form b01 followed by a
+bit c, the installer copies the n+1 free bits into individual cells.
+Site 12 supplies the complement of the active head at each candidate.
+The alarm watches only sites −2 to 1, every tick. The criterion is
+regular on this family. Outside it, 0101 and 0011 give the very same
+installed row despite having different marked outcomes.
+
 **Why is halting still open?** One Queue reader can check every tick
 after setup. It reports an empty tape when a timing walker is at
 the origin and the front cells differ from `01`. The walker and
