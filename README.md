@@ -48,13 +48,22 @@ apart. A fixed nine-cell alarm reports if either makes a fresh one.
 **Can the mark time vary at the same length?** [Crest Relay](COMPASS_BELL_CREST_RELAY.md)
 has n+1 independent input sites, n+1 possible first-mark times and
 one endless silent run. The same four cells listen throughout.
-The result covers a restricted grammar for a single three-rule table.
+[Move the first mark](https://rule30.computer/#circuits?demo=growth&mode=brelay&t=2024) by changing one bit.
+This version covers a restricted grammar for a single three-rule table.
 
 **What happens after a miss?** [Batch](COMPASS_BELL_BATCH.md)
 checks any list of paired bit strings. Each successful equality test
 resets the receiver. The first unequal digit causes a report one
 tick after its comparison. The encoder prepares all operand digits
 in advance.
+
+| Try an experiment | Watch for |
+| --- | --- |
+| [Queue Twin](https://rule30.computer/#circuits?demo=growth&mode=qtwin&t=1560) | Either of two surviving letters can cause a fresh write. |
+| [Queue Switch](https://rule30.computer/#circuits?demo=growth&mode=qswitch&t=12) | One changed tap reverses the verdict on a separate copy. |
+| [Crest Relay](https://rule30.computer/#circuits?demo=growth&mode=brelay&t=2024) | Site 12 shows the inverted head 18 ticks before the fixed report. |
+| [Compare records](https://rule30.computer/#circuits?demo=growth&mode=batch&t=14896) | Two matching ones reset the register before a later mismatch. |
+| [Race two counters](https://rule30.computer/#circuits?demo=growth&mode=shutter&t=886) | Site zero goes high on both branches. The third reading distinguishes them. |
 
 ## Reading guide
 

@@ -190,3 +190,5 @@ export function bellStation(p){
     "A separate reader uses five moving cells at scheduled times to verify the source. The stationary detector uses neither the cells nor the schedule.",
     {first,locked,pulses});
 }
+
+export {age,little,changes,lesson,taps,scan};

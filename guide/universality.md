@@ -25,6 +25,13 @@ The other experiments show [all seven short Queue tapes](https://rule30.computer
 and [a variable-length first pass](https://rule30.computer/#circuits?demo=growth&mode=aperture&t=235).
 Each experiment has its own proved input family.
 
+[Queue Twin](https://rule30.computer/#circuits?demo=growth&mode=qtwin&t=11250) and [Switch](https://rule30.computer/#circuits?demo=growth&mode=qswitch&t=12)
+isolate causal writes. [Crest Relay](https://rule30.computer/#circuits?demo=growth&mode=brelay&t=2024)
+moves the first mark without changing the tape length. The
+[record comparison](https://rule30.computer/#circuits?demo=growth&mode=batch&t=14896) and
+[counter race](https://rule30.computer/#circuits?demo=growth&mode=shutter&t=886) show two ways to test a
+nonregular input language with a fixed detector.
+
 ## Two ways to read a cyclic tag computation
 
 | Layout | What the cells supply | What the external reader does |

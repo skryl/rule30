@@ -23,7 +23,7 @@ const titles={
 const site=x=>String(x).replace("-","−");
 const tag=(file,name,line,rev=clockRevision)=>proof(file,file+"."+name,rev,line);
 const jump=(mode,title,sub,params="")=>`<a class="clock-example" href="#circuits?demo=clocks&mode=${mode}${params}"><b>${title}</b><span>${sub}</span>${icon("arrow",15)}</a>`;
-const clean=(text,mode)=>text.trim().replaceAll("−","-").replace(/\s+/g,mode==="four"?" ":"").toUpperCase();
+const clean=(text,mode)=>text.trim().replaceAll("−","-").replace(/\s+/g,mode==="four"||mode==="batch"?" ":"").toUpperCase();
 
 export const groups={
   "Writes and routing":["banks","address","tape","flow","send","store","reread","bank"],
@@ -32,7 +32,7 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
-  "Stationary halt tests":["qcycle","qfirst","qsieve","bstation","aperture"],
+  "Stationary halt tests":["qtwin","brelay","qswitch","batch","shutter","qcycle","qfirst","qsieve","bstation","aperture"],
   "Cyclic tag systems":["siren","bell","qcontact","tagqueue","tagmark"],
   "Allocation and width":["tide","walk","slots","reclaim"],
   "Repeated decisions":["stopcell","threegate","equity","sweepread","tritloop"],

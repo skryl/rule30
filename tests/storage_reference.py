@@ -89,6 +89,24 @@ def expected(mode, word, state):
     if mode == "aperture":
         from compass_bell_aperture import encode
         return encode(word)
+    if mode == "qtwin":
+        from watch_head_twin import encode, tape
+        k, ab = word.split("/")
+        return encode(tape(int(k), ab))
+    if mode == "qswitch":
+        from compass_queue_flare_switch import encode
+        return encode("" if word == "-" else word)
+    if mode == "shutter":
+        from forward_loom_shutter import encode
+        return encode(9, *map(int, word.split("/")))
+    if mode == "brelay":
+        from compass_bell_crest_relay import board, tape
+        return board(tape(word[:-1], word[-1]))
+    if mode == "batch":
+        from compass_bell_batch import packet, schedule
+        from compass_bell_aperture_xor import encode
+        pairs = schedule(packet(pair.split("/") for pair in word.split()))
+        return encode(pairs, west=100*sum(p.pad for p in pairs)+660)
     if mode == "bstation":
         from compass_bell_crest_station import board
         return board(word)

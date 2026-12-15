@@ -109,8 +109,8 @@ export const approaches=[
     gap:"A reliable halt signal",
     summary:"Queue and Bell can each represent every step of an arbitrary cyclic tag program in one Rule 30 run. An external reader still tracks positions that can grow without bound to tell genuine commands from lookalikes.",
     needs:[
-      ["Queue", "After arbitrarily many misses and writes, keep the receiver ready for a first mark. The live negative example locks into permanent silence too early to do that."],
-      ["Bell", "Rule out false alarms from internal scans. A detector at a fixed site remains possible. Detecting a word anywhere in a row would require a different encoding."],
+      ["Queue", "Keep a receiver ready through unboundedly many generated writes on a universal table. Current guards use special input families or a prepared time."],
+      ["Bell", "Extend the fixed alarm beyond b01 blocks. On arbitrary input tapes, exclude every false pulse from internal scans."],
       ["Either layout", "For one universal table, prove that the physical signal appears exactly when the source reaches its marked instruction, including silence on every nonhalting input."],
     ],
     groups:[
