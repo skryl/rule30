@@ -690,3 +690,5 @@ import Rule30.CompassBellCrestPivotRise
 import Rule30.CompassQueueFlareRunwayBarrierResult
 import Rule30.WatchHeadCanalWireSteer
 import Rule30.CompassBellApertureSevenSpark
+import Rule30.WatchHeadCanalMinimum
+import Rule30.ForwardLoomBarrierReader
