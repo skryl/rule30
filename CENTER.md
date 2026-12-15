@@ -2,7 +2,7 @@
 
 **The general case remains open here.** Start with a single black cell at position 0 on an otherwise white infinite line. Let `c(t)` be the bit at that same position after `t` steps. [Wolfram Prize Problem 1](https://rule30prize.org/) asks whether there are integers `T ≥ 0` and `p > 0` with `c(t+p) = c(t)` for **every** `t ≥ T`. A long repeating stretch in a finite simulation cannot certify that condition.
 
-[All three problems](PRIZES.md) · [New counts and spacings](HIGH_NOTES.md) · [Earlier lifting bounds](LIFT_NOTES.md)
+[All three problems](PRIZES.md) · [New counts and spacings](HIGH_NOTES.md) · [Spatial lifting bounds](LIFT_NOTES.md)
 
 ## Constraints that still leave period two open
 
@@ -36,10 +36,18 @@ would rule out period two. The [Fibonacci count](Rule30/PrizeSurvivors.lean)
 bounds how many integers survive a finite number of steps. Exceptional
 integers are still possible.
 
-[The three-step preimage bound](Rule30/CenterLift3.lean) concerns spatial
-periodicity of an entire row. If a row after three ticks has spatial
+[The 14-cell channel](PRIZE_CHANNEL.md) accepts **every** sequence
+of gaps three and five with isolated threes. The proof constructs a
+path of windows for each such sequence. This tests the neighbor
+condition against Hallee's right channel. The remaining question is
+whether any allowed path matches a finitely supported left half.
+
+[The four-step preimage bound](Rule30/PrizeLiftFour.lean) concerns spatial
+periodicity of an entire row. If a row after four ticks has spatial
 period p divisible by 24, its starting row has spatial period 2p.
-This does not establish temporal periodicity of an individual column.
+[Five ticks can fail](Rule30/PrizeLiftLimit.lean) already for p = 24.
+The [finite-interval version](LIFT_NOTES.md) helps exclude isolated
+bursts in a temporal period.
 
 ## What the proofs exclude
 

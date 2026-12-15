@@ -1,3 +1,4 @@
+import Lean.Elab.Term
 import Rule30.CenterAlternating
 
 /-!
@@ -508,3 +509,111 @@ theorem center_period_two_fast_switch {T : Nat} (rep : Repeats Counter.one 0 T 2
   exact ⟨s+2*u,2*d,by omega,by omega,by omega,aa,bb⟩
 
 end Rule30.Center
+
+namespace Rule30.Center.Alt
+
+open Masks Cycle Reverse
+
+namespace Split
+
+/-- Lift a mask on the nearest 13 sites to a mask on 21 sites. -/
+private def liftMask (a : Nat) := repeatBlock (2^13) a 8
+
+private def forbidFour := readGap 13 4 (mask 13 false false)
+private def allowed := liftMask (avoidTwo 13 2 2 &&& forbidFour)
+private def refine : Nat → Nat
+  | 0 => allowed
+  | n+1 => allowed &&& back 21 (refine n)
+
+/- Only the inductive invariant needs 21 sites. Each local test uses
+13 sites, with its membership bit repeated for every exterior prefix.
+The iteration proposes a numeral and the three kernel checks verify
+entry, closure and the restrictions separately. -/
+elab "splitCandidate%" : term => do
+  return Lean.mkRawNatLit (refine 54)
+
+private def safe := splitCandidate%
+
+section
+set_option Elab.async false
+set_option maxRecDepth 40000
+set_option maxHeartbeats 10000000
+
+private theorem closed : safe &&& back 21 safe = safe := by decide +kernel
+
+private theorem covered : safe &&& allowed = safe := by decide +kernel
+
+private theorem entry : back 21 (safe ||| liftMask (avoidTwo 13 3 3)) = full 21 := by
+  decide +kernel
+end
+
+variable {x : Row} {i : Int} {T k j a : Nat}
+
+private theorem cropMore (x : Row) (i : Int) (m n : Nat) :
+    word x i (m+n) % 2^m = word x i m := by
+  induction n with
+  | zero => exact Nat.mod_eq_of_lt (short _ _ _)
+  | succ n ih =>
+    rw [← Nat.add_assoc,← Nat.mod_mod_of_dvd _ (Nat.pow_dvd_pow 2
+      (show m ≤ m+n by omega)),crop,ih]
+
+private theorem shrink (h : InSet x i T k 21 (liftMask a)) :
+    InSet x i T k 13 a := by
+  rw [InSet,Member,liftMask,repeat_bit,Bool.and_eq_true,
+    show 21 = 13+8 by decide,cropMore] at h
+  exact h.2
+
+private theorem stay (ph : Phase x i T) (h : InSet x i T k 21 safe) (late : k ≤ j) :
+    InSet x i T j 13 (avoidTwo 13 2 2 &&& forbidFour) := by
+  have all (n : Nat) : InSet x i T (k+n) 21 safe := by
+    induction n with
+    | zero => exact h
+    | succ n ih =>
+      have pair : InSet x i T (k+n) 21 (safe &&& back 21 safe) := by
+        rw [closed]
+        exact ih
+      rw [InSet,Member,Nat.testBit_and,Bool.and_eq_true] at pair
+      exact ph.move pair.2
+  have pair : InSet x i T j 21 (safe &&& allowed) := by
+    rw [covered,← Nat.add_sub_of_le late]
+    exact all _
+  rw [InSet,Member,Nat.testBit_and,Bool.and_eq_true] at pair
+  exact shrink pair.2
+
+end Split
+
+open Split
+
+variable {x : Row} {i : Int} {T k j : Nat}
+
+/-- Two consecutive gaps of three starting after the initial response
+exclude all subsequent fours and all pairs of twos. No edge is needed. -/
+theorem Phase.after_double_three (ph : Phase x i T) (pos : 0 < k)
+    (g : Gap (q x i T) k 3) (h : Gap (q x i T) (k+3) 3) (late : k ≤ j) :
+    ¬Gap (q x i T) j 4 ∧ ¬(Gap (q x i T) j 2 ∧ Gap (q x i T) (j+2) 2) := by
+  have start := ph.enter (n:=21) (j:=1) (k:=k)
+    (a:=Split.safe ||| liftMask (avoidTwo 13 3 3)) entry pos
+  rw [InSet,Member,Nat.testBit_or,Bool.or_eq_true] at start
+  rcases start with yes|no
+  · have cert := stay ph yes late
+    rw [InSet,Member,Nat.testBit_and,Bool.and_eq_true] at cert
+    constructor
+    · intro four
+      have off := ph.sample (by decide : 0 < 13)
+        (ph.cross (by decide : 0 < 13) (a:=mask 13 false false) cert.2 four)
+      rw [four.last] at off
+      contradiction
+    · exact fun p => ph.avoid (by decide : 0 < 13) cert.1 p.1 p.2
+  · exact False.elim (ph.avoid (by decide : 0 < 13) (shrink no) g h)
+
+/-- Some suffix either excludes each pair of threes, or excludes
+both fours and pairs of twos. -/
+theorem Phase.eventual_split (ph : Phase x i T) :
+    ∃ N, (∀ k ≥ N, ¬(Gap (q x i T) k 3 ∧ Gap (q x i T) (k+3) 3)) ∨
+      (∀ k ≥ N, ¬Gap (q x i T) k 4 ∧ ¬(Gap (q x i T) k 2 ∧ Gap (q x i T) (k+2) 2)) := by
+  by_cases hit : ∃ k > 0, Gap (q x i T) k 3 ∧ Gap (q x i T) (k+3) 3
+  · obtain ⟨k,pos,g,h⟩ := hit
+    exact ⟨k,.inr (fun _ late => ph.after_double_three pos g h late)⟩
+  exact ⟨1,.inl (fun k pos both => hit ⟨k,pos,both⟩)⟩
+
+end Rule30.Center.Alt

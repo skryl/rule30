@@ -657,3 +657,62 @@ theorem center_period_two_no_eight {T : Nat} (rep : Repeats Counter.one 0 T 2) :
   exact excl u (by omega) (ph.decode_train (k:=u) [3,3,3,3,3,3,3,3] train)
 
 end Rule30.Center
+
+namespace Rule30.Center.Alt
+
+open Masks Cycle Reverse
+
+/- The width-14 channel suggests two local exclusions among the 3/5
+words. Recheck them directly with the existing width-18 reader. Neither
+test assumes entry to a component, a lock, or a left edge. -/
+namespace Lock
+
+section
+set_option Elab.async false
+set_option maxRecDepth 40000
+set_option maxHeartbeats 10000000
+
+private theorem six_gaps : back (scan 0 [3,5,3,3,5,3]) = full 18 := by decide +kernel
+
+private theorem seven_gaps : scan 0 [5,5,5,3,3,5,3] = full 18 := by decide +kernel
+end
+
+end Lock
+
+variable {x : Row} {i : Int} {T k : Nat}
+
+/-- A gap sequence 353353 is impossible from the second low tick on. -/
+theorem Phase.no_353353 (ph : Phase x i T) (late : 0 < k) :
+    ¬Train (q x i T) k [3,5,3,3,5,3] :=
+  Lock.short_exit ph late Lock.six_gaps
+
+/-- Even at the initial low tick, 55533 cannot be followed by 53. -/
+theorem Phase.no_5553353 (ph : Phase x i T) :
+    ¬Train (q x i T) k [5,5,5,3,3,5,3] := by
+  intro path
+  have start : Lock.At x i T k (Lock.scan 0 [5,5,5,3,3,5,3]) := by
+    rw [Lock.seven_gaps,Lock.At,Member,full_bit,decide_eq_true (short _ _ _)]
+  have bad := Lock.follow ph start path
+  rw [Lock.At,Member,Nat.zero_testBit] at bad
+  contradiction
+
+end Rule30.Center.Alt
+
+namespace Rule30.Center
+open Alt
+
+/-- In a period-two tail, the immediate left neighbor must avoid
+both of these patterns of distances between consecutive zeros. -/
+theorem center_period_two_no_switch_words {T : Nat} (rep : Repeats Counter.one 0 T 2) :
+    (∀ t > T+1, ¬Train (leftLow Counter.one 0) t [6,10,6,6,10,6]) ∧
+    (∀ t > T, ¬Train (leftLow Counter.one 0) t [10,10,10,6,6,10,6]) := by
+  obtain ⟨s,_,hi,ph⟩ := phase single rep
+  constructor
+  · intro t late train
+    obtain ⟨k,rfl⟩ := ph.left_index (t:=t) (by omega) train.1.first
+    exact ph.no_353353 (by omega) (ph.decode_train (k:=k) [3,5,3,3,5,3] train)
+  · intro t late train
+    obtain ⟨k,rfl⟩ := ph.left_index (t:=t) (by omega) train.1.first
+    exact ph.no_5553353 (ph.decode_train (k:=k) [5,5,5,3,3,5,3] train)
+
+end Rule30.Center
