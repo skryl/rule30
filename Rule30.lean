@@ -1077,3 +1077,4 @@ import Rule30.ForwardLoomPocketEdit
 import Rule30.HiddenTileOakTriple
 import Rule30.CompassBellCrestTempoFieldCarryPhaseFamily
 import Rule30.CompassBellApertureSevenSoundLatePair
+import Rule30.QuickStopFlagsEdit
