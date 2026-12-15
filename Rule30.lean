@@ -812,3 +812,16 @@ import Rule30.HiddenTileTurnTrit
 import Rule30.ForwardLoomWeaveResult
 import Rule30.CompassQueueFlareBeaconBoundary
 import Rule30.WatchHeadCanalSpeedLength
+import Rule30.ForwardLoomScaleLayout
+import Rule30.HiddenTileLivePreview
+import Rule30.CompassBellApertureSevenRotorOrder
+import Rule30.WatchHeadCanalDockSeedSpaceResult
+import Rule30.CompassBellCrestBorrowStream
+import Rule30.WatchHeadCanalFrontierLimit
+import Rule30.WatchHeadCanalFrontierFast
+import Rule30.WatchHeadCanalFrontierCone
+import Rule30.CompassBellCrestSwapStream
+import Rule30.ForwardLoomEscortCode
+import Rule30.CompassQueueFlareSpanCode
+import Rule30.CompassBellApertureSevenTorchControl
+import Rule30.WatchHeadCanalFrontierBounds

@@ -44,6 +44,8 @@ influence within an effective allowance plus any fixed rational
 fraction strictly below 3/7 of the elapsed ticks gives a finite
 decision procedure. [Speed](WATCH_HEAD_CANAL_SPEED.md) raises
 the threshold to 35/39 if the marked tape has at least two bits.
+[Reverse](WATCH_HEAD_CANAL_REVERSE.md) raises the all-length bound
+to 14713/21853 on the standard Canal wall, covering even two thirds.
 Prioritize a long physical return, computation earlier on the rays,
 or a different geometry. More finite trials alone cannot suffice.
 
@@ -55,12 +57,12 @@ derive new candidate times from generated letters in the orbit.
 
 | Track | What to build on | Next test |
 | --- | --- | --- |
-| Queue Sentry | [Echo](WATCH_HEAD_CANAL_DOCK_ECHO.md) makes the first generated one reach the same [Dock](WATCH_HEAD_CANAL_DOCK.md) alarm after two misses. [Tag](WATCH_HEAD_CANAL_DOCK_TAG.md) exposes the active tap locally. | Seek an autonomous westward return beyond the East bound. |
-| Queue Flare | [Beacon](COMPASS_QUEUE_FLARE_BEACON.md) brings the second generated head to an eight-cell detector and separately to a westward return. | Combine the one-cell input change and the long return on a common preparation. |
-| Bell Crest | [Focus](COMPASS_BELL_CREST_FOCUS.md) reads the phase-15 head throughout all 13 ticks and reports at command start. [Series](COMPASS_BELL_CREST_GRID_SERIES.md) allows many independent tests under one threshold. | Go beyond the earliest occupied period deciding everything at tick 151. |
-| Bell Aperture | [Anchor](COMPASS_BELL_SEVEN_ANCHOR.md) ties all selectors to a fixed program that simulates Rule 30. [Octo](COMPASS_BELL_SEVEN_OCTO.md) implements all three-input maps on eight generated triples. | Make the generated source token itself cause the change. Keep the direction of the Anchor simulation explicit. |
-| Loom | [Weave](FORWARD_LOOM_WEAVE.md) counts matches with a changing physical bit in a moving arrival time. | Convert the moving result to a stationary decision and supply its pin from a genuine generated head. |
-| Periodic tiles | [Turn](HIDDEN_TILE_TURN.md) converts a single input into a new operation in 78 ticks. [Rail](HIDDEN_TILE_RAIL.md) stores a bit indefinitely across moving samples. | Reuse a generated control on an indefinitely renewed orbit. |
+| Queue Sentry | [Seed](WATCH_HEAD_CANAL_DOCK_SEED.md) gives two generations at one alarm and a false positive on `000`. [Frontier](WATCH_HEAD_CANAL_FRONTIER.md) proves the sharp 41-site propagation limit. | Seek a qualified launch after repeated trials and a long westward return. |
+| Queue Flare | [Span](COMPASS_QUEUE_FLARE_SPAN.md) connects one literal input change, a generated mark and an arbitrarily distant receiver. | Convert the delayed false positive after a diagnostic veto into permanent silence without inverse preparation. |
+| Bell Crest | [Swap](COMPASS_BELL_CREST_SWAP.md) substitutes a donor carry in a diagnostic run and controls every later sampled head. | Derive a candidate test time from the computation itself. |
+| Bell Aperture | [Torch](COMPASS_BELL_SEVEN_TORCH.md) loads the commands of Rotor by a finite inverse construction with no edits during evolution. | Make generated state choose subsequent commands with an operand-independent clock. |
+| Loom | [Escort](FORWARD_LOOM_ESCORT.md) makes a generated tap choose which letter to count on two physical inputs. | Remove the single scheduled aperture and inverse preparation. |
+| Periodic tiles | [Live](HIDDEN_TILE_LIVE.md) makes one generated NAND output steer the next round indefinitely on a moving route. | Trigger a fixed detector from a qualified event on the route. |
 
 The [live examples](README.md#which-bits-actually-cause-an-alarm)
 distinguish time of decision from time of arrival. The baseline

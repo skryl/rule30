@@ -28,12 +28,21 @@ site 1 is the head bit. The first stationary pair `01` at sites
 The installation uses a known formula for candidate positions.
 The proof covers unbounded input sizes and infinite silent runs.
 
-[A generated letter now trips a fixed detector](WATCH_HEAD_CANAL_DOCK_ECHO.md).
-On `10000` two original letters miss before a one written by the
-first command reaches the third trial. The length-dependent placement
-and three-trial limit are still part of this construction.
-[Why a longer return is needed](WATCH_HEAD_CANAL_EAST.md)
-explains a geometric limit on this kind of direct contact.
+[Two generations now reach one fixed alarm](WATCH_HEAD_CANAL_DOCK_SEED.md).
+On `10` a generated one at tick 818 writes the child that trips
+the detector at 7,090. The proof covers all inputs of length at
+most two. The plain detector gives a false alarm on `000`.
+A second local test rejects that occurrence. Keeping it reliable
+for arbitrarily many trials is open.
+
+[Borrow](COMPASS_BELL_CREST_BORROW.md) makes arbitrarily many
+generated heads individually necessary for one physical report.
+[Swap](COMPASS_BELL_CREST_SWAP.md) shows how substituting a single
+head in a diagnostic run changes all later passes. These are
+restricted comparison programs with a known final test. For a
+general Queue return the [tap geometry](WATCH_HEAD_CANAL_SPEED.md)
+and [fastest packet](WATCH_HEAD_CANAL_FRONTIER.md) constrain how
+quickly a generated bit can affect a fixed detector.
 
 ## Which bits actually cause an alarm?
 
