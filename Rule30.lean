@@ -1146,3 +1146,7 @@ import Rule30.ForwardLoomDrumRetime
 import Rule30.QuickStopFreeMapReader
 import Rule30.CompassBellCrestTempoFieldCarryPingFixed
 import Rule30.WatchHeadCanalSquareAdvice
+import Rule30.CompassBellApertureSevenSoundPowerFamily
+import Rule30.QuickStopFreeTenSharp
+import Rule30.ForwardLoomMirrorResult
+import Rule30.CompassBellCrestTempoFieldCarryPingSlice

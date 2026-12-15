@@ -119,6 +119,19 @@ We also [classified all 1,024 ten-bit prefixes](QUICK_STOP_FREE_MAP.md)
 at the site-3 receiver. Exactly one forces permanent waiting, 462
 force a break and 561 admit both outcomes depending on later bits.
 
+**[Compare two populations at site zero](FORWARD_LOOM_MIRROR.md).**
+With two equal-length bit fields, the initializer copies individual
+bits into fixed locations. In Rule 30 each matching pair adds a
+delay. Unequal totals break a 101-tick rhythm. The more general
+construction reduces a nonregular 14-slot tag language to this
+comparison. It does not simulate the successive sweeps directly.
+
+**[Empty a queue after repeated halving](COMPASS_BELL_SEVEN_SOUND_POPULATION.md).**
+An eight-command program empties exactly when the number of set bits
+plus two is a power of two. A real empty state breaks a 13-tick
+oscillator. The setup still uses the interval between powers of two
+containing that number to choose when to listen.
+
 **[Break a clock permanently](https://rule30.computer/#circuits?demo=growth&mode=qstop&t=1009).**
 A different [six-slot program](QUICK_STOP.md) copies its flags before
 testing them. The first positive flag breaks the rhythm at site 5.
