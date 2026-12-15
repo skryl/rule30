@@ -145,7 +145,7 @@ int main(int argc, char **argv) {
     Index ticks;
     std::string clock, target = difference ? "10000010" : "01111111";
     if (!(std::cin >> ticks >> clock) || ticks < 0 ||
-        (clock.size() != 17 && !(load && clock.size() == 2)) ||
+        (clock.size() != 17 && !(load && (clock.size() == 2 || clock.size() == std::size_t(ticks)))) ||
         clock.find_first_not_of("0123") != std::string::npos ||
         (load && !(std::cin >> target)) || target.find_first_not_of("01") != std::string::npos ||
         target.size() > std::size_t(std::numeric_limits<Index>::max() - 32) ||

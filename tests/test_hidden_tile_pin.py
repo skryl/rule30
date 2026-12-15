@@ -41,6 +41,8 @@ class DiagonalPin(unittest.TestCase):
             for mode in ("", "--difference", "--load"):
                 target = "".join(rng.choices("01", k=1 + t % 43))
                 period = 2 if mode == "--load" and t % 2 else 17
+                if mode == "--load" and t > 2 and t % 3 == 0:
+                    period = t  # full, non-repeating Reed history in a Birch install
                 clock = "".join(rng.choices("0123", k=period))
                 args = [PIN, mode] if mode else [PIN]
                 text = f"{t} {clock}" + (f" {target}" if mode == "--load" else "")

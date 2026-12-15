@@ -694,3 +694,4 @@ import Rule30.WatchHeadCanalMinimum
 import Rule30.ForwardLoomBarrierReader
 import Rule30.CompassQueueFlareCutSlot
 import Rule30.CompassBellCrestPivotPortRoute
+import Rule30.HiddenTileBirchAgain
