@@ -121,18 +121,25 @@ recorded turns by reading the returned bit from the same column.
 of every sparse 14-slot input. The setup counts the two populations
 separately. Rule 30 checks the paired digits. The uncut western
 background can still depend on the input.
+[Coda](TEMPO_FIELD_CARRY_CODA.md) places the paired computation
+between fixed periodic backgrounds. Five readings of one column
+distinguish an onset from the transition into the final periodic
+region. The number of extra turns is chosen at initialization.
 
 We also [classified all 1,024 ten-bit prefixes](QUICK_STOP_FREE_MAP.md)
 at the site-3 receiver. Exactly one forces permanent waiting, 462
 force a break and 561 admit both outcomes depending on later bits.
 Five successive readings at [site 20](QUICK_STOP_FREE_LEAD.md)
 predict the first break at site 3 either 27 or 35 ticks ahead.
+[Site 20 itself never regains period eleven](QUICK_STOP_FREE_TWENTY.md).
 After three misses, [only two successful operands remain](QUICK_STOP_FREE_WAVE.md).
 [Every shorter delay is possible](QUICK_STOP_FREE_SPAN.md) once
 one long delay is known. Lean and the packed replay cover all
 1,007 choices from tick 32 to tick 11,098 in steps of eleven.
-The setup chooses the delay. Whether arbitrary delays are possible
-on this receiver remains open.
+The setup chooses the delay. [Arbitrary delays are possible exactly
+when a single initial bit arbitrarily far away can determine whether
+the clock ever breaks](QUICK_STOP_FREE_BOUNDARY.md). This equivalence
+leaves both questions open.
 
 **[A generated child controls the next writer](HIDDEN_TILE_TWIG.md).**
 Every 23,509 ticks a Boolean function combines the last two
@@ -146,6 +153,9 @@ On a 24-slot table the mark can follow arbitrarily many full
 division passes. An identical payload between commands can be
 misleading. A separate physical comparison of the two bit fields
 guards the clock. The installation still prepares a candidate time.
+[Toll](FORWARD_LOOM_TOLL.md) routes exponentially many different
+arrival times to the same transfer site and tick at each length.
+The earlier encounter still depends on the input.
 
 **[Compare two populations at site zero](FORWARD_LOOM_MIRROR.md).**
 With two equal-length bit fields, the initializer copies individual
@@ -154,11 +164,13 @@ delay. Unequal totals break a 101-tick rhythm. The more general
 construction reduces a nonregular 14-slot tag language to this
 comparison. It does not simulate the successive sweeps directly.
 
-**[Empty a queue after repeated halving](COMPASS_BELL_SEVEN_SOUND_POPULATION.md).**
+**[Empty a queue after repeated halving](COMPASS_BELL_SEVEN_SOUND_CENSUS.md).**
 An eight-command program empties exactly when the number of set bits
 plus two is a power of two. A real empty state breaks a 13-tick
-oscillator. The setup still uses the interval between powers of two
-containing that number to choose when to listen.
+oscillator. The command limit now depends only on the input length.
+A separate Boolean circuit in Rule 30 filters false empty readings.
+The installer still targets one contact and uses the parity of the
+input suffix.
 
 **[Break a clock permanently](https://rule30.computer/#circuits?demo=growth&mode=qstop&t=1009).**
 A different [six-slot program](QUICK_STOP.md) copies its flags before

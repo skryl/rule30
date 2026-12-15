@@ -74,6 +74,15 @@ fixed window, with no report at any time on every unmarked input.
    a run of marks on Chime. This tests a restricted program using a
    real returning bit. The next challenge is to expose the right
    contacts on an unbounded sequence of changing queue generations.
+   [Census](COMPASS_BELL_SEVEN_SOUND_CENSUS.md) puts true exhaustion
+   at one command index per length and rejects false empty contacts
+   with a second physical test. Remove the planned index and the
+   duplicate test.
+5. Determine whether the [autonomous site-3 receiver](QUICK_STOP_FREE_BOUNDARY.md)
+   has a uniform deadline. A single missed index would give a finite
+   bound. Arbitrarily distant single-cell control over the existence
+   of a break would exclude that bound. An unlimited clock would
+   still need to receive the actual tag halt.
 
 The earlier experiments below isolate individual parts of the problem.
 

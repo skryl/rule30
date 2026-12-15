@@ -1157,3 +1157,8 @@ import Rule30.HiddenTileTwigCritical
 import Rule30.WatchHeadCanalOffsetResult
 import Rule30.ForwardLoomSieveResult
 import Rule30.QuickStopFreeWavePair
+import Rule30.QuickStopFreeSpanDistance
+import Rule30.QuickStopFreeTwentyResult
+import Rule30.CompassBellCrestTempoFieldCarryCodaEdit
+import Rule30.CompassBellApertureSevenSoundCensusFamily
+import Rule30.ForwardLoomTollResult

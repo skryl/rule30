@@ -1,0 +1,109 @@
+import Rule30.QuickStopFreeLeadSharp
+
+/-! When a column repeats, the next cell to its east stays
+high across each run of zeros once high. This table enumerates
+three consecutive pairs of phases and five single phases. -/
+namespace Rule30.Quick.Stop.Free.Port.Lag20
+
+def trip : Nat → Nat
+  | 0 => 0xffffc0000
+  | 1 => 0x7f003ff000000000
+  | 2 => 0x7fffc00000000000
+  | 3 => 0x1f07c1f00f8003e0
+  | 4 => 0x60c03e0c70031c00
+  | 5 => 0x60f8300f8003e000
+  | 6 => 0x2248922491092442
+  | 7 => 0x54a52d4a6a529a94
+  | 8 => 0x58b6298b4c62d318
+  | _ => 0
+
+def tripIndex (z : Nat) := (0x3e03702d8d100000000000000003500084f00000000000000000002b78c03c0320286c900000000058400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003400080e00000000000000000000000003b03102768800000000054300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a74b03a03002664700000000050200000000000003d03602c8900000000000000000330007cd00000000000000000002970a03902f0256060000000004c100000000000000000000000000000000000000000000000000000000000000000000000003802e0245c5000000000480 >>> (6*z))%64
+
+def five : Nat → Nat
+  | 0 => 0x3fffffffffffff80000000000000
+  | 1 => 0xffffffffc000000000000000000000000000
+  | 2 => 0x7ffffc001fffff000000003ffffe00000
+  | 3 => 0xfff800003ffe00000000007ffc0000000000
+  | 4 => 0x7f83fc001fe0ff0007f8003fc1fe000ff00
+  | 5 => 0xf807c0003e01f0000f80007c03e0001f0000
+  | 6 => 0x39c1ce0e0e707383839c1c1ce0e707073838
+  | 7 => 0xc606303031818c0c0c60606303181818c0c0
+  | 8 => 0x5292949494a4a52525292929494a4a4a5252
+  | 9 => 0xa525292929494a4a4a52525292949494a4a4
+  | _ => 0
+
+def fiveIndex (z : Nat) := (0x8f6d360082602900004b1400000000008a6831007d5b240000460f00000000000000000075531c00003e070000000000000000000000000000000000000000008d6b3400805e2700004912000000000088662f007b59220000440d00000000000000000073511a00003c050000000000000000000000000000000000000000000000000000000000000000000000000085632c0078561f0000410a000000000000000000704e1700003902000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008e6c3500815f2800004a130000000000896730007c5a230000450e00000000000000000074521b00003d060000000000000000000000000000000000000000008c6a33007f5d2600004811000000000087652e007a58210000430c00000000000000000072501900003b040000000000000000000000000000000000000000000000000000000000000000000000000084622b0077551e000040090000000000000000006f4d160000380100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008b6932007e5c2500004710000000000086642d007957200000420b000000000000000000714f1800003a030000000000000000000000000000000000000000000000000000000000000000000000000083612a0076541d00003f080000000000000000006e4c1500003700 >>> (8*z))%256
+
+def spread (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n+1 => (spread f n <<< 63) ||| f n
+
+def allBits : Nat := 2^(63*144)-1
+def lamp (x : Bool) := if x then allBits else 0
+
+def mask (u t c : Nat) :=
+  if t<3 then lamp ((trip (3*t+c)).testBit u)
+  else if t<6 then spread (fun _ => trip (3*(t-3)+c)) 144
+  else spread (fun j => if (five (2*(t-6)+c)).testBit j then 2^63-1 else 0) 144
+
+def periodic (u t : Nat) := mask u (t%11) 0
+def seen (u t : Nat) := mask u (t%11) (if t<11 then 1 else 2)
+
+def width := 63*144
+
+def collect (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n+1 => collect f n ||| (f n <<< (width*n))
+
+def column (u : Nat) : Nat → Nat
+  | 0 => collect (periodic u) 18
+  | 1 => (column u 0 >>> width) ^^^ (column u 0 ||| collect (seen u) 17)
+  | j+2 => (column u (j+1) >>> width) ^^^ (column u (j+1) ||| column u j)
+
+def base (u : Nat) :=
+  collect (fun i => column u i &&& allBits) 18 |||
+  (lamp ((0x7fa:Nat).testBit 0) <<< (18*width))
+
+def interior := (2^(18*width)-1) ^^^ allBits
+
+def row (u : Nat) : Nat → Nat
+  | 0 => base u
+  | t+1 =>
+    let z := row u t
+    (((z >>> width) ^^^ (z ||| (z <<< width))) &&& interior) ||| periodic u (t+1) |||
+      (lamp ((0x7fa:Nat).testBit ((t+1)%11)) <<< (18*width))
+
+def cell (u t i : Nat) := (row u t >>> (width*i)) &&& allBits
+
+def reject (u t : Nat) :=
+  let a := periodic u t
+  let b := periodic u (t+1)
+  let c := periodic u (t+2)
+  let x := cell u t 1
+  let y := cell u (t+1) 1
+  (a &&& (allBits ^^^ (x ^^^ b))) |||
+    ((allBits ^^^ a) &&& (allBits ^^^ b) &&& x &&& (allBits ^^^ (y ^^^ c)))
+
+def total (u : Nat) : Nat → Nat
+  | 0 => 0
+  | t+1 => total u t ||| reject u t
+
+set_option maxRecDepth 12000
+set_option maxHeartbeats 90000000
+
+private theorem first : ∀ u : Fin 21,total u.val 46=allBits := by decide +kernel
+private theorem middle : ∀ u : Fin 21,total (21+u.val) 46=allBits := by decide +kernel
+private theorem last : ∀ u : Fin 21,total (42+u.val) 46=allBits := by decide +kernel
+
+theorem blocked (u : Nat) (l : u<63) : total u 46=allBits := by
+  by_cases h : u<21
+  · exact first ⟨u,h⟩
+  by_cases m : u<42
+  · have v := middle ⟨u-21,by omega⟩
+    dsimp only at v
+    rwa [show 21+(u-21)=u by omega] at v
+  have v := last ⟨u-42,by omega⟩
+  dsimp only at v
+  rwa [show 42+(u-42)=u by omega] at v
+
+end Rule30.Quick.Stop.Free.Port.Lag20
