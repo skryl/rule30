@@ -378,6 +378,10 @@ import Rule30.DoubleRelayAdmissionReach
 import Rule30.CompassQueueFlareFinalBitRescue
 import Rule30.DoubleRelayMealySwitch
 import Rule30.CyclicScanReplace
+import Rule30.CyclicScanContact
+import Rule30.DoubleTapePentRadixRegisterExample
+import Rule30.CompassGrowthCounterRacePairTagNandResult
+import Rule30.TagRelayStockFixed
 -- End noncyclic research
 
 import Rule30.Cascade

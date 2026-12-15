@@ -5644,6 +5644,62 @@ audit_batch {
 #print axioms CyclicScan.Column.silent
 #print axioms CyclicScan.certificate
 }
+
+audit_batch {
+#print axioms CyclicScan.data
+#print axioms CyclicScan.verdict
+#print axioms CyclicScan.Idle.trigger
+#print axioms CyclicScan.Column.firstDate
+#print axioms CyclicScan.oneBit
+#print axioms CyclicScan.forced
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.First.serial
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.Ready.write
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.ready
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.sample
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.control
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.unedited
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.detected
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.waiting
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.survives
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.rewrite
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.Delay.halts
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.Delay.report
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.once_splice
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.Delay.Demo.delayed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.Delay.Demo.visible
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.Delay.Demo.head
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Register.Delay.Demo.tail
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.uniform
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.encoded
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.split_input
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.one_pin
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.one_head
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.contact
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.Gate.nand
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.At.head
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.At.advance
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.sim
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.result
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.exact_time
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.exact_empty
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.empty_dates
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.Gate.fifo
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.Last.write
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.active
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.last_words
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.repeats
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.laps
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.Drop.steps
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.insert
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.from_start
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Nand.both
+#print axioms TagRelay.Stock.fixed
+#print axioms TagRelay.Stock.sharp
+#print axioms TagRelay.Stock.answer
+#print axioms TagRelay.Stock.History.compare
+#print axioms TagRelay.Stock.History.finalVertical
+#print axioms TagRelay.Stock.Change.finalSpatial
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
