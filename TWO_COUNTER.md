@@ -17,6 +17,7 @@ A halting source state may incur a finite reporting delay.
 [run all three transfer loops](https://rule30.computer/#circuits?demo=counters&mode=return&x=4&y=1&t=768),
 [read the missing high](https://rule30.computer/#circuits?demo=counters&mode=beat&x=0&y=2&t=512),
 [reverse the second write](https://rule30.computer/#circuits?demo=counters&mode=fold&x=3&y=9&edit=w1&t=713),
+[read back a binary input at the same site](https://rule30.computer/#circuits?demo=counters&mode=fixed&x=3&y=1&t=585),
 or [browse the checked results](https://rule30.computer/#proof?route=counters).
 
 ## Two independent input halves and one fixed detector
@@ -205,6 +206,9 @@ arbitrarily many bytes. [A test at every byte](DOUBLE_TAPE_QUAD_GATE.md)
 also gives the complete stream of reports. For X = 2 and Y = 1
 one changed X write can suppress all subsequent reports, even
 when the chosen digit is in a higher padding byte.
+[Read the result during the byte](DOUBLE_TAPE_QUAD_FLASH.md)
+with a fixed word at site −5335. All four possible labels can be
+observed without changing the arithmetic or lengthening a pass.
 
 [A fifth state](DOUBLE_TAPE_PENT.md) allows all five packet values
 to survive a return. All 3125 maps on five values fit one pass.
@@ -221,6 +225,12 @@ matches. A stream supplied on one physical pin gives the same events.
 [Four successive debits](DOUBLE_TAPE_PENT_ARITHMETIC.md) on each
 binary digit pass the live value min(X,4) to Y. A single changed
 write high in X can change the amount subtracted and the final alarm.
+[A returned bit and a distant input](DOUBLE_TAPE_PENT_REWRITE.md)
+meet and write the next physical command. One change can propagate
+through every subsequent write even as the distances grow.
+[The same final alarm](DOUBLE_TAPE_PENT_REWRITE_REPORT.md) applies
+to rewrites with gaps of at least 142 and passes of at most 9292
+ticks. Reversing a freshly written command preserves the schedule.
 
 [A two-label controller per phase](DOUBLE_TAPE_THREE_SCHEDULE.md)
 accepts any nonempty repeating sequence of INC X, INC Y, DECJZ X
@@ -293,6 +303,11 @@ initial count once that opening is chosen.
 [Two distances on the same row](DOUBLE_TAPE_PROBE_TWIN.md) implement
 (A,N) → (A+1,N−1) for arbitrary A and positive N. Three taps write
 before each return and hold at zero. The proof stops at exhaustion.
+[A marker-free supply](DOUBLE_TAPE_PROBE_SUPPLY.md) runs indefinitely
+from one 17-cell patch. A continuous reading on the k-th carry ray
+stays constant through its test window exactly when the low k bits
+of the opening number are zero. The width selects the ray and the
+window length.
 
 [A label-preserving binary debit](DOUBLE_TAPE_THREE_BORROW.md)
 retains the live label alongside the borrow through arbitrarily
@@ -360,6 +375,9 @@ word now tests whether Y covers min(X, 2).
   [A fixed-width installation](DOUBLE_RELAY_FIXED.md) gives each
   upper digit a raw input slot, including leading zeros. The field
   split and the waits still encode information about the inputs.
+  [An online instruction reader](DOUBLE_RELAY_BLOCKS.md) uses only
+  three flags and one bit per slot, with a clock set by the binary
+  width. It handles all Y with X starting at zero.
 * [A conditional X credit](TWO_FEEDBACK_COUPLED.md) follows two tests
   at the same moving site six ticks apart. Changing the credit can
   propagate across arbitrarily many launches to the last X-zero test.

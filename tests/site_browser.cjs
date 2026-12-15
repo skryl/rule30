@@ -101,7 +101,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),18);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,286);
+    assert.equal(count,287);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -221,6 +221,19 @@ async function run() {
     await shareFeedback({demo:"counters",mode:"fold",x:"3",y:"9",edit:"w1",t:"21049"});
     await click('[data-count-edit=none]');await time(713);
     await setTick(21049);await at("#count-status","Missing high");
+    await page.selectOption("#count-mode","fixed");
+    await page.fill("#count-x","3");await page.fill("#count-y","1");
+    await click("#count-input button");await time(0);await at("#end","13899");
+    await click('[data-count-t="559"]');await time(559);
+    await at("#count-sample","Site 6689 reads 1. Incoming bit 1.");
+    await click('[data-count-t="585"]');await time(585);
+    await at("#count-sample","Site 6689 now reads 0 after 26 ticks.");
+    await setTick(13899);await at("#count-status","Missing high");
+    await click('[data-count-edit=w1]');await time(583);
+    await action("next");await time(585);
+    await at("#count-sample","Site 6689 now reads 1 after 26 ticks.");
+    await setTick(13899);await at("#count-status","Silent forever");
+    await shareFeedback({demo:"counters",mode:"fixed",x:"3",y:"1",edit:"w1",t:"13899"});
     await page.selectOption("#count-mode","joint");await time(10);
     assert.equal(await page.getAttribute("#count-x","max"),"65535");
     await click('.circuit-tabs a[href$="demo=moving"]');
@@ -876,6 +889,8 @@ async function run() {
       "circuits?demo=counters&mode=beat&x=31&y=31&edit=sign&t=43",
       "circuits?demo=counters&mode=fold&x=3&y=9&edit=w1&t=713",
       "circuits?demo=counters&mode=fold&x=9&y=9&edit=w4&t=41212",
+      "circuits?demo=counters&mode=fixed&x=3&y=1&edit=w1&t=585",
+      "circuits?demo=counters&mode=fixed&x=0&y=0&t=0",
       "circuits?demo=growth&mode=grow&word=310230000120&state=7&t=48",
       "circuits?demo=growth&mode=recall&t=300",
       "circuits?demo=growth&mode=twowrites&t=64",

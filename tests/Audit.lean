@@ -4695,6 +4695,49 @@ audit_batch {
 #print axioms Two.DebitCut.necessary
 #print axioms Two.DebitCut.no_fifth
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.written
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.consume
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.converge
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Pass.contact
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Pass.natural
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Pass.switched
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Pass.send
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.inverted
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.command_bit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.reaching
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Flash.live
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Flash.specified
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Flash.observed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Flash.request
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Flash.answer
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Flash.enough
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Flash.pulses
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Quad.Flash.altered
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Supply.clock.test
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Supply.clock.write
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Supply.Driver.command
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Supply.change.future
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Supply.stored
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Report.pulse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Report.physical
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Rewrite.Report.edited
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.binary
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.clocked
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.Program.exact
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.PathOf.reading
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.timely
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.controller
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.physical
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.ordered
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.Order.program
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.branch
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.intervention
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.overwrite
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.exactSize
+#print axioms Two.Feedback.Five.Watch.Fold.Blocks.cost
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

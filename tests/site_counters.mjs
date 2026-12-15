@@ -188,4 +188,32 @@ for(const [x,y] of [...Array.from({length:10},(_,i)=>[0,i]),[2,0],[1,2],[3,9]]){
 assert.deepEqual([...seen].sort(),Object.keys(foldOps).sort());
 assert.throws(()=>twoCounter("fold",10,0));
 assert.throws(()=>twoCounter("fold",0,0,"w1"));
-console.log("Five two-counter circuits, source instructions, diagnostic edits and linked proof examples passed");
+// Independent Python reference across every browser input and edit.
+// For each double_relay_fixed.install(4*x+y,3), replay rank=0, extra=0.
+// Hash compact JSON arrays in the order below, including the whole seed,
+// site-2 trace, active instruction list and the three physical overwrites.
+const reference=createHash("sha256");
+for(let x=0;x<4;x++)for(let y=0;y<4;y++){
+  for(const edit of ["none","w0","w1","w2"]){
+    const s=twoCounter("fixed",x,y,edit);
+    assert.equal(s.end,13899);
+    assert.equal(s.T,741);
+    assert.equal(s.records[0].x,x);
+    assert.equal(s.records[0].y,y);
+    assert.deepEqual(s.hits,parity(4*x+y)!==(edit!=="none")?[13899]:[]);
+    assert.equal(s.records.at(-1).pc,s.hits.length?"halt":"spin");
+    for(const w of s.writes){
+      assert.equal(s.cell(w.open,w.site),w.input);
+      assert.equal(s.cell(w.t,w.j),w.input^w.incoming);
+      assert.equal(s.cell(w.returnTick,w.site),w.sent);
+      assert.equal(w.returnTick-w.open,26);
+    }
+    reference.update(JSON.stringify([s.seed.data,s.column,
+      s.records.map(({t,pc,x,y})=>[t,pc,x,y]),
+      s.writes.map(w=>[w.open,w.site,w.input,w.incoming,w.sign,w.sent,w.active])]));
+  }
+}
+assert.equal(reference.digest("hex"),"fb08afee0ad04c25a785af7c4e6caa3afd4f08ee217cd761e03a0b8cf24ba333");
+assert.throws(()=>twoCounter("fixed",4,0));
+assert.throws(()=>twoCounter("fixed",2,2,"w3"));
+console.log("Six two-counter circuits, source instructions, diagnostic edits and linked proof examples passed");

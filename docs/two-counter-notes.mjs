@@ -1,5 +1,5 @@
 // The links resolve to the checked theorem even if main moves.
-export const counterRevision="e75822524b078dedad36ab524c453c4632c73279";
+export const counterRevision="98e0a339d095a52f55019e223717636d7ddeeb17";
 export const counterGroups=[
   ["Two live tests and a stationary alarm",[
     ["A four-cell halt signal","A six-label program decrements X, then tests Y on the nonzero branch. At sites 5–8 the word 1101 occurs exactly at tick 11 if X was positive and Y zero. All other inputs stay silent.",["TwoSixValveJointSimulation","Joint.exact",counterRevision,36],"circuits?demo=counters&mode=joint&x=3&y=0&t=11"],
@@ -15,6 +15,13 @@ export const counterGroups=[
     ["Find the next exit in 235 cells","Given the instruction phase and the remaining length capped at ten, three taps and a live bit recover the current label, its zero test and the next label.",["DoubleRelayFoldLocal","Fold.exit",counterRevision,52]],
     ["Invert the rest of the computation","Change one sign after any positive transfer. Every later low bit changes and the final verdict reverses. In the example, flipping the second write makes the detector fire.",["DoubleRelayFoldLoop","Fold.later",counterRevision,92],"circuits?demo=counters&mode=fold&x=3&y=8&edit=w1&t=21049"],
     ["An answer with no eventual period","On unary Y with X zero, the detector accepts exactly the odd binary digit sums. The program is fixed. Its encoder still supplies the upper lengths of all transfer blocks.",["DoubleRelayFoldInput","Fold.irregular",counterRevision,106],"circuits?demo=counters&mode=fold&x=0&y=1&t=1887"],
+  ]],
+  ["Return to the original input site",[
+    ["One slot per binary digit","At a given width every input shares the same layout and detector date. The two lowest bits belong to Y. Giving the remaining bits to X lets the same board execute a two-counter transfer.",["DoubleRelayFixedInput","Fixed.pair",counterRevision,50],"circuits?demo=counters&mode=fixed&x=3&y=1&t=13899"],
+    ["Every raw setting is reachable","The earlier input bits can mask a later opening. Inverting these masks in order realizes any requested combination of raw opening bits.",["DoubleRelayFixedMask","Fixed.independent",counterRevision,80]],
+    ["Write back after 26 ticks","At tick 559 the second slot contains 1 at site 6689. The incoming 1 makes the new bit 0. Tick 585 puts that bit on site 6689 itself.",["DoubleRelayFixedContact","Fixed.overwrite",counterRevision,69],"circuits?demo=counters&mode=fixed&x=3&y=1&t=13899"],
+    ["Keep the inputs and change the writes","Flipping one sign reverses every later output while preserving every later upper input digit. Edits in unused padding test only the detector.",["DoubleRelayFixedLoop","Fixed.intervention",counterRevision,97],"circuits?demo=counters&mode=fixed&x=2&y=1&edit=w1&t=13899"],
+    ["A common date for all 16 inputs","For two bits per register, site 2 first goes low twice at ticks 13,898 and 13,899 exactly when the four input bits contain an odd number of ones. Every other input keeps the 11-tick rhythm.",["DoubleRelayFixedBoard","Fixed.rhythm",counterRevision,43],"circuits?demo=counters&mode=fixed&x=0&y=2&t=13899"],
   ]],
   ["Listen to one site",[
     ["The first missing high","Compare site 2 with its value eleven ticks earlier. The first discrepancy occurs exactly when X starts at zero and Y is even. For (0,2) it lands at tick 512.",["DoubleRelayWatchBeat","Window.firstLost",counterRevision,28],"circuits?demo=counters&mode=beat&x=0&y=2&t=512"],
@@ -45,6 +52,13 @@ export const counterGroups=[
     ["Reach a literal at one physical site","A single bit at site −249 on tick 533 selects a five-state permutation. Reversing it sends the other result back to the station and leaves later commands intact.",["DoubleTapePentLiteral","Pent.switched",counterRevision,69]],
     ["One detector for both controller sizes","With at most 47 payload commands per five-state pass, the same stationary pattern tests the final result. The proof covers all ticks including the infinite future after erasure.",["DoubleTapePentReportCode","Report.output",counterRevision,39]],
   ]],
+  ["Report every selected five-state answer",[
+    ["A reusable alarm for all 3,125 maps","Each instruction can report an incoming zero or skip the test. One 6,568-cell pattern matches exactly at enabled zeros, at tick 19,698 times the instruction index. It is checked on every tick.",["DoubleTapePentWatchProgram","Watch.report",counterRevision,77]],
+    ["Repeat from finite data","An ultimately periodic instruction sequence gives a finite patch and periodic tails. All five initial states share the same exterior and alarm.",["DoubleTapePentWatchRepeat","Watch.compiled",counterRevision,23]],
+    ["Ask all finite halting questions","For any two-counter table and inputs, a fixed detector reports at arbitrarily late times exactly if the machine halts. This unbounded construction uses a supplied western stream of queries.",["DoubleTapePentWatchPin","Watch.unbounded",counterRevision,43]],
+    ["A single pin can supply every query","Keep the common enable schedule. Supplying each query at site −249 on tick 19,698i + 13,665 gives exactly the same hits as loading the query stream in advance. The pin writes are external.",["DoubleTapePentWatchDrive","Watch.issues",counterRevision,69]],
+    ["Bounded tests use a finite board","For every horizon there is a finite patch with fixed tails. Halting is equivalent to a hit for some horizon. No single finite horizon is known to work for all programs.",["DoubleTapePentMachine","Machine.family",counterRevision,81]],
+  ]],
   ["Which programs have finite inputs?",[
     ["One detector for every finite table","The same eleven sites detect halting for arbitrary two-counter tables. Each input cell can be computed on demand. Finding a finite boundary for the whole input remains open in general.",["TwoColumnMachine","Path.correct",counterRevision,50]],
     ["All programs with at most six labels","Counting HALT as a label, every such table admits an effective finite Rule 30 input for arbitrary starting counters. The encoder needs no simulation deadline from the user.",["TwoColumnTransferInput","Six.correct",counterRevision,24]],
@@ -65,6 +79,10 @@ export const counterGroups=[
     ["Exchange the next two register writes","In a two-command scan, changing one written bit of the first operand can exchange the selected and untouched banks in the next pair. The second pair is supplied in advance.",["DoubleTapeThreePickPair","Pick.sensitive",counterRevision,58]],
     ["A borrow inhibits the next operation","A recurring station samples an eastern cell before two subtractions. The previous joint borrow can block this sample. The next two operands come from the prepared tape.",["DoubleTapeProbeStream","Node.feedback",counterRevision,105]],
     ["Opposite signed changes to Y","The last X debit of a pass chooses a real INC Y or DEC Y. The program tests the running sum of base-13 digits. The initial row supplies successive numeral prefixes.",["CompassGrowthCounterRaceSumDigits","Sum.criterion",counterRevision,30]],
+    ["Four debits with a live handoff","X requests up to four subtractions from Y. At X = 3 and Y = 2, reversing any of four writes to a high X bit changes the request and removes the terminal report.",["DoubleTapePentCausal","Trial.causal",counterRevision,76]],
+    ["Five states are needed at this cut","For this particular handoff, preserving the four physical threshold answers for all 16 X values requires at least five distinguishable messages.",["DoubleTapePentOptimal","Optimal.sharp",counterRevision,69]],
+    ["Erase all later byte reports","One flipped X write at X = 2, Y = 1 can remove the reports from that byte and all later bytes, including when it is a high padding byte.",["DoubleTapeQuadGateEdit","Gate.edited",counterRevision,63]],
+    ["Transfer one unit between two distances","After 3,102,720 ticks, the western edge has gained a unit and the eastern marker has lost one. Both distances are read on the same orbit. The transfer requires a positive eastern count.",["DoubleTapeProbeTwinSpace","Distances.transfer",counterRevision,55]],
   ]],
   ["Repeated choices and physical readout",[
     ["One debit per ordinary tick","A unary Y countdown alternates two program labels. A 137-cell stationary detector fires once exactly if Y is even and X is zero. Other inputs enter a silent loop.",["DoubleRelayWatchClockInput","Clock.pair",counterRevision,63]],
@@ -83,5 +101,6 @@ export const counterGroups=[
     ["A carry at every precision","At each scale a lower tap toggles and its neighbor changes under control of that tap. The two-bit count can run in either direction, with a fixed polarity for that pair.",["DoubleTapeProbeRipple","Live.chain",counterRevision,93]],
     ["A retained nonlinear write","Three independent physical inputs give a nonlinear gate. The early writes reappear in the same moving register after 517,120 ticks.",["DoubleTapeProbeLogicWrite","Ready.retain",counterRevision,51]],
     ["Send the retained bit to a fixed detector","One cell carries the data and three carry the enable. The same AND with inverted data controls the stationary detector and survives until the next register return.",["DoubleTapeProbeLogicContact","Contact.board.alarm",counterRevision,96]],
+    ["A late intervention stops growing transfers","With X smaller than Y, the transfer sizes double. A one-site change at an arbitrarily late return can cause the first report sixteen ticks later. The reader and a blind walker are external.",["CompassGrowthCounterRaceMarchResult","March.arbitrarily_late",counterRevision,67]],
   ]],
 ];

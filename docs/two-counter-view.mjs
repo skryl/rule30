@@ -1,7 +1,7 @@
 import {$,$$,icon,Player,stage,controls} from "./player.mjs";
 import {twoCounter,counterModes,instructions} from "./two-counter-engine.mjs";
 import {beatOps,beatEdits,beatMax} from "./two-counter-beat.mjs";
-import {foldOps,foldEdits,foldMax} from "./two-counter-fold.mjs";
+import {foldOps,foldEdits,foldMax,fixedEdits} from "./two-counter-fold.mjs";
 import {returnEdits,returnMax,returnOps} from "./two-counter-return.mjs";
 import {counterRevision} from "./two-counter-notes.mjs";
 import {proof} from "./research.mjs";
@@ -69,6 +69,49 @@ function foldDetails(s){
     ${proof("DoubleRelayFoldInput","Fold.irregular",counterRevision,106)}</details>
     <a class="source" href="#proof?route=counters">Two-counter proofs →</a>
   </section>`;
+}
+
+function fixedDetails(s){
+  const bits=n=>n.toString(2).padStart(2,"0");
+  const entries=s.writes.map((w,i)=>`
+    <h3>Slot ${i+1} · site ${w.site}${w.active?"":" · padding"}</h3>
+    <div class="jumps">${seek(w.open,"Read "+w.input)}
+      ${seek(w.t,"Send "+w.sent)}${seek(w.returnTick,"Read back "+s.cell(w.returnTick,w.site))}</div>`).join("");
+  return `<section class="card">
+    <h2>Overwrite the input bit</h2>
+    <p>Write each counter with two bits. X = <code>${bits(s.x)}</code> and Y = <code>${bits(s.y)}</code> form <code>${bits(s.x)}${bits(s.y)}</code>. The rightmost bit starts the transfer. Read the other three from right to left.</p>
+    <p>Each slot combines its input with the incoming bit by XOR. Two ticks after the sign is sent, the result occupies the input’s original site. Track it over all 26 ticks.</p>
+    ${entries}
+    ${proof("DoubleRelayFixedContact","Fixed.overwrite",counterRevision,69)}
+  </section>
+  <section class="card">
+    <h2>Follow one changed bit</h2>
+    <p>Try X = 3, Y = 1. Site 6689 holds 1 at tick 559 and 0 at tick 585. Flip the second sign at tick 583 to leave a 1 there instead. The next write changes too, and site 2 keeps its rhythm.</p>
+    <div class="jumps">${seek(0,"Start")}${seek(s.T,"Final label")}${seek(s.end,"Compare site 2")}</div>
+    <p>The ordinary run halts when the four input bits contain an odd number of ones. On all 16 inputs the layout and timing stay fixed. A missing high, when present, occurs at tick ${s.end}.</p>
+    <details><summary>Which steps execute?</summary>
+      <p>The program uses the same 21 labels as repeated transfers. Only active groups advance its registers. Padding holds space for leading zeros. Flipping a sign in padding tests the detector after the active passes. The instruction list skips the waits.</p>
+      ${proof("DoubleRelayFixedInput","Fixed.pair",counterRevision,50)}
+      ${proof("DoubleRelayFixedLoop","Fixed.intervention",counterRevision,97)}
+    </details>
+    <a class="source" href="#proof?route=counters">Two-counter proofs →</a>
+  </section>`;
+}
+
+function fixedReport(s,t){
+  beatReport(s,t);
+  if(t>s.T)return;
+  const w=s.writes.find(w=>w.t===t||w.open===t||w.returnTick===t);
+  const text=$("#count-sample");
+  if(w){
+    if(t===w.open)text.textContent=`Site ${w.site} reads ${w.input}. Incoming bit ${w.incoming}.`;
+    else if(t===w.t)text.textContent=`Site ${w.j} reads ${w.sign}. ${w.name===s.edit?"Flipped to "+w.sent+".":"Sent unchanged."}`;
+    else text.textContent=`Site ${w.site} now reads ${s.cell(t,w.site)} after 26 ticks.`;
+    return;
+  }
+  const r=s.records.findLast(r=>r.t<=t);
+  text.textContent=r&&t-r.t<13?`Label ${r.pc} · X = ${r.x}, Y = ${r.y}.`:
+    "Waiting for the next active instruction.";
 }
 
 function foldPanel(s){
@@ -159,8 +202,9 @@ function report(s,t){
   $("#count-now").textContent=`Tick ${t} · sites ${s.site}–${s.site+s.pattern.length-1}`;
   const sample=s.records.findLast(r=>r.t<=t);
   for(const button of $$("[data-count-record]"))
-    button.setAttribute("aria-current",String(+button.dataset.countRecord===sample.t));
-  if(["return","beat","fold"].includes(s.mode))scrollRecords();
+    button.setAttribute("aria-current",String(+button.dataset.countRecord===sample?.t));
+  if(["return","beat","fold","fixed"].includes(s.mode)&&sample)scrollRecords();
+  if(s.mode==="fixed")return fixedReport(s,t);
   if(s.mode==="fold")return foldReport(s,t);
   if(s.mode==="beat")return beatReport(s,t);
   if(s.mode==="return")return returnReport(s,t);
@@ -176,16 +220,16 @@ function monitor(s){
       <div class="row spread"><h3 id="count-now"></h3><strong id="count-status"></strong></div>
       <div class="row"><div class="count-digits" id="count-window"></div>
         <span>Target <code>${s.pattern}</code></span></div>
-      ${s.mode==="beat"||s.mode==="fold"?'<div id="count-strip" aria-label="Last twelve samples at site two"></div>':""}
+      ${s.mode==="beat"||s.mode==="fold"||s.mode==="fixed"?'<div id="count-strip" aria-label="Last twelve samples at site two"></div>':""}
     </div>
     <div class="count-records">
       <h3>Decoded instructions</h3>
       <div class="count-record minor"><span>Tick</span><span>Label · operation</span><span>X</span><span>Y</span></div>
       <div class="count-list">${s.records.map(r=>`<button type="button" class="count-record" data-count-record="${r.t}" data-count-t="${r.t}">
-        <span>${r.t}</span><span>${r.pc} · ${s.mode==="fold"?foldOps[r.pc]:s.mode==="return"?returnOps[r.pc]:s.mode==="beat"?beatOps[r.pc]:instructions[r.pc]}</span><span>${r.x}</span><span>${r.y}</span></button>`).join("")}</div>
+        <span>${r.t}</span><span>${r.pc} · ${s.mode==="fold"||s.mode==="fixed"?foldOps[r.pc]:s.mode==="return"?returnOps[r.pc]:s.mode==="beat"?beatOps[r.pc]:instructions[r.pc]}</span><span>${r.x}</span><span>${r.y}</span></button>`).join("")}</div>
     </div>
     <div class="count-compare">
-      ${s.mode==="fold"?foldPanel(s):s.mode==="beat"?beatPanel(s):s.mode==="return"?returnPanel(s):`<h3>${s.edit==="none"?"Ordinary run":"Edited copy"} · tick ${s.turn}</h3>
+      ${s.mode==="fold"||s.mode==="fixed"?foldPanel(s):s.mode==="beat"?beatPanel(s):s.mode==="return"?returnPanel(s):`<h3>${s.edit==="none"?"Ordinary run":"Edited copy"} · tick ${s.turn}</h3>
       <p id="count-sample"></p>
       <div class="row">${edit("x","X exit")}
         ${s.mode==="joint"?edit("y","Y flag"):""}
@@ -194,6 +238,7 @@ function monitor(s){
 }
 
 function details(s){
+  if(s.mode==="fixed")return fixedDetails(s);
   if(s.mode==="fold")return foldDetails(s);
   if(s.mode==="beat")return beatDetails(s);
   if(s.mode==="return")return returnDetails(s);
@@ -223,13 +268,13 @@ function details(s){
 
 export function counterView({main,params,share,navTo,shareButton,intro}){
   const mode=Object.hasOwn(counterModes,params.get("mode"))?params.get("mode"):"joint";
-  const long=mode=>["return","beat","fold"].includes(mode);
-  const speed=mode=>mode==="fold"?2400:long(mode)?128:4;
-  const max=mode=>mode==="fold"?foldMax:mode==="beat"?beatMax:mode==="return"?returnMax:65535;
-  const fit=(mode,v,f)=>v<=max(mode)?v:f;
+  const long=mode=>["return","beat","fold","fixed"].includes(mode);
+  const speed=mode=>mode==="fold"||mode==="fixed"?2400:long(mode)?128:4;
+  const max=mode=>mode==="fixed"?3:mode==="fold"?foldMax:mode==="beat"?beatMax:mode==="return"?returnMax:65535;
+  const fit=(mode,v,f)=>v<=max(mode)?v:Math.min(max(mode),f);
   const x=fit(mode,integer(params.get("x"),mode==="fold"?3:mode==="beat"?0:long(mode)?4:3),4);
   const y=fit(mode,integer(params.get("y"),mode==="fold"?9:mode==="beat"?2:long(mode)?1:0),1);
-  const options=mode==="fold"?foldEdits(x,y):mode==="beat"?beatEdits:long(mode)?returnEdits(x,y):mode==="joint"?["x","y","xy"]:["x"];
+  const options=mode==="fixed"?fixedEdits:mode==="fold"?foldEdits(x,y):mode==="beat"?beatEdits:long(mode)?returnEdits(x,y):mode==="joint"?["x","y","xy"]:["x"];
   let s=twoCounter(mode,x,y,
     options.includes(params.get("edit"))?params.get("edit"):"none");
   const field=(label,value)=>`<label>${label} <input type="number" id="count-${label.toLowerCase()}" inputmode="numeric"

@@ -308,6 +308,11 @@ import Rule30.DoubleTapePentUniversal
 import Rule30.DoubleRelayFixedSource
 import Rule30.DoubleTapePentWatchDrive
 import Rule30.DoubleTapePentOptimal
+import Rule30.DoubleTapeQuadFlashEdit
+import Rule30.DoubleTapePentRewriteChain
+import Rule30.DoubleTapeProbeSupplyClock
+import Rule30.DoubleTapePentRewriteReportCode
+import Rule30.DoubleRelayBlocksOnline
 -- End noncyclic research
 
 import Rule30.Cascade

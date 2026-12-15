@@ -69,9 +69,8 @@ function during(pc,x,y,i){
 // Start from the remaining bank in this row. Unpack its staggered
 // 22-site openings, then read the record boundaries from east to west
 // in reverse instruction order. Neither previous state nor input needed.
-function decode(a,remaining,q){
-  if(!remaining)return {pc:q?"halt":"spin",x:0,y:0};
-  const i=(2-remaining%5+5)%5,ds=Array(i).fill(0);
+function unpack(a,remaining){
+  const ds=[];
   for(let k=remaining-1;k>=0;k--){
     const front=Number((a>>BigInt(22*k))&0xffffffn);
     const d=2*((front>>4)&1)+((front>>9)&1);
@@ -79,6 +78,12 @@ function decode(a,remaining,q){
     ds.push(d);
     for(let j=0;j<13;j++)a=step(a);
   }
+  return ds;
+}
+
+function decode(a,remaining,q){
+  if(!remaining)return {pc:q?"halt":"spin",x:0,y:0};
+  const i=(2-remaining%5+5)%5,ds=[...Array(i).fill(0),...unpack(a,remaining)];
   let n=0,r=0,size=0,b=0;
   for(let j=ds.length-3;j>=4;j-=5){
     if(ds[j]===2){
@@ -93,12 +98,55 @@ function decode(a,remaining,q){
           :during("scan",r,2*(size-r)+(q^Number(i===4)),i);
 }
 
+// Fixed input fields X and Y have two bits each. Three upper bits of
+// 4X+Y are placed on successive physical slots. Capacity is independent
+// of the operands. Only active five-step groups advance the source.
+export const fixedEdits=["none","w0","w1","w2"];
+function slots(){
+  let start=0;
+  return [3,1,0].map(cap=>{
+    const s={start,cap,k:start+5*cap+3};
+    start+=10*cap+5;
+    return s;
+  });
+}
+function schedule(x,y){
+  const input=4*x+y,ds=[];
+  for(const [i,{cap}] of slots().entries()){
+    for(let j=0;j<cap;j++)ds.push(0,0,0,0,0);
+    ds.push(0,0,0,2*((input>>(i+1))&1),0);
+    for(let j=0;j<cap;j++)ds.push(0,0,0,2,2);
+  }
+  return [...ds,0,0];
+}
+
+// Reconstruct the active group at its opening from the unconsumed
+// commands. The first split places just the two lowest bits in Y.
+function fixedGroup(bank,n,q,k,slot,fields){
+  const suffix=unpack(bank,n);
+  const upper=fields.filter(s=>s.k>slot.k).map(s=>suffix[s.k-k]>>1);
+  const a=upper.reduceRight((v,b)=>2*v+b,0);
+  const i=(k-slot.start)/5;
+  let state;
+  if(i<=slot.cap){
+    const j=slot.start===0?0:a;
+    if(i<j||i===slot.cap){
+      const h=i===slot.cap?0:j-i;
+      state={pc:"first",x:a-h,y:4*h+suffix[slot.k-k]+q};
+    }
+  }else{
+    const j=i-slot.cap-1;
+    if(j<a)state={pc:"scan",x:a-j,y:2*j+q};
+  }
+  return {state,amount:a};
+}
+
 // Bits are packed in increasing site order with a moving origin. The
 // eastern half-line is all zero, so the right shift is exact there too.
-export function foldCounter(x,y,edit="none"){
-  if(![x,y].every(n=>Number.isInteger(n)&&n>=0&&n<=foldMax)||!foldEdits(x,y).includes(edit))
-    throw new Error("Invalid fold input");
-  const ds=tape(x,y),T=13*ds.length;
+export function foldCounter(x,y,edit="none",fixed=false){
+  if(![x,y].every(n=>Number.isInteger(n)&&n>=0&&n<=(fixed?3:foldMax))||
+    !(fixed?fixedEdits:foldEdits(x,y)).includes(edit))throw new Error("Invalid fold input");
+  const ds=fixed?schedule(x,y):tape(x,y),T=13*ds.length;
   const key=10+8*T-11*Math.floor((2*T+2)/3),end=T+54+26*key;
   const pin=29+13*key,station=pin+9*ds.length;
   const seed=row(armBank(ds,T,pin).join("")+(y&1)+"1",9,left);
@@ -107,7 +155,8 @@ export function foldCounter(x,y,edit="none"){
   const prefix=[...left.repeat(Math.ceil((9-origin)/left.length)).slice(0,9-origin)].reverse().join("");
   let raw=pack(prefix+seed.data),spatial=null,source;
   const records=[],writes=[],edits={},column=[],flips=new Map(),chunks=[];
-  const chunk=64;
+  const chunk=64,fields=slots();
+  let active=true,field,group,input,incoming;
   // Diagnostic flips apply after the displayed row and before its successor.
   const advance=(a,t)=>step(flips.has(t)?a^(1n<<BigInt(flips.get(t)-origin-t)):a);
   for(let t=0;t<=end;t++){
@@ -119,14 +168,35 @@ export function foldCounter(x,y,edit="none"){
       if(!Number.isInteger(n)||n<0||n>ds.length)throw new Error("Unaligned fold clock");
       const site=pin+9*n;
       const bank=(raw>>BigInt(site-22*n-lo))&((1n<<BigInt(22*n+2))-1n);
-      source={t,site,...decode(bank,n,bit(raw,site-lo))};
-      records.push(source);
+      const q=bit(raw,site-lo),k=ds.length-n;
+      source=null;
+      if(!fixed||n===0)source={t,site,...decode(bank,n,q)};
+      else if(n<=2)source={t,site,pc:n===2?"scan":"judge",x:0,y:q};
+      else{
+        if(k%5===0){
+          field=fields.find(s=>k>=s.start&&k<s.start+10*s.cap+5);
+          group=fixedGroup(bank,n,q,k,field,fields);
+        }
+        if(active&&group.state){
+          const {pc,x,y}=group.state;
+          source={t,site,...during(pc,x,y,k%5)};
+        }
+        if(k===field.k){input=bit(raw,site-18-lo);incoming=q;}
+      }
+      if(source)records.push(source);
     }
-    if(t<T&&t%13===11&&["keep","add"].includes(source.pc)){
-      const j=source.site-7,name="w"+writes.length,sign=bit(raw,j-lo);
+    const k=Math.floor(t/13);
+    if(t<T&&t%13===11&&(fixed?k===field.k+1:["keep","add"].includes(source.pc))){
+      const j=station-9*k-7,name="w"+writes.length,sign=bit(raw,j-lo);
       if(edit===name)flips.set(t,j);
       edits[name]=[t,j];
-      writes.push({t,j,name,sign,sent:sign^Number(edit===name)});
+      const w={t,j,name,sign,sent:sign^Number(edit===name)};
+      if(fixed){
+        Object.assign(w,{input,incoming,active,site:j-2,open:t-24,returnTick:t+2});
+        if((input^incoming)!==sign)throw new Error("Incorrect fixed-slot write");
+        if(!group.amount)active=false;
+      }
+      writes.push(w);
     }
     const three=Number((raw>>BigInt(1-lo))&7n);
     column.push((three>>1)&1);
@@ -157,10 +227,15 @@ export function foldCounter(x,y,edit="none"){
     return +(v.data[j-v.lo]??0);
   }
   const read=(t,j,n)=>Array.from({length:n},(_,i)=>cell(t,j+i)).join("");
-  const checkpoints=[...new Set([...records.map(r=>r.t),...writes.map(w=>w.t),end-11,end-1,end])].sort((a,b)=>a-b);
+  const checkpoints=[...new Set([...records.map(r=>r.t),...writes.flatMap(w=>fixed?[w.open,w.t,w.returnTick]:[w.t]),end-11,end-1,end])].sort((a,b)=>a-b);
   const center=t=>t>T?2:station-9*Math.floor(t/13)-Math.min(9,Math.floor(9*(t%13)/13));
   const writing=new Map(writes.map(w=>[w.t,w.j]));
+  if(fixed)for(const w of writes){
+    if(cell(w.returnTick,w.site)!==w.sent)throw new Error("Fixed write missed the input site");
+    writing.set(w.open,w.site);
+    writing.set(w.returnTick,w.site);
+  }
   return {...clock,seed,end,cell,read,origin,flips,records,writes,edits,flip,edit,x,y,T,station,pin,
-    mode:"fold",turn:writes[0].t,checkpoints,center,
+    mode:fixed?"fixed":"fold",turn:writes[0].t,checkpoints,center,
     regions:t=>[...(writing.has(t)?[[writing.get(t),1,"pulse"]]:[]),[t<=T?center(t):2,1,"data"]]};
 }
