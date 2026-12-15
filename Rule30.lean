@@ -482,3 +482,6 @@ import Rule30.HiddenTileAlarm
 import Rule30.ForwardLoomClock
 import Rule30.CompassQueueFlareRelayResult
 import Rule30.CompassBellCrestStation
+import Rule30.HiddenTileRelayCode
+import Rule30.ForwardLoomGuard
+import Rule30.WatchHeadSieveAppends

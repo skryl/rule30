@@ -62,9 +62,22 @@ A [recurring guard](WATCH_HEAD_SIEVE_DRIVEN.md) rejects four contacts
 before accepting a generated mark. Its abstract proof allows any
 number of returns subject to local prefix conditions. Prove these
 conditions on all physical histories of a universal program.
+A [substitution family](WATCH_HEAD_SIEVE_BLOCKS.md) now makes any
+number n of nonempty appends before reaching the same final test.
+Every block restores the whole moving row after 48 ticks. The encoder
+knows n and which single bit will survive. Remove that dependence.
 A [hidden tile](HIDDEN_TILE.md) also qualifies a launch by a stored
 bit over arbitrary distances. Its lower receiver is calibrated to
-the distance. Seek qualification without knowing the contact time.
+the distance. [A relay](HIDDEN_TILE_RELAY.md) reads successive stored
+bits under any suffix. Its tape is read-only. Seek qualification without
+knowing the contact time.
+
+**Comparing unbounded inputs.** [Shutter](FORWARD_LOOM_SHUTTER.md)
+compares two independently encoded counters. A fixed time word at one
+site detects n < m even though both branches produce a pulse there.
+The alarm language on these inputs is nonregular. This reduction
+uses a special lifting of Trim. Extend it to a tape on which each
+comparison changes the operands of a subsequent comparison.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape

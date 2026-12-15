@@ -36,6 +36,13 @@ even on a family whose tape doubles forever. Each handles a particular
 decidable program. For arbitrary programs [Crest](COMPASS_BELL_CREST.md)
 still needs an external reader with unbounded memory.
 
+**How much can one cell tell us?** [Shutter](FORWARD_LOOM_SHUTTER.md)
+checks whether the first of two unbounded counts is smaller by watching for
+77 zeros followed by `110`. A finite automaton reading the initial
+patch once cannot do this for every size. The test still has a
+decidable rule. [Sieve](WATCH_HEAD_SIEVE_BLOCKS.md) now handles
+arbitrarily many earlier writes on a prepared family.
+
 ## Reading guide
 
 The [whitepaper](https://rule30.computer/rule30-computer.pdf) opens with

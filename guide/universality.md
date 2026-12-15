@@ -52,6 +52,15 @@ of leading zero commands before the final input bit. Its fixed detector
 checks every tick. The installation depends on the prefix length, and
 all those leading commands consume a zero without writing anything.
 
+[Shutter](../FORWARD_LOOM_SHUTTER.md) compares two counts n and m.
+An 80-tick word at site zero reports n < m. Even equality can yield a
+high pulse there, so stopping on the first one would give a false alarm.
+The language needs unbounded memory in a one-pass scan of the initial
+patch. The underlying comparison is decidable. [Sieve](../WATCH_HEAD_SIEVE_BLOCKS.md)
+also permits any number of prior appends on two prepared tapes of
+each odd length. A [relay](../HIDDEN_TILE_RELAY.md) reads arbitrarily
+many stored bits. It still needs a way to change those bits.
+
 **Why is halting still open?** One Queue reader can check every tick
 after setup. It reports an empty tape when a timing walker is at
 the origin and the front cells differ from `01`. The walker and
