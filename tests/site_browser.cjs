@@ -100,7 +100,7 @@ async function run() {
     assert.equal(await page.locator(".circuit-tabs a").count(),17);
     assert.equal(await page.locator(".small-lab option").count(),17);
     await click(".circuit-tabs .index-jump");
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),136);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),138);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -396,7 +396,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),136);
+    assert.equal(await page.locator("#c-mode option").count(),138);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -411,6 +411,14 @@ async function run() {
     await click("#c-flip");await time(3584);await at("#c-value","11");
     await page.fill("#c-word","3/4/6/5");await click("#c-run");await setTick(3584);await at("#c-value","11");
     assert.equal(await page.locator("#c-flip").isVisible(),false);
+    await selectProgram("stopcell",485,"0");
+    await at("#c-action","The first signal");
+    await page.fill("#c-word","1");await click("#c-run");await setTick(485);
+    await at("#c-action","No signal, ever");
+    await selectProgram("siren",79873,"0");
+    await at("#c-action","Flag detected");
+    await page.fill("#c-word","0000");await click("#c-run");await setTick(75265);
+    await at("#c-action","Ordinary output");
     await selectProgram("bell",65,"1");
     await at("#c-action","A false alarm");
     await setTick(1671969);await at("#c-action","A real marked one");
@@ -653,7 +661,7 @@ async function run() {
     await page.goto(changedCommand);await time(8198);await at("#c-value","10");
     await action("next");await time(8201);await at("#c-value","11");
     await at('nav a[href="#proof"]',"Universality");
-    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),267);
+    await click('nav a[href="#proof"]');await page.waitForSelector(".done");assert.equal(await page.locator(".done").count(),275);
     assert.match(await page.textContent(".progress"),/4 × 123⁸⁷/);
     assert.match(await page.textContent(".headline"),/A mark at 1,671,969/);
     const routes=["circuits",
@@ -673,6 +681,8 @@ async function run() {
       "circuits?demo=growth&mode=balances&word=5/4/10/9&state=3&flip=1&t=5632",
       "circuits?demo=growth&mode=bell&t=1671969",
       "circuits?demo=growth&mode=bell&word=-&t=97",
+      "circuits?demo=growth&mode=stopcell&word=1&t=485",
+      "circuits?demo=growth&mode=siren&t=79873",
       "circuits?demo=growth&mode=qcontact&t=134155",
       "circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792",
       "circuits?demo=growth&mode=tagmark&word=000&t=4704",

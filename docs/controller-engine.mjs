@@ -30,6 +30,7 @@ import {gray} from "./gray.mjs";
 import {threegate} from "./return-gate.mjs";
 import {tagqueue} from "./tag-queue.mjs";
 import {bell} from "./bell.mjs";
+import {siren,stopcell} from "./stop-signals.mjs";
 import {qcontact} from "./queue-contact.mjs";
 import {tagmark} from "./tag-mark.mjs";
 import {tide} from "./tide.mjs";
@@ -44,6 +45,8 @@ import {fourkey,carryscan,walltest} from "./four.mjs";
 import {twowrites,routed,glider,seam,duplex} from "./record.mjs";
 
 export const controllerModes={
+  stopcell:["Listen at one cell","0","Site 183",0],
+  siren:["A reserved halt flag","0110","Output",0],
   bell:["One tick to mark a halt","1","Tape",0],
   qcontact:["A stationary queue alarm","0","Tape",0],
   tagqueue:["Cyclic tag observer","1","Tape",3,0],
@@ -158,7 +161,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
-  bell,qcontact,tagqueue,tagmark,tide,walk,slots,reclaim:slots,
+  stopcell,siren,bell,qcontact,tagqueue,tagmark,tide,walk,slots,reclaim:slots,
   threegate,equity,sweepread:sweepReturn,tritloop:sweepReturn,
   renew,balances,gray,deck,listen,
   writeback,

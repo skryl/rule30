@@ -771,6 +771,32 @@ for(const [mode,word] of [["watch","G"],["watchgate","A0"],["sensor","12"],["for
 // Exhaust the small truth tables as well as changing each address bit.
 import {controllerModes} from "../docs/controller-engine.mjs";
 {
+  for(const word of ["0","1"]){
+    const s=replayStorage({mode:"stopcell",word}),b=Number(word);
+    assert.deepEqual(s.stopcell,{first:b?null:485,history:b?"101101000101":"101101001110",decision:1-b});
+    assert.deepEqual(s.checkpoints,[0,253,264,474,475,485]);
+    assert.equal(s.events[1].raw,b?"0111110":"1100101");
+    const trace=Array.from({length:s.end+1},(_,t)=>s.cell(t,0));
+    const matches=trace.flatMap((bit,t)=>bit&&trace[t+1]===0&&trace[t+11]===0?[t+11]:[]);
+    assert.deepEqual(matches,b?[]:[485]);
+    memories.at(-1).samples=trace.map((v,t)=>[t,0,String(v)]).concat(memories.at(-1).samples).sort((a,b)=>a[0]-b[0]);
+  }
+  assert.throws(()=>storageRun(null,{mode:"stopcell",word:"10"}));
+  for(const [word,launch,heard,bit] of [["-",33,513,1],["0000",74913,75265,1],
+      ["1000",74977,75265,1],["0110",79521,79873,0]]){
+    const s=replayStorage({mode:"siren",word});
+    assert.deepEqual(s.siren,{launch,heard,bit});
+    assert.deepEqual(s.checkpoints,launch===33?[0,33,481,513]:[0,33,launch,heard-32,heard]);
+    assert.equal(s.events[1].value,"0");
+    assert.equal(s.events.at(-1).raw,bit+"0".repeat(22)+"1");
+    for(let t=launch+32;t<=heard;t+=32){
+      const strip=s.read(t,t-25,24);
+      assert.equal(strip.slice(1)==="0".repeat(22)+"1",t===heard);
+      memories.at(-1).samples.push([t,t-25,strip]);
+    }
+    memories.at(-1).samples.sort((a,b)=>a[0]-b[0]);
+  }
+  assert.throws(()=>storageRun(null,{mode:"siren",word:"11"}));
   const [a,b,c]=["1","0","-"].map(word=>replayStorage({mode:"bell",word}));
   assert.deepEqual(a.checkpoints,[0,1,64,65,800,1671968,1671969]);
   assert.deepEqual(a.events.map(e=>e.value),["101","0","100","1","11","100","1"]);

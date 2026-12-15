@@ -2,6 +2,10 @@ import {flowLesson} from "./flow-view.mjs";
 import {GATES} from "./engine.mjs";
 
 export const controllerTitles={
+  stopcell:["A halt signal at just one site","Two runs differ at site 183. Site 0 reports the choice hundreds of ticks later. Watch for 10, any nine bits, then 0.",
+    "Change the input bit to 1 and compare the last twelve readings. The detector checks every tick."],
+  siren:["Hear a reserved word","A program can write 0110 when it halts. Compare this flag with ordinary outputs. A reader waits for the first clear band, then listens to one cell.",
+    "Try 0110, 0000, 1000 or − for empty. Each choice selects a different time on the same small storage example."],
   bell:["A new one fires the gate","A program writes a one. The next instruction reads it. Three adjacent cells produce the marked result in a single tick.",
     "Choose 1 to follow the new one, 0 to empty the tape or − to start empty. Compare the two identical triples on input 1."],
   qcontact:["Listen at two fixed sites","A traveling reader carries one bit back from a queue. Watch sites 0 and 1 for the first 01. The simulator checks every tick.",
@@ -230,6 +234,16 @@ export const controllerTitles={
 };
 
 export const controllerNotes={
+  stopcell:["Why can only a turn complete the pattern?",
+    "The word grows by ten bits in each eleven-tick pass. A test of its low bits can send a signal back to the left. On these two inputs the first 23 decisions agree.",
+    "The intact background repeats every 137 sites and shifts 25 sites per tick. Eleven shifts move it one site modulo 137. If site 0 goes from 1 to 0, its left neighbor started high. So on intact background the last reading must be 1.",
+    "A successful turn sends a marker through the station and forces a final zero in some candidate. This works for every word on this machine. Whether the machine can run arbitrary programs is open.",
+    "QUICK_LIBRARY_STEER_SIGNAL",["QuickLibrarySteerHeard","exactSignal",55],["QuickLibrarySteerSignalRead","decision",47],["QuickLibrarySteerSignalRead","silent",64]],
+  siren:["What happens after the program writes 0110?",
+    "Encode an ordinary zero as 0000 and a one as 1000. The first marked instruction on a one writes 0110. Its adjacent ones set it apart from every earlier tape. Reading this flag produces two more copies.",
+    "The demonstration isolates storage at address zero. After the chosen output, inspect the band every 32 ticks. When the first clear band arrives, the tap just to its left is low only for the flag. An earlier low would give the wrong answer.",
+    "For a full program the first flag also changes a physical cell. Finding the launch and the end of the queue still takes an external reader with growing memory. A raw 0110 can occur elsewhere.",
+    "COMPASS_SIREN",["CompassSirenPhysical","detectsPair",66],["CompassSirenNext","decides",93],["CompassSirenGate","firstGate",113]],
   bell:["Which pulse belongs to the program?",
     "The first of four instructions appends a one when it reads a one. The remaining three append nothing. The second instruction is marked. The program reports if this instruction consumes a one.",
     "At a launch, cells t + 10 and t + 11 are both zero exactly when the tape starts with a one in the marked phase. Cell t + 9 is high. Rule 30 computes NOR at site t + 10 on the next tick. The same triple appears between commands.",
@@ -800,6 +814,17 @@ const inspect=(title,text,rows)=>`<h2>${title}</h2><p>${text}</p><div class="rev
 const link=(mode,word,state,t,title,sub)=>`<a href="#circuits?demo=growth&mode=${mode}&word=${encodeURIComponent(word)}&state=${state}&t=${t}"><span>${title}</span><b>${sub}</b><small>t ${t}</small></a>`;
 
 export function controllerTimeline(s){
+  if(s.stopcell)return '<h2>Change one input bit</h2><div class="revisit-list">'+
+    link("stopcell","0",0,264,"A turn at site 69","Turn")+
+    link("stopcell","1",0,264,"Same place and time","Continue")+
+    link("stopcell","0",0,485,"The first completed match","Signal")+
+    link("stopcell","1",0,485,"The final sample is high","Quiet")+"</div>";
+  if(s.siren)return '<h2>Compare four outputs</h2><div class="revisit-list">'+
+    link("siren","-",0,33,"A low on the empty tape","Ignore")+
+    link("siren","-",0,513,"The empty output","High")+
+    link("siren","0000",0,75265,"Encoded zero","High")+
+    link("siren","1000",0,75265,"Encoded one","High")+
+    link("siren","0110",0,79873,"The reserved flag","Low")+"</div>";
   if(s.bell)return '<h2>Compare the same gate</h2><div class="revisit-list">'+
     link("bell","1",0,65,"A pulse between commands","Ignore")+
     link("bell","-",0,97,"A pulse on the empty tape","Ignore")+

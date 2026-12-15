@@ -70,6 +70,12 @@ def shuttle_wall():
 
 @cache
 def expected(mode, word, state):
+    if mode == "stopcell":
+        from quick_library_steer_word import seed
+        return seed(0x47899649282E86F000000001C5B8 ^ (int(word) << 134))
+    if mode == "siren":
+        from compass_siren import lower_word
+        return lower_word()
     if mode == "bell":
         from compass_bell import Target, Program, launch
         from compass_ring import BASE, clipped
