@@ -396,3 +396,4 @@ import Rule30.CompassBellHalfTandem
 import Rule30.CompassSealExample
 import Rule30.CompassQueueMaskCode
 import Rule30.TransitBellWrite
+import Rule30.CompassSentinelSchedule
