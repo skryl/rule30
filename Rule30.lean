@@ -1101,3 +1101,7 @@ import Rule30.CompassBellCrestTempoFieldCarryHeadsAlternate
 import Rule30.QuickMixerBeatMinimal
 import Rule30.ForwardLoomGridSimulation
 import Rule30.CompassBellApertureSevenSoundMinimal
+import Rule30.HiddenTileElmTiming
+import Rule30.QuickStopFreeVeto
+import Rule30.QuickStopFreeCode
+import Rule30.ForwardLoomFoldSimulation
