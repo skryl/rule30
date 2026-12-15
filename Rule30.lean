@@ -992,3 +992,6 @@ import Rule30.HiddenTilePineLiteral
 import Rule30.CompassQueueFlareColumnScheduled
 import Rule30.CompassBellApertureSevenShoreBound
 import Rule30.QuickIslandsRange
+import Rule30.CompassQueueFlareColumnTested
+import Rule30.WatchHeadCanalSluiceResult
+import Rule30.HiddenTilePineRetain

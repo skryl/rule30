@@ -117,3 +117,30 @@ lake build Rule30.CompassQueueFlareColumnScheduled
 python3 compass_queue_flare_column_focus.py
 python3 -m unittest discover -s tests -p test_compass_queue_flare_column_focus.py
 ```
+
+## Flip the bit that decides the report
+
+At any scheduled trial up to and including the first mark, make a
+separate copy of the orbit and flip only site 10 at the trial tick T.
+Leave the observer's memory intact. On the edited run the column
+behaves as follows.
+
+* A hit becomes permanent silence. There is no 00 at any time.
+* A miss becomes a first 00 at ticks T+14 and T+15, even if the
+  ordinary orbit would never fire.
+
+On Panel input `10`, change the miss at tick 24 to bring the first
+completed pair forward from tick 325 to tick 39. Start again and
+change the hit at tick 310 to suppress it forever. Each copy uses
+one flip. The ordinary installation requires no intervention.
+
+[Column.intervention](Rule30/CompassQueueFlareColumnHistory.lean)
+includes the window crossing the edit. [The three applications](Rule30/CompassQueueFlareColumnTested.lean)
+cover Panel, Cut and Grove. [The tests](tests/test_compass_queue_flare_column.py)
+replay both directions through 599 ticks after the edit using just the
+raw column. Lean covers the unbounded future.
+
+```sh
+lake build Rule30.CompassQueueFlareColumnTested
+python3 -m unittest discover -s tests -p test_compass_queue_flare_column.py
+```
