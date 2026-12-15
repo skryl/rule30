@@ -36,7 +36,9 @@ The initialization still makes room for specific test times.
 at site 0 can first miss a high at **any tick 25 + 13k**, or stay
 on time forever. One initial bit arbitrarily far away can decide
 between a break and silence. The same four sites show `0010` on
-the first break. The sender still needs to deliver a signal from a
+the first break. At site 0 alone, either `000` or two zeros nine ticks
+apart suffice. [Lean verifies the shortest tests](Rule30/CompassBellApertureSevenSoundPortVertical.lean).
+The sender still needs to deliver a signal from a
 general computation whose stopping time is unknown.
 
 **What can a fixed detector read?** [Three readings](HIDDEN_TILE_IVY_THREE.md)
@@ -48,6 +50,14 @@ fields through repeated tag passes, with a prepared final test.
 [Fresh](QUICK_STOP_FREE_FRESH.md) tracks changing inputs to a quiet
 period-11 receiver. [Arco](TEMPO_FIELD_CARRY_ARCO.md) shows how a
 single edit at a moving test can change every later return.
+
+**Can a program keep its own queue?** [Ivy](HIDDEN_TILE_IVY_FIFO.md)
+updates a complete cyclic tag queue every 194,945 ticks, provided it
+stays among four tapes (`ε`, `01`, `1`, `11`). A single edit can cancel
+a write while preserving an earlier waiting bit. The capacity bound is
+still two symbols. [Dilation](WATCH_HEAD_CANAL_DILATION.md) gives a
+separate family with many distinct command times, a common physical
+future from contact onward, and one prepared reference launch.
 
 **[Follow a new bit to site 3](https://rule30.computer/#circuits?demo=growth&mode=qtrigger&t=98).**
 In a different [three-slot program](QUICK_STOP_QUEUE.md), a 1 in

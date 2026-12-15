@@ -25,6 +25,37 @@ criteria of [Boundary](QUICK_STOP_FREE_BOUNDARY.md) and
 [Past](QUICK_STOP_FREE_PAST.md) on this different period-13 wall.
 The corresponding period-11 questions are separate.
 
+## Watch a single column
+
+Site 0 reads `0110101111001` on repeat while the receiver is quiet.
+An alarm changes the final one to zero. For every armed row there
+are three equivalent ways to detect the first break.
+
+| Test at tick t | Readings |
+| --- | --- |
+| Across the row | `0010` at sites −3 through 0 |
+| Down site 0 | `000` at ticks t−2, t−1 and t |
+| Two readings of site 0 | Zero at both t−9 and t |
+
+Start checking each test as soon as all its readings are available.
+None uses the trial count or the clock phase. On the quiet cycle,
+no three consecutive bits are low, and two lows never occur nine
+ticks apart. When the first high goes missing, both conditions
+fail on exactly that tick.
+
+For this column, three consecutive samples and two samples nine
+ticks apart are both sharp. At any smaller separation, the pair
+seen on the first broken tick has already occurred on the same
+run. This rules out **any** predicate of those two bits for first
+detection on that tick, including tests that use only one of them.
+It says nothing about later reporting, other columns or extra
+state in the observer.
+
+See [Vertical](Rule30/CompassBellApertureSevenSoundPortVertical.lean)
+for the quiet and positive proofs, the equivalence on arbitrary
+armed inputs, and the lower bound. Run
+`lake build Rule30.CompassBellApertureSevenSoundPortVertical`.
+
 ## Five inputs and an exact return
 
 Install the [Canal medium](WATCH_HEAD_CANAL.md) through site zero.

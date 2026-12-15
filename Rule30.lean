@@ -1177,3 +1177,6 @@ import Rule30.HiddenTileIvyOscillator
 import Rule30.QuickStopFreeFreshContact
 import Rule30.ForwardLoomMedianResult
 import Rule30.CompassBellCrestTempoFieldCarryArcoLive
+import Rule30.CompassBellApertureSevenSoundPortVertical
+import Rule30.HiddenTileIvyReplay
+import Rule30.WatchHeadCanalDilationResult
