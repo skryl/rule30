@@ -21,7 +21,7 @@ the target and provides a two-page directory.
 | Memory and writes | `memory.tex`, `rewrites.tex`, `routing.tex`, `decisions.tex`, `select.tex` |
 | Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex`, `branches.tex`, `transfers.tex`, `comparisons.tex`, `equality.tex`, `walk24.tex` |
 | Growing storage | `growth.tex`, `access.tex`, `wordcycle.tex`, `expansion.tex`, `watched.tex`, `deadline.tex`, `stations.tex`, `pulse.tex`, `pairread.tex`, `feedback14.tex`, `slots.tex`, `tide.tex` |
-| Scans and transformations | `scans.tex`, `links.tex`, `observation.tex`, `bounds.tex`, `sweeps.tex`, `tagqueue.tex`, `alarms.tex`, `flags.tex`, `detection.tex` |
+| Scans and transformations | `scans.tex`, `links.tex`, `observation.tex`, `bounds.tex`, `sweeps.tex`, `tagqueue.tex`, `alarms.tex`, `flags.tex`, `detection.tex`, `trials.tex` |
 | Five routes and shared proof obligations | `paths.tex` |
 
 Each chapter starts a page. A chapter ID links its entry in the guide to

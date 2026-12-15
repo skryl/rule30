@@ -90,6 +90,15 @@ long delay if it depends on the marked tap.
 stores the second input in that same cell. The second positive
 report comes from a newly written Queue head. The reset comes from
 a pulse in the initial row. Without it the first value persists.
+[Birch](HIDDEN_TILE_BIRCH.md) reuses that receiver for any finite
+list of jobs or a prescribed repeating sequence. Making one result
+select the next job remains open.
+
+**Can a detector keep listening?** On a [family of Relay inputs](COMPASS_QUEUE_FLARE_CUT.md)
+the four cells at 7 through 10 show `1100` on the first successful
+trial. Flip the last cell on any miss in a separate copy and it
+reports immediately. There can be infinitely many real misses.
+[See the trial times](https://rule30.computer/rule30-computer.pdf#page=165).
 
 ## Which bits actually cause an alarm?
 
@@ -215,7 +224,7 @@ The guides below follow the same order.
 | [IV. Timing and arithmetic](guide/timing.md) | Use delays to count, test for zero and compare two lengths. | [49](https://rule30.computer/rule30-computer.pdf#page=49) |
 | [V. Growing storage](guide/storage.md) | Recover old records after a reset and watch a growing word trigger a stop signal. | [75](https://rule30.computer/rule30-computer.pdf#page=75) |
 | [VI. Scans and transformations](guide/scans.md) | Add numbers of any width and follow cyclic tag programs. | [113](https://rule30.computer/rule30-computer.pdf#page=113) |
-| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [153](https://rule30.computer/rule30-computer.pdf#page=153) |
+| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [167](https://rule30.computer/rule30-computer.pdf#page=167) |
 
 <a name="what-is-proved"></a>
 

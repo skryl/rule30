@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 153](https://rule30.computer/rule30-computer.pdf#page=153) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 167](https://rule30.computer/rule30-computer.pdf#page=167) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -252,6 +252,20 @@ The alarm watches only sites −2 to 1, every tick. The criterion is
 regular on this family. Outside it, 0101 and 0011 give the very same
 installed row despite having different marked outcomes.
 
+[Spacing the blocks farther apart](../COMPASS_QUEUE_FLARE_CUT.md)
+makes the head contact part of the detector. Through the first mark,
+the four cells at 7 through 10 read `1101` on misses and `1100` on
+success. The first `1100` occurs exactly on the successful trial, even
+when tested continuously. On a silent input each trial can still be
+made to fire by changing just site 10 in a separate run.
+
+[Strike](../FORWARD_LOOM_STRIKE.md) addresses the nonregular condition
+`m + b ≠ n + 1`. When changing b can change the decision, a single
+length-dependent appointment reaches the actual first marked head
+on the positive run. A one-site edit there prevents the alarm.
+Outside those two diagonals the comparison fires independently
+of the head. The alarm alone would hide this distinction.
+
 [Ribbon](../COMPASS_BELL_CREST_RIBBON.md) separates those inputs with
 a new two-pass encoder for every tape of this one table. At every
 live phase-one comparison, site 17 holds the head bit. Its four
@@ -406,8 +420,8 @@ a four-rule queue empties or grows forever.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=154).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=156)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=168).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=170)
 would settle the question. These are our current priorities, based on
 which parts of a proof already work together in a single run. Each
 link in the first column opens the Lean results for that approach.
