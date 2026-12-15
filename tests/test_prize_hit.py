@@ -61,6 +61,14 @@ class PrizeHit(unittest.TestCase):
             self.assertEqual(int(result["first_survivor"]), min(survivors))
             self.assertNotIn("max_hit", result)
 
+    def test_large_witnesses(self):
+        for width, z, expected in ((39, 407824708417, 109), (42, 2789429815573, 123)):
+            self.assertLess(z, 1 << width)
+            for _ in range(expected):
+                self.assertNotEqual(z % 4, 0)
+                z = advance(z)
+            self.assertEqual(z % 4, 0)
+
     def test_limits(self):
         for bits, ticks in ((0, 30), (64, 126), (12, 10), (20, 127), ("1x", 10)):
             proc = subprocess.run([self.program, "--bits", str(bits), "--ticks", str(ticks)],

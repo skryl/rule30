@@ -16,7 +16,9 @@ open Boundary
 /-- Parity of the autonomous left integer at tick t. -/
 def head (z t : Nat) := (orbit z t).testBit 0
 
-private theorem wedge {x y n : Nat}
+/-- Agreement below input index n makes the equality of any diagonal-n
+bit equivalent to the equality of the input bit at n. -/
+theorem wedge {x y n : Nat}
     (same : ∀ j < n, x.testBit j = y.testBit j)
     (t j : Nat) (le : t+j ≤ n) :
     (orbit x t).testBit j = (orbit y t).testBit j ↔
