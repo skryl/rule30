@@ -313,10 +313,7 @@ function circuitTabs(selected) {
   select.value=selected;
   select.onchange=()=>go(navTo("circuits",{demo:select.value}));
   $(".intro",main).after(links,choose);
-  const jump=catalog(main,experiments);
-  links.lastElementChild.append(jump);
-  const shortcut=jump.cloneNode(true);shortcut.onclick=jump.onclick;
-  choose.after(shortcut);
+  $(".intro .actions",main).prepend(catalog(main,experiments));
 }
 async function table(name) {
   const response=await fetch(new URL("./"+name+".json",import.meta.url));

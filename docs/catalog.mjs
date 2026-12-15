@@ -1,4 +1,5 @@
 import {growthRevision} from "./growth-notes.mjs";
+import {icon} from "./player.mjs";
 // Use the same group definitions for direct links and the simulator menus.
 import {groups,newGroups} from "./clock-view.mjs";
 import {storage} from "./storage-engine.mjs";
@@ -78,7 +79,9 @@ export function catalog(main,experiments){
   };
   field.oninput=search;
   const jump=document.createElement("button");
-  jump.className="index-jump";jump.textContent="All circuits ↓";
+  jump.type="button";
+  jump.className="solid index-jump";
+  jump.innerHTML=`${icon("grid",17)}All circuits <span>${count}</span>`;
   jump.setAttribute("aria-controls",directory.id);
   jump.onclick=()=>{directory.scrollIntoView({block:"start"});field.focus({preventScroll:true});};
   return jump;
