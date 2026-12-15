@@ -569,3 +569,5 @@ import Rule30.CompassBellApertureSevenSocket
 import Rule30.ForwardLoomRelayProbeProtocol
 import Rule30.WatchHeadCanalTripleEarly
 import Rule30.HiddenTileCurtainPreview
+import Rule30.CompassBellCrestClimbSeparate
+import Rule30.CompassQueueFlareThreeExamples
