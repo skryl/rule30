@@ -87,6 +87,11 @@ m and n. A mismatch reports upon comparison. On a tie a generated
 bit decides. The construction calculates the contact time from the
 structured input. Finding it autonomously is still open.
 
+[Queue Edge](../WATCH_HEAD_CANAL_EDGE.md) places the inspected
+head inside the detector itself after arbitrarily many earlier
+commands with nonempty writes. Only one input cell changes.
+The shared installation still selects an inspection time.
+
 ## Distance, collision and closure
 
 On [Bell's period-fifteen background](../COMPASS_BELL_SEVEN_EDGE.md)
@@ -111,6 +116,13 @@ a true output 55 ticks later and stays silent forever on false.
 Only three operand pairs occur in ordinary runs, giving eight distinct
 predicates of the original inputs. A separate intervention tests every
 entry in the gate. The receiver still reads at a time fixed by distance.
+
+[Adjacent Bell operands](../COMPASS_BELL_SEVEN_DUET.md)
+preserve all four pairs, allowing all sixteen functions of the
+original two bits. The selector still has a prepared timing strip.
+The [two-defect comparison](../WATCH_HEAD_CANAL_COMPARE.md) drops
+that strip for three predicates on arbitrary natural numbers.
+The two input positions are independent. The receiver has no deadline.
 
 ## Decidable tables with no finite-state test on raw inputs
 

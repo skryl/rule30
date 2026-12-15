@@ -41,6 +41,16 @@ instruction. An empty queue is silent.
 See the [circuit directory](guide/circuits.md) for travelling signals,
 timing guards and the other experiments.
 
+## Can two changed cells compare numbers?
+
+[Yes, on one fixed repeating background](WATCH_HEAD_CANAL_COMPARE.md).
+Move one defect by 533 sites per unit of m and the other by 533 sites
+per unit of n. Their offsets choose equality, inequality or greater-than.
+Sites 0 and 1 first show `01` exactly on true comparisons. A false
+result stays silent forever. The detector has no clock input or
+closing time. Applying this to the [Rise program](COMPASS_BELL_CREST_RISE.md)
+uses the two counts of input steps and loses their order.
+
 ## How much can the machine recognize?
 
 * **Queue.** [Three independent inputs](WATCH_HEAD_CANAL_TRIPLE.md)

@@ -581,3 +581,6 @@ import Rule30.CompassBellCrestClimbFrame
 import Rule30.WatchHeadCanalCompareTest
 import Rule30.ForwardLoomDuelChronology
 import Rule30.HiddenTileSweepPacket
+import Rule30.WatchHeadCanalCompareRise
+import Rule30.WatchHeadCanalEdgeWrites
+import Rule30.CompassBellApertureSevenDuetCircuit
