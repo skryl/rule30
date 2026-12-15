@@ -5292,6 +5292,125 @@ audit_batch {
 #print axioms TagRelay.Loop.Ready.first
 #print axioms TagRelay.Loop.experiment
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.view
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.View.mid
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.View.steady
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.View.guard
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.View.drop
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.View.pass
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.View.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.View.complete
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.Packets.view
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.Packets.replace
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.clock
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.detects
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.ordinary
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.exhausted
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Gate.stable
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Track.letters
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Track.readback
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.built
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.bound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.received
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.commonLower
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.heads
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.stops
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.fifo
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.halts
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.generated
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.both
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.unchanged
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.altered
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.editEvents
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.editStops
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Column.view
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Column.changedView
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Column.events
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Column.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Serial.Column.afterEdit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.pending
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Pending.fifo
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Pending.causal
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.staged.send
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Ready.swap_changed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Ready.changed_report
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Cycle.compiled
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Cycle.correct
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Cycle.trace
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Cycle.report
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Example.emitted
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Example.quiet
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Example.triggered
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Example.suppressed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Radix.Fifo.Example.header
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drain.packet
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drain.exhaustion
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drain.correct
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drain.Raw.correct
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drain.Raw.byStep
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drain.Raw.timed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drain.Raw.single
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drain.Raw.generated
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drain.Raw.causal
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drain.Raw.indefinite
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.positiveView
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.negativeView
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.matched
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.lowerBound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.PeriodTest.Pulse.tight
+}
+
+audit_batch {
+#print axioms CyclicBank.returnRow
+#print axioms CyclicBank.writes
+#print axioms CyclicBank.splice
+#print axioms CyclicBank.pairKeep
+#print axioms CyclicBank.intervene
+#print axioms CyclicBank.reread
+#print axioms CyclicBank.branch
+#print axioms CyclicBank.channels
+#print axioms CyclicBank.reprocess
+#print axioms CyclicBank.rounds
+#print axioms CyclicBank.arbitrary
+#print axioms CyclicBank.marked.correct
+#print axioms CyclicBank.marked.temporal
+#print axioms CyclicBank.marked.reroute
+#print axioms CyclicBank.marked.intervention
+#print axioms CyclicBank.obstruction
+#print axioms CyclicBank.noDetector
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.encoded
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.uniform
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.one_input
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.joined
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.At.head
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.At.advance
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.simulation
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.timeline
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.exact_time
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.result
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.short
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.late
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.busy
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.earliest
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Loaded.write
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Loaded.follow
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Waiting.override
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.singleton
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.laps
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Block.terminal
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.insert
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

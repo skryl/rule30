@@ -361,6 +361,12 @@ import Rule30.DoubleTapePentRadixIntakeAlarm
 import Rule30.DoubleRelayPortChoice
 import Rule30.DoubleRelayPortColumnEdit
 import Rule30.TagRelayLoopAlarm
+import Rule30.DoubleRelaySerialColumn
+import Rule30.DoubleTapePentRadixFifoExample
+import Rule30.CompassQueueFlareDrainRawEdit
+import Rule30.DoubleTapePentPulseDelay
+import Rule30.CyclicBankResult
+import Rule30.CompassGrowthCounterRacePairTagResult
 -- End noncyclic research
 
 import Rule30.Cascade
