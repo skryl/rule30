@@ -103,3 +103,28 @@ The balanced 1010 remains silent. The [tests](tests/test_compass_bell_reflect.py
 compare the source interpreter against all 4,368 records of up to
 three blocks and all 2,047 walks through length ten. They also
 compare the scalar Python and automatic Rule 30 runners.
+
+## A packet encoding without either count
+
+A [second construction](Rule30/CompassBellReflectTiles.lean) uses
+the [stationary population test](HIDDEN_TILE_BALANCE.md). For a walk,
+use the step bits directly. For the full grammar, use the one-bit
+routing pass described above. Prepare the XOR of every ordered pair
+of these bits. Each XOR selects a fixed 8,280-cell packet. Neither
+count is needed. Writing all pairs costs quadratic space.
+
+If the two populations are m and n, exactly 2mn packets represent
+a one. That is strictly less than half of (m+n)² precisely when
+m differs from n. The physical detector looks for `0010101101010`
+at sites −12 through 0 on every tick. Its decision agrees with the
+two-site version. One implementation stores two amounts, the other
+spends space on pairwise comparisons.
+
+~~~sh
+make hidden_tile_pin orbit_fast
+python3 compass_bell_reflect.py 10 --packets
+python3 compass_bell_reflect.py 000101 --literal --packets
+~~~
+
+The installer computes the XORs. The detector performs the population
+test. Neither construction selects a command time for an observer.

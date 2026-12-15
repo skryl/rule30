@@ -129,13 +129,33 @@ def replay(word, backend="auto", *, compact=False):
     return Trace(engine, (m, n), waves, mark, first, through)
 
 
+def packets(bits, backend="auto", *, literal=False):
+    """Use one fixed packet per ordered pair, with no precomputed lengths."""
+    from hidden_tile_balance import replay as test_packets
+
+    word = bits if literal else walk(bits)
+    signs = route(word) if literal else bits
+    engine, result = test_packets(signs, backend=backend, unequal=True)
+    mark, _ = source(word)
+    if (mark is None) != (not result.hits):
+        raise AssertionError((word, mark, result))
+    return engine, mark, result
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("bits", help="walk steps, 1 for +1 and 0 for -1")
     parser.add_argument("--literal", action="store_true", help="use the raw tag tape instead")
-    parser.add_argument("--compact", action="store_true", help="drop common time padding")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--packets", action="store_true", help="use the quadratic packet encoder")
+    mode.add_argument("--compact", action="store_true", help="drop common time padding")
     parser.add_argument("--backend", choices=("auto", "python", "scalar", "avx2", "avx512"), default="auto")
     args = parser.parse_args()
+    if args.packets:
+        engine, mark, result = packets(args.bits, args.backend, literal=args.literal)
+        print("mark", mark)
+        print(engine, result)
+        return
     tape = args.bits if args.literal else walk(args.bits)
     trace = replay(tape, args.backend, compact=args.compact)
     print("tag input", tape)

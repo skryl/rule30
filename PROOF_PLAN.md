@@ -13,6 +13,15 @@ Lean results.
 | [Bell](COMPASS_BELL.md), the extended Ring | Any table and input in the finite patch. At each genuine launch, adjacent bits feed a one-tick gate for the marked event. The output row encodes the whole program, phase and tape. | Suppress spurious pulses at other times. Even an empty input can produce the same signal. |
 | [Queue](COMPASS_QUEUE.md) | Any table and input in the finite patch. A [modified layout](COMPASS_QUEUE_STATION.md) sends a generated symbol to an exact stationary alarm. The [011 program](COMPASS_QUEUE_MASK.md) has a stationary alarm for every finite input. | Replace the prepared contact time with a trigger valid for arbitrarily late events on a universal source. |
 
+**A nonregular table on all inputs.** [The sparse 14-phase
+program](SPARSE_TAG.md) has a stationary 13-site pattern for every
+finite binary tape. A finite automaton reading the source tape
+cannot recognize its marked inputs. Its installer extracts sign
+lists and lays out all pairwise XORs within each list. Rule 30
+makes the population comparison. This table is decidable. We still
+need a mechanism that works when the tests themselves depend on
+an unbounded history of earlier results.
+
 **How close is the reader?** On Queue, a [fixed scan with one external
 counter](ONE_COUNTER.md) recognizes any marked table on all inputs.
 It processes the physical rows in order without steering. Each row
@@ -50,6 +59,21 @@ mount contains a sample. The unguarded receiver also reports at
 tick 1,296 on an unmarked one-bit input. A cutoff fixes three short
 cases. The next goal is to qualify samples from the command itself
 and preserve the renewal for an unknown number of commands.
+
+**Transmission without a time limit.** [Canal](WATCH_HEAD_CANAL.md)
+sends a generated Queue write through any number n of identical
+relays. The pair at sites 0 and 1 first reads 01 at tick 1,142+129n.
+The empty tape, 0 and a separate orbit with one generated cell
+changed all stay silent forever. The transmitter still handles
+only the empty and one-bit tapes. Increase the number of commands
+before the mark while keeping the relays independent of the sender.
+
+[Stream](WATCH_HEAD_CANAL_STREAM.md) lets the queue complete
+arbitrarily many writes while this packet travels. The first mark
+is still on command one. [Two interventions](WATCH_HEAD_CANAL_GATE.md)
+can recreate the sender's local 01 at the right instant while
+the next station stays silent forever. A pair alone does not
+certify a transmitted packet.
 
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
@@ -119,6 +143,18 @@ arbitrary sequences of data and separators. Its signed rank halves
 at each successful return. A two-cell detector handles the resulting
 nonregular language with two lengths prepared before the run.
 Different queues can still have the same pair of lengths.
+[A second layout](HIDDEN_TILE_BALANCE.md) prepares no counts. Each
+of the quadratically many position pairs selects a fixed packet
+using the XOR of two signs. Rule 30 performs the population test.
+
+[Five-state programs](COMPASS_BELL_FIVE.md) implement any finite
+Boolean formula with a stationary alarm, using a register and a
+controller prepared for all occurrences. All 3,125 functions from
+the five states to themselves now have scripts of equal size.
+An [alternative layout](COMPASS_BELL_FIVE_WIRE.md) only uses
+constants and copies of one input bit or its complement at each
+site. Its controller grows exponentially in the instruction count.
+Find a way to generate the next instruction on demand from the state of the queue.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -150,6 +186,12 @@ later. Each other pair restores the entrance in one tick. This
 intervention tests the receiver. Connecting the two inputs to a
 live command with no prepared alignment is still open.
 
+A [direct Queue driver](COMPASS_QUEUE_FLARE_NOR.md) supplies
+the two NOR inputs after a promotion. For this four-phase program
+a report implies a genuine mark on every tape. The converse fails
+on 01. A second construction recognizes longer tapes after a
+prefix prepared from their length and two input bits.
+
 [Valve](FORWARD_LOOM_VALVE.md) adds a physical closing signal to
 the original Relay. Two stationary alarms agree, 26 ticks apart.
 The receiver can miss repeatedly while retaining the updated state.
@@ -162,6 +204,11 @@ can reject a five-sample pulse and accept its next occurrence.
 The two outcomes occur on one orbit, three rounds apart. The update
 rule holds under arbitrary continuations. A source still has to
 supply the right pulses on every round.
+
+[Memory](FORWARD_LOOM_MEMORY.md) follows a promoted head through
+a second write to a physical memory cell. A detector 300 ticks
+later can be suppressed by changing that cell alone. This still
+uses a cutoff set from the source length.
 
 **A local Bell signal.** [Station](COMPASS_BELL_CREST_STATION.md)
 distinguishes two inputs with one varying site. A generated mark
@@ -194,6 +241,15 @@ an infinite family of tables. On silent runs a repeated triple can
 grow by any fixed number of copies every three commands. One changed
 input bit can lead to an arbitrarily late generated mark. The growth
 is repetitive. Seek independent data in the returning symbols.
+
+[Phase-aligned tables](COMPASS_BELL_CREST_ALIGNED.md) allow any
+number of rules, any marked phase and every finite input. The
+unmarked rules must append whole multiples of the period. A finite
+graph then bounds the first reporting generation. That reasoning
+breaks down when past writes decide future phase alignment.
+A [chain of aligned rules](COMPASS_BELL_CREST_CHAIN.md) takes
+exponentially many commands to its first mark, or doubles the tape
+forever. The length of the chain is fixed by the program.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly

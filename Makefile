@@ -5,7 +5,7 @@ PYTHON ?= python3
 
 .PHONY: all test proofs check sweep bench replay watch-replay
 
-all: duet_search scanner_search composition_search transfer_search bank_search address_search coupled_search programmable_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast queue_synth feedback_fast fast pass_fast exterior silence wire_fast clock_fast tide_seed
+all: duet_search scanner_search composition_search transfer_search bank_search address_search coupled_search programmable_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast queue_synth feedback_fast fast pass_fast exterior silence wire_fast clock_fast tide_seed hidden_tile_pin
 
 scanner_search composition_search transfer_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast fast pass_fast silence wire_fast clock_fast feedback_fast queue_synth: %: %.cpp simd.hpp
 	$(CXX) $(CXXFLAGS) $(OPENMP) $< -o $@
@@ -17,7 +17,7 @@ bank_search address_search coupled_search: program_cycles.hpp
 duet_search bank_search address_search coupled_search programmable_search: %: %.cpp
 	$(CXX) $(CXXFLAGS) -std=c++20 -march=native $< -o $@
 
-tide_seed: tide_seed.cpp
+tide_seed hidden_tile_pin: %: %.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 exterior: exterior.cpp
