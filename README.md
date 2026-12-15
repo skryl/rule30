@@ -132,6 +132,10 @@ background can still depend on the input.
 between fixed periodic backgrounds. Five readings of one column
 distinguish an onset from the transition into the final periodic
 region. The number of extra turns is chosen at initialization.
+[Trill](TEMPO_FIELD_CARRY_TRILL.md) follows the final marker on
+the same orbit. A moving reader keeps tracking generated pairs
+indefinitely. This reader follows the periodic suffix and does
+not reconstruct a growing tape.
 
 We also [classified all 1,024 ten-bit prefixes](QUICK_STOP_FREE_MAP.md)
 at the site-3 receiver. Exactly one forces permanent waiting, 462
@@ -147,6 +151,9 @@ The setup chooses the delay. [Arbitrary delays are possible exactly
 when a single initial bit arbitrarily far away can determine whether
 the clock ever breaks](QUICK_STOP_FREE_BOUNDARY.md). This equivalence
 leaves both questions open.
+[An equivalent backward search](QUICK_STOP_FREE_PAST.md) asks
+for one break with an infinite ready past. There are two
+possible final operands, 39 and 125.
 
 **[A generated child controls the next writer](HIDDEN_TILE_TWIG.md).**
 Every 23,509 ticks a Boolean function combines the last two
@@ -163,6 +170,13 @@ shared by all four starting states. The clocked readout gives
 finite-state feedback. A general tag halt still has to reach a
 local alarm.
 
+**[Read each generated bit at one physical site](HIDDEN_TILE_IVY_ALARM.md).**
+Shift the whole register so the observer sits at site zero.
+The same vertical word identifies every occupied child without
+knowing the turn number. The word spans 42,165 ticks. Under XOR
+changing an occupied writer or child changes infinitely many
+later reports. Each round still starts a singleton.
+
 **[Distinguish a real marked command from an identical decoy](FORWARD_LOOM_SIEVE.md).**
 On a 24-slot table the mark can follow arbitrarily many full
 division passes. An identical payload between commands can be
@@ -173,6 +187,12 @@ arrival times to the same transfer site and tick at each length.
 [Anchor](FORWARD_LOOM_ANCHOR.md) fixes both preparation durations
 per length. The candidate command index and the prepared arrival
 path still depend on this program.
+
+**[Change the first marked command at the same input length](WATCH_HEAD_CANAL_BARS.md).**
+Each active flag causes two extra writes that the next generation
+reads. With b flags there are b+1 possible first marked command
+indices and 2ᵇ different first missing pulses at the site-2 clock.
+The preparation still aligns a particular contact.
 
 **[Compare two populations at site zero](FORWARD_LOOM_MIRROR.md).**
 With two equal-length bit fields, the initializer copies individual
@@ -188,6 +208,9 @@ oscillator. The command limit now depends only on the input length.
 A separate Boolean circuit in Rule 30 filters false empty readings.
 The installer still targets one contact and uses the parity of the
 input suffix.
+[Relay](COMPASS_BELL_SEVEN_SOUND_RELAY.md) feeds a generated
+mark through arbitrarily many literal parity controls on another
+period-13 installation.
 
 **[Break a clock permanently](https://rule30.computer/#circuits?demo=growth&mode=qstop&t=1009).**
 A different [six-slot program](QUICK_STOP.md) copies its flags before

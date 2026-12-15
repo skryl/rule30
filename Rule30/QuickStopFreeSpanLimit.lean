@@ -43,7 +43,12 @@ theorem Boundary.every (b : Boundary x) : Unlimited := by
   obtain ⟨y,j,l,f,_⟩ := b.rich 0 k
   exact ⟨_,f.advance l⟩
 
-theorem equivalent : Unlimited ↔ ∃x,Boundary x :=
-  ⟨fun h => ⟨_,boundary_of_rich (richness h)⟩,fun ⟨_,b⟩ => b.every⟩
+theorem equivalent : Unlimited ↔ ∃x,Boundary x := by
+  refine ⟨fun h => ?_,fun ⟨_,b⟩ => b.every⟩
+  have a : Rich master 0 := by
+    intro m
+    obtain ⟨y,p⟩ := h m
+    exact ⟨_,_,Nat.le_refl _,p,common last.1 p.1⟩
+  exact ⟨_,boundary_of_rich (richness a)⟩
 
 end Rule30.Quick.Stop.Free.Port.Span

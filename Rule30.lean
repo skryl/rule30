@@ -1165,3 +1165,9 @@ import Rule30.ForwardLoomTollResult
 import Rule30.HiddenTileIvyPeriod
 import Rule30.QuickStopFreeSpanFinite
 import Rule30.ForwardLoomAnchorResult
+import Rule30.HiddenTileIvyAlarm
+import Rule30.HiddenTileIvyClock
+import Rule30.QuickStopFreeSpanExit
+import Rule30.WatchHeadCanalBarsDecode
+import Rule30.CompassBellCrestTempoFieldCarryTrillGrowth
+import Rule30.CompassBellApertureSevenSoundRelayEarly
