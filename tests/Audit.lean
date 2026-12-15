@@ -2007,6 +2007,56 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Socket.Generator.program
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Receiver.Socket.Generator.epochs
 }
+
+audit_batch {
+#print axioms Two.Reach.Fast.Sparse.cap
+#print axioms Two.Reach.Fast.Sparse.gap
+#print axioms Two.Reach.Fast.Sparse.fixed_cut
+#print axioms Two.Reach.Fast.Sparse.after_cut
+#print axioms Two.Reach.Fast.Sparse.check_iff
+#print axioms Two.Reach.Fast.Sparse.exterior
+#print axioms Two.Reach.Fast.Sparse.encoded_check
+#print axioms Two.Column.edge
+#print axioms Two.Column.west
+#print axioms Two.Column.segment
+#print axioms Two.Column.trace
+#print axioms Two.Column.eventually_high
+#print axioms Two.Column.fires
+#print axioms Two.Column.recognize
+#print axioms Two.Column.sync
+#print axioms Two.Column.testAt
+#print axioms Two.Column.allTicks
+#print axioms Two.Column.finitely_active
+#print axioms Two.RelayDigit.realizes
+#print axioms Two.RelayDigit.oneSite
+#print axioms Two.RelayDigit.exact
+#print axioms Two.RelayDigit.round
+#print axioms Two.RelayDigit.update
+#print axioms Two.RelayDigit.pulse
+#print axioms Two.RelayDigit.classification
+#print axioms Two.RelayDigit.redirected
+#print axioms Two.RelayDigit.initialPair
+#print axioms Two.RelayDigit.Dual.amounts
+#print axioms Two.RelayDigit.Dual.sameDate
+#print axioms Two.RelayDigit.Dual.next
+#print axioms Two.RelayDigit.Dual.later
+#print axioms Two.RelayDigit.Dual.outcome
+#print axioms Two.RelayDigit.reverse
+#print axioms Two.Feedback.Five.Mux.advance
+#print axioms Two.Feedback.Five.Mux.strobe
+#print axioms Two.Feedback.Five.Mux.writes
+#print axioms Two.Feedback.Five.Mux.consume
+#print axioms Two.Feedback.Five.Mux.pulse
+#print axioms Two.Feedback.Five.Mux.alarm
+#print axioms Two.Feedback.Five.Mux.edited
+#print axioms Two.Feedback.Five.Mux.changed
+#print axioms Two.Feedback.Five.Mux.contrast
+#print axioms Two.Feedback.Five.Mux.opportunities
+#print axioms Two.Feedback.Five.Mux.preserved
+#print axioms Two.Feedback.Five.Mux.respond
+#print axioms Two.Feedback.Five.Mux.pair_orbits
+#print axioms Two.Feedback.Five.Mux.retained
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

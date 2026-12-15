@@ -57,6 +57,31 @@ the proof only. [The related permutation construction](TWO_REACH_DWELL.md)
 uses a common command schedule for all dimensions and illustrates
 why obtaining an effective radius is a separate problem.
 
+## Why finding the seam would decide halting
+
+[The finite cutoff argument](Rule30/TwoReachSparseCut.lean) starts
+at a supplied radius r, interpreted as a stage index. From stage a,
+jump to a + 939 + 211N where N is the number of turns in the first a
+stages. Among the first P+1 such intervals one must be empty. Across
+that gap the finite prefix followed by rotations stays unchanged.
+The longer prefix fixes enough initial cells to cover both r and the
+whole inverse influence of the shorter one. The exact infinite-run
+row therefore equals the shorter prefix followed by rotations.
+
+[after_cut, check_iff and encoded_check](Rule30/TwoReachSparseBound.lean)
+show that the rotation continuation can never produce a further hit.
+This gives a terminating Boolean decision procedure given r. In fact
+**any** Encoding producing this same row would suffice. Beyond both
+seams, its left period agrees with the rotation background. Translate
+an arbitrary site beyond its seam and the 873-cell transient by a
+common multiple of the two periods to prove agreement all the way
+back to that site. This supplies the required r even if the encoder
+uses a different period or phase.
+
+Thus an effective finite encoder for these precise rows on arbitrary
+programs would decide two-counter halting. The Lean theorem is this
+reduction. It does not assert impossibility for another implementation.
+
 ## The detector and the physical time bound
 
 The word occupies the last four command bits and all eight packet

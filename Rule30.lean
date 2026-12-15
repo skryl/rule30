@@ -144,6 +144,10 @@ import Rule30.TwoReachDwellBound
 import Rule30.TwoReachSparseAlarm
 import Rule30.TwoSixValveGridHeader
 import Rule30.DoubleTapeSocketEpoch
+import Rule30.TwoReachSparseBound
+import Rule30.TwoColumnTrial
+import Rule30.DoubleRelayDigit
+import Rule30.TwoFiveMuxSocket
 -- End noncyclic research
 
 import Rule30.Cascade

@@ -759,6 +759,29 @@ if lean.stdout.splitlines() != rows:
     raise AssertionError("periodic-tail commands or stage ticks disagree")
 print("Lean and Python agree on the once-only detector programs and all 24 stage boundaries")
 
+# Compare every installed bit of both complete fixed-tail rows.
+import two_column as station
+column_source = r"""
+import Rule30.TwoColumnTrial
+open Rule30 Rule30.Two.Column
+def line (b : Bool) :=
+  let u := fun k : Nat => Trial.mk (k != 1) true true b true
+  let data := Stream.encode.data (bits (wire u) 39)
+  String.join (data.map fun x => if x then "1" else "0")
+#eval IO.println (String.intercalate "\n" ([false,true].map line))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=column_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+rows = []
+for bit in (False, True):
+    trials = (station.Trial(i != 1, True, True, bit, True) for i in range(3))
+    rows.append(station.prescribe(station.wire(trials)).data)
+if lean.stdout.splitlines() != rows:
+    raise AssertionError("stationary time-column compiler disagreement")
+print("Lean and Python agree on all 314 installed stationary detector input bits")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""
