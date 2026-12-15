@@ -65,6 +65,22 @@ fixed entrance as a detector of undecidable halting. Unbounded
 delays alone would still leave the problem of attaching a running
 tag computation to it.
 
+## An equivalent test using only finite inputs
+
+For every distance, can we find **one date** when a single cell
+beyond that distance decides whether the report occurs on that
+tick? It suffices to test pairs of words of length 11k+5 for
+tick 32+11k. The answers on both sides must hold for every choice
+of the remaining eastern tail. Silence at the chosen date still
+allows a report on another date.
+
+[finite_iff](Rule30/QuickStopFreeSpanFinite.lean) proves this is
+also equivalent to unlimited delay. At each date the light cone
+gives a finite Boolean function. If two initial words disagree
+on the answer, changing their differing bits one at a time must
+cross an edge with different answers. Theorem `concrete` checks
+the case of site 2,522 and tick 11,098.
+
 ```sh
-lake build Rule30.QuickStopFreeSpanDistance
+lake build Rule30.QuickStopFreeSpanFinite
 ```

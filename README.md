@@ -53,6 +53,13 @@ to select one of [67 first-break times](QUICK_STOP_CHORD.md) by changing
 one starting cell. What remains is to make an arbitrary tag program
 drive the receiver when it halts.
 
+**[Choose any of 1,007 delays](https://rule30.computer/#circuits?demo=growth&mode=qchord&word=500&t=5505).**
+The slider can change several starting cells. With 500 misses,
+the gold column at site 20 first shows `11100` at tick 5,505.
+[Advance 27 ticks](https://rule30.computer/#circuits?demo=growth&mode=qchord&word=500&t=5532)
+to see the purple column at site 3 complete `11101`. Neither
+column regains its eleven-tick rhythm.
+
 **[Try a second visit](https://rule30.computer/#circuits?demo=growth&mode=qfour&t=204).**
 On `01`, the first test misses. A write at tick 4 supplies a new
 head at tick 204. Site 3 breaks at tick 1,616. On
@@ -146,7 +153,15 @@ Every 23,509 ticks a Boolean function combines the last two
 physical results. XOR repeats 110 indefinitely with periodic tails.
 In a version with a prepared ending, changing any one occupied
 child or its writer prevents the eventual site-zero alarm.
-The infinite version still reads along a moving path.
+The Twig repetition itself travels west.
+
+**[Return two bits to the same sites](HIDDEN_TILE_IVY.md).**
+Ivy brings the register back to sites 4 and 7 every 194,945
+ticks. Each instruction can implement any of the 256 maps on
+two bits. Each ultimately periodic program has fixed backgrounds
+shared by all four starting states. The clocked readout gives
+finite-state feedback. A general tag halt still has to reach a
+local alarm.
 
 **[Distinguish a real marked command from an identical decoy](FORWARD_LOOM_SIEVE.md).**
 On a 24-slot table the mark can follow arbitrarily many full
@@ -155,7 +170,9 @@ misleading. A separate physical comparison of the two bit fields
 guards the clock. The installation still prepares a candidate time.
 [Toll](FORWARD_LOOM_TOLL.md) routes exponentially many different
 arrival times to the same transfer site and tick at each length.
-The earlier encounter still depends on the input.
+[Anchor](FORWARD_LOOM_ANCHOR.md) fixes both preparation durations
+per length. The candidate command index and the prepared arrival
+path still depend on this program.
 
 **[Compare two populations at site zero](FORWARD_LOOM_MIRROR.md).**
 With two equal-length bit fields, the initializer copies individual

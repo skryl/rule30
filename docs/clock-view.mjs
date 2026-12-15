@@ -383,6 +383,18 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     const s=player.sim;
     player.seek(s.events[s.index(player.tick)+1]?.tick??0);
   };
+  $("#c-live").oninput=e=>{
+    if(e.target.id!=="span-misses")return;
+    const n=Number(e.target.value);
+    e.target.style.setProperty("--pct",100*n/1006+"%");
+    $("#c-live").querySelector("[data-span-output]").textContent=n+" · first break at "+(11*n+32);
+  };
+  $("#c-live").onchange=e=>{
+    if(e.target.id!=="span-misses")return;
+    const word=e.target.value;
+    load({mode:"qchord",word},11*Number(word)+32);
+    $("#c-live").querySelector("#span-misses")?.focus({preventScroll:true});
+  };
   $("#c-live").onclick=e=>{
     const toggle=e.target.closest("[data-goal]");
     if(toggle){
@@ -399,7 +411,8 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       if(!$("#c-error").textContent){
         player.seek(player.sim.comparison);
         history.replaceState(null,"",link());
-        $("#c-live").querySelector('[data-board="'+word+'"]')?.focus({preventScroll:true});
+        const chart=$("#c-live");
+        (chart.querySelector('[data-board="'+word+'"]')??chart.querySelector("#span-misses"))?.focus({preventScroll:true});
       }
       return;
     }

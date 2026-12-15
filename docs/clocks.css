@@ -410,6 +410,21 @@
 .choice-chart .row button{font-size:13px;min-height:32px;padding:3px 10px}
 .choice-chart .row button[aria-pressed=true]{background:var(--accent);color:#16251a}
 .choice-chart small{display:block;margin-top:6px}
+.span-chart input[type=range]{display:block;width:100%;margin:4px 0;accent-color:var(--accent);min-height:34px}
+.span-chart label{font:inherit;display:block;margin:0;color:var(--muted)}
+.span-chart output{font:inherit;color:var(--accent)}
+.choice-chart .row button[data-board]:not([aria-pressed=true]),.span-chart button[data-pass]{
+  border:1px solid #3b555e;border-radius:6px;background:var(--bg)}
+.span-chart button[data-pass]:hover,.choice-chart .row button[data-board]:not([aria-pressed=true]):hover{
+  border-color:var(--aqua);color:var(--text)}
+@media(max-width:540px){
+  .span-chart .row:last-of-type{display:grid;grid-template-columns:1fr 1fr}
+  .span-chart .row:last-of-type button{padding:4px;font-size:12px}
+}
+.span-chart .row+.row{margin-top:10px}
+.advance-signal{grid-column:1/-1;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:10px;min-width:0;font:13px/1.5 var(--mono)}
+.advance-signal code{font:700 16px var(--mono);letter-spacing:.14em;color:#ffda83}
 .choice-bars{display:flex;height:96px;border-bottom:1px solid #568080;margin:8px 0;gap:1px}
 .choice-bars button{
   position:relative;flex:1 1 0;padding:0;min-width:0;height:100%;

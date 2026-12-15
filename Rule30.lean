@@ -1162,3 +1162,6 @@ import Rule30.QuickStopFreeTwentyResult
 import Rule30.CompassBellCrestTempoFieldCarryCodaEdit
 import Rule30.CompassBellApertureSevenSoundCensusFamily
 import Rule30.ForwardLoomTollResult
+import Rule30.HiddenTileIvyPeriod
+import Rule30.QuickStopFreeSpanFinite
+import Rule30.ForwardLoomAnchorResult

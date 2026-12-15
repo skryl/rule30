@@ -137,6 +137,11 @@ def expected(mode, word, state):
             return install(SEED)
         return encode(word)
     if mode == "qchord":
+        if word.isdigit():
+            from quick_stop_free import encode
+            from quick_stop_free_span import compile_many
+            _, data = next(compile_many([int(word)]))
+            return encode(data)
         from quick_stop_chord import board, install
         n, i = word.split("/")
         return install(board(int(n)).initial(None if i == "-" else int(i)))

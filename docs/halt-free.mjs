@@ -33,10 +33,24 @@ function listen(sim){
   return {first,broken,bits,site:3,pattern:"11101"};
 }
 
+// Preparation only. Sample the same positive board after some of its
+// misses. Only the warning cone is needed to restart from tick zero.
+let source;
+function restart(misses){
+  if(misses>1006)throw Error("Choose 0 through 1006 misses before the successful trial.");
+  const {plain,sites}=choices[67],start=11*(1006-misses),width=11*misses+5;
+  source??=packedOrbit(seedOf(plain^(1n<<BigInt(sites[66]-1))),11066,21,11091);
+  const data=source.read(start,21,width),neutral=little(0x1aaa5a8en,35);
+  const body=(neutral.slice(0,20)+data+neutral.slice(20+width)).padEnd(35+width,"0");
+  const seed=row(west+body,-4,tail);
+  return {seed,end:width+117,span:{misses,start,width},expected:width+27};
+}
+
 function setup({mode,word}){
   if(mode==="qchord"){
+    if(/^\d{1,4}$/.test(word))return restart(+word);
     const m=/^(63|67)\/(-|\d{1,2})$/.exec(word);
-    if(!m)throw Error("Use 63 or 67, a slash, then a choice number or − for the reference.");
+    if(!m)throw Error("Enter 0–1006 misses, a board choice like 67/4 or a reference like 63/-.");
     const size=+m[1],board=choices[size],i=m[2]==="-"?-1:+m[2];
     if(i>=size)throw Error("Choose 0 through "+(size-1)+" on this board.");
     const site=board.sites[i],x=i<0?board.plain:board.plain^(1n<<BigInt(site-1));
@@ -69,10 +83,35 @@ function portReads(sim,edit){
   return {reads,arrival};
 }
 
+// Site 20 has its own period and two possible warning words. This listener
+// uses neither the trial count nor the eventual reading at site 3.
+function warning(sim){
+  const bits=new Uint8Array(sim.end+1);
+  let mask=0,first=null,forecast=null,word=null,last=-1;
+  for(let t=0;t<=sim.end;t++){
+    bits[t]=sim.cell(t,20);
+    mask=(mask*2+bits[t])&31;
+    if(first===null&&t>=4&&(mask===28||mask===13)){
+      first=t;
+      forecast=t+(bits[t]?35:27);
+      word=mask.toString(2).padStart(5,"0");
+    }
+    if(first===null)check(bits[t]===((0x66f>>(t%11))&1));
+    if(t>=11&&bits[t]!==bits[t-11])last=t;
+    if(first!==null){
+      const size=word==="11100"?80:88;
+      if(t>=first+size-1)check(t-last<=size-12);
+      if(t>=forecast+62)check(t-last<=46);
+    }
+  }
+  return {first,forecast,word,bits};
+}
+
 export function freeClock(p){
-  const {seed,end,board,edit,expected}=setup(p);
+  const {seed,end,board,span,edit,expected}=setup(p);
   const sim=packedOrbit(seed,end,-540,Math.max(560,board?.site??0)+180,edit?changes(p,edit):null);
-  const column=listen(sim),first=column.first;
+  const column=listen(sim),first=column.first,lead=warning(sim);
+  check(first===(lead.forecast<=end?lead.forecast:null));
   const {reads,arrival}=portReads(sim,p.flip&&edit);
   check(first===(arrival!==null&&arrival<=end?arrival:null));
   const ref=edit&&p.word!=="LATE"?edit[0]+(edit[0]%22?32:43):1385;
@@ -82,7 +121,8 @@ export function freeClock(p){
   function put(t,x,n,id,title,info,role){
     events.set(t,point(sim,t,x,n,taps(n),id,title,info,role));
   }
-  const summary=board?.site?"Only site "+board.site+" differs from the reference. The marked cell is part of the initial row.":
+  const summary=span?"Start from "+span.width+" cells copied at tick "+span.start+" of board 67/66. No cells change by hand during the run.":
+    board?.site?"Only site "+board.site+" differs from the reference. The marked cell is part of the initial row.":
     board?"This reference eventually enters the protected cycle of 42 and 79.":"The receiver occupies the same western cells in every run.";
   put(0,board?.site??3,1,"In",board?.site?"Change site "+board.site+" before startup":"Watch the waiting rhythm",
     summary+" Read site 3 on every tick. The first extra high completes 11101.",board?.site?"Initial bit":"Site 3");
@@ -109,6 +149,9 @@ export function freeClock(p){
       "Sites 0 through 4 show 10001. Site 3 still has its normal value.","Five cells");
   }
   if(edit)test(edit[0]/11,"Bit");
+  if(lead.first!==null)put(lead.first,20,1,"Warn","The clock at site 20 breaks first",
+    "The five readings "+lead.word+" predict the site 3 report at tick "+lead.forecast+
+    ". The eleven-tick rhythm at site 20 never returns.","Site 20");
   if(first!==null){
     put(first,3,1,"High","An extra high at site 3",
       "The first 11101 down the column ends now. Across this same row sites 0 through 4 read 11011. Neither test fires again.","Site 3");
@@ -128,13 +171,13 @@ export function freeClock(p){
     first!==null?"The proof excludes a return to the old period in any later window of 45 ticks.":
     expected===undefined?"A finite run without a signal leaves the infinite question open.":
     "Lean proves that every later sample stays in phase. The window here shows a finite part of that trace.","Site 3");
-  const signal={column,first,board,port:{reads,arrival},compareAt:edit?ref:first??end};
+  const signal={column,first,board,span,lead,port:{reads,arrival},compareAt:edit?ref:first??end};
   const view=lesson(sim,p,[...events.values()],edit,"Sample the evolving row",
     "The seven-cell input comes from the simulation. A five-bit history of site 3 detects the break on its own.",signal);
   const regions=view.regions;
   view.center=t=>t===0&&board?.site?board.site:12;
   view.siteAxis=true;
-  view.regions=t=>[[3,1,"pulse"],...(t%11===0&&t<=selected.t?[[21,7,"data"]]:[]),...regions(t)];
+  view.regions=t=>[[3,1,"pulse"],[20,1,"data"],...(t%11===0&&t<=selected.t?[[21,7,"data"]]:[]),...regions(t)];
   return view;
 }
 

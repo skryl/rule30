@@ -203,6 +203,7 @@ function boardChart({i,size,site,dates,settle}){
       <div class="row"><button ${data(-1)} aria-pressed="${i<0}">Reference</button>
         <button ${data(62,63)} aria-pressed="${size===63}">63</button>
         <button ${data(66,67)} aria-pressed="${size===67}">67</button>
+        <button data-board="500">All 1,007 dates</button>
       </div>
     </div>
     <div class="choice-bars" aria-label="Proved first break times">${dates.map((t,j)=>
@@ -214,16 +215,35 @@ function boardChart({i,size,site,dates,settle}){
   </div>`;
 }
 
+function spanChart({misses,start,width}){
+  return `<div class="choice-chart span-chart">
+    <div class="row spread"><h3>Pick a delay · 1,007 dates</h3>
+      <button data-board="67/66">One-bit boards</button></div>
+    <div class="row spread"><label for="span-misses">Missed trials</label>
+      <output for="span-misses" data-span-output>${misses} · first break at ${width+27}</output></div>
+    <input id="span-misses" type="range" min="0" max="1006" step="1" value="${misses}" style="--pct:${100*misses/1006}%">
+    <div class="row spread">
+      <button data-board="0">0 misses</button>
+      <button data-pass="${width}">Warning · ${width}</button>
+      <button data-pass="${width+27}">Break · ${width+27}</button>
+      <button data-board="1006">1,006 misses</button>
+    </div>
+    <small>Before startup, copy ${width.toLocaleString("en-US")} cells from tick ${start.toLocaleString("en-US")} of board 67/66. Moving the slider can change many initial cells. Each extra miss adds 11 ticks.</small>
+  </div>`;
+}
+
 export function columnPanel(s){
   const {site=2,bits,lag=11}=s.signal.column;
-  const plot=s.signal.board?boardChart(s.signal.board):"";
+  const plot=s.signal.board?boardChart(s.signal.board):s.signal.span?spanChart(s.signal.span):"";
   const scope=bits?`<div class="station-scope">
       <div><h3>Fixed camera · site ${site}</h3>
-        <small>Time runs down. The purple column stays at site ${site}.</small>
+        <small>Time runs down. Purple tracks site ${site}.${s.signal.lead?" Gold tracks site 20.":""}</small>
         <p data-time-range></p><p data-clock-news></p>
       </div>
       <div class="station-input"><small></small><div></div><p></p></div>
       <canvas width="592" height="352" role="img"></canvas>
+      ${s.signal.lead?`<div class="advance-signal"><span>Site 20 · last 5</span>
+        <code data-lead-bits></code><span data-lead-state></span></div>`:""}
     </div>`:"";
   return plot+scope+`<div class="column-meter">
     <div><h3>Site ${site} · local oscillator</h3><small>Compare this cell with itself ${lag} ticks earlier.</small></div>
@@ -280,6 +300,16 @@ export function displayColumn(panel,s,t){
 function displayScope(panel,s,t){
   const scope=panel.querySelector(".station-scope"),canvas=scope.querySelector("canvas");
   const {bits,site=2,first}=s.signal.column,hit=first!==null&&t>=first;
+  const early=s.signal.lead;
+  if(early){
+    const active=early.first!==null&&t>=early.first;
+    scope.querySelector("[data-lead-bits]").textContent=early.bits.subarray(Math.max(0,t-4),t+1).join("").padStart(5,"·");
+    const message=scope.querySelector("[data-lead-state]");
+    message.textContent=active?
+      early.word+" at "+early.first+" · "+(hit?"Site 3 broke at "+first:early.forecast===t+1?"Site 3 next tick":"Site 3 in "+(early.forecast-t)+" ticks"):
+      "Watch for 11100 or 01101";
+    message.classList.toggle("active",active);
+  }
   const ctx=canvas.getContext("2d");
   ctx.clearRect(0,0,592,352);
   const from=Math.max(0,t-21);
@@ -287,7 +317,9 @@ function displayScope(panel,s,t){
     const y=16*(j+21-t);
     for(let i=-18;i<=18;i++){
       const b=s.cell(j,site+i),selected=i===0&&j===first;
-      ctx.fillStyle=selected?"#aafa82":i===0?(b?"#d5a9ff":"#664e85"):(b?"#558c95":"#223341");
+      const lead=early&&site+i===20;
+      ctx.fillStyle=selected||lead&&j===early.first?"#aafa82":i===0?(b?"#d5a9ff":"#664e85"):
+        lead?(b?"#ffda83":"#715529"):(b?"#558c95":"#223341");
       ctx.fillRect((i+18)*16,y,14,14);
     }
   }

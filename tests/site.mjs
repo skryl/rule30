@@ -1,6 +1,7 @@
 // Run with node tests/site.mjs from the repository root. No browser required.
 import "./site_counters.mjs";
 import "./site_ping.mjs";
+import "./site_span.mjs";
 import {wake, history as wakeHistory, probe as wakeProbe} from "../docs/wake-engine.mjs";
 import {loop} from "../docs/loop-engine.mjs";
 import {moving, act, compileMoving, MAX_ROUNDS} from "../docs/moving-engine.mjs";
@@ -39,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,674);
+  assert.equal(titles.size,679);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -921,6 +922,19 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     assert.equal(a.signal.port.reads[a.edit[0]/11].v^2,b.signal.port.reads.at(a.edit[0]/11).operand);
   }
   for(const word of ["0","1","01011","1".repeat(40)])replayStorage({mode:"qfree",word});
+  const trunk=replayStorage({mode:"qchord",word:"67/66"});
+  for(const misses of [0,1,2,367,500,1005,1006]){
+    const s=replayStorage({mode:"qchord",word:String(misses)}),radius=11*misses+5;
+    assert.deepEqual(s.signal.span,{misses,start:11*(1006-misses),width:radius});
+    assert.equal(s.signal.lead.first,radius);
+    assert.equal(s.signal.lead.word,"11100");
+    assert.equal(s.signal.lead.forecast,radius+27);
+    assert.equal(s.signal.first,radius+27);
+    assert.equal(s.signal.port.reads.length,misses+1);
+    assert.equal(s.read(0,21,radius),trunk.read(11*(1006-misses),21,radius));
+  }
+  assert.throws(()=>replayStorage({mode:"qchord",word:"1007"}),/1006/);
+  assert.equal(replayStorage({mode:"qfree",word:"LIVE/0",flip:true}).signal.lead.word,"01101");
   for(const n of [63,67]){
     const a=replayStorage({mode:"qchord",word:n+"/-"});
     assert.equal(a.signal.first,null);

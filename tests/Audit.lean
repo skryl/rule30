@@ -46865,3 +46865,108 @@ audit_batch {
 #print axioms ForwardLoom.Toll.rejected
 #print axioms ForwardLoom.Toll.enabled
 }
+
+audit_batch {
+#print axioms HiddenTile.Ivy.third
+#print axioms HiddenTile.Ivy.secure
+#print axioms HiddenTile.Ivy.reached
+#print axioms HiddenTile.Ivy.sourceSame
+#print axioms HiddenTile.Ivy.loaderSame
+#print axioms HiddenTile.Ivy.turnSame
+#print axioms HiddenTile.Ivy.Home.start
+#print axioms HiddenTile.Ivy.Home.output
+#print axioms HiddenTile.Ivy.Home.edited
+#print axioms HiddenTile.Ivy.Launched.free
+#print axioms HiddenTile.Ivy.Corridor.pairs
+#print axioms HiddenTile.Ivy.Launched.prepared
+#print axioms HiddenTile.Ivy.Launched.set
+#print axioms HiddenTile.Ivy.Launched.receive
+#print axioms HiddenTile.Ivy.port.actual
+#print axioms HiddenTile.Ivy.cmds.safe
+#print axioms HiddenTile.Ivy.recognized
+#print axioms HiddenTile.Ivy.labels.invert
+#print axioms HiddenTile.Ivy.primer
+#print axioms HiddenTile.Ivy.Flight.launch
+#print axioms HiddenTile.Ivy.Flight.pass
+#print axioms HiddenTile.Ivy.Flight.moved
+#print axioms HiddenTile.Ivy.travel
+#print axioms HiddenTile.Ivy.Corridor.early
+#print axioms HiddenTile.Ivy.Corridor.final
+#print axioms HiddenTile.Ivy.Corridor.fence
+#print axioms HiddenTile.Ivy.frameView
+#print axioms HiddenTile.Ivy.Corridor.contact
+#print axioms HiddenTile.Ivy.Repeats.same
+#print axioms HiddenTile.Ivy.Repeats.returned
+#print axioms HiddenTile.Ivy.Repeats.exterior
+#print axioms HiddenTile.Ivy.loaded
+#print axioms HiddenTile.Ivy.recurring
+#print axioms HiddenTile.Ivy.canonical
+#print axioms HiddenTile.Ivy.ideal
+#print axioms HiddenTile.Ivy.shared
+#print axioms HiddenTile.Ivy.inspected
+#print axioms HiddenTile.Ivy.warm
+#print axioms HiddenTile.Ivy.times
+#print axioms HiddenTile.Ivy.Trigger.raw
+#print axioms HiddenTile.Ivy.Trigger.edge
+#print axioms HiddenTile.Ivy.Trigger.begins
+#print axioms HiddenTile.Ivy.Set.pre
+#print axioms HiddenTile.Ivy.Set.waited
+#print axioms HiddenTile.Ivy.Set.pairs
+#print axioms HiddenTile.Ivy.Set.exposed
+#print axioms HiddenTile.Ivy.Set.lower
+#print axioms HiddenTile.Ivy.timing
+#print axioms HiddenTile.Ivy.checked
+#print axioms HiddenTile.Ivy.same
+#print axioms HiddenTile.Ivy.before
+#print axioms HiddenTile.Ivy.boundary
+#print axioms HiddenTile.Ivy.stable
+#print axioms HiddenTile.Ivy.initial
+#print axioms HiddenTile.Ivy.installed
+#print axioms HiddenTile.Ivy.Aligned.ready
+#print axioms HiddenTile.Ivy.Aligned.next
+#print axioms HiddenTile.Ivy.Aligned.after
+#print axioms HiddenTile.Ivy.Aligned.returned
+#print axioms HiddenTile.Ivy.Aligned.stored
+}
+
+audit_batch {
+#print axioms Quick.Stop.Free.Port.Span.distance
+#print axioms Quick.Stop.Free.Port.Span.robust
+#print axioms Quick.Stop.Free.Port.Span.fixed
+#print axioms Quick.Stop.Free.Port.Span.suffix
+#print axioms Quick.Stop.Free.Port.Span.witness
+#print axioms Quick.Stop.Free.Port.Span.edge
+#print axioms Quick.Stop.Free.Port.Span.separate
+#print axioms Quick.Stop.Free.Port.Span.exclude
+#print axioms Quick.Stop.Free.Port.Span.noWitness
+#print axioms Quick.Stop.Free.Port.Span.finite_iff
+#print axioms Quick.Stop.Free.Port.Span.concrete
+}
+
+audit_batch {
+#print axioms ForwardLoom.Anchor.mounted
+#print axioms ForwardLoom.Anchor.determined
+#print axioms ForwardLoom.Anchor.mounted_eq
+#print axioms ForwardLoom.Anchor.shifted
+#print axioms ForwardLoom.Anchor.advanced
+#print axioms ForwardLoom.Anchor.view_frame
+#print axioms ForwardLoom.Anchor.schedule
+#print axioms ForwardLoom.Anchor.origin
+#print axioms ForwardLoom.Anchor.output
+#print axioms ForwardLoom.Anchor.shiftedStock
+#print axioms ForwardLoom.Anchor.upper
+#print axioms ForwardLoom.Anchor.fixed
+#print axioms ForwardLoom.Anchor.matchAt
+#print axioms ForwardLoom.Anchor.segment
+#print axioms ForwardLoom.Anchor.high
+#print axioms ForwardLoom.Anchor.low
+#print axioms ForwardLoom.Anchor.equal
+#print axioms ForwardLoom.Anchor.installed
+#print axioms ForwardLoom.Anchor.same
+#print axioms ForwardLoom.Anchor.exactCode
+#print axioms ForwardLoom.Anchor.hard
+#print axioms ForwardLoom.Anchor.fixedMarker
+#print axioms ForwardLoom.Anchor.geometry
+#print axioms ForwardLoom.Anchor.works
+#print axioms ForwardLoom.Anchor.causal
+}

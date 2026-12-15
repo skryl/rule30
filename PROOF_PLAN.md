@@ -38,7 +38,9 @@ fixed window, with no report at any time on every unmarked input.
    unbounded changing tape and a stationary detector.
    [Twig](HIDDEN_TILE_TWIG.md) now returns two live bits to new
    writers. A fixed oscillator receives the result at a preinstalled
-   ending. The indefinite version uses a moving path.
+   ending. [Ivy](HIDDEN_TILE_IVY.md) returns both data bits to
+   fixed sites indefinitely. This still needs access to an
+   unbounded sequence of changing symbols.
    [Sieve](FORWARD_LOOM_SIEVE.md) rejects even an identical parsed
    payload at a false date after multiple generated passes. It
    requires a separately installed comparison.

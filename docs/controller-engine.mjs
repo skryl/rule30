@@ -107,7 +107,7 @@ export const controllerModes={
   qfour:["Try the marked slot twice","01","Tape / edit",0],
   qtrigger:["Trace a generated mark","1","Tape / edit",0],
   qfree:["Wait for a live operand","LATE","Bits or LIVE / trial",0],
-  qchord:["Pick a first break","67/66","Board / choice",0],
+  qchord:["Pick a first break","67/66","Board / choice or misses",0],
   qpocket:["Stop on an empty queue","10","Two input bits",0],
   qstop:["Break the clock permanently","0110","Flags / edit index",0],
   qmatch:["Compare two strings over many generations","111/101","Left / right / depth",0],

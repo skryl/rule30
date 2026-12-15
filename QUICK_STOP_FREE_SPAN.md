@@ -1,5 +1,10 @@
 # Every shorter wait is possible
 
+[Try all 1,007 delays](https://rule30.computer/#circuits?demo=growth&mode=qchord&word=500&t=5505).
+Slide to a number of misses, then jump between the warning at
+site 20 and the break at site 3. See the
+[criterion for arbitrary delays](QUICK_STOP_FREE_BOUNDARY.md).
+
 The first report times for the [autonomous site-3 clock](QUICK_STOP_FREE.md)
 form an initial segment of this progression, possibly the whole thing.
 
