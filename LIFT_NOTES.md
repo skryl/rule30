@@ -25,6 +25,53 @@ A scan from right to left recovers one earlier row by remembering a pair of bits
 
 Lean checks the rank comparisons with `decide +kernel`. The optional script `scripts/center_lift_ranks.py` regenerates the packed table using the strongly connected components of the graph on ordered triples.
 
+## Combining the two- and three-step inverses
+
+A blank interval has spatial period one. Reversing six ticks with
+`Lift.even 3` yields period 24. This is precisely the divisibility needed
+by [the three-step result](Rule30/CenterLift3.lean). Every earlier group
+of three ticks then costs just one further doubling. For `t ≥ 6`, let
+
+```text
+n = ⌈(t−6)/3⌉,  P = 24 · 2^n.
+```
+
+[The finite-interval proof](Rule30/PrizeLift.lean) pads the blank
+forward by at most two ticks. Blankness on the inclusive interval
+`[a+t, b+t+42P+5]` at tick t implies equality between sites j and j+P
+on the initial row for every j in `[a,b]`. Successive margins form a
+geometric sum. This step needs the local lifting theorem because the
+rest of the row can be arbitrary.
+
+## A shorter contradiction at a moving edge
+
+When a marker occurs at both b and b+p, the corresponding bits at
+offsets −1 and 0 in the preceding row are forced to zero. This
+recovers the spatial equality farther left. At each inverse step the
+recovered interval grows one site left while the leading one retreats
+one site right. After `⌈p/2⌉` steps they cover a full period between them.
+The leading one would then equal a blank site. If that site lies beyond
+the monitored boundary, `Plan.ShortAlarm.blank` certifies it from the
+history of the adjacent zeros. For `p ≥ 8`, one extra period covers
+the marker margin per step, so [edgeWidth](Rule30/CenterEdge.lean)
+is now `p·⌈p/2⌉+7`, down from `9p²+7`.
+
 ## Application to isolated bursts
 
-A candidate repeating block `0^h w`, where `w` has length `m > 0` and begins with one, is impossible for `h ≥ Burst.separation m`. The sharpened proof of `center_sparse_burst` uses the finite-interval theorem above. It also protects one site beyond the burst by continuing the pinning argument as the input changes. The bound grows on the order of `2^(4.5m)`. At `m=3` the sufficient zero-run length is 84,971,607. The bound remains large and is intended to cover arbitrary words uniformly.
+A candidate repeating block `0^h w`, where w has length m > 0 and
+begins with one, is impossible for `h ≥ Burst.separation m`. The
+[burst theorem](Rule30/CenterBurst.lean) combines both improvements
+with [faster propagation under a held one](Rule30/PrizePin.lean).
+The sufficient gap grows on the order of `2^(44m/15)`. The earlier
+two-tick argument gave `2^(4.5m)`.
+
+| Burst width m | Earlier sufficient gap | New sufficient gap |
+| ---: | ---: | ---: |
+| 1 | 84,145 | 8,691 |
+| 2 | 21,252,171 | 89,933 |
+| 3 | 84,971,607 | 327,257 |
+| 4 | 21,743,861,873 | 4,847,730 |
+
+These uniform bounds can be much larger than the best checks for
+particular words. The [distinct-start argument](HIGH_NOTES.md)
+uses this same function to control periods of bounded weight.

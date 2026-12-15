@@ -9,6 +9,7 @@ Suppose the center trace from a single black cell has period `p > 0` after some 
 | `center_three_ones`, `center_three_zeros` | Every period of length at least 28 has at least three ones. Every period of length at least 24 has at least three zeros. |
 | `center_zeros_fast` | At least `k+3` zeros are necessary for `p ≥ Zeros.span k`. |
 | `center_zeros` | Every period of length at least `24 · 3^k` has at least `k+3` zeros. |
+| `center_distinct_highs` | A period of length at least `Spacing.span k` has at least `k+1` ones. |
 | `center_high_distance` | For each positive integer `m`, two ones in the infinite tail occur at distance `d` with `m ≤ d < m + Burst.separation m`. |
 | `center_high_weight` | Write `H(0)=1` and `H(k+1)=H(k)+Burst.separation(H(k))`. If `p+1 ≥ 2H(k)`, the number of ones `w` satisfies `w(w−1) ≥ 2k`. |
 | `center_high_weight_bound` | For each fixed upper bound `n` on the number of ones, the candidate period length satisfies `p+1 < 2H(n(n−1)/2 + 1)`. This bound grows very quickly. |
@@ -65,3 +66,34 @@ If distances in `[m,m+Burst.separation m)` were absent, all ones would be groupe
 Apply the distance result to `m=H(j)` for `0 ≤ j < k`. The resulting intervals are disjoint. When `p+1 ≥ 2H(k)`, each chosen distance is strictly below `p/2`. There must therefore be at least `k` distinct unordered pairs of ones per period. `CenterHigh.lean` formalizes this count by summing ordered pairs over forward and backward circular distances.
 
 To check all three modules, build `Rule30.CenterHigh`, `Rule30.CenterTwo`, and `Rule30.CenterZeros` with Lake. The finite checks use `decide +kernel`. No generator or external certificate files are required.
+
+## Counting distinct starting positions
+
+[Spacing.many](Rule30/PrizeSpacing.lean) counts the positions of ones
+directly. Define
+
+```text
+S(0)   = 1
+S(k+1) = 2·S(k) + Burst.separation(S(k)) − 1.
+```
+
+In a period of length p at least S(k), select k distinct phases carrying
+a one. Store a positive jump from each selected phase to a later one.
+The sum of all stored jumps is strictly less than S(k). Initially the
+selection is empty.
+
+To extend it, take two ones separated by d ticks with
+`S(k) ≤ d < S(k) + Burst.separation(S(k))`. The earlier distance
+theorem supplies this pair. If every one in the half-open interval
+between them were selected, following stored jumps from the first one
+would reach or pass the second at a cost of at least d. Each start is
+charged at most once because the interval fits in one period. That
+contradicts the sum bound. Select an unused one and store its jump to
+the right endpoint. The new sum is less than S(k+1).
+
+Finally, repeat the argument across a whole period starting at a one.
+There must be at least one more unused start. Thus **p ≥ S(k) forces
+at least k+1 ones**. Equivalently, at most k ones forces p < S(k).
+The proof handles arbitrary transients and any row with a left edge.
+The older ordered-pair method used a number of iterations quadratic
+in k. This one uses k iterations. Both bounds are very large.

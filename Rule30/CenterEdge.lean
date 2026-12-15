@@ -143,19 +143,25 @@ private theorem Spatial.pull (per : Spatial (step x) a (b+↑(p*k)+7) p)
   rw [show c-1-↑(c-1-j).toNat = j by unfold c at *; omega] at g
   exact g.1
 
-/-- A convenient upper bound for the number of sites needed to
-witness failure of period p near a sufficiently old edge. -/
-def edgeWidth (p : Nat) := p*(9*p)+7
+/-- Copies needed to pay for an eight-site marker on each backward step. -/
+def copies (p : Nat) := if 8 ≤ p then 1 else 8
+
+/-- The recovered interval grows one site to the left per tick,
+while the pole retreats one site to the right. Half a period suffices. -/
+def edgeWidth (p : Nat) := p*(copies p*((p+1)/2))+7
 
 theorem no_spatial (hp : 0 < p)
     (path : ∀ t ≤ p+8, Pole (run x t) i (b+↑(p+8)-t)) :
     ¬ Spatial (run x (p+8)) b (b+edgeWidth p) p := by
   intro per
-  have back (n : Nat) (enough : n ≤ p) :
-      Spatial (run x (p+8-n)) (b-n) (b+n+↑(p*(9*(p-n)))+7) p := by
+  let r := (p+1)/2
+  have rp : r ≤ p := by unfold r; omega
+  have cost : 8 ≤ p * copies p := by unfold copies; split <;> omega
+  have back (n : Nat) (enough : n ≤ r) :
+      Spatial (run x (p+8-n)) (b-n) (b+n+↑(p*(copies p*(r-n)))+7) p := by
     induction n with
     | zero =>
-      simpa [edgeWidth,Int.natCast_add,Int.add_assoc] using per
+      simpa [edgeWidth,r,Int.natCast_add,Int.add_assoc] using per
     | succ n ih =>
       let u := p+8-n
       have seen : Mark (run x u) (b+n) := by
@@ -169,19 +175,28 @@ theorem no_spatial (hp : 0 < p)
       have tick : p+8-n = p+8-(n+1)+1 := by omega
       unfold u at seen
       rw [tick,run] at repeatNow seen
-      have smaller := repeatNow.pull (b:=b+n) (k:=9*(p-n)) (by omega) seen
-      have loss : p*(9*(p-n)) = p*(9*(p-(n+1)))+p*9 := by
-        rw [← Nat.mul_add,show 9*(p-(n+1))+9 = 9*(p-n) by omega]
+      have smaller := repeatNow.pull (b:=b+n) (k:=copies p*(r-n)) (by omega) seen
+      have loss : p*(copies p*(r-n)) = p*(copies p*(r-(n+1)))+p*copies p := by
+        rw [← Nat.mul_add, ← Nat.mul_succ, show (r-(n+1)).succ = r-n by omega]
       intro j hj hk
       exact smaller j (by omega) (by omega)
-  have atEight := back p (by omega)
-  rw [show p+8-p=8 by omega] at atEight
-  have base := path 8 (by omega)
-  rw [show b+↑(p+8)-↑(8:Nat)=b+p by omega] at base
-  have e := atEight b (by omega) (by omega)
+  let t := p+8-r
+  have base : Pole (run x t) i (b+r) := by
+    have h := path t (by unfold t; omega)
+    rwa [show b+↑(p+8)-↑t = b+r by unfold t; omega] at h
   have near := (path (p+8) (by omega)).away
-  rw [base.high,base.low b (by omega) (by omega)] at e
-  contradiction
+  have eq := back r (by omega) (b+r-p) (by unfold r; omega) (by omega)
+  rw [Int.sub_add_cancel,base.high] at eq
+  have dark : run x t (b+r-p) = false := by
+    by_cases right : i ≤ b+r-p
+    · exact base.low _ right (by omega)
+    apply Plan.ShortAlarm.blank (i:=i) r _ _ (by unfold r; omega) (by omega)
+    intro u hu
+    rw [← run_add]
+    have pole := path (t+u) (by unfold t; omega)
+    have := pole.away
+    exact ⟨pole.low i (by omega) (by omega), pole.low (i+1) (by omega) (by omega)⟩
+  exact Bool.false_ne_true (dark.symm.trans eq)
 
 theorem Pole.back (pole : Pole (step x) i b) (zero : x i = false) (first : x (i+1) = false) :
     Pole x i (b+1) := by

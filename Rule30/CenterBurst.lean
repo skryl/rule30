@@ -1,4 +1,4 @@
-import Rule30.CenterLift
+import Rule30.PrizeLift
 import Rule30.CenterShield
 
 /-!
@@ -12,18 +12,18 @@ namespace Rule30.Center.Burst
 variable {x y : Row} {i : Int} {m u h t : Nat}
 
 /-- Ticks spent building the alternating prefix. -/
-def pad (m : Nat) := 9*(m+1)
+def pad (m : Nat) := 9*(m+1) - (m+1)/5
 
 /-- A high right neighbor this many ticks before the burst is
 enough to protect one site from the entire burst. -/
-def lead (m : Nat) := 7*(m/2+1)+2
+def lead (m : Nat) := 7*(m/2+1)+2 - (m/2+1)/5
 
 /-- The spatial period forced by lifting a hypothetical blank. -/
-def states (m : Nat) := Lift.factor ((lead m+m+1)/2)
+def states (m : Nat) := Lift3.scale ((lead m+m-4)/3)
 
 /-- A blank interval of this length after an isolated burst is impossible. -/
 def width (m : Nat) :=
-  lead m+2*m + edgeWidth (states m) + 12*states m + (lead m+m) + 3
+  lead m+2*m + edgeWidth (states m) + 42*states m + (lead m+m) + 5
 
 /-- Sufficient separation for any two bursts of length m. -/
 def separation (m : Nat) := width m + pad m
@@ -43,8 +43,8 @@ theorem build (zero : ∀ j < pad m, run x j i = false)
   · simpa [z] using high _ (Nat.le_refl _)
   let n := (j+1)/2
   have pair : j = 2*n-1 ∨ j = 2*n := by unfold n; omega
-  rw [moving_pin (fun k hk => high k (Nat.le_of_lt hk)) _ _ (n:=n)
-    (by unfold n; omega) pair (show 9*n ≤ pad m by unfold n pad; omega) (by omega)]
+  rw [moving_pin_fast (fun k hk => high k (Nat.le_of_lt hk)) _ _ (n:=n)
+    (by unfold n; omega) pair (show 9*n ≤ pad m + n/5 by unfold n pad; omega) (by omega)]
   simp [show j=2*n ↔ j%2=0 by unfold n; omega]
 
 theorem Wall.inside (wall : Wall x i m)
@@ -133,12 +133,12 @@ private theorem old_pole {b : Int} (old : states m + 8 ≤ u)
     (quiet : ∀ t < u, run x t i = false ∧ run x t (i+1) = false)
     (off : ∀ j, i < j → j ≤ i+↑(width m) → run x (u+lead m+m) j = false) : False := by
   have left := pole.away
-  apply no_spatial_after (p:=states m) (Lift.factor_pos _) old pole quiet
-  apply Lift.blank (t:=lead m+m)
+  apply no_spatial_after (p:=states m) (Lift3.scale_pos _) old pole quiet
+  apply Lift3.blank (t:=lead m+m) (by unfold lead; omega)
   intro j lo hi
   rw [← run_add,← Nat.add_assoc]
   apply off j (by omega)
-  change j ≤ b+↑(edgeWidth (states m))+↑(lead m+m)+12*↑(states m)+3 at hi
+  change j ≤ b+↑(edgeWidth (states m))+↑(lead m+m)+42*↑(states m)+5 at hi
   unfold width
   omega
 
@@ -147,7 +147,7 @@ private theorem survivor (low : ∀ t < lead m, run x t i = false)
     run x (lead m+m) (i+1+↑(2*(m/2+1))) = true := by
   have high (t : Nat) (ht : t < lead m) : run x t (i+1) = true :=
     stays (s:=0) first (by omega) (fun u _ hu => low _ (by omega))
-  have pin := moving_pin high (lead m+m) (2*(m/2+1))
+  have pin := moving_pin_fast high (lead m+m) (2*(m/2+1))
     (n:=m/2+1) (by omega) (Or.inr rfl) (by unfold lead;omega) (by omega)
   rwa [decide_eq_true rfl] at pin
 
