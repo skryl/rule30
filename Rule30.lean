@@ -985,3 +985,6 @@ import Rule30.CompassQueueFlareColumnThree
 import Rule30.CompassBellApertureSevenShore
 import Rule30.CompassBellCrestTempoGateLoop
 import Rule30.ForwardLoomLensReference
+import Rule30.HiddenTilePineLiteral
+import Rule30.CompassQueueFlareColumnScheduled
+import Rule30.CompassBellApertureSevenShoreBound

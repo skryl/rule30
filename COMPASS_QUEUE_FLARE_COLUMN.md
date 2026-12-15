@@ -86,3 +86,34 @@ The [replay](compass_queue_flare_column.py) passes only site 2 to
 the two-tick matcher. Two spatial scans and a literal command loop
 independently cross-check it. The two 16-flag runs used AVX-512
 through tick 246000. Perpetual silence follows from Lean.
+
+## A selected command of an arbitrary table
+
+[Column.response](Rule30/CompassQueueFlareColumnFocus.lean) applies
+to **any** cyclic tag program, marked phase and finite tape w. Choose
+a prefix length k at installation. On the [Focus](COMPASS_QUEUE_FLARE_FOCUS.md)
+row the same two zeros at site 2 occur iff k ≤ |w| and the source
+is marked after k steps. This includes testing the first generated
+head when k = |w|. The encoder handles a wrong phase or an excessive
+index with a fixed silent board.
+
+[Column.scheduled](Rule30/CompassQueueFlareColumnScheduled.lean)
+extends the two-tick detector to **any live index**, even past the
+first generation, given the correct elapsed duration as well as the
+index. It tests a one at the selected head. If the opening is at
+physical tick T, a one causes the first completed 00 at 314 + 209T.
+On a separate copy, flipping only the launch tap at T reverses the
+verdict on the remaining run. These are prepared, one-shot tests.
+They do not detect a different launch or find an unknown halt date.
+
+On tape `1`, slot zero of `(1, ε)` creates a one at the next slot.
+At tick 98 this generated bit controls the key at site 10351. Site 2
+first completes 00 at tick 20796. The table `(0, ε)` creates a zero
+instead, at tick 66 and a different site. Its ordinary run stays
+silent. Flipping that one tap forces a report at tick 14108.
+
+```sh
+lake build Rule30.CompassQueueFlareColumnScheduled
+python3 compass_queue_flare_column_focus.py
+python3 -m unittest discover -s tests -p test_compass_queue_flare_column_focus.py
+```
