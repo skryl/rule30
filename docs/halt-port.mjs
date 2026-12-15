@@ -53,9 +53,9 @@ export function portColumn(sim){
   return {bits,first,broken,site:0,lag:13,pattern:"000",across,pair};
 }
 
-export function trials(sim,edit){
+export function trials(sim,edit,start=17){
   const reads=[];
-  for(let t=17;t<=sim.end;t+=13){
+  for(let t=start;t<=sim.end;t+=13){
     check(sim.read(t,1,3)==="110");
     const raw=sim.read(t,4,5);
     const tap=edit&&t===edit[0]?edit[1]-4:-1;

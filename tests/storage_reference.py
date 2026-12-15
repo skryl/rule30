@@ -136,6 +136,13 @@ def expected(mode, word, state):
         if word.startswith("LIVE"):
             return install(SEED)
         return encode(word)
+    if mode == "qreturn":
+        from watch_head_canal import lay
+        from watch_head_canal_chime import NEGATIVE, POSITIVE
+        from watch_head_canal_extension import install
+        hops = word.split("/")[0]
+        high = not word.endswith("/0")
+        return install(128, high) if hops == "BUILD" else lay(int(hops), POSITIVE if high else NEGATIVE)
     if mode == "qflag":
         from compass_bell_aperture_seven_sound_port import SLAB
         data = 0x1AF8786329C ^ {"ZERO": 1 << 32, "RULE": 1 << 39}.get(word, 0)

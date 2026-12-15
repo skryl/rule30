@@ -1,5 +1,9 @@
 # One return from a moving queue
 
+[Follow a packet through three relays](https://rule30.computer/#circuits?demo=growth&mode=qreturn&t=1168) ·
+[Watch the tenth hop](https://rule30.computer/#circuits?demo=growth&mode=qreturn&word=10&t=2458) ·
+[Compare input zero](https://rule30.computer/#circuits?demo=growth&mode=qreturn&word=3%2F0&t=1556)
+
 Only the halt decision needs to come back. A sender can be arbitrarily
 far to the right when it fires. The queue can continue moving east
 after launch. The [stationary receiver](COMPASS_BELL_SEVEN_SOUND_PORT.md)

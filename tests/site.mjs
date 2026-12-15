@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,701);
+  assert.equal(titles.size,707);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -937,6 +937,17 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     }
   }
   for(const word of ["000","01100","abcd"])assert.throws(()=>storageRun(null,{mode:"qflag",word}));
+  for(const base of [...Array.from({length:13},(_,i)=>String(i+1)),"BUILD"])for(const suffix of ["","/0"]){
+    const s=replayStorage({mode:"qreturn",word:base+suffix}),build=base==="BUILD";
+    const n=build?141:+base,launch=build?1296:1168,loss=launch+129*n+1;
+    assert.equal(s.signal.first,suffix?null:loss);
+    assert.equal(s.read(loss,-3,4),suffix?"0011":"0010");
+    if(build)assert.equal(s.read(0,5700,82),"0".repeat(82));
+    if(suffix)continue;
+    if(build)assert.deepEqual(s.signal.receiver.route.lengths.filter((_,t)=>t%32===0),[4810,5056,5302,5548,5797]);
+    for(let i=0;i<=n;i++)assert.equal(s.read(launch+129*i,41*(n-i)+1,16),"1101101101010000");
+  }
+  for(const word of ["0","14","1/1","BUILD0","/0"])assert.throws(()=>storageRun(null,{mode:"qreturn",word}));
   for(const [mode,answers] of Object.entries({
     qduo:{"0":207,"1":714,"01":null,"11":null},
     qneedle:{"-":null,"0":null,"1":null,"00":null,"01":311,"10":1065,"11":493},

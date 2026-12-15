@@ -1,4 +1,7 @@
 export const titles={
+  qreturn:["Can a moving queue reach a fixed clock?",
+    "The queue writes 0110. Follow a packet back to site 0, where a clock has been ticking all along. It takes 129 ticks to travel the 41 sites between stations.",
+    "Choose 1 to 13 hops, or BUILD to watch two stations form in blank space. Add /0 for the quiet input."],
   qflag:["Can a program write its own alarm?",
     "Starting with one bit, the queue writes 0110 at tick 170. Four cells carry the new data. Site 0 first misses a high at 1,169. Change any of those four bits to keep the clock in phase.",
     "Try any four bits as a replacement at tick 170. ZERO and RULE change the initial row instead. H1 or H2 tests a later high."],
@@ -26,6 +29,14 @@ export const titles={
 };
 
 export const notes={
+  qreturn:["What is a station?",
+    "A station is a fixed place in the repeating clock strip. A relay happens when Rule 30 recreates the packet at the next station. A quiet station never has to relay anything.",
+    "Each receiving station recreates 0110 on four cells, reads a local one-symbol queue 93 ticks later, then passes on the packet after another 12 ticks. A three-tick test at site 0 sees the clock break.",
+    "BUILD starts with two blank blocks at the end. A prepared patch fills them in 128 ticks. The preparation time is chosen at startup. This experiment delivers one signal. Keeping a usable path beside a growing queue remains open.",
+    "WATCH_HEAD_CANAL_EXTENSION",
+    ["WatchHeadCanalChimeExtension","Extension.stations",41],
+    ["CompassBellCrestTempoFieldCarryRondoWave","Arrival.recurrent",82],
+    ["WatchHeadCanalChimeExtensionReturn","Extension.returning",12]],
   qflag:["What makes a generated word matter?",
     "The first rule appends 0110 on a one. The three other rules append nothing. At tick 170 the output is at sites 201, 200, 198 and 195 in tape order. The header already contained 0110 elsewhere at startup.",
     "All 16 replacement tests share the initial row. Only the natural word sends the signal. In separate copies, changing either high at tick 182 also blocks it. The clock listener checks every tick from startup.",
@@ -114,6 +125,11 @@ export const notes={
 };
 
 export const steps={
+  qreturn:[["3",170,"Write 0110","Write"],["3",1168,"Send from 123","Launch"],
+    ["3",1192,"Marker at station 2","Copy"],["3",1285,"Read the local one","Pop"],
+    ["3",1297,"Relay at 82","Hop"],["3",1556,"First clock break","Loss"],
+    ["3/0",1556,"Quiet comparison","Quiet"],["BUILD",0,"Start blank","Blank"],
+    ["BUILD",128,"Two new blocks","Ready"],["BUILD",19486,"After 141 hops","End"]],
   qflag:[["0110",0,"Input and rule","Start"],["0110",112,"An early copy","Early"],
     ["0110",170,"The generated word","Write"],["0110",182,"Reread 110","Head"],
     ["0110",1169,"Clock breaks","Low"],["0100",1169,"Replace a one","Edit"],
@@ -166,6 +182,14 @@ export const steps={
 
 export function results(rev,run){
   return [
+    ["Return a signal to a fixed clock",[
+      ["One row can suffice for the return","The packet and a finite stretch of the medium on one row suffice for delivery. The cells farther east are free.",["WatchHeadCanalReturn","Return.passage",rev,53],run("qreturn",1168,"3")],
+      ["A relay regenerates 0110","Twenty-four ticks after launch, a marker appears on four cells at the next station.",["CompassBellCrestTempoFieldCarryRondoWave","Arrival.recurrent",rev,82],run("qreturn",1192,"3")],
+      ["A one-symbol queue at each relay","The marker is followed by a local read of one and a transition to empty.",["CompassBellCrestTempoFieldCarryRondoListen","Arrival.drains",rev,40],run("qreturn",1285,"3")],
+      ["Stations can form in blank cells","A prepared initial patch builds arbitrarily many stations by a chosen tick.",["WatchHeadCanalChimeExtension","Extension.stations",rev,41],run("qreturn",128,"BUILD")],
+      ["The packet crosses the new blocks","The 141-hop example first misses a high at 19,486. A low input keeps the same clock running.",["WatchHeadCanalChimeExtensionReturn","Extension.returning",rev,12],run("qreturn",19486,"BUILD")],
+      ["An intact strip can fall behind","A sufficiently long productive Binary command forces a gap for a whole heartbeat. This bound concerns the exact Canal pattern.",["WatchHeadCanalEscortRoad","Escort.outage",rev,64]],
+    ]],
     ["Write a four-bit signal at runtime",[
       ["Four taps carry the generated 0110","At tick 170 the new word occupies sites 201, 200, 198 and 195 in tape order.",["WatchHeadCanalChime","Chime.written",rev,60],run("qflag",170)],
       ["All fifteen alternatives stay quiet","Only the original 0110 sends a signal when those four cells are varied on the same background.",["WatchHeadCanalChimeResult","Chime.writes",rev,40],run("qflag",1169,"0100")],

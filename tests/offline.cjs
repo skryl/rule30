@@ -51,6 +51,8 @@ const assert=require("node:assert/strict");
       await go("circuits?demo=growth&mode=qneedle&t=1065","[data-column-state]","First 000 at 1065");
       await go("circuits?demo=growth&mode=qduo&t=114","[data-direct-tape]","ε");
       await go("circuits?demo=growth&mode=qflag&t=170","[data-flag-live]","0110");
+      await go("circuits?demo=growth&mode=qreturn&t=1297","[data-return-bits]","1101101101010000");
+      await go("circuits?demo=growth&mode=qreturn&word=BUILD&t=19486","[data-port-four]","0010");
       await go("circuits?demo=growth&mode=qflag&word=0100&t=1169","[data-port-four]","0011");
       await go("circuits?demo=growth&mode=fourpass&t=1566","#c-value","111111");
       await go("circuits?demo=growth&mode=rhythm&flip=1&t=808","#c-value","01");

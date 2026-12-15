@@ -52,14 +52,28 @@ every 129 ticks. If the required strip is present at launch, the
 clock misses a high by the next tick after arrival. The rest of
 the computation can continue moving right.
 
+**[Follow the packet through three stations](https://rule30.computer/#circuits?demo=growth&mode=qreturn&t=1168).**
+A station is a fixed location in the clock strip. A relay happens
+when the next station reconstructs the packet. Each receiving
+station [recreates the four-bit marker](TEMPO_FIELD_CARRY_RONDO.md)
+and shows a local one-symbol queue emptying. With the sender at
+site 123, the packet appears at 82, 41 and 0 on ticks 1,297, 1,426
+and 1,555. One tick later the clock at site 0 misses a high.
+The [quiet input](https://rule30.computer/#circuits?demo=growth&mode=qreturn&word=3%2F0&t=1556)
+keeps the clock in phase forever.
+
 **Can the queue leave stations in its wake?** [Prepared runs
 build new stations](WATCH_HEAD_CANAL_EXTENSION.md) on initially blank
-cells and send a real return packet over them. During long appends,
+cells and send a real return packet over them.
+[Watch two blank blocks fill](https://rule30.computer/#circuits?demo=growth&mode=qreturn&word=BUILD&t=0)
+before a return through 141 stations. During long appends,
 the exact strip has to fall behind the Binary head for arbitrarily
 many consecutive ticks. An intact strip only at a halt remains
 possible. A [stationary queue](HIDDEN_TILE_IVY_RIM.md) already brings
 live data to site 1 beside a clock at site 0. It stores up to two
-symbols.
+symbols. The [three-bit register](HIDDEN_TILE_HOLLY.md) supports
+every one of the 16,777,216 updates of its eight states. Its
+output moves 4,752 sites west on each update.
 
 We can [align every command](COMPASS_QUEUE_BINARY_SYNCHRONY.md)
 to one phase of any odd-period clock while preserving a chosen

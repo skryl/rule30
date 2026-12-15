@@ -1,3 +1,4 @@
+import {returnClock} from "./halt-return.mjs";
 import {flagClock} from "./halt-flag.mjs";
 import {directClock} from "./halt-direct.mjs";
 import {portClock} from "./halt-port.mjs";
@@ -113,6 +114,7 @@ export const controllerModes={
   qchord:["Pick a first break","67/66","Board / choice or misses",0],
   qport:["Wait without a deadline","2/1","Block / bit or quiet trials",0],
   qflag:["Write 0110 and break the clock","0110","Four bits",0],
+  qreturn:["Relay a packet back to site 0","3","Hops or BUILD",0],
   qduo:["Stop after consuming a zero","1","Tape / edit",0],
   qneedle:["Wait for a generated one","10","Tape / edit",0],
   qpocket:["Stop on an empty queue","10","Two input bits",0],
@@ -268,7 +270,7 @@ export const controllerBuilders={
   qecho:dock,qdock:dock,qbeat:beat,qgap:gap,bocto:octo,bquint:quint,rrail:railMemory,
   qgrow:growing,qlane:lane,qretry:retry,qseed:generations,qspan:remoteHead,qfront:fastest,rdrum:drum,rlive:liveSwitch,btwist:twist,btorch:torch,
   qbinary:retriedClock,qfour:retriedClock,
-  qtrigger:triggerClock,qfree:freeClock,qchord:freeClock,qport:portClock,qflag:flagClock,qduo:directClock,qneedle:directClock,
+  qtrigger:triggerClock,qfree:freeClock,qchord:freeClock,qport:portClock,qflag:flagClock,qreturn:returnClock,qduo:directClock,qneedle:directClock,
   qpocket:pocket,qstop:stopClock,
   qmatch:islands,qislands:islands,qspruce:spruce,
   qreader:reader,qalias:alias,qpanel:panel,qcut:panel,qgrove:panel,

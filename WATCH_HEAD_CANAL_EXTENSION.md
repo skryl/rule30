@@ -1,5 +1,9 @@
 # Can the queue lay down return stations as it moves?
 
+[Start in blank space](https://rule30.computer/#circuits?demo=growth&mode=qreturn&word=BUILD&t=0) ·
+[Watch the return](https://rule30.computer/#circuits?demo=growth&mode=qreturn&word=BUILD&t=1296) ·
+[See the clock break](https://rule30.computer/#circuits?demo=growth&mode=qreturn&word=BUILD&t=19486)
+
 **New stations can form in blank space.** A prepared Rule 30 run
 builds any chosen number of them and then sends a real packet
 back over them. The date is known at installation.

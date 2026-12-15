@@ -1,3 +1,4 @@
+import {returnChart,displayReturn} from "./halt-return.mjs";
 import {flagChart,displayFlag} from "./halt-flag.mjs";
 // Compare three ways to install a four-site test. The source interpreter
 // below annotates the orbit. Neither scanning loop asks for a command time.
@@ -283,7 +284,7 @@ function verticalReads(scope,s,t,bits){
 
 export function columnPanel(s){
   const {site=2,bits,lag=11}=s.signal.column;
-  const plot=s.signal.receiver?.flag?flagChart(s):s.signal.receiver?.direct?directChart(s):s.signal.receiver?portChart(s.signal.receiver,s.edit,s.flip):
+  const plot=s.signal.receiver?.route?returnChart(s):s.signal.receiver?.flag?flagChart(s):s.signal.receiver?.direct?directChart(s):s.signal.receiver?portChart(s.signal.receiver,s.edit,s.flip):
     s.signal.board?boardChart(s.signal.board):s.signal.span?spanChart(s.signal.span):"";
   const scope=bits?`<div class="station-scope">
       <div><h3>Fixed camera · site ${site}</h3>
@@ -382,17 +383,18 @@ function displayScope(panel,s,t){
     verticalReads(scope,s,t,bits);
     if(s.signal.receiver.direct)displayDirect(panel,s,t);
     if(s.signal.receiver.flag)displayFlag(panel,s,t);
-    const {reads}=s.signal.receiver,v=reads.findLast(a=>a.t<=t);
+    if(s.signal.receiver.route)displayReturn(panel,s,t);
+    const {reads,firstTrial=17}=s.signal.receiver,v=reads.findLast(a=>a.t<=t);
     if(v){
       const before=t===v.t&&v.raw!==v.word;
-      title="Sites 4–8 · trial "+(v.t-17)/13;
+      title="Sites 4–8 · trial "+(v.t-firstTrial)/13;
       word=before?v.raw:v.word;
       caption="At "+v.t+" · "+(before?"before edit":v.stay?"keep time":"send signal");
       news=before||v.stay?"Listening every tick":t<v.t+8?"Missing high in "+(v.t+8-t)+" ticks":"Signal received";
     }else{
       title="Sites 4–8 · live";
       word=s.read(t,4,5);
-      caption="First trial at tick 17";
+      caption="First trial at tick "+firstTrial;
       news="Waiting for 000";
     }
   }else if(s.signal.port){
