@@ -667,3 +667,5 @@ import Rule30.ForwardLoomDepthHistory
 import Rule30.HiddenTileAcornInputs
 import Rule30.CompassBellCrestSelectorSlot
 import Rule30.WatchHeadCanalForkResult
+import Rule30.WatchHeadCanalDiagonalPeriod
+import Rule30.ForwardLoomLiftLanguage
