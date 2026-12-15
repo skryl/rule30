@@ -4,6 +4,7 @@ Rows in the free set may change even their operation. Prefix generation
 sees only the other rows, the entry label and the declared capacity.
 """
 from argparse import ArgumentParser
+from bisect import bisect_right
 from functools import lru_cache
 
 from double_live_grid import Instruction, State
@@ -15,6 +16,33 @@ from two_reach_pool import _extend, catalog, prefixes
 TRANSFER = (Instruction("incX", 1), Instruction("decY", 0, 4),
             Instruction("incY", 3), Instruction("decX", 2, 1),
             Instruction("decX", 3, 5), Instruction("halt"))
+
+
+def date(x, y):
+    """First halt depth of the displayed transfer table."""
+    if min(x, y) < 0:
+        raise ValueError("negative operand")
+    n = x+y+1
+    return 2*n*n+n+2*y+3
+
+
+def gate_limit(size):
+    if size < 1:
+        raise ValueError("empty operand range")
+    return date(size-1, size-1)+1
+
+
+def recover(size, tick):
+    """Recover both operands from a hit on TRANSFER with free label 4."""
+    if tick < 0:
+        return None
+    _, ends = schedule(TRANSFER, State(0, 0, 0), size, (4,))
+    h = bisect_right(ends, tick)
+    for x in range(size):
+        for y in range(size):
+            if h == date(x, y):
+                return x, y
+    return None
 
 
 def limit(program, size):
@@ -108,6 +136,8 @@ def layout(program, pc, size, free=()):
     if not all(0 <= q < len(program) for q in free) or not 0 <= pc < len(program):
         raise ValueError("label outside the table")
     template = tuple(None if q in free else _signature(op) for q, op in enumerate(program))
+    if template == TRANSFER[:4]+(None, TRANSFER[5]) and pc == 0:
+        cutoff = gate_limit(size)
     return _layout(template, pc, size, cutoff)
 
 
@@ -153,3 +183,6 @@ if __name__ == "__main__":
     print(f"{len(ends)} stages, {ends[-1] if ends else 0} ticks, "
           f"{4*ends[-1]+1 if ends else 1} installed sites")
     print(f"stationary hits {hits}")
+    if hits:
+        size = args.size if args.size is not None else capacity(start)
+        print(f"decoded X,Y {recover(size, hits[0])}")

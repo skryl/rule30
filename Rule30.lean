@@ -188,6 +188,12 @@ import Rule30.DoubleTapeDispatchLoop
 import Rule30.CompassGrowthCounterRaceSelectPress
 import Rule30.TwoReachRaceMotionEdit
 import Rule30.TwoSixValveTrackResult
+import Rule30.TwoColumnSheetWidth
+import Rule30.DoubleTapeDispatchRing
+import Rule30.TwoSixValveLearnLatch
+import Rule30.TwoFiveVelocityChain
+import Rule30.TwoFiveVelocityPort
+import Rule30.DoubleRelaySignedAlarm
 -- End noncyclic research
 
 import Rule30.Cascade

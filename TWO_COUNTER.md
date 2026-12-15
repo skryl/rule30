@@ -91,10 +91,17 @@ requires an infinite input-dependent left tape and a moving sampler.
 
 ## Arithmetic and feedback on one orbit
 
+* [A signed binary register](DOUBLE_RELAY_SIGNED.md) receives an
+  increment, hold or decrement from the actual X result. Its digits
+  use the same ten cells for all three operations.
+* [A variable delay](TWO_FIVE_RESUME.md) can return to a common
+  continuation after either branch. Timing alignment can make the
+  required preparation very large.
 * [Two full debits](DOUBLE_RELAY_TWICE.md) act on the same arbitrary-width
   binary register. Their borrows authorize further debits of Y.
 * [The carry from a write](DOUBLE_TAPE_DISPATCH_LOOP.md) operates the
-  next guarded digit indefinitely. [A two-program race](TWO_REACH_RACE_FEEDBACK.md)
+  next guarded digit indefinitely. [Both recurring carry copies](DOUBLE_TAPE_DISPATCH_RING.md)
+  can be sampled at site zero. [A two-program race](TWO_REACH_RACE_FEEDBACK.md)
   can also control repeated arithmetic on the same orbit.
 * [A physical borrow](TWO_FIVE_VELOCITY.md) selects whether a spatial
   counter grows. [Its magnitude](TWO_FIVE_ARRIVAL.md) can determine
@@ -129,7 +136,8 @@ requires an infinite input-dependent left tape and a moving sampler.
   the program and initial counters from a stationary site while
   [online tap discovery](TWO_SIX_VALVE_SCOUT.md) locates the readout.
   [Unit-speed probes](TWO_SIX_VALVE_TRACK.md) now suffice to read
-  every step. The reader still uses growing external storage.
+  every step. [Counting occurrences](TWO_SIX_VALVE_LEARN.md) takes
+  linear memory in the protected width. The reader remains external.
 
 ## A smaller physical target
 

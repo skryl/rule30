@@ -45,6 +45,7 @@ test: all
 
 check: proofs test watch-replay
 	$(PYTHON) tests/crosscheck.py
+	$(PYTHON) tests/crosscheck_sheet.py
 
 sweep: fast
 	$(PYTHON) experiments.py sweep

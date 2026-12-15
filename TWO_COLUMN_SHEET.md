@@ -27,12 +27,50 @@ increment per register that leads to a running label. The bound there
 is M ((M+1)(2B+25))². It applies to the actual program. Other choices
 at free labels must independently meet the hypothesis at larger sizes.
 
+## Exact schedule for 85 programmable instructions
+
+Leave E, label 4 of [the two transfer loops](TWO_COLUMN_TRANSFER.md),
+entirely free. The other five instructions stay fixed. When the
+program first reaches E, X is the initial sum plus one and Y is zero.
+The following facts hold for all natural operands.
+
+* [A delayed first halt](Rule30/TwoColumnSheetDebit.lean) after more
+  than one additional instruction requires E to decrement X and
+  jump to HALT on zero. All other choices either stop immediately,
+  stop in one step or run forever.
+* Starting at E with X = k+1, a delayed reply must return there with
+  X = k in at most 4k+3 instructions. Two possible exits just return
+  to the original state. Neither can precede a first halt.
+* [The largest possible first-halt time](Rule30/TwoColumnSheetSharp.lean)
+  at X,Y is exactly 2n²+n+2Y+3 for n = X+Y+1. The example instruction
+  attains it. This gives a **sharp shared cutoff of 8B²−4B+3** at
+  positive capacity B, including the final stage.
+
+[Gate.generate](Rule30/TwoColumnSheetCode.lean) fills a common layout
+with the free instruction and the two operands. [Gate.sent](Rule30/TwoColumnSheetDate.lean)
+recovers both operands of the example instruction from one physical
+hit date and B. The intervals are common across all 85 choices. The
+inverse finds the interval and solves the first-halt date equation.
+It never runs the source.
+
+## Cost of a partially fixed table
+
+For M labels let C = 2M²+2M+1. With F free labels, capacity B and
+d stages, the input has at most 52(d + C^F B²)+1 sites.
+[Sheet.total](Rule30/TwoColumnSheetSpace.lean) assigns each retained
+trial to a satisfying completion and operand pair. Distinct first-halt
+histories cannot share that witness. [Sheet.width](Rule30/TwoColumnSheetWidth.lean)
+accounts for all stage delimiters and the spatial encoding.
+The proof counts completions without using them in the layout.
+
 ## Replay
 
 ```sh
 python3 two_column_sheet.py 1 1
 python3 two_column_sheet.py 2 3
 python3 -m unittest tests.test_two_column_sheet
+lake build Rule30.TwoColumnSheetWidth
+python3 tests/crosscheck_sheet.py
 ```
 
 The six-label example leaves E (label 4) free. For B=2 the script
@@ -41,7 +79,14 @@ At X=Y=1 the actual program halts after 26 instructions. The first
 stationary hit is tick 612. The test replays the full array for all
 85 choices at E and all four binary pairs and compares the detected
 stages with 100 steps of direct execution. For B=4 all sixteen pairs
-produce distinct hit dates with the example program.
+produce distinct hit dates with the example program. At X=2 and Y=3
+the only hit is at tick 1,990.
+
+[The Lean prefix compiler](Rule30/TwoColumnSheetFront.lean) filters
+impossible prefixes before extending them. It provably preserves the
+order of the original jobs. The crosscheck compares all 216,580
+time-column bits for B=2 with Python, including trials that reject
+and the exact positions of the delimiters.
 
 The Python search uses instruction masks and unary interval bounds.
 It prunes a repeated nondecreasing path when its increased registers

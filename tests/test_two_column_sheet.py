@@ -3,7 +3,7 @@ from bisect import bisect_right
 from itertools import product
 
 from double_live_grid import Instruction, State
-from two_column_sheet import TRANSFER, complete, layout, limit, replay, schedule
+from two_column_sheet import TRANSFER, complete, gate_limit, layout, limit, recover, replay, schedule
 from two_reach_pool import catalog
 
 
@@ -19,6 +19,7 @@ class SheetTests(unittest.TestCase):
     def test_free_gate(self):
         common = layout(TRANSFER, 0, 2, (4,))
         self.assertEqual(len(common), 22)
+        self.assertEqual(gate_limit(2), 27)
         self.assertEqual(limit(TRANSFER, 2), 247254)
         for op in catalog(6):
             p = TRANSFER[:4]+(op, TRANSFER[5])
@@ -40,8 +41,11 @@ class SheetTests(unittest.TestCase):
             depth = 2*n*n+n+2*y+3
             self.assertEqual(bisect_right(ends, hits[0]), depth)
             self.assertEqual(check_source(TRANSFER, s, depth+1), depth)
+            self.assertEqual(recover(4, hits[0]), (x, y))
             dates.add(hits[0])
         self.assertEqual(len(dates), 16)
+        self.assertIsNone(recover(4, 0))
+        self.assertIsNone(recover(4, ends[-1]))
         self.assertEqual(replay(TRANSFER, State(0, 1, 1), free=(4,))[0], (612,))
         self.assertEqual(len(complete(TRANSFER, State(0, 1, 1), free=(4,)).data), 2549)
 
