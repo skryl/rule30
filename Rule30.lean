@@ -608,3 +608,6 @@ import Rule30.CompassBellCrestGridSeriesInputs
 import Rule30.HiddenTileBufferPacket
 import Rule30.WatchHeadCanalGapList
 import Rule30.CompassBellApertureSevenMirrorControl
+import Rule30.WatchHeadCanalDockTagResult
+import Rule30.HiddenTileLoopCycle
+import Rule30.ForwardLoomPhaseInterval
