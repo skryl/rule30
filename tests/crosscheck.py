@@ -302,6 +302,47 @@ if tuple(map(int, multi)) != stored.encode((("decX", 0, 1), ("halt",)), RayState
     raise AssertionError("stored two-label input disagreement")
 print(f"Lean and Python agree on {len(rows)} complete stored and shortened patch pairs and a two-label record")
 
+# Finite multiply/divide compiler, including all jumps and command boundaries.
+import two_quotient as tq
+from two_ray import EXAMPLE
+
+quotient_source = r"""
+import Rule30.TwoPrimeSimulation
+open Rule30 Rule30.Two
+def p : Ray.Table 3 := fun q =>
+  match q.val with
+  | 0 => .decX 1 2
+  | 1 => .incY 0
+  | 2 => .decY 3 3
+  | _ => .halt
+def emit {k : Nat} : Instr (Fin k) → String
+  | .incX q => s!"incX {q.val}"
+  | .incY q => s!"incY {q.val}"
+  | .decX a b => s!"decX {a.val} {b.val}"
+  | .decY a b => s!"decY {a.val} {b.val}"
+  | .halt => "halt"
+def allOps := Prime.table (Quotient.finite 4) p
+def startState : Ray.State 3 := ⟨0,2,1⟩
+def display (i : Nat) : String :=
+  let k := Prime.clock p startState i
+  let v := iterateSource (Two.step allOps) (Prime.initial (Quotient.finite 4) p startState) k
+  s!"{k} {v.pc.val} {v.x} {v.y}"
+#eval IO.println (String.intercalate "\n" (List.ofFn fun i => emit (allOps i)))
+#eval IO.println (String.intercalate "\n" ((List.range 7).map display))
+"""
+lean = subprocess.run(["lake", "env", "lean", "--stdin"], input=quotient_source,
+                      stdout=subprocess.PIPE, text=True)
+if lean.returncode:
+    sys.exit(lean.stdout)
+orders = tq.translate(EXAMPLE)
+code, _ = tq.assemble(orders)
+visits = list(tq.replay(orders, 0, tq.pack(2, 1), 10))
+expected_rows = [" ".join(map(str, op)) for op in code]
+expected_rows.extend(" ".join(map(str, (t, *s))) for t, _, _, s in visits)
+if lean.stdout.splitlines() != expected_rows:
+    raise AssertionError("arithmetic compiler or instruction boundary mismatch")
+print(f"Lean and Python agree on {len(code)} arithmetic instructions and {len(visits)} visits")
+
 # Check the actual packet order, including the two conjugations of a block.
 import polynomial
 source = r"""

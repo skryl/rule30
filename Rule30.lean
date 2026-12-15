@@ -65,6 +65,12 @@ import Rule30.CompassGrowthCounterTableFastReject
 import Rule30.DoubleLiveLadderFirst
 import Rule30.DoubleRelayChoice
 import Rule30.DoubleLiveRouteParity
+import Rule30.TwoPrimeSimulation
+import Rule30.DoubleLiveLadderWitness
+import Rule30.DoubleLiveRouteModCycle
+import Rule30.DoubleRelayChoiceCurrent
+import Rule30.DoubleTapeGeometricPair
+import Rule30.TwoFeedbackControlInput
 -- End noncyclic research
 
 import Rule30.Cascade

@@ -114,13 +114,51 @@ python3 double_relay.py 3 --choice 3 --y-first --edit 0 0
 python3 double_relay.py 1 --choice 4
 python3 -m unittest discover -s tests -p test_double_relay.py
 python3 -m unittest discover -s tests -p test_two_feedback_compile.py
-lake build Rule30.DoubleRelayChoice
+lake build Rule30.DoubleRelayChoiceCurrent
 ```
 
 The first example gives one hit at 7,024. The second flips the first
 selector and removes the hit. Use `--edit k 1` to flip the output of
 pass k. Tests compare the four labels and both amounts on cropped
 physical rows against a separate INC/DECJZ interpreter.
+
+### Reading a snapshot without the center or time
+
+[Choice.Index](Rule30/DoubleRelayChoiceIndex.lean) adds **one isolated
+1** at site `18M+138`. The new patch width is `84M+139`. The
+instruction simulation and fixed detector continue to work on this
+row. Let e be the rightmost 1, and let h be the rightmost 1 at or to
+the left of `floor(e/2)`. Through the stop/sink decision, the outlying
+marker and the original packet have separate fronts at e and h.
+The original front starts at `6M+99` or `6M+101`, depending on g.
+Both fronts advance one cell east per tick. Thus
+
+```
+M = floor((e − h − 37) / 12)
+t = e − 18M − 138
+k = floor(t / 1040)
+c = 6M − 480k
+```
+
+[Index.exact](Rule30/DoubleRelayChoiceCurrent.lean) proves that a
+single snapshot gives the **source instruction number, label and both
+register values** at each checkpoint and gives no result between
+checkpoints. This covers every tick from 0 through `1040n+8`.
+At offset 8, two cells at c−8 and c−1 distinguish completion from
+an ordinary pass, and c+76 selects stop or sink. `Index.bounded`
+proves that any symmetric crop from −b to b with b at least e suffices.
+Values outside the crop may be arbitrary. The observer needs a
+finite right support bound, as supplied by a finite row representation.
+
+```python
+from double_relay import choice_current, choice_indexed
+from orbits import sample
+from rule30 import Row
+
+board = choice_indexed(1, 1, 1)
+_, (bits,) = sample(board, [(1048, -5000, 10001)])
+assert choice_current(Row(bits, -5000)) == (8, "stop", 0, 0)
+```
 
 The repeated branch chooses which register to increment and test
 first. The net decrement of both operands at each pass is fixed.

@@ -5,7 +5,8 @@ from double_counter import CLOCK, MARKER, State
 from double_relay import (CARRY, COMPLETED, HEAD, LARGE, PAIR, PROGRAM, RETURNED, STEER,
                           Carry, amount, amount_b, carry_command, carry_decode,
                           carry_install, carry_replay, carry_state, carry_trial,
-                          choice_decode, choice_install, choice_replay, command, decode,
+                          choice_current, choice_decode, choice_indexed, choice_install,
+                          choice_position, choice_replay, command, decode,
                           family_decode, family_install, family_replay,
                           family_state, family_trial, identify, install,
                           pair_decode, pair_install, pair_replay, pair_state,
@@ -380,7 +381,16 @@ class DoubleRelayTest(TestCase):
         for (x, y), g in product(((0, 0), (1, 2), (2, 1), (2, 2)), (0, 1)):
             row = choice_install(x, y, g)
             self.assertEqual(row.data[:-102], choice_install(x, y, 1-g).data[:-102])
+            marked = choice_indexed(x, y, g)
+            self.assertEqual(marked.data[:len(row.data)], row.data)
+            self.assertEqual(marked.data[len(row.data):].count("1"), 1)
             trace = choice_replay(row)
+            self.assertEqual(choice_replay(marked), trace)
+            b = marked.start+len(marked.data)+1040*max(x, y)+8
+            ticks = [1040*k+s for k in range(max(x, y)+1) for s in (0, 5, 6, 7)]
+            ticks.append(1040*max(x, y)+8)
+            _, crops = sample(marked, [(t, -b, 2*b+1) for t in ticks])
+            current = iter(choice_current(Row(raw, -b)) for raw in crops)
             self.assertEqual(len(trace.passes), max(x, y)+1)
             pc, q = "entry"+"XY"[g], [x, y]
             for k, visit in enumerate(trace.passes):
@@ -389,7 +399,8 @@ class DoubleRelayTest(TestCase):
                 lo, hi = c-1520*(c//480)-13, c+560*(c//480)+76
                 windows = [(visit.tick+s, lo, hi-lo) for s in (0, 5, 6, 7)]
                 _, snapshots = sample(row, windows)
-                for raw, label in zip(snapshots, visit.labels, strict=True):
+                for i, (raw, label) in enumerate(zip(snapshots, visit.labels, strict=True)):
+                    self.assertEqual(next(current), (4*k+i, pc, *q))
                     self.assertEqual(label, pc)
                     # Discard the entire exterior of the proved crop.
                     self.assertEqual(choice_decode(Row(raw, lo), c), (pc, *q))
@@ -402,6 +413,7 @@ class DoubleRelayTest(TestCase):
                         pc = targets[0]
                     else:
                         pc = targets[1]
+            self.assertEqual(next(current), (4*(max(x, y)+1), pc, 0, 0))
             self.assertEqual(q, [0, 0])
             self.assertEqual(pc == "stop", x < y or (x == y and g == x % 2))
             total = (len(row.data)-102)//72
@@ -445,3 +457,30 @@ class DoubleRelayTest(TestCase):
         for edit in ((0, 2), (-1, 0), (2, 0)):
             with self.assertRaises(ValueError):
                 choice_replay(row, edit)
+
+    def test_choice_position_every_tick(self):
+        # Use only a symmetric crop, at different finite bounds. Every
+        # intermediate tick through the decision must be rejected.
+        for g in (0, 1):
+            row = choice_indexed(1, 1, g)
+            b = row.start+len(row.data)-1
+            z = int(cone(row, -b-2*1048, b+1)[::-1], 2)
+            observed = {}
+            for t in range(1049):
+                limit = b+t
+                raw = f"{z >> (2*(1048-t)):0{2*limit+1}b}"[::-1]
+                crop = Row(raw, -limit)
+                self.assertEqual(choice_position(crop), (-row.start//66, t))
+                q = choice_current(crop)
+                if q is not None:
+                    observed[t] = q
+                z ^= (z >> 1) | (z >> 2)
+            self.assertEqual(list(observed), [0, 5, 6, 7, 1040, 1045, 1046, 1047, 1048])
+            self.assertEqual([q[0] for q in observed.values()], list(range(9)))
+            self.assertEqual(observed[1048], (8, "stop" if g else "sink", 0, 0))
+            self.assertEqual(choice_current(row, "python"), observed[0])
+            for late in (0, 1):
+                self.assertEqual(bool(choice_replay(row, (0, late)).hits), not g)
+        for invalid in (Row("000"), Row("11"), Row("11", right="1"), choice_install(1, 2)):
+            with self.assertRaises(ValueError):
+                choice_current(invalid)

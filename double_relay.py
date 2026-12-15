@@ -592,6 +592,46 @@ def choice_install(x, y, y_first=0, backend="auto"):
     return Row(tape + f"{PACKETS[1-g]:0102b}"[::-1], -66*(len(tape)//72), "10")
 
 
+def choice_indexed(x, y, y_first=0, backend="auto"):
+    """Put one timing marker beyond the choice packet."""
+    row = choice_install(x, y, y_first, backend)
+    m = -row.start//66
+    return Row(row.data+"0"*(12*m+36)+"1", row.start, row.left)
+
+
+def choice_position(row):
+    """Read width and elapsed ticks from the current marked row.
+
+    Use from launch through the stop/sink decision. Any extra zero
+    padding is harmless, and neither initial register is needed.
+    """
+    if "1" in row.right:
+        raise ValueError("expected a blank right exterior")
+    e = row.start+row.data.rindex("1")
+    h = row.start+row.data.rindex("1", 0, e//2-row.start+1)
+    m, rem = divmod(e-h-37, 12)
+    t = e-(18*m+138)
+    if rem not in (0, 2) or m < 12 or m % 8 != 4 or not 0 <= t <= 6*m-64:
+        raise ValueError("invalid timing marker")
+    return m, t
+
+
+def choice_current(row, backend="auto"):
+    """Return (instruction index, label, X, Y) at a marked checkpoint.
+
+    Return None between checkpoints. The supplied row must include
+    both positive fronts and the current data window around the center.
+    """
+    m, t = choice_position(row)
+    k, s = divmod(t, 1040)
+    c = 6*m-480*k
+    if s in (0, 5, 6, 7):
+        return 4*k+max(0, s-4), *choice_decode(row, c, backend)
+    if s == 8 and not (row[c-8] or row[c-1]):
+        return 4*k+4, ("sink" if row[c+76] else "stop"), 0, 0
+    return None
+
+
 def _choice_read(bit):
     """Read the current label and the two unary flags at a checkpoint."""
     phase = bit(27)+2*bit(28)
@@ -648,8 +688,10 @@ def choice_replay(row, edit=None):
     """
     from two_feedback import MASK, PACKETS
     from two_feedback_parity import DETECTOR
-    total, rem = divmod(len(row.data)-102, 72)
-    if rem or total < 6 or row.start != -66*total or row.left != "10" or row.right != "0":
+    total, rem = divmod(-row.start, 66)
+    width = len(row.data)
+    if (rem or total < 6 or width not in (72*total+102, 84*total+139)
+            or row.left != "10" or row.right != "0"):
         raise ValueError("invalid choice board")
     if edit is not None:
         k, late = edit
@@ -658,7 +700,7 @@ def choice_replay(row, edit=None):
         edit = k, _bit(late)
     end = 13*total+27
     lo = -64-end
-    z = int(cone(row, lo, 6*total+102)[::-1], 2)
+    z = int(cone(row, lo, row.start+width)[::-1], 2)
     hits, visits = [], []
     active, expected = True, None
     for t in range(end+1):
