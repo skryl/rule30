@@ -27,6 +27,32 @@ def seed():
     return int(match.group(1), 16)
 
 
+@lru_cache(None)
+def extended(margin=1024):
+    """Extra western cells for animation of the full detector neighborhood.
+
+    Tick 6415 is the exact Dock terminal with the phase-four medium
+    through site zero. Invert a longer interval of that same row.
+    """
+    from watch_head_canal_direct import undo
+    if margin < 0:
+        raise ValueError("negative margin")
+    medium = sum((COLUMNS[(64+margin-i) % 533] >> 4 & 1) << i for i in range(margin))
+    terminal = (walk(seed(), TERMINAL) << margin) | medium
+    raw = undo(terminal, TERMINAL)
+    if raw >> margin != seed() or walk(raw, TERMINAL) != terminal:
+        raise AssertionError("wrong extended seed")
+    return raw
+
+
+def preview(word):
+    """Exact finite cone through each example's final displayed tick."""
+    if len(word) > 2 and word not in ("000", "001"):
+        raise ValueError("unsupported preview")
+    age, site = placement(word)
+    return Row(f"{walk(extended(), age):b}"[::-1], LEFT-1024+age-site)
+
+
 def placement(word):
     """Absolute tick and site on the common orbit, from the raw tape."""
     age = 2*launch(0, binary(word))

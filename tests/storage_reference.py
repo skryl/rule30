@@ -96,6 +96,52 @@ def expected(mode, word, state):
             return install(428, word)
         n, tape = word.split("/")
         return (common if mode == "qcommon" else install)(int(n), tape)
+    if mode == "qgrow":
+        from watch_head_canal_lane import CARRIER, digits
+        from watch_head_canal_lane_full import preview
+        width = 78600
+        bits = list(preview(1, width).data[:width+21])
+        bits[width+17] = word[0]
+        bits[width+(12 if word[0] == "1" else 11)] = str(1-int(word[1]))
+        r = digits(CARRIER, 36)
+        return Row("".join(bits), -width, "0", r[21:]+r[:21])
+    if mode == "qretry":
+        from compass_queue_flare_retry import encode
+        n, tape = word.split("/")
+        return encode(int(n), tape)
+    if mode == "qlane":
+        from watch_head_canal_lane_full import preview
+        return preview(int(word[0]))
+    if mode == "qseed":
+        from watch_head_canal_dock_seed import preview
+        return preview("" if word == "-" else word)
+    if mode == "qspan":
+        from compass_queue_flare_span import encode
+        n, tape = word.split("/")
+        return encode(int(n), int(tape[0]))
+    if mode == "qfront":
+        from watch_head_canal import WALL
+        from watch_head_canal_frontier import SEEDS
+        phase, n = map(int, word.split("/"))
+        j = (phase-1) % 13
+        return Row(f"{SEEDS[j]:b}"[::-1], 41*n+1, WALL[41*phase:]+WALL[:41*phase])
+    if mode == "rdrum":
+        from hidden_tile_drum import seed
+        return seed(*map(int, word.split("/")))
+    if mode == "rlive":
+        from hidden_tile_live import preview
+        return preview(16, int(word[0]))
+    if mode in ("btwist", "btorch"):
+        if mode == "btwist":
+            from compass_bell_aperture_seven_twist import encode, read_time
+            r = encode(word.upper())
+            end = read_time(len(word))+64
+        else:
+            from compass_bell_aperture_seven_torch import encode, read_time
+            bits, k, gate = word.split("/")
+            r = encode(bits, int(k), int(gate))
+            end = read_time(len(bits), int(k))+96
+        return Row(r.data[1-end-552-r.start:], 1-end-552, r.left, r.right)
     if mode == "qecho":
         from watch_head_canal_dock_echo import install
         return install(word)

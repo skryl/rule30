@@ -37,7 +37,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,425);
+  assert.equal(titles.size,442);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -836,6 +836,69 @@ import {controllerModes} from "../docs/controller-engine.mjs";
   assert.deepEqual([b.events.at(-1).value,c.events.at(-1).value],["0","1"]);
   assert.throws(()=>storageRun(null,{mode:"bell",word:"01"}));
   assert.throws(()=>storageRun(null,{mode:"qcontact",word:"-"}));
+  for(const flip of [false,true]){
+    const gate=replayStorage({mode:"qlane",word:"10",flip}).signal;
+    assert.equal(gate.launch,flip?null:63834);
+    assert.equal(gate.field,flip?0xa8c800:0xa23800);
+    for(const word of ["10","001"]){
+      const s=replayStorage({mode:"qseed",word,flip}).signal;
+      assert.equal(s.first,flip?null:7168-s.raw);
+      assert.equal(s.qualified,s.first);
+    }
+    for(const n of [0,4,99]){
+      const a=replayStorage({mode:"qspan",word:n+"/11",flip});
+      assert.equal(a.signal.first,7597+26*n+(flip?2112:0));
+    }
+    for(const word of ["4/1","0/0","99/0","1/1"]){
+      const r=replayStorage({mode:"rdrum",word,flip});
+      assert.equal(r.signal.first,word.endsWith("1")||flip?91*r.signal.n+182:null);
+    }
+    for(const word of ["1/2","0/0","0/11"]){
+      const q=replayStorage({mode:"rlive",word,flip});
+      const [b,k]=word.split("/").map(Number);
+      let bits=String(b);
+      for(let i=0;i<12;i++)bits+=i===k&&flip?1:1-Number(bits.at(-1));
+      assert.equal(q.signal.states,bits);
+    }
+  }
+  assert.equal(replayStorage({mode:"qlane",word:"00"}).signal.field,0xa3e800);
+  assert.equal(replayStorage({mode:"qspan",word:"3/01"}).signal.first,null);
+  for(const word of ["-","0","1","00","01","11","000"]){
+    const s=replayStorage({mode:"qseed",word}).signal;
+    if(word==="000"){
+      assert.equal(s.first,1022);
+      assert.equal(s.signature,1737451);
+      assert.equal(s.qualified,null);
+    }
+  }
+  for(let i=0;i<13;i++){
+    const n=i?i:99;
+    const a=replayStorage({mode:"qfront",word:i+"/"+n});
+    assert.equal(a.signal.first,129*n+10-(i+12)%13);
+  }
+  for(const [word,states] of [["0X","001"],["I","00"],["IX1XI","001100"],["x0i","0100"]])
+    assert.equal(replayStorage({mode:"btwist",word}).signal.states,states);
+  for(const [word,yes] of [["101/2/4",false],["1/0/0",true],["11/2/2",true],["00/3/4",true],["0/0/0",false],["110/4/6",true]])
+    assert.equal(replayStorage({mode:"btorch",word}).signal.first!==null,yes);
+  for(const [mode,word] of [["qlane","11"],["qseed","101"],["qspan","1/00"],["qfront","13/1"],["rdrum","2/3"],["rlive","0/12"],["btwist","F"],["btorch","1/3/4"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
+  for(const [word,flip,hit] of [["2/00",false,null],["2/01",false,4503],["2/01",true,4580],
+      ["0/10",false,194],["2/11",true,4503],["99/11",false,2779]]){
+    assert.equal(replayStorage({mode:"qretry",word,flip}).signal.first,hit);
+    const s=storageRun(null,{mode:"qretry",word,flip}).signal;
+    assert.equal(s.tagFirst,(word==="2/01"&&flip)||s.track==="00"?null:s.track==="01"?790:0);
+  }
+  for(const [word,flip,states] of [["IX",false,"001"],["IX",true,"010"],["XI",true,"010"],["I1",true,"011"]]){
+    assert.equal(replayStorage({mode:"btwist",word,flip}).signal.states,states);
+  }
+  assert.throws(()=>storageRun(null,{mode:"qretry",word:"4/001"}));
+  for(const [word,flip] of [["00",false],["01",false],["10",false],["10",true],["11",false]]){
+    const r=replayStorage({word,flip,mode:"qgrow"});
+    assert.equal(r.signal.grows,word.endsWith("1"));
+    assert.equal(r.signal.launch,word==="10"&&!flip?63834:null);
+    assert.equal(r.signal.provedArrival,r.signal.launch?8297001:null);
+  }
+  assert.throws(()=>storageRun(null,{mode:"qgrow",word:"1"}));
   for(const flip of [false,true]){
     for(const [word,t] of [["1",610],["100",39346],["110",38914],["10000",2518450]]){
       const q=replayStorage({mode:"qecho",word,flip});

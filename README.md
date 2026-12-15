@@ -21,6 +21,15 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+**[Try the growing queue](https://rule30.computer/#circuits?demo=growth&mode=qgrow&t=63810).**
+On `10`, the first command writes a one. That one writes its own child,
+which reaches the marked instruction at tick 63,810. The first `01`
+at absolute sites 0 and 1 follows at tick **8,297,001**. On `00` the
+queue empties. On `01` and `11` it grows forever without a mark. All
+three negative inputs stay silent. The [proof](WATCH_HEAD_CANAL_LANE_GROWTH.md)
+covers four inputs and one prepared opportunity for the positive mark.
+The growing cases lock early, before the long write completes.
+
 [One command per Rule 30 tick](WATCH_HEAD_CANAL_BEAT.md) now works
 on a restricted 36-phase family. At each live visit to phase 15,
 site 1 is the head bit. The first stationary pair `01` at sites
@@ -28,8 +37,8 @@ site 1 is the head bit. The first stationary pair `01` at sites
 The installation uses a known formula for candidate positions.
 The proof covers unbounded input sizes and infinite silent runs.
 
-[Two generations now reach one fixed alarm](WATCH_HEAD_CANAL_DOCK_SEED.md).
-On `10` a generated one at tick 818 writes the child that trips
+[In a separate two-generation experiment](WATCH_HEAD_CANAL_DOCK_SEED.md),
+the alarm is a fifteen-cell word. On `10` a generated one at tick 818 writes the child that trips
 the detector at 7,090. The proof covers all inputs of length at
 most two. The plain detector gives a false alarm on `000`.
 A second local test rejects that occurrence. Keeping it reliable
@@ -46,7 +55,9 @@ quickly a generated bit can affect a fixed detector.
 
 [Span](COMPASS_QUEUE_FLARE_SPAN.md) carries a generated signal
 an arbitrary distance. [Drum](HIDDEN_TILE_DRUM.md) can wait through
-arbitrarily many misses. Their interfaces do not yet fit together.
+arbitrarily many misses. With its western field protected through site
+24, [every Fast Queue clock triggers Drum](HIDDEN_TILE_DRUM_DECISION.md),
+including clocks that never encounter a mark.
 The [return-time bound](WATCH_HEAD_CANAL_REVERSE.md) shows why a
 universal alarm using the standard Canal wall needs room for a
 long delay if it depends on the marked tap.
@@ -60,6 +71,10 @@ instruction. An empty queue is silent.
 
 | Run the experiment | What to try |
 | --- | --- |
+| [A growing queue](https://rule30.computer/#circuits?demo=growth&mode=qgrow&t=63810) | On `10` a generated one writes the marked child. Compare `01` and `11`. Both grow forever while the detector remains silent. |
+| [A packet sent home](https://rule30.computer/#circuits?demo=growth&mode=qlane&t=63834) | Follow the first three of 63,823 hops. Flip one cell four ticks before the child reaches the station. |
+| [Two tries at one instruction](https://rule30.computer/#circuits?demo=growth&mode=qretry&t=790) | Flip a generated head on `2/01`. The moving 22-cell reader stays silent. The fixed alarm arrives 77 ticks late. |
+| [A register with four commands](https://rule30.computer/#circuits?demo=growth&mode=btwist&t=84) | Try `IX`. Flip the bit generated during I and watch X consume the new value. |
 | [Trigger a written one](https://rule30.computer/#circuits?demo=growth&mode=qecho&word=10000&t=2490370) | Change one generated bit after the write. Follow it through the second miss to the third trial. |
 | [Label a Queue tap](https://rule30.computer/#circuits?demo=growth&mode=qdock&t=33202) | Read the inverted head on site 0. Compare two input letters reaching the same detector. |
 | [One tick per command](https://rule30.computer/#circuits?demo=growth&mode=qbeat&t=24782) | Inspect the actual head one tick early, then compare `1/1` with `0/1`. |

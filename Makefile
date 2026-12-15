@@ -65,6 +65,7 @@ site-storage: orbit_fast preload_fast
 	$(PYTHON) paper/observe-data.py
 	$(PYTHON) paper/returning-data.py
 	$(PYTHON) paper/four-data.py
+	$(PYTHON) paper/receiver-data.py
 
 site-offline:
 	$(PYTHON) paper/return-data.py
