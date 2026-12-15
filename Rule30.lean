@@ -453,3 +453,4 @@ import Rule30.Quad.GliderPulseSensor
 import Rule30.Quad.GliderPulseDiagnostic
 import Rule30.CompassQueueSpliceEncoding
 import Rule30.CompassAbacusPulse
+import Rule30.ForwardWave
