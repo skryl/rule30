@@ -32,7 +32,7 @@ export const groups={
   "Registers and counters":["coupled","sequence","scale","signed","archive","seven","actions"],
 };
 export const newGroups={
-  "Stationary halt tests":["qtwin","brelay","qswitch","batch","shutter","qcycle","qfirst","qsieve","bstation","aperture"],
+  "Stationary halt tests":["qcanal","qnor","qrearm","bgrow","sparse","qtwin","brelay","qswitch","batch","shutter","qcycle","qfirst","qsieve","bstation","aperture"],
   "Cyclic tag systems":["siren","bell","qcontact","tagqueue","tagmark"],
   "Allocation and width":["tide","walk","slots","reclaim"],
   "Repeated decisions":["stopcell","threegate","equity","sweepread","tritloop"],

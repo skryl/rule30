@@ -89,6 +89,29 @@ def expected(mode, word, state):
     if mode == "aperture":
         from compass_bell_aperture import encode
         return encode(word)
+    if mode == "qcanal":
+        from watch_head_canal import install
+        n, tape = word.split("/")
+        return install(int(n), "" if tape == "-" else tape)
+    if mode == "qnor":
+        from compass_queue_flare_nor import encode
+        return encode("" if word == "-" else word)
+    if mode == "qrearm":
+        from watch_head_rearm import install, charge
+        return install(charge("" if word == "-" else word))
+    if mode == "bgrow":
+        from compass_bell_crest_growth import board
+        q, tape = word.split("/")
+        return board(int(q), "" if tape == "-" else tape)
+    if mode == "sparse":
+        from sparse_tag import packets
+        from hidden_tile_balance import cutoff, install
+        data = packets("" if word == "-" else word)
+        full = install(data)
+        # The browser omits the part of the timing stripe beyond the
+        # backwards light cone. Compare the entire remaining patch.
+        start = max(full.start, -cutoff(len(data)) - 640)
+        return Row(full.data[start - full.start:], start, full.left, full.right)
     if mode == "qtwin":
         from watch_head_twin import encode, tape
         k, ab = word.split("/")

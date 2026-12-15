@@ -602,3 +602,12 @@ import Rule30.CompassQueueFlareNorResult
 import Rule30.SparseTagLanguage
 import Rule30.CompassBellCrestChain
 import Rule30.CompassBellApertureFiveWire
+import Rule30.HiddenTileDifferencePacket
+import Rule30.CompassQueueFlareFocusLast
+import Rule30.CompassQueueFlareFocusAny
+import Rule30.ForwardLoomAlternatingResult
+import Rule30.WatchHeadCanalPatch
+import Rule30.WatchHeadCanalParityWrite
+import Rule30.CompassBellCrestPadded
+import Rule30.SparseTagDirectBound
+import Rule30.CompassBellApertureSevenTrial

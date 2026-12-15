@@ -128,3 +128,19 @@ python3 compass_bell_reflect.py 000101 --literal --packets
 
 The installer computes the XORs. The detector performs the population
 test. Neither construction selects a command time for an observer.
+
+## A linear packet layout
+
+[Direct](Rule30/CompassBellReflectDirect.lean) proves a third option.
+Instead of writing all pairs, duplicate each sign and set the
+threshold to the original length. [The same nine cells](HIDDEN_TILE_DIFFERENCE.md)
+report an early or late pulse on either type of imbalance. On the
+walk family each step selects one independent 16,560-cell block.
+The first report for `00` is at 29,784, for `11` at 32,486, and
+for `01` or `10` there is no report. On a general valid record the
+single-bit routing pass still precedes installation.
+
+~~~sh
+python3 compass_bell_reflect.py 00 --direct
+python3 compass_bell_reflect.py 000101 --literal --direct
+~~~

@@ -1,5 +1,5 @@
-// Prepare the timing stripe for hidden_tile_balance.py. Only a length and
-// seventeen pairs of phase bits enter the inverse. No data packet is read.
+// Prepare the timing stripe for the two population tests. Only a length,
+// a mode and seventeen clock pairs enter the inverse. No data packet is read.
 #include <array>
 #include <cstdint>
 #include <iostream>
@@ -28,7 +28,12 @@ std::array<Unit, 4 << width> inverse() {
 }
 }  // namespace
 
-int main() {
+int main(int argc, char **argv) {
+    const bool difference = argc == 2 && std::string(argv[1]) == "--difference";
+    if (argc > 1 && !difference) {
+        std::cerr << "usage: hidden_tile_pin [--difference]\n";
+        return 1;
+    }
     std::int64_t ticks;
     std::string clock;
     if (!(std::cin >> ticks >> clock) || ticks < 0 ||
@@ -39,14 +44,14 @@ int main() {
     }
     const auto table = inverse();
     const auto n = 3 * ticks + 8;
-    std::vector<Unit> cells((n + width - 1) / width, 0x555);
-    cells[0] |= 0x7f;
+    std::vector<Unit> cells((n + width - 1) / width, difference ? 0xaaa : 0x555);
+    cells[0] = difference ? 0xa82 : 0x57f;
     for (std::int64_t u = 0; u < ticks; ++u) {
-        // See Station.tail. At age u+1 all rays i >= 6+3*(u+1) are
+        // See Station.tail and Difference.tail. Rays i >= 6+3*(u+1) are
         // alternating, so the additional chunk (if any) is known.
         const auto len = (9 + 3 * u + width - 1) / width;
         if (u && len > (6 + 3 * u + width - 1) / width)
-            cells[len - 1] = (u & 1) ? 0xaaa : 0x555;
+            cells[len - 1] = ((u & 1) != difference) ? 0xaaa : 0x555;
         unsigned carry = unsigned(clock[(ticks - 1 - u) % 17] - '0') << width;
         for (std::int64_t j = 0; j < len; ++j) {
             unsigned z = table[carry | cells[j]];
@@ -56,7 +61,7 @@ int main() {
     }
     std::string out(n, '0');
     for (std::int64_t i = 0; i < n; ++i) {
-        unsigned bit = i >= 6 + 3 * ticks ? ((ticks ^ i) % 2 == 0)
+        unsigned bit = i >= 6 + 3 * ticks ? ((ticks ^ i) % 2 == difference)
                                           : (cells[i / width] >> (i % width)) & 1;
         out[n - 1 - i] += char(bit);
     }

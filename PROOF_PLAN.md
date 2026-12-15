@@ -60,6 +60,12 @@ tick 1,296 on an unmarked one-bit input. A cutoff fixes three short
 cases. The next goal is to qualify samples from the command itself
 and preserve the renewal for an unknown number of commands.
 
+[A seven-tick Bell receiver](COMPASS_BELL_SEVEN.md) listens to
+three cells of a growing word. Each rejected request restores the
+entrance, with no extra prepared material consumed by the receiver.
+A 19-bit example waits through 527 rejections. Find a cyclic
+program whose live commands supply exactly those three inputs.
+
 **Transmission without a time limit.** [Canal](WATCH_HEAD_CANAL.md)
 sends a generated Queue write through any number n of identical
 relays. The pair at sites 0 and 1 first reads 01 at tick 1,142+129n.
@@ -74,6 +80,15 @@ is still on command one. [Two interventions](WATCH_HEAD_CANAL_GATE.md)
 can recreate the sender's local 01 at the right instant while
 the next station stays silent forever. A pair alone does not
 certify a transmitted packet.
+
+[Two full generations](WATCH_HEAD_CANAL_PARITY.md) now lead to a
+genuine Queue write, followed by a fixed alarm after any requested
+relay distance. For a binary word of length L with H ones there
+are 12L+2H+6 commands before the selected inspection. The newly
+written bit triggers the alarm exactly for odd H. Changing just
+that cell at inspection reverses the outcome. Two passes over the
+initial input still determine when to open the receiver. Replace
+this timing calculation with a gate driven by each command.
 
 **First mark after generation.** The [four-tick clock](COMPASS_QUEUE_FAST.md)
 supports a [two-entry Sentry](WATCH_HEAD_FIRST.md) with an unmarked
@@ -123,6 +138,13 @@ The alarm language on these inputs is nonregular. This reduction
 uses a special lifting of Trim. Extend it to a tape on which each
 comparison changes the operands of a subsequent comparison.
 
+A [returning packet](FORWARD_LOOM_TOGGLE.md) carries a bit that
+changes on every crossing. On a [family of Trim tapes](FORWARD_LOOM_ALTERNATING.md)
+two levels n and m decrease while the packet bit alternates. A
+stationary detector reports at 832+286n if n is smaller or both
+levels equal the same even number. Odd ties keep rewriting in
+silence. The installer computes the two levels independently.
+
 **Rearming on a miss.** [A six-command table](COMPASS_BELL_DIGITS.md)
 compares regenerated counts one binary digit at a time. Equal counts
 loop forever. The first physical implementation compares the two
@@ -146,6 +168,17 @@ Different queues can still have the same pair of lengths.
 [A second layout](HIDDEN_TILE_BALANCE.md) prepares no counts. Each
 of the quadratically many position pairs selects a fixed packet
 using the XOR of two signs. Rule 30 performs the population test.
+[A linear layout](HIDDEN_TILE_DIFFERENCE.md) gives each bit one
+independent block. The fixed word `010101101` at sites −11 through
+−3 reports both sides of a threshold. Too few ones produce an early
+pulse and too many produce a delayed contact. An exact tie pins a
+stripe across the detector forever. Duplicating each bit and setting
+the threshold to the original length tests for unequal populations.
+The length still determines a deadline for every possible report.
+On [two literal fields](SPARSE_TAG.md#one-packet-per-free-bit) of
+length n, use a single 8,280-cell packet per free bit. Even a
+length-specific scanner reading the entire installed patch once
+needs at least n+1 states. The same bound holds on the source.
 
 [Five-state programs](COMPASS_BELL_FIVE.md) implement any finite
 Boolean formula with a stationary alarm, using a register and a
@@ -155,6 +188,17 @@ An [alternative layout](COMPASS_BELL_FIVE_WIRE.md) only uses
 constants and copies of one input bit or its complement at each
 site. Its controller grows exponentially in the instruction count.
 Find a way to generate the next instruction on demand from the state of the queue.
+
+**An arbitrary table at a selected command.** [Focus](COMPASS_QUEUE_FLARE_FOCUS.md)
+takes a count k of initial bits to process. With k no larger than
+the input, its stationary four-cell alarm reports exactly when that
+command is marked. Processing the entire initial tape can therefore
+test a generated head. With k fixed, the timing ignores all remaining
+input bits. The earlier Queue launches and the selected one share
+a single uninterrupted clock. Timing and space can be exponential.
+A particular selector works on all 15 tapes through length three
+for a four-phase program. It misses `1010`. Remove the need to
+select one command in advance.
 
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
@@ -250,6 +294,15 @@ breaks down when past writes decide future phase alignment.
 A [chain of aligned rules](COMPASS_BELL_CREST_CHAIN.md) takes
 exponentially many commands to its first mark, or doubles the tape
 forever. The length of the chain is fixed by the program.
+
+[The padded construction](COMPASS_BELL_CREST_PADDED.md) supplies
+the full Lean interface for this aligned family. Either of two
+different stationary detectors works on its own. A [separate
+decoder](COMPASS_BELL_CREST_SCOPE.md) recovers the original input
+and elapsed depth from a finite window, then computes the source
+frame externally. Its window and work can grow without bound.
+The initial installation uses the aligned phase graph and a slot
+for every candidate. General phase drift still needs a new method.
 
 **Two tests on unbounded inputs.** [Aperture](COMPASS_BELL_APERTURE.md)
 reports the first generated mark of a five-command family at exactly
