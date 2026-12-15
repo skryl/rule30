@@ -79,6 +79,14 @@ The alarm language on these inputs is nonregular. This reduction
 uses a special lifting of Trim. Extend it to a tape on which each
 comparison changes the operands of a subsequent comparison.
 
+**Rearming on a miss.** [A six-command table](COMPASS_BELL_DIGITS.md)
+compares regenerated counts one binary digit at a time. Equal counts
+loop forever. The first physical implementation compares the two
+counts directly. A separate [XOR station](COMPASS_BELL_XOR.md) checks
+any list of literal pairs. It resets on a miss and continues with
+the rest of the program intact. Seek a way to obtain those operands
+from each evolving queue in time for the next test.
+
 **Arbitrarily many zero commands.** A [Flare receiver](COMPASS_QUEUE_FLARE_PREFIX.md)
 recognizes the two-command program on the empty input and on every tape
 of zeros followed by a single bit. When the number t of leading zeros

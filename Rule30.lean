@@ -485,3 +485,5 @@ import Rule30.CompassBellCrestStation
 import Rule30.HiddenTileRelayCode
 import Rule30.ForwardLoomGuard
 import Rule30.WatchHeadSieveAppends
+import Rule30.CompassBellApertureSplit
+import Rule30.CompassBellApertureXor
