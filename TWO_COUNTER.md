@@ -35,6 +35,8 @@ starting counters in the single detector date.
 [For all four-label tables](TWO_COLUMN_HEIGHT.md), 40B stages
 suffice. For any label count an effective bound on the smaller
 counter throughout first-halt paths would make halting decidable.
+[Five labels](TWO_COLUMN_BLIND.md) admit a quadratic cutoff. An
+exceptionally late first halt would require six distinct labels.
 
 ## Unbounded halting on a moving ray
 

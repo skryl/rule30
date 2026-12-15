@@ -2,7 +2,7 @@
 
 from typing import NamedTuple
 
-from orbits import sample
+from orbits import rewind, sample
 from rule30 import Row, binary
 
 PATTERN = "11101010101"
@@ -28,25 +28,17 @@ def wire(trials):
     return "".join(t.word() for t in trials)
 
 
-def prescribe(trace):
+def prescribe(trace, backend="auto"):
     """Stream.encode for a finite time column followed by ones forever.
 
-    Pack time in increasing bit positions. Positive sites start blank.
-    Site 1 is forced low after nine high driver ticks. Further ones
-    keep this neighbor low. The inverse uses only the given trace.
+    First compute site one's response to the drive from initially blank
+    positive sites. Then rewind from the alternating terminal half-row.
     """
     n = len(binary(trace))
-    state = right = 0
-    for t, bit in enumerate(trace+"1"*9):
-        right |= (state & 1) << t
-        state = ((state << 1) | int(bit)) ^ (state | (state >> 1))
-    assert state & 3 == 2
-    center = int("1"*(3*n+1)+trace[::-1], 2)
-    seed = bytearray(4*n+1)
-    for i in range(4*n, -1, -1):
-        seed[i] = 48+(center & 1)
-        center, right = (center >> 1) ^ (center | right), center
-    return Row(seed.decode(), -4*n, "01")
+    if backend == "auto" and n < 512:
+        backend = "python"
+    cells = rewind(trace, "10", 4*n+1, backend, drive_east=True)
+    return Row(cells, -4*n, "01")
 
 
 class Trace(NamedTuple):
@@ -59,7 +51,7 @@ def replay(trials, *, extra=20, backend="auto"):
     if extra < 0:
         raise ValueError("negative continuation")
     trace = wire(trials)
-    row = prescribe(trace)
+    row = prescribe(trace, backend)
     _, words = sample(row, ((t, -10, 11) for t in range(len(trace)+extra+1)), backend)
     return Trace("".join(w[-1] for w in words),
                  tuple(t for t, w in enumerate(words) if w == PATTERN))

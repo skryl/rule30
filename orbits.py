@@ -50,16 +50,18 @@ def sample(row, windows, backend="auto", *, flip=None):
     return name, samples
 
 
-def rewind(commands, terminal, width, backend="auto"):
+def rewind(commands, terminal, width, backend="auto", *, drive_east=False):
     """Bit-parallel temporal columns, from site zero to the west.
 
     Low bits are early. The top bit in each column comes from the
-    required last row. Commands prescribe site zero only until a hit.
+    required last row. By default site one is fixed low. With drive_east,
+    positive sites start blank and evolve under the prescribed site zero.
     """
     if width < 0 or not terminal or set(terminal) - {"0", "1"} or set(commands) - {"0", "1"}:
         raise ValueError("expected binary drive, nonempty terminal and nonnegative width")
     if backend != "python" and (backend != "auto" or EXE.is_file()):
-        proc = run([EXE, backend, "--west", str(width)], input=commands+"\n"+terminal+"\n",
+        mode = "--west-driven" if drive_east else "--west"
+        proc = run([EXE, backend, mode, str(width)], input=commands+"\n"+terminal+"\n",
                    text=True, capture_output=True, check=True)
         name, result = proc.stdout.splitlines()
         if len(result) != width or (backend != "auto" and name != backend):
@@ -69,6 +71,11 @@ def rewind(commands, terminal, width, backend="auto"):
     high = 1 << ticks
     mask = high-1
     a, b = int(commands[::-1] or "0", 2), 0
+    if drive_east:
+        state = 0
+        for t, bit in enumerate(commands):
+            b |= (state & 1) << t
+            state = ((state << 1) | int(bit)) ^ (state | (state >> 1))
     cells = bytearray(width)
     for j in range(width):
         if terminal[j % len(terminal)] == "1":

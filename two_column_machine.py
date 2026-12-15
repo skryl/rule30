@@ -63,7 +63,18 @@ def _live(prefix, size):
     # lower bounds are irreversible, even if more edges are later appended.
     return (prefix.path[-1][0] != "wait"
             and any(mask & 1 for mask in prefix.rows)
-            and all(d is None or 1-d < size for d in prefix.bounds[::2]))
+            and all(d is None or 1-d < size for d in prefix.bounds[::2])
+            and _open(prefix))
+
+
+def _open(prefix):
+    # A row still allowing HALT is unused. If the endpoint was already
+    # used and every used row is fixed, all exits have occurred: an INC
+    # has just one, and choosing one DEC exit leaves every other target
+    # available until the opposite branch occurs. Thus the used labels
+    # form a closed set, with no possible future first halt.
+    return (bool(prefix.rows[prefix.place[0]] & 1)
+            or any(not (mask & 1) and mask.bit_count() > 1 for mask in prefix.rows))
 
 
 def _box(prefix, pc):

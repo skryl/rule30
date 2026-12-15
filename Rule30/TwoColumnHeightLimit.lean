@@ -52,10 +52,14 @@ theorem volume (m n : Nat) : (domain m n).length=(m+1)*n := by
 theorem contains (q : Label m) {y n : Nat} (e : y<n) : (q,y)∈domain m n :=
   Pool.cross_mem _ (Pool.label_mem q) (List.mem_range.mpr e)
 
-theorem limit (a : First.atStep p s h) (l : t≤h) (floor lo n : Nat)
-    (u : s.x≤floor) (band : ∀ j, j≤t → floor<(stateAt p s j).x →
-      lo≤(stateAt p s j).y ∧ (stateAt p s j).y<lo+n) :
-    (stateAt p s t).x≤floor+(m+1)*n := by
+theorem peak {α : Type} [DecidableEq α] (p : Table m) (s : State m) (t floor : Nat)
+    (u : s.x≤floor) (labels : List α) (tag : State m → α)
+    (band : ∀ j, j≤t → floor<(stateAt p s j).x → tag (stateAt p s j)∈labels)
+    (decreases : ∀ i j, i<j → j≤t → floor<(stateAt p s i).x →
+      floor<(stateAt p s j).x → tag (stateAt p s i)=tag (stateAt p s j) →
+      (∀ k, i≤k → k<j → 0<(stateAt p s k).x) →
+      (stateAt p s j).x≤(stateAt p s i).x) :
+    (stateAt p s t).x≤floor+labels.length := by
   let k := (stateAt p s t).x-floor
   let P := fun i j => j≤t ∧ (stateAt p s j).x=floor+1+i ∧
      ∀ z, j<z → z≤t → floor+1+i<(stateAt p s z).x
@@ -65,14 +69,10 @@ theorem limit (a : First.atStep p s h) (l : t≤h) (floor lo n : Nat)
   have spec (i : Nat) (e : i<k) : P i (pos i) := by
     rw [show pos i=Classical.choose (ex i e) by simp [pos,e]]
     exact Classical.choose_spec (ex i e)
-  have bounds (i : Nat) (e : i<k) :=
-    band (pos i) (spec i e).1 (by rw [(spec i e).2.1];omega)
-  let f := fun i => ((stateAt p s (pos i)).pc,(stateAt p s (pos i)).y-lo)
-  have y : k≤(domain m n).length := by
-    apply size _ f
+  have y : k≤labels.length := by
+    apply size _ (fun i => tag (stateAt p s (pos i)))
     · intro i e
-      have b := bounds i e
-      exact contains _ (by omega)
+      exact band _ (spec i e).1 (by rw [(spec i e).2.1];omega)
     intro i j d e same
     obtain ⟨qi,wi,fi⟩ := spec i (by omega)
     obtain ⟨qj,wj,fj⟩ := spec j e
@@ -82,18 +82,29 @@ theorem limit (a : First.atStep p s h) (l : t≤h) (floor lo n : Nat)
       · rw [eq] at wi;omega
       have := fj _ gt qi
       omega
-    have bi := bounds i (by omega)
-    have bj := bounds j e
-    simp only [f,Prod.mk.injEq] at same
-    have r := falls a ij (Nat.le_trans qj l) same.1 (by omega) (by
+    have r := decreases _ _ ij qj (by omega) (by omega) same (by
       intro z x w
       by_cases b : z=pos i
       · rw [b,wi];omega
       have := fi z (by omega) (by omega)
       omega)
     omega
-  rw [volume] at y
   unfold k at y
   omega
+
+theorem limit (a : First.atStep p s h) (l : t≤h) (floor lo n : Nat)
+    (u : s.x≤floor) (band : ∀ j, j≤t → floor<(stateAt p s j).x →
+      lo≤(stateAt p s j).y ∧ (stateAt p s j).y<lo+n) :
+    (stateAt p s t).x≤floor+(m+1)*n := by
+  rw [← volume]
+  apply peak p s t floor u _ (fun c => (c.pc,c.y-lo))
+  · intro j e v
+    have := band j e v
+    exact contains _ (by omega)
+  intro i j d r y z w g
+  have a0 := band i (by omega) y
+  have a1 := band j r z
+  simp only [Prod.mk.injEq] at w
+  exact Nat.le_of_lt (falls a d (by omega) w.1 (by omega) g)
 
 end Rule30.Two.Column.Path.Height

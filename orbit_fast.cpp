@@ -87,7 +87,25 @@ __attribute__((target("avx512f"))) void west512(
 constexpr auto west2 = west, west512 = west;
 #endif
 
-int rewind_strip(std::string backend, U width) {
+// With an initially blank east half, first run the site's right neighbor
+// forward. At tick t, site zero is stored at n-t in the moving frame.
+// The rightmost possible one is at index n. Site one at tick n-1 only
+// needs predecessors through 2*(n-t), so trim both sides of the cone.
+void drive_east(std::string backend, const std::string &commands, Row &b) {
+    auto update = select_backend(backend, scalar, avx2, avx512);
+    U n = commands.size();
+    Row x(n/64+9);
+    for (U t = 0; t < n; ++t) {
+        U p = n-t, base = p/64;
+        if ((x[(p+1)/64] >> ((p+1)%64)) & 1)
+            b[t/64] |= U(1) << (t%64);
+        if (commands[t] == '1') x[base] |= U(1) << (p%64);
+        else x[base] &= ~(U(1) << (p%64));
+        update(x.data()+base, n/64+1-base, 2*p+1-base*64, 1);
+    }
+}
+
+int rewind_strip(std::string backend, U width, bool driven) {
     auto fill = select_backend(backend, west, west2, west512);
     std::string commands, terminal;
     if (!std::getline(std::cin, commands) || !std::getline(std::cin, terminal) ||
@@ -97,6 +115,7 @@ int rewind_strip(std::string backend, U width) {
     Row a(commands.size()/64+9), b(a.size());
     for (U t = 0; t < commands.size(); ++t)
         if (commands[t] == '1') a[t/64] |= U(1) << (t%64);
+    if (driven) drive_east(backend, commands, b);
     std::string out(width,'0');
     fill(a.data(), b.data(), commands.size(), terminal, out);
     std::cout << backend << '\n' << out << '\n';
@@ -107,13 +126,13 @@ int rewind_strip(std::string backend, U width) {
 int main(int argc, char **argv) try {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
-    if (argc == 4 && std::string(argv[2]) == "--west")
-        return rewind_strip(argv[1],natural(argv[3]));
+    if (argc == 4 && (std::string(argv[2]) == "--west" || std::string(argv[2]) == "--west-driven"))
+        return rewind_strip(argv[1],natural(argv[3]),std::string(argv[2]) == "--west-driven");
     bool scan = argc >= 4 && std::string(argv[2]) == "--first";
     int pos_arg = scan ? 4 : 2;
     bool change = argc == pos_arg+3 && std::string(argv[pos_arg]) == "--flip";
     if (argc != pos_arg && !change)
-        throw std::invalid_argument("usage: orbit_fast backend [--first word] [--flip tick ray] or backend --west width");
+        throw std::invalid_argument("usage: orbit_fast backend [--first word] [--flip tick ray] or backend (--west|--west-driven) width");
     std::string backend = argv[1];
     auto update = select_backend(backend, scalar, avx2, avx512);
     std::string bits;

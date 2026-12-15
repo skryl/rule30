@@ -172,6 +172,10 @@ import Rule30.TwoFiveGuardedAlarm
 import Rule30.DoubleRelayGuardJoint
 import Rule30.TwoReachEastGate
 import Rule30.CompassGrowthCounterRaceCode
+import Rule30.TwoColumnBlindClosed
+import Rule30.TwoSixValveMuxResult
+import Rule30.CompassGrowthCounterRaceEdit
+import Rule30.DoubleTapeDispatchCounter
 -- End noncyclic research
 
 import Rule30.Cascade
