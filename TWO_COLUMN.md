@@ -5,6 +5,9 @@ four signals, once per active trial. The detector is enabled at every
 tick. Continuous idle operation, arbitrary signal sequences and a
 final idle continuation all use the same pattern and location.
 
+[The machine construction](TWO_COLUMN_MACHINE.md) connects this detector
+to arbitrary two-counter tables and characterizes the cutoff problem.
+
 ## Geometry
 
 The word in increasing site order is `11101010101`. On **any** row it

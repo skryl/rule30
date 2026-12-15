@@ -148,6 +148,13 @@ import Rule30.TwoReachSparseBound
 import Rule30.TwoColumnTrial
 import Rule30.DoubleRelayDigit
 import Rule30.TwoFiveMuxSocket
+import Rule30.TwoColumnCost
+import Rule30.TwoReachMonitorSharp
+import Rule30.TwoReachDwellBands
+import Rule30.CompassGrowthCounterRatesInput
+import Rule30.TwoFiveZeroMachine
+import Rule30.TwoSixValvePipeResult
+import Rule30.DoubleTapeSocketAdd
 -- End noncyclic research
 
 import Rule30.Cascade

@@ -12,6 +12,14 @@ contract](Rule30/Simulation.lean), every continuing source step takes
 a positive number of ticks and every intervening tick must be silent.
 A halting source state may incur a finite reporting delay.
 
+## Unbounded halting at a fixed site
+
+[The stationary construction](TWO_COLUMN_MACHINE.md) proves
+`Two.Realizes` for every table with a single eleven-site word checked
+on every tick. Each input cell is computable and the row has fixed
+periodic tails. A boundary of even one such row would decide halting
+for its entire size class. An effective finite encoder remains open.
+
 ## Unbounded halting on a moving ray
 
 [One twelve-site pattern](TWO_REACH_SPARSE.md) gives exactly one
