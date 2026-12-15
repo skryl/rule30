@@ -567,3 +567,5 @@ import Rule30.WatchHeadCanalPriorityCounter
 import Rule30.HiddenTileCurtainSeed
 import Rule30.CompassBellApertureSevenSocket
 import Rule30.ForwardLoomRelayProbeProtocol
+import Rule30.WatchHeadCanalTripleEarly
+import Rule30.HiddenTileCurtainPreview
