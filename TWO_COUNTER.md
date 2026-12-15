@@ -23,6 +23,9 @@ The split and the comparisons hold for arbitrary natural operands.
 reuse the unspent Y across any finite list of comparisons.
 [A computed selector](COMPASS_GROWTH_COUNTER_RACE_SELECT.md) releases
 the pulse only if an input bit agrees with the parity of Y.
+[A second physical decision](COMPASS_GROWTH_COUNTER_RACE_DUAL.md)
+can then drain X and test it at the same fixed detector. Two separate
+one-site interventions select between two hit dates and silence.
 
 ## Unbounded halting at a fixed site
 
@@ -47,6 +50,8 @@ can leave individual instructions programmable. It also handles
 arbitrary table sizes with one usable increment per register.
 [A rank certificate](TWO_COLUMN_REGIONS.md) now permits any number of
 strongly connected components of up to five running labels each.
+The automatic checker proves whether any ranking meeting these
+conditions exists, including for larger components.
 
 ## Unbounded halting on a moving ray
 
@@ -83,7 +88,8 @@ cell selects the complementary question. The [compatible path verifier](TWO_REAC
 bound in H at a fixed label count. Its [26-tick version](TWO_FIVE_MAPS.md)
 tests one literal per pair of commands and retains any success at a
 single raw site of the moving packet. The installed row still depends
-on H.
+on H. [A recurring detector](DOUBLE_TAPE_BEACON.md) reissues a
+positive answer every 91,639 ticks and is silent on all other ticks.
 
 [Disjoint midpoint programs](TWO_REACH.md) exploit deterministic
 execution. On a two-label, two-step example they reduce the command
@@ -96,15 +102,21 @@ requires an infinite input-dependent left tape and a moving sampler.
 * [A signed binary register](DOUBLE_RELAY_SIGNED.md) receives an
   increment, hold or decrement from the actual X result. Its digits
   use the same ten cells for all three operations.
+  [Two restorations](DOUBLE_RELAY_RESTORE.md) let one X register
+  survive two DECJZ tests before selecting one of two Y operations.
 * [A variable delay](TWO_FIVE_RESUME.md) can return to a common
   continuation after either branch. Timing alignment can make the
   required preparation very large.
+  [A second conditional write](TWO_FIVE_CARRY.md) uses the elapsed
+  interval and two data cells while preserving the borrow.
 * [Two full debits](DOUBLE_RELAY_TWICE.md) act on the same arbitrary-width
   binary register. Their borrows authorize further debits of Y.
 * [The carry from a write](DOUBLE_TAPE_DISPATCH_LOOP.md) operates the
   next guarded digit indefinitely. [Both recurring carry copies](DOUBLE_TAPE_DISPATCH_RING.md)
   can be sampled at site zero. [A two-program race](TWO_REACH_RACE_FEEDBACK.md)
   can also control repeated arithmetic on the same orbit.
+  [A live timer](TWO_REACH_RACE_TIMING.md) changes the delay and
+  [three bank writes](TWO_REACH_RACE_RELAY.md) at successive returns.
 * [A physical borrow](TWO_FIVE_VELOCITY.md) selects whether a spatial
   counter grows. [Its magnitude](TWO_FIVE_ARRIVAL.md) can determine
   how many countdowns precede the next signed write.
@@ -139,7 +151,10 @@ requires an infinite input-dependent left tape and a moving sampler.
   [online tap discovery](TWO_SIX_VALVE_SCOUT.md) locates the readout.
   [Unit-speed probes](TWO_SIX_VALVE_TRACK.md) now suffice to read
   every step. [Counting occurrences](TWO_SIX_VALVE_LEARN.md) takes
-  linear memory in the protected width. The reader remains external.
+  linear memory in the protected width.
+  [The exact memory requirement](TWO_SIX_VALVE_LEARN_OPTIMAL.md)
+  and [a nearest-neighbor clock](TWO_SIX_VALVE_PARALLEL.md)
+  cover arbitrary incoming bitstreams. The reader remains external.
 
 ## A smaller physical target
 

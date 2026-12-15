@@ -22,13 +22,43 @@ The resulting table must meet at least one of these conditions.
 `Region.check` tests this certificate exactly. The two valuations
 `X = Y = 0` and `X = Y = 1` suffice to inspect all edges. In
 `two_column_regions.py`, iterative Kosaraju traversal gives each strongly
-connected component its own rank in sink-first order. A failed certificate
-leaves the question open.
+connected component that can reach HALT its own rank in sink-first order.
+HALTs and instructions with no path to HALT share rank zero.
 
 Why five? To miss all four alternatives, we need three usable increments
 covering both registers, two genuine branch instructions covering both
 registers and another running label with an exit. These six labels are
 distinct. See `Rule30.TwoColumnRegionFive`.
+
+## Finding a certificate
+
+[Graph.recognizes](Rule30/TwoColumnRegionCache.lean) proves that the
+automatic test succeeds **if and only if a valid ranking exists**.
+A negative answer rules out this proof method. The machine could
+still have a computable first-halt bound by another method.
+
+1. Flood the control graph from each label. After M rounds,
+   [the result](Rule30/TwoColumnRegionGraph.lean) contains exactly
+   the reachable labels. Each unsaturated round adds at least one.
+2. Give key zero to HALT and every label that cannot reach HALT.
+   Together they form a closed region. For each other label use
+   the number of reachable labels, breaking ties by the least
+   mutually reachable label. A transition between two such
+   components strictly decreases the count.
+3. Rank a label by the number of labels with smaller keys.
+   [Every rank](Rule30/TwoColumnRegionRank.lean) is less than M.
+   `Graph.fast` caches sets, keys and ranks in arrays. Python's
+   `canonical` computes the same ranks, while `ranks` uses consecutive
+   ranks for the same groups and avoids the all-pairs search.
+
+For [completeness](Rule30/TwoColumnRegionComplete.lean), any valid
+ranking must keep a mutually reachable group in a single rank.
+If a running label can reach HALT, its original group cannot be
+closed. Every other qualifying condition survives deleting instructions.
+Thus splitting an accepted group into active components preserves
+acceptance. Combining all the inactive labels matters. An otherwise
+difficult six-instruction component that exits only to an infinite
+loop can be certified together with that loop.
 
 ## Budget and output
 
@@ -59,7 +89,7 @@ unrestricted two-counter universality.
 ## Reproduce
 
 ```sh
-lake build Rule30.TwoColumnRegionScale
+lake build Rule30.TwoColumnRegionScan Rule30.TwoColumnRegionCache
 python -m unittest tests.test_two_column_regions tests.test_two_column_sheet
 python tests/crosscheck_sheet.py
 python two_column_regions.py 2 1 1
@@ -68,7 +98,10 @@ python two_column_regions.py 2 1 1
 The last command uses two doubling loops before the six-label transfer.
 The operands pass from (1,1) through (0,3) and (6,0) to a first halt at
 instruction 122. The conservative shared bound is 435852210322588266480
-steps. Exhausting the frontier takes just 123 retained stages. The word
+steps. [Exhausting the frontier](Rule30/TwoColumnRegionScan.lean)
+takes just 123 retained stages. `Sheet.verified` proves this shorter
+installation works whenever the final frontier is empty. The word
 appears at tick 1626 over a window of 1651 ticks with 6605 installed sites.
 Long-lived paths can still make a large bound impractical. The crosscheck
-compares both rank decisions and time wires between Lean and Python.
+compares hand-supplied and automatic ranks and both versions of all
+6,604 cascade ticks for inputs below two.

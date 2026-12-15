@@ -1,9 +1,10 @@
 import unittest
+from random import Random
 from bisect import bisect_right
 from itertools import product
 
 from double_live_grid import Instruction, State
-from two_column_regions import cascade, check, limit, ranks, region, simple
+from two_column_regions import canonical, cascade, check, limit, ranks, region, simple
 from two_column_sheet import TRANSFER, date, replay
 from two_reach_pool import catalog
 
@@ -30,6 +31,30 @@ class Regions(unittest.TestCase):
         # A closed six-instruction group never exits.
         p = p[:4]+(Instruction("decX", 3, 0),)+p[5:]
         self.assertTrue(check(p, ranks(p)))
+
+    def test_no_route(self):
+        # The six-instruction component exits into a closed loop, so
+        # taking each SCC separately would reject this machine.
+        p = (Instruction("incX", 6),)+TRANSFER[1:5]+(
+            Instruction("incY", 5), Instruction("incX", 1), Instruction("halt"))
+        self.assertFalse(check(p, (1, 1, 1, 1, 1, 0, 1, 0)))
+        self.assertEqual(ranks(p), (0,)*8)
+        self.assertEqual(canonical(p), (0,)*8)
+        self.assertTrue(check(p, ranks(p)))
+        self.assertIsNotNone(limit(p, 0, 2))
+        self.assertEqual(replay(p, State(0, 1, 1)), ((), ()))
+
+    def test_partition(self):
+        rng = Random(30)
+        for n in range(1, 14):
+            ops = catalog(n)
+            for _ in range(64):
+                p = tuple(rng.choices(ops, k=n-1))+(Instruction("halt"),)
+                r, s = ranks(p), canonical(p)
+                self.assertEqual(check(p, r), check(p, s))
+                self.assertLess(max(s), n)
+                for i, j in product(range(n), repeat=2):
+                    self.assertEqual(r[i] == r[j], s[i] == s[j])
 
     def test_layers(self):
         for layers in range(3):

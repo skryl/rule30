@@ -16,7 +16,9 @@ def exits(op):
 
 
 def ranks(program):
-    """Give each strongly connected component a distinct sink-first rank.
+    """Give each active strongly connected component a sink-first rank.
+
+    HALT and labels with no path to HALT share rank zero.
 
     Iterative Kosaraju traversal avoids a recursion limit on the program.
     Both DEC exits participate even if the input could only take one.
@@ -28,7 +30,16 @@ def ranks(program):
         for t in targets:
             incoming[t].append(q)
 
-    seen, order = set(), []
+    todo = [q for q, op in enumerate(program) if op.kind == "halt"]
+    goal = set(todo)
+    while todo:
+        for i in incoming[todo.pop()]:
+            if i not in goal:
+                goal.add(i)
+                todo.append(i)
+    seen = {q for q, op in enumerate(program) if q not in goal or op.kind == "halt"}
+    result = [0 if q in seen else -1 for q in range(len(program))]
+    order = []
     for start in range(len(program)):
         stack = [(start, False)]
         while stack:
@@ -39,8 +50,7 @@ def ranks(program):
                 seen.add(q)
                 stack.append((q, True))
                 stack.extend((t, False) for t in incoming[q])
-    result = [-1]*len(program)
-    k = 0
+    k = 1
     for start in reversed(order):
         if result[start] != -1:
             continue
@@ -52,6 +62,34 @@ def ranks(program):
                 todo.extend(edges[q])
         k += 1
     return tuple(result)
+
+
+def canonical(program):
+    """Reference implementation of Graph.rank, including tie breaking.
+
+    Counts all labels with smaller keys. For practical use ranks()
+    gives the same partition and uses consecutive ranks instead.
+    """
+    _validate(program)
+    forward = []
+    goals = {i for i, op in enumerate(program) if op.kind == "halt"}
+    for i in range(len(program)):
+        todo, seen = [i], {i}
+        while todo:
+            for j in exits(program[todo.pop()]):
+                if j not in seen:
+                    seen.add(j)
+                    todo.append(j)
+        forward.append(seen)
+
+    keys = []
+    for i, group in enumerate(forward):
+        if i in goals or goals.isdisjoint(group):
+            keys.append(0)
+        else:
+            first = min(j for j in group if i in forward[j])
+            keys.append(len(group)*len(program)+first+1)
+    return tuple(sum(z < k for z in keys) for k in keys)
 
 
 def simple(program, group):

@@ -200,6 +200,12 @@ import Rule30.TwoFiveVelocityCarryLive
 import Rule30.TwoReachRaceTiming
 import Rule30.CompassGrowthCounterRaceDualTwice
 import Rule30.TwoSixValveLearnLocal
+import Rule30.TwoColumnRegionScan
+import Rule30.TwoColumnRegionCache
+import Rule30.DoubleTapeBeaconCounter
+import Rule30.DoubleRelayRestoreAlarm
+import Rule30.TwoReachRaceRelay
+import Rule30.TwoSixValveParallelResult
 -- End noncyclic research
 
 import Rule30.Cascade
