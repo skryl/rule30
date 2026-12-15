@@ -8,6 +8,8 @@ ordinary Rule 30 orbit. Nothing is inserted after tick zero.
 The [stationary alarm](HIDDEN_TILE_SPRUCE_ALARM.md) is the full
 generated comparison band of the second Queue. It occurs at the
 same nineteen sites exactly once on input 1 and never on input 0.
+The [Cedar loop](HIDDEN_TILE_CEDAR.md) reuses the second program
+indefinitely in a moving window.
 
 Import Rule30.HiddenTileSpruceCode. The namespace is
 Rule30.HiddenTile.Spruce.

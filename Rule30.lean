@@ -1023,3 +1023,6 @@ import Rule30.CompassBellApertureSevenShoal
 import Rule30.HiddenTileSpruceAlarm
 import Rule30.CompassBellCrestTempoFieldEffect
 import Rule30.CompassQueueFlareHeartbeatPrograms
+import Rule30.WatchHeadCanalCablePacket
+import Rule30.HiddenTileCedarReplay
+import Rule30.ForwardLoomBlinkSimulation

@@ -26,7 +26,10 @@ fixed window, with no report at any time on every unmarked input.
    takes a step toward feedback. A generated bit sets the raw input
    of a second Queue on the same orbit. The second generated head
    [gives a stationary alarm](HIDDEN_TILE_SPRUCE_ALARM.md) directly.
-   Try closing this connection so it supplies the next test repeatedly.
+   [Cedar](HIDDEN_TILE_CEDAR.md) returns a generated result to a fresh
+   singleton on the same reader forever. Its window moves west and
+   its data amount to one bit. Connect that kind of recurrence to
+   unbounded changing tape and a stationary detector.
 2. Keep testing after a miss. [Islands](QUICK_ISLANDS.md) lets
    earlier writes decide which generated heads report. One live bit
    selects all later tests. It gives the exact list of marks on
@@ -45,6 +48,10 @@ fixed window, with no report at any time on every unmarked input.
    already runs through arbitrary waits in a Flare receiver. A report
    kills an expected high bit. Send the true final symbol to this
    oscillator without computing a contact time during installation.
+   [Cable](WATCH_HEAD_CANAL_CABLE.md) now isolates a physical sender
+   from the receiver until release. [Blink](FORWARD_LOOM_BLINK.md)
+   gives the falling transition of a marked head at a legal launch.
+   It still needs an external choice of launch coordinates.
 4. Use [Bell](COMPASS_BELL.md) in parallel. Seek a physical test
    for a real command opening that rejects every intervening pulse.
    A longer freely placed pattern on the same moving clock fails
