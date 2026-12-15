@@ -618,18 +618,19 @@ function clockPair(file,mode,site,date,rows){
   const fig=["\\begin{tikzpicture}[x=1mm,y=-1mm]"];
   for(const [i,[word,flip,title,expected]] of rows.entries()){
     const s=storageRun(null,{mode,word,flip}),col=s.signal.column;
-    const trace=col.bits.slice(date-21,date+1).join("");
+    const period=col.lag??11;
+    const trace=col.bits.slice(date-2*period+1,date+1).join("");
     assert.equal(trace,expected);
-    assert.equal(col.first,expected[10]===expected[21]?null:date);
+    assert.equal(col.first,expected[period-1]===expected.at(-1)?null:date);
     assert.equal(col.site??2,site);
     const base=1+i*80;
     fig.push("\\node[font=\\small\\bfseries,text=navy,anchor=west] at ("+base+",0) {"+title+"};");
-    for(let j=0;j<11;j++){
-      const t=date-10+j,x=base+18,y=5+j*3.85;
+    for(let j=0;j<period;j++){
+      const t=date-period+1+j,x=base+18,y=5+j*3.85;
       fig.push("\\node[font=\\scriptsize\\ttfamily,text=ink,anchor=east] at ("+(x-1)+","+(y+1.7)+") {"+t+"};");
       for(let k=-6;k<=6;k++){
         const bit=s.cell(t,site+k);
-        const shade=k?(bit?"on":"off"):(j===10?"d":"p")+(bit?"On":"Off");
+        const shade=k?(bit?"on":"off"):(j===period-1?"d":"p")+(bit?"On":"Off");
         fig.push("\\fill["+shade+"] ("+(x+4.25*(k+6))+","+y+") rectangle +(3.93,3.54);");
         if(!k){
           assert.equal(bit,col.bits[t]);
@@ -648,4 +649,15 @@ clockPair("empty-trace","qpocket",2,69592,[
 clockPair("third-trace","qbinary",3,1319,[
   ["0001",false,"0001 / Ordinary run","1010111110010101111101"],
   ["0001",true,"0001 / Edit at tick 157","1010111110010101111100"]
+]);
+
+const ordinary13="0110101111001".repeat(2);
+const missing13=ordinary13.slice(0,-1)+"0";
+clockPair("port-trace","qport",0,3431,[
+  ["2/0",false,"Reference / Site 1085 is low",ordinary13],
+  ["2/1",false,"One change / Site 1085 is high",missing13]
+]);
+clockPair("needle-trace","qneedle",0,1065,[
+  ["10",false,"10 / A generated one arrives",missing13],
+  ["10/3",true,"10 / Change the zero at tick 94",ordinary13]
 ]);

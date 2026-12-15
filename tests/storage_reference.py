@@ -136,6 +136,13 @@ def expected(mode, word, state):
         if word.startswith("LIVE"):
             return install(SEED)
         return encode(word)
+    if mode in ("qduo", "qneedle"):
+        from compass_bell_aperture_seven_sound_port import SLAB
+        from compass_bell_aperture_seven_sound_duo import payload
+        from watch_head_canal_needle import install
+        tape = word.split("/")[0].replace("-", "")
+        data = f"{payload(tape):039b}" if mode == "qduo" else f"{install(tape):051b}"
+        return Row(data[::-1], 1, f"{SLAB:0533b}")
     if mode == "qport":
         from compass_bell_aperture_seven_sound_port import SLAB, at_date, pair
         if word.isdigit():

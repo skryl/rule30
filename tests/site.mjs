@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,686);
+  assert.equal(titles.size,692);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -922,6 +922,24 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     assert.equal(a.signal.port.reads[a.edit[0]/11].v^2,b.signal.port.reads.at(a.edit[0]/11).operand);
   }
   for(const word of ["0","1","01011","1".repeat(40)])replayStorage({mode:"qfree",word});
+  for(const [mode,answers] of Object.entries({
+    qduo:{"0":207,"1":714,"01":null,"11":null},
+    qneedle:{"-":null,"0":null,"1":null,"00":null,"01":311,"10":1065,"11":493},
+  })){
+    for(const [word,result] of Object.entries(answers)){
+      const a=replayStorage({mode,word});
+      assert.equal(a.signal.first,result);
+      const {log,opts}=a.signal.receiver.direct;
+      if(mode==="qneedle"&&word==="10")
+        assert.deepEqual(log.map(e=>[e.w,e.t,e.site]),[["10",0,44],["001",82,124],["01",94,135],["1",118,155]]);
+      for(const [i,[t,x]] of opts.entries()){
+        const b=replayStorage({mode,word:word+"/"+i,flip:true});
+        assert.deepEqual(b.edit,[t,x]);
+        assert.equal(b.signal.first,mode==="qneedle"&&word==="1"?649:mode==="qduo"&&word==="0"&&i?207:null);
+      }
+    }
+    for(const word of ["111","01/8","1/0/0"])assert.throws(()=>replayStorage({mode,word}));
+  }
   for(const k of [0,1,4,5,132,133,134,1500,2048]){
     const a=replayStorage({mode:"qport",word:String(k)});
     assert.equal(a.seed.data.length,25+13*k);

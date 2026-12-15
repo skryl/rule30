@@ -44,7 +44,7 @@ Input & Padded output & Next phase & Fired this pass?\\
 The middle two outputs agree, so reading only the final queue loses the halt signal. Lean proves this pass specification and the equivalence of eventual firing for any source program. The reduction from Turing machines is an external theorem.
 
 \sectiontitle{What still depends on the observer?}
-\readat{tagqueue}{Queue} and \readat{bell}{Bell} handle arbitrary programs. Recognizing a \readat{siren}{logical flag} still takes \readat{tapeends}{external memory}. On restricted inputs a \readat{thirdclock}{generated mark} changes a fixed column, and \readat{decoyclock}{physical comparisons} reject false signals. The next step is to keep the \readat{armedclock}{receiver} sensitive through unboundedly many genuine misses. A universal program needs the right mark to reach it without an advance schedule.
+\readat{tagqueue}{Queue} and \readat{bell}{Bell} handle arbitrary programs. Recognizing a \readat{siren}{logical flag} still takes \readat{tapeends}{external memory}. The \readat{portclock}{period-13 receiver} has no deadline. A \readat{needleclock}{direct sender} works through a genuine miss and the \readat{ivyclock}{returning register} keeps a small queue. The missing construction must carry unbounded data and deliver the first genuine mark after any number of misses, with no advance schedule.
 
 \evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad

@@ -1,4 +1,10 @@
 export const titles={
+  qduo:["Can the program stop its own oscillator?",
+    "On input 1 the program writes a zero and then consumes it. Watch the queue empty at tick 114. The first 000 down site 0 follows at 714. Switch to 11 to keep writing and keep the clock running forever.",
+    "Choose 0, 1, 01 or 11. Select a single-cell edit to compare a separate run, or click an input to reset."],
+  qneedle:["Can the clock hear a second attempt?",
+    "The target is a 1 in slot 1. Input 10 misses at tick 82. The queue consumes a new zero and reads a new one at tick 118. At tick 1,065 site 0 misses its first high.",
+    "Enter up to two bits, or − for empty. Compare 1 with 10, or change any one of the six highlighted cells on 10."],
   qport:["Can one distant bit stop a clock?",
     "Site 0 repeats 0110101111001. Switch between two rows that differ only at site 1,085. The quiet one keeps time forever. The other misses its first high at tick 3,431.",
     "Use 2/0 for quiet or 2/1 to change one bit. Choose a block from 0 to 15, or enter a delay of 0 to 2048 trials. Try 2/0/117 to test a flip at trial 117."],
@@ -17,6 +23,24 @@ export const titles={
 };
 
 export const notes={
+  qneedle:["Write a pair, consume both bits",
+    "Three pins select all seven tapes up to two bits. On a one, slot 0 appends 01 and slot 1 marks the head. On 10 the queue goes from 10 to 001, 01 and finally 1. The second pass through slot 1 finds a one written by slot 0.",
+    "On input 1 the head is zero at tick 42 even though its tap reads one. The source guide accounts for that complement. The program keeps writing and never reaches the target. A diagnostic flip of that high makes the clock break at 649.",
+    "The detector reads site 0 each tick, looking for 000. The guide uses a moving frame and the starting tape to verify commands. There is no prepared observation time. The largest marked command index here is three.",
+    "WATCH_HEAD_CANAL_NEEDLE",
+    ["WatchHeadCanalNeedleResult","Needle.result",12],
+    ["WatchHeadCanalNeedleResult","Needle.fullChain",45],
+    ["WatchHeadCanalNeedleResult","Needle.ongoing",74],
+    ["CompassBellApertureSevenSoundPortSenders","Vertical.mark",29]],
+  qduo:["Two dates of true exhaustion",
+    "Two switches in a 39-bit patch load these four tapes. The program reads 0 and 11 from a single row at tick 1. The external guide locates command starts. Site 0 never receives their dates.",
+    "Input 0 drains immediately. On input 1 the first instruction generates a 0. The next consumes it. Flip the new head at site 93 or the empty delimiter at site 133 to silence the alarm. Both positive runs have the very same bits at these two places.",
+    "Inputs 01 and 11 reach a productive cycle of twelve commands. Their receivers enter a permanently quiet set by tick 52. This example covers four inputs, with eventual emptiness already determined by the length switch.",
+    "COMPASS_BELL_SEVEN_SOUND_DUO",
+    ["CompassBellApertureSevenSoundPortDuo","Duo.result",26],
+    ["CompassBellApertureSevenSoundPortDuo","Duo.slow",63],
+    ["CompassBellApertureSevenSoundPortDuoControl","Duo.decoy",58],
+    ["CompassBellApertureSevenSoundPortSenders","Vertical.exhaustion",24]],
   qport:["How three zeros reveal the first missing high",
     "The clock ends each cycle in 001. Change that final one to zero and three tests agree. Look for 000 down site 0, two zeros nine ticks apart there, or 0010 across sites −3 through 0. The first match is enough.",
     "Starting at tick 17, read a through e from sites 4 through 8 every thirteen ticks. A high a and either a high b, a high c or two low bits d and e give another cycle. Otherwise the first high goes missing eight ticks later. Flip changes a after a quiet sample on a separate diagnostic run.",
@@ -79,6 +103,20 @@ export const notes={
 };
 
 export const steps={
+  qneedle:[["10",0,"Write 01","Start"],
+    ["10",82,"First miss","Miss"],
+    ["10",94,"Consume the new zero","New"],
+    ["10",118,"Mark the new one","Mark"],
+    ["10",1065,"First missing high","Low"],
+    ["1",42,"A misleading high","Loop"],
+    ["01",311,"Earlier mark","Fast"]],
+  qduo:[["1",1,"Read the program","Rules"],
+    ["1",66,"A generated zero","Head"],
+    ["1",114,"Empty tape","Empty"],
+    ["1",706,"Five cells decide","Gate"],
+    ["1",714,"First missing high","Low"],
+    ["0",207,"Earlier exhaustion","Fast"],
+    ["11",714,"Clock runs forever","Live"]],
   qport:[["2/1",0,"Only site 1085 changes","Bit"],
     ["2/1",3423,"The signal starts","Send"],
     ["2/1",3431,"Three tests agree","000"],
@@ -113,6 +151,14 @@ export const steps={
 
 export function results(rev,run){
   return [
+    ["Two small programs on the same vertical alarm",[
+      ["Read an empty tape from site zero","Three consecutive zeros appear exactly when the queue empties on the four inputs. Two initial pins select the tape.",["CompassBellApertureSevenSoundPortSenders","Vertical.exhaustion",rev,24],run("qduo",714)],
+      ["Wait for a freshly written zero","The first command writes 0. Editing the new head at tick 66 or the empty delimiter at tick 114 separately keeps the clock quiet forever.",["CompassBellApertureSevenSoundPortDuo","Duo.slow",rev,63],run("qduo",66)],
+      ["A high at both empty contacts","The raw cells for both possible end times are high on tape 01, which never empties. Neither produces a false alarm.",["CompassBellApertureSevenSoundPortDuoControl","Duo.decoy",rev,58],run("qduo",114,"01")],
+      ["Read a mark on all seven short tapes","Three input pins install any tape of length at most two. The same 000 reports a one in slot 1 of this second program.",["CompassBellApertureSevenSoundPortSenders","Vertical.mark",rev,29],run("qneedle",1065)],
+      ["Six ways to stop one generated mark","Each separate one-bit intervention prevents a future clock break and blocks the original mark at tick 118.",["WatchHeadCanalNeedleResult","Needle.fullChain",rev,45],run("qneedle",118)],
+      ["A high tap on a genuine miss","Input 1 keeps writing forever. At tick 42 a high encodes a zero. Inverting it makes the oscillator break at tick 649.",["WatchHeadCanalNeedleResult","Needle.counterfactual",rev,60],run("qneedle",42,"1")],
+    ]],
     ["A period-13 clock with no deadline",[
       ["A receiver that can wait forever","Thirteen of the 32 five-bit inputs permit another cycle. The first other input causes a missing high eight ticks later.",["CompassBellApertureSevenSoundPortLoop","Port.characterize",rev,91],run("qport",3423)],
       ["A single bit arbitrarily far away","A change at site 533m + 19 switches the clock from quiet forever to a first break at 77 + 1677m.",["CompassBellApertureSevenSoundPortLimit","Port.sensitive",rev,55],run("qport",3431,"2/0")],

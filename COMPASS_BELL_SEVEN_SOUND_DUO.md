@@ -1,5 +1,9 @@
 # Two times to emptiness on a common period-13 station
 
+[See a generated zero](https://rule30.computer/#circuits?demo=growth&mode=qduo&t=66) ·
+[Watch the clock break](https://rule30.computer/#circuits?demo=growth&mode=qduo&t=714) ·
+[Keep writing](https://rule30.computer/#circuits?demo=growth&mode=qduo&word=11&t=714)
+
 A **39-bit patch** with two literal switches gives four inputs for
 the cyclic tag program `(0, 11)`. A fixed detector checks **0010 at
 sites −3 through 0 on every tick**. It fires exactly when the tape

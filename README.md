@@ -26,10 +26,17 @@ short programs now use the [same detector at site 0](Rule30/CompassBellApertureS
 Both load the input by setting two or three starting bits.
 [Duo](COMPASS_BELL_SEVEN_SOUND_DUO.md) detects an empty queue on
 four tapes. [Needle](WATCH_HEAD_CANAL_NEEDLE.md) detects a one in
-slot 1 on all seven tapes of length at most two. On input `10`,
+slot 1 on all seven tapes of length at most two. On [input `10`](https://rule30.computer/#circuits?demo=growth&mode=qneedle&t=118),
 Needle misses at tick 82, consumes a generated zero at 94 and
-reads the generated one at 118. The clock first breaks at 1,065.
+reads the generated one at 118. The [clock first breaks at 1,065](https://rule30.computer/#circuits?demo=growth&mode=qneedle&t=1065).
 Each of six separate one-cell changes blocks the alarm forever.
+
+Try the same input `1` on both programs.
+[Duo empties](https://rule30.computer/#circuits?demo=growth&mode=qduo&t=114)
+and [Needle keeps writing](https://rule30.computer/#circuits?demo=growth&mode=qneedle&word=1&t=42).
+The [whitepaper walkthrough](https://rule30.computer/rule30-computer.pdf#page=172)
+follows both runs and explains the difference between detecting
+an event and using an external reader to locate each command.
 
 **Can the oscillator run forever?** Yes, for specific programs we can
 prove it. Try two inputs to the [same three-slot program](FORWARD_LOOM_POCKET.md).
@@ -514,7 +521,7 @@ The guides below follow the same order.
 | [IV. Timing and arithmetic](guide/timing.md) | Use delays to count, test for zero and compare two lengths. | [49](https://rule30.computer/rule30-computer.pdf#page=49) |
 | [V. Growing storage](guide/storage.md) | Recover old records after a reset and watch a growing word trigger a stop signal. | [75](https://rule30.computer/rule30-computer.pdf#page=75) |
 | [VI. Scans and transformations](guide/scans.md) | Add numbers of any width and follow cyclic tag programs. | [113](https://rule30.computer/rule30-computer.pdf#page=113) |
-| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [172](https://rule30.computer/rule30-computer.pdf#page=172) |
+| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [176](https://rule30.computer/rule30-computer.pdf#page=176) |
 
 <a name="what-is-proved"></a>
 

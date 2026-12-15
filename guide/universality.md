@@ -1,6 +1,6 @@
 # VII. Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 172](https://rule30.computer/rule30-computer.pdf#page=172) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 176](https://rule30.computer/rule30-computer.pdf#page=176) · [Interactive circuits](https://rule30.computer/#circuits)
 
 **Turing universality is open.** The [proof plan](../PROOF_PLAN.md)
 allows the same kind of repeating backgrounds as Rule 110. An encoder
@@ -18,11 +18,20 @@ a different part of the problem.
 
 | What to try | What it establishes |
 | --- | --- |
+| [Catch a generated one](https://rule30.computer/#circuits?demo=growth&mode=qneedle&t=118) | [Needle](../WATCH_HEAD_CANAL_NEEDLE.md) checks for a one in slot 1. All seven inputs through length two share the same 51-cell layout. A first visit can miss before a later generated head triggers the alarm. |
+| [Consume a generated zero](https://rule30.computer/#circuits?demo=growth&mode=qduo&t=66) | [Duo](../COMPASS_BELL_SEVEN_SOUND_DUO.md) reports exhaustion. The same site-0 detector works on four inputs to a different program. Both direct installations use literal switches without a command schedule. |
 | [Break at site 0](https://rule30.computer/#circuits?demo=growth&mode=qport&t=3431) | Switch to **Quiet forever** to restore one distant bit. Every cycle then ends in 001. The changed run ends a cycle in 000 for the first time at tick 3,431. |
 | [Choose 1,500 quiet trials](https://rule30.computer/#circuits?demo=growth&mode=qport&word=1500&t=19525) | The [period-13 proof](../COMPASS_BELL_SEVEN_SOUND_PORT.md) works for every finite delay. Here the initial row is prepared for the chosen time. A universal tag computation needs to supply its own signal. |
 | [Wait for exhaustion](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69592) | On `10` site 2 misses a beat. On `11` the queue writes forever and that column keeps time forever. [Four sites](../FORWARD_LOOM_QUARTET.md) also allow a late start. |
 | [Follow the third visit](https://rule30.computer/#circuits?demo=growth&mode=qbinary&t=157) | Slot 0 misses twice. A newly written 1 returns. On `0001` flipping either the write or the head cancels every future report. [Thirteen inputs](../QUICK_STOP_BINARY.md) are covered. |
 | [Trigger a live port](https://rule30.computer/#circuits?demo=growth&mode=qfree&word=LIVE%2F123&t=1353) | One diagnostic edit at a chosen trial causes a signal. This shows indefinite sensitivity to intervention. [An ordinary board](../QUICK_STOP_CHORD.md) gives a finite set of 67 choices at initialization. |
+
+[Two circulating bits](../HIDDEN_TILE_IVY_FIFO.md) give a different
+approach. A tag step updates the complete two-cell register once per
+turn. A [compressed unary queue](../HIDDEN_TILE_IVY_LITERAL.md)
+can grow with the program length, but the program phase supplies
+much of its state. A fixed program still needs unbounded independent
+storage.
 
 [An arbitrarily long suffix](../QUICK_STOP_SHELF.md) can sustain an
 infinite computation while the output is already settled. Three
@@ -462,8 +471,8 @@ a four-rule queue empties or grows forever.
 
 ## Five routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=173).
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=175)
+The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=177).
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=179)
 would settle the question. These are our current priorities, based on
 which parts of a proof already work together in a single run. Each
 link in the first column opens the Lean results for that approach.

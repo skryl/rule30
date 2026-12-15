@@ -6,7 +6,7 @@ import {check} from "./readback.mjs";
 import {changes,lesson,little,taps} from "./halt.mjs";
 
 const slab=little(0xf3f95bdee68e07a4211d69845f39d2976760e72f789c989cf086f3f6f38ce50e090e6b9ec98fc9d4713f683f2b4de09620f4ba18f9b88bc5968746ec367964b51329cn,533);
-const west=[...slab].reverse().join("");
+export const west=[...slab].reverse().join("");
 function pair(m,change){
   const xs=[...slab.repeat(m+1)+"001001"];
   if(change)xs[533*m+18]=String(1-xs[533*m+18]);
@@ -53,14 +53,13 @@ export function portColumn(sim){
   return {bits,first,broken,site:0,lag:13,pattern:"000",across,pair};
 }
 
-function trials(sim,edit){
+export function trials(sim,edit){
   const reads=[];
   for(let t=17;t<=sim.end;t+=13){
     check(sim.read(t,1,3)==="110");
     const raw=sim.read(t,4,5);
-    const flip=edit&&t===edit[0];
-    if(flip)check(raw[0]==="1");
-    const word=flip?"0"+raw.slice(1):raw;
+    const tap=edit&&t===edit[0]?edit[1]-4:-1;
+    const word=tap>=0&&tap<5?raw.slice(0,tap)+(1-raw[tap])+raw.slice(tap+1):raw;
     const [a,b,c,d,e]=[...word].map(Number);
     const stay=!!(a&&(b||c||!(d||e)));
     reads.push({t,word,raw,stay});

@@ -1,5 +1,9 @@
 # Needle
 
+[Follow the miss](https://rule30.computer/#circuits?demo=growth&mode=qneedle&t=82) ·
+[Read the generated one](https://rule30.computer/#circuits?demo=growth&mode=qneedle&t=118) ·
+[Try all six edits](https://rule30.computer/#circuits?demo=growth&mode=qneedle&t=1065)
+
 A stationary period-13 oscillator detects the first occupied mark of the
 cyclic program `(01, ε)` on all seven tapes of length at most two. The
 marked phase is 1. The case `10` has an actual failed visit before a

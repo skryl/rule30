@@ -1187,3 +1187,5 @@ import Rule30.WatchHeadCanalNeedleResult
 import Rule30.CompassBellApertureSevenSoundPortSenders
 import Rule30.CompassBellCrestTempoFieldCarryAltoDecision
 import Rule30.HiddenTileIvySummit
+import Rule30.HiddenTileIvyBit
+import Rule30.CompassBellCrestTempoFieldCarryCantoLate

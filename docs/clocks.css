@@ -454,3 +454,23 @@
   .beat-scope code{font-size:14px;letter-spacing:.09em}
   .port-lights span{white-space:normal}
 }
+
+.direct-chart button:not([aria-pressed=true]){
+  border:1px solid #3b555e;border-radius:6px;background:var(--bg)}
+.direct-chart button:hover{border-color:var(--aqua);color:var(--text)}
+.direct-chart .row+.row{margin-top:9px}
+.direct-chart [data-tape]{min-width:36px}
+.direct-guide{background:#121f29;border:1px solid var(--line);border-radius:7px;margin:12px 0;padding:12px}
+.direct-guide p{font:13px/1.55 var(--mono);color:var(--text);margin:9px 0 0}
+.direct-guide .row span{font:inherit}
+.direct-guide [data-slot]{display:inline-block;padding:3px 7px;border-radius:4px;color:var(--muted)}
+.direct-guide [data-slot].selected{color:var(--aqua);background:#1c403f}
+.direct-guide .direct-tape{display:flex;align-items:center;gap:4px;min-height:33px;font-size:17px}
+.direct-tape b{display:grid;place-items:center;font:16px var(--mono);border-radius:5px;
+  background:#223947;width:26px;height:31px}
+.direct-tape b:first-child{color:var(--bg);background:var(--aqua)}
+@media(max-width:510px){
+  .direct-chart .row{gap:5px}
+  .direct-chart .row button{padding:3px 7px;min-width:28px;font-size:12px}
+  .direct-guide{padding:9px}
+}
