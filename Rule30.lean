@@ -436,3 +436,4 @@ import Rule30.WatchHeadGaugeBits
 import Rule30.CompassWinchMotion
 import Rule30.ForwardBeat
 import Rule30.Quad.GliderThresholdWord
+import Rule30.TransitSpool
