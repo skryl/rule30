@@ -21,7 +21,7 @@ theorem congr {n : Nat} {a b : Nat → Tape} (h : ∀ i<n,a i=b i) :
   | zero => rfl
   | succ n ih => rw [more,more,h n (by omega),ih (fun i l => h i (by omega))]
 
-variable (σ : Scheme)
+variable {P : Profile} (σ : Engine P)
 
 theorem scan (n : Nat) (q : Nat → Phase) (a b : Nat → Tape)
     (h : ∀ i<n,(scanner σ).Pass (q i) (a i) (q (i+1)) (b i)) :

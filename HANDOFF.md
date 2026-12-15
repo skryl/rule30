@@ -37,7 +37,27 @@ after the full proof succeeds.
 
 ## Current experiments
 
-**Current leading case.** [Growth](WATCH_HEAD_CANAL_LANE_GROWTH.md)
+**Queue Sentry first.** [Runway](WATCH_HEAD_CANAL_RUNWAY.md)
+reports at the origin for a single program on every tape of length
+at most two. Four distinct first marked dates give four ordered
+first reports. Use the [full scans](WATCH_HEAD_CANAL_RUNWAY_FULL.md)
+as regression tests for the seven ordinary orbits, ten single edits
+and two double edits. On `10`, removing either of two generated heads
+blocks every future report. Removing both restores a packet even
+though the marked parse fails at the old date. Never infer a
+necessary and sufficient cause from the single edits.
+
+**Flare and Tiles.** A four-cell [program switch](COMPASS_QUEUE_FLARE_RUNWAY_LIVE.md)
+keeps the same 16-bit receiver and makes `10` a productive silent
+loop. Its detector closes by 28,644 even on the productive orbit.
+[Duet](COMPASS_QUEUE_FLARE_RETRY_DUET.md) gives independent reports
+for two consecutive marked visits, and [Mast](HIDDEN_TILE_MAST.md)
+permanently stores a generated mark. [Reed](HIDDEN_TILE_REED.md)
+uses a single prepared reset and then stores a second value in
+the same cell. Find a new capture opportunity
+after each miss, including after the original front passes the detector.
+
+**Growth test.** [Growth](WATCH_HEAD_CANAL_LANE_GROWTH.md)
 has four two-bit inputs with both original letters on actual taps.
 The second address depends on the first letter. On `10` a generated
 one writes the marked child. On `00` the source empties. On `01` and
@@ -110,7 +130,7 @@ the detector is silent forever. No capture time is supplied. The
 input one is itself already marked. This does not cover an arbitrarily
 late first mark.
 
-**First experiment.** Reproduce the two trajectories, then test a
+**Original experiment.** Reproduce the two trajectories, then test a
 generated first mark with no earlier marked input. On the one branch
 the first `0110` appears at 17,239 and the receiver returns at 17,260.
 A later `0110` occurs at 24,659. The zero branch also has `0110` at
@@ -126,6 +146,16 @@ fire at tick 73 on an empty tape. Feed this receiver from a **generated
 and qualified** event on [a modified Queue](COMPASS_QUEUE_SPLICE.md).
 
 ### 2. Bell and the launch problem
+
+[Harbor](COMPASS_BELL_SEVEN_HARBOR.md) uses six fixed sites at
+every tick on a separate installation matching the generated
+complement choices of [Well](COMPASS_BELL_SEVEN_WELL.md). Reports
+are recurrent, alternating and inevitable. One physical state bit
+controls future reports. Seek late choices with a permanent silent
+alternative. The [Crest gate](COMPASS_BELL_CREST_SELECTOR_GATE.md)
+lets a generated comparison choose a table entry for a fixed alarm.
+The [Loom offset](FORWARD_LOOM_OFFSET.md) reads single operand cells
+after unboundedly many passes. Both have a prepared comparison.
 
 [Bell](COMPASS_BELL.md) exposes a marked-one gate at genuine launches.
 The same output can occur between commands. [Port](COMPASS_BELL_PORT.md)

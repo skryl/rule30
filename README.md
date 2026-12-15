@@ -21,6 +21,30 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+**[Follow a written bit to the alarm](https://rule30.computer/#circuits?demo=growth&mode=qrunway&t=27326).**
+The Queue program cycles through “append 1” and “append nothing”.
+Each instruction consumes a bit. Only a one triggers an append.
+We want to detect a one on the second instruction. With the input
+`10`, the first visit misses. The next visit reads a one produced
+by two rounds of writing. Sixteen fixed cells report at tick 27,326.
+[Switch four program cells](https://rule30.computer/#circuits?demo=growth&mode=qendless&t=4914)
+and the same input keeps producing new letters forever in a silent loop.
+The [proof](COMPASS_QUEUE_FLARE_RUNWAY_LIVE.md) covers both programs
+on all seven inputs up to length two.
+[Prepend any number of `00` pairs](COMPASS_QUEUE_FLARE_RUNWAY_ZERO.md)
+to postpone the test. The fixed detector keeps checking throughout
+the delay. The proof's moving reader changes its calibration once.
+
+A [second installation](WATCH_HEAD_CANAL_RUNWAY.md) sends the four
+positive cases of the original program back to the same two cells
+at the origin, in order. The [animation](https://rule30.computer/#circuits?demo=growth&mode=qcanopy&t=33533)
+shows the launch. Lean and [full scans](WATCH_HEAD_CANAL_RUNWAY_FULL.md)
+check the receiver more than four million ticks later. All nine
+single edits tested on separate copies suppress the report. Two
+edits together can [bring it back](https://rule30.computer/#circuits?demo=growth&mode=qrestore&t=33415),
+even when the original last command no longer parses. This is why
+we also check the source computation on each ordinary run.
+
 **[Try the growing queue](https://rule30.computer/#circuits?demo=growth&mode=qgrow&t=63810).**
 On `10`, the first command writes a one. That one writes its own child,
 which reaches the marked instruction at tick 63,810. The first `01`
@@ -62,6 +86,11 @@ The [return-time bound](WATCH_HEAD_CANAL_REVERSE.md) shows why a
 universal alarm using the standard Canal wall needs room for a
 long delay if it depends on the marked tap.
 
+[Reed](HIDDEN_TILE_REED.md) stores a first input in site 0, then
+stores the second input in that same cell. The second positive
+report comes from a newly written Queue head. The reset comes from
+a pulse in the initial row. Without it the first value persists.
+
 ## Which bits actually cause an alarm?
 
 A cyclic tag program pops one bit, appends the current instruction's
@@ -71,6 +100,12 @@ instruction. An empty queue is silent.
 
 | Run the experiment | What to try |
 | --- | --- |
+| [Two reports in one window](https://rule30.computer/#circuits?demo=growth&mode=qduet&t=2936) | On `11` the same thirteen cells report at ticks 221 and 2,936. Try `11/1` and `11/3` to remove either report. |
+| [A mark stored forever](https://rule30.computer/#circuits?demo=growth&mode=qmast&t=3733) | On `G/01` a generated head turns on a permanent signal. Flip the head to keep the receiver silent. |
+| [A grandchild triggers a fixed alarm](https://rule30.computer/#circuits?demo=growth&mode=qrunway&t=27326) | Trace `10` through two generations. One fixed detector covers every input of length zero, one or two. |
+| [A four-cell program change](https://rule30.computer/#circuits?demo=growth&mode=qendless&t=4914) | On `10` the new program alternates `10` and `010` forever. The detector stays silent. Try `1` for a mark. |
+| [Four triggers, one two-cell alarm](https://rule30.computer/#circuits?demo=growth&mode=qcanopy&t=33533) | Preview the start of a long return. The first `01` at the origin has four possible dates, all verified by Lean and full scans. |
+| [Two changes bring the signal back](https://rule30.computer/#circuits?demo=growth&mode=qrestore&t=33415) | Change two cells on `10`. Each edit by itself stops the packet. Together they restore a report without a valid marked command at the old launch. |
 | [A growing queue](https://rule30.computer/#circuits?demo=growth&mode=qgrow&t=63810) | On `10` a generated one writes the marked child. Compare `01` and `11`. Both grow forever while the detector remains silent. |
 | [A packet sent home](https://rule30.computer/#circuits?demo=growth&mode=qlane&t=63834) | Follow the first three of 63,823 hops. Flip one cell four ticks before the child reaches the station. |
 | [Two tries at one instruction](https://rule30.computer/#circuits?demo=growth&mode=qretry&t=790) | Flip a generated head on `2/01`. The moving 22-cell reader stays silent. The fixed alarm arrives 77 ticks late. |

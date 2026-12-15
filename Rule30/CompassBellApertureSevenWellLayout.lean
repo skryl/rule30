@@ -69,6 +69,9 @@ theorem localBit (i : Nat) : firstDigit r p t x (r+3+i)=(updated t x).testBit i 
 
 variable (σ : Scheme)
 
+private theorem liveCell (i : Nat) : result σ t (line r p t x) i =
+    cell σ.gate t (lag (line r p t x) 2 i) (lag (line r p t x) 1 i) (line r p t x i) := rfl
+
 theorem retired : Via σ none 1
     (parts (r+1) (result σ t (line r p t x))) 1
     (oldData (t+1) (r+1) (firstDigit r p t x)) := by
@@ -81,7 +84,7 @@ theorem retired : Via σ none 1
       split
       · rw [line,if_pos (by omega),(Scan.read _ _).2]
       rfl
-    rw [result,cell]
+    rw [liveCell,cell]
     simp only [l,Bool.false_eq_true,if_false]
     rfl
   rw [f]
@@ -91,7 +94,7 @@ theorem pairStep :
     result σ t (line r p t x) (r+1)++result σ t (line r p t x) (r+2)=
     [start (t+1) false,start (t+1) (Seven.clock (t+1).val)]++
     (if reload t then literals (t+1) (command σ.gate t) else []) := by
-  rw [result,result,lag,lag,lag,lag,if_pos (show 1≤r+1 by omega),
+  rw [liveCell,liveCell,lag,lag,lag,lag,if_pos (show 1≤r+1 by omega),
     if_pos (show 2≤r+2 by omega),if_pos (show 1≤r+2 by omega),
     show r+2-2=r by omega,show r+1-1=r by omega,show r+2-1=r+1 by omega,
     atTag,atClock,show line r p t x (r+2)=info x 0 from atData _ _ _ _ 0,

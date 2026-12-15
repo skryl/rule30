@@ -92,18 +92,31 @@ def cell (g : Twist.Command) (t : Time) (a b c : Digit) : List Token :=
     else [datum (t+1) (binary v (!reload t))]
   else [datum (t+1) (binary v false)]
 
-structure Scheme where
+/-- The data and end-token updates used in a final pass.
+All earlier passes, binary encoding and ticket handling are shared. -/
+structure Profile where
+  emitCell : Twist.Command → Time → Digit → Digit → Digit → List Token
+  advance : Time → Time
+
+def moving : Profile := ⟨cell,(·+1)⟩
+
+structure Engine (P : Profile) where
   gate : Twist.Command
   symbols : List Token
   complete : ∀ a, a∈symbols
 
+abbrev Scheme := Engine moving
+
+def engine (P : Profile) (g : Twist.Command) : Engine P := ⟨g,alphabet,all⟩
+
 def setup (g : Twist.Command) : Scheme := ⟨g,alphabet,all⟩
 
-variable (σ : Scheme)
+variable {P : Profile} (σ : Engine P)
 
-def padding (t : Time) := [datum (t+1) 0,datum (t+1) 0]
+def blanks (u : Time) := [datum u 0,datum u 0]
+def padding (t : Time) := blanks (t+1)
 
-def finish (t : Time) (x y z : Digit) := cell σ.gate t (x-2*z+y) (x-z) x
+def finish (t : Time) (x y z : Digit) := P.emitCell σ.gate t (x-2*z+y) (x-z) x
 
 def emit (p : Phase) : Token → List Token
   | kc x => [kd (Scan.half p+x)]
@@ -116,7 +129,7 @@ def emit (p : Phase) : Token → List Token
     let z := Scan.half p+y
     if final p then finish σ t x y z else [di t x z]
   | ed t =>
-    if final p then padding t ++ [ei (t+1) p] else [ei t p]
+    if final p then blanks (P.advance t) ++ [ei (P.advance t) p] else [ei t p]
   | ki x => [kc x]
   | si => [sc]
   | di t x y => [dc t x y]

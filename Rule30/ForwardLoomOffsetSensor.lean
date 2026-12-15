@@ -2,7 +2,7 @@ import Rule30.ForwardLoomOffsetScript
 
 /-! Chronological length supplies every control parameter.
 Only the literal interior tokens program the pulse operations.
-No selected selection bit enters the script. -/
+No selection bit enters the script. -/
 namespace Rule30.SparseTag.Offset
 open ForwardLoom.Escort (Gate)
 open ForwardLoom.Balance (Station)

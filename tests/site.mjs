@@ -37,7 +37,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,442);
+  assert.equal(titles.size,465);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -616,11 +616,16 @@ for(const mode of Object.keys(memory)){
   assert.ok(memoryLesson(s).includes("Math and Lean proofs"));
   for(let i=1;i<s.events.length;i++)assert(s.events[i].tick>s.events[i-1].tick,mode);
   if(editable.has(mode)){
+    if(mode==="qendless"){assert.equal(s.edit,undefined);assert.deepEqual(s.signal.hits,[]);continue;}
     const copy=replayStorage({mode,flip:true});
     assert.deepEqual(copy.seed,s.seed);
     assert.deepEqual(copy.events.filter(e=>e.tick<=s.edit[0]).map(e=>e.raw),
       s.events.filter(e=>e.tick<=s.edit[0]).map(e=>e.raw));
-    assert.notEqual(s.events[s.index(s.comparison)].value,copy.events[copy.index(s.comparison)].value,mode);
+    if(mode==="qfork"){
+      // This counterexample demonstrates a bypass even after a real edit.
+      assert.deepEqual(copy.events.map(e=>e.raw),s.events.map(e=>e.raw));
+      assert.equal(copy.signal.arrival,1036192);
+    }else assert.notEqual(s.events[s.index(s.comparison)].value,copy.events[copy.index(s.comparison)].value,mode);
   }
 }
 for(const state of [0,13,28,45,63])for(const word of ["50","38"]){
@@ -861,6 +866,60 @@ import {controllerModes} from "../docs/controller-engine.mjs";
       assert.equal(q.signal.states,bits);
     }
   }
+  for(const [word,hits,flipHits] of [["00",[]],["10",[221],[]],["01",[2936],[]],
+      ["01/2",[2936],[]],["11/1",[221,2936],[2936]],["11/2",[221,2936],[221]],["11/3",[221,2936],[221]]]){
+    assert.deepEqual(replayStorage({mode:"qduet",word}).signal.hits,hits);
+    if(flipHits)assert.deepEqual(replayStorage({mode:"qduet",word,flip:true}).signal.hits,flipHits);
+  }
+  for(const [word,t] of [["G/00",null],["G/10",null],["G/01",3733],["G/11",3929],["G/01/2",3733],
+      ["G/11/2",3929],["R/00",null],["R/10",457],["R/01",3733],["R/11",639],["R/01/2",3733]]){
+    const r=replayStorage({mode:"qmast",word});
+    assert.equal(r.signal.first,t);
+    if(t!==null){
+      assert.deepEqual(r.signal.hits.slice(0,4),[t,t+14,t+28,t+42]);
+      assert.equal(replayStorage({mode:"qmast",word,flip:true}).signal.hot,0);
+    }
+  }
+  for(const [word,t,v,u] of [["-",null,null,null],["0",null,null,null],["00",null,null,null],
+      ["1",3190,4312358,5394],["01",2779,4312345,12251],["10",27326,4312592,null],["11",5118,4312410,19825]]){
+    for(const [mode,expected] of [["qrunway",t],["qcanopy",v],["qendless",u]]){
+      const k=mode==="qcanopy"?"arrival":"first";
+      assert.equal(replayStorage({mode,word}).signal[k],expected);
+      if(expected!==null)assert.equal(replayStorage({mode,word,flip:true}).signal[k],null);
+    }
+  }
+  for(const mode of ["qrunway","qcanopy","qendless"]){
+    for(const word of mode==="qendless"?["1/1"]:["1/1","10/1","10/2","10/3","10/5"]){
+      const r=replayStorage({mode,word,flip:true});
+      assert.equal(r.signal[mode==="qcanopy"?"arrival":"first"],null);
+      if(word==="10/2")assert.equal(r.events.find(e=>e.id==="Child").value,"0");
+    }
+  }
+  for(const tape of ["10","11"])for(const bits of ["00","01","10","11"]){
+    const s=replayStorage({mode:"qrestore",word:tape+"/"+bits}).signal;
+    assert.equal(s.arrival,bits==="11"?4312345:bits==="00"?(tape==="10"?4312592:4312410):null);
+  }
+  for(const [word,arrival] of [["00",null],["01",1036049],["11",1036192],["10",1063869]]){
+    assert.equal(replayStorage({mode:"qfork",word}).signal.arrival,arrival);
+    if(arrival)assert.equal(replayStorage({mode:"qfork",word,flip:true}).signal.arrival,word==="11"?arrival:null);
+  }
+  for(const word of ["10/1","10/2","10/3"])assert.equal(replayStorage({mode:"qfork",word,flip:true}).signal.arrival,null);
+  for(const [word,hits] of [["00",[42,1252]],["01",[]],["10",[1450]],["11",[]]])
+    assert.deepEqual(replayStorage({mode:"racorn",word}).signal.hits,hits);
+  assert.deepEqual(replayStorage({mode:"racorn",word:"00",flip:true}).signal.hits,[1296]);
+  for(const [word,t] of [["X/0","01010101"],["I/1","11111111"],["0/1","10000000"],["1/0","01111111"]])
+    assert.equal(replayStorage({mode:"bwell",word}).signal.probes,t);
+  assert.equal(replayStorage({mode:"bwell",word:"X/0",flip:true}).signal.probes,"01101010");
+  for(const [word,states,other] of [["1011/01/10","0","1"],["1/11/11","1","1"],
+      ["010110/10/01/011010","0000","0110"],["0/11/01/010100","1101","1000"]]){
+    assert.equal(replayStorage({mode:"bchain2",word}).signal.states,states);
+    assert.equal(replayStorage({mode:"bchain2",word,flip:true}).signal.states,other);
+  }
+  for(const word of ["0","1"])
+    assert.equal(replayStorage({mode:"rpair",word}).signal.phase,word==="1"?308:44);
+  for(const [mode,word] of [["qrunway","00/2"],["qendless","10/1"],["qmast","Z/0"],["rpair","3"],
+      ["qrestore","01/01"],["qduet","10/3"],["racorn","0"],["bchain2","0/01/00/1"],["qfork","01/3"],
+      ["qcanopy","10/0"],["bwell","XX/0"]])assert.throws(()=>storageRun(null,{mode,word}));
   assert.equal(replayStorage({mode:"qlane",word:"00"}).signal.field,0xa3e800);
   assert.equal(replayStorage({mode:"qspan",word:"3/01"}).signal.first,null);
   for(const word of ["-","0","1","00","01","11","000"]){

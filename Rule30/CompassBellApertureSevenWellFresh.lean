@@ -7,7 +7,7 @@ forces a lower bound on each visit's binary waiting time.
 namespace Rule30.Watched.Control.Seven.Edge.Well
 open Tag Token
 
-variable {σ : Scheme} {i : Nat}
+variable {P : Profile} {σ : Engine P} {i : Nat}
 
 theorem skip {a b : Nat} (h : (scanner σ).slot a=(scanner σ).slot b) (j : Nat) :
     (scanner σ).slot (a+j)=(scanner σ).slot (b+j) := by
@@ -111,7 +111,7 @@ theorem produced {d : Spring.Controls} {b : Bool} {a : Tape} (u : ticket b∉a)
   exact original (σ:=σ) 0 _ b u q (by
     rw [show (scanner σ).boundary 0=0 by rfl,Nat.zero_add,←p,h.1])
 
-theorem generated {d : Spring.Controls} {a b : Bool}
+theorem generated {σ : Scheme} {d : Spring.Controls} {a b : Bool}
     (h : Fires σ b (play σ d (initial σ a) i)) : (tape σ a).length≤i := by
   rw [initial,tape,←Table.initial] at h
   exact produced (unused _ _ _ _ _) h
@@ -132,7 +132,7 @@ theorem playNext (a : Config σ) (j : Nat → Nat) :
     rw [play,choose,next,ih]
     simp [signal,unedited]
 
-theorem initialLength (σ : Scheme) (k m : Nat) (t : Time) (l : Scan.Line) :
+theorem initialLength (σ : Engine P) (k m : Nat) (t : Time) (l : Scan.Line) :
     2^k ≤ ((scanner σ).encode (board k m t l)).length := by
   let a := scanner σ
   have count (xs : Tape) : xs.length≤(a.encode xs).length := by
@@ -151,7 +151,7 @@ theorem initialLength (σ : Scheme) (k m : Nat) (t : Time) (l : Scan.Line) :
   simp only [board,first,List.length_append,z,Scan.period]
   omega
 
-theorem Linked.wait {s : Row} {a c : Config σ} {age : Nat} {b e : Bool}
+theorem Linked.wait {σ : Scheme} {s : Row} {a c : Config σ} {age : Nat} {b e : Bool}
     (h : Linked σ age b s a) (u : Visit σ b e a c) : 2^age≤u.lead := by
   obtain ⟨x,_,_,k,r,n,p,d,_,_,_,rfl⟩ := h
   have t := u.trigger

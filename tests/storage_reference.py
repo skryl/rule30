@@ -96,6 +96,39 @@ def expected(mode, word, state):
             return install(428, word)
         n, tape = word.split("/")
         return (common if mode == "qcommon" else install)(int(n), tape)
+    if mode == "qduet":
+        from compass_queue_flare_retry_duet import encode
+        return encode(word.split("/")[0])
+    if mode == "qmast":
+        from hidden_tile_mast import encode
+        tuning, tape = word.split("/")[:2]
+        return encode(tuning == "R", *map(int, tape))
+    if mode in ("qrunway", "qcanopy", "qrestore", "qendless"):
+        tape = word.split("/")[0].replace("-", "")
+        if mode == "qrunway":
+            from compass_queue_flare_runway import encode
+            return encode(tape)
+        if mode == "qendless":
+            from compass_queue_flare_runway_live import encode
+            return encode(tape)
+        from watch_head_canal_runway_full import install
+        return install(tape, width=36150)[1]
+    if mode == "qfork":
+        from watch_head_canal_fork_full import install
+        r = install(word.split("/")[0])[1]
+        return Row(r.data[-14627:], r.start+len(r.data)-14627)
+    if mode == "racorn":
+        from hidden_tile_acorn import install, two
+        return install(two(*map(int, word)))
+    if mode == "bwell":
+        from compass_bell_aperture_seven_spring import cut
+        return cut(word[0], int(word[2]), 9)
+    if mode == "bchain2":
+        from compass_bell_crest_selector_cascade import encode
+        w, ab, cd, *rest = word.split("/")
+        return encode(w, *map(int, ab+cd), "".join(rest))
+    if mode == "rpair":
+        return Row(f"{0x1604073 ^ (int(word) << 2):025b}"[::-1])
     if mode == "qgrow":
         from watch_head_canal_lane import CARRIER, digits
         from watch_head_canal_lane_full import preview
@@ -944,6 +977,13 @@ for trace in json.load(sys.stdin):
         verify(seed, {(t, x-t, len(s)): s for t, x, s in trace["samples"]}, 512)
         continue
     edit = tuple(trace["edit"]) if trace["flip"] else None
-    _, readings = orbits.sample(seed, windows, flip=edit)
+    changes = []
+    if mode == "qrestore":
+        from watch_head_canal_runway_double import TRIALS
+        from watch_head_canal_runway_full import Q
+        tape, mask = word.split("/")
+        changes = [(t, Q+t+j) for (t, j), active in zip(TRIALS[tape], mask, strict=True)
+                   if active == "1"]
+    _, readings = orbits.sample(seed, windows, flip=edit, flips=changes)
     for (tick, site, shown), actual in zip(trace["samples"], readings, strict=True):
         assert shown == actual, (mode, word, state, tick, site, shown, actual)

@@ -6,7 +6,9 @@ open Spring (Controls)
 def signal (j : Nat → Nat) (v : Controls) (i : Nat) : Bool :=
   (List.range (i+1)).any (fun n => j n==i && v n)
 
-def play (σ : Scheme) (d : Controls) (a : Config σ) : Nat → Config σ
+variable {P : Profile}
+
+def play (σ : Engine P) (d : Controls) (a : Config σ) : Nat → Config σ
   | 0 => a
   | i+1 =>
     let x := play σ d a i
@@ -46,7 +48,7 @@ theorem onSlot (l : times u w n≤i) (r : i<times u w (n+1)) (v : Controls) :
   rintro ⟨h,g⟩
   exact ⟨n,by have := lower u w n;omega,h,g⟩
 
-variable {σ : Scheme} {a b c : Config σ} {d : Controls}
+variable {σ : Engine P} {a b c : Config σ} {d : Controls}
 
 theorem coast (h : play σ d a i=b) (g : (scanner σ).Clear b n c)
     (p : ∀ k<n,d (i+k)=false) :

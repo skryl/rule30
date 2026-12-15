@@ -8,16 +8,18 @@ namespace Rule30.Watched.Control.Seven.Edge.Well
 open Tag Token
 open Scan (binary)
 
+variable {P : Profile}
+
 abbrev Event := Option (Bool × Bool)
-def quiet (σ : Scheme) (a b : Config σ) := ∃ n, (scanner σ).Clear a n b
-def Journey (σ : Scheme) : Event → Config σ → Config σ → Prop
+def quiet (σ : Engine P) (a b : Config σ) := ∃ n, (scanner σ).Clear a n b
+def Journey (σ : Engine P) : Event → Config σ → Config σ → Prop
   | none => quiet σ
   | some (b,e) => Exposure σ b e
 
-def Via (σ : Scheme) (ev : Event) (p : Phase) (x : Tape) (q : Phase) (y : Tape) :=
+def Via (σ : Engine P) (ev : Event) (p : Phase) (x : Tape) (q : Phase) (y : Tape) :=
   ∀ w : Tape, Journey σ ev ((scanner σ).state p (x++w)) ((scanner σ).state q (w++y))
 
-variable {σ : Scheme} {ev : Event} {x y z u : Tape} {p q r : Phase}
+variable {σ : Engine P} {ev : Event} {x y z u : Tape} {p q r : Phase}
   {a b c : Config σ}
 
 theorem Journey.pre (h : Journey σ ev b c) (k : Journey σ none a b) :
@@ -59,7 +61,7 @@ theorem Via.run (h : Via σ ev p x q y) :
     Journey σ ev ((scanner σ).state p x) ((scanner σ).state q y) := by
   simpa only [List.nil_append,List.append_nil] using h []
 
-theorem issue (σ : Scheme) (b e : Bool) :
+theorem issue (σ : Engine P) (b e : Bool) :
     Via σ (some (b,e)) 1 (marked b) 1 (send (b ^^ e)) := by
   have x : (scanner σ).Pass 1 [beginTap] 0 [] := item σ 1 beginTap (by simp)
   have u : (scanner σ).Pass 0 [endTap] 1 [] := item σ 0 endTap (by simp)
@@ -85,11 +87,11 @@ theorem cellsEq {n : Nat} {u v : Nat → Token} (h : ∀ i<n,u i=v i) :
 
 def copyTo (t : Time) (i : Scan.Digit) := dc t i i
 
-theorem constant (σ : Scheme) (t : Time) (v : Scan.Digit) :
+theorem constant (σ : Engine P) (t : Time) (v : Scan.Digit) :
     Via σ none 1 [datum t v] 1 [copyTo t v] :=
   via (hold σ 1 (di t v v) (by simp) rfl)
 
-theorem strand (σ : Scheme) (t : Time) (n : Nat) (x : Scan.Line) :
+theorem strand (σ : Engine P) (t : Time) (n : Nat) (x : Scan.Line) :
     Via σ none 1 (cells n (fun i => datum t (x i))) 1
       (cells n (fun i => copyTo t (x i))) :=
   via (copy σ _ _ _ _ (fun i => hold σ 1 (di t (x i) (x i)) (by simp) rfl))
