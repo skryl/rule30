@@ -146,6 +146,13 @@ Different queues can still have the same pair of lengths.
 [A second layout](HIDDEN_TILE_BALANCE.md) prepares no counts. Each
 of the quadratically many position pairs selects a fixed packet
 using the XOR of two signs. Rule 30 performs the population test.
+[A linear layout](HIDDEN_TILE_DIFFERENCE.md) gives each bit one
+independent block. The fixed word `010101101` at sites −11 through
+−3 reports both sides of a threshold. Too few ones produce an early
+pulse and too many produce a delayed contact. An exact tie pins a
+stripe across the detector forever. Duplicating each bit and setting
+the threshold to the original length tests for unequal populations.
+The length still determines a deadline for every possible report.
 
 [Five-state programs](COMPASS_BELL_FIVE.md) implement any finite
 Boolean formula with a stationary alarm, using a register and a
