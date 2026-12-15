@@ -1323,3 +1323,7 @@ import Rule30.HiddenTileHollySpanEdit
 import Rule30.WatchHeadCanalMeterResult
 import Rule30.ForwardLoomProbeStore
 import Rule30.QuickStopCadenceMemoryLoss
+import Rule30.ForwardLoomBraidChain
+import Rule30.ForwardLoomBraidPeriod
+import Rule30.HiddenTileHollyTallyCount
+import Rule30.ForwardLoomRecallCase
