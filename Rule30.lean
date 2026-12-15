@@ -640,3 +640,4 @@ import Rule30.CompassQueueFlareSpanCode
 import Rule30.CompassBellApertureSevenTorchControl
 import Rule30.WatchHeadCanalFrontierBounds
 import Rule30.HiddenTileDrumRay
+import Rule30.CompassBellCrestTrainStream
