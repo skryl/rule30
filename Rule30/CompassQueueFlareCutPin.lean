@@ -87,8 +87,8 @@ theorem west (h : Contact x q) (b : Bool) :
   rw [cut,Copy.flip,if_neg (by omega)]
   exact baseRun (openWest h) (lag b) i l
 
-theorem forced (h : Contact x true) (b : Bool) :
-    first (cut x b) (18-lag b) := by
+theorem forcedWave (h : Contact x true) (b : Bool) :
+    Wave (cut x b) (site 0) (lag b) := by
   have e : ∀ b : Bool,∀ i : Fin 8,
       (flight (lag b%26)).testBit
         ((switched b (8+16*i.val) >>> (29-lag b-lag b/2))%32)=true := by
@@ -109,6 +109,10 @@ theorem forced (h : Contact x true) (b : Bool) :
     dsimp only at z
     rw [show 8+16*(word x 9 7/16)=word x 9 7 by omega] at z
     exact z
-  exact a.signal (by unfold flightTime;omega)
+  exact a
+
+theorem forced (h : Contact x true) (b : Bool) :
+    first (cut x b) (18-lag b) :=
+  (forcedWave h b).signal (by have := extent b;unfold flightTime;omega)
 
 end Rule30.Rotor.Front.Pair.Compass.Queue.Flare.Cut

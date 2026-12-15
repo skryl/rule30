@@ -1,6 +1,11 @@
 import unittest
 
+import compass_queue_flare_cut as cut
+import compass_queue_flare_grove as grove
+import compass_queue_flare_panel as panel
+from compass_bell_crest_relay import tape
 from compass_queue_flare_column import replay, watch
+from orbits import sample
 from rule30 import words
 
 
@@ -27,6 +32,20 @@ class Column(unittest.TestCase):
         self.assertIsNone(replay("01111", "cut").pair)
         self.assertEqual(replay("0001", "grove").pair, 26923)
         self.assertIsNone(replay("0", "grove").pair)
+
+    def test_edited_history(self):
+        for row, t, expected in (
+            (panel.board("10"), 24, 39),
+            (panel.board("10"), 310, None),
+            (panel.board("0011"), 310, 325),
+            (cut.board(tape("0111", "0")), 4600, None),
+            (cut.board(tape("0111", "1")), 4600, 4615),
+            (grove.install("0001"), 26908, None),
+            (grove.install("0000"), 26908, 26923),
+        ):
+            with self.subTest(t=t, expected=expected):
+                _, bits = sample(row, ((i, 2, 1) for i in range(t+600)), flip=(t, 10))
+                self.assertEqual(watch(bits), expected)
 
     def test_bad_input(self):
         for w, mode in [("1", "cut"), ("", "grove"), ("011", "grove"), ("2", "panel")]:
