@@ -386,3 +386,18 @@
   .beat-scope [data-beat]{grid-column:1/-1;grid-row:auto;justify-self:start;margin-top:6px}
   .beat-scope code{font-size:15px;letter-spacing:.14em}
 }
+
+.station-scope{display:grid;grid-template-columns:1fr minmax(200px,.86fr) minmax(0,298px);
+  gap:8px 24px;align-items:center;margin:0 0 10px;padding:12px 16px;
+  background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.station-scope canvas{display:block;width:100%;height:auto}
+.station-scope p{font:13px/1.55 var(--mono);margin:8px 0 0}
+.station-scope [data-time-range]{color:var(--purple)}
+.station-scope .active{color:var(--accent)}
+.station-input>div{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0;max-width:272px}
+.station-input b{display:grid;place-items:center;width:29px;height:32px;border:1px solid #36645e;
+  border-radius:4px;color:var(--aqua);font:16px var(--mono);background:#152d33}
+@media(max-width:880px){
+  .station-scope{grid-template-columns:1fr;padding:10px}
+  .station-scope canvas{width:min(100%,298px);margin:auto}
+}
