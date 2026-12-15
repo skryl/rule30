@@ -4881,6 +4881,37 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Rebound.DebitAt.legal
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.Rebound.At.equal
 }
+
+audit_batch {
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.signal
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.truth
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.Heard.unique
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.first
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.Bell.unique
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.hear
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.Read.unique
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.read
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.contents
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.quiet
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.edited
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.trace
+#print axioms Two.Feedback.Five.Watch.Wire.Pulse.Serial.binary
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Front.Cell.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Front.Cell.changed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Front.returned_edit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Front.Geometry.action
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Front.Geometry.time
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Front.Geometry.transfer
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Front.Alarm.table
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Front.Alarm.Edit.single
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Front.Alarm.Edit.first
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Valid.clock
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Valid.digit
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Valid.reverse
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.Valid.grow
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.mixed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Three.Probe.Distance.Wheel.Bank.Counter.Drive.Octet.Mirror.physical
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

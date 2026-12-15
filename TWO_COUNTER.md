@@ -27,6 +27,9 @@ first opening, including the final key. Counting eleven such events
 between [instruction headers](DOUBLE_RELAY_FRAME.md) recovers the
 Fold trace for X = 0 and every natural Y without a supplied clock
 period. The timing survives a change to the live sign.
+[A serial reader](DOUBLE_RELAY_SERIAL.md) obtains the whole trace
+with exactly one physical measurement at every tick, including the
+altered gate after a live edit.
 
 [A full adder](DOUBLE_TAPE_REMOTE_ADDER.md) takes independent X and Y
 bits and exposes the sum on the Y ray. Changing the sum changes
@@ -34,6 +37,10 @@ the outgoing carry in all eight cases. A [three-bit register](DOUBLE_TAPE_PROBE_
 can instead run indefinitely with a one-site direction control.
 [Variable-length control](DOUBLE_TAPE_PENT_TEMPO.md) supplies 205
 disjoint stationary reports for the five-state machine.
+[Varying the gaps](DOUBLE_TAPE_PENT_FRONT.md) implements any map on
+five states in 41,126 ticks. The [direction switch](DOUBLE_TAPE_PROBE_MIRROR.md)
+extends signed arithmetic to growing widths with external sampling
+and at most one changed cell per operation.
 
 [Repeated division by three](COMPASS_GROWTH_COUNTER_RACE_REBOUND.md)
 uses a single incoming wave. Each pass encounters the wave again.

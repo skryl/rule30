@@ -328,6 +328,9 @@ import Rule30.DoubleTapeProbeDriveStart
 import Rule30.DoubleRelayPulseFrame
 import Rule30.DoubleTapeRemoteAdderEdit
 import Rule30.CompassGrowthCounterRaceReboundResult
+import Rule30.DoubleRelayPulseSerialFrame
+import Rule30.DoubleTapePentFrontEdit
+import Rule30.DoubleTapeProbeMirrorBudget
 -- End noncyclic research
 
 import Rule30.Cascade
