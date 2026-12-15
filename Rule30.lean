@@ -358,6 +358,9 @@ import Rule30.DoubleTapePentTagEdit
 import Rule30.TagRelayInstall
 import Rule30.DoubleTapePentColumnAgreement
 import Rule30.DoubleTapePentRadixIntakeAlarm
+import Rule30.DoubleRelayPortChoice
+import Rule30.DoubleRelayPortColumnEdit
+import Rule30.TagRelayLoopAlarm
 -- End noncyclic research
 
 import Rule30.Cascade
