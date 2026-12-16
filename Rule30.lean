@@ -454,6 +454,10 @@ import Rule30.CyclicScanShuttlePatch
 import Rule30.CompassQueueFlareDriftCrossTrack
 import Rule30.DoubleRelayReelFourPin
 import Rule30.CompassGrowthCounterRacePairTagShiftEchoDeckResult
+import Rule30.CompassQueueFlareDriftCrossLastResult
+import Rule30.TagRelaySixteenFinite
+import Rule30.CyclicScanClipPatch
+import Rule30.CanalBallotPendingTag
 -- End noncyclic research
 
 import Rule30.Cascade

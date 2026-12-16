@@ -7033,6 +7033,77 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.normal
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.arbitrary_rewrite
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.first
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.second
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.generated
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.bitAt
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.incoming
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.standby
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.read
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.previous
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.veto
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.trigger
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.devices
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.forever
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.emptyAt
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.installed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.separate
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.truth
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.intrinsic
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.suffix
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.original
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Last.swap
+}
+
+audit_batch {
+#print axioms TagRelay.Receiver.receive
+#print axioms TagRelay.Sixteen.Ending.Prefix.advance
+#print axioms TagRelay.Sixteen.recognized
+#print axioms TagRelay.Sixteen.distinct_byte
+#print axioms TagRelay.Sixteen.landed
+#print axioms TagRelay.Sixteen.Flight.message_at
+#print axioms TagRelay.Sixteen.Flight.arrived
+#print axioms TagRelay.Sixteen.Flight.returned
+#print axioms TagRelay.Sixteen.Flight.rotate
+#print axioms TagRelay.Sixteen.Flight.fixed
+#print axioms TagRelay.Sixteen.Patch.visible
+#print axioms TagRelay.Sixteen.physical_return
+#print axioms TagRelay.Sixteen.all_inputs
+}
+
+audit_batch {
+#print axioms CyclicScan.Clip.displayed
+#print axioms CyclicScan.Clip.socket
+#print axioms CyclicScan.Clip.transfer
+#print axioms CyclicScan.Clip.triple
+#print axioms CyclicScan.Clip.literal
+#print axioms CyclicScan.Clip.completed
+#print axioms CyclicScan.Clip.accepted
+#print axioms CyclicScan.Clip.recurring
+#print axioms CyclicScan.Clip.diagnostic
+#print axioms CyclicScan.Clip.fifo
+#print axioms CyclicScan.Clip.common
+#print axioms CyclicScan.Clip.simultaneous
+#print axioms CyclicScan.Clip.separateCells
+#print axioms CyclicScan.Clip.reset
+#print axioms CyclicScan.Clip.reassign
+#print axioms CyclicScan.Clip.finite
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.machine
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.Seed.cause
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.Seed.display
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.Seed.firstEmpty
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.receiver
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.outcome
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.Seed.deliver
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.Seed.deny
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.headChange
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.decisionChange
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
