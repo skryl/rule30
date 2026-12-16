@@ -38,7 +38,7 @@ export const newGroups={
   "Simulation":["scan110","fold110","atlas110","twice110","fold2","strip110","ring110","pulse110","bell110"],
   "Generated inputs and repeated tests":["qmatch","qislands","qspruce"],
   "External reading and physical alarms":["qreader","qalias","qpanel","qcut","qgrove"],
-  "Queue and Bell signals":["qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut"],
+  "Queue signals and command gates":["qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut"],
   "Live register inputs":["qsum","qthree","bglimpse","bselect","bpair"],
   "Live comparisons":["qsync","qcompare","qsplit","qpace","qdirect","qchild","qswap"],
   "Generated letters and gates":["qecho","qdock","qbeat","qgap","bocto","bquint","rrail"],

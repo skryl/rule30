@@ -27,7 +27,7 @@ Start tick & Pair & First site at $+5$ & Second site at $+155$ & Next pair\\
 \aside{\textbf{A lasting effect.} With this table repeated, changing the selected cell at either read of any round changes every later observed pair. The remaining program works on that changed state. This proves a dependency across indefinitely many rounds with two bits of state.}
 
 \evidence{\growlab{live\&t=5850}{Run three rounds}\quad\notes{LIVE_FEEDBACK}{Choice and polarity}\\
-\source{Crossing/EchoMachine}{Live.verified}\quad\source{Crossing/EchoFeedback}{Feedback.permanent}}
+\source{Crossing/EchoMachine}{Readout}\quad\source{Crossing/EchoFeedback}{Feedback}}
 
 \chapter{targets}{DATA-DEPENDENT WRITES}{Write an option before the read}
 The address bit can participate in making a value before choosing whether to use it. Two constructions illustrate what happens when the address travels with the record and when it stays at a fixed site.
@@ -58,7 +58,7 @@ In a separate layout let the only variable inputs be $a,b$ at sites 14 and 16. T
 \aside{\textbf{Keep the selector.} On one fixed background the toggling continues forever. With a different background a finite program can test the routed bit. After a miss it recovers the selector as a new operand. All four pairs $(q,m)$ occur.}
 
 \evidence{\growlab{addressed\&t=1918}{Moving choice}\quad\growlab{bankroute\&t=6090}{Reuse the selector}\quad\notes{WATCH_BANKS}{Fixed sites}\\
-\source{DispatchRead}{selective}\quad\source{WatchBankTrack}{Banks.decide\_slots}}
+\source{DispatchRead}{Selection}\quad\source{WatchBankTrack}{Slot choice}}
 
 \chapter{ribbon}{A REVERSIBLE PRIMITIVE}{A distant bit controls a toggle}
 A Toffoli gate changes a target exactly when both controls are one. It preserves the controls. Applying the same Boolean map twice restores all three bits, which makes the map useful for computations that must retain their inputs.
@@ -90,8 +90,8 @@ At tick 808 the two saved cells come back at 806 and 807, beside the target at 8
 
 \aside{\textbf{Cost.} Protecting more data requires waits that grow by a factor of 16 for every four additional cells. The proof gives arbitrary finite cascades with a one-bit running value. It does not supply an expanding store on a single input.}
 
-\evidence{\notes{COMPASS_RIBBON}{Remote controls and replay}\quad\source{CompassToffoli}{Mounted.toffoli}\\
-\source{CompassTrain}{compile.execute}\quad\source{CompassBand}{compile.repeat}}
+\evidence{\notes{COMPASS_RIBBON}{Remote controls and replay}\quad\source{CompassToffoli}{Toffoli gate}\\
+\source{CompassTrain}{Execution}\quad\source{CompassBand}{Repetition}}
 
 \chapter{record}{TWO STORED BITS}{Two answers survive a clear}
 A single accumulator appears to lose its previous value on a clear. The rest of the row has been evolving at the same time. We can use that row as a record of two earlier results, read them together and apply any two-input Boolean function.
@@ -122,7 +122,7 @@ Take $a=1$, $b=0$. Then $(q,r)=(1,0)$. Choose $h(q,r)=q\land\neg r$, the opcode 
 \aside{\textbf{Bring in another operand.} A variant supplies $c$ at site $-5$ at tick 5,600. A hundred ticks later site 2 holds $\neg(q\land c)$. After another clear the row simultaneously holds $q$, $r$ and the new NAND at sites 203, 242 and 86. These fixed-depth examples suggest testing how many old results can be retained as the program grows.}
 
 \evidence{\growlab{drive\&t=6000}{Test either input}\quad\growlab{third\&t=5800}{Third operand}\quad\notes{WATCH_DUAL}{Complete run}\\
-\source{WatchDual}{replace}\quad\source{WatchDrive}{consequence}\quad\source{WatchThird}{midway}}
+\source{WatchDual}{Replacement}\quad\source{WatchDrive}{Effect}\quad\source{WatchThird}{Midpoint}}
 
 \chapter{reach}{DISTANCE AND DELAY}{Do remote bits come home?}
 Three claims sound very similar. A detector can change after an old record changes. A copy of the detector can read a record far away. A path of active gates can connect two sites. Their proof obligations are different.
@@ -150,4 +150,4 @@ The ten samples start at tick 579 and end at 3,027, with a gap of 272. All are z
 \aside{\textbf{The remaining test.} Start from a finite patch, let the gate write an answer and wait as long as the computation needs. Prove that the answer can affect a later instruction at the fixed gate with no corrections along the way. Then do this again with the new answer. See the \readat{fourreturns}{four-return experiment}.}
 
 \evidence{\growlab{remote\&t=3299}{Try XNOR}\quad\notes{QUAD_REMOTE}{Remote records}\quad\notes{QUAD_REACH}{Cancellation}\\
-\source{Quad/RemoteGate}{autonomous}\quad\source{Quad/RemoteFar}{distant\_comparison}\quad\source{Quad/Reach}{unbounded}}
+\source{Quad/RemoteGate}{Unedited run}\quad\source{Quad/RemoteFar}{Distant test}\quad\source{Quad/Reach}{No fixed bound}}

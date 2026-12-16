@@ -251,7 +251,7 @@ export const controllerNotes={
     "This compact example uses a fixed table. The general construction can put an arbitrary program into the row. The gate output repeats every 13 ticks, so an observer must still identify the launches. The simulator updates a moving strip with a 143-cell repeating tail.",
     "COMPASS_BELL",["CompassBellSignal","visible",16],["CompassBellExample","generated",35],["CompassBellExample","early",41],["CompassBellOutput","onPulse",52]],
   qcontact:["The first 01 or silence forever",
-    "On input 1 the only instruction consumes one and appends one. On input 0 it consumes zero and the tape empties. This is a modified Queue board with a return path to two fixed sites.",
+    "On input 1 the only instruction consumes one and appends one. On input 0 it consumes zero and the tape empties. This is a modified queue circuit with a return path to two fixed sites.",
     "The prepared reader captures a cell at tick 5,824. Try both inputs. The detector fires on 0. On 1 it reaches a region of states proved to stay silent. Flipping just the captured cell reverses the answer in a diagnostic run.",
     "The proof allows arbitrary runs of zeros around one variable bit and any prescribed number of prior re-appends. The read time depends on these parameters. A general program would need a trigger that can respond at an unknown time.",
     "COMPASS_QUEUE_STATION",["CompassQueueStationChoice","exact",111],["CompassQueueStationRead","reread",33],["CompassQueueStationRead","singleCell",52]],

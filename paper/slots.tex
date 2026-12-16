@@ -33,9 +33,9 @@ The difference is the lowest occupied bit index of the physical phase $X+1-2^d$.
 Reserve slot two in advance. The first scan still selects slot one. On both runs site 76 receives zero at tick 50, and site 167 reads zero at tick 141. The next scan passes slot one. It chooses slot \growlab{slots\&t=143}{two on the first run} and \growlab{slots\&word=2\&t=143}{three on the second}. At the following equality the amounts are respectively three and four.
 
 \evidence{\notes{WATCH_HEAD_SLOTS}{Encoding}\quad
-\source{WatchHeadSlotsCycle}{Engine.unbounded}\quad
-\source{WatchHeadSlotsReturn}{Engine.reuse}\quad
-\source{WatchHeadSlotsFork}{fork}\quad
+\source{WatchHeadSlotsCycle}{Delay}\quad
+\source{WatchHeadSlotsReturn}{Reuse}\quad
+\source{WatchHeadSlotsFork}{Branching}\quad
 \growlab{slots\&flip=1\&t=141}{Edit the write}}
 
 \chapter{reclaim}{RELEASE AND REUSE}{The next scan reads the release}
@@ -65,6 +65,6 @@ If the first free slot is $j$, the $j$ low bits are ones. Occupying slot $j$ add
 The proof follows the physical contact on the next visit to each released address. It preserves higher records between visits. The arithmetic also exposes the limitation. There is no command for choosing an arbitrary slot to release.
 
 \evidence{\notes{WATCH_HEAD_REFUND}{Full state and timing}\quad
-\source{WatchHeadRefundReuse}{Machine.immediate}\quad
-\source{WatchHeadRefundEdit}{Machine.redirect}\quad
-\source{WatchHeadRefundGrowth}{Machine.churn}}
+\source{WatchHeadRefundReuse}{Release}\quad
+\source{WatchHeadRefundEdit}{New route}\quad
+\source{WatchHeadRefundGrowth}{Slot reuse}}

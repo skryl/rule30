@@ -1,4 +1,4 @@
-// Four nonadjacent Queue taps on the Canal wall. Only the moving
+// Four nonadjacent queue taps on the Canal wall. Only the moving
 // guide uses a launch age. The stationary column runs from tick zero.
 import {row} from "./engine.mjs";
 import {packedOrbit} from "./weighted-engine.mjs";

@@ -82,7 +82,7 @@ export function hollyPanel(s){
   const {input,turns}=s.holly;
   const words=["","1","01","11","001","011","101","111"];
   return `<div class="choice-chart loopback-chart">
-    <div class="row spread"><h3>Holly · six rules</h3><span data-six-time></span></div>
+    <div class="row spread"><h3>Three-bit register · six rules</h3><span data-six-time></span></div>
     <div class="row"><span>Input</span>${words.map(w=>`<button data-loop-input="${w||"-"}" data-loop-at="0" aria-pressed="${w===input}">${name(w)}</button>`).join("")}</div>
     <div class="row"><span>Turns</span><button data-pass="0">Load</button>${turns.map(({t,k,rule})=>`<button data-pass="${t}">${rule===undefined?"Result":(k+1)+" · "+name(rule)}</button>`).join("")}</div>
     <div class="reel-pair">

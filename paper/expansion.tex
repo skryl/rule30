@@ -27,8 +27,8 @@ Every two distinct histories of the three carry classes act differently on some 
 
 \aside{\textbf{Another route to growth.} Two adjacent moving columns can implement a period-doubling clock. A nonlinear two-bit gate decides how it starts. An odd-parity return doubles its certified period, and suitable initial defects force unbounded growth.}
 
-\evidence{\source{Diagonal}{Diagonal.spaceTime}\quad\source{Diagonal}{Diagonal.detector}\quad
-\source{Sections}{Sections.distinguish}\quad\notes{ARITHMETIC}{Growing clock}}
+\evidence{\source{Diagonal}{Spacetime}\quad\source{Diagonal}{Detector}\quad
+\source{Sections}{Distinct sections}\quad\notes{ARITHMETIC}{Growing clock}}
 
 \chapter{stock}{GROWING WORDS}{Rewrite the entire word and grow}
 Change the periodic material used by the \readat{transducer}{diagonal scan}. The input can now be any finite word over \code{0}, \code{1}, \code{2}, \code{3}. Each pass rewrites every digit and adds four more. Seven passes later even the complete physical row has the form of a newly encoded word, shifted seven sites to the right.
@@ -52,8 +52,8 @@ The first eleven outputs check the four extra digits and one period. The carry a
 
 \aside{\textbf{What gets reused?} The entire output word supplies the next input. The suffix is ready to supply four more digits. Delete the most recent four digits and invert the scan to recover the previous word. Repetition of this procedure recovers the original input.}
 
-\evidence{\growlab{grow\&t=41}{Run seven scans}\quad\notes{GROWING_WORD}{Encoder}\quad\source{GrowingWord}{GrowingWord.fresh}\quad
-\source{GrowingRead}{GrowingWord.recoded}\quad\source{GrowingRead}{GrowingWord.faithful}}
+\evidence{\growlab{grow\&t=41}{Run seven scans}\quad\notes{GROWING_WORD}{Encoder}\quad\source{GrowingWord}{Fresh cells}\quad
+\source{GrowingRead}{Recoding}\quad\source{GrowingRead}{Faithfulness}}
 
 \chapter{edge}{THE GROWING EDGE}{Can a gate choose new material?}
 With the same period length but a different phase, use a 22-cell patch. Sites $-4$ and $-5$ contain independent inputs $A$ and $B$. Choose one of the sixteen truth tables. Its answer selects the new four-digit block. A 1 chooses \code{1322}, a 0 chooses \code{3122}.
@@ -72,8 +72,8 @@ One way to see the expansion is to compare each diagonal digit with the digit se
 
 \aside{\textbf{What still needs a program?} The interior can keep changing. The gate on the edge keeps sending the same answer. We need the changing data to choose a sequence of useful operations on fresh material, with the results consumed by later passes.}
 
-\evidence{\growlab{edge\&flip=1\&t=22}{Flip one answer}\quad\source{DiagonalGates}{Gates.outputs}\quad
-\source{DiagonalFeedback}{Gates.causal}\quad\source{GrowingRead}{GrowingWord.unbounded}\quad\source{GrowingWord}{GrowingWord.boundary}}
+\evidence{\growlab{edge\&flip=1\&t=22}{Flip one answer}\quad\source{DiagonalGates}{Outputs}\quad
+\source{DiagonalFeedback}{Causality}\quad\source{GrowingRead}{Growth}\quad\source{GrowingWord}{Boundary}}
 
 \chapter{boundary}{MOVING PROGRAMS}{Read the last nonperiodic digit}
 In a different diagonal layout, four command words of 228 digits each implement the four possible operations on one bit. Each command contains a choice for input 0 and another for input 1. The selected result determines where the next visible boundary lies.
@@ -104,7 +104,7 @@ Step & Scan & Cut & $j$ & $X$ & $Y$ & Advance\\
 Undo 84 scans on the consumed prefix and remove 228 digits. This recovers the preceding prefix, the old register and both alternatives of the command. In a separate one-step test, replacing the next digit by arbitrary target data gives a Toffoli update on its low bit. The indefinite program needs the marked suffix. Using the recovered history as an input to future commands is still open.
 
 \evidence{\growlab{boundary\&t=314}{Track the boundary}\quad\notes{PACKET_DIAGONAL}{Fields and target}\quad
-\source{PacketMotion}{Frame.motion}\quad\source{PacketEdit}{persistent}\quad\source{PacketArchive}{record}}
+\source{PacketMotion}{Motion}\quad\source{PacketEdit}{Persistence}\quad\source{PacketArchive}{Record}}
 
 \chapter{fresh}{FIRST WRITES}{An expansion changes future choices}
 Compare a period-19 row with a second row in which everything from site 0 to the right is zero. In the same diagonal coordinates as before, describe the difference by its shortest possible initial word. All digits beyond it still agree with the reference.
@@ -125,4 +125,4 @@ At entry ticks $168+256k$ the retained triple updates to $(\neg A,X,Y\oplus A\op
 \aside{\textbf{From growth to control.} At unboundedly many expansions, the old end passes a carry into previously untouched cells. A changed bit there affects recurring physical writes. The reverse connection, from a programmable sequence of retained results to future end carries, is missing.}
 
 \evidence{\growlab{fresh\&t=281}{Follow the selector}\quad\growlab{fresh\&flip=1\&t=281}{Compare}\quad
-\notes{FRESH_STORAGE}{Proof outline}\quad\source{FreshGrowth}{grows}\quad\source{FreshNetwork}{Path.used}\quad\source{FreshDemo}{routes}}
+\notes{FRESH_STORAGE}{Proof outline}\quad\source{FreshGrowth}{Growth}\quad\source{FreshNetwork}{Chosen path}\quad\source{FreshDemo}{Routes}}

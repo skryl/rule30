@@ -25,7 +25,7 @@ export const notes={
   qnor:["Why does 01 fail?",
     "Read the appendants empty, empty, 0101 and 1 cyclically. A one in phase 1 marks. For a tape beginning with a one the promoted head determines both the NOR result and the detector.",
     "On the direct input 11 the gate rejects 11 twice and 01 six times, then accepts 00 at tick 98. The first 0011 appears at sites −2 through 1 at tick 128. The test misses a real mark on input 01.",
-    "The longer family 100b followed by one or more copies of 1010 and a final 1 installs a prefix using the length and two bits. The moving Queue takes over after that prefix. Only the detector is needed to give the final report.",
+    "The longer family 100b followed by one or more copies of 1010 and a final 1 installs a prefix using the length and two bits. The moving queue takes over after that prefix. Only the detector is needed to give the final report.",
     "COMPASS_QUEUE_FLARE_NOR",["CompassQueueFlareNorResult","Nor.safe",22],["CompassQueueFlareNorResult","Nor.missed",26],["CompassQueueFlareNorResult","Nor.unbounded",81]],
   qrearm:["Why does this receiver keep firing?",
     "The clock samples site 9 at ticks 16, 36, 56 and every twenty ticks thereafter. At a sample a high bit creates the entire eleven-cell pattern. The receiver restores its original nine bits four ticks later.",

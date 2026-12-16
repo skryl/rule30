@@ -1,4 +1,4 @@
-import {lab,attachLab} from "./research-lab.mjs";
+import {examplesFor,attachExamples} from "./research-lab.mjs";
 import {counterRevision} from "./two-counter-notes.mjs";
 import {approaches,proof,proofRevision} from "./research.mjs";
 
@@ -9,7 +9,7 @@ const rank=i=>String(i+1).padStart(2,"0");
 const routeLink=id=>"#proof?route="+id;
 
 function result([title,note,ref,demo]){
-  return `<details class="proof-item" data-module="${ref[0]}">
+  return `<details class="proof-item" data-module="${ref[0]}" data-theorem="${ref[1]}">
     <summary><span class="box done" aria-hidden="true">✓</span>${title}</summary>
     <div><p>${note}</p>${proof(...ref)}${demo?'<a class="source" href="#'+demo+'">Run it →</a>':""}</div>
   </details>`;
@@ -24,11 +24,19 @@ function topic([name,entries]){
 
 function comparison(){
   return `<div class="pulse-comparison">
-    <span>Universal source · eight cyclic instructions</span>
+    <span>Eight rules · fixed halt detector for parity</span>
+    <a href="#simulator?computer=eight&run=parity&t=312">Read the generated bit →</a>
+    <a href="#simulator?computer=eight&run=even">Compare the surviving queue →</a>
+  </div><div class="pulse-comparison">
+    <span>Eight rules · generated flag on a running queue</span>
+    <a href="#simulator?computer=eight&run=flag&t=2871">See the first flag →</a>
+    <a href="#simulator?computer=eight&run=late&t=16702">Start listening late →</a>
+  </div><div class="pulse-comparison">
+    <span>Eight rules · external reader</span>
     <a href="#simulator?computer=universal">Program two counters →</a>
     <a href="#simulator?computer=eight&run=track&k=141">Watch phase 5 write P →</a>
   </div><div class="pulse-comparison">
-    <span>Inside Bobbin · step through the table</span>
+    <span>Five rules · test the scope of the alarm</span>
     <a href="#simulator?computer=bobbin">Follow a generated high →</a>
     <a href="#simulator?computer=bobbin&run=x&t=402">See the false alarm →</a>
   </div><div class="pulse-comparison">
@@ -40,7 +48,7 @@ function comparison(){
     <a href="#circuits?demo=growth&mode=scanmeter&word=01&t=458661">01 · first double low →</a>
     <a href="#circuits?demo=growth&mode=scanmeter&word=11&t=458661">11 · keeps running →</a>
   </div><div class="pulse-comparison">
-    <span>Same Bell gate, two outcomes</span>
+    <span>One halt detector, two outcomes</span>
     <a href="#circuits?demo=growth&mode=bell&t=65">False alarm at 65 →</a>
     <a href="#circuits?demo=growth&mode=bell&t=1671969">A mark at 1,671,969 →</a>
   </div>`;
@@ -78,6 +86,7 @@ function section(route,index){
         <a href="#circuits?demo=growth&mode=twice110&word=00101%2FX&t=57">Flip the first result →</a>
       </div>`:""}
       ${needs?missing(needs):""}
+      ${examplesFor(id)}
     </div>
     <h3 class="verified" id="results-${id}">Lean results <span>${size(route)}</span></h3>
     <div class="proof-results" role="region" aria-labelledby="title-${id} results-${id}" tabindex="0">
@@ -103,11 +112,10 @@ export function roadmap(){
     <div><h1>Is Rule 30 universal?</h1>
       <p><strong>Still open.</strong> Six approaches, each with verified results and a checklist of missing steps.</p>
     </div>
-    <div class="actions"><a class="outline" href="#simulator?computer=bobbin">Inside Bobbin →</a>
+    <div class="actions"><a class="outline" href="#simulator?computer=bobbin">Try five rules →</a>
       <a class="outline" href="${home}/blob/main/PROOF_PLAN.md">Proof plan →</a>
       <a class="outline" href="./rule30-computer.pdf">Whitepaper ↓</a></div>
   </div>
-  ${lab()}
   <div class="progress">
     <aside class="proof-index" aria-label="Approaches to universality">
       <h2>Approaches</h2>
@@ -126,7 +134,7 @@ export function roadmap(){
     <div id="proof-sections">
       <p hidden id="no-results">No matching Lean results. <button type="button">Clear search</button></p>
       ${approaches.map(section).join("")}
-      <p class="minor">Proof sources · <a href="${home}/commit/${proofRevision}">${proofRevision.slice(0,7)}</a> · <a href="${home}/commit/${counterRevision}">Two counters ${counterRevision.slice(0,7)}</a> · Run <code>make check</code> to verify.</p>
+      <p class="minor">Proof sources · <a href="${home}/commit/${proofRevision}">General results</a> · <a href="${home}/commit/${counterRevision}">Two counters</a> · Run <code>make check</code> to verify.</p>
     </div>
   </div>`;
 }
@@ -134,7 +142,7 @@ export function roadmap(){
 // Keep the details a reader opened when they jump between approaches or
 // clear a search. Filtering temporarily reveals only matching topics.
 export function showProofs(root,params){
-  const selectLab=attachLab(root);
+  const example=attachExamples(root);
   const field=root.querySelector("#find-results");
   const panel=root.querySelector("#proof-sections");
   const status=root.querySelector("#proof-matches");
@@ -144,7 +152,7 @@ export function showProofs(root,params){
     const topics=[...card.querySelectorAll(".proof-topic")].map(topic=>{
       const title=topic.querySelector("summary span").textContent;
       const entries=[...topic.querySelectorAll(".proof-item")].map(item=>({
-        item, text:[card.querySelector("h2").textContent,card.dataset.route==="simulation"?"Rule 110":"",title,item.dataset.module,item.textContent].join(" ").toLowerCase()
+        item, text:[card.querySelector("h2").textContent,card.dataset.route==="simulation"?"Rule 110":"",title,item.dataset.module,item.dataset.theorem,item.textContent].join(" ").toLowerCase()
       }));
       return {topic,entries,count:topic.querySelector(".proof-count")};
     });
@@ -215,9 +223,13 @@ export function showProofs(root,params){
   }
 
   function jump(query){
-    const section=query.get("lab");
-    selectLab(section);
-    if(section){highlight();return;}
+    const show=example(query.get("lab"));
+    if(show){
+      if(field.value){field.value="";search();}
+      show();
+      highlight();
+      return;
+    }
     const target=list.find(({card})=>card.dataset.route===query.get("route"));
     if(!target){
       field.value="";

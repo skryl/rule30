@@ -1,4 +1,4 @@
-// A genuine stationary detector on a restricted Queue family. The
+// A genuine stationary detector on a restricted queue family. The
 // initial cone includes the launch and the prepared returning reader.
 import {row} from "./engine.mjs";
 import {packedOrbit} from "./weighted-engine.mjs";

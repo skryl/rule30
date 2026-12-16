@@ -103,7 +103,7 @@ export function queueNor(p){
   const end=128+209*t;
   const sim=packedOrbit(row(data+"0",9,west),end,-542,a+568,changes(p,edit));
   const first=scan(sim,-2,"0011");
-  const events=[span(sim,0,9,4,"Start",t?"Prepare "+t+" earlier commands":"A direct Queue input",
+  const events=[span(sim,0,9,4,"Start",t?"Prepare "+t+" earlier commands":"A direct queue input",
     t?"The prefix uses the length, final bit and fourth bit of the input. It leads to the moving register after "+t+" ticks.":
     "The direct board depends on the first two symbols. It can miss a mark. Try 01.","Entrance")];
   if(t)events.push(span(sim,t,a,9,"Ready","End of the prepared prefix",

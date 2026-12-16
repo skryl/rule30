@@ -21,8 +21,8 @@ The sum overwrites a copy of $b_i$. A variant takes an earlier physical write at
 
 \aside{\textbf{What grows?} Overflow selects when a region of increasing spatial period begins. A separate program can place any finite list of OR and XOR scans on fresh rays. The widths and number of those scans are selected before launch. An autonomous loop needs a way to extend its own work.}
 
-\evidence{\notes{RING_SCAN}{Inputs, scans and output locations}\quad\source{RingAddition}{addition}\\
-\source{RingReload}{reused}\quad\source{RingReload}{loaded\_sum}}
+\evidence{\notes{RING_SCAN}{Inputs, scans and output locations}\quad\source{RingAddition}{Addition}\\
+\source{RingReload}{Reuse}\quad\source{RingReload}{Sum}}
 
 \chapter{twin}{LOGIC ON MOVING RAYS}{Three writes at one address}
 A comparison of binary strings makes the ordered nature of a scan especially clear. For each input position the circuit first measures disagreement, then equality and finally whether the two prefixes have agreed so far.
@@ -53,8 +53,8 @@ A second copy of the comparison controls the last write. Altering one bit of tha
 
 \aside{\textbf{Limit of the comparison.} The number of packets is arbitrary and finite. A longer input supplies more packets before launch. The construction does not itself add another packet as a result of a comparison.}
 
-\evidence{\notes{TWIN}{Complete packet and intervention tests}\quad\source{TwinPhysical}{physical}\\
-\source{TwinCompare}{equality}\quad\source{TwinCompare}{consumed}}
+\evidence{\notes{TWIN}{Complete packet and intervention tests}\quad\source{TwinPhysical}{Physical run}\\
+\source{TwinCompare}{Equality}\quad\source{TwinCompare}{Consumption}}
 
 \chapter{relaychain}{LOGIC ON MOVING RAYS}{One gate writes the next command}
 Can a physical answer take the role of the next control bit? This construction puts the complement of a result on exactly the ray that the following gate reads. The operation and a second operand arrive from an initial stream.
@@ -83,8 +83,8 @@ A stream chosen without a finite description need not give the required periodic
 
 \aside{\textbf{The part we can reuse.} The control bit is generated while the machine runs. The second operand and the operation are prepared ahead of time. A way for the result to write an additional packet that is later consumed would move this design closer to a queue machine.}
 
-\evidence{\notes{TWIN_RELAY}{Physical times, packets and replacement tests}\quad\source{TwinRelay}{machine}\\
-\source{TwinRelayLiteral}{settings}\quad\source{TwinRelayLiteral}{nand\_feedback}}
+\evidence{\notes{TWIN_RELAY}{Physical times, packets and replacement tests}\quad\source{TwinRelay}{Machine}\\
+\source{TwinRelayLiteral}{Settings}\quad\source{TwinRelayLiteral}{NAND feedback}}
 
 \chapter{classify}{CONTROLLED STRIPS}{Exactly which tables can we program?}
 It helps to separate the finite register from the cells feeding it. Give a right-moving strip two external boundary bits $a,b$ per tick. Number the strip cells from zero at that boundary. A tick sends
@@ -113,8 +113,8 @@ The compiler produces a word whose length is congruent to $L$ modulo $2^m$ for w
 
 \aside{\textbf{Boundary conditions matter.} This is an exact classification with freely supplied letters. In an autonomous Rule 30 run the exterior must generate the letters. The next question is whether its possible actions cover the same catalogue.}
 
-\evidence{\notes{TRANSIT_ACTIONS}{Test, counting and compiler}\quad\source{TransitClassification}{classification}\\
-\source{TransitFullGate}{computes}\quad\notes{TRANSITIVITY}{Physical coverage}}
+\evidence{\notes{TRANSIT_ACTIONS}{Test, counting and compiler}\quad\source{TransitClassification}{Classification}\\
+\source{TransitFullGate}{Computation}\quad\notes{TRANSITIVITY}{Physical coverage}}
 
 \chapter{coverage}{AUTONOMOUS EXTERIORS}{What can one orbit supply?}
 Choose a finite exterior to the right of a moving strip and let Rule 30 evolve. The exterior now determines which command is supplied at every tick. The strip cannot send information back into it. Can one such exterior generate every legal action on the strip, if we can choose when to read?
@@ -147,8 +147,8 @@ One missing transition rules out an output on each of $2^d$ simultaneous tests o
 
 \aside{\textbf{Even complete coverage would be intermediate.} Choosing read times from outside can demonstrate all the actions of a finite strip. A universal machine must keep taking steps autonomously and signal halting.}
 
-\evidence{\growlab{transit\&t=1345}{Search a prefix}\quad\notes{TRANSIT_ENTROPY}{Counting criterion}\quad\source{TransitNine}{states}\\
-\source{TransitCatalog}{physical\_iff\_catalog}\quad\source{TransitEntropy}{abundant\_iff}}
+\evidence{\growlab{transit\&t=1345}{Search a prefix}\quad\notes{TRANSIT_ENTROPY}{Counting criterion}\quad\source{TransitNine}{States}\\
+\source{TransitCatalog}{Catalogue}\quad\source{TransitEntropy}{Abundance}}
 
 \chapter{periods}{RETURN TIMES}{How quickly can periods double?}
 One way to get new behavior from a finite strip is to adjoin a cell that flips on a return of the shorter strip. Its prefix then takes twice as long to return. A precise law governs this process for a particular sampling experiment.
@@ -179,8 +179,8 @@ Assign credits 3, 2 and 0 to the three states in order. Five times the number of
 
 \aside{\textbf{What transfers to an actual row?} An exterior returning after a power of two $p$ enforces the same forbidden strings and maximum over the next $2p$ cells. Random finite exteriors need not sample action tables uniformly. Their distribution remains a separate question.}
 
-\evidence{\notes{TRANSIT_TAPS}{Probability law and replay}\quad\source{TransitTapLaw}{law}\quad\source{TransitTapMean}{mean}\\
-\source{TransitTapMax}{sharp}\quad\source{TransitTapPhysical}{available\_physical}}
+\evidence{\notes{TRANSIT_TAPS}{Probability law and replay}\quad\source{TransitTapLaw}{Law}\quad\source{TransitTapMean}{Mean}\\
+\source{TransitTapMax}{Sharpness}\quad\source{TransitTapPhysical}{Realization}}
 
 \chapter{cost}{RESOURCE BOUNDS}{How much space does coverage take?}
 There are far fewer legal actions than arbitrary maps, but the legal catalogue is already large. Its size provides a concrete lower bound on the space required to visit every action with one exterior.
@@ -221,5 +221,5 @@ For 13 cells an even sharper bound applies. If $\ell\le10920$, pad the exterior 
 
 \aside{\textbf{Scope.} This is a lower bound for one orbit visiting every legal table, each table correct on every input. A single chosen operation or a single input may require far less space. A universal construction could also use a different representation entirely.}
 
-\evidence{\notes{TRANSIT_ACTIONS}{Exact count}\quad\notes{TRANSIT_COST}{Period bounds}\quad\source{TransitExactCost}{count\_formula}\\
-\source{TransitExactCost}{lower}\quad\source{TransitExactCost}{thirteen}\quad\source{TransitDyadic}{interval}}
+\evidence{\notes{TRANSIT_ACTIONS}{Exact count}\quad\notes{TRANSIT_COST}{Period bounds}\quad\source{TransitExactCost}{Count}\\
+\source{TransitExactCost}{Bound}\quad\source{TransitExactCost}{13 cases}\quad\source{TransitDyadic}{Interval}}

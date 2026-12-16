@@ -15,10 +15,10 @@ Yes. Read sites $-11,-8,-7,-1$ as $A,B,C,D$ on each row. Report when one of $AB,
 
 \evidence{\growlab{qpocket\&t=69592}{Watch the break}\quad
 \growlab{qpocket\&word=11\&t=69592}{Watch the live queue}\quad
-\source{ForwardLoomPocketWatch}{Pocket.forever}\\
+\source{ForwardLoomPocketWatch}{Persistence}\\
 \notes{FORWARD_LOOM_QUARTET}{Four cells}\quad
-\source{ForwardLoomQuartetRestart}{Quartet.restart}\quad
-\source{ForwardLoomEchoGap}{Echo.separate}}
+\source{ForwardLoomQuartetRestart}{Restart}\quad
+\source{ForwardLoomEchoGap}{Separation}}
 
 \chapter{thirdclock}{A STATIONARY ALARM \quad / \quad GENERATED MARKS}{Try the marked slot again}
 Take two slots in turn. Both consume the front bit. Slot 0 marks a 1. Slot 1 appends \code{10} when it consumes a 1. The new bit can take several commands to reach slot 0. Site 3 repeats \code{10101111100} until an extra high completes \code{11101}.
@@ -49,9 +49,9 @@ A receiver at sites 21 through 27 accepts the number 39 at tick 1,287 on \code{0
 \aside{The longer example covers the empty tape and inputs \code{0b0c} and \code{0b0cd} with binary digits $b,c,d$. Its alarm recognizes $b\lor c$ on four digits and $d$ on five. These are finite input sets even though some executions last forever.}
 
 \evidence{\growlab{qbinary\&t=157}{Follow the third visit}\quad\growlab{qfour\&t=204}{Try the second}\quad\notes{QUICK_STOP_BINARY}{Physical encodings}\\
-\source{QuickStopBinarySimulation}{Pairs.correct}\quad
-\source{QuickStopBinaryResult}{Pairs.first\_reject}\quad
-\source{QuickStopFourSimulation}{Loop.correct}}
+\source{QuickStopBinarySimulation}{Pair test}\quad
+\source{QuickStopBinaryResult}{First miss}\quad
+\source{QuickStopFourSimulation}{Loop}}
 
 \chapter{armedclock}{THE RECEIVER \quad / \quad CONTINUOUS LISTENING}{What if the mark arrives much later?}
 The oscillator at site 3 can remain sensitive indefinitely. Every eleven ticks the evolving cells at sites 21 through 27 present a number, lowest bit first. The initial row supplies the receiver once. There is no reset from outside.
@@ -85,12 +85,12 @@ The tail starts at site 4,096. On a triple miss, preserving the initial row thro
 
 \evidence{\growlab{qfree\&t=1385}{A late release}\quad
 \growlab{qchord\&t=11098}{Pick a date}\quad\notes{QUICK_STOP_FREE}{Receiver tables}\\
-\source{QuickStopFreePort}{Primed.first}\quad
-\source{QuickStopChordResult}{Chord.firstChange}\quad
-\source{QuickStopShelfRadius}{Shelf.sealed}\quad\notes{QUICK_STOP_SHELF}{Input format}}
+\source{QuickStopFreePort}{First hit}\quad
+\source{QuickStopChordResult}{Change}\quad
+\source{QuickStopShelfRadius}{Shield}\quad\notes{QUICK_STOP_SHELF}{Input format}}
 
 \chapter{decoyclock}{REJECTING FALSE SIGNALS}{A high cell can be a decoy}
-A 1 at a plausible Queue head can arrive at the right site and time even though no valid command starts there. Two constructions keep the alarm stationary and make the evolving row do more of the work that an external reader would do.
+A 1 at a plausible queue head can arrive at the right site and time even though no valid command starts there. Two constructions keep the alarm stationary and make the evolving row do more of the work that an external reader would do.
 
 \sectiontitle{A different comparison can matter on every input}
 Use a fourteen-phase tag program with a mark at phase 3. Write $U,D,E$ for fourteen-bit frames with a single 1 at offset 7, 1 or 10 respectively, counting from zero. Start with
@@ -113,16 +113,16 @@ A second construction uses the same source table with another input format. Tran
 \aside{The first construction uses a costly reference scan based on length, and its restricted inputs do admit a finite-state test. The second uses a projection that overwrites two known intervals for timing. Both prepare one candidate date. Neither needs to know which bit was missing.}
 
 \evidence{\notes{WATCH_HEAD_CANAL_OCTET}{Comparison sites}\quad
-\source{WatchHeadCanalOctetResult}{Octet.arbitrary}\quad
+\source{WatchHeadCanalOctetResult}{Delay}\quad
 \notes{COMPASS_BELL_SEVEN_SOUND_TRANSFER}{Transfer}\\
-\source{CompassBellApertureSevenSoundSlotFamily}{Data.family}\quad
-\source{CompassBellApertureSevenSoundSlotLanguage}{nonregular}}
+\source{CompassBellApertureSevenSoundSlotFamily}{Inputs}\quad
+\source{CompassBellApertureSevenSoundSlotLanguage}{Nonregularity}}
 
 \chapter{chimeclock}{RECURRING REPORTS \quad / \quad TIMING}{Did the marked bit cause the break?}
 A clock can predict the right answer too soon for the marked cell to have caused it. A growing cyclic tag program gives a way to measure the difference. The table has 32 phases and marks a 1 at phase 25. Both outcomes can keep writing forever.
 
 \sectiontitle{Report a new mark on every cycle}
-On one pair of Chime installations, only site zero changes at startup. The same fixed test of site $-8{,}720$ stays silent forever on one. On the other it reports at
+On one pair of installations, only site zero changes at startup. The same fixed test of site $-8{,}720$ stays silent forever on one. On the other it reports at
 \[
             158{,}449 + 447{,}663\,j \qquad (j=0,1,2,\ldots).
 \]
@@ -138,19 +138,19 @@ Encode a word with its first 1 at position $n$, starting from zero. Add $447{,}6
 \toprule
 Layout & Clock site & Joint high & First clock loss & Difference\\
 \midrule
-Peal & $-8{,}720$ & 747,206 & 738,907 & $-8{,}299$\\
-Choral & $-7{,}834$ & 754,720 & 754,821 & $+101$\\
+Earlier & $-8{,}720$ & 747,206 & 738,907 & $-8{,}299$\\
+Later & $-7{,}834$ & 754,720 & 754,821 & $+101$\\
 \bottomrule
 \end{tabular*}
 \end{center}
-Peal gives an advance warning. Choral moves the first loss past the joint high. Its clock is still 746 cells from the contact at site $-8{,}580$. A change there needs at least 746 ticks to reach the clock. The first loss comes from an earlier preparation signal. A later report at site $-8{,}720$ does use the physical result.
+The first layout gives an advance warning. The second moves the first loss past the joint high. Its clock is still 746 cells from the contact at site $-8{,}580$. A change there needs at least 746 ticks to reach the clock. The first loss comes from an earlier preparation signal. A later report at site $-8{,}720$ does use the physical result.
 
-\aside{One common pair of periodic tails suffices for Choral's first events and perpetual silence on negative inputs. Preserving a chosen number of additional positive contacts uses a corresponding finite margin. The proof of indefinitely recurring contacts uses the full drive.}
+\aside{One common pair of periodic tails suffices for the later layout's first events and perpetual silence on negative inputs. Preserving a chosen number of additional positive contacts uses a corresponding finite margin. The proof of indefinitely recurring contacts uses the full drive.}
 
 \evidence{\notes{QUICK_CHIME}{Detector}\quad
-\source{QuickChimeTag}{Ear.twins}\quad
-\source{QuickChimeLimit}{Ear.minimum}\quad
-\source{QuickChimeCount}{Ear.atLeast}\\
-\notes{TEMPO_FIELD_CARRY_PEAL}{Peal}\quad
-\source{CompassBellCrestTempoFieldCarryChoralTests}{Choral.dates}\quad
-\source{CompassBellCrestTempoFieldCarryChoralEncoding}{Choral.encoded}}
+\source{QuickChimeTag}{Pair}\quad
+\source{QuickChimeLimit}{Min.}\quad
+\source{QuickChimeCount}{Bound}\\
+\notes{TEMPO_FIELD_CARRY_PEAL}{Early warning}\quad
+\source{CompassBellCrestTempoFieldCarryChoralTests}{Dates}\quad
+\source{CompassBellCrestTempoFieldCarryChoralEncoding}{Code}}

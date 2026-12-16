@@ -2,6 +2,7 @@
 import "./site_bobbin.mjs";
 import "./site_reader.mjs";
 import "./site_universal.mjs";
+import "./site_programs.mjs";
 import "./site_counters.mjs";
 import "./site_ping.mjs";
 import "./site_span.mjs";

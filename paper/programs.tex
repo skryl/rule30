@@ -19,8 +19,8 @@ At the start and end of an instruction, coordinates 1 through 8 hold the word \c
 \input{nand.tex}
 \end{center}
 {\small\color{graytext}Each row uses moving coordinates. The purple pair is $(u,v)$ in site order. The command is $u+2v$. Tick 7 has no pending command. The eight green cells are \code{10010000}, so $A'=0$ and $B'=0$, as required for NAND of two ones.\par}
-\evidence{\source{Carrier}{Carrier.advance}\quad
-\source{Register}{Register.table}\quad
+\evidence{\source{Carrier}{Cell motion}\quad
+\source{Register}{Register table}\quad
 \href{\site\#instructions?op=7\&ab=11\&t=0}{Step through NAND}}
 
 \chapter{02}{COMPILER}{Put the program in the seed}
@@ -51,9 +51,9 @@ $i>8$ & Zeros & infinite\\ \bottomrule
 \end{center}
 
 \aside{\textbf{One autonomous run.} For 316 pulses this layout allocates 8,856 cells. After initialization there are no new inputs, resets or external clock pulses. To render a finite window, the simulator includes its entire backward light cone and discards the unsupported edge cells at every tick.}
-\evidence{\source{Commands}{Commands.restore}\quad
-\source{Commands}{Commands.advance\_undo}\quad
-\source{Register}{Register.Ready.run}}
+\evidence{\source{Commands}{Restoration}\quad
+\source{Commands}{Undoing a step}\quad
+\source{Register}{Program run}}
 
 \chapter{03}{PROGRAMMING}{The complete instruction set}
 One hexadecimal digit selects the truth table for the new $B$. Use the old $A$ as the low bit of the index and the old $B$ as the high bit. For opcode $g$,
@@ -76,7 +76,7 @@ Read the truth table in the order \code{00, 10, 01, 11}. For example, \code{7} h
 A breadth-first search evolves all four initial register words together. Each branch tries one of the four command pairs. When every word returns to the code, the outputs define an operation. The search favors clearing $A$ where possible, then shorter pulse sequences.
 
 The recorded run visited 7,360 joint states and found 36 actions returning every input to the code. Those are experimental counts. The Lean kernel independently checks each chosen gate on all four inputs and proves by induction that arbitrary finite lists compose.
-\evidence{\source{Register}{Register.computer}\quad
+\evidence{\source{Register}{All instructions}\quad
 \href{\repo/blob/\rev/results/register.json}{Search record}\quad
 \href{\site\#instructions}{Explore the table}}
 
@@ -110,8 +110,8 @@ New $AB$ & 00 & 11 & 00 & 11 & 10 & 10 & 01 & 00\\
 If $t_i$ is the sum of instruction lengths through instruction $i$, the $i$th bit is $x_{t_i}(8-t_i)$. The page stores these samples and converts them to characters. At tick 316, the register itself contains \code{00}. All seven characters are encoded in the choice of instructions and initial bits.
 
 \aside{\textbf{Try changing the input.} Flip $A$ and rerun the same program. The first byte changes. Opcode \code{0} on step eight erases the initial state, so the last six bytes are unchanged. The compiler produces exactly the same command patch.}
-\evidence{\source{Print}{Serial.message}\quad\source{Print}{Serial.schedule}\quad
-\source{Print}{Serial.all\_gates}\quad\href{\site\#simulator?t=27}{Inspect tick 27}}
+\evidence{\source{Print}{Message}\quad\source{Print}{Timing}\quad
+\source{Print}{All gates}\quad\href{\site\#simulator?t=27}{Inspect tick 27}}
 
 \chapter{05}{COMPUTATIONAL POWER}{What the register can remember}
 Every instruction maps the four boundary states to themselves. A finite list of instructions therefore acts as a single function on those states. Its signature is the list of outputs on \code{00, 10, 01, 11}.
@@ -133,10 +133,10 @@ For any fixed block, the transformation $T$ on the two bits satisfies \mbox{$T^6
 \]
 
 \aside{\textbf{Why NAND alone is insufficient.} NAND can express any Boolean function when arbitrary wires and intermediate storage are available. This register has a specific wiring discipline. A four-state Turing machine, including one in a Busy Beaver search, has a separate unbounded tape. The 28-transform result applies only to this register instruction set.}
-\evidence{\source{RegisterPower}{Power.normal}\quad
-\source{RegisterPower}{Power.distinct}\quad
-\source{RegisterPower}{Power.no\_mod\_three}\quad
-\source{RegisterPower}{Power.mod\_four}}
+\evidence{\source{RegisterPower}{Normal form}\quad
+\source{RegisterPower}{Distinct states}\quad
+\source{RegisterPower}{Mod 3 limit}\quad
+\source{RegisterPower}{Mod 4 test}}
 
 \chapter{09}{FINITE CONTROL}{A programmable state machine}
 A trit is a register with states 0, 1 and 2. Each has a 16-cell code. A packet on its left supplies a command. After 216 ticks the register is valid again, 110 sites farther left. Each step consumes 326 initial sites. The unused packets remain ready for the next step.
@@ -163,7 +163,7 @@ If the previous remainder is $r$, the next input bit $b$ changes it to $(2r+b)\b
 The final state is 0, as expected for 18. The green cell is offset 8, useful for distinguishing 0 and 1. To recognize all three states, match the complete word or use a second tap. The initial row contains the packets in reverse command order so the first one is nearest to the starting trit.
 
 \aside{\textbf{Why this matters.} The two-bit instruction set cannot test unary length modulo three by repeating one fixed block. This different register can. Computational limits depend on the encoding and the permitted readout.}
-\evidence{\source{PacketPrograms}{Trit.automaton}\quad\notes{PACKETS}{Packet encodings}\quad
+\evidence{\source{PacketPrograms}{Finite automaton}\quad\notes{PACKETS}{Packet encodings}\quad
 \href{\site\#circuits?demo=packets\&machine=trit}{Program the trit}}
 
 \chapter{16}{FINITE FORMULAS}{Compute an arbitrary Boolean formula}
@@ -192,7 +192,7 @@ For conjunction, let $F,G$ be the subprograms and write $U=CFC$, $V=AGA$. The wo
 
 \aside{\textbf{Cost.} Depth $d$ needs at most $12\cdot4^d-3$ switches. Preserving all earlier commands uses gaps with a tower of exponential upper bounds. The proof covers the full layout. The browser replays one instruction with a shorter gap checked by direct evolution.}
 
-\evidence{\source{FiveFormula}{Five.simple}\quad\source{FiveFormula}{Formula.physical}\quad
+\evidence{\source{FiveFormula}{Five rules}\quad\source{FiveFormula}{Physical formula}\quad
 \notes{FIVE_PULSE}{Full construction}\quad\runlab{five}{Try the switch}}
 
 \chapter{formulas}{RECURRING OUTPUT}{When does the answer return?}
@@ -214,7 +214,7 @@ For a direct AND, advance from state 0 to 2 to 1 once per true input. Only state
 
 \aside{\textbf{A useful test.} Change the requested program while keeping the inputs fixed. Does the seed change, does the reader move, or must someone intervene after the run begins?}
 
-\evidence{\source{SevenFormula}{Circuit.physical}\quad\notes{SEVEN}{Seven-state compiler}\quad
+\evidence{\source{SevenFormula}{Circuit}\quad\notes{SEVEN}{Seven-state compiler}\quad
 \memlab{seven}{Watch AND recur}\quad\memlab{actions}{Choose read times}\\
-\source{ActionTiming}{Actions.next}\quad\notes{ACTIONS}{Map count}\quad
-\source{Controlled}{Formula.computes}}
+\source{ActionTiming}{Next action}\quad\notes{ACTIONS}{Map count}\quad
+\source{Controlled}{Formula result}}

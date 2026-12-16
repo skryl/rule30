@@ -21,7 +21,7 @@ On every miss, the \emph{whole physical row} four ticks later is the original en
 \aside{\textbf{A limit on this test.} The word can grow forever. Yet the \readat{deadline}{first hit has a uniform bound} for every input. A different observation or left controller would be required for universal halting.}
 
 \evidence{\growlab{watch\&t=240}{Run the detector}\quad\notes{WATCHED}{Rewrite tables and examples}\quad
-\source{WatchedTable}{Table.correct}\quad\source{WatchedPass}{first\_iff}}
+\source{WatchedTable}{Test table}\quad\source{WatchedPass}{First report}}
 
 \chapter{exit}{THE RETURN OF AN INPUT BIT}{A report at tick 108 or never}
 Start the \readat{watch}{hexadecimal machine} twice. The inputs \code{882A2} and \code{88AA2} differ at one site, number 13. The last occupied site on either input is 21. Both computations rewrite and extend their words.
@@ -53,4 +53,4 @@ The first match is the \code{C} in \code{5C}. It produces the report at tick 240
 
 \evidence{\growlab{watch\&word=88AA2\&t=20}{Follow site 33}\quad\growlab{watch\&word=882A2\&t=72}{Inspect silence}\quad
 \growlab{watch\&flip=1\&t=140}{Compare the edit}\\
-\source{WatchedSwitch}{Switch.carried}\quad\source{WatchedSafe}{Locked.stable}\quad\source{WatchedEpisodes}{Episodes.off}}
+\source{WatchedSwitch}{Switch}\quad\source{WatchedSafe}{Stability}\quad\source{WatchedEpisodes}{Silent case}}

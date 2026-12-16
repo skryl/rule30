@@ -103,6 +103,13 @@ tap positions. [four-data.py](four-data.py) packs the 48 initial program
 columns from the [Lean dictionary](../Rule30/CompassFourTable.lean).
 [watch-pace.py](watch-pace.py) shares equal subtrees of the [pace proof](../Rule30/WatchTreePace.lean) to certify silence from simulated passes.
 The browser computes the reported cells from the seed.
-`make site-check` compares 3,585 memory and readback rows against independent
+The parity player reconstructs a moving register strip and a fixed detector
+strip from the initial row and only two boundary bits per tick. Run
+`make orbit_fast` and `python3 paper/parity-strips.py --check` to verify
+those measurements against the full light cones. Regenerate without
+`--check`. The program tests also compare both strip digests, all 155
+two-high FIFO classes and the assisted source traces.
+
+`make site-check` compares 4,668 memory and readback rows against independent
 Python encoders and the native orbit runner. Use `make site-browser` to
 test the controls and layout, then rebuild the offline copy as above.

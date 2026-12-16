@@ -1,4 +1,4 @@
-"""Index the names and first headings of project studies for the Structures page."""
+"""Index study links using public titles when the paper uses a project nickname."""
 import argparse
 import html
 import json
@@ -8,6 +8,7 @@ import subprocess
 
 
 def index():
+    labels = json.loads(Path(__file__).with_name("study-titles.json").read_text())
     files = subprocess.check_output(["git", "ls-files", "--", "*.md"], text=True)
     for line in sorted(files.splitlines()):
         path = Path(line)
@@ -21,7 +22,9 @@ def index():
         title = html.unescape(title.replace(chr(96), "").replace("**", "").strip())
         # Link directly to a simulation when the study itself supplies it.
         link = re.search(r"https://rule30\.computer/(#(?:circuits|instructions|simulator)\?[^)\s>]+)", text)
-        yield [path.stem, title, link.group(1) if link else ""]
+        yield [path.stem, labels.pop(path.stem, title), link.group(1) if link else ""]
+    if labels:
+        raise ValueError("Missing studies for public titles " + ", ".join(labels))
 
 
 if __name__ == "__main__":

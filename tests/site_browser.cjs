@@ -162,7 +162,7 @@ async function run() {
     await click("#structure-run");await time(1297);
     await page.goBack();await at("#structure-tick","Tick 1169");
     await page.fill("#structure-search","");await click('[data-topic="queue"]');
-    await click('[data-term="reel"]');await at("#structure-name","Reel");
+    await click('[data-term="reel"]');await at("#structure-name","Fixed-head queue");
     await page.fill("#structure-search","zzzzzz");await at("#structure-count","0 entries");
     await click("#structure-clear");await at("#structure-name","Station");
     await click('nav a[href="#circuits"]');

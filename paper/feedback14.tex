@@ -36,8 +36,8 @@ Here the exponent counts iterations. Dropping the first 16 bits leaves $H^{14}(x
 \sectiontitle{Can the decoder recover the age too?}
 Keep the first nine cells. After them put $H^{14}$ applied to a zero, the payload and a final one. From a later word drop the first nine bits and undo fourteen steps. A low zero marks the original input. Otherwise the low seven bits are \code{1010101} and the rest is the preceding word. Repetition gives the exact age and the original payload. This is an external decoder. The gate still needs a way to choose which earlier record to use.
 
-\evidence{\notes{PORT_WRITE}{Encoding}\quad\source{PortWriteGateRun}{Ready.physical}\quad
-\source{PortWriteGateWitness}{answer}\quad\source{PortWriteGateRead}{snapshot}\\
+\evidence{\notes{PORT_WRITE}{Encoding}\quad\source{PortWriteGateRun}{Physical run}\quad
+\source{PortWriteGateWitness}{Answer}\quad\source{PortWriteGateRead}{Snapshot}\\
 \growlab{threegate\&t=1316}{Read the operands}\quad
 \growlab{threegate\&state=1\&t=1330}{Change site 257}\quad
 \growlab{threegate\&word=101/16384\&t=104076}{Run 7,434 gates}}

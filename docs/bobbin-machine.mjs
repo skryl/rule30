@@ -39,8 +39,8 @@ export const examples=[
   ...pairBits.map(ab=>["xor"+ab,"XOR "+ab,"Run 77 records",chain(ab),"The queue writes both inputs, then their NAND. Only unequal inputs exhaust. Jump to the high commands below."]),
   ["release00","AND 00","Release after three sweeps",release(1),"Both operands flip on each sweep. At sweep 3 the stored pair is 11. AND is true and the queue empties at command 919."],
   ["release10","AND 10","Change one operand",release(2),"At sweep 3 the pair is 01. AND is false and this queue keeps circulating. The same tape and phase return ten commands apart."],
-  ["track","Track","Program phase 5",record("1111111"),"Seven fixed rules. Change P to program phase 5. This short example demonstrates the same rules used in the universal source compiler.",trackTable("1011")],
-  ["latch","Latch","Listen to pulse timing",record("00000"),"P = 010. This queue keeps circulating. The five-letter example 00000 reaches the terminal cycle at command 200. Compare the live loop 00100.",latchTable()],
+  ["track","Word substitution","Program rule 5",record("1111111"),"Change the bit string P in rule 5. The other seven rules stay fixed. A larger P can encode a two-counter program.",trackTable("1011")],
+  ["latch","Repeating halt","Listen to pulse timing",record("00000"),"P = 010. Here a repeating pattern signals a halt while the queue keeps circulating. Input 00000 reaches that cycle at command 200. Compare the live loop 00100.",latchTable()],
   ["a2","AABD","Try eight phases",encode("AABD"),"Pairs of A shrink. BD becomes CA, which exposes an A on the next odd pass. The word empties at command 40.",eight],
   ["a4","AAAABD","Grow forever",encode("AAAABD"),"After two halvings, D reaches the front. DD generates one extra D each round.",eight],
   ["grow","Expansion","Three passes",unary.repeat(3),"Each round takes n to the next integer at or above 3n/2. The branch choices never settle into a loop.",arithmetic(3)],
@@ -124,7 +124,7 @@ export function loopLogic(){
 // Raw Flare.Bobbin.board, west at phase 47 and the entrance at site 9.
 // The position list is least significant digit first in base eight.
 export function install(word,n=0){
-  if(!/^[01]{0,512}$/.test(word)||!Number.isInteger(n)||n<0||n>32)throw Error("Invalid Bobbin installation.");
+  if(!/^[01]{0,512}$/.test(word)||!Number.isInteger(n)||n<0||n>32)throw Error("Use up to 512 bits and a nonnegative station distance of at most 32.");
   const q=word.length%5,digits=positions(0,word,5);
   let z=BigInt(digits.length?[5,1,2,3,6][q]:[16,4,0,8,12][q]);
   digits.forEach((r,i)=>{z+=BigInt([5,3,2,1,4][r])<<BigInt(3*i+3);});
@@ -132,9 +132,28 @@ export function install(word,n=0){
   const fuel=0xfad99e78n|((0xebn^swap)<<32n);
   return row([...fuel.toString(2)].reverse().join(""),9+13*n,west);
 }
-export function receiver(word,n=0){
-  const seed=install(word,n),a=seed.start;
-  const sim=packedOrbit(seed,1400+26*n,-8,a+43,undefined,2);
+// The five templates encode tape length modulo five. Each 1 sets a pin
+// indexed by its position modulo five in an independent bank. These are
+// the input layouts of FlareBobbinTwoLayout. No verdict is stored here.
+const support=[
+  (1n<<84n)|0x107ad99e78n,0x98c80026fad99e78n,(1n<<86n)|0x107ad99e78n,
+  (1n<<87n)|0x873ad99e78n,(1n<<88n)|0x107ad99e78n
+];
+const bank=[
+  [[48,44,49,39,38],[39,40,48,38,36],[50,40,37,42,43],[41,38,43,45,44],[48,40,41,37,43]],
+  [[40,41,43,37,42],[43,47,50,44,35],[51,44,45,48,41],[42,36,31,48,40],[44,50,51,45,49]]
+];
+export function limitedSeed(word){
+  if(!/^[01]{0,512}$/.test(word))throw Error("Use up to 512 binary digits.");
+  const q=word.length%5,ones=positions(0,word,5);
+  if(ones.length>2)throw Error("This fixed detector supports at most two ones.");
+  let patch=support[q];
+  ones.forEach((position,i)=>{patch|=1n<<BigInt(bank[i][q][position]);});
+  return row([...patch.toString(2)].reverse().join(""),9,west);
+}
+export function receiver(word,n=0,limited=false){
+  const seed=limited?limitedSeed(word):install(word,n),a=seed.start;
+  const sim=packedOrbit(seed,1400+26*n,-600,Math.max(980,a+43),undefined,2);
   const packets=[];
   let alarm=null,spatial=null;
   for(let t=0;t<=sim.end;t++){
@@ -142,5 +161,5 @@ export function receiver(word,n=0){
     if(t&&!sim.trace[t]&&!sim.trace[t-1]&&alarm===null)alarm=t;
     if(spatial===null&&sim.read(t,-2,4)==="0011")spatial=t;
   }
-  return {sim,packets,alarm,spatial};
+  return {sim,packets,alarm,spatial,seed};
 }

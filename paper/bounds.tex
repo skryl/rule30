@@ -23,7 +23,7 @@ Start at site 0 and write $C,A,1,0,B,D$, then the 48 bits of a compiled program.
 \aside{\textbf{Why the order matters.} Two applications restore $D$. Squaring again restores $B$ as well. After sixteen applications every bit has returned for every key. Extra space for a program does not remove the one-way dependence on these rays.}
 
 \evidence{\growlab{fourkey\&word=4111\&state=8\&t=4096}{Run key 4111}\quad\notes{COMPASS_FOUR}{Compiler and dictionary}\\
-\source{CompassFourProgram}{Program.execute}\quad\source{CompassFourComplete}{complete, repeatable}}
+\source{CompassFourProgram}{Execution}\quad\source{CompassFourComplete}{Repetition}}
 
 \chapter{blocks}{DIAGONAL SCANS}{What can a command remember?}
 The \readat{transducer}{diagonal tape} gives a fast way to move from one digit to the next. Can ordinary carry or borrow take the same route? The answer depends on how the bits are encoded and which state can cross a block boundary.
@@ -52,5 +52,5 @@ For two commands, even one new symbol must determine the outgoing command. A non
 
 \trial{Scope}The \readat{borrow}{two-word branch} uses several stages and different observation times. More state per block and variable schedules also fall outside this argument.
 
-\evidence{\notes{DIAGONAL_BLOCKS}{Definitions and checks}\quad\source{DiagonalBinary}{no\_carry, no\_borrow}\quad
-\source{DiagonalDelay}{increment}}
+\evidence{\notes{DIAGONAL_BLOCKS}{Definitions and checks}\quad\source{DiagonalBinary}{Carry limits}\quad
+\source{DiagonalDelay}{Increment}}

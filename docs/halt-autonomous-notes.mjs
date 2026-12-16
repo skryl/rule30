@@ -252,7 +252,7 @@ export const notes={
   meter:["Can you corrupt a copy and still stop?",
     "With three input sites, the first two laps are identical. At tick 52 a majority of ones sets site 5 low. The next pair is 10 instead of 11. Its zero returns to the head and leaves the tape empty.",
     "On the noise trial, three cells flip on every tick just beyond the protected region. By tick 52 this region ends at site 11. On a send it contracts to site 6 during the write and −2 during reread. All cells farther east can change freely.",
-    "Restoring just site 5 at the append keeps the clock running. This shows why disturbances inside the protected region can matter. The three copies carry an initial decision. Use Scan → Meter for a runtime decision.",
+    "Restoring just site 5 at the append keeps the clock running. This shows why disturbances inside the protected region can matter. The three copies carry an initial decision. Try a scan followed by a clock test to see a decision made during the run.",
     "WATCH_HEAD_CANAL_METER_VOTE",
     ["WatchHeadCanalMeterVoteNoise","Feed.result",69],
     ["WatchHeadCanalMeterVoteClock","Data.veto",28],
@@ -399,7 +399,7 @@ export const notes={
   qtrigger:["A marked command has its own signal",
     "Each step removes one bit. On a 1 the three slots append 1, nothing and nothing. The target is a 1 in slot 1. On 10 a new 1 reaches slot 2 instead. The queue empties and the clock keeps going.",
     "Site 86 starts the write on 1. The new 1 reaches site 176 at tick 98. Flipping either of those cells at its read keeps the clock going forever. On 11 the read at site 848 is too far away to cause the break. The initial second bit can still change it.",
-    "The moving guide decodes launches from the Queue clock. Only the five recent bits at site 3 enter the vertical test. The same fixed installation covers every tape of length at most two. Extending the connection to arbitrarily late marks is open.",
+    "The moving guide decodes launches from the queue clock. Only the five recent bits at site 3 enter the vertical test. The same fixed installation covers every tape of length at most two. Extending the connection to arbitrarily late marks is open.",
     "QUICK_STOP_QUEUE",
     ["QuickStopQueueSimulation","Queue.correct",101],
     ["QuickStopQueueTrials","Queue.generated",44],
@@ -697,7 +697,7 @@ export function results(rev,run){
     ["How the clock handles incoming signals",[
       ["A bare background performs a vote","Two of three changes in one block of the ordinary clock release the waiting receiver.",["WatchHeadCanalPollClock","Poll.correct",rev,53],run("poll",217)],
       ["The first occupied period decides","A single nearer change can block the next request on any length of tape.",["WatchHeadCanalPollTape","Poll.decoder",rev,41],run("poll",1894,"100011")],
-      ["Rivet accepts unrestricted eastern data","Each passing test renews the receiver on the same orbit. The three simultaneous lows indicate a failed comparison.",["CompassBellApertureSevenSoundPortRivetFreeRun","Free.exact",rev,90],run("rivet",649)],
+      ["A comparison clock accepts arbitrary input from the east","Each passing test renews the receiver on the same orbit. The three simultaneous lows indicate a failed comparison.",["CompassBellApertureSevenSoundPortRivetFreeRun","Free.exact",rev,90],run("rivet",649)],
       ["One eastern cell selects a late break","The first 24 checks agree. A difference at site 165 then changes the result on tick 649.",["CompassBellApertureSevenSoundPortRivetFreeLate","Free.lateTrigger",rev,45],run("rivet",644)]
     ]],
     ["When generated data reach a stationary queue",[
@@ -742,7 +742,7 @@ export function results(rev,run){
       ["Both new pairs reach the head in order","On input 01010, the four generated symbols return after the five original ones.",["QuickStopPairFeedTape","PairFeed.reread",rev,63],run("pairfeed",154)],
       ["A fixed column reports exhaustion","The first 11101 completes at tick 142 plus 44 per successful write.",["QuickStopPairFeedAlarm","PairFeed.date",rev,32],run("pairfeed",230)],
     ]],
-    ["Tripwire accepts a stop at any phase",[
+    ["A relay accepts a stop at any phase",[
       ["One four-site word forces a release","If the current lap and two more would write 11, placing 0101 at sites 28 to 31 suffices at any tick of this lap.",["QuickStopTripwirePulseResult","Pulse.available",rev,10],run("tripwire",904)],
       ["An unedited occurrence is a warning","On these starts the alarm must already have occurred or follow within 98 ticks.",["QuickStopTripwirePulseResult","Pulse.warning",rev,21],run("tripwire",978)],
       ["A stop in progress produces the word","The ordinary row shows 0101 at tick 904. The stop sequence has already begun. A different test establishes the effect of inserting the word during a continuing lap.",["QuickStopTripwirePulseNatural","Pulse.actual",rev,51],run("tripwire",904)],
@@ -771,7 +771,7 @@ export function results(rev,run){
       ["Later passes are faithful on the moving stream","For even lengths with ones only in odd positions, later commands reuse the records at successive stations farther east.",["ForwardLoomForgeDriveResult","Drive.execution",rev,40],run("forge",2515,"010100")],
     ]],
     ["Which clocks can hide independent data?",[
-      ["Two synchronized columns fix their link","For a 41-cell Canal link at phase zero, clocks through tick 65 force the whole interior from tick 12.",["WatchHeadCanalBetweenResult","Marks.settled",rev,24],run("qreturn",65,"1/0")],
+      ["Two synchronized columns fix their link","For a 41-cell relay link at phase zero, clocks through tick 65 force the whole interior from tick 12.",["WatchHeadCanalBetweenResult","Marks.settled",rev,24],run("qreturn",65,"1/0")],
       ["The same limit holds on an arbitrary strip","After 24 ticks the intervals between unbroken stations agree across all runs if the clocks last through tick 77.",["WatchHeadCanalBetweenResult","Strip.rigid",rev,83],run("qreturn",77,"13/0")],
       ["A quiet eleven-tick head has limited capacity","The current armed clock permits at most 111 possible seven-read histories at sites 1 through 23 in a long silent run. Arbitrary seven-bit words need 128.",["QuickStopAperture","Aperture.noCompiler",rev,70],run("triplet",88,"01")],
     ]],
@@ -807,7 +807,7 @@ export function results(rev,run){
       ["A one-symbol queue at each relay","The marker is followed by a local read of one and a transition to empty.",["CompassBellCrestTempoFieldCarryRondoListen","Arrival.drains",rev,40],run("qreturn",1285,"3")],
       ["Stations can form in blank cells","A prepared initial patch builds arbitrarily many stations by a chosen tick.",["WatchHeadCanalChimeExtension","Extension.stations",rev,41],run("qreturn",128,"BUILD")],
       ["The packet crosses the new blocks","The 141-hop example first misses a high at 19,486. A low input keeps the same clock running.",["WatchHeadCanalChimeExtensionReturn","Extension.returning",rev,12],run("qreturn",19486,"BUILD")],
-      ["An intact strip can fall behind","A sufficiently long productive Binary command forces a gap for a whole heartbeat. This bound concerns the exact Canal pattern.",["WatchHeadCanalEscortRoad","Escort.outage",rev,64]],
+      ["An intact strip can fall behind","A sufficiently long binary queue command that writes data forces a gap for a whole heartbeat. This bound concerns the exact periodic relay pattern.",["WatchHeadCanalEscortRoad","Escort.outage",rev,64]],
     ]],
     ["Write a four-bit signal at runtime",[
       ["Four taps carry the generated 0110","At tick 170 the new word occupies sites 201, 200, 198 and 195 in tape order.",["WatchHeadCanalChime","Chime.written",rev,60],run("qflag",170)],
@@ -837,7 +837,7 @@ export function results(rev,run){
       ["An intervention at any quiet trial","On a separate copy changing site 4 after a quiet trial forces a missing high eight ticks later.",["CompassBellApertureSevenSoundPortLive","Port.live",rev,50],run("qport",1538,"2/0/117")],
       ["The shortest immediate tests at site 0","Three consecutive zeros work, as do two zeros nine ticks apart. With a shorter gap the same pair has already occurred.",["CompassBellApertureSevenSoundPortVertical","Vertical.optimal",rev,102],run("qport",3431)],
       ["An infinite sequence of earlier returns","A compatible chain of complete rows has arbitrarily many earlier trials leading to the same first break.",["CompassBellApertureSevenSoundPortPast","Port.infinitePast",rev,82]],
-      ["A prepared contact on this clock","A generated Queue mark can trigger the receiver. The construction still selects a candidate contact in advance.",["CompassBellApertureSevenSoundPortTag","Port.current",rev,54]],
+      ["A prepared contact on this clock","A generated queue mark can trigger the receiver. The construction still selects a candidate contact in advance.",["CompassBellApertureSevenSoundPortTag","Port.current",rev,54]],
     ]],
     ["A generated bit reaches site 3",[
       ["Seven short inputs on one installation","The oscillator raises a physical alarm exactly when slot 1 reads a 1. The moving guide certifies the source steps.",["QuickStopQueueSimulation","Queue.correct",rev,101],run("qtrigger",648)],

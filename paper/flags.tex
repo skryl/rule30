@@ -1,4 +1,4 @@
-\chapter{siren}{CYCLIC TAG SYSTEMS \quad / \quad SIREN}{Ask the program to write a flag}
+\chapter{siren}{CYCLIC TAG SYSTEMS \quad / \quad FLAG WRITES}{Ask the program to write a flag}
 Suppose the program itself takes responsibility for signaling a halt. Can it write something that an ordinary execution would never write? Yes, if we read the symbols of the logical queue. The question is how to spot the same event in the physical cells.
 
 \sectiontitle{Keep two ones together}
@@ -30,11 +30,11 @@ Removing the leading zero leaves both ones. Reading the first one writes a whole
 \aside{The adjacent ones are a permanent feature of the logical queue. Searching the raw Rule 30 row for \code{11} would already succeed on many silent inputs.}
 
 \evidence{\notes{COMPASS_SIREN}{Compiler and example}\quad
-\source{CompassSirenOnset}{onset}\quad\source{CompassSirenGrow}{unbounded}\quad
-\source{CompassSirenPhysical}{detectsPair}}
+\source{CompassSirenOnset}{Onset}\quad\source{CompassSirenGrow}{Delay}\quad
+\source{CompassSirenPhysical}{Pair test}}
 
-\chapter{flagbit}{SIREN \quad / \quad READOUT}{Listen at the end of the queue}
-After a pop, let $j$ be the current address and $u$ the surviving queue. Its end has address $k=j+3|u|$. Writing a flag on \readat{tagqueue}{Queue} increases the index of the next launch by
+\chapter{flagbit}{FLAG READOUT}{Listen at the end of the queue}
+After a pop, let $j$ be the current address and $u$ the surviving queue. Its end has address $k=j+3|u|$. Writing a flag on \readat{tagqueue}{the queue board} increases the index of the next launch by
 \[
   2484\cdot 2^k=621\cdot 2^{k+2}.
 \]
@@ -59,20 +59,20 @@ Empty & 33 & 15 & \growlab{siren\&word=-\&t=513}{513} & 1\\
 \end{center}
 
 \sectiontitle{What the reader supplies}
-The small panel tests storage alone. On the complete board an observer called Swing follows the program header and the changing end of the tape. It can identify the first flag write. It can also hear the two consecutive ones again at arbitrarily late main reads. Internal searches must be excluded.
+The small panel tests storage alone. On the complete board an observer follows the program header and the changing end of the tape. It can identify the first flag write. It can also hear the two consecutive ones again at arbitrarily late main reads. Internal searches must be excluded.
 
-\aside{Swing retains one signed count and one marked position. It can inspect arbitrarily many cells in the current row. At \growlab{siren\&word=-\&t=33}{tick 33} the low on the empty example shows why the tap alone is ambiguous.}
+\aside{The observer retains one signed count and one marked position. It can inspect arbitrarily many cells in the current row. At \growlab{siren\&word=-\&t=33}{tick 33} the low on the empty example shows why the tap alone is ambiguous.}
 
-\evidence{\source{CompassSirenNext}{decides}\quad\source{CompassSirenGate}{firstGate}\quad
-\notes{COMPASS_SWING}{Following a write}\quad\source{CompassSwingTwin}{paired}}
+\evidence{\source{CompassSirenNext}{Decision}\quad\source{CompassSirenGate}{First gate}\quad
+\notes{COMPASS_SWING}{Following a write}\quad\source{CompassSwingTwin}{Pairing}}
 
 \chapter{tapeends}{MOVING DETECTORS}{Which edge should we follow?}
-At a tape end that moves only on a write, the next new symbol could tell us what the program just did. The \readat{seal}{outer edges} of Bell instead move apart by one site per side at every tick. How much can we learn by following features \emph{inside} the row?
+At a tape end that moves only on a write, the next new symbol could tell us what the program just did. The \readat{seal}{outer edges} of the periodic board instead move apart by one site per side at every tick. How much can we learn by following features \emph{inside} the row?
 
-\sectiontitle{Bell with three heads on the same row}
+\sectiontitle{Three heads on the same row}
 Use the last mismatch with the cell 143 sites farther right as a reference. It always lies at $t+6$. A probe scans for the end of a run of zeros. A second head remembers the longest such run by its distance to the reference. A third head keeps time by another distance.
 
-The heads can synchronize every probe with a sample on the same row. When a command starts, the observer takes the gate output at the next tick. Here is a run on the four rules of \readat{siren}{the flag example} before compilation. This installation uses a longer lead-in than the compact Bell demonstration.
+The heads can synchronize every probe with a sample on the same row. When a command starts, the observer takes the gate output at the next tick. Here is a run on the four rules of \readat{siren}{the flag example} before compilation. This installation uses a longer lead-in than the shorter example.
 
 \begin{center}
 \begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrlc@{}}
@@ -88,13 +88,13 @@ Output tick & Site & Tape head & Gate\\
 
 On this run the two displacements reach 64 and 64,640 sites. The heads can travel arbitrarily far within a single row. They read only that row and leave every cell untouched.
 
-\sectiontitle{Queue at one site per tick}
-On Queue two probes each read just a pair of neighboring cells. The rear probe follows contacts at successively deeper addresses. A written bit advances the end by three addresses. A third walker can tell when it returns to its starting position.
+\sectiontitle{Read a queue at one site per tick}
+On the queue board two probes each read just a pair of neighboring cells. The rear probe follows contacts at successively deeper addresses. A written bit advances the end by three addresses. A third walker can tell when it returns to its starting position.
 
-\aside{Each Queue probe moves at most one site per tick. It still counts its leftward steps and runs of zeros. A decisive test would find and verify the flag without asking an external device to keep growing counts.}
+\aside{Each probe moves at most one site per tick. It still counts its leftward steps and runs of zeros. A decisive test would find and verify the flag without asking an external device to keep growing counts.}
 
-\evidence{\notes{COMPASS_BELL_SYNC}{Three heads}\quad\source{CompassBellSyncVisit}{detection}\quad
-\notes{FORWARD_LOCAL}{Two pairs}\quad\source{ForwardLocal}{marked}}
+\evidence{\notes{COMPASS_BELL_SYNC}{Three heads}\quad\source{CompassBellSyncVisit}{Detection}\quad
+\notes{FORWARD_LOCAL}{Two pairs}\quad\source{ForwardLocal}{Marker}}
 
 \chapter{stopcell}{STATIONARY DETECTION}{One cell can give a reliable answer}
 Watch site zero at every tick. Stop when its last twelve readings have the form
@@ -128,8 +128,8 @@ These two inputs differ only at site 183. The first 23 passes agree on the decis
 
 \aside{A detector of this size would suffice for universality. The computational power of this particular growing word is still open.}
 
-\evidence{\notes{QUICK_LIBRARY_STEER_SIGNAL}{Marker table}\quad\source{QuickLibrarySteerHeard}{exactSignal}\quad
-\source{QuickLibrarySteerSignalRead}{decision}\quad\source{QuickLibrarySteerSignalRead}{silent}}
+\evidence{\notes{QUICK_LIBRARY_STEER_SIGNAL}{Marker table}\quad\source{QuickLibrarySteerHeard}{Signal}\quad
+\source{QuickLibrarySteerSignalRead}{Decision}\quad\source{QuickLibrarySteerSignalRead}{Silence}}
 
 \chapter{contacts}{PHYSICAL READOUT}{Two decisions a station can report}
 A station that watches the same cells on every tick has two advantages. A simulator can recognize a report immediately, and no unbounded calculation is hidden in the observer. Two different layouts show what a station can detect during a finite scan.
@@ -159,5 +159,5 @@ For table \code{0011}, changing one input bit selects \code{000} or \code{111}. 
 
 \aside{The first station can flag an event on an original input of any length. The second can use the result of a scan as an address. A general queue needs to keep doing this with the data its own writes create.}
 
-\evidence{\notes{WATCH_HEAD_FUSE}{Gate and alarm}\quad\source{WatchHeadFuseAlarm}{stationary}\quad
-\notes{QUICK_LIBRARY_LOOKUP}{Table}\quad\source{QuickLibraryLookup}{complete}}
+\evidence{\notes{WATCH_HEAD_FUSE}{Gate and alarm}\quad\source{WatchHeadFuseAlarm}{Fixed sites}\quad
+\notes{QUICK_LIBRARY_LOOKUP}{Table}\quad\source{QuickLibraryLookup}{All cases}}

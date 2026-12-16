@@ -56,7 +56,7 @@ export const notes={
   qsync:["First success after any number of misses",
     "The initial tape is a string of pairs 1b. The program appends 0 on the first one, then tests b on the second command. Each miss lets the next pair run.",
     "Each b has its own site. The distance encodes the command time using the input length and the letter’s index. The detector checks 000111 at sites 0 through 5 on every tick.",
-    "This preview runs one pair. Longer inputs can have very large distances. Lean covers all lengths. The moving signal is a copy of the original letter. A direct link from a generated Queue tap remains open.",
+    "This preview runs one pair. Longer inputs can have very large distances. Lean covers all lengths. The moving signal is a copy of the original letter. A direct link from a generated queue tap remains open.",
     "WATCH_HEAD_CANAL_SYNC",["WatchHeadCanalSyncLive","Sync.inspected",51],["WatchHeadCanalSyncEdit","Sync.during",24]],
 };
 
@@ -83,14 +83,14 @@ export function results(rev,run){
     ["Can a fixed clock find the head?",[
       ["Thirteen ticks per command","A two-defect row on period 533 has the actual queue head at site 2 on every live phase-15 visit, including every visit on a silent run.",["CompassBellCrestGridPaceSimulation","Pace.atTen",rev,46],run("qpace",60577)],
       ["An alarm on the very next tick","The detector checks sites 0 and 1 continuously. The first 01 is exactly a mark of the padded comparison table.",["CompassBellCrestGridPaceSimulation","Pace.everyTick",rev,61],run("qpace",60578)],
-      ["What the fixed clock replaces","On Split the same kind of two-defect board needs an external command schedule to align a variable wait with the test.",["WatchHeadCanalSplitSimulation","Split.exact",rev,30],run("qsplit",5236)],
+      ["What the fixed clock replaces","In another design, the same kind of two-defect board needs an external command schedule to align a variable wait with the test.",["WatchHeadCanalSplitSimulation","Split.exact",rev,30],run("qsplit",5236)],
       ["A position for each input letter","After each reached append the six-cell detector sees the next letter on time. The spacing encodes the timing. It carries a copy of an input letter.",["WatchHeadCanalSyncLive","Sync.inspected",rev,51],run("qsync",6682)],
       ["One comparison bit controls the future","Two changed sites test equality, inequality or order. Setting one later bit can force either outcome for any distance.",["WatchHeadCanalCompareControl","Compare.controls",rev,28],run("qcompare",46)],
     ]],
     ["Which head edits have a source meaning?",[
       ["Same append, different heads","Two inputs differ in one bit. They append the same zero. The head at tick 514 is essential for the later positive report.",["WatchHeadCanalDirectLive","Direct.common",rev,67],run("qdirect",514)],
       ["An inactive high tap","A generated one and an empty queue both show a high tap at tick 98. Only the genuine head can trigger a report.",["WatchHeadCanalDirectAlarm","Direct.edit",rev,51],run("qchild",98)],
-      ["A complete alternative record","One site replaces a generated one by a valid zero. It changes how long the next Queue operation takes.",["CompassQueueFlareLateSwapMove","Swap.replacement",rev,59],run("qswap",98)],
+      ["A complete alternative record","One site replaces a generated one by a valid zero. It changes how long the next queue operation takes.",["CompassQueueFlareLateSwapMove","Swap.replacement",rev,59],run("qswap",98)],
       ["Both records execute correctly","The same detector distinguishes their futures. The other short inputs stay silent even though their taps are high.",["CompassQueueFlareLateResume","Swap.causal",rev,137],run("qswap",499)],
     ]],
   ];

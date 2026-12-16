@@ -17,8 +17,8 @@ A \notes{RULER}{programmed version} repeats a finite list of weighted instructio
 \sectiontitle{A written bit controls a different gate}
 At any depth, after an even number of visits, a local triple $D,C,B$ writes $D\oplus(C\lor B)$. In two copies differing only in the earlier write of $C$, the outputs differ exactly when $B=0$. At digit 3 the first write is at tick 4. The comparison works at 6,148 and 12,292 and continues indefinitely. Both mask values recur. See the \notes{RULER_RETURN}{return proof} or \memlab{reread}{change a stored bit}.
 
-\evidence{\source{Ruler}{Ruler.nearest}\quad\source{RulerCarry}{Engine.carry}\quad
-\source{RulerCarry}{Engine.transmits}\quad\runlab{digits}{Follow the first launches}}
+\evidence{\source{Ruler}{Nearest digit}\quad\source{RulerCarry}{Carry}\quad
+\source{RulerCarry}{Transmission}\quad\runlab{digits}{Follow the first launches}}
 
 \chapter{depth}{ADDRESS SELECTION}{One borrow makes two decisions}
 Read any four consecutive taps of the ruler, starting at digit $i$, every $384\cdot2^i$ ticks. With the appropriate decoding they form two two-bit numbers $X,Y$. All sixteen states occur every sixteen rounds. $X$ steps forward or backward modulo four. When $X=0$, $Y$ decrements. When $X=2$, $Y$ reflects about a fixed axis.
@@ -50,7 +50,7 @@ Two ticks after the second read, tap 10 becomes its old value XOR $R$. A further
 \aside{\textbf{What scales?} The same row supports arbitrarily long chains of choices at suitable start times. The ruler follows a fixed counting sequence. We still need a computation that controls the choices at unbounded depth.}
 
 \evidence{\notes{TAPPED}{General taps}\quad\memlab{scale}{See the registers}\quad
-\notes{TAPPED_MUX}{Both paths}\quad\source{TappedChain}{Chain.schedule}}
+\notes{TAPPED_MUX}{Both paths}\quad\source{TappedChain}{Timing}}
 
 \chapter{signed}{SIGNED ARITHMETIC}{A register with no preset width}
 For every integer $z$ there is a distinct row $P(z)$ with the same periodic tails. In the frame moving right at one site per tick, 384 Rule 30 steps take $P(z)$ exactly to $P(z+1)$. This works for negative starting values and for arbitrarily many increments.
@@ -70,7 +70,7 @@ If the answer is nonnegative, a following program receives a trit for zero or po
 
 \aside{\textbf{What a counter machine still needs.} The first layout increments forever. The second delivers a decision after a sum. Its countdown is spent. We need a reusable choice among increment, decrement and test on a stored value.}
 
-\evidence{\source{PhaseMemory}{Memory.increment}\quad\source{PhaseMemory}{Memory.injective}\quad
+\evidence{\source{PhaseMemory}{Increment}\quad\source{PhaseMemory}{Distinct values}\quad
 \notes{PHASE_MEMORY}{Signed addition}\quad\memlab{signed}{Step through zero}}
 
 \chapter{archive}{GROWING RECORDS}{Preserving old computations}
@@ -104,7 +104,7 @@ Instruction \code{11} erases the difference. After the finite program the repeat
 A slower schedule exposes $n+1$ disjoint records at checkpoint $n$. Each can execute its old command again in parallel. The first wait already exceeds $2^{1800}$ turns. The advancing program still lacks a way to request a chosen old record as its next operand.
 
 \evidence{\notes{ARCHIVE}{Copy invariant}\quad\memlab{archive}{Replay tick 68}\quad
-\notes{RECURRENT_PROGRAM}{Gate archive}\quad\source{RecurrentParallel}{Line.parallel}}
+\notes{RECURRENT_PROGRAM}{Gate archive}\quad\source{RecurrentParallel}{Parallel runs}}
 
 \chapter{append}{FRESH STORAGE}{After the last instruction}
 A finite input can produce an unlimited sequence of records on one trajectory. The key result is that an old record remains available to later physical gates even after new ones have appeared. The end of the programmed input stays identifiable.
@@ -134,7 +134,7 @@ At tick 6,547 site $-2948$ holds the low result 0 of record 4. Record 5 is writt
 A program still needs to choose an old record, act on it and use the result to write something other than the prescribed alternating sequence.
 
 \evidence{\growlab{append\&t=7958}{Inspect the receiver}\quad\notes{APPEND}{Allocation}\quad\notes{REREAD}{Parallel reads}\quad
-\source{RecurrentAppendBoard}{Append.retained}\quad\source{RecurrentRereadTrace}{Reread.batch}}
+\source{RecurrentAppendBoard}{Retention}\quad\source{RecurrentRereadTrace}{Batch reread}}
 
 \chapter{array}{PARALLEL MEMORY}{New pairs beside old gates}
 Can a growing array use a nonlinear operation while keeping old inputs available? One initial row holds $n$ arbitrary triples and a separate pair. Every triple can update a target. The pair can compute a result and use it to write two new cells. Both processes run on the same row.
@@ -158,4 +158,4 @@ There is another schedule for observing the very same trajectory. Checkpoint $r$
 \aside{\textbf{The missing connection.} After the first choice the new pairs alternate between \code{01} and \code{10}. We need a way for the independent old values to choose successive allocations.}
 
 \evidence{\growlab{couple\&t=468}{Follow the new pair}\quad\notes{COUPLED_READ}{Both schedules}\quad
-\source{RecurrentCoupleRun}{Couple.causal}\quad\source{RecurrentCoupleDense}{Couple.schedule}}
+\source{RecurrentCoupleRun}{Causality}\quad\source{RecurrentCoupleDense}{Schedule}}

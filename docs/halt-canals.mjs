@@ -214,7 +214,7 @@ export function replaceHead(p){
     point(sim,0,76,1,[0],"Start",w?"Tape "+w:"Empty input",
       "The program appends a one on the first command if the head is high. The second command appends nothing.","Input"),
     point(sim,98,169,1,[0],"Read",active?"The whole generated tape is 1":"An inactive tap",
-      active?"This bit distinguishes two complete Queue records. "+(p.flip?"Invert it before the next step.":"Leave it high to execute the marked command."):
+      active?"This bit distinguishes two complete queue records. "+(p.flip?"Invert it before the next step.":"Leave it high to execute the marked command."):
       "The queue has no generated letter. The physical site is high anyway.","Tap"),
   ];
   if(active)events.push(point(sim,end,57+end,24,[0,14,19],"Empty","The second command finishes",

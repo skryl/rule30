@@ -30,8 +30,8 @@ In right-moving coordinates $y_t(i)=x_t(t+i)$, the update is
 \]
 The program evolves independently of its inputs to the left. Extending a periodic program by one cell on that side preserves or doubles its period. An accelerated search enumerates short cycles. Lean checks the chosen programs on all 16,384 combinations of mode, opcode and register, then uses restoration to prove indefinite repetition.
 
-\evidence{\source{Programmable}{Placed.forever}\quad\source{Programmable}{Programmable.paired}\quad
-\source{Programmable}{Programmable.four}\quad\runlab{paired}{Replay 88}}
+\evidence{\source{Programmable}{Persistence}\quad\source{Programmable}{Paired gates}\quad
+\source{Programmable}{Four gates}\quad\runlab{paired}{Replay 88}}
 
 \chapter{coupled}{SEQUENCING}{One register controls another}
 A program can use some of its writable bits as an instruction counter. Here are two ways to make the data and the counter interact on a repeating schedule.
@@ -95,7 +95,7 @@ The read combines $R$ with the selected $Y$ bit by XOR. At tick 11,596 the value
 \aside{\textbf{Test the dependence.} In a separate copy, flip only $X_0$ after tick 4,096. The next write goes to $Y_0$ and the pair becomes \code{00}. Flipping $X_1$ at that instant leaves the destination unchanged. Lean checks both alternatives for every starting assignment and every round.}
 
 The operation repeats indefinitely. Information passes from $X$ to $Y$ to $R$. The six state bits return after eight rounds or sooner. In a \notes{SELECTIVE}{related layout}, any of the sixteen gates can steer a write, though its inputs stay fixed.
-\evidence{\source{TwoBanksRead}{TwoBanks.route}\quad\source{TwoBanksRead}{TwoBanks.persistent}\quad
+\evidence{\source{TwoBanksRead}{Routing}\quad\source{TwoBanksRead}{Retention}\quad
 \href{\site\#circuits?demo=storage\&mode=banks\&t=8192}{Compare the writes}}
 
 \chapter{registers}{COMMUNICATION BETWEEN REGISTERS}{A distant register receives a bit}
@@ -167,7 +167,7 @@ Tick & Observation & Ordinary & Diagnostic\\
 The second preload survives unchanged in both runs. Only the choice of destination differs. The \notes{ROUTED_TAPE}{compiler} works backward through the tape, one 42-cell block per pair. Its input consists solely of the requested preloads. The two starting control bits are independent.
 
 \aside{\textbf{Why a second pass matters.} On this layout, waiting for an exact return brings back the original inputs. The \readat{selectors}{two-selector tape} instead gives two visits where the second consumes the outputs of the first.}
-\evidence{\source{Crossing/BankPass}{Banks.address}\quad\source{Crossing/BankCarry}{Banks.long\_link}\quad
+\evidence{\source{Crossing/BankPass}{Pair address}\quad\source{Crossing/BankCarry}{Long link}\quad
 \notes{BANK_SNAPSHOTS}{Simultaneous reads}\quad\href{\site\#circuits?demo=storage\&mode=tape\&t=56}{Follow the tape}}
 
 \chapter{twice}{REWRITING}{Two writes to the same pair}
@@ -199,5 +199,5 @@ For the \readat{20}{28-tick tape}, space the addresses so their returns line up.
 
 \aside{\textbf{Next step.} The \readat{sweeps}{three-sweep tape} feeds the whole first output to another operation. We need to make the stored data choose the operation and the destinations for the following pass.}
 
-\evidence{\growlab{twice\&word=01/11\&state=0}{Two writes}\quad\notes{REWRITTEN_TAPE}{Derivation}\quad\source{Crossing/RewritePass}{Double.physical}\quad
+\evidence{\growlab{twice\&word=01/11\&state=0}{Two writes}\quad\notes{REWRITTEN_TAPE}{Derivation}\quad\source{Crossing/RewritePass}{Both writes}\quad
 \notes{BANK_SNAPSHOTS}{Simultaneous reads}\quad\notes{TARGET_SWITCH}{Repeated selection}}

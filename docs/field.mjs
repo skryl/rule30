@@ -186,7 +186,7 @@ export function rivetRun(p){
   const last=contacts.at(-1)[0];
   note(end,0,1,[0],"End",alarm?"First alarm at "+alarm:w==="mute"?"Silence is proved forever":"No alarm through tick 780",
     "The detector reports a rejected comparison. No general tag program has been connected to it.","Site 0");
-  return done({title:"Rivet · free input",signal,alarm,listen:0,needle:null,trial,
+  return done({title:"Clock comparison · free input",signal,alarm,listen:0,needle:null,trial,
     picks:[["loud","Late break"],["mute","Quiet forever"],["loud/X","Raise site 3"]],
     tests:["000000","111000","111001","001000"].map(x=>[x,x]),
     jumps:[[0,"Load"],[20,"Compare"],[25,"Beat"],[Math.min(last,644),"Last test"],[alarm??649,"Clock"]],

@@ -25,9 +25,9 @@ Start with $A=U=R=0$ and $V=1$. Denote the values after one sweep by subscripts.
 \sectiontitle{What changes at great depth?}
 That result controls the rate of a carry scan. With the lower region initialized as a count, every 4,096 ticks it advances twice for input \code{00} and once otherwise. The proof covers all digits beyond the carry. The data used for the rate choice repeat. A harder target is to let a digit reached by the scan itself redirect the next operation.
 
-\evidence{\notes{WATCH_HEAD_PIPE}{Layout and replay}\quad\source{WatchHeadPipe}{HeadPipe.transition}\quad
-\source{WatchHeadPipeCounter}{controlled, ripple}\\
-\growlab{routed\&t=2063}{Related two-record readback}\quad\source{WatchHeadRouteRound}{Config.repeat}}
+\evidence{\notes{WATCH_HEAD_PIPE}{Layout and replay}\quad\source{WatchHeadPipe}{Head update}\quad
+\source{WatchHeadPipeCounter}{Ripple}\\
+\growlab{routed\&t=2063}{Related two-record readback}\quad\source{WatchHeadRouteRound}{Repetition}}
 
 \chapter{courier}{MOVING GATES}{How a write becomes an instruction}
 Two different readers execute a series of decisions. Each leaves the rest of the input ready for the next step, whichever command was just computed. The challenge is to bring a reader back to a record that it has passed.
@@ -60,5 +60,5 @@ Another layout starts a step at site $-3k$ at tick $4k$. The command is $U,V$. T
 \]
 Command \code{00} keeps both bits. Command \code{01} uses $C$ to control a flip of $B$. Both commands starting with 1 increment the pair modulo four. The written pair takes over as command on the next step. A fixed period-123 background supplies records \code{11} after the finite input ends. Only the current command continues to change.
 
-\evidence{\notes{QUAD_COURIER}{Accumulator}\quad\source{Quad/GliderReads}{Courier.forever}\quad
-\notes{TRANSIT_STREAM}{Two-bit stream}\quad\source{TransitStreamMachine}{Code.machine}}
+\evidence{\notes{QUAD_COURIER}{Accumulator}\quad\source{Quad/GliderReads}{Persistence}\quad
+\notes{TRANSIT_STREAM}{Two-bit stream}\quad\source{TransitStreamMachine}{Machine code}}

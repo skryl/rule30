@@ -27,7 +27,7 @@ function setup({mode,word}){
       "Use 1 or 0, three copies such as 101, 1/C to cancel, or 0/S7 and 0/P7 for a forced release.");
   const send=coded?bits.split("1").length>2:bits==="1";
   const cancel=action==="C",noise=action==="N",control=/^[SP]/.test(action);
-  if(cancel&&(fast||!send))throw Error("Try 1/C or 101/C on the 26-tick Meter to cancel a send.");
+  if(cancel&&(fast||!send))throw Error("Try 1/C or 101/C on the 26-tick clock to cancel a send.");
   if(control&&(send||+action.slice(1)>300))throw Error("Use 0/S0 through 0/S300, or P to change a pair.");
   const extra=/^[12]$/.test(action)?+action:0;
   const links=coded?0:(fast?11:25)+period*extra;
@@ -139,7 +139,7 @@ export function meterPanel(s){
   else if(!coded&&!control)jump.splice(1,0,[1441,"Packet"]);
   const lap=fast?220:179;
   return `<div class="choice-chart loopback-chart repetition-chart meter-chart">
-    <div class="row spread"><h3>${scan?"Scan → Meter":fast?"One-bit receiver":"Meter"} · ${period} ticks</h3><span>${control||cancel||noise||invert?"Diagnostic copy":"Ordinary orbit"}</span></div>
+    <div class="row spread"><h3>${scan?"Scan and test":fast?"One-bit receiver":"Queue clock"} · ${period} ticks</h3><span>${control||cancel||noise||invert?"Diagnostic copy":"Ordinary orbit"}</span></div>
     ${scan?`<div class="row"><span>Tape</span>${["00","01","10","11"].map(w=>select(w,w)).join("")}</div>
     <div class="row"><span>Compare</span>${select(bits,"Ordinary")}${select(bits+"/X","Flip contact")}${bits[0]==="0"?select(bits+"/C","Veto"):""}</div>
     <div class="reel-record">

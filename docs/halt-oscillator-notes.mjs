@@ -11,7 +11,7 @@ export const notes={
   qpocket:["Read the new bit before halting",
     "The three slots append 1, 01 and the empty word. On 10, slot 0 writes a new 1. Slot 1 reads 0 and slot 2 consumes the new 1. The queue is now empty. The empty test goes high at site 32,906.",
     "On 11 the same appointment falls between genuine commands. The key stays low and the queue goes on to write forever. Two consecutive zeros at site 2 detect exhaustion on all four inputs. The 11-tick comparison explains why.",
-    "One raw Queue seed serves all four runs. The first bit sets space for a possible extra command, while both bits determine the initial Queue launch. The simulation theorem proves every move. The preset appointments limit this example to two-bit tapes.",
+    "One raw queue seed serves all four runs. The first bit sets space for a possible extra command, while both bits determine the initial queue launch. The simulation theorem proves every move. The preset appointments limit this example to two-bit tapes.",
     "FORWARD_LOOM_POCKET",
     ["ForwardLoomPocketWatch","Pocket.forever",61],
     ["ForwardLoomPocketWatch","Pocket.twoZeros",53],

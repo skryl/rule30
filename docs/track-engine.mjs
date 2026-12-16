@@ -15,14 +15,14 @@ export function trackRounds(P,run){
   const rounds=[];
   while(true){
     const {phase,data}=run.at(k);
-    if(phase!==4*half||data!==record(word))throw Error("Track boundary mismatch.");
+    if(phase!==4*half||data!==record(word))throw Error("Unexpected position at the start of a round.");
     if(!word.length)break;
     const selected=[...word].filter((_,j)=>j%2===half).join("");
     const out=half?selected.replaceAll("1",P):selected;
     const mid=k+8*word.length;
     const stage=[...word].map(b=>(half&&b==="1"?record(P,Y):Y[+b])+Z).join("");
     const end=mid+stage.length;
-    if(mid<=run.end&&run.at(mid).data!==stage)throw Error("Track write mismatch.");
+    if(mid<=run.end&&run.at(mid).data!==stage)throw Error("Unexpected word after the first sweep.");
     rounds.push({k,word,half,selected,out,mid,end});
     if(end>run.end)break;
     k=end;
@@ -52,7 +52,7 @@ export function reports(f){
 // TrackRetry.initial: sites 2…9 lie in the stationary part of the
 // initial header in its moving frame, after one tick of preparation.
 // Each 0,b,1 block of the first appendant is read low bit first.
-// The Queue store removes the initial 0, then prepends the guard.
+// The queue store removes the initial 0, then prepends the guard.
 export function retryCone(P){
   const digits="1"+[...trackTable(P)[0]].map(b=>"0"+b+"1").join("").slice(1);
   const step=row=>row.slice(0,-2).map((b,i)=>b^(row[i+1]|row[i+2]));
@@ -71,9 +71,9 @@ export function latchTable(P="010"){
   return rules;
 }
 
-// Reconstruct the external Queue calendar from the heads returned by the
+// Reconstruct the external queue calendar from the heads returned by the
 // tile reader. These are two different encodings. A tile tick is never
-// passed off as a scheduled Queue pulse on the screen.
+// passed off as a scheduled queue pulse on the screen.
 const body=word=>[...word].reduceRight((a,b)=>8n*a+(b==="1"?6n:4n),0n);
 export function clockGaps(run,from,count=60,read=true){
   const widths=run.rules.map(body);

@@ -16,8 +16,8 @@ Fixed packets for incoming binary digits on a fixed-width right-moving strip can
 
 \aside{\textbf{How we check the claims.} Native searches use packed bits and AVX when available. Direct replays check candidate traces. At revision \proofpin, \code{make check} checks the implementation and builds the Lean 4.19 proofs with an axiom audit. The proofs specify what holds beyond those finite tests.}
 
-\evidence{\notes{BOUNDS}{Four limits}\quad\source{Plan/Pinned}{alternating\_bound}\quad
-\source{Arithmetic}{no\_odd\_multiplier}\quad\source{Plan/Header}{no\_construction}\quad\notes{PROOF_PLAN}{Plan}}
+\evidence{\notes{BOUNDS}{Four limits}\quad\source{Plan/Pinned}{Alternation}\quad
+\source{Arithmetic}{Odd factors}\quad\source{Plan/Header}{Obstruction}\quad\notes{PROOF_PLAN}{Plan}}
 
 \chapter{tags}{ROUTE A \quad / \quad CYCLIC TAGS}{Turn one pass into the next}
 This route has the most explicit proof target. A cyclic tag program has a circular list of $p$ fixed bit strings $A_0,\ldots,A_{p-1}$ and a queue. At phase $q$, remove the front bit. If it was 1, append $A_q$. Advance the phase by one modulo $p$. The rest of the queue stays in order.
@@ -44,11 +44,11 @@ Input & Padded output & Next phase & Fired this pass?\\
 The middle two outputs agree, so reading only the final queue loses the halt signal. Lean proves this pass specification and the equivalence of eventual firing for any source program. The reduction from Turing machines is an external theorem.
 
 \sectiontitle{What still depends on the observer?}
-\readat{tagqueue}{Queue} and \readat{bell}{Bell} handle arbitrary programs. Recognizing a \readat{siren}{logical flag} still takes \readat{tapeends}{external memory}. The \readat{portclock}{period-13 receiver} has no deadline. A \readat{needleclock}{direct sender} works through a genuine miss and the \readat{ivyclock}{returning register} keeps a small queue. The missing construction must carry unbounded data and deliver the first genuine mark after any number of misses, with no advance schedule.
+The \readat{tagqueue}{blank-tail} and \readat{bell}{periodic} boards handle arbitrary programs. Recognizing a \readat{siren}{logical flag} still takes \readat{tapeends}{external memory}. The \readat{portclock}{period-13 receiver} has no deadline. A \readat{needleclock}{direct sender} works through a genuine miss and the \readat{ivyclock}{returning register} keeps a small queue. The missing construction must carry unbounded data and deliver the first genuine mark after any number of misses, with no advance schedule.
 
 \evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
-\source{Plan/Pass}{pass\_spec}\quad\source{Plan/Pass}{reach\_iff}\quad\source{Plan/Growth}{Growth.memory}}
+\source{Plan/Pass}{Pass}\quad\source{Plan/Pass}{Reachability}\quad\source{Plan/Growth}{Memory}}
 
 \chapter{livealarms}{ROUTE A \quad / \quad CYCLIC TAGS}{How much can a fixed clock tell us?}
 A reader that follows the queue can tell when it is empty. Can someone looking at one cell, without knowing the queue's position or even its length, tell the same thing? Three experiments isolate different parts of the problem.
@@ -106,7 +106,7 @@ Suppose the input encodings agree outside a common interval. After five ticks th
 \evidence{\href{https://arxiv.org/abs/0906.3248}{Cook's construction}\quad
 \notes{DOUBLE_RELAY_REEL_FOUR}{Four-cell ring}\quad
 \notes{SIMULATION110_CAPACITY}{Counting histories}\quad
-\source{Simulation110Ring}{Return.five}}
+\source{Simulation110Ring}{Five steps}}
 
 \chapter{counters}{ROUTES C AND D \quad / \quad ARITHMETIC}{Two counters or a search for witnesses}
 A machine can store a whole computation in numbers. Two approaches use the arithmetic in this paper in different ways. The first needs repeated updates to persistent numbers. The second needs an inexhaustible source of new inputs for a finite test.
@@ -142,7 +142,7 @@ The \readat{alarm}{polynomial alarm} checks any supplied tuple. This gives a fam
 
 \evidence{\href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Dudenhefner, CM2, Definition 2 and Theorem 6}\quad
 \href{https://doi.org/10.2307/2273588}{Jones, \emph{Universal Diophantine Equation}}\\
-\source{Diophantine}{Diophantine.reduction}\quad\source{PolynomialLatch}{ClockLatch.reduction}\quad\notes{POLYNOMIALS}{Quantifiers}}
+\source{Diophantine}{Integer reduction}\quad\source{PolynomialLatch}{Clock reduction}\quad\notes{POLYNOMIALS}{Quantifiers}}
 
 \chapter{finish}{ROUTES E AND F \quad / \quad THE COMMON GOAL}{What remains to be discovered?}
 The first four routes start with a known model of computation. The last two use structures already found in Rule 30. A complete construction along \emph{one} route would suffice.
@@ -166,4 +166,4 @@ A \readat{threegate}{recurring gate} uses its answer and two new physical operan
 \aside{\textbf{The central gap.} We can recover arbitrary queue computations with an external reader. We still need to show how Rule 30 itself distinguishes the successive instructions or directly reports a halt without this reader.}
 
 \evidence{\notes{PROOF_PLAN}{Detailed proof plan}\quad\href{\site\#proof}{Live progress}\quad
-\source{Simulation}{Simulation.correct}\quad\source{Plan/Pass}{Construction.correct}}
+\source{Simulation}{Simulation}\quad\source{Plan/Pass}{Construction}}
