@@ -45,14 +45,14 @@ theorem Flight.entry (h : Flight x n i y) : Store x (issue n y) i := by
   rw [v k l,←(installed i).2 k (by omega)]
   exact h.2.2 k (by omega)
 
-theorem aligned : reader.Align := by unfold Receiver.Align;decide +kernel
+theorem readerAligned : reader.Align := by unfold Receiver.Align;decide +kernel
 
 theorem Flight.message_at (h : Flight x n i y) :
     LeftEq (view (run x (1959+10*n)) (↑n-415)) (supply y) ∧
     Has (view (run x (1959+10*n)) (↑n-415)) 0 38 (message i) := by
   have b := Receiver.receive h.prepared.sent
     (show LeftEq x (reader.arm plan west n (supply y)) from h.2.1)
-    (by change -1133-9*(n:Int)≤0;omega) aligned quiet
+    (by change -1133-9*(n:Int)≤0;omega) readerAligned quiet
     (by change 9*delay i≤171;have := range i;omega) (recognized i)
   have e : reader.flight plan n=1959+10*n := by
     change 974+10*n+985=_
