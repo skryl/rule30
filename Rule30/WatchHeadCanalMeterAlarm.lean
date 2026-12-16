@@ -27,24 +27,34 @@ theorem Low.intact (a : Low x) (h : t<19) : run x t (-26)=beat t := by
   rw [if_neg (fun g => (by decide : writeTag false≠2) g.1)] at q
   simpa only [show onset (writeTag false)=0 by decide,Nat.zero_add] using q
 
-theorem reread (g : ∀i<26*j+19,y i (-26)=beat i)
-    (s : Stored (y (26*j+19)) false)
-    (p : ∀i,y (26*j+19+i)=run (y (26*j+19)) i) : Remainder y j := by
-  have u := s.signal
+theorem finishBreak (g : ∀i<26*j+19,y i (-26)=beat i)
+    (u : ∀i<54,y (26*j+19+i) (-26)=beat (19+i))
+    (v : y (26*j+19+54) (-26)=false) : Break y (26*j+73) := by
   have z (i : Nat) (l : i<26*j+73) : y i (-26)=beat i := by
     by_cases f : i<26*j+19
     · exact g i f
     obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_not_lt f)
-    rw [p,Nat.add_assoc,period]
-    exact u.1 k (by omega)
+    rw [Nat.add_assoc,period,←Nat.add_assoc]
+    exact u k (by omega)
   have q : y (26*j+73) (-26)=false := by
-    rw [show 26*j+73=26*j+19+54 by omega,p]
-    exact u.2
-  refine ⟨s.pair,?_,?_,z,q,by rw [period];decide,⟨by omega,?_,q⟩,?_⟩
-  · rw [show 26*j+26=26*j+19+7 by omega,p];exact s.read
-  · rw [show 26*j+45=26*j+19+26 by omega,p];exact s.empty
+    rw [show 26*j+73=26*j+19+54 by omega]
+    exact v
+  refine ⟨z,q,by rw [period];decide,⟨by omega,?_,q⟩,?_⟩
   · rw [z _ (by omega),show 26*j+73-1=26*j+72 by omega,period];decide
   exact fun i l => dormant (fun k e => z _ (by omega))
+
+theorem reread (g : ∀i<26*j+19,y i (-26)=beat i)
+    (s : Stored (y (26*j+19)) false)
+    (p : ∀i,y (26*j+19+i)=run (y (26*j+19)) i) : Remainder y j := by
+  have u := s.signal
+  refine ⟨s.pair,?_,?_,finishBreak g ?_ ?_⟩
+  · rw [show 26*j+26=26*j+19+7 by omega,p];exact s.read
+  · rw [show 26*j+45=26*j+19+26 by omega,p];exact s.empty
+  · intro i l
+    rw [p]
+    exact u.1 i l
+  rw [p]
+  exact u.2
 
 theorem release (g : Waiting y j) (s : Low (y (26*j)))
     (p : ∀i,y (26*j+i)=run (y (26*j)) i) : Released y j := by

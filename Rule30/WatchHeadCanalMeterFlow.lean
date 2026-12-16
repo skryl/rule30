@@ -48,8 +48,7 @@ theorem Stored.begin (a : Stored x b) : At x (readTag b) 0 := by
   · exact ⟨a.1,15,by decide,a.2⟩
   exact ⟨a.1,47,by decide,a.2⟩
 
-theorem At.write (a : At x (writeTag b) 0) : Stored (run x 19) b := by
-  have h := a.flow (by cases b <;> decide) (t:=19) (by cases b <;> decide)
+theorem At.written (h : At x (writeTag b) 19) : Stored x b := by
   obtain ⟨i,e,r⟩ := h.2
   obtain ⟨p,v⟩ := writeCheck b
   refine ⟨h.1.phase (by cases b <;> decide),?_⟩
@@ -57,23 +56,31 @@ theorem At.write (a : At x (writeTag b) 0) : Stored (run x 19) b := by
   rw [←v i e,Nat.testBit_mod_two_pow,decide_eq_true l,Bool.true_and]
   exact r _ (by omega)
 
+theorem At.write (a : At x (writeTag b) 0) : Stored (run x 19) b :=
+  (a.flow (by cases b <;> decide) (by cases b <;> decide)).written
+
 theorem Ready.write (a : Ready x b) : Stored (run x 19) b := a.begin.write
 
 theorem Low.write (a : Low x) : Stored (run x 19) false := a.begin.write
 
-theorem Stored.read (a : Stored x b) : Single (run x 7) b := by
-  have h := a.begin.flow (by cases b <;> decide) (t:=7) (by cases b <;> decide)
+theorem At.read (h : At x (readTag b) 7) : Single x b := by
   obtain ⟨i,e,r⟩ := h.2
   obtain ⟨p,v⟩ := readCheck b
   obtain ⟨f,g,k⟩ := v i e
-  have o : run x 7 (-13)=true := (r 27 (by omega)).symm.trans f
-  have s : run x 7 (-12)=false := (r 28 (by omega)).symm.trans g
-  have n : run x 7 (-7)=b := (r 33 p).symm.trans k
+  have o : x (-13)=true := (r 27 (by omega)).symm.trans f
+  have s : x (-12)=false := (r 28 (by omega)).symm.trans g
+  have n : x (-7)=b := (r 33 p).symm.trans k
   simp [Single,tape,bits,wait,o,s,n]
 
-theorem Stored.empty (a : Stored x false) : tape (run x 26)=[] := by
-  obtain ⟨i,e,r⟩ := (a.begin.flow (by decide) (t:=26) (by decide)).2
-  have o : run x 26 (-13)=false := (r 27 drops.1).symm.trans (drops.2 _ e)
+theorem Stored.read (a : Stored x b) : Single (run x 7) b :=
+  (a.begin.flow (by cases b <;> decide) (by cases b <;> decide)).read
+
+theorem At.empty (h : At x (readTag false) 26) : tape x=[] := by
+  obtain ⟨i,e,r⟩ := h.2
+  have o : x (-13)=false := (r 27 drops.1).symm.trans (drops.2 _ e)
   simp [tape,bits,o]
+
+theorem Stored.empty (a : Stored x false) : tape (run x 26)=[] :=
+  (a.begin.flow (by decide) (by decide)).empty
 
 end Rule30.Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Meter

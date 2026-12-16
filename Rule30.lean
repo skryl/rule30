@@ -1334,3 +1334,6 @@ import Rule30.ForwardLoomBraidChain
 import Rule30.ForwardLoomBraidPeriod
 import Rule30.HiddenTileHollyTallyCount
 import Rule30.ForwardLoomRecallCase
+import Rule30.WatchHeadCanalMeterThirteenResult
+import Rule30.QuickStopCadencePlaneCausal
+import Rule30.WatchHeadCanalMeterVoteNoise
