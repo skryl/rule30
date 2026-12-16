@@ -2651,3 +2651,6 @@ import Rule30.PentaPitchWirePilotRun
 import Rule30.TrackToggleResult
 import Rule30.TrackChimeFrostFlightGaugeSplitResult
 import Rule30.DrumPitchPort
+import Rule30.PentaMirrorOutside
+import Rule30.PentaTollStationCoupled
+import Rule30.TrackChimeFrostFlightGaugeFlatResult

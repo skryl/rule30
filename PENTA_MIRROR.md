@@ -76,3 +76,25 @@ supplied turn is the complement of the requested bit.
 | 139,082 | 0 | 278,152 | 139,070 | 417,222 |
 | 208,619 | 1 | 382,458 | 173,838 | 556,296 |
 | 278,156 | 1 | 486,763 | 208,607 | 695,370 |
+
+## One fixed installation and a physical constraint
+
+[Uniform](Rule30/PentaMirrorUniform.lean) fixes both the entire
+initial Rule 30 row and the mirror. A finite preload on the same
+westbound shift carries [all the input](PENTA_TOLL_STATION_COUPLED.md).
+[Screen](Rule30/PentaMirrorScreen.lean) proves fixed-site halting
+equivalence and marks exactly the cells changed by the auxiliary gate.
+
+A high admission has a low immediately to its east. Under Rule 30,
+if the new cell at 0 is low, the old bit at −1 equals the OR of the
+old bits at 0 and 1. Hence the new pin at −1 equals the XOR of the
+old bits at −2 and −1. No eastern continuation can alter that value
+and preserve the low at 0. [Outside](Rule30/PentaMirrorOutside.lean)
+proves that every input has such an intervention and no unmodified
+orbit can copy all three columns literally. This leaves open receivers
+that change the western cells earlier or encode the bits differently.
+
+Run `python penta_mirror_contact.py` for a five-turn example. At tick
+278,147 the two western bits are 11. At the next tick the true
+pin and its neighbor are 00. A delivery asks for 10, which no choice
+of the eastern predecessor bits can give.
