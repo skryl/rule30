@@ -4,7 +4,7 @@
 An external observer can recover an unbounded sequence of steps on a
 single unedited Rule 30 trajectory. A direct local halt signal would
 allow the observer to remain a tool for verifying the simulation.
-The [Universality page](https://rule30.computer/#proof) ranks the five
+The [Universality page](https://rule30.computer/#proof) ranks the six
 approaches, lists the missing steps for each and links to the checked
 Lean results.
 
@@ -12,6 +12,21 @@ Lean results.
 receiver should listen again. Make this work after arbitrarily many
 failed attempts on the same orbit. A first mark must still reach a
 fixed window, with no report at any time on every unmarked input.
+
+The [partial alarm](FLARE_PARTIAL.md) already rules out false reports
+for every cyclic tag program. It misses halts after a write whose
+length is not a multiple of the phase count. [Octave](COMPASS_BELL_SEVEN_SOUND_RIVET_OCTAVE.md)
+lets every generated data bit influence a stationary detector with
+a scheduled last test. [Holly](HIDDEN_TILE_HOLLY_SIXTEEN_TAG.md)
+rewrites a small tape and keeps testing it without a last appointment.
+The next construction needs both properties for unbounded data.
+
+**Simulation.** A [four-site Rule 110 ring](DOUBLE_RELAY_REEL_FOUR.md)
+regenerates indefinitely. A [capacity bound](SIMULATION110_CAPACITY.md)
+limits any attempt to keep its timing and clean packet format at larger
+widths. Try retaining history or restricting the source to the rows
+needed in Cook's construction. A successful simulation must also
+translate halting into a physical event.
 
 **Most promising combinations for cyclic tag halting**
 

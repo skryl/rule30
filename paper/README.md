@@ -22,7 +22,7 @@ the target and provides a two-page directory.
 | Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex`, `branches.tex`, `transfers.tex`, `comparisons.tex`, `equality.tex`, `walk24.tex` |
 | Growing storage | `growth.tex`, `access.tex`, `wordcycle.tex`, `expansion.tex`, `watched.tex`, `deadline.tex`, `stations.tex`, `pulse.tex`, `pairread.tex`, `feedback14.tex`, `slots.tex`, `tide.tex` |
 | Scans and transformations | `scans.tex`, `links.tex`, `observation.tex`, `bounds.tex`, `sweeps.tex`, `tagqueue.tex`, `alarms.tex`, `flags.tex`, `detection.tex`, `trials.tex`, `oscillators.tex`, `direct.tex` |
-| Five routes and shared proof obligations | `paths.tex` |
+| Six routes and shared proof obligations | `paths.tex` |
 
 Each chapter starts a page. A chapter ID links its entry in the guide to
 the text regardless of page order. The figure generator `traces.mjs`
@@ -31,6 +31,8 @@ includes the returning pair, three sweeps, computed enable, gated edge,
 stationary readouts and all seven passes of the growing word. It also
 checks the new pairs, the returning seven-cell reader, the first write,
 the moving marker and the hexadecimal detector on both outcomes.
+The four-cell Rule 110 figure samples the actual 16-cell packets from
+one run, with their physical codes checked against the decoded ring.
 Additional traces check the four-state register, readback after a reset,
 stationary samples and the timing of stored decisions. They also check
 both comparison examples, the Gray-code updates and the two probe

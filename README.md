@@ -82,6 +82,9 @@ The ninth bit changes the answer from 001 to 010. Six consecutive
 lows in [one column](https://rule30.computer/#structures?term=moving-alarm)
 detect the first break. The starting column moves between tests.
 This [four-state loop](FORWARD_LOOM_BRAID_BELL110.md) repeats.
+A separate [stationary receiver](FORWARD_LOOM_BRAID_BELL110_CLOCK.md)
+compares both settings at site −878. The entire clock differs by
+one missing high per 69,936 ticks.
 
 **What can a fixed alarm detect?** On the program
 [(00, 01)](COMPASS_QUEUE_FLARE_REEL_FULL.md), site 2 shows two consecutive
@@ -92,6 +95,14 @@ can already decide which runs keep going in these decidable cases.
 [Pin](COMPASS_BELL_SEVEN_SOUND_RIVET_PIN.md) and
 [Rail](COMPASS_BELL_SEVEN_SOUND_RIVET_RAIL.md) instead let live data
 control a stationary oscillator, with the sampling time fixed at setup.
+
+For [arbitrary programs](FLARE_PARTIAL.md), the site 2 alarm has no
+false positives. It misses halts if the length of any word actually
+appended is not a multiple of the phase count. The installer prepares
+the pulse at startup. A [stationary tag machine](HIDDEN_TILE_HOLLY_SIXTEEN_TAG.md)
+can keep checking its own writes indefinitely on ten starting tapes.
+The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=178)
+compares the two guarantees and the remaining gap.
 
 **A queue can now stop a clock during execution.** For the program
 `(11, 00)`, [Scan → Meter](CYCLIC_SCAN_CANAL.md) works on every finite

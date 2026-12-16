@@ -661,3 +661,39 @@ clockPair("needle-trace","qneedle",0,1065,[
   ["10",false,"10 / A generated one arrives",missing13],
   ["10/3",true,"10 / Change the zero at tick 94",ordinary13]
 ]);
+
+// Read a four-cell Rule 110 ring from the actual 16-cell Rule 30 packets.
+import {ring110} from "../docs/rule110.mjs";
+
+const orbit=ring110({mode:"ring110",word:"0001"});
+const ringPlot=[
+  "\\begin{tikzpicture}[x=2.25mm,y=-2.25mm]",
+  "\\fill[navy,rounded corners=3pt] (-.8,-.8) rectangle (32.6,21.65);",
+  "\\node[anchor=west,text=graytext,font=\\small] at (35,-1.6) {Tick};",
+  "\\node[anchor=west,text=graytext,font=\\small] at (42,-1.6) {Sites};",
+  "\\node[anchor=west,text=graytext,font=\\small] at (52,-1.6) {Cells};",
+  "\\node[anchor=west,text=graytext,font=\\small] at (60,-1.6) {Ring};"
+];
+const palette={on:[],off:[],dOn:[],dOff:[]};
+for(let t=0;t<=20;t++){
+  const e=orbit.events[t/5];
+  if(e){
+    assert.equal(e.tick,t);
+    assert.equal(e.site,-3*t/5);
+    assert.equal(e.value,["0001","0011","0111","1101","0111"][t/5]);
+    const j=e.site+12, cells=orbit.read(t,j,4);
+    assert.equal(e.raw.slice(-4),cells);
+    const cols=[[35,t],[42,j+"--"+(j+3)],[52,"\\code{"+cells+"}"],[60,"\\textbf{\\code{"+e.value+"}}"]];
+    for(const [x,str] of cols)ringPlot.push("\\node[anchor=west,text="+(x===60?"teal":"ink")+",font=\\small] at ("+x+","+(t+.5)+") {"+str+"};");
+  }
+  for(let x=0;x<32;x++){
+    const j=x-14, selected=e&&j>=e.site+12&&j<e.site+16;
+    const color=orbit.cell(t,j)?(selected?"dOn":"on"):(selected?"dOff":"off");
+    palette[color].push("("+x+","+t+") rectangle +(.86,.86)");
+  }
+}
+for(const [color,points] of Object.entries(palette)){
+  for(let i=0;i<points.length;i+=16)ringPlot.push("\\fill["+color+"] "+points.slice(i,i+16).join(" ")+";");
+}
+ringPlot.push("\\end{tikzpicture}");
+out("rule110-ring",ringPlot);

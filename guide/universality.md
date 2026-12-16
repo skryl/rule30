@@ -481,8 +481,8 @@ a four-rule queue empties or grows forever.
 
 ## Six routes under study
 
-The [paper](https://rule30.computer/rule30-computer.pdf#page=177) introduces the original five routes. The new route uses Rule 110 directly.
-One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=179)
+The [paper](https://rule30.computer/rule30-computer.pdf#page=177) compares all six routes. See [fixed clocks](https://rule30.computer/rule30-computer.pdf#page=178) and [Rule 110 simulation](https://rule30.computer/rule30-computer.pdf#page=179) for the two leading approaches.
+One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=181)
 would settle the question. These are our current priorities, based on
 which parts of a proof already work together in a single run. Each
 link in the first column opens the Lean results for that approach.
@@ -490,7 +490,7 @@ link in the first column opens the Lean results for that approach.
 | Approach | What works | Next step toward a proof |
 | --- | --- | --- |
 | [1. Cyclic tag systems](https://rule30.computer/#proof?route=tags) | [Queue](../COMPASS_QUEUE.md) and [Bell](../COMPASS_BELL.md) support arbitrary cyclic tag programs with a reader. | Detect a marked one directly, including arbitrarily late marks. Exclude false positives on every nonhalting input. |
-| [2. Simulation](https://rule30.computer/#proof?route=simulation) | [Two full rows](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957), [any chosen finite depth](../FORWARD_LOOM_CAROUSEL.md) and [a recurring three-cell strip](../DOUBLE_RELAY_REEL_THREE.md) | Feed a growing region of generated neighbors into successive updates for unbounded time and transfer Cook’s halt event to a physical signal. |
+| [2. Simulation](https://rule30.computer/#proof?route=simulation) | [Two full rows](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957), [any chosen finite depth](../FORWARD_LOOM_CAROUSEL.md) and [a recurring four-cell ring](../DOUBLE_RELAY_REEL_FOUR.md) | Feed a growing region of generated neighbors into successive updates for unbounded time and transfer Cook’s halt event to a physical signal. |
 | [3. Two-counter machines](https://rule30.computer/#proof?route=counters) | [The two-counter route](../TWO_COUNTER.md) covers [every finite table](../TWO_RAY.md) with an external clock and a physical zero gate. [One base-six scan](../TWO_SIX.md) per instruction suffices in the symbolic model. [Eight physical ticks](../TWO_SIX_CELL.md) give the selected label, both updated registers and a sampled halt bit on one row. [Halving](../TWO_HALVE.md) and [live zero feedback](../TWO_FEEDBACK_FULL.md) have stationary detectors for specific programs. | Let the cells select the next valid register update for arbitrary programs and keep a stationary halt detector silent between instructions. |
 | [4. Recurrent memory and control](https://rule30.computer/#proof?route=memory) | A [signed result](../QUAD_FETCH.md) selects and changes one record. A [feedback loop](../QUAD_SHUTTLE.md) reuses its answer. | Repeat the entire read, compute and write cycle over growing storage while preserving every other record. |
 | [5. Growing word machines](https://rule30.computer/#proof?route=words) | A [single cell](../QUICK_LIBRARY_STEER_SIGNAL.md) signals a genuine turn of the growing register. | Encode a universal program whose data survive each rewrite. Make the turn correspond exactly to halting. |
@@ -520,6 +520,26 @@ sends its output to the next gate automatically, but supplies
 only one of the three inputs this way. The other two still come from
 the prepared row. The missing construction must keep supplying the
 right neighboring values without a predetermined final generation.
+
+The [three-cell strip](https://rule30.computer/#circuits?demo=growth&mode=strip110&t=12)
+uses zero boundary conditions. The [four-cell ring](https://rule30.computer/#circuits?demo=growth&mode=ring110&t=15)
+instead connects the ends. Both return their entire packet on the same
+orbit indefinitely. In the ring, start with `0001`. At tick 15, the
+four physical cells at sites 3 through 6 read `1101`, the code for
+the logical row `1101`. At tick 20, sites 0 through 3 read `1100`,
+the code for `0111`. The rows then alternate forever.
+
+The [capacity argument](../SIMULATION110_CAPACITY.md) explains why
+the same timing cannot handle arbitrary widths with one returned code
+per successor. Rule 110 can erase information that Rule 30 still
+retains. One approach is to leave space for history as the region grows.
+
+The [generated clock break](https://rule30.computer/#circuits?demo=growth&mode=bell110&t=22)
+uses a new ninth cell to distinguish two blank packets. The six-tick
+pattern is local, but its starting site moves. A separate
+[69,936-tick return](../FORWARD_LOOM_BRAID_BELL110_CLOCK.md)
+keeps the clock at site −878. The next step is to let the simulated
+program choose when to break it.
 
 ## What can run repeatedly?
 

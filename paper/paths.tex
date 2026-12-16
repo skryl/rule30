@@ -50,10 +50,68 @@ The middle two outputs agree, so reading only the final queue loses the halt sig
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
 \source{Plan/Pass}{pass\_spec}\quad\source{Plan/Pass}{reach\_iff}\quad\source{Plan/Growth}{Growth.memory}}
 
-\chapter{counters}{ROUTES B AND C \quad / \quad ARITHMETIC}{Two counters or a search for witnesses}
+\chapter{livealarms}{ROUTE A \quad / \quad CYCLIC TAGS}{How much can a fixed clock tell us?}
+A reader that follows the queue can tell when it is empty. Can someone looking at one cell, without knowing the queue's position or even its length, tell the same thing? Three experiments isolate different parts of the problem.
+
+\sectiontitle{The same cell on every input}
+Watch site 2 from tick zero. Two consecutive zeros report a halt. For the program $(\mathtt{00},\mathtt{01})$, this test works on every finite input. Number the original bits from zero. The computation continues forever exactly when the length is even and some odd index holds a one. Such a one blocks a pulse set up in the initial row. The clock then repeats \code{01111011111} forever.
+
+A broader construction runs any cyclic tag program beside a similar alarm. It reports exactly the halting runs on which every word actually appended has length divisible by the number of phases. A rule skipped on a zero does not count. The alarm never fires falsely. The last example below shows what it can miss.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Program & Input & Source outcome & Site 2\\
+\midrule
+$(\mathtt{1111},\mathtt{100},\varepsilon)$ & \code{01} & Empty at command 5 & Reports\\
+$(\mathtt{1111},\mathtt{100},\varepsilon)$ & \code{010} & Writes \code{1111} and keeps going & Silent\\
+$(\mathtt{0},\varepsilon)$ & \code{1} & Writes \code{0}, then empties & Silent\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Here the installer prepares a delayed pulse in parallel with the queue. Its arrival time depends on the width of that field. The moving head never has to send an empty signal back. Watching the moving cells continuously introduces a different trap. In a \notes{COPPER_GUARD_SENTINEL}{guarded encoding}, even a complete empty tape can appear between genuine commands on a run that never halts.
+
+\sectiontitle{A write that controls the answer}
+In a separate eight-phase program, each bit of a word of length $m$ produces a block $d\mathtt{0000000}$. When the generated $d$ reaches the head, it updates a parity bit. An odd number of ones eventually empties the tape. At site $-11$, five consecutive samples spell \code{00100} exactly on the halting runs. In separate tests, reversing any one generated $d$ reverses whether the alarm sounds. The control circuit still submits the final bit at tick $24m+24$.
+
+\sectiontitle{A clock that keeps listening}
+One stationary register runs $(\varepsilon,\varepsilon,\mathtt{011})$ on ten initial tapes. Each step takes 13,263 ticks. On \code{011} it reads \code{0}, \code{1}, \code{1}, writes a fresh \code{011} and reads those bits again forever. Site $-749$ has the same repeating trace for all three continuing inputs. On the other seven, the first missing high comes 1,343 ticks after the first empty step. A fixed 4,096-tick word detects the loss without a clock. The largest tape holds five bits.
+
+\trial{Next experiment}Let an unbounded queue send its first genuine empty signal to a receiver that keeps listening. Prove silence between commands as well as at each command.
+
+\evidence{\notes{COMPASS_QUEUE_FLARE_REEL_FULL}{Every input}\quad
+\notes{FLARE_PARTIAL}{Sound partial alarm}\quad
+\notes{COMPASS_BELL_SEVEN_SOUND_RIVET_OCTAVE}{Change a generated bit}\quad
+\notes{HIDDEN_TILE_HOLLY_SIXTEEN_TAG}{Stationary reread}}
+
+\chapter{rule110}{ROUTE B \quad / \quad SIMULATION}{Can Rule 30 run Rule 110?}
+Matthew Cook proved that Rule 110 can simulate a universal computation on repeating backgrounds. One way to inherit that result would be to encode those runs in Rule 30, preserve the relevant cells for as long as needed and turn the source halt event into a recognizable local signal.
+
+\sectiontitle{Four cells that keep updating}
+Join the two ends of a four-cell row to make a ring. Each cell updates using its two neighbors, including across the join. A packet of 16 Rule 30 cells represents the ring. Every five ticks the entire new packet appears three sites farther west. One repeating western background works for all 16 starts. The eastern cells are free.
+
+\begin{center}\input{rule110-ring.tex}\end{center}
+{\small\color{graytext}Time runs down. Each green group gives the last four physical bits of the packet. Read the group as a code for the ring in the last column. The run starts at \code{0001} and settles into a two-cycle. \growlab{ring110\&word=0001\&t=15}{Inspect the cells in the lab}.\par}
+
+\sectiontitle{Why a wider ring is harder}
+Rule 110 can send many inputs to the same row. At width 20, at least 277 distinct rings become all ones in one step. In Rule 30 the rightmost difference between two finite encodings travels one site east per tick. Some record of the difference survives.
+
+Suppose the input encodings agree outside a common interval. After five ticks the interval containing the last differences has shifted five cells east. If equal successors must return identical packets three cells west, only eight sites remain to distinguish those 277 histories. Eight bits give just 256 possibilities. The same timing and a unique returned code therefore fail at width 20 and above.
+
+\aside{\textbf{Width and duration are separate.} A \growlab{fold2\&t=957}{wider scan} computes two complete generations. The ring repeats forever at fixed width. A larger construction could keep history, vary the timing or exploit the particular inputs used in Cook's construction.}
+
+\trial{Next experiment}Keep producing both neighbors from earlier updates as the active region grows. Prove that the physical alarm follows the source for an unbounded run from a single initialization.
+
+\evidence{\href{https://arxiv.org/abs/0906.3248}{Cook's construction}\quad
+\notes{DOUBLE_RELAY_REEL_FOUR}{Four-cell ring}\quad
+\notes{SIMULATION110_CAPACITY}{Counting histories}\quad
+\source{Simulation110Ring}{Return.five}}
+
+\chapter{counters}{ROUTES C AND D \quad / \quad ARITHMETIC}{Two counters or a search for witnesses}
 A machine can store a whole computation in numbers. Two approaches use the arithmetic in this paper in different ways. The first needs repeated updates to persistent numbers. The second needs an inexhaustible source of new inputs for a finite test.
 
-\sectiontitle{B \quad Build a two-counter machine}
+\sectiontitle{C \quad Build a two-counter machine}
 Take a program counter and two independent natural numbers. One established instruction set, CM2, has the following precise branch convention.
 
 \begin{center}
@@ -72,7 +130,7 @@ A missing instruction halts. The direction of the branch matters for this minima
 \trial{Already available}A \readat{equity}{recurring comparison} chooses which number grows and reads the changed pair. A \readat{walk24}{walk} visits every pair of amounts infinitely often in a prescribed order.
 \trial{Next experiment}Let the difference grow arbitrarily large again after a tie. Add an independent decrement and a zero test for either number.
 
-\sectiontitle{C \quad Search for a solution to an equation}
+\sectiontitle{D \quad Search for a solution to an equation}
 By the Davis--Putnam--Robinson--Matiyasevich theorem, for a suitable fixed integer polynomial $P$, a halting problem can be written as
 \[
   U(x)\text{ halts}\quad\Longleftrightarrow\quad
@@ -86,14 +144,14 @@ The \readat{alarm}{polynomial alarm} checks any supplied tuple. This gives a fam
 \href{https://doi.org/10.2307/2273588}{Jones, \emph{Universal Diophantine Equation}}\\
 \source{Diophantine}{Diophantine.reduction}\quad\source{PolynomialLatch}{ClockLatch.reduction}\quad\notes{POLYNOMIALS}{Quantifiers}}
 
-\chapter{finish}{ROUTES D AND E \quad / \quad THE COMMON GOAL}{What remains to be discovered?}
-The first three routes start with a known model of computation. Two further routes start with the structures that Rule 30 already provides. A complete construction along \emph{one} route would suffice.
+\chapter{finish}{ROUTES E AND F \quad / \quad THE COMMON GOAL}{What remains to be discovered?}
+The first four routes start with a known model of computation. The last two use structures already found in Rule 30. A complete construction along \emph{one} route would suffice.
 
-\sectiontitle{D \quad Program a growing word}
+\sectiontitle{E \quad Program a growing word}
 The \readat{deadline}{hexadecimal alarm} has a uniform deadline. Its right half alone cannot encode universal halting. In a different \readat{triple}{growing word} a gate output affects a later decision even after the controller resets.
 \trial{Next experiment}Preserve the interpretation of the operands through arbitrarily many resets. Make each branch supply the next operation or signal a source halt.
 
-\sectiontitle{E \quad Connect a sender, memory and a return path}
+\sectiontitle{F \quad Connect a sender, memory and a return path}
 A \readat{threegate}{recurring gate} uses its answer and two new physical operands. A \readat{reclaim}{separate scan} reads a released record on its next visit and reuses it.
 \trial{Next experiment}Use a computed address to load an old record, modify it and restore the reader with all remaining data intact. Prove that the next operation can use the changed record at arbitrary depth.
 
