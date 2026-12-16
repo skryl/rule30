@@ -1588,6 +1588,12 @@ import Rule30.HiddenTileHollyFourTagLoop
 import Rule30.ForwardLoomBraidRelayLoop
 import Rule30.ForwardLoomCycleLiveAlarm
 import Rule30.WatchHeadCanalMeterThirteenSplitResult
+import Rule30.FlareLookoutLatch
+import Rule30.CopperGuardTimerEdit
+import Rule30.MovingReelRailRange
+import Rule30.CouplerDartStrip
+import Rule30.QueueVetoStrideResult
+import Rule30.CopperAtlasResult
 import Rule30.ForwardLoomHarvestFamily
 import Rule30.CanalClimbTight
 import Rule30.WatchHeadCanalMeterThirteenSplitLineResult

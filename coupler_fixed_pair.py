@@ -14,6 +14,13 @@ from watch_head_canal import PACKET
 PAIRS = tuple(product((0, 1), repeat=2))
 
 
+def sites(gap, remaining):
+    """Number of changed cells at the lower operand, including the pin."""
+    if gap < 1 or remaining < 0:
+        raise ValueError("expected a positive gap and a nonnegative time")
+    return 1 if remaining % 2 == 0 else (2 if gap % 2 else 3)
+
+
 def replay(gap, tail="", setup=2, backend="auto"):
     """Require exact quiet or first canonical report, and test both pin pairs."""
     seen = {}
@@ -48,8 +55,11 @@ def replay(gap, tail="", setup=2, backend="auto"):
     for bit in (0, 1):
         if seen[0, bit][0] ^ seen[1, bit][0] != 1 << (high-begin):
             raise AssertionError("enable changes more than its own cell")
-        if seen[bit, 0][-1] ^ seen[bit, 1][-1] != 1 << (low+travel-begin):
-            raise AssertionError("second pin changes more than its own cell")
+        for t in range(travel+1):
+            size = sites(gap, travel-t)
+            wanted = ((1 << size)-1) << (low+t+1-size-begin)
+            if seen[bit, 0][t] ^ seen[bit, 1][t] != wanted:
+                raise AssertionError(("wrong lower strip", gap, bit, t, size))
     for y00, y01, y10, y11 in zip(*(seen[p] for p in PAIRS)):
         depend_a = (y00 ^ y10) | (y01 ^ y11)
         depend_b = (y00 ^ y01) | (y10 ^ y11)

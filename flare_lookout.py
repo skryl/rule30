@@ -52,9 +52,11 @@ def choose(state, operands):
     return not (u and operands & 6)
 
 
-def masks(active):
-    """Reachable 11-bit band masks including every possible eastern boundary bit."""
-    words = {12+(s << 4)+(d << 8) for s in STATES for d in range(8)
+def masks(active, width=11):
+    """Propagate both possible extensions at every tick."""
+    if not 11 <= width <= 13:
+        raise ValueError("use a band of 11 to 13 bits")
+    words = {12+(s << 4)+(d << 8) for s in STATES for d in range(1 << (width-8))
              if choose(s, d) == active}
     out = []
     for t in range(12):
@@ -63,7 +65,7 @@ def masks(active):
         if not left and any((w & 1) != int(bit(141+39*t)) for w in words):
             raise AssertionError("unprotected exterior")
         if t < 11:
-            words = {(((w << 1) | left) ^ (w | (w >> 1) | (b << 10))) & 2047
+            words = {(((w << 1) | left) ^ (w | (w >> 1) | (b << (width-1)))) & ((1 << width)-1)
                      for w in words for b in (0, 1)}
     if any(bool(w & 16) != active for w in words):
         raise AssertionError("ambiguous gate output")
@@ -89,6 +91,31 @@ def diagnostic(word, rounds, backend="auto", right="0"):
     if (pair is not None and pair < hit+215) or (signal is not None and signal < hit+216):
         raise AssertionError("report not suppressed")
     return contact, pair, signal
+
+
+def direct(word, ticks, backend="auto", right="0"):
+    """First completed 1001 at 108, searching every start from zero."""
+    row = board(word, right)
+    _, bits = sample(row, [(t, 108, 1) for t in range(ticks+1)], backend)
+    start = "".join(bits).find("1001")
+    return None if start < 0 else start+3
+
+
+def motion():
+    """Count all partial seeds giving an unchanged prefix one round later."""
+    def same(v):
+        center = (v >> 11) & 1
+        for _ in range(11):
+            v ^= v >> 1 | v >> 2
+        return v & 1 == center
+
+    west = sum(int(bit(i+38)) << (i-96) for i in range(96, 107))
+    paths = [west | (s << 11) | (j << 15) for s in STATES for j in range(128)]
+    lengths = []
+    for _ in range(39):
+        paths = [v >> 1 for u in paths for v in (u, u | (1 << 22)) if same(v)]
+        lengths.append(len(paths))
+    return lengths
 
 
 if __name__ == "__main__":

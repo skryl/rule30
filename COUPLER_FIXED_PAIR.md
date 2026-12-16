@@ -55,6 +55,43 @@ is long enough to report after exhaustion. The origin sees its first
 [simulation](Rule30/CouplerDartSimulation.lean) includes the actual
 command parse and move test at every live step.
 
+## The lower signal stays within three cells
+
+There is a stronger result on the entire interval from T to C.
+Hold a fixed and compare both b values. The physical rows differ
+in one contiguous block ending at the moving lower pin. Its size
+is independent of the total distance.
+
+| Ticks until contact | Odd gap | Even gap |
+| --- | --- | --- |
+| Even, including zero | 1 | 1 |
+| Odd | 2 | 3 |
+
+The [exact mask](Rule30/CouplerDartStrip.lean) gives a simpler way
+to specify all four rows at T. Begin with the 00 row. Toggle one
+fixed cell for a and one to three fixed cells for b. The complete
+row agrees with the original construction. This uniform four-cell
+bound applies at T. Rewinding to time zero can spread the changes.
+
+To see how the bit moves, write p = !b. These short strings end
+at the lower pin, in order of increasing site. On alternate
+ticks the strings change as follows.
+
+| Gap | Even ticks remaining | Odd ticks remaining |
+| --- | --- | --- |
+| Odd and at least three | `0 1 p` | `1 b p` |
+| Even | `0 1 0 p` | `1 b p p` |
+
+The [local rule](Rule30/CouplerDartRibbon.lean) moves these strings
+east one cell per tick whenever the next two cells are low. The
+leading two cells always have OR equal to one, so changing p has
+no effect on any cell farther west. With a blank eastern half-line
+the [same motion continues forever](Rule30/CouplerDartDrift.lean),
+on arbitrary common western data. For the actual generated pair
+the [reverse argument](Rule30/CouplerDartShield.lean) starts from
+the gate prefix at C and proves this form all the way back to T.
+An adjacent pair is already at contact.
+
 ## Scope and checks
 
 The encoder still targets K = 92 + 14n and uses one of two source
@@ -62,9 +99,9 @@ strides to synchronize T. General cyclic tag systems need a sender
 that can wait for an unknown event while the queue keeps running.
 This construction demonstrates one prepared opportunity.
 
-Build the certificate with `lake build Rule30.CouplerDartResult`.
-[Small-rank replays](coupler_fixed_pair.py) check the two whole-row
-differences, the independent cones, the NAND site, the packet and
+Build the certificate with `lake build Rule30.CouplerDartStrip`.
+[Small-rank replays](coupler_fixed_pair.py) check the exact changed cells
+at every flight tick, the independent cones, the NAND site, the packet and
 the quiet lock on shortened installations. At rank index 9 the
 enabled lane has gap eight and both disabled rows have gap three.
 These small cases exercise the interface separately from the

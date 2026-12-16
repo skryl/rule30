@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from coupler_fixed_pair import geometry, replay
+from coupler_fixed_pair import geometry, replay, sites
 from coupler_rank import changed
 
 
@@ -32,7 +32,16 @@ class TestFixedPair(TestCase):
             _, contact, wire, _ = replay(gap, "1011010001"*4, 1)
             self.assertEqual(wire, contact+2)
 
+    def test_moving_strip(self):
+        for gap in (1, 2, 3, 4, 5, 6, 7, 12, 13, 22, 23, 24, 25):
+            h = max(0, (gap-2)//2)
+            self.assertEqual(sites(gap, h),
+                             1 if gap == 1 or gap % 4 >= 2 else 3-gap % 2)
+            replay(gap, "01011011011", 0)
+
     def test_invalid(self):
+        with self.assertRaises(ValueError):
+            sites(11, -1)
         with self.assertRaises(ValueError):
             geometry(-1)
         with self.assertRaises(ValueError):
