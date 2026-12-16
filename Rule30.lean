@@ -2139,6 +2139,12 @@ import Rule30.TagEightMachine
 import Rule30.ForwardLoomBobbinCircuit
 import Rule30.ForwardLoomBobbinChainVeto
 import Rule30.ForwardLoomBobbinCircuitOrder
+import Rule30.TrackFrontSignalVeto
+import Rule30.MovingReelClaspInjective
+import Rule30.CopperGuardFarRange
+import Rule30.CopperOctaveResult
+import Rule30.QueueDialSparkResult
+import Rule30.CouplerCellResult
 import Rule30.ForwardLoomBobbinSocket
 import Rule30.FlareBobbinSingleResult
 import Rule30.HiddenTileHollyApexSextetPeriod
