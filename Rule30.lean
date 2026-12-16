@@ -2053,3 +2053,8 @@ import Rule30.TrackOriginMeter
 import Rule30.TrackSyncResult
 import Rule30.TrackChimeGate
 import Rule30.FlareTrackCoincideStrideFamily
+import Rule30.ForwardLoomB75StrikeAlarm
+import Rule30.TrackStampResult
+import Rule30.ForwardLoomBobbinDuetSource
+import Rule30.TrackChimeSupply
+import Rule30.TrackBeaconContact
