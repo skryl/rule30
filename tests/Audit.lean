@@ -10520,6 +10520,104 @@ audit_batch {
 #print axioms DoubleRelay.Bobbin.Track.Latch.Order.literal_sound
 #print axioms DoubleRelay.Bobbin.Track.Latch.Order.literal_cadence
 }
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.decode
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.translate
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.upper
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.retained
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.taps
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.contact
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.same
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.command
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.spans
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.preserved
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.odd
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.antipode
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.marker
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.response
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.report
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.sees
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.causal
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.fill_same
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.jump_same
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.received
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.raw
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.verdict
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.earlier
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.bound
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.injective
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.reaches
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.congruence
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.unique
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.installed
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.boundary
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.flip_cell
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.same_visit
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.family
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Station.script
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.exact34
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.window
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.cheap
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.contains
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.following
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.outside
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.middle
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.measured
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.affine
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.sound
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.fires
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.Span.lower
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.covers
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.steady
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.detects
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.fixed
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.script
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.literal
+#print axioms DoubleRelay.Bobbin.Track.Latch.Order.Miss.separate
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Relay.report
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Relay.identical
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Relay.face
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Clash.retry
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Clash.west
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.round
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.minimum
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.aligned
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.exact
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.detects
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.windows
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.Read.spans
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.Read.aligned
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.Read.exact
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.Read.detects
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.Read.windows
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.Origin.transfer
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.Origin.detects
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.Origin.windows
+#print axioms DoubleRelay.Bobbin.Track.Latch.Jitter.Origin.raw
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Leak.prediction
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Leak.same_phase
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Leak.current
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Leak.preload
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Leak.spare
+#print axioms DoubleRelay.Bobbin.Track.Quiet.Leak.appointment
+#print axioms DoubleRelay.Bobbin.Track.Latch.Port.dates
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Retry.West.Column.universal
+#print axioms DoubleRelay.Bobbin.Track.Retry.West.Column.causal
+#print axioms DoubleRelay.Bobbin.Track.Retry.West.Column.local_read
+#print axioms DoubleRelay.Bobbin.Track.Retry.West.Column.sharp
+#print axioms DoubleRelay.Bobbin.Track.Retry.West.Column.observe
+#print axioms DoubleRelay.Bobbin.Track.Retry.West.Column.one
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

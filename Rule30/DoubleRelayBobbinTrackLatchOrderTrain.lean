@@ -65,9 +65,8 @@ theorem sample20 (P : Word) :
   change 2^41≤1+2^(3*8)*Queue.body [false,false,false,false,false,false,true,false,false,false,false,false] ∧ _
   exact ⟨by decide,rfl⟩
 
-theorem size34 (P : Word) :
-    2^41≤factor (iterateSource CTS.next (seed P) 34) ∧
-      factor (iterateSource CTS.next (seed P) 34)<2^42 ∧
+theorem exact34 (P : Word) :
+    factor (iterateSource CTS.next (seed P) 34)=2513169809409 ∧
       factor (CTS.next (iterateSource CTS.next (seed P) 34))=3 := by
   have e := Weave.middleAt (machine P).compile (true,[false])
   rw [show 8*(true,[false]).2.length=8 by rfl] at e
@@ -80,12 +79,19 @@ theorem size34 (P : Word) :
     apply Fin.ext
     change ((((((4+1)%8+1)%8+1)%8+1)%8+1)%8+1)%8=2
     decide
-  change 2^41≤factor (iterateSource CTS.next x 6) ∧
-    factor (iterateSource CTS.next x 6)<2^42 ∧ factor (CTS.next (iterateSource CTS.next x 6))=3
+  change factor (iterateSource CTS.next x 6)=2513169809409 ∧
+    factor (CTS.next (iterateSource CTS.next x 6))=3
   rw [f]
   let z := 1+2^(3*6)*Queue.body [true,false,false,false,false,false,false,false]
-  change 2^41≤z ∧ z<2^42 ∧ _
-  exact ⟨by unfold z;decide,by unfold z;decide,rfl⟩
+  change z=2513169809409 ∧ _
+  exact ⟨by unfold z;decide,rfl⟩
+
+theorem size34 (P : Word) :
+    2^41≤factor (iterateSource CTS.next (seed P) 34) ∧
+      factor (iterateSource CTS.next (seed P) 34)<2^42 ∧
+      factor (CTS.next (iterateSource CTS.next (seed P) 34))=3 := by
+  obtain ⟨f,g⟩ := exact34 P
+  exact ⟨by omega,by omega,g⟩
 
 theorem size (P : Word) (k : Nat) (l : k=0 ∨ k=10 ∨ k=20 ∨ k=34) :
     2^41≤factor (iterateSource CTS.next (seed P) k) ∧
