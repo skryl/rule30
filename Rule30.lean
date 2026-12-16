@@ -2254,3 +2254,8 @@ import Rule30.FlarePinVeto
 import Rule30.PentaContactDate
 import Rule30.PentaContactMark
 import Rule30.TrackChimePulseResult
+import Rule30.PentaChorusDates
+import Rule30.WatchHeadCanalSoloLimitFourResult
+import Rule30.TrackChimeShortCause
+import Rule30.TrackChimeShortResult
+import Rule30.TrackChimeVaneLink
