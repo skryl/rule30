@@ -1903,6 +1903,11 @@ import Rule30.CopperDamaskResult
 import Rule30.CompassBellApertureSevenSoundPortRivetLedgerRelease
 import Rule30.WatchHeadCanalTwinNorDialResult
 import Rule30.WatchHeadCanalTwinNorTimingResult
+import Rule30.TrackWestCounter
+import Rule30.CopperGuardSuffixResult
+import Rule30.QueueVetoFuseTrackCode
+import Rule30.CouplerSurgeArmed
+import Rule30.QueueDialQuotaResult
 import Rule30.CompassQueueFlareReelTwinPressResult
 import Rule30.CompassSirenRetryResult
 import Rule30.ForwardLoomBraidBell110EastFirst
