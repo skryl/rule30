@@ -2391,6 +2391,14 @@ import Rule30.WatchHeadCanalSoloLockResult
 import Rule30.FlareBeamCases
 import Rule30.ForwardLoomBobbinWindRun
 import Rule30.TrackChimeCycleDetect
+import Rule30.QueueVetoDistinctResult
+import Rule30.QueueDialDuskResult
+import Rule30.CopperGuardOctaveLayout
+import Rule30.CopperGuardOctaveSharp
+import Rule30.CopperRondoResult
+import Rule30.MovingReelMarchTripleGate
+import Rule30.CouplerFluteVeto
+import Rule30.MarchSwitchExterior
 import Rule30.WatchHeadCanalSoloArmedResult
 import Rule30.TrackBoundarySupply
 import Rule30.ForwardLoomB75HarborAlarm
