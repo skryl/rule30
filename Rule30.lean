@@ -446,6 +446,12 @@ import Rule30.CanalBallotRepairClock
 import Rule30.CompassQueueFlareDriftGridResume
 import Rule30.TagRelaySixteenAlarm
 import Rule30.TagRelaySixteenColumn
+import Rule30.DoubleRelayReelResultRun
+import Rule30.CompassGrowthCounterRacePairTagShiftEchoCode
+import Rule30.CanalBallotJunctionSeriesClock
+import Rule30.DoubleTapePentRadixShiftCompare
+import Rule30.CyclicScanShuttlePatch
+import Rule30.CompassQueueFlareDriftCrossTrack
 -- End noncyclic research
 
 import Rule30.Cascade

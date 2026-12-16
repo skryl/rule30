@@ -6904,6 +6904,103 @@ audit_batch {
 #print axioms TagRelay.Sixteen.temporal
 #print axioms TagRelay.Sixteen.sharp
 }
+
+audit_batch {
+#print axioms DoubleRelay.Reel.Handoff.sweep
+#print axioms DoubleRelay.Reel.Handoff.trialRun
+#print axioms DoubleRelay.Reel.Handoff.inputOnly
+#print axioms DoubleRelay.Reel.Handoff.repeats
+#print axioms DoubleRelay.Reel.Handoff.bounded
+#print axioms DoubleRelay.Reel.Handoff.Result.answerAt
+#print axioms DoubleRelay.Reel.Handoff.Result.sweep
+#print axioms DoubleRelay.Reel.Handoff.Result.only
+#print axioms DoubleRelay.Reel.Handoff.Result.edited
+#print axioms DoubleRelay.Reel.Handoff.Result.right
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Parse.every_message
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Parse.exact_alarm
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Parse.same_shape
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.written
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.rewritten
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.returned
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.all_ticks
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.commands
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Cut.chain
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Cut.first_leg
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Cut.second_leg
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.logic
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.Sense.logic
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.Seed.controls
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.Seed.display
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.Seed.repair
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.Seed.readyAgain
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.Seed.cause
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.simulation
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.receiver
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.acknowledgment
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.Seed.stop
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.Seed.ongoing
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.serial
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Junction.intervention
+}
+
+audit_batch {
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.domain
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Visit.raw
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Installed.carry
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Carry.next
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Installed.inputs
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Installed.intervene
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Installed.edits
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Four.next
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Four.exactReport
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Schedule.secondLowV
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Compare.placement
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Shift.Compare.experiment
+}
+
+audit_batch {
+#print axioms CyclicScan.Shuttle.Port.next
+#print axioms CyclicScan.Shuttle.again
+#print axioms CyclicScan.Shuttle.Live.rails
+#print axioms CyclicScan.Shuttle.continuous
+#print axioms CyclicScan.Shuttle.resume
+#print axioms CyclicScan.Shuttle.Periodic.west
+#print axioms CyclicScan.Shuttle.Dual.returns
+#print axioms CyclicScan.Shuttle.Dual.assign
+#print axioms CyclicScan.Shuttle.Queue.triple
+#print axioms CyclicScan.Shuttle.Queue.full
+#print axioms CyclicScan.Shuttle.Queue.active
+#print axioms CyclicScan.Shuttle.Queue.every
+#print axioms CyclicScan.Shuttle.Queue.western
+#print axioms CyclicScan.Shuttle.Queue.exposed
+#print axioms CyclicScan.Shuttle.Queue.switched
+#print axioms CyclicScan.Shuttle.Queue.delayed
+#print axioms CyclicScan.Shuttle.Queue.limited
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Pass.thenPass
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.firstPass
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.secondPass
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.gathered
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.firstEmpty
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.productive
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.classification
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.extract
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.wired
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.literals
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.extent
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.fixed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.response
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.causal
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.aligned
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.intrinsic
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.raw
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.contacts
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
