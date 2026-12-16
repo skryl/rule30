@@ -1,0 +1,142 @@
+# A predetermined one-cell path for the eight-rule compilers
+
+For **each fixed cyclic tag table** there is a computable path independent
+of the input. On one ordinary Rule 30 evolution, sample one bit every
+\(P\) ticks at the prescribed site. Keep one Boolean and the strobe number
+modulo three. The monitor reports arbitrarily late on every halting input
+and never on any nonhalting input. This includes both full eight-rule CM2
+compilers. The program, initial counters and instructions are all in the
+initial patch. Both tails are blank. There are no edits or restarts.
+
+The Lean statements are
+[Serial.cm2 and Serial.twinCM](Rule30/TrackPairReadSerial.lean).
+For the general cyclic tag statement see `Serial.resultAt`.
+The clock never reads the queue, looks for a command boundary, requests
+a tap calibration, stores a previous row, or consults a previous sample to
+choose a site. It schedules trials of **all** finite strings. It can jump
+between distant sites. This remains a moving, externally addressed
+observation under the fixed-site criterion in issue 9. The one-bit bound
+applies to the monitor, with the absolute clock and site function supplied.
+
+## An exact two-photograph test
+
+Write \(B([])=0\), \(B(b::w)=4+2b+8B(w)\), taking the earliest symbol as
+the low octal digit. The initial row is the moving stream at phase
+\(1+B(w)\). A strobe advances one phase. At a putative opening of level
+\(j\), compare the rows after \(3·2^j\) and \(7·2^j\) strobes. The rows use
+coordinates relative to the right-moving frame. Compare offsets
+\(-3,-4,\ldots,-2-8P·2^j\), keeping the first nonzero pair.
+Genuine openings give `11` for a one, `01` for a zero and `10` for empty.
+
+The key statement covers **every** starting phase \(s\), even between
+commands. [TrackPairRead.arbitrary](Rule30/TrackPairReadOff.lean) proves
+
+\[
+   \mathrm{pair}=10 \quad\Longleftrightarrow\quad
+   s=2^j(8m+1) \text{ for some natural } m .
+\]
+
+The rightmost difference of the two photos is the level \(j+2\) tap.
+A first `10` must be there. Everything strictly between it and the source
+is blank, which characterizes divisibility of the first photo's phase
+by \(2^{j+2}\). The high at that tap specifies an odd quotient.
+This also proves the reverse implication. The reader never computes
+the tap's position.
+
+## Removing the command-time assumption
+
+For a string \(h\) of proposed deleted symbols, let \(v\) be the
+concatenation of the appendants produced by the ones in \(h\), using
+every symbol to advance the phase. Computing \(v\) requires a fixed table
+and one pass over \(h\). The actual initial word \(w\) is unavailable to
+this computation. Put \(N=|h|\), \(H=8^N\). Skip an oversized output
+\(|v|>N\). Otherwise use \(M=N-|v|\) and schedule the two photos at
+\(P(D+3H)\) and \(P(D+7H)\), where
+
+\[
+   D=H-1-B(h)+8^M B(v).
+\]
+
+The all-phase test gives `10` precisely when
+\(B(w)+8^M B(v)=B(h)+8Hk\) for some natural \(k\). The first \(M\)
+digits force the same prefix in \(w\) and \(h\). On the remaining suffix,
+overlap of two nonempty words is impossible. Their low digits sum to
+8, 10 or 12 modulo 16, while a single code starts with 4 or 6 modulo
+16. Every suffix code is even. The long-input case is covered as well.
+The bounds on the remaining codes force \(k=0\). Thus
+
+\[
+   \mathrm{trial}(h) \quad\Longleftrightarrow\quad h=w\,v.
+\]
+
+See [align](Rule30/TrackPairReadAlgebra.lean) and
+[verified](Rule30/TrackPairReadTrial.lean). Stripping the first symbol
+turns this equation into the same equation on the successor queue.
+Every real halting history solves it. Conversely every solution reaches
+the empty queue by step \(N\), possibly earlier because the equation
+can have an extra suffix after an early halt. The shortest successful
+trial gives exactly the first halting step. The theorem `bound` has
+both directions for every finite bound.
+
+## One bit per strobe
+
+Every word \(z\) names a trial by deleting its leading zeros and the first
+one. Thus every proposal is repeated arbitrarily late. Mark \(z\) as a
+low-bit-first binary number with a high terminator. For pair position
+\(i\), starting at zero, allocate the slot
+
+\[
+ e=16(P+1)8^{|z|}\mathrm{mark}(z)+i,\qquad L=4^e .
+\]
+
+The slots for each label are disjoint and consecutive. At a strobe number
+\(u\) in a slot, \(e=\lfloor\log_2\lfloor u/3\rfloor/2\rfloor\).
+[Serial.valid](Rule30/TrackPairReadSlots.lean) recovers the label
+arithmetically. For \(i=0\), send a marker by reading the always-high
+source at strobe \(3L\). Read the second photograph before the first,
+at the following strobe numbers.
+
+| Event | Original date \(d\) in strobes | Replayed date \(u\) | \(u\bmod 3\) |
+|---|---|---|---|
+| Marker | — | \(3L\) in the first slot | 0 |
+| B | \(D+7H\) | \(d+(7-d\bmod 3)L\) | 1 |
+| A | \(D+3H\) | \(d+(11-d\bmod 3)L\) | 2 |
+
+At either data date use site \(Pu-3-i\). The moving stream repeats on
+that ray under these shifts, by [Serial.same](Rule30/TrackPairReadPosition.lean).
+Choose a ray strictly ahead of the rightmost one at all other strobes.
+`Serial.high` classifies every possible high. No genuine launch dates
+or external marker pulses are provided. No simultaneous observations
+are needed.
+
+On a high, report if the previous high had residue 0 and the current
+one has residue 2. Then store whether the current residue is 0. Zeros
+leave the register alone. The first high after a marker is of type A
+exactly for a winning `10`. Reading B first rejects `11` ties.
+[process and recover](Rule30/TrackPairReadReport.lean) exclude
+cross-trial matches and give both implications at every cutoff.
+
+## Cost and checks
+
+The address can be expensive. Already the first scheduled marker is
+at strobe \(3·4^{16(P+1)}\). A bounded record of silence proves nothing.
+The direct decoder processes a proposed word of length \(O(\log\log u)\)
+for a fixed table. The experimental arithmetic decoder in
+[track_pair_read_clock.py](track_pair_read_clock.py) uses a constant
+number of operations **for a fixed table** under a word model counting
+products, quotients, shifts, bit length and Boolean operations on
+clock-sized integers as unit cost. Python has growing bit cost.
+This optimization is tested separately from the Lean proof of the path.
+
+Run from the repository root with the normal Lean dependencies available.
+
+```sh
+lake build Rule30.TrackPairReadSerial
+make orbit_fast
+python -m unittest tests.test_track_pair_read tests.test_track_pair_read_serial -v
+```
+
+The raw tests use the original finite photograph dates. An explicit
+periodicity theorem justifies the later reads. Direct tests of the address
+function include the large absolute dates and nearby inactive strobes.
+The experiments do not evolve Rule 30 through the full serial calendar.
