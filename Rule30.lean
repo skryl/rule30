@@ -1513,3 +1513,6 @@ import Rule30.HiddenTileHollyNineAtlas
 import Rule30.ForwardLoomCarouselFeedback
 import Rule30.HiddenTileHollyNineSevenRead
 import Rule30.ForwardLoomBraidChain110Reuse
+import Rule30.CompassQueueFlareAnchorResult
+import Rule30.HiddenTileHollyNineSevenBreak
+import Rule30.ForwardLoomBraidTwin110Feed

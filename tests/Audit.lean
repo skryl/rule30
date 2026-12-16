@@ -61818,3 +61818,116 @@ audit_batch {
 #print axioms ForwardLoom.Braid.Chain110.alternate
 #print axioms ForwardLoom.Braid.Chain110.retained
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.Ready.lap
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.Ready.west
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.Ready.mask
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.Ready.bits
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.onestep
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.transfer
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.identity
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.rewrite
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.repair
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.fixed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.encoded
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.installed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.independent
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.literal
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.autonomous
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.front
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.back
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.packet
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.visible
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.clocked
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.synced
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.verified
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.loop
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.runs
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.transition
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.rhythm
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.memory
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.continued_read
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.alarm
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.quiet
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.first
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.generated
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.reusable
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.west_gate
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.regular
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.Hit.first
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.Silent.absent
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.Ready.silent
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.zero
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.one
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.signal
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.intrinsic
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.sent
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.received
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.leading
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.continued
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.regular_step
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.hidden
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.reset
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Anchor.table
+}
+
+audit_batch {
+#print axioms HiddenTile.Holly.Home.Nine.Seven.moved
+#print axioms HiddenTile.Holly.Home.Nine.Seven.rebased
+#print axioms HiddenTile.Holly.Home.Nine.Seven.commonTrace
+#print axioms HiddenTile.Holly.Home.Nine.Seven.commonDetector
+#print axioms HiddenTile.Holly.Home.Nine.Seven.single
+#print axioms HiddenTile.Holly.Home.Nine.Seven.deck
+#print axioms HiddenTile.Holly.Home.Nine.Seven.labelLap
+#print axioms HiddenTile.Holly.Home.Nine.Seven.Loaded.lap
+#print axioms HiddenTile.Holly.Home.Nine.Seven.Loaded.head
+#print axioms HiddenTile.Holly.Home.Nine.Seven.Loaded.context
+#print axioms HiddenTile.Holly.Home.Nine.Seven.Loaded.branches
+#print axioms HiddenTile.Holly.Home.Nine.Seven.live
+#print axioms HiddenTile.Holly.Home.Nine.Seven.broken
+#print axioms HiddenTile.Holly.Home.Nine.Seven.control.ready
+#print axioms HiddenTile.Holly.Home.Nine.Seven.Loaded.effect
+#print axioms HiddenTile.Holly.Home.Nine.Seven.Loaded.vertical
+#print axioms HiddenTile.Holly.Home.Nine.Seven.Loaded.spatial
+}
+
+audit_batch {
+#print axioms ForwardLoom.Braid.Twin110.safeMix
+#print axioms ForwardLoom.Braid.Twin110.mixTable
+#print axioms ForwardLoom.Braid.Twin110.middleTable
+#print axioms ForwardLoom.Braid.Twin110.guarded
+#print axioms ForwardLoom.Braid.Twin110.safeLast
+#print axioms ForwardLoom.Braid.Twin110.lastTable
+#print axioms ForwardLoom.Braid.Twin110.Holds.read
+#print axioms ForwardLoom.Braid.Twin110.Holds.set
+#print axioms ForwardLoom.Braid.Twin110.short
+#print axioms ForwardLoom.Braid.Twin110.admit
+#print axioms ForwardLoom.Braid.Twin110.lastWest
+#print axioms ForwardLoom.Braid.Twin110.finish
+#print axioms ForwardLoom.Braid.Twin110.editAt
+#print axioms ForwardLoom.Braid.Twin110.combine
+#print axioms ForwardLoom.Braid.Twin110.substitute
+#print axioms ForwardLoom.Braid.Twin110.ordinary
+#print axioms ForwardLoom.Braid.Twin110.cells
+#print axioms ForwardLoom.Braid.Twin110.Cmd.go
+#print axioms ForwardLoom.Braid.Twin110.Cmd.retain
+#print axioms ForwardLoom.Braid.Twin110.Program.stable
+#print axioms ForwardLoom.Braid.Twin110.Program.installed
+#print axioms ForwardLoom.Braid.Twin110.Program.again
+#print axioms ForwardLoom.Braid.Twin110.Program.follow
+#print axioms ForwardLoom.Braid.Twin110.Program.runAll
+#print axioms ForwardLoom.Braid.Twin110.Program.observe
+#print axioms ForwardLoom.Braid.Twin110.Program.increase
+#print axioms ForwardLoom.Braid.Twin110.Program.finite
+#print axioms ForwardLoom.Braid.Twin110.Program.Periodic.same
+#print axioms ForwardLoom.Braid.Twin110.Program.Periodic.returned
+#print axioms ForwardLoom.Braid.Twin110.Program.Periodic.west
+#print axioms ForwardLoom.Braid.Twin110.Program.replaced
+#print axioms ForwardLoom.Braid.Twin110.Program.ruleAt
+#print axioms ForwardLoom.Braid.Twin110.three
+#print axioms ForwardLoom.Braid.Twin110.delayed
+#print axioms ForwardLoom.Braid.Twin110.prefixRun
+#print axioms ForwardLoom.Braid.Twin110.twoNands
+#print axioms ForwardLoom.Braid.Twin110.causalCases
+}
