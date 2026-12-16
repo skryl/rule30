@@ -1645,3 +1645,9 @@ import Rule30.CompassQueueFlareReelLatchBridge
 import Rule30.WatchHeadCanalTwinNorWriteResult
 import Rule30.WatchHeadCanalTwinNorFIFOResult
 import Rule30.FlareFirstRange
+import Rule30.ForwardLoomBeamSweep
+import Rule30.ForwardLoomBeamTap
+import Rule30.HiddenTileHollySixteenTenTagQuadClock
+import Rule30.ForwardLoomBraidBell110SwitchPin
+import Rule30.CompassQueueFlareReelTwinResult
+import Rule30.CompassBellApertureSevenSoundPortRivetLedgerRelease
