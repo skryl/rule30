@@ -1439,6 +1439,10 @@ import Rule30.CouplerVerticalNand
 import Rule30.HiddenTileHollyHubExample
 import Rule30.ForwardLoomSeamResult
 import Rule30.QuickStopTripwirePulseNatural
+import Rule30.FlareDockUnique
+import Rule30.QueueDialBranchResult
+import Rule30.MovingReelEcho
+import Rule30.CouplerNand
 import Rule30.WatchHeadCanalBetweenWest
 import Rule30.HiddenTileHollyHubLimit
 import Rule30.HiddenTileHollyBridgeFixedPulse
