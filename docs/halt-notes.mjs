@@ -10,7 +10,7 @@ import * as canals from "./halt-canal-notes.mjs";
 import * as registers from "./halt-register-notes.mjs";
 import * as live from "./halt-live-notes.mjs";
 import {titles,notes,steps,results} from "./halt-line-notes.mjs";
-export const haltRevision="30a8eefbdecddb342b7fbc4f4b71465f82e63842";
+export const haltRevision="7e3b2f4f3eab010ff4b10aa04be11d0860debcfa";
 
 export const haltTitles={
   ...retry.titles, ...autonomous.titles, ...oscillators.titles, ...feedback.titles, ...reading.titles, ...trials.titles, ...receivers.titles, ...contacts.titles, ...canals.titles, ...registers.titles, ...live.titles, ...titles,
@@ -131,6 +131,7 @@ export function haltTimeline(s,link){
 
 const run=(mode,t,word="")=>"circuits?demo=growth&mode="+mode+"&t="+t+(word?"&word="+encodeURIComponent(word):"");
 export const haltResults=[
+  ...autonomous.results(haltRevision,run),
   ["Four readings of one fixed cell",[
     ["Two changes identify the phase","Only one pair of variable moments can be 793 ticks apart on the Choral column. The comparison needs no turn counter.",["CompassBellCrestTempoFieldCarryPing","Ping.synced",haltRevision,70],"circuits?demo=ping&word=1&t=755333"],
     ["Four readings identify the start of a marked run","Two older highs and two recent lows report the first in each consecutive group of marks. Prepending one high works for any Chime operand word.",["CompassBellCrestTempoFieldCarryPingOnset","Ping.general",haltRevision,38],"circuits?demo=ping&word=0&t=755333"],
@@ -162,7 +163,7 @@ export const haltResults=[
     ["One pair of periodic exteriors for Peal","A length-independent choice of tails preserves the first oscillator break for any input and the entire quiet trace on zero words.",["CompassBellCrestTempoFieldCarryPealEncoding","Peal.encoded",haltRevision,88]],
     ["A later clock break on Choral","Site −7834 first loses its period 101 ticks after the joint high at −8580. An earlier signal in the circuit explains the timing. The mark is too far away to cause that first break.",["CompassBellCrestTempoFieldCarryChoralTests","Choral.dates",haltRevision,52]],
   ]],
-  ...retry.results(haltRevision,run), ...autonomous.results(haltRevision,run), ...oscillators.results(haltRevision,run), ...feedback.results(haltRevision,run), ...reading.results(haltRevision,run), ...trials.results(haltRevision,run), ...receivers.results(haltRevision,run), ...contacts.results(haltRevision,run), ...canals.results(haltRevision,run), ...registers.results(haltRevision,run), ...live.results(haltRevision,run), ...results(haltRevision,run),
+  ...retry.results(haltRevision,run), ...oscillators.results(haltRevision,run), ...feedback.results(haltRevision,run), ...reading.results(haltRevision,run), ...trials.results(haltRevision,run), ...receivers.results(haltRevision,run), ...contacts.results(haltRevision,run), ...canals.results(haltRevision,run), ...registers.results(haltRevision,run), ...live.results(haltRevision,run), ...results(haltRevision,run),
   ["How late can the first report be?",[
     ["A pair of independent source letters","One stationary test recognizes a generated one after either of two original letters caused a write, even when the source positions are arbitrarily far apart.",["WatchHeadTwinVerdict","Twin.truth",haltRevision,93],run("qtwin",11250)],
     ["One changed write suppresses each positive","At the end of the prepared prefix change only the first new one. On all three positive inputs the nine-cell alarm stays silent forever.",["WatchHeadTwinVerdict","Twin.transmitted",haltRevision,100],run("qtwin",1560)],

@@ -102,6 +102,16 @@ entry("Early copy","vote",66977,[1188],
   "A second occurrence of the result at a different cell before the vulnerable write.",
   "Site 1188 gives zero for the first inversion. It is already visible ten ticks before the write at 1184.",
   "HIDDEN_TILE_HOLLY_VOTE","prediction early output tap corrected error noise");
+entry("Scan contact","scanmeter",14510,[141153],
+  "A bit produced by a queue scan that chooses between sending a packet and keeping the clock running.",
+  "On input 01 the scan supplies zero. Try 11 in Circuits. The western program stays exactly the same and the contact is now high.",
+  "CYCLIC_SCAN_CANAL","FIFO empty control Coupler survival decision runtime");
+
+entry("Coupler","scanmeter",14510,[141151,141152,141153],
+  "A small receiver that converts the level of one input cell into a traveling packet or a permanently quiet station.",
+  "The rightmost bit is the control. The 30 cells immediately west of it constitute the fixed setting. A low makes this station send.",
+  "COUPLER","input active low packet launch station");
+
 topic="time";
 entry("Oscillator","qreturn:3/0",52,[0],
   "A fixed site or region whose pattern repeats in time. A clock uses that repetition as its reference.",
@@ -149,6 +159,16 @@ entry("Cadence","cadence",30,[3,30],
   "One stationary oscillator whose phase identifies which of two nearby head sites is active.",
   "A high at site 3 selects site 30. Here the head is high too. A 27-tick wait has ended and the next wait is 17 ticks.",
   "QUICK_STOP_CADENCE","synchronized read timing 27 17 head alternation clock");
+entry("Meter clock","meter:101",125,[-26],
+  "The stationary oscillator beside a two-symbol queue. It normally repeats every 13 ticks.",
+  "Look for the first two consecutive lows. On this coded send a high is missing 28 ticks after the receiver empties.",
+  "WATCH_HEAD_CANAL_METER","double low clock heartbeat 26 alarm");
+
+entry("Empty command","thirteen",2880,[-11],
+  "A command with nothing left to consume. In this receiver it coincides with the first complete alarm.",
+  "Read site −11 down the last five rows. Its first 00100 ends at this tick. The source is still growing while the receiver has emptied.",
+  "WATCH_HEAD_CANAL_METER_THIRTEEN","exact timing signal stop temporal 00100");
+
 topic="memory";
 entry("Register","print",8,[-5,0],
   "A small set of cells whose values represent the working state of a program.",
@@ -228,6 +248,16 @@ entry("Rolling history","vote",69537,[4,6,7],
   "Three slots storing readings made on different turns. Earlier values survive long enough to check each new result.",
   "Invert the first site. Raw 011 means all three slots contain ones. Two came from before the inversion and one was damaged.",
   "HIDDEN_TILE_HOLLY_VOTE","sliding window redundancy noise resistant prediction");
+entry("Stored operand","meter:101",71,[-7,-2],
+  "A newly written symbol in the second position of a pair.",
+  "After site 5 supplies zero, the receiver now reads 10 on two separated sites. Seven ticks later the zero becomes the head.",
+  "WATCH_HEAD_CANAL_METER","pair temporary memory deposit tail bit");
+
+entry("Return from storage","recall85",1468,[85],
+  "A stored distinction that can travel back across a cleared region to a stationary reader.",
+  "Both ordinary runs agree through site 84. Flip site 85 alone and the verdict changes. Later eastern differences remain untouched.",
+  "FORWARD_LOOM_RECALL","causal intervention remote storage read cleared");
+
 topic="queue";
 entry("Queue","loopback",22,[22,23],
   "First-in, first-out storage. A read removes a symbol from the front, and a write adds symbols at the back.",
@@ -340,6 +370,16 @@ entry("Recurring pair","cadence:0100",91,[3,31],
   "An appended 01 that returns to the head. On the next high contact the one generates its replacement.",
   "Site 31 reads the first generated zero. Try 0101 to keep two such pairs in circulation indefinitely.",
   "QUICK_STOP_CADENCE_INPUTS","cycle reread fresh generation bounded memory");
+entry("Thirteen","thirteen",2860,[0,1],
+  "A stationary two-command queue whose lap lasts exactly 13 ticks.",
+  "This 01 means write 10. A high at site 1 alone works with the right western clock. The next head is a generated zero.",
+  "WATCH_HEAD_CANAL_METER_THIRTEEN","single bit queue stop contact station command");
+
+entry("Resumed writer","recall85:0/0000111",1758,[1,2,3,4,5,6,7,8,9,10,11,12,13],
+  "A station ready for new requests after a stored value has returned to select its phase.",
+  "The 13 cells encode 1188, low bit first. The other choice gives 3690. Both accept arbitrary new groups.",
+  "FORWARD_LOOM_REJOIN","rejoin seam second phase continuation writable feedback");
+
 topic="logic";
 entry("Logic gate","carrier",7,[1],
   "A local operation that turns input bits into an output bit.",
@@ -396,6 +436,11 @@ entry("Prediction vote","vote",136514,[1188],
   "Majority after accounting for the instructions between each saved value and the current date.",
   "The stored bits were all high. The earlier inversion makes their three predictions 0, 0 and 1. Site 1188 gives zero.",
   "HIDDEN_TILE_HOLLY_VOTE","correct errors fault noise resistance code majority");
+entry("Majority command","meter:101",52,[5],
+  "A queue append selected by the majority of three literal copies in the initial row.",
+  "101 contains the wrong middle copy of 111. The input to the third append still goes low. A second error reverses it.",
+  "WATCH_HEAD_CANAL_METER_VOTE","Meter vote code disturbance noise correction");
+
 topic="control";
 entry("Selector","deck",11,[2],
   "A control that chooses one of two possible values or actions.",
@@ -438,6 +483,11 @@ entry("Independent write selectors","cadence",0,[35,43],
   "Two literal cells that choose between no new pair, a single 01 and two recurring pairs.",
   "Both are high. The first arrives at the head on tick 30, the second on tick 74. Either can be cleared independently.",
   "QUICK_STOP_CADENCE_INPUTS","switch admission input queue control");
+entry("Operand veto","meter:101/C",52,[5],
+  "A one-cell diagnostic that cancels an otherwise successful release.",
+  "Site 5 is low on this sample. Immediately after it, the diagnostic copy forces it high. The ordinary run would have produced a double low.",
+  "WATCH_HEAD_CANAL_METER_VOTE","override single flip test control causal");
+
 topic="read";
 entry("Physical alarm","loopback:10",43,[3],
   "A fixed local observation that the evolution itself produces. Its meaning depends on the program and proof.",
@@ -493,6 +543,11 @@ entry("Cadence alarm","cadence:0000",120,[3],
   "Five consecutive readings at one site announce an empty tag tape.",
   "Watch 11101 end on tick 120. Flipping one head reading in the diagnostic run 0000/X keeps the clock periodic forever.",
   "QUICK_STOP_CADENCE_INPUTS","detector silence branch heartbeat oscillator");
+entry("Marked issue","recall85:1/0000111",1858,[3,4],
+  "The specific append chosen as the signal for a given source program.",
+  "The resumed writer issues 11 on the first occupied group of this suffix. A double low at site 0 completes on the next tick. The tape can still contain data.",
+  "FORWARD_LOOM_REJOIN","alarm mark 11 read instruction distinction");
+
 topic="space";
 entry("Site","loopback",11,[22],
   "One cell address on the infinite line. We choose site 0 as a reference. Negative sites lie west and positive sites east.",
@@ -527,3 +582,7 @@ entry("Finite patch","loopback",0,[18,21,22,23,24],
 entry("Header","qflag",2,[41,42,43,44],
   "Program data stored alongside the input so that particular cells encode the instruction table.",
   "The word 0110 is already in the moving header. Its later appearance at the four queue taps is a separate event.",flag,"program word rule");
+entry("Fixed input board","plane:1010",0,[81,24,89,32],
+  "An encoding that changes only one initial cell per input bit, leaving all support cells fixed.",
+  "Read A, B, C, D in the listed order. A and C are high. Only B and D select writes, so this input eventually empties.",
+  "QUICK_STOP_CADENCE_PLANE","four bits independent support literal pins");

@@ -23,6 +23,10 @@ function topic([name,entries]){
 
 function comparison(){
   return `<div class="pulse-comparison">
+    <span>Compare the receiver at tick 458,661</span>
+    <a href="#circuits?demo=growth&mode=scanmeter&word=01&t=458661">01 · first double low →</a>
+    <a href="#circuits?demo=growth&mode=scanmeter&word=11&t=458661">11 · keeps running →</a>
+  </div><div class="pulse-comparison">
     <span>Same Bell gate, two outcomes</span>
     <a href="#circuits?demo=growth&mode=bell&t=65">False alarm at 65 →</a>
     <a href="#circuits?demo=growth&mode=bell&t=1671969">A mark at 1,671,969 →</a>
@@ -30,7 +34,7 @@ function comparison(){
 }
 
 const demos={
-  tags:["","Try the four-reading test","ping"],
+  tags:["scanmeter&t=14510","See the scan decision"],
   counters:["joint&x=3&y=0&t=10","Step through two zero tests","counters"],
   memory:["shuttle&t=1459","Follow a stored result"],
   words:["stopcell&t=485","See a stop signal"],

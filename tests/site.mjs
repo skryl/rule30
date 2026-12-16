@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,797);
+  assert.equal(titles.size,808);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -955,6 +955,50 @@ import {controllerModes} from "../docs/controller-engine.mjs";
     for(let t=0;t<=s.end;t++)assert.equal(s.read(t,1,7)==="1101000",t%442===0);
   }
   for(const word of ["01-","1112","0".repeat(33)])assert.throws(()=>storageRun(null,{mode:"reel",word}));
+  for(const word of ["01","11","01/X","11/X","01/C","00","10"]){
+    const {meter:m}=replayStorage({mode:"scanmeter",word});
+    const flip=word.endsWith("/X"),halt=(word[0]==="0")!==flip&&!word.endsWith("/C");
+    assert.equal(m.raw,+word[0]);
+    assert.equal(m.pending,(word[0]==="1"?"11":"")+(word[1]==="1"?"00":""));
+    assert.equal(m.read.join(""),m.pending);
+    assert.equal(m.remote,halt?458661:null);
+    assert.equal(m.empty,halt?458633:null);
+  }
+  for(const mode of ["thirteen","meter"])for(const word of ["0","1","1/1","0/S0","0/P7","0/S97","0/P300"]){
+    const s=replayStorage({mode,word}),m=s.meter;
+    const t=word[1]==="/"&&"SP".includes(word[2])?(m.fast?13:26)*Number(word.slice(3)):
+      m.fast?(word.length===1?2860:4537):(word.length===1?4654:8008);
+    assert.equal(m.trigger,t);
+    assert.equal(m.alarm,word==="0"?null:t+(m.fast?20:73));
+    assert.equal(m.remote,word==="0"?null:t+(m.fast?61:73));
+    for(const r of m.turns)assert.equal(s.read(r.t,-26,32),s.traceWords[r.t].toString(2).padStart(32,"0").split("").reverse().join(""));
+  }
+  assert.equal(replayStorage({mode:"meter",word:"1/C"}).meter.alarm,null);
+  for(let i=0;i<8;i++){
+    const bits=i.toString(2).padStart(3,"0"),send=[3,5,6,7].includes(i);
+    for(const suffix of send?["","/N","/C"]:["","/N"]){
+      const {meter:m}=replayStorage({mode:"meter",word:bits+suffix});
+      assert.equal(m.alarm,send&&suffix!=="/C"?125:null);
+    }
+  }
+  for(let i=0;i<16;i++){
+    const word=i.toString(2).padStart(4,"0");
+    const {cadence:c}=replayStorage({mode:"plane",word});
+    assert.equal(c.report,i&5?null:120);
+    assert.equal(c.turns[0].queue,word);
+    if(!(i&5))assert.equal(replayStorage({mode:"plane",word:word+"/X"}).cadence.turns[4].queue,"01");
+  }
+  for(const b of [0,1])for(const edit of ["","/X"]){
+    const value=b^Number(!!edit);
+    const {recall85:r}=replayStorage({mode:"recall85",word:b+edit});
+    assert.equal(r.alarm,value?null:1725);
+    const {recall85:q}=replayStorage({mode:"recall85",word:b+"/0000111"+edit});
+    assert.equal(q.alarm,value?1859:null);
+    assert.deepEqual(q.records.map(x=>x.out).filter(Boolean),value?["11"]:Array(4).fill("0001"));
+  }
+  for(const [mode,word] of [["meter","0/C"],["thirteen","111"],["meter","0/S301"],["recall85","0/2"],
+    ["scanmeter","111"],["scanmeter","10/C"],["plane","001"],["plane","1100/X"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
   for(const [word,result,safe] of [["1/XHH/100","000",true],["1/HHH/110","110",false],
       ["0/01X/010","010",true],["1/XHHX01XHH/100100100","000101000",true]]){
     const {vote:v}=replayStorage({mode:"vote",word});

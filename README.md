@@ -40,8 +40,12 @@ set by input length.
 
 | Try a run | What the proof gives | What remains |
 | --- | --- | --- |
+| [Scan → Meter](https://rule30.computer/#circuits?demo=growth&mode=scanmeter&t=458661) | Compare 01 and 11. Flip one physical scan decision at tick 14,510 and the clock changes course. | One transfer for the program (11, 00). |
+| [Thirteen](https://rule30.computer/#circuits?demo=growth&mode=thirteen&t=2880) | A single high releases a waiting queue. The alarm at −11 marks the empty command exactly. | The sender marks a fixed early event. |
+| [Return to a writer](https://rule30.computer/#circuits?demo=growth&mode=recall85&word=0%2F0000111&t=1758) | A selection stored beyond site 84 controls a writer that accepts further data. | The control anticipates two possible stored words. |
+| [Coded command](https://rule30.computer/#circuits?demo=growth&mode=meter&word=101%2FN&t=125) | Flip one input and try new interference every tick. A majority of ones sends the same stop command. | This decision is scheduled. |
 | [Live vote](https://rule30.computer/#circuits?demo=growth&mode=vote&t=136514) | Program a bit with three instructions. Toggle any one write error and watch the next read stay correct. | Protection applies to one write cell at specific ticks. |
-| [Cadence](https://rule30.computer/#circuits?demo=growth&mode=cadence&t=91) | Two independent bits select zero, one or two recurring pairs. Site 3 signals only in the first case. | The demo uses four support rows. [Plane](QUICK_STOP_CADENCE_PLANE.md) now uses just one for all 16 inputs. |
+| [Cadence](https://rule30.computer/#circuits?demo=growth&mode=cadence&t=91) | Two independent bits select zero, one or two recurring pairs. Site 3 signals only in the first case. | The demo uses four support rows. [Plane](https://rule30.computer/#circuits?demo=growth&mode=plane&t=120) now uses just one for all 16 inputs. |
 | [Stop packet](https://rule30.computer/#circuits?demo=growth&mode=exchange&t=770) | Change one generated bit. Then exchange just the arrival packet to restore the earlier alarm. | Both branches signal. |
 | [Error correction](https://rule30.computer/#circuits?demo=growth&mode=repetition&word=101&t=389) | Flip any one copy of `111`. [All four versions](WATCH_HEAD_CANAL_REPETITION.md) send the same packet and miss the same high. Every version of `000` with at most one error stays quiet forever. | The frame must be intact. A running program still has to supply the message. |
 | [Pair Feed](https://rule30.computer/#circuits?demo=growth&mode=pairfeed&t=88) | [Two generated pairs](QUICK_STOP_PAIR_FEED.md) wait together in a five-slot queue. Change either input at initialization. Both pairs are later read in order. | Four initial tapes are covered. All four empty. |
@@ -102,6 +106,14 @@ empties first. Either side can start with arbitrarily many copies
 of `10`. Each half is prepared without knowing the other length.
 In [Clash](COMPASS_BELL_SEVEN_SOUND_CLASH.md) a tie cancels the signal
 and preserves the clock. This compares populations and loses their order.
+
+**Can a logic gate control what happens next?** All 16 Boolean gates
+now feed a [stationary writer](FORWARD_LOOM_BRAID_BRIDGE.md). The
+answer at site 21 on tick 12 selects its phase at tick 60. The two
+operands change only sites 31 and 23. A separate
+[four-slot queue](HIDDEN_TILE_HOLLY_FOUR_FIFO.md) can shift and write
+a constant, copy or invert its youngest bit. Adding a new slot as
+needed and returning it to the writer are still open.
 
 **Where is the storage limit?** [Holly Span](HIDDEN_TILE_HOLLY_SPAN.md)
 retains three generated decisions across an arbitrary number of older

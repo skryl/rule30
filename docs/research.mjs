@@ -108,10 +108,10 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"A reliable halt signal",
-    summary:"Queue and Bell represent arbitrary tag programs using an external reader. Fixed detectors now work on every input of several decidable tables, including one with a nonregular marked language. A universal table remains open.",
+    summary:"For (11, 00), a generated tape drives a stationary queue. Watch site −26 on every tick. Two consecutive lows occur exactly when the source eventually empties. This works on every finite input to that table. Queue and Bell still need an external reader for arbitrary tag programs.",
     needs:[
-      ["Queue", "Keep a receiver ready through unboundedly many generated writes. Tripwire accepts a stop at every phase, but both demonstrated branches still exit."],
-      ["Bell", "Generate the next comparison from live data. Spool can wait for arbitrarily many pairs. Those pairs are all identical and its input family is restricted."],
+      ["Queue", "Repeat the transfer on fresh generated data. Scan → Meter uses one slot determined by input length. Rejoin feeds a stored value back to a writer once."],
+      ["Bell", "Generate both sides of each comparison from live data. Rivet accepts consecutive matching highs, but its input digits still come from the installation."],
       ["Either layout", "For one universal table, prove that the physical signal appears exactly when the source reaches its marked instruction, including silence on every nonhalting input."],
     ],
     groups:[

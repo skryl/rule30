@@ -25,10 +25,11 @@ export function opcodes(trit) {
 // Pack 32 adjacent cells per word, with the leftmost site in the low bit.
 // Cache a subset of rows and recover intermediate rows with the same rule.
 // Long clock experiments get a wider stride to bound replay memory.
-export function packedOrbit(seed, end, min, max, flips, traceSite) {
+export function packedOrbit(seed, end, min, max, flips, traceSite, strip=false) {
   const origin = min-end, width = max-min+1+2*end;
   const words = t => Math.ceil((width-2*t)/32);
-  const {data,kernel}=packedBuffer(words(0)), saved = [];
+  // One extra zero word keeps the JS fallback's final read in bounds.
+  const {data,kernel}=packedBuffer(words(0)+1), saved = [];
   for (let i=0; i<width; i++) data[i>>>5] |= get(seed,origin+i) << (i&31);
   let active=words(0);
   while(active&&!data[active-1])active--;
@@ -59,9 +60,11 @@ export function packedOrbit(seed, end, min, max, flips, traceSite) {
     // word to the right still belongs to the previous tick.
     if(patches.size&&patches.has(t-1))patch(t-1);
     const length = Math.min(active,words(t));
+    let a=data[0];
     for (let i=0; i<length; i++) {
-      const a = data[i], b = data[i+1] ?? 0;
+      const b=data[i+1];
       data[i] = a ^ ((a>>>1) | (b<<31) | (a>>>2) | (b<<30));
+      a=b;
     }
   }
   let current=0;
@@ -84,7 +87,13 @@ export function packedOrbit(seed, end, min, max, flips, traceSite) {
   };
   // A literal temporal detector needs the entire column, even between
   // checkpoints. Sample it during the forward pass to avoid a second run.
-  let trace;
+  // Optional 32-site recorder for long runs. The clock is the low bit.
+  // One forward pass also supplies the adjacent queue fields.
+  let trace, traceWords;
+  if(strip){
+    if(!Number.isInteger(traceSite)||traceSite+31>max)throw Error("Recorder outside the computed cone.");
+    traceWords=new Uint32Array(end+1);
+  }
   if(traceSite!==undefined){
     if(!Number.isInteger(traceSite)||traceSite<min||traceSite>max)throw Error("Column outside the computed cone.");
     trace=new Uint8Array(end+1);
@@ -93,7 +102,10 @@ export function packedOrbit(seed, end, min, max, flips, traceSite) {
     move(t);
     if(trace){
       const i=traceSite-origin-t;
-      trace[t]=(data[i>>>5]>>>(i&31))&1;
+      const j=i>>>5, shift=i&31;
+      const low=data[j]>>>shift;
+      trace[t]=low&1;
+      if(strip)traceWords[t]=shift?low|(data[j+1]<<(32-shift)):low;
     }
     if(t%stride===0)saved.push(data.slice(0,Math.min(active,words(t))));
   }
@@ -116,7 +128,7 @@ export function packedOrbit(seed, end, min, max, flips, traceSite) {
     for (let i=0; i<n; i++) bits += cell(t,x+i);
     return bits;
   };
-  return {seed, end, origin, cell, read, flips, trace};
+  return {seed, end, origin, cell, read, flips, trace, traceWords};
 }
 
 // At the common read time, locate the first mismatch with the repeating

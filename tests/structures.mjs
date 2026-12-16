@@ -12,6 +12,9 @@ assert.equal(items.size,terms.length);
 assert.deepEqual(new Set(terms.map(t=>t.topic)),new Set(Object.keys(topics)));
 const expected={
   "packet-exchange":"0101","early-copy":"0",cadence:"11",toggle:"0","rolling-history":"011",
+  "scan-contact":"0",coupler:"100","meter-clock":"0","empty-command":"0",
+  "stored-operand":"10","return-from-storage":"1",thirteen:"01","resumed-writer":"0010010100100",
+  "majority-command":"0","operand-veto":"0","marked-issue":"11","fixed-input-board":"1010",
   "two-site-head":"00","recurring-pair":"00","prediction-vote":"0","independent-write-selectors":"11",
   "failed-correction":"0","cadence-alarm":"1",
   station:"01",relay:"1101101101010000",rondo:"0110",receiver:"0010",
@@ -31,7 +34,7 @@ for(const term of terms){
   assert.ok(existsSync(file+".md"),file);
   assert.ok(sites.length>0&&sites.every(Number.isInteger),id);
   const run=labRun(scene,spec),sample=sampleStructure(term,run);
-  if(run.sim.holly||run.sim.wheel||run.sim.vote){
+  if(run.sim.holly||run.sim.wheel||run.sim.vote||run.sim.meter?.scan){
     const clipped=sampleStructure(term,labRun(scene,spec,term));
     assert.deepEqual(clipped.rows,sample.rows,id+" past light cone");
   }

@@ -71,6 +71,7 @@ site-storage: orbit_fast preload_fast
 	$(PYTHON) paper/ping-data.py
 	$(PYTHON) paper/holly-data.py
 	$(PYTHON) paper/vote-data.py
+	$(PYTHON) paper/station-data.py
 
 site-offline:
 	$(PYTHON) paper/return-data.py

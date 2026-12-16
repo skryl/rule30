@@ -1365,3 +1365,7 @@ import Rule30.HiddenTileHollyFourPeriod
 import Rule30.WatchHeadCanalMeterThirteenTwoResult
 import Rule30.ForwardLoomBraidWriter
 import Rule30.QuickStopCadenceEdgeResult
+import Rule30.HiddenTileHollyFourFifoClock
+import Rule30.CompassBellApertureSevenSoundPortRivetLoopSignal
+import Rule30.ForwardLoomTandemCopies
+import Rule30.QuickStopCadenceParityCausal

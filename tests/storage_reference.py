@@ -141,6 +141,36 @@ def expected(mode, word, state):
         bit, code, *_ = word.split("/")
         west = vote_tape(tables(code), "auto")
         return Row(west+packet(int(bit)*7 ^ 4), -len(west))
+    if mode == "plane":
+        from quick_stop_cadence_plane import seed as board
+        from quick_stop import PRELUDE, TAIL
+        return Row(PRELUDE[::-1]+f"{board(word[:4]):056b}"[::-1], -4, TAIL)
+    if mode == "scanmeter":
+        from cyclic_scan_canal import seed as scan
+        return scan(word.split("/")[0])
+    if mode in ("meter", "thirteen"):
+        from watch_head_canal import lay
+        from watch_head_canal_anthem import POSITIVE, NEGATIVE
+        from watch_head_canal_meter_vote import install as majority
+        bits, _, action = word.partition("/")
+        if len(bits) == 3:
+            return majority(bits)
+        extra = int(action) if action.isdecimal() else 0
+        n = 11+13*extra if mode == "thirteen" else 25+26*extra
+        return lay(n, POSITIVE if bits == "1" else NEGATIVE)
+    if mode == "recall85":
+        from forward_loom_recall import data, prepare, install as compare
+        from forward_loom_rejoin import install as resume
+        from watch_program import WALL
+        bit, _, tail = word.removesuffix("/X").partition("/")
+        if tail:
+            rail = resume(int(bit), tail.replace("-", ""))
+            west = "".join(map(str, WALL))
+        else:
+            rail = compare(prepare(5, 25, 208), data(5, 25, int(bit)), 208)
+            west = "10"
+        k = len(rail) % len(west)
+        return Row("".join(map(str, rail[::-1]))+"0101011", 1-len(rail), west[k:]+west[:k])
     if mode == "cadence":
         from quick_stop_cadence import seed as fitted
         from quick_stop_cadence_inputs import seed as independent
@@ -1133,7 +1163,23 @@ for trace in json.load(sys.stdin):
     if mode == "wheel" and "/" in word:
         from forward_loom_wheel_run import ADMIT, PERIOD, PIN
         changes = [(ADMIT+PERIOD*(int(word[-1])-1), PIN)]
-    if mode == "cadence" and word.endswith("/X"):
+    if mode in ("meter", "thirteen"):
+        from watch_head_canal_meter_vote import edge
+        bits, _, action = word.partition("/")
+        fast = mode == "thirteen"
+        if action == "N":
+            send = bits.count("1") >= 2
+            changes = [(t, edge(t, send)+d) for t in range(125 if send else 151) for d in (1, 2, 4)]
+        elif action == "C":
+            changes = [(52 if len(bits) == 3 else 4654, 5)]
+        elif action.startswith(("P", "S")):
+            t = (13 if fast else 26)*int(action[1:])
+            changes = [(t+(7 if fast else 19), -2)] if action[0] == "P" else [(t, 1 if fast else 5)]
+    if mode == "recall85" and word.endswith("/X"):
+        changes = [(1468, 85)]
+    if mode == "scanmeter" and "/" in word:
+        changes = [(14510, 141153)] if word.endswith("/X") else [(458588, 5)]
+    if mode in ("cadence", "plane") and word.endswith("/X"):
         changes = [(30, 30)]
     if mode == "vote" and word.count("/") == 2:
         from hidden_tile_holly_vote import PERIOD, ADMIT, PIN
