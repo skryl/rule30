@@ -1,4 +1,6 @@
+import {latchPanel,showLatch} from "./latch-view.mjs";
 import {bobbin,unary,encode,example,examples,letters,meanings,positions,source,receiver,seenAt,loopLogic} from "./bobbin-machine.mjs";
+import {readerPanel,readerView} from "./reader-view.mjs";
 import {INPUTS,GATES} from "./engine.mjs";
 import {record,decodeX,trackTable,trackRounds,commandWindow,reports,retryCone} from "./track-engine.mjs";
 import {icon} from "./player.mjs";
@@ -41,6 +43,8 @@ function layout(alt){
       </form>
     </div>
     <p id="bb-intent"></p>
+    ${readerPanel("tag")}
+    ${latchPanel()}
     <section id="bb-track" hidden>
       <div class="bb-head"><h3>Two sweeps per round</h3><b id="track-stage"></b></div>
       <div id="track-word"></div>
@@ -90,7 +94,7 @@ function layout(alt){
           <details>
             <summary>Does Rule 30 see the same signal?</summary>
             <p>This window follows the tag queue. A hit guarantees eventual exhaustion for any nonempty P and any starting word here. Every halt of the compiled two-counter programs gives a hit. Short custom examples may empty without one.</p>
-            <p>Ten commands can take different numbers of Rule 30 ticks. The moving reader still supplies their dates and positions. A fixed alarm needs that timing to come from Rule 30 itself.</p>
+            <p>The original Queue construction can take different numbers of ticks for ten commands. The simpler tile reader shown here uses 17 ticks per command and stores the queue of addresses outside Rule 30. A fixed alarm needs that timing to come from Rule 30 itself.</p>
             <p>The old five-phase sender emits 0110 on empty returns. Try the same four sites on the standard eight-phase Rule 30 encoding. The program header alone produces 0110 by tick 2, even for an infinite loop. Here is the exact part of the grid that determines those cells.</p>
             <div id="bb-cone" role="img" aria-label="Rule 30 sites 4–7 show 1010, 0010, and 0110 at ticks 0, 1 and 2."></div>
             <div class="bb-links">${proof("DOUBLE_RELAY_BOBBIN_TRACK_THREE","Three-high proof")}${proof("TRACK_RETRY","Why 0110 fails")}${proof("FORWARD_LOOM_SPUR","One bit per command")}</div>
@@ -117,7 +121,7 @@ function layout(alt){
   </section>
   <section class="card bb-clock" id="bb-clock">
     <div class="bb-head"><h2>Does the clock hear the halt?</h2><span class="light">Rule 30 · ordinary ticks</span></div>
-    <p>Start the Flare receiver on the same initial queue. Watch for two lows in a row at site 2. The tick controls are independent of the tag commands above.</p>
+    <p>This is a separate Rule 30 installation. Start the Flare receiver on the same initial queue. Watch for two lows in a row at site 2. The tick controls are independent of the tag commands above.</p>
     <div class="bb-grid">
       <div class="bb-space">
         <div class="bb-track"><span>2 · Clock</span><span>9</span><span>22<b> · Station</b></span><span>30–35<b> · Packet</b></span><span>41</span></div>
@@ -149,7 +153,7 @@ function layout(alt){
     <p>Try Loop 00 for a repeating program. It refreshes the original input slots. Reusing those slots with new independent data on every cycle remains open.</p>`}
     <p><strong>Rule 30 universality remains open.</strong> ${alt?"One fixed Track table can run every two-counter program. The missing step is a physical halt alarm on that same Rule 30 orbit.":"For Bobbin we still need general programs with no advance bound on the number of steps, plus an alarm that works on those programs."}</p>
     <div class="bb-links">${proof("FORWARD_LOOM_BOBBIN_CIRCUIT","Circuit proof")}${proof("FORWARD_LOOM_BOBBIN_CHAIN","XOR run")}${proof("FORWARD_LOOM_BOBBIN_ROTOR","125-bit active loop")}${proof("TAG_EIGHT","Eight phases")}${proof("DOUBLE_RELAY_BOBBIN_EIGHT","Expansion and Collatz")}
-      <a class="source" href="#proof?route=tags">Universality checklist →</a>
+      <a class="source" href="#proof?lab=alarm">Research updates →</a>
     </div>
   </section></div>`;
 }
@@ -237,6 +241,7 @@ function showWindow($,f,k){
 }
 
 function roles(id,math){
+  if(id==="latch")return ["Write Y₀","Write Y₁","Keep 0","Keep 1","Return 0","Expand and return 0","Drop 0","Drop 1"];
   if(id==="track")return ["Write Y₀","Write Y₁","Keep 0","Keep 1","Write Y₀","Expand P","Drop 0","Drop 1"];
   if(math)return ["Write W","Write U","Count U","Count V","No write","Write V","Count U","No write"];
   return ["Read A","Read B","Read C","Read D","Drop A","Drop B","Drop C","Drop D"];
@@ -278,7 +283,7 @@ function display($,id,f,k){
   const ops=isEight?roles(id,math):null;
   $("#bb-rules").innerHTML=f.rules.map((r,i)=>{
     const phases=values(positions(a.q,r,m));
-    const name=math?"":id==="track"?["Y₀ Z","Y₁ Z","X₀","X₁","Y₀ Z","Y(P) Z"][i]:isEight?i<4?letters(r):"":meanings[i];
+    const name=math||id==="latch"?"":id==="track"?["Y₀ Z","Y₁ Z","X₀","X₁","Y₀ Z","Y(P) Z"][i]:isEight?i<4?letters(r):"":meanings[i];
     const tag=ops?'<small class="bb-op">'+ops[i]+'</small>':"";
     return `<tr class="${live&&a.phase===i?"bb-now":""}">
       <td>${i}${live&&a.phase===i?" ←":""}${tag}</td>
@@ -301,6 +306,10 @@ function display($,id,f,k){
       ops[a.phase]+". Consume the high, append nothing and advance the phase.":"The selected entry is empty.";
   if(live&&math&&k%8===0&&/^(10000000)+$/.test(a.data))comment="Records at this boundary · "+(a.data.length/8)+" × P";
   if(id==="track")displayTrack($,f,k);
+  else if(id==="latch"){
+    showLatch($,f,k);
+    if(a.phase===0&&a.data==="10000000")comment="Terminal cycle. This same queue and phase will return in 40 commands.";
+  }
   else if(live&&isEight&&!math&&k%8===0)comment="Letters at this boundary · "+letters(a.data);
   if(k===f.end&&live)comment="Replay limit reached. This alone cannot prove survival.";
   $("#bb-action").textContent=hint+comment;
@@ -373,9 +382,14 @@ function explain($,f,r,which){
 export function bobbinView({main,params,share,navTo,shareButton,intro,computer}){
   const $=id=>main.querySelector(id),alt=computer==="eight";
   main.innerHTML=intro("","",'<a class="plain" href="#proof?route=tags">Universality</a>'+shareButton)+layout(alt);
+  const reader=readerView(main,"tag",k=>cmd.jump(k));
   const bits=$("#bb-bits"),choice=$("#bb-choice");
   const cmd=controls($,"tag",k=>{
     display($,which,f,k);
+    const q=f.at(k);
+    reader.show(f.reader.observe(k,q.data.length),k,f.end,
+      q.data.length?`Phase ${q.phase} · read ${q.head}. ${q.append?"Append "+num(q.append.length)+" bits.":"Append nothing."} Queue length ${num(q.data.length)}.`:
+        "Queue empty. The external reader stops. The idle tile keeps evolving.");
     if(!which.startsWith("loop"))return;
     const ab=which.slice(4),out=logic.heads(k);
     const gate=out.length===4?GATES[logic.opcode(k)]:null;
@@ -396,15 +410,16 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
   function start(id,custom,k=0,t,table=defaults,P="1011"){
     const preset=example(id),math=id==="grow"||id==="collatz";
     const word=custom??preset[3];
-    const track=id==="track";
+    const track=id==="track",latch=id==="latch";
+    $("#bb-latch").hidden=!latch;
     $("#bb-role").hidden=!alt;
-    $("#bb-role").textContent=track?
+    $("#bb-role").textContent=latch?"The latch keeps a zero record in circulation. After terminal entry, the queue returns to that record every 40 commands.":track?
       "Phases 0, 1, 4 and 5 write groups. Phases 2 and 3 keep selected bits. Phases 6 and 7 drop the others.":
       math?"A high first writes W. The next pass alternates U and V. Their phases determine how many copies of P return.":
       "Each letter takes four commands. Phases 0–3 use the first letter of a pair. Phases 4–7 consume the second without copying it.";
     $("#bb-help").textContent=alt?" The symbol ∅ means no write.":"";
     $("#bb-signal").hidden=!track;
-    const rules=track?trackTable(P):math?preset[5]:alt?[...table.map(encode),"","","",""]:bobbin;
+    const rules=track?trackTable(P):math||latch?preset[5]:alt?[...table.map(encode),"","","",""]:bobbin;
     payload.value=P;
     payload.disabled=payload.parentNode.hidden=$("#bb-track").hidden=!track;
     const active=id.startsWith("loop");
@@ -418,7 +433,7 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
     which=id;
     choice.value=id;
     bits.form.querySelector("label").textContent=math?"Initial n":alt?"Letters":"Initial bits";
-    editor.hidden=!alt||math||track;
+    editor.hidden=!alt||math||track||latch;
     slots.forEach((field,i)=>field.value=table[i]);
     bits.value=math?word.length/8:alt?letters(word):word;
     bits.pattern=math?"[1-9]|[1-5][0-9]|6[0-4]":alt?"[ABCDabcd]*":"[01]*";
@@ -434,6 +449,18 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
       f.cycle?[[f.cycle[1],"Repeated tape"]]:[[f.end,"Replay limit"]])];
     if(active)dates=[[0,"Start"],[170,"One cycle"],[357,"NAND"],[360,"AND"],[364,"XOR"],
       ...f.halted?[[f.end,"Empty"]]:[]];
+    if(latch){
+      bits.form.querySelector("label").textContent="Word";
+      bits.value=decodeX(word);
+      bits.pattern="[01]{5}";
+      bits.maxLength=5;
+      bits.inputMode="numeric";
+      bits.title="Enter five binary digits";
+      $("#bb-intent").textContent=preset[4];
+      $("#bb-latch").querySelectorAll("[data-latch]").forEach(b=>
+        b.setAttribute("aria-pressed",b.dataset.latch===bits.value));
+      dates=[[0,"Start"],[190,"190"],[200,"200"],[201,"Late start"],[220,"220"],[240,"240"],[260,"260"],[392,"392"]];
+    }
     if(track){
       bits.form.querySelector("label").textContent="Word";
       bits.value=decodeX(word);
@@ -471,22 +498,25 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
     }
   }
   function select(id){
-    const k=id.startsWith("loop")?364:id==="x0"?1:id==="w"?44:id==="p"?41:id.startsWith("xor")?seenAt[id][0][0]:0;
+    const k=id==="latch"?201:id.startsWith("loop")?364:id==="x0"?1:id==="w"?44:id==="p"?41:id.startsWith("xor")?seenAt[id][0][0]:0;
     start(id,id==="custom"?bits.value.match(/^[01]{0,512}$/)?.[0]??"":null,k);
     if(id==="custom"){bits.focus();bits.select();}
   }
   $(".bb").onclick=e=>{
     const b=e.target.closest("button")?.dataset;
     if(b?.example)select(b.example);
+    if(b?.latch)start("latch",record(b.latch),201);
     if(b?.trial)start("track",record(b.trial),b.trial==="00000"?170:52,null,defaults,"00100");
     if(b?.loopPair)start("loop"+b.loopPair,null,cmd.value,ticks.value);
     if(b?.bk!=null)cmd.jump(+b.bk);
     if(b?.bt!=null)ticks.jump(+b.bt);
   };
   choice.onchange=()=>select(choice.value);
+  $("#listen-mode").onchange=()=>showLatch($,f,cmd.value);
   bits.form.onsubmit=editor.onsubmit=e=>{
     e.preventDefault();
     if(!bits.form.reportValidity()||(!editor.hidden&&!editor.reportValidity()))return;
+    if(which==="latch")return start("latch",record(bits.value),201);
     if(which==="track")return start(which,record(bits.value),0,null,defaults,payload.value);
     const word=!alt?bits.value:editor.hidden?unary.repeat(+bits.value):encode(bits.value.toUpperCase());
     start(alt?which:"custom",word,0,null,slots.map(x=>x.value.toUpperCase()));
@@ -494,18 +524,19 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
   $("#share").onclick=()=>{
     cmd.pause();ticks.pause();
     share(navTo("simulator",{computer,run:which,k:cmd.value,...(which==="custom"||alt?{bits:f.word}:{}),
-      ...(which==="track"?{payload:f.payload}:
+      ...(which==="latch"?{listen:$("#listen-mode").value}:which==="track"?{payload:f.payload}:
         alt?(editor.hidden?{}:{table:f.rules.slice(0,4).map(letters).join(",")}):{t:ticks.value})}));
   };
   const raw=params.get("bits")??"",id=params.get("run");
   const initial=example(id)&&!!example(id)[5]===alt?id:alt?"a2":id==="custom"?"custom":"x0";
   const custom=initial==="custom";
-  const valid=custom?/^[01]{0,512}$/:initial==="track"?/^(10000000|01000000){0,64}$/:
+  const valid=custom?/^[01]{0,512}$/:initial==="latch"?/^(10000000|01000000){5}$/:initial==="track"?/^(10000000|01000000){0,64}$/:
     ["grow","collatz"].includes(initial)?/^(10000000){1,64}$/:/^(1000|0100|0010|0001){0,128}$/;
   const tape=(alt&&params.has("bits")||custom)&&valid.test(raw)?raw:custom?"":null;
   const table=(params.get("table")??"").split(",");
-  start(initial,tape,params.get("k")??(initial==="x0"?1:0),params.get("t"),
+  $("#listen-mode").value=params.get("listen")==="launch"?"launch":"read";
+  start(initial,tape,params.get("k")??(initial==="latch"?201:initial==="x0"?1:0),params.get("t"),
     table.length===4&&table.every(w=>/^[ABCD]{0,8}$/.test(w))?table:defaults,
     /^[01]{1,16}$/.test(params.get("payload"))?params.get("payload"):"1011");
-  return {dispose(){cmd.pause();ticks.pause();}};
+  return {dispose(){cmd.pause();ticks.pause();reader.pause();}};
 }

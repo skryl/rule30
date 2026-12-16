@@ -108,13 +108,12 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"A reliable halt signal",
-    summary:"One fixed eight-phase table accepts every two-counter program and its input. Three highs ten tag commands apart signal a halt. The moving Rule 30 observer can read one cell per command. A stationary alarm for the same programs remains open.",
+    summary:"One fixed eight-phase table can simulate every two-counter program. In one encoding, three highs ten commands apart signal a halt. A second encoding repeats an eight-bit queue every 40 commands after halt. A fixed local test for these programs on unedited Rule 30 rows remains open.",
     needs:[
-      ["Command clock", "Identify the next queue command using Rule 30 cells. The current reader tracks two unbounded numbers to schedule it. Ten tag commands can take different numbers of physical ticks."],
-      ["Physical sender", "Make the three-high test drive a fixed alarm. The old five-phase packet 0110 occurs at tick 2 on every eight-phase Queue input, including infinite loops."],
-      ["Queue", "Keep the sender available for arbitrarily many generated writes. Dispatch handles a finite stream carrying one bit. The compiled table needs unbounded storage."],
-      ["Bell", "Select the decisive bit during the run. Pin can report any live bit at a time specified in the initial layout. A general computation has no known last tick."],
-      ["Either layout", "For a universal table, prove that a fixed detector fires exactly on source halt and stays silent for every nonhalting input."],
+      ["Command timing", "Generate the read times on the row, or avoid scheduling them altogether. Even a single external integer can encode the whole queue."],
+      ["Queue signal", "Make the terminal queue produce a recognizable local event. The signal should recur so that a listener can start at any time."],
+      ["Storage", "Return generated writes for arbitrarily many commands without keeping a queue of addresses in the reader."],
+      ["Correctness", "Prove that the event occurs on every halting input and never occurs on a live input. Check startup and intervening ticks as well as the expected dates."],
     ],
     groups:[
       ...haltResults,

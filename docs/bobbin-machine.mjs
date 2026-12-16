@@ -1,7 +1,9 @@
+import {tagReader} from "./moving-reader.mjs";
+
 // The clock sees only the initial FIFO. Neither later tag states nor the
 // expected result enter its update.
 import {row,INPUTS} from "./engine.mjs";
-import {record,trackTable} from "./track-engine.mjs";
+import {record,trackTable,latchTable} from "./track-engine.mjs";
 import {packedOrbit} from "./weighted-engine.mjs";
 
 export const bobbin=["10000","00100","01000","0","00110"];
@@ -23,6 +25,10 @@ export function chain([x,y]){
     "0000100010010101001100001100010001010000110000101000100001000");
 }
 export const encode=s=>[...s].map(c=>["1000","0100","0010","0001"]["ABCD".indexOf(c)]).join("");
+// Three-sweep release of gate 8 (AND). Each digit is the position of a
+// single high in a 5-bit packet. Only the first operand packet changes.
+const release=a=>Array.from("3101111333313100001111333310"+a+"11200031011113333111131000011113333",
+  d=>"0".repeat(+d)+"1"+"0".repeat(4-d)).join("");
 export const examples=[
   ["x0","X0","Run to empty",X+"0","Follow the high written by phase 1. Its return at phase 3 leaves only zeros."],
   ["y0","Y0","Loop forever",Y+"0","At write position 1, every phase-2 high replaces itself. The queue never empties."],
@@ -31,7 +37,10 @@ export const examples=[
   ["p","P⁸X","Keep recycling",P.repeat(8)+X,"Eight older P records circulate while X changes into Y and back again. Compare P⁸W."],
   ...pairBits.map(ab=>["nand"+ab,"NAND "+ab,"Test two inputs",load(ab),"Each input selects X or Y. The source empties exactly when NAND is true."]),
   ...pairBits.map(ab=>["xor"+ab,"XOR "+ab,"Run 77 records",chain(ab),"The queue writes both inputs, then their NAND. Only unequal inputs exhaust. Jump to the high commands below."]),
+  ["release00","AND 00","Release after three sweeps",release(1),"Both operands flip on each sweep. At sweep 3 the stored pair is 11. AND is true and the queue empties at command 919."],
+  ["release10","AND 10","Change one operand",release(2),"At sweep 3 the pair is 01. AND is false and this queue keeps circulating. The same tape and phase return ten commands apart."],
   ["track","Track","Program phase 5",record("1111111"),"Seven fixed rules. Change P to program phase 5. This short example demonstrates the same rules used in the universal source compiler.",trackTable("1011")],
+  ["latch","Latch","Listen to pulse timing",record("00000"),"P = 010. This queue keeps circulating. The five-letter example 00000 reaches the terminal cycle at command 200. Compare the live loop 00100.",latchTable()],
   ["a2","AABD","Try eight phases",encode("AABD"),"Pairs of A shrink. BD becomes CA, which exposes an A on the next odd pass. The word empties at command 40.",eight],
   ["a4","AAAABD","Grow forever",encode("AAAABD"),"After two halvings, D reaches the front. DD generates one extra D each round.",eight],
   ["grow","Expansion","Three passes",unary.repeat(3),"Each round takes n to the next integer at or above 3n/2. The branch choices never settle into a loop.",arithmetic(3)],
@@ -54,6 +63,10 @@ export const seenAt={
   a4:[[24,"AACA"],[40,"ABD"],[56,"DDD"],[80,"6 Ds"]]
 };
 const gates=[[1035,1175,1286],[1035,1176,1256,1918],[1031,1195,1366,1974],[1031,1196,1360]];
+for(const ab of ["00","10"])seenAt["release"+ab]=[
+  [0,"Start"],[320,"Sweep 1"],[560,"Sweep 2"],[700,"Release"],[722,"Operand A"],[732,"Operand B"],
+  ...(ab==="00"?[[919,"Empty"]]:[[1161,"Loop"],[1171,"Repeat"]])
+];
 seenAt.yyx=[[0,"Input"],[53,"Final zero"],[54,"Empty"]];
 seenAt.fivex=[[0,"Input"],[63,"Repeat"],[68,"Same tape"]];
 pairBits.forEach((ab,i)=>{seenAt["xor"+ab]=gates[i].map((n,k)=>[n,["Write x","Write y","Write NAND","Empty"][k]]);});
@@ -65,7 +78,8 @@ export function positions(q,word,m){
 // Permanent slot numbers give exact undo without rerunning the source.
 export function source(word,rules=bobbin,limit=4096){
   if(!/^[01]{0,512}$/.test(word))throw Error("Use up to 512 binary digits.");
-  let stream=word,cycle=null;
+  const reader=tagReader(word,rules);
+  let stream=reader.initial,cycle=null;
   const m=rules.length,ends=[word.length],ones=[],parents=[],first=new Map();
   for(let i=0;i<word.length;i++)if(+word[i])ones.push(i);
   for(let k=0;k<limit&&k<stream.length;k++){
@@ -74,8 +88,9 @@ export function source(word,rules=bobbin,limit=4096){
       if(first.has(key))cycle=[first.get(key),k];
       else first.set(key,k);
     }
-    if(stream[k]==="1"){
-      const output=rules[k%m];
+    const {head,output}=reader.advance(k);
+    if(head!==stream[k]||output!==(head==="1"?rules[k%m]:""))throw Error("Moving tag read disagrees with the source.");
+    if(head==="1"){
       for(let j=0;j<output.length;j++){
         parents[stream.length+j]=k;
         if(+output[j])ones.push(stream.length+j);
@@ -93,7 +108,7 @@ export function source(word,rules=bobbin,limit=4096){
     return {k,phase,q,head,data,tail,append,parent:k<tail?parents[k]:undefined,active,
       residues:active.map(i=>i%m),newHighs:positions(q,append,m),next:(q+append.length)%m};
   }
-  return {at,end,cycle,halted,word,rules,read:k=>k>=0&&k<end?stream[k]:""};
+  return {at,end,cycle,halted,word,rules,reader,read:k=>k>=0&&k<end?stream[k]:""};
 }
 
 // Run one copy per input. Infer each truth table from four raw queue heads.

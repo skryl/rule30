@@ -1,4 +1,5 @@
 import {programs,execute,instruction,limit,pass,step} from "./universal-engine.mjs";
+import {readerPanel,readerView} from "./reader-view.mjs";
 import {transport,controls,lane} from "./bobbin-view.mjs";
 
 const fmt=n=>n.toLocaleString("en-US");
@@ -31,6 +32,7 @@ function layout(){
       </div>
     </div>
 
+    ${readerPanel("counter")}
     <div class="um-isa">
       <p><code>INC A 1</code> Add one to A, then jump to line 1.</p>
       <p><code>DEC B 2 3</code> If B is zero, jump to 2. Otherwise subtract one and jump to 3.</p>
@@ -73,8 +75,8 @@ function layout(){
   </section>
   <section class="card">
     <h2>What remains for Rule 30?</h2>
-    <p>This program runs in two equivalent source models. One step may take thousands of tag operations. The browser checks the binary result against the counter instruction whenever the preview fits.</p>
-    <p>On the Rule 30 construction an external reader can check the right places at the right times. The same local picture can recur at unrelated times. We still need a detector on the actual orbit that signals every compiled halt and stays quiet forever on every nonhalting input.</p>
+    <p>The moving reader above supplies addresses, carry routing and control flow. The two-sweep translation here is a separate check at the source level. One step may take thousands of tag operations. The browser checks the binary result against the counter instruction whenever the preview fits.</p>
+    <p>The reader knows where and when to look. The same local picture can recur at unrelated times. We still need a detector on the actual orbit that signals every compiled halt and stays quiet forever on every nonhalting input.</p>
     <div class="bb-links"><a class="source" href="#simulator?computer=bobbin">Try a physical receiver →</a>
       <a class="source" href="#proof?route=tags">Universality checklist →</a></div>
   </section></div>`;
@@ -96,6 +98,7 @@ function jumpButtons(e,controls,events){
 export function universalView({main,params,share,navTo,shareButton,intro,computer}){
   main.innerHTML=intro("","",'<a class="plain" href="#proof?route=tags">Universality</a>'+shareButton)+layout();
   const $=id=>main.querySelector(id),sel=$("#cm-example"),code=$("#cm-code"),a=$("#cm-a"),b=$("#cm-b");
+  const reader=readerView(main,"counter",i=>cm.jump(i));
   const cm=controls($,"cm",show,()=>pops.pause());
   const pops=controls($,"pop",showPop,()=>cm.pause());
   let run,trial,loaded,preselect=0;
@@ -130,10 +133,12 @@ export function universalView({main,params,share,navTo,shareButton,intro,compute
       list.scrollTop=line.offsetTop-list.clientHeight/2;
     $("#cm-values").innerHTML=["a","b"].map(v=>`<div><h3>Register ${v.toUpperCase()}</h3><strong>${s[v]}</strong>
       ${next&&next[v]!==s[v]?`<span>→ ${next[v]}</span>`:""}</div>`).join("");
-    $("#cm-action").textContent=!next?(run.code[s.pc]?"STOP.":"Line "+s.pc+" is missing.")+" The source has halted. See the tag queue drain below.":
+    $("#cm-action").textContent=!next?(run.code[s.pc]?"STOP.":"Line "+s.pc+" is missing.")+" The source has halted.":
       (name==="inc"?"Add one to "+key.toUpperCase():s[key]?"Positive. Subtract one from "+key.toUpperCase():"Zero. Leave "+key.toUpperCase()+" unchanged")+
       " and jump to line "+next.pc+".";
 
+    reader.show(run.reader.observe(i),i,end,"Line "+s.pc+" · "+opName(op)+
+      (next?" · "+key.toUpperCase()+" goes from "+s[key]+" to "+next[key]+". Next line "+next.pc+".":" · Reader stopped."));
     pops.pause();
     trial=pass(run.table,s);
     $("#cm-tag").hidden=!!trial.limited;
@@ -213,5 +218,5 @@ export function universalView({main,params,share,navTo,shareButton,intro,compute
     share(navTo("simulator",{computer,...loaded,step:cm.value,pop:trial.limited?0:pops.value}));
   };
   choose(params.get("example"),true);
-  return {dispose(){cm.pause();pops.pause();}};
+  return {dispose(){cm.pause();pops.pause();reader.pause();}};
 }

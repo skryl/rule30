@@ -22,7 +22,7 @@ for(const [id,, ,word,,rules=bobbin] of examples){
   }
   for(const [k] of seenAt[id]??[])assert(k<=f.end);
 }
-const expected={x0:12,w:230,nand00:23,nand01:28,nand10:33,xor01:1918,xor10:1974,a2:40,yyx:54};
+const expected={x0:12,w:230,release00:919,nand00:23,nand01:28,nand10:33,xor01:1918,xor10:1974,a2:40,yyx:54};
 for(const [id,, ,word,,rules] of examples){
   const f=source(word,rules);
   assert.equal(f.halted?f.end:null,expected[id]??null,id);

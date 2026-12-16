@@ -1,3 +1,4 @@
+import {lab,attachLab} from "./research-lab.mjs";
 import {counterRevision} from "./two-counter-notes.mjs";
 import {approaches,proof,proofRevision} from "./research.mjs";
 
@@ -103,9 +104,10 @@ export function roadmap(){
       <p><strong>Still open.</strong> Six approaches, each with verified results and a checklist of missing steps.</p>
     </div>
     <div class="actions"><a class="outline" href="#simulator?computer=bobbin">Inside Bobbin →</a>
-      <a class="outline" href="${home}/blob/main/PROOF_PLAN.md">Proof plan ↗</a>
+      <a class="outline" href="${home}/blob/main/PROOF_PLAN.md">Proof plan →</a>
       <a class="outline" href="./rule30-computer.pdf">Whitepaper ↓</a></div>
   </div>
+  ${lab()}
   <div class="progress">
     <aside class="proof-index" aria-label="Approaches to universality">
       <h2>Approaches</h2>
@@ -118,7 +120,7 @@ export function roadmap(){
       <details class="proof-standard"><summary>What would prove it?</summary>
         <p>Choose a known universal source. Encode its program and input in a finite patch between fixed periodic backgrounds. Let Rule 30 run alone.</p>
         <p>Prove in Lean that each simulated step finishes, preserves all required data and can use unbounded memory. A fixed local signal must occur if and only if the source halts, with no deadline.</p>
-        <p>For example, watch for a finite word anywhere in a row, a pattern at a fixed site, or a sequence at one cell over time.</p>
+        <p>The stationary target checks fixed sites at every tick. A second target follows a simple path determined by time alone. Both require the same local test for every input. A reader that stores the queue or steers by its contents supplies additional computation.</p>
       </details>
     </aside>
     <div id="proof-sections">
@@ -132,6 +134,7 @@ export function roadmap(){
 // Keep the details a reader opened when they jump between approaches or
 // clear a search. Filtering temporarily reveals only matching topics.
 export function showProofs(root,params){
+  const selectLab=attachLab(root);
   const field=root.querySelector("#find-results");
   const panel=root.querySelector("#proof-sections");
   const status=root.querySelector("#proof-matches");
@@ -212,6 +215,9 @@ export function showProofs(root,params){
   }
 
   function jump(query){
+    const section=query.get("lab");
+    selectLab(section);
+    if(section){highlight();return;}
     const target=list.find(({card})=>card.dataset.route===query.get("route"));
     if(!target){
       field.value="";
