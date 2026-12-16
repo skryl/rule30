@@ -116,6 +116,42 @@ exactly for a winning `10`. Reading B first rejects `11` ties.
 [process and recover](Rule30/TrackPairReadReport.lean) exclude
 cross-trial matches and give both implications at every cutoff.
 
+## Reading one cell on every ordinary tick
+
+[Four.cm2 and Four.twinCM](Rule30/TrackPairReadPlain.lean) remove
+the separate clock and the phase wire from the monitor. The arithmetic
+*path* still uses the ordinary tick. It is fixed before the input is
+chosen. At the original data ticks it gives the original site. In
+between, it visits either the rightmost occupied ray or its adjacent
+blank ray. These are genuine bits of the same orbit at the given tick.
+
+For each three-phase sample `x`, read the corresponding nine cells in
+time order, one per tick. The data cell is fourth. Additional zeros
+pad the time up to the next group.
+
+| Strobe modulo three | Readings in the group |
+|---|---|
+| 0 | `001x00100` |
+| 1 | `100x10000` |
+| 2 | `010x10000` |
+
+The reader starts in state 1, accounting for the first three bits of
+the first group before time zero. There is no query at negative time.
+It receives no address or date. A single transition emits the alarm.
+
+| Current state | Read 0 | Read 1 |
+|---|---|---|
+| 0 | 0 | 1 |
+| 1 | 1 | 2 |
+| 2 | 3 | 0 |
+| 3 | 0 | 1 and report |
+
+[Four.coincidence](Rule30/TrackPairReadFour.lean) proves that an alarm
+on tick `t` occurs exactly when `t=P·u` and the original monitor
+reports on strobe `u`. This holds for every possible sample stream.
+Every report coincides with a high on the data cell. The reader is still
+external. Nothing in this theorem moves the alarm to a stationary site.
+
 ## Cost and checks
 
 The address can be expensive. Already the first scheduled marker is
@@ -144,9 +180,9 @@ including rejection of oversized outputs.
 Run from the repository root with the normal Lean dependencies available.
 
 ```sh
-lake build Rule30.TrackPairReadClock
+lake build Rule30.TrackPairReadPlain
 make orbit_fast
-python -m unittest tests.test_track_pair_read tests.test_track_pair_read_serial -v
+python -m unittest tests.test_track_pair_read tests.test_track_pair_read_serial tests.test_track_pair_read_four -v
 ```
 
 The raw tests use the original finite photograph dates. An explicit
