@@ -1829,3 +1829,8 @@ import Rule30.FlareBobbinSingleResult
 import Rule30.HiddenTileHollyApexSextetPeriod
 import Rule30.ForwardLoomBraidBell110LatchBobbin
 import Rule30.WatchHeadCanalHarborGhost
+import Rule30.ForwardLoomRunnelHeartbeat
+import Rule30.ForwardLoomBobbinSuffixRaw
+import Rule30.FlareBobbinPrefixResult
+import Rule30.HiddenTileHollyApexSextetPinAlarm
+import Rule30.FlareBobbinPrefixExamples
