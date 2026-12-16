@@ -2194,3 +2194,6 @@ import Rule30.WatchHeadCanalSoloArmedResult
 import Rule30.TrackBoundarySupply
 import Rule30.ForwardLoomB75HarborAlarm
 import Rule30.TrackChimeOctetLink
+import Rule30.PentaCounterCost
+import Rule30.PentaVisits
+import Rule30.PentaCM
