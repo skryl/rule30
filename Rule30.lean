@@ -479,6 +479,19 @@ import Rule30.TagRelayApexDial
 import Rule30.TagRelayApexSelvedgeCode
 import Rule30.TagRelayApexSelvedgeStream
 import Rule30.TagRelayApexBeaconFinite
+import Rule30.TagRelayApexSynth
+import Rule30.TagRelayApexMinimal
+import Rule30.TagRelayApexSelvedgeWideCode
+import Rule30.TagRelayApexSelvedgeWideCone
+import Rule30.TagRelayApexBeaconLongStock
+import Rule30.TagRelayApexTagFeedback
+import Rule30.TagRelayApexPinStream
+import Rule30.TagRelaySixteenSwitchRank
+import Rule30.TagRelayApexTagLatchRead
+import Rule30.TagRelayApexSelvedgeFlipCase
+import Rule30.TagRelayApexTagRowWord
+import Rule30.TagRelayApexTagRowSize
+import Rule30.TagRelayApexTagShortSize
 -- End noncyclic research
 
 import Rule30.Cascade

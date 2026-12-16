@@ -7557,6 +7557,171 @@ audit_batch {
 #print axioms TagRelay.Apex.Beacon.installed
 #print axioms TagRelay.Apex.Beacon.board
 }
+
+audit_batch {
+#print axioms TagRelay.Apex.Synth.correct
+#print axioms TagRelay.Apex.Synth.send
+#print axioms TagRelay.Apex.Synth.timing
+#print axioms TagRelay.Apex.Rank.step
+#print axioms TagRelay.Apex.Rank.script
+#print axioms TagRelay.Apex.Trio.correct
+#print axioms TagRelay.Apex.Trio.geometry
+#print axioms TagRelay.Apex.Trio.send
+#print axioms TagRelay.Apex.Trio.packet
+#print axioms TagRelay.Apex.Trio.optimal
+#print axioms TagRelay.Apex.Minimal.alphabet
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Selvedge.Wide.initial
+#print axioms TagRelay.Apex.Selvedge.Wide.aligned
+#print axioms TagRelay.Apex.Selvedge.Wide.budget
+#print axioms TagRelay.Apex.Selvedge.Wide.Installed.final
+#print axioms TagRelay.Apex.Selvedge.Wide.Installed.landed
+#print axioms TagRelay.Apex.Selvedge.Wide.Installed.last
+#print axioms TagRelay.Apex.Selvedge.Wide.Installed.steady
+#print axioms TagRelay.Apex.Selvedge.Wide.Installed.west
+#print axioms TagRelay.Apex.Selvedge.Wide.east
+#print axioms TagRelay.Apex.Selvedge.Wide.common
+#print axioms TagRelay.Apex.Selvedge.Wide.width
+#print axioms TagRelay.Apex.Selvedge.Wide.bound
+#print axioms TagRelay.Apex.Selvedge.Wide.physical
+#print axioms TagRelay.Apex.Selvedge.Wide.encoded
+#print axioms TagRelay.Apex.Selvedge.Wide.endingSame
+#print axioms TagRelay.Apex.Selvedge.Wide.suffix
+#print axioms TagRelay.Apex.Selvedge.Wide.cone
+#print axioms TagRelay.Apex.Selvedge.Wide.column
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Beacon.Long.high
+#print axioms TagRelay.Apex.Beacon.Long.cover
+#print axioms TagRelay.Apex.Beacon.Long.gap
+#print axioms TagRelay.Apex.Beacon.Long.Frame.exact
+#print axioms TagRelay.Apex.Beacon.Long.stream
+#print axioms TagRelay.Apex.Beacon.Long.finite
+#print axioms TagRelay.Apex.Beacon.Long.complete
+#print axioms TagRelay.Apex.Beacon.Long.tables
+#print axioms TagRelay.Apex.Beacon.Long.execute
+#print axioms TagRelay.Apex.Beacon.Long.installed
+#print axioms TagRelay.Apex.Beacon.Long.board
+#print axioms TagRelay.Apex.Beacon.Long.encoded
+#print axioms TagRelay.Apex.Beacon.Long.replay
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Tag.unique
+#print axioms TagRelay.Apex.Tag.allowedStep
+#print axioms TagRelay.Apex.Tag.correct
+#print axioms TagRelay.Apex.Tag.empty
+#print axioms TagRelay.Apex.Tag.clock
+#print axioms TagRelay.Apex.Tag.execute
+#print axioms TagRelay.Apex.Tag.physical
+#print axioms TagRelay.Apex.Tag.cycle
+#print axioms TagRelay.Apex.Tag.appends
+#print axioms TagRelay.Apex.Tag.Screen.data
+#print axioms TagRelay.Apex.Tag.Screen.occupied
+#print axioms TagRelay.Apex.Tag.Screen.head
+#print axioms TagRelay.Apex.Tag.Screen.feedback
+#print axioms TagRelay.Apex.Tag.Screen.recurrent
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Pin.pair
+#print axioms TagRelay.Apex.Pin.onto
+#print axioms TagRelay.Apex.Pin.landed
+#print axioms TagRelay.Apex.Pin.single
+#print axioms TagRelay.Apex.Pin.generated
+#print axioms TagRelay.Apex.Pin.result
+#print axioms TagRelay.Apex.Pin.ordinary
+#print axioms TagRelay.Apex.Pin.Serial.resume
+#print axioms TagRelay.Apex.Pin.Serial.one
+#print axioms TagRelay.Apex.Pin.Serial.raw
+#print axioms TagRelay.Apex.Pin.Serial.feedback
+#print axioms TagRelay.Apex.Pin.Serial.fifo_three
+#print axioms TagRelay.Apex.Pin.Serial.circulating
+#print axioms TagRelay.Sixteen.Switch.lower
+#print axioms TagRelay.Sixteen.Switch.efficient
+#print axioms TagRelay.Sixteen.Switch.optimal
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Tag.Select.changed
+#print axioms TagRelay.Apex.Tag.Select.omitted
+#print axioms TagRelay.Apex.Tag.Select.switch
+#print axioms TagRelay.Apex.Tag.Latch.gate
+#print axioms TagRelay.Apex.Tag.Latch.switch
+#print axioms TagRelay.Apex.Tag.Latch.persistent
+#print axioms TagRelay.Apex.Tag.Latch.rearm
+#print axioms TagRelay.Apex.Tag.Latch.selects
+#print axioms TagRelay.Apex.Tag.Latch.relayed
+#print axioms TagRelay.Apex.Tag.Latch.difference
+#print axioms TagRelay.Apex.Tag.Latch.detected
+#print axioms TagRelay.Apex.Tag.Latch.input_bit
+#print axioms TagRelay.Apex.Tag.Latch.slots
+#print axioms TagRelay.Apex.Tag.Latch.selective_slots
+#print axioms TagRelay.Apex.Tag.Latch.physical
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Selvedge.Flip.ready
+#print axioms TagRelay.Apex.Selvedge.Flip.received
+#print axioms TagRelay.Apex.Selvedge.Flip.single
+#print axioms TagRelay.Apex.Selvedge.Flip.renewed
+#print axioms TagRelay.Apex.Selvedge.Flip.original
+#print axioms TagRelay.Apex.Selvedge.Flip.suffix
+#print axioms TagRelay.Apex.Selvedge.Flip.during
+#print axioms TagRelay.Apex.Selvedge.Flip.preserved
+#print axioms TagRelay.Apex.Selvedge.Flip.beforeReturn
+#print axioms TagRelay.Apex.Selvedge.Flip.afterReturn
+#print axioms TagRelay.Apex.Selvedge.Flip.detected
+#print axioms TagRelay.Apex.Selvedge.Flip.encoded
+#print axioms TagRelay.Apex.Selvedge.Flip.closing
+#print axioms TagRelay.Apex.Selvedge.Flip.advance
+#print axioms TagRelay.Apex.Selvedge.Flip.finite
+#print axioms TagRelay.Apex.Selvedge.Flip.relative
+#print axioms TagRelay.Apex.Selvedge.Flip.disagreement
+#print axioms TagRelay.Apex.Selvedge.Flip.usual
+#print axioms TagRelay.Apex.Selvedge.Flip.forced
+#print axioms TagRelay.Apex.Selvedge.Flip.sole
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Clocked.simulation
+#print axioms TagRelay.Apex.Clocked.visit
+#print axioms TagRelay.Apex.Clocked.starts
+#print axioms TagRelay.Apex.Clocked.correct
+#print axioms TagRelay.Apex.Tag.RowWord.fires
+#print axioms TagRelay.Apex.Tag.RowWord.forces
+#print axioms TagRelay.Apex.Tag.RowWord.launch
+#print axioms TagRelay.Apex.Tag.RowWord.minimal
+#print axioms TagRelay.Apex.Tag.RowWord.marked
+#print axioms TagRelay.Apex.Tag.RowWord.alarm
+#print axioms TagRelay.Apex.Tag.RowWord.first
+#print axioms TagRelay.Apex.Tag.RowWord.clocked
+#print axioms TagRelay.Apex.Tag.RowWord.simulation
+#print axioms TagRelay.Apex.Tag.RowWord.starts
+#print axioms TagRelay.Apex.Tag.RowWord.correct
+#print axioms TagRelay.Apex.Tag.RowWord.physical
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Tag.west
+#print axioms TagRelay.Apex.Tag.Short.setup
+#print axioms TagRelay.Apex.Tag.Short.packet
+#print axioms TagRelay.Apex.Tag.Short.boundary
+#print axioms TagRelay.Apex.Tag.Short.along
+#print axioms TagRelay.Apex.Tag.Short.front
+#print axioms TagRelay.Apex.Tag.Short.collected
+#print axioms TagRelay.Apex.Tag.Short.landed
+#print axioms TagRelay.Apex.Tag.Short.late
+#print axioms TagRelay.Apex.Tag.Short.exclude
+#print axioms TagRelay.Apex.Tag.Short.during
+#print axioms TagRelay.Apex.Tag.Short.alarm
+#print axioms TagRelay.Apex.Tag.Short.physical
+#print axioms TagRelay.Apex.Tag.Short.live
+#print axioms TagRelay.Apex.Tag.Short.minimal
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
