@@ -2038,3 +2038,7 @@ import Rule30.ForwardLoomB75MeterTrack
 import Rule30.ForwardLoomBobbinScaleEdit
 import Rule30.TrackBeaconPeriodic
 import Rule30.TrackChimeHalt
+import Rule30.TrackOriginMeter
+import Rule30.TrackSyncResult
+import Rule30.TrackChimeGate
+import Rule30.FlareTrackCoincideStrideFamily
