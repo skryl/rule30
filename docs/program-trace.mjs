@@ -8,7 +8,7 @@ export function point(sim,tick,site,len,taps,id,label,info,role="Bit") {
 export function finish(sim,params,events,{span=112,lead=0,center=null,...extra}={}) {
   const checkpoints=events.map(e=>e.tick);
   const index=t=>events.findLastIndex(e=>e.tick<=t);
-  const focus=e=>e.site+(e.taps.length?e.taps[0]:e.raw.length/2);
+  const focus=e=>e.focus??e.site+(e.taps.length?e.taps[0]:e.raw.length/2);
   const move=t=>{
     const i=index(t),e=events[i],next=events[i+1];
     return Math.round(focus(e)+(next?(focus(next)-focus(e))*(t-e.tick)/(next.tick-e.tick):0));

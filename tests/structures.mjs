@@ -11,6 +11,8 @@ const items=new Map(terms.map(t=>[t.id,t]));
 assert.equal(items.size,terms.length);
 assert.deepEqual(new Set(terms.map(t=>t.topic)),new Set(Object.keys(topics)));
 const expected={
+  "drain-packet":"111101","third-arrival":"0000","regenerated-flag":"0110","repeated-empty-signal":"0110",
+  dyad:"101000100011111","four-input-pins":"0110","bobbin-record":"11010","nand-cascade":"1101",
   "rule-110-strip":"111","rule-110-ring":"1100","generated-enable":"000000001",
   "blank-packet":"000000000","moving-alarm":"0","pulse-marker":"0",
   "rule-110-window":"100","rule-110-emission":"1","center-out-scan":"1",

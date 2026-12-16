@@ -108,9 +108,10 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"A reliable halt signal",
-    summary:"Watch site 2 for two consecutive lows. For every finite input to (00, 01), that single column reports whether the queue empties. The same test works for a decidable class of programs where every appended word has length divisible by the number of phases. Arbitrary tag programs still need an external reader.",
+    summary:"The moving queue follows arbitrary cyclic tag tables with an external reader. Bobbin, one five-rule table, compares two independently encoded numbers of any size. On specific inputs a physical clock hears a halt even after a missed packet. No single construction has both capabilities for a universal program.",
     needs:[
-      ["Queue", "Let generated data repeatedly decide whether to release the signal. In (00, 01), the initial barriers already decide whether it arrives. A late experimental edit can change the outcome."],
+      ["Bobbin", "Either compile a known universal program to the five rules or work directly with a known universal table. Nonregular input exhaustion alone does not imply universality."],
+      ["Queue", "Retain late choices as the tape grows. In Drain a second packet gets through, but the silent input is already protected by tick 9. Let the outcome depend on an arbitrarily late write."],
       ["Bell", "Select the decisive bit during the run. Pin can report any live bit at a time specified in the initial layout. A general computation has no known last tick."],
       ["Either layout", "For one universal table, prove that the physical signal appears exactly when the source reaches its marked instruction, including silence on every nonhalting input."],
     ],

@@ -42,6 +42,7 @@ export const memoryTitles={
 };
 
 export function memoryCaption(s){
+  if(s.send)return s.comparison;
   if(!s.flip)return memoryTitles[s.mode][2];
   const [t,j]=s.edit;
   return `Diagnostic copy · One cell at site ${String(j).replace("-","−")} is inverted after tick ${t.toLocaleString("en-US")}. All later cells evolve under Rule 30.`;

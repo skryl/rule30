@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,854);
+  assert.equal(titles.size,879);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -576,6 +576,41 @@ function replayStorage(params) {
   const {mode,word,state,seed,flip,edit}=sim;
   memories.push({mode,word,state,seed,flip,edit,samples:sim.events.map(e=>[e.tick,e.site,e.raw]).concat(sim.minus?.records??[]).sort((a,b)=>a[0]-b[0])});
   return sim;
+}
+// One initial row per input. Compare all marked windows, including the
+// diagnostic taps sampled just before the one-cell interventions.
+{
+  const orbit=(mode,word)=>replayStorage({mode,word});
+  for(const [word,t] of [["010",273],["011",null],["010/W",295],["010/P",2319],["010/R",570],["010/E",570]]){
+    const {send}=orbit("drain",word);
+    assert.equal(send.caught,t);
+    assert.equal(send.start,t===null?-1:t+29);
+    if(word==="010")assert.deepEqual(send.attempts,[227,273]);
+  }
+  for(const [word,t] of [["1",702],["0",null],["1/X",2110],["EARLY",31]])
+    assert.equal(orbit("miss2",word).send.caught,t);
+  for(const word of ["1","0","1/X","1/Y","1/Z","1/W","1/A","1/P"])
+    assert.equal(orbit("flaglink",word).send.start,word==="1"?21479:-1);
+  for(const [word,hits] of [["00",[966,7515]],["01",[1235]],["10",[4787]],["11",[]],
+    ["00/A",[4572]],["00/B",[966]],["01/A",[]],["10/B",[]]])
+    assert.deepEqual(orbit("dyad",word).send.hits,hits);
+  for(const [word,alarm] of [["D/101",172970],["D/110",86961],["E/101",952],["E/101/X",172970],
+    ["D/100",-1],["X/101",-1],["E/111",952]])
+    assert.equal(orbit("repeater",word).send.start,alarm);
+  for(const bits of ["00","01","10","11"]){
+    const word="00"+bits,[a,b]=[...bits].map(Number),r=1-a*b;
+    const data=orbit("nandpair",word).send.turns;
+    assert.equal(data[1].bits,"0"+bits+r);
+    assert.equal(data[2].bits,bits+r+(1-b*r));
+  }
+  for(const word of ["0110","1110"]){
+    const data=orbit("bitqueue",word).send.turns;
+    assert.equal(data[4].bits,[...word].map(c=>1-c).join(""));
+    assert.equal(data[8].bits,word);
+  }
+  for(const [mode,word] of [["drain","0100"],["miss2","0/X"],["flaglink","0/P"],
+    ["dyad","10/A"],["repeater","D/101/X"],["bitqueue","100"],["nandpair","11001"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
 }
 {
   const input="1001110100110101",expected="1011011101111111",next="1111110111000001";

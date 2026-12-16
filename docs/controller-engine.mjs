@@ -1,3 +1,4 @@
+import * as send from "./send-runs.mjs";
 import {ruleScan,strip110,ring110,wave110} from "./rule110.mjs";
 import {tagRun,fourRun} from "./four-station.mjs";
 import {pollRun,linkRun,rivetRun} from "./field.mjs";
@@ -81,6 +82,13 @@ import {fourkey,carryscan,walltest} from "./four.mjs";
 import {twowrites,routed,glider,seam,duplex} from "./record.mjs";
 
 export const controllerModes={
+  drain:["Retry after the tag queue empties","010","Tape / edit",0],
+  repeater:["Resend until the clock listens","D/101","Tape / gate",0],
+  flaglink:["Follow a generated 0110 to the alarm","1","Bit / edit",0],
+  miss2:["Catch a third arrival","1","Input / edit",0],
+  dyad:["Hear two regenerated queue bits","00","Pair / edit",0],
+  bitqueue:["Rotate four cyclic tag records","0110","Records",0],
+  nandpair:["Chain two NAND operations","0011","Four bits",0],
   stopcell:["Listen at one cell","0","Site 183",0],
   siren:["A reserved halt flag","0110","Output",0],
   bell:["One tick to mark a halt","1","Tape",0],
@@ -310,6 +318,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
+  drain:send.portRun,repeater:send.retryRun,flaglink:send.linkRun,miss2:send.portRun,dyad:send.dyadRun,bitqueue:send.bankRun,nandpair:send.bankRun,
   ring110,pulse110:wave110,bell110:wave110,strip110,scan110:ruleScan,fold110:ruleScan,twice110:ruleScan,fold2:ruleScan,atlas110:ruleScan,
   qpriority:priority,qcommon:priority,qcopy:copy,bdot:approach,bedge:approach,bcollide:collide,bcut:collide,
   qsum:register,qthree:register,bglimpse:glimpse,bselect:selected,bpair:selected,

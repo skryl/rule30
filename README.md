@@ -38,6 +38,29 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+### Bobbin and the halt signal
+
+Bobbin repeats five rules, `10000`, `00100`, `01000`, `0`, `00110`.
+Pop one bit per command. A one appends the current rule. A zero appends
+nothing. Advance the instruction either way. **An empty queue halts.**
+For example, `0001 → 001 → 01 → 1 → 0 → empty`. The last zero was
+written during the run. Rule 30 itself continues to evolve.
+
+[Two record types plus one zero](FORWARD_LOOM_BOBBIN_FIFO.md) encode
+every input of this fixed table. Bobbin can compare [two independently
+encoded numbers of arbitrary size](FORWARD_LOOM_BOBBIN_DEPTH.md).
+It empties exactly when they are equal. This rules out finite-state
+recognition of its halting inputs. The representation grows exponentially
+with depth. **Bobbin universality is open**, as is a fixed Rule 30 alarm
+covering all such inputs.
+
+| Try an ordinary trajectory | What the cells show |
+| --- | --- |
+| [Four Bobbin records](https://rule30.computer/#circuits?demo=growth&mode=bitqueue&t=40761) | [Four independent inputs](HIDDEN_TILE_HOLLY_APEX_SOCKET.md) rotate and complement. The first pass takes four returns. |
+| [One NAND feeds another](https://rule30.computer/#circuits?demo=growth&mode=nandpair&t=86793) | A different control keeps both inputs and both answers. [Spindle](FORWARD_LOOM_SPINDLE_CIRCUIT.md) also connects two actual Bobbin pair computations. |
+| [Repeated sends](https://rule30.computer/#circuits?demo=growth&mode=repeater&t=173456) | On [restricted Bobbin tapes](FORWARD_LOOM_RETRY.md), every empty return produces `0110`. A closed receiver can accept a later copy. |
+| [Miss then catch](https://rule30.computer/#circuits?demo=growth&mode=drain&t=273) | A [different two-rule program](COMPASS_QUEUE_FLARE_RESEND_DRAIN.md) empties at 57. The packet at 227 misses, the copy at 273 lands and the first `00` at site 2 ends at 303. |
+
 **Can Rule 30 simulate Rule 110?** [Choose a simulation](https://rule30.computer/#circuits?category=simulation)
 or [see the proof checklist](https://rule30.computer/#proof?route=simulation).
 The experiments separate the size of the row from the number of updates.
