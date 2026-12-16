@@ -29,7 +29,7 @@ h3,.light,.eyebrow{font:500 11px/1.4 var(--mono);letter-spacing:.092em;text-tran
 p{color:var(--muted);line-height:1.57}
 code,.mono,.micro,.offset,.code-row button,.minor,.time,.bit b,.signal,.binary,.eight,.map{font-family:var(--mono);font-weight:500}
 code{color:#c5e8ef;font-size:.9em}
-.row,.actions,.bar,.legend,.plot-tools,.metadata,.dialog-top,.next,.choose,.inputs,.current-gate,.controls,.transport,.preset,.speeds,.opcodes a,.experiment-links,.topbar .wrap,nav,.brand,.github,.source,.text-link,.bar h2,.outline,.plain,.icon,.solid,.play,.frame,.micro,#pulses,footer{display:flex;align-items:center;gap:10px}
+.row,.actions,.bar,.legend,.plot-tools,.metadata,.dialog-top,.next,.choose,.inputs,.current-gate,.controls,.transport,.preset,.speeds,.opcodes a,.topbar .wrap,nav,.brand,.github,.source,.text-link,.bar h2,.outline,.plain,.icon,.solid,.play,.frame,.micro,#pulses,footer{display:flex;align-items:center;gap:10px}
 .spread,.plot-tools,.dialog-top,.next,footer{justify-content:space-between}
 .wrap{max-width:1296px;width:91%;margin:0 auto}
 .topbar{border-bottom:1px solid #212b34;background:#0c1116}
@@ -186,9 +186,9 @@ dialog .row{margin:8px 0}
 .lessons b{color:var(--text)}
 .lessons li::marker{color:var(--accent)}
 .opcodes{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:12px 0 21px}
-.opcodes a,.experiment-links a{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:10px;font-size:14px;font-weight:500;line-height:1.2}
+.opcodes a{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:10px;font-size:14px;font-weight:500;line-height:1.2}
 .opcodes a{min-width:0;gap:8px}
-.opcodes a:hover,.opcodes a[aria-current],.experiment-links a:hover,.experiment-links a[aria-current]{color:var(--accent);background:#1a2b1f;border-color:#719c56}
+.opcodes a:hover,.opcodes a[aria-current]{color:var(--accent);background:#1a2b1f;border-color:#719c56}
 .opcodes b{flex-shrink:0;font-size:15px;width:26px;height:28px}
 .opcodes a[aria-current] b{background:var(--accent);color:#112011}
 .inputs{margin-left:10px;font-size:14px}
@@ -212,14 +212,6 @@ dialog .row{margin:8px 0}
 .deep>p{margin:18px 0}
 .deep p{max-width:84ch}
 .deep .minor{font-size:13px}
-.circuit-tabs{display:grid;gap:8px;margin:-6px 0 20px}
-.experiment-links{gap:7px;flex-wrap:wrap}
-.experiment-links>span{width:86px;font-size:14px;color:var(--muted)}
-.experiment-links a{padding:10px 14px;white-space:nowrap}
-@media(max-width:1200px){
-  .experiment-links a{padding:9px 10px;font-size:13px}
-  .experiment-links>span{width:74px;font-size:13px}
-}
 #bits{width:145px;font-size:15px;text-align:left}
 #demo-input label{color:var(--muted);font-size:14px}
 #demo-input .preset{margin-right:10px}

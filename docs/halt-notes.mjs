@@ -10,7 +10,7 @@ import * as canals from "./halt-canal-notes.mjs";
 import * as registers from "./halt-register-notes.mjs";
 import * as live from "./halt-live-notes.mjs";
 import {titles,notes,steps,results} from "./halt-line-notes.mjs";
-export const haltRevision="bc263b9ea0085fb2a4ff6a88e78ee8b59911616e";
+export const haltRevision="a14367bd73901c9effaa9a70948281b2e16d69fe";
 
 export const haltTitles={
   ...retry.titles, ...autonomous.titles, ...oscillators.titles, ...feedback.titles, ...reading.titles, ...trials.titles, ...receivers.titles, ...contacts.titles, ...canals.titles, ...registers.titles, ...live.titles, ...titles,
@@ -130,6 +130,7 @@ export function haltTimeline(s,link){
 }
 
 const run=(mode,t,word="")=>"circuits?demo=growth&mode="+mode+"&t="+t+(word?"&word="+encodeURIComponent(word):"");
+export const simulationResults=autonomous.simulation(haltRevision,run);
 export const haltResults=[
   ...autonomous.results(haltRevision,run),
   ["Four readings of one fixed cell",[

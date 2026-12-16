@@ -479,9 +479,9 @@ limitations on test programs. A different [active word](../WATCH_HEAD_BEACON.md)
 can change the orbit near both fronts. Every bit can decide whether
 a four-rule queue empties or grows forever.
 
-## Five routes under study
+## Six routes under study
 
-The paper describes [five possible constructions](https://rule30.computer/rule30-computer.pdf#page=177).
+The [paper](https://rule30.computer/rule30-computer.pdf#page=177) introduces the original five routes. The new route uses Rule 110 directly.
 One working construction that meets the [full proof obligations](https://rule30.computer/rule30-computer.pdf#page=179)
 would settle the question. These are our current priorities, based on
 which parts of a proof already work together in a single run. Each
@@ -490,13 +490,36 @@ link in the first column opens the Lean results for that approach.
 | Approach | What works | Next step toward a proof |
 | --- | --- | --- |
 | [1. Cyclic tag systems](https://rule30.computer/#proof?route=tags) | [Queue](../COMPASS_QUEUE.md) and [Bell](../COMPASS_BELL.md) support arbitrary cyclic tag programs with a reader. | Detect a marked one directly, including arbitrarily late marks. Exclude false positives on every nonhalting input. |
-| [2. Two-counter machines](https://rule30.computer/#proof?route=counters) | [The two-counter route](../TWO_COUNTER.md) covers [every finite table](../TWO_RAY.md) with an external clock and a physical zero gate. [One base-six scan](../TWO_SIX.md) per instruction suffices in the symbolic model. [Eight physical ticks](../TWO_SIX_CELL.md) give the selected label, both updated registers and a sampled halt bit on one row. [Halving](../TWO_HALVE.md) and [live zero feedback](../TWO_FEEDBACK_FULL.md) have stationary detectors for specific programs. | Let the cells select the next valid register update for arbitrary programs and keep a stationary halt detector silent between instructions. |
-| [3. Recurrent memory and control](https://rule30.computer/#proof?route=memory) | A [signed result](../QUAD_FETCH.md) selects and changes one record. A [feedback loop](../QUAD_SHUTTLE.md) reuses its answer. | Repeat the entire read, compute and write cycle over growing storage while preserving every other record. |
-| [4. Growing word machines](https://rule30.computer/#proof?route=words) | A [single cell](../QUICK_LIBRARY_STEER_SIGNAL.md) signals a genuine turn of the growing register. | Encode a universal program whose data survive each rewrite. Make the turn correspond exactly to halting. |
-| [5. Arithmetic search](https://rule30.computer/#proof?route=arithmetic) | [One proposed solution](../Rule30/Diophantine.lean) can be tested on each run. | Generate every candidate and repeat the equation test on the same run until a solution is found. |
+| [2. Simulation](https://rule30.computer/#proof?route=simulation) | [Two full rows](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957), [any chosen finite depth](../FORWARD_LOOM_CAROUSEL.md) and [a recurring three-cell strip](../DOUBLE_RELAY_REEL_THREE.md) | Feed a growing region of generated neighbors into successive updates for unbounded time and transfer Cook’s halt event to a physical signal. |
+| [3. Two-counter machines](https://rule30.computer/#proof?route=counters) | [The two-counter route](../TWO_COUNTER.md) covers [every finite table](../TWO_RAY.md) with an external clock and a physical zero gate. [One base-six scan](../TWO_SIX.md) per instruction suffices in the symbolic model. [Eight physical ticks](../TWO_SIX_CELL.md) give the selected label, both updated registers and a sampled halt bit on one row. [Halving](../TWO_HALVE.md) and [live zero feedback](../TWO_FEEDBACK_FULL.md) have stationary detectors for specific programs. | Let the cells select the next valid register update for arbitrary programs and keep a stationary halt detector silent between instructions. |
+| [4. Recurrent memory and control](https://rule30.computer/#proof?route=memory) | A [signed result](../QUAD_FETCH.md) selects and changes one record. A [feedback loop](../QUAD_SHUTTLE.md) reuses its answer. | Repeat the entire read, compute and write cycle over growing storage while preserving every other record. |
+| [5. Growing word machines](https://rule30.computer/#proof?route=words) | A [single cell](../QUICK_LIBRARY_STEER_SIGNAL.md) signals a genuine turn of the growing register. | Encode a universal program whose data survive each rewrite. Make the turn correspond exactly to halting. |
+| [6. Arithmetic search](https://rule30.computer/#proof?route=arithmetic) | [One proposed solution](../Rule30/Diophantine.lean) can be tested on each run. | Generate every candidate and repeat the equation test on the same run until a solution is found. |
 
 [Misc](https://rule30.computer/#proof?route=misc) collects the shared
 results on logic, information flow and detector limits.
+
+## Simulating Rule 110
+
+[Cook’s construction](https://arxiv.org/abs/0906.3248) establishes
+universality for Rule 110. A simulation of those computations that
+preserves a recognizable halt event would give us a proof by reduction.
+
+In [the two-row demo](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957),
+each button is one logical cell. Select it to find the physical site
+and tick at which the answer appears. The simulator collects these
+answers. The Rule 30 evolution never reads the display. The [diagnostic
+flip](https://rule30.computer/#circuits?demo=growth&mode=twice110&word=00101%2FX&t=57)
+shows that a first-generation cell really can affect the second answer.
+
+[Carousel](../FORWARD_LOOM_CAROUSEL.md) takes a depth d and computes
+three values at that depth before using them in a real gate. It
+needs 12^d queries to copies of the raw bits per new arrival. The depth
+must be fixed when preparing the run. [Chain110](../FORWARD_LOOM_BRAID_CHAIN110.md)
+sends its output to the next gate automatically, but supplies
+only one of the three inputs this way. The other two still come from
+the prepared row. The missing construction must keep supplying the
+right neighboring values without a predetermined final generation.
 
 ## What can run repeatedly?
 

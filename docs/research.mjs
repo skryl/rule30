@@ -1,5 +1,5 @@
 import {counterGroups,counterRevision} from "./two-counter-notes.mjs";
-import {haltRevision,haltResults} from "./halt-notes.mjs";
+import {haltRevision,haltResults,simulationResults} from "./halt-notes.mjs";
 import {controllerTitles} from "./controller-notes.mjs";
 import {growthNotes,growthRevision} from "./growth-notes.mjs";
 // Pin the checked claims to their source. New results get their own revision.
@@ -172,6 +172,23 @@ export const approaches=[
       '<details><summary>Could we just track the tape edges?</summary><p>Bell’s outer edges move one site outward per tick, whatever the program does. A solid expanding block over a repeating stripe has exactly the same edge positions and gate readings. A reader that recovers the program and verifies its history from those distances will even accept the same answers on the block.</p><p>The end of the logical queue is different. Writes move it, and the first flag changes a cell at a known offset from the old end. We can track that end with external memory. The goal is a signal we can trust by looking at the cells themselves.</p><a class="source" href="'+home+'/blob/'+growthRevision+'/COMPASS_SEAL_CONTROL.md">The block experiment →</a><a class="source" href="'+home+'/blob/'+growthRevision+'/COMPASS_SWING.md">Following the flag →</a></details>',
       '<details><summary>External theorem · cyclic tag universality</summary><p>The planned reduction uses a fixed cyclic tag program from the repaired Neary–Woods construction. A mark means phase h encounters a 1 before the step. An empty queue stays silent. This source theorem sits outside the local Lean build.</p><a class="source" href="https://arxiv.org/pdf/2611.29559v2#page=3">Halava, §2.1, Lemma 1 →</a></details>',
       '<details><summary>Compare with Rule 110</summary><p>Cook’s construction compiles a universal computation into a periodic setting and shows its interactions compose indefinitely. Rule 30 has several working components on different backgrounds. Their compatibility and unbounded composition remain open.</p><a class="source" href="https://arxiv.org/abs/0906.3248">Cook on Rule 110 →</a></details>',
+    ],
+  },
+
+  {
+    id:"simulation", name:"Simulation", short:"Simulation",
+    gap:"Keep updating Rule 110",
+    summary:"Rule 110 is universal. If a single Rule 30 setup can run Cook’s Rule 110 computations for as long as needed and report their halts, Rule 30 inherits universality. Today we can choose any finite depth before startup. A different experiment keeps updating three adjacent cells forever. We still need both unlimited time and room for growing data in the same construction.",
+    needs:[
+      ["Start from the program", "Encode the input between fixed periodic backgrounds without specifying a stopping time. Carousel currently needs more copies of the raw input for each extra generation."],
+      ["Reuse generated rows", "Feed each new value to the neighboring updates that need it. Prove the same layout works at the next step as the active region grows. The cells can arrive at different ticks."],
+      ["Recognize a halt", "Make a fixed local signal report Cook’s halt event, and prove that it stays absent on every nonhalting input. An external reader assembling scattered samples cannot supply this step."],
+    ],
+    groups:simulationResults,
+    notes:[
+      '<details><summary>How can one row be spread across many ticks?</summary><p>Think of a loop visiting array elements. At each scheduled place and time, one Rule 30 cell holds an answer. The simulator puts those answers in order so you can see the whole Rule 110 row. It never writes that assembled row back into the simulation.</p></details>',
+      '<details><summary>Why doesn’t any chosen depth suffice?</summary><p>Choose a depth of 100 and the compiler can build a run to that depth. If the program halts at 101, that run need not reach the halt. We need one initialization that keeps working without a bound. The repeating three-cell strip can run forever but has only eight possible logical rows.</p></details>',
+      '<details><summary>External theorem · Rule 110 universality</summary><p>Matthew Cook showed that periodic backgrounds and a finite program region suffice for universal computation in Rule 110. His construction supplies a distinctive local halt pattern. Our Lean results verify parts of the Rule 30 simulation. The transfer of the full computation and its halt condition is open.</p><a class="source" href="https://arxiv.org/abs/0906.3248">Cook’s construction →</a></details>',
     ],
   },
 

@@ -1,5 +1,7 @@
 # A complete two-sided Rule 110 update
 
+[Scan from the middle out](https://rule30.computer/#circuits?demo=growth&mode=fold110&t=686) · [Simulation checklist](https://rule30.computer/#proof?route=simulation)
+
 For any Rule 110 row, **one unedited Rule 30 orbit emits the next
 value of every cell**, from the center outward. Each value is a
 single physical cell. Read one every 45 ticks, moving 27 sites west.

@@ -291,6 +291,13 @@ entry("Reread after four turns","station4",342191,[2560],
   "HIDDEN_TILE_HOLLY_FOUR_STATION",
   "four returned write stationary");
 
+entry("Simultaneous answers","atlas110",26,[14,-10],
+  "Answers emitted at different times appear together on one physical row.",
+  "Site 14 carries the earlier one. Site −10 holds the new zero. This pair is the update of the two middle positions of 0111.",
+  "FORWARD_LOOM_ATLAS",
+  "Rule 110 aligned checkpoint memory repeated east",
+  26);
+
 topic="queue";
 entry("Queue","loopback",22,[22,23],
   "First-in, first-out storage. A read removes a symbol from the front, and a write adds symbols at the back.",
@@ -491,6 +498,13 @@ entry("Bare clock vote","poll",0,[24,30,41],
   "WATCH_HEAD_CANAL_POLL",
   "repetition majority fault protection Canal");
 
+entry("Rule 110 window","scan110",15,[-3,-6,-9],
+  "Three cells hold neighboring input bits for one update of Rule 110.",
+  "Read from east to west. Sites −3, −6 and −9 now hold 100. The last two cells from the previous triple became the first two of this one.",
+  "FORWARD_LOOM_BRAID_SCAN",
+  "sliding window adjacent cells cellular automaton one generation",
+  15);
+
 topic="control";
 entry("Selector","deck",11,[2],
   "A control that chooses one of two possible values or actions.",
@@ -609,6 +623,31 @@ entry("Rivet alarm","rivet",649,[-3,-2,0],
   "The fourth cell at −1 can be either color. Compare the two inputs that differ only at 165.",
   "COMPASS_BELL_SEVEN_SOUND_RIVET_FREE",
   "Bell oscillator low detector");
+
+entry("Rule 110 emission","scan110",11,[-1],
+  "One physical Rule 30 cell holds the result of a Rule 110 operation.",
+  "The original triple 010 makes this bit high. After fifteen more ticks, the next answer appears nine sites west.",
+  "FORWARD_LOOM_BRAID_SCAN",
+  "scan generation output",
+  11);
+entry("Center-out scan","fold110",56,[-28],
+  "A way to serialize both halves of an infinite row by alternating between them.",
+  "The first answer came from the center. This is the next answer, one site left in the logical row. Its physical location is 27 sites west.",
+  "FORWARD_LOOM_BRAID_SCAN_FOLD",
+  "folded two sided Rule 110 integer positions",
+  50);
+entry("Active-low output","twice110",33,[-10],
+  "A zero at a physical cell encodes a logical one.",
+  "Look at site −10. On tick 26 its zero gives a one for generation one. On tick 33 another zero gives a one for generation two.",
+  "FORWARD_LOOM_BRAID_DUPLEX",
+  "Rule 110 second generation inverse encoding",
+  24);
+entry("Paired generations","fold2",57,[-28],
+  "A single site gives the first and second updates of one logical position.",
+  "At site −28 the physical bit is one on tick 50 and zero on tick 57. Inverting both gives first a zero and then a one at logical position 0.",
+  "FORWARD_LOOM_BRAID_DUPLEX_FOLD",
+  "Rule 110 two rows orbit fixed depth",
+  35);
 
 topic="space";
 entry("Site","loopback",11,[22],

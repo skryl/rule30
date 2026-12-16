@@ -39,6 +39,7 @@ function comparison(){
 
 const demos={
   tags:["fourtag&t=208611","Follow a generated head"],
+  simulation:["fold2&t=957","Explore two full rows"],
   counters:["joint&x=3&y=0&t=10","Step through two zero tests","counters"],
   memory:["shuttle&t=1459","Follow a stored result"],
   words:["stopcell&t=485","See a stop signal"],
@@ -62,6 +63,11 @@ function section(route,index){
     <div class="route-overview">
       <p>${summary}</p>
       ${id==="tags"?comparison():""}
+      ${id==="simulation"?`<div class="pulse-comparison">
+        <span>Trace a Rule 110 update in Rule 30</span>
+        <a href="#circuits?category=simulation">Browse simulations →</a>
+        <a href="#circuits?demo=growth&mode=twice110&word=00101%2FX&t=57">Flip the first result →</a>
+      </div>`:""}
       ${needs?missing(needs):""}
     </div>
     <h3 class="verified">Lean results <span>${size(route)}</span></h3>
@@ -84,7 +90,7 @@ function jump({id,name,short,needs,gap},i){
 export function roadmap(){
   return `<div class="intro proof-intro">
     <div><h1>Is Rule 30 universal?</h1>
-      <p><strong>Still open.</strong> Five approaches, ranked by how close each is to a complete proof.</p>
+      <p><strong>Still open.</strong> Six approaches, each with verified results and a checklist of missing steps.</p>
     </div>
     <div class="actions"><a class="outline" href="${home}/blob/main/PROOF_PLAN.md">Proof plan ↗</a>
       <a class="outline" href="./rule30-computer.pdf">Whitepaper ↓</a></div>
@@ -124,7 +130,7 @@ export function showProofs(root,params){
     const topics=[...card.querySelectorAll(".proof-topic")].map(topic=>{
       const title=topic.querySelector("summary span").textContent;
       const entries=[...topic.querySelectorAll(".proof-item")].map(item=>({
-        item, text:[title,item.dataset.module,item.textContent].join(" ").toLowerCase()
+        item, text:[card.querySelector("h2").textContent,card.dataset.route==="simulation"?"Rule 110":"",title,item.dataset.module,item.textContent].join(" ").toLowerCase()
       }));
       return {topic,entries,count:topic.querySelector(".proof-count")};
     });

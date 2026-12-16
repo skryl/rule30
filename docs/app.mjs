@@ -301,24 +301,17 @@ const circuitGroups=[
   ]],
   ["Logic",[...Object.entries(experiments).map(([id,entry])=>[id,entry.title]),["programs","Programs"]]]
 ];
-function circuitTabs(selected) {
-  const links=document.createElement("div");
-  links.className="circuit-tabs";
-  links.innerHTML=circuitGroups.map(([name,items])=>
-    `<div class="experiment-links" role="group" aria-label="${name}"><span>${name}</span>`+
-    items.map(([key,title])=>`<a href="#circuits?demo=${key}" ${key===selected?'aria-current="true"':""}>${title}</a>`).join("")+
-    "</div>").join("");
+function circuitBrowser(selected,params) {
   const choose=document.createElement("label");
   choose.className="small-lab";
-  choose.innerHTML='Circuit <span class="preset"><select aria-label="Circuit">'+
+  choose.innerHTML='Family <span class="preset"><select aria-label="Circuit family">'+
     circuitGroups.map(([name,items])=>`<optgroup label="${name}">`+
       items.map(([key,title])=>`<option value="${key}">${title}</option>`).join("")+"</optgroup>").join("")+
     '</select>'+icon("down",14)+'</span>';
   const select=$("select",choose);
   select.value=selected;
   select.onchange=()=>go(navTo("circuits",{demo:select.value}));
-  $(".intro",main).after(links,choose);
-  $(".intro .actions",main).prepend(catalog(main,experiments));
+  catalog(main,experiments,choose,selected,params);
 }
 async function table(name) {
   const response=await fetch(new URL("./"+name+".json",import.meta.url));
@@ -326,6 +319,9 @@ async function table(name) {
   return response.json();
 }
 async function circuits(params) {
+  if(params.get("category")==="simulation"&&!params.has("demo")){
+    params.set("demo","growth");params.set("mode","fold2");
+  }
   const url=location.href, demo=params.get("demo"), ui={main,params,share,navTo,shareButton,intro};
   try {
     if(Object.hasOwn(experiments,demo))basicCircuit(params,demo);
@@ -356,7 +352,7 @@ async function circuits(params) {
       if(location.href!==url)return;
       player=feedback({...ui,templates,go});
     }
-    circuitTabs(circuitGroups.some(([,items])=>items.some(([id])=>id===demo))?demo:"queue");
+    circuitBrowser(circuitGroups.some(([,items])=>items.some(([id])=>id===demo))?demo:"queue",params);
   } catch(error) {
     if(location.href!==url)return;
     main.innerHTML='<div class="intro"><p role="alert">Could not load the circuit. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30">Read the research →</a></div>';

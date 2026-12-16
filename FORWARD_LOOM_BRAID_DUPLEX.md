@@ -1,5 +1,7 @@
 # Two Rule 110 updates on a single Rule 30 orbit
 
+[Run two generations](https://rule30.computer/#circuits?demo=growth&mode=twice110&t=213) · [Simulation checklist](https://rule30.computer/#proof?route=simulation)
+
 Duplex is a fixed-depth streaming transducer. It consumes the original
 input once. Two lines of physical Rule 30 cells give the first and second
 Rule 110 updates, in each case with **active-low** encoding. A physical
