@@ -1664,6 +1664,9 @@ import Rule30.QueueVetoConvoyResult
 import Rule30.HiddenTileHollyNineAtlas
 import Rule30.ForwardLoomCarouselFeedback
 import Rule30.HiddenTileHollyNineSevenRead
+import Rule30.CopperGuardBatchMiss
+import Rule30.QueueDialChorusTiming
+import Rule30.CanalSpareResult
 import Rule30.ForwardLoomBraidChain110Reuse
 import Rule30.CompassQueueFlareAnchorResult
 import Rule30.HiddenTileHollyNineSevenBreak
