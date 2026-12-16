@@ -1,0 +1,53 @@
+import Rule30.PentaBridgeFilm
+
+/-! A second common strip, for the one-cell input. The generic
+Bridge checker verifies all 6239 strict history pairs, all 3901
+open centers, and the two terminal values. -/
+namespace Rule30.Penta.Needle.One
+set_option Elab.async false
+
+def strip : Nat :=
+  [0x0000000000000000000000000000000003306485f200a9bc2b7c847f4579afbf,
+   0xd9321ced3ae55b6a43224f20c6bcd236839bf751262697fcd4333fe2c191f6d2,
+   0x8b486e7e14f0d6c12002ed6580bd2d6bce6ce0d773a8e5e33ab37b2c148ddc3b,
+   0x70da7ffe6669b74570b02228b335c5c8a501a0c1001a703e3d1ae326dd58cb8f,
+   0x09906e4e07a08c031e5e9072d77069fb41f260e8c4efe612f0583632597f83ea,
+   0xcc3f82f3d2f9567ee56b2870bb8d02b56cc0c5a1c6df1f3d69f09c5d0aa4c73f,
+   0x81e689cbf99af61c45ffd39c523c28a2a6a3b5cf093ffd59ebbdfa30cd03ae4d,
+   0xbbacbe2ca60e7e8e44d4d86104ca175c2203df9553d2d554252fc49c0ff0f219,
+   0xe7ef509a86c449f1157bcda356f8dc83c8636569d7da4d110531f350154ad246,
+   0x6ef10f4812231c30ab1cf9d16cbb9f9017a58e9e81122fcc8863660f866b217a,
+   0x89c4d845e419a55e1a81889ad80eeb82c40d9f487b6d21c120a7eab7bbbd4dac,
+   0xb31eee9a3d9b969fcdc20ccc6fba4792e19b951f4a7a7fdd5d249c03b856a761,
+   0xfa4da4f16c997b48b57f2a8269a6633e561437f26a2010d8fa0ef276d6908b30,
+   0x27bb945ab6380f84ba45c7e581ca2079bfcba0578309947bf60e65ed7467329e,
+   0xcef3ccc180d679e18a8015d0174f444d1fddbdb7cc7d2858539e4202cc42f40f,
+   0xcc2ddd636bf72f7cc2d9d335e486fe61cb7cf4d63c9c5007025e1764f2ab4881,
+   0xbfee08fb75fcab40607924dfd15af50f342437534865205f5245d4e62a20405a,
+   0xef134edb7d8e50fa62711d23b509afe270cd0e4b25528646ad4dd8e4ecc22ae4,
+   0x3258f2c66f6b7f43ee725b7efeab38ed31337892c3f2cbbdd2fd343bc867bc3f,
+   0x7d1e755f9efbf4a87bf81df791235271121e289e55f412f91ae86da3cd24780d,
+   0x0beaf5334c6deadf0917f0496b2573f1577c0a0654d6ef6b7ee277a6b830851a,
+   0x97dc744d0602c032f72953fb03c650ab9aa3d145e509ff57fe80c5d361a1049a,
+   0x5f24cde0e9a25db1bc000ebfcfffcdc85864cafd445505de6833b3f90620ec81,
+   0xdb2d067ad6968570c0d8ec3f11aa356f793e6ed0e927873612d6d530956691aa,
+   0x988b92367a0fa9e01aa8c1f71125ac59ddffdf9ed48f5689f8b795a94cf08b3f,
+   0xab83d8f4601147931853238f6af3eaff2b6dade325d4b1b198352d23c10e3eae,
+   0x48aa2ef15076fb52523222cd2e5dd91ee76a61cb493a11c66500738ed638b97c,
+   0x6ab90abd1817fae7799c0397e89c3cd822e0b1c839584be18b1aa57f86e836bf,
+   0x64ae328ec2b703f35b1d4c7db4c565b7d5de373c801e1b4cde65bb2576f3e473,
+   0x16eb5acba7560a59d2d45655f3fc88ee10bacd44081fc8b2c4d7ffb0d6562036,
+   0x0e78e10f4d8bd4963bc246cf06257d8c95a92c3b02d957428656124347f68cdd].foldl
+   (fun t r => (t <<< 256) ||| r) 0
+
+def packed (b : Bool) : Nat :=
+  ((if b then 15261 else 15133) <<< 7802) ||| strip
+
+theorem single : packed true=packed false ^^^ 2^7809 := by decide +kernel
+
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 10000000 in
+theorem certificate : Bridge.check 3901 6239 (packed false) (packed true)=true := by
+  decide +kernel
+
+end Rule30.Penta.Needle.One
