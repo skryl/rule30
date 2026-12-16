@@ -42,3 +42,7 @@ class FrostTest(unittest.TestCase):
                              [100663317, 67108889, 16777240, 16777233])
             self.assertEqual(pins[0][2].tick, 134217751)
             self.assertEqual(replay(path, 1, 'scalar', True)[1], [row[:1] for row in pins])
+
+            self.assertEqual(replay(path, 3, flight=True)[1], rows)
+            self.assertEqual(replay(path, 1, "scalar", True, True)[1],
+                             [row[:1] for row in pins])

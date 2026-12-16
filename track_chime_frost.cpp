@@ -88,8 +88,14 @@ struct Monitor {
 }
 
 int main(int argc,char **argv) try {
-    bool pins=argc==4 && std::string(argv[3])=="--pins";
-    if(argc!=3 && !pins) throw std::invalid_argument("backend and visits required");
+    bool pins=false, flight=false;
+    if(argc<3) throw std::invalid_argument("backend and visits required");
+    for (int j=3;j<argc;++j) {
+        std::string flag(argv[j]);
+        if(flag=="--pins") pins=true;
+        else if(flag=="--flight") flight=true;
+        else throw std::invalid_argument("unexpected argument");
+    }
     std::string backend=argv[1];
     int target=std::stoi(argv[2]);
     if(target<1||target>3) throw std::invalid_argument("choose 1 to 3 visits");
@@ -117,13 +123,52 @@ int main(int argc,char **argv) try {
         for(int i=0;i<count;++i) v[i]=net[i].launch();
         U used=0;
 
+        // At n+8+h the two physical output bits on the ray pair
+        // scanned at n+h form the westbound header. Separate copies
+        // from this launch test the two fastest west dependencies.
+        std::array<Band,9> echo{};
+        Band rear=b, ahead=b;
+        if(flight) {
+            echo[0]=b;
+            for(int i=0;i<count;++i) {
+                rear.hi[i]^=U(1)<<(first+15-64);
+                ahead.hi[i]^=U(1)<<(first+14-64);
+            }
+            for(int j=1;j<=8;++j) {
+                echo[j]=echo[j-1];
+                step(echo[j],1);
+                step(rear,1);
+                step(ahead,1);
+                if(j<8) for(int i=0;i<count;++i) {
+                    int a=first+15-2*j;
+                    const auto& ref=echo[j];
+                    if(!(ref.read(i,a)&&ref.read(i,a+1)&&
+                         ref.read(i,a)!=rear.read(i,a)&&ref.read(i,a-1)!=ahead.read(i,a-1)))
+                        throw std::runtime_error("physical header launch failed");
+                }
+            }
+        }
         for(int k=first;k>0;k-=2) {
             bool quiet=true;
             for(int i=0;i<count;++i) {
                 if(log[i].count>=target) continue;
                 int pair=(int(b.read(i,k))<<1) | int(b.read(i,k-1));
+                if(flight && v[i].tag>=0) {
+                    const auto& ref=echo[8];
+                    if(k<2) throw std::runtime_error("diagnostic ray band too short");
+                    bool intact=ref.read(i,k-1)!=rear.read(i,k-1)&&ref.read(i,k-2)!=ahead.read(i,k-2);
+                    if(intact!=(ref.read(i,k)&&ref.read(i,k-1)))
+                        throw std::runtime_error("marker and causal break differ");
+                }
                 for(int side=0;side<2;++side) {
                     bool high=(pair>>(1-side))&1;
+                    if(flight) {
+                        // The controller sees only the missing high.
+                        high=!echo[8].read(i,k-side);
+                        if(v[i].tag>=0) for(int j=0;j<8;++j)
+                            if(echo[j].read(i,k-side)!=high)
+                                throw std::runtime_error("diagonal signature differs");
+                    }
                     if(v[i].tag>=0 && v[i].pulse && high)
                         log[i].observe(i,t,k-side,v[i].tag,pair);
                     if(log[i].count>=target) break;
@@ -133,6 +178,12 @@ int main(int argc,char **argv) try {
             }
             if(quiet) break;
             if(k==1) throw std::runtime_error("ray band too short");
+            if(flight) {
+                for(int j=0;j<8;++j) echo[j]=echo[j+1];
+                step(echo[8],1);
+                step(rear,1);
+                step(ahead,1);
+            }
             step(b,1);
             ++t;
             ++used;
