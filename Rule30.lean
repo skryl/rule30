@@ -1754,3 +1754,8 @@ import Rule30.ForwardLoomBobbinUnaryBits
 import Rule30.ForwardLoomSpindleVeto
 import Rule30.HiddenTileHollyApexSocketRun
 import Rule30.ForwardLoomBobbinNonregular
+import Rule30.HiddenTileHollyFortyFourWest
+import Rule30.ForwardLoomBraidBell110LadderFamily
+import Rule30.WatchHeadCanalConfluenceResult
+import Rule30.ForwardLoomSpindleCircuitEdit
+import Rule30.CompassQueueFlareResendRiseRoute
