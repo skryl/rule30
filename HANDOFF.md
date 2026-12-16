@@ -20,12 +20,24 @@ All publish to main. Team C owns the moving sender and guarded codes. Fetch befo
 Lean imports and declaration checks. The [Structures page](https://rule30.computer/#structures)
 links the physical examples to their replays.
 
-* [Meter](WATCH_HEAD_CANAL_METER.md) gives a stationary queue and
-  continuous detector at −26. Its moving source emits on a fixed mark.
-  Team C has [a one-bit sender](COUPLER.md) and a [guarded source](COPPER_GUARD.md).
-  The signal from a real marked write still needs to reach that sender.
-  [CyclicScan](CYCLIC_SCAN.md) reads unboundedly many generated pairs on
-  a second sweep. Further rounds still need fresh physical records.
+* **First priority**. [Scan → Meter](CYCLIC_SCAN_CANAL.md) now uses
+  a runtime FIFO decision to drive the [Coupler](COUPLER.md) and
+  [Meter](WATCH_HEAD_CANAL_METER.md). On every finite input to (11,00),
+  the source empties iff the receiver drains iff site −26 shows two
+  consecutive lows. The launch slot is fixed by length and the source
+  is decidable. Seek fresh rounds driven by the returned data and a
+  launch that can happen arbitrarily late on a fixed installation.
+  [Thirteen](WATCH_HEAD_CANAL_METER_THIRTEEN.md) gives a one-cell
+  trigger and reports on the empty command itself. [Ancestry](CANAL_ANCESTRY.md)
+  forces a late first contact into the correct phase. [Veto](QUEUE_VETO.md)
+  shows why the moving suffix alone can lose crucial launch history.
+* [Recall](FORWARD_LOOM_RECALL.md) returns one bit from site 85 to
+  a clock at zero. [Rejoin](FORWARD_LOOM_REJOIN.md) returns it to an
+  **active writer** accepting arbitrary continuations. Both use a fixed
+  pair of possible stored histories. Seek a repeatable physical return
+  for successive independent records. [Shelf](FORWARD_LOOM_BRAID_SHELF.md)
+  gives simultaneous replays of arbitrarily many actual gates but the
+  copies travel away from the processor.
 * [Span](HIDDEN_TILE_HOLLY_SPAN.md) retains three generated decisions
   behind arbitrary d00000 blocks. The older stream affects the western
   tail. [Octet](FORWARD_LOOM_OCTET.md) holds eight bits and computes a
@@ -33,22 +45,29 @@ links the physical examples to their replays.
   from this physical output to another write.
 * [Clash](COMPASS_BELL_SEVEN_SOUND_CLASH.md) detects a population
   imbalance with a single stationary clock and a tie cancels the break.
-  Input order is lost. Seek an order-sensitive second decision.
+  [Rivet](COMPASS_BELL_SEVEN_SOUND_RIVET.md) now handles arbitrarily
+  many consecutive 11 matches, then either direction of mismatch.
+  Find a generated pair stream without a prepared digit per block.
 * [Tripwire Exchange](QUICK_STOP_TRIPWIRE_EXCHANGE.md) sends a natural
   0101 to the [phase-independent receiver](QUICK_STOP_TRIPWIRE_PULSE.md)
   on tick 770. Exchanging sites 29–31 exchanges alarm dates 846 and 890.
   Find an indefinitely live control and tie delivery to a source halt.
 * [Cadence](QUICK_STOP_CADENCE.md) has a two-site head, 63 fitted inputs,
-  49 halts and 14 perpetual clocks. Remove fitted support. [Seam](FORWARD_LOOM_SEAM_READER.md)
+  49 halts and 14 perpetual clocks. [Plane](QUICK_STOP_CADENCE_PLANE.md)
+  uses fixed support and literal input pins for all 16 four-bit inputs.
+  Extend the literal encoding. [Seam](FORWARD_LOOM_SEAM_READER.md)
   has a whole-queue reader, but erasing its archive can leave the entire
-  first-report outcome unchanged. Seek physical rereads.
+  first-report outcome unchanged. Use Rejoin for a causal test.
 * [Bell Meet](COMPASS_BELL_SEVEN_SOUND_MEET.md) compares independent
   unbounded pair counts. One fixed alarm signals eastern exhaustion
   strictly before western exhaustion. [Spool](COMPASS_BELL_SEVEN_SOUND_SPOOL.md)
   builds arbitrarily many pending 10 pairs. Vary generated contents.
 * [Toggle](HIDDEN_TILE_HOLLY_TOGGLE.md) can admit any Boolean table
   of its three slots. [Vote](HIDDEN_TILE_HOLLY_VOTE.md) corrects recurring
-  write errors. Seek scalable storage. [Bridge](HIDDEN_TILE_HOLLY_BRIDGE.md)
+  write errors. [Four](HIDDEN_TILE_HOLLY_FOUR.md) moves 16 distinct
+  states and compares against a fixed target, consuming the stored word.
+  [Tally](HIDDEN_TILE_HOLLY_TALLY.md) counts preloaded pulses modulo eight.
+  Seek scalable writable storage. [Bridge](HIDDEN_TILE_HOLLY_BRIDGE.md)
   keeps two decisions through arbitrary older blocks. [Fixed](HIDDEN_TILE_HOLLY_FIXED.md)
   uses common backgrounds for any chosen finite number of extra turns.
   The infinite Bridge still has a varying western tail.
@@ -58,6 +77,8 @@ links the physical examples to their replays.
   on a closed FIFO family.
 * [Repetition](WATCH_HEAD_CANAL_REPETITION.md) repairs one of three
   input cells, even allowing a fresh exterior on every tick.
+  [Meter Vote](WATCH_HEAD_CANAL_METER_VOTE.md) protects a scheduled
+  queue command even with new noise beside the write and reread sites.
   [Capacity](STATION_CAPACITY.md) rules out hiding an unlimited tape
   west of a fixed pair of prescribed synchronized columns.
 

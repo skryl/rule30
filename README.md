@@ -30,6 +30,14 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+**A queue can now stop a clock during execution.** For the program
+`(11, 00)`, [Scan → Meter](CYCLIC_SCAN_CANAL.md) works on every finite
+binary input. The same bit produced by the FIFO scan is written at +5,
+stored at −2 and read back at −7. Watch only site −26 for two lows.
+They occur exactly when the source eventually empties. This particular
+program has a decidable halt test. The transfer happens once, in a slot
+set by input length.
+
 | Try a run | What the proof gives | What remains |
 | --- | --- | --- |
 | [Live vote](https://rule30.computer/#circuits?demo=growth&mode=vote&t=136514) | Program a bit with three instructions. Toggle any one write error and watch the next read stay correct. | Protection applies to one write cell at specific ticks. |
@@ -48,7 +56,8 @@ bit. A conditional write returns after 51 vacant groups and a clearing
 interval. At tick 1468 the two rows agree everywhere through site 84.
 Flipping only site 85 on either run switches whether site 0 ever misses
 a high. The controller anticipates the two possible stored words. A
-repeatable return for arbitrary queue contents is still open.
+[second writer](FORWARD_LOOM_REJOIN.md) now accepts arbitrary further
+inputs after this return. Repeating the storage return itself remains open.
 
 **Can it correct errors while running?** [Toggle](HIDDEN_TILE_HOLLY_TOGGLE.md)
 computes any Boolean function of three queued bits and writes the

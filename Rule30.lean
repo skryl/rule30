@@ -1343,3 +1343,7 @@ import Rule30.ForwardLoomRecallCase
 import Rule30.WatchHeadCanalMeterThirteenResult
 import Rule30.QuickStopCadencePlaneCausal
 import Rule30.WatchHeadCanalMeterVoteNoise
+import Rule30.ForwardLoomBraidExample
+import Rule30.ForwardLoomRejoinExample
+import Rule30.CompassBellApertureSevenSoundPortRivetHigh
+import Rule30.HiddenTileHollyFourPeriod
