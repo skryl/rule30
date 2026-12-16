@@ -1929,3 +1929,7 @@ import Rule30.WatchHeadCanalSoloResult
 import Rule30.FlareBobbinMatchResult
 import Rule30.CollisionCutoffContact
 import Rule30.ForwardLoomBobbinDispatchClock
+import Rule30.ForwardLoomBobbinSpoolFault
+import Rule30.CollisionPolynomialSize
+import Rule30.WatchHeadCanalLandingResult
+import Rule30.FlareTrackBeatCounter
