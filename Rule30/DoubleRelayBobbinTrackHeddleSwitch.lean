@@ -99,4 +99,17 @@ theorem recurring (h : Ready x) (p : Packet.Has x 2 32 (0x198d8a2ce >>> 2)) (t :
   rw [show sample x=ideal (x 34) from funext (trace h p)]
   exact pattern _ _
 
+/-- After 77 ticks the stationary queue readout can start in the
+same permanent state on both routes. The low route enters at 33. -/
+theorem stores (h : Ready x) (p : Packet.Has x 2 32 (0x198d8a2ce >>> 2)) :
+    Hold.Safe (run x 77) (x 34) := by
+  have v := protectedAt (t:=0) h (initial h p) (checked _)
+  simp only [run,Nat.zero_add] at v
+  cases e : x 34 <;> rw [e] at v
+  · have a : Hold.Safe (run x 33) false := v
+    have z := a.cycle 4
+    rw [←run_add] at z
+    exact z
+  exact v
+
 end Rule30.DoubleRelay.Bobbin.Track.Heddle.Switch
