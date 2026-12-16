@@ -1686,3 +1686,7 @@ import Rule30.CompassSirenRetryResult
 import Rule30.ForwardLoomBraidBell110EastFirst
 import Rule30.CompassQueueFlareResendResult
 import Rule30.WatchHeadCanalRefrainResult
+import Rule30.HiddenTileHollyApexExample
+import Rule30.HiddenTileHollyApexClearResult
+import Rule30.ForwardLoomRetryStorm
+import Rule30.ForwardLoomBraidBell110EastTrain
