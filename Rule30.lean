@@ -1726,3 +1726,7 @@ import Rule30.CompassBellApertureSevenSoundPortRivetEncoreResult
 import Rule30.ForwardLoomBraidBell110LinkContacts
 import Rule30.ForwardLoomBobbinLogicResult
 import Rule30.HiddenTileHollyApexBankCascade
+import Rule30.WatchHeadCanalDyadResult
+import Rule30.ForwardLoomBraidBell110LinkArrival
+import Rule30.CompassQueueFlareResendDrainResult
+import Rule30.ForwardLoomBobbinUnaryBits

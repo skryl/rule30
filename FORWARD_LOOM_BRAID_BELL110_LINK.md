@@ -66,14 +66,24 @@ The four physical bits of the second write occur at sites 2914, 2907,
 2906 and 2903 in queue order. On separate runs, flipping any one at
 tick 2,878 leaves the earlier write intact but suppresses the alarm.
 Use `copy0` through `copy3`. Flipping site 8 at tick 20,130 or site 10
-at tick 20,134 also suppresses the alarm. The diagnostic runs are checked
-through tick 22,000, sampling each edited tick before the change. They
-need not remain valid tag computations. These tests concern individual
-bit flips. Some simultaneous changes can still lead to a signal.
+at tick 20,134 also suppresses the alarm. **Lean proves both alarms stay
+absent forever in all six cases.** The simulator checks every start through
+22,000, sampling the edited tick before the change. The diagnostic runs
+need not remain valid tag computations. Some simultaneous changes can
+still lead to a signal.
+
+The [support proof](Rule30/ForwardLoomBraidBell110LinkShield.lean)
+allows arbitrary changes from site −702 eastward at tick 2,878. The
+first receiver still gets its complete command and traveling header.
+[Intervention](Rule30/ForwardLoomBraidBell110LinkIntervention.lean)
+then computes both gate decisions for each changed copy cell.
+[Trip](Rule30/ForwardLoomBraidBell110LinkTrip.lean) and
+[Arrival](Rule30/ForwardLoomBraidBell110LinkArrival.lean) handle the
+later edits to the passing packet and its selected input.
 
 ## Verification and limits
 
-Import [LinkContacts](Rule30/ForwardLoomBraidBell110LinkContacts.lean)
+Import [LinkArrival](Rule30/ForwardLoomBraidBell110LinkArrival.lean)
 in namespace `Rule30.ForwardLoom.Braid.Bell110Dock.East.Link`.
 [Source](Rule30/ForwardLoomBraidBell110LinkSource.lean) proves the
 unbounded queue semantics and source mark equivalence.
