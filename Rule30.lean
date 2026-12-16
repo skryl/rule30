@@ -1573,3 +1573,4 @@ import Rule30.ForwardLoomBraidBell110Pin
 import Rule30.WatchHeadCanalTwinGateHoldResult
 import Rule30.CompassBellApertureSevenSoundPortRivetRailSignal
 import Rule30.HiddenTileHollySixteenWest
+import Rule30.CompassQueueFlareReelFullResult
