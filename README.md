@@ -38,6 +38,15 @@ They occur exactly when the source eventually empties. This particular
 program has a decidable halt test. The transfer happens once, in a slot
 set by input length.
 
+**How much can it reread?** [Echo](CYCLIC_SCAN_ECHO.md) scans entire
+generated tapes on one orbit. Choose any finite number of passes at
+startup. Each needs its own reader, and after the second tape the
+same data recur. In [Shift](COMPASS_GROWTH_COUNTER_RACE_PAIR_TAG_SHIFT.md)
+a fixed station reads arbitrarily many generated pairs, all identical.
+Changing one bit of a generated pair can switch the entire future.
+The next challenge is to combine repeated reads at a fixed station
+with independently changing data.
+
 | Try a run | What the proof gives | What remains |
 | --- | --- | --- |
 | [Scan → Meter](https://rule30.computer/#circuits?demo=growth&mode=scanmeter&t=458661) | Compare 01 and 11. Flip one physical scan decision at tick 14,510 and the clock changes course. | One transfer for the program (11, 00). |
@@ -63,6 +72,13 @@ a high. The controller anticipates the two possible stored words. A
 [second writer](FORWARD_LOOM_REJOIN.md) now accepts arbitrary further
 inputs after this return. Repeating the storage return itself remains open.
 
+[Tandem](FORWARD_LOOM_TANDEM.md) returns two stored bits to
+one writer. [Ring](HIDDEN_TILE_HOLLY_FOUR_RING.md) lets a departing
+head choose the new bit in a moving four-slot queue. In a separate
+[stationary example](WATCH_HEAD_CANAL_METER_THIRTEEN_CYCLE.md)
+for the program `(0, 1, 01)` on inputs `ab1`, the first `1001` at −3
+coincides with the first empty tape. Three inputs loop forever.
+
 **Can it correct errors while running?** [Toggle](HIDDEN_TILE_HOLLY_TOGGLE.md)
 computes any Boolean function of three queued bits and writes the
 result back. [Vote](HIDDEN_TILE_HOLLY_VOTE.md) uses those slots to protect
@@ -70,6 +86,12 @@ one changing bit. Hold, invert, clear or set it in any order. Read
 site 1188 once per instruction. One bad write in any three consecutive
 writes at site 1184 leaves every output correct, even indefinitely.
 Two adjacent errors can defeat it.
+
+[Poll](WATCH_HEAD_CANAL_POLL.md) needs only three possible flips
+in a periodic clock. At the first occupied address, any two flips
+trigger the same first alarm. One flip there blocks all later
+requests. An error at an earlier unused address can therefore
+silence a valid request.
 
 A [three-cell command](WATCH_HEAD_CANAL_METER_VOTE.md) also tolerates
 one wrong copy. After two laps the majority controls a real queue

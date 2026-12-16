@@ -1384,3 +1384,7 @@ import Rule30.HiddenTileHollyFourFifoClock
 import Rule30.CompassBellApertureSevenSoundPortRivetLoopSignal
 import Rule30.ForwardLoomTandemCopies
 import Rule30.QuickStopCadenceParityCausal
+import Rule30.ForwardLoomBraidIntakeFinal
+import Rule30.WatchHeadCanalMeterThirteenCycleSlots
+import Rule30.HiddenTileHollyFourRingLoop
+import Rule30.WatchHeadCanalPollTape

@@ -31,6 +31,23 @@ links the physical examples to their replays.
   trigger and reports on the empty command itself. [Ancestry](CANAL_ANCESTRY.md)
   forces a late first contact into the correct phase. [Veto](QUEUE_VETO.md)
   shows why the moving suffix alone can lose crucial launch history.
+* [Echo](CYCLIC_SCAN_ECHO.md) verifies arbitrarily many complete
+  generated scans on one orbit when the depth is chosen in advance.
+  The heads are distinct and later scans refresh a repeating tape.
+  [Shift](COMPASS_GROWTH_COUNTER_RACE_PAIR_TAG_SHIFT.md) gives a
+  stationary head through arbitrarily many identical 10 pairs.
+  [Cycle](WATCH_HEAD_CANAL_METER_THIRTEEN_CYCLE.md) reports actual
+  emptiness at a single site on a bounded three-phase source.
+  [Ring](HIDDEN_TILE_HOLLY_FOUR_RING.md) gives a head-dependent
+  rewrite on four moving slots. Aim for a stationary source with
+  an unbounded succession of independently chosen stored values.
+* [Poll](WATCH_HEAD_CANAL_POLL.md) accepts any two of three sparse
+  defects in the natural Canal background, with no control panel.
+  One defect blocks farther traffic forever. Generate those flips
+  from a live source or leave the protected region untouched.
+  [Braid intake](FORWARD_LOOM_BRAID_INTAKE.md) can deliver any of
+  the sixteen gate results to the same western writer. The general
+  multi-gate detector guarantee starts at intake.
 * [Recall](FORWARD_LOOM_RECALL.md) returns one bit from site 85 to
   a clock at zero. [Rejoin](FORWARD_LOOM_REJOIN.md) returns it to an
   **active writer** accepting arbitrary continuations. Both use a fixed
