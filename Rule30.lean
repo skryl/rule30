@@ -1634,6 +1634,9 @@ import Rule30.ForwardLoomBraidScanPatch
 import Rule30.ForwardLoomBraidScanFoldTail
 import Rule30.ForwardLoomAtlasInput
 import Rule30.WatchHeadCanalRetimeResult
+import Rule30.MovingReelRetryBridge
+import Rule30.CopperPrismCalendar
+import Rule30.CopperGuardDropRoad
 import Rule30.HiddenTileHollyNineExample
 import Rule30.ForwardLoomBraidDuplexProbe
 import Rule30.ForwardLoomBraidDuplexFold
