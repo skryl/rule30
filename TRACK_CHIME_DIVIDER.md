@@ -99,3 +99,31 @@ date.
 These are proofs about streams, the local component recurrences,
 their composition and the return path. They do not compile the
 extra electronics into a single binary Rule 30 cell rule.
+
+## Native replay
+
+```sh
+python track_chime_divider.py --count 3
+python -m unittest discover -s tests -p 'test_track_chime_divider.py'
+```
+
+The [native network](track_chime_divider.cpp) accepts only four
+packed initial rows, their one input bit and their one appendant bit.
+The visit limit is a reporting cutoff. There is no opening date,
+delay or list of addresses in the input. For these fixtures the 21
+binary dividers are batched into a bounded counter. Each installed
+writer keeps a circular register with its exact number of slots.
+The [SIMD kernel](track_chime_flags.hpp) advances all ordinary Rule 30
+ticks and all Sieve flags, including ticks with no selected pulses.
+Its 127-ray band suffices for the three visits.
+
+| Input | Appendant | Writer labels | First auxiliary alarm sent | Return due at zero |
+| --- | --- | --- | ---: | ---: |
+| 1 | 0 | High, low, empty | 10,200,547,401 | 20,401,094,743 |
+| 1 | 1 | High, high, high | — | — |
+| 0 | 0 | Low, empty, empty | 1,275,068,474 | 2,550,136,904 |
+| 0 | 1 | Low, empty, empty | 1,275,068,488 | 2,550,136,918 |
+
+The [wrapper](track_chime_divider.py) derives the return dates
+from measured event positions at one cell west per tick. It does
+not simulate the empty space along that auxiliary wire.

@@ -2395,3 +2395,7 @@ import Rule30.PentaMatchTideAlarm
 import Rule30.PentaBridgeAlarm
 import Rule30.TrackChimeDividerAlarm
 import Rule30.TrackChimeFuseWait
+import Rule30.PentaPrintLetters
+import Rule30.PentaMatchTideVerified
+import Rule30.PentaKeelMatch
+import Rule30.WatchHeadCanalSoloChoiceResult

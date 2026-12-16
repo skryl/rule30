@@ -13,11 +13,11 @@ The [earlier common plate](FLARE_THREE.md) shielded its loop branch
 before that read. This installation lets both contacts affect the
 same stationary detector.
 
-**Proof status.** Lean establishes the program, common installation,
-source preservation and the implications from four single-cell
-observations to both alarm outcomes. AVX-512 replay supplies those
-four observations. The Lean theorem still has an explicit `Checks`
-hypothesis. This is a finite two-input result. Universality remains open.
+**Proof status.** Lean verifies all four outcomes from initialization.
+[Theorem Tide.causal](Rule30/PentaMatchTideVerified.lean) covers every
+tick of both natural trajectories and both interventions. It has no
+simulation hypothesis. AVX-512 replay independently checks the physical
+connection. This is a finite two-input result. Universality remains open.
 
 ## First verify the return from the moving head
 
@@ -85,21 +85,45 @@ The [edited readout](Rule30/FlareTidepoolEdited.lean) theorem accounts
 for the elapsed time. This restart is a change of time origin in the
 proof. Nothing is reloaded in the experiment.
 
-[Source preservation](Rule30/PentaMatchTide.lean) is unconditional.
-The theorem [Tide.dual](Rule30/PentaMatchTideAlarm.lean) gives the
-two-input halt equivalence and the two reverse outcomes conditional
-only on the four source readings. In particular, the much larger
-installed western aperture is checked redundantly by simulation.
+[Source preservation](Rule30/PentaMatchTide.lean) holds at any eligible
+opening date. [Tide.dual](Rule30/PentaMatchTideAlarm.lean) reduces
+the two-input halt equivalence and the two reverse outcomes to the four
+source readings. [Tide.checked](Rule30/PentaMatchTideVerified.lean)
+discharges all four. The [full trajectory proof](Rule30/FlareTidepoolMovie.lean)
+includes every reading before the intervention as well.
+
+## Kernel calculation
+
+Pack the eastern half-line from site 6 into a natural number, low bit
+first. Both sources eventually have all zeros to the east at each fixed
+time. [TideKernelLane](Rule30/TideKernelLane.lean) proves the packed
+update is exactly Rule 30 with the periodic left neighbor
+`01111111101`. [TideKernelSource](Rule30/TideKernelSource.lean)
+identifies the initial words from the actual Chime sources and verifies
+the effect of flipping bit 97,122 at tick 97,120.
+
+The [calculation](Rule30/TideKernel.lean) reaches tick 97,119 in 8,829
+complete cycles. It advances one tick, applies the optional flip and
+finishes that cycle. Another 36,669 cycles and two ticks bring the
+stationary readout to tick 500,491.
+
+[The proof generator](Rule30/TideKernelCompute.lean) proposes checkpoints
+at most 112 cycles apart. Each equality between successive checkpoints
+is checked by ordinary kernel reflexivity. The `join` lemma combines
+them into the long computation. No native decision axiom or external
+numerical file is needed. The checkpoints are generated at build time.
 
 ## Reproduce
 
 ```sh
+lake build Rule30.PentaMatchTideVerified
 make orbit_fast
 python penta_match_tide.py
 python penta_match_tide.py --search 540000 --installed
 python -m unittest discover -s tests -p test_penta_match_tide.py
 ```
 
+Allow several minutes on a cold build of the kernel calculation.
 The first simulation checks just the four source readings. The second
 checks every possible open date through the cutoff. It compiles
 [tide_columns.cpp](tide_columns.cpp) in a temporary directory,
@@ -108,7 +132,7 @@ replays all four full western apertures. The simulation ends at
 the stationary contact. The later alarm times follow from Lean's
 receiver theorem.
 
-What remains is to certify the large numerical checks, control when
-a mark can occur for arbitrary programs, protect live computation
-across repeated reads and obtain an alarm without first finding a
-successful appointment from a finite truth table.
+What remains is to control when a mark can occur for arbitrary
+programs, protect live computation across repeated reads and obtain
+an alarm without first finding a successful appointment from a
+finite truth table.
