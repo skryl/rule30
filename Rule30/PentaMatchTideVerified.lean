@@ -45,7 +45,7 @@ theorem causal (b : Bool) :
     Verdict (movie (row 500491 b) 97120 16113098) b 32532440 := by
   have c := contact date.slot b
   rw [measures.2.1] at c
-  have h := Tidepool.record (data b) date.slot
+  have h := Tidepool.movieRecord (data b) date.slot
   rw [checked.natural,measures.2.2] at h
   have e := date.movie (data b)
   rw [checked.toggled,measures.2.2,

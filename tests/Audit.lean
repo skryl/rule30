@@ -94678,7 +94678,7 @@ audit_batch {
 #print axioms Penta.Match.Tide.checkToggled
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Tidepool.Recovery.splice
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Tidepool.Recovery.movie
-#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Tidepool.record
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Tidepool.movieRecord
 #print axioms Penta.Match.Tide.checked
 #print axioms Penta.Match.Tide.verified
 #print axioms Penta.Match.Tide.liveClock
