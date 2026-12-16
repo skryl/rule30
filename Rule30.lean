@@ -2344,3 +2344,13 @@ import Rule30.TrackChimeRayResult
 import Rule30.TrackChimeCrossbarTiming
 import Rule30.PentaVeilPrior
 import Rule30.PentaMatchDirect
+import Rule30.PentaPostQuiet
+import Rule30.PentaPostTemplate
+import Rule30.PentaPostDecoration
+import Rule30.PentaMatchEchoClock
+import Rule30.PentaVeilBootRetained
+import Rule30.PentaReedSignal
+import Rule30.PentaReedMatch
+import Rule30.WatchHeadCanalSoloEdgeResult
+import Rule30.TrackChimeDrumRescue
+import Rule30.PentaShadeCoincide
