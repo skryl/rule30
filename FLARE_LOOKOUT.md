@@ -15,6 +15,34 @@ first spatial `0011` appears at sites −2 through 1. Conversely, every
 orbit from this family with a detector hit has such a high.
 The detector never needs the phase of the eleven-tick cycle.
 
+## What selects a release
+
+At the start of every waiting round, take the three ordinary cells
+u, v, w at 111, 112 and 113. The four-bit state selects the test.
+
+| State | Site 107 eleven ticks later |
+| --- | --- |
+| 6 | u |
+| 10 | 0 |
+| 14 | NAND(u, v OR w) |
+
+[Control](Rule30/FlareLookoutControl.lean) proves this table on
+the full row. The system itself computes the result. The 24
+starting cases propagate through [eleven-site bands](Rule30/FlareLookoutRoute.lean).
+At each tick both extensions of every allowed word are checked.
+The test suite reconstructs the masks independently.
+
+Every first report admits a [single-cell veto](Rule30/FlareLookoutSwitch.lean)
+on a diagnostic copy at the beginning of the successful round.
+For state 6, invert site 111. For state 14, invert site 109, which
+selects state 10. The edit restores the receiver eleven ticks later.
+It suppresses the original report and any report less than eleven
+ticks after it. It need not suppress a later test.
+
+For the final example below, inverting site 111 at tick 1,848
+moves the first double zero from 2,063 to 2,129 in a native
+replay. The original and edited runs both end in reports.
+
 ## Evidence
 
 The [nine-site calculation](Rule30/FlareLookoutBand.lean) permits

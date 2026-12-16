@@ -1546,6 +1546,12 @@ import Rule30.QuickStopCadenceParityCausal
 import Rule30.ForwardLoomBraidIntakeFinal
 import Rule30.WatchHeadCanalMeterThirteenCycleSlots
 import Rule30.HiddenTileHollyFourRingLoop
+import Rule30.FlareLookoutSwitch
+import Rule30.CopperDartResult
+import Rule30.CouplerDartSignal
+import Rule30.QueueDialBraidResult
+import Rule30.QueueVetoDecoyVerdict
+import Rule30.MovingReelDefect
 import Rule30.WatchHeadCanalPollTape
 import Rule30.WatchHeadCanalMeterThirteenLinkResult
 import Rule30.CompassBellApertureSevenSoundPortRivetFreeSignal

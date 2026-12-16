@@ -40,6 +40,57 @@ def replay(word, rounds, backend="auto", right="0"):
     return engine, history, hit, found
 
 
+def choose(state, operands):
+    """At sites 111,112,113 read u,v,w in the low three bits."""
+    if state not in STATES:
+        raise ValueError("receiver is not ready")
+    u = bool(operands & 1)
+    if state == 6:
+        return u
+    if state == 10:
+        return False
+    return not (u and operands & 6)
+
+
+def masks(active):
+    """Reachable 11-bit band masks including every possible eastern boundary bit."""
+    words = {12+(s << 4)+(d << 8) for s in STATES for d in range(8)
+             if choose(s, d) == active}
+    out = []
+    for t in range(12):
+        out.append(sum(1 << w for w in words))
+        left = int(bit(140+39*t))
+        if not left and any((w & 1) != int(bit(141+39*t)) for w in words):
+            raise AssertionError("unprotected exterior")
+        if t < 11:
+            words = {(((w << 1) | left) ^ (w | (w >> 1) | (b << 10))) & 2047
+                     for w in words for b in (0, 1)}
+    if any(bool(w & 16) != active for w in words):
+        raise AssertionError("ambiguous gate output")
+    return out
+
+
+def diagnostic(word, rounds, backend="auto", right="0"):
+    """Compare the unmodified contacts to a copy changed at the final gate."""
+    _, history, hit, _ = replay(word, rounds, backend, right)
+    if hit is None:
+        raise ValueError("no release during this sample")
+    row = board(word, right)
+    windows = [(11*j, 107, 7) for j in range(len(history))]
+    _, samples = sample(row, windows, backend)
+    for j, (state, data) in enumerate(zip(history, samples)):
+        if choose(state, int(data[4:][::-1], 2)) != (j == len(history)-1):
+            raise AssertionError("incorrect gate prediction")
+    contact = hit-11, (109 if history[-1] == 14 else 111)
+    _, (back,) = sample(row, [(hit, 107, 4)], backend, flip=contact)
+    if int(back[::-1], 2) not in STATES:
+        raise AssertionError("failed to rearm")
+    pair, signal = clocks(row, hit+204+250, backend, flip=contact)
+    if (pair is not None and pair < hit+215) or (signal is not None and signal < hit+216):
+        raise AssertionError("report not suppressed")
+    return contact, pair, signal
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("word", type=lambda x: int(x, 0), nargs="?", default=6)
