@@ -386,6 +386,10 @@ import Rule30.DoubleRelayFreshHeads
 import Rule30.DoubleRelayDialSwitch
 import Rule30.CompassQueueFlareMillVeto
 import Rule30.CyclicScanCanalFIFO
+import Rule30.DoubleRelayBadgeLate
+import Rule30.DoubleTapePentRadixThreeExample
+import Rule30.DoubleRelayFreshPair
+import Rule30.TagRelayHeadFeedback
 -- End noncyclic research
 
 import Rule30.Cascade

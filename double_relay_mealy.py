@@ -68,7 +68,7 @@ def install(steps, state, *, backend="auto"):
     return Installation(seed(tape(program(steps), backend), state), 10, 3*len(steps))
 
 
-def frames(hits):
+def pairs(hits):
     """Find x,x,y with the two fixed lags. No initial phase or triple counter."""
     history = {}
     times = deque()
@@ -77,9 +77,14 @@ def frames(hits):
             del history[times.popleft()]
         x = history.get(t-2*PERIOD)
         if x is not None and x == history.get(t-PERIOD) and y != x:
-            yield t, x, output(x, y)
+            yield t, x, y
         times.append(t)
         history[t] = y
+
+
+def frames(hits):
+    for t, x, y in pairs(hits):
+        yield t, x, output(x, y)
 
 
 def observe(part, *, edit=None, backend="auto"):
