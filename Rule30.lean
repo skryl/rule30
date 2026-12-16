@@ -1716,6 +1716,12 @@ import Rule30.WatchHeadCanalTwinGateLineResult
 import Rule30.CompassBellApertureSevenSoundPortRivetAbacusSignal
 import Rule30.HiddenTileHollySixteenPass
 import Rule30.CompassQueueFlareSpoolToggleResult
+import Rule30.BobbinLaceWrite
+import Rule30.CopperLoomWitness
+import Rule30.MovingReelBobbinRow
+import Rule30.QueueDialSweepResult
+import Rule30.CouplerTideRise
+import Rule30.CouplerCorridorFresh
 import Rule30.ForwardLoomBraidBeam110Feed
 import Rule30.ForwardLoomSkeinRelease
 import Rule30.ForwardLoomBraidPulse110Finite
