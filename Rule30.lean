@@ -1989,6 +1989,14 @@ import Rule30.CouplerAfterimageReject
 import Rule30.CompassSirenRepeatLaunch
 import Rule30.CompassBellApertureSevenSoundPortRivetRepriseWitness
 import Rule30.CompassQueueFlareResendSharpEdit
+import Rule30.TrackHeartbeatSlot
+import Rule30.QueueDialTempoResult
+import Rule30.CopperCodaResult
+import Rule30.CopperGuardPierTrial
+import Rule30.CouplerSealPath
+import Rule30.MovingReelBloomCompiler
+import Rule30.QueueVetoFuseTrackHistoryResult
+import Rule30.QueueVetoFuseTrackReverseResult
 import Rule30.WatchHeadCanalEncoreResult
 import Rule30.HiddenTileHollyApexEyeWrite
 import Rule30.CompassQueueFlareResendTrainResult

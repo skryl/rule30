@@ -7,9 +7,10 @@ sufficiently deep taps. On a correctly phased echo of a genuine command,
 the head bit and all eleven eastern guard cells. The station can remain
 at site zero throughout.
 
-This is a conditional interface. A full construction still needs an
-encoding that presents the western half at the right command without
-precomputing the date, and prevents spurious reports before contact.
+**Correction.** [Reverse evolution](QUEUE_VETO_FUSE_REVERSE.md) proves
+that the full deep-contact predicate on compiled inputs is impossible.
+The local eleven-cell gate and its timing results remain valid. The
+compiled corollaries have an unsatisfiable hypothesis.
 
 ## Clock and medium
 
@@ -47,9 +48,9 @@ uses the eleven inherited cells and tolerates arbitrary data farther east.
   at the station from that contact onward. A diagnostic change of the
   high to low at the instant of contact gives this same permanent veto.
 
-Under the compiled Track hypotheses and on a genuine ten-cell command,
-[the detector reports](Rule30/QueueVetoFuseTrackPhaseResult.lean) exactly
-when first exhaustion occurs 30 or 10 commands later. The
-[independent tests](tests/test_queue_veto_fuse_phase.py) check finite
+The [compiled statement](Rule30/QueueVetoFuseTrackPhaseResult.lean)
+would require an unreachable western half and therefore provides no
+compiled alarm. The [independent tests](tests/test_queue_veto_fuse_phase.py)
+check finite
 echo examples and replay both polarities from the contact. Lean proves
 the implications for all compatible rows and all later times.
