@@ -1,0 +1,53 @@
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.socketStep' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.drumStep' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.changes' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.socketLength' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.westLength' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.drumLength' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.length' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.independent' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.dates' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.next' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.ready' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.count' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.piece' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.checked' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.addTally' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.facts' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.bodyStep' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.bodySize' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.pageSize' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.beginRun' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.turn' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.runs' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.lap' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.live' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.locate' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.phases' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.select' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.launch' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.mark' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.sendAt' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.Route.read' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.reply' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.remove' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.editBefore' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.generate' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.chain' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.suppress' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.fault' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Gear.Ring.restart' depends on axioms: [propext, Quot.sound]
+
+real	0m1.718s
+user	0m1.412s
+sys	0m0.313s
+test_errors (test_forward_loom_bobbin_ring.TestRing.test_errors) ... ok
+test_example (test_forward_loom_bobbin_ring.TestRing.test_example) ... ok
+test_independence (test_forward_loom_bobbin_ring.TestRing.test_independence) ... ok
+test_interventions (test_forward_loom_bobbin_ring.TestRing.test_interventions) ... ok
+test_recurrence (test_forward_loom_bobbin_ring.TestRing.test_recurrence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.606s
+
+OK

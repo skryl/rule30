@@ -1,0 +1,12 @@
+Rule30/DrumEastLampTape.lean
+Rule30/DrumEastLampCore.lean
+Rule30/DrumEastLampRide.lean
+Rule30/DrumEastLampFlip.lean
+Rule30/DrumEastLampPort.lean
+Rule30/DrumEastLampCycle.lean
+Rule30/DrumEastLampLive.lean
+Rule30/DrumEastLampOrbit.lean
+Rule30/DrumEastLamp.lean
+drum_east_lamp.py
+tests/test_drum_east_lamp.py
+DRUM_EAST_LAMP.md

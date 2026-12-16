@@ -1,0 +1,57 @@
+'Rule30.DrumEast.Roll.safe0' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.safe1' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.safe2' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.safe3' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.safe4' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.safe5' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.safe6' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.safe7' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.protectedTransport' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.safeClose' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.safeRide' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.travel' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.settle' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.issue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.safePlain' depends on axioms: [propext, Quot.sound]
+'Rule30.DrumEast.Roll.openPort' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.contents' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.restore' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.openSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.sameWrite' depends on axioms: [propext, Quot.sound]
+'Rule30.DrumEast.Roll.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.scriptSize' does not depend on any axioms
+'Rule30.DrumEast.Roll.length' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.add' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.installed' depends on axioms: [propext, Quot.sound]
+'Rule30.DrumEast.Roll.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.inputs' depends on axioms: [propext]
+'Rule30.DrumEast.Roll.only' depends on axioms: [propext, Quot.sound]
+'Rule30.DrumEast.Roll.exterior' depends on axioms: [propext, Quot.sound]
+'Rule30.DrumEast.Roll.Live.left' depends on axioms: [propext, Quot.sound]
+'Rule30.DrumEast.Roll.Live.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.Live.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.Live.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.Live.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.Live.write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.Live.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.epoch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.atSame' does not depend on any axioms
+'Rule30.DrumEast.Roll.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.DrumEast.Roll.memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m2.329s
+user	0m2.032s
+sys	0m0.292s
+test_backend (test_drum_east_roll.DrumEastRollTests.test_backend) ... ok
+test_invalid (test_drum_east_roll.DrumEastRollTests.test_invalid) ... ok
+test_live (test_drum_east_roll.DrumEastRollTests.test_live) ... ok
+test_write (test_drum_east_roll.DrumEastRollTests.test_write) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 11.440s
+
+OK

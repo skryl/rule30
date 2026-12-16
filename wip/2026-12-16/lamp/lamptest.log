@@ -1,0 +1,10 @@
+test_backend (test_drum_east_lamp.DrumEastLampTests.test_backend) ... ok
+test_causal_both_lanes (test_drum_east_lamp.DrumEastLampTests.test_causal_both_lanes) ... ok
+test_invalid (test_drum_east_lamp.DrumEastLampTests.test_invalid) ... ok
+test_live (test_drum_east_lamp.DrumEastLampTests.test_live) ... ok
+test_port_override (test_drum_east_lamp.DrumEastLampTests.test_port_override) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 38.570s
+
+OK

@@ -1,0 +1,14 @@
+✔ [1518/1526] Built Rule30.ForwardLoomBobbinRingFrame
+✔ [1519/1526] Built Rule30.ForwardLoomBobbinRingCard
+✔ [1520/1526] Built Rule30.ForwardLoomBobbinRingCheck
+✔ [1521/1526] Built Rule30.ForwardLoomBobbinRingFacts
+✔ [1522/1526] Built Rule30.ForwardLoomBobbinRingRun
+✔ [1523/1526] Built Rule30.ForwardLoomBobbinRingLocal
+✔ [1524/1526] Built Rule30.ForwardLoomBobbinRingDelivery
+✔ [1525/1526] Built Rule30.ForwardLoomBobbinRingErase
+✔ [1526/1526] Built Rule30.ForwardLoomBobbinRingResult
+Build completed successfully.
+
+real	0m34.666s
+user	0m30.884s
+sys	0m2.569s

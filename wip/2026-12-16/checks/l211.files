@@ -1,0 +1,12 @@
+FORWARD_LOOM_BOBBIN_RING.md
+Rule30/ForwardLoomBobbinRingCard.lean
+Rule30/ForwardLoomBobbinRingCheck.lean
+Rule30/ForwardLoomBobbinRingDelivery.lean
+Rule30/ForwardLoomBobbinRingErase.lean
+Rule30/ForwardLoomBobbinRingFacts.lean
+Rule30/ForwardLoomBobbinRingFrame.lean
+Rule30/ForwardLoomBobbinRingLocal.lean
+Rule30/ForwardLoomBobbinRingResult.lean
+Rule30/ForwardLoomBobbinRingRun.lean
+forward_loom_bobbin_ring.py
+tests/test_forward_loom_bobbin_ring.py

@@ -1,0 +1,153 @@
+'Rule30.TrackLyric.width' does not depend on any axioms
+'Rule30.TrackLyric.offset' does not depend on any axioms
+'Rule30.TrackLyric.slot' does not depend on any axioms
+'Rule30.TrackLyric.Z' depends on axioms: [propext]
+'Rule30.TrackLyric.maxOf' depends on axioms: [propext]
+'Rule30.TrackLyric.appendBound' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.linear' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.fits' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.lower' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.upper' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.sender' depends on axioms: [propext]
+'Rule30.TrackLyric.screen' depends on axioms: [propext]
+'Rule30.TrackLyric.showAfter' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.singlePin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.positiveAfter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.signal' depends on axioms: [propext]
+'Rule30.TrackLyric.value' depends on axioms: [propext]
+'Rule30.TrackLyric.alternates' depends on axioms: [propext]
+'Rule30.TrackLyric.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.beacon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.index' does not depend on any axioms
+'Rule30.TrackLyric.span' does not depend on any axioms
+'Rule30.TrackLyric.start' does not depend on any axioms
+'Rule30.TrackLyric.gate' does not depend on any axioms
+'Rule30.TrackLyric.finish' does not depend on any axioms
+'Rule30.TrackLyric.optional' does not depend on any axioms
+'Rule30.TrackLyric.indexLarge' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.expands' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.scaleUp' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.broad' does not depend on any axioms
+'Rule30.TrackLyric.grow' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.aligned' depends on axioms: [propext]
+'Rule30.TrackLyric.multiple' depends on axioms: [propext]
+'Rule30.TrackLyric.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.variableSlot' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.camera' does not depend on any axioms
+'Rule30.TrackLyric.Band' does not depend on any axioms
+'Rule30.TrackLyric.ordinary' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.blank' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.quiet' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.clock' does not depend on any axioms
+'Rule30.TrackLyric.sample' does not depend on any axioms
+'Rule30.TrackLyric.controller' depends on axioms: [propext]
+'Rule30.TrackLyric.ages' depends on axioms: [propext]
+'Rule30.TrackLyric.adjust' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.exactSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.dates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.sameFilm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.cursor' does not depend on any axioms
+'Rule30.TrackLyric.train' does not depend on any axioms
+'Rule30.TrackLyric.count' depends on axioms: [propext]
+'Rule30.TrackLyric.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.atRank' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.visit' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.reaches' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.input' does not depend on any axioms
+'Rule30.TrackLyric.receive' does not depend on any axioms
+'Rule30.TrackLyric.movie' does not depend on any axioms
+'Rule30.TrackLyric.issued' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.singleFilm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.allTicks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.acquire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.march' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.address' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.Drop' does not depend on any axioms
+'Rule30.TrackLyric.full' does not depend on any axioms
+'Rule30.TrackLyric.complete' depends on axioms: [propext]
+'Rule30.TrackLyric.timed' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.short' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.request' does not depend on any axioms
+'Rule30.TrackLyric.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.Lane' does not depend on any axioms
+'Rule30.TrackLyric.Allowed' does not depend on any axioms
+'Rule30.TrackLyric.Proper' does not depend on any axioms
+'Rule30.TrackLyric.Early' does not depend on any axioms
+'Rule30.TrackLyric.length' does not depend on any axioms
+'Rule30.TrackLyric.stampAt' does not depend on any axioms
+'Rule30.TrackLyric.stamp' does not depend on any axioms
+'Rule30.TrackLyric.Event' does not depend on any axioms
+'Rule30.TrackLyric.covered' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.covers' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.Fair' does not depend on any axioms
+'Rule30.TrackLyric.sparse' does not depend on any axioms
+'Rule30.TrackLyric.selected' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.fair' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.onTime' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.noInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.Listen' does not depend on any axioms
+'Rule30.TrackLyric.unique' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.permitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.increasing' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.Agree' does not depend on any axioms
+'Rule30.TrackLyric.earlier' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.prefixRows' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.safeRead' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.interpreter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.script' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.assisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.after' does not depend on any axioms
+'Rule30.TrackLyric.atPoint' does not depend on any axioms
+'Rule30.TrackLyric.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.alignedInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.idle' depends on axioms: [propext]
+'Rule30.TrackLyric.passage' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.prelude19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.TrackLyric.wire' does not depend on any axioms
+'Rule30.TrackLyric.route' depends on axioms: [propext]
+'Rule30.TrackLyric.inserted' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.proper' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.eligible' depends on axioms: [propext, Quot.sound]
+'Rule30.TrackLyric.history' does not depend on any axioms
+'Rule30.TrackLyric.causal' depends on axioms: [propext, Quot.sound]
+
+real	0m8.703s
+user	0m8.201s
+sys	0m0.517s
+test_bounds (test_track_lyric.Lyric.test_bounds) ... ok
+test_raw (test_track_lyric.Lyric.test_raw) ... ok
+test_reference (test_track_lyric.Lyric.test_reference) ... ok
+test_slots (test_track_lyric.Lyric.test_slots) ... ok
+test_sparse (test_track_lyric.Lyric.test_sparse) ... ok
+test_unconditional (test_track_lyric.Lyric.test_unconditional) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.724s
+
+OK

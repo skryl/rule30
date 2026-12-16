@@ -1,0 +1,18 @@
+⚠ [16709/16911] Replayed Rule30.ForwardLoomBraidBell110EastCatch
+warning: ././././Rule30/ForwardLoomBraidBell110EastCatch.lean:39:21: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [21064/21073] Built Rule30.DrumEastTransport
+✔ [21066/21073] Built Rule30.DrumEastRollRide
+✔ [21068/21079] Built Rule30.DrumEastRollTurn
+✔ [21070/21079] Built Rule30.DrumEastRollPort
+✔ [21072/21079] Built Rule30.DrumEastRollLive
+✔ [21075/21110] Built Rule30.DrumEastRoll
+Build completed successfully.
+
+real	1m42.205s
+user	1m33.668s
+sys	0m7.482s
+
+real	0m11.881s
+user	0m4.827s
+sys	0m3.062s

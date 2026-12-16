@@ -1,0 +1,10 @@
+test_errors (test_forward_loom_bobbin_ring.TestRing.test_errors) ... ok
+test_example (test_forward_loom_bobbin_ring.TestRing.test_example) ... ok
+test_independence (test_forward_loom_bobbin_ring.TestRing.test_independence) ... ok
+test_interventions (test_forward_loom_bobbin_ring.TestRing.test_interventions) ... ok
+test_recurrence (test_forward_loom_bobbin_ring.TestRing.test_recurrence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.789s
+
+OK

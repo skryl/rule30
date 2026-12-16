@@ -1,0 +1,50 @@
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.independent' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.fifth' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.later' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.period' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.wide' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.separate' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.nextCursor' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.visit' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.returns' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.odd' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.noParity' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.noEight' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.across' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.length' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.none' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.cut' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.single' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.offset' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.firstReturn' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.distinct' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.tally' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.localWrite' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.sourceWrite' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.raw' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.flag' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.startEq' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.add' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.batch' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.sweep' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.atDate' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.stays' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.test' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.measured' depends on axioms: [propext]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.grow' depends on axioms: [propext, Quot.sound]
+'Rule30.ForwardLoom.Bobbin.Fifo.Cascade.unique' depends on axioms: [propext, Quot.sound]
+
+real	0m1.103s
+user	0m0.875s
+sys	0m0.230s
+test_commutes (test_bobbin_cascade.CascadeTests.test_commutes) ... ok
+test_invalid (test_bobbin_cascade.CascadeTests.test_invalid) ... ok
+test_labels (test_bobbin_cascade.CascadeTests.test_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.092s
+
+OK

@@ -1,0 +1,30 @@
+'Rule30.Penta.Toll.East.StrikePort.guards' depends on axioms: [propext]
+'Rule30.Penta.Toll.East.StrikePort.paths' depends on axioms: [propext, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.actual' depends on axioms: [propext, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.Loaded.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.Loaded.pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.Loaded.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.allTicks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.convert' depends on axioms: [propext, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.delivered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule30.Penta.Toll.East.StrikePort.unedited' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m2.576s
+user	0m2.191s
+sys	0m0.372s
+test_initial_difference (test_penta_toll_east_strike_port.StrikePortTest.test_initial_difference) ... ok
+test_other_payloads (test_penta_toll_east_strike_port.StrikePortTest.test_other_payloads) ... ok
+test_physical_diagnostics (test_penta_toll_east_strike_port.StrikePortTest.test_physical_diagnostics) ... ok
+test_unedited_alarm (test_penta_toll_east_strike_port.StrikePortTest.test_unedited_alarm) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.516s
+
+OK
