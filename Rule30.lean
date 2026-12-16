@@ -2381,3 +2381,9 @@ import Rule30.TrackChimeRallyProtocol
 import Rule30.PentaSailRun
 import Rule30.PentaPostMenu
 import Rule30.PentaParityAlarm
+import Rule30.TrackChimeFanInDelay
+import Rule30.WatchHeadCanalSoloTripleResult
+import Rule30.PentaMatchTideAlarm
+import Rule30.PentaBridgeAlarm
+import Rule30.TrackChimeDividerAlarm
+import Rule30.TrackChimeFuseWait
