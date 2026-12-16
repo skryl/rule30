@@ -1733,3 +1733,5 @@ import Rule30.WatchHeadCanalDyadResult
 import Rule30.ForwardLoomBraidBell110LinkArrival
 import Rule30.CompassQueueFlareResendDrainResult
 import Rule30.ForwardLoomBobbinUnaryBits
+import Rule30.ForwardLoomSpindleVeto
+import Rule30.HiddenTileHollyApexSocketRun
