@@ -1883,6 +1883,12 @@ import Rule30.CopperGuardAtlasEdit
 import Rule30.HiddenTileHollySixteenTenTagQuadClock
 import Rule30.ForwardLoomBraidBell110SwitchPin
 import Rule30.CompassQueueFlareReelTwinResult
+import Rule30.TrackVoltageEcho
+import Rule30.MovingReelSandContact
+import Rule30.QueueVetoFuseLineContact
+import Rule30.QueueDialChoirResult
+import Rule30.CouplerGateStream
+import Rule30.CopperDamaskResult
 import Rule30.CompassBellApertureSevenSoundPortRivetLedgerRelease
 import Rule30.WatchHeadCanalTwinNorDialResult
 import Rule30.WatchHeadCanalTwinNorTimingResult
