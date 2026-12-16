@@ -65499,3 +65499,29 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Rivet.Octave.genRead
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Rivet.Octave.readEarly
 }
+
+audit_batch {
+#print axioms ForwardLoom.Braid.Bell110Dock.beforeFlight
+#print axioms ForwardLoom.Braid.Bell110Dock.inFlight
+#print axioms ForwardLoom.Braid.Bell110Dock.afterFlight
+#print axioms ForwardLoom.Braid.Bell110Dock.compareFlight
+#print axioms ForwardLoom.Braid.Bell110Dock.flightPulse
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.flight
+#print axioms ForwardLoom.Braid.Bell110Dock.see
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.pulse
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.agree
+#print axioms ForwardLoom.Braid.Bell110Dock.high
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.trace
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.difference
+#print axioms ForwardLoom.Braid.Bell110Dock.close
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.hears
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.close
+#print axioms ForwardLoom.Braid.Bell110Dock.rhythm.mod
+#print axioms ForwardLoom.Braid.Bell110Dock.localAt
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.detector
+#print axioms ForwardLoom.Braid.Bell110Dock.reduction
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.restart
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.changed
+#print axioms ForwardLoom.Braid.Bell110Dock.Raw.starts
+#print axioms ForwardLoom.Braid.Bell110Dock.first
+}
