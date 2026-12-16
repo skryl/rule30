@@ -1603,3 +1603,6 @@ import Rule30.WatchHeadCanalTwinNorDFA
 import Rule30.CompassQueueFlareReelSerialResult
 import Rule30.CompassBellApertureSevenSoundPortRivetOctaveSignal
 import Rule30.ForwardLoomBraidBell110DockBreak
+import Rule30.HiddenTileHollySixteenTenTagFault
+import Rule30.ForwardLoomSelvedgeSource
+import Rule30.ForwardLoomSelvedgeSweep
