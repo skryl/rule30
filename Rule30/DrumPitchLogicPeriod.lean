@@ -1,4 +1,5 @@
 import Rule30.DrumPitchLogicPanel
+import Rule30.DrumPitchLogicReturn
 
 /-! The selector begins on a blank east and an ultimately periodic
 west. To certify this initial row we can run it without any admissions. -/
@@ -49,27 +50,8 @@ theorem Stored.left (h : Stored p n j x r) (i : Int) (hi : i<0) :
 
 theorem periodic (p : Plan) (n d : Nat) (hd : 0<d) (cycle : ∀j,p (j+d)=p j) :
     eventuallyRepeats (seed p n) := by
-  have same (j m : Nat) : Supply.tape (script p n) (j+d) m=Supply.tape (script p n) j m := by
-    induction m generalizing j with
-    | zero => rfl
-    | succ m ih =>
-      rw [Supply.tape,Supply.tape,show j+d+1=j+1+d by omega,ih]
-      simp only [script,cycle j]
-  have room : 10≤span n := by unfold span; omega
-  have pos : 0<span n*d := Nat.mul_pos (by omega) hd
-  have eq := Nat.mul_add (span n) 1 d
-  apply half_period (39*(span n*(1+d))-17) (39*(span n*1)-17) (57*(span n*d))
-    (10-57*↑(span n*(1+d):Nat)) (by omega)
-  intro i l
-  let j := i-10+57*↑(span n*(1+d):Nat)
-  have neg : j<0 := by unfold j; omega
-  have z := (previous p n (1+d) (by omega)).left j neg
-  have v := (previous p n 1 (by decide)).left j neg
-  rw [station,shift,Supply.west,same 1] at z
-  rw [station,shift,Supply.west] at v
-  rw [Ruler.frame,Ruler.frame,
-    show i+↑(39*(span n*(1+d))-17:Nat)=j-(7+18*↑(span n*(1+d):Nat)) by unfold j; omega,
-    show i+↑(57*(span n*d):Nat)+↑(39*(span n*1)-17:Nat)=j-(7+18*↑(span n*1:Nat)) by unfold j; omega]
-  exact z.trans v.symm
+  apply Supply.periodic (script p n) _ (span n) d (by unfold span;omega) hd
+  · intro j; simp only [script,cycle j]
+  exact fun j l => (previous p n j l).left
 
 end Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Selector
