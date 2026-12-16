@@ -1499,6 +1499,14 @@ import Rule30.HiddenTileHollyTallyCount
 import Rule30.ForwardLoomRecallCase
 import Rule30.WatchHeadCanalMeterThirteenResult
 import Rule30.QuickStopCadencePlaneCausal
+import Rule30.FlareMountSimulation
+import Rule30.CopperFuseResult
+import Rule30.CouplerReedResult
+import Rule30.QueueVetoFrontResult
+import Rule30.QueueDialSquareResult
+import Rule30.CopperGuardSentinelEdit
+import Rule30.CouplerReedCausal
+import Rule30.CouplerReedFlip
 import Rule30.WatchHeadCanalMeterVoteNoise
 import Rule30.ForwardLoomBraidExample
 import Rule30.ForwardLoomRejoinExample
