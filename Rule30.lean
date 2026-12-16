@@ -1744,6 +1744,12 @@ import Rule30.Simulation110Ring
 import Rule30.CompassBellApertureSevenSoundPortRivetPinSignal
 import Rule30.CompassQueueFlareReelResult
 import Rule30.ForwardLoomBraidBell110Contact
+import Rule30.QueueVetoBobbinResult
+import Rule30.CopperLoomLate
+import Rule30.QueueDialSealEdit
+import Rule30.CouplerCorridorLive
+import Rule30.QueueDialDepthResult
+import Rule30.QueueVetoCompare
 import Rule30.ForwardLoomBraidBell110Pin
 import Rule30.WatchHeadCanalTwinGateHoldResult
 import Rule30.CompassBellApertureSevenSoundPortRivetRailSignal
