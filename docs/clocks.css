@@ -536,3 +536,9 @@
 .vote-step button{font:inherit;min-height:32px;padding:2px 6px;white-space:normal;line-height:1.25;max-width:100%}
 .vote-chart .reel-record b,.cadence-chart .reel-record b{letter-spacing:.5px}
 @media(max-width:440px){.vote-step button{font-size:12px;padding:2px}.vote-steps{gap:4px}}
+
+.four-register{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:11px 0 4px}
+.four-register>div{display:grid;text-align:center;padding:7px 2px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:#101e29}
+.four-register b{font:600 22px var(--mono);color:var(--text)}
+.four-register .travel{background:#243725;color:var(--accent);border-color:currentColor}
+.four-register .travel b{color:inherit}

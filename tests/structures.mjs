@@ -11,6 +11,9 @@ const items=new Map(terms.map(t=>[t.id,t]));
 assert.equal(items.size,terms.length);
 assert.deepEqual(new Set(terms.map(t=>t.topic)),new Set(Object.keys(topics)));
 const expected={
+  "returning-tag-head":"0","head-contact":"0","tail-admission":"0","reread-after-four-turns":"1",
+  "tag-clock":"0","rivet-comparison":"00","extra-lap":"1","bare-clock-vote":"000",
+  "priority-veto":"010","generated-relay":"1101101101010000","rivet-alarm":"000",
   "packet-exchange":"0101","early-copy":"0",cadence:"11",toggle:"0","rolling-history":"011",
   "scan-contact":"0",coupler:"100","meter-clock":"0","empty-command":"0",
   "stored-operand":"10","return-from-storage":"1",thirteen:"01","resumed-writer":"0010010100100",
@@ -34,7 +37,7 @@ for(const term of terms){
   assert.ok(existsSync(file+".md"),file);
   assert.ok(sites.length>0&&sites.every(Number.isInteger),id);
   const run=labRun(scene,spec),sample=sampleStructure(term,run);
-  if(run.sim.holly||run.sim.wheel||run.sim.vote||run.sim.meter?.scan){
+  if(run.sim.holly||run.sim.wheel||run.sim.vote||run.sim.meter?.scan||run.sim.fourStation||run.sim.tagStation){
     const clipped=sampleStructure(term,labRun(scene,spec,term));
     assert.deepEqual(clipped.rows,sample.rows,id+" past light cone");
   }

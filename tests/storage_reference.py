@@ -145,6 +145,26 @@ def expected(mode, word, state):
         from quick_stop_cadence_plane import seed as board
         from quick_stop import PRELUDE, TAIL
         return Row(PRELUDE[::-1]+f"{board(word[:4]):056b}"[::-1], -4, TAIL)
+    if mode == "fourtag":
+        from hidden_tile_holly_four_tag import initial
+        return initial(int(word[0]), 5)
+    if mode == "station4":
+        from hidden_tile_holly_four_station import NIBBLES, packet, tape
+        program = "CNNNN" if word.endswith("/C") else "NNNNN"
+        west = tape(program, "auto")
+        return Row(west+packet(NIBBLES.index(int(word[:4], 2))), -len(west))
+    if mode == "poll":
+        from watch_head_canal_poll import encode
+        return encode(word)
+    if mode == "rivet":
+        from compass_bell_aperture_seven_sound_rivet_free import LOUD, MUTE, board, bits
+        data = bits(LOUD, 168) if word.startswith("loud") else bits(MUTE, 168) if word=="mute" else word
+        return board(data)
+    if mode == "taglink":
+        from watch_head_canal_meter_thirteen_link import seed, COLUMNS
+        m = int(word[-1]) if "/" in word and word[-1].isdigit() else 1
+        return Row(f"{seed(word[:2]):019b}"[::-1], 533*m+1,
+                   "".join(str(c >> 11 & 1) for c in COLUMNS))
     if mode == "scanmeter":
         from cyclic_scan_canal import seed as scan
         return scan(word.split("/")[0])
@@ -1160,6 +1180,14 @@ for trace in json.load(sys.stdin):
         continue
     edit = tuple(trace["edit"]) if trace["flip"] else None
     changes = []
+    if mode == "fourtag" and word.endswith("/X"):
+        changes = [(208611, 2571)]
+    if mode == "station4" and word.endswith("/X"):
+        changes = [(64012, 2571)]
+    if mode == "taglink":
+        changes = {"111/A": [(2,539)], "111/B": [(2,543)], "111/D": [(1685,2)]}.get(word, [])
+    if mode == "rivet" and word == "loud/X":
+        changes = [(644, 3)]
     if mode == "wheel" and "/" in word:
         from forward_loom_wheel_run import ADMIT, PERIOD, PIN
         changes = [(ADMIT+PERIOD*(int(word[-1])-1), PIN)]

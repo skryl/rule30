@@ -1,3 +1,5 @@
+import {tagRun,fourRun} from "./four-station.mjs";
+import {pollRun,linkRun,rivetRun} from "./field.mjs";
 import {meterRun} from "./meter.mjs";
 import {recallRun} from "./recall85.mjs";
 import {voteRun} from "./vote.mjs";
@@ -133,6 +135,11 @@ export const controllerModes={
   tripwire:["Drive a queue from a moving sender","100","Bits / relay",0],
   wheel:["Read a fresh write two turns later","10","Bits / edit",0],
   holly:["Run six rules with a missing beat","101","Input tape",0],
+  fourtag:["Run a returning cyclic tag tape", "10", "Tape / trial", 0],
+  station4:["Watch a written bit reach the head", "0100", "Queue / control", 0],
+  taglink:["Send a generated halt to a distant clock", "111", "Tape / trial", 0],
+  poll:["Vote by flipping bare clock cells", "110", "Toggle masks", 0],
+  rivet:["Test fresh eastern data on every lap", "loud", "Word / trial", 0],
   scanmeter:["Drive a clock from a generated tape","01","Input / trial",0],
   thirteen:["Report the exact empty command","1","Sender / trial",0],
   meter:["Write a stop bit into a live queue","101","Input / trial",0],
@@ -299,7 +306,7 @@ export const controllerBuilders={
   qecho:dock,qdock:dock,qbeat:beat,qgap:gap,bocto:octo,bquint:quint,rrail:railMemory,
   qgrow:growing,qlane:lane,qretry:retry,qseed:generations,qspan:remoteHead,qfront:fastest,rdrum:drum,rlive:liveSwitch,btwist:twist,btorch:torch,
   qbinary:retriedClock,qfour:retriedClock,
-  qtrigger:triggerClock,qfree:freeClock,qchord:freeClock,qport:portClock,qflag:flagClock,qreturn:returnClock,reel:reelClock,loopback,triplet,scanmeter:meterRun,thirteen:meterRun,meter:meterRun,recall85:recallRun,plane:cadenceRun,vote:voteRun,cadence:cadenceRun,exchange:tripwireRun,repetition:repetitionRun,pairfeed:pairfeedRun,forge:forgeRun,tripwire:tripwireRun,wheel:wheelRun,holly:hollyRun,qduo:directClock,qneedle:directClock,
+  qtrigger:triggerClock,qfree:freeClock,qchord:freeClock,qport:portClock,qflag:flagClock,qreturn:returnClock,reel:reelClock,loopback,triplet,fourtag:tagRun,station4:fourRun,taglink:linkRun,poll:pollRun,rivet:rivetRun,scanmeter:meterRun,thirteen:meterRun,meter:meterRun,recall85:recallRun,plane:cadenceRun,vote:voteRun,cadence:cadenceRun,exchange:tripwireRun,repetition:repetitionRun,pairfeed:pairfeedRun,forge:forgeRun,tripwire:tripwireRun,wheel:wheelRun,holly:hollyRun,qduo:directClock,qneedle:directClock,
   qpocket:pocket,qstop:stopClock,
   qmatch:islands,qislands:islands,qspruce:spruce,
   qreader:reader,qalias:alias,qpanel:panel,qcut:panel,qgrove:panel,

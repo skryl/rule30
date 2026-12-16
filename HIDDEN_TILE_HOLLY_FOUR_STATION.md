@@ -1,5 +1,9 @@
 # Stationary head feedback and a missed clock pulse
 
+[Trace the first write](https://rule30.computer/#circuits?demo=growth&mode=station4&t=65416) ·
+[See it return](https://rule30.computer/#circuits?demo=growth&mode=station4&t=342191) ·
+[Compare the stop](https://rule30.computer/#circuits?demo=growth&mode=station4&word=1100&t=140365)
+
 A [four-slot moving queue](HIDDEN_TILE_HOLLY_FOUR_RING.md) can execute
 a head-dependent instruction and return to the same sites every
 69,537 Rule 30 ticks. With one repeating command and one pair of

@@ -1,5 +1,9 @@
 # A three-cell vote on an unmodified clock
 
+[Toggle the three cells](https://rule30.computer/#circuits?demo=growth&mode=poll&t=0) ·
+[Test a farther request](https://rule30.computer/#circuits?demo=growth&mode=poll&word=000011&t=1894) ·
+[Block the request](https://rule30.computer/#circuits?demo=growth&mode=poll&word=100011&t=1894)
+
 Take the period-533 [Canal](WATCH_HEAD_CANAL.md) at phase 11, extending
 in both directions. Choose a station at site **d = 533n**. Its three
 data cells at **d+24, d+30, d+41** normally read **110** in that order.

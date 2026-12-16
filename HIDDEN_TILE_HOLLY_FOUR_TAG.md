@@ -1,5 +1,9 @@
 # One initial bit selects a circulating cyclic tag tape or an alarm
 
+[Follow a generated head](https://rule30.computer/#circuits?demo=growth&mode=fourtag&t=208611) ·
+[Watch a real halt](https://rule30.computer/#circuits?demo=growth&mode=fourtag&word=00&t=76353) ·
+[Change the later contact](https://rule30.computer/#circuits?demo=growth&mode=fourtag&word=10%2FX&t=284964)
+
 The [stationary four-slot circuit](HIDDEN_TILE_HOLLY_FOUR_STATION.md)
 running N repeatedly implements the cyclic tag program **(110, ε, ε)**
 on a bounded family of tapes. Start the orbit at the physical head

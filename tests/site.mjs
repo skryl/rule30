@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,808);
+  assert.equal(titles.size,818);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -577,6 +577,37 @@ function replayStorage(params) {
   memories.push({mode,word,state,seed,flip,edit,samples:sim.events.map(e=>[e.tick,e.site,e.raw]).concat(sim.minus?.records??[]).sort((a,b)=>a[0]-b[0])});
   return sim;
 }
+{
+  const live=replayStorage({mode:"fourtag",word:"10"}).tagStation;
+  const empty=replayStorage({mode:"fourtag",word:"00"}).tagStation;
+  const delayed=replayStorage({mode:"fourtag",word:"10/X"}).tagStation;
+  assert.deepEqual(live.turns.map(v=>v.tape),["10","0110","110","10","0110","110"]);
+  assert.deepEqual(empty.turns.map(v=>v.tape),["00","0","","","",""]);
+  assert.deepEqual(live.matches,[]);
+  assert.deepEqual(empty.matches,[76027,145564,215101,284638]);
+  assert.deepEqual(delayed.matches,[284638]);
+  for(let i=0;i<live.trace.length;i++)
+    assert.equal(live.trace[i]!==empty.trace[i],i>=76353&&(i-76353)%69537===0);
+  for(const word of ["0100","1100","0100/C","0100/X","0000","0010","0001","1000","1001","1010"]){
+    const {fourStation:s}=replayStorage({mode:"station4",word});
+    assert.equal(s.visits[0].write,+s.visits[4].bits[0]);
+    if(word==="0100")assert.deepEqual(s.visits.map(v=>v.bits),["0100","1001","0010","0100","1001"]);
+    if(word.includes("/")||word==="1100")assert.equal(s.matches[0],140039);
+  }
+  for(const [mode,cases] of [
+    ["taglink",{"001":null,"011":null,"101":null,"111":1698,"111/2":3375,"111/4":6729,
+      "111/A":null,"111/B":null,"111/D":1711}],
+    ["rivet",{"mute":null,"loud":649,"loud/X":701,"111000":25,"000000":null,"111001":25,"001000":25}],
+    ["poll",{"000":null,"100":null,"010":null,"001":null,"110":217,"011":217,"101":217,
+      "111":217,"000011":1894,"100011":null,"000000011100":3571}]
+  ])for(const [word,alarm] of Object.entries(cases)){
+    const f=replayStorage({mode,word}).field;
+    assert.equal(f.alarm,alarm,mode+" "+word);
+  }
+  for(const [mode,word] of [["rivet","null"],["poll","11"],["fourtag","1"],["station4","1111"],["taglink","101/A"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
+}
+
 for(const state of [0,1])for(const flip of [false,true]){
   for(const word of ["1/0","01/1","010/2","0110/0","11111/2","00100/4"]){
     const s=replayStorage({mode:"store",word,state,flip});

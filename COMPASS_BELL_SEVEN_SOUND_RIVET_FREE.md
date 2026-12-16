@@ -1,5 +1,8 @@
 # A fixed clock reading an unrestricted eastern row
 
+[Watch the late break](https://rule30.computer/#circuits?demo=growth&mode=rivet&t=649) ·
+[Compare the quiet input](https://rule30.computer/#circuits?demo=growth&mode=rivet&word=mute&t=649)
+
 Copy **any binary word literally** at sites 2, 3, 4 and so on.
 The receiver needs no further instruction. A fixed western
 background and a single separating zero at site 1 suffice.

@@ -47,6 +47,9 @@ Changing one bit of a generated pair can switch the entire future.
 The next challenge is to combine repeated reads at a fixed station
 with an unbounded number of independently changing records.
 
+[Returning tag head](https://rule30.computer/#circuits?demo=growth&mode=fourtag&t=208611) ·
+[Empty tape alarm](https://rule30.computer/#circuits?demo=growth&mode=fourtag&word=00&t=76353)
+
 **Can a queue actually run in a loop?** Yes. [Four Tag](HIDDEN_TILE_HOLLY_FOUR_TAG.md)
 implements the bounded cyclic tag program `(110, ε, ε)`. With the
 same background, change only site 2,571. The tape `10` cycles through
@@ -65,6 +68,11 @@ every 26 ticks until its first missed high.
 
 | Try a run | What the proof gives | What remains |
 | --- | --- | --- |
+| [Four Tag](https://rule30.computer/#circuits?demo=growth&mode=fourtag&t=208611) | A generated one returns to its original contact and controls the next append. | The tape fits four slots. |
+| [Four Station](https://rule30.computer/#circuits?demo=growth&mode=station4&t=65416) | Follow a written bit from the tail to the head over four turns. | Eight different words return. |
+| [Generated relay](https://rule30.computer/#circuits?demo=growth&mode=taglink&t=1698) | Two generated slots control a distant alarm at −3. | Only four input tapes. |
+| [Rivet](https://rule30.computer/#circuits?demo=growth&mode=rivet&t=649) | The same receiver checks any evolving eastern data once per lap. | A failed check must indicate actual halting. |
+| [Poll](https://rule30.computer/#circuits?demo=growth&mode=poll&word=000011&t=1894) | Two changes in a periodic clock cause the receiver to drain. | The changes are set at startup. |
 | [Scan → Meter](https://rule30.computer/#circuits?demo=growth&mode=scanmeter&t=458661) | Compare 01 and 11. Flip one physical scan decision at tick 14,510 and the clock changes course. | One transfer for the program (11, 00). |
 | [Thirteen](https://rule30.computer/#circuits?demo=growth&mode=thirteen&t=2880) | A single high releases a waiting queue. The alarm at −11 marks the empty command exactly. | The sender marks a fixed early event. |
 | [Return to a writer](https://rule30.computer/#circuits?demo=growth&mode=recall85&word=0%2F0000111&t=1758) | A selection stored beyond site 84 controls a writer that accepts further data. | The control anticipates two possible stored words. |

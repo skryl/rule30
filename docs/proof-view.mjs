@@ -23,6 +23,10 @@ function topic([name,entries]){
 
 function comparison(){
   return `<div class="pulse-comparison">
+    <span>One tag program, one changing input cell</span>
+    <a href="#circuits?demo=growth&mode=fourtag&word=10&t=208611">10 · generated head returns →</a>
+    <a href="#circuits?demo=growth&mode=fourtag&word=00&t=76353">00 · first missed high →</a>
+  </div><div class="pulse-comparison">
     <span>Compare the receiver at tick 458,661</span>
     <a href="#circuits?demo=growth&mode=scanmeter&word=01&t=458661">01 · first double low →</a>
     <a href="#circuits?demo=growth&mode=scanmeter&word=11&t=458661">11 · keeps running →</a>
@@ -34,7 +38,7 @@ function comparison(){
 }
 
 const demos={
-  tags:["scanmeter&t=14510","See the scan decision"],
+  tags:["fourtag&t=208611","Follow a generated head"],
   counters:["joint&x=3&y=0&t=10","Step through two zero tests","counters"],
   memory:["shuttle&t=1459","Follow a stored result"],
   words:["stopcell&t=485","See a stop signal"],

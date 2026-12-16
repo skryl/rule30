@@ -1,5 +1,8 @@
 # Two generated slots drive a distant 13-tick receiver
 
+[Watch the alarm](https://rule30.computer/#circuits?demo=growth&mode=taglink&t=1698) ·
+[Delay it one lap](https://rule30.computer/#circuits?demo=growth&mode=taglink&word=111%2FD&t=1711)
+
 On one autonomous Rule 30 orbit, a bounded cyclic tag computation
 writes two independent slots and stops exactly when a fixed distant
 alarm eventually sees **1001 at site −3**. Each generated slot is

@@ -1427,3 +1427,5 @@ import Rule30.CompassBellApertureSevenSoundPortRivetFreeRangePhase
 import Rule30.HiddenTileHollyFourTagLoop
 import Rule30.ForwardLoomBraidRelayLoop
 import Rule30.ForwardLoomCycleLiveAlarm
+import Rule30.WatchHeadCanalMeterThirteenSplitResult
+import Rule30.ForwardLoomHarvestFamily

@@ -16,6 +16,7 @@ import {scanSeed} from "./scan.mjs";
 import {voteSeed} from "./vote.mjs";
 import {hollySeed} from "./holly.mjs";
 import {wheelSeed} from "./wheel.mjs";
+import {fourSeed,tagSeed} from "./four-station.mjs";
 
 const packets={
   trit:["swap12","merge","swap01","swap12","swap01"],
@@ -28,10 +29,11 @@ export function labRun(scene,model,clip){
   const [mode,word]=scene.split(":");
   // For long orbits a preview needs only the past light cone of its
   // own window. Use precisely the same seed and edits as the full run.
-  if(clip&&(mode==="scanmeter"||mode==="vote"||mode==="holly"||mode==="wheel")){
+  if(clip&&["scanmeter","vote","holly","wheel","station4","fourtag"].includes(mode)){
     const options={mode,word:word??growth[mode][1]};
     const scan=mode==="scanmeter"?scanSeed(options.word):null;
     const {initial,changes}=scan?{initial:scan.seed,changes:scan.edits}:mode==="vote"?voteSeed(options.word):mode==="wheel"?wheelSeed(options.word):
+      mode==="station4"?fourSeed(options.word):mode==="fourtag"?tagSeed(options.word):
       {initial:hollySeed(options.word.replace("-",""))};
     const {left,width,last}=bounds(clip,Infinity);
     return {clip,url:circuit("growth",options),sim:packedOrbit(initial,last,left,left+width-1,changes)};

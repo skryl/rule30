@@ -114,7 +114,7 @@ async function run() {
     assert.equal(await page.locator(".small-lab option").count(),19);
     const all=page.locator(".intro .index-jump");
     const count=await page.locator("#circuit-index > .circuit-index a").count();
-    assert.equal(count,321);
+    assert.equal(count,326);
     assert.equal(await all.textContent(),"All circuits "+count);
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
@@ -125,7 +125,7 @@ async function run() {
     await all.click();
     assert.equal(await page.locator("#circuit-index input:focus").count(),1);
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),237);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),242);
     await page.fill(".catalog input","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
     await page.fill(".catalog input","28-tick");
@@ -518,7 +518,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await click('.circuit-tabs a[href$="demo=growth"]');
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),237);
+    assert.equal(await page.locator("#c-mode option").count(),242);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -608,6 +608,20 @@ async function run() {
     await at("[data-forge-reports]","1699");await setTick(2243);await at("[data-forge-reports]","1699, 2243");
     await click('[data-loop-input="010100"]');await time(0);await setTick(1971);await at("#c-value","111010101");
     await at("[data-forge-reports]","Quiet");
+    await selectProgram("fourtag",208611,"0");await at("[data-tag-tape]","110");
+    await click('[data-loop-input="00"]');await setTick(76353);await at("[data-tag-miss]","Tick 76353");
+    await click('[data-loop-input="10/X"]');await setTick(284964);await at("[data-tag-miss]","Tick 284964");
+    await selectProgram("station4",342191,"1");await at('[data-four-slot="0"]',"1");
+    await click('[data-loop-input="1100"]');await setTick(140365);await at("[data-four-miss]","Tick 140365");
+    await selectProgram("taglink",1698,"1");await at("[data-field-alarm]","Tick 1698");
+    await click('[data-loop-input="111/A"]');await setTick(1698);await at("[data-field-alarm]","Quiet");
+    await click('[data-loop-input="111/D"]');await setTick(1711);await at("[data-field-alarm]","Tick 1711");
+    await selectProgram("poll",217,"0");await at("[data-field-alarm]","Tick 217");
+    await click('[data-loop-input="100011"]');await setTick(1894);await at("[data-field-alarm]","Quiet");
+    await click('[data-loop-input="000011"]');await setTick(1894);await at("[data-field-alarm]","Tick 1894");
+    await selectProgram("rivet",649,"000");await at("[data-field-alarm]","Tick 649");
+    await click('[data-loop-input="mute"]');await setTick(649);await at("[data-field-alarm]","Quiet");
+    await click('[data-loop-input="loud/X"]');await setTick(701);await at("[data-field-alarm]","Tick 701");
     await selectProgram("thirteen",2880,"0");await at("[data-met-local]","Tick 2880");
     await click('[data-loop-input="0"]');await at("[data-met-local]","Quiet");
     await click('[data-loop-input="0/P220"]');await at("[data-met-local]","Tick 2880");
