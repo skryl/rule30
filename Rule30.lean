@@ -2320,3 +2320,12 @@ import Rule30.TrackChimeConeResult
 import Rule30.PentaTideReceiver
 import Rule30.FlareTidepoolLate
 import Rule30.TrackChimeCrankTiming
+import Rule30.PentaPostDiagonal
+import Rule30.PentaPostResidue
+import Rule30.PentaMatchBoot
+import Rule30.PentaVeilUniversal
+import Rule30.WatchHeadCanalSoloWaitResult
+import Rule30.TrackChimeRayResult
+import Rule30.TrackChimeCrossbarTiming
+import Rule30.PentaVeilPrior
+import Rule30.PentaMatchDirect

@@ -68,7 +68,35 @@ int main(int argc, char **argv) try {
         for (int j = 0; j < count; ++j) {
             if (!(std::cin >> times[j])) throw std::invalid_argument("four epochs required");
             order[j] = j;
-            if (primary) state.restore(j);
+            if (primary>0) state.restore(j);
+        }
+        // Negative modes use the same exact suffixes, without edits.
+        // -1 reads a vertical from the supplied ray. -2 reads that
+        // ray at three distinct times, sorted across all four rows.
+        std::array<int,count> lags{};
+        if (primary<0) {
+            for (auto &lag : lags)
+                if (!(std::cin >> lag) || lag<0 || lag>=width)
+                    throw std::invalid_argument("bad ray index");
+        }
+        if (primary==-2) {
+            using Appointment = std::pair<U,int>;
+            std::array<Appointment,3*count> events;
+            for (int j=0;j<count;++j) {
+                U q;
+                if (!(std::cin >> q)) throw std::invalid_argument("missing interval");
+                for (int h=0;h<3;++h) events[3*j+h] = {times[j]+2*h*q,j};
+            }
+            std::sort(events.begin(),events.end());
+            for (auto [t,j] : events) {
+                if (t<now) throw std::invalid_argument("overlapping samples");
+                advance(state,t-now);
+                now=t;
+                traces[j] += state.read(j,111-lags[j]) ? '1' : '0';
+            }
+            for (int j=0;j<count;++j) std::cout << traces[j] << '\n';
+            std::cout.flush();
+            continue;
         }
         std::sort(order.begin(),order.end(),[&](int a, int b){return times[a]<times[b];});
         for (int begin = 0; begin < count;) {
@@ -83,6 +111,11 @@ int main(int argc, char **argv) try {
                 const int k = 111-u; // site t-1 at time t+u
                 for (int r = begin; r < end; ++r) {
                     int j = order[r];
+                    if (primary<0) {
+                        if (u+lags[j]<width)
+                            traces[j] += state.read(j,k-lags[j]) ? '1' : '0';
+                        continue;
+                    }
                     bool bit = state.read(j,k);
                     traces[j] += bit ? '1' : '0';
                     traces[j+count] += state.read(j+count,k) ? '1' : '0';
@@ -97,7 +130,7 @@ int main(int argc, char **argv) try {
             now = t+width;
             begin = end;
         }
-        for (auto &s : traces) std::cout << s << '\n';
+        for (int j=0;j<(primary<0 ? count : 2*count);++j) std::cout << traces[j] << '\n';
         std::cout.flush();
     }
 } catch (const std::exception &e) {

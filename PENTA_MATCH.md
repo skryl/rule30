@@ -75,3 +75,35 @@ python -m unittest discover -s tests -p test_penta_match.py -v
 
 The native replay checks both raw orbits through the complementary
 contact. The downstream deadline and all-time silence are Lean results.
+
+## Triggering on the generated cell itself
+
+[Direct](Rule30/PentaMatchDirect.lean) installs an
+[inverter](Rule30/FlareInverter.lean) at the fourth head.
+Rule 30 implements this on the next tick since its local rule on
+the neighborhood `1,0,b` gives the complement of `b`.
+There is no need to wait for another half-period.
+
+| Start procedure | Fourth head on mounted row | Complement one tick later | First missing high on 10 |
+| --- | --- | --- | ---: |
+| Length given | x = 3,108,082 at t = 97,120 | x = 3,108,081 | 6,313,280 |
+| [Length read from two flags](Rule30/PentaMatchBoot.lean) | x = 4,156,740 at t = 129,888 | x = 4,156,739 | 8,443,364 |
+
+In the second experiment the seed phases are 10 and 24. Both
+input-length probes survive on the alarm-equipped row, starting
+at t = 0. In both experiments all four heads and both generated
+masks survive. The oscillator at x = 2 runs forever on 01.
+Reversing only the fourth head at the contact swaps the verdict.
+
+These are two separate installations. Each uses an appointment
+chosen in advance and an input-specific western strip. The
+[prior-copy result](Rule30/PentaVeilPrior.lean) explains a real
+difficulty in sharing this strip. At a common generated singleton
+appointment with opposite heads, the two rays already differed
+one full period earlier. A construction that requires equal
+strict pasts on those rays cannot apply here.
+
+```sh
+lake build Rule30.PentaMatchDirect
+python -m unittest discover -s tests -p test_penta_veil.py -v
+```
