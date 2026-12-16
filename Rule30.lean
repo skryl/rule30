@@ -1872,3 +1872,5 @@ import Rule30.FlareBobbinElevenClock
 import Rule30.WatchHeadCanalTowChimeSpan
 import Rule30.ForwardLoomBobbinFibreSource
 import Rule30.ForwardLoomBobbinMatrixLimits
+import Rule30.ForwardLoomBobbinRotorSeven
+import Rule30.CollisionCutoffInput
