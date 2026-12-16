@@ -45,7 +45,16 @@ same data recur. In [Shift](COMPASS_GROWTH_COUNTER_RACE_PAIR_TAG_SHIFT.md)
 a fixed station reads arbitrarily many generated pairs, all identical.
 Changing one bit of a generated pair can switch the entire future.
 The next challenge is to combine repeated reads at a fixed station
-with independently changing data.
+with an unbounded number of independently changing records.
+
+**Can a queue actually run in a loop?** [Four Station](HIDDEN_TILE_HOLLY_FOUR_STATION.md)
+returns to the same physical sites every 69,537 ticks. The same
+instruction makes `0100 → 1001 → 0010 → 0100` recur forever, while
+`1100 → 1000 → 0000` loses the first high at site −850 on tick
+140,365. The return holds three independent bits. The all-zero
+word serves as its stop state. [Rivet Free](COMPASS_BELL_SEVEN_SOUND_RIVET_FREE.md)
+takes any initial data from site 2 eastward and repeats a comparison
+every 26 ticks until its first missed high.
 
 | Try a run | What the proof gives | What remains |
 | --- | --- | --- |
@@ -78,6 +87,9 @@ head choose the new bit in a moving four-slot queue. In a separate
 [stationary example](WATCH_HEAD_CANAL_METER_THIRTEEN_CYCLE.md)
 for the program `(0, 1, 01)` on inputs `ab1`, the first `1001` at −3
 coincides with the first empty tape. Three inputs loop forever.
+Two [generated writes](WATCH_HEAD_CANAL_METER_THIRTEEN_LINK.md)
+can now also deliver that decision to a remote receiver. The delay
+increases with physical separation.
 
 **Can it correct errors while running?** [Toggle](HIDDEN_TILE_HOLLY_TOGGLE.md)
 computes any Boolean function of three queued bits and writes the
