@@ -2353,6 +2353,14 @@ import Rule30.FlareTrackCoincideEarlyFamily
 import Rule30.TrackUniformBeam
 import Rule30.ForwardLoomBobbinGearEdit
 import Rule30.TrackGatherResult
+import Rule30.BeatWakePath
+import Rule30.CopperAriaResult
+import Rule30.QueueVetoBothResult
+import Rule30.CopperGuardLatticeFamily
+import Rule30.CouplerBeatWirePin
+import Rule30.CouplerBeatResponse
+import Rule30.QueueDialMirrorResult
+import Rule30.MovingReelMarchDuoFinite
 import Rule30.TrackLandingReceiver
 import Rule30.TrackChimeCourierAlarm
 import Rule30.ForwardLoomB75DiagonalTrack
