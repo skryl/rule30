@@ -11,7 +11,7 @@ set_option Elab.async false
 
 namespace Column
 
-private theorem phaseRewind (t s u : Nat) (e : t%17=s%17) :
+theorem phaseRewind (t s u : Nat) (e : t%17=s%17) :
     Station.rewind t u=Station.rewind s u := by
   induction u generalizing t s with
   | zero => rfl
@@ -31,7 +31,7 @@ def ending (u : Nat) :=
   if u<13 then Station.rewind ((34-u)%17) u (12-u)
   else lane false ((34-u)%17) ((u:Int)-15)
 
-private theorem rejection :
+theorem rejection :
     ∀ u : Fin 19, ¬ ∀ k : Fin 7, ending (u.val-k.val)=decide (k.val=3) := by
   decide +kernel
 
@@ -78,7 +78,7 @@ theorem silent (h : 0<high w) (t : Nat) : ¬seen (board w) t := by
     show -19-↑t+6-↑k.val+↑(t+k.val)=(-13:Int) by omega]
   exact q k
 
-private theorem arrivalBits (k : Fin 7) :
+theorem arrivalBits (k : Fin 7) :
     (table middle (42+k.val)).low.testBit (77-(42+k.val))=decide (k.val=3) := by
   decide +revert +kernel
 

@@ -407,6 +407,11 @@ import Rule30.CyclicScanVoteInvert
 import Rule30.TagRelayVetoEffect
 import Rule30.CompassGrowthCounterRacePairTagShiftScanIssue
 import Rule30.DoubleRelayKillPinRingNand
+import Rule30.CanalBallotSupply
+import Rule30.DoubleTapePentRadixCommandsVeto
+import Rule30.CyclicScanVoteMachine
+import Rule30.CyclicScanCountForce
+import Rule30.CompassGrowthCounterRacePairTagShiftScanEarlyResult
 -- End noncyclic research
 
 import Rule30.Cascade
