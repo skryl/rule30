@@ -11,11 +11,11 @@ open Packet
 
 variable {x : Row} {b : Int} {a t : Nat}
 
-private def slice (z : Nat × Nat) : Nat × Nat :=
+def slice (z : Nat × Nat) : Nat × Nat :=
   (z.1-(if z.2.testBit (z.1-1) then 1 else 2),
     z.2 ^^^ ((z.2 >>> 1) ||| (z.2 >>> 2)))
 
-private theorem advance {z : Nat × Nat} (h : Has x b z.1 z.2) :
+theorem advance {z : Nat × Nat} (h : Has x b z.1 z.2) :
     Has (step x) (b+1) (slice z).1 (slice z).2 := by
   intro i l
   have e : i+1<z.1 := by

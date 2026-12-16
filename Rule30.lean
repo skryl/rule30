@@ -1276,6 +1276,10 @@ import Rule30.CouplerWindowContrast
 import Rule30.CompassBellApertureSevenSoundPortChorus
 import Rule30.HiddenTileIvyBudIsolate
 import Rule30.CompassQueueBinaryDrift
+import Rule30.CopperGuardForward
+import Rule30.MovingLinkReloadHere
+import Rule30.QueueDialContrast
+import Rule30.QueueVetoSecond
 import Rule30.WatchHeadCanalChimeRestored
 import Rule30.ForwardLoomCapsuleResult
 import Rule30.QuickStopChimeAbsent
