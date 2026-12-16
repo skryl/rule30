@@ -492,6 +492,13 @@ import Rule30.TagRelayApexSelvedgeFlipCase
 import Rule30.TagRelayApexTagRowWord
 import Rule30.TagRelayApexTagRowSize
 import Rule30.TagRelayApexTagShortSize
+import Rule30.TagRelayApexTrioPilotTag
+import Rule30.TagRelayApexStampTable
+import Rule30.TagRelayApexReset
+import Rule30.TagRelayApexTagReset
+import Rule30.TagRelayApexPinTwinBank
+import Rule30.TagRelayApexTripleRun
+import Rule30.TagRelayApexSelvedgeLatchObserve
 -- End noncyclic research
 
 import Rule30.Cascade

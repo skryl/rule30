@@ -7722,6 +7722,94 @@ audit_batch {
 #print axioms TagRelay.Apex.Tag.Short.live
 #print axioms TagRelay.Apex.Tag.Short.minimal
 }
+
+audit_batch {
+#print axioms TagRelay.Apex.Trio.Pilot.alarm
+#print axioms TagRelay.Apex.Trio.Pilot.execute
+#print axioms TagRelay.Apex.Trio.Pilot.encoding
+#print axioms TagRelay.Apex.Trio.Pilot.tag
+#print axioms TagRelay.Apex.Stamp.fires
+#print axioms TagRelay.Apex.Stamp.westward
+#print axioms TagRelay.Apex.Stamp.present
+#print axioms TagRelay.Apex.Stamp.forces
+#print axioms TagRelay.Apex.Stamp.dense
+#print axioms TagRelay.Apex.Stamp.stream
+#print axioms TagRelay.Apex.Stamp.finite
+#print axioms TagRelay.Apex.Stamp.size
+#print axioms TagRelay.Apex.Stamp.tables
+#print axioms TagRelay.Apex.Stamp.execute
+#print axioms TagRelay.Apex.Stamp.installed
+#print axioms TagRelay.Apex.Stamp.board
+#print axioms TagRelay.Apex.Stamp.encoded
+#print axioms TagRelay.Apex.Stamp.replay
+#print axioms TagRelay.Apex.Reset.stock_before
+#print axioms TagRelay.Apex.Reset.lane
+#print axioms TagRelay.Apex.Reset.west
+#print axioms TagRelay.Apex.Reset.contact
+#print axioms TagRelay.Apex.Reset.column
+#print axioms TagRelay.Apex.Reset.value
+#print axioms TagRelay.Apex.Reset.single
+#print axioms TagRelay.Apex.Reset.received
+#print axioms TagRelay.Apex.Reset.returned
+#print axioms TagRelay.Apex.Tag.Reset.burst
+#print axioms TagRelay.Apex.Tag.Reset.message
+#print axioms TagRelay.Apex.Tag.Reset.future
+#print axioms TagRelay.Apex.Tag.Reset.feedback
+#print axioms TagRelay.Apex.Tag.Reset.detected
+#print axioms TagRelay.Apex.Pin.Twin.pair
+#print axioms TagRelay.Apex.Pin.Twin.onto
+#print axioms TagRelay.Apex.Pin.Twin.prepared
+#print axioms TagRelay.Apex.Pin.Twin.landed
+#print axioms TagRelay.Apex.Pin.Twin.independent
+#print axioms TagRelay.Apex.Pin.Twin.sample
+#print axioms TagRelay.Apex.Pin.Twin.result
+#print axioms TagRelay.Apex.Pin.Twin.ordinary
+#print axioms TagRelay.Apex.Pin.Twin.Bank.retained
+#print axioms TagRelay.Apex.Pin.Twin.Bank.second
+#print axioms TagRelay.Apex.Pin.Twin.Bank.recalled
+#print axioms TagRelay.Apex.Pin.Twin.Bank.calculate
+#print axioms TagRelay.Apex.Triple.correct
+#print axioms TagRelay.Apex.Triple.empty
+#print axioms TagRelay.Apex.Triple.clock
+#print axioms TagRelay.Apex.Triple.mark
+#print axioms TagRelay.Apex.Triple.trace
+#print axioms TagRelay.Apex.Triple.alarm
+#print axioms TagRelay.Apex.Triple.criterion
+#print axioms TagRelay.Apex.Triple.physical
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Selvedge.Latch.bit
+#print axioms TagRelay.Apex.Selvedge.Latch.phase
+#print axioms TagRelay.Apex.Selvedge.Latch.read
+#print axioms TagRelay.Apex.Selvedge.Latch.verified
+#print axioms TagRelay.Apex.Selvedge.Latch.only
+#print axioms TagRelay.Apex.Selvedge.Latch.untouched
+#print axioms TagRelay.Apex.Selvedge.Latch.measured
+#print axioms TagRelay.Apex.Selvedge.Latch.written
+#print axioms TagRelay.Apex.Selvedge.Latch.stored
+#print axioms TagRelay.Apex.Selvedge.Latch.quiet
+#print axioms TagRelay.Apex.Selvedge.Latch.size
+#print axioms TagRelay.Apex.Selvedge.Latch.retains
+#print axioms TagRelay.Apex.Selvedge.Latch.append
+#print axioms TagRelay.Apex.Selvedge.Latch.next
+#print axioms TagRelay.Apex.Selvedge.Latch.later
+#print axioms TagRelay.Apex.Selvedge.Latch.suffix
+#print axioms TagRelay.Apex.Selvedge.Latch.ordinary
+#print axioms TagRelay.Apex.Selvedge.Latch.rolled
+#print axioms TagRelay.Apex.Selvedge.Latch.runAll
+#print axioms TagRelay.Apex.Selvedge.Latch.reread
+#print axioms TagRelay.Apex.Selvedge.Latch.change
+#print axioms TagRelay.Apex.Selvedge.Latch.blind
+#print axioms TagRelay.Apex.Selvedge.Latch.source
+#print axioms TagRelay.Apex.Selvedge.Latch.actual
+#print axioms TagRelay.Apex.Selvedge.Latch.selects
+#print axioms TagRelay.Apex.Selvedge.Latch.seen
+#print axioms TagRelay.Apex.Selvedge.Latch.launch
+#print axioms TagRelay.Apex.Selvedge.Latch.difference
+#print axioms TagRelay.Apex.Selvedge.Latch.sole
+#print axioms TagRelay.Apex.Selvedge.Latch.detected
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
