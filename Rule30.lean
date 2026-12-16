@@ -2613,3 +2613,8 @@ import Rule30.DrumMirrorPump
 import Rule30.TrackNativeResult
 import Rule30.QuickLibrarySteerPicketCascadeTwin
 import Rule30.PentaTernWindow
+import Rule30.PentaTernExit
+import Rule30.TrackStripeResult
+import Rule30.TrackChimeFrostFlightStencilResult
+import Rule30.DrumMirrorStream
+import Rule30.DrumMirrorPeriodic
