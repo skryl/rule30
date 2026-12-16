@@ -2228,3 +2228,10 @@ import Rule30.TrackChimePulseDetect
 import Rule30.TrackChimeSprintLink
 import Rule30.WatchHeadCanalSoloRetryResult
 import Rule30.FlareBeamBank
+import Rule30.PentaTriggerDates
+import Rule30.PentaPulseRead
+import Rule30.PentaTwinAll
+import Rule30.FlarePinVeto
+import Rule30.PentaContactDate
+import Rule30.PentaContactMark
+import Rule30.TrackChimePulseResult
