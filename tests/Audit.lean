@@ -9864,6 +9864,118 @@ audit_batch {
 #print axioms DoubleRelay.Bobbin.Script.moving
 #print axioms DoubleRelay.Bobbin.Script.Travel.trans
 }
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Contact.Open.full
+#print axioms DoubleRelay.Bobbin.Track.Contact.Open.unique
+#print axioms DoubleRelay.Bobbin.Track.Contact.Open.phase
+#print axioms DoubleRelay.Bobbin.Track.Contact.Open.raw
+#print axioms DoubleRelay.Bobbin.Track.Contact.opens
+#print axioms DoubleRelay.Bobbin.Track.Contact.pulse
+#print axioms DoubleRelay.Bobbin.Track.Contact.recurrent
+#print axioms DoubleRelay.Bobbin.Track.Contact.low
+#print axioms DoubleRelay.Bobbin.Track.Contact.three
+#print axioms DoubleRelay.Bobbin.Track.Contact.pop
+#print axioms DoubleRelay.Bobbin.Track.Contact.succession
+#print axioms DoubleRelay.Bobbin.Track.Contact.Open.chronological
+#print axioms DoubleRelay.Bobbin.Track.Fixed.sequence
+#print axioms DoubleRelay.Bobbin.Track.Fixed.three
+#print axioms DoubleRelay.Bobbin.Track.Fixed.pops
+#print axioms DoubleRelay.Bobbin.Track.Fixed.recurrent
+#print axioms DoubleRelay.Bobbin.Track.Twin.Fixed.sequence
+#print axioms DoubleRelay.Bobbin.Script.approaches
+#print axioms DoubleRelay.Bobbin.Script.signal
+#print axioms DoubleRelay.Bobbin.Script.sequence
+#print axioms DoubleRelay.Bobbin.Script.three
+#print axioms DoubleRelay.Bobbin.Script.pops
+#print axioms DoubleRelay.Bobbin.Script.demand
+#print axioms DoubleRelay.Bobbin.Script.capacity
+#print axioms DoubleRelay.Bobbin.Script.payloadExact
+#print axioms DoubleRelay.Bobbin.Script.totalExact
+#print axioms DoubleRelay.Bobbin.Script.flagged
+#print axioms DoubleRelay.Bobbin.Script.inputExact
+#print axioms DoubleRelay.Bobbin.Script.Fork.common
+#print axioms DoubleRelay.Bobbin.Script.Fork.jump
+#print axioms DoubleRelay.Bobbin.Script.Fork.later
+#print axioms DoubleRelay.Bobbin.Script.Fork.outcome
+#print axioms DoubleRelay.Bobbin.Script.Fork.fixed
+#print axioms DoubleRelay.Bobbin.Script.Fork.moving
+#print axioms DoubleRelay.Bobbin.Script.Fork.script
+#print axioms DoubleRelay.Bobbin.Script.Fork.paired
+#print axioms DoubleRelay.Bobbin.Script.Fork.positions
+#print axioms DoubleRelay.Bobbin.Script.Fork.block
+#print axioms DoubleRelay.Bobbin.Script.Fork.displacement
+#print axioms DoubleRelay.Bobbin.Script.Fork.translated
+#print axioms DoubleRelay.Bobbin.Script.Fork.literal
+#print axioms DoubleRelay.Bobbin.Script.Fork.same_length
+#print axioms DoubleRelay.Bobbin.Script.Fork.pair
+#print axioms DoubleRelay.Bobbin.Track.Timing.exact_test
+#print axioms DoubleRelay.Bobbin.Track.Timing.twenty
+#print axioms DoubleRelay.Bobbin.Track.Timing.precursor
+#print axioms DoubleRelay.Bobbin.Track.Timing.forecast
+#print axioms DoubleRelay.Bobbin.Track.Timing.occurs
+#print axioms DoubleRelay.Bobbin.Track.Pop.phase
+#print axioms DoubleRelay.Bobbin.Track.Pop.skip_two
+#print axioms DoubleRelay.Bobbin.Track.Pop.gap
+#print axioms DoubleRelay.Bobbin.Track.Pop.ten
+#print axioms DoubleRelay.Bobbin.Track.sequence_of_warning
+#print axioms DoubleRelay.Bobbin.Track.Sequence246.triple
+#print axioms DoubleRelay.Bobbin.Track.Approaches.sequence
+#print axioms DoubleRelay.Bobbin.Diagonal.Raise.Reach.trans
+#print axioms DoubleRelay.Bobbin.Diagonal.Raise.multiply
+#print axioms DoubleRelay.Bobbin.Diagonal.Raise.sevens
+#print axioms DoubleRelay.Bobbin.Diagonal.Raise.elevens
+#print axioms DoubleRelay.Bobbin.Diagonal.Raise.power
+#print axioms DoubleRelay.Bobbin.Diagonal.Raise.prepared
+#print axioms DoubleRelay.Bobbin.Diagonal.Raise.width_eq
+#print axioms DoubleRelay.Bobbin.Diagonal.selfTest
+#print axioms DoubleRelay.Bobbin.Diagonal.covers
+#print axioms DoubleRelay.Bobbin.Diagonal.powered
+#print axioms DoubleRelay.Bobbin.Diagonal.powerTest
+#print axioms DoubleRelay.Bobbin.Diagonal.powerObstruction
+#print axioms DoubleRelay.Bobbin.Diagonal.universal
+#print axioms DoubleRelay.Bobbin.Diagonal.scriptModel
+#print axioms DoubleRelay.Bobbin.Diagonal.scriptRowModel
+#print axioms DoubleRelay.Bobbin.Diagonal.compact
+#print axioms DoubleRelay.Bobbin.Diagonal.powerTrack
+#print axioms DoubleRelay.Bobbin.Diagonal.powerScript
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Shape.high_letters
+#print axioms DoubleRelay.Bobbin.Track.Shape.rises
+#print axioms DoubleRelay.Bobbin.Track.Shape.falls
+#print axioms DoubleRelay.Bobbin.Track.Shape.live_count
+#print axioms DoubleRelay.Bobbin.Script.Boot.decode
+#print axioms DoubleRelay.Bobbin.Script.Boot.width
+#print axioms DoubleRelay.Bobbin.Script.Boot.attached
+#print axioms DoubleRelay.Bobbin.Script.Boot.digit
+#print axioms DoubleRelay.Bobbin.Script.Boot.binary
+#print axioms DoubleRelay.Bobbin.Script.Boot.load
+#print axioms DoubleRelay.Bobbin.Script.Boot.rewind
+#print axioms DoubleRelay.Bobbin.Script.Boot.run
+#print axioms DoubleRelay.Bobbin.Script.Boot.inverse
+#print axioms DoubleRelay.Bobbin.Script.Boot.letters
+#print axioms DoubleRelay.Bobbin.Script.Boot.base
+#print axioms DoubleRelay.Bobbin.Script.Boot.eight
+#print axioms DoubleRelay.Bobbin.Script.Boot.blank
+#print axioms DoubleRelay.Bobbin.Script.Boot.initialized
+#print axioms DoubleRelay.Bobbin.Script.Boot.correct
+#print axioms DoubleRelay.Bobbin.Script.Boot.fixed
+#print axioms DoubleRelay.Bobbin.Script.Boot.moving
+#print axioms DoubleRelay.Bobbin.Script.Boot.size
+#print axioms DoubleRelay.Bobbin.Script.Boot.cellBound
+#print axioms DoubleRelay.Bobbin.Script.Boot.inputBound
+#print axioms DoubleRelay.Bobbin.Script.Boot.sourceBound
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.singleton_sound
+#print axioms DoubleRelay.Bobbin.Track.Approaches.single
+#print axioms DoubleRelay.Bobbin.Track.Fixed.single
+#print axioms DoubleRelay.Bobbin.Track.Twin.Fixed.single
+#print axioms DoubleRelay.Bobbin.Script.single
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

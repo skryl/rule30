@@ -618,6 +618,14 @@ import Rule30.DoubleRelayBobbinUniversalRecover
 import Rule30.DoubleRelayBobbinDiagonalRaise
 import Rule30.DoubleRelayBobbinDiagonalTrack
 import Rule30.DoubleRelayBobbinScriptSource
+import Rule30.DoubleRelayBobbinTrackContactThree
+import Rule30.DoubleRelayBobbinTrackTimingProbe
+import Rule30.DoubleRelayBobbinScriptFork
+import Rule30.DoubleRelayBobbinScriptInput
+import Rule30.DoubleRelayBobbinDiagonalSource
+import Rule30.DoubleRelayBobbinScriptBoot
+import Rule30.DoubleRelayBobbinTrackSingletonBound
+import Rule30.DoubleRelayBobbinTrackSingleton
 -- End noncyclic research
 
 import Rule30.Cascade
