@@ -2320,6 +2320,14 @@ import Rule30.TrackOriginMeter
 import Rule30.TrackSyncResult
 import Rule30.TrackChimeGate
 import Rule30.FlareTrackCoincideStrideFamily
+import Rule30.MarchSpoolResult
+import Rule30.CopperBellowsResult
+import Rule30.CouplerDualResult
+import Rule30.CouplerDualGrammar
+import Rule30.QueueDialSkateResult
+import Rule30.QueueVetoSerialResult
+import Rule30.QueueDialCoastResult
+import Rule30.CopperGuardApertureWitness
 import Rule30.ForwardLoomB75StrikeAlarm
 import Rule30.TrackStampResult
 import Rule30.ForwardLoomBobbinDuetSource
@@ -2423,3 +2431,8 @@ import Rule30.TrackChimePulse137Wait
 import Rule30.PentaKeelDouble
 import Rule30.PentaKeelExchange
 import Rule30.WatchHeadCanalSoloTandemResult
+import Rule30.PentaDriveGlyph
+import Rule30.PentaLogicAlarm
+import Rule30.TrackChimeSnapFinite
+import Rule30.QuickLibrarySteerDuetTie
+import Rule30.PentaEqualAlarm
