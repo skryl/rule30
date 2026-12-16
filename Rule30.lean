@@ -1684,3 +1684,5 @@ import Rule30.WatchHeadCanalTwinNorTimingResult
 import Rule30.CompassQueueFlareReelTwinPressResult
 import Rule30.CompassSirenRetryResult
 import Rule30.ForwardLoomBraidBell110EastFirst
+import Rule30.CompassQueueFlareResendResult
+import Rule30.WatchHeadCanalRefrainResult
