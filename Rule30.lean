@@ -1966,6 +1966,15 @@ import Rule30.QueueVetoFuseTrackBoundaryResult
 import Rule30.HiddenTileHollyApexClearResult
 import Rule30.ForwardLoomRetryStorm
 import Rule30.ForwardLoomBraidBell110EastTrain
+import Rule30.TrackHeartbeatLatch
+import Rule30.TrackHeartbeatSignal
+import Rule30.MovingReelRecastEdit
+import Rule30.CopperCarillonResult
+import Rule30.CopperGuardPromptQuiet
+import Rule30.CopperGuardShadowCone
+import Rule30.QueueVetoFuseTrackPhaseResult
+import Rule30.QueueDialDuplexResult
+import Rule30.CouplerAfterimageReject
 import Rule30.CompassSirenRepeatLaunch
 import Rule30.CompassBellApertureSevenSoundPortRivetRepriseWitness
 import Rule30.CompassQueueFlareResendSharpEdit
