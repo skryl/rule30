@@ -66861,3 +66861,45 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.TwinNor.FIFO.Fits.trace
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.TwinNor.FIFO.Event.heads
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.cone
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.locate
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.terminal
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.waiting
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.before
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.sooner
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.discriminate
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.all_phases
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.counter
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.panelWord
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.panelStart
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.adjacent
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.alignment
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.start
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.sensitive
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.count
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.correct
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.hit
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.commute
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.Changed.moved
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.long
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.shift
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.sameSlot
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.guaranteed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.pushed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.exact_range
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.panelMove
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.at_pair
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.neighbor
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.fixed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.gap
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.other
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.classification
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.periodic
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.Changed.arm
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.Due.pair
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.waveTime
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.Changed.band
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.First.checked
+}

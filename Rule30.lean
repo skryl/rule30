@@ -1639,3 +1639,4 @@ import Rule30.ForwardLoomBraidBell110DockTrip
 import Rule30.CompassQueueFlareReelLatchBridge
 import Rule30.WatchHeadCanalTwinNorWriteResult
 import Rule30.WatchHeadCanalTwinNorFIFOResult
+import Rule30.FlareFirstRange
