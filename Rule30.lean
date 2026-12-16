@@ -1471,6 +1471,11 @@ import Rule30.QuickStopCadenceInputsCausal
 import Rule30.ForwardLoomOctetPeriod
 import Rule30.ForwardLoomOctetNand
 import Rule30.HiddenTileHollySpanOrbit
+import Rule30.FlareForestGrowth
+import Rule30.MovingReelExterior
+import Rule30.CopperFlagResult
+import Rule30.CouplerEchoVeto
+import Rule30.QueueDialDockCoupling
 import Rule30.CompassBellApertureSevenSoundPortClashCausal
 import Rule30.HiddenTileHollySpanEdit
 import Rule30.WatchHeadCanalMeterResult

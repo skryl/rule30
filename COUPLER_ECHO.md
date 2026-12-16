@@ -67,10 +67,25 @@ unshifted reference and the same packet. There it arrives 72 ticks
 after the generated tap read, so [both tests](Rule30/CouplerEchoGenerated.lean)
 first report 106 ticks after that read on the positive branch.
 
+## Does the computed wire control the alarm?
+
+On a diagnostic copy with a = 1, [invert only site 29 at T+2](Rule30/CouplerEchoSwitch.lean).
+Preserve all previous rows, then evolve by ordinary Rule 30. The
+[receiver proof](Rule30/CouplerEchoVeto.lean) includes all earlier
+samples, even windows crossing the edit.
+
+* For 11 the edit changes the quiet outcome to a first report at T+108.
+* For 10 it suppresses every report through T+268, the full interval
+  guaranteed by the prepared western clock. The ideal plate with that
+  clock extended indefinitely stays silent forever.
+
+These tests of causation have no role in the ordinary detector. They
+make no assumption about what toggling site 29 would do for a = 0.
+
 ## Verification and scope
 
 ```sh
-lake build Rule30.CouplerEchoResult
+lake build Rule30.CouplerEchoVeto
 python3 -m unittest discover -s tests -p test_coupler_echo.py
 ```
 
