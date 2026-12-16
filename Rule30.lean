@@ -2666,3 +2666,10 @@ import Rule30.PentaTollEastRepeat
 import Rule30.DrumEastConnect
 import Rule30.PentaMirrorRollBoard
 import Rule30.DrumPitchShadow
+import Rule30.BobbinAlarmBound
+import Rule30.PentaTollEyePending
+import Rule30.TrackDuetResult
+import Rule30.PentaMirrorDriftBoard
+import Rule30.DrumEastDualOr
+import Rule30.PentaTollEastQuartetPeriod
+import Rule30.PentaTollEyeLatchLink

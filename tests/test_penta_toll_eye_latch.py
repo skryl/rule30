@@ -47,3 +47,14 @@ class LatchTest(unittest.TestCase):
                 self.assertEqual(y.b, y.observed ^ int(1 in edited))
                 if 1 in edited:
                     self.assertEqual(y.b, 1-q)
+
+    def test_third_launch(self):
+        # Each continuation shares its whole control field across the four inputs.
+        for operation in (HOLD, XOR):
+            program = (HOLD, XOR, operation)
+            self.assertTrue(tape(program, "auto").endswith(tape(program[:2], "auto")))
+            for q in range(2):
+                for b in range(2):
+                    _, (x, y, z) = replay(q, b, program=program)
+                    self.assertEqual((x.q, x.b, y.q, y.b), (q, b, q ^ b, q))
+                    self.assertEqual(z.launch, 4*((q ^ b) if operation == HOLD else b))

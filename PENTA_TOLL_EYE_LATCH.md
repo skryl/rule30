@@ -91,3 +91,26 @@ launch and the final control bit. It can also disturb the second
 pickup. Editing the second reverses the final data bit and leaves the
 control alone. The tests also check a shorter HOLD example with an
 entirely blank eastern suffix.
+
+## An arbitrary continuation can use the result
+
+[Link](Rule30/PentaTollEyeLatchLink.lean) lets us choose the **entire**
+western half of the row at tick 139,074, simultaneously for all four
+inputs. The eight-site result is still present. This allows any next
+ordinary or open station program to consume it. The choice is made
+when the initial row is assembled.
+
+Write T = 139,074. Across all four runs the pair at sites t−T and
+t−T+1 is identical for every tick t before T. The first half follows
+by causality. For the second half the [kernel checks](Rule30/PentaTollEyeLatchSeal.lean)
+compare all remaining 69,537 pairs directly. There is no need to
+assume the other cells near that pair are equal.
+
+Using this common trace, [Back](Rule30/PentaTollEyeLatchBack.lean)
+inverts the update west of the pair. It supplies one initial extension
+at sites strictly west of −T for the requested terminal row. No bit
+of the extension depends on q or b. It cannot affect the two pickups.
+
+The replay tests also add a third instruction. HOLD launches q XOR b.
+XOR uses the recovered old q and launches b. The third pickup itself
+is unconstrained. The two-turn permutation is not a proven loop.
