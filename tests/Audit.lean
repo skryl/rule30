@@ -7975,6 +7975,44 @@ audit_batch {
 #print axioms TagRelay.Apex.Pin.Retry.Broadcast.encoding
 #print axioms TagRelay.Apex.Pin.Retry.Broadcast.physical
 }
+
+audit_batch {
+#print axioms CyclicScan.HornSiren.arrival
+#print axioms CyclicScan.HornSiren.trainAt
+#print axioms CyclicScan.HornSiren.doubled
+#print axioms CyclicScan.HornSiren.pop
+#print axioms CyclicScan.HornSiren.first
+#print axioms CyclicScan.HornSiren.persistent
+#print axioms CyclicScan.HornSiren.Ready.pop
+#print axioms CyclicScan.HornSiren.Ready.alarm
+#print axioms CyclicScan.HornSiren.Ready.adjacent
+#print axioms CyclicScan.HornSiren.Ready.interval
+#print axioms CyclicScan.HornSiren.simulation
+#print axioms CyclicScan.HornSiren.Ready.correct
+#print axioms CyclicScan.HornSiren.Ready.begin
+#print axioms CyclicScan.HornSiren.front
+#print axioms CyclicScan.HornSiren.Ready.generations
+#print axioms CyclicScan.HornSiren.Ready.single
+#print axioms CyclicScan.HornSiren.Ready.cutRead
+#print axioms CyclicScan.HornSiren.Ready.afterCut
+#print axioms CyclicScan.HornSiren.repeats
+#print axioms CyclicScan.HornSiren.physical
+#print axioms TagRelay.Apex.Loss.Detect.absent
+#print axioms TagRelay.Apex.Loss.Detect.unique
+#print axioms TagRelay.Apex.Loss.Detect.ordinary
+#print axioms TagRelay.Apex.Loss.Detect.high
+#print axioms TagRelay.Apex.Loss.Detect.cover
+#print axioms TagRelay.Apex.Loss.Detect.gap
+#print axioms TagRelay.Apex.Loss.Detect.front
+#print axioms TagRelay.Apex.Loss.Detect.exactly
+#print axioms TagRelay.Apex.Loss.Detect.report_iff
+#print axioms TagRelay.Apex.Siren.Drop.classified
+#print axioms TagRelay.Apex.Siren.Drop.recognized
+#print axioms TagRelay.Apex.Siren.Drop.rescued
+#print axioms TagRelay.Apex.Siren.Drop.authenticated
+#print axioms TagRelay.Apex.Siren.Drop.all_hit
+#print axioms TagRelay.Apex.Siren.Drop.encoding_rescue
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

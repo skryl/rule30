@@ -506,6 +506,8 @@ import Rule30.DoubleRelayReelStationSirenRepeat
 import Rule30.TagRelayApexPinRetryPeriod
 import Rule30.TagRelayApexSirenVeto
 import Rule30.TagRelayApexSirenDelivery
+import Rule30.CyclicScanHornSirenBoard
+import Rule30.TagRelayApexSirenRescue
 -- End noncyclic research
 
 import Rule30.Cascade
