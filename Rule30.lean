@@ -1993,3 +1993,6 @@ import Rule30.ForwardLoomTrioEdit
 import Rule30.TrackClockWheel
 import Rule30.ForwardLoomB75PulseWarning
 import Rule30.TrackBeaconLimit
+import Rule30.TrackClockRepeat
+import Rule30.TrackSingletonResult
+import Rule30.FlareTrackCoincidePairHigh

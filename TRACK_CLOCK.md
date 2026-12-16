@@ -19,6 +19,10 @@ are gaps between genuine command dates, not a fixed-rate metronome.
 A stationary physical device emitting one pulse per command on
 the same orbit remains open.
 
+For the nonerasing interpreter use the [repeating halt
+detector](TRACK_CLOCK_REPEAT.md). It can reset after arbitrary
+breaks between listening attempts.
+
 ## Listen to the gaps
 
 1. Start on the first pulse. Set the timer to zero.

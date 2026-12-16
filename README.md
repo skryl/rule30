@@ -65,6 +65,18 @@ An [independent Rule 30 receiver](FORWARD_LOOM_TRIO.md) can process a
 supplied stream of command bits and sound a repeating physical alarm.
 Connecting the running queue to a stationary receiver remains open.
 
+**A [repeating halt signal](TRACK_CLOCK_REPEAT.md) survives a late start.**
+The nonerasing eight-rule interpreter keeps running after the simulated
+program stops. It repeats the signal every 40 commands. Once it settles,
+the timing listener can join at any command and catch it in 61 consecutive
+pulses. The observer can disconnect between listening attempts.
+
+The [stationary three-input gate](FLARE_TRACK_COINCIDE.md) breaks the
+heartbeat at site 2 when all three supplied bits are high. The ordinary
+compiler also exposes its [three final highs on one moving ray](TRACK_SINGLETON.md).
+The two installations still need a way to carry the bits from that
+moving readout to the fixed gate for arbitrary computations.
+
 [Why the five-phase repeat alarm cannot simply be reused](TRACK_RETRY.md)
 shows both failure modes. The old sender can stay silent forever on
 an input the new rules drain. Watching for its four cells continuously

@@ -91,9 +91,15 @@ class Pulse:
 
 def clock(payload, word, commands=256):
     """Evaluate the external clock through the first empty launch at most."""
+    yield from schedule(Program(table(payload)), word, commands)
+
+
+def schedule(program, word, commands=256):
+    """Time an eight-rule program on X-encoded input, up to an empty launch."""
+    if len(program.rules) != 8:
+        raise ValueError("expected eight rules")
     if commands < 0:
         raise ValueError("negative command limit")
-    program = Program(table(payload))
     period = Board(0, header(program)).P
     queue = deque(encode(word))
     extent, elapsed, scale = 3*len(queue), 0, 1
