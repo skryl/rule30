@@ -129,10 +129,10 @@ def source(raw):
     return z
 
 
-def replay(x, raw, backend="auto"):
+def replay(x, raw, backend="auto", *, contact_site=None):
     """Perform the adaptive head and mask visits in the installed full row."""
     q = Board(0, "0")
-    delta = location(TICK)-TICK+RAY
+    delta = (location(TICK) if contact_site is None else contact_site)-TICK+RAY
     visits = []
 
     def read(k, u):

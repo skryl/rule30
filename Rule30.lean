@@ -2363,3 +2363,9 @@ import Rule30.PentaReedMatch
 import Rule30.WatchHeadCanalSoloEdgeResult
 import Rule30.TrackChimeDrumRescue
 import Rule30.PentaShadeCoincide
+import Rule30.PentaMatchPlateAlarm
+import Rule30.TrackChimeSieveRoute
+import Rule30.TrackChimeRallyProtocol
+import Rule30.PentaSailRun
+import Rule30.PentaPostMenu
+import Rule30.PentaParityAlarm
