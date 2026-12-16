@@ -815,6 +815,14 @@ import Rule30.DoubleRelayBobbinTrackPostCueRead
 import Rule30.DoubleRelayBobbinTrackPostBreakPulse
 import Rule30.DoubleRelayBobbinTrackSwitchbackStock
 import Rule30.DoubleRelayBobbinTrackPostBreakExact
+import Rule30.DoubleRelayBobbinTrackPostGlintStream
+import Rule30.DoubleRelayBobbinTrackSoloFenceCausal
+import Rule30.DoubleRelayBobbinTrackSoloFenceSparse
+import Rule30.DoubleRelayBobbinTrackLatchDuoOffer
+import Rule30.DoubleRelayBobbinTrackSoloFenceCallPulse
+import Rule30.DoubleRelayBobbinTrackSoloFencePairShort
+import Rule30.DoubleRelayBobbinTrackPostTocsinAgenda
+import Rule30.DoubleRelayBobbinTrackSoloFenceCallControl
 -- End noncyclic research
 
 import Rule30.Cascade
