@@ -189,3 +189,62 @@ The raw tests use the original finite photograph dates. An explicit
 periodicity theorem justifies the later reads. Direct tests of the address
 function include the large absolute dates and nearby inactive strobes.
 The experiments do not evolve Rule 30 through the full serial calendar.
+
+## A shorter schedule
+
+[Short.timed](Rule30/TrackPairReadShortResult.lean) gives an exclusive
+ordinary-tick deadline. For every cyclic tag table and word, a report
+before the following tick is equivalent to reaching the empty queue
+within \(n\) cyclic tag deletions, including zero.
+
+\[
+    T(n)=4608\,P(P+1)\,256^{n+1}.
+\]
+
+This bound counts steps of the compiled cyclic tag system. A single
+counter instruction may require many such steps. `Short.cm2` and
+`Short.twinCM` prove the unbounded equivalence for both compilers. For
+any finite cutoff, a halting run reports again after the cutoff. A
+nonhalting run has no reports. Both statements use the prescribed
+initial state of the reader at tick zero.
+
+[Short.retime](Rule30/TrackPairReadRetiming.lean) is the key to the
+improvement. The first nonzero pair lies at or before the level
+\(3N+2\) tap because the two photos disagree there. Each observation
+through that tap repeats after \(8H\) strobes, where \(H=8^N\).
+The two samples at each depth can therefore be postponed independently
+by any multiples of \(8H\). Deeper cells may change. They can never
+affect which pair is first. No tap location is needed to set the dates.
+
+Keep the same label and slot index \(e\). Use \(L=16^{|z|+1}\).
+The new marker is at \(9eL\) in the first slot. For either photo
+with original date \(d\), use
+
+\[
+   u=(9e+c-(d\bmod 3))L+d,
+   \qquad c_B=4,\quad c_A=8 .
+\]
+
+This reads B first and preserves the three residue classes. Every label
+of length \(m\) fits in the strobe interval
+\([2304(P+1)256^m,4608(P+1)256^m)\). A trial of length \(n\)
+has a label of length \(n+1\), and every label of length at most
+\(n+1\) names a trial of length at most \(n\). This gives both directions
+of the deadline test.
+
+The [new clock](track_pair_read_short.py) has a fixed operation count
+for each program if arithmetic on its largest integers costs one step.
+The packed calculation can now use cubically many bits in the bit length
+of the tick. The previous clock has a better word-size bound. The four
+states and the ordinary-tick input convention are identical for both.
+
+```sh
+lake build Rule30.TrackPairReadShortResult
+python -m unittest tests.test_track_pair_read_short -v
+```
+
+The last test evolves the entire required moving strip of two Rule 30
+rows for 2,497,152 consecutive ticks each, without a time skip. On the
+one-rule table with empty appendant, the empty input gives one report
+at tick 2,497,120. The input `1` stays silent throughout this first
+trial. It halts after one deletion, so a later trial must report.
