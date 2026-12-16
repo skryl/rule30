@@ -1754,6 +1754,12 @@ import Rule30.ForwardLoomBraidBell110Pin
 import Rule30.WatchHeadCanalTwinGateHoldResult
 import Rule30.CompassBellApertureSevenSoundPortRivetRailSignal
 import Rule30.HiddenTileHollySixteenWest
+import Rule30.CopperGuardBobbinResult
+import Rule30.QueueVetoCompareResult
+import Rule30.MovingReelBeadResidual
+import Rule30.CouplerCorridorLamp
+import Rule30.CopperDeskResult
+import Rule30.BobbinLacePortResult
 import Rule30.CompassQueueFlareReelFullResult
 import Rule30.ForwardLoomBobbinLoad
 import Rule30.ForwardLoomBraidBell110DockBoard
