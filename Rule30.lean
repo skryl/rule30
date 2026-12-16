@@ -626,6 +626,17 @@ import Rule30.DoubleRelayBobbinDiagonalSource
 import Rule30.DoubleRelayBobbinScriptBoot
 import Rule30.DoubleRelayBobbinTrackSingletonBound
 import Rule30.DoubleRelayBobbinTrackSingleton
+import Rule30.DoubleRelayBobbinTrackQuietFixed
+import Rule30.DoubleRelayBobbinTrackBurstFixed
+import Rule30.DoubleRelayBobbinTrackLatchPattern
+import Rule30.DoubleRelayBobbinTrackLatchContact
+import Rule30.DoubleRelayBobbinScriptLatch
+import Rule30.DoubleRelayBobbinTrackRetryDrive
+import Rule30.DoubleRelayBobbinTrackLatchReader
+import Rule30.DoubleRelayBobbinTrackLatchCost
+import Rule30.DoubleRelayBobbinTrackLatchFixed
+import Rule30.DoubleRelayBobbinTrackLatchScript
+import Rule30.DoubleRelayBobbinScriptLatchBoot
 -- End noncyclic research
 
 import Rule30.Cascade
