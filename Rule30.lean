@@ -2605,3 +2605,7 @@ import Rule30.TrackSeedResult
 import Rule30.PentaSpliceSignalSilence
 import Rule30.QuickLibrarySteerPicketGate
 import Rule30.DrumMirrorThree
+import Rule30.DrumMirrorPump
+import Rule30.TrackNativeResult
+import Rule30.QuickLibrarySteerPicketCascadeTwin
+import Rule30.PentaTernWindow
