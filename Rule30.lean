@@ -2499,6 +2499,12 @@ import Rule30.PentaPostDiagonal
 import Rule30.PentaPostResidue
 import Rule30.PentaMatchBoot
 import Rule30.PentaVeilUniversal
+import Rule30.CopperGuardHarborBayTrace
+import Rule30.QueueVetoSwimBranch
+import Rule30.CouplerFreshRepeat
+import Rule30.CopperFugueResult
+import Rule30.MovingReelThreadTrioAffine
+import Rule30.QueueDialSeesawResult
 import Rule30.WatchHeadCanalSoloWaitResult
 import Rule30.TrackChimeRayResult
 import Rule30.TrackChimeCrossbarTiming
