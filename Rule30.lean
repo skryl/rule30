@@ -1624,6 +1624,11 @@ import Rule30.MovingReelRetryLetter
 import Rule30.CouplerCopyResult
 import Rule30.CopperEchoContact
 import Rule30.CopperGuardRetryMiss
+import Rule30.FlareScrubResult
+import Rule30.CouplerCopyMap
+import Rule30.CouplerCopyEcho
+import Rule30.QueueDialCollisionResult
+import Rule30.QueueVetoDeliveryResult
 import Rule30.HiddenTileHollyNinePass
 import Rule30.ForwardLoomBraidScanPatch
 import Rule30.ForwardLoomBraidScanFoldTail
