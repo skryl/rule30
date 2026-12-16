@@ -60,8 +60,8 @@ This particular quiet example is sealed, since no change beyond the
 first ten sites can cause a later signal. Longer waits exist in raw runs.
 The default replay packs `0x38e6e45` at sites 0 through 25 with zero
 tail and gives a first low at tick 198, with triple starting at tick 196.
-That example is a finite test. An unbounded delay channel from a running
-tag machine to site 2 remains open.
+That example is a finite test. The [listening bound](QUICK_LIBRARY_STEER_STANDBY_TAP_BOUND.md)
+rules out unbounded delays on this particular clock.
 
 ```sh
 python quick_library_steer_standby_tap.py
