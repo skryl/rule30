@@ -1646,6 +1646,8 @@ import Rule30.ForwardLoomBraidDuplexFold
 import Rule30.CompassQueueFlareDriftScanRun
 import Rule30.CompassBellApertureSevenSoundPortRivetTallySignal
 import Rule30.HiddenTileHollyNineCountdown
+import Rule30.QueueDialUnisonDates
+import Rule30.CouplerFlareRadio
 import Rule30.WatchHeadCanalRetimePlan
 import Rule30.WatchHeadCanalCascadeResult
 import Rule30.CompassQueueFlareDriftSwitchResult
