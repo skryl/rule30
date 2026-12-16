@@ -1459,6 +1459,12 @@ import Rule30.QuickStopTripwireExchangeResult
 import Rule30.CompassBellApertureSevenSoundPortMeetRaw
 import Rule30.ForwardLoomSeamScope
 import Rule30.ForwardLoomSeamCycling
+import Rule30.CopperGuardBankShape
+import Rule30.QueueDialDualResult
+import Rule30.MovingReelStocked
+import Rule30.QueueVetoParityResult
+import Rule30.CopperFlagTime
+import Rule30.CouplerEchoResult
 import Rule30.QuickStopCadenceInputsCausal
 import Rule30.ForwardLoomOctetPeriod
 import Rule30.ForwardLoomOctetNand
