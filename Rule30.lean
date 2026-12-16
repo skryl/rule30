@@ -419,6 +419,12 @@ import Rule30.DoubleTapePentRadixPairExample
 import Rule30.CyclicScanChimeRise
 import Rule30.DoubleRelayDuetCount
 import Rule30.CompassGrowthCounterRacePairTagShiftColumnMinimum
+import Rule30.TagRelayTwinFixedVeto
+import Rule30.CanalBallotScreenTag
+import Rule30.CanalBallotScreenSharp
+import Rule30.CompassGrowthCounterRacePairTagShiftColumnNineDirect
+import Rule30.CyclicScanChimeForkRise
+import Rule30.CyclicScanHubMachine
 -- End noncyclic research
 
 import Rule30.Cascade
