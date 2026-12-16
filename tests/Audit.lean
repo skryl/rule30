@@ -6388,6 +6388,160 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Scan.Early.last_scan
 #print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Scan.Early.last_choice
 }
+
+audit_batch {
+#print axioms TagRelay.Dial.Protected.clock
+#print axioms TagRelay.Dial.Segment.mask
+#print axioms TagRelay.Dial.Segment.decode
+#print axioms TagRelay.Dial.execute
+#print axioms TagRelay.Dial.stream
+#print axioms TagRelay.Dial.rolling
+#print axioms TagRelay.Dial.fixed
+#print axioms TagRelay.Veto.reader
+#print axioms TagRelay.Veto.apart
+#print axioms TagRelay.Veto.minimum
+#print axioms TagRelay.Veto.matchBelow
+#print axioms TagRelay.Veto.Prefix.Ready.dial
+#print axioms TagRelay.Veto.Prefix.Ready.editDial
+#print axioms TagRelay.Veto.Prefix.fixedReader
+#print axioms TagRelay.Veto.Prefix.minimumFixed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Gate.Input.probes
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Gate.Input.arrive
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Gate.Input.lock
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Gate.live
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Gate.verdict
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Gate.Tag.transfer
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Gate.Tag.display
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Gate.Tag.switches
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Gate.Tag.simulation
+}
+
+audit_batch {
+#print axioms CyclicScan.Bus.Entry.inspect
+#print axioms CyclicScan.Duet.Entry.transfer
+#print axioms CyclicScan.Duet.Entry.rewrite
+#print axioms CyclicScan.Hub.Entry.inspect
+#print axioms CyclicScan.Hub.Entry.vote
+#print axioms CyclicScan.Hub.Entry.route
+#print axioms CyclicScan.Hub.detector
+#print axioms CyclicScan.Hub.repeated
+#print axioms CyclicScan.Hub.encoded
+}
+
+audit_batch {
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Round.changed
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Ready.feedback
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Ready.physical
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Ready.independent
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Ready.both
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Date.first_iff
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Date.raw
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Date.arbitrary
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Compare.report
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Compare.first
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Compare.raw
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Cycle.Live.schedule
+#print axioms HiddenTile.Holly.Home.Radix.Pair.Cycle.experiment
+}
+
+audit_batch {
+#print axioms CyclicScan.Chime.internal
+#print axioms CyclicScan.Chime.boundary
+#print axioms CyclicScan.Chime.within
+#print axioms CyclicScan.Chime.exclude
+#print axioms CyclicScan.Chime.uniform
+#print axioms CyclicScan.Chime.window
+#print axioms CyclicScan.Chime.seamRead
+#print axioms CyclicScan.Chime.piece
+#print axioms CyclicScan.Chime.terminal
+#print axioms CyclicScan.Chime.coordinate
+#print axioms CyclicScan.Chime.distant
+#print axioms CyclicScan.Chime.travel
+#print axioms CyclicScan.Chime.noTie
+#print axioms CyclicScan.Chime.locked
+#print axioms CyclicScan.Chime.pinned
+#print axioms CyclicScan.Chime.checkLate
+#print axioms CyclicScan.Chime.overshoot
+#print axioms CyclicScan.Chime.curve
+#print axioms CyclicScan.Chime.longEdge
+#print axioms CyclicScan.Chime.tiedBefore
+#print axioms CyclicScan.Chime.lateBefore
+#print axioms CyclicScan.Chime.early
+#print axioms CyclicScan.Chime.silent
+#print axioms CyclicScan.Chime.unique
+#print axioms CyclicScan.Chime.east
+#print axioms CyclicScan.Chime.west
+#print axioms CyclicScan.Chime.reading
+#print axioms CyclicScan.Chime.correct
+#print axioms CyclicScan.Chime.placed
+#print axioms CyclicScan.Chime.trigger
+#print axioms CyclicScan.Chime.halts
+#print axioms CyclicScan.Chime.hard
+#print axioms CyclicScan.Chime.timed
+#print axioms CyclicScan.Chime.delay
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Open.data
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Open.update
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Written.data
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Open.send
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Written.returned
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Return.report
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Return.restart
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Return.future
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Count.spin
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Count.fourth
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Count.different
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Count.quiet
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Count.feedback
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Count.read
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Count.future
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Count.edited
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Count.outgoing
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Slot.two
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Slot.older
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Slot.fifo
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.intervened
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Pass.preserve
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Pass.restore
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Pass.computed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Card.Ready.written
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Card.Ready.advance
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Card.Path.detect
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.Card.budget
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.encoded
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.bound
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.common
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.ready
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.reported
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.detector
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.halts
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.generated
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.crossed
+#print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.KillPin.Duet.reused
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.head_at
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.ringing
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.dry_regular
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.permanent
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.Switches.clock
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.installed
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.divided
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.same_size
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.finite_trace
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.live_trace
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.onset
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.forever
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.verdict
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.exchanged
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.zero_edit
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.one_edit
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.all_triples
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Column.minimal
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

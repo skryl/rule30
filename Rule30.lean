@@ -412,6 +412,13 @@ import Rule30.DoubleTapePentRadixCommandsVeto
 import Rule30.CyclicScanVoteMachine
 import Rule30.CyclicScanCountForce
 import Rule30.CompassGrowthCounterRacePairTagShiftScanEarlyResult
+import Rule30.TagRelayDialSticky
+import Rule30.CanalBallotGateTag
+import Rule30.CyclicScanHubCode
+import Rule30.DoubleTapePentRadixPairExample
+import Rule30.CyclicScanChimeRise
+import Rule30.DoubleRelayDuetCount
+import Rule30.CompassGrowthCounterRacePairTagShiftColumnMinimum
 -- End noncyclic research
 
 import Rule30.Cascade
