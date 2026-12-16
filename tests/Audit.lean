@@ -7207,6 +7207,75 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.reversed
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.allWords
 }
+
+audit_batch {
+#print axioms DoubleRelay.Reel.Feed.truth
+#print axioms DoubleRelay.Reel.Feed.fixed
+#print axioms DoubleRelay.Reel.Feed.packet.read
+#print axioms DoubleRelay.Reel.Feed.original
+#print axioms DoubleRelay.Reel.Feed.safe
+#print axioms DoubleRelay.Reel.Feed.prepare
+#print axioms DoubleRelay.Reel.Feed.alignedTurn
+#print axioms DoubleRelay.Reel.Feed.sent
+#print axioms DoubleRelay.Reel.Feed.merged
+#print axioms DoubleRelay.Reel.Feed.contact
+#print axioms DoubleRelay.Reel.Feed.returned
+#print axioms DoubleRelay.Reel.Feed.keep
+#print axioms DoubleRelay.Reel.Feed.block
+#print axioms DoubleRelay.Reel.Feed.literal
+#print axioms DoubleRelay.Reel.Feed.wordDiff
+#print axioms DoubleRelay.Reel.Feed.only
+#print axioms DoubleRelay.Reel.Feed.isolated
+#print axioms DoubleRelay.Reel.Feed.compiled
+#print axioms DoubleRelay.Reel.Feed.supply
+#print axioms DoubleRelay.Reel.Feed.start
+#print axioms DoubleRelay.Reel.Feed.Live.prepared
+#print axioms DoubleRelay.Reel.Feed.Live.next
+#print axioms DoubleRelay.Reel.Feed.Live.again
+#print axioms DoubleRelay.Reel.Feed.Live.port
+#print axioms DoubleRelay.Reel.Feed.Live.report
+#print axioms DoubleRelay.Reel.Feed.Live.feedback
+#print axioms DoubleRelay.Reel.Feed.Live.admission
+#print axioms DoubleRelay.Reel.Feed.Live.periodic
+#print axioms DoubleRelay.Reel.Feed.Digit.only
+#print axioms DoubleRelay.Reel.Feed.Digit.bits
+#print axioms DoubleRelay.Reel.Feed.Live.edit
+#print axioms DoubleRelay.Reel.Feed.Live.replay
+#print axioms DoubleRelay.Reel.Feed.Live.sensitive
+#print axioms DoubleRelay.Reel.Feed.Live.consume
+}
+
+audit_batch {
+#print axioms CyclicScan.Horn.groups
+#print axioms CyclicScan.Horn.fifo
+#print axioms CyclicScan.Horn.empty
+#print axioms CyclicScan.Horn.common
+#print axioms CyclicScan.Horn.Ready.correct
+#print axioms CyclicScan.Horn.Ready.fires
+#print axioms CyclicScan.Horn.Ready.alarm
+#print axioms CyclicScan.Horn.Ready.exact
+#print axioms CyclicScan.Horn.Ready.first
+#print axioms CyclicScan.Horn.Ready.quiet
+#print axioms CyclicScan.Horn.Ready.produced
+#print axioms CyclicScan.Horn.Ready.word
+#print axioms CyclicScan.Horn.Ready.occupied
+#print axioms CyclicScan.Horn.Ready.returned
+#print axioms CyclicScan.Horn.Ready.live
+#print axioms CyclicScan.Horn.single
+#print axioms CyclicScan.Horn.wave
+#print axioms CyclicScan.Horn.switch
+#print axioms CyclicScan.Horn.firstAfter
+#print axioms CyclicScan.Horn.feedback
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.climb
+#print axioms TagRelay.Apex.computed
+#print axioms TagRelay.Apex.stage
+#print axioms TagRelay.Apex.launch
+#print axioms TagRelay.Apex.injective
+#print axioms TagRelay.Apex.display
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

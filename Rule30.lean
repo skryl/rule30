@@ -462,6 +462,9 @@ import Rule30.DoubleRelayReelNandContact
 import Rule30.CompassGrowthCounterRacePairTagShiftEchoLapSmall
 import Rule30.CanalBallotReleaseSlotAlarm
 import Rule30.CompassQueueFlareDriftCrossFoldTerminal
+import Rule30.DoubleRelayReelFeedChange
+import Rule30.CyclicScanHornTrigger
+import Rule30.TagRelayApexRead
 -- End noncyclic research
 
 import Rule30.Cascade
