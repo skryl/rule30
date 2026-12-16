@@ -21,6 +21,7 @@ ARRIVE = (0, 9, 2, 3, 6, 1, 4, 8, 7, 5)
 MESSAGE = (204171467887, 75704951295, 204869703873, 93540074073, 268379993857, 65599407423, 101621736221, 38297575133, 22599769213, 60606203545)
 FACE = 0x2b51fac1f91df61897578cb07e48ac13460aedd356f3f9841a60a785a0515fedc112c7b20f4b531fbb5d6cecc39a58a1c9ffecb2031e2f3355e9028d85243d9be4d6de3d765c0d2a8f4f1118ff53c2efd2b1a04a714906a47e292d0aa74e920c33d1605fad9d52402251806b41e36c116832e6c893fb5d60ca2a4af9908
 TAPS = (2, 1, 10, 7, 15, 8, 13, 14, 4, 3)
+FIRST_SPINS = (1089882, 1358028, 5042842, SPIN, 3659992)
 
 
 def packet(i):
@@ -38,14 +39,18 @@ def clock():
 
 
 @lru_cache(maxsize=12)
-def turn(future="", backend="auto", *, command=438662):
-    """One control block serves the same ten states."""
+def turn(future="", backend="auto", *, command=438662, first_spin=SPIN):
+    """Preload one return. Alternate first spins apply on active tag visits."""
     if command not in (438662, 512408, 338578, 120366):
         raise ValueError("unknown landing command")
+    if first_spin != SPIN and (command != 120366 or first_spin not in FIRST_SPINS):
+        raise ValueError("unknown first spin for this command")
     pairs = tuple(evolve(SPIN, t) & 3 for t in range(16))
     y = future
-    for _ in range(18):
+    for _ in range(17):
         y = preload(y, 16, pairs, backend) + word(SPIN, 23)
+    first_pairs = tuple(evolve(first_spin, t) & 3 for t in range(16))
+    y = preload(y, 16, first_pairs, backend) + word(first_spin, 23)
     y = load((command,), y, backend)
     y = preload(y, 804, clock(), backend)
     rim = tuple(stock(11+11*t-DIST-2) + 2*stock(11+11*t-DIST-1) for t in range(101))

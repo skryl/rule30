@@ -1622,3 +1622,6 @@ import Rule30.ForwardLoomSelvedgeSource
 import Rule30.ForwardLoomSelvedgeSweep
 import Rule30.WatchHeadCanalTwinNorTagResult
 import Rule30.ForwardLoomBraidBell110DockLiteral
+import Rule30.HiddenTileHollySixteenTenTagDelay
+import Rule30.ForwardLoomBraidBell110DockTrip
+import Rule30.CompassQueueFlareReelLatchBridge
