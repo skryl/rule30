@@ -43,3 +43,53 @@ class ControlTest(unittest.TestCase):
     def test_invalid_tick(self):
         with self.assertRaises(ValueError):
             path(Program(("",)), -1)
+
+
+class WalkTest(unittest.TestCase):
+    def test_speed(self):
+        from track_pair_read_control import walk
+        p = Program(("",))
+        c = clock(p)
+        for t in range(1024):
+            self.assertIn(walk(p, t+1)-walk(p, t), (0, 1, 2))
+        # Early epochs have no excursion.
+        for e in (1, 2, 3, 4, 1200, 2559):
+            for d in (-1, 0, 1):
+                t = (3*c.period << e)+d
+                self.assertEqual(walk(p, t), t+c.blank)
+        with self.assertRaises(ValueError):
+            walk(p, -1)
+
+    def test_five_observations(self):
+        from track_pair_read_control import alarm
+        # Index 1 is the current center. No assumption on the stencil.
+        for row in words(6):
+            if len(row) != 6:
+                continue
+            x = list(map(int, row))
+            rule30 = [x[i-1] ^ (x[i] | x[i+1]) for i in range(1, 5)]
+            for out in (rule30, x[:4]):
+                for v in (0, 1, 2):
+                    if alarm(x[1:4], out[v:v+2]):
+                        self.assertEqual(v, 1)
+            if x[1:5] == [1, 0, 0, 0]:
+                for out in (rule30, x[:4]):
+                    self.assertTrue(alarm(x[1:4], out[1:3]))
+
+    def test_static_pin(self):
+        from track_pair_read_control import lag, width
+        p = Program(("",))
+        c = clock(p)
+        for h in words(1):
+            e = 16*(c.period+1)*mark(h) << (6*len(h))
+            # Work with the exponent and the relative date, since the
+            # actual epoch midpoint has more than 2**528 binary digits.
+            for epoch in (1 << e, 5 << e):
+                d = width(p, epoch)
+                self.assertEqual(d, 1+dist(c.period, body(h)))
+                for u in (-d-1, -d, -d+1, -2, -1, 0, 1, 2, d-1, d, d+1):
+                    a, b = lag(p, epoch, u), lag(p, epoch, u+1)
+                    self.assertLessEqual(abs(a-b), 1)
+                    for w in words(1):
+                        mark_site = 1+dist(c.period, body(w))
+                        self.assertEqual(a == b == mark_site, u == 0 and w == h)

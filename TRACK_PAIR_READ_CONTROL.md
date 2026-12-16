@@ -73,3 +73,49 @@ python -m unittest tests.test_track_pair_read_control -v
 
 The Python checks evaluate the arithmetic at actual dates on Rule 240.
 The equality to Rule 30 at these enormous dates is a Lean theorem.
+
+## A monotone path and a stationary single bit
+
+The [bounded-speed version](Rule30/TrackPairReadControlWalkData.lean)
+visits a candidate by an excursion from the blank ray. It pauses once
+relative to the moving frame, then comes back. Absolute velocity is
+always 0, 1 or 2. The sample is a fixed `100` now and `10` one tick
+later, each starting at the current path position. The sensor receives
+neither the time nor the displacement. In both Rule 30 and Rule 240,
+those five readings force displacement 1. During excursions that can
+happen only at the designated pause. A correct guess gives exactly
+the rightmost high and its blank neighbors. `Walk.identical` proves
+that the resulting alarms agree at **every ordinary tick** on the two
+rules. Raw samples between the pauses need not agree.
+
+For epoch \(u=\lfloor\log_2\lfloor t/(2P)\rfloor\rfloor\), the midpoint
+is \(m=3P\,2^u\). Compute the preceding proposal using the trailing
+zeros of \(u\). A valid candidate \(a\) gives excursion depth
+\(b=S(a)+1\), and an invalid one gives depth zero. The path is
+
+\[
+  x(t)=r+1+t-\max(0,b-\max(0,m-t,t-m-1)).
+\]
+
+This timing stretches the single-bit control, so the new theorem
+guarantees arbitrarily late appointments without a bounded-gap claim.
+
+An even simpler control keeps a **single high permanently stationary**
+at \(r-S(K)\), with all other cells zero. Read one site \(x(t)-t\)
+per tick and report on two consecutive highs. The path moves at most
+one cell per tick and stays within \(1+\log_2\log_2 t\) of \(r\), with
+logarithms truncated at zero. The two highs coincide exactly with the
+other control's alarms. [Walk.identity](Rule30/TrackPairReadControlWalkResult.lean)
+proves the equivalence to arbitrary two-counter halting. This example
+places all the work in the input location and the external path. It is
+a reason to distinguish such paths from a fixed-site physical result.
+
+```sh
+lake build Rule30.TrackPairReadControlWalkResult
+python -m unittest tests.test_track_pair_read_control.WalkTest -v
+```
+
+The local check enumerates every six-bit neighborhood on each rule.
+For the long waits the test stores the exponent and the signed distance
+from the midpoint. It never constructs a timestamp with \(2^{528}\)
+bits.

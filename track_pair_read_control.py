@@ -52,3 +52,30 @@ def shift(row, t, x):
     """The whole of Rule 240 on a finite row between two zero tails."""
     i = x-t-row.start
     return 0 <= i < len(row.data) and row.data[i] == "1"
+
+
+def width(program, epoch):
+    """Depth of the scheduled excursion from the blank ray."""
+    if epoch < 0:
+        raise ValueError("negative epoch")
+    a = proposal(program, rank(epoch))
+    return 0 if a is None else 1+dist(clock(program).period, a)
+
+
+def lag(program, epoch, delta):
+    """Signed delta from the epoch midpoint, which may be too large to store."""
+    return max(0, width(program, epoch)-max(0, -delta, delta-1))
+
+
+def walk(program, t):
+    """Bounded speed version. An absolute site, with increments 0, 1 or 2."""
+    if t < 0:
+        raise ValueError("negative tick")
+    c = clock(program)
+    e = max(0, (t//(2*c.period)).bit_length()-1)
+    return t+c.blank-lag(program, e, t-((3*c.period) << e))
+
+
+def alarm(now, later):
+    """Three consecutive sites now, two consecutive sites one tick later."""
+    return (tuple(now) == (1, 0, 0) and tuple(later) == (1, 0))
