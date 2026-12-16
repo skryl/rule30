@@ -96,3 +96,29 @@ every two-cycle continuation, and the
 [forward proof](Rule30/CouplerInterruptCompare.lean) checks all later
 eastern completions. Deriving the comparison write from a running
 computation at an unknown date remains open.
+
+## How much information can the comparison bit carry?
+
+The bit at b+108 can carry a choice of phase. Its subsequent values
+are constrained. Write aₖ for site 123k+108 at tick 16k on a
+reference with n complete repairs and initial station 0.
+
+* If k+4 ≤ n then aₖ₊₁ = 1 − aₖ.
+* Hence every aₖ with k+3 ≤ n equals a₀ XOR (k mod 2).
+* For n = 3 the first two samples can both be zero. The finite
+  eastern input `0x1896739a8016c6f36a3243a7` to `mount(3, east)`
+  gives a [verified exception](Rule30/CouplerInterruptEdge.lean).
+
+So the b+122 comparison in the interior of a long repair sequence
+can only test a phase fixed by one initial bit and cycle parity. It
+cannot obtain a new independent decision each cycle on the same
+uninterrupted sequence. The last two-cycle comparison lies outside
+this parity guarantee.
+
+The [proof](Rule30/CouplerInterruptParity.lean) starts at the fourth
+header and checks [64 reverse steps](Rule30/CouplerInterruptParityTable.lean).
+At the first cycle boundary a [tag](Rule30/CouplerInterruptTrack.lean)
+records the bit at site 231 and travels back to the initial row. All
+surviving prefixes have the opposite bit at site 108.
+[Replay and regeneration tests](tests/test_coupler_interrupt_parity.py)
+also exercise longer finite preparations.

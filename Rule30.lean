@@ -1389,6 +1389,11 @@ import Rule30.HiddenTileHollySwitch
 import Rule30.ForwardLoomForgeDriveResult
 import Rule30.QuickStopTripwireWindowResult
 import Rule30.QuickStopTandemResult
+import Rule30.MovingReelFeedback
+import Rule30.QueueVetoRewriteControl
+import Rule30.CopperGuardTwoResult
+import Rule30.CouplerInterruptEdge
+import Rule30.QueueDialTriTransport
 import Rule30.CompassBellApertureSevenSoundPortStrideCode
 import Rule30.HiddenTileHollySerialMachine
 import Rule30.ForwardLoomBendWheelFilter
