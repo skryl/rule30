@@ -99,21 +99,53 @@ async function run() {
     await at("#structure-bits","01");
     const checkList=async(kind,canvas,clock)=>{
       const toggle=page.locator("#"+kind+"-toggle"),list=page.locator("#"+kind+"-list");
+      const position=()=>page.locator(".structure-search").evaluate(el=>{
+        const rect=el.getBoundingClientRect();
+        return [".finder-toggle","label","#share"].map(sel=>{
+          const box=el.querySelector(sel).getBoundingClientRect();
+          return [box.left-rect.left,box.top-rect.top,box.width,box.height];
+        });
+      });
+      const initial=await position();
+      assert.equal(await page.locator(".structure-search #share").getAttribute("aria-label"),"Share this run");
       const width=await page.locator(canvas).evaluate(el=>el.clientWidth);
       const before=await page.textContent(clock);
       assert.equal(await toggle.getAttribute("aria-controls"),kind+"-list");
       await toggle.click();
       assert.equal(await toggle.getAttribute("aria-expanded"),"false");
       assert.equal(await list.isVisible(),false);
+      assert.deepEqual(await position(),initial);
+      assert.equal(await toggle.getAttribute("aria-label"),"Show list");
       assert.ok(await page.locator(canvas).evaluate(el=>el.clientWidth)>width+140);
       assert.equal(await page.textContent(clock),before);
       await toggle.click();
       assert.equal(await toggle.getAttribute("aria-expanded"),"true");
       assert.equal(await list.isVisible(),true);
+      assert.deepEqual(await position(),initial);
+      assert.equal(await toggle.getAttribute("aria-label"),"Hide list");
       assert.equal(await page.textContent(clock),before);
     };
     await checkList("structure","#structure-grid","#structure-tick");
     await page.waitForFunction(()=>document.querySelector("#structure-grid").width===document.querySelector("#structure-grid").clientWidth*devicePixelRatio);
+    assert.equal(await page.locator("#structure-minus").isDisabled(),true);
+    const bounds=()=>page.locator("#structure-grid").getAttribute("aria-label");
+    const original=await bounds();
+    await click("#structure-plus");await at("#structure-fit","125%");
+    assert.notEqual(await bounds(),original);
+    await click("#structure-minus");await at("#structure-fit","100%");
+    assert.equal(await bounds(),original);
+    await click("#structure-plus");await click("#structure-plus");
+    await click('[data-move="back"]');await at("#structure-tick","Tick 1296");
+    await click("#structure-toggle");
+    await click("#share");
+    const zoomed=base+"#structures?term=station&t=1296&zoom=160";
+    await page.waitForFunction(async link=>(await navigator.clipboard.readText())===link,zoomed);
+    await click("#structure-toggle");
+    await page.reload();await at("#structure-tick","Tick 1296");await at("#structure-fit","160%");
+    assert.equal(page.url(),zoomed);
+    await click("#structure-fit");await at("#structure-fit","100%");
+    await click('[data-move="next"]');await at("#structure-bits","01");
+    assert.equal(await bounds(),original);
     const colors=await page.locator("#structure-grid").evaluate(el=>{
       const data=el.getContext("2d").getImageData(0,0,el.width,el.height).data;
       const palette=new Set();
@@ -135,7 +167,21 @@ async function run() {
     await click('nav a[href="#circuits"]');
     await at("h1","Circuits");
     assert.deepEqual(await page.locator("nav a").allTextContents(),["Simulator","Instructions","Circuits","Structures","Universality"]);
-    assert.equal(await page.locator(".small-lab option").count(),19);
+    assert.equal(await page.locator(".small-lab").count(),0);
+    assert.equal(await page.locator(".structure-filter [data-topic]").count(),16);
+    const coverage=await page.evaluate(()=>{
+      const links=()=>[...document.querySelectorAll("#circuit-items a")].map(a=>a.hash);
+      const all=links(),seen=new Set(),empty=[];
+      for(const b of document.querySelectorAll("[data-topic]"))if(b.dataset.topic){
+        b.click();
+        const filtered=links();
+        if(!filtered.length)empty.push(b.dataset.topic);
+        for(const link of filtered)seen.add(link);
+      }
+      document.querySelector('[data-topic=""]').click();
+      return {missing:all.filter(link=>!seen.has(link)),empty};
+    });
+    assert.deepEqual(coverage,{missing:[],empty:[]});
     await at("#circuit-count","332 circuits");
     assert.equal(await page.locator("#circuit-items a").count(),332);
     assert.equal(await page.locator(".catalog a[href*=growth]").count(),248);
@@ -157,6 +203,13 @@ async function run() {
     await at("#circuit-sort","Sort by purpose");
     await setTick(957);await at("#c-rows span:nth-child(3) b","1111110111000001");
     await checkList("circuit","#space","#tick");
+    await click("#circuit-toggle");
+    await click("#share");
+    await page.waitForFunction(async ()=>{
+      const link=await navigator.clipboard.readText();
+      return link.includes("demo=growth")&&link.includes("mode=fold2")&&link.includes("t=957");
+    });
+    await click("#circuit-toggle");
     await at('[data-rs-row="2"]',"1111110111000001");
     await click("#c-rows");await page.waitForSelector("[data-rs-in]:focus");
     await page.fill("#circuit-search","zzzzzz");await at("#circuit-count","0 circuits");
@@ -164,7 +217,7 @@ async function run() {
     await page.setViewportSize({width:360,height:750});
     await click("#circuit-toggle");assert.equal(await page.locator("#circuit-list").isVisible(),false);
     await click('[data-find="NAND"]');
-    assert.ok(await page.locator(".small-lab").isVisible());
+    assert.ok(await page.locator("#circuit-items").isVisible());
     await page.setViewportSize({width:1366,height:850});
     await page.fill("#circuit-search","reset");
     await page.waitForSelector(".extra-sources a[href*=QUAD_COMMAND_RECALL]:visible");
@@ -202,19 +255,28 @@ async function run() {
     await page.goto(base+"#experiments");await time(0);
     assert.equal(page.url(),base+"#circuits");
     await page.setViewportSize({width:375,height:820});
-    await page.selectOption(".small-lab select","toffoli");
+    const openCircuit=async demo=>{
+      await click('[data-topic=""]');
+      const targets={queue:"queue&n=2",counters:"counters&mode=joint",moving:"moving&mode=counter",
+        packets:"packets&machine=cycle",weighted:"weighted&mode=counter",clocks:"clocks&mode=zero",
+        programs:"programs&mode=branch",storage:"storage&mode=store",growth:"growth&mode=grow"};
+      const href="#circuits?demo="+(targets[demo]??demo);
+      await click('#circuit-items a[href="'+href+'"]');
+      await page.waitForFunction(h=>location.hash===h&&document.querySelector("#circuit-items [aria-current]")?.hash===h,href);
+    };
+    await openCircuit("toffoli");
     await page.waitForSelector("#read-value");
-    await page.selectOption(".small-lab select","loop");
+    await openCircuit("loop");
     await page.waitForSelector("#loop-mode");
     await page.setViewportSize({width:1366,height:850});
     for (const [name,value] of Object.entries({nand:"1",unary:"0",carrier:"0",toffoli:"011",wire:"Blank",counter:"1 / 7",copies:"0110 · 0110"})) {
-      await page.selectOption(".small-lab select",name);
+      await openCircuit(name);
       await page.waitForSelector('#circuit-items a[aria-current][href$="='+name+'"]');
       await setTick(Number(await page.textContent("#end")));
       if(name==="counter") assert((await page.textContent("#read-value")).endsWith("/ 7"));
       else await at("#read-value",value);
     }
-    await page.selectOption(".small-lab select","queue");
+    await openCircuit("queue");
     await page.waitForSelector("#observed");
     await at("#read-raw","Direct read · 111");
     await action("next");await time(192);await at("#read-raw","Direct read · 110");
@@ -235,7 +297,7 @@ async function run() {
     await click("#limit");await time(2990);await at("#queue-match","≠ Expected 0 | 1111");
     await page.goto(copied);await time(576);await at("#read-raw","Direct read · 001");
     await page.goto(base+"#circuits?n=4&bits=invalid&flip=40");await at("#read-raw","11111 ⊕ 00000 = 11111");
-    await page.selectOption(".small-lab select","loop");
+    await openCircuit("loop");
     await at("#end","30");await setTick(6);await at("#loop-phase","Select");await at("#loop-value","1");
     await click("#loop-c");await at("#loop-value","0");
     await click("#loop-r");await at("#loop-value","1");
@@ -252,7 +314,7 @@ async function run() {
       for(const [key,value] of Object.entries(fields))assert.equal(params.get(key),value);
       return url;
     };
-    await page.selectOption(".small-lab select","counters");
+    await openCircuit("counters");
     await time(10);await action("step");await at("#count-status","Match now");
     await click('[data-count-edit=x]');await at("#count-status","Silent forever");
     await click('[data-count-edit=none]');await at("#count-status","Match now");
@@ -329,7 +391,7 @@ async function run() {
     assert.equal(await page.inputValue('[data-nine-line="2"]'),"swap");
     await page.selectOption("#count-mode","joint");await time(10);
     assert.equal(await page.getAttribute("#count-x","max"),"65535");
-    await page.selectOption(".small-lab select","moving");
+    await openCircuit("moving");
     await at("#moving-xy","00");await at("#end","32");
     await click('[data-moving-point="1"]');await time(2);await at('[data-moving-point="1"] b',"0");
     await click('[data-moving-point="2"]');await time(4);await at("#moving-value","3");
@@ -365,7 +427,7 @@ async function run() {
     }
     await page.goto(mixed);await at("#end","20");await time(8);await at("#moving-xy","11");
 
-    await page.selectOption(".small-lab select","packets");
+    await openCircuit("packets");
     await at("#packet-state","0");await at("#end","864");
     await action("next");await time(144);await at("#packet-state","1");
     await setTick(287);await at("#packet-time","Tick 144");await at("#packet-state","1");
@@ -400,7 +462,7 @@ async function run() {
     await page.goto(base+"#circuits?demo=packets&machine=bit&ops=__proto__&state=45&t=156");
     await time(156);await at("#end","780");await at("#packet-state","1");
     assert.equal(await page.inputValue("#packet-start"),"0");
-    await page.selectOption(".small-lab select","weighted");
+    await openCircuit("weighted");
     await at("#weighted-balance","0");await at("#end","1824");
     await at("#w-site","Read at site 944");
     await action("next");await time(216);await at("#w-trit","Trit 2");
@@ -468,7 +530,7 @@ async function run() {
     const rewound=await shareFeedback({demo:"wake",mode:"nand",bits:"1101",k:"1",gate:"F",flip:"1"});
     await click('[data-wake-mode="bank"]');await page.goto(rewound);await at("#wake-result b","1");
     await click("#wake-flip");await at("#wake-result b","0");
-    await page.selectOption(".small-lab select","clocks");
+    await openCircuit("clocks");
     await at("#end","3540");
     await click('[data-ct="3108"]');await at("#c-value","0");await at("#c-action","Zero test");
     await action("next");await time(3324);await action("next");await time(3540);await at("#c-value","0");
@@ -496,7 +558,7 @@ async function run() {
     await page.goto(early);await time(3552);await at("#c-value","1");
     await page.goto(flipped);await time(2688);await at("#c-value","1");
     await click("#c-flip");await at("#c-value","0");
-    await page.selectOption(".small-lab select","programs");
+    await openCircuit("programs");
     await at("#end","24720");await action("next");await time(6180);await at("#c-value","1");
     await click('[data-ct="12360"]');await at("#c-value","1");
     const branch=await shareFeedback({demo:"programs",mode:"branch",word:"XH",state:"0",t:"12360"});
@@ -529,7 +591,7 @@ async function run() {
     await selectProgram("five",1028,"00011");await at("#c-action","State 3");
     await selectProgram("tiles",6,"0");await click('[data-opcode="8"]');await time(6);await at("#c-value","1");
     await page.fill("#c-word","GG");await click("#c-run");assert((await page.textContent("#c-error")).length>0);
-    await page.selectOption(".small-lab select","storage");
+    await openCircuit("storage");
     await at("#end","8207");
     assert.equal(await page.locator(".store-table button").count(),5);
     await click('.store-table .changed');await time(8198);await at("#c-value","11");
@@ -556,7 +618,7 @@ async function run() {
     await click('[data-revisit="53147"]');await at("#c-value","0");
     await selectProgram("match",2508,"2");await action("next");await at("#c-value","1");
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
-    await page.selectOption(".small-lab select","growth");
+    await openCircuit("growth");
     await at("#end","41");await setTick(41);await at("#c-value","10");
     assert.equal(await page.locator("#c-mode option").count(),248);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
@@ -1377,7 +1439,7 @@ async function run() {
           await page.screenshot({clip:{x:0,y:0,width:1,height:1},timeout:5000});
           await page.waitForFunction(()=>window.testPainted,null,{polling:50});
         }
-        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.structure-lab,.finder-tools,.structure-filter,.structure-search,.structure-work,.structure-key,.circuit-host,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.small-lab,.store-table,.revisit-list,.scan-grid,.scan-row,.g-board,.catalog,.gate-bank,.clock-grid,.count-grid,.circuit-index,.proof-index,.proof-topic,.proof-route")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.structure-lab,.finder-tools,.structure-filter,.structure-search,.structure-work,.structure-key,.circuit-host,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.finder-picks,.store-table,.revisit-list,.scan-grid,.scan-row,.g-board,.catalog,.gate-bank,.clock-grid,.count-grid,.circuit-index,.proof-index,.proof-topic,.proof-route")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
         if(hash.includes("demo=growth")||hash.includes("demo=storage")){
           const space=await page.evaluate(()=>document.querySelector(".time").getBoundingClientRect().left-document.querySelector(".seek").getBoundingClientRect().right);
           assert(space>=0,width+" "+hash+" scrubber and timestamp overlap");

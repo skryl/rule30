@@ -18,7 +18,11 @@ bit per instruction. All 316 ticks run without outside input.
 signals or storing data, then play the cells one tick at a time.
 Violet marks the watched columns, amber shows the inputs one tick
 earlier, and green shows the reading. Both Structures and Circuits
-let you search by name or function and hide the list to enlarge a run.
+let you search by name or function. Pick a topic, hide the list to
+enlarge the run, and use **Share** beside Search to copy the current tick.
+In Structures, **−** and **+** zoom around the watched sites. Select
+the percentage to fit the whole preview again. A shared structure link
+also remembers the zoom level.
 Compare a [station](https://rule30.computer/#structures?term=station)
 with a [relay](https://rule30.computer/#structures?term=relay), or an
 [external reader](https://rule30.computer/#structures?term=external-reader)

@@ -77,3 +77,28 @@ export function sampleStructure(term,run){
   return {first,last,left,width,rows,href:url+"&t="+tick,
     bits:t=>sites.map(x=>rows[t-first][x-left]).join("")};
 }
+
+// Zoom crops the preview, never the orbit. Keep both heads of a distant
+// pair, their immediate neighbors, and the preceding tick in the window.
+export const previewScales=[100,125,160,200,250,320,400,500,640,800,1000,1250];
+export function previewWindow(frame,sites,tick,percent){
+  const {rows,left,width}=frame;
+  const range=(start,n)=>Array.from({length:n},(_,i)=>start+i);
+  const scale=percent/100;
+  const count=Math.min(rows.length,Math.max(3,Math.ceil(rows.length/scale)));
+  const offset=Math.max(0,Math.min(rows.length-count,tick-frame.first-Math.floor(count/2)));
+  const first=frame.first+offset;
+  const low=Math.min(...sites)-left,high=Math.max(...sites)-left;
+  let xs;
+  if(width>300){
+    // Preserve the explicit gap and one real neighborhood on either side.
+    const n=Math.max(5,Math.ceil(18/scale));
+    const head=i=>range(Math.min(width-n,Math.max(0,i-Math.floor(n/2))),n);
+    xs=[...head(low),-1,-1,-1,...head(high)];
+  }else{
+    const n=Math.min(width,Math.max(5,high-low+3,Math.ceil(width/scale)));
+    const start=Math.max(0,Math.min(width-n,Math.floor((low+high-n+1)/2)));
+    xs=range(start,n);
+  }
+  return {first,last:first+count-1,rows:rows.slice(offset,offset+count),xs};
+}

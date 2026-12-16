@@ -292,27 +292,6 @@ function basicCircuit(params,key) {
 }
 
 let current,templates,packets,clockSpecs,pingSpec;
-const circuitGroups=[
-  ["Feedback",[
-    ["queue","NAND queue"],["loop","One-bit loop"],["moving","Moving register"],
-    ["packets","Packet machines"],["weighted","Signed counter"],["wake","Gate memory"],
-    ["clocks","Clock control"],["storage","Readback"],["growth","Growing memory"],["counters","Two counters"],
-    ["ping","Four readings"]
-  ]],
-  ["Logic",[...Object.entries(experiments).map(([id,entry])=>[id,entry.title]),["programs","Programs"]]]
-];
-function circuitBrowser(selected,params) {
-  const choose=document.createElement("label");
-  choose.className="small-lab";
-  choose.innerHTML='Family <span class="preset"><select aria-label="Circuit family">'+
-    circuitGroups.map(([name,items])=>`<optgroup label="${name}">`+
-      items.map(([key,title])=>`<option value="${key}">${title}</option>`).join("")+"</optgroup>").join("")+
-    '</select>'+icon("down",14)+'</span>';
-  const select=$("select",choose);
-  select.value=selected;
-  select.onchange=()=>go(navTo("circuits",{demo:select.value}));
-  catalog(main,experiments,choose,selected,params);
-}
 async function table(name) {
   const response=await fetch(new URL("./"+name+".json",import.meta.url));
   if(!response.ok)throw new Error(name+" data unavailable");
@@ -352,7 +331,7 @@ async function circuits(params) {
       if(location.href!==url)return;
       player=feedback({...ui,templates,go});
     }
-    circuitBrowser(circuitGroups.some(([,items])=>items.some(([id])=>id===demo))?demo:"queue",params);
+    catalog(main,experiments,demo,params);
   } catch(error) {
     if(location.href!==url)return;
     main.innerHTML='<div class="intro"><p role="alert">Could not load the circuit. Please reload to try again.</p><a class="outline" href="https://github.com/skryl/rule30">Read the research →</a></div>';

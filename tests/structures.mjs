@@ -2,7 +2,7 @@ import {strict as assert} from "node:assert";
 import {readFileSync,existsSync} from "node:fs";
 import {terms,topics} from "../docs/structure-terms.mjs";
 import {studies} from "../docs/structure-studies.mjs";
-import {labRun,sampleStructure} from "../docs/structure-scenes.mjs";
+import {labRun,sampleStructure,previewScales,previewWindow} from "../docs/structure-scenes.mjs";
 
 const json=name=>JSON.parse(readFileSync(new URL("../docs/"+name+".json",import.meta.url)));
 const packets=json("packets");
@@ -47,6 +47,18 @@ for(const term of terms){
   assert.match(sample.href,/^#(circuits|instructions|simulator)\?[^#]+&t=\d+$/);
   assert.equal(sample.bits(tick),sites.map(x=>run.sim.cell(tick,x)).join(""),id);
   if(Object.hasOwn(expected,id))assert.equal(sample.bits(tick),expected[id],id);
+  for(const scale of previewScales){
+    const probes=sites.flatMap(x=>[x-1,x,x+1]).map(x=>x-sample.left);
+    const middle=Math.round((sample.first+sample.last)/2);
+    for(const t of [sample.first,sample.first+1,middle,sample.last]){
+      const view=previewWindow(sample,sites,t,scale);
+      assert.ok(view.first<=Math.max(t-1,sample.first)&&t<=view.last,id);
+      assert.deepEqual(view.rows,sample.rows.slice(view.first-sample.first,view.last-sample.first+1),id);
+      assert.ok(probes.every(k=>view.xs.includes(k)),id+" probes visible at "+scale+"%");
+      assert.ok(view.xs.every(k=>k===-1||k>=0&&k<sample.width),id);
+      if(scale===100)assert.equal(view.rows.length,sample.rows.length,id);
+    }
+  }
   // Check the actual picture, independently of engine labels and dates.
   for(let j=1;j<sample.rows.length;j++){
     const [a,b]=[sample.rows[j-1],sample.rows[j]];
