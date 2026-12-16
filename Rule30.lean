@@ -2569,3 +2569,10 @@ import Rule30.PentaDrumMatch
 import Rule30.PentaTwistCode
 import Rule30.TrackStationResult
 import Rule30.PentaSpliceGlintVerdict
+import Rule30.PentaTriadSource
+import Rule30.PentaPursuitPulse
+import Rule30.TideRegisterPassive
+import Rule30.TrackMeshResult
+import Rule30.TrackChimeFrostFlightCursor
+import Rule30.QuickLibrarySteerStandbyTapBoundLimit
+import Rule30.QuickLibrarySteerFifthNor
