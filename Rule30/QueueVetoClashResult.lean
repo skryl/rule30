@@ -27,7 +27,7 @@ theorem report (h : Stops ps) : Watched.Control.First (row ps k) (board ps k).du
   rw [encoded]
   exact (board ps k).report ((halts ps).mp h)
 
-theorem quiet (h : ¬Stops ps) (t : Nat) : ¬Watched.alarm.fires (run (row ps k) t) := by
+theorem quietForever (h : ¬Stops ps) (t : Nat) : ¬Watched.alarm.fires (run (row ps k) t) := by
   rw [encoded]
   apply (board ps k).never
   change same ps=false
