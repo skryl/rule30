@@ -2078,6 +2078,13 @@ import Rule30.QueueDialFactorResult
 import Rule30.CopperGuardLockPhysical
 import Rule30.WatchHeadCanalConfluenceResult
 import Rule30.ForwardLoomSpindleCircuitEdit
+import Rule30.TrackFrontDecisionResult
+import Rule30.QueueVetoFuseTrackVelocityPatch
+import Rule30.MovingReelNineRead
+import Rule30.CopperChantResult
+import Rule30.QueueDialHeraldResult
+import Rule30.CopperGuardRailFixed
+import Rule30.CouplerTriadArmed
 import Rule30.CompassQueueFlareResendRiseRoute
 import Rule30.HiddenTileHollyApexExtraPeriod
 import Rule30.ForwardLoomBraidBell110BobbinCollision

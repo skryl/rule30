@@ -127,8 +127,27 @@ def certificate():
     return {state: rank(u) for u, state in enumerate(vertices)}
 
 
+def packed(cert):
+    bank = [0]*1144
+
+    def split(i, p, s):
+        if (p, s) in cert:
+            bank[i] = cert[p, s]
+        else:
+            pair = len(bank)
+            bank.extend([0, 0])
+            split(pair, p, s+"0")
+            split(pair+1, p, s+"1")
+            bank[i] = (pair << 7) + max(bank[pair] % 128, bank[pair+1] % 128)
+
+    for p, s in sorted(seeds()):
+        split(8*p+int(s[1:][::-1], 2), p, s)
+    return sum(k << (19*i) for i, k in enumerate(bank))
+
+
 if __name__ == "__main__":
     cert = certificate()
     print("prefixes", len(cert), "longest word", max(len(x) for p, x in cert))
     print("tight edges", sum(map(len, graph(sorted(cert)))))
     print("maximum rank", max(cert.values()))
+    print("packed decision trees", hex(packed(cert)))

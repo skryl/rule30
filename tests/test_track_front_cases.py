@@ -1,6 +1,7 @@
+from pathlib import Path
 import unittest
 
-from track_front_cases import bit, certificate, charge, graph, seeds, terminal
+from track_front_cases import bit, certificate, charge, graph, packed, seeds, terminal
 
 
 class Cases(unittest.TestCase):
@@ -10,6 +11,8 @@ class Cases(unittest.TestCase):
 
     def test_partition(self):
         leaves = self.ranks
+        file = Path(__file__).resolve().parents[1]/"Rule30"/"TrackFrontDecision.lean"
+        self.assertIn(hex(packed(leaves)), file.read_text())
         self.assertEqual((len(leaves), max(leaves.values())), (2325, 99))
         self.assertEqual(max(len(x) for p, x in leaves), 17)
         # No overlap. Kraft equality for each four-cell root gives coverage.
