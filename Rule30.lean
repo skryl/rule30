@@ -1775,3 +1775,10 @@ import Rule30.ForwardLoomBraidBell110LadderFamily
 import Rule30.WatchHeadCanalConfluenceResult
 import Rule30.ForwardLoomSpindleCircuitEdit
 import Rule30.CompassQueueFlareResendRiseRoute
+import Rule30.HiddenTileHollyApexExtraPeriod
+import Rule30.ForwardLoomBraidBell110BobbinCollision
+import Rule30.WatchHeadCanalUnisonAlias
+import Rule30.FlareBobbinLoad
+import Rule30.WatchHeadCanalUnisonPhaseDemo
+import Rule30.ForwardLoomPlaitIssue
+import Rule30.HiddenTileHollyApexQuintPeriod
