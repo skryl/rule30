@@ -1,5 +1,6 @@
 # A stationary receiver for 599 local Flare states
 
+[Three-tick receiver](TRACK_FRONT_ALARM.md) ·
 [Receiver](Rule30/TrackFrontReceiver.lean) ·
 [Travel time](Rule30/TrackFrontCrossing.lean) ·
 [Path proof](Rule30/TrackFrontPath.lean) ·

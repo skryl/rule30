@@ -2041,6 +2041,14 @@ import Rule30.HiddenTileHollyApexBankCascade
 import Rule30.WatchHeadCanalDyadResult
 import Rule30.ForwardLoomBraidBell110LinkArrival
 import Rule30.CompassQueueFlareResendDrainResult
+import Rule30.TrackFrontAlarm
+import Rule30.CouplerBadgeVeto
+import Rule30.CouplerPhaseResult
+import Rule30.QueueDialPortalResult
+import Rule30.CopperChordResult
+import Rule30.QueueVetoFuseTrackSpliceResult
+import Rule30.CopperGuardConeData
+import Rule30.MovingReelHornCompiler
 import Rule30.ForwardLoomBobbinUnaryBits
 import Rule30.ForwardLoomSpindleVeto
 import Rule30.HiddenTileHollyApexSocketRun
