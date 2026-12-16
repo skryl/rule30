@@ -1,12 +1,24 @@
+import re
 import unittest
+from pathlib import Path
 
 from branch import INVERSE_EXE
 from orbits import EXE
-from penta_toll_eye_latch import HOLD, compare, offset, replay
+from penta_toll_eye_latch import HOLD, TAIL, XOR, compare, offset, replay, tape
 
 
 @unittest.skipUnless(EXE.is_file() and INVERSE_EXE.is_file(), "build both fast runners")
 class LatchTest(unittest.TestCase):
+    def test_lean_seed(self):
+        root = Path(__file__).resolve().parents[1]
+        source = (root / "Rule30" / "PentaTollEyeLatchWord.lean").read_text()
+        blocks = re.findall(r"^  0x([a-f0-9]{128})", source, re.M)
+        encoded = int("".join(blocks), 16)
+        west = tape((HOLD, XOR), "auto")
+        self.assertEqual(len(west), 139074)
+        self.assertEqual(encoded, int(west[::-1], 2))
+        self.assertIn(f"def east : Nat := {int(TAIL[::-1], 2)}\n", source)
+
     def test_empty_east(self):
         for q in range(2):
             for b in range(2):

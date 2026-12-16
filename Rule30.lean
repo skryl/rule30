@@ -2660,3 +2660,9 @@ import Rule30.DrumPitchCarry
 import Rule30.DrumEast
 import Rule30.PentaMirrorBrakeFixed
 import Rule30.PentaTollEyeLatchPair
+import Rule30.PentaTollEyeLatchDouble
+import Rule30.PentaTollEyeInput
+import Rule30.PentaTollEastRepeat
+import Rule30.DrumEastConnect
+import Rule30.PentaMirrorRollBoard
+import Rule30.DrumPitchShadow

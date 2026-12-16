@@ -1,17 +1,16 @@
 # Two successive pickups from the eastern half of one Rule 30 row
 
-A [finite experiment](penta_toll_eye_latch.py) returns a pair of bits
+[Lean verifies](Rule30/PentaTollEyeLatchDouble.lean) that one fixed
+finite program on ordinary Rule 30 returns a pair of bits
 to sites 5 and 4 twice. At the first return both bits have their
 original values. At the second, the control is their XOR and the data
 bit is the old control. This is a permutation of all four inputs.
 The second instruction uses the first pickup.
 
-**Scope.** The two-turn truth table is a complete cone replay, checked
-on both AVX-512 and scalar backends. The [Lean results](#what-lean-checks)
-prove the register logic, erasures and conditional path statements.
-The return values from the eastern region in this experiment are
-empirical. There is no claim that the permutation repeats indefinitely
-or that this eastern region implements [Pitch](PENTA_PITCH.md).
+**Scope.** All four two-turn results and the effect of a single edit
+on the later control bit are kernel checked. There is no claim that
+this permutation repeats indefinitely or that these cells implement
+the unbounded delivery law of the [stationary receiver](PENTA_TOLL_EYE.md).
 
 ## Initial row and readings
 
@@ -45,6 +44,19 @@ The 312 sites agree in all cases. Group by equal launch state.
   first differences are at 226 and 238.
 
 ## What Lean checks
+
+[Board](Rule30/PentaTollEyeLatchBoard.lean) proves the four initial
+rows agree outside the packet and are blank outside −139074 through 37.
+The [explicit word](Rule30/PentaTollEyeLatchWord.lean) gives the western
+cells in 512-bit limbs. The replay tests compare it with the generated
+HOLD and XOR program. The Lean result starts directly from that word.
+
+For every input the kernel checks each [packed transition](Rule30/PentaTollEyeLatchCone0.lean)
+in segments of at most 1,024 ticks. The [table](Rule30/PentaTollEyeLatchTable.lean)
+also checks the full 312-cell face in both passes. [Exact](Rule30/PentaTollEyeLatchExact.lean)
+proves all the readings are valid for arbitrary continuations outside
+the initial cone. The diagnostic orbit branches after 69,193 ticks.
+Its only edit inverts site 220.
 
 [Registers](Rule30/PentaTollEyeLatchRegisters.lean) proves the raw
 register positions, the launch table for both commands and the
