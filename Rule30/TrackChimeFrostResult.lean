@@ -9,7 +9,7 @@ open Divider (origin Wire)
 set_option Elab.async false
 set_option maxHeartbeats 500000
 
-variable (p : CTS.Program) (w : Word)
+variable (p : CTS.Program) (w : Word) [layout : Layout p w]
 
 theorem required (t : Nat) (h : listen p w t=true) :
     ∃n j,t=2*n ∧ j+15≤t ∧ bit p w j n=true ∧ ∀k,k<j → bit p w k n=false := by

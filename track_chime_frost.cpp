@@ -88,7 +88,8 @@ struct Monitor {
 }
 
 int main(int argc,char **argv) try {
-    if(argc!=3) throw std::invalid_argument("backend and visits required");
+    bool pins=argc==4 && std::string(argv[3])=="--pins";
+    if(argc!=3 && !pins) throw std::invalid_argument("backend and visits required");
     std::string backend=argv[1];
     int target=std::stoi(argv[2]);
     if(target<1||target>3) throw std::invalid_argument("choose 1 to 3 visits");
@@ -98,8 +99,12 @@ int main(int argc,char **argv) try {
     Chain net[count];
     Monitor log[count];
     for(int i=0;i<count;++i) {
-        if(!(std::cin>>b.lo[i]>>b.hi[i]>>net[i].tape>>net[i].rule))
-            throw std::invalid_argument("four packed seeds and input/table bits required");
+        if(!(std::cin>>b.lo[i]>>b.hi[i])) throw std::invalid_argument("four seeds required");
+        // In pin mode there is no auxiliary input column. Load the
+        // single payload bit from its raw socket on the first update.
+        if(pins) net[i].tape=b.read(i,first+21);
+        else std::cin>>net[i].tape;
+        if(!(std::cin>>net[i].rule)) throw std::invalid_argument("missing rule bit");
     }
     std::cout<<backend<<std::endl;
     // At n=0 the blank west passes the entire initial trial and the

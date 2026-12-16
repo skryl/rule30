@@ -7,7 +7,7 @@ open HiddenTile.Ivy.Fifo (Word)
 set_option Elab.async false
 set_option maxHeartbeats 500000
 
-variable (p : CTS.Program) (w : Word)
+variable (p : CTS.Program) (w : Word) [layout : Layout p w]
 
 theorem absent (t : Nat) (x : Int) (h : x< -↑t ∨ (x+↑t)%2=1) :
     (inRow p w t x).letter=none := by

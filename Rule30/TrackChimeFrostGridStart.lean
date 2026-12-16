@@ -8,7 +8,7 @@ open Divider (origin)
 set_option Elab.async false
 set_option maxHeartbeats 500000
 
-variable (p : CTS.Program) (w : Word)
+variable (p : CTS.Program) (w : Word) [layout : Layout p w]
 
 def place (u t : Nat) : Int := ↑t+2*↑(origin p w-u:Nat)
 def index (u t : Nat) := t+(origin p w-u)
@@ -19,6 +19,7 @@ theorem exterior (t : Nat) (x : Int) (l : ↑t+2*↑(origin p w)<x) :
   | zero => change (seed p w x).post=none;rw [tails _ _ _ (.inr (by omega))];rfl
   | succ t ih => simp only [next,rule,ih (x-1) (by omega),feed]
 
+omit layout in
 theorem startupAt (u : Nat) (l : u≤origin p w) :
     startup p w (place p w u 0)=
       (if u=origin p w then none else load p w u (index p w u 0),input p w u (index p w u 0)) := by

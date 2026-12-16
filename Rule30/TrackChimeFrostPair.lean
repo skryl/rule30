@@ -21,7 +21,7 @@ def cross {p : CTS.Program} (s : Bank p) (m : Mail p) (right left : Bool) :
   let b := Slate.advance s.2 a.2.1 left
   ((a.1,b.1),b.2.1,m.2 || a.2.2 || b.2.2)
 
-variable (p : CTS.Program) (w : Word)
+variable (p : CTS.Program) (w : Word) [layout : Layout p w]
 
 def sent (n : Nat) : Nat → Bool
   | 0 => false

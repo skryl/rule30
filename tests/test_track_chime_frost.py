@@ -34,3 +34,11 @@ class FrostTest(unittest.TestCase):
             self.assertEqual(rows[0][2].tick, 134217753)
             self.assertNotEqual(rows[2][1].tick, rows[3][1].tick)
             self.assertEqual(receipt(rows[2][1]), receipt(rows[3][1]))
+            _, pins = replay(path, 3, pins=True)
+            for a, b in zip(rows, pins):
+                self.assertEqual([(e.symbol, e.opening) for e in a],
+                                 [(e.symbol, e.opening) for e in b])
+            self.assertEqual([row[1].tick for row in pins],
+                             [100663317, 67108889, 16777240, 16777233])
+            self.assertEqual(pins[0][2].tick, 134217751)
+            self.assertEqual(replay(path, 1, 'scalar', True)[1], [row[:1] for row in pins])

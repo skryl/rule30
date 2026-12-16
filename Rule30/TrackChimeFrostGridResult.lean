@@ -13,7 +13,7 @@ def heard {p : CTS.Program} (a : Tile p) :=
   | none => false
   | some m => m.2
 
-variable (p : CTS.Program) (w : Word)
+variable (p : CTS.Program) (w : Word) [layout : Layout p w]
 
 theorem fixed (t : Nat) : heard (inRow p w t 0)=listen p w t := by
   by_cases l : t%2=0
