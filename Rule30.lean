@@ -2517,3 +2517,6 @@ import Rule30.TideWatchAlarm
 import Rule30.TrackPointerResult
 import Rule30.PentaSpliceBellPairs
 import Rule30.PentaSpliceBellSimulation
+import Rule30.PentaLeverCode
+import Rule30.QuickLibrarySteerStandbyAlarm
+import Rule30.PentaCordSource
