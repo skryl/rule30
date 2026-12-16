@@ -1858,3 +1858,7 @@ import Rule30.ForwardLoomBobbinSuffixRaw
 import Rule30.FlareBobbinPrefixResult
 import Rule30.HiddenTileHollyApexSextetPinAlarm
 import Rule30.FlareBobbinPrefixExamples
+import Rule30.ForwardLoomBobbinExactResume
+import Rule30.WatchHeadCanalTowResult
+import Rule30.ForwardLoomBobbinStripeTriple
+import Rule30.HiddenTileHollyApexResiduePeriod
