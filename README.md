@@ -33,7 +33,7 @@ when a universal source program halts.
 | Try a run | What the proof gives | What remains |
 | --- | --- | --- |
 | [Live vote](https://rule30.computer/#circuits?demo=growth&mode=vote&t=136514) | Program a bit with three instructions. Toggle any one write error and watch the next read stay correct. | Protection applies to one write cell at specific ticks. |
-| [Cadence](https://rule30.computer/#circuits?demo=growth&mode=cadence&t=91) | Two independent bits select zero, one or two recurring pairs. Site 3 signals only in the first case. | The four-bit code uses four support rows. |
+| [Cadence](https://rule30.computer/#circuits?demo=growth&mode=cadence&t=91) | Two independent bits select zero, one or two recurring pairs. Site 3 signals only in the first case. | The demo uses four support rows. [Plane](QUICK_STOP_CADENCE_PLANE.md) now uses just one for all 16 inputs. |
 | [Stop packet](https://rule30.computer/#circuits?demo=growth&mode=exchange&t=770) | Change one generated bit. Then exchange just the arrival packet to restore the earlier alarm. | Both branches signal. |
 | [Error correction](https://rule30.computer/#circuits?demo=growth&mode=repetition&word=101&t=389) | Flip any one copy of `111`. [All four versions](WATCH_HEAD_CANAL_REPETITION.md) send the same packet and miss the same high. Every version of `000` with at most one error stays quiet forever. | The frame must be intact. A running program still has to supply the message. |
 | [Pair Feed](https://rule30.computer/#circuits?demo=growth&mode=pairfeed&t=88) | [Two generated pairs](QUICK_STOP_PAIR_FEED.md) wait together in a five-slot queue. Change either input at initialization. Both pairs are later read in order. | Four initial tapes are covered. All four empty. |
@@ -41,6 +41,14 @@ when a universal source program halts.
 | [Wheel](https://rule30.computer/#circuits?demo=growth&mode=wheel&t=429575) | [The same port](FORWARD_LOOM_WHEEL.md) admits another bit every 206,750 ticks. Invert the first arrival and compare the third read. | Only two items fit at once. The XOR example reports state 00 and keeps running. |
 | [Forge](https://rule30.computer/#circuits?demo=growth&mode=forge&t=1699) | On `01010`, [a generated one](FORWARD_LOOM_FORGE.md) issues 11 after the original tape has been read. Compare `010100`. | The mark means a write. [Repeated unmarked passes](FORWARD_LOOM_FORGE_DRIVE.md) use stations farther east. |
 | [Tripwire](https://rule30.computer/#circuits?demo=growth&mode=tripwire&t=704) | [One queue controls another](QUICK_STOP_TRIPWIRE.md). The delivered word picks an exit after 42 or 46 laps. | Every tested delivery eventually signals. |
+
+**Has a computed bit come back to the clock?** In
+[Recall](FORWARD_LOOM_RECALL.md), two cyclic tag runs differ in one input
+bit. A conditional write returns after 51 vacant groups and a clearing
+interval. At tick 1468 the two rows agree everywhere through site 84.
+Flipping only site 85 on either run switches whether site 0 ever misses
+a high. The controller anticipates the two possible stored words. A
+repeatable return for arbitrary queue contents is still open.
 
 **Can it correct errors while running?** [Toggle](HIDDEN_TILE_HOLLY_TOGGLE.md)
 computes any Boolean function of three queued bits and writes the
@@ -50,12 +58,24 @@ site 1188 once per instruction. One bad write in any three consecutive
 writes at site 1184 leaves every output correct, even indefinitely.
 Two adjacent errors can defeat it.
 
+A [three-cell command](WATCH_HEAD_CANAL_METER_VOTE.md) also tolerates
+one wrong copy. After two laps the majority controls a real queue
+append. On a send the alarm sounds at tick 125 even if everything east
+of site 6 changes on every write tick, and everything east of −2
+changes on every reread tick. The decision is scheduled at startup.
+
 **Can a moving sender stop a stationary queue?** [Meter](WATCH_HEAD_CANAL_METER.md)
 writes 11 and rereads its one forever. One change at initialization lets
 a growing queue send a packet. The stationary queue writes 10, drains,
 and site −26 shows its first `00`. Restoring just the incoming bit
 keeps it running forever. This sender marks a fixed early event. The
 [general delimiter](COMPASS_SIREN.md) still needs a physical connection.
+
+The [13-tick receiver](WATCH_HEAD_CANAL_METER_THIRTEEN.md) needs only
+one high at site 1 on a singleton command with the right western clock.
+The first vertical `00100` at site −11 ends on the empty command itself.
+A [collision between different launches](QUEUE_VETO.md) explains why
+watching just the moving tag suffix can still produce a false alarm.
 
 **Can the alarm listen continuously?** Yes for restricted machines.
 [Tripwire](QUICK_STOP_TRIPWIRE_EXCHANGE.md) receives a packet from a
