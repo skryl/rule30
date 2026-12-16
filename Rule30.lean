@@ -390,6 +390,12 @@ import Rule30.DoubleRelayBadgeLate
 import Rule30.DoubleTapePentRadixThreeExample
 import Rule30.DoubleRelayFreshPair
 import Rule30.TagRelayHeadFeedback
+import Rule30.DoubleRelayRenewCancel
+import Rule30.CompassGrowthCounterRacePairTagNandVetoExact
+import Rule30.DoubleTapePentRadixSevenSix
+import Rule30.TagRelayHeadStreamFeedback
+import Rule30.DoubleRelayKillPinNand
+import Rule30.CyclicScanChoiceFull
 -- End noncyclic research
 
 import Rule30.Cascade
