@@ -50,6 +50,17 @@ links the physical examples to their replays.
   require W+p ≥ 107n+82 for n rounds. The zero exterior needs exactly
   107n+93 cells. See also the [separate restriction](MOVING_LINK_WINDOW.md)
   on repair schedules averaging 51 through 56 ticks per link.
+* [Braid Scan](FORWARD_LOOM_BRAID_SCAN.md) produces one Rule 110
+  update every 15 ticks on overlapping triples. [Fold](FORWARD_LOOM_BRAID_SCAN_FOLD.md)
+  serializes a whole two-sided generation. [Atlas](FORWARD_LOOM_ATLAS.md)
+  synchronizes finite sets of answers at enormous separations.
+  Test whether generated output cells can supply a new sweep on
+  the same orbit. Distinguish finite-depth streaming from iteration.
+  [Nine](HIDDEN_TILE_HOLLY_NINE_RETURN.md) supplies a stationary
+  nine-state return. [Retime](WATCH_HEAD_CANAL_RETIME.md) applies
+  unary maps to two packet arrival times under forced contacts.
+  Beware the false positive on the no-packet control.
+
 * [Echo](CYCLIC_SCAN_ECHO.md) verifies arbitrarily many complete
   generated scans on one orbit when the depth is chosen in advance.
   The heads are distinct and later scans refresh a repeating tape.

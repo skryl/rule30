@@ -6,9 +6,9 @@ register through the period-101 Compass medium. The earlier
 phases. The ninth label could reserve a separate empty marker while
 keeping eight data values distinct.
 
-This result concerns the outward trip. Recovering nine independent
-packets from these arrivals at a fixed station requires a second
-construction.
+The [stationary return](HIDDEN_TILE_HOLLY_NINE_RETURN.md) now
+recovers all nine reusable packets. The outward trip below also works
+for arbitrarily long distances.
 
 ## What travels
 

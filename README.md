@@ -30,6 +30,15 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
+**How much of Rule 110 can Rule 30 compute?** The
+[direct scan](FORWARD_LOOM_BRAID_SCAN.md) emits one cell of the next
+generation every 15 ticks. The [two-sided scan](FORWARD_LOOM_BRAID_SCAN_FOLD.md)
+covers every integer position on one orbit by copying original triples
+in order from the middle out. [Atlas](FORWARD_LOOM_ATLAS.md) brings
+any finite interval of answers together at a common tick, with very
+large gaps. These are fixed-depth calculations. A universal simulation
+would have to keep using the new rows to produce further rows on its own.
+
 **A queue can now stop a clock during execution.** For the program
 `(11, 00)`, [Scan → Meter](CYCLIC_SCAN_CANAL.md) works on every finite
 binary input. The same bit produced by the FIFO scan is written at +5,

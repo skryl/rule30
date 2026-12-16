@@ -1460,3 +1460,8 @@ import Rule30.CompassQueueFlareDriftResult
 import Rule30.ForwardLoomParcelChain
 import Rule30.ForwardLoomBraidTrioExit
 import Rule30.HiddenTileHollyNinePass
+import Rule30.ForwardLoomBraidScanPatch
+import Rule30.ForwardLoomBraidScanFoldTail
+import Rule30.ForwardLoomAtlasInput
+import Rule30.WatchHeadCanalRetimeResult
+import Rule30.HiddenTileHollyNineExample
