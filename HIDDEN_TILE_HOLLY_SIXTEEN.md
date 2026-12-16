@@ -2,7 +2,7 @@
 
 Four cells on one row encode every possible four-bit word. A common western control advances the register forever. Alternatively, a finite control advances it a chosen number of times and fires a common launcher. The ending pulse still carries all four bits, even when the cells further east are arbitrary.
 
-The register moves **seven sites west every 16 ticks**. Its operation is a fixed cycle. The [nine-state return](HIDDEN_TILE_HOLLY_NINE_RETURN.md) still has the stronger property of coming back to fixed sites and supporting programmable updates. Sixteen-state eastward transport, a compatible landing, and a stationary return remain open here.
+The register moves **seven sites west every 16 ticks**. Its operation is a fixed cycle. The [nine-state return](HIDDEN_TILE_HOLLY_NINE_RETURN.md) still has the stronger property of coming back to fixed sites and supporting programmable updates. [Thirteen distinguishable arrivals](HIDDEN_TILE_HOLLY_SIXTEEN_PASS.md) have been verified, and [ten states return to fixed sites](HIDDEN_TILE_HOLLY_SIXTEEN_TEN.md). The full sixteen-state stationary return remains open here.
 
 ## Reading the data
 
@@ -28,7 +28,7 @@ All sites west of the pulse then agree with a freely chosen continuation in the 
 * [Climb](Rule30/HiddenTileHollySixteenClimb.lean) uses a 1,280-site blank spacer to expose 400 known sites. Its proof assumes no eastern padding.
 * [Spin](Rule30/HiddenTileHollySixteenSpin.lean) appends a 23-site command, 612993, on the west. It tracks sets of possible four-bit endings during all 16 ticks. The western boundary pairs agree across all cases. This allows a common inverse construction of the supply.
 * [Read](Rule30/HiddenTileHollySixteenRead.lean) verifies each physical tap and the two inverse tables.
-* [Run](Rule30/HiddenTileHollySixteenRun.lean) proves arbitrary finite spin counts followed by a launch. It also constructs a single infinite initial supply, with any given western cell determined by finitely many steps. No periodic western tail is established for that infinite construction.
+* [Run](Rule30/HiddenTileHollySixteenRun.lean) proves arbitrary finite spin counts followed by a launch. It also constructs a single infinite initial supply, with any given western cell determined by finitely many steps. [An explicit western period of 59,859 sites](HIDDEN_TILE_HOLLY_SIXTEEN_WEST.md) now realizes the infinite spin with a 734-cell input patch.
 
 ```sh
 make orbit_fast preload_fast

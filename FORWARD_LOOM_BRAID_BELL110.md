@@ -38,7 +38,7 @@ low precisely when the lap starts at 111.
 ## Detect the missing high
 
 At every ordinary tick t choose site `1−floor(6*t/13)`. Stay in that
-column from t through t+5. In the raw replay, six consecutive zeros identify
+column from t through t+5. Six consecutive zeros identify precisely
 the active enable events. With the 111 start, these tests succeed at
 ticks 17, 173, 329 and every 156 ticks thereafter. The starting site
 moves between tests. Unrelated sites are outside this claim.
@@ -73,6 +73,11 @@ results in `Rule30/ForwardLoomBraidBell110*.lean`.
 - `Contact` proves `twoInputs`, `effect`, `afterChange` and `breakIff`.
   The equal packets recur with opposite physical enables, and both
   edited branches can continue indefinitely.
+- `Local` and `Alarm` prove the exact moving detector at every
+  ordinary tick, including all intermediate offsets. `Pin` proves
+  that on a blank packet the first five samples at receiver offset
+  3 stay low. The last is the complement of the ninth cell even
+  under a single diagnostic replacement of that cell.
 
 The enable is generated on the orbit and the only command pair
 repeats forever. This four-state source makes a periodic event.

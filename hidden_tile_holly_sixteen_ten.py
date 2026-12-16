@@ -38,13 +38,15 @@ def clock():
 
 
 @lru_cache(maxsize=12)
-def turn(future="", backend="auto"):
+def turn(future="", backend="auto", *, command=438662):
     """One control block serves the same ten states."""
+    if command not in (438662, 512408):
+        raise ValueError("unknown landing command")
     pairs = tuple(evolve(SPIN, t) & 3 for t in range(16))
     y = future
     for _ in range(18):
         y = preload(y, 16, pairs, backend) + word(SPIN, 23)
-    y = load((438662,), y, backend)
+    y = load((command,), y, backend)
     y = preload(y, 804, clock(), backend)
     rim = tuple(stock(11+11*t-DIST-2) + 2*stock(11+11*t-DIST-1) for t in range(101))
     y = preload(y + word(FACE, 1006)[:1004], DATE, rim, backend)

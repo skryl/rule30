@@ -26,13 +26,15 @@ Read the bits from left to right in site order. The table contains three fixed p
 3. The receiver runs 804 ticks. All ten cases supply exactly the same two boundary traces during that interval. At tick 12,962 the 38-cell message begins at site 132.
 4. The shared command 438662 takes 13 ticks and displaces the message six sites west. Eighteen common spins of 16 ticks each move it a further 126 sites west. At tick 13,263 the register begins again at site 0.
 
-This checkpoint verifies finite runs by direct simulation. The variable-width spin lemma has been checked in Lean. A full proof of the receiver and indefinite recurrence is pending.
+Any western continuation can follow the turn. The proof of infinite repetition constructs the initial supply by a finite calculation for each site. [The exterior theorem](HIDDEN_TILE_HOLLY_SIXTEEN_WEST.md) shows that this supply has an eventually periodic tail shared by all ten states.
 
 ## A stationary sensor
 
-On the tested cones all nine nonzero states have identical 13,263-bit traces at site −749. State 0 stays at 0 and misses a single high at tick 1,343. The test compares **every tick** in a turn. These runs start either inside or outside state 0. A transition that enters 0 during computation remains to be built.
+[Lean verifies](Rule30/HiddenTileHollySixteenTenEcho.lean) that all nine nonzero states have identical 13,263-bit traces at site −749. State 0 stays at 0 and misses a single high at tick 1,343. The theorem compares **every tick** across arbitrarily many turns. These runs start either inside or outside state 0. The [countdown instruction](HIDDEN_TILE_HOLLY_SIXTEEN_COUNT.md) replaces this permutation with a transition that can enter 0 during execution.
 
 ## Verification
+
+The receiver has a [finite chart](Rule30/HiddenTileHollySixteenTenChart.lean), a [boundary certificate](Rule30/HiddenTileHollySixteenTenBoundary.lean), an [extraction proof](Rule30/HiddenTileHollySixteenTenReceive.lean) and a [placement theorem](Rule30/HiddenTileHollySixteenTenInstall.lean). The [variable-width spin proof](Rule30/HiddenTileHollySixteenRoute.lean) supports the [landing](Rule30/HiddenTileHollySixteenTenLand.lean). The [one-turn theorem](Rule30/HiddenTileHollySixteenTenReturn.lean) and [infinite repetition theorem](Rule30/HiddenTileHollySixteenTenRun.lean) give the fixed positions and the ten-state permutation.
 
 ```sh
 make orbit_fast preload_fast

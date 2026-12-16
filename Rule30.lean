@@ -1569,3 +1569,7 @@ import Rule30.Simulation110Ring
 import Rule30.CompassBellApertureSevenSoundPortRivetPinSignal
 import Rule30.CompassQueueFlareReelResult
 import Rule30.ForwardLoomBraidBell110Contact
+import Rule30.ForwardLoomBraidBell110Pin
+import Rule30.WatchHeadCanalTwinGateHoldResult
+import Rule30.CompassBellApertureSevenSoundPortRivetRailSignal
+import Rule30.HiddenTileHollySixteenWest
