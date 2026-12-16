@@ -15,6 +15,7 @@ struct Profile {
 struct Station {
     I depth;
     Profile phase, old, latest, changed;
+    U level;
     bool ready=false;
 };
 
@@ -31,6 +32,8 @@ class Reader {
     unsigned group=0;
     bool starting=false, watching=false;
     std::vector<Station> stations;
+    std::vector<I> levels;
+    bool split;
 
     U bit(I j) const {
         if (j<0 || U(j)>=64*words) throw Limit{};
@@ -64,9 +67,10 @@ class Reader {
             std::cout<<"mark "<<t<<' '<<d<<'\n';
             if (group==1) {
                 if (starting || watching) throw std::logic_error("overlapping calibration");
-                stations.push_back({d,marks,previous,enlarged,{}});
-                starting=true;
+                stations.push_back({d,marks,previous,enlarged,{},levels.size()});
+                starting=!split;
             }
+            levels.push_back(d);
             previous=marks;
             marks=enlarged;
             group=(group+1)%3;
@@ -77,9 +81,35 @@ class Reader {
             do { step(); } while (!(raw()^base).matches(q));
         }
     }
+    void separated(const std::vector<U> &table, U commands) {
+        for (U i=0; i<commands; ++i) {
+            if (i>=stations.size()) throw std::logic_error("missing station");
+            const Station slot=stations[i];
+            const Profile q=slot.phase, p=stations.back().latest;
+            I westDepth=slot.depth, eastDepth=levels.at(slot.level-1);
+            U west=bit(margin-westDepth), east=bit(margin-eastDepth);
+            U twice=(east || west) ? 0 : table[i%table.size()];
+            U held=0;
+            if (twice) {
+                // Retain only the upper nonconstant part of the mask.
+                Profile keep;
+                for (U j=slot.level+3; j<=stations.back().level; ++j) {
+                    keep.add(margin-levels[j]);
+                    ++held;
+                }
+                reference={x[0]&keep.lo,x[1]&keep.hi};
+            }
+            std::cout<<"pair "<<t<<' '<<t<<' '<<edge+I(t)-eastDepth<<' '
+                     <<west<<east<<' '<<stations.size()-1<<' '<<edge+I(t)-westDepth
+                     <<' '<<held<<'\n';
+            if (east || i+1==commands) break;
+            if (twice) returns(p,reference,twice);
+            returns(q,{},west ? 15 : 16);
+        }
+    }
 public:
-    Reader(I e, const std::string &x0, U budget, Update update):
-        edge(e),words((margin+x0.size()+63)/64),until(budget),advance(update),x(words+8) {
+    Reader(I e, const std::string &x0, U budget, Update update, bool separatedMode):
+        edge(e),words((margin+x0.size()+63)/64),until(budget),advance(update),x(words+8),split(separatedMode) {
         for (U j=0; j<x0.size(); ++j)
             if (x0[j]=='1') x[(margin+j)/64]|=U(1)<<((margin+j)%64);
     }
@@ -89,6 +119,7 @@ public:
         do { step(); } while (bit(--origin)==initial);
         std::cout<<"wake "<<t<<'\n';
         for (unsigned i=0; i<4; ++i) step();
+        if (split) return separated(table,commands);
 
         for (std::size_t i=0; i<commands; ++i) {
             if (i>=stations.size() || !stations[i].ready)
@@ -116,7 +147,8 @@ public:
 
 int main(int argc,char **argv) try {
     std::ios::sync_with_stdio(false);
-    if (argc!=2) throw std::invalid_argument("usage: track_chime_gauge backend");
+    bool split=argc==3 && std::string(argv[2])=="--split";
+    if (argc!=2 && !split) throw std::invalid_argument("usage: track_chime_gauge backend [--split]");
     std::string name=argv[1], bits;
     auto update=simd::select_backend(name,scalar,wide,wider);
     I e;
@@ -132,7 +164,7 @@ int main(int argc,char **argv) try {
     U k;
     while (std::cin>>k) table.push_back(k);
     if (!std::cin.eof() || table.empty()) throw std::invalid_argument("expected finite table");
-    Reader(e,bits,limit,update).run(table,commands);
+    Reader(e,bits,limit,update,split).run(table,commands);
 } catch (Limit) {
     std::cout<<"limit\n";
 } catch (const std::exception &e) {

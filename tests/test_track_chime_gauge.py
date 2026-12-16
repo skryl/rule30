@@ -74,3 +74,35 @@ class GaugeTest(unittest.TestCase):
                           (319, "tick limit", 2), (320, "empty", 3)]:
             r = scan(self.exe, install("1"), ("0",), t)
             self.assertEqual((r.status, len(r.samples)), (why, n))
+
+    def test_split(self):
+        jobs = [(rules, w) for rules in [("",), ("00", ""), ("1", "0")] for w in words(3)]
+        paired = replay(self.exe, jobs=jobs, until=1 << 15)
+        sparse = replay(self.exe, jobs=jobs, split=True, until=1 << 15)
+        scalar = replay(self.exe, jobs=jobs, split=True, until=1 << 15, backend="scalar")
+        for (rules, w), old, r, z in zip(jobs, paired, sparse, scalar):
+            self.assertFalse(r.reference or r.ready)
+            self.assertEqual(r.samples, z.samples)
+            self.assertEqual(r.status, old.status)
+            self.assertEqual([(s.arm, classify(s.pair)) for s in old.samples],
+                             [(s.tick, classify(s.pair)) for s in r.samples])
+            for s in r.samples:
+                self.assertEqual(s.arm, s.tick)
+                self.assertEqual(s.pair[1] == "1", w == "")
+                self.assertLess(s.west, s.east)
+                add = rules[s.i % len(rules)] if w[:1] == "1" else ""
+                self.assertEqual(s.held, max(0, 3*len(w)-5) if add else 0)
+                w = w[1:]+add
+
+    def test_split_addresses(self):
+        r = scan(self.exe, install("1"), ("0",), 320, split=True)
+        self.assertEqual([(s.tick, s.west, s.east) for s in r.samples],
+                         [(8, 3, 5), (80, 71, 72), (320, 302, 303)])
+        for s in r.samples:
+            strip = list(install("1").cone(s.west, s.east, s.tick))[-1]
+            self.assertEqual(s.pair, str(strip[0])+str(strip[-1]))
+
+    def test_split_capture_only_on_growth(self):
+        r = scan(self.exe, install("11"), ("11",), 1 << 23, 4, split=True)
+        self.assertEqual([s.held for s in r.samples], [1, 4, 7, 10])
+        self.assertTrue(all(s.pair == "00" for s in r.samples))

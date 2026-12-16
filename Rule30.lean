@@ -2645,3 +2645,9 @@ import Rule30.QuickLibrarySteerPicketCutoffClock
 import Rule30.PentaTollPrintCoupled
 import Rule30.PentaTollTwist
 import Rule30.DrumPitch
+import Rule30.PentaMirrorSource
+import Rule30.PentaTollStationUniversal
+import Rule30.PentaPitchWirePilotRun
+import Rule30.TrackToggleResult
+import Rule30.TrackChimeFrostFlightGaugeSplitResult
+import Rule30.DrumPitchPort

@@ -28,6 +28,8 @@ class Contact:
     pair: str
     recent: int
     probe: bool = False
+    west: int | None = None
+    held: int | None = None
 
 
 @dataclass
@@ -41,7 +43,7 @@ class Replay:
     status: str = "command limit"
 
 
-def scan(exe, initial, rules, until=1 << 18, commands=6, backend="auto"):
+def scan(exe, initial, rules, until=1 << 18, commands=6, backend="auto", split=False):
     if initial.left != "0" or initial.right != "0" or not initial.data.startswith("1"):
         raise ValueError("need a finite patch beginning at its leftmost high")
     if not 0 <= until <= 1 << 30 or not 0 < commands < 1 << 64:
@@ -52,7 +54,8 @@ def scan(exe, initial, rules, until=1 << 18, commands=6, backend="auto"):
     # The full request is supplied before evolution. No dates or
     # station indices are requested by the calling process.
     request = f"{initial.start} {initial.data} {until} {commands} " + " ".join(map(str, table))
-    result = run([exe, backend], input=request, text=True, stdout=PIPE, check=True)
+    args = [exe, backend] + (["--split"] if split else [])
+    result = run(args, input=request, text=True, stdout=PIPE, check=True)
     trace = Replay()
     for line in result.stdout.splitlines():
         kind, *values = line.split()
@@ -67,8 +70,10 @@ def scan(exe, initial, rules, until=1 << 18, commands=6, backend="auto"):
         elif kind == "ready":
             trace.ready.append(int(values[0]))
         elif kind == "pair":
-            s, t, a, raw, j = values
-            trace.samples.append(Contact(len(trace.samples), int(s), int(t), int(a), raw, int(j)))
+            s, t, a, raw, j, *extra = values
+            west, held = map(int, extra) if split else (int(a)-1, None)
+            trace.samples.append(Contact(len(trace.samples), int(s), int(t), int(a), raw, int(j),
+                                         west=west, held=held))
             if classify(raw) == "E":
                 trace.status = "empty"
         elif kind == "limit":
@@ -78,10 +83,10 @@ def scan(exe, initial, rules, until=1 << 18, commands=6, backend="auto"):
     return trace
 
 
-def replay(exe, until=1 << 18, commands=6, backend="auto", jobs=JOBS):
+def replay(exe, until=1 << 18, commands=6, backend="auto", jobs=JOBS, split=False):
     traces = []
     for rules, word in jobs:
-        trace = scan(exe, install(word), rules, until, commands, backend)
+        trace = scan(exe, install(word), rules, until, commands, backend, split)
         reference(rules, word, trace.samples)
         traces.append(trace)
     return traces
@@ -92,11 +97,12 @@ if __name__ == "__main__":
     parser.add_argument("--until", type=int, default=1 << 18)
     parser.add_argument("--commands", type=int, default=6)
     parser.add_argument("--backend", default="auto")
+    parser.add_argument("--split", action="store_true")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/"gauge"
         compile_runner(exe)
-        for job, trace in zip(JOBS, replay(exe, args.until, args.commands, args.backend)):
+        for job, trace in zip(JOBS, replay(exe, args.until, args.commands, args.backend, split=args.split)):
             print(job, trace.backend, trace.status, "wake", trace.wake)
             print(" marks", trace.marks)
             for sample in trace.samples:
