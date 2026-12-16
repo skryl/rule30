@@ -1304,6 +1304,12 @@ import Rule30.WatchHeadCanalReturnSignal
 import Rule30.WatchHeadCanalChimeSynchrony
 import Rule30.WatchHeadCanalChimeLeadIdle
 import Rule30.CompassBellCrestTempoFieldCarryCarolResult
+import Rule30.CanalClimbSupply
+import Rule30.CopperSeries
+import Rule30.CouplerWindowSharp
+import Rule30.QueueVetoFast
+import Rule30.CopperGuardFlexible
+import Rule30.QueueDialBandResult
 import Rule30.QuickStopBeatPhase
 import Rule30.WatchHeadCanalChimeExtensionReturn
 import Rule30.WatchHeadCanalEscortRoad
