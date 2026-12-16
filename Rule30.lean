@@ -1900,3 +1900,7 @@ import Rule30.ForwardLoomBobbinFibreSource
 import Rule30.ForwardLoomBobbinMatrixLimits
 import Rule30.ForwardLoomBobbinRotorSeven
 import Rule30.CollisionCutoffInput
+import Rule30.WatchHeadCanalSoloResult
+import Rule30.FlareBobbinMatchResult
+import Rule30.CollisionCutoffContact
+import Rule30.ForwardLoomBobbinDispatchClock
