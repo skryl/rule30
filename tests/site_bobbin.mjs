@@ -1,3 +1,4 @@
+import {record,trackTable,trackRounds} from "../docs/track-engine.mjs";
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {loopLogic,examples,positions,source,example,bobbin,eight,receiver,seenAt} from "../docs/bobbin-machine.mjs";
@@ -93,3 +94,30 @@ assert.equal(logic.heads(364),"0110");
 assert.deepEqual(logic.runs[0].cycle,[0,170]);
 assert.equal(logic.runs[3].end,15195);
 assert.equal(logic.runs[3].halted,true);
+
+const trackCases=[];
+for(const P of ["0","1","01","1011","1110001","1011010111110001"]){
+  const rules=trackTable(P);
+  for(const word of ["","0","1","110","0100011","1".repeat(21)]){
+    const f=source(record(word),rules,2048);
+    const rounds=trackRounds(P,f);
+    for(const r of rounds.slice(0,3)){
+      trackCases.push([P,r.half,r.word]);
+      assert.equal(f.at(r.k).phase,r.half*4);
+    }
+    if(word==="1".repeat(21)&&P==="1011")assert.equal(f.end,1920);
+    if(word==="0")assert.equal(f.end,40);
+  }
+}
+const tracks=JSON.parse(execFileSync(process.env.PYTHON||"python3",["-c",
+  `from double_relay_bobbin_weave import track
+import json,sys
+print(json.dumps([[track(t).program.rules, track(t).replay(p,w)] for t,p,w in json.load(sys.stdin)]))`],
+  {input:JSON.stringify(trackCases)}));
+for(const [i,[P,p,w]] of trackCases.entries()){
+  const [rules,[next,out]]=tracks[i];
+  assert.deepEqual(trackTable(P),rules);
+  assert.equal(next,p^(w.length%2));
+  const bits=[...w].filter((_,k)=>k%2===p).join("");
+  assert.equal(out,p?bits.replaceAll("1",P):bits);
+}

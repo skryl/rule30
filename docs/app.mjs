@@ -400,7 +400,7 @@ function route() {
   const params=new URLSearchParams(query);
   if(slug==="instructions"||slug==="bobbin"){
     if(slug==="instructions"&&!params.has("op"))params.set("op","7");
-    if(slug==="bobbin")params.set("computer",["a2","a4","grow","collatz"].includes(params.get("run"))?"eight":"bobbin");
+    if(slug==="bobbin")params.set("computer",["a2","a4","grow","collatz","track"].includes(params.get("run"))?"eight":"bobbin");
     history.replaceState(null,"","#simulator?"+params);
   }
   if(page==="proof"&&current==="proof"){

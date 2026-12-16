@@ -1,6 +1,7 @@
 // The clock sees only the initial FIFO. Neither later tag states nor the
 // expected result enter its update.
 import {row,INPUTS} from "./engine.mjs";
+import {record,trackTable} from "./track-engine.mjs";
 import {packedOrbit} from "./weighted-engine.mjs";
 
 export const bobbin=["10000","00100","01000","0","00110"];
@@ -30,6 +31,7 @@ export const examples=[
   ["p","P⁸X","Keep recycling",P.repeat(8)+X,"Eight older P records circulate while X changes into Y and back again. Compare P⁸W."],
   ...pairBits.map(ab=>["nand"+ab,"NAND "+ab,"Test two inputs",load(ab),"Each input selects X or Y. The source empties exactly when NAND is true."]),
   ...pairBits.map(ab=>["xor"+ab,"XOR "+ab,"Run 77 records",chain(ab),"The queue writes both inputs, then their NAND. Only unequal inputs exhaust. Jump to the high commands below."]),
+  ["track","Track","Program phase 5",record("1111111"),"Seven fixed rules. Change P to program phase 5. This short example demonstrates the same rules used in the universal source compiler.",trackTable("1011")],
   ["a2","AABD","Try eight phases",encode("AABD"),"Pairs of A shrink. BD becomes CA, which exposes an A on the next odd pass. The word empties at command 40.",eight],
   ["a4","AAAABD","Grow forever",encode("AAAABD"),"After two halvings, D reaches the front. DD generates one extra D each round.",eight],
   ["grow","Expansion","Three passes",unary.repeat(3),"Each round takes n to the next integer at or above 3n/2. The branch choices never settle into a loop.",arithmetic(3)],

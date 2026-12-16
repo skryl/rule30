@@ -79,3 +79,18 @@
   #bb-table-edit input{width:calc(100% - 33px);min-width:80px}
   #cm-values div{padding:11px;font-size:17px}
 }
+
+.track-p{display:flex;align-items:center;gap:6px}
+#bb-payload{width:77px;min-width:0}
+#bb-track{padding-top:16px}
+#track-word{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#track-word div{border:1px solid var(--line);border-radius:9px;padding:10px 15px;background:#0a1117}
+#track-word small{display:block;color:var(--muted);margin-bottom:5px}
+#track-word code{display:block;font:16px/1.5 var(--mono);color:var(--aqua);overflow-wrap:anywhere;letter-spacing:.05em}
+#track-word div:first-child code{color:var(--faint)}
+#track-word b{color:var(--accent)}
+#track-jump{margin:10px 0 16px}
+@media(max-width:610px){
+  #track-word{grid-template-columns:1fr;gap:6px}
+  #track-word div{padding:6px 10px}
+}

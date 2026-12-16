@@ -108,12 +108,12 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"A reliable halt signal",
-    summary:"The moving queue follows arbitrary cyclic tag tables with an external reader. Bobbin, one five-rule table, compares two independently encoded numbers of any size. On specific inputs a physical clock hears a halt even after a missed packet. No single construction has both capabilities for a universal program.",
+    summary:"Lean verifies a compiler from every finite two-counter program to eight cyclic tag instructions. Seven stay fixed. The moving Rule 30 reader follows each compiled queue. A stationary alarm on every input to a universal table remains open.",
     needs:[
-      ["Bobbin", "Either compile a known universal program to the five rules or work directly with a known universal table. Nonregular input exhaustion alone does not imply universality."],
-      ["Queue", "Retain late choices as the tape grows. In Drain a second packet gets through, but the silent input is already protected by tick 9. Let the outcome depend on an arbitrarily late write."],
+      ["Eight phases", "Connect the compiled tape to a physical sender that distinguishes its final drain from earlier reductions. The other five-rule table, Bobbin, still has a separate open question about its expressive power."],
+      ["Queue", "Keep the sender available for arbitrarily many generated writes. Dispatch handles a finite stream carrying one bit. The compiled table needs unbounded storage."],
       ["Bell", "Select the decisive bit during the run. Pin can report any live bit at a time specified in the initial layout. A general computation has no known last tick."],
-      ["Either layout", "For one universal table, prove that the physical signal appears exactly when the source reaches its marked instruction, including silence on every nonhalting input."],
+      ["Either layout", "For a universal table, prove that a fixed detector fires exactly on source halt and stays silent for every nonhalting input."],
     ],
     groups:[
       ...haltResults,
@@ -171,7 +171,7 @@ export const approaches=[
     notes:[
       '<details><summary>What would count as a halt?</summary><p>In Cook’s Rule 110 construction, moving data protect the stationary tape. A halt cuts off the supply and allows a distinctive collision. The 14 bits 01101001101000 then appear somewhere in a row. No instruction clock is needed.</p><p>On our two queue layouts each input starts at a different point on the same moving trajectory for a given program. Every local word comes back. A detector at a specific site could still use the differences in timing and position.</p><a class="source" href="'+home+'/blob/'+growthRevision+'/COOK.md">Read the proof →</a><a class="source" href="https://arxiv.org/pdf/0906.3248#page=1">Cook’s compiler →</a></details>',
       '<details><summary>Could we just track the tape edges?</summary><p>Bell’s outer edges move one site outward per tick, whatever the program does. A solid expanding block over a repeating stripe has exactly the same edge positions and gate readings. A reader that recovers the program and verifies its history from those distances will even accept the same answers on the block.</p><p>The end of the logical queue is different. Writes move it, and the first flag changes a cell at a known offset from the old end. We can track that end with external memory. The goal is a signal we can trust by looking at the cells themselves.</p><a class="source" href="'+home+'/blob/'+growthRevision+'/COMPASS_SEAL_CONTROL.md">The block experiment →</a><a class="source" href="'+home+'/blob/'+growthRevision+'/COMPASS_SWING.md">Following the flag →</a></details>',
-      '<details><summary>External theorem · cyclic tag universality</summary><p>The planned reduction uses a fixed cyclic tag program from the repaired Neary–Woods construction. A mark means phase h encounters a 1 before the step. An empty queue stays silent. This source theorem sits outside the local Lean build.</p><a class="source" href="https://arxiv.org/pdf/2611.29559v2#page=3">Halava, §2.1, Lemma 1 →</a></details>',
+      '<details><summary>Which theorem gives the source its power?</summary><p>Two unbounded counters with increments, conditional decrements and jumps can simulate a universal machine. See Minsky, <i>Computation: Finite and Infinite Machines</i>, chapter 14, theorem 14.1-1. Lean proves the reduction from these instructions to eight cyclic tag rules. The classical source universality theorem is cited separately.</p><a class="source" href="https://github.com/skryl/rule30/blob/main/DOUBLE_RELAY_BOBBIN_TRACK.md">Eight-phase compiler →</a></details>',
       '<details><summary>Compare with Rule 110</summary><p>Cook’s construction compiles a universal computation into a periodic setting and shows its interactions compose indefinitely. Rule 30 has several working components on different backgrounds. Their compatibility and unbounded composition remain open.</p><a class="source" href="https://arxiv.org/abs/0906.3248">Cook on Rule 110 →</a></details>',
     ],
   },

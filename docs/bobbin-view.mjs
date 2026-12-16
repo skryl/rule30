@@ -1,5 +1,6 @@
 import {bobbin,unary,encode,example,examples,letters,meanings,positions,source,receiver,seenAt,loopLogic} from "./bobbin-machine.mjs";
 import {INPUTS,GATES} from "./engine.mjs";
+import {record,decodeX,trackTable,trackRounds} from "./track-engine.mjs";
 import {icon} from "./player.mjs";
 
 const home="https://github.com/skryl/rule30/blob/main/";
@@ -23,7 +24,7 @@ export function transport(prefix,unit){
 
 function layout(alt){
   const menu=examples.filter(e=>!!e[5]===alt);
-  const presets=(alt?menu.slice(0,4):[...menu.slice(0,3),example("loop00")]).map(([id,title,desc])=>`<button data-example="${id}" title="${desc}">${title}</button>`).join("");
+  const presets=(alt?menu:[...menu.slice(0,3),example("loop00")]).map(([id,title,desc])=>`<button data-example="${id}" title="${desc}">${title}</button>`).join("");
   const names=menu.map(([id,title,desc])=>`<option value="${id}">${title} · ${desc}</option>`).join("");
 
 
@@ -35,10 +36,22 @@ function layout(alt){
       <form id="bb-input">
         <label for="bb-bits">Initial bits</label>
         <input type="text" maxlength="512" inputmode="numeric" pattern="[01]*" title="Up to 512 zeros and ones" id="bb-bits" autocomplete="off" spellcheck="false">
+        <label hidden class="track-p">P <input id="bb-payload" title="1 to 16 bits" disabled required maxlength="16" inputmode="numeric" pattern="[01]{1,16}"></label>
         <button class="outline" type="submit">Load</button>
       </form>
     </div>
     <p id="bb-intent"></p>
+    <section id="bb-track" hidden>
+      <div class="bb-head"><h3>Two sweeps per round</h3><b id="track-stage"></b></div>
+      <div id="track-word"></div>
+      <div class="bb-options" id="track-jump"></div>
+      <details><summary>Why eight rules are enough</summary>
+        <p>Each input bit becomes one X record. X₀ is 10000000 and X₁ is 01000000. The first sweep writes Y₀ (00100000) or Y₁ (00010000) followed by four zeros Z. At phase 5 a one writes one Y for every bit of P, then Z.</p>
+        <p>Each Z shifts the instruction by half a turn. The second sweep keeps alternate groups. Start at phase 0 for even positions and phase 4 for odd positions, counting from zero. An odd length switches the starting phase for the next round. A single record starting at phase 4 drains.</p>
+        <p>A much larger P can encode every instruction of a two-counter program. The queue itself sets the spacing between selected bits, allowing a single P to carry several different operations.</p>
+        <div class="bb-links">${proof("DOUBLE_RELAY_BOBBIN_TRACK","Eight-phase proof")}<a class="source" href="#simulator?computer=universal">Try a counter program →</a></div>
+      </details>
+    </section>
     <section id="bb-logic" hidden>
       <div class="bb-head"><h3>Which gate is at the head?</h3><b id="bb-gate"></b></div>
       <div id="bb-inputs" class="bb-options"></div>
@@ -177,6 +190,23 @@ export function controls($,prefix,move,onPlay){
   },get value(){return k;}};
 }
 
+function displayTrack($,f,k){
+  const i=f.rounds.findLastIndex(r=>r.k<=k),r=f.rounds[i];
+  const final=!r||k===r.end;
+  $("#track-stage").textContent=final?"Halted":"Round "+(i+1)+(k<r.mid?" · write Y records":" · select X records");
+  if(final){
+    $("#track-word").textContent="The binary queue is empty.";
+    $("#track-jump").innerHTML=jumps([[0,"Start"]]);
+    return;
+  }
+  const trim=s=>s.length>40?s.slice(0,38)+"…":s||"∅";
+  const input=[...trim(r.word)].map((b,j)=>j%2===r.half&&b!=="…"?`<b>${b}</b>`:b).join("");
+  $("#track-word").innerHTML=`<div><small>Start · phase ${4*r.half}</small><code>${input}</code></div>
+    <div><small>Keep ${r.half?"odd":"even"} positions</small><code>${trim(r.selected)}</code></div>
+    <div><small>${r.half?"Replace 1 with P":"Next word"} · ${r.out.length} bits</small><code>${trim(r.out)}</code></div>`;
+  $("#track-jump").innerHTML=jumps([[r.k,"Start of round"],[r.mid,"Second sweep"],[r.end,r.out?"Next round":"Empty"]].filter(([t])=>t<=f.end));
+}
+
 function display($,id,f,k){
   const a=f.at(k),m=f.rules.length,isEight=m===8;
   const math=isEight&&f.rules[5]==="0001";
@@ -193,7 +223,7 @@ function display($,id,f,k){
   $("#bb-mod").textContent=m+" phases";
   $("#bb-rules").innerHTML=f.rules.map((r,i)=>{
     const phases=values(positions(a.q,r,m));
-    const name=math?"":isEight?"ABCD"[i]:meanings[i];
+    const name=math?"":id==="track"?["Y₀ Z","Y₁ Z","X₀","X₁","Y₀ Z","Y(P) Z"][i]:isEight?"ABCD"[i]:meanings[i];
     return `<tr class="${live&&a.phase===i?"bb-now":""}">
       <td>${i}${live&&a.phase===i?" ←":""}</td>
       <td>${math&&r.length>=8?"P × "+r.length/8:r||"∅"}${name&&name!=="0"?` <small>${name}</small>`:""}</td>
@@ -213,7 +243,8 @@ function display($,id,f,k){
     "The next write puts "+(a.newHighs.length===1?"a high":"highs")+" in phase"+(a.newHighs.length===1?" ":"s ")+a.newHighs.join(" and ")+".":
     a.append?"One zero shifts every later write.":"The selected entry is empty.";
   if(live&&math&&k%8===0&&/^(10000000)+$/.test(a.data))comment="Records at this boundary · "+(a.data.length/8)+" × P";
-  if(live&&isEight&&!math&&k%8===0)comment="Letters at this boundary · "+letters(a.data);
+  if(id==="track")displayTrack($,f,k);
+  else if(live&&isEight&&!math&&k%8===0)comment="Letters at this boundary · "+letters(a.data);
   if(k===f.end&&live)comment="Replay limit reached. This alone cannot prove survival.";
   $("#bb-action").textContent=hint+comment;
   $("#bb-markers").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.bk===k));
@@ -304,10 +335,14 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
     <button class="outline">Apply instructions</button>
   </form>`);
   const editor=$("#bb-table-edit"),slots=[...editor.querySelectorAll("input")];
-  function start(id,custom,k=0,t,table=defaults){
+  const payload=$("#bb-payload");
+  function start(id,custom,k=0,t,table=defaults,P="1011"){
     const preset=example(id),math=id==="grow"||id==="collatz";
     const word=custom??preset[3];
-    const rules=math?preset[5]:alt?[...table.map(encode),"","","",""]:bobbin;
+    const track=id==="track";
+    const rules=track?trackTable(P):math?preset[5]:alt?[...table.map(encode),"","","",""]:bobbin;
+    payload.value=P;
+    payload.disabled=payload.parentNode.hidden=$("#bb-track").hidden=!track;
     const active=id.startsWith("loop");
     $("#bb-logic").hidden=!active;
     if(active&&!logic){
@@ -319,14 +354,14 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
     which=id;
     choice.value=id;
     bits.form.querySelector("label").textContent=math?"Initial n":alt?"Letters":"Initial bits";
-    editor.hidden=!alt||math;
+    editor.hidden=!alt||math||track;
     slots.forEach((field,i)=>field.value=table[i]);
     bits.value=math?word.length/8:alt?letters(word):word;
     bits.pattern=math?"[1-9]|[1-5][0-9]|6[0-4]":alt?"[ABCDabcd]*":"[01]*";
     bits.title=math?"Enter a count from 1 to 64":alt?"Use the letters A to D":"Up to 512 zeros and ones";
     bits.maxLength=math?2:alt?128:512;
     bits.inputMode=alt&&!math?"text":"numeric";
-    const standard=preset&&word===preset[3]&&(!alt||math||table.join()===defaults.join());
+    const standard=preset&&word===preset[3]&&(!alt||math||(track?P==="1011":table.join()===defaults.join()));
     $("#bb-intent").textContent=math?"P = 10000000. "+preset[4]:standard?preset[4]:
       alt?"Set the four appendants above. Leave a box empty to append nothing. Letters A to D encode the four high positions.":
         "Custom Bobbin tape. Try appending a zero to change the write position.";
@@ -335,6 +370,19 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
       f.cycle?[[f.cycle[1],"Repeated tape"]]:[[f.end,"Replay limit"]])];
     if(active)dates=[[0,"Start"],[170,"One cycle"],[357,"NAND"],[360,"AND"],[364,"XOR"],
       ...f.halted?[[f.end,"Empty"]]:[]];
+    if(track){
+      bits.form.querySelector("label").textContent="Word";
+      bits.value=decodeX(word);
+      bits.pattern="[01]{0,64}";
+      bits.maxLength=64;
+      bits.inputMode="numeric";
+      bits.title="Enter up to 64 binary digits";
+      $("#bb-intent").textContent=preset[4];
+      f.payload=P;
+      f.rounds=trackRounds(P,f);
+      dates=f.rounds.slice(0,8).map((r,i)=>[r.k,"R"+(i+1)]);
+      if(f.halted)dates.push([f.end,"Empty"]);
+    }
     if(math){
       dates=[];
       for(let n=word.length/8,j=0;j<=f.end&&dates.length<9;){
@@ -368,22 +416,26 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
   choice.onchange=()=>select(choice.value);
   bits.form.onsubmit=editor.onsubmit=e=>{
     e.preventDefault();
-    if(!bits.form.reportValidity()||!editor.reportValidity())return;
+    if(!bits.form.reportValidity()||(!editor.hidden&&!editor.reportValidity()))return;
+    if(which==="track")return start(which,record(bits.value),0,null,defaults,payload.value);
     const word=!alt?bits.value:editor.hidden?unary.repeat(+bits.value):encode(bits.value.toUpperCase());
     start(alt?which:"custom",word,0,null,slots.map(x=>x.value.toUpperCase()));
   };
   $("#share").onclick=()=>{
     cmd.pause();ticks.pause();
     share(navTo("simulator",{computer,run:which,k:cmd.value,...(which==="custom"||alt?{bits:f.word}:{}),
-      ...(alt?(editor.hidden?{}:{table:f.rules.slice(0,4).map(letters).join(",")}):{t:ticks.value})}));
+      ...(which==="track"?{payload:f.payload}:
+        alt?(editor.hidden?{}:{table:f.rules.slice(0,4).map(letters).join(",")}):{t:ticks.value})}));
   };
   const raw=params.get("bits")??"",id=params.get("run");
   const initial=example(id)&&!!example(id)[5]===alt?id:alt?"a2":id==="custom"?"custom":"x0";
   const custom=initial==="custom";
-  const valid=custom?/^[01]{0,512}$/:["grow","collatz"].includes(initial)?/^(10000000){1,64}$/:/^(1000|0100|0010|0001){0,128}$/;
+  const valid=custom?/^[01]{0,512}$/:initial==="track"?/^(10000000|01000000){0,64}$/:
+    ["grow","collatz"].includes(initial)?/^(10000000){1,64}$/:/^(1000|0100|0010|0001){0,128}$/;
   const tape=(alt&&params.has("bits")||custom)&&valid.test(raw)?raw:custom?"":null;
   const table=(params.get("table")??"").split(",");
   start(initial,tape,params.get("k")??(initial==="x0"?1:0),params.get("t"),
-    table.length===4&&table.every(w=>/^[ABCD]{0,8}$/.test(w))?table:defaults);
+    table.length===4&&table.every(w=>/^[ABCD]{0,8}$/.test(w))?table:defaults,
+    /^[01]{1,16}$/.test(params.get("payload"))?params.get("payload"):"1011");
   return {dispose(){cmd.pause();ticks.pause();}};
 }

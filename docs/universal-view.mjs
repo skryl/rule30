@@ -39,7 +39,8 @@ function layout(){
     <p>Use either counter with INC or DEC. The model has no register limit. This browser replays up to ${fmt(limit)} steps of a 128-line program.</p>
   </section>
   <section class="card">
-    <div class="bb-head"><h2>Inside this step</h2><span class="light" id="cm-period"></span></div>
+    <div class="bb-head"><h2>Inside this step · prime encoding</h2><span class="light" id="cm-period"></span></div>
+    <p>Two verified compilers can translate the same counter program. Here a prime encoding makes small examples practical to replay bit by bit. The <a class="source" href="#simulator?computer=eight&run=track&k=141">eight-phase compiler</a> puts the whole program inside one much longer instruction.</p>
     <p id="cm-recipe"></p>
     <p id="cm-limited" hidden>The binary tape exceeds the preview budget. You can still run the counter program or try smaller starting values.</p>
     <div id="cm-tag">

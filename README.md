@@ -23,6 +23,21 @@ Each has its own program editor or editable input, instruction set, playback and
 | [Eight-phase computer](https://rule30.computer/#simulator?computer=eight) | Edit four letter rules, try [unbounded growth](https://rule30.computer/#simulator?computer=eight&run=grow) or follow [Collatz steps](https://rule30.computer/#simulator?computer=eight&run=collatz). | Binary tag commands |
 | [Universal machine](https://rule30.computer/#simulator?computer=universal) | Edit a two-counter program. Step through its [compiled cyclic tag table](COMPASS_ABACUS.md) down to the [last high](https://rule30.computer/#simulator?computer=universal&example=transfer&step=7&pop=591). | Universal source only. Rule 30 universality remains open. |
 
+### Eight instructions suffice at the source level
+
+[Lean verifies](Rule30/DoubleRelayBobbinTrackTwo.lean) that every finite
+two-counter program compiles to an [eight-phase cyclic tag program](DOUBLE_RELAY_BOBBIN_TRACK.md).
+Seven entries stay fixed. Phase 5 writes a word that encodes the program.
+The initial tape carries the starting label and counters. The same eight
+rules run every input for that program, with no step bound, and the
+queue empties exactly on halt.
+
+[Watch phase 5](https://rule30.computer/#simulator?computer=eight&run=track&k=141)
+on the example word `1011`. Change the word or the input, then advance a
+sweep or a single bit. Compiled programs use much longer words. A
+moving observer can follow them on Rule 30. The missing result is an
+alarm that works without the observer.
+
 **[Search the structure dictionary](https://rule30.computer/#structures)** or
 [read it here](guide/structures.md). Choose a function such as moving
 signals or storing data, then play the cells one tick at a time.

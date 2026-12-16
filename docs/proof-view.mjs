@@ -23,6 +23,10 @@ function topic([name,entries]){
 
 function comparison(){
   return `<div class="pulse-comparison">
+    <span>Universal source · eight cyclic instructions</span>
+    <a href="#simulator?computer=universal">Program two counters →</a>
+    <a href="#simulator?computer=eight&run=track&k=141">Watch phase 5 write P →</a>
+  </div><div class="pulse-comparison">
     <span>Inside Bobbin · step through the table</span>
     <a href="#simulator?computer=bobbin">Follow a generated high →</a>
     <a href="#simulator?computer=bobbin&run=x&t=402">See the false alarm →</a>

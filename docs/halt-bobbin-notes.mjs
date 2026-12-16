@@ -1,9 +1,23 @@
 // Source simulation and stationary detector claims have different scopes.
-export const bobbinRevision="484415b522300b1cd38e4a9477eb3ba29fca98f0";
+export const bobbinRevision="dd8302766635c2e3c7db3da5629b09634a3fc3c5";
 const entry=(title,note,file,name,line,query)=>[title,note,[file,name,bobbinRevision,line],
-  query&&"simulator?computer="+(/^run=(a2|a4|grow|collatz)/.test(query)?"eight":query.startsWith("example=")?"universal":"bobbin")+"&"+query];
+  query&&"simulator?computer="+(/^run=(track|a2|a4|grow|collatz)/.test(query)?"eight":query.startsWith("example=")?"universal":"bobbin")+"&"+query];
 
 export const bobbinResults=[
+  ["Eight phases · the two-counter compiler",[
+    entry("Eight cyclic phases suffice for every two-counter program",
+      "For each finite program the compiler gives eight binary appendants. On every initial label and both natural counter values, the compiled tape empties exactly when the counter program halts. No execution bound enters the compiler.",
+      "DoubleRelayBobbinTrackTwo","Binary.correct",47,"example=transfer"),
+    entry("Only phase 5 depends on the program",
+      "A binary word P goes into the sixth of eight repeating instructions. Other entries select positions and restore their encoding. Try a four-bit P to inspect the raw operation. A compiled program needs a much longer word.",
+      "DoubleRelayBobbinTrackShape","Shape.fixed",15,"run=track&k=141"),
+    entry("Changing marks implements counter instructions",
+      "Doubling the array preserves the marks for both counter values. A prefix XOR pass reveals one address digit per cell. A broadcast and comparison locate the new mark, including carry or borrow.",
+      "DoubleRelayBobbinWeaveCounter","Counter.instruction",41),
+    entry("The compiled queue has a moving Rule 30 observer",
+      "The same halt equivalence holds for a reader following the moving queue on one Rule 30 run. Turning this into a stationary alarm remains open.",
+      "DoubleRelayBobbinTrackTwo","Binary.moving",57)
+  ]],
   ["Universal source · run a two-counter program",[
     entry("The binary queue empties exactly on a source halt",
       "Compile any finite two-counter program into cyclic tag instructions. An ordinary source step takes two complete sweeps of the tape. At a stop the last high reaches a designated phase and the tape drains.",
@@ -39,6 +53,15 @@ export const bobbinResults=[
       "ForwardLoomBobbinHorizon","Machine.deadline",65,"run=w&k=88")
   ]],
   ["Bobbin · what actually reaches a fixed detector",[
+    entry("A physical alarm consumes a sequence of actual writes",
+      "Each gate uses the preceding one-bit result. The length of the gate list is arbitrary but fixed before the run. Sites −2 to 1 signal 0011 exactly on exhaustion for this two-state family.",
+      "ForwardLoomBobbinDispatchClock","Dispatch.correspondence",64),
+    entry("Two independent operand positions drive one clock",
+      "For two depth words, each length independently chooses a mark position. Equality allows the second packet through. Unequal inputs protect the oscillator forever.",
+      "FlareBobbinMatchResult","Match.result",36),
+    entry("A preselected queue visit reports on one column",
+      "On Bobbin, one occupancy bit at a selected moving visit reaches a stationary oscillator. Three highs at site 0 identify an empty reading. The installation needs the visit and its date in advance.",
+      "WatchHeadCanalSoloResult","Solo.physical",54),
     entry("A stationary alarm compares arbitrary equal-length words",
       "In Lace each input bit has its own physical slot. On equal words of length n the pattern at sites 12 to 27 appears once at tick 13572n + 192. It never appears on unequal words. This implements a restricted exhaustion predicate.",
       "CollisionCutoffLace","Lace.exact",81),
