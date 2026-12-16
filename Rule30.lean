@@ -1424,6 +1424,13 @@ import Rule30.MovingReelSweep
 import Rule30.QuickStopPairFeedResult
 import Rule30.CompassBellApertureSevenSoundPortSpoolControl
 import Rule30.HiddenTileHollyBridgePulse
+import Rule30.CopperGuardMarchResult
+import Rule30.QueueDialSoloResult
+import Rule30.QueueVetoCargoResult
+import Rule30.CouplerVerticalVeto
+import Rule30.MovingReelContact
+import Rule30.CopperDuoResult
+import Rule30.CouplerVerticalNand
 import Rule30.HiddenTileHollyHubExample
 import Rule30.ForwardLoomSeamResult
 import Rule30.QuickStopTripwirePulseNatural
