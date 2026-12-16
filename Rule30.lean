@@ -2536,3 +2536,8 @@ import Rule30.PentaSpliceBellSimulation
 import Rule30.PentaLeverCode
 import Rule30.QuickLibrarySteerStandbyAlarm
 import Rule30.PentaCordSource
+import Rule30.TrackChimeFrostFlightReport
+import Rule30.TrackRayResult
+import Rule30.TideRegisterGate
+import Rule30.QuickLibrarySteerStandbyTapSeed
+import Rule30.PentaSpliceChimeWord

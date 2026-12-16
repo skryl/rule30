@@ -35,7 +35,7 @@ def compile_runner(path):
          str(ROOT/"track_chime_frost.cpp"), "-o", str(path)], check=True)
 
 
-def replay(executable, count=2, backend="auto", pins=False):
+def replay(executable, count=2, backend="auto", pins=False, flight=False):
     if not 1 <= count <= 3:
         raise ValueError("choose 1 to 3 visits")
     request = []
@@ -50,6 +50,8 @@ def replay(executable, count=2, backend="auto", pins=False):
     command = [str(executable), backend, str(count)]
     if pins:
         command.append("--pins")
+    if flight:
+        command.append("--flight")
     reply = run(command, input="\n".join(request)+"\n",
                 text=True, stdout=PIPE, check=True).stdout.splitlines()
     result = [[] for _ in JOBS]
@@ -82,13 +84,16 @@ if __name__ == "__main__":
     parser.add_argument("--count", type=int, default=2)
     parser.add_argument("--backend", default="auto")
     parser.add_argument("--pins", action="store_true", help="read input from raw sites only")
+    parser.add_argument("--flight", action="store_true", help="drive writers on physical 11 breaks and verify both one-bit diagnostics")
     args = parser.parse_args()
     with TemporaryDirectory() as d:
         path = Path(d)/"frost"
         compile_runner(path)
-        mode, records = replay(path, args.count, args.backend, args.pins)
+        mode, records = replay(path, args.count, args.backend, args.pins, args.flight)
         print(mode)
         for job, row in zip(JOBS, records):
             print(job, "".join(r.symbol for r in row))
             for r in row:
                 print(r.tick, r.ray, r.tag, r.symbol, f"{r.raw:02b}", receipt(r))
+                if args.flight:
+                    print("   broken 11 at", r.tick + 8, "rear" if r.ray % 2 == 0 else "front")
