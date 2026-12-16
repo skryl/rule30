@@ -1596,3 +1596,6 @@ import Rule30.CompassQueueFlareReelFullResult
 import Rule30.ForwardLoomBobbinLoad
 import Rule30.ForwardLoomBraidBell110DockBoard
 import Rule30.HiddenTileHollySixteenTenTagCycle
+import Rule30.WatchHeadCanalTwinNorDFA
+import Rule30.CompassQueueFlareReelSerialResult
+import Rule30.CompassBellApertureSevenSoundPortRivetOctaveSignal
