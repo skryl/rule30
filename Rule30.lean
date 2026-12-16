@@ -2383,6 +2383,8 @@ import Rule30.ForwardLoomB75DiagonalTrack
 import Rule30.DoubleRelayBobbinTrackNineFamily
 import Rule30.TrackEchoCopies
 import Rule30.TrackChimeCourierRetry
+import Rule30.BeatWakeAlarm
+import Rule30.CopperMinuetResult
 import Rule30.TrackChimeCourierOverlap
 import Rule30.ForwardLoomB75DiagonalStation
 import Rule30.WatchHeadCanalSoloLockResult
