@@ -1708,3 +1708,7 @@ import Rule30.HiddenTileHollyApexExample
 import Rule30.HiddenTileHollyApexClearResult
 import Rule30.ForwardLoomRetryStorm
 import Rule30.ForwardLoomBraidBell110EastTrain
+import Rule30.CompassSirenRepeatLaunch
+import Rule30.CompassBellApertureSevenSoundPortRivetRepriseWitness
+import Rule30.CompassQueueFlareResendSharpEdit
+import Rule30.WatchHeadCanalEncoreResult
