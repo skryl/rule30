@@ -33,7 +33,7 @@ private theorem short (h : Held x (seq i++ys) 20 (spec i).input) :
   have u := Stride.sound (halfBlock h).1 (pins i).2.2
   rw [(pins i).1] at u
   intro j l
-  rw [atStart,shift,u j l]
+  rw [atStart,DrumMirror.Rail.shift,u j l]
   congr 1
   omega
 

@@ -13,7 +13,7 @@ set_option Elab.async false
 theorem advance (x : Row) (k s : Nat) (h : 0<s) :
     station x (k+s)=stepBy (release (Tern.frame x k)) (s-1) := by
   funext i
-  rw [station,shift,stepBy,Recurrent.frame,release,shifted]
+  rw [station,DrumMirror.Rail.shift,stepBy,Recurrent.frame,release,shifted]
   unfold Tern.frame
   rw [← run_add,Recurrent.translate,← run_add]
   congr 1 <;> omega
@@ -34,8 +34,8 @@ theorem returned (p : Script) (x : Row) (s d : Nat) (hs : 0<s) (hd : 0<d)
   have neg : j<0 := by unfold j; omega
   have z := returns (1+d) (by omega) j neg
   have v := returns 1 (by decide) j neg
-  rw [station,shift,west,same 1] at z
-  rw [station,shift,west] at v
+  rw [station,DrumMirror.Rail.shift,west,same 1] at z
+  rw [station,DrumMirror.Rail.shift,west] at v
   rw [Ruler.frame,Ruler.frame,
     show i+↑(39*(s*(1+d))-17:Nat)=j-(7+18*↑(s*(1+d):Nat)) by unfold j; omega,
     show i+↑(57*(s*d):Nat)+↑(39*(s*1)-17:Nat)=j-(7+18*↑(s*1:Nat)) by unfold j; omega]
