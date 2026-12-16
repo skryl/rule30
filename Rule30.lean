@@ -1340,6 +1340,10 @@ import Rule30.MovingLinkRhythm
 import Rule30.CompassQueueFlareDispatchCode
 import Rule30.HiddenTileHolly
 import Rule30.WatchHeadCanalAnthemResult
+import Rule30.CanalClimbFinite
+import Rule30.CopperGuardCarrierAppend
+import Rule30.CouplerClimbSource
+import Rule30.QueueDialVoteResult
 import Rule30.ForwardLoomReelResult
 import Rule30.QuickStopLoopbackResult
 import Rule30.CompassBellApertureSevenSoundPortEscort
