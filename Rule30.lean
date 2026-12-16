@@ -2486,6 +2486,12 @@ import Rule30.PentaVeilSlot
 import Rule30.PentaMatchShared
 import Rule30.TrackChimeConeEdit
 import Rule30.TrackChimeConeResult
+import Rule30.MarchChoicePanel
+import Rule30.CopperPianoResult
+import Rule30.CouplerFreshResult
+import Rule30.MovingReelThreadPairAffine
+import Rule30.QueueDialQuintResult
+import Rule30.QueueVetoSurfTap
 import Rule30.PentaTideReceiver
 import Rule30.FlareTidepoolLate
 import Rule30.TrackChimeCrankTiming
