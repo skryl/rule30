@@ -11331,6 +11331,107 @@ audit_batch {
 #print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Bisect.dispatch
 #print axioms DoubleRelay.Bobbin.Track.Quiet.Anchor.Bisect.reroute
 }
+
+audit_batch {
+#print axioms TrackChime.Seven.Wheel.close
+#print axioms TrackChime.Seven.Wheel.Runs.symm
+#print axioms TrackChime.Seven.Wheel.Runs.forward
+#print axioms TrackChime.Seven.Wheel.Runs.exact
+#print axioms TrackChime.Seven.Wheel.exactSubset
+#print axioms TrackChime.Seven.Wheel.starts
+#print axioms TrackChime.Seven.Wheel.runAlarm
+#print axioms TrackChime.Seven.Wheel.replay
+#print axioms TrackChime.Seven.Wheel.compressed
+#print axioms TrackChime.Seven.Wheel.origin
+#print axioms TrackChime.Seven.Wheel.subset
+#print axioms TrackChime.Seven.Wheel.labeled
+#print axioms TrackChime.Seven.Wheel.whole
+#print axioms TrackChime.Seven.Wheel.strictly
+#print axioms TrackChime.Seven.Wheel.across
+#print axioms TrackChime.Seven.Wheel.inside
+#print axioms TrackChime.Seven.Wheel.copies
+#print axioms TrackChime.Seven.Wheel.observed
+#print axioms TrackChime.Seven.Wheel.possible
+#print axioms TrackChime.Seven.Wheel.reaches
+#print axioms TrackChime.Seven.Wheel.authentic
+#print axioms TrackChime.Seven.Wheel.delivered
+#print axioms TrackChime.Seven.Wheel.robust
+#print axioms TrackChime.Seven.Wheel.many
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.copy
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.physical
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.bit
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.period
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.lattice
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.position
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.within
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.moving
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.separation
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.separated
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.fixed
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.allPhases
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.phase
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.span
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.fresh
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.train
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.changed
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.toggled
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.Flex.positive
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.Flex.ordered
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.Flex.scale
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.Flex.phases
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.Flex.phase
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.Flex.selected
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.Flex.safe
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.East.Flex.ahead
+#print axioms DoubleRelay.Bobbin.Track.Solo.Drift.reveal
+#print axioms DoubleRelay.Bobbin.Track.Solo.Drift.loaded
+#print axioms DoubleRelay.Bobbin.Track.Solo.Drift.timing
+#print axioms DoubleRelay.Bobbin.Track.Solo.Drift.causal
+#print axioms DoubleRelay.Bobbin.Track.Solo.Drift.effect
+#print axioms DoubleRelay.Bobbin.Track.Solo.Drift.Fixed.intrinsic
+#print axioms DoubleRelay.Bobbin.Track.Solo.Drift.Fixed.machine
+#print axioms DoubleRelay.Bobbin.Track.Solo.Drift.Fixed.recurrent
+#print axioms DoubleRelay.Bobbin.Track.Solo.Drift.Fixed.train
+#print axioms DoubleRelay.Bobbin.Track.Solo.Drift.Fixed.transport
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.discrepancy
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.searching
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.found
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.only_two
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.causal
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.emitted
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.compact
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.fixed
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.Hold.bounded
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.Hold.delivered
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.Hold.fixed
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.used
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.inverted
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.head
+#print axioms DoubleRelay.Bobbin.Track.Retry.Rail.Seek.low
+#print axioms DoubleRelay.Bobbin.Track.Latch.Edge.Window.Run.cover
+#print axioms DoubleRelay.Bobbin.Track.Latch.Edge.Script.initial_window
+#print axioms DoubleRelay.Bobbin.Track.Latch.Edge.Script.late_window
+#print axioms DoubleRelay.Bobbin.Track.Latch.Edge.Script.erase
+#print axioms DoubleRelay.Bobbin.Track.Latch.Edge.Script.false_pair
+#print axioms DoubleRelay.Bobbin.Track.Latch.Edge.Script.all_phases
+#print axioms DoubleRelay.Bobbin.Track.Latch.Edge.Script.imitate
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Post.launched
+#print axioms DoubleRelay.Bobbin.Track.Post.toggle
+#print axioms DoubleRelay.Bobbin.Track.Post.contact
+#print axioms DoubleRelay.Bobbin.Track.Post.keep
+#print axioms DoubleRelay.Bobbin.Track.Post.Fast.selected
+#print axioms DoubleRelay.Bobbin.Track.Post.Landing.previous
+#print axioms DoubleRelay.Bobbin.Track.Post.Landing.detection
+#print axioms DoubleRelay.Bobbin.Track.Post.Landing.infinite
+#print axioms DoubleRelay.Bobbin.Track.Post.Landing.first
+#print axioms DoubleRelay.Bobbin.Track.Post.Landing.joined
+#print axioms DoubleRelay.Bobbin.Track.Post.Script.selected
+#print axioms DoubleRelay.Bobbin.Track.Post.Script.tests
+#print axioms DoubleRelay.Bobbin.Track.Post.Fast.exterior
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

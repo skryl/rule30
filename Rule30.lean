@@ -727,6 +727,12 @@ import Rule30.DoubleRelayBobbinTrackSevenWheelScript
 import Rule30.DoubleRelayBobbinTrackRetryRailDoubleAlarm
 import Rule30.DoubleRelayBobbinTrackLatchEdgeStripe
 import Rule30.DoubleRelayBobbinTrackQuietAnchorBisectResume
+import Rule30.DoubleRelayBobbinTrackSevenWheelFlex
+import Rule30.DoubleRelayBobbinTrackSoloDrift
+import Rule30.DoubleRelayBobbinTrackRetryRailSeekEdit
+import Rule30.DoubleRelayBobbinTrackRetryRailSeekHold
+import Rule30.DoubleRelayBobbinTrackLatchEdgeErase
+import Rule30.DoubleRelayBobbinTrackPostFast
 -- End noncyclic research
 
 import Rule30.Cascade
