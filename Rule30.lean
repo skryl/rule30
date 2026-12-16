@@ -473,6 +473,12 @@ import Rule30.TagRelayApexSeven
 import Rule30.DoubleRelayReelStationWireCount
 import Rule30.TagRelayApexStream
 import Rule30.TagRelayApexCross
+import Rule30.TagRelayApexBridgeCompile
+import Rule30.TagRelayApexFlip
+import Rule30.TagRelayApexDial
+import Rule30.TagRelayApexSelvedgeCode
+import Rule30.TagRelayApexSelvedgeStream
+import Rule30.TagRelayApexBeaconFinite
 -- End noncyclic research
 
 import Rule30.Cascade
