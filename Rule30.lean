@@ -384,6 +384,8 @@ import Rule30.CompassGrowthCounterRacePairTagNandResult
 import Rule30.TagRelayStockFixed
 import Rule30.DoubleRelayFreshHeads
 import Rule30.DoubleRelayDialSwitch
+import Rule30.CompassQueueFlareMillVeto
+import Rule30.CyclicScanCanalFIFO
 -- End noncyclic research
 
 import Rule30.Cascade

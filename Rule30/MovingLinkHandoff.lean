@@ -74,11 +74,11 @@ theorem damaged (h : Marked x d) : ¬Lower x (d+41) 2 := by
 private def landed (_ y : Nat) := y%2^72 == 0xa2f9ce94bb3b07397b
 
 set_option maxHeartbeats 2000000 in
-private theorem table : inspect landed 53 3 fuel=true := by decide +kernel
+private theorem handoffTable : inspect landed 53 3 fuel=true := by decide +kernel
 
 theorem renewed (h : Loaded x d 125 fuel) :
     trace x d 3 53 ∧ Marked (run x 53) (d+41) := by
-  obtain ⟨u,y,a,b⟩ := inspected table d
+  obtain ⟨u,y,a,b⟩ := inspected handoffTable d
   rw [landed,beq_iff_eq] at a
   have e (i : Nat) (l : i<72) :
       run x 53 (d+1+↑i)=(0xa2f9ce94bb3b07397b:Nat).testBit i := by

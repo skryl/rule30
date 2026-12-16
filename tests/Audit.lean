@@ -5754,6 +5754,45 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.after
 #print axioms Rotor.Front.Pair.Compass.DoubleTape.Pent.Relay.Admission.Fresh.Dial.replaced
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.finalPass
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.generated
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.returns
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.refreshed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.packet
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.produced
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.extent
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.one
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.ready
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.movingBit
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.reread
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.supply
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.Station.triple
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.heads
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.byStep
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.timed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.correct
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.threeDates
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.stations
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.witness
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.unbounded
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.veto
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Mill.causal
+#print axioms CyclicScan.Gate.halt
+#print axioms CyclicScan.Canal.group
+#print axioms CyclicScan.Canal.Room.protected
+#print axioms CyclicScan.Canal.handoff
+#print axioms CyclicScan.Canal.panel
+#print axioms CyclicScan.Canal.encoded
+#print axioms CyclicScan.Canal.correct
+#print axioms CyclicScan.Canal.exactDate
+#print axioms CyclicScan.Canal.intervention
+#print axioms CyclicScan.Canal.queue
+#print axioms CyclicScan.Canal.release
+#print axioms CyclicScan.Canal.active
+#print axioms CyclicScan.Canal.fifo
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
