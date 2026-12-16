@@ -2414,6 +2414,12 @@ import Rule30.TrackChimeOctetLink
 import Rule30.PentaCounterCost
 import Rule30.PentaVisits
 import Rule30.PentaCM
+import Rule30.QueueVetoRaceResult
+import Rule30.QueueDialDawnWarm
+import Rule30.CopperSoloResult
+import Rule30.MovingReelMarchPackClock
+import Rule30.CouplerFlutePins
+import Rule30.MarchToggleLossless
 import Rule30.TrackChimePulseDetect
 import Rule30.TrackChimeSprintLink
 import Rule30.WatchHeadCanalSoloRetryResult

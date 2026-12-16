@@ -1,0 +1,70 @@
+import Rule30.MarchToggleExterior
+
+/-!
+A finite list of instructions, including all its delays, can use
+one fixed pair of exteriors. The terminal phase compensates for
+the time and displacement of the whole list.
+-/
+namespace Rule30.MovingReel.March.Toggle
+open Rotor.Front.Pair.Compass.Queue.Flare (bit Base)
+open ForwardLoom.Braid (view)
+open Echo (Has route)
+open Cache (keep)
+open Duo (stored live)
+open Center.Reverse (word)
+
+def phase (p : Plan) (n : Nat) : Int := 252+39*↑(elapsed p n)-shift p n
+
+def ahead (p : Plan) (q : Int) : Nat → Row
+  | 0 => fun j=>bit (q+j)
+  | n+1 => install (p 0) (ahead (tail p) q n)
+
+def finite (p : Plan) (n : Nat) (a b : Bool) : Row := fun j=>
+  if j<0 then route [keep,keep] (ahead p (phase p n) n) j else Fifo.seed a b j
+
+variable (p : Plan) (n : Nat) (a b : Bool) {k : Nat}
+
+theorem finiteRun (l : k≤n) :
+    Echo.West (frame (finite p n a b) p k)
+      (ahead (skip p k) (phase p n) (n-k)) ∧
+    Has (frame (finite p n a b) p k) (live (value p a b k).1 (value p a b k).2) := by
+  induction k with
+  | zero =>
+    have w : Echo.West (finite p n a b) (route [keep,keep] (ahead p (phase p n) n)) :=
+      fun j g=>by rw [finite,if_pos g]
+    have e : word (finite p n a b) 0 24=Fifo.source a b := by
+      rw [Center.words_equal (y:=Fifo.seed a b) (b:=0)
+        (fun _ _=>by rw [finite,if_neg (by omega)])]
+      exact Fifo.initial a b
+    rw [show skip p 0=p by funext j;simp [skip]]
+    exact Duo.start w e
+  | succ k ih =>
+    have v := ih (by omega)
+    rw [show n-k=n-(k+1)+1 by omega,ahead] at v
+    rw [stepFrame,value,show skip p (k+1)=tail (skip p k) by funext j;simp [tail,skip,Nat.add_assoc]]
+    exact round v.1 v.2
+
+theorem finiteHeld (l : k<n) (i : Nat) (le : i≤(p k).delay) :
+    Has (station (frame (finite p n a b) p k) (12+2*i))
+      (stored (value p a b k).2 ((p k).op (value p a b k).1 (value p a b k).2)) := by
+  have v := finiteRun p n a b (show k≤n by omega)
+  rw [show n-k=n-(k+1)+1 by omega,ahead] at v
+  exact waiting v.1 v.2 le
+
+theorem boundary (j : Int) (l : j< -(shift p n:Int)-32*↑(elapsed p n)) :
+    finite p n a b j=bit (252+j) := by
+  have w := (finiteRun p n a b (Nat.le_refl n)).1
+  rw [Nat.sub_self,ahead] at w
+  have e : Base (run (finite p n a b) (elapsed p n)) (-(shift p n:Int)) (phase p n) := by
+    intro i g
+    have h := w (i- -(shift p n:Int)) (by omega)
+    rw [frame,view,show -(shift p n:Int)+(i- -(shift p n:Int))=i by omega] at h
+    exact h
+  rw [Rotor.Front.Pair.Compass.Queue.Flare.Back.past e j l]
+  congr 1;unfold phase;omega
+
+theorem east (j : Int) (h : 24≤j) : finite p n a b j=false := by
+  simp [finite,Fifo.seed,show ¬j<0 by omega,show ¬j<24 by omega,
+    show j≠11 by omega,show j≠12 by omega]
+
+end Rule30.MovingReel.March.Toggle
