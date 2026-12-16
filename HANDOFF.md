@@ -31,6 +31,25 @@ links the physical examples to their replays.
   trigger and reports on the empty command itself. [Ancestry](CANAL_ANCESTRY.md)
   forces a late first contact into the correct phase. [Veto](QUEUE_VETO.md)
   shows why the moving suffix alone can lose crucial launch history.
+* [Drift](COMPASS_QUEUE_FLARE_DRIFT.md) gives an unlimited number
+  of opportunities for a moving head to affect a single oscillator
+  at site 2. The head is at 597+286n on tick 286n. A diagnostic flip
+  there causes the first 00 at 1194+858n. Undo the difference one
+  tick later to restore the entire original live orbit. Find an
+  autonomous data-dependent source for the change. The four unedited
+  inputs initiate any signal before the tape empties.
+* [Dial Vote](QUEUE_DIAL_VOTE.md) supplies one real moving head to
+  [Poll](WATCH_HEAD_CANAL_POLL.md) for all eight inputs. Two pins
+  and a single opportunity are prepared. [Scan Hub](CYCLIC_SCAN_HUB.md)
+  passes a generated scan through a finite chain of gates to a
+  detector at −26, covering every tick from initialization.
+  [Split Line](WATCH_HEAD_CANAL_METER_THIRTEEN_SPLIT_LINE.md)
+  distinguishes two launch times after arbitrarily many stations.
+* [Climb Cut](CANAL_CLIMB_CUT.md) rules out the exact 123/16 schedule
+  indefinitely on a fixed periodic east. W patch cells and period p
+  require W+p ≥ 107n+82 for n rounds. The zero exterior needs exactly
+  107n+93 cells. See also the [separate restriction](MOVING_LINK_WINDOW.md)
+  on repair schedules averaging 51 through 56 ticks per link.
 * [Echo](CYCLIC_SCAN_ECHO.md) verifies arbitrarily many complete
   generated scans on one orbit when the depth is chosen in advance.
   The heads are distinct and later scans refresh a repeating tape.

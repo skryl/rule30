@@ -38,6 +38,14 @@ They occur exactly when the source eventually empties. This particular
 program has a decidable halt test. The transfer happens once, in a slot
 set by input length.
 
+**Can a moving head still reach the clock much later?** In
+[Drift](COMPASS_QUEUE_FLARE_DRIFT.md) the live tape regenerates
+`01` every 286 ticks. On any lap n, flipping its generated bit at
+site 597 + 286n makes site 2 report its first double zero at tick
+1,194 + 858n. This tests the channel with an outside intervention.
+The open problem is to make the running program choose that late
+change on its own.
+
 **How much can it reread?** [Echo](CYCLIC_SCAN_ECHO.md) scans entire
 generated tapes on one orbit. Choose any finite number of passes at
 startup. Each needs its own reader, and after the second tape the

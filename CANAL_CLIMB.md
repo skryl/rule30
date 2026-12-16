@@ -25,6 +25,10 @@ still carries information at most one site per tick. In particular
 the next three stations **cannot** receive a fresh decision from
 the preceding station in sixteen ticks.
 
+The [patch length proof](CANAL_CLIMB_CUT.md) gives the exact
+minimum on zeros and a lower bound for every periodic east.
+This schedule cannot run forever on a single such installation.
+
 ## Exact interface
 
 At tick zero leave the original row intact from site 107n+94 east.

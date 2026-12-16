@@ -1442,3 +1442,11 @@ import Rule30.ForwardLoomBraidRelayLoop
 import Rule30.ForwardLoomCycleLiveAlarm
 import Rule30.WatchHeadCanalMeterThirteenSplitResult
 import Rule30.ForwardLoomHarvestFamily
+import Rule30.CanalClimbTight
+import Rule30.WatchHeadCanalMeterThirteenSplitLineResult
+import Rule30.CompassBellApertureSevenSoundPortRivetReefSignal
+import Rule30.QuickStopCadenceDuetResult
+import Rule30.CompassQueueFlareDriftResult
+import Rule30.ForwardLoomParcelChain
+import Rule30.ForwardLoomBraidTrioExit
+import Rule30.HiddenTileHollyNinePass
