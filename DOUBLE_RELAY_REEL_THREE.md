@@ -1,5 +1,8 @@
 # Three adjacent Rule 110 cells regenerate every six ticks
 
+[Run the three-cell strip](https://rule30.computer/#circuits?demo=growth&mode=strip110&t=12) · [Flip a generated cell](https://rule30.computer/#circuits?demo=growth&mode=strip110&word=001%2FA&t=18)
+
+
 Start with three bits A,B,C. The elementary Rule 110 update on this
 strip with zero boundaries gives
 

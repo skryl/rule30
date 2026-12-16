@@ -1,5 +1,7 @@
 # Two full Rule 110 generations, read from the center outward
 
+[Read both generations](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957) · [Simulation checklist](https://rule30.computer/#proof?route=simulation)
+
 One Rule 30 orbit supplies **both updates at every integer site**.
 Pick an output position j. Sample a single Rule 30 site twice, seven
 ticks apart. Invert each bit. This gives the value at j after one

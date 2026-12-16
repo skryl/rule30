@@ -4,6 +4,7 @@
 **[Instructions](https://rule30.computer/#instructions)** ·
 **[Circuits](https://rule30.computer/#circuits)** ·
 **[Structures](https://rule30.computer/#structures)** ·
+**[Rule 110 simulations](https://rule30.computer/#circuits?category=simulation)** ·
 **[Universality](https://rule30.computer/#proof)** ·
 **[Whitepaper](https://rule30.computer/rule30-computer.pdf)**
 
@@ -15,6 +16,9 @@ bit per instruction. All 316 ticks run without outside input.
 **[Search the structure dictionary](https://rule30.computer/#structures)** or
 [read it here](guide/structures.md). Choose a function such as moving
 signals or storing data, then play the cells one tick at a time.
+Violet marks the watched columns, amber shows the inputs one tick
+earlier, and green shows the reading. Both Structures and Circuits
+let you search by name or function and hide the list to enlarge a run.
 Compare a [station](https://rule30.computer/#structures?term=station)
 with a [relay](https://rule30.computer/#structures?term=relay), or an
 [external reader](https://rule30.computer/#structures?term=external-reader)
@@ -30,18 +34,33 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
-**How much of Rule 110 can Rule 30 compute?** Two generations at
-every integer site. [Duplex](FORWARD_LOOM_BRAID_DUPLEX.md) reads
-the input once. [The two-sided encoding](FORWARD_LOOM_BRAID_DUPLEX_FOLD.md)
-copies raw neighborhoods in a fixed order. The circuit emits both
-answers at the same physical site seven ticks apart. The
-[direct scan](FORWARD_LOOM_BRAID_SCAN.md) emits one cell of the next
-generation every 15 ticks. The [two-sided scan](FORWARD_LOOM_BRAID_SCAN_FOLD.md)
-covers every integer position on one orbit by copying original triples
-in order from the middle out. [Atlas](FORWARD_LOOM_ATLAS.md) brings
-any finite interval of answers together at a common tick, with very
-large gaps. These are fixed-depth calculations. A universal simulation
-would have to keep using the new rows to produce further rows on its own.
+**Can Rule 30 simulate Rule 110?** [Choose a simulation](https://rule30.computer/#circuits?category=simulation)
+or [see the proof checklist](https://rule30.computer/#proof?route=simulation).
+Three results show how much of that route works.
+
+- **Two whole rows.** [Watch both updates](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957)
+  fill in from the center out. [Duplex](FORWARD_LOOM_BRAID_DUPLEX.md)
+  reads the input once. A [two-sided variant](FORWARD_LOOM_BRAID_DUPLEX_FOLD.md)
+  copies original neighborhoods. Every position has two physical
+  readings seven ticks apart. The display collects them over time.
+  [Atlas](FORWARD_LOOM_ATLAS.md) aligns any finite interval at one
+  tick, with very large gaps.
+- **Any depth chosen before startup.** [Carousel](FORWARD_LOOM_CAROUSEL.md)
+  uses three generated values to compute the next answer. It takes
+  copies of the original input and a depth-dependent program.
+  The [finite construction](Rule30/ForwardLoomCarouselFinite.lean)
+  works between zero backgrounds.
+- **Feedback for unlimited time.** [A gate](FORWARD_LOOM_BRAID_CHAIN110.md)
+  can reuse its result as its next left input, with the other two
+  supplied by a tape. A [two-cell strip](DOUBLE_RELAY_REEL.md)
+  repeats both updates indefinitely with fixed neighbors. The
+  [three-cell strip](https://rule30.computer/#circuits?demo=growth&mode=strip110&t=12)
+  regenerates all three answers every six ticks. [Flip a generated
+  cell](https://rule30.computer/#circuits?demo=growth&mode=strip110&word=001%2FA&t=18)
+  to change the phase of every later middle bit.
+
+The open step is one initialization that keeps updating a growing
+region for as long as needed and exposes the halt event locally.
 
 **A queue can now stop a clock during execution.** For the program
 `(11, 00)`, [Scan → Meter](CYCLIC_SCAN_CANAL.md) works on every finite
@@ -820,7 +839,7 @@ The guides below follow the same order.
 | [IV. Timing and arithmetic](guide/timing.md) | Use delays to count, test for zero and compare two lengths. | [49](https://rule30.computer/rule30-computer.pdf#page=49) |
 | [V. Growing storage](guide/storage.md) | Recover old records after a reset and watch a growing word trigger a stop signal. | [75](https://rule30.computer/rule30-computer.pdf#page=75) |
 | [VI. Scans and transformations](guide/scans.md) | Add numbers of any width and follow cyclic tag programs. | [113](https://rule30.computer/rule30-computer.pdf#page=113) |
-| [VII. Paths to universality](guide/universality.md) | Compare five approaches and the proof each still needs. | [176](https://rule30.computer/rule30-computer.pdf#page=176) |
+| [VII. Paths to universality](guide/universality.md) | Compare six approaches and the proof each still needs. | [176](https://rule30.computer/rule30-computer.pdf#page=176) |
 
 <a name="what-is-proved"></a>
 

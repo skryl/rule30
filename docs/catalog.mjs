@@ -1,3 +1,4 @@
+import {finder,bindList,normalize,words,includes,asText} from "./finder.mjs";
 import {counterModes} from "./two-counter-engine.mjs";
 import {growthRevision} from "./growth-notes.mjs";
 import {icon} from "./player.mjs";
@@ -34,7 +35,7 @@ export function circuitSections(experiments){
     ["Programs",modesOf("programs",programs)],
   ];
 }
-export function catalog(main,experiments){
+export function catalog(main,experiments,choose,selected,params){
   const sections=circuitSections(experiments);
   const extra=[
     ["Growing memory",[
@@ -51,47 +52,125 @@ export function catalog(main,experiments){
       ["TRANSIT_ENTROPY","Measure physical coverage"],["DUET_CLOCK","Four-state word compiler"],
       ["WATCH_DUET","Repeating two-bit programs"]]]
   ];
-  const count=sections.reduce((n,[,items])=>n+items.length,0);
-  const directory=document.createElement("section");
-  directory.className="card catalog";
-  directory.id="circuit-index";
-  directory.innerHTML=`<div class="row spread"><h2>All circuits</h2>
-    <input type="search" placeholder="Filter ${count} examples" aria-label="Filter circuits"></div>
-    <p hidden role="status">No matching examples. Try “gate” or “memory”.</p>
-    <div class="circuit-index">${sections.map(([label,items])=>`<div>
-    <h3>${label}</h3>${items.map(([href,title,info])=>
-      `<a href="${href}"${info?' title="'+info+'"':""}>${title}</a>`).join("")}</div>`).join("")}</div>`;
   const sources=document.createElement("details");
   sources.className="extra-sources";
   sources.innerHTML=`<summary>More feedback experiments and proofs on GitHub</summary>
     <div class="circuit-index">${extra.map(([label,items])=>`<div>
       <h3>${label}</h3>${items.map(([id,title])=>
         `<a title="Feedback research" href="https://github.com/skryl/rule30/blob/${growthRevision}/${id}.md">${title} ↗</a>`).join("")}</div>`).join("")}</div>`;
-  directory.append(sources);
-  main.append(directory);
-  const field=directory.querySelector("input");
-  const search=()=>{
-    const q=field.value.trim().toLowerCase();
-    let any=false;
-    for(const group of directory.querySelectorAll(".circuit-index>div")){
-      const prefix=group.querySelector("h3").textContent;
-      let matches=false;
-      for(const a of group.querySelectorAll("a")){
-        a.hidden=![prefix,a.textContent,a.title].join(" ").toLowerCase().includes(q);
-        matches||=!a.hidden;
-      }
-      group.hidden=!matches;any||=matches;
+  const circuits=sections.flatMap(([group,items])=>items.map(([href,title,info])=>{
+    const args=new URLSearchParams(href.split("?")[1]),demo=args.get("demo");
+    const topic=category(group,demo),name=normalize(title);
+    const text=normalize([title,info,group,topics[topic],demo,args.get("mode"),args.get("machine"),
+      topic==="simulation"?"rule110 cellular automaton generation":"",demo==="queue"?"nand fifo":""].join(" "));
+    return {href,group,title,info,topic,text,name,demo,args};
+  }));
+  const browser=document.createElement("section");
+  browser.className="structure-lab circuit-browser";
+  browser.setAttribute("aria-label","Circuit browser");
+  browser.innerHTML=`${finder("circuit",topics,["Rule 110","NAND","Queue","Halt"])}
+    <div class="structure-work circuit-work">
+      <aside class="structure-list catalog" id="circuit-list" aria-label="Matching circuits">
+        <div class="row spread"><h3 id="circuit-count" role="status"></h3>
+          <button class="minor" id="circuit-sort">Sort A–Z</button></div>
+        <div id="circuit-items"></div>
+      </aside>
+      <div class="circuit-host" id="circuit-preview"></div>
+    </div>`;
+  const get=sel=>browser.querySelector(sel),intro=main.querySelector(".intro");
+  const host=get(".circuit-host"),field=get("#circuit-search"),list=get("#circuit-items");
+  get("#circuit-list").prepend(choose);
+  // Keep the existing player (including any seek or edit) and resize its canvas in place.
+  host.append(...Array.from(main.children).filter(node=>node!==intro));
+  browser.append(sources);
+  intro.after(browser);
+  bindList(browser,"circuit");
+  const carry=pending?.href===location.hash?pending:null;
+  pending=null;
+  const chosen=params.get("category");
+  const simulation=selected==="growth"&&newGroups.Simulation.includes(params.get("mode"));
+  let topic=carry?.topic??(Object.hasOwn(topics,chosen)?chosen:simulation?"simulation":"");
+  let alpha=carry?.alpha??false;
+  field.value=carry?.query??params.get("q")??"";
+  const sort=get("#circuit-sort");
+  let visible=[];
+  function current(){
+    const mode=host.querySelector("#c-mode,#moving-mode,#count-mode,#weighted-mode")?.value
+      ??host.querySelector('[data-wake-mode][aria-pressed="true"]')?.dataset.wakeMode;
+    const values={mode,n:host.querySelector("#size")?.value,machine:host.querySelector("#packet-machine")?.value};
+    const family=circuits.filter(c=>c.demo===selected&&Object.entries(values).every(([k,v])=>!c.args.has(k)||c.args.get(k)===v));
+    return family.find(c=>c.args.size>2&&Array.from(c.args).every(([k,v])=>params.get(k)===v))??family[0];
+  }
+  function mark(reveal){
+    const active=current();
+    list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    const link=list.children[visible.indexOf(active)];
+    if(!link)return;
+    link.setAttribute("aria-current","true");
+    if(reveal){
+      const top=link.offsetTop;
+      if(top<list.scrollTop||top+link.offsetHeight>list.scrollTop+list.clientHeight)
+        list.scrollTop=top-list.clientHeight*.3;
     }
-    directory.querySelector("p").hidden=any;
-    sources.hidden=!sources.querySelector(".circuit-index>div:not([hidden])");
-    if(q)sources.open=!sources.hidden;
+  }
+  function render(initial=false){
+    const keys=words(field.value),q=normalize(field.value);
+    const rank=c=>!q?0:c.name===q?0:c.name.startsWith(q)?1:includes(c.name,keys)?2:3;
+    visible=circuits.filter(c=>(!topic||c.topic===topic)&&includes(c.text,keys));
+    visible.sort(alpha?(a,b)=>a.title.localeCompare(b.title,"en"):(a,b)=>rank(a)-rank(b));
+    browser.querySelectorAll("[data-topic]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.topic===topic)));
+    get("#circuit-count").textContent=visible.length+(visible.length===1?" circuit":" circuits");
+    sort.textContent=alpha?"Sort by purpose":"Sort A–Z";
+    list.innerHTML=visible.length?visible.map(c=>`<a data-circuit href="${asText(c.href)}" aria-controls="circuit-preview"${c.info?' title="'+asText(c.info)+'"':""}>
+      <span>${asText(c.title)}<small>${asText(c.group)}</small></span>${icon("arrow",15)}</a>`).join(""):
+      '<div class="circuit-empty"><p>No matching circuits</p><button class="outline" id="circuit-clear">Show all circuits</button></div>';
+    list.scrollTop=initial&&carry?carry.scroll:0;
+    mark(initial&&!carry);
+    for(const group of sources.querySelectorAll(".circuit-index>div")){
+      const prefix=group.querySelector("h3").textContent;
+      for(const a of group.querySelectorAll("a"))
+        a.hidden=!includes(normalize([prefix,a.textContent,a.title].join(" ")),keys);
+      group.hidden=!group.querySelector("a:not([hidden])");
+    }
+    sources.hidden=!!topic||!sources.querySelector(".circuit-index>div:not([hidden])");
+    sources.open=!!q&&!sources.hidden;
+  }
+  function find(query){
+    topic="";field.value=query;render();field.focus({preventScroll:true});
+  }
+  list.onclick=e=>{
+    if(e.target.closest("#circuit-clear"))return find("");
+    const a=e.target.closest("a");
+    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    pending={href:a.hash,topic,query:field.value,alpha,scroll:list.scrollTop};
+    if(location.hash===a.hash){pending=null;e.preventDefault();host.scrollIntoView({block:"start"});}
   };
-  field.oninput=search;
-  const jump=document.createElement("button");
-  jump.type="button";
-  jump.className="solid index-jump";
-  jump.innerHTML=`${icon("grid",17)}All circuits <span>${count}</span>`;
-  jump.setAttribute("aria-controls",directory.id);
-  jump.onclick=()=>{directory.scrollIntoView({block:"start"});field.focus({preventScroll:true});};
-  return jump;
+  field.oninput=()=>render();
+  field.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)list.querySelector("a")?.click();};
+  browser.querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>{topic=b.dataset.topic;render();});
+  browser.querySelectorAll("[data-find]").forEach(b=>b.onclick=()=>find(b.dataset.find));
+  sort.onclick=()=>{alpha=!alpha;render();mark(true);};
+  host.addEventListener("change",()=>mark(true));
+  host.addEventListener("click",e=>{if(e.target.closest("[data-wake-mode]"))mark(true);});
+  get("#circuit-toggle").addEventListener("click",()=>mark(true));
+  render(true);
+  if(carry&&innerWidth<750)host.scrollIntoView({block:"start"});
+}
+
+// Only a click from this list carries its filters across a change of circuit.
+// Direct links open at their own example.
+let pending=null;
+const topics={
+  simulation:"Simulation",logic:"Logic",queue:"Queues",memory:"Memory",
+  timing:"Clocks",signal:"Signals",program:"Programs",counter:"Counters"
+};
+function category(group,demo){
+  if(group==="Simulation")return "simulation";
+  if(demo==="queue"||/queue|generated heads|cyclic tag|generated letters|generated inputs/i.test(group))return "queue";
+  if(/counter|counting|subtraction/i.test(group))return "counter";
+  if(/clock|oscillator|timing|countdown/i.test(group))return "timing";
+  if(demo==="ping"||/signal|packet|alarm|halt|moving target|routing|detection/i.test(group))return "signal";
+  if(/program|scanner|decision/i.test(group))return "program";
+  if(/logic|gate|comparison|nor circuits/i.test(group)&&demo!=="wake")return "logic";
+  return "memory";
 }

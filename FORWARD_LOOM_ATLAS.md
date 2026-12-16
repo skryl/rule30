@@ -1,5 +1,7 @@
 # Atlas returns a whole finite Rule 110 interval on one row
 
+[See two answers together](https://rule30.computer/#circuits?demo=growth&mode=atlas110&t=26) · [Simulation checklist](https://rule30.computer/#proof?route=simulation)
+
 `ForwardLoom.Atlas.lift` gives every cell of one arbitrary finite interval
 of a Rule 110 update **simultaneously** on a Rule 30 row. The output cells
 are far apart. For any interval of length n+1 the entire row of answers

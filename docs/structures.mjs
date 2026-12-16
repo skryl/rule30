@@ -1,3 +1,4 @@
+import {finder,bindList,normalize,words,includes,asText} from "./finder.mjs";
 import {icon} from "./player.mjs";
 import {terms,topics} from "./structure-terms.mjs";
 import {studies} from "./structure-studies.mjs";
@@ -6,10 +7,6 @@ import {circuitSections} from "./catalog.mjs";
 import {experiments} from "./research.mjs";
 
 const source=file=>"https://github.com/skryl/rule30/blob/main/"+file+".md";
-const normalize=s=>s.toLowerCase().replace(/[^a-z0-9ε]+/g," ").trim();
-const words=s=>normalize(s).split(" ").filter(w=>!["a","an","the","at","to","of"].includes(w));
-const includes=(text,keys)=>keys.every(k=>text.includes(k)||k.length>3&&k.endsWith("s")&&text.includes(k.slice(0,-1)));
-const asText=txt=>String(txt).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const byId=new Map(terms.map(t=>[t.id,t]));
 const corpus=terms.map(item=>{
   const {name,meaning,watch,aliases,topic,scene,sites,file}=item;
@@ -35,10 +32,16 @@ function paint(canvas,s,term,tick){
   const xs=split?[...Array.from({length:18},(_,i)=>i),-1,-1,-1,...Array.from({length:18},(_,i)=>width-18+i)]:
     Array.from({length:width},(_,i)=>i);
   const margin=String(last).length*7+14;
-  const dx=(W-margin-13)/xs.length,dy=(H-37)/rows.length,y0=22;
-  const x=i=>margin+i*dx,y=j=>y0+j*dy;
+  const dx=(W-margin-13)/xs.length,y0=27,here=tick-first;
+  // Give the current row and its three-cell neighborhoods enough height
+  // to follow even in a long relay. Every other tick still has a row.
+  const count=here?2:1,extra=Math.max(0,13-(H-42)/rows.length);
+  const dy=(H-42-count*extra)/rows.length;
+  const x=i=>margin+i*dx;
+  const y=j=>y0+j*dy+extra*(Number(j>here)+Number(here>0&&j>=here));
   const probes=new Set(term.sites);
-  const inset=Math.min(1.15,dx*.12,dy*.14);
+  const inputs=new Set(term.sites.flatMap(site=>[site-1,site,site+1]));
+  const inset=Math.min(1.05,dx*.1,dy*.13);
   const format=v=>String(v).replace("-","−");
   ctx.font='11px Plex,monospace';
   ctx.fillStyle="#91a4b5";ctx.textAlign="left";
@@ -47,47 +50,64 @@ function paint(canvas,s,term,tick){
   ctx.fillText(format(left+width-1),W-13,14);
   ctx.textAlign="center";ctx.fillText("Site →",(W+margin)/2,14);
   if(split){
-    ctx.fillStyle="#293742";ctx.fillRect(x(18),y0,dx*3,rows.length*dy);
-    ctx.fillStyle="#cbd7de";ctx.fillText("⋯",x(19.5),y0+rows.length*dy/2);
+    ctx.fillStyle="#293742";ctx.fillRect(x(18),y0,dx*3,rows.length*dy+count*extra);
+    ctx.fillStyle="#cbd7de";ctx.fillText("⋯",x(19.5),y(Math.floor(rows.length/2)));
+  }
+  // Point at each run of consecutive watched sites. The pointer and
+  // boundary lines are visible even if every bit in the run is zero.
+  for(let i=0;i<xs.length;i++){
+    if(xs[i]<0||!probes.has(left+xs[i]))continue;
+    const a=i;
+    while(xs[i+1]>=0&&probes.has(left+xs[i+1]))i++;
+    const center=(x(a)+x(i+1))/2;
+    ctx.fillStyle="#cfacff";ctx.beginPath();
+    ctx.moveTo(center-5,y0-9);ctx.lineTo(center+5,y0-9);ctx.lineTo(center,y0-2);ctx.fill();
+    ctx.fillStyle="#956ecc";
+    for(const edge of [x(a),x(i+1)])ctx.fillRect(edge-.7,y0,1.4,y(rows.length)-y0);
   }
   for(let j=0;j<rows.length;j++){
-    const now=j+first===tick;
-    ctx.globalAlpha=j+first>tick ? .22 : 1;
+    const now=j===here,height=y(j+1)-y(j);
     for(let i=0;i<xs.length;i++){
       if(xs[i]<0)continue;
-      const focus=probes.has(left+xs[i]),high=rows[j][xs[i]]==="1";
-      ctx.fillStyle=focus?(high?"#b4fb76":"#295931"):now?(high?"#c8fcf5":"#24474b"):(high?"#75bdc8":"#14212b");
-      ctx.fillRect(x(i)+inset,y(j)+inset,dx-2*inset,dy-2*inset);
+      const site=left+xs[i],watch=probes.has(site),high=rows[j][xs[i]]==="1";
+      const read=now&&watch,parent=j===here-1&&inputs.has(site);
+      ctx.globalAlpha=j>here?(watch ? .54 : .21):1;
+      ctx.fillStyle=read?(high?"#baff77":"#28562a"):
+        parent?(high?"#ffca68":"#714520"):
+        watch?(high?"#c5a3ff":"#4c366c"):
+        now?(high?"#a5e6ed":"#21414b"):(high?"#5995a5":"#14212b");
+      ctx.fillRect(x(i)+inset,y(j)+inset,dx-2*inset,height-2*inset);
+      if(read||parent){
+        ctx.strokeStyle=read?"#beff84":"#ffd189";
+        ctx.lineWidth=1;
+        ctx.strokeRect(x(i)+.5,y(j)+.5,dx-1,height-1);
+        if(dx>=9&&height>=12){
+          ctx.fillStyle=high?"#081015":"#ffffff";
+          ctx.fillText(high?"1":"0",x(i+.5),y(j)+height/2+3.8);
+        }
+      }
     }
   }
   ctx.globalAlpha=1;
   ctx.strokeStyle="#b1f667";ctx.lineWidth=1.2;
-  ctx.strokeRect(margin-1,y(tick-first)-.3,W-12-margin,dy+.6);
+  ctx.strokeRect(margin-1,y(here),W-12-margin,y(here+1)-y(here));
   ctx.fillStyle="#b1f667";ctx.textAlign="right";
-  ctx.fillText(String(tick),margin-7,y(tick-first+.5)+4);
+  ctx.fillText(String(tick),margin-7,(y(here)+y(here+1))/2+4);
   ctx.fillStyle="#91a4b5";
-  if((tick-first)*dy>15)ctx.fillText(String(first),margin-7,y0+10);
-  if((last-tick)*dy>15)ctx.fillText(String(last),margin-7,y(rows.length)-1);
+  if(y(here)-y0>13)ctx.fillText(String(first),margin-7,y0+10);
+  if(y(rows.length)-y(here+1)>13)ctx.fillText(String(last),margin-7,y(rows.length)-1);
   ctx.textAlign="left";ctx.fillText("t ↓",5,14);
   canvas.setAttribute("aria-label","Rule 30 from tick "+first+" through "+last+
-    ". Tick "+tick+", sites "+term.sites.join(", ")+" read "+s.bits(tick)+".");
+    ". Watched sites "+term.sites.join(", ")+" read "+s.bits(tick)+" at tick "+tick+".");
 }
 
 function layout(intro,shareButton){
   const action=(k,name,svg,style="icon")=>`<button class="${style}" data-move="${k}" aria-label="${name}" title="${name}">${icon(svg,18)}</button>`;
   return intro("Structures","Find a part of the computer, watch its cells change, then open the full circuit.",shareButton)+
   `<section class="structure-lab" aria-label="Structure dictionary">
-    <div class="structure-search">
-      <label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-      <input type="search" id="structure-search" aria-label="Search structures" placeholder="Search by name or function…" autocomplete="off"></label>
-      <span class="minor">Try</span>${["Station","Relay","Fixed head","Halt"].map(q=>`<button data-find="${q}">${q}</button>`).join("")}
-    </div>
-    <div class="structure-filter" role="group" aria-label="What does it do?">
-      <button data-topic="">All</button>
-      ${Object.entries(topics).map(([id,name])=>`<button data-topic="${id}">${name}</button>`).join("")}
-    </div>
+    ${finder("structure",topics,["Station","Relay","Fixed head","Halt"])}
     <div class="structure-work">
-      <section class="bench structure-list" aria-label="Matching entries">
+      <section id="structure-list" class="bench structure-list" aria-label="Matching entries">
         <div class="row spread"><h3 id="structure-count" role="status"></h3>
           <button class="minor" id="structure-sort">Sort A–Z</button>
         </div>
@@ -100,7 +120,10 @@ function layout(intro,shareButton){
           <p id="structure-meaning"></p>
         </div>
         <div class="structure-vis">
-          <canvas id="structure-grid" role="img"></canvas>
+          <div class="structure-key" id="structure-key">
+            <span>Watched sites</span><span id="structure-input-key">Inputs one tick back</span><span>Read now</span>
+          </div>
+          <canvas id="structure-grid" role="img" aria-describedby="structure-key"></canvas>
           <div class="structure-read"><span id="structure-probes"></span><b id="structure-bits"></b></div>
         </div>
         <div class="structure-transport">
@@ -157,6 +180,7 @@ function references(root,list,label,render){
 
 export function structureBrowser({main,model,params,share,intro,shareButton}){
   main.innerHTML=layout(intro,shareButton);
+  bindList(main,"structure");
   const get=sel=>main.querySelector(sel);
   const field=get("#structure-search"),list=get("#structure-items"),grid=get("#structure-grid"),
     scrub=get("#structure-scrub"),play=get('[data-move="play"]'),preview=get("#structure-preview");
@@ -177,6 +201,7 @@ export function structureBrowser({main,model,params,share,intro,shareButton}){
   const draw=()=>{
     if(!frame)return;
     paint(grid,frame,active,tick);
+    get("#structure-input-key").hidden=tick===frame.first;
     get("#structure-tick").textContent="Tick "+tick;
     get("#structure-bits").textContent=frame.bits(tick);
     scrub.value=tick;

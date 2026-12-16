@@ -1,3 +1,4 @@
+import {scanMonitor} from "./rule110.mjs";
 import {rounds} from "./round-view.mjs";
 import {livePanel,updateLive} from "./monitor-notes.mjs";
 import {growth} from "./growth-engine.mjs";
@@ -33,6 +34,7 @@ export const groups={
 };
 export const newGroups={
   "Stationary oscillators":["qbinary","qfour","qtrigger","qfree","qchord","qport","qflag","qreturn","reel","loopback","triplet","fourtag","station4","taglink","poll","rivet","scanmeter","thirteen","meter","recall85","plane","vote","cadence","exchange","repetition","pairfeed","forge","tripwire","wheel","holly","qduo","qneedle","qpocket","qstop"],
+  "Simulation":["scan110","fold110","atlas110","twice110","fold2","strip110"],
   "Generated inputs and repeated tests":["qmatch","qislands","qspruce"],
   "External reading and physical alarms":["qreader","qalias","qpanel","qcut","qgrove"],
   "Queue and Bell signals":["qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut"],
@@ -101,6 +103,7 @@ function layout(options){
           <div class="row c-read"><b id="c-value" class="mono"></b><strong id="c-action"></strong></div>
           <div class="row spread"><span class="minor" id="c-site"></span><span class="minor" id="c-width"></span></div>
           <div id="c-bits" role="img"></div>
+          <button id="c-rows" aria-controls="c-live" hidden></button>
         </div>
         <div>
           <div class="row spread"><h3 id="c-number"></h3><span class="minor" id="c-wait"></span></div>
@@ -221,6 +224,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $(".intro h1").textContent=describe[m][0];
     $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
+    $("#c-rows").hidden=!s.ruleScan&&!s.ruleStrip;
     $("#c-state-label").hidden=!state;
     $("#c-state-label span").textContent=extended?({tagqueue:"Program",tide:"Remote bit",threegate:"Remote bit",equity:"Command",renew:"First +1",balances:"Flip site",deck:"Address",listen:"Initial Z",writeback:"Flip site",duplex:"Direction",fourkey:"DBAC",rayread:"Visit",recall:"AB",quadops:"Flag",vault:"H",speednand:"Bit",journey:"Bit",lasting:"Bit",dfa:"Start",duetgates:"Start",duetloop:"Start",duetwatch:"Start",gatepair:"ABC",writegate:"AB",rate:"AB",rhythm:"AB",stagger:"ABC",port:"Switch",borrow:"Borrow",addressed:"A",far:"AB",quarter:"AB",marked:"AB",outpost:"VUW",remotegate:"VU",returnline:"V",counted:"Route",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
     const total=extended?options[m][3]:m==="four"?4:2;
@@ -259,7 +263,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
       "Click a checkpoint to see its physical register. Purple marks the register and green marks the cells used for the value.";
     $("#c-live").hidden=!s.renew&&!s.listener&&!s.passes&&!rounds.has(s.mode)&&!s.quad&&!s.duet&&!s.writing&&!s.scanner&&!s.minus&&!s.meeting&&!s.digits&&!s.route&&!s.counts&&!s.flow&&!s.bank&&!s.samples&&!["sensor","schedule","adder"].includes(s.mode);
     $("#c-live").innerHTML=$("#c-live").hidden?"":livePanel(s);
-    $(".bench",main).classList.toggle("long-input",["qbinary","qfour","qtrigger","qfree","qchord","qport","qflag","qreturn","reel","loopback","triplet","fourtag","station4","taglink","poll","rivet","scanmeter","thirteen","meter","recall85","plane","vote","cadence","exchange","repetition","pairfeed","forge","tripwire","wheel","holly","qduo","qneedle","qpocket","qstop","qmatch","qislands","qspruce","qreader","qalias","qpanel","qcut","qgrove","qduet","qmast","qrunway","qendless","qcanopy","qrestore","qfork","racorn","bwell","bchain2","rpair","qgrow","qlane","qretry","qseed","qspan","qfront","rdrum","rlive","btwist","btorch","qecho","qdock","qbeat","qgap","bocto","bquint","rrail","qcompare","qsplit","qpace","qdirect","qchild","qsync","qsum","qthree","bglimpse","bselect","bpair","balances","deck","glider","seam","mxprogram","ribbon","quadops","dfa","duetgates","duetloop","write","scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
+    $(".bench",main).classList.toggle("long-input",["scan110","fold110","atlas110","twice110","fold2","qbinary","qfour","qtrigger","qfree","qchord","qport","qflag","qreturn","reel","loopback","triplet","fourtag","station4","taglink","poll","rivet","scanmeter","thirteen","meter","recall85","plane","vote","cadence","exchange","repetition","pairfeed","forge","tripwire","wheel","holly","qduo","qneedle","qpocket","qstop","qmatch","qislands","qspruce","qreader","qalias","qpanel","qcut","qgrove","qduet","qmast","qrunway","qendless","qcanopy","qrestore","qfork","racorn","bwell","bchain2","rpair","qgrow","qlane","qretry","qseed","qspan","qfront","rdrum","rlive","btwist","btorch","qecho","qdock","qbeat","qgap","bocto","bquint","rrail","qcompare","qsplit","qpace","qdirect","qchild","qsync","qsum","qthree","bglimpse","bselect","bpair","balances","deck","glider","seam","mxprogram","ribbon","quadops","dfa","duetgates","duetloop","write","scanner","scanraw","fourpass","twopass","eqcounter","port","borrow","switch","transit","travelpair","sensor","echo","live","tasks","quick","twin","mini","target","supply"].includes(s.mode));
     $("#c-scans").hidden=!s.scans;
     $(".clock-tape",main).hidden=!!s.scans||!!s.passes;
     $("#c-events").innerHTML=s.events.map((e,i)=>`<button data-ct="${e.tick}" aria-label="${e.label}, tick ${e.tick}"><b>${e.id}</b><span></span></button>`).join("");
@@ -273,6 +277,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     if(s.scans)$("#c-scans").innerHTML=scanRows(s.scans,t);
     if(last===e)return;
     last=e;
+    if(s.ruleScan||s.ruleStrip)$("#c-rows").innerHTML=scanMonitor(s,t);
     $("#c-role").textContent=e.role;
     $("#c-inspect").textContent="Tick "+e.tick+" ↗";
     $("#c-value").textContent=e.value;
@@ -378,6 +383,12 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     const {tick,site,taps}=last;
     player.seek(tick);
     player.inspect(tick,site+(taps[0]??0));
+  };
+  $("#c-rows").onclick=()=>{
+    player.pause();
+    const panel=$("#c-live");
+    panel.scrollIntoView({block:"center"});
+    (panel.querySelector('.rs-bits .now,[data-strip-row][aria-current="step"]')??panel.querySelector(".rs-bits button"))?.focus({preventScroll:true});
   };
   $("#c-follow").onclick=()=>{
     const s=player.sim;

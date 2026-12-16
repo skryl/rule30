@@ -11,6 +11,8 @@ const items=new Map(terms.map(t=>[t.id,t]));
 assert.equal(items.size,terms.length);
 assert.deepEqual(new Set(terms.map(t=>t.topic)),new Set(Object.keys(topics)));
 const expected={
+  "rule-110-window":"100","rule-110-emission":"1","center-out-scan":"1",
+  "active-low-output":"0","paired-generations":"0","simultaneous-answers":"10",
   "returning-tag-head":"0","head-contact":"0","tail-admission":"0","reread-after-four-turns":"1",
   "tag-clock":"0","rivet-comparison":"00","extra-lap":"1","bare-clock-vote":"000",
   "priority-veto":"010","generated-relay":"1101101101010000","rivet-alarm":"000",

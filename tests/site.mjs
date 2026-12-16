@@ -19,7 +19,7 @@ import {roadmap} from "../docs/proof-view.mjs";
 // Each result has one home in the index and a line in a specific revision.
 // Keep the proof inventory separate from counts of runnable circuits.
 {
-  const ids=["tags","counters","memory","words","arithmetic","misc"];
+  const ids=["tags","simulation","counters","memory","words","arithmetic","misc"];
   assert.deepEqual(approaches.map(route=>route.id),ids);
   assert.match(proofRevision,/^[a-f0-9]{40}$/);
   const titles=new Set(),sources=new Set();
@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,818);
+  assert.equal(titles.size,835);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -576,6 +576,46 @@ function replayStorage(params) {
   const {mode,word,state,seed,flip,edit}=sim;
   memories.push({mode,word,state,seed,flip,edit,samples:sim.events.map(e=>[e.tick,e.site,e.raw]).concat(sim.minus?.records??[]).sort((a,b)=>a[0]-b[0])});
   return sim;
+}
+{
+  const input="1001110100110101",expected="1011011101111111",next="1111110111000001";
+  const result=a=>a.map(v=>v.value).join("");
+  for(let k=0;k<8;k++){
+    const word=k.toString(2).padStart(3,"0"),run=replayStorage({mode:"strip110",word});
+    let v=word;
+    for(const [i,e] of run.events.entries()){
+      assert.deepEqual([e.tick,e.site,e.value],[6*i,-4*i,v]);
+      v=[0,1,2].map(j=>String((110>>parseInt(("0"+v+"0").slice(j,j+3),2))&1)).join("");
+    }
+  }
+  for(const word of ["001/A","001/B"]){
+    const s=replayStorage({mode:"strip110",word});
+    assert.deepEqual(s.events.slice(0,5).map(e=>e.value),["001","011","111","111","101"]);
+  }
+  for(const word of ["10","011/A","001/C"])assert.throws(()=>storageRun(null,{mode:"strip110",word}));
+  for(const mode of ["scan110","fold110","twice110","fold2"]){
+    const twin=["twice110","fold2"].includes(mode);
+    for(const word of [input,"1011/W","1/W","0","00101","100",input+input]){
+      const s=replayStorage({mode,word}).ruleScan;
+      if(word===input||word==="1011/W"){
+        assert.equal(result(s.first),word===input?expected:"1110");
+        if(twin)assert.equal(result(s.second),word===input?next:"1011");
+      }
+      if(twin)for(const [i,a] of s.first.entries()){
+        assert.equal(a.t+7,s.second[i].t);
+        assert.equal(a.x,s.second[i].x);
+      }
+      if(mode==="fold2")assert.deepEqual(s.samples.slice(0,2).map(a=>[a.t,a.x]),[[50,-28],[57,-28]]);
+    }
+  }
+  const x=replayStorage({mode:"twice110",word:"00101/X"}).ruleScan;
+  assert.equal(x.second[2].value,"1");
+  for(const word of ["0111","0111/X","0011","1010"]){
+    const s=replayStorage({mode:"atlas110",word}).ruleScan;
+    if(word.startsWith("0111"))assert.equal(s.joint,word.endsWith("X")?"00":"10");
+  }
+  for(const [mode,word] of [["fold2","100/XX"],["scan110","11/X"],["twice110","111/X"],
+    ["atlas110","101"],["fold110",input+input+"1"]])assert.throws(()=>storageRun(null,{mode,word}));
 }
 {
   const live=replayStorage({mode:"fourtag",word:"10"}).tagStation;

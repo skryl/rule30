@@ -1,5 +1,7 @@
 # One Rule 110 update along a Rule 30 orbit
 
+[Scan one row](https://rule30.computer/#circuits?demo=growth&mode=scan110&t=236) · [Simulation checklist](https://rule30.computer/#proof?route=simulation)
+
 A seven-cell station scans a bitstream in overlapping triples. For every
 triple A, B, C an actual Rule 30 cell emits the local Rule 110 answer.
 The station then stores B and C for the next triple. A third cell holds

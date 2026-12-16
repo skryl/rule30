@@ -145,6 +145,28 @@ def expected(mode, word, state):
         from quick_stop_cadence_plane import seed as board
         from quick_stop import PRELUDE, TAIL
         return Row(PRELUDE[::-1]+f"{board(word[:4]):056b}"[::-1], -4, TAIL)
+    if mode == "strip110":
+        from double_relay_reel_three import start
+        return start(word.split("/")[0])
+    if mode in ("scan110", "fold110", "twice110", "fold2", "atlas110"):
+        from forward_loom_braid_scan import board as single
+        from forward_loom_braid_duplex import board as double
+        from forward_loom_braid_scan_fold import address
+        from forward_loom_braid_duplex_fold import install as both
+        from forward_loom_atlas import initial as paired
+        bits, _, opt = word.partition("/")
+        p = bits if opt == "W" else "0"
+        v = Row(bits, -(len(bits)//2), p[::-1], p)
+        if mode == "atlas110":
+            return paired(bits, [1])
+        if mode == "fold2":
+            return both(v, len(bits))
+        if mode == "twice110":
+            return double((orbits.cone(v, v.start-2, v.start) if opt == "W" else "") +
+                          bits + orbits.cone(v, v.start+len(bits), v.start+len(bits)+2))
+        if mode == "scan110":
+            return single(p[-1] + bits + p[0] + "0")
+        return single("".join(str(v[address(k)]) for k in range(3+3*len(bits))))
     if mode == "fourtag":
         from hidden_tile_holly_four_tag import initial
         return initial(int(word[0]), 5)
@@ -1180,6 +1202,12 @@ for trace in json.load(sys.stdin):
         continue
     edit = tuple(trace["edit"]) if trace["flip"] else None
     changes = []
+    if mode == "strip110" and "/" in word:
+        changes = [(12, int(word.endswith("/B")))]
+    if mode == "atlas110" and word.endswith("/X"):
+        changes = [(11, -1)]
+    if mode == "twice110" and word.endswith("/X"):
+        changes = [(50, -28)]
     if mode == "fourtag" and word.endswith("/X"):
         changes = [(208611, 2571)]
     if mode == "station4" and word.endswith("/X"):
