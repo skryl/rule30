@@ -7104,6 +7104,109 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.headChange
 #print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Pending.decisionChange
 }
+
+audit_batch {
+#print axioms DoubleRelay.Reel.Nand.packet.read
+#print axioms DoubleRelay.Reel.Nand.fixed
+#print axioms DoubleRelay.Reel.Nand.packet.parts
+#print axioms DoubleRelay.Reel.Nand.windowAt
+#print axioms DoubleRelay.Reel.Nand.packet.rings
+#print axioms DoubleRelay.Reel.Nand.safe
+#print axioms DoubleRelay.Reel.Nand.keep
+#print axioms DoubleRelay.Reel.Nand.command
+#print axioms DoubleRelay.Reel.Nand.sent
+#print axioms DoubleRelay.Reel.Nand.merged
+#print axioms DoubleRelay.Reel.Nand.selection
+#print axioms DoubleRelay.Reel.Nand.Key.preserve
+#print axioms DoubleRelay.Reel.Nand.Key.send
+#print axioms DoubleRelay.Reel.Nand.start
+#print axioms DoubleRelay.Reel.Nand.Live.instruction
+#print axioms DoubleRelay.Reel.Nand.Live.next
+#print axioms DoubleRelay.Reel.Nand.Live.again
+#print axioms DoubleRelay.Reel.Nand.Live.report
+#print axioms DoubleRelay.Reel.Nand.Live.feedback
+#print axioms DoubleRelay.Reel.Nand.Live.selected
+#print axioms DoubleRelay.Reel.Nand.Live.periodic
+#print axioms DoubleRelay.Reel.Nand.forever
+#print axioms DoubleRelay.Reel.Nand.outside
+#print axioms DoubleRelay.Reel.Nand.literal
+#print axioms DoubleRelay.Reel.Nand.only
+#print axioms DoubleRelay.Reel.Nand.preserved
+#print axioms DoubleRelay.Reel.Nand.packet.patch
+#print axioms DoubleRelay.Reel.Nand.Live.change
+#print axioms DoubleRelay.Reel.Nand.Live.edit
+#print axioms DoubleRelay.Reel.Nand.Live.intervention
+#print axioms DoubleRelay.Reel.Nand.cycle
+#print axioms DoubleRelay.Reel.Nand.distinct
+#print axioms DoubleRelay.Reel.Nand.Live.persistent
+#print axioms DoubleRelay.Reel.Nand.Live.both
+#print axioms DoubleRelay.Reel.Nand.starterSafe
+#print axioms DoubleRelay.Reel.Nand.beginRead
+#print axioms DoubleRelay.Reel.Nand.beginSame
+#print axioms DoubleRelay.Reel.Nand.launched
+#print axioms DoubleRelay.Reel.Nand.fromStart
+#print axioms DoubleRelay.Reel.Nand.firstUse
+#print axioms DoubleRelay.Reel.Nand.contactOnly
+#print axioms DoubleRelay.Reel.Nand.Live.conjunction
+#print axioms DoubleRelay.Reel.Nand.Live.touched
+#print axioms DoubleRelay.Reel.Nand.Live.causal
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.first_link
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.lineage
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.physical
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.perpetual
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.single_flip
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.insulated
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.every_tick
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.changed_report
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Parallel.beams
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Parallel.necessary
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Parallel.sharp
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Parse.every_message
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Small.first
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Small.second
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Release.machine
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Release.outcome
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Release.trigger
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Release.both
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Release.switch
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Release.headTest
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Release.Slot.cause
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Release.Slot.toggle
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Release.Slot.normalize
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Release.Slot.deliver
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.half
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.select
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.first
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.again
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.unfoldThree
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.phaseRun
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.decisive
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.collection
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.generation
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.reduced
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.evenStop
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.oddForever
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.stops
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.index
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.installed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.entered
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.marked
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.readAll
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.layerRead
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.before
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.singleton
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.reversed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.Fold.allWords
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

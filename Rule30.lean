@@ -458,6 +458,10 @@ import Rule30.CompassQueueFlareDriftCrossLastResult
 import Rule30.TagRelaySixteenFinite
 import Rule30.CyclicScanClipPatch
 import Rule30.CanalBallotPendingTag
+import Rule30.DoubleRelayReelNandContact
+import Rule30.CompassGrowthCounterRacePairTagShiftEchoLapSmall
+import Rule30.CanalBallotReleaseSlotAlarm
+import Rule30.CompassQueueFlareDriftCrossFoldTerminal
 -- End noncyclic research
 
 import Rule30.Cascade
