@@ -1985,3 +1985,6 @@ import Rule30.CollisionLineInterpreter
 import Rule30.FlareTrackBeatTrial
 import Rule30.TrackClockWindow
 import Rule30.ForwardLoomTrioEdit
+import Rule30.TrackClockWheel
+import Rule30.ForwardLoomB75PulseWarning
+import Rule30.TrackBeaconLimit

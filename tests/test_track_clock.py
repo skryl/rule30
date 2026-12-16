@@ -14,6 +14,7 @@ class Clock(unittest.TestCase):
             pulses = list(clock("00100", w, 800))
             for dates in ([p.read for p in pulses], [p.launch for p in pulses]):
                 self.assertEqual(list(detect(dates)), expected)
+                self.assertEqual(list(detect(dates, aligned=True)), [190] if expected else [])
                 self.assertEqual(list(detect(103 + 16*t for t in dates)), expected)
             self.assertEqual(not pulses[-1].head, w == "00000")
 
@@ -44,6 +45,20 @@ class Clock(unittest.TestCase):
                 actual = set(detect(q.read for q in pulses))
                 raw = set(signals(tape[:1] for k, tape in reference[:-1]))
                 self.assertTrue(actual <= raw)
+                narrow = set(detect((q.read for q in pulses), aligned=True))
+                self.assertEqual(narrow, {t for t in raw if t % 8 == 6})
+
+    def test_aligned_arbitrary(self):
+        from random import Random
+
+        rng = Random(705)
+        for n in (0, 1, 20, 21, 22, 23, 24000):
+            times = [11]
+            for _ in range(n):
+                times.append(times[-1]+rng.randrange(1, 1000))
+            marks = list(detect(times))
+            self.assertEqual(list(detect(times, aligned=True)),
+                             [t for t in marks if t % 8 == 6])
 
     def test_finite_state(self):
         # No start signal or advance knowledge of the first pulse.

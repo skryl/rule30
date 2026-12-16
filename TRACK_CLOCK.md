@@ -7,8 +7,9 @@ pulses, modulo seven. The listener receives **no data bits**. It
 needs no payload, input length, current phase or spatial address.
 
 [Lean verifies](Rule30/TrackClockHalt.lean) this detector for every
-compiled two-counter program and for both
-[fixed eight-rule interpreters](DOUBLE_RELAY_BOBBIN_TRACK.md).
+compiled two-counter program, both
+[fixed eight-rule interpreters](DOUBLE_RELAY_BOBBIN_TRACK.md)
+and [Script](Rule30/TrackClockWheel.lean).
 The same listener handles all of them.
 
 **The pulses are still external.** The schedule comes from the
@@ -31,6 +32,26 @@ update. Missing or duplicating a pulse can break synchronization.
 The first pulse may have any time origin. [Launch](Rule30/TrackClockLaunch.lean)
 proves that switching *all* pulses from command starts to the Walker
 reads preserves every individual decision.
+
+## Three bits when counting from the first command
+
+[Wheel](Rule30/TrackClockWheel.lean) uses another property of the
+compiled queues. One guaranteed triple starts at phase 2, then
+visits 4 and 6. Count gaps modulo eight starting at zero. Keep
+three Boolean flags A, B and Z, all initially false. Let x indicate
+whether the timer marks this gap.
+
+| Gap phase | Update |
+| --- | --- |
+| 2 | Save x in Z. |
+| 4 | Replace A by Z and Z by (old A AND x). |
+| 6 | Fire on B AND x. Then replace B by Z and clear Z. |
+| Others | Leave the flags unchanged. |
+
+Only the counter and timer need updating on other phases.
+Across a group boundary only A and B are live. The listener uses
+no instruction table. It trades the larger window for the need
+to count from the correct initial phase.
 
 
 ## Why this works
@@ -76,13 +97,15 @@ Losing some phase-5 highs cannot remove this witness.
 ```sh
 lake build Rule30.TrackClockWindow
 python track_clock.py 00100 00000
+python track_clock.py 00100 00000 --aligned
 python track_clock.py 00100 00100
 python -m unittest discover -s tests -p test_track_clock.py -v
 ```
 
 The first example receives hits at pulses 171, 181 and 191 before
 exhaustion at 200. The second returns to its initial source state
-every 192 commands. The Python replay computes exact pulse dates
+every 192 commands. The three-bit listener fires at 191 on the
+first example. The Python replay computes exact pulse dates
 from the source trajectory. The tests independently reconstruct the
 dates from every full queue. Lean relates those dates to the
 external one-cell reader on the actual Rule 30 orbit.

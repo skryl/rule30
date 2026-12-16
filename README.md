@@ -58,7 +58,9 @@ pulse per command. Count the ticks between pulses modulo seven.
 The residues 0, 1, 2 and 4 mark possible halt signals. Three marked
 gaps ten commands apart detect halting for every compiled input.
 The listener needs only a seven-position timer and twenty bits
-of history. The command clock still comes from an external reader.
+of history. Counting the phases from the first command reduces
+the history to [three flags](Rule30/TrackClockWheel.lean).
+The command clock still comes from an external reader.
 An [independent Rule 30 receiver](FORWARD_LOOM_TRIO.md) can process a
 supplied stream of command bits and sound a repeating physical alarm.
 Connecting the running queue to a stationary receiver remains open.

@@ -43,9 +43,34 @@ class Listener:
         return event
 
 
-def detect(dates):
+class Wheel(Listener):
+    """Aligned variant. Three status bits and the eight-command phase."""
+
+    def __init__(self):
+        self.timer = None
+        self.phase = 0
+        self.a = self.b = self.z = self.alarm = False
+
+    def pulse(self):
+        event = False
+        if self.timer is not None:
+            x = accepted(self.timer)
+            if self.phase == 2:
+                self.z = x
+            elif self.phase == 4:
+                self.a, self.z = self.z, self.a and x
+            elif self.phase == 6:
+                event = self.b and x
+                self.b, self.z = self.z, False
+                self.alarm |= event
+            self.phase = (self.phase+1) % 8
+        self.timer = 0
+        return event
+
+
+def detect(dates, *, aligned=False):
     """Replay pulses. Counting starts on the first one, at any time."""
-    receiver = Listener()
+    receiver = Wheel() if aligned else Listener()
     previous = None
     for i, date in enumerate(dates):
         if date < 0 or previous is not None and date <= previous:
@@ -94,9 +119,10 @@ def main():
     ap.add_argument("payload")
     ap.add_argument("word")
     ap.add_argument("--commands", type=int, default=256)
+    ap.add_argument("--aligned", action="store_true", help="use the three-bit listener")
     args = ap.parse_args()
     last = None
-    receiver = Listener()
+    receiver = Wheel() if args.aligned else Listener()
     for i, pulse in enumerate(clock(args.payload, args.word, args.commands)):
         elapsed = 0 if last is None else pulse.read-last
         receiver.wait(elapsed)
