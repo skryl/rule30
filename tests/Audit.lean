@@ -8354,6 +8354,224 @@ audit_batch {
 #print axioms TagRelay.Apex.Pin.Lamp.Wire.already_sent
 #print axioms TagRelay.Apex.Pin.Lamp.Wire.exterior
 }
+
+audit_batch {
+#print axioms TagRelay.Apex.Rescue.ordinary
+#print axioms TagRelay.Apex.Rescue.wire
+#print axioms TagRelay.Apex.Rescue.unique
+#print axioms TagRelay.Apex.Rescue.quiet
+#print axioms TagRelay.Apex.Rescue.aligned
+#print axioms TagRelay.Apex.Rescue.nick_iff
+#print axioms TagRelay.Apex.Rescue.pass_iff
+#print axioms TagRelay.Apex.Rescue.report
+#print axioms TagRelay.Apex.Rescue.diagnosis
+#print axioms TagRelay.Apex.Feedback.Loop.timing
+#print axioms TagRelay.Apex.Feedback.Loop.secondary
+#print axioms TagRelay.Apex.Feedback.Loop.primary
+#print axioms TagRelay.Apex.Feedback.Loop.timed
+#print axioms TagRelay.Apex.Feedback.Loop.status
+#print axioms TagRelay.Apex.Feedback.Loop.rescued
+#print axioms TagRelay.Apex.Feedback.Loop.diagnosed
+#print axioms TagRelay.Apex.Sustain.Loop.rescued
+#print axioms TagRelay.Apex.Sustain.Loop.diagnosed
+#print axioms TagRelay.Apex.Guardian.same_trial
+#print axioms TagRelay.Apex.Guardian.follows
+#print axioms TagRelay.Apex.Guardian.rescued
+#print axioms TagRelay.Apex.Guardian.diagnosed
+#print axioms TagRelay.Apex.Guardian.every_loss
+#print axioms TagRelay.Apex.Guardian.reliable
+}
+
+audit_batch {
+#print axioms DoubleRelay.Reel.Station.Joint.common
+#print axioms DoubleRelay.Reel.Station.Joint.raw
+#print axioms DoubleRelay.Reel.Station.Joint.literal
+#print axioms DoubleRelay.Reel.Station.Joint.pass
+#print axioms DoubleRelay.Reel.Station.Joint.repeated
+#print axioms DoubleRelay.Reel.Station.Joint.only
+#print axioms DoubleRelay.Reel.Station.Joint.unchanged
+#print axioms DoubleRelay.Reel.Station.Joint.changed
+#print axioms DoubleRelay.Reel.Station.Joint.pins
+#print axioms DoubleRelay.Reel.Station.Joint.west
+#print axioms DoubleRelay.Reel.Station.Joint.routed
+#print axioms DoubleRelay.Reel.Station.Joint.sent
+#print axioms DoubleRelay.Reel.Station.Joint.launched
+#print axioms DoubleRelay.Reel.Station.Joint.landed
+#print axioms DoubleRelay.Reel.Station.Joint.receive
+#print axioms DoubleRelay.Reel.Station.Joint.xnor
+#print axioms DoubleRelay.Reel.Station.Joint.written
+#print axioms DoubleRelay.Reel.Station.Joint.registers
+#print axioms DoubleRelay.Reel.Station.Joint.hears
+#print axioms DoubleRelay.Reel.Station.Joint.fires
+#print axioms DoubleRelay.Reel.Station.Joint.before
+#print axioms DoubleRelay.Reel.Station.Joint.heard
+#print axioms DoubleRelay.Reel.Station.Joint.detected
+#print axioms DoubleRelay.Reel.Station.Joint.delivered
+#print axioms DoubleRelay.Reel.Station.Joint.ordinary
+#print axioms DoubleRelay.Reel.Station.Joint.earlier
+#print axioms DoubleRelay.Reel.Station.Joint.atDate
+#print axioms DoubleRelay.Reel.Station.Joint.unique
+#print axioms DoubleRelay.Reel.Station.Joint.direct
+#print axioms DoubleRelay.Reel.Station.Joint.exactStarts
+#print axioms DoubleRelay.Reel.Station.Joint.response
+#print axioms DoubleRelay.Reel.Station.Joint.compare
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.train
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.dates
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.second
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.real
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.literal
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.rewritten
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.revised
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.identity
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.plain
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.stable
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.follow
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.returns
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.trial
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.absent
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.attempts
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.alarms
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.delayed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.Result.contact
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.Result.classify
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.onWrite
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.onPop
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.unchanged
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.ordinary
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.precursor
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.Result.lift
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.selected
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.four
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Herald.three
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.history
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.exact
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.auth
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.all_ticks
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.switches
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.restored
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.Broadcast.physical
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.Broadcast.switches
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.Broadcast.recovered
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.Station.all_ticks
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.Station.recurring
+#print axioms TagRelay.Apex.Pin.Lamp.Imprint.Station.recovered
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Offer.checked
+#print axioms TagRelay.Apex.Offer.returned
+#print axioms TagRelay.Apex.Offer.western
+#print axioms TagRelay.Apex.Offer.actual
+#print axioms TagRelay.Apex.Offer.rolling
+#print axioms TagRelay.Apex.Offer.repeated
+#print axioms TagRelay.Apex.Offer.language
+#print axioms TagRelay.Apex.Offer.receipt
+#print axioms TagRelay.Apex.Offer.indistinguishable
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Solo.extend
+#print axioms TagRelay.Apex.Solo.seen
+#print axioms TagRelay.Apex.Solo.initial
+#print axioms TagRelay.Apex.Solo.through
+#print axioms TagRelay.Apex.Solo.air
+#print axioms TagRelay.Apex.Solo.high
+#print axioms TagRelay.Apex.Solo.wire
+#print axioms TagRelay.Apex.Solo.stock_after
+#print axioms TagRelay.Apex.Solo.frame
+#print axioms TagRelay.Apex.Solo.residue
+#print axioms TagRelay.Apex.Solo.expected
+#print axioms TagRelay.Apex.Solo.exactly
+#print axioms TagRelay.Apex.Solo.diagnosis
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Repeater.Spare.vacant
+#print axioms TagRelay.Apex.Repeater.Spare.inverseSwitch
+#print axioms TagRelay.Apex.Repeater.Spare.fixed
+#print axioms TagRelay.Apex.Repeater.Spare.reserved
+#print axioms TagRelay.Apex.Repeater.Spare.armed
+#print axioms TagRelay.Apex.Repeater.Spare.decode
+#print axioms TagRelay.Apex.Repeater.Spare.alias
+#print axioms TagRelay.Apex.Repeater.Spare.produces
+#print axioms TagRelay.Apex.Repeater.Spare.delayed
+#print axioms TagRelay.Apex.Repeater.Spare.pass
+#print axioms TagRelay.Apex.Repeater.Spare.nick
+#print axioms TagRelay.Apex.Repeater.Spare.blank
+#print axioms TagRelay.Apex.Repeater.Spare.tail
+#print axioms TagRelay.Apex.Repeater.Spare.crossed
+#print axioms TagRelay.Apex.Repeater.Spare.entry
+#print axioms TagRelay.Apex.Repeater.Spare.fields
+#print axioms TagRelay.Apex.Repeater.Spare.decoded
+#print axioms TagRelay.Apex.Repeater.Spare.switchCycle
+#print axioms TagRelay.Apex.Repeater.Spare.repeats
+#print axioms TagRelay.Apex.Repeater.Spare.installed
+#print axioms TagRelay.Apex.Repeater.Spare.column
+#print axioms TagRelay.Apex.Repeater.Spare.secondary
+#print axioms TagRelay.Apex.Repeater.Spare.quiet
+#print axioms TagRelay.Apex.Repeater.Spare.synced
+#print axioms TagRelay.Apex.Repeater.Spare.within
+#print axioms TagRelay.Apex.Repeater.Spare.diagnosed
+#print axioms TagRelay.Apex.Repeater.Spare.reported
+#print axioms TagRelay.Apex.Repeater.Spare.classified
+#print axioms TagRelay.Apex.Repeater.Spare.sliceStep
+#print axioms TagRelay.Apex.Repeater.Spare.transition
+#print axioms TagRelay.Apex.Repeater.Spare.produced
+#print axioms TagRelay.Apex.Repeater.Spare.emission
+#print axioms TagRelay.Apex.Repeater.Spare.sent
+#print axioms TagRelay.Apex.Repeater.Spare.cleared
+#print axioms TagRelay.Apex.Repeater.Spare.received
+#print axioms TagRelay.Apex.Repeater.Spare.lateHigh
+#print axioms TagRelay.Apex.Repeater.Spare.primary
+#print axioms TagRelay.Apex.Repeater.Spare.surviving
+#print axioms TagRelay.Apex.Repeater.Spare.eligible
+#print axioms TagRelay.Apex.Repeater.Spare.retry
+#print axioms TagRelay.Apex.Repeater.Spare.silent
+#print axioms TagRelay.Apex.Repeater.Spare.recurrent
+#print axioms TagRelay.Apex.Repeater.Spare.common
+#print axioms TagRelay.Apex.Repeater.Spare.physical
+#print axioms TagRelay.Apex.Repeater.Spare.pendingHigh
+#print axioms TagRelay.Apex.Repeater.Spare.advance
+#print axioms TagRelay.Apex.Repeater.Spare.atTick
+#print axioms TagRelay.Apex.Repeater.Spare.interval
+#print axioms TagRelay.Apex.Repeater.Spare.clean
+#print axioms TagRelay.Apex.Repeater.Spare.resume
+#print axioms TagRelay.Apex.Repeater.Spare.active
+#print axioms TagRelay.Apex.Repeater.Spare.restored
+#print axioms TagRelay.Apex.Repeater.Spare.frame
+#print axioms TagRelay.Apex.Repeater.Spare.gapAfter
+#print axioms TagRelay.Apex.Repeater.Spare.agreement
+#print axioms TagRelay.Apex.Repeater.Spare.status
+#print axioms TagRelay.Apex.Repeater.Spare.alone
+}
+
+audit_batch {
+#print axioms CyclicScan.HornRepair.physical
+#print axioms CyclicScan.HornRepair.physicalPop
+#print axioms CyclicScan.HornRepair.ordinaryOrbit
+#print axioms CyclicScan.HornRepair.exactStep
+#print axioms CyclicScan.HornRepair.joined
+#print axioms CyclicScan.HornRepair.literal
+#print axioms CyclicScan.HornRepair.oneSite
+#print axioms CyclicScan.HornRepair.unbounded
+#print axioms CyclicScan.HornRepair.diagnostic
+#print axioms CyclicScan.HornRepair.alarmsAfter
+#print axioms CyclicScan.HornRepair.Ready.correct
+}
+
+audit_batch {
+#print axioms CyclicScan.Horn.Encore.retried
+#print axioms CyclicScan.Horn.Encore.writeAt
+#print axioms CyclicScan.Horn.Encore.Pin.again
+#print axioms CyclicScan.Horn.Encore.alarm
+#print axioms CyclicScan.Horn.Encore.unedited
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

@@ -517,6 +517,15 @@ import Rule30.TagRelayApexLampPeriod
 import Rule30.TagRelayApexRetryGateRead
 import Rule30.TagRelayApexRecloseFirst
 import Rule30.TagRelayApexWireRead
+import Rule30.TagRelayApexRescueGuardian
+import Rule30.DoubleRelayReelStationJointRun
+import Rule30.CompassQueueFlareHeraldResult
+import Rule30.TagRelayApexImprintStation
+import Rule30.TagRelayApexOfferWrite
+import Rule30.TagRelayApexSolo
+import Rule30.TagRelayApexSpareSolo
+import Rule30.CyclicScanHornRepairBoard
+import Rule30.CyclicScanHornEncoreWrite
 -- End noncyclic research
 
 import Rule30.Cascade
