@@ -41,7 +41,7 @@ theorem Recovery.movie (g : Recovery t u k a) (x : Row) :
   rw [eq]
   exact h
 
-theorem record (x : Row) (l : Opens t) :
+theorem movieRecord (x : Row) (l : Opens t) :
     Verdict (fun v => run (install t x) v 2) (sample x t) (Pin.due t) := by
   have w := Pin.cover (input x) t 6
   have h := Pin.Passage.record w (Pin.ready t)
