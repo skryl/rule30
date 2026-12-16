@@ -2679,3 +2679,8 @@ import Rule30.DrumEastFifo
 import Rule30.PentaTollEastDuetPeriod
 import Rule30.PentaTollEyePressure
 import Rule30.PentaTollEyeLatchCausal
+import Rule30.BobbinCascadeCycle
+import Rule30.DrumEastRoll
+import Rule30.PentaTollEastStrikePortInstall
+import Rule30.DrumPitchSocket
+import Rule30.TrackLyricResult
