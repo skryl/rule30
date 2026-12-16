@@ -50,6 +50,44 @@ class Command:
         return start+(shift*pow(speed*28*self.unit, -1, PITCH)) % PITCH
 
 
+@dataclass(frozen=True)
+class Preview:
+    """Orientation at a fourth retry, using a measured pair at 10U+1.
+
+    The pair gives the cells one and two positions west of that tap.
+    Supplying it separately lets callers test all four calibrations.
+    """
+    command: Command
+    near: bool
+    far: bool
+
+    @property
+    def time(self):
+        return 10*self.command.unit+1
+
+    @property
+    def shift(self):
+        return 7 if self.command.index >= 16 and not self.near else 0
+
+    @property
+    def vertical(self):
+        return self.near == self.far
+
+    def instant(self, k):
+        return self.command.date(4*k)+self.shift
+
+    def select(self, j, phase, distance):
+        c = self.command
+        base = 38+40*c.tick-distance
+        target = (phase+3*base-40*self.shift)*36
+        return c.select(j, target, distance)
+
+    def readout(self, j, phase, distance):
+        """Choose the phase of the initial zero in the straight word."""
+        heading = 1 if self.vertical else -2
+        return self.select(j, phase-heading, distance)
+
+
 def windows(payload, word, commands, copies=lambda i: 1):
     capacity = 0
     for i, p in enumerate(clock(payload, word, commands, literal=True)):

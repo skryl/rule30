@@ -3,7 +3,8 @@
 from unittest import TestCase
 
 from double_relay_bobbin_track_latch_duo import detect
-from double_relay_bobbin_track_latch_duo_east import example, windows
+from double_relay_bobbin_track_latch_duo_east import Preview, example, windows
+from rule30 import Row
 
 
 class East(TestCase):
@@ -57,6 +58,43 @@ class East(TestCase):
                         dates.append((c.index, c.date(k)))
             hits = [dates[i][0] for i in detect((t for _, t in dates), literal=True)]
             self.assertEqual(hits, result)
+
+    def test_preview_phase(self):
+        c = list(windows("001", "10", 18, lambda i: 4))[-1]
+        for near in (True, False):
+            for far in (True, False):
+                v = Preview(c, near, far)
+                for distance in range(143):
+                    for goal in range(143):
+                        k = v.select(goal % c.copies, goal, distance)
+                        t = v.instant(k)
+                        self.assertGreater(t, v.time)
+                        self.assertEqual(t % 7, c.tick % 7)
+                        self.assertEqual((38+40*t-distance) % 143, goal)
+                        self.assertEqual(t % (1 << 20), 1+v.shift)
+                        r = v.readout(goal % c.copies, goal, distance)
+                        t = v.instant(r)
+                        first = t-distance+(1 if v.vertical else -2)
+                        self.assertEqual((38+first+39*t) % 143, goal)
+
+    def test_preview_raw(self):
+        # Replay the short Beam hypothesis directly. On a low the west
+        # bits at the actual read need not match the calibration.
+        c = list(windows("001", "10", 18))[-1]
+        for m in range(4):
+            v = Preview(c, bool(m&1), bool(m&2))
+            for bit in (0, 1):
+                for u in ([m] if bit else range(4)):
+                    prefix = f"{u:02b}"+str(bit)
+                    rows = list(Row(prefix, -2, left="101").cone(-2, 10, 10))
+                    j = v.shift
+                    if v.vertical:
+                        packet = [rows[j+i][j+3] for i in range(4)]
+                    else:
+                        packet = [rows[j][j+i] for i in range(4)]
+                    bend = [rows[j+i][j+3+(i == 3)] for i in range(4)]
+                    self.assertEqual(packet == [0, 1, 1, 0], bool(bit))
+                    self.assertEqual(bend == [0, 1, 1, 0], bool(bit))
 
     def test_invalid(self):
         with self.assertRaises(ValueError):
