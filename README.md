@@ -51,8 +51,21 @@ every input of this fixed table. Bobbin can compare [two independently
 encoded numbers of arbitrary size](FORWARD_LOOM_BOBBIN_DEPTH.md).
 It empties exactly when they are equal. This rules out finite-state
 recognition of its halting inputs. The representation grows exponentially
-with depth. **Bobbin universality is open**, as is a fixed Rule 30 alarm
-covering all such inputs.
+with depth.
+
+Bobbin also executes [arbitrary finite NAND circuits](FORWARD_LOOM_BOBBIN_CIRCUIT.md).
+Every input and gate value returns as a raw Rule 30 bit on one
+trajectory, in circuit order. An external reader selects the moving
+cells. On a separate [386-bit example](FORWARD_LOOM_BOBBIN_CHAIN.md)
+a generated NAND changes whether the source empties.
+
+The [two-input clock experiment](FLARE_BOBBIN_SINGLE.md) has a fixed
+alarm at site 2. Four packet attempts miss and the fifth succeeds.
+The [six-record classifier](HIDDEN_TILE_HOLLY_APEX_SEXTET.md) answers
+all 64 settings with a stationary detector. **Bobbin universality is
+open.** The finite compiler still needs a way to reuse its working
+space indefinitely. The [physical signalling requirement](FORWARD_LOOM_BOBBIN_MACHINE.md)
+also applies to [alternative eight-phase tables](TAG_EIGHT.md).
 
 | Try an ordinary trajectory | What the cells show |
 | --- | --- |

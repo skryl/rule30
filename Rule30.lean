@@ -1800,3 +1800,13 @@ import Rule30.FlareBobbinLoad
 import Rule30.WatchHeadCanalUnisonPhaseDemo
 import Rule30.ForwardLoomPlaitIssue
 import Rule30.HiddenTileHollyApexQuintPeriod
+import Rule30.ForwardLoomBobbinRelay
+import Rule30.TagEightMachine
+import Rule30.ForwardLoomBobbinCircuit
+import Rule30.ForwardLoomBobbinChainVeto
+import Rule30.ForwardLoomBobbinCircuitOrder
+import Rule30.ForwardLoomBobbinSocket
+import Rule30.FlareBobbinSingleResult
+import Rule30.HiddenTileHollyApexSextetPeriod
+import Rule30.ForwardLoomBraidBell110LatchBobbin
+import Rule30.WatchHeadCanalHarborGhost
