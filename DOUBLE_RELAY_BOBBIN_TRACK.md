@@ -5,7 +5,9 @@ binary appendants. Start the cyclic tag machine in phase zero. For
 **every** starting label and pair of natural numbers, its compiled
 queue empties exactly when the two-counter program halts. The same
 appendants run all those inputs, with no bound on the computation.
-Only one of the eight appendants depends on the program.
+Only one of the eight appendants depends on the program. Compiling
+a [fixed interpreter](DOUBLE_RELAY_BOBBIN_UNIVERSAL.md) once also
+removes that dependence.
 
 The Lean endpoints are [Binary.eight, Binary.correct and Binary.moving](Rule30/DoubleRelayBobbinTrackTwo.lean)
 in `Rule30.DoubleRelay.Bobbin.Track`. The first two concern ordinary
@@ -13,6 +15,39 @@ cyclic tags, one command per bit. The third uses the
 [Rule 30 queue](Rule30/CompassQueueEncoding.lean) on one finite patch
 between blank tails. It requires an **external moving observer**.
 A stationary detector for this family is still open.
+
+## One table for every program
+
+[Fixed.correct](Rule30/DoubleRelayBobbinTrackFixed.lean) uses a
+single closed term `Fixed.source` for every program and input.
+`Fixed.input p s` encodes an arbitrary finite program p and configuration
+s. The compiled interpreter has 719 labels. Its entry is always 3 and
+its second register starts at zero. The first register stores the
+program and configuration together as a natural number N. In particular,
+the tape constructor never needs to know whether execution halts.
+
+There are two proved ways to run that interpreter. The cost bounds
+below count the eight appendants together. They are upper bounds.
+
+| Compiler | Controller letters per label | Initial controller cells | Total appendant bits at most |
+| --- | ---: | ---: | ---: |
+| [Fixed](Rule30/DoubleRelayBobbinTrackFixed.lean) | 312 | 2 max(1,N) or fewer | 55,653,601,027,071,032 |
+| [Twin.Fixed](Rule30/DoubleRelayBobbinTrackTwinSource.lean) | 9 | 2(2^N + 1) + 1 | 32,985,373,999,160 |
+
+The smaller table uses two identical banks. Each counter x is
+represented by 2^x tokens in each bank. Increment doubles them.
+For a decrement, a running XOR identifies alternate tokens to retain.
+The parity at the separator detects the zero case because the only odd
+power of two is one. A second pass broadcasts the branch and restores
+the second bank's missing token on zero. This uses one or two controller
+passes per live instruction.
+
+Both versions are mathematical constructions with substantial space
+costs. A [compressed replay](DOUBLE_RELAY_BOBBIN_TRACK_SYMBOLIC.md)
+can query individual bits and verify trajectories without allocating
+the full literal queue. `Fixed.moving` gives the same moving observer
+and fixed blank exteriors across inputs. Replacing that observer with
+one fixed finite detector is a separate requirement.
 
 ## What the eight rules do
 
@@ -132,7 +167,7 @@ premature exhaustion inside a pass.
 ## Check the result
 
 ```sh
-lake build Rule30.DoubleRelayBobbinTrackTwo Rule30.DoubleRelayBobbinTrackShape
+lake build Rule30.DoubleRelayBobbinTrackFixed Rule30.DoubleRelayBobbinTrackTwinSource
 python -m unittest tests.test_double_relay_bobbin_weave tests.test_double_relay_bobbin_weave_counter
 ```
 

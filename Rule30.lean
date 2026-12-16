@@ -603,6 +603,10 @@ import Rule30.DoubleRelayBobbinWeaveCounterCompact
 import Rule30.DoubleRelayBobbinTrackTwo
 import Rule30.DoubleRelayBobbinTrackShape
 import Rule30.DoubleRelayBobbinWeaveOrder
+import Rule30.DoubleRelayBobbinTrackFixed
+import Rule30.DoubleRelayBobbinTrackTiming
+import Rule30.DoubleRelayBobbinWeaveChoices
+import Rule30.DoubleRelayBobbinTrackTwinSource
 -- End noncyclic research
 
 import Rule30.Cascade
