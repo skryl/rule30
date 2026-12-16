@@ -1685,6 +1685,9 @@ import Rule30.CopperGuardCompactSize
 import Rule30.MovingReelFiniteSwitch
 import Rule30.CouplerFlareRepeat
 import Rule30.CanalWedgeSignal
+import Rule30.QueueDialStrikeWrites
+import Rule30.CouplerTideResult
+import Rule30.CanalWedgeContact
 import Rule30.HiddenTileHollySixteenRun
 import Rule30.ForwardLoomTreadlePulse
 import Rule30.CompassQueueFlareSpoolCode
