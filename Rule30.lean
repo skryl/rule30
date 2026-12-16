@@ -593,6 +593,16 @@ import Rule30.DoubleRelayBobbinWeaveAperiodic
 import Rule30.DoubleRelayBobbinTrackZero
 import Rule30.DoubleRelayBobbinTrackTypes
 import Rule30.CyclicScanEightEffect
+import Rule30.DoubleRelayBobbinShiftTap
+import Rule30.DoubleRelayBobbinTrackLayout
+import Rule30.DoubleRelayBobbinTrackSim
+import Rule30.DoubleRelayBobbinTrackTrim
+import Rule30.DoubleRelayBobbinTrackSymbols
+import Rule30.DoubleRelayBobbinWeaveCounterAlphabet
+import Rule30.DoubleRelayBobbinWeaveCounterCompact
+import Rule30.DoubleRelayBobbinTrackTwo
+import Rule30.DoubleRelayBobbinTrackShape
+import Rule30.DoubleRelayBobbinWeaveOrder
 -- End noncyclic research
 
 import Rule30.Cascade
