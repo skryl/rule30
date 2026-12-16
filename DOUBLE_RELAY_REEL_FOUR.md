@@ -1,5 +1,7 @@
 # A four-site Rule 110 ring in five Rule 30 ticks
 
+[Open the interactive run at tick 15](https://rule30.computer/#circuits?demo=growth&mode=ring110&t=15)
+
 Four logical sites A B C D have **periodic boundaries**. The update is
 
 ```

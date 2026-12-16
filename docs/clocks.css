@@ -553,6 +553,7 @@
 #c-rows span:first-child b{color:var(--purple)}
 #c-rows span:last-child{display:block;color:var(--aqua);font-size:11px;margin-top:4px}
 
+#c-rows span.watch-hint{color:#ffca68}
 .strip-board .strip-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(73px,1fr));gap:6px;margin-block:12px}
 .strip-rows button{display:grid;gap:5px;justify-items:center;padding:6px 4px;border:1px solid var(--line);border-radius:7px}
 .strip-rows button[aria-current=step]{background:#252615;border-color:#ffcd67}
@@ -562,3 +563,21 @@
 .strip-rows b[data-bit="0"]{color:#ebf6ff;background:#23404e}
 .strip-rows b[data-bit="1"]{color:#15230e;background:var(--accent)}
 .strip-board>small{display:block;margin-bottom:10px}
+
+/* A packet is a four-bit code or a sequence of receiver samples. */
+.strip-board:has(.ring-code) .strip-rows{grid-template-columns:repeat(auto-fit,minmax(91px,1fr))}
+.ring-code,.wave-watch{padding:12px;border-radius:8px;background:#0b1218}
+.ring-code{font:14px/1.5 var(--mono);color:var(--aqua);margin-top:12px}
+.wave-board>p,.wave-board>small{display:block;line-height:1.5;color:#bacad4;margin:12px 0}
+.wave-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px}
+.wave-strip button{display:grid;justify-items:center;gap:6px;padding:8px 4px;border:1px solid var(--line);font:14px/1.4 var(--mono)}
+.wave-strip button[aria-current=step]{background:#11292b;border-color:var(--aqua)}
+.wave-strip small,.wave-watch small{color:var(--muted);font-size:12px}
+.wave-strip button:hover{border-color:var(--accent)}
+.wave-strip b,.wave-strip strong,.wave-watch b{font-family:var(--mono);font-weight:500}
+.wave-strip span{color:var(--aqua)}
+.wave-strip strong{color:var(--accent)}
+.wave-strip .miss strong,.wave-watch .matched{color:#ffca68;background:#442d12;border-radius:4px;padding-inline:5px}
+.wave-watch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px}
+.wave-watch div{display:flex;align-items:flex-start;flex-direction:column;gap:4px;font-size:14px;color:#c5d4de}
+.wave-watch b{font-size:16px;color:var(--text)}

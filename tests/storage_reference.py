@@ -145,6 +145,15 @@ def expected(mode, word, state):
         from quick_stop_cadence_plane import seed as board
         from quick_stop import PRELUDE, TAIL
         return Row(PRELUDE[::-1]+f"{board(word[:4]):056b}"[::-1], -4, TAIL)
+    if mode == "ring110":
+        from double_relay_reel_four import start
+        return start(word.split("/")[0])
+    if mode == "pulse110":
+        from forward_loom_braid_pulse110 import board
+        return board(word)
+    if mode == "bell110":
+        from forward_loom_braid_bell110 import board
+        return board(8, start=word.split("/")[0])
     if mode == "strip110":
         from double_relay_reel_three import start
         return start(word.split("/")[0])
@@ -1202,6 +1211,10 @@ for trace in json.load(sys.stdin):
         continue
     edit = tuple(trace["edit"]) if trace["flip"] else None
     changes = []
+    if mode == "ring110" and "/" in word:
+        changes = [(11, 7)]
+    if mode == "bell110" and "/" in word:
+        changes = [(17, -1) if word.endswith("/1") else (56, -19)]
     if mode == "strip110" and "/" in word:
         changes = [(12, int(word.endswith("/B")))]
     if mode == "atlas110" and word.endswith("/X"):

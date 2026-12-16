@@ -40,7 +40,7 @@ when a universal source program halts.
 
 **Can Rule 30 simulate Rule 110?** [Choose a simulation](https://rule30.computer/#circuits?category=simulation)
 or [see the proof checklist](https://rule30.computer/#proof?route=simulation).
-Three results show how much of that route works.
+The experiments separate the size of the row from the number of updates.
 
 - **Two whole rows.** [Watch both updates](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957)
   fill in from the center out. [Duplex](FORWARD_LOOM_BRAID_DUPLEX.md)
@@ -62,9 +62,36 @@ Three results show how much of that route works.
   regenerates all three answers every six ticks. [Flip a generated
   cell](https://rule30.computer/#circuits?demo=growth&mode=strip110&word=001%2FA&t=18)
   to change the phase of every later middle bit.
+  A [four-cell ring](https://rule30.computer/#circuits?demo=growth&mode=ring110&t=15)
+  updates forever from all sixteen starts. Select
+  [one diagnostic pulse](https://rule30.computer/#circuits?demo=growth&mode=ring110&word=0000%2FB&t=15)
+  to change an all-zero run into a cycle. [Skein](FORWARD_LOOM_SKEIN.md)
+  closes all three inputs at a fixed site for nine starting phases.
 
-The open step is one initialization that keeps updating a growing
-region for as long as needed and exposes the halt event locally.
+[Why a wider packet needs history](SIMULATION110_CAPACITY.md). Rule 110 can
+merge many inputs into one output. Rule 30 retains the rightmost difference.
+At the ring’s current timing, a clean return to a unique code cannot cover
+all inputs at width 20. The open step is one initialization that keeps
+updating a growing region and exposes a halt event without a deadline.
+
+**Can a live bit interrupt a clock?** Compare a
+[preloaded command](https://rule30.computer/#circuits?demo=growth&mode=pulse110&t=96)
+with a [generated enable](https://rule30.computer/#circuits?demo=growth&mode=bell110&t=78).
+At ticks 17 and 56 the same eight blank cells reach the receiver.
+The ninth bit changes the answer from 001 to 010. Six consecutive
+lows in [one column](https://rule30.computer/#structures?term=moving-alarm)
+detect the first break. The starting column moves between tests.
+This [four-state loop](FORWARD_LOOM_BRAID_BELL110.md) repeats.
+
+**What can a fixed alarm detect?** On the program
+[(00, 01)](COMPASS_QUEUE_FLARE_REEL_FULL.md), site 2 shows two consecutive
+lows exactly on runs that exhaust the tape. This holds for every finite
+input, including the empty word. [Forest](FLARE_FOREST.md) covers any table
+whose appendant lengths are divisible by its phase count. Initial barriers
+can already decide which runs keep going in these decidable cases.
+[Pin](COMPASS_BELL_SEVEN_SOUND_RIVET_PIN.md) and
+[Rail](COMPASS_BELL_SEVEN_SOUND_RIVET_RAIL.md) instead let live data
+control a stationary oscillator, with the sampling time fixed at setup.
 
 **A queue can now stop a clock during execution.** For the program
 `(11, 00)`, [Scan → Meter](CYCLIC_SCAN_CANAL.md) works on every finite

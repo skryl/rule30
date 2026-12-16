@@ -1,4 +1,13 @@
 export const titles={
+  ring110:["Four cells on a ring",
+    "After five Rule 30 ticks all four Rule 110 answers become the next inputs. The first and last logical cells are neighbors. Every four-bit start works.",
+    "Choose four bits. Add /B to flip one physical contact at tick 11. The ordinary ring has no outside input."],
+  pulse110:["When does a clock skip a beat?",
+    "Three cells supply all three inputs to the next turn. Normally the last result is Rule 110. Enable the second instruction on 000 to interrupt the middle bit’s rhythm.",
+    "Each 0 runs an ordinary turn. A 1 enables a change on 000. Try 000001000000, then 100000000000."],
+  bell110:["A running circuit generates its own enable",
+    "Watch two identical blank packets reach the same receiver. The ninth bit is different. Rule 30 produces that bit before the receiver uses it.",
+    "Start at 111, 001, 010 or 000. Add /1 or /2 to flip the enable after the first or second arrival in a diagnostic run."],
   strip110:["Three cells that update forever",
     "Rule 30 regenerates three adjacent Rule 110 cells every six ticks. All three answers become the next inputs. This preview shows the first 16 generations.",
     "Try 001, then change one of the generated cells at tick 12. The input has fixed zero neighbors on both sides."],
@@ -113,6 +122,29 @@ export const titles={
 };
 
 export const notes={
+  ring110:["How do four cells wrap around?",
+    "The letters A, B, C and D sit on a logical ring. A sees D on its left, and D sees A on its right. Watch 0001 become 0011, then 0111 and 1101.",
+    "A moving packet carries all four letters. Every five ticks the complete code reappears three sites west. A repeating field on that side supplies the same command forever.",
+    "Call the four highlighted cells p, q, r, s from left to right. The local code reads A = s, B = NOT(p XOR (q OR r)), C = q XOR (r OR s), D = NOT r. No answers are written back by the display. One ring has only sixteen possible starts.",
+    "DOUBLE_RELAY_REEL_FOUR",
+    ["DoubleRelayReelFour","Four.sweep",158],
+    ["DoubleRelayReelFour","Four.Live.feedback",161],
+    ["DoubleRelayReelFourWrite","Four.Live.trigger",119]],
+  pulse110:["Which instruction changes the rhythm?",
+    "An ordinary turn sends 111 to 000, then 010, 001 and back to 111. The middle bit alternates. A 1 in the program changes the transition out of 000 to 001, so the next high is missing.",
+    "Try enabling the first turn instead. The same instruction meets 111 and leaves the heartbeat intact. The command is part of the initial row.",
+    "At tick 18k read sites 7, 5 and 4 relative to −9k. All three outputs become the next inputs. The raw vertical word 0000010 detects a break starting at t exactly on the tested path. This is a four-state loop.",
+    "FORWARD_LOOM_BRAID_PULSE110",
+    ["ForwardLoomBraidPulse110Clock","Pulse110.Plan.orbit",31],
+    ["ForwardLoomBraidPulse110Alarm","Pulse110.Plan.alarmIff",29]],
+  bell110:["Who writes the ninth bit?",
+    "The sender takes 17 ticks to compute a packet and one enable bit. The receiver takes 22 more to produce the next three inputs. The same two instructions repeat.",
+    "From 111, the packets at ticks 17 and 56 are both blank. The first enable is high, the second low. The first answer is 001, the second 010. Flip one enable to test its effect.",
+    "Compare the raw word 000000 at one column for six ticks against the two middle-wire readings. In an ordinary run they detect the same event on a moving path. The event recurs every 156 ticks. It marks a phase of a bounded loop.",
+    "FORWARD_LOOM_BRAID_BELL110",
+    ["ForwardLoomBraidBell110Contact","Bell110.twoInputs",27],
+    ["ForwardLoomBraidBell110Contact","Bell110.effect",55],
+    ["ForwardLoomBraidBell110Alarm","Bell110.alarmIff",44]],
   strip110:["How do the three cells come back?",
     "Eight helper cells and three data cells make an eleven-cell packet. The western background repeats every 38 sites and the east can be arbitrary. At tick 6k, read sites 8−4k through 10−4k.",
     "With fixed zero neighbors, ABC becomes (A OR B), Rule110(A,B,C), C. After six ticks the entire packet encodes the new triple four sites farther west. The same argument applies at every generation.",
@@ -415,6 +447,13 @@ export const notes={
 };
 
 export const steps={
+  ring110:[["0001",0,"One high","G0"],["0001",10,"First rotation","G2"],["0001",15,"Return","G3"],
+    ["0000",15,"All low","Zero"],["0000/B",15,"Change B","Flip B"]],
+  pulse110:[["000000000000",108,"Unbroken beat","Steady"],["000001000000",90,"Blank packet","ABC"],
+    ["000001000000",96,"Complete marker","Alarm"],["000001000000",108,"Missing high","Break"],["100000000000",108,"Enable too early","Early"]],
+  bell110:[["111",17,"Blank with a high","D=1"],["111",22,"Six lows","Alarm"],["111",39,"Missing high","Break"],
+    ["111",56,"Blank with a low","D=0"],["111",78,"Normal reply","High"],["111/1",39,"Flip first enable","Flip"]],
+
   strip110:[["001",0,"Load three cells","G0"],["001",12,"All three high","G2"],
     ["001",18,"Middle bit drops","G3"],["001/A",18,"Change one generated cell","Flip A"],
     ["001/B",96,"The phase stays reversed","Flip B"]],
@@ -617,6 +656,21 @@ export function simulation(rev,run){
       ["A finite patch gives an exact interval","For n answers at generation d + 1, the compiler reads n + 2d + 2 original bits. Both exterior regions may be zero.",["ForwardLoomCarouselFinite","Carousel.bounded",rev,57]],
       ["Only the original bits are supplied","Earlier values are calculated in Rule 30. Preparing each new arrival at depth d uses 12ᵈ queries to copies of the input.",["ForwardLoomCarouselSource","Carousel.computes",rev,40]],
       ["Three generated values drive three overlapping windows","Try replacing any combination of the three contacts. All eight choices reach the next gate and affect the following windows just as the replaced values should.",["ForwardLoomCarouselFeedback","Carousel.diagnostic",rev,73]]
+    ]],
+    ["Closed loops and local signals",[
+      ["A four-cell ring with no restart","All sixteen starts work on one fixed western background. Every five ticks the four updated values and their complete packet move three sites west.",["DoubleRelayReelFour","Four.sweep",rev,158],run("ring110",15,"0001")],
+      ["A single pulse starts a periodic cycle","Change the B contact after tick 11 on 0000. The next code is 0111 and the ring alternates with 1101 indefinitely. This is a diagnostic intervention.",["DoubleRelayReelFourWrite","Four.Live.trigger",rev,119],run("ring110",15,"0000/B")],
+      ["Three answers become three inputs","In the ordinary loop the C wire applies Rule 110 to the three current bits. The station moves nine sites west every 18 ticks and supplies all three next inputs itself.",["ForwardLoomBraidPulse110Clock","Pulse110.Plan.orbit",rev,31],run("pulse110",108,"000000000000")],
+      ["A moving path detects an enabled break","The seven bits 0000010 at a single site beginning at tick t detect a command meeting 000. That site is −⌊t/2⌋. Start the test every tick, with no supplied phase.",["ForwardLoomBraidPulse110Alarm","Pulse110.Plan.alarmIff",rev,29],run("pulse110",96)],
+      ["The enable is computed on the same orbit","Two identical blank packets arrive with different ninth bits. Each bit comes from the preceding sender. A high selects 001 and a low selects 010.",["ForwardLoomBraidBell110Contact","Bell110.twoInputs",rev,27],run("bell110",78)],
+      ["Six lows locate a recurring phase break","On a moving path, a vertical six-bit test identifies the missed high exactly. This bounded circuit repeats. Its recurring event does not represent exhaustion of a general queue.",["ForwardLoomBraidBell110Alarm","Bell110.alarmIff",rev,44],run("bell110",22)],
+      ["Three generated operands at one fixed site","Let z[k] be the bit at site 7 on tick 282601k. Then z[k+4] is Rule 110 of z[k], z[k+1] and z[k+2]. All eight triples occur in the nonzero cycle.",["ForwardLoomSkeinRun","Skein.Ready.gate",rev,49]],
+      ["A restricted eight-cell ring runs forever","One timed reading schedule gives every generation on nine initial rows. The starts are zero and the eight rotations of 11100101. Consecutive rows reuse five samples.",["ForwardLoomSkeinRing","Skein.Ready.ring",rev,51]],
+    ]],
+    ["How much space must a return leave for history?",[
+      ["A four-cell ring cannot simply widen to twenty","At five ticks and a shift of three sites west, a clean return leaves at most eight bits for history. A 20-cell ring has 277 different starts with one common next row.",["Simulation110Ring","Return.five",rev,208],run("ring110",10)],
+      ["A six-tick strip has a width limit","At the strip’s current speed, a unique returned packet for each updated word can cover at most 24 logical cells. At width 25 at least 1,081 input rows merge into a single successor.",["Simulation110Capacity","Return.sixStrip",rev,173],run("strip110",12)],
+      ["History must grow with the simulated width","For a strip with n cells, g reserved history bits and shift d in T ticks, 2n ≤ 5(g + |T−d|) + 2. Slower updates, stored history and staggered readings remain options.",["Simulation110Capacity","Return.stripRate",rev,141]],
     ]],
     ["Which results feed back?",[
       ["All three cells return every six ticks","A single period-38 field works for all eight inputs. The complete eleven-cell code returns four sites west with the new data every six ticks.",["DoubleRelayReelThree","Three.sweep",rev,115],run("strip110",12)],

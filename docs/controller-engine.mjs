@@ -1,4 +1,4 @@
-import {ruleScan,strip110} from "./rule110.mjs";
+import {ruleScan,strip110,ring110,wave110} from "./rule110.mjs";
 import {tagRun,fourRun} from "./four-station.mjs";
 import {pollRun,linkRun,rivetRun} from "./field.mjs";
 import {meterRun} from "./meter.mjs";
@@ -136,6 +136,9 @@ export const controllerModes={
   tripwire:["Drive a queue from a moving sender","100","Bits / relay",0],
   wheel:["Read a fresh write two turns later","10","Bits / edit",0],
   holly:["Run six rules with a missing beat","101","Input tape",0],
+  ring110:["Repeat a four-cell Rule 110 ring","0001","Ring / flip",0],
+  pulse110:["Enable a Rule 110 gate by command","000001000000","Enable bits",0],
+  bell110:["Generate a clock break on the orbit","111","Phase / flip",0],
   strip110:["Repeat three Rule 110 cells", "001", "Three bits", 0],
   scan110:["Scan one Rule 110 row", "1001110100110101", "Input / edges", 0],
   fold110:["Read Rule 110 from the center out", "1001110100110101", "Input / edges", 0],
@@ -307,7 +310,7 @@ export const controllerModes={
   mini:["28-tick write","10110110","Pairs",2,1],
 };
 export const controllerBuilders={
-  strip110,scan110:ruleScan,fold110:ruleScan,twice110:ruleScan,fold2:ruleScan,atlas110:ruleScan,
+  ring110,pulse110:wave110,bell110:wave110,strip110,scan110:ruleScan,fold110:ruleScan,twice110:ruleScan,fold2:ruleScan,atlas110:ruleScan,
   qpriority:priority,qcommon:priority,qcopy:copy,bdot:approach,bedge:approach,bcollide:collide,bcut:collide,
   qsum:register,qthree:register,bglimpse:glimpse,bselect:selected,bpair:selected,
   qcompare:compare,qsplit:splitHead,qpace:splitHead,qdirect:direct,qchild:direct,qswap:replaceHead,qsync:syncHead,

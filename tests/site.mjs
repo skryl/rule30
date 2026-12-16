@@ -40,7 +40,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,835);
+  assert.equal(titles.size,854);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
@@ -593,6 +593,35 @@ function replayStorage(params) {
     assert.deepEqual(s.events.slice(0,5).map(e=>e.value),["001","011","111","111","101"]);
   }
   for(const word of ["10","011/A","001/C"])assert.throws(()=>storageRun(null,{mode:"strip110",word}));
+  for(let k=0;k<16;k++){
+    const word=k.toString(2).padStart(4,"0");
+    const run=replayStorage({mode:"ring110",word});
+    let v=word;
+    for(const [i,e] of run.events.entries()){
+      assert.deepEqual([e.tick,e.site,e.value],[5*i,-3*i,v]);
+      const wrap=v.at(-1)+v+v[0];
+      v=[0,1,2,3].map(j=>String((110>>parseInt(wrap.slice(j,j+3),2))&1)).join("");
+    }
+    const edited=replayStorage({mode:"ring110",word:word+"/B"});
+    assert.deepEqual(edited.events.slice(0,3).map(e=>e.raw),run.events.slice(0,3).map(e=>e.raw));
+    if(!k)assert.deepEqual(edited.events.slice(3,6).map(e=>e.value),["0111","1101","0111"]);
+  }
+  for(const [word,marks] of [["000000000000",[]],["000001000000",[90]],["100000000000",[]],["1".repeat(24),[18,72,126,180,234,288,342,396]]]){
+    const s=replayStorage({mode:"pulse110",word});
+    assert.deepEqual(s.ruleWave.marks,marks);
+  }
+  for(const start of ["111","001","010","000"])for(const change of ["","/1","/2"]){
+    const s=replayStorage({mode:"bell110",word:start+change});
+    if(start==="111"&&!change){
+      assert.deepEqual(s.ruleWave.marks,[17,173]);
+      assert.deepEqual(s.events.filter(e=>[17,56].includes(e.tick)).map(e=>e.raw),["000000001","000000000"]);
+      assert.deepEqual(s.events.filter(e=>[39,78].includes(e.tick)).map(e=>e.value),["001","010"]);
+    }
+    if(start==="111"&&change==="/1")assert.deepEqual(s.ruleWave.marks,[134,290]);
+    if(start==="111"&&change==="/2")assert.deepEqual(s.ruleWave.marks,[17,56,212]);
+  }
+  for(const [mode,word] of [["bell110","101"],["pulse110","0".repeat(25)],["ring110","0011/A"]])
+    assert.throws(()=>storageRun(null,{mode,word}));
   for(const mode of ["scan110","fold110","twice110","fold2"]){
     const twin=["twice110","fold2"].includes(mode);
     for(const word of [input,"1011/W","1/W","0","00101","100",input+input]){

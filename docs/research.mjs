@@ -108,10 +108,10 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"A reliable halt signal",
-    summary:"For (11, 00), a generated tape drives a stationary queue. Watch site −26 on every tick. Two consecutive lows occur exactly when the source eventually empties. This works on every finite input to that table. Queue and Bell still need an external reader for arbitrary tag programs.",
+    summary:"Watch site 2 for two consecutive lows. For every finite input to (00, 01), that single column reports whether the queue empties. The same test works for a decidable class of programs where every appended word has length divisible by the number of phases. Arbitrary tag programs still need an external reader.",
     needs:[
-      ["Queue", "Repeat the transfer on fresh generated data. Scan → Meter uses one slot determined by input length. Rejoin feeds a stored value back to a writer once."],
-      ["Bell", "Generate both sides of each comparison from live data. Rivet accepts consecutive matching highs, but its input digits still come from the installation."],
+      ["Queue", "Let generated data repeatedly decide whether to release the signal. In (00, 01), the initial barriers already decide whether it arrives. A late experimental edit can change the outcome."],
+      ["Bell", "Select the decisive bit during the run. Pin can report any live bit at a time specified in the initial layout. A general computation has no known last tick."],
       ["Either layout", "For one universal table, prove that the physical signal appears exactly when the source reaches its marked instruction, including silence on every nonhalting input."],
     ],
     groups:[
@@ -178,7 +178,7 @@ export const approaches=[
   {
     id:"simulation", name:"Simulation", short:"Simulation",
     gap:"Keep updating Rule 110",
-    summary:"Rule 110 is universal. If a single Rule 30 setup can run Cook’s Rule 110 computations for as long as needed and report their halts, Rule 30 inherits universality. Today we can choose any finite depth before startup. A different experiment keeps updating three adjacent cells forever. We still need both unlimited time and room for growing data in the same construction.",
+    summary:"Rule 110 is universal. If a single Rule 30 setup can run Cook’s Rule 110 computations for as long as needed and report their halts, Rule 30 inherits universality. A four-cell ring now updates forever from all sixteen starts. For large rows, Carousel reaches any depth chosen before startup. A general construction still needs both unlimited time and room for growing data.",
     needs:[
       ["Start from the program", "Encode the input between fixed periodic backgrounds without specifying a stopping time. Carousel currently needs more copies of the raw input for each extra generation."],
       ["Reuse generated rows", "Feed each new value to the neighboring updates that need it. Prove the same layout works at the next step as the active region grows. The cells can arrive at different ticks."],
@@ -186,6 +186,7 @@ export const approaches=[
     ],
     groups:simulationResults,
     notes:[
+      '<details><summary>Why can’t we just make the ring wider?</summary><p>Some Rule 110 inputs have the same next row. Rule 30 keeps their rightmost physical difference moving east. At the current ring speed a clean return has at most eight bits of history outside its packet. Twenty logical cells can have 277 histories for the same output, more than eight bits can hold. The bound applies to a synchronized return to a unique code. It leaves room for slower steps, stored history and different layouts.</p><a class="source" href="https://github.com/skryl/rule30/blob/b723ba5a4343c38afdcef7d144c3057aa9a5279e/SIMULATION110_CAPACITY.md">Read the bound →</a></details>',
       '<details><summary>How can one row be spread across many ticks?</summary><p>Think of a loop visiting array elements. At each scheduled place and time, one Rule 30 cell holds an answer. The simulator puts those answers in order so you can see the whole Rule 110 row. It never writes that assembled row back into the simulation.</p></details>',
       '<details><summary>Why doesn’t any chosen depth suffice?</summary><p>Choose a depth of 100 and the compiler can build a run to that depth. If the program halts at 101, that run need not reach the halt. We need one initialization that keeps working without a bound. The repeating three-cell strip can run forever but has only eight possible logical rows.</p></details>',
       '<details><summary>External theorem · Rule 110 universality</summary><p>Matthew Cook showed that periodic backgrounds and a finite program region suffice for universal computation in Rule 110. His construction supplies a distinctive local halt pattern. Our Lean results verify parts of the Rule 30 simulation. The transfer of the full computation and its halt condition is open.</p><a class="source" href="https://arxiv.org/abs/0906.3248">Cook’s construction →</a></details>',

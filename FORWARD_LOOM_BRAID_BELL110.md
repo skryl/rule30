@@ -1,5 +1,7 @@
 # A physical enable for the Pulse110 oscillator
 
+[Open the interactive run at tick 22](https://rule30.computer/#circuits?demo=growth&mode=bell110&t=22)
+
 Two successive laps deliver **the same eight-cell packet** to a
 receiver running the same command. A ninth cell, produced earlier on
 that orbit, decides whether the heartbeat misses a high. A diagnostic

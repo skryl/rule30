@@ -49,6 +49,7 @@ export function stage(key1="Pulse",key2="Register",moving=true) {
 }
 
 const colors = {
+  watch:["#7c5016","#ffca68"],
   normal:["#13202a","#41d3c4"],
   pulse:["#44335e","#c598ff"],
   data:["#354d28","#aeff6a"],
@@ -223,6 +224,7 @@ export class Player {
     }
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     const sim=this.sim, tick=this.tick;
+    const watch=sim.watchWindow?.(tick);
     const gutter=w<460 && sim.end<1000?34:46;
     const short=sim.end<18;
     const fit=sim.span>100?(w-gutter-14)/sim.span:short?Math.min(31,(w-gutter-14)/19):w<500?6:8;
@@ -269,11 +271,18 @@ export class Player {
             break;
           }
         }
+        // Mark one physical column even when the view follows a moving packet.
+        const marked=watch&&t>=watch.first&&t<=tick&&site===watch.site;
+        if(marked)palette=colors.watch;
         const px=x0+i*cw;
         ctx.fillStyle=palette[bit];ctx.fillRect(px,py,cw-gap,ch-gap);
         if(cw>=16&&ch>=14){
           ctx.fillStyle=bit?"#091718":"#ccd6db";ctx.textAlign="center";
           ctx.fillText(bit,px+(cw-gap)/2,py+(ch-gap)/2);ctx.textAlign="right";
+        }
+        if(marked){
+          ctx.strokeStyle="#ffca68";ctx.lineWidth=1;
+          ctx.strokeRect(px-.4,py-.4,cw-gap+.8,ch-gap+.8);
         }
         if(this.inspected) {
           const s=this.inspected;

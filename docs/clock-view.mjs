@@ -34,7 +34,7 @@ export const groups={
 };
 export const newGroups={
   "Stationary oscillators":["qbinary","qfour","qtrigger","qfree","qchord","qport","qflag","qreturn","reel","loopback","triplet","fourtag","station4","taglink","poll","rivet","scanmeter","thirteen","meter","recall85","plane","vote","cadence","exchange","repetition","pairfeed","forge","tripwire","wheel","holly","qduo","qneedle","qpocket","qstop"],
-  "Simulation":["scan110","fold110","atlas110","twice110","fold2","strip110"],
+  "Simulation":["scan110","fold110","atlas110","twice110","fold2","strip110","ring110","pulse110","bell110"],
   "Generated inputs and repeated tests":["qmatch","qislands","qspruce"],
   "External reading and physical alarms":["qreader","qalias","qpanel","qcut","qgrove"],
   "Queue and Bell signals":["qpriority","qcommon","qcopy","bdot","bedge","bcollide","bcut"],
@@ -224,7 +224,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     $(".intro h1").textContent=describe[m][0];
     $(".intro p").textContent=describe[m][1];
     $("#c-mode").value=m;
-    $("#c-rows").hidden=!s.ruleScan&&!s.ruleStrip;
+    $("#c-rows").hidden=!s.ruleScan&&!s.ruleStrip&&!s.ruleWave;
     $("#c-state-label").hidden=!state;
     $("#c-state-label span").textContent=extended?({tagqueue:"Program",tide:"Remote bit",threegate:"Remote bit",equity:"Command",renew:"First +1",balances:"Flip site",deck:"Address",listen:"Initial Z",writeback:"Flip site",duplex:"Direction",fourkey:"DBAC",rayread:"Visit",recall:"AB",quadops:"Flag",vault:"H",speednand:"Bit",journey:"Bit",lasting:"Bit",dfa:"Start",duetgates:"Start",duetloop:"Start",duetwatch:"Start",gatepair:"ABC",writegate:"AB",rate:"AB",rhythm:"AB",stagger:"ABC",port:"Switch",borrow:"Borrow",addressed:"A",far:"AB",quarter:"AB",marked:"AB",outpost:"VUW",remotegate:"VU",returnline:"V",counted:"Route",remote:"PQ",radial:"PQAB",pace:"AB",timed:"ABC",switch:"X",ripple:"ABC",policy:"AB",handoff:"AB",counterflip:"AB",dualread:"AB",third:"ABC",drive:"AB",bankroute:"AB",bankpoll:"AB",compose:"AB",outputs:"AB",travelpair:"XY",frontnor:"XY",reload:"ABC",select:"AB",gate8:"ABC",beacon:"AB",front:"Gate",live:"Inputs",twin:"AB",target:"X",mini:"X",supply:"X",watchgate:"AB",sensor:"On hit",couple:"XY",echo:"Inputs",boundary:"Bit",edge:"AB",grow:"Pass",twice:"V",dispatch:"Input",wave:"Selector",dual:"XY",trip:"Input",capture:"Phase",banks:"S XX YY R",address:"AB S MM R",coupled:"XX YY",sequence:"ABCD",tape:"UV",alarm:"State",store:"Input",actions:"DCBA",reread:"First visit",add:"Phase",router:"ABD",pulses:"TAB",lookup:"ABCD",paired:"ABCDZ",single:"ABCDZ",toffoli:"TXAB",tiles:"XY",five:"State",forward:"Bit"}[m]??"Flag"):m==="four"?"Phase":"Bit";
     const total=extended?options[m][3]:m==="four"?4:2;
@@ -275,6 +275,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     const i=s.index(t),e=s.events[i],next=s.events[i+1];
     if(!$("#c-live").hidden)updateLive($("#c-live"),s,t);
     if(s.scans)$("#c-scans").innerHTML=scanRows(s.scans,t);
+    if(s.ruleWave)$("#c-rows").innerHTML=scanMonitor(s,t);
     if(last===e)return;
     last=e;
     if(s.ruleScan||s.ruleStrip)$("#c-rows").innerHTML=scanMonitor(s,t);
@@ -388,7 +389,7 @@ export function clockView({main,params,share,navTo,shareButton,intro,spec,demo="
     player.pause();
     const panel=$("#c-live");
     panel.scrollIntoView({block:"center"});
-    (panel.querySelector('.rs-bits .now,[data-strip-row][aria-current="step"]')??panel.querySelector(".rs-bits button"))?.focus({preventScroll:true});
+    (panel.querySelector('.rs-bits .now,[data-strip-row][aria-current="step"],[data-turn][aria-current="step"]')??panel.querySelector(".rs-bits button,[data-turn]"))?.focus({preventScroll:true});
   };
   $("#c-follow").onclick=()=>{
     const s=player.sim;

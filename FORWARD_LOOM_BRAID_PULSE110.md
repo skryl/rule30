@@ -1,5 +1,7 @@
 # Three computed inputs on every turn and a local oscillator break
 
+[Open the interactive run at tick 96](https://rule30.computer/#circuits?demo=growth&mode=pulse110&t=96)
+
 An eight-cell station turns three actual Rule 30 cells into three
 new cells. Every output depends on every input. On its ordinary
 instruction, the third output is exactly the Rule 110 update of the

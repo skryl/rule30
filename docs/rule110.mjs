@@ -181,6 +181,12 @@ export function displayScan(panel,s,t){
 export function scanMonitor(s,t){
   const visible=row=>row.map(sample=>t<sample.t?"·":sample.value).join("");
   const line=(label,bits)=>`<span>${label}<b>${bits}</b></span>`;
+  if(s.ruleWave){
+    const {pattern}=s.ruleWave;
+    const {site,bits,matched}=s.watchWindow(t);
+    return line("Target",pattern)+line("Read",bits)+
+      '<span class="watch-hint">'+(matched?"Match":"Amber")+" · site "+site+" · Inspect ↓</span>";
+  }
   if(s.ruleStrip){
     const i=s.index(t);
     return line("Input",s.ruleStrip.bits)+(i>1?line("Gen "+(i-1),s.events[i-1].value):"")+
@@ -219,21 +225,67 @@ export function strip110(p){
   return finish(sim,{...p,flip:false},events,{span:51,siteAxis:true,canFlip:false,ruleStrip:{bits,trial,edit}});
 }
 
+
+// Four logical digits wrap around. Each returned packet has a direct
+// bijective code in its last four cells. Decode those cells at the
+// current tick, including the two local functions normally read at t+1.
+const ringCodes=[28369,7202,20058,11313,28875,2139,21073,16081,61190,41041,50567,40145,61569,48849,56529,34433];
+const struck={"0000":"0111","0111":"0000","1011":"1011","1101":"0000","1110":"1110"};
+const ringCode=word=>little(ringCodes[parseInt(word,2)],16);
+function decodeRing(raw){
+  const [p,q,r,s]=raw.slice(12).split("").map(Number);
+  return [s,1^p^(q|r),q^(r|s),1^r].join("");
+}
+export function ring110(p){
+  if(!/^[01]{4}(?:\/B)?$/.test(p.word))throw Error("Use four bits, or add /B to change the B contact after tick 11.");
+  const [bits,trial]=p.word.split("/"),end=80;
+  const edit=trial?[11,7]:null;
+  const sim=packedOrbit(row("1"+ringCode(bits),-1,"01011110000110"),end,-156,92,edit?new Map([edit]):null);
+  let expected=bits;
+  const events=range(17).map(k=>{
+    const j=-3*k,t=5*k;
+    const e=point(sim,t,j,16,[12,13,14,15],"G"+k,"Generation "+k,"","Decoded ABCD");
+    const value=decodeRing(e.raw);
+    check(value===expected&&e.raw===ringCode(value));
+    e.value=value;
+    const wrap=value.at(-1)+value+value[0];
+    const next=range(4).map(i=>reference(...wrap.slice(i,i+3))).join("");
+    expected=trial&&k===2?struck[value]:next;
+    e.info=trial&&k===2?"After tick 11 the diagnostic run flips site 7, the B contact. Four more ticks regenerate a complete code.":
+      k===0?"Read the last four green cells as one code for ABCD. A and D are neighbors on the ring.":
+      k===16?"The preview stops here. On the repeating background this four-cell ring runs forever.":
+      "The packet moved three sites west. Its last four cells encode "+value+". All sixteen physical cells have regenerated.";
+    return e;
+  });
+  return finish(sim,{...p,flip:false},events,{span:56,siteAxis:true,canFlip:false,ruleStrip:{bits,trial,edit,ring:true}});
+}
+
+
 export function stripPanel(s){
-  const {trial}=s.ruleStrip;
-  const pick=(value,title)=>`<button data-loop-input="${value}" data-loop-at="${value.includes("/")?18:0}" aria-pressed="${s.word===value}">${title}</button>`;
+  const {trial,bits,ring}=s.ruleStrip,n=bits.length;
+  const pick=(value,title,t=0)=>`<button data-loop-input="${value}" data-loop-at="${t}" aria-pressed="${s.word===value}">${title}</button>`;
+  const extra=ring?`<small>The highlighted four cells encode a whole ring. Every five ticks the code shifts three places west. Select a generation to inspect its encoding.</small>
+    <div class="row">${pick("0000","All zero",15)}${pick("0000/B","Flip B at 11",15)}${bits==="0000"?"":pick(bits+(trial?"":"/B"),trial?"Remove flip":"Try flip on "+bits,15)}</div>
+    <small>On 0000 a single flip at site 7 after tick 11 starts a repeating 0111 ↔ 1101 cycle. This diagnostic changes one cell during the run.</small>`:
+    `<small>Each row holds three live cells. Select a generation to see its full code on the physical grid. A new row appears every six ticks.</small>
+    <div class="row">${pick("001","Start at 001")}${pick("001/A","Flip A at 12",18)}${pick("001/B","Flip B at 12",18)}</div>
+    <small>From 001 the second generation is 111. Change either A or B in a separate run and watch the middle bit in generation 3. It stays out of phase forever.</small>`;
   return `<div class="choice-chart strip-board">
-    <div class="row spread"><h3>Rule 110 · Three cells</h3><span>Zero boundaries · ${trial?"Diagnostic flip "+trial:"Ordinary run"}</span></div>
-    <div class="row">${range(8).map(i=>i.toString(2).padStart(3,"0")).map(v=>pick(v,v)).join("")}</div>
+    <div class="row spread"><h3>Rule 110 · ${ring?"Four cells":"Three cells"}</h3><span>${ring?"Periodic ring":"Zero boundaries"} · ${trial?"Diagnostic flip "+trial:"Ordinary run"}</span></div>
+    <div class="row">${range(2**n).map(i=>i.toString(2).padStart(n,"0")).map(v=>pick(v,v)).join("")}</div>
+    ${ring?'<div class="ring-code" data-ring-code></div>':""}
     <div class="strip-rows">${s.events.map((e,i)=>`<button data-pass="${e.tick}" data-strip-row="${i}" aria-label="Generation ${i} at tick ${e.tick}">
-      <small>G${i}</small><span><b>·</b><b>·</b><b>·</b></span></button>`).join("")}</div>
-    <small>Each row holds three live cells. Select a generation to see its full code on the physical grid. A new row appears every six ticks.</small>
-    <div class="row">${pick("001","Start at 001")}${pick("001/A","Flip A at 12")}${pick("001/B","Flip B at 12")}</div>
-    <small>From 001 the second generation is 111. Change either A or B in a separate run and watch the middle bit in generation 3. It stays out of phase forever.</small>
+      <small>G${i}</small><span>${"<b>·</b>".repeat(n)}</span></button>`).join("")}</div>
+    ${extra}
   </div>`;
 }
+
 export function displayStrip(panel,s,t){
   const i=s.index(t);
+  if(s.ruleStrip.ring){
+    const e=s.events[i];
+    panel.querySelector("[data-ring-code]").textContent="Sites "+(e.site+12)+"…"+(e.site+15)+" · "+e.raw.slice(12)+" → ABCD "+e.value;
+  }
   for(const [k,b] of panel.querySelectorAll("[data-strip-row]").entries()){
     b.setAttribute("aria-current",k===i?"step":"false");
     if(b.dataset.seen===String(k<=i))continue;
@@ -242,5 +294,119 @@ export function displayStrip(panel,s,t){
       cell.dataset.bit=k<=i?s.events[k].value[j]:"";
       cell.textContent=cell.dataset.bit||"·";
     }
+  }
+}
+
+// The program supplies only command words. Each station below is read
+// back from the same Rule 30 orbit, including the live ninth cell in Bell.
+const onWire=abc=>little(128*abc[0]+32*abc[1]+16*abc[2],8);
+export function wave110(p){
+  const bell=p.mode==="bell110";
+  if(bell&&!/^(?:111|001|000|010)(?:\/[12])?$/.test(p.word))
+    throw Error("Start with 111, 001, 010 or 000. Use /1 or /2 for a separate enable flip.");
+  if(!bell&&!/^[01]{1,24}$/.test(p.word))throw Error("Choose 1 to 24 commands. Use 0 for ordinary and 1 for enabled.");
+  const [bits,trial]=p.word.split("/"),start=bell?bits:"111",laps=bell?8:bits.length;
+  const period=bell?39:18,stride=bell?18:9,end=laps*period;
+  const edit=trial?(trial==="1"?[17,-1]:[56,-19]):null;
+  let width=0,state=0n;
+  function send(command,w,ticks){
+    width+=w;
+    state=(state<<BigInt(w))|BigInt(command);
+    for(let i=0;i<ticks;i++)state^=state>>1n|state>>2n;
+  }
+  for(let k=0;k<laps;k++){
+    if(bell){send(58916353,26,17);send(1048514347,31,22);}
+    else send(bits[k]==="1"?5244898:8080241,27,18);
+  }
+  const tape=preload(end,little(state,width),[0]);
+  const sim=packedOrbit(row(tape+onWire(start),-width),end,-stride*laps-130,140,edit?new Map([edit]):null);
+  const turns=[],events=[],hits=[];
+  let expected=start;
+  for(let k=0;k<=laps;k++){
+    const t=period*k,j=-stride*k;
+    const first=point(sim,t,j,8,[7,5,4],"L"+k,"Lap "+k,"","ABC");
+    check(first.raw===onWire(expected)&&first.value===expected);
+    events.push(first);
+    if(k===laps){
+      first.info="End of the preview. All three green cells came from the previous instruction.";
+      break;
+    }
+    let input=first,enable=Number(bits[k]);
+    if(bell){
+      first.info="The sender computes the next packet and a separate enable bit. Both travel nine cells west to the receiver.";
+      input=point(sim,t+17,j-9,9,[7,5,4],"R"+k,"Receiver "+k,"","ABC");
+      events.push(input);
+      check(input.value===({"111":"000","001":"000","010":"111","000":"001"})[first.value]);
+      check(input.raw.slice(0,8)===onWire(input.value));
+      const wire=+input.raw[8],flip=edit?.[0]===input.tick;
+      enable=wire^Number(flip);
+      input.info="Site "+(j-1)+" carries "+wire+". "+(flip?"The diagnostic flip changes it to "+enable+" after this tick. ":
+        "The ninth bit was produced by Rule 30. ")+(input.value==="000"?"With a blank packet it selects the next state.":"For this packet both enable settings agree.");
+    }else first.info=enable?"A 1 on the program tape enables a break. It takes effect only on 000.":
+      "The ordinary instruction makes three new bits. Its C output is Rule 110 of the three current bits.";
+    const fire=input.value==="000"&&enable===1;
+    if(fire)hits.push(input.tick);
+    expected=(enable?[58,42,111]:[42,59,110]).map(f=>f>>parseInt(input.value,2)&1).join("");
+    turns.push({input,enable,fire});
+  }
+  // Start a new fixed-column observation at every tick. An alarm becomes
+  // visible only after the last reading of the complete window.
+  const pattern=bell?"000000":"0000010";
+  const column=t=>bell?1-Math.floor(6*t/13):-Math.floor(t/2);
+  const traces=range(end-pattern.length+2).map(t=>
+    range(pattern.length).map(i=>sim.cell(t+i,column(t))).join(""));
+  const marks=traces.flatMap((v,t)=>v===pattern?[t]:[]);
+  if(!edit)check(marks.join(",")===hits.join(","));
+  return finish(sim,{...p,flip:false},events,{span:61,siteAxis:true,canFlip:false,
+    watchWindow(t){
+      const offset=t-pattern.length+1,first=Math.max(0,offset);
+      const bits=offset<0?traces[0].slice(0,t+1)+"·".repeat(-offset):traces[first];
+      return {site:column(first),first,bits,matched:bits===pattern};
+    },
+    ruleWave:{bell,trial,period,turns,pattern,marks}});
+}
+
+export function wavePanel(s){
+  const {bell,trial,turns,pattern}=s.ruleWave;
+  const pick=(word,label,t)=>`<button data-loop-input="${word}" data-loop-at="${t}" aria-pressed="${s.word===word}">${label}</button>`;
+  const inputs=bell?[["111","First packet",17],["001","Other phase",17],["111/1","Flip at 17",39],["111/2","Flip at 56",78]]:
+    [["000000000000","No enable",108],["000001000000","Meet 000",96],["100000000000","Meet 111",108]];
+  return `<div class="choice-chart wave-board">
+    <div class="row spread"><h3>${bell?"Generated enable":"Programmed enable"}</h3><span>${trial?"Diagnostic flip":"Ordinary run"}</span></div>
+    <div class="row">${inputs.map(args=>pick(...args)).join("")}</div>
+    <p>${bell?"Compare the packets at ticks 17 and 56 from 111. Both are blank. The extra cell D decides which answer the receiver sends back.":
+      "Enable a turn with 1. A blank packet changes the rhythm only when it meets that instruction. Select a turn to see its input."}</p>
+    <div class="wave-strip">${turns.map(({input},k)=>`<button data-pass="${input.tick}" data-turn="${k}" aria-label="Receiver at tick ${input.tick}">
+      <small>t ${input.tick}</small><b>···</b><span>${bell?"D":"E"} ·</span><strong>···</strong></button>`).join("")}</div>
+    <small>Top to bottom · ABC input, ${bell?(trial?"D after any flip":"computed D"):"enable E"}, next ABC. An amber answer marks a missing high on the middle wire.</small>
+    <div class="wave-watch">
+      <div>Watch for <b>${pattern}</b><small data-watch-site></small></div>
+      <div>Latest reading <b data-watch-value></b><small>One column per test</small></div>
+      <div>Match starts <b data-watch-hits></b><small>Completed tests only</small></div>
+    </div>
+    <small>Each tick starts a ${pattern.length}-tick test at site ${bell?"1 − ⌊6t / 13⌋":"−⌊t / 2⌋"}. The starting site moves. Each test stays in its own column.</small>
+  </div>`;
+}
+
+export function displayWave(panel,s,t){
+  const {bell,turns,period,marks,pattern}=s.ruleWave;
+  const {site,bits,matched}=s.watchWindow(t);
+  const start=t-pattern.length+1;
+  panel.querySelector("[data-watch-site]").textContent=start<0?"Collecting samples":"Site "+site+" · t "+start+"–"+t;
+  const value=panel.querySelector("[data-watch-value]");
+  value.textContent=bits;
+  value.classList.toggle("matched",matched);
+  panel.querySelector("[data-watch-hits]").textContent=marks.filter(u=>u<=start).join(", ")||"—";
+  const stage=s.index(t);
+  if(panel.dataset.stage===String(stage))return;
+  panel.dataset.stage=stage;
+  for(const [k,b] of panel.querySelectorAll("[data-turn]").entries()){
+    const {input,enable,fire}=turns[k];
+    const ready=t>=input.tick,done=t>=(k+1)*period;
+    b.setAttribute("aria-current",ready&&!done?"step":"false");
+    b.querySelector("b").textContent=ready?input.value:"···";
+    b.querySelector("span").textContent=(bell?"D ":"E ")+(ready?enable:"·");
+    b.querySelector("strong").textContent=done?s.events[(k+1)*(bell?2:1)].value:"···";
+    b.classList.toggle("miss",done&&fire);
   }
 }

@@ -10,7 +10,7 @@ import * as canals from "./halt-canal-notes.mjs";
 import * as registers from "./halt-register-notes.mjs";
 import * as live from "./halt-live-notes.mjs";
 import {titles,notes,steps,results} from "./halt-line-notes.mjs";
-export const haltRevision="a14367bd73901c9effaa9a70948281b2e16d69fe";
+export const haltRevision="b723ba5a4343c38afdcef7d144c3057aa9a5279e";
 
 export const haltTitles={
   ...retry.titles, ...autonomous.titles, ...oscillators.titles, ...feedback.titles, ...reading.titles, ...trials.titles, ...receivers.titles, ...contacts.titles, ...canals.titles, ...registers.titles, ...live.titles, ...titles,
@@ -132,6 +132,16 @@ export function haltTimeline(s,link){
 const run=(mode,t,word="")=>"circuits?demo=growth&mode="+mode+"&t="+t+(word?"&word="+encodeURIComponent(word):"");
 export const simulationResults=autonomous.simulation(haltRevision,run);
 export const haltResults=[
+  ["Run a physical alarm without the tape reader",[
+    ["A fixed alarm for all phase-aligned tables","If every appendant length is divisible by the number of phases, site 2 reports exhaustion on every finite input. The installer analyzes productive phases. This program class is decidable.",["FlareForestSimulation","Forest.correct",haltRevision,82]],
+    ["Every binary tape for (00, 01)","One literal cell per input symbol suffices. Three lows at sites 1 through 3, then a second low at site 2, signal exhaustion after the queue empties. Initial barriers decide which inputs keep running.",["CompassQueueFlareReelFullResult","Reel.Full.result",haltRevision,70]],
+    ["Intervene on pending generated symbols","After the originals are gone, a simultaneous edit to any subset of pending slots can suppress a signal already in flight. These late writes are diagnostic interventions.",["CompassQueueFlareReelResult","Reel.intervention",haltRevision,53]],
+    ["A physical signal across arbitrary distance","Two generated values select an early report, a late report or an indefinitely quiet detector at the same four sites. The sender can be arbitrarily far away.",["WatchHeadCanalTwinGateRailResult","TwinGate.Rail.result",haltRevision,48]],
+    ["A single sampled bit controls a stationary clock","Sample a cell at a chosen tick, leaving every cell to its east unrestricted. A high produces the local pattern 0010. A low keeps the oscillator running forever.",["CompassBellApertureSevenSoundPortRivetPinSignal","Pin.solve",haltRevision,51]],
+    ["Accumulate a word with a two-input gate","The register combines its old value with the next bit using a chosen binary Boolean function. Its final state controls a stationary receiver. The number of updates is set at installation.",["CompassBellApertureSevenSoundPortRivetRailLogic","Rail.binary",haltRevision,24]],
+    ["Every input can affect the clock","For parity, reversing any one live control cell changes the final outcome. Each eight-tick instruction contributes to the calculation.",["CompassBellApertureSevenSoundPortRivetRailLogic","Rail.each",haltRevision,47]],
+    ["A halt test after arbitrarily many writes","A fixed tag table can make unboundedly many independent choices about where to append a zero. The choices change the tape but preserve the branch determining exhaustion.",["CompassBellApertureSevenSoundPortRivetAbacusSignal","Abacus.solve",haltRevision,54]],
+  ]],
   ...autonomous.results(haltRevision,run),
   ["Four readings of one fixed cell",[
     ["Two changes identify the phase","Only one pair of variable moments can be 793 ticks apart on the Choral column. The comparison needs no turn counter.",["CompassBellCrestTempoFieldCarryPing","Ping.synced",haltRevision,70],"circuits?demo=ping&word=1&t=755333"],

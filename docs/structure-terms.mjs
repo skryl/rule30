@@ -505,7 +505,23 @@ entry("Rule 110 window","scan110",15,[-3,-6,-9],
   "sliding window adjacent cells cellular automaton one generation",
   15);
 
+entry("Rule 110 strip","strip110",12,[0,1,2],
+  "Three adjacent logical cells evolve between fixed zero neighbors. Every six ticks all three results become the new inputs.",
+  "The three data cells started at sites 8…10. After two updates they are at sites 0…2 and read 111. The whole eleven-cell packet regenerated.",
+  "DOUBLE_RELAY_REEL_THREE","bounded clean return three cells");
+entry("Rule 110 ring","ring110",10,span(6,4),
+  "The first and last of four logical cells are neighbors. All sixteen initial words work with the same western background.",
+  "At tick 10, the four highlighted sites read 1100. The local code decodes them as 0111. Five ticks later the entire packet has moved three sites west.",
+  "DOUBLE_RELAY_REEL_FOUR","wraparound periodic circular boundary");
 topic="control";
+entry("Generated enable","bell110",17,span(-9,9),
+  "A control bit produced on the same orbit as the data it acts on.",
+  "Read eight zeros followed by a one. That last site, −1, controls the reply. Its high selects 001. A diagnostic flip changes the reply to 010.",
+  "FORWARD_LOOM_BRAID_BELL110","ninth bit blank station pulse");
+entry("Blank packet","bell110",56,span(-27,9),
+  "A second copy of the same eight-cell receiver state with a new value on the control wire.",
+  "All nine sites are now zero. The receiver still sees the same command, but the low at −19 selects 010 instead of 001.",
+  "FORWARD_LOOM_BRAID_BELL110","generated enable second arrival",39);
 entry("Selector","deck",11,[2],
   "A control that chooses one of two possible values or actions.",
   "Two candidate bits and an address arrive first. The selected value is read at site 2 three ticks after that meeting.","guide/memory","multiplexer mux choice");
@@ -649,6 +665,14 @@ entry("Paired generations","fold2",57,[-28],
   "Rule 110 two rows orbit fixed depth",
   35);
 
+entry("Moving alarm","bell110",22,[-6],
+  "A new column starts a six-tick test every tick. Each individual test stays in its own column.",
+  "At site −6, ticks 17 through 22 are all low. The event indicates a phase change in a repeating four-state loop.",
+  "FORWARD_LOOM_BRAID_BELL110","local vertical six zeros moving path",12);
+entry("Pulse marker","pulse110",96,[-45],
+  "A seven-tick vertical pattern reports that an enabled gate met a blank packet.",
+  "Read 0000010 at site −45 from tick 90 through tick 96. This completes twelve ticks before the missing high at 108.",
+  "FORWARD_LOOM_BRAID_PULSE110","phase marker Rule 110 oscillator heartbeat",15);
 topic="space";
 entry("Site","loopback",11,[22],
   "One cell address on the infinite line. We choose site 0 as a reference. Negative sites lie west and positive sites east.",
