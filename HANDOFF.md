@@ -1,24 +1,26 @@
 # Rule 30 universality research handoff
 
-Resume [skryl/rule30](https://github.com/skryl/rule30) on `main`.
-Use the current root modules and test suite. The
-[December 15 draft snapshot](https://github.com/skryl/rule30/tree/77162ea/wip/checkpoint)
-at `77162ea` predates the results below. Keep it as a historical
-record. The six tracks have since resumed.
+**Paused on 16 December 2026. Rule 30 universality remains open.**
+Start with [GitHub issue #9](https://github.com/skryl/rule30/issues/9)
+for the six assignments, proof status and priorities. The
+[December 16 checkpoint](wip/2026-12-16/README.md) contains the
+unmerged drafts, the known Lean error, checksums and recovery commands.
+Use `main` and assume the two former outside teams are inactive.
 
-**Rule 30 universality is open.** Focus all available research agents on
-a **physical local halt signal for cyclic tag computation**. Keep Queue
-as the leading route and Bell as the parallel route. The immediate
-problem is to detect a genuine marked command at an unknown time while
-rejecting every unrelated pulse, including all pulses on infinite
-nonhalting runs.
+Keep dedicated researchers on both the original five-rule Bobbin and
+eight-rule Bobbin. The first integration target is a stationary alarm
+on the same unmodified Rule 30 orbit as the computation. The eight-rule
+sender still needs external control. The five-rule table's general
+expressive power is open. A proof for the separate Penta table does
+not establish universality for the original Bobbin table.
 
-## Current starting points for the oscillator work
+## Historical starting points for the oscillator work
 
-Three groups coordinate via [issue 1](https://github.com/skryl/rule30/issues/1).
-All publish to main. Team C owns the moving sender and guarded codes. Fetch before integrating and preserve both lists of
-Lean imports and declaration checks. The [Structures page](https://rule30.computer/#structures)
-links the physical examples to their replays.
+The notes below describe earlier experiments and priorities.
+[Issue #1](https://github.com/skryl/rule30/issues/1) contains the prior
+coordination history. The [December 15 snapshot](wip/checkpoint/README.md)
+and [Structures page](https://rule30.computer/#structures) provide
+background and replays.
 
 * **First priority**. [Scan → Meter](CYCLIC_SCAN_CANAL.md) now uses
   a runtime FIFO decision to drive the [Coupler](COUPLER.md) and

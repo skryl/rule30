@@ -1,8 +1,11 @@
 # Unfinished Rule 30 research
 
-**Latest handoff.** Read the [agent brief](../HANDOFF.md) and
-[cyclic tag halt checkpoint](checkpoint/README.md) for the six
-active research directions, proof status and restart commands.
+**Paused on 16 December 2026.** Start with
+[GitHub issue #9](https://github.com/skryl/rule30/issues/9) and the
+[December 16 checkpoint](2026-12-16/README.md) for the six assignments,
+proof status, outstanding drafts and restart commands. The
+[agent brief](../HANDOFF.md) and [December 15 checkpoint](checkpoint/README.md)
+also preserve earlier work.
 
 ## Earlier work
 
