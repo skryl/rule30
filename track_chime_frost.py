@@ -35,18 +35,22 @@ def compile_runner(path):
          str(ROOT/"track_chime_frost.cpp"), "-o", str(path)], check=True)
 
 
-def replay(executable, count=2, backend="auto"):
+def replay(executable, count=2, backend="auto", pins=False):
     if not 1 <= count <= 3:
         raise ValueError("choose 1 to 3 visits")
     request = []
     for rule, tape in JOBS:
         # Bit 105 is ray zero. The literal starts at site 15.
-        data = initial(Program((rule,)), tape).data
-        if len(data) != 6:
+        layout = Program((rule,))
+        data = initial(layout, "").data+"0"+tape[::-1] if pins else initial(layout, tape).data
+        if len(data) != 6+int(pins):
             raise ValueError("expected one data and one rule bit")
         low, high = 0, int(data[::-1], 2) << (105+15-64)
-        request.append(f"{low} {high} {tape} {rule}")
-    reply = run([str(executable), backend, str(count)], input="\n".join(request)+"\n",
+        request.append(f"{low} {high} {rule}" if pins else f"{low} {high} {tape} {rule}")
+    command = [str(executable), backend, str(count)]
+    if pins:
+        command.append("--pins")
+    reply = run(command, input="\n".join(request)+"\n",
                 text=True, stdout=PIPE, check=True).stdout.splitlines()
     result = [[] for _ in JOBS]
     for line in reply[1:]:
@@ -77,11 +81,12 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--count", type=int, default=2)
     parser.add_argument("--backend", default="auto")
+    parser.add_argument("--pins", action="store_true", help="read input from raw sites only")
     args = parser.parse_args()
     with TemporaryDirectory() as d:
         path = Path(d)/"frost"
         compile_runner(path)
-        mode, records = replay(path, args.count, args.backend)
+        mode, records = replay(path, args.count, args.backend, args.pins)
         print(mode)
         for job, row in zip(JOBS, records):
             print(job, "".join(r.symbol for r in row))

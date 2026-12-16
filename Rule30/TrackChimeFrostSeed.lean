@@ -1,8 +1,8 @@
 import Rule30.TrackChimeSlateLoader
 
 /-! A finite literal patch on blank exteriors. The first one
-is at 15. The blank column after the patch is exactly the
-number of initial binary dividers. -/
+is at 15. The default layout ends just before the number of
+initial binary dividers. The final column itself is also free. -/
 namespace Rule30.TrackChime.Frost
 open HiddenTile.Ivy.Fifo (Word)
 open Rotor.Front.Pair.Compass.Queue.Fast (Clock)
@@ -12,29 +12,49 @@ set_option maxHeartbeats 500000
 
 variable (p : CTS.Program) (w : Word)
 
-def row : Row := fun i => (TrackOrigin.literal p).row w (i-15)
+/-- The scan works uniformly for all finite patches in this range.
+The original literal layout remains the default. -/
+class Layout where
+  bits : Row
+  first : Center.Edge bits 15
+  last : ∀i : Int,↑(origin p w)<i → bits i=false
+
+def literal : Row := fun i => (TrackOrigin.literal p).row w (i-15)
 
 theorem size : origin p w=15+((TrackOrigin.literal p).data w).length := by
   unfold origin Sieve.base Sieve.rim
   omega
 
-theorem edge : Center.Edge (row p w) 15 := by
-  unfold row
+theorem literalEdge : Center.Edge (literal p w) 15 := by
+  unfold literal
   rw [TrackOrigin.literalRow]
   exact ⟨(TrackOrigin.ready p w).1.1,fun i h => (TrackOrigin.ready p w).1.2 _ (by omega)⟩
 
-theorem blank (i : Int) (l : ↑(origin p w)≤i) : row p w i=false := by
-  rw [row,TrackOrigin.literalRow]
+theorem blank (i : Int) (l : ↑(origin p w)≤i) : literal p w i=false := by
+  rw [literal,TrackOrigin.literalRow]
   apply TrackOrigin.tail
   rw [size] at l
   simp only [TrackOrigin.literal,List.length_append,List.length_cons,List.length_nil] at l
   omega
 
+instance (priority := low) standard : Layout p w where
+  bits := literal p w
+  first := literalEdge p w
+  last := fun i l => blank p w i (Int.le_of_lt l)
+
+variable [layout : Layout p w]
+
+def row : Row := layout.bits
+
+theorem edge : Center.Edge (row p w) 15 := layout.first
+
+theorem beyond (i : Int) (h : ↑(origin p w)<i) : row p w i=false := layout.last _ h
+
 theorem above (i : Int) (l : ↑(origin p w)≤i) :
     Ruler.frame (row p w) 1 i=row p w i := by
-  rw [Ruler.frame,run,run,Rule30.step,blank p w _ (by omega),blank p w _ (by omega),
-    blank p w _ (by omega),blank p w _ l]
-  rfl
+  rw [Ruler.frame,run,run,Rule30.step,show i+↑(1:Nat)-1=i by omega,
+    beyond p w (i+↑(1:Nat)) (by omega),beyond p w (i+↑(1:Nat)+1) (by omega)]
+  simp [localRule]
 
 def limit (k : Nat) := origin p w+2*2^k-15
 

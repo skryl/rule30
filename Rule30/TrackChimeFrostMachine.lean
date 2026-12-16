@@ -30,7 +30,7 @@ def stack (v : Nat → Message p) (f : Wire) : Nat → Cell p
   | 0 => blankCell p
   | n+1 => (Slate.advance (stack v f n) (v n) (f n)).1
 
-variable (p : CTS.Program) (w : Word)
+variable (p : CTS.Program) (w : Word) [layout : Layout p w]
 
 def boot (n : Nat) : Message p :=
   Slate.inject p (Slate.partway (Slate.widthChain p w) (origin p w) n)

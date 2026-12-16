@@ -72,7 +72,7 @@ def silent (p : CTS.Program) : Tile p :=
 
 theorem quiescent (p : CTS.Program) : rule (silent p) (silent p) (silent p)=silent p := rfl
 
-variable (p : CTS.Program) (w : Word)
+variable (p : CTS.Program) (w : Word) [layout : Layout p w]
 
 def load (u n : Nat) : Post :=
   some (Slate.loadedAt (Slate.widthChain p w) u n,Slate.loadedAt (Divider.parts p w) u n)
@@ -80,6 +80,7 @@ def load (u n : Nat) : Post :=
 def input (u n : Nat) : Pair :=
   (Slate.partway (Slate.widthChain p w) u n,Slate.partway (Divider.parts p w) u n)
 
+omit layout in
 theorem feeding (u n : Nat) :
     feed (load p w u n) (input p w u n)=(load p w u (n+1),input p w (u+1) n) := by
   simp only [feed,load,input,Slate.tick]
@@ -100,7 +101,7 @@ theorem tails (x : Int) (h : x<0 ∨ 2*↑(origin p w)<x) : seed p w x=silent p 
   have e : row p w x=false := by
     rcases h with l|l
     · exact (edge p w).2 _ (by omega)
-    exact blank _ _ _ (by omega)
+    exact beyond _ _ _ (by omega)
   simp [seed,silent,e,startup,show x≠0 by omega,
     show ¬(0≤x ∧ x≤2*↑(origin p w) ∧ x%2=0) by omega]
 

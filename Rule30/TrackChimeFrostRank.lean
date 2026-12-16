@@ -28,11 +28,12 @@ theorem strict (c : Clock) (K : Nat) : ∀i j,i<j → pos c K i<pos c K j := by
 def At (K : Nat) (a : Nat → Nat) (j n : Nat) :=
   ∃r b,j=a r ∧ n=2^(K+r)*b ∧ b%2=1
 
-variable (p : CTS.Program) (w : Word)
+variable (p : CTS.Program) (w : Word) [layout : Layout p w]
 
 def old := pos (Sieve.field p w) (origin p w)
 def addr := pos (board p w) (origin p w)
 
+omit layout in
 theorem split (n : Nat) (g : Slate.start p w n=true) (h : 0<n) :
     ∃r b,n=2^(origin p w+r)*b ∧ b%2=1 := by
   rw [Slate.start,decide_eq_true_eq] at g
@@ -44,11 +45,13 @@ theorem split (n : Nat) (g : Slate.start p w n=true) (h : 0<n) :
   obtain ⟨r,b,t,m⟩ := Sieve.valuation _ l
   exact ⟨r,b,by rw [e,t,Nat.pow_add,Nat.mul_assoc],m⟩
 
+omit layout in
 theorem launched (n r b : Nat) (e : n=2^(origin p w+r)*b) :
     Slate.start p w n=true := by
   rw [Slate.start,decide_eq_true_eq,e,Nat.pow_add,Nat.mul_assoc]
   exact ⟨_,rfl⟩
 
+omit layout in
 theorem oldAt (j n : Nat) :
     Slate.out p w n j=true ↔ At (origin p w) (old p w) j n := by
   have f (r b : Nat) (e : n=2^(origin p w+r)*b) (g : b%2=1) :

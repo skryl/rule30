@@ -2488,3 +2488,9 @@ import Rule30.PentaSwitchAlarm
 import Rule30.TrackChimeFrostResult
 import Rule30.QuickLibrarySteerSwitchProgram
 import Rule30.TrackChimeFrostGridResult
+import Rule30.PentaPivotOriginal
+import Rule30.PentaSlantFaultSignal
+import Rule30.TrackNeedleResult
+import Rule30.PentaEqualTrioLoss
+import Rule30.QuickLibrarySteerSwitchBellLatch
+import Rule30.TrackChimeFrostPinResult
