@@ -2197,3 +2197,7 @@ import Rule30.TrackChimeOctetLink
 import Rule30.PentaCounterCost
 import Rule30.PentaVisits
 import Rule30.PentaCM
+import Rule30.TrackChimePulseDetect
+import Rule30.TrackChimeSprintLink
+import Rule30.WatchHeadCanalSoloRetryResult
+import Rule30.FlareBeamBank
