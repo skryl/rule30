@@ -6697,6 +6697,96 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Meet.empty
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Meet.send
 }
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Three.One.probes
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Three.One.send
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Three.One.closed
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Three.supplied
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Three.sense
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Three.dark
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Three.outcome
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Three.display
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Three.simulation
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Cube.And.experiment
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Cube.And.recovered
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Cube.Flow.restart
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Cube.unique
+#print axioms HiddenTile.Holly.Home.Radix.Triple.Cube.experiment
+}
+
+audit_batch {
+#print axioms DoubleRelay.Reel.ninth
+#print axioms DoubleRelay.Reel.recovered
+#print axioms DoubleRelay.Reel.ready
+#print axioms DoubleRelay.Reel.noNextHigh
+#print axioms DoubleRelay.Reel.Catch.exposed
+#print axioms DoubleRelay.Reel.Catch.caught
+#print axioms DoubleRelay.Reel.Catch.protectedSide
+#print axioms DoubleRelay.Reel.Catch.send
+#print axioms DoubleRelay.Reel.Catch.Live.report
+#print axioms DoubleRelay.Reel.Catch.Live.edit
+#print axioms DoubleRelay.Reel.Catch.periodic
+#print axioms DoubleRelay.Reel.Sweep.feedback
+#print axioms DoubleRelay.Reel.Sweep.Live.report
+#print axioms DoubleRelay.Reel.Sweep.Live.independent
+#print axioms DoubleRelay.Reel.Sweep.sweep
+#print axioms DoubleRelay.Reel.Sweep.periodic
+}
+
+audit_batch {
+#print axioms CyclicScan.Twin.coupled
+#print axioms CyclicScan.Twin.reversible
+#print axioms CyclicScan.Twin.addOne
+#print axioms CyclicScan.Twin.subOne
+#print axioms CyclicScan.Twin.gather
+#print axioms CyclicScan.Twin.scatter
+#print axioms CyclicScan.Twin.simultaneous
+#print axioms CyclicScan.Twin.both
+#print axioms CyclicScan.Twin.all
+#print axioms CyclicScan.Twin.observe
+#print axioms CyclicScan.Twin.Periodic.west
+#print axioms CyclicScan.Twin.limited
+#print axioms CyclicScan.Twin.resume
+#print axioms CyclicScan.Twin.reread
+#print axioms CyclicScan.Twin.common
+}
+
+audit_batch {
+#print axioms TagRelay.Sixteen.Trigger.entered
+#print axioms TagRelay.Sixteen.Prepared.first
+#print axioms TagRelay.Sixteen.Prepared.unique
+#print axioms TagRelay.Sixteen.Prepared.visible
+#print axioms TagRelay.Sixteen.Prepared.delivered
+#print axioms TagRelay.Sixteen.different
+#print axioms TagRelay.Sixteen.same
+#print axioms TagRelay.Sixteen.physical
+#print axioms TagRelay.Sixteen.encoded
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Meet.raw
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Meet.Sent.crossing
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Meet.Sent.intercept
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.checked
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.visible
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.drive.route
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.drive.sites
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.drive.first
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.drive.report
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.calculated
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.exhaustion
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.returns
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.direct
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.encoded
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.quiet
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.sender
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.wired
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.placed
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.lands
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.live
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Grid.exactDate
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

@@ -430,6 +430,13 @@ import Rule30.CanalBallotTrainTag
 import Rule30.DoubleTapePentRadixTripleExample
 import Rule30.CyclicScanTempoAssign
 import Rule30.CompassQueueFlareDriftMeetWord
+import Rule30.CanalBallotThreeTag
+import Rule30.DoubleTapePentRadixTripleCubeThree
+import Rule30.DoubleRelayReelRun
+import Rule30.DoubleRelayReelSweepLoop
+import Rule30.CyclicScanTwinCycle
+import Rule30.TagRelaySixteenPass
+import Rule30.CompassQueueFlareDriftGridHalt
 -- End noncyclic research
 
 import Rule30.Cascade
