@@ -1561,6 +1561,11 @@ import Rule30.MovingReelDefect
 import Rule30.WatchHeadCanalPollTape
 import Rule30.WatchHeadCanalMeterThirteenLinkResult
 import Rule30.CompassBellApertureSevenSoundPortRivetFreeSignal
+import Rule30.CopperGuardBeaconEdit
+import Rule30.CopperGuardBeaconMirage
+import Rule30.CouplerDartResult
+import Rule30.QueueVetoDualSynthesis
+import Rule30.QueueDialFoldResult
 import Rule30.HiddenTileHollyFourStationExample
 import Rule30.ForwardLoomBraidEchoWriter
 import Rule30.ForwardLoomCycleFamily
