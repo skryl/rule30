@@ -1842,6 +1842,11 @@ import Rule30.CopperSkeinResult
 import Rule30.CopperGuardDuetSimulation
 import Rule30.CouplerFitLimit
 import Rule30.QueueDialLeadResult
+import Rule30.QueueVetoLastAlias
+import Rule30.CouplerReturnResult
+import Rule30.CopperGuardTrackUnique
+import Rule30.CopperSpindleResult
+import Rule30.QueueDialWeftResult
 import Rule30.HiddenTileHollySixteenTenTagDelay
 import Rule30.ForwardLoomBraidBell110DockTrip
 import Rule30.CompassQueueFlareReelLatchBridge
