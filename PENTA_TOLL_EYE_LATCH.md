@@ -114,3 +114,42 @@ of the extension depends on q or b. It cannot affect the two pickups.
 The replay tests also add a third instruction. HOLD launches q XOR b.
 XOR uses the recovered old q and launches b. The third pickup itself
 is unconstrained. The two-turn permutation is not a proven loop.
+
+## An alarm that depends on the first pickup
+
+[Encoding](Rule30/PentaTollEyeLatchEncoding.lean) now gives a single
+fixed pair of periodic tails with four possible initial packets.
+After the two open turns, a [protected card](Rule30/PentaTollEyeLatchDecision.lean)
+copies the new control into its data bit and resets the control.
+Every subsequent card regenerates that data bit. Thus the output
+depends on a bit that actually returned from the east.
+
+The [detector](Rule30/PentaTollEyeLatchAutonomy.lean) looks for the
+same Toll word at sites −23,669 through −5,223 twice, separated by
+139,074 ticks. It can start at any tick, including during startup.
+The second observation necessarily falls under the protected program.
+The two observations agree at the scheduled hits because the later
+cards regenerate the output. The kernel proves both claims below.
+
+* On inputs 00 and 11 this detector never fires.
+* On 01 and 10 it fires arbitrarily late.
+
+A separate [causal check](Rule30/PentaTollEyeLatchCausal.lean)
+inverts just site 220 at tick 69,193. Starting at that tick the
+very same detector gives the opposite classification on **all four**
+inputs. The [repair proof](Rule30/PentaTollEyeLatchRepair.lean)
+checks that this change leaves the whole protected western controller
+intact at tick 139,074. The altered packet contains
+`(!(q XOR b), q OR !b)`. This edit is only a diagnostic.
+The working XOR experiment runs without interventions.
+
+```sh
+python penta_toll_eye_decision.py
+python penta_toll_eye_decision.py --invert
+```
+
+The fast replay samples the first three protected report dates.
+The all-time conclusion comes from Lean. Indefinitely regenerating
+one answer is weaker than indefinitely accepting new operands.
+The [ordered return](PENTA_TOLL_EYE_FIFO.md) needed for universality
+remains open.

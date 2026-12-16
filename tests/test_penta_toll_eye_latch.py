@@ -4,11 +4,22 @@ from pathlib import Path
 
 from branch import INVERSE_EXE
 from orbits import EXE
+from penta_toll_eye_decision import observations, prefix
 from penta_toll_eye_latch import HOLD, TAIL, XOR, compare, offset, replay, tape
 
 
 @unittest.skipUnless(EXE.is_file() and INVERSE_EXE.is_file(), "build both fast runners")
 class LatchTest(unittest.TestCase):
+    def test_fixed_alarm(self):
+        for q in range(2):
+            for b in range(2):
+                for edited in (False, True):
+                    _, seen = observations(q, b, invert=edited)
+                    self.assertEqual(seen, (bool(q ^ b ^ edited),)*3)
+        self.assertTrue(prefix(4, "auto").endswith(prefix(3, "auto")))
+        with self.assertRaises(ValueError):
+            prefix(2, "auto")
+
     def test_lean_seed(self):
         root = Path(__file__).resolve().parents[1]
         source = (root / "Rule30" / "PentaTollEyeLatchWord.lean").read_text()

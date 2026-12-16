@@ -64,10 +64,47 @@ emission paired with any generated input was already made before
 its receiving slot began. At each generation boundary the entire
 pending suffix is exactly the next Triad word.
 
+## A necessary test on one nonhalting input
+
+Use the same fixed interpreter for the three-instruction CM2 table
+`incX, incY, decY 0`, starting at address 0 with both counters zero.
+Every three instructions X increases by one and Y returns to zero.
+[Eye.pressure](Rule30/PentaTollEyePressure.lean) proves that **any**
+solution of the order condition for this one input must have all of
+the following properties.
+
+* The stationary plate stays silent forever.
+* The number of outstanding labels exceeds every bound arbitrarily
+  late. For every delay d there are arbitrarily late slots j where
+  even A(j+d) has fewer labels than W ++ B(Dj).
+* The complete temporal traces at sites −1, 4 and 220 are each
+  nonperiodic after every transient. Every pair of adjacent sites
+  from −1 eastward contains at least one such site.
+
+The proof follows the [actual fixed interpreter](Rule30/PentaTollEyeCounter.lean)
+through every source instruction. Its first counter reaches
+arbitrarily large values. At those instruction boundaries the
+[full outstanding word](Rule30/PentaTollEyeLoad.lean) is the encoded
+pair of counters. The two mirrored wings grow with the counters,
+while the central marker for X occurs exactly once per such word.
+
+Both streams therefore contain arbitrarily late intervals of
+unbounded length with just one labeled X marker. If a raw stream
+had period p there, its marked highs would have period pR, so
+length at least 2pR would contradict uniqueness.
+[Variation](Rule30/PentaTollEyeVariation.lean) gives a finite
+mismatch for every proposed short period in these same intervals.
+Finally, two adjacent periodic columns would propagate periodicity
+all the way west by the left-permutive Rule 30 equation.
+
+These are necessary conditions for this return design. An initially
+periodic right background can develop a nonperiodic trace at any
+fixed site. The test leaves such preparations open.
+
 ## Testing flexible service times
 
 ```sh
-lake build Rule30.PentaTollEyePending
+lake build Rule30.PentaTollEyePressure
 python3 -B penta_toll_eye_fifo.py --x 1
 python3 -B -m unittest discover -s tests -p test_penta_toll_eye_fifo.py -v
 ```

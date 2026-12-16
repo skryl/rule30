@@ -2673,3 +2673,9 @@ import Rule30.PentaMirrorDriftBoard
 import Rule30.DrumEastDualOr
 import Rule30.PentaTollEastQuartetPeriod
 import Rule30.PentaTollEyeLatchLink
+import Rule30.DrumPitchDuplex
+import Rule30.TrackAriaResult
+import Rule30.DrumEastFifo
+import Rule30.PentaTollEastDuetPeriod
+import Rule30.PentaTollEyePressure
+import Rule30.PentaTollEyeLatchCausal
