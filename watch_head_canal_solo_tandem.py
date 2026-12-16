@@ -60,7 +60,7 @@ def seek(read, order, c):
     return t
 
 
-def install(source, tick):
+def install(source, tick, *, seed=SEED, width=78):
     """Reconstruct the finite adapter from its two source columns."""
     j = geometry(tick, 0)[0]-21
     near = far = 0
@@ -69,7 +69,7 @@ def install(source, tick):
         near |= (x & 1) << i
         far |= (x >> 1 & 1) << i
         x ^= (x >> 1) | (x >> 2)
-    final = strip(-41*tick, 41*tick)+bits(SEED, 78)
+    final = strip(-41*tick, 41*tick)+bits(seed, width)
     mask = (1 << tick)-1
     patch = bytearray(len(final))
     for i in reversed(range(len(final))):
