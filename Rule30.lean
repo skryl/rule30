@@ -543,6 +543,19 @@ import Rule30.TagRelayApexBobbinWriteAlarm
 import Rule30.TagRelayApexShuttleLoop
 import Rule30.ForwardLoomBobbinIndexFunction
 import Rule30.TagRelayApexBraidKeepRun
+import Rule30.DoubleRelayBobbinEight
+import Rule30.DoubleRelayBobbinEightRun
+import Rule30.DoubleRelayBobbinEightGrow
+import Rule30.DoubleRelayBobbinEightPin
+import Rule30.DoubleRelayBobbinEightReturn
+import Rule30.DoubleRelayBobbinEightTap
+import Rule30.DoubleRelayBobbinEightPower
+import Rule30.TagRelayApexConjoinOutput
+import Rule30.CyclicScanBobbinCircuitSize
+import Rule30.CyclicScanBobbinCircuitAdapt
+import Rule30.ForwardLoomBobbinRaceFocus
+import Rule30.TagRelayApexBobbinNandRun
+import Rule30.ForwardLoomBobbinRaceResult
 -- End noncyclic research
 
 import Rule30.Cascade

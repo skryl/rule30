@@ -8912,6 +8912,151 @@ audit_batch {
 #print axioms TagRelay.Apex.Braid.Keep.removed
 #print axioms TagRelay.Apex.Braid.Keep.reversed
 }
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Eight.input.length
+#print axioms DoubleRelay.Bobbin.Eight.input.empty
+#print axioms DoubleRelay.Bobbin.Eight.input.append
+#print axioms DoubleRelay.Bobbin.Eight.choice.length
+#print axioms DoubleRelay.Bobbin.Eight.repeatWord
+#print axioms DoubleRelay.Bobbin.Eight.first
+#print axioms DoubleRelay.Bobbin.Eight.second
+#print axioms DoubleRelay.Bobbin.Eight.third
+#print axioms DoubleRelay.Bobbin.Eight.firstAt
+#print axioms DoubleRelay.Bobbin.Eight.secondAt
+#print axioms DoubleRelay.Bobbin.Eight.step
+#print axioms DoubleRelay.Bobbin.Eight.reached
+#print axioms DoubleRelay.Bobbin.Eight.contents
+#print axioms DoubleRelay.Bobbin.Eight.shiftQueue
+#print axioms DoubleRelay.Bobbin.Eight.after
+#print axioms DoubleRelay.Bobbin.Eight.live
+#print axioms DoubleRelay.Bobbin.Eight.blank
+#print axioms DoubleRelay.Bobbin.Eight.exhaust
+#print axioms DoubleRelay.Bobbin.Eight.accelerated
+#print axioms DoubleRelay.Bobbin.Eight.expansion
+#print axioms DoubleRelay.Bobbin.Eight.more
+#print axioms DoubleRelay.Bobbin.Eight.forever
+#print axioms DoubleRelay.Bobbin.Eight.growth
+#print axioms DoubleRelay.Bobbin.Eight.advance
+#print axioms DoubleRelay.Bobbin.Eight.lift
+#print axioms DoubleRelay.Bobbin.Eight.preserve
+#print axioms DoubleRelay.Bobbin.Eight.flip
+#print axioms DoubleRelay.Bobbin.Eight.choose
+#print axioms DoubleRelay.Bobbin.Eight.separate
+#print axioms DoubleRelay.Bobbin.Eight.aperiodic
+#print axioms DoubleRelay.Bobbin.Eight.full
+#print axioms DoubleRelay.Bobbin.Eight.aligned
+#print axioms DoubleRelay.Bobbin.Eight.boundary
+#print axioms DoubleRelay.Bobbin.Eight.rules
+#print axioms DoubleRelay.Bobbin.Eight.switch
+#print axioms DoubleRelay.Bobbin.Eight.positive
+#print axioms DoubleRelay.Bobbin.Eight.generated
+#print axioms DoubleRelay.Bobbin.Eight.route
+#print axioms DoubleRelay.Bobbin.Eight.redirected
+#print axioms DoubleRelay.Bobbin.Eight.effect
+#print axioms DoubleRelay.Bobbin.Eight.returnAt
+#print axioms DoubleRelay.Bobbin.Eight.returned
+#print axioms DoubleRelay.Bobbin.Eight.repeated
+#print axioms DoubleRelay.Bobbin.Eight.real
+#print axioms DoubleRelay.Bobbin.Eight.row
+#print axioms DoubleRelay.Bobbin.Eight.sampled
+#print axioms DoubleRelay.Bobbin.Eight.read
+#print axioms DoubleRelay.Bobbin.Eight.both
+#print axioms DoubleRelay.Bobbin.Eight.ordered
+#print axioms DoubleRelay.Bobbin.Eight.arbitrary
+#print axioms DoubleRelay.Bobbin.Eight.changing
+#print axioms DoubleRelay.Bobbin.Eight.shrink
+#print axioms DoubleRelay.Bobbin.Eight.stable
+#print axioms DoubleRelay.Bobbin.Eight.survives
+#print axioms DoubleRelay.Bobbin.Eight.firstEmpty
+#print axioms DoubleRelay.Bobbin.Eight.halts
+#print axioms DoubleRelay.Bobbin.Eight.distinguish
+#print axioms DoubleRelay.Bobbin.Eight.emit.append
+#print axioms DoubleRelay.Bobbin.Eight.emit.repeatWord
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Conjoin.encoded_and
+#print axioms TagRelay.Apex.Conjoin.physical
+#print axioms TagRelay.Apex.Conjoin.single
+#print axioms TagRelay.Apex.Conjoin.frame
+#print axioms TagRelay.Apex.Conjoin.and_iff
+#print axioms TagRelay.Apex.Conjoin.altered
+#print axioms TagRelay.Apex.Conjoin.Flip.preserved
+#print axioms TagRelay.Apex.Conjoin.Flip.turn_again
+#print axioms TagRelay.Apex.Conjoin.Flip.alarm
+#print axioms TagRelay.Apex.Conjoin.Flip.sole
+}
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Gate.fires
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Formula.correct
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Formula.generated
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Formula.decides
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.launchAt
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.allGenerations
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.continued
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.equivalent
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.truthTable
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.execute
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.length
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.adapted
+}
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.suspend
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.early
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.paused
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.late
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.compare
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.arbitrary
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.installed
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.finished
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.conditional
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.compareWrite
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.arrive
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.single
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.different
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.quietCycle
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.quiet
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.veto
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.terminal
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Bobbin.Nand.independent
+#print axioms TagRelay.Apex.Bobbin.Nand.accepted
+#print axioms TagRelay.Apex.Bobbin.Nand.opened
+#print axioms TagRelay.Apex.Bobbin.Nand.closed
+#print axioms TagRelay.Apex.Bobbin.Nand.timed
+#print axioms TagRelay.Apex.Bobbin.Nand.column
+#print axioms TagRelay.Apex.Bobbin.Nand.schedule
+#print axioms TagRelay.Apex.Bobbin.Nand.nand
+#print axioms TagRelay.Apex.Bobbin.Nand.commands
+#print axioms TagRelay.Apex.Bobbin.Nand.starts
+#print axioms TagRelay.Apex.Bobbin.Nand.correct
+#print axioms TagRelay.Apex.Bobbin.Nand.readout
+#print axioms TagRelay.Apex.Bobbin.Nand.tells
+#print axioms TagRelay.Apex.Bobbin.Nand.strict
+#print axioms TagRelay.Apex.Bobbin.Nand.command
+#print axioms TagRelay.Apex.Bobbin.Nand.exact
+#print axioms TagRelay.Apex.Bobbin.Nand.local_read
+#print axioms TagRelay.Apex.Bobbin.Nand.encoding
+#print axioms TagRelay.Apex.Bobbin.Nand.physical
+}
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.detected
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.directed
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.programmed
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.wiring
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.decides
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.batch
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.filled
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.continued
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.equivalent
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.same
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
