@@ -121,17 +121,30 @@ cross-trial matches and give both implications at every cutoff.
 The address can be expensive. Already the first scheduled marker is
 at strobe \(3·4^{16(P+1)}\). A bounded record of silence proves nothing.
 The direct decoder processes a proposed word of length \(O(\log\log u)\)
-for a fixed table. The experimental arithmetic decoder in
-[track_pair_read_clock.py](track_pair_read_clock.py) uses a constant
+for a fixed table. [Wide.cm2 and Wide.twinCM](Rule30/TrackPairReadClock.lean) prove the
+same halt theorem using an explicit arithmetic address. The matching
+[Python calculation](track_pair_read_clock.py) uses a constant
 number of operations **for a fixed table** under a word model counting
 products, quotients, shifts, bit length and Boolean operations on
 clock-sized integers as unit cost. Python has growing bit cost.
-This optimization is tested separately from the Lean proof of the path.
+The operation count is a property of the formula under that model.
+Lean proves equality of the site functions and both implications of the
+halting test.
+
+The address isolates the low-first proposal with a high terminator and
+XOR with its predecessor. In parallel, geometric masks select all high
+symbols of each phase. Multiplying the packed rule lengths by a geometric
+sum gives all prefix lengths. A rectangular array compares each prefix
+with each possible output offset. Only matching entries retain the
+chunk payload. The first remainder sets the row radix to one. The
+second substitutes eight for the column radix. [The packed result](Rule30/TrackPairReadArithmetic.lean)
+therefore equals the table output of the original one-pass transducer,
+including rejection of oversized outputs.
 
 Run from the repository root with the normal Lean dependencies available.
 
 ```sh
-lake build Rule30.TrackPairReadSerial
+lake build Rule30.TrackPairReadClock
 make orbit_fast
 python -m unittest tests.test_track_pair_read tests.test_track_pair_read_serial -v
 ```

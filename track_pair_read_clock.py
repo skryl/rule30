@@ -41,8 +41,7 @@ class Clock:
         bits = h*repeat(n, row-1) & ones
         source = (4*ones+2*bits) % (radix-8)
         sizes = chunks = 0
-        phases = repeat((n+len(self.rules)-1)//len(self.rules),
-                        len(self.rules)*row)
+        phases = repeat(n, len(self.rules)*row)
         for phase, (length, payload) in enumerate(self.rules):
             chosen = bits & (phases << (row*phase))
             sizes += chosen*length
@@ -77,8 +76,9 @@ class Clock:
         start = block*((1 << width)+bits)
         if e == start and strobe == 3 << (2*e):
             return -2
-        drop = (bits & -bits).bit_length() if bits else width
-        n, h = width-drop, bits >> drop
+        mark = (1 << width)+bits
+        drop = ((mark-1 ^ mark)+1).bit_length()-1
+        n, h = max(0, width-drop), bits >> drop
         height = 1 << (3*n)
         i = e-start
         if i < 0 or i >= 8*self.period*height:
