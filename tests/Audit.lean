@@ -108419,3 +108419,45 @@ audit_batch {
 #print axioms TrackLyric.history
 #print axioms TrackLyric.causal
 }
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.socketStep
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.drumStep
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.changes
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.socketLength
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.westLength
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.drumLength
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.length
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.independent
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.dates
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.next
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.ready
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.count
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.piece
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.checked
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.addTally
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.facts
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.bodyStep
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.bodySize
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.pageSize
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.beginRun
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.turn
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.runs
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.lap
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.live
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.locate
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.phases
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.select
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.launch
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.mark
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.sendAt
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.Route.read
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.reply
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.remove
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.editBefore
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.generate
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.chain
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.suppress
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.fault
+#print axioms ForwardLoom.Bobbin.Fifo.Gear.Ring.restart
+}

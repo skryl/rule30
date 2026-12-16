@@ -2684,3 +2684,4 @@ import Rule30.DrumEastRoll
 import Rule30.PentaTollEastStrikePortInstall
 import Rule30.DrumPitchSocket
 import Rule30.TrackLyricResult
+import Rule30.ForwardLoomBobbinRingResult
