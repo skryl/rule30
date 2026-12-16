@@ -12942,6 +12942,165 @@ audit_batch {
 #print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.reconstructed
 #print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.hardware
 }
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.single
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.read
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.choice
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.loaded
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.input
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.exterior
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.verified
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.readings
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.marked
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.every
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.prepared
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.load
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.offer
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.ordinary
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.influence
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.repeatLow
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.beat_read
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.phase
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.quiet
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.off
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.renewal
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.align
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.repeats
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.time
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.active
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.switch
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.sample
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.short
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.grant
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.speed
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.next
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.predicts
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.controls
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.same
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.west
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.replace
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.through
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.quiet
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.echo
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.second
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.reset
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.last
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.disabled
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.marks
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.stage
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.clock
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.gate.time
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.Seed.cell
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.Seed.mark
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.Seed.data
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.Seed.normal
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.Seed.after
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.Seed.second
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.Seed.resume
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.Seed.third
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.Arrival.first
+#print axioms DoubleRelay.Bobbin.Track.PulsePort.Arrival.echo
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.receipt
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.bit
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.mobile
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.common
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.tooEarly
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.samples
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.recurring
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.tone
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.shifted
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.located
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.ready
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.difference
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.activation
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.quiet
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.late
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.repeatedWest
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.bounded
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.encoded
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.install
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.complete
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.ordinary
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.after
+#print axioms DoubleRelay.Bobbin.Track.Post.Bugle.Flight.intervention
+#print axioms DoubleRelay.Bobbin.Track.Post.Glint.Meet.Match.literal
+#print axioms DoubleRelay.Bobbin.Track.Post.Glint.Meet.Match.travelling
+#print axioms DoubleRelay.Bobbin.Track.Post.Glint.Meet.Match.collision
+#print axioms DoubleRelay.Bobbin.Track.Post.Glint.Meet.Match.source
+#print axioms DoubleRelay.Bobbin.Track.Post.Glint.Meet.Match.restart
+#print axioms DoubleRelay.Bobbin.Track.Post.Glint.Meet.Match.alarm
+#print axioms DoubleRelay.Bobbin.Track.Post.Glint.Meet.Match.complete
+#print axioms DoubleRelay.Bobbin.Track.Post.Glint.Meet.Match.edit
+#print axioms DoubleRelay.Bobbin.Track.Post.Glint.Meet.Match.intervention
+#print axioms DoubleRelay.Bobbin.Track.Post.Glint.Meet.Match.window
+#print axioms DoubleRelay.Bobbin.Track.Post.Flash.Data.literal
+#print axioms DoubleRelay.Bobbin.Track.Post.Flash.Data.visits
+#print axioms DoubleRelay.Bobbin.Track.Post.Flash.Data.reads
+#print axioms DoubleRelay.Bobbin.Track.Post.Flash.Data.actual
+#print axioms DoubleRelay.Bobbin.Track.Post.Flash.Data.recovery
+#print axioms DoubleRelay.Bobbin.Track.Post.Flash.Data.physical
+#print axioms DoubleRelay.Bobbin.Track.Post.Flash.Data.autonomous
+#print axioms DoubleRelay.Bobbin.Track.Post.Flash.Data.delivered
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.phase
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.repeatAt
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.reduced
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.propagate
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.shadow
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.read
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.second
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.blocked
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.pairs
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.first
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.both
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.transport
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Cycle.provisional
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.scheduled
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.ratio
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.supplied
+}
+
+audit_batch {
+#print axioms TrackChime.Switchback.Fork.Skip.chosen
+#print axioms TrackChime.Switchback.Fork.Skip.separation
+#print axioms TrackChime.Switchback.Fork.Skip.identify
+#print axioms TrackChime.Switchback.Fork.Skip.echo
+#print axioms TrackChime.Switchback.Fork.Skip.decoded
+#print axioms TrackChime.Switchback.Fork.Skip.recurring
+#print axioms TrackChime.Switchback.Fork.Skip.growing
+#print axioms TrackChime.Switchback.Fork.Skip.Pilot.shared
+#print axioms TrackChime.Switchback.Fork.Skip.Pilot.issue
+#print axioms TrackChime.Switchback.Fork.Skip.Pilot.generated
+#print axioms TrackChime.Switchback.Fork.Skip.Pilot.causal
+#print axioms TrackChime.Switchback.Fork.Skip.Pilot.recognize
+#print axioms TrackChime.Switchback.Fork.Skip.Pilot.patch
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.clear
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.shift
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.shiftMany
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.shape
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.Band.after
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.Band.force
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.Band.frozen
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.reference
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.Starts.pin
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.broken
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.Starts.pair
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.finite
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.west
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.guard
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.Starts.reset
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.fence
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.dual
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.call
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.allFour
+#print axioms DoubleRelay.Bobbin.Track.Solo.Fence.Knock.Lock.sameColumn
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

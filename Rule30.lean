@@ -832,6 +832,13 @@ import Rule30.DoubleRelayBobbinTrackSwitchbackForkPenta
 import Rule30.DoubleRelayBobbinTrackPostBugleGap
 import Rule30.DoubleRelayBobbinTrackPostBugleAlarm
 import Rule30.DoubleRelayBobbinTrackSoloFenceKnockPast
+import Rule30.DoubleRelayBobbinTrackPulsePort
+import Rule30.DoubleRelayBobbinTrackPostBugleFlightEdit
+import Rule30.DoubleRelayBobbinTrackPostGlintMeetPinEdit
+import Rule30.DoubleRelayBobbinTrackPostFlashDataRun
+import Rule30.DoubleRelayBobbinTrackSoloFenceKnockFilm
+import Rule30.DoubleRelayBobbinTrackSwitchbackSkipPatch
+import Rule30.DoubleRelayBobbinTrackSoloFenceKnockNoTail
 -- End noncyclic research
 
 import Rule30.Cascade
