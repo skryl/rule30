@@ -2086,3 +2086,8 @@ import Rule30.TrackStampResult
 import Rule30.ForwardLoomBobbinDuetSource
 import Rule30.TrackChimeSupply
 import Rule30.TrackBeaconContact
+import Rule30.TrackTripletSupply
+import Rule30.TrackChimeTrioAlarm
+import Rule30.TrackReturnResult
+import Rule30.ForwardLoomB75QuartetTrack
+import Rule30.FlareTrackCoincideEarlyFamily

@@ -12,7 +12,7 @@ from hidden_tile_holly_home import preload, stock
 from hidden_tile_holly_sixteen import PHASES, WIDTHS
 from orbits import sample
 from rule30 import Row
-from tag_relay_apex_beacon_long import PROBES, SITE, pattern
+from tag_relay_apex_beacon_long import LENGTH, PROBES, SITE, pattern
 from tag_relay_apex_bridge import FULL_COST, board, compile as bridge
 from tag_relay_apex_land import supply
 from tag_relay_apex_lane import panel
@@ -87,11 +87,11 @@ def _wait(k, future, backend):
 
 
 @lru_cache(maxsize=2)
-def west(m, future, backend):
+def _west(mapping, future, backend):
     y = future
     for k in reversed(WAITS):
         y = _wait(k, y, backend)
-    scripts = bridge(table(*parameters(m)))
+    scripts = bridge(mapping)
     lower = board(scripts, 0, y, backend=backend).data[:-WIDTHS[0]]
     result = gate.issue(lower, backend)
     if len(result) != SLOT+len(future):
@@ -99,37 +99,67 @@ def west(m, future, backend):
     return result
 
 
-def replay(m=0, state=0, east="", *, backend="auto"):
-    """No post-start changes. Only the supplied initial east varies."""
-    if state not in range(5) or m < 0:
-        raise ValueError("expected a nonnegative subslot and a state in 0..4")
-    phase, r, q = parameters(m)
-    i = encode(r, state)
-    future = "101101010101"
-    lower = west(m % 140, future, backend)
+def west(m, future, backend):
+    return _west(table(*parameters(m)), future, backend)
+
+
+@lru_cache(maxsize=1)
+def following(mapping, backend):
+    """Only the next alarm cone needs a western continuation."""
+    row = board(bridge(mapping), 0, backend=backend)
+    tape = gate.issue(row.data[:-WIDTHS[0]][-(2109+LENGTH-SITE):], backend)
+    return tape[-(START+LENGTH-SITE):]
+
+
+def subslot(params, state, east, backend, mapping, encoder, advance, latched, *, after=None):
+    """Replay one subslot and optionally the entire next detector sample set."""
+    phase, r, q = params
+    i = encoder(r, state)
+    future = following(after, backend) if after is not None else "101101010101"
+    lower = _west(mapping, future, backend)
     row = Row(lower+word(PHASES[i], WIDTHS[i])+east, -len(lower))
     probes = tuple(range(7))+PROBES
     points = [(gate.ARRIVAL, gate.PORT, 5), (gate.PERIOD, 0, max(WIDTHS))]
     points += [(START+j, SITE, 1) for j in probes]
     points += [(gate.PERIOD+FULL_COST, 0, max(WIDTHS)), (SLOT, -len(future), len(future)+max(WIDTHS))]
+    if after is not None:
+        points += [(SLOT+START+j, SITE, 1) for j in probes]
     engine, data = sample(row, points, backend)
+    if after is not None:
+        actual = data[-len(probes):]
+        subsequent = all(b == pattern()[j] for b, j in zip(actual, probes))
+        data = data[:-len(probes)]
     contact, returned = data[:2]
     landed, final = data[-2:]
+    if (contact[0] == "0") != (state == r):
+        raise AssertionError(("request", params, state, contact))
     pulse = gate.logic(contact[2:])
     label = outcome(i, pulse)
     if not returned.startswith(word(PHASES[label], WIDTHS[label])):
         raise AssertionError(("gate", i, contact, label))
     alarm = all(b == pattern()[j] for b, j in zip(data[2:-2], probes))
-    if alarm != (state == 4):
+    if alarm != (state == latched):
         raise AssertionError(("detector", state, alarm))
-    bridge_label = table(phase, r, q)[label]
+    bridge_label = mapping[label]
     if not landed.startswith(word(PHASES[bridge_label], WIDTHS[bridge_label])):
         raise AssertionError(("bridge", bridge_label))
-    new_state = phase_step(state, phase) if state == r and pulse else state
-    j = encode(q, new_state)
+    new_state = advance(state, phase) if state == r and pulse else state
+    j = encoder(q, new_state)
     if not final.startswith(future+word(PHASES[j], WIDTHS[j])):
         raise AssertionError(("restoration", j))
+    if after is not None:
+        if subsequent != (new_state == latched):
+            raise AssertionError(("next detector", new_state, subsequent))
+        return engine, contact, new_state, alarm, subsequent
     return engine, contact, new_state, alarm
+
+
+def replay(m=0, state=0, east="", *, backend="auto"):
+    """No post-start changes. Only the supplied initial east varies."""
+    if state not in range(5) or m < 0:
+        raise ValueError("expected a nonnegative subslot and a state in 0..4")
+    params = parameters(m)
+    return subslot(params, state, east, backend, table(*params), encode, phase_step, 4)
 
 
 if __name__ == "__main__":
