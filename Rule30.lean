@@ -2422,3 +2422,8 @@ import Rule30.TrackChimePulse137Wait
 import Rule30.PentaKeelDouble
 import Rule30.PentaKeelExchange
 import Rule30.WatchHeadCanalSoloTandemResult
+import Rule30.PentaDriveGlyph
+import Rule30.PentaLogicAlarm
+import Rule30.TrackChimeSnapFinite
+import Rule30.QuickLibrarySteerDuetTie
+import Rule30.PentaEqualAlarm

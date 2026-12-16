@@ -1,46 +1,12 @@
-import Rule30.TideKernel
-import Lean.Elab.BuiltinEvalCommand
+import Rule30.TideCheckpoint
 
-/-! Check long orbits in bounded-memory pieces. The metaprogram
-proposes packed checkpoints. Each transition between checkpoints is
-proved by ordinary kernel reflexivity, and the proof for each prefix
-uses TideKernel.join. Only the final four theorems are needed below. -/
+/-! Independently checked packed trajectories for the two Match
+sources, with and without an intervention on the singleton. -/
 namespace Rule30.TideKernel
-open Lean Meta Elab
+open Lean Meta Elab Checkpoint
 set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 400000000
-
-private def proved (name : Name) (lhs rhs pf : Expr) : TermElabM Expr := do
-  addDecl (.thmDecl {
-    name
-    levelParams := []
-    type := ← mkEq lhs rhs
-    value := pf
-  })
-  return mkConst name
-
-private def num := mkRawNatLit
-private def bool (b : Bool) := mkConst (if b then ``Bool.true else ``Bool.false)
-
-private def orbit (tag : Name) (z count : Nat) : TermElabM (Nat × Expr) := do
-  let mut w := z
-  let mut i := 0
-  let mut proof ← mkEqRefl (num z)
-  while i<count do
-    let n := min 112 (count-i)
-    let j := i+n
-    let v := blocks w n
-    let rhs := num v
-    let lhs := mkApp2 (mkConst ``blocks) (num w) (num n)
-    let next ← proved (.num (tag ++ `piece) j) lhs rhs (← mkEqRefl rhs)
-    let full := mkApp2 (mkConst ``blocks) (num z) (num j)
-    let combined := mkAppN (mkConst ``join)
-      #[num z,num w,rhs,num i,num n,num j,proof,next,← mkEqRefl (num j)]
-    proof ← proved (.num (tag ++ `through) j) full rhs combined
-    w := v
-    i := j
-  return (w,proof)
 
 private def certify (tag : Name) (z : Nat) (expected : Bool) : TermElabM Unit := do
   let (p,h) ← orbit (tag ++ `head) z 8829
