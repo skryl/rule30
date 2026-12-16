@@ -9,11 +9,14 @@ from watch_head_canal import CLOCK, COLUMNS, PACKET, crossing, tick
 from watch_head_canal_meter_thirteen_split import seed, word
 
 PORTS = {"wire": (), "early": ((3, 34),), "late": ((27, 23),),
-         "invert": ((0, 29), (3, 27))}
+         "invert": ((0, 29), (3, 27)),
+         "clear": ((13, 35), (32, 33), (46, 16)),
+         "mirror": ((13, 35), (39, 24), (46, 16))}
 
 
 def output(gate, bit):
-    return {"wire": bit, "early": 0, "late": 1, "invert": 1-bit}[gate]
+    return {"wire": bit, "early": 0, "late": 1, "invert": 1-bit,
+            "clear": 0, "mirror": 1-bit}[gate]
 
 
 def bands(gate, bit):
@@ -57,7 +60,7 @@ namespace Rule30.Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Retime
     print("def beginStage : Bool → Stage")
     for bit in range(2):
         print(f"  | {str(bool(bit)).lower()} => {stage(next(bands('wire', bit)))}")
-    print("\ndef table : Gate → Bool → List Stage")
+    print("\nset_option maxHeartbeats 600000 in\ndef table : Gate → Bool → List Stage")
     for gate in PORTS:
         for bit in range(2):
             tail = list(bands(gate, bit))[1:]
@@ -73,8 +76,8 @@ class Run:
     packets: tuple[tuple[int, int], ...]
     bits: tuple[int, ...]
     rails: tuple[tuple[int, int], ...]
-    fire: int
-    alarm: int
+    fire: int | None
+    alarm: int | None
 
 
 def changes(row, controls):
@@ -152,6 +155,13 @@ def replay(data="01", *, gates=(), n=0, right="0", backend="auto"):
         if gate == "invert":
             t, d = frames[j]
             assert cells[t, d-11, 1] == cells[t+3, d-13, 1] == "1"
+        if gate in ("clear", "mirror"):
+            t, d = frames[j]
+            assert cells[t+13, d-5, 1] == cells[t+46, d-24, 1] == "1"
+            if gate == "clear":
+                assert cells[t+32, d-7, 1] == "1"
+            else:
+                assert cells[t+39, d-16, 1] == str(1-bits[j])
     assert packets[-1] == (fire, 0)
     assert fire == 1690+1677*n+13*bits[-1]
     assert alarm == fire+8

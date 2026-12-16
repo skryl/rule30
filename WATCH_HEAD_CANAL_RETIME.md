@@ -69,7 +69,9 @@ the silent 0100 input with n = 0 and right period `110010`, twelve
 inverters cause a first 01 at 1833 and a first 1001 at 1841.
 The controls alone can disturb silence. The unedited 0100 and 1100
 runs remain silent forever by Split Line. Only positive sender runs
-enter the controlled timing theorem.
+enter this original controlled timing theorem. A
+[second schedule](WATCH_HEAD_CANAL_RETIME_SILENT.md) preserves
+the entire silent histories and performs all four maps.
 
 ## Checking the construction
 

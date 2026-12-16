@@ -8,14 +8,14 @@ namespace Rule30.Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Retime
 open Packet
 
 inductive Gate where
-  | wire | early | late | invert
+  | wire | early | late | invert | clear | mirror
 deriving DecidableEq
 
 def out : Gate → Bool → Bool
   | .wire,a => a
-  | .early,_ => false
+  | .early,_ | .clear,_ => false
   | .late,_ => true
-  | .invert,a => !a
+  | .invert,a | .mirror,a => !a
 
 theorem complete (f : Bool → Bool) : ∃g,∀a,out g a=f a := by
   cases h : f false <;> cases q : f true
@@ -34,6 +34,10 @@ def port : Gate → Nat → Nat
   | .invert,3 => 27
   | .early,3 => 34
   | .late,27 => 23
+  | .clear,13 | .mirror,13 => 35
+  | .clear,32 => 33
+  | .mirror,39 => 24
+  | .clear,46 | .mirror,46 => 16
   | _,_ => 0
 
 def probe (g : Gate) (a : Bool) (t : Nat) : Nat × Bool :=
@@ -42,6 +46,10 @@ def probe (g : Gate) (a : Bool) (t : Nat) : Nat × Bool :=
   | .wire,27 | .late,27 => (23,!a)
   | .invert,0 => (29,true)
   | .invert,3 => (27,true)
+  | .clear,13 | .mirror,13 => (35,true)
+  | .clear,32 => (33,true)
+  | .mirror,39 => (24,!a)
+  | .clear,46 | .mirror,46 => (16,true)
   | _,_ => (0,false)
 
 def low (x : Row) (b : Int) (j : Nat) : Row := fun i =>
@@ -54,7 +62,7 @@ def sees (x : Row) (b : Int) (g : Gate) (a : Bool) (t : Nat) :=
 def follows (y : Nat → Row) (b : Int) (g : Gate) :=
   ∀i<129,y (i+1)=step (low (y i) b (port g i))
 
-theorem free (g : Gate) {t : Nat} (l : 27<t) : port g t=0 := by
+theorem free (g : Gate) {t : Nat} (l : 46<t) : port g t=0 := by
   unfold port
   split <;> first | omega | rfl
 

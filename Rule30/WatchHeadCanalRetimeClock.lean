@@ -41,7 +41,7 @@ theorem done (f : finite G n) (l : endTime n u≤t) : patch x n G t=x := by
   · rfl
   by_cases h : distance n<(t-155)/129
   · rw [f _ h,show port .wire ((t-155)%129)=0 by simp [port],plain]
-  have k : 27<(t-155)%129 := by
+  have k : 46<(t-155)%129 := by
     unfold distance at h
     unfold endTime at l
     omega

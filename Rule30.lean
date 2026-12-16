@@ -1480,3 +1480,8 @@ import Rule30.ForwardLoomBraidDuplexFold
 import Rule30.CompassQueueFlareDriftScanRun
 import Rule30.CompassBellApertureSevenSoundPortRivetTallySignal
 import Rule30.HiddenTileHollyNineCountdown
+import Rule30.WatchHeadCanalRetimePlan
+import Rule30.WatchHeadCanalCascadeResult
+import Rule30.CompassQueueFlareDriftSwitchResult
+import Rule30.ForwardLoomBraidCascadeFinite
+import Rule30.HiddenTileHollyNineAtlas

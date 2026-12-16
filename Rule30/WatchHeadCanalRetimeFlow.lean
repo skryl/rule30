@@ -38,7 +38,7 @@ theorem verify (f : follows y b g) (h : Lower (y t) b (12+t)) (w : s.holds (y t)
     · subst i;exact ⟨h,dark,p⟩
     exact u _ (by omega) li
 
-theorem finish (f : follows y b g) (i : Nat) (l : 27<i) (k : Nat) (e : i+k≤129) :
+theorem finish (f : follows y b g) (i : Nat) (l : 46<i) (k : Nat) (e : i+k≤129) :
     y (i+k)=run (y i) k := by
   induction k with
   | zero => rfl
