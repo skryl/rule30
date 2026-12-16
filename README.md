@@ -53,6 +53,16 @@ three highs spaced ten commands apart detect halting on every
 compiled input. The intervals between commands in Rule 30 ticks
 vary with the data.
 
+The [timing-only detector](TRACK_CLOCK.md) listens to one unlabelled
+pulse per command. Count the ticks between pulses modulo seven.
+The residues 0, 1, 2 and 4 mark possible halt signals. Three marked
+gaps ten commands apart detect halting for every compiled input.
+The listener needs only a seven-position timer and twenty bits
+of history. The command clock still comes from an external reader.
+An [independent Rule 30 receiver](FORWARD_LOOM_TRIO.md) can process a
+supplied stream of command bits and sound a repeating physical alarm.
+Connecting the running queue to a stationary receiver remains open.
+
 [Why the five-phase repeat alarm cannot simply be reused](TRACK_RETRY.md)
 shows both failure modes. The old sender can stay silent forever on
 an input the new rules drain. Watching for its four cells continuously
