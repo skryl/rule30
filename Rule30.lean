@@ -810,6 +810,11 @@ import Rule30.DoubleRelayBobbinTrackLatchDuoTwin
 import Rule30.DoubleRelayBobbinTrackPostDovetailReceipt
 import Rule30.DoubleRelayBobbinTrackLatchDuoMeter
 import Rule30.DoubleRelayBobbinTrackPostSwingGate
+import Rule30.DoubleRelayBobbinTrackPostSwingContact
+import Rule30.DoubleRelayBobbinTrackPostCueRead
+import Rule30.DoubleRelayBobbinTrackPostBreakPulse
+import Rule30.DoubleRelayBobbinTrackSwitchbackStock
+import Rule30.DoubleRelayBobbinTrackPostBreakExact
 -- End noncyclic research
 
 import Rule30.Cascade

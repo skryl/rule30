@@ -12387,6 +12387,113 @@ audit_batch {
 #print axioms DoubleRelay.Bobbin.Track.Post.Swing.Turn.output
 #print axioms DoubleRelay.Bobbin.Track.Post.Swing.Turn.agreement
 }
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Edge.off
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Edge.after
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Edge.inverted
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Edge.straight
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Edge.first
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Edge.second
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Contact.rewind
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Contact.low
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Contact.high
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Contact.causal
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Contact.family
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.lower
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.farWest
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.entered
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.lane
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.previous
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.landed
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.spins
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.cycle
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.shell
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.ordinary
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.dispatch
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.gateOpen
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.legs
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.windowTrace
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.hop
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.travel
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.shift
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.uniform
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.even
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.period
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.oneBehind
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.segment
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.same
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.launchAt
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.moved
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.aligned
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.escort
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.edge
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.second
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.neighbor
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.together
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.waited
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.synchronized
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.switches
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.ending
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.center
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.agreement
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.silent
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.signal
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.first
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.unique
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.later
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.data
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.receive
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.listen
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.answer_iff
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.transport
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.stable
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.mounted
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.batch
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.device
+#print axioms DoubleRelay.Bobbin.Track.Post.Cue.begin_anywhere
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.periodic
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.apart
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.recurrent
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.late
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.quiet
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.ahead
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.West.recurrent
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.launched
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.automatic
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.deferred
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.literal
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.persistent
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.phases
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.order
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.hit
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.pulse
+}
+
+audit_batch {
+#print axioms TrackChime.Switchback.physical
+#print axioms TrackChime.Switchback.monitor
+#print axioms TrackChime.Switchback.exposed
+#print axioms TrackChime.Switchback.reports
+#print axioms TrackChime.Switchback.latched
+#print axioms TrackChime.Switchback.pulse
+#print axioms TrackChime.Switchback.causal
+#print axioms TrackChime.Switchback.resume
+#print axioms TrackChime.Switchback.restore
+#print axioms TrackChime.Switchback.receive
+#print axioms TrackChime.Switchback.sync
+#print axioms TrackChime.Switchback.selfTimed
+#print axioms TrackChime.Switchback.steer
+#print axioms TrackChime.Switchback.exterior
+#print axioms TrackChime.Switchback.active
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.approach
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.precise
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.seed_exact
+#print axioms DoubleRelay.Bobbin.Track.Post.Breach.station_exact
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
