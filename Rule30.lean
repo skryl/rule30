@@ -1352,3 +1352,6 @@ import Rule30.ForwardLoomBraidExample
 import Rule30.ForwardLoomRejoinExample
 import Rule30.CompassBellApertureSevenSoundPortRivetHigh
 import Rule30.HiddenTileHollyFourPeriod
+import Rule30.WatchHeadCanalMeterThirteenTwoResult
+import Rule30.ForwardLoomBraidWriter
+import Rule30.QuickStopCadenceEdgeResult
