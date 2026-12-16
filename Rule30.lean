@@ -465,6 +465,14 @@ import Rule30.CompassQueueFlareDriftCrossFoldTerminal
 import Rule30.DoubleRelayReelFeedChange
 import Rule30.CyclicScanHornTrigger
 import Rule30.TagRelayApexRead
+import Rule30.DoubleRelayReelStationTrial
+import Rule30.CanalBallotLatchTag
+import Rule30.CyclicScanHornRefeedCycle
+import Rule30.CompassGrowthCounterRacePairTagShiftEchoCarryCut
+import Rule30.TagRelayApexSeven
+import Rule30.DoubleRelayReelStationWireCount
+import Rule30.TagRelayApexStream
+import Rule30.TagRelayApexCross
 -- End noncyclic research
 
 import Rule30.Cascade

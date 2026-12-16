@@ -91,20 +91,26 @@ private theorem Set.waited (s : r.Set x d) (b : r.Calm h) (z : 9*d≤h) :
   intro k l
   rw [Int.zero_add,s.1.2 k l,cover,pack_bit,decide_eq_true l,Bool.true_and]
 
+theorem Set.pairs (s : r.Set x d) (b : r.Calm h) (z : 9*d≤h)
+    (hw : 2≤r.width) (c : r.Works d w v) (t : Nat) (lt : t<r.ticks) :
+    Strip (frame x t) 0 2 (r.clock t) := by
+  obtain ⟨l,u,path,p⟩ := c
+  have g := (Sixteen.Ending.begin (s.waited b z)).advance p
+  intro j q
+  rw [Int.zero_add]
+  by_cases early : t<9*d
+  · rw [s.pre b z (by omega) _ (by omega) (by omega),Ivy.ideal]
+    exact edge b.2 (by omega) j q
+  obtain ⟨k,e⟩ := Nat.exists_eq_add_of_le (Nat.le_of_not_lt early)
+  rw [e,Ruler.add,g.2 k (by omega) j q,edge u (by omega) j q,
+    clock,clock,←Nat.shiftRight_add,Nat.mul_add]
+
 theorem Set.receive (s : r.Set x d) (b : r.Calm h) (z : 9*d≤h)
     (hw : 2≤r.width) (c : r.Works d w v) (a : LeftEq x (r.bottom y)) :
     LeftEq (frame x r.ticks) y ∧ Has (frame x r.ticks) 0 w v := by
-  obtain ⟨l,u,path,p⟩ := c
+  have pairs := s.pairs b z hw c
+  obtain ⟨l,_,path,p⟩ := c
   have g := (Sixteen.Ending.begin (s.waited b z)).advance p
-  have pairs (t : Nat) (lt : t<r.ticks) : Strip (frame x t) 0 2 (r.clock t) := by
-    intro j q
-    rw [Int.zero_add]
-    by_cases early : t<9*d
-    · rw [s.pre b z (by omega) _ (by omega) (by omega),Ivy.ideal]
-      exact edge b.2 (by omega) j q
-    obtain ⟨k,e⟩ := Nat.exists_eq_add_of_le (Nat.le_of_not_lt early)
-    rw [e,Ruler.add,g.2 k (by omega) j q,edge u (by omega) j q,
-      clock,clock,←Nat.shiftRight_add,Nat.mul_add]
   have lower := Restart.realized (x:=x) (t:=0) (d:=r.ticks) (j:=r.ticks) (c:=r.clock)
     (y:=view y (-↑r.ticks)) (by intro j q;rw [run];exact a _ (by omega)) (by
       intro t q

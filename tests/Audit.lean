@@ -7276,6 +7276,168 @@ audit_batch {
 #print axioms TagRelay.Apex.injective
 #print axioms TagRelay.Apex.display
 }
+
+audit_batch {
+#print axioms DoubleRelay.Reel.Station.Prepared.send
+#print axioms DoubleRelay.Reel.Station.Prepared.receive
+#print axioms DoubleRelay.Reel.Station.Prepared.returns
+#print axioms DoubleRelay.Reel.Station.compiled
+#print axioms DoubleRelay.Reel.Station.supply
+#print axioms DoubleRelay.Reel.Station.start
+#print axioms DoubleRelay.Reel.Station.Live.next
+#print axioms DoubleRelay.Reel.Station.Live.feedback
+#print axioms DoubleRelay.Reel.Station.Live.replay
+#print axioms DoubleRelay.Reel.Station.Live.periodic
+#print axioms DoubleRelay.Reel.Station.Prepared.hears
+#print axioms DoubleRelay.Reel.Station.Live.heard
+#print axioms DoubleRelay.Reel.Station.Live.detect
+#print axioms DoubleRelay.Reel.Station.Live.equivalent
+#print axioms DoubleRelay.Reel.Station.Live.answer
+#print axioms DoubleRelay.Reel.Station.generated
+#print axioms DoubleRelay.Reel.Station.markedFrom
+#print axioms DoubleRelay.Reel.Station.recurring
+#print axioms DoubleRelay.Reel.Station.firstAlarm
+#print axioms DoubleRelay.Reel.Station.switched
+#print axioms DoubleRelay.Reel.Station.silent
+#print axioms DoubleRelay.Reel.Station.crossing
+#print axioms DoubleRelay.Reel.Station.linked
+#print axioms DoubleRelay.Reel.Station.suppression
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.machine
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.latch
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.receiver
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.Ready.write
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.Ready.slot
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.Ready.blocked
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.Seed.prior
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.Seed.contact
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.Seed.cut
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.Seed.suppress
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Ballot.Latch.Seed.display
+}
+
+audit_batch {
+#print axioms CyclicScan.Horn.Refeed.contact
+#print axioms CyclicScan.Horn.Refeed.Dock.update
+#print axioms CyclicScan.Horn.Refeed.Dock.later
+#print axioms CyclicScan.Horn.Refeed.atFirst
+#print axioms CyclicScan.Horn.Refeed.atLast
+#print axioms CyclicScan.Horn.Refeed.sourceRead
+#print axioms CyclicScan.Horn.Refeed.ordinaryPath
+#print axioms CyclicScan.Horn.Refeed.causal
+#print axioms CyclicScan.Horn.Refeed.pendingInput
+#print axioms CyclicScan.Horn.Refeed.newWrite
+#print axioms CyclicScan.Horn.Refeed.trace
+#print axioms CyclicScan.Horn.Refeed.alarm
+#print axioms CyclicScan.Horn.Refeed.word
+#print axioms CyclicScan.Horn.Refeed.occupied
+#print axioms CyclicScan.Horn.Refeed.retained
+#print axioms CyclicScan.Horn.Refeed.reentry
+#print axioms CyclicScan.Horn.Refeed.verdict
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.exhausted
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.lineage
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.packet.xor
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.correct
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.Wall.separate
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.Wall.transition
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.Wall.one_tick
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.Wall.realizes
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.Wall.behavior
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.Wall.generated_test
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.Wall.every_lap
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.Wall.alternating
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.Wall.control
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Lap.Carry.Wall.generated_flip
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.shorter
+#print axioms TagRelay.Apex.sight
+#print axioms TagRelay.Apex.covered
+#print axioms TagRelay.Apex.measured
+#print axioms TagRelay.Apex.early
+#print axioms TagRelay.Apex.Trigger.hears
+#print axioms TagRelay.Apex.Trigger.far
+#print axioms TagRelay.Apex.Corridor.hears
+#print axioms TagRelay.Apex.Fixed.transmit
+#print axioms TagRelay.Apex.Fixed.sent
+#print axioms TagRelay.Apex.Fixed.physical
+#print axioms TagRelay.Apex.Fixed.encoded
+#print axioms TagRelay.Apex.Fixed.before
+#print axioms TagRelay.Apex.Fixed.trace
+#print axioms TagRelay.Apex.Fixed.changed
+#print axioms TagRelay.Apex.Fixed.unique
+#print axioms TagRelay.Apex.Fixed.detects
+#print axioms TagRelay.Apex.Fixed.encoded_alarm
+#print axioms TagRelay.Apex.Fixed.minimal
+}
+
+audit_batch {
+#print axioms DoubleRelay.Reel.Station.Wire.launch
+#print axioms DoubleRelay.Reel.Station.Wire.written
+#print axioms DoubleRelay.Reel.Station.Wire.effect
+#print axioms DoubleRelay.Reel.Station.Wire.flight
+#print axioms DoubleRelay.Reel.Station.Wire.hears
+#print axioms DoubleRelay.Reel.Station.Wire.emits
+#print axioms DoubleRelay.Reel.Station.Wire.resume
+#print axioms DoubleRelay.Reel.Station.Wire.equivalent
+#print axioms DoubleRelay.Reel.Station.Wire.common
+#print axioms DoubleRelay.Reel.Station.Wire.heard
+#print axioms DoubleRelay.Reel.Station.Wire.detect
+#print axioms DoubleRelay.Reel.Station.Wire.atTrial
+#print axioms DoubleRelay.Reel.Station.Wire.sameColumn
+#print axioms DoubleRelay.Reel.Station.Wire.sameLamp
+#print axioms DoubleRelay.Reel.Station.Wire.pastInput
+#print axioms DoubleRelay.Reel.Station.Wire.futureInput
+#print axioms DoubleRelay.Reel.Station.Wire.contacts
+#print axioms DoubleRelay.Reel.Station.Wire.justNow
+#print axioms DoubleRelay.Reel.Station.Wire.single
+#print axioms DoubleRelay.Reel.Station.Wire.one
+#print axioms DoubleRelay.Reel.Station.Wire.none
+#print axioms DoubleRelay.Reel.Station.Wire.counts
+}
+
+audit_batch {
+#print axioms TagRelay.Direct.transmit
+#print axioms TagRelay.Direct.agrees
+#print axioms TagRelay.Receiver.Set.pairs
+#print axioms TagRelay.Apex.distinct
+#print axioms TagRelay.Apex.different
+#print axioms TagRelay.Apex.Corridor.unique
+#print axioms TagRelay.Apex.Corridor.delivered
+#print axioms TagRelay.Apex.received
+#print axioms TagRelay.Apex.distinct_byte
+#print axioms TagRelay.Apex.landed
+#print axioms TagRelay.Apex.arrive_injective
+#print axioms TagRelay.Apex.supply_agrees
+#print axioms TagRelay.Apex.recognized
+#print axioms TagRelay.Apex.message_at
+#print axioms TagRelay.Apex.Finish.arrived
+#print axioms TagRelay.Apex.Finish.returned
+#print axioms TagRelay.Apex.returned
+#print axioms TagRelay.Apex.fixed
+#print axioms TagRelay.Apex.turn_injective
+#print axioms TagRelay.Apex.action_injective
+#print axioms TagRelay.Apex.issue_same
+#print axioms TagRelay.Apex.Sequence.send
+#print axioms TagRelay.Apex.Sequence.perform
+#print axioms TagRelay.Apex.Stream.stable
+#print axioms TagRelay.Apex.Stream.installed
+#print axioms TagRelay.Apex.Stream.resume
+#print axioms TagRelay.Apex.Stream.execute
+#print axioms TagRelay.Apex.Stream.independent
+#print axioms TagRelay.Apex.Stream.next
+#print axioms TagRelay.Apex.Cross.distinct_byte
+#print axioms TagRelay.Apex.Cross.landed
+#print axioms TagRelay.Apex.Cross.arrive_injective
+#print axioms TagRelay.Apex.Cross.recognized
+#print axioms TagRelay.Apex.Cross.message_at
+#print axioms TagRelay.Apex.Cross.arrived
+#print axioms TagRelay.Apex.Cross.rotate
+#print axioms TagRelay.Apex.Cross.returned
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
