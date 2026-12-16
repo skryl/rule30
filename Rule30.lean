@@ -2618,3 +2618,12 @@ import Rule30.TrackStripeResult
 import Rule30.TrackChimeFrostFlightStencilResult
 import Rule30.DrumMirrorStream
 import Rule30.DrumMirrorPeriodic
+import Rule30.PentaPitchAddress
+import Rule30.DrumMirrorGap
+import Rule30.TrackNextResult
+import Rule30.TrackChimeFrostFlightStencilBell
+import Rule30.TrackChimeFrostFlightPointTrace
+import Rule30.QuickLibrarySteerPicketVaultLimitSet
+import Rule30.PentaTollExchange
+import Rule30.PentaTollDevice
+import Rule30.PentaTollSimulation
