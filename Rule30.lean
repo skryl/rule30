@@ -1586,3 +1586,6 @@ import Rule30.WatchHeadCanalTwinGateHoldResult
 import Rule30.CompassBellApertureSevenSoundPortRivetRailSignal
 import Rule30.HiddenTileHollySixteenWest
 import Rule30.CompassQueueFlareReelFullResult
+import Rule30.ForwardLoomBobbinLoad
+import Rule30.ForwardLoomBraidBell110DockBoard
+import Rule30.HiddenTileHollySixteenTenTagCycle

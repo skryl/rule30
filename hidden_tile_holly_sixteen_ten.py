@@ -40,7 +40,7 @@ def clock():
 @lru_cache(maxsize=12)
 def turn(future="", backend="auto", *, command=438662):
     """One control block serves the same ten states."""
-    if command not in (438662, 512408):
+    if command not in (438662, 512408, 338578, 120366):
         raise ValueError("unknown landing command")
     pairs = tuple(evolve(SPIN, t) & 3 for t in range(16))
     y = future
