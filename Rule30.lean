@@ -2168,3 +2168,5 @@ import Rule30.ForwardLoomB75DiagonalStation
 import Rule30.WatchHeadCanalSoloLockResult
 import Rule30.FlareBeamCases
 import Rule30.ForwardLoomBobbinWindRun
+import Rule30.TrackChimeCycleDetect
+import Rule30.WatchHeadCanalSoloArmedResult
