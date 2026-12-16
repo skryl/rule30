@@ -2271,6 +2271,13 @@ import Rule30.CollisionTreeQuadratic
 import Rule30.ForwardLoomB67ParityReach
 import Rule30.TrackBeaconTwo
 import Rule30.WatchHeadCanalWelcomeResult
+import Rule30.MarchVaultResult
+import Rule30.MovingReelMarchDecode
+import Rule30.MovingReelMarchDriveExterior
+import Rule30.CopperScaleResult
+import Rule30.CouplerStripeVisits
+import Rule30.QueueDialCursorResult
+import Rule30.QueueDialSwingResult
 import Rule30.CollisionLineInterpreter
 import Rule30.FlareTrackBeatTrial
 import Rule30.TrackClockWindow
