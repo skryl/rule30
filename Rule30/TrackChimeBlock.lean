@@ -1,3 +1,4 @@
+import Rule30.TrackChimePin
 import Rule30.TrackChimeWatch
 
 /-! One block lasts exactly 2^22 ticks. In a nonterminal state,
@@ -16,10 +17,10 @@ def scan (u : Nat → Bool) (d : Nat) : Nat → State
   | 0 => 0
   | n+1 => latch (kind (date d n)) (scan u d n) (u n)
 
-/-- All four potential physical contacts carry the same sample.
-A sender can alternatively drive only the focused contact. -/
+/-- The data line need only present the block value while requested.
+Bypasses may carry unrelated stock bits. -/
 def repeated (x : Row) (u : Nat → Bool) :=
-  ∀n j,j<4 → bit x (4*n+j)=u n
+  ∀n j,j<4 → Gate.asked x (4*n+j) → bit x (4*n+j)=u n
 
 def agrees (x : Row) (d : Nat) (u : Nat → Bool) :=
   ∀n,reg x d (4*n)≠4 → selected x d n=u n
@@ -28,18 +29,39 @@ variable {x : Row} {u : Nat → Bool} {d n m : Nat}
 
 theorem truthful (x : Row) (d : Nat) : agrees x d (selected x d) := fun _ _ => rfl
 
-theorem enough (d : Nat) (g : repeated x u) : agrees x d u := by
-  intro n a
-  have z (h : Kind) (s : State) (b : Bool) :
-      s≠4 → choose h s b b b b=b := by decide +revert +kernel
-  rw [selected,show bit x (4*n)=u n from g n 0 (by decide),g n 1 (by decide),g n 2 (by decide),g n 3 (by decide)]
-  exact z _ _ _ a
-
 theorem within (d n j : Nat) (l : j<4) :
     mode d (4*n+j)=kind (date d n) ∧ focus d (4*n+j)=pin (kind (date d n)) j := by
   unfold focus mode pin
   rw [show (4*n+j)/4=n by omega,show (4*n+j)%4=j%4 by omega]
   exact ⟨rfl,rfl⟩
+
+
+theorem requested (g : Armed x d) (m : Nat) :
+    Gate.asked x m ↔ encode (focus d m) (reg x d m)=5 :=
+  Gate.enabled (loaded g m)
+
+private theorem feed (h : Kind) (s : State) (a b c d v : Bool)
+    (p : encode (pin h 0) s=5 → a=v)
+    (q : encode (pin h 1) (touch h (pin h 0) s a)=5 → b=v)
+    (r : encode (pin h 2) (touch h (pin h 1) (touch h (pin h 0) s a) b)=5 → c=v)
+    (t : encode (pin h 3)
+      (touch h (pin h 2) (touch h (pin h 1) (touch h (pin h 0) s a) b) c)=5 → d=v)
+    (e : s≠4) : choose h s a b c d=v := by decide +revert +kernel
+
+theorem enough (g : Armed x d) (v : repeated x u) : agrees x d u := by
+  intro n e
+  have h (j : Nat) (l : j<4) :
+      encode (pin (kind (date d n)) j) (reg x d (4*n+j))=5 → bit x (4*n+j)=u n := by
+    rw [←(within d n j l).2,←requested g]
+    exact v n j l
+  have q := h 1 (by decide)
+  have r := h 2 (by decide)
+  have t := h 3 (by decide)
+  rw [reg,(within d n 2 (by decide)).1,(within d n 2 (by decide)).2] at t
+  rw [reg,(within d n 1 (by decide)).1,(within d n 1 (by decide)).2] at r t
+  rw [reg,show mode d (4*n)=kind (date d n) from (within d n 0 (by decide)).1,
+    show focus d (4*n)=pin (kind (date d n)) 0 from (within d n 0 (by decide)).2] at q r t
+  exact feed _ _ _ _ _ _ _ (h 0 (by decide)) q r t e
 
 theorem block (x : Row) (d n : Nat) :
     reg x d (4*(n+1))=latch (kind (date d n)) (reg x d (4*n)) (selected x d n) := by

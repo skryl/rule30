@@ -72,32 +72,33 @@ theorem delayed {p : CTS.Program} (m : (panel p).P%4194304=0)
 
 variable {n : Nat} (program : Fin n → Two.Instr (Fin n)) (s : Two.Config (Fin n))
 
-/-- One sufficient hardware contract. Four copies per block, all low
-when there is no corresponding Walker high. -/
+/-- One sufficient hardware contract. On each request present the
+corresponding block value, low in the absence of a Walker high. -/
 def supplies (x : Row) (k : Nat) :=
-  ∀i j,j<4 → (bit x (4*i+j)=true ↔
+  ∀i j,j<4 → Gate.asked x (4*i+j) → (bit x (4*i+j)=true ↔
     wire program s (pause (Fixed.input program s) k) (date 0 i))
 
-theorem supplied {x : Row} {k : Nat} (b : supplies program s x k) :
+theorem supplied {x : Row} {k : Nat} (g : Armed x 0) (b : supplies program s x k) :
     ∃u,agrees x 0 u ∧ Routed (source program s) (trace u 0) (shift (Fixed.input program s) k) := by
-  let u := fun i => bit x (4*i)
+  classical
+  let u (i : Nat) := decide (wire program s (pause (Fixed.input program s) k) (date 0 i))
   have h : repeated x u := by
-    intro i j l
-    exact Bool.eq_iff_iff.mpr ((b i j l).trans (b i 0 (by decide)).symm)
-  exact ⟨u,enough 0 h,delayed (p:=Fixed.source) (grid Fixed.P (List.length_pos_iff.mpr Fixed.nonempty))
-    _ _ (fun i => b i 0 (by decide))⟩
+    intro i j l r
+    exact Bool.eq_iff_iff.mpr ((b i j l r).trans (decide_eq_true_iff.symm))
+  exact ⟨u,enough g h,delayed (p:=Fixed.source) (grid Fixed.P (List.length_pos_iff.mpr Fixed.nonempty))
+    _ _ (fun _ => decide_eq_true_iff)⟩
 
 theorem alarmOfSupply {x : Row} {k : Nat} (g : Armed x 0) (b : supplies program s x k)
     (dense : Bool) :
     (∃t,test count dense x t) ↔ Halts (Two.step program) (Two.stopped program) s := by
-  obtain ⟨_,l,h⟩ := supplied program s b
+  obtain ⟨_,l,h⟩ := supplied program s g b
   exact conditional program s g l h dense
 
 theorem repeatedAlarm {x : Row} {k : Nat} (g : Armed x 0) (b : supplies program s x k)
     (dense : Bool) :
     (∃j,∀m,j≤m → test count dense x (1048576*m+15163)) ↔
     Halts (Two.step program) (Two.stopped program) s := by
-  obtain ⟨_,l,h⟩ := supplied program s b
+  obtain ⟨_,l,h⟩ := supplied program s g b
   exact persistent program s g l h dense
 
 end Rule30.TrackChime.Beat

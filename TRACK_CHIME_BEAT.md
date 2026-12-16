@@ -69,9 +69,9 @@ pulses.
 [The contract](Rule30/TrackChimeRoute.lean) permits variable travel
 times. Every Walker high must arrive once, in order and at its aligned
 phase modulo 35. No extra high may be inserted before latching. The
-sender only has to drive the active subslot. One sufficient alternative
-is to send the same bit to all four subslots and keep all four quiet in
-blocks with no delivery.
+sender only has to drive the active subslot. At its contact tick, site
+160 is low exactly when this slot requests data. A low block requires
+a low response only on a request. Bypasses carry unrelated stock bits.
 
 The Walker times are already multiples of 2²². Write δ for the input
 phase adjustment from the four-high criterion. A delay of
