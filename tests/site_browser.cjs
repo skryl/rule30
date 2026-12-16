@@ -1223,6 +1223,21 @@ async function run() {
     await at("#proof-matches",total+" results across all groups");
     assert.match(await page.textContent(".progress"),/4 × 123⁸⁷/);
     assert.match(await page.textContent(".headline"),/A mark at 1,671,969/);
+    const leanArea='[data-route="tags"] .proof-results';
+    const results=page.locator(leanArea);
+    assert.equal(await results.getAttribute("tabindex"),"0");
+    const listState=()=>results.evaluate(el=>[el.scrollTop,el.clientHeight,el.scrollHeight,el.scrollWidth-el.clientWidth]);
+    const [,height,content,spill]=await listState();
+    assert.ok(height<=292&&height<content&&spill<=1);
+    await results.focus();
+    await page.keyboard.press("End");
+    await page.waitForFunction(sel=>{const el=document.querySelector(sel);return el.scrollTop+el.clientHeight>=el.scrollHeight-1;},leanArea);
+    const [position]=await listState();
+    await page.fill("#find-results","ForwardBell");
+    assert.equal((await listState())[0],0);
+    await page.fill("#find-results","");
+    assert.equal((await listState())[0],position);
+    await results.evaluate(el=>el.scrollTop=0);
     await click(".proof-topic > summary");
     await click(".proof-item > summary");
     assert.match(await page.getAttribute(".proof-item[open] .source","href"),/\/Rule30\/.+\.lean#L\d+$/);
@@ -1439,7 +1454,7 @@ async function run() {
           await page.screenshot({clip:{x:0,y:0,width:1,height:1},timeout:5000});
           await page.waitForFunction(()=>window.testPainted,null,{polling:50});
         }
-        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.structure-lab,.finder-tools,.structure-filter,.structure-search,.structure-work,.structure-key,.circuit-host,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.finder-picks,.store-table,.revisit-list,.scan-grid,.scan-row,.g-board,.catalog,.gate-bank,.clock-grid,.count-grid,.circuit-index,.proof-index,.proof-topic,.proof-route")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+        const spill=await page.evaluate(()=>[...document.querySelectorAll("body,nav,.topbar .wrap,.samples,.sampled,.sites,.monitor,.bar,.workspace,.controls,.opcodes,.bench,.card,.plot-tools,.now-panel,.out-panel,.lesson,.actions,.structure-lab,.finder-tools,.structure-filter,.structure-search,.structure-work,.structure-key,.circuit-host,.moving-action,.moving-step,.packet-sample,.packet-matrix,.w-status,.w-now,.w-grid,.w-location,.w-pair,.w-probe,#weighted-readout,#w-letters,#c-events,.c-ops,#c-form,#c-lessons,#c-value,.lookup-table,.finder-picks,.store-table,.revisit-list,.scan-grid,.scan-row,.g-board,.catalog,.gate-bank,.clock-grid,.count-grid,.circuit-index,.proof-index,.proof-results,.proof-topic,.proof-route")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
         if(hash.includes("demo=growth")||hash.includes("demo=storage")){
           const space=await page.evaluate(()=>document.querySelector(".time").getBoundingClientRect().left-document.querySelector(".seek").getBoundingClientRect().right);
           assert(space>=0,width+" "+hash+" scrubber and timestamp overlap");

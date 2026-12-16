@@ -70,8 +70,10 @@ function section(route,index){
       </div>`:""}
       ${needs?missing(needs):""}
     </div>
-    <h3 class="verified">Lean results <span>${size(route)}</span></h3>
-    ${groups.map(topic).join("")}
+    <h3 class="verified" id="results-${id}">Lean results <span>${size(route)}</span></h3>
+    <div class="proof-results" role="region" aria-labelledby="title-${id} results-${id}" tabindex="0">
+      ${groups.map(topic).join("")}
+    </div>
     ${notes.length?`<details class="proof-notes">
       <summary>Research notes and references</summary>
       <div>${notes.join("")}</div>
@@ -134,7 +136,21 @@ export function showProofs(root,params){
       }));
       return {topic,entries,count:topic.querySelector(".proof-count")};
     });
-    return {card,link,topics};
+    const results=card.querySelector(".proof-results");
+    // Reveal the beginning of an expanded result without scrolling the page.
+    results.onclick=event=>{
+      const detail=event.target.closest("summary")?.parentElement;
+      if(!detail)return;
+      requestAnimationFrame(()=>{
+        if(!detail.open||card.hidden)return;
+        const box=results.getBoundingClientRect(),row=detail.getBoundingClientRect();
+        const top=row.top-box.top-results.clientTop;
+        const needed=top+row.height-results.clientHeight;
+        if(top<0)results.scrollTop+=top;
+        else if(needed>0)results.scrollTop+=Math.min(top,needed);
+      });
+    };
+    return {card,link,topics,results};
   });
   function highlight(){
     const line=window.innerHeight*.25;
@@ -150,10 +166,13 @@ export function showProofs(root,params){
   function search(){
     const query=field.value.toLowerCase().trim();
     const words=query.split(/\s+/);
-    if(query&&!saved)saved=new Set(panel.querySelectorAll(".proof-topic[open]"));
+    if(query&&!saved)saved={
+      open:new Set(panel.querySelectorAll(".proof-topic[open]")),
+      scroll:new Map(list.map(({results})=>[results,results.scrollTop]))
+    };
     let matches=0;
     panel.classList.toggle("filtering",Boolean(query));
-    for(const {card,topics,link} of list){
+    for(const {card,topics,link,results} of list){
       let found=0;
       for(const {topic,entries,count} of topics){
         let n=0;
@@ -165,9 +184,10 @@ export function showProofs(root,params){
         found+=n;
         topic.hidden=!n;
         if(query)topic.open=n>0;
-        else if(saved)topic.open=saved.has(topic);
+        else if(saved)topic.open=saved.open.has(topic);
       }
       card.hidden=!found;
+      if(saved)results.scrollTop=query?0:saved.scroll.get(results);
       // Leave the index in place while typing. Every link can exit a search.
       link.classList.toggle("unmatched",!found);
       card.querySelector(".verified span").textContent=found;

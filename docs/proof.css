@@ -40,12 +40,25 @@
 .proof-gaps strong{font-weight:600;color:var(--text)}
 .verified{margin:24px 0 11px;color:var(--accent)}
 .verified span{font-size:12px;letter-spacing:0;padding:3px 7px;margin-left:4px;border-radius:6px;background:#223624}
-.proof-topic,.proof-notes{padding:13px 0}
+/* One scroll area per approach, shared by topics and expanded results. */
+.proof-results{max-height:clamp(210px,34svh,292px);overflow-y:auto;scrollbar-gutter:stable;
+  scrollbar-width:thin;scrollbar-color:#586e7c transparent;overflow-anchor:none;
+  border-block:1px solid var(--line);padding-right:9px;
+  /* The edges darken only when more rows are available in that direction. */
+  background:linear-gradient(var(--panel) 25%,transparent) top/100% 26px no-repeat local,
+    linear-gradient(transparent,var(--panel) 75%) bottom/100% 26px no-repeat local,
+    linear-gradient(#05090d99,transparent) top/100% 9px no-repeat scroll,
+    linear-gradient(transparent,#05090d99) bottom/100% 9px no-repeat scroll}
+.proof-results:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.proof-results :is(summary,a):focus-visible{outline-offset:-1px}
+.proof-topic{padding:10px 0}
+.proof-topic:first-child,.proof-notes{border-top:0}
+.proof-notes{padding:13px 0}
 .proof-topic>summary{padding-right:34px;font-size:16px;line-height:1.4}
 .proof-count{font:14px var(--mono);color:var(--muted)}
 .proof-topic[open]>summary{color:var(--aqua);margin-bottom:12px}
 .proof-topic .checklist,.proof-notes>div{padding-left:20px}
-.proof-topic .proof-item{padding:12px 0}
+.proof-topic .proof-item{padding:10px 0}
 .proof-item summary{font-weight:450}
 .proof-notes>summary,.proof-top{color:var(--muted);font-size:14px}
 .proof-notes a:not(.source){color:var(--accent)}
@@ -77,6 +90,7 @@
   .proof-route .route-overview>p{font-size:15px}
 }
 @media(max-width:480px){
+  .proof-results{max-height:clamp(185px,33svh,248px);padding-right:4px}
   .proof-index a{font-size:13px;gap:6px}
   .proof-route .proof-heading h2{font-size:21px}
   .proof-heading h2 span{margin-right:8px}
