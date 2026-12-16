@@ -130,9 +130,10 @@ int main(int argc, char **argv) try {
         return rewind_strip(argv[1],natural(argv[3]),std::string(argv[2]) == "--west-driven");
     const bool temporal = argc >= 4 && std::string(argv[2]) == "--column";
     const bool scan = temporal || (argc >= 4 && std::string(argv[2]) == "--first");
-    int pos_arg = scan ? 4 : 2;
+    const bool wires = argc == 3 && std::string(argv[2]) == "--wires";
+    int pos_arg = wires ? 3 : (scan ? 4 : 2);
     if (argc < pos_arg || (argc-pos_arg)%3 != 0)
-        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word] [--flip tick ray]... or backend (--west|--west-driven) width");
+        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word] [--flip tick ray]... or backend (--west|--west-driven) width or backend --wires");
     struct Edit { U tick, ray; };
     std::vector<Edit> changes;
     for (int i = pos_arg; i < argc; i += 3) {
@@ -197,6 +198,11 @@ int main(int argc, char **argv) try {
         std::cout << "-1\n";
         return 0;
     }
+    // In wire mode the only extra operation is a literal assignment.
+    // A width-zero event takes a fourth number indexing either constant
+    // (0 or 1) or a previously sampled bit, numbered from 2. No predicate
+    // or data-dependent address is evaluated by this interface.
+    std::vector<U> wire{0, 1};
     U t, pos, len;
     while (std::cin >> std::ws && !std::cin.eof()) {
         if (!(std::cin >> t >> pos >> len) || t < time || t > width/2 ||
@@ -212,6 +218,18 @@ int main(int argc, char **argv) try {
         }
         update(row.data(), last, width-2*time, t-time);
         time = t;
+        if (wires && !len) {
+            U source;
+            if (!(std::cin >> source) || source >= wire.size() || pos >= width-2*time)
+                throw std::invalid_argument("invalid wire address");
+            U mask = U(1) << (pos%64);
+            row[pos/64] = (row[pos/64] & ~mask) | (wire[source] << (pos%64));
+            last = std::max(last, pos/64+1);
+            continue;
+        }
+        if (wires)
+            for (U j = pos; j < pos+len; ++j)
+                wire.push_back((row[j/64] >> (j%64)) & 1);
         for (U j = pos; j < pos+len; ++j)
             std::cout.put(char('0'+((row[j/64] >> (j%64)) & 1)));
         std::cout.put('\n');
