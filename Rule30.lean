@@ -1499,3 +1499,6 @@ import Rule30.WatchHeadCanalCascadeResult
 import Rule30.CompassQueueFlareDriftSwitchResult
 import Rule30.ForwardLoomBraidCascadeFinite
 import Rule30.HiddenTileHollyNineAtlas
+import Rule30.ForwardLoomCarouselFeedback
+import Rule30.HiddenTileHollyNineSevenRead
+import Rule30.ForwardLoomBraidChain110Reuse

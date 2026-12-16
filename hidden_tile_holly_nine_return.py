@@ -55,8 +55,16 @@ def clock():
 def turn(op, future="", backend="auto"):
     if op not in range(len(OPS)):
         raise ValueError("expected an instruction between 0 and 8")
-    pre, post = map(expand, OPS[op])
-    y = load((SECOND if op == 8 else LAND)+post, future, backend)
+    return pack_turn(*OPS[op], op == 8, future, backend)
+
+
+def pack_turn(pre, post, alternate, future="", backend="auto"):
+    """Preload one equal-time visit, optionally with the second landing."""
+    pre, post = expand(pre), expand(post)
+    landing = SECOND if alternate else LAND
+    if len(pre)+len(landing)+len(post) != 10:
+        raise ValueError("the landing and its surrounding commands must total ten")
+    y = load(landing+post, future, backend)
     y = preload(y, 449, clock(), backend)
     rim = tuple(stock(13+11*t-DIST-2)+2*stock(13+11*t-DIST-1) for t in range(101))
     y = preload(y+word(FACE, 585)[:583], DATE, rim, backend)
