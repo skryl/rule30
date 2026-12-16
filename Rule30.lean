@@ -452,6 +452,8 @@ import Rule30.CanalBallotJunctionSeriesClock
 import Rule30.DoubleTapePentRadixShiftCompare
 import Rule30.CyclicScanShuttlePatch
 import Rule30.CompassQueueFlareDriftCrossTrack
+import Rule30.DoubleRelayReelFourPin
+import Rule30.CompassGrowthCounterRacePairTagShiftEchoDeckResult
 -- End noncyclic research
 
 import Rule30.Cascade

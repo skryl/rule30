@@ -7001,6 +7001,38 @@ audit_batch {
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.raw
 #print axioms Rotor.Front.Pair.Compass.Queue.Flare.Drift.Cross.contacts
 }
+
+audit_batch {
+#print axioms DoubleRelay.Reel.Four.bijection
+#print axioms DoubleRelay.Reel.Four.localRead
+#print axioms DoubleRelay.Reel.Four.decode
+#print axioms DoubleRelay.Reel.Four.packet.read
+#print axioms DoubleRelay.Reel.Four.periodic
+#print axioms DoubleRelay.Reel.Four.returns
+#print axioms DoubleRelay.Reel.Four.Live.step
+#print axioms DoubleRelay.Reel.Four.Live.again
+#print axioms DoubleRelay.Reel.Four.Live.report
+#print axioms DoubleRelay.Reel.Four.sweep
+#print axioms DoubleRelay.Reel.Four.Live.feedback
+#print axioms DoubleRelay.Reel.Four.Live.substitute
+#print axioms DoubleRelay.Reel.Four.Live.restart
+#print axioms DoubleRelay.Reel.Four.Mode.moves
+#print axioms DoubleRelay.Reel.Four.Mode.recurring
+#print axioms DoubleRelay.Reel.Four.Live.controlled
+#print axioms DoubleRelay.Reel.Four.Live.persistent
+#print axioms DoubleRelay.Reel.Four.Live.single
+#print axioms DoubleRelay.Reel.Four.Live.follow
+#print axioms DoubleRelay.Reel.Four.noCopy
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.triangular
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.unique
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.every_pattern
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.every_width
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.earlier
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.swap_report
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.exactly
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.normal
+#print axioms Rotor.Front.Pair.Compass.Growth.Counter.Line.Rates.Race.PairTag.Shift.Echo.Deck.arbitrary_rewrite
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
