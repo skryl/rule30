@@ -8572,6 +8572,145 @@ audit_batch {
 #print axioms CyclicScan.Horn.Encore.alarm
 #print axioms CyclicScan.Horn.Encore.unedited
 }
+
+audit_batch {
+#print axioms DoubleRelay.Reel.Station.Rewrite.next
+#print axioms DoubleRelay.Reel.Station.Rewrite.source
+#print axioms DoubleRelay.Reel.Station.Rewrite.initial
+#print axioms DoubleRelay.Reel.Station.Rewrite.advance
+#print axioms DoubleRelay.Reel.Station.Rewrite.visits
+#print axioms DoubleRelay.Reel.Station.Rewrite.common
+#print axioms DoubleRelay.Reel.Station.Rewrite.raw
+#print axioms DoubleRelay.Reel.Station.Rewrite.cells
+#print axioms DoubleRelay.Reel.Station.Rewrite.queue
+#print axioms DoubleRelay.Reel.Station.Rewrite.literal
+#print axioms DoubleRelay.Reel.Station.Rewrite.outside
+#print axioms DoubleRelay.Reel.Station.Rewrite.written
+#print axioms DoubleRelay.Reel.Station.Rewrite.unchanged
+#print axioms DoubleRelay.Reel.Station.Rewrite.only
+#print axioms DoubleRelay.Reel.Station.Rewrite.single
+#print axioms DoubleRelay.Reel.Station.Rewrite.changed
+#print axioms DoubleRelay.Reel.Station.Rewrite.west
+#print axioms DoubleRelay.Reel.Station.Rewrite.routed
+#print axioms DoubleRelay.Reel.Station.Rewrite.sent
+#print axioms DoubleRelay.Reel.Station.Rewrite.launched
+#print axioms DoubleRelay.Reel.Station.Rewrite.landed
+#print axioms DoubleRelay.Reel.Station.Rewrite.returned
+#print axioms DoubleRelay.Reel.Station.Rewrite.install
+#print axioms DoubleRelay.Reel.Station.Rewrite.read
+#print axioms DoubleRelay.Reel.Station.Rewrite.receive
+#print axioms DoubleRelay.Reel.Station.Rewrite.reload
+#print axioms DoubleRelay.Reel.Station.Rewrite.successor
+#print axioms DoubleRelay.Reel.Station.Rewrite.closed
+#print axioms DoubleRelay.Reel.Station.Rewrite.loop
+#print axioms DoubleRelay.Reel.Station.Rewrite.recoded
+#print axioms DoubleRelay.Reel.Station.Rewrite.physical
+#print axioms DoubleRelay.Reel.Station.Rewrite.separate
+#print axioms DoubleRelay.Reel.Station.Rewrite.causal
+#print axioms DoubleRelay.Reel.Station.Rewrite.changeOne
+#print axioms DoubleRelay.Reel.Station.Rewrite.hears
+#print axioms DoubleRelay.Reel.Station.Rewrite.emits
+#print axioms DoubleRelay.Reel.Station.Rewrite.active
+#print axioms DoubleRelay.Reel.Station.Rewrite.sound
+#print axioms DoubleRelay.Reel.Station.Rewrite.complete
+#print axioms DoubleRelay.Reel.Station.Rewrite.detector
+#print axioms DoubleRelay.Reel.Station.Rewrite.rawDetector
+#print axioms DoubleRelay.Reel.Station.Rewrite.correct
+#print axioms DoubleRelay.Reel.Station.Rewrite.stock
+#print axioms DoubleRelay.Reel.Station.Rewrite.installAt
+#print axioms DoubleRelay.Reel.Station.Rewrite.original
+#print axioms DoubleRelay.Reel.Station.Rewrite.selected
+#print axioms DoubleRelay.Reel.Station.Rewrite.site
+#print axioms DoubleRelay.Reel.Station.Rewrite.different
+#print axioms DoubleRelay.Reel.Station.Rewrite.ordinary
+#print axioms DoubleRelay.Reel.Station.Rewrite.allTicks
+#print axioms DoubleRelay.Reel.Station.Rewrite.heads
+#print axioms DoubleRelay.Reel.Station.Rewrite.startCode
+#print axioms DoubleRelay.Reel.Station.Rewrite.canonical
+#print axioms DoubleRelay.Reel.Station.Rewrite.otherNext
+#print axioms DoubleRelay.Reel.Station.Rewrite.restore
+#print axioms DoubleRelay.Reel.Station.Rewrite.other
+#print axioms DoubleRelay.Reel.Station.Rewrite.both
+#print axioms DoubleRelay.Reel.Station.Rewrite.otherAlarm
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Pin.Spool.physical_encoding
+#print axioms TagRelay.Apex.Pin.Spool.plain
+#print axioms TagRelay.Apex.Pin.Spool.feedback
+#print axioms TagRelay.Apex.Pin.Spool.delay
+#print axioms TagRelay.Apex.Pin.Spool.packet
+#print axioms TagRelay.Apex.Pin.Spool.regenerated
+#print axioms TagRelay.Apex.Pin.Spool.single
+#print axioms TagRelay.Apex.Pin.Spool.short
+#print axioms TagRelay.Apex.Pin.Spool.halt
+#print axioms TagRelay.Apex.Pin.Spool.live
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.mounted
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.Mount.moves
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.generated
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.gap
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.branch
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.sameCut
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.positive
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.markers
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.genuine
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.forged
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.veto
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Fork.control
+#print axioms Rotor.Front.Pair.Compass.Queue.Binary.Broken.later
+#print axioms Rotor.Front.Pair.Compass.Queue.Binary.Broken.compare
+#print axioms Rotor.Front.Pair.Compass.Queue.Binary.Broken.live
+#print axioms Rotor.Front.Pair.Compass.Queue.Binary.Broken.terminal
+}
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Return.token_head
+#print axioms ForwardLoom.Bobbin.Fifo.Return.tape_append
+#print axioms ForwardLoom.Bobbin.Fifo.Return.tape_length
+#print axioms ForwardLoom.Bobbin.Fifo.Return.tape_read
+#print axioms ForwardLoom.Bobbin.Fifo.Return.born
+#print axioms ForwardLoom.Bobbin.Fifo.Return.expand_add
+#print axioms ForwardLoom.Bobbin.Fifo.Return.expand_append
+#print axioms ForwardLoom.Bobbin.Fifo.Return.layer
+#print axioms ForwardLoom.Bobbin.Fifo.Return.written
+#print axioms ForwardLoom.Bobbin.Fifo.Return.terminal
+#print axioms ForwardLoom.Bobbin.Fifo.Return.phaseZero
+#print axioms ForwardLoom.Bobbin.Fifo.Return.sampled
+#print axioms ForwardLoom.Bobbin.Fifo.Return.bit
+#print axioms ForwardLoom.Bobbin.Fifo.Return.writtenBy
+#print axioms ForwardLoom.Bobbin.Fifo.Return.starts
+#print axioms ForwardLoom.Bobbin.Fifo.Return.atRecord
+#print axioms ForwardLoom.Bobbin.Fifo.Return.data
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.sizeFive
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.initialLength
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.count
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.join
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.cases_written
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.first
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.secondDate
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.second
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.thirdDate
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.third
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.nextDate
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.schedule
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.aligned
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.cursor
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.length
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.layer
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.atSlot
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.selected
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.physical
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.successor
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.growing
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.apart
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.advances
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.recurrent
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.room
+#print axioms ForwardLoom.Bobbin.Fifo.Twin.independent
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after

@@ -526,6 +526,11 @@ import Rule30.TagRelayApexSolo
 import Rule30.TagRelayApexSpareSolo
 import Rule30.CyclicScanHornRepairBoard
 import Rule30.CyclicScanHornEncoreWrite
+import Rule30.DoubleRelayReelStationRewriteAlternate
+import Rule30.DoubleRelayReelStationRewriteHistory
+import Rule30.TagRelayApexSpoolCausal
+import Rule30.CompassQueueFlareForkResult
+import Rule30.ForwardLoomBobbinTwinRead
 -- End noncyclic research
 
 import Rule30.Cascade
