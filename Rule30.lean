@@ -2456,3 +2456,9 @@ import Rule30.WatchHeadCanalSoloTridentResult
 import Rule30.TrackChimeAnswerPrograms
 import Rule30.TrackChimeSlateLoader
 import Rule30.PentaEqualLateLoss
+import Rule30.PentaSpliceColumns
+import Rule30.WatchHeadCanalSoloExactResult
+import Rule30.PentaSwitchAlarm
+import Rule30.TrackChimeFrostResult
+import Rule30.QuickLibrarySteerSwitchProgram
+import Rule30.TrackChimeFrostGridResult
