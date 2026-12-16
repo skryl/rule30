@@ -1353,6 +1353,12 @@ import Rule30.CouplerClimbSource
 import Rule30.QueueDialVoteResult
 import Rule30.ForwardLoomReelResult
 import Rule30.QuickStopLoopbackResult
+import Rule30.CouplerInterruptRise
+import Rule30.CopperTwiceResult
+import Rule30.MovingLinkWindow
+import Rule30.CopperGuardCarrierRelay
+import Rule30.QueueVetoGeneratedControl
+import Rule30.CanalClimbRelayAlarm
 import Rule30.CompassBellApertureSevenSoundPortEscort
 import Rule30.HiddenTileHollyPass
 import Rule30.HiddenTileHollyPeriod

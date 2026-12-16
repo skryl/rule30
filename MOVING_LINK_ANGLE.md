@@ -3,11 +3,10 @@
 The [two-link example](MOVING_LINK_COURSE.md) repairs 41 cells twice,
 with 53 ticks between decisions. Can it keep doing this forever?
 
-A finite check excludes an indefinite schedule with bounded cumulative
-timing error at this speed, even with arbitrary cells ahead of the
-repairs. The **finite check is in Python**. Lean proves the consequences
-assuming its precise local statement `Angle.Drop`. That premise remains
-to be checked in Lean.
+[The Lean proof](Rule30/MovingLinkDrop.lean) excludes an indefinite
+schedule at this speed, even with one tick of cumulative timing error
+per 600 repairs plus any fixed slack. The result permits arbitrary cells
+ahead of the repairs. It applies to every phase of the Canal background.
 
 ## The local test
 
@@ -26,7 +25,7 @@ Write p for the background index at d at the central time. Relative to
 the boundary, the known pattern repeats every 53 ticks. The shift in its
 index is 41−41·53, a multiple of 533. The orbit itself need not repeat.
 
-The script constructs a proof by exclusion for each of the 533 possible
+The finite check constructs a proof by exclusion for each of the 533 possible
 p. Each node rules out a finite word immediately east of b, in a specified
 time class mod 53, given enough rows of agreement before and after it.
 There are three ways to justify a node.
@@ -43,13 +42,23 @@ There are three ways to justify a node.
 Each reference points strictly backward in the proof order, even when
 it advances simulation time. The verifier checks the time margins on
 every edge and the central one-bit mismatch at the root. The widest
-word has 54 bits. Phase 376 takes 94,227 of the 102,071 nodes. Replay
-the complete check or just selected phases with
+word has 54 bits. In [the Python check](moving_link_angle.py), phase
+376 takes 94,227 of the 102,071 nodes.
+
+[The Lean verifier](Rule30/MovingLinkSieve.lean) can keep additional
+known cells after each step. [The generator](moving_link_angle_table.py)
+uses this to shorten the proof to 27,966 nodes, including 22,923 for
+phase 376. The kernel checks every rule and all supplied preimages.
+[The geometric argument](Rule30/MovingLinkCrest.lean) turns the finite
+exclusions into a statement about arbitrary rows. Replay either check
+or regenerate the Lean tables in a scratch directory with
 
 ```sh
 python3 moving_link_angle.py
 python3 moving_link_angle.py 0 85 94
-lake build Rule30.MovingLinkRhythm
+lake build Rule30.MovingLinkDrop
+python3 moving_link_angle_table.py /tmp/angle
+for f in /tmp/angle/MovingLink*.lean; do cmp "$f" "Rule30/${f##*/}"; done
 ```
 
 ## Consequences of the test
@@ -59,7 +68,8 @@ gives a growing lower bound of K+floor(t/263) at time t.
 [MovingLinkAngle.lean](Rule30/MovingLinkAngle.lean) proves this deduction.
 
 [MovingLinkRhythm.lean](Rule30/MovingLinkRhythm.lean) applies it to two
-cases, both conditional on the local test.
+cases. [MovingLinkDrop.lean](Rule30/MovingLinkDrop.lean) supplies
+the local theorem and proves a stronger bound on variable delays.
 
 * Any finite run of `Course.Steps` has at most 31,376 links. This is
   an upper bound with no claim of optimality.
@@ -70,6 +80,11 @@ cases, both conditional on the local test.
   |s(j)−53j| cannot stay bounded. Indeed, a uniform upper bound on
   s(j)−53j gives a lower bound on all mismatch ranks. The damage at
   each date then forces increasing earliness relative to 53j.
+* The stronger result `corridor` rules out |s(j)−53j| ≤ j/600 + C for
+  every j, for any fixed C. The mismatch at each station implies one at
+  a lower rank within a bounded number of ticks. Iteration forces a
+  larger difference between the timing errors of two dates than this
+  allowance permits.
 
-The argument leaves open other speeds, unbounded drift, and mechanisms
-that interrupt or change the phased medium.
+Other speeds and mechanisms that interrupt or change the phased medium
+remain open.
