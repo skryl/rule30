@@ -1527,6 +1527,12 @@ import Rule30.ForwardLoomBraidWriter
 import Rule30.QuickStopCadenceEdgeResult
 import Rule30.HiddenTileHollyFourFifoClock
 import Rule30.CompassBellApertureSevenSoundPortRivetLoopSignal
+import Rule30.FlareLookoutLoop
+import Rule30.CopperGuardSentinelBoundary
+import Rule30.CouplerAdjacent
+import Rule30.CouplerRankSharp
+import Rule30.QueueDialReachMask
+import Rule30.QueueVetoUniformExchange
 import Rule30.ForwardLoomTandemCopies
 import Rule30.QuickStopCadenceParityCausal
 import Rule30.ForwardLoomBraidIntakeFinal
