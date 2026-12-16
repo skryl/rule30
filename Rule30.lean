@@ -2508,6 +2508,10 @@ import Rule30.QueueDialSeesawResult
 import Rule30.WatchHeadCanalSoloWaitResult
 import Rule30.TrackChimeRayResult
 import Rule30.TrackChimeCrossbarTiming
+import Rule30.DrumPocketAffine
+import Rule30.CouplerFreshSpeedResult
+import Rule30.QueueVetoSailResult
+import Rule30.QueueDialHarpResult
 import Rule30.PentaVeilPrior
 import Rule30.PentaMatchDirect
 import Rule30.PentaPostQuiet
