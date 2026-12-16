@@ -807,6 +807,9 @@ import Rule30.DoubleRelayBobbinTrackPostOriginSignal
 import Rule30.DoubleRelayBobbinTrackPostWindowEdit
 import Rule30.DoubleRelayBobbinTrackPostSignal
 import Rule30.DoubleRelayBobbinTrackLatchDuoTwin
+import Rule30.DoubleRelayBobbinTrackPostDovetailReceipt
+import Rule30.DoubleRelayBobbinTrackLatchDuoMeter
+import Rule30.DoubleRelayBobbinTrackPostSwingGate
 -- End noncyclic research
 
 import Rule30.Cascade

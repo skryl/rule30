@@ -12338,6 +12338,55 @@ audit_batch {
 #print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Twin.Frame.force
 #print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Twin.Script.inspect
 }
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Post.Dovetail.Collision.synchronized
+#print axioms DoubleRelay.Bobbin.Track.Post.Dovetail.Collision.shared
+#print axioms DoubleRelay.Bobbin.Track.Post.Dovetail.Collision.replay
+#print axioms DoubleRelay.Bobbin.Track.Post.Dovetail.Collision.echoes
+#print axioms DoubleRelay.Bobbin.Track.Post.Dovetail.Collision.clean
+#print axioms DoubleRelay.Bobbin.Track.Post.Dovetail.Collision.resolve
+#print axioms DoubleRelay.Bobbin.Track.Post.Dovetail.Collision.recover
+#print axioms DoubleRelay.Bobbin.Track.Post.Dovetail.Collision.receipt
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.recurring
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.bound
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.calm
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.calibrated
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.silence
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.cycle
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.routine
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.ok
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.determined
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.rearmed
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.plain
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.blocked
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.selected
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.quiet
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.late
+#print axioms DoubleRelay.Bobbin.Track.Latch.Duo.Meter.Script.inspect
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.shift
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.breach
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.witness
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.deadline
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.recurring
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.drift
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.before
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.stable
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.quiet
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.silent
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.late
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.onePair
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Gate.force
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Gate.guard
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Gate.output
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Gate.agreement
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Turn.force
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Turn.output
+#print axioms DoubleRelay.Bobbin.Track.Post.Swing.Turn.agreement
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
