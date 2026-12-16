@@ -33,10 +33,21 @@ At d−41n its first arrival is at 74+129n. Its first missing heartbeat
 is one tick later, detectable by comparing two readings of a single
 column 13 ticks apart. These dates are relative to the contact row.
 
+## A common veto after computation
+
+For both tap choices, [41 more ticks](Rule30/CouplerNandBridge.lean)
+carry the computed wire to site 8. At tick 43 sites 1 through 12 are
+`0x59c` on high and `0xf1c` on low. The first difference is site 8.
+[Clamping only that site to zero](Rule30/CouplerNandCut.lean) on a
+diagnostic row gives an 11-cell lock one tick later in all cases.
+The lock prevents a hit forever. With the clamp the lock word is
+`0x5a7` on the former active branches and `0x1a7` on the unmodified
+quiet branch.
+
 ## Verification
 
 ```sh
-lake build Rule30.CouplerNand
+lake build Rule30.CouplerNandCut
 python3 -m unittest discover -s tests -p test_coupler_nand.py
 ```
 

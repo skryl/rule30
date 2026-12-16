@@ -79,13 +79,18 @@ samples, even windows crossing the edit.
   guaranteed by the prepared western clock. The ideal plate with that
   clock extended indefinitely stays silent forever.
 
-These tests of causation have no role in the ordinary detector. They
-make no assumption about what toggling site 29 would do for a = 0.
+A second test covers all four inputs. At T+43 the [carried wire](Rule30/CouplerNandBridge.lean)
+at site 8 equals the NAND computed 41 ticks earlier at site 29.
+[Clamp site 8 to zero](Rule30/CouplerEchoCut.lean) and leave the rest
+of the row intact. This blocks every sparse report through T+268. It
+changes exactly one bit in each of the three active branches and leaves
+the quiet branch unchanged. These diagnostic edits are separate from
+the ordinary detector.
 
 ## Verification and scope
 
 ```sh
-lake build Rule30.CouplerEchoVeto
+lake build Rule30.CouplerEchoCut
 python3 -m unittest discover -s tests -p test_coupler_echo.py
 ```
 

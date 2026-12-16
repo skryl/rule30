@@ -42,3 +42,14 @@ class TestEcho(unittest.TestCase):
                 expected = 108 if b else None
                 self.assertEqual(reports(row, 268, backend, flip=(2, 29))[1:],
                                  (expected, expected))
+
+    def test_common_veto(self):
+        # Clamping the carried wire to zero leaves the quiet row alone.
+        for a, b in product(range(2), repeat=2):
+            row = mounted(9, a, b)
+            for backend in ("auto", "python"):
+                _, (head,) = sample(row, [(43, 1, 12)], backend)
+                self.assertEqual(int(head[::-1], 2), 0xF1C if a and b else 0x59C)
+                flip = None if a and b else (43, 8)
+                self.assertEqual(reports(row, 268, backend, flip=flip)[1:],
+                                 (None, None))

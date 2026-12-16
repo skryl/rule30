@@ -1485,6 +1485,10 @@ import Rule30.HiddenTileHollySpanEdit
 import Rule30.WatchHeadCanalMeterResult
 import Rule30.ForwardLoomProbeStore
 import Rule30.QuickStopCadenceMemoryLoss
+import Rule30.CopperGuardForkBlock
+import Rule30.MovingReelDetector
+import Rule30.CouplerEchoCut
+import Rule30.CopperFuseSync
 import Rule30.ForwardLoomBraidChain
 import Rule30.ForwardLoomBraidPeriod
 import Rule30.HiddenTileHollyTallyCount
