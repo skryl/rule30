@@ -1,5 +1,10 @@
 # Pitch uses one timing rule for every child
 
+The [stationary monitor](PENTA_PITCH_MONITOR.md) closes this loop
+with one explicit auxiliary line and an instantaneous alarm at site
+zero. [Drum Pitch](DRUM_PITCH.md) verifies a separate, single-bit
+return in ordinary Rule 30.
+
 [Triad](PENTA_TRIAD.md) needs one XOR register and up to three new
 tokens for each old one. [Tern](PENTA_TERN.md) feeds multiple copies
 of each bit back at many different delays. Pitch instead uses the

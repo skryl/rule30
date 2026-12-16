@@ -2635,3 +2635,13 @@ import Rule30.QuickLibrarySteerPicketRimReach
 import Rule30.DrumLatchTern
 import Rule30.TrackChimeFrostFlightRibbonResult
 import Rule30.TrackPostResult
+import Rule30.PentaPitchMonitor
+import Rule30.PentaPitchWireLine
+import Rule30.PentaPitchWireChime
+import Rule30.TrackChimeFrostFlightGaugeResult
+import Rule30.TrackStackResult
+import Rule30.QuickLibrarySteerPicketWaveDistance
+import Rule30.QuickLibrarySteerPicketCutoffClock
+import Rule30.PentaTollPrintCoupled
+import Rule30.PentaTollTwist
+import Rule30.DrumPitch

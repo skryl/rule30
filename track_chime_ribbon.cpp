@@ -1,36 +1,13 @@
 // One monotone Rule 30 replay. The external controller sends logical
 // launches only. This process has neither the cyclic table nor the tape.
 // All depths, phases, the startup tick and pairs come from the same row.
-#include "simd.hpp"
+#include "track_chime_ribbon_kernel.hpp"
 #include <algorithm>
 #include <iostream>
 #include <utility>
 
 namespace {
-using namespace simd;
-using Update = void(*)(U*,U);
-using I = std::int64_t;
-
-template<class V>
-__attribute__((always_inline)) inline void tick(U *p, U words) {
-    constexpr U lanes=sizeof(V)/sizeof(U);
-    for (U i=0; i<words; i+=lanes) {
-        V x,y;
-        std::memcpy(&x,p+i,sizeof(V));
-        std::memcpy(&y,p+i+1,sizeof(V));
-        V next=x ^ ((x>>1)|(y<<63)|(x>>2)|(y<<62));
-        std::memcpy(p+i,&next,sizeof(V));
-    }
-}
-void scalar(U *p,U words) { tick<U>(p,words); }
-#ifdef X86_DISPATCH
-__attribute__((target("avx2"))) void wide(U *p,U words) { tick<V256>(p,words); }
-__attribute__((target("avx512f"))) void wider(U *p,U words) { tick<V512>(p,words); }
-#else
-constexpr auto wide=scalar, wider=scalar;
-#endif
-
-struct Limit {};
+using namespace ribbon;
 struct Station { U depth, phase; };
 
 class World {
