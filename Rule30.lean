@@ -437,6 +437,10 @@ import Rule30.DoubleRelayReelSweepLoop
 import Rule30.CyclicScanTwinCycle
 import Rule30.TagRelaySixteenPass
 import Rule30.CompassQueueFlareDriftGridHalt
+import Rule30.CompassGrowthCounterRacePairTagShiftPayloadCode
+import Rule30.CyclicScanTripEdit
+import Rule30.CompassQueueFlareDriftGridRun
+import Rule30.DoubleRelayReelThreeWrite
 -- End noncyclic research
 
 import Rule30.Cascade

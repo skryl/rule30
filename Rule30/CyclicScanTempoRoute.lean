@@ -60,13 +60,42 @@ theorem route (h : Room s n) (q : Face (run x s) (station n) v a) :
   rw [←run_add,Nat.add_sub_of_le (by omega)]
   exact q.lower
 
-theorem Route.line (l : Route y s n v a) : Lower (y s) 0 (11+s) := by
-  have g := Coupler.downstream l.face.lower n
+/-- A sender-independent contract at the two accepted receiver dates.
+The release proof may use either a packet at the requested phase or a
+proof that no pulse can reach any later station. -/
+structure Delivery (y : Nat → Row) (s n : Nat) (v a : Bool) : Prop where
+  room : Room s n
+  prior : ∀i<s, Lower (y i) 41 (10+i)
+  lower : Lower (y s) (station n) 1
+  future : ∀i, y (s+i)=run (y s) i
+  pulse : v=false →
+    Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.trace (y s) (station n) 1 (delay a) ∧
+    Pulse (run (y s) (delay a)) (station n)
+  lock : v=true → Off (y s) (station n)
+
+theorem Route.delivery (h : Route y s n v a) : Delivery y s n v a := by
+  refine ⟨h.room,h.prior,h.face.lower,h.future,?_,?_⟩
+  · rintro rfl;exact h.face.packet
+  rintro rfl;exact h.face.block
+
+theorem delivery (h : Room s n) (l : Lower (run x s) (station n) 1)
+    (p : v=false →
+      Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.trace (run x s) (station n) 1 (delay a) ∧
+      Pulse (run (run x s) (delay a)) (station n))
+    (z : v=true → Off (run x s) (station n)) : Delivery (run x) s n v a := by
+  refine ⟨h,?_,l,fun _ => run_add _ _ _,p,z⟩
+  intro t u
+  apply h.back _ (by omega)
+  rw [←run_add,Nat.add_sub_of_le (by omega)]
+  exact l
+
+theorem Delivery.line (l : Delivery y s n v a) : Lower (y s) 0 (11+s) := by
+  have g := Coupler.downstream l.lower n
   rw [show station n-41*↑n=0 by unfold station CyclicScan.Canal.base;omega] at g
   have := l.room.phase
   exact g.phase (by omega)
 
-theorem Route.idle (l : Route y s n v a)
+theorem Delivery.idle (l : Delivery y s n v a)
     (h : ∀ i<t, ¬hit (run (y s) i) 0) : ∀ i<s+t, Lower (y i) 0 (11+i) ∧ ¬hit (y i) 0 := by
   intro i u
   by_cases k : i<s
@@ -75,5 +104,12 @@ theorem Route.idle (l : Route y s n v a)
   obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_not_lt k)
   rw [l.future,←Nat.add_assoc]
   exact ⟨Coupler.rhythm l.line _ (fun r _ => h r (by omega)),h _ (by omega)⟩
+
+theorem Route.line (l : Route y s n v a) : Lower (y s) 0 (11+s) :=
+  l.delivery.line
+
+theorem Route.idle (l : Route y s n v a)
+    (h : ∀ i<t, ¬hit (run (y s) i) 0) : ∀ i<s+t, Lower (y i) 0 (11+i) ∧ ¬hit (y i) 0 :=
+  l.delivery.idle h
 
 end Rule30.CyclicScan.Tempo

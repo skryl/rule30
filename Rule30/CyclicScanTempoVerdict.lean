@@ -22,9 +22,9 @@ theorem waiting (h : ∀ i<13*k+13, Lower (y i) 0 (11+i) ∧ ¬hit (y i) 0)
   refine ⟨singleton u,?_,paired (Meter.pairHigh ((h _ (by omega)).1.phase (by omega))),singleton p⟩
   exact Bool.eq_false_iff.mpr (fun r => (h (13*k) (by omega)).2 ⟨u.current,r⟩)
 
-theorem Route.signal (h : Route y s n false a) :
+theorem Delivery.signal (h : Delivery y s n false a) :
     Released y (lap s n a) := by
-  obtain ⟨u,z⟩ := h.face.packet
+  obtain ⟨u,z⟩ := h.pulse rfl
   have g := deliver u z n
   rw [show station n-41*↑n=0 by unfold station CyclicScan.Canal.base;omega] at g
   have r := h.idle g.1.2
@@ -42,9 +42,9 @@ theorem Route.signal (h : Route y s n false a) :
   rw [show 13*k+13=13*lap s n a by omega]
   exact m.1
 
-theorem Route.quiet (h : Route y s n true a) : Quiet y := by
+theorem Delivery.quiet (h : Delivery y s n true a) : Quiet y := by
   have z (i : Nat) : ¬hit (run (y s) i) 0 := by
-    have g := h.face.block n i
+    have g := h.lock rfl n i
     rwa [show station n-41*↑n=0 by unfold station CyclicScan.Canal.base;omega] at g
   have r (i : Nat) := h.idle (t:=i+1) (fun j _ => z j) i (by omega)
   exact ⟨fun _ => waiting (fun i _ => r i) ((r _).1.phase (by omega)),
@@ -58,7 +58,7 @@ theorem unique {P : Nat → Prop} {m t : Nat} (h : FirstAt P m) :
       (Nat.le_of_not_gt fun k => h.2 t k r.1)
   rintro rfl;exact h
 
-theorem Route.verdict (h : Route y s n v a) :
+theorem Delivery.verdict (h : Delivery y s n v a) :
     let first := s+reach n a
     ((∃ i,Meter.Thirteen.alarm y i) ↔ v=false) ∧
     (∀ i, FirstAt (Meter.Thirteen.alarm y) i ↔ v=false ∧ i=first+20) ∧
@@ -73,5 +73,18 @@ theorem Route.verdict (h : Route y s n v a) :
   exact ⟨iff_of_false (fun ⟨i,z⟩ => (r i).2.1 z) (by decide),
     fun i => iff_of_false (fun z => (r i).2.1 z.1) (fun z => Bool.false_ne_true z.1.symm),
     fun i => iff_of_false (fun z => (r i).2.2 z.1) (fun z => Bool.false_ne_true z.1.symm)⟩
+
+theorem Route.signal (h : Route y s n false a) : Released y (lap s n a) :=
+  h.delivery.signal
+
+theorem Route.quiet (h : Route y s n true a) : Quiet y :=
+  h.delivery.quiet
+
+theorem Route.verdict (h : Route y s n v a) :
+    let first := s+reach n a
+    ((∃ i,Meter.Thirteen.alarm y i) ↔ v=false) ∧
+    (∀ i, FirstAt (Meter.Thirteen.alarm y) i ↔ v=false ∧ i=first+20) ∧
+    (∀ i, FirstAt (Meter.alarm y) i ↔ v=false ∧ i=first+61) :=
+  h.delivery.verdict
 
 end Rule30.CyclicScan.Tempo
