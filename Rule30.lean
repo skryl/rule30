@@ -1832,6 +1832,12 @@ import Rule30.CouplerTrailAfter
 import Rule30.ForwardLoomSelvedgeSweep
 import Rule30.WatchHeadCanalTwinNorTagResult
 import Rule30.ForwardLoomBraidBell110DockLiteral
+import Rule30.TrackSignalResult
+import Rule30.MovingReelSparkCausal
+import Rule30.CopperSkeinResult
+import Rule30.CopperGuardDuetSimulation
+import Rule30.CouplerFitLimit
+import Rule30.QueueDialLeadResult
 import Rule30.HiddenTileHollySixteenTenTagDelay
 import Rule30.ForwardLoomBraidBell110DockTrip
 import Rule30.CompassQueueFlareReelLatchBridge
