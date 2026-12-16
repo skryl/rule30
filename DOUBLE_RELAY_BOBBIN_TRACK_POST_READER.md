@@ -58,3 +58,82 @@ schedule needs no advance bound on the number of steps.
 ```sh
 lake build Rule30.DoubleRelayBobbinTrackPostReaderJobs Rule30.DoubleRelayBobbinTrackPostReaderDuo
 ```
+
+## One shared western tape for every CM2 input
+
+[Reader.All](Rule30/DoubleRelayBobbinTrackPostReaderAll.lean) uses
+[Dovetail](DOUBLE_RELAY_BOBBIN_TRACK_POST_DOVETAIL.md) with the fixed
+five-rule [Pulse](PENTA_TEMPO.md) program. For job a use the literal
+Pulse input from site 38 eastwards. **All sites west of 38 are identical
+for every job.** The far east is blank. Let R(n) be the common table of
+receipt times, and put
+
+    n = key(k,pack(a))
+    value(a,k) = run(row(a),R(n),164).
+
+For a nonterminating job all these values are zero. For a terminating
+job they are all one after a finite prefix. The sample times increase
+strictly with k. Keeping any unbounded subset of trials preserves
+detection beyond any cutoff, including a cutoff in ordinary Rule 30
+ticks. Other jobs' trials carry no guarantee on this input. Editing
+only the launch cell on the assigned orbit reverses that trial's
+raw reading.
+
+This uses an infinite, provably aperiodic western tape. The table is
+common because it is built for the entire enumeration. Each entry
+uses a particular job. A single shared table can still carry the
+results of all the different computations.
+
+## A timing audit
+
+[Calendar](Rule30/DoubleRelayBobbinTrackPostReaderCalendar.lean)
+proves something stronger than disclosure of the answer bit. Given
+the stage n, the payload length m, and just the consecutive receipt
+times R(n−1), R(n), one can recover **the entire current queue** with no
+orbit queries. At n=0 the first date is ignored. As in
+[Path](PENTA_PATH.md), the timing information alone suffices for the
+same halting criterion.
+
+1. The previous protected horizon S is zero initially. Thereafter
+   it is R(n−1) + 39949 + 68144(n−1). The command number i is the
+   fixed Pulse tick at slot S + 1000 + m + n. The exponent r is
+   m + the encoded table length + 29 + 3i + 1. Set Q = 2^r.
+2. Write T = Q q for the launch date and k for the hop count. The
+   receipt time is R = T + 64360 k. The marker bound gives
+   0 ≤ T−k ≤ 4Q. Therefore f = floor(R/(64361 Q)) satisfies
+   f ≤ q ≤ f+4. Also q ≡ R·3^r modulo 5 because 2·3 ≡ 1 and
+   64360 ≡ 0. This determines q uniquely, then T and k.
+3. Subtract 70(T−k−126) from q. The result is the queue's
+   base-eight body divided by two, plus 2 and a phase correction.
+   Residues 2 and 3 modulo 8 identify correction 70, residues 5 and 6
+   identify correction 105. Undo the two additions and double.
+   Reading from the low end, digits 4 and 6 give bits 0 and 1.
+
+[Modulo](Rule30/DoubleRelayBobbinTrackPostReaderModulo.lean) and
+[Receipt](Rule30/DoubleRelayBobbinTrackPostReaderReceipt.lean) prove
+the arithmetic and geometry. [Reconstruct](Rule30/DoubleRelayBobbinTrackPostReaderReconstruct.lean)
+gives an explicit decoder even with an unknown tap phase.
+The result concerns these particular appointments. It does not exclude
+a different signal or receiver.
+
+### Reproduction
+
+```sh
+lake build Rule30.DoubleRelayBobbinTrackPostReaderCalendar
+python double_relay_bobbin_track_post_reader.py
+python -m unittest discover -s tests -p test_double_relay_bobbin_track_post_reader.py
+```
+
+The small source has appendants 10 and 01 and period four.
+At command 2 its two real moving contacts and their computed travel
+times give the following decoder check.
+
+| Initial word | Launch tick | Site | Calculated receipt | Decoded queue |
+|---|---:|---:|---:|---|
+| 01 | 766,976 | 766,994 | 49,353,945,776 | 01 |
+| 11 | 1,543,680 | 1,543,700 | 99,343,520,640 | 1001 |
+
+The replay checks the moving contacts using finite bands, then applies
+the flight formula. It does not simulate tens of billions of ticks.
+The tiny rank-zero fixture is outside the gap bound. Both the full
+Dovetail geometry and the all-input claim are proved in Lean.
