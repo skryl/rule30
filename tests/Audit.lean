@@ -86200,3 +86200,184 @@ audit_batch {
 #print axioms DoubleRelay.Bobbin.Track.Nine.switches
 #print axioms DoubleRelay.Bobbin.Track.Nine.family
 }
+
+audit_batch {
+#print axioms TrackEcho.width
+#print axioms TrackEcho.impossible
+#print axioms TrackEcho.clear.tagsAt
+#print axioms TrackEcho.clear.back
+#print axioms TrackEcho.begins
+#print axioms TrackEcho.follows
+#print axioms TrackEcho.detects
+#print axioms TrackEcho.signal
+#print axioms TrackEcho.copies
+#print axioms TrackEcho.conditional
+#print axioms TrackEcho.script
+#print axioms TrackEcho.ahead
+#print axioms TrackEcho.toward
+#print axioms TrackEcho.edges
+#print axioms TrackEcho.tags
+#print axioms TrackEcho.advance
+#print axioms TrackEcho.clear.more
+#print axioms TrackEcho.first.more
+#print axioms TrackEcho.second.more
+#print axioms TrackEcho.sound
+#print axioms TrackEcho.convert
+#print axioms TrackEcho.valid
+#print axioms TrackEcho.source
+#print axioms TrackEcho.resolve
+#print axioms TrackEcho.Copies.reflect
+#print axioms TrackEcho.Copies.source
+#print axioms TrackEcho.Copies.target
+}
+
+audit_batch {
+#print axioms TrackChime.Courier.here
+#print axioms TrackChime.Courier.nextDoor
+#print axioms TrackChime.Courier.lined
+#print axioms TrackChime.Courier.finiteConflict
+#print axioms TrackChime.Courier.conflict
+#print axioms TrackChime.Courier.Sink.alongPort
+#print axioms TrackChime.Courier.Sink.syncPort
+#print axioms TrackChime.Courier.Sink.driftsPort
+#print axioms TrackChime.Courier.Sink.boundedPort
+#print axioms TrackChime.Courier.TrioStart.input
+#print axioms TrackChime.Courier.TrioStart.ready
+#print axioms TrackChime.Courier.TrioStart.raw
+#print axioms TrackChime.Courier.TrioStart.first
+#print axioms TrackChime.Courier.TrioStart.landed
+#print axioms TrackChime.Courier.TrioStart.visit
+#print axioms TrackChime.Courier.TrioStart.loaded
+#print axioms TrackChime.Courier.TrioStart.block
+#print axioms TrackChime.Courier.TrioStart.scan
+#print axioms TrackChime.Courier.TrioStart.holds
+#print axioms TrackChime.Courier.TrioStart.recognized
+#print axioms TrackChime.Courier.TrioStart.watch
+#print axioms TrackChime.Courier.TrioStart.sensor
+#print axioms TrackChime.Courier.TrioStart.mark
+#print axioms TrackChime.Courier.TrioStart.guard
+#print axioms TrackChime.Courier.TrioStart.sound
+#print axioms TrackChime.Courier.TrioStart.again
+#print axioms TrackChime.Courier.TrioStart.exact
+#print axioms TrackChime.Courier.TrioStart.forever
+}
+
+audit_batch {
+#print axioms ForwardLoom.B75.Diagonal.stockBit
+#print axioms ForwardLoom.B75.Diagonal.lower
+#print axioms ForwardLoom.B75.Diagonal.upper
+#print axioms ForwardLoom.B75.Diagonal.cone
+#print axioms ForwardLoom.B75.Diagonal.atProbe
+#print axioms ForwardLoom.B75.Diagonal.evidence
+#print axioms ForwardLoom.B75.Diagonal.keyBits
+#print axioms ForwardLoom.B75.Diagonal.contact
+#print axioms ForwardLoom.B75.Diagonal.pin
+#print axioms ForwardLoom.B75.Diagonal.readPin
+#print axioms ForwardLoom.B75.Diagonal.enabled
+#print axioms ForwardLoom.B75.Diagonal.sharedEvidence
+#print axioms ForwardLoom.B75.Diagonal.packedBits
+#print axioms ForwardLoom.B75.Diagonal.sharedInput
+#print axioms ForwardLoom.B75.Diagonal.sharedTurn
+#print axioms ForwardLoom.B75.Diagonal.transferBit
+#print axioms ForwardLoom.B75.Diagonal.sharedAlarm
+#print axioms ForwardLoom.B75.Diagonal.sharedRepeats
+#print axioms ForwardLoom.B75.Diagonal.single
+#print axioms ForwardLoom.B75.Diagonal.installed
+#print axioms ForwardLoom.B75.Diagonal.prepared
+#print axioms ForwardLoom.B75.Diagonal.choice
+#print axioms ForwardLoom.B75.Diagonal.beyond
+#print axioms ForwardLoom.B75.Diagonal.oneTurn
+#print axioms ForwardLoom.B75.Diagonal.first
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.Bridge
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.clocked
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.complete
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.Bridge.prepared
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.Bridge.equal
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.Bridge.first
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.Bridge.shield
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.Bridge.closest
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.Bridge.excludes
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.phases
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.excludes
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.noRetry
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.noPacket
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.noWest
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.location
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.referenceAt
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.margin
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.earliest
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.sharp
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.lower
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.Departure
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.AtPhase
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.phase
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.same
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.AtPhase.unique
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.prepared
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.gate
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.received
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.marker
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.noHit
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.noAdmit
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.noWestEver
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.noLow
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.unique
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.two
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.staged
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.Bridge.westFirst
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.whereAt
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.reference
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.Cert
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.atTick
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.startup
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.outgoing
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.onset
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.lane
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.boot
+#print axioms Rotor.Front.Pair.Compass.Queue.Tower.Sentry.Canal.Solo.Lock.passing
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.sends
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.waits
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.Lock.keep
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.high
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.low
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.signal
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.intact
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.detects
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.cone
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.prefixBit
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.start
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.tested
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.checked
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.before
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.lock
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.trigger
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.verdict
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.cases143
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.admitted
+#print axioms Rotor.Front.Pair.Compass.Queue.Flare.Beam.forced
+}
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.cases20
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.initial
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.front
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.pair
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.grow
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.expand
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.exceeds
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.obstruction
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.length
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.fix
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.swap
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.finish
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.closes
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.both
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.seen
+#print axioms ForwardLoom.Bobbin.Fifo.Wind.actual
+}
