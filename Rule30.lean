@@ -2340,6 +2340,11 @@ import Rule30.TrackStampResult
 import Rule30.ForwardLoomBobbinDuetSource
 import Rule30.TrackChimeSupply
 import Rule30.TrackBeaconContact
+import Rule30.BeatReachResult
+import Rule30.CouplerBeatPulse
+import Rule30.CopperRefrainResult
+import Rule30.QueueDialGlideResult
+import Rule30.MovingReelMarchEchoReport
 import Rule30.TrackTripletSupply
 import Rule30.TrackChimeTrioAlarm
 import Rule30.TrackReturnResult
