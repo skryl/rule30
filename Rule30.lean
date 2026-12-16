@@ -425,6 +425,11 @@ import Rule30.CanalBallotScreenSharp
 import Rule30.CompassGrowthCounterRacePairTagShiftColumnNineDirect
 import Rule30.CyclicScanChimeForkRise
 import Rule30.CyclicScanHubMachine
+import Rule30.TagRelayLens
+import Rule30.CanalBallotTrainTag
+import Rule30.DoubleTapePentRadixTripleExample
+import Rule30.CyclicScanTempoAssign
+import Rule30.CompassQueueFlareDriftMeetWord
 -- End noncyclic research
 
 import Rule30.Cascade
