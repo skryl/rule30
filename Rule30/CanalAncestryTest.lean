@@ -23,7 +23,7 @@ theorem wall (l : Lower x b p) (q : Quiet x b t) : Lower (run x t) b (p+t) := by
     rw [←Nat.add_assoc]
     exact (ih (fun i h => q i (by omega))).next (q t (by omega))
 
-private theorem pair (x : Row) (j : Int) : ∃ z∈[0,1,2,3], Has x j 2 z := by
+theorem tailPair (x : Row) (j : Int) : ∃ z∈[0,1,2,3], Has x j 2 z := by
   refine ⟨prepend (x j) (x (j+1)).toNat,?_,?_⟩
   · cases x j <;> cases x (j+1) <;> decide
   intro i hi
@@ -37,7 +37,7 @@ theorem necessary (l : Lower x b p) (q : Quiet x b t)
   induction t generalizing m v with
   | zero => rfl
   | succ t ih =>
-    obtain ⟨z,hz,zz⟩ := pair (run x t) (b+↑m)
+    obtain ⟨z,hz,zz⟩ := tailPair (run x t) (b+↑m)
     have a := reconstruct (x:=run x t) (b:=b) w zz
     have u : Quiet x b t := fun i h => q i (by omega)
     have c := (wall l u).current

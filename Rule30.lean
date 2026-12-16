@@ -1285,6 +1285,16 @@ import Rule30.ForwardLoomCapsuleResult
 import Rule30.QuickStopChimeAbsent
 import Rule30.QuickStopChimeStreamResult
 import Rule30.HiddenTileIvyBudZero
+import Rule30.CanalAncestryEightSharp
+import Rule30.CanalAncestryEightFace
+import Rule30.MovingLinkCourseClock
+import Rule30.MovingLinkGrowth
+import Rule30.QueueDialRangeResult
+import Rule30.CouplerWindowGap
+import Rule30.CouplerWindowCausal
+import Rule30.QueueVetoHops
+import Rule30.CopperGuardIntervention
+import Rule30.CopperUnique
 import Rule30.WatchHeadCanalReturnSignal
 import Rule30.WatchHeadCanalChimeSynchrony
 import Rule30.WatchHeadCanalChimeLeadIdle
