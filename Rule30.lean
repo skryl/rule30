@@ -511,6 +511,12 @@ import Rule30.TagRelayApexSirenRescue
 import Rule30.TagRelayApexBridgeFaultRetry
 import Rule30.TagRelayApexBusyRead
 import Rule30.CompassQueueDiagonalEdit
+import Rule30.TagRelayApexGuardianReceive
+import Rule30.DoubleRelayReelStationRefrainPeriod
+import Rule30.TagRelayApexLampPeriod
+import Rule30.TagRelayApexRetryGateRead
+import Rule30.TagRelayApexRecloseFirst
+import Rule30.TagRelayApexWireRead
 -- End noncyclic research
 
 import Rule30.Cascade
