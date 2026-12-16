@@ -1262,6 +1262,11 @@ import Rule30.HiddenTileIvyCurtain
 import Rule30.ForwardLoomOrchardResult
 import Rule30.QuickStopFreeLookQueue
 import Rule30.CompassBellCrestTempoFieldCarryClaveSiren
+import Rule30.CopperFlag
+import Rule30.CopperGuardAliases
+import Rule30.MovingLinkClock
+import Rule30.QueueVetoThreshold
+import Rule30.CouplerWindowContrast
 import Rule30.CompassBellApertureSevenSoundPortChorus
 import Rule30.HiddenTileIvyBudIsolate
 import Rule30.CompassQueueBinaryDrift
