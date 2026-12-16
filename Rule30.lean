@@ -531,6 +531,18 @@ import Rule30.DoubleRelayReelStationRewriteHistory
 import Rule30.TagRelayApexSpoolCausal
 import Rule30.CompassQueueFlareForkResult
 import Rule30.ForwardLoomBobbinTwinRead
+import Rule30.TagRelayApexBobbinAlarm
+import Rule30.DoubleRelayBobbinCode
+import Rule30.DoubleRelayBobbinCodeRun
+import Rule30.DoubleRelayBobbinCodeInput
+import Rule30.DoubleRelayBobbinCodeRotate
+import Rule30.DoubleRelayBobbinCodeTen
+import Rule30.TagRelayApexBraidRun
+import Rule30.ForwardLoomBobbinClashResult
+import Rule30.TagRelayApexBobbinWriteAlarm
+import Rule30.TagRelayApexShuttleLoop
+import Rule30.ForwardLoomBobbinIndexFunction
+import Rule30.TagRelayApexBraidKeepRun
 -- End noncyclic research
 
 import Rule30.Cascade
