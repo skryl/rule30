@@ -574,6 +574,25 @@ import Rule30.TagRelayApexShuttleChain
 import Rule30.TagRelayApexBobbinDistaffAlarm
 import Rule30.CyclicScanBobbinSyncUniform
 import Rule30.ForwardLoomBobbinMeetEdit
+import Rule30.DoubleRelayBobbinCross
+import Rule30.DoubleRelayBobbinCrossRun
+import Rule30.DoubleRelayBobbinCrossCancel
+import Rule30.DoubleRelayBobbinCrossTime
+import Rule30.DoubleRelayBobbinCrossBanks
+import Rule30.DoubleRelayBobbinCrossEdit
+import Rule30.DoubleRelayBobbinCrossControl
+import Rule30.DoubleRelayBobbinCrossChoice
+import Rule30.DoubleRelayBobbinCrossInfinite
+import Rule30.DoubleRelayBobbinCrossBalance
+import Rule30.DoubleRelayBobbinCrossSelector
+import Rule30.DoubleRelayBobbinCrossProbe
+import Rule30.DoubleRelayBobbinCrossTap
+import Rule30.TagRelayApexConjoinHalfPulseRun
+import Rule30.DoubleRelayBobbinWeaveFull
+import Rule30.DoubleRelayBobbinWeaveAperiodic
+import Rule30.DoubleRelayBobbinTrackZero
+import Rule30.DoubleRelayBobbinTrackTypes
+import Rule30.CyclicScanEightEffect
 -- End noncyclic research
 
 import Rule30.Cascade

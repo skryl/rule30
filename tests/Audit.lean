@@ -9265,6 +9265,132 @@ audit_batch {
 #print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.edits
 #print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.generated
 }
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Cross.join
+#print axioms DoubleRelay.Bobbin.Cross.multiply
+#print axioms DoubleRelay.Bobbin.Cross.same
+#print axioms DoubleRelay.Bobbin.Cross.move
+#print axioms DoubleRelay.Bobbin.Cross.onX
+#print axioms DoubleRelay.Bobbin.Cross.onB
+#print axioms DoubleRelay.Bobbin.Cross.onY
+#print axioms DoubleRelay.Bobbin.Cross.onA
+#print axioms DoubleRelay.Bobbin.Cross.lengths
+#print axioms DoubleRelay.Bobbin.Cross.firstEmpty
+#print axioms DoubleRelay.Bobbin.Cross.firstPass
+#print axioms DoubleRelay.Bobbin.Cross.secondPass
+#print axioms DoubleRelay.Bobbin.Cross.middle
+#print axioms DoubleRelay.Bobbin.Cross.step
+#print axioms DoubleRelay.Bobbin.Cross.reached
+#print axioms DoubleRelay.Bobbin.Cross.advance
+#print axioms DoubleRelay.Bobbin.Cross.successor
+#print axioms DoubleRelay.Bobbin.Cross.total
+#print axioms DoubleRelay.Bobbin.Cross.terminal
+#print axioms DoubleRelay.Bobbin.Cross.later
+#print axioms DoubleRelay.Bobbin.Cross.matched
+#print axioms DoubleRelay.Bobbin.Cross.mismatch
+#print axioms DoubleRelay.Bobbin.Cross.erase
+#print axioms DoubleRelay.Bobbin.Cross.more
+#print axioms DoubleRelay.Bobbin.Cross.together
+#print axioms DoubleRelay.Bobbin.Cross.multiplyGap
+#print axioms DoubleRelay.Bobbin.Cross.through
+#print axioms DoubleRelay.Bobbin.Cross.difference
+#print axioms DoubleRelay.Bobbin.Cross.trigger
+#print axioms DoubleRelay.Bobbin.Cross.unequal
+#print axioms DoubleRelay.Bobbin.Cross.compare
+#print axioms DoubleRelay.Bobbin.Cross.frozen
+#print axioms DoubleRelay.Bobbin.Cross.wait
+#print axioms DoubleRelay.Bobbin.Cross.haltsAfter
+#print axioms DoubleRelay.Bobbin.Cross.last
+#print axioms DoubleRelay.Bobbin.Cross.before
+#print axioms DoubleRelay.Bobbin.Cross.firstHit
+#print axioms DoubleRelay.Bobbin.Cross.xRecords
+#print axioms DoubleRelay.Bobbin.Cross.bStart
+#print axioms DoubleRelay.Bobbin.Cross.bRecords
+#print axioms DoubleRelay.Bobbin.Cross.xWrite
+#print axioms DoubleRelay.Bobbin.Cross.bWrite
+#print axioms DoubleRelay.Bobbin.Cross.installed
+#print axioms DoubleRelay.Bobbin.Cross.reroute
+#print axioms DoubleRelay.Bobbin.Cross.outcome
+#print axioms DoubleRelay.Bobbin.Cross.phase
+#print axioms DoubleRelay.Bobbin.Cross.fourthAt
+#print axioms DoubleRelay.Bobbin.Cross.switchedB
+#print axioms DoubleRelay.Bobbin.Cross.switchedX
+#print axioms DoubleRelay.Bobbin.Cross.opposite
+#print axioms DoubleRelay.Bobbin.Cross.intervention
+#print axioms DoubleRelay.Bobbin.Cross.rescue
+#print axioms DoubleRelay.Bobbin.Cross.oddScale
+#print axioms DoubleRelay.Bobbin.Cross.formulas
+#print axioms DoubleRelay.Bobbin.Cross.choices
+#print axioms DoubleRelay.Bobbin.Cross.increasing
+#print axioms DoubleRelay.Bobbin.Cross.growth
+#print axioms DoubleRelay.Bobbin.Cross.alive
+#print axioms DoubleRelay.Bobbin.Cross.fixed
+#print axioms DoubleRelay.Bobbin.Cross.liftStep
+#print axioms DoubleRelay.Bobbin.Cross.lift
+#print axioms DoubleRelay.Bobbin.Cross.altered
+#print axioms DoubleRelay.Bobbin.Cross.independent
+#print axioms DoubleRelay.Bobbin.Cross.choose
+#print axioms DoubleRelay.Bobbin.Cross.separate
+#print axioms DoubleRelay.Bobbin.Cross.increasingLater
+#print axioms DoubleRelay.Bobbin.Cross.phases
+#print axioms DoubleRelay.Bobbin.Cross.aperiodic
+#print axioms DoubleRelay.Bobbin.Cross.normalize
+#print axioms DoubleRelay.Bobbin.Cross.whole
+#print axioms DoubleRelay.Bobbin.Cross.balance
+#print axioms DoubleRelay.Bobbin.Cross.conserved
+#print axioms DoubleRelay.Bobbin.Cross.along
+#print axioms DoubleRelay.Bobbin.Cross.offsetChange
+#print axioms DoubleRelay.Bobbin.Cross.modeChange
+#print axioms DoubleRelay.Bobbin.Cross.divergence
+#print axioms DoubleRelay.Bobbin.Cross.disjoint
+#print axioms DoubleRelay.Bobbin.Cross.autonomous
+#print axioms DoubleRelay.Bobbin.Cross.bothModes
+#print axioms DoubleRelay.Bobbin.Cross.yBit
+#print axioms DoubleRelay.Bobbin.Cross.xBit
+#print axioms DoubleRelay.Bobbin.Cross.ordered
+#print axioms DoubleRelay.Bobbin.Cross.liveState
+#print axioms DoubleRelay.Bobbin.Cross.observe
+#print axioms DoubleRelay.Bobbin.Cross.real
+#print axioms DoubleRelay.Bobbin.Cross.row
+#print axioms DoubleRelay.Bobbin.Cross.sampled
+#print axioms DoubleRelay.Bobbin.Cross.packed
+#print axioms DoubleRelay.Bobbin.Cross.packedX
+#print axioms DoubleRelay.Bobbin.Cross.packedB
+#print axioms DoubleRelay.Bobbin.Cross.reading
+#print axioms DoubleRelay.Bobbin.Cross.paired
+#print axioms DoubleRelay.Bobbin.Cross.recurring
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Conjoin.Half.Pulse.dispatch
+#print axioms TagRelay.Apex.Conjoin.Half.Pulse.again
+#print axioms TagRelay.Apex.Conjoin.Half.Pulse.untouched
+#print axioms TagRelay.Apex.Conjoin.Half.Pulse.late
+#print axioms TagRelay.Apex.Conjoin.Half.Pulse.last
+}
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Weave.Machine.exactly
+#print axioms DoubleRelay.Bobbin.Weave.Machine.reached
+#print axioms DoubleRelay.Bobbin.Weave.Machine.terminal
+#print axioms DoubleRelay.Bobbin.Weave.Prefix.full
+#print axioms DoubleRelay.Bobbin.Weave.Prefix.separates
+#print axioms DoubleRelay.Bobbin.Weave.Prefix.aperiodic
+#print axioms DoubleRelay.Bobbin.Track.zero
+#print axioms DoubleRelay.Bobbin.Track.progression
+#print axioms DoubleRelay.Bobbin.Track.terminal
+#print axioms CyclicScan.Coupled.generated
+#print axioms CyclicScan.Coupled.full
+#print axioms CyclicScan.Coupled.stops
+#print axioms CyclicScan.Coupled.Motion.detects
+#print axioms CyclicScan.Coupled.Holds.erase
+#print axioms CyclicScan.Coupled.Grow.growth
+#print axioms CyclicScan.Coupled.Grow.injective
+#print axioms CyclicScan.Coupled.Grow.nonlinear
+#print axioms CyclicScan.Coupled.Grow.repeated
+#print axioms CyclicScan.Coupled.Grow.intervention
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
