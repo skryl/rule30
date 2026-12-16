@@ -33,13 +33,13 @@ theorem endAt (p : Plan) (d : Nat) :
   simp only [base,Diagonal.Packets.Spatial.encode,List.length_ofFn]
   omega
 
-def fill (p : Plan) (v : Nat → Bool) (n : Nat) := Ray.write (seed p) v 1 n
+def fill (p : Plan) (v : Nat → Bool) (n : Nat) := eastRay.write (seed p) v 1 n
 def payload (p : Plan) (v : Nat → Bool) (n : Nat) :=
   List.ofFn (fun i : Fin (6*n) => fill p v n (5+i.val))
 
 theorem startAt (p : Plan) (v : Nat → Bool) (n : Nat) (i : Int) (a : i<5) :
     fill p v n i=seed p i :=
-  Ray.outside _ _ _ _ _ (.inl (by unfold Ray.edge;omega))
+  eastRay.outside _ _ _ _ _ (.inl (by simp only [Diagonal.Packets.Ray.edge,eastRay];omega))
 
 theorem loaded (p : Plan) (d : Nat) (hd : 0<d) (cycle : ∀j,p (j+d)=p j)
     (v : Nat → Bool) (n : Nat) :
@@ -56,22 +56,22 @@ theorem loaded (p : Plan) (d : Nat) (hd : 0<d) (cycle : ∀j,p (j+d)=p j)
   simp only [payload,List.length_ofFn,List.getElem_ofFn]
   split
   · rw [e]
-  · rw [fill,Ray.outside _ _ _ _ _ (.inr (by unfold Ray.edge; omega)),blank _ _ (by omega)]
+  · rw [fill,eastRay.outside _ _ _ _ _ (.inr (by simp only [Diagonal.Packets.Ray.edge,eastRay]; omega)),blank _ _ (by omega)]
     simp [zeros,Period.read]
 
 theorem preload (p : Plan) (v : Nat → Bool) (n : Nat) (lo : v 0=false)
-    (hi : ∀i,n<i → v i=false) : Ray.read (fill p v n)=v := by
+    (hi : ∀i,n<i → v i=false) : eastRay.read (fill p v n)=v := by
   funext j
   cases j with
   | zero =>
-    rw [lo,Ray.read,Diagonal.Packets.Ground.right,Nat.mul_zero,run,Int.ofNat_zero,
-      Int.add_zero,show Ray.edge 0= -1 by decide,startAt _ _ _ _ (by decide)]
+    rw [lo,sampleRay,Nat.mul_zero,run,show 570*(↑(0:Nat):Int)-1= -1 by decide,
+      startAt _ _ _ _ (by decide)]
     exact (boot p).pins.1
   | succ j =>
-    exact Ray.inputs _ _ _ _ _ (by omega)
-      (fun i l => blank p i (by unfold Ray.edge at l;omega)) (fun i l => hi i (by omega))
+    exact eastRay.inputs _ _ _ _ _ (by omega)
+      (fun i l => blank p i (by simp only [Diagonal.Packets.Ray.edge,eastRay] at l;omega)) (fun i l => hi i (by omega))
 
-def launch (x : Row) (d : Nat) (hd : 0<d) := playFrom x d hd (Ray.read x)
+def launch (x : Row) (d : Nat) (hd : 0<d) := playFrom x d hd (eastRay.read x)
 
 theorem ready (p : Plan) (d : Nat) (hd : 0<d) (cycle : ∀j,p (j+d)=p j)
     (v : Nat → Bool) (n : Nat) (lo : v 0=false) (hi : ∀i,n<i → v i=false) :
