@@ -2203,6 +2203,12 @@ import Rule30.CopperGuardSharpResult
 import Rule30.CouplerCellVeto
 import Rule30.QueueDialBearingResult
 import Rule30.QueueVetoApertureResult
+import Rule30.CouplerCellHalf
+import Rule30.MovingReelReedRun
+import Rule30.CopperGuardPostChorus
+import Rule30.CopperQuartetResult
+import Rule30.QueueDialQuadrantResult
+import Rule30.CopperGuardPostFuture
 import Rule30.HiddenTileHollyApexSextetPinAlarm
 import Rule30.FlareBobbinPrefixExamples
 import Rule30.ForwardLoomBobbinExactResume
