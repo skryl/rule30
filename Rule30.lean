@@ -556,6 +556,24 @@ import Rule30.CyclicScanBobbinCircuitAdapt
 import Rule30.ForwardLoomBobbinRaceFocus
 import Rule30.TagRelayApexBobbinNandRun
 import Rule30.ForwardLoomBobbinRaceResult
+import Rule30.DoubleRelayBobbinEdge
+import Rule30.DoubleRelayBobbinEdgeFind
+import Rule30.DoubleRelayBobbinEdgeOutput
+import Rule30.DoubleRelayBobbinEdgePattern
+import Rule30.DoubleRelayBobbinEdgeGap
+import Rule30.DoubleRelayBobbinEdgeStream
+import Rule30.DoubleRelayBobbinEdgeWindow
+import Rule30.DoubleRelayBobbinEdgeMemory
+import Rule30.DoubleRelayBobbinEdgeReader
+import Rule30.CyclicScanBobbinClockExact
+import Rule30.TagRelayApexShuttleUniform
+import Rule30.TagRelayApexConjoinHalfRun
+import Rule30.ForwardLoomBobbinCubicReplay
+import Rule30.ForwardLoomBobbinDeadlineResult
+import Rule30.TagRelayApexShuttleChain
+import Rule30.TagRelayApexBobbinDistaffAlarm
+import Rule30.CyclicScanBobbinSyncUniform
+import Rule30.ForwardLoomBobbinMeetEdit
 -- End noncyclic research
 
 import Rule30.Cascade

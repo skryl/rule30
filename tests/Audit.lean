@@ -9057,6 +9057,214 @@ audit_batch {
 #print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.equivalent
 #print axioms ForwardLoom.Bobbin.Fifo.Circuit.Race.same
 }
+
+audit_batch {
+#print axioms DoubleRelay.Bobbin.Eight.Edge.present
+#print axioms DoubleRelay.Bobbin.Eight.Edge.exactSignal
+#print axioms DoubleRelay.Bobbin.Eight.Edge.wave
+#print axioms DoubleRelay.Bobbin.Eight.Edge.block
+#print axioms DoubleRelay.Bobbin.Eight.Edge.interval
+#print axioms DoubleRelay.Bobbin.Eight.Edge.within
+#print axioms DoubleRelay.Bobbin.Eight.Edge.rising
+#print axioms DoubleRelay.Bobbin.Eight.Edge.falling
+#print axioms DoubleRelay.Bobbin.Eight.Edge.edges
+#print axioms DoubleRelay.Bobbin.Eight.Edge.stored
+#print axioms DoubleRelay.Bobbin.Eight.Edge.times
+#print axioms DoubleRelay.Bobbin.Eight.Edge.output
+#print axioms DoubleRelay.Bobbin.Eight.Edge.verified
+#print axioms DoubleRelay.Bobbin.Eight.Edge.repeated
+#print axioms DoubleRelay.Bobbin.Eight.Edge.pattern
+#print axioms DoubleRelay.Bobbin.Eight.Edge.plan
+#print axioms DoubleRelay.Bobbin.Eight.Edge.unique
+#print axioms DoubleRelay.Bobbin.Eight.Edge.schedule
+#print axioms DoubleRelay.Bobbin.Eight.Edge.identify
+#print axioms DoubleRelay.Bobbin.Eight.Edge.short
+#print axioms DoubleRelay.Bobbin.Eight.Edge.long
+#print axioms DoubleRelay.Bobbin.Eight.Edge.sync
+#print axioms DoubleRelay.Bobbin.Eight.Edge.complete
+#print axioms DoubleRelay.Bobbin.Eight.Edge.report
+#print axioms DoubleRelay.Bobbin.Eight.Edge.branch
+#print axioms DoubleRelay.Bobbin.Eight.Edge.startup
+#print axioms DoubleRelay.Bobbin.Eight.Edge.sliding
+#print axioms DoubleRelay.Bobbin.Eight.Edge.sent
+#print axioms DoubleRelay.Bobbin.Eight.Edge.received
+#print axioms DoubleRelay.Bobbin.Eight.Edge.hardware
+#print axioms DoubleRelay.Bobbin.Eight.Edge.pending
+#print axioms DoubleRelay.Bobbin.Eight.Edge.fires
+#print axioms DoubleRelay.Bobbin.Eight.Edge.untilFall
+#print axioms DoubleRelay.Bobbin.Eight.Edge.reports
+#print axioms DoubleRelay.Bobbin.Eight.Edge.exactReader
+}
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.written
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.launchPhase
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.fromLaunch
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.marked
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.literalFuture
+#print axioms ForwardLoom.Bobbin.Fifo.Clock42.complete
+#print axioms ForwardLoom.Bobbin.Fifo.Clock42.lap
+#print axioms ForwardLoom.Bobbin.Fifo.Clock42.forever
+#print axioms ForwardLoom.Bobbin.Fifo.Clock42.rawPeriod
+#print axioms ForwardLoom.Bobbin.Fifo.Clock42.intervention
+#print axioms ForwardLoom.Bobbin.Fifo.Clock42.live
+#print axioms ForwardLoom.Bobbin.Fifo.Clock42.timed
+#print axioms ForwardLoom.Bobbin.Fifo.Clock42.generated
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.counted
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.transduced
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.measured
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.all_ticks
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.retained
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.realization
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.family
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.physical
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.first
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.size
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.observed
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Conjoin.Half.physical
+#print axioms TagRelay.Apex.Conjoin.Half.computed
+#print axioms TagRelay.Apex.Conjoin.Half.clear
+#print axioms TagRelay.Apex.Conjoin.Half.restored
+#print axioms TagRelay.Apex.Conjoin.Half.queues
+#print axioms TagRelay.Apex.Conjoin.Half.alarm
+}
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.low_nil
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.low_single
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.Low.join
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.Low.keep
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.low_zero
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.Maps.join
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.Maps.close
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.singleton
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.recode
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.span
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.center
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.start
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.initial
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.wrapped
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.more
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.combine
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.good
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.releaseAt
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.add
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.length_le
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.expand
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.layer
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.control
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.double
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.scale
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.budget
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.cubic
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.length
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.even_eq
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.constant
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.gate
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.odd_eq
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.timed
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.small
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.plain
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.routed
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.width
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.one
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.recover
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.size
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.marks
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.last
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.installed
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.count
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.footprint
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.sites.add
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.sites.fixed
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.sites.socket
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.sites.delay
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.sameSites
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.rawPhase
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.copy
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.continued
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Cubic.equivalent
+}
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Deadline.waiting
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Deadline.before
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Deadline.atDeadline
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Deadline.tested
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Deadline.decision
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Deadline.clean
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Deadline.size
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Deadline.classified
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Deadline.terminal
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Deadline.polynomial
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.Ten.first_writes
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.Ten.emitted
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.Ten.next_write
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.Ten.completion
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.ready
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.unedited
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.difference
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.timing
+#print axioms TagRelay.Apex.Pin.Shuttle.Load.Uniform.suppressed
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Bobbin.Distaff.large
+#print axioms TagRelay.Apex.Bobbin.Distaff.first
+#print axioms TagRelay.Apex.Bobbin.Distaff.exhausted
+#print axioms TagRelay.Apex.Bobbin.Distaff.loaded
+#print axioms TagRelay.Apex.Bobbin.Distaff.encoded
+#print axioms TagRelay.Apex.Bobbin.Distaff.duration
+#print axioms TagRelay.Apex.Bobbin.Distaff.transfer
+#print axioms TagRelay.Apex.Bobbin.Distaff.messageBit
+#print axioms TagRelay.Apex.Bobbin.Distaff.single
+#print axioms TagRelay.Apex.Bobbin.Distaff.retained
+#print axioms TagRelay.Apex.Bobbin.Distaff.waiting
+#print axioms TagRelay.Apex.Bobbin.Distaff.handled
+#print axioms TagRelay.Apex.Bobbin.Distaff.physical
+#print axioms TagRelay.Apex.Bobbin.Distaff.genuine
+#print axioms TagRelay.Apex.Bobbin.Distaff.detects
+#print axioms TagRelay.Apex.Bobbin.Distaff.exact
+#print axioms TagRelay.Apex.Bobbin.Distaff.halts
+#print axioms TagRelay.Apex.Bobbin.Distaff.finalMark
+}
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Sync.fires
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Sync.transformed
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Sync.assembled
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Sync.appointment
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Sync.written
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Sync.continued
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Sync.functions
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Sync.singleSite
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Sync.returns
+}
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.moved
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.active
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.apart
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.dispatch
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.written
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.arrival
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.terminal
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.equal
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.size
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.exactFlag
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.single
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.edits
+#print axioms ForwardLoom.Bobbin.Fifo.Circuit.Meet.generated
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
