@@ -1,5 +1,6 @@
 // Run with node tests/site.mjs from the repository root. No browser required.
 import "./site_bobbin.mjs";
+import "./site_reader.mjs";
 import "./site_universal.mjs";
 import "./site_counters.mjs";
 import "./site_ping.mjs";

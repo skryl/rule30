@@ -1,3 +1,5 @@
+import {counterReader} from "./moving-reader.mjs";
+
 // The same CM2 convention and ordinary tag compiler as compass_abacus.py.
 // Both interpreters run in the browser. No Rule 30 detector is assumed.
 export const programs={
@@ -36,13 +38,16 @@ export function execute(text,a,b){
     if(!/^\d{1,64}$/.test(String(n)))throw Error("Start each register with a natural number up to 64 digits.");
     return BigInt(n);
   };
-  const history=[{a:register(a),b:register(b),pc:0}];
-  while(history.length<=limit){
-    const next=step(code,history.at(-1));
-    if(!next)break;
-    history.push(next);
+  const reader=counterReader(code,register(a),register(b),limit);
+  // The independent interpreter is an oracle for the tests, never an input
+  // to the Rule 30 reader. Validate every step, including the stop case.
+  const {history}=reader;
+  for(let i=0;i<history.length&&i<limit;i++){
+    const next=step(code,history[i]),sample=history[i+1];
+    if(next?.a!==sample?.a||next?.b!==sample?.b||next?.pc!==sample?.pc)
+      throw Error("Moving counter read disagrees with the source.");
   }
-  return {code,history,table:compile(code)};
+  return {code,history,reader,table:compile(code)};
 }
 
 // At a snapshot, the queue has 2^A 3^B identical records then 10.

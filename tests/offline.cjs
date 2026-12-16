@@ -35,6 +35,8 @@ const assert=require("node:assert/strict");
       await go("simulator?computer=bobbin&run=loop00&k=364","#bb-gate","XOR · command 364");
       await go("simulator?computer=eight&run=a2&k=40","#bb-outcome","Halted");
       await go("simulator?computer=eight&run=track&k=141","#track-stage","Round 2 · write Y records");
+      await go("simulator?computer=eight&run=latch","#listen-report","Report at pulse 261");
+      await go("proof?lab=logic",".lab-key strong","NAND");
       await go("simulator?computer=universal&step=7&pop=591","#pop-label","Last high · 591 / 592");
       await go("circuits","h1","Circuits");
       assert.equal(await page.locator(".structure-filter [data-topic]").count(),16);

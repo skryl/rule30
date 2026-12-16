@@ -60,3 +60,49 @@ export function retryCone(P){
   while(rows.length<3)rows.push(step(rows.at(-1)));
   return rows;
 }
+
+// The non-erasing Latch variant of Track, as in track_clock_repeat.py.
+// A phase-zero singleton is a terminal *source* state, even though the
+// tape keeps circulating. This example uses the small editable payload 010.
+export function latchTable(P="010"){
+  const rules=trackTable(P);
+  rules[4]=Z+Y[0];
+  rules[5]=record(P,Y)+rules[4];
+  return rules;
+}
+
+// Reconstruct the external Queue calendar from the heads returned by the
+// tile reader. These are two different encodings. A tile tick is never
+// passed off as a scheduled Queue pulse on the screen.
+const body=word=>[...word].reduceRight((a,b)=>8n*a+(b==="1"?6n:4n),0n);
+export function clockGaps(run,from,count=60,read=true){
+  const widths=run.rules.map(body);
+  // Board(0, header).index is 4, so the period has four extra powers of two.
+  const exponent=BigInt(4+8*Math.max(...widths.map(w=>(w>>1n).toString(2).length)));
+  const gaps=[];
+  let end=run.at(from).tail;
+  for(let k=from;k<Math.min(from+count,run.end);k++){
+    const high=run.read(k)==="1",i=k%8;
+    const sub=(high?1n:3n)+(read?21n:0n);
+    let gap=sub<<BigInt(3*k);
+    if(high){
+      gap+=widths[i]<<BigInt(3*end);
+      end+=run.rules[i].length;
+    }
+    gaps.push(gap<<exponent);
+  }
+  return gaps;
+}
+
+// This function sees ONLY elapsed ticks. It has no access to queue contents,
+// command indices, phase labels, or the program that generated the stream.
+export function listen(gaps){
+  let past=0;
+  return gaps.map(ticks=>{
+    const residue=Number(ticks%7n);
+    const flag=[0,1,2,4].includes(residue);
+    const hit=Boolean(flag&&(past&512)&&(past&524288));
+    past=((past<<1)|Number(flag))&1048575;
+    return {flag,hit,residue};
+  });
+}
