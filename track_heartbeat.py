@@ -10,6 +10,36 @@ def deadline(a, b, period, onset=0):
     return onset+(period << (b-a-1))
 
 
+def horizon(a, b, z, p, q, onset=0):
+    """Inclusive deadline for the later sample, with leftmost black cell z."""
+    if min(p, q) < 1 or onset < 0:
+        raise ValueError("positive periods and nonnegative onset required")
+    bound = deadline(a, b, p*q, max(onset, z-b))
+    return 2*bound+b-1-z
+
+
+def witness(row, first, second, site, p, q, warm=(0, 0), backend="auto"):
+    """Sample two installations from one master and find a late disagreement.
+
+    Use small ages and periods here.  The proved bound grows exponentially
+    in the gap in ages.  Return age and both installation-relative ticks.
+    """
+    if min(first, *warm) < 0 or first >= second or len(warm) != 2:
+        raise ValueError("ordered ages and two nonnegative warm-ups required")
+    if "1" in row.left or "1" not in row.data:
+        raise ValueError("expected a white west tail and a black patch bit")
+    z = row.start+row.data.index("1")
+    a, b = site+first, site+second
+    start = max(first+warm[0], second+warm[1])
+    end = horizon(a, b, z, p, q, start)
+    mode, strip = sample(row, [(t, a, b-a+1) for t in range(start, end+1)], backend)
+    for j, cells in enumerate(strip):
+        for age, period, col in ((first, p, 0), (second, q, -1)):
+            if j >= period and cells[col] != strip[j-period][col]:
+                return mode, age, start+j-period-age, start+j-age
+    raise AssertionError("no disagreement by the two-column horizon")
+
+
 def controls(age, dates, site, east, period, onset):
     """Select two known live starts and return their sites and search bound."""
     low = age+max(east-site, 0)

@@ -1944,6 +1944,14 @@ import Rule30.ForwardLoomBraidBell110EastFirst
 import Rule30.CompassQueueFlareResendResult
 import Rule30.WatchHeadCanalRefrainResult
 import Rule30.HiddenTileHollyApexExample
+import Rule30.TrackHeartbeatControls
+import Rule30.TrackHeartbeatHorizon
+import Rule30.MovingReelBallotOrbit
+import Rule30.CopperPealEdit
+import Rule30.CopperGuardChimeResult
+import Rule30.QueueDialAriaResult
+import Rule30.CouplerChorusColumn
+import Rule30.QueueVetoFuseTrackBoundaryResult
 import Rule30.HiddenTileHollyApexClearResult
 import Rule30.ForwardLoomRetryStorm
 import Rule30.ForwardLoomBraidBell110EastTrain

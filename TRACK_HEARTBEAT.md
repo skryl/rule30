@@ -35,6 +35,60 @@ Apply this identity successively to the west. Thus any stationary
 local pattern lying at or west of b, even a finite spacetime
 template, must start before T+p·2^d if it occurs at all.
 
+## No eventual heartbeat on all live controls
+
+[Exclusion](Rule30/TrackHeartbeatEdge.lean) · [Physical edges](Rule30/TrackHeartbeatBlank.lean) · [False alarms](Rule30/TrackHeartbeatControls.lean) · [Finite bound](Rule30/TrackHeartbeatHorizon.lean)
+
+For each of the six reference rows the black cells have a leftmost
+member z. It moves one step west at every tick. If **any two**
+distinct stationary sites eventually repeat, take the product of
+their periods and the later onset. The strip argument above gives
+times s < t with identical future rows on the whole western half-line
+ending at the eastern site. Wait long enough that both left edges
+are inside that half-line. They must agree there, yet the later
+edge lies strictly farther west. This is impossible.
+
+It follows that among starts on the same master, at most **one age**
+can have an eventually periodic trace at a given fixed site.
+Even if the sensor moves between installations, two settling traces
+would require i + A = j + B. The argument allows different periods,
+phases and transients, with no effective bounds on them.
+
+Take a control parameter n, then take a second one D(n)+1. Their
+installation ages are distinct. At least one of those two live runs
+has arbitrarily late disagreements for **every** positive period.
+As n can be arbitrarily large, no fixed warm-up, restart rule that
+simply waits, or choice of period per input can give permanent
+periodic silence on all live controls. `TrackHeartbeat.six` rules out
+a period-break detector on the six families directly in Lean, without
+an undecidability premise. A station can still avoid a particular
+word without settling, and the theorem does not exclude a lone
+exceptional age.
+
+### Finite witness
+
+For ages A < B, site i, proposed periods p,q > 0 and warm-ups N,M
+respectively, `twoStarts` gives an inclusive deadline. In master time put
+
+    a = i+A, b = i+B
+    T = max(A+N, B+M, z−b)
+    L = T + p·q·2^(b−a−1)
+    H = 2L+b−1−z.
+
+At least one mismatch completes by H−A or H−B on its respective
+installation. Both samples in that comparison are after or at
+its warm-up. Indeed, if all comparisons matched, two equal strip
+interiors at s < t ≤ L would imply agreement on the strip for
+the next H−t ticks. The two easternmost sites then determine the
+bit at z−t on both starting rows by [westward recovery](Rule30/Center.lean).
+That takes b−1−(z−t) ticks, which fit since t ≤ L. This bit is black
+at t and white at s.
+
+The bound grows exponentially in the separation. `witness` in
+[track_heartbeat.py](track_heartbeat.py) checks small examples with
+the native orbit runner. The tests independently recover reported
+bits using scalar light cones.
+
 ## Getting the two columns from known nonhalters
 
 Each installation in one fixed family has the form
@@ -77,8 +131,8 @@ chaotic behavior of Rule 30 is used.
 | [Span](TRACK_SPAN.md) | fixedSpan | twinSpan |
 | [Quiet](DOUBLE_RELAY_BOBBIN_TRACK_QUIET.md) | fixedQuiet | twinQuiet |
 
-Lean checks the reduction to a finite Boolean computation.
-The undecidability step is external. A fixed finite pattern, or
+For the general reduction without an edge, Lean checks the finite
+Boolean computation. The undecidability step is external. A fixed finite pattern, or
 a fixed period disagreement, is effectively testable. A finite
 scan of one of these computably initialized orbits would therefore
 decide two-counter halting, contradicting
@@ -89,9 +143,9 @@ out-of-range transfers. The more general reduction requires an
 effective test and effective onset and period choices.
 
 ```sh
-lake build Rule30.TrackHeartbeatSix
+lake build Rule30.TrackHeartbeatControls Rule30.TrackHeartbeatHorizon
 python3 track_heartbeat.py
-python3 -m unittest discover -s tests -p test_track_heartbeat.py
+python3 -m unittest discover -s tests -p 'test_track_heartbeat*.py'
 ```
 
 The physical replay checks the strip argument on small periodic
