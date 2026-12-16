@@ -501,6 +501,11 @@ import Rule30.TagRelayApexTripleRun
 import Rule30.TagRelayApexSelvedgeLatchObserve
 import Rule30.TagRelayApexBridgeEchoFinite
 import Rule30.TagRelayApexBridgeEchoRead
+import Rule30.CompassSirenWakeRun
+import Rule30.DoubleRelayReelStationSirenRepeat
+import Rule30.TagRelayApexPinRetryPeriod
+import Rule30.TagRelayApexSirenVeto
+import Rule30.TagRelayApexSirenDelivery
 -- End noncyclic research
 
 import Rule30.Cascade
