@@ -7,11 +7,12 @@ of each bit back at many different delays. Pitch instead uses the
 bit per slot. Each output cell supplies at most one future input, and
 the whole machine shares one affine address law.
 
-**Scope.** Lean checks the five-phase slot on raw Rule 30 cells, the
-selection of its outputs, and the addresses. The sparse Python replay
-iterates whole generations. Connecting those slots requires delayed
-transport. No unassisted Rule 30 return or stationary halt detector
-is established here.
+**Scope.** [Lean verifies](Rule30/PentaPitchSource.lean) the full
+reduction from arbitrary two-counter programs, with one external
+masked copy line. A report occurs exactly for terminating inputs.
+In that case reports recur arbitrarily late. This is a universal
+assisted machine. An ordinary Rule 30 implementation of the line
+and a stationary alarm on that same orbit remain open.
 
 ## Geometry
 
@@ -62,6 +63,29 @@ A fixed register map merges the four possibilities into q XOR
 Neither the register map nor the sampling positions require a
 second look at b.
 
+
+## Why iteration is exact
+
+The [initializer](Rule30/PentaPitchSeed.lean) lays out the finite
+input one pulse per group of R slots. The western command stock,
+the [mask](Rule30/PentaPitchMask.lean) and the halt sampling positions
+are fixed for the interpreter. The [background proof](Rule30/PentaPitchPeriodic.lean)
+shows the initial western tail is ultimately periodic. The eastern
+tail is zero beyond the packet. The length N sets the line delay.
+Each [step](Rule30/PentaPitchPlay.lean) starts with the field left by
+the preceding slot. After initialization its only extra bit is the
+earlier tap AND the corresponding mask bit. It never looks up the
+simulated machine state to make that choice.
+
+The [decoding lemma](Rule30/PentaPitchDecode.lean) checks every child
+position, including blanks. The [pass proof](Rule30/PentaPitchBatch.lean)
+concatenates those groups and preserves the register at their boundary.
+The [erasure proof](Rule30/PentaPitchSend.lean) removes blanks and
+recovers exactly the Triad output, including order and multiplicity.
+The first generation has N slots. Each subsequent generation has
+D times as many as its predecessor. [Every slot](Rule30/PentaPitchDates.lean)
+therefore belongs to a finite generation. [Induction](Rule30/PentaPitchStage.lean)
+proves the report equivalence for each generation, with no search horizon.
 
 ## Replay
 
