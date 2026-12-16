@@ -71841,3 +71841,35 @@ audit_batch {
 #print axioms TagRelay.Apex.Bank.Socket.tapped
 #print axioms TagRelay.Apex.Bank.Socket.predicate
 }
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.drop
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.longRight
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.longLeft
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.adjacent
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.equal
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.comparison
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.readBlocks
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.readTags
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.sameEnd
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.raw
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.records
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.eqRaw
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.eqBits
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.decode
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.large
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.peel
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.peelMany
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.matched
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.leftFirst
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.rightFirst
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.allowed
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.step
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.survives
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.separate
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.unbounded
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.unboundedBits
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.infinite
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.nonregular
+#print axioms ForwardLoom.Bobbin.Fifo.Depth.nonregularRaw
+}

@@ -104,8 +104,8 @@ first run starting at command 9. See [Triangle](Rule30/ForwardLoomBobbinTriangle
 [UnaryBits](Rule30/ForwardLoomBobbinUnaryBits.lean).
 
 These results concern the fixed tag source. Nonregularity here
-describes command dates in one infinite run. It leaves the
-complexity of the input exhaustion language open. No universal
+describes command dates in one infinite run. The [depth test](FORWARD_LOOM_BOBBIN_DEPTH.md) also proves
+nonregularity of the input exhaustion language. No universal
 computation or physical Rule 30 realization on these arbitrary
 input tapes follows from the reduction.
 
