@@ -2259,3 +2259,7 @@ import Rule30.WatchHeadCanalSoloLimitFourResult
 import Rule30.TrackChimeShortCause
 import Rule30.TrackChimeShortResult
 import Rule30.TrackChimeVaneLink
+import Rule30.PentaPathArithmetic
+import Rule30.PentaPulseEscape
+import Rule30.TrackChimeShortRescue
+import Rule30.TrackChimeSpindleTiming
