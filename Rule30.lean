@@ -2406,3 +2406,11 @@ import Rule30.PentaPrintLetters
 import Rule30.PentaMatchTideVerified
 import Rule30.PentaKeelMatch
 import Rule30.WatchHeadCanalSoloChoiceResult
+import Rule30.PentaRailSource
+import Rule30.PentaNeedleAlarm
+import Rule30.PentaNeedleUniversal
+import Rule30.TrackChimeFabricQuiet
+import Rule30.TrackChimePulse137Wait
+import Rule30.PentaKeelDouble
+import Rule30.PentaKeelExchange
+import Rule30.WatchHeadCanalSoloTandemResult
