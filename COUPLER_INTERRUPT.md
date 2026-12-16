@@ -64,3 +64,35 @@ apply the result at any unfinished cycle.
 [Tests](tests/test_coupler_interrupt.py) reproduce both tables, replay
 initial changes and later diagnostic edits, and check finite windows
 with Python and the automatic runner. Permanent silence is a Lean result.
+
+## Comparing a bit without disturbing the continuation
+
+For any two remaining cycles, the first varying bit at b+108 has
+its complement at b+122. Set b+122 to a constant v. This one write
+distinguishes the two natural prefixes.
+
+| Value at b+108 | Outcome |
+|---|---|
+| v | First `01` with a canonical packet at b after 401 ticks |
+| Complement of v | Row unchanged at every cell, preserving every future repair |
+
+The [comparison theorem](Rule30/CouplerInterruptRead.lean) applies
+at any station b−41j to the west. The packet takes 129j additional
+ticks. On the unchanged branch two remaining repairs alone rule out
+a report before tick 804+129j. If the reference stays silent forever,
+eventual detection is equivalent to equality, with no deadline.
+
+[Both bit values](Rule30/CouplerInterruptReference.lean) occur on
+explicit forever-silent references with the same periodic backgrounds.
+They use two and three complete repairs followed by a blank tail.
+Setting b+122 in the initial patch gives four ordinary runs covering
+the truth table. The input bit at b+108 comes from the prepared
+continuation, so changing it alone is outside the theorem.
+
+At a later cycle k, this [diagnostic comparison](tests/test_coupler_interrupt_compare.py)
+would return to station 0 at 403k+401 on equality. The
+[reverse projection](Rule30/CouplerInterruptCompareTable.lean) covers
+every two-cycle continuation, and the
+[forward proof](Rule30/CouplerInterruptCompare.lean) checks all later
+eastern completions. Deriving the comparison write from a running
+computation at an unknown date remains open.

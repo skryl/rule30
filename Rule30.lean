@@ -1374,6 +1374,10 @@ import Rule30.WatchHeadCanalCounterpointResult
 import Rule30.QuickStopTripletLimit
 import Rule30.ForwardLoomBendPatch
 import Rule30.HiddenTileHollySix
+import Rule30.CanalClimbRushTiming
+import Rule30.QueueDialTriEdit
+import Rule30.CopperLoopResult
+import Rule30.CouplerInterruptReference
 import Rule30.CompassBellApertureSevenSoundPortPilot
 import Rule30.ForwardLoomForgeResult
 import Rule30.ForwardLoomBendWheelTag

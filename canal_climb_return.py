@@ -11,17 +11,16 @@ SEND = BASE | (1 << 134)
 DELAY = 349
 
 
-def stages():
+def stages(width=135, start=SEND, delay=DELAY):
     """Keep the common western bits and six extra bits."""
-    width = 135
-    words = {SEND}
-    for t in range(DELAY+1):
+    words = {start}
+    for t in range(delay+1):
         fixed = width - 6
         prefix = min(words) % (1 << fixed)
         assert all(x % (1 << fixed) == prefix for x in words)
         yield fixed, prefix, sorted(x >> fixed for x in words)
-        if t == DELAY:
-            assert all(x % 65536 == PACKET for x in words)
+        if t == delay:
+            assert width >= 16 and all(x % 65536 == PACKET for x in words)
             break
         c = CLOCK >> (t % 13) & 1
         assert c or all(x & 1 == 0 for x in words)
