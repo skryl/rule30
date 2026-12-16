@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b1015">
-  <meta name="description" content="Run all sixteen Boolean instructions on a two-bit computer built in Rule 30. Inspect every cell, try working programs, and explore the proof of what it can do.">
+  <meta name="description" content="Program the Rule 30 two-bit and two-trit computers, explore Bobbin and eight-phase queues, and step through a universal source program. Rule 30 universality remains open.">
   <title>Rule 30 Lab · Simulator</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="./fonts/grotesk.woff2" crossorigin>
@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="./proof.css">
   <link rel="stylesheet" href="./ping.css">
   <link rel="stylesheet" href="./structures.css">
+  <link rel="stylesheet" href="./bobbin.css">
+  <link rel="stylesheet" href="./computers.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
@@ -27,7 +29,6 @@
       <a href="#simulator" class="brand" aria-label="Rule 30 Lab home"><img width="36" height="32" src="./mark.svg" alt="">Rule 30 <span>Lab</span></a>
       <nav aria-label="Main">
         <a href="#simulator">Simulator</a>
-        <a href="#instructions">Instructions</a>
         <a href="#circuits">Circuits</a>
         <a href="#structures">Structures</a>
         <a href="#proof">Universality</a>

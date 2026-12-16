@@ -1,7 +1,6 @@
 # Rule 30 Programmable Computer
 
 **[Simulator](https://rule30.computer/)** ·
-**[Instructions](https://rule30.computer/#instructions)** ·
 **[Circuits](https://rule30.computer/#circuits)** ·
 **[Structures](https://rule30.computer/#structures)** ·
 **[Rule 110 simulations](https://rule30.computer/#circuits?category=simulation)** ·
@@ -12,6 +11,17 @@ One row of black and white cells spells **RULE 30** in 56 instructions.
 The initial row holds the program and two input bits. Every tick, every
 cell applies `left XOR (center OR right)`. The simulator reads one output
 bit per instruction. All 316 ticks run without outside input.
+
+**Choose a computer** from the title on the [Simulator](https://rule30.computer/#simulator).
+Each has its own program editor or editable input, instruction set, playback and share link.
+
+| Computer | What you can program | What runs on screen |
+| --- | --- | --- |
+| [Simple computer](https://rule30.computer/#simulator) | Chain [16 Boolean instructions](https://rule30.computer/#simulator?op=7&ab=11) on two bits. Pick a truth table row to run it. | Rule 30 cells, four register states |
+| [Two-trit computer](https://rule30.computer/#simulator?computer=trits) | Move, branch, copy, add and count with two registers holding 0, 1 or 2. | Rule 30 cells, nine register states |
+| [Bobbin](https://rule30.computer/#simulator?computer=bobbin) | Program a growing queue with five repeating rules. [Compare all 16 gates](https://rule30.computer/#simulator?computer=bobbin&run=loop00&k=364) on one loop with four inputs. | Source commands and a separate experimental Rule 30 receiver |
+| [Eight-phase computer](https://rule30.computer/#simulator?computer=eight) | Edit four letter rules, try [unbounded growth](https://rule30.computer/#simulator?computer=eight&run=grow) or follow [Collatz steps](https://rule30.computer/#simulator?computer=eight&run=collatz). | Binary tag commands |
+| [Universal machine](https://rule30.computer/#simulator?computer=universal) | Edit a two-counter program. Step through its [compiled cyclic tag table](COMPASS_ABACUS.md) down to the [last high](https://rule30.computer/#simulator?computer=universal&example=transfer&step=7&pop=591). | Universal source only. Rule 30 universality remains open. |
 
 **[Search the structure dictionary](https://rule30.computer/#structures)** or
 [read it here](guide/structures.md). Choose a function such as moving
@@ -58,9 +68,19 @@ Every input and gate value returns as a raw Rule 30 bit on one
 trajectory, in circuit order. An external reader selects the moving
 cells. On a separate [386-bit example](FORWARD_LOOM_BOBBIN_CHAIN.md)
 a generated NAND changes whether the source empties.
+The [finite circuit compiler](FORWARD_LOOM_BOBBIN_EXACT.md) can also
+make the queue empty or select between two future programs.
+In the [125-bit loop](https://rule30.computer/#simulator?computer=bobbin&run=loop00&k=357)
+two input slots select four runs. Their head bits implement NAND at
+command 357, AND at 360 and XOR at 364. With input 00 the full tape
+and phase [repeat after 170 commands](FORWARD_LOOM_BOBBIN_ROTOR.md).
 
 The [two-input clock experiment](FLARE_BOBBIN_SINGLE.md) has a fixed
 alarm at site 2. Four packet attempts miss and the fifth succeeds.
+For longer inputs, [YYX0](https://rule30.computer/#simulator?computer=bobbin&run=yyx&k=54&t=38)
+is a missed halt. [XXXXX Y0](https://rule30.computer/#simulator?computer=bobbin&run=fivex&k=68&t=105)
+is a false alarm. [Both failures](FLARE_BOBBIN_PREFIX.md) persist on
+every station length for this receiver.
 The [six-record classifier](HIDDEN_TILE_HOLLY_APEX_SEXTET.md) answers
 all 64 settings with a stationary detector. **Bobbin universality is
 open.** The finite compiler still needs a way to reuse its working

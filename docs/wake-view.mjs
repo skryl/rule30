@@ -68,7 +68,7 @@ function lessons() {
       </details>
       <details><summary>Why do sixteen gates light up together?</summary>
         <p>Call the two newest inputs a and b, with b the newer one. Ten ticks after each read, sixteen distinct sites give all functions of a and b. Select a gate to inspect its site in the diagram.</p>
-        <p>Here gate f returns bit <code>2a + b</code> of the hexadecimal number f. This orders the inputs differently from the <a href="#instructions">serial computer</a>. The sixteen sites coexist on one row.</p>
+        <p>Here gate f returns bit <code>2a + b</code> of the hexadecimal number f. This orders the inputs differently from the <a href="#simulator?op=7">serial computer</a>. The sixteen sites coexist on one row.</p>
         ${theorem("outputs",126)}${theorem("compute",138)}
       </details>
     </section>

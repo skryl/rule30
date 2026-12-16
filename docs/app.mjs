@@ -1,3 +1,5 @@
+import {machine,computerIntro} from "./computers.mjs";
+import {universalView} from "./universal-view.mjs";
 import {catalog} from "./catalog.mjs";
 import {structureBrowser} from "./structures.mjs";
 import {pingView} from "./ping-view.mjs";
@@ -5,6 +7,7 @@ import {program, PRINT, GATES, INPUTS, expected, experiment} from "./engine.mjs"
 import {$, $$, icon, pad, Player, stage, controls, reduceMotion} from "./player.mjs";
 import {experiments, proof, programRevision} from "./research.mjs";
 import {roadmap,showProofs} from "./proof-view.mjs";
+import {bobbinView} from "./bobbin-view.mjs";
 
 import {feedback} from "./feedback.mjs";
 import {movingView} from "./moving-view.mjs";
@@ -53,7 +56,7 @@ function notice(text) {
 }
 function share(hash) {
   const url=location.href.split("#")[0]+hash;
-  navigator.clipboard?.writeText(url).then(()=>notice("Link copied with the current input and tick.")).catch(fallback)??fallback();
+  navigator.clipboard?.writeText(url).then(()=>notice("Link copied with the current input and position.")).catch(fallback)??fallback();
   function fallback(){
     dialog("Share this run",'<label>Copy the link<input id="copy-link" readonly></label>');
     $("#copy-link").value=url;$("#copy-link").select();
@@ -71,7 +74,7 @@ function runInfo(s) {
     '<li><b>Follow the green cells.</b> The eight-cell register moves one site left per tick. Each purple pair is a command pulse. In the aligned view the register stays in one column. The entire program is present at tick zero.</li>'+
     '<li><b>Read B after each instruction.</b> Each result contributes one bit. The display groups eight bits into a character, high bit first. Only two bits live in the register. The browser keeps the transcript.</li></ol>'+
     '<p class="muted">Space plays or pauses. Arrow keys step through ticks. Hold Shift to jump an instruction. Focus the grid and use the arrows to inspect cells.</p>'+
-    '<a class="text-link" href="#instructions?op=7">Explore the NAND instruction '+icon("arrow")+'</a><a class="text-link" href="./rule30-computer.pdf">Read the whitepaper (PDF) →</a>');
+    '<a class="text-link" href="#simulator?op=7">Explore the NAND instruction '+icon("arrow")+'</a><a class="text-link" href="./rule30-computer.pdf">Read the whitepaper (PDF) →</a>');
 }
 function edit(s) {
   player.pause();
@@ -79,7 +82,7 @@ function edit(s) {
     '<textarea id="hex" spellcheck="false" rows="5" autocomplete="off" maxlength="1024"></textarea>'+
     '<p class="muted">One digit per instruction, up to 128. Spaces and line breaks are ignored.</p>'+
     '<div class="row spread"><b>Initial registers</b><div class="row">'+pairToggles(s.input)+'</div></div>'+
-    '<p class="error" role="alert"></p><div class="row spread"><a href="#instructions">Instruction reference →</a>'+
+    '<p class="error" role="alert"></p><div class="row spread"><a href="#simulator?op=7">Instruction reference →</a>'+
     '<button type="submit" class="solid">'+icon("play",16)+'Load program</button></div></form>');
   $("#hex").value=s.code.match(/.{1,8}/g).join(" ");
   bindBits(modal);
@@ -92,14 +95,16 @@ function edit(s) {
     const ab=readPair(modal);modal.close();go(navTo("simulator",{code,ab}));
   };
 }
-function layout(s) {
+function layout(s,g,practice,resume) {
   const label=defaults.findIndex(([,code])=>s.code===code);
-  return intro("Rule 30 computer","Run a two-bit program inside a cellular automaton. Every row is one tick.",
+  return computerIntro("simple",
+      '<button id="inspect-op" class="outline">Instructions</button>'+
       '<button id="guide" class="plain">'+icon("info",17)+'How it works</button>'+shareButton)+
+    (practice?'<div class="op-return"><a href="'+resume+'">← Resume program</a><span>One instruction · '+g.name+'</span></div>':"")+
     '<section class="bench" aria-label="Program simulator"><div class="bar">'+
       '<div class="row choose">'+icon("program",21)+'<label class="preset"><select id="preset" aria-label="Program">'+
       defaults.map(([name],i)=>'<option value="'+i+'" '+(i===label?'selected':'')+'>'+name+'</option>').join("")+
-      (label===-1?'<option value="-1" selected>Custom program</option>':"")+
+      (label===-1?'<option value="-1" selected>'+(practice?g.hex+' · '+g.name:'Custom program')+'</option>':"")+
       '</select>'+icon("down",16)+'</label></div>'+
       '<div class="metadata"><span>'+s.ops.length+' instructions</span><span>'+s.end+' ticks</span></div>'+
       '<button id="edit" class="outline">'+icon("edit",16)+'Edit program</button></div>'+
@@ -113,6 +118,7 @@ function layout(s) {
       '<div class="registers"><div class="row spread"><h3>Registers</h3><span id="sample-time" class="minor"></span></div>'+
       '<div class="row" id="ab"></div></div></aside></div>'+
       controls()+'</section>'+
+    (practice?instructionDeck(g,s.input,resume):"")+
     '<div class="columns"><section class="card listing"><div class="row spread"><h2>Program listing</h2><span class="light">HEX</span></div>'+
       '<p>Jump to any instruction or sample a complete byte.</p>'+
       '<div id="listing"></div><details><summary>Read the output transcript</summary><div class="table-wrap"><table><thead><tr><th>#</th><th>Op</th><th>Tick</th><th>AB in</th><th>AB out</th><th>Bit</th></tr></thead><tbody id="log"></tbody></table></div></details></section>'+
@@ -124,6 +130,7 @@ function layout(s) {
       proof("Register","Register.computer")+proof("Commands","Commands.restore")+'</details>'+
       '<details><summary>Who stores the output?</summary><p>The program encodes a sequence of results. The page records B at each instruction boundary, taking the first bit of each byte as most significant. The register cannot consult that history.</p>'+
       '<p>In the print example, try changing A. The first character changes. Instruction 8 clears both bits, so later characters stay the same.</p>'+proof("Print","Serial.message",programRevision,56)+'</details></section></div>'+
+      (practice?"":instructionDeck(g,s.input,resume))+
       '<div class="next"><div><h2>Can this run any program?</h2><p>The two-bit register has four states. Other layouts can <a class="source" href="#circuits?demo=programs&mode=paired">reuse a previous write</a>, <a class="source" href="#circuits?demo=programs&mode=branch">repeat conditional tests</a> or <a class="source" href="#circuits?demo=growth&mode=append">grow a tape and read old records</a>. Programming those operations together remains open.</p></div><a class="outline" href="#proof">Explore universality '+icon("arrow")+'</a></div>';
 }
 function chunk(value) {
@@ -137,11 +144,29 @@ function drawPulses(node,op,t) {
   const n=t-op.start;
   node.innerHTML='<div class="signal">'+Array.from(op.pulses,(digit,i)=>'<span class="'+(i<n?"consumed":i===n?"active":"")+'">'+digit+'</span>').join("")+'</div><span class="minor">'+n+' / '+op.pulses.length+' ticks</span>';
 }
-function simulator(params) {
+function simulator(params){
+  const [id,title]=machine(params.get("computer"));
+  const ui={main,params,share,shareButton,navTo,computer:id,
+    intro:(_title,_sub,actions)=>computerIntro(id,actions)};
+  if(id==="simple")simple(params);
+  else if(id==="trits")player=counterView(ui);
+  else if(id==="universal")player=universalView(ui);
+  else player=bobbinView(ui);
+  document.title="Rule 30 Lab · "+title;
+  $("#computer").onchange=e=>go(navTo("simulator",e.target.value==="simple"?{}:{computer:e.target.value}));
+}
+
+function simple(params) {
   let s;
-  try {s=program(params.get("code")??PRINT,params.get("ab")??"11");}
+  const chosen=GATES.find(g=>g.hex===params.get("op")?.toUpperCase());
+  try {s=program(chosen?.hex??params.get("code")??PRINT,params.get("ab")??"11");}
   catch(e){notice(e.message);s=program(PRINT,"11");}
-  main.innerHTML=layout(s);
+  const practice=!!chosen&&chosen.hex===s.code;
+  const resume=practice?navTo("simulator",{
+    code:params.get("back")??PRINT,ab:params.get("start")??"11",t:+params.get("at")||0
+  }):navTo("simulator",{code:s.code,ab:s.input,t:+params.get("t")||0});
+  const gate=practice?chosen:GATES[7];
+  main.innerHTML=layout(s,gate,practice,resume);
   const ops=s.ops, groups=Math.ceil(ops.length/8);
   for(let i=0;i<groups;i++) {
     const group=ops.slice(i*8,i*8+8);
@@ -196,7 +221,7 @@ function simulator(params) {
       blocks.forEach((btn,i)=>{btn.className=i<done?"executed":i===pc?"selected":"";});
       $("#position").textContent=end?"Complete":pad(pc+1)+" / "+pad(ops.length);
       $("#gate").innerHTML='<b>'+op.hex+'</b><strong>'+op.name+'</strong><span>'+op.formula+'</span> '+icon("arrow",17);
-      $("#gate").href=navTo("instructions",{op:op.hex,ab:op.before});
+      $("#gate").href=instructionURL(op.hex,op.before,resume);
       const pair=end?op.after:op.before;
       $("#ab").innerHTML=Array.from(pair,(n,i)=>'<div><span>'+("AB"[i])+'</span><b>'+n+'</b></div>').join("");
     }
@@ -205,8 +230,9 @@ function simulator(params) {
     $("#sample-time").textContent=(exact?"At tick ":"Last read · ")+(end?t:op.start);
     $("#physical").innerHTML=Array.from(s.read(t,1-t,8),(b,i)=>'<span class="'+(exact&&"10A1AA0B"[i].match(/[AB]/)?"operand":"")+'">'+b+'<small>'+("10A1AA0B"[i])+'</small></span>').join("");
     $("#word-state").textContent=(exact?"Valid code":"Between reads")+" · sites "+(1-t)+" to "+(8-t)+". "+(exact?"Both bits can be decoded here.":"The next read is at tick "+op.end+".");
+    $("#decoded").textContent=practice?(t===0?"AB = "+s.input:end?"A′B′ = "+s.state(t):"In progress"):"";
   }
-  player=new Player(s,update,11);
+  player=new Player(s,update,practice?1.7:11);
   const tick=Number(params.get("t"));
   if(Number.isFinite(tick)) player.seek(tick);
   $("#preset").onchange=e=>{
@@ -215,9 +241,29 @@ function simulator(params) {
   };
   $("#edit").onclick=()=>edit(s);
   $("#guide").onclick=()=>runInfo(s);
-  $("#share").onclick=()=>share(navTo("simulator",{code:s.code,ab:s.input,t:player.tick}));
-  bindBits($("#start-bits"),ab=>go(navTo("simulator",{code:s.code,ab})));
-  if(!params.size&&!reduceMotion.matches)player.play();
+  $("#share").onclick=()=>share(navTo("simulator",practice?{op:gate.hex,ab:s.input,t:player.tick}:{code:s.code,ab:s.input,t:player.tick}));
+  const change=ab=>go(practice?instructionURL(gate.hex,ab,resume):navTo("simulator",{code:s.code,ab}));
+  bindBits($("#start-bits"),change);
+  bindBits($("#instruction-set .inputs"),ab=>go(instructionURL(gate.hex,ab,resume)));
+  $("#inspect-op").onclick=()=>{
+    player.pause();
+    $("#instruction-set").focus({preventScroll:true});
+    $("#instruction-set").scrollIntoView({block:"start"});
+  };
+  $$(".truth tbody tr").forEach(tr=>tr.onclick=e=>{
+    if(!e.target.closest("a"))go($("a",tr).hash);
+  });
+  if(!practice){
+    const remember=e=>{
+      const a=e.target.closest('a[href*="op="]');
+      if(!a)return;
+      const p=new URLSearchParams(a.hash.split("?")[1]);
+      a.href=instructionURL(p.get("op"),p.get("ab"),navTo("simulator",{code:s.code,ab:s.input,t:player.tick}));
+    };
+    $("#instruction-set").addEventListener("click",remember,true);
+    $("#gate").onclick=remember;
+  }
+  if(!reduceMotion.matches&&(!params.size||practice&&!params.has("t")))player.play();
 }
 
 function transitions(op,ab) {
@@ -233,36 +279,26 @@ function transitions(op,ab) {
     INPUTS.map((v,i)=>[v===ab,v===expected(op,ab)].map((active,k)=>
       '<g transform="translate('+(k?231:1)+' '+(y(i)-16)+')"><rect width="55" height="32" rx="5" fill="'+(active?"#243a22":"#141e28")+'" stroke="'+(active?"#a7f866":"#364553")+'"/><text x="27" y="21" text-anchor="middle" fill="'+(active?"#a7f866":"#e9eff4")+'">'+v+'</text></g>').join("")).join("")+'</svg>';
 }
-function instructions(params) {
-  const code=params.get("op")?.toUpperCase();
-  const g=GATES.find(g=>g.hex===code)??GATES[7];
-  const ab=INPUTS.includes(params.get("ab"))?params.get("ab"):"11";
-  const s=program(g.hex,ab),op=s.ops[0];
-  main.innerHTML=intro("Instruction explorer","Choose a gate and two input bits. Follow the pulses until the register can be read again.",shareButton)+
-    '<div class="opcodes" role="group" aria-label="All 16 instructions">'+GATES.map(o=>'<a href="'+navTo("instructions",{op:o.hex,ab})+'" '+(g===o?'aria-current="true"':'')+'><b>'+o.hex+'</b><span>'+o.name+'</span></a>').join("")+'</div>'+
-    '<section class="bench gate-lab"><div class="bar"><h2><b class="hex-code">'+g.hex+'</b> '+g.name+'</h2><div class="row inputs"><span class="muted">Input</span>'+pairToggles(ab)+'</div><button id="add" class="outline">'+icon("program")+'Open in simulator</button></div>'+
-    '<div class="workspace">'+stage()+'<aside class="monitor"><div class="lesson"><h3>What it does</h3><h2 class="formula">B′ = '+g.formula+'</h2><span class="mono">A′ = '+g.aux+'</span><p>'+g.description+'</p></div>'+
-    '<div class="lesson"><div class="row spread"><h3>Pulse sequence</h3></div><div id="pulses"></div>'+
-    '<div id="raw" class="binary"></div><div class="row spread"><span class="minor" id="coords"></span><b id="decoded" class="mono"></b></div></div></aside></div>'+controls()+'</section>'+
+function instructionURL(op,ab,resume){
+  const q=new URLSearchParams(resume.split("?")[1]);
+  return navTo("simulator",{op,ab,back:q.get("code"),start:q.get("ab"),at:q.get("t")});
+}
+
+// Single-instruction practice uses the main simulator and its cell inspector.
+function instructionDeck(g,ab,resume){
+  return '<section class="pc-set" id="instruction-set" tabindex="-1"><h2>Instruction set</h2>'+
+    '<p>Select an opcode to run it on the grid above. Choose any truth table row to try another input.</p>'+
+    '<div class="opcodes" role="group" aria-label="All 16 instructions">'+GATES.map(o=>'<a href="'+instructionURL(o.hex,ab,resume)+'" '+(g===o?'aria-current="true"':'')+'><b>'+o.hex+'</b><span>'+o.name+'</span></a>').join("")+'</div>'+
+    '<section class="card pc-gate"><div class="row spread"><div class="row"><b class="hex-code">'+g.hex+'</b><h2>'+g.name+'</h2></div>'+
+    '<div class="row inputs"><span class="muted">Input</span>'+pairToggles(ab)+'</div></div>'+
+    '<p class="formula">A′ = '+g.aux+' &nbsp; B′ = '+g.formula+'</p>'+
+    '<p>'+g.description+'</p><div class="pc-steps">Pulse sequence <code>'+g.pulses+'</code><b id="decoded"></b></div></section>'+
     '<div class="columns"><section class="card"><h2>Truth table</h2><p>Choose any row to load its inputs.</p><table class="truth"><thead><tr><th>A</th><th>B</th><th>A′</th><th>B′</th><th>Simulate</th></tr></thead><tbody>'+
-    INPUTS.map(v=>'<tr class="'+(v===ab?'picked':'')+'">'+Array.from(v+expected(g.hex,v),b=>'<td>'+b+'</td>').join("")+'<td><a aria-label="Load '+v+'" href="'+navTo("instructions",{op:g.hex,ab:v})+'">'+icon("play",15)+'</a></td></tr>').join("")+
+    INPUTS.map(v=>'<tr class="'+(v===ab?'picked':'')+'">'+Array.from(v+expected(g.hex,v),b=>'<td>'+b+'</td>').join("")+'<td><a aria-label="Load '+v+'" href="'+instructionURL(g.hex,v,resume)+'">'+icon("play",15)+'</a></td></tr>').join("")+
     '</tbody></table></section><section class="card"><h2>State transitions</h2><p>Each arrow connects one input AB to its next A′B′.</p>'+transitions(g.hex,ab)+'</section></div>'+
     '<section class="card deep"><h2>Under the hood</h2><details><summary>Where the hexadecimal code comes from</summary><p>Read the truth table in the order 00, 10, 01, 11. The result B′ is bit <code>A + 2B</code> of the hex digit. For '+g.name+' the bits from low to high are <code>'+INPUTS.map(v=>expected(g.hex,v)[1]).join(" ")+'</code>. Read in reverse, that is binary <code>'+parseInt(g.hex,16).toString(2).padStart(4,"0")+'</code>, or hex <code>'+g.hex+'</code>.</p></details>'+
     '<details><summary>From pulses to physical cells</summary><p>The incoming digits <code>'+g.pulses+'</code> specify pairs of purple cells, one pair per tick. Each pair (u, v) is encoded as u + 2v. The green region is the eight-cell data word <code>10A1AA0B</code> at the start and end. It moves left one site per tick.</p><p>The last row shows the register after the final pulse. To inspect a single update, select a cell. Its three parents light up in the preceding row.</p></details>'+
-    '<details><summary>Lean proof for every input and every program</summary><p>The kernel checks all 64 opcode and input combinations. A separate induction proves the complete data word and the readiness of the remaining program after every prefix.</p>'+proof("Register","Register.table")+proof("Register","Register.computer")+'</details></section>';
-  player=new Player(s,(s,t)=>{
-    drawPulses($("#pulses"),op,t);
-    $("#raw").innerHTML=digits(s.read(t,1-t,8));
-    $("#coords").textContent="Sites "+(1-t)+" … "+(8-t);
-    $("#decoded").textContent=t===0?"AB = "+ab:t===s.end?"A′B′ = "+s.state(t):"In progress";
-  },1.7);
-  bindBits($(".inputs"),ab=>go(navTo("instructions",{op:g.hex,ab})));
-  $$(".truth tbody tr").forEach(tr=>tr.onclick=e=>{
-    if(!e.target.closest("a"))go($("a",tr).hash);
-  });
-  $("#add").onclick=()=>go(navTo("simulator",{code:g.hex,ab}));
-  $("#share").onclick=()=>share(navTo("instructions",{op:g.hex,ab,t:player.tick}));
-  if(params.has("t")) player.seek(+params.get("t")||0);else if(!reduceMotion.matches)player.play();
+    '<details><summary>Lean proof for every input and every program</summary><p>The kernel checks all 64 opcode and input combinations. A separate induction proves the complete data word and the readiness of the remaining program after every prefix.</p>'+proof("Register","Register.table")+proof("Register","Register.computer")+'</details></section></section>';
 }
 
 function basicCircuit(params,key) {
@@ -360,8 +396,13 @@ function route() {
   modal.close();
   const [slug,query]=location.hash.slice(1).split("?");
   const legacy=slug==="feedback"||slug==="experiments";
-  const page=legacy?"circuits":["simulator","instructions","circuits","structures","proof"].includes(slug)?slug:"simulator";
+  const page=legacy?"circuits":["circuits","structures","proof"].includes(slug)?slug:"simulator";
   const params=new URLSearchParams(query);
+  if(slug==="instructions"||slug==="bobbin"){
+    if(slug==="instructions"&&!params.has("op"))params.set("op","7");
+    if(slug==="bobbin")params.set("computer",["a2","a4","grow","collatz"].includes(params.get("run"))?"eight":"bobbin");
+    history.replaceState(null,"","#simulator?"+params);
+  }
   if(page==="proof"&&current==="proof"){
     player.jump(params);
     return;
@@ -378,8 +419,8 @@ function route() {
     main.innerHTML=roadmap();
     player=showProofs(main,params);
   }else{
-    ({simulator,instructions,circuits,structures})[page](params);
-    if(page!==current||page==="circuits"&&params.has("demo")&&!params.has("t"))window.scrollTo(0,0);
+    ({simulator,circuits,structures})[page](params);
+    if(page!==current||page==="simulator"||page==="circuits"&&params.has("demo")&&!params.has("t"))window.scrollTo(0,0);
   }
   current=page;
 }

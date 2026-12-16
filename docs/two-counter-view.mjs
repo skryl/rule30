@@ -354,8 +354,9 @@ function details(s){
     </section>`;
 }
 
-export function counterView({main,params,share,navTo,shareButton,intro}){
-  const mode=Object.hasOwn(counterModes,params.get("mode"))?params.get("mode"):"joint";
+export function counterView({main,params,share,navTo,shareButton,intro,computer}){
+  const standalone=computer==="trits";
+  const mode=standalone?"nine":Object.hasOwn(counterModes,params.get("mode"))?params.get("mode"):"joint";
   const long=mode=>["return","beat","fold","fixed"].includes(mode);
   const speed=mode=>mode==="nine"?640:mode==="fold"||mode==="fixed"?2400:long(mode)?128:4;
   const max=mode=>mode==="nine"?2:mode==="fixed"?3:mode==="fold"?foldMax:mode==="beat"?beatMax:mode==="return"?returnMax:65535;
@@ -371,9 +372,9 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
   main.innerHTML=intro("Two counters","Read two registers from Rule 30, program a transfer or watch for a stationary halt signal.",shareButton)+`
     <section class="bench count-bench">
       <div class="bar">
-        <label class="preset"><select id="count-mode" aria-label="Counter layout">
+        ${standalone?'<h2>Registers</h2>':`<label class="preset"><select id="count-mode" aria-label="Counter layout">
           ${Object.entries(counterModes).map(([k,title])=>`<option value="${k}" ${k===mode?"selected":""}>${title}</option>`).join("")}
-        </select>${icon("down",14)}</label>
+        </select>${icon("down",14)}</label>`}
         <form id="count-input" class="row">${field("X",s.x)}${field("Y",s.y)}<button class="outline">Load</button></form>
       </div>
       <div class="workspace">${stage(mode==="nine"?"Input":"Controls",mode==="nine"?"Readout":"Detector",false)}<aside class="monitor">${monitor(s)}</aside></div>
@@ -381,7 +382,8 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
     </section>
     <div class="columns count-lessons">${details(s)}</div>`;
   const player=new Player(s,report,speed(mode));
-  const link=()=>navTo("circuits",{demo:"counters",mode:s.mode,x:s.x,y:s.y,...(s.mode==="nine"?{program:s.program}:{edit:s.edit}),t:player.tick});
+  const link=()=>standalone?navTo("simulator",{computer,x:s.x,y:s.y,program:s.program,t:player.tick}):
+    navTo("circuits",{demo:"counters",mode:s.mode,x:s.x,y:s.y,...(s.mode==="nine"?{program:s.program}:{edit:s.edit}),t:player.tick});
   const load=(next,t)=>{
     player.pause();
     s=next;
@@ -398,7 +400,7 @@ export function counterView({main,params,share,navTo,shareButton,intro}){
     player.load(s,t);
     history.replaceState(null,"",link());
   };
-  $("#count-mode").onchange=e=>{
+  if(!standalone)$("#count-mode").onchange=e=>{
     const mode=e.target.value;
     const next=twoCounter(mode,fit(mode,s.x,4),fit(mode,s.y,1));
     load(next,next.turn);

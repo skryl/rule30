@@ -38,7 +38,7 @@ export function labRun(scene,model,clip){
     const {left,width,last}=bounds(clip,Infinity);
     return {clip,url:circuit("growth",options),sim:packedOrbit(initial,last,left,left+width-1,changes)};
   }
-  if(mode==="op")return {url:"#instructions?op="+word+"&ab=11",sim:program(word,"11")};
+  if(mode==="op")return {url:"#simulator?op="+word+"&ab=11",sim:program(word,"11")};
   if(mode==="print")return {url:"#simulator?code="+PRINT+"&ab=11",sim:program(PRINT,"11")};
   if(mode==="queue"){
     const p=model.queues.find(item=>item.n===2);

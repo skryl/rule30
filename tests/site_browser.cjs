@@ -79,7 +79,7 @@ async function run() {
     await click('[data-pc="8"]');await time(27);
     await click(".ascii");await time(27);
     await click(".frame");await action("plus");await action("minus");
-    await click('nav a[href="#instructions"]');
+    await click('#inspect-op');
     await page.waitForSelector(".truth");
     assert.equal(await page.locator(".opcodes a").count(),16);
     for(let i=0;i<16;i++){
@@ -94,6 +94,7 @@ async function run() {
         await at("#decoded","A′B′ = "+first+((i>>j)&1));
       }
     }
+    await require("./site_computers.cjs")(page,base);
     await click('nav a[href="#structures"]');
     await at("#structure-name","Station");
     await at("#structure-bits","01");
@@ -166,7 +167,7 @@ async function run() {
     await click("#structure-clear");await at("#structure-name","Station");
     await click('nav a[href="#circuits"]');
     await at("h1","Circuits");
-    assert.deepEqual(await page.locator("nav a").allTextContents(),["Simulator","Instructions","Circuits","Structures","Universality"]);
+    assert.deepEqual(await page.locator("nav a").allTextContents(),["Simulator","Circuits","Structures","Universality"]);
     assert.equal(await page.locator(".small-lab").count(),0);
     assert.equal(await page.locator(".structure-filter [data-topic]").count(),16);
     const coverage=await page.evaluate(()=>{
@@ -1435,7 +1436,7 @@ async function run() {
       "circuits?demo=storage&mode=bank&word=10&flip=1&t=32",
       "circuits?demo=storage&mode=seven&word=01&t=6720",
       "circuits?demo=storage&mode=signed&word=-3&t=1152",
-      "circuits?demo=storage&mode=actions&t=271666","simulator?t=316","instructions?op=B&t=3","circuits?demo=nand&t=8","circuits?demo=copies&t=215",
+      "circuits?demo=storage&mode=actions&t=271666","simulator?t=316","simulator?op=B&t=3","simulator?computer=trits","simulator?computer=bobbin","simulator?computer=eight","simulator?computer=universal","circuits?demo=nand&t=8","circuits?demo=copies&t=215",
       "circuits?n=4&flip=3&t=230&strip=1","circuits?demo=loop&flip=1&t=10",
       "circuits?demo=moving&rounds=256&edit=Z255&t=1024","circuits?demo=moving&mode=program&code=00101101&t=8",
       "circuits?demo=packets&machine=trit&state=2&ops="+Array(12).fill("swap12").join(",")+"&t=2592",

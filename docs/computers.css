@@ -1,0 +1,81 @@
+.pc-intro{margin:31px 0 22px}
+.pc-heading,.pc-intro .actions,.pc-cap,.pc-pick,.pc-steps,.op-return{min-width:0}
+.pc-intro .actions,.pc-cap,.pc-steps,.op-return,.pc-gate .spread{flex-wrap:wrap}
+.pc-intro .actions{flex-shrink:0}
+.pc-intro p{max-width:745px;font-size:16px}
+.pc-cap,.pc-pick,.pc-steps,.op-return{display:flex;align-items:center;gap:12px}
+.pc-cap{margin-bottom:6px}
+.pc-cap .light{color:var(--aqua);background:#173033}
+.pc-pick{position:relative;width:fit-content;max-width:100%;border-radius:6px}
+.pc-pick svg{color:var(--accent);flex:none;background:#1d3020;border-radius:50%;height:34px;width:34px;padding:6px}
+.pc-pick:hover svg,.pc-pick:focus-within svg{color:#14220d;background:var(--accent)}
+.pc-pick:focus-within{outline:2px solid var(--accent);outline-offset:4px}
+.pc-pick select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.pc-set{margin-top:30px;scroll-margin-top:20px;outline:none}
+.pc-set>p{margin:5px 0 18px}
+.pc-steps,.op-return{font-size:14px;color:var(--muted);margin-top:13px}
+.pc-steps code{overflow-wrap:anywhere}
+.pc-gate p.formula{font-size:20px;margin-top:15px}
+.op-return{margin-bottom:12px;justify-content:space-between}
+.op-return a{color:var(--accent)}
+.bb [hidden]{display:none!important}
+.bb form#bb-table-edit{margin-top:14px;flex-wrap:wrap}
+#bb-table-edit input{width:102px;padding:6px}
+#bb-add,#bb-action,.um p{overflow-wrap:anywhere}
+#bb-logic{padding:16px 0;margin:15px 0;border-block:1px solid var(--line)}
+#bb-logic .bb-options{display:inline-flex;margin:4px 12px 4px 0}
+#bb-logic button{font:14px var(--mono)}
+#bb-inputs button{color:var(--aqua)}
+#bb-gates button{width:32px;padding-inline:0}
+#bb-rules td{overflow-wrap:anywhere}
+
+
+.um-grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.1fr);gap:var(--pad);margin:23px 0}
+.um form#cm-editor{display:grid;align-content:start;grid-template-columns:minmax(0,1fr);min-width:0;gap:10px}
+#cm-example{width:100%;font-size:15px;border:1px solid #3b4a59;background:var(--raised);padding:10px}
+#cm-code{min-height:110px;max-height:410px;resize:vertical;font-size:15px;color:var(--aqua)}
+.um-inputs,#cm-values,.um-isa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.um-inputs label{display:flex;align-items:center;gap:9px}
+.um-inputs input{flex:1;min-width:0;width:80px}
+#cm-error{color:var(--orange);font-size:14px}
+#cm-error:empty{display:none}
+#cm-list,#pop-rules,.um pre{position:relative;overflow:auto;max-height:164px;background:#0a1117;border-radius:9px;padding:7px}
+.um-line{display:grid;grid-template-columns:48px 1fr;width:100%;text-align:left;align-items:center;padding:5px 10px;font:14px/1.5 var(--mono);border-radius:5px}
+.um-line span{color:var(--muted)}
+.um-line.here{background:#213823;color:var(--accent)}
+.um-line code{color:inherit;background:none;padding:0}
+#cm-values{margin:15px 0}
+#cm-values div{border:1px solid var(--line);border-radius:8px;padding:12px 16px;font:21px var(--mono);overflow-wrap:anywhere}
+#cm-values h3{margin-bottom:4px}
+#cm-values span{color:var(--aqua);margin-left:9px}
+#cm-action,#pop-action{min-height:2.9em;font-size:15px;line-height:1.45}
+
+.um-isa{grid-template-columns:1fr 1.55fr 1fr;border-top:1px solid var(--line);padding-top:14px}
+.um .um-isa p{margin-top:0}
+.um-isa code{display:block;color:var(--accent);margin-bottom:3px}
+#pop-rules{max-height:none}
+.um pre{font:14px/1.6 var(--mono);white-space:pre;padding:12px}
+#cm-tape{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--aqua)}
+#cm-limited{color:var(--orange)}
+@media(max-width:920px){
+  .pc-intro .actions{flex-shrink:0}
+  .pc-intro{align-items:flex-start}
+  .pc-pick h1{font-size:32px}
+  .um-grid{grid-template-columns:minmax(0,1fr)}
+  #cm-code{max-height:125px}
+  .um-isa{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .pc-intro{margin:22px 0 15px}
+  .pc-pick{gap:7px}
+  .pc-pick h1{font-size:clamp(22px,6.5vw,32px)}
+  .pc-pick svg{width:27px;height:27px;padding:4px}
+  .pc-intro p{font-size:14px}
+  .pc-intro .actions{gap:5px}
+  .pc-intro .actions button{font-size:13px}
+  .pc-gate .inputs{margin-left:0}
+  .pc-gate p.formula{font-size:16px}
+  #bb-table-edit label{flex:1;white-space:nowrap}
+  #bb-table-edit input{width:calc(100% - 33px);min-width:80px}
+  #cm-values div{padding:11px;font-size:17px}
+}

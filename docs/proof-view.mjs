@@ -23,6 +23,10 @@ function topic([name,entries]){
 
 function comparison(){
   return `<div class="pulse-comparison">
+    <span>Inside Bobbin · step through the table</span>
+    <a href="#simulator?computer=bobbin">Follow a generated high →</a>
+    <a href="#simulator?computer=bobbin&run=x&t=402">See the false alarm →</a>
+  </div><div class="pulse-comparison">
     <span>One tag program, one changing input cell</span>
     <a href="#circuits?demo=growth&mode=fourtag&word=10&t=208611">10 · generated head returns →</a>
     <a href="#circuits?demo=growth&mode=fourtag&word=00&t=76353">00 · first missed high →</a>
@@ -94,7 +98,8 @@ export function roadmap(){
     <div><h1>Is Rule 30 universal?</h1>
       <p><strong>Still open.</strong> Six approaches, each with verified results and a checklist of missing steps.</p>
     </div>
-    <div class="actions"><a class="outline" href="${home}/blob/main/PROOF_PLAN.md">Proof plan ↗</a>
+    <div class="actions"><a class="outline" href="#simulator?computer=bobbin">Inside Bobbin →</a>
+      <a class="outline" href="${home}/blob/main/PROOF_PLAN.md">Proof plan ↗</a>
       <a class="outline" href="./rule30-computer.pdf">Whitepaper ↓</a></div>
   </div>
   <div class="progress">

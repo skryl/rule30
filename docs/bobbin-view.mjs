@@ -1,0 +1,389 @@
+import {bobbin,unary,encode,example,examples,letters,meanings,positions,source,receiver,seenAt,loopLogic} from "./bobbin-machine.mjs";
+import {INPUTS,GATES} from "./engine.mjs";
+import {icon} from "./player.mjs";
+
+const home="https://github.com/skryl/rule30/blob/main/";
+const proof=(file,text)=>`<a class="source" href="${home}${file}.md">${text} →</a>`;
+const num=n=>n.toLocaleString("en-US");
+const clamp=(v,m)=>Math.max(0,Math.min(Math.trunc(+v)||0,m));
+const jumps=(dates,mode="k")=>dates.map(([i,s])=>`<button data-b${mode}="${i}">${s}</button>`).join("");
+const values=bits=>bits.length>15?bits.slice(0,8).join(" ")+" … "+bits.slice(-4).join(" "):bits.join(" ");
+export function transport(prefix,unit){
+  const control=(id,which,label,cls="icon")=>`<button type="button" class="${cls}" id="${prefix}-${id}" aria-label="${label}" title="${label}">${icon(which,17)}</button>`;
+  return `<div class="bb-controls">
+    ${control("reset","restart","Reset "+unit)}
+    ${control("back","back","Previous "+unit)}
+    ${control("play","play","Play by "+unit,"play")}
+    ${control("step","step","Next "+unit)}
+    <input type="range" min="0" id="${prefix}-range" aria-label="Seek by ${unit}">
+    <label>${unit}<input type="number" min="0" id="${prefix}-number"></label>
+    <select id="${prefix}-rate" aria-label="Speed in ${unit}s per second">${(prefix!=="ca"&&prefix!=="pop"?[1,2,5,20,100]:[4,16,60,180]).map((n,i)=>`<option value="${n}" ${i===1?"selected":""}>${n}/s</option>`).join("")}</select>
+  </div>`;
+}
+
+function layout(alt){
+  const menu=examples.filter(e=>!!e[5]===alt);
+  const presets=(alt?menu.slice(0,4):[...menu.slice(0,3),example("loop00")]).map(([id,title,desc])=>`<button data-example="${id}" title="${desc}">${title}</button>`).join("");
+  const names=menu.map(([id,title,desc])=>`<option value="${id}">${title} · ${desc}</option>`).join("");
+
+
+  return `<div class="bb">
+  <section class="card bb-program">
+    <div class="bb-filter">
+      <select id="bb-choice" aria-label="Choose a program and input">${names}<option value="custom" ${alt?"disabled hidden":""}>Custom · five phases</option></select>
+      <div class="bb-options">${presets}</div>
+      <form id="bb-input">
+        <label for="bb-bits">Initial bits</label>
+        <input type="text" maxlength="512" inputmode="numeric" pattern="[01]*" title="Up to 512 zeros and ones" id="bb-bits" autocomplete="off" spellcheck="false">
+        <button class="outline" type="submit">Load</button>
+      </form>
+    </div>
+    <p id="bb-intent"></p>
+    <section id="bb-logic" hidden>
+      <div class="bb-head"><h3>Which gate is at the head?</h3><b id="bb-gate"></b></div>
+      <div id="bb-inputs" class="bb-options"></div>
+      <div id="bb-gates" class="bb-options"></div>
+      <p>Each input pair runs on a separate copy of the same five-rule program. Compare their front bits at the selected command. Each button jumps to the first matching command from 340 onward, after two full periods of the 00 loop. The simple computer uses the same hex codes. Here the output is sampled at a chosen time.</p>
+    </section>
+    <div class="bb-grid">
+      <div class="bb-queue">
+        <div class="bb-head"><h3>01 · Tag queue</h3><b id="bb-outcome"></b></div>
+        <div class="bb-lane">
+          <div class="bb-title"><span id="bb-command"></span><span id="bb-tail"></span></div>
+          <div class="bb-stream" id="bb-before"></div>
+          <div class="bb-hop">
+            <div id="bb-step"></div><div id="bb-add"></div>
+          </div>
+          <div class="bb-stream" id="bb-after"></div>
+          <div class="bb-title"><span id="bb-next"></span><span>Tail →</span></div>
+        </div>
+        <div class="bb-legend">
+          <span>Head</span><span>Previously written</span><span>New write</span>
+        </div>
+        <div id="bb-action"></div>
+        ${transport("tag","Command")}
+        <div class="bb-options bb-seek" id="bb-markers"></div>
+      </div>
+      <div class="bb-table">
+        <div class="bb-head"><h3>02 · Instruction table</h3><b id="bb-mod"></b></div>
+        <table aria-label="Cyclic tag rule table"><thead><tr><th>Phase</th><th>On 1, append</th><th>New highs</th></tr></thead>
+          <tbody id="bb-rules"></tbody></table>
+        <p>On <code>0</code> write nothing. Advance one phase after either bit. Only an empty queue stops the program.</p>
+        <div class="bb-head"><h3>03 · High positions</h3><b id="bb-q"></b></div>
+        <div id="bb-highs"></div>
+        <div class="bb-more"><button id="bb-skip" class="plain">Next high →</button><span id="bb-count"></span></div>
+      </div>
+    </div>
+    <details id="bb-math"><summary>How can positions replace every zero in the queue?</summary>
+      <p>Number the slots from zero, including those already consumed. Each small number under a bit is its position modulo the table length. A high is the only bit that can produce more data. Keep just its phase and the position q where the next write starts. The new high positions in the table update as q changes.</p>
+      ${alt?'<p>The four-letter preset uses phases 0–3 to write a word and phases 4–7 to skip a letter. Each letter is four bits long. Its high position gives its value, from A = 1000 through D = 0001.</p>':
+      '<p>Phase 3 in Bobbin writes a single zero. That changes q by one and alters all later writes. Phase 4 creates two highs. These two operations let a queue change alignment and grow. An empty list of highs means the remaining zeros will drain.</p>'}
+      <div class="bb-links">${proof("FORWARD_LOOM_BOBBIN_FIFO","Position proof")}</div>
+    </details>
+  </section>
+  <section class="card bb-clock" id="bb-clock">
+    <div class="bb-head"><h2>Does the clock hear the halt?</h2><span class="light">Rule 30 · ordinary ticks</span></div>
+    <p>Start the Flare receiver on the same initial queue. Watch for two lows in a row at site 2. The tick controls are independent of the tag commands above.</p>
+    <div class="bb-grid">
+      <div class="bb-space">
+        <div class="bb-track"><span>2 · Clock</span><span>9</span><span>22<b> · Station</b></span><span>30–35<b> · Packet</b></span><span>41</span></div>
+        <canvas id="bb-orbit" role="img" aria-label="Rule 30 grid, with time increasing downwards"></canvas>
+        <div class="bb-track-foot"><span id="bb-range"></span><span>Sites −2 to 44</span></div>
+        ${transport("ca","Tick")}
+      </div>
+      <div class="bb-details">
+        <h3>Site 2 · most recent 16 ticks</h3><div id="bb-trace"></div>
+        <div id="bb-alarm"></div>
+        <div class="bb-options bb-seek" id="bb-landings"></div>
+        <p id="bb-event"></p>
+        <div id="bb-agreement"></div>
+      </div>
+    </div>
+    <details><summary>Why does a real clock still give false alarms?</summary>
+      <p>Rule 30 builds a second station at tick 29. On X0, four packets miss before one lands. On Y0, a shield forms at tick 38 and the clock keeps going forever.
+      Remove the final zero from X0. The resulting X input never empties, yet its clock breaks at tick 402. The stationary alarm needs a sender that excludes unrelated activity for the entire run.</p>
+      <p>The initial patch stores the positions of the highs and q. It starts at site 9 between a period-143 left tail and blank right tail. Each tick updates every cell by left XOR (center OR right). No data from later tag commands enter this grid. A packet occupies sites 30–35 one tick before it completes.</p>
+      <div class="bb-links">${proof("FLARE_BOBBIN","Initial row and counterexample")}${proof("FLARE_BOBBIN_SINGLE","X0 and Y0 proof")}</div>
+    </details>
+  </section>
+  <section class="card bb-scope">
+    <h2>How far does the program go?</h2>
+    ${alt?`<p>A, B, C and D each contain a single high. Each round writes according to the first letter and discards two letters if possible. Try AABD and AAAABD to see one program both shrink and grow.</p>
+    <p>Expansion and Collatz use two different tables. Both process n copies of P in 16n commands. Expansion grows forever and never settles into a repeating pattern of even and odd choices. The Collatz preset keeps running at 1.</p>
+    <p>These are source steps. A moving Rule 30 reader can recover the writes at externally selected times. Eight counts repeating instruction phases. The queue can grow without a fixed size limit.</p>`:
+    `<p>Bobbin can evaluate any finite NAND circuit. Each input and gate writes 10000 for false or 00100 for true. An external reader can find all those answers on one Rule 30 run. Try the 77-record XOR example to see a NAND result change whether the tag queue empties.</p>
+    <p>Try Loop 00 for a repeating program. It refreshes the original input slots. Reusing those slots with new independent data on every cycle remains open.</p>`}
+    <p><strong>Universality remains open.</strong> We need an unbounded simulation of a universal machine and an alarm with no missed halts or false positives on the compiled inputs.</p>
+    <div class="bb-links">${proof("FORWARD_LOOM_BOBBIN_CIRCUIT","Circuit proof")}${proof("FORWARD_LOOM_BOBBIN_CHAIN","XOR run")}${proof("FORWARD_LOOM_BOBBIN_ROTOR","125-bit active loop")}${proof("TAG_EIGHT","Eight phases")}${proof("DOUBLE_RELAY_BOBBIN_EIGHT","Expansion and Collatz")}
+      <a class="source" href="#proof?route=tags">Universality checklist →</a>
+    </div>
+  </section></div>`;
+}
+
+// For a long queue, keep both ends of each row visible.
+export function lane(word,from,m,initial,written,head){
+  if(!word.length)return '<span class="bb-empty">Empty</span>';
+  const count=word.length,side=8;
+  const part=(lo,hi)=>[...word.slice(lo,hi)].map((b,j)=>{
+    const pos=lo+j+from,kind=head&&pos===from?"front":pos>=written?"added":pos>=initial?"born":"";
+    return `<div class="bb-bit ${kind}" title="Slot ${pos} · phase ${pos%m}"><b>${b}</b><small>${pos%m}</small></div>`;
+  }).join("");
+  return count<=2*side+1?part(0,count):part(0,side)+`<span class="bb-snip">+${count-2*side}</span>`+part(count-side,count);
+}
+
+export function controls($,prefix,move,onPlay){
+  const item=id=>$("#"+prefix+"-"+id),range=item("range"),field=item("number"),play=item("play");
+  let k=0,end=0,frame=0;
+  function pause(){
+    cancelAnimationFrame(frame);
+    frame=0;
+    play.innerHTML=icon("play",17);
+    play.title="Play";
+    play.setAttribute("aria-label","Play "+(prefix==="ca"?"Rule 30":prefix==="cm"?"counter program":"tag queue"));
+  }
+  function set(v){
+    k=clamp(v,end);
+    range.value=field.value=k;
+    range.style.setProperty("--pct",(end?100*k/end:0)+"%");
+    item("step").disabled=k===end;
+    item("back").disabled=item("reset").disabled=k===0;
+    play.disabled=end===0;
+    if(k===end)pause();
+    move(k);
+  }
+  function jump(v){pause();set(v);}
+  item("reset").onclick=()=>jump(0);
+  item("back").onclick=()=>jump(k-1);
+  item("step").onclick=()=>jump(k+1);
+  range.oninput=()=>jump(+range.value);
+  field.onchange=()=>jump(+field.value);
+  play.onclick=()=>{
+    if(frame)return pause();
+    onPlay();
+    if(k===end)set(0);
+    play.innerHTML=icon("pause",17);
+    play.title="Pause";
+    play.setAttribute("aria-label","Pause");
+    let prev=performance.now(),credit=0;
+    function update(now){
+      credit+=Math.min(now-prev,200)*Number(item("rate").value)/1000;prev=now;
+      if(credit>=1){const d=Math.floor(credit);credit-=d;set(k+d);}
+      if(k<end)frame=requestAnimationFrame(update);
+    }
+    frame=requestAnimationFrame(update);
+  };
+  return {jump,pause,start(v,max){
+    end=max;range.max=field.max=end;jump(v);
+  },get value(){return k;}};
+}
+
+function display($,id,f,k){
+  const a=f.at(k),m=f.rules.length,isEight=m===8;
+  const math=isEight&&f.rules[5]==="0001";
+  const live=!!a.head,head=+a.head,after=a.data.slice(1)+a.append;
+  const label=!live?"Halted":k===f.end?"Replay limit":f.cycle&&k>=f.cycle[1]?"Repeating":"Running";
+  $("#bb-outcome").textContent=label;
+  $("#bb-command").textContent=live?"Command "+num(k)+" · head":"Empty after "+num(k);
+  $("#bb-tail").textContent=num(a.data.length)+(a.data.length===1?" bit":" bits");
+  $("#bb-before").innerHTML=lane(a.data,k,m,f.word.length,a.tail,true);
+  $("#bb-after").innerHTML=live?lane(after,k+1,m,f.word.length,a.tail,false):'<span class="bb-empty">No further writes</span>';
+  $("#bb-step").textContent=live?"↓ Pop "+a.head:"No head";
+  $("#bb-add").textContent=a.append?"Append "+a.append+" ↓":"No write";
+  $("#bb-next").textContent=live?"After command "+num(k):"Stopped";
+  $("#bb-mod").textContent=m+" phases";
+  $("#bb-rules").innerHTML=f.rules.map((r,i)=>{
+    const phases=values(positions(a.q,r,m));
+    const name=math?"":isEight?"ABCD"[i]:meanings[i];
+    return `<tr class="${live&&a.phase===i?"bb-now":""}">
+      <td>${i}${live&&a.phase===i?" ←":""}</td>
+      <td>${math&&r.length>=8?"P × "+r.length/8:r||"∅"}${name&&name!=="0"?` <small>${name}</small>`:""}</td>
+      <td>${phases||"—"}</td></tr>`;
+  }).join("");
+  $("#bb-q").textContent="q = "+a.q+(a.next!==a.q?" → "+a.next:"");
+  $("#bb-highs").innerHTML=a.residues.length?
+    `<b>${a.residues[0]}</b> ${values(a.residues.slice(1))}`:"No highs left";
+  $("#bb-count").textContent=a.residues.length+" high"+(a.residues.length===1?"":"s");
+  const target=a.active.find(i=>i>k)??(a.newHighs.length?a.tail+a.append.indexOf("1"):null);
+  $("#bb-skip").disabled=target===null||target>f.end;
+  $("#bb-skip").dataset.bk=target??f.end;
+  const hint=!live?"The source has stopped. Rule 30 can keep evolving.":
+    a.parent!=null?`This ${a.head} was written at command ${num(a.parent)}. `:
+    "This "+a.head+" came from the initial word. ";
+  let comment=!live?"":!head?"Skip this phase.":a.newHighs.length?
+    "The next write puts "+(a.newHighs.length===1?"a high":"highs")+" in phase"+(a.newHighs.length===1?" ":"s ")+a.newHighs.join(" and ")+".":
+    a.append?"One zero shifts every later write.":"The selected entry is empty.";
+  if(live&&math&&k%8===0&&/^(10000000)+$/.test(a.data))comment="Records at this boundary · "+(a.data.length/8)+" × P";
+  if(live&&isEight&&!math&&k%8===0)comment="Letters at this boundary · "+letters(a.data);
+  if(k===f.end&&live)comment="Replay limit reached. This alone cannot prove survival.";
+  $("#bb-action").textContent=hint+comment;
+  $("#bb-markers").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.bk===k));
+}
+
+const timeline=[
+  [0,"Input","The initial bit is at site 41. Compare X0 and Y0 to see it change."],
+  [29,"Build","The new station at site 22 is ready."],
+  [38,"Gate","The gate opens on X0. A permanent shield forms here on Y0."],
+  [354,"Miss 1"],[475,"Miss 2"],[1080,"Miss 3"],[1135,"Miss 4"],
+  [1291,"Send 5","The six orange cells spell 111101. This copy will arrive in the receptive phase."],
+  [1292,"Catch","The station at 22 catches the fifth copy."],
+  [1318,"Return","The station at 9 receives the returning signal."],
+  [1348,"Break","The second low at site 2 confirms the break."],
+  [1349,"Row","Sites −2 through 1 read 0011 on the same row."]
+];
+
+function clockDisplay($,r,word,t){
+  const {sim,alarm}=r;
+  const canvas=$("#bb-orbit"),ctx=canvas.getContext("2d");
+  const step=24,rows=16;
+  if(canvas.width!==47*step){canvas.width=47*step;canvas.height=rows*step;}
+  const first=Math.max(0,t-rows+1);
+  ctx.fillStyle="#080f15";ctx.fillRect(0,0,canvas.width,canvas.height);
+  for(let i=first;i<=t;i++){
+    const y=(i-first)*step;
+    for(let x=-2;x<=44;x++){
+      const high=sim.cell(i,x);
+      const bg=x===2?["#3a5926","#b2ff69"]:x===9||x===22?["#184c4a","#59e5d5"]:
+        x>=30&&x<=35?["#573321","#ffb567"]:x===41&&i===0?["#554264","#d8aaff"]:["#16232f","#aabcc7"];
+      ctx.fillStyle=bg[high];
+      const left=(x+2)*step;
+      ctx.fillRect(left+1,y+1,step-2,step-2);
+      if(x===2||x>=30&&x<=35||x===41&&i===0){
+        ctx.fillStyle=high?"#071418":"#f7f7f7";
+        ctx.font="17px Plex,monospace";
+        ctx.fillText(high,left+7,y+18);
+      }
+    }
+    if(i===t){ctx.lineWidth=2;ctx.strokeStyle="#e9f3fa";ctx.strokeRect(1,y+1,canvas.width-2,step-2);}
+  }
+  const bits=sim.trace.slice(first,t+1);
+  $("#bb-trace").innerHTML=Array.from(bits,(v,i)=>
+    `<span class="${v?"high":""} ${alarm!==null&&[alarm,alarm-1].includes(first+i)?"hit":""}">${v}</span>`).join("");
+  $("#bb-alarm").textContent=alarm!==null&&t>=alarm?"First double low · tick "+num(alarm):"No double low through "+num(t);
+  $("#bb-range").textContent="Ticks "+num(first)+" – "+num(t)+" ↓";
+  const event=word===example("x0")[3]&&timeline.find(e=>e[0]===t);
+  $("#bb-event").textContent=event?(event[2]||"The six highlighted cells spell 111101. The packet arrives one tick later in the wrong phase."):
+    `Sites 30–35 read ${sim.read(t,30,6)}. Sites −2 to 1 read ${sim.read(t,-2,4)}.`;
+  $("#bb-landings").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.bt===t));
+}
+
+function explain($,f,r,which){
+  const {word,cycle,halted}=f,{alarm}=r;
+  const x0=word===example("x0")[3],y0=word===example("y0")[3];
+  const forever=!!cycle||["xor00","xor11","loop01"].includes(which);
+  $("#bb-landings").innerHTML=jumps(x0?timeline:
+    [[0,"Start"],[29,"Station"],[38,"Gate"],...(alarm!==null?[[alarm,"First 00"]]:[]),[r.sim.end,"Last tick"]],"t");
+  const reason=cycle?`The same phase and tape recur at commands ${cycle[0]} and ${cycle[1]}. `:"";
+  const status=$("#bb-agreement");
+  status.classList.toggle("bad",(forever&&alarm!==null)||word===example("yyx")[3]);
+  status.textContent=word===example("yyx")[3]?"Missed halt. The source empties at command 54. The first two Y records force a permanent shield on this installation.":x0?"Verified on X0. Four packet attempts miss. The fifth breaks the clock after the queue of highs has drained.":
+    y0?"Verified on Y0. The source repeats. Lean proves that the shield keeps the clock running forever.":
+    forever&&alarm!==null?`False alarm at tick ${alarm}. ${reason}The source runs forever.`:
+    halted?`The source empties after ${f.end} commands. ${alarm===null?"No signal in this finite window.":"A signal in this window alone does not establish a general detector."}`:
+    reason+"This preview checks only the first "+num(r.sim.end)+" ticks of the receiver.";
+}
+
+export function bobbinView({main,params,share,navTo,shareButton,intro,computer}){
+  const $=id=>main.querySelector(id),alt=computer==="eight";
+  main.innerHTML=intro("","",'<a class="plain" href="#proof?route=tags">Universality</a>'+shareButton)+layout(alt);
+  const bits=$("#bb-bits"),choice=$("#bb-choice");
+  const cmd=controls($,"tag",k=>{
+    display($,which,f,k);
+    if(!which.startsWith("loop"))return;
+    const ab=which.slice(4),out=logic.heads(k);
+    const gate=out.length===4?GATES[logic.opcode(k)]:null;
+    $("#bb-gate").textContent=gate?gate.name+" · command "+num(k):"Input 11 has halted";
+    $("#bb-inputs").innerHTML=INPUTS.map((bits,i)=>
+      `<button data-loop-pair="${bits}" aria-pressed="${ab===bits}">${bits} → ${out[i]||"∅"}</button>`).join("");
+    $("#bb-gates").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",GATES[i]===gate));
+  },()=>ticks.pause());
+  const ticks=controls($,"ca",t=>clockDisplay($,r,f.word,t),()=>cmd.pause());
+  let f,r,which,logic;
+  const defaults=["A","CA","BD","DDD"];
+  $("#bb-intent").insertAdjacentHTML("beforebegin",`<form id="bb-table-edit" hidden>
+    ${[..."ABCD"].map(c=>`<label>${c} → <input maxlength="8" pattern="[ABCDabcd]*" data-letter="${c}" placeholder="ε"></label>`).join("")}
+    <button class="outline">Apply instructions</button>
+  </form>`);
+  const editor=$("#bb-table-edit"),slots=[...editor.querySelectorAll("input")];
+  function start(id,custom,k=0,t,table=defaults){
+    const preset=example(id),math=id==="grow"||id==="collatz";
+    const word=custom??preset[3];
+    const rules=math?preset[5]:alt?[...table.map(encode),"","","",""]:bobbin;
+    const active=id.startsWith("loop");
+    $("#bb-logic").hidden=!active;
+    if(active&&!logic){
+      logic=loopLogic();
+      $("#bb-gates").innerHTML=GATES.map((g,i)=>
+        `<button data-bk="${logic.first[i]}" title="${g.name} · command ${logic.first[i]}" aria-label="${g.name} · command ${logic.first[i]}">${g.hex}</button>`).join("");
+    }
+    f=active?logic.runs[INPUTS.indexOf(id.slice(4))]:source(word,rules);
+    which=id;
+    choice.value=id;
+    bits.form.querySelector("label").textContent=math?"Initial n":alt?"Letters":"Initial bits";
+    editor.hidden=!alt||math;
+    slots.forEach((field,i)=>field.value=table[i]);
+    bits.value=math?word.length/8:alt?letters(word):word;
+    bits.pattern=math?"[1-9]|[1-5][0-9]|6[0-4]":alt?"[ABCDabcd]*":"[01]*";
+    bits.title=math?"Enter a count from 1 to 64":alt?"Use the letters A to D":"Up to 512 zeros and ones";
+    bits.maxLength=math?2:alt?128:512;
+    bits.inputMode=alt&&!math?"text":"numeric";
+    const standard=preset&&word===preset[3]&&(!alt||math||table.join()===defaults.join());
+    $("#bb-intent").textContent=math?"P = 10000000. "+preset[4]:standard?preset[4]:
+      alt?"Set the four appendants above. Leave a box empty to append nothing. Letters A to D encode the four high positions.":
+        "Custom Bobbin tape. Try appending a zero to change the write position.";
+    main.querySelectorAll("[data-example]").forEach(b=>b.setAttribute("aria-pressed",standard&&b.dataset.example===which));
+    let dates=standard&&seenAt[which]||[[0,"Start"],...(f.halted?[[f.end,"Empty"]]:
+      f.cycle?[[f.cycle[1],"Repeated tape"]]:[[f.end,"Replay limit"]])];
+    if(active)dates=[[0,"Start"],[170,"One cycle"],[357,"NAND"],[360,"AND"],[364,"XOR"],
+      ...f.halted?[[f.end,"Empty"]]:[]];
+    if(math){
+      dates=[];
+      for(let n=word.length/8,j=0;j<=f.end&&dates.length<9;){
+        dates.push([j,n+" P"]);
+        j+=16*n;
+        n=n%2?(3*n+1)/2:id==="grow"?3*n/2:n/2;
+      }
+    }
+    $("#bb-markers").innerHTML=jumps(dates);
+    cmd.start(k,f.end);
+    $("#bb-clock").hidden=alt;
+    ticks.pause();
+    if(!alt){
+      r=receiver(word);
+      explain($,f,r,which);
+      ticks.start(t??(which==="x0"?1291:which==="x"?402:which==="fivex"?105:38),r.sim.end);
+    }
+  }
+  function select(id){
+    const k=id.startsWith("loop")?364:id==="x0"?1:id==="w"?44:id==="p"?41:id.startsWith("xor")?seenAt[id][0][0]:0;
+    start(id,id==="custom"?bits.value.match(/^[01]{0,512}$/)?.[0]??"":null,k);
+    if(id==="custom"){bits.focus();bits.select();}
+  }
+  $(".bb").onclick=e=>{
+    const b=e.target.closest("button")?.dataset;
+    if(b?.example)select(b.example);
+    if(b?.loopPair)start("loop"+b.loopPair,null,cmd.value,ticks.value);
+    if(b?.bk!=null)cmd.jump(+b.bk);
+    if(b?.bt!=null)ticks.jump(+b.bt);
+  };
+  choice.onchange=()=>select(choice.value);
+  bits.form.onsubmit=editor.onsubmit=e=>{
+    e.preventDefault();
+    if(!bits.form.reportValidity()||!editor.reportValidity())return;
+    const word=!alt?bits.value:editor.hidden?unary.repeat(+bits.value):encode(bits.value.toUpperCase());
+    start(alt?which:"custom",word,0,null,slots.map(x=>x.value.toUpperCase()));
+  };
+  $("#share").onclick=()=>{
+    cmd.pause();ticks.pause();
+    share(navTo("simulator",{computer,run:which,k:cmd.value,...(which==="custom"||alt?{bits:f.word}:{}),
+      ...(alt?(editor.hidden?{}:{table:f.rules.slice(0,4).map(letters).join(",")}):{t:ticks.value})}));
+  };
+  const raw=params.get("bits")??"",id=params.get("run");
+  const initial=example(id)&&!!example(id)[5]===alt?id:alt?"a2":id==="custom"?"custom":"x0";
+  const custom=initial==="custom";
+  const valid=custom?/^[01]{0,512}$/:["grow","collatz"].includes(initial)?/^(10000000){1,64}$/:/^(1000|0100|0010|0001){0,128}$/;
+  const tape=(alt&&params.has("bits")||custom)&&valid.test(raw)?raw:custom?"":null;
+  const table=(params.get("table")??"").split(",");
+  start(initial,tape,params.get("k")??(initial==="x0"?1:0),params.get("t"),
+    table.length===4&&table.every(w=>/^[ABCD]{0,8}$/.test(w))?table:defaults);
+  return {dispose(){cmd.pause();ticks.pause();}};
+}

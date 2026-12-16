@@ -1,4 +1,6 @@
 // Run with node tests/site.mjs from the repository root. No browser required.
+import "./site_bobbin.mjs";
+import "./site_universal.mjs";
 import "./site_counters.mjs";
 import "./site_ping.mjs";
 import "./site_span.mjs";
@@ -36,11 +38,11 @@ import {roadmap} from "../docs/proof-view.mjs";
         assert.match(link,/^https:\/\/github\.com\/skryl\/rule30\/blob\/[a-f0-9]{40}\/Rule30\/[\w/]+\.lean#L[1-9]\d*$/);
         assert(!sources.has(link),link);
         sources.add(link);
-        if(demo)assert.match(demo,/^(circuits\?|feedback$|instructions$)/);
+        if(demo)assert.match(demo,/^(circuits\?|simulator\?|feedback$|instructions$)/);
       }
     }
   }
-  assert.equal(titles.size,879);
+  assert.equal(titles.size,905);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 

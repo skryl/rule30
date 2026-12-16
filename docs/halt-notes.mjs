@@ -1,3 +1,4 @@
+import {bobbinResults,bobbinRevision} from "./halt-bobbin-notes.mjs";
 import * as send from "./halt-send-notes.mjs";
 import * as retry from "./halt-retry-notes.mjs";
 import * as autonomous from "./halt-autonomous-notes.mjs";
@@ -11,7 +12,7 @@ import * as canals from "./halt-canal-notes.mjs";
 import * as registers from "./halt-register-notes.mjs";
 import * as live from "./halt-live-notes.mjs";
 import {titles,notes,steps,results} from "./halt-line-notes.mjs";
-export const haltRevision="5ebade8f4a00d580a81e91661aa3ef6553ad159d";
+export const haltRevision=bobbinRevision;
 
 export const haltTitles={
   ...send.titles, ...retry.titles, ...autonomous.titles, ...oscillators.titles, ...feedback.titles, ...reading.titles, ...trials.titles, ...receivers.titles, ...contacts.titles, ...canals.titles, ...registers.titles, ...live.titles, ...titles,
@@ -133,6 +134,7 @@ export function haltTimeline(s,link){
 const run=(mode,t,word="")=>"circuits?demo=growth&mode="+mode+"&t="+t+(word?"&word="+encodeURIComponent(word):"");
 export const simulationResults=autonomous.simulation(haltRevision,run);
 export const haltResults=[
+  ...bobbinResults,
   ...send.results(haltRevision,run),
   ["Run a physical alarm without the tape reader",[
     ["A fixed alarm for all phase-aligned tables","If every appendant length is divisible by the number of phases, site 2 reports exhaustion on every finite input. The installer analyzes productive phases. This program class is decidable.",["FlareForestSimulation","Forest.correct",haltRevision,82]],
