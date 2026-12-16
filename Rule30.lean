@@ -1867,3 +1867,8 @@ import Rule30.ForwardLoomBobbinExactResume
 import Rule30.WatchHeadCanalTowResult
 import Rule30.ForwardLoomBobbinStripeTriple
 import Rule30.HiddenTileHollyApexResiduePeriod
+import Rule30.FlareBobbinTwoResult
+import Rule30.FlareBobbinElevenClock
+import Rule30.WatchHeadCanalTowChimeSpan
+import Rule30.ForwardLoomBobbinFibreSource
+import Rule30.ForwardLoomBobbinMatrixLimits
