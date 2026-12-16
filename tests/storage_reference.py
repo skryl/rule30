@@ -120,6 +120,27 @@ def expected(mode, word, state):
         initial = int(q.header[::-1], 2) << 512
         raw = evolve(initial, q.P*launch(0, word)+1)
         return Row(f"{raw:0{512+len(q.header)}b}"[::-1], -512)
+    if mode in ("bitqueue", "nandpair"):
+        from hidden_tile_holly_apex_socket import board
+        op, count = ("shift", 8) if mode == "bitqueue" else ("gate", 4)
+        return board(int(word[::-1], 2), op, count)
+    if mode == "repeater":
+        from forward_loom_retry import panel, packet, PHASE
+        kind, gate, *_ = word.split("/")
+        west = panel(0, 3, gate, "auto")
+        return Row(west+packet(PHASE[kind.lower()]), -len(west))
+    if mode == "dyad":
+        from watch_head_canal_dyad import install
+        return install(*map(int, word[:2]))
+    if mode == "drain":
+        from compass_queue_flare_resend_drain import install
+        return install(0, word[:3])
+    if mode == "miss2":
+        from compass_queue_flare_resend_limit import install
+        return install(0, word.split("/")[0].lower())
+    if mode == "flaglink":
+        from forward_loom_braid_bell110_link import board
+        return board(int(word[0]))
     if mode == "qbinary":
         from quick_stop_binary import encode
         return encode(word.split("/")[0].replace("-", ""))
@@ -1211,6 +1232,20 @@ for trace in json.load(sys.stdin):
         continue
     edit = tuple(trace["edit"]) if trace["flip"] else None
     changes = []
+    if mode == "flaglink" and "/" in word:
+        from forward_loom_braid_bell110_link import FLIPS
+        changes = [FLIPS[list(FLIPS)["XYZWAP".index(word[-1])]]]
+    if mode == "dyad" and "/" in word:
+        from watch_head_canal_dyad import edits
+        changes = list(edits(*map(int, word[:2]), int(word[-1]=="A"), int(word[-1]=="B")))
+    if mode == "drain" and "/" in word:
+        from compass_queue_flare_resend_drain import PROBES
+        t, x = PROBES[list(PROBES)["WPRE".index(word[-1])]]
+        changes = [(t, seed.start+x)]
+    if mode == "miss2" and word == "1/X":
+        changes = [(98, 120)]
+    if mode == "repeater" and word == "E/101/X":
+        changes = [(0, 5)]
     if mode == "ring110" and "/" in word:
         changes = [(11, 7)]
     if mode == "bell110" and "/" in word:

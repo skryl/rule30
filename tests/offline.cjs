@@ -144,6 +144,8 @@ const assert=require("node:assert/strict");
       await go("circuits?demo=growth&mode=qspruce&t=6255","#c-value","0111110101110100011");
       await go("circuits?demo=growth&mode=qcut&t=4615","[data-column-state]","First 00 at 4615");
       await go("circuits?demo=growth&mode=qgrove&t=26923","[data-column-state]","First 00 at 26923");
+      for(const [mode,t,v] of [["drain",303,"0"],["miss2",702,"0000"],["flaglink",20134,"0110"],["dyad",7515,"101000100011111"],["repeater",172018,"0110"],["bitqueue",40761,"11010"],["nandpair",86793,"11010"]])
+        await go("circuits?demo=growth&mode="+mode+"&t="+t,"#c-value",v);
       for(const [mode,t,v] of [["qduet",2936,"1011000100000"],["qmast",3733,"0010001101100010101"],["qrunway",27326,"1010001110011100"],["qendless",4914,"0"],["qcanopy",33533,"1101101101010000"],["qrestore",33415,"1101101101010000"],["qfork",770,"1"],["racorn",42,"0111"],["bwell",588,"1"],["bchain2",1903,"0"],["rpair",22,"10"]])
         await go("circuits?demo=growth&mode="+mode+"&t="+t,"#c-value",v);
       for(const [mode,t,v] of [["qgrow",63810,"1"],["qlane",63834,"1101101101010000"],["qretry",790,"0"],["qseed",7090,"011010111010000011000011"],["qspan",7701,"0011"],["qfront",643,"01101101101010000"],["rdrum",546,"11001"],["rlive",186,"101"],["btwist",71196,"01"],["btorch",47678,"00"]])

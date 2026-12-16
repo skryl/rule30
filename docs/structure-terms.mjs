@@ -711,3 +711,31 @@ entry("Fixed input board","plane:1010",0,[81,24,89,32],
   "An encoding that changes only one initial cell per input bit, leaving all support cells fixed.",
   "Read A, B, C, D in the listed order. A and C are high. Only B and D select writes, so this input eventually empties.",
   "QUICK_STOP_CADENCE_PLANE","four bits independent support literal pins");
+
+topic="queue";
+entry("Drain packet","drain",226,span(17,6),
+  "A copy of the signal sent after this two-rule cyclic tag queue runs out.",
+  "At 226 the six sites show 111101. On the next tick the middle four clear, out of phase. A second copy 46 ticks later gets through.","COMPASS_QUEUE_FLARE_RESEND_DRAIN","halt retry exhaustion 010");
+entry("Third arrival","miss2",702,[3,6,18,19],
+  "A new data low reaches a port that already missed two qualified contacts.",
+  "The first two lows at ticks 9 and 20 met a high gate. This time all four sites are low. The stationary oscillator breaks 30 ticks later.","COMPASS_QUEUE_FLARE_RESEND_LIMIT","clock gate port missed data");
+entry("Regenerated flag","flaglink",20134,span(9,4),
+  "A four-bit word written at moving sites and later visible at a fixed port.",
+  "At the second contact read 0110 across sites 9 through 12. In the circuit, cut any copy cell at tick 2,878 and check the alarm again.","FORWARD_LOOM_BRAID_BELL110_LINK","0110 selector daughter");
+entry("Repeated empty signal","repeater",172018,span(4,4),
+  "Four physical cells signal an empty tape at every return, including returns when nobody listens.",
+  "The same 0110 appeared at 86,009 with the receiver closed. This time the receiver opens. Check for a lost high in the circuit.","FORWARD_LOOM_RETRY","Bobbin retry open gate missed 0110");
+entry("Dyad","dyad",7515,span(749,15),
+  "One fixed row window can report a high for either of two regenerated records.",
+  "Look for the same fifteen bits that appeared at 966. Both new records are high on input 00. Neither is high on 11.","WATCH_HEAD_CANAL_DYAD","two bits regenerated alarm NAND");
+topic="memory";
+entry("Four input pins","bitqueue",0,[1954,1955,1958,1961],
+  "Four initial sites can be set independently without changing any other cell in the infinite row.",
+  "0110 comes back as four literal bits at tick 5,377. The same four input sites also feed the NAND program.","HIDDEN_TILE_HOLLY_APEX_SOCKET","Bobbin register load socket");
+entry("Bobbin record","bitqueue",40761,[-518,-458,-361,-365,-532],
+  "One Boolean value encoded as a five-symbol block in a cyclic tag system. X is 01000 and Y is 00100.",
+  "Read the four records in queue order and then the complement of the new head. One five-pop turn changed 0110 to 1101.","HIDDEN_TILE_HOLLY_APEX_BANK","XY FIFO complement rotate write");
+topic="logic";
+entry("NAND cascade","nandpair",86793,[-518,-458,-361,-365],
+  "A gate uses the written answer of an earlier gate as one of its operands.",
+  "With both inputs high, the first NAND returns 0 and the second returns 1. Read 1101 to see both inputs and both results.","HIDDEN_TILE_HOLLY_APEX_BANK","two gates composition feedback");

@@ -171,6 +171,7 @@ const topics={
 const byGroup={
   "Start here":[],
   "Two-counter machines":["counter","program"],
+  "Queue bits and retries":["queue","tag"],
   "Stationary oscillators":["timing"],
   "Simulation":["simulation"],
   "Generated inputs and repeated tests":["queue","logic"],

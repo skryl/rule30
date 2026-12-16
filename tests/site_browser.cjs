@@ -182,9 +182,9 @@ async function run() {
       return {missing:all.filter(link=>!seen.has(link)),empty};
     });
     assert.deepEqual(coverage,{missing:[],empty:[]});
-    await at("#circuit-count","335 circuits");
-    assert.equal(await page.locator("#circuit-items a").count(),335);
-    assert.equal(await page.locator(".catalog a[href*=growth]").count(),251);
+    await at("#circuit-count","342 circuits");
+    assert.equal(await page.locator("#circuit-items a").count(),342);
+    assert.equal(await page.locator(".catalog a[href*=growth]").count(),258);
     await action("next");await time(192);
     await checkList("circuit","#space","#tick");
     await click("#circuit-toggle");
@@ -213,7 +213,7 @@ async function run() {
     await at('[data-rs-row="2"]',"1111110111000001");
     await click("#c-rows");await page.waitForSelector("[data-rs-in]:focus");
     await page.fill("#circuit-search","zzzzzz");await at("#circuit-count","0 circuits");
-    await click("#circuit-clear");await at("#circuit-count","335 circuits");
+    await click("#circuit-clear");await at("#circuit-count","342 circuits");
     await page.setViewportSize({width:360,height:750});
     await click("#circuit-toggle");assert.equal(await page.locator("#circuit-list").isVisible(),false);
     await click('[data-find="NAND"]');
@@ -620,7 +620,7 @@ async function run() {
     await selectProgram("alarm",885,"1");await page.selectOption("#c-state","1");await time(885);await at("#c-value","0");
     await openCircuit("growth");
     await at("#end","41");await setTick(41);await at("#c-value","10");
-    assert.equal(await page.locator("#c-mode option").count(),251);
+    assert.equal(await page.locator("#c-mode option").count(),258);
     assert.equal(await page.locator(".scan-row").last().locator("span").textContent(),"33222123203121321221211212012133122");
     await page.selectOption("#c-state","0");await time(6);
     assert.equal(await page.locator(".scan-row").first().locator("span").textContent(),"1023301");
@@ -648,6 +648,15 @@ async function run() {
     await setTick(1671969);await at("#c-action","A real marked one");
     await page.fill("#c-word","-");await click("#c-run");await setTick(97);
     await at("#c-action","A false alarm");
+
+    for(const [mode,t,v] of [["drain",303,"0"],["miss2",702,"0000"],["flaglink",20134,"0110"],["dyad",7515,"101000100011111"],["repeater",172018,"0110"],["bitqueue",40761,"11010"],["nandpair",86793,"11010"]])
+      await selectProgram(mode,t,v);
+    await click('[data-loop-input="0001"]');
+    await time(86793);await at("#c-value","01101");
+    await click('[data-pass="46085"]');await time(46085);await at("#c-value","00111");
+    await selectProgram("drain",303,"0");
+    await click('[data-loop-input="011"]');await time(303);
+    assert.ok((await page.locator(".send-chart").innerText()).includes("Listening"));
     await selectProgram("qbinary",1319,"1");
     await at("[data-column-state]","First 11101 at 1319");
     await click("#c-flip");await setTick(1319);await at("#c-value","0");
@@ -1233,7 +1242,7 @@ async function run() {
     const routesInOrder=["tags","simulation","counters","memory","words","arithmetic","misc"];
     const routesShown=()=>page.locator(".proof-route:visible").evaluateAll(nodes=>nodes.map(el=>el.dataset.route));
     assert.deepEqual(await routesShown(),routesInOrder);
-    assert.deepEqual(await page.locator(".proof-route").evaluateAll(cards=>cards.map(card=>card.querySelectorAll(".proof-gaps li").length)),[3,3,3,3,3,3,0]);
+    assert.deepEqual(await page.locator(".proof-route").evaluateAll(cards=>cards.map(card=>card.querySelectorAll(".proof-gaps li").length)),[4,3,3,3,3,3,0]);
     const total=await page.locator(".done").count();
     await at("#proof-matches",total+" results across all groups");
     assert.match(await page.textContent(".progress"),/4 × 123⁸⁷/);
