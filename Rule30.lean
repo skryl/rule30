@@ -499,6 +499,8 @@ import Rule30.TagRelayApexTagReset
 import Rule30.TagRelayApexPinTwinBank
 import Rule30.TagRelayApexTripleRun
 import Rule30.TagRelayApexSelvedgeLatchObserve
+import Rule30.TagRelayApexBridgeEchoFinite
+import Rule30.TagRelayApexBridgeEchoRead
 -- End noncyclic research
 
 import Rule30.Cascade

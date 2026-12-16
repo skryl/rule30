@@ -7810,6 +7810,28 @@ audit_batch {
 #print axioms TagRelay.Apex.Selvedge.Latch.sole
 #print axioms TagRelay.Apex.Selvedge.Latch.detected
 }
+
+audit_batch {
+#print axioms TagRelay.Apex.Corridor.protectedSide
+#print axioms TagRelay.Apex.Bridge.through
+#print axioms TagRelay.Apex.Bridge.cross
+#print axioms TagRelay.Apex.Bridge.spinSide
+#print axioms TagRelay.Apex.Bridge.opSide
+#print axioms TagRelay.Apex.Bridge.moving
+#print axioms TagRelay.Apex.Bridge.sameColumn
+#print axioms TagRelay.Apex.Bridge.audible
+#print axioms TagRelay.Apex.Bridge.audibleCompile
+#print axioms TagRelay.Apex.Bridge.sample
+#print axioms TagRelay.Apex.Bridge.trace
+#print axioms TagRelay.Apex.Bridge.quiet
+#print axioms TagRelay.Apex.Bridge.counted
+#print axioms TagRelay.Apex.Bridge.finite
+#print axioms TagRelay.Apex.Bridge.boardTrace
+#print axioms TagRelay.Apex.Bridge.replayTrace
+#print axioms TagRelay.Apex.Bridge.settled
+#print axioms TagRelay.Apex.Bridge.rolling
+#print axioms TagRelay.Apex.Bridge.horizontal
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
