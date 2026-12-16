@@ -2448,3 +2448,11 @@ import Rule30.PentaLogicAlarm
 import Rule30.TrackChimeSnapFinite
 import Rule30.QuickLibrarySteerDuetTie
 import Rule30.PentaEqualAlarm
+import Rule30.PentaSpliceTrace
+import Rule30.PentaEqualPeriod
+import Rule30.PentaEqualLoss
+import Rule30.PentaHeddlePatch
+import Rule30.WatchHeadCanalSoloTridentResult
+import Rule30.TrackChimeAnswerPrograms
+import Rule30.TrackChimeSlateLoader
+import Rule30.PentaEqualLateLoss
