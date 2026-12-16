@@ -1664,3 +1664,6 @@ import Rule30.HiddenTileHollySixteenTenTagQuadClock
 import Rule30.ForwardLoomBraidBell110SwitchPin
 import Rule30.CompassQueueFlareReelTwinResult
 import Rule30.CompassBellApertureSevenSoundPortRivetLedgerRelease
+import Rule30.WatchHeadCanalTwinNorDialResult
+import Rule30.WatchHeadCanalTwinNorTimingResult
+import Rule30.CompassQueueFlareReelTwinPressResult
