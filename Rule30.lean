@@ -1324,6 +1324,14 @@ import Rule30.CompassBellApertureSevenSoundPortTideLate
 import Rule30.ForwardLoomFunnelResult
 import Rule30.WatchHeadCanalPrimeWireLead
 import Rule30.CompassBellCrestTempoFieldCarryRondoResult
+import Rule30.CanalClimbClock
+import Rule30.CopperPadResult
+import Rule30.CouplerStationAlarm
+import Rule30.CouplerStationGuard
+import Rule30.QueueVetoGateExamples
+import Rule30.QueueVetoIsolationSharp
+import Rule30.QueueDialDrainResult
+import Rule30.MovingLinkRhythm
 import Rule30.CompassQueueFlareDispatchCode
 import Rule30.HiddenTileHolly
 import Rule30.WatchHeadCanalAnthemResult
