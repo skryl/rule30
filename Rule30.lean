@@ -508,6 +508,9 @@ import Rule30.TagRelayApexSirenVeto
 import Rule30.TagRelayApexSirenDelivery
 import Rule30.CyclicScanHornSirenBoard
 import Rule30.TagRelayApexSirenRescue
+import Rule30.TagRelayApexBridgeFaultRetry
+import Rule30.TagRelayApexBusyRead
+import Rule30.CompassQueueDiagonalEdit
 -- End noncyclic research
 
 import Rule30.Cascade

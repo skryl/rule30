@@ -8013,6 +8013,101 @@ audit_batch {
 #print axioms TagRelay.Apex.Siren.Drop.all_hit
 #print axioms TagRelay.Apex.Siren.Drop.encoding_rescue
 }
+
+audit_batch {
+#print axioms TagRelay.Apex.Bridge.Fault.received
+#print axioms TagRelay.Apex.Bridge.Fault.arrived
+#print axioms TagRelay.Apex.Bridge.Fault.returned
+#print axioms TagRelay.Apex.Bridge.Fault.recovered
+#print axioms TagRelay.Apex.Bridge.Fault.update
+#print axioms TagRelay.Apex.Bridge.Fault.rail
+#print axioms TagRelay.Apex.Bridge.Fault.landing
+#print axioms TagRelay.Apex.Bridge.Fault.stable
+#print axioms TagRelay.Apex.Bridge.Fault.count
+#print axioms TagRelay.Apex.Bridge.Fault.range
+#print axioms TagRelay.Apex.Bridge.Fault.behavior
+#print axioms TagRelay.Apex.Bridge.Fault.perturbation
+#print axioms TagRelay.Apex.Bridge.Fault.newState
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.tail
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.cross
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.entry
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.pending
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.delayed
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.advance
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.safe
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.atTick
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.interval
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.clean
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.resume
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.active
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.restored
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.difference
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.segmentStep
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.transition
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.produced
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.emission
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.edited
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.single
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.packet
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.protectedTrace
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.classified
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.heard
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.delivered
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.identity
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.visit
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.data
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.sent
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.intact
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.counter
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.eventual
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.common
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.present
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.emitted
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.strict
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.tolerant
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.first
+#print axioms TagRelay.Apex.Bridge.Fault.Dual.silent
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Busy.transitions
+#print axioms TagRelay.Apex.Busy.periodic
+#print axioms TagRelay.Apex.Busy.missed
+#print axioms TagRelay.Apex.Busy.entered
+#print axioms TagRelay.Apex.Busy.train
+#print axioms TagRelay.Apex.Busy.onset
+#print axioms TagRelay.Apex.Busy.quiet
+#print axioms TagRelay.Apex.Busy.encoding
+#print axioms TagRelay.Apex.Busy.attempt
+#print axioms TagRelay.Apex.Busy.rearmed
+#print axioms TagRelay.Apex.Busy.second
+#print axioms TagRelay.Apex.Busy.detected
+#print axioms TagRelay.Apex.Busy.detects
+#print axioms TagRelay.Apex.Busy.unedited
+#print axioms TagRelay.Apex.Busy.Gate.first
+#print axioms TagRelay.Apex.Busy.Gate.contact
+#print axioms TagRelay.Apex.Busy.Retry.veto
+#print axioms TagRelay.Apex.Busy.physical
+#print axioms TagRelay.Apex.Busy.receipt
+}
+
+audit_batch {
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.shadow
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.noEastern
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.noPath
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.noPeriodic
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.plain
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.flags
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.sharp
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.decoded
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.stop
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.packed
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.west
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.hears
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.trains
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.switched
+#print axioms Rotor.Front.Pair.Compass.Queue.Diagonal.generated
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
