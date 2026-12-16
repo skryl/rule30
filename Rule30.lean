@@ -1812,6 +1812,13 @@ import Rule30.CompassBellApertureSevenSoundPortRivetOctaveSignal
 import Rule30.ForwardLoomBraidBell110DockBreak
 import Rule30.HiddenTileHollySixteenTenTagFault
 import Rule30.ForwardLoomSelvedgeSource
+import Rule30.BobbinLaceMarkDistance
+import Rule30.QueueVetoCrossEmpty
+import Rule30.CopperGuardFieldResult
+import Rule30.CopperWeftVertical
+import Rule30.MovingReelWeaveFamily
+import Rule30.QueueDialSurgeResult
+import Rule30.CouplerTrailAfter
 import Rule30.ForwardLoomSelvedgeSweep
 import Rule30.WatchHeadCanalTwinNorTagResult
 import Rule30.ForwardLoomBraidBell110DockLiteral
