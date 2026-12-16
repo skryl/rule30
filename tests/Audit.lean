@@ -13578,6 +13578,143 @@ audit_batch {
 #print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Switch.delivered
 #print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Switch.recurring
 }
+
+audit_batch {
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Hold.merge
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Hold.lost
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Hold.common
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Switch.short
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Switch.first
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Switch.early
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Switch.minimal
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Hold.sole
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Hold.Safe.changed
+}
+
+audit_batch {
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Post.Flash.Wheel.Logic.Pins.regenerate
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Post.Flash.Wheel.Logic.veto
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Post.Flash.Data.combined
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Post.Flash.Data.six
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Post.Flash.Data.independent
+}
+
+audit_batch {
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.clock
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.heard
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.recover
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.timing
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.unedited
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.meaning
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.causal
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.east
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.ready
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.literals
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.fixed
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.blank
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.sources
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.heads
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.unchanged
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.contacts
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.follows
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.intact
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.put
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.applied
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.known
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.chart
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.pins
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.late
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.issued
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.returns
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.exhausts
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.polarity
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.start
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.generated
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.first
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.prior
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.mask
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.next
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.finish
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.reads
+#print axioms Rule30.DoubleRelay.Bobbin.Track.PulseGap.Duet.append
+}
+
+audit_batch {
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.remains
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.recurring
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.signal
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.silent
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.leftmost
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.site
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.aligned
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.visits
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.exposed
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.visible
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.difference
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.wave
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.tap
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.top
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.occupied
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.head
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.margin
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.allRays
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.command
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.escape
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.protectedSite
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.fast
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.headSpeed
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.growingSpeed
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.payload
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.inCone
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.headDelay
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.delay
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.half
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.station
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.retime
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.width
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.stage
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.pin
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.selected
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.growing
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.eight
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.spacing
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.adjacent
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.nextContact
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.fullTurn
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.snapped
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Unique.feed
+}
+
+audit_batch {
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.first
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.second
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.third
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.cycle
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.middle
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.endStep
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.live
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.writes
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.front
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.stream
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.markers
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.pins
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.block
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.increasing
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.read
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.every
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.receive
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.fifo
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.dispatch
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.only
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.change
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.replace
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.propagate
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.feedback
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.again
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.capture
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.thirdHead
+#print axioms Rule30.DoubleRelay.Bobbin.Track.Heddle.Trio.board
+}
 -- End noncyclic research audit
 
 #print axioms Rightmost.after
