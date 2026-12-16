@@ -1611,6 +1611,10 @@ import Rule30.QuickStopCadenceDuetResult
 import Rule30.CompassQueueFlareDriftResult
 import Rule30.ForwardLoomParcelChain
 import Rule30.ForwardLoomBraidTrioExit
+import Rule30.MovingReelRetryLetter
+import Rule30.CouplerCopyResult
+import Rule30.CopperEchoContact
+import Rule30.CopperGuardRetryMiss
 import Rule30.HiddenTileHollyNinePass
 import Rule30.ForwardLoomBraidScanPatch
 import Rule30.ForwardLoomBraidScanFoldTail
