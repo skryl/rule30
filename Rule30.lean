@@ -710,6 +710,13 @@ import Rule30.DoubleRelayBobbinTrackRetrySparseFlight
 import Rule30.DoubleRelayBobbinTrackWitness
 import Rule30.DoubleRelayBobbinTrackForget
 import Rule30.DoubleRelayBobbinTrackLatchJitterTapeOrigin
+import Rule30.DoubleRelayBobbinTrackQuietAnchorSquareResume
+import Rule30.DoubleRelayBobbinTrackQuietSpareSignal
+import Rule30.DoubleRelayBobbinTrackSevenFirst
+import Rule30.DoubleRelayBobbinTrackLatchBellFour
+import Rule30.DoubleRelayBobbinTrackLatchBellMonitor
+import Rule30.DoubleRelayBobbinTrackRetryRailSwitch
+import Rule30.DoubleRelayBobbinTrackRetrySparseSingleStation
 -- End noncyclic research
 
 import Rule30.Cascade
