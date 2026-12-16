@@ -1681,6 +1681,10 @@ import Rule30.CompassQueueFlareAnchorResult
 import Rule30.HiddenTileHollyNineSevenBreak
 import Rule30.ForwardLoomBraidTwin110Feed
 import Rule30.WatchHeadCanalTwinGateResult
+import Rule30.CopperGuardCompactSize
+import Rule30.MovingReelFiniteSwitch
+import Rule30.CouplerFlareRepeat
+import Rule30.CanalWedgeSignal
 import Rule30.HiddenTileHollySixteenRun
 import Rule30.ForwardLoomTreadlePulse
 import Rule30.CompassQueueFlareSpoolCode
