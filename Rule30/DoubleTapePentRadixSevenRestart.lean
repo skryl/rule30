@@ -10,7 +10,12 @@ def splice (x z : Row) (k a : Nat) (t : Nat) : Row :=
 
 def Seen (f : Nat → Row) (t : Nat) := ∀u,u<18080 → f (t+u) sensor=beat 0 u
 
-structure Restart (x z : Row) (k a d : Nat) (p : Script) (i j : Value) : Prop where
+end Rule30.HiddenTile.Holly.Home.Radix.Seven
+
+namespace Rule30.HiddenTile.Holly.Home.Radix.Station
+open Seven (splice Seen)
+
+structure Restart (x z : Row) (k a d : Nat) (p : Program) (i j : Value) : Prop where
   original : Ready x p 0 i
   quiet : ∀t,¬found x t
   changed : Ready (run z d) p (k+1) j
@@ -18,7 +23,7 @@ structure Restart (x z : Row) (k a d : Nat) (p : Script) (i j : Value) : Prop wh
   bound : d≤9063
 
 namespace Restart
-variable {x z : Row} {k a d t : Nat} {p : Script} {i j : Value}
+variable {x z : Row} {k a d t : Nat} {p : Program} {i j : Value}
   (g : Restart x z k a d p i j)
 include g
 
@@ -54,7 +59,7 @@ theorem early (e : t<period*(k+1)) (h : Seen (splice x z k a) t) : False := by
   have h₁ : anchor k≤t ∧ t≤anchor k+51791 ∧ t+326<period*k+a := by
     unfold anchor period at *
     omega
-  have u := sync (label (state (Station.maps (stream p)) 0 i k)) (t-anchor k) (by
+  have u := sync (label (state (maps p) 0 i k)) (t-anchor k) (by
     intro r
     have s := h (319+r.val) (by omega)
     rw [splice,if_pos (by omega)] at s
@@ -65,7 +70,7 @@ theorem early (e : t<period*(k+1)) (h : Seen (splice x z k a) t) : False := by
 
 theorem vertical (t : Nat) :
     Seen (splice x z k a) t ↔ ∃r,t=anchor (k+1+r) ∧
-      state (Station.maps (stream p)) (k+1) j r=4 := by
+      state (maps p) (k+1) j r=4 := by
   by_cases l : t<period*(k+1)
   · constructor
     · exact fun h => False.elim (g.early l h)
@@ -82,7 +87,7 @@ theorem vertical (t : Nat) :
 
 theorem spatial (t : Nat) :
     detector.fires (splice x z k a t) ↔ ∃r,t=anchor (k+1+r) ∧
-      state (Station.maps (stream p)) (k+1) j r=4 := by
+      state (maps p) (k+1) j r=4 := by
   by_cases l : t<period*(k+1)
   · constructor
     · intro h
@@ -104,6 +109,42 @@ theorem spatial (t : Nat) :
   apply exists_congr
   intro r
   rw [anchor,anchor,Nat.mul_add period (k+1) r,Nat.add_assoc,Nat.add_left_cancel_iff]
+
+end Restart
+end Rule30.HiddenTile.Holly.Home.Radix.Station
+
+namespace Rule30.HiddenTile.Holly.Home.Radix.Seven
+
+structure Restart (x z : Row) (k a d : Nat) (p : Script) (i j : Value) : Prop where
+  original : Ready x p 0 i
+  quiet : ∀t,¬found x t
+  changed : Ready (run z d) p (k+1) j
+  duration : a+d=period
+  bound : d≤9063
+
+namespace Restart
+variable {x z : Row} {k a d t : Nat} {p : Script} {i j : Value}
+  (g : Restart x z k a d p i j)
+include g
+
+theorem station : Station.Restart x z k a d (stream p) i j :=
+  ⟨g.original,g.quiet,g.changed,g.duration,g.bound⟩
+
+theorem after (s : Nat) :
+    splice x z k a (period*(k+1)+s)=run (run z d) s := g.station.after s
+
+theorem near (u : Nat) (l : u≤52117) :
+    splice x z k a (anchor (k+1)+u) sensor=beat (label j) u := g.station.near u l
+
+theorem early (e : t<period*(k+1)) (h : Seen (splice x z k a) t) : False := g.station.early e h
+
+theorem vertical (t : Nat) :
+    Seen (splice x z k a) t ↔ ∃r,t=anchor (k+1+r) ∧
+      state (Station.maps (stream p)) (k+1) j r=4 := g.station.vertical t
+
+theorem spatial (t : Nat) :
+    detector.fires (splice x z k a t) ↔ ∃r,t=anchor (k+1+r) ∧
+      state (Station.maps (stream p)) (k+1) j r=4 := g.station.spatial t
 
 end Restart
 end Rule30.HiddenTile.Holly.Home.Radix.Seven

@@ -401,6 +401,12 @@ import Rule30.CompassQueueFlareMillSocketRead
 import Rule30.TagRelayVetoPair
 import Rule30.CyclicScanEchoHeads
 import Rule30.CompassGrowthCounterRacePairTagShiftResult
+import Rule30.DoubleTapePentRadixOpcodeVeto
+import Rule30.CompassQueueFlareDuplexEdit
+import Rule30.CyclicScanVoteInvert
+import Rule30.TagRelayVetoEffect
+import Rule30.CompassGrowthCounterRacePairTagShiftScanIssue
+import Rule30.DoubleRelayKillPinRingNand
 -- End noncyclic research
 
 import Rule30.Cascade
