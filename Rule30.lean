@@ -1415,3 +1415,6 @@ import Rule30.ForwardLoomBraidEchoWriter
 import Rule30.ForwardLoomCycleFamily
 import Rule30.QuickStopCadenceDuplexResult
 import Rule30.CompassBellApertureSevenSoundPortRivetFreeRangePhase
+import Rule30.HiddenTileHollyFourTagLoop
+import Rule30.ForwardLoomBraidRelayLoop
+import Rule30.ForwardLoomCycleLiveAlarm

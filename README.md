@@ -47,7 +47,14 @@ Changing one bit of a generated pair can switch the entire future.
 The next challenge is to combine repeated reads at a fixed station
 with an unbounded number of independently changing records.
 
-**Can a queue actually run in a loop?** [Four Station](HIDDEN_TILE_HOLLY_FOUR_STATION.md)
+**Can a queue actually run in a loop?** Yes. [Four Tag](HIDDEN_TILE_HOLLY_FOUR_TAG.md)
+implements the bounded cyclic tag program `(110, ε, ε)`. With the
+same background, change only site 2,571. The tape `10` cycles through
+`0110 → 110 → 10` forever. A generated one drives the next append.
+The tape `00` empties after two pops. The clock at −850 first misses
+a high at tick 76,353. The tag tape has at most four bits.
+
+[Four Station](HIDDEN_TILE_HOLLY_FOUR_STATION.md)
 returns to the same physical sites every 69,537 ticks. The same
 instruction makes `0100 → 1001 → 0010 → 0100` recur forever, while
 `1100 → 1000 → 0000` loses the first high at site −850 on tick
