@@ -2297,6 +2297,13 @@ import Rule30.TrackClockRepeat
 import Rule30.TrackSingletonResult
 import Rule30.FlareTrackCoincidePairHigh
 import Rule30.ForwardLoomB75MeterTrack
+import Rule30.MovingReelMarchCacheEdit
+import Rule30.QueueVetoCarryPast
+import Rule30.CopperForteResult
+import Rule30.CopperGuardReelTime
+import Rule30.CopperGuardReelDiagnostic
+import Rule30.QueueDialGaugeResult
+import Rule30.MarchVaultAlarm
 import Rule30.ForwardLoomBobbinScaleEdit
 import Rule30.TrackBeaconPeriodic
 import Rule30.TrackChimeHalt
