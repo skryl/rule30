@@ -51,6 +51,14 @@ increments its register. Division by a prime succeeds exactly when the
 register is positive. [The divisibility proof](Rule30/DoubleRelayBobbinUniversalPrimes.lean)
 is specific to these six primes.
 
+The [inverse decoder](Rule30/DoubleRelayBobbinUniversalRecover.lean)
+recovers the complete instance from N. Repeated exact division
+[extracts](Rule30/DoubleRelayBobbinUniversalDigits.lean) P, X, Y and I.
+P has three set bits per instruction, which determines the number of
+labels. Reading triples of unary fields recovers the entire source table.
+`roundTrip` proves exact recovery, and `nextInput` repeats it on the
+number written by every live interpreter return.
+
 ## An interpreter cycle
 
 The [arithmetic table](Rule30/DoubleRelayBobbinUniversalDefs.lean)
@@ -87,7 +95,7 @@ because a halted configuration is fixed and each live return is active.
 ## Reproduce
 
 ```
-lake build Rule30.DoubleRelayBobbinUniversal
+lake build Rule30.DoubleRelayBobbinUniversalRecover Rule30.DoubleRelayBobbinUniversalLiteral
 python3 -m unittest discover -s tests -p test_double_relay_bobbin_universal.py
 python3 double_relay_bobbin_universal.py
 python3 double_relay_bobbin_universal.py --literal
@@ -106,7 +114,12 @@ of the 26 order boundaries. A loop accelerator checks the displacement
 of the two counters and every decrement guard on the repeated path.
 It reports 29,768,009,946 unit instructions to reach label 173 with
 first counter 22,235,661 and second counter zero.
+[`exampleExact`](Rule30/DoubleRelayBobbinUniversalLiteral.lean)
+proves in Lean that this is the first halt, using the
+[penultimate-instruction lemma](Rule30/DoubleRelayBobbinUniversalPrior.lean)
+to rule out earlier stops.
 The [tests](tests/test_double_relay_bobbin_universal.py) also compare
 the accelerator with raw unit execution on all 42 stages and each input
 from 0 through 49, check branch targets, and run a growing loop with
-large source counters.
+large source counters. A separate [binary replay](DOUBLE_RELAY_BOBBIN_UNIVERSAL_BINARY.md)
+checks the beginning of the eight-phase implementation.

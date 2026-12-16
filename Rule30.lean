@@ -607,6 +607,17 @@ import Rule30.DoubleRelayBobbinTrackFixed
 import Rule30.DoubleRelayBobbinTrackTiming
 import Rule30.DoubleRelayBobbinWeaveChoices
 import Rule30.DoubleRelayBobbinTrackTwinSource
+import Rule30.DoubleRelayBobbinTrackThree
+import Rule30.DoubleRelayBobbinTrackTimingPhase
+import Rule30.DoubleRelayBobbinTrackTimingSharp
+import Rule30.DoubleRelayBobbinTrackRecurs
+import Rule30.DoubleRelayBobbinTrackReportTime
+import Rule30.DoubleRelayBobbinTrackTwinLive
+import Rule30.DoubleRelayBobbinUniversalBinaryExact
+import Rule30.DoubleRelayBobbinUniversalRecover
+import Rule30.DoubleRelayBobbinDiagonalRaise
+import Rule30.DoubleRelayBobbinDiagonalTrack
+import Rule30.DoubleRelayBobbinScriptSource
 -- End noncyclic research
 
 import Rule30.Cascade
