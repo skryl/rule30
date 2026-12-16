@@ -1693,6 +1693,10 @@ import Rule30.CanalWedgeSignal
 import Rule30.QueueDialStrikeWrites
 import Rule30.CouplerTideResult
 import Rule30.CanalWedgeContact
+import Rule30.CopperLyreResult
+import Rule30.CopperGuardThreadResult
+import Rule30.MovingReelDrainResult
+import Rule30.QueueVetoWindowResult
 import Rule30.HiddenTileHollySixteenRun
 import Rule30.ForwardLoomTreadlePulse
 import Rule30.CompassQueueFlareSpoolCode
