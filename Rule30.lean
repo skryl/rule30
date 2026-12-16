@@ -1510,6 +1510,13 @@ import Rule30.CouplerReedFlip
 import Rule30.WatchHeadCanalMeterVoteNoise
 import Rule30.ForwardLoomBraidExample
 import Rule30.ForwardLoomRejoinExample
+import Rule30.FlareMountCases
+import Rule30.CopperGuardSentinelExample
+import Rule30.CopperGuardSentinelReplica
+import Rule30.MovingReelSwitch
+import Rule30.CouplerRankFuse
+import Rule30.QueueVetoTraceResult
+import Rule30.QueueDialLadderResult
 import Rule30.CompassBellApertureSevenSoundPortRivetHigh
 import Rule30.HiddenTileHollyFourPeriod
 import Rule30.WatchHeadCanalMeterThirteenTwoResult
