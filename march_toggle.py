@@ -1,22 +1,33 @@
 """Replay a periodic two-input program with a reversible conditional command."""
 
+from compass_growth_counter_race import bit
 from moving_reel_march_duo import HIDDEN, KEEP, PAIR, EMIT, FIRST, layer, prepend
 from orbits import sample
 from rule30 import Row
 
 
-def install(program, a, b, turns, delay):
-    """Build the exact part of the infinite initial row needed for the run."""
+def install(program, a, b, turns, delay, *, finite=False, full=False):
+    """Build the required cone. A full finite tape uses the fixed exterior."""
     if not program or turns < 0 or delay < 0 or a not in (0, 1) or b not in (0, 1):
         raise ValueError("supply a nonempty program, two bits and nonnegative counts")
-    width = 78+(1091+78*delay)*turns
+    if full and not finite:
+        raise ValueError("the fixed exterior requires a finite program")
+    tick = 52+(748+52*delay)*turns
+    shift = 26+(343+26*delay)*turns
+    width = shift+(32 if full else 1)*tick
     gates = [int(g, 16) for g in program]
     final = [(0x35cf344, 9, 0x20833)]+[KEEP]*4
     before = [FIRST, EMIT[12]]+[KEEP]*5+[FIRST]
-    west = bytearray()
+    if finite:
+        phase = 252+39*tick-shift
+        west = bytearray(bit(phase-1-i) for i in range(width))
+        count = turns
+    else:
+        west = bytearray()
+        count = 1+width//(362+26*delay)
     # Low bits of all four relays vanish on both diagonal steps.
     # The last nine arm bits, including bit 12, come from that ray.
-    for i in reversed(range(1+width//(362+26*delay))):
+    for i in reversed(range(count)):
         west = prepend(final, west)[9:]
         for _ in range(2):
             m = n = 0
@@ -25,8 +36,9 @@ def install(program, a, b, turns, delay):
                 west[j] = m
         west = layer(gates[i % len(gates)], delay, prepend(before, west))
     tape = prepend([KEEP]*2, west)
+    left = ''.join(str(bit(251-width-j)) for j in range(143)) if finite else '0'
     return Row("".join(map(str, tape[:width][::-1])) +
-               f"{0x94577+4096*a+2048*b:024b}"[::-1], -width)
+               f"{0x94577+4096*a+2048*b:024b}"[::-1], -width, left, '0')
 
 
 def replay(program, a, b, turns=1, delay=0, backend="auto", *, toggle=None):

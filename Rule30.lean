@@ -2439,6 +2439,13 @@ import Rule30.PentaPulseRead
 import Rule30.PentaTwinAll
 import Rule30.FlarePinVeto
 import Rule30.PentaContactDate
+import Rule30.MarchLogResult
+import Rule30.CopperGuardHarborResult
+import Rule30.CouplerArchiveResult
+import Rule30.QueueDialFlintResult
+import Rule30.CopperAltoResult
+import Rule30.QueueVetoRidgeResult
+import Rule30.MovingReelMarchPivotContact
 import Rule30.PentaContactMark
 import Rule30.TrackChimePulseResult
 import Rule30.PentaChorusDates
