@@ -2215,6 +2215,12 @@ import Rule30.ForwardLoomBobbinExactResume
 import Rule30.WatchHeadCanalTowResult
 import Rule30.ForwardLoomBobbinStripeTriple
 import Rule30.HiddenTileHollyApexResiduePeriod
+import Rule30.TrackFrontRimLoop
+import Rule30.MovingReelReflexRun
+import Rule30.CopperGuardPinChorus
+import Rule30.CopperAnthemResult
+import Rule30.QueueDialAftertoneResult
+import Rule30.QueueVetoXnorResult
 import Rule30.FlareBobbinTwoResult
 import Rule30.FlareBobbinElevenClock
 import Rule30.WatchHeadCanalTowChimeSpan
