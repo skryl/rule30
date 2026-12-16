@@ -248,3 +248,56 @@ rows for 2,497,152 consecutive ticks each, without a time skip. On the
 one-rule table with empty appendant, the empty input gives one report
 at tick 2,497,120. The input `1` stays silent throughout this first
 trial. It halts after one deletion, so a later trial must report.
+
+## Keeping the arithmetic within clock-sized words
+
+Let \(m\) denote the fixed number of rules and \(a\) the longest rule.
+For a proposal with \(N\) bits, the packer has pitch
+\(r=(4(N+1)(a+1)+4)N\). For \(N>0\) a conservative bit budget is
+
+\[
+  W(N)=4r(N+1)(m+1).
+\]
+
+There are \(N\) rows and \(N\) columns with \(r\) bits per row.
+Expanding a mask for every \(m\)-th row uses at most \(rmN+1\) bits
+before the phase shift by less than \(rm\). The packed symbols and
+lengths occupy \(rN\) bits each, the products for the prefix sums at
+most \(2rN\), and the row-by-column broadcasts at most \(r(N+1)\).
+These quantities fit the displayed budget, including a spare bit
+for carries. An empty proposal returns immediately.
+
+[Wide.atTime](Rule30/TrackPairReadBudget.lean) proves
+\(2W(N)\le\lfloor\log_2 u\rfloor\) on the original clock, with
+logarithm of zero defined as zero. Even the fixed table contributes
+to this bound. The period dominates the length of the header.
+All nonconstant powers in the calculation are binary shifts.
+
+For a shorter wait that keeps this word bound, use
+[Stretch](Rule30/TrackPairReadStretchResult.lean). For each short
+strobe \(u\), set \(x=\lfloor\log_2\lfloor u/(2304(P+1))\rfloor\rfloor\)
+and \(b=\lfloor x/4\rfloor-\lfloor x/8\rfloor\). The new date is
+
+\[
+  E(u)=3\cdot 2^{\lfloor\log_2 u\rfloor+4+W(b)}+u.
+\]
+
+The leading two bits identify a possible date. Subtract their value,
+check the exponent on the remainder, then call the short address
+function. On all invalid dates read a blank exterior site. No shift
+by the recomputed exponent is necessary for the check.
+[Stretch.space](Rule30/TrackPairReadStretchSize.lean) proves the
+word estimate, and [Stretch.unchanged](Rule30/TrackPairReadStretchData.lean)
+proves equality of the alarm decisions at the new dates. The raw
+photos need agree only through their first nonzero pair.
+
+A report occurs before \(P E(T(n)/P)\) iff the source halts within
+\(n\) cyclic tag deletions. For a fixed table the logarithm of this
+deadline is cubic in \(n+1\). The path still jumps, and the clock and
+its arithmetic remain external. The cost convention for one operation
+is the same as for the original path.
+
+```sh
+lake build Rule30.TrackPairReadStretchResult
+python -m unittest tests.test_track_pair_read_stretch -v
+```

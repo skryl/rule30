@@ -56,14 +56,25 @@ theorem noMarker (l : live p z i)
   subst v
   omega
 
-theorem process (g : wins p ((Queue.code p).row w) z i) :
-    alarm (signal p ((Queue.code p).row w)) (day p z i true) := by
+/-- Samples such as those after an additional, strictly increasing
+  time change can use the same event order proof. -/
+structure Frame (p : CTS.Program) (obs : Nat → Bool)
+    (photo : Word → Nat → Bool → Bool) : Prop where
+  marker : ∀z,obs (beginAt p z)=true
+  sample : ∀ {z i},live p z i → ∀a,obs (day p z i a)=photo z i a
+  high : ∀t,obs t=true → (∃z,t=beginAt p z) ∨
+    (∃z i a,live p z i ∧ t=day p z i a ∧ photo z i a=true)
+
+variable {obs : Nat → Bool} {photo : Word → Nat → Bool → Bool}
+
+theorem Frame.process (view : Frame p obs photo) (g : live p z i ∧ good (photo z) i) :
+    alarm obs (day p z i true) := by
   obtain ⟨l,u,v,b⟩ := g
-  refine ⟨signs _ _ _ true,(sample w l true).trans u,beginAt p z,afterStart l _,zero p z,
-    marker p w z,?_⟩
+  refine ⟨signs _ _ _ true,(view.sample l true).trans u,beginAt p z,afterStart l _,zero p z,
+    view.marker z,?_⟩
   intro t d e
-  by_cases h : signal p ((Queue.code p).row w) t=true
-  · rcases (high p w t).mp h with ⟨y,rfl⟩|⟨y,j,a,r,rfl,s⟩
+  by_cases h : obs t=true
+  · rcases view.high t h with ⟨y,rfl⟩|⟨y,j,a,r,rfl,s⟩
     · exact False.elim (noMarker l d e)
     obtain ⟨rfl,f⟩ := prior l r d e
     rcases f with f|⟨rfl,rfl⟩
@@ -72,29 +83,41 @@ theorem process (g : wins p ((Queue.code p).row w) z i) :
     contradiction
   simpa using h
 
-theorem recover (h : alarm (signal p ((Queue.code p).row w)) t) :
-    ∃z i,wins p ((Queue.code p).row w) z i ∧ t=day p z i true := by
+theorem Frame.recover (view : Frame p obs photo) (h : alarm obs t) :
+    ∃z i,(live p z i ∧ good (photo z) i) ∧ t=day p z i true := by
   obtain ⟨m,g,s,d,b,y,c⟩ := h
-  rcases (high p w t).mp g with ⟨z,rfl⟩|⟨z,i,a,l,rfl,x⟩
+  rcases view.high t g with ⟨z,rfl⟩|⟨z,i,a,l,rfl,x⟩
   · have := zero p z;omega
-  rcases (high p w s).mp y with ⟨v,rfl⟩|⟨v,j,r,_,rfl,_⟩
+  rcases view.high s y with ⟨v,rfl⟩|⟨v,j,r,_,rfl,_⟩
   · have u : day p z i a%3=if a then 2 else 1 := signs _ _ _ _
     obtain rfl : a=true := by cases a <;> simp_all
     have e : beginAt p v=beginAt p z := by
       by_cases k : beginAt p v<beginAt p z
       · have q := c _ k (afterStart l _)
-        rw [marker] at q
+        rw [view.marker] at q
         contradiction
       by_cases r : beginAt p z<beginAt p v
       · exact False.elim (noMarker l r d)
       omega
     rw [e] at c
     refine ⟨z,i,⟨l,x,?_,?_⟩,rfl⟩
-    · exact (sample w l false).symm.trans (c _ (afterStart l _) (boundsAt l).2.1)
+    · exact (view.sample l false).symm.trans (c _ (afterStart l _) (boundsAt l).2.1)
     intro j k a
     have f : live p z j := ⟨Nat.lt_trans k l.1,l.2⟩
-    exact (sample w f a).symm.trans (c _ (afterStart f _) (old l a k))
+    exact (view.sample f a).symm.trans (c _ (afterStart f _) (old l a k))
   have u : day p v j r%3=if r then 2 else 1 := signs _ _ _ _
   split at u <;> omega
+
+theorem original (p : CTS.Program) (w : Word) :
+    Frame p (signal p ((Queue.code p).row w)) (value p ((Queue.code p).row w)) :=
+  ⟨marker p w,fun l => sample w l,fun t => (high p w t).mp⟩
+
+theorem process (g : wins p ((Queue.code p).row w) z i) :
+    alarm (signal p ((Queue.code p).row w)) (day p z i true) :=
+  (original p w).process g
+
+theorem recover (h : alarm (signal p ((Queue.code p).row w)) t) :
+    ∃z i,wins p ((Queue.code p).row w) z i ∧ t=day p z i true :=
+  (original p w).recover h
 
 end Rule30.TrackPairRead.Short
