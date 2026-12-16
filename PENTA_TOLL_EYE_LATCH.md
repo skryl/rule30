@@ -1,0 +1,81 @@
+# Two successive pickups from the eastern half of one Rule 30 row
+
+A [finite experiment](penta_toll_eye_latch.py) returns a pair of bits
+to sites 5 and 4 twice. At the first return both bits have their
+original values. At the second, the control is their XOR and the data
+bit is the old control. This is a permutation of all four inputs.
+The second instruction uses the first pickup.
+
+**Scope.** The two-turn truth table is a complete cone replay, checked
+on both AVX-512 and scalar backends. The [Lean results](#what-lean-checks)
+prove the register logic, erasures and conditional path statements.
+The return values from the eastern region in this experiment are
+empirical. There is no claim that the permutation repeats indefinitely
+or that this eastern region implements [Pitch](PENTA_PITCH.md).
+
+## Initial row and readings
+
+Use the [Toll](PENTA_TOLL.md) controller with a 312-cell receiver.
+On the west load two instructions, HOLD and XOR. On the east put
+`000010110100100100000001111111` at sites 8 through 37. Continue both
+outer ends with zeros. Only the packet at sites 0 through 7 varies.
+The pair in the table is written in the order control q, data b.
+Packets are written in increasing site order.
+
+| q b | Initial packet | Launch at 10,205 | Pair at 69,537 | Launch at 79,742 | Pair at 139,074 |
+|---|---|---|---|---|---|
+| 00 | 01110010 | 0 | 00 | 0 | 00 |
+| 01 | 01011000 | 0 | 01 | 4 | 10 |
+| 10 | 01110111 | 4 | 10 | 4 | 11 |
+| 11 | 01001100 | 4 | 11 | 0 | 01 |
+
+Each launch is a packet at sites −4707 through −4700. Both pickups
+are at site 220, at ticks 69,193 and 138,730. Across all four inputs
+the first pickup gives b and the second gives q. After each pickup
+the row has 344 more ticks to reconstruct the pair. Nothing reads or
+edits the row to make these transitions happen.
+
+At each pickup look back 87 ticks and record the 312 receiver sites
+from −146 through 165 plus the rest of the pickup cone through 307.
+The 312 sites agree in all cases. Group by equal launch state.
+
+* During HOLD compare 00 with 01 and 10 with 11. At tick 69,106
+  the first differences in these windows are at 217 and 229.
+* During XOR compare 00 with 11 and 01 with 10. At tick 138,643 the
+  first differences are at 226 and 238.
+
+## What Lean checks
+
+[Registers](Rule30/PentaTollEyeLatchRegisters.lean) proves the raw
+register positions, the launch table for both commands and the
+erasure of the data distinction at **every** site west of −4699
+on equal-control HOLD launches. [Pair](Rule30/PentaTollEyeLatchPair.lean)
+does the same for equal-XOR launches with both inputs reversed.
+These results assume the appropriate loaded instruction at entry.
+
+[Trail](Rule30/PentaTollEyeLatchTrail.lean) applies when two initial
+rows agree outside the packet, the 33 shared receiver sites at 133
+through 165 agree 87 ticks before pickup, and the observed pickups
+differ. In both passes there must be a connected path of differences
+from an initial packet bit through a site in 166 through 307 to the
+pickup. Every edge is [sensitive](Rule30/PentaTollEyeLatchRoute.lean)
+to a single predecessor flip in at least one of the two contexts.
+The theorem concerns local sensitivity along the path. It does not
+assume that each intermediate flip reverses the final answer.
+
+## Replay and diagnostic edits
+
+```sh
+make orbit_fast preload_fast
+python penta_toll_eye_latch.py
+python penta_toll_eye_latch.py --edit 0
+python penta_toll_eye_latch.py --edit 1
+python -m unittest discover -s tests -p test_penta_toll_eye_latch.py -v
+```
+
+The two edited trials invert one pickup cell immediately after
+sampling it. For every input, editing the first reverses the next
+launch and the final control bit. It can also disturb the second
+pickup. Editing the second reverses the final data bit and leaves the
+control alone. The tests also check a shorter HOLD example with an
+entirely blank eastern suffix.

@@ -2654,3 +2654,9 @@ import Rule30.DrumPitchPort
 import Rule30.PentaMirrorOutside
 import Rule30.PentaTollStationCoupled
 import Rule30.TrackChimeFrostFlightGaugeFlatResult
+import Rule30.TrackPrismResult
+import Rule30.TrackChorusResult
+import Rule30.DrumPitchCarry
+import Rule30.DrumEast
+import Rule30.PentaMirrorBrakeFixed
+import Rule30.PentaTollEyeLatchPair
