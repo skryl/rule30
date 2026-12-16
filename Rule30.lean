@@ -2502,3 +2502,10 @@ import Rule30.TrackNeedleResult
 import Rule30.PentaEqualTrioLoss
 import Rule30.QuickLibrarySteerSwitchBellLatch
 import Rule30.TrackChimeFrostPinResult
+import Rule30.TrackChimeFrostStripResult
+import Rule30.QuickLibrarySteerRawGateResult
+import Rule30.TideWatchLimit
+import Rule30.TideWatchAlarm
+import Rule30.TrackPointerResult
+import Rule30.PentaSpliceBellPairs
+import Rule30.PentaSpliceBellSimulation
