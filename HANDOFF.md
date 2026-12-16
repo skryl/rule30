@@ -50,6 +50,20 @@ links the physical examples to their replays.
   require W+p ≥ 107n+82 for n rounds. The zero exterior needs exactly
   107n+93 cells. See also the [separate restriction](MOVING_LINK_WINDOW.md)
   on repair schedules averaging 51 through 56 ticks per link.
+* [Duplex](FORWARD_LOOM_BRAID_DUPLEX.md) computes two consecutive
+  updates of Rule 110 from the original input in one pass. Read one
+  raw cell at ticks 12k+2 and 12k+9 and invert each answer. The
+  [folded version](FORWARD_LOOM_BRAID_DUPLEX_FOLD.md) covers every
+  integer site. This is a ten-state computation with fixed depth.
+* [Drift Scan](COMPASS_QUEUE_FLARE_DRIFT_SCAN.md) gives the exact
+  site-2 alarm on the first empty command for arbitrarily long
+  lists of 01 pairs with at most one 11. The input geometry uses
+  the known time formula. Seek a genuine new cause of the alarm
+  after the generated 001, independent of its initial slot.
+  [Tally](COMPASS_BELL_SEVEN_SOUND_RIVET_TALLY.md) joins a generated
+  slot to two clocks on a four-input family. [Countdown](HIDDEN_TILE_HOLLY_NINE_COUNTDOWN.md)
+  gives eight dates and one perpetual trace at a stationary sensor.
+
 * [Braid Scan](FORWARD_LOOM_BRAID_SCAN.md) produces one Rule 110
   update every 15 ticks on overlapping triples. [Fold](FORWARD_LOOM_BRAID_SCAN_FOLD.md)
   serializes a whole two-sided generation. [Atlas](FORWARD_LOOM_ATLAS.md)

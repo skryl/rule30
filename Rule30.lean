@@ -1465,3 +1465,8 @@ import Rule30.ForwardLoomBraidScanFoldTail
 import Rule30.ForwardLoomAtlasInput
 import Rule30.WatchHeadCanalRetimeResult
 import Rule30.HiddenTileHollyNineExample
+import Rule30.ForwardLoomBraidDuplexProbe
+import Rule30.ForwardLoomBraidDuplexFold
+import Rule30.CompassQueueFlareDriftScanRun
+import Rule30.CompassBellApertureSevenSoundPortRivetTallySignal
+import Rule30.HiddenTileHollyNineCountdown

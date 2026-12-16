@@ -9,6 +9,10 @@ coexist on a horizontal Rule 30 row. There is no finite tick at which
 an infinite row has finished. Recovering the answer cells for another
 sweep would require new machinery.
 
+A separate [two-generation circuit](FORWARD_LOOM_BRAID_DUPLEX_FOLD.md)
+now handles the first two updates of every cell. Both designs are
+specialized to fixed depth.
+
 ## Which cells are covered?
 
 | Target | What the construction proves |

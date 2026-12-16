@@ -30,7 +30,11 @@ A **physical alarm** is a pattern of cells that Rule 30 produces
 on its own. The missing step is an alarm that reports exactly
 when a universal source program halts.
 
-**How much of Rule 110 can Rule 30 compute?** The
+**How much of Rule 110 can Rule 30 compute?** Two generations at
+every integer site. [Duplex](FORWARD_LOOM_BRAID_DUPLEX.md) reads
+the input once. [The two-sided encoding](FORWARD_LOOM_BRAID_DUPLEX_FOLD.md)
+copies raw neighborhoods in a fixed order. The circuit emits both
+answers at the same physical site seven ticks apart. The
 [direct scan](FORWARD_LOOM_BRAID_SCAN.md) emits one cell of the next
 generation every 15 ticks. The [two-sided scan](FORWARD_LOOM_BRAID_SCAN_FOLD.md)
 covers every integer position on one orbit by copying original triples
