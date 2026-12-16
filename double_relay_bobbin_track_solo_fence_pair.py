@@ -11,7 +11,7 @@ from orbits import sample
 from rule30 import Row
 
 
-def assemble(east, stages, prefix=""):
+def assemble(east, stages, prefix="", *, announce=False):
     """Pilot, retuning at the last sample, and a 2k-cell western control."""
     start = len(prefix)
     flights = []
@@ -23,7 +23,7 @@ def assemble(east, stages, prefix=""):
         prefix, _ = _pilot(prefix, east, depth, tick)
         # For the new pilot this same depth is phase zero.
         prefix, pins = _pilot(prefix[:-1], east, depth, tick)
-        prefix += control(tick, hops, pins)[:-1]
+        prefix += control(tick, hops, pins, announce=announce)[:-1]
         flights.append(Flight(tick, hops, pins))
     if not flights:
         raise ValueError("no flights")
@@ -62,8 +62,8 @@ def replay(board, flip=None, backend="auto"):
     return Trace(column, hits, tuple(launches), tuple(turns))
 
 
-@lru_cache(maxsize=2)
-def generated(word):
+@lru_cache(maxsize=4)
+def generated(word, *, announce=False):
     """Use an earlier whole-cycle copy of the rank-two launch."""
     if word not in ("1", "10"):
         raise ValueError("expected 1 or 10")
@@ -82,7 +82,7 @@ def generated(word):
     tick = 128 * (body(current) // 2 + 2 + updated[new.tap])
     if (new.tick - tick) % 256 or new.raw != int(current[0]):
         raise AssertionError("wrong short copy")
-    board = assemble(east, ((depth + 1, tick - depth),))
+    board = assemble(east, ((depth + 1, tick - depth),), announce=announce)
     upper = len(east) + depth + 1
     if board.row.data[-upper:] != updated.data[-upper:]:
         raise AssertionError("changed tap")

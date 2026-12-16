@@ -52,8 +52,8 @@ def _pilot(prefix, east, end, ticks):
     return "".join(result), (a, b)
 
 
-def control(tick, hops, pins):
-    """Control sites from ray−1 westward, using exactly tick pin pairs."""
+def control(tick, hops, pins, *, announce=False):
+    """Use tick pin pairs. With announce, reserve a low two ticks before receipt."""
     if not 2 <= hops <= tick or len(pins) != 2:
         raise ValueError("need two traces and at least two hops")
     if any(x < 0 or x.bit_length() > tick for x in pins):
@@ -69,7 +69,7 @@ def control(tick, hops, pins):
         if d >= receipt:
             target, wanted = d, 0
         elif (d - depth) % 2 == 0:
-            target, wanted = d, 1
+            target, wanted = d, int(not announce or d + 2 < receipt)
         else:
             target, wanted = tick + (d - depth - 1) // 2, 0
         bit = wanted ^ (trial >> target & 1)
