@@ -32,11 +32,25 @@ The initial tape carries the starting label and counters. The same eight
 rules run every input for that program, with no step bound, and the
 queue empties exactly on halt.
 
+Compiling the [719-label interpreter](DOUBLE_RELAY_BOBBIN_UNIVERSAL.md)
+once gives [one fixed set of eight rules](Rule30/DoubleRelayBobbinTrackFixed.lean).
+Every source program and its data now fit in the starting tape.
+There is an [exact replay of the compiled binary sweeps](DOUBLE_RELAY_BOBBIN_TRACK_SYMBOLIC.md),
+including a 547-digit count of raw commands.
+
 [Watch phase 5](https://rule30.computer/#simulator?computer=eight&run=track&k=141)
 on the example word `1011`. Change the word or the input, then advance a
 sweep or a single bit. Compiled programs use much longer words. A
 moving observer can follow them on Rule 30. The missing result is an
 alarm that works without the observer.
+
+[Why the five-phase repeat alarm cannot simply be reused](TRACK_RETRY.md)
+shows both failure modes. The old sender can stay silent forever on
+an input the new rules drain. Watching for its four cells continuously
+on the new encoding gives a hit at tick 2 even on an infinite loop.
+The [new moving reader](FORWARD_LOOM_SPUR.md) uses one Rule 30 bit
+per command and a nine-state detector. Two external integer counters
+still determine where and when to read.
 
 **[Search the structure dictionary](https://rule30.computer/#structures)** or
 [read it here](guide/structures.md). Choose a function such as moving

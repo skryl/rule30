@@ -1944,3 +1944,7 @@ import Rule30.ForwardLoomBobbinSpoolFault
 import Rule30.CollisionPolynomialSize
 import Rule30.WatchHeadCanalLandingResult
 import Rule30.FlareTrackBeatCounter
+import Rule30.TrackRetrySwap
+import Rule30.ForwardLoomSpurReceiver
+import Rule30.CollisionTreeQuadratic
+import Rule30.ForwardLoomB67ParityReach
