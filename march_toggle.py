@@ -6,10 +6,12 @@ from orbits import sample
 from rule30 import Row
 
 
-def install(program, a, b, turns, delay, *, finite=False, full=False):
+def install(program, a, b, turns, delay, *, finite=False, full=False, masks=None):
     """Build the required cone. A full finite tape uses the fixed exterior."""
     if not program or turns < 0 or delay < 0 or a not in (0, 1) or b not in (0, 1):
         raise ValueError("supply a nonempty program, two bits and nonnegative counts")
+    if masks is not None and (not finite or len(masks) != turns or set(masks) - {"0", "1"}):
+        raise ValueError("supply one binary mask per finite round")
     if full and not finite:
         raise ValueError("the fixed exterior requires a finite program")
     tick = 52+(748+52*delay)*turns
@@ -25,12 +27,14 @@ def install(program, a, b, turns, delay, *, finite=False, full=False):
     else:
         west = bytearray()
         count = 1+width//(362+26*delay)
-    # Low bits of all four relays vanish on both diagonal steps.
+    # With a mask the second diagonal read is 11 for all four inputs.
     # The last nine arm bits, including bit 12, come from that ray.
     for i in reversed(range(count)):
         west = prepend(final, west)[9:]
-        for _ in range(2):
-            m = n = 0
+        v = int(masks[i]) if masks else 0
+        before[-1] = (0x20421c0, 0x1b9, 0x1f39c3f) if v else FIRST
+        for edge in (v, 0):
+            m = n = edge
             for j, last in enumerate(west):
                 m, n = last ^ (m | n), m
                 west[j] = m

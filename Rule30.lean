@@ -2467,6 +2467,13 @@ import Rule30.MarchTapResult
 import Rule30.CopperGuardHarborTwinResult
 import Rule30.CopperBrassResult
 import Rule30.CouplerArchiveFixed
+import Rule30.MarchMaskResult
+import Rule30.CopperGuardHarborPortSingleTwin
+import Rule30.CopperOboeResult
+import Rule30.CouplerArchiveVeto
+import Rule30.QueueDialBatonResult
+import Rule30.QueueVetoSwellResult
+import Rule30.MovingReelThreadAffine
 import Rule30.TrackChimeShortCause
 import Rule30.TrackChimeShortResult
 import Rule30.TrackChimeVaneLink
