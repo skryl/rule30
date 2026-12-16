@@ -116,4 +116,15 @@ theorem path (h : Ready x) {us : List Cell} (a : u.knows (run x t))
     · rwa [z]
     exact ih e d.2 i (by omega)
 
+/-- A checked prefix path reaches the full register invariant. -/
+theorem protectedAt (h : Ready x) {us : List Cell} (a : u.knows (run x t))
+    (d : check b t u us=true) : Hold.Safe (run x (t+us.length)) b := by
+  induction us generalizing t u with
+  | nil => exact (enters h a d).1
+  | cons v vs ih =>
+    rw [check,Bool.and_eq_true] at d
+    have r := ih (advance h a d.1).2 d.2
+    rw [List.length_cons,show t+(vs.length+1)=t+1+vs.length by omega]
+    exact r
+
 end Rule30.DoubleRelay.Bobbin.Track.Heddle.Switch
