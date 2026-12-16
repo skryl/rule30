@@ -396,6 +396,11 @@ import Rule30.DoubleTapePentRadixSevenSix
 import Rule30.TagRelayHeadStreamFeedback
 import Rule30.DoubleRelayKillPinNand
 import Rule30.CyclicScanChoiceFull
+import Rule30.DoubleRelayLampExamples
+import Rule30.CompassQueueFlareMillSocketRead
+import Rule30.TagRelayVetoPair
+import Rule30.CyclicScanEchoHeads
+import Rule30.CompassGrowthCounterRacePairTagShiftResult
 -- End noncyclic research
 
 import Rule30.Cascade
