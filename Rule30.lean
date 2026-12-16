@@ -1722,3 +1722,5 @@ import Rule30.HiddenTileHollyApexEyeWrite
 import Rule30.CompassQueueFlareResendTrainResult
 import Rule30.CompassBellApertureSevenSoundPortRivetEncoreResult
 import Rule30.ForwardLoomBraidBell110LinkContacts
+import Rule30.ForwardLoomBobbinLogicResult
+import Rule30.HiddenTileHollyApexBankCascade

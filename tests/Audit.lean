@@ -70650,3 +70650,87 @@ audit_batch {
 #print axioms ForwardLoom.Braid.Bell110Dock.East.Link.writes
 #print axioms ForwardLoom.Braid.Bell110Dock.East.Link.rewrite
 }
+
+audit_batch {
+#print axioms ForwardLoom.Bobbin.Logic.loop
+#print axioms ForwardLoom.Bobbin.Logic.forever
+#print axioms ForwardLoom.Bobbin.Logic.first
+#print axioms ForwardLoom.Bobbin.Logic.exact
+#print axioms ForwardLoom.Bobbin.Logic.blocks
+#print axioms ForwardLoom.Bobbin.Logic.nand
+#print axioms ForwardLoom.Bobbin.Logic.expose
+#print axioms ForwardLoom.Bobbin.Logic.independent
+#print axioms ForwardLoom.Bobbin.Logic.norBit
+#print axioms ForwardLoom.Bobbin.Logic.before
+#print axioms ForwardLoom.Bobbin.Logic.feedback
+#print axioms ForwardLoom.Bobbin.Logic.real
+#print axioms ForwardLoom.Bobbin.Logic.row
+#print axioms ForwardLoom.Bobbin.Logic.calibrated
+#print axioms ForwardLoom.Bobbin.Logic.literal
+#print axioms ForwardLoom.Bobbin.Logic.age
+#print axioms ForwardLoom.Bobbin.Logic.write
+#print axioms ForwardLoom.Bobbin.Logic.rotate
+#print axioms ForwardLoom.Bobbin.Logic.outputs
+#print axioms ForwardLoom.Bobbin.Logic.used
+#print axioms ForwardLoom.Bobbin.Logic.live
+#print axioms ForwardLoom.Bobbin.Logic.append
+#print axioms ForwardLoom.Bobbin.Logic.size
+#print axioms ForwardLoom.Bobbin.Logic.one
+#print axioms ForwardLoom.Bobbin.Logic.storage
+#print axioms ForwardLoom.Bobbin.Logic.rolling
+#print axioms ForwardLoom.Bobbin.Logic.chain
+#print axioms ForwardLoom.Bobbin.Logic.pass
+#print axioms ForwardLoom.Bobbin.Logic.inverted
+#print axioms ForwardLoom.Bobbin.Logic.returnBits
+#print axioms ForwardLoom.Bobbin.Logic.renew
+#print axioms ForwardLoom.Bobbin.Logic.item
+#print axioms ForwardLoom.Bobbin.Logic.reread
+}
+
+audit_batch {
+#print axioms TagRelay.Apex.Bank.independent
+#print axioms TagRelay.Apex.Bank.shifts
+#print axioms TagRelay.Apex.Bank.sourceRun
+#print axioms TagRelay.Apex.Bank.round
+#print axioms TagRelay.Apex.Bank.inverse
+#print axioms TagRelay.Apex.Bank.duration
+#print axioms TagRelay.Apex.Bank.action
+#print axioms TagRelay.Apex.Bank.advance
+#print axioms TagRelay.Apex.Bank.bits
+#print axioms TagRelay.Apex.Bank.raw
+#print axioms TagRelay.Apex.Bank.read
+#print axioms TagRelay.Apex.Bank.repeats
+#print axioms TagRelay.Apex.Bank.ready
+#print axioms TagRelay.Apex.Bank.initial
+#print axioms TagRelay.Apex.Bank.installed
+#print axioms TagRelay.Apex.Bank.visit
+#print axioms TagRelay.Apex.Bank.measured
+#print axioms TagRelay.Apex.Bank.decoded
+#print axioms TagRelay.Apex.Bank.faithful
+#print axioms TagRelay.Apex.Bank.release
+#print axioms TagRelay.Apex.Bank.reread
+#print axioms TagRelay.Apex.Bank.oneCell
+#print axioms TagRelay.Apex.Bank.entry
+#print axioms TagRelay.Apex.Bank.selected
+#print axioms TagRelay.Apex.Bank.effect
+#print axioms TagRelay.Apex.Bank.live
+#print axioms TagRelay.Apex.Bank.writes
+#print axioms TagRelay.Apex.Bank.continuation
+#print axioms TagRelay.Apex.Bank.fed
+#print axioms TagRelay.Apex.Bank.nand
+#print axioms TagRelay.Apex.Bank.Gate.duration
+#print axioms TagRelay.Apex.Bank.Gate.action
+#print axioms TagRelay.Apex.Bank.Gate.reversible
+#print axioms TagRelay.Apex.Bank.Gate.components
+#print axioms TagRelay.Apex.Bank.Gate.repeats
+#print axioms TagRelay.Apex.Bank.Gate.ready
+#print axioms TagRelay.Apex.Bank.Gate.initial
+#print axioms TagRelay.Apex.Bank.Gate.installed
+#print axioms TagRelay.Apex.Bank.Gate.advance
+#print axioms TagRelay.Apex.Bank.Gate.visit
+#print axioms TagRelay.Apex.Bank.Gate.measured
+#print axioms TagRelay.Apex.Bank.Gate.feedback
+#print axioms TagRelay.Apex.Bank.Gate.orbit
+#print axioms TagRelay.Apex.Bank.Gate.cascade
+#print axioms TagRelay.Apex.Bank.Gate.sourceNand
+}
