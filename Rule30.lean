@@ -2300,3 +2300,11 @@ import Rule30.PentaPathArithmetic
 import Rule30.PentaPulseEscape
 import Rule30.TrackChimeShortRescue
 import Rule30.TrackChimeSpindleTiming
+import Rule30.PentaPostMemory
+import Rule30.PentaVeilSlot
+import Rule30.PentaMatchShared
+import Rule30.TrackChimeConeEdit
+import Rule30.TrackChimeConeResult
+import Rule30.PentaTideReceiver
+import Rule30.FlareTidepoolLate
+import Rule30.TrackChimeCrankTiming
