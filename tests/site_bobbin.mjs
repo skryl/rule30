@@ -1,4 +1,4 @@
-import {record,trackTable,trackRounds} from "../docs/track-engine.mjs";
+import {record,trackTable,trackRounds,reports,commandWindow,retryCone} from "../docs/track-engine.mjs";
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {loopLogic,examples,positions,source,example,bobbin,eight,receiver,seenAt} from "../docs/bobbin-machine.mjs";
@@ -120,4 +120,20 @@ for(const [i,[P,p,w]] of trackCases.entries()){
   assert.equal(next,p^(w.length%2));
   const bits=[...w].filter((_,k)=>k%2===p).join("");
   assert.equal(out,p?bits.replaceAll("1",P):bits);
+}
+
+for(const [w,hits] of [["00000",[170,180,190]],["00100",[]]]){
+  const f=source(record(w),trackTable("00100"));
+  assert.deepEqual(reports(f),hits);
+  for(let k=0;k<f.end;k++){
+    const probe=commandWindow(f,k);
+    assert.equal(probe.hit,hits.includes(k));
+    assert.deepEqual(probe.taps,[k-20,k-10,k].map(i=>i<0?"":f.at(i).head));
+  }
+  if(hits.length)assert.equal(f.end,200);
+  else assert.deepEqual(f.cycle,[0,192]);
+}
+for(const P of ["1","0","00100","1011","1".repeat(16)]){
+  const cone=retryCone(P);
+  assert.deepEqual(cone.map((row,i)=>row.slice(2-i,6-i).join("")),["1010","0010","0110"]);
 }

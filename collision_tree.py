@@ -68,10 +68,10 @@ class Region:
         return Term(False, self.x.literals(x) + self.y.literals(y) + str(int(self.moving)))
 
 
-def plan(table, k, label=0):
+def plan(table, k, label=0, *, known_y_zero=False):
     """Split symbolic ranges, with no access to either initial counter."""
     check(table, k, label)
-    stack = [(k, label, Stack(), Stack())]
+    stack = [(k, label, Stack(), Stack(closed=known_y_zero))]
     while stack:
         steps, pc, x, y = stack.pop()
         op, *targets = table[pc]

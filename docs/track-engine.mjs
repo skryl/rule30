@@ -31,3 +31,32 @@ export function trackRounds(P,run){
   }
   return rounds;
 }
+
+// Only inspect the raw command stream through the current head. No
+// padding at the end of a run, or on the left of the 21-slot window.
+export function commandWindow(f,k){
+  const last=Math.min(k,f.end-1),start=last-20;
+  const bits=Array.from({length:21},(_,i)=>f.read(start+i));
+  const taps=[0,10,20].map(i=>bits[i]);
+  return {last,start,bits,taps,hit:taps.every(b=>b==="1")};
+}
+
+export function reports(f){
+  const hits=[];
+  for(let k=20;k<f.end;k++){
+    if(f.read(k)==="1"&&f.read(k-10)==="1"&&f.read(k-20)==="1")hits.push(k);
+  }
+  return hits;
+}
+
+// TrackRetry.initial: sites 2…9 lie in the stationary part of the
+// initial header in its moving frame, after one tick of preparation.
+// Each 0,b,1 block of the first appendant is read low bit first.
+// The Queue store removes the initial 0, then prepends the guard.
+export function retryCone(P){
+  const digits="1"+[...trackTable(P)[0]].map(b=>"0"+b+"1").join("").slice(1);
+  const step=row=>row.slice(0,-2).map((b,i)=>b^(row[i+1]|row[i+2]));
+  const rows=[step([...digits.slice(2,12)].map(Number))];
+  while(rows.length<3)rows.push(step(rows.at(-1)));
+  return rows;
+}

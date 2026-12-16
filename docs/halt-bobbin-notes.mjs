@@ -1,9 +1,26 @@
 // Source simulation and stationary detector claims have different scopes.
-export const bobbinRevision="dd8302766635c2e3c7db3da5629b09634a3fc3c5";
+export const bobbinRevision="947eac12054eec796e6de3287df482a875abff00";
 const entry=(title,note,file,name,line,query)=>[title,note,[file,name,bobbinRevision,line],
   query&&"simulator?computer="+(/^run=(track|a2|a4|grow|collatz)/.test(query)?"eight":query.startsWith("example=")?"universal":"bobbin")+"&"+query];
 
 export const bobbinResults=[
+  ["Eight phases · recognize a halt",[
+    entry("Three high commands are enough",
+      "Watch the current head and the heads 10 and 20 commands earlier. Three ones guarantee a halt. Every halting input to the fixed interpreter produces a hit. The positions count tag commands, which have unequal durations on Rule 30.",
+      "DoubleRelayBobbinTrackThree","Fixed.signal",58,"run=track&payload=00100&bits=1000000010000000100000001000000010000000&k=170"),
+    entry("One fixed table runs every source program",
+      "Compile the interpreter once. All eight rules now stay fixed. Only the starting tape changes with the simulated program, its label and its two counters.",
+      "DoubleRelayBobbinTrackFixed","Fixed.correct",49,"example=transfer"),
+    entry("One moving Rule 30 bit per command",
+      "A nine-state detector recognizes a halt from individual bits and the command phase. The reader still updates two unbounded integers to locate these readings.",
+      "ForwardLoomSpurWalker","Walker.exact",112),
+    entry("A receiver for the supplied bits",
+      "A second Rule 30 row can latch and signal on the command stream. Its initial row requires the supplied stream. Generating that stream and delivering it on the first orbit remain open.",
+      "ForwardLoomSpurReceiver","Receiver.supplied",58),
+    entry("The old four-cell packet can appear before any halt",
+      "On the blank-tail Queue encoding of the fixed interpreter, even an unconditional increment loop displays 0110 at sites 4 through 7 by tick 2. Retry uses a different clock and a restricted five-phase program.",
+      "TrackRetry","TrackRetry.falseAlarm",74,"run=track&k=141")
+  ]],
   ["Eight phases · the two-counter compiler",[
     entry("Eight cyclic phases suffice for every two-counter program",
       "For each finite program the compiler gives eight binary appendants. On every initial label and both natural counter values, the compiled tape empties exactly when the counter program halts. No execution bound enters the compiler.",

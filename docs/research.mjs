@@ -108,9 +108,10 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"A reliable halt signal",
-    summary:"Lean verifies a compiler from every finite two-counter program to eight cyclic tag instructions. Seven stay fixed. The moving Rule 30 reader follows each compiled queue. A stationary alarm on every input to a universal table remains open.",
+    summary:"One fixed eight-phase table accepts every two-counter program and its input. Three highs ten tag commands apart signal a halt. The moving Rule 30 observer can read one cell per command. A stationary alarm for the same programs remains open.",
     needs:[
-      ["Eight phases", "Connect the compiled tape to a physical sender that distinguishes its final drain from earlier reductions. The other five-rule table, Bobbin, still has a separate open question about its expressive power."],
+      ["Command clock", "Identify the next queue command using Rule 30 cells. The current reader tracks two unbounded numbers to schedule it. Ten tag commands can take different numbers of physical ticks."],
+      ["Physical sender", "Make the three-high test drive a fixed alarm. The old five-phase packet 0110 occurs at tick 2 on every eight-phase Queue input, including infinite loops."],
       ["Queue", "Keep the sender available for arbitrarily many generated writes. Dispatch handles a finite stream carrying one bit. The compiled table needs unbounded storage."],
       ["Bell", "Select the decisive bit during the run. Pin can report any live bit at a time specified in the initial layout. A general computation has no known last tick."],
       ["Either layout", "For a universal table, prove that a fixed detector fires exactly on source halt and stays silent for every nonhalting input."],

@@ -1954,3 +1954,7 @@ import Rule30.TrackRetrySwap
 import Rule30.ForwardLoomSpurReceiver
 import Rule30.CollisionTreeQuadratic
 import Rule30.ForwardLoomB67ParityReach
+import Rule30.TrackBeaconTwo
+import Rule30.WatchHeadCanalWelcomeResult
+import Rule30.CollisionLineInterpreter
+import Rule30.FlareTrackBeatTrial

@@ -1,6 +1,6 @@
 import {bobbin,unary,encode,example,examples,letters,meanings,positions,source,receiver,seenAt,loopLogic} from "./bobbin-machine.mjs";
 import {INPUTS,GATES} from "./engine.mjs";
-import {record,decodeX,trackTable,trackRounds} from "./track-engine.mjs";
+import {record,decodeX,trackTable,trackRounds,commandWindow,reports,retryCone} from "./track-engine.mjs";
 import {icon} from "./player.mjs";
 
 const home="https://github.com/skryl/rule30/blob/main/";
@@ -48,7 +48,7 @@ function layout(alt){
       <details><summary>Why eight rules are enough</summary>
         <p>Each input bit becomes one X record. X₀ is 10000000 and X₁ is 01000000. The first sweep writes Y₀ (00100000) or Y₁ (00010000) followed by four zeros Z. At phase 5 a one writes one Y for every bit of P, then Z.</p>
         <p>Each Z shifts the instruction by half a turn. The second sweep keeps alternate groups. Start at phase 0 for even positions and phase 4 for odd positions, counting from zero. An odd length switches the starting phase for the next round. A single record starting at phase 4 drains.</p>
-        <p>A much larger P can encode every instruction of a two-counter program. The queue itself sets the spacing between selected bits, allowing a single P to carry several different operations.</p>
+        <p>A much larger P can encode every instruction of a two-counter program. Compiling one interpreter fixes all eight rules. Its initial queue holds the program and the data. A moving reader still selects the Rule 30 cells and dates.</p>
         <div class="bb-links">${proof("DOUBLE_RELAY_BOBBIN_TRACK","Eight-phase proof")}<a class="source" href="#simulator?computer=universal">Try a counter program →</a></div>
       </details>
     </section>
@@ -76,12 +76,33 @@ function layout(alt){
         <div id="bb-action"></div>
         ${transport("tag","Command")}
         <div class="bb-options bb-seek" id="bb-markers"></div>
+        <section id="bb-signal" hidden>
+          <div class="bb-head"><h3>Three-high halt test</h3><b id="bb-report"></b></div>
+          <p>Read the current head and the bits 10 and 20 commands earlier. Three ones predict a halt.</p>
+          <div id="bb-window" role="img"></div>
+          <div id="bb-dates"></div>
+          <p id="bb-fired"></p>
+          <div class="bb-options">
+            <button data-trial="00000">Halt · 00000</button>
+            <button data-trial="00100">Loop · 00100</button>
+            <button id="bb-find">Next hit →</button>
+          </div>
+          <details>
+            <summary>Does Rule 30 see the same signal?</summary>
+            <p>This window follows the tag queue. A hit guarantees eventual exhaustion for any nonempty P and any starting word here. Every halt of the compiled two-counter programs gives a hit. Short custom examples may empty without one.</p>
+            <p>Ten commands can take different numbers of Rule 30 ticks. The moving reader still supplies their dates and positions. A fixed alarm needs that timing to come from Rule 30 itself.</p>
+            <p>The old five-phase sender emits 0110 on empty returns. Try the same four sites on the standard eight-phase Rule 30 encoding. The program header alone produces 0110 by tick 2, even for an infinite loop. Here is the exact part of the grid that determines those cells.</p>
+            <div id="bb-cone" role="img" aria-label="Rule 30 sites 4–7 show 1010, 0010, and 0110 at ticks 0, 1 and 2."></div>
+            <div class="bb-links">${proof("DOUBLE_RELAY_BOBBIN_TRACK_THREE","Three-high proof")}${proof("TRACK_RETRY","Why 0110 fails")}${proof("FORWARD_LOOM_SPUR","One bit per command")}</div>
+          </details>
+        </section>
       </div>
       <div class="bb-table">
         <div class="bb-head"><h3>02 · Instruction table</h3><b id="bb-mod"></b></div>
+        <p id="bb-role" hidden></p>
         <table aria-label="Cyclic tag rule table"><thead><tr><th>Phase</th><th>On 1, append</th><th>New highs</th></tr></thead>
           <tbody id="bb-rules"></tbody></table>
-        <p>On <code>0</code> write nothing. Advance one phase after either bit. Only an empty queue stops the program.</p>
+        <p>On <code>0</code> write nothing. Advance one phase after either bit. Only an empty queue stops the program.<span id="bb-help"></span></p>
         <div class="bb-head"><h3>03 · High positions</h3><b id="bb-q"></b></div>
         <div id="bb-highs"></div>
         <div class="bb-more"><button id="bb-skip" class="plain">Next high →</button><span id="bb-count"></span></div>
@@ -126,7 +147,7 @@ function layout(alt){
     <p>These are source steps. A moving Rule 30 reader can recover the writes at externally selected times. Eight counts repeating instruction phases. The queue can grow without a fixed size limit.</p>`:
     `<p>Bobbin can evaluate any finite NAND circuit. Each input and gate writes 10000 for false or 00100 for true. An external reader can find all those answers on one Rule 30 run. Try the 77-record XOR example to see a NAND result change whether the tag queue empties.</p>
     <p>Try Loop 00 for a repeating program. It refreshes the original input slots. Reusing those slots with new independent data on every cycle remains open.</p>`}
-    <p><strong>Universality remains open.</strong> We need an unbounded simulation of a universal machine and an alarm with no missed halts or false positives on the compiled inputs.</p>
+    <p><strong>Rule 30 universality remains open.</strong> ${alt?"One fixed Track table can run every two-counter program. The missing step is a physical halt alarm on that same Rule 30 orbit.":"For Bobbin we still need general programs with no advance bound on the number of steps, plus an alarm that works on those programs."}</p>
     <div class="bb-links">${proof("FORWARD_LOOM_BOBBIN_CIRCUIT","Circuit proof")}${proof("FORWARD_LOOM_BOBBIN_CHAIN","XOR run")}${proof("FORWARD_LOOM_BOBBIN_ROTOR","125-bit active loop")}${proof("TAG_EIGHT","Eight phases")}${proof("DOUBLE_RELAY_BOBBIN_EIGHT","Expansion and Collatz")}
       <a class="source" href="#proof?route=tags">Universality checklist →</a>
     </div>
@@ -190,7 +211,40 @@ export function controls($,prefix,move,onPlay){
   },get value(){return k;}};
 }
 
+function showWindow($,f,k){
+  const {bits,taps,last,start,hit}=commandWindow(f,k);
+  const prior=f.hits.findLast(i=>i<=last);
+  const following=f.hits.find(i=>i>last);
+  const count=taps.filter(b=>b==="1").length;
+  $("#bb-report").textContent=hit?"Hit · "+num(last):count+" / 3 highs";
+  const row=$("#bb-window");
+  row.dataset.hit=hit;
+  row.innerHTML=bits.map((b,i)=>
+    `<span class="${i%10===0?"tap":""} ${b==="1"?"high":""}" title="${b?"Command "+(start+i):"Before start"}">${b||"·"}</span>`).join("");
+  row.setAttribute("aria-label",taps.map((b,i)=>b?`Command ${start+10*i} reads ${b}`:"Before start").join(". "));
+  $("#bb-dates").innerHTML=[start,start+10,last].map(i=>`<span>${i<0?"—":"#"+num(i)}</span>`).join("");
+  const seen=prior==null?"":`Hit at ${num(prior-20)}, ${num(prior-10)} and ${num(prior)}. `;
+
+  $("#bb-fired").textContent=seen+(seen?
+    f.halted?`The queue empties at command ${num(f.end)}.`:"The queue will eventually empty.":
+    f.halted&&k===f.end?"Empty. This example finishes without a hit.":
+    f.cycle&&f.hits.length===0?`No hit. The same queue and phase recur after ${num(f.cycle[1]-f.cycle[0])} commands.`:
+    "No hit yet. A dot marks a command before the start.");
+  const button=$("#bb-find");
+  button.disabled=!f.hits.length;
+  button.textContent=following!=null?"Next hit →":f.hits.length?"First hit":"No hits in replay";
+  button.dataset.bk=following??f.hits[0]??0;
+}
+
+function roles(id,math){
+  if(id==="track")return ["Write Y₀","Write Y₁","Keep 0","Keep 1","Write Y₀","Expand P","Drop 0","Drop 1"];
+  if(math)return ["Write W","Write U","Count U","Count V","No write","Write V","Count U","No write"];
+  return ["Read A","Read B","Read C","Read D","Drop A","Drop B","Drop C","Drop D"];
+}
+
+
 function displayTrack($,f,k){
+  showWindow($,f,k);
   const i=f.rounds.findLastIndex(r=>r.k<=k),r=f.rounds[i];
   const final=!r||k===r.end;
   $("#track-stage").textContent=final?"Halted":"Round "+(i+1)+(k<r.mid?" · write Y records":" · select X records");
@@ -221,11 +275,13 @@ function display($,id,f,k){
   $("#bb-add").textContent=a.append?"Append "+a.append+" ↓":"No write";
   $("#bb-next").textContent=live?"After command "+num(k):"Stopped";
   $("#bb-mod").textContent=m+" phases";
+  const ops=isEight?roles(id,math):null;
   $("#bb-rules").innerHTML=f.rules.map((r,i)=>{
     const phases=values(positions(a.q,r,m));
-    const name=math?"":id==="track"?["Y₀ Z","Y₁ Z","X₀","X₁","Y₀ Z","Y(P) Z"][i]:isEight?"ABCD"[i]:meanings[i];
+    const name=math?"":id==="track"?["Y₀ Z","Y₁ Z","X₀","X₁","Y₀ Z","Y(P) Z"][i]:isEight?i<4?letters(r):"":meanings[i];
+    const tag=ops?'<small class="bb-op">'+ops[i]+'</small>':"";
     return `<tr class="${live&&a.phase===i?"bb-now":""}">
-      <td>${i}${live&&a.phase===i?" ←":""}</td>
+      <td>${i}${live&&a.phase===i?" ←":""}${tag}</td>
       <td>${math&&r.length>=8?"P × "+r.length/8:r||"∅"}${name&&name!=="0"?` <small>${name}</small>`:""}</td>
       <td>${phases||"—"}</td></tr>`;
   }).join("");
@@ -241,7 +297,8 @@ function display($,id,f,k){
     "This "+a.head+" came from the initial word. ";
   let comment=!live?"":!head?"Skip this phase.":a.newHighs.length?
     "The next write puts "+(a.newHighs.length===1?"a high":"highs")+" in phase"+(a.newHighs.length===1?" ":"s ")+a.newHighs.join(" and ")+".":
-    a.append?"One zero shifts every later write.":"The selected entry is empty.";
+    a.append?"One zero shifts every later write.":isEight?
+      ops[a.phase]+". Consume the high, append nothing and advance the phase.":"The selected entry is empty.";
   if(live&&math&&k%8===0&&/^(10000000)+$/.test(a.data))comment="Records at this boundary · "+(a.data.length/8)+" × P";
   if(id==="track")displayTrack($,f,k);
   else if(live&&isEight&&!math&&k%8===0)comment="Letters at this boundary · "+letters(a.data);
@@ -340,6 +397,13 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
     const preset=example(id),math=id==="grow"||id==="collatz";
     const word=custom??preset[3];
     const track=id==="track";
+    $("#bb-role").hidden=!alt;
+    $("#bb-role").textContent=track?
+      "Phases 0, 1, 4 and 5 write groups. Phases 2 and 3 keep selected bits. Phases 6 and 7 drop the others.":
+      math?"A high first writes W. The next pass alternates U and V. Their phases determine how many copies of P return.":
+      "Each letter takes four commands. Phases 0–3 use the first letter of a pair. Phases 4–7 consume the second without copying it.";
+    $("#bb-help").textContent=alt?" The symbol ∅ means no write.":"";
+    $("#bb-signal").hidden=!track;
     const rules=track?trackTable(P):math?preset[5]:alt?[...table.map(encode),"","","",""]:bobbin;
     payload.value=P;
     payload.disabled=payload.parentNode.hidden=$("#bb-track").hidden=!track;
@@ -380,6 +444,11 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
       $("#bb-intent").textContent=preset[4];
       f.payload=P;
       f.rounds=trackRounds(P,f);
+      f.hits=reports(f);
+      $("#bb-cone").innerHTML=retryCone(P).map((row,t)=>
+        `<div>Tick ${t}<code>${row.map((bit,i)=>i>=2-t&&i<6-t?`<b>${bit}</b>`:`<span>${bit}</span>`).join("")}</code></div>`).join("");
+      $("#bb-signal").querySelectorAll("[data-trial]").forEach(b=>
+        b.setAttribute("aria-pressed",P==="00100"&&record(b.dataset.trial)===word));
       dates=f.rounds.slice(0,8).map((r,i)=>[r.k,"R"+(i+1)]);
       if(f.halted)dates.push([f.end,"Empty"]);
     }
@@ -409,6 +478,7 @@ export function bobbinView({main,params,share,navTo,shareButton,intro,computer})
   $(".bb").onclick=e=>{
     const b=e.target.closest("button")?.dataset;
     if(b?.example)select(b.example);
+    if(b?.trial)start("track",record(b.trial),b.trial==="00000"?170:52,null,defaults,"00100");
     if(b?.loopPair)start("loop"+b.loopPair,null,cmd.value,ticks.value);
     if(b?.bk!=null)cmd.jump(+b.bk);
     if(b?.bt!=null)ticks.jump(+b.bt);

@@ -44,6 +44,15 @@ sweep or a single bit. Compiled programs use much longer words. A
 moving observer can follow them on Rule 30. The missing result is an
 alarm that works without the observer.
 
+**[Watch the halt signal](https://rule30.computer/#simulator?computer=eight&run=track&payload=00100&bits=1000000010000000100000001000000010000000&k=170)**
+on the tag command clock. Highs at commands 150, 160 and 170
+predict exhaustion at 200. [Flip one input bit](https://rule30.computer/#simulator?computer=eight&run=track&payload=00100&bits=1000000010000000010000001000000010000000&k=52)
+to see a 192-command loop. The first two readings match and the
+third misses. [Lean proves](DOUBLE_RELAY_BOBBIN_TRACK_THREE.md) that
+three highs spaced ten commands apart detect halting on every
+compiled input. The intervals between commands in Rule 30 ticks
+vary with the data.
+
 [Why the five-phase repeat alarm cannot simply be reused](TRACK_RETRY.md)
 shows both failure modes. The old sender can stay silent forever on
 an input the new rules drain. Watching for its four cells continuously
