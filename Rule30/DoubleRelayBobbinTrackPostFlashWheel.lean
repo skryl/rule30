@@ -251,4 +251,26 @@ theorem Socket.bit (h : Socket x j k q) : x j=q := by
   rw [←z]
   cases k <;> cases q <;> decide
 
+/-- The three live contacts immediately before stage A carry q,!q,q.
+The theorem covers arbitrary material east of the incoming D bit. -/
+theorem Socket.triple (h : Socket x j .d q) :
+    Base (run x 17) (j-14) 91 ∧
+      word (run x 17) (j-14) 7=if q then 88 else 40 := by
+  have u : Keeps x (j-5-shift .d 0) (stock .d 0) (mask .d q 0) := by
+    rw [show shift .d 0=0 by decide,Int.sub_zero,show stock .d 0=angle .d by decide]
+    refine ⟨h.1,?_⟩
+    have s : word x (j-5) 8%64=low .d+32*q.toNat :=
+      (Port.shrink _ _ 8 6 (by decide)).trans h.2
+    have v : word x (j-5) 8<256 := short ..
+    have g := beginMask .d q ⟨word x (j-5) 8/64,by omega⟩
+    dsimp only at g
+    rwa [show low .d+32*q.toNat+64*(word x (j-5) 8/64)=word x (j-5) 8 by omega] at g
+  have r := resume (u:=0) (j:=j) (k:=.d) (q:=q) u 17 (by decide)
+  rw [Nat.zero_add,show shift .d 17=9 by decide,show j-5-9=j-14 by omega] at r
+  refine ⟨r.1.phase (by decide),?_⟩
+  rw [←Port.shrink _ _ 8 7 (by decide)]
+  have e : (mask .d q 17).all (fun w => decide (w%128=if q then 88 else 40))=true :=
+    by cases q <;> decide +kernel
+  exact of_decide_eq_true (List.all_eq_true.mp e _ r.2)
+
 end Rule30.DoubleRelay.Bobbin.Track.Post.Flash.Wheel
