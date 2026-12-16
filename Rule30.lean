@@ -881,6 +881,11 @@ import Rule30.DoubleRelayBobbinTrackPostFlashBankParity
 import Rule30.DoubleRelayBobbinTrackPostFlashBankSlots
 import Rule30.DoubleRelayBobbinTrackHeddlePaceTagShift
 import Rule30.DoubleRelayBobbinTrackHeddleTrioIntakeEdit
+import Rule30.DoubleRelayBobbinTrackPulseCount
+import Rule30.DoubleRelayBobbinTrackHeddleForkCommand
+import Rule30.DoubleRelayBobbinTrackSoloFenceReefDuoSender
+import Rule30.PentaDelayLink
+import Rule30.DoubleRelayBobbinTrackHeddleHarvestResult
 -- End noncyclic research
 
 import Rule30.Cascade

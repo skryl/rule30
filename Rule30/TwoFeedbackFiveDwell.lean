@@ -230,4 +230,13 @@ theorem rotations (n : Nat) :
     rw [List.replicate_succ]
     exact one ih
 
+/-- The synchronizing tail also allows a fixed, finite termination field. -/
+theorem tailFrom {y : Row} (w : List Bool) (h : Tail y 0) :
+    Tail (load w y) (3*w.length) := by
+  induction w with
+  | nil => exact h
+  | cons b w ih =>
+    rw [List.length_cons,Nat.mul_succ]
+    exact slot_tail (b:=b) ih (fun _ _ => rfl)
+
 end Rule30.Two.Feedback.Five.Dwell
