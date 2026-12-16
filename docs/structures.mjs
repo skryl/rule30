@@ -164,7 +164,6 @@ function layout(intro,shareButton){
   </section>`;
 }
 
-const studyName=id=>id.split("_").map(s=>/^(NAND|NOR|XOR|CTS|DFA|FIFO)$/.test(s)?s:s[0]+s.slice(1).toLowerCase()).join(" ");
 function references(root,list,label,render){
   const summary=root.querySelector("summary"),out=root.querySelector("div");
   summary.textContent=list.length.toLocaleString("en-US")+" "+label;
@@ -292,7 +291,7 @@ export function structureBrowser({main,model,params,share,intro,shareButton}){
     const row=({name,url,label})=>`<div><a href="${asText(url)}">${asText(name)} →</a><span>${asText(label)}</span></div>`;
     const matches=circuits.filter(({name,label,extra,url})=>includes(normalize([name,label,extra,url].join(" ")),keys));
     const articles=studies.filter(([name,title])=>includes(normalize(name+" "+title),keys));
-    const cite=([file,title,url])=>`<div><a href="${source(file)}" target="_blank" rel="noopener">${asText(studyName(file))} ↗</a><span>${asText(title)}</span>
+    const cite=([file,title,url])=>`<div><a href="${source(file)}" target="_blank" rel="noopener">${asText(title)} ↗</a>
       ${url?`<a class="study-run" href="${asText(url)}">Run example →</a>`:""}</div>`;
     const a=get("#structure-circuits"),b=get("#structure-studies");
     if(!active&&keys.length){a.open=matches.length>0;b.open=!a.open&&articles.length>0;}

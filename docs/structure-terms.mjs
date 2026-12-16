@@ -12,13 +12,16 @@ export const topics={
 };
 export const terms=[];
 let topic="signals";
-function entry(name,scene,tick,sites,meaning,watch,file,aliases="",back=32){
-  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
+// Retain the original URL and search aliases when a term gets a clearer label.
+function entry(label,scene,tick,sites,meaning,watch,file,aliases="",back=32){
+  const [key,name]=Array.isArray(label)?label:[label,label];
+  if(key!==name)aliases+=" "+key;
+  const id=key.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
   terms.push({id,topic,name,meaning,watch,file,aliases,scene,tick,sites,back});
 }
 
 entry("Station","qreturn",1297,[82,83],
-  "A fixed place where a signal can arrive. In Canal, neighboring stations are 41 cells apart.",
+  "A fixed place where a signal can arrive. Here, neighboring stations are 41 cells apart.",
   "Watch sites 82 and 83. Their first 01 marks arrival at station 2. The cells change while the address stays put.",strip,"waypoint fixed location");
 entry("Relay","qreturn",1297,span(83,16),
   "A transfer in which one station recreates a signal sent from another.",
@@ -26,7 +29,7 @@ entry("Relay","qreturn",1297,span(83,16),
 entry("Packet","qreturn",1168,span(124,16),
   "A group of cells that carries information together. This one triggers a return to the left.",
   "Read 1101101101010000 just east of site 123. With the right strip behind it, these 16 bits suffice for delivery.",strip,"0xadb pulse return signal");
-entry("Canal","qcanal",1529,[0,1],
+entry(["Canal","Periodic relay channel"],"qcanal",1529,[0,1],
   "The 533-cell repeating medium that carries a particular alarm to the west. Its clock repeats every 13 ticks.",
   "The sending station is 123. Three hops bring the first 01 to the pair at 0 and 1.","WATCH_HEAD_CANAL","wall station clock strip");
 entry("Clock strip","qreturn:BUILD",128,span(5766,16),
@@ -41,8 +44,8 @@ entry("Receiver","qreturn",1556,[-3,-2,-1,0],
 entry("Wake","qreturn",1426,span(83,16),
   "The cells left behind by a passing signal. Their later state matters if the same path must carry another packet.",
   "Start with the packet at sites 83–98. These cells keep changing while a copy reaches 42–57.",strip,"trail residue regeneration",129);
-entry("Rondo","qreturn",1192,[112,88,89,90],
-  "An experiment where the four-bit marker reappears inside a Canal relay, followed by a local one-symbol queue.",
+entry(["Rondo","Relayed queue marker"],"qreturn",1192,[112,88,89,90],
+  "An experiment where the four-bit marker reappears inside a periodic relay, followed by a local one-symbol queue.",
   "Read offsets 30, 6, 7 and 8 from station 82. They give 0110 just 24 ticks after the sender fires.","TEMPO_FIELD_CARRY_RONDO","regeneration marker local pop",24);
 entry("Data wire","wire",96,span(26,9),
   "A channel that preserves the order and value of input bits while moving them past a reader.",
@@ -59,17 +62,17 @@ entry("Port","qflag",1161,[4,5,6,7,8],
 entry("Pulse","qcanal",1142,[123,124],
   "A short event that can trigger a change elsewhere. On this strip the first 01 marks the front of a packet.",
   "Read the pair at the sender before following the same event to the three stations to its left.","WATCH_HEAD_CANAL","front signal");
-entry("Shuttle","shuttle",324,[1],
+entry(["Shuttle","Round-trip write"],"shuttle",324,[1],
   "A write and return path that brings a bit back to the same physical site.",
   "Site 1 receives a write at 302 and is read again at 324. Open the full program to see the later gate.","QUAD_SHUTTLE","reread return");
 entry("Copy","glider",393,[135,136],
   "A transfer that makes a second physical reading of a bit available.",
   "A write at site 136 on tick 392 is copied to site 135 on tick 393. Watch the two neighboring cells.","QUAD_GLIDER","fanout glider");
-entry("Canal link","qreturn:1/0",65,[0,41],
+entry(["Canal link","Relay link"],"qreturn:1/0",65,[0,41],
   "The interval between two adjacent stations. The clock on the west leads the other by one tick.",
   "Two uninterrupted columns through tick 65 force all 40 interior sites from tick 12 in this phase. They leave no independent bit there.",
   "WATCH_HEAD_CANAL_BETWEEN","synchronized clocks station strip rigidity",65);
-entry("Tripwire","tripwire",704,[63],
+entry(["Tripwire","Relay trigger"],"tripwire",704,[63],
   "A moving computation changes a relay that controls a stationary queue.",
   "The word 100 produced at tick 154 makes site 63 high. In a copy, change the delivery to delay the alarm by four laps. Both runs signal.",
   "QUICK_STOP_TRIPWIRE","moving sender waiting stationary signal");
@@ -148,24 +151,24 @@ entry("Lock","qflag:0100",1169,[0],
   "This diagnostic changes a written one at tick 170. The receiver enters a quiet set. At 1169 its expected high is still present.","WATCH_HEAD_CANAL_CHIME","silent safe absorbing");
 entry("Clock break","loopback:10",43,[3],
   "The first disagreement between an oscillator and its expected sequence.",
-  "Site 3 gains an extra high. The last five bits read 11101. Other clocks, including Canal, signal with a missing high.",fifo,"alarm missing high extra high failure",43);
+  "Site 3 gains an extra high. The last five bits read 11101. Some other clocks signal with a missing high.",fifo,"alarm missing high extra high failure",43);
 entry("Clocked return","qreturn",1555,[0,1],
   "A transfer whose arrival is aligned with the receiving clock.",
   "Each 129-tick hop takes one tick less than ten full periods. The one-tick lead of the next station compensates.",strip,"phase match align synchronization");
 entry("Missing high","holly",210058,[-850],
   "A tick when an oscillator should produce one and produces zero instead.",
-  "In Holly, 101 empties. Compare 111 at the same tick to restore the high. The full vertical word identifies the event without knowing the time.",
+  "Input 101 empties the queue. Compare 111 at the same tick to restore the high. The full vertical word identifies the event without knowing the time.",
   "HIDDEN_TILE_HOLLY_SWITCH","clock break extra low empty tape heartbeat");
 entry("Thirteen-tick comparison","repetition:110",389,[0],
   "A single column suffices to detect the message. Compare every reading with one 13 ticks earlier.",
   "This cell was high at tick 376. It is low now. The first mismatch is the same even with one bad input copy.",
   "WATCH_HEAD_CANAL_REPETITION","heartbeat oscillator mismatch corrected signal noise error clock",39);
 
-entry("Cadence","cadence",30,[3,30],
+entry(["Cadence","Head selection clock"],"cadence",30,[3,30],
   "One stationary oscillator whose phase identifies which of two nearby head sites is active.",
   "A high at site 3 selects site 30. Here the head is high too. A 27-tick wait has ended and the next wait is 17 ticks.",
   "QUICK_STOP_CADENCE","synchronized read timing 27 17 head alternation clock");
-entry("Meter clock","meter:101",125,[-26],
+entry(["Meter clock","Queue clock"],"meter:101",125,[-26],
   "The stationary oscillator beside a two-symbol queue. It normally repeats every 13 ticks.",
   "Look for the first two consecutive lows. On this coded send a high is missing 28 ticks after the receiver empties.",
   "WATCH_HEAD_CANAL_METER","double low clock heartbeat 26 alarm");
@@ -180,7 +183,7 @@ entry("Tag clock","fourtag:00",76353,[-850],
   "Compare 00 and 10. The first two pops empty the tape only on 00. The two starting rows differ at one site.",
   "HIDDEN_TILE_HOLLY_FOUR_TAG",
   "four tag heartbeat");
-entry("Rivet comparison","rivet",644,[1,3],
+entry(["Rivet comparison","Periodic input comparison"],"rivet",644,[1,3],
   "Two evolving input cells checked every 26 ticks by a fixed western clock.",
   "After 24 successful tests this pair is 00. Five ticks later the clock loses a high.",
   "COMPASS_BELL_SEVEN_SOUND_RIVET_FREE",
@@ -223,7 +226,7 @@ entry("Storage slot","loopback",22,[18,21,22,23],
   "A place for one logical item. A slot can use separate cells to say whether it is occupied and what it contains.",
   "The first two highlighted cells say there are two items. The next two encode 11 with the second bit inverted.",fifo,"validity flag occupancy capacity");
 entry("Record","reel",442,[-26,0],
-  "A group of fields that travel together. Reel uses a validity flag and a payload bit.",
+  "A group of fields that travel together. This queue uses a validity flag and a payload bit.",
   "Flag 1 and payload 0 encode a real zero. A low flag would give a control record instead.",tape,"frame slot");
 entry("Tape","reel",884,[-26,0],
   "An ordered sequence of symbols, represented here by successive sections of a repeating strip.",
@@ -235,26 +238,26 @@ entry("Writeback","writeback",33,[106,107],
   "Storing a computed value where it can be read by the next part of the circuit.",
   "A write at tick 22 is followed by a two-cell read at tick 33. The program uses that read in another test.","guide/storage","rewrite");
 entry("Clock tile","reel",442,[-26,0],
-  "One of two compatible 26-cell patterns in Reel. A single distinguishing cell selects which label it carries.",
+  "One of two compatible 26-cell patterns in a fixed-head queue. A single distinguishing cell selects which label it carries.",
   "The marked sites are 26 cells apart. Each is the end of a tile, one carrying a flag and the other a bit.",tape,"HiddenTile hidden tile 26");
-entry("Holly","holly",156,[4,6,7],
+entry(["Holly","Three-bit register"],"holly",156,[4,6,7],
   "A stationary register with eight possible states. It can apply any function of its three bits and return to the same sites.",
   "Here three input switches load tape 101 as code 001. The next read at the same address is 69,537 ticks later.",
   "HIDDEN_TILE_HOLLY_HOME","three bit register arbitrary functions truth table");
-entry("Ivy","wheel",0,[16860,16863],
-  "A stationary two-bit register. Wheel uses its four packet states to carry a head and a waiting item.",
+entry(["Ivy","Two-bit register"],"wheel",0,[16860,16863],
+  "A stationary two-bit register. A two-slot queue uses the register’s four packet states to carry a head and a waiting item.",
   "The first packet reads 10. The following map preserves the waiting zero and introduces a new zero.",
   "HIDDEN_TILE_IVY_FIFO","two bit register stationary storage");
-entry("Wheel","wheel",206750,[16860,16863],
+entry(["Wheel","Two-slot queue"],"wheel",206750,[16860,16863],
   "A two-slot queue that repeatedly opens the same physical port for fresh data.",
   "The two bits now read 00. Compare a copy with the first arrival inverted. The waiting item stays in front and only the second bit changes.",
   "FORWARD_LOOM_WHEEL","queue stationary head repeated write xor admission");
 entry("Admission pin","wheel",206739,[16863,16868],
-  "A cell that supplies the next queue item. Wheel uses an inverted bit and keeps the waiting item separate.",
+  "A cell that supplies the next queue item. This queue uses an inverted bit and keeps the waiting item separate.",
   "The waiting zero is at 16,863. The high at 16,868 supplies another zero. Eleven ticks later the two-bit packet is back.",
   "FORWARD_LOOM_WHEEL_RUN","inverted pin active low write input");
-entry("Child","wheel:10/1",429575,[1733],
-  "A later read of the bit from a writer. This one reads the bit admitted two turns earlier in Wheel.",
+entry(["Child","Reread bit"],"wheel:10/1",429575,[1733],
+  "A later read of the bit from a writer. This one reads the bit admitted two turns earlier in a two-slot queue.",
   "An inverted first arrival changes this read to 1. The middle read stayed 0. Switch back to the ordinary input 10 to compare.",
   "FORWARD_LOOM_WHEEL_RUN","reread copy memory child newly written");
 entry("Two pending pairs","pairfeed",88,[36,34],
@@ -302,7 +305,7 @@ topic="queue";
 entry("Queue","loopback",22,[22,23],
   "First-in, first-out storage. A read removes a symbol from the front, and a write adds symbols at the back.",
   "At tick 11 the queue consumes 1 and appends 11. At tick 22 the new pair is present at the same two sites.",fifo,"FIFO cyclic tag");
-entry("Triplet","triplet",22,[23,22,19],
+entry(["Triplet","Three-slot queue"],"triplet",22,[23,22,19],
   "Three fixed slots put an older item in front of a newly written pair. The head is always at site 23.",
   "On 010 the tape becomes 10 at tick 11. Now the slots read 001. The last original zero precedes the new 01.",
   "QUICK_STOP_TRIPLET","stationary queue fixed head fifo write behind a third bit",22);
@@ -311,7 +314,7 @@ entry("Write gate","triplet:011",11,[23,11,24],
   "The probes read 110. Open the simulator and flip site 24 in a copy. The tape at 11 stays the same and the alarm arrives 22 ticks earlier.",
   "QUICK_STOP_TRIPLET","triplet control pin append inhibit",11);
 entry("Length flag","triplet",22,[12,14,21],
-  "A signal that says which slots contain items. On a live Triplet tape, three lows here mean all three slots are occupied.",
+  "A signal that says which slots contain items. In this three-slot queue, three lows here mean all three slots are occupied.",
   "The probes read 000 at tick 22. Keeping the two low flags at 12 and 14 for arbitrarily many commands is impossible in this layout.",
   "QUICK_STOP_TRIPLET_LIMIT","third slot occupancy vacancy presence",22);
 entry("Flag limit","triplet:LIMIT",66,[12,14],
@@ -321,7 +324,7 @@ entry("Flag limit","triplet:LIMIT",66,[12,14],
 entry("Loopback","loopback",33,[18,21,22,23,24],
   "A two-slot queue with a fixed head, a real rewrite cycle and a local empty signal.",
   "Input 01 settles into 1 → 11 → 1. Try 10 in the player to empty it and break the clock.",fifo,"stationary head queue feedback");
-entry("Reel","reel",442,[0,442],
+entry(["Reel","Fixed-head queue"],"reel",442,[0,442],
   "A fixed-head queue of preloaded records. It accepts any finite input and shifts it past a series of read stations.",
   "At tick 442 the first head reads the second letter, 0. The second head rereads the first letter, 1. Appending a new item requires a different mechanism.",tape,"stationary FIFO clock strip");
 entry("Head","loopback",11,[22],
@@ -360,36 +363,36 @@ entry("Singleton","qreturn",1285,span(83,7),
 entry("Marked command","qneedle",118,[155],
   "A chosen program slot reading a one. A mark can trigger a signal even when the program continues.",
   "The earlier read missed. The generated one reaches the selected slot at tick 118.","WATCH_HEAD_CANAL_NEEDLE","target mark trigger");
-entry("Chime","qflag",170,[201,200,198,195],
-  "The 41-cell Canal sender whose first instruction writes a four-bit signal into its queue.",
+entry(["Chime","Four-bit signal sender"],"qflag",170,[201,200,198,195],
+  "A 41-cell sender whose first instruction writes a four-bit signal into its queue.",
   "This is the genuine write. Try replacing any of the four bits at 170 to see why each matters to the later clock break.",flag,"Queue Sentry 0110");
-entry("Needle","qneedle",82,[124],
+entry(["Needle","First marked bit"],"qneedle",82,[124],
   "A clock that responds to the first marked one in a small queue, even after a failed visit.",
   "On input 10, a zero at the head misses the mark here. The queue returns to that slot with a one at tick 118.","WATCH_HEAD_CANAL_NEEDLE","stationary oscillator");
-entry("Siren","siren",79873,[79848],
+entry(["Siren","Persistent halt marker"],"siren",79873,[79848],
   "A compiler that reserves 0110 for a marked event. Once generated, every later logical tape contains adjacent ones.",
   "This example samples one encoded bit of a prepared word. Its address comes from a reader. The reserved word lives on the logical tape.","COMPASS_SIREN","delimiter flag output");
-entry("Bell","bell",65,[74],
+entry(["Bell","Marked-command gate"],"bell",65,[74],
   "A one-tick gate for a marked command. Its output is meaningful when sampled at genuine instruction starts.",
   "This early high occurs between commands. The same value also occurs at the real mark. The external reader distinguishes them.","COMPASS_BELL","false positive mark");
-entry("Queue Sentry","qcanal",196,[371],
+entry(["Queue Sentry","Queue output detector"],"qcanal",196,[371],
   "A family of experiments that connect a generated queue bit to a stationary detector.",
-  "This is the Canal variant. The generated low at 371 matters to the first 01 that will appear at sites 0 and 1.","WATCH_HEAD_CANAL","watch head sentry");
+  "The generated low at 371 matters to the first 01 that will appear at sites 0 and 1.","WATCH_HEAD_CANAL","watch head sentry");
 entry("Generated symbol","qduo",66,[93],
   "A letter written during the run, which a later instruction can consume.",
   "This program starts with a one. The zero now at site 93 was written by the program and is consumed by the next command.","COMPASS_BELL_SEVEN_SOUND_DUO","runtime write append");
 entry("Draining queue","reel",2210,[-26,0],
-  "The process of consuming a queue until it is empty. Reel implements the one-entry table whose only appendant is empty.",
+  "The process of consuming a queue until it is empty. Here the only rule appends nothing.",
   "The 34-cell end record now appears. This example drains preloaded data.",tape,"dequeue exhaust");
-entry("Forge","forge",281,[-1424,-1418],
+entry(["Forge","Pair transmitter"],"forge",281,[-1424,-1418],
   "A sender with one or two read positions that writes a train of pairs. The receiver also uses at most two positions.",
   "Record 1 writes 01 here. The pair will reach sites −64 and −58 on tick 1641. Its one then causes an 11 write.",
   "FORWARD_LOOM_FORGE","stationary head cycling bounded position generated bit packet");
-entry("Forge Drive","forge:010100",1971,span(64,9),
+entry(["Forge Drive","Pair feedback"],"forge:010100",1971,span(64,9),
   "A generated pair selects a new output on the same orbit. On this input the ordinary 01 write repeats at later stations.",
   "The nine-site validity word reads 111010101. Later passes move farther east. This does not show unlimited feedback at the first station.",
   "FORWARD_LOOM_FORGE_DRIVE","repeated sweep record validity tag",51);
-entry("Beat","tripwire",154,[224,220,219],
+entry(["Beat","Two-stage queue write"],"tripwire",154,[224,220,219],
   "A moving cyclic tag program that appends 1 and then uses that generated item to write 100.",
   "Read the new word in the given site order. It travels toward the relay of the other queue on this same orbit.",
   "QUICK_STOP_TRIPWIRE","moving queue tripwire write");
@@ -397,7 +400,7 @@ entry("Second generation","forge",1699,[-1,0],
   "A later write caused by an item that the computation itself appended.",
   "The first pass on 01010 writes only 01 pairs. Now a generated one causes 11. That marked write leaves the tape live.",
   "FORWARD_LOOM_FORGE","marked command generated symbol",58);
-entry("Pair Feed","pairfeed",44,[30,34],
+entry(["Pair Feed","Independent pair writes"],"pairfeed",44,[30,34],
   "Two switches select two separate writes. The rule table alternates between ε and 01.",
   "The first pair is now present. At 88 both generated pairs are waiting. After 110 they pass through the head in order.",
   "QUICK_STOP_PAIR_FEED","Tandem queue enqueue append independently writable bits FIFO");
@@ -410,7 +413,7 @@ entry("Recurring pair","cadence:0100",91,[3,31],
   "An appended 01 that returns to the head. On the next high contact the one generates its replacement.",
   "Site 31 reads the first generated zero. Try 0101 to keep two such pairs in circulation indefinitely.",
   "QUICK_STOP_CADENCE_INPUTS","cycle reread fresh generation bounded memory");
-entry("Thirteen","thirteen",2860,[0,1],
+entry(["Thirteen","13-tick queue"],"thirteen",2860,[0,1],
   "A stationary two-command queue whose lap lasts exactly 13 ticks.",
   "This 01 means write 10. A high at site 1 alone works with the right western clock. The next head is a generated zero.",
   "WATCH_HEAD_CANAL_METER_THIRTEEN","single bit queue stop contact station command");
@@ -612,7 +615,7 @@ entry("Vertical alarm","holly",227811,[-850],
   "One fixed word of successive readings down the same column. A match needs no command number or clock phase.",
   "This sample finishes the first 18,080-bit match on input 101. The preview shows its last 33 ticks. The simulator tests every complete window.",
   "HIDDEN_TILE_HOLLY_SIX","time pattern local detector phase free halt empty");
-entry("Holly gate","holly",210057,[-851,-850,-849],
+entry(["Holly gate","Missing-pulse gate"],"holly",210057,[-851,-850,-849],
   "Three adjacent cells that determine whether the next high is missing at site −850.",
   "Read 101. The two high neighbors cancel at the next tick. In the live run these cells read 100 and the high arrives.",
   "HIDDEN_TILE_HOLLY_SWITCH","clock break physical empty control");
@@ -625,7 +628,7 @@ entry("Failed correction","vote:1/HHH/110",206051,[1188],
   "Two consecutive write faults can defeat a code designed to tolerate one in any three.",
   "The program should hold a one. The third output goes low after both earlier writes were damaged.",
   "HIDDEN_TILE_HOLLY_VOTE","two errors noise protection limit");
-entry("Cadence alarm","cadence:0000",120,[3],
+entry(["Cadence alarm","Phase clock alarm"],"cadence:0000",120,[3],
   "Five consecutive readings at one site announce an empty tag tape.",
   "Watch 11101 end on tick 120. Flipping one head reading in the diagnostic run 0000/X keeps the clock periodic forever.",
   "QUICK_STOP_CADENCE_INPUTS","detector silence branch heartbeat oscillator");
@@ -634,8 +637,8 @@ entry("Marked issue","recall85:1/0000111",1858,[3,4],
   "The resumed writer issues 11 on the first occupied group of this suffix. A double low at site 0 completes on the next tick. The tape can still contain data.",
   "FORWARD_LOOM_REJOIN","alarm mark 11 read instruction distinction");
 
-entry("Rivet alarm","rivet",649,[-3,-2,0],
-  "Three simultaneous lows at fixed sites announce the first failed test on a Rivet receiver.",
+entry(["Rivet alarm","Failed comparison alarm"],"rivet",649,[-3,-2,0],
+  "Three simultaneous lows at fixed sites announce the first failed test in a clock that checks two cells.",
   "The fourth cell at −1 can be either color. Compare the two inputs that differ only at 165.",
   "COMPASS_BELL_SEVEN_SOUND_RIVET_FREE",
   "Bell oscillator low detector");
@@ -725,14 +728,14 @@ entry("Regenerated flag","flaglink",20134,span(9,4),
 entry("Repeated empty signal","repeater",172018,span(4,4),
   "Four physical cells signal an empty tape at every return, including returns when nobody listens.",
   "The same 0110 appeared at 86,009 with the receiver closed. This time the receiver opens. Check for a lost high in the circuit.","FORWARD_LOOM_RETRY","Bobbin retry open gate missed 0110");
-entry("Dyad","dyad",7515,span(749,15),
+entry(["Dyad","Two-record detector"],"dyad",7515,span(749,15),
   "One fixed row window can report a high for either of two regenerated records.",
   "Look for the same fifteen bits that appeared at 966. Both new records are high on input 00. Neither is high on 11.","WATCH_HEAD_CANAL_DYAD","two bits regenerated alarm NAND");
 topic="memory";
 entry("Four input pins","bitqueue",0,[1954,1955,1958,1961],
   "Four initial sites can be set independently without changing any other cell in the infinite row.",
   "0110 comes back as four literal bits at tick 5,377. The same four input sites also feed the NAND program.","HIDDEN_TILE_HOLLY_APEX_SOCKET","Bobbin register load socket");
-entry("Bobbin record","bitqueue",40761,[-518,-458,-361,-365,-532],
+entry(["Bobbin record","Five-bit Boolean record"],"bitqueue",40761,[-518,-458,-361,-365,-532],
   "One Boolean value encoded as a five-symbol block in a cyclic tag system. X is 01000 and Y is 00100.",
   "Read the four records in queue order and then the complement of the new head. One five-pop turn changed 0110 to 1101.","HIDDEN_TILE_HOLLY_APEX_BANK","XY FIFO complement rotate write");
 topic="logic";

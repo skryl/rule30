@@ -1,4 +1,4 @@
-// Two physical Queue readers on the same orbit. The second input is
+// Two physical queue readers on the same orbit. The second input is
 // recovered from the simulated comparison band, never assigned here.
 import {spruceRow} from "./halt-transfer-input.mjs";
 import {packedOrbit} from "./weighted-engine.mjs";
@@ -30,26 +30,26 @@ export function spruce(p){
     events.push(point(sim,tick,site,n,indices,id,label,info+note,role));
   };
   at(0,66,1,"In","Only site 66 depends on the input",
-    "The first Queue starts with 0"+b+". It removes zero. Its next command reads the bit highlighted here. The second Queue has no separately entered tape.","Input bit");
+    "The first queue starts with 0"+b+". It removes zero. Its next command reads the bit highlighted here. The second queue has no separately entered tape.","Input bit");
   at(6,72,1,"A","First writer reads "+b,
     b?"This phase appends a one. The generated symbol has to reach the marked phase before the result can travel west.":
-      "No symbol is appended. A zero result will still reach the second Queue.","Writer A");
+      "No symbol is appended. A zero result will still reach the second queue.","Writer A");
   if(!b||p.flip&&pick===0){
     at(54,113,1,"Stop","First tape exhausted",
-      "The first Queue has no generated head. The intervening cells keep evolving. The next checkpoint reads the result.","Moving band");
+      "The first queue has no generated head. The intervening cells keep evolving. The next checkpoint reads the result.","Moving band");
   }else{
     at(790,849,1,"A′","A generated one is encoded low",
-      "The first Queue has reached its marked command. At this particular contact a physical zero represents a logical one.","Generated A");
+      "The first queue has reached its marked command. At this particular contact a physical zero represents a logical one.","Generated A");
   }
   at(4323,1,1,"Hold","The result returns to site 1",
-    "The first Queue has supplied "+second+". This is the ordinary value on the row. The following 1,834 ticks turn that bit into a second Queue input.","Register");
+    "The first queue has supplied "+second+". This is the ordinary value on the row. The following 1,834 ticks turn that bit into a second queue input.","Register");
   at(6157,-1157,12,"B","Second writer reads "+second,
     "The complete twelve-cell band encodes the singleton tape "+second+". The same second program runs for either value. Highlighted site −1149 is its writer.","Writer B",[8]);
   at(6158,-1144,1,"Rule","The second table says append one",
     "The same rule bit appears on both branches. The preceding writer selects whether to use it.","Program B");
   if(!second){
     check(sim.read(6163,-1151,12)==="111010100011");
-    at(6163,-1151,12,"∅","The second Queue is empty",
+    at(6163,-1151,12,"∅","The second queue is empty",
       "A zero left no child. The shorter twelve-cell band is the raw empty launch, six ticks after the writer.","Empty band");
   }
   const marked=hits.length>0;
@@ -60,6 +60,6 @@ export function spruce(p){
   at(end,-1066,19,"End",marked?"One match in the replay":"No match in the replay",
     "Every tick through 9,850 was scanned at the same nineteen sites. The two-stage connection still needs a way to feed the next input indefinitely.","Fixed band");
   return lesson(sim,p,events,edit,"A generated bit becomes a new input",
-    "The moving launch checks label actual Queue steps. The final pattern scan stays at sites −1066 through −1048.",
+    "The moving launch checks label actual queue steps. The final pattern scan stays at sites −1066 through −1048.",
     {second,hits,compareAt:6255,first:hits[0]??null});
 }

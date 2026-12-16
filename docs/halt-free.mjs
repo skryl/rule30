@@ -181,7 +181,7 @@ export function freeClock(p){
   return view;
 }
 
-// Reconstruct the moving Queue visits for the guide. The stationary
+// Reconstruct the moving queue visits for the guide. The stationary
 // listener above operates on the raw orbit before this guide runs.
 function visits(w,x,end,kind="octal"){
   const evolve=t=>{
@@ -266,7 +266,7 @@ export function triggerClock(p){
   return view;
 }
 
-// Two more installations run the same ε,10 Queue. The only inputs to
+// Two more installations run the same two-rule queue (ε, 10). The only inputs to
 // the encoder are the literal tape and the choice of digit representation.
 function retryBits(w,binary){
   if(binary){

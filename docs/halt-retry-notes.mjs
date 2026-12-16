@@ -25,7 +25,7 @@ export const notes={
   qfour:["One marked slot, one writer",
     "Every command removes the first bit. Slot 0 marks a 1. Slot 1 appends 10 for a 1. The two slots alternate. On 010 the tape returns to 010 after two commands. Each return takes longer. The clock keeps time through infinitely many writes.",
     "On 01 changing the writer at site 83 or the returning head at 280 keeps site 3 in phase forever. On 011 the head at 856 is too far away. Flip the third input bit instead to see how early information changes the outcome.",
-    "The moving Queue guide stores each letter in a radix-four digit and calculates the head address. The alarm watches a single absolute column for 11101. Lean proves agreement on every tape through length three. The short input bound matters.",
+    "The moving queue guide stores each letter in a radix-four digit and calculates the head address. The alarm watches a single absolute column for 11101. Lean proves agreement on every tape through length three. The short input bound matters.",
     "QUICK_STOP_FOUR",
     ["QuickStopFourSimulation","Loop.correct",111],
     ["QuickStopFourTrial","Loop.generated",35],
@@ -56,7 +56,7 @@ export const steps={
 export function results(rev,run){
   return [
     ["Two writes can supply the third visit",[
-      ["A third visit on 13 tapes","The moving Queue follows two instructions. A five-sample history at site 3 gives the verdict.",["QuickStopBinarySimulation","Pairs.correct",rev,110],run("qbinary",1319)],
+      ["A third visit on 13 tapes","The moving queue follows two instructions. A five-sample history at site 3 gives the verdict.",["QuickStopBinarySimulation","Pairs.correct",rev,110],run("qbinary",1319)],
       ["Two different opportunities to write","On 0b0c the third visit finds a generated 1 if either b or c was high.",["QuickStopBinaryTrial","Pairs.either",rev,52],run("qbinary",157)],
       ["A 1 from the second writer","The writer at 110 feeds the high head at 244. The first alarm is at tick 1319.",["QuickStopBinaryTrial","Pairs.first_path",rev,63],run("qbinary",21,"0001/1")],
       ["A 1 from the first writer","The writer at 95 feeds the low head at 256. The guide reads the complement here.",["QuickStopBinaryTrial","Pairs.second_path",rev,72],run("qbinary",169,"0100")],

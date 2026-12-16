@@ -33,8 +33,8 @@ The encoder prepares the lower receiver without using either comparison result. 
 \aside{\textbf{What persists?} On later repeats $A$ and $B$ have grown together. The second pair starts again at the original $U,V$. A \readat{renew}{separate controller} keeps the changed amounts while the comparison travels.}
 
 \evidence{\notes{WATCH_HEAD_CASCADE}{Physical layout}\quad
-\source{WatchHeadCascadeRun}{Input.compute}\quad
-\source{WatchHeadCascadeRepeat}{Input.full}\quad
+\source{WatchHeadCascadeRun}{Computation}\quad
+\source{WatchHeadCascadeRepeat}{Full run}\quad
 \growlab{balances\&t=1503}{Run both tests}}
 
 \chapter{gray}{RECURRING WRITES}{A write crosses between two words}
@@ -72,7 +72,7 @@ All four operand pairs occur arbitrarily late at every address. Both words grow 
 \aside{\textbf{How to test the return.} Start at \growlab{gray\&word=2/0\&t=12544}{$X=2,Y=0$}. The first command changes $Y_1$. The next visit to that digit occurs eight commands later. At tick 12,544 the scan stops at $X_2$. Select \textbf{Flip one cell} to reverse just the first write in a diagnostic copy. The returning bit now sends the scan past $X_2$. The copy tests causation. We assign logical words only to the ordinary run.}
 
 \evidence{\notes{COMPASS_TALLY}{Countdown}\quad\notes{COMPASS_GRAY}{Encoding}\quad
-\source{CompassGrayFeedback}{Panel.use}\quad\source{CompassGrayEncoding}{loop}\quad
+\source{CompassGrayFeedback}{Gate use}\quad\source{CompassGrayEncoding}{Loop}\quad
 \growlab{gray\&t=224}{Follow the bit}}
 
 \chapter{renew}{PERSISTENT AMOUNTS}{Keep counting during the comparison}
@@ -107,7 +107,7 @@ Start with $U=128u+1$ and $V=128d+2$ for $u\ge d\ge0$. A prepared gap compares t
 
 Later returns repeat the physical test at larger values with the same difference. To vary the branch, we need a way for the write to change a later address. The \notes{QUAD_TALLY}{signed timing counter} can add and subtract under a supplied instruction list. Its zero test also directs a separate write.
 
-\evidence{\notes{WATCH_HEAD_RENEW}{Layout}\quad\source{WatchHeadRenewCounts}{Holds.keep}\quad
-\source{WatchHeadRenewReturn}{Input.full}\quad
-\source{Quad/GliderTallyProgram}{Machine.visit}\quad
+\evidence{\notes{WATCH_HEAD_RENEW}{Layout}\quad\source{WatchHeadRenewCounts}{Retention}\quad
+\source{WatchHeadRenewReturn}{Full run}\quad
+\source{Quad/GliderTallyProgram}{Visit}\quad
 \growlab{renew\&t=8}{Decode the pair}}

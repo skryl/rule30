@@ -29,7 +29,7 @@ Even the first date is enormous. A structural proof gives the clock and the data
 
 \aside{\textbf{Remaining task.} Old results recur unchanged. A general memory needs to reuse them as new operands and replace them when the program requests it.}
 
-\evidence{\notes{FORWARD_STORAGE}{Worked example}\quad\source{ForwardStorageSweep}{Storage.coupled}\quad
+\evidence{\notes{FORWARD_STORAGE}{Worked example}\quad\source{ForwardStorageSweep}{Linked storage}\quad
 \source{ForwardStorageClock}{Physical times}\quad\source{ForwardStorageEndless}{Effect of a change}}
 
 \chapter{steer}{A DATA-DEPENDENT RETURN}{The word tells its reader when to turn}
@@ -57,5 +57,5 @@ Use $w=116152$ and $w+2^{113}$. The two initial rows differ only at site 162. Bo
 A difference between sites $-137$ and 0 is a report. They agree before a turn. If they agreed forever, the left half through 0 would stay on its periodic background by induction. The returning marker must break that agreement. This predicate accepts either orientation of a difference. A return ends the computation here. Using it to start another instruction remains open.
 
 \evidence{\notes{QUICK_LIBRARY_STEER_WORD}{Encoding and replay}\quad
-\source{QuickLibrarySteerEncode}{encoded\_iff, physical}\quad
-\source{QuickLibrarySteerRead}{decision, arrives, silent}}
+\source{QuickLibrarySteerEncode}{Encoding}\quad
+\source{QuickLibrarySteerRead}{Decision and arrival}}

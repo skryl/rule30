@@ -95,7 +95,7 @@ export function cadencePanel(s){
   const choice=word.length===4?word:"0000";
   const positions=Array.from(["00","01","10","11"],([b,d])=>select(choice[0]+b+choice[2]+d,b+" · "+d));
   return `<div class="choice-chart loopback-chart cadence-chart">
-    <div class="row spread"><h3>${plane?"Four input sites":"Cadence · head at 31 or 30"}</h3><span>${edit?"Diagnostic copy":"Ordinary orbit"}</span></div>
+    <div class="row spread"><h3>${plane?"Four input sites":"Head at site 31 or 30"}</h3><span>${edit?"Diagnostic copy":"Ordinary orbit"}</span></div>
     ${plane?`<div class="row"><span>Flip</span>${sites.map((x,i)=>select(word.slice(0,i)+(1-word[i])+word.slice(i+1),"ABCD"[i]+" · "+x)).join("")}</div>`:""}
     <div class="row"><span>Write bits B · D</span>${positions.join("")}</div>
     <div class="row"><span>Compare</span>${select("0000","Halt")}${select("0000/X","Flip at 30")}${plane?select("1111","All high"):select("01010","Five bits")+select("-","Empty")}</div>

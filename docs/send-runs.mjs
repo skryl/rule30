@@ -82,7 +82,7 @@ export function linkRun(p){
   put(21491,contact.sensor,1,[0],"Col","Thirteenth sample","The alarm needs just 13 consecutive bits at site −878.","Sensor");
   put(22012,contact.sensor,1,[0],"End","End of preview","The proof covers all later ticks too.","Sensor");
   return result(sim,p,events,{sensor:contact.sensor,start,edit,word:contact.vertical,
-    caption:"The Queue reader follows the copies. A separate alarm watches site −878 continuously.",
+    caption:"The queue reader follows the copies. A separate alarm watches site −878 continuously.",
     caution:"An edited queue may no longer represent a legal program."});
 }
 

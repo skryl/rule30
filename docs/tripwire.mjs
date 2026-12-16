@@ -77,7 +77,7 @@ export function tripwirePanel(s){
   const {word,control,rewrite,empty,report,exchange}=s.tripwire;
   const choice=(label,value,active)=>`<button data-loop-input="${value}" data-loop-at="0" aria-pressed="${active}">${label}</button>`;
   return `<div class="choice-chart loopback-chart">
-    <div class="row spread"><h3>Tripwire · moving sender and fixed queue</h3><span data-tw-run></span></div>
+    <div class="row spread"><h3>Moving sender and fixed queue</h3><span data-tw-run></span></div>
     <div class="row"><span>Delivery</span>${Array.from({length:8},(_,i)=>i.toString(2).padStart(3,"0")).map(v=>choice(v,v,v===word&&control===null)).join("")}</div>
     <div class="row"><span>${exchange?"Packet at 770":"Relay at 704"}</span>${choice("Automatic",word,control===null)}${[0,1].map(v=>choice(exchange?(v?"0101":"0010"):"Set "+v,word+"/"+v,control===v)).join("")}</div>
     <div class="reel-pair">

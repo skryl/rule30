@@ -23,7 +23,7 @@ Begin with $d$ blocks and a payload $x$. At each pass replace $x$ by $G(x)$, def
 For every $d\ge13$ this payload stays silent forever. The \readat{ranks}{two rank functions} on the next page give a uniform bound across all payloads.
 
 \evidence{\notes{WATCH_DEADLINE}{Proof and reproduction}\quad\source{WatchDescent}{Odd visits}\quad
-\source{WatchWitness}{threshold}\quad\source{WatchBound}{deadline, finite\_prefix}\\
+\source{WatchWitness}{Threshold}\quad\source{WatchBound}{Deadline}\\
 \growlab{watch\&word=7A55B613D8377713B264C993264C993264C99\&t=580}{12 blocks}\quad
 \growlab{watch\&word=3D2ADB09EC1BBB89D93264C993264C993264C99\&t=604}{13 blocks}}
 
@@ -53,6 +53,6 @@ The score remains positive at the hit. There are fewer than $123^{87}$ passes. F
 
 \aside{\textbf{How the lab proves silence.} A single pass without a decrease rules out every future hit. On \code{882A2} this happens at tick 68. The two prefix trees read at most 71 and 43 bits respectively. The computations verify inequalities, and induction extends them to unbounded time.}
 
-\evidence{\source{WatchDeadline}{decrease}\quad\source{WatchWindow}{absolute}\quad
-\source{WatchTreePace}{Pace}\quad\source{WatchCertificate/Root}{Budget}\quad
-\source{WatchDecide}{valid}\quad\growlab{watch\&word=882A2\&t=68}{Try the test}}
+\evidence{\source{WatchDeadline}{Decrease}\quad\source{WatchWindow}{Bound}\quad
+\source{WatchTreePace}{Rate}\quad\source{WatchCertificate/Root}{Budget}\quad
+\source{WatchDecide}{Validity}\quad\growlab{watch\&word=882A2\&t=68}{Try the test}}

@@ -26,7 +26,7 @@ Wait until tick $228n$. Since $h\le n$, there are $n-h$ beats left. During each 
 For \code{++-}, six packets give $h=1$. At tick 1,368 the word starts at site 20. For \code{++.} it starts at 40. The same observation time works for both. A scan comparing the data with the repeating tile finds the first mismatch and recovers the displacement.
 
 \aside{\textbf{Reading versus acting.} An outside observer can decode the count. To make Rule 30 itself use it, the displacement must affect a subsequent interaction. A collision with a clock can do this.}
-\evidence{\source{Displacement}{Weighted.counter}\quad\source{Square}{Square.counts}\quad
+\evidence{\source{Displacement}{Counter}\quad\source{Square}{Squares}\quad
 \href{\site\#circuits?demo=weighted}{Try a signed word}}
 
 \chapter{11}{ZERO TEST}{A clock that reads a count}
@@ -56,7 +56,7 @@ Tick & More? & Physical taps & Phase\\
 
 These samples use $r=3$, $m=7$ and \code{++}. The three cells at $t-3,t-6,t-7$ distinguish eight phases. The decoder reads a phase code, so \code{010} here means 7. The sum wraps to 1. The first poll time depends on input length and precision alone. The delay determines which poll ends the run.
 
-\evidence{\source{ZeroTest}{ZeroTest.respond}\quad\source{Accumulator}{Accumulator.add}\quad
+\evidence{\source{ZeroTest}{Zero test}\quad\source{Accumulator}{Addition}\quad
 \runlab{add\&state=7}{Watch the addition}}
 
 \chapter{12}{ARITHMETIC}{Testing an integer polynomial}
@@ -94,8 +94,8 @@ $XYZ$ & Patch size & Tick & Sites $-8$ to 7 & Site 0\\
 
 The first equation is true and the second is false. Input signs determine choices among fixed-size templates. The expression and word lengths determine the sample time and site. This is a verifier for a given tuple. The final section explains why verifying witnesses leaves an unbounded search problem.
 
-\evidence{\source{Polynomial}{Polynomial.decide\_zero}\quad
-\source{Diophantine}{Diophantine.check}\quad\runlab{product}{Compare the two products}}
+\evidence{\source{Polynomial}{Zero test}\quad
+\source{Diophantine}{Integer check}\quad\runlab{product}{Compare the two products}}
 
 \chapter{13}{CONTROL FLOW}{A conditional program that repeats}
 Give an instruction two expressions $P,Q$ and a flag $b$. Test $P$ when $b=0$ and $Q$ when $b=1$. A zero writes 0, and every nonzero value writes 1. The following instruction receives that exact trit. The compiler can chain any finite number of instructions.
@@ -114,8 +114,8 @@ Let $G$ prepare a whole round from the tape needed after it. Composing the scans
 
 The same left tape returns relative to the new trit after every round. It works for both starting flags. The expressions and their operands are fixed. Only one mutable bit crosses this boundary.
 
-\evidence{\source{Branch}{Branch.checkpoint}\quad\source{BranchLoop}{BranchLoop.forever}\quad
-\source{FiniteDriver}{Machine.periodic}\quad\runlab{branch}{Run XH}}
+\evidence{\source{Branch}{Branch}\quad\source{BranchLoop}{Loop}\quad
+\source{FiniteDriver}{Period}\quad\runlab{branch}{Run XH}}
 
 \chapter{15}{DATA-DEPENDENT TIMING}{A bit chooses the next receiver}
 One way to put a decision back into the machine is to change the time of its next interaction. A 40-cell clock supports hold, flip, clear, set, two conditional delays and a fixed speedup. A repeating program writes a bit, flips it, adds two beats if the new bit is zero and reads the result back. Successive rounds take 1,548 and 1,524 ticks in alternating order.
@@ -143,8 +143,8 @@ In a diagnostic copy, invert only the output at any stage. Exactly 78 ticks late
 
 A common 178-bit window generates the program to the left, so a finite prefix and a repeating tail suffice for all four inputs. Each encounter has a fresh section of this fixed tape available. The chain carries one bit of state.
 
-\evidence{\source{ClockLoop}{ClockLoop.retention}\quad\source{Crossing/Infinite}{Connect.causal}\quad
-\source{Crossing/Tail}{Connect.fixed\_tails}\quad\runlab{chain}{Watch the chain}}
+\evidence{\source{ClockLoop}{Retention}\quad\source{Crossing/Infinite}{Causality}\quad
+\source{Crossing/Tail}{Fixed tails}\quad\runlab{chain}{Watch the chain}}
 
 \chapter{addressing}{ARRAY LOOKUP}{A computation selects a memory word}
 A collision can launch a register. Two input bits each control ten sites, with no overlap. When both are 1, the marker \code{0000100011100001} appears at site 12 on tick 12 and a counter starts carrying through unboundedly many digits. For the other three inputs this marker never appears anywhere.
@@ -209,6 +209,6 @@ Let $n$ be the compiled length for $p^2$ and $s=\lceil(54n+18)/32\rceil$. The fi
 \sectiontitle{Report the last decision in a chain}
 For any finite list of conditional tests, each answer chooses the next polynomial to evaluate. The final bit can drive this alarm. The construction reserves space using the known duration of the tests. A machine that may halt after an unknown time needs a receiver ready for every possible arrival.
 
-\evidence{\source{TritProgram}{TritLatch.automatic}\quad\memlab{alarm}{Run the alarm}\quad
+\evidence{\source{TritProgram}{Trit alarm}\quad\memlab{alarm}{Run the alarm}\quad
 \notes{POLYNOMIAL_LATCH}{Derivation}\quad\growlab{balance}{Test two signs}\\
-\source{PolynomialLatch}{ClockLatch.polynomial}\quad\source{BranchAlarm}{BranchAlarm.conditional}}
+\source{PolynomialLatch}{Polynomial}\quad\source{BranchAlarm}{Branch alarm}}

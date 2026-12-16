@@ -118,7 +118,8 @@ export class Player {
     this.scrub.max=sim.end;
     $("#end").textContent=sim.end;
     $(".controls").classList.toggle("long-run",sim.end>=1000);
-    const marks=sim.ops?.length>12 ? sim.checkpoints.filter((_,i)=>i%8===0) : sim.checkpoints;
+    const interval=Math.max(sim.ops?.length>12?8:1,Math.ceil(sim.checkpoints.length/96));
+    const marks=sim.checkpoints.filter((_,i)=>i%interval===0);
     $(".markers").innerHTML=marks.filter(m=>m>0&&m<sim.end).map(m=>'<i style="left:'+100*m/sim.end+'%"></i>').join("");
     this.seek(t);
   }
@@ -225,11 +226,11 @@ export class Player {
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     const sim=this.sim, tick=this.tick;
     const watch=sim.watchWindow?.(tick);
-    const gutter=w<460 && sim.end<1000?34:46;
+    const gutter=Math.max(w<460 && sim.end<1000?34:46,12+7*String(sim.end).length);
     const short=sim.end<18;
     const fit=sim.span>100?(w-gutter-14)/sim.span:short?Math.min(31,(w-gutter-14)/19):w<500?6:8;
-    const cw=Math.max((w-gutter-14)/(sim.span>100?sim.span*1.5:280),fit*this.zoom);
-    const ch=Math.min(Math.max(2.5,cw),Math.max(13,(h-16)/(sim.end+1)));
+    const cw=Math.max(sim.maxCols?(w-gutter-10)/sim.maxCols:0,(w-gutter-14)/(sim.span>100?sim.span*1.5:280),fit*this.zoom);
+    const ch=Math.max(sim.maxRows?h/sim.maxRows:0,Math.min(Math.max(2.5,cw),Math.max(13,(h-16)/(sim.end+1))));
     const cols=Math.floor((w-gutter-10)/cw);
     const axis=sim.siteAxis?22:0;
     const count=Math.max(1,Math.min(sim.end+1,Math.floor((h-14-axis)/ch)));
@@ -245,7 +246,7 @@ export class Player {
     if(axis){
       ctx.fillStyle="#a3b4c1";ctx.fillText("Site",x0-10,y0-14);
       ctx.textAlign="center";
-      const every=cw>=14?3:cw>=6?6:cw>=3?12:24;
+      const every=Math.max(cw>=14?3:cw>=6?6:cw>=3?12:24,Math.ceil((9+7*String(Math.abs(start(tick))+cols).length)/cw));
       for(let i=1;i<cols-1;i++){
         const j=start(tick)+i;
         if(j%every)continue;
@@ -272,7 +273,7 @@ export class Player {
           }
         }
         // Mark one physical column even when the view follows a moving packet.
-        const marked=watch&&t>=watch.first&&t<=tick&&site===watch.site;
+        const marked=watch&&t>=watch.first&&t<=tick&&(!watch.lag||(tick-t)%watch.lag===0)&&site===watch.site;
         if(marked)palette=colors.watch;
         const px=x0+i*cw;
         ctx.fillStyle=palette[bit];ctx.fillRect(px,py,cw-gap,ch-gap);

@@ -14,7 +14,7 @@ Change only $X$ at site 337 just after tick 338. The next read now gives \code{0
 \aside{\textbf{How far this goes.} Every round sends $(A,X,Y)$ to $(\neg A,X\oplus A,Y\oplus X)$. The main address always alternates. A second layout supports retention at arbitrarily many locations on one row. A third passes a written bit between overlapping banks 6,355 ticks apart. We still need to route varying data between independently writable pairs.}
 
 \evidence{\growlab{retain\&t=512}{Read the triple}\quad\growlab{rotor\&t=8190}{Follow the long transfer}\quad
-\notes{RETAINED}{Derivation}\quad\source{RetainDemo}{Ready.test}\quad\source{RetainForever}{Retain.shared}}
+\notes{RETAINED}{Derivation}\quad\source{RetainDemo}{Return test}\quad\source{RetainForever}{Shared state}}
 
 \chapter{selectors}{TWO VISITS}{Choose a destination twice}
 A pair of bits can be changed twice using two different selectors. One comes from the running machine. A fresh instruction supplies the other. The two results stay on the same paths during both writes. A path here means one fixed value of site minus tick.
@@ -44,7 +44,7 @@ In another layout a pair holds a selector $a$ and a 1. Flip the late high write 
 \aside{\textbf{From pairs to passes.} The table uses the short spacing. With much larger spacings, one row holds every first result of an arbitrary finite list. The next row holds every second result. The list of second selectors is supplied at initialization.}
 
 \evidence{\growlab{dual\&t=475}{Try two selectors}\quad\growlab{wave\&t=65}{Early or late}\quad
-\notes{DUAL_TAPE}{Full tape}\quad\source{RecurrentDualBoard}{Dual.link}\quad\source{Crossing/SecondRoute}{Waves.selected}}
+\notes{DUAL_TAPE}{Full tape}\quad\source{RecurrentDualBoard}{Two links}\quad\source{Crossing/SecondRoute}{Selected wave}}
 
 \chapter{sweeps}{A WHOLE VECTOR}{Three sweeps over the same cells}
 Give the circuit any equal-length bit strings $D,A,B$. The first is data. Each of the other two is a mask, with a 1 requesting that this cell flip. On one ordinary Rule 30 trajectory the array goes through three operations and returns to its input. The operations repeat indefinitely.
@@ -71,7 +71,7 @@ The compact layout uses three packets per bit. Each packet takes 312 ticks. A co
 \aside{\textbf{Why the full sweeps take longer.} A blank right tail gives the finite part to its left an exact return time in moving coordinates. Waiting a common multiple brings back all the inputs for the next operation. One spacing for packets through $n$ is $312(n+1)2^{255+466n}$ ticks. Lean handles these waits symbolically. The browser shows the nearby visits to each slot.}
 
 \evidence{\growlab{sweeps\&t=491}{Inspect one bit}\quad\growlab{dispatch\&t=160}{Two commands}\quad
-\notes{NAND_SWEEPS}{Sweep clock}\quad\source{NandVectors}{Array.all\_changes}\quad\source{NandLifetime}{Array.forever}}
+\notes{NAND_SWEEPS}{Sweep clock}\quad\source{NandVectors}{All edits}\quad\source{NandLifetime}{Persistence}}
 
 \chapter{enable}{NONLINEAR MEMORY}{An earlier write enables a gate}
 The masks on the previous page are fixed. Can an earlier computation itself determine whether the next gate is allowed to change a stored bit? This circuit does that on three moving paths. It computes the target bit of a Toffoli gate.
@@ -93,7 +93,7 @@ At 289 the enable now equals $\neg(q\land r)$. If exactly one control is high, t
 \aside{\textbf{What the calculation proves.} Replacing the middle triple by $u,v,w$ gives $u\oplus(\neg(q\land r)\land(v\lor w))$. The first computation still controls a later change. This works across a finite array of any size. The guarantee at the final tick concerns the target. Making that target advance a program on a growing memory is open.}
 
 \evidence{\growlab{fuse\&t=291}{Step through the gates}\quad\notes{NAND_FUSE}{Layouts and controls}\quad
-\source{NandFuseWhole}{Triples.toffoli\_array}\quad\source{NandFuseWhole}{Triples.changed\_twice}}
+\source{NandFuseWhole}{Toffoli array}\quad\source{NandFuseWhole}{Two changes}}
 
 \chapter{echo}{PROGRAMMABLE FEEDBACK}{Choose both inputs of the next gate}
 Take two bits, compute their NAND and use the result to choose the \emph{next} two bits. Each instruction stores two alternatives. For example, \code{0111} means “send \code{01} on zero, send \code{11} on one.” Both alternatives can be any pair.
@@ -123,4 +123,4 @@ A fourteen-cell pattern encodes the pair. For step $k$, take tick $75k$ and site
 
 \evidence{\growlab{echo\&t=150}{Inspect the next pair}\quad\growlab{echo\&flip=1\&t=150}{Compare the copy}\quad
 \notes{ECHO_ARCHIVE}{Two writes}\quad\notes{ECHO_PATH}{Program}\\
-\source{Crossing/EchoPhysical}{Path.measured}\quad\source{Crossing/EchoOrbit}{Orbit.growing}}
+\source{Crossing/EchoPhysical}{Path test}\quad\source{Crossing/EchoOrbit}{Growth}}

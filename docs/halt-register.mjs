@@ -70,7 +70,7 @@ export function register(p){
   const events=[three?
     point(sim,0,j,13,[12,5,0],"Load","Three independent sites",
       "Read these taps from right to left. The first two use low for one. The third uses high for one. A flip edits only that last tap.","¬a · ¬b · c"):
-    point(sim,0,j,7,[6,0],"Load","Two literal Queue cells",
+    point(sim,0,j,7,[6,0],"Load","Two literal queue cells",
       "The two taps are six sites apart. All other cells are identical for the four inputs. The flip changes only the second tap.","Inputs")];
   const sum=sim.cell(run,j-6),carry=sim.cell(run,j-4),right=(three?c:b)^Number(!!p.flip);
   check(sum===(three?right:a^right)&&carry===(three?(1-a)*b*(1-right):a&right));

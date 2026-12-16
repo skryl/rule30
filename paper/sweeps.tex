@@ -30,8 +30,8 @@ Interleave the two words as the Gray code $g_i=n_i\oplus n_{i+1}$ of a rank $n$.
 The final address $k$ is the least index with $n_k=n_{k+2}=0$. The return trip restores the skipped records. The resulting rank complements exactly bits 0 through $k$ of the initial rank. In each earlier Gray digit, both bits in the XOR change, so its value stays the same. Only $g_k$ flips.
 
 \evidence{\notes{COMPASS_SWEEP}{Timing and replay}\quad
-\source{CompassSweepRestore}{restore}\quad\source{CompassSweepWitness}{feedback}\quad
-\source{CompassSweepEncoding}{loop}\\
+\source{CompassSweepRestore}{Restore}\quad\source{CompassSweepWitness}{Feedback}\quad
+\source{CompassSweepEncoding}{Loop}\\
 \growlab{sweepread\&t=33312}{Stop at 3}\quad
 \growlab{sweepread\&word=5/6\&t=33312}{Continue to 6}\quad
 \growlab{sweepread\&flip=1\&t=33312}{Change one cell}}
@@ -66,8 +66,8 @@ At every chosen width the orbit contains arbitrarily long sequences of complete 
 Fix the board and a computable test of the moving row. If every start eventually passes, always answer yes. Otherwise fix a start that never passes. Simulate any given input up to its meeting with this quiet orbit, testing each intervening tick. This decides eventual acceptance. The choice of a quiet start is nonuniform in the test. A test at fixed absolute sites falls outside this argument.
 
 \evidence{\notes{COMPASS_TRIT}{Ternary encoding}\quad
-\source{CompassTritFixed}{decideNext}\quad\source{CompassTritProgram}{cycles}\quad
-\source{CompassTritMerge}{coalesce}\quad\source{CompassTritMoving}{moving}\\
+\source{CompassTritFixed}{Choice}\quad\source{CompassTritProgram}{Cycles}\quad
+\source{CompassTritMerge}{Merging}\quad\source{CompassTritMoving}{Motion}\\
 \growlab{tritloop\&t=12512}{Decrement}\quad
 \growlab{tritloop\&word=2/2\&t=12512}{Reload}}
 
@@ -104,7 +104,7 @@ The table is a finite replay with 32,768 ticks per visit. The general Lean proof
 \aside{\textbf{Who chooses the operation?} The observer can prescribe a periodic list of operations by choosing the reading dates before the run. These observations make no changes to the orbit. We still need a controller that chooses future instructions using the growing data.}
 
 \evidence{\notes{TRANSIT_PANEL}{Times and formulas}\quad
-\source{TransitPanelPair}{Pair.circuit}\quad
-\source{TransitPanelHandoff}{Ready.handoff}\quad
-\source{TransitPanelMemory}{Pair.complete}\quad
+\source{TransitPanelPair}{Circuit}\quad
+\source{TransitPanelHandoff}{Transfer}\quad
+\source{TransitPanelMemory}{Coverage}\quad
 \href{\repo/blob/\rev/transit_panel.py}{Replay}}

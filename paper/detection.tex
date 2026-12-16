@@ -24,11 +24,11 @@ The installation translates and advances one common seed according to the input.
 \begin{center}\input{seedtwo-contact.tex}\end{center}
 {\small\color{graytext}Sites 0 through 23 for ten ticks ending at the first match. Time runs down. The green cells in the last row are identical. The purple cells distinguish the child's record on the left from the false alarm on the right.\par}
 
-\aside{Try \growlab{qecho}{Echo} with input \code{10000}. Its first instruction appends \code{10}. Two original zeros miss before the written one arrives at tick 2,518,450. The installer accommodates up to three trials.}
+\aside{Try \growlab{qecho}{the returning signal} with input \code{10000}. Its first instruction appends \code{10}. Two original zeros miss before the written one arrives at tick 2,518,450. The installer accommodates up to three trials.}
 
 \evidence{\notes{WATCH_HEAD_CANAL_DOCK_SEED}{Seed and the counterexample}\quad
 \source{WatchHeadCanalDockSeedSpaceResult}{Local filter}\quad
-\notes{WATCH_HEAD_CANAL_DOCK_ECHO}{Echo}}
+\notes{WATCH_HEAD_CANAL_DOCK_ECHO}{Signal return}}
 
 \chapter{spanreturn}{QUEUE \quad / \quad SPAN}{A long return to a fixed detector}
 A second layout separates a generated head from the alarm by an arbitrary distance. Place a 28-bit word starting at $a=9+13n$ with $n\geq0$, low bit first. The western pattern repeats every 143 sites. The eastern background is zero. Only site $a+21$ distinguishes the two inputs.
@@ -57,7 +57,7 @@ The direct experiment allows arbitrary travel distance and always tests the gene
 \source{CompassQueueFlareSpanSignal}{Direct return}\quad
 \source{CompassQueueFlareSpanFeedResult}{Prepared receiver}}
 
-\chapter{canalspeed}{CANAL \quad / \quad FIRST CONTACT}{How fast can a packet travel?}
+\chapter{canalspeed}{FIXED DETECTORS \quad / \quad FIRST CONTACT}{How fast can a packet travel?}
 A repeating 533-cell medium has a useful asymmetry. Its time cycle takes 13 ticks. Going 41 cells west advances the local clock by one tick. Put a station at every such offset west of site $b$. Test for \code{01} starting at that station on every ordinary tick.
 
 \sectiontitle{The fastest packet}
@@ -84,9 +84,9 @@ At the next station 41 eastern letters are known. For each current prefix try bo
 For initial phase $p=1,\ldots,13$, using 13 for phase zero, the minimum at station $n\geq1$ is $129n+11-p$. Each minimum is attained by a seed of at most six bits with zeros beyond it. On the standard phase-zero wall, start with \code{10111}.
 
 \evidence{\notes{WATCH_HEAD_CANAL_FRONTIER}{All thirteen seeds}\quad
-\source{WatchHeadCanalFrontierLimit}{sharp}\quad
-\source{WatchHeadCanalFrontierWindow}{guarded}\quad
-\source{WatchHeadCanalFrontierFast}{attained}}
+\source{WatchHeadCanalFrontierLimit}{Bound}\quad
+\source{WatchHeadCanalFrontierWindow}{Guard}\quad
+\source{WatchHeadCanalFrontierFast}{Sharpness}}
 
 \chapter{reversetime}{QUEUE \quad / \quad RETURN TIME}{A bound from both directions}
 Suppose every positive input has some genuine marked launch at which the moving tap can influence a fixed receiver by a known allowance plus a fraction $f$ of the elapsed ticks. Even if we have no idea which launch, this guarantee gives a decision algorithm when $f$ is strictly below the appropriate entry.
@@ -94,7 +94,7 @@ Suppose every positive input has some genuine marked launch at which the moving 
 \begin{center}
 \begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Length at the mark & Any periodic west & Standard Canal west\\
+Length at the mark & Any periodic west & Standard west\\
 \midrule
 At least 1 & $3/7$ & $14713/21853$\\
 At least 2 & $35/39$ & $267429/284089$\\
@@ -114,10 +114,10 @@ Combining the two bounds limits the westward displacement to $(24990/21853)T$ pl
 
 \evidence{\notes{WATCH_HEAD_CANAL_SPEED}{General case}\quad
 \notes{WATCH_HEAD_CANAL_REVERSE}{Both directions}\quad
-\source{WatchHeadCanalFrontierMeet}{middle}\quad
-\source{WatchHeadCanalFrontierSearch}{reduction}}
+\source{WatchHeadCanalFrontierMeet}{Middle}\quad
+\source{WatchHeadCanalFrontierSearch}{Reduction}}
 
-\chapter{beatone}{BEAT \quad / \quad ONE TICK PER STEP}{One tick per cyclic tag command}
+\chapter{beatone}{CYCLIC TAG SYSTEMS \quad / \quad ONE TICK PER STEP}{One tick per cyclic tag command}
 A 36-phase cyclic tag program admits the following exact timing on a restricted input language. Number the commands and ticks from zero. The first time sites 0 and 1 read \code{01} equals the first marked command number. If no command is marked, the two cells avoid \code{01} forever, even as the source queue keeps growing.
 
 \sectiontitle{What the program computes}
@@ -143,9 +143,9 @@ At every live visit to phase 15 the bit at site 1 is the actual head. One tick e
 \aside{\textbf{What the installation supplies.} The encoder can calculate every possible test time from the height and index. It places a packet for each enabled slot and constructs a western cutoff from the bound. Rule 30 decides which packet gets through. Generating new tests after an unknown number of arbitrary writes remains open.}
 
 \evidence{\growlab{qbeat}{Live comparison}\quad\notes{WATCH_HEAD_CANAL_BEAT}{Layout}\quad
-\source{WatchHeadCanalBeatSimulation}{everyTick}\quad\source{WatchHeadCanalBeatUnique}{functional}}
+\source{WatchHeadCanalBeatSimulation}{Every tick}\quad\source{WatchHeadCanalBeatUnique}{Determinism}}
 
-\chapter{borrowswap}{BELL \quad / \quad GENERATED HEADS}{Can one bit replace a whole pass?}
+\chapter{borrowswap}{GENERATED HEADS}{Can one bit replace a whole pass?}
 A fixed cyclic tag program compares two tallies $m,n$ with $0\leq m<2^h$ and $0\leq n\leq2^h$. A 193-cell stationary detector matches exactly once when $m<n$. Otherwise the tape continues growing and the detector stays silent. At each intermediate pass an actual head in the queue carries information about all the lower binary digits.
 
 \sectiontitle{What that one bit means}
@@ -169,13 +169,13 @@ Choose two inputs of the same height with the same remaining quotients $u,d$. Th
 
 Any prescribed finite list of intermediate heads can occur. In the Borrow installation an arbitrarily long final stretch of high heads can each be individually necessary for one report. The ordinary trajectories need no replacements.
 
-\aside{\textbf{Bounded command times.} Train adds $2^h$ copies of a growing symbol before the input. This pays for the final transmission. Every source step takes 1 through 1,020 ticks. The physical patch grows as $4^h$, and the height still determines the final candidate time.}
+\aside{\textbf{Bounded command times.} The padded program adds $2^h$ copies of a growing symbol before the input. This pays for the final transmission. Every source step takes 1 through 1,020 ticks. The physical patch grows as $4^h$, and the height still determines the final candidate time.}
 
 \evidence{\notes{COMPASS_BELL_CREST_BORROW}{Borrow}\quad\notes{COMPASS_BELL_CREST_SWAP}{Swap}\quad
-\notes{COMPASS_BELL_CREST_TRAIN}{Train}\quad\source{CompassBellCrestTrainShadow}{sameReport}\quad
-\source{CompassBellCrestTrainClock}{bounded}}
+\notes{COMPASS_BELL_CREST_TRAIN}{Padding}\quad\source{CompassBellCrestTrainShadow}{Agreement}\quad
+\source{CompassBellCrestTrainClock}{Limit}}
 
-\chapter{torchlist}{BELL \quad / \quad TORCH}{Commands from the initial row}
+\chapter{torchlist}{STATIONARY READOUT}{Commands from the initial row}
 Can we place every command in a finite program ahead of time, then let Rule 30 issue the commands in sequence? On the period-15 background we can do this for a family of count comparisons. Put the command word on the right and a threshold $K$ and selector on the left. Only the length of the word is shared.
 
 \sectiontitle{Why the detector can count}
@@ -198,11 +198,11 @@ Select inequality. Words \code{01} and \code{10} stay silent forever. Both \code
 
 \aside{\textbf{Where the work happens.} Two inverse operations prepare the right half from the word in reverse order. They take different times by symbol. Eighteen ambient target bits suffice to recover an ambient predecessor pair, so only a finite region changes. Rule 30 then runs alone. The number of independent commands still comes from the installation.}
 
-\evidence{\notes{COMPASS_BELL_SEVEN_TORCH}{Torch traces}\quad
-\source{CompassBellApertureSevenTorchControl}{joint}\quad
+\evidence{\notes{COMPASS_BELL_SEVEN_TORCH}{Stationary traces}\quad
+\source{CompassBellApertureSevenTorchControl}{Joint run}\quad
 \source{CompassBellApertureSevenTorchInverse}{Inverse scan}}
 
-\chapter{livechain}{GENERATED CONTROL \quad / \quad LIVE AND ESCORT}{A gate that writes its own switch}
+\chapter{livechain}{GENERATED CONTROL \quad / \quad WORD COMPARISON}{A gate that writes its own switch}
 A separate layout feeds its answer back into the control of the next gate indefinitely. Start two runs differing only at site zero. Call that bit $b$. At tick $88n$, site $J=-63n$ holds $e=b\mathbin{\mathrm{XOR}}(n\bmod2)$.
 
 \begin{center}
@@ -222,8 +222,8 @@ A separate layout feeds its answer back into the control of the next gate indefi
 \end{center}
 Ten ticks into a round the two cells at $J-6,J-5$ are $e$ and its complement. The datum at $J-4$ is one. The next round's bit is $\mathrm{NAND}(e,1)$. Clear just the datum in a diagnostic copy. Every later switch changes exactly when the current one was on. The chain runs forever, alternating between two values.
 
-\sectiontitle{A Queue bit can choose a comparison}
-In Escort a generated tap chooses the letter to count in two additional literal words $u,v$. The stationary 65-site detector matches at some tick exactly when
+\sectiontitle{A queue bit can choose a comparison}
+A generated tap chooses the letter to count in two additional literal words $u,v$. The stationary 65-site detector matches at some tick exactly when
 \[
     \operatorname{count}(b,u)<\operatorname{count}(b,v).
 \]
@@ -231,13 +231,13 @@ For $u=\mathtt{001}$ and $v=\mathtt{011}$ the one count gives $1<2$, while the z
 
 The one branch has a full generated marked launch at the selected instant. The zero branch is inside a rewrite, with no complete launch there. The installer prepares an inverse strip for this one scheduled test.
 
-\aside{Live supplies indefinitely many switches with a simple rhythm. Escort supplies a genuine Queue decision to a physical test once. A remaining goal is to make a succession of generated source decisions control the same receiver.}
+\aside{Live supplies indefinitely many switches with a simple rhythm. This supplies a generated queue decision to a physical test once. A remaining goal is to make a succession of generated source decisions control the same receiver.}
 
-\evidence{\notes{HIDDEN_TILE_LIVE}{Live}\quad
-\source{HiddenTileLiveCycle}{effect}\quad
-\notes{FORWARD_LOOM_ESCORT}{Escort}\quad\source{ForwardLoomEscortCode}{encoded}}
+\evidence{\notes{HIDDEN_TILE_LIVE}{Control bit}\quad
+\source{HiddenTileLiveCycle}{Effect}\quad
+\notes{FORWARD_LOOM_ESCORT}{Word selection}\quad\source{ForwardLoomEscortCode}{Encoding}}
 
-\chapter{drum91}{DRUM \quad / \quad A STATIONARY RECEIVER}{A receiver that waits for a release}
+\chapter{drum91}{A STATIONARY RECEIVER}{A receiver that waits for a release}
 Place a repeating field of period 13 to the west of a positive site. The pattern moves one site west every seven ticks. It excludes the word \code{11001} at every phase. A receiver checks for that word at sites $-4$ through 0 on every tick.
 
 \sectiontitle{A missed trial can be followed by another}
@@ -262,5 +262,5 @@ One can certify the undisturbed field by local tests at a moving edge. The edge 
 
 \aside{\textbf{A restriction on the connection.} If the launch comes directly from a ray with period $p$ starting at tick zero, a qualifying mismatch beside a low western neighbor requires $t<p+91$. A period-512 ray therefore cannot directly supply the \readat{spanreturn}{tick-786 launch}. A different relay could change this geometry.}
 
-\evidence{\notes{HIDDEN_TILE_DRUM}{Launch conditions}\quad\source{HiddenTileDrumSeed}{first}\quad
-\source{HiddenTileDrumHigh}{listens}\quad\source{HiddenTileDrumRay}{Until.bound}}
+\evidence{\notes{HIDDEN_TILE_DRUM}{Launch conditions}\quad\source{HiddenTileDrumSeed}{First hit}\quad
+\source{HiddenTileDrumHigh}{Listening}\quad\source{HiddenTileDrumRay}{Bound}}

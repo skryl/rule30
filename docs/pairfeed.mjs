@@ -74,7 +74,7 @@ export function pairfeedRun(p){
 export function pairfeedPanel(s){
   const {input,turns,report}=s.pairfeed;
   return `<div class="choice-chart loopback-chart">
-    <div class="row spread"><h3>Pair Feed · two independent writes</h3><span data-pf-run></span></div>
+    <div class="row spread"><h3>Two independent pair writes</h3><span data-pf-run></span></div>
     <div class="row"><span>Input</span>${["00","10","01","11"].map(v=>`<button data-loop-input="${v}" data-loop-at="0" aria-pressed="${v===s.word}">0${v[0]}0${v[1]}0</button>`).join("")}</div>
     <div class="reel-pair"><div class="reel-record">
       <div><h3>At the head</h3><b data-pf-read></b></div>

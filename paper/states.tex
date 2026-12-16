@@ -36,7 +36,7 @@ List the products of exactly one key, then two, then three, and so on. The numbe
 \aside{\textbf{What Lean checks.} For each key and each state, the 42-cell output has the required form for any right continuation. Each gate pair works on all four inputs. The program is prepared before the first tick.}
 
 \evidence{\growlab{duetgates\&t=3190}{Run the three instructions}\quad\notes{DUET_CLOCK}{Compiler and replay}\\
-\source{DuetPulseCheck}{sound\_key}\quad\source{DuetCode}{all}\quad\source{DuetDirect}{step\_pair}}
+\source{DuetPulseCheck}{Control word}\quad\source{DuetCode}{All maps}\quad\source{DuetDirect}{Pair update}}
 
 \chapter{dfa}{READING A WORD}{Does this input contain 101?}
 Use one \readat{duet}{four-state instruction} for each input symbol. Think of state 0 as “nothing yet,” 1 as “the word ends in 1,” 2 as “the word ends in 10” and 3 as “we have seen 101.” Once found, the match is permanent.
@@ -58,7 +58,7 @@ These cells encode exactly the state obtained by following the first $j$ transit
 
 \evidence{\growlab{dfa\&t=15350}{Find 101}\quad\growlab{dfa\&word=00100\&t=18390}{Change the last bit}\quad
 \growlab{dfa\&word=0213\%2F1023\%2F1\%2F110\&t=12310}{Test divisibility}\\
-\source{DuetDirect}{reads}\quad\source{DuetDirect}{timed}\quad\source{DuetAutomaton}{decides}}
+\source{DuetDirect}{Reading}\quad\source{DuetDirect}{Timing}\quad\source{DuetAutomaton}{Decision}}
 
 \chapter{feedback4}{REPEATED CONTROL}{A loop and an exact stop test}
 There are two ways to use the output of a four-state program. One keeps passing both bits to the next instruction forever. The other brings the low bit to a stationary detector.
@@ -85,4 +85,4 @@ For finite programs the \readat{dfa}{uniform compiler} has another version. Move
 
 \evidence{\growlab{duetloop\&t=3310}{Repeat the pair}\quad\growlab{duetwatch\&t=16780}{Silent case}\quad
 \growlab{duetwatch\&flip=1\&t=16721}{Change the report}\\
-\source{WatchDuetFlip}{recurrent}\quad\source{WatchDuetFlip}{finite}\quad\source{DuetAutomaton}{decides}}
+\source{WatchDuetFlip}{Recurrence}\quad\source{WatchDuetFlip}{Finite run}\quad\source{DuetAutomaton}{Stop test}}

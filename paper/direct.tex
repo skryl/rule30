@@ -18,8 +18,8 @@ The first failed trial gives the missing high eight ticks later. This law holds 
 \evidence{\growlab{qport\&t=3431}{Try the one-bit switch}\quad
 \growlab{qport\&word=1500\&t=19525}{Set the delay}\quad
 \notes{COMPASS_BELL_SEVEN_SOUND_PORT}{Exact construction}\\
-\source{CompassBellApertureSevenSoundPortSpan}{Port.unlimited}\quad
-\source{CompassBellApertureSevenSoundPortVertical}{Vertical.optimal}}
+\source{CompassBellApertureSevenSoundPortSpan}{Long waits}\quad
+\source{CompassBellApertureSevenSoundPortVertical}{Optimal time}}
 
 \chapter{duoclock}{DIRECT INPUTS \quad / \quad EXHAUSTION}{Two ways to empty a queue}
 Can a program cause that missing high without putting its duration in the initial row? Start with the two-slot cyclic table $(0,11)$. Each instruction removes the front bit. Only a one appends the current slot's word. Slot 0 goes first.
@@ -54,8 +54,8 @@ Input \code{01} has a high at \emph{both} positions used to detect emptiness on 
 \evidence{\growlab{qduo\&t=66}{Inspect the new zero}\quad
 \growlab{qduo\&word=11\&t=714}{Follow the live run}\quad
 \notes{COMPASS_BELL_SEVEN_SOUND_DUO}{Replay and diagnostics}\\
-\source{CompassBellApertureSevenSoundPortDuo}{Duo.result}\quad
-\source{CompassBellApertureSevenSoundPortSenders}{Vertical.exhaustion}}
+\source{CompassBellApertureSevenSoundPortDuo}{Both cases}\quad
+\source{CompassBellApertureSevenSoundPortSenders}{Exhaustion}}
 
 \chapter{needleclock}{DIRECT INPUTS \quad / \quad A GENERATED MARK}{A write, a miss and a second chance}
 Keep the same site and the same \code{000} detector. Change the program to $(01,\varepsilon)$. This time the target is a one in slot 1. Three input pins load any tape of length at most two into a 51-cell patch. No command date is needed to install it.
@@ -85,11 +85,11 @@ Tick & Slot & Queue & Site & Step on input \code{10}\\
 \evidence{\growlab{qneedle\&t=118}{See the marked head}\quad
 \growlab{qneedle\&word=1\&t=42}{See the miss}\quad
 \notes{WATCH_HEAD_CANAL_NEEDLE}{The three pins}\\
-\source{WatchHeadCanalNeedleResult}{Needle.fullChain}\quad
-\source{CompassBellApertureSevenSoundPortSenders}{Vertical.mark}}
+\source{WatchHeadCanalNeedleResult}{Full chain}\quad
+\source{CompassBellApertureSevenSoundPortSenders}{Marker}}
 
 \chapter{ivyclock}{FEEDBACK \quad / \quad A TWO-BIT REGISTER}{Carry a queue between turns}
-The preceding installations show short paths to a physical alarm. A different construction, Ivy, can carry the entire result of one step into the next at the same two sites. A step takes $P=194{,}945$ ticks. A packet travels west, applies a Boolean map on its return trip and arrives at the original register. There is no intervention between steps.
+The preceding installations show short paths to a physical alarm. A two-bit register can carry the entire result of one step into the next at the same two sites. A step takes $P=194{,}945$ ticks. A packet travels west, applies a Boolean map on its return trip and arrives at the original register. There is no intervention between steps.
 
 \sectiontitle{A queue in two cells}
 At the start of a turn, read sites 16,860 and 16,863 on the translated installation. Here are the four possible tapes for one choice of interpretation.
@@ -116,5 +116,5 @@ For a separate unary encoding use $n$ slots that append \code{11}, then $n+1$ em
 
 \evidence{\notes{HIDDEN_TILE_IVY_FIFO}{Queue encoding}\quad
 \notes{HIDDEN_TILE_IVY_COUNT}{Unary lengths}\quad
-\source{HiddenTileIvyReplay}{Loaded.replay}\quad
-\source{HiddenTileIvySummit}{Peak.experiment}}
+\source{HiddenTileIvyReplay}{Replay}\quad
+\source{HiddenTileIvySummit}{Test}}

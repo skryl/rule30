@@ -1,7 +1,6 @@
 import {contact} from "./contact.mjs";
 import {latchTable,record} from "./track-engine.mjs";
 
-const menu=[["alarm","Halt signals"],["timing","Pulse timing"],["five","Five rules"],["logic","One-cell logic"],["storage","Memory"],["return","Feedback"]];
 const repo="https://github.com/skryl/rule30/blob/main/";
 const source=(file,title)=>`<a href="${repo}${file}.md">${title} →</a>`;
 const latch=(word,title)=>`<a href="#simulator?computer=eight&run=latch&bits=${record(word)}&k=201">${title} →</a>`;
@@ -9,7 +8,7 @@ const digit=(value,i)=>`<span${i?" class=\"lit\"":""}>${value}</span>`;
 const bits=s=>`<div class="lab-bits">${Array.from(s,b=>digit(b,b==="1")).join("")}</div>`;
 const choices=(id,names,selected)=>`<div class="lab-choices">${names.map(([key,title])=>
   `<button type="button" data-${id}="${key}" aria-pressed="${key===selected}">${title}</button>`).join("")}</div>`;
-const card=(title,copy,graphic,links)=>`<div class="lab-copy"><h2>${title}</h2>${copy}<div class="lab-links">${links}</div></div><div class="lab-graphic">${graphic}</div>`;
+const card=(copy,graphic,links)=>`<div class="lab-copy">${copy}<div class="lab-links">${links}</div></div><div class="lab-graphic">${graphic}</div>`;
 
 // Direct three-slot Rule 30 measurements, one for each five-letter word.
 // The digits are the cells at (tick, site) (593396,168), (593396,169),
@@ -32,13 +31,16 @@ const trials=contacts.map((_,i)=>alarmTrial(i));
 
 function alarm(i=29){
   const {word,taps,trip,length,agrees}=trials[i];
-  return card("Can a single signal certify a halt?",
+  return card(
     `<p>Yes, if it can only occur on a halting run. A small four-state queue now has this property. At site −881, an 18-sample pattern starts 70,515 ticks after the queue first becomes empty. It recurs every 524,288 ticks and never occurs on an infinite live run.</p>
      <details class="lab-method"><summary>How to recognize a report</summary>
        <p>Try every starting tick. Read a high at offsets 82 + 505i for i from 0 through 7 and a low at offset 486. Repeat the nine tests 113,211 ticks later at the same site. The last sample is at offset 116,828.</p>
+       <p>A time-only reader can also check a single cell on this small queue. Every 524,288 ticks, at offset 69,556, it reads site −8. At other ticks it reads a site known to be zero, chosen from a fixed table by the tick number. A 1 then reports an empty queue. The addresses never depend on the program or input.</p>
        <p>One replay goes from queue 11 to 1 to 0 to empty. It gives reports at ticks 1,643,379 and 2,167,667. Changing just site 9 removes every report in the first 2,621,440 tested starts.</p>
      </details>
-     <p>This remains open for the universal eight-rule queue. In a smaller eight-rule experiment a physical trigger agrees with the queue-length test on <strong>29 of 32</strong> inputs. The looping <code>11101</code> and terminal <code>00000</code> give identical repeated signals once the trigger is stored. Counting more pulses cannot distinguish them.</p>`,
+     <p>An eight-rule program for parity now has a fixed halt signal on every input length. Watch site 2. A zero now and another 12 ticks earlier certify exhaustion. A generated bit controls the outcome. <a href="#simulator?computer=eight&run=parity&t=521679">Inspect the two zeros →</a></p>
+     <p>A separate eight-rule program generates a flag whenever its input contains a 1. The queue keeps running. A <a href="#simulator?computer=eight&run=late&t=16702">late listener</a> can test seven fixed cells in one row against the 11 patterns of the quiet background.</p>
+     <p>A reliable alarm remains open for the universal eight-rule cyclic tag system. In a smaller eight-rule experiment a physical trigger agrees with the queue-length test on <strong>29 of 32</strong> inputs. The looping <code>11101</code> and terminal <code>00000</code> give identical repeated signals once the trigger is stored. Counting more pulses cannot distinguish them.</p>`,
     `<div class="lab-key"><h3>Five-letter input</h3><span>3 mismatches</span></div>
      <div class="lab-grid">${trials.map((q,j)=>`<button type="button" data-trial-id="${j}" aria-pressed="${j===i}" ${q.agrees?"":'class="miss"'} aria-label="${q.word}, ${q.agrees?"agrees":"disagrees"}">${q.word}</button>`).join("")}</div>
      <div class="lab-metrics" role="status"><div>Queue at 200<b>${length} bits</b></div><div>Trigger<b>${trip?"Fired":"Quiet"}</b></div><div>Comparison<b${agrees?"":' class="miss"'}>${agrees?"Match":trip?"False positive":"Miss"}</b></div></div>
@@ -56,8 +58,8 @@ export function pulseTrain(pair){
 }
 function timing(pair="01"){
   const train=pulseTrain(pair),odd=train.includes("11");
-  return card("A late listener needs only the gaps",
-    `<p>After a halt, the compiled queue returns to <code>10000000</code> at phase zero every 40 commands. A listener can start at any pulse in this cycle and report within <strong>61 pulses</strong>. It has no access to the queue.</p>
+  return card(
+    `<p>Translate a two-counter program into an eight-rule cyclic tag system. In this version, after a halt the queue returns to <code>10000000</code> at phase zero every 40 commands. A listener can start at any pulse in this cycle and report within <strong>61 pulses</strong>. It has no access to the queue.</p>
      <p>The moving reader still provides the dates. A listener on the unedited row needs a physically recognizable stream. Counting more confirmations cannot cure a wrong signal that repeats forever.</p>`,
     `<h3>Worst late start · 00000</h3>
      <div class="lab-highlights"><div><b>201</b>Start listening</div><div><b>261</b>First report</div><div><b>60</b>Elapsed gaps</div></div>
@@ -71,13 +73,14 @@ function timing(pair="01"){
 
 function five(ab="00"){
   const halt=ab==="00";
-  return card("Five rules can branch on generated bits",
-    `<p>Bobbin can run a finite NAND circuit. It can also flip two bits for a chosen number of sweeps, then use any of the 16 Boolean tests to decide whether to empty its queue.</p>
+  return card(
+    `<p>The five-rule cyclic tag system can run a finite NAND circuit. It can also flip two bits for a chosen number of sweeps, then use any of the 16 Boolean tests to decide whether to empty its queue.</p>
+     <p>On every initial tape with at most two ones, a <a href="#simulator?computer=bobbin&run=limited">fixed detector at site 2</a> signals eventual exhaustion. The positions of those ones and the tape length modulo 5 give just 155 cases. This covers all four NAND inputs.</p>
      <p>In this example the test is AND after three sweeps. Changing one operand selects between exhaustion and a loop. A four-state counter can also run for a prescribed number of rounds before branching. The moment of that branch is still programmed in advance.</p>`,
     `<h3>Initial operands</h3>${choices("pair",[["00","00"],["10","10"]],ab)}
      <div class="lab-highlights">${Array.from({length:4},(_,i)=>`<div><b>${i%2?halt?"11":"01":ab}</b>Sweep ${i}</div>`).join("")}</div>
      <p>${halt?"11 passes AND. The last bit leaves at command 919.":"01 fails AND. The queue 01000 has the same phase at commands 1,161 and 1,171. It repeats forever."}</p>
-     <a href="#simulator?computer=bobbin&run=release${ab}&k=700">Run the release in Bobbin →</a>`,
+     <a href="#simulator?computer=bobbin&run=release${ab}&k=700">Step through the five rules →</a>`,
     source("FORWARD_LOOM_BOBBIN_CIRCUIT","NAND circuit"));
 }
 
@@ -87,8 +90,8 @@ function logic(axis="column",gate=7){
   tables??=contact();
   const values=tables[axis],column=axis==="column",pos=values.indexOf(gate);
   const where=column?"Tick "+(3516+pos).toLocaleString("en-US")+" · site −1,194":"Site −"+(1128-pos).toLocaleString("en-US")+" · tick 3,465";
-  return card("All 16 Boolean gates at one site",
-    `<p>Change two input cells at sites 15 and 54. Evolve the four resulting rows under Rule 30. At site −1,194, <strong>16 consecutive ticks</strong> give all 16 possible two-input gates. One horizontal strip also contains the full set.</p>
+  return card(
+    `<p>Simulating another cellular automaton requires repeating local logic. Here is one step toward that goal. Change two input cells at sites 15 and 54. Evolve the four resulting rows under Rule 30. At site −1,194, <strong>16 consecutive ticks</strong> give all 16 possible two-input gates. One horizontal strip also contains the full set.</p>
      <p>This page computes the four dependency cones from the initial bits. Select a gate to see its output for each input. A separate three-input run found all 256 functions at site −725. A full adder writes both carry and sum at tick 14,525. Repeating that process indefinitely remains open.</p>`,
     `<h3>Read the gates in order</h3>${choices("axis",[["column","One site"],["strip","One tick"]],axis)}
      <div class="lab-grid gate-grid">${values.map(g=>`<button type="button" data-function="${g}" aria-pressed="${gate===g}">${truth[g]}</button>`).join("")}</div>
@@ -98,20 +101,20 @@ function logic(axis="column",gate=7){
 }
 
 function storage(){
-  return card("Five writes recovered from one row",
+  return card(
     `<p>Start with the pair <code>11</code>. Each fresh bit d generates <code>Z = d XOR (A AND B)</code> and leaves the pair <code>(B, Z)</code> for the next operation. Later operations use both stored bits.</p>
      <p>At tick 55,076, seven cells recover both starting bits and five writes. The decoder uses the schedule and the known background. The active writer still needs a way to retrieve an arbitrarily old answer by itself.</p>`,
     `<h3>Input 01011 · initial pair 11</h3>
      <p>Raw samples at tick 55,076</p>${bits("0000101")}
      <p>Decoded initial pair and five answers</p>${bits("1110011")}
      <p>The sample sites are 55,295 · 55,285 · 44,530 · 31,990 · 19,450 · 6,910 · −5,630.</p>`,
-    `<a href="#proof?route=memory">Memory results →</a>`);
+    `<a href="#proof?lab=return">Test the returning signal →</a>`);
 }
 
 function feedback(){
-  return card("One input bit changes the returning signal",
+  return card(
     `<p>Two ordinary Rule 30 runs share a fixed receiver. Changing only site 8 changes which signals return during 13 observation slots. One run produces a single alarm at tick <strong>1,401,975</strong>.</p>
-     <p>These traces cover a finite window. Forcing just the first pickup low on the second run still left the later alarm intact. A proof needs to track the whole causal path from the computation.</p>`,
+     <p>Each run contains 26 expected clock pulses. The second misses one pulse at tick 1,401,905. Flipping the first pickup on either run produces the same later alarm. These finite tests show input sensitivity. A full feedback loop still needs a proof that each returned bit controls the next operation.</p>`,
     `<h3>13 pickups · site 220</h3>
      <p>Input 101001 · no alarm in the window</p>${bits("0001000110000")}
      <p>Input 001001 · one alarm</p>${bits("1100010011000")}
@@ -119,39 +122,62 @@ function feedback(){
     `<a href="#proof?route=tags">Queue checklist →</a>`);
 }
 
-export function lab(){
-  return `<section class="lab" aria-label="Latest experiments">
-    <div class="lab-top"><h3>Research update · 16 Dec 2026</h3><span>New work · separate from the proof index</span></div>
-    <div class="lab-nav">${menu.map(([id,title])=>`<a data-lab="${id}" href="#proof?lab=${id}">${title}</a>`).join("")}</div>
-    <div class="lab-content"></div>
-  </section>`;
+// Each example belongs to the approach it informs. Keep the original
+// link keys so bookmarked examples still open directly inside the page.
+const examples=[
+  ["tags","alarm","Can one signal certify a halt?",alarm],
+  ["tags","five","How five rules branch on a computed bit",five],
+  ["simulation","logic","All 16 two-input logic gates at one site",logic],
+  ["counters","timing","Detecting a simulated halt from pulse timing",timing],
+  ["memory","storage","Recover five writes from a single row",storage],
+  ["memory","return","Does a signal reach its own input?",feedback]
+];
+export function examplesFor(route){
+  return examples.filter(([parent])=>parent===route).map(([,id,title])=>
+    `<details class="lab">
+      <summary data-lab="${id}"><span>Example</span>${title}</summary>
+      <div class="lab-content"></div>
+    </details>`).join("");
 }
-export function attachLab(root){
-  const region=root.querySelector(".lab"),panel=region.querySelector(".lab-content");
-  const render={alarm,timing,five,logic,storage,return:feedback};
-  let axis="column",gate=7;
-  panel.onclick=e=>{
-    const b=e.target.closest("button");
-    if(!b)return;
-    const d=b.dataset;
-    if(d.trialId!==undefined)panel.innerHTML=alarm(+d.trialId);
-    else if(d.pair)panel.innerHTML=five(d.pair);
-    else if(d.ring)panel.innerHTML=timing(d.ring);
-    else{
-      if(d.axis)axis=d.axis;
-      if(d.function!==undefined)gate=+d.function;
-      panel.innerHTML=logic(axis,gate);
+
+export function attachExamples(root){
+  const open=new Map();
+  for(const [,id,,render] of examples){
+    const heading=root.querySelector('[data-lab="'+id+'"]');
+    const region=heading.parentElement,panel=region.querySelector(".lab-content");
+    let axis="column",gate=7;
+    function load(){
+      if(!panel.childElementCount)panel.innerHTML=render();
     }
-    panel.querySelector('[aria-pressed="true"]'+(d.axis?"[data-axis]":d.function!==undefined?"[data-function]":""))?.focus({preventScroll:true});
-  };
-  return key=>{
-    const current=menu.some(([id])=>id===key)?key:"alarm";
-    for(const a of region.querySelectorAll("[data-lab]")){
-      if(a.dataset.lab===current)a.setAttribute("aria-current","location");
-      else a.removeAttribute("aria-current");
-    }
-    axis="column";gate=7;
-    panel.innerHTML=render[current]();
-    if(key)region.scrollIntoView({block:"start"});
-  };
+    region.ontoggle=()=>{if(region.open)load();};
+    panel.onclick=e=>{
+      const b=e.target.closest("button");
+      if(!b)return;
+      const d=b.dataset;
+      let selected;
+      if(d.trialId!==undefined){
+        panel.innerHTML=alarm(+d.trialId);
+        selected="[data-trial-id]";
+      }else if(d.pair){
+        panel.innerHTML=five(d.pair);
+        selected="[data-pair]";
+      }else if(d.ring){
+        panel.innerHTML=timing(d.ring);
+        selected="[data-ring]";
+      }else if(d.axis||d.function!==undefined){
+        if(d.axis)axis=d.axis;
+        if(d.function!==undefined)gate=+d.function;
+        panel.innerHTML=logic(axis,gate);
+        selected=d.axis?"[data-axis]":"[data-function]";
+      }else return;
+      panel.querySelector(selected+'[aria-pressed="true"]')?.focus({preventScroll:true});
+    };
+    open.set(id,()=>{
+      load();
+      region.open=true;
+      region.scrollIntoView({block:"start"});
+      heading.focus({preventScroll:true});
+    });
+  }
+  return key=>open.get(key);
 }

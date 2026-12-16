@@ -1,5 +1,7 @@
 import {programs,execute,instruction,limit,pass,step} from "./universal-engine.mjs";
 import {readerPanel,readerView} from "./reader-view.mjs";
+import {programPanel,linkProgram,liveStrip,showQueue} from "./program-view.mjs";
+import {counterOrbit} from "./program-orbit.mjs";
 import {transport,controls,lane} from "./bobbin-view.mjs";
 
 const fmt=n=>n.toLocaleString("en-US");
@@ -9,30 +11,30 @@ function layout(){
   const presets=Object.entries(programs).map(([k,[name]])=>`<option value="${k}">${name}</option>`).join("");
   return `<div class="bb um">
   <section class="card">
-    <div class="bb-head"><h2>Two counters and a jump</h2><span class="light">Source program</span></div>
-    <div class="um-grid">
+    <div class="run-editor">
       <form id="cm-editor">
-        <select id="cm-example" aria-label="Counter program">${presets}<option value="custom">Custom program</option></select>
+        <label class="run-picker"><span>Counter program</span><select id="cm-example" aria-label="Counter program">${presets}<option value="custom">Custom program</option></select></label>
         <div class="um-inputs">
           <label>A <input id="cm-a" inputmode="numeric" maxlength="64" required pattern="[0-9]+"></label>
           <label>B <input id="cm-b" inputmode="numeric" maxlength="64" required pattern="[0-9]+"></label>
         </div>
-        <label for="cm-code">Instructions · start at line 0</label>
-        <textarea id="cm-code" rows="5" maxlength="4096" autocomplete="off" autocapitalize="characters" spellcheck="false" required></textarea>
+        <label class="run-input"><span>Instructions · start at line 0</span><textarea id="cm-code" rows="3" maxlength="4096" autocomplete="off" autocapitalize="characters" spellcheck="false" required></textarea></label>
         <button class="solid">Load program</button>
         <div id="cm-error" role="alert"></div>
       </form>
-      <div>
-        <div class="bb-head"><h3>Running program</h3><b id="cm-status"></b></div>
+    </div>
+    ${programPanel(`<div class="run-code">
+        <div class="bb-head"><h3>Instructions</h3><b id="cm-status"></b></div>
         <div id="cm-list" aria-label="Loaded instructions"></div>
+      </div>`)}
+      <div class="run-counters">
         <div id="cm-values"></div>
         <div id="cm-action"></div>
+        ${liveStrip}
         ${transport("cm","Step")}
         <div id="cm-jump" class="bb-options bb-seek"></div>
       </div>
-    </div>
-
-    ${readerPanel("counter")}
+    <details class="run-inspect"><summary>Inspect the Rule 30 reads for this step</summary>${readerPanel("counter")}</details>
     <div class="um-isa">
       <p><code>INC A 1</code> Add one to A, then jump to line 1.</p>
       <p><code>DEC B 2 3</code> If B is zero, jump to 2. Otherwise subtract one and jump to 3.</p>
@@ -42,7 +44,7 @@ function layout(){
   </section>
   <section class="card">
     <div class="bb-head"><h2>Inside this step · prime encoding</h2><span class="light" id="cm-period"></span></div>
-    <p>Two verified compilers can translate the same counter program. Here a prime encoding makes small examples practical to replay bit by bit. The <a class="source" href="#simulator?computer=eight&run=track&k=141">eight-phase compiler</a> puts the whole program inside one much longer instruction.</p>
+    <p>Two verified compilers can translate the same counter program. Here a prime encoding makes small examples practical to replay bit by bit. The <a class="source" href="#simulator?computer=eight&run=track&k=141">eight-rule compiler</a> puts the whole program inside one much longer instruction.</p>
     <p id="cm-recipe"></p>
     <p id="cm-limited" hidden>The binary tape exceeds the preview budget. You can still run the counter program or try smaller starting values.</p>
     <div id="cm-tag">
@@ -101,7 +103,8 @@ export function universalView({main,params,share,navTo,shareButton,intro,compute
   const reader=readerView(main,"counter",i=>cm.jump(i));
   const cm=controls($,"cm",show,()=>pops.pause());
   const pops=controls($,"pop",showPop,()=>cm.pause());
-  let run,trial,loaded,preselect=0;
+  const playback=linkProgram(main,cm,()=>{pops.pause();reader.pause();});
+  let run,trial,loaded,preselect=0,initialTick=params.get("tick");
   function showPop(k){
     const state=trial.at(k),{phase,data,mark,append}=state;
     const {P,rules}=run.table;
@@ -122,6 +125,7 @@ export function universalView({main,params,share,navTo,shareButton,intro,compute
     if($("#cm-full").open)$("#cm-tape").textContent="Phase "+phase+" · "+(data||"ε");
   }
   function show(i){
+    playback.sync(i);
     const s=run.history[i],next=step(run.code,s),op=instruction(run.code,s.pc);
     const [name,key]=op;
     const list=$("#cm-list"),end=run.history.length-1;
@@ -142,6 +146,11 @@ export function universalView({main,params,share,navTo,shareButton,intro,compute
     pops.pause();
     trial=pass(run.table,s);
     $("#cm-tag").hidden=!!trial.limited;
+    $(".run-live").hidden=!!trial.limited;
+    if(!trial.limited){
+      $("#run-queue-title").textContent="Encoded queue · step "+fmt(i);
+      showQueue(main,trial.at(0),"The cyclic tag encoding of both counters at this step. Explore the individual pops below.");
+    }
     $("#cm-limited").hidden=!trial.limited;
     const n="2^"+s.a+" × 3^"+s.b+(Number.isFinite(trial.n)?" = "+fmt(trial.n):"");
     $("#cm-recipe").textContent="Line "+s.pc+" starts at phase "+trial.phase+". Encode A and B as "+n+
@@ -191,14 +200,15 @@ export function universalView({main,params,share,navTo,shareButton,intro,compute
     if(last.pc>=run.code.length)line(["stop","·","missing"],last.pc);
     jumpButtons($("#cm-jump"),cm,[[0,"Start"],[end,step(run.code,last)?"Replay limit":"Halt at "+fmt(end)]]);
     preselect=j;
-    cm.start(i,end);
+    playback.start(counterOrbit(run),i,end,408,initialTick);
+    initialTick=null;
     full();
     return true;
   }
   function choose(name,initial=false){
     if(name!=="custom"&&!Object.hasOwn(programs,name))name=initial?"transfer":"custom";
     sel.value=name;
-    if(name==="custom"&&!initial){cm.pause();pops.pause();code.focus();return;}
+    if(name==="custom"&&!initial){cm.pause();pops.pause();playback.pause();code.focus();return;}
     const [,x,y,src]=programs[name]??programs.transfer;
     a.value=initial?params.get("a")??x:x;
     b.value=initial?params.get("b")??y:y;
@@ -214,9 +224,9 @@ export function universalView({main,params,share,navTo,shareButton,intro,compute
   code.oninput=()=>{sel.value="custom";};
 
   $("#share").onclick=()=>{
-    cm.pause();pops.pause();
-    share(navTo("simulator",{computer,...loaded,step:cm.value,pop:trial.limited?0:pops.value}));
+    cm.pause();pops.pause();playback.pause();
+    share(navTo("simulator",{computer,...loaded,step:cm.value,pop:trial.limited?0:pops.value,...playback.position()}));
   };
   choose(params.get("example"),true);
-  return {dispose(){cm.pause();pops.pause();reader.pause();}};
+  return {dispose(){cm.pause();pops.pause();playback.dispose();reader.pause();}};
 }

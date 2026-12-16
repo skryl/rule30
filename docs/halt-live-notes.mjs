@@ -79,18 +79,18 @@ export const steps={
 
 export function results(rev,run){
   return [
-    ["Which live Queue bits control the alarm?",[
+    ["Which live queue bits control the alarm?",[
       ["Two marked candidates share one layout","Only two sites vary across four tapes. The first enabled head controls the first report at every distance.",["WatchHeadCanalPrioritySignal","Priority.exact",rev,93],run("qpriority",970)],
       ["The later head can matter or be ignored","A tick 54 edit can block a late positive and leaves the early case untouched. Loading a zero and editing that tap alone cannot create a late positive.",["WatchHeadCanalPriorityDecision","Priority.independent",rev,34],run("qpriority",54)],
       ["A common clock through the third head","Two initial rows differ at a single site. Reversing just the live read after two commands exchanges the outcomes.",["WatchHeadCanalCommonSignal","Common.decision",rev,81],run("qcommon",54)],
       ["An alarm can outlive its supposed cause","A generated bit can be changed on any tick from write through read. The read reverses and the alarm still arrives at the same time.",["WatchHeadCanalPriorityCounter","Copy.distinction",rev,28],run("qcopy",6578)],
-      ["Why natural clocks resist alignment","The elapsed strobe count at a Queue command boundary determines the command index and the consumed prefix. Equal times with a common period restrict which inputs can meet.",["WatchHeadCanalAge","Age.rigid",rev,73]],
+      ["Why natural clocks resist alignment","The elapsed strobe count at a queue command boundary determines the command index and the consumed prefix. Equal times with a common period restrict which inputs can meet.",["WatchHeadCanalAge","Age.rigid",rev,73]],
       ["One cell after many earlier appends","A prepared inspection can compare inputs after arbitrarily many prior writes. At the inspection the two full rows differ only at the live tap.",["WatchHeadCanalAgeCell","Pair.oneCell",rev,51]],
-      ["A generated bit drives Relay on every input","One actual Queue and a register give the right verdict for every word of the three-command Relay table. The contact is prepared and other inputs can enter as register commands.",["ForwardLoomRelayProbeRun","Probe.exact",rev,62]],
+      ["A generated bit drives a relay on every input","One actual queue and a register give the right verdict for every word of the three-command table. The contact is prepared and other inputs can enter as register commands.",["ForwardLoomRelayProbeRun","Probe.exact",rev,62]],
       ["A pair of tapes shares all register commands","At their different contact times, the full rows for 100z and 001z differ only in the first generated bit, for any suffix z.",["ForwardLoomRelayProbePair","Probe.paired",rev,70]],
       ["A full row with two independent input taps","The two physical inputs produce a sum and carry after twenty ticks. Their three possible states can enter another command sequence.",["CompassQueueFlareTwin","Twin.sample",rev,48]],
     ]],
-    ["How do Bell disturbances interact?",[
+    ["How do changes near the command gate interact?",[
       ["A request every seven ticks forever","On the untouched period-fifteen background every request is vetoed. Its companion cyclic tag source grows without bound.",["CompassBellApertureSevenChallenge","Edge.enlarges",rev,74],run("bdot",1631,"3/1")],
       ["An arbitrarily late positive from one cell","Lower one site to remove the last veto. Moving the site fifteen cells farther east adds ten vetoes.",["CompassBellApertureSevenSwitch","Edge.allRequests",rev,47],run("bdot",1631)],
       ["One defect after many earlier vetoes","Changing the same cell on any full return launches the same delay from that tick.",["CompassBellApertureSevenSwitch","Edge.atReturn",rev,67],run("bdot",6)],
@@ -105,7 +105,7 @@ export function results(rev,run){
       ["How many passes until a mark?","The 14-phase program on n ≥ 1 input bits reports within floor(log₂ n) + 3 passes or stays silent forever.",["SparseTagHorizon","SparseTag.logarithmic",rev,123],run("sparse",102000,"00000000001000")],
       ["One set of physical operands for two readers","The external reader can recover the initial tape from the first comparison's literal packets. The added right edge stores only the length.",["SparseTagExtract","Shared.found",rev,104]],
       ["The full interface with a linear patch","An independent stationary alarm and a passive frame reader work on one row for every input of this decidable table. The reader recomputes the source passes.",["SparseTagShared","Shared.viaPlan",rev,125]],
-      ["Exponential growth and a nonregular test","The six-phase Rise table has a stationary detector on encoded signed walks. The initial counts supply separate digits. A two-cell gate compares one pair per generation.",["CompassBellCrestRiseSeparate","Rise.nonregular",rev,27]],
+      ["Exponential growth and a nonregular test","This six-rule table has a stationary detector on encoded signed walks. The initial counts supply separate digits. A two-cell gate compares one pair per generation.",["CompassBellCrestRiseSeparate","Rise.nonregular",rev,27]],
     ]],
   ];
 }

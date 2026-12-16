@@ -5,8 +5,8 @@ export const titles={
   qislands:["One column tells you when to listen",
     "At site 1, 11100 announces a test. The next tick carries its answer. Read the same cell every tick to tell a miss from an idle stretch.",
     "Enter up to 16 bits or − for an empty tape. Try 11001100, then flip the freshly written bit at site 7. Try 01000 for an endless unmarked run."],
-  qspruce:["One Queue writes the input of another",
-    "Only the bit at site 66 differs between the two starting rows. Follow it into a generated head, through a stored result and into a second Queue program on the same orbit.",
+  qspruce:["One queue writes the input of another",
+    "Only the bit at site 66 differs between the two starting rows. Follow it into a generated head, through a stored result and into a second queue program on the same orbit.",
     "Try 1 or 0. To choose which contact the flip changes, use 1/0 for the first writer, 1/1 for the first child or 1/2 for the second writer."],
 };
 
@@ -86,7 +86,7 @@ export function results(rev,run){
     ]],
     ["One queue supplies another",[
       ["Two inputs differ only at site 66","The same periodic backgrounds and all other patch cells are fixed.",["HiddenTileSpruceCode","Spruce.single",rev,39],run("qspruce",0)],
-      ["A generated bit supplies a new tape","Both branches reach a complete second Queue input through the same physical connection.",["HiddenTileSprucePass","Spruce.Start.copied",rev,23],run("qspruce",6157)],
+      ["A generated bit supplies a new tape","Both branches reach a complete second queue input through the same physical connection.",["HiddenTileSprucePass","Spruce.Start.copied",rev,23],run("qspruce",6157)],
       ["Three ways to stop the final bit","A single change at any one of three earlier contacts suppresses the second child bit.",["HiddenTileSpruceAlarm","Spruce.veto",rev,54],run("qspruce",6255)],
       ["A fixed alarm at the second child","The same nineteen sites give a unique report on one and permanent silence on zero.",["HiddenTileSpruceAlarm","Spruce.alarm",rev,45],run("qspruce",6255)],
     ]],

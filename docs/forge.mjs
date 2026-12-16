@@ -91,7 +91,7 @@ export function forgeRun(p){
 export function forgePanel(s){
   const {w,records,reports,valid}=s.forge;
   return `<div class="choice-chart loopback-chart">
-    <div class="row spread"><h3>Forge · generated packets</h3><span data-forge-phase></span></div>
+    <div class="row spread"><h3>Generated packet pairs</h3><span data-forge-phase></span></div>
     <div class="row"><span>Input</span>${["01010","010100","011","1","000","-"].map(v=>`<button data-loop-input="${v}" data-loop-at="0" aria-pressed="${(w||"-")===v}">${v==="-"?"ε":v}</button>`).join("")}</div>
     <div class="reel-pair">
       <div class="reel-record">

@@ -58,6 +58,7 @@
 .structure-more summary{padding:16px 0}
 .structure-more details>div>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 123px;gap:2px 22px;
   padding:12px 0;border-top:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}
+#structure-studies>div>div{grid-template-columns:minmax(0,1fr) auto}
 .structure-more details span{color:var(--muted)}
 .structure-more .study-run{font-size:14px;color:var(--aqua)}
 .structure-more button{margin:10px 0 16px}
@@ -83,7 +84,7 @@
   #structure-items button{padding:8px 13px;min-height:42px}
   #structure-items button small{display:block}
   #structure-items button svg{margin-left:0}
-  .structure-more details>div>div{grid-template-columns:minmax(0,1fr)}
+  .structure-more details>div>div,#structure-studies>div>div{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:615px){
   .structure-search .outline{height:44px;width:44px;font-size:0;gap:0;padding:0}

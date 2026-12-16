@@ -30,7 +30,7 @@ export const titles={
     "A pulse crosses equal-width blocks with different travel times. Its arrival computes the parity of the ones. That bit selects an entry. One tick after the first result, the next lookup returns.",
     "Try 1011/01/10, then 010110/10/01/011010 for extra tests. Use up to 12 input bits and two tables of two bits each."],
   rpair:["The last matching pair",
-    "Two starting rows differ at just one cell. Beside that difference, the same two moving columns can follow different phases of the Canal wall for 21 updates. The next update breaks the match.",
+    "Two starting rows differ at just one cell. Beside that difference, the same two moving columns can follow different phases of the periodic relay background for 21 updates. The next update breaks the match.",
     "Choose 0 or 1. Compare the two pairs at ticks 21 and 22."],
 };
 
@@ -55,7 +55,7 @@ export const notes={
     ["HiddenTileMastLatch","Mast.State.robust",24],
     ["HiddenTileMastQueue","Mast.retryDetects",132]],
   qrunway:["One direct installation for seven tapes",
-    "The 79-cell patch has a common steering marker followed by a spacer and a Queue program. The first slot appends 1 on a one. The second appends nothing and marks a one. The input can have zero, one or two bits.",
+    "The 79-cell patch has a common steering marker followed by a spacer and a queue program. The first slot appends 1 on a one. The second appends nothing and marks a one. The input can have zero, one or two bits.",
     "At each tick compare sites 2578–2593 with 1010001110011100. All four positive tapes produce one match. The three others have none. Each of nine tested changes makes the detector silent for all time.",
     "On 10/2, changing the missed trial leaves the later low tap unchanged. The command at tick 7,090 has lost its marked interpretation. The detector stays quiet. One bit alone cannot identify the command.",
     "COMPASS_QUEUE_FLARE_RUNWAY",
@@ -128,7 +128,7 @@ export const notes={
   rpair:["A limit on tracking the background",
     "The moving pair at tick t uses sites t and t+1. Its neighboring site t+2 is the rightmost difference between two full rows. The reference phases at the start are 44 and 308. Each phase moves by −40 modulo 533 per tick.",
     "Among all 533² ordered phase pairs, the first local tests leave only three possibilities up to exchange. Lean excludes those possibilities by checking six or ten initial cells. The two rows here prove that the 21-update limit is attainable.",
-    "On one calibrated Queue orbit, the same argument limits a moving background pair immediately west of a reversing tap. A quiet, fixed alarm needs only to avoid its report word. These restrictions allow such an alarm.",
+    "On one calibrated queue orbit, the same argument limits a moving background pair immediately west of a reversing tap. A quiet, fixed alarm needs only to avoid its report word. These restrictions allow such an alarm.",
     "WATCH_HEAD_CANAL_DIAGONAL",
     ["WatchHeadCanalDiagonalWitness","Diagonal.witness",38],
     ["WatchHeadCanalDiagonalExclude","Diagonal.separate",34],
@@ -216,7 +216,7 @@ export function results(rev,run){
       ["A miss on the way to a mark","The first trial on 10 misses while a newly written parent is already present. Changing the miss or that written parent can suppress the eventual report.",["WatchHeadCanalRunwayContact","Runway.firstMiss",rev,67],run("qcanopy",770,"10/2")],
       ["A restored packet can hide a broken parse","Two changes bring the signal back on 10 even though the original marked command still has no valid positive parse at tick 7,090.",["WatchHeadCanalRunwayRecovery","Runway.stillDamaged",rev,65],run("qrestore",33415)],
       ["Two altered marked visits on one run","On 11, changing either the first or the next marked visit suppresses the report. Changing both restores a report at a different time.",["WatchHeadCanalRunwayResult","Runway.repeated",rev,48],run("qrestore",33286,"11/11")],
-      ["A head that the alarm can bypass","On the Fork installation, removing the marked head on 11 leaves the first detection time unchanged at 1,036,192.",["WatchHeadCanalForkVeto","Fork.survives",rev,90],run("qfork",7159)],
+      ["A head that the alarm can bypass","In this circuit, removing the marked head on 11 leaves the first detection time unchanged at 1,036,192.",["WatchHeadCanalForkVeto","Fork.survives",rev,90],run("qfork",7159)],
       ["Testing every positive interpretation","At a real positive launch, a highest discrepancy exactly at the data tap rules out every positive parse, including at another address.",["WatchHeadCanalForkHead","Fork.noOne",rev,16],run("qfork",770)],
     ]],
     ["Moving computations and their limits",[
@@ -225,8 +225,8 @@ export function results(rev,run){
       ["One change reverses every later choice","On the toggle run, redirecting one generated instruction corresponds to flipping one moving probe. Every later selected bit changes.",["CompassBellApertureSevenWellEffect","Well.opposite",rev,93],run("bwell",1148)],
       ["The next instruction uses a computed bit","Two independently chosen tables use parity and then a physical result. The second lookup returns one tick after the first.",["CompassBellCrestSelectorNextPhysical","Next.value",rev,13],run("bchain2",1903)],
       ["An arbitrary finite line of choices","A fresh pair of input fields supplies each additional test. Exactly one field can affect its result. Earlier history influences which one matters.",["CompassBellCrestSelectorCascadeChoice","Cascade.lookup",rev,24],run("bchain2",2774,"010110/10/01/011010")],
-      ["A limit on a moving Canal receiver","With the rightmost change immediately beside two background columns, both runs can reproduce their own phases through 21 updates. A 22nd update is impossible.",["WatchHeadCanalDiagonalExclude","Diagonal.separate",rev,34],run("rpair",22)],
-      ["A clock restriction away from the tap","Every pair of moving columns eventually departs from the exact Canal pattern if the Fast clock period lacks the full odd factor 533.",["WatchHeadCanalDiagonalPeriod","Diagonal.anywhere",rev,57],run("rpair",21)],
+      ["A limit on a moving relay receiver","With the rightmost change immediately beside two background columns, both runs can reproduce their own phases through 21 updates. A 22nd update is impossible.",["WatchHeadCanalDiagonalExclude","Diagonal.separate",rev,34],run("rpair",22)],
+      ["A clock restriction away from the tap","Every pair of moving columns eventually departs from the exact periodic relay pattern if the sending clock’s period lacks the full odd factor 533.",["WatchHeadCanalDiagonalPeriod","Diagonal.anywhere",rev,57],run("rpair",21)],
     ]],
   ];
 }

@@ -25,7 +25,7 @@ The rightmost one in a nonempty word advances four places on each pass. The evol
 \aside{\textbf{How much control is available?} The payload selects the update itself. Another finite construction can read a count in two possible states and supply the result to a NAND. A programmable branch that preserves two independently changing counters is still missing.}
 
 \evidence{\growlab{unary\&t=268}{Count the blocks}\quad\notes{WATCH_UNARY}{Decoding and update}\\
-\source{WatchCounter}{Edge.correct}\quad\source{WatchScale}{Edge.scale}\quad\source{WatchResume}{Policy.consume}}
+\source{WatchCounter}{Count}\quad\source{WatchScale}{Scale}\quad\source{WatchResume}{Consumption}}
 
 \chapter{scanner}{THE STATIONARY SCANNER}{The scanner and its memory}
 An ordinary scanner can return to the same control state without seeing the same data. This example gives a precise place to look for an earlier result in the inputs to the next gate.
@@ -58,7 +58,7 @@ The copy changes only site 296 immediately after tick 953. It has the same resta
 Varying eighteen initial sites suffices to arrange every twelve-bit prefix. A packed search found all 4,096 witnesses by input 246,294. An independent replay checked 49,152 readings. A full Lean run assembled 256 groups of sixteen cases, proving every prefix and the detector behavior throughout the twelve passes. The general scanner theorem holds indefinitely. The choice of an arbitrary prefix is verified up to length twelve.
 
 \evidence{\growlab{scanraw\&flip=1\&t=3587}{Change the answer}\quad\growlab{scanner\&t=29927}{Set a target}\quad\notes{SCANNER_SEARCH}{Full certificate}\\
-\source{CompassScanner}{Live.gates}\quad\source{CompassChange}{influence}\quad\source{CompassPrefixes}{all\_programs}}
+\source{CompassScanner}{Gates}\quad\source{CompassChange}{Influence}\quad\source{CompassPrefixes}{All programs}}
 
 \chapter{writing}{THE STATIONARY SCANNER}{Write a gate at a fixed station}
 The unmodified scanner evaluates the same local expression at every visit. A more general controller can tell the station to use the sample, negate it or write either constant instead.
@@ -97,7 +97,7 @@ For the NAND row the program can append \code{I} to distinguish the answer from 
 \aside{\textbf{Why this is a gate.} The same initial word works for all four assignments. Each input controls only its own command. The preparation never has to compute the requested two-bit function. The row supplies the interaction.}
 
 \evidence{\growlab{write\&t=8855}{Try the commands}\quad\growlab{writegate\&t=6221}{Build a gate}\quad\notes{COMPASS_WRITE}{All 16 words}\\
-\source{CompassProgram}{At.observe}\quad\source{CompassShort}{short\_active}\quad\source{CompassSilence}{reportsShort}}
+\source{CompassProgram}{Fixed site}\quad\source{CompassShort}{Short run}\quad\source{CompassSilence}{Report}}
 
 \chapter{chain}{THE STATIONARY SCANNER}{Two dependent gates at one site}
 Pick any two binary Boolean functions $G$ and $F$. We want $X=G(A,B)$ followed by $Y=F(X,C)$, with the actual bit $X$ serving as the next input. There are 256 choices of the two functions. The construction works on all eight assignments for each choice.
@@ -125,7 +125,7 @@ Each candidate word supplies a pair of basic functions. The compiler can indepen
 \aside{\textbf{Exact final detection.} A trailing pair of commands labels the final answer. A fixed detector on sites $-4972$ through 296 fires if and only if the time is 11,489 and the result is one. On zero it stays silent forever. The input patch is finite on period-101 and blank tails. Extending this compiler to arbitrary circuit depth remains open.}
 
 \evidence{\growlab{gatepair\&t=11489}{Double NAND}\quad\growlab{gatepair\&flip=1\&t=11489}{Change the first answer}\quad\notes{SCANNER_CHAIN}{Eight words}\\
-\source{CompassCompiler}{compiler}\quad\source{CompassChain}{Valid.causal}\quad\source{CompassCompiler}{detected}}
+\source{CompassCompiler}{Compiler}\quad\source{CompassChain}{Causality}\quad\source{CompassCompiler}{Detection}}
 
 \chapter{quad}{A CYCLIC PROGRAM}{Eight instructions on a growing word}
 A stationary controller can repeat a list of instructions forever. The previous result determines whether the next instruction is sensitive to its data input. Unlike a fixed register pair, the rest of this word keeps growing.
@@ -155,7 +155,7 @@ Initialize with flag one and data 19. Repeat implication. No cell to the right o
 \aside{\textbf{What this tells us.} Forty separate tests establish forty distinguishable delays. To use those locations as a memory we need a way to set and select the records during an ordinary computation. The next experiment records two independent values.}
 
 \evidence{\growlab{quadops\&t=4352}{Run all eight}\quad\growlab{quadlag\&flip=1\&t=15232}{Clear record 39}\quad\notes{QUAD_COMMAND}{Program}\\
-\source{Quad/CommandProgram}{computer}\quad\source{Quad/CommandLagTrace}{delayed}}
+\source{Quad/CommandProgram}{Machine}\quad\source{Quad/CommandLagTrace}{Delayed use}}
 
 \chapter{paired}{A CYCLIC PROGRAM}{Retrieve two bits after a reset}
 The previous flag alone cannot tell us which of four possible initial inputs we had. If a program resets the flag before using those inputs, the later gates must obtain information elsewhere.
@@ -185,7 +185,7 @@ For example, $A\to\neg p$ equals $(p\land q)\lor\neg p$, which is $p\to q$. The 
 \aside{\textbf{Beyond one pass.} A final erase checks the last result. The controller starts the next cycle after 19,312 ticks. The five named functions are established on the first cycle. The entire data word changes before the second.}
 
 \evidence{\growlab{quadrecall\&t=3816}{One record}\quad\growlab{quadpair\&t=18504}{Two records}\quad\notes{QUAD_COMMAND_PAIR}{All inputs}\\
-\source{Quad/CommandRecall}{retained}\quad\source{Quad/CommandPairCause}{causal}}
+\source{Quad/CommandRecall}{Retention}\quad\source{Quad/CommandPairCause}{Causality}}
 
 \chapter{fourreturns}{A CYCLIC PROGRAM}{Four answers come back after resets}
 Can the result of a gate survive the loss of its flag, return as data and cause the next write? A 290-instruction program demonstrates this four times in one cycle. The two inputs again occupy sites 7 and 8.
@@ -213,7 +213,7 @@ With $p=q=1$ clear only site 1,625 just after tick 7,616. The four partner opera
 \aside{\textbf{What remains.} Lean checks the ordinary trajectory for all four input pairs, the single altered trajectory and separate tests of each transfer. The program repeats every 78,880 ticks. A proof of the same four recoveries in every cycle would have to handle the changing data word.}
 
 \evidence{\growlab{cascade\&t=78336}{Trace the chain}\quad\growlab{cascade\&flip=1\&t=78336}{Clear a record}\quad\notes{QUAD_COMMAND_RELAY}{Complete table}\\
-\source{Quad/CommandRelayFinish}{unedited}\quad\source{Quad/CommandRelayAlarm}{different}}
+\source{Quad/CommandRelayFinish}{Unedited run}\quad\source{Quad/CommandRelayAlarm}{Comparison}}
 
 \chapter{shuttle}{REPEATED TRANSFERS}{A record chooses the next operand}
 The \readat{fourreturns}{four returns} operate deep inside growing data. A second layout makes a different tradeoff. Its records are nearby, and the law for storing, reloading and computing holds on \emph{every} visit.
@@ -240,8 +240,8 @@ Home reloads & Tick 2,594 & Tick 3,729\\
 
 \aside{\textbf{What is selected?} Both gates run. $C$ selects the first one that can use its data. The two-stage transfer law holds for every cycle and arbitrary finite right words. The interpretation of its data as $A,B$ is specific to this first choice.}
 
-\evidence{\notes{QUAD_SHUTTLE}{Both transfers and all inputs}\quad\source{Quad/ShuttleOrbit}{stationary}\\
-\source{Quad/ShuttleRead}{autonomous}\quad\source{Quad/ShuttleRead}{select}}
+\evidence{\notes{QUAD_SHUTTLE}{Both transfers and all inputs}\quad\source{Quad/ShuttleOrbit}{Fixed site}\\
+\source{Quad/ShuttleRead}{Unedited run}\quad\source{Quad/ShuttleRead}{Selection}}
 
 \chapter{deep}{GENERATED MEMORY}{How deep can a decision reach?}
 A fixed number of visible register bits can hide differences farther out in the row. We can now put a decision on those differences. For every requested depth $k$, two visits to the \readat{vault}{side storage loop} can agree throughout the first $k$ payload cells while a common physical reader still makes different decisions.
@@ -271,8 +271,8 @@ A separate 614-tick continuation transfers the loaded high bit back to the side 
 
 \aside{\textbf{The quantifier matters.} For every pair of different visits we can prepare one reader that works for either payload. The proof uses their common history in that preparation. We still need one reader that can choose how deep to go while it runs.}
 
-\evidence{\notes{WATCH_RAY}{Scan, load and rewrite}\quad\source{WatchRayCompare}{separate}\\
-\source{WatchRayLong}{arbitrarily\_far}\quad\source{WatchRayStore}{written}}
+\evidence{\notes{WATCH_RAY}{Scan, load and rewrite}\quad\source{WatchRayCompare}{Separation}\\
+\source{WatchRayLong}{Distance}\quad\source{WatchRayStore}{Write}}
 
 \chapter{simultaneous}{READING A GROWING RECORD}{Many old answers on one row}
 Could a single row display every answer we have selected up to now? A sparse schedule makes this possible. The newest answer stays at the station and each older answer occupies its own cell to the right.
@@ -303,5 +303,5 @@ The increasing delays reproduce a half-row in the right-moving frame. Cell agree
 
 \aside{\textbf{Storage versus retrieval.} The theorem tells an outside observer exactly where to read. It does not yet provide the running program with an instruction that chooses an arbitrary earlier result and brings it back to the station.}
 
-\evidence{\notes{COMPASS_PARALLEL}{Positions and induction}\quad\source{CompassParallel}{many}\quad\source{CompassParallel}{growing}\\
-\source{CompassParallel}{copied}\quad\source{CompassParallel}{parallel}}
+\evidence{\notes{COMPASS_PARALLEL}{Positions and induction}\quad\source{CompassParallel}{Many answers}\quad\source{CompassParallel}{Growth}\\
+\source{CompassParallel}{Copies}\quad\source{CompassParallel}{Parallelism}}

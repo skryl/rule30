@@ -71,7 +71,7 @@ export function wheelPanel(s){
   const {input,edit}=s.wheel;
   const choice=(label,value,active)=>`<button data-loop-input="${value}" data-loop-at="0" aria-pressed="${active}">${label}</button>`;
   return `<div class="choice-chart loopback-chart">
-    <div class="row spread"><h3>Wheel · two arrivals</h3><span data-wheel-phase></span></div>
+    <div class="row spread"><h3>Two-slot queue · two arrivals</h3><span data-wheel-phase></span></div>
     <div class="row"><span>Input</span>${["00","01","10","11"].map(v=>choice(v,v,input===v&&edit===null)).join("")}
     <span>Invert arrival</span>${choice("First",input+"/1",edit===0)}${choice("Second",input+"/2",edit===1)}</div>
     <div class="reel-pair">

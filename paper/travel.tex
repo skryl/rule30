@@ -29,7 +29,7 @@ The incoming bits in this run spell \code{00101}. A finite program can select a 
 \aside{\textbf{Test the connection.} Change the first NAND input from one to zero. The first state becomes one. Compare where the two runs differ, then find the first incoming bit that forces both outputs to zero.}
 
 \evidence{\growlab{front\&t=1990}{First arrival}\quad\growlab{frontnor\&t=11693}{Run the NOR chain}\quad\notes{TRAVELING_NOR}{Reproduce}\\
-\source{FrontAbsolute}{Gate.new\_site}\quad\source{PulseComputer}{Launch.feedback}}
+\source{FrontAbsolute}{New address}\quad\source{PulseComputer}{Feedback}}
 
 \chapter{travel}{MOVING GATES}{Two cells feed each other}
 The preceding NOR chain has an input stream and one bit of history. A traveling pair gives the next gate two bits of history. The first output is the new answer. The second saves one of its inputs for the following operation.
@@ -52,7 +52,7 @@ A second command T maps $(X,Y)$ to $(X,\neg Y)$. It takes 195 ticks and moves bo
 \aside{\textbf{Compare the two-register machines.} The \readat{duet}{uniform compiler} can implement any map on the pair. Here the simpler transfer makes it easy to see exactly when an old $X$ becomes the second input. Neither construction alone permits an unbounded number of registers.}
 
 \evidence{\growlab{travelpair\&t=5367}{Follow three NANDs}\quad\notes{TRAVELING_PAIR}{Timings and inputs}\\
-\source{PairComputer}{Launch.orbit}\quad\source{PairComputer}{Launch.feedback}}
+\source{PairComputer}{Joint orbit}\quad\source{PairComputer}{Feedback}}
 
 \chapter{streams}{MOVING GATES}{A countdown computes NAND}
 A value can control how quickly a computation proceeds. Give a row of blocks a fixed time to disappear, then ask whether any remain. A change in speed can answer a Boolean question.
@@ -78,7 +78,7 @@ Changing the register just after tick 420 changes the speed. The two runs now gi
 \aside{\textbf{Where the supply comes from.} The controller equations for a whole cycle are solved together. Moving outward along the left input requires only a finite state, so the supply eventually repeats. A chosen nonempty cycle has one fixed left background, independent of how many rounds we inspect.}
 
 \evidence{\growlab{speednand\&t=630}{Change the speed}\quad\notes{WATCH_RELAY}{One instruction}\quad\notes{WATCH_RELAY_CYCLE}{Periodic supply}\\
-\source{WatchRelayRepeat}{registers}\quad\source{WatchRelayEffect}{decisive}}
+\source{WatchRelayRepeat}{Registers}\quad\source{WatchRelayEffect}{Change test}}
 
 \chapter{vault}{STORAGE THROUGH RESET}{A bit outside the reset word}
 If the visible register is identical after every operation, can a previous answer still affect the next one? Yes. At an instruction boundary all 42 cells of the register code have returned to the same pattern. Five sites beyond that code a cell $H$ still holds a bit. The next instruction uses it.
@@ -110,7 +110,7 @@ Start with $H=0$ and repeat \code{01}, the command with no wait and $b=1$. The c
 {\small\color{graytext}The three marked cells give the two registers and $H$. The last column gives $H$ on the ordinary and altered runs, in that order. The product changes every later stored bit in this loop.\par}
 
 \evidence{\growlab{vault\&t=1496}{Inspect both registers}\quad\notes{WATCH_VAULT}{Side storage}\\
-\source{WatchVaultCycle}{recurring}\quad\source{WatchVaultDecisive}{decisive}}
+\source{WatchVaultCycle}{Recurrence}\quad\source{WatchVaultDecisive}{Change test}}
 
 \chapter{journey}{RETURNING DATA}{Return to one physical address}
 A moving register needs a clock and a position to find its next input. Here the address stays fixed. Start with a bit $b$ at site 149. All control lies strictly to the left. The instruction works with any choice of cells to the right.
@@ -139,7 +139,7 @@ Use the two instructions \code{0I/1S} on input one. First, distance zero and inv
 \aside{\textbf{What composes.} The proof restores the exact entry condition of the next instruction after each return. This permits any finite sequence of distances and operations. A controller that selects its own future destinations from returned data would be a further advance.}
 
 \evidence{\growlab{journey\&t=12070}{Follow the second trip}\quad\notes{COMPASS_TRIP}{Initial row and timeline}\\
-\source{CompassTrip}{Active.gate}\quad\source{CompassStation}{Station.step}\quad\source{CompassStation}{Station.signal}}
+\source{CompassTrip}{Gate}\quad\source{CompassStation}{Station update}\quad\source{CompassStation}{Signal}}
 
 \chapter{lasting}{LASTING INFLUENCE}{Where can we find an old bit?}
 Suppose two initial rows differ at exactly one cell. A difference that keeps traveling out of reach is of limited use. Here the difference recurs within a bounded wait along a known line. We can build a gate that uses it after an arbitrarily long delay.
@@ -160,4 +160,4 @@ In a second construction the left preparation is common to both input values. Fo
 \aside{\textbf{The distinction.} The first pair of fixed rows gives observations forever. The late gate uses a preparation chosen for its delay. Recovering an arbitrary sequence of independently written bits would require a stronger construction.}
 
 \evidence{\growlab{lasting\&word=48\&t=474}{Compare both orbits}\quad\notes{COMPASS_PHASE}{Patterns and proof}\\
-\source{CompassPhase}{polarity}\quad\source{CompassSingle}{read\_late}}
+\source{CompassPhase}{Polarity}\quad\source{CompassSingle}{Late read}}

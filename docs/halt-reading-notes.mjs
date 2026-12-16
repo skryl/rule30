@@ -107,7 +107,7 @@ export function results(rev,run){
       ["One external counter follows every program","The reader consumes framed rows in order. Its counter can grow without limit. Here it reads a one at the second instruction.",["OneClock","One.exact_signal",rev,42],run("qreader",30977)],
       ["The second gap test","A zero needs another comparison. The same one-letter input now appends zero, then exhausts.",["OneRead","One.lowHead",rev,37],run("qreader",30977,"0")],
       ["Recover the count from the next row","A pair of consecutive scans suffices to compare a gap and restore the counter. No saved copy of a row is required.",["OneStream","One.consume_eq",rev,56],run("qreader",257)],
-      ["At a genuine opening","The Abacus terminal configuration gives a literal three-tap signature. This small example reaches the singleton one in the marked slot.",["CompassAbacusPulse","Abacus.literal",rev,34],run("qalias",180224,"01")],
+      ["At a genuine opening","The final state of the prime-encoded counter machine gives a literal three-tap signature. This small example reaches the singleton one in the marked slot.",["CompassAbacusPulse","Abacus.literal",rev,34],run("qalias",180224,"01")],
       ["Copies without a halt","A read between openings can have the right signature on a nonhalting input. The two-entry example cycles forever.",["CompassAbacusPulse","Abacus.falsePositive",rev,77],run("qalias",409600)],
     ]],
     ["A physical alarm in one column",[

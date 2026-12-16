@@ -1,5 +1,5 @@
 // A fixed station on the growing word, and a moving tap on the
-// compact Queue panel. Neither observer changes any cell.
+// compact queue panel. Neither observer changes any cell.
 import {row} from "./engine.mjs";
 import {packedOrbit} from "./weighted-engine.mjs";
 import {rayOrbit} from "./ray.mjs";

@@ -29,9 +29,9 @@ Exactly one of these patterns appears every 48 ticks, starting at zero. None occ
 
 \trial{Send one raw bit}Use a fixed period-101 left tail, a 1 at site 0 and the low 13 bits of 4,521 for true or 4,525 for false at sites 1 to 13, low bit first. Only site 3 varies. Whatever lies farther right, site $k+1$ holds the bit on tick $10k+2$ for every $k\geq0$.
 
-\evidence{\notes{REGISTER}{NAND fold}\quad\source{WireEncoding}{Wire.observe}\quad
-\source{WireEncoding}{Wire.tape}\quad\notes{COUNTER}{Two copies}\\
-\source{RightMemory}{RightMemory.robust}\quad\notes{RIGHT_MEMORY}{Right-moving example}}
+\evidence{\notes{REGISTER}{NAND fold}\quad\source{WireEncoding}{Signal read}\quad
+\source{WireEncoding}{Tape}\quad\notes{COUNTER}{Two copies}\\
+\source{RightMemory}{Robust memory}\quad\notes{RIGHT_MEMORY}{Right-moving example}}
 
 \chapter{gates}{REVERSIBLE LOGIC}{Controls, pulses and recent history}
 For a Toffoli gate, two bits $a,b$ decide whether a third bit $x$ flips. Applying the gate twice recovers all three inputs.
@@ -56,7 +56,7 @@ One packet reader can show 1 on every read while the 234 cells behind it store t
 
 \aside{\textbf{What connects these examples?} The control signals are physical bits. A general computer needs to choose future pulses using its own results, with room for an unknown number of steps.}
 
-\evidence{\source{Toffoli}{Word.gate}\quad\runlab{toffoli}{Countdown}\quad\runlab{pulses}{Pulses}\quad
+\evidence{\source{Toffoli}{Word test}\quad\runlab{toffoli}{Countdown}\quad\runlab{pulses}{Pulses}\quad
 \notes{MOVING}{Moving registers}\quad\notes{WAKE}{Five-bit history}\quad\notes{CLOCK_TILES}{Delay line}}
 
 \chapter{18}{READOUT AND ROUTING}{Where does the computation happen?}
@@ -84,8 +84,8 @@ Allow sixteen more ticks per column up to column 34,860. The proof finds 4,116 c
 
 \aside{\textbf{Who selects the function?} The observer chooses the tap and phase. The patch is unchanged. The router on this page produces a packet that another physical command can use immediately.}
 
-\evidence{\source{RoutingLoad}{Triple.execute}\quad\source{ClockTiles}{ClockTiles.parallel}\quad
-\source{Lookup}{Lookup.lookup}\quad\runlab{lookup}{Edit a truth table}}
+\evidence{\source{RoutingLoad}{Three gates}\quad\source{ClockTiles}{Parallel blocks}\quad
+\source{Lookup}{Lookup}\quad\runlab{lookup}{Edit a truth table}}
 
 \chapter{07}{FEEDBACK EXPERIMENT}{Does a written bit come back?}
 Pop a bit $a$ from the front of a queue, keep it as the new register and append NAND of $a$ and the old register $r$. If $w$ denotes the remaining bits, the desired update is
@@ -128,7 +128,7 @@ For an all-ones queue and either starting register $r$, write $u$ and $v$ for th
 
 \aside{\textbf{Where the construction stops.} The initial constants were chosen by fitting a finite family of truth tables, one sample after another. Keep the row unchanged and take one more step. On the all-zero input, the two-bit queue reads \code{101} instead of \code{011} at tick 1,344. The other two sizes also fail on the next sample. These templates alone cannot run indefinitely.}
 
-\evidence{\source{FixedQueue}{FixedQueue.two\_orbit}\quad\source{FixedQueue}{causal\_three}\quad\source{FixedQueue}{four\_limit}\quad\href{\site\#circuits}{Replay the test}}
+\evidence{\source{FixedQueue}{Two cells}\quad\source{FixedQueue}{Three cells}\quad\source{FixedQueue}{Four-cell limit}\quad\href{\site\#circuits}{Replay the test}}
 
 \chapter{08}{FEEDBACK}{A write that returns indefinitely}
 The fixed queues stop giving the requested answers after three rotations. A smaller device has a return invariant for every round. Place \code{01RCD} at sites $-2$ through 2. Repeat \code{11100} to the left in increasing site order. The right continuation is arbitrary.
@@ -149,8 +149,8 @@ A second layout begins with \code{x001}. Each command has a 456-cell packet. At 
 
 Two disjoint fields specify the results for incoming 0 and 1. The returning bit selects between them. Changing any one leg of the return path substitutes an operand for the remaining computation. The unread program stays intact.
 
-\evidence{\source{Loop}{Loop.selector}\quad\source{Loop}{Ready.retain\_write}\quad
-\source{Forward}{Forward.mux}\quad\runlab{forward}{Try the return path}}
+\evidence{\source{Loop}{Selection}\quad\source{Loop}{Write retention}\quad
+\source{Forward}{Multiplexer}\quad\runlab{forward}{Try the return path}}
 
 \chapter{crossing}{WRITING AN INSTRUCTION}{Reading a rewritten command}
 In the left-moving two-bit circuit, place \code{C01110} beside \code{X110Y}. The register moves two sites left in four ticks. Its next bits are

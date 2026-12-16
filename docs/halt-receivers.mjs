@@ -131,7 +131,7 @@ export function fastest(p){
     events.push(q);
   }
   check(first===end);
-  return lesson(sim,p,events,null,"First contacts on the Canal wall",
+  return lesson(sim,p,events,null,"First contacts on the periodic relay background",
     "Each interval spans 41 cells. The kernel proves that these are the earliest possible arrival times.",{first,n,phase});
 }
 

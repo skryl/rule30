@@ -176,7 +176,7 @@ const byGroup={
   "Simulation":["simulation"],
   "Generated inputs and repeated tests":["queue","logic"],
   "External reading and physical alarms":["halt","readback"],
-  "Queue and Bell signals":["queue","signal"],
+  "Queue signals and command gates":["queue","signal"],
   "Live register inputs":["register","queue"],
   "Live comparisons":["logic","queue"],
   "Generated letters and gates":["gates","queue"],

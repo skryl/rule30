@@ -33,7 +33,7 @@ function install({mode,word}){
   return {seed:row(little(x,binary?51:39),1,west),x,tape,edit,binary,w,which,opts};
 }
 
-// The Queue tap of rank r is where the right-moving frame first
+// The queue tap of rank r is where the right-moving frame first
 // differs after 2 * 2^r ticks, scanning from the eastern end.
 function tap(x,r){
   let y=x;
@@ -91,7 +91,7 @@ export function directClock(p){
     const {t,site,w,mark,slot,raw,write,next,generated}=v;
     if(!w){
       if(site!==null)put(t,site,1,"Empty","No bit remains",
-        "The empty delimiter is high at site "+site+". The Queue is now empty. The stationary clock has not yet responded.","End tap");
+        "The empty delimiter is high at site "+site+". The queue is now empty. The stationary clock has not yet responded.","End tap");
       else put(t,0,1,t?"Empty":"In","The tape is empty",
         "The target is a one read in slot 1. Running out of symbols leaves the oscillator in phase.","Site 0");
       continue;

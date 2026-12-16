@@ -24,9 +24,9 @@ Ray $r$ is site $t+r$ at tick $t$. A moving header displays the table. The obser
 \aside{\textbf{Does the observer change the cells?} No. Removing it leaves exactly the same sequence of rows. The observer decides which rows count as instructions. An empty result during a search can have a completely different meaning from an empty result at an instruction boundary.}
 
 \evidence{\notes{COMPASS_QUEUE}{Encoding and examples}\quad
-\source{CompassQueueState}{command}\quad
-\source{CompassQueueTrial}{exactTrial}\quad
-\source{CompassQueueMarked}{marked}}
+\source{CompassQueueState}{Command}\quad
+\source{CompassQueueTrial}{Trial}\quad
+\source{CompassQueueMarked}{Marker}}
 
 \chapter{queueband}{SURVIVING DATA}{A zero ahead of a new zero}
 Use the table $[0,\varepsilon]$ and tape \code{10}. The first instruction removes the one and appends a zero. The old zero must survive. The reader sees two zeros on the next two steps and then confirms the empty tape.
@@ -54,7 +54,7 @@ Let $r$ be the strobe index after the pop. For a nonempty appendant $v$, search 
 The first positive match with the saved strip comes exactly $r$ strobes later, since $0<r\leq2^k$. This restores the original survivors and appends $v$. The old zero in the example occupies the same bit addresses throughout the two launch states.
 
 \evidence{\notes{COMPASS_QUEUE}{Derivation}\quad
-\source{CompassQueueBand}{period}\quad
+\source{CompassQueueBand}{Period}\quad
 \source{CompassQueueKeep}{Surviving records}\quad
 \growlab{tagqueue\&word=10\&state=1\&t=71936}{Read the first zero}}
 
@@ -78,12 +78,12 @@ Empty & 42,592 & 29,280 & \code{000} & \code{000}\\
 \sectiontitle{The physical readout}
 At an instruction boundary, ray 2 signals empty. Rays 15 and 142 signal a zero and a one respectively. Rays 69, 85 and 119 each signal a one at one specific phase of the table. Three adjacent cells also distinguish all seven possibilities. A 13-state clock on the right drives this display. Each data digit encodes one bit and a contribution from its successor. Modulo 13, contributions from every later symbol cancel.
 
-This layout, called Ring, accepts arbitrary three-entry tables. The observer holds the table of return counts. The same input gives exactly the same initial row for every such table. Changing the observer changes which later rows represent instructions.
+This layout accepts arbitrary three-entry tables. The observer holds the table of return counts. The same input gives exactly the same initial row for every such table. Changing the observer changes which later rows represent instructions.
 
 \aside{\textbf{Compare the same cell.} At tick 4,704, site 4,823 is high on \growlab{tagmark\&word=000\&t=4704}{the first tape} and \growlab{tagmark\&word=001\&t=4704}{the second}. Only the second run starts an instruction then. A detector that checked this pulse at every tick would give false positives.}
 
 \evidence{\notes{COMPASS_RING}{Code table}\quad\source{CompassRingSignal}{Signals}\quad
-\source{CompassRingTriple}{Three cells}\quad\source{CompassRingRun}{Pilot}}
+\source{CompassRingTriple}{Three cells}\quad\source{CompassRingRun}{Timing signal}}
 
 \chapter{beam}{TIMING THE RETURN}{Two cells that end an append}
 The \readat{tagmark}{three-entry queue} can dispense with the saved strip of cells. First consider a nonempty appendant and a surviving tape. Start a cursor at zero after removing the head. Move right one site per tick as the reader searches to the end. Reverse for a time specified by the table entry and the last occupied address. Move right again until the cursor returns to zero.
@@ -115,7 +115,7 @@ Both runs append a zero. Their measured widths agree. The reader retains the dif
 In his Rule 110 compiler, Matthew Cook gives two signals. The spatial word \code{01101001101000} appears if and only if the simulated Turing machine halts. The time sequence \code{110101010111111} on some single cell works too. A detector may simply look for either specified event without reconstructing any instructions.
 
 \sectiontitle{An obstruction for the two queues}
-Fix a program in \readat{tagqueue}{Queue} or \readat{tagmark}{Ring}. Each input starts at some point on a common sequence of moving rows. In either layout, \emph{every input produces exactly the same set of finite spatial words and the same set of finite time words}. This includes words of any length. The answer to a nontrivial halting question cannot be encoded by the presence of such a word.
+Fix a program in the \readat{tagqueue}{blank-tail} or \readat{tagmark}{three-rule} layout. Each input starts at some point on a common sequence of moving rows. In either layout, \emph{every input produces exactly the same set of finite spatial words and the same set of finite time words}. This includes words of any length. The answer to a nontrivial halting question cannot be encoded by the presence of such a word.
 
 In the frame travelling one cell right per tick the rule becomes
 \[

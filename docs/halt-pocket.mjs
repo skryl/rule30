@@ -1,4 +1,4 @@
-// Pocket uses two appointments. Both bits enter through one raw Queue launch.
+// Pocket uses two appointments. Both bits enter through one raw queue launch.
 // The source interpreter only annotates cells after the physical simulation.
 import {row} from "./engine.mjs";
 import {packedOrbit} from "./weighted-engine.mjs";

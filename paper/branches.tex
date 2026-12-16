@@ -33,8 +33,8 @@ For initial rank $z_0$, the word \code{011100001101010101} occurs at sites $-17$
 
 \aside{\textbf{What is missing?} The directions repeat every four steps. The detector sees the entire count reach zero, but this signal still has to change the course of the computation.}
 
-\evidence{\notes{COMPASS_SWITCH}{Encoding and replay}\quad\source{CompassSwitchFeedback}{select, use}\quad
-\source{CompassSwitchAlarm}{alarm.exact}\\
+\evidence{\notes{COMPASS_SWITCH}{Encoding and replay}\quad\source{CompassSwitchFeedback}{Reversal}\quad
+\source{CompassSwitchAlarm}{Exact alarm}\\
 \growlab{duplex\&word=-4\&state=1}{Try the fixed-direction counter}}
 
 \chapter{borrow}{A ZERO TEST WITH AN EFFECT}{A zero flag controls a second register}
@@ -62,5 +62,5 @@ Store each bit $x$ in a pair $(x,1)$ and process the least significant bit first
 \sectiontitle{What the next pass reads}
 Later passes recover the old and updated words and the same flag. They replay this calculation. The next goal is to feed the updated words into another instruction while preserving whichever register it leaves alone. A two-counter machine also needs an unbounded extension for the numbers and a reusable program position.
 
-\evidence{\notes{FORWARD_BORROW}{Encoding and examples}\quad\source{ForwardBorrow}{machine, switched}\\
-\source{ForwardBorrowArithmetic}{physical\_balance}\quad\source{ForwardBorrowClock}{sequence}}
+\evidence{\notes{FORWARD_BORROW}{Encoding and examples}\quad\source{ForwardBorrow}{Switching}\\
+\source{ForwardBorrowArithmetic}{Balance}\quad\source{ForwardBorrowClock}{Sequence}}

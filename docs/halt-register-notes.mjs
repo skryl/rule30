@@ -22,8 +22,8 @@ export const notes={
     "S exchanges A and B. C advances A to B, B to C and C to A. M takes A to B and both B and C to C. Four instructions suffice for every transformation of these three states.",
     "After L operations, A produces 0011 at sites −2 through 1 at tick 5,434 L + 36. The detector never matches on either other state. The browser shows a finite light cone. The Lean proof covers permanent silence.",
     "COMPASS_QUEUE_FLARE_TWIN",["CompassQueueFlareTwin","Twin.sample",48],["CompassQueueFlareTwinResult","Twin.observe",49]],
-  qthree:["Read three physical Queue positions",
-    "At period 64 the Queue launch word has three independent taps. The first two physical cells contain the complements of a and b. The last contains c. Only these sites vary for a fixed script.",
+  qthree:["Read three physical queue positions",
+    "At period 64 the queue launch word has three independent taps. The first two physical cells contain the complements of a and b. The last contains c. Only these sites vary for a fixed script.",
     "At tick 23 the register holds c and (NOT a) AND b AND (NOT c). Thus 010 gives A, any word ending in one gives C, and the rest give B. The same S, C and M operations now act on these three states.",
     "A stationary 0011 reports the final state A at tick 5,434 L + 39. A separate compilation for the cyclic program 0, 1, empty uses this register. It misses the generated mark on 00001. The raw scripts here let you build your own test.",
     "COMPASS_QUEUE_FLARE_THREE",["CompassQueueFlareThree","Three.sample",50],["CompassQueueFlareThreeResult","Three.observe",49],["CompassQueueFlareThreeAlarm","Triplet.exact",79]],
@@ -59,7 +59,7 @@ export const steps={
 export function results(rev,run){
   return [
     ["What can the next gate read?",[
-      ["Program the sum and carry","Two Queue sites produce a half adder. Track both indicators after any prefix of a three-state program.",["CompassQueueFlareTwinResult","Twin.observe",rev,49],run("qsum",20)],
+      ["Program the sum and carry","Two queue sites produce a half adder. Track both indicators after any prefix of a three-state program.",["CompassQueueFlareTwinResult","Twin.observe",rev,49],run("qsum",20)],
       ["A literal three-input test","Three independent sites give 010 detection and a copy of the last bit. Both can be reused by further instructions.",["CompassQueueFlareThree","Three.sample",rev,50],run("qthree",23)],
       ["A head beside a zero","On all inputs to the table 1, 1, 01, site 8 is the live head at every monitored command. An adjacent 01 is the first mark.",["CompassBellCrestGlimpseRibbon","Glimpse.directCertificate",rev,111],run("bglimpse",598)],
       ["Two points where the head can change","Toggle the head at site 17 or its complement at site 12. Either change reverses this visit’s verdict.",["CompassBellCrestGlimpseHead","Glimpse.line",rev,35],run("bglimpse",594,"12/2/1011010")],
@@ -68,9 +68,9 @@ export function results(rev,run){
       ["The missing operand pair","Three pairs arise naturally. Both sites can be set independently in diagnostic runs. All four pairs select the correct entry.",["CompassBellApertureSevenPairCircuit","PairGate.arbitrary",rev,47],run("bpair",5901,"0/4/17/10")],
     ]],
     ["Can a late arrival come from an early decision?",[
-      ["A mark after two full passes","One changed Queue cell distinguishes a perpetual writer from a mark after two generations. The three input taps were read at tick 22.",["CompassQueueFlareCascadePair","Cascade.paired",rev,155]],
+      ["A mark after two full passes","One changed queue cell distinguishes a perpetual writer from a mark after two generations. The three input taps were read at tick 22.",["CompassQueueFlareCascadePair","Cascade.paired",rev,155]],
       ["Every input of a growing program","The cyclic table 100, 1, empty has an exact four-cell alarm for every tape. A length-only delay lets the source reach its mark first.",["CompassQueueFlareCascadeRun","Cascade.correct",rev,99]],
-      ["Timing after arbitrarily many actual writes","Cadence reports inside the first marked command even when active writes precede it. The sender decides at tick 180. Input length sets the delay.",["WatchHeadCanalCadenceAlarm","Cadence.firstMark",rev,32]],
+      ["Timing after arbitrarily many actual writes","The phase clock reports during the first marked command even when active writes precede it. The sender decides at tick 180. Input length sets the delay.",["WatchHeadCanalCadenceAlarm","Cadence.firstMark",rev,32]],
     ]],
   ];
 }

@@ -27,7 +27,7 @@ The outbound taps advance one site every ten ticks. After the turn the bit moves
 \trial{A remote switch}On a period-101 carrier, clearing one site at $-12\,161$ creates the first moving marker at tick 13,500 and an incoming register 26 ticks later. More distant switches permit arbitrarily late turns. The present switch is installed at the start. We want a decision made during execution to trigger the turn.
 
 \evidence{\growlab{trip\&t=120}{Return to the sender}\quad\growlab{marker\&flip=1\&t=13500}{Clear a switch}\quad
-\source{RoundTrip}{FastReturn.detects}\quad\notes{RETURN_LOOPS}{Cycles}\quad\notes{MARKER_TRACK}{Switches}}
+\source{RoundTrip}{Return test}\quad\notes{RETURN_LOOPS}{Cycles}\quad\notes{MARKER_TRACK}{Switches}}
 
 \chapter{capture}{CAPTURING A RESULT}{Has this pair appeared yet?}
 A five-cell generator produces a cycle of pairs \code{00}, \code{10}, \code{01}, \code{11}. Start at any phase and choose a target pair. A comparison register reports whether the target occurred in the first zero through four visits. An eight-cell detector at fixed sites then reports the result indefinitely.
@@ -47,7 +47,7 @@ A more general construction produces tuples of any even width. Over any prescrib
 \aside{\textbf{Why the stopping time matters.} A 36-cell adapter captures an exposed moving bit at a chosen tick $h$. Its receiver is prepared using the source's boundary through $h-1$. For an unbounded search the first solution time is unknown. A receiver must be ready whenever a real solution arrives.}
 
 \evidence{\growlab{capture\&t=19266}{Replay the search}\quad\notes{CAPTURE}{Generator and adapter}\quad
-\source{CaptureFast}{Test.capture}\quad\source{CaptureWide}{Job.capture}\quad\source{CaptureStation}{Capture.sensitivity}}
+\source{CaptureFast}{Pair test}\quad\source{CaptureWide}{Capture}\quad\source{CaptureStation}{Sensitivity}}
 
 \chapter{sensor}{BRANCHES AND DETECTION}{Return to a changing input}
 A controller can revisit seven fixed sites every 373 ticks, choose a path and send a bit back to the same place. The input continues evolving during every round. There is no final read scheduled at initialization.
@@ -81,4 +81,4 @@ A fixed 381-cell detector checks every tick. The first 380 sites identify the ph
 
 \evidence{\growlab{sensor\&t=5228}{Latch}\quad\growlab{sensor\&state=0\&t=379}{Rescan}\quad
 \notes{FORK_LOOP}{Branches}\quad\notes{SENSOR_ORBIT}{Controller}\quad
-\source{SensorAlarm}{Ready.reports}\quad\source{SensorWords}{Ready.words}}
+\source{SensorAlarm}{Reports}\quad\source{SensorWords}{Words}}

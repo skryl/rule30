@@ -34,7 +34,7 @@ One preparation sets three inputs in independent cells. It gives $p=\neg(a\land 
 \aside{\textbf{What repeats.} The clock and update law continue forever. Arranging independently chosen operands at every future visit is a separate problem.}
 
 \evidence{\growlab{quick\&t=8}{One pass}\quad\growlab{gate8\&t=72}{Choose a gate}\quad\notes{QUICK_CLOCK}{Clock and detector}\\
-\source{QuickProgram}{Program.reuse}\quad\source{QuickChain}{Chain.result}}
+\source{QuickProgram}{Gate reuse}\quad\source{QuickChain}{Chain}}
 
 \chapter{lifetime}{SIGNALS IN TIME}{A bit changes the timing forever}
 Temporal information is useful even when the next value is predetermined. Here a computed bit chooses the phase of a recurring signal. Two fixed patterns then tell us both when and what to read.
@@ -71,7 +71,7 @@ $a$ & $b$ & First cue & Second cue & Gap & Answer at 8\\
 At every later cue in this preparation, site 8 equals the complement of site 10. NAND now negates the bit. The \readat{sampler}{54-tick loop} takes a fresh physical sample instead.
 
 \evidence{\growlab{cues\&t=4}{Watch the cues}\quad\notes{QUICK_LIFETIME}{Lifetime signal}\quad\notes{QUICK_LIFETIME_INPUT}{Preload}\\
-\source{QuickLifetimeResult}{Active.forever}\quad\source{QuickLifetimeInput}{direct}}
+\source{QuickLifetimeResult}{Persistence}\quad\source{QuickLifetimeInput}{Direct test}}
 
 \chapter{sampler}{A REPEATING OPERATION}{A stationary NOR every 54 ticks}
 One input row runs this loop forever. The same cell supplies the next operand on every pass, and an eight-cell pattern announces the result. The only work done outside Rule 30 is reading those cells.
@@ -103,7 +103,7 @@ The construction allows an arbitrary finite suffix. The proof works with sets of
 \aside{\textbf{The open control problem.} The first two operands are literal input bits. The remaining sequence is the actual output of the evolving right word. A proof that this sequence supplies the commands of a specified unbounded computation would require another invariant.}
 
 \evidence{\growlab{sampler\&t=108}{Ordinary run}\quad\growlab{sampler\&flip=1\&t=108}{One change}\quad\notes{QUICK_SAMPLE}{Stationary sampler}\\
-\source{QuickLifetimeSampleInput}{compiler}\quad\source{QuickLifetimeSampleResult}{Program.pulses}}
+\source{QuickLifetimeSampleInput}{Compiler}\quad\source{QuickLifetimeSampleResult}{Pulses}}
 
 \chapter{mixer}{A PROGRAMMABLE ALARM}{Three commands and a lasting alarm}
 A useful halt signal can remember whether a condition has \emph{ever} become true. Three commands operate on the state of the register. Two together turn a stream of samples into such a signal.
@@ -136,7 +136,7 @@ A verified finite row gives the first pulse at 3,233. For each $j$ from 0 to 28,
 \aside{\textbf{What would make this a halt detector?} Show that some sample becomes true exactly when a known universal computation halts. The OR latch already handles remembering and reporting that event. Its later inputs come from the evolving word.}
 
 \evidence{\notes{QUICK_MIXER}{Command encoders}\quad\notes{QUICK_ARRIVAL}{Thirty inputs}\\
-\source{QuickMixerCode}{compile}\quad\source{QuickMixerInput}{alarm}\quad\source{QuickMixerDelay}{trigger}}
+\source{QuickMixerCode}{Compiler}\quad\source{QuickMixerInput}{Alarm}\quad\source{QuickMixerDelay}{Trigger}}
 
 \chapter{compare}{TWO UNBOUNDED INPUTS}{Compare two lengths with nine cells}
 A finite automaton can remember whether a pattern occurred. It cannot in general remember the length of one block and compare it to a later block. Rule 30 can do that on a fixed input format.
@@ -163,7 +163,7 @@ Write one left unit as $a$ and one right unit as $b$. Equality then recognizes $
 \aside{\textbf{Use the answer in a computation.} For $k\le n$ a prepared receiver loads the equality bit as a count at tick $4141k+842$. Each 820-tick command then increments or resets a positive count, and can leave zero unchanged or start it at one. This is a nonregular decision followed by programmed arithmetic. Universal simulation remains a stronger goal.}
 
 \evidence{\growlab{junction\&t=4141}{Watch the race}\quad\growlab{eqcounter\&t=4983}{Start a counter}\quad\notes{JUNCTION}{Physical encoding}\\
-\source{JunctionLanguage}{noDFA}\quad\source{JunctionControl}{readback}}
+\source{JunctionLanguage}{State limit}\quad\source{JunctionControl}{Readback}}
 
 \chapter{decrement}{BINARY ARITHMETIC}{Subtract four times on the same digits}
 One of the difficulties in successive arithmetic operations is that the second borrow must act on an already modified number. Here each digit stays on one ray, the line with constant $j$ through sites $j+t$ at tick $t$. A register of any finite width can perform four consecutive subtractions of one with wraparound.
@@ -191,4 +191,4 @@ Step & First read date & Six-bit value & Decimal\\
 \aside{\textbf{Why four?} A fifth step may need a second borrow into the higher digits. The present proof arranges one such event. Extending the proof requires a mechanism that can handle further borrows on the changed register.}
 
 \evidence{\growlab{fourpass\&t=1566}{Step through the digits}\quad\notes{FOUR}{Two layouts}\\
-\source{FourStream}{stream}\quad\source{FourRows}{rows}\quad\source{FourLogic}{feedback}}
+\source{FourStream}{Digit stream}\quad\source{FourRows}{Rows}\quad\source{FourLogic}{Feedback}}

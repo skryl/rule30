@@ -47,9 +47,9 @@ queue on the next pass. Its own updates must determine what comes
 back.}
 
 \evidence{\notes{WATCH_HEAD_MUX}{Example and replays}\quad
-\source{WatchHeadMuxRun}{HeadMux.observe}\quad
-\source{WatchHeadMuxCausal}{Diagnostic}\quad
-\source{WatchHeadMuxReplay}{Return proof}}
+\source{WatchHeadMuxRun}{Selection}\quad
+\source{WatchHeadMuxCausal}{Change test}\quad
+\source{WatchHeadMuxReplay}{Return}}
 
 \chapter{rhythm}{REMOTE WRITES}{A write chooses the next word test}
 A signal takes 1,886 ticks to cross a stored zero and 1,932 ticks to
@@ -97,5 +97,5 @@ interleaving is possible. Extending it indefinitely still requires
 a source of new instructions.
 
 \evidence{\notes{QUAD_DELAY}{Count test}\quad\notes{QUAD_RHYTHM}{Combined program}\quad
-\source{Quad/GliderRhythmChain}{Machine.append}\quad
-\source{Quad/GliderRhythmRun}{Launch}}
+\source{Quad/GliderRhythmChain}{Append}\quad
+\source{Quad/GliderRhythmRun}{Start}}
