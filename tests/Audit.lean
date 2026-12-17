@@ -119930,3 +119930,54 @@ audit_batch {
 #print axioms Rule30.Quad.Command.BobbinStation.Bank.Array.earlier
 #print axioms Rule30.Quad.Command.BobbinStation.Bank.Array.farther
 }
+
+-- Low control and arbitrary-width tape reception from a pulse on a blank background
+audit_batch {
+#print axioms Rule30.Grid.DelayWord.Supply.top_shift
+#print axioms Rule30.Grid.DelayWord.Supply.all_high
+#print axioms Rule30.Grid.DelayWord.Supply.words
+#print axioms Rule30.Grid.DelayWord.Supply.targets
+#print axioms Rule30.Grid.DelayWord.Supply.score
+#print axioms Rule30.Grid.DelayWord.Supply.set_low
+#print axioms Rule30.Grid.DelayWord.Supply.emit
+#print axioms Rule30.Grid.DelayWord.Supply.complete
+#print axioms Rule30.Grid.DelayWord.Supply.contact_wait
+#print axioms Rule30.Grid.DelayWord.Supply.after
+#print axioms Rule30.Grid.DelayWord.Supply.original
+#print axioms Rule30.Grid.DelayWord.Supply.generated
+#print axioms Rule30.Grid.DelayWord.Supply.pulse_shift
+#print axioms Rule30.Grid.DelayWord.Supply.entry
+#print axioms Rule30.Grid.DelayWord.Supply.phase
+#print axioms Rule30.Grid.DelayWord.Supply.live
+#print axioms Rule30.Grid.DelayWord.Supply.write
+#print axioms Rule30.Grid.DelayWord.Supply.outer
+#print axioms Rule30.Grid.DelayWord.Supply.shape
+#print axioms Rule30.Grid.DelayWord.Supply.built
+#print axioms Rule30.Grid.DelayWord.Supply.schedule
+#print axioms Rule30.Grid.DelayWord.Supply.edge
+#print axioms Rule30.Grid.DelayWord.Supply.blank
+#print axioms Rule30.Grid.DelayWord.Supply.east
+#print axioms Rule30.Grid.DelayWord.Supply.ready
+#print axioms Rule30.Grid.DelayWord.Reservoir.translate
+#print axioms Rule30.Grid.DelayWord.Reservoir.equal
+#print axioms Rule30.Grid.DelayWord.Reservoir.idle
+#print axioms Rule30.Grid.DelayWord.Reservoir.shift
+#print axioms Rule30.Grid.DelayWord.Reservoir.restores
+#print axioms Rule30.Grid.DelayWord.Reservoir.cycles
+#print axioms Rule30.Grid.DelayWord.Reservoir.edge
+#print axioms Rule30.Grid.DelayWord.Reservoir.above
+#print axioms Rule30.Grid.DelayWord.Reservoir.pair_at
+#print axioms Rule30.Grid.DelayWord.Reservoir.restored
+#print axioms Rule30.Grid.DelayWord.Reservoir.reset
+#print axioms Rule30.Grid.DelayWord.Reservoir.endChange
+#print axioms Rule30.Grid.DelayWord.Reservoir.rays
+#print axioms Rule30.Grid.DelayWord.Reservoir.bounds
+#print axioms Rule30.Grid.DelayWord.Tape.table
+#print axioms Rule30.Grid.DelayWord.Tape.nonlinear
+#print axioms Rule30.Grid.DelayWord.Tape.test
+#print axioms Rule30.Grid.DelayWord.Tape.active
+#print axioms Rule30.Grid.DelayWord.Tape.automatic
+#print axioms Rule30.Grid.DelayWord.Tape.survives
+#print axioms Rule30.Grid.DelayWord.Tape.blank
+#print axioms Rule30.Grid.DelayWord.Tape.return_all
+}

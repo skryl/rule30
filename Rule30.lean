@@ -2836,3 +2836,6 @@ import Rule30.BobbinLogicReelVeto
 
 -- Capacity of a generated five-rule record array at a fixed detector
 import Rule30.BobbinStationArrayResult
+
+-- Low control and arbitrary-width tape reception from a pulse on a blank background
+import Rule30.GridDelayReach
