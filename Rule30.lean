@@ -2861,3 +2861,7 @@ import Rule30.PentaTollSwiftWakeWestRank
 
 -- Repeated comparison of generated data and command bits on the same physical orbit
 import Rule30.LampLoopResult
+
+-- Five independent successor programs selected by the generated count modulo five
+import Rule30.BobbinLogicDialBudget
+import Rule30.BobbinLogicDialArithmetic

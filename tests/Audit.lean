@@ -120356,3 +120356,21 @@ audit_batch {
 #print axioms Rule30.Quick.LampLoop.write
 #print axioms Rule30.Quick.LampLoop.writeBack
 }
+
+-- Five independent successor programs selected by the generated count modulo five
+audit_batch {
+#print axioms filter_ok
+#print axioms steering_ok
+#print axioms column_ok
+#print axioms pad_ok
+#print axioms compiled
+#print axioms deliver
+#print axioms rawChoice
+#print axioms continues
+#print axioms exhausted
+#print axioms length
+#print axioms budget
+#print axioms retain
+#print axioms update
+#print axioms collatz
+}
