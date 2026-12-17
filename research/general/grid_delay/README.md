@@ -6,7 +6,13 @@ result. After the pulse has passed both inputs, the difference of their
 values is still present in **every sufficiently late row**, in a strip
 moving west through cells that started out identical on all inputs.
 
-There are three installations. All use ordinary Rule 30 from the
+Two further studies ask what a generated bit can do next.
+The [pulse receivers](RECEIVERS.md) use a delay to write a register
+and let that register control later arithmetic. The [five-cell seed](FIVE.md)
+gives a much smaller example of ongoing conditional writes. Its four
+controller bits and arbitrarily many deeper bits run on one orbit.
+
+The three original installations below use ordinary Rule 30 from the
 initial row. Each observation reads the running system without editing it.
 
 | Installation | What continues | What the observer sees |
@@ -186,4 +192,7 @@ reaches a gate. The `lockstep` theorem shows that two pulses with the
 same bit and the same pending packets preserve their time separation
 exactly. These packets alone cannot let the zero result redirect
 future instructions. No general tape head, autonomous choice of a new
-operation at zero, or universal source is established.
+operation at zero, or universal source is established. The receivers
+change the waiting cells to make the delay affect a local operation.
+Whether such a receiver can redirect an endless stream of packets
+remains open.

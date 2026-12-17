@@ -2919,3 +2919,7 @@ import Rule30.ClockAlarmSky
 import Rule30.ClockAlarmStation
 import Rule30.ClockAlarmTail
 import Rule30.ClockAlarmWall
+
+-- Sequential delay instructions and the five-cell controller
+import Rule30.GridDelayMarker
+import Rule30.GridDelayFiveStates
