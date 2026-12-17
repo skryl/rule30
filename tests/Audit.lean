@@ -122442,3 +122442,83 @@ audit_batch {
 #print axioms Rule30.Quick.LampFifth.afterRow
 #print axioms Rule30.Quick.LampFifth.realRow
 }
+
+-- Physical transfers between successive clock digits
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.seek
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.more
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.existsRank
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.bank
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.later
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.exact
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.width
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.ordered
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.contact
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.stagger
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.block
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.suffix
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Link.carry
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.carry
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.flip
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.intact
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.assign
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.different
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.count
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.double
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.update
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.same
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.link
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Link.next
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Link.forever
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Link.polarity
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.operates
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.effect
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.enabled
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.effect
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.isolated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.ordinary
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.only
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.coreBit
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.seedBit
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.block
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.shiftBit
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.accurate
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.current
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.offset
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.offsetInverted
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.differing
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.physical
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.isolated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.synced
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.opposite
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.recoverRay
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.relay
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.operands
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.samples
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.path
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.natural
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.exchange
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.spread
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.spreadTo
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.cross
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.sync
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.reset
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.readRun
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.runs
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.attached
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.delivered
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.sensitive
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.issued
+}
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.behind
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.back
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Bank.near
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Link.stable
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.chain
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.strip
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.table
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.source
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.measurements
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.truth
+}

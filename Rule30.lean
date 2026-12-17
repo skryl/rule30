@@ -3061,3 +3061,19 @@ import Rule30.TraceShiftWords
 
 -- A single control site for every late three-site alarm
 import Rule30.LampFifthResult
+
+-- Physical transfers between successive clock digits
+import Rule30.PentaTollSwiftWakeRing
+import Rule30.PentaTollSwiftWakeRingCarry
+import Rule30.PentaTollSwiftWakeRingCount
+import Rule30.PentaTollSwiftWakeRingDrive
+import Rule30.PentaTollSwiftWakeRingEffect
+import Rule30.PentaTollSwiftWakeRingPacked
+import Rule30.PentaTollSwiftWakeRingPhysical
+import Rule30.PentaTollSwiftWakeRingRelay
+import Rule30.PentaTollSwiftWakeRingRepair
+import Rule30.PentaTollSwiftWakeRingReset
+import Rule30.PentaTollSwiftWakeRingRun
+import Rule30.PentaTollSwiftWakeRingStation
+import Rule30.PentaTollSwiftWakeRingTap
+import Rule30.PentaTollSwiftWakeRingTwice
