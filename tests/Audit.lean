@@ -124312,3 +124312,80 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.late
 }
+
+-- A finite family of five-rule programs reaches the sharp base-five information bound
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Before.actual
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Before.verdict
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.dichotomy
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.necessary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.divided
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.separate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Fires.transition
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Fires.radix
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Fires.distinct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.cluster.length
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.cluster.threesEq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.cluster.massEq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.cluster.quiet
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.cost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.value.shift
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Trace.real
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Trace.verdict
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Trace.charge
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Trace.append
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.demand
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.immediate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.third
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Trace.rate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Trace.capacity
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Periodic.later
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Fires.verdict
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.together
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.continueReading
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.unbounded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Node.nested
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Seen.actual
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Seen.capacity
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.observed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.regroup.exact
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.affine
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Uniform.earlier
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.uniform
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.complete
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.sharp
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.base.profile
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.reachPair
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.carry
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.patch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Patch.once
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.relay
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Relay.iterate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Full.two
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Full.lift
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Full.power
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.build
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Full.cut
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.saturated
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Full.detect
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Full.firstHit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.silent
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Window.quiet
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Window.readout
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.Window.burst
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.regular
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.child
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.base.full
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.base.saturated
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.fourDigits
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.install
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.verdict
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.size
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.repeatChildren
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.affineRaw
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.readout
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Radix.six
+}

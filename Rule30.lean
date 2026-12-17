@@ -3227,3 +3227,6 @@ import Rule30.CounterSpreadWord
 
 -- The same generated bit controls a stationary test through its later five-rule read
 import Rule30.BobbinCrossingResult
+
+-- A finite family of five-rule programs reaches the sharp base-five information bound
+import Rule30.BobbinLogicRadixResult
