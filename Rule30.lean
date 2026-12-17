@@ -2790,3 +2790,6 @@ import Rule30.BobbinLogicGlobal
 
 -- Compulsory reports from the growing NAND register
 import Rule30.LampNandResult
+
+-- Delay storage, repeated comparisons and a moving signal
+import Rule30.GridDelayOrderCarry
