@@ -128,3 +128,65 @@ These limits do not rule out a fixed budget for an individual
 machine or a family whose required trace is highly constrained.
 In particular they leave the [unary loops](PENTA_TOLL_SWIFT_GROW.md)
 open at unbounded lengths.
+
+## Restricting the next edit after a failure
+
+There is a smaller bound than the whole cone for many individual
+rows. In [one backward step](Rule30/PentaTollSwiftBootReach.lean),
+suppose all output sites through i must be preserved. Look at the
+center i on the preceding row. If it is high, the OR in Rule 30
+already has value one, so keeping the preceding row through i
+suffices. Otherwise keep one extra site i+1. Iterating this rule
+traces one path through the actual orbit. The resulting initial
+prefix fixes the requested prefix at every earlier time as well.
+
+[Two steps](Rule30/PentaTollSwiftBootReachPair.lean) can sometimes
+do better. If the triple ending at i is 010 at the earlier time,
+the next bit at i−1 is high. At i and i+1 the levels one step
+later are ¬a and a OR b, where a and b were the next two bits of
+the earlier row. Their OR is always high, so two steps after the
+triple the bit at i is low. The prefix through i is independent
+of a, b and the entire tail beyond them. On the intervening tick
+only the prefix through i−1 is guaranteed. The algorithm uses
+this shortcut only when i > 220. It preserves every reading at
+or west of 220, even on the intervening ticks.
+
+For the [alternating station](Rule30/PentaTollSwiftBootSparseReach.lean)
+start this backward calculation at the final pickup. For the
+[held interpreter](Rule30/PentaTollSwiftBootSparseReachHeld.lean)
+start at the pickup of the **last enabled group** in the finite
+test. When there is no positive enabled group all edits can be
+dropped. The earlier senders at site −1 are in the protected
+region. Lean proves that discarding every edit past the resulting
+bound preserves the bound itself and the verdict.
+
+The [finite search](Rule30/PentaTollSwiftBootSparseTree.lean)
+starts with no changes. A passing node needs no further search.
+At a failing node find the first failed horizon and compute this
+row's bound for that horizon. Every passing extension must put
+an edit below that bound. In particular its least new edit must
+be there. Try those positions only, strictly increasing along
+each branch, and stop when the budget runs out. `Model.exactSearch`
+proves that even with these restrictions a branch succeeds exactly
+when a completion with at most the remaining budget exists. The
+[instantiations](Rule30/PentaTollSwiftBootSparseSearch.lean) give
+Boolean tests for the alternating loop and for arbitrary CM2
+programs. These procedures can still be prohibitively expensive.
+
+### Replay of the bounds
+
+Build `orbit_fast` and `preload_fast`, then run
+
+```sh
+python3 -B penta_toll_swift_boot_reach.py 1 225 226 227 88000 105000 --turns 3
+python3 -B penta_toll_swift_boot_reach.py 1 225 226 227 88000 88200 105000 --turns 3
+```
+
+Both runs on the decrement station read 100 from site 220. The
+ordinary cone reaches site 139294. The single-step bounds are
+88216 and 88208 respectively, and in both cases the paired bound
+is **88168**. The replay removes every marker beyond 88168,
+including 88200 in the second experiment. It checks the paired
+bound and all three pickups on the reduced row. These are sufficient
+bounds. The calculation does not establish that site 88168 itself
+can change a pickup.

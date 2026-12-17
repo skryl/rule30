@@ -6,8 +6,13 @@ six high cells east of site 220 suffice for **five complete unary
 increments** in the finite test below. A separate observation of the
 same orbit increments **two counters by two** in each of two rounds.
 A phase register also permits decrement and a local zero test.
+Counting a second zero contact on the same station gives a
+[transfer between counters and a restart](PENTA_TOLL_SWIFT_TRANSFER.md).
 
-These statements concern three specific CM2 programs. The table
+A [three-contact variant](PENTA_TOLL_SWIFT_BOUNCE.md) shortens the
+restart to two turns and permits a direct test with a blank east.
+
+These statements concern specific CM2 programs. The table
 computations are finite experiments. Lean proves the station behavior
 for all turns and the counter interpretations under explicit conditions
 on the pickups. The unbounded physical return for
@@ -125,8 +130,10 @@ Only the empty run of ones produces a zero report.
 that a seed and a complete sequence of physical returns are exactly
 the successive unary blocks X through zero. On that finite condition,
 `Down.alarm` gives the **first** high among the site-3 samples at
-offset 348. Its turn is (X+1)(X+2)/2 − 1. These are scheduled
-contacts only. The theorem does not constrain site 3 between samples.
+offset 348. Its turn is (X+1)(X+2)/2 − 1. The
+[stationary detector](PENTA_TOLL_SWIFT_SYNC.md) gives the same
+event at the start of this turn, excluding any earlier hit even
+between turns. The unfiltered site 3 can vary between samples.
 The CM2 program `decX 0` first reaches a missing instruction after
 X+1 steps, with arbitrary unchanged Y.
 

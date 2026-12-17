@@ -3,7 +3,10 @@ import unittest
 
 import penta_toll_swift_boot_down as down
 import penta_toll_swift_boot_fifo as fifo
+import penta_toll_swift_boot_packet as packet
+import penta_toll_swift_boot_reach as reach
 import penta_toll_swift_boot_solo as solo
+import penta_toll_swift_boot_sync as sync
 from branch import INVERSE_EXE
 from orbits import EXE
 from penta_toll_station import PACKETS
@@ -11,9 +14,26 @@ from penta_toll_swift import PAIR, outgoing
 from penta_toll_swift_boot import COLD, destination, launch, lead, western
 from penta_toll_swift_boot_loop import ALARM, COMMON, replay as loop
 from penta_toll_swift_boot_remote import WHEN, replay, tail
+from rule30 import Row
 
 
 class BootTests(unittest.TestCase):
+    def test_eastern_bounds(self):
+        # Try every suffix in every cone through step five.
+        for t in range(6):
+            expected = {}
+            for bits in map("".join, product("01", repeat=2*t+1)):
+                row = Row(bits, -t)
+                _, right, _ = reach.reach(row, 0, t, backend="python", stride=2)
+                self.assertLessEqual(0, right)
+                self.assertLessEqual(right, t)
+                values = tuple(cell[0] for cell in row.cone(0, 0, t))
+                expected[bits] = right, values
+            for bits, (right, values) in expected.items():
+                start = bits[:t+right+1]
+                for tail_bits in map("".join, product("01", repeat=t-right)):
+                    self.assertEqual(expected[start+tail_bits], (right, values))
+
     def test_prescription_or_pickup(self):
         for name, toggle, active, j, first, after in product(
                 PAIR, range(2), range(2), range(3), (0, 1, None), (0, 1, None)):
@@ -60,7 +80,10 @@ class BootTests(unittest.TestCase):
         for action in (lambda: solo.replay(0, seed=""), lambda: solo.replay(0, twin=True),
                        lambda: solo.grow(0, [], count=-1), lambda: solo.twin(0, -1, []),
                        lambda: solo.unary(0, 0, 2), lambda: down.replay(-1, []),
-                       lambda: down.move(0, -1, []), lambda: down.move(1, 0, [], turns=0)):
+                       lambda: down.move(0, -1, []), lambda: down.move(1, 0, [], turns=0),
+                       lambda: packet.switch(2), lambda: packet.trial(0, "3"),
+                       lambda: packet.trial(2, ""), lambda: packet.trial(0, "", turns=0),
+                       lambda: down.bounce(-1, 0, []), lambda: down.reflect(0, -1, [])):
             with self.assertRaises(ValueError):
                 action()
         for f in solo.direct, solo.pair:
@@ -201,6 +224,108 @@ class SoloRawTests(unittest.TestCase):
         self.assertEqual((queue.pickups, queue.processed), ("10010001", 7))
         self.assertEqual("".join(queue.sent[:5]), "00110")
         self.assertEqual((signals, when), ("0010011", 417570))
+
+        queue, signals, when = down.move(1, 1, [225, 228, 99232])
+        self.assertEqual((queue.pickups, queue.processed), ("100110001", 8))
+        self.assertEqual("".join(queue.sent[:6]), "001110")
+        self.assertEqual((signals, when), ("00100011", 487107))
+        queue, signals, when = down.move(1, 1, [225, 228])
+        self.assertEqual((queue.pickups, queue.processed), ("100111111", 5))
+        self.assertEqual((signals, when), ("00100000", None))
+
+    def test_eastern_cutoff(self):
+        self.assertEqual(reach.replay(1, [225, 226, 227, 88000, 105000]),
+                         ("100", 139294, 88216, 88168, (225, 226, 227, 88000)))
+
+    def test_clock(self):
+        self.assertEqual(sync.replay(1, [225, 226, 227]),
+                         (208610, "100", (0, 69537, 139074), (139074,), ()))
+        self.assertEqual(sync.replay(0, [221, 222, 226, 229], turns=2),
+                         (139073, "00", (0, 69537), (0, 69537), (0,)))
+
+    def test_reversals(self):
+        sites = [223, 224, 225, 226, 227, 228, 111947, 123757]
+        queue, signals, reports = down.bounce(0, 0, sites)
+        self.assertEqual((queue.pickups, queue.processed), ("0010010001", 9))
+        self.assertEqual((signals, reports), ("100010010", (69881, 556640)))
+        self.assertEqual(queue.pending, "110010")
+        self.assertEqual("".join(queue.sent[:2]), "010")
+        self.assertEqual("".join(queue.sent[2:7]), "00110")
+        self.assertEqual("".join(queue.sent[7:]), "010")
+        queue, signals, reports = down.bounce(0, 0, sites[:-1])
+        self.assertEqual((queue.pickups, queue.processed), ("0010010011", 8))
+        self.assertEqual((signals, reports), ("100010010", (69881,)))
+        queue, signals, reports = down.bounce(0, 0, sites[:-2])
+        self.assertEqual((queue.pickups, queue.processed), ("0010011111", 6))
+        self.assertEqual((signals, reports), ("100010000", (69881,)))
+
+        # More distant markers extend the same physical run to fourteen ordered heads.
+        queue, signals, reports = down.bounce(0, 0, sites+[188406, 199852], turns=15)
+        self.assertEqual((queue.pickups, queue.processed), ("0010010001100111", 14))
+        self.assertEqual(queue.pending, "010011")
+        self.assertEqual((signals, reports), ("100010010000100", (69881, 556640)))
+
+    def test_reflection(self):
+        # Keep everything east of site 220 fixed, with no high site after 230.
+        for x, bits, signals, dates in [
+                (0, "11011011111", "1000100101", (69882, 556641)),
+                (1, "01101111111", "0010010101", (417567, 556641))]:
+            raw, queue, zeros, reports = down.reflect(x, 0, packet.COMMON, turns=10)
+            self.assertEqual((raw, zeros, reports), (bits, signals, dates))
+            self.assertEqual((queue.processed, queue.pending), (9-2*x, "110010"))
+            self.assertNotEqual(queue.pickups[queue.processed], queue.pending[0])
+        # The second pair for X=1 occurs beyond FIFO failure.
+        self.assertEqual(down.reflect(1, 0, packet.COMMON, turns=7).confirmed, (417567,))
+
+    def test_packet_blank(self):
+        for b, raw, n in [(0, "0111111011", 3), (1, "1101101011", 7)]:
+            result = packet.trial(b, "")
+            self.assertEqual((result.raw, result.queue.processed), (raw, n))
+            self.assertEqual(result.raw[2:6], str(1-b)+"11"+str(1-b))
+            self.assertNotEqual(result.queue.pickups[n], result.queue.pending[0])
+
+    def test_packet_gate(self):
+        self.assertEqual([j+8 for j, (u, v) in enumerate(zip(packet.switch(0), packet.switch(1)))
+                          if u != v], [29])
+        self.assertEqual([j for j, (u, v) in enumerate(zip(packet.header(0, 0), packet.header(0, 1)))
+                          if u != v], [2, 4, 6])
+        for a, b, reads, n in [(0, 0, "0110111111", 7), (0, 1, "1111111111", 2),
+                               (1, 0, "0111110111", 3), (1, 1, "1101101111", 9)]:
+            with self.subTest(site29=1-a, packet=b):
+                raw, queue, reports = packet.trial(b, packet.switch(a))
+                self.assertEqual((raw, queue.processed), (reads, n))
+                self.assertEqual(raw[1:3], "1"+str(1-a*b))
+                if a == b:
+                    self.assertEqual(queue.pending, "110010")
+                    self.assertEqual(reports, (69538 if b else 417223, 556297))
+
+    def test_double_transfer(self):
+        sites = [223, 79620, 118287, 140729, 173129, 199187, 226476]
+        queue, signals, when = down.move(2, 0, sites)
+        self.assertEqual((queue.pickups, queue.processed), ("110010100110001", 14))
+        self.assertEqual((signals, when), ("00010000100011", 904329))
+        self.assertEqual("".join(queue.sent[:6]), "100110")
+        self.assertEqual("".join(queue.sent[6:12]), "001110")
+        self.assertEqual(queue.pending, "1110011011")
+        queue, signals, when = down.move(2, 0, sites[:-1])
+        self.assertEqual((queue.pickups, queue.processed), ("110010100110011", 13))
+        self.assertEqual((signals, when), ("00010000100010", None))
+
+    def test_turnaround(self):
+        sites = [221, 222, 226, 229, 86930, 147677]
+        queue, signals, when = down.move(0, 0, sites, turns=16)
+        self.assertEqual((queue.pickups, queue.processed), ("00100110110011111", 15))
+        self.assertEqual((signals, when), ("1100100000010000", 69885))
+        self.assertEqual("".join(queue.sent[:4]), "0110110")
+        self.assertEqual("".join(queue.sent[:8])[4:], "11001110")
+        self.assertEqual(queue.pending, "01001111")
+        shorter = down.move(0, 0, sites[:-1], turns=10)
+        self.assertEqual((shorter.queue.pickups, shorter.queue.processed), ("00100110111", 10))
+        self.assertEqual(shorter.first, when)
+        longer = down.move(0, 0, sites+[286131], turns=17)
+        self.assertEqual((longer.queue.pickups, longer.queue.processed), ("001001101100111011", 17))
+        self.assertEqual("".join(longer.queue.sent[8:16]), "10011110")
+        self.assertEqual(longer.queue.pending, "0011110")
 
     def test_timed(self):
         for a, b in product(range(2), repeat=2):
