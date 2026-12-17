@@ -3157,3 +3157,6 @@ import Rule30.RecurrentDepth
 
 -- A five-rule birth that controls the alarm and a later scheduled head
 import Rule30.BobbinPinResult
+
+-- Physical contacts for two repeating eight-letter motifs
+import Rule30.TrackFugueFinal
