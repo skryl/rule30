@@ -3233,3 +3233,18 @@ import Rule30.BobbinLogicRadixResult
 
 -- Three generated five-rule bits keep affecting one another and a fixed alarm
 import Rule30.BobbinEchoResult
+
+-- Two four-cell readouts for independently loaded controlled gates
+import Rule30.PentaTollSwiftWakeRuler
+import Rule30.PentaTollSwiftWakeRulerAlarm
+import Rule30.PentaTollSwiftWakeRulerChange
+import Rule30.PentaTollSwiftWakeRulerDelay
+import Rule30.PentaTollSwiftWakeRulerEffect
+import Rule30.PentaTollSwiftWakeRulerGlide
+import Rule30.PentaTollSwiftWakeRulerInput
+import Rule30.PentaTollSwiftWakeRulerMark
+import Rule30.PentaTollSwiftWakeRulerPath
+import Rule30.PentaTollSwiftWakeRulerReturn
+import Rule30.PentaTollSwiftWakeRulerSmooth
+import Rule30.PentaTollSwiftWakeRulerSweep
+import Rule30.PentaTollSwiftWakeRulerWindow
