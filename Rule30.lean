@@ -3194,3 +3194,18 @@ import Rule30.BobbinReachResult
 
 -- Linear communication cost for a fixed-time observation of interleaved records
 import Rule30.GridMemorySchedule
+
+-- Alternating pulse returns at each successive counter depth
+import Rule30.PentaTollSwiftWakePulse
+import Rule30.PentaTollSwiftWakePulseBeat
+import Rule30.PentaTollSwiftWakePulseBudget
+import Rule30.PentaTollSwiftWakePulseFirst
+import Rule30.PentaTollSwiftWakePulseFour
+import Rule30.PentaTollSwiftWakePulseGate
+import Rule30.PentaTollSwiftWakePulseMemory
+import Rule30.PentaTollSwiftWakePulsePath
+import Rule30.PentaTollSwiftWakePulseRail
+import Rule30.PentaTollSwiftWakePulseResponse
+import Rule30.PentaTollSwiftWakePulseResult
+import Rule30.PentaTollSwiftWakePulseRun
+import Rule30.PentaTollSwiftWakePulseTable
