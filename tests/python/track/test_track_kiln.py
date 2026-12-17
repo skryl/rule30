@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from research.track.kiln.build_masks import derive
+from research.track.kiln.track_kiln_masks import derive
 from research.track.kiln.track_kiln import (
     MASKS, PITCH, answer, board, check, end_source, feed, gap, replay, small, trial,
 )

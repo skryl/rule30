@@ -5,7 +5,7 @@ from random import Random
 import unittest
 
 from research.general.grid_logic import grid_logic as gl
-from research.general.grid_logic import search as gs
+from research.general.grid_logic import grid_logic_search as gs
 from research.general.grid_product import grid_product as gp
 from research.general.grid_wire import grid_wire as g
 

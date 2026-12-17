@@ -21,7 +21,7 @@ From the repository root, use the project Lean and Python environments.
 
     lake build Rule30.TrackForkFlow
     python -m unittest tests.python.track.test_track_fork
-    python -m research.track.fork.build_masks
+    python -m research.track.fork.track_fork_masks
     python -m research.track.fork.track_fork 0000100000 1 --probe 1 --backend python
     python -m research.track.fork.track_fork 0000100000 1 --payload 1 --backend python
 
@@ -87,7 +87,7 @@ to prepare these four constants.
 | Yes | No | `0x27d1b6809b57e1f9` |
 | Yes | Yes | `0x27d1b6ba8e746ff5` |
 
-`build_masks.py` reconstructs the strips by solving the western
+`track_fork_masks.py` reconstructs the strips by solving the western
 Rule 30 recurrence from two short lists of site-pair values. The
 values describe target behavior during synthesis. Only the initial
 patch is supplied at runtime. The Lean proof evolves the resulting

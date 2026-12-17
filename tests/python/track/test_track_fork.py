@@ -2,7 +2,7 @@ from itertools import product
 import unittest
 
 from research.track.brake.track_brake import pitch, place
-from research.track.fork.build_masks import derive
+from research.track.fork.track_fork_masks import derive
 from research.track.fork.track_fork import MASKS, board, pack, probes, replay, switch
 from research.track.signal.track_signal import encode
 

@@ -79,6 +79,6 @@ python -m unittest discover -s tests/python/general -p test_grid_logic.py -v
 lake build Rule30.GridLogicCascade
 ```
 
-The first command reports the actual sites and the outcomes of isolated flips after one, two and four ticks. The second replays the [stored programs](../../../Rule30/GridLogicTwiceCode.lean) and the six [other libraries](PROGRAMS.md), covering 13,635,840 input combinations. The [tests](../../../tests/python/general/test_grid_logic.py) compare packed calculations with scalar cones and an independent [diagonal search](search.py).
+The first command reports the actual sites and the outcomes of isolated flips after one, two and four ticks. The second replays the [stored programs](../../../Rule30/GridLogicTwiceCode.lean) and the six [other libraries](PROGRAMS.md), covering 13,635,840 input combinations. The [tests](../../../tests/python/general/test_grid_logic.py) compare packed calculations with scalar cones and an independent [diagonal search](grid_logic_search.py).
 
 The construction establishes a fixed-time computation with genuine reuse. It supplies a finite program for a four-input table and two further operations. It does not compile an arbitrary circuit, provide unlimited directly connected two-tick writes, or turn a late reading into a halting signal.

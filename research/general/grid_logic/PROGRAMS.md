@@ -36,14 +36,14 @@ $$
 R_j(t+1)=R_j(t)\oplus (R_{j+1}(t)\lor R_{j+2}(t)).
 $$
 
-Once the two eastern diagonals are known, a single initial bit determines the next diagonal by cumulative XOR. This permits a westward search. The [Python version](search.py) stores the first 64 ticks for each of 16 assignments and evaluates a short interval of candidate words. The full search used the same recurrence with the assignments split into two batches of eight and shared partial words. The 39 program toggles occur at $-10$ through $-48$. No intermediate reading is written to the initial tape.
+Once the two eastern diagonals are known, a single initial bit determines the next diagonal by cumulative XOR. This permits a westward search. The [Python version](grid_logic_search.py) stores the first 64 ticks for each of 16 assignments and evaluates a short interval of candidate words. The full search used the same recurrence with the assignments split into two batches of eight and shared partial words. The 39 program toggles occur at $-10$ through $-48$. No intermediate reading is written to the initial tape.
 
 1. Evaluate $R_{-47}(49)\lor R_{-46}(49)$ on all assignments. Reject the candidate if any assignment gives zero.
 2. Set $R_{-49}(0)=0$ for the common spacer. Reject if $R_{-49}(51)\lor R_{-48}(51)$ vanishes on any assignment.
 3. Read the sixteen values $R_{-48}(49)$ as a function number. Retain one word per function.
 
 ```sh
-python -m research.general.grid_logic.search --start 0 --count 8192
+python -m research.general.grid_logic.grid_logic_search --start 0 --count 8192
 ```
 
 The default short search gives two examples. The published witnesses save the expense of enumerating billions of partial words. There is no claim that these are the shortest possible programs.

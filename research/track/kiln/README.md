@@ -35,7 +35,7 @@ python -m research.track.kiln.track_kiln 000000100 --pair 2
 python -m research.track.kiln.track_kiln 000000100 --pair 2 --feed 100
 python -m research.track.kiln.track_kiln 000000100 --pair 2 --switches 10000
 python -m research.track.kiln.track_kiln --check
-python -m research.track.kiln.build_masks
+python -m research.track.kiln.track_kiln_masks
 python -m unittest discover -s tests/python/track -p test_track_kiln.py -v
 lake build Rule30.TrackKilnGap
 ```
@@ -139,7 +139,7 @@ cell's initial value. Work backward in space, one column at a time.
 This gives a direct way to recover a western prefix, and to reject
 it if two input letters would require different controls.
 
-[build_masks.py](build_masks.py) reconstructs the four masks from
+[track_kiln_masks.py](track_kiln_masks.py) reconstructs the four masks from
 the 68-cell converter, a 55-cell intermediate strip and two 24-cell
 guards. The strip and guards are finite search results. The script
 first recovers a prefix in the tick-30 row that gives the desired

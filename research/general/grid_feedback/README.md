@@ -75,9 +75,9 @@ Run from the repository root.
 ```sh
 python -m research.general.grid_feedback.grid_feedback --key 0x96 --bits 01110
 python -m research.general.grid_feedback.grid_feedback --check
-python -m research.general.grid_feedback.search --all
+python -m research.general.grid_feedback.grid_feedback_search --all
 python -m unittest discover -s tests/python/general -p test_grid_feedback.py -v
 lake build Rule30.GridFeedbackCapacity
 ```
 
-The [replay](grid_feedback.py) also covers all 4,194,304 combinations of a four-input library, its assignments and two fresh digits. The [standalone search](search.py) uses only the fixed initial segment, then enumerates all $2^{22}$ programs. For this layout and these checks it found 1,792 valid programs covering all 256 functions. That count is an experimental result. The Lean proof requires just one verified program per function. The [tests](../../../tests/python/general/test_grid_feedback.py) include every stored program, isolated interventions, later control counts and comparisons on long tapes.
+The [replay](grid_feedback.py) also covers all 4,194,304 combinations of a four-input library, its assignments and two fresh digits. The [standalone search](grid_feedback_search.py) uses only the fixed initial segment, then enumerates all $2^{22}$ programs. For this layout and these checks it found 1,792 valid programs covering all 256 functions. That count is an experimental result. The Lean proof requires just one verified program per function. The [tests](../../../tests/python/general/test_grid_feedback.py) include every stored program, isolated interventions, later control counts and comparisons on long tapes.

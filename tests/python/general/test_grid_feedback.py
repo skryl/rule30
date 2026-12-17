@@ -5,7 +5,7 @@ from random import Random
 import unittest
 
 from research.general.grid_feedback import grid_feedback as gf
-from research.general.grid_feedback import search as gs
+from research.general.grid_feedback import grid_feedback_search as gs
 from research.general.grid_wire import grid_wire as g
 
 
