@@ -1,8 +1,8 @@
 import unittest
 
-from hidden_tile_holly_sixteen import WIDTHS
-from orbits import EXE
-from tag_relay_apex_lane import DELAY, board, point, replay
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import WIDTHS
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.overview.tag_relay_apex_lane import DELAY, board, point, replay
 
 
 class ApexLane(unittest.TestCase):

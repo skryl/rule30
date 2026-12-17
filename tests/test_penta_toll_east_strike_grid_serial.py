@@ -3,10 +3,10 @@
 import itertools
 import unittest
 
-from penta_toll_east_strike_grid_serial import (
+from research.penta_toll_east.strike_grid_serial.penta_toll_east_strike_grid_serial import (
     STEP, advance, frame, initial, letters, mark, mask, parse, ring, stages, sweep,
 )
-from rule30 import Row, words
+from research.general.rule30.rule30 import Row, words
 
 
 class Serial(unittest.TestCase):

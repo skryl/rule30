@@ -1,11 +1,11 @@
 import unittest
 
-from compass_queue import body, header
-from compass_tally import Board
-from double_relay_bobbin_track_three import signals
-from rule30 import Program, words
-from track_clock import Listener, accepted, clock, detect
-from track_signal import table, trace
+from research.compass_queue.overview.compass_queue import body, header
+from research.compass.tally.compass_tally import Board
+from research.double_relay_bobbin_track.three.double_relay_bobbin_track_three import signals
+from research.general.rule30.rule30 import Program, words
+from research.track.clock.track_clock import Listener, accepted, clock, detect
+from research.track.signal.track_signal import table, trace
 
 
 class Clock(unittest.TestCase):

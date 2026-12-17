@@ -1,11 +1,11 @@
 import unittest
 
-from forward_loom_bobbin_circuit import INPUTS, XOR, circuit
-from forward_loom_bobbin_depth import literal
-from forward_loom_bobbin_exact import (
+from research.forward_loom_bobbin.circuit.forward_loom_bobbin_circuit import INPUTS, XOR, circuit
+from research.forward_loom_bobbin.depth.forward_loom_bobbin_depth import literal
+from research.forward_loom_bobbin.exact.forward_loom_bobbin_exact import (
     EAST, FIVE, MORE, WEST, Y, Pool, dispatch, raw_dispatch,
 )
-from forward_loom_bobbin_fifo import load, send
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import load, send
 
 
 class ExactTests(unittest.TestCase):

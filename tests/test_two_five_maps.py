@@ -3,9 +3,9 @@ from pathlib import Path
 import re
 from unittest import TestCase
 
-import two_five_maps as maps
-from two_feedback_five import PACKETS
-from two_feedback_search import path
+from research.two.five_maps import two_five_maps as maps
+from research.two_feedback.five.two_feedback_five import PACKETS
+from research.two_feedback.full.two_feedback_search import path
 
 
 class FiveMaps(TestCase):

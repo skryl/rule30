@@ -1,7 +1,7 @@
 """Separate exact generated tape arithmetic from reduced physical trials."""
 from unittest import TestCase
 
-from queue_veto_convoy import HEADER, RATE, commands, source, verify
+from research.queue_veto.convoy.queue_veto_convoy import HEADER, RATE, commands, source, verify
 
 
 class Convoy(TestCase):

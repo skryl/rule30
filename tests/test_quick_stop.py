@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from compass_queue_flare_grove import plan
-from quick_stop import (EARLY, RHYTHM, SEED, TAIL, choices, cover, encode,
+from research.compass_queue.flare_grove.compass_queue_flare_grove import plan
+from research.quick_stop.overview.quick_stop import (EARLY, RHYTHM, SEED, TAIL, choices, cover, encode,
                         fifth, install, raw, replay, trial_bits, validate, verify)
-from rule30 import Row
+from research.general.rule30.rule30 import Row
 
 
 class StopClock(unittest.TestCase):

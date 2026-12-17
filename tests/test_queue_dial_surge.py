@@ -2,7 +2,7 @@ from collections import Counter
 from pathlib import Path
 import unittest
 
-from queue_dial_surge import crossing, path, replay, visits
+from research.queue_dial.surge.queue_dial_surge import crossing, path, replay, visits
 
 
 class Surge(unittest.TestCase):

@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from cook_monitor import periodic_table, search
-from orbits import sample
-from watch_head_pilot import BASE
+from research.general.cook_monitor.cook_monitor import periodic_table, search
+from research.general.orbits.orbits import sample
+from research.watch_head.pilot.watch_head_pilot import BASE
 
 
 def direct(step, period, t, q):

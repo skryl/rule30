@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from quick_library_steer_switch_bell import PINS, install, listen, origin, replay
+from research.quick_library.steer_switch_bell.quick_library_steer_switch_bell import PINS, install, listen, origin, replay
 
 
 class SwitchBell(unittest.TestCase):

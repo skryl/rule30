@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_twice import FLAGS, HEAD, PACKETS, bank, install, replay
-from orbits import sample
-from two_feedback_five import DETECTOR
+from research.double_relay.twice.double_relay_twice import FLAGS, HEAD, PACKETS, bank, install, replay
+from research.general.orbits.orbits import sample
+from research.two_feedback.five.two_feedback_five import DETECTOR
 
 
 class TwiceTest(TestCase):

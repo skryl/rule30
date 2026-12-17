@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-from orbits import sample
-from rule30 import Row
-from watch_head_scale import GLYPH, LAUNCH, TICK, Input, decode, replay, seed
-from watch_head_rates import WORDS
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
+from research.watch_head.scale.watch_head_scale import GLYPH, LAUNCH, TICK, Input, decode, replay, seed
+from research.watch_head.rates.watch_head_rates import WORDS
 
 
 class Scale(unittest.TestCase):

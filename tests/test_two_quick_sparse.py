@@ -1,7 +1,7 @@
 import unittest
 
-from two_quick import replay, seed, tape
-from two_quick_sparse import pair_witness, scan, short_gaps, triple
+from research.two.quick.two_quick import replay, seed, tape
+from research.two.quick_sparse.two_quick_sparse import pair_witness, scan, short_gaps, triple
 
 
 class SparseTest(unittest.TestCase):

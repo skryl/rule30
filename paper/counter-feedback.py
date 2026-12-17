@@ -7,14 +7,14 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-from orbits import sample
-from penta_toll_swift import PERIOD
-from penta_toll_swift_boot_down import REFLECT
-from penta_toll_swift_boot_packet import header
-from penta_toll_swift_boot_ripple import east
-from penta_toll_swift_boot_solo import supply
-from penta_toll_swift_ring import WARMUP, word
-from rule30 import Row
+from research.general.orbits.orbits import sample
+from research.penta_toll_swift.overview.penta_toll_swift import PERIOD
+from research.penta_toll_swift.bounce.penta_toll_swift_boot_down import REFLECT
+from research.penta_toll_swift.bounce.penta_toll_swift_boot_packet import header
+from research.penta_toll_swift.ripple.penta_toll_swift_boot_ripple import east
+from research.penta_toll_swift.solo.penta_toll_swift_boot_solo import supply
+from research.penta_toll_swift.ring.penta_toll_swift_ring import WARMUP, word
+from research.general.rule30.rule30 import Row
 
 # preset, first bit, sites after the first packet, number of digit pairs
 cases = (

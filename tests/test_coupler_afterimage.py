@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_afterimage import compare
+from research.coupler.afterimage.coupler_afterimage import compare
 
 
 class AfterimageTests(unittest.TestCase):

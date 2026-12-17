@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_rotor import DELAY, encode, replay, source
-from orbits import sample
+from research.compass_bell.seven_rotor.compass_bell_aperture_seven_rotor import DELAY, encode, replay, source
+from research.general.orbits.orbits import sample
 
 
 class RepeatedControl(unittest.TestCase):

@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import word
-from hidden_tile_holly_sixteen import PHASES, WIDTHS
-from orbits import EXE
-from tag_relay_apex_tag import (
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import word
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import PHASES, WIDTHS
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.tag.tag_relay_apex_tag import (
     PERIOD, WORDS, board, controls, issue, observed, replay, step, supply, tape,
 )
 

@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from double_relay_bobbin_track_heddle_pace import board
-from double_relay_bobbin_track_heddle_pace_tag import receive, replay
-from orbits import sample
+from research.double_relay_bobbin_track.heddle_pace.double_relay_bobbin_track_heddle_pace import board
+from research.double_relay_bobbin_track.heddle_pace_tag.double_relay_bobbin_track_heddle_pace_tag import receive, replay
+from research.general.orbits.orbits import sample
 
 
 class TestPaceTag(unittest.TestCase):

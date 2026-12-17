@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import tag_eight as tag
+from research.tag.eight import tag_eight as tag
 
 
 class EightPhases(unittest.TestCase):

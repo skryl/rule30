@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from forward_loom_carousel import (
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.forward_loom.carousel.forward_loom_carousel import (
     GATE, SWEEP, board, date, instructions, interventions, latency, replay, source, update,
 )
 

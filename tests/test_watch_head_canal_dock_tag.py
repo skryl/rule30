@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from rule30 import words
-from watch_head_canal_dock import OFFSETS, opening
-from watch_head_canal_dock_tag import lock, ordinary, read, reports, trace
+from research.general.rule30.rule30 import words
+from research.watch_head_canal.dock.watch_head_canal_dock import OFFSETS, opening
+from research.watch_head_canal.dock_tag.watch_head_canal_dock_tag import lock, ordinary, read, reports, trace
 
 
 class DockTag(TestCase):

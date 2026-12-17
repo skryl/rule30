@@ -138,7 +138,8 @@ console.log(result.stdout.trim());
 // outside the advertised horizon) to the independent Python replay.
 const templates=JSON.parse(readFileSync(new URL("../docs/queues.json",import.meta.url)));
 const expected=spawnSync(process.env.PYTHON??"python3",["-c",[
-  "import json, stationary",
+  "import json",
+  "from research.general.feedback import stationary",
   "for p in stationary.fixtures():",
   "    for bits, flags in p.cases():",
   "        print(json.dumps([p.n, bits, flags, list(p.replay(bits, flags, extra=1))]))"
@@ -165,7 +166,8 @@ assert.deepEqual(branches(templates[0],"101"),[0,1]);
 console.log("All "+checks.length+" queue traces match Python at "+total+" verified checkpoints and the extra samples");
 
 const loops=spawnSync(process.env.PYTHON??"python3",["-c",[
-  "import json, loop",
+  "import json",
+  "from research.general.loop import loop",
   "for n in range(8):",
   "    bits = format(n, '03b')",
   "    for right in ['0','1','01','1011','1100101']:",
@@ -248,7 +250,8 @@ console.log("Checked all eight moving register effects and X, Y and XOR interven
 // a full-length program per machine (including the bit register's hold).
 const specs=JSON.parse(readFileSync(new URL("../docs/packets.json",import.meta.url)));
 const packetRuns=spawnSync(process.env.PYTHON??"python3",["-c",[
-  "import dataclasses, json, relay, sys",
+  "import dataclasses, json, sys",
+  "from research.general.packets import relay",
   "for name,m in relay.machines().items():",
   "    longest = (list(m.commands)*int(sys.argv[1]))[:int(sys.argv[1])]",
   "    for outputs, ops in [*m.programs().items(), (None, longest)]:",
@@ -448,7 +451,8 @@ for(const [mode,word,future] of [["zero","+-","BP"],["zero","++","BP"],["zero","
   for(const e of s.events)assert.equal(s.read(e.tick,e.site,e.raw.length),e.raw);
 }
 const countTest=spawnSync(process.env.PYTHON??"python3",["-c",[
-  "import json,sys,dataclasses,zero_test",
+  "import json, sys, dataclasses",
+  "from research.general.zero import zero_test",
   "for item in json.load(sys.stdin):",
   "    w,m=item['word'], item['mode']",
   "    seed=zero_test.unary(w) if m=='countdown' else zero_test.encode(w,item['future'],m=='square')[0]",

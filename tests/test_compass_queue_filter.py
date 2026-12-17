@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from compass_queue_filter import PILOT, REPEAT_ONE, check, examples, live, period_bound, survivors, trace
-from compass_tally import evolve
+from research.compass_queue.filter.compass_queue_filter import PILOT, REPEAT_ONE, check, examples, live, period_bound, survivors, trace
+from research.compass.tally.compass_tally import evolve
 
 
 class TestQueueFilter(TestCase):

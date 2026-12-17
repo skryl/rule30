@@ -1,10 +1,10 @@
 """Tests for the one-bit-per-site Pitch return clock."""
 import unittest
 
-from compass_four_signed import INVERSE_EXE
-from orbits import EXE
-from penta_pitch import offset, raw
-from penta_pitch_wire import paint, replay, tick, unfolded
+from research.compass.four_signed.compass_four_signed import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta.pitch.penta_pitch import offset, raw
+from research.penta.pitch_wire.penta_pitch_wire import paint, replay, tick, unfolded
 
 
 class Wire(unittest.TestCase):

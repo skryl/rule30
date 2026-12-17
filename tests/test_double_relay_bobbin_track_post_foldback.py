@@ -2,7 +2,7 @@ import unittest
 from itertools import product
 from math import lcm
 
-from double_relay_bobbin_track_post_foldback import Tail, history, limit, previous
+from research.double_relay_bobbin_track.post_foldback.double_relay_bobbin_track_post_foldback import Tail, history, limit, previous
 
 
 class FoldbackTests(unittest.TestCase):

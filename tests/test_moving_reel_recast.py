@@ -1,9 +1,9 @@
 import unittest
 
-from moving_reel_ballot import encode
-from moving_reel_recast import deck, replay, source
-from orbits import EXE, sample
-from rule30 import words
+from research.moving_reel.ballot.moving_reel_ballot import encode
+from research.moving_reel.recast.moving_reel_recast import deck, replay, source
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import words
 
 
 class RecastTests(unittest.TestCase):

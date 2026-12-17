@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
-from moving_link_course import initial, replay
-from orbits import EXE
+from research.moving.link_course.moving_link_course import initial, replay
+from research.general.orbits.orbits import EXE
 
 
 class MovingLinkCourse(TestCase):

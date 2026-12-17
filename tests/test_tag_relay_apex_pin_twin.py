@@ -2,7 +2,7 @@ import os
 import random
 import unittest
 
-import tag_relay_apex_pin_twin as t
+from research.tag_relay_apex.pin_twin import tag_relay_apex_pin_twin as t
 
 
 class TwinTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from two_nine import codes
-from two_nine_pair import keys, step
-from two_nine_port import PINS, payload, prefix, replay, table
+from research.two.nine.two_nine import codes
+from research.two.nine_pair.two_nine_pair import keys, step
+from research.two.nine_port.two_nine_port import PINS, payload, prefix, replay, table
 
 
 class PortTests(unittest.TestCase):

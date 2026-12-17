@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from coupler_echo import WORD, mounted, observe, reports
-from orbits import sample
-from queue_veto_generated import plate
+from research.coupler.echo.coupler_echo import WORD, mounted, observe, reports
+from research.general.orbits.orbits import sample
+from research.queue_veto.generated.queue_veto_generated import plate
 
 
 class TestEcho(unittest.TestCase):

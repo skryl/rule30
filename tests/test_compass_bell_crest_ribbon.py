@@ -1,8 +1,8 @@
 """Finite replays of the all-input 11101 and 0011 detectors."""
 import unittest
 
-import compass_bell_crest_ribbon as r
-from rule30 import words
+from research.compass_bell.crest_ribbon import compass_bell_crest_ribbon as r
+from research.general.rule30.rule30 import words
 
 
 class RibbonTest(unittest.TestCase):

@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_drift import inspect, replay, switch, threshold
-from double_relay_split import seed
-from orbits import sample
-from rule30 import Row
+from research.double_relay.drift.double_relay_drift import inspect, replay, switch, threshold
+from research.double_relay.split.double_relay_split import seed
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 def expected(x, y):

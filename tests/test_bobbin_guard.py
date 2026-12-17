@@ -1,9 +1,9 @@
 import unittest
 
-from bobbin_board import load, schedule
-from bobbin_guard import EPOCH, RATE, SEED, canal, decode, echoes, terminal_run, window
-from bobbin_lace_mark import advance, body, date
-from rule30 import words
+from research.bobbin.board.bobbin_board import load, schedule
+from research.bobbin.guard.bobbin_guard import EPOCH, RATE, SEED, canal, decode, echoes, terminal_run, window
+from research.bobbin.lace_mark.bobbin_lace_mark import advance, body, date
+from research.general.rule30.rule30 import words
 
 
 class BobbinGuardTests(unittest.TestCase):

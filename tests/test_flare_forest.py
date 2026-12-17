@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from flare_forest import allot, encode, mask, positions, replay, restore, sample, source
-from rule30 import words
+from research.flare.forest.flare_forest import allot, encode, mask, positions, replay, restore, sample, source
+from research.general.rule30.rule30 import words
 
 GROW = ("", "0101")
 

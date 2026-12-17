@@ -1,18 +1,19 @@
 """Compare all long schedules and replay actual short-period updates."""
+from research import REPO_ROOT
 from pathlib import Path
 import re
 import unittest
 
-import forward_balance as m
-from forward_reach import program
-from orbits import EXE
-from ring_scan import bits, direct
+from research.forward.balance import forward_balance as m
+from research.forward.reach.forward_reach import program
+from research.general.orbits.orbits import EXE
+from research.general.ring_scan.ring_scan import bits, direct
 
 
 class ForwardBalance(unittest.TestCase):
     def test_all_schedules(self):
         # Regenerate all dates from the two actual 38-cell controller rows.
-        src = Path(m.__file__).parent / "Rule30" / "ForwardBalanceTableA.lean"
+        src = REPO_ROOT / "Rule30" / "ForwardBalanceTableA.lean"
         table = src.read_text(encoding="utf-8").split("def schedule")[0]
         schedule = [tuple(map(int, d)) for d in re.findall(
             r"⟨(\d+),(\d+),(\d+),(\d+)⟩", table)]

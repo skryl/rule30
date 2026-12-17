@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-import double_relay_bobbin_track_spare as spare
-from orbits import sample
+from research.double_relay_bobbin_track.spare import double_relay_bobbin_track_spare as spare
+from research.general.orbits.orbits import sample
 
 
 class SpareTests(unittest.TestCase):

@@ -1,10 +1,11 @@
 """Check physical input placement, all truth tables and small direct runs."""
+from research import REPO_ROOT
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 
-import lookup
+from research.general.lookup import lookup
 
 
 class LookupTest(unittest.TestCase):
@@ -48,7 +49,7 @@ class LookupTest(unittest.TestCase):
             path = Path(tmp) / "LookupData.lean"
             lookup.generate(path)
             self.assertEqual(path.read_bytes(),
-                             (Path(lookup.__file__).parent / "Rule30" / path.name).read_bytes())
+                             (REPO_ROOT / "Rule30" / path.name).read_bytes())
 
     def test_invalid(self):
         for x in (-1, 16):
@@ -60,14 +61,14 @@ class LookupTest(unittest.TestCase):
             lookup.address(0, -1)
 
     def test_fast_replay(self):
-        exe = Path(lookup.__file__).parent / "lookup_fast"
+        exe = REPO_ROOT / "lookup_fast"
         if not exe.is_file():
             self.skipTest("build lookup_fast to replay every tick")
         result = subprocess.check_output([str(exe), "replay"], text=True)
         self.assertIn("tables=65536 period=16 first_tick=551880 width=34861", result)
 
     def test_fast_search(self):
-        exe = Path(lookup.__file__).parent / "lookup_fast"
+        exe = REPO_ROOT / "lookup_fast"
         if not exe.is_file():
             self.skipTest("build lookup_fast for SIMD cross-check")
         scalar = subprocess.check_output([str(exe), "search", "scalar"], text=True)

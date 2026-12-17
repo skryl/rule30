@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_extension import extent, install, replay
+from research.watch_head_canal.extension.watch_head_canal_extension import extent, install, replay
 
 
 class ExtensionTests(unittest.TestCase):

@@ -2,12 +2,12 @@ from itertools import islice, product
 from unittest import TestCase, main
 from unittest.mock import patch
 
-from compass_tally import Board
-from penta_keel import (
+from research.compass.tally.compass_tally import Board
+from research.penta.keel.penta_keel import (
     MATCH, Orbit, Ticket, alarm, compile_row, decode, encode, replay, scan,
     stamp, step, ticket,
 )
-from rule30 import Program
+from research.general.rule30.rule30 import Program
 
 
 class Keel(TestCase):

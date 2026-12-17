@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-import compass_bell_crest_five as f
-from hidden_tile_balance import PIN
-from orbits import EXE
+from research.compass_bell.crest_five import compass_bell_crest_five as f
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.orbits.orbits import EXE
 
 
 class FiveTest(unittest.TestCase):

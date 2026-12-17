@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_dial_drain import pad, replay, setup, value
+from research.queue_dial.drain.queue_dial_drain import pad, replay, setup, value
 
 
 class DialDrainTest(unittest.TestCase):

@@ -3,9 +3,9 @@ from pathlib import Path
 import re
 import unittest
 
-from recurrent import _evolve
-from two_feedback import MASK
-from two_feedback_cross import (
+from research.general.recurrent.recurrent import _evolve
+from research.two_feedback.overview.two_feedback import MASK
+from research.two_feedback.cross.two_feedback_cross import (
     ACTIONS, DENSE, LEVELS, TURNS, Rule, certificates, compile_board,
     cost, packed, replay, synthesize,
 )

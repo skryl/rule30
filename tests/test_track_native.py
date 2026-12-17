@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-import track_native as native
-import track_seed as seed
+from research.track.native import track_native as native
+from research.track.seed import track_seed as seed
 
 
 class NativeTests(unittest.TestCase):

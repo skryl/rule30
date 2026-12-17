@@ -1,7 +1,7 @@
 import unittest
 
-import compass_queue_flare_span as span
-from orbits import sample
+from research.compass_queue.flare_span import compass_queue_flare_span as span
+from research.general.orbits.orbits import sample
 
 
 class Span(unittest.TestCase):

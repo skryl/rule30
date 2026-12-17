@@ -1,6 +1,6 @@
 import unittest
 
-from flare_repeat import clocks, read, row, sample, tap
+from research.flare.repeat.flare_repeat import clocks, read, row, sample, tap
 
 
 class Repeat(unittest.TestCase):

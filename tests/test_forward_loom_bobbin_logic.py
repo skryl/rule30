@@ -3,7 +3,7 @@ from itertools import product
 from pathlib import Path
 from subprocess import check_output
 
-from forward_loom_bobbin_logic import (
+from research.forward_loom_bobbin.logic.forward_loom_bobbin_logic import (
     P, X, Y, Z, PROGRAM, logic, memory, prepare, tape, tap,
 )
 

@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import double_tape_gapped as g
-from orbits import sample
+from research.double_tape.gapped import double_tape_gapped as g
+from research.general.orbits.orbits import sample
 
 
 class Gapped(unittest.TestCase):

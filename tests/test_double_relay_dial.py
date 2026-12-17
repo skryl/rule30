@@ -3,11 +3,11 @@ from itertools import product
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_dial import (LABELS, heads, install, instructions, observe,
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.dial.double_relay_dial import (LABELS, heads, install, instructions, observe,
                                orient, point, reference)
-from double_relay_port_admission import rotate
-from orbits import EXE
+from research.double_relay.port_admission.double_relay_port_admission import rotate
+from research.general.orbits.orbits import EXE
 
 
 class Truth(unittest.TestCase):

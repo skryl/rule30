@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from double_relay_bobbin_track_latch_duo import clock
-from double_relay_bobbin_track_latch_duo_shutter import accepted, location, prepare, replay
+from research.double_relay_bobbin_track.latch_duo.double_relay_bobbin_track_latch_duo import clock
+from research.double_relay_bobbin_track.latch_duo_shutter.double_relay_bobbin_track_latch_duo_shutter import accepted, location, prepare, replay
 
 
 class ShutterTests(TestCase):

@@ -1,8 +1,8 @@
 import unittest
 
-from double_relay_watch import Layout, State
-from double_relay_watch_column import Geometry, index, install, replay
-from orbits import sample
+from research.double_relay.watch.double_relay_watch import Layout, State
+from research.double_relay.watch_column.double_relay_watch_column import Geometry, index, install, replay
+from research.general.orbits.orbits import sample
 
 
 class ColumnTests(unittest.TestCase):

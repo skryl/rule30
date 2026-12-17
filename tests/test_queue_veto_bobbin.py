@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from queue_veto_bobbin import TABLE, records, replay, short_route
+from research.queue_veto.bobbin.queue_veto_bobbin import TABLE, records, replay, short_route
 
 
 class BobbinTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from forward_loom_braid_trio import COMMAND, PORT, board, replay
+from research.forward_loom_braid.trio.forward_loom_braid_trio import COMMAND, PORT, board, replay
 
 
 class TestBraidTrio(unittest.TestCase):

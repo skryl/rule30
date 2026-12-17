@@ -1,7 +1,7 @@
 import unittest
 
-from march_mask import replay
-from march_tap import replay as edited
+from research.march.mask.march_mask import replay
+from research.march.tap.march_tap import replay as edited
 
 
 class MaskTests(unittest.TestCase):

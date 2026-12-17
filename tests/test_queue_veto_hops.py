@@ -1,11 +1,11 @@
 from pathlib import Path
 from unittest import TestCase
 
-from orbits import sample
-from queue_veto_contact import LOCKS, NORMAL
-from queue_veto_hops import HIGH, LOW, OTHER, high_table, low_table
-from rule30 import Row
-from watch_head_canal import COLUMNS, PACKET
+from research.general.orbits.orbits import sample
+from research.queue_veto.contact.queue_veto_contact import LOCKS, NORMAL
+from research.queue_veto.hops.queue_veto_hops import HIGH, LOW, OTHER, high_table, low_table
+from research.general.rule30.rule30 import Row
+from research.watch_head_canal.overview.watch_head_canal import COLUMNS, PACKET
 
 BROKEN = 0x7c16c9614be5927af46e5e17e22f16
 WALL = "".join(str(v >> 11 & 1) for v in COLUMNS)

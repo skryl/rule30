@@ -1,12 +1,12 @@
 import os
 import unittest
 
-from forward_loom_b75_diagonal import (
+from research.forward_loom.b75_diagonal.forward_loom_b75_diagonal import (
     BYPASS, LABELS, MARK, OPEN, PERIOD, SLOT, WIDTHS, advance,
     certificates, landing, offset, replay, tag, turn,
 )
-from tag_relay_apex_bridge import FULL_COST
-from tag_relay_apex_return import period, turn as spin
+from research.tag_relay_apex.bridge.tag_relay_apex_bridge import FULL_COST
+from research.tag_relay_apex.overview.tag_relay_apex_return import period, turn as spin
 
 
 class DiagonalTests(unittest.TestCase):

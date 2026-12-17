@@ -1,10 +1,10 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_toll_station import ADDR, commands, header, image, pin, replay, tap
-from recurrent import _evolve
-from two_feedback_five import PACKETS
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta_toll.station.penta_toll_station import ADDR, commands, header, image, pin, replay, tap
+from research.general.recurrent.recurrent import _evolve
+from research.two_feedback.five.two_feedback_five import PACKETS
 
 
 class StationTests(TestCase):

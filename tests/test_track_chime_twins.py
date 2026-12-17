@@ -4,9 +4,9 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from track_chime_flights import compile_runner, install
-from track_chime_stencil import ROOT, Station, calibrate, compile_phase
-from track_chime_twins import appointment, check, classify, lead, replay
+from research.track_chime.flights.track_chime_flights import compile_runner, install
+from research.track_chime.stencil.track_chime_stencil import ROOT, Station, calibrate, compile_phase
+from research.track_chime.twins.track_chime_twins import appointment, check, classify, lead, replay
 
 
 class DecodeTest(unittest.TestCase):

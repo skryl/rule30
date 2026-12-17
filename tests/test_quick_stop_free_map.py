@@ -1,10 +1,10 @@
 import unittest
 from collections import Counter
 
-from orbits import sample
-from quick_stop import SEED
-from quick_stop_free import LATE, install, verify
-from quick_stop_free_map import (
+from research.general.orbits.orbits import sample
+from research.quick_stop.overview.quick_stop import SEED
+from research.quick_stop.free.quick_stop_free import LATE, install, verify
+from research.quick_stop.free_map.quick_stop_free_map import (
     COLD, SLOW, fill, forced, kind, launch, monitor, pair, replay, validate,
 )
 

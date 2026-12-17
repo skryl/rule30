@@ -3,12 +3,12 @@
 import itertools
 import unittest
 
-from penta_toll_east_strike_grid_path import (
+from research.penta_toll_east.strike_grid_path.penta_toll_east_strike_grid_path import (
     RETURN, acquire, axis, cell, code, date, opening, parse, scatter,
     scheduled, site, starts, synced_site,
 )
-from penta_toll_east_strike_grid_fifo import BELL_PACKET, PACKETS, bits
-from rule30 import Row
+from research.penta_toll_east.strike_grid_fifo.penta_toll_east_strike_grid_fifo import BELL_PACKET, PACKETS, bits
+from research.general.rule30.rule30 import Row
 
 
 class Path(unittest.TestCase):

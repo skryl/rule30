@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from switch_chain import IDLE, PATCH, TILE, Record, advance, check, parse, prepare, replay
+from research.general.switch_chain.switch_chain import IDLE, PATCH, TILE, Record, advance, check, parse, prepare, replay
 
 
 class SwitchTests(unittest.TestCase):

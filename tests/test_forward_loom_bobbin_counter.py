@@ -1,8 +1,8 @@
 from collections import deque
 from unittest import TestCase
 
-from forward_loom_bobbin_counter import HIGH, LOW, WIDTH, follow, frame, rows, seed, trial
-from forward_loom_bobbin_gear import PHASES, sweep
+from research.forward_loom_bobbin.counter.forward_loom_bobbin_counter import HIGH, LOW, WIDTH, follow, frame, rows, seed, trial
+from research.forward_loom_bobbin.gear.forward_loom_bobbin_gear import PHASES, sweep
 
 
 def add(bits, k=1):

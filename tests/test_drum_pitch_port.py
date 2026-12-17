@@ -1,6 +1,6 @@
 import unittest
 
-from drum_pitch_port import DEMO, HEAD, install, replay
+from research.drum.pitch_port.drum_pitch_port import DEMO, HEAD, install, replay
 
 
 class DrumPitchPortTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from moving_reel_thread_pair import install, replay, wire
+from research.moving_reel.thread_pair.moving_reel_thread_pair import install, replay, wire
 
 
 class ThreadPairTest(unittest.TestCase):

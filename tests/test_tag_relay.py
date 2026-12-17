@@ -3,11 +3,11 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_home import word
-from orbits import EXE, sample
-from relay import evolve, packed
-from tag_relay import DELAY, PINS, WRITE, board, pins, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_home.hidden_tile_holly_home import word
+from research.general.orbits.orbits import EXE, sample
+from research.general.packets.relay import evolve, packed
+from research.tag_relay.overview.tag_relay import DELAY, PINS, WRITE, board, pins, replay
 
 
 class Local(unittest.TestCase):

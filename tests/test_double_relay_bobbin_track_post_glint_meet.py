@@ -2,9 +2,9 @@
 from itertools import product
 import unittest
 
-from double_relay_bobbin_track_post_glint import background, hits
-from double_relay_bobbin_track_post_glint_meet import point, replay, seed, stock
-from rule30 import Row
+from research.double_relay_bobbin_track.post_glint.double_relay_bobbin_track_post_glint import background, hits
+from research.double_relay_bobbin_track.post_glint_meet.double_relay_bobbin_track_post_glint_meet import point, replay, seed, stock
+from research.general.rule30.rule30 import Row
 
 
 class Meeting(unittest.TestCase):

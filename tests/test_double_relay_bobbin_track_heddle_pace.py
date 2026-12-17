@@ -2,10 +2,10 @@
 import unittest
 from itertools import product
 
-from double_relay_bobbin_track_heddle_pace import (
+from research.double_relay_bobbin_track.heddle_pace.double_relay_bobbin_track_heddle_pace import (
     FAR, SITES, WORD, board, certify, check, dates, signals,
 )
-from flare_first import packed
+from research.flare.first.flare_first import packed
 
 
 class Pace(unittest.TestCase):

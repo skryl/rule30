@@ -1,6 +1,6 @@
 import unittest
 
-from drum_east_connect import install, replay
+from research.drum.east_connect.drum_east_connect import install, replay
 
 
 class DrumEastConnectTests(unittest.TestCase):

@@ -1,10 +1,10 @@
 """Stationary reads versus independent moving windows and CTS transitions."""
 import unittest
 
-from compass_queue import encode
-import forward_queue as f
-from orbits import EXE, sample
-from rule30 import Program, words
+from research.compass_queue.overview.compass_queue import encode
+from research.forward.queue import forward_queue as f
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Program, words
 
 
 class ForwardQueue(unittest.TestCase):

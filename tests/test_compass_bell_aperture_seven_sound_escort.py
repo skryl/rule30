@@ -2,11 +2,11 @@ from itertools import islice
 from random import Random
 import unittest
 
-from compass_bell_aperture_seven_sound_escort import (
+from research.compass_bell_seven_sound.escort.compass_bell_aperture_seven_sound_escort import (
     GUARD, Trial, column, decision, deliveries, exercise, pair, verify_bands,
 )
-from compass_bell import Target
-from rule30 import Program, Row
+from research.compass_bell.overview.compass_bell import Target
+from research.general.rule30.rule30 import Program, Row
 
 
 class Escort(unittest.TestCase):

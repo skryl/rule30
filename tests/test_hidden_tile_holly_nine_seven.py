@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_nine_countdown import ANCHOR, MARK
-from hidden_tile_holly_nine_return import pack_turn
-from hidden_tile_holly_nine_seven import BOOKS, TICKS, replay, source
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_nine_countdown.hidden_tile_holly_nine_countdown import ANCHOR, MARK
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import pack_turn
+from research.hidden_tile.holly_nine_seven.hidden_tile_holly_nine_seven import BOOKS, TICKS, replay, source
+from research.general.orbits.orbits import EXE
 
 
 class NineSevenTests(unittest.TestCase):

@@ -1,10 +1,10 @@
 import unittest
 from pathlib import Path
 
-from drum_absorption import code, synth
-from hidden_tile_drum import MARK, cold, strip
-from orbits import sample
-from rule30 import Row
+from research.hidden_tile.drum_decision.drum_absorption import code, synth
+from research.hidden_tile.drum.hidden_tile_drum import MARK, cold, strip
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class AbsorptionTest(unittest.TestCase):

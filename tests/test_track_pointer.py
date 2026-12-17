@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-import track_needle as needle
-import track_pointer as pointer
+from research.track.needle import track_needle as needle
+from research.track.pointer import track_pointer as pointer
 
 
 class PointerTests(unittest.TestCase):

@@ -1,11 +1,11 @@
 import itertools
 import unittest
 
-from double_relay_bobbin_track_latch_bell import (
+from research.double_relay_bobbin_track.latch_bell.double_relay_bobbin_track_latch_bell import (
     Listener, SILENCE, UNIT, replay, sample, unpack,
 )
-from double_relay_bobbin_track_latch_layout import clock
-from rule30 import words
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch_layout import clock
+from research.general.rule30.rule30 import words
 
 
 class BellTests(unittest.TestCase):

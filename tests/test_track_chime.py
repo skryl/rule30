@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-from compass_queue import body, header
-from compass_tally import Board
-from rule30 import Program, words
-from track_chime import Gaps, delay, highs, listen
-from track_signal import encode, table, trace
+from research.compass_queue.overview.compass_queue import body, header
+from research.compass.tally.compass_tally import Board
+from research.general.rule30.rule30 import Program, words
+from research.track_chime.overview.track_chime import Gaps, delay, highs, listen
+from research.track.signal.track_signal import encode, table, trace
 
 
 class Chime(unittest.TestCase):

@@ -4,13 +4,13 @@ from itertools import product
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import packet
-from hidden_tile_holly_home import ARRIVE, LAND, load
-from orbits import EXE, sample
-from queue_veto import pair
-from rule30 import Row
-from tag_relay_veto import (
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import packet
+from research.hidden_tile.holly_home.hidden_tile_holly_home import ARRIVE, LAND, load
+from research.general.orbits.orbits import EXE, sample
+from research.queue_veto.overview.queue_veto import pair
+from research.general.rule30.rule30 import Row
+from research.tag_relay.veto.tag_relay_veto import (
     ADMIT, ANCHOR, MARK, MASKS, PERIOD, PIN, contact, program, replay, seed, source,
 )
 

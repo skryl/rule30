@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from queue_dial_range import Plan, check, place, price
-from queue_dial_train import age
+from research.queue_dial.range.queue_dial_range import Plan, check, place, price
+from research.queue_dial.train.queue_dial_train import age
 
 
 class DialRangeTest(unittest.TestCase):

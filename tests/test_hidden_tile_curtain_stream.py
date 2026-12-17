@@ -1,7 +1,7 @@
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_curtain_stream import replay
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.curtain_stream.hidden_tile_curtain_stream import replay
 
 
 class CurtainStreamTest(unittest.TestCase):

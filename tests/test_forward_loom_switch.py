@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import forward_loom_switch as switch
-from orbits import cone
+from research.forward_loom.switch import forward_loom_switch as switch
+from research.general.orbits.orbits import cone
 
 
 class SwitchTest(unittest.TestCase):

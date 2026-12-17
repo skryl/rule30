@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-import compass_four_signed as signed
-from compass_four import COUNTER, TICKS, WIDTH, state, step
-from compass_four_counter import advance
-from orbits import cone, sample
+from research.compass.four_signed import compass_four_signed as signed
+from research.compass.four.compass_four import COUNTER, TICKS, WIDTH, state, step
+from research.compass.four_counter.compass_four_counter import advance
+from research.general.orbits.orbits import cone, sample
 
 
 class TestFourSigned(TestCase):

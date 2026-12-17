@@ -1,9 +1,9 @@
 import unittest
 
-from watch_program import WALL
-from watch_ray import (Cell, LOADER, MASK, WORDS, execute, first_split, generate, hop,
+from research.watch.program.watch_program import WALL
+from research.watch.ray.watch_ray import (Cell, LOADER, MASK, WORDS, execute, first_split, generate, hop,
                        key, reader, replay, unit, wire)
-from watch_vault import data
+from research.watch.vault.watch_vault import data
 
 
 class Ray(unittest.TestCase):

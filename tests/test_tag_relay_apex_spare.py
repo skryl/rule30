@@ -1,8 +1,8 @@
 import os
 import unittest
 
-from hidden_tile_holly_apex_retry import APPEND, VALUES, source, update
-from tag_relay_apex_spare import L, WINDOW, command, replay, spare, swap
+from research.hidden_tile.holly_apex_retry.hidden_tile_holly_apex_retry import APPEND, VALUES, source, update
+from research.tag_relay_apex.spare.tag_relay_apex_spare import L, WINDOW, command, replay, spare, swap
 
 
 class SpareTests(unittest.TestCase):

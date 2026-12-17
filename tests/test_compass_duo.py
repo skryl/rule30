@@ -2,10 +2,10 @@
 from dataclasses import replace
 import unittest
 
-import compass_duo as duo
-from compass_queue import encode, header
-from orbits import EXE
-from rule30 import Program, words
+from research.compass.duo import compass_duo as duo
+from research.compass_queue.overview.compass_queue import encode, header
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program, words
 
 
 class CompassDuo(unittest.TestCase):

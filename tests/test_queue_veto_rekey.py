@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from queue_veto_rekey import adjusted, appointment, reference, replay
+from research.queue_veto.rekey.queue_veto_rekey import adjusted, appointment, reference, replay
 
 
 class RekeyTests(unittest.TestCase):

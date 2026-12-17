@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-from compass_growth_counter_race_pair_tag_shift_echo_carry import (
+from research.compass_growth.counter_race_pair_tag_shift_echo_carry.compass_growth_counter_race_pair_tag_shift_echo_carry import (
     ALARM, PROGRAM, Layout, encode, first_high_alarm, interrupts, plain,
     replay, template, word,
 )
-from orbits import first, sample
+from research.general.orbits.orbits import first, sample
 
 
 class TestShiftEchoCarry(unittest.TestCase):

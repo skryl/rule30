@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from hidden_tile_watch import DETECTOR, GROW, PROGRAM, install, replay, source, word
+from research.hidden_tile.watch.hidden_tile_watch import DETECTOR, GROW, PROGRAM, install, replay, source, word
 
 
 class HiddenWatchTests(unittest.TestCase):

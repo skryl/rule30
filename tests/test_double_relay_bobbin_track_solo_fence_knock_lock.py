@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from double_relay_bobbin_track_solo_fence import SITE, flash
-from double_relay_bobbin_track_solo_fence_knock import assemble, replay
-from double_relay_bobbin_track_solo_fence_knock_lock import carrier, column, defect, interrupt
-from rule30 import Row, words
+from research.double_relay_bobbin_track.solo_fence.double_relay_bobbin_track_solo_fence import SITE, flash
+from research.double_relay_bobbin_track.solo_fence_knock.double_relay_bobbin_track_solo_fence_knock import assemble, replay
+from research.double_relay_bobbin_track.solo_fence_knock_lock.double_relay_bobbin_track_solo_fence_knock_lock import carrier, column, defect, interrupt
+from research.general.rule30.rule30 import Row, words
 
 
 class LockTests(TestCase):

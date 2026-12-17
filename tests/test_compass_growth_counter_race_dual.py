@@ -1,11 +1,11 @@
 import unittest
 from unittest.mock import patch
 
-import compass_growth_counter_race_dual as dual
-from compass_growth_counter_race import bit
-from compass_growth_counter_stop import LEFT
-from orbits import EXE
-from two_ray import State, validate
+from research.compass_growth.counter_race_dual import compass_growth_counter_race_dual as dual
+from research.compass_growth.counter_race.compass_growth_counter_race import bit
+from research.compass_growth.counter_stop.compass_growth_counter_stop import LEFT
+from research.general.orbits.orbits import EXE
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestDual(unittest.TestCase):

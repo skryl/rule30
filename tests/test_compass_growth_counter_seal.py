@@ -1,10 +1,10 @@
 import unittest
 
-from compass_growth_counter_seal import (
+from research.compass_growth.counter_seal.compass_growth_counter_seal import (
     MACHINE, PIVOTS, layout, patch, replay, scan, span,
 )
-from orbits import EXE, sample
-from two_ray import State, distances
+from research.general.orbits.orbits import EXE, sample
+from research.two_ray.overview.two_ray import State, distances
 
 
 class TestSeal(unittest.TestCase):

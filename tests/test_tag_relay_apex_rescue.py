@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from tag_relay_apex_beat import baseline
-from tag_relay_apex_guardian import PERIOD, board
-from tag_relay_apex_loss_detect import missed
-from tag_relay_apex_rescue import classify, clock, columns, detect, offsets, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.tag_relay_apex.beat.tag_relay_apex_beat import baseline
+from research.tag_relay_apex.guardian.tag_relay_apex_guardian import PERIOD, board
+from research.tag_relay_apex.loss_detect.tag_relay_apex_loss_detect import missed
+from research.tag_relay_apex.rescue.tag_relay_apex_rescue import classify, clock, columns, detect, offsets, replay
 
 
 class Rescue(unittest.TestCase):

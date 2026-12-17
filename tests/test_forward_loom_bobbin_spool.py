@@ -1,6 +1,6 @@
 from unittest import TestCase
-from forward_loom_bobbin_spool import run, card, CORE
-from forward_loom_bobbin_fifo import count, State
+from research.forward_loom_bobbin.spool.forward_loom_bobbin_spool import run, card, CORE
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import count, State
 
 
 class TestSpool(TestCase):

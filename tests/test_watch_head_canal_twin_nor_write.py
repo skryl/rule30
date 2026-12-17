@@ -1,7 +1,7 @@
 import unittest
 
-from watch_head_canal_twin_nor_write import board, keys, origin, program, replay
-import cyclic_scan_twin as twin
+from research.watch_head_canal.twin_nor_write.watch_head_canal_twin_nor_write import board, keys, origin, program, replay
+from research.cyclic.scan_twin import cyclic_scan_twin as twin
 
 
 class TwinNorWriteTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from track_chime_pulse137 import OFF, ON, PAYLOAD, replay, scale, sweep, tape, terminal
+from research.track_chime.pulse137.track_chime_pulse137 import OFF, ON, PAYLOAD, replay, scale, sweep, tape, terminal
 
 
 class Pulse137Tests(unittest.TestCase):

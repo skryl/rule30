@@ -3,7 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from quick_stop_tripwire_window import (
+from research.quick_stop.tripwire_window.quick_stop_tripwire_window import (
     ENTRANCE, MASKS, SINGLE, SWAP, arriving, lean, long_run, packet, tables, write,
 )
 

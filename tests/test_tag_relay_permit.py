@@ -2,12 +2,12 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import packet
-from hidden_tile_holly_home import ARRIVE, LAND, load
-from orbits import EXE, sample
-from rule30 import Row
-from tag_relay_permit import (
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import packet
+from research.hidden_tile.holly_home.hidden_tile_holly_home import ARRIVE, LAND, load
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
+from research.tag_relay.permit.tag_relay_permit import (
     ANCHOR, APPENDANTS, CONTACT, LOOP, MARK, PERIOD, SITE, TAPES,
     board, commands, replay, source,
 )

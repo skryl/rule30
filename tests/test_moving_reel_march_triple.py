@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from moving_reel_march_triple import RECORD, action, install, ports, replay
+from research.moving_reel.march_triple.moving_reel_march_triple import RECORD, action, install, ports, replay
 
 
 class MarchTripleTest(unittest.TestCase):

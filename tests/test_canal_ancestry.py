@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from canal_ancestry import certificate, clock, levels, origins, replay, tick
+from research.canal.ancestry.canal_ancestry import certificate, clock, levels, origins, replay, tick
 
 
 class TestAncestry(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import track_prism as prism
+from research.track.prism import track_prism as prism
 
 
 class TestPrism(unittest.TestCase):

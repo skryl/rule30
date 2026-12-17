@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_aria import plate
-from copper_piano import age, check, encode, layout, latch
+from research.copper.aria.copper_aria import plate
+from research.copper.piano.copper_piano import age, check, encode, layout, latch
 
 
 class TestPiano(TestCase):

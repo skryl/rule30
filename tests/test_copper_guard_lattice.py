@@ -1,8 +1,8 @@
 import unittest
 
-from compass_queue_flare import bit
-from copper_guard_lattice import lifts, phase_miss, wall
-from coupler_dual import TARGET
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.copper_guard.lattice.copper_guard_lattice import lifts, phase_miss, wall
+from research.coupler.dual.coupler_dual import TARGET
 
 
 class LatticeTests(unittest.TestCase):

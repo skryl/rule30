@@ -4,21 +4,21 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import accumulator
-import branch
-import clock_tiles
-import five_pulse
-import forward_gate
-import lookup
-import orbits
-import polynomial
-import programmable
-import pulses
-import routing_load
-import ruler
-import selector_chain
-import toffoli_countdown
-from rule30 import Row
+from research.general.accumulator import accumulator
+from research.general.branches import branch
+from research.general.clock_tiles import clock_tiles
+from research.general.five_pulse import five_pulse
+from research.forward.overview import forward_gate
+from research.general.lookup import lookup
+from research.general.orbits import orbits
+from research.general.polynomials import polynomial
+from research.general.programmable import programmable
+from research.general.pulses import pulses
+from research.general.routing_load import routing_load
+from research.general.ruler import ruler
+from research.general.chain import selector_chain
+from research.general.control import toffoli_countdown
+from research.general.rule30.rule30 import Row
 
 
 def little(x, width):

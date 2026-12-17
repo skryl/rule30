@@ -1,7 +1,7 @@
 import unittest
 
-from compass_queue_flare_drift_grid_resume import change, date, generated
-from orbits import EXE
+from research.compass_queue.flare_drift_grid_resume.compass_queue_flare_drift_grid_resume import change, date, generated
+from research.general.orbits.orbits import EXE
 
 
 class ResumeTest(unittest.TestCase):

@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from double_tape_pent import (DECODE, ENCODE, LABEL, Loop, _mode, _read, install,
+from research.double_tape_pent.overview.double_tape_pent import (DECODE, ENCODE, LABEL, Loop, _mode, _read, install,
                               literal, replay, table, tape)
-from orbits import sample
-from two_feedback_five import MAPS, evaluate
-from two_five_maps import codes, compile_map
+from research.general.orbits.orbits import sample
+from research.two_feedback.five.two_feedback_five import MAPS, evaluate
+from research.two.five_maps.two_five_maps import codes, compile_map
 
 
 class Pent(TestCase):

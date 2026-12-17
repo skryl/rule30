@@ -1,12 +1,12 @@
 from itertools import product
 import unittest
 
-from cyclic_bank import (
+from research.cyclic.bank.cyclic_bank import (
     BASE, BLANK, HIGH, LO, WIDTH, Record, capture, clock, compile_even, first,
     marked, next_tape, pin, second, seed, source, verify,
 )
-from orbits import sample
-from rule30 import words
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import words
 
 
 class BankTest(unittest.TestCase):

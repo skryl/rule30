@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from forward_loom_bobbin_depth import compare, literal, pair, tags, tree
-from forward_loom_bobbin_fifo import SOURCE, State, count, send
+from research.forward_loom_bobbin.depth.forward_loom_bobbin_depth import compare, literal, pair, tags, tree
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import SOURCE, State, count, send
 
 
 class DepthTests(unittest.TestCase):

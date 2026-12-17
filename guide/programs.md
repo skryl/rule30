@@ -13,7 +13,7 @@
    B holds the gate result. The instruction also clears, preserves or flips A.
    The next instruction uses both updated bits.
 
-The [featured program](../REGISTER.md#run-a-56-instruction-program) uses **all
+The [featured program](../research/general/register/README.md#run-a-56-instruction-program) uses **all
 16 opcodes** to spell `RULE 30` in 56 instructions and 316 ticks. The browser
 groups eight samples of B into each character. It keeps a transcript for the
 viewer. The register retains only A and B. Try changing either initial bit.
@@ -28,7 +28,7 @@ lengths divisible by three is impossible. This bound is specific to the register
 
 ## From gates to formulas
 
-**[A programmable two-bit register](../REGISTER.md).** Rule 30 can
+**[A programmable two-bit register](../research/general/register/README.md).** Rule 30 can
 execute any finite sequence of the 16 two-input Boolean functions.
 Lean verifies the whole register after every instruction, successive
 NAND gates on an arbitrary finite input and a persistent final answer.
@@ -36,11 +36,11 @@ The input supplies a finite program. Data-dependent generation of
 further instructions remains open.
 
 ```sh
-python3 register.py --gates 76e8a 11
-python3 register.py --nand 11010011
+python3 -m research register --gates 76e8a 11
+python3 -m research register --nand 11010011
 ```
 
-**[A compiler for any finite Boolean formula](../FIVE_PULSE.md).** Give the
+**[A compiler for any finite Boolean formula](../research/general/five_pulse/README.md).** Give the
 compiler a formula. It fixes where to put ordinary copies of the inputs
 among constant cells. A stream of three physical instructions acts on
 five states. A single cell reports the answer at a time determined by the
@@ -49,15 +49,15 @@ proof handles formulas too large for direct replay.
 
 ## Finite automata
 
-**Can Rule 30 run a state machine?** A separate [packet computer](../PACKETS.md)
+**Can Rule 30 run a state machine?** A separate [packet computer](../research/general/packets/README.md)
 runs **any three-state deterministic finite automaton**. Two swaps and a
 merge implement all 27 transformations of a three-state register, each
 in at most five packets. For example, the two swaps alone let you
-[compute the remainder of a binary number modulo three](../PACKETS.md#try-a-divisibility-test).
+[compute the remainder of a binary number modulo three](../research/general/packets/README.md#try-a-divisibility-test).
 A moving reader consumes the program in the initial row. It cannot edit
 the unread packets.
 
-**[Four packet machines](../PACKETS.md).** One folds NAND, another applies
+**[Four packet machines](../research/general/packets/README.md).** One folds NAND, another applies
 any one-bit operation, a third counts modulo three, and a fourth has
 complete three-state control. The [proof](../Rule30/PacketPrograms.lean)
 covers every prefix of every input on one orbit. Reproduce the packet
@@ -65,8 +65,8 @@ search with the AVX-512, AVX2 or scalar runner.
 
 ```sh
 make wire_machine_fast
-python3 wire_machine_search.py all
-python3 relay.py trit swap01 swap12 swap12 swap01 swap12
+python3 -m research wire_machine_search all
+python3 -m research relay trit swap01 swap12 swap12 swap01 swap12
 ```
 
 **[Run a four-state automaton](https://rule30.computer/#circuits?demo=growth&mode=dfa&t=18390).**
@@ -77,7 +77,7 @@ The last letter takes the first run to state 3 and the second to state 0.
 A final test gives the decision at site 4. Change the transition tables
 to [test binary divisibility by three](https://rule30.computer/#circuits?demo=growth&mode=dfa&word=0213%2F1023%2F1%2F110&t=12310).
 
-The [compiler](../DUET_CLOCK.md) handles **every four-state deterministic
+The [compiler](../research/general/duet_clock/README.md) handles **every four-state deterministic
 automaton** and arbitrary finite words. The initial row contains one
 action per letter. Each action writes both inputs of the next, in
 3,040 ticks. The two periodic backgrounds are fixed. A second version
@@ -92,21 +92,21 @@ An AVX-512 replay verified all 256 transitions on all four input states.
 
 ## What the state can store
 
-The [two-output compiler](../DUAL.md) accepts a finite sequence of
+The [two-output compiler](../research/general/dual/README.md) accepts a finite sequence of
 arbitrary maps of a pair of bits. Each command writes both results
 back for the next command. When the program ends, a fixed NAND
-recurrence takes over. The [expanding array](../FORWARD_ARRAY.md)
+recurrence takes over. The [expanding array](../research/forward/array/README.md)
 runs a growing number of old gates again at scheduled visits.
 
-The [two-bit machine](../WATCH_DUET.md) reuses a fixed amount of state.
-A separate [growing register](../QUAD_COMMAND_PAIR.md) recovers two old
+The [two-bit machine](../research/watch/duet/README.md) reuses a fixed amount of state.
+A separate [growing register](../research/quad/command_pair/README.md) recovers two old
 inputs after resets and uses them in five gates. Other verified results
-include [three writes to one comparison address](../TWIN.md),
-[simultaneous scanner readback](../COMPASS_PARALLEL.md),
-[arbitrary-width addition](../RING_SCAN.md),
-[permanent control of a detector’s timing](../QUICK_LIFETIME.md),
-[one-scratch Boolean compilation](../TRANSIT_ACTIONS.md) and a
-[bound on physically reachable actions](../TRANSIT_ENTROPY.md).
+include [three writes to one comparison address](../research/general/twin/README.md),
+[simultaneous scanner readback](../research/compass/parallel/README.md),
+[arbitrary-width addition](../research/general/ring_scan/README.md),
+[permanent control of a detector’s timing](../research/quick/lifetime/README.md),
+[one-scratch Boolean compilation](../research/transit/actions/README.md) and a
+[bound on physically reachable actions](../research/transit/entropy/README.md).
 The central open problem is how one finite program can repeatedly
 retrieve and update an unbounded amount of data.
 

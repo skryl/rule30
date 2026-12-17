@@ -2,8 +2,8 @@
 import random
 import unittest
 
-import compass_bell_crest_climb as a
-from rule30 import words
+from research.compass_bell.crest_climb import compass_bell_crest_climb as a
+from research.general.rule30.rule30 import words
 
 
 class ClimbTest(unittest.TestCase):

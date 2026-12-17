@@ -2,13 +2,13 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from compass_queue import encode
-from compass_tally import Board
-from double_relay_bobbin_track_retry_rail import Observer
-from double_relay_bobbin_track_retry_rail_seek import Receiver, Report, replay as seek
-from double_relay_bobbin_track_retry_tick import bits, initial, read, react, replay, schedule
-from double_relay_bobbin_track_retry_west import moving
-from rule30 import Program
+from research.compass_queue.overview.compass_queue import encode
+from research.compass.tally.compass_tally import Board
+from research.double_relay_bobbin_track.retry_rail.double_relay_bobbin_track_retry_rail import Observer
+from research.double_relay_bobbin_track.retry_rail_seek.double_relay_bobbin_track_retry_rail_seek import Receiver, Report, replay as seek
+from research.double_relay_bobbin_track.retry_tick.double_relay_bobbin_track_retry_tick import bits, initial, read, react, replay, schedule
+from research.double_relay_bobbin_track.retry_west.double_relay_bobbin_track_retry_west import moving
+from research.general.rule30.rule30 import Program
 
 
 class TickTests(TestCase):

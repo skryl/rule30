@@ -1,6 +1,6 @@
 import unittest
 
-import penta_counter as pc
+from research.penta.counter import penta_counter as pc
 
 
 class CounterTests(unittest.TestCase):

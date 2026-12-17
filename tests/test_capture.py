@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from capture import MASK, Query, Station, rewind, source_at
-from relay import evolve
-from wide_capture import Experiment
+from research.general.capture.capture import MASK, Query, Station, rewind, source_at
+from research.general.packets.relay import evolve
+from research.general.capture.wide_capture import Experiment
 
 
 def words(n):

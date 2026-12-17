@@ -2,7 +2,7 @@ from pathlib import Path
 from subprocess import check_output
 import unittest
 
-from watch_head_canal_repetition import FRAME, LIMIT, closed, install, replay
+from research.watch_head_canal.repetition.watch_head_canal_repetition import FRAME, LIMIT, closed, install, replay
 
 
 class RepetitionTests(unittest.TestCase):

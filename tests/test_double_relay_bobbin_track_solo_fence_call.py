@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_solo_fence_call import assemble, control, generated, replay
-from orbits import sample
+from research.double_relay_bobbin_track.solo_fence_call.double_relay_bobbin_track_solo_fence_call import assemble, control, generated, replay
+from research.general.orbits.orbits import sample
 
 
 class Call(TestCase):

@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-import track_mesh as mesh
-import track_station as station
+from research.track.mesh import track_mesh as mesh
+from research.track.station import track_station as station
 
 
 class MeshTests(unittest.TestCase):

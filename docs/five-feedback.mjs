@@ -163,7 +163,7 @@ export function markup(){
       <p>Compare initial pairs 01 and 10 on sweep 4. Both send <code>01000</code> at command 193,637. Its 1 returns at command 234,222 or 234,223. This one-command difference changes the write.</p>
       <p>The 53,179-bit input loads the register. Command zero starts that load. After four more sweeps the entire queue and phase repeat, 162,510 commands apart. You can inspect every command from the load through sweep 5.</p>
       <p>One unchanged Rule 30 row supplies the head at local tick 6 and the program bits at tick 12. Each cell follows <code>left XOR (center OR right)</code>. An external reader stores the queue of cell addresses, advances the phase and checks for an empty queue. The fixed alarm in the proof uses a separate installation. This repeating run never halts.</p>
-      <div class="ff-links"><a class="source" href="${link}BOBBIN_SHUNT.md">Feedback proof →</a>
+      <div class="ff-links"><a class="source" href="${link}research/bobbin/shunt/README.md">Feedback proof →</a>
         <a class="source" href="${link}Rule30/HiddenTile.lean">Moving tiles in Lean →</a></div>
     </details>
   </section>`;

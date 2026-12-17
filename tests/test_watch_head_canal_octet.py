@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_duplex import assemble, replay
-from watch_head_canal_cable import tick
-from watch_head_canal_octet import controls, phase_scan, raw, verify_source
+from research.watch_head_canal.duplex.watch_head_canal_duplex import assemble, replay
+from research.watch_head_canal.cable.watch_head_canal_cable import tick
+from research.watch_head_canal.octet.watch_head_canal_octet import controls, phase_scan, raw, verify_source
 
 
 class OctetTest(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 
-from double_relay_bobbin_track_quiet_anchor import SMALL, trace, verify
-from double_relay_bobbin_weave import encode, track
+from research.double_relay_bobbin_track.quiet_anchor.double_relay_bobbin_track_quiet_anchor import SMALL, trace, verify
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode, track
 
 
 class AnchorTest(unittest.TestCase):

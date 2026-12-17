@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import double_tape_geometric as g
-from orbits import sample
+from research.double_tape.geometric import double_tape_geometric as g
+from research.general.orbits.orbits import sample
 
 
 class Geometric(unittest.TestCase):

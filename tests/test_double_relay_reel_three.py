@@ -2,9 +2,9 @@
 from itertools import product
 import unittest
 
-from double_relay_reel_three import (CODES, COMMAND, WEST, code, read, replay,
+from research.double_relay.reel_three.double_relay_reel_three import (CODES, COMMAND, WEST, code, read, replay,
                                      start, update)
-from relay import evolve
+from research.general.packets.relay import evolve
 
 WORDS = tuple(f"{i:03b}" for i in range(8))
 

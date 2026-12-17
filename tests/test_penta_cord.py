@@ -2,8 +2,8 @@
 import subprocess
 import unittest
 
-from orbits import EXE
-from penta_cord import Stage, plan, replay, wired
+from research.general.orbits.orbits import EXE
+from research.penta.cord.penta_cord import Stage, plan, replay, wired
 
 
 def oracle(payload, tape, rounds):

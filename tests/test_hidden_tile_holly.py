@@ -2,10 +2,10 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import board, commands, compile_table, packet, replay
-from orbits import EXE
-from recurrent import _evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import board, commands, compile_table, packet, replay
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
 
 
 class Keys(unittest.TestCase):

@@ -5,9 +5,9 @@ import random
 import re
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from two_nine import (ACTIONS, KEYS, LOOKUP, PACKETS, SWITCH, WIDTH, codes, compile_map,
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.two.nine.two_nine import (ACTIONS, KEYS, LOOKUP, PACKETS, SWITCH, WIDTH, codes, compile_map,
                       evaluate, execute, prefix, read, replay, switch)
 
 

@@ -1,9 +1,9 @@
 import unittest
 
-from compass_tally import Board
-from flare_first import bit
-from orbits import sample
-from penta_chorus import contact, deadline, mount, opening, run, step
+from research.compass.tally.compass_tally import Board
+from research.flare.first.flare_first import bit
+from research.general.orbits.orbits import sample
+from research.penta.chorus.penta_chorus import contact, deadline, mount, opening, run, step
 
 
 class Chorus(unittest.TestCase):

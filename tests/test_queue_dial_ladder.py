@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from queue_dial_ladder import anchor_tap, replay, source, timing
+from research.queue_dial.ladder.queue_dial_ladder import anchor_tap, replay, source, timing
 
 
 class DialLadderTest(TestCase):

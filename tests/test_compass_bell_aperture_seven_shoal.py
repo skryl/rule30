@@ -1,7 +1,7 @@
 import random
 import unittest
 
-import compass_bell_aperture_seven_shoal as shoal
+from research.compass_bell.seven_shoal import compass_bell_aperture_seven_shoal as shoal
 
 
 class ShoalTest(unittest.TestCase):

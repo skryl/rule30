@@ -3,10 +3,10 @@ from pathlib import Path
 import re
 from unittest import TestCase
 
-from double_live_grid import Instruction as I, State
-from two_five_maps import CODES, MAPS, codes, compile_map
-from two_reach_race import Job
-import two_reach_register as reg
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.two.five_maps.two_five_maps import CODES, MAPS, codes, compile_map
+from research.two_reach.race.two_reach_race import Job
+from research.two_reach.register import two_reach_register as reg
 
 
 def simple(kind):

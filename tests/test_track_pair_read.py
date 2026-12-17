@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from orbits import EXE
-from rule30 import Program
-from track_pair_read import latch, replay
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program
+from research.track_pair_read.overview.track_pair_read import latch, replay
 
 
 class PairReadTest(unittest.TestCase):
@@ -41,7 +41,7 @@ class PairReadTest(unittest.TestCase):
 class TrialTest(unittest.TestCase):
     @unittest.skipUnless(EXE.is_file(), "build orbit_fast for raw photographs")
     def test_no_launch_oracle(self):
-        from track_pair_read import encode, search
+        from research.track_pair_read.overview.track_pair_read import encode, search
         for rule, answer in [("0", "10"), ("1", None)]:
             p = Program((rule,))
             self.assertEqual(search(p, encode(p, "1"), 2), answer)
@@ -50,7 +50,7 @@ class TrialTest(unittest.TestCase):
 
     @unittest.skipUnless(EXE.is_file(), "build orbit_fast for raw photographs")
     def test_wrong_dates(self):
-        from track_pair_read import encode, trial, written
+        from research.track_pair_read.overview.track_pair_read import encode, trial, written
         for rule in ("", "0", "1"):
             p = Program((rule,))
             for word in ("", "0", "1", "01", "10", "111"):
@@ -60,7 +60,7 @@ class TrialTest(unittest.TestCase):
                         self.assertEqual(trial(p, row, h), h == word + written(p, h))
 
     def test_schedule(self):
-        from track_pair_read import plan, written
+        from research.track_pair_read.overview.track_pair_read import plan, written
         p = Program(("10", "", "0"))
         self.assertIsNone(plan(p, "1"))
         self.assertEqual(written(p, "10111"), "10010")

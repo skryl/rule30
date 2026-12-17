@@ -1,8 +1,8 @@
 """Program installation, passive frame reads and continuous detection."""
 import unittest
 
-import compass_bell_crest_padded as p
-from rule30 import Program, words
+from research.compass_bell.crest_padded import compass_bell_crest_padded as p
+from research.general.rule30.rule30 import Program, words
 
 
 class PaddedTest(unittest.TestCase):

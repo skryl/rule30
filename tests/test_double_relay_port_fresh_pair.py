@@ -1,9 +1,9 @@
 """All four choices from the same raw pair, with independent edit coordinates."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_port_fresh_pair import LABELS, changes, pins, pulses, replay, rotate, trial
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.port_fresh_pair.double_relay_port_fresh_pair import LABELS, changes, pins, pulses, replay, rotate, trial
+from research.general.orbits.orbits import EXE
 
 
 class Local(unittest.TestCase):

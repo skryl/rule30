@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell import Target
-from compass_seal import Entry, check, replay, serial
-from compass_sentinel import alarm, command, compare, encode, flag, load, target
-from rule30 import Program, words
+from research.compass_bell.overview.compass_bell import Target
+from research.compass.seal.compass_seal import Entry, check, replay, serial
+from research.compass.sentinel.compass_sentinel import alarm, command, compare, encode, flag, load, target
+from research.general.rule30.rule30 import Program, words
 
 
 def source_trace(p, word, n):

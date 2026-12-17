@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_reel_twin_press import observe, replay, install
+from research.compass_queue.flare_reel_twin_press.compass_queue_flare_reel_twin_press import observe, replay, install
 
 
 class TwinPressTests(unittest.TestCase):

@@ -3,7 +3,7 @@ import json
 import subprocess
 import unittest
 
-import wire_machine_search as search
+from research.general.packets import wire_machine_search as search
 
 
 class WireMachineSearch(unittest.TestCase):

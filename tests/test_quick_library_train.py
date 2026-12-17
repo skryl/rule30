@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import quick_library_train as train
-import quick_library_train_program as program
+from research.quick_library.train import quick_library_train as train
+from research.quick_library.train import quick_library_train_program as program
 
 
 class Records(unittest.TestCase):

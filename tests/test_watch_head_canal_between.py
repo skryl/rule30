@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_between import COLUMNS, replay, solve, stripe
+from research.watch_head_canal.between.watch_head_canal_between import COLUMNS, replay, solve, stripe
 
 
 class HiddenStrip(unittest.TestCase):

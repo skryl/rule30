@@ -1,9 +1,9 @@
 import unittest
 
-import compass_queue_flare_relay as relay
-import forward_loom_relay_all as source
-from forward_loom_switch import build, evaluate
-from rule30 import words
+from research.compass_queue.flare_relay import compass_queue_flare_relay as relay
+from research.forward_loom.relay_all import forward_loom_relay_all as source
+from research.forward_loom.switch.forward_loom_switch import build, evaluate
+from research.general.rule30.rule30 import words
 
 
 class RelayAllTest(unittest.TestCase):

@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from forward_loom_bobbin_fifo import (
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import (
     State, code, count, dates, generations, lag, load, pop, raw, scan, send, steer,
 )
 

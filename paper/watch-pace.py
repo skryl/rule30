@@ -4,7 +4,7 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
-from watch_deadline import BASE, DEPTH, tempo
+from research.watch.deadline.watch_deadline import BASE, DEPTH, tempo
 
 
 def render():

@@ -1,11 +1,11 @@
 import itertools
 import unittest
 
-from compass_bell_aperture_seven_sound_pilot import (
+from research.compass_bell_seven_sound.pilot.compass_bell_aperture_seven_sound_pilot import (
     Program, SHELL, gates, physical, plan, select,
 )
-from compass_queue import launch
-from watch_head_canal import crossing
+from research.compass_queue.overview.compass_queue import launch
+from research.watch_head_canal.overview.watch_head_canal import crossing
 
 
 def words(size):

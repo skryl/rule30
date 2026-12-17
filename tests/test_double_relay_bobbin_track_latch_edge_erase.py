@@ -1,9 +1,9 @@
 import unittest
 
-import double_relay_bobbin_script_deck as deck
-import double_relay_bobbin_track_latch_edge as edge
-from double_relay_bobbin_track_latch_duo import detect, highs
-from double_relay_bobbin_track_symbolic import source_bit
+from research.double_relay.bobbin_script_deck import double_relay_bobbin_script_deck as deck
+from research.double_relay_bobbin_track.latch_edge import double_relay_bobbin_track_latch_edge as edge
+from research.double_relay_bobbin_track.latch_duo.double_relay_bobbin_track_latch_duo import detect, highs
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_symbolic import source_bit
 
 
 class EdgeEraseTests(unittest.TestCase):

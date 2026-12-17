@@ -3,7 +3,7 @@
 import itertools
 import unittest
 
-from nor_sweep import block, gate, histories, read, returns, rows, taps, witness
+from research.general.nor_sweeps.nor_sweep import block, gate, histories, read, returns, rows, taps, witness
 
 
 class TestNorSweep(unittest.TestCase):

@@ -1,15 +1,16 @@
 """Exercise the free-input bound with direct, unscheduled Rule 30 runs."""
+from research import REPO_ROOT
 from pathlib import Path
 from random import Random
 from unittest import TestCase
 
-import watch_head_canal_frontier as f
-from orbits import EXE
+from research.watch_head_canal.frontier import watch_head_canal_frontier as f
+from research.general.orbits.orbits import EXE
 
 
 class FrontierTest(TestCase):
     def test_table(self):
-        table = Path(f.__file__).with_name("Rule30") / "WatchHeadCanalFrontierTable.lean"
+        table = REPO_ROOT.joinpath("Rule30") / "WatchHeadCanalFrontierTable.lean"
         self.assertEqual(f.lean(), table.read_text())
         self.assertEqual([len(f.certificate(i))-1 for i in range(1, 8)],
                          [77, 103, 116, 116, 116, 116, 129])
@@ -33,7 +34,7 @@ class FrontierTest(TestCase):
             self.assertEqual(f.replay(1000)[1], 129000)
 
     def test_all_phases(self):
-        p = Path(f.__file__).with_name("Rule30") / "WatchHeadCanalFrontierPhases.lean"
+        p = REPO_ROOT.joinpath("Rule30") / "WatchHeadCanalFrontierPhases.lean"
         self.assertEqual(f.phase_table(), p.read_text())
         rng = Random(533)
         for phase in range(13):

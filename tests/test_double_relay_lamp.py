@@ -2,12 +2,12 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_lamp import (CYCLE, IDENTITY, ONE, install, instructions,
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.lamp.double_relay_lamp import (CYCLE, IDENTITY, ONE, install, instructions,
                                label, labels, observe, program, renew, rises)
-from double_relay_renew import reference
-from double_tape_pent_five_read import column, events
-from orbits import EXE
+from research.double_relay.renew.double_relay_renew import reference
+from research.double_tape_pent.five_read.double_tape_pent_five_read import column, events
+from research.general.orbits.orbits import EXE
 
 
 class Sender(unittest.TestCase):

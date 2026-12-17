@@ -1,7 +1,7 @@
 import unittest
 
-from queue_dial_cursor import Read, replay
-from rule30 import Program
+from research.queue_dial.cursor.queue_dial_cursor import Read, replay
+from research.general.rule30.rule30 import Program
 
 
 class Cursor(unittest.TestCase):

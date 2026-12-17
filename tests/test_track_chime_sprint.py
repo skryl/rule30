@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from track_chime_sprint import D, FAR, FINAL, NEAR, Q, family, mismatch, octet, replay, route
+from research.track_chime.sprint.track_chime_sprint import D, FAR, FINAL, NEAR, Q, family, mismatch, octet, replay, route
 
 
 class SprintTests(unittest.TestCase):

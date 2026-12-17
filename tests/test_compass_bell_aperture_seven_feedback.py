@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_feedback import encode, replay
+from research.compass_bell.seven_feedback.compass_bell_aperture_seven_feedback import encode, replay
 
 
 class Feedback(unittest.TestCase):

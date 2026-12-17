@@ -1,12 +1,12 @@
 import os
 import unittest
 
-from double_relay_bobbin_track_latch_duo_east import windows
-from double_relay_bobbin_track_seven_wheel_jet import (
+from research.double_relay_bobbin_track.latch_duo_east.double_relay_bobbin_track_latch_duo_east import windows
+from research.double_relay_bobbin_track.seven_wheel_jet.double_relay_bobbin_track_seven_wheel_jet import (
     CASES, D, LAST, PERIOD, Q, SLOT, plan, reach, replay, tip,
 )
-from track_chime_courier import period
-from track_chime_sprint import FAR, FINAL, NEAR
+from research.track_chime.courier.track_chime_courier import period
+from research.track_chime.sprint.track_chime_sprint import FAR, FINAL, NEAR
 
 
 class JetTests(unittest.TestCase):

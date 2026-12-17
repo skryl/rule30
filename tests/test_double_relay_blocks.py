@@ -1,8 +1,8 @@
 import unittest
 
-from double_relay_blocks import clock, commands, install, online, replay, width
-from double_relay_fold import State, dispatch, step, tape
-from orbits import sample
+from research.double_relay.blocks.double_relay_blocks import clock, commands, install, online, replay, width
+from research.double_relay.fold.double_relay_fold import State, dispatch, step, tape
+from research.general.orbits.orbits import sample
 
 
 class BlocksTests(unittest.TestCase):

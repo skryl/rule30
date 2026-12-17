@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_meter_vote import DATA, WORDS, edge, install, replay
+from research.watch_head_canal.meter_vote.watch_head_canal_meter_vote import DATA, WORDS, edge, install, replay
 
 
 class VoteTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from copper_flag import RAW, TAP, placement, plate, replay, source
+from research.copper.flag.copper_flag import RAW, TAP, placement, plate, replay, source
 
 
 class TestCopperFlag(TestCase):

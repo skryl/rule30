@@ -1,16 +1,17 @@
+from research import REPO_ROOT
 from fractions import Fraction
 from pathlib import Path
 from random import Random
 from unittest import TestCase
 
-import watch_head_canal_reverse as r
-from compass_queue import launch
-from rule30 import Program
+from research.watch_head_canal.reverse import watch_head_canal_reverse as r
+from research.compass_queue.overview.compass_queue import launch
+from research.general.rule30.rule30 import Program
 
 
 class Reverse(TestCase):
     def test_cycle(self):
-        p = Path(r.__file__).with_name("Rule30") / "WatchHeadCanalFrontierSync.lean"
+        p = REPO_ROOT.joinpath("Rule30") / "WatchHeadCanalFrontierSync.lean"
         self.assertEqual(r.lean(), p.read_text())
         path, start = r.loop()
         self.assertEqual((start, len(path)), (4, 21))

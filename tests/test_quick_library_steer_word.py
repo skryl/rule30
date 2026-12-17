@@ -1,9 +1,9 @@
 import random
 import unittest
 
-import orbits
-import quick_library_steer_word as m
-from quick_library_steer import strip, bits
+from research.general.orbits import orbits
+from research.quick_library.steer_word import quick_library_steer_word as m
+from research.quick_library.steer.quick_library_steer import strip, bits
 
 
 class GrowingWord(unittest.TestCase):

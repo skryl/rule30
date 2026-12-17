@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_resend_drain import commands, install, replay
+from research.compass_queue.flare_resend_drain.compass_queue_flare_resend_drain import commands, install, replay
 
 
 class Drain(unittest.TestCase):

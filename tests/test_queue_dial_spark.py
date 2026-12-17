@@ -1,7 +1,7 @@
 import unittest
 
-from queue_dial_spark import batch, fixture, tune
-from watch_head_canal_solo import walk
+from research.queue_dial.spark.queue_dial_spark import batch, fixture, tune
+from research.watch_head_canal.solo.watch_head_canal_solo import walk
 
 
 class Spark(unittest.TestCase):

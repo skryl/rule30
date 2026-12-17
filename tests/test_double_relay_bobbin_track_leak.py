@@ -1,7 +1,7 @@
 import unittest
 
-import double_relay_bobbin_track_leak as leak
-from rule30 import words
+from research.double_relay_bobbin_track.leak import double_relay_bobbin_track_leak as leak
+from research.general.rule30.rule30 import words
 
 
 class LeakTests(unittest.TestCase):

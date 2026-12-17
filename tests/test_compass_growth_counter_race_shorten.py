@@ -1,8 +1,8 @@
 import unittest
 
-from compass_growth_counter_race_feedback import visit
-from compass_growth_counter_race_shorten import compare, family, probe, replay, shorten
-from compass_growth_counter_race_sum import encode
+from research.compass_growth.counter_race_feedback.compass_growth_counter_race_feedback import visit
+from research.compass_growth.counter_race_shorten.compass_growth_counter_race_shorten import compare, family, probe, replay, shorten
+from research.compass_growth.counter_race_sum.compass_growth_counter_race_sum import encode
 
 
 class TestShorten(unittest.TestCase):

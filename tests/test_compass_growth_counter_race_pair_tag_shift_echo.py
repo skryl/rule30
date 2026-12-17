@@ -1,12 +1,12 @@
 import unittest
 from itertools import product
 
-from compass_growth_counter_race_pair_tag_shift_echo import (
+from research.compass_growth.counter_race_pair_tag_shift_echo.compass_growth_counter_race_pair_tag_shift_echo import (
     A, P, V, PROGRAM, Layout, encode, interrupt, observe, replay, smallest, strip,
 )
-from compass_growth_counter_race_pair_tag_shift import raw, tape
-from compass_growth_counter_race_pair_tag_shift_payload import propagates
-from orbits import sample
+from research.compass_growth.counter_race_pair_tag_shift.compass_growth_counter_race_pair_tag_shift import raw, tape
+from research.compass_growth.counter_race_pair_tag_shift_payload.compass_growth_counter_race_pair_tag_shift_payload import propagates
+from research.general.orbits.orbits import sample
 
 
 class TestShiftEcho(unittest.TestCase):

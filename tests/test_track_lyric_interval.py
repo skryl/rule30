@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from track_lyric_interval import (
+from research.track_lyric.interval.track_lyric_interval import (
     Audit, Pair, audit, pad, protected, regenerated, source, turn, unpack,
 )
 

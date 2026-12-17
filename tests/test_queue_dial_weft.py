@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_dial_weft import calendar, replay, verify_dates
+from research.queue_dial.weft.queue_dial_weft import calendar, replay, verify_dates
 
 
 class Weft(unittest.TestCase):

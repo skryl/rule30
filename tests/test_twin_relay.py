@@ -2,8 +2,8 @@ import itertools
 import random
 import unittest
 
-from ring_scan import NEXT, bits, pack, scan
-import twin_relay as t
+from research.general.ring_scan.ring_scan import NEXT, bits, pack, scan
+from research.general.twin_relay import twin_relay as t
 
 
 def states(word, q):

@@ -1,6 +1,6 @@
 import unittest
 
-from compass_bell_aperture_seven_sound import (
+from research.compass_bell_seven_sound.overview.compass_bell_aperture_seven_sound import (
     BREAK, NORMAL, PULSE, Record, fuel, install, replay,
 )
 

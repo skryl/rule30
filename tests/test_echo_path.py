@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from echo_path import UNIT, replay, seed, window
+from research.general.echo_path.echo_path import UNIT, replay, seed, window
 
 PAIRS = tuple(itertools.product(range(2), repeat=2))
 

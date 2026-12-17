@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_queue import body
-from double_relay_bobbin_track_post_dovetail import PROGRAM, miniature
-from double_relay_bobbin_track_post_reader import (
+from research.compass_queue.overview.compass_queue import body
+from research.double_relay_bobbin_track.post_dovetail.double_relay_bobbin_track_post_dovetail import PROGRAM, miniature
+from research.double_relay_bobbin_track.post_reader.double_relay_bobbin_track_post_reader import (
     Contact, Job, key, pack, parse, recover, split, trial, visit,
 )
 

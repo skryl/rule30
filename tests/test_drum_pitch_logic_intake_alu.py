@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from drum_pitch_logic import IDENTITY, NAND
-from drum_pitch_logic_intake_alu import SWAP, TAILS, compile_update, install, move, replay
-from orbits import EXE
+from research.drum.pitch_logic.drum_pitch_logic import IDENTITY, NAND
+from research.drum.pitch_logic_intake_alu.drum_pitch_logic_intake_alu import SWAP, TAILS, compile_update, install, move, replay
+from research.general.orbits.orbits import EXE
 
 
 class AluTests(unittest.TestCase):

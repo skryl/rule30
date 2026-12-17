@@ -1,6 +1,6 @@
 import unittest
 
-import watch_head_canal_reprise as m
+from research.watch_head_canal.reprise import watch_head_canal_reprise as m
 
 
 class Reprise(unittest.TestCase):

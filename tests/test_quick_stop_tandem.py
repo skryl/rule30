@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from quick_stop_tandem import SETTLE, corrupt, observe, replay, view
+from research.quick_stop.tandem.quick_stop_tandem import SETTLE, corrupt, observe, replay, view
 
 
 class TandemTests(unittest.TestCase):

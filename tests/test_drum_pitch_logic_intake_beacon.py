@@ -1,11 +1,11 @@
 import unittest
 
-from branch import INVERSE_EXE
-from drum_pitch_logic_intake_beacon import (
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.pitch_logic_intake_beacon.drum_pitch_logic_intake_beacon import (
     BLOCKS, MUX, crosscheck, first, install, pattern, replay, site, tick
 )
-from orbits import EXE
-from rule30 import Row
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Row
 
 
 class BeaconTests(unittest.TestCase):

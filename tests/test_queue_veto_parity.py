@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from queue_veto_parity import install, source, survey
+from research.queue_veto.parity.queue_veto_parity import install, source, survey
 
 
 class Parity(TestCase):

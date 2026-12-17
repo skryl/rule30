@@ -1,10 +1,11 @@
+from research import REPO_ROOT
 import random
 import re
 import unittest
 from pathlib import Path
 
-import dual as d
-from ring_scan import bits, pack, passes, push
+from research.general.dual import dual as d
+from research.general.ring_scan.ring_scan import bits, pack, passes, push
 
 
 class Dual(unittest.TestCase):
@@ -12,7 +13,7 @@ class Dual(unittest.TestCase):
         d.certificate()
 
     def test_lean_columns(self):
-        source = Path(d.__file__).parent / "Rule30" / "DualWords.lean"
+        source = REPO_ROOT / "Rule30" / "DualWords.lean"
         text = source.read_text().split("def word", 1)[0]
         cols = [int(s, 16) for s in re.findall(r"0x[0-9a-f]+", text)]
         self.assertEqual(len(cols), 30)

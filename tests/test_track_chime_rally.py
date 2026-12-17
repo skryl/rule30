@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from track_chime_rally import digits, install, replay, scale, terminal
+from research.track_chime.rally.track_chime_rally import digits, install, replay, scale, terminal
 
 
 class RallyTests(unittest.TestCase):

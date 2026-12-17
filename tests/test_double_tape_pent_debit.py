@@ -1,11 +1,11 @@
 """Live physical X test, changed Y command and causal data edit."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_pent_debit import bank, report
-from orbits import EXE
-from relay import evolve
-from two_feedback_five import PACKETS
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.debit.double_tape_pent_debit import bank, report
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
+from research.two_feedback.five.two_feedback_five import PACKETS
 
 
 class Local(unittest.TestCase):

@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from canal_ballot_junction import HEAD, MASKS, PATCH, PROGRAM, encode, replay, verify
-from orbits import sample
-from rule30 import Row, words
-from watch_head_canal_poll import LEFT, RIGHT
+from research.canal.ballot_junction.canal_ballot_junction import HEAD, MASKS, PATCH, PROGRAM, encode, replay, verify
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row, words
+from research.watch_head_canal.poll.watch_head_canal_poll import LEFT, RIGHT
 
 
 class BallotJunction(unittest.TestCase):

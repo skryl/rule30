@@ -1,13 +1,13 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from compass_queue_flare_focus import raw_origin
-from forward_loom_duel import schedule
-from forward_loom_reader import decode, launch_read, reference
-from forward_loom_stride import interpret
-from rule30 import Program
-from sparse_tag import PROGRAM
+from research.compass_queue.overview.compass_queue import launch
+from research.compass_queue.flare_focus.compass_queue_flare_focus import raw_origin
+from research.forward_loom.duel.forward_loom_duel import schedule
+from research.forward_loom.reader.forward_loom_reader import decode, launch_read, reference
+from research.forward_loom.stride.forward_loom_stride import interpret
+from research.general.rule30.rule30 import Program
+from research.general.sparse_tag.sparse_tag import PROGRAM
 
 
 class ReaderTest(unittest.TestCase):

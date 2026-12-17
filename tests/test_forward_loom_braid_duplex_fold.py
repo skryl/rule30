@@ -2,8 +2,8 @@ from itertools import product
 from random import Random
 import unittest
 
-from forward_loom_braid_duplex_fold import install, read, replay, source
-from rule30 import Row
+from research.forward_loom_braid.duplex_fold.forward_loom_braid_duplex_fold import install, read, replay, source
+from research.general.rule30.rule30 import Row
 
 
 class DuplexFoldTests(unittest.TestCase):

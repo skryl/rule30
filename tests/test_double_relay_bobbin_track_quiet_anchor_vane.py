@@ -1,6 +1,6 @@
 import unittest
 
-from double_relay_bobbin_track_quiet_anchor_vane import board, clock, data, east, replay
+from research.double_relay_bobbin_track.quiet_anchor_vane.double_relay_bobbin_track_quiet_anchor_vane import board, clock, data, east, replay
 
 
 class VaneTest(unittest.TestCase):

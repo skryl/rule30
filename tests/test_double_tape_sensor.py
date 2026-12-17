@@ -1,12 +1,12 @@
 """Raw sensor histories and causal veto checks."""
 import unittest
 
-from double_tape_dispatch import compile_row
-from double_tape_sensor import (
+from research.double_tape.dispatch.double_tape_dispatch import compile_row
+from research.double_tape.sensor.double_tape_sensor import (
     DELAY, EAST, MASK, PERIOD, RETURNS, certificates, install, replay,
 )
-from orbits import EXE
-from watch_head_fork import PRELOAD
+from research.general.orbits.orbits import EXE
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class Sensor(unittest.TestCase):

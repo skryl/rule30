@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from drum_east_fifo import HANDOFFS, PHASES, PULSES, install, replay
+from research.drum.east_fifo.drum_east_fifo import HANDOFFS, PHASES, PULSES, install, replay
 
 
 class DrumEastFifoTests(unittest.TestCase):

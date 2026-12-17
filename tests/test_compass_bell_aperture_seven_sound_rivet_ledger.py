@@ -1,9 +1,9 @@
 import unittest
 
-import compass_bell_aperture_seven_sound_rivet_ledger as ledger
-import compass_bell_aperture_seven_sound_rivet_pin as pin
-from orbits import EXE, sample
-from rule30 import Row, words
+from research.compass_bell_seven_sound.rivet_ledger import compass_bell_aperture_seven_sound_rivet_ledger as ledger
+from research.compass_bell_seven_sound.rivet_pin import compass_bell_aperture_seven_sound_rivet_pin as pin
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row, words
 
 
 class Ledger(unittest.TestCase):

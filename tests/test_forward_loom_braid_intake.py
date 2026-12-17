@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_braid_intake import replay, seed, west
+from research.forward_loom_braid.intake.forward_loom_braid_intake import replay, seed, west
 
 
 class TestBraidIntake(unittest.TestCase):

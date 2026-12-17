@@ -2,10 +2,10 @@ from itertools import product
 from math import gcd, lcm
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from recurrent import _evolve
-from two_feedback_five import PACKETS
-from two_renew_compare import bit_gate, decode, event, install, program, replay, stride
+from research.general.branches.branch import INVERSE_EXE
+from research.general.recurrent.recurrent import _evolve
+from research.two_feedback.five.two_feedback_five import PACKETS
+from research.two.renew_compare.two_renew_compare import bit_gate, decode, event, install, program, replay, stride
 
 
 class CompressedTest(TestCase):

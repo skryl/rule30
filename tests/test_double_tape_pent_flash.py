@@ -1,11 +1,11 @@
 """Exact every-tick detectors inside five-state stationary loops."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_pent import LABEL, Loop, literal, table
-from double_tape_pent_flash import arithmetic, cut, detector, drive, literals, patch
-from orbits import EXE, sample
-from two_feedback_five import evaluate
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.overview.double_tape_pent import LABEL, Loop, literal, table
+from research.double_tape_pent.flash.double_tape_pent_flash import arithmetic, cut, detector, drive, literals, patch
+from research.general.orbits.orbits import EXE, sample
+from research.two_feedback.five.two_feedback_five import evaluate
 
 
 class Local(unittest.TestCase):

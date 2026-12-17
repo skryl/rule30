@@ -4,8 +4,8 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from track_chime_flights import compile_runner, install
-from track_chime_stencil import ROOT, calibrate, compile_phase, decode, diagonal, replay, sample
+from research.track_chime.flights.track_chime_flights import compile_runner, install
+from research.track_chime.stencil.track_chime_stencil import ROOT, calibrate, compile_phase, decode, diagonal, replay, sample
 
 
 @unittest.skipUnless(shutil.which(os.getenv("CXX", "c++")), "C++ compiler required")

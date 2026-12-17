@@ -4,9 +4,9 @@ from itertools import product
 from random import Random
 import unittest
 
-from orbits import cone, sample
-import quad_rhythm as r
-from rule30 import Row
+from research.general.orbits.orbits import cone, sample
+from research.quad.rhythm import quad_rhythm as r
+from research.general.rule30.rule30 import Row
 
 
 class RhythmTests(unittest.TestCase):

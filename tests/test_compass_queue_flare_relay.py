@@ -1,11 +1,11 @@
 """Finite cone checks of both long prefixes and the changed promotion."""
 from unittest import TestCase
 
-from compass_queue_flare_relay import (
+from research.compass_queue.flare_relay.compass_queue_flare_relay import (
     HEADER, LEFT, PHASES, PROGRAM, encode, read_prefix, replay, tape, upper, wire,
 )
-from compass_tally import evolve
-from orbits import sample
+from research.compass.tally.compass_tally import evolve
+from research.general.orbits.orbits import sample
 
 
 class TestQueueFlareRelay(TestCase):

@@ -1,9 +1,9 @@
 import unittest
 
-import hidden_tile_balance as balance
-from hidden_tile import WORDS
-from orbits import sample
-from rule30 import Row, words
+from research.hidden_tile.balance import hidden_tile_balance as balance
+from research.hidden_tile.overview.hidden_tile import WORDS
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row, words
 
 
 class HiddenTileBalanceTest(unittest.TestCase):

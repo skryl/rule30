@@ -2,10 +2,10 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell import Target
-from compass_queue import body, launch
-from copper_guard import FLAG, encode, target
-from rule30 import Program, words
+from research.compass_bell.overview.compass_bell import Target
+from research.compass_queue.overview.compass_queue import body, launch
+from research.copper_guard.overview.copper_guard import FLAG, encode, target
+from research.general.rule30.rule30 import Program, words
 
 
 def period(age):

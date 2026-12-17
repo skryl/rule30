@@ -1,8 +1,8 @@
 import unittest
 
-from compass_growth_counter_race import MACHINE
-from compass_growth_counter_race_read import read, replay
-from two_ray import State
+from research.compass_growth.counter_race.compass_growth_counter_race import MACHINE
+from research.compass_growth.counter_race_read.compass_growth_counter_race_read import read, replay
+from research.two_ray.overview.two_ray import State
 
 
 class RaceRead(unittest.TestCase):

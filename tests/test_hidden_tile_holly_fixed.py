@@ -3,9 +3,9 @@
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_fixed import WEST, board, boundary, horizon, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_fixed.hidden_tile_holly_fixed import WEST, board, boundary, horizon, replay
+from research.general.orbits.orbits import EXE
 
 
 class Bounds(unittest.TestCase):

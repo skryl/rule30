@@ -1,11 +1,11 @@
 import unittest
 
-from compass_growth_counter_race_cancel import meet
-from compass_growth_counter_race_division import labels
-from compass_growth_counter_race_feedback import visit
-from compass_growth_counter_race_interlock import arm, check, decode, encode, pair
-from compass_growth_counter_race_store import encode as original
-from orbits import sample
+from research.compass_growth.counter_race_cancel.compass_growth_counter_race_cancel import meet
+from research.compass_growth.counter_race_division.compass_growth_counter_race_division import labels
+from research.compass_growth.counter_race_feedback.compass_growth_counter_race_feedback import visit
+from research.compass_growth.counter_race_interlock.compass_growth_counter_race_interlock import arm, check, decode, encode, pair
+from research.compass_growth.counter_race_store.compass_growth_counter_race_store import encode as original
+from research.general.orbits.orbits import sample
 
 
 class TestInterlock(unittest.TestCase):

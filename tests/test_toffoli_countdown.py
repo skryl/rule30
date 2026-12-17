@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from toffoli_countdown import encode, count_word, toffoli, replay, verify
+from research.general.control.toffoli_countdown import encode, count_word, toffoli, replay, verify
 
 
 class TestToffoliCountdown(unittest.TestCase):

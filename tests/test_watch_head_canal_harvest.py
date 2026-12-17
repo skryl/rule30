@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_harvest import WORDS, check, placement
+from research.watch_head_canal.harvest.watch_head_canal_harvest import WORDS, check, placement
 
 
 class HarvestTests(unittest.TestCase):

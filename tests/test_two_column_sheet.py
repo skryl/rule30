@@ -2,9 +2,9 @@ import unittest
 from bisect import bisect_right
 from itertools import product
 
-from double_live_grid import Instruction, State
-from two_column_sheet import TRANSFER, complete, gate_limit, layout, limit, recover, replay, schedule
-from two_reach_pool import catalog
+from research.double.live_grid.double_live_grid import Instruction, State
+from research.two.column_sheet.two_column_sheet import TRANSFER, complete, gate_limit, layout, limit, recover, replay, schedule
+from research.two_reach.pool.two_reach_pool import catalog
 
 
 def check_source(program, state, steps):

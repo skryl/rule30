@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from bobbin_tally import (accepted, banks, count, initial, labels, patch, program,
+from research.bobbin.tally.bobbin_tally import (accepted, banks, count, initial, labels, patch, program,
                           raw, span, sweep)
-from bobbin_weft import advance
+from research.bobbin.weft.bobbin_weft import advance
 
 
 def words(n):

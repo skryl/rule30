@@ -1,28 +1,28 @@
-"""Index study links using public titles when the paper uses a project nickname."""
+"""Build the public study directory with links to the research folders."""
+
 import argparse
 import html
 import json
 from pathlib import Path
 import re
-import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from research.catalog import ROOT, studies
 
 
 def index():
     labels = json.loads(Path(__file__).with_name("study-titles.json").read_text())
-    files = subprocess.check_output(["git", "ls-files", "--", "*.md"], text=True)
-    for line in sorted(files.splitlines()):
-        path = Path(line)
-        if path.parent != Path(".") or path.stem in {"HANDOFF", "PROOF_PLAN", "README"}:
+    for study in sorted(studies(), key=lambda s: s.key):
+        if study.topic == "project":
             continue
-        text = path.read_text()
-        header = re.search(r"^#\s+(.+)$", text, re.M)
-        if not header:
-            raise ValueError("missing heading in "+line)
-        title = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", header.group(1))
+        title = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", study.title)
         title = html.unescape(title.replace(chr(96), "").replace("**", "").strip())
         # Link directly to a simulation when the study itself supplies it.
+        text = study.path.read_text(encoding="utf8")
         link = re.search(r"https://rule30\.computer/(#(?:circuits|instructions|simulator)\?[^)\s>]+)", text)
-        yield [path.stem, labels.pop(path.stem, title), link.group(1) if link else ""]
+        folder = study.path.parent.relative_to(ROOT).as_posix()
+        yield [study.key, labels.pop(study.key, title), link.group(1) if link else "", folder]
     if labels:
         raise ValueError("Missing studies for public titles " + ", ".join(labels))
 

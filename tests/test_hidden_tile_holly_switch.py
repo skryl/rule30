@@ -2,9 +2,9 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_switch import ENCODE, PINS, RULES, TAPES, board, command, replay, source
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_switch.hidden_tile_holly_switch import ENCODE, PINS, RULES, TAPES, board, command, replay, source
+from research.general.orbits.orbits import EXE
 
 
 class Loading(unittest.TestCase):

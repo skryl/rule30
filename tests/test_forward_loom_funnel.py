@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from forward_loom_funnel import (
+from research.forward_loom.funnel.forward_loom_funnel import (
     CADENCE, Dates, carrier, check, commands, dates, literal,
 )
 

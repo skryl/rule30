@@ -1,8 +1,8 @@
 """Every local command input and all phases of the moving marked bit."""
 import unittest
 
-import compass_bell_crest_focus as focus
-from orbits import EXE
+from research.compass_bell.crest_focus import compass_bell_crest_focus as focus
+from research.general.orbits.orbits import EXE
 
 
 class FocusTest(unittest.TestCase):

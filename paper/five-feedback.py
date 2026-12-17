@@ -7,8 +7,8 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-from bobbin_shunt import HIGH, HIGH_WRITER, LOW
-from forward_loom_bobbin_gear import PLATE, PHASES
+from research.bobbin.shunt.bobbin_shunt import HIGH, HIGH_WRITER, LOW
+from research.forward_loom_bobbin.gear.forward_loom_bobbin_gear import PLATE, PHASES
 
 
 def main():

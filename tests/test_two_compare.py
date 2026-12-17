@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from orbits import cone
-from two_compare import BASE, Config, encode, evolve, follow, replay
+from research.general.orbits.orbits import cone
+from research.two.compare.two_compare import BASE, Config, encode, evolve, follow, replay
 
 
 class Compare(TestCase):

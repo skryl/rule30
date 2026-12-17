@@ -3,11 +3,11 @@
 from itertools import product
 import unittest
 
-from orbits import sample
-import quad_funnel as f
-import quad_shuttle as s
-import quad_shuttle_join as j
-from rule30 import Row
+from research.general.orbits.orbits import sample
+from research.quad.funnel import quad_funnel as f
+from research.quad.shuttle import quad_shuttle as s
+from research.quad.shuttle_join import quad_shuttle_join as j
+from research.general.rule30.rule30 import Row
 
 
 def initial(controller, word, width):

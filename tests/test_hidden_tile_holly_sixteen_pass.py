@@ -1,6 +1,6 @@
 import unittest
 
-from hidden_tile_holly_sixteen_pass import DELAY, ENTRY, SYMBOLS, replay
+from research.hidden_tile.holly_sixteen_pass.hidden_tile_holly_sixteen_pass import DELAY, ENTRY, SYMBOLS, replay
 
 
 class SixteenPassTests(unittest.TestCase):

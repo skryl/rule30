@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_dart import clock, ranked, replay
+from research.copper.dart.copper_dart import clock, ranked, replay
 
 
 PAIRS = tuple(product((0, 1), repeat=2))

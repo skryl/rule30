@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_oscillator import (
+from research.watch_head_canal.oscillator.watch_head_canal_oscillator import (
     Replay, assemble, pin, release, replay,
 )
 

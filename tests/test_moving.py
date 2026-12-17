@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from moving import act, compile_program, discover, replay, seed, three_act, three_replay, three_seed
+from research.moving.overview.moving import act, compile_program, discover, replay, seed, three_act, three_replay, three_seed
 
 
 class MovingTests(unittest.TestCase):
@@ -82,7 +82,7 @@ class MovingTests(unittest.TestCase):
                     expected = three_act(expected)
 
     def test_toffoli(self):
-        from moving import toffoli_replay, toffoli_seed
+        from research.moving.overview.moving import toffoli_replay, toffoli_seed
 
         packets = ("0100001", "0100101", "0100000", "0100111",
                    "1011010", "1011001", "1110011", "1110111")

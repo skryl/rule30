@@ -1,13 +1,13 @@
 """Check the same spatial detector against ordinary and changed five-state runs."""
 import unittest
 
-from double_tape_pent import Loop, _mode, _read, literal, table
-from double_tape_pent_report import patch
-from double_tape_quad import table as quad_table
-from double_tape_quad_report import WIDTH, detector
-from double_tape_three_report import WEST, cut
-from orbits import sample
-from watch_head_fork import PRELOAD
+from research.double_tape_pent.overview.double_tape_pent import Loop, _mode, _read, literal, table
+from research.double_tape_pent.report.double_tape_pent_report import patch
+from research.double_tape.quad.double_tape_quad import table as quad_table
+from research.double_tape.quad_report.double_tape_quad_report import WIDTH, detector
+from research.double_tape.three_report.double_tape_three_report import WEST, cut
+from research.general.orbits.orbits import sample
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class PentTerminal(unittest.TestCase):

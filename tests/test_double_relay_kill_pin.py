@@ -2,10 +2,10 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_kill_pin import (DRAIN, LABELS, NAND, _code, cycle, install, intervention,
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.kill_pin.double_relay_kill_pin import (DRAIN, LABELS, NAND, _code, cycle, install, intervention,
                                    logic, pins, replay, source, start)
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class Local(unittest.TestCase):

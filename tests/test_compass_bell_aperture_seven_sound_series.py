@@ -1,7 +1,7 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_series import layers, replay
-from orbits import EXE
+from research.compass_bell_seven_sound.tag.compass_bell_aperture_seven_sound_series import layers, replay
+from research.general.orbits.orbits import EXE
 
 
 class Commands(unittest.TestCase):

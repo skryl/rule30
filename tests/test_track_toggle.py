@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import track_stack as stack
-import track_toggle as toggle
+from research.track.stack import track_stack as stack
+from research.track.toggle import track_toggle as toggle
 
 
 class TestToggle(unittest.TestCase):

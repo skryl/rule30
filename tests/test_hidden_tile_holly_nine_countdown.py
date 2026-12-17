@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_nine_countdown import (ANCHOR, MARK, PERIOD, ROUND, SPATIAL,
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_nine_countdown.hidden_tile_holly_nine_countdown import (ANCHOR, MARK, PERIOD, ROUND, SPATIAL,
                                                VERTICAL, replay, scan, starts)
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class NineCountdownTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from queue_dial_baton import replay, route, shift, slots
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.queue_dial.baton.queue_dial_baton import replay, route, shift, slots
 
 
 class Baton(unittest.TestCase):

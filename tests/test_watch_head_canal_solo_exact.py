@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import watch_head_canal_solo_exact as exact
+from research.watch_head_canal.solo_exact import watch_head_canal_solo_exact as exact
 
 
 class ExactTests(unittest.TestCase):

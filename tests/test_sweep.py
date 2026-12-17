@@ -1,7 +1,7 @@
 import unittest
 
-from relay import evolve, packed
-from sweep import Strip, replay
+from research.general.packets.relay import evolve, packed
+from research.general.sweep.sweep import Strip, replay
 
 
 def direct(t, j, count, active=True):

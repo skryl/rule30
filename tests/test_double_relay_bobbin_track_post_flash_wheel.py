@@ -4,8 +4,8 @@ from pathlib import Path
 import re
 import unittest
 
-from double_relay_bobbin_track_post_flash_wheel import check, initial, paths
-from double_relay_bobbin_track_post_flash_twin import launch
+from research.double_relay_bobbin_track.post_flash_wheel.double_relay_bobbin_track_post_flash_wheel import check, initial, paths
+from research.double_relay_bobbin_track.post_flash_twin.double_relay_bobbin_track_post_flash_twin import launch
 
 
 class TestWheel(unittest.TestCase):

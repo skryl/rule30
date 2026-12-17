@@ -2,14 +2,14 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_track_heddle import install, replay as local
-from double_relay_bobbin_track_heddle_feed import (
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay_bobbin_track.heddle.double_relay_bobbin_track_heddle import install, replay as local
+from research.double_relay_bobbin_track.heddle_feed.double_relay_bobbin_track_heddle_feed import (
     LEFT_EDGE, MEMORY, OPS, board, contact, logic, replay,
 )
-from hidden_tile_holly import word
-from orbits import sample
-from penta_bridge import TICK
+from research.hidden_tile.holly.hidden_tile_holly import word
+from research.general.orbits.orbits import sample
+from research.penta.bridge.penta_bridge import TICK
 
 
 class Feed(unittest.TestCase):

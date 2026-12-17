@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from quick_library_steer_standby_tap_bound import definitions, generate, verify
+from research.quick_library.steer_standby_tap_bound.quick_library_steer_standby_tap_bound import definitions, generate, verify
 
 
 class Bound(unittest.TestCase):

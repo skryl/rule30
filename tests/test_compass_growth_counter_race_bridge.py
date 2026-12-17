@@ -2,11 +2,11 @@ import random
 import unittest
 from itertools import islice
 
-from compass_growth_counter_race_bridge import (
+from research.compass_growth.counter_race_bridge.compass_growth_counter_race_bridge import (
     COLLECT, LAST, MORE_X, MORE_Y, PAY, STOP, TABLE, X, Y, Watch, encode,
     replay, scan, tick, ticks,
 )
-from two_ray import State, validate
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestBridge(unittest.TestCase):

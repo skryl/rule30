@@ -2,8 +2,8 @@
 
 import unittest
 
-from double_tape_probe_wheel import STEP, install, observe
-from orbits import EXE
+from research.double_tape.probe_wheel.double_tape_probe_wheel import STEP, install, observe
+from research.general.orbits.orbits import EXE
 
 
 class Wheel(unittest.TestCase):

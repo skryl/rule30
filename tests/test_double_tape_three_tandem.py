@@ -2,13 +2,13 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from compass import stock
-from double_tape_three_report import WEST, _append, _terminal, closing, cut, guard, patch
-from double_tape_three_tandem import FINISH, LITERAL, PACKET, Tandem, limbs, replay
-from orbits import EXE
-from relay import evolve
-from two_feedback_five import PACKETS
+from research.general.branches.branch import INVERSE_EXE
+from research.compass.overview.compass import stock
+from research.double_tape.three_report.double_tape_three_report import WEST, _append, _terminal, closing, cut, guard, patch
+from research.double_tape.three_tandem.double_tape_three_tandem import FINISH, LITERAL, PACKET, Tandem, limbs, replay
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
+from research.two_feedback.five.two_feedback_five import PACKETS
 
 FAST = INVERSE_EXE.is_file() and EXE.is_file()
 

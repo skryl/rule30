@@ -1,9 +1,9 @@
 import unittest
 
-from compass_growth_counter_race_pair_tag_nand import (
+from research.compass_growth.counter_race_pair_tag_nand.compass_growth_counter_race_pair_tag_nand import (
     PAIRS, encode, first_suffix, observe, tape,
 )
-from compass_growth_counter_race_pair_tag_nand_veto import (
+from research.compass_growth.counter_race_pair_tag_nand_veto.compass_growth_counter_race_pair_tag_nand_veto import (
     PINS, pins, replay, station, windows,
 )
 

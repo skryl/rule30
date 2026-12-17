@@ -72,7 +72,7 @@ function layout(){
     <details><summary>How two sweeps implement one instruction</summary>
       <p>Write the counter values as a single number N = 2ᴬ × 3ᴮ. Each copy of the data record counts one unit. A register is zero exactly when N is indivisible by that register’s prime. The cyclic phase keeps track of N modulo six, enough to test both primes.</p>
       <p>The first sweep converts records to work blocks. An increment makes two or three blocks per record. A decrement makes one per complete group of two or three. The last two bits select a jump. The second sweep turns blocks back into records, restores the original count on the zero branch and lines up the next instruction. STOP leaves one final high in the last phase, then empties the tape.</p>
-      <div class="bb-links"><a class="source" href="${home}COMPASS_ABACUS.md">Compiler and source theorem →</a><a class="source" href="${home}Rule30/CompassAbacusOrbit.lean">Lean proof of halt equivalence →</a></div>
+      <div class="bb-links"><a class="source" href="${home}research/compass/abacus/README.md">Compiler and source theorem →</a><a class="source" href="${home}Rule30/CompassAbacusOrbit.lean">Lean proof of halt equivalence →</a></div>
     </details>
   </section>
   <section class="card">

@@ -1,11 +1,11 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_toll import ANCHOR
-from penta_toll_swift import KEYS, PACKETS, PAIR, halfway, triple
-from penta_toll_swift_hold import EXAMPLE, LENGTH, TRIT, dest, header, install, mode, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta_toll.overview.penta_toll import ANCHOR
+from research.penta_toll_swift.overview.penta_toll_swift import KEYS, PACKETS, PAIR, halfway, triple
+from research.penta_toll_swift.hold.penta_toll_swift_hold import EXAMPLE, LENGTH, TRIT, dest, header, install, mode, replay
 
 
 class HoldHeaderTests(unittest.TestCase):

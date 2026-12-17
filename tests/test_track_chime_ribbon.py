@@ -4,9 +4,9 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from rule30 import words
-from track_chime_ribbon import compile_runner, install, pack, replay, scan
-from track_chime_twins import classify
+from research.general.rule30.rule30 import words
+from research.track_chime.ribbon.track_chime_ribbon import compile_runner, install, pack, replay, scan
+from research.track_chime.twins.track_chime_twins import classify
 
 
 class PatchTest(unittest.TestCase):

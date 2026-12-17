@@ -1,7 +1,7 @@
 import unittest
 
-from queue_dial_skate import phase, replay
-from rule30 import Program
+from research.queue_dial.skate.queue_dial_skate import phase, replay
+from research.general.rule30.rule30 import Program
 
 
 class Skate(unittest.TestCase):

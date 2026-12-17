@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from orbits import sample
-from penta_reed import MATCH, Q, alarm, compile_row, pack, replay, step, unpack
-from rule30 import Program
+from research.general.orbits.orbits import sample
+from research.penta.reed.penta_reed import MATCH, Q, alarm, compile_row, pack, replay, step, unpack
+from research.general.rule30.rule30 import Program
 
 
 class Reed(unittest.TestCase):

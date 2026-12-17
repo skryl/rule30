@@ -1,8 +1,8 @@
 import unittest
 
-from compass_growth_counter_joint import MACHINE, Cursor, pack, pc, replay
-from orbits import EXE
-from two_ray import State, validate
+from research.compass_growth.counter_joint.compass_growth_counter_joint import MACHINE, Cursor, pack, pc, replay
+from research.general.orbits.orbits import EXE
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestJoint(unittest.TestCase):

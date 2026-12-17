@@ -2,10 +2,10 @@
 from itertools import product
 import unittest
 
-from compass_bell import Target
-import compass_bell_port as port
-from orbits import EXE, sample
-from rule30 import Program, words
+from research.compass_bell.overview.compass_bell import Target
+from research.compass_bell.port import compass_bell_port as port
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Program, words
 
 
 class BellPortTest(unittest.TestCase):

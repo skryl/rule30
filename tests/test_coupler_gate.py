@@ -2,10 +2,10 @@ import random
 import unittest
 from itertools import islice, product
 
-from coupler_gate import Gate, markers, matches
-from coupler_return import trace
-from double_relay_bobbin_track_layout import Layout, Row
-from double_relay_bobbin_track_symbolic import chunks, initial
+from research.coupler.gate.coupler_gate import Gate, markers, matches
+from research.coupler.study_return.coupler_return import trace
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_layout import Layout, Row
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_symbolic import chunks, initial
 
 
 def words(maximum):

@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from compass_queue_flare_drift_cross_last import install, read, replay, source
-from orbits import EXE
+from research.compass_queue.flare_drift_cross_last.compass_queue_flare_drift_cross_last import install, read, replay, source
+from research.general.orbits.orbits import EXE
 
 
 class LastTest(unittest.TestCase):

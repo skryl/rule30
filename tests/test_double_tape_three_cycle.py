@@ -3,12 +3,12 @@
 import itertools
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_three import tape as key_tape
-from double_tape_three_cycle import Debit, LABEL, replay, tape
-from orbits import EXE
-from two_feedback_five import evaluate
-from two_five_maps import compile_map, execute
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.three.double_tape_three import tape as key_tape
+from research.double_tape.three_cycle.double_tape_three_cycle import Debit, LABEL, replay, tape
+from research.general.orbits.orbits import EXE
+from research.two_feedback.five.two_feedback_five import evaluate
+from research.two.five_maps.two_five_maps import compile_map, execute
 
 FAST = INVERSE_EXE.is_file() and EXE.is_file()
 

@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-import ring_scan as r
+from research.general.ring_scan import ring_scan as r
 
 
 class Rings(unittest.TestCase):

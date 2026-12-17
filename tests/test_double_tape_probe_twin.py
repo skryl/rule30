@@ -2,12 +2,12 @@
 
 import unittest
 
-from double_tape_probe_counter import calibrate
-from double_tape_probe_distance import STEP, countdown
-from double_tape_probe_twin import HALF, PERIOD, east, head, load, observe, receiver, register, replay, west
-from orbits import cone, sample
-from relay import packed
-from rule30 import Row
+from research.double_tape.probe_counter.double_tape_probe_counter import calibrate
+from research.double_tape.probe_distance.double_tape_probe_distance import STEP, countdown
+from research.double_tape.probe_twin.double_tape_probe_twin import HALF, PERIOD, east, head, load, observe, receiver, register, replay, west
+from research.general.orbits.orbits import cone, sample
+from research.general.packets.relay import packed
+from research.general.rule30.rule30 import Row
 
 
 class ProbeTwin(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from flare_bobbin import age, check, exchange, fuel, install, replay, value
-from forward_loom_bobbin_fifo import State, load, pop
-from rule30 import words
+from research.flare.bobbin.flare_bobbin import age, check, exchange, fuel, install, replay, value
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import State, load, pop
+from research.general.rule30.rule30 import words
 
 
 class FlareBobbin(unittest.TestCase):

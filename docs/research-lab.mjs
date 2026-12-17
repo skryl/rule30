@@ -1,8 +1,9 @@
+import {researchPath} from "./research-links.mjs";
 import {contact} from "./contact.mjs";
 import {latchTable,record} from "./track-engine.mjs";
 
 const repo="https://github.com/skryl/rule30/blob/main/";
-const source=(file,title)=>`<a href="${repo}${file}.md">${title} →</a>`;
+const source=(file,title)=>`<a href="${repo}${researchPath(file)}">${title} →</a>`;
 const latch=(word,title)=>`<a href="#simulator?computer=eight&run=latch&bits=${record(word)}&k=201">${title} →</a>`;
 const digit=(value,i)=>`<span${i?" class=\"lit\"":""}>${value}</span>`;
 const bits=s=>`<div class="lab-bits">${Array.from(s,b=>digit(b,b==="1")).join("")}</div>`;

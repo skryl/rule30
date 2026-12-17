@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_dial_train import check_source, gate, geometry, replay, schedule, tape
+from research.queue_dial.train.queue_dial_train import check_source, gate, geometry, replay, schedule, tape
 
 
 class DialTrainTest(unittest.TestCase):

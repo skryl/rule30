@@ -2,10 +2,10 @@ import itertools
 import os
 import unittest
 
-from double_relay_bobbin_track_seven_pendulum import (
+from research.double_relay_bobbin_track.seven_pendulum.double_relay_bobbin_track_seven_pendulum import (
     BYPASS, LABELS, MARK, OPEN, PAIR, PHASES, SLOT, advance, replay, table,
 )
-from tag_relay_apex_return import turn
+from research.tag_relay_apex.overview.tag_relay_apex_return import turn
 
 
 class PendulumTests(unittest.TestCase):

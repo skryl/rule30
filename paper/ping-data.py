@@ -7,9 +7,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from compass_bell_crest_tempo_field_carry_ping import PERIOD as P, STATION, chime, peal, recur, supply, scan
-from orbits import sample, EXE
-from rule30 import Row
+from research.tempo.field_carry_ping.compass_bell_crest_tempo_field_carry_ping import PERIOD as P, STATION, chime, peal, recur, supply, scan
+from research.general.orbits.orbits import sample, EXE
+from research.general.rule30.rule30 import Row
 
 
 def column(word, turns):

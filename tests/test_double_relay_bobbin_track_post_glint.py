@@ -2,7 +2,7 @@
 from itertools import product
 import unittest
 
-from double_relay_bobbin_track_post_glint import (
+from research.double_relay_bobbin_track.post_glint.double_relay_bobbin_track_post_glint import (
     MASK,
     QUIET,
     SITES,
@@ -16,7 +16,7 @@ from double_relay_bobbin_track_post_glint import (
     ring,
     switches,
 )
-from rule30 import Row
+from research.general.rule30.rule30 import Row
 
 
 def edited_cone(row, ticks, block):

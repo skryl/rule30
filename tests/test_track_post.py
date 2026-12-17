@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import track_post as post
+from research.track.post import track_post as post
 
 
 class PostTests(unittest.TestCase):

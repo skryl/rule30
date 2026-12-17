@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-import compass_bell_aperture_seven_ask as ask
+from research.compass_bell.seven_ask import compass_bell_aperture_seven_ask as ask
 
 
 class AskTests(unittest.TestCase):

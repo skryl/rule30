@@ -1,8 +1,8 @@
 from unittest import TestCase, skipUnless
 
-from orbits import sample
-from rule30 import Program
-from watch_head_canal_wire_full import (
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Program
+from research.watch_head_canal.wire_full.watch_head_canal_wire_full import (
     EXE, INVERSE, PACKET, Q, SAFE, WALL, WORDS, changes, expected,
     install, payload, replay, trials,
 )

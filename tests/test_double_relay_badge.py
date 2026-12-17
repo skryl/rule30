@@ -2,11 +2,11 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_badge import (Book, CYCLE, ROWS, install, instructions,
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.badge.double_relay_badge import (Book, CYCLE, ROWS, install, instructions,
                                 label, observe, read)
-from orbits import EXE
-from rule30 import Program
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program
 
 
 class Tables(unittest.TestCase):

@@ -2,8 +2,8 @@
 
 import unittest
 
-from coupler_wicket import mounted
-from orbits import sample
+from research.coupler.wicket.coupler_wicket import mounted
+from research.general.orbits.orbits import sample
 
 
 def trace(x, ticks):

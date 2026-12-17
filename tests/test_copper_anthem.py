@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_anthem import MACHINE, age, geometric, heartbeat, replay, settings, tape
-from track_beacon import distance, walk
+from research.copper.anthem.copper_anthem import MACHINE, age, geometric, heartbeat, replay, settings, tape
+from research.track.beacon.track_beacon import distance, walk
 
 
 class TestAnthem(TestCase):

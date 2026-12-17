@@ -1,11 +1,11 @@
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_pent_radix_pair import CYCLE, KEY, compare, controls, replay
-from hidden_tile_holly_home import PERIOD
-from hidden_tile_holly_six import ANCHOR
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.radix_pair.double_tape_pent_radix_pair import CYCLE, KEY, compare, controls, replay
+from research.hidden_tile.holly_home.hidden_tile_holly_home import PERIOD
+from research.hidden_tile.holly_six.hidden_tile_holly_six import ANCHOR
+from research.general.orbits.orbits import EXE
 
 
 class PairTests(unittest.TestCase):

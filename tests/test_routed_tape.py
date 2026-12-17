@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from relay import evolve, packed
-from routed_tape import PERIOD, decode, ground, prefix, replay, seed, update, window
-from target_switch import packet
+from research.general.packets.relay import evolve, packed
+from research.general.routed_tape.routed_tape import PERIOD, decode, ground, prefix, replay, seed, update, window
+from research.general.target_switch.target_switch import packet
 
 PAIRS = tuple(product((0, 1), repeat=2))
 

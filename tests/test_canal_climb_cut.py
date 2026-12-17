@@ -1,6 +1,6 @@
 import unittest
 
-from canal_climb_cut import delay, install, minimum, replay, tight_period
+from research.canal.climb_cut.canal_climb_cut import delay, install, minimum, replay, tight_period
 
 
 class ClimbCutTests(unittest.TestCase):

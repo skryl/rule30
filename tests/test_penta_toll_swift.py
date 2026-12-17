@@ -1,13 +1,13 @@
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_universal import ENTRY, PROGRAM
-from orbits import EXE
-from penta_counter import Symbol
-from penta_toll import ANCHOR, PERIOD
-from penta_toll_swift import EXAMPLE, FANOUT, HIGH, LOW, install, replay
-from penta_toll_swift_nine import Nine
-from penta_triad import Token
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.bobbin_universal.double_relay_bobbin_universal import ENTRY, PROGRAM
+from research.general.orbits.orbits import EXE
+from research.penta.counter.penta_counter import Symbol
+from research.penta_toll.overview.penta_toll import ANCHOR, PERIOD
+from research.penta_toll_swift.overview.penta_toll_swift import EXAMPLE, FANOUT, HIGH, LOW, install, replay
+from research.penta_toll_swift.nine.penta_toll_swift_nine import Nine
+from research.penta.triad.penta_triad import Token
 
 
 class SwiftInputTests(unittest.TestCase):

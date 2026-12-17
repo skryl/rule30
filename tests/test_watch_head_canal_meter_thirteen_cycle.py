@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_meter_thirteen_cycle import CONTACTS, PAIRS, PROGRAM, RHYTHM, replay, time
+from research.watch_head_canal.meter_thirteen_cycle.watch_head_canal_meter_thirteen_cycle import CONTACTS, PAIRS, PROGRAM, RHYTHM, replay, time
 
 
 class ThirteenCycleTests(unittest.TestCase):

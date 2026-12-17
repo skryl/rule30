@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from drum_east_roll import install, replay
+from research.drum.east_roll.drum_east_roll import install, replay
 
 
 class DrumEastRollTests(unittest.TestCase):

@@ -2,9 +2,9 @@
 
 import unittest
 
-from hidden_tile_holly import ENTRY, PHASES
-from hidden_tile_holly_home import FACE, LABEL, PATCH, SEND, stock
-from relay import evolve
+from research.hidden_tile.holly.hidden_tile_holly import ENTRY, PHASES
+from research.hidden_tile.holly_home.hidden_tile_holly_home import FACE, LABEL, PATCH, SEND, stock
+from research.general.packets.relay import evolve
 
 
 def periodic(start, width):

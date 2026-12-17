@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from queue_veto_ridge import BIAS, PAIRS, coded, pin_index, program, source
+from research.queue_veto.ridge.queue_veto_ridge import BIAS, PAIRS, coded, pin_index, program, source
 
 
 class GrowingRace(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from tide_register import expanded
-from tide_register_loss import IDLE, REQUEST, WIDTHS, advance_packet, certificate, replay, visit
-from tide_watch import TONE
+from research.general.tide_register.tide_register import expanded
+from research.general.tide_register_loss.tide_register_loss import IDLE, REQUEST, WIDTHS, advance_packet, certificate, replay, visit
+from research.general.tide_watch.tide_watch import TONE
 
 
 class TideRegisterLoss(unittest.TestCase):

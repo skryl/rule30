@@ -1,7 +1,7 @@
 import unittest
 
-from copper_guard_chime import flag, install, replay, stock
-from orbits import sample
+from research.copper_guard.chime.copper_guard_chime import flag, install, replay, stock
+from research.general.orbits.orbits import sample
 
 
 class Chime(unittest.TestCase):

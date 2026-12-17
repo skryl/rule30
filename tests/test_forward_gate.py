@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-import forward_gate as gate
+from research.forward.overview import forward_gate as gate
 
 
 class Forward(unittest.TestCase):

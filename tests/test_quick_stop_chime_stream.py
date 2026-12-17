@@ -1,7 +1,7 @@
 import unittest
 
-from quick_stop_chime import encode as original
-from quick_stop_chime_stream import decode, encode, launches, replay, tape
+from research.quick_stop.chime.quick_stop_chime import encode as original
+from research.quick_stop.chime_stream.quick_stop_chime_stream import decode, encode, launches, replay, tape
 
 
 class StreamTests(unittest.TestCase):

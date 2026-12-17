@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from drum_east_lamp_short import diagnostic, program, replay, verify
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.east_lamp_short.drum_east_lamp_short import diagnostic, program, replay, verify
+from research.general.orbits.orbits import EXE
 
 
 class ShortTests(unittest.TestCase):

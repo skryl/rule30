@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from rule30 import words
-from watch_head_canal_grid import STRIDE, compact_row, delay, patch, replay, verify
+from research.general.rule30.rule30 import words
+from research.watch_head_canal.grid.watch_head_canal_grid import STRIDE, compact_row, delay, patch, replay, verify
 
 
 class Grid(TestCase):

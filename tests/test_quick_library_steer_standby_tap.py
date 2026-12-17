@@ -1,7 +1,7 @@
 import unittest
 
-from quick_library_steer import bits
-from quick_library_steer_standby_tap import paired, replay, seed
+from research.quick_library.steer.quick_library_steer import bits
+from research.quick_library.steer_standby_tap.quick_library_steer_standby_tap import paired, replay, seed
 
 
 class Tap(unittest.TestCase):

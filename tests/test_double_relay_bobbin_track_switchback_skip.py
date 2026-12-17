@@ -2,7 +2,7 @@ import itertools
 import os
 import unittest
 
-from double_relay_bobbin_track_switchback_skip import (
+from research.double_relay_bobbin_track.switchback_skip.double_relay_bobbin_track_switchback_skip import (
     ENTRY, ORIGIN, RAW, ROTATE, TICK, TURN, anchors, board, check, fork,
     packed, past, replay,
 )

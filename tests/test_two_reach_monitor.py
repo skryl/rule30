@@ -2,9 +2,9 @@ from itertools import product
 from math import isqrt
 from unittest import TestCase
 
-from two_feedback_five import MAPS, PACKETS
-from two_reach_first import dense
-from two_reach_monitor import BLOCK, WIDE, MOVES, answer, slot
+from research.two_feedback.five.two_feedback_five import MAPS, PACKETS
+from research.two_reach.first.two_reach_first import dense
+from research.two_reach.monitor.two_reach_monitor import BLOCK, WIDE, MOVES, answer, slot
 
 
 class MonitorTest(TestCase):

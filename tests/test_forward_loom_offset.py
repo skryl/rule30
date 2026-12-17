@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from forward_loom_balance import score
-from forward_loom_offset import raw, schedule, script
-from sparse_tag import PROGRAM, source
+from research.compass_queue.overview.compass_queue import launch
+from research.forward_loom.balance.forward_loom_balance import score
+from research.forward_loom.offset.forward_loom_offset import raw, schedule, script
+from research.general.sparse_tag.sparse_tag import PROGRAM, source
 
 
 class OffsetTest(unittest.TestCase):

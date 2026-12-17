@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from compass_queue_flare_column_focus import replay
-from rule30 import Program
+from research.compass_queue.flare_column.compass_queue_flare_column_focus import replay
+from research.general.rule30.rule30 import Program
 
 
 class Focus(TestCase):

@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from queue_dial_reach import rank, replay, strip
-from queue_dial_square import INPUTS
+from research.queue_dial.reach.queue_dial_reach import rank, replay, strip
+from research.queue_dial.square.queue_dial_square import INPUTS
 
 
 class DialReachTest(TestCase):

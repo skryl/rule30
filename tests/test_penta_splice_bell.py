@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from penta_splice import west
-from penta_splice_bell import install, layout, replay, table, western
+from research.penta.splice.penta_splice import west
+from research.penta.splice_bell.penta_splice_bell import install, layout, replay, table, western
 
 
 class SpliceBellTests(TestCase):

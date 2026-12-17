@@ -4,12 +4,12 @@ from io import StringIO
 from itertools import product
 from pathlib import Path
 
-from orbits import sample
-from quick_stop import PRELUDE, TAIL
-from quick_stop_triplet_limit import (
+from research.general.orbits.orbits import sample
+from research.quick_stop.overview.quick_stop import PRELUDE, TAIL
+from research.quick_stop.triplet_limit.quick_stop_triplet_limit import (
     WIDTH, WITNESS, cover, layers, lean, prove, reason, witness,
 )
-from rule30 import Row
+from research.general.rule30.rule30 import Row
 
 
 class TripletLimitTests(unittest.TestCase):

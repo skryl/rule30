@@ -1,9 +1,9 @@
 import unittest
 
-from double_relay_fold import State, dispatch, step, tape
-from double_relay_frame import (EVEN, JUDGE, ODD, count, install, observe, plan,
+from research.double_relay.fold.double_relay_fold import State, dispatch, step, tape
+from research.double_relay.frame.double_relay_frame import (EVEN, JUDGE, ODD, count, install, observe, plan,
                                 record, replay)
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class FrameTests(unittest.TestCase):

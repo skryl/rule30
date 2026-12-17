@@ -2,7 +2,7 @@ from pathlib import Path
 from re import search
 import unittest
 
-from hidden_tile_holly_forty_four import (
+from research.hidden_tile.holly_forty_four.hidden_tile_holly_forty_four import (
     ENCODE, PERIOD, WEST, board, certificates, live, replay, states, western_bits,
 )
 

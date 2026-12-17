@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from penta_toll_east_strike_grid_fifo import PACKETS, bits
-from track_lyric_interval import PROGRAM, audit, regenerated
-from track_lyric_literal import B, PLATE, commands, mask, probes, trace
-from track_signal import encode
+from research.penta_toll_east.strike_grid_fifo.penta_toll_east_strike_grid_fifo import PACKETS, bits
+from research.track_lyric.interval.track_lyric_interval import PROGRAM, audit, regenerated
+from research.track_lyric.interval.track_lyric_literal import B, PLATE, commands, mask, probes, trace
+from research.track.signal.track_signal import encode
 
 
 class Literal(unittest.TestCase):

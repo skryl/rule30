@@ -1,13 +1,13 @@
 import unittest
 
-from branch import INVERSE_EXE
-from cyclic_scan_shuttle import (FINAL, PERIOD, PHASE, PROGRAM, RISE, SIGNAL, TAG,
+from research.general.branches.branch import INVERSE_EXE
+from research.cyclic.scan_shuttle.cyclic_scan_shuttle import (FINAL, PERIOD, PHASE, PROGRAM, RISE, SIGNAL, TAG,
                                   board, replay, source, three, update)
-from hidden_tile_holly_nine_return import packet
-from orbits import EXE
-from recurrent import _evolve
-from rule30 import words
-from two_feedback_five import PACKETS
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import packet
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
+from research.general.rule30.rule30 import words
+from research.two_feedback.five.two_feedback_five import PACKETS
 
 
 BITS = ("00", "01", "10", "11")

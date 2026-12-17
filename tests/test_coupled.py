@@ -1,6 +1,6 @@
 import unittest
 
-from coupled import DOWN, SWING, UP, check, compare, run, step
+from research.general.coupled.coupled import DOWN, SWING, UP, check, compare, run, step
 
 
 class TestCoupled(unittest.TestCase):

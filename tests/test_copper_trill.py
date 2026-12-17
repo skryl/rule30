@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from copper_trill import (ANCHOR, CLEAR, HOT, PAYLOAD, PERIOD, WORDS, dates, maps,
+from research.general.branches.branch import INVERSE_EXE
+from research.copper.trill.copper_trill import (ANCHOR, CLEAR, HOT, PAYLOAD, PERIOD, WORDS, dates, maps,
                           source, step, trace, word)
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class TestTrill(TestCase):

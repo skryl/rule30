@@ -120,7 +120,7 @@ Rows are functions from the integers to bits. The local update is
 | [Edges](../Rule30/Edges.lean) | A finite search bound for any finite-memory observer of both outward-moving half-lines on periodic tails. |
 | [FixedQueue](../Rule30/FixedQueue.lean) | Fixed-site NAND queue samples, controlled flips and failures beyond the fitted horizon for queue lengths 2, 3 and 4. Length 4 uses an XOR reader. |
 | [Toffoli](../Rule30/Toffoli.lean) | Two ticks apply controlled-controlled-NOT to three data bits and preserve both controls. |
-| [Carrier](../Rule30/Carrier.lean) | A left-moving bit, two independent inputs, and an AND and persistent NAND gate. Run `python3 carrier.py` to rediscover the background. |
+| [Carrier](../Rule30/Carrier.lean) | A left-moving bit, two independent inputs, and an AND and persistent NAND gate. Run `python3 -m research carrier` to rediscover the background. |
 | [Reader](../Rule30/Reader.lean) | A finite seed realizes any prescribed finite vertical trace. Coding each input bit as `b0` and ending with `11` gives a verified deletion-only reader. |
 | [Stream](../Rule30/Stream.lean) | Any n prescribed bits followed by ones forever can be compiled into a patch of 4n+1 cells with a fixed alternating left tail and a blank right tail. |
 | [Latch](../Rule30/Latch.lean) and [Tag](../Rule30/Tag.lean) | `Latch.observe` verifies every sampled head and the exact halt tick, including silence between clock ticks. `Latch.correct` proves halting equivalence for any single nonempty all-ones appendant. |
@@ -153,9 +153,9 @@ does not supply arbitrary queue storage.
 ## Other work
 
 With a single black cell on an otherwise blank line, could that cell
-eventually repeat forever? [The center column notes](../CENTER.md) give
+eventually repeat forever? [The center column notes](../research/general/center/README.md) give
 necessary conditions for any proposed period and kernel-checked exclusions
-for 50 particular repeating words, including all their rotations. The [latest bounds](../HIGH_NOTES.md) require
+for 50 particular repeating words, including all their rotations. The [latest bounds](../research/general/high_notes/README.md) require
 at least `k+3` zeros for every period of length at least `24 × 3^k`.
 For either symbol, fixing an upper limit on how often it appears also
 bounds the period length. Eventual alternation and the general question

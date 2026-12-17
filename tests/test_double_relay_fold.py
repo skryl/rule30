@@ -1,8 +1,8 @@
 import unittest
 
-from double_relay_fold import (TABLE, State, answer, controller, dispatch, install,
+from research.double_relay.fold.double_relay_fold import (TABLE, State, answer, controller, dispatch, install,
                                replay, step, tape)
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class FoldTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 """Literal source traces and independent 13-tick physical checks."""
 import unittest
 
-import compass_bell_crest_grid_pace as p
-from watch_head_canal import WALL
+from research.compass_bell.crest_grid_pace import compass_bell_crest_grid_pace as p
+from research.watch_head_canal.overview.watch_head_canal import WALL
 
 
 class PaceTest(unittest.TestCase):

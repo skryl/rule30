@@ -1,7 +1,7 @@
 import unittest
 
-from rule30 import words
-from track_voltage import rings, voltage
+from research.general.rule30.rule30 import words
+from research.track.voltage.track_voltage import rings, voltage
 
 
 class TrackVoltageTests(unittest.TestCase):

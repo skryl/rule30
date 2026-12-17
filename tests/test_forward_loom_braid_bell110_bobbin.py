@@ -1,10 +1,10 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_bobbin_fifo import code, lag, load, raw, scan, send
-from forward_loom_braid_bell110_bobbin import HEADER, dates, field, mirror, replay, unpack
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import code, lag, load, raw, scan, send
+from research.forward_loom_braid.bell110_bobbin.forward_loom_braid_bell110_bobbin import HEADER, dates, field, mirror, replay, unpack
+from research.general.orbits.orbits import EXE
 
 
 class BobbinReceiver(unittest.TestCase):

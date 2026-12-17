@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-import track_station as station
-import track_needle as needle
+from research.track.station import track_station as station
+from research.track.needle import track_needle as needle
 
 
 class StationTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from copper_guard_thread import HEADER, check, tune, word
+from research.copper_guard.thread.copper_guard_thread import HEADER, check, tune, word
 
 
 class TestGuardThread(TestCase):

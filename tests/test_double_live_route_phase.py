@@ -1,9 +1,9 @@
 """Independent readout of the free C track and its bounded phase code."""
 from unittest import TestCase
 
-from double_live import seed
-from double_live_route import address, replay, train_x, train_y
-from orbits import sample
+from research.double.live.double_live import seed
+from research.double.live_route.double_live_route import address, replay, train_x, train_y
+from research.general.orbits.orbits import sample
 
 
 def paint(transition, initial, y):

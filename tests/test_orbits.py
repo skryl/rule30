@@ -2,9 +2,9 @@ import random
 import subprocess
 import unittest
 
-from channel import observe
-from orbits import cone, first, sample, EXE
-from rule30 import Row
+from research.general.channel.channel import observe
+from research.general.orbits.orbits import cone, first, sample, EXE
+from research.general.rule30.rule30 import Row
 
 
 class Orbits(unittest.TestCase):

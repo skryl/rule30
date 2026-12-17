@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_guard_bobbin import SOURCE, replay
+from research.copper_guard.bobbin.copper_guard_bobbin import SOURCE, replay
 
 
 class TestGuardBobbin(TestCase):

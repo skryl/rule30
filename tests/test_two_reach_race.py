@@ -3,13 +3,13 @@ from pathlib import Path
 import re
 from unittest import TestCase
 
-from double_live_grid import Instruction as I, State
-from orbits import sample
-from two_feedback_five import PACKETS, evaluate
-from two_feedback_search import path
-from two_reach_first import dense
-from two_reach_monitor import BLOCK
-import two_reach_race as race
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.general.orbits.orbits import sample
+from research.two_feedback.five.two_feedback_five import PACKETS, evaluate
+from research.two_feedback.full.two_feedback_search import path
+from research.two_reach.first.two_reach_first import dense
+from research.two_reach.monitor.two_reach_monitor import BLOCK
+from research.two_reach.race import two_reach_race as race
 
 
 def first(job, horizon):

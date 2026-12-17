@@ -1,7 +1,7 @@
 import unittest
 
-import compass_queue_flare_dock as dock
-from rule30 import words
+from research.compass_queue.flare_dock import compass_queue_flare_dock as dock
+from research.general.rule30.rule30 import words
 
 
 class Dock(unittest.TestCase):

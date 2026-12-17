@@ -4,7 +4,7 @@ import random
 import subprocess
 import unittest
 
-from hidden_tile_balance import PIN
+from research.hidden_tile.balance.hidden_tile_balance import PIN
 
 
 def reference(ticks, clock, mode, target):

@@ -1,6 +1,6 @@
 import unittest
 
-import watch_head_canal_solo_armed as armed
+from research.watch_head_canal.solo_armed import watch_head_canal_solo_armed as armed
 
 
 class ArmedTests(unittest.TestCase):

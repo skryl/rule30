@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from transit_instruction import ROOT
-from transit_post import alarm, circuit, crossing, pulse, register
-from transit_sense import advance
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.post.transit_post import alarm, circuit, crossing, pulse, register
+from research.transit.sense.transit_sense import advance
 
 
 class PostTest(unittest.TestCase):

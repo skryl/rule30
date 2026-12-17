@@ -1,11 +1,11 @@
 import itertools
 import unittest
 
-from double_relay_bobbin_universal import (
+from research.double_relay.bobbin_universal.double_relay_bobbin_universal import (
     COPY, ENTRIES, ENTRY, INTERPRETER, PROGRAM, STAGES, STOP,
     Registers, Visit, data, initial, literal, replay, unit_block,
 )
-from two_ray import EXAMPLE, State
+from research.two_ray.overview.two_ray import EXAMPLE, State
 
 
 class Universal(unittest.TestCase):

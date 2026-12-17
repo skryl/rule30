@@ -1,11 +1,11 @@
 """First reply, guarded carry feedback and modulo-four overflow."""
 import unittest
 
-from double_tape_dispatch import compile_row
-from double_tape_dispatch_loop import (
+from research.double_tape.dispatch.double_tape_dispatch import compile_row
+from research.double_tape.dispatch_loop.double_tape_dispatch_loop import (
     Instruction, State, alternating, certificates, counter, graft, replay, seed,
 )
-from watch_head_fork import PRELOAD
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class CarryLoop(unittest.TestCase):

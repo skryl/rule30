@@ -2,7 +2,7 @@ from itertools import product
 from pathlib import Path
 import unittest
 
-from queue_dial_lead import HEADER, compile_row, panel, replay
+from research.queue_dial.lead.queue_dial_lead import HEADER, compile_row, panel, replay
 
 
 class Lead(unittest.TestCase):

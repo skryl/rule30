@@ -1,8 +1,8 @@
 """Check growing signed cyclic tag passes and their stationary Rule 30 gate."""
 import unittest
 
-import compass_bell_crest_rise as a
-from rule30 import words
+from research.compass_bell.crest_rise import compass_bell_crest_rise as a
+from research.general.rule30.rule30 import words
 
 
 class RiseTest(unittest.TestCase):

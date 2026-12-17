@@ -2,9 +2,9 @@ import itertools
 import random
 import unittest
 
-import clock_tiles as tiles
-import nand_link
-from rule30 import Row
+from research.general.clock_tiles import clock_tiles as tiles
+from research.general.clock_tiles import nand_link
+from research.general.rule30.rule30 import Row
 
 
 class Tiles(unittest.TestCase):

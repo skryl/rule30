@@ -1,9 +1,9 @@
 """Tests for the input preload and a stationary folded Pitch wire."""
 import unittest
 
-from compass_four_signed import INVERSE_EXE
-from orbits import EXE
-from penta_pitch_coil import Trace, example, location, replay
+from research.compass.four_signed.compass_four_signed import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta.pitch_coil.penta_pitch_coil import Trace, example, location, replay
 
 
 class Coil(unittest.TestCase):

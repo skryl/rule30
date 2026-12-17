@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_port import (BASE, _calibration, _pairs, b_delay, c_delay, code,
+from research.double.port.double_port import (BASE, _calibration, _pairs, b_delay, c_delay, code,
                          debit, delay, pair_time, read_a, sweep, wide_code, window)
-from rule30 import Row
+from research.general.rule30.rule30 import Row
 
 
 class DoublePortTest(TestCase):

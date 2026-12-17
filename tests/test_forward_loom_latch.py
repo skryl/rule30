@@ -1,7 +1,7 @@
 import unittest
 
-import forward_loom_latch as latch
-from rule30 import words
+from research.forward_loom.latch import forward_loom_latch as latch
+from research.general.rule30.rule30 import words
 
 
 class LoomLatch(unittest.TestCase):

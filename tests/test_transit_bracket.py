@@ -1,7 +1,7 @@
 import unittest
 
-from orbits import EXE
-from transit_bracket import TRIALS, replay, uncovered
+from research.general.orbits.orbits import EXE
+from research.transit.bracket.transit_bracket import TRIALS, replay, uncovered
 
 
 class MovingRayTests(unittest.TestCase):

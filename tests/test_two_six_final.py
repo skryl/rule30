@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from relay import evolve
-from two_ray import State
-from two_six import initial, step
-from two_six_chain import bus, cycle
-from two_six_final import LOOP, closing, install
+from research.general.packets.relay import evolve
+from research.two_ray.overview.two_ray import State
+from research.two_six.overview.two_six import initial, step
+from research.two_six.chain.two_six_chain import bus, cycle
+from research.two_six.final.two_six_final import LOOP, closing, install
 
 
 class FinalInstruction(TestCase):

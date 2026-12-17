@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from compass_queue import launch
-from rule30 import words
-from watch_head_canal_dock_echo import PROGRAM, tick
-from watch_head_canal_east import cutoff, east, radius, search
+from research.compass_queue.overview.compass_queue import launch
+from research.general.rule30.rule30 import words
+from research.watch_head_canal.dock_echo.watch_head_canal_dock_echo import PROGRAM, tick
+from research.watch_head_canal.east.watch_head_canal_east import cutoff, east, radius, search
 
 
 class East(TestCase):

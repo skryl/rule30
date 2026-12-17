@@ -3,9 +3,9 @@ import itertools
 import random
 import unittest
 
-from double_relay_bobbin_track_post_glint_meet_pin import geometry, install, run
-from double_relay_bobbin_track_three import replay
-from flare_track_coincide_early import PAYLOAD, fields
+from research.double_relay_bobbin_track.post_glint_meet_pin.double_relay_bobbin_track_post_glint_meet_pin import geometry, install, run
+from research.double_relay_bobbin_track.three.double_relay_bobbin_track_three import replay
+from research.flare.track_coincide_early.flare_track_coincide_early import PAYLOAD, fields
 
 
 def word(q, a, b, filler=0):

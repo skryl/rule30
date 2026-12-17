@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from double_relay_bobbin_track_solo_fence import SITE, control
-from double_relay_bobbin_track_solo_fence_pair import assemble, generated, replay
-from orbits import sample
+from research.double_relay_bobbin_track.solo_fence.double_relay_bobbin_track_solo_fence import SITE, control
+from research.double_relay_bobbin_track.solo_fence_pair.double_relay_bobbin_track_solo_fence_pair import assemble, generated, replay
+from research.general.orbits.orbits import sample
 
 
 class PairTests(TestCase):

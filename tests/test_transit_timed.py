@@ -1,7 +1,7 @@
 import unittest
 
-from rule30 import Program
-from transit_timed import replay
+from research.general.rule30.rule30 import Program
+from research.transit.timed.transit_timed import replay
 
 
 class TimedTests(unittest.TestCase):

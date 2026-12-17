@@ -3,7 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from coupler_interrupt import ancestors, emit, emit_flight, replay
+from research.coupler.interrupt.coupler_interrupt import ancestors, emit, emit_flight, replay
 
 
 class TestInterrupt(unittest.TestCase):

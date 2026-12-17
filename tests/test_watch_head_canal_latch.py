@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_latch import chamber, small_replay, verify, walk
+from research.watch_head_canal.latch_memory.watch_head_canal_latch import chamber, small_replay, verify, walk
 
 
 class LatchTests(unittest.TestCase):

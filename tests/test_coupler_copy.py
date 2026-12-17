@@ -1,7 +1,7 @@
 import unittest
 from itertools import islice
 
-from coupler_copy import MARK, PERIOD, PROGRAM, check, receiver, source
+from research.coupler.copy.coupler_copy import MARK, PERIOD, PROGRAM, check, receiver, source
 
 
 class TestCopy(unittest.TestCase):

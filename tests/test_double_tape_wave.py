@@ -1,9 +1,9 @@
 import unittest
 
-from double_tape_panel import Panel, slot
-from double_tape_wave import (TAG, budget, certificates, finish, first,
+from research.double_tape.panel.double_tape_panel import Panel, slot
+from research.double_tape.wave.double_tape_wave import (TAG, budget, certificates, finish, first,
                               minimum, replay, source)
-from orbits import cone
+from research.general.orbits.orbits import cone
 
 
 class WaveTests(unittest.TestCase):

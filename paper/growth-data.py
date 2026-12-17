@@ -6,24 +6,24 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-import capture
-import echo_path
-import fork_loop
-import packet_diagonal
-import recurrent_couple
-import sensor_orbit
-import watched
-import diagonal
-import nand_fuse
-import right_memory
-import nand_pair
-import polynomial_latch
-import recurrent_dual
-import recurrent_program
-import rewritten_tape
-import round_trip
-import wave_tape
-import weighted
+from research.general.capture import capture
+from research.general.echo_path import echo_path
+from research.general.fork_loop import fork_loop
+from research.general.packet_diagonal import packet_diagonal
+from research.general.coupled_read import recurrent_couple
+from research.general.sensor_orbit import sensor_orbit
+from research.general.watched import watched
+from research.general.growing_word import diagonal
+from research.general.nand_fuse import nand_fuse
+from research.general.right_memory import right_memory
+from research.general.nand_pair import nand_pair
+from research.general.polynomial_latch import polynomial_latch
+from research.general.dual_tape import recurrent_dual
+from research.general.recurrent_program import recurrent_program
+from research.general.rewritten_tape import rewritten_tape
+from research.general.round_trip import round_trip
+from research.general.wave_tape import wave_tape
+from research.general.weighted import weighted
 
 
 def returns(n):

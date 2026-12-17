@@ -1,7 +1,7 @@
 import unittest
 
-from queue_dial_portico import replay
-from rule30 import Program
+from research.queue_dial.portico.queue_dial_portico import replay
+from research.general.rule30.rule30 import Program
 
 
 class Portico(unittest.TestCase):

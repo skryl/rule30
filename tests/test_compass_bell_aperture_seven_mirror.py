@@ -1,7 +1,7 @@
 import unittest
 
-from compass_bell_aperture_seven_anchor import replay as ordinary
-from compass_bell_aperture_seven_mirror import replay
+from research.compass_bell.seven_anchor.compass_bell_aperture_seven_anchor import replay as ordinary
+from research.compass_bell.seven_mirror.compass_bell_aperture_seven_mirror import replay
 
 
 class OneActiveInstruction(unittest.TestCase):

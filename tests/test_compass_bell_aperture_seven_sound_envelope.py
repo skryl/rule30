@@ -1,8 +1,8 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_envelope import calibration, check, extend, tide
-from rule30 import Program
-from sparse_tag import PROGRAM, U
+from research.compass_bell_seven_sound.envelope.compass_bell_aperture_seven_sound_envelope import calibration, check, extend, tide
+from research.general.rule30.rule30 import Program
+from research.general.sparse_tag.sparse_tag import PROGRAM, U
 
 
 class EnvelopeTests(unittest.TestCase):

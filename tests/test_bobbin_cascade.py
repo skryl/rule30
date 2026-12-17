@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from bobbin_cascade import CARDS, Queue, State, cascade, codebook, page, recover, stack, step
-from forward_loom_bobbin_fifo import pop
+from research.bobbin.cascade.bobbin_cascade import CARDS, Queue, State, cascade, codebook, page, recover, stack, step
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import pop
 
 
 class CascadeTests(unittest.TestCase):

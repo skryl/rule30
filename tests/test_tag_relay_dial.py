@@ -4,12 +4,12 @@ import os
 from random import Random
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_home import stock
-from orbits import EXE
-from tag_relay_dial import PERIOD, LOWS, HIGHS, matches, scan
-from tag_relay_stock import assemble, observe, table
-from tag_relay_veto_fixed import DELAY, replay, seed
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_home.hidden_tile_holly_home import stock
+from research.general.orbits.orbits import EXE
+from research.tag_relay.dial.tag_relay_dial import PERIOD, LOWS, HIGHS, matches, scan
+from research.tag_relay.stock.tag_relay_stock import assemble, observe, table
+from research.tag_relay.veto_fixed.tag_relay_veto_fixed import DELAY, replay, seed
 
 
 def arbitrary(random, flag):

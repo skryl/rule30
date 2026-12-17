@@ -2,11 +2,11 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State
-from two_six import gate, initial, step
-from two_six_log import LimitError, Stream, bits, parse
-from two_six_valve import Reply, Resume, install, plan, snapshot
-from two_six_valve_alu import after, capture, delays, route, sweep
+from research.two_ray.overview.two_ray import State
+from research.two_six.overview.two_six import gate, initial, step
+from research.two_six.log.two_six_log import LimitError, Stream, bits, parse
+from research.two_six.valve.two_six_valve import Reply, Resume, install, plan, snapshot
+from research.two_six.valve_alu.two_six_valve_alu import after, capture, delays, route, sweep
 
 
 class SixValveALUTest(TestCase):
@@ -38,9 +38,9 @@ class SixValveALUTest(TestCase):
             r = snapshot(s, u)
             with patch.object(s.orbit, "bit", side_effect=AssertionError), \
                     patch.object(Resume, "run", side_effect=AssertionError), \
-                    patch("two_six_valve.gate", side_effect=AssertionError), \
-                    patch("two_six.gate", side_effect=AssertionError), \
-                    patch("two_six.select", side_effect=AssertionError):
+                    patch("research.two_six.valve.two_six_valve.gate", side_effect=AssertionError), \
+                    patch("research.two_six.overview.two_six.gate", side_effect=AssertionError), \
+                    patch("research.two_six.overview.two_six.select", side_effect=AssertionError):
                 strokes = list(sweep(context, r))
             expected = step(p, initial(p, c))
             self.assertEqual(tuple(k.digit for k in strokes), expected[1])

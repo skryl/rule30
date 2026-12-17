@@ -1,12 +1,12 @@
 import unittest
 from random import Random
 
-from double_tape_alarm import PATTERN, STATION, finish, hits, mount, src, terminal
-from double_tape_cascade import digits
-from double_tape_gapped import stock
-from orbits import cone, sample
-from relay import evolve
-from rule30 import Row
+from research.double_tape.alarm.double_tape_alarm import PATTERN, STATION, finish, hits, mount, src, terminal
+from research.double_tape.cascade.double_tape_cascade import digits
+from research.double_tape.gapped.double_tape_gapped import stock
+from research.general.orbits.orbits import cone, sample
+from research.general.packets.relay import evolve
+from research.general.rule30.rule30 import Row
 
 
 class StationaryAlarmTests(unittest.TestCase):

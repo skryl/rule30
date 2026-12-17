@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-import compass_bell_crest_tempo_field_carry as carry
-from hidden_tile_restart import PIN
-from orbits import EXE
+from research.tempo.field_carry import compass_bell_crest_tempo_field_carry as carry
+from research.hidden_tile.restart.hidden_tile_restart import PIN
+from research.general.orbits.orbits import EXE
 
 
 class CarryTests(unittest.TestCase):

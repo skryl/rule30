@@ -2,13 +2,13 @@ import itertools
 import re
 import unittest
 
-from orbits import EXE
-from rule30 import Program
-from track_flag_walk import date, following, offer, stride
-from track_pair_read_clock import clock
-from track_pair_read_nine import (Reader, address, compressed, ray_at, replay,
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program
+from research.track_flag.walk.track_flag_walk import date, following, offer, stride
+from research.track_pair_read.overview.track_pair_read_clock import clock
+from research.track_pair_read.nine.track_pair_read_nine import (Reader, address, compressed, ray_at, replay,
                                   span, trial)
-from track_pair_read_serial import base
+from research.track_pair_read.overview.track_pair_read_serial import base
 
 
 class NineTest(unittest.TestCase):

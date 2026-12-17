@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_projection import advance, column, predecessors, rejected, signatures, stationary
+from research.coupler.causal.coupler_projection import advance, column, predecessors, rejected, signatures, stationary
 
 
 def brute(states, width, p, offset):

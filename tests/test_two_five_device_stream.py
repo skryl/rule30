@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from orbits import cone
-from two_feedback_five import PACKETS
-from two_five_device_stream import exterior, prefix
+from research.general.orbits.orbits import cone
+from research.two_feedback.five.two_feedback_five import PACKETS
+from research.two.five_device_stream.two_five_device_stream import exterior, prefix
 
 
 class Period(TestCase):

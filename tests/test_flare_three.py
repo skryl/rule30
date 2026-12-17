@@ -1,10 +1,10 @@
 import unittest
 
-from compass_tally import evolve
-from flare_inverter import build as single, source
-from flare_pin import KEY
-from flare_three import DUE, SHIELD, SITE, START, TICK, ambient, build, location
-from orbits import first, sample
+from research.compass.tally.compass_tally import evolve
+from research.flare.inverter.flare_inverter import build as single, source
+from research.flare.pin.flare_pin import KEY
+from research.flare.three.flare_three import DUE, SHIELD, SITE, START, TICK, ambient, build, location
+from research.general.orbits.orbits import first, sample
 
 
 class Three(unittest.TestCase):

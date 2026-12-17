@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from copper_loop import placement, prior, replay, source
+from research.copper.loop.copper_loop import placement, prior, replay, source
 
 
 class TestCopperLoop(TestCase):

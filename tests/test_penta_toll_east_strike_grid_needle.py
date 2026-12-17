@@ -3,7 +3,7 @@
 import itertools
 import unittest
 
-from penta_toll_east_strike_grid_needle import (
+from research.penta_toll_east.strike_grid_needle.penta_toll_east_strike_grid_needle import (
     MARK, acquire, advance, forbidden, raw_witness, ray, site, visit, wave, witness,
 )
 

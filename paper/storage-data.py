@@ -6,11 +6,11 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-import phase_memory
-import recurrent_bank
-import ruler
-import ruler_return
-import seven
+from research.general.phase_memory import phase_memory
+from research.general.bank import recurrent_bank
+from research.general.ruler import ruler
+from research.general.ruler_return import ruler_return
+from research.general.seven import seven
 
 
 def seven_input():

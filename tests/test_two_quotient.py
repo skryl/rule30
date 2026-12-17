@@ -1,7 +1,7 @@
 import itertools
 import unittest
-from two_ray import EXAMPLE, State
-from two_quotient import Order, assemble, pack, replay, translate
+from research.two_ray.overview.two_ray import EXAMPLE, State
+from research.two.quotient.two_quotient import Order, assemble, pack, replay, translate
 
 
 class Quotient(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from compass_bell_aperture_seven_dot import dot, line, replay
+from research.compass_bell.seven_dot.compass_bell_aperture_seven_dot import dot, line, replay
 
 
 class SingleDefect(unittest.TestCase):

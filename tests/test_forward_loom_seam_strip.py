@@ -2,7 +2,7 @@
 
 import unittest
 
-from forward_loom_seam import packed, step
+from research.forward_loom.seam.forward_loom_seam import packed, step
 
 
 def injective(n, d, width):

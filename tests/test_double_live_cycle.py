@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_growth_counter_stop import Board
-from double_live_cycle import State, delay, install, intervention, replay, snapshot, step
-from orbits import sample
-from rule30 import Row
+from research.compass_growth.counter_stop.compass_growth_counter_stop import Board
+from research.double.live_cycle.double_live_cycle import State, delay, install, intervention, replay, snapshot, step
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class LiveCycleTest(TestCase):

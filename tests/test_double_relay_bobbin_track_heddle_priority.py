@@ -2,8 +2,8 @@
 import unittest
 from itertools import product
 
-from double_relay_bobbin_track_heddle import replay
-from double_relay_bobbin_track_heddle_priority import (
+from research.double_relay_bobbin_track.heddle.double_relay_bobbin_track_heddle import replay
+from research.double_relay_bobbin_track.heddle_priority.double_relay_bobbin_track_heddle_priority import (
     SITES, TURNS, WAIT, RISE, HELD, board, check, heard,
 )
 

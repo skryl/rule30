@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell_batch import decode, encode, packet, parse, replay, schedule, source
-from rule30 import words
+from research.compass_bell.batch.compass_bell_batch import decode, encode, packet, parse, replay, schedule, source
+from research.general.rule30.rule30 import words
 
 
 class TestBatch(TestCase):

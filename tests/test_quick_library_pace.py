@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import quick_library_pace as pace
-from quick_library_braid import PAIRS
+from research.quick_library.pace import quick_library_pace as pace
+from research.quick_library.braid.quick_library_braid import PAIRS
 
 
 class Pace(unittest.TestCase):

@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from hidden_tile_balance import PIN
+from research.hidden_tile.balance.hidden_tile_balance import PIN
 
-from compass_bell_reflect import budget, encode, extract, lengths, packets, rank, replay, route, source, walk
-from rule30 import words
+from research.compass_bell.reflect.compass_bell_reflect import budget, encode, extract, lengths, packets, rank, replay, route, source, walk
+from research.general.rule30.rule30 import words
 
 
 class TestBellReflect(TestCase):

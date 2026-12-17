@@ -2,10 +2,10 @@ import unittest
 from collections import Counter
 from itertools import product
 
-from double_relay_bobbin_track_heddle_fork import (
+from research.double_relay_bobbin_track.heddle_fork.double_relay_bobbin_track_heddle_fork import (
     SITES, TURNS, board, check, film, program, steer,
 )
-from double_relay_bobbin_track_heddle_ripple import replay
+from research.double_relay_bobbin_track.heddle_ripple.double_relay_bobbin_track_heddle_ripple import replay
 
 
 class ForkTests(unittest.TestCase):

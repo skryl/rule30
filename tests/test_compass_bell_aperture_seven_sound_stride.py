@@ -1,8 +1,8 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_stride import read_input, replay, seed
-from rule30 import Program
-from watch_head_canal import PACKET
+from research.compass_bell_seven_sound.stride.compass_bell_aperture_seven_sound_stride import read_input, replay, seed
+from research.general.rule30.rule30 import Program
+from research.watch_head_canal.overview.watch_head_canal import PACKET
 
 
 PROGRAM = Program(("", "11"))

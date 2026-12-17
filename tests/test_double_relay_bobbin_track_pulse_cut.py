@@ -1,7 +1,7 @@
 import unittest
 
-from double_relay_bobbin_track_pulse_cut import bound, certificate, successors
-from forward_loom_b75_pulse import VALID
+from research.double_relay_bobbin_track.pulse_cut.double_relay_bobbin_track_pulse_cut import bound, certificate, successors
+from research.forward_loom.b75_pulse.forward_loom_b75_pulse import VALID
 
 
 def literal(x, width):

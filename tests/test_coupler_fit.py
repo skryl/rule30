@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from coupler_fit import fit, triple
-from coupler_trail import prepared
-from forward_loom_bobbin_fifo import load
+from research.coupler.fit.coupler_fit import fit, triple
+from research.coupler.trail.coupler_trail import prepared
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import load
 
 
 class FitTests(unittest.TestCase):

@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import unittest
 
-from pass_search import PILOT, Layout, Trial, advance, check, conflict, initial_table, native, synthesize, trials
-from rule30 import Program, words
+from research.general.pass_search.pass_search import PILOT, Layout, Trial, advance, check, conflict, initial_table, native, synthesize, trials
+from research.general.rule30.rule30 import Program, words
 
 
 def blocks(n):

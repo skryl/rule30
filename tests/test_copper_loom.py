@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_queue_flare import bit
-from copper_loom import (base, encode, field, left_sites, measure, replay,
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.copper.loom.copper_loom import (base, encode, field, left_sites, measure, replay,
                          right_sites, source, station, stream)
-from forward_loom_bobbin_depth import tree
-from orbits import first, sample
+from research.forward_loom_bobbin.depth.forward_loom_bobbin_depth import tree
+from research.general.orbits.orbits import first, sample
 
 
 class TestLoom(TestCase):

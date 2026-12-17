@@ -1,6 +1,6 @@
 import unittest
 
-from moving_reel_march_echo import ARCHIVE, install, layer, replay, walk
+from research.moving_reel.march_echo.moving_reel_march_echo import ARCHIVE, install, layer, replay, walk
 
 
 class MarchEchoTest(unittest.TestCase):

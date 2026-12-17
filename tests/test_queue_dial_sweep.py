@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_sweep import aperture, compile_row, replay
+from research.queue_dial.sweep.queue_dial_sweep import aperture, compile_row, replay
 
 
 class Sweep(unittest.TestCase):

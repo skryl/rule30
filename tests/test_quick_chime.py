@@ -2,8 +2,8 @@ from pathlib import Path
 import random
 import unittest
 
-from hidden_tile_oak_detector import wave
-from quick_chime import WIDTH, TAPS, certificate, reports
+from research.hidden_tile.oak_detector.hidden_tile_oak_detector import wave
+from research.quick.chime.quick_chime import WIDTH, TAPS, certificate, reports
 
 
 class EarTests(unittest.TestCase):

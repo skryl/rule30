@@ -1,8 +1,8 @@
 import unittest
 
-from recurrent_program import CLOCK, CODE
-from two_feedback_compile import compact, fast
-from two_feedback_full import _build, _tape
+from research.general.recurrent_program.recurrent_program import CLOCK, CODE
+from research.two_feedback.overview.two_feedback_compile import compact, fast
+from research.two_feedback.full.two_feedback_full import _build, _tape
 
 
 class FeedbackCompileTest(unittest.TestCase):

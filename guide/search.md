@@ -6,23 +6,23 @@ Begin with the [build instructions](build.md). Run the commands from the root of
 
 ## Whole-tape search
 
-[The pass runner](../pass_search.py) tests whether one lookup table can read
+[The pass runner](../research/general/pass_search/pass_search.py) tests whether one lookup table can read
 every padded output slot and end marker on silent passes of the three-rule
 pilot. It uses exact light cones from tick zero. It infers the table and
 rejects a candidate when a single block must mean two different things.
 A surviving table would still need phase and detector checks. See the
-[proof plan](../PROOF_PLAN.md#what-the-first-search-rules-out) for the theorem,
+[proof plan](../research/project/proof_plan/README.md#what-the-first-search-rules-out) for the theorem,
 the scope of the sweep and the next experiment.
 
 ```sh
 make pass_fast
-python3 pass_search.py --width 2 --header 3 --left 4 --right 4 --tau 4
-python3 pass_search.py --sweep --max-width 6 --threads 4
-python3 pass_search.py --sweep --max-width 5 --context 2 --threads 4
-python3 pass_search.py --smt --width 4 --tau 8 --bound 2 --passes 1 --timeout 30000
+python3 -m research pass_search --width 2 --header 3 --left 4 --right 4 --tau 4
+python3 -m research pass_search --sweep --max-width 6 --threads 4
+python3 -m research pass_search --sweep --max-width 5 --context 2 --threads 4
+python3 -m research pass_search --smt --width 4 --tau 8 --bound 2 --passes 1 --timeout 30000
 ```
 
-The head and pass runners share the [SIMD kernels](../simd.hpp). Use
+The head and pass runners share the [SIMD kernels](../native/simd.hpp). Use
 `--backend scalar`, `--backend avx2` or `--backend avx512` to select one.
 The first command after the build finds eight assignments after the two
 one-bit inputs and none after `00`. The SMT command permits arbitrary shared
@@ -39,22 +39,22 @@ second pass. These counts include repeated representations of periods.
 
 ```sh
 make silence
-python3 silence.py --threads 4
+python3 -m research silence --threads 4
 ```
 
 The [alarm sweep](../results/silence.jsonl) uses eight inputs for which Lean
 proves the pilot never reaches its mark. Together, these inputs produce
 all 32 five-cell header patterns by tick 384 for every layout in the
-[specified family](../PROOF_PLAN.md#test-the-alarm-independently) with
+[specified family](../research/project/proof_plan/README.md#test-the-alarm-independently) with
 nonalternating left periods. This excludes any fixed alarm on those
 five cells, independently of the pass clock and decoder. The finite
-sweep is computational evidence. The [stronger Lean theorem](../PROOF_PLAN.md#rule-out-the-five-cell-header-in-lean)
+sweep is computational evidence. The [stronger Lean theorem](../research/project/proof_plan/README.md#rule-out-the-five-cell-header-in-lean)
 uses two longer inputs to remove all constraints on the trailer and the
 right period. It does not read the sweep data.
 
 ## Arbitrary shared exteriors
 
-The [boundary search](../boundary_search.py) tests all possible shared
+The [boundary search](../research/general/boundary_search/boundary_search.py) tests all possible shared
 exterior bits in the cones of the six one- and two-symbol inputs. The
 [results](../results/boundary.jsonl) settle both previously timed-out Z3
 queries computationally. No three-bit lookup table or four-bit exact code
@@ -64,18 +64,18 @@ the longer input `000` and on the second pass of `0`.
 
 ```sh
 make exterior
-python3 boundary_search.py --threads 4
+python3 -m research boundary_search --threads 4
 make replay  # optional independent cone search, requires AVX-512F
 ```
 
-[The algorithm](../PROOF_PLAN.md#compress-the-right-exterior) packs a temporal
+[The algorithm](../research/project/proof_plan/README.md#compress-the-right-exterior) packs a temporal
 trace into one integer. The separate AVX-512 check packs independent
 left exteriors into lanes and evolves complete spatial cones. Neither
 command needs an SMT solver.
 
 ## Bounded head search
 
-The native runner and [Z3 model](../search.py) seek a common **spatial block
+The native runner and [Z3 model](../research/general/search/search.py) seek a common **spatial block
 code** for every input through a length bound. This differs from the
 temporal compiler above. A candidate has three distinct width-w words
 for 0, 1 and the end marker. Concatenate the input blocks and end marker
@@ -90,11 +90,11 @@ horizon. Only the head and halt event are constrained. An exact light
 cone supplies every predecessor, with no finite-ring artifacts.
 
 ```sh
-python search.py --rules '11,' --width 6 --period 6 --stride 10 --detector 4
-python experiments.py smt
+python -m research search --rules '11,' --width 6 --period 6 --stride 10 --detector 4
+python -m research experiments smt
 make bench
-python experiments.py sweep > results/sweep.jsonl
-python experiments.py refine > results/refine.jsonl
+python -m research experiments sweep > results/sweep.jsonl
+python -m research experiments refine > results/refine.jsonl
 ```
 
 The comma in `'11,'` means the two appendants are `11` and the empty word.

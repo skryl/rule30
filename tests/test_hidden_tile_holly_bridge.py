@@ -4,10 +4,10 @@ from itertools import product
 import unittest
 import os
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_bridge import ENCODE, board, commands, replay, seed, source
-from hidden_tile_holly_six import TAPES
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_bridge.hidden_tile_holly_bridge import ENCODE, board, commands, replay, seed, source
+from research.hidden_tile.holly_six.hidden_tile_holly_six import TAPES
+from research.general.orbits.orbits import EXE
 
 
 class Source(unittest.TestCase):

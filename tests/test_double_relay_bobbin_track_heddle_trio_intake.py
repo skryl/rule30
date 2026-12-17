@@ -1,6 +1,6 @@
 import unittest
 
-from double_relay_bobbin_track_heddle_trio_intake import replay
+from research.double_relay_bobbin_track.heddle_trio_intake.double_relay_bobbin_track_heddle_trio_intake import replay
 
 
 class TestIntake(unittest.TestCase):

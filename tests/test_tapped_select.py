@@ -1,6 +1,6 @@
 import unittest
 
-from tapped_select import execute
+from research.general.tapped_mux.tapped_select import execute
 
 
 class TestSelect(unittest.TestCase):
@@ -17,7 +17,7 @@ class TestSelect(unittest.TestCase):
                     self.assertEqual(value, after[j-1] ^ (c.left if j == 1 else c.right))
 
     def test_chain(self):
-        from tapped_chain import chain
+        from research.general.tapped_mux.tapped_chain import chain
         self.assertEqual(list(chain(3)), [
             (46464, 47616, 0, 0, 2, 0),
             (47616, 52224, 2, 0, 4, 1),

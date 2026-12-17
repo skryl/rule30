@@ -1,11 +1,11 @@
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_apex_beat import baseline
-from tag_relay_apex_bridge_fault import CHANGES, L, WINDOW, check, collision, counter
-from tag_relay_apex_loss_detect import missed
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.beat.tag_relay_apex_beat import baseline
+from research.tag_relay_apex.bridge_fault.tag_relay_apex_bridge_fault import CHANGES, L, WINDOW, check, collision, counter
+from research.tag_relay_apex.loss_detect.tag_relay_apex_loss_detect import missed
 
 
 class BridgeFaultTests(unittest.TestCase):

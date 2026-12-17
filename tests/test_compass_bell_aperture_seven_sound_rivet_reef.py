@@ -1,6 +1,6 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_rivet_reef import Contact, board, panel, replay
+from research.compass_bell_seven_sound.rivet_reef.compass_bell_aperture_seven_sound_rivet_reef import Contact, board, panel, replay
 
 
 class Reef(unittest.TestCase):

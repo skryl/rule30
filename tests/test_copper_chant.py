@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_chant import age, command, relay, source, strobe, tape
+from research.copper.chant.copper_chant import age, command, relay, source, strobe, tape
 
 
 class TestChant(TestCase):

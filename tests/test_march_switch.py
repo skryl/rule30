@@ -1,6 +1,6 @@
 import unittest
 
-from march_switch import install, replay
+from research.march.switch.march_switch import install, replay
 
 
 class SwitchTests(unittest.TestCase):

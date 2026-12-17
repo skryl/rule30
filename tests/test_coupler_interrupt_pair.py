@@ -4,11 +4,11 @@ from contextlib import redirect_stdout
 from itertools import product
 from pathlib import Path
 
-from canal_climb_relay import prepare
-from coupler_interrupt_pair import emit, replay
-from forward_loom_braid_relay import TABLE
-from orbits import first, sample
-from rule30 import Row
+from research.canal.climb_relay.canal_climb_relay import prepare
+from research.coupler.interrupt_pair.coupler_interrupt_pair import emit, replay
+from research.forward_loom_braid.relay.forward_loom_braid_relay import TABLE
+from research.general.orbits.orbits import first, sample
+from research.general.rule30.rule30 import Row
 
 
 class TestInterruptCommand(unittest.TestCase):

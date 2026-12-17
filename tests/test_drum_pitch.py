@@ -1,6 +1,6 @@
 import unittest
 
-from drum_pitch import install, replay
+from research.drum.pitch.drum_pitch import install, replay
 
 
 class DrumPitchTests(unittest.TestCase):

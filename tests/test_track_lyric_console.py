@@ -2,9 +2,9 @@ from itertools import product
 from random import Random
 import unittest
 
-from rule30 import Program
-from track_lyric_console import Line, replay
-from track_lyric_echo import echoes, listen
+from research.general.rule30.rule30 import Program
+from research.track_lyric.console.track_lyric_console import Line, replay
+from research.track_lyric.echo.track_lyric_echo import echoes, listen
 
 
 class Console(unittest.TestCase):

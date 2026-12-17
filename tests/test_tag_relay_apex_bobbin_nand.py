@@ -3,9 +3,9 @@ import re
 import unittest
 from pathlib import Path
 
-from branch import INVERSE_EXE
-from forward_loom_bobbin_fifo import raw
-from tag_relay_apex_bobbin_nand import (CONTENTS, PAIRS, PERIOD, START, board, certificate,
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import raw
+from research.tag_relay_apex.bobbin_nand.tag_relay_apex_bobbin_nand import (CONTENTS, PAIRS, PERIOD, START, board, certificate,
                                        dictionary, marker, packet, replay, time)
 
 LEAN = Path(__file__).resolve().parents[1] / "Rule30"

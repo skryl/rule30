@@ -1,6 +1,6 @@
 import unittest
 
-from counter_program import Stage, encode, replay
+from research.general.control.counter_program import Stage, encode, replay
 
 
 class TestCounterProgram(unittest.TestCase):

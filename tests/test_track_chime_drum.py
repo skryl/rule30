@@ -5,9 +5,9 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from compass_queue import body
-from track_chime_cone import compile_runner
-from track_chime_drum import Device, replay
+from research.compass_queue.overview.compass_queue import body
+from research.track_chime.cone.track_chime_cone import compile_runner
+from research.track_chime.drum.track_chime_drum import Device, replay
 
 
 class DrumTest(unittest.TestCase):

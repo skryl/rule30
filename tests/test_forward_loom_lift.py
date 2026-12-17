@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from forward_loom_books import limit, total
-from forward_loom_lift import decode, lift, plan, raw
-from forward_loom_phase import GAP, boundary
-from sparse_tag import D, E, PROGRAM, U, source
+from research.compass_queue.overview.compass_queue import launch
+from research.forward_loom.books.forward_loom_books import limit, total
+from research.forward_loom.lift.forward_loom_lift import decode, lift, plan, raw
+from research.forward_loom.phase.forward_loom_phase import GAP, boundary
+from research.general.sparse_tag.sparse_tag import D, E, PROGRAM, U, source
 
 TOKENS = {"U": U, "D": D, "E": E}
 

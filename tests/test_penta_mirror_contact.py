@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_mirror_contact import contact, possibilities
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta.mirror.penta_mirror_contact import contact, possibilities
 
 
 class ContactTest(unittest.TestCase):

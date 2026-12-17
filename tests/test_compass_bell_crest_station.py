@@ -1,10 +1,10 @@
 """Independent finite replays for the stationary Crest example."""
 import unittest
 
-import compass_bell_crest_station as station
-from orbits import sample
-from rule30 import words
-from watch_head_pilot import BASE
+from research.compass_bell.crest_station import compass_bell_crest_station as station
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import words
+from research.watch_head.pilot.watch_head_pilot import BASE
 
 
 class StationTest(unittest.TestCase):

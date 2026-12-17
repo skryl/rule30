@@ -1,10 +1,10 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, cone, sample
-from watch_head_sentry import (
+from research.general.orbits.orbits import EXE, cone, sample
+from research.watch_head.sentry.watch_head_sentry import (
     CORE, PANEL, PIN, SPACER, VALID, WRITE, Record, active, board, cycle, frontier, replay,
 )
-from watch_head_siren import LEFT
+from research.watch_head.siren.watch_head_siren import LEFT
 
 
 class Sentry(TestCase):

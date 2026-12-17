@@ -1,8 +1,8 @@
 """Finite checks of repeated sender windows and phase arithmetic."""
 from unittest import TestCase, skipUnless
 
-from coupler import install
-from orbits import EXE, sample
+from research.coupler.overview.coupler import install
+from research.general.orbits.orbits import EXE, sample
 
 
 class TestCopperSeries(TestCase):

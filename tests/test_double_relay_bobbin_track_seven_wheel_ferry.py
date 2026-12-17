@@ -1,11 +1,11 @@
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_track_latch_duo_east import windows
-from double_relay_bobbin_track_post import CASES
-from double_relay_bobbin_track_seven_wheel import SLOT
-from double_relay_bobbin_track_seven_wheel_ferry import command, plan, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay_bobbin_track.latch_duo_east.double_relay_bobbin_track_latch_duo_east import windows
+from research.double_relay_bobbin_track.post.double_relay_bobbin_track_post import CASES
+from research.double_relay_bobbin_track.seven_wheel.double_relay_bobbin_track_seven_wheel import SLOT
+from research.double_relay_bobbin_track.seven_wheel_ferry.double_relay_bobbin_track_seven_wheel_ferry import command, plan, replay
+from research.general.orbits.orbits import EXE
 
 
 class FerryTests(unittest.TestCase):

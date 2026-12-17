@@ -1,7 +1,7 @@
 import unittest
 
-from compass_queue_flare_anchor import install, replay
-from orbits import sample
+from research.compass_queue.flare_anchor.compass_queue_flare_anchor import install, replay
+from research.general.orbits.orbits import sample
 
 
 class AnchorTests(unittest.TestCase):

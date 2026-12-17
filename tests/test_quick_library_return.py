@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import quick_library_return as carrier
+from research.quick_library.study_return import quick_library_return as carrier
 
 
 class AddressReturn(unittest.TestCase):

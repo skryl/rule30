@@ -1,10 +1,10 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_meet import (
+from research.compass_bell_seven_sound.meet.compass_bell_aperture_seven_sound_meet import (
     east_field, east_width, invert, patch, replay, west_width,
 )
-from rule30 import Program
-from watch_head_canal import COLUMNS, PACKET
+from research.general.rule30.rule30 import Program
+from research.watch_head_canal.overview.watch_head_canal import COLUMNS, PACKET
 
 
 PROGRAM = Program(("10", "10", "", "10"))

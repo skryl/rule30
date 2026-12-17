@@ -19,7 +19,7 @@ export function latchPanel(){
     <details><summary>How can a listener start late?</summary>
       <p>In the compiled latch, a halt brings the queue back to <code>10000000</code> in phase zero every 40 commands. The timing listener remembers only the last 20 flags and the current gap modulo 7. Starting anywhere in that terminal cycle, it needs at most 61 pulses, including the first one. Silence over 61 pulses on a general input proves nothing about a later halt.</p>
       <p>This small example uses payload <code>010</code>. The browser reconstructs the exact pulse schedule using the sampled heads. The displayed 17-tick tile grid above is a separate encoding. Its regular reads carry no such timing information. Generating a reliable signal at a fixed site without this schedule is still open.</p>
-      <div class="bb-links"><a class="source" href="https://github.com/skryl/rule30/blob/main/DOUBLE_RELAY_BOBBIN_TRACK_LATCH.md">Timing theorem →</a>
+      <div class="bb-links"><a class="source" href="https://github.com/skryl/rule30/blob/main/research/double_relay_bobbin_track/latch/README.md">Timing theorem →</a>
         <a class="source" href="#proof?lab=alarm">Compare physical alarms →</a></div>
     </details>
   </section>`;

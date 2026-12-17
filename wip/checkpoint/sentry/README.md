@@ -1,6 +1,6 @@
 # Sentry receiver checkpoint
 
-The integrated proof and replay are in [WATCH_HEAD_SENTRY.md](../../../WATCH_HEAD_SENTRY.md).
+The integrated proof and replay are in [WATCH_HEAD_SENTRY.md](../../../research/watch_head/sentry/README.md).
 The one-rule program copies a one and drops a zero. For the two one-symbol
 inputs the fixed 01 at sites 0 and 1 first appears at tick 25,310 on one and
 never appears on zero. The generated symbol at tick 3,136 controls the

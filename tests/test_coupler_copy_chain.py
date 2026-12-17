@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_copy_chain import conflicts, roads
+from research.coupler.copy_chain.coupler_copy_chain import conflicts, roads
 
 
 class TestCopyChain(unittest.TestCase):

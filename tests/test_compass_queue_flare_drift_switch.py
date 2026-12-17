@@ -1,7 +1,7 @@
 import unittest
 
-from compass_queue_flare_drift_scan import replay as scan
-from compass_queue_flare_drift_switch import MODES, install, replay, spot
+from research.compass_queue.flare_drift_scan.compass_queue_flare_drift_scan import replay as scan
+from research.compass_queue.flare_drift_switch.compass_queue_flare_drift_switch import MODES, install, replay, spot
 
 
 class DriftSwitchTests(unittest.TestCase):

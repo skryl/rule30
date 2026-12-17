@@ -1,11 +1,11 @@
 import unittest
 
-import double_relay_bobbin_script_deck as deck
-from double_relay_bobbin_track_layout import Row
-import double_relay_bobbin_track_latch_layout as ll
-from double_relay_bobbin_track_latch import latch
-from double_relay_bobbin_track_symbolic import Word, chunks
-from track_clock import accepted, detect
+from research.double_relay.bobbin_script_deck import double_relay_bobbin_script_deck as deck
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_layout import Row
+from research.double_relay_bobbin_track.latch import double_relay_bobbin_track_latch_layout as ll
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import latch
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_symbolic import Word, chunks
+from research.track.clock.track_clock import accepted, detect
 
 
 class LatchLayoutTests(unittest.TestCase):

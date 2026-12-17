@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from penta_trigger import direct, jobs, pack
+from research.penta.trigger.penta_trigger import direct, jobs, pack
 
 
 class TriggerTests(unittest.TestCase):

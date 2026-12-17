@@ -1,10 +1,10 @@
 from unittest import TestCase
 
-from two_ray import State
-from two_six_log import LimitError, Stream, bits
-from two_six_valve import Resume, install, snapshot
-from two_six_valve_alu import after
-from two_six_valve_relay import compact, contact, run, table
+from research.two_ray.overview.two_ray import State
+from research.two_six.log.two_six_log import LimitError, Stream, bits
+from research.two_six.valve.two_six_valve import Resume, install, snapshot
+from research.two_six.valve_alu.two_six_valve_alu import after
+from research.two_six.valve_relay.two_six_valve_relay import compact, contact, run, table
 
 
 class SixValveRelayTest(TestCase):

@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from two_expand_signal import window
-from two_expand_signal_halt import BELL, SWITCH, Instruction, State, commands, intervention, raw, read, replay
+from research.two.expand_signal.two_expand_signal import window
+from research.two.expand_signal_halt.two_expand_signal_halt import BELL, SWITCH, Instruction, State, commands, intervention, raw, read, replay
 
 
 class TwoWindows(unittest.TestCase):

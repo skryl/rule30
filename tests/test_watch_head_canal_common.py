@@ -1,8 +1,8 @@
 from pathlib import Path
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, sample
-from watch_head_canal_common import COPY, MAIN, install, paths, replay, request
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head_canal.common.watch_head_canal_common import COPY, MAIN, install, paths, replay, request
 
 
 class Common(TestCase):

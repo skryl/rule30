@@ -6,15 +6,15 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-import collision_dot
-import coupled
-import recurrent_flow
-import routed_tape
-import tapped
-import trit_latch
-import two_banks
-import routed_writes
-import selective
+from research.collision.dot import collision_dot
+from research.general.coupled import coupled
+from research.general.recurrent import recurrent_flow
+from research.general.routed_tape import routed_tape
+from research.general.tapped import tapped
+from research.general.trit_latch import trit_latch
+from research.two.banks import two_banks
+from research.general.routed_writes import routed_writes
+from research.general.selective import selective
 
 controls = [sum(((col >> op) & 1) << i for i, col in enumerate(coupled.COLUMNS))
             for op in range(4096)]

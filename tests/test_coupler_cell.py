@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from coupler_cell import BOARD, SHORT, board, replay
-from orbits import sample
+from research.coupler.cell.coupler_cell import BOARD, SHORT, board, replay
+from research.general.orbits.orbits import sample
 
 
 class CellTests(unittest.TestCase):

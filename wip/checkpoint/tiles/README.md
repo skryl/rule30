@@ -1,6 +1,6 @@
 # Research checkpoint on periodic relay tiles
 
-The last completed proof is [Perch](../../../COMPASS_PERCH.md). It
+The last completed proof is [Perch](../../../research/compass/perch/README.md). It
 establishes two short words at the selected Queue tap on genuine
 visits and proves false positives at arbitrarily late candidate
 strobes. The drafts here seek a way to qualify an alarm intrinsically.
@@ -53,7 +53,7 @@ awk '{print $4}' rings.out | ./liftsearch
   Use `./mini 26 34 0x1ca53f4` or `./loss 26 34 0x1ca53f4` after
   compilation. The Python versions can be expensive.
 * `sentry_columns.cpp` and `st.py` test period-20 continuations of
-  [Sentry](../../../WATCH_HEAD_SENTRY.md). The longest column path
+  [Sentry](../../../research/watch_head/sentry/README.md). The longest column path
   recorded by the C++ search reached depth 439. This does not bound
   silent trajectories with growing temporal periods.
 * `orbit.cpp`, `linear.py` and `bcg.py` are separate small-block

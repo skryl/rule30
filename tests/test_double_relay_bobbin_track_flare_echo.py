@@ -3,11 +3,11 @@ from itertools import product
 import random
 import unittest
 
-from double_relay_bobbin_track_flare_echo import (
+from research.double_relay_bobbin_track.flare_echo.double_relay_bobbin_track_flare_echo import (
     LEGAL, alarm, bell, bobbin, certify, intercept, reel, replay,
 )
-from flare_first import bit, packed
-from rule30 import Row
+from research.flare.first.flare_first import bit, packed
+from research.general.rule30.rule30 import Row
 
 
 class Echo(unittest.TestCase):
@@ -46,7 +46,7 @@ class Echo(unittest.TestCase):
             intercept(2, True, edit=4)
 
     def test_reel(self):
-        from compass_queue_flare_reel_full import due
+        from research.compass_queue.flare_reel_full.compass_queue_flare_reel_full import due
         for n in range(3):
             for w in map("".join, product("01", repeat=n)):
                 active = n % 2 or "1" not in w[1::2]
@@ -61,7 +61,7 @@ class Echo(unittest.TestCase):
                 self.assertGreaterEqual(r.checked, 11)
 
     def test_direct_and_modified_bell(self):
-        from quick_library_steer_switch_bell import period, place
+        from research.quick_library.steer_switch_bell.quick_library_steer_switch_bell import period, place
         t = period(2)
         for word in ("00", "01", "10", "11"):
             expected = t + 2*place(t)-2 if "1" in word else None

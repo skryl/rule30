@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from canal_climb_relay import prepare, replay
-from forward_loom_braid_relay import TABLE
+from research.canal.climb_relay.canal_climb_relay import prepare, replay
+from research.forward_loom_braid.relay.forward_loom_braid_relay import TABLE
 
 
 class TestRelay(unittest.TestCase):

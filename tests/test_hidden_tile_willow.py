@@ -2,11 +2,11 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_balance import PIN
-from hidden_tile_willow import BOTH, Job, center, date, install, replay, wait_for
-from orbits import EXE
-from watch_head_fork import PRELOAD
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.willow.hidden_tile_willow import BOTH, Job, center, date, install, replay, wait_for
+from research.general.orbits.orbits import EXE
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class Parameters(unittest.TestCase):

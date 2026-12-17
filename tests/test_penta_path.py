@@ -3,10 +3,10 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from compass_queue import body
-from penta_path import dry, logged, site, verify
-from penta_visits import compile_runner, gather
-from rule30 import Program
+from research.compass_queue.overview.compass_queue import body
+from research.penta.path.penta_path import dry, logged, site, verify
+from research.penta.visits.penta_visits import compile_runner, gather
+from research.general.rule30.rule30 import Program
 
 
 class PathTest(unittest.TestCase):

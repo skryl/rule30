@@ -2,9 +2,9 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from compass_queue import encode, header
-from compass_queue_echo import Echo, Head, read_only, replay
-from rule30 import Program
+from research.compass_queue.overview.compass_queue import encode, header
+from research.compass_queue.echo.compass_queue_echo import Echo, Head, read_only, replay
+from research.general.rule30.rule30 import Program
 
 
 class TestCompassQueueEcho(TestCase):
@@ -34,7 +34,7 @@ class TestCompassQueueEcho(TestCase):
                              Head(512+256*m))
 
     def test_rule_and_slot(self):
-        with patch("compass_tally.Board.distance", side_effect=AssertionError("tap lookup")):
+        with patch("research.compass.tally.compass_tally.Board.distance", side_effect=AssertionError("tap lookup")):
             _, events = replay(Program(("1", "0")), "1", 3)
         self.assertEqual([e.reading.bit for e in events], ["1", "1", "0"])
         self.assertEqual([e.phase for e in events], [0, 1, 0])

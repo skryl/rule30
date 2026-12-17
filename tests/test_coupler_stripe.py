@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_stripe import WORDS, launch, previous, replay
+from research.coupler.stripe.coupler_stripe import WORDS, launch, previous, replay
 
 
 class RetreatTests(unittest.TestCase):

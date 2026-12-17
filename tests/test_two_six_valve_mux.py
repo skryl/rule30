@@ -1,13 +1,13 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State
-from two_ray_columns import Orbit
-from two_six_log import LimitError
-from two_six_valve_alu import after
-from two_six_valve_loader import boot as direct, compile_row
-from two_six_valve_mux import Panel, Tracker, boot, header, listen, matches, skew
-from two_six_valve_pipe import columns, snapshot
+from research.two_ray.overview.two_ray import State
+from research.two_ray.overview.two_ray_columns import Orbit
+from research.two_six.log.two_six_log import LimitError
+from research.two_six.valve_alu.two_six_valve_alu import after
+from research.two_six.valve_loader.two_six_valve_loader import boot as direct, compile_row
+from research.two_six.valve_mux.two_six_valve_mux import Panel, Tracker, boot, header, listen, matches, skew
+from research.two_six.valve_pipe.two_six_valve_pipe import columns, snapshot
 
 
 class SixValveMuxTest(TestCase):
@@ -100,9 +100,9 @@ class SixValveMuxTest(TestCase):
             row = compile_row((op,), State(0, 0, 0))
             baseline, old = direct(row, 22)
             with patch.object(Orbit, "column", side_effect=AssertionError), \
-                    patch("two_six_valve_loader.initial", side_effect=AssertionError), \
-                    patch("two_six_valve_pipe.listen", side_effect=AssertionError), \
-                    patch("two_six_valve_scout.listen", side_effect=AssertionError):
+                    patch("research.two_six.valve_loader.two_six_valve_loader.initial", side_effect=AssertionError), \
+                    patch("research.two_six.valve_pipe.two_six_valve_pipe.listen", side_effect=AssertionError), \
+                    patch("research.two_six.valve_scout.two_six_valve_scout.listen", side_effect=AssertionError):
                 track, u = boot(row, 22)
                 self.assertEqual(track.prepared, ready)
                 self.assertLess(track.prepared, track.now)

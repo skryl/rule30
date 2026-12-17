@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import compass_bell_aperture_seven_sound_current as current
+from research.compass_bell_seven_sound.current import compass_bell_aperture_seven_sound_current as current
 
 
 class CurrentTests(unittest.TestCase):

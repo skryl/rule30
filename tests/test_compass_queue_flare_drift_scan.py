@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_drift_scan import install, replay, state, tape
+from research.compass_queue.flare_drift_scan.compass_queue_flare_drift_scan import install, replay, state, tape
 
 
 class DriftScanTests(unittest.TestCase):

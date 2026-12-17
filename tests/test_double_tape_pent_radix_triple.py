@@ -2,13 +2,13 @@ import os
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from double_tape_pent_radix_triple import (
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.radix_triple.double_tape_pent_radix_triple import (
     ISSUE, KEY, PINS, POP, TAG, Op, contact, controls, replay, tag,
 )
-from hidden_tile_holly_home import PERIOD
-from hidden_tile_holly_six import ANCHOR, SENSOR, VERTICAL, positions
-from orbits import EXE, sample
+from research.hidden_tile.holly_home.hidden_tile_holly_home import PERIOD
+from research.hidden_tile.holly_six.hidden_tile_holly_six import ANCHOR, SENSOR, VERTICAL, positions
+from research.general.orbits.orbits import EXE, sample
 
 
 full = unittest.skipUnless(os.getenv("RADIX_TRIPLE_FULL") == "1", "set RADIX_TRIPLE_FULL=1")

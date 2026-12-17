@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from coupler_archive import replay, search, signature
+from research.coupler.archive.coupler_archive import replay, search, signature
 
 
 class ArchiveTests(unittest.TestCase):

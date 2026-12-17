@@ -1,10 +1,10 @@
 """Physical cutoff, early misses and diagnostic necessity of one cell."""
 from unittest import TestCase
 
-import compass_queue_flare_relay as relay
-from compass_queue_flare import bit
-from forward_loom_valve import collision, delay, encode, pad, replay, west
-from orbits import sample
+from research.compass_queue.flare_relay import compass_queue_flare_relay as relay
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.forward_loom.valve.forward_loom_valve import collision, delay, encode, pad, replay, west
+from research.general.orbits.orbits import sample
 
 
 class TestForwardLoomValve(TestCase):

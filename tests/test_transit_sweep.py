@@ -2,8 +2,8 @@ import re
 import unittest
 from itertools import product
 
-from transit_instruction import ROOT
-from transit_sweep import calibrated, gate, prefix, program, replay
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.sweep.transit_sweep import calibrated, gate, prefix, program, replay
 
 
 class SweepTest(unittest.TestCase):

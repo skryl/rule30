@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from forward_loom_bobbin_duet import Machine
-from forward_loom_bobbin_fifo import scan, send
-from forward_loom_bobbin_spool import step
-from forward_loom_bobbin_wind import Run, install, run
+from research.forward_loom_bobbin.duet.forward_loom_bobbin_duet import Machine
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import scan, send
+from research.forward_loom_bobbin.spool.forward_loom_bobbin_spool import step
+from research.forward_loom_bobbin.wind.forward_loom_bobbin_wind import Run, install, run
 
 
 class TestWind(TestCase):

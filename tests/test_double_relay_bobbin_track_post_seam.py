@@ -1,6 +1,6 @@
 import unittest
 
-import double_relay_bobbin_track_post_seam as seam
+from research.double_relay_bobbin_track.post_seam import double_relay_bobbin_track_post_seam as seam
 
 
 class SeamTests(unittest.TestCase):

@@ -7,10 +7,10 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-from cyclic_scan import HEADER, PACKETS, WORDS
-from cyclic_scan_canal import LEFT, layout, western
-from forward_loom_recall import prepare
-from watch_program import WALL
+from research.cyclic.scan.cyclic_scan import HEADER, PACKETS, WORDS
+from research.cyclic.scan_canal.cyclic_scan_canal import LEFT, layout, western
+from research.forward_loom.recall.forward_loom_recall import prepare
+from research.watch.program.watch_program import WALL
 
 
 def data():

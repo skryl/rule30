@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from nand_pair import PACKETS, replay
+from research.general.nand_pair.nand_pair import PACKETS, replay
 
 
 class PairTests(unittest.TestCase):

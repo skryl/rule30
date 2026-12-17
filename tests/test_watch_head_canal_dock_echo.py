@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
-from watch_head_canal_dock_echo import install, ordinary, tick, verify
+from research.watch_head_canal.dock_echo.watch_head_canal_dock_echo import install, ordinary, tick, verify
 
 
 class Echo(TestCase):

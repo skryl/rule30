@@ -1,9 +1,9 @@
 import unittest
 
-from double_relay_bobbin_track_quiet import age, read, verify, width
-from double_relay_bobbin_weave import encode, track
-from rule30 import words
-from track_beacon import distance, walk
+from research.double_relay_bobbin_track.quiet.double_relay_bobbin_track_quiet import age, read, verify, width
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode, track
+from research.general.rule30.rule30 import words
+from research.track.beacon.track_beacon import distance, walk
 
 
 class QuietTest(unittest.TestCase):

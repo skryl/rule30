@@ -1,6 +1,6 @@
 import unittest
 
-import watch_head_canal_unison_phase as phase
+from research.watch_head_canal.unison_phase import watch_head_canal_unison_phase as phase
 
 
 class PhaseTests(unittest.TestCase):

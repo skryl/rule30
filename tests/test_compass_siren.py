@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from compass_bell import Target
-from compass_siren import FLAG, alarm, blink, body, encode, launch, lower, target, trace
-from orbits import EXE
-from rule30 import Program, words
+from research.compass_bell.overview.compass_bell import Target
+from research.compass.siren.compass_siren import FLAG, alarm, blink, body, encode, launch, lower, target, trace
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program, words
 
 
 class TestSiren(TestCase):

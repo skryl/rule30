@@ -2,8 +2,8 @@ import itertools
 import os
 import unittest
 
-from collision_tree import BRANCH, EQUAL, halted, layout, leaves, parse, plan, replay
-from weighted import reference
+from research.collision.tree.collision_tree import BRANCH, EQUAL, halted, layout, leaves, parse, plan, replay
+from research.general.weighted.weighted import reference
 
 
 class TreeTest(unittest.TestCase):

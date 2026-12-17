@@ -3,7 +3,7 @@ import random
 import unittest
 from itertools import product
 
-from double_relay_bobbin_track_heddle import (
+from research.double_relay_bobbin_track.heddle.double_relay_bobbin_track_heddle import (
     CODES, LANE, answers, board, certify, install, replay,
 )
 

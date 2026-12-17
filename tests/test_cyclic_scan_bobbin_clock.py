@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-import cyclic_scan_bobbin_circuit as c
-import cyclic_scan_bobbin_clock as clock
-from forward_loom_bobbin_fifo import scan
+from research.cyclic.scan_bobbin_circuit import cyclic_scan_bobbin_circuit as c
+from research.cyclic.scan_bobbin_clock import cyclic_scan_bobbin_clock as clock
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import scan
 
 
 class ClockTests(unittest.TestCase):

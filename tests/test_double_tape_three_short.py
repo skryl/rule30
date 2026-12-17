@@ -4,11 +4,11 @@ from itertools import product
 from pathlib import Path
 import unittest
 
-from double_tape_three import NEXT
-import double_tape_three_short as m
-from double_tape_three_pair import clear, scan
-from two_affine import CHOICE, SHAPES, synthesize
-from watch_head_fork import PRELOAD
+from research.double_tape.three.double_tape_three import NEXT
+from research.double_tape.three_short import double_tape_three_short as m
+from research.double_tape.three_pair.double_tape_three_pair import clear, scan
+from research.two.affine.two_affine import CHOICE, SHAPES, synthesize
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class ShortTest(unittest.TestCase):

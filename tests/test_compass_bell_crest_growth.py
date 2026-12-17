@@ -1,8 +1,8 @@
 """Direct checks of the expansion and the unbounded silent queue."""
 import unittest
 
-import compass_bell_crest_growth as g
-from rule30 import words
+from research.compass_bell.crest_growth import compass_bell_crest_growth as g
+from research.general.rule30.rule30 import words
 
 
 class GrowthTest(unittest.TestCase):

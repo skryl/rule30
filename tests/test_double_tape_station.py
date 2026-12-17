@@ -2,10 +2,10 @@
 from itertools import product
 import unittest
 
-from double_tape_station import (
+from research.double_tape.station.double_tape_station import (
     ALARM, CYCLE, STEP, TEST, Gate, clock, depth, guarded, joint, observe, seed, tap,
 )
-from orbits import cone, sample
+from research.general.orbits.orbits import cone, sample
 
 
 class Station(unittest.TestCase):

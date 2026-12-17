@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from forward_loom_bobbin_circuit import (
+from research.forward_loom_bobbin.circuit.forward_loom_bobbin_circuit import (
     INPUTS, NAND, P, XOR, Y, act, choices, circuit, load, phase_path, replay,
     section, send, synthesize,
 )

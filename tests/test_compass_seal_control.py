@@ -1,11 +1,11 @@
 from unittest import TestCase
 
-from compass_bell import Target
-from compass_seal import measure, replay, serial
-from compass_seal_control import STRIPE, at, control
-from orbits import sample
-from rule30 import Program
-from watch_head_pilot import seed
+from research.compass_bell.overview.compass_bell import Target
+from research.compass.seal.compass_seal import measure, replay, serial
+from research.compass.seal_control.compass_seal_control import STRIPE, at, control
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Program
+from research.watch_head.pilot.watch_head_pilot import seed
 
 
 class SealControlTest(TestCase):

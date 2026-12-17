@@ -2,9 +2,9 @@ import os
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_vote import OPS, apply, initial, replay, tables
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_vote.hidden_tile_holly_vote import OPS, apply, initial, replay, tables
+from research.general.orbits.orbits import EXE
 
 
 class VoteTests(unittest.TestCase):

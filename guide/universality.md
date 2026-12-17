@@ -28,7 +28,7 @@ input to that table. On the padded seeds every 14-bit spatial and 15-tick tempor
 [recurs](../Rule30/TrackSnapshotCookAll.lean#L50) even on infinite
 loops. A [uniformly bounded right-edge window](../Rule30/TrackSnapshotLimitTable.lean#L156)
 cannot give the same universal reduction even with the width available.
-The [proof plan](../PROOF_PLAN.md) describes the more local targets.
+The [proof plan](../research/project/proof_plan/README.md) describes the more local targets.
 
 ## See the difference
 
@@ -38,32 +38,32 @@ a different part of the problem.
 
 | What to try | What it establishes |
 | --- | --- |
-| [Deliver a runtime write](https://rule30.computer/#circuits?demo=growth&mode=qflag&t=170) | The [generated 0110](../WATCH_HEAD_CANAL_CHIME.md) reaches a stationary clock. Try all 16 values at four real data cells. Turning off a rule bit makes the identical four readings insufficient. |
-| [Catch a generated one](https://rule30.computer/#circuits?demo=growth&mode=qneedle&t=118) | [Needle](../WATCH_HEAD_CANAL_NEEDLE.md) checks for a one in slot 1. All seven inputs through length two share the same 51-cell layout. A first visit can miss before a later generated head triggers the alarm. |
-| [Consume a generated zero](https://rule30.computer/#circuits?demo=growth&mode=qduo&t=66) | [Duo](../COMPASS_BELL_SEVEN_SOUND_DUO.md) reports exhaustion. The same site-0 detector works on four inputs to a different program. Both direct installations use literal switches without a command schedule. |
+| [Deliver a runtime write](https://rule30.computer/#circuits?demo=growth&mode=qflag&t=170) | The [generated 0110](../research/watch_head_canal/chime/README.md) reaches a stationary clock. Try all 16 values at four real data cells. Turning off a rule bit makes the identical four readings insufficient. |
+| [Catch a generated one](https://rule30.computer/#circuits?demo=growth&mode=qneedle&t=118) | [Needle](../research/watch_head_canal/needle/README.md) checks for a one in slot 1. All seven inputs through length two share the same 51-cell layout. A first visit can miss before a later generated head triggers the alarm. |
+| [Consume a generated zero](https://rule30.computer/#circuits?demo=growth&mode=qduo&t=66) | [Duo](../research/compass_bell_seven_sound/duo/README.md) reports exhaustion. The same site-0 detector works on four inputs to a different program. Both direct installations use literal switches without a command schedule. |
 | [Break at site 0](https://rule30.computer/#circuits?demo=growth&mode=qport&t=3431) | Switch to **Quiet forever** to restore one distant bit. Every cycle then ends in 001. The changed run ends a cycle in 000 for the first time at tick 3,431. |
-| [Choose 1,500 quiet trials](https://rule30.computer/#circuits?demo=growth&mode=qport&word=1500&t=19525) | The [period-13 proof](../COMPASS_BELL_SEVEN_SOUND_PORT.md) works for every finite delay. Here the initial row is prepared for the chosen time. A universal tag computation needs to supply its own signal. |
-| [Wait for exhaustion](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69592) | On `10` site 2 misses a beat. On `11` the queue writes forever and that column keeps time forever. [Four sites](../FORWARD_LOOM_QUARTET.md) also allow a late start. |
-| [Follow the third visit](https://rule30.computer/#circuits?demo=growth&mode=qbinary&t=157) | Slot 0 misses twice. A newly written 1 returns. On `0001` flipping either the write or the head cancels every future report. [Thirteen inputs](../QUICK_STOP_BINARY.md) are covered. |
-| [Trigger a live port](https://rule30.computer/#circuits?demo=growth&mode=qfree&word=LIVE%2F123&t=1353) | One diagnostic edit at a chosen trial causes a signal. This shows indefinite sensitivity to intervention. [An ordinary board](../QUICK_STOP_CHORD.md) gives a finite set of 67 choices at initialization. |
+| [Choose 1,500 quiet trials](https://rule30.computer/#circuits?demo=growth&mode=qport&word=1500&t=19525) | The [period-13 proof](../research/compass_bell_seven_sound/port/README.md) works for every finite delay. Here the initial row is prepared for the chosen time. A universal tag computation needs to supply its own signal. |
+| [Wait for exhaustion](https://rule30.computer/#circuits?demo=growth&mode=qpocket&t=69592) | On `10` site 2 misses a beat. On `11` the queue writes forever and that column keeps time forever. [Four sites](../research/forward_loom/quartet/README.md) also allow a late start. |
+| [Follow the third visit](https://rule30.computer/#circuits?demo=growth&mode=qbinary&t=157) | Slot 0 misses twice. A newly written 1 returns. On `0001` flipping either the write or the head cancels every future report. [Thirteen inputs](../research/quick_stop/binary/README.md) are covered. |
+| [Trigger a live port](https://rule30.computer/#circuits?demo=growth&mode=qfree&word=LIVE%2F123&t=1353) | One diagnostic edit at a chosen trial causes a signal. This shows indefinite sensitivity to intervention. [An ordinary board](../research/quick_stop/chord/README.md) gives a finite set of 67 choices at initialization. |
 
-[Two circulating bits](../HIDDEN_TILE_IVY_FIFO.md) give a different
+[Two circulating bits](../research/hidden_tile/ivy_fifo/README.md) give a different
 approach. A tag step updates the complete two-cell register once per
-turn. A [compressed unary queue](../HIDDEN_TILE_IVY_LITERAL.md)
+turn. A [compressed unary queue](../research/hidden_tile/ivy_literal/README.md)
 can grow with the program length, but the program phase supplies
 much of its state. A fixed program still needs unbounded independent
-storage on this route. The [general Queue](../COMPASS_QUEUE.md) already
+storage on this route. The [general Queue](../research/compass_queue/overview/README.md) already
 supports arbitrary binary tapes. Its challenge is letting only real
-commands trigger a physical alarm. [Chorus](../COMPASS_BELL_SEVEN_SOUND_CHORUS.md)
+commands trigger a physical alarm. [Chorus](../research/compass_bell_seven_sound/chorus/README.md)
 shows how a generated bit can drive a short oscillator and why a
 reader still has to pick out its launch.
 
 Each logical step consumes a head, and only a one appends the selected
-word. Command times vary. [Sync](../WATCH_HEAD_CANAL_SYNC.md) uses
+word. Command times vary. [Sync](../research/watch_head_canal/sync/README.md) uses
 a 26-tick sampling grid so commands always fall at the same phase
 of a 13-tick clock. The clock visits that phase between commands too.
 
-[An arbitrarily long suffix](../QUICK_STOP_SHELF.md) can sustain an
+[An arbitrarily long suffix](../research/quick_stop/shelf/README.md) can sustain an
 infinite computation while the output is already settled. Three
 initial misses in that layout protect the clock from any initial
 change beyond site 464. The challenge is to keep the detector
@@ -72,7 +72,7 @@ responsive to marks generated later in the same computation.
 The [external reader](https://rule30.computer/#circuits?demo=growth&mode=qreader&t=2305)
 uses a single counter. After reading one symbol, it has loaded
 196,608. It measures a width and counts down to a new reading.
-[One](../ONE_COUNTER.md) proves the general algorithm. Counter size
+[One](../research/general/one_counter/README.md) proves the general algorithm. Counter size
 and row width can both grow without limit. Removing the timing
 test can give [a false positive](https://rule30.computer/#circuits?demo=growth&mode=qalias&t=409600)
 on an input that cycles forever.
@@ -80,11 +80,11 @@ on an input that cycles forever.
 The [two-tick test](https://rule30.computer/#circuits?demo=growth&mode=qpanel&t=325)
 keeps one bit of history. It recognizes the first consecutive
 zeros at site 2. This is a physical alarm for every input of
-[one three-entry program](../COMPASS_QUEUE_FLARE_PANEL.md).
+[one three-entry program](../research/compass_queue/flare_panel/README.md).
 On [a different program](https://rule30.computer/#circuits?demo=growth&mode=qgrove&t=26923)
-the [same fixed test](../COMPASS_QUEUE_FLARE_COLUMN.md) works after
+the [same fixed test](../research/compass_queue/flare_column/README.md) works after
 arbitrarily many complete rewrites. Neither program is a universal
-source. [Glass](../FORWARD_LOOM_GLASS.md) covers arbitrary programs
+source. [Glass](../research/forward_loom/glass/README.md) covers arbitrary programs
 through any chosen finite number of commands. Its two cells move
 and require correctly timed readings. Combining the generality of
 the reader with the simplicity of the alarm is open.
@@ -111,17 +111,17 @@ nonregular input language with a fixed detector.
 
 ## A causal check on a live Queue
 
-[Queue priority](../WATCH_HEAD_CANAL_PRIORITY.md) tests the
+[Queue priority](../research/watch_head_canal/priority/README.md) tests the
 first and third positions of a three-bit input. Two independent
 sites are the only initial differences on the four allowed tapes.
 [Flip the third head](https://rule30.computer/#circuits?demo=growth&mode=qpriority&t=54)
 after it becomes visible. On 001 the later report disappears.
-On 101 the first head still wins. [A related layout](../WATCH_HEAD_CANAL_COMMON.md)
+On 101 the first head still wins. [A related layout](../research/watch_head_canal/common/README.md)
 lets the same edit exchange both outcomes at an identical command
 onset. The comparison uses a diagnostic copy. The ordinary alarm
 never needs an edit.
 
-[Cadence](../WATCH_HEAD_CANAL_CADENCE.md) shows why the time of
+[Cadence](../research/watch_head_canal/cadence/README.md) shows why the time of
 receipt alone can mislead. Start with three bits, three zeros and
 any number of copies of 0010000. Each copy writes another copy.
 After the original input, 011 needs seven extra commands to expose
@@ -134,22 +134,22 @@ cause that decision.
 [Change the marked phase](https://rule30.computer/#circuits?demo=growth&mode=qcopy&t=6578).
 Only a generated one can now mark. On 100, the signal leaves
 at tick 297. The write finishes at 6,146 and the read occurs
-at 6,578. The packet arrives at 55,509. [The proof](../WATCH_HEAD_CANAL_COPY.md)
+at 6,578. The packet arrives at 55,509. [The proof](../research/watch_head_canal/copy/README.md)
 shows an intervention anywhere from the write through the read
 reverses the tap and preserves the exact first alarm. The
 read is real and the alarm is correct. Their order alone cannot
 show causality.
 
-[Three independent input taps](../WATCH_HEAD_CANAL_TRIPLE.md)
-permit a nonempty intervening append. [Clock rigidity](../WATCH_HEAD_CANAL_AGE.md)
+[Three independent input taps](../research/watch_head_canal/triple/README.md)
+permit a nonempty intervening append. [Clock rigidity](../research/watch_head_canal/age/README.md)
 explains why synchronizing two generated commands is difficult.
 At a natural Queue launch, the elapsed strobe count in base eight
-reveals the past tape prefix. A [physical Relay](../FORWARD_LOOM_RELAY_PROBE.md)
+reveals the past tape prefix. A [physical Relay](../research/forward_loom/relay_probe/README.md)
 uses one selected generated symbol at different times on two tapes
 with a common control script. A fully general receiver must also
 handle an unknown number of such selections.
 
-[Direct](../WATCH_HEAD_CANAL_DIRECT.md) makes a generated bit
+[Direct](../research/watch_head_canal/direct/README.md) makes a generated bit
 necessary. In the program 1, 00, start on a single one. It appends
 one. At tick 98 that new bit reaches the marked command. Suppress
 just this cell and the first report at tick 3,378 disappears for
@@ -158,33 +158,33 @@ high at tick 98, it cannot trigger the detector. The two initial
 rows differ at just one site. The patch still prepares a single
 inspection time.
 
-[Duel](../FORWARD_LOOM_DUEL.md) connects a generated Queue tap to
+[Duel](../research/forward_loom/duel/README.md) connects a generated Queue tap to
 a comparison on a nonregular family. Two opposing lengths encode
 m and n. A mismatch reports upon comparison. On a tie a generated
 bit decides. The construction calculates the contact time from the
 structured input. Finding it autonomously is still open.
 
-[Queue Edge](../WATCH_HEAD_CANAL_EDGE.md) places the inspected
+[Queue Edge](../research/watch_head_canal/edge/README.md) places the inspected
 head inside the detector itself after arbitrarily many earlier
 commands with nonempty writes. Only one input cell changes.
 The shared installation still selects an inspection time.
 
 ## Distance, collision and closure
 
-On [Bell's period-fifteen background](../COMPASS_BELL_SEVEN_EDGE.md)
+On [Bell's period-fifteen background](../research/compass_bell/seven_edge/README.md)
 an untouched row blocks a request every seven ticks forever.
 [Lower a single cell](https://rule30.computer/#circuits?demo=growth&mode=bdot&t=1630)
 at site 77 + 15n. The first 01 appears at sites 0 and 1 at tick
-1,421 + 70n. The [single-site result](../COMPASS_BELL_SEVEN_DOT.md)
+1,421 + 70n. The [single-site result](../research/compass_bell/seven_dot/README.md)
 permits arbitrarily long waits using the input position.
 
 Two disturbances at sites 152 and 182 have a [later joint arrival](https://rule30.computer/#circuits?demo=growth&mode=bcollide&t=3549)
 than either disturbance alone. With a [prepared closure](https://rule30.computer/#circuits?demo=growth&mode=bcut&t=1912)
 at tick 1,912, the two single arrivals pass and the later joint
-arrival is excluded forever. This gives [XOR](../COMPASS_BELL_SEVEN_SOCKET.md)
+arrival is excluded forever. This gives [XOR](../research/compass_bell/seven_socket/README.md)
 for every distance using a length-dependent timing strip.
 
-[A generated pair](../COMPASS_BELL_SEVEN_FEEDBACK.md) goes a step
+[A generated pair](../research/compass_bell/seven_feedback/README.md) goes a step
 further. Two distant input bits set just two cells. For each extra
 period of distance add 70 ticks. At tick 5,901 plus that delay, site
 2 holds implication and site 17 holds equality. Choose any of the 16
@@ -194,33 +194,33 @@ Only three operand pairs occur in ordinary runs, giving eight distinct
 predicates of the original inputs. A separate intervention tests every
 entry in the gate. The receiver still reads at a time fixed by distance.
 
-[Adjacent Bell operands](../COMPASS_BELL_SEVEN_DUET.md)
+[Adjacent Bell operands](../research/compass_bell/seven_duet/README.md)
 preserve all four pairs, allowing all sixteen functions of the
 original two bits. The selector still has a prepared timing strip.
-The [two-defect comparison](../WATCH_HEAD_CANAL_COMPARE.md) drops
+The [two-defect comparison](../research/watch_head_canal/compare/README.md) drops
 that strip for three predicates on arbitrary natural numbers.
 The two input positions are independent. The receiver has no deadline.
 
-[Bell Loop](../COMPASS_BELL_SEVEN_LOOP.md) has ten linked operations
+[Bell Loop](../research/compass_bell/seven_loop/README.md) has ten linked operations
 during each transit of a 22-cell patch. A separate one-cell edit at
 any link reverses the next bit. The unprepared circuit eventually
 reports for all four input pairs. A related growing source,
-[Split](../COMPASS_BELL_CREST_SPLIT.md), has a real phase-15 head and
+[Split](../research/compass_bell/crest_split/README.md), has a real phase-15 head and
 a two-cell alarm. Its first implementation prepares a closing time.
 
-[Queue Late](../COMPASS_QUEUE_FLARE_LATE.md) proves a stationary
+[Queue Late](../research/compass_queue/flare_late/README.md) proves a stationary
 alarm on every input of the table 1, empty. A tick-98 edit can
 remove the first bit's contribution without silencing later ones.
-For [Duel](../FORWARD_LOOM_WEIGHTS.md), three input weights give
+For [Duel](../research/forward_loom/weights/README.md), three input weights give
 the original contact time without calculating the generated tape.
 
 ## Decidable tables with no finite-state test on raw inputs
 
 | Table | Verified scope | Prepared work |
 | --- | --- | --- |
-| [Sparse with a shared operand](../SPARSE_TAG_SHARED.md) | Every tape, a linear patch and a physical alarm independent of the passive reader | The first packet list carries every raw input bit. A finite list of signed comparisons loads in sequence. |
-| [Rise](../COMPASS_BELL_CREST_RISE.md) | Encoded signed walks, including exponential growth during arbitrarily many passes before a first mark | A pair of initial populations supplies digits to physical XOR gates. |
-| [Climb](../COMPASS_BELL_CREST_CLIMB.md) | Every tape of a growing 14-phase table, including silent and late positive examples of equal length | A finite projection supplies pairs of operands. The register compares them every 400 ticks. |
+| [Sparse with a shared operand](../research/general/sparse_tag_shared/README.md) | Every tape, a linear patch and a physical alarm independent of the passive reader | The first packet list carries every raw input bit. A finite list of signed comparisons loads in sequence. |
+| [Rise](../research/compass_bell/crest_rise/README.md) | Encoded signed walks, including exponential growth during arbitrarily many passes before a first mark | A pair of initial populations supplies digits to physical XOR gates. |
+| [Climb](../research/compass_bell/crest_climb/README.md) | Every tape of a growing 14-phase table, including silent and late positive examples of equal length | A finite projection supplies pairs of operands. The register compares them every 400 ticks. |
 
 
 ## A fixed detector on every input of a nonregular program
@@ -235,7 +235,7 @@ One of those bits supplies the first mark. The fixed word
 * [One extra bit](https://rule30.computer/#circuits?demo=growth&mode=sparse&word=01000000001000&t=156129)
   makes the queue loop. The detector stays silent forever.
 
-[Lean proves both directions](../SPARSE_TAG.md) for every finite
+[Lean proves both directions](../research/general/sparse_tag/README.md) for every finite
 binary tape. No one-pass finite automaton on the original input can
 solve this problem. The installer rewrites the bits as lists of
 signs, then installs a packet for each ordered pair within a list.
@@ -247,7 +247,7 @@ explain the computation. Only the Rule 30 cells determine the alarm.
 
 In [Queue Canal](https://rule30.computer/#circuits?demo=growth&mode=qcanal&t=1529)
 a generated bit controls a packet that can travel through arbitrarily
-many relays. [Changing one cell](../WATCH_HEAD_CANAL.md) in a separate
+many relays. [Changing one cell](../research/watch_head_canal/overview/README.md) in a separate
 run prevents the packet from leaving. The first mark still comes
 early. A [two-input guard](https://rule30.computer/#circuits?demo=growth&mode=qnor&t=1800)
 can wait through earlier writes but misses the marked tape `01`.
@@ -260,16 +260,16 @@ has a correct continuous detector for a particular family of tables.
 After 28 commands a generated head triggers a five-cell signal.
 [Change a bit](https://rule30.computer/#circuits?demo=growth&mode=bgrow&word=2%2F101101101&t=4330)
 and the queue grows indefinitely in a repeating pattern. Both alarms
-stay silent on that input. The [proof](../COMPASS_BELL_CREST_GROWTH.md)
+stay silent on that input. The [proof](../research/compass_bell/crest_growth/README.md)
 uses this family’s regular structure.
 
-A [false alarm every fourteen ticks](../HIDDEN_TILE_SIREN.md)
+A [false alarm every fourteen ticks](../research/hidden_tile/siren/README.md)
 can persist after an arbitrary finite list of successful population
 comparisons. A short 13-site word appears indefinitely. The full
 171-site detector remains silent forever. Both situations use a
 single fixed pair of backgrounds across programs and inputs.
 
-[Sweep](../HIDDEN_TILE_SWEEP.md) goes through a whole list of
+[Sweep](../research/hidden_tile/sweep/README.md) goes through a whole list of
 comparisons even if some of them report. The same 171 sites serve
 again after either outcome. On the threshold-one NOR experiments
 the proof gives every firing tick. The initial patch contains all
@@ -279,49 +279,49 @@ of the comparisons.
 
 | Layout | What the cells supply | What the external reader does |
 | --- | --- | --- |
-| [Bell](../COMPASS_BELL.md), the extended Ring | At every instruction start the head bit and phase feed a one-tick gate. A single cell reports their conjunction for **any table and input**. | [One moving pair, a temporary scout and a timing walker](../FORWARD_BELL.md) tell the reader when to sample one site for three ticks. Some positions and restart distances grow without bound. |
-| [Queue](../COMPASS_QUEUE.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | [One adjacent pair and three walkers](../COMPASS_AXLE.md) recognize both marked ones and tape exhaustion. A separate [continuous test](../FORWARD_WITNESS.md) detects an empty tape from a moving pair and an external timing marker. |
+| [Bell](../research/compass_bell/overview/README.md), the extended Ring | At every instruction start the head bit and phase feed a one-tick gate. A single cell reports their conjunction for **any table and input**. | [One moving pair, a temporary scout and a timing walker](../research/forward/bell/README.md) tell the reader when to sample one site for three ticks. Some positions and restart distances grow without bound. |
+| [Queue](../research/compass_queue/overview/README.md) | A moving program header, head probes and the entire surviving tape at each return for **any table and input**. | [One adjacent pair and three walkers](../research/compass/axle/README.md) recognize both marked ones and tape exhaustion. A separate [continuous test](../research/forward/witness/README.md) detects an empty tape from a moving pair and an external timing marker. |
 
-**Can the reader just watch without steering?** [One counter](../ONE_COUNTER.md)
+**Can the reader just watch without steering?** [One counter](../research/general/one_counter/README.md)
 suffices if it receives each row once in a fixed order. This detects
 marked events on any table with no deadline. The counter and the
-length of each row are unbounded. Another [reader](../FORWARD_LOOM.md)
+length of each row are unbounded. Another [reader](../research/forward_loom/overview/README.md)
 sends three signals along physical pulses and sets one external
 bit at each activated relay.
 
-[Crest](../COMPASS_BELL_CREST.md) now follows Bell without a list of
+[Crest](../research/compass_bell/crest/README.md) now follows Bell without a list of
 command times. Its external reader saves a snapshot and chooses the
 next pair of cells. In two special cases we can remove the reader.
-[Aperture](../COMPASS_BELL_APERTURE.md) recognizes a generated first
-mark at a fixed triple of cells. [Loom](../FORWARD_LOOM_LATCH.md) uses
+[Aperture](../research/compass_bell/aperture/README.md) recognizes a generated first
+mark at a fixed triple of cells. [Loom](../research/forward_loom/latch/README.md) uses
 a finite chain of gates followed by a single-cell alarm. Both exploit
 decidable properties of particular programs.
 
-A [Flare receiver](../COMPASS_QUEUE_FLARE_PREFIX.md) handles any number
+A [Flare receiver](../research/compass_queue/flare_prefix/README.md) handles any number
 of leading zero commands before the final input bit. Its fixed detector
 checks every tick. The installation depends on the prefix length, and
 all those leading commands consume a zero without writing anything.
 
-[Shutter](../FORWARD_LOOM_SHUTTER.md) compares two counts n and m.
+[Shutter](../research/forward_loom/shutter/README.md) compares two counts n and m.
 An 80-tick word at site zero reports n < m. Even equality can yield a
 high pulse there, so stopping on the first one would give a false alarm.
 The language needs unbounded memory in a one-pass scan of the initial
-patch. The underlying comparison is decidable. [Sieve](../WATCH_HEAD_SIEVE_BLOCKS.md)
+patch. The underlying comparison is decidable. [Sieve](../research/watch_head/sieve_blocks/README.md)
 also permits any number of prior appends on two prepared tapes of
-each odd length. A [relay](../HIDDEN_TILE_RELAY.md) reads arbitrarily
+each odd length. A [relay](../research/hidden_tile/relay/README.md) reads arbitrarily
 many stored bits. It still needs a way to change those bits.
 
-[A list of records](../COMPASS_BELL_BATCH.md) gives a finer time match.
+[A list of records](../research/compass_bell/batch/README.md) gives a finer time match.
 Each record holds two bit strings. The source counts the ones in each
 field over several generations. Rule 30 compares the low digits with
-a [stationary XOR test](../COMPASS_BELL_XOR.md). On a mismatch the first
+a [stationary XOR test](../research/compass_bell/xor/README.md). On a mismatch the first
 alarm is at tick 100j+1 for a first mark at step j.
 The initial row contains digits of the field weights for every test.
-A separate [half-adder](../HIDDEN_TILE_ADDER.md) physically reuses its
+A separate [half-adder](../research/hidden_tile/adder/README.md) physically reuses its
 sum in a later gate. Extending that connection to every comparison
 without loading all the digits in advance remains open.
 
-[Crest Relay](../COMPASS_BELL_CREST_RELAY.md) needs no preselected
+[Crest Relay](../research/compass_bell/crest_relay/README.md) needs no preselected
 arrival time. On tapes made of n blocks of the form b01 followed by a
 bit c, the installer copies the n+1 free bits into individual cells.
 Site 12 supplies the complement of the active head at each candidate.
@@ -329,21 +329,21 @@ The alarm watches only sites −2 to 1, every tick. The criterion is
 regular on this family. Outside it, 0101 and 0011 give the very same
 installed row despite having different marked outcomes.
 
-[Spacing the blocks farther apart](../COMPASS_QUEUE_FLARE_CUT.md)
+[Spacing the blocks farther apart](../research/compass_queue/flare_cut/README.md)
 makes the head contact part of the detector. Through the first mark,
 the four cells at 7 through 10 read `1101` on misses and `1100` on
 success. The first `1100` occurs exactly on the successful trial, even
 when tested continuously. On a silent input each trial can still be
 made to fire by changing just site 10 in a separate run.
 
-[Strike](../FORWARD_LOOM_STRIKE.md) addresses the nonregular condition
+[Strike](../research/forward_loom/strike/README.md) addresses the nonregular condition
 `m + b ≠ n + 1`. When changing b can change the decision, a single
 length-dependent appointment reaches the actual first marked head
 on the positive run. A one-site edit there prevents the alarm.
 Outside those two diagonals the comparison fires independently
 of the head. The alarm alone would hide this distinction.
 
-[Ribbon](../COMPASS_BELL_CREST_RIBBON.md) separates those inputs with
+[Ribbon](../research/compass_bell/crest_ribbon/README.md) separates those inputs with
 a new two-pass encoder for every tape of this one table. At every
 live phase-one comparison, site 17 holds the head bit. Its four
 neighbors qualify that bit. The resulting five-cell signal and a
@@ -363,12 +363,12 @@ simulated program halts would remove this dependence.
 On an [empty tape](https://rule30.computer/#circuits?demo=growth&mode=bell&word=-&t=97)
 the same gate pulses at tick 97. A modified Queue has a [stationary
 alarm](https://rule30.computer/#circuits?demo=growth&mode=qcontact&t=134155)
-with no false positives on a [one-bit family](../COMPASS_QUEUE_STATION.md).
-The [growing program](../COMPASS_QUEUE_MASK.md) that appends 011 on
+with no false positives on a [one-bit family](../research/compass_queue/station/README.md).
+The [growing program](../research/compass_queue/mask/README.md) that appends 011 on
 a one has a stationary test for every finite input. Both experiments
 use a capture time selected during preparation.
 
-**Can we remove the prepared time?** [Sentry](../WATCH_HEAD_SENTRY.md)
+**Can we remove the prepared time?** [Sentry](../research/watch_head/sentry/README.md)
 uses the same recurring receiver for both one-bit inputs of a copy
 program. It tests a fixed pair on every tick. The one input produces
 a signal at tick 25,310 after 861 receiver cycles. The zero input
@@ -376,126 +376,126 @@ stays silent forever. The generalization to arbitrary source runs
 is open.
 
 **Can a generated one cause the first alarm?** With two different
-instructions and a [four-tick clock](../COMPASS_QUEUE_FAST.md), the
+instructions and a [four-tick clock](../research/compass_queue/fast/README.md), the
 first command can be unmarked and write the first marked symbol.
-[One stationary pair](../WATCH_HEAD_FIRST.md) works on every tape up
+[One stationary pair](../research/watch_head/first/README.md) works on every tape up
 to length two. A single-site test at the first write on input 1 changes
 the answer. On input 10 the later marked site falls outside the
 alarm’s light cone. An earlier generated bit controls the answer.
 
-**Can it stay quiet on a live loop?** With [instructions 10 and 00](../WATCH_HEAD_CYCLE.md),
+**Can it stay quiet on a live loop?** With [instructions 10 and 00](../research/watch_head/cycle/README.md),
 tape 1 generates the first mark and reports at 2,140. On tape 10
 the system alternates between 10 and 010 forever. The same detector
 stays silent. This receiver locks into silence by 3,330, which rules
 out using that state to wait for a much later positive. A different
-[guard](../WATCH_HEAD_SIEVE_DRIVEN.md) already rejects four early
+[guard](../research/watch_head/sieve_driven/README.md) already rejects four early
 contacts before accepting a generated mark on a short tape.
 
 **How far can a program run before its first mark?** A
-[three-slot Relay](../COMPASS_QUEUE_FLARE_RELAY.md) permits arbitrarily
+[three-slot Relay](../research/compass_queue/flare_relay/README.md) permits arbitrarily
 many earlier appends, with an equal-length control that continues
 writing silently. The initial layout uses the prefix length.
-On [Bell Station](../COMPASS_BELL_CREST_STATION.md), the same physical
+On [Bell Station](../research/compass_bell/crest_station/README.md), the same physical
 cell controls the outcome in either direction on two tapes. The
 positive always first marks at tick 396. The missing case is a
 detector that works on unrestricted computations.
 
-**Can a single row tell us which pulses count?** [Seal](../COMPASS_SEAL.md)
+**Can a single row tell us which pulses count?** [Seal](../research/compass/seal/README.md)
 reads the two absolute edge positions and a single cell. The edges
 encode a candidate history. Checking that history gives an exact answer
 on every tick, even if we have never seen an earlier row. The length of
 the history check can grow without bound. A local alarm would remove
-this external computation. A [control experiment](../COMPASS_SEAL_CONTROL.md)
+this external computation. A [control experiment](../research/compass/seal_control/README.md)
 replaces the queue with an expanding solid block on a stripe. The
 same reader still accepts exactly the same commands on every input.
 
-**Can the program arrange a unique final state?** [Drain](../DRAIN.md)
+**Can the program arrange a unique final state?** [Drain](../research/general/drain/README.md)
 translates any marked cyclic tag program into one that reaches a
 lone one at its final instruction and then empties exactly when the
-source hits its mark. On the Rule 30 layout, [two probes](../FORWARD_JOIN.md)
+source hits its mark. On the Rule 30 layout, [two probes](../research/forward/join/README.md)
 meeting on a zero detect the empty queue. Their paths still depend
 on an external reader. A local signal must carry the distinction
 without the probe labels.
 
-**What if the program writes a stop symbol?** The [Siren compiler](../COMPASS_SIREN.md)
+**What if the program writes a stop symbol?** The [Siren compiler](../research/compass/siren/README.md)
 encodes 0 as `0000` and 1 as `1000`. The first marked one writes `0110`.
 Two adjacent ones now persist on the logical tape, even while the
 machine consumes a flag and produces two more. A physical cell reports
 the write when the reader checks the correct end of the queue at the
 right instant. [Compare four outputs](https://rule30.computer/#circuits?demo=growth&mode=siren&t=79873)
-at the same address. [Swing](../COMPASS_SWING.md) uses a signed count and
+at the same address. [Swing](../research/compass/swing/README.md) uses a signed count and
 a marked position to recognize the first flag write and later read the
 pair back. It can scan arbitrarily many cells within a single tick.
 
-**How small can the detector be?** On the [steering word](../QUICK_LIBRARY_STEER_SIGNAL.md)
+**How small can the detector be?** On the [steering word](../research/quick_library/steer_signal/README.md)
 the simulator checks one cell for `10?????????0` at every tick, ignoring
 the nine intermediate bits. A match always follows a genuine turn.
 Change one input bit to compare [a first signal at tick 485](https://rule30.computer/#circuits?demo=growth&mode=stopcell&t=485)
 with [permanent silence](https://rule30.computer/#circuits?demo=growth&mode=stopcell&word=1&t=485).
-A [running count](../QUICK_LIBRARY_PACE.md) can also trigger a fixed
+A [running count](../research/quick_library/pace/README.md) can also trigger a fixed
 ten-cell word at a time chosen by earlier decisions. Thirteen ticks later
-site 0 reads a [table entry at the computed address](../QUICK_LIBRARY_LOOKUP.md).
+site 0 reads a [table entry at the computed address](../research/quick_library/lookup/README.md).
 These detectors belong to different machines with more limited instruction sets.
 
 **Watch an actual step.** With tape 10 the [reader removes a one](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=256).
 The other zero survives and the [new zero follows it](https://rule30.computer/#circuits?demo=growth&mode=tagqueue&word=10&state=1&t=65792).
 Every cell evolves by Rule 30. No observer writes to the row.
 The reader chooses which states count as instructions. This choice
-can require unbounded memory. A [returning cursor](../COMPASS_SHUTTLE.md)
-can carry that information in its position. A [physical front](../COMPASS_BEAM.md)
+can require unbounded memory. A [returning cursor](../research/compass/shuttle/README.md)
+can carry that information in its position. A [physical front](../research/compass/beam/README.md)
 can end the append if the observer places the sensors.
 
 **Watch a false alarm.** Compare [000](https://rule30.computer/#circuits?demo=growth&mode=tagmark&word=000&t=4704)
 and [001](https://rule30.computer/#circuits?demo=growth&mode=tagmark&word=001&t=4704).
 At tick 4,704 site 4,823 lights in both. Only on 001 does that pulse
-report a marked instruction. An [entire moving history](../COMPASS_RING_WINDOW.md)
+report a marked instruction. An [entire moving history](../research/compass/ring_window/README.md)
 can miss the distinction on longer examples.
 
 **Where is the output?** At a genuine marked launch, [one width
-measurement](../COMPASS_SPAN.md) gives the phase and entire tape.
+measurement](../research/compass/span/README.md) gives the phase and entire tape.
 On [Bell](../Rule30/CompassBellOutput.lean) the same row as the gate
 output gives the entire program as well. On Queue and the original
 Ring we can also invert a marked step at the next launch. This
 answers the readout question when the signal timing is known.
-A [single forward path](../FORWARD_SLICE.md) can also track Queue
+A [single forward path](../research/forward/slice/README.md) can also track Queue
 without returning to a previous observation. Its timing computations
 still involve unbounded integers.
 
 **Can we skip the reader when detecting a halt?** Yes, if a direct
 signal works for every input to a fixed universal program. The
 observer can still witness the step correspondence. Unfortunately,
-[every finite movie of a collision](../COOK.md#what-if-we-recognize-a-collision-instead-of-a-word)
+[every finite movie of a collision](../research/general/cook/README.md#what-if-we-recognize-a-collision-instead-of-a-word)
 recurs on every input of the original Queue at a fixed program.
 The [Lean proof](../Rule30/CookScene.lean) also covers Ring and the
 original Bell across all its programs. A freely located signal
 like Cook’s would require changing the encoding. A prescribed site
-allows a [four-bit detector](../COMPASS_QUEUE_FLARE_PANEL.md) on
+allows a [four-bit detector](../research/compass_queue/flare_panel/README.md) on
 one three-command program. Achieving this on a universal program
-is open. Even an [extra periodic clock](../COOK_CLOCK.md) does
+is open. Even an [extra periodic clock](../research/general/cook_clock/README.md) does
 not let a test of the current moving row recognize a universal
 marked language on either encoding. The same limitation holds for
-[any finite memory](../COOK_MONITOR.md) between observations of the
+[any finite memory](../research/general/cook_monitor/README.md) between observations of the
 entire moving row. Absolute positions supply extra information.
 
-**Why extend Ring?** For the [original Ring](../COMPASS_RING.md),
-[every three-entry marked program is decidable](../COMPASS_TRIAD.md).
+**Why extend Ring?** For the [original Ring](../research/compass/ring/README.md),
+[every three-entry marked program is decidable](../research/compass/triad/README.md).
 The first mark, if any, comes within a [logarithmic number of
-passes](../COMPASS_TRIM.md) in the initial number of ones. A
-[complete classification](../COMPASS_CLASS.md) tells which tables
+passes](../research/compass/trim/README.md) in the initial number of ones. A
+[complete classification](../research/compass/study_class/README.md) tells which tables
 admit a finite automaton reading the input. Those are exactly the
-cases accessible to a [finite reader of record colours](../COMPASS_RING_COLOR.md).
-[Three forward cursors](../COMPASS_QUEUE_HALF.md) can recognize
+cases accessible to a [finite reader of record colours](../research/compass/ring_color/README.md).
+[Three forward cursors](../research/compass_queue/half/README.md) can recognize
 a nonregular example on a four-rule family. On Bell the result
-extends to [all tapes](../COMPASS_BELL_HALF.md), even with
-[two cursors](../COMPASS_BELL_TANDEM.md) and two depth records.
+extends to [all tapes](../research/compass_bell/half/README.md), even with
+[two cursors](../research/compass_bell/tandem/README.md) and two depth records.
 
-**What other tests have been tried?** A [three-timer reader](../FORWARD_DELAY.md)
-can follow Queue without saving the tape. [Two pulse timers](../FORWARD_PULSE.md)
+**What other tests have been tried?** A [three-timer reader](../research/forward/delay/README.md)
+can follow Queue without saving the tape. [Two pulse timers](../research/forward/pulse/README.md)
 also suffice. Their delays grow without bound. On one [prescribed
-walk](../TRANSIT_STRIDE.md) every fixed-size local test misses
-information. A [finite filter at a fixed site](../COMPASS_QUEUE_FILTER.md)
-and [two readings on a moving path](../TRANSIT_FILM.md) face explicit
-limitations on test programs. A different [active word](../WATCH_HEAD_BEACON.md)
+walk](../research/transit/stride/README.md) every fixed-size local test misses
+information. A [finite filter at a fixed site](../research/compass_queue/filter/README.md)
+and [two readings on a moving path](../research/transit/film/README.md) face explicit
+limitations on test programs. A different [active word](../research/watch_head/beacon/README.md)
 can change the orbit near both fronts. Every bit can decide whether
 a four-rule queue empties or grows forever.
 
@@ -508,11 +508,11 @@ describe the stronger goal. The first column links to the Lean results for each 
 
 | Approach | What works | Next step toward local detection |
 | --- | --- | --- |
-| [1. Cyclic tag systems](https://rule30.computer/#proof?route=tags) | [Universal halting](../Rule30/TrackPairReadSnapshotTheorem.lean) is proved for the eight-rule table. [Five rules](../BOBBIN_HINGE.md) give delayed decisions and restricted fixed alarms. | Detect a marked one directly, including arbitrarily late marks. Exclude false positives on every nonhalting input. |
-| [2. Simulation](https://rule30.computer/#proof?route=simulation) | [Two full rows](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957), [any chosen finite depth](../FORWARD_LOOM_CAROUSEL.md) and [a recurring four-cell ring](../DOUBLE_RELAY_REEL_FOUR.md) | Feed a growing region of generated neighbors into successive updates for unbounded time and transfer Cook’s halt event to a physical signal. |
-| [3. Two-counter machines](https://rule30.computer/#proof?route=counters) | [A positive transfer](../PENTA_TOLL_SWIFT_RIPPLE.md) reaches a measured halt. [The two-counter route](../TWO_COUNTER.md) covers [every finite table](../TWO_RAY.md) with an external clock and a physical zero gate. [One base-six scan](../TWO_SIX.md) per instruction suffices in the symbolic model. [Eight physical ticks](../TWO_SIX_CELL.md) give the selected label, both updated registers and a sampled halt bit on one row. [Halving](../TWO_HALVE.md) and [live zero feedback](../TWO_FEEDBACK_FULL.md) have stationary detectors for specific programs. | Let the cells select the next valid register update for arbitrary programs and keep a stationary halt detector silent between instructions. |
-| [4. Recurrent memory and control](https://rule30.computer/#proof?route=memory) | A [signed result](../QUAD_FETCH.md) selects and changes one record. A [feedback loop](../QUAD_SHUTTLE.md) reuses its answer. | Repeat the entire read, compute and write cycle over growing storage while preserving every other record. |
-| [5. Growing word machines](https://rule30.computer/#proof?route=words) | A [single cell](../QUICK_LIBRARY_STEER_SIGNAL.md) signals a genuine turn of the growing register. | Encode a universal program whose data survive each rewrite. Make the turn correspond exactly to halting. |
+| [1. Cyclic tag systems](https://rule30.computer/#proof?route=tags) | [Universal halting](../Rule30/TrackPairReadSnapshotTheorem.lean) is proved for the eight-rule table. [Five rules](../research/bobbin/hinge/README.md) give delayed decisions and restricted fixed alarms. | Detect a marked one directly, including arbitrarily late marks. Exclude false positives on every nonhalting input. |
+| [2. Simulation](https://rule30.computer/#proof?route=simulation) | [Two full rows](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957), [any chosen finite depth](../research/forward_loom/carousel/README.md) and [a recurring four-cell ring](../research/double_relay/reel_four/README.md) | Feed a growing region of generated neighbors into successive updates for unbounded time and transfer Cook’s halt event to a physical signal. |
+| [3. Two-counter machines](https://rule30.computer/#proof?route=counters) | [A positive transfer](../research/penta_toll_swift/ripple/README.md) reaches a measured halt. [The two-counter route](../research/two/counter/README.md) covers [every finite table](../research/two_ray/overview/README.md) with an external clock and a physical zero gate. [One base-six scan](../research/two_six/overview/README.md) per instruction suffices in the symbolic model. [Eight physical ticks](../research/two_six/cell/README.md) give the selected label, both updated registers and a sampled halt bit on one row. [Halving](../research/two/halve/README.md) and [live zero feedback](../research/two_feedback/full/README.md) have stationary detectors for specific programs. | Let the cells select the next valid register update for arbitrary programs and keep a stationary halt detector silent between instructions. |
+| [4. Recurrent memory and control](https://rule30.computer/#proof?route=memory) | A [signed result](../research/quad/fetch/README.md) selects and changes one record. A [feedback loop](../research/quad/shuttle/README.md) reuses its answer. | Repeat the entire read, compute and write cycle over growing storage while preserving every other record. |
+| [5. Growing word machines](https://rule30.computer/#proof?route=words) | A [single cell](../research/quick_library/steer_signal/README.md) signals a genuine turn of the growing register. | Encode a universal program whose data survive each rewrite. Make the turn correspond exactly to halting. |
 | [6. Arithmetic search](https://rule30.computer/#proof?route=arithmetic) | [One proposed solution](../Rule30/Diophantine.lean) can be tested on each run. | Generate every candidate and repeat the equation test on the same run until a solution is found. |
 
 [Misc](https://rule30.computer/#proof?route=misc) collects the shared
@@ -531,10 +531,10 @@ answers. The Rule 30 evolution never reads the display. The [diagnostic
 flip](https://rule30.computer/#circuits?demo=growth&mode=twice110&word=00101%2FX&t=57)
 shows that a first-generation cell really can affect the second answer.
 
-[Carousel](../FORWARD_LOOM_CAROUSEL.md) takes a depth d and computes
+[Carousel](../research/forward_loom/carousel/README.md) takes a depth d and computes
 three values at that depth before using them in a real gate. It
 needs 12^d queries to copies of the raw bits per new arrival. The depth
-must be fixed when preparing the run. [Chain110](../FORWARD_LOOM_BRAID_CHAIN110.md)
+must be fixed when preparing the run. [Chain110](../research/forward_loom_braid/chain110/README.md)
 sends its output to the next gate automatically, but supplies
 only one of the three inputs this way. The other two still come from
 the prepared row. The missing construction must keep supplying the
@@ -548,7 +548,7 @@ four physical cells at sites 3 through 6 read `1101`, the code for
 the logical row `1101`. At tick 20, sites 0 through 3 read `1100`,
 the code for `0111`. The rows then alternate forever.
 
-The [capacity argument](../SIMULATION110_CAPACITY.md) explains why
+The [capacity argument](../research/general/simulation110_capacity/README.md) explains why
 the same timing cannot handle arbitrary widths with one returned code
 per successor. Rule 110 can erase information that Rule 30 still
 retains. One approach is to leave space for history as the region grows.
@@ -556,13 +556,13 @@ retains. One approach is to leave space for history as the region grows.
 The [generated clock break](https://rule30.computer/#circuits?demo=growth&mode=bell110&t=22)
 uses a new ninth cell to distinguish two blank packets. The six-tick
 pattern is local, but its starting site moves. A separate
-[69,936-tick return](../FORWARD_LOOM_BRAID_BELL110_CLOCK.md)
+[69,936-tick return](../research/forward_loom_braid/bell110_clock/README.md)
 keeps the clock at site −878. The next step is to let the simulated
 program choose when to break it.
 
 ## What can run repeatedly?
 
-A [14-tick gate](../PORT_WRITE.md) combines its own answer with
+A [14-tick gate](../research/general/port_write/README.md) combines its own answer with
 two physical operands. The input can affect the answer from hundreds
 of cells away. The record grows by 16 cells per visit and contains
 enough information to recover the history. To turn this into a memory,
@@ -571,59 +571,59 @@ again while leaving the remaining records usable.
 
 Several circuits now make decisions about growing numbers.
 
-- [Choose an amount and test again](../WATCH_HEAD_EQUITY.md).
+- [Choose an amount and test again](../research/watch_head/equity/README.md).
   A larger U increases V by one. Equality increases U by one or two.
   The changed pair supplies the next comparison. From the first
   equality onward the gap is at most two.
 
-- [Choose which amount to change](../WATCH_HEAD_CASCADE.md). The
+- [Choose which amount to change](../research/watch_head/cascade/README.md). The
   result of one comparison changes U or V. A second comparison tests
   both new amounts. Each repeat starts with the original U and V.
-- [Keep each change](../WATCH_HEAD_RENEW.md). Both balances survive an
+- [Keep each change](../research/watch_head/renew/README.md). Both balances survive an
   increment every eight ticks. A comparison of the updated pair directs
   a separate write. The addresses alternate and the same difference
   returns when the comparison repeats.
-- [Add or subtract](../QUAD_TALLY.md). Each unit shifts the next arrival
+- [Add or subtract](../research/quad/tally/README.md). Each unit shifts the next arrival
   by 46 ticks. On nonnegative values the zero test decides which of two
   cells to toggle. The instruction sequence still comes from the seed.
 
 Earlier benchmarks isolate individual operations.
 
-- [Both updated registers return](../COMPASS_BORROW.md) every 64 ticks.
+- [Both updated registers return](../research/compass/borrow/README.md) every 64 ticks.
   Together they encode a single countdown.
-- [Two balances](../WATCH_HEAD_SPLIT.md) exchange units until one
+- [Two balances](../research/watch_head/split/README.md) exchange units until one
   empties, then reverse. The lap counter grows. The sum stays fixed.
-- A [word-wide test](../COMPASS_PULSE.md) enables an unbounded count
+- A [word-wide test](../research/compass/pulse/README.md) enables an unbounded count
   or preserves the initial number. Every test receives the same word.
 
-In a [Gray-code register](../COMPASS_GRAY.md) a newly written digit
+In a [Gray-code register](../research/compass/gray/README.md) a newly written digit
 decides whether to stop or continue scanning the other word. All
 other logical digits survive the write. The same orbit reaches
 arbitrarily distant addresses. Both words together follow a single
 count. Can a program choose the next operation on that storage?
 
-A [two-record circuit](../WATCH_HEAD_ROUTE.md) computes which record
+A [two-record circuit](../research/watch_head/route/README.md) computes which record
 to change. The next sweep uses the change and restores both records.
-In a [second circuit](../WATCH_HEAD_PIPE.md) the newly written value
-chooses a destination on the next sweep. On a [growing tape](../FORWARD_STORAGE.md)
+In a [second circuit](../research/watch_head/pipe/README.md) the newly written value
+chooses a destination on the next sweep. On a [growing tape](../research/forward/storage/README.md)
 one write determines the next address, but all old writes recur
-unchanged. A [growing bank](../FORWARD_WALL.md) rewrites earlier records
-and uses them within each controller. A [traveling pulse](../QUAD_TRANSFER.md) can take a
+unchanged. A [growing bank](../research/forward/wall/README.md) rewrites earlier records
+and uses them within each controller. A [traveling pulse](../research/quad/transfer/README.md) can take a
 different command from each record and preserve the rest of the tape.
 Can a later pass use the updated records as its own commands?
 
 | Initial row | What Rule 30 does | Limitation |
 | --- | --- | --- |
-| [One changed cell on a period-20 background](../RULER.md) | Visits infinitely many counter digits, each infinitely often. A block carrying each digit controls the next one. | Carries follow a fixed schedule. |
-| [Five register bits and 43 program cells](../PROGRAMMABLE.md) | Repeats any three-input gate or two linked two-input gates every 2,048 ticks. The second gate can read a value the first gate wrote in the previous round. | The two writable bits return after at most four rounds. |
-| [Two input cells and an unchanging program](../CHAIN.md) | A selector controls whether three or four writes occur before a read. The result feeds the next selector forever. | One bit crosses each stage. |
-| [Conditional tests](../BRANCHES.md) | A bit selects between two polynomials. A zero test writes the bit for the next instruction, indefinitely. | The same operands return each round. |
-| [Countdown with four raw data sites](../CONTROL.md) | A Toffoli acts on each positive step or once at the exit. A separate chain lets a computed bit adjust a later operand. | The operand is used up or reloaded unchanged. |
+| [One changed cell on a period-20 background](../research/general/ruler/README.md) | Visits infinitely many counter digits, each infinitely often. A block carrying each digit controls the next one. | Carries follow a fixed schedule. |
+| [Five register bits and 43 program cells](../research/general/programmable/README.md) | Repeats any three-input gate or two linked two-input gates every 2,048 ticks. The second gate can read a value the first gate wrote in the previous round. | The two writable bits return after at most four rounds. |
+| [Two input cells and an unchanging program](../research/general/chain/README.md) | A selector controls whether three or four writes occur before a read. The result feeds the next selector forever. | One bit crosses each stage. |
+| [Conditional tests](../research/general/branches/README.md) | A bit selects between two polynomials. A zero test writes the bit for the next instruction, indefinitely. | The same operands return each round. |
+| [Countdown with four raw data sites](../research/general/control/README.md) | A Toffoli acts on each positive step or once at the exit. A separate chain lets a computed bit adjust a later operand. | The operand is used up or reloaded unchanged. |
 
 ## Limits on proposed constructions
 
-The [two-word scan](../COMPASS_SWEEP.md) reaches arbitrary depths.
-Under a [ternary interpretation](../COMPASS_TRIT.md), it transfers
+The [two-word scan](../research/compass/sweep/README.md) reaches arbitrary depths.
+Under a [ternary interpretation](../research/compass/trit/README.md), it transfers
 a digit and uses it to choose a branch. On a single board, any two
 initial ranks eventually have a common future. For each fixed
 computable predicate of the moving row, eventual acceptance in
@@ -631,19 +631,19 @@ this family is decidable. This conclusion uses a constant that
 depends on the predicate. It leaves other boards, other updates
 and tests at fixed absolute sites open.
 
-**[Watched deadline](../WATCH_DEADLINE.md).** With the specified
+**[Watched deadline](../research/watch/deadline/README.md).** With the specified
 period-seven left half, the first `01` at sites 0 and 1 is before
 4 × 123⁸⁷ ticks or never occurs. This holds even for an arbitrary
 infinite right half. The growing hexadecimal word therefore has
 a decidable stop test.
 
-**[Read the proof plan](../PROOF_PLAN.md).** Lean verifies the reduction to
+**[Read the proof plan](../research/project/proof_plan/README.md).** Lean verifies the reduction to
 whole-tape passes and a bound that rules out the current alternating left
 background for fixed-window universality. The main open step is an
 autonomous Rule 30 implementation of the pass. Lean rules out the proposed
 two-bit lookup table at both pilot clocks.
 
-**[General alarm restriction](../PROOF_PLAN.md#which-alarms-could-work).**
+**[General alarm restriction](../research/project/proof_plan/README.md#which-alarms-could-work).**
 For every finite patch between periodic tails, Lean proves a linear
 bound on the number of ticks needed to decide whether a stationary
 `0`, `1` or `11` will ever occur. These three markers cannot report
@@ -657,7 +657,7 @@ any right period, any input-dependent trailer and any pass clock.
 
 ## What remains open
 
-For the cyclic tag route, the [source theorem](../PROOF_PLAN.md#1-fix-the-theorem-and-the-source)
+For the cyclic tag route, the [source theorem](../research/project/proof_plan/README.md#1-fix-the-theorem-and-the-source)
 uses a fixed program and a marked instruction. An externally reconstructed
 sequence of valid commands can certify the simulation. A detector must
 still recognize exactly the marked runs on its own, including marks on
@@ -669,4 +669,4 @@ uses a compiler and a proof that the encoded structures compose indefinitely.
 
 ---
 
-[Proof plan](../PROOF_PLAN.md) · [Theorem index](proofs.md) · [Back to the guide](../README.md#reading-guide)
+[Proof plan](../research/project/proof_plan/README.md) · [Theorem index](proofs.md) · [Back to the guide](../README.md#reading-guide)

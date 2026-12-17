@@ -1,8 +1,8 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_track_post_dovetail import PROGRAM, fixture, fresh, miniature, replay, tile
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay_bobbin_track.post_dovetail.double_relay_bobbin_track_post_dovetail import PROGRAM, fixture, fresh, miniature, replay, tile
+from research.general.orbits.orbits import EXE
 
 
 class DovetailTests(TestCase):

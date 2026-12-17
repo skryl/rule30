@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from queue_veto_race import ACCEPT, PAIRS, REJECT, board, race, replay, source, tick
+from research.queue_veto.race.queue_veto_race import ACCEPT, PAIRS, REJECT, board, race, replay, source, tick
 
 
 class FirstWordRace(unittest.TestCase):

@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from double_relay_bobbin_track_solo_fence import (
+from research.double_relay_bobbin_track.solo_fence.double_relay_bobbin_track_solo_fence import (
     SITE, SOURCE, assemble, control, generated, replay,
 )
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class FenceTests(TestCase):

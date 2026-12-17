@@ -1,8 +1,8 @@
 import unittest
 from itertools import islice, product
 
-from compass_queue import launch
-from coupler_return import date, encode, receive, route, seed, trace, window
+from research.compass_queue.overview.compass_queue import launch
+from research.coupler.study_return.coupler_return import date, encode, receive, route, seed, trace, window
 
 
 def programs(q):

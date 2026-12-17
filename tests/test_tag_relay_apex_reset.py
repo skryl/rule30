@@ -2,9 +2,9 @@ import re
 import unittest
 from pathlib import Path
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_apex_reset import certificate, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.reset.tag_relay_apex_reset import certificate, replay
 
 
 class ApexReset(unittest.TestCase):

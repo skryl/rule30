@@ -2,8 +2,8 @@
 from pathlib import Path
 import unittest
 
-from double_relay_guard import Batch
-from double_tape_dispatch import (
+from research.double_relay.guard.double_relay_guard import Batch
+from research.double_tape.dispatch.double_tape_dispatch import (
     Instruction, State, certificates, compile_row, counter, replay, seams,
 )
 

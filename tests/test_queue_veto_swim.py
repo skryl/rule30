@@ -1,7 +1,7 @@
 import unittest
 
-from orbits import EXE
-from queue_veto_swim import compare
+from research.general.orbits.orbits import EXE
+from research.queue_veto.swim.queue_veto_swim import compare
 
 
 class Swim(unittest.TestCase):

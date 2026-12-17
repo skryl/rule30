@@ -1,12 +1,12 @@
 from unittest import TestCase, skipUnless
 from unittest.mock import patch
 
-from double_live_grid import Instruction as I, State
-from orbits import EXE, first
-from two_column import IDLE, PATTERN, prescribe, wire
-from two_column_five import TRANSFER, cap, schedule
-from two_column_machine import _blocks, _box, _open, layout
-from two_reach_pool import prefixes
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.general.orbits.orbits import EXE, first
+from research.two.column.two_column import IDLE, PATTERN, prescribe, wire
+from research.two.column_blind.two_column_five import TRANSFER, cap, schedule
+from research.two.column_machine.two_column_machine import _blocks, _box, _open, layout
+from research.two_reach.pool.two_reach_pool import prefixes
 
 LONG = I("incX", 1), I("incY", 2), I("decX", 1, 3), I("decY", 2, 4), I("halt")
 

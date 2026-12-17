@@ -2,7 +2,7 @@ import os
 import unittest
 from itertools import product
 
-from double_relay_bobbin_track_switchback_jump_logic import (
+from research.double_relay_bobbin_track.switchback_jump_logic.double_relay_bobbin_track_switchback_jump_logic import (
     DATE, PORT, SEPARATION, board, jump, replay, single, twin, visit,
 )
 

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_quint import encode, replay, source
+from research.compass_bell.seven_quint.compass_bell_aperture_seven_quint import encode, replay, source
 
 
 class FiveReadStates(unittest.TestCase):

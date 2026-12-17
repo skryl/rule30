@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-import track_next as old
-import track_stack as stack
+from research.track.next import track_next as old
+from research.track.stack import track_stack as stack
 
 
 class StackTests(unittest.TestCase):

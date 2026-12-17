@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from mini_contact import contacts, experiment, loaded, program, X_RAY, H_RAY, TARGET
+from research.general.mini_contact.mini_contact import contacts, experiment, loaded, program, X_RAY, H_RAY, TARGET
 
 
 class ContactTests(unittest.TestCase):

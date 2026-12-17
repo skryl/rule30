@@ -1,8 +1,8 @@
 import unittest
 
-from copper_guard_sharp import hits, replay, twins
-from coupler_wicket import mounted
-from orbits import sample
+from research.copper_guard.sharp.copper_guard_sharp import hits, replay, twins
+from research.coupler.wicket.coupler_wicket import mounted
+from research.general.orbits.orbits import sample
 
 
 class GuardSharpTests(unittest.TestCase):

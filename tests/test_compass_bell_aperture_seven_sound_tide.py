@@ -1,12 +1,12 @@
 import unittest
 from itertools import product
 
-from compass_bell import Target
-from compass_bell_aperture_seven_sound_tide import (
+from research.compass_bell.overview.compass_bell import Target
+from research.compass_bell_seven_sound.tide.compass_bell_aperture_seven_sound_tide import (
     CREST, CUT, anomaly, beat, mismatch, serial, source, trace,
 )
-from compass_queue import body
-from rule30 import Program
+from research.compass_queue.overview.compass_queue import body
+from research.general.rule30.rule30 import Program
 
 
 class TideTests(unittest.TestCase):

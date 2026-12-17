@@ -1,7 +1,7 @@
 import unittest
 
-from forward_loom_bend import READS, install, replay
-from orbits import sample
+from research.forward_loom.bend.forward_loom_bend import READS, install, replay
+from research.general.orbits.orbits import sample
 
 
 class BendTests(unittest.TestCase):

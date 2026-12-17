@@ -4,7 +4,7 @@ from contextlib import redirect_stdout
 from itertools import product
 from pathlib import Path
 
-from watch_head_canal_meter_thirteen_two import PAIRS, lean, replay, seed
+from research.watch_head_canal.meter_thirteen_two.watch_head_canal_meter_thirteen_two import PAIRS, lean, replay, seed
 
 
 class ThirteenTwoTests(unittest.TestCase):

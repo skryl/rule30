@@ -2,8 +2,8 @@
 
 import unittest
 
-from double_tape_probe_duo import DEMO, TICK, replay
-from orbits import EXE
+from research.double_tape.probe_duo.double_tape_probe_duo import DEMO, TICK, replay
+from research.general.orbits.orbits import EXE
 
 
 class Duo(unittest.TestCase):

@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-from double_relay_fixed import (State, assign, choose, commands, install, opening, replay,
+from research.double_relay.fixed.double_relay_fixed import (State, assign, choose, commands, install, opening, replay,
                                 slots, split, width)
-from double_relay_fold import step
-from orbits import sample
+from research.double_relay.fold.double_relay_fold import step
+from research.general.orbits.orbits import sample
 
 
 class FixedTests(unittest.TestCase):

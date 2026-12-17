@@ -1,11 +1,11 @@
 """Cross-check Chime using ordinary Rule 30 updates and exact closure."""
 import unittest
 
-from watch_head_canal_chime import (
+from research.watch_head_canal.chime.watch_head_canal_chime import (
     FLAG, NEGATIVE, POSITIVE, WORDS, Result, raw, replay, verify_safe, SITES, TAPS,
 )
-from compass_bell_aperture_seven_sound_port import load
-from compass_bell_aperture_seven_sound_two import step
+from research.compass_bell_seven_sound.port.compass_bell_aperture_seven_sound_port import load
+from research.compass_bell_seven_sound.two.compass_bell_aperture_seven_sound_two import step
 
 
 def taps(seed, tick):

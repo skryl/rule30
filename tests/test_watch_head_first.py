@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from compass_queue import evolve
-from orbits import EXE, sample
-from watch_head_first import (EDITS, HEADER, INPUTS, PERIOD, check_writes, install,
+from research.compass_queue.overview.compass_queue import evolve
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head.first.watch_head_first import (EDITS, HEADER, INPUTS, PERIOD, check_writes, install,
                               reference, replay)
-from watch_head_siren import LEFT
+from research.watch_head.siren.watch_head_siren import LEFT
 
 
 class FirstMark(TestCase):

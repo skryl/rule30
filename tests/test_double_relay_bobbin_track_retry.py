@@ -3,10 +3,10 @@ from itertools import islice
 from unittest import TestCase
 from unittest.mock import patch
 
-from compass_queue import Observer, encode, header, launch
-from compass_tally import Board
-from double_relay_bobbin_track_retry import CHANNELS, decode, default, windows
-from rule30 import Program
+from research.compass_queue.overview.compass_queue import Observer, encode, header, launch
+from research.compass.tally.compass_tally import Board
+from research.double_relay_bobbin_track.retry.double_relay_bobbin_track_retry import CHANNELS, decode, default, windows
+from research.general.rule30.rule30 import Program
 
 
 class Retry(TestCase):
@@ -70,7 +70,7 @@ class Retry(TestCase):
         self.assertEqual(work[-1].lag, 1)
 
     def test_eight_without_calibration(self):
-        with patch("double_relay_bobbin_track_retry.calibration", side_effect=AssertionError):
+        with patch("research.double_relay_bobbin_track.retry.double_relay_bobbin_track_retry.calibration", side_effect=AssertionError):
             work, _ = self.trial(("",)*8, "", 2)
             self.assertEqual([v.answer for v in work], [None, None])
 

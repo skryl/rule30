@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from orbits import EXE, sample
-from ray_listen import Readout, carry, crossing, decode, delta, pairs, rotate
-from rule30 import Row
+from research.general.orbits.orbits import EXE, sample
+from research.general.ray_listen.ray_listen import Readout, carry, crossing, decode, delta, pairs, rotate
+from research.general.rule30.rule30 import Row
 
 
 class ListenTest(unittest.TestCase):

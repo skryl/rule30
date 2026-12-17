@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from forward_loom_bobbin_fifo import send
-from forward_loom_bobbin_neutral import drive
-from forward_loom_bobbin_wrap import HIGH, survey, walk
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import send
+from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import drive
+from research.forward_loom_bobbin.wrap.forward_loom_bobbin_wrap import HIGH, survey, walk
 
 
 class TestWrap(TestCase):

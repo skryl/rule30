@@ -1,7 +1,7 @@
 import unittest
 
-from transit_instruction import ROOT
-from transit_junction import (EDGE, STEP, address, check_markers, clock, initial, intervention,
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.junction.transit_junction import (EDGE, STEP, address, check_markers, clock, initial, intervention,
                               marker, plan, program, read, state, verify)
 
 

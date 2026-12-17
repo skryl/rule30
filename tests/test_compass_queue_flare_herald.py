@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_herald import STARTS, read, replay
+from research.compass_queue.flare_herald.compass_queue_flare_herald import STARTS, read, replay
 
 
 class HeraldTest(unittest.TestCase):

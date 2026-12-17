@@ -1,11 +1,11 @@
 """The delimiter is read continuously, without consulting a return clock."""
 import unittest
 
-from double_tape_quad import Loop, _mode, _read, table
-from double_tape_quad_report import KEYS, LIMIT, WIDTH, detector, patch
-from double_tape_three_report import WEST, cut
-from orbits import sample
-from watch_head_fork import PRELOAD
+from research.double_tape.quad.double_tape_quad import Loop, _mode, _read, table
+from research.double_tape.quad_report.double_tape_quad_report import KEYS, LIMIT, WIDTH, detector, patch
+from research.double_tape.three_report.double_tape_three_report import WEST, cut
+from research.general.orbits.orbits import sample
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class TestReport(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 
-from compass_bell_aperture_seven_ripple import installed, probe, replay
-from compass_bell_aperture_seven_twist import encode, read_time
-from orbits import EXE, first
+from research.compass_bell.seven_ripple.compass_bell_aperture_seven_ripple import installed, probe, replay
+from research.compass_bell.seven_twist.compass_bell_aperture_seven_twist import encode, read_time
+from research.general.orbits.orbits import EXE, first
 
 
 class GeneratedBitEdits(unittest.TestCase):

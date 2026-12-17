@@ -1,6 +1,6 @@
 """Rebuild the eight four-bit layers for the uniform two-copy compiler."""
-from drum_east_lamp_short import lane
-from drum_east_lamp_double import word
+from research.drum.east_lamp_short.drum_east_lamp_short import lane
+from research.drum.east_lamp_double.drum_east_lamp_double import word
 
 
 def generate():

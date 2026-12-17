@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-import compass_four_alarm as wall
-import compass_four_counter as counter
-from compass_four import TICKS, WIDTH
-from orbits import sample
+from research.compass.four_alarm import compass_four_alarm as wall
+from research.compass.four_counter import compass_four_counter as counter
+from research.compass.four.compass_four import TICKS, WIDTH
+from research.general.orbits.orbits import sample
 
 
 class TestFourAlarm(TestCase):

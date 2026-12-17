@@ -1,8 +1,8 @@
 import unittest
 
-import hidden_tile_curtain as curtain
-from hidden_tile_balance import BLOCKS, MIDDLE, PIN, SHORT
-from rule30 import words
+from research.hidden_tile.curtain import hidden_tile_curtain as curtain
+from research.hidden_tile.balance.hidden_tile_balance import BLOCKS, MIDDLE, PIN, SHORT
+from research.general.rule30.rule30 import words
 
 
 class CurtainTest(unittest.TestCase):

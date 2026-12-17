@@ -1,6 +1,6 @@
 import unittest
 
-from canal_spare import approach, install, replay
+from research.canal.spare.canal_spare import approach, install, replay
 
 
 class SpareTests(unittest.TestCase):

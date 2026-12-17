@@ -1,11 +1,11 @@
 import unittest
 
-from branch import INVERSE_EXE
-from cyclic_scan_horn_siren import (
+from research.general.branches.branch import INVERSE_EXE
+from research.cyclic.scan_horn_siren.cyclic_scan_horn_siren import (
     BOOK, FLAG, POP, REPORT, commands, compiled, replay, source, written,
 )
-from hidden_tile_holly_nine_return import ALTERNATE, ARRIVE, advance, expand, packet
-from orbits import EXE
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import ALTERNATE, ARRIVE, advance, expand, packet
+from research.general.orbits.orbits import EXE
 
 
 class HornSiren(unittest.TestCase):

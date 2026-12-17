@@ -1,8 +1,9 @@
+from research import REPO_ROOT
 import re
 import unittest
 from pathlib import Path
 
-import watch_head_canal_encore as m
+from research.watch_head_canal.encore import watch_head_canal_encore as m
 
 
 class Encore(unittest.TestCase):
@@ -47,7 +48,7 @@ class Encore(unittest.TestCase):
                              [m.Q+31-1])
         _, preview = m.install("direct", 1, preview=True)
         self.assertEqual(ref.data[-len(preview.data):], preview.data)
-        file = Path(m.__file__).parent/"Rule30"/"WatchHeadCanalEncore.lean"
+        file = REPO_ROOT/"Rule30"/"WatchHeadCanalEncore.lean"
         x = re.search(r"^def initial : Nat := forkNat% (0x[0-9a-f]+)$", file.read_text(), re.M)
         self.assertEqual(int(x.group(1), 16), int(preview.data[::-1], 2))
 

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from queue_dial_flint import STAMP, check, matches, port, startup, trace
+from research.queue_dial.flint.queue_dial_flint import STAMP, check, matches, port, startup, trace
 
 
 class Flint(unittest.TestCase):

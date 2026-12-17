@@ -1,7 +1,7 @@
 import unittest
 
-from quick_library_steer import base
-from quick_library_steer_switch import OPS, PINS, act, home, install, replay
+from research.quick_library.steer.quick_library_steer import base
+from research.quick_library.steer_switch.quick_library_steer_switch import OPS, PINS, act, home, install, replay
 
 
 class Switch(unittest.TestCase):

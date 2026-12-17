@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_tall import GUARD, IGNORE, MASKS, PINS, WORDS, launch, replay, result, start, votes
+from research.queue_dial.tall.queue_dial_tall import GUARD, IGNORE, MASKS, PINS, WORDS, launch, replay, result, start, votes
 
 
 class DialTallTest(unittest.TestCase):

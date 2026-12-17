@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from hidden_tile_holly_sixteen import LIVE, SENT, pulse, replay
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import LIVE, SENT, pulse, replay
 
 
 class SixteenTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from copper_peal import HIGH, WORDS, command, pins, state, step, trace
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.copper.peal.copper_peal import HIGH, WORDS, command, pins, state, step, trace
+from research.general.orbits.orbits import EXE
 
 
 class TestPeal(TestCase):

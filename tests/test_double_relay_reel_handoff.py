@@ -2,15 +2,15 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_reel_handoff import (ALIGN, BACK, FRONT, WIRE, board, replay, tail)
-from double_relay_reel_three import code, update
-from forward_loom_carousel import update as layer_step
-from hidden_tile_holly import ENTRY, PHASES, WIDTHS, packet
-from hidden_tile_holly_home import load
-from orbits import EXE, sample
-from relay import evolve
-from rule30 import Row
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.reel_handoff.double_relay_reel_handoff import (ALIGN, BACK, FRONT, WIRE, board, replay, tail)
+from research.double_relay.reel_three.double_relay_reel_three import code, update
+from research.forward_loom.carousel.forward_loom_carousel import update as layer_step
+from research.hidden_tile.holly.hidden_tile_holly import ENTRY, PHASES, WIDTHS, packet
+from research.hidden_tile.holly_home.hidden_tile_holly_home import load
+from research.general.orbits.orbits import EXE, sample
+from research.general.packets.relay import evolve
+from research.general.rule30.rule30 import Row
 
 
 class Handoff(unittest.TestCase):

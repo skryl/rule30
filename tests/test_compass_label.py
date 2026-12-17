@@ -1,6 +1,6 @@
 import unittest
 
-from compass_label import TABLE, label, replay
+from research.compass.write.compass_label import TABLE, label, replay
 
 
 class LabelTest(unittest.TestCase):

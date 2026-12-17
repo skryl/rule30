@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_damask import TWIST, replay, trial
+from research.copper.damask.copper_damask import TWIST, replay, trial
 
 
 class TestDamask(TestCase):

@@ -1,9 +1,9 @@
 """Independent full-cone checks for the damaged and repaired 0110 write."""
 import unittest
 
-from orbits import first, sample
-from watch_head_canal import SAFE, lay, verify_safe
-from watch_head_canal_chime import DATE, FLAG, POSITIVE, SITES, WORDS
+from research.general.orbits.orbits import first, sample
+from research.watch_head_canal.overview.watch_head_canal import SAFE, lay, verify_safe
+from research.watch_head_canal.chime.watch_head_canal_chime import DATE, FLAG, POSITIVE, SITES, WORDS
 
 ROW = lay(0, POSITIVE)
 LOSS = (138, 171)

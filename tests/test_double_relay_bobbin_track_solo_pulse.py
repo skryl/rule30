@@ -1,9 +1,9 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from double_relay_bobbin_track_solo_pulse import PROGRAM, replay, ring
-from double_relay_bobbin_track_solo_drift import pack
-from rule30 import Program
+from research.double_relay_bobbin_track.solo_pulse.double_relay_bobbin_track_solo_pulse import PROGRAM, replay, ring
+from research.double_relay_bobbin_track.solo_drift.double_relay_bobbin_track_solo_drift import pack
+from research.general.rule30.rule30 import Program
 
 
 class PulseTests(TestCase):

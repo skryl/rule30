@@ -3,9 +3,9 @@
 import unittest
 from hashlib import sha256
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_toll_east_strike_grid import PLAIN, Slot, check_gate, lyric, replay, seed, western
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta_toll_east.strike_grid.penta_toll_east_strike_grid import PLAIN, Slot, check_gate, lyric, replay, seed, western
 
 
 class StrikeGrid(unittest.TestCase):

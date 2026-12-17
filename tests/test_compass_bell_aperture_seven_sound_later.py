@@ -1,6 +1,6 @@
 import unittest
 
-import compass_bell_aperture_seven_sound_later as later
+from research.compass_bell_seven_sound.later import compass_bell_aperture_seven_sound_later as later
 
 
 class LaterTests(unittest.TestCase):

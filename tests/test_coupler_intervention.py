@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_wake import seed
-from orbits import sample
+from research.coupler.wake.coupler_wake import seed
+from research.general.orbits.orbits import sample
 
 
 def edited(word, tick, end, backend):

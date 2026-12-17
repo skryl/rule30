@@ -18,8 +18,8 @@ for(let k=1006;k>=0;k--){
 }
 const native=spawnSync(process.env.PYTHON??"python3",["-c",`
 import hashlib
-from quick_stop_free_span import compile_many
-from quick_stop_free import encode
+from research.quick_stop.free_span.quick_stop_free_span import compile_many
+from research.quick_stop.free.quick_stop_free import encode
 
 h = hashlib.sha256()
 for _, bits in compile_many(range(1007)):

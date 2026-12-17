@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from coupler_surge import amplify, crossing
+from research.coupler.surge.coupler_surge import amplify, crossing
 
 
 class SurgeTests(unittest.TestCase):

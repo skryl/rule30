@@ -2,10 +2,10 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from double_live_grid import Instruction as I, State
-from two_column import IDLE, prescribe, replay, wire
-from two_column_machine import capacity, cell, complete_pair, layout, pair_schedule, schedule
-from two_reach_pool import catalog
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.two.column.two_column import IDLE, prescribe, replay, wire
+from research.two.column_machine.two_column_machine import capacity, cell, complete_pair, layout, pair_schedule, schedule
+from research.two_reach.pool.two_reach_pool import catalog
 
 COUNTDOWN = I("decX", 0, 1), I("halt")
 

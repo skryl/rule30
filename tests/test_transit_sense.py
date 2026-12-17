@@ -3,9 +3,9 @@ from itertools import product
 from functools import reduce
 from operator import xor
 
-from transit_instruction import ROOT, physical
-from transit_lag import gate
-from transit_sense import Receiver, advance, compile_receiver, difference, program, replay, source
+from research.transit.instruction.transit_instruction import ROOT, physical
+from research.transit.lag.transit_lag import gate
+from research.transit.sense.transit_sense import Receiver, advance, compile_receiver, difference, program, replay, source
 
 
 class SenseTest(unittest.TestCase):

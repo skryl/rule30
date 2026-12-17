@@ -1,6 +1,6 @@
 import unittest
 
-import motor_echo as echo
+from research.motor.echo import motor_echo as echo
 
 
 class CounterEcho(unittest.TestCase):

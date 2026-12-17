@@ -2,7 +2,7 @@ import random
 import unittest
 from itertools import product
 
-import quick_library_pulse_loop as loop
+from research.quick_library.pulse_loop import quick_library_pulse_loop as loop
 
 
 class StationaryControl(unittest.TestCase):

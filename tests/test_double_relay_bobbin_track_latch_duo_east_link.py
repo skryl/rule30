@@ -1,7 +1,7 @@
 """On both input bits the moving ray edit forces an early response."""
 from unittest import TestCase
 
-from double_relay_bobbin_track_latch_duo_east_link import contacts, jump_mod, multiplier
+from research.double_relay_bobbin_track.latch_duo_east_link.double_relay_bobbin_track_latch_duo_east_link import contacts, jump_mod, multiplier
 
 
 class Sender(TestCase):

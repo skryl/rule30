@@ -2,7 +2,7 @@ import re
 import unittest
 from pathlib import Path
 
-from center_certificate import Prefixes
+from research.general.center.center_certificate import Prefixes
 
 
 class CenterColumn(unittest.TestCase):

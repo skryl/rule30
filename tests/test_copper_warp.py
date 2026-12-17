@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_warp import replay
+from research.copper.warp.copper_warp import replay
 
 
 class TestWarp(TestCase):

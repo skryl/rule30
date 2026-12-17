@@ -1,7 +1,7 @@
 import unittest
 
-from rule30 import words
-from track_signal import body, replay, trace, turn
+from research.general.rule30.rule30 import words
+from research.track.signal.track_signal import body, replay, trace, turn
 
 
 class TrackSignalTests(unittest.TestCase):

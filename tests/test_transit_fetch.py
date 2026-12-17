@@ -3,8 +3,8 @@ import unittest
 from itertools import product
 from pathlib import Path
 
-import transit_fetch as tf
-from orbits import EXE
+from research.transit.fetch import transit_fetch as tf
+from research.general.orbits.orbits import EXE
 
 
 class Fetch(unittest.TestCase):

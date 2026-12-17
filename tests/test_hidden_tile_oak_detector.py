@@ -2,7 +2,7 @@
 
 from unittest import TestCase
 
-from hidden_tile_oak_detector import LENGTH, WORD, matches, wave
+from research.hidden_tile.oak_detector.hidden_tile_oak_detector import LENGTH, WORD, matches, wave
 
 
 class TestOakDetector(TestCase):

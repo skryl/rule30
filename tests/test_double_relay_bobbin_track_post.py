@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_track_beam import schedule
-from double_relay_bobbin_track_post import Appointment, CASES, RULES, mount, replay, track
-from orbits import EXE, sample
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay_bobbin_track.beam.double_relay_bobbin_track_beam import schedule
+from research.double_relay_bobbin_track.post.double_relay_bobbin_track_post import Appointment, CASES, RULES, mount, replay, track
+from research.general.orbits.orbits import EXE, sample
 
 
 class PostTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from watch_head_canal_sluice import flight, moving_band, place, source
+from research.watch_head_canal.sluice.watch_head_canal_sluice import flight, moving_band, place, source
 
 
 class SluiceTests(unittest.TestCase):

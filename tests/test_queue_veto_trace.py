@@ -1,7 +1,7 @@
 """Causal samples on the shortened uninterrupted receiver."""
 from unittest import TestCase
 
-from queue_veto_trace import layout, replay, survey
+from research.queue_veto.trace.queue_veto_trace import layout, replay, survey
 
 
 class Trace(TestCase):

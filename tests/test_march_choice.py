@@ -1,8 +1,8 @@
 import unittest
 
-from march_choice import queries, replay
-from penta_counter import TRANSFER, Symbol
-from penta_triad import Token, visit
+from research.march.choice.march_choice import queries, replay
+from research.penta.counter.penta_counter import TRANSFER, Symbol
+from research.penta.triad.penta_triad import Token, visit
 
 
 class ChoiceTests(unittest.TestCase):

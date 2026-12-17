@@ -3,7 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from coupler_climb import emit, replay
+from research.coupler.climb.coupler_climb import emit, replay
 
 
 class TestClimb(unittest.TestCase):

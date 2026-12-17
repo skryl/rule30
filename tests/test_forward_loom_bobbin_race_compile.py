@@ -1,12 +1,12 @@
 import itertools
 import unittest
 
-from cyclic_scan_bobbin_circuit import (
+from research.cyclic.scan_bobbin_circuit.cyclic_scan_bobbin_circuit import (
     adapt, both, generations, neither, on_wire, route, value,
 )
-from forward_loom_bobbin_fifo import scan
-from forward_loom_bobbin_race import lift, pack, race
-from forward_loom_bobbin_race_compile import Le, Words, example, execute
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import scan
+from research.forward_loom_bobbin.race.forward_loom_bobbin_race import lift, pack, race
+from research.forward_loom_bobbin.race_compile.forward_loom_bobbin_race_compile import Le, Words, example, execute
 
 
 class IntegerCircuitTests(unittest.TestCase):

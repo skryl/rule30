@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 import unittest
 
-from hidden_tile_holly_apex_eye import certificates, replay, PERIOD
+from research.hidden_tile.holly_apex_eye.hidden_tile_holly_apex_eye import certificates, replay, PERIOD
 
 
 class EyeTests(unittest.TestCase):

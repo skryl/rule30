@@ -1,6 +1,6 @@
 import unittest
 
-import front_pair
+from research.general.traveling_pair import front_pair
 
 
 class TravelingPair(unittest.TestCase):

@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import word
-from hidden_tile_holly_sixteen import WIDTHS
-from tag_relay_apex_message import MESSAGES
-from tag_relay_apex_retry_gate import RECLOSE, RETRY, decode, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import word
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import WIDTHS
+from research.tag_relay_apex.overview.tag_relay_apex_message import MESSAGES
+from research.tag_relay_apex.retry_gate.tag_relay_apex_retry_gate import RECLOSE, RETRY, decode, replay
 
 
 class RetryGate(unittest.TestCase):

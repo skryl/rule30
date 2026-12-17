@@ -1,6 +1,6 @@
 import unittest
 
-from quick_stop_cadence_parity import (
+from research.quick_stop.cadence_parity.quick_stop_cadence_parity import (
     COLUMNS, INPUT, SITES, SUPPORT, WAIT, decode, observe, replay, seed,
 )
 

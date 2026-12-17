@@ -1,9 +1,9 @@
 import unittest
 
-from coupler_beacon import probe, sequence
-from double_relay_bobbin_track_layout import Layout, Row
-from double_relay_bobbin_track_symbolic import chunks, initial
-from double_relay_bobbin_track_twin import EXAMPLE, State, initial as twin, rows
+from research.coupler.beacon.coupler_beacon import probe, sequence
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_layout import Layout, Row
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_symbolic import chunks, initial
+from research.double_relay_bobbin_track.twin.double_relay_bobbin_track_twin import EXAMPLE, State, initial as twin, rows
 
 
 class BeaconTests(unittest.TestCase):

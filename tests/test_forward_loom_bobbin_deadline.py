@@ -1,11 +1,11 @@
 import itertools
 import unittest
 
-from forward_loom_bobbin_cubic import release
-from forward_loom_bobbin_deadline import replay, script
-from forward_loom_bobbin_depth import literal
-from forward_loom_bobbin_fifo import SOURCE, send
-from forward_loom_bobbin_race import pack
+from research.forward_loom_bobbin.cubic.forward_loom_bobbin_cubic import release
+from research.forward_loom_bobbin.deadline.forward_loom_bobbin_deadline import replay, script
+from research.forward_loom_bobbin.depth.forward_loom_bobbin_depth import literal
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import SOURCE, send
+from research.forward_loom_bobbin.race.forward_loom_bobbin_race import pack
 
 
 class DeadlineTests(unittest.TestCase):

@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_chime import Line, decode, encode, phase, span
-from compass_gray import Words, state
-from compass_radix import (active, compare, modulus, observe, pair, path, program_for,
+from research.compass.chime.compass_chime import Line, decode, encode, phase, span
+from research.compass.gray.compass_gray import Words, state
+from research.compass.radix.compass_radix import (active, compare, modulus, observe, pair, path, program_for,
                            rank, recover, replay, setting, start)
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class TestCompassRadix(TestCase):

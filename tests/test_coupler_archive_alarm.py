@@ -1,8 +1,8 @@
 import unittest
 
-from coupler_archive_alarm import compile_pair, replay, span
-from moving_reel_march_triple import RECORD
-from orbits import EXE, sample
+from research.coupler.archive_alarm.coupler_archive_alarm import compile_pair, replay, span
+from research.moving_reel.march_triple.moving_reel_march_triple import RECORD
+from research.general.orbits.orbits import EXE, sample
 
 
 class ArchiveAlarmTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from transit_burst import (LAP, PERIOD, PORTS, RAILS, ROOT, WIDTH, Port, advance,
+from research.transit.burst.transit_burst import (LAP, PERIOD, PORTS, RAILS, ROOT, WIDTH, Port, advance,
                            decode, pads, port, replay, samples, source, verify)
 
 

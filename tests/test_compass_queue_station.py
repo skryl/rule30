@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from compass_queue_station import COPY, PANEL, Request, bare, evolve, launch, rise
+from research.compass_queue.station.compass_queue_station import COPY, PANEL, Request, bare, evolve, launch, rise
 
 
 class TestCompassQueueStation(TestCase):

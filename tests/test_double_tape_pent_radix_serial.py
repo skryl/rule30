@@ -1,6 +1,6 @@
 import unittest
 
-from double_tape_pent_radix_serial import PAIRS, PERIOD, replay
+from research.double_tape_pent.radix_serial.double_tape_pent_radix_serial import PAIRS, PERIOD, replay
 
 
 class RadixSerialTest(unittest.TestCase):

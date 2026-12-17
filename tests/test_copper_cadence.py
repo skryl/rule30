@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_cadence import check, request, start_at
-from copper_chant import relay
+from research.copper.cadence.copper_cadence import check, request, start_at
+from research.copper.chant.copper_chant import relay
 
 
 class TestCadence(TestCase):

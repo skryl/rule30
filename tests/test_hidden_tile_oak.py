@@ -2,13 +2,13 @@
 
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_oak import (
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.oak.hidden_tile_oak import (
     LEFT, PART, PERIOD, anchor, delay, found, install, length, prefix, replay, script,
 )
-from hidden_tile_oak_detector import WORD
-from orbits import EXE
-from watch_head_fork import PRELOAD
+from research.hidden_tile.oak_detector.hidden_tile_oak_detector import WORD
+from research.general.orbits.orbits import EXE
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class DetectorTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 import os
 import unittest
 
-from double_relay_bobbin_track_latch_span import detect, highs
-from double_relay_bobbin_track_seven import (
+from research.double_relay_bobbin_track.latch_span.double_relay_bobbin_track_latch_span import detect, highs
+from research.double_relay_bobbin_track.seven.double_relay_bobbin_track_seven import (
     BLOCK, ROUND, SLOT, START, block, delay, listen, parameters, replay,
 )
 

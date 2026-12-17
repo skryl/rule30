@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from watch_head_canal_diagonal import hop, jointly, survivors, witness
-from watch_head_canal_rigidity import B, ENTRY, possible, predecessor, verify
+from research.watch_head_canal.diagonal.watch_head_canal_diagonal import hop, jointly, survivors, witness
+from research.watch_head_canal.rigidity.watch_head_canal_rigidity import B, ENTRY, possible, predecessor, verify
 
 
 class CanalRigidity(TestCase):

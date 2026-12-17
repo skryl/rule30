@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-import compass_bell_aperture_seven_sound_rivet as r
+from research.compass_bell_seven_sound.rivet import compass_bell_aperture_seven_sound_rivet as r
 
 
 class Rivet(unittest.TestCase):

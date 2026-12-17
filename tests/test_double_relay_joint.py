@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_joint import (
+from research.double_relay.joint.double_relay_joint import (
     Observation, STOCK, contact, line, location, start, taps, trace,
 )
-from double_relay_orbit import _advance, _schedule
-from orbits import sample
+from research.double_relay.orbit.double_relay_orbit import _advance, _schedule
+from research.general.orbits.orbits import sample
 
 
 def expected(x, y, steps, mask=None):

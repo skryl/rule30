@@ -1,7 +1,7 @@
 import unittest
 
-from drum_pitch_logic_intake_tree import LAUNCH, MUX, OUTLETS, generations, install, replay
-from orbits import EXE
+from research.drum.pitch_logic_intake_tree.drum_pitch_logic_intake_tree import LAUNCH, MUX, OUTLETS, generations, install, replay
+from research.general.orbits.orbits import EXE
 
 
 class TreeTests(unittest.TestCase):

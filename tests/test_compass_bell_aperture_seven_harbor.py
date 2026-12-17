@@ -1,7 +1,7 @@
 import unittest
 
-import compass_bell_aperture_seven_harbor as station
-import compass_bell_aperture_seven_well as well
+from research.compass_bell.seven_harbor import compass_bell_aperture_seven_harbor as station
+from research.compass_bell.seven_well import compass_bell_aperture_seven_well as well
 
 
 class Stationary(unittest.TestCase):

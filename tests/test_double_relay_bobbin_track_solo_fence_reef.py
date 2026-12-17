@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_solo_fence_reef import (
+from research.double_relay_bobbin_track.solo_fence_reef.double_relay_bobbin_track_solo_fence_reef import (
     EMIT, STATES, STOCK, mux, program, replay, stream,
 )
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class ReefTests(TestCase):

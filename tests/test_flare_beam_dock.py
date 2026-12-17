@@ -1,6 +1,6 @@
 import unittest
 
-from flare_beam_dock import prepare, run
+from research.flare.beam_dock.flare_beam_dock import prepare, run
 
 
 class BeamDock(unittest.TestCase):

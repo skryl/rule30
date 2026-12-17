@@ -1,8 +1,8 @@
 import unittest
 
-from double_relay_slope import (CODE, State, amount, base, dispatch, install,
+from research.double_relay.slope.double_relay_slope import (CODE, State, amount, base, dispatch, install,
                                 observe, replay, step)
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class SlopeTests(unittest.TestCase):

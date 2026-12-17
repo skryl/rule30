@@ -2,7 +2,7 @@
 import unittest
 from itertools import product
 
-from counted import NAMES, TRIT, prepare, replay
+from research.general.counted.counted import NAMES, TRIT, prepare, replay
 
 
 class Countdown(unittest.TestCase):

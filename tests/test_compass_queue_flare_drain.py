@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from compass_queue_flare_drain import Geometry, IDLE, PROGRAM, family, install, replay, tape
+from research.compass_queue.flare_drain.compass_queue_flare_drain import Geometry, IDLE, PROGRAM, family, install, replay, tape
 
 
 class Drain(unittest.TestCase):

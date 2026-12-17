@@ -2,8 +2,8 @@ import unittest
 from itertools import product
 from random import Random
 
-from two_feedback_five import MAPS
-from penta_drive import SWITCHED, local, replay
+from research.two_feedback.five.two_feedback_five import MAPS
+from research.penta.drive.penta_drive import SWITCHED, local, replay
 
 
 class DriveTests(unittest.TestCase):

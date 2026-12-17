@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_corridor import bank, place, replay, slot
+from research.queue_dial.corridor.queue_dial_corridor import bank, place, replay, slot
 
 
 class DialCorridorTest(unittest.TestCase):

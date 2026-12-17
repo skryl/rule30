@@ -1,7 +1,7 @@
 import unittest
 
-from two_five_rate import KEYS, SYMBOL, State, decode, replay, seed, tape, verify
-from two_five_maps import codes
+from research.two.five_rate.two_five_rate import KEYS, SYMBOL, State, decode, replay, seed, tape, verify
+from research.two.five_maps.two_five_maps import codes
 
 
 class RateTest(unittest.TestCase):

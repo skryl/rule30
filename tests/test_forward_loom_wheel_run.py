@@ -1,13 +1,13 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_wheel_run import (
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom.wheel_run.forward_loom_wheel_run import (
     ADMIT, CHILD, INJECT, PACKETS, PERIOD, PORT, _flight, _word, board,
     packed_west, replay, windows,
 )
-from orbits import EXE, sample
-from rule30 import Row
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
 
 
 class WheelRunTests(unittest.TestCase):

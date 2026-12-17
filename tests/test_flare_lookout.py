@@ -2,8 +2,8 @@ import re
 import unittest
 from pathlib import Path
 
-from flare_lookout import STATES, board, choose, diagnostic, direct, masks, motion, replay
-from orbits import sample
+from research.flare.lookout.flare_lookout import STATES, board, choose, diagnostic, direct, masks, motion, replay
+from research.general.orbits.orbits import sample
 
 
 class Lookout(unittest.TestCase):

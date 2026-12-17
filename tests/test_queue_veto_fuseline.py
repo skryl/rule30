@@ -1,7 +1,7 @@
 import unittest
 
-from queue_veto_fuseline import observe, relay, seed
-from rule30 import words
+from research.queue_veto.fuseline.queue_veto_fuseline import observe, relay, seed
+from research.general.rule30.rule30 import words
 
 
 class FuseLineTests(unittest.TestCase):

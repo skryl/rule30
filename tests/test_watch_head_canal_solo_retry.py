@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import watch_head_canal_solo_retry as retry
-from watch_head_canal_solo_armed import C, D, F, hop
+from research.watch_head_canal.solo_retry import watch_head_canal_solo_retry as retry
+from research.watch_head_canal.solo_armed.watch_head_canal_solo_armed import C, D, F, hop
 
 
 class RetryTests(unittest.TestCase):

@@ -2,12 +2,12 @@ from itertools import accumulate
 import random
 import unittest
 
-from compass_queue import body
-from double_relay_bobbin_track_latch_doublet import listen, pairs
-from double_relay_bobbin_track_latch_order import gaps
-from track_origin import initial
-from track_clock_repeat import latch
-from track_signal import encode
+from research.compass_queue.overview.compass_queue import body
+from research.double_relay_bobbin_track.latch_doublet.double_relay_bobbin_track_latch_doublet import listen, pairs
+from research.double_relay_bobbin_track.latch_order.double_relay_bobbin_track_latch_order import gaps
+from research.track.origin.track_origin import initial
+from research.track.clock_repeat.track_clock_repeat import latch
+from research.track.signal.track_signal import encode
 
 
 class DoubletTest(unittest.TestCase):

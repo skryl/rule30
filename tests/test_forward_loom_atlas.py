@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from forward_loom_atlas import commands, initial, replay, timing
+from research.forward_loom.atlas.forward_loom_atlas import commands, initial, replay, timing
 
 
 class AtlasTests(unittest.TestCase):

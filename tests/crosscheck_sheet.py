@@ -5,11 +5,11 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from double_live_grid import Instruction, State
-from two_column import wire
-from two_column_sheet import TRANSFER, schedule
-from two_column_regions import canonical, cascade, check as ranked, limit as budget, ranks
-from two_reach_pool import catalog
+from research.double.live_grid.double_live_grid import Instruction, State
+from research.two.column.two_column import wire
+from research.two.column_sheet.two_column_sheet import TRANSFER, schedule
+from research.two.column_regions.two_column_regions import canonical, cascade, check as ranked, limit as budget, ranks
+from research.two_reach.pool.two_reach_pool import catalog
 
 
 def check():

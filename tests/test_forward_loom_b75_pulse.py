@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_b75_pulse import VALID, board, replay, warning
+from research.forward_loom.b75_pulse.forward_loom_b75_pulse import VALID, board, replay, warning
 
 
 class Pulse(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 
-from compass_tally import evolve
-from rule30 import Program
-from track_pair_read_shift import previous, replay
-from track_flag_walk import Reader
+from research.compass.tally.compass_tally import evolve
+from research.general.rule30.rule30 import Program
+from research.track_pair_read.shift.track_pair_read_shift import previous, replay
+from research.track_flag.walk.track_flag_walk import Reader
 
 
 class ShiftTest(unittest.TestCase):

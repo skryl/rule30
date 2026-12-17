@@ -2,8 +2,8 @@ from pathlib import Path
 import re
 from unittest import TestCase, skipUnless
 
-from moving_link import locks, replay, sharp
-from orbits import EXE
+from research.moving.link.moving_link import locks, replay, sharp
+from research.general.orbits.orbits import EXE
 
 
 class MovingLink(TestCase):

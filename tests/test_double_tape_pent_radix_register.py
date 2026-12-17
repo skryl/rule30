@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from double_tape_pent_radix_register import (
+from research.double_tape_pent.radix_register.double_tape_pent_radix_register import (
     COPY, HOLD, KEEP, PAIRS, PARITY, PERIOD, PHASE, SWAP, delayed, replay,
 )
 

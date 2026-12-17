@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_flare_mark import board, launches, patch, replay, word
+from research.coupler.flare_mark.coupler_flare_mark import board, launches, patch, replay, word
 
 
 class FlareMarkTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_order import commands, offset
-from compass_bell_aperture_seven_source import binary
+from research.compass_bell.seven_order.compass_bell_aperture_seven_order import commands, offset
+from research.compass_bell.seven_source.compass_bell_aperture_seven_source import binary
 
 
 class OrderedCommands(unittest.TestCase):

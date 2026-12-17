@@ -1,6 +1,6 @@
 import unittest
 
-from two_feedback import replay, seed
+from research.two_feedback.overview.two_feedback import replay, seed
 
 
 class FeedbackTest(unittest.TestCase):

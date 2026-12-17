@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-import double_live_paths as d
-from double_live_grid import Instruction as I, State
-from two_feedback_cross import cost
+from research.double.live_paths import double_live_paths as d
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.two_feedback.cross.two_feedback_cross import cost
 
 
 class PathsTest(TestCase):

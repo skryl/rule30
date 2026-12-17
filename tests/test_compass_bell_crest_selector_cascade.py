@@ -1,7 +1,7 @@
 import unittest
 
-import compass_bell_crest_selector_cascade as s
-from orbits import EXE
+from research.compass_bell.crest_selector_cascade import compass_bell_crest_selector_cascade as s
+from research.general.orbits.orbits import EXE
 
 
 class CascadeTest(unittest.TestCase):

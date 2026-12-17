@@ -1,11 +1,11 @@
 import unittest
 from itertools import islice
 
-from compass_growth_counter_race_chase import (
+from research.compass_growth.counter_race_chase.compass_growth_counter_race_chase import (
     Pair, Point, Watch, command, decode, meeting, observe, replay, route, taps, tick, walk,
 )
-from compass_growth_counter_race_store import frames
-from compass_growth_counter_race_sum import encode, replay as suffix_replay
+from research.compass_growth.counter_race_store.compass_growth_counter_race_store import frames
+from research.compass_growth.counter_race_sum.compass_growth_counter_race_sum import encode, replay as suffix_replay
 
 
 class TestChase(unittest.TestCase):

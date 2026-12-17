@@ -1,10 +1,10 @@
 import unittest
 
-from rule30 import Program
-from track_flag_recall import date, limits, marker, query, scheduled, verify
-from track_flag_slate import log2, signal, span, ticket
-from track_flag_slate_replay import block, square, window
-from track_pair_read_serial import panel
+from research.general.rule30.rule30 import Program
+from research.track_flag.recall.track_flag_recall import date, limits, marker, query, scheduled, verify
+from research.track_flag.slate.track_flag_slate import log2, signal, span, ticket
+from research.track_flag.slate.track_flag_slate_replay import block, square, window
+from research.track_pair_read.overview.track_pair_read_serial import panel
 
 
 class RecallTest(unittest.TestCase):

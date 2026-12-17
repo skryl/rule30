@@ -1,8 +1,8 @@
 import unittest
 
-from compass_queue import encode
-from rule30 import Program, words
-from track_quorum_checkpoint import allocation, budget, physical
+from research.compass_queue.overview.compass_queue import encode
+from research.general.rule30.rule30 import Program, words
+from research.track_quorum.checkpoint.track_quorum_checkpoint import allocation, budget, physical
 
 
 class CheckpointTests(unittest.TestCase):

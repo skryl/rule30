@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from quick_stop_cadence_memory import MASKS, put, replay, verify_table
+from research.quick_stop.cadence_memory.quick_stop_cadence_memory import MASKS, put, replay, verify_table
 
 
 class RegisterTests(unittest.TestCase):

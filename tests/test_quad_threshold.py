@@ -3,10 +3,10 @@
 from itertools import product
 import unittest
 
-import quad_branch as branch
-import quad_threshold as m
-import quad_tally as tally
-from orbits import EXE
+from research.quad.branch import quad_branch as branch
+from research.quad.threshold import quad_threshold as m
+from research.quad.tally import quad_tally as tally
+from research.general.orbits.orbits import EXE
 
 
 class ThresholdTests(unittest.TestCase):

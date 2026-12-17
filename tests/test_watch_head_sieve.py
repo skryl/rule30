@@ -1,8 +1,8 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, sample
-from watch_head_sentry import CORE, VALID, board, tick
-from watch_head_sieve import (
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head.sentry.watch_head_sentry import CORE, VALID, board, tick
+from research.watch_head.sieve.watch_head_sieve import (
     ALLOWED, BASE, GUARD, LINE, RAW, Record, frontier, number, replay, safe,
 )
 

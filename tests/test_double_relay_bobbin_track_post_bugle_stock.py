@@ -1,12 +1,12 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_track_post_bugle_stock import (
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay_bobbin_track.post_bugle_stock.double_relay_bobbin_track_post_bugle_stock import (
     board, extra, geometry, pack, parse, replay,
 )
-from hidden_tile_holly_home import stock
-from orbits import EXE
+from research.hidden_tile.holly_home.hidden_tile_holly_home import stock
+from research.general.orbits.orbits import EXE
 
 
 class StockTests(unittest.TestCase):

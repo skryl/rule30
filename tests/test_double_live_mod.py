@@ -2,9 +2,9 @@ from dataclasses import replace
 from itertools import islice
 from unittest import TestCase
 
-import double_live_mod as mod
-from orbits import sample
-from two_halve import STRIDE, WORD
+from research.double.live_mod import double_live_mod as mod
+from research.general.orbits.orbits import sample
+from research.two.halve.two_halve import STRIDE, WORD
 
 
 def levels(visits):

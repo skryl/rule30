@@ -1,8 +1,8 @@
 import unittest
 
-from orbits import EXE
-from queue_dial_bearing import calendar, initial, replay
-from rule30 import Program
+from research.general.orbits.orbits import EXE
+from research.queue_dial.bearing.queue_dial_bearing import calendar, initial, replay
+from research.general.rule30.rule30 import Program
 
 
 class Bearing(unittest.TestCase):

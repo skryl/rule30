@@ -1,7 +1,7 @@
 import unittest
 
-from queue_dial_tri import MASKS, PINS, TABLE, source
-from watch_head_canal_needle import age
+from research.queue_dial.tri.queue_dial_tri import MASKS, PINS, TABLE, source
+from research.watch_head_canal.needle.watch_head_canal_needle import age
 
 
 def launches(mask):

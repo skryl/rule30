@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_bellows import replay, reports, slopes
+from research.copper.bellows.copper_bellows import replay, reports, slopes
 
 
 class TestBellows(TestCase):

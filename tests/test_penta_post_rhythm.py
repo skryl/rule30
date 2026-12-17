@@ -1,7 +1,7 @@
 import unittest
 
-from penta_post_rhythm import copy, examples, insert, interval
-from rule30 import Row, words
+from research.penta.post_rhythm.penta_post_rhythm import copy, examples, insert, interval
+from research.general.rule30.rule30 import Row, words
 
 
 class PostRhythm(unittest.TestCase):

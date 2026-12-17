@@ -1,9 +1,9 @@
 """Check clock cost, inert guards, raw assignment sites and complete Bobbin continuations."""
 import unittest
 
-from forward_loom_bobbin_cubic import prepare, release, replay, route, timer
-from forward_loom_bobbin_fifo import SOURCE, scan, send
-from rule30 import words
+from research.forward_loom_bobbin.cubic.forward_loom_bobbin_cubic import prepare, release, replay, route, timer
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import SOURCE, scan, send
+from research.general.rule30.rule30 import words
 
 
 def turn(digits, cycles):

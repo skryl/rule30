@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from double_relay_radix import SPIN, Table, compile_table, current, install, position, replay
-from orbits import sample
-from rule30 import Row
+from research.double_relay.radix.double_relay_radix import SPIN, Table, compile_table, current, install, position, replay
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 def reference(y, table):

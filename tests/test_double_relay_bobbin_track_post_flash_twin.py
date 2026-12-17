@@ -3,14 +3,14 @@ from ast import literal_eval
 from pathlib import Path
 import unittest
 
-from double_relay_bobbin_track_post_flash_twin import (
+from research.double_relay_bobbin_track.post_flash_twin.double_relay_bobbin_track_post_flash_twin import (
     FIRST, MOUTH, START, alignment, bridge, build, check, fronts, launch,
     site, update, walk,
 )
-from flare_first import packed as bits
-from flare_inverter import past
-from orbits import sample
-from penta_bridge import TICK, packed
+from research.flare.first.flare_first import packed as bits
+from research.flare.inverter.flare_inverter import past
+from research.general.orbits.orbits import sample
+from research.penta.bridge.penta_bridge import TICK, packed
 
 
 class TestTwin(unittest.TestCase):

@@ -2,8 +2,8 @@
 
 import unittest
 
-from double_tape_probe_mirror import TICK, replay
-from orbits import EXE
+from research.double_tape.probe_mirror.double_tape_probe_mirror import TICK, replay
+from research.general.orbits.orbits import EXE
 
 
 class Mirror(unittest.TestCase):

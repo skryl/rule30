@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from accumulator import layout, codebook, encode, replay
+from research.general.accumulator.accumulator import layout, codebook, encode, replay
 
 
 class Accumulator(unittest.TestCase):

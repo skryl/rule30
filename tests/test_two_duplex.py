@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import two_duplex as d
+from research.two.duplex import two_duplex as d
 
 
 def scalar(b, flip=False):

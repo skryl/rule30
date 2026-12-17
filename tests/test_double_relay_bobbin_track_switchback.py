@@ -2,11 +2,11 @@ import itertools
 import os
 import unittest
 
-from double_relay_bobbin_track_switchback import (
+from research.double_relay_bobbin_track.switchback.double_relay_bobbin_track_switchback import (
     ASK, DUAL, HOLD, LENGTH, POLL, QUIET, REST, RING, SCRIPT, SLOT,
     detect, replay, schedule, seed, table,
 )
-from tag_relay_apex_beacon_long import PROBES, pattern
+from research.tag_relay_apex.beacon_long.tag_relay_apex_beacon_long import PROBES, pattern
 
 
 class SwitchbackTests(unittest.TestCase):

@@ -2,12 +2,12 @@
 
 The Lean constructions and their replays now live in the main project.
 
-* [Two shuttle branches](../../QUAD_SHUTTLE_JOIN.md) uses
+* [Two shuttle branches](../../research/quad/shuttle_join/README.md) uses
   [ShuttleCommon](../../Rule30/Quad/ShuttleCommon.lean) and
-  [quad_shuttle_join.py](../../quad_shuttle_join.py).
-* [A recurring two-source gate](../../QUAD_FUNNEL.md) uses
+  [quad_shuttle_join.py](../../research/quad/shuttle_join/quad_shuttle_join.py).
+* [A recurring two-source gate](../../research/quad/funnel/README.md) uses
   [FunnelMemory](../../Rule30/Quad/FunnelMemory.lean) and
-  [quad_funnel.py](../../quad_funnel.py).
+  [quad_funnel.py](../../research/quad/funnel/quad_funnel.py).
 * [Native regression tests](../../tests/test_quad_funnel.py) check the
   initial words and physical cones independently of the Lean computation.
 

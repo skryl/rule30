@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from compass_four_alarm import lag
-from transit_single import Events, events, replay
+from research.compass.four_alarm.compass_four_alarm import lag
+from research.transit.single.transit_single import Events, events, replay
 
 
 class SingleColumn(TestCase):

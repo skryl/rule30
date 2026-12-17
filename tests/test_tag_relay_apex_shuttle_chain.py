@@ -2,10 +2,10 @@ import itertools
 import unittest
 from functools import lru_cache
 
-import forward_loom_bobbin_fifo as fifo
-import tag_relay_apex_pin as pin
-import tag_relay_apex_shuttle_load as load
-import tag_relay_apex_shuttle_uniform as uniform
+from research.forward_loom_bobbin.fifo import forward_loom_bobbin_fifo as fifo
+from research.tag_relay_apex.pin import tag_relay_apex_pin as pin
+from research.tag_relay_apex.shuttle_load import tag_relay_apex_shuttle_load as load
+from research.tag_relay_apex.shuttle_load import tag_relay_apex_shuttle_uniform as uniform
 
 
 @lru_cache(maxsize=None)

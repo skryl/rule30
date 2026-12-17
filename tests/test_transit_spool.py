@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from transit_spool import PROGRAMS, remote, replay, seed
+from research.transit.spool.transit_spool import PROGRAMS, remote, replay, seed
 
 
 class Spool(unittest.TestCase):

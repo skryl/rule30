@@ -3,7 +3,7 @@ import random
 import re
 import unittest
 
-from track_echo import PITCH, decisions, receive, retained
+from research.track.echo.track_echo import PITCH, decisions, receive, retained
 
 
 class EchoTests(unittest.TestCase):

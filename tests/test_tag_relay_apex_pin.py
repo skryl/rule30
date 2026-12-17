@@ -2,7 +2,7 @@ import os
 import random
 import unittest
 
-import tag_relay_apex_pin as pin
+from research.tag_relay_apex.pin import tag_relay_apex_pin as pin
 
 
 class PinTests(unittest.TestCase):

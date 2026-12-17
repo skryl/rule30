@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from queue_veto_chorus import LAG, assemble, deadline, panel, replay, tape
+from research.queue_veto.chorus.queue_veto_chorus import LAG, assemble, deadline, panel, replay, tape
 
 
 class ChorusTests(unittest.TestCase):

@@ -2,9 +2,9 @@
 import unittest
 from collections import Counter
 
-from orbits import EXE
-from penta_tern import Board, PACKETS, TRANSFER, contact, initial
-from penta_triad import base, encode, live, visit
+from research.general.orbits.orbits import EXE
+from research.penta.tern.penta_tern import Board, PACKETS, TRANSFER, contact, initial
+from research.penta.triad.penta_triad import base, encode, live, visit
 
 
 def restricted():

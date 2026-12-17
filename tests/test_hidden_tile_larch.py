@@ -1,10 +1,10 @@
 """Larch transmitter, dormant aperture and all arrival samples."""
 
 import unittest
-from hidden_tile_balance import PIN
-from hidden_tile_larch import BEAT, DATE, SIZE, idle, install, replay, replay_idle
-from orbits import EXE
-from watch_head_fork import PRELOAD
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.larch.hidden_tile_larch import BEAT, DATE, SIZE, idle, install, replay, replay_idle
+from research.general.orbits.orbits import EXE
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class Limits(unittest.TestCase):

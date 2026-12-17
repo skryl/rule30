@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_probe import Report, packed, replay, split, step
+from research.forward_loom.probe.forward_loom_probe import Report, packed, replay, split, step
 
 
 class ProbeTests(unittest.TestCase):

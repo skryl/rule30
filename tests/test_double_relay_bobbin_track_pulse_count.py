@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from double_relay_bobbin_track_pulse_count import (
+from research.double_relay_bobbin_track.pulse_count.double_relay_bobbin_track_pulse_count import (
     Delivery, X, Y, board, double, encode, mark, receive, records, replay, source,
 )
 

@@ -27,7 +27,7 @@ for(let k=0;k<=2048;k++){
 }
 const reference=spawnSync(process.env.PYTHON??"python3",["-c",`
 from hashlib import sha256
-from compass_bell_aperture_seven_sound_port import at_date
+from research.compass_bell_seven_sound.port.compass_bell_aperture_seven_sound_port import at_date
 
 digest = sha256()
 for k in range(2049):

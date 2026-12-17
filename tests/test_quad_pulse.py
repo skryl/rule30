@@ -3,10 +3,10 @@
 from itertools import product
 import unittest
 
-import orbits
-import quad_pulse as pulse
-import quad_tally as tally
-from rule30 import Row
+from research.general.orbits import orbits
+from research.quad.pulse import quad_pulse as pulse
+from research.quad.tally import quad_tally as tally
+from research.general.rule30.rule30 import Row
 
 
 class PulseTests(unittest.TestCase):

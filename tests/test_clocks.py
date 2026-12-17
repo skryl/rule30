@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-import clock4
-import phase_latch as latch
-from channel import observe
-from rule30 import Row
+from research.general.clocks import clock4
+from research.general.clocks import phase_latch as latch
+from research.general.channel.channel import observe
+from research.general.rule30.rule30 import Row
 
 
 class TestClocks(unittest.TestCase):

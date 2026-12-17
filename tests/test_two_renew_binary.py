@@ -1,9 +1,9 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from recurrent import _evolve
-from two_feedback_five import PACKETS
-from two_renew_binary import install, issue, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.general.recurrent.recurrent import _evolve
+from research.two_feedback.five.two_feedback_five import PACKETS
+from research.two.renew_binary.two_renew_binary import install, issue, replay
 
 
 class BinaryProgram(TestCase):

@@ -1,10 +1,10 @@
 import unittest
 
-from compass_queue import body
-from double_relay_bobbin_track_symbolic import Builder, chunks
-import double_relay_bobbin_track_mirror as mirror
-from double_relay_bobbin_weave import encode
-from two_ray import State
+from research.compass_queue.overview.compass_queue import body
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_symbolic import Builder, chunks
+from research.double_relay_bobbin_track.mirror import double_relay_bobbin_track_mirror as mirror
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode
+from research.two_ray.overview.two_ray import State
 
 
 class MirrorTests(unittest.TestCase):

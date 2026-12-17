@@ -2,16 +2,16 @@ import random
 import unittest
 from itertools import product
 
-from compass_queue import body, header
-from compass_tally import Board
-from double_relay_bobbin_track_latch import latch
-from double_relay_bobbin_track_latch_adjacent import budget
-from double_relay_bobbin_track_latch_layout import clock
-from double_relay_bobbin_track_latch_tape import (
+from research.compass_queue.overview.compass_queue import body, header
+from research.compass.tally.compass_tally import Board
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import latch
+from research.double_relay_bobbin_track.latch_adjacent.double_relay_bobbin_track_latch_adjacent import budget
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch_layout import clock
+from research.double_relay_bobbin_track.latch_tape.double_relay_bobbin_track_latch_tape import (
     Snapshot, TapeReader, advance, capture, establish, inspect, pair, single, unpack,
 )
-from track_origin import dates
-from track_signal import encode
+from research.track.origin.track_origin import dates
+from research.track.signal.track_signal import encode
 
 
 def tapes(payload, word, count):

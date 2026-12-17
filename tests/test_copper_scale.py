@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_scale import appointment, geometry, inspect
-from double_relay_bobbin_track_mirror import input_word
-from track_beacon import distance, walk
+from research.copper.scale.copper_scale import appointment, geometry, inspect
+from research.double_relay_bobbin_track.mirror.double_relay_bobbin_track_mirror import input_word
+from research.track.beacon.track_beacon import distance, walk
 
 
 class TestScale(TestCase):

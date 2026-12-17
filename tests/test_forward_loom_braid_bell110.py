@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_braid_bell110 import board, replay
+from research.forward_loom_braid.bell110.forward_loom_braid_bell110 import board, replay
 
 
 class TestBraidBell110(unittest.TestCase):

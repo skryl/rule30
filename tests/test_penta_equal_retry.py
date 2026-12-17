@@ -1,8 +1,8 @@
 import unittest
 
-from flare_pin import place
-from orbits import sample
-from penta_equal_retry import DATE, PERIOD, cases, search, variants
+from research.flare.pin.flare_pin import place
+from research.general.orbits.orbits import sample
+from research.penta.equal_retry.penta_equal_retry import DATE, PERIOD, cases, search, variants
 
 
 class Retry(unittest.TestCase):

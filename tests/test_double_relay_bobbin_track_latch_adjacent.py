@@ -1,17 +1,17 @@
 import random
 import unittest
 
-from compass_queue import header
-from compass_tally import Board
-from double_relay_bobbin_track_latch import latch
-from double_relay_bobbin_track_latch_adjacent import (
+from research.compass_queue.overview.compass_queue import header
+from research.compass.tally.compass_tally import Board
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import latch
+from research.double_relay_bobbin_track.latch_adjacent.double_relay_bobbin_track_latch_adjacent import (
     Listener, append, budget, high, nibble, odd, reports, valuation,
 )
-from double_relay_bobbin_track_latch_guard import compare, reports as exact_strobes
-from double_relay_bobbin_track_latch_layout import clock
-from double_relay_bobbin_track_latch_sparse import decode, reports as exact_launches
-from track_origin import dates
-from track_signal import encode
+from research.double_relay_bobbin_track.latch_strobe.double_relay_bobbin_track_latch_guard import compare, reports as exact_strobes
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch_layout import clock
+from research.double_relay_bobbin_track.latch_cache.double_relay_bobbin_track_latch_sparse import decode, reports as exact_launches
+from research.track.origin.track_origin import dates
+from research.track.signal.track_signal import encode
 
 
 def rank(payload):

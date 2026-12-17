@@ -1,5 +1,5 @@
 """Rebuild the 65,536-lane, ten-layer conditional transition certificate."""
-from drum_east_lamp_short import lane, word
+from research.drum.east_lamp_short.drum_east_lamp_short import lane, word
 
 
 def generate():

@@ -1,6 +1,6 @@
 import unittest
 
-import double_relay_bobbin_shift as shift
+from research.double_relay.bobbin_shift import double_relay_bobbin_shift as shift
 
 
 class ShiftTests(unittest.TestCase):

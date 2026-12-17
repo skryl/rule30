@@ -1,11 +1,11 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State, advance
-from two_ray_columns import Orbit
-from two_six import initial
-from two_six_log import LimitError, Stream, bits, encode
-from two_six_rail import (Checkpoint, LaneReader, announce, install, lane, observe,
+from research.two_ray.overview.two_ray import State, advance
+from research.two_ray.overview.two_ray_columns import Orbit
+from research.two_six.overview.two_six import initial
+from research.two_six.log.two_six_log import LimitError, Stream, bits, encode
+from research.two_six.rail.two_six_rail import (Checkpoint, LaneReader, announce, install, lane, observe,
                           replay, window)
 
 
@@ -78,9 +78,9 @@ class SixRailTest(TestCase):
             self.assertNotEqual(s.orbit.word(u, 24)[18:], bits(show.letters))
         self.assertEqual(s.orbit.word(show.time, 24)[18:], bits(show.letters))
         v = window(s.orbit, show.time, 73)
-        with patch("two_six_rail.install", side_effect=AssertionError), \
-                patch("two_six_rail.initial", side_effect=AssertionError), \
-                patch("two_six_rail.advance", side_effect=AssertionError):
+        with patch("research.two_six.rail.two_six_rail.install", side_effect=AssertionError), \
+                patch("research.two_six.rail.two_six_rail.initial", side_effect=AssertionError), \
+                patch("research.two_six.rail.two_six_rail.advance", side_effect=AssertionError):
             self.assertEqual(LaneReader(v).inspect(), (1, 0))
         self.assertFalse(observe(v[:-1]))
         self.assertFalse(observe(window(s.orbit, t, 73)))

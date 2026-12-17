@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_chime import Line, decode, encode, phase, span
-from compass_gray import Words, state
-from compass_sweep import check, compare, observe, path, replay, stage, step, target
-from orbits import sample
+from research.compass.chime.compass_chime import Line, decode, encode, phase, span
+from research.compass.gray.compass_gray import Words, state
+from research.compass.sweep.compass_sweep import check, compare, observe, path, replay, stage, step, target
+from research.general.orbits.orbits import sample
 
 
 class TestCompassSweep(TestCase):

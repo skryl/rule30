@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from double_relay_bobbin_track_quiet_anchor_square import (
+from research.double_relay_bobbin_track.quiet_anchor_square.double_relay_bobbin_track_quiet_anchor_square import (
     Gate, TWO, branch, choose, physical, reduced, room, words
 )
 

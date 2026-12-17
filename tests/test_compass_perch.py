@@ -1,8 +1,8 @@
 import unittest
 
-from compass_perch import (ACROSS, COLUMN, WIDTH, Record, bit, branch,
+from research.compass.perch.compass_perch import (ACROSS, COLUMN, WIDTH, Record, bit, branch,
                            first_change, install, period, replay, wait)
-from rule30 import Row
+from research.general.rule30.rule30 import Row
 
 
 class PerchTest(unittest.TestCase):

@@ -4,8 +4,8 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from rule30 import Row
-from track_chime_flights import JOBS, compile_runner, fly, install, observe, pack, replay
+from research.general.rule30.rule30 import Row
+from research.track_chime.flights.track_chime_flights import JOBS, compile_runner, fly, install, observe, pack, replay
 
 
 def physical(row, launches):

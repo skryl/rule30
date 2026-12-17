@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 
-from double_relay_watch_beat import first_break
-from double_tape_pent_tag import (Geometry, MAPS, PROGRAM, TICKS, WORDS, install,
+from research.double_relay.watch_beat.double_relay_watch_beat import first_break
+from research.double_tape_pent.tag.double_tape_pent_tag import (Geometry, MAPS, PROGRAM, TICKS, WORDS, install,
                                  replay, start)
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -1,6 +1,6 @@
 import unittest
 
-from hidden_tile_drum import MARK, cold, replay, seed, strip
+from research.hidden_tile.drum.hidden_tile_drum import MARK, cold, replay, seed, strip
 
 
 class DrumTest(unittest.TestCase):
@@ -29,8 +29,8 @@ class DrumTest(unittest.TestCase):
             self.assertEqual(out.injected, out.first)
 
     def test_two_low_launches(self):
-        from orbits import sample
-        from rule30 import Row
+        from research.general.orbits.orbits import sample
+        from research.general.rule30.rule30 import Row
         for t, j in ((786, 18), (7090, 15)):
             self.assertEqual(cold(t, j), 1)
             row = Row("0100010", j, strip(t, j - 13, 13)[::-1])

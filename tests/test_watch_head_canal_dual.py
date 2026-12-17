@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_dual import shortest, verify
+from research.watch_head_canal.dual.watch_head_canal_dual import shortest, verify
 
 
 class DualTests(unittest.TestCase):

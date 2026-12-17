@@ -2,14 +2,14 @@
 
 import unittest
 
-from compass_queue import encode
-from orbits import sample
-from rule30 import Program
-from track_flag_cluster import address, logs, query
-from track_flag_slate import log2
-from track_flag_slate_replay import block, square, window
-from track_flag_slice import answer, test as read_bits
-from track_pair_read_serial import panel
+from research.compass_queue.overview.compass_queue import encode
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Program
+from research.track_flag.cluster.track_flag_cluster import address, logs, query
+from research.track_flag.slate.track_flag_slate import log2
+from research.track_flag.slate.track_flag_slate_replay import block, square, window
+from research.track_flag.slice.track_flag_slice import answer, test as read_bits
+from research.track_pair_read.overview.track_pair_read_serial import panel
 
 
 def splice(program, start, slots):

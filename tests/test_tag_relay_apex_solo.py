@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_home import stock
-from tag_relay_apex_guardian import PERIOD, board
-from tag_relay_apex_rescue import columns
-from tag_relay_apex_solo import LATE, classify, detect, offsets, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_home.hidden_tile_holly_home import stock
+from research.tag_relay_apex.guardian.tag_relay_apex_guardian import PERIOD, board
+from research.tag_relay_apex.rescue.tag_relay_apex_rescue import columns
+from research.tag_relay_apex.solo.tag_relay_apex_solo import LATE, classify, detect, offsets, replay
 
 
 class Solo(unittest.TestCase):

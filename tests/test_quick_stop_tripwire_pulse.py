@@ -3,7 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from quick_stop_tripwire_pulse import MASK, PULSE, all_ticks, arrival, graph, lean, send
+from research.quick_stop.tripwire_pulse.quick_stop_tripwire_pulse import MASK, PULSE, all_ticks, arrival, graph, lean, send
 
 
 class TripwirePulseTests(unittest.TestCase):

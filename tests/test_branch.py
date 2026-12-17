@@ -3,8 +3,8 @@ import random
 import subprocess
 import unittest
 
-import branch
-from weighted import signs
+from research.general.branches import branch
+from research.general.weighted.weighted import signs
 
 
 class Branch(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from forward_loom_tandem import Report, controls, replay
+from research.forward_loom.tandem.forward_loom_tandem import Report, controls, replay
 
 
 class TandemTests(unittest.TestCase):

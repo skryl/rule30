@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from forward_loom_octet_gates import contact, program, replay
+from research.forward_loom.octet_gates.forward_loom_octet_gates import contact, program, replay
 
 
 class OctetGateTests(unittest.TestCase):

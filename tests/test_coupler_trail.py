@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from coupler_trail import check, prepared
+from research.coupler.trail.coupler_trail import check, prepared
 
 
 class TrailTests(unittest.TestCase):

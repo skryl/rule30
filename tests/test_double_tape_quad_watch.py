@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from double_tape_quad import install
-from double_tape_quad_watch import IDENTITY, Test, marked, prepare, replay, rising, scan, signature, triple
+from research.double_tape.quad.double_tape_quad import install
+from research.double_tape.quad_watch.double_tape_quad_watch import IDENTITY, Test, marked, prepare, replay, rising, scan, signature, triple
 
 
 class QuadWatchTest(unittest.TestCase):

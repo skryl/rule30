@@ -1,9 +1,9 @@
 import random
 import unittest
 
-from double_relay_bobbin_weave import Machine, instructions, track
-from double_relay_bobbin_weave_queue import choices, leading, paired
-from rule30 import words
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import Machine, instructions, track
+from research.double_relay.bobbin_weave_queue.double_relay_bobbin_weave_queue import choices, leading, paired
+from research.general.rule30.rule30 import words
 
 
 class QueueTests(unittest.TestCase):

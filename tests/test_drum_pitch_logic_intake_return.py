@@ -1,8 +1,8 @@
 import unittest
 
-from drum_pitch_logic import NAND
-from drum_pitch_logic_intake_return import Card, Logic, MUX, Receive, Visit, mixed, replay
-from orbits import EXE
+from research.drum.pitch_logic.drum_pitch_logic import NAND
+from research.drum.pitch_logic_intake_return.drum_pitch_logic_intake_return import Card, Logic, MUX, Receive, Visit, mixed, replay
+from research.general.orbits.orbits import EXE
 
 
 class ReturnTests(unittest.TestCase):

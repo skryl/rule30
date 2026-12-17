@@ -1,6 +1,6 @@
 import unittest
 
-from moving_reel_thread import install, replay, wire
+from research.moving_reel.thread.moving_reel_thread import install, replay, wire
 
 
 class ThreadTest(unittest.TestCase):

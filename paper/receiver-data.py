@@ -5,11 +5,11 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-from compass_queue_flare_prefix import LEFT
-from hidden_tile_live import preview
-from watch_head_canal_dock_seed import extended
-from watch_head_canal_frontier import SEEDS
-from watch_head_canal_lane_full import west as lane_west
+from research.compass_queue.flare_prefix.compass_queue_flare_prefix import LEFT
+from research.hidden_tile.live.hidden_tile_live import preview
+from research.watch_head_canal.dock_seed.watch_head_canal_dock_seed import extended
+from research.watch_head_canal.frontier.watch_head_canal_frontier import SEEDS
+from research.watch_head_canal.lane_full.watch_head_canal_lane_full import west as lane_west
 
 strip = lane_west(78600)[1]
 live = preview(16).data[:-1]

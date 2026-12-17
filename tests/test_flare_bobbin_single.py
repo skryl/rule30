@@ -1,8 +1,8 @@
 import unittest
 
-from flare_bobbin import install
-from flare_bobbin_single import replay
-from forward_loom_bobbin_fifo import load, raw, scan
+from research.flare.bobbin.flare_bobbin import install
+from research.flare.bobbin_single.flare_bobbin_single import replay
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import load, raw, scan
 
 
 class BobbinSingle(unittest.TestCase):

@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from penta_splice_bell import install
-from penta_splice_signal import action, before, layout, replay, table, western
-from two_five_maps import compile_map, execute
+from research.penta.splice_bell.penta_splice_bell import install
+from research.penta.splice_signal.penta_splice_signal import action, before, layout, replay, table, western
+from research.two.five_maps.two_five_maps import compile_map, execute
 
 
 class SpliceSignalTests(TestCase):

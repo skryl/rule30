@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import tide
-from rule30 import Row
+from research.general.tide import tide
+from research.general.rule30.rule30 import Row
 
 
 class TideTests(unittest.TestCase):

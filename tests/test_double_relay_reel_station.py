@@ -1,14 +1,14 @@
 """A common three-site station and a continuous physical alarm column."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_reel_feed import SITES, code, update
-from double_relay_reel_station import (ANCHOR, DOWN, MIDDLE, PERIOD, PHASE,
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.reel_feed.double_relay_reel_feed import SITES, code, update
+from research.double_relay.reel_station.double_relay_reel_station import (ANCHOR, DOWN, MIDDLE, PERIOD, PHASE,
                                        SENSOR, START, UP, arm, replay, seed, west)
-from hidden_tile_holly_nine_countdown import SPATIAL, VERTICAL
-from hidden_tile_holly_nine_return import ARRIVE, packet
-from orbits import EXE
-from relay import evolve
+from research.hidden_tile.holly_nine_countdown.hidden_tile_holly_nine_countdown import SPATIAL, VERTICAL
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import ARRIVE, packet
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
 
 WORDS = tuple(f"{i:03b}" for i in range(8))
 

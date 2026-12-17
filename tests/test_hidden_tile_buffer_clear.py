@@ -1,7 +1,7 @@
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_buffer_clear import check, install, raw
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.buffer_clear.hidden_tile_buffer_clear import check, install, raw
 
 
 class ClearTest(unittest.TestCase):

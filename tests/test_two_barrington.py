@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-import two_barrington as b
-import two_feedback_five as five
-import two_reach as reach
-from double_live_grid import Instruction, State
-from double_live_paths import read
+from research.two.barrington import two_barrington as b
+from research.two_feedback.five import two_feedback_five as five
+from research.two_reach.overview import two_reach as reach
+from research.double.live_grid.double_live_grid import Instruction, State
+from research.double.live_paths.double_live_paths import read
 
 
 def eval_formula(f, env):

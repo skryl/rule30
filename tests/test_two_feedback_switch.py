@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from two_feedback_switch import (
+from research.two_feedback.switch.two_feedback_switch import (
     END, FINALS, MAPS, TOP, Rule, bits, certificates, compile_board, decode, replay,
 )
 

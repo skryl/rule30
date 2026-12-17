@@ -1,8 +1,8 @@
 import unittest
 
-from moving_reel_spark import clock, encode
-from moving_reel_track import PROGRAM, observations, pin, replay, turn
-from orbits import EXE, cone
+from research.moving_reel.spark.moving_reel_spark import clock, encode
+from research.moving_reel.track.moving_reel_track import PROGRAM, observations, pin, replay, turn
+from research.general.orbits.orbits import EXE, cone
 
 
 class TrackTests(unittest.TestCase):

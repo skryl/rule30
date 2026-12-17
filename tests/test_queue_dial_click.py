@@ -1,7 +1,7 @@
 import unittest
 
-from queue_dial_click import batch, fixture, lag
-from watch_head_canal_solo import walk
+from research.queue_dial.click.queue_dial_click import batch, fixture, lag
+from research.watch_head_canal.solo.watch_head_canal_solo import walk
 
 
 class Click(unittest.TestCase):

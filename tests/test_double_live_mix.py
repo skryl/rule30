@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-import double_live_mix as mix
-from orbits import sample
+from research.double.live_mix import double_live_mix as mix
+from research.general.orbits.orbits import sample
 
 
 class MixedTest(TestCase):

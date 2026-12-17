@@ -1,9 +1,9 @@
 import unittest
 
-from cyclic_scan import PIN, labels
-from cyclic_scan_canal import LEFT, PACKETS, PANEL, layout, replay, seed
-from orbits import EXE
-from rule30 import words
+from research.cyclic.scan.cyclic_scan import PIN, labels
+from research.cyclic.scan_canal.cyclic_scan_canal import LEFT, PACKETS, PANEL, layout, replay, seed
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
 
 
 class CanalScanTest(unittest.TestCase):

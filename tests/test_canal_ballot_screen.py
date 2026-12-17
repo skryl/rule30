@@ -1,6 +1,6 @@
 import unittest
 
-from canal_ballot_screen import STAGES, boundary, crossing, project, replay, sharp
+from research.canal.ballot_screen.canal_ballot_screen import STAGES, boundary, crossing, project, replay, sharp
 
 
 class BallotScreen(unittest.TestCase):

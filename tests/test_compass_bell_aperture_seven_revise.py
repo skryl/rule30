@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_revise import replay
+from research.compass_bell.seven_revise.compass_bell_aperture_seven_revise import replay
 
 
 class LongIntervention(unittest.TestCase):

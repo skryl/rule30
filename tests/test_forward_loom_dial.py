@@ -1,14 +1,14 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from compass_tally import evolve
-from forward_loom_depth import raw
-from forward_loom_dial import Trial, compile_rate, lag, negative, requests
-from forward_loom_glass import panel
-from forward_loom_ratio import plan
-from rule30 import Program
-from sparse_tag import PROGRAM, U, source
+from research.compass_queue.overview.compass_queue import launch
+from research.compass.tally.compass_tally import evolve
+from research.forward_loom.depth.forward_loom_depth import raw
+from research.forward_loom.dial.forward_loom_dial import Trial, compile_rate, lag, negative, requests
+from research.forward_loom.glass.forward_loom_glass import panel
+from research.forward_loom.ratio.forward_loom_ratio import plan
+from research.general.rule30.rule30 import Program
+from research.general.sparse_tag.sparse_tag import PROGRAM, U, source
 
 
 class DialTest(unittest.TestCase):

@@ -2,8 +2,8 @@
 
 import unittest
 
-from hidden_tile_alder import ACTIVE, PERIOD, replay
-from hidden_tile_balance import PIN
+from research.hidden_tile.alder.hidden_tile_alder import ACTIVE, PERIOD, replay
+from research.hidden_tile.balance.hidden_tile_balance import PIN
 
 
 @unittest.skipUnless(PIN.is_file(), "build hidden_tile_pin for long inverse strips")

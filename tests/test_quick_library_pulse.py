@@ -2,7 +2,7 @@ import random
 import unittest
 from itertools import product
 
-import quick_library_pulse as p
+from research.quick_library.pulse import quick_library_pulse as p
 
 
 class StationaryPulse(unittest.TestCase):

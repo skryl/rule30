@@ -1,7 +1,7 @@
 from pathlib import Path
 from unittest import TestCase
 
-from compass_bell_aperture_five_maps import ACTION, CONTROL, IDENTITY, catalog, isolate, rows
+from research.compass_bell.five.compass_bell_aperture_five_maps import ACTION, CONTROL, IDENTITY, catalog, isolate, rows
 
 
 class TestBellApertureFiveMaps(TestCase):

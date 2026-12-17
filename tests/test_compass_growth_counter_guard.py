@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from compass_growth_counter_guard import State, pack, phase, prepare, profile, raw, unpack
-from two_ray import distances, snapshot
+from research.compass_growth.counter_guard.compass_growth_counter_guard import State, pack, phase, prepare, profile, raw, unpack
+from research.two_ray.overview.two_ray import distances, snapshot
 
 
 class GuardTests(unittest.TestCase):

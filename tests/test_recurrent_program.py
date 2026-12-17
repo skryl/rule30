@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import recurrent_program as rp
+from research.general.recurrent_program import recurrent_program as rp
 
 
 class ProgramTests(unittest.TestCase):

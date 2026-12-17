@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from moving_reel_reflex import EXAMPLE, State, expand, orbit, replay
+from research.moving_reel.reflex.moving_reel_reflex import EXAMPLE, State, expand, orbit, replay
 
 
 class ReflexTest(unittest.TestCase):

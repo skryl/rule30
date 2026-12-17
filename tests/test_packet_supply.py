@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from packet_supply import prefix, prepare, replay
-from packet_target import advance, program
+from research.general.packet_supply.packet_supply import prefix, prepare, replay
+from research.general.packet_target.packet_target import advance, program
 
 
 class SupplyTests(unittest.TestCase):

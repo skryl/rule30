@@ -1,7 +1,7 @@
 from unittest import TestCase, main
 
-from orbits import sample
-from penta_heddle import alarm, duration, head, install, key, launch, point, replay
+from research.general.orbits.orbits import sample
+from research.penta.heddle.penta_heddle import alarm, duration, head, install, key, launch, point, replay
 
 
 class Heddle(TestCase):

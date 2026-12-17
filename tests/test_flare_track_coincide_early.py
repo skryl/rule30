@@ -2,7 +2,7 @@ from itertools import product
 from random import Random
 import unittest
 
-from flare_track_coincide_early import fields, patch, run
+from research.flare.track_coincide_early.flare_track_coincide_early import fields, patch, run
 
 
 class Early(unittest.TestCase):

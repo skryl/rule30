@@ -2,9 +2,9 @@ import re
 import unittest
 from pathlib import Path
 
-import double_relay_bobbin_track_post_flash as flash
-from flare_first import bit
-from rule30 import Row
+from research.double_relay_bobbin_track.post_flash import double_relay_bobbin_track_post_flash as flash
+from research.flare.first.flare_first import bit
+from research.general.rule30.rule30 import Row
 
 
 class Flash(unittest.TestCase):

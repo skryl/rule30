@@ -62,7 +62,7 @@ for(const [,a,b,text] of [...Object.values(programs),["carry",2n**128n-1n,0,"INC
 
 // Compare exact tick gaps, including the enormous power-of-two factor,
 // to the independent Python calendar, with several resets mid-run.
-const script=`from track_clock_repeat import pulses,latch
+const script=`from research.track.clock_repeat.track_clock_repeat import pulses,latch
 import json
 r = [latch("010").rules]
 for word in ["00000","00100","11101"]:

@@ -1,7 +1,7 @@
 import unittest
 
-from compass_queue import launch
-from watch_head_canal_sprout_strip import PROGRAM, WORDS, commands, replay, upper, walk
+from research.compass_queue.overview.compass_queue import launch
+from research.watch_head_canal.sprout.watch_head_canal_sprout_strip import PROGRAM, WORDS, commands, replay, upper, walk
 
 
 class SproutStripTests(unittest.TestCase):

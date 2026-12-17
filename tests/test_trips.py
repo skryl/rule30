@@ -1,8 +1,8 @@
 import unittest
 
-from reflect_loop import run
-from rotating_loop import check
-from round_trip import replay
+from research.general.return_loops.reflect_loop import run
+from research.general.rotating_loop.rotating_loop import check
+from research.general.round_trip.round_trip import replay
 
 
 class RoundTrips(unittest.TestCase):

@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase, main, skipUnless
 
-from orbits import EXE, sample
-from penta_difference import (BASE, BURST, DATES, DISPLAY, LEFT_MASK, RAW, RIGHT_MASK,
+from research.general.orbits.orbits import EXE, sample
+from research.penta.difference.penta_difference import (BASE, BURST, DATES, DISPLAY, LEFT_MASK, RAW, RIGHT_MASK,
                               SPACER, arrival, beat, control, edit, follow, generated,
                               install, packet, pin, replay, source, verify)
-from rule30 import words
+from research.general.rule30.rule30 import words
 
 
 class DifferenceSource(TestCase):

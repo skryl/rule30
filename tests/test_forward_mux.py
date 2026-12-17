@@ -2,11 +2,11 @@
 from itertools import product
 import unittest
 
-from forward_mux import (CYCLE, DURATIONS, MUX_STEM, OFFSET, Word, advance,
+from research.forward.mux.forward_mux import (CYCLE, DURATIONS, MUX_STEM, OFFSET, Word, advance,
                          multiplexer, native, phase, read)
-from forward_quarter import Orbit, bit
-from orbits import EXE
-from ring_scan import bits, direct
+from research.forward.quarter.forward_quarter import Orbit, bit
+from research.general.orbits.orbits import EXE
+from research.general.ring_scan.ring_scan import bits, direct
 
 
 class ForwardMux(unittest.TestCase):

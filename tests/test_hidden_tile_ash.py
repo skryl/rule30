@@ -2,10 +2,10 @@
 
 import unittest
 
-from hidden_tile_ash import GAPS, PERIOD, STATION, prefix, replay
-from hidden_tile_balance import PIN
-from orbits import EXE
-from watch_head_fork import PRELOAD
+from research.hidden_tile.ash.hidden_tile_ash import GAPS, PERIOD, STATION, prefix, replay
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.orbits.orbits import EXE
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 @unittest.skipUnless(all(a.is_file() for a in (EXE, PIN, PRELOAD)),

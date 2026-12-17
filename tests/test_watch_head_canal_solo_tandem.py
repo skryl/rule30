@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import watch_head_canal_solo_tandem as tandem
+from research.watch_head_canal.solo_tandem import watch_head_canal_solo_tandem as tandem
 
 
 class TandemTests(unittest.TestCase):

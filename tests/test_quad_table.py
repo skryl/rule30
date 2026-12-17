@@ -4,9 +4,9 @@ from itertools import product
 from random import Random
 import unittest
 
-from orbits import sample
-import quad_table as m
-from rule30 import Row
+from research.general.orbits.orbits import sample
+from research.quad.table import quad_table as m
+from research.general.rule30.rule30 import Row
 
 
 class TableTests(unittest.TestCase):

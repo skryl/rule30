@@ -2,7 +2,7 @@ import unittest
 from itertools import product
 from random import Random
 
-from forward_loom_reel import PERIOD, packed, replay
+from research.forward_loom.reel.forward_loom_reel import PERIOD, packed, replay
 
 
 class TestReel(unittest.TestCase):

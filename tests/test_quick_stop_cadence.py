@@ -2,7 +2,7 @@ import re
 import unittest
 from pathlib import Path
 
-from quick_stop_cadence import decode, observe, replay, seed, words
+from research.quick_stop.cadence.quick_stop_cadence import decode, observe, replay, seed, words
 
 
 class CadenceTests(unittest.TestCase):

@@ -4,9 +4,9 @@ import itertools
 import random
 import unittest
 
-from orbits import cone, sample
-import quad_transfer as t
-from rule30 import Row
+from research.general.orbits.orbits import cone, sample
+from research.quad.transfer import quad_transfer as t
+from research.general.rule30.rule30 import Row
 
 
 class TransferTests(unittest.TestCase):

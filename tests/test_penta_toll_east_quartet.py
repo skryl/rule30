@@ -1,7 +1,7 @@
 """Four-way admission, single-orbit composition, and diagnostic controls."""
 import unittest
 
-from penta_toll_east_quartet import EAST, decoder, replay, seed
+from research.penta_toll_east.quartet.penta_toll_east_quartet import EAST, decoder, replay, seed
 
 
 class QuartetTest(unittest.TestCase):

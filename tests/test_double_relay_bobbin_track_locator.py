@@ -1,13 +1,13 @@
 import unittest
 from itertools import islice
 
-import double_relay_bobbin_track_locator as loc
-from compass_queue import header, launch
-from compass_tally import Board
-from double_relay_bobbin_track_latch import latch
-from double_relay_bobbin_track_origin import prior, rank, start
-from double_relay_bobbin_weave import encode
-from rule30 import Program, Row, words
+from research.double_relay_bobbin_track.locator import double_relay_bobbin_track_locator as loc
+from research.compass_queue.overview.compass_queue import header, launch
+from research.compass.tally.compass_tally import Board
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import latch
+from research.double_relay_bobbin_track.origin.double_relay_bobbin_track_origin import prior, rank, start
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode
+from research.general.rule30.rule30 import Program, Row, words
 
 
 TINY = Program(("",))

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from double_relay_bobbin_track_quiet_anchor_four import (
+from research.double_relay_bobbin_track.quiet_anchor_four.double_relay_bobbin_track_quiet_anchor_four import (
     GAP, branch, data, physical, reduced, seek
 )
 

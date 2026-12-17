@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from copper_prism import FLAG, compile_table, reduced, source, spell
-from copper_twice import age
-from rule30 import Program, words
+from research.copper.prism.copper_prism import FLAG, compile_table, reduced, source, spell
+from research.copper.twice.copper_twice import age
+from research.general.rule30.rule30 import Program, words
 
 
 class TestCopperPrism(TestCase):

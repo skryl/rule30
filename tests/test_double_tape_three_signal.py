@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_three_cycle import Debit, replay
-from double_tape_three_signal import detector, minimum, patch, wrap
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.three_cycle.double_tape_three_cycle import Debit, replay
+from research.double_tape.three_signal.double_tape_three_signal import detector, minimum, patch, wrap
+from research.general.orbits.orbits import EXE
 
 
 class Signal(unittest.TestCase):

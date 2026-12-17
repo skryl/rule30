@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_spark import PROGRAM, source, trace
+from research.forward_loom.spark.forward_loom_spark import PROGRAM, source, trace
 
 
 class SparkTests(unittest.TestCase):

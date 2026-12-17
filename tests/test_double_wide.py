@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from double_counter import (BASE, State, decode, install, read_mask, replay, six_read,
+from research.double.counter.double_counter import (BASE, State, decode, install, read_mask, replay, six_read,
                             terminal, whole_step)
-from double_port import b_delay, c_delay
-from orbits import sample
+from research.double.port.double_port import b_delay, c_delay
+from research.general.orbits.orbits import sample
 
 
 class Wide(TestCase):

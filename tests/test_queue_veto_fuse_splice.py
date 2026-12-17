@@ -1,7 +1,7 @@
 import unittest
 
-from queue_veto_fuse_reverse import predecessors
-from queue_veto_fuse_splice import bare, checked, generate
+from research.queue_veto.fuse_reverse.queue_veto_fuse_reverse import predecessors
+from research.queue_veto.fuse_splice.queue_veto_fuse_splice import bare, checked, generate
 
 
 def unpack(groups, width, count, i):

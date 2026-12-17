@@ -1,13 +1,14 @@
+from research import REPO_ROOT
 from itertools import product
 from pathlib import Path
 import unittest
 
-import watch_head_canal_solo_limit_four as four
+from research.watch_head_canal.solo_limit_four import watch_head_canal_solo_limit_four as four
 
 
 class FourTests(unittest.TestCase):
     def test_checked_relation(self):
-        file = Path(four.__file__).with_name("Rule30") / "WatchHeadCanalSoloLimitFourTable.lean"
+        file = REPO_ROOT.joinpath("Rule30") / "WatchHeadCanalSoloLimitFourTable.lean"
         self.assertIn(four.lean_table(), file.read_text())
 
     def test_minimum_distance(self):

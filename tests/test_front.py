@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-import front
+from research.general.traveling_nand import front
 
 
 class TravelingFront(unittest.TestCase):

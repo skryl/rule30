@@ -3,9 +3,9 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from coupler_station import PLATE, START, WALL, column, emit, replay, stages
-from orbits import sample
-from rule30 import Row
+from research.coupler.station.coupler_station import PLATE, START, WALL, column, emit, replay, stages
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 def natural(bitset, ending, backend):

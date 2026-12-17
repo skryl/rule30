@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from coupler_cell import BOARD, board
-from coupler_dual import LEFT, TARGET, advance, compile_row, project, side, verify
-from orbits import sample
-from rule30 import Row
+from research.coupler.cell.coupler_cell import BOARD, board
+from research.coupler.dual.coupler_dual import LEFT, TARGET, advance, compile_row, project, side, verify
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class DualTests(unittest.TestCase):

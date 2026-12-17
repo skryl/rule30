@@ -1,8 +1,8 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, sample
-from watch_head_cycle import INPUTS, check_loop, command, install, replay, tap
-from watch_head_siren import LEFT
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head.cycle.watch_head_cycle import INPUTS, check_loop, command, install, replay, tap
+from research.watch_head.siren.watch_head_siren import LEFT
 
 
 class StationaryCycle(TestCase):

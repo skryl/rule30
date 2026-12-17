@@ -1,9 +1,9 @@
 """Generated-head calendars, admissible donors and exact Rule 30 reports."""
 import unittest
 
-import compass_bell_crest_train as s
-from hidden_tile_balance import PIN
-from orbits import EXE
+from research.compass_bell.crest_train import compass_bell_crest_train as s
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.orbits.orbits import EXE
 
 
 class TrainTest(unittest.TestCase):

@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from double_relay_guard import (Batch, _border, _digit, digit_period, install,
+from research.double_relay.guard.double_relay_guard import (Batch, _border, _digit, digit_period, install,
                                 profile, repeat, replay, word)
-from orbits import sample
-from rule30 import Row
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 def evolve(raw, n):

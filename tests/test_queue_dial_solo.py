@@ -1,7 +1,7 @@
 import unittest
 
-from queue_dial_solo import CARE, GUARD, MASKS, PINS, alarm, encode, replay, tape, votes
-from queue_dial_tri import source
+from research.queue_dial.solo.queue_dial_solo import CARE, GUARD, MASKS, PINS, alarm, encode, replay, tape, votes
+from research.queue_dial.tri.queue_dial_tri import source
 
 
 class DialSoloTest(unittest.TestCase):

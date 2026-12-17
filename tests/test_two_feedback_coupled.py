@@ -1,7 +1,7 @@
 import unittest
 
-from two_feedback_coupled import State, advance, replay, seed, verify
-from two_feedback_quad_board import replay as packet_replay
+from research.two_feedback.coupled.two_feedback_coupled import State, advance, replay, seed, verify
+from research.two_feedback.quad.two_feedback_quad_board import replay as packet_replay
 
 
 class CoupledTest(unittest.TestCase):

@@ -3,7 +3,7 @@
 from itertools import product
 from unittest import TestCase
 
-from diamond import (IDLE, TICKS, WIDTH, advance, cell, encode, parse,
+from research.general.diamond.diamond import (IDLE, TICKS, WIDTH, advance, cell, encode, parse,
                      replay, set_cell, subtract)
 
 

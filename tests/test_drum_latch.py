@@ -1,6 +1,6 @@
 import unittest
 
-from drum_latch import install, replay
+from research.drum.latch.drum_latch import install, replay
 
 
 class DrumLatchTests(unittest.TestCase):

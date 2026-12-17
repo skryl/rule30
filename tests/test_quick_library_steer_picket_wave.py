@@ -2,7 +2,7 @@
 from itertools import product
 import unittest
 
-from quick_library_steer_picket_wave import DATES, PINS, replay
+from research.quick_library.steer_picket_wave.quick_library_steer_picket_wave import DATES, PINS, replay
 
 
 class WaveTest(unittest.TestCase):

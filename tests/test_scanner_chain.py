@@ -2,9 +2,9 @@ from itertools import product
 from pathlib import Path
 import unittest
 
-import compass_label
-import scanner_chain as chain
-import scanner_search as search
+from research.compass.write import compass_label
+from research.general.scanner_chain import scanner_chain as chain
+from research.general.scanner_search import scanner_search as search
 
 
 class ChainTest(unittest.TestCase):

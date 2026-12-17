@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from coupler_afterimage import yard
-from coupler_seal import raw
-from coupler_stamp import read, serial, suffix
+from research.coupler.afterimage.coupler_afterimage import yard
+from research.coupler.seal.coupler_seal import raw
+from research.coupler.stamp.coupler_stamp import read, serial, suffix
 
 
 class StampTests(unittest.TestCase):

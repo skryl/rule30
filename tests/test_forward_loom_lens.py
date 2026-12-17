@@ -1,11 +1,11 @@
 import unittest
 
-from compass_queue import launch
-from compass_tally import evolve
-from forward_loom_glass import panel
-from forward_loom_lens import calibrate, options, rates
-from forward_loom_ratio import plan
-from rule30 import Program
+from research.compass_queue.overview.compass_queue import launch
+from research.compass.tally.compass_tally import evolve
+from research.forward_loom.glass.forward_loom_glass import panel
+from research.forward_loom.lens.forward_loom_lens import calibrate, options, rates
+from research.forward_loom.ratio.forward_loom_ratio import plan
+from research.general.rule30.rule30 import Program
 
 
 class LensTest(unittest.TestCase):

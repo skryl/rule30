@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_beat import bit, pin, prepare
-from coupler_beat_gap import FAST, read, replay, verify
+from research.coupler.beat.coupler_beat import bit, pin, prepare
+from research.coupler.beat_gap.coupler_beat_gap import FAST, read, replay, verify
 
 
 class GapTests(unittest.TestCase):

@@ -3,10 +3,10 @@ from dataclasses import replace
 from itertools import product
 import unittest
 
-import two_affine as m
-from double_tape_three import NEXT
-from double_tape_three_pair import TURN
-from watch_head_fork import PRELOAD
+from research.two.affine import two_affine as m
+from research.double_tape.three.double_tape_three import NEXT
+from research.double_tape.three_pair.double_tape_three_pair import TURN
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class Affine(unittest.TestCase):

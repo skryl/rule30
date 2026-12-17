@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from copper_guard_march import PROGRAM, P, replay, run_suffix, source
-from copper_twice import age
+from research.copper_guard.march.copper_guard_march import PROGRAM, P, replay, run_suffix, source
+from research.copper.twice.copper_twice import age
 
 
 class TestGuardMarch(TestCase):

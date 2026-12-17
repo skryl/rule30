@@ -3,8 +3,8 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from canal_climb import mount
-from coupler_interrupt_parity import emit, replay
+from research.canal.climb.canal_climb import mount
+from research.coupler.interrupt.coupler_interrupt_parity import emit, replay
 
 
 class TestInterruptParity(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 
-from orbits import EXE
-from queue_dial_bearing import initial
-from queue_dial_quadrant import grow, plan, replay
-from rule30 import Program
+from research.general.orbits.orbits import EXE
+from research.queue_dial.bearing.queue_dial_bearing import initial
+from research.queue_dial.quadrant.queue_dial_quadrant import grow, plan, replay
+from research.general.rule30.rule30 import Program
 
 
 class Quadrant(unittest.TestCase):

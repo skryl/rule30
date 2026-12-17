@@ -1,11 +1,11 @@
 """Exact tape cycles and legal edits at a fixed three-cell slot."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_reel_station_rewrite import (
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.reel_station_rewrite.double_relay_reel_station_rewrite import (
     CANONICAL, OTHER, PRIMARY, SHORT, changes, clock, decode, other, replay,
 )
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class Code(unittest.TestCase):

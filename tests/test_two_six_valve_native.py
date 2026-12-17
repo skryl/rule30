@@ -1,12 +1,12 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State
-from two_six_log import LimitError
-from two_six_valve_alu import after
-from two_six_valve_learn import boot as learned_boot
-from two_six_valve_loader import compile_row
-from two_six_valve_native import PROGRAM, Trace, amend, boot, observe, probe
+from research.two_ray.overview.two_ray import State
+from research.two_six.log.two_six_log import LimitError
+from research.two_six.valve_alu.two_six_valve_alu import after
+from research.two_six.valve_learn.two_six_valve_learn import boot as learned_boot
+from research.two_six.valve_loader.two_six_valve_loader import compile_row
+from research.two_six.valve_native.two_six_valve_native import PROGRAM, Trace, amend, boot, observe, probe
 
 
 class SixValveNativeTest(TestCase):
@@ -15,8 +15,8 @@ class SixValveNativeTest(TestCase):
                                (1, 1, 333), (2, 0, 845), (0, 2, 717)]:
             src = compile_row(PROGRAM, State(0, x, y))
             track, expected = learned_boot(src, 22)
-            with patch("two_six_valve_learn.command", side_effect=AssertionError), \
-                    patch("two_six_valve_track.command", side_effect=AssertionError):
+            with patch("research.two_six.valve_learn.two_six_valve_learn.command", side_effect=AssertionError), \
+                    patch("research.two_six.valve_track.two_six_valve_track.command", side_effect=AssertionError):
                 reader, u = boot(src, 22)
             self.assertEqual(reader.jobs, track.jobs)
             self.assertEqual(u, expected)

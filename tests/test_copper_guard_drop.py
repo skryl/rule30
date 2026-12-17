@@ -1,7 +1,7 @@
 from collections import Counter
 from unittest import TestCase
 
-from copper_guard_drop import direct, margins, terminal
+from research.copper_guard.drop.copper_guard_drop import direct, margins, terminal
 
 
 class TestGuardDrop(TestCase):

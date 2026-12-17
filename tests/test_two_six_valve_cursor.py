@@ -2,12 +2,12 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State
-from two_six import select
-from two_six_log import LimitError, Stream
-from two_six_valve import Reply, Resume, install, snapshot
-from two_six_valve_cursor import alternatives, issue, load
-from two_six_valve_relay import compact
+from research.two_ray.overview.two_ray import State
+from research.two_six.overview.two_six import select
+from research.two_six.log.two_six_log import LimitError, Stream
+from research.two_six.valve.two_six_valve import Reply, Resume, install, snapshot
+from research.two_six.valve_cursor.two_six_valve_cursor import alternatives, issue, load
+from research.two_six.valve_relay.two_six_valve_relay import compact
 
 
 class SixValveCursorTest(TestCase):
@@ -26,7 +26,7 @@ class SixValveCursorTest(TestCase):
         c = load(s, t)
         with patch.object(Stream, "header", side_effect=AssertionError), \
                 patch.object(Stream, "payload", side_effect=AssertionError), \
-                patch("two_six_valve_cursor.read", side_effect=AssertionError):
+                patch("research.two_six.valve_cursor.two_six_valve_cursor.read", side_effect=AssertionError):
             ticket, port = issue(c)
             a = ticket.resume(port)
             self.assertEqual(a.mark().time, 4155785)
@@ -40,8 +40,8 @@ class SixValveCursorTest(TestCase):
         c = load(s, t, short=True)
         with patch.object(Stream, "header", side_effect=AssertionError), \
                 patch.object(Stream, "payload", side_effect=AssertionError), \
-                patch("two_six_valve_cursor.read", side_effect=AssertionError), \
-                patch("two_six_valve.seek", side_effect=AssertionError):
+                patch("research.two_six.valve_cursor.two_six_valve_cursor.read", side_effect=AssertionError), \
+                patch("research.two_six.valve.two_six_valve.seek", side_effect=AssertionError):
             ticket, port = issue(c)
             self.assertEqual(ticket.choices, ((0, "half"), (2, "stay")))
             self.assertEqual((ticket.time, ticket.distance, ticket.delay), (758184, 35, 1))

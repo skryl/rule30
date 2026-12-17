@@ -6,27 +6,27 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-import echo_path
-import live_feedback
-import mini
-import packet_target
-import quick_choice
-import quick_composition
-import quick_return
-import quick_clock
-import recurrent_twin
-import sensor_synth
-import watch_program
-import watch_store
-import watch_load
-import watch_dual
-import watch_banks
-import watch_unary
-import watched
-import quad_station
-import radial_mux
-import quick_dispatch
-import switch_chain
+from research.general.echo_path import echo_path
+from research.general.live_feedback import live_feedback
+from research.general.mini import mini
+from research.general.packet_target import packet_target
+from research.quick.choice import quick_choice
+from research.quick.composition import quick_composition
+from research.quick.study_return import quick_return
+from research.quick.clock import quick_clock
+from research.general.twin_nand import recurrent_twin
+from research.general.sensor_synth import sensor_synth
+from research.watch.program import watch_program
+from research.watch.store import watch_store
+from research.watch.load import watch_load
+from research.watch.dual import watch_dual
+from research.watch.banks import watch_banks
+from research.watch.unary import watch_unary
+from research.general.watched import watched
+from research.quad.station import quad_station
+from research.general.radial_mux import radial_mux
+from research.quick.dispatch import quick_dispatch
+from research.general.switch_chain import switch_chain
 
 
 def digits(s):

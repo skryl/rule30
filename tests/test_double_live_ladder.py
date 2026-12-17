@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_ladder import (Ladder, PERIOD, STROBE, State, front, install,
+from research.double.live_ladder.double_live_ladder import (Ladder, PERIOD, STROBE, State, front, install,
                                 replay, step)
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class LadderTest(TestCase):

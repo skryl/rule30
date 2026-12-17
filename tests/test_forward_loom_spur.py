@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_spur import example, tick
+from research.forward_loom.spur.forward_loom_spur import example, tick
 
 
 class SpurTest(unittest.TestCase):

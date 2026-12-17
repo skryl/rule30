@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-import watch_head_canal_solo_triple as triple
+from research.watch_head_canal.solo_triple import watch_head_canal_solo_triple as triple
 
 
 class TripleTests(unittest.TestCase):

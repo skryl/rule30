@@ -1,7 +1,7 @@
 import unittest
 
-import forward_loom_corridor as corridor
-from rule30 import Row, words
+from research.forward_loom.corridor import forward_loom_corridor as corridor
+from research.general.rule30.rule30 import Row, words
 
 
 class LoomCorridor(unittest.TestCase):

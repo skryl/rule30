@@ -1,7 +1,7 @@
 import unittest
 
-from compass_queue_flare_resend import PROGRAM, fuel, install, opening, replay, tap
-from orbits import sample
+from research.compass_queue.flare_resend.compass_queue_flare_resend import PROGRAM, fuel, install, opening, replay, tap
+from research.general.orbits.orbits import sample
 
 
 class Resend(unittest.TestCase):

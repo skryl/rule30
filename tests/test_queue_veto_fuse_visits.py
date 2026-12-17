@@ -1,9 +1,9 @@
 import unittest
 
-from compass_queue_flare import bit
-from orbits import sample
-from queue_veto_fuse_visits import BLOCK, ORIGIN, certificate, checked
-from rule30 import Row
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.general.orbits.orbits import sample
+from research.queue_veto.fuse_visits.queue_veto_fuse_visits import BLOCK, ORIGIN, certificate, checked
+from research.general.rule30.rule30 import Row
 
 
 def hits(phase, patch, ticks):

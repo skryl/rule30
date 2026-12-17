@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_serial import replay
+from research.queue_dial.serial.queue_dial_serial import replay
 
 
 class Serial(unittest.TestCase):

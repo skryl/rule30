@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_dual import TARGET, advance
-from coupler_words import ENDINGS, language, physical, unrestricted
+from research.coupler.dual.coupler_dual import TARGET, advance
+from research.coupler.words.coupler_words import ENDINGS, language, physical, unrestricted
 
 
 class WordTests(unittest.TestCase):

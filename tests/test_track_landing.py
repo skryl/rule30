@@ -1,7 +1,7 @@
 import unittest
 
-from track_landing import PITCH, Window, example
-from track_uniform import BLOCK, TURN, visits
+from research.track.landing.track_landing import PITCH, Window, example
+from research.track.uniform.track_uniform import BLOCK, TURN, visits
 
 
 class LandingTests(unittest.TestCase):

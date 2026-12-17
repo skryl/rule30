@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_drift import install, observe, rail, replay
+from research.compass_queue.flare_drift.compass_queue_flare_drift import install, observe, rail, replay
 
 
 class DriftTests(unittest.TestCase):

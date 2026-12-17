@@ -2,10 +2,10 @@
 
 import unittest
 
-from double_tape_probe_beam import replay
-from double_tape_probe_duo import DEMO, replay as fast
-from double_tape_probe_sweep import Watch
-from orbits import EXE
+from research.double_tape.probe_beam.double_tape_probe_beam import replay
+from research.double_tape.probe_duo.double_tape_probe_duo import DEMO, replay as fast
+from research.double_tape.probe_sweep.double_tape_probe_sweep import Watch
+from research.general.orbits.orbits import EXE
 
 
 class Beam(unittest.TestCase):

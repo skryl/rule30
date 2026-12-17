@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import track_stripe as stripe
+from research.track.stripe import track_stripe as stripe
 
 
 class StripeTests(unittest.TestCase):

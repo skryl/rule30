@@ -1,9 +1,9 @@
 import unittest
 
-from double_relay_skip import (CLOSE, CODE, EXIT, FINISH, IDLE, LAST, TURN, Frame, State,
+from research.double_relay.skip.double_relay_skip import (CLOSE, CODE, EXIT, FINISH, IDLE, LAST, TURN, Frame, State,
                                count, dispatch, encode, fields, install, observe, pack,
                                plan, record, replay, step, tally)
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class SkipTests(unittest.TestCase):

@@ -1,12 +1,12 @@
 """Two independently surviving admissions, direct all-time event checks."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_port import PERIOD
-from double_relay_port_admission import (LABELS, _reference, crossings, cycle, install, point,
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.port.double_relay_port import PERIOD
+from research.double_relay.port_admission.double_relay_port_admission import (LABELS, _reference, crossings, cycle, install, point,
                                          pulses, replay, rotate, source, waiting)
-from orbits import EXE
-from rule30 import words
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
 
 
 class Local(unittest.TestCase):

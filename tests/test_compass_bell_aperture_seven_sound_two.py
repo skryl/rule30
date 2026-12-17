@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import compass_bell_aperture_seven_sound_two as two
+from research.compass_bell_seven_sound.two import compass_bell_aperture_seven_sound_two as two
 
 
 class TwoTests(unittest.TestCase):

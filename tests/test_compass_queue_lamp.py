@@ -2,11 +2,11 @@
 
 from unittest import TestCase, skipUnless
 
-from compass_queue_lamp import GUARD, prepare, replay, selected
-from compass_tally import evolve
-from orbits import EXE
-from quad_branch import PRELOAD
-from rule30 import Program
+from research.compass_queue.lamp.compass_queue_lamp import GUARD, prepare, replay, selected
+from research.compass.tally.compass_tally import evolve
+from research.general.orbits.orbits import EXE
+from research.quad.branch.quad_branch import PRELOAD
+from research.general.rule30.rule30 import Program
 
 
 class TestQueueLamp(TestCase):

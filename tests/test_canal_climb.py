@@ -3,7 +3,7 @@ from io import StringIO
 from pathlib import Path
 import unittest
 
-from canal_climb import cycle, lean, medium, mount, replay
+from research.canal.climb.canal_climb import cycle, lean, medium, mount, replay
 
 
 class TestCanalClimb(unittest.TestCase):

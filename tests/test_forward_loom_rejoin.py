@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_rejoin import Result, controls, replay
+from research.forward_loom.rejoin.forward_loom_rejoin import Result, controls, replay
 
 
 class RejoinTests(unittest.TestCase):

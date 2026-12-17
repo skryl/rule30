@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from track_chime_answer import array, logical, replay, tape, xor_test
+from research.track_chime.answer.track_chime_answer import array, logical, replay, tape, xor_test
 
 
 class AnswerTests(unittest.TestCase):

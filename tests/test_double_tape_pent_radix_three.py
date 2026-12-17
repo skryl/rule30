@@ -1,12 +1,12 @@
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_pent_radix_three import CHECK, REPEAT, compile_turn, replay, route
-from hidden_tile_holly import ENTRY
-from hidden_tile_holly_home import ARRIVE, PERIOD
-from hidden_tile_holly_six import ANCHOR
-from hidden_tile_holly_toggle import IN, OUT
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.radix_three.double_tape_pent_radix_three import CHECK, REPEAT, compile_turn, replay, route
+from research.hidden_tile.holly.hidden_tile_holly import ENTRY
+from research.hidden_tile.holly_home.hidden_tile_holly_home import ARRIVE, PERIOD
+from research.hidden_tile.holly_six.hidden_tile_holly_six import ANCHOR
+from research.hidden_tile.holly_toggle.hidden_tile_holly_toggle import IN, OUT
+from research.general.orbits.orbits import EXE
 
 
 ACT = (

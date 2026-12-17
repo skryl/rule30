@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from track_chime_fan_in import core, digits, install, powers, replay, terminal
+from research.track_chime.fan_in.track_chime_fan_in import core, digits, install, powers, replay, terminal
 
 
 class FanInTests(unittest.TestCase):

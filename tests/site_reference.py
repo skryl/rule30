@@ -4,11 +4,11 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rule30 import Row
-from register import compile_gates, compile_fold, compile_nand
-from carrier import gate
-from wire import encode
-from fanout import code
+from research.general.rule30.rule30 import Row
+from research.general.register.register import compile_gates, compile_fold, compile_nand
+from research.general.carrier.carrier import gate
+from research.general.counted.wire import encode
+from research.general.counter.fanout import code
 
 cases = json.load(sys.stdin)
 samples = 0

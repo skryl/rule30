@@ -1,12 +1,12 @@
 import os
 import unittest
 
-from forward_loom_bobbin_fifo import State, generations
-from hidden_tile_holly_apex_residue import (
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import State, generations
+from research.hidden_tile.holly_apex_residue.hidden_tile_holly_apex_residue import (
     KEEP, SHIFT, SPLIT, TABLE, detect, phases, program, replay, source,
 )
-from tag_relay_apex_beacon_long import PROBES
-from tag_relay_apex_bridge import geometry
+from research.tag_relay_apex.beacon_long.tag_relay_apex_beacon_long import PROBES
+from research.tag_relay_apex.bridge.tag_relay_apex_bridge import geometry
 
 
 class ResidueTest(unittest.TestCase):

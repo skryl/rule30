@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_chant import relay
-from copper_unison import check, cut
-from track_beacon import distance, walk
+from research.copper.chant.copper_chant import relay
+from research.copper.unison.copper_unison import check, cut
+from research.track.beacon.track_beacon import distance, walk
 
 
 class TestUnison(TestCase):

@@ -1,8 +1,8 @@
 import unittest
 
-from compass_growth_counter_race import MACHINE, bit, encode, invert, lower, replay, upper
-from orbits import EXE, sample
-from two_ray import State, validate
+from research.compass_growth.counter_race.compass_growth_counter_race import MACHINE, bit, encode, invert, lower, replay, upper
+from research.general.orbits.orbits import EXE, sample
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestRace(unittest.TestCase):

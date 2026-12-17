@@ -1,9 +1,9 @@
 import unittest
 
-import double_tape_socket as socket
-from double_tape_rhythm import feeder, mount, observe, phase
-from rule30 import Row
-from two_five_mux import consumer, replay, socket as connected
+from research.double_tape.socket import double_tape_socket as socket
+from research.double_tape.rhythm.double_tape_rhythm import feeder, mount, observe, phase
+from research.general.rule30.rule30 import Row
+from research.two.five_mux.two_five_mux import consumer, replay, socket as connected
 
 
 class MuxTest(unittest.TestCase):

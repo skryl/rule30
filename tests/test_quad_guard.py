@@ -3,8 +3,8 @@
 from itertools import product
 import unittest
 
-import quad_guard as g
-from orbits import EXE
+from research.quad.guard import quad_guard as g
+from research.general.orbits.orbits import EXE
 
 
 class GuardTests(unittest.TestCase):

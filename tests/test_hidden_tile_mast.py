@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from hidden_tile_mast import LOCKS, SIGNAL, covers, encode, wall
-from orbits import sample
+from research.hidden_tile.mast.hidden_tile_mast import LOCKS, SIGNAL, covers, encode, wall
+from research.general.orbits.orbits import sample
 
 
 class Mast(TestCase):

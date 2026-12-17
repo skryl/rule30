@@ -2,10 +2,10 @@ from itertools import accumulate, combinations
 import random
 import unittest
 
-from double_relay_bobbin_track_latch_layout import clock
-from double_relay_bobbin_track_latch_order import gaps
-from double_relay_bobbin_track_latch_anchor import listen
-from track_origin import dates
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch_layout import clock
+from research.double_relay_bobbin_track.latch_order.double_relay_bobbin_track_latch_order import gaps
+from research.double_relay_bobbin_track.latch_anchor.double_relay_bobbin_track_latch_anchor import listen
+from research.track.origin.track_origin import dates
 
 
 class AnchorTest(unittest.TestCase):

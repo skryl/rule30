@@ -1,10 +1,10 @@
 import unittest
 
-import hidden_tile_difference as diff
-from hidden_tile import WORDS
-from hidden_tile_balance import BLOCKS, PIN
-from orbits import sample
-from rule30 import Row, words
+from research.hidden_tile.difference import hidden_tile_difference as diff
+from research.hidden_tile.overview.hidden_tile import WORDS
+from research.hidden_tile.balance.hidden_tile_balance import BLOCKS, PIN
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row, words
 
 
 class DifferenceTest(unittest.TestCase):

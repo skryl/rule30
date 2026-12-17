@@ -2,9 +2,9 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_home import ARRIVE, LABEL, PERIOD, board, packet, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_home.hidden_tile_holly_home import ARRIVE, LABEL, PERIOD, board, packet, replay
+from research.general.orbits.orbits import EXE
 
 
 class Mapping(unittest.TestCase):

@@ -1,11 +1,11 @@
 """Direct light cones for geometric shifts, isolated edits and contact."""
 import unittest
 
-from double_tape import _stock
-from double_tape_stride import (
+from research.double_tape.overview.double_tape import _stock
+from research.double_tape.stride.double_tape_stride import (
     CASES, PULSE, SINGLE, Step, counter, echo, flight, gates, onset, program,
 )
-from orbits import cone
+from research.general.orbits.orbits import cone
 
 
 class Stride(unittest.TestCase):

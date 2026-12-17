@@ -1,7 +1,7 @@
 import unittest
 
-from moving_reel_hinge import EXAMPLE, replay
-from two_ray import State
+from research.moving_reel.hinge.moving_reel_hinge import EXAMPLE, replay
+from research.two_ray.overview.two_ray import State
 
 
 class HingeTest(unittest.TestCase):

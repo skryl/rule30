@@ -1,6 +1,6 @@
 import unittest
 
-from penta_tempo import MOVE, SIGNAL, SLOT, checked, compile_two, date, sizes
+from research.penta.tempo.penta_tempo import MOVE, SIGNAL, SLOT, checked, compile_two, date, sizes
 
 
 def trace(i, digits):

@@ -1,11 +1,11 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State
-from two_six_log import LimitError, Stream
-from two_six_valve import Resume, install, snapshot
-from two_six_valve_cursor import load
-from two_six_valve_grid import alarm, block, control, count, issue, stamp, window
+from research.two_ray.overview.two_ray import State
+from research.two_six.log.two_six_log import LimitError, Stream
+from research.two_six.valve.two_six_valve import Resume, install, snapshot
+from research.two_six.valve_cursor.two_six_valve_cursor import load
+from research.two_six.valve_grid.two_six_valve_grid import alarm, block, control, count, issue, stamp, window
 
 
 class SixValveGridTest(TestCase):

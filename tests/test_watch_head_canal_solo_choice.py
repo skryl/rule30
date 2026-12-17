@@ -1,6 +1,6 @@
 import unittest
 
-import watch_head_canal_solo_choice as choice
+from research.watch_head_canal.solo_choice import watch_head_canal_solo_choice as choice
 
 
 class ChoiceTests(unittest.TestCase):

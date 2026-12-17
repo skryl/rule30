@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from queue_veto_generated import STAMP, plate, replay, source
+from research.queue_veto.generated.queue_veto_generated import STAMP, plate, replay, source
 
 
 class QueueVetoGenerated(TestCase):

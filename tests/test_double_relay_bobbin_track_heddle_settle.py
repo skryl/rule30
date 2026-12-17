@@ -1,11 +1,11 @@
 """Check all masks, exact orbits, sole source site and the live replacement."""
 import unittest
 
-from double_relay_bobbin_track_heddle import install, replay
-from double_relay_bobbin_track_heddle_settle import (
+from research.double_relay_bobbin_track.heddle.double_relay_bobbin_track_heddle import install, replay
+from research.double_relay_bobbin_track.heddle_settle.double_relay_bobbin_track_heddle_settle import (
     ALARM, MEET, SITE, aperture, board, certify, use, verify,
 )
-from flare_first import packed
+from research.flare.first.flare_first import packed
 
 
 class HeddleSettle(unittest.TestCase):

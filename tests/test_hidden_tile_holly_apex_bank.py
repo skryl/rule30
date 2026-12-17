@@ -1,8 +1,8 @@
 import os
 import unittest
 
-from hidden_tile_holly import word
-from hidden_tile_holly_apex_bank import next_value, physical, replay
+from research.hidden_tile.holly.hidden_tile_holly import word
+from research.hidden_tile.holly_apex_bank.hidden_tile_holly_apex_bank import next_value, physical, replay
 
 
 class BankTests(unittest.TestCase):

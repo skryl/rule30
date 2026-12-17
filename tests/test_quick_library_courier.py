@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import quick_library_courier as courier
+from research.quick_library.courier import quick_library_courier as courier
 
 
 class Courier(unittest.TestCase):

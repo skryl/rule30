@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 
-from coupler_wicket import mounted, sample
-from track_front_restart import bit, certificate, packed
+from research.coupler.wicket.coupler_wicket import mounted, sample
+from research.track.front_restart.track_front_restart import bit, certificate, packed
 
 
 class Restart(unittest.TestCase):

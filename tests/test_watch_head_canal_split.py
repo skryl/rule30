@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from compass_bell_crest_split import date, seed
-from orbits import sample
-from watch_head_canal_compare import encode as board
-from watch_head_canal_split import encode, offset, replay, time
+from research.compass_bell.crest_split.compass_bell_crest_split import date, seed
+from research.general.orbits.orbits import sample
+from research.watch_head_canal.compare.watch_head_canal_compare import encode as board
+from research.watch_head_canal.split.watch_head_canal_split import encode, offset, replay, time
 
 
 class Split(TestCase):

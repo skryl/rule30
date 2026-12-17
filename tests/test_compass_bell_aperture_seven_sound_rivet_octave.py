@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_sound_rivet_octave import (
+from research.compass_bell_seven_sound.rivet_octave.compass_bell_aperture_seven_sound_rivet_octave import (
     PROGRAM, batch, board, date, decide_at, first, place, replay, start, stop, word,
 )
 

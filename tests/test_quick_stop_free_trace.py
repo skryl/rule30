@@ -1,8 +1,8 @@
 import unittest
 
-from quick_stop import SEED
-from quick_stop_free import ARMED, LATE, choose
-from quick_stop_free_trace import Reading, armed, replay, status, validate
+from research.quick_stop.overview.quick_stop import SEED
+from research.quick_stop.free.quick_stop_free import ARMED, LATE, choose
+from research.quick_stop.free_trace.quick_stop_free_trace import Reading, armed, replay, status, validate
 
 
 class TraceTests(unittest.TestCase):

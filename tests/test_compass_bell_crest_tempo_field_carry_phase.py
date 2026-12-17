@@ -1,10 +1,10 @@
 import unittest
 
-import compass_bell_crest_tempo_field_carry as carry
-import compass_bell_crest_tempo_field_carry_phase as phase
-from hidden_tile_restart import PIN
-from orbits import EXE
-from rule30 import words
+from research.tempo.field_carry import compass_bell_crest_tempo_field_carry as carry
+from research.tempo.field_carry_phase import compass_bell_crest_tempo_field_carry_phase as phase
+from research.hidden_tile.restart.hidden_tile_restart import PIN
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
 
 
 class PhaseTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 
-from double_tape_pent_rewrite import Pass
-from double_tape_pent_rewrite_report import patch
-from double_tape_three_report import WEST, cut
+from research.double_tape_pent.rewrite.double_tape_pent_rewrite import Pass
+from research.double_tape_pent.rewrite_report.double_tape_pent_rewrite_report import patch
+from research.double_tape.three_report.double_tape_three_report import WEST, cut
 
 
 class RewriteReportTest(unittest.TestCase):

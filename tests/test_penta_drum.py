@@ -2,9 +2,9 @@
 import unittest
 from collections import deque
 
-from orbits import EXE
-from penta_cord import seed, wired
-from penta_drum import Turn, plan, replay
+from research.general.orbits.orbits import EXE
+from research.penta.cord.penta_cord import seed, wired
+from research.penta.drum.penta_drum import Turn, plan, replay
 
 
 def model(payload, tape, visits):

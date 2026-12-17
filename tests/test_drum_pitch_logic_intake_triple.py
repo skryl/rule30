@@ -1,8 +1,8 @@
 import unittest
 
-from drum_pitch_logic_intake_triple import CHOOSE, EDGE, PREFIX, ROUTE, WIDTH, install, replay, truth_tables
-from drum_pitch_logic_nine import Card
-from orbits import EXE
+from research.drum.pitch_logic_intake_triple.drum_pitch_logic_intake_triple import CHOOSE, EDGE, PREFIX, ROUTE, WIDTH, install, replay, truth_tables
+from research.drum.pitch_logic_nine.drum_pitch_logic_nine import Card
+from research.general.orbits.orbits import EXE
 
 
 class TripleIntakeTests(unittest.TestCase):

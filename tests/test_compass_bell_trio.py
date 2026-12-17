@@ -1,12 +1,12 @@
 """Vertical status, arbitrary contact lag, and recurring false positives."""
 import unittest
 
-from compass_bell import Target, launch
-from compass_bell_duet import EXAMPLE
-from compass_bell_trio import STATUS, decode, observe, phases, wait, windows
-from orbits import EXE, sample
-from rule30 import words
-from watch_head_pilot import BASE, P, seed
+from research.compass_bell.overview.compass_bell import Target, launch
+from research.compass_bell.duet.compass_bell_duet import EXAMPLE
+from research.compass_bell.trio.compass_bell_trio import STATUS, decode, observe, phases, wait, windows
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import words
+from research.watch_head.pilot.watch_head_pilot import BASE, P, seed
 
 
 class BellTrio(unittest.TestCase):

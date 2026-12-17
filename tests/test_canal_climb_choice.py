@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from canal_climb import mount
-from canal_climb_choice import blocks, install, pin, plan, replay, stock
+from research.canal.climb.canal_climb import mount
+from research.canal.climb_choice.canal_climb_choice import blocks, install, pin, plan, replay, stock
 
 
 class TestClimbChoice(unittest.TestCase):

@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from copper_carillon import CLEAR, FIRST, HOT, SECOND, WORDS, replay_prefix, slots, step, table
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.copper.carillon.copper_carillon import CLEAR, FIRST, HOT, SECOND, WORDS, replay_prefix, slots, step, table
+from research.general.orbits.orbits import EXE
 
 
 def advance(state, i, b):

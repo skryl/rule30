@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import quick_library as lib
+from research.quick_library.overview import quick_library as lib
 
 
 class Library(unittest.TestCase):

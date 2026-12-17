@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from relay import evolve
-from two_feedback_five import PACKETS
-from two_five_pass import LEADING, OVERRIDE, READER, RESULT, WORDS, Pass, replay, tape
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
+from research.two_feedback.five.two_feedback_five import PACKETS
+from research.two.five_pass.two_five_pass import LEADING, OVERRIDE, READER, RESULT, WORDS, Pass, replay, tape
 
 FAST = INVERSE_EXE.is_file() and EXE.is_file()
 

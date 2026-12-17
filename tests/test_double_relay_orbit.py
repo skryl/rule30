@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_restore import install, location
-from orbits import cone
+from research.double_relay.restore.double_relay_restore import install, location
+from research.general.orbits.orbits import cone
 
 
 def step(x):
@@ -32,8 +32,8 @@ class OrbitSwitchTest(TestCase):
 
 class OrbitCountTest(TestCase):
     def test_inverse_tail(self):
-        from double_relay_orbit import launch
-        from orbits import sample
+        from research.double_relay.orbit.double_relay_orbit import launch
+        from research.general.orbits.orbits import sample
 
         for a, k in [(0, 0), (1, 1), (17, 6), (512, 10)]:
             st = launch(a, k=k)
@@ -45,8 +45,8 @@ class OrbitCountTest(TestCase):
             self.assertEqual(st.raw & 31, 27 if a == 0 else 19)
 
     def test_reroute(self):
-        from double_relay_orbit import launch
-        from orbits import sample
+        from research.double_relay.orbit.double_relay_orbit import launch
+        from research.general.orbits.orbits import sample
 
         for x, i, phase in ((0, 0, 2), (0, 4, 3), (20, 2, 3), (13, 4, 2)):
             st = launch(x, k=5, edit=(i, phase))
@@ -57,7 +57,7 @@ class OrbitCountTest(TestCase):
             self.assertEqual(int(data[::-1], 2), st.raw << 300)
 
     def test_both_signs(self):
-        from double_relay_orbit import replay
+        from research.double_relay.orbit.double_relay_orbit import replay
 
         left = replay(0, b=2)
         right = replay(0, b=2, edit=(0, 3))
@@ -70,8 +70,8 @@ class OrbitCountTest(TestCase):
         self.assertEqual(right, replay(1, b=2))
 
     def test_raw_contacts(self):
-        from double_relay_orbit import launch, replay
-        from orbits import sample
+        from research.double_relay.orbit.double_relay_orbit import launch, replay
+        from research.general.orbits.orbits import sample
 
         for edit in [None, (0, 2)]:
             st = launch(0, edit=edit)
@@ -90,7 +90,7 @@ class OrbitCountTest(TestCase):
                 self.assertEqual(int(late[0]) ^ int(early[0]), v.change_b)
 
     def test_positive_phase(self):
-        from double_relay_orbit import install, launch, period
+        from research.double_relay.orbit.double_relay_orbit import install, launch, period
 
         st = launch(0, k=0)
         row = install(0, b=5, k=0)
@@ -104,7 +104,7 @@ class OrbitCountTest(TestCase):
         self.assertEqual(cone(row, -st.base, 10), cone(st.row, -st.base, 10))
 
     def test_bad_width(self):
-        from double_relay_orbit import replay
+        from research.double_relay.orbit.double_relay_orbit import replay
 
         with self.assertRaises(ValueError):
             replay(0, b=3, width=2, count=2)

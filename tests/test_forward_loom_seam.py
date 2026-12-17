@@ -2,8 +2,8 @@ from itertools import product
 
 import unittest
 
-from forward_loom_seam import commands, packed, remove_high, replay
-from watch_program import plan, WALL
+from research.forward_loom.seam.forward_loom_seam import commands, packed, remove_high, replay
+from research.watch.program.watch_program import plan, WALL
 
 
 class TestSeam(unittest.TestCase):

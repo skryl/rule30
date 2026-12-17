@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-import two_six as six
-import two_six_tile as tile
+from research.two_six.overview import two_six as six
+from research.two_six.tile import two_six_tile as tile
 
 
 class TileTest(unittest.TestCase):

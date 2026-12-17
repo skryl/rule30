@@ -1,9 +1,9 @@
 """The one-cell probe into a three-state switch."""
 from unittest import TestCase
 
-from compass_queue_flare_growth_switch import commands, detected
-from compass_queue_flare_probe import contact, replay, row
-from rule30 import words
+from research.compass_queue.flare_growth_switch.compass_queue_flare_growth_switch import commands, detected
+from research.compass_queue.flare_probe.compass_queue_flare_probe import contact, replay, row
+from research.general.rule30.rule30 import words
 
 
 class TestProbe(TestCase):

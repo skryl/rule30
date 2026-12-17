@@ -3,7 +3,7 @@
 from itertools import product
 import unittest
 
-import quad_choice as m
+from research.quad.choice import quad_choice as m
 
 
 class ChoiceTests(unittest.TestCase):

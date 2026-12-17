@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_twin_nor_tag import replay, time
+from research.watch_head_canal.twin_nor_tag.watch_head_canal_twin_nor_tag import replay, time
 
 
 class TwinNorTagTests(unittest.TestCase):

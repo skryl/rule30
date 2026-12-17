@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import quick_library_rank as rank
+from research.quick_library.rank import quick_library_rank as rank
 
 
 class Rank(unittest.TestCase):

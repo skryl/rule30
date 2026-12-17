@@ -1,8 +1,8 @@
 """Finite checks for the common substitution cycle and actual binary Bobbin tape."""
 from unittest import TestCase
 
-from forward_loom_bobbin_depth import compare, tree
-from forward_loom_runnel import (ANCHOR, PHASE, T, chunks, commands, move, packet,
+from research.forward_loom_bobbin.depth.forward_loom_bobbin_depth import compare, tree
+from research.forward_loom.runnel.forward_loom_runnel import (ANCHOR, PHASE, T, chunks, commands, move, packet,
                                  reference, trace, width)
 
 

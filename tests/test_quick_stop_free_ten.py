@@ -1,9 +1,9 @@
 import unittest
 
-from quick_stop import SEED
-from quick_stop_free import LATE, choose
-from quick_stop_free_map import key
-from quick_stop_free_ten import replay, validate
+from research.quick_stop.overview.quick_stop import SEED
+from research.quick_stop.free.quick_stop_free import LATE, choose
+from research.quick_stop.free_map.quick_stop_free_map import key
+from research.quick_stop.free_ten.quick_stop_free_ten import replay, validate
 
 
 class Ten(unittest.TestCase):

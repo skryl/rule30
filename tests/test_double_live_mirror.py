@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-import double_live_mirror as mirror
-from double_live_grid import Instruction as I, State, span
+from research.double.live_mirror import double_live_mirror as mirror
+from research.double.live_grid.double_live_grid import Instruction as I, State, span
 
 
 def blocks(program, horizon, state):

@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from two_five_rearm import Command, compile_program, launch, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.two.five_rearm.two_five_rearm import Command, compile_program, launch, replay
 
 
 class RearmTest(unittest.TestCase):

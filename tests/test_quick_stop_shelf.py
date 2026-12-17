@@ -1,6 +1,6 @@
 import unittest
 
-from quick_stop_shelf import (
+from research.quick_stop.shelf.quick_stop_shelf import (
     PROGRAM, SITES, START, age, commands, decode, encode, replay, tape,
 )
 

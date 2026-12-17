@@ -2,10 +2,10 @@
 
 import unittest
 
-from double_tape_probe_counter import STEP, calibrate, couple, load, observe
-from orbits import EXE, sample
-from relay import packed
-from rule30 import Row
+from research.double_tape.probe_counter.double_tape_probe_counter import STEP, calibrate, couple, load, observe
+from research.general.orbits.orbits import EXE, sample
+from research.general.packets.relay import packed
+from research.general.rule30.rule30 import Row
 
 
 class ProbeCounter(unittest.TestCase):

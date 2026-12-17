@@ -1,7 +1,7 @@
 import unittest
 
-from compass_queue_flare_spool import replay as ordinary
-from compass_queue_flare_spool_toggle import change, replay
+from research.compass_queue.flare_spool.compass_queue_flare_spool import replay as ordinary
+from research.compass_queue.flare_spool_toggle.compass_queue_flare_spool_toggle import change, replay
 
 
 class SpoolToggleTests(unittest.TestCase):

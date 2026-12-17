@@ -1,6 +1,6 @@
 import unittest
 
-import compass_bell_aperture_seven_sound_frame as frame
+from research.compass_bell_seven_sound.frame import compass_bell_aperture_seven_sound_frame as frame
 
 
 class FrameTests(unittest.TestCase):

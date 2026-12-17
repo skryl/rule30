@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-import two_program as tp
+from research.two.program import two_program as tp
 
 
 class Phases(unittest.TestCase):

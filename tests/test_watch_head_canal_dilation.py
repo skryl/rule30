@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_dilation import (
+from research.watch_head_canal.dilation.watch_head_canal_dilation import (
     PERIOD, decode, delta, fields, plan, raw, read, reference, tape, verify,
 )
-from watch_head_canal_octet import APPEND, DOWN, UP
+from research.watch_head_canal.octet.watch_head_canal_octet import APPEND, DOWN, UP
 
 
 def sweep(w):

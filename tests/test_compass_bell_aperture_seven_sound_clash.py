@@ -1,6 +1,6 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_clash import patch, population, replay, source, west_width
+from research.compass_bell_seven_sound.clash.compass_bell_aperture_seven_sound_clash import patch, population, replay, source, west_width
 
 
 class ClashTests(unittest.TestCase):

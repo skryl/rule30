@@ -1,8 +1,8 @@
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_rail import direct, install, replay
-from orbits import EXE
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.rail.hidden_tile_rail import direct, install, replay
+from research.general.orbits.orbits import EXE
 
 
 class RailTest(unittest.TestCase):

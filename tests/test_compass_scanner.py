@@ -1,6 +1,6 @@
 import unittest
 
-import compass_scanner as scan
+from research.compass.scanner import compass_scanner as scan
 
 
 class ScannerTest(unittest.TestCase):

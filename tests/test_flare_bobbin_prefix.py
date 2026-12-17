@@ -1,7 +1,7 @@
 import unittest
 
-from flare_bobbin_prefix import PRESETS, check, replay
-from rule30 import words
+from research.flare.bobbin_prefix.flare_bobbin_prefix import PRESETS, check, replay
+from research.general.rule30.rule30 import words
 
 
 class BobbinPrefix(unittest.TestCase):

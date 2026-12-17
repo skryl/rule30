@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_spindle_circuit import (ANCHOR, CODE, DELAY, SHIFT, STRIDE,
+from research.forward_loom.spindle_circuit.forward_loom_spindle_circuit import (ANCHOR, CODE, DELAY, SHIFT, STRIDE,
                                           run, slots, step)
 
 

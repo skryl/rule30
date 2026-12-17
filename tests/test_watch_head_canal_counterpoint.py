@@ -2,8 +2,8 @@ import re
 import unittest
 from pathlib import Path
 
-from watch_head_canal import verify_safe
-from watch_head_canal_counterpoint import (
+from research.watch_head_canal.overview.watch_head_canal import verify_safe
+from research.watch_head_canal.counterpoint.watch_head_canal_counterpoint import (
     EXPECTED, RACE, WORDS, base, check_all, diagnostic, install, replay, tapes, walk,
 )
 

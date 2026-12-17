@@ -1,8 +1,8 @@
 import unittest
 
-from flare_pin import place
-from orbits import EXE
-from penta_match import CONTACT, HEAD, PANEL, replay
+from research.flare.pin.flare_pin import place
+from research.general.orbits.orbits import EXE
+from research.penta.match.penta_match import CONTACT, HEAD, PANEL, replay
 
 
 class MatchTest(unittest.TestCase):

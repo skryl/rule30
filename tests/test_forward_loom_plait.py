@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_plait import (ANCHOR, T, parse, program, reference, side, trace,
+from research.forward_loom.plait.forward_loom_plait import (ANCHOR, T, parse, program, reference, side, trace,
                                  tree)
 
 

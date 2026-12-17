@@ -1,8 +1,8 @@
 import unittest
 
-from moving_reel_horn import deck, encode, replay
-from orbits import sample
-from rule30 import words
+from research.moving_reel.horn.moving_reel_horn import deck, encode, replay
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import words
 
 
 class HornTest(unittest.TestCase):

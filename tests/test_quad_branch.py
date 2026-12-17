@@ -3,7 +3,7 @@
 from itertools import product
 import unittest
 
-import quad_branch as m
+from research.quad.branch import quad_branch as m
 
 
 class BranchTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from forward_loom_forge import PERIOD, Report, commands, offset, packed, replay
+from research.forward_loom.forge.forward_loom_forge import PERIOD, Report, commands, offset, packed, replay
 
 
 class TestForge(unittest.TestCase):

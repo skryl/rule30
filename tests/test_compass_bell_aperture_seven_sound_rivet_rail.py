@@ -1,6 +1,6 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_rivet_rail import (
+from research.compass_bell_seven_sound.rivet_rail.compass_bell_aperture_seven_sound_rivet_rail import (
     board, first, location, replay,
 )
 

@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from penta_counter import TRANSFER, encode
-from penta_pitch import Pitch
-from penta_toll_eye_fifo import irregular, service, target
-from penta_triad import base, pass_once, visit
+from research.penta.counter.penta_counter import TRANSFER, encode
+from research.penta.pitch.penta_pitch import Pitch
+from research.penta_toll.eye_fifo.penta_toll_eye_fifo import irregular, service, target
+from research.penta.triad.penta_triad import base, pass_once, visit
 
 
 class OrderTests(TestCase):

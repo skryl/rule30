@@ -1,8 +1,8 @@
 import unittest
 
-from penta_pitch import Pitch
-from penta_pitch_monitor import arm_events, simulate
-from penta_triad import TRANSFER
+from research.penta.pitch.penta_pitch import Pitch
+from research.penta.pitch_monitor.penta_pitch_monitor import arm_events, simulate
+from research.penta.triad.penta_triad import TRANSFER
 
 
 class Monitor(unittest.TestCase):

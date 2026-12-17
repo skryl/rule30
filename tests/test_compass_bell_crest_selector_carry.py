@@ -1,8 +1,8 @@
 import random
 import unittest
 
-import compass_bell_crest_selector_carry as s
-from orbits import EXE
+from research.compass_bell.crest_selector_carry import compass_bell_crest_selector_carry as s
+from research.general.orbits.orbits import EXE
 
 
 def forward(x, steps):

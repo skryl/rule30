@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from queue_veto_window import HEADER, RATE, replay, reduced, source
+from research.queue_veto.window.queue_veto_window import HEADER, RATE, replay, reduced, source
 
 
 class WindowTests(unittest.TestCase):

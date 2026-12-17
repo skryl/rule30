@@ -1,7 +1,7 @@
 """Test exact source dates and shorter unedited multi-gate rows."""
 from unittest import TestCase
 
-from queue_veto_delivery import GATES, commands, compile_row, verify
+from research.queue_veto.delivery.queue_veto_delivery import GATES, commands, compile_row, verify
 
 
 class Delivery(TestCase):

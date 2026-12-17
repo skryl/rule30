@@ -1,6 +1,6 @@
 from unittest import TestCase, skipUnless
 
-from watch_head_canal_runway_full import (
+from research.watch_head_canal.runway_full.watch_head_canal_runway_full import (
     EXE, INVERSE, K, PACKET, Q, SAFE, T, TIME, WALL, WEST, change, common,
     contact, install, replay, target, trials, upper,
 )

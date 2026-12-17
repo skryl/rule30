@@ -1,8 +1,8 @@
 import unittest
 from collections import deque
 
-from penta_compiler import Compiler, Graph, Machine, SIGNAL, SLOT, compile_two, replay, uncut
-from penta_counter import Entry, encode
+from research.penta.overview.penta_compiler import Compiler, Graph, Machine, SIGNAL, SLOT, compile_two, replay, uncut
+from research.penta.counter.penta_counter import Entry, encode
 
 
 class PentaTest(unittest.TestCase):

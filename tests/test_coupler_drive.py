@@ -1,8 +1,8 @@
 import unittest
 
-from coupler_cell import BOARD, board
-from coupler_drive import CANDIDATES, WEST, extend, initial, obstruction
-from orbits import sample
+from research.coupler.cell.coupler_cell import BOARD, board
+from research.coupler.drive.coupler_drive import CANDIDATES, WEST, extend, initial, obstruction
+from research.general.orbits.orbits import sample
 
 
 class DriveTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 from pathlib import Path
 import unittest
 
-from coupler import install
-from coupler_wake import low, masks, replay, seed, SEEDS
+from research.coupler.overview.coupler import install
+from research.coupler.wake.coupler_wake import low, masks, replay, seed, SEEDS
 
 
 class TestWake(unittest.TestCase):

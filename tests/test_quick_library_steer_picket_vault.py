@@ -2,7 +2,7 @@
 from pathlib import Path
 import unittest
 
-import quick_library_steer_picket_vault as vault
+from research.quick_library.steer_picket_vault import quick_library_steer_picket_vault as vault
 
 
 class VaultTest(unittest.TestCase):

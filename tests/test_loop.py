@@ -2,7 +2,7 @@
 from itertools import product
 import unittest
 
-from loop import discover, replay, seed, selected
+from research.general.loop.loop import discover, replay, seed, selected
 
 
 class LoopTests(unittest.TestCase):

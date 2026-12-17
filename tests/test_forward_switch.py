@@ -1,19 +1,20 @@
 """Compare all verified dates and sample ordinary full-period executions."""
+from research import REPO_ROOT
 from dataclasses import astuple
 from itertools import product
 from pathlib import Path
 import re
 import unittest
 
-import forward_switch as m
-from forward_reach import program, toggle
-from orbits import EXE
-from ring_scan import bits
+from research.forward.switch import forward_switch as m
+from research.forward.reach.forward_reach import program, toggle
+from research.general.orbits.orbits import EXE
+from research.general.ring_scan.ring_scan import bits
 
 
 def rows(file, count):
     """Read only the literal numeric and Boolean row data from the proof."""
-    src = Path(m.__file__).parent / "Rule30" / file
+    src = REPO_ROOT / "Rule30" / file
     table = src.read_text(encoding="utf-8")
     entries = re.findall(r"^  \| (\d+|_),(false|true) => (⟨.*?⟩)$", table, re.M | re.S)
     if len(entries) != 64:

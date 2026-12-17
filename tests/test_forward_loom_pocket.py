@@ -2,10 +2,10 @@
 
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from compass_queue_flare_focus import tap, upper
-from forward_loom_pocket import AGE, PROGRAM, SEED, calibrate, install, launches, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.compass_queue.flare_focus.compass_queue_flare_focus import tap, upper
+from research.forward_loom.pocket.forward_loom_pocket import AGE, PROGRAM, SEED, calibrate, install, launches, replay
+from research.general.orbits.orbits import EXE
 
 
 class Pocket(TestCase):

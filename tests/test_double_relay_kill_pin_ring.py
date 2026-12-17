@@ -1,16 +1,16 @@
 """Physical return from a FIFO-generated contact through an actual rewritten word."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_kill_pin import _code, cycle, logic, start
-from double_relay_kill_pin_ring import (FLASH, PERIOD, Meet, heads, install, intervention,
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.kill_pin.double_relay_kill_pin import _code, cycle, logic, start
+from research.double_relay.kill_pin_ring.double_relay_kill_pin_ring import (FLASH, PERIOD, Meet, heads, install, intervention,
                                          jobs, normal, program, replay)
-from double_relay_port_admission import IDENTITY, LABELS
-from double_tape_pent import RAW, WIDTH, install as pent_install, tape
-from double_tape_pent_flash import Installation
-from orbits import EXE, sample
-from relay import evolve, packed
-from rule30 import Row
+from research.double_relay.port_admission.double_relay_port_admission import IDENTITY, LABELS
+from research.double_tape_pent.overview.double_tape_pent import RAW, WIDTH, install as pent_install, tape
+from research.double_tape_pent.flash.double_tape_pent_flash import Installation
+from research.general.orbits.orbits import EXE, sample
+from research.general.packets.relay import evolve, packed
+from research.general.rule30.rule30 import Row
 
 
 class Local(unittest.TestCase):

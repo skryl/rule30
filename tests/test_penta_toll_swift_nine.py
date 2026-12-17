@@ -2,12 +2,12 @@ import unittest
 from collections import deque
 from itertools import product
 
-from double_relay_bobbin_universal import ENTRY, PROGRAM
-from penta_counter import Symbol, TRANSFER, encode, step
-from penta_toll import ANCHOR, PERIOD
-from penta_toll_swift import PAIR, triple
-from penta_toll_swift_nine import Frame, Nine, contacts, panel, service
-from penta_triad import Token, base, emit, visit
+from research.double_relay.bobbin_universal.double_relay_bobbin_universal import ENTRY, PROGRAM
+from research.penta.counter.penta_counter import Symbol, TRANSFER, encode, step
+from research.penta_toll.overview.penta_toll import ANCHOR, PERIOD
+from research.penta_toll_swift.overview.penta_toll_swift import PAIR, triple
+from research.penta_toll_swift.nine.penta_toll_swift_nine import Frame, Nine, contacts, panel, service
+from research.penta.triad.penta_triad import Token, base, emit, visit
 
 
 class SwiftAddressTests(unittest.TestCase):

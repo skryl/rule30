@@ -1,9 +1,9 @@
 import unittest
 
-from orbits import EXE
-from penta_toll_east import replay
-from penta_toll_station import PERIOD
-from recurrent import _evolve
+from research.general.orbits.orbits import EXE
+from research.penta_toll_east.overview.penta_toll_east import replay
+from research.penta_toll.station.penta_toll_station import PERIOD
+from research.general.recurrent.recurrent import _evolve
 
 
 class EastTests(unittest.TestCase):

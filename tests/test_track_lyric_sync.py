@@ -1,7 +1,7 @@
 import unittest
 
-from rule30 import Program
-from track_lyric_sync import Book, Result, alert, distance, initial, measure, replay, windows
+from research.general.rule30.rule30 import Program
+from research.track_lyric.sync.track_lyric_sync import Book, Result, alert, distance, initial, measure, replay, windows
 
 
 class Uniform(unittest.TestCase):

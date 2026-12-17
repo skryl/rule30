@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_recall import Report, data, prepare, replay, script, tag
+from research.forward_loom.recall.forward_loom_recall import Report, data, prepare, replay, script, tag
 
 
 class RecallTests(unittest.TestCase):

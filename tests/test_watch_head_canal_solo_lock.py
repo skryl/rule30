@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import watch_head_canal_solo_lock as lock
+from research.watch_head_canal.solo_lock import watch_head_canal_solo_lock as lock
 
 
 class LockTests(unittest.TestCase):

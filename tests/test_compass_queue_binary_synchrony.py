@@ -1,10 +1,10 @@
 """Check phase alignment and the actual unedited Chime trajectory."""
 import unittest
 
-from orbits import sample, first
-from watch_head_canal import lay
-from watch_head_canal_chime import POSITIVE, FLAG
-from watch_head_canal_needle import age
+from research.general.orbits.orbits import sample, first
+from research.watch_head_canal.overview.watch_head_canal import lay
+from research.watch_head_canal.chime.watch_head_canal_chime import POSITIVE, FLAG
+from research.watch_head_canal.needle.watch_head_canal_needle import age
 
 
 def factor(h, period):

@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from orbits import EXE
-from penta_splice import west
-from penta_splice_cycle import columns, replay
+from research.general.orbits.orbits import EXE
+from research.penta.splice.penta_splice import west
+from research.penta.splice_cycle.penta_splice_cycle import columns, replay
 
 
 class ColumnTests(TestCase):

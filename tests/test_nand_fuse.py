@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from nand_fuse import replay, update, write
+from research.general.nand_fuse.nand_fuse import replay, update, write
 
 
 def words(n):

@@ -1,12 +1,12 @@
 import unittest
 
-import double_relay_bobbin_script_deck as deck
-import double_relay_bobbin_track_latch_edge as edge
-import double_relay_bobbin_track_latch_layout as old
-from double_relay_bobbin_track_latch_duo import stretch
-from double_relay_bobbin_track_layout import Row
-from double_relay_bobbin_track_symbolic import chunks
-from track_clock_repeat import latch
+from research.double_relay.bobbin_script_deck import double_relay_bobbin_script_deck as deck
+from research.double_relay_bobbin_track.latch_edge import double_relay_bobbin_track_latch_edge as edge
+from research.double_relay_bobbin_track.latch import double_relay_bobbin_track_latch_layout as old
+from research.double_relay_bobbin_track.latch_duo.double_relay_bobbin_track_latch_duo import stretch
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_layout import Row
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_symbolic import chunks
+from research.track.clock_repeat.track_clock_repeat import latch
 
 
 class EdgeTests(unittest.TestCase):

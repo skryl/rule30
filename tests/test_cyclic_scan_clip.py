@@ -1,12 +1,12 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from cyclic_scan_clip import FRONT, IDLE, PERIOD, bank, board, letter, replay, source, store
-from cyclic_scan_twin import as_pair
-from forward_loom_braid_trio import station
-from orbits import EXE
-from recurrent import _evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.cyclic.scan_clip.cyclic_scan_clip import FRONT, IDLE, PERIOD, bank, board, letter, replay, source, store
+from research.cyclic.scan_twin.cyclic_scan_twin import as_pair
+from research.forward_loom_braid.trio.forward_loom_braid_trio import station
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
 
 
 BITS = ("00", "01", "10", "11")

@@ -2,10 +2,10 @@ import itertools
 import unittest
 from unittest.mock import patch
 
-from orbits import sample
-from two_ray import State, advance, distances, sync
-from two_ray_columns import Reader, bit, column, distance, phase, word
-from two_ray_stored import decode, encode, install, observe, program, replay
+from research.general.orbits.orbits import sample
+from research.two_ray.overview.two_ray import State, advance, distances, sync
+from research.two_ray.overview.two_ray_columns import Reader, bit, column, distance, phase, word
+from research.two_ray.overview.two_ray_stored import decode, encode, install, observe, program, replay
 
 
 class Stored(unittest.TestCase):
@@ -61,7 +61,7 @@ class Stored(unittest.TestCase):
                 reader(0, 1)
             # No source step or encoder is called by the observer.
             with patch.object(State, "step", side_effect=AssertionError), \
-                    patch("two_ray_stored.encode", side_effect=AssertionError):
+                    patch("research.two_ray.overview.two_ray_stored.encode", side_effect=AssertionError):
                 raw = list(observe(dates[0], Reader()))
             self.assertEqual([q for _, p, q, _ in raw if p == table], [0, 0, 1])
 

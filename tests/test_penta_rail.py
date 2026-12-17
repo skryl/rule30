@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from penta_print import glyph, move
-from penta_rail import display, frame, layout, replay, weave
-from two_feedback_five import evaluate
+from research.penta.print.penta_print import glyph, move
+from research.penta.rail.penta_rail import display, frame, layout, replay, weave
+from research.two_feedback.five.two_feedback_five import evaluate
 
 
 class RailTests(unittest.TestCase):

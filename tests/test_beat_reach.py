@@ -1,7 +1,7 @@
 import unittest
 
-from beat_reach import check, excluded
-from coupler_beat import pin, prepare
+from research.general.beat_reach.beat_reach import check, excluded
+from research.coupler.beat.coupler_beat import pin, prepare
 
 
 class ReachTests(unittest.TestCase):

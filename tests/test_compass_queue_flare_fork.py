@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from compass_queue_flare_fork import board, calibrate, replay, states
+from research.compass_queue.flare_fork.compass_queue_flare_fork import board, calibrate, replay, states
 
 
 class ForkTest(unittest.TestCase):

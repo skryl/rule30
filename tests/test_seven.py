@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from routing import A7
-import seven
+from research.general.routing.routing import A7
+from research.general.seven import seven
 
 
 class SevenTests(unittest.TestCase):

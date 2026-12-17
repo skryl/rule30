@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from phase_memory import (RUN, STOP, compact_phase, digits, full_phase, padding,
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.general.phase_memory.phase_memory import (RUN, STOP, compact_phase, digits, full_phase, padding,
                           receive, scan, trajectory)
-from weighted import TRIT
+from research.general.weighted.weighted import TRIT
 
 
 class TestPhaseMemory(unittest.TestCase):

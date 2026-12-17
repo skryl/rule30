@@ -2,7 +2,7 @@ import itertools
 import random
 import unittest
 
-from transit_actions import action_bits, clock_bits, rank, recover, residue, scan, step, unrank
+from research.transit.actions.transit_actions import action_bits, clock_bits, rank, recover, residue, scan, step, unrank
 
 
 class TransitActionsTest(unittest.TestCase):

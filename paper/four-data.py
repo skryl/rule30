@@ -6,7 +6,7 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-from compass_four import COLUMNS, KEYS
+from research.compass.four.compass_four import COLUMNS, KEYS
 
 columns = [b64encode(col.to_bytes(KEYS // 8, "little")).decode() for col in COLUMNS]
 (root / "docs" / "four-data.mjs").write_text(

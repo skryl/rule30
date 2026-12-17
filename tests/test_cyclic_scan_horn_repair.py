@@ -1,11 +1,11 @@
 import unittest
 
-from branch import INVERSE_EXE
-from cyclic_scan_horn_repair import (
+from research.general.branches.branch import INVERSE_EXE
+from research.cyclic.scan_horn_repair.cyclic_scan_horn_repair import (
     BOOK, FLAG, POP, REPORT, RULES, commands, edits, encode, first, payload, replay, source,
 )
-from hidden_tile_holly_nine_return import ALTERNATE, ARRIVE, advance, expand, packet
-from orbits import EXE
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import ALTERNATE, ARRIVE, advance, expand, packet
+from research.general.orbits.orbits import EXE
 
 
 def three_spins(bits):

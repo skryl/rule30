@@ -1,9 +1,9 @@
 """Independent cone checks for inverse preparation and the fixed 0011."""
 from unittest import TestCase
 
-from compass_queue_flare_prefix import HEADER, LEFT, encode, replay, upper
-from compass_tally import evolve
-from rule30 import Row
+from research.compass_queue.flare_prefix.compass_queue_flare_prefix import HEADER, LEFT, encode, replay, upper
+from research.compass.tally.compass_tally import evolve
+from research.general.rule30.rule30 import Row
 
 
 class TestQueueFlarePrefix(TestCase):

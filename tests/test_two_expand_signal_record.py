@@ -5,9 +5,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import two_expand_signal as sig
-import two_expand_signal_record as rec
-from double_live_grid import Instruction, State
+from research.two.expand_signal import two_expand_signal as sig
+from research.two.expand_signal_record import two_expand_signal_record as rec
+from research.double.live_grid.double_live_grid import Instruction, State
 
 
 class PulseRecord(unittest.TestCase):

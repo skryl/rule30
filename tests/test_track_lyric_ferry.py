@@ -2,8 +2,8 @@ from itertools import product
 from random import Random
 import unittest
 
-from track_lyric_echo import echoes, listen
-from track_lyric_ferry import Ferry, Result
+from research.track_lyric.echo.track_lyric_echo import echoes, listen
+from research.track_lyric.ferry.track_lyric_ferry import Ferry, Result
 
 PAIRS = ("00", "01", "10", "11")
 

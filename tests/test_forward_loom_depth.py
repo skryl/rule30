@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from forward_loom_balance import score
-from forward_loom_depth import plan, raw, script
-from forward_loom_phase import boundary
-from sparse_tag import PROGRAM, source
+from research.compass_queue.overview.compass_queue import launch
+from research.forward_loom.balance.forward_loom_balance import score
+from research.forward_loom.depth.forward_loom_depth import plan, raw, script
+from research.forward_loom.phase.forward_loom_phase import boundary
+from research.general.sparse_tag.sparse_tag import PROGRAM, source
 
 
 class DepthTest(unittest.TestCase):

@@ -2,9 +2,9 @@ import os
 from pathlib import Path
 import unittest
 
-from track_chime_octet import BYPASS, HIGH, LOW, OPEN, certificates, replay
-from track_chime_octet_run import advance, encode, idle, outcome, pad, parameters, table
-from track_chime_octet_run import replay as full
+from research.track_chime.octet.track_chime_octet import BYPASS, HIGH, LOW, OPEN, certificates, replay
+from research.track_chime.octet.track_chime_octet_run import advance, encode, idle, outcome, pad, parameters, table
+from research.track_chime.octet.track_chime_octet_run import replay as full
 
 
 class OctetTests(unittest.TestCase):

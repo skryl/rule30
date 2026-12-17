@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_dial_factor import plan, replay
+from research.queue_dial.factor.queue_dial_factor import plan, replay
 
 
 class Factor(unittest.TestCase):

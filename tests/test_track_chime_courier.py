@@ -1,8 +1,8 @@
 import os
 import unittest
 
-from tag_relay_apex_beat import baseline
-from track_chime_courier import DELAY, Q, SLOW, period, replay, turn
+from research.tag_relay_apex.beat.tag_relay_apex_beat import baseline
+from research.track_chime.courier.track_chime_courier import DELAY, Q, SLOW, period, replay, turn
 
 
 class CourierTests(unittest.TestCase):

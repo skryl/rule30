@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from queue_veto_cargo import appointments, pair, respond, schedule, strip
+from research.queue_veto.cargo.queue_veto_cargo import appointments, pair, respond, schedule, strip
 
 
 class Cargo(TestCase):
@@ -29,7 +29,7 @@ class Cargo(TestCase):
         self.assertEqual(strip(7, 11, 317), (-20, "0011010101001110110010001"))
 
     def test_return(self):
-        # Recorded by python3 queue_veto_cargo.py, at rank 20.
+        # Recorded by python3 -m research queue_veto_cargo, at rank 20.
         suffix = "01101011010001100111011110111101101010011111110011110010001"
         for backend in ("auto", "python"):
             self.assertEqual(respond(suffix, 0, backend)[1:], (330, 331))

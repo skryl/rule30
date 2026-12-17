@@ -2,10 +2,10 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from double_relay_beacon import PERIOD, code, cycle, install, replay
-from double_relay_port_alternate import cycle as ordinary, source
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.beacon.double_relay_beacon import PERIOD, code, cycle, install, replay
+from research.double_relay.port_alternate.double_relay_port_alternate import cycle as ordinary, source
+from research.general.orbits.orbits import EXE
 
 
 class Tables(unittest.TestCase):

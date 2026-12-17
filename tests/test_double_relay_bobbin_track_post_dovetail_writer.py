@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from compass_queue import body
-from double_relay_bobbin_track_post_dovetail import PROGRAM, tile
-from double_relay_bobbin_track_post_dovetail_writer import check, invert, restore, store
-from rule30 import words
+from research.compass_queue.overview.compass_queue import body
+from research.double_relay_bobbin_track.post_dovetail.double_relay_bobbin_track_post_dovetail import PROGRAM, tile
+from research.double_relay_bobbin_track.post_dovetail_writer.double_relay_bobbin_track_post_dovetail_writer import check, invert, restore, store
+from research.general.rule30.rule30 import words
 
 
 class WriterTests(TestCase):

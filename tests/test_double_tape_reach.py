@@ -1,6 +1,6 @@
 import unittest
 
-from double_tape_reach import checkpoints, reach, separation
+from research.double_tape.reach.double_tape_reach import checkpoints, reach, separation
 
 
 class Reach(unittest.TestCase):

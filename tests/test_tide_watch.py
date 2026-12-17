@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from tide_watch import LOCK, TONE, alarm, board, driven, replay, states, tap, trace
+from research.general.tide_watch.tide_watch import LOCK, TONE, alarm, board, driven, replay, states, tap, trace
 
 
 class TideWatch(unittest.TestCase):

@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from canal_wedge import BASE, IDLE, certificate, gate, replay, stages
+from research.canal.wedge.canal_wedge import BASE, IDLE, certificate, gate, replay, stages
 
 
 class WedgeTests(unittest.TestCase):

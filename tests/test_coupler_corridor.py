@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_corridor import grow, replay
+from research.coupler.corridor.coupler_corridor import grow, replay
 
 
 class CorridorTests(unittest.TestCase):

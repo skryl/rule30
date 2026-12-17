@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from bobbin_shunt import (PHASES, WIDTH, X, Z, frame, observe, page, run, seed)
-from bobbin_weft import advance
+from research.bobbin.shunt.bobbin_shunt import (PHASES, WIDTH, X, Z, frame, observe, page, run, seed)
+from research.bobbin.weft.bobbin_weft import advance
 
 
 class ShuntTests(unittest.TestCase):

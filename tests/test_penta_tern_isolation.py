@@ -1,8 +1,8 @@
 import unittest
 
-from compass_four_signed import INVERSE_EXE
-from orbits import EXE
-from penta_tern_isolation import inspect, prepared, transmitter, witness
+from research.compass.four_signed.compass_four_signed import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta.tern_isolation.penta_tern_isolation import inspect, prepared, transmitter, witness
 
 
 class Isolation(unittest.TestCase):

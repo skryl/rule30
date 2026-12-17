@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from recurrent_direct import load, replay
+from research.general.recurrent_program.recurrent_direct import load, replay
 
 
 class DirectTests(unittest.TestCase):

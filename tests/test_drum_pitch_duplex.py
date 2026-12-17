@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from drum_mirror_stream import strip
-from drum_pitch_duplex import calendar, commands, install, replay, stock
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.mirror_stream.drum_mirror_stream import strip
+from research.drum.pitch_duplex.drum_pitch_duplex import calendar, commands, install, replay, stock
+from research.general.orbits.orbits import EXE
 
 
 class PitchDuplexTests(unittest.TestCase):

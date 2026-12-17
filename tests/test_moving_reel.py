@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from moving_reel import board, replay
-from orbits import EXE
+from research.moving_reel.overview.moving_reel import board, replay
+from research.general.orbits.orbits import EXE
 
 
 class MovingReel(TestCase):

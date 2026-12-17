@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from recurrent import _evolve
-from two_five_joint import program, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.general.recurrent.recurrent import _evolve
+from research.two.five_joint.two_five_joint import program, replay
 
 
 class JointTest(unittest.TestCase):

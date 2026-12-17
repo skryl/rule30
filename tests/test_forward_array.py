@@ -2,9 +2,9 @@ import random
 import unittest
 from itertools import product
 
-import dual
-import forward_array as array
-from ring_scan import bits, direct, pack, passes
+from research.general.dual import dual
+from research.forward.array import forward_array as array
+from research.general.ring_scan.ring_scan import bits, direct, pack, passes
 
 
 class ForwardArray(unittest.TestCase):

@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from track_chime_gate import BYPASS, OPEN, LOW, HIGH, certificates, replay
+from research.track_chime.gate.track_chime_gate import BYPASS, OPEN, LOW, HIGH, certificates, replay
 
 
 class GateTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 from importlib.util import find_spec
 from unittest import TestCase, skipUnless
 
-from compass_bell_aperture_seven_source import (
+from research.compass_bell.seven_source.compass_bell_aperture_seven_source import (
     ALPHABET, BASE, MARK, SIZE, delta, frame, initial, replay, rule, scan, token,
 )
 

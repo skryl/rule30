@@ -2,8 +2,8 @@
 
 import unittest
 
-from double_tape_probe_supply import BASE, orbit, seed
-from orbits import sample
+from research.double_tape.probe_supply.double_tape_probe_supply import BASE, orbit, seed
+from research.general.orbits.orbits import sample
 
 
 class Supply(unittest.TestCase):

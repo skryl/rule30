@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from forward_loom_harvest import Report, TERMINAL, replay, script, source
+from research.forward_loom.harvest.forward_loom_harvest import Report, TERMINAL, replay, script, source
 
 
 class HarvestTests(unittest.TestCase):

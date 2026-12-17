@@ -1,7 +1,7 @@
 import unittest
 
-from orbits import EXE
-from tag_relay_apex_beat import EVENT, MARK, START, baseline, replay, starts
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.beat.tag_relay_apex_beat import EVENT, MARK, START, baseline, replay, starts
 
 
 class ApexBeatTest(unittest.TestCase):

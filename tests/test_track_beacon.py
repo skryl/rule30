@@ -1,8 +1,8 @@
 import unittest
 
-from double_relay_bobbin_weave import encode, track
-from rule30 import Row, words
-from track_beacon import MARKERS, age, code, distance, replay, source, transit, walk
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode, track
+from research.general.rule30.rule30 import Row, words
+from research.track.beacon.track_beacon import MARKERS, age, code, distance, replay, source, transit, walk
 
 
 class TrackBeacon(unittest.TestCase):

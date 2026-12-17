@@ -2,9 +2,9 @@
 import unittest
 from itertools import product
 
-import compass_bell_crest_fold as f
-from hidden_tile_balance import PIN
-from orbits import EXE
+from research.compass_bell.crest_fold import compass_bell_crest_fold as f
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.orbits.orbits import EXE
 
 
 class FoldTest(unittest.TestCase):

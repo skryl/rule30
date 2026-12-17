@@ -1,11 +1,11 @@
 """Two generated sweeps, their causal edit, and its sharp endpoint."""
 import unittest
 
-from double_relay_bobbin_track_heddle_harvest import (
+from research.double_relay_bobbin_track.heddle_harvest.double_relay_bobbin_track_heddle_harvest import (
     RULES, SITES, board, check, hear, receive, trace,
 )
-from double_relay_bobbin_track_heddle_pace import signals
-from rule30 import Program
+from research.double_relay_bobbin_track.heddle_pace.double_relay_bobbin_track_heddle_pace import signals
+from research.general.rule30.rule30 import Program
 
 
 CASES = {

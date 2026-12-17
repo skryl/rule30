@@ -1,9 +1,9 @@
 import os
 import unittest
 
-from forward_loom_bobbin_fifo import load, raw
-from hidden_tile_holly import word
-from hidden_tile_holly_apex_sextet_pin import CONTEXT, certificate, live, receive, replay
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import load, raw
+from research.hidden_tile.holly.hidden_tile_holly import word
+from research.hidden_tile.holly_apex_sextet_pin.hidden_tile_holly_apex_sextet_pin import CONTEXT, certificate, live, receive, replay
 
 
 class PinTest(unittest.TestCase):

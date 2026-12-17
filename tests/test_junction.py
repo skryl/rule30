@@ -1,7 +1,7 @@
 import unittest
 
-from compass import LEFT, stock
-from junction import STEP, UNIT, background, detect, prepare, replay
+from research.compass.overview.compass import LEFT, stock
+from research.general.junction.junction import STEP, UNIT, background, detect, prepare, replay
 
 
 class JunctionTest(unittest.TestCase):

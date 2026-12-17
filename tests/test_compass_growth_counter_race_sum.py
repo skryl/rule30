@@ -1,11 +1,11 @@
 import unittest
 
-from compass_growth_counter_race_cancel import meet
-from compass_growth_counter_race_feedback import visit
-from compass_growth_counter_race_sum import (
+from research.compass_growth.counter_race_cancel.compass_growth_counter_race_cancel import meet
+from research.compass_growth.counter_race_feedback.compass_growth_counter_race_feedback import visit
+from research.compass_growth.counter_race_sum.compass_growth_counter_race_sum import (
     borrow_alarm, check, contacts, deleted, encode, family, receive, replay, source,
 )
-from two_ray import State, validate
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestSum(unittest.TestCase):

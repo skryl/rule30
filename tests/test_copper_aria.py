@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_aria import calibrate, plate
-from orbits import EXE
+from research.copper.aria.copper_aria import calibrate, plate
+from research.general.orbits.orbits import EXE
 
 
 class TestAria(TestCase):

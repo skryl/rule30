@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from two_renew_chain import install, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.two.renew_chain.two_renew_chain import install, replay
 
 
 @skipUnless(INVERSE_EXE.is_file(), "requires preload_fast for mixed control tapes")

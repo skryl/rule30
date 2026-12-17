@@ -3,7 +3,7 @@
 import ast
 from pathlib import Path
 
-from drum_east_lamp import (CONTROL, CONTROL_FLIP, ENTRY, FOLLOW, PARITY,
+from research.drum.east_lamp.drum_east_lamp import (CONTROL, CONTROL_FLIP, ENTRY, FOLLOW, PARITY,
                             PARITY_FLIP, REVERSE, TURN)
 from scripts.drum_east_lamp_gates import choices, encode, handoff, plan
 

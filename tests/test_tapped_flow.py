@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from tapped_flow import Orbit, inspect
+from research.general.tapped_flow.tapped_flow import Orbit, inspect
 
 
 def bits(n):

@@ -1,6 +1,6 @@
 import unittest
 
-import motor_ripple as ripple
+from research.motor.ripple import motor_ripple as ripple
 
 
 class MotorRipple(unittest.TestCase):

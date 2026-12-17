@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_tape_pent_rewrite import Pass, install, replay
-from orbits import sample
+from research.double_tape_pent.rewrite.double_tape_pent_rewrite import Pass, install, replay
+from research.general.orbits.orbits import sample
 
 
 class Rewrite(TestCase):

@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from canal_ballot_gate import PROGRAM, encode
-from canal_ballot_train import WORD, replay, verify
-from orbits import sample
+from research.canal.ballot_gate.canal_ballot_gate import PROGRAM, encode
+from research.canal.ballot_train.canal_ballot_train import WORD, replay, verify
+from research.general.orbits.orbits import sample
 
 
 class BallotTrain(unittest.TestCase):

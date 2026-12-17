@@ -1,7 +1,7 @@
 import unittest
 
-import compass_queue_flare_retry_duet as duet
-from orbits import sample
+from research.compass_queue.flare_retry_duet import compass_queue_flare_retry_duet as duet
+from research.general.orbits.orbits import sample
 
 
 class Duet(unittest.TestCase):

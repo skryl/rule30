@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from orbits import EXE
-from queue_dial_aria import replay, verify, voltage
+from research.general.orbits.orbits import EXE
+from research.queue_dial.aria.queue_dial_aria import replay, verify, voltage
 
 
 class Aria(unittest.TestCase):

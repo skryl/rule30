@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from watch_program import plan
-from watch_stagger import OTHER, WORDS, commands, load, pair, replay
+from research.watch.program.watch_program import plan
+from research.watch.stagger.watch_stagger import OTHER, WORDS, commands, load, pair, replay
 
 
 class TestStagger(unittest.TestCase):

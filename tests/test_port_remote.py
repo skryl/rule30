@@ -1,12 +1,12 @@
 from itertools import product
 import unittest
 
-from orbits import EXE, sample
-from port_remote import (certify, delay, encode, flight, flight_layout, incoming, receive,
+from research.general.orbits.orbits import EXE, sample
+from research.general.port_remote.port_remote import (certify, delay, encode, flight, flight_layout, incoming, receive,
                          relay, relay_layout, replay)
-from port_write import GATE, bits, periodic
-from rule30 import Row
-from watch_head_mux import seed as command_field
+from research.general.port_write.port_write import GATE, bits, periodic
+from research.general.rule30.rule30 import Row
+from research.watch_head.mux.watch_head_mux import seed as command_field
 
 
 class PortRemoteTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE as FAST_EXE
-from tag_relay_lens import evaluate, replay, turn
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE as FAST_EXE
+from research.tag_relay.lens.tag_relay_lens import evaluate, replay, turn
 
 
 class TestLens(unittest.TestCase):

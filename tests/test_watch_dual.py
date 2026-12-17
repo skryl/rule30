@@ -1,6 +1,6 @@
 import unittest
 
-import watch_dual as dual
+from research.watch.dual import watch_dual as dual
 
 
 def execute(commands, w):

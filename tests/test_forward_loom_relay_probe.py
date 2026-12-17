@@ -1,7 +1,7 @@
 import unittest
 
-import forward_loom_relay_probe as probe
-from rule30 import words
+from research.forward_loom.relay_probe import forward_loom_relay_probe as probe
+from research.general.rule30.rule30 import words
 
 
 class RelayProbeTest(unittest.TestCase):

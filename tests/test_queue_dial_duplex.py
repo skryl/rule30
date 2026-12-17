@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_dial_duplex import calendar, replay, source
+from research.queue_dial.duplex.queue_dial_duplex import calendar, replay, source
 
 
 class Duplex(unittest.TestCase):

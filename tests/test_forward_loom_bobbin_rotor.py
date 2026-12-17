@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_bobbin_rotor import (
+from research.forward_loom_bobbin.rotor.forward_loom_bobbin_rotor import (
     BACK, BODY, DATES, FRONT, INPUTS, LINK, MIDDLE, SOURCE, X, Y,
     cut, daughter, phases, replay, seed, tape, tiles,
 )

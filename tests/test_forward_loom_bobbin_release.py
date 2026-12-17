@@ -2,8 +2,8 @@ from collections import deque
 from itertools import product
 from unittest import TestCase
 
-from forward_loom_bobbin import TABLE
-from forward_loom_bobbin_release import deadline, replay, seed
+from research.forward_loom_bobbin.overview.forward_loom_bobbin import TABLE
+from research.forward_loom_bobbin.release.forward_loom_bobbin_release import deadline, replay, seed
 
 PAIRS = ("00", "01", "10", "11")
 

@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from transit_instruction import ROOT
-from transit_sense import source
-from transit_wake import calibrate, compile_receiver, replay, replay_blank
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.sense.transit_sense import source
+from research.transit.wake.transit_wake import calibrate, compile_receiver, replay, replay_blank
 
 
 class WakeTest(unittest.TestCase):

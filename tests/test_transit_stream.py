@@ -2,8 +2,8 @@ import unittest
 from itertools import product
 from random import Random
 
-from transit_instruction import ROOT
-from transit_stream import (GROUND, PERIOD, action, advance, compile_tape, deep,
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.stream.transit_stream import (GROUND, PERIOD, action, advance, compile_tape, deep,
                             feed, pair, periodic, prepend, seed, states, stream)
 
 

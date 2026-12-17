@@ -1,8 +1,8 @@
 """Independent arithmetic and small light-cone checks for western wires."""
 from unittest import TestCase
 
-from double_relay_bobbin_track_latch_duo_east import windows
-from double_relay_bobbin_track_latch_duo_east_wire import Wait, Wire, front, schedule
+from research.double_relay_bobbin_track.latch_duo_east.double_relay_bobbin_track_latch_duo_east import windows
+from research.double_relay_bobbin_track.latch_duo_east_wire.double_relay_bobbin_track_latch_duo_east_wire import Wait, Wire, front, schedule
 
 
 class WesternWire(TestCase):

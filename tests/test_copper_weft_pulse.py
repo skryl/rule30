@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_weft_pulse import onset, replay
-from forward_loom_switch import encode
-from orbits import sample
+from research.copper.weft_pulse.copper_weft_pulse import onset, replay
+from research.forward_loom.switch.forward_loom_switch import encode
+from research.general.orbits.orbits import sample
 
 
 class TestWeftPulse(TestCase):

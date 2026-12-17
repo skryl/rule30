@@ -2,7 +2,7 @@ import unittest
 from itertools import product
 from pathlib import Path
 
-from forward_loom_balance import guard, record, replay, score
+from research.forward_loom.balance.forward_loom_balance import guard, record, replay, score
 
 
 class BalanceTest(unittest.TestCase):

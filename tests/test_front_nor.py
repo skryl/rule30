@@ -1,7 +1,8 @@
+from research import REPO_ROOT
 import unittest
 
-import front_nor
-import front_nor_certificate
+from research.general.traveling_nor import front_nor
+from research.general.traveling_nor import front_nor_certificate
 
 
 class TravelingNor(unittest.TestCase):
@@ -24,6 +25,6 @@ class TravelingNor(unittest.TestCase):
 
     def test_generated_paths(self):
         from pathlib import Path
-        root = Path(front_nor_certificate.__file__).resolve().parent
+        root = REPO_ROOT
         for name, generated in front_nor_certificate.files():
             self.assertTrue((root / "Rule30" / f"{name}.lean").read_text() == generated, name)

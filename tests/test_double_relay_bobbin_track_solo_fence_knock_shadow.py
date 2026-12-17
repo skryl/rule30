@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from double_relay_bobbin_track_post_dovetail import command
-from double_relay_bobbin_track_solo_fence_knock_shadow import circuit, decode, example, expand, record
-from orbits import sample
-from rule30 import Row, words
+from research.double_relay_bobbin_track.post_dovetail.double_relay_bobbin_track_post_dovetail import command
+from research.double_relay_bobbin_track.solo_fence_knock_shadow.double_relay_bobbin_track_solo_fence_knock_shadow import circuit, decode, example, expand, record
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row, words
 
 
 class ShadowTests(TestCase):

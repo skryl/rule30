@@ -1,8 +1,8 @@
 """Independent command-level checks for the preterminal Track signatures."""
 import unittest
 
-from rule30 import words
-from track_signal import body, trace, turn
+from research.general.rule30.rule30 import words
+from research.track.signal.track_signal import body, trace, turn
 
 
 TEN = "1"+"0"*9

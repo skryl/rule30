@@ -1,8 +1,8 @@
 import unittest
 
-from double_relay_bobbin_track_three import replay, signals
-from double_relay_bobbin_weave import encode, track
-from rule30 import words
+from research.double_relay_bobbin_track.three.double_relay_bobbin_track_three import replay, signals
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode, track
+from research.general.rule30.rule30 import words
 
 
 class ThreeHighs(unittest.TestCase):

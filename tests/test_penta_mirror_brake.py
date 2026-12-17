@@ -1,8 +1,8 @@
 """One ordinary clock drives all sparse mirror stops."""
 import unittest
 
-from penta_mirror import COPY, GO, P, WAIT, replay as reference
-from penta_mirror_brake import PERIOD, SEED, face, gate, install, orbit, panel, replay, rotate, step
+from research.penta.mirror.penta_mirror import COPY, GO, P, WAIT, replay as reference
+from research.penta.mirror_brake.penta_mirror_brake import PERIOD, SEED, face, gate, install, orbit, panel, replay, rotate, step
 
 
 class Brake(unittest.TestCase):

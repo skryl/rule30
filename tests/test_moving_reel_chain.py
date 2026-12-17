@@ -1,12 +1,12 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from moving_reel import rule
-from moving_reel_chain import FIELD, STOCK, command, encoded, literal_tape, replay
-from orbits import EXE, sample
-from recurrent import _evolve
-from rule30 import Row
+from research.general.branches.branch import INVERSE_EXE
+from research.moving_reel.overview.moving_reel import rule
+from research.moving_reel.chain.moving_reel_chain import FIELD, STOCK, command, encoded, literal_tape, replay
+from research.general.orbits.orbits import EXE, sample
+from research.general.recurrent.recurrent import _evolve
+from research.general.rule30.rule30 import Row
 
 
 class MovingReelChain(TestCase):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from double_relay_bobbin_track_heddle_trio_drive import TURNS, program, replay, scan
+from research.double_relay_bobbin_track.heddle_trio_drive.double_relay_bobbin_track_heddle_trio_drive import TURNS, program, replay, scan
 
 
 class TestDrive(unittest.TestCase):

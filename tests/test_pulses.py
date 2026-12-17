@@ -1,6 +1,6 @@
 import unittest
 
-import pulses
+from research.general.pulses import pulses
 
 
 class PulsesTest(unittest.TestCase):

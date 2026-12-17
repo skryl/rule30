@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_pair import encode, evaluate, replay
+from research.compass_bell.seven_feedback.compass_bell_aperture_seven_pair import encode, evaluate, replay
 
 
 class GeneratedPair(unittest.TestCase):

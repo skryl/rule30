@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from two_feedback_branch import Rule, certificates, compile_board, replay
+from research.two_feedback.branch.two_feedback_branch import Rule, certificates, compile_board, replay
 
 
 class BranchTest(unittest.TestCase):

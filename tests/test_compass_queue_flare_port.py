@@ -2,10 +2,10 @@
 from random import Random
 from unittest import TestCase
 
-from compass_queue_flare import bit
-from compass_queue_flare_port import advance, install, invariant, pin_row, replay, scan
-from compass_queue_flare_switch import encode, tape
-from orbits import sample
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.compass_queue.flare_port.compass_queue_flare_port import advance, install, invariant, pin_row, replay, scan
+from research.compass_queue.flare_switch.compass_queue_flare_switch import encode, tape
+from research.general.orbits.orbits import sample
 
 
 class TestQueueFlarePort(TestCase):

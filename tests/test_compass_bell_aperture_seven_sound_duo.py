@@ -1,6 +1,6 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_duo import TAPES, contacts, payload, replay
+from research.compass_bell_seven_sound.duo.compass_bell_aperture_seven_sound_duo import TAPES, contacts, payload, replay
 
 
 class DuoTests(unittest.TestCase):

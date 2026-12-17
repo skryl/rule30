@@ -1,11 +1,11 @@
 import itertools
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE, sample
-from rule30 import Row
-from two_five_rearm import Command
-from two_five_toffoli import Loop, Switch, gate, program, replay, reuse, setup
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
+from research.two.five_rearm.two_five_rearm import Command
+from research.two.five_toffoli.two_five_toffoli import Loop, Switch, gate, program, replay, reuse, setup
 
 
 FAST = INVERSE_EXE.is_file() and EXE.is_file()

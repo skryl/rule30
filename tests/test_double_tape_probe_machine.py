@@ -3,9 +3,9 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_probe_machine import Pair, install
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.probe_machine.double_tape_probe_machine import Pair, install
+from research.general.orbits.orbits import EXE
 
 
 class Controller(unittest.TestCase):

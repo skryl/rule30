@@ -1,7 +1,7 @@
 import unittest
 
-from track_quorum import rows
-from track_quorum_dfa import (
+from research.track_quorum.overview.track_quorum import rows
+from research.track_quorum.dfa.track_quorum_dfa import (
     edges, escapes, exhaustive, masks, representatives, trees, viable,
 )
 

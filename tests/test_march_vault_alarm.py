@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from march_vault_alarm import install, observe, report
-from orbits import cone
+from research.march.vault_alarm.march_vault_alarm import install, observe, report
+from research.general.orbits.orbits import cone
 
 
 class AlarmTests(unittest.TestCase):

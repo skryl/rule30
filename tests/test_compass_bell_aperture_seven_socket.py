@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_socket import encode, replay
+from research.compass_bell.seven_socket.compass_bell_aperture_seven_socket import encode, replay
 
 
 class TimedCollision(unittest.TestCase):

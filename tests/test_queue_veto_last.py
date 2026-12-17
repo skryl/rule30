@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from queue_veto_last import expand, inspect_source, replay, seed
-from rule30 import Program, words
+from research.queue_veto.last.queue_veto_last import expand, inspect_source, replay, seed
+from research.general.rule30.rule30 import Program, words
 
 
 class LastTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from two_expand_flight import ROUTES, controller, replay
-from two_expand import Order, control, tick
+from research.two.expand_flight.two_expand_flight import ROUTES, controller, replay
+from research.two.expand.two_expand import Order, control, tick
 
 
 class FlightTest(TestCase):

@@ -1,8 +1,8 @@
 """Unclocked two-cell Flare detection."""
 import unittest
 
-import compass_bell_crest_glimpse as g
-from rule30 import words
+from research.compass_bell.crest_glimpse import compass_bell_crest_glimpse as g
+from research.general.rule30.rule30 import words
 
 
 class GlimpseTest(unittest.TestCase):

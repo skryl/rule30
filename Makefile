@@ -7,21 +7,21 @@ PYTHON ?= python3
 
 all: bobbin_search duet_search scanner_search composition_search transfer_search bank_search address_search coupled_search programmable_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast queue_synth feedback_fast fast pass_fast exterior silence wire_fast clock_fast tide_seed hidden_tile_pin
 
-scanner_search composition_search transfer_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast fast pass_fast silence wire_fast clock_fast feedback_fast queue_synth: %: %.cpp simd.hpp
+scanner_search composition_search transfer_search preload_fast lookup_fast orbit_fast diagonal_fast moving_fast wire_machine_fast fast pass_fast silence wire_fast clock_fast feedback_fast queue_synth: %: native/%.cpp native/simd.hpp
 	$(CXX) $(CXXFLAGS) $(OPENMP) $< -o $@
 
-composition_search transfer_search: transfer_word.hpp
+composition_search transfer_search: native/transfer_word.hpp
 
-bank_search address_search coupled_search: program_cycles.hpp
+bank_search address_search coupled_search: native/program_cycles.hpp
 
-bobbin_search duet_search bank_search address_search coupled_search programmable_search: %: %.cpp
+bobbin_search duet_search bank_search address_search coupled_search programmable_search: %: native/%.cpp
 	$(CXX) $(CXXFLAGS) -std=c++20 -march=native $< -o $@
 
-hidden_tile_pin chord_search repetition_search meter_search: simd.hpp
-tide_seed hidden_tile_pin chord_search repetition_search meter_search: %: %.cpp
+hidden_tile_pin chord_search repetition_search meter_search: native/simd.hpp
+tide_seed hidden_tile_pin chord_search repetition_search meter_search: %: native/%.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-exterior: exterior.cpp
+exterior: native/exterior.cpp
 	$(CXX) $(CXXFLAGS) $(OPENMP) $< -o $@
 
 # Optional second implementation. This explicit audit target needs AVX-512F.
@@ -29,7 +29,7 @@ exterior_replay: tests/exterior_replay.cpp
 	$(CXX) $(CXXFLAGS) $(OPENMP) -mavx512f -mpopcnt $< -o $@
 
 replay: exterior_replay
-	$(PYTHON) boundary_search.py --replay
+	$(PYTHON) -m research boundary_search --replay
 
 watch-replay: tests/watch_certificate.cpp
 	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
@@ -48,12 +48,12 @@ check: proofs test watch-replay
 	$(PYTHON) tests/crosscheck_sheet.py
 
 sweep: fast
-	$(PYTHON) experiments.py sweep
+	$(PYTHON) -m research experiments sweep
 
 bench: fast
-	$(PYTHON) experiments.py bench
+	$(PYTHON) -m research experiments bench
 
-.PHONY: site-check site-browser site-kernel site-offline site-storage
+.PHONY: research-check site-check site-browser site-kernel site-offline site-storage
 site-kernel:
 	sh paper/build-kernel.sh
 
@@ -78,7 +78,11 @@ site-offline:
 	$(PYTHON) paper/return-data.py
 	node paper/offline.cjs
 
-site-check: clock_fast orbit_fast preload_fast hidden_tile_pin
+research-check:
+	$(PYTHON) -m research.catalog --check
+	$(PYTHON) paper/structure-index.py --check
+
+site-check: research-check clock_fast orbit_fast preload_fast hidden_tile_pin
 	node tests/structures.mjs
 	PYTHON=$(PYTHON) node tests/site.mjs
 
@@ -109,6 +113,6 @@ demo-gif:
 .PHONY: canal-rigidity
 canal-rigidity:
 	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
-	$(CXX) $(CXXFLAGS) watch_head_canal_rigidity.cpp -o "$$work/search"; \
+	$(CXX) $(CXXFLAGS) native/watch_head_canal_rigidity.cpp -o "$$work/search"; \
 	"$$work/search" "$$work/canal.bin"; \
-	$(PYTHON) watch_head_canal_rigidity.py "$$work/canal.bin"
+	$(PYTHON) -m research watch_head_canal_rigidity "$$work/canal.bin"

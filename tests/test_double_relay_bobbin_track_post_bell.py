@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_track_post_bell import CASES, HOP, ROUND, STATION, adjust, correction, first, replay
-from hidden_tile_holly_sixteen import PHASES, WIDTHS
-from orbits import EXE
-from tag_relay_apex_return import turn
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay_bobbin_track.post_bell.double_relay_bobbin_track_post_bell import CASES, HOP, ROUND, STATION, adjust, correction, first, replay
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import PHASES, WIDTHS
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.overview.tag_relay_apex_return import turn
 
 
 class BellTests(unittest.TestCase):

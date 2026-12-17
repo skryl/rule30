@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_dial_tempo import calendar, replay, source, stamp
+from research.queue_dial.tempo.queue_dial_tempo import calendar, replay, source, stamp
 
 
 class Tempo(unittest.TestCase):

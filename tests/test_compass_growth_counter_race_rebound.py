@@ -1,11 +1,11 @@
 import unittest
 
-from compass_growth_counter_race_rebound import (
+from research.compass_growth.counter_race_rebound.compass_growth_counter_race_rebound import (
     BACK, BEGIN, CREDIT, D0, D1, D2, DRAIN, GROW, HOT, REFILL, STOP, TABLE,
     Change, Watch, encode, observe, replay, route, tick,
 )
-from compass_growth_counter_race_bridge import periodic
-from two_ray import State, validate
+from research.compass_growth.counter_race_bridge.compass_growth_counter_race_bridge import periodic
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestRebound(unittest.TestCase):

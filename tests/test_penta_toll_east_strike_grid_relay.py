@@ -3,9 +3,9 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_toll_east_strike_grid_relay import (
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta_toll_east.strike_grid_relay.penta_toll_east_strike_grid_relay import (
     HEADER, PHASE, occupied_packet, replay, route, table,
 )
 

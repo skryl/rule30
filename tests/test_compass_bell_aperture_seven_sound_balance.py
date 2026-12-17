@@ -1,6 +1,6 @@
 import unittest
 
-import compass_bell_aperture_seven_sound_balance as balance
+from research.compass_bell_seven_sound.balance import compass_bell_aperture_seven_sound_balance as balance
 
 
 class BalanceTests(unittest.TestCase):

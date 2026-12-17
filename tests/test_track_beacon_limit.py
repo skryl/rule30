@@ -1,9 +1,9 @@
 import unittest
 
-from double_relay_bobbin_weave import encode, track
-from rule30 import words
-from track_beacon import walk
-from track_beacon_limit import echo, reports, sparse
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode, track
+from research.general.rule30.rule30 import words
+from research.track.beacon.track_beacon import walk
+from research.track.beacon_limit.track_beacon_limit import echo, reports, sparse
 
 
 class TestLimit(unittest.TestCase):

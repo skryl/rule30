@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-from compass_bell_aperture_seven_sound_relay import (
+from research.compass_bell_seven_sound.relay.compass_bell_aperture_seven_sound_relay import (
     geometry, install, launch, patch, replay, step, stream,
 )
-from compass_bell_aperture_seven_sound_census import release
-from two_feedback_five import evaluate
+from research.compass_bell_seven_sound.census.compass_bell_aperture_seven_sound_census import release
+from research.two_feedback.five.two_feedback_five import evaluate
 
 
 class Relay(unittest.TestCase):

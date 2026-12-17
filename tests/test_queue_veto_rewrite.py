@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from queue_veto_rewrite import replay, source
+from research.queue_veto.rewrite.queue_veto_rewrite import replay, source
 
 
 class QueueVetoRewrite(TestCase):

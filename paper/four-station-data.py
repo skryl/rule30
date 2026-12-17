@@ -7,9 +7,9 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-from hidden_tile_holly import packet
-from hidden_tile_holly_four_tag import template
-from hidden_tile_holly_four_station import NIBBLES, PERIOD, tape
+from research.hidden_tile.holly.hidden_tile_holly import packet
+from research.hidden_tile.holly_four_tag.hidden_tile_holly_four_tag import template
+from research.hidden_tile.holly_four_station.hidden_tile_holly_four_station import NIBBLES, PERIOD, tape
 
 
 def encode(program):

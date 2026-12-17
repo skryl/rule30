@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-import compass
-import double_tape as tape
-from orbits import sample
+from research.compass.overview import compass
+from research.double_tape.overview import double_tape as tape
+from research.general.orbits.orbits import sample
 
 
 class DoubleTape(unittest.TestCase):

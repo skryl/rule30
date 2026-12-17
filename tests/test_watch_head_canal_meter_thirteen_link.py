@@ -3,7 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from watch_head_canal_meter_thirteen_link import PAIRS, VETO, lean, replay
+from research.watch_head_canal.meter_thirteen_link.watch_head_canal_meter_thirteen_link import PAIRS, VETO, lean, replay
 
 
 class ThirteenLinkTests(unittest.TestCase):

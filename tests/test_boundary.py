@@ -2,8 +2,8 @@
 import json
 import unittest
 
-from boundary_search import ARCHIVE, search
-from pass_search import Layout, conflict, native, trials
+from research.general.boundary_search.boundary_search import ARCHIVE, search
+from research.general.pass_search.pass_search import Layout, conflict, native, trials
 
 
 class BoundaryTests(unittest.TestCase):

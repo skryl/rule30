@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import watch_head_canal_dyad as dyad
+from research.watch_head_canal.dyad import watch_head_canal_dyad as dyad
 
 
 class DyadTests(unittest.TestCase):

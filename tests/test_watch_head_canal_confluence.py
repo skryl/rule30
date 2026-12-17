@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import watch_head_canal_confluence as gate
-from watch_head_canal_dyad import install as dyad
+from research.watch_head_canal.confluence import watch_head_canal_confluence as gate
+from research.watch_head_canal.dyad.watch_head_canal_dyad import install as dyad
 
 
 class ConfluenceTests(unittest.TestCase):

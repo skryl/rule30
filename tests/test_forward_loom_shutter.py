@@ -1,6 +1,6 @@
 import unittest
 
-import forward_loom_shutter as shutter
+from research.forward_loom.shutter import forward_loom_shutter as shutter
 
 
 class LoomShutter(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from relay import evolve
-from two_five_written import Cmd, Loop, SENSOR, program, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
+from research.two.five_written.two_five_written import Cmd, Loop, SENSOR, program, replay
 
 
 FAST = INVERSE_EXE.is_file() and EXE.is_file()

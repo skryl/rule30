@@ -1,8 +1,8 @@
 """Check the alternating pulse and first ordinary detector word."""
 from unittest import TestCase
 
-import compass_queue_flare_relay as relay
-from forward_loom_toggle import PERIOD, due, encode, replay, west
+from research.compass_queue.flare_relay import compass_queue_flare_relay as relay
+from research.forward_loom.toggle.forward_loom_toggle import PERIOD, due, encode, replay, west
 
 
 class TestForwardLoomToggle(TestCase):

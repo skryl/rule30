@@ -4,7 +4,7 @@ from contextlib import redirect_stdout
 from itertools import product
 from pathlib import Path
 
-from coupler_adjacent import BASE, emit, key, replay
+from research.coupler.adjacent.coupler_adjacent import BASE, emit, key, replay
 
 
 class TestAdjacent(unittest.TestCase):

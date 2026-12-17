@@ -1,7 +1,7 @@
 """Dual open eastern admission and unedited reversible return examples."""
 import unittest
 
-from penta_toll_east_duet import PACKETS, PATCHES, PERIOD, replay, seed
+from research.penta_toll_east.duet.penta_toll_east_duet import PACKETS, PATCHES, PERIOD, replay, seed
 
 
 class DuetTest(unittest.TestCase):

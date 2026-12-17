@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from double_relay_bobbin_track_quiet_anchor_nor import (
+from research.double_relay_bobbin_track.quiet_anchor_nor.double_relay_bobbin_track_quiet_anchor_nor import (
     TWO, board, depth, evaluate, level, prestored, replay
 )
 

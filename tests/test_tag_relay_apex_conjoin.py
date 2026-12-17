@@ -1,12 +1,12 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import word
-from hidden_tile_holly_apex_clear import _certificate
-from hidden_tile_holly_sixteen import PHASES, WIDTHS
-from orbits import EXE
-from tag_relay_apex_braid import tick
-from tag_relay_apex_conjoin import (
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import word
+from research.hidden_tile.holly_apex_clear.hidden_tile_holly_apex_clear import _certificate
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import PHASES, WIDTHS
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.braid.tag_relay_apex_braid import tick
+from research.tag_relay_apex.conjoin.tag_relay_apex_conjoin import (
     EDIT, LABELS, MESSAGES, OPENING, OUTPUT, PAIRS, SPINS, WORDS, board,
     controls, dictionary, replay,
 )

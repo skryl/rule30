@@ -1,9 +1,9 @@
 import unittest
 
-from orbits import sample
-from quick_islands import (IDLE, encode, loader, replay, slot, source, spread,
+from research.general.orbits.orbits import sample
+from research.quick.islands.quick_islands import (IDLE, encode, loader, replay, slot, source, spread,
                            validate)
-from rule30 import words
+from research.general.rule30.rule30 import words
 
 
 class Islands(unittest.TestCase):

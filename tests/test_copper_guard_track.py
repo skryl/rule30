@@ -1,6 +1,6 @@
 import unittest
 
-from copper_guard_track import controller, replay
+from research.copper_guard.track.copper_guard_track import controller, replay
 
 
 class TrackGuard(unittest.TestCase):

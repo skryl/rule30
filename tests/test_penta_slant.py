@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase, main, skipUnless
 
-import hidden_tile_balance as balance
-from orbits import EXE
-from penta_slant import (TABLE, WIDTH, check_pin, classify, exchange, fault, layout,
+from research.hidden_tile.balance import hidden_tile_balance as balance
+from research.general.orbits.orbits import EXE
+from research.penta.slant.penta_slant import (TABLE, WIDTH, check_pin, classify, exchange, fault, layout,
                          replay, slots, source, terminal)
-from rule30 import words
+from research.general.rule30.rule30 import words
 
 
 class SlantSource(TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from double_relay_bobbin_track_heddle_trio import decode, replay, windows
+from research.double_relay_bobbin_track.heddle_trio.double_relay_bobbin_track_heddle_trio import decode, replay, windows
 
 
 class Trio(unittest.TestCase):

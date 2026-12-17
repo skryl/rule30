@@ -1,6 +1,6 @@
 import unittest
 
-import motor_landing as gate
+from research.motor.landing import motor_landing as gate
 
 
 class RemoteLanding(unittest.TestCase):

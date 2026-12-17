@@ -1,10 +1,10 @@
 """Local live-flag and write-cell coincidence on a padded Queue."""
 import unittest
 
-import forward_wave as wave
-import forward_weave as weave
-from orbits import EXE
-from rule30 import Program, words
+from research.forward.wave import forward_wave as wave
+from research.forward.weave import forward_weave as weave
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program, words
 
 
 class ForwardWeave(unittest.TestCase):

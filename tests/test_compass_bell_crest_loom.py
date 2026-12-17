@@ -2,10 +2,10 @@
 import unittest
 from itertools import product
 
-import compass_bell_crest_loom as s
-from compass_bell_crest_fold import heads, MARK
-from hidden_tile_balance import PIN
-from orbits import EXE
+from research.compass_bell.crest_loom import compass_bell_crest_loom as s
+from research.compass_bell.crest_fold.compass_bell_crest_fold import heads, MARK
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.orbits.orbits import EXE
 
 
 class LoomTest(unittest.TestCase):

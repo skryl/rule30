@@ -1,6 +1,6 @@
 import unittest
 
-from copper_guard_atlas import code, controller, program, replay
+from research.copper_guard.atlas.copper_guard_atlas import code, controller, program, replay
 
 
 class GuardAtlas(unittest.TestCase):

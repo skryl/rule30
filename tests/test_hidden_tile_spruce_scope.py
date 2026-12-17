@@ -2,9 +2,9 @@
 
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_spruce_scope import HORIZONTAL, VERTICAL, observe
-from orbits import EXE
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.spruce_scope.hidden_tile_spruce_scope import HORIZONTAL, VERTICAL, observe
+from research.general.orbits.orbits import EXE
 
 
 @unittest.skipUnless(EXE.is_file() and PIN.is_file(), "needs hidden_tile_pin and orbit_fast")

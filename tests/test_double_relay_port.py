@@ -1,10 +1,10 @@
 """Independent source and physical checks for the stationary queue."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_port import (ACTION, PACKET, PERIOD, SOURCE, STATES, WORDS, install,
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.port.double_relay_port import (ACTION, PACKET, PERIOD, SOURCE, STATES, WORDS, install,
                                intervention, launch, program, replay)
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class Local(unittest.TestCase):

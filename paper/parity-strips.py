@@ -13,8 +13,8 @@ from hashlib import sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from copper_spindle import field
-from orbits import sample
+from research.copper.spindle.copper_spindle import field
+from research.general.orbits.orbits import sample
 
 OUTPUT = ROOT / "docs" / "parity-strips.mjs"
 WIDTH = 320

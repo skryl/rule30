@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from penta_mirror import P, replay as reference
-from penta_mirror_drift import (
+from research.penta.mirror.penta_mirror import P, replay as reference
+from research.penta.mirror_drift.penta_mirror_drift import (
     MASK, PERIOD, WAKE, direct, piece, position, replay, stock, window,
 )
 

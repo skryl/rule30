@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-import track_next as reader
-import track_stripe as stripe
+from research.track.next import track_next as reader
+from research.track.stripe import track_stripe as stripe
 
 
 class NextTests(unittest.TestCase):

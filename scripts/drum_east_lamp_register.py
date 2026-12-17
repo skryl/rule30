@@ -4,9 +4,9 @@ Run from the repo root with PYTHONPATH=. python scripts/drum_east_lamp_register.
 and redirect stdout to Rule30/DrumEastLampThreeTable.lean.
 """
 
-from drum_east_lamp import TURN
-from drum_east_lamp_three import seed, taps, word
-from recurrent import _evolve
+from research.drum.east_lamp.drum_east_lamp import TURN
+from research.drum.east_lamp_three.drum_east_lamp_three import seed, taps, word
+from research.general.recurrent.recurrent import _evolve
 from scripts.drum_east_lamp_gates import encode, plan
 
 

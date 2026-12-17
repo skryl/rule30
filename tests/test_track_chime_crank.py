@@ -1,7 +1,7 @@
 import unittest
 
-from orbits import EXE
-from track_chime_crank import (HEADER, START, contact, core, digits, install,
+from research.general.orbits.orbits import EXE
+from research.track_chime.crank.track_chime_crank import (HEADER, START, contact, core, digits, install,
                                layout, outcome, replay, sweep)
 
 

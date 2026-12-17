@@ -1,12 +1,12 @@
 from unittest import TestCase
 
-from two_ray import State
-from two_ray_columns import Orbit
-from two_six_valve_alu import after
-from two_six_valve_loader import compile_row, receive
-from two_six_valve_native import PROGRAM, boot
-from two_six_valve_native_next import depth, observe
-from two_six_valve_native_priority import observe as priority
+from research.two_ray.overview.two_ray import State
+from research.two_ray.overview.two_ray_columns import Orbit
+from research.two_six.valve_alu.two_six_valve_alu import after
+from research.two_six.valve_loader.two_six_valve_loader import compile_row, receive
+from research.two_six.valve_native.two_six_valve_native import PROGRAM, boot
+from research.two_six.valve_native_next.two_six_valve_native_next import depth, observe
+from research.two_six.valve_native_priority.two_six_valve_native_priority import observe as priority
 
 
 class SixValveNativeNextTest(TestCase):

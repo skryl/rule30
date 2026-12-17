@@ -1,8 +1,8 @@
 """Adversarial and ordinary input checks for the stationary detector."""
 import unittest
 
-from penta_difference import BURST
-from penta_input import PIN, direct, observe, plan, shift
+from research.penta.difference.penta_difference import BURST
+from research.penta.input.penta_input import PIN, direct, observe, plan, shift
 
 
 class Input(unittest.TestCase):

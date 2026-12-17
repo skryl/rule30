@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_chime import Line, phase
-from compass_duet import (Window, board, compare, entry, feedback, header, index, program, replay, stage,
+from research.compass.chime.compass_chime import Line, phase
+from research.compass.duet.compass_duet import (Window, board, compare, entry, feedback, header, index, program, replay, stage,
                           track, triad, triple, values)
-from compass_gray import Words, state
-from compass_tally import Board, evolve
+from research.compass.gray.compass_gray import Words, state
+from research.compass.tally.compass_tally import Board, evolve
 
 
 class TestCompassDuet(TestCase):

@@ -1,12 +1,12 @@
 import os
 import unittest
 
-from hidden_tile_holly_apex_retry import (
+from research.hidden_tile.holly_apex_retry.hidden_tile_holly_apex_retry import (
     APPEND, PROBES, VALUES, detector, fields, replay, source, table, update,
 )
-from orbits import sample
-from tag_relay_apex_bridge import FULL_COST, compile, geometry, station
-from tag_relay_apex_lane import board
+from research.general.orbits.orbits import sample
+from research.tag_relay_apex.bridge.tag_relay_apex_bridge import FULL_COST, compile, geometry, station
+from research.tag_relay_apex.overview.tag_relay_apex_lane import board
 
 
 class RetryTests(unittest.TestCase):

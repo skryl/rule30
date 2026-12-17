@@ -1,6 +1,6 @@
 import unittest
 
-import watched as w
+from research.general.watched import watched as w
 
 
 class WatchedTest(unittest.TestCase):

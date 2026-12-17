@@ -1,7 +1,7 @@
 """The real eastern bit, one-site comparison and a stationary B75 alarm."""
 import unittest
 
-from penta_toll_east_strike_port import CONTACT, PICKUP, replay, seed
+from research.penta_toll_east.strike_port.penta_toll_east_strike_port import CONTACT, PICKUP, replay, seed
 
 
 class StrikePortTest(unittest.TestCase):

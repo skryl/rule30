@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from rule30 import Program
-from watch_head_canal_age import decode, inspect, pair
+from research.general.rule30.rule30 import Program
+from research.watch_head_canal.age.watch_head_canal_age import decode, inspect, pair
 
 
 class Age(TestCase):

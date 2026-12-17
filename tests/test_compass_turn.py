@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_gray import Words, state
-from compass_tally import Board, depth
-from compass_turn import (clock, compare, install, read, replay, slots, step, stretch,
+from research.compass.gray.compass_gray import Words, state
+from research.compass.tally.compass_tally import Board, depth
+from research.compass.turn.compass_turn import (clock, compare, install, read, replay, slots, step, stretch,
                           tag_pair, top, trial)
-from orbits import cone
+from research.general.orbits.orbits import cone
 
 
 class TestCompassTurn(TestCase):

@@ -3,9 +3,9 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from cyclic_scan import PIN
-from cyclic_scan_tempo import BRIDGE, CASES, FULL, PAIRS, Plan, layout, lean, replay, seed
-from orbits import EXE
+from research.cyclic.scan.cyclic_scan import PIN
+from research.cyclic.scan_tempo.cyclic_scan_tempo import BRIDGE, CASES, FULL, PAIRS, Plan, layout, lean, replay, seed
+from research.general.orbits.orbits import EXE
 
 
 class TempoTests(unittest.TestCase):

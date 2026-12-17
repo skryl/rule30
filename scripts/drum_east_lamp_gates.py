@@ -7,8 +7,8 @@ The Python computation is a proof search. Lean checks each proposed route,
 all western command guards and the full target words independently.
 """
 
-from drum_east_lamp import GATES, PHASES, SCRIPT, TURN
-from recurrent import _evolve
+from research.drum.east_lamp.drum_east_lamp import GATES, PHASES, SCRIPT, TURN
+from research.general.recurrent.recurrent import _evolve
 
 
 # Rule30.Packet.loss, indexed by the last six cells of a known prefix.

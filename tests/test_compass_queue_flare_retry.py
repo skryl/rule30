@@ -1,7 +1,7 @@
 import unittest
 
-import compass_queue_flare_retry as retry
-from orbits import sample
+from research.compass_queue.flare_retry import compass_queue_flare_retry as retry
+from research.general.orbits.orbits import sample
 
 
 class Retry(unittest.TestCase):

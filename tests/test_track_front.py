@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from track_front import flight, pack, potentials, transitions
+from research.track.front.track_front import flight, pack, potentials, transitions
 
 
 class FrontTests(unittest.TestCase):

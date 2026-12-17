@@ -2,12 +2,12 @@ import itertools
 import os
 import unittest
 
-from double_relay_bobbin_track_latch_duo import highs
-from double_relay_bobbin_track_seven_spare import (
+from research.double_relay_bobbin_track.latch_duo.double_relay_bobbin_track_latch_duo import highs
+from research.double_relay_bobbin_track.seven_spare.double_relay_bobbin_track_seven_spare import (
     BYPASS, MARK, OPEN, PAIR, SLOT, WIDTHS, advance, encode, listen, replay,
     table, tag, transmit,
 )
-from tag_relay_apex_return import turn
+from research.tag_relay_apex.overview.tag_relay_apex_return import turn
 
 
 class SpareTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 import random
 import unittest
 
-import compass_bell_crest_tempo_field_carry_ping as ping
-from orbits import EXE
-from watch_head_fork import PRELOAD
+from research.tempo.field_carry_ping import compass_bell_crest_tempo_field_carry_ping as ping
+from research.general.orbits.orbits import EXE
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class PingTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 
-from compass_bell_crest_tempo_field_bell import load, replay
-from orbits import EXE
+from research.compass_bell.crest_tempo_field_bell.compass_bell_crest_tempo_field_bell import load, replay
+from research.general.orbits.orbits import EXE
 
 
 class FieldBellTest(unittest.TestCase):

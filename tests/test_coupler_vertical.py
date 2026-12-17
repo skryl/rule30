@@ -3,12 +3,12 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from copper_equal import contact
-from copper_loop import prior, placement
-from coupler_vertical import emit, sequence, replay, monitor
-from orbits import sample
-from queue_veto_generated import ANCHOR, plate, wall
-from rule30 import Row
+from research.copper.equal.copper_equal import contact
+from research.copper.loop.copper_loop import prior, placement
+from research.coupler.vertical.coupler_vertical import emit, sequence, replay, monitor
+from research.general.orbits.orbits import sample
+from research.queue_veto.generated.queue_veto_generated import ANCHOR, plate, wall
+from research.general.rule30.rule30 import Row
 
 MARKER = f"{0xC1FBF13C39482254520A905482A41:0116b}"[::-1]
 

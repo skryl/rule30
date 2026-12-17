@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_contrast import contrast, residue
+from research.forward_loom.contrast.forward_loom_contrast import contrast, residue
 
 
 class ContrastTest(unittest.TestCase):

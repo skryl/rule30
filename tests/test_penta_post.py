@@ -1,8 +1,8 @@
 import unittest
 
-from compass_queue import header
-from penta_post import load, observe, polarity, seed, trace
-from rule30 import Program, compile_trace, words
+from research.compass_queue.overview.compass_queue import header
+from research.penta.post.penta_post import load, observe, polarity, seed, trace
+from research.general.rule30.rule30 import Program, compile_trace, words
 
 
 class Post(unittest.TestCase):

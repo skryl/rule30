@@ -4,10 +4,10 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from rule30 import words
-import track_chime_ribbon as ribbon
-from track_chime_gauge import compile_runner, install, replay, scan
-from track_chime_twins import classify
+from research.general.rule30.rule30 import words
+from research.track_chime.ribbon import track_chime_ribbon as ribbon
+from research.track_chime.gauge.track_chime_gauge import compile_runner, install, replay, scan
+from research.track_chime.twins.track_chime_twins import classify
 
 
 @unittest.skipUnless(shutil.which(os.getenv("CXX", "c++")), "C++ compiler required")

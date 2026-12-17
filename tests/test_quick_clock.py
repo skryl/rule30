@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-import quick_clock as clock
+from research.quick.clock import quick_clock as clock
 
 
 class QuickClock(unittest.TestCase):

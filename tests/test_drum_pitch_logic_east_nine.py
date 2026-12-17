@@ -1,8 +1,8 @@
 import unittest
 
-from drum_pitch_logic_east_nine import GAP, install, replay
-from drum_pitch_logic_nine import Card
-from orbits import EXE
+from research.drum.pitch_logic_east.drum_pitch_logic_east_nine import GAP, install, replay
+from research.drum.pitch_logic_nine.drum_pitch_logic_nine import Card
+from research.general.orbits.orbits import EXE
 
 STOP = Card("stop", True, 0)
 TRIPLE = Card("triple", False, 2)

@@ -2,9 +2,9 @@ import itertools
 import os
 import unittest
 
-from bobbin_lace import verify
-from collision_cutoff import PACKETS, board, due, group, origin, replay
-from weighted import reference
+from research.bobbin.lace.bobbin_lace import verify
+from research.collision.cutoff.collision_cutoff import PACKETS, board, due, group, origin, replay
+from research.general.weighted.weighted import reference
 
 
 class CutoffTest(unittest.TestCase):

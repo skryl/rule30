@@ -2,11 +2,11 @@ import re
 import unittest
 from pathlib import Path
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_apex_flip import ALTERNATE, certificate, coordinate, landing, replay
-from tag_relay_apex_land import ARRIVE
-from tag_relay_apex_return import period
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.flip.tag_relay_apex_flip import ALTERNATE, certificate, coordinate, landing, replay
+from research.tag_relay_apex.overview.tag_relay_apex_land import ARRIVE
+from research.tag_relay_apex.overview.tag_relay_apex_return import period
 
 
 class ApexFlip(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 
-from double_relay_bobbin_track_three import replay
-from flare_track_nine import PAYLOAD, install, run, source
+from research.double_relay_bobbin_track.three.double_relay_bobbin_track_three import replay
+from research.flare.track_nine.flare_track_nine import PAYLOAD, install, run, source
 
 
 class Nine(unittest.TestCase):

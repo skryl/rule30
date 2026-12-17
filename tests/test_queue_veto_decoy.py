@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from queue_veto_decoy import compare, veto
+from research.queue_veto.decoy.queue_veto_decoy import compare, veto
 
 
 class Decoy(TestCase):

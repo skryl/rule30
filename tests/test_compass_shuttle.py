@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-import compass_ring as ring
-from compass_shuttle import Observer, bank, half, position, replay
-from rule30 import Program
-from watch_head_pilot import P
+from research.compass.ring import compass_ring as ring
+from research.compass.shuttle.compass_shuttle import Observer, bank, half, position, replay
+from research.general.rule30.rule30 import Program
+from research.watch_head.pilot.watch_head_pilot import P
 
 
 class TestCompassShuttle(TestCase):

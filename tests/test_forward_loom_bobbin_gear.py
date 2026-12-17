@@ -1,8 +1,8 @@
 from collections import deque
 from unittest import TestCase
 
-from forward_loom_bobbin_gear import PHASES, SITES, W, frame, rows, seed, sweep
-from forward_loom_bobbin_spool import step
+from research.forward_loom_bobbin.gear.forward_loom_bobbin_gear import PHASES, SITES, W, frame, rows, seed, sweep
+from research.forward_loom_bobbin.spool.forward_loom_bobbin_spool import step
 
 
 def expected(bits):

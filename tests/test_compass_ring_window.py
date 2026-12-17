@@ -1,8 +1,8 @@
 """Check the phase gap, the common suffix, and the mark counterexample."""
 from unittest import TestCase
 
-from compass_ring import BASE, PILOT, Observer, bank, clipped, launch
-from orbits import cone, sample
+from research.compass.ring.compass_ring import BASE, PILOT, Observer, bank, clipped, launch
+from research.general.orbits.orbits import cone, sample
 
 
 class TestRingWindow(TestCase):

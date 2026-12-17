@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-import compass_four as four
+from research.compass.four import compass_four as four
 
 
 class TestFour(TestCase):

@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_grid import Instruction as I, State
-from two_reach_latch import deadline, replay, script
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.two_reach.overview.two_reach_latch import deadline, replay, script
 
 
 class LatchProgram(TestCase):

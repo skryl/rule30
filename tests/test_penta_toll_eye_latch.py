@@ -2,10 +2,10 @@ import re
 import unittest
 from pathlib import Path
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_toll_eye_decision import observations, prefix
-from penta_toll_eye_latch import HOLD, TAIL, XOR, compare, offset, replay, tape
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta_toll.eye_latch.penta_toll_eye_decision import observations, prefix
+from research.penta_toll.eye_latch.penta_toll_eye_latch import HOLD, TAIL, XOR, compare, offset, replay, tape
 
 
 @unittest.skipUnless(EXE.is_file() and INVERSE_EXE.is_file(), "build both fast runners")

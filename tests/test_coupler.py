@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from coupler import install, replay, stages
+from research.coupler.overview.coupler import install, replay, stages
 
 
 class TestCoupler(unittest.TestCase):

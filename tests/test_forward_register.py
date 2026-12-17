@@ -2,10 +2,10 @@
 from itertools import product
 import unittest
 
-from forward_quarter import bit
-from forward_register import Board, Port, assign, sweep
-from orbits import EXE
-from ring_scan import bits, direct
+from research.forward.quarter.forward_quarter import bit
+from research.forward.register.forward_register import Board, Port, assign, sweep
+from research.general.orbits.orbits import EXE
+from research.general.ring_scan.ring_scan import bits, direct
 
 
 class ForwardRegister(unittest.TestCase):

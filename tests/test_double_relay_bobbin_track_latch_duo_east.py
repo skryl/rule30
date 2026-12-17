@@ -2,9 +2,9 @@
 
 from unittest import TestCase
 
-from double_relay_bobbin_track_latch_duo import detect
-from double_relay_bobbin_track_latch_duo_east import Preview, example, windows
-from rule30 import Row
+from research.double_relay_bobbin_track.latch_duo.double_relay_bobbin_track_latch_duo import detect
+from research.double_relay_bobbin_track.latch_duo_east.double_relay_bobbin_track_latch_duo_east import Preview, example, windows
+from research.general.rule30.rule30 import Row
 
 
 class East(TestCase):

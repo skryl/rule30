@@ -2,11 +2,11 @@ import itertools
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State, advance
-from two_ray_columns import Orbit
-from two_six import initial, step
-from two_six_log import LimitError, Record, Stream, encode, support, symbols
-from two_six_pilot import (cone, inspect, install, observe, projected, recover,
+from research.two_ray.overview.two_ray import State, advance
+from research.two_ray.overview.two_ray_columns import Orbit
+from research.two_six.overview.two_six import initial, step
+from research.two_six.log.two_six_log import LimitError, Record, Stream, encode, support, symbols
+from research.two_six.pilot.two_six_pilot import (cone, inspect, install, observe, projected, recover,
                            replay)
 
 
@@ -48,9 +48,9 @@ class SixPilotTest(TestCase):
             word = support(row, t, "python")
             self.assertEqual(len(word), 16385)
             # Prevent observer access to the encoder, source simulator or full replay.
-            with patch("two_six_pilot.install", side_effect=AssertionError), \
-                    patch("two_six_pilot.initial", side_effect=AssertionError), \
-                    patch("two_six_log.support", side_effect=AssertionError), \
+            with patch("research.two_six.pilot.two_six_pilot.install", side_effect=AssertionError), \
+                    patch("research.two_six.pilot.two_six_pilot.initial", side_effect=AssertionError), \
+                    patch("research.two_six.log.two_six_log.support", side_effect=AssertionError), \
                     patch.object(State, "step", side_effect=AssertionError):
                 self.assertEqual(observe(word), decision)
             # The result uses the pilot, not all of the filler on the left.

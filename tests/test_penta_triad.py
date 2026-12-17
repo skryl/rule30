@@ -2,8 +2,8 @@
 import unittest
 from itertools import product
 
-from penta_counter import TRANSFER, encode, step
-from penta_triad import base, live, pass_once, tokens, visit
+from research.penta.counter.penta_counter import TRANSFER, encode, step
+from research.penta.triad.penta_triad import base, live, pass_once, tokens, visit
 
 
 class TriadTest(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 
-from flare_beam import certificates, replay
-from flare_first import bit
-from orbits import first
-from rule30 import Row
+from research.flare.beam.flare_beam import certificates, replay
+from research.flare.first.flare_first import bit
+from research.general.orbits.orbits import first
+from research.general.rule30.rule30 import Row
 
 
 class Beam(unittest.TestCase):

@@ -7,7 +7,7 @@ lemmas at small exponents, with independent reference checks.
 import itertools
 import unittest
 
-from rule30 import Row
+from research.general.rule30.rule30 import Row
 
 
 def upper(word, ticks):

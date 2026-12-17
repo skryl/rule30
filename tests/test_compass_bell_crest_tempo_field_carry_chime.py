@@ -1,10 +1,10 @@
 import unittest
 
-import compass_bell_crest_tempo_field_carry_chime as chime
-from orbits import EXE
-from quick_chime import reports
-from rule30 import words
-from watch_head_fork import PRELOAD
+from research.tempo.field_carry_chime import compass_bell_crest_tempo_field_carry_chime as chime
+from research.general.orbits.orbits import EXE
+from research.quick.chime.quick_chime import reports
+from research.general.rule30.rule30 import words
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class ChimeTests(unittest.TestCase):

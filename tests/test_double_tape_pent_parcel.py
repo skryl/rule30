@@ -1,13 +1,13 @@
 """Packed stage reports, single request bit, and real literal pins."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_live_grid import Instruction as I
-from double_tape_pent import LABEL
-from double_tape_pent_parcel import block, global_stage, install, local
-from orbits import EXE
-from two_feedback_five import evaluate
-from two_reach_first import release
+from research.general.branches.branch import INVERSE_EXE
+from research.double.live_grid.double_live_grid import Instruction as I
+from research.double_tape_pent.overview.double_tape_pent import LABEL
+from research.double_tape_pent.parcel.double_tape_pent_parcel import block, global_stage, install, local
+from research.general.orbits.orbits import EXE
+from research.two_feedback.five.two_feedback_five import evaluate
+from research.two_reach.first.two_reach_first import release
 
 
 class Layout(unittest.TestCase):

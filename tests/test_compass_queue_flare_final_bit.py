@@ -1,8 +1,8 @@
 import unittest
 
-from compass_queue_flare_final_bit import PROGRAM, install, replay, shape, stamp, tape
-from double_relay_watch_beat import first_break
-from orbits import sample
+from research.compass_queue.flare_final_bit.compass_queue_flare_final_bit import PROGRAM, install, replay, shape, stamp, tape
+from research.double_relay.watch_beat.double_relay_watch_beat import first_break
+from research.general.orbits.orbits import sample
 
 
 class FinalBit(unittest.TestCase):

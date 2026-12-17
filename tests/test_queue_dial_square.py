@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_square import INPUTS, MASKS, code, diagnostic, replay, source
+from research.queue_dial.square.queue_dial_square import INPUTS, MASKS, code, diagnostic, replay, source
 
 
 class DialSquareTest(unittest.TestCase):

@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from forward_loom_bobbin_depth import literal
-from forward_loom_bobbin_fifo import SOURCE, State, count, send
-from forward_loom_bobbin_race import (
+from research.forward_loom_bobbin.depth.forward_loom_bobbin_depth import literal
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import SOURCE, State, count, send
+from research.forward_loom_bobbin.race.forward_loom_bobbin_race import (
     FLAG, MARK, TARGET, finish, focus, lift, mute, race, release, replay,
 )
 

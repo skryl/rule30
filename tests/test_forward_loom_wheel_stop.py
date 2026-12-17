@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from forward_loom_wheel_stop import DECISION, LEFT, PERIOD, TEST, board, matches, replay
+from research.forward_loom.wheel_stop.forward_loom_wheel_stop import DECISION, LEFT, PERIOD, TEST, board, matches, replay
 
 
 class WheelStopTests(unittest.TestCase):

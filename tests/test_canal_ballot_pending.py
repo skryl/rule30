@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from canal_ballot_pending import PATCH, PROGRAM, TRIALS, encode, initial, replay, verify
-from rule30 import Row
-from watch_head_canal_poll import LEFT, RIGHT
+from research.canal.ballot_pending.canal_ballot_pending import PATCH, PROGRAM, TRIALS, encode, initial, replay, verify
+from research.general.rule30.rule30 import Row
+from research.watch_head_canal.poll.watch_head_canal_poll import LEFT, RIGHT
 
 
 DATA = tuple(f"{i:03b}" for i in range(8))

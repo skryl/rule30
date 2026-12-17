@@ -1,6 +1,6 @@
 import unittest
 
-import watch_head_canal_solo_edge as edge
+from research.watch_head_canal.solo_edge import watch_head_canal_solo_edge as edge
 
 
 class EdgeTests(unittest.TestCase):

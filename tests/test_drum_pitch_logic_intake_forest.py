@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from drum_pitch_logic_intake_forest import OUTLETS, generations, install, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.pitch_logic_intake_forest.drum_pitch_logic_intake_forest import OUTLETS, generations, install, replay
+from research.general.orbits.orbits import EXE
 
 
 class ForestTests(unittest.TestCase):

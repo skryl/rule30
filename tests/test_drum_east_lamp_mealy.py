@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from branch import INVERSE_EXE
-from drum_east_lamp_mealy import MARKER, adjusted, diagnostic, read, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.east_lamp_mealy.drum_east_lamp_mealy import MARKER, adjusted, diagnostic, read, replay
+from research.general.orbits.orbits import EXE
 
 
 class MealyTests(unittest.TestCase):

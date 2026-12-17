@@ -1,6 +1,6 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_rivet_encore import (
+from research.compass_bell_seven_sound.rivet_encore.compass_bell_aperture_seven_sound_rivet_encore import (
     CASES, WIDTH, original, reference, strip, verify,
 )
 

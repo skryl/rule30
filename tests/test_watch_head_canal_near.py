@@ -2,9 +2,9 @@
 
 import unittest
 
-from orbits import EXE
-from watch_head_canal_near import cable, deadline, near_pin, replay, saved
-from watch_head_canal_oscillator import pin, release
+from research.general.orbits.orbits import EXE
+from research.watch_head_canal.near.watch_head_canal_near import cable, deadline, near_pin, replay, saved
+from research.watch_head_canal.oscillator.watch_head_canal_oscillator import pin, release
 
 
 class NearTests(unittest.TestCase):

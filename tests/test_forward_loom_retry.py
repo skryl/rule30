@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_bobbin import halt, order, span
-from forward_loom_retry import (ANCHOR, PHASE, STRIDE, packet, reference, replay,
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_bobbin.overview.forward_loom_bobbin import halt, order, span
+from research.forward_loom.retry.forward_loom_retry import (ANCHOR, PHASE, STRIDE, packet, reference, replay,
                                 schedule, step, wheel)
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class RetryTests(unittest.TestCase):

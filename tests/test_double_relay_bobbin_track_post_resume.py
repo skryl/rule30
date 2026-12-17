@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_track_post_resume import align, deadline, first_pair, fixture, replay
-from orbits import EXE, sample
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay_bobbin_track.post_resume.double_relay_bobbin_track_post_resume import align, deadline, first_pair, fixture, replay
+from research.general.orbits.orbits import EXE, sample
 
 
 class ResumeTests(unittest.TestCase):

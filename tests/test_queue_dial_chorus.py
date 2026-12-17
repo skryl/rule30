@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from queue_dial_chorus import FLAG, IDLE, channel, replay, source, stock, window
+from research.queue_dial.chorus.queue_dial_chorus import FLAG, IDLE, channel, replay, source, stock, window
 
 
 class DialChorusTest(TestCase):

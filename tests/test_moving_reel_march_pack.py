@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from moving_reel_march_pack import install, output, replay
-from orbits import sample
+from research.moving_reel.march_pack.moving_reel_march_pack import install, output, replay
+from research.general.orbits.orbits import sample
 
 
 class MarchPackTest(unittest.TestCase):

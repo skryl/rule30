@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from orbits import sample
-from penta_veil import MATCH, Q, compile_row, dimensions, fit, replay, rep
-from rule30 import Program, words
+from research.general.orbits.orbits import sample
+from research.penta.veil.penta_veil import MATCH, Q, compile_row, dimensions, fit, replay, rep
+from research.general.rule30.rule30 import Program, words
 
 
 class Veil(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 
-from double_relay_bobbin_track_latch import latch
-from double_relay_bobbin_track_latch_sparse import Receiver, clock, decode, reports, terminal
-from double_relay_bobbin_track_latch_sparse import strobe_hit, strobe_record, strobe_reports
-from double_relay_bobbin_weave import encode
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import latch
+from research.double_relay_bobbin_track.latch_cache.double_relay_bobbin_track_latch_sparse import Receiver, clock, decode, reports, terminal
+from research.double_relay_bobbin_track.latch_cache.double_relay_bobbin_track_latch_sparse import strobe_hit, strobe_record, strobe_reports
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode
 
 
 class SparseTests(unittest.TestCase):

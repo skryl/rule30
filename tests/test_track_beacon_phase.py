@@ -1,8 +1,8 @@
 import unittest
 
-from double_relay_bobbin_track_layout import Layout, Row
-from double_relay_bobbin_track_symbolic import Builder
-from track_beacon_phase import COMPARE, payload, radix, replay, series
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_layout import Layout, Row
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_symbolic import Builder
+from research.track.beacon_phase.track_beacon_phase import COMPARE, payload, radix, replay, series
 
 
 class Phase(unittest.TestCase):

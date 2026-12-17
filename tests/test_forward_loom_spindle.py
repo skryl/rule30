@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_spindle import (ANCHOR, CODE, DELAY, PROGRAM, STRIDE, X, Y,
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom.spindle.forward_loom_spindle import (ANCHOR, CODE, DELAY, PROGRAM, STRIDE, X, Y,
                                   raw, reference, replay, slots, step)
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class SpindleTests(unittest.TestCase):

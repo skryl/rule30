@@ -1,8 +1,8 @@
 import unittest
 
-from orbits import sample
-from tide_register import PORT, REQUEST, check_trace, decode, expanded, fronts, replay, signal, step_set
-from tide_watch import TONE, board
+from research.general.orbits.orbits import sample
+from research.general.tide_register.tide_register import PORT, REQUEST, check_trace, decode, expanded, fronts, replay, signal, step_set
+from research.general.tide_watch.tide_watch import TONE, board
 
 
 class TideRegister(unittest.TestCase):

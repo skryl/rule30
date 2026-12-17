@@ -1,6 +1,6 @@
 import unittest
 
-from hidden_tile_relay import install, read
+from research.hidden_tile.relay.hidden_tile_relay import install, read
 
 
 class RelayTests(unittest.TestCase):

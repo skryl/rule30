@@ -1,8 +1,8 @@
 import unittest
 
-from double_relay_bobbin_track_quiet_trio import across, layout, read, verify
-from double_relay_bobbin_weave import track
-from rule30 import words
+from research.double_relay_bobbin_track.quiet_trio.double_relay_bobbin_track_quiet_trio import across, layout, read, verify
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import track
+from research.general.rule30.rule30 import words
 
 
 class TrioTest(unittest.TestCase):

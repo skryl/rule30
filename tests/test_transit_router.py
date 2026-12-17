@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from transit_instruction import ROOT
-from transit_router import (ROOT_BASE, advance, bit, chain, code, diagnostic, encode,
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.router.transit_router import (ROOT_BASE, advance, bit, chain, code, diagnostic, encode,
                             parse, recover, sample, stack, synthesize, verify)
 
 

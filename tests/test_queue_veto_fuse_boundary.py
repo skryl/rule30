@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare import bit
+from research.compass_queue.flare.compass_queue_flare import bit
 
 
 def cost(phase):

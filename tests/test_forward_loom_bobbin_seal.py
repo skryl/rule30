@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from forward_loom_bobbin_clone import inspect
-from forward_loom_bobbin_gear import PHASES
-from forward_loom_bobbin_neutral import clock, drive
-from forward_loom_bobbin_seal import resolve, retreat, survey
+from research.forward_loom_bobbin.clone.forward_loom_bobbin_clone import inspect
+from research.forward_loom_bobbin.gear.forward_loom_bobbin_gear import PHASES
+from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import clock, drive
+from research.forward_loom_bobbin.seal.forward_loom_bobbin_seal import resolve, retreat, survey
 
 
 class TestSeal(TestCase):

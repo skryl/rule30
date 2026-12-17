@@ -2,10 +2,10 @@
 from itertools import product
 import unittest
 
-import forward_carry as m
-from forward_reach import program, toggle
-from orbits import EXE
-from ring_scan import direct
+from research.forward.carry import forward_carry as m
+from research.forward.reach.forward_reach import program, toggle
+from research.general.orbits.orbits import EXE
+from research.general.ring_scan.ring_scan import direct
 
 
 class ForwardCarry(unittest.TestCase):

@@ -2,7 +2,7 @@ import itertools
 import os
 import unittest
 
-import tag_relay_apex_spool as spool
+from research.tag_relay_apex.spool import tag_relay_apex_spool as spool
 
 
 class SpoolTests(unittest.TestCase):

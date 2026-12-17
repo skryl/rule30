@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import watch_head_canal_tow as tow
+from research.watch_head_canal.tow import watch_head_canal_tow as tow
 
 
 class TowTests(unittest.TestCase):

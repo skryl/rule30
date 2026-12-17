@@ -2,8 +2,8 @@ import itertools
 import os
 import unittest
 
-from collision_line import ENTRY, EXAMPLE, UNIVERSAL, board, commands, halted, layout, parse, replay
-from weighted import reference
+from research.collision.line.collision_line import ENTRY, EXAMPLE, UNIVERSAL, board, commands, halted, layout, parse, replay
+from research.general.weighted.weighted import reference
 
 
 class LineTest(unittest.TestCase):

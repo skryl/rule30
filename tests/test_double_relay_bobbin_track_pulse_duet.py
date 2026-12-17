@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from double_relay_bobbin_track_pulse_duet import BASES, RULES, board, decode, replay
-from double_relay_bobbin_track_pulse_gap import experiment
+from research.double_relay_bobbin_track.pulse_duet.double_relay_bobbin_track_pulse_duet import BASES, RULES, board, decode, replay
+from research.double_relay_bobbin_track.pulse_gap.double_relay_bobbin_track_pulse_gap import experiment
 
 
 class PulseDuetTest(unittest.TestCase):

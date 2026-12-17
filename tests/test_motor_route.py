@@ -2,9 +2,9 @@ from itertools import product
 from random import Random
 import unittest
 
-import motor_loop
-import motor_route as route
-from quick_library_steer_signal import replay as watch
+from research.motor.loop import motor_loop
+from research.motor.route import motor_route as route
+from research.quick_library.steer_signal.quick_library_steer_signal import replay as watch
 
 ROWS = tuple(product((0, 1), repeat=4))
 

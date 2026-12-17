@@ -1,11 +1,11 @@
 import unittest
 
-import quick_stop_binary
-import quick_stop_queue
-import quick_stop_shelf
-from quick_stop import SEED
-from quick_stop_free import ARMED, install
-from quick_stop_free_look import Reading, forecast, read, replay, validate
+from research.quick_stop.binary import quick_stop_binary
+from research.quick_stop.queue import quick_stop_queue
+from research.quick_stop.shelf import quick_stop_shelf
+from research.quick_stop.overview.quick_stop import SEED
+from research.quick_stop.free.quick_stop_free import ARMED, install
+from research.quick_stop.free_look.quick_stop_free_look import Reading, forecast, read, replay, validate
 
 
 class LookTests(unittest.TestCase):

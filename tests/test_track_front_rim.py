@@ -3,9 +3,9 @@
 import unittest
 from pathlib import Path
 
-from compass_queue_flare import bit
-from coupler_wicket import mounted
-from orbits import sample
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.coupler.wicket.coupler_wicket import mounted
+from research.general.orbits.orbits import sample
 
 MODIFIED = 0x61c84bfe6e9b4b03080049a8f0c0af288fab3a5382c4d9d70b7f88a
 

@@ -1,8 +1,8 @@
 import unittest
 
-from moving_reel_sand import DEVICE, code, padding, replay, source, tape
-from orbits import EXE, cone
-from rule30 import words
+from research.moving_reel.sand.moving_reel_sand import DEVICE, code, padding, replay, source, tape
+from research.general.orbits.orbits import EXE, cone
+from research.general.rule30.rule30 import words
 
 
 class SandTests(unittest.TestCase):

@@ -3,9 +3,9 @@
 import random
 import unittest
 
-from orbits import cone, sample
-import quad_delay as d
-from rule30 import Row, words
+from research.general.orbits.orbits import cone, sample
+from research.quad.delay import quad_delay as d
+from research.general.rule30.rule30 import Row, words
 
 
 class DelayTests(unittest.TestCase):

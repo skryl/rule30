@@ -2,8 +2,8 @@ from itertools import product
 from random import Random
 import unittest
 
-from orbits import EXE, sample
-from port_write import (Card, GATE, bits, coast, compare, compile_left, decode, finite,
+from research.general.orbits.orbits import EXE, sample
+from research.general.port_write.port_write import (Card, GATE, bits, coast, compare, compile_left, decode, finite,
                         gate_run, initial, integer, periodic, repeat, replay, size, trace)
 
 
@@ -99,7 +99,7 @@ class PortWriteTests(unittest.TestCase):
 
 
     def test_self_timed_snapshot(self):
-        from port_write import frame, unpack, update
+        from research.general.port_write.port_write import frame, unpack, update
         for s in ("101", "000", "010", "111"):
             for p in ("", "0", "10", "100111100", "000001" * 4):
                 data = frame(s, p)
@@ -116,6 +116,6 @@ class PortWriteTests(unittest.TestCase):
                 unpack(x)
 
     def test_arithmetic(self):
-        from port_write import update
+        from research.general.port_write.port_write import update
         for x in range(8192):
             self.assertEqual(update(x), GATE[1].fire(GATE[0].fire(x)[2])[2])

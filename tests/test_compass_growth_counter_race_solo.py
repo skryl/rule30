@@ -1,10 +1,10 @@
 import unittest
 
-import compass_growth_counter_race_chase as chase
-from compass_growth_counter_race_solo import (
+from research.compass_growth.counter_race_chase import compass_growth_counter_race_chase as chase
+from research.compass_growth.counter_race_solo.compass_growth_counter_race_solo import (
     Head, Watch, command, expected, gait, replay, rows, sample_at, taps, tick,
 )
-from compass_growth_counter_race_sum import encode
+from research.compass_growth.counter_race_sum.compass_growth_counter_race_sum import encode
 
 
 class TestSolo(unittest.TestCase):

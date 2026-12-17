@@ -1,6 +1,6 @@
 import unittest
 
-from tag_relay_sixteen_land import ARRIVE, LAND, SITE, TICKS, replay, supply
+from research.tag_relay.sixteen_return.tag_relay_sixteen_land import ARRIVE, LAND, SITE, TICKS, replay, supply
 
 
 class LandingTests(unittest.TestCase):

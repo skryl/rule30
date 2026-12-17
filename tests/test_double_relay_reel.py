@@ -2,9 +2,9 @@
 from itertools import product
 import unittest
 
-from double_relay_reel import (CATCH, SCAN, STORE, SWEEP, catcher, catches,
+from research.double_relay.reel.double_relay_reel import (CATCH, SCAN, STORE, SWEEP, catcher, catches,
                                field, profile, rule, strip, sweep, update)
-from relay import evolve
+from research.general.packets.relay import evolve
 
 
 class Contact(unittest.TestCase):

@@ -1,11 +1,11 @@
 from unittest import TestCase
 
-from compass_bell import Target, encode_program, launch
-from compass_bell_half import (
+from research.compass_bell.overview.compass_bell import Target, encode_program, launch
+from research.compass_bell.half.compass_bell_half import (
     TARGET, Scan, alarm, arithmetic, check, letters, physical, replay, source,
 )
-from compass_queue_half import race
-from rule30 import Program, words
+from research.compass_queue.half.compass_queue_half import race
+from research.general.rule30.rule30 import Program, words
 
 
 class TestCompassBellHalf(TestCase):

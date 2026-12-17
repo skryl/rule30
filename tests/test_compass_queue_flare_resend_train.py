@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_resend_train import install, phases, replay
+from research.compass_queue.flare_resend_train.compass_queue_flare_resend_train import install, phases, replay
 
 
 class PacketTrain(unittest.TestCase):

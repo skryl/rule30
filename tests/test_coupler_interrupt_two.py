@@ -3,9 +3,9 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from canal_climb import mount
-from coupler_interrupt import replay
-from coupler_interrupt_two import emit, emit_rising, rising_words
+from research.canal.climb.canal_climb import mount
+from research.coupler.interrupt.coupler_interrupt import replay
+from research.coupler.interrupt.coupler_interrupt_two import emit, emit_rising, rising_words
 
 
 class TestTwoCycles(unittest.TestCase):

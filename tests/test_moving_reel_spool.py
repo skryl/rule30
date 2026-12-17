@@ -1,9 +1,9 @@
 import unittest
 
-from double_relay_bobbin_track_layout import Row
-from double_relay_bobbin_track_twin import rows
-from moving_reel_spool import compact, replay
-from two_ray import State
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_layout import Row
+from research.double_relay_bobbin_track.twin.double_relay_bobbin_track_twin import rows
+from research.moving_reel.spool.moving_reel_spool import compact, replay
+from research.two_ray.overview.two_ray import State
 
 
 class SpoolTest(unittest.TestCase):

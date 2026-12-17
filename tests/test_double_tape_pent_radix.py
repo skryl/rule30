@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from double_tape_pent_radix import Pass, PHASE, number, replay
-from double_tape_remote import patch
+from research.double_tape_pent.radix.double_tape_pent_radix import Pass, PHASE, number, replay
+from research.double_tape.remote.double_tape_remote import patch
 
 
 class RadixTest(unittest.TestCase):

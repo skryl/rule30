@@ -3,11 +3,11 @@ import random
 import unittest
 from hashlib import sha256
 
-from double_relay_bobbin_track_layout import Layout, index, rows
-import double_relay_bobbin_track_symbolic as tape
-from double_relay_bobbin_universal import PROGRAM
-from double_relay_bobbin_universal_binary import Binary, encode, read, replay, specimen
-from double_relay_bobbin_weave_counter import EXAMPLE, State, encode as cells
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_layout import Layout, index, rows
+from research.double_relay_bobbin_track.symbolic import double_relay_bobbin_track_symbolic as tape
+from research.double_relay.bobbin_universal.double_relay_bobbin_universal import PROGRAM
+from research.double_relay.bobbin_universal_binary.double_relay_bobbin_universal_binary import Binary, encode, read, replay, specimen
+from research.double_relay.bobbin_weave_counter.double_relay_bobbin_weave_counter import EXAMPLE, State, encode as cells
 
 
 class UniversalBinary(unittest.TestCase):

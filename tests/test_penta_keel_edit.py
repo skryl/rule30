@@ -1,8 +1,8 @@
 from itertools import islice, product
 from unittest import TestCase, main
 
-from penta_keel import MATCH, Orbit, Program, alarm, replay, scan
-from penta_keel_edit import DOUBLE, install, intervene
+from research.penta.keel.penta_keel import MATCH, Orbit, Program, alarm, replay, scan
+from research.penta.keel_edit.penta_keel_edit import DOUBLE, install, intervene
 
 
 class Edit(TestCase):

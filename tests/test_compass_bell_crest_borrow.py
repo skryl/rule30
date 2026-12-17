@@ -1,10 +1,10 @@
 """Literal command walks, moving eastern tag, stationary detector."""
 import unittest
 
-import compass_bell_crest_borrow as b
-from hidden_tile_balance import PIN
-from orbits import EXE
-from rule30 import Row
+from research.compass_bell.crest_borrow import compass_bell_crest_borrow as b
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Row
 
 
 class BorrowTest(unittest.TestCase):

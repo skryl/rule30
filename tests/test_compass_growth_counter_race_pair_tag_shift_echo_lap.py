@@ -1,10 +1,10 @@
 import unittest
 
-from compass_growth_counter_race_pair_tag_shift import raw, tape
-from compass_growth_counter_race_pair_tag_shift_echo_lap import (
+from research.compass_growth.counter_race_pair_tag_shift.compass_growth_counter_race_pair_tag_shift import raw, tape
+from research.compass_growth.counter_race_pair_tag_shift_echo_lap.compass_growth_counter_race_pair_tag_shift_echo_lap import (
     Layout, PROGRAM, U, encode, interrupt, observe, period, replay, trace,
 )
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class TestShiftEchoLap(unittest.TestCase):

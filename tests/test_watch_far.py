@@ -1,7 +1,7 @@
 import unittest
 
-from watch_far import PATTERN, commands, countdown, load, move, pack, replay
-from watch_program import plan
+from research.watch.far.watch_far import PATTERN, commands, countdown, load, move, pack, replay
+from research.watch.program.watch_program import plan
 
 
 class TestFar(unittest.TestCase):

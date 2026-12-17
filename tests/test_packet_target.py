@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from packet_diagonal import passes, pair
-from packet_target import advance, encode, program, realize, relay, replay
+from research.general.packet_diagonal.packet_diagonal import passes, pair
+from research.general.packet_target.packet_target import advance, encode, program, realize, relay, replay
 
 
 class TargetTests(unittest.TestCase):

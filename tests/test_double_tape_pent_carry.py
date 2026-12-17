@@ -1,9 +1,9 @@
 """An emitted data bit controls subsequent physical commands and detector hits."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_pent_carry import EDIT, INTERVAL, cycle, watch
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.carry.double_tape_pent_carry import EDIT, INTERVAL, cycle, watch
+from research.general.orbits.orbits import EXE
 
 
 class Limits(unittest.TestCase):

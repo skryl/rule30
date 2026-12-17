@@ -4,10 +4,10 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rule30 import Row, latch_input, words
-from wire import encode as wire_input
-from fanout import code as fanout_code
-from register import compile_gates, compile_fold, compile_nand
+from research.general.rule30.rule30 import Row, latch_input, words
+from research.general.counted.wire import encode as wire_input
+from research.general.counter.fanout import code as fanout_code
+from research.general.register.register import compile_gates, compile_fold, compile_nand
 
 
 def bitlist(w):
@@ -142,9 +142,9 @@ print(f"Lean and Python agree on {len(args)} complete register and command encod
 
 # Compare the complete command words and register codes used on the website
 # with the independently checked packed literals in the Lean certificates.
-import clock4
-import phase_latch
-from relay import expand, packed
+from research.general.clocks import clock4
+from research.general.clocks import phase_latch
+from research.general.packets.relay import expand, packed
 
 physical = []
 for name, word in (("PhaseLatch.write", phase_latch.WRITE), ("PhaseLatch.read", phase_latch.READ),
@@ -178,7 +178,7 @@ for row, (name, bits) in zip(lean.stdout.splitlines(), physical, strict=True):
 print(f"Lean and the simulator agree on all {len(physical)} clock packets and register words")
 
 # Two independent unary inputs, with arbitrary data to the right of the test.
-from double_live import detector as live_detector, install as live_install
+from research.double.live.double_live import detector as live_detector, install as live_install
 
 pairs = [(x, y, w) for x in range(4) for y in range(4) for w in (0, 1, 39)]
 check_live = r"""
@@ -207,7 +207,7 @@ if detectors.split(",") != [live_detector(False), live_detector(True)]:
 print(f"Lean and Python agree on {len(pairs)} complete unary counter inputs and both halt words")
 
 # The input itself contains a finite table and an entry point.
-import two_program as tp
+from research.two.program import two_program as tp
 
 phase_cases = [(tp.EXAMPLE, q, x, y, w) for q, x, y, w in
                [(0, 0, 0, 0), (2, 0, 1, 3), (0, 2, 1, 7), (1, 1, 1, 138), (2, 6, 9, 1589)]]
@@ -237,7 +237,7 @@ if pattern != tp.DETECTOR:
 print(f"Lean and Python agree on {len(rows)} binary phase table programs and the shared halt word")
 
 # The power-of-two machine keeps both raw operands separate.
-import two_halve as th
+from research.two.halve import two_halve as th
 
 halve_cases = [(0, 0), (1, 1), (5, 3), (5, 4), (10, 8)]
 halve_source = r"""
@@ -266,9 +266,9 @@ if pattern != th.WORD:
 print(f"Lean and Python agree on {len(rows)} halving machine inputs and the halt word")
 
 # Check ROM order, the phase, and every bit of the resulting finite patch.
-import two_ray_stored as stored
-import two_ray_short as short
-from two_ray import State as RayState
+from research.two_ray.overview import two_ray_stored as stored
+from research.two_ray.short import two_ray_short as short
+from research.two_ray.overview.two_ray import State as RayState
 
 stored_cases = [((("halt",),), RayState(0, 0, 0)),
                 ((("incX", 0),), RayState(0, 0, 0)),
@@ -303,8 +303,8 @@ if tuple(map(int, multi)) != stored.encode((("decX", 0, 1), ("halt",)), RayState
 print(f"Lean and Python agree on {len(rows)} complete stored and shortened patch pairs and a two-label record")
 
 # Finite multiply/divide compiler, including all jumps and command boundaries.
-import two_quotient as tq
-from two_ray import EXAMPLE
+from research.two.quotient import two_quotient as tq
+from research.two_ray.overview.two_ray import EXAMPLE
 
 quotient_source = r"""
 import Rule30.TwoPrimeSimulation
@@ -344,7 +344,7 @@ if lean.stdout.splitlines() != expected_rows:
 print(f"Lean and Python agree on {len(code)} arithmetic instructions and {len(visits)} visits")
 
 # Compare the independent residue table, finite records, and infinite-prefix signals.
-import two_six as six
+from research.two_six.overview import two_six as six
 
 six_source = r"""
 import Rule30.TwoSixLimit
@@ -389,7 +389,7 @@ if lean.stdout.splitlines() != six_rows:
 print("Lean and Python agree on 24 residue rows, 7 finite records and 7 diagonal signals")
 
 # Read actual Rule 30 bits from a full finite three-lane panel.
-import two_six_tile as tile
+from research.two_six.tile import two_six_tile as tile
 
 tile_source = r"""
 import Rule30.TwoSixTileStep
@@ -415,7 +415,7 @@ if lean.stdout.splitlines() != expected:
 print("Lean and Python agree on the 360-site operand panel and five seven-tick results")
 
 # Compare every installed input bit, decision copy and output bit over a complete run.
-import two_six_cell as cell
+from research.two_six.cell import two_six_cell as cell
 
 cell_source = r"""
 import Rule30.TwoSixCellRead
@@ -455,7 +455,7 @@ print("Lean and Python agree on all inputs, decision copies and results of 7 phy
 # Check all serial pairs and compare those with raw Rule 30 samples of the
 # separately implemented triangular loader. Neither implementation reads the
 # test to choose which pairs to prepare.
-import two_six_chain as chain
+from research.two_six.chain import two_six_chain as chain
 
 chain_source = r"""
 import Rule30.TwoSixChainSwitch
@@ -494,7 +494,7 @@ print("Lean and Python agree on 7 serial buses and all their selected bits")
 
 # Physical receiver through tick 13, including both polarities of the
 # single-cell intervention. Check the lower prefix for a later false hit.
-import two_six_alert as alert
+from research.two_six.alert import two_six_alert as alert
 
 alert_source = r"""
 import Rule30.TwoSixAlertLimit
@@ -530,8 +530,8 @@ print("Lean and Python agree on 24 serial receiver cases and the tick-38 counter
 
 # Compare whole packed counter boards, including both zero tests and
 # the state and output cells at the bridge. Then check three stored lanes.
-import two_duplex as duplex
-import two_six_rail as rail
+from research.two.duplex import two_duplex as duplex
+from research.two_six.rail import two_six_rail as rail
 
 duplex_source = r"""
 import Rule30.TwoDuplexPacked
@@ -570,10 +570,10 @@ print("Lean and Python agree on 32 two-counter boards and 3 stored input lanes")
 
 # Compare every command for both requests, including an unsimplified
 # reachability formula. Also check the final five-state raw result.
-import two_barrington as barrington
-import two_feedback_five as five
-import two_reach as reach
-from double_live_grid import Instruction
+from research.two.barrington import two_barrington as barrington
+from research.two_feedback.five import two_feedback_five as five
+from research.two_reach.overview import two_reach as reach
+from research.double.live_grid.double_live_grid import Instruction
 
 barrington_source = r"""
 import Rule30.TwoBarringtonMachine
@@ -610,7 +610,7 @@ if lean.stdout.splitlines() != rows:
 print("Lean and Python agree on 9 complete width-five programs, answers and alarm dates")
 
 # Compare signed Y-bank preimages with all four X-exit policies.
-import two_duplex_signed as signed
+from research.two.duplex_signed import two_duplex_signed as signed
 
 signed_source = r"""
 import Rule30.TwoDuplexSignInput
@@ -648,8 +648,8 @@ if lean.stdout.splitlines() != rows:
 print("Lean and Python agree on 32 signed two-counter transfers and their detector dates")
 
 # Test the disjoint-midpoint compiler on a path that consults both registers.
-import two_reach_unique as unique
-from double_live_grid import State as GridState
+from research.two_reach.overview import two_reach_unique as unique
+from research.double.live_grid.double_live_grid import State as GridState
 
 unique_source = r"""
 import Rule30.TwoReachUniqueMachine
@@ -680,7 +680,7 @@ print("Lean and Python agree on all pins, results and dates for 8 two-step width
 
 # All 405 raw literal and terminal opcodes on a two-step countdown,
 # plus the same compact layout under the envelope of remaining guards.
-import two_reach_latch as latched
+from research.two_reach.overview import two_reach_latch as latched
 latch_source = r"""
 import Rule30.TwoReachLatchInput
 open Rule30 Rule30.Two Rule30.Two.Reach.Fast
@@ -708,7 +708,7 @@ print("Lean and Python agree on all 2,268 latched commands and 4 stationary alar
 
 # The same left tape answers all horizons. Check the chronological test
 # sequence, not just the final answer, on both sides of a register guard.
-import two_reach_stream as streaming
+from research.two_reach.stream import two_reach_stream as streaming
 stream_source = r"""
 import Rule30.TwoReachLatchOrbit
 open Rule30 Rule30.Two Rule30.Two.Reach.Fast.Stream
@@ -734,7 +734,7 @@ print("Lean and Python agree on all 208 first-halt commands and 20 stage positio
 
 # Compare the physical words and cumulative times on the periodic-tail
 # version, both at a late first-halt candidate and on empty stages.
-import two_reach_sparse as sp
+from research.two_reach.sparse import two_reach_sparse as sp
 sparse_source = r"""
 import Rule30.TwoReachSparseAlarm
 open Rule30 Rule30.Two Rule30.Two.Reach.Fast.Sparse
@@ -760,7 +760,7 @@ if lean.stdout.splitlines() != rows:
 print("Lean and Python agree on the once-only detector programs and all 24 stage boundaries")
 
 # Compare every installed bit of both complete fixed-tail rows.
-import two_column as station
+from research.two.column import two_column as station
 column_source = r"""
 import Rule30.TwoColumnTrial
 open Rule30 Rule30.Two.Column
@@ -783,7 +783,7 @@ if lean.stdout.splitlines() != rows:
 print("Lean and Python agree on all 314 installed stationary detector input bits")
 
 # Include the complete installation code for the sharp two-label cutoff.
-import two_column_machine as column_machine
+from research.two.column_machine import two_column_machine as column_machine
 column_program = r"""
 import Rule30.TwoColumnTwinRead
 open Rule30 Rule30.Two Rule30.Two.Column.Path
@@ -804,7 +804,7 @@ if lean.stdout.splitlines() != traces:
 print("Lean and Python agree on every tick of four complete two-label schedules")
 
 # Check the actual packet order, including the two conjugations of a block.
-import polynomial
+from research.general.polynomials import polynomial
 source = r"""
 import Rule30.Polynomial
 open Rule30 Polynomial
@@ -830,7 +830,7 @@ print("Lean and Python agree on signed polynomial programs before and after squa
 # Check the entire sparse tag packet order, including every tape residue,
 # both wraparound phases and repeated terminators. These are data packets
 # before the common threshold clock is installed.
-import sparse_tag
+from research.general.sparse_tag import sparse_tag
 
 samples = [*words(6)]
 for line in ("U", "D", "E", "EU", "DE", "UDE", "DEEDUE", "DUUEU", "DUDDEUDDU"):
@@ -853,8 +853,8 @@ for w, row in zip(samples, lean.stdout.splitlines(), strict=True):
         raise AssertionError(f"sparse packet order on {w!r}")
 print(f"Lean and Python agree on {len(samples)} sparse cyclic tag packet layouts")
 
-import sparse_tag_frames as sparse_frames
-import sparse_tag_shared as shared
+from research.general.sparse_tag_frames import sparse_tag_frames as sparse_frames
+from research.general.sparse_tag_shared import sparse_tag_shared as shared
 
 proof = r"""
 import Rule30.SparseTagConstruction

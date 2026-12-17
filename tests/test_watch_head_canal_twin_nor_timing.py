@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_twin_nor_timing import layout, program, replay, seed
+from research.watch_head_canal.twin_nor_timing.watch_head_canal_twin_nor_timing import layout, program, replay, seed
 
 
 class TwinNorTimingTests(unittest.TestCase):

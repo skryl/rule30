@@ -2,8 +2,8 @@ from itertools import accumulate
 import random
 import unittest
 
-from double_relay_bobbin_track_latch_layout import clock
-from double_relay_bobbin_track_latch_order import comparisons, gaps, listen, reports
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch_layout import clock
+from research.double_relay_bobbin_track.latch_order.double_relay_bobbin_track_latch_order import comparisons, gaps, listen, reports
 
 
 class OrderTest(unittest.TestCase):

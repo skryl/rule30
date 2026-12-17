@@ -2,7 +2,7 @@ import itertools
 import os
 import unittest
 
-import tag_relay_apex_pin_retry as r
+from research.tag_relay_apex.pin_retry import tag_relay_apex_pin_retry as r
 
 
 class RetryTests(unittest.TestCase):

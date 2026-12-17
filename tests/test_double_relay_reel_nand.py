@@ -3,9 +3,9 @@ from itertools import product
 from random import Random
 import unittest
 
-from double_relay_reel_nand import (MERGE, RESTORE, WEST, code, pair, prepare, read,
+from research.double_relay.reel_nand.double_relay_reel_nand import (MERGE, RESTORE, WEST, code, pair, prepare, read,
                                    replay, start, update, west)
-from relay import evolve
+from research.general.packets.relay import evolve
 
 WORDS = ("00", "01", "10", "11")
 

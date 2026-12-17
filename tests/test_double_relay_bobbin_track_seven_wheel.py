@@ -1,13 +1,13 @@
 import os
 import unittest
 
-from double_relay_bobbin_track_latch_duo import highs
-from double_relay_bobbin_track_latch_span import highs as triples
-from double_relay_bobbin_track_seven_wheel import (
+from research.double_relay_bobbin_track.latch_duo.double_relay_bobbin_track_latch_duo import highs
+from research.double_relay_bobbin_track.latch_span.double_relay_bobbin_track_latch_span import highs as triples
+from research.double_relay_bobbin_track.seven_wheel.double_relay_bobbin_track_seven_wheel import (
     BYPASS, HOP, LABELS, MARK, OPEN, PAIR, ROUND, SLOT, TRIPLE, WIDTHS,
     advance, listen, replay, table, tag, transmit,
 )
-from tag_relay_apex_return import turn
+from research.tag_relay_apex.overview.tag_relay_apex_return import turn
 
 
 class WheelTests(unittest.TestCase):

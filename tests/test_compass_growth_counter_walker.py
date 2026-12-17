@@ -1,7 +1,7 @@
 import unittest
 
-from compass_growth_counter_stored import Deferred, Probe, State, encode, run, tick
-from compass_growth_counter_walker import (
+from research.compass_growth.counter_stored.compass_growth_counter_stored import Deferred, Probe, State, encode, run, tick
+from research.compass_growth.counter_walker.compass_growth_counter_walker import (
     BOOT, DUE, Mark, advance, check, evolve, inverse, past, position, turn,
 )
 

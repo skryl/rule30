@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from track_chime_fuse import CHANGED, OFF, ON, PAYLOAD, core, digits, install, replay, scale, terminal
+from research.track_chime.fuse.track_chime_fuse import CHANGED, OFF, ON, PAYLOAD, core, digits, install, replay, scale, terminal
 
 
 class FuseTests(unittest.TestCase):

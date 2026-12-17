@@ -1,12 +1,12 @@
 """Generated FIFO digits, retained through older reads on a shared station."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_port import PERIOD, WRITE
-from double_relay_port_fresh import (LABELS, _reference, crossings, cycle, install, pins,
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.port.double_relay_port import PERIOD, WRITE
+from research.double_relay.port_fresh.double_relay_port_fresh import (LABELS, _reference, crossings, cycle, install, pins,
                                      point, pulses, replay, rotate, source, start)
-from orbits import EXE
-from rule30 import words
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
 
 
 class Local(unittest.TestCase):

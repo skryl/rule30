@@ -2,10 +2,10 @@ import re
 import unittest
 from pathlib import Path
 
-from branch import INVERSE_EXE
-from forward_loom_bobbin_fifo import pop, scan
-from tag_relay_apex_bobbin import certificate, controls
-from tag_relay_apex_bobbin_write import DOMAIN, LABEL, MESSAGES, SEEDS, parse, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import pop, scan
+from research.tag_relay_apex.bobbin.tag_relay_apex_bobbin import certificate, controls
+from research.tag_relay_apex.bobbin_write.tag_relay_apex_bobbin_write import DOMAIN, LABEL, MESSAGES, SEEDS, parse, replay
 
 
 class BobbinWrite(unittest.TestCase):

@@ -1,11 +1,11 @@
 import unittest
 
-from flare_first import bit
-from flare_tidepool import WEST
-from orbits import sample
-from queue_veto_both import BITS, DATE, DIST, DUE, PHASES, PORT, READS
-from queue_veto_both import payload, source, stationary, train
-from rule30 import Row
+from research.flare.first.flare_first import bit
+from research.flare.tidepool.flare_tidepool import WEST
+from research.general.orbits.orbits import sample
+from research.queue_veto.both.queue_veto_both import BITS, DATE, DIST, DUE, PHASES, PORT, READS
+from research.queue_veto.both.queue_veto_both import payload, source, stationary, train
+from research.general.rule30.rule30 import Row
 
 
 class GeneratedPair(unittest.TestCase):

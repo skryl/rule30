@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_scale import install, replay
+from research.forward_loom.scale.forward_loom_scale import install, replay
 
 
 class ScaleTest(unittest.TestCase):

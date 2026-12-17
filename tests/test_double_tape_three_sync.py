@@ -3,8 +3,8 @@
 import itertools
 import unittest
 
-from double_tape_three import NEXT
-from double_tape_three_sync import CYCLE, detector, hits, opcode, patch
+from research.double_tape.three.double_tape_three import NEXT
+from research.double_tape.three_sync.double_tape_three_sync import CYCLE, detector, hits, opcode, patch
 
 
 class Synchronized(unittest.TestCase):

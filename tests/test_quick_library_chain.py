@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import quick_library_chain as chain
-from rule30 import words
+from research.quick_library.chain import quick_library_chain as chain
+from research.general.rule30.rule30 import words
 
 
 class Chain(unittest.TestCase):

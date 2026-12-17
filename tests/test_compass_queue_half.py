@@ -1,7 +1,7 @@
 from itertools import islice
 from unittest import TestCase
 
-from compass_queue_half import (
+from research.compass_queue.half.compass_queue_half import (
     Spot, arithmetic, check, depth, dial, physical, race, replay, source,
 )
 

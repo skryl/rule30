@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, sample
-from watch_head_canal_priority import INPUTS, PROGRAM, install, replay, request
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head_canal.priority.watch_head_canal_priority import INPUTS, PROGRAM, install, replay, request
 
 
 class Priority(TestCase):

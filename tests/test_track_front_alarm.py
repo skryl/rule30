@@ -1,8 +1,8 @@
 from pathlib import Path
 import unittest
 
-from track_front import potentials, transitions
-from track_front_alarm import ranks, word, pulse
+from research.track.front.track_front import potentials, transitions
+from research.track.front_alarm.track_front_alarm import ranks, word, pulse
 
 
 class FrontAlarm(unittest.TestCase):

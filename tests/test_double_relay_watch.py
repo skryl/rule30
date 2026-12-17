@@ -1,7 +1,7 @@
 import unittest
 
-from double_relay_watch import Layout, State, count, encode, parse, period, read, replay
-from orbits import sample
+from research.double_relay.watch.double_relay_watch import Layout, State, count, encode, parse, period, read, replay
+from research.general.orbits.orbits import sample
 
 
 class WatchTests(unittest.TestCase):

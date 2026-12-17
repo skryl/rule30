@@ -1,10 +1,10 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_sound_rivet_tally import (
+from research.compass_bell_seven_sound.rivet_tally.compass_bell_aperture_seven_sound_rivet_tally import (
     board, date, display, replay, source_tapes, stages, station,
 )
-from watch_head_canal import PACKET
+from research.watch_head_canal.overview.watch_head_canal import PACKET
 
 INPUTS = ("00", "01", "10", "11")
 

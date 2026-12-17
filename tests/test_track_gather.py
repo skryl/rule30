@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import track_gather as gather
+from research.track.gather import track_gather as gather
 
 
 class GatherTests(unittest.TestCase):

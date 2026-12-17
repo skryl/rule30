@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from double_tape_pent import install, tape
-from double_tape_pent_radix_clock import PERIOD, PHASE, WRITE, instruction, program, replay
+from research.double_tape_pent.overview.double_tape_pent import install, tape
+from research.double_tape_pent.radix_clock.double_tape_pent_radix_clock import PERIOD, PHASE, WRITE, instruction, program, replay
 
 
 def states(rules, word, n):

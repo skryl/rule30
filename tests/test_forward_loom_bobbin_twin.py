@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from forward_loom_bobbin_twin import B, P, X, Y, Z, cursor, delayed, replay, seed
+from research.forward_loom_bobbin.twin.forward_loom_bobbin_twin import B, P, X, Y, Z, cursor, delayed, replay, seed
 
 
 def words(k):

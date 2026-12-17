@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from hidden_tile_balance import BLOCKS, PIN
-from rule30 import words
-from sparse_tag import source
-from sparse_tag_direct import copied, encode, replay, tape
+from research.hidden_tile.balance.hidden_tile_balance import BLOCKS, PIN
+from research.general.rule30.rule30 import words
+from research.general.sparse_tag.sparse_tag import source
+from research.general.sparse_tag.sparse_tag_direct import copied, encode, replay, tape
 
 
 class SparseDirect(TestCase):

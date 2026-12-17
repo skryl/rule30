@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from copper_guard_compact import ENDS, geometry, scan, verify
+from research.copper_guard.compact.copper_guard_compact import ENDS, geometry, scan, verify
 
 
 class TestGuardCompact(TestCase):

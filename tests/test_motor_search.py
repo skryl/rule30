@@ -2,8 +2,8 @@ from itertools import product
 from random import Random
 import unittest
 
-import motor_loop
-import motor_search as search
+from research.motor.loop import motor_loop
+from research.motor.search import motor_search as search
 
 
 ROWS = tuple(product(range(4), repeat=3))

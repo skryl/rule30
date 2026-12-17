@@ -1,7 +1,7 @@
 """Replay the entire 48-cell circuit from the Lean constants."""
 
 from unittest import TestCase
-from programmable import PROGRAMS, advance, expected, word
+from research.general.programmable.programmable import PROGRAMS, advance, expected, word
 
 
 class ProgramTests(TestCase):

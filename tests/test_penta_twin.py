@@ -1,7 +1,7 @@
 import unittest
 
-import penta_twin as twin
-from penta_counter import TRANSFER
+from research.penta.twin import penta_twin as twin
+from research.penta.counter.penta_counter import TRANSFER
 
 
 def literal_cycle(p, w):

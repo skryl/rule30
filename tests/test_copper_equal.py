@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from copper_equal import replay, source
-from copper_loop import placement
+from research.copper.equal.copper_equal import replay, source
+from research.copper.loop.copper_loop import placement
 
 
 class TestCopperEqual(TestCase):

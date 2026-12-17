@@ -1,7 +1,7 @@
 import unittest
 
-from queue_dial_swing import replay
-from rule30 import Program
+from research.queue_dial.swing.queue_dial_swing import replay
+from research.general.rule30.rule30 import Program
 
 
 class Swing(unittest.TestCase):

@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-import double_live_mux as mux
-from double_live_grid import Instruction, State
-from double_live_triple import example
-from orbits import sample
+from research.double.live_mux import double_live_mux as mux
+from research.double.live_grid.double_live_grid import Instruction, State
+from research.double.live_triple.double_live_triple import example
+from research.general.orbits.orbits import sample
 
 
 class MuxTest(TestCase):

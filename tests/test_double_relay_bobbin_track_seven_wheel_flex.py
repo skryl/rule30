@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from double_relay_bobbin_track_seven_wheel_flex import (
+from research.double_relay_bobbin_track.seven_wheel_flex.double_relay_bobbin_track_seven_wheel_flex import (
     confirm, example, packets, protects, starts,
 )
 

@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from penta_print import PACKETS, block, decode, job, program, replay, requests
-from recurrent import _evolve
-from two_feedback_five import SLOTS
+from research.penta.print.penta_print import PACKETS, block, decode, job, program, replay, requests
+from research.general.recurrent.recurrent import _evolve
+from research.two_feedback.five.two_feedback_five import SLOTS
 
 
 def calculate(payload, s, tape):

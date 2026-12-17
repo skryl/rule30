@@ -1,10 +1,10 @@
 """One-column reports, terminal quiet, and a uniform lower-bound witness."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_pent_beat import FIRST, SECOND, SITE, alarms, column, control, starts
-from double_tape_pent_tempo import literals
-from orbits import EXE, sample
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.beat.double_tape_pent_beat import FIRST, SECOND, SITE, alarms, column, control, starts
+from research.double_tape_pent.tempo.double_tape_pent_tempo import literals
+from research.general.orbits.orbits import EXE, sample
 
 
 def windows(data, k):

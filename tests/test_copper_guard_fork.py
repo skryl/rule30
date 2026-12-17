@@ -1,10 +1,10 @@
 from unittest import TestCase
 
-from copper_guard_fork import (
+from research.copper_guard.fork.copper_guard_fork import (
     check, encode, exhaustive, program, records, request, retained, span, stride,
 )
-from copper_twice import age
-from rule30 import Program
+from research.copper.twice.copper_twice import age
+from research.general.rule30.rule30 import Program
 
 
 class TestGuardFork(TestCase):

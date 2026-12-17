@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_offset import (
+from research.watch_head_canal.offset.watch_head_canal_offset import (
     PERIOD, advance, check, controls, decode, entry, plan, put, raw, reduced,
 )
-from watch_head_canal_square import source
+from research.watch_head_canal.square.watch_head_canal_square import source
 
 
 def fold(word, table, state):

@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_capsule import (
+from research.forward_loom.capsule.forward_loom_capsule import (
     BAND, Result, SEED, check_gate, contact_age, evolve, install, probes, replay, source,
 )
 

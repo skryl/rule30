@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_grid import Instruction as I, State
-from two_reach_pool import catalog
-from two_reach_stream import limit, prefix, replay, schedule, watch
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.two_reach.pool.two_reach_pool import catalog
+from research.two_reach.stream.two_reach_stream import limit, prefix, replay, schedule, watch
 
 COUNTDOWN = I("decX", 0, 1), I("halt")
 

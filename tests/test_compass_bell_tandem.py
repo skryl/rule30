@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from compass_bell_tandem import Depth, Pair, replay, schedule
+from research.compass_bell.tandem.compass_bell_tandem import Depth, Pair, replay, schedule
 
 
 class TestCompassBellTandem(TestCase):

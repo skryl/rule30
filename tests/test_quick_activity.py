@@ -1,6 +1,6 @@
 import unittest
 
-import quick_activity as active
+from research.quick.activity import quick_activity as active
 
 
 class Activity(unittest.TestCase):

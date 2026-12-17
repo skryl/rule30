@@ -1,18 +1,19 @@
 """Regenerate the proof inputs and replay ordinary forward ticks."""
+from research import REPO_ROOT
 from dataclasses import astuple
 from itertools import product
 from pathlib import Path
 import re
 import unittest
 
-import forward_broadcast as m
-from forward_reach import toggle
-from orbits import EXE
-from ring_scan import bits, direct
+from research.forward.broadcast import forward_broadcast as m
+from research.forward.reach.forward_reach import toggle
+from research.general.orbits.orbits import EXE
+from research.general.ring_scan.ring_scan import bits, direct
 
 
 def proof(name):
-    return (Path(m.__file__).parent / "Rule30" / f"ForwardBroadcast{name}.lean").read_text(encoding="utf8")
+    return (REPO_ROOT / "Rule30" / f"ForwardBroadcast{name}.lean").read_text(encoding="utf8")
 
 
 class ForwardBroadcast(unittest.TestCase):

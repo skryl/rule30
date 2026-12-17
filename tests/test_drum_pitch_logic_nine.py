@@ -2,11 +2,11 @@ import unittest
 from collections import deque
 from itertools import product
 
-from drum_pitch_logic_nine import MODES, TICKS, Card, Nine, assisted, from_row, payload, ray, replay, service
-from orbits import EXE, sample
-from rule30 import Row
-from penta_counter import TRANSFER, encode
-from penta_triad import base, visit
+from research.drum.pitch_logic_nine.drum_pitch_logic_nine import MODES, TICKS, Card, Nine, assisted, from_row, payload, ray, replay, service
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
+from research.penta.counter.penta_counter import TRANSFER, encode
+from research.penta.triad.penta_triad import base, visit
 
 
 class NineTests(unittest.TestCase):

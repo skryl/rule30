@@ -1,6 +1,6 @@
 import unittest
 
-from penta_post_bell import check, payloads
+from research.penta.post_bell.penta_post_bell import check, payloads
 
 
 class PostBell(unittest.TestCase):

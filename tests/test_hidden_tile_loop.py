@@ -1,7 +1,7 @@
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_loop import install, replay
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.loop.hidden_tile_loop import install, replay
 
 
 class LoopTest(unittest.TestCase):

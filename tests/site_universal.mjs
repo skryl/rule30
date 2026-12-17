@@ -6,7 +6,7 @@ const examples=Object.values(programs).map(([,a,b,program])=>execute(program,a,b
 examples.push(execute("INC A 3\nDEC B 4 5\nINC B 0\nDEC A 1 2\nSTOP","0","1"));
 examples.push(execute("INC B 99999",0,0),execute("STOP",0,0));
 const py=`import sys,json
-import compass_abacus as cm
+from research.compass.abacus import compass_abacus as cm
 tables=[]
 for code in json.load(sys.stdin):
     tables.append(cm.compile_table([tuple(op) for op in code]).rules)

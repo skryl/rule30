@@ -4,8 +4,8 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from track_chime_point import ROOT, compile_phase, execute, replay
-from track_chime_twins import classify
+from research.track_chime.point.track_chime_point import ROOT, compile_phase, execute, replay
+from research.track_chime.twins.track_chime_twins import classify
 
 
 class ControllerTest(unittest.TestCase):

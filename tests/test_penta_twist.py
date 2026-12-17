@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase, main, skipUnless
 
-from hidden_tile_balance import PIN
-from orbits import EXE
-from penta_twist import (TABLE, INITIAL, X_MASK, Y_MASK, append_probes, control, follow,
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.orbits.orbits import EXE
+from research.penta.twist.penta_twist import (TABLE, INITIAL, X_MASK, Y_MASK, append_probes, control, follow,
                          layout, prefix, replay, stamp, verify)
-from rule30 import Row, words
+from research.general.rule30.rule30 import Row, words
 
 ASSIGNMENTS = tuple(product((0, 1), repeat=2))
 
@@ -36,7 +36,7 @@ class TwistSource(TestCase):
             layout(1, 0, "", "bad")
 
     def test_only_one_change(self):
-        from hidden_tile import WORDS
+        from research.hidden_tile.overview.hidden_tile import WORDS
         rings = {}
         for x, y in ASSIGNMENTS:
             p = layout(x, y, "", "")

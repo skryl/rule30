@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_grid import Instruction as I, State
-import two_barrington as barrington
-import two_feedback_five as five
-import two_reach_local as local
-import two_reach_unique as u
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.two.barrington import two_barrington as barrington
+from research.two_feedback.five import two_feedback_five as five
+from research.two_reach.overview import two_reach_local as local
+from research.two_reach.overview import two_reach_unique as u
 
 
 class UniqueReachTest(TestCase):

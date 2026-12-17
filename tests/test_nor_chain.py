@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from nor_chain import replay
+from research.general.nor_chain.nor_chain import replay
 
 
 class ChainTests(unittest.TestCase):

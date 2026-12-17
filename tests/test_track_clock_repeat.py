@@ -1,11 +1,11 @@
 import unittest
 
-from compass_queue import body, header
-from compass_tally import Board
-from rule30 import Program
-from track_clock import detect, schedule
-from track_clock_repeat import latch, listen, pulses
-from track_signal import encode
+from research.compass_queue.overview.compass_queue import body, header
+from research.compass.tally.compass_tally import Board
+from research.general.rule30.rule30 import Program
+from research.track.clock.track_clock import detect, schedule
+from research.track.clock_repeat.track_clock_repeat import latch, listen, pulses
+from research.track.signal.track_signal import encode
 
 
 class Recurring(unittest.TestCase):

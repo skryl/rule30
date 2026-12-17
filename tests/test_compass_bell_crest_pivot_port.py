@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-import compass_bell_crest_pivot_port as p
-from hidden_tile_balance import PIN
-from orbits import EXE, sample
+from research.compass_bell.crest_pivot_port import compass_bell_crest_pivot_port as p
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.orbits.orbits import EXE, sample
 
 
 class PortTest(unittest.TestCase):

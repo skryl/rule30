@@ -1,8 +1,8 @@
 import unittest
 
-from orbits import sample
-from queue_dial import install
-from queue_dial_relay import PACKET, check, cold, hot
+from research.general.orbits.orbits import sample
+from research.queue_dial.overview.queue_dial import install
+from research.queue_dial.relay.queue_dial_relay import PACKET, check, cold, hot
 
 
 class DialRelayTest(unittest.TestCase):

@@ -1,8 +1,8 @@
 """Finite cone and whole-receiver checks for the Ferry construction."""
 import unittest
 
-from watch_head_canal_ferry import check_cell, replay
-from watch_head_canal_dual import walk
+from research.watch_head_canal.ferry.watch_head_canal_ferry import check_cell, replay
+from research.watch_head_canal.dual.watch_head_canal_dual import walk
 
 
 class FerryTests(unittest.TestCase):

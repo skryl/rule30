@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_sound_census import (
+from research.compass_bell_seven_sound.census.compass_bell_aperture_seven_sound_census import (
     audit, check, circuit, controls, install, power, raw, replay,
 )
 

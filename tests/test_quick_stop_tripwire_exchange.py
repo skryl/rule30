@@ -1,6 +1,6 @@
 import unittest
 
-from quick_stop_tripwire_exchange import Observation, observe
+from research.quick_stop.tripwire_exchange.quick_stop_tripwire_exchange import Observation, observe
 
 
 class TripwireExchangeTests(unittest.TestCase):

@@ -1,12 +1,12 @@
 """Both generated child flags are live on the first and later passes."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_reel_station_joint import (
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.reel_station_joint.double_relay_reel_station_joint import (
     PACKETS, PERIOD, STRIP, changes, date, replay,
 )
-from orbits import EXE
-from relay import evolve
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
 
 
 class Local(unittest.TestCase):

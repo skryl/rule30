@@ -1,9 +1,9 @@
 import unittest
 
-from double_relay_bobbin_track_post_flash_bank import (
+from research.double_relay_bobbin_track.post_flash_bank.double_relay_bobbin_track_post_flash_bank import (
     changes, deadline, early, east, exponent, load, replay,
 )
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class TestBank(unittest.TestCase):

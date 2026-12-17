@@ -1,7 +1,7 @@
 import unittest
 
-from compass_growth_counter_race_pair_tag import encode, first_suffix, tape
-from compass_growth_counter_race_pair_tag_guard import detect, observe, replay
+from research.compass_growth.counter_race_pair_tag.compass_growth_counter_race_pair_tag import encode, first_suffix, tape
+from research.compass_growth.counter_race_pair_tag_guard.compass_growth_counter_race_pair_tag_guard import detect, observe, replay
 
 
 class TestPairTagGuard(unittest.TestCase):

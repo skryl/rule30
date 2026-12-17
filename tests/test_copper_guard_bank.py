@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from copper_guard_bank import (
+from research.copper_guard.bank.copper_guard_bank import (
     exhaustive, inverse, native_input, period, program, replay, request,
     source, suffix, traces, unpack,
 )

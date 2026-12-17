@@ -1,7 +1,7 @@
 import unittest
 
-from watch_program import plan
-from watch_quarter import ADDRESSES, MASK, WORDS, commands, load, replay, value
+from research.watch.program.watch_program import plan
+from research.watch.quarter.watch_quarter import ADDRESSES, MASK, WORDS, commands, load, replay, value
 
 
 class TestQuarter(unittest.TestCase):

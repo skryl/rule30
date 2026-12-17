@@ -1,6 +1,6 @@
 import unittest
 
-import track_duet as duet
+from research.track.duet import track_duet as duet
 
 
 class Duet(unittest.TestCase):

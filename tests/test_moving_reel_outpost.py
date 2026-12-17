@@ -1,11 +1,11 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from moving_reel import rule
-from moving_reel_outpost import HOP, arm, board, replay
-from moving_reel_station import PERIOD
-from orbits import EXE
-from recurrent import _evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.moving_reel.overview.moving_reel import rule
+from research.moving_reel.outpost.moving_reel_outpost import HOP, arm, board, replay
+from research.moving_reel.station.moving_reel_station import PERIOD
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
 
 
 class MovingReelOutpost(TestCase):

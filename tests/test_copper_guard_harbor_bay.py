@@ -1,8 +1,8 @@
 import unittest
 
-from copper_guard_harbor_bay import LEFT, MENU, STREAM, command, initial, observe, register, sealed
-from orbits import sample
-from rule30 import Row
+from research.copper_guard.harbor_bay.copper_guard_harbor_bay import LEFT, MENU, STREAM, command, initial, observe, register, sealed
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class HarborBayTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from forward_loom_braid_echo import replay, seed
+from research.forward_loom_braid.echo.forward_loom_braid_echo import replay, seed
 
 
 class TestBraidEcho(unittest.TestCase):

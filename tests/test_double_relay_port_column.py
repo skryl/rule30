@@ -3,11 +3,11 @@ import re
 import unittest
 from pathlib import Path
 
-from branch import INVERSE_EXE
-from double_relay_port import ACTION, PERIOD, SETUP, SOURCE, STATES, WORDS, install
-from double_relay_port_column import different, observe, trial
-from double_tape_pent_column import certificate, changes
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.port.double_relay_port import ACTION, PERIOD, SETUP, SOURCE, STATES, WORDS, install
+from research.double_relay.port_column.double_relay_port_column import different, observe, trial
+from research.double_tape_pent.column.double_tape_pent_column import certificate, changes
+from research.general.orbits.orbits import EXE
 
 
 class CheckedCommands(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_duet import compile_table, encode, evaluate, natural, replay
+from research.compass_bell.seven_duet.compass_bell_aperture_seven_duet import compile_table, encode, evaluate, natural, replay
 
 
 class OperativePair(unittest.TestCase):

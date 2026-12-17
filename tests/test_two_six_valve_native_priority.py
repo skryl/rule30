@@ -1,11 +1,11 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State
-from two_six_log import LimitError
-from two_six_valve_loader import compile_row
-from two_six_valve_native import PROGRAM, boot
-from two_six_valve_native_priority import Flags, header, observe, sweep
+from research.two_ray.overview.two_ray import State
+from research.two_six.log.two_six_log import LimitError
+from research.two_six.valve_loader.two_six_valve_loader import compile_row
+from research.two_six.valve_native.two_six_valve_native import PROGRAM, boot
+from research.two_six.valve_native_priority.two_six_valve_native_priority import Flags, header, observe, sweep
 
 
 class SixValveNativePriorityTest(TestCase):
@@ -13,7 +13,7 @@ class SixValveNativePriorityTest(TestCase):
         for x, y in [(0, 0), (1, 0), (0, 1), (1, 1), (2, 0)]:
             row = compile_row(PROGRAM, State(0, x, y))
             _, unit = boot(row, 22)
-            with patch("two_six_valve_learn.command", side_effect=AssertionError):
+            with patch("research.two_six.valve_learn.two_six_valve_learn.command", side_effect=AssertionError):
                 z = unit.port.row
                 flags = observe(z)
                 self.assertEqual(flags, Flags(y > 0, x+y == 0, x > 0 and y == 0))

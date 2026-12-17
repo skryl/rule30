@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from two_banks import COMPACT, DIRECT, State, check, run
+from research.two.banks.two_banks import COMPACT, DIRECT, State, check, run
 
 
 class TwoBanks(unittest.TestCase):

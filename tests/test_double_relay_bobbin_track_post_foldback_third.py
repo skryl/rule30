@@ -3,8 +3,8 @@ from collections import Counter
 from itertools import product
 from pathlib import Path
 
-from double_relay_bobbin_track_post_foldback import Tail
-from double_relay_bobbin_track_post_foldback_third import (
+from research.double_relay_bobbin_track.post_foldback.double_relay_bobbin_track_post_foldback import Tail
+from research.double_relay_bobbin_track.post_foldback_third.double_relay_bobbin_track_post_foldback_third import (
     components, graph, history, labels, limit, verify,
 )
 

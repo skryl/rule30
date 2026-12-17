@@ -1,12 +1,12 @@
 """Immediate real readings, internal scans and qualified Bell columns."""
 import unittest
 
-from compass_bell import Target, encode_program, gain
-from compass_bell_duet import cadence, extra, scale
-from compass_bell_trio import decode
-import forward_bell as fb
-from orbits import EXE
-from rule30 import Program, words
+from research.compass_bell.overview.compass_bell import Target, encode_program, gain
+from research.compass_bell.duet.compass_bell_duet import cadence, extra, scale
+from research.compass_bell.trio.compass_bell_trio import decode
+from research.forward.bell import forward_bell as fb
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program, words
 
 
 EXAMPLE = Target(Program(("1", "", "", "")), 1)

@@ -2,9 +2,9 @@
 
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_birch import PERIOD, install, replay
-from orbits import EXE
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.birch.hidden_tile_birch import PERIOD, install, replay
+from research.general.orbits.orbits import EXE
 
 
 class Birch(unittest.TestCase):

@@ -4,7 +4,7 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from track_chime_frost import compile_runner, receipt, replay
+from research.track_chime.frost.track_chime_frost import compile_runner, receipt, replay
 
 
 @unittest.skipUnless(shutil.which(os.getenv("CXX", "c++")), "C++ compiler required")

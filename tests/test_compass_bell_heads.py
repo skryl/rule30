@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell import Target
-from compass_bell_duet import EXAMPLE, cadence, extra, scale
-from compass_bell_heads import Diagram, Panel, Reader, colour, hop, move, replay, scan
-from rule30 import Program
+from research.compass_bell.overview.compass_bell import Target
+from research.compass_bell.duet.compass_bell_duet import EXAMPLE, cadence, extra, scale
+from research.compass_bell.heads.compass_bell_heads import Diagram, Panel, Reader, colour, hop, move, replay, scan
+from research.general.rule30.rule30 import Program
 
 
 class TestCompassBellHeads(TestCase):

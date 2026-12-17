@@ -2,10 +2,10 @@ from collections import deque
 from itertools import product
 from unittest import TestCase
 
-from forward_loom_bobbin import TABLE
-from forward_loom_bobbin_cross import FLIP, PACKETS, address, install, query, replay, term
-from forward_loom_bobbin_fifo import scan, send
-from forward_loom_bobbin_switch import install as single
+from research.forward_loom_bobbin.overview.forward_loom_bobbin import TABLE
+from research.forward_loom_bobbin.cross.forward_loom_bobbin_cross import FLIP, PACKETS, address, install, query, replay, term
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import scan, send
+from research.forward_loom_bobbin.switch.forward_loom_bobbin_switch import install as single
 
 PAIRS = ("00", "01", "10", "11")
 

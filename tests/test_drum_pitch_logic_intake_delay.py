@@ -1,8 +1,8 @@
 import unittest
 
-from drum_pitch_logic_intake_delay import DELIVER, LAUNCH, MUX, WAIT, dates, replay
-from drum_pitch_logic_nine import Card
-from orbits import EXE
+from research.drum.pitch_logic_intake_delay.drum_pitch_logic_intake_delay import DELIVER, LAUNCH, MUX, WAIT, dates, replay
+from research.drum.pitch_logic_nine.drum_pitch_logic_nine import Card
+from research.general.orbits.orbits import EXE
 
 
 class DelayTests(unittest.TestCase):

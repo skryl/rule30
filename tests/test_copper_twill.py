@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from copper_twill import TABLE, compact, display
+from research.copper.twill.copper_twill import TABLE, compact, display
 
 
 class TestTwill(TestCase):

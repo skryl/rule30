@@ -1,7 +1,7 @@
 import unittest
 
-from orbits import sample
-from queue_dial import GUARD, RAY, alarm, check, install, source, trace
+from research.general.orbits.orbits import sample
+from research.queue_dial.overview.queue_dial import GUARD, RAY, alarm, check, install, source, trace
 
 
 class DialTest(unittest.TestCase):

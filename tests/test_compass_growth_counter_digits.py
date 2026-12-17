@@ -1,7 +1,7 @@
 import unittest
 
-from compass_growth_counter_digits import geometry, pack, replay, taps
-from orbits import EXE, sample
+from research.compass_growth.counter_digits.compass_growth_counter_digits import geometry, pack, replay, taps
+from research.general.orbits.orbits import EXE, sample
 
 
 class TestDigits(unittest.TestCase):

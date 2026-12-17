@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from orbits import EXE
-from penta_delay import board, replay, span
-from compass_four_signed import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta.delay.penta_delay import board, replay, span
+from research.compass.four_signed.compass_four_signed import INVERSE_EXE
 
 
 class TestPentaDelay(unittest.TestCase):

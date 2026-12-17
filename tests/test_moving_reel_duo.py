@@ -1,7 +1,7 @@
 import unittest
 
-from moving_reel_duo import records, replay, slot, trace
-from orbits import EXE
+from research.moving_reel.duo.moving_reel_duo import records, replay, slot, trace
+from research.general.orbits.orbits import EXE
 
 
 class DuoTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import recurrent_dual as rd
+from research.general.dual_tape import recurrent_dual as rd
 
 
 class TwoVisitTests(unittest.TestCase):

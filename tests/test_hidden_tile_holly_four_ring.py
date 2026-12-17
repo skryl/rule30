@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_four_ring import replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_four_ring.hidden_tile_holly_four_ring import replay
+from research.general.orbits.orbits import EXE
 
 
 class RingTests(unittest.TestCase):

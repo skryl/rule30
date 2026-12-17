@@ -2,15 +2,19 @@
 
 [Reading guide](../README.md#reading-guide) · [Run the simulator](https://rule30.computer/)
 
-Run the commands from the root of the repository.
+Run the commands from the root of the repository. The [research index](../research/README.md)
+groups each study with its scripts. For an older command such as
+`python3 rule30.py 000`, use `python3 -m research rule30 000` instead. The launcher
+also accepts the original filename with its extension. Generated Lean certificates
+and dated checkpoints retain the commands used at the time.
 
 ## Quick start
 
 The reference simulator needs only Python 3.10 or later.
 
 ```sh
-python3 rule30.py 0101 --ones 2 --steps 8
-python3 rule30.py 000
+python3 -m research rule30 0101 --ones 2 --steps 8
+python3 -m research rule30 000
 ```
 
 The first command reads a tape that grows indefinitely. The second detects
@@ -22,7 +26,7 @@ AVX-512, AVX2 or a 64-bit scalar kernel at runtime.
 
 ```sh
 make fast pass_fast
-python3 pass_search.py
+python3 -m research pass_search
 ./fast --rules '11,' --width 6 --period 6 --detector 4 --stride 10 --bound 2 --steps 2 --threads 4
 ```
 

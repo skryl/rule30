@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-import compass_triad as t
-import compass_trim as m
-from rule30 import words
+from research.compass.triad import compass_triad as t
+from research.compass.trim import compass_trim as m
+from research.general.rule30.rule30 import words
 
 
 class TestCompassTrim(TestCase):

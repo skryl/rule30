@@ -1,7 +1,7 @@
 import unittest
 
-from double_relay_watch_beat import decode, first_break
-from double_relay_watch_column import Geometry, install, replay
+from research.double_relay.watch_beat.double_relay_watch_beat import decode, first_break
+from research.double_relay.watch_column.double_relay_watch_column import Geometry, install, replay
 
 
 class BeatTest(unittest.TestCase):

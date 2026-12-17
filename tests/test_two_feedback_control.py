@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from two_feedback_control import (
+from research.two_feedback.control.two_feedback_control import (
     MAPS, PROGRAMS, Rule, certificates, predicate, replay, schedule, seed, synthesize,
 )
 

@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_class import Program, recipe, witnesses
-from compass_trim import first
+from research.compass.study_class.compass_class import Program, recipe, witnesses
+from research.compass.trim.compass_trim import first
 
 
 def table(mark, a, da, db, k, r):

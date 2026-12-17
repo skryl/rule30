@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from coupler_seal import raw, unseal, trace
+from research.coupler.seal.coupler_seal import raw, unseal, trace
 
 
 class SealTests(unittest.TestCase):

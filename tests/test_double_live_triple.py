@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-import double_live_triple as triple
-from double_live_grid import Instruction as I, State
-from orbits import sample
+from research.double.live_triple import double_live_triple as triple
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.general.orbits.orbits import sample
 
 
 class TripleTest(TestCase):

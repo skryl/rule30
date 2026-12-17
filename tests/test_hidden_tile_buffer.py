@@ -1,7 +1,7 @@
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_buffer import addends, replay
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.buffer.hidden_tile_buffer import addends, replay
 
 
 class BufferTest(unittest.TestCase):

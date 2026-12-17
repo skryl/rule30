@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_drain import install, observe
-from orbits import sample
+from research.double.live_drain.double_live_drain import install, observe
+from research.general.orbits.orbits import sample
 
 
 def source(x, y, ticks):

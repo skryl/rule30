@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-import cyclic_scan_bobbin_sync as s
-import cyclic_scan_bobbin_circuit as c
-from cyclic_scan_bobbin_clock import literal
+from research.cyclic.scan_bobbin_sync import cyclic_scan_bobbin_sync as s
+from research.cyclic.scan_bobbin_circuit import cyclic_scan_bobbin_circuit as c
+from research.cyclic.scan_bobbin_clock.cyclic_scan_bobbin_clock import literal
 
 
 class SyncTests(unittest.TestCase):

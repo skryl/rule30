@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_braid_bell110_switch import (
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_braid.bell110_switch.forward_loom_braid_bell110_switch import (
     board, check_strip, compile_map, library, replay, step,
 )
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class Library(unittest.TestCase):

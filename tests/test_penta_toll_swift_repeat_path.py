@@ -1,10 +1,10 @@
 """The same moving one-bit test through startup, clock, flight and reset."""
 import unittest
 
-import orbits
-from branch import INVERSE_EXE
-from penta_toll_swift import install
-from penta_toll_swift_repeat_path import CERT, PERIOD, path, source
+from research.general.orbits import orbits
+from research.general.branches.branch import INVERSE_EXE
+from research.penta_toll_swift.overview.penta_toll_swift import install
+from research.penta_toll_swift.repeat.penta_toll_swift_repeat_path import CERT, PERIOD, path, source
 
 
 @unittest.skipUnless(INVERSE_EXE.is_file(), "build preload_fast for the raw path checks")

@@ -5,8 +5,8 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from track_chime_flights import compile_runner, fly, install, pack
-from track_chime_parity import flags, replay, run
+from research.track_chime.flights.track_chime_flights import compile_runner, fly, install, pack
+from research.track_chime.parity.track_chime_parity import flags, replay, run
 
 
 def source(rules, word, bound):

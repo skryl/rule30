@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE
-from watch_head_canal_lane_growth import build, growth, inputs, replay, second_end, sender
+from research.general.orbits.orbits import EXE
+from research.watch_head_canal.lane_growth.watch_head_canal_lane_growth import build, growth, inputs, replay, second_end, sender
 
 
 class CanalLaneGrowth(TestCase):

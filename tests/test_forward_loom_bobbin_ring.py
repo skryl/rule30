@@ -1,8 +1,8 @@
 from collections import deque
 from unittest import TestCase
 
-from forward_loom_bobbin_gear import PHASES, sweep
-from forward_loom_bobbin_ring import PORT, WIDTH, WRITER, follow, frame, rows, seed
+from research.forward_loom_bobbin.gear.forward_loom_bobbin_gear import PHASES, sweep
+from research.forward_loom_bobbin.ring.forward_loom_bobbin_ring import PORT, WIDTH, WRITER, follow, frame, rows, seed
 
 
 def diff(x, y):

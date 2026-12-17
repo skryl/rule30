@@ -1,10 +1,10 @@
 import unittest
 
-import compass_queue_flare_beacon as beacon
-from compass_queue_flare import bit
-from orbits import sample
-from quad_branch import PRELOAD
-from rule30 import Row
+from research.compass_queue.flare_beacon import compass_queue_flare_beacon as beacon
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.general.orbits.orbits import sample
+from research.quad.branch.quad_branch import PRELOAD
+from research.general.rule30.rule30 import Row
 
 
 class Beacon(unittest.TestCase):

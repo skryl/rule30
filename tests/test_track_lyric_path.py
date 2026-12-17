@@ -1,10 +1,10 @@
 import unittest
 from unittest.mock import patch
 
-from orbits import sample
-from rule30 import Row
-from track_lyric_path import append_address, append_offsets
-from track_lyric_path import UNIT, PIN, address, common, echo, idle, leap, pack, pin, witness
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
+from research.track_lyric.path.track_lyric_path import append_address, append_offsets
+from research.track_lyric.path.track_lyric_path import UNIT, PIN, address, common, echo, idle, leap, pack, pin, witness
 
 
 class RawPath(unittest.TestCase):
@@ -57,7 +57,7 @@ class RawPath(unittest.TestCase):
         self.assertGreaterEqual(593396+168, 12+16*37097)
 
     def test_witness_layout(self):
-        with patch("track_lyric_path.sample", return_value=("test", ["1"])) as probe:
+        with patch("research.track_lyric.path.track_lyric_path.sample", return_value=("test", ["1"])) as probe:
             self.assertEqual(witness("0"*(2*UNIT)), ("test", "1"))
             row, windows, _ = probe.call_args.args
             self.assertEqual(windows, [(593396, 168, 1)])
@@ -68,7 +68,7 @@ class RawPath(unittest.TestCase):
         # At phases 0 and 2 only the second 3-bit slice has a common low.
         samples = (["111", "001", "110"], ["001", "100", "001"],
                    ["101", "010"], ["100", "011"])
-        with patch("track_lyric_path.UNIT", 3), patch("track_lyric_path.sample",
+        with patch("research.track_lyric.path.track_lyric_path.UNIT", 3), patch("research.track_lyric.path.track_lyric_path.sample",
                 side_effect=[("test", r) for r in samples]):
             self.assertEqual(common(["0"*12, "1"*12], widths=(3, 3)), [4, 1, 5])
 
@@ -91,7 +91,7 @@ class RawPath(unittest.TestCase):
             append_address(b"", 0)
 
     def test_append_contexts(self):
-        from penta_toll_east_strike_grid_fifo import PREFIX_TAILS, REFERENCE_LATE
+        from research.penta_toll_east.strike_grid_fifo.penta_toll_east_strike_grid_fifo import PREFIX_TAILS, REFERENCE_LATE
         names = {REFERENCE_LATE: "R", **{PREFIX_TAILS[v]: v for v in "01A"}}
 
         def frame(west, backend, drain, tail, mode, dest):
@@ -99,9 +99,9 @@ class RawPath(unittest.TestCase):
             self.assertEqual((backend, mode), ("test", "high"))
             return names[tail]+west
 
-        with patch("penta_toll_east_strike_grid_fifo._frame", side_effect=frame), \
-                patch("penta_toll_east_strike_grid_fifo.prefix_stock", side_effect=lambda v, _: v), \
-                patch("track_lyric_path.common", side_effect=lambda seq, *a, **kw: list(seq)):
+        with patch("research.penta_toll_east.strike_grid_fifo.penta_toll_east_strike_grid_fifo._frame", side_effect=frame), \
+                patch("research.penta_toll_east.strike_grid_fifo.penta_toll_east_strike_grid_fifo.prefix_stock", side_effect=lambda v, _: v), \
+                patch("research.track_lyric.path.track_lyric_path.common", side_effect=lambda seq, *a, **kw: list(seq)):
             self.assertEqual(append_offsets("test"), "000 100 010 110 0AR 1AR ARR RRR".split())
 
     def test_invalid(self):

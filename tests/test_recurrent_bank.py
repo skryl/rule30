@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from recurrent_bank import compact, compiled, replay, seed
+from research.general.bank.recurrent_bank import compact, compiled, replay, seed
 
 PAIRS = tuple(product((0, 1), repeat=2))
 

@@ -2,9 +2,9 @@
 import unittest
 from itertools import product
 
-from double_tape_station import TEST
-from double_tape_three_sync import CYCLE
-from double_tape_trit import code, guarded, joint, observe, packet, step
+from research.double_tape.station.double_tape_station import TEST
+from research.double_tape.three_sync.double_tape_three_sync import CYCLE
+from research.double_tape.trit.double_tape_trit import code, guarded, joint, observe, packet, step
 
 
 class ConditionalTrit(unittest.TestCase):

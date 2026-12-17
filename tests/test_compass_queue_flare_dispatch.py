@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from compass_queue_flare_dispatch import (
+from research.compass_queue.flare_dispatch.compass_queue_flare_dispatch import (
     PROGRAM, commands, schedule, tape, verify, verify_ray,
 )
-from quick_stop_binary import age
+from research.quick_stop.binary.quick_stop_binary import age
 
 
 class DispatchTests(unittest.TestCase):

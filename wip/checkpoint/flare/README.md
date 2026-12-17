@@ -1,6 +1,6 @@
 # Queue Flare checkpoint
 
-The [verified construction](../../../COMPASS_QUEUE_FLARE.md) uses the
+The [verified construction](../../../research/compass_queue/flare/README.md) uses the
 fixed word 0011 on absolute sites −2 through 1. An armed contact at
 a = 9 + 13n watches site a + 3 on ticks 11j + 10 and 11j + 11. The
 first pair j containing a low gives the first hit at 11(j + 1) + 18 + 26n.

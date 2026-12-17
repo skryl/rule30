@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_sound_rivet_abacus import (
+from research.compass_bell_seven_sound.rivet_abacus.compass_bell_aperture_seven_sound_rivet_abacus import (
     PROGRAM, board, date, first, place, replay, request, sender, source_tapes, spacing,
 )
 

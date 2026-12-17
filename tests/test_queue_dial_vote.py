@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_vote import MASKS, dates, geometry, replay, source, tape
+from research.queue_dial.vote.queue_dial_vote import MASKS, dates, geometry, replay, source, tape
 
 
 class DialVoteTest(unittest.TestCase):

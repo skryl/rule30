@@ -1,8 +1,8 @@
 import unittest
 
-from penta_equal import halts
-from penta_equal_retry import cases
-from penta_equal_trio import LAGS, flips, points, replay, spatial
+from research.penta.equal.penta_equal import halts
+from research.penta.equal_retry.penta_equal_retry import cases
+from research.penta.equal_trio.penta_equal_trio import LAGS, flips, points, replay, spatial
 
 
 class Trio(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_sound_population import bracket, check, controls, raw, toy
+from research.compass_bell_seven_sound.population.compass_bell_aperture_seven_sound_population import bracket, check, controls, raw, toy
 
 
 class Population(unittest.TestCase):

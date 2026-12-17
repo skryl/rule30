@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from flare_forest import allot, source
-from flare_partial import certified, enabled, patch, proxy, replay, robust
-from rule30 import words
+from research.flare.forest.flare_forest import allot, source
+from research.flare.partial.flare_partial import certified, enabled, patch, proxy, replay, robust
+from research.general.rule30.rule30 import words
 
 
 def clean_stop(rules, tape, steps):

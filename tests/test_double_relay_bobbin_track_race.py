@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import double_relay_bobbin_track_race as race
+from research.double_relay_bobbin_track.race import double_relay_bobbin_track_race as race
 
 
 class RaceTests(unittest.TestCase):

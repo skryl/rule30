@@ -1,9 +1,9 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, sample
-from watch_head_canal import WALL
-from watch_head_canal_lane import layout, western
-from watch_head_canal_lane_full import INVERSE, change, install, preview, probe, target, west
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head_canal.overview.watch_head_canal import WALL
+from research.watch_head_canal.lane.watch_head_canal_lane import layout, western
+from research.watch_head_canal.lane_full.watch_head_canal_lane_full import INVERSE, change, install, preview, probe, target, west
 
 
 class LaneInstallation(TestCase):

@@ -1,7 +1,7 @@
 import unittest
 
-from moving_reel_needle import reload, replay, word
-from two_ray import EXAMPLE, State
+from research.moving_reel.needle.moving_reel_needle import reload, replay, word
+from research.two_ray.overview.two_ray import EXAMPLE, State
 
 
 class NeedleTest(unittest.TestCase):

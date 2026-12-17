@@ -1,9 +1,9 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from moving_reel_fixed import PERIOD, SITE, TICK, date
-from moving_reel_switch import replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.moving_reel.fixed.moving_reel_fixed import PERIOD, SITE, TICK, date
+from research.moving_reel.fixed.moving_reel_switch import replay
+from research.general.orbits.orbits import EXE
 
 
 class MovingReelSwitch(TestCase):

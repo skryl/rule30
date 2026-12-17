@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_loop import replay
+from research.compass_bell.seven_loop.compass_bell_aperture_seven_loop import replay
 
 
 class RecurrentComputation(unittest.TestCase):

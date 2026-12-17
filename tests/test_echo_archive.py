@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from echo_archive import replay, seed, window
+from research.general.echo_archive.echo_archive import replay, seed, window
 
 BITS = range(2)
 

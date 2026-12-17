@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from compass_bell_aperture_five_wire import read, schedule, separated, wiring
+from research.compass_bell.five_wire.compass_bell_aperture_five_wire import read, schedule, separated, wiring
 
 
 class TestBellApertureFiveWire(TestCase):

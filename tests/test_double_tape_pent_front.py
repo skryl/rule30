@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from double_tape_pent_front import Cell, Train, of_gaps, replay, table
-from double_tape_remote import patch
+from research.double_tape_pent.front.double_tape_pent_front import Cell, Train, of_gaps, replay, table
+from research.double_tape.remote.double_tape_remote import patch
 
 
 class FrontTest(unittest.TestCase):

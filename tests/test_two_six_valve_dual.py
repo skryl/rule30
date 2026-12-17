@@ -1,12 +1,12 @@
 from itertools import product
 from unittest import TestCase
 
-from two_ray import State
-from two_six import gate, initial, select
-from two_six_log import encode
-from two_six_valve_alu import after
-from two_six_valve_dual import SYMBOL, boot, capture, command, compile_row, trace
-from two_six_valve_loader import receive
+from research.two_ray.overview.two_ray import State
+from research.two_six.overview.two_six import gate, initial, select
+from research.two_six.log.two_six_log import encode
+from research.two_six.valve_alu.two_six_valve_alu import after
+from research.two_six.valve_dual.two_six_valve_dual import SYMBOL, boot, capture, command, compile_row, trace
+from research.two_six.valve_loader.two_six_valve_loader import receive
 
 
 class SixValveDualTest(TestCase):

@@ -2,12 +2,12 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State
-from two_ray_columns import Orbit
-from two_six_log import LimitError, bits
-from two_six_valve_alu import after
-from two_six_valve_loader import compile_row, receive
-from two_six_valve_track import Detector, FLIP, Track, boot, find, header, stream
+from research.two_ray.overview.two_ray import State
+from research.two_ray.overview.two_ray_columns import Orbit
+from research.two_six.log.two_six_log import LimitError, bits
+from research.two_six.valve_alu.two_six_valve_alu import after
+from research.two_six.valve_loader.two_six_valve_loader import compile_row, receive
+from research.two_six.valve_track.two_six_valve_track import Detector, FLIP, Track, boot, find, header, stream
 
 
 class SixValveTrackTest(TestCase):
@@ -73,9 +73,9 @@ class SixValveTrackTest(TestCase):
                                             (("halt",), 32043, 12005675, 1)]:
             row = compile_row((op,), State(0, 0, 0))
             with patch.object(Orbit, "column", side_effect=AssertionError), \
-                    patch("two_six_valve_loader.initial", side_effect=AssertionError), \
-                    patch("two_six_valve_pipe.listen", side_effect=AssertionError), \
-                    patch("two_six_valve_scout.listen", side_effect=AssertionError):
+                    patch("research.two_six.valve_loader.two_six_valve_loader.initial", side_effect=AssertionError), \
+                    patch("research.two_six.valve_pipe.two_six_valve_pipe.listen", side_effect=AssertionError), \
+                    patch("research.two_six.valve_scout.two_six_valve_scout.listen", side_effect=AssertionError):
                 track, u = boot(row, 22)
                 port, (values, alarm) = header(track, u)
             self.assertEqual((u.port.now, port.now), (boot_at, accepted))

@@ -1,9 +1,9 @@
 import unittest
 
-import compass_bell_crest_five as five
-import compass_bell_crest_tempo as t
-from hidden_tile_balance import PIN
-from orbits import EXE
+from research.compass_bell.crest_five import compass_bell_crest_five as five
+from research.compass_bell.crest_tempo import compass_bell_crest_tempo as t
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.orbits.orbits import EXE
 
 
 class TempoTest(unittest.TestCase):

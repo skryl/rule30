@@ -1,10 +1,10 @@
 import unittest
 
-from compass_growth_counter_race_pair_tag import encode as base, tape as plain
-from compass_growth_counter_race_pair_tag_nand import (
+from research.compass_growth.counter_race_pair_tag.compass_growth_counter_race_pair_tag import encode as base, tape as plain
+from research.compass_growth.counter_race_pair_tag_nand.compass_growth_counter_race_pair_tag_nand import (
     PAIRS, PROGRAM, encode, first_suffix, observe, parse, replay, tape, wire,
 )
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class TestPairTagNand(unittest.TestCase):

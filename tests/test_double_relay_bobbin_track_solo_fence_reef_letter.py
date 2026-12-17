@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_solo_fence_reef import STOCK
-from double_relay_bobbin_track_solo_fence_reef_letter import (
+from research.double_relay_bobbin_track.solo_fence_reef.double_relay_bobbin_track_solo_fence_reef import STOCK
+from research.double_relay_bobbin_track.solo_fence_reef_letter.double_relay_bobbin_track_solo_fence_reef_letter import (
     CTS, bank, board, expected, replay, sent, source,
 )
 

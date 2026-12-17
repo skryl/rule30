@@ -1,7 +1,7 @@
 import unittest
 
-from rule30 import Program
-from transit_bell import Target, key, replay
+from research.general.rule30.rule30 import Program
+from research.transit.bell.transit_bell import Target, key, replay
 
 
 class BellObservationTests(unittest.TestCase):

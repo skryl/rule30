@@ -1,9 +1,9 @@
 import unittest
 
-from double_relay_bobbin_track_quiet_anchor_wave import (
+from research.double_relay_bobbin_track.quiet_anchor_wave.double_relay_bobbin_track_quiet_anchor_wave import (
     TWO, board, common, depth, history, replay, seed
 )
-from watch_ray import hop
+from research.watch.ray.watch_ray import hop
 
 
 class WaveTest(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-import compass_queue_flare_late_swap as swap
+from research.compass_queue.flare_late_swap import compass_queue_flare_late_swap as swap
 
 
 class Swap(unittest.TestCase):

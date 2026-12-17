@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_dusk import replay, seed, transform, trial, veil
+from research.queue_dial.dusk.queue_dial_dusk import replay, seed, transform, trial, veil
 
 
 class Dusk(unittest.TestCase):

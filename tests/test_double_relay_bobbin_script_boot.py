@@ -1,8 +1,8 @@
 import unittest
 
-import double_relay_bobbin_script_boot as boot
-from double_relay_bobbin_script_deck import read
-from two_ray import EXAMPLE, State
+from research.double_relay.bobbin_script_boot import double_relay_bobbin_script_boot as boot
+from research.double_relay.bobbin_script_deck.double_relay_bobbin_script_deck import read
+from research.two_ray.overview.two_ray import EXAMPLE, State
 
 
 class BootTests(unittest.TestCase):

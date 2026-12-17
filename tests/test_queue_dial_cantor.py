@@ -1,7 +1,7 @@
 import unittest
 
-from orbits import EXE
-from queue_dial_cantor import headers, replay, schedule
+from research.general.orbits.orbits import EXE
+from research.queue_dial.cantor.queue_dial_cantor import headers, replay, schedule
 
 
 class Cantor(unittest.TestCase):

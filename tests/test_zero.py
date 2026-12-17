@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from relay import packed, evolve
-from weighted import reference
-import zero_test as zero
+from research.general.packets.relay import packed, evolve
+from research.general.weighted.weighted import reference
+from research.general.zero import zero_test as zero
 
 
 class TestZero(unittest.TestCase):

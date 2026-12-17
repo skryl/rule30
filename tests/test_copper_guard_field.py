@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_guard_field import records, replay
+from research.copper_guard.field.copper_guard_field import records, replay
 
 
 class TestGuardField(TestCase):

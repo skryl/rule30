@@ -1,12 +1,12 @@
 import itertools
 import unittest
 
-from compass_growth_counter_stored import (
+from research.compass_growth.counter_stored.compass_growth_counter_stored import (
     Deferred, Probe, State, encode, install, observe, parse, plan, run, size, tag, tick, unpack,
 )
-from compass_growth_counter_table import level
-from orbits import sample
-from rule30 import Row
+from research.compass_growth.counter_table.compass_growth_counter_table import level
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class StoredGrowthTests(unittest.TestCase):

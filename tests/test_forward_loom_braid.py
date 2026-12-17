@@ -1,7 +1,7 @@
 import unittest
 
-from forward_loom_braid import GATES, WORDS, board, replay
-from recurrent import _evolve
+from research.forward_loom_braid.overview.forward_loom_braid import GATES, WORDS, board, replay
+from research.general.recurrent.recurrent import _evolve
 
 
 class TestBraid(unittest.TestCase):

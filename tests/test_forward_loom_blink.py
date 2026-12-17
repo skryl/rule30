@@ -1,9 +1,9 @@
 import unittest
 
-from compass_queue import launch
-from forward_loom_blink import geometry, inlet, sample, signed, unary
-from forward_loom_weave import step
-from rule30 import Program, words
+from research.compass_queue.overview.compass_queue import launch
+from research.forward_loom.blink.forward_loom_blink import geometry, inlet, sample, signed, unary
+from research.forward_loom.weave.forward_loom_weave import step
+from research.general.rule30.rule30 import Program, words
 
 
 class BlinkTest(unittest.TestCase):

@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_grid import Instruction as I, State
-from two_feedback_five import PACKETS
-from two_reach_pool import catalog
-from two_reach_sparse import ROTATE, cell, overhead, patch, prefix, replay, schedule
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.two_feedback.five.two_feedback_five import PACKETS
+from research.two_reach.pool.two_reach_pool import catalog
+from research.two_reach.sparse.two_reach_sparse import ROTATE, cell, overhead, patch, prefix, replay, schedule
 
 COUNTDOWN = I("decX", 0, 1), I("halt")
 

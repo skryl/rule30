@@ -2,7 +2,7 @@ import itertools
 import os
 import unittest
 
-from double_relay_bobbin_track_switchback_fork import (
+from research.double_relay_bobbin_track.switchback_fork.double_relay_bobbin_track_switchback_fork import (
     BLOCK, COST, DISTANCE, DUE, HOLD, INITIAL, LENGTH, SITES, START,
     anchors, check, decode, replay, seed,
 )

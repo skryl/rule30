@@ -1,7 +1,7 @@
 import unittest
 
-from rule30 import Program, words
-from track_quorum_cost import load, moving_pairs, pulse, queue_block
+from research.general.rule30.rule30 import Program, words
+from research.track_quorum.cost.track_quorum_cost import load, moving_pairs, pulse, queue_block
 
 
 class MemoryLowerTests(unittest.TestCase):

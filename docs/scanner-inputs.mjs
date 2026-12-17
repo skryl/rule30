@@ -92,7 +92,7 @@ export const scannerWindow=BigInt("0x"+
   "2b7ff8cab0be5ca24").toString(2).padStart(34242,"0");
 
 // Initial words indexed by the first twelve measured bits, earliest bit first.
-// Regenerate with python3 scanner_search.py --write.
+// Regenerate with python3 -m research scanner_search --write.
 export const scannerInputs=[
   68012,19449,78879,8523,15627,16565,59249,3691,17659,9867,10049,9445,34994,14894,34709,1198,
   63813,7471,35844,3836,29123,10149,33611,4509,75531,19374,20437,32444,3756,16105,2396,4702,

@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_braid_bell110_gate import PINS, packet, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_braid.bell110_gate.forward_loom_braid_bell110_gate import PINS, packet, replay
+from research.general.orbits.orbits import EXE
 
 
 class Input(unittest.TestCase):

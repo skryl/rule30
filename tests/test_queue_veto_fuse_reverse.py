@@ -1,9 +1,9 @@
 import unittest
 from pathlib import Path
 
-from orbits import sample
-from queue_veto_fuse_reverse import bare, encode, panels, scheduled, weights
-from queue_veto_fuseline import first010
+from research.general.orbits.orbits import sample
+from research.queue_veto.fuse_reverse.queue_veto_fuse_reverse import bare, encode, panels, scheduled, weights
+from research.queue_veto.fuseline.queue_veto_fuseline import first010
 
 ROOT = Path(__file__).resolve().parents[1]/"Rule30"
 

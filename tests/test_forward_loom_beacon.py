@@ -1,7 +1,7 @@
 import unittest
 
-from forward_loom_beacon import Result, cut, date, install, observe, samples, site, source, tile
-from rule30 import Program
+from research.forward_loom.beacon.forward_loom_beacon import Result, cut, date, install, observe, samples, site, source, tile
+from research.general.rule30.rule30 import Program
 
 
 class Beacon(unittest.TestCase):

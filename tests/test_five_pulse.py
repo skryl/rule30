@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from five_pulse import (ACT, BACK, BLOCK, FORWARD, WORDS, compile_formula,
+from research.general.five_pulse.five_pulse import (ACT, BACK, BLOCK, FORWARD, WORDS, compile_formula,
                         evaluate, exact_layout, generated, instantiate, replay_gate)
 
 

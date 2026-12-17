@@ -1,7 +1,7 @@
 """Short returns with the independently identified tap positions."""
 from unittest import TestCase
 
-from queue_veto_dual import PINS, check, compile_row
+from research.queue_veto.dual.queue_veto_dual import PINS, check, compile_row
 
 
 class Dual(TestCase):

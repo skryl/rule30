@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from forward_loom_braid_bell110_east import board, check_strip, mux, replay, tape
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_braid.bell110_east.forward_loom_braid_bell110_east import board, check_strip, mux, replay, tape
+from research.general.orbits.orbits import EXE
 
 
 class Selector(unittest.TestCase):

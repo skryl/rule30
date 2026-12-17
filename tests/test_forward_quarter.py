@@ -2,9 +2,9 @@
 from itertools import product
 import unittest
 
-from forward_quarter import Orbit, bit, drive, period, pick, report
-from orbits import EXE
-from ring_scan import bits, direct, push
+from research.forward.quarter.forward_quarter import Orbit, bit, drive, period, pick, report
+from research.general.orbits.orbits import EXE
+from research.general.ring_scan.ring_scan import bits, direct, push
 
 
 class ForwardQuarter(unittest.TestCase):

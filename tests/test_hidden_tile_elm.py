@@ -1,11 +1,11 @@
 """Stationary reads of a generated mark on the Oak cards."""
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_elm import center, date, delay, install, replay, script
-from hidden_tile_oak import LEFT
-from orbits import EXE
-from watch_head_fork import PRELOAD
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.elm.hidden_tile_elm import center, date, delay, install, replay, script
+from research.hidden_tile.oak.hidden_tile_oak import LEFT
+from research.general.orbits.orbits import EXE
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class LayoutTests(unittest.TestCase):

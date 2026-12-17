@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from penta_splice_glint import compare, raw, sense, verify
+from research.penta.splice_glint.penta_splice_glint import compare, raw, sense, verify
 
 
 class SpliceGlintTests(TestCase):

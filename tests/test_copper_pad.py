@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from compass_tally import evolve
-from copper_pad import penultimate, replay, source
+from research.compass.tally.compass_tally import evolve
+from research.copper.pad.copper_pad import penultimate, replay, source
 
 
 class TestCopperPad(TestCase):

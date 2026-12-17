@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_reel_twin import OPENING, TIMES, decode, install, replay
+from research.compass_queue.flare_reel_twin.compass_queue_flare_reel_twin import OPENING, TIMES, decode, install, replay
 
 
 class ReelTwinTests(unittest.TestCase):

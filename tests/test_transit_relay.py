@@ -2,10 +2,10 @@ import re
 import unittest
 from itertools import product
 
-from transit_instruction import ROOT
-from transit_relay import (LIBRARY, TAGS, State, decode, depths, event,
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.relay.transit_relay import (LIBRARY, TAGS, State, decode, depths, event,
                            intervention, replay, verify)
-from transit_sense import advance
+from research.transit.sense.transit_sense import advance
 
 
 class RelayTest(unittest.TestCase):

@@ -1,7 +1,7 @@
 # Archived section searches
 
 The original partial four-bit proof is preserved here. Use the
-[integrated proof and replay](../../COMPASS_FOUR.md) for the completed
+[integrated proof and replay](../../research/compass/four/README.md) for the completed
 compiler, Lean kernel checks of all keys and inputs, and the converse
 bound on raw operations.
 

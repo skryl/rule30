@@ -1,11 +1,11 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State, advance
-from two_ray_columns import Orbit
-from two_six_log import LimitError, bits
-from two_six_valve import Reply
-from two_six_valve_pipe import (Trace, boot, columns, dispatch, header,
+from research.two_ray.overview.two_ray import State, advance
+from research.two_ray.overview.two_ray_columns import Orbit
+from research.two_six.log.two_six_log import LimitError, bits
+from research.two_six.valve.two_six_valve import Reply
+from research.two_six.valve_pipe.two_six_valve_pipe import (Trace, boot, columns, dispatch, header,
                                 listen, matches, snapshot, tick)
 
 

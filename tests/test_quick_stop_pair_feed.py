@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from quick_stop_pair_feed import REPLACEMENTS, SETTLE, corrupt, observe, replay, seed, view
+from research.quick_stop.pair_feed.quick_stop_pair_feed import REPLACEMENTS, SETTLE, corrupt, observe, replay, seed, view
 
 
 class PairFeedTests(unittest.TestCase):

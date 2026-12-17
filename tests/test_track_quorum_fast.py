@@ -1,12 +1,12 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_queue import body, encode
-from orbits import sample
-from rule30 import Program, Row, words
-from track_pair_read import written
-from track_pair_read_serial import mark, panel, proposal
-from track_quorum_fast import block, calibrate, deadline, label, ray, replay, sieve
+from research.compass_queue.overview.compass_queue import body, encode
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Program, Row, words
+from research.track_pair_read.overview.track_pair_read import written
+from research.track_pair_read.overview.track_pair_read_serial import mark, panel, proposal
+from research.track_quorum.fast.track_quorum_fast import block, calibrate, deadline, label, ray, replay, sieve
 
 
 class TestFast(TestCase):

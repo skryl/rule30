@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_atlas import compile_table, reduced, source
-from rule30 import Program, words
+from research.copper.atlas.copper_atlas import compile_table, reduced, source
+from research.general.rule30.rule30 import Program, words
 
 
 class TestCopperAtlas(TestCase):

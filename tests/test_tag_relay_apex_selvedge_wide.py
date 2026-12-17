@@ -1,10 +1,10 @@
 """Additional multiples of 101 spins preserve the exact background phase."""
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_apex_selvedge import panel, spin
-from tag_relay_apex_selvedge_wide import replay, stack, suffix, timing
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.selvedge.tag_relay_apex_selvedge import panel, spin
+from research.tag_relay_apex.selvedge_wide.tag_relay_apex_selvedge_wide import replay, stack, suffix, timing
 
 
 class Geometry(unittest.TestCase):

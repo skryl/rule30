@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from two_ray import State
-from two_six import initial, step
-from two_six_valve_dual import boot, command, trace
-from two_six_valve_loader import receive
-from two_six_valve_square import (
+from research.two_ray.overview.two_ray import State
+from research.two_six.overview.two_six import initial, step
+from research.two_six.valve_dual.two_six_valve_dual import boot, command, trace
+from research.two_six.valve_loader.two_six_valve_loader import receive
+from research.two_six.valve_square.two_six_valve_square import (
     RESPONSES, compile_row, fixture, latch, program, settle, symbols, word,
 )
 

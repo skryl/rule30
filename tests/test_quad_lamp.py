@@ -2,10 +2,10 @@
 
 import unittest
 
-import quad_branch as branch
-import quad_lamp as lamp
-import round_trip
-from orbits import EXE
+from research.quad.branch import quad_branch as branch
+from research.quad.lamp import quad_lamp as lamp
+from research.general.round_trip import round_trip
+from research.general.orbits.orbits import EXE
 
 
 class LampTests(unittest.TestCase):

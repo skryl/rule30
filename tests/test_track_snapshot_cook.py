@@ -3,7 +3,7 @@
 from pathlib import Path
 from unittest import TestCase
 
-from track_snapshot_cook import LAST, SPATIAL, TEMPORAL, movie, survey, table
+from research.track.snapshot_cook.track_snapshot_cook import LAST, SPATIAL, TEMPORAL, movie, survey, table
 
 
 class TestSnapshotCook(TestCase):

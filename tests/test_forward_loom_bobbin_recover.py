@@ -2,9 +2,9 @@ from itertools import product
 from random import Random
 from unittest import TestCase
 
-from forward_loom_bobbin_fifo import send
-from forward_loom_bobbin_neutral import drive
-from forward_loom_bobbin_recover import code, erase, odd_timer, reset, suffix, time
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import send
+from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import drive
+from research.forward_loom_bobbin.recover.forward_loom_bobbin_recover import code, erase, odd_timer, reset, suffix, time
 
 
 class TestRecover(TestCase):

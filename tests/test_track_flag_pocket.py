@@ -1,11 +1,11 @@
 import unittest
 
-from rule30 import Program
-from track_flag_pocket import Pocket, TRIGGERS
-from track_flag_slate import Buffer
-from track_flag_slate_replay import block, replay, square, window
-from track_pair_read_serial import panel
-from track_pair_read_single import Reader as Marker
+from research.general.rule30.rule30 import Program
+from research.track_flag.recall.track_flag_pocket import Pocket, TRIGGERS
+from research.track_flag.slate.track_flag_slate import Buffer
+from research.track_flag.slate.track_flag_slate_replay import block, replay, square, window
+from research.track_pair_read.overview.track_pair_read_serial import panel
+from research.track_pair_read.single.track_pair_read_single import Reader as Marker
 
 
 class PocketTest(unittest.TestCase):

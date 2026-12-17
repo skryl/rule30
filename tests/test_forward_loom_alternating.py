@@ -1,9 +1,9 @@
 """Check every joint tag and both outcomes at equal levels."""
 from unittest import TestCase
 
-from forward_loom_alternating import encode, replay, tape
-from forward_loom_shutter import decode, source
-from forward_loom_toggle import encode as wire
+from research.forward_loom.alternating.forward_loom_alternating import encode, replay, tape
+from research.forward_loom.shutter.forward_loom_shutter import decode, source
+from research.forward_loom.toggle.forward_loom_toggle import encode as wire
 
 
 class TestForwardLoomAlternating(TestCase):

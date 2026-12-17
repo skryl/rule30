@@ -1,6 +1,6 @@
 import unittest
 
-from quick_stop_loopback import WORDS, encode, replay
+from research.quick_stop.loopback.quick_stop_loopback import WORDS, encode, replay
 
 
 class LoopbackTests(unittest.TestCase):

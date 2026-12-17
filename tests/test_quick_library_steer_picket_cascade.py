@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from quick_library_steer_picket_cascade import replay, seed
+from research.quick_library.steer_picket_cascade.quick_library_steer_picket_cascade import replay, seed
 
 
 class Cascade(unittest.TestCase):

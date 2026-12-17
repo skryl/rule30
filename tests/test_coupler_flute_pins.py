@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from coupler_flute_pins import basin, certify, install, key, replay
+from research.coupler.flute_pins.coupler_flute_pins import basin, certify, install, key, replay
 
 
 class PinTests(unittest.TestCase):

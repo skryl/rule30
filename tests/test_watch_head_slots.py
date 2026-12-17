@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-import orbits
-from rule30 import Row
-import watch_head_slots as slots
+from research.general.orbits import orbits
+from research.general.rule30.rule30 import Row
+from research.watch_head.slots import watch_head_slots as slots
 
 
 class Slots(unittest.TestCase):

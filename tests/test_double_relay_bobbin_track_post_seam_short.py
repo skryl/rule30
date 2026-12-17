@@ -1,6 +1,6 @@
 import unittest
 
-from double_relay_bobbin_track_post_seam_short import Flight, replay
+from research.double_relay_bobbin_track.post_seam_short.double_relay_bobbin_track_post_seam_short import Flight, replay
 
 
 class ShortLaunchTests(unittest.TestCase):

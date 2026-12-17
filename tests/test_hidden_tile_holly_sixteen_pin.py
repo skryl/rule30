@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_sixteen_pin import EDIT, LAP, PERIOD, experiment
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_sixteen_pin.hidden_tile_holly_sixteen_pin import EDIT, LAP, PERIOD, experiment
+from research.general.orbits.orbits import EXE
 
 
 class SixteenPinTests(unittest.TestCase):

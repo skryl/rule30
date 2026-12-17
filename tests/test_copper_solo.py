@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_solo import BLOCK, events, pack, reports, update, vertical
-from double_relay_bobbin_track_latch import latch
-from double_relay_bobbin_weave import encode
+from research.copper.solo.copper_solo import BLOCK, events, pack, reports, update, vertical
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import latch
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode
 
 
 class TestSolo(TestCase):

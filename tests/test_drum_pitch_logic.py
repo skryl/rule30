@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from drum_pitch_logic import IDENTITY, NAND, check, commands, install, replay
-from orbits import EXE
+from research.drum.pitch_logic.drum_pitch_logic import IDENTITY, NAND, check, commands, install, replay
+from research.general.orbits.orbits import EXE
 
 
 class PitchLogicTests(unittest.TestCase):

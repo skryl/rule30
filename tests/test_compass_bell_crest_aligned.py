@@ -2,8 +2,8 @@
 import random
 import unittest
 
-import compass_bell_crest_aligned as a
-from rule30 import Program, words
+from research.compass_bell.crest_aligned import compass_bell_crest_aligned as a
+from research.general.rule30.rule30 import Program, words
 
 
 class AlignedTest(unittest.TestCase):

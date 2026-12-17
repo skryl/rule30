@@ -2,9 +2,9 @@ from pathlib import Path
 from re import search
 from unittest import TestCase
 
-from moving_reel_exterior import background, phases, profile, tick, west
-from moving_reel_loop import COMMAND
-from hidden_tile_holly import word
+from research.moving_reel.exterior.moving_reel_exterior import background, phases, profile, tick, west
+from research.moving_reel.loop.moving_reel_loop import COMMAND
+from research.hidden_tile.holly.hidden_tile_holly import word
 
 
 class MovingReelExterior(TestCase):

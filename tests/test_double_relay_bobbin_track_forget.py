@@ -1,7 +1,7 @@
 import unittest
 
-import double_relay_bobbin_track_forget as forget
-from double_relay_bobbin_track_locator import record
+from research.double_relay_bobbin_track.forget import double_relay_bobbin_track_forget as forget
+from research.double_relay_bobbin_track.locator.double_relay_bobbin_track_locator import record
 
 
 class ForgetTests(unittest.TestCase):

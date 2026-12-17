@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from compass_queue_flare_reel import due, install, replay, slot, source, written
+from research.compass_queue.flare_reel.compass_queue_flare_reel import due, install, replay, slot, source, written
 
 
 def vectors(n):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from cyclic_scan_twin import SPIN, board, direct, replay
+from research.cyclic.scan_twin.cyclic_scan_twin import SPIN, board, direct, replay
 
 
 BITS = ("00", "01", "10", "11")

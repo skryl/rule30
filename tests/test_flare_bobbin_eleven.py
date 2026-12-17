@@ -1,8 +1,8 @@
 import unittest
 
-from flare_bobbin_eleven import replay
-from flare_bobbin_two import install
-from forward_loom_bobbin_fifo import load
+from research.flare.bobbin_eleven.flare_bobbin_eleven import replay
+from research.flare.bobbin_two.flare_bobbin_two import install
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import load
 
 
 class BobbinEleven(unittest.TestCase):

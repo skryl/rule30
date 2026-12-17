@@ -2,7 +2,7 @@ import itertools
 import random
 import unittest
 
-from fetch import TICKS, WIDTH, advance, encode, replay
+from research.general.fetch.fetch import TICKS, WIDTH, advance, encode, replay
 
 
 def pairs(n):

@@ -1,7 +1,7 @@
 import unittest
 
-from watch_program import WALL
-from watch_vault import (Cell, cyclic_rail, data, increments, inverse, layout, patch, program,
+from research.watch.program.watch_program import WALL
+from research.watch.vault.watch_vault import (Cell, cyclic_rail, data, increments, inverse, layout, patch, program,
                          rail, replay)
 
 

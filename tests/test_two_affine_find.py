@@ -3,8 +3,8 @@ from dataclasses import replace
 from itertools import product
 import unittest
 
-import two_affine as model
-from two_affine_find import CHOICE, CREDIT, KEEP, emit, find, parse_program
+from research.two.affine import two_affine as model
+from research.two.counter.two_affine_find import CHOICE, CREDIT, KEEP, emit, find, parse_program
 
 
 class AffineFind(unittest.TestCase):

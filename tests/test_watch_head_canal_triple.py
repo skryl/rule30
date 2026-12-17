@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, sample
-from watch_head_canal_triple import (
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head_canal.triple.watch_head_canal_triple import (
     INPUTS, command_window, install, replay, separation, verify_taps,
 )
 

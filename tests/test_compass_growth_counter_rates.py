@@ -1,12 +1,12 @@
 import itertools
 import unittest
 
-from compass_growth_counter_line import apply, encode, trace
-from compass_growth_counter_rates import (
+from research.compass_growth.counter_line.compass_growth_counter_line import apply, encode, trace
+from research.compass_growth.counter_rates.compass_growth_counter_rates import (
     FLIP, HALT, KEEP, MACHINE, PHASES, check_source, label, legs, pack, replay, script, unpack,
 )
-from orbits import EXE
-from two_ray import State, validate
+from research.general.orbits.orbits import EXE
+from research.two_ray.overview.two_ray import State, validate
 
 
 def abstract(ps, b, flip=None):

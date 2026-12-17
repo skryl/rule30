@@ -1,8 +1,8 @@
 import unittest
 
-from drum_pitch_logic import IDENTITY, NAND
-from drum_pitch_logic_east import PAUSE, TRANSFER, install, replay
-from orbits import EXE
+from research.drum.pitch_logic.drum_pitch_logic import IDENTITY, NAND
+from research.drum.pitch_logic_east.drum_pitch_logic_east import PAUSE, TRANSFER, install, replay
+from research.general.orbits.orbits import EXE
 
 
 class PitchEasternInputTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 from itertools import combinations, product
 from unittest import TestCase
 
-from copper_chant import age, relay
-from copper_quartet import calibration, replay, tape
-from track_beacon import distance, walk
+from research.copper.chant.copper_chant import age, relay
+from research.copper.quartet.copper_quartet import calibration, replay, tape
+from research.track.beacon.track_beacon import distance, walk
 
 
 class TestQuartet(TestCase):

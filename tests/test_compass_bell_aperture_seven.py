@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from compass_bell_aperture_seven import encode, instructions, replay
+from research.compass_bell.seven.compass_bell_aperture_seven import encode, instructions, replay
 
 
 class TestBellApertureSeven(TestCase):

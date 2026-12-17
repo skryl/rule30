@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
-from copper_scheduled import prepare, replay
-from orbits import EXE
+from research.copper.scheduled.copper_scheduled import prepare, replay
+from research.general.orbits.orbits import EXE
 
 
 class TestCopperScheduled(TestCase):

@@ -1,8 +1,8 @@
 import unittest
 
-import double_tape as tape
-from double_tape_switch import rolling
-from orbits import sample
+from research.double_tape.overview import double_tape as tape
+from research.double_tape.switch.double_tape_switch import rolling
+from research.general.orbits.orbits import sample
 
 
 class Switch(unittest.TestCase):

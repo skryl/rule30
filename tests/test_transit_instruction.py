@@ -1,6 +1,6 @@
 import unittest
 
-from transit_instruction import (ROOT, WIDTH, apply, coverage, encode, five, instruction,
+from research.transit.instruction.transit_instruction import (ROOT, WIDTH, apply, coverage, encode, five, instruction,
                                  orbit, replay, selectors, shear, wall)
 
 

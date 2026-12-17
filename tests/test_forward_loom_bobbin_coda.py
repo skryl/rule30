@@ -1,11 +1,11 @@
 from random import Random
 from unittest import TestCase
 
-from forward_loom_bobbin_coda import TIME, replay, route, spans
-from forward_loom_bobbin_exit import PATH, Profile, residual
-from forward_loom_bobbin_fifo import send
-from forward_loom_bobbin_neutral import drive
-from forward_loom_bobbin_recover import code
+from research.forward_loom_bobbin.coda.forward_loom_bobbin_coda import TIME, replay, route, spans
+from research.forward_loom_bobbin.exit.forward_loom_bobbin_exit import PATH, Profile, residual
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import send
+from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import drive
+from research.forward_loom_bobbin.recover.forward_loom_bobbin_recover import code
 
 
 class TestCoda(TestCase):

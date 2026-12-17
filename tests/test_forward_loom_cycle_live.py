@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from forward_loom_cycle import HOLD, replay as finite
-from forward_loom_cycle_live import Report, replay, script, supply
+from research.forward_loom.cycle.forward_loom_cycle import HOLD, replay as finite
+from research.forward_loom.cycle_live.forward_loom_cycle_live import Report, replay, script, supply
 
 
 class CycleLiveTests(unittest.TestCase):

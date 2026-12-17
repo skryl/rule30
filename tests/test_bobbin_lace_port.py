@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from bobbin_lace_port import ACCEPT, actions, due, script, states, stationary, verify
-from duet_clock import replay
-from orbits import EXE
+from research.bobbin.lace_port.bobbin_lace_port import ACCEPT, actions, due, script, states, stationary, verify
+from research.general.duet_clock.duet_clock import replay
+from research.general.orbits.orbits import EXE
 
 
 class PortTests(unittest.TestCase):

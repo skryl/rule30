@@ -2,10 +2,10 @@ import re
 import unittest
 from pathlib import Path
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_apex_tag import PERIOD
-from tag_relay_apex_tag_latch import LAP, LATCH, PRINT, SELECT, certificate, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.tag.tag_relay_apex_tag import PERIOD
+from research.tag_relay_apex.tag_latch.tag_relay_apex_tag_latch import LAP, LATCH, PRINT, SELECT, certificate, replay
 
 
 class ApexTagLatch(unittest.TestCase):

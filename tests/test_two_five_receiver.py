@@ -3,10 +3,10 @@ from pathlib import Path
 import re
 import unittest
 
-from recurrent import _evolve
-from two_feedback_five import PACKETS
-from two_feedback_search import path
-from two_five_receiver import GATES, RECEIVER, legal, profile, program, replay, series
+from research.general.recurrent.recurrent import _evolve
+from research.two_feedback.five.two_feedback_five import PACKETS
+from research.two_feedback.full.two_feedback_search import path
+from research.two.five_receiver.two_five_receiver import GATES, RECEIVER, legal, profile, program, replay, series
 
 
 class ReceiverTest(unittest.TestCase):

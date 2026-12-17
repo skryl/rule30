@@ -1,6 +1,6 @@
 import unittest
 
-from flare_scrub import DROP, VETO, board, replay, sample, word
+from research.flare.scrub.flare_scrub import DROP, VETO, board, replay, sample, word
 
 
 class Scrub(unittest.TestCase):

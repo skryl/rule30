@@ -3,8 +3,8 @@ import re
 import unittest
 from pathlib import Path
 
-import two_expand as arithmetic
-import two_expand_signal as sig
+from research.two.expand import two_expand as arithmetic
+from research.two.expand_signal import two_expand_signal as sig
 
 
 class StationaryTest(unittest.TestCase):

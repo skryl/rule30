@@ -1,9 +1,9 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, sample
-from watch_head_sieve import ALLOWED, BASE, GUARD, RAW, number
-from watch_head_sentry import tick
-from watch_head_sieve_driven import HEAD, Record, SPACER, install, replay
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head.sieve.watch_head_sieve import ALLOWED, BASE, GUARD, RAW, number
+from research.watch_head.sentry.watch_head_sentry import tick
+from research.watch_head.sieve_driven.watch_head_sieve_driven import HEAD, Record, SPACER, install, replay
 
 
 class Driven(TestCase):

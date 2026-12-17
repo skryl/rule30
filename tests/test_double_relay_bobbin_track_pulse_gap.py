@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_pulse_gap import (
+from research.double_relay_bobbin_track.pulse_gap.double_relay_bobbin_track_pulse_gap import (
     Visit, board, experiment, installed, probe, replay, stamp, visits, wall,
 )
 

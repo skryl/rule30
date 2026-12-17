@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from track_quorum import rows
-from track_quorum_pursuit import conflicts, excluded, shield, survey
+from research.track_quorum.overview.track_quorum import rows
+from research.track_quorum.pursuit.track_quorum_pursuit import conflicts, excluded, shield, survey
 
 
 class TestPursuit(unittest.TestCase):

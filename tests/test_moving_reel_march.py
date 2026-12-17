@@ -1,6 +1,6 @@
 import unittest
 
-from moving_reel_march import install, replay
+from research.moving_reel.march.moving_reel_march import install, replay
 
 
 class MarchTest(unittest.TestCase):

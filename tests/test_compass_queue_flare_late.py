@@ -1,7 +1,7 @@
 import unittest
 
-import compass_queue_flare_late as late
-from rule30 import words
+from research.compass_queue.flare_late import compass_queue_flare_late as late
+from research.general.rule30.rule30 import words
 
 
 class Late(unittest.TestCase):

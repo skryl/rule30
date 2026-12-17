@@ -2,7 +2,7 @@ import unittest
 from itertools import product
 from unittest.mock import patch
 
-from two_expand import (EXAMPLE, Instruction, State, alarm, arrivals, decode,
+from research.two.expand.two_expand import (EXAMPLE, Instruction, State, alarm, arrivals, decode,
                         evolve, number, start, table, tick)
 
 
@@ -50,8 +50,8 @@ class Expand(unittest.TestCase):
                 row = evolve(a, row)
 
     def test_unassisted(self):
-        with patch("two_expand.tick", side_effect=AssertionError), \
-                patch("two_expand.decode", side_effect=AssertionError), \
+        with patch("research.two.expand.two_expand.tick", side_effect=AssertionError), \
+                patch("research.two.expand.two_expand.decode", side_effect=AssertionError), \
                 patch.object(State, "step", side_effect=AssertionError):
             data = list(arrivals(EXAMPLE, State(0, 2, 1), 100))
         self.assertEqual([r[0] for r in data],

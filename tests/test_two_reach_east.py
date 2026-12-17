@@ -3,11 +3,11 @@ from pathlib import Path
 import re
 from unittest import TestCase
 
-from orbits import sample
-from two_feedback_five import board, evaluate, replay
-from two_feedback_serial import clock
-from two_reach_first import dense
-import two_reach_east as east
+from research.general.orbits.orbits import sample
+from research.two_feedback.five.two_feedback_five import board, evaluate, replay
+from research.two_feedback.serial.two_feedback_serial import clock
+from research.two_reach.first.two_reach_first import dense
+from research.two_reach.east import two_reach_east as east
 
 ROOT = Path(__file__).resolve().parents[1] / "Rule30"
 

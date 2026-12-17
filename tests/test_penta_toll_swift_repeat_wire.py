@@ -1,11 +1,11 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE, sample
-from penta_toll import ANCHOR, PERIOD
-from penta_toll_swift_repeat_pulse import BASE, LEVEL, SPAN, TAPS, Timing, listen
-from penta_toll_swift_repeat_wire import ADMIT, LENGTH, feedback, payload, ray, run
-from rule30 import Row
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE, sample
+from research.penta_toll.overview.penta_toll import ANCHOR, PERIOD
+from research.penta_toll_swift.repeat.penta_toll_swift_repeat_pulse import BASE, LEVEL, SPAN, TAPS, Timing, listen
+from research.penta_toll_swift.repeat.penta_toll_swift_repeat_wire import ADMIT, LENGTH, feedback, payload, ray, run
+from research.general.rule30.rule30 import Row
 
 
 class DateTests(unittest.TestCase):

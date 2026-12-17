@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from moving_reel_march_pivot import install, replay
-from orbits import sample
+from research.moving_reel.march_pivot.moving_reel_march_pivot import install, replay
+from research.general.orbits.orbits import sample
 
 
 class MarchPivotTest(unittest.TestCase):

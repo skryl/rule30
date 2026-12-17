@@ -2,9 +2,9 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_serial import COUNT, FINAL, WORD, WEST, Machine, board, left, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_serial.hidden_tile_holly_serial import COUNT, FINAL, WORD, WEST, Machine, board, left, replay
+from research.general.orbits.orbits import EXE
 
 
 class Compilation(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from tapped_mux import LONG, PERIOD, SEED, replay, selected, six, targets
+from research.general.tapped_mux.tapped_mux import LONG, PERIOD, SEED, replay, selected, six, targets
 
 
 class TestTappedMux(unittest.TestCase):

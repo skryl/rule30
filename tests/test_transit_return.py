@@ -1,9 +1,9 @@
 from collections import Counter
 import unittest
 
-from transit_return import (PLANES, ROOT, compile_return, controls, find, library, pack, replay,
+from research.transit.study_return.transit_return import (PLANES, ROOT, compile_return, controls, find, library, pack, replay,
                             representatives)
-from transit_return_bound import CATALOG, catalog, graph
+from research.transit.study_return.transit_return_bound import CATALOG, catalog, graph
 
 
 class ReturnTest(unittest.TestCase):

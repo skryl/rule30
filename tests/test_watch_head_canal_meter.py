@@ -3,7 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from watch_head_canal_meter import ALL, lean, replay
+from research.watch_head_canal.meter.watch_head_canal_meter import ALL, lean, replay
 
 
 class MeterTests(unittest.TestCase):

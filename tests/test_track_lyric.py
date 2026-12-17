@@ -2,10 +2,10 @@ import unittest
 from collections import deque
 from random import Random
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from rule30 import words
-import track_lyric as lyric
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
+from research.track_lyric.overview import track_lyric as lyric
 
 
 class Lyric(unittest.TestCase):

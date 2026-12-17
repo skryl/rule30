@@ -1,7 +1,7 @@
 import unittest
 
-from compass_growth_counter_race_gate import Frame, Result, advance, bit, replay, setup, switch
-from compass_growth_counter_race_grid import BACK, D0, D1, Watch
+from research.compass_growth.counter_race_gate.compass_growth_counter_race_gate import Frame, Result, advance, bit, replay, setup, switch
+from research.compass_growth.counter_race_grid.compass_growth_counter_race_grid import BACK, D0, D1, Watch
 
 
 class TestGate(unittest.TestCase):

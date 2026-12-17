@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from queue_veto_wire import pairs, schedule, survey
+from research.queue_veto.wire.queue_veto_wire import pairs, schedule, survey
 
 
 class QueueVetoWire(TestCase):

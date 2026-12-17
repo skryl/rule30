@@ -1,6 +1,6 @@
 import unittest
 
-from drum_mirror_active import install, replay
+from research.drum.mirror_active.drum_mirror_active import install, replay
 
 
 class DrumMirrorActiveTests(unittest.TestCase):

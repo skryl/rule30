@@ -1,11 +1,11 @@
 import itertools
 import unittest
 
-from quick_stop_four import (
+from research.quick_stop.four.quick_stop_four import (
     CHANGES, DATES, PROGRAM, STRIP, age, bits, commands, decode, encode,
     replay, tap,
 )
-from quick_stop_free import EARLY, raw
+from research.quick_stop.free.quick_stop_free import EARLY, raw
 
 
 class FourClock(unittest.TestCase):

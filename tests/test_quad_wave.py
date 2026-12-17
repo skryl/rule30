@@ -3,8 +3,8 @@
 from itertools import product
 import unittest
 
-from orbits import sample
-import quad_wave as m
+from research.general.orbits.orbits import sample
+from research.quad.wave import quad_wave as m
 
 
 class WaveTests(unittest.TestCase):

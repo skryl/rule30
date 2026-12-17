@@ -1,11 +1,11 @@
 import unittest
 
-from compass_growth_counter_race import encode as full_row
-from compass_growth_counter_race_march import (
+from research.compass_growth.counter_race.compass_growth_counter_race import encode as full_row
+from research.compass_growth.counter_race_march.compass_growth_counter_race_march import (
     CHECK_X, CHECK_Y, COLLECT, EAST, FIRST_WEST, HALF, IDLE, PUT, STOP,
     TABLE, WEST, Watch, encode, endpoint, replay, tick,
 )
-from two_ray import State, validate
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestMarch(unittest.TestCase):

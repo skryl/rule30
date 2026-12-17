@@ -2,12 +2,12 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from flare_first import bit
-from flare_tidepool import WEST
-from penta_equal import INPUTS, payload
-from penta_equal_late import START, check_setup, geometry, prepare
-from penta_match_tide import compile_helper
-from rule30 import Row
+from research.flare.first.flare_first import bit
+from research.flare.tidepool.flare_tidepool import WEST
+from research.penta.equal.penta_equal import INPUTS, payload
+from research.penta.equal_late.penta_equal_late import START, check_setup, geometry, prepare
+from research.penta.match_tide.penta_match_tide import compile_helper
+from research.general.rule30.rule30 import Row
 
 
 class Late(unittest.TestCase):

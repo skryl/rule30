@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from queue_dial_quota import TEN, replay, scan, targets
-from track_signal import encode, trace
+from research.queue_dial.quota.queue_dial_quota import TEN, replay, scan, targets
+from research.track.signal.track_signal import encode, trace
 
 
 def words(n):

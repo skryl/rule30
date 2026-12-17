@@ -2,10 +2,10 @@
 from itertools import product
 import unittest
 
-import forward_reach as machine
-from forward_wall import read
-from orbits import EXE
-from ring_scan import direct
+from research.forward.reach import forward_reach as machine
+from research.forward.wall.forward_wall import read
+from research.general.orbits.orbits import EXE
+from research.general.ring_scan.ring_scan import direct
 
 
 class ForwardReach(unittest.TestCase):

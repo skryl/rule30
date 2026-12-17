@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-import sequencer
+from research.general.sequencer import sequencer
 
 
 class Sequencer(unittest.TestCase):

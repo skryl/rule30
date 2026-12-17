@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-import compass_four_counter as counter
-from compass_four import COUNTER, RAYS, TICKS, WIDTH, state
-from orbits import sample
+from research.compass.four_counter import compass_four_counter as counter
+from research.compass.four.compass_four import COUNTER, RAYS, TICKS, WIDTH, state
+from research.general.orbits.orbits import sample
 
 
 class TestFourCounter(TestCase):

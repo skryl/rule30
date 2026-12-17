@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from compass_ring import PILOT
-from compass_tally import evolve
-from cook_clock import Example, queue_strip, witness
+from research.compass.ring.compass_ring import PILOT
+from research.compass.tally.compass_tally import evolve
+from research.general.cook_clock.cook_clock import Example, queue_strip, witness
 
 
 class CookClock(TestCase):

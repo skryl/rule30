@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from quick_stop_beat import Result, commands, phase, replay, seed, validate
+from research.quick_stop.beat.quick_stop_beat import Result, commands, phase, replay, seed, validate
 
 
 class BeatTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from transit_front import ROOT, crossing, registers, replay
+from research.transit.front.transit_front import ROOT, crossing, registers, replay
 
 
 class FrontTest(unittest.TestCase):

@@ -3,7 +3,7 @@
 import itertools
 import unittest
 
-from penta_toll_east_strike_grid_cadence import (
+from research.penta_toll_east.strike_grid_cadence.penta_toll_east_strike_grid_cadence import (
     BELL_PACKET, GATES, OPS, PHASE, WORDS, advance, contact, fixed_prefix, flight,
     rotation, schedule,
 )

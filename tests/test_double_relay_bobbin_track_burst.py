@@ -3,13 +3,13 @@ import random
 import unittest
 from collections import deque
 
-from double_relay_bobbin_track_burst import (
+from research.double_relay_bobbin_track.burst.double_relay_bobbin_track_burst import (
     Observation, Train, example, observe, predict, protect, threshold,
 )
-from double_relay_bobbin_track_layout import Layout, Row
-from double_relay_bobbin_track_symbolic import chunks, initial
-from double_relay_bobbin_track_twin import EXAMPLE, State, rows, initial as twin
-from double_relay_bobbin_weave import encode, track
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_layout import Layout, Row
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_symbolic import chunks, initial
+from research.double_relay_bobbin_track.twin.double_relay_bobbin_track_twin import EXAMPLE, State, rows, initial as twin
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode, track
 
 
 def naive(rules, seed, generations, width, lost, after):

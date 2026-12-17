@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from watch_head_canal_stream import separation, visits
+from research.watch_head_canal.stream.watch_head_canal_stream import separation, visits
 
 
 class Stream(TestCase):

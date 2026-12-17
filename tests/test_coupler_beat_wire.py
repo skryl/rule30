@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_beat import pin, prepare
-from coupler_beat_wire import masks, route, upstream
+from research.coupler.beat.coupler_beat import pin, prepare
+from research.coupler.beat_wire.coupler_beat_wire import masks, route, upstream
 
 
 class WireTests(unittest.TestCase):

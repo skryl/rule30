@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_twin_gate_line import PAIRS, PROBES, board, distance, replay
+from research.watch_head_canal.twin_gate_line.watch_head_canal_twin_gate_line import PAIRS, PROBES, board, distance, replay
 
 
 class CanalTwinLineTests(unittest.TestCase):

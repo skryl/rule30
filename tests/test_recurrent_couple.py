@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import recurrent_couple as rc
+from research.general.coupled_read import recurrent_couple as rc
 
 
 class CoupleTests(unittest.TestCase):

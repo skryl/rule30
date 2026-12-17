@@ -3,8 +3,8 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_duplex import check_cell, panel, records, replay, tide, windows
-from watch_head_canal_dual import walk
+from research.watch_head_canal.duplex.watch_head_canal_duplex import check_cell, panel, records, replay, tide, windows
+from research.watch_head_canal.dual.watch_head_canal_dual import walk
 
 
 class DuplexTest(unittest.TestCase):

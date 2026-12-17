@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-from forward_loom_bobbin_clash import (
+from research.forward_loom_bobbin.clash.forward_loom_bobbin_clash import (
     Comparison, ESCAPE, cells, parse, replay, row, seed, tags, tape, timer, total,
 )
-from forward_loom_bobbin_fifo import SOURCE, State, count, send
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import SOURCE, State, count, send
 
 
 class ClashTests(unittest.TestCase):

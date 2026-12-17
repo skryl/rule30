@@ -1,6 +1,6 @@
 import unittest
 
-from two_feedback_full import replay, seed
+from research.two_feedback.full.two_feedback_full import replay, seed
 
 
 class FullTest(unittest.TestCase):

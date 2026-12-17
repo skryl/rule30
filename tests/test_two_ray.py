@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from rule30 import Row
-from orbits import sample
-from two_ray import EXAMPLE, State, advance, distances, gate, raw, replay, snapshot, sync
+from research.general.rule30.rule30 import Row
+from research.general.orbits.orbits import sample
+from research.two_ray.overview.two_ray import EXAMPLE, State, advance, distances, gate, raw, replay, snapshot, sync
 
 
 class RayTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
-from moving_reel_drain import BASE, EDIT, TAPS, install, replay
-from orbits import EXE
+from research.moving_reel.drain.moving_reel_drain import BASE, EDIT, TAPS, install, replay
+from research.general.orbits.orbits import EXE
 
 
 class Drain(TestCase):

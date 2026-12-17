@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from cyclic_scan_horn_refeed import ANCHOR, PERIOD, TICKS, dates, model, replay, steps
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.cyclic.scan_horn_refeed.cyclic_scan_horn_refeed import ANCHOR, PERIOD, TICKS, dates, model, replay, steps
+from research.general.orbits.orbits import EXE
 
 
 class RefeedTests(unittest.TestCase):

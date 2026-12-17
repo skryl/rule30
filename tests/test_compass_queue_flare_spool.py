@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_spool import install, replay, seed
+from research.compass_queue.flare_spool.compass_queue_flare_spool import install, replay, seed
 
 
 class SpoolTests(unittest.TestCase):

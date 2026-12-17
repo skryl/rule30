@@ -1,7 +1,7 @@
 import unittest
 
-from double_relay_bobbin_track_quiet import number
-from double_relay_bobbin_track_quiet_anchor_bisect import (
+from research.double_relay_bobbin_track.quiet.double_relay_bobbin_track_quiet import number
+from research.double_relay_bobbin_track.quiet_anchor_bisect.double_relay_bobbin_track_quiet_anchor_bisect import (
     Gate, TWO, branch, choose, physical, reduced, room
 )
 

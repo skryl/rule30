@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from double_tape_rhythm import feedback, observe
-from double_tape_socket import board, load, replay, taps
-from orbits import EXE, sample
+from research.double_tape.rhythm.double_tape_rhythm import feedback, observe
+from research.double_tape.socket.double_tape_socket import board, load, replay, taps
+from research.general.orbits.orbits import EXE, sample
 
 
 def differences(x, y):

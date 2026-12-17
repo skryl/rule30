@@ -3,11 +3,11 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from compass_queue import encode, header, launch
-from compass_tally import Board
-from double_relay_bobbin_track_retry_sparse import Reader, cursor, emission, far, nominal, replay
-from double_relay_bobbin_track_retry_west import moving
-from rule30 import Program
+from research.compass_queue.overview.compass_queue import encode, header, launch
+from research.compass.tally.compass_tally import Board
+from research.double_relay_bobbin_track.retry_sparse.double_relay_bobbin_track_retry_sparse import Reader, cursor, emission, far, nominal, replay
+from research.double_relay_bobbin_track.retry_west.double_relay_bobbin_track_retry_west import moving
+from research.general.rule30.rule30 import Program
 
 
 class Sparse(TestCase):

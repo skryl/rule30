@@ -1,9 +1,9 @@
 import unittest
 
-from compass_queue import launch
-from forward_loom_depth import raw
-from forward_loom_ratio import plan
-from sparse_tag import PROGRAM, source
+from research.compass_queue.overview.compass_queue import launch
+from research.forward_loom.depth.forward_loom_depth import raw
+from research.forward_loom.ratio.forward_loom_ratio import plan
+from research.general.sparse_tag.sparse_tag import PROGRAM, source
 
 
 class RatioTest(unittest.TestCase):

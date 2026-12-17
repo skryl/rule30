@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-from compass_growth_counter_race_pair_tag_shift_echo import Layout, replay, smallest
-from compass_growth_counter_race_pair_tag_shift_echo_deck import (
+from research.compass_growth.counter_race_pair_tag_shift_echo.compass_growth_counter_race_pair_tag_shift_echo import Layout, replay, smallest
+from research.compass_growth.counter_race_pair_tag_shift_echo_deck.compass_growth_counter_race_pair_tag_shift_echo_deck import (
     assign, contacts, intervention, pending, sheet, slots, swap, tick, vector,
 )
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class TestEchoDeck(unittest.TestCase):
@@ -24,7 +24,7 @@ class TestEchoDeck(unittest.TestCase):
                     self.assertEqual("".join(q[k] for k in slots(layout, marked)), v)
 
     def test_live_sites(self):
-        from compass_growth_counter_race_pair_tag_shift_echo import encode
+        from research.compass_growth.counter_race_pair_tag_shift_echo.compass_growth_counter_race_pair_tag_shift_echo import encode
 
         for marked in (False, True):
             layout = Layout(1, "11000")

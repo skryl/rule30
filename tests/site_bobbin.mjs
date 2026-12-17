@@ -45,8 +45,8 @@ assert.equal(source(example("a4")[3],eight).at(80).data,"0001".repeat(6));
 
 const trials=examples.filter(e=>!e[5]).map(e=>e[3]).concat(["","0","1111111","10000111"]);
 const script=`import json,sys
-from forward_loom_bobbin_chain import tape
-from flare_bobbin import install
+from research.forward_loom_bobbin.chain.forward_loom_bobbin_chain import tape
+from research.flare.bobbin.flare_bobbin import install
 words=json.load(sys.stdin)
 assert words[9:13]==[tape(i//2,i%2) for i in range(4)]
 print(json.dumps([vars(install(0,w)) for w in words]))`;
@@ -110,7 +110,7 @@ for(const P of ["0","1","01","1011","1110001","1011010111110001"]){
   }
 }
 const tracks=JSON.parse(execFileSync(process.env.PYTHON||"python3",["-c",
-  `from double_relay_bobbin_weave import track
+  `from research.double_relay.bobbin_weave.double_relay_bobbin_weave import track
 import json,sys
 print(json.dumps([[track(t).program.rules, track(t).replay(p,w)] for t,p,w in json.load(sys.stdin)]))`],
   {input:JSON.stringify(trackCases)}));

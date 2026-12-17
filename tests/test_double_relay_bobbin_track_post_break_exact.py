@@ -1,7 +1,7 @@
 """Check every approach phase and the first firing under fresh eastern data."""
 from unittest import TestCase
 
-from double_relay_bobbin_track_post_break import MARK, replay, stock
+from research.double_relay_bobbin_track.post_break.double_relay_bobbin_track_post_break import MARK, replay, stock
 
 
 class Exact(TestCase):

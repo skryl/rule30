@@ -2,9 +2,9 @@ import unittest
 from itertools import product
 from random import Random
 
-import track_chorus as chorus
-from track_clock import detect
-from track_stack import replay as stack
+from research.track.chorus import track_chorus as chorus
+from research.track.clock.track_clock import detect
+from research.track.stack.track_stack import replay as stack
 
 
 class TestChorus(unittest.TestCase):

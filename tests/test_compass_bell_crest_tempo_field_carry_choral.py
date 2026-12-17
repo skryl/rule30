@@ -1,8 +1,8 @@
 import unittest
 
-import compass_bell_crest_tempo_field_carry_choral as choral
-from orbits import EXE
-from watch_head_fork import PRELOAD
+from research.tempo.field_carry_choral import compass_bell_crest_tempo_field_carry_choral as choral
+from research.general.orbits.orbits import EXE
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 @unittest.skipUnless(PRELOAD.is_file() and EXE.is_file(), "needs fast tools")

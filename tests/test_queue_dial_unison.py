@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from queue_dial_unison import Plan, plans, replay
+from research.queue_dial.unison.queue_dial_unison import Plan, plans, replay
 
 
 class DialUnisonTest(TestCase):

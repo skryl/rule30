@@ -1,11 +1,11 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import packet
-from hidden_tile_holly_home import load
-from hidden_tile_holly_tally import IN, OUT, compile_turn, gate, replay
-from orbits import EXE, sample
-from rule30 import Row
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import packet
+from research.hidden_tile.holly_home.hidden_tile_holly_home import load
+from research.hidden_tile.holly_tally.hidden_tile_holly_tally import IN, OUT, compile_turn, gate, replay
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
 
 
 class TallyTests(unittest.TestCase):

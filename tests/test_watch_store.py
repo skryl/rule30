@@ -1,6 +1,6 @@
 import unittest
 
-import watch_store as store
+from research.watch.store import watch_store as store
 
 
 class Accumulator(unittest.TestCase):

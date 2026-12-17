@@ -3,9 +3,9 @@ from itertools import product
 import re
 import unittest
 
-from transit_actions import action_bits, clock_bits, rank, residue, scan, unrank
-from transit_factors import decode, encode, extend, pin_conflict, readback, size, sparse
-from transit_taps import ADVANCE, BLOCKED, CLEAR, ONE, decisions, periods
+from research.transit.actions.transit_actions import action_bits, clock_bits, rank, residue, scan, unrank
+from research.transit.factors.transit_factors import decode, encode, extend, pin_conflict, readback, size, sparse
+from research.transit.taps.transit_taps import ADVANCE, BLOCKED, CLEAR, ONE, decisions, periods
 
 
 def flat(width):

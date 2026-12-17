@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from two_reach import evaluate
-from two_reach_finish import SELECT, State, clause, formula, handoff, program, targets, terminal, turns
-from two_reach_high import TABLE, bucket, code, tag
-from two_reach_pair import GROW
+from research.two_reach.overview.two_reach import evaluate
+from research.two_reach.finish.two_reach_finish import SELECT, State, clause, formula, handoff, program, targets, terminal, turns
+from research.two_reach.high.two_reach_high import TABLE, bucket, code, tag
+from research.two_reach.pair.two_reach_pair import GROW
 
 
 class FinishTest(TestCase):

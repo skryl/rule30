@@ -1,7 +1,7 @@
 import unittest
 
-from watch_program import WALL
-from watch_relay import Layout, aligned_prime, patch, rail, replay
+from research.watch.program.watch_program import WALL
+from research.watch.relay.watch_relay import Layout, aligned_prime, patch, rail, replay
 
 
 class Relay(unittest.TestCase):

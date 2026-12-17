@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from two_five_resume import Signal, receiver, replay, residue, scale
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.two.five_resume.two_five_resume import Signal, receiver, replay, residue, scale
 
 
 FAST = INVERSE_EXE.is_file() and EXE.is_file()

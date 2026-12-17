@@ -1,6 +1,6 @@
 import unittest
 
-import compass_bell_aperture_seven_spark as spark
+from research.compass_bell.seven_spark import compass_bell_aperture_seven_spark as spark
 
 
 class LiteralTrigger(unittest.TestCase):

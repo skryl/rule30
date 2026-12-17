@@ -1,7 +1,7 @@
 import unittest
 
-from ruler import active, carry, gate, intervene, replay, taps, verify, DEFECT, SEED
-from wire import B
+from research.general.ruler.ruler import active, carry, gate, intervene, replay, taps, verify, DEFECT, SEED
+from research.general.counted.wire import B
 
 
 class TestRuler(unittest.TestCase):

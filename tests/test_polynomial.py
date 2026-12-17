@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-import polynomial as poly
-from weighted import reference
+from research.general.polynomials import polynomial as poly
+from research.general.weighted.weighted import reference
 
 
 class Polynomial(unittest.TestCase):

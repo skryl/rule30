@@ -1,7 +1,7 @@
 import unittest
 from random import Random
 
-from quick_mixer_beat import RHYTHM, WORD, delay, replay, reports
+from research.quick.mixer_beat.quick_mixer_beat import RHYTHM, WORD, delay, replay, reports
 
 
 class MixerBeatTests(unittest.TestCase):

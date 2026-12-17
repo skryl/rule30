@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from bobbin_trit import (BLOCKS, X, accepted, advance, alternative, gate,
+from research.bobbin.trit.bobbin_trit import (BLOCKS, X, accepted, advance, alternative, gate,
                          image, intervene, layer, pack, probe, raw, resume,
                          rotate, run_gate, write)
 

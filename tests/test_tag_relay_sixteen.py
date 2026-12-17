@@ -1,8 +1,8 @@
 import unittest
 
-from orbits import EXE, cone
-from rule30 import Row
-from tag_relay_sixteen import DELAY, board, rail, replay
+from research.general.orbits.orbits import EXE, cone
+from research.general.rule30.rule30 import Row
+from research.tag_relay.sixteen.tag_relay_sixteen import DELAY, board, rail, replay
 
 
 class Sixteen(unittest.TestCase):

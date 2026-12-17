@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_duplex import replay
-from watch_head_canal_octet import raw
-from watch_head_canal_pivot import controls, missing, pivot_scan, verify_source
+from research.watch_head_canal.duplex.watch_head_canal_duplex import replay
+from research.watch_head_canal.octet.watch_head_canal_octet import raw
+from research.watch_head_canal.pivot.watch_head_canal_pivot import controls, missing, pivot_scan, verify_source
 
 
 class PivotTest(unittest.TestCase):

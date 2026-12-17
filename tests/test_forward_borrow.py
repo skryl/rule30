@@ -2,8 +2,8 @@ from itertools import product
 from random import Random
 import unittest
 
-import forward_borrow as machine
-from ring_scan import bits, direct, pack, passes, scan
+from research.forward.borrow import forward_borrow as machine
+from research.general.ring_scan.ring_scan import bits, direct, pack, passes, scan
 
 
 PAIRS = tuple(product(range(2), repeat=2))

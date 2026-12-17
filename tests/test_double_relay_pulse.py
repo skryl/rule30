@@ -1,11 +1,11 @@
 import itertools
 import unittest
 
-from double_relay_frame import install, observe as timed
-from double_relay_guard import _bits, _digit, _step
-from double_relay_pulse import MASK, TAPS, flash, observe, openings
-from double_relay_wire import install as wire
-from orbits import sample
+from research.double_relay.frame.double_relay_frame import install, observe as timed
+from research.double_relay.guard.double_relay_guard import _bits, _digit, _step
+from research.double_relay.pulse.double_relay_pulse import MASK, TAPS, flash, observe, openings
+from research.double_relay.wire.double_relay_wire import install as wire
+from research.general.orbits.orbits import sample
 
 
 class PulseTests(unittest.TestCase):

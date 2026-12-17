@@ -1,6 +1,7 @@
 import {strict as assert} from "node:assert";
 import {readFileSync,existsSync} from "node:fs";
 import {terms,topics} from "../docs/structure-terms.mjs";
+import {researchPath} from "../docs/research-links.mjs";
 import {studies} from "../docs/structure-studies.mjs";
 import {labRun,sampleStructure,previewScales,previewWindow} from "../docs/structure-scenes.mjs";
 
@@ -40,7 +41,7 @@ const expected={
 };
 for(const term of terms){
   const {id,scene,tick,sites,file}=term;
-  assert.ok(existsSync(file+".md"),file);
+  assert.ok(existsSync(researchPath(file)),file);
   assert.ok(sites.length>0&&sites.every(Number.isInteger),id);
   const run=labRun(scene,spec),sample=sampleStructure(term,run);
   if(run.sim.holly||run.sim.wheel||run.sim.vote||run.sim.meter?.scan||run.sim.fourStation||run.sim.tagStation){
@@ -69,8 +70,9 @@ for(const term of terms){
     for(let k=1;k+1<a.length;k++)assert.equal(+b[k],a[k-1]^(a[k]|a[k+1]),id);
   }
 }
+assert.equal(new Set(studies.map(([id])=>id)).size,studies.length);
 for(const [file,title,url] of studies){
-  assert.ok(existsSync(file+".md")&&title,file);
+  assert.ok(existsSync(researchPath(file))&&title,file);
   if(url)assert.match(url,/^#(circuits|instructions|simulator)\?/);
 }
 console.log("Verified every visible interior Rule 30 update for "+terms.length+" entries and "+studies.length+" study links");

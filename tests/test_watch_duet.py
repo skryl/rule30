@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-from watch_duet import (aligned, gates, CARRY, GENERATORS, SCRIPTS, WORDS, Layout, compose,
+from research.watch.duet.watch_duet import (aligned, gates, CARRY, GENERATORS, SCRIPTS, WORDS, Layout, compose,
                         cyclic_rail, data, encode, inverse, measures, patch,
                         predicate, rail, replay)
-from watch_program import WALL
+from research.watch.program.watch_program import WALL
 
 
 class Duet(unittest.TestCase):

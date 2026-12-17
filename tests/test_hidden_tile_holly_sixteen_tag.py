@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_sixteen_tag import BEAT, DEADLINES, PERIOD, WORDS, matches, replay, step
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_sixteen_tag.hidden_tile_holly_sixteen_tag import BEAT, DEADLINES, PERIOD, WORDS, matches, replay, step
+from research.general.orbits.orbits import EXE
 
 
 class SixteenTagTests(unittest.TestCase):

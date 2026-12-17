@@ -1,7 +1,7 @@
 import unittest
 
-from compass_queue_flare_reel_full import due, gather, install, port, replay
-from rule30 import words
+from research.compass_queue.flare_reel_full.compass_queue_flare_reel_full import due, gather, install, port, replay
+from research.general.rule30.rule30 import words
 
 
 class ReelFullTests(unittest.TestCase):

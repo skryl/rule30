@@ -1,9 +1,9 @@
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_hub import OPS, board, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_hub.hidden_tile_holly_hub import OPS, board, replay
+from research.general.orbits.orbits import EXE
 
 
 class HubTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from moving_reel_thread_trio import ENCODE, install, replay
+from research.moving_reel.thread_trio.moving_reel_thread_trio import ENCODE, install, replay
 
 
 class ThreadTrioTest(unittest.TestCase):

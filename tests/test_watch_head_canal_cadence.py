@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from watch_head_canal_cadence import INPUTS, check, check_local, separation
+from research.watch_head_canal.cadence.watch_head_canal_cadence import INPUTS, check, check_local, separation
 
 
 class Cadence(TestCase):

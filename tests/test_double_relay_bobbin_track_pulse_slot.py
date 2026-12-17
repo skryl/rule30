@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from double_relay_bobbin_track_pulse_slot import (
+from research.double_relay_bobbin_track.pulse_slot.double_relay_bobbin_track_pulse_slot import (
     BLANK, LIVE, board, encode, listen, records, replay, source,
 )
 

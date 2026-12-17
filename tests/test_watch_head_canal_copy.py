@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE
-from watch_head_canal_copy import INPUTS, PROGRAM, replay
+from research.general.orbits.orbits import EXE
+from research.watch_head_canal.copy.watch_head_canal_copy import INPUTS, PROGRAM, replay
 
 
 class Copy(TestCase):

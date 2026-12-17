@@ -1,6 +1,6 @@
 import unittest
 
-from drum_mirror_stream import install, replay, script, strip
+from research.drum.mirror_stream.drum_mirror_stream import install, replay, script, strip
 
 
 class DrumMirrorInfiniteTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_fresh_repeat import Op, compile_stream, replay
-from orbits import EXE
+from research.coupler.fresh_repeat.coupler_fresh_repeat import Op, compile_stream, replay
+from research.general.orbits.orbits import EXE
 
 
 class FreshRepeatTests(unittest.TestCase):

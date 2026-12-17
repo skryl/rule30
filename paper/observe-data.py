@@ -6,11 +6,11 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-import quad_shuttle
-import quick_arrival
-import quick_mixer
-import watch_ray
-from compass_queue_station import Request
+from research.quad.shuttle import quad_shuttle
+from research.quick.arrival import quick_arrival
+from research.quick.mixer import quick_mixer
+from research.watch.ray import watch_ray
+from research.compass_queue.station.compass_queue_station import Request
 
 
 def queue_contact(v):

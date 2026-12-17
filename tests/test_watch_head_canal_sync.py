@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from rule30 import words
-from watch_head_canal_sync import patch, replay, times, verify
+from research.general.rule30.rule30 import words
+from research.watch_head_canal.sync.watch_head_canal_sync import patch, replay, times, verify
 
 
 class Sync(TestCase):

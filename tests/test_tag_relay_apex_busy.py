@@ -1,13 +1,13 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import word
-from hidden_tile_holly_sixteen import PHASES, WIDTHS
-from orbits import EXE, sample
-from tag_relay_apex_busy import (
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import word
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import PHASES, WIDTHS
+from research.general.orbits.orbits import EXE, sample
+from research.tag_relay_apex.busy.tag_relay_apex_busy import (
     INITIAL, PERIOD, RETRY, board, controls, diagnostic, observe, read, replay,
 )
-from tag_relay_apex_message import MESSAGES
+from research.tag_relay_apex.overview.tag_relay_apex_message import MESSAGES
 
 
 class Busy(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import watch_head_canal_harbor as harbor
+from research.watch_head_canal.harbor import watch_head_canal_harbor as harbor
 
 
 class HarborTests(unittest.TestCase):

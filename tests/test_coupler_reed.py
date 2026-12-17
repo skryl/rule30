@@ -1,10 +1,10 @@
 import unittest
 from itertools import combinations, product
 
-from copper_flag import plate
-from coupler_echo import mounted
-from coupler_reed import INDICES, SAMPLES, WORD, observe, replay
-from watch_head_canal import CLOCK, COLUMNS
+from research.copper.flag.copper_flag import plate
+from research.coupler.echo.coupler_echo import mounted
+from research.coupler.reed.coupler_reed import INDICES, SAMPLES, WORD, observe, replay
+from research.watch_head_canal.overview.watch_head_canal import CLOCK, COLUMNS
 
 
 class TestReed(unittest.TestCase):

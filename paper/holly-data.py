@@ -7,10 +7,10 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-from hidden_tile_holly_home import PERIOD, STOCK
-from hidden_tile_holly_six import RULES, SPATIAL, TAPES
-from hidden_tile_holly_switch import DELAY, ENCODE, board
-from forward_loom_wheel_run import PACKETS, packed_west
+from research.hidden_tile.holly_home.hidden_tile_holly_home import PERIOD, STOCK
+from research.hidden_tile.holly_six.hidden_tile_holly_six import RULES, SPATIAL, TAPES
+from research.hidden_tile.holly_switch.hidden_tile_holly_switch import DELAY, ENCODE, board
+from research.forward_loom.wheel_run.forward_loom_wheel_run import PACKETS, packed_west
 
 
 def pack(bits):

@@ -2,11 +2,11 @@
 import itertools
 import unittest
 
-from double_tape_three import NEXT
-from double_tape_three_pair import (Line, TURN, WORD, clear, command, factor,
+from research.double_tape.three.double_tape_three import NEXT
+from research.double_tape.three_pair.double_tape_three_pair import (Line, TURN, WORD, clear, command, factor,
                                     install, keys, scan, seven)
-from orbits import sample
-from watch_head_fork import PRELOAD
+from research.general.orbits.orbits import sample
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 def reference(line, x, y, q, rounds):

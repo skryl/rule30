@@ -5,8 +5,8 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-from watch_head_canal_fork_full import west
-from watch_head_canal_runway_full import common
+from research.watch_head_canal.fork_full.watch_head_canal_fork_full import west
+from research.watch_head_canal.runway_full.watch_head_canal_runway_full import common
 
 strip = west(width=14600)[1]
 bridge = common(width=36150)[1]

@@ -3,8 +3,8 @@ import unittest
 from itertools import product
 from pathlib import Path
 
-from copper_guard_reed import masks, replay, triple
-from orbits import sample
+from research.copper_guard.reed.copper_guard_reed import masks, replay, triple
+from research.general.orbits.orbits import sample
 
 
 class ReedTests(unittest.TestCase):

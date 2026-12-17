@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_corridor_terminal import board, replay
+from research.coupler.corridor_terminal.coupler_corridor_terminal import board, replay
 
 
 class CorridorTerminalTests(unittest.TestCase):

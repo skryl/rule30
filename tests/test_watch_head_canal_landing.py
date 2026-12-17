@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import watch_head_canal_landing as land
+from research.watch_head_canal.landing import watch_head_canal_landing as land
 
 
 class LandingTests(unittest.TestCase):

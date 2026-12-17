@@ -1,6 +1,6 @@
 import unittest
 
-import fresh
+from research.general.fresh_storage import fresh
 
 
 class Fresh(unittest.TestCase):

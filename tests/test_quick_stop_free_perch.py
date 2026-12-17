@@ -1,9 +1,9 @@
 import unittest
 
-from orbits import sample
-from quick_stop import SEED
-from quick_stop_free import LATE, install
-from quick_stop_free_perch import ESCAPE, INITIAL, SETTLE, Perch, matches, replay, validate
+from research.general.orbits.orbits import sample
+from research.quick_stop.overview.quick_stop import SEED
+from research.quick_stop.free.quick_stop_free import LATE, install
+from research.quick_stop.free_perch.quick_stop_free_perch import ESCAPE, INITIAL, SETTLE, Perch, matches, replay, validate
 
 
 class PerchTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from orbits import sample
-from watch_head_contact import Source
-from watch_head_route import Gate, Pair, SWEEP, branch, count, replay, sweeps, write_at
+from research.general.orbits.orbits import sample
+from research.watch_head.contact.watch_head_contact import Source
+from research.watch_head.route.watch_head_route import Gate, Pair, SWEEP, branch, count, replay, sweeps, write_at
 
 
 def bits(n):

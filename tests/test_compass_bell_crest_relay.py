@@ -1,8 +1,8 @@
 """Finite comparisons of the unbounded Crest detector and its receiving pin."""
 import unittest
 
-import compass_bell_crest_relay as r
-from orbits import sample
+from research.compass_bell.crest_relay import compass_bell_crest_relay as r
+from research.general.orbits.orbits import sample
 
 
 class RelayTest(unittest.TestCase):

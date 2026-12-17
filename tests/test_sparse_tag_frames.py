@@ -1,10 +1,10 @@
 from unittest import TestCase, skipUnless
 
-from hidden_tile_balance import PIN
-from orbits import EXE
-from rule30 import words
-from sparse_tag import deadline, source
-from sparse_tag_frames import age, archive, capacity, edge, inverse, observe, packed, replay, stage
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
+from research.general.sparse_tag.sparse_tag import deadline, source
+from research.general.sparse_tag_frames.sparse_tag_frames import age, archive, capacity, edge, inverse, observe, packed, replay, stage
 
 
 class SparseFramesTest(TestCase):

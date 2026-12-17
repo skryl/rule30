@@ -4,10 +4,10 @@ from pathlib import Path
 import re
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from two_nine import codes, evaluate, execute, replay
-from two_nine_pair import LABELS, OPERATIONS, WORDS, keys, step
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.two.nine.two_nine import codes, evaluate, execute, replay
+from research.two.nine_pair.two_nine_pair import LABELS, OPERATIONS, WORDS, keys, step
 
 
 def label(x, y):

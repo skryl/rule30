@@ -2,8 +2,8 @@
 from collections import deque
 import unittest
 
-import compass_bell_crest_split as s
-from orbits import sample
+from research.compass_bell.crest_split import compass_bell_crest_split as s
+from research.general.orbits.orbits import sample
 
 
 class SplitTest(unittest.TestCase):

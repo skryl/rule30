@@ -1,6 +1,6 @@
 import unittest
 
-import compass_bell_aperture_seven_flare as flare
+from research.compass_bell.seven_flare import compass_bell_aperture_seven_flare as flare
 
 
 class FlareTests(unittest.TestCase):

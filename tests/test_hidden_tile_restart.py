@@ -1,10 +1,10 @@
 import unittest
 
-import hidden_tile_restart as restart
-from hidden_tile_balance import BLOCKS, HEADER, PIN
-from hidden_tile_difference import MARKER
-from orbits import sample
-from rule30 import Row
+from research.hidden_tile.restart import hidden_tile_restart as restart
+from research.hidden_tile.balance.hidden_tile_balance import BLOCKS, HEADER, PIN
+from research.hidden_tile.difference.hidden_tile_difference import MARKER
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class RestartTest(unittest.TestCase):

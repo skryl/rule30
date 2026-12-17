@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 import unittest
 
-from register import (BACKGROUND, INSTRUCTIONS, WORDS, compile_fold, compile_gates, compile_nand,
+from research.general.register.register import (BACKGROUND, INSTRUCTIONS, WORDS, compile_fold, compile_gates, compile_nand,
                       discover, drive, fields, run_nand, sample)
-from rule30 import Row, words
+from research.general.rule30.rule30 import Row, words
 
 
 def operands():

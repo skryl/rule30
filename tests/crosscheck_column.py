@@ -4,8 +4,8 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from double_live_grid import Instruction, State as GridState
-import two_column_machine as column_machine
+from research.double.live_grid.double_live_grid import Instruction, State as GridState
+from research.two.column_machine import two_column_machine as column_machine
 
 # Cross the actual finite space encoder, including the alternating seam.
 twin_program = r"""

@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from forward_loom_braid_scan import rule110
-from forward_loom_treadle import BLOCK, commands, replay, trace
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_braid.scan.forward_loom_braid_scan import rule110
+from research.forward_loom.treadle.forward_loom_treadle import BLOCK, commands, replay, trace
+from research.general.orbits.orbits import EXE
 
 
 def update(bits):

@@ -1,3 +1,4 @@
+import {researchPath} from "./research-links.mjs";
 import {latchPanel,showLatch} from "./latch-view.mjs";
 import {bobbin,unary,encode,example,examples,letters,meanings,positions,source,receiver,seenAt,loopLogic} from "./bobbin-machine.mjs";
 import {readerPanel,readerView} from "./reader-view.mjs";
@@ -9,7 +10,7 @@ import {tagOrbit} from "./program-orbit.mjs";
 import {icon} from "./player.mjs";
 
 const home="https://github.com/skryl/rule30/blob/main/";
-const proof=(file,text)=>`<a class="source" href="${home}${file}.md">${text} →</a>`;
+const proof=(file,text)=>`<a class="source" href="${home}${researchPath(file)}">${text} →</a>`;
 const num=n=>n.toLocaleString("en-US");
 const clamp=(v,m)=>Math.max(0,Math.min(Math.trunc(+v)||0,m));
 const jumps=(dates,mode="k")=>dates.map(([i,s])=>`<button data-b${mode}="${i}">${s}</button>`).join("");

@@ -1,12 +1,12 @@
 """Continuously active local alarm on two probes sharing one zero."""
 import unittest
 
-from compass_queue import encode, header
-from compass_tally import period
-import forward_join as join
-import forward_rhythm as rhythm
-from orbits import EXE
-from rule30 import Program, words
+from research.compass_queue.overview.compass_queue import encode, header
+from research.compass.tally.compass_tally import period
+from research.forward.join import forward_join as join
+from research.forward.rhythm import forward_rhythm as rhythm
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program, words
 
 
 class ForwardJoin(unittest.TestCase):

@@ -2,11 +2,11 @@ from collections import Counter
 from itertools import product
 import unittest
 
-from drum_pitch_logic import IDENTITY, NAND
-from drum_pitch_logic_intake_ternary import (
+from research.drum.pitch_logic.drum_pitch_logic import IDENTITY, NAND
+from research.drum.pitch_logic_intake_ternary.drum_pitch_logic_intake_ternary import (
     COMMON, ENDINGS, MUX, START, STOP, WIDTH, WORDS, compile_gate, install, label, replay
 )
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class TernaryIntakeTests(unittest.TestCase):

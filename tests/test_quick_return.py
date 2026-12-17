@@ -1,9 +1,10 @@
+from research import REPO_ROOT
 import re
 from itertools import product
 from pathlib import Path
 import unittest
 
-import quick_return as qr
+from research.quick.study_return import quick_return as qr
 
 
 class Returns(unittest.TestCase):
@@ -19,7 +20,7 @@ class Returns(unittest.TestCase):
                     self.assertEqual(row[i], a if i == 2 else b if i == 8 else base[i])
 
     def test_lean_programs(self):
-        path = Path(qr.__file__).parent / "Rule30/QuickPairData.lean"
+        path = REPO_ROOT / "Rule30/QuickPairData.lean"
         codes = re.findall(r"=> 0x([0-9a-f]{96})", path.read_text())
         self.assertEqual(len(codes), 16)
         self.assertEqual(tuple((int(s, 16) >> (24*g)) & 0xffffff

@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from orbits import EXE, sample
-import watch_head_lift as lift
-from watch_head_lift_check import verify_inverse, verify_pulse
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head.lift import watch_head_lift as lift
+from research.watch_head.lift.watch_head_lift_check import verify_inverse, verify_pulse
 
 
 class Lift(unittest.TestCase):

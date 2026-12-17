@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from compass_queue_flare_drift_cross import install, replay, source, stamp, uniform
-from orbits import EXE
+from research.compass_queue.flare_drift_cross.compass_queue_flare_drift_cross import install, replay, source, stamp, uniform
+from research.general.orbits.orbits import EXE
 
 
 class CrossTest(unittest.TestCase):

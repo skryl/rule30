@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from track_boundary import mismatch
+from research.track.boundary.track_boundary import mismatch
 
 
 class BoundaryTests(unittest.TestCase):

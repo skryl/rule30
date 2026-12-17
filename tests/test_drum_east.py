@@ -1,6 +1,6 @@
 import unittest
 
-from drum_east import STATES, install, replay
+from research.drum.east.drum_east import STATES, install, replay
 
 
 class DrumEastTests(unittest.TestCase):

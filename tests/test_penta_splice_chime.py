@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from penta_splice_chime import capture, compare, sense, table, trial, verify
+from research.penta.splice_chime.penta_splice_chime import capture, compare, sense, table, trial, verify
 
 
 class SpliceChimeTests(TestCase):

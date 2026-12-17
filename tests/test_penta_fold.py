@@ -2,9 +2,9 @@
 import unittest
 from collections import Counter
 
-from orbits import EXE
-from penta_fold import branches, replay, report_site, sample_board, site, slot
-from penta_input import direct
+from research.general.orbits.orbits import EXE
+from research.penta.fold.penta_fold import branches, replay, report_site, sample_board, site, slot
+from research.penta.input.penta_input import direct
 
 
 class Fold(unittest.TestCase):

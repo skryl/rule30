@@ -1,7 +1,7 @@
 import unittest
 
-from flare_pin import place
-from penta_equal import DATE, INPUTS, halts, payload, pool, search, seed, visits
+from research.flare.pin.flare_pin import place
+from research.penta.equal.penta_equal import DATE, INPUTS, halts, payload, pool, search, seed, visits
 
 
 class Equality(unittest.TestCase):

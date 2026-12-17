@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-import motor_loop
-import motor_triple as m
+from research.motor.loop import motor_loop
+from research.motor.triple import motor_triple as m
 
 
 class ThreeReturns(unittest.TestCase):

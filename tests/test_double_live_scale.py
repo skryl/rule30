@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-import double_live_scale as sc
+from research.double.live_scale import double_live_scale as sc
 
 
 def levels(visits):

@@ -1,13 +1,13 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from forward_loom_braid_scan import rule110
-from forward_loom_skein import (
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_braid.scan.forward_loom_braid_scan import rule110
+from research.forward_loom.skein.forward_loom_skein import (
     MOVE, ORDER, SEED, STRIDE, boot, reference, replay, ring, stream,
 )
-from hidden_tile_holly_nine_return import packet
-from orbits import EXE
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import packet
+from research.general.orbits.orbits import EXE
 
 
 class SkeinTests(unittest.TestCase):

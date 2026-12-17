@@ -1,5 +1,5 @@
 """Regenerate the four-state and three-input synthesis certificate."""
-from drum_east_lamp_logic import plan
+from research.drum.east_lamp_logic.drum_east_lamp_logic import plan
 
 
 def generate():

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import track_stamp as stamp
+from research.track.stamp import track_stamp as stamp
 
 
 class StampTests(unittest.TestCase):

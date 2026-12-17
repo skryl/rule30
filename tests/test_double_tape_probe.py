@@ -3,7 +3,7 @@
 import unittest
 from itertools import product
 
-from double_tape_probe import detector, install, observe, tape
+from research.double_tape.probe.double_tape_probe import detector, install, observe, tape
 
 
 class Probe(unittest.TestCase):

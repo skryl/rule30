@@ -2,9 +2,9 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_three_transfer import transfer
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.three_transfer.double_tape_three_transfer import transfer
+from research.general.orbits.orbits import EXE
 
 
 @unittest.skipUnless(INVERSE_EXE.is_file() and EXE.is_file(), "build orbit_fast and preload_fast")

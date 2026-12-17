@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_track_post_tocsin import Order, Reading, board, pulses, read, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay_bobbin_track.post_tocsin.double_relay_bobbin_track_post_tocsin import Order, Reading, board, pulses, read, replay
+from research.general.orbits.orbits import EXE
 
 
 class TocsinTests(unittest.TestCase):

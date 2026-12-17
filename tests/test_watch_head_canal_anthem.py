@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_anthem import ALL, NEGATIVE, POSITIVE, raw, replay
+from research.watch_head_canal.anthem.watch_head_canal_anthem import ALL, NEGATIVE, POSITIVE, raw, replay
 
 
 class AnthemTests(unittest.TestCase):

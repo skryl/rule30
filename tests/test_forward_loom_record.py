@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from forward_loom_balance import score
-from forward_loom_phase import GAP, PERIOD, age, boundary
-from forward_loom_record import geometry, schedule
-from sparse_tag import PROGRAM, source, write
+from research.compass_queue.overview.compass_queue import launch
+from research.forward_loom.balance.forward_loom_balance import score
+from research.forward_loom.phase.forward_loom_phase import GAP, PERIOD, age, boundary
+from research.forward_loom.record.forward_loom_record import geometry, schedule
+from research.general.sparse_tag.sparse_tag import PROGRAM, source, write
 
 
 class RecordTest(unittest.TestCase):

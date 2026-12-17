@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from orbits import EXE
-from queue_veto_surf import PAIRS, board, body, direct, program, replay
+from research.general.orbits.orbits import EXE
+from research.queue_veto.surf.queue_veto_surf import PAIRS, board, body, direct, program, replay
 
 
 class Surf(unittest.TestCase):

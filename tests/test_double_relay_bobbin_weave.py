@@ -1,8 +1,8 @@
 import random
 import unittest
 
-from double_relay_bobbin_weave import Machine, PREFIX, encode, initial_word, instructions, track
-from rule30 import words
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import Machine, PREFIX, encode, initial_word, instructions, track
+from research.general.rule30.rule30 import words
 
 
 class WeaveTests(unittest.TestCase):

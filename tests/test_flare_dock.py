@@ -1,6 +1,6 @@
 import unittest
 
-from flare_dock import PERIOD, STEP, clocks, encode, inputs, move, observe, replay
+from research.flare.dock.flare_dock import PERIOD, STEP, clocks, encode, inputs, move, observe, replay
 
 
 class Dock(unittest.TestCase):

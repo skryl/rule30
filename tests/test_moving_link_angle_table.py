@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-import moving_link_angle as angle
-from moving_link_angle_table import page, search
+from research.moving.link_angle import moving_link_angle as angle
+from research.moving.link_angle.moving_link_angle_table import page, search
 
 
 class MovingLinkAngleTable(TestCase):

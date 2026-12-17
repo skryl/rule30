@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
-from moving_link_handoff import initial, replay
-from orbits import EXE
+from research.moving.link_handoff.moving_link_handoff import initial, replay
+from research.general.orbits.orbits import EXE
 
 
 class MovingLinkHandoff(TestCase):

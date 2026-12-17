@@ -1,9 +1,9 @@
 import os
 import unittest
 
-from tag_relay_apex_beat import baseline
-from track_chime_courier import DELAY as PREVIOUS, Q, period
-from track_chime_courier_join import DELAY, EPOCH, SITE, SLOT, START, gate, parameters, replay
+from research.tag_relay_apex.beat.tag_relay_apex_beat import baseline
+from research.track_chime.courier.track_chime_courier import DELAY as PREVIOUS, Q, period
+from research.track_chime.courier_join.track_chime_courier_join import DELAY, EPOCH, SITE, SLOT, START, gate, parameters, replay
 
 
 class JoinTests(unittest.TestCase):

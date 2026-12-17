@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from hidden_tile_adder import cascade, install, replay
+from research.hidden_tile.adder.hidden_tile_adder import cascade, install, replay
 
 
 class AdderTests(unittest.TestCase):

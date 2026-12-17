@@ -2,7 +2,7 @@ import itertools
 import os
 import unittest
 
-from track_flag import (
+from research.track_flag.overview.track_flag import (
     FIRST, INVERSE, LABELS, LAST, MARK, OPEN, PICK, SLOT, advance, chart,
     common, enabled, first_possible, header, replay,
 )

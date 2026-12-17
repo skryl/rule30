@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_geometric import ENDPOINT, RIGHT_UNIT
-from orbits import cone
-from recurrent import _evolve
-from two_five_zero import program, replay, source
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.geometric.double_tape_geometric import ENDPOINT, RIGHT_UNIT
+from research.general.orbits.orbits import cone
+from research.general.recurrent.recurrent import _evolve
+from research.two.five_zero.two_five_zero import program, replay, source
 
 
 class ZeroWireTest(unittest.TestCase):

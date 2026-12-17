@@ -2,15 +2,15 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from compass import stock
-from double_relay_guard import _border
-from double_tape_dispatch_loop import _material
-from double_tape_infinite import block
-from double_tape_probe_distance import GAP, control, countdown, read
-from double_tape_probe_machine import Pair
-from orbits import EXE
-from relay import packed
+from research.general.branches.branch import INVERSE_EXE
+from research.compass.overview.compass import stock
+from research.double_relay.guard.double_relay_guard import _border
+from research.double_tape.dispatch_loop.double_tape_dispatch_loop import _material
+from research.double_tape.infinite.double_tape_infinite import block
+from research.double_tape.probe_distance.double_tape_probe_distance import GAP, control, countdown, read
+from research.double_tape.probe_machine.double_tape_probe_machine import Pair
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import packed
 
 
 class Distance(unittest.TestCase):

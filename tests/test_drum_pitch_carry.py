@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from drum_pitch_carry import alternating, install, replay
+from research.drum.pitch_carry.drum_pitch_carry import alternating, install, replay
 
 
 class PitchCarryTests(unittest.TestCase):

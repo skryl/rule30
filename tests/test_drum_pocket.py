@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from compass_growth_counter_race import bit
-from drum_pocket import install, replay, schedule
+from research.compass_growth.counter_race.compass_growth_counter_race import bit
+from research.drum.pocket.drum_pocket import install, replay, schedule
 
 
 class DrumPocketTest(unittest.TestCase):

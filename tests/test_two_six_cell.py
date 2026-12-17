@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-import two_six as six
-import two_six_cell as cell
-from two_ray import EXAMPLE, State
+from research.two_six.overview import two_six as six
+from research.two_six.cell import two_six_cell as cell
+from research.two_ray.overview.two_ray import EXAMPLE, State
 
 
 class CellTest(unittest.TestCase):

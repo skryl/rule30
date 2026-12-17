@@ -1,9 +1,9 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, sample
-from rule30 import Row
-from watch_head_canal import PACKET, WALL, WRITE, install
-from watch_head_canal_gate import (
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
+from research.watch_head_canal.overview.watch_head_canal import PACKET, WALL, WRITE, install
+from research.watch_head_canal.gate.watch_head_canal_gate import (
     FALSE_PACKET, KEY, PIN_TIME, Comparison, gate, replay, restart,
 )
 

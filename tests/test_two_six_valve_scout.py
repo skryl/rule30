@@ -1,13 +1,13 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State, advance
-from two_ray_columns import Orbit
-from two_six import initial
-from two_six_log import LimitError, encode
-from two_six_rail import lane
-from two_six_valve import Reply
-from two_six_valve_scout import Scout, boot, dispatch, header
+from research.two_ray.overview.two_ray import State, advance
+from research.two_ray.overview.two_ray_columns import Orbit
+from research.two_six.overview.two_six import initial
+from research.two_six.log.two_six_log import LimitError, encode
+from research.two_six.rail.two_six_rail import lane
+from research.two_six.valve.two_six_valve import Reply
+from research.two_six.valve_scout.two_six_valve_scout import Scout, boot, dispatch, header
 
 
 class SixValveScoutTest(TestCase):
@@ -48,7 +48,7 @@ class SixValveScoutTest(TestCase):
                 dispatch(s, unit)
 
     def test_single_marker(self):
-        with patch("two_six_valve_scout.lane", side_effect=AssertionError), \
+        with patch("research.two_six.valve_scout.two_six_valve_scout.lane", side_effect=AssertionError), \
                 patch.object(Orbit, "column", side_effect=AssertionError):
             s, u = boot((("incX", 0),), State(0, 0, 0), 22, marker=True)
             port, (values, bit) = header(s, u)

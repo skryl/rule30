@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-from compass_bell_aperture_seven_twist import (
+from research.compass_bell.seven_twist.compass_bell_aperture_seven_twist import (
     GLYPHS, TABLE, controller, encode, read_time, replay, source, stream,
 )
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class GeneratedState(unittest.TestCase):

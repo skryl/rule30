@@ -1,9 +1,9 @@
 import unittest
 
-from coupler_afterimage import install
-from coupler_badge import tag
-from coupler_seal import raw
-from orbits import sample
+from research.coupler.afterimage.coupler_afterimage import install
+from research.coupler.badge.coupler_badge import tag
+from research.coupler.seal.coupler_seal import raw
+from research.general.orbits.orbits import sample
 
 
 class PhaseTests(unittest.TestCase):

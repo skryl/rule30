@@ -1,6 +1,6 @@
 import unittest
 
-from tag_relay_apex_lift import ARRIVE, LAND, SITE, TICKS, controls, replay, supply
+from research.tag_relay_apex.overview.tag_relay_apex_lift import ARRIVE, LAND, SITE, TICKS, controls, replay, supply
 
 
 class LandingTests(unittest.TestCase):

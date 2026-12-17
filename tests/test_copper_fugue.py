@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_chant import age
-from copper_fugue import LOOP, TERMINAL, geometry, latch, tiles, tracks
-from copper_loom import base, field
-from double_relay_bobbin_weave import encode
-from orbits import first
+from research.copper.chant.copper_chant import age
+from research.copper.fugue.copper_fugue import LOOP, TERMINAL, geometry, latch, tiles, tracks
+from research.copper.loom.copper_loom import base, field
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode
+from research.general.orbits.orbits import first
 
 
 class TestFugue(TestCase):

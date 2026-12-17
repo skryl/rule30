@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_queue_alarm import CATALOG, PERIOD, PROGRAM, Witness, cover, replay, stamp, witness
+from research.compass_queue.alarm.compass_queue_alarm import CATALOG, PERIOD, PROGRAM, Witness, cover, replay, stamp, witness
 
 
 class TestCompassQueueAlarm(TestCase):

@@ -2,7 +2,7 @@ import random
 import unittest
 from itertools import product
 
-import quick_library_pulse_deck as deck
+from research.quick_library.pulse_deck import quick_library_pulse_deck as deck
 
 
 PAIRS = ("00", "01", "10", "11")

@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from rule30 import words
-from watch_head_canal_layers import check, inspect, stack, stride
-from watch_head_canal_parity import parity, tape
+from research.general.rule30.rule30 import words
+from research.watch_head_canal.layers.watch_head_canal_layers import check, inspect, stack, stride
+from research.watch_head_canal.parity.watch_head_canal_parity import parity, tape
 
 
 class CanalLayers(TestCase):

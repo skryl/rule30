@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-import track_needle as needle
-from track_singleton import body
+from research.track.needle import track_needle as needle
+from research.track.singleton.track_singleton import body
 
 
 class NeedleTests(unittest.TestCase):

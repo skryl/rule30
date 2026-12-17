@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from quick_islands import loader
-from quick_islands_grove import coded, paired, replay, source, tape
+from research.quick.islands.quick_islands import loader
+from research.quick.islands_grove.quick_islands_grove import coded, paired, replay, source, tape
 
 
 class IslandsGrove(unittest.TestCase):

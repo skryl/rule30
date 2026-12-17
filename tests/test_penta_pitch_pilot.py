@@ -1,8 +1,8 @@
 """The auxiliary pilot row is a pure Rule 30 run."""
 import unittest
 
-from penta_pitch_pilot import ADMIT, SAMPLE, replay, seed
-from rule30 import Row
+from research.penta.pitch_pilot.penta_pitch_pilot import ADMIT, SAMPLE, replay, seed
+from research.general.rule30.rule30 import Row
 
 
 class Pilot(unittest.TestCase):

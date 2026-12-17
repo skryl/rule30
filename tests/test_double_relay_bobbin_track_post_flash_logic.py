@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from double_relay_bobbin_track_post_flash_logic import pins, stationary
+from research.double_relay_bobbin_track.post_flash_logic.double_relay_bobbin_track_post_flash_logic import pins, stationary
 
 
 class LiveLogic(unittest.TestCase):

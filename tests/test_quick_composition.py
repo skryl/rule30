@@ -1,14 +1,15 @@
+from research import REPO_ROOT
 import re
 import unittest
 from itertools import product
 from pathlib import Path
 
-import quick_composition as qc
+from research.quick.composition import quick_composition as qc
 
 
 class Composition(unittest.TestCase):
     def test_programs(self):
-        path = Path(qc.__file__).parent / "Rule30/QuickLabelCode.lean"
+        path = REPO_ROOT / "Rule30/QuickLabelCode.lean"
         codes = re.findall(r"=> 0x([0-9a-f]{128})", path.read_text())
         self.assertEqual(len(codes), 32)
         self.assertEqual(tuple((int(s, 16) >> (32*g)) & 0xffffffff

@@ -1,12 +1,12 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import packet
-from moving_reel import rule
-from moving_reel_sweep import block, neighboring, pairs, rail, replay
-from orbits import EXE
-from recurrent import _evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import packet
+from research.moving_reel.overview.moving_reel import rule
+from research.moving_reel.sweep.moving_reel_sweep import block, neighboring, pairs, rail, replay
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
 
 
 class MovingReelSweep(TestCase):

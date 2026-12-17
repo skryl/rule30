@@ -2,12 +2,12 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from double_relay_bobbin_track_locator import _trace
-from double_relay_bobbin_track_origin import prior, rank, start
-from double_relay_bobbin_track_solo import DARK, End, PADDED, Solo, compare, terminated
-from double_relay_bobbin_track_witness import replay
-from double_relay_bobbin_weave import encode
-from rule30 import Program
+from research.double_relay_bobbin_track.locator.double_relay_bobbin_track_locator import _trace
+from research.double_relay_bobbin_track.origin.double_relay_bobbin_track_origin import prior, rank, start
+from research.double_relay_bobbin_track.solo.double_relay_bobbin_track_solo import DARK, End, PADDED, Solo, compare, terminated
+from research.double_relay_bobbin_track.witness.double_relay_bobbin_track_witness import replay
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode
+from research.general.rule30.rule30 import Program
 
 
 class SoloTests(TestCase):

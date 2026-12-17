@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from moving_link_reload import replay, rewind
-from orbits import EXE
+from research.moving.link_reload.moving_link_reload import replay, rewind
+from research.general.orbits.orbits import EXE
 
 
 class MovingLinkReload(TestCase):

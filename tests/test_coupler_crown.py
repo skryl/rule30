@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from coupler_crown import check, depth, short
+from research.coupler.crown.coupler_crown import check, depth, short
 
 
 class CrownTests(unittest.TestCase):

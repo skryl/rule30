@@ -3,10 +3,10 @@ from pathlib import Path
 import re
 import unittest
 
-from recurrent import _evolve
-from two_feedback_compile import fast
-from two_feedback_five import MAPS, SLOTS
-from two_feedback_serial import (
+from research.general.recurrent.recurrent import _evolve
+from research.two_feedback.overview.two_feedback_compile import fast
+from research.two_feedback.five.two_feedback_five import MAPS, SLOTS
+from research.two_feedback.serial.two_feedback_serial import (
     HEAD, adaptive, address, clock, impulse, next_slot, position, replay, tape,
 )
 

@@ -1,9 +1,9 @@
 import unittest
 
-from queue_dial_dock import GATE, MASKS, VETOES, contact, station, timer
-from queue_dial_dual import guards
-from queue_dial_solo import votes
-from queue_dial_tri import source
+from research.queue_dial.dock.queue_dial_dock import GATE, MASKS, VETOES, contact, station, timer
+from research.queue_dial.dual.queue_dial_dual import guards
+from research.queue_dial.solo.queue_dial_solo import votes
+from research.queue_dial.tri.queue_dial_tri import source
 
 
 class DialDockTest(unittest.TestCase):

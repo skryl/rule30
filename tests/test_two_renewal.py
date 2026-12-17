@@ -2,9 +2,9 @@ from itertools import product
 from math import gcd, lcm
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from double_live_grid import State
-from two_renewal import due, horizon, install, periodic, program, replay, script, stationary, table
+from research.general.branches.branch import INVERSE_EXE
+from research.double.live_grid.double_live_grid import State
+from research.two.renewal.two_renewal import due, horizon, install, periodic, program, replay, script, stationary, table
 
 
 class RenewalTest(TestCase):

@@ -1,9 +1,9 @@
 import os
 import unittest
 
-from orbits import sample
-from queue_veto_aperture import full, gate_run, seed
-from rule30 import Row
+from research.general.orbits.orbits import sample
+from research.queue_veto.aperture.queue_veto_aperture import full, gate_run, seed
+from research.general.rule30.rule30 import Row
 
 
 class ApertureTests(unittest.TestCase):

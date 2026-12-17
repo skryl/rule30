@@ -3,9 +3,9 @@
 import unittest
 from itertools import product
 
-from compass_queue_flare import bit
-from orbits import sample
-from rule30 import Row
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 def inverse(word, last):

@@ -1,8 +1,8 @@
 import unittest
 
-import compass
-import double_tape_cycles as cycles
-from orbits import sample
+from research.compass.overview import compass
+from research.double_tape.cycles import double_tape_cycles as cycles
+from research.general.orbits.orbits import sample
 
 
 class Cycles(unittest.TestCase):

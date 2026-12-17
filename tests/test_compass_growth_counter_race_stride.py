@@ -1,14 +1,14 @@
 import random
 import unittest
 
-from compass_growth_counter_race_march import (
+from research.compass_growth.counter_race_march.compass_growth_counter_race_march import (
     COLLECT, EAST, FIRST_WEST, HALF, STOP, TABLE, WEST, replay as old_replay,
 )
-from compass_growth_counter_race_stride import (
+from research.compass_growth.counter_race_stride.compass_growth_counter_race_stride import (
     Column, Watch, endpoint, move, panel, replay, route, tick,
 )
-from forward_loom_weave import step
-from two_ray import State, validate
+from research.forward_loom.weave.forward_loom_weave import step
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestStride(unittest.TestCase):

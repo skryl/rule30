@@ -1,8 +1,8 @@
 import unittest
 
-from flare_first import bit
-from orbits import EXE
-from track_chime_short import ALLOWED, board, loss, replay
+from research.flare.first.flare_first import bit
+from research.general.orbits.orbits import EXE
+from research.track_chime.short.track_chime_short import ALLOWED, board, loss, replay
 
 
 class ShortClockTest(unittest.TestCase):

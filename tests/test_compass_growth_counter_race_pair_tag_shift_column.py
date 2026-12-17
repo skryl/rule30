@@ -1,11 +1,11 @@
 import itertools
 import unittest
 
-from compass_growth_counter_race_pair_tag_shift import PROGRAM, block, encode, tape
-from compass_growth_counter_race_pair_tag_shift_column import (
+from research.compass_growth.counter_race_pair_tag_shift.compass_growth_counter_race_pair_tag_shift import PROGRAM, block, encode, tape
+from research.compass_growth.counter_race_pair_tag_shift_column.compass_growth_counter_race_pair_tag_shift_column import (
     EMPTY, IDLE, Token, install, observe, receive, replay,
 )
-from orbits import first, sample
+from research.general.orbits.orbits import first, sample
 
 
 class TestShiftColumn(unittest.TestCase):

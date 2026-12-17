@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import recurrent_append as ra
+from research.general.append import recurrent_append as ra
 
 
 class AppendTests(unittest.TestCase):

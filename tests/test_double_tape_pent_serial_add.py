@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from double_tape_pent import table
-from double_tape_pent_serial_add import ENTER, EXIT, Word, compare, replay
-from double_tape_remote import patch
+from research.double_tape_pent.overview.double_tape_pent import table
+from research.double_tape_pent.serial_add.double_tape_pent_serial_add import ENTER, EXIT, Word, compare, replay
+from research.double_tape.remote.double_tape_remote import patch
 
 
 class SerialAddTest(unittest.TestCase):

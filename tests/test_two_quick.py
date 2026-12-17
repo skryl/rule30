@@ -1,6 +1,6 @@
 import unittest
 
-from two_quick import State, debit_y, replay, seed, tape, verify
+from research.two.quick.two_quick import State, debit_y, replay, seed, tape, verify
 
 
 class QuickTest(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from canal_ballot import defects, history, install, replay
+from research.canal.ballot.canal_ballot import defects, history, install, replay
 
 
 class Ballot(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_skein import field, replay, source
+from research.copper.skein.copper_skein import field, replay, source
 
 
 class TestSkein(TestCase):

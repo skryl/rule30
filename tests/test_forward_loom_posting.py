@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from forward_loom_offset import BLOCK, raw
-from forward_loom_posting import TOKENS, schedule
-from sparse_tag import OFFSET, PROGRAM, U
+from research.compass_queue.overview.compass_queue import launch
+from research.forward_loom.offset.forward_loom_offset import BLOCK, raw
+from research.forward_loom.posting.forward_loom_posting import TOKENS, schedule
+from research.general.sparse_tag.sparse_tag import OFFSET, PROGRAM, U
 
 
 class PostingTest(unittest.TestCase):

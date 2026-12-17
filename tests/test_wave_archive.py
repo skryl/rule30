@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from relay import evolve, packed
-from wave_archive import DOCK, PERIOD, background, padded, prefix, records, replay, seed, window
-from wave_tape import replay as wave
+from research.general.packets.relay import evolve, packed
+from research.general.wave_archive.wave_archive import DOCK, PERIOD, background, padded, prefix, records, replay, seed, window
+from research.general.wave_tape.wave_tape import replay as wave
 
 PAIRS = tuple(product((0, 1), repeat=2))
 

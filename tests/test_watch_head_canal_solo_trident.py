@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import watch_head_canal_solo_trident as trident
+from research.watch_head_canal.solo_trident import watch_head_canal_solo_trident as trident
 
 
 class TridentTests(unittest.TestCase):

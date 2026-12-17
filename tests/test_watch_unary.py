@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-import watch_unary as u
-from watched import locked
+from research.watch.unary import watch_unary as u
+from research.general.watched.watched import locked
 
 
 class CounterTest(unittest.TestCase):

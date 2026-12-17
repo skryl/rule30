@@ -2,11 +2,11 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_probe_autonomous import local, marker, restored, script, width
-from double_tape_probe_distance import GAP
-from double_tape_probe_machine import Pair
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.probe_autonomous.double_tape_probe_autonomous import local, marker, restored, script, width
+from research.double_tape.probe_distance.double_tape_probe_distance import GAP
+from research.double_tape.probe_machine.double_tape_probe_machine import Pair
+from research.general.orbits.orbits import EXE
 
 
 class Autonomous(unittest.TestCase):

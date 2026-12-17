@@ -1,9 +1,9 @@
 import unittest
 
-import interleave
-from orbits import sample
-from ruler import SEED
-from tapped import Controller, simultaneous
+from research.general.tapped import interleave
+from research.general.orbits.orbits import sample
+from research.general.ruler.ruler import SEED
+from research.general.tapped.tapped import Controller, simultaneous
 
 
 class TestInterleave(unittest.TestCase):

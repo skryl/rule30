@@ -1,7 +1,7 @@
 import unittest
 
-import compass_bell_crest_tempo_field_carry_rondo as rondo
-from watch_head_canal import SAFE, verify_safe
+from research.tempo.field_carry_rondo import compass_bell_crest_tempo_field_carry_rondo as rondo
+from research.watch_head_canal.overview.watch_head_canal import SAFE, verify_safe
 
 
 class RondoTests(unittest.TestCase):

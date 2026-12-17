@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-import quick_library_lookup as lookup
-from quick_library_braid import PAIRS
-from quick_library_pace import score
+from research.quick_library.lookup import quick_library_lookup as lookup
+from research.quick_library.braid.quick_library_braid import PAIRS
+from research.quick_library.pace.quick_library_pace import score
 
 
 class Lookup(unittest.TestCase):

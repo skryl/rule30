@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from relay import evolve, packed
-from wave_tape import COMMANDS, LEFT, WIDTH, _round, prefix, records, replay, seed, stream, window
+from research.general.packets.relay import evolve, packed
+from research.general.wave_tape.wave_tape import COMMANDS, LEFT, WIDTH, _round, prefix, records, replay, seed, stream, window
 
 PAIRS = tuple(product((0, 1), repeat=2))
 

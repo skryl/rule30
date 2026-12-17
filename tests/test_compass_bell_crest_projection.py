@@ -2,8 +2,8 @@
 import random
 import unittest
 
-import compass_bell_crest_projection as a
-from rule30 import Program, words
+from research.compass_bell.crest_projection import compass_bell_crest_projection as a
+from research.general.rule30.rule30 import Program, words
 
 
 class ProjectionTest(unittest.TestCase):

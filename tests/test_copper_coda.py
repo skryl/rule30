@@ -1,9 +1,9 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from copper_carillon import WORDS, step
-from copper_coda import SPIN, reports, station
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.copper.carillon.copper_carillon import WORDS, step
+from research.copper.coda.copper_coda import SPIN, reports, station
+from research.general.orbits.orbits import EXE
 
 
 class TestCoda(TestCase):

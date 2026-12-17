@@ -3,13 +3,13 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from orbits import sample
-from quick_stop_aperture import (
+from research.general.orbits.orbits import sample
+from research.quick_stop.aperture.quick_stop_aperture import (
     BLOCKS, OUT, classify, colors, graphs, histories, tables,
 )
-from quick_stop_chord import board
-from quick_stop_free import install
-from quick_stop_triplet import encode
+from research.quick_stop.chord.quick_stop_chord import board
+from research.quick_stop.free.quick_stop_free import install
+from research.quick_stop.triplet.quick_stop_triplet import encode
 
 
 class ApertureTests(unittest.TestCase):

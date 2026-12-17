@@ -1,9 +1,9 @@
 import unittest
 
-import double_relay_bobbin_track_meet as meet
-from orbits import sample
-from track_beacon import walk
-from watch_head_canal_solo import install
+from research.double_relay_bobbin_track.meet import double_relay_bobbin_track_meet as meet
+from research.general.orbits.orbits import sample
+from research.track.beacon.track_beacon import walk
+from research.watch_head_canal.solo.watch_head_canal_solo import install
 
 
 class MeetingTests(unittest.TestCase):

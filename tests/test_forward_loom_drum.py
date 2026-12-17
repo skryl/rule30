@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from forward_loom_drum import Report, patch, replay, rhythm, source, tape, window
+from research.forward_loom.drum.forward_loom_drum import Report, patch, replay, rhythm, source, tape, window
 
 
 class DrumTest(unittest.TestCase):

@@ -1,8 +1,8 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from moving_reel_bridge import calendar, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.moving_reel.bridge.moving_reel_bridge import calendar, replay
+from research.general.orbits.orbits import EXE
 
 
 class Bridge(TestCase):

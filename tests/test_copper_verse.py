@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_anthem import heartbeat
-from copper_verse import appointment, compiled, rank
-from double_relay_bobbin_track_latch import latch
-from double_relay_bobbin_weave import encode
-from track_beacon import distance, walk
+from research.copper.anthem.copper_anthem import heartbeat
+from research.copper.verse.copper_verse import appointment, compiled, rank
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import latch
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode
+from research.track.beacon.track_beacon import distance, walk
 
 
 class TestVerse(TestCase):

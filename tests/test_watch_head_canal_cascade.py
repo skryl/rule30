@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_cascade import DELAYED, PAIRS, packed, replay
+from research.watch_head_canal.cascade.watch_head_canal_cascade import DELAYED, PAIRS, packed, replay
 
 
 class CanalCascadeTests(unittest.TestCase):

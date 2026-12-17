@@ -1,6 +1,6 @@
 import unittest
 
-from crossing import Layout, replay, verify, verify_all
+from research.general.crossing.crossing import Layout, replay, verify, verify_all
 
 
 def scalar(layout, flip=None):

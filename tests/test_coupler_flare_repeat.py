@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_flare_repeat import FIRST, LOSS, SECOND, WORD, dates, replay
+from research.coupler.flare_repeat.coupler_flare_repeat import FIRST, LOSS, SECOND, WORD, dates, replay
 
 
 class FlareRepeatTests(unittest.TestCase):

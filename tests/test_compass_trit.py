@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from compass_chime import Line
-from compass_gray import Words, state
-from compass_sweep import path, target
-from compass_trit import (code, command, compare, edge, initial, moment, pack,
+from research.compass.chime.compass_chime import Line
+from research.compass.gray.compass_gray import Words, state
+from research.compass.sweep.compass_sweep import path, target
+from research.compass.trit.compass_trit import (code, command, compare, edge, initial, moment, pack,
                           pair, registers, replay, valid, zero_signal)
 
 

@@ -1,7 +1,7 @@
 import unittest
 
-from copper_guard_octave import WEST, cap, initial, replay, timed
-from orbits import first
+from research.copper_guard.octave.copper_guard_octave import WEST, cap, initial, replay, timed
+from research.general.orbits.orbits import first
 
 
 class OctaveTests(unittest.TestCase):

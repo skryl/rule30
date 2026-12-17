@@ -1,8 +1,8 @@
 import unittest
 
-import double_relay_bobbin_track_origin as origin
-from compass_queue import launch
-from rule30 import Program, Row, words
+from research.double_relay_bobbin_track.origin import double_relay_bobbin_track_origin as origin
+from research.compass_queue.overview.compass_queue import launch
+from research.general.rule30.rule30 import Program, Row, words
 
 
 class OriginTests(unittest.TestCase):

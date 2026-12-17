@@ -1,10 +1,15 @@
 # Unfinished Rule 30 research
 
+For the current work, see the [research directory](../research/README.md)
+and [handoff](../research/project/handoff/README.md). This folder preserves earlier
+experiments. To reproduce a dated checkpoint with its original filenames
+and imports, use the revision linked below.
+
 **Paused on 16 December 2026.** Start with
 [GitHub issue #9](https://github.com/skryl/rule30/issues/9) and the
-[December 16 checkpoint](2026-12-16/README.md) for the six assignments,
+[December 16 checkpoint](https://github.com/skryl/rule30/blob/52f58b65c4c024cb6dd6ddf817bfcdabb7fe5061/wip/2026-12-16/README.md) for the six assignments,
 proof status, outstanding drafts and restart commands. The
-[agent brief](../HANDOFF.md) and [December 15 checkpoint](checkpoint/README.md)
+[agent brief](../research/project/handoff/README.md) and [December 15 checkpoint](checkpoint/README.md)
 also preserve earlier work.
 
 ## Earlier work
@@ -17,12 +22,12 @@ for the results that have moved into the main library and theorem audit.
 
 | Directory | Research and verified results |
 | --- | --- |
-| [autonomous](autonomous/) | [Carry scans](../WATCH_HEAD_CONTACT.md), [selective writes and readback](../WATCH_HEAD_CHOICE.md) and [distant operands](../WATCH_HEAD_DISPATCH.md) |
-| [cross-control](cross-control/) | [Returning shuttle choices](../QUAD_SHUTTLE_JOIN.md), [a 368-tick selector](../QUAD_FUNNEL.md) and [a pulse that crosses a tape](../QUAD_GLIDER.md) |
-| [forward](forward/) | [Two writable outputs](../DUAL.md), [repeated gates](../FORWARD_ARRAY.md) and [a growing chain of selections](../FORWARD_CHAIN.md) |
-| [reversible](reversible/) | [Register actions on return](../TRANSIT_FACTORS.md), [optimal programs](../TRANSIT_RETURN.md) and [recurring gate inputs](../TRANSIT_FRONT.md) |
-| [sections](sections/) | [All 32,768 four-bit programs](../COMPASS_FOUR.md) and [a signed register](../COMPASS_FOUR_SIGNED.md) |
-| [stationary](stationary/) | [Gates on two stored bits](../QUICK_LIBRARY.md), [a repeated address selector](../QUICK_LIBRARY_RETURN.md) and longer alarm searches |
+| [autonomous](autonomous/) | [Carry scans](../research/watch_head/contact/README.md), [selective writes and readback](../research/watch_head/choice/README.md) and [distant operands](../research/watch_head/dispatch/README.md) |
+| [cross-control](cross-control/) | [Returning shuttle choices](../research/quad/shuttle_join/README.md), [a 368-tick selector](../research/quad/funnel/README.md) and [a pulse that crosses a tape](../research/quad/glider/README.md) |
+| [forward](forward/) | [Two writable outputs](../research/general/dual/README.md), [repeated gates](../research/forward/array/README.md) and [a growing chain of selections](../research/forward/chain/README.md) |
+| [reversible](reversible/) | [Register actions on return](../research/transit/factors/README.md), [optimal programs](../research/transit/study_return/README.md) and [recurring gate inputs](../research/transit/front/README.md) |
+| [sections](sections/) | [All 32,768 four-bit programs](../research/compass/four/README.md) and [a signed register](../research/compass/four_signed/README.md) |
+| [stationary](stationary/) | [Gates on two stored bits](../research/quick_library/overview/README.md), [a repeated address selector](../research/quick_library/study_return/README.md) and longer alarm searches |
 | [simulator](simulator/) | The reference encoders have been integrated in [storage_reference.py](../tests/storage_reference.py) |
 
 The six demos from [observe.mjs](../docs/observe.mjs) and

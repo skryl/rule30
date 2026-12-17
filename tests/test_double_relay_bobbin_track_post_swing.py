@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_post_swing import alarms, replay, window
-from quick_library_steer import strip
+from research.double_relay_bobbin_track.post_swing.double_relay_bobbin_track_post_swing import alarms, replay, window
+from research.quick_library.steer.quick_library_steer import strip
 
 
 class TestSwing(TestCase):

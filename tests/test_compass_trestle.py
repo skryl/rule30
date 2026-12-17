@@ -1,11 +1,11 @@
 """Exact motion tests and comparison with direct autonomous Rule 30 rows."""
 import unittest
 
-import compass_trestle as trestle
-import forward_local
-from compass_queue import encode, header
-from orbits import EXE
-from rule30 import Program, words
+from research.compass.trestle import compass_trestle as trestle
+from research.forward.local import forward_local
+from research.compass_queue.overview.compass_queue import encode, header
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program, words
 
 
 def position(walker):

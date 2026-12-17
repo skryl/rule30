@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_twin_nor import automaton, board, replay, source
+from research.watch_head_canal.twin_nor.watch_head_canal_twin_nor import automaton, board, replay, source
 
 
 class TwinNorTests(unittest.TestCase):

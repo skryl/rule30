@@ -1,9 +1,9 @@
 import unittest
 
-from compass_queue import encode
-from rule30 import Program, words
-from track_quorum_dense import Columns, extend, lineage, marked
-from track_signal import table
+from research.compass_queue.overview.compass_queue import encode
+from research.general.rule30.rule30 import Program, words
+from research.track_quorum.dense.track_quorum_dense import Columns, extend, lineage, marked
+from research.track.signal.track_signal import table
 
 
 class DenseTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from coupler_badge import accepts, phases, tag
-from coupler_seal import raw, trace
+from research.coupler.badge.coupler_badge import accepts, phases, tag
+from research.coupler.seal.coupler_seal import raw, trace
 
 
 def words(k):

@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from double_counter import (BASE, CLOCK, MARKER, State, decode, edit_flags, install,
+from research.double.counter.double_counter import (BASE, CLOCK, MARKER, State, decode, edit_flags, install,
                             read_flags, read_mask, replay, restore, terminal, whole_step)
-from orbits import cone, sample
-from rule30 import Row
+from research.general.orbits.orbits import cone, sample
+from research.general.rule30.rule30 import Row
 
 
 class DoubleCounterTest(TestCase):

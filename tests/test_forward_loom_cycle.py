@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from forward_loom_cycle import HOLD, Report, frames, pair, replay
+from research.forward_loom.cycle.forward_loom_cycle import HOLD, Report, frames, pair, replay
 
 
 class CycleTests(unittest.TestCase):

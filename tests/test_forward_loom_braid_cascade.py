@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from forward_loom_braid_cascade import board, contact, first, replay, second, update
+from research.forward_loom_braid.cascade.forward_loom_braid_cascade import board, contact, first, replay, second, update
 
 
 class TestBraidCascade(unittest.TestCase):

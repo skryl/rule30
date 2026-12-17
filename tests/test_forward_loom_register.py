@@ -1,8 +1,8 @@
 """Register predictions, rejection of repeated pulses and physical routing."""
 from unittest import TestCase
 
-from compass_queue_flare import bit
-from forward_loom_register import LONG, OFFSETS, SEEDS, encode, replay, update
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.forward_loom.register.forward_loom_register import LONG, OFFSETS, SEEDS, encode, replay, update
 
 
 class TestForwardLoomRegister(TestCase):

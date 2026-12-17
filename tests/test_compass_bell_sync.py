@@ -2,10 +2,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from compass_bell import Target, encode_program
-from compass_bell_duet import EXAMPLE, extra, scale
-from compass_bell_sync import Visit, brake, build, check, delay, native, replay, tint
-from rule30 import Program
+from research.compass_bell.overview.compass_bell import Target, encode_program
+from research.compass_bell.duet.compass_bell_duet import EXAMPLE, extra, scale
+from research.compass_bell.sync.compass_bell_sync import Visit, brake, build, check, delay, native, replay, tint
+from research.general.rule30.rule30 import Program
 
 
 class TestCompassBellSync(TestCase):

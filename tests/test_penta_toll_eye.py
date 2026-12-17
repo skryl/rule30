@@ -1,10 +1,10 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_toll_eye import MESSAGES, PACKETS, STATES, replay
-from penta_toll_station import CLOCK
-from recurrent import _evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta_toll.eye.penta_toll_eye import MESSAGES, PACKETS, STATES, replay
+from research.penta_toll.station.penta_toll_station import CLOCK
+from research.general.recurrent.recurrent import _evolve
 
 
 class EyeTests(TestCase):

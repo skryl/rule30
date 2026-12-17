@@ -2,8 +2,8 @@
 from itertools import product
 import unittest
 
-import compass_bell_crest_selector as s
-from orbits import EXE
+from research.compass_bell.crest_selector import compass_bell_crest_selector as s
+from research.general.orbits.orbits import EXE
 
 
 class SelectorTest(unittest.TestCase):

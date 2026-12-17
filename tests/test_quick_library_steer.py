@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-import orbits
-import quick_library_steer as s
-from rule30 import Row
+from research.general.orbits import orbits
+from research.quick_library.steer import quick_library_steer as s
+from research.general.rule30.rule30 import Row
 
 
 class Steer(unittest.TestCase):

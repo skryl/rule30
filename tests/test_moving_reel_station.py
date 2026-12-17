@@ -1,14 +1,14 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from cyclic_scan_twin import TAKE
-from hidden_tile_holly_nine_return import ARRIVE, packet
-from moving_reel import rule
-from moving_reel_station import (ANCHOR, ID, PERIOD, PROMOTE, SEND, SETTLE,
+from research.general.branches.branch import INVERSE_EXE
+from research.cyclic.scan_twin.cyclic_scan_twin import TAKE
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import ARRIVE, packet
+from research.moving_reel.overview.moving_reel import rule
+from research.moving_reel.station.moving_reel_station import (ANCHOR, ID, PERIOD, PROMOTE, SEND, SETTLE,
                                  WORDS, literal, replay, step)
-from orbits import EXE
-from recurrent import _evolve
-from two_feedback_five import PACKETS
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
+from research.two_feedback.five.two_feedback_five import PACKETS
 
 
 class MovingReelStation(TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_twin_nor_fifo import modes, pair, replay, source
+from research.watch_head_canal.twin_nor_fifo.watch_head_canal_twin_nor_fifo import modes, pair, replay, source
 
 
 class TwinNorFIFOTests(unittest.TestCase):

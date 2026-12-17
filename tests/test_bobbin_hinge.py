@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from bobbin_hinge import (CASES, HIGH, PATHS, State, history, insert,
+from research.bobbin.hinge.bobbin_hinge import (CASES, HIGH, PATHS, State, history, insert,
                          last_frame, neutral, patched, replay)
-from forward_loom_bobbin_fifo import scan, send
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import scan, send
 
 
 class HingeTests(unittest.TestCase):

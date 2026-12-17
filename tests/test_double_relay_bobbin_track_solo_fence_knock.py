@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from double_relay_bobbin_track_solo_fence_knock import assemble, listen, replay
-from double_relay_bobbin_track_solo_fence_pair import generated
+from research.double_relay_bobbin_track.solo_fence_knock.double_relay_bobbin_track_solo_fence_knock import assemble, listen, replay
+from research.double_relay_bobbin_track.solo_fence_pair.double_relay_bobbin_track_solo_fence_pair import generated
 
 
 class KnockTests(TestCase):

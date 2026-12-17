@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from rule30 import Row
-from two_ray import State
-from two_six_valve import evolve
-from two_six_valve_rotor import (SITES, TABLE, alarm, block, compile_row, frame,
+from research.general.rule30.rule30 import Row
+from research.two_ray.overview.two_ray import State
+from research.two_six.valve.two_six_valve import evolve
+from research.two_six.valve_rotor.two_six_valve_rotor import (SITES, TABLE, alarm, block, compile_row, frame,
                                  head, period, pulses, read)
 
 

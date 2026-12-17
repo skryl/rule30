@@ -1,6 +1,6 @@
 import unittest
 
-from quick_stop_cadence_duet import INPUT, SINGLE, SUPPORT, UNFOLD, replay, seed
+from research.quick_stop.cadence_duet.quick_stop_cadence_duet import INPUT, SINGLE, SUPPORT, UNFOLD, replay, seed
 
 
 class DuetTests(unittest.TestCase):

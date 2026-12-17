@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_sixteen_ten import ARRIVE, BEAT, KEY, TAPS, replay, trace
-from hidden_tile_holly_sixteen_pass import DELAY
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_sixteen_ten.hidden_tile_holly_sixteen_ten import ARRIVE, BEAT, KEY, TAPS, replay, trace
+from research.hidden_tile.holly_sixteen_pass.hidden_tile_holly_sixteen_pass import DELAY
+from research.general.orbits.orbits import EXE
 
 
 class SixteenTenTests(unittest.TestCase):

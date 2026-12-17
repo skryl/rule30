@@ -1,6 +1,6 @@
 import unittest
 
-from compass_growth_counter_race_pair_tag import (
+from research.compass_growth.counter_race_pair_tag.compass_growth_counter_race_pair_tag import (
     PROGRAM, TAILS, encode, first_suffix, observe, parse, replay, tape, wire,
 )
 

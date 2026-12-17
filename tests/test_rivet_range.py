@@ -6,7 +6,7 @@ from subprocess import check_output, run
 from tempfile import TemporaryDirectory
 import unittest
 
-from rivet_range import locate, observe
+from research.compass_bell_seven_sound.rivet_range.rivet_range import locate, observe
 
 
 class RangeTest(unittest.TestCase):
@@ -31,7 +31,7 @@ class RangeTest(unittest.TestCase):
             self.skipTest("C++ compiler unavailable")
         with TemporaryDirectory() as temp:
             exe = Path(temp)/"extend"
-            src = Path(__file__).resolve().parents[1]/"rivet_range.cpp"
+            src = Path(__file__).resolve().parents[1]/"native/rivet_range.cpp"
             run([*command, "-std=c++17", "-O3", str(src), "-o", str(exe)], check=True)
             raw = check_output([str(exe)], text=True).splitlines()
             self.assertEqual(raw[:2], ["1 10980 10980", "2 508 11488"])

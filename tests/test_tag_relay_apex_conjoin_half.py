@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_apex_conjoin_half import (
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.conjoin_half.tag_relay_apex_conjoin_half import (
     AGAIN, PAIR, PAIRS, RESULTS, WORDS, certificates, changes, replay, tick,
 )
 

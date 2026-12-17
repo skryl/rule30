@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from compass_queue import launch
-from compass_queue_mask import PANEL, degree, masks, plan, strip, steps, tape, verify, weight, words
+from research.compass_queue.overview.compass_queue import launch
+from research.compass_queue.mask.compass_queue_mask import PANEL, degree, masks, plan, strip, steps, tape, verify, weight, words
 
 
 class TestCompassQueueMask(TestCase):

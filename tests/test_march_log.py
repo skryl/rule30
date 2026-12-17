@@ -1,6 +1,6 @@
 import unittest
 
-from march_log import program, read, replay
+from research.march.log.march_log import program, read, replay
 
 
 class LogTests(unittest.TestCase):

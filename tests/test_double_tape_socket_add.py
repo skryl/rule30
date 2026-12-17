@@ -1,10 +1,10 @@
 import unittest
 
-from double_tape_cascade import compile_body
-from double_tape_socket_add import HELPER, certificates, install, replay, scale
-from double_tape_rhythm import feedback
-from orbits import cone, sample
-from relay import packed
+from research.double_tape.cascade.double_tape_cascade import compile_body
+from research.double_tape.socket_add.double_tape_socket_add import HELPER, certificates, install, replay, scale
+from research.double_tape.rhythm.double_tape_rhythm import feedback
+from research.general.orbits.orbits import cone, sample
+from research.general.packets.relay import packed
 
 
 class UnitTransferTests(unittest.TestCase):

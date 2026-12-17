@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from rule30 import Row, words
-from track_heartbeat_signal import outside, windows
+from research.general.rule30.rule30 import Row, words
+from research.track.heartbeat_signal.track_heartbeat_signal import outside, windows
 
 
 class SignalTests(unittest.TestCase):

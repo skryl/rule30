@@ -3,7 +3,7 @@ from io import StringIO
 from pathlib import Path
 import unittest
 
-from canal_ancestry_chart import incoming, install, lean, trial, warnings
+from research.canal.ancestry_eight.canal_ancestry_chart import incoming, install, lean, trial, warnings
 
 
 class TestAncestryChart(unittest.TestCase):

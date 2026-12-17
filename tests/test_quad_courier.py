@@ -4,9 +4,9 @@ import itertools
 import random
 import unittest
 
-from orbits import cone, sample
-import quad_courier as c
-from rule30 import Row
+from research.general.orbits.orbits import cone, sample
+from research.quad.courier import quad_courier as c
+from research.general.rule30.rule30 import Row
 
 
 class CourierTests(unittest.TestCase):

@@ -1,10 +1,10 @@
 import unittest
 from collections import deque
 
-from bobbin_weft import accepted, advance, counters, enter, horizon, lanes, resume, timing
-from copper_guard_atlas import program
-from forward_loom_bobbin_counter import LOW, follow, seed
-from rule30 import words
+from research.bobbin.weft.bobbin_weft import accepted, advance, counters, enter, horizon, lanes, resume, timing
+from research.copper_guard.atlas.copper_guard_atlas import program
+from research.forward_loom_bobbin.counter.forward_loom_bobbin_counter import LOW, follow, seed
+from research.general.rule30.rule30 import words
 
 
 class WeftTests(unittest.TestCase):

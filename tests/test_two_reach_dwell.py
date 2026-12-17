@@ -1,14 +1,14 @@
 from itertools import islice, product
 from unittest import TestCase
 
-from double_live_grid import Instruction as I, State
-from double_live_paths import read
-from orbits import sample
-from two_feedback_five import PACKETS, evaluate
-from two_feedback_serial import clock
-import two_reach_dwell as dwell
-import two_reach_first as first
-from two_reach_pool import catalog
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.double.live_paths.double_live_paths import read
+from research.general.orbits.orbits import sample
+from research.two_feedback.five.two_feedback_five import PACKETS, evaluate
+from research.two_feedback.serial.two_feedback_serial import clock
+from research.two_reach.dwell import two_reach_dwell as dwell
+from research.two_reach.first import two_reach_first as first
+from research.two_reach.pool.two_reach_pool import catalog
 
 
 class DwellTest(TestCase):

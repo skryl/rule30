@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell_aperture_digits import encode, lengths, parts, replay, source, tape
+from research.compass_bell.digits.compass_bell_aperture_digits import encode, lengths, parts, replay, source, tape
 
 
 class TestBellApertureDigits(TestCase):

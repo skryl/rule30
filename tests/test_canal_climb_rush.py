@@ -2,8 +2,8 @@ from itertools import product
 from pathlib import Path
 import unittest
 
-from canal_climb_choice import stock
-from canal_climb_rush import DELAYS, OFFSETS, board, certificate, replay
+from research.canal.climb_choice.canal_climb_choice import stock
+from research.canal.climb_rush.canal_climb_rush import DELAYS, OFFSETS, board, certificate, replay
 
 
 class TestRush(unittest.TestCase):

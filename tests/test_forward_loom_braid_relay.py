@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from forward_loom_braid_relay import READ, board, replay
+from research.forward_loom_braid.relay.forward_loom_braid_relay import READ, board, replay
 
 
 class TestBraidRelay(unittest.TestCase):

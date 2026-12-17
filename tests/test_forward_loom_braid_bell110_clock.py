@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_braid_bell110_clock import PERIOD, WORD, hits, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_braid.bell110_clock.forward_loom_braid_bell110_clock import PERIOD, WORD, hits, replay
+from research.general.orbits.orbits import EXE
 
 
 class Words(unittest.TestCase):

@@ -1,8 +1,8 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, sample
-from watch_head_canal import WALL
-from watch_head_canal_fork_full import (
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head_canal.overview.watch_head_canal import WALL
+from research.watch_head_canal.fork_full.watch_head_canal_fork_full import (
     CASES, INVERSE, T, WIDTH, alarm_time, install, replay, target, timing, west,
 )
 

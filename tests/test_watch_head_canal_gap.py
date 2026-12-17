@@ -2,9 +2,9 @@ from itertools import product
 from random import Random
 from unittest import TestCase
 
-from compass_bell_aperture_seven_socket import TABLE
-from watch_head_canal import WALL
-from watch_head_canal_gap import SHUT, install, replay, verify, west
+from research.compass_bell.seven_socket.compass_bell_aperture_seven_socket import TABLE
+from research.watch_head_canal.overview.watch_head_canal import WALL
+from research.watch_head_canal.gap.watch_head_canal_gap import SHUT, install, replay, verify, west
 
 
 class Gap(TestCase):

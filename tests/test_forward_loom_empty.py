@@ -1,9 +1,9 @@
 import unittest
 
-import forward_loom_empty as empty
-import forward_loom_pair as pair
-from forward_loom_switch import build, evaluate
-from rule30 import words
+from research.forward_loom.empty import forward_loom_empty as empty
+from research.forward_loom.pair import forward_loom_pair as pair
+from research.forward_loom.switch.forward_loom_switch import build, evaluate
+from research.general.rule30.rule30 import words
 
 
 class EmptyTest(unittest.TestCase):

@@ -1,11 +1,11 @@
 from math import gcd
 from unittest import TestCase
 
-from compass_bell import Target
-from compass_queue import launch
-from compass_siren import FLAG, encode, trace
-from compass_siren_retry import EXAMPLE, SWEEP, Sender, block, example
-from rule30 import Program
+from research.compass_bell.overview.compass_bell import Target
+from research.compass_queue.overview.compass_queue import launch
+from research.compass.siren.compass_siren import FLAG, encode, trace
+from research.compass.siren_retry.compass_siren_retry import EXAMPLE, SWEEP, Sender, block, example
+from research.general.rule30.rule30 import Program
 
 
 class TestRetry(TestCase):

@@ -1,12 +1,12 @@
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_pent_radix_commands import KEY, PINS, ROTATION, action, replay, routes
-from double_tape_pent_radix_seven import SIX
-from hidden_tile_holly_home import PERIOD
-from hidden_tile_holly_six import ANCHOR
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.radix_commands.double_tape_pent_radix_commands import KEY, PINS, ROTATION, action, replay, routes
+from research.double_tape_pent.radix_seven.double_tape_pent_radix_seven import SIX
+from research.hidden_tile.holly_home.hidden_tile_holly_home import PERIOD
+from research.hidden_tile.holly_six.hidden_tile_holly_six import ANCHOR
+from research.general.orbits.orbits import EXE
 
 
 def commands(bits):

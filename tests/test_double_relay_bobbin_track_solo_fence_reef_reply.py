@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_solo_fence_reef import EMIT, STOCK, mux
-from double_relay_bobbin_track_solo_fence_reef_reply import listen, program, replay
+from research.double_relay_bobbin_track.solo_fence_reef.double_relay_bobbin_track_solo_fence_reef import EMIT, STOCK, mux
+from research.double_relay_bobbin_track.solo_fence_reef_reply.double_relay_bobbin_track_solo_fence_reef_reply import listen, program, replay
 
 
 class ReplyTests(TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from flare_intercept import PERIOD, Pin, encode, follow, inputs, replay
+from research.flare.intercept.flare_intercept import PERIOD, Pin, encode, follow, inputs, replay
 
 
 class Intercept(unittest.TestCase):

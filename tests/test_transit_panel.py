@@ -1,7 +1,7 @@
 import unittest
 
-from transit_instruction import ROOT
-from transit_panel import (CUT, FINISH, TICKS, Command, SHARED, UPPER, apply,
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.panel.transit_panel import (CUT, FINISH, TICKS, Command, SHARED, UPPER, apply,
                            catalog, compact, crossing, intervention, observation,
                            replay_crossing, schedule, short, verify_pair)
 

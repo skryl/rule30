@@ -1,7 +1,7 @@
 import unittest
 
-from quick_stop_queue import CHANGES, DATES, STRIP, commands, encode, replay
-from quick_stop_free import EARLY, raw
+from research.quick_stop.queue.quick_stop_queue import CHANGES, DATES, STRIP, commands, encode, replay
+from research.quick_stop.free.quick_stop_free import EARLY, raw
 
 
 class QueueClock(unittest.TestCase):

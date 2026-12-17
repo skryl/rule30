@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_resend_rise import check, install, neutral, replay
+from research.compass_queue.flare_resend_rise.compass_queue_flare_resend_rise import check, install, neutral, replay
 
 
 class Rise(unittest.TestCase):

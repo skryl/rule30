@@ -2,8 +2,8 @@
 import random
 import unittest
 
-import compass_bell_crest_climb_path as p
-from rule30 import words
+from research.compass_bell.crest_climb_path import compass_bell_crest_climb_path as p
+from research.general.rule30.rule30 import words
 
 
 class PathTest(unittest.TestCase):

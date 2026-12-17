@@ -2,9 +2,9 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_loop import APPENDANTS, LOOP, MARK, PERIOD, cut, replay, source
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay.loop.tag_relay_loop import APPENDANTS, LOOP, MARK, PERIOD, cut, replay, source
 
 
 class Program(unittest.TestCase):

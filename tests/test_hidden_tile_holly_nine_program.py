@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_nine_program import TICKS, action, compile_table, keys
-from hidden_tile_holly_nine_return import replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_nine_program.hidden_tile_holly_nine_program import TICKS, action, compile_table, keys
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import replay
+from research.general.orbits.orbits import EXE
 
 
 class NineProgramTests(unittest.TestCase):

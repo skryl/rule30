@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_braid_duplex import board, first, pulse, replay, second, update
+from research.forward_loom_braid.duplex.forward_loom_braid_duplex import board, first, pulse, replay, second, update
 
 
 class TestBraidDuplex(unittest.TestCase):

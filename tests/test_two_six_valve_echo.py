@@ -2,11 +2,11 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State
-from two_six_log import LimitError, Stream
-from two_six_valve import Reply, install
-from two_six_valve_echo import Flags, forward, sense
-from two_six_valve_relay import compact, contact
+from research.two_ray.overview.two_ray import State
+from research.two_six.log.two_six_log import LimitError, Stream
+from research.two_six.valve.two_six_valve import Reply, install
+from research.two_six.valve_echo.two_six_valve_echo import Flags, forward, sense
+from research.two_six.valve_relay.two_six_valve_relay import compact, contact
 
 
 class SixValveEchoTest(TestCase):
@@ -27,8 +27,8 @@ class SixValveEchoTest(TestCase):
     def test_full_header_no_new_branch_seek(self):
         row, t = install((("incX", 0),), State(0, 0, 0))
         p = contact(Stream(row), t)
-        with patch("two_six_valve.seek", side_effect=AssertionError), \
-                patch("two_six_valve_relay.seek", side_effect=AssertionError):
+        with patch("research.two_six.valve.two_six_valve.seek", side_effect=AssertionError), \
+                patch("research.two_six.valve_relay.two_six_valve_relay.seek", side_effect=AssertionError):
             a, b = (forward(p.input(e), p.distance, p.context, show=True) for e in (0, 1))
         self.assertEqual(p.time+14-p.distance, 289139)
         self.assertEqual(a.sample, (1, 0, 0, (0, 1)))
@@ -38,9 +38,9 @@ class SixValveEchoTest(TestCase):
     def test_compact_common_time_and_opposite_branch(self):
         row, t = compact(0, 0)
         p = contact(Stream(row), t, short=True)
-        with patch("two_six_valve.seek", side_effect=AssertionError), \
-                patch("two_six_valve_relay.seek", side_effect=AssertionError), \
-                patch("two_six_valve_relay.read", side_effect=AssertionError):
+        with patch("research.two_six.valve.two_six_valve.seek", side_effect=AssertionError), \
+                patch("research.two_six.valve_relay.two_six_valve_relay.seek", side_effect=AssertionError), \
+                patch("research.two_six.valve_relay.two_six_valve_relay.read", side_effect=AssertionError):
             a, b = (forward(p.input(e), p.distance, p.context, short=True) for e in (0, 1))
         self.assertEqual(p.time+14-p.distance, 758163)
         self.assertEqual((p.time+a.sample.delay, p.time+b.sample.delay), (758185, 758185))

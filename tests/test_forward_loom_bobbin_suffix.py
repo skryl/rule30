@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from forward_loom_bobbin_fifo import generations, raw, scan, send
-from forward_loom_bobbin_suffix import budget, compile_suffix, shorten, step
-from rule30 import words
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import generations, raw, scan, send
+from research.forward_loom_bobbin.suffix.forward_loom_bobbin_suffix import budget, compile_suffix, shorten, step
+from research.general.rule30.rule30 import words
 
 
 class Suffix(unittest.TestCase):

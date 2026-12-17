@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_wake import replay as wake_replay, seed
-from coupler_window import check, replay
+from research.coupler.wake.coupler_wake import replay as wake_replay, seed
+from research.coupler.window.coupler_window import check, replay
 
 
 class TestWindow(unittest.TestCase):

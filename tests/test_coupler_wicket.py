@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from coupler_wicket import masks, mounted, replay, veto
+from research.coupler.wicket.coupler_wicket import masks, mounted, replay, veto
 
 
 class WicketTests(unittest.TestCase):

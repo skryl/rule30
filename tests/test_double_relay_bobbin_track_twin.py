@@ -1,7 +1,7 @@
 import unittest
 
-import double_relay_bobbin_track_symbolic as dag
-from double_relay_bobbin_track_twin import EXAMPLE, Layout, State, initial, read, replay, rows
+from research.double_relay_bobbin_track.symbolic import double_relay_bobbin_track_symbolic as dag
+from research.double_relay_bobbin_track.twin.double_relay_bobbin_track_twin import EXAMPLE, Layout, State, initial, read, replay, rows
 
 
 class TwinTests(unittest.TestCase):

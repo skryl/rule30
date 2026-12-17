@@ -1,7 +1,7 @@
 import unittest
 
-from forward_loom_escort import inverse, replay
-from forward_loom_weave import step
+from research.forward_loom.escort.forward_loom_escort import inverse, replay
+from research.forward_loom.weave.forward_loom_weave import step
 
 
 class EscortTest(unittest.TestCase):

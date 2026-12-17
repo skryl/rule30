@@ -1,10 +1,10 @@
 import unittest
 
-from compass_queue import body
-from double_relay_bobbin_track_latch import replay
-from double_relay_bobbin_track_latch_layout import clock
-from double_relay_bobbin_track_latch_sparse import reports
-from double_relay_bobbin_track_latch_uniform import CORRECTION, PAYLOAD, retained, witness
+from research.compass_queue.overview.compass_queue import body
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import replay
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch_layout import clock
+from research.double_relay_bobbin_track.latch_cache.double_relay_bobbin_track_latch_sparse import reports
+from research.double_relay_bobbin_track.latch_uniform.double_relay_bobbin_track_latch_uniform import CORRECTION, PAYLOAD, retained, witness
 
 
 class UniformTests(unittest.TestCase):

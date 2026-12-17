@@ -1,6 +1,6 @@
 import unittest
 
-from double_relay_bobbin_track_quiet_anchor_fork import Fork, TWO, history, physical, replay
+from research.double_relay_bobbin_track.quiet_anchor_fork.double_relay_bobbin_track_quiet_anchor_fork import Fork, TWO, history, physical, replay
 
 
 class ForkTest(unittest.TestCase):

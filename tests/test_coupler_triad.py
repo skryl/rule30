@@ -1,10 +1,10 @@
 import unittest
 from pathlib import Path
 
-from coupler_triad import GUARDS, guard_masks, replay
-from compass_queue_flare import bit
-from orbits import sample
-from rule30 import Row
+from research.coupler.triad.coupler_triad import GUARDS, guard_masks, replay
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class TriadTests(unittest.TestCase):

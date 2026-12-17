@@ -2,13 +2,13 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_pent_arithmetic import (
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.arithmetic.double_tape_pent_arithmetic import (
     DELAY, INPUT, MASK, OUTPUT, PERIOD, POLARITY, bank, gate, report, trial,
 )
-from orbits import EXE
-from relay import evolve
-from two_feedback_five import PACKETS
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
+from research.two_feedback.five.two_feedback_five import PACKETS
 
 FAST = INVERSE_EXE.is_file() and EXE.is_file()
 

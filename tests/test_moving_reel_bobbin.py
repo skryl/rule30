@@ -1,7 +1,7 @@
 import unittest
 
-from moving_reel_bobbin import replay, right, source, status
-from orbits import EXE
+from research.moving_reel.bobbin.moving_reel_bobbin import replay, right, source, status
+from research.general.orbits.orbits import EXE
 
 
 class BobbinTests(unittest.TestCase):

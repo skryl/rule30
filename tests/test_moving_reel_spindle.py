@@ -1,9 +1,9 @@
 import unittest
 
-from double_relay_bobbin_track_twin import rows
-from moving_reel_spindle import replay
-from moving_reel_spool import compact
-from two_ray import State
+from research.double_relay_bobbin_track.twin.double_relay_bobbin_track_twin import rows
+from research.moving_reel.spindle.moving_reel_spindle import replay
+from research.moving_reel.spool.moving_reel_spool import compact
+from research.two_ray.overview.two_ray import State
 
 
 class SpindleTest(unittest.TestCase):

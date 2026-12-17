@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from cyclic_scan import PIN
-from cyclic_scan_hub import Board, Plan, gates, layout, prepare, replay, seed, windows
-from orbits import EXE, sample
-from rule30 import Row
+from research.cyclic.scan.cyclic_scan import PIN
+from research.cyclic.scan_hub.cyclic_scan_hub import Board, Plan, gates, layout, prepare, replay, seed, windows
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
 
 
 FULL = Plan("101", ((6, 1),), (("nor", 0), ("keep", 0)))

@@ -2,8 +2,8 @@
 import unittest
 from itertools import product
 
-import compass_bell_crest_potential as a
-from rule30 import Program, words
+from research.compass_bell.crest_potential import compass_bell_crest_potential as a
+from research.general.rule30.rule30 import Program, words
 
 
 class PotentialTest(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from queue_veto_fuse_grid import replay
+from research.queue_veto.fuse_grid.queue_veto_fuse_grid import replay
 
 
 class GridTests(unittest.TestCase):

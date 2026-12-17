@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_beat import MEDIUM, NOTE, bit, pin, prepare, recover, replay, veto
-from orbits import sample
+from research.coupler.beat.coupler_beat import MEDIUM, NOTE, bit, pin, prepare, recover, replay, veto
+from research.general.orbits.orbits import sample
 
 
 class BeatTests(unittest.TestCase):

@@ -1,12 +1,12 @@
 import unittest
 
-from compass_growth import distances
-from compass_growth_counter_scale import (
+from research.compass_growth.overview.compass_growth import distances
+from research.compass_growth.counter_scale.compass_growth_counter_scale import (
     Config, decode, encode, initial, one_site, read, replay, sheet, step,
 )
-from compass_tally import evolve
-from orbits import EXE, cone, sample
-from rule30 import Row
+from research.compass.tally.compass_tally import evolve
+from research.general.orbits.orbits import EXE, cone, sample
+from research.general.rule30.rule30 import Row
 
 
 class TestCompassGrowthCounterScale(unittest.TestCase):

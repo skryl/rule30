@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_spindle import generated, reaches, replay, source
+from research.copper.spindle.copper_spindle import generated, reaches, replay, source
 
 
 class TestSpindle(TestCase):

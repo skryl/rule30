@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from copper_chord import (ANCHOR, HOT, PERIOD, WORDS, block, encode, initial,
+from research.general.branches.branch import INVERSE_EXE
+from research.copper.chord.copper_chord import (ANCHOR, HOT, PERIOD, WORDS, block, encode, initial,
                           reports, source, step, table, trace)
-from double_relay_bobbin_track_three import signals
-from orbits import EXE
+from research.double_relay_bobbin_track.three.double_relay_bobbin_track_three import signals
+from research.general.orbits.orbits import EXE
 
 
 class TestChord(TestCase):

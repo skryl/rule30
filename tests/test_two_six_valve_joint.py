@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from two_ray import State
-from two_six_valve import evolve
-from two_six_valve_joint import (CUTOFF, PATTERN, SITES, START, block, compile_row,
+from research.two_ray.overview.two_ray import State
+from research.two_six.valve.two_six_valve import evolve
+from research.two_six.valve_joint.two_six_valve_joint import (CUTOFF, PATTERN, SITES, START, block, compile_row,
                                  frame, hits, read, trial)
-from two_six_valve_rotor import TABLE
+from research.two_six.valve_rotor.two_six_valve_rotor import TABLE
 
 
 class SixValveJointTest(TestCase):

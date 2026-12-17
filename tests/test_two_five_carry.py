@@ -1,12 +1,12 @@
 import itertools
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape import _stock
-from orbits import EXE
-from relay import evolve, packed
-from two_five_carry import payload
-from two_five_resume import Signal, receiver
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.overview.double_tape import _stock
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve, packed
+from research.two.five_carry.two_five_carry import payload
+from research.two.five_resume.two_five_resume import Signal, receiver
 
 
 FAST = INVERSE_EXE.is_file() and EXE.is_file()

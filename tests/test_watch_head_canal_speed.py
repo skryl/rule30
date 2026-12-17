@@ -1,9 +1,9 @@
 from fractions import Fraction
 from unittest import TestCase
 
-from compass_queue import launch
-from rule30 import Program, words
-import watch_head_canal_speed as speed
+from research.compass_queue.overview.compass_queue import launch
+from research.general.rule30.rule30 import Program, words
+from research.watch_head_canal.speed import watch_head_canal_speed as speed
 
 
 class Speed(TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_veto_clash import check, records
+from research.queue_veto.clash.queue_veto_clash import check, records
 
 
 class ClashTests(unittest.TestCase):

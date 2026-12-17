@@ -2,11 +2,11 @@ import unittest
 from itertools import product
 from random import Random
 
-from double_relay_bobbin_track_heddle import install, replay as plain
-from double_relay_bobbin_track_heddle_ripple import (
+from research.double_relay_bobbin_track.heddle.double_relay_bobbin_track_heddle import install, replay as plain
+from research.double_relay_bobbin_track.heddle_ripple.double_relay_bobbin_track_heddle_ripple import (
     CONTACTS, GUARD, adjacent, check_priority, confirm, prefixes, replay,
 )
-from flare_first import packed
+from research.flare.first.flare_first import packed
 
 
 class RippleTests(unittest.TestCase):

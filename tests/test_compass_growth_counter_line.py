@@ -1,12 +1,12 @@
 import itertools
 import unittest
 
-from compass_growth_counter_line import (
+from research.compass_growth.counter_line.compass_growth_counter_line import (
     EXAMPLE, LEFT, OPS, apply, compile_line, driver, encode, pack, profile,
     replay, site, source, trace, unpack,
 )
-from orbits import EXE, sample
-from two_ray import State
+from research.general.orbits.orbits import EXE, sample
+from research.two_ray.overview.two_ray import State
 
 
 class TestControlLine(unittest.TestCase):

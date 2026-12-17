@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from rule30 import Row
-from track_heartbeat import horizon, witness
+from research.general.rule30.rule30 import Row
+from research.track.heartbeat.track_heartbeat import horizon, witness
 
 
 class EdgeTests(unittest.TestCase):

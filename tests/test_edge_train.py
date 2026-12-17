@@ -1,6 +1,6 @@
 import unittest
 
-from edge_train import board, letters, offset, replay, seed
+from research.general.edge_train.edge_train import board, letters, offset, replay, seed
 
 
 class EdgeTrain(unittest.TestCase):

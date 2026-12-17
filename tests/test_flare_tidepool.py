@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from flare_tidepool import certificates, install, late, place, prefix, queue, run, tape, trace
-from orbits import sample
+from research.flare.tidepool.flare_tidepool import certificates, install, late, place, prefix, queue, run, tape, trace
+from research.general.orbits.orbits import sample
 
 
 class Tidepool(unittest.TestCase):

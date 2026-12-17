@@ -2,7 +2,7 @@ import itertools
 import os
 import unittest
 
-import tag_relay_apex_lamp as lamp
+from research.tag_relay_apex.lamp import tag_relay_apex_lamp as lamp
 
 
 class LampTests(unittest.TestCase):

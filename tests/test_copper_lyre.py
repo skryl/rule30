@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from copper_lyre import FLAG, HIGH, LOW, encode, padding, replay, run_pass, schedule
-from rule30 import words
+from research.copper.lyre.copper_lyre import FLAG, HIGH, LOW, encode, padding, replay, run_pass, schedule
+from research.general.rule30.rule30 import words
 
 
 class TestLyre(TestCase):

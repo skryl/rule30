@@ -1,8 +1,8 @@
 import os
 import unittest
 
-from track_chime import phase_step
-from track_chime_beat import (BLOCK, SLOT, FULL_COST, WAITS, encode, gate, outcome,
+from research.track_chime.overview.track_chime import phase_step
+from research.track_chime.beat.track_chime_beat import (BLOCK, SLOT, FULL_COST, WAITS, encode, gate, outcome,
                               pad, parameters, period, replay, table)
 
 

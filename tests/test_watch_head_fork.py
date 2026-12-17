@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from orbits import EXE, cone, sample
-import watch_head_chip as chip
-import watch_head_fork as fork
+from research.general.orbits.orbits import EXE, cone, sample
+from research.watch_head.chip import watch_head_chip as chip
+from research.watch_head.fork import watch_head_fork as fork
 
 
 class Fork(unittest.TestCase):

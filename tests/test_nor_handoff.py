@@ -1,6 +1,6 @@
 import unittest
 
-from nor_handoff import links
+from research.general.nor_handoff.nor_handoff import links
 
 
 class TestNorHandoff(unittest.TestCase):

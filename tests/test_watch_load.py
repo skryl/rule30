@@ -1,6 +1,6 @@
 import unittest
 
-import watch_load as load
+from research.watch.load import watch_load as load
 
 
 class Loading(unittest.TestCase):

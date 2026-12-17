@@ -1,7 +1,7 @@
 import unittest
 from collections import Counter
 
-from quick_stop_free import (ARMED, FAST, LATE, SEED, SLOW, choose, encode, install,
+from research.quick_stop.free.quick_stop_free import (ARMED, FAST, LATE, SEED, SLOW, choose, encode, install,
                              operands, raw, replay, validate, verify)
 
 

@@ -1,6 +1,6 @@
 import unittest
 
-import compass
+from research.compass.overview import compass
 
 
 class CompassTest(unittest.TestCase):

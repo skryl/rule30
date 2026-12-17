@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_selvedge import (ANCHOR, PERIOD, SENSOR, padding, panel, replay, trace)
-from hidden_tile_holly_home import stock
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom.selvedge.forward_loom_selvedge import (ANCHOR, PERIOD, SENSOR, padding, panel, replay, trace)
+from research.hidden_tile.holly_home.hidden_tile_holly_home import stock
+from research.general.orbits.orbits import EXE
 
 
 class SelvedgeTests(unittest.TestCase):

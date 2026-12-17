@@ -2,7 +2,7 @@
 from itertools import product
 import unittest
 
-import compass_bell_crest_dial as a
+from research.compass_bell.crest_dial import compass_bell_crest_dial as a
 
 
 class DialTest(unittest.TestCase):

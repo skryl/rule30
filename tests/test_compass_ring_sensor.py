@@ -3,9 +3,9 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_ring import encode
-from compass_ring_sensor import band, column, covers, date, delayed, meter, recover
-from orbits import sample
+from research.compass.ring.compass_ring import encode
+from research.compass.ring_sensor.compass_ring_sensor import band, column, covers, date, delayed, meter, recover
+from research.general.orbits.orbits import sample
 
 
 class TestRingSensor(TestCase):

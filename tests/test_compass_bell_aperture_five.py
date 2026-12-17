@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from compass_bell_aperture_five import ACT, WORDS, encode, formula, install, replay
-from orbits import sample
-from rule30 import Row
+from research.compass_bell.five.compass_bell_aperture_five import ACT, WORDS, encode, formula, install, replay
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class TestBellApertureFive(TestCase):

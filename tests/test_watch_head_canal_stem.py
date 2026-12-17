@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_stem import check, field, header, hop, program
+from research.watch_head_canal.stem.watch_head_canal_stem import check, field, header, hop, program
 
 
 class StemTests(unittest.TestCase):

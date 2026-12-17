@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from queue_dial_collision import FLAG, IDLE, PROGRAM, build, replay, source
+from research.queue_dial.collision.queue_dial_collision import FLAG, IDLE, PROGRAM, build, replay, source
 
 
 class DialCollisionTest(TestCase):

@@ -2,8 +2,8 @@ from collections import Counter
 from itertools import product
 import unittest
 
-from transit_actions import action_bits, clock_bits, rank, residue, unrank
-from transit_taps import decisions, distribution, fastest, mean, periods, simulate
+from research.transit.actions.transit_actions import action_bits, clock_bits, rank, residue, unrank
+from research.transit.taps.transit_taps import decisions, distribution, fastest, mean, periods, simulate
 
 
 class TapsTest(unittest.TestCase):
@@ -35,6 +35,6 @@ class TapsTest(unittest.TestCase):
 
     def test_clock_needed(self):
         # A single tick at boundary 01 doubles the first three times.
-        from transit_actions import scan
+        from research.transit.actions.transit_actions import scan
         self.assertEqual(decisions(scan(3, (1,)), 0), (1, 1, 1))
         self.assertEqual(simulate((1, 1, 1)), (1, 1, 0))

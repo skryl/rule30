@@ -1,13 +1,13 @@
 import unittest
 
-from compass_growth_counter_race_cancel import meet
-from compass_growth_counter_race_division import labels, plan as pair_plan
-from compass_growth_counter_race_reader import decode as local_decode
-from compass_growth_counter_race_division import encode as pair_encode
-from compass_growth_counter_race_store import (
+from research.compass_growth.counter_race_cancel.compass_growth_counter_race_cancel import meet
+from research.compass_growth.counter_race_division.compass_growth_counter_race_division import labels, plan as pair_plan
+from research.compass_growth.counter_race_reader.compass_growth_counter_race_reader import decode as local_decode
+from research.compass_growth.counter_race_division.compass_growth_counter_race_division import encode as pair_encode
+from research.compass_growth.counter_race_store.compass_growth_counter_race_store import (
     decode, encode, history, inspect, intervene, plan, replay,
 )
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class TestStore(unittest.TestCase):

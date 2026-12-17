@@ -3,9 +3,9 @@ from pathlib import Path
 import re
 import unittest
 
-from recurrent import _evolve
-from recurrent_flow import BASE
-from two_feedback_rear import (
+from research.general.recurrent.recurrent import _evolve
+from research.general.recurrent.recurrent_flow import BASE
+from research.two_feedback.rear.two_feedback_rear import (
     MASK, PACKETS, READ, WIDTH, WRITE, board, check_prefix, delayed, packet, replay,
 )
 

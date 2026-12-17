@@ -1,6 +1,6 @@
 import unittest
 
-import front_dispatch as dispatch
+from research.general.traveling_dispatch import front_dispatch as dispatch
 
 
 class TravelingDispatch(unittest.TestCase):

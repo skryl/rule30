@@ -1,9 +1,9 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from double_relay_bobbin_track_solo import DARK
-from double_relay_bobbin_track_solo_moor import first_bit, fixture, two
-from rule30 import Program
+from research.double_relay_bobbin_track.solo.double_relay_bobbin_track_solo import DARK
+from research.double_relay_bobbin_track.solo_moor.double_relay_bobbin_track_solo_moor import first_bit, fixture, two
+from research.general.rule30.rule30 import Program
 
 
 class MoorTests(TestCase):

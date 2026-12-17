@@ -2,7 +2,7 @@
 
 import unittest
 
-from nor_router import address, advance, gate, reset_checks, site, visits
+from research.general.nor_router.nor_router import address, advance, gate, reset_checks, site, visits
 
 
 class TestNorRouter(unittest.TestCase):

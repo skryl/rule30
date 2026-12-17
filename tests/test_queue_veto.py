@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from compass_siren import FLAG, encode, trace
-from queue_veto import LIVE, TABLE, deletion, pair, witness
+from research.compass.siren.compass_siren import FLAG, encode, trace
+from research.queue_veto.overview.queue_veto import LIVE, TABLE, deletion, pair, witness
 
 
 class QueueVeto(TestCase):

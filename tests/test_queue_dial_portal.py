@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_dial_portal import prepare, replay
+from research.queue_dial.portal.queue_dial_portal import prepare, replay
 
 
 class Portal(unittest.TestCase):

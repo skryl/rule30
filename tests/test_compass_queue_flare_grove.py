@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from compass_queue_flare_grove import FRAME, TABLE, install, plan, replay, source
-from orbits import EXE
+from research.compass_queue.flare_grove.compass_queue_flare_grove import FRAME, TABLE, install, plan, replay, source
+from research.general.orbits.orbits import EXE
 
 
 class GroveTrials(TestCase):

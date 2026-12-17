@@ -1,11 +1,11 @@
 import unittest
 
-from rule30 import Program, words
-from track_pair_read import plan
-from track_pair_read_clock import clock
-from track_pair_read_serial import base, proposal
-from track_pair_read_short import appointment
-from track_pair_read_stretch import bits, budget, deadline, decode, path, ray, time
+from research.general.rule30.rule30 import Program, words
+from research.track_pair_read.overview.track_pair_read import plan
+from research.track_pair_read.overview.track_pair_read_clock import clock
+from research.track_pair_read.overview.track_pair_read_serial import base, proposal
+from research.track_pair_read.overview.track_pair_read_short import appointment
+from research.track_pair_read.overview.track_pair_read_stretch import bits, budget, deadline, decode, path, ray, time
 
 
 class StretchTest(unittest.TestCase):

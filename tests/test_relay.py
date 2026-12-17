@@ -1,9 +1,9 @@
 """The native search, Lean kernel and browser share the same packet witnesses."""
 import unittest
 
-from relay import ROOT, machines, loss
-import relay_lean
-import wire_machine_search
+from research.general.packets.relay import ROOT, machines, loss
+from research.general.packets import relay_lean
+from research.general.packets import wire_machine_search
 
 
 class Packets(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from orbits import EXE
-from queue_veto_sail import PAIRS, replay
+from research.general.orbits.orbits import EXE
+from research.queue_veto.sail.queue_veto_sail import PAIRS, replay
 
 
 class Sail(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-import two_halve as h
+from research.two.halve import two_halve as h
 
 
 class Halving(unittest.TestCase):

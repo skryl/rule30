@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from bobbin_lace_mark import code, command, short_check, verify
+from research.bobbin.lace_mark.bobbin_lace_mark import code, command, short_check, verify
 
 
 class LaceMarkTests(unittest.TestCase):

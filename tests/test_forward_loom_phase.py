@@ -1,12 +1,12 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from compass_queue_flare_focus import raw_origin, upper
-from forward_loom_duel import schedule
-from forward_loom_phase import GAP, PERIOD, age, boundary, shift
-from sparse_tag import PROGRAM
-from rule30 import Program
+from research.compass_queue.overview.compass_queue import launch
+from research.compass_queue.flare_focus.compass_queue_flare_focus import raw_origin, upper
+from research.forward_loom.duel.forward_loom_duel import schedule
+from research.forward_loom.phase.forward_loom_phase import GAP, PERIOD, age, boundary, shift
+from research.general.sparse_tag.sparse_tag import PROGRAM
+from research.general.rule30.rule30 import Program
 
 
 class PhaseTest(unittest.TestCase):

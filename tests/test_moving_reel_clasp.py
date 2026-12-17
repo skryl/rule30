@@ -1,7 +1,7 @@
 import unittest
 
-from moving_reel_clasp import replay
-from two_ray import State
+from research.moving_reel.clasp.moving_reel_clasp import replay
+from research.two_ray.overview.two_ray import State
 
 
 class ClaspTest(unittest.TestCase):

@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from two_reach_marker import (
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.two_reach.marker.two_reach_marker import (
     TABLE, Job, State, alarm, carry, commands, install, moves, raw, rotation, series,
 )
 

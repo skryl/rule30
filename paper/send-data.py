@@ -7,12 +7,12 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
-import compass_queue_flare_resend_limit as port
-import forward_loom_braid_bell110_link as link
-import forward_loom_retry as retry
-import hidden_tile_holly_apex_bank as bank
-import hidden_tile_holly_apex_socket as socket
-import watch_head_canal_dyad as dyad
+from research.compass_queue.flare_resend_limit import compass_queue_flare_resend_limit as port
+from research.forward_loom_braid.bell110_link import forward_loom_braid_bell110_link as link
+from research.forward_loom.retry import forward_loom_retry as retry
+from research.hidden_tile.holly_apex_bank import hidden_tile_holly_apex_bank as bank
+from research.hidden_tile.holly_apex_socket import hidden_tile_holly_apex_socket as socket
+from research.watch_head_canal.dyad import watch_head_canal_dyad as dyad
 
 
 def pack(bits):

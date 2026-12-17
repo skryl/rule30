@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-import two_ray as ray
-import two_ray_stream as stream
+from research.two_ray.overview import two_ray as ray
+from research.two_ray.overview import two_ray_stream as stream
 
 
 class Chronological(unittest.TestCase):

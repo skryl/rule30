@@ -2,11 +2,11 @@ from collections import deque
 from itertools import product
 from unittest import TestCase
 
-from forward_loom_bobbin import TABLE
-from forward_loom_bobbin_counter import follow, seed
-from forward_loom_bobbin_fifo import scan, send
-from forward_loom_bobbin_switch import PACKETS, install, replay
-from rule30 import words
+from research.forward_loom_bobbin.overview.forward_loom_bobbin import TABLE
+from research.forward_loom_bobbin.counter.forward_loom_bobbin_counter import follow, seed
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import scan, send
+from research.forward_loom_bobbin.switch.forward_loom_bobbin_switch import PACKETS, install, replay
+from research.general.rule30.rule30 import words
 
 
 class TestSwitch(TestCase):

@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from double_relay_mass import current, install, position, replay, weight
-from orbits import sample
-from rule30 import Row
+from research.double_relay.mass.double_relay_mass import current, install, position, replay, weight
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 def program():

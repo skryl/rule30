@@ -1,8 +1,8 @@
 """Independent physical checks for delayed memory and first contact."""
 import unittest
 
-import marker_track
-import retained
+from research.general.marker_track import marker_track
+from research.general.retained import retained
 
 
 class ReadbackTests(unittest.TestCase):

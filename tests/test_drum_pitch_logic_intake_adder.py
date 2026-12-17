@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from drum_pitch_logic import IDENTITY, NAND, check
-from drum_pitch_logic_intake_adder import PREFIX, ROUTE, STOP, WIDTH, install, replay, select
-from orbits import EXE
+from research.drum.pitch_logic.drum_pitch_logic import IDENTITY, NAND, check
+from research.drum.pitch_logic_intake_adder.drum_pitch_logic_intake_adder import PREFIX, ROUTE, STOP, WIDTH, install, replay, select
+from research.general.orbits.orbits import EXE
 
 
 class FullAdderTests(unittest.TestCase):

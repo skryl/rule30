@@ -1,8 +1,8 @@
 import unittest
 
-import track_needle as needle
-import track_pointer as pointer
-import track_ray as ray
+from research.track.needle import track_needle as needle
+from research.track.pointer import track_pointer as pointer
+from research.track.ray import track_ray as ray
 
 
 class RayTests(unittest.TestCase):

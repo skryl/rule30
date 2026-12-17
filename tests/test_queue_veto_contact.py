@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from queue_veto_contact import ACTIVE, QUIET, NORMAL, replay
+from research.queue_veto.contact.queue_veto_contact import ACTIVE, QUIET, NORMAL, replay
 
 
 class QueueVetoContact(TestCase):

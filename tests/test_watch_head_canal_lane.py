@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from watch_head_canal_lane import check_gate, commands, cone, layout, ordinary
+from research.watch_head_canal.lane.watch_head_canal_lane import check_gate, commands, cone, layout, ordinary
 
 
 class CanalLane(TestCase):

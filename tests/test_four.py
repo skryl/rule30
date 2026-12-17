@@ -2,7 +2,7 @@ import itertools
 import random
 import unittest
 
-from four import DATES, advance, bit, encode, phase, ray, replay, write
+from research.general.four.four import DATES, advance, bit, encode, phase, ray, replay, write
 
 
 def expected(n, x):

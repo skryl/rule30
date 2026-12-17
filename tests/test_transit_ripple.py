@@ -1,11 +1,11 @@
 import unittest
 from itertools import combinations, product
 
-from transit_instruction import ROOT
-from transit_ripple import (ROOTS, Low, decode, encode, intervention, rail, replay,
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.ripple.transit_ripple import (ROOTS, Low, decode, encode, intervention, rail, replay,
                             verify_header)
-from transit_sense import advance
-from transit_west import bits, check
+from research.transit.sense.transit_sense import advance
+from research.transit.west.transit_west import bits, check
 
 
 class RippleTest(unittest.TestCase):

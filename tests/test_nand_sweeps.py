@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from nand_sweeps import encode, replay
+from research.general.nand_sweeps.nand_sweeps import encode, replay
 
 
 class SweepTests(unittest.TestCase):

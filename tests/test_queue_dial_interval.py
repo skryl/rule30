@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_dial_interval import batch, calibrate, fixture
+from research.queue_dial.interval.queue_dial_interval import batch, calibrate, fixture
 
 
 class Interval(unittest.TestCase):

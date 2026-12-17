@@ -1,7 +1,7 @@
 from random import Random
 from unittest import TestCase
 
-from penta_mirror import P, color, replay, trace
+from research.penta.mirror.penta_mirror import P, color, replay, trace
 
 
 class Mirror(TestCase):

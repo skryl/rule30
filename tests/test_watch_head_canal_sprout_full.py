@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
-import watch_head_canal_sprout_strip as strip
-from watch_head_canal_sprout_full import (
+from research.watch_head_canal.sprout import watch_head_canal_sprout_strip as strip
+from research.watch_head_canal.sprout.watch_head_canal_sprout_full import (
     EXE, INVERSE, K, T, Q, WALL, WORDS, changes, expected, install,
     launch, payload, target, trials,
 )

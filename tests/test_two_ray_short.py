@@ -2,9 +2,9 @@ import itertools
 import unittest
 from unittest.mock import patch
 
-from two_ray import State, advance
-from two_ray_columns import Orbit, marker
-from two_ray_short import encode, install, observe, replay
+from research.two_ray.overview.two_ray import State, advance
+from research.two_ray.overview.two_ray_columns import Orbit, marker
+from research.two_ray.short.two_ray_short import encode, install, observe, replay
 
 
 class Short(unittest.TestCase):
@@ -19,7 +19,7 @@ class Short(unittest.TestCase):
             self.assertEqual([z for _, _, z in path], [0, 1, None])
             # A fresh observer has only the finite integer and its evolution.
             with patch.object(State, "step", side_effect=AssertionError), \
-                    patch("two_ray_short.encode", side_effect=AssertionError):
+                    patch("research.two_ray.short.two_ray_short.encode", side_effect=AssertionError):
                 visits = list(observe(Orbit(int(row.data, 2))))
             self.assertEqual([(t, c, z) for t, p, c, z in visits if p == table], path)
 

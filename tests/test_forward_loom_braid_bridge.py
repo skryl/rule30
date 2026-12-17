@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_braid_bridge import replay, seed
+from research.forward_loom_braid.bridge.forward_loom_braid_bridge import replay, seed
 
 
 class TestBraidBridge(unittest.TestCase):

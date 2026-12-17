@@ -1,12 +1,12 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_balance import (
+from research.double_relay.balance.double_relay_balance import (
     ALARM, BASE, SITE, UPPER, _western, delay, location, release, replay, seed, tap,
 )
-from double_relay_contact import SHARD
-from double_relay_orbit import _advance
-from orbits import first, sample
+from research.double_relay.contact.double_relay_contact import SHARD
+from research.double_relay.orbit.double_relay_orbit import _advance
+from research.general.orbits.orbits import first, sample
 
 
 class BalanceTest(TestCase):

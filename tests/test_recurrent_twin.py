@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from recurrent import LEFT
-from recurrent_twin import COMMANDS, replay, seed
+from research.general.recurrent.recurrent import LEFT
+from research.general.twin_nand.recurrent_twin import COMMANDS, replay, seed
 
 
 class TwinTest(unittest.TestCase):

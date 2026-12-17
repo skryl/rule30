@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_grid import Instruction as I
-from double_tape_pent_circuit import START, formula, global_stage, install, replay, schedule
-from two_feedback_five import evaluate
-from two_reach_first import release
+from research.double.live_grid.double_live_grid import Instruction as I
+from research.double_tape_pent.circuit.double_tape_pent_circuit import START, formula, global_stage, install, replay, schedule
+from research.two_feedback.five.two_feedback_five import evaluate
+from research.two_reach.first.two_reach_first import release
 
 
 class StationaryCircuit(TestCase):

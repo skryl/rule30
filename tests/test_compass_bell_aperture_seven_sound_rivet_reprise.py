@@ -1,6 +1,6 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_rivet_reprise import (
+from research.compass_bell_seven_sound.rivet_reprise.compass_bell_aperture_seven_sound_rivet_reprise import (
     COMPILED, FUEL, PERIOD, WIDTH, reference, retries, schedule, strip, verify, walk,
 )
 

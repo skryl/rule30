@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_route import DETECTOR, address, install, replay, train_x, train_y
-from orbits import sample
+from research.double.live_route.double_live_route import DETECTOR, address, install, replay, train_x, train_y
+from research.general.orbits.orbits import sample
 
 TABLES = tuple(product((False, True), repeat=3))
 

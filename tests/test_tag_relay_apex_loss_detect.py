@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from tag_relay_apex_loss_detect import (DAMAGED, TRANSIENT, detect, pattern,
+from research.general.branches.branch import INVERSE_EXE
+from research.tag_relay_apex.loss_detect.tag_relay_apex_loss_detect import (DAMAGED, TRANSIENT, detect, pattern,
                                         probes, test as scan)
-from tag_relay_apex_siren_retry import certificate, replay
+from research.tag_relay_apex.siren_retry.tag_relay_apex_siren_retry import certificate, replay
 
 
 class DamagedReception(unittest.TestCase):

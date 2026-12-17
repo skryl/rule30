@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from double_relay_bobbin_track_three import signals
-from forward_loom_trio import ANCHOR, LABELS, TICKS, first, transition, trial, visits
+from research.double_relay_bobbin_track.three.double_relay_bobbin_track_three import signals
+from research.forward_loom.trio.forward_loom_trio import ANCHOR, LABELS, TICKS, first, transition, trial, visits
 
 
 class TrioTests(unittest.TestCase):

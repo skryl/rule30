@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import track_sync as sync
+from research.track.sync import track_sync as sync
 
 
 class SyncTests(unittest.TestCase):

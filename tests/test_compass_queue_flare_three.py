@@ -2,11 +2,11 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_queue import launch
-from compass_queue_flare_three import cut, inputs, replay, row, switches, value
-from compass_tally import evolve
-from forward_loom_switch import evaluate
-from rule30 import Program, words
+from research.compass_queue.overview.compass_queue import launch
+from research.compass_queue.flare_three.compass_queue_flare_three import cut, inputs, replay, row, switches, value
+from research.compass.tally.compass_tally import evolve
+from research.forward_loom.switch.forward_loom_switch import evaluate
+from research.general.rule30.rule30 import Program, words
 
 PROGRAM = Program(("0", "1", ""))
 

@@ -3,14 +3,14 @@
 import itertools
 import unittest
 
-from penta_toll_east_strike_grid_drop import (
+from research.penta_toll_east.strike_grid_drop.penta_toll_east_strike_grid_drop import (
     MARK, acquire, depth, fetch, glide_depth, glide_origin, origin, pause,
     raw_witness, record, site, span, visit, witness,
 )
-from penta_toll_east_strike_grid_fifo import BELL_PACKET, PACKETS, UNIT, bits
-from penta_toll_east_strike_grid_needle import forbidden
-from penta_toll_east_strike_grid_path import log2
-from rule30 import Row
+from research.penta_toll_east.strike_grid_fifo.penta_toll_east_strike_grid_fifo import BELL_PACKET, PACKETS, UNIT, bits
+from research.penta_toll_east.strike_grid_needle.penta_toll_east_strike_grid_needle import forbidden
+from research.penta_toll_east.strike_grid_path.penta_toll_east_strike_grid_path import log2
+from research.general.rule30.rule30 import Row
 
 
 class Causal(unittest.TestCase):

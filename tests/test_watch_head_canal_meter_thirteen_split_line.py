@@ -3,7 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from watch_head_canal_meter_thirteen_split_line import PAIRS, lean, replay
+from research.watch_head_canal.meter_thirteen_split_line.watch_head_canal_meter_thirteen_split_line import PAIRS, lean, replay
 
 
 class ThirteenSplitLineTests(unittest.TestCase):

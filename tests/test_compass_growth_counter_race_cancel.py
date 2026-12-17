@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from compass_growth_counter_race_cancel import GROW, MACHINE, encode, meet, receiver, replay, wake_tick
-from compass_growth_counter_stop import LEFT
-from orbits import EXE
-from two_ray import State, validate
+from research.compass_growth.counter_race_cancel.compass_growth_counter_race_cancel import GROW, MACHINE, encode, meet, receiver, replay, wake_tick
+from research.compass_growth.counter_stop.compass_growth_counter_stop import LEFT
+from research.general.orbits.orbits import EXE
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestCancellation(unittest.TestCase):

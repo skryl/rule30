@@ -1,8 +1,8 @@
 import random
 import unittest
 
-import watch_program as prog
-from watched import marked, rewrite
+from research.watch.program import watch_program as prog
+from research.general.watched.watched import marked, rewrite
 
 
 def literal(bits, width):

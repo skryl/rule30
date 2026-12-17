@@ -1,10 +1,10 @@
 from itertools import accumulate, cycle, islice
 import unittest
 
-from double_relay_bobbin_track_latch_layout import clock
-from double_relay_bobbin_track_latch_loss import listen
-from double_relay_bobbin_track_latch_order import gaps
-from track_origin import dates
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch_layout import clock
+from research.double_relay_bobbin_track.latch_loss.double_relay_bobbin_track_latch_loss import listen
+from research.double_relay_bobbin_track.latch_order.double_relay_bobbin_track_latch_order import gaps
+from research.track.origin.track_origin import dates
 
 
 class LossTest(unittest.TestCase):

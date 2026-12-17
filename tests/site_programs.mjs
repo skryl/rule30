@@ -10,9 +10,9 @@ import {programs,execute} from "../docs/universal-engine.mjs";
 
 const seeds=spawnSync(process.env.PYTHON??"python3",["-c",`
 import json
-from flare_bobbin_two import inputs,stock,verify_source
-from copper_lyre import schedule
-from track_chime_answer import array,xor_test,tape
+from research.flare.bobbin_two.flare_bobbin_two import inputs,stock,verify_source
+from research.copper.lyre.copper_lyre import schedule
+from research.track_chime.answer.track_chime_answer import array,xor_test,tape
 def state(s):
     return [s.write,s.ones,bin(stock(s))[2:][::-1],verify_source(s)[1]=="empty"]
 def predict(pairs):

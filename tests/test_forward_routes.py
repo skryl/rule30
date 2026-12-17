@@ -1,16 +1,17 @@
 """Regenerate the phase tables, replay complete visits and check alarms."""
+from research import REPO_ROOT
 from pathlib import Path
 import re
 import unittest
 
-import forward_routes as m
-from orbits import EXE
-from ring_scan import bits
+from research.forward.routes import forward_routes as m
+from research.general.orbits.orbits import EXE
+from research.general.ring_scan.ring_scan import bits
 
 
 class ForwardRoutes(unittest.TestCase):
     def test_plans(self):
-        path = Path(m.__file__).parent / "Rule30" / "ForwardRoutesPlans.lean"
+        path = REPO_ROOT / "Rule30" / "ForwardRoutesPlans.lean"
         rows = re.findall(r"^  \| (\d+|_) =>\s*⟨(.*?)⟩", path.read_text(), re.M | re.S)
         self.assertEqual(len(rows), 64)
         for site in range(12840, 12872):

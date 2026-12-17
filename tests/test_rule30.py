@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from experiments import BASE, native
-from rule30 import Program, Row, compile_trace, latch_input, latch_samples, pack, words
-from search import Code, counterexample, synthesize
+from research.general.experiments.experiments import BASE, native
+from research.general.rule30.rule30 import Program, Row, compile_trace, latch_input, latch_samples, pack, words
+from research.general.search.search import Code, counterexample, synthesize
 
 
 class DynamicsTest(unittest.TestCase):

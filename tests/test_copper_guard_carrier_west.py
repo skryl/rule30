@@ -1,8 +1,8 @@
 from unittest import TestCase, skipUnless
 
-from copper_guard_carrier import listen
-from copper_guard_carrier_west import arm
-from orbits import EXE
+from research.copper_guard.carrier.copper_guard_carrier import listen
+from research.copper_guard.west.copper_guard_carrier_west import arm
+from research.general.orbits.orbits import EXE
 
 
 class TestGuardWest(TestCase):

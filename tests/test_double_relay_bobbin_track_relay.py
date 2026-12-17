@@ -1,6 +1,6 @@
 import unittest
 
-import double_relay_bobbin_track_relay as relay
+from research.double_relay_bobbin_track.relay import double_relay_bobbin_track_relay as relay
 
 
 class RelayTests(unittest.TestCase):

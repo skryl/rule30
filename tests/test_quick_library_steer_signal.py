@@ -1,6 +1,6 @@
 import unittest
 
-from quick_library_steer_signal import DATA, first, replay
+from research.quick_library.steer_signal.quick_library_steer_signal import DATA, first, replay
 
 
 class SignalTest(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 
-from rule30 import words
-from track_heartbeat import deadline, controls, orbit
+from research.general.rule30.rule30 import words
+from research.track.heartbeat.track_heartbeat import deadline, controls, orbit
 
 
 class TrackHeartbeatTests(unittest.TestCase):

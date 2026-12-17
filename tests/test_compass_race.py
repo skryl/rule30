@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from compass_race import address, observe, ray, replay
-import compass_ring as ring
-import compass_queue as queue
-from rule30 import Program
+from research.compass.race.compass_race import address, observe, ray, replay
+from research.compass.ring import compass_ring as ring
+from research.compass_queue.overview import compass_queue as queue
+from research.general.rule30.rule30 import Program
 
 
 class TestCompassRace(TestCase):

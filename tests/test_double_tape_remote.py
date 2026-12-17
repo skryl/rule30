@@ -1,8 +1,8 @@
 import unittest
 
-from double_tape_pent_debit import bank
-from double_tape_remote import WEST, WORD, debit, patch
-from orbits import sample
+from research.double_tape_pent.debit.double_tape_pent_debit import bank
+from research.double_tape.remote.double_tape_remote import WEST, WORD, debit, patch
+from research.general.orbits.orbits import sample
 
 
 class Remote(unittest.TestCase):

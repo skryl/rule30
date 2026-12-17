@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from moving_reel_ballot import encode, replay, stream
-from orbits import first, sample
-from rule30 import words
+from research.moving_reel.ballot.moving_reel_ballot import encode, replay, stream
+from research.general.orbits.orbits import first, sample
+from research.general.rule30.rule30 import words
 
 
 class BallotTests(unittest.TestCase):

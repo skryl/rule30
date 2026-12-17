@@ -1,8 +1,8 @@
 import unittest
 
-from compass_bell_aperture_seven_spring import cut, east, replay, west
-from compass_bell_aperture_seven_twist import GLYPHS, TABLE
-from orbits import rewind, sample
+from research.compass_bell.seven_spring.compass_bell_aperture_seven_spring import cut, east, replay, west
+from research.compass_bell.seven_twist.compass_bell_aperture_seven_twist import GLYPHS, TABLE
+from research.general.orbits.orbits import rewind, sample
 
 
 class MovingProbes(unittest.TestCase):

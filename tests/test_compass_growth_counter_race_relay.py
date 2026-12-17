@@ -1,12 +1,12 @@
 import random
 import unittest
 
-from compass_growth_counter_race_relay import (
+from research.compass_growth.counter_race_relay.compass_growth_counter_race_relay import (
     CREDIT, DOWN, EVEN, MORE_X, MORE_Y, STOP, TABLE, Watch, encode, fly,
     observe, replay, station,
 )
-from forward_loom_weave import step
-from two_ray import State, validate
+from research.forward_loom.weave.forward_loom_weave import step
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestRelay(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from watch_head_canal_runway_double import replay
+from research.watch_head_canal.runway.watch_head_canal_runway_double import replay
 
 
 class DoubleTests(unittest.TestCase):

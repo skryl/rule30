@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from moving_reel_march_logic import OPS, install, replay
-from moving_reel_march import install as copy
+from research.moving_reel.march_logic.moving_reel_march_logic import OPS, install, replay
+from research.moving_reel.march.moving_reel_march import install as copy
 
 
 class MarchLogicTest(unittest.TestCase):

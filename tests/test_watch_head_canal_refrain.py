@@ -1,8 +1,9 @@
+from research import REPO_ROOT
 import re
 import unittest
 from pathlib import Path
 
-import watch_head_canal_refrain as m
+from research.watch_head_canal.refrain import watch_head_canal_refrain as m
 
 
 class Refrain(unittest.TestCase):
@@ -39,7 +40,7 @@ class Refrain(unittest.TestCase):
         self.assertEqual(row.data[-len(preview.data):], preview.data)
         self.assertEqual([i for i in range(len(row.data)) if row.data[i] != control.data[i]],
                          [m.Q+32-1])
-        file = Path(m.__file__).parent/"Rule30"/"WatchHeadCanalRefrain.lean"
+        file = REPO_ROOT/"Rule30"/"WatchHeadCanalRefrain.lean"
         x = re.search(r"^def initial : Nat := forkNat% (0x[0-9a-f]+)$", file.read_text(), re.M)
         self.assertEqual(int(x.group(1), 16), int(preview.data[::-1], 2))
 

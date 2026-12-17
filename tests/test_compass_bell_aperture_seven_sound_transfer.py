@@ -1,7 +1,7 @@
 from itertools import combinations
 import unittest
 
-from compass_bell_aperture_seven_sound_transfer import companions, project, raw, toy
+from research.compass_bell_seven_sound.transfer.compass_bell_aperture_seven_sound_transfer import companions, project, raw, toy
 
 
 class Transfer(unittest.TestCase):

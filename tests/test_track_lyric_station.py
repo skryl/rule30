@@ -1,9 +1,9 @@
 import unittest
 
-from compass_queue import header
-from compass_tally import Board, calibration
-from rule30 import Program, words
-from track_lyric_station import Clock, calibrate, read, replay
+from research.compass_queue.overview.compass_queue import header
+from research.compass.tally.compass_tally import Board, calibration
+from research.general.rule30.rule30 import Program, words
+from research.track_lyric.station.track_lyric_station import Clock, calibrate, read, replay
 
 
 class Station(unittest.TestCase):

@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-import compass_bell_crest_tempo_field_duo as duo
-import compass_bell_crest_tempo_field_tap as tap
-from compass_queue_flare_focus import APPEND, layout
-from orbits import EXE, sample
+from research.tempo.field_duo import compass_bell_crest_tempo_field_duo as duo
+from research.compass_bell.crest_tempo_field_tap import compass_bell_crest_tempo_field_tap as tap
+from research.compass_queue.flare_focus.compass_queue_flare_focus import APPEND, layout
+from research.general.orbits.orbits import EXE, sample
 
 
 class DuoTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 """Cross-check the four-residue path at every live depth tested."""
 import unittest
 
-import compass_bell_crest_drift as a
-from rule30 import Program, words
+from research.compass_bell.crest_drift import compass_bell_crest_drift as a
+from research.general.rule30.rule30 import Program, words
 
 
 class DriftTest(unittest.TestCase):

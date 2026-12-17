@@ -1,7 +1,7 @@
 import unittest
 
-from routing import TRIPLE
-from routing_load import prepare, replay
+from research.general.routing.routing import TRIPLE
+from research.general.routing_load.routing_load import prepare, replay
 
 
 class TestRoutingLoad(unittest.TestCase):

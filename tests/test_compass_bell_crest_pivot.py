@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import compass_bell_crest_pivot as p
-from orbits import EXE
+from research.compass_bell.crest_pivot import compass_bell_crest_pivot as p
+from research.general.orbits.orbits import EXE
 
 
 class PivotTest(unittest.TestCase):

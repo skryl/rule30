@@ -2,8 +2,8 @@
 from itertools import product
 from unittest import TestCase
 
-from forward_loom_bobbin_fifo import SOURCE
-from forward_loom_bobbin_index import commands, compile_table, replay, spread
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import SOURCE
+from research.forward_loom_bobbin.index.forward_loom_bobbin_index import commands, compile_table, replay, spread
 
 
 def words(n):

@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head import (FRONT, LOW, Cell, channel, check_cycle, check_terminal, cyclic_rail,
+from research.watch_head.overview.watch_head import (FRONT, LOW, Cell, channel, check_cycle, check_terminal, cyclic_rail,
                         hidden, layout, replay_channel, replay_hidden, route, terminal)
 
 

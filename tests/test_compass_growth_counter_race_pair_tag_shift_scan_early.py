@@ -1,8 +1,8 @@
 import unittest
 
-from compass_growth_counter_race_pair_tag_shift import block, encode, tape
-from compass_growth_counter_race_pair_tag_shift_scan_early import PATTERN, observe, replay, veto
-from orbits import first
+from research.compass_growth.counter_race_pair_tag_shift.compass_growth_counter_race_pair_tag_shift import block, encode, tape
+from research.compass_growth.counter_race_pair_tag_shift_scan_early.compass_growth_counter_race_pair_tag_shift_scan_early import PATTERN, observe, replay, veto
+from research.general.orbits.orbits import first
 
 
 def diffs(u, v):

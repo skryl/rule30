@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-import compass_bell_crest_tempo_field_carry_duet as duet
-from orbits import EXE
-from sparse_tag import source, write
-from watch_head_fork import PRELOAD
+from research.tempo.field_carry_duet import compass_bell_crest_tempo_field_carry_duet as duet
+from research.general.orbits.orbits import EXE
+from research.general.sparse_tag.sparse_tag import source, write
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class DuetTests(unittest.TestCase):

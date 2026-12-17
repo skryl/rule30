@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from orbits import sample
-from watch_head_choice import State, control, parse, replay, scan
+from research.general.orbits.orbits import sample
+from research.watch_head.choice.watch_head_choice import State, control, parse, replay, scan
 
 
 class Choice(unittest.TestCase):

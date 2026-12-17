@@ -1,6 +1,6 @@
 import unittest
 
-import sensor_synth as synth
+from research.general.sensor_synth import sensor_synth as synth
 
 
 class SensorPrograms(unittest.TestCase):

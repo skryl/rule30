@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from queue_veto_swell import PAIRS, board, data, replay, source, taps
-from tide_watch import MARK, TONE
+from research.queue_veto.swell.queue_veto_swell import PAIRS, board, data, replay, source, taps
+from research.general.tide_watch.tide_watch import MARK, TONE
 
 
 class Swell(unittest.TestCase):

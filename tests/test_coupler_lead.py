@@ -2,9 +2,9 @@ import unittest
 from itertools import combinations, product
 from pathlib import Path
 
-from coupler_lead import LATE, SINGLES, armed, masks, next_low, panel, replay, sheets
-from coupler_wicket import mounted
-from orbits import sample
+from research.coupler.lead.coupler_lead import LATE, SINGLES, armed, masks, next_low, panel, replay, sheets
+from research.coupler.wicket.coupler_wicket import mounted
+from research.general.orbits.orbits import sample
 
 
 class LeadTests(unittest.TestCase):

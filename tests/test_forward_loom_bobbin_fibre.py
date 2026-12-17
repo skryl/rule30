@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from forward_loom_bobbin_fibre import apply, check, example
+from research.forward_loom_bobbin.fibre.forward_loom_bobbin_fibre import apply, check, example
 
 
 class FibreTest(TestCase):

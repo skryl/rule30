@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from canal_ballot_gate import PROGRAM
-from canal_ballot_three import replay
+from research.canal.ballot_gate.canal_ballot_gate import PROGRAM
+from research.canal.ballot_three.canal_ballot_three import replay
 
 
 class BallotThree(unittest.TestCase):

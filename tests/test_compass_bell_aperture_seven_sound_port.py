@@ -1,7 +1,7 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_port import at_date, pair, permits, replay, slab
-from watch_head_canal import CLOCK, SAFE, tick
+from research.compass_bell_seven_sound.port.compass_bell_aperture_seven_sound_port import at_date, pair, permits, replay, slab
+from research.watch_head_canal.overview.watch_head_canal import CLOCK, SAFE, tick
 
 
 class Port(unittest.TestCase):

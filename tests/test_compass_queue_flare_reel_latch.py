@@ -2,8 +2,8 @@ from pathlib import Path
 import re
 import unittest
 
-from compass_queue_flare import bit
-from compass_queue_flare_reel_latch import decode, replay
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.compass_queue.flare_reel_latch.compass_queue_flare_reel_latch import decode, replay
 
 
 class ReelLatchTests(unittest.TestCase):

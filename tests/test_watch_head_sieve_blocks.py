@@ -1,10 +1,10 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, cone, sample
-from watch_head_sieve_blocks import (
+from research.general.orbits.orbits import EXE, cone, sample
+from research.watch_head.sieve_blocks.watch_head_sieve_blocks import (
     HEAD, PROGRAM, Record, address, decode, destination, encode, layout, replay, tape,
 )
-from watch_head_siren import LEFT
+from research.watch_head.siren.watch_head_siren import LEFT
 
 
 class Blocks(TestCase):

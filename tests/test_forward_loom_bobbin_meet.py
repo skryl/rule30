@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from forward_loom_bobbin_depth import literal
-from forward_loom_bobbin_fifo import SOURCE
-from forward_loom_bobbin_meet import FLAG, edited, finish, replay, seed
+from research.forward_loom_bobbin.depth.forward_loom_bobbin_depth import literal
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import SOURCE
+from research.forward_loom_bobbin.meet.forward_loom_bobbin_meet import FLAG, edited, finish, replay, seed
 
 
 class FirstContactTests(unittest.TestCase):

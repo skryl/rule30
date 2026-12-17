@@ -1,8 +1,8 @@
 import unittest
 
-from double_relay_bobbin_track_quiet_anchor_station import prepare, replay
-from double_relay_bobbin_track_quiet_anchor import SMALL
-from orbits import EXE
+from research.double_relay_bobbin_track.quiet_anchor_station.double_relay_bobbin_track_quiet_anchor_station import prepare, replay
+from research.double_relay_bobbin_track.quiet_anchor.double_relay_bobbin_track_quiet_anchor import SMALL
+from research.general.orbits.orbits import EXE
 
 
 class AnchorStationTest(unittest.TestCase):

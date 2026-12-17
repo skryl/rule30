@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell import Target
-from compass_bell_shore import (CARRIER, FOUR, WALL, Entry, cell, changes, first,
+from research.compass_bell.overview.compass_bell import Target
+from research.compass_bell.shore.compass_bell_shore import (CARRIER, FOUR, WALL, Entry, cell, changes, first,
                                 flight, full, records, reduced)
-from orbits import sample
-from rule30 import words
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import words
 
 
 class TestBellShore(TestCase):

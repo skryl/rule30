@@ -1,6 +1,6 @@
 import unittest
 
-from double_relay_bobbin_track_quiet_anchor_axis import (
+from research.double_relay_bobbin_track.quiet_anchor_axis.double_relay_bobbin_track_quiet_anchor_axis import (
     branch, choose, physical, reduced, room, words
 )
 

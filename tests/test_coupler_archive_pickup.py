@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from coupler_archive_pickup import CODE, WORDS, exclude, replay, taps
+from research.coupler.archive_pickup.coupler_archive_pickup import CODE, WORDS, exclude, replay, taps
 
 
 class PickupTests(unittest.TestCase):

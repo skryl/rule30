@@ -2,9 +2,9 @@ import os
 import random
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-import tag_relay_apex_trio as t
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.synth import tag_relay_apex_trio as t
 
 
 def change(merge, a, b):

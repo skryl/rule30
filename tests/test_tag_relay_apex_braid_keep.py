@@ -1,13 +1,13 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_bobbin import X, Y
-from orbits import EXE
-from tag_relay_apex_braid import MESSAGES, SPINS
-from tag_relay_apex_braid_keep import replay
-from hidden_tile_holly_apex_clear import _certificate
-from hidden_tile_holly_sixteen import PHASES, WIDTHS
-from tag_relay_apex_braid import controls
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_bobbin.overview.forward_loom_bobbin import X, Y
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.braid.tag_relay_apex_braid import MESSAGES, SPINS
+from research.tag_relay_apex.braid_keep.tag_relay_apex_braid_keep import replay
+from research.hidden_tile.holly_apex_clear.hidden_tile_holly_apex_clear import _certificate
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import PHASES, WIDTHS
+from research.tag_relay_apex.braid.tag_relay_apex_braid import controls
 
 
 class Keep(unittest.TestCase):

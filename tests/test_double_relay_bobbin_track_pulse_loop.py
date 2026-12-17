@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_pulse_gap import experiment, visits
-from double_relay_bobbin_track_pulse_loop import board, columns, decode, install, replay
+from research.double_relay_bobbin_track.pulse_gap.double_relay_bobbin_track_pulse_gap import experiment, visits
+from research.double_relay_bobbin_track.pulse_loop.double_relay_bobbin_track_pulse_loop import board, columns, decode, install, replay
 
 
 class PeriodicTests(TestCase):

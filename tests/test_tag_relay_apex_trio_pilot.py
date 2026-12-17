@@ -2,9 +2,9 @@ import os
 import random
 import unittest
 
-import tag_relay_apex_trio as trio
-import tag_relay_apex_trio_pilot as p
-from tag_relay_apex_beat import MARK
+from research.tag_relay_apex.synth import tag_relay_apex_trio as trio
+from research.tag_relay_apex.trio_pilot import tag_relay_apex_trio_pilot as p
+from research.tag_relay_apex.beat.tag_relay_apex_beat import MARK
 
 
 def double_hits(script, limit):

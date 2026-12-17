@@ -1,8 +1,8 @@
 import unittest
 
-from compass_growth_counter_race_pair_tag_shift import PROGRAM, block, encode, tape
-from compass_growth_counter_race_pair_tag_shift_scan import Window, decode, replay, written
-from orbits import sample
+from research.compass_growth.counter_race_pair_tag_shift.compass_growth_counter_race_pair_tag_shift import PROGRAM, block, encode, tape
+from research.compass_growth.counter_race_pair_tag_shift_scan.compass_growth_counter_race_pair_tag_shift_scan import Window, decode, replay, written
+from research.general.orbits.orbits import sample
 
 
 class TestShiftScan(unittest.TestCase):

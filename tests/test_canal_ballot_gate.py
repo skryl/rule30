@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from canal_ballot_gate import PROGRAM, encode, reference, replay, when
-from watch_head_canal import COLUMNS
+from research.canal.ballot_gate.canal_ballot_gate import PROGRAM, encode, reference, replay, when
+from research.watch_head_canal.overview.watch_head_canal import COLUMNS
 
 
 CASES = tuple("".join(pair) for pair in product("01", repeat=2))

@@ -1,7 +1,7 @@
 import unittest
 
-import double_relay_bobbin_track_beam as beam
-from double_relay_bobbin_track_latch import encode, latch
+from research.double_relay_bobbin_track.beam import double_relay_bobbin_track_beam as beam
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import encode, latch
 
 
 class BeamTests(unittest.TestCase):

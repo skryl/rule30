@@ -1,7 +1,7 @@
 from random import Random
 from unittest import TestCase
 
-import compass_bell_aperture_seven_shore as shore
+from research.compass_bell.seven_shore import compass_bell_aperture_seven_shore as shore
 
 
 class ShoreTest(TestCase):

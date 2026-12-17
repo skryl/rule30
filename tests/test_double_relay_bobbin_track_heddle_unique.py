@@ -2,8 +2,8 @@ import unittest
 from itertools import product
 from pathlib import Path
 
-from double_relay_bobbin_track_heddle import install
-from double_relay_bobbin_track_heddle_unique import actual_taps, edge, packed, survey, witness
+from research.double_relay_bobbin_track.heddle.double_relay_bobbin_track_heddle import install
+from research.double_relay_bobbin_track.heddle_unique.double_relay_bobbin_track_heddle_unique import actual_taps, edge, packed, survey, witness
 
 
 class UniqueTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from double_tape_pent_prime import ENTER, Pass, replay
-from double_tape_remote import patch
+from research.double_tape_pent.prime.double_tape_pent_prime import ENTER, Pass, replay
+from research.double_tape.remote.double_tape_remote import patch
 
 
 class PrimeTest(unittest.TestCase):

@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from rule30 import compile_trace
-from two_column import IDLE, Trial, prescribe, replay, wire
+from research.general.rule30.rule30 import compile_trace
+from research.two.column.two_column import IDLE, Trial, prescribe, replay, wire
 
 
 class StationTest(TestCase):

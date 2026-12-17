@@ -3,10 +3,10 @@ from random import Random
 from bisect import bisect_right
 from itertools import product
 
-from double_live_grid import Instruction, State
-from two_column_regions import canonical, cascade, check, limit, ranks, region, simple
-from two_column_sheet import TRANSFER, date, replay
-from two_reach_pool import catalog
+from research.double.live_grid.double_live_grid import Instruction, State
+from research.two.column_regions.two_column_regions import canonical, cascade, check, limit, ranks, region, simple
+from research.two.column_sheet.two_column_sheet import TRANSFER, date, replay
+from research.two_reach.pool.two_reach_pool import catalog
 
 
 class Regions(unittest.TestCase):

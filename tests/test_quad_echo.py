@@ -2,8 +2,8 @@
 
 from unittest import TestCase
 
-from quad_echo import Line, replay, seed, selector
-from quad_choice import STRIDE
+from research.quad.echo.quad_echo import Line, replay, seed, selector
+from research.quad.choice.quad_choice import STRIDE
 
 
 class EchoTests(TestCase):

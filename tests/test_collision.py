@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-import collision
-from collision_chain import first
+from research.collision.overview import collision
+from research.collision.chain.collision_chain import first
 
 
 class Collision(unittest.TestCase):

@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from drum_east_lamp_filter import (FRONT, XNOR, XOR, adjust, boot, diagnostic, display, order, quiet,
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.east_lamp_filter.drum_east_lamp_filter import (FRONT, XNOR, XOR, adjust, boot, diagnostic, display, order, quiet,
                                   read, replay)
-from drum_east_lamp_transducer import step
-from orbits import EXE
+from research.drum.east_lamp_transducer.drum_east_lamp_transducer import step
+from research.general.orbits.orbits import EXE
 
 
 class FilterTests(unittest.TestCase):

@@ -1,11 +1,11 @@
 from unittest import TestCase
 
-from forward_loom_bobbin import TABLE
-from forward_loom_bobbin_counter import seed
-from forward_loom_bobbin_exit import child
-from forward_loom_bobbin_fifo import send
-from forward_loom_bobbin_gear import PHASES
-from forward_loom_bobbin_neutral import (
+from research.forward_loom_bobbin.overview.forward_loom_bobbin import TABLE
+from research.forward_loom_bobbin.counter.forward_loom_bobbin_counter import seed
+from research.forward_loom_bobbin.exit.forward_loom_bobbin_exit import child
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import send
+from research.forward_loom_bobbin.gear.forward_loom_bobbin_gear import PHASES
+from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import (
     all_cuts, allowed, clock, drive, rotor, safe, sweep,
 )
 

@@ -1,11 +1,11 @@
 """Detect Queue halt by one front reading on the first armed return."""
 import unittest
 
-from compass_queue import encode, header
-import forward_knock as knock
-import forward_rhythm as rhythm
-from orbits import EXE
-from rule30 import Program, words
+from research.compass_queue.overview.compass_queue import encode, header
+from research.forward.knock import forward_knock as knock
+from research.forward.rhythm import forward_rhythm as rhythm
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program, words
 
 
 class ForwardKnock(unittest.TestCase):

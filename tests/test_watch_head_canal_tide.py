@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from watch_head_canal_tide import batch, check
+from research.watch_head_canal.tide.watch_head_canal_tide import batch, check
 
 
 class TideTests(unittest.TestCase):

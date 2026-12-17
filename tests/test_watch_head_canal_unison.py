@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import watch_head_canal_unison as u
+from research.watch_head_canal.unison import watch_head_canal_unison as u
 
 
 class UnisonTests(unittest.TestCase):

@@ -1,13 +1,13 @@
 from copy import deepcopy
 from unittest import TestCase
 
-from two_ray import State
-from two_six_log import bits
-from two_six_valve import Reply
-from two_six_valve_alu import after
-from two_six_valve_dual import boot, command, compile_row, trace
-from two_six_valve_dual_pulse import before, local, prepare
-from two_six_valve_learn import Divider, wait
+from research.two_ray.overview.two_ray import State
+from research.two_six.log.two_six_log import bits
+from research.two_six.valve.two_six_valve import Reply
+from research.two_six.valve_alu.two_six_valve_alu import after
+from research.two_six.valve_dual.two_six_valve_dual import boot, command, compile_row, trace
+from research.two_six.valve_dual_pulse.two_six_valve_dual_pulse import before, local, prepare
+from research.two_six.valve_learn.two_six_valve_learn import Divider, wait
 
 
 class SixValveDualPulseTest(TestCase):

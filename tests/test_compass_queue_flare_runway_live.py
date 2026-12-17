@@ -1,8 +1,8 @@
 import unittest
 
-import compass_queue_flare_runway as rw
-import compass_queue_flare_runway_live as live
-from orbits import sample
+from research.compass_queue.flare_runway import compass_queue_flare_runway as rw
+from research.compass_queue.flare_runway_live import compass_queue_flare_runway_live as live
+from research.general.orbits.orbits import sample
 
 
 class RunwayLive(unittest.TestCase):

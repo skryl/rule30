@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_dial_choir import calendar, lane, pack, replay, verify_dates
+from research.queue_dial.choir.queue_dial_choir import calendar, lane, pack, replay, verify_dates
 
 
 class Choir(unittest.TestCase):

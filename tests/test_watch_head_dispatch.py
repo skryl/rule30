@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from orbits import sample
-from watch_head_dispatch import BED, Input, replay
+from research.general.orbits.orbits import sample
+from research.watch_head.dispatch.watch_head_dispatch import BED, Input, replay
 
 
 class Dispatch(unittest.TestCase):

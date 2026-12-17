@@ -1,9 +1,9 @@
 import unittest
 
-from double_tape_pent_rewrite import Pass
-from double_tape_pent_rewrite_watch import minimum, patch, wait
-from double_tape_three_report import WEST, cut
-from orbits import sample
+from research.double_tape_pent.rewrite.double_tape_pent_rewrite import Pass
+from research.double_tape_pent.rewrite_watch.double_tape_pent_rewrite_watch import minimum, patch, wait
+from research.double_tape.three_report.double_tape_three_report import WEST, cut
+from research.general.orbits.orbits import sample
 
 
 class RewriteWatchTest(unittest.TestCase):

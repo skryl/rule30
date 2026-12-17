@@ -1,12 +1,12 @@
 import unittest
 
-from compass_queue import encode
-from rule30 import Program, words
-from track_pair_read import plan, read
-from track_pair_read_clock import clock
-from track_pair_read_four import Reader
-from track_pair_read_serial import base, proposal
-from track_pair_read_short import appointment, deadline, path, ray
+from research.compass_queue.overview.compass_queue import encode
+from research.general.rule30.rule30 import Program, words
+from research.track_pair_read.overview.track_pair_read import plan, read
+from research.track_pair_read.overview.track_pair_read_clock import clock
+from research.track_pair_read.overview.track_pair_read_four import Reader
+from research.track_pair_read.overview.track_pair_read_serial import base, proposal
+from research.track_pair_read.overview.track_pair_read_short import appointment, deadline, path, ray
 
 
 class ShortTest(unittest.TestCase):

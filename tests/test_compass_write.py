@@ -1,6 +1,6 @@
 import unittest
 
-import compass_write as wr
+from research.compass.write import compass_write as wr
 
 
 class WriteTest(unittest.TestCase):

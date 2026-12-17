@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_fresh_speed import PAIR, expected, program, replay, setup
+from research.coupler.fresh_speed.coupler_fresh_speed import PAIR, expected, program, replay, setup
 
 
 class SpeedTests(unittest.TestCase):

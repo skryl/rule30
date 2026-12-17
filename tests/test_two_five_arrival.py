@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from two_five_arrival import Opening, control, patch, record, replay, replay_record, size
-from two_five_rearm import Command
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.two.five_arrival.two_five_arrival import Opening, control, patch, record, replay, replay_record, size
+from research.two.five_rearm.two_five_rearm import Command
 
 
 FAST = INVERSE_EXE.is_file() and EXE.is_file()

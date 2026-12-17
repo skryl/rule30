@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from double_tape_pent_radix_fifo import PHASE, PERIOD, WRITE, replay, scan
-from double_tape_pent_watch import build
-from double_tape_pent_radix_fifo import program
+from research.double_tape_pent.radix_fifo.double_tape_pent_radix_fifo import PHASE, PERIOD, WRITE, replay, scan
+from research.double_tape_pent.watch.double_tape_pent_watch import build
+from research.double_tape_pent.radix_fifo.double_tape_pent_radix_fifo import program
 
 
 class RadixFifoTest(unittest.TestCase):

@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from moving_link_relay import initial, replay
-from orbits import EXE
+from research.moving.link_relay.moving_link_relay import initial, replay
+from research.general.orbits.orbits import EXE
 
 
 class MovingLinkRelay(TestCase):

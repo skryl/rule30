@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_b75_strike import MARK, UNIT, replay, tape
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom.b75_strike.forward_loom_b75_strike import MARK, UNIT, replay, tape
+from research.general.orbits.orbits import EXE
 
 
 class Strike(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_track_post_bugle import Order, board, replay
-from orbits import EXE
-from tag_relay_apex_return import period, turn
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay_bobbin_track.post_bugle.double_relay_bobbin_track_post_bugle import Order, board, replay
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.overview.tag_relay_apex_return import period, turn
 
 
 def turns(pair, spins):

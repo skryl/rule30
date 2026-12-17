@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_rondo import listen
-from double_relay_bobbin_track_latch import latch
-from double_relay_bobbin_weave import encode
-from track_clock import schedule
+from research.copper.rondo.copper_rondo import listen
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import latch
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode
+from research.track.clock.track_clock import schedule
 
 
 class TestRondo(TestCase):

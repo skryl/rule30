@@ -2,9 +2,9 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_mealy import PERIOD, Instruction, frames, install, observe, output
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.mealy.double_relay_mealy import PERIOD, Instruction, frames, install, observe, output
+from research.general.orbits.orbits import EXE
 
 
 class Code(unittest.TestCase):

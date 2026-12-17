@@ -3,9 +3,9 @@ from itertools import product
 from random import Random
 import unittest
 
-from double_relay_reel_four import (CODES, COMMAND, STRUCK, WEST, code, pack,
+from research.double_relay.reel_four.double_relay_reel_four import (CODES, COMMAND, STRUCK, WEST, code, pack,
                                     read, replay, start, update)
-from relay import evolve
+from research.general.packets.relay import evolve
 
 WORDS = tuple(f"{i:04b}" for i in range(16))
 

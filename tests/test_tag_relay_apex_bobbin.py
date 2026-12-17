@@ -2,12 +2,12 @@ import re
 import unittest
 from pathlib import Path
 
-from branch import INVERSE_EXE
-from forward_loom_bobbin import X, Y
-from forward_loom_bobbin_fifo import pop, raw, scan
-from tag_relay_apex_bobbin import (LABELS, MESSAGE, PERIOD, STATES, board, certificate,
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_bobbin.overview.forward_loom_bobbin import X, Y
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import pop, raw, scan
+from research.tag_relay_apex.bobbin.tag_relay_apex_bobbin import (LABELS, MESSAGE, PERIOD, STATES, board, certificate,
                                   controls, decode, replay)
-from tag_relay_apex_message import MESSAGES
+from research.tag_relay_apex.overview.tag_relay_apex_message import MESSAGES
 
 
 class Bobbin(unittest.TestCase):

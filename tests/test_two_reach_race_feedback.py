@@ -1,14 +1,14 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from double_live_grid import Instruction as I, State
-from double_relay_guard import _dense
-from orbits import EXE, sample
-from two_feedback_five import PACKETS
-from two_five_rearm import launch
-from two_reach_race import Job
-import two_reach_race_feedback as fb
+from research.general.branches.branch import INVERSE_EXE
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.double_relay.guard.double_relay_guard import _dense
+from research.general.orbits.orbits import EXE, sample
+from research.two_feedback.five.two_feedback_five import PACKETS
+from research.two.five_rearm.two_five_rearm import launch
+from research.two_reach.race.two_reach_race import Job
+from research.two_reach.race_feedback import two_reach_race_feedback as fb
 
 
 FAST = INVERSE_EXE.is_file() and EXE.is_file()

@@ -1,6 +1,6 @@
 import unittest
 
-import compass_queue_flare_retry_tags as reader
+from research.compass_queue.flare_retry_tags import compass_queue_flare_retry_tags as reader
 
 
 class Tags(unittest.TestCase):

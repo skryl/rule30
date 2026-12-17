@@ -1,10 +1,10 @@
 import unittest
 
-from orbits import sample
-from queue_dial_bearing import initial
-from queue_dial_gauge import Controls
-from queue_dial_glide import block, displacement, hop, lag, replay, site
-from rule30 import Program, Row
+from research.general.orbits.orbits import sample
+from research.queue_dial.bearing.queue_dial_bearing import initial
+from research.queue_dial.gauge.queue_dial_gauge import Controls
+from research.queue_dial.glide.queue_dial_glide import block, displacement, hop, lag, replay, site
+from research.general.rule30.rule30 import Program, Row
 
 
 class Glide(unittest.TestCase):

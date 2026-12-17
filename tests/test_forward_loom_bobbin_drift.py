@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from forward_loom_bobbin_drift import (
+from research.forward_loom_bobbin.drift.forward_loom_bobbin_drift import (
     HIGH, PULSE, bead, control, convert, deposit, encode, guard, literal, parallel, spool,
 )
-from forward_loom_bobbin_neutral import drive
+from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import drive
 
 
 class TestDrift(TestCase):
@@ -69,8 +69,8 @@ class TestDrift(TestCase):
             literal(1, (), (2,))
 
     def test_parallel_raw(self):
-        from forward_loom_bobbin_fifo import scan
-        from forward_loom_bobbin_spool import encode as install, step
+        from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import scan
+        from research.forward_loom_bobbin.spool.forward_loom_bobbin_spool import encode as install, step
 
         phases = (HIGH, PULSE, (0, 4, 2, 0), (3, 3, 2, 1))
         data = ((0, 1, 2), (1, 4, 0), (1,), (3, 2, 4, 3, 1, 4))

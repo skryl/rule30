@@ -1,12 +1,12 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import ENTRY, PHASES, WIDTHS
-from moving_reel import rule
-from moving_reel_contact import KEY, RECODE, replay, triple
-from orbits import EXE
-from recurrent import _evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import ENTRY, PHASES, WIDTHS
+from research.moving_reel.overview.moving_reel import rule
+from research.moving_reel.contact.moving_reel_contact import KEY, RECODE, replay, triple
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
 
 
 class MovingReelContact(TestCase):

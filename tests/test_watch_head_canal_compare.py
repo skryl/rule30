@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from orbits import cone
-from watch_head_canal import WALL
-from watch_head_canal_compare import PLACEMENT, encode, replay
+from research.general.orbits.orbits import cone
+from research.watch_head_canal.overview.watch_head_canal import WALL
+from research.watch_head_canal.compare.watch_head_canal_compare import PLACEMENT, encode, replay
 
 
 class Compare(TestCase):

@@ -1,12 +1,12 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_b75_meter import PHASE, PIN, replay, tape
-from hidden_tile_holly import SPIN
-from hidden_tile_holly_home import load
-from hidden_tile_holly_nine_return import packet
-from orbits import EXE, sample
-from rule30 import Row
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom.b75_meter.forward_loom_b75_meter import PHASE, PIN, replay, tape
+from research.hidden_tile.holly.hidden_tile_holly import SPIN
+from research.hidden_tile.holly_home.hidden_tile_holly_home import load
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import packet
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
 
 
 class Meter(unittest.TestCase):

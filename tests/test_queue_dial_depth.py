@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_depth import HEADER, plan, replay, short_row, stream, verify_dates
+from research.queue_dial.depth.queue_dial_depth import HEADER, plan, replay, short_row, stream, verify_dates
 
 
 class Depth(unittest.TestCase):

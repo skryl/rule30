@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_toll import ANCHOR, PERIOD
-from penta_toll_swift_ring import WARMUP, replay, western, word
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta_toll.overview.penta_toll import ANCHOR, PERIOD
+from research.penta_toll_swift.ring.penta_toll_swift_ring import WARMUP, replay, western, word
 
 
 class RingInputTests(unittest.TestCase):

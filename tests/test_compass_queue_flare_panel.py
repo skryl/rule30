@@ -1,9 +1,9 @@
 """All-tape cyclic tag comparisons with the ordinary integer backend."""
 import unittest
 
-import compass_bell_crest_ribbon as ribbon
-import compass_queue_flare_panel as panel
-from rule30 import words
+from research.compass_bell.crest_ribbon import compass_bell_crest_ribbon as ribbon
+from research.compass_queue.flare_panel import compass_queue_flare_panel as panel
+from research.general.rule30.rule30 import words
 
 
 class PanelTest(unittest.TestCase):

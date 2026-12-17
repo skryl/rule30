@@ -1,9 +1,9 @@
 from unittest import TestCase, skipUnless
 
-from copper_guard import FLAG
-from copper_guard_single import replay, single
-from orbits import EXE, sample
-from rule30 import Row, words
+from research.copper_guard.overview.copper_guard import FLAG
+from research.copper_guard.single.copper_guard_single import replay, single
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row, words
 
 
 class TestGuardSingle(TestCase):

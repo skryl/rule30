@@ -2,11 +2,11 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from flare_inverter import TICK
-from flare_pin import KEY, place
-from flare_tidepool import install, prefix as slow
-from orbits import first, sample
-from penta_match_tide import DATE, compile_helper, observations, payload, pool, prefix
+from research.flare.inverter.flare_inverter import TICK
+from research.flare.pin.flare_pin import KEY, place
+from research.flare.tidepool.flare_tidepool import install, prefix as slow
+from research.general.orbits.orbits import first, sample
+from research.penta.match_tide.penta_match_tide import DATE, compile_helper, observations, payload, pool, prefix
 
 
 class MatchTide(unittest.TestCase):

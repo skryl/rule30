@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from quick_library_steer_raw_gate import gate, mount, penta, place, replay
-from rule30 import Row
+from research.quick_library.steer_raw_gate.quick_library_steer_raw_gate import gate, mount, penta, place, replay
+from research.general.rule30.rule30 import Row
 
 
 class Gates(unittest.TestCase):

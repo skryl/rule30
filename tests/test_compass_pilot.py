@@ -1,10 +1,11 @@
+from research import REPO_ROOT
 from itertools import islice
 from pathlib import Path
 from unittest import TestCase
 
-import compass_pilot as p
-from compass_tally import evolve
-from rule30 import words
+from research.compass.pilot import compass_pilot as p
+from research.compass.tally.compass_tally import evolve
+from research.general.rule30.rule30 import words
 
 
 class TestCompassPilot(TestCase):
@@ -35,7 +36,7 @@ class TestCompassPilot(TestCase):
 
         def check(module, name, code, bits):
             packed = sum(n << (bits*i) for i, n in enumerate(code))
-            path = Path(p.__file__).parent / "Rule30" / f"CompassPilot{module}.lean"
+            path = REPO_ROOT / "Rule30" / f"CompassPilot{module}.lean"
             self.assertIn(f"def {name} : Nat := {packed:#x}\n", path.read_text())
 
         check("Table", "values", [i+3*j+9*m for i, j, m in p.STATES], 13)

@@ -1,7 +1,7 @@
 """Independent checks of the finite action table and read schedule."""
 import unittest
 
-import actions
+from research.general.actions import actions
 
 
 class ActionTests(unittest.TestCase):

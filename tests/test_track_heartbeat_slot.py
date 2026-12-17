@@ -1,10 +1,10 @@
 import unittest
 
-from track_heartbeat import horizon
-from track_heartbeat_slot import replay, slot
-from track_origin import dates, initial
-from track_signal import encode
-from track_clock_repeat import latch
+from research.track.heartbeat.track_heartbeat import horizon
+from research.track.heartbeat_slot.track_heartbeat_slot import replay, slot
+from research.track.origin.track_origin import dates, initial
+from research.track.signal.track_signal import encode
+from research.track.clock_repeat.track_clock_repeat import latch
 
 
 class SlotTests(unittest.TestCase):

@@ -8,9 +8,9 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-from hidden_tile_holly_vote import OPS, packet, tables, tape, PERIOD
-from quick_stop_cadence import SUPPORT
-from branch import INVERSE_EXE
+from research.hidden_tile.holly_vote.hidden_tile_holly_vote import OPS, packet, tables, tape, PERIOD
+from research.quick_stop.cadence.quick_stop_cadence import SUPPORT
+from research.general.branches.branch import INVERSE_EXE
 
 
 def data():

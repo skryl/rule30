@@ -2,9 +2,9 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_probe_observed import first_test, program, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.probe_observed.double_tape_probe_observed import first_test, program, replay
+from research.general.orbits.orbits import EXE
 
 
 @unittest.skipUnless(INVERSE_EXE.is_file() and EXE.is_file(),

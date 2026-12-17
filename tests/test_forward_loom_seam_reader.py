@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from forward_loom_seam import packed, replay as pulses, step
-from forward_loom_seam_reader import decode, replay
+from research.forward_loom.seam.forward_loom_seam import packed, replay as pulses, step
+from research.forward_loom.seam_reader.forward_loom_seam_reader import decode, replay
 
 
 class TestSeamReader(unittest.TestCase):

@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-from drum_pitch_logic import IDENTITY, NAND
-from drum_pitch_logic_selector import Slot, assisted, pitch_slot, replay
-from orbits import EXE
-from penta_pitch import Pitch
-from penta_triad import TRANSFER, visit
+from research.drum.pitch_logic.drum_pitch_logic import IDENTITY, NAND
+from research.drum.pitch_logic_selector.drum_pitch_logic_selector import Slot, assisted, pitch_slot, replay
+from research.general.orbits.orbits import EXE
+from research.penta.pitch.penta_pitch import Pitch
+from research.penta.triad.penta_triad import TRANSFER, visit
 
 
 class SelectorTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from compass_queue_flare_mill import BEAT, PROGRAM, install as first_only
-from compass_queue_flare_mill_gate import endpoints, gate, install, replay, source, taps
-from orbits import sample
+from research.compass_queue.flare_mill.compass_queue_flare_mill import BEAT, PROGRAM, install as first_only
+from research.compass_queue.flare_mill_gate.compass_queue_flare_mill_gate import endpoints, gate, install, replay, source, taps
+from research.general.orbits.orbits import sample
 
 
 CORNERS = tuple(product(range(2), repeat=2))

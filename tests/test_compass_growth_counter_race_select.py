@@ -1,8 +1,8 @@
 import unittest
 
-from compass_growth_counter_race_select import MACHINE, clock, deadline, encode, replay, wire
-from orbits import EXE
-from two_ray import State, validate
+from research.compass_growth.counter_race_select.compass_growth_counter_race_select import MACHINE, clock, deadline, encode, replay, wire
+from research.general.orbits.orbits import EXE
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestSelect(unittest.TestCase):

@@ -3,7 +3,7 @@
 from pathlib import Path
 import unittest
 
-import quick_library_steer_picket_rim as rim
+from research.quick_library.steer_picket_rim import quick_library_steer_picket_rim as rim
 
 
 class RimTest(unittest.TestCase):

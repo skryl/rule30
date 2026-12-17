@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_dial_parity import collapse, replay, scale, source
+from research.queue_dial.parity.queue_dial_parity import collapse, replay, scale, source
 
 
 class Parity(unittest.TestCase):

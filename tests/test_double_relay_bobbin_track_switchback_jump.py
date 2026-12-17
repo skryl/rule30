@@ -2,7 +2,7 @@ import itertools
 import os
 import unittest
 
-from double_relay_bobbin_track_switchback_jump import (
+from research.double_relay_bobbin_track.switchback_jump.double_relay_bobbin_track_switchback_jump import (
     ALERT, BRIDGE, DUE, GAPS, KEYS, LEAD, PARITY, PORT, SLOT, TICK, board, check,
     dispatch, evaluate, join, replay,
 )

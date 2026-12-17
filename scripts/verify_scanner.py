@@ -13,7 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scanner_search import WIDTH, read_table
+from research.general.scanner_search.scanner_search import WIDTH, read_table
 
 NAMESPACE = "Rule30.Rotor.Front.Pair.Compass.Port.Wake.Prefix"
 FOLDER = ROOT / ".lake" / "ScannerProof"

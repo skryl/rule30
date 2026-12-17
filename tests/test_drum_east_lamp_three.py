@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from branch import INVERSE_EXE
-from drum_east_lamp_three import install, replay, taps
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.east_lamp_three.drum_east_lamp_three import install, replay, taps
+from research.general.orbits.orbits import EXE
 
 
 class ThreeBitLampTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_contact import SHARD, location, preview, seed, transfer
-from double_relay_joint import Observation, STOCK
-from orbits import sample
+from research.double_relay.contact.double_relay_contact import SHARD, location, preview, seed, transfer
+from research.double_relay.joint.double_relay_joint import Observation, STOCK
+from research.general.orbits.orbits import sample
 
 
 class ContactTest(TestCase):

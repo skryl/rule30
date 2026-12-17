@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-import compass_seal_scan as reader
-import compass_sentinel as sentinel
-from compass_bell import Target
-from compass_seal import replay, serial
-from rule30 import Program, words
+from research.compass.seal_scan import compass_seal_scan as reader
+from research.compass.sentinel import compass_sentinel as sentinel
+from research.compass_bell.overview.compass_bell import Target
+from research.compass.seal.compass_seal import replay, serial
+from research.general.rule30.rule30 import Program, words
 
 
 def decoded(p, e):

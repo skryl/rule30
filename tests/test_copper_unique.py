@@ -1,9 +1,9 @@
 """Independent finite checks of the intermediate words in CopperUnique."""
 from unittest import TestCase
 
-from coupler import PHASE, STOCK, install, stages
-from orbits import sample
-from watch_head_canal import COLUMNS
+from research.coupler.overview.coupler import PHASE, STOCK, install, stages
+from research.general.orbits.orbits import sample
+from research.watch_head_canal.overview.watch_head_canal import COLUMNS
 
 
 class TestCopperUnique(TestCase):

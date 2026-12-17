@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import quick_library_seal as seal
+from research.quick_library.seal import quick_library_seal as seal
 
 
 def exact_words(n):

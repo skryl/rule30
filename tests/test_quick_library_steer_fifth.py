@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from quick_library_steer_fifth import nor, replay, seed
+from research.quick_library.steer_fifth.quick_library_steer_fifth import nor, replay, seed
 
 
 class Fifth(unittest.TestCase):

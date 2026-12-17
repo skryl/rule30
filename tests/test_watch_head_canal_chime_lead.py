@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_chime_lead import look, run
+from research.watch_head_canal.chime_lead.watch_head_canal_chime_lead import look, run
 
 
 class LeadTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from transit_instruction import ROOT
-from transit_link import orbit
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.link.transit_link import orbit
 
 
 class LinkTest(unittest.TestCase):

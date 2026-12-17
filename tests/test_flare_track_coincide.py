@@ -1,6 +1,6 @@
 import unittest
 
-from flare_track_coincide import ALL, certificate, install, pair, replay, seed, slot
+from research.flare.track_coincide.flare_track_coincide import ALL, certificate, install, pair, replay, seed, slot
 
 
 class Coincidence(unittest.TestCase):

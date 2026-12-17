@@ -1,7 +1,7 @@
 import unittest
 
-from double_tape_panel import Panel, clock, slot
-from orbits import sample
+from research.double_tape.panel.double_tape_panel import Panel, clock, slot
+from research.general.orbits.orbits import sample
 
 
 class PanelChecks(unittest.TestCase):

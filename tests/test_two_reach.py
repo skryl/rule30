@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_grid import Instruction as I, State
-import two_reach as r
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.two_reach.overview import two_reach as r
 
 
 class ReachTest(TestCase):

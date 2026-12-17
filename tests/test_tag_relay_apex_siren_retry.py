@@ -2,8 +2,8 @@ import re
 import unittest
 from pathlib import Path
 
-from branch import INVERSE_EXE
-from tag_relay_apex_siren_retry import certificate, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.tag_relay_apex.siren_retry.tag_relay_apex_siren_retry import certificate, replay
 
 
 class SirenRetry(unittest.TestCase):

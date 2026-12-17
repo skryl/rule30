@@ -1,10 +1,10 @@
 from unittest import TestCase
 
-from queue_dial_fold import layout
-from queue_dial_keys import CUT, replay, row, wires
-from queue_veto_front import train
-from queue_veto_parity import walk
-from rule30 import words
+from research.queue_dial.fold.queue_dial_fold import layout
+from research.queue_dial.keys.queue_dial_keys import CUT, replay, row, wires
+from research.queue_veto.front.queue_veto_front import train
+from research.queue_veto.parity.queue_veto_parity import walk
+from research.general.rule30.rule30 import words
 
 
 class DialKeysTest(TestCase):

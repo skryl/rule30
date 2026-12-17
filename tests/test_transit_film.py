@@ -1,7 +1,7 @@
 import unittest
 
-from orbits import EXE
-import transit_film as film
+from research.general.orbits.orbits import EXE
+from research.transit.film import transit_film as film
 
 
 class FilmTests(unittest.TestCase):

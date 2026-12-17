@@ -2,9 +2,9 @@ import itertools
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_span import TAPES, controls, replay, source
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_span.hidden_tile_holly_span import TAPES, controls, replay, source
+from research.general.orbits.orbits import EXE
 
 
 class SpanTests(unittest.TestCase):

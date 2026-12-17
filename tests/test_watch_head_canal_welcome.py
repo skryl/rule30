@@ -1,6 +1,6 @@
 import unittest
 
-import watch_head_canal_welcome as recv
+from research.watch_head_canal.welcome import watch_head_canal_welcome as recv
 
 
 class WelcomeTests(unittest.TestCase):

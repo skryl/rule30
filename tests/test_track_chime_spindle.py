@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from track_chime_spindle import (HEADER, START, base, digit, due, install, marker,
+from research.track_chime.spindle.track_chime_spindle import (HEADER, START, base, digit, due, install, marker,
                                  outcome, reduced, replay, scale)
 
 

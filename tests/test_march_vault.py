@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from march_vault import GATES, HOLD, LOAD, RECORD, inputs, replay
+from research.march.vault.march_vault import GATES, HOLD, LOAD, RECORD, inputs, replay
 
 
 def outcomes(command, token):

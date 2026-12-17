@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from copper_guard_batch import FLAG, HEADER, P, calibrated, check, native_input, tune
+from research.copper_guard.batch.copper_guard_batch import FLAG, HEADER, P, calibrated, check, native_input, tune
 
 
 class TestGuardBatch(TestCase):

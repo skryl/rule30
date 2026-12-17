@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from orbits import EXE, sample
-from two_reach_high import TABLE, State, bucket, code, commands, install, tag, toy, trace, update
-from two_reach_pair import GROW, LOOP
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE, sample
+from research.two_reach.high.two_reach_high import TABLE, State, bucket, code, commands, install, tag, toy, trace, update
+from research.two_reach.pair.two_reach_pair import GROW, LOOP
 
 
 FAST = EXE.is_file() and INVERSE_EXE.is_file()

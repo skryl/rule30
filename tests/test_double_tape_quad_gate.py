@@ -1,9 +1,9 @@
 """An alarm on every byte, with and without a single physical intervention."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_quad_gate import SPAN, WIDTH, detector, guard, job
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.quad_gate.double_tape_quad_gate import SPAN, WIDTH, detector, guard, job
+from research.general.orbits.orbits import EXE
 
 
 class Local(unittest.TestCase):

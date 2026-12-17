@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from queue_dial_branch import CARE, GUARD, MASKS, PINS, alarm, pins, relay, target
-from queue_dial_tri import source
-from watch_head_canal_needle import age
+from research.queue_dial.branch.queue_dial_branch import CARE, GUARD, MASKS, PINS, alarm, pins, relay, target
+from research.queue_dial.tri.queue_dial_tri import source
+from research.watch_head_canal.needle.watch_head_canal_needle import age
 
 
 class DialBranchTest(unittest.TestCase):

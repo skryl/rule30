@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from double_live_ladder import step
-from double_live_lift import Lift, State, STROBE, install, replay, stride
+from research.double.live_ladder.double_live_ladder import step
+from research.double.live_lift.double_live_lift import Lift, State, STROBE, install, replay, stride
 
 
 class LiftTest(TestCase):

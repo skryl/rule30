@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_tide import check, encode, plan, ray, tape, verify
-from quick_stop_binary import age
+from research.coupler.tide.coupler_tide import check, encode, plan, ray, tape, verify
+from research.quick_stop.binary.quick_stop_binary import age
 
 
 class TideTests(unittest.TestCase):

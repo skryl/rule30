@@ -3,8 +3,8 @@
 import unittest
 from itertools import product
 
-from double_tape_probe_logic import gate, install, receiver, replay, ripple
-from orbits import EXE, sample
+from research.double_tape.probe_logic.double_tape_probe_logic import gate, install, receiver, replay, ripple
+from research.general.orbits.orbits import EXE, sample
 
 
 class ProbeLogic(unittest.TestCase):

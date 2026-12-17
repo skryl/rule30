@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 import unittest
 
-from track_chime_vane import (HEADER, PIN, SLOT, START, digits, east, encode,
+from research.track_chime.vane.track_chime_vane import (HEADER, PIN, SLOT, START, digits, east, encode,
                               gate, journey, length, pad, replay, strip, table)
 
 

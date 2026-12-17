@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from hidden_tile_balance import BLOCKS, PIN
-from hidden_tile_register import install, replay
+from research.hidden_tile.balance.hidden_tile_balance import BLOCKS, PIN
+from research.hidden_tile.register.hidden_tile_register import install, replay
 
 
 class RegisterTest(unittest.TestCase):

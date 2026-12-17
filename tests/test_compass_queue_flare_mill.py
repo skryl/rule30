@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_mill import (
+from research.compass_queue.flare_mill.compass_queue_flare_mill import (
     PROGRAM, V, clock, family, install, pending, pin, point, replay, stamp, station, tape,
 )
 

@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_tally import Board, decode, depth, evolve, fork, invert, rank, replay
-from orbits import sample
-from rule30 import Row, words
+from research.compass.tally.compass_tally import Board, decode, depth, evolve, fork, invert, rank, replay
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row, words
 
 
 class TestCompassTally(TestCase):

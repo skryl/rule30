@@ -1,5 +1,5 @@
 import unittest
-from watch_head_canal_prime_wire import FLAG, IDLE, PRIME, WORDS, replay, verify_choices
+from research.watch_head_canal.prime_wire.watch_head_canal_prime_wire import FLAG, IDLE, PRIME, WORDS, replay, verify_choices
 
 
 class PrimeWireTest(unittest.TestCase):

@@ -2,8 +2,8 @@ import random
 import unittest
 from itertools import product
 
-import forward_chain as chain
-from ring_scan import bits, direct, pack, passes
+from research.forward.chain import forward_chain as chain
+from research.general.ring_scan.ring_scan import bits, direct, pack, passes
 
 
 class ForwardChain(unittest.TestCase):

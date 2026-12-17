@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-import compass_queue_flare_coast as coast
+from research.compass_queue.flare_coast import compass_queue_flare_coast as coast
 
 
 def source(suffix):

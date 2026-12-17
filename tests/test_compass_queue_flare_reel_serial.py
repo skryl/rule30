@@ -1,8 +1,8 @@
 import unittest
 
-from compass_queue_flare_reel import due, replay as ordinary
-from compass_queue_flare_reel_serial import controls, point, replay
-from rule30 import words
+from research.compass_queue.flare_reel.compass_queue_flare_reel import due, replay as ordinary
+from research.compass_queue.flare_reel_serial.compass_queue_flare_reel_serial import controls, point, replay
+from research.general.rule30.rule30 import words
 
 
 class ReelSerialTests(unittest.TestCase):

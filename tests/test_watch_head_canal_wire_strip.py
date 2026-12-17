@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_wire_strip import WORDS, commands, replay, upper
+from research.watch_head_canal.wire.watch_head_canal_wire_strip import WORDS, commands, replay, upper
 
 
 class WireStripTests(unittest.TestCase):

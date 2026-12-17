@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from queue_dial_tide import appointments, path, replay, slots
+from research.queue_dial.tide.queue_dial_tide import appointments, path, replay, slots
 
 
 class Tide(unittest.TestCase):

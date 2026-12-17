@@ -1,11 +1,11 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from moving_reel import rule
-from moving_reel_retry import GATE, PERIOD, RAW, READ, REPORT, RESULT, SEND, SOURCE, replay
-from moving_reel_station import literal
-from orbits import EXE
-from recurrent import _evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.moving_reel.overview.moving_reel import rule
+from research.moving_reel.retry.moving_reel_retry import GATE, PERIOD, RAW, READ, REPORT, RESULT, SEND, SOURCE, replay
+from research.moving_reel.station.moving_reel_station import literal
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
 
 
 def outputs(op, raw, width):

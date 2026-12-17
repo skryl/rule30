@@ -1,7 +1,7 @@
 import unittest
 
-from forward_loom_bobbin_chain import INPUTS, P, Y, replay, scan, tape
-from forward_loom_bobbin_fifo import SOURCE
+from research.forward_loom_bobbin.chain.forward_loom_bobbin_chain import INPUTS, P, Y, replay, scan, tape
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import SOURCE
 
 
 class ChainTests(unittest.TestCase):

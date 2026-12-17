@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_restore import BORROW, MOVES, bank, install, location, replay
-from orbits import sample
-from two_feedback_five import DETECTOR
+from research.double_relay.restore.double_relay_restore import BORROW, MOVES, bank, install, location, replay
+from research.general.orbits.orbits import sample
+from research.two_feedback.five.two_feedback_five import DETECTOR
 
 
 def evolve(x, ticks):

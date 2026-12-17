@@ -1,11 +1,11 @@
 import unittest
 
-from compass_growth_counter_race_grid import (
+from research.compass_growth.counter_race_grid.compass_growth_counter_race_grid import (
     BACK, BEGIN, CREDIT, D0, D1, D2, ENTER, GROW, REFILL, STOP, TABLE, Watch,
     grid, observe, parse, replay, route, tick,
 )
-from compass_growth_counter_race_march import encode
-from two_ray import State, validate
+from research.compass_growth.counter_race_march.compass_growth_counter_race_march import encode
+from research.two_ray.overview.two_ray import State, validate
 
 
 class TestGrid(unittest.TestCase):

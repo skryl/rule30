@@ -1,6 +1,6 @@
 import unittest
 
-from two_feedback_quad_board import seed, replay
+from research.two_feedback.quad.two_feedback_quad_board import seed, replay
 
 
 class QuadBoardTest(unittest.TestCase):

@@ -3,10 +3,10 @@
 from itertools import product
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_permit import source
-from tag_relay_stock import ANCHOR, MARK, PERIOD, TAPES, WEST, board, count, left, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay.permit.tag_relay_permit import source
+from research.tag_relay.stock.tag_relay_stock import ANCHOR, MARK, PERIOD, TAPES, WEST, board, count, left, replay
 
 
 class Bound(unittest.TestCase):

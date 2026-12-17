@@ -1,12 +1,13 @@
+from research import REPO_ROOT
 from pathlib import Path
 import re
 import unittest
 
-import motor_loop
-import motor_program as m
-import orbits
-import quick_library_steer_word as motor
-from quick_library_steer_signal import first
+from research.motor.loop import motor_loop
+from research.motor.program import motor_program as m
+from research.general.orbits import orbits
+from research.quick_library.steer_word import quick_library_steer_word as motor
+from research.quick_library.steer_signal.quick_library_steer_signal import first
 
 
 class MotorProgram(unittest.TestCase):
@@ -18,7 +19,7 @@ class MotorProgram(unittest.TestCase):
         self.assertEqual(m.program(0xCA), 0x56D)
 
     def test_kernel_table(self):
-        path = Path(m.__file__).parent / "Rule30" / "MotorProgramData.lean"
+        path = REPO_ROOT / "Rule30" / "MotorProgramData.lean"
         planes = re.findall(r"0x([0-9a-f]{64})", path.read_text(encoding="utf8"))
         self.assertEqual(len(planes), 13)
         for i, plane in enumerate(planes):
@@ -133,7 +134,7 @@ class MotorProgram(unittest.TestCase):
 class Cascade(unittest.TestCase):
     def test_compiler(self):
         self.assertEqual(m.discover_cascade(), m.CASCADE_PROGRAMS)
-        path = Path(m.__file__).parent / "Rule30" / "MotorProgramCascadeData.lean"
+        path = REPO_ROOT / "Rule30" / "MotorProgramCascadeData.lean"
         table = path.read_text(encoding="utf8").split("def code (m : Table) :=")[1]
         codes = table.split("[", 1)[1].split("]", 1)[0]
         self.assertEqual(tuple(map(int, codes.split(","))), m.CASCADE_PROGRAMS)

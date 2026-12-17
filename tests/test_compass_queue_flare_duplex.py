@@ -1,7 +1,7 @@
 import unittest
 
-from compass_queue_flare_duplex import BEAT, PROGRAM, SITES, install, replay, stamp
-from orbits import sample
+from research.compass_queue.flare_duplex.compass_queue_flare_duplex import BEAT, PROGRAM, SITES, install, replay, stamp
+from research.general.orbits.orbits import sample
 
 
 class Duplex(unittest.TestCase):

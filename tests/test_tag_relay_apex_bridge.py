@@ -2,7 +2,7 @@ import os
 import random
 import unittest
 
-import tag_relay_apex_bridge as b
+from research.tag_relay_apex.bridge import tag_relay_apex_bridge as b
 
 
 class BridgeTests(unittest.TestCase):

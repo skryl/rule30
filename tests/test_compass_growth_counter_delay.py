@@ -1,11 +1,11 @@
 import unittest
 from unittest.mock import patch
 
-from compass_growth_counter_delay import Deferred, State, install, pack, padded, unpack
-from compass_growth_counter_stored import Probe, tick
-from compass_tally import evolve
-from orbits import sample
-from rule30 import Row
+from research.compass_growth.counter_delay.compass_growth_counter_delay import Deferred, State, install, pack, padded, unpack
+from research.compass_growth.counter_stored.compass_growth_counter_stored import Probe, tick
+from research.compass.tally.compass_tally import evolve
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class DelayTests(unittest.TestCase):

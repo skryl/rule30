@@ -1,10 +1,10 @@
 from itertools import product
 import unittest
 
-from compass_four_signed import INVERSE_EXE
-from orbits import EXE
-from penta_pitch import Pitch, raw, turns, column
-from penta_triad import TRANSFER, pass_once, base, encode, visit
+from research.compass.four_signed.compass_four_signed import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta.pitch.penta_pitch import Pitch, raw, turns, column
+from research.penta.triad.penta_triad import TRANSFER, pass_once, base, encode, visit
 
 
 class PitchTest(unittest.TestCase):

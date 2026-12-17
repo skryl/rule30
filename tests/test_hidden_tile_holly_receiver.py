@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 
-from hidden_tile_holly_nine_return import DELAY, FACE, MESSAGE, clock
-from hidden_tile_holly_receiver import check, qualify
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import DELAY, FACE, MESSAGE, clock
+from research.hidden_tile.holly_receiver.hidden_tile_holly_receiver import check, qualify
 
 
 class ReceiverTests(unittest.TestCase):

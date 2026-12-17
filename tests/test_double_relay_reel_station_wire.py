@@ -1,13 +1,13 @@
 """The same site on consecutive visits selects one alarm or no alarms."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_reel_feed import code
-from double_relay_reel_station import ANCHOR, PERIOD, UP, arm, replay
-from double_relay_reel_station_wire import counts, wire
-from hidden_tile_holly_nine_return import packet
-from orbits import EXE
-from relay import evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.reel_feed.double_relay_reel_feed import code
+from research.double_relay.reel_station.double_relay_reel_station import ANCHOR, PERIOD, UP, arm, replay
+from research.double_relay.reel_station_wire.double_relay_reel_station_wire import counts, wire
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import packet
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
 
 
 class Local(unittest.TestCase):

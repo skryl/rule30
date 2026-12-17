@@ -1,7 +1,7 @@
 import unittest
 
-from canal_wedge import IDLE, replay
-from canal_wedge_drain import labels, source, trace
+from research.canal.wedge.canal_wedge import IDLE, replay
+from research.canal.wedge_drain.canal_wedge_drain import labels, source, trace
 
 
 class DrainTests(unittest.TestCase):

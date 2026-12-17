@@ -1,6 +1,6 @@
 import unittest
 
-import watch_fifteen as machine
+from research.watch.fifteen import watch_fifteen as machine
 
 
 class FifteenTests(unittest.TestCase):

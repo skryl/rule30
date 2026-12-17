@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_pulse_port import (
+from research.double_relay_bobbin_track.pulse_port.double_relay_bobbin_track_pulse_port import (
     Visit, beats, board, experiment, replay, visits,
 )
-from forward_loom_b75_pulse import VALID, board as pulse
+from research.forward_loom.b75_pulse.forward_loom_b75_pulse import VALID, board as pulse
 
 
 class PortTests(TestCase):

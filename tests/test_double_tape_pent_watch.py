@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-from double_tape_pent import DECODE, LABEL
-from double_tape_pent_watch import ID, PERIOD, PIN, TURN, WIDTH, ask, build, command, detector, hits
-from orbits import sample
-from two_five_maps import CODES, MAPS
+from research.double_tape_pent.overview.double_tape_pent import DECODE, LABEL
+from research.double_tape_pent.watch.double_tape_pent_watch import ID, PERIOD, PIN, TURN, WIDTH, ask, build, command, detector, hits
+from research.general.orbits.orbits import sample
+from research.two.five_maps.two_five_maps import CODES, MAPS
 
 
 def action(loop):

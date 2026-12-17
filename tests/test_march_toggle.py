@@ -1,6 +1,6 @@
 import unittest
 
-from march_toggle import install, replay
+from research.march.toggle.march_toggle import install, replay
 
 
 class ToggleTests(unittest.TestCase):

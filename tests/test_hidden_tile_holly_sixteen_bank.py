@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_sixteen_bank import LETTERS, PERIOD, counter, matches, program, replay
-from hidden_tile_holly_sixteen_ten import BEAT, turn
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_sixteen_bank.hidden_tile_holly_sixteen_bank import LETTERS, PERIOD, counter, matches, program, replay
+from research.hidden_tile.holly_sixteen_ten.hidden_tile_holly_sixteen_ten import BEAT, turn
+from research.general.orbits.orbits import EXE
 
 
 class SixteenBankTests(unittest.TestCase):

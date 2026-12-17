@@ -2,9 +2,9 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from double_relay_bobbin_track_solo import DARK, terminated
-from double_relay_bobbin_track_solo_drift import Drift, fixture, monitor, pack
-from rule30 import Program
+from research.double_relay_bobbin_track.solo.double_relay_bobbin_track_solo import DARK, terminated
+from research.double_relay_bobbin_track.solo_drift.double_relay_bobbin_track_solo_drift import Drift, fixture, monitor, pack
+from research.general.rule30.rule30 import Program
 
 
 class DriftTests(TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from copper_guard_harbor_twin import HEAD, LEFT, LINK, initial, replay
+from research.copper_guard.harbor_twin.copper_guard_harbor_twin import HEAD, LEFT, LINK, initial, replay
 
 
 class HarborTwinTests(unittest.TestCase):

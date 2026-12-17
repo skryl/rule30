@@ -1,6 +1,6 @@
 import unittest
 
-from quick_stop_chime import Result, commands, replay, validate
+from research.quick_stop.chime.quick_stop_chime import Result, commands, replay, validate
 
 
 class ChimeTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from drum_mirror_pump import MEMORY, commands, install, replay
+from research.drum.mirror_pump.drum_mirror_pump import MEMORY, commands, install, replay
 
 
 class DrumMirrorPumpTests(unittest.TestCase):

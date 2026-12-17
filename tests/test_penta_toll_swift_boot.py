@@ -1,21 +1,21 @@
 from itertools import product
 import unittest
 
-import penta_toll_swift_boot_down as down
-import penta_toll_swift_boot_fifo as fifo
-import penta_toll_swift_boot_packet as packet
-import penta_toll_swift_boot_reach as reach
-import penta_toll_swift_boot_ripple as ripple
-import penta_toll_swift_boot_solo as solo
-import penta_toll_swift_boot_sync as sync
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_toll_station import PACKETS
-from penta_toll_swift import PAIR, outgoing
-from penta_toll_swift_boot import COLD, destination, launch, lead, western
-from penta_toll_swift_boot_loop import ALARM, COMMON, replay as loop
-from penta_toll_swift_boot_remote import WHEN, replay, tail
-from rule30 import Row
+from research.penta_toll_swift.bounce import penta_toll_swift_boot_down as down
+from research.penta_toll_swift.loop import penta_toll_swift_boot_fifo as fifo
+from research.penta_toll_swift.bounce import penta_toll_swift_boot_packet as packet
+from research.penta_toll_swift.sparse import penta_toll_swift_boot_reach as reach
+from research.penta_toll_swift.ripple import penta_toll_swift_boot_ripple as ripple
+from research.penta_toll_swift.solo import penta_toll_swift_boot_solo as solo
+from research.penta_toll_swift.sync import penta_toll_swift_boot_sync as sync
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta_toll.station.penta_toll_station import PACKETS
+from research.penta_toll_swift.overview.penta_toll_swift import PAIR, outgoing
+from research.penta_toll_swift.boot.penta_toll_swift_boot import COLD, destination, launch, lead, western
+from research.penta_toll_swift.loop.penta_toll_swift_boot_loop import ALARM, COMMON, replay as loop
+from research.penta_toll_swift.loop.penta_toll_swift_boot_remote import WHEN, replay, tail
+from research.general.rule30.rule30 import Row
 
 
 class BootTests(unittest.TestCase):

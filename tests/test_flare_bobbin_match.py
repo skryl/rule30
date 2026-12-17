@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from flare_bobbin_match import PERIOD, install, lengths, replay, tape
+from research.flare.bobbin_match.flare_bobbin_match import PERIOD, install, lengths, replay, tape
 
 
 class BobbinMatch(unittest.TestCase):

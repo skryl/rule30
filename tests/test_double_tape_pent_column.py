@@ -1,6 +1,6 @@
 import unittest
 
-from double_tape_pent_column import PERIOD, PULSE, certificate, changes, trace
+from research.double_tape_pent.column.double_tape_pent_column import PERIOD, PULSE, certificate, changes, trace
 
 
 class Column(unittest.TestCase):

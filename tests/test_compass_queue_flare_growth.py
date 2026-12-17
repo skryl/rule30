@@ -1,8 +1,8 @@
 """Arithmetic checks on the long-clock family, without CA materialization."""
 from unittest import TestCase
 
-from compass_queue import body
-from compass_queue_flare_growth import (
+from research.compass_queue.overview.compass_queue import body
+from research.compass_queue.flare_growth.compass_queue_flare_growth import (
     P, PROGRAM, decode, generations, replay, schedule, series, steps, tape,
 )
 

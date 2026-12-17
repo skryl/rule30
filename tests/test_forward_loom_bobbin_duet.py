@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from forward_loom_bobbin_duet import EXAMPLE, Machine
-from forward_loom_bobbin_fifo import State, scan, send
-from forward_loom_bobbin_spool import encode, step
+from research.forward_loom_bobbin.duet.forward_loom_bobbin_duet import EXAMPLE, Machine
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import State, scan, send
+from research.forward_loom_bobbin.spool.forward_loom_bobbin_spool import encode, step
 
 
 class TestDuet(TestCase):

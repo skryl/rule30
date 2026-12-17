@@ -1,11 +1,11 @@
 import unittest
 
-from compass_queue import body, header
-from rule30 import words
-from track_clock import detect
-from track_clock_repeat import latch
-from track_origin import initial, prefixes, dates
-from track_signal import encode
+from research.compass_queue.overview.compass_queue import body, header
+from research.general.rule30.rule30 import words
+from research.track.clock.track_clock import detect
+from research.track.clock_repeat.track_clock_repeat import latch
+from research.track.origin.track_origin import initial, prefixes, dates
+from research.track.signal.track_signal import encode
 
 
 class Origin(unittest.TestCase):

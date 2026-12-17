@@ -1,8 +1,8 @@
 import unittest
 
-import compass_bell_crest_tempo_field_carry_clave as clave
-from orbits import EXE
-from rule30 import words
+from research.tempo.field_carry_clave import compass_bell_crest_tempo_field_carry_clave as clave
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
 
 
 class ClaveTests(unittest.TestCase):

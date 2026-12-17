@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from coupler_corridor_live import P, check
+from research.coupler.corridor_live.coupler_corridor_live import P, check
 
 
 class CorridorLiveTests(unittest.TestCase):

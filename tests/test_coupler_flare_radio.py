@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_flare_mark import board
-from coupler_flare_radio import (DECODE, FIELDS, Reading, column, receive, replay,
+from research.coupler.flare_mark.coupler_flare_mark import board
+from research.coupler.flare_radio.coupler_flare_radio import (DECODE, FIELDS, Reading, column, receive, replay,
                                  transmitter)
 
 

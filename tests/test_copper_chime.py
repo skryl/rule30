@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_chime import CODE, age, source, spell, terminal
-from copper_twice import age as binary_age
-from rule30 import Program, words
+from research.copper.chime.copper_chime import CODE, age, source, spell, terminal
+from research.copper.twice.copper_twice import age as binary_age
+from research.general.rule30.rule30 import Program, words
 
 
 class TestChime(TestCase):

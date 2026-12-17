@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from moving_link_angle import bit, generate, verify
+from research.moving.link_angle.moving_link_angle import bit, generate, verify
 
 
 class MovingLinkAngle(TestCase):

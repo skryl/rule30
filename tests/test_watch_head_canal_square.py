@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_dual import launch
-from watch_head_canal_duplex import replay
-from watch_head_canal_square import controls, entry, raw, verify
+from research.watch_head_canal.dual.watch_head_canal_dual import launch
+from research.watch_head_canal.duplex.watch_head_canal_duplex import replay
+from research.watch_head_canal.square.watch_head_canal_square import controls, entry, raw, verify
 
 
 def transition(word, table, state):

@@ -6,10 +6,10 @@ prefix and transfer back to the true initialization is in Lean.
 import unittest
 from itertools import product
 
-from coupler_vertical import monitor
-from orbits import sample
-from queue_veto_generated import wall
-from rule30 import Row
+from research.coupler.vertical.coupler_vertical import monitor
+from research.general.orbits.orbits import sample
+from research.queue_veto.generated.queue_veto_generated import wall
+from research.general.rule30.rule30 import Row
 
 
 class TestTwoTapStationaryWord(unittest.TestCase):

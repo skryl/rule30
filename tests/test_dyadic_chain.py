@@ -3,8 +3,8 @@
 from itertools import product
 from unittest import TestCase
 
-from dyadic_chain import Orbit, feedback, parse, seed, start
-from switch_chain import Record, advance, prepare
+from research.general.dyadic_chain.dyadic_chain import Orbit, feedback, parse, seed, start
+from research.general.switch_chain.switch_chain import Record, advance, prepare
 
 
 class TestDyadic(TestCase):

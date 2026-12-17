@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from drum_pitch_shadow import affine, install, replay
+from research.drum.pitch_shadow.drum_pitch_shadow import affine, install, replay
 
 
 class PitchShadowTests(unittest.TestCase):

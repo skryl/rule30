@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_split import ALARM, SITE, inspect, location, replay, seed
-from orbits import first, sample
-from rule30 import Row
+from research.double_relay.split.double_relay_split import ALARM, SITE, inspect, location, replay, seed
+from research.general.orbits.orbits import first, sample
+from research.general.rule30.rule30 import Row
 
 
 class SplitTest(TestCase):

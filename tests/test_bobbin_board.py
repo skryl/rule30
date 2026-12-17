@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from bobbin_board import Schedule, advance, code, date, residues, schedule, switch, verify
+from research.bobbin.board.bobbin_board import Schedule, advance, code, date, residues, schedule, switch, verify
 
 
 class BobbinBoardTests(unittest.TestCase):

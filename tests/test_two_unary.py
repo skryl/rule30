@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from two_unary import State, TEST, decode, evolve, force, install, replay
+from research.two.unary.two_unary import State, TEST, decode, evolve, force, install, replay
 
 
 class TwoUnaryTest(TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_current import crossing, hear, hops
+from research.coupler.current.coupler_current import crossing, hear, hops
 
 
 class CurrentTests(unittest.TestCase):

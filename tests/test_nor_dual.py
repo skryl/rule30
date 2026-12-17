@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from nor_dual import replay
+from research.general.nor_dual.nor_dual import replay
 
 
 class DualTests(unittest.TestCase):

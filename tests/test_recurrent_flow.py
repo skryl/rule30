@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from recurrent_flow import load, replay
+from research.general.recurrent.recurrent_flow import load, replay
 
 
 class FlowTests(unittest.TestCase):

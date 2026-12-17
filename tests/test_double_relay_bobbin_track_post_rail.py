@@ -1,6 +1,6 @@
 import unittest
 
-from double_relay_bobbin_track_post_rail import Reach, check, limits, obstruction, replay
+from research.double_relay_bobbin_track.post_rail.double_relay_bobbin_track_post_rail import Reach, check, limits, obstruction, replay
 
 
 class RailTests(unittest.TestCase):

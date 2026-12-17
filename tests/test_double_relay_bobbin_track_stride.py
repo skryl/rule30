@@ -1,8 +1,8 @@
 import unittest
 from random import Random
 
-from double_relay_bobbin_track_stride import check, date, install, trial
-from double_relay_bobbin_track_three import replay
+from research.double_relay_bobbin_track.stride.double_relay_bobbin_track_stride import check, date, install, trial
+from research.double_relay_bobbin_track.three.double_relay_bobbin_track_three import replay
 
 
 class Stride(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import compass_bell_crest_selector_gate as s
-from orbits import EXE
+from research.compass_bell.crest_selector_gate import compass_bell_crest_selector_gate as s
+from research.general.orbits.orbits import EXE
 
 
 class GateTest(unittest.TestCase):

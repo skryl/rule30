@@ -1,6 +1,6 @@
 import unittest
 
-from coupler_ray import ray_counts, trace
+from research.coupler.ray.coupler_ray import ray_counts, trace
 
 
 class TestRay(unittest.TestCase):

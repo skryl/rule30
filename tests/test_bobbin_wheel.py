@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from bobbin_wheel import (advance, encoded, fourths, initial, labels, observe,
+from research.bobbin.wheel.bobbin_wheel import (advance, encoded, fourths, initial, labels, observe,
                           overwrite, patch, preset, raw, program, run, size)
 
 

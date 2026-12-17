@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from compass_growth_counter_compare import State, pack, prepare, replay, schedule, unpack
+from research.compass_growth.counter_compare.compass_growth_counter_compare import State, pack, prepare, replay, schedule, unpack
 
 
 class CompareTests(unittest.TestCase):

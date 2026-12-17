@@ -2,8 +2,8 @@
 import ast
 from pathlib import Path
 
-from drum_east_lamp import TURN, packet
-from drum_east_lamp_transducer import RESTRICT, RESTRICT_FLIP, recipes
+from research.drum.east_lamp.drum_east_lamp import TURN, packet
+from research.drum.east_lamp_transducer.drum_east_lamp_transducer import RESTRICT, RESTRICT_FLIP, recipes
 from scripts.drum_east_lamp_gates import choices, encode, plan
 
 

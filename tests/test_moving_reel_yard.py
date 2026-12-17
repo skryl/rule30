@@ -1,10 +1,10 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from moving_reel_station import WORDS, literal
-from moving_reel_yard import DEFECT, contact, duration, replay, stream, transfer
-from orbits import EXE
-from recurrent import _evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.moving_reel.station.moving_reel_station import WORDS, literal
+from research.moving_reel.yard.moving_reel_yard import DEFECT, contact, duration, replay, stream, transfer
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
 
 
 class MovingReelPort(TestCase):

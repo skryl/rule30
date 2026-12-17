@@ -3,10 +3,10 @@ from random import Random
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State
-from two_six_valve_learn import boot, header
-from two_six_valve_loader import compile_row
-from two_six_valve_parallel import Divider, Line, experiment, sweep, tick
+from research.two_ray.overview.two_ray import State
+from research.two_six.valve_learn.two_six_valve_learn import boot, header
+from research.two_six.valve_loader.two_six_valve_loader import compile_row
+from research.two_six.valve_parallel.two_six_valve_parallel import Divider, Line, experiment, sweep, tick
 
 
 class SixValveParallelTest(TestCase):
@@ -58,8 +58,8 @@ class SixValveParallelTest(TestCase):
             row = compile_row((op,), State(0, 0, 0))
             track, u = boot(row, 22)
             expected = header(track, u)
-            with patch("two_six_valve_learn.Divider", Divider), \
-                    patch("two_six_valve_learn.select", side_effect=AssertionError):
+            with patch("research.two_six.valve_learn.two_six_valve_learn.Divider", Divider), \
+                    patch("research.two_six.valve_learn.two_six_valve_learn.select", side_effect=AssertionError):
                 replacement, v = boot(row, 22)
                 measured = header(replacement, v)
             self.assertEqual(replacement.jobs, track.jobs)

@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_bobbin import (ANCHOR, P, PERIOD, PHASE, STRIDE, X, Y, Z,
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_bobbin.overview.forward_loom_bobbin import (ANCHOR, P, PERIOD, PHASE, STRIDE, X, Y, Z,
                                  halt, reference, replay, seed, span)
-from hidden_tile_holly_nine_return import packet
-from orbits import EXE
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import packet
+from research.general.orbits.orbits import EXE
 
 
 class BobbinTests(unittest.TestCase):

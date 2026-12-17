@@ -1,10 +1,10 @@
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, cone, sample
-from watch_head_twin import (
+from research.general.orbits.orbits import EXE, cone, sample
+from research.watch_head.twin.watch_head_twin import (
     HEAD, PAIRS, PROGRAM, decode, destination, encode, index, replay, tape,
 )
-from watch_head_siren import LEFT
+from research.watch_head.siren.watch_head_siren import LEFT
 
 
 class Twin(TestCase):

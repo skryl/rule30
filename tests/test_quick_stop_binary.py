@@ -1,11 +1,11 @@
 import itertools
 import unittest
 
-from quick_stop_binary import (
+from research.quick_stop.binary.quick_stop_binary import (
     CHANGES, DATES, GAPS, PROGRAM, STRIP, age, bits, body, commands,
     decode, encode, replay, tap,
 )
-from quick_stop_free import EARLY, raw
+from research.quick_stop.free.quick_stop_free import EARLY, raw
 
 
 class BinaryClock(unittest.TestCase):

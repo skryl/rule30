@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from copper_guard_sentinel_depth import check, positions
+from research.copper_guard.sentinel_depth.copper_guard_sentinel_depth import check, positions
 
 
 class TestSentinelDepth(TestCase):

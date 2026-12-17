@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-import compass_triad as t
-from rule30 import Program, words
+from research.compass.triad import compass_triad as t
+from research.general.rule30.rule30 import Program, words
 
 
 def literal(program, mark, phase, tape):

@@ -1,7 +1,7 @@
 """The same packet, all thirteen phases and independently varied exteriors."""
 import unittest
 
-from watch_head_canal_return import replay, signature
+from research.watch_head_canal.study_return.watch_head_canal_return import replay, signature
 
 
 class ReturnTests(unittest.TestCase):

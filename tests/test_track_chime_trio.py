@@ -1,8 +1,8 @@
 import os
 import unittest
 
-from track_chime_beat import outcome
-from track_chime_trio import BLOCK, advance, encode, gate, pad, parameters, replay, table
+from research.track_chime.beat.track_chime_beat import outcome
+from research.track_chime.trio.track_chime_trio import BLOCK, advance, encode, gate, pad, parameters, replay, table
 
 
 class TrioTests(unittest.TestCase):

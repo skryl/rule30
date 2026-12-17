@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from rule30 import words
-from watch_head_canal_dock import DETECTOR, OFFSETS, opening, patch, replay, verify
+from research.general.rule30.rule30 import words
+from research.watch_head_canal.dock.watch_head_canal_dock import DETECTOR, OFFSETS, opening, patch, replay, verify
 
 
 class Dock(TestCase):

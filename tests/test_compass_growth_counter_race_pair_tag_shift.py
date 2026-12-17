@@ -1,9 +1,9 @@
 import unittest
 
-from compass_growth_counter_race_pair_tag_shift import (
+from research.compass_growth.counter_race_pair_tag_shift.compass_growth_counter_race_pair_tag_shift import (
     PROGRAM, block, encode, observe, parse, pulse, raw, replay, tape, watch,
 )
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class TestPairTagShift(unittest.TestCase):

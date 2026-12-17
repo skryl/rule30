@@ -1,6 +1,6 @@
 import unittest
 
-from double_relay_bobbin_track_post_cue import HOP, Message, first_break, flight, listen
+from research.double_relay_bobbin_track.post_cue.double_relay_bobbin_track_post_cue import HOP, Message, first_break, flight, listen
 
 
 class CueTest(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from beat_wake import check
+from research.general.beat_wake.beat_wake import check
 
 
 class BeatWakeTests(unittest.TestCase):

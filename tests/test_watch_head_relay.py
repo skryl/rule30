@@ -1,10 +1,10 @@
 import unittest
 
-from orbits import EXE, sample
-from rule30 import Program, Row, words
-import watch_head_beacon as beacon
-import watch_head_relay as relay
-import watch_head_rom as rom
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Program, Row, words
+from research.watch_head.beacon import watch_head_beacon as beacon
+from research.watch_head.relay import watch_head_relay as relay
+from research.watch_head.rom import watch_head_rom as rom
 
 
 class Relay(unittest.TestCase):

@@ -2,10 +2,10 @@ import itertools
 import unittest
 from unittest.mock import patch
 
-from branch import INVERSE_EXE
-from drum_east_lamp import COPY, literal_program, replay, stock
-from drum_east_lamp_archive import archive, decode, diagnostic, needed
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.east_lamp.drum_east_lamp import COPY, literal_program, replay, stock
+from research.drum.east_lamp_archive.drum_east_lamp_archive import archive, decode, diagnostic, needed
+from research.general.orbits.orbits import EXE
 
 
 class ArchiveTests(unittest.TestCase):
@@ -39,7 +39,7 @@ class ArchiveTests(unittest.TestCase):
 
     @unittest.skipUnless(EXE.is_file() and INVERSE_EXE.is_file(), "build orbit_fast preload_fast")
     def test_one_trial_per_archived_bit(self):
-        with patch("drum_east_lamp.stock", wraps=stock) as count:
+        with patch("research.drum.east_lamp.drum_east_lamp.stock", wraps=stock) as count:
             self.assertEqual(decode("0000101", 55076), ("01011", "1110011"))
         self.assertEqual(count.call_count, 5)
 

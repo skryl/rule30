@@ -1,6 +1,6 @@
 import unittest
 
-from watch_head_canal_cable import ambient, emit, replay
+from research.watch_head_canal.cable.watch_head_canal_cable import ambient, emit, replay
 
 
 class CableTests(unittest.TestCase):

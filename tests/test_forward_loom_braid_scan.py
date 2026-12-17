@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from forward_loom_braid_scan import COMMAND, board, replay, rule110
+from research.forward_loom_braid.scan.forward_loom_braid_scan import COMMAND, board, replay, rule110
 
 
 class TestBraidScan(unittest.TestCase):

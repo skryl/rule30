@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from compass_bell_aperture_seven_sound_logic import contacts, gap, monitor, payload
+from research.compass_bell_seven_sound.logic.compass_bell_aperture_seven_sound_logic import contacts, gap, monitor, payload
 
 
 class LogicTests(unittest.TestCase):

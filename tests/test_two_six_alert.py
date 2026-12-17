@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-import two_six_alert as alert
-from two_ray import EXAMPLE, State
-from two_six import initial, step, sweep
+from research.two_six.alert import two_six_alert as alert
+from research.two_ray.overview.two_ray import EXAMPLE, State
+from research.two_six.overview.two_six import initial, step, sweep
 
 
 class AlertTest(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 
-from quick_islands_signal import frames, hits, replay
-from quick_islands_grove import coded, paired
-from rule30 import words
+from research.quick.islands_signal.quick_islands_signal import frames, hits, replay
+from research.quick.islands_grove.quick_islands_grove import coded, paired
+from research.general.rule30.rule30 import words
 
 
 class Signal(unittest.TestCase):

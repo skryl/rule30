@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from double_compare import pulse, scaled, timed
-from double_counter import State, install, restore
-from double_port import BASE, code
-from orbits import sample
+from research.double.compare.double_compare import pulse, scaled, timed
+from research.double.counter.double_counter import State, install, restore
+from research.double.port.double_port import BASE, code
+from research.general.orbits.orbits import sample
 
 
 class DoubleCompareTest(TestCase):

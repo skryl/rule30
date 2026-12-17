@@ -1,7 +1,7 @@
 from collections import deque
 from unittest import TestCase
 
-from compass_sieve import BLOCK, PERIOD, TABLE, Shape, Small, factors, offset, packet, visit
+from research.compass.sieve.compass_sieve import BLOCK, PERIOD, TABLE, Shape, Small, factors, offset, packet, visit
 
 
 class TestSieve(TestCase):

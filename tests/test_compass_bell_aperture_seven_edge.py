@@ -1,7 +1,7 @@
 from importlib.util import find_spec
 import unittest
 
-from compass_bell_aperture_seven_edge import (
+from research.compass_bell.seven_edge.compass_bell_aperture_seven_edge import (
     PERIOD, STONE, line, pulse, replay, source, stripe,
 )
 

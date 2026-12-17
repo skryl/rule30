@@ -1,8 +1,8 @@
 """Check the four-residue graph against direct cyclic tag passes."""
 import unittest
 
-import compass_bell_crest_uniform as a
-from rule30 import Program, words
+from research.compass_bell.crest_uniform import compass_bell_crest_uniform as a
+from research.general.rule30.rule30 import Program, words
 
 
 class UniformTest(unittest.TestCase):

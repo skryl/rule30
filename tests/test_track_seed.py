@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import track_seed as seed
+from research.track.seed import track_seed as seed
 
 
 class SeedTests(unittest.TestCase):

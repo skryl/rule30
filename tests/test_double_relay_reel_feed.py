@@ -2,10 +2,10 @@
 from itertools import product
 import unittest
 
-import double_relay_reel_nand as nand
-from double_relay_reel_feed import (KEY, PROGRAM, SITES, code, digits, prepare,
+from research.double_relay.reel_nand import double_relay_reel_nand as nand
+from research.double_relay.reel_feed.double_relay_reel_feed import (KEY, PROGRAM, SITES, code, digits, prepare,
                                     read, replay, start, update, west)
-from relay import evolve
+from research.general.packets.relay import evolve
 
 WORDS = tuple(f"{i:03b}" for i in range(8))
 

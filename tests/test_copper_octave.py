@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_octave import check, word
-from coupler import replay
+from research.copper.octave.copper_octave import check, word
+from research.coupler.overview.coupler import replay
 
 
 class TestOctave(TestCase):

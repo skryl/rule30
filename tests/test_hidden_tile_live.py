@@ -1,7 +1,7 @@
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_live import preview, replay
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.live.hidden_tile_live import preview, replay
 
 
 class LiveTest(unittest.TestCase):

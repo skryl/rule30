@@ -2,8 +2,8 @@
 import itertools
 import unittest
 
-from double_relay_bobbin_code import Compiler, SOURCE, TEN, marks, replay, rotating
-from forward_loom_bobbin_fifo import scan
+from research.double_relay.bobbin_code.double_relay_bobbin_code import Compiler, SOURCE, TEN, marks, replay, rotating
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import scan
 
 
 class Code(unittest.TestCase):

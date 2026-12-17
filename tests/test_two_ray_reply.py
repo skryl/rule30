@@ -2,10 +2,10 @@ from itertools import islice
 import unittest
 from unittest.mock import patch
 
-from two_ray import State, advance
-from two_ray_columns import Orbit
-from two_ray_short import encode, install, replay
-from two_ray_reply import observe, post_test, recover, respond
+from research.two_ray.overview.two_ray import State, advance
+from research.two_ray.overview.two_ray_columns import Orbit
+from research.two_ray.short.two_ray_short import encode, install, replay
+from research.two_ray.reply.two_ray_reply import observe, post_test, recover, respond
 
 
 class Reply(unittest.TestCase):

@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-import duet_clock as d
-import orbits
+from research.general.duet_clock import duet_clock as d
+from research.general.orbits import orbits
 
 
 class Clock(unittest.TestCase):

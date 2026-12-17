@@ -1,9 +1,9 @@
 import unittest
 
-from double_tape_pent_debit import bank
-from double_tape_remote import patch
-from double_tape_remote_beat import RHYTHM, SHORT, SPATIAL
-from orbits import sample
+from research.double_tape_pent.debit.double_tape_pent_debit import bank
+from research.double_tape.remote.double_tape_remote import patch
+from research.double_tape.remote_beat.double_tape_remote_beat import RHYTHM, SHORT, SPATIAL
+from research.general.orbits.orbits import sample
 
 
 class RemoteBeat(unittest.TestCase):

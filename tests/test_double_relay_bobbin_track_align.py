@@ -1,11 +1,11 @@
 import unittest
 
-from compass_queue import body
-from double_relay_bobbin_track_align import BLOCK, DELAY, pack, run, schedule, source
-from rule30 import words
-from track_chime import delay
-from track_clock_repeat import latch, pulses
-from track_signal import encode
+from research.compass_queue.overview.compass_queue import body
+from research.double_relay_bobbin_track.align.double_relay_bobbin_track_align import BLOCK, DELAY, pack, run, schedule, source
+from research.general.rule30.rule30 import words
+from research.track_chime.overview.track_chime import delay
+from research.track.clock_repeat.track_clock_repeat import latch, pulses
+from research.track.signal.track_signal import encode
 
 
 class AlignmentTest(unittest.TestCase):

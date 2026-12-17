@@ -1,8 +1,8 @@
 import unittest
 
-from double_relay_bobbin_track_latch import contacts, latch, replay
-from double_relay_bobbin_weave import encode
-from rule30 import words
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import contacts, latch, replay
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode
+from research.general.rule30.rule30 import words
 
 
 class LatchTests(unittest.TestCase):

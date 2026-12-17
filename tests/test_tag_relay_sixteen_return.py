@@ -1,10 +1,10 @@
 import unittest
 
-from hidden_tile_holly_four import words
-from tag_relay_sixteen import DELAY
-from tag_relay_sixteen_land import ARRIVE
-from tag_relay_sixteen_message import MESSAGES, TICKS, clock, inspect
-from tag_relay_sixteen_return import PERIOD, board, replay
+from research.hidden_tile.holly_four.hidden_tile_holly_four import words
+from research.tag_relay.sixteen.tag_relay_sixteen import DELAY
+from research.tag_relay.sixteen_return.tag_relay_sixteen_land import ARRIVE
+from research.tag_relay.sixteen_return.tag_relay_sixteen_message import MESSAGES, TICKS, clock, inspect
+from research.tag_relay.sixteen_return.tag_relay_sixteen_return import PERIOD, board, replay
 
 
 class SixteenReturn(unittest.TestCase):

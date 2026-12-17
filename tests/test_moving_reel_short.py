@@ -1,9 +1,9 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from moving_reel_short import HORIZONTAL, VERTICAL, check, replay
-from orbits import EXE
-from recurrent import _evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.moving_reel.short.moving_reel_short import HORIZONTAL, VERTICAL, check, replay
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
 
 
 def center(x):

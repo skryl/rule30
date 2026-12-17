@@ -3,10 +3,10 @@
 from itertools import product
 import unittest
 
-from penta_toll_east_strike_grid_echo import (
+from research.penta_toll_east.strike_grid_echo.penta_toll_east_strike_grid_echo import (
     GROUP, PHASE, center, check, check_echo, goal, next_date, observes, prompt, site, tick,
 )
-from recurrent import _evolve
+from research.general.recurrent.recurrent import _evolve
 
 
 class StrikeGridEcho(unittest.TestCase):

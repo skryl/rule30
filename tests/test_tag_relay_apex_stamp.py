@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE, cone
-from rule30 import Row
-from tag_relay_apex_lane import board
-from tag_relay_apex_stamp import LEFT, REGISTER, detect, pattern, replay
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE, cone
+from research.general.rule30.rule30 import Row
+from research.tag_relay_apex.overview.tag_relay_apex_lane import board
+from research.tag_relay_apex.stamp.tag_relay_apex_stamp import LEFT, REGISTER, detect, pattern, replay
 
 
 class ApexStamp(unittest.TestCase):

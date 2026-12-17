@@ -1,7 +1,7 @@
 import unittest
 
-from copper_guard_aperture import blocked, patch
-from copper_guard_reed import replay
+from research.copper_guard.aperture.copper_guard_aperture import blocked, patch
+from research.copper_guard.reed.copper_guard_reed import replay
 
 
 class ApertureTests(unittest.TestCase):

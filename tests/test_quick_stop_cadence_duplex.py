@@ -1,8 +1,8 @@
 import unittest
 
-from orbits import sample
-from quick_stop_cadence_duplex import INPUT, SUPPORT, intervention, replay, seed
-from quick_stop_free import install
+from research.general.orbits.orbits import sample
+from research.quick_stop.cadence_duplex.quick_stop_cadence_duplex import INPUT, SUPPORT, intervention, replay, seed
+from research.quick_stop.free.quick_stop_free import install
 
 
 class DuplexTests(unittest.TestCase):

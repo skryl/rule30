@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from relay import evolve, packed
-from target_switch import BLOCK, packet, replay, seed
+from research.general.packets.relay import evolve, packed
+from research.general.target_switch.target_switch import BLOCK, packet, replay, seed
 
 
 class TargetSwitchTest(unittest.TestCase):

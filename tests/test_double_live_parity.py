@@ -1,10 +1,10 @@
 from unittest import TestCase
 
-import double_live_parity as parity
-import double_live_scale as sc
-from double_live import seed
-from orbits import sample
-from two_halve import STRIDE, WORD, levels
+from research.double.live_parity import double_live_parity as parity
+from research.double.live_scale import double_live_scale as sc
+from research.double.live.double_live import seed
+from research.general.orbits.orbits import sample
+from research.two.halve.two_halve import STRIDE, WORD, levels
 
 
 def hits(row, ticks, flip=None):

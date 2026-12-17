@@ -6,8 +6,8 @@ import re
 import subprocess
 import unittest
 
-from feedback import states
-from stationary import Template, fixtures
+from research.general.feedback.feedback import states
+from research.general.feedback.stationary import Template, fixtures
 
 ROOT = Path(__file__).resolve().parents[1]
 

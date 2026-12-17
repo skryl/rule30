@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-import double_relay_bobbin_script_deck as deck
-from double_relay_bobbin_track_layout import Layout, mark
-from double_relay_bobbin_track_symbolic import read, source_bit
-from two_ray import State
+from research.double_relay.bobbin_script_deck import double_relay_bobbin_script_deck as deck
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_layout import Layout, mark
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_symbolic import read, source_bit
+from research.two_ray.overview.two_ray import State
 
 
 class DeckTests(unittest.TestCase):

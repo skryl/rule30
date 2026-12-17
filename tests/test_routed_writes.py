@@ -1,9 +1,9 @@
 from itertools import product
 import unittest
 
-from recurrent_bank import BLOCK
-from relay import evolve, packed
-from routed_writes import replay, seed
+from research.general.bank.recurrent_bank import BLOCK
+from research.general.packets.relay import evolve, packed
+from research.general.routed_writes.routed_writes import replay, seed
 
 
 class RoutedWritesTest(unittest.TestCase):

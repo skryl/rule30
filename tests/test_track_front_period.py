@@ -4,9 +4,9 @@ import unittest
 from itertools import product
 from pathlib import Path
 
-from compass_queue_flare import bit
-from coupler_wicket import mounted
-from orbits import sample
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.coupler.wicket.coupler_wicket import mounted
+from research.general.orbits.orbits import sample
 
 
 def room(p):

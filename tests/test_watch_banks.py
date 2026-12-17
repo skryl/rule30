@@ -1,6 +1,6 @@
 import unittest
 
-import watch_banks as banks
+from research.watch.banks import watch_banks as banks
 
 
 class Banks(unittest.TestCase):

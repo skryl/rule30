@@ -1,11 +1,11 @@
 import unittest
 
-from compass_queue import body
-from rule30 import Program, words
-from track_pair_read import written
-from track_pair_read_clock import clock
-from track_pair_read_control import dist, install, path, proposal, rank, shift
-from track_pair_read_serial import mark
+from research.compass_queue.overview.compass_queue import body
+from research.general.rule30.rule30 import Program, words
+from research.track_pair_read.overview.track_pair_read import written
+from research.track_pair_read.overview.track_pair_read_clock import clock
+from research.track_pair_read.control.track_pair_read_control import dist, install, path, proposal, rank, shift
+from research.track_pair_read.overview.track_pair_read_serial import mark
 
 
 class ControlTest(unittest.TestCase):
@@ -47,7 +47,7 @@ class ControlTest(unittest.TestCase):
 
 class WalkTest(unittest.TestCase):
     def test_speed(self):
-        from track_pair_read_control import walk
+        from research.track_pair_read.control.track_pair_read_control import walk
         p = Program(("",))
         c = clock(p)
         for t in range(1024):
@@ -61,7 +61,7 @@ class WalkTest(unittest.TestCase):
             walk(p, -1)
 
     def test_five_observations(self):
-        from track_pair_read_control import alarm
+        from research.track_pair_read.control.track_pair_read_control import alarm
         # Index 1 is the current center. No assumption on the stencil.
         for row in words(6):
             if len(row) != 6:
@@ -77,7 +77,7 @@ class WalkTest(unittest.TestCase):
                     self.assertTrue(alarm(x[1:4], out[1:3]))
 
     def test_static_pin(self):
-        from track_pair_read_control import lag, width
+        from research.track_pair_read.control.track_pair_read_control import lag, width
         p = Program(("",))
         c = clock(p)
         for h in words(1):

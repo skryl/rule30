@@ -1,8 +1,8 @@
 import unittest
 
-import orbits
-import watch_head_refund as ref
-from watch_head_refund import State, replay
+from research.general.orbits import orbits
+from research.watch_head.refund import watch_head_refund as ref
+from research.watch_head.refund.watch_head_refund import State, replay
 
 
 class Refund(unittest.TestCase):

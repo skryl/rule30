@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from double_counter import BASE, State
+from research.double.counter.double_counter import BASE, State
 
 
 class Coordinates(TestCase):

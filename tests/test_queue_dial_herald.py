@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_herald import batch, labels, replay
+from research.queue_dial.herald.queue_dial_herald import batch, labels, replay
 
 
 class Herald(unittest.TestCase):

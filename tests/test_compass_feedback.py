@@ -1,7 +1,7 @@
 import unittest
 
-from compass import stock
-from compass_feedback import control, replay
+from research.compass.overview.compass import stock
+from research.compass.feedback.compass_feedback import control, replay
 
 
 class CompassFeedbackTest(unittest.TestCase):

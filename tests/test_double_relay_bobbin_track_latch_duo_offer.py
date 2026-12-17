@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_latch_duo_offer import (
+from research.double_relay_bobbin_track.latch_duo_offer.double_relay_bobbin_track_latch_duo_offer import (
     Visit, address, heartbeat, install, reached, slots, tick,
 )
-from flare_first import bit
-from orbits import cone, sample
+from research.flare.first.flare_first import bit
+from research.general.orbits.orbits import cone, sample
 
 
 class OfferTests(TestCase):

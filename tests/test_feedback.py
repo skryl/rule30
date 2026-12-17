@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from feedback import Layout, check, search, sieve, states, update
+from research.general.feedback.feedback import Layout, check, search, sieve, states, update
 
 ROOT = Path(__file__).resolve().parents[1]
 

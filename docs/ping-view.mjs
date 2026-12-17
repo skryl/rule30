@@ -88,7 +88,7 @@ function guide(r){
         margin and guarantees whether any mark ever occurs. The first report comes 613 ticks after
         the physical second contact.</p>
       <div class="row">${link("Slice","fixedReplay",56)}
-        <a class="source" href="https://github.com/skryl/rule30/blob/main/TEMPO_FIELD_CARRY_PING.md">Replay and proof →</a>
+        <a class="source" href="https://github.com/skryl/rule30/blob/main/research/tempo/field_carry_ping/README.md">Replay and proof →</a>
       </div>
     </details>
   </section>`;

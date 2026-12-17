@@ -3,12 +3,12 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from cyclic_scan import PIN
-from cyclic_scan_trip import (EARLY, OFF, LATE, FINAL, PAIRS, SIGNATURES, lean,
+from research.cyclic.scan.cyclic_scan import PIN
+from research.cyclic.scan_trip.cyclic_scan_trip import (EARLY, OFF, LATE, FINAL, PAIRS, SIGNATURES, lean,
                               replay, seed)
-from cyclic_scan_twin import SPIN
-from orbits import EXE
-from two_feedback_five import PACKETS
+from research.cyclic.scan_twin.cyclic_scan_twin import SPIN
+from research.general.orbits.orbits import EXE
+from research.two_feedback.five.two_feedback_five import PACKETS
 
 
 class TripTests(unittest.TestCase):

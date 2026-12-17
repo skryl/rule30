@@ -1,9 +1,9 @@
 import unittest
 
-from archive import example, short_periods
-from fanout import ROOT
-from orbits import EXE
-from raw_counter import force, truth
+from research.general.archive.archive import example, short_periods
+from research.general.counter.fanout import ROOT
+from research.general.orbits.orbits import EXE
+from research.general.archive.raw_counter import force, truth
 
 
 @unittest.skipUnless((ROOT / "clock_fast").is_file(), "build clock_fast for these replays")

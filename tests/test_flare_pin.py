@@ -1,8 +1,8 @@
 import unittest
 
-from flare_pin import KEY, certificates, place, prepare, run, step, visit
-from orbits import first, sample
-from penta_visits import table
+from research.flare.pin.flare_pin import KEY, certificates, place, prepare, run, step, visit
+from research.general.orbits.orbits import first, sample
+from research.penta.visits.penta_visits import table
 
 
 class Pin(unittest.TestCase):

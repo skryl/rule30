@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase, main, skipUnless
 
-from hidden_tile_balance import BLOCKS, PIN
-from orbits import EXE
-from penta_lever import PINS, TABLE, WIDTH, follow, layout, replay
-from penta_slant import source
-from rule30 import words
+from research.hidden_tile.balance.hidden_tile_balance import BLOCKS, PIN
+from research.general.orbits.orbits import EXE
+from research.penta.lever.penta_lever import PINS, TABLE, WIDTH, follow, layout, replay
+from research.penta.slant.penta_slant import source
+from research.general.rule30.rule30 import words
 
 
 class LeverSource(TestCase):

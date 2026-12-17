@@ -1,15 +1,15 @@
 """All 52 backward cases, both polarities and ordinary Queue replays."""
 from unittest import TestCase
 
-from compass_queue_flare import bit
-from compass_queue_flare_prefix import LEFT, inverse
-from compass_queue_flare_switch import (
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.compass_queue.flare_prefix.compass_queue_flare_prefix import LEFT, inverse
+from research.compass_queue.flare_switch.compass_queue_flare_switch import (
     HEADER, PROFILE, PROFILES, PROGRAM, destination, encode, layout,
     read_prefix, replay, tape,
 )
-from compass_tally import evolve
-from orbits import sample
-from rule30 import Row
+from research.compass.tally.compass_tally import evolve
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class TestQueueFlareSwitch(TestCase):

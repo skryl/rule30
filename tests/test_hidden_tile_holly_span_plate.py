@@ -1,9 +1,9 @@
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_span_plate import replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_span_plate.hidden_tile_holly_span_plate import replay
+from research.general.orbits.orbits import EXE
 
 
 class SpanValidationTests(unittest.TestCase):

@@ -1,12 +1,12 @@
 """Exact every-tick selection by pass duration on one physical input."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_pent import LABEL, Loop, literal, table
-from double_tape_pent_flash import cut
-from double_tape_pent_tempo import literals, patch, plan
-from orbits import EXE
-from two_feedback_five import evaluate
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.overview.double_tape_pent import LABEL, Loop, literal, table
+from research.double_tape_pent.flash.double_tape_pent_flash import cut
+from research.double_tape_pent.tempo.double_tape_pent_tempo import literals, patch, plan
+from research.general.orbits.orbits import EXE
+from research.two_feedback.five.two_feedback_five import evaluate
 
 
 class Local(unittest.TestCase):
@@ -57,7 +57,7 @@ class Physical(unittest.TestCase):
         self.assertEqual([LABEL[q] for q in labels], [evaluate(actual[:i], 2) for i in range(5)])
 
     def test_spectrum(self):
-        from double_tape_pent_arithmetic import bank
+        from research.double_tape_pent.arithmetic.double_tape_pent_arithmetic import bank
 
         p = patch([Loop(()), *bank(3), *bank(2), table([4]*5),
                    literal(0), Loop((140453,)*2)], 1)

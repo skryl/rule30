@@ -1,6 +1,6 @@
 import unittest
 
-from double_relay_bobbin_weave_counter import (
+from research.double_relay.bobbin_weave_counter.double_relay_bobbin_weave_counter import (
     EXAMPLE, State, code, decode, encode, flag, instruction, kind, output, read, step,
 )
 

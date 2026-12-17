@@ -1,13 +1,13 @@
 import unittest
 
-from compass_queue import body, header
-from compass_tally import Board
-from double_relay_bobbin_track_latch_span import clock, detect, highs, program, tape
-from rule30 import words
-from track_clock import schedule
-from track_clock_repeat import latch
-from track_origin import initial
-from track_signal import encode
+from research.compass_queue.overview.compass_queue import body, header
+from research.compass.tally.compass_tally import Board
+from research.double_relay_bobbin_track.latch_span.double_relay_bobbin_track_latch_span import clock, detect, highs, program, tape
+from research.general.rule30.rule30 import words
+from research.track.clock.track_clock import schedule
+from research.track.clock_repeat.track_clock_repeat import latch
+from research.track.origin.track_origin import initial
+from research.track.signal.track_signal import encode
 
 
 class SpanTests(unittest.TestCase):

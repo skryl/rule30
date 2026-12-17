@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from cyclic_scan_vote import commands, header, prepare, proof, replay
+from research.cyclic.scan_vote.cyclic_scan_vote import commands, header, prepare, proof, replay
 
 
 class VoteTests(unittest.TestCase):

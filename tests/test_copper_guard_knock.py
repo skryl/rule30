@@ -1,10 +1,10 @@
 from unittest import TestCase, skipUnless
 
-from compass_bell import Target
-from copper_guard import FLAG, encode, target
-from copper_guard_knock import knock, replay
-from orbits import EXE, sample
-from rule30 import Program, Row, words
+from research.compass_bell.overview.compass_bell import Target
+from research.copper_guard.overview.copper_guard import FLAG, encode, target
+from research.copper_guard.knock.copper_guard_knock import knock, replay
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Program, Row, words
 
 
 class TestGuardKnock(TestCase):

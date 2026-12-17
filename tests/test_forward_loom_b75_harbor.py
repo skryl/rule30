@@ -1,12 +1,12 @@
 import os
 import unittest
 
-from forward_loom_b75_harbor import (
+from research.forward_loom.b75_harbor.forward_loom_b75_harbor import (
     BURSTS, ELAPSED, START, TURN, certificates, detect, gate,
     geometry, lens, link, period, replay, trace, west,
 )
-from tag_relay_apex_beacon_long import LENGTH, PROBES, pattern
-from tag_relay_apex_bridge import FULL_COST
+from research.tag_relay_apex.beacon_long.tag_relay_apex_beacon_long import LENGTH, PROBES, pattern
+from research.tag_relay_apex.bridge.tag_relay_apex_bridge import FULL_COST
 
 
 class HarborTests(unittest.TestCase):

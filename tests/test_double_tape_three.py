@@ -3,7 +3,7 @@
 import itertools
 import unittest
 
-from double_tape_three import Branch, CODE, NEXT, emit, install, tape, trace
+from research.double_tape.three.double_tape_three import Branch, CODE, NEXT, emit, install, tape, trace
 
 
 class Three(unittest.TestCase):

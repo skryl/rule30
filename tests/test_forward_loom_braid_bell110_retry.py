@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_braid_bell110_retry import replay, retry_row
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_braid.bell110_retry.forward_loom_braid_bell110_retry import replay, retry_row
+from research.general.orbits.orbits import EXE
 
 
 @unittest.skipUnless(EXE.is_file() and INVERSE_EXE.is_file(), "needs orbit_fast and preload_fast")

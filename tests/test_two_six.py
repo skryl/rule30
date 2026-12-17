@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from two_quotient import pack
-from two_ray import EXAMPLE, State
-import two_six as six
+from research.two.quotient.two_quotient import pack
+from research.two_ray.overview.two_ray import EXAMPLE, State
+from research.two_six.overview import two_six as six
 
 
 def weight(digits):

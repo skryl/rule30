@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_twin_gate import INPUTS, PAIRS, date, install, replay
+from research.watch_head_canal.twin_gate.watch_head_canal_twin_gate import INPUTS, PAIRS, date, install, replay
 
 
 class CanalTwinGateTests(unittest.TestCase):

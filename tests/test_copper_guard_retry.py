@@ -1,8 +1,8 @@
 from unittest import TestCase, skipUnless
 
-from copper_guard_march import replay
-from copper_guard_retry import DELTA, FLAG, HEADER, P, calibrated, check, native_input
-from orbits import EXE
+from research.copper_guard.march.copper_guard_march import replay
+from research.copper_guard.retry.copper_guard_retry import DELTA, FLAG, HEADER, P, calibrated, check, native_input
+from research.general.orbits.orbits import EXE
 
 
 class TestGuardRetry(TestCase):

@@ -1,9 +1,9 @@
 from itertools import islice, product
 from unittest import TestCase
 
-from compass_ring_color import Scan, block, tail
-from compass_ring_peak import arithmetic
-from rule30 import words
+from research.compass.ring_color.compass_ring_color import Scan, block, tail
+from research.compass.ring_peak.compass_ring_peak import arithmetic
+from research.general.rule30.rule30 import words
 
 
 def direct(table, word):

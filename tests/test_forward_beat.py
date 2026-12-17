@@ -1,10 +1,10 @@
 """A temporal pair transition sampled on successive short handoffs."""
 import unittest
 
-from compass_queue import encode, header
-import forward_beat as beat
-from orbits import EXE
-from rule30 import Program, words
+from research.compass_queue.overview.compass_queue import encode, header
+from research.forward.beat import forward_beat as beat
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program, words
 
 
 class ForwardBeat(unittest.TestCase):

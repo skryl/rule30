@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from compass_growth_counter_race import replay as plain
-from compass_growth_counter_race_series import compile_table, cropped, encode, fee, replay
-from orbits import EXE
-from two_ray import State
+from research.compass_growth.counter_race.compass_growth_counter_race import replay as plain
+from research.compass_growth.counter_race_series.compass_growth_counter_race_series import compile_table, cropped, encode, fee, replay
+from research.general.orbits.orbits import EXE
+from research.two_ray.overview.two_ray import State
 
 
 class TestSeries(unittest.TestCase):

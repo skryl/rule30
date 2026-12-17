@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from coupler_fresh import compile_pair, replay, store
-from orbits import EXE
+from research.coupler.fresh.coupler_fresh import compile_pair, replay, store
+from research.general.orbits.orbits import EXE
 
 
 class FreshTests(unittest.TestCase):

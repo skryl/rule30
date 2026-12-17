@@ -1,8 +1,8 @@
 import unittest
 
-from copper_guard_harbor import BLOCK, LEFT, diagnosis, initial, offset, replay
-from orbits import first
-from rule30 import Row
+from research.copper_guard.harbor.copper_guard_harbor import BLOCK, LEFT, diagnosis, initial, offset, replay
+from research.general.orbits.orbits import first
+from research.general.rule30.rule30 import Row
 
 
 class HarborTests(unittest.TestCase):

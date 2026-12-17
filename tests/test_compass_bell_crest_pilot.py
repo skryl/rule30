@@ -1,8 +1,8 @@
 """Pilot on raw tapes, with a separate check of all three tests per one."""
 import unittest
 
-import compass_bell_crest_pilot as p
-from rule30 import words
+from research.compass_bell.crest_pilot import compass_bell_crest_pilot as p
+from research.general.rule30.rule30 import words
 
 
 class PilotTest(unittest.TestCase):

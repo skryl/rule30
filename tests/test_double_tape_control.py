@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from double_tape_control import driver
+from research.double_tape.control.double_tape_control import driver
 
 
 class Control(unittest.TestCase):

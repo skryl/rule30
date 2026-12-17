@@ -1,11 +1,11 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_sixteen import WIDTHS
-from orbits import EXE
-from tag_relay_apex_land import ARRIVE
-from tag_relay_apex_message import DELAY, MESSAGES, clock, inspect
-from tag_relay_apex_return import board, period, replay, tape
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import WIDTHS
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.overview.tag_relay_apex_land import ARRIVE
+from research.tag_relay_apex.overview.tag_relay_apex_message import DELAY, MESSAGES, clock, inspect
+from research.tag_relay_apex.overview.tag_relay_apex_return import board, period, replay, tape
 
 
 class ApexReturn(unittest.TestCase):

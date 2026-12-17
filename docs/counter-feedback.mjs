@@ -210,7 +210,7 @@ export function markup() {
       Consecutive windows start 69,537 ticks apart on the same untouched orbit.
       The carry returns on every turn. Matching an arbitrarily long queue is still open.</p>
       <div class="bb-links">
-        <a class="source" href="https://github.com/skryl/rule30/blob/main/PENTA_TOLL_SWIFT_RIPPLE.md">Arithmetic and proof →</a>
+        <a class="source" href="https://github.com/skryl/rule30/blob/main/research/penta_toll_swift/ripple/README.md">Arithmetic and proof →</a>
         <a class="source" href="https://github.com/skryl/rule30/blob/main/paper/counter-feedback.py">Reproduce the readings →</a>
       </div>
     </details>

@@ -1,7 +1,7 @@
 import unittest
 
-from queue_dial_gauge import Controls, rail, replay
-from rule30 import Program
+from research.queue_dial.gauge.queue_dial_gauge import Controls, rail, replay
+from research.general.rule30.rule30 import Program
 
 
 class Gauge(unittest.TestCase):

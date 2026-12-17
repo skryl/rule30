@@ -1,6 +1,6 @@
 import unittest
 
-from double_relay_bobbin_track_quiet_anchor_guard import active, locked, phase
+from research.double_relay_bobbin_track.quiet_anchor_guard.double_relay_bobbin_track_quiet_anchor_guard import active, locked, phase
 
 
 class AnchorGuardTest(unittest.TestCase):

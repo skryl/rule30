@@ -1,10 +1,10 @@
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_apex_dial import CYCLE, LAG, RANK, SPINS, first, identify, replay
-from tag_relay_apex_return import turn
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.dial.tag_relay_apex_dial import CYCLE, LAG, RANK, SPINS, first, identify, replay
+from research.tag_relay_apex.overview.tag_relay_apex_return import turn
 
 
 class ApexDialTest(unittest.TestCase):

@@ -3,8 +3,8 @@ from itertools import product
 import json
 import unittest
 
-from rule30 import Row, words
-from wire import A, B, CLOCK, CODE, OFFSET, PATTERN, ROOT, discover, encode, observe, rings, signature
+from research.general.rule30.rule30 import Row, words
+from research.general.counted.wire import A, B, CLOCK, CODE, OFFSET, PATTERN, ROOT, discover, encode, observe, rings, signature
 
 
 class WireTests(unittest.TestCase):

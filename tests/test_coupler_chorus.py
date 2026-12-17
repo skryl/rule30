@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_chorus import cone, returns, wake
-from coupler_current import hops
+from research.coupler.chorus.coupler_chorus import cone, returns, wake
+from research.coupler.current.coupler_current import hops
 
 
 class ChorusTests(unittest.TestCase):

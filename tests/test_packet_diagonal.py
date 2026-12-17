@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from forward_gate import command
-from packet_diagonal import (
+from research.forward.overview.forward_gate import command
+from research.general.packet_diagonal.packet_diagonal import (
     BLOCK, PASSES, WORDS, active, cap, marked, mismatch, passes, physical,
     pop, replay, rewrite, turn, undo,
 )

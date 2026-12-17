@@ -1,8 +1,8 @@
 import unittest
 
-from track_chime_gauge_flat import Film, Limit, Reading
-from track_chime_flights import pack
-from track_chime_ribbon import install
+from research.track_chime.gauge_flat.track_chime_gauge_flat import Film, Limit, Reading
+from research.track_chime.flights.track_chime_flights import pack
+from research.track_chime.ribbon.track_chime_ribbon import install
 
 
 class FlatTests(unittest.TestCase):

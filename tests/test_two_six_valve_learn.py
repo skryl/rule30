@@ -2,14 +2,14 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State
-from two_ray_columns import Orbit
-from two_six_log import LimitError
-from two_six_valve_alu import after
-from two_six_valve_learn import Divider, Reader, boot, header, lanes, select, tick
-from two_six_valve_loader import compile_row
-from two_six_valve_pipe import columns
-from two_six_valve_track import boot as reference_boot
+from research.two_ray.overview.two_ray import State
+from research.two_ray.overview.two_ray_columns import Orbit
+from research.two_six.log.two_six_log import LimitError
+from research.two_six.valve_alu.two_six_valve_alu import after
+from research.two_six.valve_learn.two_six_valve_learn import Divider, Reader, boot, header, lanes, select, tick
+from research.two_six.valve_loader.two_six_valve_loader import compile_row
+from research.two_six.valve_pipe.two_six_valve_pipe import columns
+from research.two_six.valve_track.two_six_valve_track import boot as reference_boot
 
 
 class SixValveLearnTest(TestCase):
@@ -62,9 +62,9 @@ class SixValveLearnTest(TestCase):
             old, v = reference_boot(row, 22)
             expected, output = header(old, v)
             with patch.object(Orbit, "column", side_effect=AssertionError), \
-                    patch("two_six_valve_track.find", side_effect=AssertionError), \
-                    patch("two_six_valve_track.stream", side_effect=AssertionError), \
-                    patch("two_six_valve_pipe.listen", side_effect=AssertionError):
+                    patch("research.two_six.valve_track.two_six_valve_track.find", side_effect=AssertionError), \
+                    patch("research.two_six.valve_track.two_six_valve_track.stream", side_effect=AssertionError), \
+                    patch("research.two_six.valve_pipe.two_six_valve_pipe.listen", side_effect=AssertionError):
                 track, u = boot(row, 22)
                 port, actual = header(track, u)
             self.assertFalse(hasattr(u.port, "ref"))

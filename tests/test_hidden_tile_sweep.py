@@ -1,7 +1,7 @@
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_sweep import replay
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.sweep.hidden_tile_sweep import replay
 
 
 class SweepTest(unittest.TestCase):

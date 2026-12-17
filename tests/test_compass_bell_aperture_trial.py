@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from compass_bell_aperture_trial import compare, launches
-from rule30 import words
+from research.compass_bell.aperture.compass_bell_aperture_trial import compare, launches
+from research.general.rule30.rule30 import words
 
 
 class TestBellApertureTrial(TestCase):

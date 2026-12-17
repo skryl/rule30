@@ -1,6 +1,6 @@
 import unittest
 
-from compass_queue_flare_resend_limit import check, install, replay
+from research.compass_queue.flare_resend_limit.compass_queue_flare_resend_limit import check, install, replay
 
 
 class TwoMisses(unittest.TestCase):

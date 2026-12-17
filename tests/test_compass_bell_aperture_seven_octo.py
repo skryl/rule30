@@ -1,7 +1,7 @@
 from itertools import combinations, product
 import unittest
 
-from compass_bell_aperture_seven_octo import MASKS, PROGRAMS, encode, replay, source
+from research.compass_bell.seven_octo.compass_bell_aperture_seven_octo import MASKS, PROGRAMS, encode, replay, source
 
 
 class EightReadStates(unittest.TestCase):

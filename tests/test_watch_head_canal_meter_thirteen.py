@@ -3,7 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from watch_head_canal_meter_thirteen import ALL, inspect, installed, lean, replay
+from research.watch_head_canal.meter_thirteen.watch_head_canal_meter_thirteen import ALL, inspect, installed, lean, replay
 
 
 class ThirteenTests(unittest.TestCase):

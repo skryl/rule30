@@ -1,9 +1,9 @@
 import unittest
 
-from flare_first import bit, step
-from flare_inverter import TICK, build, inspect, location, past, source
-from orbits import sample
-from rule30 import Row
+from research.flare.first.flare_first import bit, step
+from research.flare.inverter.flare_inverter import TICK, build, inspect, location, past, source
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class Inverter(unittest.TestCase):
@@ -42,7 +42,7 @@ class Inverter(unittest.TestCase):
         self.assertEqual(inspect(x, z, t).site, location(t))
 
     def test_real_contact_rays(self):
-        from compass_tally import evolve
+        from research.compass.tally.compass_tally import evolve
         for raw in ("01", "10"):
             z = source(raw)
             self.assertEqual(evolve(z, TICK) & 1, int(raw == "01"))

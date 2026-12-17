@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from orbits import EXE
-from watch_head_canal_lane_early import WIDTH, cone, locked, replay
+from research.general.orbits.orbits import EXE
+from research.watch_head_canal.lane_early.watch_head_canal_lane_early import WIDTH, cone, locked, replay
 
 
 class CanalLaneEarly(TestCase):

@@ -1,10 +1,10 @@
 from pathlib import Path
 import unittest
 
-from hidden_tile_holly_sixteen_west import (
+from research.hidden_tile.holly_sixteen_west.hidden_tile_holly_sixteen_west import (
     PERIOD, PHASES, WEST, board, replay, western_bits,
 )
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class SixteenWestTests(unittest.TestCase):

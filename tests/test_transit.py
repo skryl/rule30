@@ -1,7 +1,7 @@
 from math import gcd
 import unittest
 
-from transit import cycle, shift_register, verify_nine, visit_times
+from research.general.transitivity.transit import cycle, shift_register, verify_nine, visit_times
 
 
 class TestTransit(unittest.TestCase):

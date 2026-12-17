@@ -1,7 +1,7 @@
 """Independent light-cone checks for the stationary periodic receiver."""
 from unittest import TestCase
 
-from double_relay_bobbin_track_post_break import MARK, calls, delay, replay, stock
+from research.double_relay_bobbin_track.post_break.double_relay_bobbin_track_post_break import MARK, calls, delay, replay, stock
 
 
 class Breach(TestCase):

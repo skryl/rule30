@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from quick_stop_triplet import WORDS, encode, replay
+from research.quick_stop.triplet.quick_stop_triplet import WORDS, encode, replay
 
 
 class TripletTests(unittest.TestCase):

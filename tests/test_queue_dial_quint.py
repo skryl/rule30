@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from queue_dial_quint import addresses, medium, replay, window
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.queue_dial.quint.queue_dial_quint import addresses, medium, replay, window
 
 
 class Quint(unittest.TestCase):

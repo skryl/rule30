@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 import unittest
 
-from hidden_tile_holly_apex_clear import certificates, local, replay
+from research.hidden_tile.holly_apex_clear.hidden_tile_holly_apex_clear import certificates, local, replay
 
 
 class ClearTests(unittest.TestCase):

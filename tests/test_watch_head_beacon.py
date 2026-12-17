@@ -1,10 +1,10 @@
 import unittest
 
-from orbits import EXE, cone, sample
-from rule30 import Program, words
-from watch_head_emitter import Book
-import watch_head_beacon as beacon
-import watch_head_rom as rom
+from research.general.orbits.orbits import EXE, cone, sample
+from research.general.rule30.rule30 import Program, words
+from research.watch_head.emitter.watch_head_emitter import Book
+from research.watch_head.beacon import watch_head_beacon as beacon
+from research.watch_head.rom import watch_head_rom as rom
 
 
 EMPTY = Program(("",)*4)

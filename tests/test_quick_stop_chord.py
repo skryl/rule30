@@ -1,8 +1,8 @@
 import unittest
 from subprocess import run
 
-from orbits import EXE
-from quick_stop_chord import ROOT, board, replay
+from research.general.orbits.orbits import EXE
+from research.quick_stop.chord.quick_stop_chord import ROOT, board, replay
 
 
 class ChoiceTests(unittest.TestCase):

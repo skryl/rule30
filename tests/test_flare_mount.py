@@ -1,8 +1,8 @@
 import unittest
 
-from flare_forest import positions
-from flare_mount import age, encode, period, replay, space, unage
-from rule30 import words
+from research.flare.forest.flare_forest import positions
+from research.flare.mount.flare_mount import age, encode, period, replay, space, unage
+from research.general.rule30.rule30 import words
 
 
 class MountedQueue(unittest.TestCase):

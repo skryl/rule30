@@ -1,8 +1,8 @@
 """Check the finite reader independently against literal tag commands."""
 import unittest
 
-from double_relay_bobbin_eight import choose, replay
-from double_relay_bobbin_edge import Reader, Record, heads, observe
+from research.double_relay.bobbin_eight.double_relay_bobbin_eight import choose, replay
+from research.double_relay.bobbin_edge.double_relay_bobbin_edge import Reader, Record, heads, observe
 
 
 class Edge(unittest.TestCase):

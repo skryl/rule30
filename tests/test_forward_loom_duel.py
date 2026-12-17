@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from compass_queue_flare_focus import raw_origin
-from forward_loom_duel import reading, replay, schedule
-from sparse_tag import PROGRAM, source
+from research.compass_queue.overview.compass_queue import launch
+from research.compass_queue.flare_focus.compass_queue_flare_focus import raw_origin
+from research.forward_loom.duel.forward_loom_duel import reading, replay, schedule
+from research.general.sparse_tag.sparse_tag import PROGRAM, source
 
 
 class DuelTest(unittest.TestCase):

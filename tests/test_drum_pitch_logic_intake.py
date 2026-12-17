@@ -1,9 +1,9 @@
 import unittest
 
-from drum_pitch_logic import NAND
-from drum_pitch_logic_intake import CHOOSE, GAP, ROUTE, install, replay, write
-from drum_pitch_logic_nine import Card
-from orbits import EXE, sample
+from research.drum.pitch_logic.drum_pitch_logic import NAND
+from research.drum.pitch_logic_intake.drum_pitch_logic_intake import CHOOSE, GAP, ROUTE, install, replay, write
+from research.drum.pitch_logic_nine.drum_pitch_logic_nine import Card
+from research.general.orbits.orbits import EXE, sample
 
 STOP = Card("stop", True, 0)
 

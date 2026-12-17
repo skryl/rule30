@@ -1,10 +1,10 @@
 from unittest import TestCase
 
-from penta_counter import TRANSFER
-from penta_pitch import Pitch
-from penta_toll import ANCHOR, PERIOD
-from penta_toll_station_coupled import bulb, preload, replay, spread
-from penta_triad import pass_once
+from research.penta.counter.penta_counter import TRANSFER
+from research.penta.pitch.penta_pitch import Pitch
+from research.penta_toll.overview.penta_toll import ANCHOR, PERIOD
+from research.penta_toll.station_coupled.penta_toll_station_coupled import bulb, preload, replay, spread
+from research.penta.triad.penta_triad import pass_once
 
 
 class CoupledStationTests(TestCase):

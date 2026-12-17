@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from double_relay_bobbin_track_latch_duo import detect, highs
-from double_relay_bobbin_track_latch_edge_sparse import Listener, arms
+from research.double_relay_bobbin_track.latch_duo.double_relay_bobbin_track_latch_duo import detect, highs
+from research.double_relay_bobbin_track.latch_edge_sparse.double_relay_bobbin_track_latch_edge_sparse import Listener, arms
 
 
 def losses(n, spacing, start=0):

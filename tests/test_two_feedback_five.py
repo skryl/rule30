@@ -3,10 +3,10 @@ from pathlib import Path
 import re
 import unittest
 
-from recurrent import _evolve
-from recurrent_program import _ground
-from two_feedback_five import MAPS, PACKETS, SEAL, SLOTS, board, evaluate, execute, replay
-from two_feedback_search import path
+from research.general.recurrent.recurrent import _evolve
+from research.general.recurrent_program.recurrent_program import _ground
+from research.two_feedback.five.two_feedback_five import MAPS, PACKETS, SEAL, SLOTS, board, evaluate, execute, replay
+from research.two_feedback.full.two_feedback_search import path
 
 
 class FiveTest(unittest.TestCase):

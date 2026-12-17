@@ -1,7 +1,7 @@
 from itertools import combinations, product
 import unittest
 
-import watch_head_canal_tow_chime as chime
+from research.watch_head_canal.tow_chime import watch_head_canal_tow_chime as chime
 
 
 class TowChimeTests(unittest.TestCase):

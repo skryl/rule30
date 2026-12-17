@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-import track_singleton as tg
+from research.track.singleton import track_singleton as tg
 
 
 class SingletonTests(unittest.TestCase):

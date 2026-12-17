@@ -1,7 +1,7 @@
 import unittest
 
-from penta_parity import SOURCE, audit, encode, install, pad
-from rule30 import words
+from research.penta.parity.penta_parity import SOURCE, audit, encode, install, pad
+from research.general.rule30.rule30 import words
 
 
 class ParityTest(unittest.TestCase):

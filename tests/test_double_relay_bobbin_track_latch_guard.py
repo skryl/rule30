@@ -1,9 +1,9 @@
 import random
 import unittest
 
-from double_relay_bobbin_track_latch_guard import Guard, compare, reports
-from double_relay_bobbin_track_latch_layout import clock
-from double_relay_bobbin_track_latch_sparse import reports as baseline
+from research.double_relay_bobbin_track.latch_strobe.double_relay_bobbin_track_latch_guard import Guard, compare, reports
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch_layout import clock
+from research.double_relay_bobbin_track.latch_cache.double_relay_bobbin_track_latch_sparse import reports as baseline
 
 
 class GuardTests(unittest.TestCase):

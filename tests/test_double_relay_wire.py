@@ -1,7 +1,7 @@
 import unittest
 
-from double_relay_wire import State, count, install, replay, room
-from orbits import sample
+from research.double_relay.wire.double_relay_wire import State, count, install, replay, room
+from research.general.orbits.orbits import sample
 
 
 def step(s):

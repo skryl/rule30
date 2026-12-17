@@ -1,8 +1,8 @@
 # Stationary research drafts
 
 The `QuickLibrary*.lean` files from `library/Rule30/` moved into
-[Rule30](../../Rule30). See [the stored-pair instruction](../../QUICK_LIBRARY.md),
-[the repeated selector](../../QUICK_LIBRARY_RETURN.md) and [the independent checker](../../quick_library.py) for the current
+[Rule30](../../Rule30). See [the stored-pair instruction](../../research/quick_library/overview/README.md),
+[the repeated selector](../../research/quick_library/study_return/README.md) and [the independent checker](../../research/quick_library/overview/quick_library.py) for the current
 theorems, timing and replay commands.
 
 The remaining files are earlier searches and drafts outside the build.

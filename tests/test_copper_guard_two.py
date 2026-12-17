@@ -4,8 +4,8 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
 
-from copper_guard_two import BOARD, PROGRAM, common, scan, strip, verify
-from compass_queue_mask import words
+from research.copper_guard.two.copper_guard_two import BOARD, PROGRAM, common, scan, strip, verify
+from research.compass_queue.mask.compass_queue_mask import words
 
 
 class TestGuardTwo(TestCase):
@@ -32,7 +32,7 @@ class TestGuardTwo(TestCase):
 
     @skipUnless(which("g++"), "needs a C++ compiler for the uninterrupted replay")
     def test_compiled(self):
-        source = Path(__file__).resolve().parents[1]/"copper_guard_two.cpp"
+        source = Path(__file__).resolve().parents[1]/"native/copper_guard_two.cpp"
         with TemporaryDirectory() as folder:
             binary = Path(folder)/"two"
             run(["g++", "-O3", "-std=c++17", str(source), "-o", str(binary)], check=True)

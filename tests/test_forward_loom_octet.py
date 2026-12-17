@@ -2,7 +2,7 @@ import re
 import unittest
 from pathlib import Path
 
-from forward_loom_octet import board, decode, dictionary, replay, tables
+from research.forward_loom.octet.forward_loom_octet import board, decode, dictionary, replay, tables
 
 
 def differences(bits):

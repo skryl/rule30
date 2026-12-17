@@ -1,9 +1,9 @@
 """Unmodified byte timing, with exact all-tick detectors."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_quad_flash import OFFSET, PERIOD, detector, job
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.quad_flash.double_tape_quad_flash import OFFSET, PERIOD, detector, job
+from research.general.orbits.orbits import EXE
 
 
 class Local(unittest.TestCase):

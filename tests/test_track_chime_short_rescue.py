@@ -1,7 +1,7 @@
 import unittest
 
-from orbits import EXE
-from track_chime_short_rescue import verify
+from research.general.orbits.orbits import EXE
+from research.track_chime.short_rescue.track_chime_short_rescue import verify
 
 
 class CausalTest(unittest.TestCase):

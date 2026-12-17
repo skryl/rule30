@@ -2,10 +2,10 @@ from itertools import product
 from random import Random
 import unittest
 
-from track_lyric_echo import Drum, echoes, listen, replay
-from track_lyric_probe import edge
-from track_lyric_sync import alert
-from rule30 import Program
+from research.track_lyric.echo.track_lyric_echo import Drum, echoes, listen, replay
+from research.track_lyric.station.track_lyric_probe import edge
+from research.track_lyric.sync.track_lyric_sync import alert
+from research.general.rule30.rule30 import Program
 
 
 def lattice(word):

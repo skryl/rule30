@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import quick_library_braid as braid
-from quick_library_pulse import evolve
+from research.quick_library.braid import quick_library_braid as braid
+from research.quick_library.pulse.quick_library_pulse import evolve
 
 
 class Braid(unittest.TestCase):

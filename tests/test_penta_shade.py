@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from orbits import sample
-from penta_shade import MATCH, Q, audit, dates, fit, install, rep
-from rule30 import Program
+from research.general.orbits.orbits import sample
+from research.penta.shade.penta_shade import MATCH, Q, audit, dates, fit, install, rep
+from research.general.rule30.rule30 import Program
 
 
 class ShadeTest(unittest.TestCase):

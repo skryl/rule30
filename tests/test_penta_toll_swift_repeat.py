@@ -1,11 +1,11 @@
 from collections import deque
 import unittest
 
-from double_relay_bobbin_universal import ENTRY, PROGRAM
-from penta_counter import Symbol, TRANSFER, encode
-from penta_toll_swift_nine import Nine
-from penta_toll_swift_repeat import Repeat, copies, service
-from penta_triad import Token, base, visit
+from research.double_relay.bobbin_universal.double_relay_bobbin_universal import ENTRY, PROGRAM
+from research.penta.counter.penta_counter import Symbol, TRANSFER, encode
+from research.penta_toll_swift.nine.penta_toll_swift_nine import Nine
+from research.penta_toll_swift.repeat.penta_toll_swift_repeat import Repeat, copies, service
+from research.penta.triad.penta_triad import Token, base, visit
 
 
 class RepeatTests(unittest.TestCase):

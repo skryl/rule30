@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_duo import replay, source, tail_at
+from research.copper.duo.copper_duo import replay, source, tail_at
 
 BITS = tuple(product((0, 1), repeat=2))
 

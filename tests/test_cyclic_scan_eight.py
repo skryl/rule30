@@ -2,7 +2,7 @@ import itertools
 import random
 import unittest
 
-import cyclic_scan_eight as e
+from research.cyclic.scan_eight import cyclic_scan_eight as e
 
 
 class CoupledEightTests(unittest.TestCase):

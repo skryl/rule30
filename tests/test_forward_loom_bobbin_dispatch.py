@@ -1,8 +1,8 @@
 import unittest
 
-from forward_loom_bobbin_dispatch import board, ops, replay, source, start, tempo
-from orbits import EXE
-from watch_head_canal_oscillator import release
+from research.forward_loom_bobbin.dispatch.forward_loom_bobbin_dispatch import board, ops, replay, source, start, tempo
+from research.general.orbits.orbits import EXE
+from research.watch_head_canal.oscillator.watch_head_canal_oscillator import release
 
 
 class Dispatch(unittest.TestCase):

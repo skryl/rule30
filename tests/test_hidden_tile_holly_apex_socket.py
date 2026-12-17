@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 import unittest
 
-from hidden_tile_holly_apex_socket import PINS, board, certificates, replay, stamp
+from research.hidden_tile.holly_apex_socket.hidden_tile_holly_apex_socket import PINS, board, certificates, replay, stamp
 
 
 class SocketTests(unittest.TestCase):

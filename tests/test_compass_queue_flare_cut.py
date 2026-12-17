@@ -1,9 +1,9 @@
 """Single-cell trial and input comparisons with the ordinary integer backend."""
 import unittest
 
-import compass_bell_crest_relay as relay
-import compass_queue_flare_cut as cut
-from orbits import sample
+from research.compass_bell.crest_relay import compass_bell_crest_relay as relay
+from research.compass_queue.flare_cut import compass_queue_flare_cut as cut
+from research.general.orbits.orbits import sample
 
 
 class CutTest(unittest.TestCase):

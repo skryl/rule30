@@ -1,8 +1,8 @@
 from itertools import permutations, product
 from unittest import TestCase
 
-from penta_pivot import ACTION, CHANGED, library, original, replay
-from two_feedback_five import MAPS
+from research.penta.pivot.penta_pivot import ACTION, CHANGED, library, original, replay
+from research.two_feedback.five.two_feedback_five import MAPS
 
 
 class PivotTests(TestCase):

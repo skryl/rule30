@@ -2,11 +2,11 @@ import itertools
 from unittest import TestCase
 from unittest.mock import patch
 
-from rule30 import Row
-from two_ray import State, advance
-from two_six_log import (LimitError, Stream, audit, bits, encode, install, observe,
+from research.general.rule30.rule30 import Row
+from research.two_ray.overview.two_ray import State, advance
+from research.two_six.log.two_six_log import (LimitError, Stream, audit, bits, encode, install, observe,
                          parse, replay, support, symbols)
-from two_six import initial, step
+from research.two_six.overview.two_six import initial, step
 
 
 class SixLogTest(TestCase):
@@ -28,7 +28,7 @@ class SixLogTest(TestCase):
                 p = (("halt",),)
             s = Stream(install(p, c))
             with patch.object(State, "step", side_effect=AssertionError), \
-                    patch("two_six_log.step", side_effect=AssertionError):
+                    patch("research.two_six.log.two_six_log.step", side_effect=AssertionError):
                 t = s.dispatch(0)
             self.assertEqual(t, date)
             self.assertEqual(s.header(t), (p, 4))

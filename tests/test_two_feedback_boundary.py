@@ -1,6 +1,6 @@
 import unittest
 
-from two_feedback_boundary import (
+from research.two_feedback.boundary.two_feedback_boundary import (
     FINALS, MAPS, Rule, check_flags, compile_board, replay,
 )
 

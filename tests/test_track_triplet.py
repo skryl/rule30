@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from track_chime import delay
-from track_triplet import highs, reports, step
+from research.track_chime.overview.track_chime import delay
+from research.track.triplet.track_triplet import highs, reports, step
 
 
 class TripletTests(unittest.TestCase):

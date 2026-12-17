@@ -1,7 +1,7 @@
 import unittest
 
-import fork_loop
-import sensor_orbit
+from research.general.fork_loop import fork_loop
+from research.general.sensor_orbit import sensor_orbit
 
 
 class Sensor(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 
-from compass_bell_aperture_seven_torch import (
+from research.compass_bell.seven_torch.compass_bell_aperture_seven_torch import (
     blocks, controller, encode, replay, source, stream,
 )
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class AutonomousCommands(unittest.TestCase):

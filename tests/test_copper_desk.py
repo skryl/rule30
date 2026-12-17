@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_desk import field, replay
-from copper_loom import base
+from research.copper.desk.copper_desk import field, replay
+from research.copper.loom.copper_loom import base
 
 DIGITS = ("00", "01", "10", "11")
 

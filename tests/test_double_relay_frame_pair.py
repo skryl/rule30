@@ -1,9 +1,9 @@
 import unittest
 
-from double_relay_frame_pair import (BIAS, CODE, LEAVE, TURN, State, count, dispatch,
+from research.double_relay.frame_pair.double_relay_frame_pair import (BIAS, CODE, LEAVE, TURN, State, count, dispatch,
                                      encode, fields, install, observe, pack, plan,
                                      record, replay, step)
-from orbits import sample
+from research.general.orbits.orbits import sample
 
 
 class PairTests(unittest.TestCase):

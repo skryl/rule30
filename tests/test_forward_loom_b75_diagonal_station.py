@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_b75_diagonal_station import replay, upper
+from research.forward_loom.b75_diagonal_station.forward_loom_b75_diagonal_station import replay, upper
 
 
 class StationTest(unittest.TestCase):

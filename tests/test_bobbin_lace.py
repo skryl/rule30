@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from bobbin_lace import TABLE, block, candidate, code, lanes, load, pass_once, verify
+from research.bobbin.lace.bobbin_lace import TABLE, block, candidate, code, lanes, load, pass_once, verify
 
 
 class LaceTests(unittest.TestCase):

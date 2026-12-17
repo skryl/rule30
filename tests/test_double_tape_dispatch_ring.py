@@ -1,10 +1,10 @@
 """Stationary physical carries and late, single-site reversals."""
 import unittest
 
-from double_tape_dispatch import compile_row
-from double_tape_dispatch_ring import certificates, install, replay, tape
-from orbits import EXE
-from watch_head_fork import PRELOAD
+from research.double_tape.dispatch.double_tape_dispatch import compile_row
+from research.double_tape.dispatch_ring.double_tape_dispatch_ring import certificates, install, replay, tape
+from research.general.orbits.orbits import EXE
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class Ring(unittest.TestCase):

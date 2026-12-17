@@ -1,7 +1,7 @@
 import unittest
 
-from transit_instruction import ROOT
-from transit_lag import combine, gate, readout, replay, solve, states, toggle
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.lag.transit_lag import combine, gate, readout, replay, solve, states, toggle
 
 
 class LagTest(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from pulse_chain import Stage, binary, layout, replay
+from research.general.pulses.pulse_chain import Stage, binary, layout, replay
 
 
 class TestPulseChain(unittest.TestCase):

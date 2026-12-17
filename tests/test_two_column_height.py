@@ -2,11 +2,11 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from double_live_grid import Instruction as I, State
-from two_column import IDLE, replay, wire
-from two_column_machine import (_live, _repeats, four_layout, four_schedule,
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.two.column.two_column import IDLE, replay, wire
+from research.two.column_machine.two_column_machine import (_live, _repeats, four_layout, four_schedule,
                                 layout, triple_layout)
-from two_reach_pool import _extend, prefixes
+from research.two_reach.pool.two_reach_pool import _extend, prefixes
 
 
 TRANSFER = (I("incX", 1), I("decY", 0, 2), I("decX", 1, 3), I("halt"))

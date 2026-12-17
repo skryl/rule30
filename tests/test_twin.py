@@ -2,8 +2,8 @@ import itertools
 import random
 import unittest
 
-from ring_scan import Tail, bits, direct, pack
-import twin as t
+from research.general.ring_scan.ring_scan import Tail, bits, direct, pack
+from research.general.twin import twin as t
 
 
 class Twin(unittest.TestCase):

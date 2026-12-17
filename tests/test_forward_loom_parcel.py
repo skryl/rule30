@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from forward_loom_parcel import Report, replay, script, wait_pair
+from research.forward_loom.parcel.forward_loom_parcel import Report, replay, script, wait_pair
 
 
 class ParcelTests(unittest.TestCase):

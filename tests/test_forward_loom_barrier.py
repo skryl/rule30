@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from forward_loom_barrier import replay
-from forward_loom_offset import raw
-from forward_loom_posting import schedule
-from sparse_tag import PROGRAM, source
+from research.compass_queue.overview.compass_queue import launch
+from research.forward_loom.barrier.forward_loom_barrier import replay
+from research.forward_loom.offset.forward_loom_offset import raw
+from research.forward_loom.posting.forward_loom_posting import schedule
+from research.general.sparse_tag.sparse_tag import PROGRAM, source
 
 
 class BarrierTest(unittest.TestCase):

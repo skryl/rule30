@@ -1,8 +1,8 @@
 """Stationary wake and data recovery by overtaking the Flare."""
 import unittest
 
-from compass_queue_flare_retry import encode
-from double_relay_bobbin_track_post_flash_age import replay, site, update
+from research.compass_queue.flare_retry.compass_queue_flare_retry import encode
+from research.double_relay_bobbin_track.post_flash_age.double_relay_bobbin_track_post_flash_age import replay, site, update
 
 
 class TestAge(unittest.TestCase):

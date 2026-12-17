@@ -1,7 +1,7 @@
 import unittest
 
-import compass_queue_flare_runway_zero as zero
-from orbits import sample
+from research.compass_queue.flare_runway_zero import compass_queue_flare_runway_zero as zero
+from research.general.orbits.orbits import sample
 
 
 class RunwayZero(unittest.TestCase):

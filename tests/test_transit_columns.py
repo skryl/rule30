@@ -2,8 +2,8 @@ from itertools import product
 from math import gcd
 import unittest
 
-from transit import cycle
-from transit_columns import capacity, cycle_counts, report
+from research.general.transitivity.transit import cycle
+from research.transit.columns.transit_columns import capacity, cycle_counts, report
 
 
 class TestTransitColumns(unittest.TestCase):

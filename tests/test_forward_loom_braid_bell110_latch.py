@@ -1,11 +1,11 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_braid_bell110_bobbin import field
-from forward_loom_braid_bell110_latch import (
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_braid.bell110_bobbin.forward_loom_braid_bell110_bobbin import field
+from research.forward_loom_braid.bell110_latch.forward_loom_braid_bell110_latch import (
     EDITS, RING, SLEEP, check_data, classify, data, replay, tape,
 )
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class Codes(unittest.TestCase):

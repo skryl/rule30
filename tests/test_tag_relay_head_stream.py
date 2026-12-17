@@ -3,9 +3,9 @@
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_head_stream import (
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay.head_stream.tag_relay_head_stream import (
     ANCHOR, LENGTH, OFFSET, PERIOD, START, WIDTH, command, dictionary, first_interval,
     measure, program, reference, replay,
 )

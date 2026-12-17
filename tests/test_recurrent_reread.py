@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from recurrent_reread import reread
+from research.general.reread.recurrent_reread import reread
 
 
 class ReceiverTests(unittest.TestCase):

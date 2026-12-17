@@ -1,6 +1,6 @@
 # Cyclic tag halt research checkpoint
 
-[Start with the agent handoff](../../HANDOFF.md) ·
+[Start with the agent handoff](../../research/project/handoff/README.md) ·
 [Integrated source](https://github.com/skryl/rule30/tree/de89a79) ·
 [Original snapshot](https://github.com/skryl/rule30/tree/77162ea/wip/checkpoint)
 
@@ -28,7 +28,7 @@ Flare audit. They exclude compiled binaries, caches and transient logs.
 Four earlier lines are paused. The 14 `WatchHeadShadow` modules study
 a second representation of a pulse count. The five `CompassLedger`
 modules are an earlier stack reader superseded by
-[One](../../ONE_COUNTER.md). The two `CompassPriority` modules concern
+[One](../../research/general/one_counter/README.md). The two `CompassPriority` modules concern
 a station on a 101-cell background. `TransitTogglePrefix` concerns a
 staggered comparison output. Keep these separate from the present
 local halt objective.

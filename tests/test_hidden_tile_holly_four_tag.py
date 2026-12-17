@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_four_ring import advance
-from hidden_tile_holly_four_station import NIBBLES, PERIOD, PIN
-from hidden_tile_holly_four_tag import PROGRAM, decode, initial, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_four_ring.hidden_tile_holly_four_ring import advance
+from research.hidden_tile.holly_four_station.hidden_tile_holly_four_station import NIBBLES, PERIOD, PIN
+from research.hidden_tile.holly_four_tag.hidden_tile_holly_four_tag import PROGRAM, decode, initial, replay
+from research.general.orbits.orbits import EXE
 
 
 class TagTests(unittest.TestCase):

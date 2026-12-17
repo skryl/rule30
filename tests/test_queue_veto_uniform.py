@@ -2,8 +2,8 @@
 from itertools import product
 from unittest import TestCase
 
-from queue_veto_trace import layout
-from queue_veto_uniform import compile_row, survey
+from research.queue_veto.trace.queue_veto_trace import layout
+from research.queue_veto.uniform.queue_veto_uniform import compile_row, survey
 
 
 class Uniform(TestCase):

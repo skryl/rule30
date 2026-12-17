@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from coupler_fixed_pair import geometry, replay, sites
-from coupler_rank import changed
+from research.coupler.fixed_pair.coupler_fixed_pair import geometry, replay, sites
+from research.coupler.rank.coupler_rank import changed
 
 
 class TestFixedPair(TestCase):

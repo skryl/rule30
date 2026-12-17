@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_oboe import guard, initial, observe
-from two_ray import State
+from research.copper.oboe.copper_oboe import guard, initial, observe
+from research.two_ray.overview.two_ray import State
 
 
 class TestOboe(TestCase):

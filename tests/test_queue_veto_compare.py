@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from queue_veto_compare import short_check
+from research.queue_veto.compare.queue_veto_compare import short_check
 
 
 class CompareTests(unittest.TestCase):

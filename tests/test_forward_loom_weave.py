@@ -1,6 +1,6 @@
 import unittest
 
-from forward_loom_weave import install, replay
+from research.forward_loom.weave.forward_loom_weave import install, replay
 
 
 class WeaveTest(unittest.TestCase):

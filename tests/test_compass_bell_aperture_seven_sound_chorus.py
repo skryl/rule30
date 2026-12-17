@@ -1,11 +1,11 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_chorus import (
+from research.compass_bell_seven_sound.chorus.compass_bell_aperture_seven_sound_chorus import (
     BREAK, CYCLE, SHORT, STOCK, TARGET, appointments, compatible, guard, panels,
 )
-from compass_bell import Target
-from compass_queue import launch
-from rule30 import Program
+from research.compass_bell.overview.compass_bell import Target
+from research.compass_queue.overview.compass_queue import launch
+from research.general.rule30.rule30 import Program
 
 
 class ChorusTests(unittest.TestCase):

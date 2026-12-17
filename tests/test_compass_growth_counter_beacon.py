@@ -2,10 +2,10 @@ import itertools
 import unittest
 from unittest.mock import patch
 
-from compass_growth_counter_beacon import State, install, observe, pack, unpack
-from compass_growth_counter_stored import Probe
-from compass_tally import evolve
-from rule30 import Row
+from research.compass_growth.counter_beacon.compass_growth_counter_beacon import State, install, observe, pack, unpack
+from research.compass_growth.counter_stored.compass_growth_counter_stored import Probe
+from research.compass.tally.compass_tally import evolve
+from research.general.rule30.rule30 import Row
 
 
 TABLE = (("decX", 1, 4), ("incY", 0), ("decY", 3, 4), ("incX", 2), ("halt",))

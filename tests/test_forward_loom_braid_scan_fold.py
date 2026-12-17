@@ -2,8 +2,8 @@ from itertools import product
 from random import Random
 import unittest
 
-from forward_loom_braid_scan_fold import address, center, fold, install, readings, replay, slot
-from rule30 import Row
+from research.forward_loom_braid.scan_fold.forward_loom_braid_scan_fold import address, center, fold, install, readings, replay, slot
+from research.general.rule30.rule30 import Row
 
 
 class TestFold(unittest.TestCase):

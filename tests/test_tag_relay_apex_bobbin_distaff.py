@@ -1,8 +1,8 @@
 import os
 import unittest
 
-from forward_loom_bobbin import B, P
-from tag_relay_apex_bobbin_distaff import program, replay
+from research.forward_loom_bobbin.overview.forward_loom_bobbin import B, P
+from research.tag_relay_apex.bobbin_distaff.tag_relay_apex_bobbin_distaff import program, replay
 
 
 class DistaffTests(unittest.TestCase):

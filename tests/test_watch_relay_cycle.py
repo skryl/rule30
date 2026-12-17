@@ -1,9 +1,9 @@
 import unittest
 
-from watch_fifteen import pack
-from watch_relay import outward, pulses
-from watch_relay_cycle import rail, replay
-from watch_store import _back
+from research.watch.fifteen.watch_fifteen import pack
+from research.watch.relay.watch_relay import outward, pulses
+from research.watch.relay_cycle.watch_relay_cycle import rail, replay
+from research.watch.store.watch_store import _back
 
 
 class Cyclic(unittest.TestCase):

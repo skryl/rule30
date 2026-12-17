@@ -2,10 +2,10 @@ import re
 import unittest
 from pathlib import Path
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_receiver import step, stock
-from tag_relay_apex_guardian import PERIOD, controls, replay
-from tag_relay_apex_siren_retry import certificate
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_receiver.hidden_tile_holly_receiver import step, stock
+from research.tag_relay_apex.guardian.tag_relay_apex_guardian import PERIOD, controls, replay
+from research.tag_relay_apex.siren_retry.tag_relay_apex_siren_retry import certificate
 
 
 class Guardian(unittest.TestCase):

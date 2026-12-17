@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from compass_queue import launch
-from forward_loom_duel import schedule
-from forward_loom_stride import common, distance, interpret, template, ticks
+from research.compass_queue.overview.compass_queue import launch
+from research.forward_loom.duel.forward_loom_duel import schedule
+from research.forward_loom.stride.forward_loom_stride import common, distance, interpret, template, ticks
 
 
 class StrideTest(unittest.TestCase):

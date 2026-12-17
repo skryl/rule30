@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-import double_tape_infinite as s
-from orbits import sample
-from relay import evolve
+from research.double_tape.infinite import double_tape_infinite as s
+from research.general.orbits.orbits import sample
+from research.general.packets.relay import evolve
 
 
 class Infinite(unittest.TestCase):

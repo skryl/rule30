@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from copper_guard_meet import EMPTY, INPUT, PIN, PROGRAM, START, STOP, install, replay, source
+from research.copper_guard.meet.copper_guard_meet import EMPTY, INPUT, PIN, PROGRAM, START, STOP, install, replay, source
 
 
 class TestGuardMeet(TestCase):

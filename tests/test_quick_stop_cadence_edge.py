@@ -3,12 +3,12 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from orbits import sample
-from quick_stop import tick
-from quick_stop_cadence_edge import BLOCKS, DRIVE, emit, graphs
-from quick_stop_cadence_plane import seed
-from quick_stop_free import install
-from quick_stop_free_wave import MISS
+from research.general.orbits.orbits import sample
+from research.quick_stop.overview.quick_stop import tick
+from research.quick_stop.cadence_edge.quick_stop_cadence_edge import BLOCKS, DRIVE, emit, graphs
+from research.quick_stop.cadence_plane.quick_stop_cadence_plane import seed
+from research.quick_stop.free.quick_stop_free import install
+from research.quick_stop.free_wave.quick_stop_free_wave import MISS
 
 
 class EdgeTests(unittest.TestCase):

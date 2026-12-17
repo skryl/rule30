@@ -2,9 +2,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import orbits
-import watch_head_feed as feed
-from watch_head_scale import Input, seed as upper
+from research.general.orbits import orbits
+from research.watch_head.feed import watch_head_feed as feed
+from research.watch_head.scale.watch_head_scale import Input, seed as upper
 
 
 class Feed(unittest.TestCase):

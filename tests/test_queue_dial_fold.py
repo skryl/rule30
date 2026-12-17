@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from queue_dial_fold import arrival, layout, replay, source
-from queue_veto_front import flight
+from research.queue_dial.fold.queue_dial_fold import arrival, layout, replay, source
+from research.queue_veto.front.queue_veto_front import flight
 
 
 class DialFoldTest(TestCase):

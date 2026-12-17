@@ -12,7 +12,7 @@ python("paper/five-feedback.py","--check");
 // The browser counts commands from the seed, after the guard and its prefix.
 const reference=JSON.parse(python("-c",`
 import hashlib, json
-from bobbin_shunt import seed, execute, observe, parts, LOW, HIGH
+from research.bobbin.shunt.bobbin_shunt import seed, execute, observe, parts, LOW, HIGH
 def digest(s):
     return hashlib.sha256(s.encode()).hexdigest()
 def replay(pair):

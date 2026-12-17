@@ -2,11 +2,11 @@ import unittest
 from collections import deque
 from random import Random
 
-from compass_queue import body
-from orbits import EXE, sample
-from rule30 import Program, Row, words
-from track_lyric import background, index
-from track_lyric_sender import (
+from research.compass_queue.overview.compass_queue import body
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Program, Row, words
+from research.track_lyric.overview.track_lyric import background, index
+from research.track_lyric.sender.track_lyric_sender import (
     UNIT, WITNESSES, boot, cycle, encode, install, latch, memory_step, patch, prefix_east, stream,
 )
 
@@ -134,7 +134,7 @@ class SingleAge(unittest.TestCase):
                              (factor*(body(long)+1)+5) % p)
 
     def test_register_modes(self):
-        from penta_toll_east_strike_grid_memory import latch as release, route
+        from research.penta_toll_east.strike_grid_memory.penta_toll_east_strike_grid_memory import latch as release, route
 
         for k in range(31):
             enabled = k % 14 == 5
@@ -149,7 +149,7 @@ class SingleAge(unittest.TestCase):
                     self.assertEqual(final, 2 if saved or grant else 4)
 
     def test_western_programs(self):
-        from penta_toll_east_strike_grid_memory import route
+        from research.penta_toll_east.strike_grid_memory.penta_toll_east_strike_grid_memory import route
 
         for policy in ("release", "confirm", "east", "paired", "heartbeat", "guard"):
             for k in range(21):
@@ -168,7 +168,7 @@ class SingleAge(unittest.TestCase):
                             self.assertEqual(hit, not (saved or (k % 14 == 5 and fresh == "10")))
 
     def test_negative_exemplar(self):
-        from track_lyric_negative import BASE, FIRST, SECOND, example3, reference
+        from research.track_lyric.sender.track_lyric_negative import BASE, FIRST, SECOND, example3, reference
 
         self.assertEqual(example3(), [(0, 0, 0), (1, 0, 0), (2, 1, 0), (0, 0, 0)])
         self.assertEqual((BASE+69193, BASE+69556), (2690633, 2690996))
@@ -176,7 +176,7 @@ class SingleAge(unittest.TestCase):
         self.assertTrue(reference().startswith("0111001000000100000000000000"))
 
     def test_burst_reference(self):
-        from track_lyric_burst import CONTACTS, CONTACTS32, MISMATCHES, WORDS, WORDS32, state
+        from research.track_lyric.gap.track_lyric_burst import CONTACTS, CONTACTS32, MISMATCHES, WORDS, WORDS32, state
 
         readings = dict(zip(WORDS32, CONTACTS32, strict=True))
         self.assertEqual(tuple(readings[w] for w in WORDS), CONTACTS)
@@ -214,7 +214,7 @@ class SingleAge(unittest.TestCase):
         self.assertLessEqual(38000, 2*2**15)
 
     def test_positive_taps(self):
-        from track_lyric_sender import VERTICAL
+        from research.track_lyric.sender.track_lyric_sender import VERTICAL
 
         self.assertEqual(VERTICAL[486], "0")
         self.assertEqual("".join(VERTICAL[82+505*i] for i in range(8)), "11111111")

@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_dual import CORRECTION, HEAD, MASKS, STEADY, contacts, diagnostic, guards
+from research.queue_dial.dual.queue_dial_dual import CORRECTION, HEAD, MASKS, STEADY, contacts, diagnostic, guards
 
 
 class DialDualTest(unittest.TestCase):

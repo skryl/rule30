@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from forward_loom_duel import schedule
-from forward_loom_weights import contact, weights
+from research.forward_loom.duel.forward_loom_duel import schedule
+from research.forward_loom.weights.forward_loom_weights import contact, weights
 
 
 class WeightTest(unittest.TestCase):

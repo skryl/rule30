@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from routing import A7, S6, C8, TRIPLE
+from research.general.routing.routing import A7, S6, C8, TRIPLE
 
 
 class TestRouting(unittest.TestCase):

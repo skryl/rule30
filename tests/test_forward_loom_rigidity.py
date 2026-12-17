@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from forward_loom_rigidity import CASES, columns, prior, step, table
+from research.forward_loom.rigidity.forward_loom_rigidity import CASES, columns, prior, step, table
 
 
 class RigidityTest(unittest.TestCase):

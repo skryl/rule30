@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 
-import forward_loom_chorus as chorus
-from orbits import EXE
+from research.forward_loom.chorus import forward_loom_chorus as chorus
+from research.general.orbits.orbits import EXE
 
 
 class ChorusTest(unittest.TestCase):

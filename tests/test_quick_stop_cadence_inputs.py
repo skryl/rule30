@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from quick_stop_cadence_inputs import SUPPORT, TRIALS, observe, replay, seed
+from research.quick_stop.cadence_inputs.quick_stop_cadence_inputs import SUPPORT, TRIALS, observe, replay, seed
 
 
 class IndependentInputTests(unittest.TestCase):

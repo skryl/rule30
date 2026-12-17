@@ -1,11 +1,11 @@
 import itertools
 import unittest
 
-from branch import INVERSE_EXE
-from drum_east_lamp import PHASES, TURN, packet
-from drum_east_lamp_double import EXTRA, diagnostic, install, program, replay, verify
-from orbits import EXE
-from recurrent import _evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.east_lamp.drum_east_lamp import PHASES, TURN, packet
+from research.drum.east_lamp_double.drum_east_lamp_double import EXTRA, diagnostic, install, program, replay, verify
+from research.general.orbits.orbits import EXE
+from research.general.recurrent.recurrent import _evolve
 
 
 class DoubleTests(unittest.TestCase):

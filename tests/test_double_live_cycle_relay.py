@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_growth_counter_stop import Board
-from double_live import detector
-from double_live_cycle import State, delay, step
-from double_live_cycle_relay import install, moving, observe, replay, signal
-from orbits import sample
+from research.compass_growth.counter_stop.compass_growth_counter_stop import Board
+from research.double.live.double_live import detector
+from research.double.live_cycle.double_live_cycle import State, delay, step
+from research.double.live_cycle.double_live_cycle_relay import install, moving, observe, replay, signal
+from research.general.orbits.orbits import sample
 
 
 class LiveRelayTest(TestCase):

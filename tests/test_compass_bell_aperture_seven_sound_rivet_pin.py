@@ -1,9 +1,9 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_rivet_pin import (
+from research.compass_bell_seven_sound.rivet_pin.compass_bell_aperture_seven_sound_rivet_pin import (
     WORD, base, board, first, mask, packed, replay, shift,
 )
-from rule30 import Row
+from research.general.rule30.rule30 import Row
 
 
 class Pin(unittest.TestCase):

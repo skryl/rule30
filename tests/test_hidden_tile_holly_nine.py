@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_nine import DELAY, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_nine.hidden_tile_holly_nine import DELAY, replay
+from research.general.orbits.orbits import EXE
 
 
 class NineTests(unittest.TestCase):

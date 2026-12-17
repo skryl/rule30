@@ -1,7 +1,7 @@
 import unittest
 
-from hidden_tile import MARKER, WORDS, install, replay
-from rule30 import Row
+from research.hidden_tile.overview.hidden_tile import MARKER, WORDS, install, replay
+from research.general.rule30.rule30 import Row
 
 
 class HiddenTileTest(unittest.TestCase):

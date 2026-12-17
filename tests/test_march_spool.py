@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from march_spool import install, location, patched, replay
-from moving_reel_march_fifo import PAIR
+from research.march.spool.march_spool import install, location, patched, replay
+from research.moving_reel.march_fifo.moving_reel_march_fifo import PAIR
 
 
 class SpoolTests(unittest.TestCase):

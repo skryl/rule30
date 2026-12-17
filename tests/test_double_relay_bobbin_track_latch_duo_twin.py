@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_latch_duo_twin import (
+from research.double_relay_bobbin_track.latch_duo_twin.double_relay_bobbin_track_latch_duo_twin import (
     anchor, direct, fixtures, header, prepare, replay, twin_starts,
 )
 

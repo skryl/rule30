@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from watch_head_canal_retime_silent import PAIRS, PRESERVING, replay
+from research.watch_head_canal.retime_silent.watch_head_canal_retime_silent import PAIRS, PRESERVING, replay
 
 
 class CanalSilentTests(unittest.TestCase):

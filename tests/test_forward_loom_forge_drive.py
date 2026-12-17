@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from forward_loom_forge import commands
-from forward_loom_forge_drive import Pair, replay, veto
+from research.forward_loom.forge.forward_loom_forge import commands
+from research.forward_loom.forge_drive.forward_loom_forge_drive import Pair, replay, veto
 
 
 class TestForgeDrive(unittest.TestCase):

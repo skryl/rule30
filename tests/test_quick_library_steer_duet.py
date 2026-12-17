@@ -1,9 +1,9 @@
 import unittest
 
-from orbits import sample
-from quick_library_steer import WEST_TAIL
-from quick_library_steer_duet import CODES, flight, replay
-from rule30 import Row
+from research.general.orbits.orbits import sample
+from research.quick_library.steer.quick_library_steer import WEST_TAIL
+from research.quick_library.steer_duet.quick_library_steer_duet import CODES, flight, replay
+from research.general.rule30.rule30 import Row
 
 
 class DuetTests(unittest.TestCase):

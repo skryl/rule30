@@ -1,7 +1,7 @@
 import unittest
 
-from watch_head_canal import verify_safe
-from watch_head_canal_needle import BASE, EDITS, WORDS, commands, install, replay, walk
+from research.watch_head_canal.overview.watch_head_canal import verify_safe
+from research.watch_head_canal.needle.watch_head_canal_needle import BASE, EDITS, WORDS, commands, install, replay, walk
 
 
 class NeedleTest(unittest.TestCase):

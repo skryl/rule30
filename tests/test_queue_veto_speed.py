@@ -1,7 +1,7 @@
 from pathlib import Path
 from unittest import TestCase
 
-from queue_veto_speed import arrivals, table
+from research.queue_veto.speed.queue_veto_speed import arrivals, table
 
 
 class QueueVetoSpeed(TestCase):

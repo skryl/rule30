@@ -2,7 +2,7 @@ import os
 import unittest
 from itertools import product
 
-from queue_veto_xnor import PINS, SLOT, START, digits, east, journey, replay, total
+from research.queue_veto.xnor.queue_veto_xnor import PINS, SLOT, START, digits, east, journey, replay, total
 
 
 class XnorTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 
-from orbits import EXE
-from queue_dial_aftertone import check
+from research.general.orbits.orbits import EXE
+from research.queue_dial.aftertone.queue_dial_aftertone import check
 
 
 class Aftertone(unittest.TestCase):

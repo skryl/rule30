@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_latch_duo_meter import expected, probe, reports, sync
-from double_relay_bobbin_track_latch_duo_twin import anchor, direct, prepare
-from flare_first import bit
+from research.double_relay_bobbin_track.latch_duo_meter.double_relay_bobbin_track_latch_duo_meter import expected, probe, reports, sync
+from research.double_relay_bobbin_track.latch_duo_twin.double_relay_bobbin_track_latch_duo_twin import anchor, direct, prepare
+from research.flare.first.flare_first import bit
 
 
 class MeterTests(TestCase):

@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-import double_live_grid as grid
-from double_live_grid import Instruction as I, State
-from orbits import sample
+from research.double.live_grid import double_live_grid as grid
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.general.orbits.orbits import sample
 
 
 class GridTest(TestCase):

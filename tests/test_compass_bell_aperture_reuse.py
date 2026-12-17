@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell_aperture_reuse import encode, replay
-from orbits import sample
+from research.compass_bell.reuse.compass_bell_aperture_reuse import encode, replay
+from research.general.orbits.orbits import sample
 
 
 class TestBellApertureReuse(TestCase):

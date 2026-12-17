@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from copper_guard_beacon import direct as parsed
-from copper_guard_timer import direct, duration, exhaustive, multiplier
-from orbits import EXE
+from research.copper_guard.beacon.copper_guard_beacon import direct as parsed
+from research.copper_guard.timer.copper_guard_timer import direct, duration, exhaustive, multiplier
+from research.general.orbits.orbits import EXE
 
 
 class TestGuardTimer(TestCase):

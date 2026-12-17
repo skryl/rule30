@@ -2,7 +2,7 @@
 from random import Random
 from unittest import TestCase, skipUnless
 
-from orbits import EXE, rewind
+from research.general.orbits.orbits import EXE, rewind
 
 
 def spatial(commands, terminal, width, *, drive_east=False):

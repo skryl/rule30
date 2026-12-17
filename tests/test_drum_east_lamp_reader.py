@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-from branch import INVERSE_EXE
-from drum_east_lamp import compile_inputs
-from drum_east_lamp_reader import MARKS, coupled, mixed, path, read, scan, tables, verify_marks
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.east_lamp.drum_east_lamp import compile_inputs
+from research.drum.east_lamp_reader.drum_east_lamp_reader import MARKS, coupled, mixed, path, read, scan, tables, verify_marks
+from research.general.orbits.orbits import EXE
 
 
 class ReaderTests(unittest.TestCase):

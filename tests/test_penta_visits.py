@@ -2,8 +2,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from compass_tally import Board, calibration
-from penta_visits import Taps, compile_runner, encode, gather, literal, replay, table
+from research.compass.tally.compass_tally import Board, calibration
+from research.penta.visits.penta_visits import Taps, compile_runner, encode, gather, literal, replay, table
 
 
 class Visits(unittest.TestCase):

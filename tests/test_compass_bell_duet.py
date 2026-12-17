@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell import Target, encode_program
-from compass_bell_duet import EXAMPLE, cadence, check, extra, replay, scale
-from rule30 import Program
+from research.compass_bell.overview.compass_bell import Target, encode_program
+from research.compass_bell.duet.compass_bell_duet import EXAMPLE, cadence, check, extra, replay, scale
+from research.general.rule30.rule30 import Program
 
 
 class TestCompassBellDuet(TestCase):

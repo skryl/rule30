@@ -1,12 +1,12 @@
 """Literal flag reception, diagnostics in moving data and repeated deliveries."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_reel_station_siren import FLAG, PERIOD, faults, replay
-from hidden_tile_holly import PHASES, SPIN, word
-from hidden_tile_holly_nine_return import ARRIVE, packet
-from orbits import EXE
-from relay import evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.reel_station_siren.double_relay_reel_station_siren import FLAG, PERIOD, faults, replay
+from research.hidden_tile.holly.hidden_tile_holly import PHASES, SPIN, word
+from research.hidden_tile.holly_nine_return.hidden_tile_holly_nine_return import ARRIVE, packet
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
 
 
 class Local(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from quick_library_steer_standby import replay
+from research.quick_library.steer_standby.quick_library_steer_standby import replay
 
 
 class Standby(unittest.TestCase):

@@ -1,10 +1,10 @@
 import unittest
 
-from compass_queue import launch
-from compass_queue_flare_focus import tap
-from compass_tally import evolve
-from forward_loom_glass import marked, panel
-from rule30 import Program, words
+from research.compass_queue.overview.compass_queue import launch
+from research.compass_queue.flare_focus.compass_queue_flare_focus import tap
+from research.compass.tally.compass_tally import evolve
+from research.forward_loom.glass.forward_loom_glass import marked, panel
+from research.general.rule30.rule30 import Program, words
 
 
 class GlassTest(unittest.TestCase):

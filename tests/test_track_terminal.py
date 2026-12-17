@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_latch import latch
-from double_relay_bobbin_weave import encode
-from rule30 import Program
-from track_terminal import CODES, Listener, Samples, moving, reports, source
+from research.double_relay_bobbin_track.latch.double_relay_bobbin_track_latch import latch
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode
+from research.general.rule30.rule30 import Program
+from research.track.terminal.track_terminal import CODES, Listener, Samples, moving, reports, source
 
 
 class TestTrackTerminal(TestCase):

@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from watch_head_canal_direct import PLANS, install, replay
+from research.watch_head_canal.direct.watch_head_canal_direct import PLANS, install, replay
 
 
 class Direct(TestCase):

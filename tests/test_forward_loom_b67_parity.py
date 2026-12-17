@@ -1,8 +1,8 @@
 import unittest
 
-from forward_loom_b67_parity import SEED, board, replay, source, table, word
-from orbits import EXE
-from rule30 import words
+from research.forward_loom.b67_parity.forward_loom_b67_parity import SEED, board, replay, source, table, word
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
 
 
 class Fork(unittest.TestCase):

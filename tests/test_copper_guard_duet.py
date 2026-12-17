@@ -1,6 +1,6 @@
 import unittest
 
-from copper_guard_duet import outlet
+from research.copper_guard.duet.copper_guard_duet import outlet
 
 
 class DuetOutlet(unittest.TestCase):

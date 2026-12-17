@@ -1,7 +1,7 @@
 import unittest
 
-import scanner_search as scan
-from compass_scanner import next_word, start
+from research.general.scanner_search import scanner_search as scan
+from research.compass.scanner.compass_scanner import next_word, start
 
 
 class ScannerSearchTest(unittest.TestCase):

@@ -1,11 +1,11 @@
 from unittest import TestCase
 
-from two_ray import State
-from two_six import initial, step
-from two_six_log import LimitError
-from two_six_valve_alu import after
-from two_six_valve_archive import TABLE, countdown, fixture, receive, transfer
-from two_six_valve_dual import SYMBOL, command, compile_row, trace
+from research.two_ray.overview.two_ray import State
+from research.two_six.overview.two_six import initial, step
+from research.two_six.log.two_six_log import LimitError
+from research.two_six.valve_alu.two_six_valve_alu import after
+from research.two_six.valve_archive.two_six_valve_archive import TABLE, countdown, fixture, receive, transfer
+from research.two_six.valve_dual.two_six_valve_dual import SYMBOL, command, compile_row, trace
 
 
 class SixValveArchiveTest(TestCase):

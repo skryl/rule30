@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from drum_mirror import PADS, reads, replay, writes
+from research.drum.mirror.drum_mirror import PADS, reads, replay, writes
 
 
 class DrumMirrorTests(unittest.TestCase):

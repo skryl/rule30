@@ -3,12 +3,12 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from cyclic_scan import PIN
-from cyclic_scan_choice import (
+from research.cyclic.scan.cyclic_scan import PIN
+from research.cyclic.scan_choice.cyclic_scan_choice import (
     WRITE, layout, lean, panel, parts, replay, seed, slots, source,
 )
-from orbits import EXE
-from rule30 import words
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
 
 
 class ChoiceTest(unittest.TestCase):

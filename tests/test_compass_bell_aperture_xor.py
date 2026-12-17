@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell_aperture_xor import Pair, encode, parse, program, replay
-from watch_program import plan
+from research.compass_bell.xor.compass_bell_aperture_xor import Pair, encode, parse, program, replay
+from research.watch.program.watch_program import plan
 
 
 class TestBellApertureXor(TestCase):

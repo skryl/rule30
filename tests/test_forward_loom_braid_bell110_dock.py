@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from forward_loom_braid_bell110_dock import PERIOD, board, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom_braid.bell110_dock.forward_loom_braid_bell110_dock import PERIOD, board, replay
+from research.general.orbits.orbits import EXE
 
 
 class Arguments(unittest.TestCase):

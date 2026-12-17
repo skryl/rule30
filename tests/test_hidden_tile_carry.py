@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_carry import columns, install, queries, replay
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.carry.hidden_tile_carry import columns, install, queries, replay
 
 
 class CarryTest(unittest.TestCase):

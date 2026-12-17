@@ -1,6 +1,6 @@
 import unittest
 
-from compass_bell_aperture_seven_sound_twins import PROGRAM, compare, tape
+from research.compass_bell_seven_sound.twins.compass_bell_aperture_seven_sound_twins import PROGRAM, compare, tape
 
 
 class TwinsTests(unittest.TestCase):

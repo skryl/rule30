@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from addressed import Selector, check, computed, replay
-from relay import evolve
+from research.general.addressing.addressed import Selector, check, computed, replay
+from research.general.packets.relay import evolve
 
 
 def scalar(layout, flip):

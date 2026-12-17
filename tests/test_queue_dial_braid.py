@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from queue_dial_braid import board, expand, masks, replay, source
+from research.queue_dial.braid.queue_dial_braid import board, expand, masks, replay, source
 
 
 class DialBraidTest(TestCase):

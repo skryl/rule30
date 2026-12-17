@@ -1,7 +1,7 @@
 import itertools
 import unittest
 
-from live_feedback import ACTIONS, GATE, PROGRAMS, replay, seed, window
+from research.general.live_feedback.live_feedback import ACTIONS, GATE, PROGRAMS, replay, seed, window
 
 
 class TestLiveFeedback(unittest.TestCase):

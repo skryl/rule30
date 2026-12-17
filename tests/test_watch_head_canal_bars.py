@@ -2,8 +2,8 @@ import unittest
 from collections import deque
 from itertools import product
 
-from watch_head_canal_bars import APPEND, DOWN, U, bars, decode, first_mark, negative, plan, raw, verify
-from watch_head_canal_octet import UP
+from research.watch_head_canal.bars.watch_head_canal_bars import APPEND, DOWN, U, bars, decode, first_mark, negative, plan, raw, verify
+from research.watch_head_canal.octet.watch_head_canal_octet import UP
 
 
 class BarsTest(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 
-from compass_growth_counter_race_grid import (
+from research.compass_growth.counter_race_grid.compass_growth_counter_race_grid import (
     BACK, BEGIN, CREDIT, D0, D1, D2, ENTER, GROW, STOP, TABLE, Watch, grid, parse, route,
 )
-from compass_growth_counter_race_impulse import (
+from research.compass_growth.counter_race_impulse.compass_growth_counter_race_impulse import (
     Echo, advance, alarm, eastern, front, observe, padding, replay, tick, timer,
 )
 

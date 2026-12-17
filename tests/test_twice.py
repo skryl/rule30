@@ -1,7 +1,7 @@
 import random
 import unittest
 
-from twice import PACKET, TICKS, WIDTH, addr, advance, bit, encode, replay, start, words, write
+from research.general.twice.twice import PACKET, TICKS, WIDTH, addr, advance, bit, encode, replay, start, words, write
 
 
 class TwiceTests(unittest.TestCase):

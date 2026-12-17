@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-import cyclic_scan_bobbin_circuit as c
-from forward_loom_bobbin_fifo import State, scan
+from research.cyclic.scan_bobbin_circuit import cyclic_scan_bobbin_circuit as c
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import State, scan
 
 
 class BobbinCircuitTests(unittest.TestCase):

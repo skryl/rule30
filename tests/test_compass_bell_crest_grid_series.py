@@ -1,8 +1,8 @@
 """Independent source, per-site installation and every-tick replay checks."""
 import unittest
 
-import compass_bell_crest_grid_series as s
-from orbits import EXE
+from research.compass_bell.crest_grid_series import compass_bell_crest_grid_series as s
+from research.general.orbits.orbits import EXE
 
 
 class SeriesTest(unittest.TestCase):

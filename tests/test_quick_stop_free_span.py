@@ -1,7 +1,7 @@
 import unittest
 
-from orbits import EXE
-from quick_stop_free_span import LIMIT, check, compile_many
+from research.general.orbits.orbits import EXE
+from research.quick_stop.free_span.quick_stop_free_span import LIMIT, check, compile_many
 
 
 class SpanTests(unittest.TestCase):

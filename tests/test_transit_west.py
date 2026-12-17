@@ -1,9 +1,9 @@
 import unittest
 from itertools import combinations, product
 
-from transit_instruction import ROOT
-from transit_sense import source
-from transit_west import (FINISH, GATES, PUT, chamber, check, compile_probe, compute,
+from research.transit.instruction.transit_instruction import ROOT
+from research.transit.sense.transit_sense import source
+from research.transit.west.transit_west import (FINISH, GATES, PUT, chamber, check, compile_probe, compute,
                           delayed, digits, first, operate, period, program, pulses, replay, wall)
 
 

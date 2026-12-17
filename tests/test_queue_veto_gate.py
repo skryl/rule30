@@ -1,10 +1,10 @@
 from pathlib import Path
 from unittest import TestCase
 
-from canal_ancestry_chart import install
-from orbits import sample
-from queue_veto_contact import LOCKS
-from queue_veto_gate import WORDS, table, witnesses
+from research.canal.ancestry_eight.canal_ancestry_chart import install
+from research.general.orbits.orbits import sample
+from research.queue_veto.contact.queue_veto_contact import LOCKS
+from research.queue_veto.gate.queue_veto_gate import WORDS, table, witnesses
 
 
 def replay(initial, flip=None, backend="auto"):

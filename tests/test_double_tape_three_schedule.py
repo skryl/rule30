@@ -2,8 +2,8 @@
 import itertools
 import unittest
 
-from double_tape_three_schedule import CYCLE, Line, run, stream
-from watch_head_fork import PRELOAD
+from research.double_tape.three_schedule.double_tape_three_schedule import CYCLE, Line, run, stream
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 def source(schedule, x, y, q, steps):

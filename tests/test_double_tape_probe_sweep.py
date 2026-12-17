@@ -2,11 +2,11 @@
 
 import unittest
 
-from double_tape_probe_duo import DEMO, replay as fast
-from double_tape_probe_sweep import (
+from research.double_tape.probe_duo.double_tape_probe_duo import DEMO, replay as fast
+from research.double_tape.probe_sweep.double_tape_probe_sweep import (
     Orbit, Watch, block, head, listen, pulse, replay, respond,
 )
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class Sweep(unittest.TestCase):

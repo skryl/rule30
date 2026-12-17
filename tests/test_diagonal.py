@@ -1,10 +1,11 @@
+from research import REPO_ROOT
 import itertools
 from pathlib import Path
 import subprocess
 import unittest
 
-import diagonal as d
-from orbits import sample
+from research.general.growing_word import diagonal as d
+from research.general.orbits.orbits import sample
 
 
 class GrowingTape(unittest.TestCase):
@@ -50,7 +51,7 @@ class GrowingTape(unittest.TestCase):
 
     def test_search(self):
         self.assertEqual(d.search("scalar")[1], d.search("auto")[1])
-        exe = Path(d.__file__).with_name("diagonal_fast")
+        exe = REPO_ROOT.joinpath("diagonal_fast")
         for backend in ("avx2", "avx512"):
             p = subprocess.run([exe, backend, "22", "10"], capture_output=True, text=True)
             if "unsupported backend" not in p.stderr:

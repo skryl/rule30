@@ -1,8 +1,8 @@
 import unittest
 
-from cyclic_scan import PIN
-from cyclic_scan_echo import floor_at, fresh, prepare, replay, tap
-from orbits import EXE
+from research.cyclic.scan.cyclic_scan import PIN
+from research.cyclic.scan_echo.cyclic_scan_echo import floor_at, fresh, prepare, replay, tap
+from research.general.orbits.orbits import EXE
 
 
 class EchoTest(unittest.TestCase):

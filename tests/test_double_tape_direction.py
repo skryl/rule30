@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import double_tape_direction as direction
-from orbits import sample
+from research.double_tape.direction import double_tape_direction as direction
+from research.general.orbits.orbits import sample
 
 
 class Direction(unittest.TestCase):

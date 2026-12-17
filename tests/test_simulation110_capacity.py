@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-import double_relay_reel_four as ring
-import double_relay_reel_three as strip
-from relay import evolve
-from simulation110_capacity import histories, minimum_reserved
+from research.double_relay.reel_four import double_relay_reel_four as ring
+from research.double_relay.reel_three import double_relay_reel_three as strip
+from research.general.packets.relay import evolve
+from research.general.simulation110_capacity.simulation110_capacity import histories, minimum_reserved
 
 
 def next110(word, wrap):

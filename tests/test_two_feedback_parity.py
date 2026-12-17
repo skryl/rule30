@@ -1,6 +1,6 @@
 import unittest
 
-from two_feedback_parity import replay, seed
+from research.two_feedback.parity.two_feedback_parity import replay, seed
 
 
 class ParityTest(unittest.TestCase):

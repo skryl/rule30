@@ -1,5 +1,5 @@
 // Encodings and fixed detector words. Regenerate with
-// python3 scanner_chain.py --javascript > docs/stationary-layout.mjs
+// python3 -m research scanner_chain --javascript > docs/stationary-layout.mjs
 export const basis=[[1886975, 7, 7], [29970, 7, 13], [308532, 7, 9], [124535, 14, 10], [7533, 6, 11], [14823, 6, 13], [326553, 6, 9], [2178610, 6, 10]];
 export const grid=[[1144,1401,1657,888,1400,259,378,632,1656,634,515,376,1912,633,377,120],
    [1192,1449,1705,936,1448,467,426,680,1704,682,723,424,1960,681,425,168],

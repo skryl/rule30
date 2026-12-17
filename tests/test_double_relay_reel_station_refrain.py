@@ -1,10 +1,10 @@
 """Exact compact Siren windows and the eight distinct single-cell controls."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_reel_station_refrain import EDITS, replay, source
-from orbits import EXE
-from relay import evolve
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.reel_station_refrain.double_relay_reel_station_refrain import EDITS, replay, source
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
 
 
 class Local(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_sixteen_count import BEAT, DEADLINE, PERIOD, matches, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_sixteen_count.hidden_tile_holly_sixteen_count import BEAT, DEADLINE, PERIOD, matches, replay
+from research.general.orbits.orbits import EXE
 
 
 class SixteenCountTests(unittest.TestCase):

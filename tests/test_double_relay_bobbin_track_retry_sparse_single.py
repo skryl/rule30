@@ -2,10 +2,10 @@ import unittest
 from itertools import product
 from unittest.mock import patch
 
-from compass_queue import encode, body
-from double_relay_bobbin_track_retry_sparse import Reader as FullReader
-from double_relay_bobbin_track_retry_sparse_single import Reader, address, replay
-from rule30 import Program
+from research.compass_queue.overview.compass_queue import encode, body
+from research.double_relay_bobbin_track.retry_sparse.double_relay_bobbin_track_retry_sparse import Reader as FullReader
+from research.double_relay_bobbin_track.retry_sparse_single.double_relay_bobbin_track_retry_sparse_single import Reader, address, replay
+from research.general.rule30.rule30 import Program
 
 
 class SingleStationTests(unittest.TestCase):

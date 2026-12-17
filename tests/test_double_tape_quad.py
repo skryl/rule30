@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_guard import _dense as stepwise
-from double_tape_quad import (ENCODE, LABEL, RELEASE, EXPAND, Loop, _dense,
+from research.double_relay.guard.double_relay_guard import _dense as stepwise
+from research.double_tape.quad.double_tape_quad import (ENCODE, LABEL, RELEASE, EXPAND, Loop, _dense,
                               _mode, _read, install, replay, table, tape)
-from orbits import sample
-from two_five_maps import codes, compile_map
+from research.general.orbits.orbits import sample
+from research.two.five_maps.two_five_maps import codes, compile_map
 
 
 class Quad(TestCase):

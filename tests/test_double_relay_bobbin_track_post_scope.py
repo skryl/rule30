@@ -1,10 +1,10 @@
 import unittest
 
-from double_relay_bobbin_track_post_dovetail import PROGRAM, miniature, tile
-from double_relay_bobbin_track_post_scope import (
+from research.double_relay_bobbin_track.post_dovetail.double_relay_bobbin_track_post_dovetail import PROGRAM, miniature, tile
+from research.double_relay_bobbin_track.post_scope.double_relay_bobbin_track_post_scope import (
     aligned, column, forecast, identify, lag, queue, restore,
 )
-from rule30 import Row, compile_trace, words
+from research.general.rule30.rule30 import Row, compile_trace, words
 
 
 class PostScope(unittest.TestCase):

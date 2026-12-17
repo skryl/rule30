@@ -1,11 +1,11 @@
 import unittest
 
-from compass_queue_flare import bit
-from orbits import sample
-from queue_veto_fuseline import first010
-from rule30 import Row, words
-from track_signal import encode, trace
-from track_span import age
+from research.compass_queue.flare.compass_queue_flare import bit
+from research.general.orbits.orbits import sample
+from research.queue_veto.fuseline.queue_veto_fuseline import first010
+from research.general.rule30.rule30 import Row, words
+from research.track.signal.track_signal import encode, trace
+from research.track.span.track_span import age
 
 
 def receive(value, m, tail, *, flip=False):

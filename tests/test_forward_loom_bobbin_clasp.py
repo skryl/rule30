@@ -1,9 +1,9 @@
 from unittest import TestCase
 
-from forward_loom_bobbin_clasp import HIGH, PULSE, examples, witnesses
-from forward_loom_bobbin_fifo import scan, send
-from forward_loom_bobbin_neutral import drive
-from forward_loom_bobbin_spool import CORE, encode, step
+from research.forward_loom_bobbin.clasp.forward_loom_bobbin_clasp import HIGH, PULSE, examples, witnesses
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import scan, send
+from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import drive
+from research.forward_loom_bobbin.spool.forward_loom_bobbin_spool import CORE, encode, step
 
 
 class TestClasp(TestCase):

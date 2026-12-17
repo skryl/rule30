@@ -3,11 +3,11 @@ from itertools import product
 import os
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_badge import instructions, label, read
-from double_relay_renew import (LABELS, PERIOD, cycle, diagnostic, install, observe,
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.badge.double_relay_badge import instructions, label, read
+from research.double_relay.renew.double_relay_renew import (LABELS, PERIOD, cycle, diagnostic, install, observe,
                                 passes, reference)
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class Route(unittest.TestCase):

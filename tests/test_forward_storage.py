@@ -2,8 +2,8 @@ import random
 import unittest
 from itertools import product
 
-import forward_storage as storage
-from ring_scan import bits, direct, pack, passes, scan
+from research.forward.storage import forward_storage as storage
+from research.general.ring_scan.ring_scan import bits, direct, pack, passes, scan
 
 
 PAIRS = tuple(product((0, 1), repeat=2))

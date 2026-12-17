@@ -5,8 +5,8 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from track_chime_flights import compile_runner, fly, install, pack
-from track_chime_online import observe, replay
+from research.track_chime.flights.track_chime_flights import compile_runner, fly, install, pack
+from research.track_chime.online.track_chime_online import observe, replay
 
 
 def expected(rules, word, bound, limit):

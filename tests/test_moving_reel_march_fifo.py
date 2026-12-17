@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from moving_reel_march_fifo import install, replay
+from research.moving_reel.march_fifo.moving_reel_march_fifo import install, replay
 
 
 class MarchFifoTest(unittest.TestCase):

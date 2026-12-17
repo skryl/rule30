@@ -1,11 +1,11 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from two_ray import State, advance
-from two_six import initial
-from two_six_log import LimitError, Stream, bits, encode
-from two_six_rail import announce, window
-from two_six_valve import (Resume, ValveReader, code, evolve, install, observe,
+from research.two_ray.overview.two_ray import State, advance
+from research.two_six.overview.two_six import initial
+from research.two_six.log.two_six_log import LimitError, Stream, bits, encode
+from research.two_six.rail.two_six_rail import announce, window
+from research.two_six.valve.two_six_valve import (Resume, ValveReader, code, evolve, install, observe,
                            plan, seek, snapshot)
 
 
@@ -49,7 +49,7 @@ class SixValveTest(TestCase):
             c = plan(s, t)
             u = t+c.elapsed
             f = Resume(snapshot(s, u))
-            with patch("two_six_log.select", side_effect=AssertionError), \
+            with patch("research.two_six.log.two_six_log.select", side_effect=AssertionError), \
                     patch.object(Stream, "dispatch", side_effect=AssertionError), \
                     patch.object(s.orbit, "bit", side_effect=AssertionError):
                 show = f.mark(c)

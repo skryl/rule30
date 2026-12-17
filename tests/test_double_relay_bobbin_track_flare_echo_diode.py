@@ -3,11 +3,11 @@ from itertools import product
 import random
 import unittest
 
-from double_relay_bobbin_track_flare_echo_diode import (
+from research.double_relay_bobbin_track.flare_echo_diode.double_relay_bobbin_track_flare_echo_diode import (
     CLOCK, QUIET, certify, detect, intercept, replay,
 )
-from flare_first import bit
-from rule30 import Row
+from research.flare.first.flare_first import bit
+from research.general.rule30.rule30 import Row
 
 
 class Diode(unittest.TestCase):
@@ -49,8 +49,8 @@ class Diode(unittest.TestCase):
             intercept(2, True, edit=4)
 
     def test_reel_and_bobbin(self):
-        from compass_queue_flare_reel_full import install, due
-        from flare_bobbin_two import install as board
+        from research.compass_queue.flare_reel_full.compass_queue_flare_reel_full import install, due
+        from research.flare.bobbin_two.flare_bobbin_two import install as board
         for length in range(3):
             for w in map("".join, product("01", repeat=length)):
                 end = due(len(w))+13

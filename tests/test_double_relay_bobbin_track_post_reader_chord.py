@@ -1,12 +1,12 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from double_relay_bobbin_track_post_reader import Job, visit
-from double_relay_bobbin_track_post_reader_chord import (
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay_bobbin_track.post_reader.double_relay_bobbin_track_post_reader import Job, visit
+from research.double_relay_bobbin_track.post_reader_chord.double_relay_bobbin_track_post_reader_chord import (
     HOP, INPUTS, PROBES, ROUND, RULES, STATION, align, replay, slot, stage,
 )
-from orbits import EXE
-from rule30 import Program
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import Program
 
 
 class ChordTests(TestCase):

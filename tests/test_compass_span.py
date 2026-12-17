@@ -1,11 +1,11 @@
 from unittest import TestCase
 
-import compass_queue as queue
-import compass_ring as ring
-from compass_span import before, decode, measure, replay, width
-from compass_tally import Board
-from orbits import sample
-from rule30 import Program, Row, words
+from research.compass_queue.overview import compass_queue as queue
+from research.compass.ring import compass_ring as ring
+from research.compass.span.compass_span import before, decode, measure, replay, width
+from research.compass.tally.compass_tally import Board
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Program, Row, words
 
 
 class TestSpan(TestCase):

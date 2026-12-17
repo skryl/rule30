@@ -1,8 +1,8 @@
 import unittest
 
-from compass_growth_counter_stop import Board, Config, edit, replay, step
-from orbits import EXE, sample
-from rule30 import Row
+from research.compass_growth.counter_stop.compass_growth_counter_stop import Board, Config, edit, replay, step
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
 
 
 class TestCompassGrowthCounterStop(unittest.TestCase):

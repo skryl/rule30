@@ -1,8 +1,8 @@
 """Exhaust small strips and check the extremal spacing cases."""
 from unittest import TestCase
 
-from queue_veto_dual import PINS
-from queue_veto_stride import check, survey, tile, traces
+from research.queue_veto.dual.queue_veto_dual import PINS
+from research.queue_veto.stride.queue_veto_stride import check, survey, tile, traces
 
 
 class Stride(TestCase):

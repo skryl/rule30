@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_counter import install
-from double_route import DETECTOR, PATH, WRITE, alarm_time, first_word, read, source, xor_source
-from orbits import sample
+from research.double.counter.double_counter import install
+from research.double.route.double_route import DETECTOR, PATH, WRITE, alarm_time, first_word, read, source, xor_source
+from research.general.orbits.orbits import sample
 
 ORDERS = ((0, 0), (0, 1), (1, 0))
 BITS = (0, 1)

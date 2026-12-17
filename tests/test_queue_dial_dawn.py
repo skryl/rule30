@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_dawn import OFFSETS, PATTERN, matches, plateau, startup
+from research.queue_dial.dawn.queue_dial_dawn import OFFSETS, PATTERN, matches, plateau, startup
 
 
 class Dawn(unittest.TestCase):

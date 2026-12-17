@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-import compass_ring_peak as p
-from rule30 import words
+from research.compass.ring_peak import compass_ring_peak as p
+from research.general.rule30.rule30 import words
 
 
 class TestCompassRingPeak(TestCase):

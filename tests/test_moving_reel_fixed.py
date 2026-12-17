@@ -1,11 +1,11 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_nine_countdown import VERTICAL
-from moving_reel_fixed import (CLEAR, COPY, LENGTH, MASK, OPEN, date, end, match,
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_nine_countdown.hidden_tile_holly_nine_countdown import VERTICAL
+from research.moving_reel.fixed.moving_reel_fixed import (CLEAR, COPY, LENGTH, MASK, OPEN, date, end, match,
                                pattern, replay)
-from moving_reel_station import PERIOD, WORDS, step
-from orbits import EXE
+from research.moving_reel.station.moving_reel_station import PERIOD, WORDS, step
+from research.general.orbits.orbits import EXE
 
 
 class MovingReelFixed(TestCase):

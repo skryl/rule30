@@ -1,16 +1,16 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_difference import FINISH
-from penta_toll_binary import batch, commands, gate_map, replay as binary
-from penta_toll_print import (
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta.difference.penta_difference import FINISH
+from research.penta_toll.print.penta_toll_binary import batch, commands, gate_map, replay as binary
+from research.penta_toll.print.penta_toll_print import (
     FINAL, KEYS, LAST, MASKS, ORDER, program, replay,
 )
-from recurrent import _evolve
-from two_feedback_five import MAPS as ASK, PACKETS
-from two_five_maps import CODES, MAPS
+from research.general.recurrent.recurrent import _evolve
+from research.two_feedback.five.two_feedback_five import MAPS as ASK, PACKETS
+from research.two.five_maps.two_five_maps import CODES, MAPS
 
 
 class TollPrintTests(TestCase):

@@ -1,7 +1,7 @@
 import unittest
 
-from moving_reel_bead import records, replay, trace
-from orbits import EXE
+from research.moving_reel.bead.moving_reel_bead import records, replay, trace
+from research.general.orbits.orbits import EXE
 
 
 class BeadTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 from collections import Counter
 import unittest
 
-from flare_bobbin_two import FIRST, POINTER, SECOND, SUPPORT, inputs, install, replay, stock
-from forward_loom_bobbin_fifo import State, scan
-from forward_loom_bobbin_suffix import pack
+from research.flare.bobbin_two.flare_bobbin_two import FIRST, POINTER, SECOND, SUPPORT, inputs, install, replay, stock
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import State, scan
+from research.forward_loom_bobbin.suffix.forward_loom_bobbin_suffix import pack
 
 
 class BobbinTwo(unittest.TestCase):

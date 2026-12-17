@@ -2,12 +2,12 @@ import random
 import unittest
 from hashlib import sha256
 
-from double_relay_bobbin_track_layout import Layout, Row, index, letter, rows
-from double_relay_bobbin_track_symbolic import (
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_layout import Layout, Row, index, letter, rows
+from research.double_relay_bobbin_track.symbolic.double_relay_bobbin_track_symbolic import (
     Word, advance, chunks, drain, initial, read, replay, source_bit,
 )
-from double_relay_bobbin_weave import encode, track
-from double_relay_bobbin_weave_counter import EXAMPLE, State
+from research.double_relay.bobbin_weave.double_relay_bobbin_weave import encode, track
+from research.double_relay.bobbin_weave_counter.double_relay_bobbin_weave_counter import EXAMPLE, State
 
 
 class TrackSymbolicTests(unittest.TestCase):

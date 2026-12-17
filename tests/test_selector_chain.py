@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from selector_chain import prefix, replay, seed
+from research.general.chain.selector_chain import prefix, replay, seed
 
 
 def scalar(row, last, edit=None):

@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from orbits import EXE, sample
-import watch_head_chip as chip
+from research.general.orbits.orbits import EXE, sample
+from research.watch_head.chip import watch_head_chip as chip
 
 
 class Chip(unittest.TestCase):

@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-from branch import INVERSE_EXE
-from drum_east_lamp import (COPY, NAND, PRIME, SCRIPT, commands, install, literal_program,
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.east_lamp.drum_east_lamp import (COPY, NAND, PRIME, SCRIPT, commands, install, literal_program,
                             literal_replay, literal_sites, packet, replay)
-from orbits import EXE
+from research.general.orbits.orbits import EXE
 
 
 class DrumEastLampTests(unittest.TestCase):

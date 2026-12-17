@@ -2,8 +2,8 @@
 import json
 import unittest
 
-from fanout import Code, ROOT, code, search
-from rule30 import words
+from research.general.counter.fanout import Code, ROOT, code, search
+from research.general.rule30.rule30 import words
 
 
 def reference(n, width):

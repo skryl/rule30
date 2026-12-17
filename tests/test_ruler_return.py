@@ -1,6 +1,6 @@
 import unittest
 
-from ruler_return import compare, ordinary, verify
+from research.general.ruler_return.ruler_return import compare, ordinary, verify
 
 
 class TestRulerReturn(unittest.TestCase):

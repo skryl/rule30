@@ -1,8 +1,8 @@
 import unittest
 
-from forward_loom_wheel import install, replay, WORDS, PACKETS, PORT
-from orbits import sample
-from rule30 import Row
+from research.forward_loom.wheel.forward_loom_wheel import install, replay, WORDS, PACKETS, PORT
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 
 class WheelTests(unittest.TestCase):

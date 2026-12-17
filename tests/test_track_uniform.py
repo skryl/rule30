@@ -1,12 +1,12 @@
 import unittest
 
-from compass_queue import body
-from rule30 import words
-from track_chime import delay
-from track_clock_repeat import latch, pulses
-from track_origin import initial, prefixes
-from track_signal import encode
-from track_uniform import BLOCK, TURN, alarms, pack, visits
+from research.compass_queue.overview.compass_queue import body
+from research.general.rule30.rule30 import words
+from research.track_chime.overview.track_chime import delay
+from research.track.clock_repeat.track_clock_repeat import latch, pulses
+from research.track.origin.track_origin import initial, prefixes
+from research.track.signal.track_signal import encode
+from research.track.uniform.track_uniform import BLOCK, TURN, alarms, pack, visits
 
 
 class UniformTests(unittest.TestCase):

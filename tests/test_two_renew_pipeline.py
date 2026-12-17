@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from two_renew_pipeline import ROUTES, Job, address, program, replay
+from research.two.renew_pipeline.two_renew_pipeline import ROUTES, Job, address, program, replay
 
 
 class Pipeline(TestCase):

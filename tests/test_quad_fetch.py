@@ -3,11 +3,11 @@
 from itertools import product
 import unittest
 
-import orbits
-import quad_fetch as f
-import quad_tally as tally
-import quad_threshold as threshold
-from rule30 import Row
+from research.general.orbits import orbits
+from research.quad.fetch import quad_fetch as f
+from research.quad.tally import quad_tally as tally
+from research.quad.threshold import quad_threshold as threshold
+from research.general.rule30.rule30 import Row
 
 
 class FetchTests(unittest.TestCase):

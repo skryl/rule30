@@ -1,6 +1,6 @@
 import unittest
 
-import double_relay_bobbin_track_post_flash_data as data
+from research.double_relay_bobbin_track.post_flash_data import double_relay_bobbin_track_post_flash_data as data
 
 
 class Data(unittest.TestCase):

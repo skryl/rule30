@@ -1,9 +1,9 @@
 import random
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-import tag_relay_apex_synth as s
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.synth import tag_relay_apex_synth as s
 
 
 class ApexSynthesis(unittest.TestCase):

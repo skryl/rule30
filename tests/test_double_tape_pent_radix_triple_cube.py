@@ -2,9 +2,9 @@ import os
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from double_tape_pent_radix_triple_cube import CUBE, SITES, install, quiet, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape_pent.radix_triple_cube.double_tape_pent_radix_triple_cube import CUBE, SITES, install, quiet, replay
+from research.general.orbits.orbits import EXE
 
 
 class InputTests(unittest.TestCase):

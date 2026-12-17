@@ -2,7 +2,7 @@ import os
 import random
 import unittest
 
-import tag_relay_sixteen_switch as s
+from research.tag_relay_apex.bridge import tag_relay_sixteen_switch as s
 
 
 class SwitchTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from track_chime_crossbar import deadline, digits, extra, install, marker, outcome, replay
+from research.track_chime.crossbar.track_chime_crossbar import deadline, digits, extra, install, marker, outcome, replay
 
 
 class CrossbarTests(unittest.TestCase):

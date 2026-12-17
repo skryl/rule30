@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from queue_dial_strike import check_gate, experiment, survey, times
-from queue_veto_front import train
+from research.queue_dial.strike.queue_dial_strike import check_gate, experiment, survey, times
+from research.queue_veto.front.queue_veto_front import train
 
 
 class DialStrikeTest(TestCase):

@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from double_counter import State, TICKS, decode, install, replay, whole_step
+from research.double.counter.double_counter import State, TICKS, decode, install, replay, whole_step
 
 
 def check(s, guarded, wide):

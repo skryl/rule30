@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-import collision_dot
-import collision_memory
-import trit_latch
+from research.collision.dot import collision_dot
+from research.collision.memory import collision_memory
+from research.general.trit_latch import trit_latch
 
 
 class StationaryPrograms(unittest.TestCase):

@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell_aperture_ternary import BASES, encode, replay
+from research.compass_bell.ternary.compass_bell_aperture_ternary import BASES, encode, replay
 
 
 class TestBellApertureTernary(TestCase):

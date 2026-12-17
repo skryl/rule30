@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_tape_alarm import finish, src
-from orbits import cone, sample
-from two_duplex_signed import Trace, install, words
+from research.double_tape.alarm.double_tape_alarm import finish, src
+from research.general.orbits.orbits import cone, sample
+from research.two.duplex_signed.two_duplex_signed import Trace, install, words
 
 
 class SignedTransfer(TestCase):

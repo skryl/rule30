@@ -1,8 +1,8 @@
 """Direct ordinary Rule 30 replays, including an infinite live control."""
 from unittest import TestCase
 
-from double_relay_bobbin_track_retry_west import flight
-from rule30 import Program
+from research.double_relay_bobbin_track.retry_west.double_relay_bobbin_track_retry_west import flight
+from research.general.rule30.rule30 import Program
 
 
 class West(TestCase):

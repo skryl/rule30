@@ -2,7 +2,7 @@
 from itertools import product
 from unittest import TestCase
 
-from nand_store import encode, evolve, fast_period, restore, sites, trace, write
+from research.general.nand_store.nand_store import encode, evolve, fast_period, restore, sites, trace, write
 
 
 def scalar(bits: list[int]) -> list[int]:

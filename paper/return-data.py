@@ -6,13 +6,13 @@ import sys
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-import clock_tiles
-import five_pulse
-import forward_gate
-import programmable
-import ruler
-import selector_chain
-import toffoli_countdown
+from research.general.clock_tiles import clock_tiles
+from research.general.five_pulse import five_pulse
+from research.forward.overview import forward_gate
+from research.general.programmable import programmable
+from research.general.ruler import ruler
+from research.general.chain import selector_chain
+from research.general.control import toffoli_countdown
 
 data = {
     "banks": programmable.PROGRAMS,

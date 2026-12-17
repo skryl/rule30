@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from moving_reel_reed import frame, frames, orbit, replay
-from moving_reel_needle import word
-from two_ray import State
+from research.moving_reel.reed.moving_reel_reed import frame, frames, orbit, replay
+from research.moving_reel.needle.moving_reel_needle import word
+from research.two_ray.overview.two_ray import State
 
 
 class ReedTest(unittest.TestCase):

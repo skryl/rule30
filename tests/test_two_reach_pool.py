@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_grid import Instruction as I, State
-import double_live_paths as paths
-import two_reach_pool as pool
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.double.live_paths import double_live_paths as paths
+from research.two_reach.pool import two_reach_pool as pool
 
 
 class PoolTest(TestCase):

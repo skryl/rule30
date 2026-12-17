@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from cyclic_scan import PIN
-from cyclic_scan_vote_machine import layout, parse, replay, seed, source
-from orbits import EXE
-from rule30 import words
+from research.cyclic.scan.cyclic_scan import PIN
+from research.cyclic.scan_vote_machine.cyclic_scan_vote_machine import layout, parse, replay, seed, source
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
 
 
 def literal(a, b, digits):

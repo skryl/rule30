@@ -1,7 +1,7 @@
 import unittest
 
-from forward_loom_braid_shelf import board, first_return, record, replay
-from recurrent import _evolve
+from research.forward_loom_braid.shelf.forward_loom_braid_shelf import board, first_return, record, replay
+from research.general.recurrent.recurrent import _evolve
 
 
 class TestBraidShelf(unittest.TestCase):

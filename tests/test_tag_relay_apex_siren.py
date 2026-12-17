@@ -1,11 +1,11 @@
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly import word
-from hidden_tile_holly_sixteen import WIDTHS
-from orbits import EXE
-from tag_relay_apex_message import MESSAGES
-from tag_relay_apex_siren import (
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly.hidden_tile_holly import word
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import WIDTHS
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.overview.tag_relay_apex_message import MESSAGES
+from research.tag_relay_apex.siren.tag_relay_apex_siren import (
     INITIAL, PERIOD, appendant, board, controls, observe, replay, source_step,
 )
 

@@ -4,10 +4,10 @@ from itertools import product
 from unittest import TestCase
 from unittest.mock import patch
 
-from compass_queue import encode, launch
-from double_relay_bobbin_track_retry_rail import Observer, Orbit, default, emission, replay, visits
-from double_relay_bobbin_track_retry_west import moving
-from rule30 import Program
+from research.compass_queue.overview.compass_queue import encode, launch
+from research.double_relay_bobbin_track.retry_rail.double_relay_bobbin_track_retry_rail import Observer, Orbit, default, emission, replay, visits
+from research.double_relay_bobbin_track.retry_west.double_relay_bobbin_track_retry_west import moving
+from research.general.rule30.rule30 import Program
 
 
 class Rail(TestCase):

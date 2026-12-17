@@ -2,7 +2,7 @@
 import itertools
 import unittest
 
-from double_relay_bobbin_eight import (
+from research.double_relay.bobbin_eight.double_relay_bobbin_eight import (
     GROW, COLLATZ, DRAIN, P, Table, choose, replay, reroute,
 )
 

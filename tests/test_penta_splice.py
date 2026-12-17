@@ -2,7 +2,7 @@ from itertools import product
 from random import Random
 from unittest import TestCase
 
-from penta_splice import replay, seed
+from research.penta.splice.penta_splice import replay, seed
 
 
 class SpliceTests(TestCase):

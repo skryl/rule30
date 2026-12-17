@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from track_front_cases import bit, certificate, charge, graph, packed, seeds, terminal
+from research.track.front_cases.track_front_cases import bit, certificate, charge, graph, packed, seeds, terminal
 
 
 class Cases(unittest.TestCase):

@@ -1,12 +1,12 @@
 """Uniform absolute background and final read for finite Apex programs."""
 import unittest
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_home import stock
-from orbits import EXE
-from tag_relay_apex_beat import EVENT, SITE
-from tag_relay_apex_return import board, issue, period, turn
-from tag_relay_apex_selvedge import (Command, WEST, clocks, end_time, install,
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_home.hidden_tile_holly_home import stock
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.beat.tag_relay_apex_beat import EVENT, SITE
+from research.tag_relay_apex.overview.tag_relay_apex_return import board, issue, period, turn
+from research.tag_relay_apex.selvedge.tag_relay_apex_selvedge import (Command, WEST, clocks, end_time, install,
                                      offset, panel, quiet, replay)
 
 
@@ -66,7 +66,7 @@ class Physical(unittest.TestCase):
         self.assertEqual(replay((), 5).reports, (EVENT,))
 
     def test_noninjective_program(self):
-        from tag_relay_apex_bridge import station
+        from research.tag_relay_apex.bridge.tag_relay_apex_bridge import station
         p = (("F",),)
         self.assertLess(len({station(p[0], i) for i in range(16)}), 16)
         r = replay(p, 5, following=103)

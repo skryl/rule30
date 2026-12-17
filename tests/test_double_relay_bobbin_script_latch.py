@@ -1,8 +1,8 @@
 import unittest
 from collections import deque
 
-import double_relay_bobbin_script_latch as latch
-from two_ray import State
+from research.double_relay.bobbin_script_latch import double_relay_bobbin_script_latch as latch
+from research.two_ray.overview.two_ray import State
 
 
 def literal_zeros(n):

@@ -2,9 +2,9 @@ import itertools
 import os
 import unittest
 
-from collision_cutoff import due
-from collision_polynomial import Term, counter_run, material, program, replay
-from weighted import reference
+from research.collision.cutoff.collision_cutoff import due
+from research.collision.polynomial.collision_polynomial import Term, counter_run, material, program, replay
+from research.general.weighted.weighted import reference
 
 
 class PolynomialTest(unittest.TestCase):

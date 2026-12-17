@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from quick_library_steer_picket import replay, seed
+from research.quick_library.steer_picket.quick_library_steer_picket import replay, seed
 
 
 class Picket(unittest.TestCase):

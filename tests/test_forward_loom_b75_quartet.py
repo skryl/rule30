@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from forward_loom_b75_quartet import MARK, UNIT, alignment, kind, replay, tape, update
-from orbits import EXE
-from track_chime import delay, highs
+from research.general.branches.branch import INVERSE_EXE
+from research.forward_loom.b75_quartet.forward_loom_b75_quartet import MARK, UNIT, alignment, kind, replay, tape, update
+from research.general.orbits.orbits import EXE
+from research.track_chime.overview.track_chime import delay, highs
 
 
 class Quartet(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from branch import INVERSE_EXE
-from cyclic_scan_horn_encore import ANCHOR, PERIOD, TICKS, contact, dates, model, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.cyclic.scan_horn_encore.cyclic_scan_horn_encore import ANCHOR, PERIOD, TICKS, contact, dates, model, replay
+from research.general.orbits.orbits import EXE
 
 
 class HornEncore(unittest.TestCase):

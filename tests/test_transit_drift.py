@@ -1,7 +1,7 @@
 import unittest
 
-from rule30 import Row
-import transit_drift as drift
+from research.general.rule30.rule30 import Row
+from research.transit.drift import transit_drift as drift
 
 
 class DriftTests(unittest.TestCase):

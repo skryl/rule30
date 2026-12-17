@@ -1,10 +1,10 @@
 import unittest
 
-from double_relay_bobbin_universal import ENTRY
-from penta_counter import encode
-from penta_toll_swift_hold import LENGTH
-from penta_toll_swift_hold_literal import OPTIONS, cards, interpreter, location, payload
-from penta_triad import base
+from research.double_relay.bobbin_universal.double_relay_bobbin_universal import ENTRY
+from research.penta.counter.penta_counter import encode
+from research.penta_toll_swift.hold.penta_toll_swift_hold import LENGTH
+from research.penta_toll_swift.hold.penta_toll_swift_hold_literal import OPTIONS, cards, interpreter, location, payload
+from research.penta.triad.penta_triad import base
 
 
 class HoldLiteralTests(unittest.TestCase):

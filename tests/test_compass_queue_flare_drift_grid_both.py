@@ -1,7 +1,7 @@
 import unittest
 
-from compass_queue_flare_drift_grid_both import date, install, replay
-from orbits import EXE
+from research.compass_queue.flare_drift_grid_both.compass_queue_flare_drift_grid_both import date, install, replay
+from research.general.orbits.orbits import EXE
 
 
 def changes(x, y):

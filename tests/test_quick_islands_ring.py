@@ -1,7 +1,7 @@
 import unittest
 
-from quick_islands_ring import TAIL, controls, cutoff, encode, ready, replay, validate, width
-from rule30 import words
+from research.quick.islands_ring.quick_islands_ring import TAIL, controls, cutoff, encode, ready, replay, validate, width
+from research.general.rule30.rule30 import words
 
 
 class IslandsRing(unittest.TestCase):

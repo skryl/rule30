@@ -1,7 +1,7 @@
 import unittest
 
-from queue_dial_gong import replay
-from rule30 import Program
+from research.queue_dial.gong.queue_dial_gong import replay
+from research.general.rule30.rule30 import Program
 
 
 class Gong(unittest.TestCase):

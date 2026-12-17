@@ -1,3 +1,4 @@
+import {researchPath} from "./research-links.mjs";
 import {finder,bindList,normalize,words,includes,asText} from "./finder.mjs";
 import {icon} from "./player.mjs";
 import {terms,topics} from "./structure-terms.mjs";
@@ -6,7 +7,7 @@ import {labRun,sampleStructure,previewScales,previewWindow} from "./structure-sc
 import {circuitSections} from "./catalog.mjs";
 import {experiments} from "./research.mjs";
 
-const source=file=>"https://github.com/skryl/rule30/blob/main/"+file+".md";
+const source=file=>"https://github.com/skryl/rule30/blob/main/"+researchPath(file);
 const byId=new Map(terms.map(t=>[t.id,t]));
 const corpus=terms.map(item=>{
   const {name,meaning,watch,aliases,topic,scene,sites,file}=item;

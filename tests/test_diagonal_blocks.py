@@ -3,7 +3,7 @@
 import itertools
 import unittest
 
-import diagonal
+from research.general.growing_word import diagonal
 
 
 def undo(left, current):

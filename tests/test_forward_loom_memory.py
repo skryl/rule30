@@ -1,9 +1,9 @@
 """Check all previous contacts and both single-site diagnostics."""
 from unittest import TestCase
 
-from compass_queue_flare_relay import tape
-from forward_loom_memory import encode, replay
-import forward_loom_valve as valve
+from research.compass_queue.flare_relay.compass_queue_flare_relay import tape
+from research.forward_loom.memory.forward_loom_memory import encode, replay
+from research.forward_loom.valve import forward_loom_valve as valve
 
 
 class TestForwardLoomMemory(TestCase):

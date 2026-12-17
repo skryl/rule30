@@ -1,7 +1,7 @@
 import unittest
 
-import compass_bell_aperture_seven_well as well
-from compass_bell_aperture_seven_spring import replay
+from research.compass_bell.seven_well import compass_bell_aperture_seven_well as well
+from research.compass_bell.seven_spring.compass_bell_aperture_seven_spring import replay
 
 
 class GeneratedHeads(unittest.TestCase):

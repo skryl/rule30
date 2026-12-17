@@ -1,6 +1,6 @@
 import unittest
 
-from queue_dial_tri import MASKS, replay, source, taps
+from research.queue_dial.tri.queue_dial_tri import MASKS, replay, source, taps
 
 
 class DialTriTest(unittest.TestCase):

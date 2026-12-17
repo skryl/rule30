@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import unittest
 
-from carrier import BACKGROUND, INPUTS, discover, gate, ring
-from rule30 import Row
+from research.general.carrier.carrier import BACKGROUND, INPUTS, discover, gate, ring
+from research.general.rule30.rule30 import Row
 
 
 class CarrierTests(unittest.TestCase):

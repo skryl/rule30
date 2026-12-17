@@ -1,9 +1,9 @@
 import unittest
 
-from branch import INVERSE_EXE
-from drum_pitch_logic_intake_delay import DELIVER as SINGLE
-from drum_pitch_logic_intake_relay import DELIVER, dates, install, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.drum.pitch_logic_intake_delay.drum_pitch_logic_intake_delay import DELIVER as SINGLE
+from research.drum.pitch_logic_intake_relay.drum_pitch_logic_intake_relay import DELIVER, dates, install, replay
+from research.general.orbits.orbits import EXE
 
 
 class RelayTests(unittest.TestCase):

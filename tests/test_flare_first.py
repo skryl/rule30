@@ -1,8 +1,8 @@
 from pathlib import Path
 from unittest import TestCase
 
-from flare_first import ROOT, bit, certificates, installs, replay, route
-from orbits import first
+from research.flare.first.flare_first import ROOT, bit, certificates, installs, replay, route
+from research.general.orbits.orbits import first
 
 
 class FirstChange(TestCase):

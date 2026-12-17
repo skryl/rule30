@@ -1,10 +1,10 @@
 from itertools import product
 from unittest import TestCase
 
-import compass_duplex as machine
-from compass_duplex import LEFT, MARKER, RIGHT, TICKS, Port
-from orbits import cone, sample
-from rule30 import Row
+from research.compass.duplex import compass_duplex as machine
+from research.compass.duplex.compass_duplex import LEFT, MARKER, RIGHT, TICKS, Port
+from research.general.orbits.orbits import cone, sample
+from research.general.rule30.rule30 import Row
 
 
 class TestCompassDuplex(TestCase):

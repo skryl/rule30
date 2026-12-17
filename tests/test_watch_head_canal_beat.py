@@ -1,8 +1,8 @@
 """The first physical alarm is on the source command itself."""
 from unittest import TestCase, skipUnless
 
-import watch_head_canal_beat as b
-from orbits import EXE, rewind, sample
+from research.watch_head_canal.beat import watch_head_canal_beat as b
+from research.general.orbits.orbits import EXE, rewind, sample
 
 
 class Beat(TestCase):

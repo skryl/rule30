@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import double_tape_branch as branch
-from orbits import sample
+from research.double_tape.branch import double_tape_branch as branch
+from research.general.orbits.orbits import sample
 
 
 class Branch(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 
-from coupler_flute import RING, bit, flip, level, note, prepare, recover, replay
-from orbits import sample
+from research.coupler.flute.coupler_flute import RING, bit, flip, level, note, prepare, recover, replay
+from research.general.orbits.orbits import sample
 
 
 class FluteTests(unittest.TestCase):

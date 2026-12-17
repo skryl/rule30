@@ -1,6 +1,6 @@
 import unittest
 
-from track_beacon_contact import PIN, experiment, frames, install, select
+from research.track.beacon_contact.track_beacon_contact import PIN, experiment, frames, install, select
 
 
 class Contact(unittest.TestCase):

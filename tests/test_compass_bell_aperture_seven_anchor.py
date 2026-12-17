@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from compass_bell_aperture_seven_anchor import installed, replay
+from research.compass_bell.seven_anchor.compass_bell_aperture_seven_anchor import installed, replay
 
 
 class AnchoredProgram(unittest.TestCase):

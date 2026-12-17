@@ -1,10 +1,10 @@
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_apex_beacon import LONG, SHORT, detect, replay, word
-from tag_relay_apex_beat import MARK, baseline, starts
-from tag_relay_apex_selvedge import quiet
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.beacon.tag_relay_apex_beacon import LONG, SHORT, detect, replay, word
+from research.tag_relay_apex.beat.tag_relay_apex_beat import MARK, baseline, starts
+from research.tag_relay_apex.selvedge.tag_relay_apex_selvedge import quiet
 
 
 class BeaconTests(unittest.TestCase):

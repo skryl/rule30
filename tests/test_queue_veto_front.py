@@ -2,8 +2,8 @@
 from itertools import product
 from unittest import TestCase
 
-from queue_veto_front import flight, install, source, survey, train
-from queue_veto_parity import walk
+from research.queue_veto.front.queue_veto_front import flight, install, source, survey, train
+from research.queue_veto.parity.queue_veto_parity import walk
 
 
 class Frontier(TestCase):

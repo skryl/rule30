@@ -2,9 +2,9 @@
 
 import unittest
 
-from double_tape_probe_drive import MODES, calibrate, load, replay, seed
-from orbits import EXE, sample
-from relay import packed
+from research.double_tape.probe_drive.double_tape_probe_drive import MODES, calibrate, load, replay, seed
+from research.general.orbits.orbits import EXE, sample
+from research.general.packets.relay import packed
 
 
 class Drive(unittest.TestCase):

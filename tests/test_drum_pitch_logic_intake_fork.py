@@ -1,7 +1,7 @@
 import unittest
 
-from drum_pitch_logic_intake_fork import dates, digit, install, replay
-from orbits import EXE
+from research.drum.pitch_logic_intake_fork.drum_pitch_logic_intake_fork import dates, digit, install, replay
+from research.general.orbits.orbits import EXE
 
 
 class ForkTests(unittest.TestCase):

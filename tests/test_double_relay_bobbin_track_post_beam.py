@@ -1,7 +1,7 @@
 """Small exact Rule 30 checks for the generic Beam equations."""
 from unittest import TestCase
 
-from double_relay_bobbin_track_post_beam import Window, edited, heard, observe
+from research.double_relay_bobbin_track.post_beam.double_relay_bobbin_track_post_beam import Window, edited, heard, observe
 
 
 class Beam(TestCase):

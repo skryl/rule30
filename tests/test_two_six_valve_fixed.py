@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from two_ray import State
-from two_six_valve_fixed import CUTOFF, PATTERN, START, compile_row, hits, read, trial
-from two_six_valve_rotor import SITES, TABLE, frame
+from research.two_ray.overview.two_ray import State
+from research.two_six.valve_fixed.two_six_valve_fixed import CUTOFF, PATTERN, START, compile_row, hits, read, trial
+from research.two_six.valve_rotor.two_six_valve_rotor import SITES, TABLE, frame
 
 
 class SixValveFixedTest(TestCase):

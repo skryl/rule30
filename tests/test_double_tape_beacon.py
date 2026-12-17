@@ -1,12 +1,12 @@
 """Raw all-tick replay of the prime-period carry receiver."""
 import unittest
 
-from double_tape_beacon import (
+from research.double_tape.beacon.double_tape_beacon import (
     DELAY, EAST, PERIOD, RETURNS, WEST, install, pattern, replay, tape,
 )
-from double_tape_dispatch import Instruction, State, compile_row, counter
-from orbits import EXE
-from watch_head_fork import PRELOAD
+from research.double_tape.dispatch.double_tape_dispatch import Instruction, State, compile_row, counter
+from research.general.orbits.orbits import EXE
+from research.watch_head.fork.watch_head_fork import PRELOAD
 
 
 class Beacon(unittest.TestCase):

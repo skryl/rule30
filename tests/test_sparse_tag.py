@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase, skipUnless
 
-from hidden_tile_balance import PIN
-from rule30 import words
-from sparse_tag import deadline, encode, fields, packets, replay, source, write
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.general.rule30.rule30 import words
+from research.general.sparse_tag.sparse_tag import deadline, encode, fields, packets, replay, source, write
 
 
 class SparseTagTest(TestCase):

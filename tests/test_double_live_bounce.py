@@ -2,9 +2,9 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live import seed
-from double_live_drain import ALARM, START, WIDTH, control, more
-from orbits import sample
+from research.double.live.double_live import seed
+from research.double.live_drain.double_live_drain import ALARM, START, WIDTH, control, more
+from research.general.orbits.orbits import sample
 
 
 def install(x, y):

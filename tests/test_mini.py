@@ -2,7 +2,7 @@ import itertools
 from pathlib import Path
 import unittest
 
-from mini import (END, WIDTH, advance, entry, first_change, prepare, program,
+from research.general.mini.mini import (END, WIDTH, advance, entry, first_change, prepare, program,
                   realize, replay, witness)
 
 

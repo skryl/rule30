@@ -1,7 +1,7 @@
 import unittest
 
-from compass_growth_counter_twin import layout, scan, sense, swapped, unpack, valuation
-from orbits import EXE
+from research.compass_growth.counter_twin.compass_growth_counter_twin import layout, scan, sense, swapped, unpack, valuation
+from research.general.orbits.orbits import EXE
 
 
 class TestSealTwin(unittest.TestCase):

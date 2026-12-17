@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_fuse import calendar, replay, source
+from research.copper.fuse.copper_fuse import calendar, replay, source
 
 
 PAIRS = tuple(product((0, 1), repeat=2))

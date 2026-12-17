@@ -1,9 +1,9 @@
 """An internal message switch and both rolling alarms on fixed tails."""
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from tag_relay_apex_selvedge_flip import replay
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.selvedge_flip.tag_relay_apex_selvedge_flip import replay
 
 
 class Controls(unittest.TestCase):

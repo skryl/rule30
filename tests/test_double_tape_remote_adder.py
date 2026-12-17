@@ -2,11 +2,11 @@
 import itertools
 import unittest
 
-from branch import INVERSE_EXE
-from double_tape_remote_adder import add, block, column, difference, train
-from orbits import EXE
-from relay import evolve
-from two_feedback_five import PACKETS
+from research.general.branches.branch import INVERSE_EXE
+from research.double_tape.remote_adder.double_tape_remote_adder import add, block, column, difference, train
+from research.general.orbits.orbits import EXE
+from research.general.packets.relay import evolve
+from research.two_feedback.five.two_feedback_five import PACKETS
 
 
 class Local(unittest.TestCase):

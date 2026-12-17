@@ -1,9 +1,9 @@
 from itertools import product
 from unittest import TestCase
 
-from compass_bell_aperture import BLOCK, LABELS, board, line, listen, rays, replay, socket
-from orbits import sample
-from rule30 import words
+from research.compass_bell.aperture.compass_bell_aperture import BLOCK, LABELS, board, line, listen, rays, replay, socket
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import words
 
 
 class TestBellAperture(TestCase):
@@ -42,13 +42,13 @@ class TestBellAperture(TestCase):
         self.assertEqual(replay(10, 500)[1:], replay(10, 500, "python")[1:])
 
     def test_nor_flight(self):
-        from compass_bell_aperture import flight
+        from research.compass_bell.aperture.compass_bell_aperture import flight
         for n, pair, tail in product((1, 7, 52), ("00", "01", "10", "11"), ("0", "0011110")):
             expected = 2 + 26*(n+1) if pair == "00" else None
             self.assertEqual(flight(n, pair, tail)[1], expected)
 
     def test_pointwise_input(self):
-        from compass_bell_aperture import encode
+        from research.compass_bell.aperture.compass_bell_aperture import encode
         for w in words(5):
             row = encode(w)
             self.assertEqual(len(row.data), 12*(2*len(w)+1))
@@ -56,7 +56,7 @@ class TestBellAperture(TestCase):
             self.assertEqual(defects, [12*(len(w)+1+i)+9 for i, b in enumerate(w) if b == "1"])
 
     def test_generated_mark(self):
-        from compass_bell_aperture import generated
+        from research.compass_bell.aperture.compass_bell_aperture import generated
         for w in words(5):
             _, step, alarm = generated(w)
             if "1" in w:

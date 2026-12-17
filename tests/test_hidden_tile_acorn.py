@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from hidden_tile_acorn import CLOCK, ENTRIES, MARK, SECOND, STRIDE, gate, install, replay, two
-from orbits import sample
+from research.hidden_tile.acorn.hidden_tile_acorn import CLOCK, ENTRIES, MARK, SECOND, STRIDE, gate, install, replay, two
+from research.general.orbits.orbits import sample
 
 
 class AcornTest(unittest.TestCase):

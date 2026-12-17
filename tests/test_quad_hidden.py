@@ -3,8 +3,8 @@
 from itertools import product
 import unittest
 
-from orbits import cone, sample
-import quad_hidden as h
+from research.general.orbits.orbits import cone, sample
+from research.quad.hidden import quad_hidden as h
 
 
 class HiddenTapeTests(unittest.TestCase):

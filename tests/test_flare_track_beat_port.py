@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from flare_track_beat_port import install, replay, stream, zero_branch
+from research.flare.track_beat_port.flare_track_beat_port import install, replay, stream, zero_branch
 
 
 class TrackPort(unittest.TestCase):

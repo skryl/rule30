@@ -2,8 +2,8 @@ import random
 import unittest
 from collections import Counter
 
-import motor_loop as loop
-import quick_library_steer_word as motor
+from research.motor.loop import motor_loop as loop
+from research.quick_library.steer_word import quick_library_steer_word as motor
 
 
 class MotorLoop(unittest.TestCase):

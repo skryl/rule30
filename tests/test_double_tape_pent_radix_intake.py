@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from double_tape_pent_radix_intake import Intake, Reading, alarm, replay
+from research.double_tape_pent.radix_intake.double_tape_pent_radix_intake import Intake, Reading, alarm, replay
 
 
 class RadixIntakeTest(unittest.TestCase):

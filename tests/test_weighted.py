@@ -2,8 +2,8 @@ import itertools
 from pathlib import Path
 import unittest
 
-from relay import expand, packed
-import weighted as w
+from research.general.packets.relay import expand, packed
+from research.general.weighted import weighted as w
 
 
 def words(alphabet, size):

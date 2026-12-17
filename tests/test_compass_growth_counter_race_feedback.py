@@ -1,11 +1,11 @@
 import unittest
 
-from compass_growth_counter_race import bit
-from compass_growth_counter_race_cancel import meet, replay as compare
-from compass_growth_counter_race_feedback import encode, machine, replay, start, visit
-from compass_growth_counter_stop import LEFT
-from orbits import EXE, sample
-from two_ray import State, validate
+from research.compass_growth.counter_race.compass_growth_counter_race import bit
+from research.compass_growth.counter_race_cancel.compass_growth_counter_race_cancel import meet, replay as compare
+from research.compass_growth.counter_race_feedback.compass_growth_counter_race_feedback import encode, machine, replay, start, visit
+from research.compass_growth.counter_stop.compass_growth_counter_stop import LEFT
+from research.general.orbits.orbits import EXE, sample
+from research.two_ray.overview.two_ray import State, validate
 
 
 HOT = {0, 1, 3, 5, 9, 10}

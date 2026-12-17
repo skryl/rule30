@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-import compass_bell_crest_tempo_field as f
-from orbits import EXE, sample
+from research.compass_bell.crest_tempo_field import compass_bell_crest_tempo_field as f
+from research.general.orbits.orbits import EXE, sample
 
 
 class FieldTest(unittest.TestCase):

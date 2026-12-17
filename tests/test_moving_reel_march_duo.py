@@ -1,6 +1,6 @@
 import unittest
 
-from moving_reel_march_duo import HIDDEN, install, layer, replay
+from research.moving_reel.march_duo.moving_reel_march_duo import HIDDEN, install, layer, replay
 
 
 class MarchDuoTest(unittest.TestCase):

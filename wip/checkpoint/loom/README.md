@@ -1,6 +1,6 @@
 # Loom checkpoint
 
-[Forward Loom](../../../FORWARD_LOOM.md) is complete in the main tree.
+[Forward Loom](../../../research/forward_loom/overview/README.md) is complete in the main tree.
 Its Lean theorems give exact empty and marked cyclic tag alarms on
 unmodified Queue starts **with auxiliary signals**. The empty alarm
 has a unique spacetime location. Every generated letter has a later
@@ -9,7 +9,7 @@ three auxiliary wires and the front uses the physical 01 passage.
 The arming signal itself already implies the source event. No proof
 turns these wires and relays into ordinary Rule 30 cells. A translated
 finite pattern alone cannot distinguish the original Queue starts
-by [phase recurrence](../../../COOK.md).
+by [phase recurrence](../../../research/general/cook/README.md).
 
 The local Lean audit covered 78 theorems with standard dependencies.
 Six Python tests passed. AVX-512 replay on rules 1,0 with input 1

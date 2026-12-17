@@ -1,10 +1,10 @@
 import unittest
 from itertools import product
 
-from orbits import sample
-from quick_stop import SEED, tick
-from quick_stop_free import install
-from quick_stop_free_fresh import board, pull, replay, validate
+from research.general.orbits.orbits import sample
+from research.quick_stop.overview.quick_stop import SEED, tick
+from research.quick_stop.free.quick_stop_free import install
+from research.quick_stop.free_fresh.quick_stop_free_fresh import board, pull, replay, validate
 
 
 class FreshTests(unittest.TestCase):

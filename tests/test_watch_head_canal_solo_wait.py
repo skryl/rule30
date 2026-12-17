@@ -1,6 +1,6 @@
 import unittest
 
-import watch_head_canal_solo_wait as wait
+from research.watch_head_canal.solo_wait import watch_head_canal_solo_wait as wait
 
 
 class WaitTests(unittest.TestCase):

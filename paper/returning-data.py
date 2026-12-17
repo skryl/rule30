@@ -6,8 +6,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
-import compass_duplex as duplex
-import quad_glider as glider
+from research.compass.duplex import compass_duplex as duplex
+from research.quad.glider import quad_glider as glider
 
 
 def pieces(columns):

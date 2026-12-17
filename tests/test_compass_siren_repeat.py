@@ -1,7 +1,7 @@
 import unittest
 
-from compass_siren_repeat import choose, opening, replay, FLAG, P
-from orbits import EXE
+from research.compass.siren_repeat.compass_siren_repeat import choose, opening, replay, FLAG, P
+from research.general.orbits.orbits import EXE
 
 
 class TestRepeat(unittest.TestCase):

@@ -4,10 +4,10 @@ from contextlib import redirect_stdout
 from itertools import product
 from pathlib import Path
 
-from coupler_nand import QUIET, RISE, FLAT, emit, key, replay
-from orbits import sample
-from queue_veto_generated import wall
-from rule30 import Row
+from research.coupler.nand.coupler_nand import QUIET, RISE, FLAT, emit, key, replay
+from research.general.orbits.orbits import sample
+from research.queue_veto.generated.queue_veto_generated import wall
+from research.general.rule30.rule30 import Row
 
 
 class TestCouplerNand(unittest.TestCase):

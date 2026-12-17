@@ -2,11 +2,11 @@
 import random
 import unittest
 
-from double_relay_bobbin_track_heddle import install, replay
-from double_relay_bobbin_track_heddle_hold import (
+from research.double_relay_bobbin_track.heddle.double_relay_bobbin_track_heddle import install, replay
+from research.double_relay_bobbin_track.heddle_hold.double_relay_bobbin_track_heddle_hold import (
     HIGH, LOW, certify, hold, ideal, occurrences, switch,
 )
-from flare_first import packed
+from research.flare.first.flare_first import packed
 
 
 class Hold(unittest.TestCase):

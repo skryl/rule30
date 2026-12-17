@@ -1,8 +1,8 @@
-"""Independent replay of the finite examples in PROOF_PLAN.md."""
+"""Independent replay of the finite examples in research/project/proof_plan/README.md."""
 from itertools import product
 import unittest
 
-from rule30 import Program, Row
+from research.general.rule30.rule30 import Program, Row
 
 
 class ProofPlanTests(unittest.TestCase):

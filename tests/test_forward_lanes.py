@@ -1,20 +1,21 @@
 """Regenerate the 512 schedules and replay physical pairs of stations."""
+from research import REPO_ROOT
 from dataclasses import astuple
 from itertools import product
 from pathlib import Path
 import re
 import unittest
 
-import forward_lanes as m
-from forward_balance import twice
-from forward_reach import toggle
-from orbits import EXE
-from ring_scan import bits, direct
+from research.forward.lanes import forward_lanes as m
+from research.forward.balance.forward_balance import twice
+from research.forward.reach.forward_reach import toggle
+from research.general.orbits.orbits import EXE
+from research.general.ring_scan.ring_scan import bits, direct
 
 
 class ForwardLanes(unittest.TestCase):
     def test_all_dates(self):
-        path = Path(m.__file__).parent / "Rule30" / "ForwardLanesPlans.lean"
+        path = REPO_ROOT / "Rule30" / "ForwardLanesPlans.lean"
         src = path.read_text(encoding="utf8").split("def choices")[1].split("def plan")[0]
         src = src.replace("true", "1").replace("false", "0")
         rows = [tuple(map(int, g.split(","))) for g in re.findall(r"⟨([0-9,]+)⟩", src)]

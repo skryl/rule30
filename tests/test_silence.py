@@ -3,8 +3,8 @@ from itertools import product
 import json
 import unittest
 
-from pass_search import PILOT
-from silence import HORIZON, ROOT, ZEROS, check, encode, patterns
+from research.general.pass_search.pass_search import PILOT
+from research.general.silence.silence import HORIZON, ROOT, ZEROS, check, encode, patterns
 
 
 class SilenceTests(unittest.TestCase):

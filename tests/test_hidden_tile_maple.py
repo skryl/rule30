@@ -2,9 +2,9 @@
 
 import unittest
 
-from hidden_tile_balance import PIN
-from hidden_tile_maple import PERIOD, STRIDE, load, replay
-from orbits import EXE, sample
+from research.hidden_tile.balance.hidden_tile_balance import PIN
+from research.hidden_tile.maple.hidden_tile_maple import PERIOD, STRIDE, load, replay
+from research.general.orbits.orbits import EXE, sample
 
 
 @unittest.skipUnless(EXE.is_file() and PIN.is_file(), "needs hidden_tile_pin and orbit_fast")

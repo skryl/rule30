@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from canal_ballot_repair import HEAD, PROGRAM, encode, position, replay, verify
-from rule30 import words
+from research.canal.ballot_repair.canal_ballot_repair import HEAD, PROGRAM, encode, position, replay, verify
+from research.general.rule30.rule30 import words
 
 
 class BallotRepair(unittest.TestCase):

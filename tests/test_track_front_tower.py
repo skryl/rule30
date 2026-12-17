@@ -3,7 +3,7 @@
 import unittest
 from pathlib import Path
 
-from compass_queue_flare import bit
+from research.compass_queue.flare.compass_queue_flare import bit
 
 
 def periods(rows):

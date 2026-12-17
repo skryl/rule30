@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 import unittest
 
-from queue_veto_carry import appointment, replay
+from research.queue_veto.carry.queue_veto_carry import appointment, replay
 
 
 class CarryTests(unittest.TestCase):

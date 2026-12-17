@@ -1,8 +1,8 @@
 from itertools import product
 import unittest
 
-from compass_queue import body
-from track_lyric_ripple import (BEGIN, IDLE, ROOT, Book, Command, arithmetic,
+from research.compass_queue.overview.compass_queue import body
+from research.track_lyric.ripple.track_lyric_ripple import (BEGIN, IDLE, ROOT, Book, Command, arithmetic,
                                 gate, issue, scan, write)
 
 

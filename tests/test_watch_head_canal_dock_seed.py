@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from rule30 import words
-from watch_head_canal_dock_seed import commands, placement, replay
+from research.general.rule30.rule30 import words
+from research.watch_head_canal.dock_seed.watch_head_canal_dock_seed import commands, placement, replay
 
 
 class DockSeed(TestCase):

@@ -1,12 +1,12 @@
 """Full-stream checks for the phase-free five-way column."""
 import unittest
 
-from branch import INVERSE_EXE
-from double_relay_port import PERIOD, intervention
-from double_relay_port_alternate import install
-from double_tape_pent import install as row, table, tape
-from double_tape_pent_five_read import column, events, heads, observe
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.double_relay.port.double_relay_port import PERIOD, intervention
+from research.double_relay.port_alternate.double_relay_port_alternate import install
+from research.double_tape_pent.overview.double_tape_pent import install as row, table, tape
+from research.double_tape_pent.five_read.double_tape_pent_five_read import column, events, heads, observe
+from research.general.orbits.orbits import EXE
 
 
 class Scanner(unittest.TestCase):

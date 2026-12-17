@@ -2,8 +2,8 @@ from itertools import product
 import os
 import unittest
 
-from collision_cutoff import origin
-from collision_cutoff_pin import replay
+from research.collision.cutoff.collision_cutoff import origin
+from research.collision.cutoff_pin.collision_cutoff_pin import replay
 
 
 class FeedTest(unittest.TestCase):

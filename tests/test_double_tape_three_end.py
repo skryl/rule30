@@ -1,10 +1,10 @@
 """Check both the finite prefix and the continuing stock after the last report."""
 import unittest
 
-from compass import stock
-from double_tape_three import CODE, LEAD, PERIOD, tape
-from double_tape_three_end import CYCLE, STRIDE, WEST, hits, install, lower, opcode
-from orbits import sample
+from research.compass.overview.compass import stock
+from research.double_tape.three.double_tape_three import CODE, LEAD, PERIOD, tape
+from research.double_tape.three_end.double_tape_three_end import CYCLE, STRIDE, WEST, hits, install, lower, opcode
+from research.general.orbits.orbits import sample
 
 
 class FinitePrograms(unittest.TestCase):

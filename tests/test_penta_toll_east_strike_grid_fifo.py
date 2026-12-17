@@ -2,9 +2,9 @@
 
 import unittest
 
-from branch import INVERSE_EXE
-from orbits import EXE
-from penta_toll_east_strike_grid_fifo import (
+from research.general.branches.branch import INVERSE_EXE
+from research.general.orbits.orbits import EXE
+from research.penta_toll_east.strike_grid_fifo.penta_toll_east_strike_grid_fifo import (
     BELL_PACKET, CLOSED_PACKET, CLOSED_TARGET, DRAIN_TARGET, GAP, GATE_TARGETS, PHASE,
     REFERENCE_TARGET,
     SPAN, TAPS, TARGET, WORDS, flight, probe_starts, replay, step,

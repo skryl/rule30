@@ -1,7 +1,7 @@
 from itertools import product
 from unittest import TestCase
 
-from double_relay_bobbin_track_post_swing_edge import horizon, replay
+from research.double_relay_bobbin_track.post_swing_edge.double_relay_bobbin_track_post_swing_edge import horizon, replay
 
 
 class TestEdgeSwing(TestCase):

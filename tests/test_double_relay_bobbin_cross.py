@@ -2,7 +2,7 @@
 import itertools
 import unittest
 
-from double_relay_bobbin_cross import (
+from research.double_relay.bobbin_cross.double_relay_bobbin_cross import (
     A, B, CANCEL, Control, FREE, State, X, Y, diagnostic, prescribe, replay,
 )
 

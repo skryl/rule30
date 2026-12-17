@@ -1,8 +1,8 @@
 import unittest
 
-from forward_loom_beam import install, replay
-from orbits import EXE, sample
-from rule30 import compile_trace, words
+from research.forward_loom.beam.forward_loom_beam import install, replay
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import compile_trace, words
 
 
 class BeamTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from orbits import EXE
-from tag_relay_apex_launch import EDGE, KEY, VALUES, load, pulse, replay, seed
-from hidden_tile_holly_sixteen import PHASES, WIDTHS, evolve
+from research.general.orbits.orbits import EXE
+from research.tag_relay_apex.launch.tag_relay_apex_launch import EDGE, KEY, VALUES, load, pulse, replay, seed
+from research.hidden_tile.holly_sixteen.hidden_tile_holly_sixteen import PHASES, WIDTHS, evolve
 
 
 class ApexLaunchTest(unittest.TestCase):

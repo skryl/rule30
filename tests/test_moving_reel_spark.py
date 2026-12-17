@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from moving_reel_spark import records, replay, trace
-from orbits import EXE
+from research.moving_reel.spark.moving_reel_spark import records, replay, trace
+from research.general.orbits.orbits import EXE
 
 
 class SparkTests(unittest.TestCase):

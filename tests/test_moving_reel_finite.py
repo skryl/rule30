@@ -1,10 +1,10 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_home import stock
-from moving_reel_bridge import calendar
-from moving_reel_finite import WEST, geometry, replay
-from orbits import EXE
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_home.hidden_tile_holly_home import stock
+from research.moving_reel.bridge.moving_reel_bridge import calendar
+from research.moving_reel.finite.moving_reel_finite import WEST, geometry, replay
+from research.general.orbits.orbits import EXE
 
 
 class Calendar(TestCase):

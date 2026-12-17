@@ -1,3 +1,4 @@
+import {researchPath} from "./research-links.mjs";
 import {examples} from "./bobbin-machine.mjs";
 import {fixedProgram,quietRows} from "./fixed-program.mjs";
 import {fixedOrbit} from "./program-orbit.mjs";
@@ -95,7 +96,7 @@ export function fixedView(ui,id){
     <code>${quietRows.join(" · ")}</code></details>`:""}
     <p id="bb-agreement">${run.scope} The queue display never supplies input to the detector.</p>
     <div class="bb-links"><a class="source" href="${altUrl}">${action} →</a>
-      <a class="source" href="https://github.com/skryl/rule30/blob/main/${run.file}.md">Read the proof →</a>
+      <a class="source" href="https://github.com/skryl/rule30/blob/main/${researchPath(run.file)}">Read the proof →</a>
     </div>
   </section></div>`;
   main.querySelector(".pc-level span:last-child").textContent="Fixed-site detector";

@@ -1,8 +1,8 @@
 import unittest
 
-from compass_queue import body
-from rule30 import Program, words
-from track_lyric_west import (
+from research.compass_queue.overview.compass_queue import body
+from research.general.rule30.rule30 import Program, words
+from research.track_lyric.west.track_lyric_west import (
     advance, decode, eight, index, lag, log2, pairs, path, replay, slot, span, turn,
 )
 

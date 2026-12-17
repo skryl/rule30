@@ -1,8 +1,8 @@
 import unittest
 from itertools import product
 
-from copper_guard_reel import GUIDE, install, listen, ranked, replay
-from copper_dart import walk
+from research.copper_guard.reel.copper_guard_reel import GUIDE, install, listen, ranked, replay
+from research.copper.dart.copper_dart import walk
 
 
 class ReelTests(unittest.TestCase):

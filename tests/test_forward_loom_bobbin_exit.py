@@ -1,14 +1,14 @@
 from itertools import product
 from unittest import TestCase
 
-from forward_loom_bobbin import TABLE
-from forward_loom_bobbin_counter import HIGH, frame
-from forward_loom_bobbin_exact import key
-from forward_loom_bobbin_exit import (
+from research.forward_loom_bobbin.overview.forward_loom_bobbin import TABLE
+from research.forward_loom_bobbin.counter.forward_loom_bobbin_counter import HIGH, frame
+from research.forward_loom_bobbin.exact.forward_loom_bobbin_exact import key
+from research.forward_loom_bobbin.exit.forward_loom_bobbin_exit import (
     PACKETS, PATH, Profile, child, cleanup, packets, replay, residual,
 )
-from forward_loom_bobbin_fifo import scan, send
-from forward_loom_bobbin_gear import PHASES
+from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import scan, send
+from research.forward_loom_bobbin.gear.forward_loom_bobbin_gear import PHASES
 
 
 class TestExit(TestCase):

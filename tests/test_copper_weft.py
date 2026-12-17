@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_weft import commands, field, interleave, positions, pull, replay
-from forward_loom_switch import KEY, invert, plate
+from research.copper.weft.copper_weft import commands, field, interleave, positions, pull, replay
+from research.forward_loom.switch.forward_loom_switch import KEY, invert, plate
 
 
 class TestWeft(TestCase):

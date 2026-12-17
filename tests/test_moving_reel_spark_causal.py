@@ -1,7 +1,7 @@
 import unittest
 
-from moving_reel_spark import clock, encode
-from orbits import EXE, first, sample
+from research.moving_reel.spark.moving_reel_spark import clock, encode
+from research.general.orbits.orbits import EXE, first, sample
 
 
 class SparkCausalTests(unittest.TestCase):

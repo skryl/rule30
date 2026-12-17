@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from two_reach_race_timing import collision, dimensions, gate_certificate, taps
+from research.two_reach.race_timing.two_reach_race_timing import collision, dimensions, gate_certificate, taps
 
 
 class TimingTest(unittest.TestCase):

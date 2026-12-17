@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import track_cable as cable
+from research.track.cable import track_cable as cable
 
 
 class CableTests(unittest.TestCase):

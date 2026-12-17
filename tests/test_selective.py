@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from selective import PROGRAMS, State, check, run
+from research.general.selective.selective import PROGRAMS, State, check, run
 
 
 class Selective(unittest.TestCase):

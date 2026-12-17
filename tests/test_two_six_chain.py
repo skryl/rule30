@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-import two_six_chain as chain
-from two_ray import EXAMPLE, State
-from two_six import initial, step, sweep
+from research.two_six.chain import two_six_chain as chain
+from research.two_ray.overview.two_ray import EXAMPLE, State
+from research.two_six.overview.two_six import initial, step, sweep
 
 
 class ChainTest(unittest.TestCase):

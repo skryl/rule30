@@ -1,11 +1,11 @@
 """Compare two distinct encodings. The dates below use different clocks."""
 import unittest
 
-from compass_queue import header
-from forward_loom_retry import P, W, X, reference
-from orbits import sample
-from rule30 import Row, Program, words
-from track_signal import table
+from research.compass_queue.overview.compass_queue import header
+from research.forward_loom.retry.forward_loom_retry import P, W, X, reference
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row, Program, words
+from research.track.signal.track_signal import table
 
 
 def experiment(tail):

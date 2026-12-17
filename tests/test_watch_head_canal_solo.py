@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-import watch_head_canal_solo as solo
+from research.watch_head_canal.solo import watch_head_canal_solo as solo
 
 
 class SoloTests(unittest.TestCase):

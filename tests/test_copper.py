@@ -1,9 +1,9 @@
 from unittest import TestCase, skipUnless
 
-from compass_siren import FLAG, body, encode, launch
-from copper import compact, edge, standby
-from orbits import EXE
-from rule30 import words
+from research.compass.siren.compass_siren import FLAG, body, encode, launch
+from research.copper.overview.copper import compact, edge, standby
+from research.general.orbits.orbits import EXE
+from research.general.rule30.rule30 import words
 
 
 class TestCopper(TestCase):

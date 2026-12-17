@@ -1,7 +1,7 @@
 import unittest
 from itertools import product
 
-from quick_stop_cadence_plane import COLUMNS, INPUT, SUPPORT, observe, replay, seed
+from research.quick_stop.cadence_plane.quick_stop_cadence_plane import COLUMNS, INPUT, SUPPORT, observe, replay, seed
 
 
 class PlaneTests(unittest.TestCase):

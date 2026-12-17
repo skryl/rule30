@@ -1,11 +1,11 @@
 import unittest
 from itertools import product
 
-from compass_growth_counter_race_pair_tag_shift_payload import (
+from research.compass_growth.counter_race_pair_tag_shift_payload.compass_growth_counter_race_pair_tag_shift_payload import (
     A, B, PROGRAM, Layout, encode, interrupt, observe, propagates, replay, strip,
 )
-from compass_growth_counter_race_pair_tag_shift import raw, tape
-from orbits import sample
+from research.compass_growth.counter_race_pair_tag_shift.compass_growth_counter_race_pair_tag_shift import raw, tape
+from research.general.orbits.orbits import sample
 
 
 class TestShiftPayload(unittest.TestCase):

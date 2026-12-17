@@ -1,9 +1,9 @@
 from unittest import TestCase, skipUnless
 
-from branch import INVERSE_EXE
-from hidden_tile_holly_six import VERTICAL
-from orbits import EXE
-from penta_toll import ANCHOR, PERIOD, PROBES, replay, scan
+from research.general.branches.branch import INVERSE_EXE
+from research.hidden_tile.holly_six.hidden_tile_holly_six import VERTICAL
+from research.general.orbits.orbits import EXE
+from research.penta_toll.overview.penta_toll import ANCHOR, PERIOD, PROBES, replay, scan
 
 
 class TollTests(TestCase):

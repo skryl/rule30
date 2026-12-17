@@ -1,9 +1,9 @@
 import unittest
 from itertools import product
 
-from compass_queue_flare_drift import bit
-from copper_lyre import encode
-from track_lyric_chase import QUIET, TILE, check_late, flash, monitor, needle, observe, replay, site
+from research.compass_queue.flare_drift.compass_queue_flare_drift import bit
+from research.copper.lyre.copper_lyre import encode
+from research.track_lyric.chase.track_lyric_chase import QUIET, TILE, check_late, flash, monitor, needle, observe, replay, site
 
 
 class Chase(unittest.TestCase):

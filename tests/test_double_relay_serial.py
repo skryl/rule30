@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-from double_relay_frame import install, observe, record, replay
-from double_relay_guard import _bits, _digit, _step
-from double_relay_serial import decode, frames, paired, reader, scan
-from orbits import sample
+from research.double_relay.frame.double_relay_frame import install, observe, record, replay
+from research.double_relay.guard.double_relay_guard import _bits, _digit, _step
+from research.double_relay.serial.double_relay_serial import decode, frames, paired, reader, scan
+from research.general.orbits.orbits import sample
 
 
 class SerialTests(unittest.TestCase):
@@ -23,8 +23,8 @@ class SerialTests(unittest.TestCase):
             self.assertEqual(decode(col[7:13]), d)
 
     def test_independent_inputs_and_two_instruction_tables(self):
-        import double_relay_frame_pair as pair
-        import double_relay_slope as slope
+        from research.double_relay.frame_pair import double_relay_frame_pair as pair
+        from research.double_relay.slope import double_relay_slope as slope
 
         for x, y in itertools.product((0, 1, 2, 3, 6), (0, 1, 2, 3, 5, 9, 28)):
             row = pair.install(x, y).row

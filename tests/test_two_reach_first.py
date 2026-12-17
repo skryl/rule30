@@ -1,11 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
-from double_live_grid import Instruction as I, State
-from double_live_paths import read
-from two_feedback_five import evaluate
-import two_reach_first as first
-import two_reach_pool as pool
+from research.double.live_grid.double_live_grid import Instruction as I, State
+from research.double.live_paths.double_live_paths import read
+from research.two_feedback.five.two_feedback_five import evaluate
+from research.two_reach.first import two_reach_first as first
+from research.two_reach.pool import two_reach_pool as pool
 
 
 class FirstTest(TestCase):

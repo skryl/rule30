@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from forward_loom_bobbin_scale import LAYOUT, ROUTES, operand, run
+from research.forward_loom_bobbin.scale.forward_loom_bobbin_scale import LAYOUT, ROUTES, operand, run
 
 
 class TestScale(TestCase):

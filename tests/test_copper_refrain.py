@@ -1,8 +1,8 @@
 from itertools import product
 from unittest import TestCase
 
-from copper_refrain import adjustments, replay
-from orbits import EXE
+from research.copper.refrain.copper_refrain import adjustments, replay
+from research.general.orbits.orbits import EXE
 
 
 class TestRefrain(TestCase):

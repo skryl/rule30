@@ -3,7 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from quick_stop_tripwire import ENTRANCE, ORIGIN, closure, lean, replay, target, tape
+from research.quick_stop.tripwire.quick_stop_tripwire import ENTRANCE, ORIGIN, closure, lean, replay, target, tape
 
 
 class TripwireTests(unittest.TestCase):
