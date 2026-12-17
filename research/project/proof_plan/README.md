@@ -24,16 +24,16 @@ signals occur on divergent inputs. A bounded right-edge window also
 with width metadata. These bounds leave other encodings and absolute
 sites available.
 
-First, look for a self-sustaining physical execution of the eight-rule
-source. The [three streamed generations](../../track/ribbon/README.md)
-supply a concrete test of whether the next operation actually uses
-generated records. Second, study the five-rule machine's source power
-and how fresh writes could steer the [stationary controller](../../bobbin/lanes/README.md).
-Third, extend the physical two-counter transfers. The
-[literal work tape](../../general/grid_delay/TAPE.md) has local conditional
-writes. The [growing clock](../../penta_toll_swift/bell/README.md) can
-trigger a fixed observer on a literal Boolean condition. The challenge
-is making a test on stored data control a later operation. The [Universality page](https://rule30.computer/#proof)
+Start with the [current handoff](../handoff/README.md). First, extend
+[complete eight-rule generations](../../track/ride/README.md) beyond the
+shrinking and repeating family. Use the [streamed expansion](../../track/ribbon/README.md)
+to test variable-length appends. Second, study the five-rule source's
+[successor selection](../../bobbin/logic_memory/README.md) and the
+[physical return to a fixed detector](../../bobbin/contact/README.md).
+Third, scale the [two-bit adder](../../penta_toll_swift/wake_binary/README.md)
+to reusable counters. The [addressed tape](../../hidden_tile/index/README.md)
+provides a fixed test for one stored bit. The next address must come
+from the running computation. The [Universality page](https://rule30.computer/#proof)
 links the six approaches and their checked results.
 
 **Immediate target.** Use a generated command to decide when the

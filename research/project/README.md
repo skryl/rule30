@@ -14,5 +14,5 @@ python3 -m research.catalog --find HANDOFF
 | Study | Scripts | Lean files |
 | --- | --- | --- |
 | [Research coordination](coordination/README.md) | — | — |
-| [Rule 30 universality research handoff](handoff/README.md) | — | [1 of 7](../../Rule30/TrackPairReadSnapshotOrbit.lean "Rule30.TrackPairReadSnapshotOrbit") |
+| [Rule 30 universality research handoff](handoff/README.md) | — | [1 of 16](../../Rule30/DoubleRelayBobbinTrackFixed.lean "Rule30.DoubleRelayBobbinTrackFixed") |
 | [A proof plan for Rule 30 universality](proof_plan/README.md) | — | [1 of 46](../../Rule30/TrackPairReadSnapshotTheorem.lean "Rule30.TrackPairReadSnapshotTheorem") |

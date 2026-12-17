@@ -23,7 +23,7 @@ any single intermediate write reverses the final alarm at sites −2 through 1.
 The next hurdle is to preserve that dependence while storing, rewriting
 and rereading data without a preset bound.
 
-The [book comparison](https://rule30.computer/rule30-computer.pdf#page=252)
+The [research handoff](../research/project/handoff/README.md) records the latest proof checkpoints and open integration tests. The [book comparison](https://rule30.computer/rule30-computer.pdf#page=252)
 summarizes the distinctions. A [Rule 60 control](../research/general/rule60_control/README.md)
 illustrates how much a width-based observer can do even with a linear update rule.
 
@@ -35,6 +35,10 @@ that one stage actually supplies the next on the same orbit.
 
 | Test | What Rule 30 does | What remains open |
 | --- | --- | --- |
+| [Eight-rule recurrence](../research/track/ride/README.md) | The whole queue and phase agree through exhaustion or indefinitely on a repeating branch. A fixed 25-cell word reports once on halting inputs. | The layout singles out the decisive input bit. Extend to growing queues whose own operations determine when to stop. |
+| [Five-rule contact](../research/bobbin/contact/README.md) | A generated high returns to the head in a four-input experiment. A separate [sensitivity test](../research/bobbin/chorus/README.md) covers arbitrarily many pending highs. | Make repeated queue operations drive the detector. The source power of these five rules remains open. |
+| [Addressed tape](../research/hidden_tile/index/README.md) | Marking one site selects a bit stored on a tape. A fixed seven-cell word reports a one. A growing register starts on the same branch. | Make an earlier operation determine the next address. The register starts after the decision. |
+| [Two-bit adder](../research/penta_toll_swift/wake_binary/README.md) | A physical carry affects the upper sum and subsequent moving digits. | Scale the arithmetic and supply a stationary halt signal. |
 | [Eight-rule expansion](../research/track/ribbon/README.md) | A generated copy changes later choices. Three streams agree with the source tapes for a particular payload. A fixed four-site word decides halting on a restricted family. | Reuse the entire tape for arbitrarily many generations of the universal program. |
 | [Five-rule recurrence](../research/bobbin/pops/README.md) | The source admits a finite test for recurring active commands. A growing queue needs an unbounded variety of command histories. | The [current physical controller](../research/bobbin/lanes/README.md) repeats after three turns on every surviving run. More data must reach it. |
 | [A literal work tape](../research/general/grid_delay/TAPE.md) | Two instructions update nearby cells and a generated bit selects a further write. | Reach arbitrary addresses with the same operating rule and let a stored result select the next instruction. |
