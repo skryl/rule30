@@ -3230,3 +3230,6 @@ import Rule30.BobbinCrossingResult
 
 -- A finite family of five-rule programs reaches the sharp base-five information bound
 import Rule30.BobbinLogicRadixResult
+
+-- Three generated five-rule bits keep affecting one another and a fixed alarm
+import Rule30.BobbinEchoResult
