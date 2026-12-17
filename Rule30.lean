@@ -2687,7 +2687,7 @@ import Rule30.TrackLyricResult
 import Rule30.ForwardLoomBobbinRingResult
 -- Extended queue, timing and return experiments
 import Rule30.BobbinGuardResult
-import Rule30.BobbinShuntResult
+import Rule30.BobbinHingeResult
 import Rule30.BobbinWheelResult
 import Rule30.DrumEastLampBound
 import Rule30.DrumEastLampFilterFeedback
@@ -2705,13 +2705,12 @@ import Rule30.DrumPitchLogicNineUniversal
 import Rule30.DrumPitchLogicStock
 import Rule30.DrumPitchLogicUniversal
 import Rule30.ForwardLoomBobbinClaspWitness
-import Rule30.ForwardLoomBobbinCoda
 import Rule30.ForwardLoomBobbinCross
 import Rule30.ForwardLoomBobbinLocalClocks
 import Rule30.ForwardLoomBobbinNeutralGear
 import Rule30.ForwardLoomBobbinSwitchCounter
 import Rule30.PentaTollEastStrikeGridDelay
-import Rule30.PentaTollEastStrikeGridFifoCadenceGlideDecode
+import Rule30.PentaTollEastStrikeGridFifoCadenceDropDecode
 import Rule30.PentaTollEastStrikeGridFifoLeap
 import Rule30.PentaTollEastStrikeGridFifoSerialMaskLimit
 import Rule30.PentaTollEastStrikeGridPattern
@@ -2736,9 +2735,9 @@ import Rule30.PentaTollSwiftRepeatTrailPath
 import Rule30.PentaTollSwiftShift
 import Rule30.TrackFlagAlarm
 import Rule30.TrackFlagAlias
-import Rule30.TrackFlagClusterResult
 import Rule30.TrackFlagCruiseListen
 import Rule30.TrackFlagRecentResult
+import Rule30.TrackFlagSliceResult
 import Rule30.TrackLyricArm
 import Rule30.TrackLyricChaseFront
 import Rule30.TrackLyricChaseResult
@@ -2755,7 +2754,7 @@ import Rule30.TrackLyricWatchAppend
 import Rule30.TrackLyricWatchControl
 import Rule30.TrackLyricWatchDelay
 import Rule30.TrackLyricWestFault
-import Rule30.TrackLyricWestProbeTapsPort
+import Rule30.TrackLyricWestProbeTapsPipeCM
 import Rule30.TrackLyricWestRapidExample
 import Rule30.TrackLyricWestStorage
 import Rule30.TrackLyricWestTwins
