@@ -123575,3 +123575,28 @@ audit_batch {
 #print axioms Rule30.Grid.Product.paired
 #print axioms Rule30.Grid.Product.target
 }
+
+-- A recurrent state generated on a blank half-line and a lower bound on distinct deeper states
+audit_batch {
+#print axioms Rule30.Recurrent.Range.Boot.pass
+#print axioms Rule30.Recurrent.Range.Boot.passed
+#print axioms Rule30.Recurrent.Range.Boot.setup
+#print axioms Rule30.Recurrent.Range.Boot.blank
+#print axioms Rule30.Recurrent.Range.Boot.atStart
+#print axioms Rule30.Recurrent.Range.Boot.empty
+#print axioms Rule30.Recurrent.Range.Boot.right
+#print axioms Rule30.Recurrent.Range.Boot.leftOnly
+#print axioms Rule30.Recurrent.Range.Boot.both
+#print axioms Rule30.Recurrent.Range.Boot.ready
+#print axioms Rule30.Recurrent.Range.Boot.same
+#print axioms Rule30.Recurrent.Range.Boot.circuit
+#print axioms Rule30.Recurrent.Range.Boot.growing
+#print axioms Rule30.Recurrent.Depth.seam
+#print axioms Rule30.Recurrent.Depth.obstruction
+#print axioms Rule30.Recurrent.Depth.separate
+#print axioms Rule30.Recurrent.Depth.later
+#print axioms Rule30.Recurrent.Depth.monotone
+#print axioms Rule30.Recurrent.Depth.back
+#print axioms Rule30.Recurrent.Depth.agree_low
+#print axioms Rule30.Recurrent.Depth.distinct
+}

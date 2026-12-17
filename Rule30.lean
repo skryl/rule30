@@ -3148,3 +3148,9 @@ import Rule30.LampHopResult
 
 -- A state lower bound on stationary keep and overwrite decisions
 import Rule30.GridProductPipeline
+
+-- A recurrent state generated on a blank half-line and a lower bound on distinct deeper states
+import Rule30.RecurrentBoot
+import Rule30.RecurrentBootCheck
+import Rule30.RecurrentBootRun
+import Rule30.RecurrentDepth
