@@ -122085,3 +122085,62 @@ audit_batch {
 #print axioms Rule30.ClockRecurrence.Loaded.advance
 #print axioms Rule30.ClockRecurrence.turn_add
 }
+
+-- A delayed effect past two identical writes
+audit_batch {
+#print axioms Rule30.Quick.LampLag.digit
+#print axioms Rule30.Quick.LampLag.lane
+#print axioms Rule30.Quick.LampLag.invert
+#print axioms Rule30.Quick.LampLag.fit
+#print axioms Rule30.Quick.LampLag.Fits.moves
+#print axioms Rule30.Quick.LampLag.Fits.change
+#print axioms Rule30.Quick.LampLag.Fits.low
+#print axioms Rule30.Quick.LampLag.Fits.both
+#print axioms Rule30.Quick.LampLag.restore_ne
+#print axioms Rule30.Quick.LampLag.restore_eq
+#print axioms Rule30.Quick.LampLag.selected
+#print axioms Rule30.Quick.LampLag.fresh
+#print axioms Rule30.Quick.LampLag.Open.repaired
+#print axioms Rule30.Quick.LampLag.Open.next
+#print axioms Rule30.Quick.LampLag.Open.partial
+#print axioms Rule30.Quick.LampLag.Open.pass
+#print axioms Rule30.Quick.LampLag.Open.gates
+#print axioms Rule30.Quick.LampLag.Open.clocked
+#print axioms Rule30.Quick.LampLag.opened
+#print axioms Rule30.Quick.LampLag.active
+#print axioms Rule30.Quick.LampLag.copies
+#print axioms Rule30.Quick.LampLag.high_iff
+#print axioms Rule30.Quick.LampLag.write
+#print axioms Rule30.Quick.LampLag.recurring
+#print axioms Rule30.Quick.LampLag.window
+#print axioms Rule30.Quick.LampLag.growing
+#print axioms Rule30.Quick.LampLag.sharp
+#print axioms Rule30.Quick.LampLag.Plan.row
+#print axioms Rule30.Quick.LampLag.cycle
+#print axioms Rule30.Quick.LampLag.repeated
+#print axioms Rule30.Quick.LampLag.delay
+#print axioms Rule30.Quick.LampLag.forever
+#print axioms Rule30.Quick.LampLag.size
+#print axioms Rule30.Quick.LampLag.check
+#print axioms Rule30.Quick.LampLag.Fits.first
+#print axioms Rule30.Quick.LampLag.Fits.last
+#print axioms Rule30.Quick.LampLag.Fits.mask
+#print axioms Rule30.Quick.LampLag.Plan.depends
+#print axioms Rule30.Quick.LampLag.choose
+#print axioms Rule30.Quick.LampLag.Plan.reads
+#print axioms Rule30.Quick.LampLag.reads
+#print axioms Rule30.Quick.LampLag.chosen
+#print axioms Rule30.Quick.LampLag.necessary
+#print axioms Rule30.Quick.LampLag.needed
+#print axioms Rule30.Quick.LampLag.minimum
+#print axioms Rule30.Quick.LampLag.prefixBound
+#print axioms Rule30.Quick.LampLag.tail
+#print axioms Rule30.Quick.LampLag.Open.boundary
+#print axioms Rule30.Quick.LampLag.Open.gateAt
+#print axioms Rule30.Quick.LampLag.Open.timing
+#print axioms Rule30.Quick.LampLag.Open.highs
+#print axioms Rule30.Quick.LampLag.Open.silent
+#print axioms Rule30.Quick.LampLag.Open.rapid
+#print axioms Rule30.Quick.LampLag.works_iff
+#print axioms Rule30.Quick.LampLag.rapid
+}

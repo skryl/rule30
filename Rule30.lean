@@ -3024,3 +3024,6 @@ import Rule30.ClockRecurrenceRun
 import Rule30.ClockRecurrenceStock
 import Rule30.ClockRecurrenceTail
 import Rule30.ClockRecurrenceTurn
+
+-- A delayed effect past two identical writes
+import Rule30.LampLagResult
