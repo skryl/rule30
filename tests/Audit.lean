@@ -119569,3 +119569,46 @@ audit_batch {
 #print axioms Rule30.LampSteer.shortClear
 #print axioms Rule30.LampSteer.longClear
 }
+
+-- Reading the delay into half and full adders and a two-bit controlled increment
+audit_batch {
+#print axioms Rule30.Grid.DelayWord.Increment.decoded
+#print axioms Rule30.Grid.DelayWord.Increment.period
+#print axioms Rule30.Grid.DelayWord.Increment.entry
+#print axioms Rule30.Grid.DelayWord.Increment.operation
+#print axioms Rule30.Grid.DelayWord.Increment.holds
+#print axioms Rule30.Grid.DelayWord.Increment.replaced
+#print axioms Rule30.Grid.DelayWord.Increment.effect
+#print axioms Rule30.Grid.DelayWord.Increment.assign
+#print axioms Rule30.Grid.DelayWord.Increment.schedule
+#print axioms Rule30.Grid.DelayWord.Increment.live
+#print axioms Rule30.Grid.DelayWord.Increment.automatic
+#print axioms Rule30.Grid.DelayWord.FullAdder.bits
+#print axioms Rule30.Grid.DelayWord.FullAdder.gates
+#print axioms Rule30.Grid.DelayWord.FullAdder.independent
+#print axioms Rule30.Grid.DelayWord.FullAdder.incoming
+#print axioms Rule30.Grid.DelayWord.FullAdder.outputs
+#print axioms Rule30.Grid.DelayWord.FullAdder.interventions
+#print axioms Rule30.Grid.DelayWord.FullAdder.delivered
+#print axioms Rule30.Grid.DelayWord.Receiver.outside
+#print axioms Rule30.Grid.DelayWord.Receiver.same
+#print axioms Rule30.Grid.DelayWord.Receiver.contact
+#print axioms Rule30.Grid.DelayWord.Receiver.small
+#print axioms Rule30.Grid.DelayWord.Receiver.waiting_pair
+#print axioms Rule30.Grid.DelayWord.Receiver.waiting
+#print axioms Rule30.Grid.DelayWord.Receiver.wrapped
+#print axioms Rule30.Grid.DelayWord.Receiver.cone
+#print axioms Rule30.Grid.DelayWord.Receiver.toggle
+#print axioms Rule30.Grid.DelayWord.Receiver.schedule
+#print axioms Rule30.Grid.DelayWord.Receiver.ready
+#print axioms Rule30.Grid.DelayWord.Receiver.half
+#print axioms Rule30.Grid.DelayWord.Adder.first
+#print axioms Rule30.Grid.DelayWord.Adder.advance
+#print axioms Rule30.Grid.DelayWord.Adder.outside
+#print axioms Rule30.Grid.DelayWord.Adder.contact
+#print axioms Rule30.Grid.DelayWord.Adder.waiting
+#print axioms Rule30.Grid.DelayWord.Adder.present
+#print axioms Rule30.Grid.DelayWord.Adder.evaluate
+#print axioms Rule30.Grid.DelayWord.Adder.actual
+#print axioms Rule30.Grid.DelayWord.Adder.single
+}

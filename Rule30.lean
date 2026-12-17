@@ -2799,3 +2799,6 @@ import Rule30.BobbinStationResult
 
 -- Five stationary cells detect a selected three-input Boolean function
 import Rule30.LampSteerResult
+
+-- Reading the delay into half and full adders and a two-bit controlled increment
+import Rule30.GridDelayIncrement
