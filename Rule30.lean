@@ -2865,3 +2865,6 @@ import Rule30.LampLoopResult
 -- Five independent successor programs selected by the generated count modulo five
 import Rule30.BobbinLogicDialBudget
 import Rule30.BobbinLogicDialArithmetic
+
+-- Unbounded recurring words beside a controlled three-bit register
+import Rule30.GridDelayGrowing

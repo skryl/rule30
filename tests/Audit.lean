@@ -120374,3 +120374,52 @@ audit_batch {
 #print axioms update
 #print axioms collatz
 }
+
+-- Unbounded recurring words beside a controlled three-bit register
+audit_batch {
+#print axioms Rule30.Grid.DelayWord.Return.xor_now
+#print axioms Rule30.Grid.DelayWord.Return.growing
+#print axioms Rule30.Grid.DelayWord.Return.reuse
+#print axioms Rule30.Grid.DelayWord.Ladder.digital
+#print axioms Rule30.Grid.DelayWord.Ladder.same_piece
+#print axioms Rule30.Grid.DelayWord.Ladder.unedited
+#print axioms Rule30.Grid.DelayWord.Ladder.top_eq
+#print axioms Rule30.Grid.DelayWord.Ladder.effect
+#print axioms Rule30.Grid.DelayWord.Ladder.reusable
+#print axioms Rule30.Grid.DelayWord.Ladder.select
+#print axioms Rule30.Grid.DelayWord.Ladder.zero
+#print axioms Rule30.Grid.DelayWord.Ladder.next
+#print axioms Rule30.Grid.DelayWord.Ladder.stable
+#print axioms Rule30.Grid.DelayWord.Ladder.source
+#print axioms Rule30.Grid.DelayWord.Ladder.target
+#print axioms Rule30.Grid.DelayWord.Ladder.alternating
+#print axioms Rule30.Grid.DelayWord.Ladder.act
+#print axioms Rule30.Grid.DelayWord.Ladder.different
+#print axioms Rule30.Grid.DelayWord.Ladder.orbit
+#print axioms Rule30.Grid.DelayWord.Ladder.toggle
+#print axioms Rule30.Grid.DelayWord.Ladder.replace_word
+#print axioms Rule30.Grid.DelayWord.Ladder.exhaustive
+#print axioms Rule30.Grid.DelayWord.Return.sufficient
+#print axioms Rule30.Grid.DelayWord.Return.positive
+#print axioms Rule30.Grid.DelayWord.Return.low
+#print axioms Rule30.Grid.DelayWord.Return.cycle
+#print axioms Rule30.Grid.DelayWord.Return.taps
+#print axioms Rule30.Grid.DelayWord.Return.far
+#print axioms Rule30.Grid.DelayWord.Return.virgin
+#print axioms Rule30.Grid.DelayWord.Octet.digits
+#print axioms Rule30.Grid.DelayWord.Octet.decode
+#print axioms Rule30.Grid.DelayWord.Octet.arithmetic
+#print axioms Rule30.Grid.DelayWord.Octet.ready
+#print axioms Rule30.Grid.DelayWord.Octet.step
+#print axioms Rule30.Grid.DelayWord.Octet.carry
+#print axioms Rule30.Grid.DelayWord.Octet.operand_of
+#print axioms Rule30.Grid.DelayWord.Octet.all_inputs
+#print axioms Rule30.Grid.DelayWord.Octet.downstream
+#print axioms Rule30.Grid.DelayWord.Reservoir.literal
+#print axioms Rule30.Grid.DelayWord.Reservoir.state
+#print axioms Rule30.Grid.DelayWord.Reservoir.location
+#print axioms Rule30.Grid.DelayWord.Reservoir.positions
+#print axioms Rule30.Grid.DelayWord.Reservoir.sync
+#print axioms Rule30.Grid.DelayWord.Reservoir.table
+#print axioms Rule30.Grid.DelayWord.Reservoir.redundancy
+}
