@@ -2839,3 +2839,6 @@ import Rule30.BobbinStationArrayResult
 
 -- Low control and arbitrary-width tape reception from a pulse on a blank background
 import Rule30.GridDelayReach
+
+-- Exact clock extension limits for three arithmetic receivers
+import Rule30.ClockArithmetic

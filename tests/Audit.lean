@@ -119981,3 +119981,21 @@ audit_batch {
 #print axioms Rule30.Grid.DelayWord.Tape.blank
 #print axioms Rule30.Grid.DelayWord.Tape.return_all
 }
+
+-- Exact clock extension limits for three arithmetic receivers
+audit_batch {
+#print axioms Rule30.ClockPassage.fold_bit
+#print axioms Rule30.ClockPassage.extend_bit
+#print axioms Rule30.ClockPassage.fits_of_return
+#print axioms Rule30.ClockPassage.realize
+#print axioms Rule30.ClockPassage.traces
+#print axioms Rule30.ClockPassage.tight
+#print axioms Rule30.ClockPassage.base
+#print axioms Rule30.ClockPassage.Matches.double
+#print axioms Rule30.ClockPassage.half_extra
+#print axioms Rule30.ClockPassage.full_extra
+#print axioms Rule30.ClockPassage.short_increment
+#print axioms Rule30.ClockPassage.medium_increment
+#print axioms Rule30.ClockPassage.long_increment
+#print axioms Rule30.ClockPassage.longer_increment
+}
