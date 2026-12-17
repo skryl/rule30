@@ -2802,3 +2802,27 @@ import Rule30.LampSteerResult
 
 -- Reading the delay into half and full adders and a two-bit controlled increment
 import Rule30.GridDelayIncrement
+
+-- Recurrent NAND and XOR, transmission after addition, and signed counter windows
+import Rule30.PentaTollSwiftWake
+import Rule30.PentaTollSwiftWakeAlarm
+import Rule30.PentaTollSwiftWakeClosed
+import Rule30.PentaTollSwiftWakeClosedAlarm
+import Rule30.PentaTollSwiftWakeClosedDigits
+import Rule30.PentaTollSwiftWakeFire
+import Rule30.PentaTollSwiftWakeGate
+import Rule30.PentaTollSwiftWakeJoin
+import Rule30.PentaTollSwiftWakeLine
+import Rule30.PentaTollSwiftWakeLineCapacity
+import Rule30.PentaTollSwiftWakeLineQueue
+import Rule30.PentaTollSwiftWakeLineSeed
+import Rule30.PentaTollSwiftWakeLoad
+import Rule30.PentaTollSwiftWakeRelay
+import Rule30.PentaTollSwiftWakeStation
+import Rule30.PentaTollSwiftWakeTurn
+import Rule30.PentaTollSwiftWakeUnit
+import Rule30.PentaTollSwiftWakeWindow
+import Rule30.PentaTollSwiftWakeWindowControl
+import Rule30.PentaTollSwiftWakeWindowCount
+import Rule30.PentaTollSwiftWakeWindowPair
+import Rule30.PentaTollSwiftWakeWindowResult
