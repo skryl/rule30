@@ -2782,3 +2782,8 @@ import Rule30.BlockAlphabet
 
 -- Input cells and a bounded physical eight-rule queue
 import Rule30.TrackCanvasResult
+
+-- Limits on direct queue translations
+import Rule30.BobbinLogicSimulation
+import Rule30.BobbinLogicSharp
+import Rule30.BobbinLogicGlobal

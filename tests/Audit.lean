@@ -119147,3 +119147,43 @@ audit_batch {
 #print axioms Rule30.TrackCanvas.Station.spatial
 #print axioms Rule30.TrackCanvas.Station.periodic
 }
+
+-- Limits on direct queue translations
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.separate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.capacity
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.options
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.noLinear
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.commands
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.alignment
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Burst.reached
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Burst.actual
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Burst.delay
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.slow
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.noSweeps
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.noPops
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.noCommands
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Menu.installs
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Menu.sharp
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.different
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.overlap
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.charge
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.richFixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.envelope
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.total
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.Heavy.noRate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.Heavy.unbounded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.paid.shift
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.cm
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.example3
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.ledger
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.Recording.costBound
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.Recording.lower
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.cmQuadratic
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.pass
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.pacedFixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.Recording.prefixBound
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.cmGlobal
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.loopGlobal
+}
