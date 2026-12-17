@@ -56,9 +56,9 @@ class Reader:
         return tuple(i for i in range(min(5, count)) if self.read(0))
 
 
-def replay(program, word, label, backend="auto"):
+def replay(program, word, label, backend="auto", *, epoch=None):
     """Evolve every tick of a small relative trial from T-4 to F+1."""
-    e, m, delta = trial(program, word, label)
+    e, m, delta = trial(program, word, label, epoch=epoch)
     q = panel(program)
     row = reduced_row(q, -5-2*m, delta, backend)
     windows = ((j+4, j+4+ray_at(q.P, e, j), 1) for j in range(-4, m+2))
@@ -68,9 +68,9 @@ def replay(program, word, label, backend="auto"):
     return name, "".join(views), hits
 
 
-def compressed(program, word, label):
+def compressed(program, word, label, *, epoch=None):
     """Use the three-step inverse and the proved western edge on a match."""
-    e, m, delta = trial(program, word, label)
+    e, m, delta = trial(program, word, label, epoch=epoch)
     if delta:
         raise ValueError("expected a zero phase residue")
     q = panel(program)

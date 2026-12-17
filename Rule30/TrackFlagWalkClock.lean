@@ -18,6 +18,7 @@ def check (p : CTS.Program) (e a n x : Nat) : Option (Nat × Nat) :=
   if e=a then (Wide.plan p n x).map (fun s => (s,height n)) else none
 
 def offer (p : CTS.Program) (e : Nat) :=
+  let e := ticket (panel p) e
   let q := panel p
   let n := (e/Serial.scale q).log2/4
   let a := width q n
@@ -37,19 +38,19 @@ def address (p : CTS.Program) (t : Nat) : Int :=
   ↑t-2-↑d
 
 theorem checkCorrect (p : CTS.Program) (e : Nat) :
-    let z := label (panel p) e
-    check p e (Serial.base (panel p) z) (proposal z).length (Wide.bits (proposal z))=
+    let z := label (panel p) (ticket (panel p) e)
+    check p (ticket (panel p) e) (Serial.base (panel p) z) (proposal z).length (Wide.bits (proposal z))=
       request p e := by
   simp only [check,Wide.planCorrect,request,valid,plan]
-  by_cases g : e=Serial.base (panel p) (label (panel p) e)
-  · simp only [if_pos g,(show (e=Serial.base (panel p) (label (panel p) e)) ↔ True from iff_true_intro g),true_and,if_true]
+  by_cases g : ticket (panel p) e=Serial.base (panel p) (label (panel p) (ticket (panel p) e))
+  · simp only [if_pos g,(show (ticket (panel p) e=Serial.base (panel p) (label (panel p) (ticket (panel p) e))) ↔ True from iff_true_intro g),true_and,if_true]
     split <;> rfl
   simp [g]
 
 theorem offerCorrect (p : CTS.Program) (e : Nat) : offer p e=request p e := by
   let q := panel p
-  let n := (e/Serial.scale q).log2/4
-  let x := e/width q n
+  let n := (ticket (panel p) e/Serial.scale q).log2/4
+  let x := ticket (panel p) e/width q n
   have l := (Wide.unpacked n x).1
   obtain ⟨u,v,w⟩ := Wide.fromLabel n x
   have b : width q n*(2^n+x%2^n)=Serial.base q (Serial.unpack n x) := by
@@ -67,10 +68,11 @@ theorem addressCorrect (p : CTS.Program) : address p=path p := by
   rfl
 
 theorem workspace (p : CTS.Program) (t k : Nat) :
-    let n := (epoch p t/Serial.scale (panel p)).log2/4-k
+    let n := (ticket (panel p) (epoch p t)/Serial.scale (panel p)).log2/4-k
     16*Wide.budget p n≤t.log2 := by
-  have a := Wide.workspace p (epoch p t) _
-    (Nat.sub_le ((epoch p t/Serial.scale (panel p)).log2/4) k)
+  have z := ticketLe (panel p) (epoch p t)
+  have a := Wide.workspace p (ticket (panel p) (epoch p t)) _
+    (Nat.sub_le ((ticket (panel p) (epoch p t)/Serial.scale (panel p)).log2/4) k)
   have b := Short.ascending (Nat.div_le_self t (P p))
   dsimp only
   unfold epoch at *

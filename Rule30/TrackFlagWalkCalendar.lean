@@ -1,3 +1,4 @@
+import Rule30.TrackFlagWalkTicket
 import Rule30.TrackFlagWalkTriangle
 
 /-! Each epoch consumes eight more moving rays, whether or not
@@ -21,9 +22,9 @@ def cycle (e : Nat) := 2^(exponent e)
 def edge (p : CTS.Program) (e : Nat) := P p*cycle e
 def epoch (p : CTS.Program) (t : Nat) := (t/P p).log2/16-1
 
-def plan (p : CTS.Program) (e : Nat) := proposal (label (panel p) e)
+def plan (p : CTS.Program) (e : Nat) := proposal (label (panel p) (ticket (panel p) e))
 def valid (p : CTS.Program) (e : Nat) :=
-  e=Serial.base (panel p) (label (panel p) e) ∧
+  ticket (panel p) e=Serial.base (panel p) (label (panel p) (ticket (panel p) e)) ∧
     (written p (plan p e)).length≤(plan p e).length
 
 instance (p : CTS.Program) (e : Nat) : Decidable (valid p e) := by
@@ -47,8 +48,8 @@ variable {p : CTS.Program} {e t : Nat}
 
 theorem scale (g : valid p e) :
     size (panel p) (3*(plan p e).length)<e := by
-  have h := (Serial.room (panel p) (label (panel p) e)).2
-  exact Nat.lt_of_lt_of_le h.1 (Nat.le_trans h.2 (Nat.le_of_eq g.1.symm))
+  have h := (Serial.room (panel p) (label (panel p) (ticket (panel p) e))).2
+  exact Nat.lt_of_lt_of_le h.1 (Nat.le_trans h.2 (Nat.le_trans (Nat.le_of_eq g.1.symm) (ticketLe (panel p) e)))
 
 theorem small (g : valid p e) : height (plan p e).length≤e := by
   have a := scale g
@@ -110,14 +111,15 @@ theorem late (p : CTS.Program) (h : Word) (cut : Nat)
     ∃e,cut<date p e ∧ valid p e ∧ plan p e=h := by
   let z := List.replicate cut false++true::h
   let e := Serial.base (panel p) z
+  have t : ticket (panel p) e=e := retained _ _
   have y : label (panel p) e=z := Serial.valid (Serial.room (panel p) z).1
-  have k : plan p e=h := by rw [plan,y];exact Serial.returns _ _
+  have k : plan p e=h := by rw [plan,t,y];exact Serial.returns _ _
   have u := (Serial.room (panel p) z).2.2
   have f : height z.length≤Serial.width (panel p) z.length :=
     Nat.le_mul_of_pos_left _ (by unfold Serial.scale;omega)
   have m : cut<height z.length := Nat.lt_of_le_of_lt
     (show cut≤3*z.length by simp [z];omega) Nat.lt_two_pow_self
-  refine ⟨e,?_,⟨by rw [y],by rwa [k]⟩,k⟩
+  refine ⟨e,?_,⟨by rw [t,y],by rwa [k]⟩,k⟩
   change _≤e at u
   have := window p e
   have := spacious p e

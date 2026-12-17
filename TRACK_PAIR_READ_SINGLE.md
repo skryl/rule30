@@ -44,8 +44,9 @@ previous trials. Its date aligns the two phases exactly when
 \(h=w\,v\). The [history equation](TRACK_PAIR_READ.md) characterizes
 finite termination, including inputs longer than the trial.
 
-Let \(\delta\) be the number of bits trimmed from the epoch label modulo
-three, \(m=6(e+1)+2\delta\), \(r=-2-2m\), and \(F=T+m\). Coordinates
+Let \(\delta\) be the alignment of a [repeat slot](TRACK_PAIR_READ_BEAT.md)
+or, for a regular slot, the number of bits trimmed from its label modulo
+three. Set \(m=6(e+1)+2\delta\), \(r=-2-2m\), and \(F=T+m\). Coordinates
 below are relative to \(t\). Start the epoch on ray \(r\). On a valid
 trial, pause in absolute space at \(T-3\), giving ray \(r-1\). Keep that
 ray through \(F+1\). Pause once per tick starting at \(F+2\) until

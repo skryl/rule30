@@ -6,7 +6,9 @@ nor the packet control is told about the path or the clock. -/
 namespace Rule30.TrackPairRead.Solo
 open Rotor.Front.Pair.Compass
 open Pulse (Word)
-open Single (Begins)
+open TrackFlag
+open TrackFlag.Glide (P)
+open TrackFlag.Slate.Registers (image)
 open TrackFlag.Walk (epoch)
 open TrackFlag.Walk.Feed (date)
 open TrackFlag.Slate.Registers (Buffer fresh push)
@@ -50,15 +52,16 @@ theorem delayed (p : CTS.Program) (f : Nat → Bool) (t : Nat) :
   simp only [state,transition,paired,Single.Reader.hit]
 
 theorem sensors (p : CTS.Program) (f : Nat → Bool) (t : Nat) :
-    ((state p f (t+1)).buffer,hit p f t)=
-    sample (state p f t).third (state p f t).buffer (f t) := by
+    (image (state p f (t+1)).buffer,hit p f t)=
+    let z := sample (state p f t).third (state p f t).buffer (f t)
+    (image z.1,z.2) := by
   rw [state,hit,transition]
 
 variable {p : CTS.Program}
 
-theorem wants (a : Begins p) (w : Word) (t : Nat) :
+theorem wants (a : Stamp p) (w : Word) (t : Nat) :
     (state p (view p ((Queue.code p).row w)) t).third=true ↔
-    ∃e,good p w e ∧ t=finish p e+6 := by
+    ∃e,Slate.matchAt (P p) w e ∧ t=finish p e+6 := by
   by_cases h : 3≤t
   · obtain ⟨u,rfl⟩ := Nat.exists_eq_add_of_le h
     rw [Nat.add_comm 3 u,delayed,detected a]
@@ -77,23 +80,25 @@ theorem wants (a : Begins p) (w : Word) (t : Nat) :
 theorem appointed (p : CTS.Program) (e : Nat) : epoch p (finish p e+6)=e :=
   during (by unfold finish;omega) (by omega)
 
-theorem localStep (a : Begins p) (w : Word) (t : Nat) :
+theorem localStep (a : Stamp p) (w : Word) (t : Nat) :
     let f := view p ((Queue.code p).row w)
-    let s := (state p f t).buffer
+    let s := image (state p f t).buffer
     let e := epoch p t
-    ((state p f (t+1)).buffer,hit p f t)=
-    if t=finish p e+6 then send p w e s else (s,false) := by
+    (image (state p f (t+1)).buffer,hit p f t)=
+    if t=finish p e+6 then Slate.send (P p) w e s else (s,false) := by
   let f := view p ((Queue.code p).row w)
   dsimp only
-  rw [sensors,sample]
+  rw [sensors]
+  dsimp only [sample]
   by_cases h : (state p f t).third=true
   · obtain ⟨i,b,rfl⟩ := (wants a w t).mp h
-    rw [if_pos h,appointed,if_pos rfl,send,if_pos b,payload a b.1 b.2.1]
+    rw [if_pos h,appointed,if_pos rfl,Slate.send,if_pos b,payload a.1 b.1 b.2]
+    exact Slate.Registers.pushed ..
   rw [if_neg h]
   split
   · rename_i y
-    have g : ¬good p w (epoch p t) := fun k => h ((wants a w t).mpr ⟨_,k,y⟩)
-    rw [send,if_neg g]
+    have g : ¬Slate.matchAt (P p) w (epoch p t) := fun k => h ((wants a w t).mpr ⟨_,k,y⟩)
+    rw [Slate.send,if_neg g]
   rfl
 
 end Rule30.TrackPairRead.Solo

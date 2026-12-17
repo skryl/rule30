@@ -2710,7 +2710,7 @@ import Rule30.ForwardLoomBobbinLocalClocks
 import Rule30.ForwardLoomBobbinNeutralGear
 import Rule30.ForwardLoomBobbinSwitchCounter
 import Rule30.PentaTollEastStrikeGridDelay
-import Rule30.PentaTollEastStrikeGridFifoCadencePeriod
+import Rule30.PentaTollEastStrikeGridFifoCadenceSync
 import Rule30.PentaTollEastStrikeGridFifoLeap
 import Rule30.PentaTollEastStrikeGridFifoSerialMaskLimit
 import Rule30.PentaTollEastStrikeGridPattern
@@ -2718,7 +2718,7 @@ import Rule30.PentaTollEastStrikeGridSparseDelay
 import Rule30.PentaTollSwiftBootCycleScan
 import Rule30.PentaTollSwiftBootFIFOEncoding
 import Rule30.PentaTollSwiftBootMemory
-import Rule30.PentaTollSwiftBootSoloBounceMeasured
+import Rule30.PentaTollSwiftBootSoloBounceReports
 import Rule30.PentaTollSwiftBootSoloMachine
 import Rule30.PentaTollSwiftBootSoloPair
 import Rule30.PentaTollSwiftBootSoloReport
@@ -2752,14 +2752,15 @@ import Rule30.TrackLyricWatchAppend
 import Rule30.TrackLyricWatchControl
 import Rule30.TrackLyricWatchDelay
 import Rule30.TrackLyricWestFault
-import Rule30.TrackLyricWestProbeContrast
+import Rule30.TrackLyricWestProbeEchoCM
 import Rule30.TrackLyricWestRapidExample
 import Rule30.TrackLyricWestStorage
 import Rule30.TrackLyricWestTwins
 import Rule30.TrackLyricWitness
-import Rule30.TrackPairReadNineReplay
+import Rule30.TrackPairReadNineBeatResult
 import Rule30.TrackQuorumBankDemo
 import Rule30.TrackQuorumClockless
+import Rule30.TrackQuorumDFADecision
 import Rule30.TrackQuorumDFAFive
 import Rule30.TrackQuorumDuetControl
 import Rule30.TrackQuorumGateResult

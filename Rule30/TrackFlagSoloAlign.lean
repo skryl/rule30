@@ -25,7 +25,6 @@ theorem reset (g : valid p e) (h : wins w e) :
   have y : (panel p).source=(-2:Int) := rfl
   have q : (panel p).tap (TrackFlag.Walk.exponent e)<i := by
     have := big g
-    have := small e
     unfold ray depth span at l
     unfold TrackFlag.Walk.exponent at a ⊢
     omega
@@ -44,20 +43,6 @@ theorem seed (g : valid p e) (h : wins w e) :
   rw [Queue.encoded,show (panel p).e.seed i=false from HeadSplit.above _ _ _ a]
   exact (Pulse.dark (j:=Queue.stop p) (fun k l => Queue.outside p w k (.inr l)) _).2 i a
 
-theorem shared (g : valid p e) (h : wins w e) (k : valid p f) (j : wins w f) :
-    Shift.same (tape p w e) (tape p w f) (-10) := by
-  have b : ∀u i,Queue.stop p<i → tape p w u i=false := by
-    intro u
-    rw [tape,Queue.encoded]
-    exact (Pulse.dark (j:=Queue.stop p) (fun i l => Queue.outside p w i (.inr l)) _).2
-  apply Shift.undo (k:=2) (b e) (b f)
-  have := room p e
-  have := room p f
-  rw [tape,tape,←Ruler.add,←Ruler.add,show date p e-3+2=date p e-1 by omega,
-    show date p f-3+2=date p f-1 by omega]
-  intro i l
-  rw [seed g h i (by unfold ray depth span;omega),seed k j i (by unfold ray depth span;omega)]
-
 theorem previous (a : Begins p) (g : valid p e) (h : wins w e) (i : Int)
     (l : ray e-1≤i) (u : i<0) :
     localRule (tape p w e i) (tape p w e (i+1)) (tape p w e (i+2))=true := by
@@ -72,17 +57,6 @@ theorem previous (a : Begins p) (g : valid p e) (h : wins w e) (i : Int)
     rw [one a] at c;contradiction
   rfl
 
-theorem first (a : Begins p) (g : valid p e) (h : wins w e) :
-    ∃i : Nat,i<3 ∧ tape p w e (-8-↑i)=true := by
-  have b := previous a g h (-10) (by unfold ray depth span;omega) (by decide)
-  by_cases q : tape p w e (-10)=true
-  · exact ⟨2,by decide,q⟩
-  by_cases z : tape p w e (-9)=true
-  · exact ⟨1,by decide,z⟩
-  refine ⟨0,by decide,?_⟩
-  rw [Bool.eq_false_iff.mpr q,show (-10:Int)+1= -9 by decide,Bool.eq_false_iff.mpr z] at b
-  simpa [localRule,show (-10:Int)+2= -8 by decide] using b
-
 theorem back (a : Begins p) (g : valid p e) (h : wins w e) (i : Int)
     (l : ray e-1≤i) (u : i+2<0) (v : tape p w e (i+3)=true) : tape p w e i=true := by
   have q := previous a g h (i+2) (by omega) (by omega)
@@ -96,18 +70,16 @@ theorem back (a : Begins p) (g : valid p e) (h : wins w e) (i : Int)
   simpa [localRule] using s
 
 theorem aligned (a : Begins p) (g : valid p e) (h : wins w e)
-    (v : tape p w e (-8-↑(phase e))=true) :
-    tape p w e (ray e)=true := by
-  let j : Int := -8-↑(phase e)
-  have go (n : Nat) (l : ray e≤j-3*↑n) : tape p w e (j-3*↑n)=true := by
+    (v : tape p w e (-3)=true) : tape p w e (ray e)=true := by
+  have go (n : Nat) (l : ray e≤ -3-3*↑n) : tape p w e (-3-3*↑n)=true := by
     induction n with
     | zero => simpa using v
     | succ n ih =>
-      apply back a g h _ (by omega) (by unfold j;omega)
-      rw [show j-3*↑(n+1:Nat)+3=j-3*↑n by omega]
+      apply back a g h _ (by omega) (by omega)
+      rw [show -3-3*↑(n+1:Nat)+3= -3-3*↑n by omega]
       exact ih (by omega)
-  have eq : j-3*↑(4*e+2+phase e:Nat)=ray e := by unfold j ray depth span;omega
-  have y := go (4*e+2+phase e) (by omega)
+  have eq : -3-3*↑(4*e+5:Nat)=ray e := by unfold ray depth span;omega
+  have y := go (4*e+5) (by omega)
   rwa [eq] at y
 
 end Rule30.TrackPairRead.Solo

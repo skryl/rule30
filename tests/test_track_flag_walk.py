@@ -6,7 +6,9 @@ from compass_tally import evolve
 from orbits import sample
 from rule30 import Program
 from track_flag_walk import Reader, address, date, offer, replay_empty_trial, stopped
+from track_flag_walk import following, revisit, stride, ticket
 from track_pair_read import plan
+from track_pair_read_single import offset, span
 from track_pair_read_clock import clock
 from track_pair_read_serial import base, proposal
 
@@ -48,6 +50,43 @@ class WalkTest(unittest.TestCase):
         # Appending 00 after a single deletion exceeds the proposed length.
         c = clock(Program(("00",)))
         self.assertIsNone(offer(c, base(c.period, "11")))
+
+    def test_revisit(self):
+        for e in range(1 << 16):
+            self.assertLessEqual(ticket(32, e), e)
+            if not 5 <= e % 16 <= 7:
+                self.assertEqual(ticket(32, e), e)
+        for z in ["", "0", "10", "11", "101"*100]:
+            d = stride(z)
+            for i in range(3):
+                self.assertLess(revisit(z, i, 0), d)
+                for k in [0, 1, 2, 42, (1 << 90)+3]:
+                    e = revisit(z, i, k)
+                    self.assertEqual(revisit(z, i, k+1), e+d)
+                    self.assertEqual(following(z, i, e-1), e)
+                    self.assertEqual(following(z, i, e), e+d)
+                    b = base(32, z)
+                    self.assertEqual(ticket(32, e), min(e, b))
+        for i, k in [(-1, 0), (3, 0), (1, -1)]:
+            with self.assertRaises(ValueError):
+                revisit("", i, k)
+
+    def test_repeat_requests(self):
+        for p in (Program(("0",)), Program(("10", "1")), Program(("", "01"))):
+            c = clock(p)
+            for z in ("", "0", "1", "10", "11", "00011010"):
+                b = base(c.period, z)
+                d = stride(z)
+                self.assertEqual(ticket(c.period, b), b)
+                self.assertLessEqual(d*d, 32*b)
+                for i in range(3):
+                    for cut in [b, b+1, b+d-1, b+(1 << 90)+3]:
+                        e = following(z, i, cut)
+                        self.assertTrue(cut < e <= cut+d)
+                        self.assertEqual(ticket(c.period, e), b)
+                        self.assertEqual(offer(c, e), offer(c, b))
+                        self.assertEqual(offset(c.period, e), i)
+                        self.assertEqual(span(c.period, e+d)-span(c.period, e), 6*d)
 
     def test_never_returns(self):
         p = Program(("",))

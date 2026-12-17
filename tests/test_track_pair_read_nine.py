@@ -4,7 +4,7 @@ import unittest
 
 from orbits import EXE
 from rule30 import Program
-from track_flag_walk import date, offer
+from track_flag_walk import date, following, offer, stride
 from track_pair_read_clock import clock
 from track_pair_read_nine import (Reader, address, compressed, ray_at, replay,
                                   span, trial)
@@ -87,6 +87,39 @@ class NineTest(unittest.TestCase):
         self.assertEqual(bits, x+"0"*n+y)
         self.assertEqual((len(bits), hits, reports), (149774, (149769,), (149769,)))
         self.assertFalse(replay(Program(("01",)), "1", "")[2])
+
+    def test_heartbeat_windows(self):
+        p = Program(("0",))
+        c = clock(p)
+        start = base(c.period, "")
+        with self.assertRaises(ValueError):
+            replay(p, "", "", epoch=start+1)
+        # Replay all three alignments in three successive recurrences.
+        # Each reader's state is cold at T-4 on every trial.
+        d = stride("")
+        last = None
+        for k in range(3):
+            phases = []
+            for i in range(3):
+                e = following("", i, start+k*d)
+                t = date(c, e, offer(c, e))
+                m = span(c.period, e)
+                _, bits, hits = replay(p, "", "", epoch=e)
+                (a, count, b), fast = compressed(p, "", "", epoch=e)
+                self.assertEqual((bits, hits), (a+"0"*count+b, fast))
+                self.assertEqual(len(bits), m+6)
+                self.assertFalse(replay(p, "1", "", epoch=e)[2])
+                for j in [-4, -3, -1, 0, 1, m-2, m-1, m, m+1]:
+                    self.assertEqual(address(p, t+j)-(t+j), ray_at(c.period, e, j))
+                if hits:
+                    self.assertEqual(hits, (m+1,))
+                    phases.append(i)
+                    report = t+m+1
+                    self.assertEqual(report+c.period, 3*(c.period << (16*(e+1)))+m+1)
+                    if last is not None:
+                        self.assertTrue(last < report <= 5*(last << (16*d)) <= last*last)
+                    last = report
+            self.assertEqual(phases, [1])
 
     def test_generated(self):
         p = Program(("0",))

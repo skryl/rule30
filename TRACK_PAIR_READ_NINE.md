@@ -17,6 +17,10 @@ function of time. No measurement influences that calculation. The reader
 gets only the sampled bit, with no time, motion or scheduling information.
 This leaves the question of a stationary local halt signal open.
 
+A [late-start guarantee](TRACK_PAIR_READ_BEAT.md) also bounds the wait
+between reports. If there is a report at tick t, a reader starting
+at any tick c ≥ t will receive a report by tick t times c.
+
 ## The entire reader
 
 Start in state 0. Report precisely when reading a zero in state 8.

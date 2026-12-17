@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from compass_queue import body
 from orbits import sample
 from rule30 import Program, Row
-from track_flag_walk import date, offer
+from track_flag_walk import date, offer, ticket
 from track_pair_read_clock import clock
 from track_pair_read_serial import base, panel
 from track_pair_read_shift import previous
@@ -18,6 +18,8 @@ from track_pair_read_shift import previous
 
 def offset(period, e):
     """Number of dropped label bits modulo three, using integer arithmetic."""
+    if 5 <= e % 16 <= 7:
+        return e % 16-5
     scale = 16*(period+1)
     n = max(0, (e//scale).bit_length()-1)//4
     x = e//(scale << (3*n))
@@ -82,9 +84,12 @@ class Reader:
         return tuple(i for i in range(steps) if self.read(0))
 
 
-def trial(program, word, label):
+def trial(program, word, label, *, epoch=None):
     c = clock(program)
-    e = base(c.period, label)
+    b = base(c.period, label)
+    e = b if epoch is None else epoch
+    if ticket(c.period, e) != b:
+        raise ValueError("the specified epoch carries a different label")
     request = offer(c, e)
     if request is None:
         raise ValueError("disabled trial")

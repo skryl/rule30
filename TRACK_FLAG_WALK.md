@@ -35,7 +35,7 @@ In coordinates moving at speed one, write \(X_t(i)=\operatorname{run}(x_0,t)[t+i
 
 If the same cell is zero on successive ticks, both of its eastern neighbors on the first row must also be zero. By [induction](Rule30/TrackFlagWalkTriangle.lean), observing two adjacent moving cells at r and r+1 blank for m consecutive ticks from T is equivalent to the entire interval \([r,r+2m)\) being blank on the row at T. If the next eastern bit is high, it reaches r at exactly T+m.
 
-Use the [PairRead candidate labels](Rule30/TrackPairReadSlots.lean). A valid epoch e is the initial slot of its label and its proposal h must fit the output-length test. Let v be the concatenation of appendants selected by the ones of h, advancing the interpreter phase on every deletion. Write \(H=8^{|h|}\), \(M=|h|-|v|\), and let B be the low-digit-first octal encoding with digits 4 for zero and 6 for one. Define
+Use the [PairRead candidate labels](Rule30/TrackPairReadSlots.lean). The [repeat schedule](TRACK_PAIR_READ_BEAT.md) assigns each epoch e a ticket no larger than e. A valid ticket is the initial slot of its label and its proposal h must fit the output-length test. The date and duration use the actual epoch e. Let v be the concatenation of appendants selected by the ones of h, advancing the interpreter phase on every deletion. Write \(H=8^{|h|}\), \(M=|h|-|v|\), and let B be the low-digit-first octal encoding with digits 4 for zero and 6 for one. Define
 
 \[
  N=16(e+1),\quad m=4(e+1),\quad r=-2-2m,

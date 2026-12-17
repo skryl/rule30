@@ -10,8 +10,42 @@ from dataclasses import dataclass
 from track_pair_read_clock import clock
 
 
+def ticket(period, e):
+    """Decode a label from spare slots once its original base is reached."""
+    if not 5 <= e % 16 <= 7:
+        return e
+    a = e >> 4
+    n = max(0, (a & -a).bit_length()-1)
+    code = (1 << n) + ((a >> (n+1)) & ((1 << n)-1))
+    b = 16*(period+1)*code << (3*n)
+    return b if b <= e else e
+
+
+def revisit(z, i, k):
+    """Slot k of label z and alignment i, active at and after its base."""
+    from track_pair_read_serial import mark
+    if i not in range(3) or k < 0:
+        raise ValueError("expected a phase in 0..2 and a nonnegative slot")
+    n = len(z)
+    code = mark(z)-(1 << n)
+    return 16*((2*(code+(k << n))+1) << n)+5+i
+
+
+def stride(z):
+    """Gap in epoch numbers between recurrences of a given alignment."""
+    return 32 << (2*len(z))
+
+
+def following(z, i, e):
+    """Next repetition after e. Only used for predicting test dates."""
+    d = stride(z)
+    first = revisit(z, i, 0)
+    return e+1+((first-e-1) % d)
+
+
 def offer(c, e):
     """Return the packed candidate's delay and height, or None to skip it."""
+    e = ticket(c.period, e)
     scale = 16*(c.period+1)
     n = max(0, (e//scale).bit_length()-1)//4
     width = scale << (3*n)

@@ -8,7 +8,9 @@ open Rotor.Front.Pair.Compass
 open TrackFlag.Walk (epoch edge within reaches growth)
 open TrackFlag.Walk.Feed (date)
 open TrackFlag.Slate.Shift (strobe)
-open Single (Begins)
+open TrackFlag
+open TrackFlag.Glide (P)
+open TrackFlag.Slate.Registers (image)
 open Pulse (Word)
 set_option Elab.async false
 set_option maxHeartbeats 2300000
@@ -50,14 +52,14 @@ theorem cursorNext (p : CTS.Program) (t : Nat) :
 
 variable {p : CTS.Program}
 
-theorem stored (a : Begins p) (w : Word) (t : Nat) :
-    (state p (view p ((Queue.code p).row w)) t).buffer=memory p w (cursor p t) := by
+theorem stored (a : Stamp p) (w : Word) (t : Nat) :
+    image (state p (view p ((Queue.code p).row w)) t).buffer=Slate.memory p (P p) w (cursor p t) := by
   induction t with
   | zero =>
     have u : epoch p 0=0 := by simp [epoch,Nat.log2_zero]
     have y : cursor p 0=0 := by simp [cursor,u]
     rw [y]
-    rfl
+    exact Slate.Registers.clear p
   | succ t ih =>
     have d := congrArg Prod.fst (localStep a w t)
     dsimp only at d
@@ -65,14 +67,14 @@ theorem stored (a : Begins p) (w : Word) (t : Nat) :
     rw [ih] at d
     by_cases g : t=finish p (epoch p t)+6
     · rw [if_pos g,beforeRead p t g] at d
-      rw [if_pos g,memory]
+      rw [if_pos g,Slate.memory]
       exact d
     rw [if_neg g] at d ⊢
     exact d
 
-theorem atTick (a : Begins p) (w : Word) (t : Nat) :
+theorem atTick (a : Stamp p) (w : Word) (t : Nat) :
     hit p (input (strobe p) ((Queue.code p).row w)) t=true ↔
-      ∃e,t=finish p e+6 ∧ alarm p w e=true := by
+      ∃e,t=finish p e+6 ∧ Slate.alarm p (P p) w e=true := by
   have q : input (strobe p)=view p := by funext x j;rw [input,addressCorrect];rfl
   rw [q]
   have d := congrArg Prod.snd (localStep a w t)

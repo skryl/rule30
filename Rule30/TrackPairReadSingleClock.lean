@@ -12,11 +12,13 @@ set_option Elab.async false
 set_option maxHeartbeats 2400000
 
 def offset (p : CTS.Program) (e : Nat) :=
+  let j := e
+  let e := Walk.ticket (panel p) e
   let q := panel p
   let n := (e/Serial.scale q).log2/4
   let x := e/Serial.width q n
   let k := Wide.drop (2^n+x%2^n)
-  (n-(n-k))%3
+  Walk.focus j ((n-(n-k))%3)
 
 def length (p : CTS.Program) (e : Nat) :=
   6*(e+1)+2*offset p e
@@ -32,12 +34,15 @@ def address (p : CTS.Program) (t : Nat) : Int :=
   ↑t-2-↑d
 
 theorem offsetCorrect (p : CTS.Program) (e : Nat) : offset p e=phase p e := by
+  let j := e
+  let e := Walk.ticket (panel p) e
   let q := panel p
   let n := (e/Serial.scale q).log2/4
   let x := e/Serial.width q n
   have a := (Wide.unpacked n x).1
   obtain ⟨_,b,_⟩ := Wide.fromLabel n x
-  change (n-(n-Wide.drop (2^n+x%2^n)))%3=((Serial.unpack n x).length-(Serial.proposal (Serial.unpack n x)).length)%3
+  change Walk.focus j ((n-(n-Wide.drop (2^n+x%2^n)))%3)=
+    Walk.focus j (((Serial.unpack n x).length-(Serial.proposal (Serial.unpack n x)).length)%3)
   rw [b,a]
 
 theorem addressCorrect (p : CTS.Program) : address p=path p := by

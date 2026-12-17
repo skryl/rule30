@@ -1,4 +1,4 @@
-import Rule30.TrackFlagSoloRecover
+import Rule30.TrackFlagSoloHeader
 
 /-! The western edge has two more reliable sites behind 110.
 At odd ages the sixth and seventh sites have opposite values.

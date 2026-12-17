@@ -24,7 +24,6 @@ theorem fromWest (g : valid p e) (h : wins w e) (t : Nat) (i : Int) (l : ray e-6
     intro i l
     have q : (panel p).tap (TrackFlag.Walk.exponent e)<i := by
       have := big g
-      have := small e
       unfold ray depth span at l
       unfold TrackFlag.Walk.exponent at r ⊢
       omega
