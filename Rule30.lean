@@ -2842,3 +2842,6 @@ import Rule30.GridDelayReach
 
 -- Exact clock extension limits for three arithmetic receivers
 import Rule30.ClockArithmetic
+
+-- Variable-length eight-command passes and the effect of a generated letter on its successor
+import Rule30.TrackKilnGap
