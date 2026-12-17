@@ -3012,3 +3012,6 @@ import Rule30.BobbinLanesResult
 
 -- A serial controller over a literal work tape
 import Rule30.GridDelayFiveTapeStore
+
+-- Affine limits on the five-rule FIFO
+import Rule30.BobbinLogicAffineRate

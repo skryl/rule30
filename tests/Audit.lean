@@ -122007,3 +122007,30 @@ audit_batch {
 #print axioms Rule30.Grid.DelayWord.Five.Tape.pulses
 #print axioms Rule30.Grid.DelayWord.Five.Tape.preserved
 }
+
+-- Affine limits on the five-rule FIFO
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.endAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.packet
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.sumFive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.balanced
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.neutral
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.three
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.witness
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.triples
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.reach
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.hidden
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.size
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.linear
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.ceiling
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.affine
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.rigid
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.decrement
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.denominator
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.path
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.onlyFive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.noDecrement
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.slope
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.rate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.noSingle
+}
