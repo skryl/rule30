@@ -121529,3 +121529,78 @@ audit_batch {
 #print axioms Rule30.Grid.DelayWord.Five.revised
 #print axioms Rule30.Grid.DelayWord.Five.redirect
 }
+
+-- Reachability of higher slots on the autonomous stream
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.markerOnly
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.literal
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.quiet
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Blank.low
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.forced
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.sooner
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.natural
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Mode.seed
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Mode.single
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Mode.evolve
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.statePeriod
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.stateMod
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.test
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Mode.alarm
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Mode.opposite
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Mode.swapped
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Quiet.alarm
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.translated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.localize
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.split
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.aligned
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.reaches
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.isolated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.all
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.multiple
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.cycle
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.exactPeriod
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.noDrop
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Quiet.interval
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.zeroPrefix
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Quiet.reset
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Reset.quiet
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.reset
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Quiet.next
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.recurring
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.value
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.payload
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Mode.contact
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Mode.changed
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.stopped
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.missing
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.generated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.ordinary
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.ready
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.payload
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.clear
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.nonzero
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.loaded
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.state
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.alarm
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.first
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.generated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.immediate
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.deep
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.ordinary
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.afterFirst
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.held
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.memory
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.countdown
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.gate
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.opposite
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.swapped
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.Ready.afterFirst
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.starts
+}
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.difference
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.signals
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.generated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.aligned
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.later
+}

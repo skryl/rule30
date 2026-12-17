@@ -2970,3 +2970,15 @@ import Rule30.BobbinLogicQuotientEdit
 
 -- Clock-free address changes and serial carry control
 import Rule30.GridDelayFiveSerialReturn
+
+-- Reachability of higher slots on the autonomous stream
+import Rule30.PentaTollSwiftWakeReach
+import Rule30.PentaTollSwiftWakeReachAlarm
+import Rule30.PentaTollSwiftWakeReachAll
+import Rule30.PentaTollSwiftWakeReachCycle
+import Rule30.PentaTollSwiftWakeReachReset
+import Rule30.PentaTollSwiftWakeReachSwitch
+import Rule30.PentaTollSwiftWakeProbe
+import Rule30.PentaTollSwiftWakeProbeDeep
+import Rule30.PentaTollSwiftWakeProbeHold
+import Rule30.PentaTollSwiftWakeProbeWitness
