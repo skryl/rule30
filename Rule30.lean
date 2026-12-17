@@ -3154,3 +3154,6 @@ import Rule30.RecurrentBoot
 import Rule30.RecurrentBootCheck
 import Rule30.RecurrentBootRun
 import Rule30.RecurrentDepth
+
+-- A five-rule birth that controls the alarm and a later scheduled head
+import Rule30.BobbinPinResult
