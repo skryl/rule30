@@ -3092,3 +3092,15 @@ import Rule30.LampTwiceResult
 
 -- Successive simultaneous eight-rule tag tapes and causal outputs
 import Rule30.TrackAcreFinal
+
+-- Two literal counter digits drive an asynchronous half adder
+import Rule30.PentaTollSwiftWakeAdder
+import Rule30.PentaTollSwiftWakeAdderAlarm
+import Rule30.PentaTollSwiftWakeAdderBoard
+import Rule30.PentaTollSwiftWakeAdderChange
+import Rule30.PentaTollSwiftWakeAdderEcho
+import Rule30.PentaTollSwiftWakeAdderMark
+import Rule30.PentaTollSwiftWakeAdderPhase
+import Rule30.PentaTollSwiftWakeAdderResult
+import Rule30.PentaTollSwiftWakeAdderTrace
+import Rule30.PentaTollSwiftWakeAdderUse
