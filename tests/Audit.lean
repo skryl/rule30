@@ -125314,3 +125314,80 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.physical
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.unbounded
 }
+
+-- A single generated bit controls an unbounded register, tape transfers and one fixed detector
+audit_batch {
+#print axioms Rule30.HiddenSpark.measured
+#print axioms Rule30.HiddenSpark.encoded
+#print axioms Rule30.HiddenSpark.verdict
+#print axioms Rule30.HiddenSpark.equivalence
+#print axioms Rule30.HiddenSpark.timed
+#print axioms Rule30.HiddenSpark.protectedBit
+#print axioms Rule30.HiddenSpark.decreasing
+#print axioms Rule30.HiddenSpark.location
+#print axioms Rule30.HiddenSpark.digital
+#print axioms Rule30.HiddenSpark.every
+#print axioms Rule30.HiddenSpark.gates
+#print axioms Rule30.HiddenSpark.Digit.visible
+#print axioms Rule30.HiddenSpark.Digit.causal
+#print axioms Rule30.HiddenSpark.distant
+#print axioms Rule30.HiddenSpark.crossing
+#print axioms Rule30.HiddenSpark.before
+#print axioms Rule30.HiddenSpark.first
+#print axioms Rule30.HiddenSpark.sum
+#print axioms Rule30.HiddenSpark.carry
+#print axioms Rule30.HiddenSpark.generated
+#print axioms Rule30.HiddenSpark.only
+#print axioms Rule30.HiddenSpark.invert
+#print axioms Rule30.HiddenSpark.control
+#print axioms Rule30.HiddenSpark.off
+#print axioms Rule30.HiddenSpark.stencil
+#print axioms Rule30.HiddenSpark.untouched
+#print axioms Rule30.HiddenSpark.below
+#print axioms Rule30.HiddenSpark.header
+#print axioms Rule30.HiddenSpark.plain
+#print axioms Rule30.HiddenSpark.right
+#print axioms Rule30.HiddenSpark.reset
+#print axioms Rule30.HiddenSpark.sleep
+#print axioms Rule30.HiddenSpark.quiet
+#print axioms Rule30.HiddenSpark.guards
+#print axioms Rule30.HiddenSpark.approaching
+#print axioms Rule30.HiddenSpark.launch
+#print axioms Rule30.HiddenSpark.travel
+#print axioms Rule30.HiddenSpark.reads
+#print axioms Rule30.HiddenSpark.marker
+#print axioms Rule30.HiddenSpark.arriving
+#print axioms Rule30.HiddenSpark.dormant
+#print axioms Rule30.HiddenSpark.apart
+#print axioms Rule30.HiddenSpark.ground
+#print axioms Rule30.HiddenSpark.digit
+#print axioms Rule30.HiddenSpark.Digit.shift
+#print axioms Rule30.HiddenSpark.Digit.flip
+#print axioms Rule30.HiddenSpark.Digit.double
+#print axioms Rule30.HiddenSpark.Digit.next
+#print axioms Rule30.HiddenSpark.Digit.position
+#print axioms Rule30.HiddenSpark.passes
+#print axioms Rule30.HiddenSpark.earlyWords
+#print axioms Rule30.HiddenSpark.shows
+#print axioms Rule30.HiddenSpark.signed
+#print axioms Rule30.HiddenSpark.dark
+#print axioms Rule30.HiddenSpark.moved
+#print axioms Rule30.HiddenSpark.alarm
+#print axioms Rule30.HiddenSpark.silent
+#print axioms Rule30.HiddenSpark.detects
+#print axioms Rule30.HiddenSpark.motion
+#print axioms Rule30.HiddenSpark.translate
+#print axioms Rule30.HiddenSpark.delayed
+#print axioms Rule30.HiddenSpark.rises
+#print axioms Rule30.HiddenSpark.still
+#print axioms Rule30.HiddenSpark.fires
+}
+audit_batch {
+#print axioms Rule30.HiddenSpark.armed
+#print axioms Rule30.HiddenSpark.activate
+#print axioms Rule30.HiddenSpark.triggered
+#print axioms Rule30.HiddenSpark.compact
+#print axioms Rule30.HiddenSpark.miss
+#print axioms Rule30.HiddenSpark.known
+#print axioms Rule30.HiddenSpark.excludes
+}

@@ -3304,3 +3304,16 @@ import Rule30.PentaTollSwiftWakeFullTransfer
 
 -- A returned five-rule symbol has 151 phases of full Boolean degree
 import Rule30.BobbinParityResult
+
+-- A single generated bit controls an unbounded register, tape transfers and one fixed detector
+import Rule30.HiddenSparkCode
+import Rule30.HiddenSparkDigits
+import Rule30.HiddenSparkFirst
+import Rule30.HiddenSparkGate
+import Rule30.HiddenSparkInput
+import Rule30.HiddenSparkLaunch
+import Rule30.HiddenSparkMemory
+import Rule30.HiddenSparkResult
+import Rule30.HiddenSparkStation
+import Rule30.HiddenSparkSwitch
+import Rule30.HiddenSparkWindow
