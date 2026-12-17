@@ -3015,3 +3015,12 @@ import Rule30.GridDelayFiveTapeStore
 
 -- Affine limits on the five-rule FIFO
 import Rule30.BobbinLogicAffineRate
+
+-- Conditional arithmetic with a periodic exterior and no chosen last stage
+import Rule30.ClockRecurrenceArithmetic
+import Rule30.ClockRecurrenceLimit
+import Rule30.ClockRecurrencePeriod
+import Rule30.ClockRecurrenceRun
+import Rule30.ClockRecurrenceStock
+import Rule30.ClockRecurrenceTail
+import Rule30.ClockRecurrenceTurn

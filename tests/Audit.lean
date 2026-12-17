@@ -122034,3 +122034,54 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.rate
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Affine.noSingle
 }
+
+-- Conditional arithmetic with a periodic exterior and no chosen last stage
+audit_batch {
+#print axioms Rule30.ClockRecurrence.total
+#print axioms Rule30.ClockRecurrence.correct
+#print axioms Rule30.ClockRecurrence.physical
+#print axioms Rule30.ClockRecurrence.Sensitive.flip
+#print axioms Rule30.ClockRecurrence.two_paths
+#print axioms Rule30.ClockRecurrence.toggles
+#print axioms Rule30.ClockRecurrence.valid
+#print axioms Rule30.ClockRecurrence.live
+#print axioms Rule30.ClockRecurrence.cyclic
+#print axioms Rule30.ClockRecurrence.units
+#print axioms Rule30.ClockRecurrence.value_add
+#print axioms Rule30.ClockRecurrence.Repeat.tail
+#print axioms Rule30.ClockRecurrence.Repeat.lap
+#print axioms Rule30.ClockRecurrence.third
+#print axioms Rule30.ClockRecurrence.Repeat.flag
+#print axioms Rule30.ClockRecurrence.Repeat.interface
+#print axioms Rule30.ClockRecurrence.Repeat.stock
+#print axioms Rule30.ClockRecurrence.distance_add
+#print axioms Rule30.ClockRecurrence.below
+#print axioms Rule30.ClockRecurrence.Repeat.returned
+#print axioms Rule30.ClockRecurrence.window
+#print axioms Rule30.ClockRecurrence.Repeat.west
+#print axioms Rule30.ClockRecurrence.east
+#print axioms Rule30.ClockRecurrence.moved
+#print axioms Rule30.ClockRecurrence.Loaded.run
+#print axioms Rule30.ClockRecurrence.sample
+#print axioms Rule30.ClockRecurrence.changed
+#print axioms Rule30.ClockRecurrence.length_le
+#print axioms Rule30.ClockRecurrence.extends_to
+#print axioms Rule30.ClockRecurrence.stable
+#print axioms Rule30.ClockRecurrence.more
+#print axioms Rule30.ClockRecurrence.cold
+#print axioms Rule30.ClockRecurrence.Same.pulled
+#print axioms Rule30.ClockRecurrence.Same.pasted
+#print axioms Rule30.ClockRecurrence.Same.rewind
+#print axioms Rule30.ClockRecurrence.Same.prepare
+#print axioms Rule30.ClockRecurrence.Same.plant
+#print axioms Rule30.ClockRecurrence.pos
+#print axioms Rule30.ClockRecurrence.pin
+#print axioms Rule30.ClockRecurrence.upper
+#print axioms Rule30.ClockRecurrence.Same.place
+#print axioms Rule30.ClockRecurrence.init
+#print axioms Rule30.ClockRecurrence.literal
+#print axioms Rule30.ClockRecurrence.Loaded.edit
+#print axioms Rule30.ClockRecurrence.Loaded.enter
+#print axioms Rule30.ClockRecurrence.Loaded.advance
+#print axioms Rule30.ClockRecurrence.turn_add
+}

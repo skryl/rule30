@@ -94,6 +94,18 @@ class Layout:
         return self.data | ((8+bit) << self.tokens[0][1])
 
 
+def extend(exe, line, date, tape, width):
+    """Install one arithmetic stage above an arbitrary prepared suffix."""
+    word, length, phase = pulse(line, 0)
+    stored = (phase+date) % 68 >= 34
+    clock = RECEIVER[(phase + 34*(1-stored)) % 68]
+    tape = inverse(exe, tape, width, checker(1), 7) | (21 << width)
+    tape = inverse(exe, tape, width+6, checker(phase), date+306)
+    tape |= (word << 392 | clock) << (width+6)
+    width += 398 + length + 957
+    return tape, width
+
+
 def prepare(exe, stages, after=0):
     """Build one common placement for either bit and all branch choices."""
     if after < 0:
@@ -107,13 +119,7 @@ def prepare(exe, stages, after=0):
     at = n
     tokens = [(n, width+after+7)]
     for line, date in reversed(plan):
-        word, length, phase = pulse(line, 0)
-        stored = (phase+date) % 68 >= 34
-        clock = RECEIVER[(phase + 34*(1-stored)) % 68]
-        tape = inverse(exe, tape, width, checker(1), 7) | (21 << width)
-        tape = inverse(exe, tape, width+6, checker(phase), date+306)
-        tape |= (word << 392 | clock) << (width+6)
-        width += 398 + length + 957
+        tape, width = extend(exe, line, date, tape, width)
         at -= date+313
         tokens.append((at, width+after+7))
     size = 7+after
@@ -123,12 +129,20 @@ def prepare(exe, stages, after=0):
 
 
 def replay(exe, layout, bit, edit=None):
-    if edit is not None and edit not in range(len(layout.tokens)):
+    return packed(exe, layout.row(bit), layout.through, layout.tokens, edit, alarm=True)
+
+
+def packed(exe, x, through, tokens, edit=None, alarm=False):
+    """Replay a packed row and sample four cells at each requested ray."""
+    if not tokens or min(k for _,k in tokens)<0 or max(t for t,_ in tokens)>through:
+        raise ValueError("invalid probes")
+    if edit is not None and edit not in range(len(tokens)):
         raise ValueError("no such token")
-    x = layout.row(bit)
-    count = (x.bit_length()+63)//64
-    requests = [(t, k, int(i == edit)) for i, (t, k) in enumerate(layout.tokens)]
-    header = f"R {count} {layout.through} {len(requests)}\n"
+    size = max(x.bit_length(), max(k for _, k in tokens)+4)
+    count = (size+63)//64
+    requests = [(t, k, int(i == edit)) for i, (t, k) in enumerate(tokens)]
+    mode = "R" if alarm else "S"
+    header = f"{mode} {count} {through} {len(requests)}\n"
     header += "".join(f"{t} {k} {z}\n" for t, k, z in requests)
     data = header.encode() + x.to_bytes(count*8, "little")
     report = run([exe], check=True, capture_output=True, input=data).stdout.decode().splitlines()

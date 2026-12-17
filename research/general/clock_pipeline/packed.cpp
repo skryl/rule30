@@ -44,7 +44,8 @@ int main() {
         std::cout.write(reinterpret_cast<const char*>(row.data()), n);
         return 0;
     }
-    if (mode != 'R' || !n) return 5;
+    const bool alarm = mode == 'R';
+    if ((!alarm && mode != 'S') || !n) return 5;
     struct Probe { std::size_t t, index, edit; };
     std::vector<Probe> sample(requests);
     for (auto& p : sample)
@@ -62,7 +63,7 @@ int main() {
         if (d > 56) a |= row[k/64+1] << (64-d);
         return a & 255;
     };
-    if (ticks >= n*64) return 9;
+    if (alarm && ticks >= n*64) return 9;
     std::size_t probe = 0;
     for (std::size_t t = 0; t <= ticks; ++t) {
         while (probe < requests && sample[probe].t == t) {
@@ -71,10 +72,10 @@ int main() {
             std::cout << 'B' << ' ' << (window(p.index) & 15) << '\n';
         }
         // Bit zero is initially at site -ticks-7. The detector is fixed.
-        if (window(ticks-t) == 0x2a) std::cout << 'H' << ' ' << t << '\n';
+        if (alarm && window(ticks-t) == 0x2a) std::cout << 'H' << ' ' << t << '\n';
         // Once all probes have been read, discard cells which cannot
         // reach the fixed window before the end of this replay.
-        const auto end = probe < requests ? n : std::min(n, (2*(ticks-t)+7)/64+1);
+        const auto end = !alarm || probe < requests ? n : std::min(n, (2*(ticks-t)+7)/64+1);
         advance(row.data(), end);
     }
     return probe == requests ? 0 : 10;
