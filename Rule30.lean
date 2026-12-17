@@ -3145,3 +3145,6 @@ import Rule30.RecurrentRangeSwitch
 
 -- Three consecutive launches beyond the occupied edge and a return to fixed sites
 import Rule30.LampHopResult
+
+-- A state lower bound on stationary keep and overwrite decisions
+import Rule30.GridProductPipeline
