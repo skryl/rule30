@@ -123945,3 +123945,44 @@ audit_batch {
 #print axioms Rule30.Recurrent.Station.apart
 #print axioms Rule30.Recurrent.Station.unique
 }
+
+-- A cutoff on dyadic-clock payloads behind an autonomous western receiver
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.small
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.slips
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.barrier
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.change
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.near
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.outside
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.locked
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.closed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.unaffected
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.clear
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.muted
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.eventually
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.spare
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.fits
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.taps
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.allRanks
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Board.anyProgram
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.fast
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.short
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.payload
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.allOutside
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.allSilent
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.allAtOnce
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.endTap
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Shield.high
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Shield.stays
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Shield.arbitrary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Shield.forever
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.Shield.edit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.perpetual
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.same
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.after
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.last
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.follows
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.distinction
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.all
+}

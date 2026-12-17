@@ -3188,3 +3188,6 @@ import Rule30.RecurrentStation
 import Rule30.RecurrentStationBits
 import Rule30.RecurrentStationControl
 import Rule30.RecurrentStationPair
+
+-- A cutoff on dyadic-clock payloads behind an autonomous western receiver
+import Rule30.BobbinReachResult
