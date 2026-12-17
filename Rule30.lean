@@ -2938,3 +2938,6 @@ import Rule30.PentaTollSwiftWakeStreamPair
 import Rule30.PentaTollSwiftWakeStreamReturn
 import Rule30.PentaTollSwiftWakeStreamSlow
 import Rule30.PentaTollSwiftWakeStreamSource
+
+-- Interaction between two variable append operations
+import Rule30.TrackCrossedFlow

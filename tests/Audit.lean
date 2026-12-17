@@ -121130,3 +121130,55 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Batch.Source.group
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Batch.generated
 }
+
+-- Interaction between two variable append operations
+audit_batch {
+#print axioms Rule30.TrackCrossed.reset_id
+#print axioms Rule30.TrackCrossed.feedback
+#print axioms Rule30.TrackCrossed.selection
+#print axioms Rule30.TrackCrossed.first_controls_second
+#print axioms Rule30.TrackCrossed.either
+#print axioms Rule30.TrackCrossed.generated
+#print axioms Rule30.TrackCrossed.joint
+#print axioms Rule30.TrackCrossed.base
+#print axioms Rule30.TrackCrossed.bounded
+#print axioms Rule30.TrackCrossed.insertion
+#print axioms Rule30.TrackCrossed.lead_unchanged
+#print axioms Rule30.TrackCrossed.fixed
+#print axioms Rule30.TrackCrossed.shift
+#print axioms Rule30.TrackCrossed.other
+#print axioms Rule30.TrackCrossed.input
+#print axioms Rule30.TrackCrossed.layout
+#print axioms Rule30.TrackCrossed.move
+#print axioms Rule30.TrackCrossed.corrected
+#print axioms Rule30.TrackCrossed.evolutions
+#print axioms Rule30.TrackCrossed.earlier
+#print axioms Rule30.TrackCrossed.later
+#print axioms Rule30.TrackCrossed.arriving
+#print axioms Rule30.TrackCrossed.contacts
+#print axioms Rule30.TrackCrossed.intact
+#print axioms Rule30.TrackCrossed.unedited
+#print axioms Rule30.TrackCrossed.unmoved
+#print axioms Rule30.TrackCrossed.visits
+#print axioms Rule30.TrackCrossed.main
+#print axioms Rule30.TrackCrossed.identical
+#print axioms Rule30.TrackCrossed.same
+#print axioms Rule30.TrackCrossed.early
+#print axioms Rule30.TrackCrossed.begins
+#print axioms Rule30.TrackCrossed.follows
+#print axioms Rule30.TrackCrossed.six
+#print axioms Rule30.TrackCrossed.extends_thin
+#print axioms Rule30.TrackCrossed.longer
+#print axioms Rule30.TrackCrossed.exact_words
+#print axioms Rule30.TrackCrossed.pad_eq
+#print axioms Rule30.TrackCrossed.sameY
+#print axioms Rule30.TrackCrossed.sameX
+#print axioms Rule30.TrackCrossed.assemblies
+#print axioms Rule30.TrackCrossed.ordinary_words
+#print axioms Rule30.TrackCrossed.internal
+#print axioms Rule30.TrackCrossed.choices
+#print axioms Rule30.TrackCrossed.fresh
+#print axioms Rule30.TrackCrossed.late
+#print axioms Rule30.TrackCrossed.translate
+#print axioms Rule30.TrackCrossed.joint_read
+}
