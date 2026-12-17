@@ -2787,3 +2787,6 @@ import Rule30.TrackCanvasResult
 import Rule30.BobbinLogicSimulation
 import Rule30.BobbinLogicSharp
 import Rule30.BobbinLogicGlobal
+
+-- Compulsory reports from the growing NAND register
+import Rule30.LampNandResult

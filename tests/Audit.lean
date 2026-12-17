@@ -119187,3 +119187,62 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.cmGlobal
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Block.Stream.loopGlobal
 }
+
+-- Compulsory reports from the growing NAND register
+audit_batch {
+#print axioms Rule30.Quick.LampNand.read
+#print axioms Rule30.Quick.LampNand.interior
+#print axioms Rule30.Quick.LampNand.initial
+#print axioms Rule30.Quick.LampNand.descent
+#print axioms Rule30.Quick.LampNand.relay
+#print axioms Rule30.Quick.LampNand.flip_row
+#print axioms Rule30.Quick.LampNand.alternative
+#print axioms Rule30.Quick.LampNand.decisive
+#print axioms Rule30.Quick.LampNand.High.check0
+#print axioms Rule30.Quick.LampNand.High.check1
+#print axioms Rule30.Quick.LampNand.High.check2
+#print axioms Rule30.Quick.LampNand.High.check3
+#print axioms Rule30.Quick.LampNand.High.check4
+#print axioms Rule30.Quick.LampNand.High.check5
+#print axioms Rule30.Quick.LampNand.High.check6
+#print axioms Rule30.Quick.LampNand.High.check7
+#print axioms Rule30.Quick.LampNand.High.checkStart
+#print axioms Rule30.Quick.LampNand.High.safe1
+#print axioms Rule30.Quick.LampNand.High.safe2
+#print axioms Rule30.Quick.LampNand.High.safe3
+#print axioms Rule30.Quick.LampNand.High.safe4
+#print axioms Rule30.Quick.LampNand.High.safe5
+#print axioms Rule30.Quick.LampNand.High.safe6
+#print axioms Rule30.Quick.LampNand.budget_spec
+#print axioms Rule30.Quick.LampNand.spend
+#print axioms Rule30.Quick.LampNand.quiet
+#print axioms Rule30.Quick.LampNand.first
+#print axioms Rule30.Quick.LampNand.recurring
+#print axioms Rule30.Quick.LampNand.Low.check0
+#print axioms Rule30.Quick.LampNand.Low.check1
+#print axioms Rule30.Quick.LampNand.Low.check2
+#print axioms Rule30.Quick.LampNand.Low.check3
+#print axioms Rule30.Quick.LampNand.Low.check4
+#print axioms Rule30.Quick.LampNand.Low.check5
+#print axioms Rule30.Quick.LampNand.Low.check6
+#print axioms Rule30.Quick.LampNand.Low.check7
+#print axioms Rule30.Quick.LampNand.Low.checkStart
+#print axioms Rule30.Quick.LampNand.Low.safe1
+#print axioms Rule30.Quick.LampNand.Low.safe2
+#print axioms Rule30.Quick.LampNand.Low.safe3
+#print axioms Rule30.Quick.LampNand.Low.safe4
+#print axioms Rule30.Quick.LampNand.Low.safe5
+#print axioms Rule30.Quick.LampNand.Low.safe6
+#print axioms Rule30.Quick.LampNand.recurringRelay
+#print axioms Rule30.Quick.LampNand.changed
+#print axioms Rule30.Quick.LampNand.window
+#print axioms Rule30.Quick.LampNand.neverSilent
+#print axioms Rule30.Quick.LampNand.growing
+#print axioms Rule30.Quick.LampNand.allTails
+#print axioms Rule30.Quick.LampNand.obstruction
+#print axioms Rule30.Quick.LampNand.lit_iff
+#print axioms Rule30.Quick.LampNand.excludes
+#print axioms Rule30.Quick.LampNand.zero_iff
+#print axioms Rule30.Quick.LampNand.one_iff
+#print axioms Rule30.Quick.LampNand.reports
+}
