@@ -3289,3 +3289,15 @@ import Rule30.PentaTollSwiftWakeSplitTable
 
 -- An infinite sequence of causally linked changes passes through every low return
 import Rule30.LampSpineResult
+
+-- A literal full adder with moving reports and separate control interventions
+import Rule30.PentaTollSwiftWakeFull
+import Rule30.PentaTollSwiftWakeFullAlarm
+import Rule30.PentaTollSwiftWakeFullControl
+import Rule30.PentaTollSwiftWakeFullInput
+import Rule30.PentaTollSwiftWakeFullPhysical
+import Rule30.PentaTollSwiftWakeFullReset
+import Rule30.PentaTollSwiftWakeFullResult
+import Rule30.PentaTollSwiftWakeFullSpread
+import Rule30.PentaTollSwiftWakeFullSteady
+import Rule30.PentaTollSwiftWakeFullTransfer
