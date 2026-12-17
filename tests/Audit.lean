@@ -122388,3 +122388,57 @@ audit_batch {
 #print axioms Rule30.TraceShift.Edge.effect
 #print axioms Rule30.TraceShift.Edge.unique
 }
+
+-- A single control site for every late three-site alarm
+audit_batch {
+#print axioms Rule30.Quick.LampFifth.change_iff
+#print axioms Rule30.Quick.LampFifth.cause
+#print axioms Rule30.Quick.LampFifth.predicts
+#print axioms Rule30.Quick.LampFifth.reads
+#print axioms Rule30.Quick.LampFifth.Predicts.sound
+#print axioms Rule30.Quick.LampFifth.required
+#print axioms Rule30.Quick.LampFifth.minimum
+#print axioms Rule30.Quick.LampFifth.High.row
+#print axioms Rule30.Quick.LampFifth.altered
+#print axioms Rule30.Quick.LampFifth.advance
+#print axioms Rule30.Quick.LampFifth.atSeven
+#print axioms Rule30.Quick.LampFifth.pass
+#print axioms Rule30.Quick.LampFifth.first_iff
+#print axioms Rule30.Quick.LampFifth.success_iff
+#print axioms Rule30.Quick.LampFifth.late_iff
+#print axioms Rule30.Quick.LampFifth.works_iff
+#print axioms Rule30.Quick.LampFifth.dates
+#print axioms Rule30.Quick.LampFifth.future
+#print axioms Rule30.Quick.LampFifth.physical
+#print axioms Rule30.Quick.LampFifth.Batch.select_bit
+#print axioms Rule30.Quick.LampFifth.Batch.final
+#print axioms Rule30.Quick.LampFifth.Batch.enabled
+#print axioms Rule30.Quick.LampFifth.Batch.recovered
+#print axioms Rule30.Quick.LampFifth.Batch.fit
+#print axioms Rule30.Quick.LampFifth.Batch.same_bit
+#print axioms Rule30.Quick.LampFifth.Batch.hit_bit
+#print axioms Rule30.Quick.LampFifth.Batch.ok_bit
+#print axioms Rule30.Quick.LampFifth.Batch.on_bit
+#print axioms Rule30.Quick.LampFifth.Batch.off_bit
+#print axioms Rule30.Quick.LampFifth.every
+#print axioms Rule30.Quick.LampFifth.correct
+#print axioms Rule30.Quick.LampFifth.unique
+#print axioms Rule30.Quick.LampFifth.noFourth
+#print axioms Rule30.Quick.LampFifth.reports
+#print axioms Rule30.Quick.LampFifth.window
+#print axioms Rule30.Quick.LampFifth.growing
+#print axioms Rule30.Quick.LampFifth.firstRequired
+#print axioms Rule30.Quick.LampFifth.response
+#print axioms Rule30.Quick.LampFifth.selected
+#print axioms Rule30.Quick.LampFifth.choices
+#print axioms Rule30.Quick.LampFifth.range
+#print axioms Rule30.Quick.LampFifth.chosen
+#print axioms Rule30.Quick.LampFifth.Together.gate
+#print axioms Rule30.Quick.LampFifth.Together.clock
+#print axioms Rule30.Quick.LampFifth.Together.writes
+#print axioms Rule30.Quick.LampFifth.west
+#print axioms Rule30.Quick.LampFifth.clockBefore
+#print axioms Rule30.Quick.LampFifth.gateBefore
+#print axioms Rule30.Quick.LampFifth.afterRow
+#print axioms Rule30.Quick.LampFifth.realRow
+}

@@ -3058,3 +3058,6 @@ import Rule30.TraceShiftReturn
 import Rule30.TraceShiftTails
 import Rule30.TraceShiftTransfer
 import Rule30.TraceShiftWords
+
+-- A single control site for every late three-site alarm
+import Rule30.LampFifthResult
