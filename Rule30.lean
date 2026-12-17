@@ -3209,3 +3209,6 @@ import Rule30.PentaTollSwiftWakePulseResponse
 import Rule30.PentaTollSwiftWakePulseResult
 import Rule30.PentaTollSwiftWakePulseRun
 import Rule30.PentaTollSwiftWakePulseTable
+
+-- Repeated two-write tests with a growing record of earlier decisions
+import Rule30.LampCrossSnapshot
