@@ -3117,3 +3117,6 @@ import Rule30.HiddenBeaconTable
 import Rule30.HiddenBeaconTiming
 import Rule30.HiddenBeaconWait
 import Rule30.HiddenBeaconWord
+
+-- Commands that can enable or prevent a low alarm
+import Rule30.LampMissResult

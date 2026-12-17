@@ -123085,3 +123085,50 @@ audit_batch {
 #print axioms Rule30.HiddenBeacon.pass
 #print axioms Rule30.HiddenBeacon.receive
 }
+
+-- Commands that can enable or prevent a low alarm
+audit_batch {
+#print axioms Rule30.Quick.LampMiss.change_same
+#print axioms Rule30.Quick.LampMiss.same
+#print axioms Rule30.Quick.LampMiss.rising
+#print axioms Rule30.Quick.LampMiss.initial
+#print axioms Rule30.Quick.LampMiss.budget_spec
+#print axioms Rule30.Quick.LampMiss.spend
+#print axioms Rule30.Quick.LampMiss.quiet
+#print axioms Rule30.Quick.LampMiss.first
+#print axioms Rule30.Quick.LampMiss.recurring
+#print axioms Rule30.Quick.LampMiss.check0
+#print axioms Rule30.Quick.LampMiss.check1
+#print axioms Rule30.Quick.LampMiss.check2
+#print axioms Rule30.Quick.LampMiss.check3
+#print axioms Rule30.Quick.LampMiss.check4
+#print axioms Rule30.Quick.LampMiss.check5
+#print axioms Rule30.Quick.LampMiss.check6
+#print axioms Rule30.Quick.LampMiss.check7
+#print axioms Rule30.Quick.LampMiss.checkStart
+#print axioms Rule30.Quick.LampMiss.safe1
+#print axioms Rule30.Quick.LampMiss.safe2
+#print axioms Rule30.Quick.LampMiss.safe3
+#print axioms Rule30.Quick.LampMiss.safe4
+#print axioms Rule30.Quick.LampMiss.safe5
+#print axioms Rule30.Quick.LampMiss.safe6
+#print axioms Rule30.Quick.LampMiss.again
+#print axioms Rule30.Quick.LampMiss.edge
+#print axioms Rule30.Quick.LampMiss.window
+#print axioms Rule30.Quick.LampMiss.accepts
+#print axioms Rule30.Quick.LampMiss.output
+#print axioms Rule30.Quick.LampMiss.allHits
+#print axioms Rule30.Quick.LampMiss.returns
+#print axioms Rule30.Quick.LampMiss.depends
+#print axioms Rule30.Quick.LampMiss.localTest
+#print axioms Rule30.Quick.LampMiss.independent
+#print axioms Rule30.Quick.LampMiss.phase
+#print axioms Rule30.Quick.LampMiss.rejoin
+#print axioms Rule30.Quick.LampMiss.check
+#print axioms Rule30.Quick.LampMiss.test
+#print axioms Rule30.Quick.LampMiss.Write.test
+#print axioms Rule30.Quick.LampMiss.sound
+#print axioms Rule30.Quick.LampMiss.picks
+#print axioms Rule30.Quick.LampMiss.picked
+#print axioms Rule30.Quick.LampMiss.selected
+}
