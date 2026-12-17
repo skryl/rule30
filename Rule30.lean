@@ -3274,3 +3274,6 @@ import Rule30.GridLogicCascade
 
 -- Five literal inputs produce a repeated NAND and a stationary decision
 import Rule30.BobbinContactResult
+
+-- A single five-rule source emits a long synchronized clock and selects five distinct continuations
+import Rule30.BobbinLogicPendulumResult
