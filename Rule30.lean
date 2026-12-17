@@ -3131,3 +3131,6 @@ import Rule30.PentaTollSwiftWakeCountZero
 
 -- Newborn five-rule heads, delayed causal transport and the role of the observation schedule
 import Rule30.BobbinSeamResult
+
+-- Five-rule amplification and takeover for an unknown bounded prefix
+import Rule30.BobbinLogicEnergyResult

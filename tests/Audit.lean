@@ -123316,3 +123316,49 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Seam.both
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Seam.contact
 }
+
+-- Five-rule amplification and takeover for an unknown bounded prefix
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.mass.length
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.mass.bound
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.balance
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.fair
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.drop
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.cone
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.grow
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.growLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.shrink
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.erase
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.frontErase
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.reset
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.joint
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.needle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.extend
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.takeover
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.adjustAll
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.lock
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.uniform
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.archive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.payload
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.count.massEq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.rise
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.block
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.budget
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.density
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.beforeDrop
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.rotate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.ladder
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.reduce
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.normalize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.exactGrow
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.split
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.period
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.finiteOrder
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.emit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.frame
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.copies
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.install
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.size
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.Framed.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.amplify
+}
