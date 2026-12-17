@@ -3191,3 +3191,6 @@ import Rule30.RecurrentStationPair
 
 -- A cutoff on dyadic-clock payloads behind an autonomous western receiver
 import Rule30.BobbinReachResult
+
+-- Linear communication cost for a fixed-time observation of interleaved records
+import Rule30.GridMemorySchedule

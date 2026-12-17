@@ -123986,3 +123986,44 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.distinction
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reach.all
 }
+
+-- Linear communication cost for a fixed-time observation of interleaved records
+audit_batch {
+#print axioms Rule30.Grid.Interleaved.step_difference
+#print axioms Rule30.Grid.Interleaved.next
+#print axioms Rule30.Grid.Interleaved.initial
+#print axioms Rule30.Grid.Interleaved.initial_difference
+#print axioms Rule30.Grid.Interleaved.response
+#print axioms Rule30.Grid.Interleaved.invert
+#print axioms Rule30.Grid.Interleaved.either
+#print axioms Rule30.Grid.Interleaved.difference
+#print axioms Rule30.Grid.Interleaved.packed_first
+#print axioms Rule30.Grid.Interleaved.terminal
+#print axioms Rule30.Grid.Interleaved.choose
+#print axioms Rule30.Grid.Interleaved.actual
+#print axioms Rule30.Grid.Interleaved.branch_at
+#print axioms Rule30.Grid.Interleaved.probe
+#print axioms Rule30.Grid.Interleaved.gate
+#print axioms Rule30.Grid.Interleaved.decision
+#print axioms Rule30.Grid.Interleaved.odd
+#print axioms Rule30.Grid.Interleaved.even
+#print axioms Rule30.Grid.Interleaved.first
+#print axioms Rule30.Grid.Interleaved.toggle
+#print axioms Rule30.Grid.Interleaved.congr
+#print axioms Rule30.Grid.Interleaved.separates
+#print axioms Rule30.Grid.Interleaved.ones
+#print axioms Rule30.Grid.Interleaved.at_site
+#print axioms Rule30.Grid.Interleaved.contrast
+#print axioms Rule30.Grid.Interleaved.one_cell
+#print axioms Rule30.Grid.Interleaved.earliest
+#print axioms Rule30.Grid.Interleaved.identify
+#print axioms Rule30.Grid.Interleaved.next_size
+#print axioms Rule30.Grid.Interleaved.shape
+#print axioms Rule30.Grid.Interleaved.times
+#print axioms Rule30.Grid.Interleaved.program
+#print axioms Rule30.Grid.Interleaved.earlier_capacity
+#print axioms Rule30.Grid.Interleaved.later_capacity
+#print axioms Rule30.Grid.Interleaved.count
+#print axioms Rule30.Grid.Interleaved.read_capacity
+#print axioms Rule30.Grid.Interleaved.use_capacity
+}
