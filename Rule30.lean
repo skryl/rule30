@@ -3271,3 +3271,6 @@ import Rule30.TrackGraftFinal
 
 -- Every four-input Boolean function feeds two further operations at the same site
 import Rule30.GridLogicCascade
+
+-- Five literal inputs produce a repeated NAND and a stationary decision
+import Rule30.BobbinContactResult
