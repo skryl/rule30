@@ -2947,3 +2947,20 @@ import Rule30.LampRelayResult
 
 -- Local command reuse and the boundary of its influence
 import Rule30.BobbinLoopResult
+
+-- Fixed threshold alarm, literal data and one-cell advance
+import Rule30.ClockLimitClose
+import Rule30.ClockLimitCount
+import Rule30.ClockLimitCrossing
+import Rule30.ClockLimitDelay
+import Rule30.ClockLimitEffect
+import Rule30.ClockLimitLetters
+import Rule30.ClockLimitPrefix
+import Rule30.ClockLimitRegister
+import Rule30.ClockLimitResult
+import Rule30.ClockLimitRoute
+import Rule30.ClockLimitScore
+import Rule30.ClockLimitStates
+import Rule30.ClockLimitStation
+import Rule30.ClockLimitTrigger
+import Rule30.ClockLimitWord
