@@ -123396,3 +123396,38 @@ audit_batch {
 #print axioms Rule30.Recurrent.Range.enable
 #print axioms Rule30.Recurrent.Range.changeMode
 }
+
+-- Three consecutive launches beyond the occupied edge and a return to fixed sites
+audit_batch {
+#print axioms Rule30.Quick.LampHop.one
+#print axioms Rule30.Quick.LampHop.two
+#print axioms Rule30.Quick.LampHop.realThird
+#print axioms Rule30.Quick.LampHop.three
+#print axioms Rule30.Quick.LampHop.Front.advance
+#print axioms Rule30.Quick.LampHop.front
+#print axioms Rule30.Quick.LampHop.growth
+#print axioms Rule30.Quick.LampHop.Trip.Feedback.answer
+#print axioms Rule30.Quick.LampHop.Trip.fresh
+#print axioms Rule30.Quick.LampHop.round
+#print axioms Rule30.Quick.LampHop.readyGo
+#print axioms Rule30.Quick.LampHop.travel
+#print axioms Rule30.Quick.LampHop.Trip.launch
+#print axioms Rule30.Quick.LampHop.Trip.arrival
+#print axioms Rule30.Quick.LampHop.Trip.feedback
+#print axioms Rule30.Quick.LampHop.Trip.Feedback.control
+#print axioms Rule30.Quick.LampHop.chunks_eq
+#print axioms Rule30.Quick.LampHop.go_eq
+#print axioms Rule30.Quick.LampHop.alpha
+#print axioms Rule30.Quick.LampHop.beta
+#print axioms Rule30.Quick.LampHop.gamma
+#print axioms Rule30.Quick.LampHop.chain
+#print axioms Rule30.Quick.LampHop.timeline
+#print axioms Rule30.Quick.LampHop.last
+#print axioms Rule30.Quick.LampHop.keep
+#print axioms Rule30.Quick.LampHop.different
+#print axioms Rule30.Quick.LampHop.atBit
+#print axioms Rule30.Quick.LampHop.global
+#print axioms Rule30.Quick.LampHop.write
+#print axioms Rule30.Quick.LampHop.start
+#print axioms Rule30.Quick.LampHop.command
+}

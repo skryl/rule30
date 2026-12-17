@@ -3142,3 +3142,6 @@ import Rule30.RecurrentRangeCycle
 import Rule30.RecurrentRangeData
 import Rule30.RecurrentRangeStart
 import Rule30.RecurrentRangeSwitch
+
+-- Three consecutive launches beyond the occupied edge and a return to fixed sites
+import Rule30.LampHopResult
