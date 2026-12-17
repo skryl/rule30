@@ -77,10 +77,10 @@ export function photograph(which,input,delta=0){
 export function markup(){
   return `<section class="card cr-demo" id="current-row" aria-labelledby="cr-title">
     <div class="cr-head">
-      <div><span class="eyebrow">Halt detection · 8 rules</span><h2 id="cr-title">Read the current row</h2></div>
-      <a class="source" href="./rule30-proof.pdf">Read the proof →</a>
+      <div><span class="eyebrow">External reader · 8 rules</span><h2 id="cr-title">Read the current row</h2></div>
+      <a class="source" href="#proof?route=tags">Reader limitations →</a>
     </div>
-    <p>The reader gets the width of the newest row and checks one block near its right end. Change the input to see the same test on a different computation.</p>
+    <p>An external reader uses the width of the row to propose a history and verify the queue operations. It then checks one block of cells against that candidate. Change the input to see the same test on a different computation.</p>
     <div class="cr-controls">
       <label>Sample test<select id="cr-test">${presets.map((v,i)=>`<option value="${i}">${v.label}</option>`).join("")}</select></label>
       <div><span>Initial queue</span><div class="bb-options" role="group" aria-label="Initial queue">${[0,1].map(i=>`<button type="button" data-cr-input="${i}">${i}</button>`).join("")}</div></div>
@@ -95,7 +95,7 @@ export function markup(){
     </div>
     <details><summary>How can this show a row that wide?</summary>
       <p id="cr-width"></p><p id="cr-method"></p>
-      <p>These small tables illustrate the test used in the proof. The browser computes the physical cells from the initial header. It uses the proved period of the displayed part of the row to skip whole cycles. The queue trace is a separate reference. A single failed test never proves that a program runs forever.</p>
+      <p>These examples illustrate the work done by the reader. The browser computes the physical cells from the initial header. It uses the proved period of the displayed part of the row to skip whole cycles. The queue trace is a separate reference. A single failed test never proves that a program runs forever.</p>
       <div class="bb-links"><a class="source" href="#proof?route=tags">Why it works →</a>
       <a class="source" href="https://github.com/skryl/rule30/blob/849dfdbb7bb7736463ba246d81a07ccc539c511d/Rule30/TrackPairReadSnapshotTheorem.lean#L43">Lean proof of the interval →</a></div>
     </details>

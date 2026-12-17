@@ -1,22 +1,21 @@
 \pdfbookmark[0]{Programming Rule 30}{overview}
-\kicker{UNIVERSALITY AND PROGRAMMABLE CIRCUITS}
+\kicker{PROGRAMMABLE CIRCUITS AND OPEN QUESTIONS}
 {\fontsize{32}{37}\selectfont\bfseries\color{navy}Programming Rule 30\par}
 \vspace{1mm}
 {\large Aleksey Skryl\enspace+\enspace Astra 6.3\par}
-\aside{\textbf{We prove universality for a specified halt test.} A finite row encodes a program and its input. Rule 30 runs alone. A fixed external test uses the width of the latest row and one block of cells to recognize exactly the halting inputs. \href{\site rule30-proof.pdf}{Read the six-page proof.}}
+\aside{\textbf{Can Rule 30 run a universal machine?} This remains open. An external reader can check a proposed computation using the width of a row and a short block of cells. The reader performs essential work in this construction.}
 
 \begin{center}\input{cover.tex}\end{center}
 {\small\color{graytext}The 56-instruction program that prints \code{RULE 30}, ticks 116--151. Time runs down. Purple marks the command and green follows the data. Every square is a cell from the same run.\par}
-\sectiontitle{The universality theorem}
+\sectiontitle{What a reader can check}
 Start with \readat{goal}{the observation model}. Then see how \readat{proofmodel}{eight cyclic tag rules} encode every two-counter program. A moving reader can reconstruct \readat{proofstep}{each successive queue}. For halting alone, a \readat{proofschedule}{different test} can begin arbitrarily late and needs no previous row.
 
-The test uses the width to check a possible history. It has no access to the original program. The result is \readat{proofsound}{complete for the recursively enumerable sets}. A fixed local alarm for every input remains open. See \readat{proofsignals}{why short words fail}.
+The test uses the width to check a possible history. It has no access to the original program. Eventual acceptance by this external test is \readat{proofsound}{complete for the recursively enumerable sets}. A fixed local alarm for every input remains open. See \readat{proofsignals}{why short words fail}.
 
 \sectiontitle{Experiments to run}
 For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. Compare a \readat{duoclock}{physical halt signal} with the \href{\site\#simulator?computer=eight\&study=current-row}{width test}.
 
 \evidence{\href{\site}{Interactive lab}\quad
-\href{\site rule30-proof.pdf}{Short proof}\quad
 \href{\site\#proof}{Universality}\quad
 \href{\repo/tree/\rev}{Lean sources}}
 
@@ -51,7 +50,7 @@ In fact a halting run passes after every prescribed cutoff. A divergent one neve
 
 \aside{\textbf{Reading a trace and recognizing a halt are different tasks.} The trace reader follows command boundaries and compares cells across ticks. The halt test uses one row, independently of any earlier attempt.}
 
-\evidence{\source{TrackPairReadSnapshotTheorem}{Halting equivalence}\quad\source{TrackPairReadSnapshotOrbit}{Both readings}\quad\href{\site rule30-proof.pdf}{Short proof}}
+\evidence{\source{TrackPairReadSnapshotTheorem}{Halting equivalence}\quad\source{TrackPairReadSnapshotOrbit}{Both readings}}
 
 \chapter{guide}{CONTENTS \quad / \quad 1 OF 2}{Programs, signals and memory}
 Select a chapter to open it. The \readat{guide2}{next page} covers growing words, the limits of control and the routes to universality.

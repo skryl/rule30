@@ -5,41 +5,21 @@
 **[Structures](https://rule30.computer/#structures)** ·
 **[Rule 110 simulations](https://rule30.computer/#circuits?category=simulation)** ·
 **[Universality](https://rule30.computer/#proof)** ·
-**[Short proof](https://rule30.computer/rule30-proof.pdf)** ·
 **[Full whitepaper](https://rule30.computer/rule30-computer.pdf)**
 
-## Universality in Rule 30
+## Is Rule 30 universal?
 
-**[Aleksey Skryl](https://github.com/skryl) + Astra 6.3** · 17 December 2026 ·
-[Preprint](https://rule30.computer/rule30-proof.pdf) · [LaTeX source](paper/proof.tex) ·
-[Lean theorem](Rule30/TrackPairReadSnapshotTheorem.lean#L69)
+**This remains an open question.** A fixed eight-rule cyclic tag system
+can simulate any two-counter program. In one Rule 30 experiment an
+external reader uses the width of a row to construct a proposed history
+and verify the queue operations. The cells test whether the candidate
+matches the input. The [formal result](Rule30/TrackPairReadSnapshotTheorem.lean#L69)
+concerns eventual acceptance by that combined procedure. It does not
+establish that Rule 30 carries out the universal computation itself.
 
-We prove universality for a precise halting test. Encode any two-counter machine
-and input in one finite patch on a blank background. Let Rule 30 run without
-intervention. A fixed external test of the newest row accepts arbitrarily late
-if the machine halts and never accepts otherwise. **Eventual acceptance is
-Σ₁⁰-complete** under computable many-one reductions.
-
-The width W between the outermost 1s determines a possible deletion history
-for a fixed eight-rule cyclic tag system. The reader checks the proposed
-appendants and selects a test. A block of at most ⌊log₂ log₂ W⌋ adjacent
-cells at a fixed offset from the right edge must be all zero. This checks the
-candidate against the actual input. Finding the ends and computing the
-schedule are additional external work. No timestamp or earlier row is needed.
-
-[Try the test](https://rule30.computer/#simulator?computer=eight&study=current-row) ·
-[Why Cook’s halt test fails on these encodings](https://rule30.computer/rule30-proof.pdf#page=6) ·
-[Full computation and the two readings](Rule30/TrackPairReadSnapshotOrbit.lean)
-
-A fixed local signal for arbitrary programs is still open. The original
-encoding repeats every finite collision on every other input. Adding a distant
-1 enables the width test. [All 14-bit spatial words and all 15-tick traces](research/track/snapshot_cook/README.md)
-occur on these seeds, even on divergent inputs. These obstructions are specific to
-the constructions in the proof.
-
-Run `lake build Rule30.TrackPairReadSnapshotTheorem Rule30.TrackPairReadSnapshotOrbit Rule30.TrackSnapshotCookAllCM Rule30.TrackSnapshotLimitTable`
-to check the main reduction and its comparisons. Run `make short-proof` to
-build the preprint.
+[Compare the approaches](https://rule30.computer/#proof) ·
+[Examine the reader](https://rule30.computer/#simulator?computer=eight&study=current-row) ·
+[Limits of short signals](research/track/snapshot_cook/README.md)
 
 ## Run a program
 
@@ -90,7 +70,7 @@ The guides below follow the same order.
 | [IV. Timing and arithmetic](guide/timing.md) | Use delays to count, test for zero and compare two lengths. | [49](https://rule30.computer/rule30-computer.pdf#page=49) |
 | [V. Growing storage](guide/storage.md) | Recover old records after a reset and watch a growing word trigger a stop signal. | [75](https://rule30.computer/rule30-computer.pdf#page=75) |
 | [VI. Scans and transformations](guide/scans.md) | Add numbers of any width and follow cyclic tag programs. | [113](https://rule30.computer/rule30-computer.pdf#page=113) |
-| [VII. Paths to universality](guide/universality.md) | Read the universality proof, compare six approaches and see the limits on halt signals. | [176](https://rule30.computer/rule30-computer.pdf#page=176) |
+| [VII. Paths to universality](guide/universality.md) | Examine the external test, compare six approaches and see the limits on halt signals. | [176](https://rule30.computer/rule30-computer.pdf#page=176) |
 
 <a name="what-is-proved"></a>
 

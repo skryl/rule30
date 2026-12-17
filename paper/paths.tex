@@ -1,5 +1,5 @@
 \chapter{limits}{DESIGN CONSTRAINTS}{Which shortcuts are ruled out?}
-The limits below apply to precise choices of detector, layout or abstract update. They help us decide what to search for next. The \readat{proofmodel}{universality theorem} uses a growing interval and a width calculation.
+The limits below apply to precise choices of detector, layout or abstract update. They help us decide what to search for next. The \readat{proofmodel}{external test} uses a growing interval and a width calculation.
 
 \sectiontitle{An alarm can be too simple}
 On a finite patch between periodic tails, eventual occurrence of a single 0, a single 1 or the pair \code{11} at prescribed sites is decidable. Each has a computable deadline. Simulate through it and a miss is a permanent miss. This rules out those detectors for recognizing arbitrary halting computations.
@@ -20,7 +20,7 @@ Fixed packets for incoming binary digits on a fixed-width right-moving strip can
 \source{Arithmetic}{Odd factors}\quad\source{Plan/Header}{Obstruction}\quad\notes{PROOF_PLAN}{Plan}}
 
 \chapter{tags}{ROUTE A \quad / \quad CYCLIC TAGS}{Turn one pass into the next}
-This route gives the universality theorem. A cyclic tag program has a circular list of $p$ fixed bit strings $A_0,\ldots,A_{p-1}$ and a queue. At phase $q$, remove the front bit. If it was 1, append $A_q$. Advance the phase by one modulo $p$. The rest of the queue stays in order.
+This approach uses an external reader. A cyclic tag program has a circular list of $p$ fixed bit strings $A_0,\ldots,A_{p-1}$ and a queue. At phase $q$, remove the front bit. If it was 1, append $A_q$. Advance the phase by one modulo $p$. The rest of the queue stays in order.
 
 \sectiontitle{Which event counts as halting?}
 The \readat{proofmodel}{eight-rule compiler} uses an empty queue. A separate reduction instead marks a phase. Fix a universal machine $U$. The repaired Neary--Woods construction gives a fixed program and a distinguished index $h$. Only the starting queue varies with the input. Machine $U$ halts exactly when the phase is $h$ and the head is 1 \emph{before} a step. An empty appendant can fire. An empty queue stays silent.

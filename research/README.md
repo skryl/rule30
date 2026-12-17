@@ -13,7 +13,7 @@ its folder. Formal proofs live in [Rule30](../Rule30/), tests in
 | --- | --- |
 | How do I run a small program? | [Rule 30 and the reference queue](general/rule30/README.md) |
 | How does the universal source compile? | [The eight-rule cyclic tag system](double_relay_bobbin_track/overview/README.md) |
-| What can one row tell us? | [Proof and reader requirements](https://rule30.computer/rule30-proof.pdf) · [Lean theorem](../Rule30/TrackPairReadSnapshotTheorem.lean) |
+| What can one row tell us? | [The external test](../guide/universality.md) · [Lean theorem](../Rule30/TrackPairReadSnapshotTheorem.lean) |
 | Why can a short signal give a false alarm? | [Recurring spatial and temporal words](track/snapshot_cook/README.md) |
 | What can five rules do? | [Queue feedback](bobbin/shunt/README.md) · [Delayed decisions](bobbin/hinge/README.md) |
 | Can a counter feed its output back? | [Two-counter transfers](penta_toll_swift/transfer/README.md) |

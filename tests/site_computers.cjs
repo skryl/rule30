@@ -250,8 +250,7 @@ module.exports=async function checkComputers(page,base){
   await page.click('a[href="#proof?lab=return"]');
   await page.waitForSelector('[data-lab="return"] + .lab-content .lab-graphic');
   assert.match(await page.textContent('[data-lab="return"] + .lab-content'),/1,401,905/);
-  assert.match(await page.textContent(".proof-intro h1"), /^Universality in Rule 30$/);
-  assert.equal(await page.locator('.proof-intro a[href="./rule30-proof.pdf"]').count(),1);
+  assert.equal(await page.textContent('main h1'),'Is Rule 30 universal?');
   await page.click(".short-signals summary");
   await page.waitForFunction(()=>document.querySelector("#signal-answer").textContent.includes("tick 73"));
   await page.click('[data-signal="1"]');
@@ -261,7 +260,7 @@ module.exports=async function checkComputers(page,base){
   await page.fill("#signal-word","011");
   assert.equal(await page.getAttribute("#signal-word","aria-invalid"),"true");
   await page.click(".short-signals summary");
-  await page.click(".proof-reading");
+  await page.click('[data-route="tags"] a[href*="study=current-row"]');
   await page.waitForSelector("#cr-test");
   assert.equal(await page.textContent("#cr-verdict"),"Halt certified");
   await page.click('[data-cr-input="0"]');

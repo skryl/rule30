@@ -211,3 +211,6 @@
 #signal-bits i[data-bit="1"]{color:#211910;background:#ffbc79}
 #signal-answer{margin:9px 0 0;color:var(--text);font-size:14px}
 @media(max-width:830px){.signal-layout{grid-template-columns:minmax(0,1fr)}.signal-study{padding:12px}.signal-study button{padding:7px}.short-signals summary{font-size:16px}}
+
+.approaches-title h1{font-size:clamp(30px,3.1vw,48px);letter-spacing:-.045em;line-height:1.12;margin:36px 0 24px}
+.proof-route .short-signals{margin:18px 0 0}

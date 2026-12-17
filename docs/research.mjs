@@ -109,8 +109,8 @@ function lab(mode,t,label,index=0,description) {
 export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
-    gap:"Universal halting proved",
-    summary:"One fixed table of eight cyclic tag rules covers every two-counter program. A finite seed on a blank background suffices. A reader that knows the latest row’s trimmed width can detect halting exactly. Smaller programs also have fixed local alarms. The five-rule machine has working feedback and restricted alarms, with no general universal compiler yet.",
+    gap:"External reader required",
+    summary:"A fixed eight-rule cyclic tag system can simulate every two-counter program. In the Rule 30 construction, the external reader uses the row width to propose a history and checks which bits the queue would append. That calculation is essential. Whether Rule 30 can perform universal computation on its own remains open. Fixed local alarms work for restricted programs.",
     needs:[
       ["Remove the width calculation", "Make the terminal event locally recognizable without measuring the whole live span or calculating a deletion history."],
       ["Preserve the unbounded queue", "Keep the same program and an unbounded sequence of generated writes when adding a signal to the installation."],
@@ -175,7 +175,7 @@ export const approaches=[
       '<details><summary>What would count as a halt?</summary><p>In Cook’s Rule 110 construction, moving data protect the stationary tape. A halt cuts off the supply and allows a distinctive collision. The 14 bits 01101001101000 then appear somewhere in a row. No instruction clock is needed.</p><p>On two earlier queue layouts each input starts at a different point on the same moving trajectory for a given program. Every local word comes back. A detector at a specific site could still use the differences in timing and position.</p><a class="source" href="'+home+'/blob/'+growthRevision+'/COOK.md">Read the proof →</a><a class="source" href="https://arxiv.org/pdf/0906.3248#page=1">Cook’s compiler →</a></details>',
       '<details><summary>Could we just track the tape edges?</summary><p>The gate’s outer edges move one site outward per tick, whatever the program does. A solid expanding block over a repeating stripe has exactly the same edge positions and gate readings. A reader that recovers the program and verifies its history from those distances will even accept the same answers on the block.</p><p>The end of the logical queue is different. Writes move it, and the first flag changes a cell at a known offset from the old end. We can track that end with external memory. The goal is a signal we can trust by looking at the cells themselves.</p><a class="source" href="'+home+'/blob/'+growthRevision+'/COMPASS_SEAL_CONTROL.md">The block experiment →</a><a class="source" href="'+home+'/blob/'+growthRevision+'/COMPASS_SWING.md">Following the flag →</a></details>',
       '<details><summary>Which theorem gives the source its power?</summary><p>Two unbounded counters with increments, conditional decrements and jumps can simulate a universal machine. See Minsky, <i>Computation: Finite and Infinite Machines</i>, chapter 14, theorem 14.1-1. Lean proves the reduction from these instructions to eight cyclic tag rules. The classical source universality theorem is cited separately.</p><a class="source" href="https://github.com/skryl/rule30/blob/main/research/double_relay_bobbin_track/overview/README.md">Eight-phase compiler →</a></details>',
-      '<details><summary>Compare with Rule 110</summary><p>Cook’s construction compiles a universal computation into a periodic setting and shows its interactions compose indefinitely. The current-row proof for Rule 30 uses the width to select a test. Cook’s 14-cell word can be recognized wherever it appears, without measuring the row. On every padded eight-rule Rule 30 seed, all words of that size already occur by tick 491.</p><a class="source" href="https://arxiv.org/abs/0906.3248">Cook on Rule 110 →</a></details>',
+      '<details><summary>Compare with Rule 110</summary><p>Cook’s construction compiles a universal computation into a periodic setting and shows its interactions compose indefinitely. The external test for Rule 30 uses the width to select a test. Cook’s 14-cell word can be recognized wherever it appears, without measuring the row. On every padded eight-rule Rule 30 seed, all words of that size already occur by tick 491.</p><a class="source" href="https://arxiv.org/abs/0906.3248">Cook on Rule 110 →</a></details>',
     ],
   },
 
@@ -468,7 +468,7 @@ export const approaches=[
   {
     id:"words", name:"Growing word machines", short:"Growing words",
     gap:"Control every rewrite",
-    summary:"A fixed rule can grow a word, change its length and recover stored data. The current-row proof makes use of a growing physical width to choose a test. A different goal is to make the word itself choose and carry out each rewrite, with a fixed site reporting the first terminal turn.",
+    summary:"A fixed rule can grow a word, change its length and recover stored data. The external reader uses a growing physical width to choose a test. A different goal is to make the word itself choose and carry out each rewrite, with a fixed site reporting the first terminal turn.",
     needs:[
       ["Encode instructions and data", "Give the growing word a program representation that supports the branches of a known universal model."],
       ["Preserve the representation", "Prove that each rewrite or reset keeps the unread data intact and reaches the next instruction in finite time."],

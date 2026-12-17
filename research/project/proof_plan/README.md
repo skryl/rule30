@@ -1,6 +1,6 @@
 # A proof plan for Rule 30 universality
 
-**Proved.** The [preprint](https://rule30.computer/rule30-proof.pdf) and
+**Open question.** The reader performs essential computation. The
 [Lean theorem](../../../Rule30/TrackPairReadSnapshotTheorem.lean#L69) reduce two-counter
 halting to eventual acceptance on finite Rule 30 rows. The external test
 derives a proposed history from the current width, checks the eight-rule

@@ -89,15 +89,8 @@ site-check: research-check clock_fast orbit_fast preload_fast hidden_tile_pin
 site-browser: site-check
 	node tests/site_browser.cjs
 
-.PHONY: whitepaper short-proof demo-gif
-short-proof:
-	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
-	for pass in 1 2 3; do \
-	  pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$$work" paper/proof.tex; \
-	done; \
-	cp "$$work/proof.pdf" docs/rule30-proof.pdf
-
-whitepaper: short-proof
+.PHONY: whitepaper demo-gif
+whitepaper:
 	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
 	node paper/traces.mjs "$$work"; \
 	(cd "$$work" && export TEXINPUTS="$(CURDIR)/paper:" && \

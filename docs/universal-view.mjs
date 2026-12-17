@@ -78,8 +78,8 @@ function layout(){
   <section class="card">
     <h2>Two ways to observe a program</h2>
     <p>The moving reader above supplies addresses, carry routing and control flow. The two-sweep translation here is a separate check at the source level. One step may take thousands of tag operations. The browser checks the binary result against the counter instruction whenever the preview fits.</p>
-    <p>A separate compiler puts every two-counter program into the input of one fixed eight-rule table. The proof uses a different Rule 30 seed. A reader checks a block on the newest row at widths determined by the table. A hit occurs exactly on halting computations. A fixed local alarm for the same inputs remains open.</p>
-    <div class="bb-links"><a class="source" href="#simulator?computer=eight&amp;study=current-row">Try the current-row reader →</a><a class="source" href="./rule30-proof.pdf">Read the proof →</a></div>
+    <p>A compiler can encode any two-counter program for a fixed eight-rule cyclic tag system. In the associated Rule 30 test an external reader constructs and checks a possible history from the width of the row. This leaves open how to run the computation in Rule 30 itself.</p>
+    <div class="bb-links"><a class="source" href="#simulator?computer=eight&amp;study=current-row">Try the current-row reader →</a></div>
     <div class="bb-links"><a class="source" href="#simulator?computer=bobbin">Try a physical receiver →</a>
       <a class="source" href="#proof?route=tags">Universality checklist →</a></div>
   </section></div>`;

@@ -2,7 +2,8 @@
 
 ## 17 December 2026
 
-The [short proof](https://rule30.computer/rule30-proof.pdf) gives a finite-seed
+**Universality remains open.** The reader checks the history of a universal source.
+The following result concerns the combined procedure. It is a finite-seed
 halting reduction for a fixed test of the newest trimmed row. The width
 supplies a proposed deletion sequence, the test checks the implied writes,
 and the orbit checks the candidate input using a zero interval. The

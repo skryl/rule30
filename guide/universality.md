@@ -2,9 +2,12 @@
 
 [Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 176](https://rule30.computer/rule30-computer.pdf#page=176) · [Interactive circuits](https://rule30.computer/#circuits)
 
-## Universality in Rule 30
+## What the external reader verifies
 
-[Short proof](https://rule30.computer/rule30-proof.pdf) · [Source](../paper/proof.tex) · [Lean reduction](../Rule30/TrackPairReadSnapshotTheorem.lean#L69) · [Try the test](https://rule30.computer/#simulator?computer=eight&study=current-row)
+Whether Rule 30 is universal remains open. The reduction below depends on
+an external computation that constructs and checks candidate histories.
+
+[Lean reduction](../Rule30/TrackPairReadSnapshotTheorem.lean#L69) · [Try the test](https://rule30.computer/#simulator?computer=eight&study=current-row)
 
 One fixed eight-rule cyclic tag system handles all two-counter programs.
 The [original encoding](../Rule30/TrackPairReadSnapshotOrbit.lean) gives
