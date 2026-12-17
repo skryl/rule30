@@ -3224,3 +3224,6 @@ import Rule30.CounterSpreadLoad
 import Rule30.CounterSpreadResult
 import Rule30.CounterSpreadStation
 import Rule30.CounterSpreadWord
+
+-- The same generated bit controls a stationary test through its later five-rule read
+import Rule30.BobbinCrossingResult

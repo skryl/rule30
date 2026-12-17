@@ -124241,3 +124241,74 @@ audit_batch {
 #print axioms Rule30.CounterSpread.Load.propagation
 #print axioms Rule30.CounterSpread.Load.unbounded
 }
+
+-- The same generated bit controls a stationary test through its later five-rule read
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.operands
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.literals
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.continuation
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.output
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.packet
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.precursor
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.past
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.returnBit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.appointment
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.stageTop
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.ceiling
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.prepared
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.twoSites
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.atDue
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.stagePad
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.lower
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.common
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.west
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.silent
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.clear
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.location
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.geometry
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.blank
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.fires
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.stillBlank
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.finalWindow
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.prior
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.finalCells
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.quiet
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.ray
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.rotated
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.intact
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.reversed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.firstAfter
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.decision
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.loaded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.tapped
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.seen
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.unique
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.advance
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.half
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.full
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.lapsAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.before
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.contacts
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.pulse
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.dates
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.returns
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.birth
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.head
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.altered
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.through
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.current
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.within
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.final
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.next
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.begins
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.contactRule
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.gates
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.logic
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.machine
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.reread
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Crossing.late
+}
