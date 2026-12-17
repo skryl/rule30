@@ -85,8 +85,14 @@ The checker compares the archived TeX with the working tree, checks every
 page bookmark and internal destination, and compares the index, field guide
 and chapter links. It verifies cited Git paths at their recorded revisions
 and checks the book links in the [project overview](../README.md).
-It runs offline. Use the [browser tests](../tests/README.md#simulator-and-browser)
-to check the interactive examples.
+It runs offline.
+
+To check the live examples linked from this edition, install the same
+Playwright and Chromium dependencies as the [site tests](../tests/README.md#simulator-and-browser)
+and run `make book-browser`. The [browser check](../tests/site/book_links.cjs)
+extracts each distinct link from the PDF and opens it on a local copy of the
+site. It checks the selected machine, circuit, tick and structure when the
+link specifies them. A failure reports the original PDF page and destination.
 
 For a new edition, edit the [chapter order](book/chapters.tex) and
 [contents](book/contents.tex) together. Keep existing study IDs stable so

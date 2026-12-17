@@ -1502,4 +1502,5 @@ async function run() {
     if(errors.length)console.error(errors);
   }
 }
-run().catch(err=>{console.error(err);process.exit(1)});
+module.exports={serve};
+if(require.main===module)run().catch(err=>{console.error(err);process.exit(1)});

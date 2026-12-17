@@ -1,14 +1,33 @@
 """Regression checks for the research directory and the short command line."""
 
+import re
 import subprocess
 import sys
 import unittest
+from urllib.parse import unquote, urlsplit
 
 from research import REPO_ROOT
 from research.catalog import ROOT, indexes, studies
 
 
 class ResearchLayout(unittest.TestCase):
+    def test_relative_links(self):
+        """Check links in active guides and study notes after files move."""
+        topics = ["Rule30", "native", "paper", "results", "scripts", "tests"]
+        notes = [REPO_ROOT / "README.md", *(REPO_ROOT / topic / "README.md" for topic in topics)]
+        notes.extend((REPO_ROOT / "guide").glob("*.md"))
+        notes.extend(ROOT.rglob("README.md"))
+        missing = []
+        for note in notes:
+            for target in re.findall(r"\]\(([^)\s]+)\)", note.read_text(encoding="utf8")):
+                url = urlsplit(target)
+                # The notes also use indexed function notation such as f[n](i[n]).
+                if url.scheme or url.netloc or not url.path or "[" in url.path:
+                    continue
+                if not (note.parent / unquote(url.path)).exists():
+                    missing.append(f"{note.relative_to(REPO_ROOT)} links to {target}")
+        self.assertEqual(missing, [])
+
     def test_study_scripts(self):
         files = list(ROOT.glob("*/*/*.py"))
         self.assertTrue(files)

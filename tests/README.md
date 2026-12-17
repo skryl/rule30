@@ -40,7 +40,7 @@ before running the larger suites.
 
 | Scope | Command | Coverage |
 | --- | --- | --- |
-| Research layout | `python3 -m unittest discover -s tests -p 'test_research_layout.py'` | Script names, generated topic pages and the short launcher |
+| Research layout | `python3 -m unittest discover -s tests -p 'test_research_layout.py'` | Script names, links in the notes and guides, generated topic pages and the short launcher |
 | Study indexes | `make research-check` | Markdown catalog, browser study directory and structure dictionary |
 | Python and native tests | `make test` | Builds the standard native tools and runs Python discovery |
 | Formal proofs | `make proofs` | Full Lean build, [namespace audit](Namespace.lean) and [individual axiom reports](Audit.lean) |
@@ -113,5 +113,6 @@ The three checks cover the [current-row reader](site/site_snapshot.mjs),
 
 - `make site-check` builds its native prerequisites and runs the [structure checks](site/structures.mjs) and [simulator suite](site/site.mjs). The suite calls Python references for [rows](site/site_reference.py), [programs](site/program_reference.py) and [storage](site/storage_reference.py).
 - `make site-browser` adds [Chromium tests](site/site_browser.cjs) with Playwright. Set `CHROMIUM_PATH` for a nonstandard installation. To rerun just the browser checks, use `node tests/site/site_browser.cjs`. It starts its own local server.
+- `make book-browser` checks the [book](../paper/README.md#check-an-edition-before-publishing) and opens its [interactive links](site/book_links.cjs) in Chromium. It needs PyMuPDF and a checkout containing the cited revisions.
 - `node tests/site/offline.cjs` extracts the [offline archive](../docs/rule30-lab.zip) and checks it in Chromium with networking disabled. After a simulator change, [rebuild the archive](../scripts/README.md#rebuild-a-simulator-component) first.
 - `node tests/site/site_port.mjs` runs the optional [extended sweep](site/site_port.mjs) of the port controls.

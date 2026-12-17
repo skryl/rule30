@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import argparse
 from functools import lru_cache
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -72,7 +74,7 @@ def check_github(path: str, sources: set[tuple[str, str]]) -> None:
         assert name is None and files_at(revision), path
 
 
-def check_book(pdf: pymupdf.Document, terms: set[str]) -> None:
+def check_book(pdf: pymupdf.Document, terms: set[str]) -> dict[str, list[int]]:
     assert pdf.metadata["title"] == "Programming Rule 30"
     assert pdf.metadata["author"] == "Aleksey Skryl + Astra 6.3"
     outline = pdf.get_toc()
@@ -97,7 +99,8 @@ def check_book(pdf: pymupdf.Document, terms: set[str]) -> None:
     targets = {n: {l["page"] + 1 for l in group if "page" in l} for n, group in links.items()}
     assert destinations <= targets[front], "Incomplete table of contents"
 
-    sources, demos, atlas = set(), set(), set()
+    sources, atlas = set(), set()
+    demos: dict[str, list[int]] = {}
     studies = 0
     for level, title, n in outline:
         body = pdf[n - 1].get_text()
@@ -120,7 +123,7 @@ def check_book(pdf: pymupdf.Document, terms: set[str]) -> None:
             elif url.netloc == "rule30.computer":
                 assert (DOCS / url.path.lstrip("/")).exists(), (n, url)
                 if url.fragment:
-                    demos.add(url.fragment)
+                    demos.setdefault(url.fragment, []).append(n)
                 if chapters[13] < n < min(charts) and url.fragment.startswith("structures?term="):
                     atlas.add(url.fragment.split("=", 1)[1])
     assert atlas == terms, "Printed specimens and website links differ"
@@ -129,11 +132,18 @@ def check_book(pdf: pymupdf.Document, terms: set[str]) -> None:
     }, "A field guide page is missing from the index"
     assert studies == sum(p.read_text().count(r"\study{") for p in BOOK.rglob("*.tex"))
     print(f"{len(pdf)} pages, {len(parts)} parts, {len(chapters)} chapters, {studies} studies, "
-          f"{len(atlas)} specimens, {len(sources)} pinned files and {len(demos)} laboratory links")
+          f"{len(atlas)} specimens, {len(sources)} pinned files and {len(demos)} laboratory links", flush=True)
+    return demos
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without Python optimization so assertions are enabled.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--browser", action="store_true", help="Open the example links in local Chromium")
+    args = parser.parse_args()
     with pymupdf.open(DOCS / PDF) as document:
-        check_book(document, check_archive())
+        links = check_book(document, check_archive())
+    if args.browser:
+        subprocess.run(["node", "tests/site/book_links.cjs"], input=json.dumps(links),
+                       text=True, cwd=ROOT, check=True)

@@ -90,12 +90,15 @@ site-check: research-check clock_fast orbit_fast preload_fast hidden_tile_pin
 site-browser: site-check
 	node tests/site/site_browser.cjs
 
-.PHONY: book book-check whitepaper demo-gif
+.PHONY: book book-check book-browser whitepaper demo-gif
 book:
 	$(PYTHON) paper/build.py
 
 book-check:
 	$(PYTHON) paper/check_pdf.py
+
+book-browser:
+	$(PYTHON) paper/check_pdf.py --browser
 
 # Retain the established build command for existing checkouts and guides.
 whitepaper: book
