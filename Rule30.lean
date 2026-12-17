@@ -2923,3 +2923,18 @@ import Rule30.ClockAlarmWall
 -- Sequential delay instructions and the five-cell controller
 import Rule30.GridDelayMarker
 import Rule30.GridDelayFiveStates
+
+-- Autonomous register and feedback across higher slots
+import Rule30.PentaTollSwiftWakeStream
+import Rule30.PentaTollSwiftWakeStreamBatch
+import Rule30.PentaTollSwiftWakeStreamClock
+import Rule30.PentaTollSwiftWakeStreamCount
+import Rule30.PentaTollSwiftWakeStreamDigits
+import Rule30.PentaTollSwiftWakeStreamEcho
+import Rule30.PentaTollSwiftWakeStreamGrid
+import Rule30.PentaTollSwiftWakeStreamMemory
+import Rule30.PentaTollSwiftWakeStreamOdd
+import Rule30.PentaTollSwiftWakeStreamPair
+import Rule30.PentaTollSwiftWakeStreamReturn
+import Rule30.PentaTollSwiftWakeStreamSlow
+import Rule30.PentaTollSwiftWakeStreamSource
