@@ -3179,3 +3179,6 @@ import Rule30.PentaTollSwiftWakeThirdStation
 import Rule30.PentaTollSwiftWakeThirdToggle
 import Rule30.PentaTollSwiftWakeThirdValue
 import Rule30.PentaTollSwiftWakeThirdWindow
+
+-- Composing counterfactual writes at three distant positions
+import Rule30.LampCourierResult

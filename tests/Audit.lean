@@ -123882,3 +123882,43 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Third.Settled.occurrence
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Third.Settled.word
 }
+
+-- Composing counterfactual writes at three distant positions
+audit_batch {
+#print axioms Rule30.Quick.LampCourier.complete
+#print axioms Rule30.Quick.LampCourier.front
+#print axioms Rule30.Quick.LampCourier.outwardOne
+#print axioms Rule30.Quick.LampCourier.outwardTwo
+#print axioms Rule30.Quick.LampCourier.outwardThree
+#print axioms Rule30.Quick.LampCourier.growth
+#print axioms Rule30.Quick.LampCourier.input
+#print axioms Rule30.Quick.LampCourier.unused
+#print axioms Rule30.Quick.LampCourier.cleanOne
+#print axioms Rule30.Quick.LampCourier.cleanTwo
+#print axioms Rule30.Quick.LampCourier.cleanThree
+#print axioms Rule30.Quick.LampCourier.changes
+#print axioms Rule30.Quick.LampCourier.low
+#print axioms Rule30.Quick.LampCourier.safeThird
+#print axioms Rule30.Quick.LampCourier.previous
+#print axioms Rule30.Quick.LampCourier.controlOne
+#print axioms Rule30.Quick.LampCourier.controlTwo
+#print axioms Rule30.Quick.LampCourier.controlThree
+#print axioms Rule30.Quick.LampCourier.report
+#print axioms Rule30.Quick.LampCourier.table
+#print axioms Rule30.Quick.LampCourier.natural
+#print axioms Rule30.Quick.LampCourier.switches
+#print axioms Rule30.Quick.LampCourier.continues
+#print axioms Rule30.Quick.LampCourier.source
+#print axioms Rule30.Quick.LampCourier.launch
+#print axioms Rule30.Quick.LampCourier.first
+#print axioms Rule30.Quick.LampCourier.firstJoin
+#print axioms Rule30.Quick.LampCourier.receiver
+#print axioms Rule30.Quick.LampCourier.middle
+#print axioms Rule30.Quick.LampCourier.second
+#print axioms Rule30.Quick.LampCourier.secondJoin
+#print axioms Rule30.Quick.LampCourier.operation
+#print axioms Rule30.Quick.LampCourier.late
+#print axioms Rule30.Quick.LampCourier.third
+#print axioms Rule30.Quick.LampCourier.thirdJoin
+#print axioms Rule30.Quick.LampCourier.finish
+}
