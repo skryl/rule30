@@ -2875,3 +2875,15 @@ import Rule30.TrackBrakeCarrier
 -- Quinary source simulation with a finite step budget
 import Rule30.BobbinLogicDigitsDeadline
 import Rule30.BobbinLogicDigitsFixed
+
+-- Physical carry control and long periods
+import Rule30.PentaTollSwiftWakeDepth
+import Rule30.PentaTollSwiftWakeDepthClock
+import Rule30.PentaTollSwiftWakeDepthPeriod
+import Rule30.PentaTollSwiftWakeDepthRelay
+import Rule30.PentaTollSwiftWakeLatch
+import Rule30.PentaTollSwiftWakeLatchContact
+import Rule30.PentaTollSwiftWakeLatchDepth
+import Rule30.PentaTollSwiftWakeDrive
+import Rule30.PentaTollSwiftWakeDriveAlarm
+import Rule30.PentaTollSwiftWakeDriveDepth
