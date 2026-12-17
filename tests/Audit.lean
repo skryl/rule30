@@ -119800,21 +119800,21 @@ audit_batch {
 
 -- Regenerating two unary counters in the five-rule source and testing the released sum
 audit_batch {
-#print axioms Reel.wind
-#print axioms Reel.parallel
-#print axioms Reel.array
-#print axioms Reel.separate_run
-#print axioms Reel.transfer
-#print axioms Reel.encode
-#print axioms Reel.raw_cost
-#print axioms Reel.intermediate
-#print axioms Reel.verdict
-#print axioms Reel.unlimited
-#print axioms Reel.redirect
-#print axioms Reel.arithmetic
-#print axioms Reel.resume
-#print axioms Reel.diagnostic
-#print axioms Reel.veto
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.wind
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.parallel
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.array
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.separate_run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.encode
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.raw_cost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.intermediate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.verdict
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.unlimited
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.redirect
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.arithmetic
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.resume
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.diagnostic
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.veto
 }
 
 -- Capacity of a generated five-rule record array at a fixed detector
@@ -120359,20 +120359,20 @@ audit_batch {
 
 -- Five independent successor programs selected by the generated count modulo five
 audit_batch {
-#print axioms filter_ok
-#print axioms steering_ok
-#print axioms column_ok
-#print axioms pad_ok
-#print axioms compiled
-#print axioms deliver
-#print axioms rawChoice
-#print axioms continues
-#print axioms exhausted
-#print axioms length
-#print axioms budget
-#print axioms retain
-#print axioms update
-#print axioms collatz
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.filter_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.steering_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.column_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.pad_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.compiled
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.deliver
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.rawChoice
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.continues
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.exhausted
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.length
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.budget
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.retain
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.update
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Reel.Dial.collatz
 }
 
 -- Unbounded recurring words beside a controlled three-bit register
