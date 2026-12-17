@@ -125154,3 +125154,45 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.period
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.recurring
 }
+
+-- An infinite sequence of causally linked changes passes through every low return
+audit_batch {
+#print axioms Rule30.Quick.LampSpine.groups
+#print axioms Rule30.Quick.LampSpine.hit
+#print axioms Rule30.Quick.LampSpine.link
+#print axioms Rule30.Quick.LampSpine.valid.connected
+#print axioms Rule30.Quick.LampSpine.locality
+#print axioms Rule30.Quick.LampSpine.field_agrees
+#print axioms Rule30.Quick.LampSpine.route
+#print axioms Rule30.Quick.LampSpine.location
+#print axioms Rule30.Quick.LampSpine.walks
+#print axioms Rule30.Quick.LampSpine.infinite
+#print axioms Rule30.Quick.LampSpine.restart
+#print axioms Rule30.Quick.LampSpine.window
+#print axioms Rule30.Quick.LampSpine.low
+#print axioms Rule30.Quick.LampSpine.small
+#print axioms Rule30.Quick.LampSpine.equal
+#print axioms Rule30.Quick.LampSpine.xor
+#print axioms Rule30.Quick.LampSpine.same
+#print axioms Rule30.Quick.LampSpine.splitPrefix
+#print axioms Rule30.Quick.LampSpine.sound
+#print axioms Rule30.Quick.LampSpine.valid.correct
+#print axioms Rule30.Quick.LampSpine.initial
+#print axioms Rule30.Quick.LampSpine.seen
+#print axioms Rule30.Quick.LampSpine.selected
+#print axioms Rule30.Quick.LampSpine.suffix
+#print axioms Rule30.Quick.LampSpine.Infinite.restart
+#print axioms Rule30.Quick.LampSpine.Link.restore
+#print axioms Rule30.Quick.LampSpine.Infinite.double
+#print axioms Rule30.Quick.LampSpine.remote
+#print axioms Rule30.Quick.LampSpine.listening
+#print axioms Rule30.Quick.LampSpine.shape
+#print axioms Rule30.Quick.LampSpine.starting
+#print axioms Rule30.Quick.LampSpine.valid.alternate
+#print axioms Rule30.Quick.LampSpine.valid.rejoin
+#print axioms Rule30.Quick.LampSpine.valid.data
+#print axioms Rule30.Quick.LampSpine.valid.onRegister
+#print axioms Rule30.Quick.LampSpine.valid.nonregister
+#print axioms Rule30.Quick.LampSpine.marked
+#print axioms Rule30.Quick.LampSpine.reject
+}

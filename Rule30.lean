@@ -3286,3 +3286,6 @@ import Rule30.PentaTollSwiftWakeSplitReach
 import Rule30.PentaTollSwiftWakeSplitSpread
 import Rule30.PentaTollSwiftWakeSplitStored
 import Rule30.PentaTollSwiftWakeSplitTable
+
+-- An infinite sequence of causally linked changes passes through every low return
+import Rule30.LampSpineResult
