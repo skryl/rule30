@@ -24,14 +24,13 @@ theorem openTable (a b c d e f g h : Bool) :
     m=true → l m n o=true → l n o q=true → l o q r=true → l q r s=true → a=false := by
   decide +revert +kernel
 
-theorem atFour (a : Begins p) (g : valid p e) (h : wins p w e)
-    (v : tape p w e (ray p e)=true) :
-    frame ((Queue.code p).row w) (date p e-4) (ray p e)=false := by
-  let r := ray p e
+theorem atHigh (a : Begins p) (g : valid p e) (h : wins p w e) (r : Int)
+    (v : tape p w e r=true) (l : ray p e-1≤r) (u : r+3<0) :
+    frame ((Queue.code p).row w) (date p e-4) r=false := by
   let b (i : Nat) := frame ((Queue.code p).row w) (date p e-4) (r+↑i)
   let c (i : Nat) := tape p w e (r+↑i)
   have o := room p e
-  have u (j : Nat) : c j=localRule (b j) (b (j+1)) (b (j+2)) := by
+  have update (j : Nat) : c j=localRule (b j) (b (j+1)) (b (j+2)) := by
     unfold b c tape
     rw [show date p e-3=date p e-4+1 by omega,TrackFlag.Walk.update,
       show r+↑j+1=r+↑(j+1:Nat) by omega,show r+↑j+2=r+↑(j+2:Nat) by omega]
@@ -39,15 +38,20 @@ theorem atFour (a : Begins p) (g : valid p e) (h : wins p w e)
       localRule (c j) (c (j+1)) (c (j+2))=true := by
     unfold c
     rw [show r+↑(j+1:Nat)=r+↑j+1 by omega,show r+↑(j+2:Nat)=r+↑j+2 by omega]
-    exact previous a g h _ (by unfold r;omega) (by unfold r ray depth span;omega)
-  have z : c 0=true := by simpa [c,r] using v
+    exact previous a g h _ (by omega) (by omega)
+  have z : c 0=true := by simpa [c] using v
   have y₀ := y 0 (by decide)
   have y₁ := y 1 (by decide)
   have y₂ := y 2 (by decide)
   have y₃ := y 3 (by decide)
-  simp only [u] at z y₀ y₁ y₂ y₃
+  simp only [update] at z y₀ y₁ y₂ y₃
   have t := openTable (b 0) (b 1) (b 2) (b 3) (b 4) (b 5) (b 6) (b 7) z y₀ y₁ y₂ y₃
-  simpa [b,r] using t
+  simpa [b] using t
+
+theorem atFour (a : Begins p) (g : valid p e) (h : wins p w e)
+    (v : tape p w e (ray p e)=true) :
+    frame ((Queue.code p).row w) (date p e-4) (ray p e)=false := by
+  exact atHigh a g h _ v (by omega) (by unfold ray depth span;omega)
 
 theorem quiet (g : valid p e) (h : wins p w e) (t : Nat)
     (l : date p e≤t) (b : t≤finish p e) : view p ((Queue.code p).row w) t=false := by

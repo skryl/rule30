@@ -2687,7 +2687,7 @@ import Rule30.TrackLyricResult
 import Rule30.ForwardLoomBobbinRingResult
 -- Extended queue, timing and return experiments
 import Rule30.BobbinGuardResult
-import Rule30.BobbinTallyResult
+import Rule30.BobbinWheelResult
 import Rule30.DrumEastLampBound
 import Rule30.DrumEastLampFilterFeedback
 import Rule30.DrumEastLampStreamRead
@@ -2710,7 +2710,7 @@ import Rule30.ForwardLoomBobbinLocalClocks
 import Rule30.ForwardLoomBobbinNeutralGear
 import Rule30.ForwardLoomBobbinSwitchCounter
 import Rule30.PentaTollEastStrikeGridDelay
-import Rule30.PentaTollEastStrikeGridFifoCadenceHandoff
+import Rule30.PentaTollEastStrikeGridFifoCadencePeriod
 import Rule30.PentaTollEastStrikeGridFifoLeap
 import Rule30.PentaTollEastStrikeGridFifoSerialMaskLimit
 import Rule30.PentaTollEastStrikeGridPattern
@@ -2735,7 +2735,7 @@ import Rule30.PentaTollSwiftShift
 import Rule30.TrackFlagAlarm
 import Rule30.TrackFlagAlias
 import Rule30.TrackFlagCruiseListen
-import Rule30.TrackFlagSlateResult
+import Rule30.TrackFlagRegistersDuo
 import Rule30.TrackLyricArm
 import Rule30.TrackLyricChaseFront
 import Rule30.TrackLyricChaseResult
@@ -2757,13 +2757,12 @@ import Rule30.TrackLyricWestRapidExample
 import Rule30.TrackLyricWestStorage
 import Rule30.TrackLyricWestTwins
 import Rule30.TrackLyricWitness
-import Rule30.TrackPairReadSingleShift
+import Rule30.TrackPairReadNineReplay
 import Rule30.TrackQuorumBankDemo
-import Rule30.TrackQuorumCM
 import Rule30.TrackQuorumClockless
+import Rule30.TrackQuorumDFALimit
 import Rule30.TrackQuorumDuetControl
 import Rule30.TrackQuorumGateResult
 import Rule30.TrackQuorumPursuitThousand
-import Rule30.TrackQuorumResult
 import Rule30.TrackQuorumTripleWide
 import Rule30.TrackTerminalResult
