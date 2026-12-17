@@ -3104,3 +3104,16 @@ import Rule30.PentaTollSwiftWakeAdderPhase
 import Rule30.PentaTollSwiftWakeAdderResult
 import Rule30.PentaTollSwiftWakeAdderTrace
 import Rule30.PentaTollSwiftWakeAdderUse
+
+-- Fixed spatial wake-up detector and half adder on hidden records
+import Rule30.HiddenBeaconArithmetic
+import Rule30.HiddenBeaconCheck
+import Rule30.HiddenBeaconEffect
+import Rule30.HiddenBeaconExact
+import Rule30.HiddenBeaconGate
+import Rule30.HiddenBeaconLaunch
+import Rule30.HiddenBeaconStore
+import Rule30.HiddenBeaconTable
+import Rule30.HiddenBeaconTiming
+import Rule30.HiddenBeaconWait
+import Rule30.HiddenBeaconWord

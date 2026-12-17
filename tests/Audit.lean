@@ -123025,3 +123025,63 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.transfer
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.gate
 }
+
+-- Fixed spatial wake-up detector and half adder on hidden records
+audit_batch {
+#print axioms Rule30.HiddenBeacon.cone
+#print axioms Rule30.HiddenBeacon.rolling
+#print axioms Rule30.HiddenBeacon.cut
+#print axioms Rule30.HiddenBeacon.values
+#print axioms Rule30.HiddenBeacon.arithmetic
+#print axioms Rule30.HiddenBeacon.ordinary
+#print axioms Rule30.HiddenBeacon.checkOne
+#print axioms Rule30.HiddenBeacon.checkPair
+#print axioms Rule30.HiddenBeacon.receives
+#print axioms Rule30.HiddenBeacon.remaining
+#print axioms Rule30.HiddenBeacon.far
+#print axioms Rule30.HiddenBeacon.rerouted
+#print axioms Rule30.HiddenBeacon.turned
+#print axioms Rule30.HiddenBeacon.location
+#print axioms Rule30.HiddenBeacon.empty
+#print axioms Rule30.HiddenBeacon.special
+#print axioms Rule30.HiddenBeacon.written
+#print axioms Rule30.HiddenBeacon.flip_one
+#print axioms Rule30.HiddenBeacon.masked
+#print axioms Rule30.HiddenBeacon.exactly
+#print axioms Rule30.HiddenBeacon.baseline
+#print axioms Rule30.HiddenBeacon.mask
+#print axioms Rule30.HiddenBeacon.installed
+#print axioms Rule30.HiddenBeacon.oneStore
+#print axioms Rule30.HiddenBeacon.cold
+#print axioms Rule30.HiddenBeacon.combined
+#print axioms Rule30.HiddenBeacon.emits
+#print axioms Rule30.HiddenBeacon.detects
+#print axioms Rule30.HiddenBeacon.repeating
+#print axioms Rule30.HiddenBeacon.copies
+#print axioms Rule30.HiddenBeacon.entrance
+#print axioms Rule30.HiddenBeacon.sound
+#print axioms Rule30.HiddenBeacon.launched
+#print axioms Rule30.HiddenBeacon.stable
+#print axioms Rule30.HiddenBeacon.clear
+#print axioms Rule30.HiddenBeacon.reduce
+#print axioms Rule30.HiddenBeacon.atOffset
+#print axioms Rule30.HiddenBeacon.keeps
+#print axioms Rule30.HiddenBeacon.safe
+#print axioms Rule30.HiddenBeacon.silent
+#print axioms Rule30.HiddenBeacon.position
+#print axioms Rule30.HiddenBeacon.single
+#print axioms Rule30.HiddenBeacon.pair
+#print axioms Rule30.HiddenBeacon.anytime
+#print axioms Rule30.HiddenBeacon.returns
+#print axioms Rule30.HiddenBeacon.waits
+#print axioms Rule30.HiddenBeacon.switch
+#print axioms Rule30.HiddenBeacon.later
+#print axioms Rule30.HiddenBeacon.absent
+#print axioms Rule30.HiddenBeacon.quiet
+#print axioms Rule30.HiddenBeacon.unlit
+#print axioms Rule30.HiddenBeacon.signs
+#print axioms Rule30.HiddenBeacon.sign
+#print axioms Rule30.HiddenBeacon.Word.back
+#print axioms Rule30.HiddenBeacon.pass
+#print axioms Rule30.HiddenBeacon.receive
+}
