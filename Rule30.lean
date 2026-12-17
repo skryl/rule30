@@ -3077,3 +3077,6 @@ import Rule30.PentaTollSwiftWakeRingRun
 import Rule30.PentaTollSwiftWakeRingStation
 import Rule30.PentaTollSwiftWakeRingTap
 import Rule30.PentaTollSwiftWakeRingTwice
+
+-- Finite-depth phase control in the five-rule source
+import Rule30.BobbinLogicBranch

@@ -122522,3 +122522,40 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.measurements
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Ring.Example.truth
 }
+
+-- Finite-depth phase control in the five-rule source
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.finite
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.series
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.Central.keep
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.localValid
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.row
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.refineStep
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.isolate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.powerFive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.matchLocal
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.changeAll
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.total
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.law
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.necessary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.forced
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.quietProgram
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.compile
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.characterize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.pair
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.noTriple
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.node
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.correctNode
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.signature
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.visit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.relay
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.exactPeriod
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.sharp
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.table
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.determine
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.same_iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.feedback
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.index.covers
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.read.free
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.exactCode
+}
