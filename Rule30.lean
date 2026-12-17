@@ -2848,3 +2848,13 @@ import Rule30.TrackKilnGap
 
 -- Every selected high in a five-rule NAND scan, with delayed records and a fixed alarm
 import Rule30.BobbinStationFoldResult
+
+-- A literal carry that controls every report of a fixed overflow alarm
+import Rule30.PentaTollSwiftWakeSwitch
+import Rule30.PentaTollSwiftWakeSwitchAlarm
+import Rule30.PentaTollSwiftWakeSwitchCells
+import Rule30.PentaTollSwiftWakeSwitchInstall
+import Rule30.PentaTollSwiftWakeSwitchRelay
+import Rule30.PentaTollSwiftWakeWest
+import Rule30.PentaTollSwiftWakeWestGate
+import Rule30.PentaTollSwiftWakeWestRank

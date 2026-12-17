@@ -120169,3 +120169,65 @@ audit_batch {
 #print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.earlier
 #print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.farther
 }
+
+-- A literal carry that controls every report of a fixed overflow alarm
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.start
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.step
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.last
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.relay
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.adder
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.receiver
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.active
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.toggle
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.runs
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.periodic
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.placed
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.seeded
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.turn
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.quiet
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.reports
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.schedule
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.sameAlarm
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.generated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.alarm
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.first
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.ever
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.late
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.reuse
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.latchCells
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.addCells
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.burstCells
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.switchAt
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.emits
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.halfAdder
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.received
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.returned
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.totals
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.installed
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.bound
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.alarmAt
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.sameProgram
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.west
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.motion
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.digits
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.branches
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.single
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.literal
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.alternate
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.dropped
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.suffix
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.stock
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.resume
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.overflow
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.passes
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.redirect
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Switch.generatedControl
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.West.evenRun
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.West.Walk.low
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.West.Walk.high
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.West.walk
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.West.action
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.West.branch
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.West.Walk.branch
+}
