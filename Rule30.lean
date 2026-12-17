@@ -2826,3 +2826,7 @@ import Rule30.PentaTollSwiftWakeWindowControl
 import Rule30.PentaTollSwiftWakeWindowCount
 import Rule30.PentaTollSwiftWakeWindowPair
 import Rule30.PentaTollSwiftWakeWindowResult
+
+-- A shorter return delay for repeated words of full bit capacity
+import Rule30.PentaTollSwiftWakeCompact
+import Rule30.PentaTollSwiftWakeCompactWords

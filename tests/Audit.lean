@@ -119781,3 +119781,19 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Window.inputs
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Window.counter
 }
+
+-- A shorter return delay for repeated words of full bit capacity
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.finite
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.room
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.restored
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.reads
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.gates
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.allSent
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.copy
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.reuse
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.sensitive
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.earlier
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.last
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.payload
+}
