@@ -3277,3 +3277,12 @@ import Rule30.BobbinContactResult
 
 -- A single five-rule source emits a long synchronized clock and selects five distinct continuations
 import Rule30.BobbinLogicPendulumResult
+
+-- An actual carry and sum reappear together and change higher writes
+import Rule30.PentaTollSwiftWakeSplit
+import Rule30.PentaTollSwiftWakeSplitAdder
+import Rule30.PentaTollSwiftWakeSplitPrefix
+import Rule30.PentaTollSwiftWakeSplitReach
+import Rule30.PentaTollSwiftWakeSplitSpread
+import Rule30.PentaTollSwiftWakeSplitStored
+import Rule30.PentaTollSwiftWakeSplitTable

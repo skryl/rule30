@@ -125110,3 +125110,47 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Pendulum.Tap.last
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Pendulum.Tap.result
 }
+
+-- An actual carry and sum reappear together and change higher writes
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.last
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.rooted
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.physical
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.computed
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.leading
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.alternates
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.carry
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.readout
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.localZero
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.again
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.adder
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.half
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.arithmetic
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.western
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.prepared
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.stepPrefix
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.follows
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.truncate
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.matchPrefix
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.farther
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.outside
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.paired
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.remote
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.beyond
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.firstTap
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.distinct
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.every
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.upper
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.enabled
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.toggleFour
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.afterFour
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.sumTap
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.sameCarry
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.differentSum
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.separated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.covers
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.calculated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.settled
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.period
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.recurring
+}
