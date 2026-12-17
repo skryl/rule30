@@ -2833,3 +2833,6 @@ import Rule30.PentaTollSwiftWakeCompactWords
 
 -- Regenerating two unary counters in the five-rule source and testing the released sum
 import Rule30.BobbinLogicReelVeto
+
+-- Capacity of a generated five-rule record array at a fixed detector
+import Rule30.BobbinStationArrayResult
