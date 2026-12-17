@@ -2830,3 +2830,6 @@ import Rule30.PentaTollSwiftWakeWindowResult
 -- A shorter return delay for repeated words of full bit capacity
 import Rule30.PentaTollSwiftWakeCompact
 import Rule30.PentaTollSwiftWakeCompactWords
+
+-- Regenerating two unary counters in the five-rule source and testing the released sum
+import Rule30.BobbinLogicReelVeto

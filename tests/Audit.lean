@@ -119797,3 +119797,22 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.last
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Compact.payload
 }
+
+-- Regenerating two unary counters in the five-rule source and testing the released sum
+audit_batch {
+#print axioms Reel.wind
+#print axioms Reel.parallel
+#print axioms Reel.array
+#print axioms Reel.separate_run
+#print axioms Reel.transfer
+#print axioms Reel.encode
+#print axioms Reel.raw_cost
+#print axioms Reel.intermediate
+#print axioms Reel.verdict
+#print axioms Reel.unlimited
+#print axioms Reel.redirect
+#print axioms Reel.arithmetic
+#print axioms Reel.resume
+#print axioms Reel.diagnostic
+#print axioms Reel.veto
+}
