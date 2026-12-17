@@ -119506,3 +119506,66 @@ audit_batch {
 #print axioms Rule30.Quad.Command.BobbinStation.Home.exactReport
 #print axioms Rule30.Quad.Command.BobbinStation.Home.distance
 }
+
+-- Five stationary cells detect a selected three-input Boolean function
+audit_batch {
+#print axioms Rule30.LampSteer.checked
+#print axioms Rule30.LampSteer.tooShort
+#print axioms Rule30.LampSteer.late
+#print axioms Rule30.LampSteer.probe79
+#print axioms Rule30.LampSteer.probe84
+#print axioms Rule30.LampSteer.causal
+#print axioms Rule30.LampSteer.differentLengths
+#print axioms Rule30.LampSteer.sameResult
+#print axioms Rule30.LampSteer.computes
+#print axioms Rule30.LampSteer.pattern_iff
+#print axioms Rule30.LampSteer.intact
+#print axioms Rule30.LampSteer.sound
+#print axioms Rule30.LampSteer.shortReturn
+#print axioms Rule30.LampSteer.longReturn
+#print axioms Rule30.LampSteer.pin_bit
+#print axioms Rule30.LampSteer.field
+#print axioms Rule30.LampSteer.raw
+#print axioms Rule30.LampSteer.others
+#print axioms Rule30.LampSteer.program_only
+#print axioms Rule30.LampSteer.flip_seed
+#print axioms Rule30.LampSteer.scanned
+#print axioms Rule30.LampSteer.later
+#print axioms Rule30.LampSteer.exactReach
+#print axioms Rule30.LampSteer.endpoint
+#print axioms Rule30.LampSteer.beforeTurn
+#print axioms Rule30.LampSteer.positive
+#print axioms Rule30.LampSteer.spatial
+#print axioms Rule30.LampSteer.silent
+#print axioms Rule30.LampSteer.realizes
+#print axioms Rule30.LampSteer.bothDates
+#print axioms Rule30.LampSteer.minimal
+#print axioms Rule30.LampSteer.protectedStart
+#print axioms Rule30.LampSteer.enter
+#print axioms Rule30.LampSteer.west
+#print axioms Rule30.LampSteer.path
+#print axioms Rule30.LampSteer.ready
+#print axioms Rule30.LampSteer.flags
+#print axioms Rule30.LampSteer.branch
+#print axioms Rule30.LampSteer.early
+#print axioms Rule30.LampSteer.landed
+#print axioms Rule30.LampSteer.finished
+#print axioms Rule30.LampSteer.landingPrefix
+#print axioms Rule30.LampSteer.accepts
+#print axioms Rule30.LampSteer.decision
+#print axioms Rule30.LampSteer.passes
+#print axioms Rule30.LampSteer.growth
+#print axioms Rule30.LampSteer.Same.trim
+#print axioms Rule30.LampSteer.Same.xor
+#print axioms Rule30.LampSteer.Same.low
+#print axioms Rule30.LampSteer.Same.turn
+#print axioms Rule30.LampSteer.Same.pass
+#print axioms Rule30.LampSteer.same_scan
+#print axioms Rule30.LampSteer.same_reach
+#print axioms Rule30.LampSteer.same_landing
+#print axioms Rule30.LampSteer.same_checks
+#print axioms Rule30.LampSteer.extend
+#print axioms Rule30.LampSteer.Clear.add
+#print axioms Rule30.LampSteer.shortClear
+#print axioms Rule30.LampSteer.longClear
+}

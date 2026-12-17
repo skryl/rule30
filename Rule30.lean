@@ -2796,3 +2796,6 @@ import Rule30.GridDelayOrderCarry
 
 -- Repeated distant operands and a one-shot stationary alarm
 import Rule30.BobbinStationResult
+
+-- Five stationary cells detect a selected three-input Boolean function
+import Rule30.LampSteerResult
