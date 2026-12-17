@@ -2944,3 +2944,6 @@ import Rule30.TrackCrossedFlow
 
 -- Literal reports from a station selected by a remote gate
 import Rule30.LampRelayResult
+
+-- Local command reuse and the boundary of its influence
+import Rule30.BobbinLoopResult
