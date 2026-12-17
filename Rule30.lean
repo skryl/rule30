@@ -2985,3 +2985,12 @@ import Rule30.PentaTollSwiftWakeProbeWitness
 
 -- Echoes and a delayed half adder
 import Rule30.LampEchoAdder
+
+-- Conditional signed arithmetic and a fixed alarm
+import Rule30.ClockPipelineArithmetic
+import Rule30.ClockPipelineChange
+import Rule30.ClockPipelineEffect
+import Rule30.ClockPipelineGate
+import Rule30.ClockPipelineResult
+import Rule30.ClockPipelineRun
+import Rule30.ClockPipelineStage

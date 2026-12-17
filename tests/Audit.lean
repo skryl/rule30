@@ -121675,3 +121675,50 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.Quick.LampEcho.loss
 }
+
+-- Conditional signed arithmetic and a fixed alarm
+audit_batch {
+#print axioms Rule30.ClockPipeline.Instruction.charge
+#print axioms Rule30.ClockPipeline.Instruction.allowed
+#print axioms Rule30.ClockPipeline.Instruction.controls
+#print axioms Rule30.ClockPipeline.compiled
+#print axioms Rule30.ClockPipeline.sample
+#print axioms Rule30.ClockPipeline.physical
+#print axioms Rule30.ClockPipeline.isolated
+#print axioms Rule30.ClockPipeline.Ready.change
+#print axioms Rule30.ClockPipeline.dark
+#print axioms Rule30.ClockPipeline.prepared_right
+#print axioms Rule30.ClockPipeline.rewind_exists
+#print axioms Rule30.ClockPipeline.finite_change
+#print axioms Rule30.ClockPipeline.coincident
+#print axioms Rule30.ClockPipeline.replaced
+#print axioms Rule30.ClockPipeline.physical_change
+#print axioms Rule30.ClockPipeline.from_here
+#print axioms Rule30.ClockPipeline.effect
+#print axioms Rule30.ClockPipeline.Stage.enters
+#print axioms Rule30.ClockPipeline.Stage.high
+#print axioms Rule30.ClockPipeline.Stage.common
+#print axioms Rule30.ClockPipeline.Stage.deliver
+#print axioms Rule30.ClockPipeline.aligned
+#print axioms Rule30.ClockPipeline.safe
+#print axioms Rule30.ClockPipeline.time_add
+#print axioms Rule30.ClockPipeline.Valid.boundary
+#print axioms Rule30.ClockPipeline.terminal
+#print axioms Rule30.ClockPipeline.alarm
+#print axioms Rule30.ClockPipeline.precise
+#print axioms Rule30.ClockPipeline.live
+#print axioms Rule30.ClockPipeline.right
+#print axioms Rule30.ClockPipeline.left
+#print axioms Rule30.ClockPipeline.single
+#print axioms Rule30.ClockPipeline.initialized
+#print axioms Rule30.ClockPipeline.Ready.pin
+#print axioms Rule30.ClockPipeline.Ready.enter
+#print axioms Rule30.ClockPipeline.Ready.next
+#print axioms Rule30.ClockPipeline.Ready.finish
+#print axioms Rule30.ClockPipeline.Ready.train
+#print axioms Rule30.ClockPipeline.Stage.before_reset
+#print axioms Rule30.ClockPipeline.Stage.reset
+#print axioms Rule30.ClockPipeline.Stage.arrives
+#print axioms Rule30.ClockPipeline.Stage.aligned
+#print axioms Rule30.ClockPipeline.Stage.even
+}
