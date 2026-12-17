@@ -3265,3 +3265,6 @@ import Rule30.CounterBranchWrite
 
 -- A fixed six-site test certifies a physical XOR and a later return
 import Rule30.LampRailResult
+
+-- Eight-rule generation records feed a stationary detector through every preceding pass
+import Rule30.TrackGraftFinal
