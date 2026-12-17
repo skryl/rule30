@@ -119018,4 +119018,31 @@ audit_batch {
 #print axioms Rule30.TrackSnapshotLimit.late
 #print axioms Rule30.TrackSnapshotLimit.classify
 #print axioms Rule30.TrackSnapshotLimit.finiteDecision
+#print axioms Rule30.TrackSnapshotLimit.Tape.commonCells
+#print axioms Rule30.TrackSnapshotLimit.Tape.headerPrefix
+#print axioms Rule30.TrackSnapshotLimit.Tape.headerLength
+#print axioms Rule30.TrackSnapshotLimit.Tape.lengths
+#print axioms Rule30.TrackSnapshotLimit.Tape.paired
+#print axioms Rule30.TrackSnapshotLimit.Tape.argument
+#print axioms Rule30.TrackSnapshotLimit.Tape.compiled
+#print axioms Rule30.TrackSnapshotLimit.CM.realized
+#print axioms Rule30.TrackSnapshotLimit.CM.shift
+#print axioms Rule30.TrackSnapshotLimit.CM.returns
+#print axioms Rule30.TrackSnapshotLimit.CM.common
+#print axioms Rule30.TrackSnapshotLimit.CM.leadBlock
+#print axioms Rule30.TrackSnapshotLimit.CM.aligned
+#print axioms Rule30.TrackSnapshotLimit.CM.collision
+#print axioms Rule30.TrackSnapshotLimit.CM.transfer
+#print axioms Rule30.TrackSnapshotLimit.CM.noBounded
+#print axioms Rule30.TrackSnapshotLimit.Cost.necessary
+#print axioms Rule30.TrackSnapshotLimit.Cost.span
+#print axioms Rule30.TrackSnapshotLimit.Cost.waitFor
+#print axioms Rule30.TrackSnapshotLimit.Cost.earliest
+#print axioms Rule30.TrackSnapshotLimit.Cost.discrepant
+}
+audit_batch {
+#print axioms Rule30.TrackSnapshotLimit.Cost.negative
+#print axioms Rule30.TrackSnapshotLimit.Cost.positive
+#print axioms Rule30.TrackSnapshotLimit.Cost.physical
+#print axioms Rule30.TrackSnapshotLimit.Cost.scheduled
 }

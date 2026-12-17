@@ -2773,5 +2773,5 @@ import Rule30.TrackQuorumPursuitThousand
 import Rule30.TrackQuorumSubsetDetector
 import Rule30.TrackQuorumTripleWide
 import Rule30.TrackSnapshotCookAllCM
-import Rule30.TrackSnapshotLimitTable
+import Rule30.TrackSnapshotLimitCost
 import Rule30.TrackTerminalResult
