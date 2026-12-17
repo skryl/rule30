@@ -2871,3 +2871,7 @@ import Rule30.GridDelayGrowing
 
 -- Parallel copies of all initial thinning sweeps in the eight-rule cyclic tag system
 import Rule30.TrackBrakeCarrier
+
+-- Quinary source simulation with a finite step budget
+import Rule30.BobbinLogicDigitsDeadline
+import Rule30.BobbinLogicDigitsFixed

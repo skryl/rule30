@@ -120495,3 +120495,28 @@ audit_batch {
 #print axioms Rule30.TrackBrake.intervention
 #print axioms Rule30.TrackBrake.both
 }
+
+-- Quinary source simulation with a finite step budget
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.injective
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.next_first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.next_place
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.select_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.gate_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.update_head
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.update_size
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.lift_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.unique
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.step
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.faithful
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.bounded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.growth
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.lower
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.charge
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.cmBounded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.cmBudgets
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.allGrow
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quinary.uniform
+}
