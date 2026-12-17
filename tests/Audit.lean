@@ -109188,10 +109188,22 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.sufficient
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.replay
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.fetchedLate
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.positive
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.possible
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.correct
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.sufficient
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.blank
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.width
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.body
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.padding
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.edge
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.mixed
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.varied
+}
+audit_batch {
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.installed
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.diverge
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.limit
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.literal
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.contents
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.receiving
@@ -109199,8 +109211,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.parsed
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.coexist
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.clipLength
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.played
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.init
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.longer
@@ -109221,6 +109231,17 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.restored
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.agrees
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.observations
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.validated
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.eventual
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.sound
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.persistent
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.detects
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.combined
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.precise
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.spacetime
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Ring.dwell
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Ring.period
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Ring.distinct
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Entry.shift
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Entry.remove
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Entry.oddPower
@@ -109253,9 +109274,15 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.tail
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.upper
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.lateLow
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.excluded
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.straight
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.necessary
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.twice
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.justified
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.bridge
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.falseStart
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.stationary
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.raw
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.fixed
@@ -109277,12 +109304,16 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.lookupIdle
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.quiet
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.pair
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.near
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.margin
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.step
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.speed
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.separated
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.forced
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.segmentLength
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.segmentAt
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Archive.restored
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Archive.witness
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Archive.eventually
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.copies
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.lateSound
@@ -109311,11 +109342,29 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.installed
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.flagRead
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.archive
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.understood
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.observed
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.synchronized
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.listening
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.sound
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.persistent
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.detects
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.combined
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.shield
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.packed
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.ready
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.next
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.pins
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.leading
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.present
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.real
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.cycle
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.enough
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.appears
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.sameWest
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.eastHalf
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.cycling
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.receiver
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Overlay.both
@@ -109363,8 +109412,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.head
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.command
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.sound
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.persistent
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.detects
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.combined
@@ -109383,6 +109430,12 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Probe.silent
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Probe.recurring
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Probe.detect
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.excursion
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.occurs
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.matchAt
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.decode
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.origin
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.pair
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.bounds
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.normalized
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.blocked
@@ -109392,6 +109445,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.extra
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.longer
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.invert
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.header
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.logarithm
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.nonzero
@@ -109403,6 +109458,11 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Settings.sameRequest
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Settings.sameHistory
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Settings.consistent
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.restored
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.available
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.actual
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.tape
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.past
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.Replay.parsed
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.Replay.reads
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.Replay.command
@@ -109410,6 +109470,11 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.Replay.late
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.Replay.echo
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Quarter.Replay.unanchored
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Ring.update
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Ring.returned
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Ring.inverse
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Ring.active
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Ring.bright
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Probe.large
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Probe.bounded
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Probe.visible
@@ -109419,6 +109484,13 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Probe.ordered
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Probe.transit
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Probe.cone
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.larger
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.programSize
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.count
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.range
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.size
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.enough
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.certified
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.installed
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.earliest
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.rate
@@ -109439,14 +109511,13 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.sample
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.square
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.fits
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.both
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.power
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.adjusted
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.route
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.spikeLength
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.spikeAt
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.crestLength
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.crestAt
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.beginBank
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.size
@@ -109456,6 +109527,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.emptyZ
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.same
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Startup.pickupAt
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.level
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.bias
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.test
@@ -109464,6 +109537,12 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.tracked
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.measured
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.accepts
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.actual
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.cell
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.tape
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.past
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.correct
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.sufficient
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.larger
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.twice
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.ahead
@@ -109473,6 +109552,24 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.sound
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.persistent
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Sync.detects
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.strip
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.trimmed
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.recovered
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.padded
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.width
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Bare.captured
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.arrives
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.distinct
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.diverge
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.limit
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.certified
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.stretch
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.phase
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.zigStep
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.waveStep
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.evenBase
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.change
+#print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cadence.Reader.Needle.reach
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Closed.observe
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Closed.launch
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Closed.layout
@@ -109512,6 +109609,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Reference.returnsWest
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Reference.guard
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Reference.moving
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cyclic.loadPins
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cyclic.repeats
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cyclic.ignored
@@ -109527,8 +109626,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cyclic.registers
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cyclic.pulse
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cyclic.exactTimes
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cyclic.update
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cyclic.complete
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Cyclic.fixed
@@ -109594,6 +109691,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Drain.detectsEmpty
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Drain.listener
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Drain.late
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Drain.lengths
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Drain.phases
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Drain.distinct
@@ -109609,8 +109708,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Dual.runs
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Dual.built
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Dual.seed
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Dual.east
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Dual.pin
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Dual.pulse
@@ -109676,6 +109773,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.Step.growth
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.Step.lateOrder
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.Step.lateGrowth
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.Step.lateUniform
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.Walk.transport
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.Walk.certify
@@ -109691,8 +109790,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.first
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.repeatHit
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.all
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.late
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.Prompt.period
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Echo.Prompt.range
@@ -109758,6 +109855,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.correct
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.firstReport
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.literal
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.zero
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.widths
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.pop
@@ -109773,8 +109872,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.grows
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.rank
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.span
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.sameDate
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.readSymbol
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Growth.archived
@@ -109840,6 +109937,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.built
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.east
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.arrived
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.initialized
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.correct
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.occurrences
@@ -109855,8 +109954,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.Reach.next
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.can
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.reaches
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.literals
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.startTime
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.early
@@ -109922,6 +110019,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.original
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.empty
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.length
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.phase
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.launch
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.layout
@@ -109937,8 +110036,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.injection
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.forever
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.limit
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.growing
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.step
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Record.edge
@@ -110004,6 +110101,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Work.occurrences
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Work.correct
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Work.early
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Work.late
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Work.schedule
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Order.Work.observed
@@ -110019,8 +110118,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Write.scripted
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Write.live
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Write.selected
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Write.writes
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Write.scriptedReport
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Write.constant
@@ -110086,6 +110183,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.continueAt
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.value
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.chain
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.quiet
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.allRows
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.realized
@@ -110101,8 +110200,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.projected
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.exits
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.layout
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.reducePins
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.route
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Relay.cycle
@@ -110168,6 +110265,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Edge.lastDiff
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Tag.size
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Tag.width
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Tag.registers
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Tag.universal
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Edge.allLow
@@ -110183,8 +110282,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.sizeHeader
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.read
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.sizeLetters
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.sizeText
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.sizeTrace
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.sizeAct
@@ -110250,6 +110347,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Mask.raw
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Ring.moved
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Ring.noPhase
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Ring.overlap
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Ring.blocked
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Edge.size
@@ -110265,8 +110364,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Mask.bulk
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.undo
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.logged
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.Table.previous
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.Table.injective
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Frame.Table.distinguish
@@ -110332,6 +110429,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Tag.running
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Tag.tape
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Tag.enough
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Tag.correct
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Front.fit
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Front.space
@@ -110347,8 +110446,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Window.addEnds
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Window.fed
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Window.reduced
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Window.stream
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Window.execute
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Serial.Window.bits
@@ -110414,6 +110511,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Sweep.listener
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Sweep.detectsEmpty
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Tag.tick
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Tag.preliminary
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Tag.tail
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Tag.step
@@ -110429,8 +110528,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Uniform.same
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Uniform.exactTimes
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Uniform.criterion
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Uniform.pin
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Uniform.registers
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Fifo.Uniform.head
@@ -110496,6 +110593,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.loadPins
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.carried
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.cycle
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.bypass
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.runs
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.built
@@ -110511,8 +110610,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.on
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.contact
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.profile
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.words
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.pulse
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Heartbeat.uninterrupted
@@ -110578,6 +110675,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.secondInput
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.adjacent
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.prefixPins
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.first
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.Ready.pairs
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.Ready.exposed
@@ -110593,8 +110692,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.neighbor
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.armSame
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.launchSame
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.supplyPins
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.front
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Paired.before
@@ -110660,6 +110757,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.heartbeatCycle
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.paired
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.heartbeat
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.shorten
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.separated
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.locateDelayed
@@ -110675,8 +110774,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.stop
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.region
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.Region.append
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.extend
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Sparse.train
 #print axioms Rule30.Penta.Toll.East.StrikeGrid.Controller.stable
@@ -110742,6 +110839,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Sender.atSite
 #print axioms Rule30.TrackLyric.Sender.clock
 #print axioms Rule30.TrackLyric.Sender.payload
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.Sender.literal
 #print axioms Rule30.TrackLyric.Sender.age
 #print axioms Rule30.TrackLyric.Sender.head
@@ -110757,8 +110856,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Sender.startup
 #print axioms Rule30.TrackLyric.Sender.reports
 #print axioms Rule30.TrackLyric.Sender.safe
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.Sender.detects
 #print axioms Rule30.TrackLyric.Sender.cm2
 #print axioms Rule30.TrackLyric.Sender.sparse
@@ -110824,6 +110921,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Confirm.save
 #print axioms Rule30.TrackLyric.Confirm.saved
 #print axioms Rule30.TrackLyric.Confirm.enabled
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.Confirm.reports
 #print axioms Rule30.TrackLyric.Confirm.sound
 #print axioms Rule30.TrackLyric.Confirm.active
@@ -110839,8 +110938,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.MemoryHorizon.falseAlarm
 #print axioms Rule30.TrackLyric.MemoryHorizon.second
 #print axioms Rule30.TrackLyric.MemoryHorizon.exhausted
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.MemoryHorizon.secondAlarm
 #print axioms Rule30.TrackLyric.Guard.repeats
 #print axioms Rule30.TrackLyric.Guard.write
@@ -110906,6 +111003,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Burst.runs
 #print axioms Rule30.TrackLyric.Burst.built
 #print axioms Rule30.TrackLyric.Burst.east
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.Burst.slot
 #print axioms Rule30.TrackLyric.Burst.readings
 #print axioms Rule30.TrackLyric.Burst.pulse
@@ -110921,8 +111020,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Burst.Scope.perpetual
 #print axioms Rule30.TrackLyric.Burst.Scope.missed
 #print axioms Rule30.TrackLyric.Burst.Scope.premature
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.Burst.Scope.spurious
 #print axioms Rule30.TrackLyric.Half.marker
 #print axioms Rule30.TrackLyric.Half.extent
@@ -110988,6 +111085,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Epoch.stemBound
 #print axioms Rule30.TrackLyric.Epoch.twins
 #print axioms Rule30.TrackLyric.Epoch.indistinct
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.Epoch.noCM
 #print axioms Rule30.TrackLyric.Epoch.cropped
 #print axioms Rule30.TrackLyric.Epoch.fixed
@@ -111003,8 +111102,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Epoch.transfer
 #print axioms Rule30.TrackLyric.Epoch.ageBound
 #print axioms Rule30.TrackLyric.Epoch.noTrail
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.Echo.carries
 #print axioms Rule30.TrackLyric.Echo.unused
 #print axioms Rule30.TrackLyric.Echo.view
@@ -111070,6 +111167,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Leap.ahead
 #print axioms Rule30.TrackLyric.Leap.clock
 #print axioms Rule30.TrackLyric.Leap.pin
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.Leap.stem
 #print axioms Rule30.TrackLyric.Leap.blank
 #print axioms Rule30.TrackLyric.Leap.pulse
@@ -111085,8 +111184,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Rays.unsound
 #print axioms Rule30.TrackLyric.Rays.eastward
 #print axioms Rule30.TrackLyric.Rays.rational
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.Rays.noLine
 #print axioms Rule30.TrackLyric.Rays.stationary
 #print axioms Rule30.TrackLyric.Rays.repeats
@@ -111152,6 +111249,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Chase.firstFlag
 #print axioms Rule30.TrackLyric.Chase.exterior
 #print axioms Rule30.TrackLyric.Chase.trains
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.Chase.dates
 #print axioms Rule30.TrackLyric.Chase.deadlines
 #print axioms Rule30.TrackLyric.Chase.reappear
@@ -111167,8 +111266,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Interval.shiftedTwo
 #print axioms Rule30.TrackLyric.Interval.evenFirst
 #print axioms Rule30.TrackLyric.Interval.evenSecond
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.Interval.oddFirst
 #print axioms Rule30.TrackLyric.Interval.oddSecond
 #print axioms Rule30.TrackLyric.Interval.reaches
@@ -111234,6 +111331,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Masked.front
 #print axioms Rule30.TrackLyric.Masked.events
 #print axioms Rule30.TrackLyric.Masked.pulse
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.Masked.plate
 #print axioms Rule30.TrackLyric.Masked.oneSite
 #print axioms Rule30.TrackLyric.Masked.oneBit
@@ -111249,8 +111348,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.Literal.oneBit
 #print axioms Rule30.TrackLyric.Literal.late
 #print axioms Rule30.TrackLyric.Literal.alias
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.Literal.queue
 #print axioms Rule30.TrackLyric.Literal.generatedTail_eq
 #print axioms Rule30.TrackLyric.Literal.record
@@ -111316,6 +111413,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Empty.passed
 #print axioms Rule30.TrackLyric.West.Empty.genuine
 #print axioms Rule30.TrackLyric.West.Empty.command
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.West.Empty.forward
 #print axioms Rule30.TrackLyric.West.Empty.last
 #print axioms Rule30.TrackLyric.West.Empty.faithful
@@ -111331,8 +111430,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Empty.enclosed
 #print axioms Rule30.TrackLyric.West.Empty.increasing
 #print axioms Rule30.TrackLyric.West.Empty.limit
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.West.Empty.divOrder
 #print axioms Rule30.TrackLyric.West.Empty.threshold
 #print axioms Rule30.TrackLyric.West.Empty.confined
@@ -111398,6 +111495,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Clock.continuing
 #print axioms Rule30.TrackLyric.West.Clock.complete
 #print axioms Rule30.TrackLyric.West.Clock.firstBit
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.West.Clock.initialBody
 #print axioms Rule30.TrackLyric.West.Clock.start
 #print axioms Rule30.TrackLyric.West.Clock.universal
@@ -111413,8 +111512,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Slots.address
 #print axioms Rule30.TrackLyric.West.Slots.ordered
 #print axioms Rule30.TrackLyric.West.Slots.radix
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.West.Slots.power
 #print axioms Rule30.TrackLyric.West.Slots.space
 #print axioms Rule30.TrackLyric.West.Slots.dateBound
@@ -111480,6 +111577,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Slots.logBound
 #print axioms Rule30.TrackLyric.West.Example.same
 #print axioms Rule30.TrackLyric.West.Example.finite
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.West.Example.cyclic
 #print axioms Rule30.TrackLyric.West.Example.forever
 #print axioms Rule30.TrackLyric.West.Example.yes
@@ -111495,8 +111594,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Cuts.matchClock
 #print axioms Rule30.TrackLyric.West.Cuts.advance
 #print axioms Rule30.TrackLyric.West.Cuts.delays
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.West.Cuts.transfers
 #print axioms Rule30.TrackLyric.West.Cuts.finite
 #print axioms Rule30.TrackLyric.West.Cuts.crop
@@ -111562,6 +111659,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Rapid.follows
 #print axioms Rule30.TrackLyric.West.Rapid.ordered
 #print axioms Rule30.TrackLyric.West.Rapid.column
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.West.Rapid.stage
 #print axioms Rule30.TrackLyric.West.Rapid.recover
 #print axioms Rule30.TrackLyric.West.Rapid.serialAt
@@ -111577,8 +111676,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Rapid.selected
 #print axioms Rule30.TrackLyric.West.Rapid.current
 #print axioms Rule30.TrackLyric.West.Rapid.previous
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.West.Rapid.answered
 #print axioms Rule30.TrackLyric.West.Rapid.wait
 #print axioms Rule30.TrackLyric.West.Rapid.tooEarly
@@ -111644,6 +111741,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Rapid.Code.tail
 #print axioms Rule30.TrackLyric.West.Rapid.Code.blocks
 #print axioms Rule30.TrackLyric.West.Rapid.Code.initial
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.West.Rapid.Code.length
 #print axioms Rule30.TrackLyric.West.Rapid.Code.loaded
 #print axioms Rule30.TrackLyric.West.Rapid.Code.cover
@@ -111659,8 +111758,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Station.cycle
 #print axioms Rule30.TrackLyric.West.Station.align
 #print axioms Rule30.TrackLyric.West.Station.xor
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.West.Station.restore
 #print axioms Rule30.TrackLyric.West.Station.physical
 #print axioms Rule30.TrackLyric.West.Station.dates
@@ -111726,6 +111823,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.even
 #print axioms Rule30.TrackLyric.West.Probe.strip
 #print axioms Rule30.TrackLyric.West.Probe.headKey
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.decoded
 #print axioms Rule30.TrackLyric.West.Probe.quotient
 #print axioms Rule30.TrackLyric.West.Probe.parsed
@@ -111741,8 +111840,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.online
 #print axioms Rule30.TrackLyric.West.Probe.finish
 #print axioms Rule30.TrackLyric.West.Probe.rest
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.running
 #print axioms Rule30.TrackLyric.West.Probe.locked
 #print axioms Rule30.TrackLyric.West.Probe.later
@@ -111808,6 +111905,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Roll.every
 #print axioms Rule30.TrackLyric.West.Probe.Roll.data
 #print axioms Rule30.TrackLyric.West.Probe.Roll.unique
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Roll.terminal
 #print axioms Rule30.TrackLyric.West.Probe.Roll.heard
 #print axioms Rule30.TrackLyric.West.Probe.Roll.actual
@@ -111823,8 +111922,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Roll.original
 #print axioms Rule30.TrackLyric.West.Probe.Roll.generated
 #print axioms Rule30.TrackLyric.West.Probe.Roll.gap
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Roll.latestRead
 #print axioms Rule30.TrackLyric.West.Probe.Roll.passed
 #print axioms Rule30.TrackLyric.West.Probe.Roll.useAt
@@ -111890,6 +111987,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Stretch.above
 #print axioms Rule30.TrackLyric.West.Probe.Stretch.preamble
 #print axioms Rule30.TrackLyric.West.Probe.Stretch.status
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Stretch.waitPositive
 #print axioms Rule30.TrackLyric.West.Probe.Stretch.firstBound
 #print axioms Rule30.TrackLyric.West.Probe.Stretch.nextBound
@@ -111905,8 +112004,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Sync.room
 #print axioms Rule30.TrackLyric.West.Probe.Sync.bound
 #print axioms Rule30.TrackLyric.West.Probe.Sync.size
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Sync.span
 #print axioms Rule30.TrackLyric.West.Probe.Sync.jump
 #print axioms Rule30.TrackLyric.West.Probe.Sync.early
@@ -111972,6 +112069,8 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.turn
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.travel
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.returns
+}
+audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.color
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.delayed
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.notYet
@@ -111987,8 +112086,6 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.exactSignal
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.bits
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.trueVisit
-}
-audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.waitPositive
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.firstBound
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.nextBound
@@ -112015,6 +112112,112 @@ audit_batch {
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.equivalent
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.fixed
 #print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.twin
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.image
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.current
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.one
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.two
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.initial
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.input
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.mirror
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.spoolStep
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.launch
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.flight
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.openingEcho
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.beginning
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.currentCell
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.transfer
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.pass
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.bounce
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.firstMotor
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.secondMotor
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.regular
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.still
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.drive
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.forward
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.update
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.untouched
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.reportCell
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.interior
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.hitTime
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.clean
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.boundary
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.observe
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.restart
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.outer
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.retract
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.exactTick
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.agree
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.portCell
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.light
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.again
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.width
+}
+audit_batch {
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.faithful
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.beforeStart
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.advanceAt
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.later
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.once
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.drifting
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.launchAt
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.packetAt
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.tagged
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.processPacket
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.processAt
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.previous
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.final
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.finishLive
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.finishOff
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.firstVisit
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.extendVisit
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.commanded
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.lastVisit
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.heard
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.genuine
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.equivalent
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.fixed
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.twin
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.origin
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.transit
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.direct
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.early
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.link
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.path
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.selected
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.quiet
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.emission
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.core
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.coreAt
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.recurs
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.safe
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.listen
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.gate
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.value
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.admitted
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.motion
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.stepAt
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.first
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.ongoing
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.stays
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.unique
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.cue
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.progress
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.atEvent
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.firstReply
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.lastReply
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.height
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.room
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.initialRound
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.pass
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.tracked
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.commanded
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.lastVisit
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.heard
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.genuine
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.unchanged
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.equivalent
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.fixed
+#print axioms Rule30.TrackLyric.West.Probe.Sync.Relay.Grid.Ferry.twin
 #print axioms Rule30.DrumEast.Lamp.safe0
 #print axioms Rule30.DrumEast.Lamp.safe1
 #print axioms Rule30.DrumEast.Lamp.safe2
@@ -112030,6 +112233,8 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.safe12
 #print axioms Rule30.DrumEast.Lamp.safe13
 #print axioms Rule30.DrumEast.Lamp.safe14
+}
+audit_batch {
 #print axioms Rule30.DrumEast.Lamp.safe15
 #print axioms Rule30.DrumEast.Lamp.safe16
 #print axioms Rule30.DrumEast.Lamp.protectedTransport
@@ -112069,8 +112274,6 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.exterior
 #print axioms Rule30.DrumEast.Lamp.Live.left
 #print axioms Rule30.DrumEast.Lamp.Live.first
-}
-audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Live.pin
 #print axioms Rule30.DrumEast.Lamp.Live.emit
 #print axioms Rule30.DrumEast.Lamp.Live.port
@@ -112112,6 +112315,8 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Gate.Live.advance
 #print axioms Rule30.DrumEast.Lamp.Gate.Live.write
 #print axioms Rule30.DrumEast.Lamp.Gate.splitTape
+}
+audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Gate.installed
 #print axioms Rule30.DrumEast.Lamp.Gate.inputs
 #print axioms Rule30.DrumEast.Lamp.Gate.only
@@ -112151,8 +112356,6 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Three.first
 #print axioms Rule30.DrumEast.Lamp.Three.ports
 #print axioms Rule30.DrumEast.Lamp.Three.write
-}
-audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Three.cycle
 #print axioms Rule30.DrumEast.Lamp.Three.add
 #print axioms Rule30.DrumEast.Lamp.Three.Live.left
@@ -112194,6 +112397,8 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.execute
 #print axioms Rule30.DrumEast.Lamp.Stream.Live.openSlot
 #print axioms Rule30.DrumEast.Lamp.Stream.Live.left
+}
+audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.Live.pin
 #print axioms Rule30.DrumEast.Lamp.Stream.Live.emit
 #print axioms Rule30.DrumEast.Lamp.Stream.Live.port
@@ -112233,8 +112438,6 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.sourceBit
 #print axioms Rule30.DrumEast.Lamp.Stream.eastOfSource
 #print axioms Rule30.DrumEast.Lamp.Stream.waitLength
-}
-audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.spanLength
 #print axioms Rule30.DrumEast.Lamp.Stream.lineLength
 #print axioms Rule30.DrumEast.Lamp.Stream.lineLast
@@ -112276,6 +112479,8 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.Archive.measured
 #print axioms Rule30.DrumEast.Lamp.Stream.Archive.action
 #print axioms Rule30.DrumEast.Lamp.Stream.Archive.origin
+}
+audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.Archive.literal
 #print axioms Rule30.DrumEast.Lamp.Stream.Archive.transition
 #print axioms Rule30.DrumEast.Lamp.Stream.Archive.admission
@@ -112315,8 +112520,6 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.Logic.Group.diagnostic
 #print axioms Rule30.DrumEast.Lamp.Stream.Logic.Group.experiment
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.part
-}
-audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.same
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.command
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.recover
@@ -112358,6 +112561,8 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.archiveInput
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.archiveRay
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.archiveHits
+}
+audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.archiveSingle
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.reported
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.reports
@@ -112397,8 +112602,6 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.tableLiterals
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.tableWrite
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.tableState
-}
-audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.tableAnswer
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.tableSites
 #print axioms Rule30.DrumEast.Lamp.Stream.Reader.tableReports
@@ -112440,6 +112643,8 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.known
 #print axioms Rule30.DrumEast.Lamp.Branch.prefixCommands
 #print axioms Rule30.DrumEast.Lamp.Branch.localMark
+}
+audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.localPair
 #print axioms Rule30.DrumEast.Lamp.Branch.prefixBlock
 #print axioms Rule30.DrumEast.Lamp.Branch.image
@@ -112479,8 +112684,6 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.finiteHits
 #print axioms Rule30.DrumEast.Lamp.Branch.localTest
 #print axioms Rule30.DrumEast.Lamp.Branch.patchHits
-}
-audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.continueAt
 #print axioms Rule30.DrumEast.Lamp.Branch.shiftedProgram
 #print axioms Rule30.DrumEast.Lamp.Branch.continueRead
@@ -112522,6 +112725,8 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.Short.produced
 #print axioms Rule30.DrumEast.Lamp.Branch.Short.sharp
 #print axioms Rule30.DrumEast.Lamp.Branch.Short.backgrounds
+}
+audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.Short.support
 #print axioms Rule30.DrumEast.Lamp.Branch.Short.finiteLiteral
 #print axioms Rule30.DrumEast.Lamp.Branch.Short.finiteHits
@@ -112561,8 +112766,6 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.Double.support
 #print axioms Rule30.DrumEast.Lamp.Branch.Double.finiteLiteral
 #print axioms Rule30.DrumEast.Lamp.Branch.Double.finiteHits
-}
-audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.Double.patchHits
 #print axioms Rule30.DrumEast.Lamp.Branch.Double.shiftedProgram
 #print axioms Rule30.DrumEast.Lamp.Branch.Double.continueRead
@@ -112604,6 +112807,8 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.Mealy.backgrounds
 #print axioms Rule30.DrumEast.Lamp.Branch.Mealy.support
 #print axioms Rule30.DrumEast.Lamp.Branch.Mealy.finiteLiteral
+}
+audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.Mealy.finiteHits
 #print axioms Rule30.DrumEast.Lamp.Branch.Mealy.finiteAccepts
 #print axioms Rule30.DrumEast.Lamp.Branch.Mealy.near
@@ -112643,8 +112848,6 @@ audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.Filter.update
 #print axioms Rule30.DrumEast.Lamp.Branch.Filter.silentGate
 #print axioms Rule30.DrumEast.Lamp.Branch.Filter.sameStep
-}
-audit_batch {
 #print axioms Rule30.DrumEast.Lamp.Branch.Filter.sameState
 #print axioms Rule30.DrumEast.Lamp.Branch.Filter.gateVal
 #print axioms Rule30.DrumEast.Lamp.Branch.Filter.startGate
@@ -112686,6 +112889,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.sideBound
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.endAge
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.endValid
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.endLabel
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.beginAt
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.nextDigit
@@ -112725,8 +112930,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Idle.delays
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.subwindow
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.fanout
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.thinOfCuts
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.Line.thin
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.Pipe.thin
@@ -112768,6 +112971,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.periodic
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.reads
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.register
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.shut
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.route
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.ordered
@@ -112807,8 +113012,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.Line.preload
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.Line.head
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.Line.chunk
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.Line.fifo
 #print axioms Rule30.Penta.Toll.Swift.Flow.Ordered.available
 #print axioms Rule30.Penta.Toll.Swift.Flow.Cycle.balance
@@ -112850,6 +113053,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.tritLocal
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.permitPeriod
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.initialLow
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.allowsRoot
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.admits
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.marked
@@ -112889,8 +113094,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.pins
 #print axioms Rule30.Penta.Toll.Swift.installed
 #print axioms Rule30.Penta.Toll.Swift.seed
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Ready.installed
 #print axioms Rule30.Penta.Toll.Swift.Fits.live
 #print axioms Rule30.Penta.Toll.Swift.Fits.effect
@@ -112932,6 +113135,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.lineStorage
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.format
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.lineSimulation
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.lineUpdates
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.lineTimers
 #print axioms Rule30.Penta.Toll.Swift.Nine.Gate.linePulses
@@ -112971,8 +113176,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Ring.carries
 #print axioms Rule30.Penta.Toll.Swift.Ring.Ready.atTurn
 #print axioms Rule30.Penta.Toll.Swift.Ring.chart
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Ring.Ready.data
 #print axioms Rule30.Penta.Toll.Swift.Ring.Ready.light
 #print axioms Rule30.Penta.Toll.Swift.Ring.scheduled
@@ -113014,6 +113217,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Ring.causal
 #print axioms Rule30.Penta.Toll.Swift.Ring.active
 #print axioms Rule30.Penta.Toll.Swift.Ring.Input.receives
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Ring.Input.outputs
 #print axioms Rule30.Penta.Toll.Swift.Ring.Input.returnBit
 #print axioms Rule30.Penta.Toll.Swift.Ring.Input.dark
@@ -113053,8 +113258,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.delta
 #print axioms Rule30.Penta.Toll.Swift.Hold.report
 #print axioms Rule30.Penta.Toll.Swift.Hold.word
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.wrote
 #print axioms Rule30.Penta.Toll.Swift.Hold.consistent
 #print axioms Rule30.Penta.Toll.Swift.Hold.alarm
@@ -113096,6 +113299,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Preload.outside
 #print axioms Rule30.Penta.Toll.Swift.Hold.Preload.inputs
 #print axioms Rule30.Penta.Toll.Swift.Hold.Preload.size
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Preload.data
 #print axioms Rule30.Penta.Toll.Swift.Hold.Preload.loaded
 #print axioms Rule30.Penta.Toll.Swift.Hold.stable
@@ -113135,8 +113340,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Literal.subset
 #print axioms Rule30.Penta.Toll.Swift.Hold.Literal.small
 #print axioms Rule30.Penta.Toll.Swift.Hold.Literal.exactRank
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Literal.chosen
 #print axioms Rule30.Penta.Toll.Swift.Hold.Literal.location
 #print axioms Rule30.Penta.Toll.Swift.Hold.Literal.advances
@@ -113178,6 +113381,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Prune.early
 #print axioms Rule30.Penta.Toll.Swift.Hold.Prune.positive
 #print axioms Rule30.Penta.Toll.Swift.Hold.Prune.source
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Prune.loaded
 #print axioms Rule30.Penta.Toll.Swift.Hold.Prune.stock
 #print axioms Rule30.Penta.Toll.Swift.Hold.Prune.word
@@ -113217,8 +113422,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.consistent
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.alarm
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.repeated
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.closed
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.same
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.landing
@@ -113260,6 +113463,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.repeats
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.span
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.scaled
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.tail
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.returned
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.fixed
@@ -113299,8 +113504,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Short.admitted
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Short.possible
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Short.dark
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Short.equivalent
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Remote.fixed
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Remote.edge
@@ -113342,6 +113545,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Send.blank
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Send.restart
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Send.returned
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Send.transfer
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Send.timed
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Send.erased
@@ -113381,8 +113586,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Cycle.periodic
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Cycle.chart
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Cycle.step
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Cycle.live
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Cycle.register
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Cycle.lamps
@@ -113424,6 +113627,8 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.East.physical
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.East.silent
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.East.transfer
+}
+audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.East.epoch
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.East.observe
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.East.receipt
@@ -113463,8 +113668,6 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.pickup
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.fresh
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.selected
-}
-audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Nine.positive
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Nine.Stored.admit
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Nine.Stored.next
@@ -113506,6 +113709,8 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Pair.Source.transfer
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Pair.Source.location
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Pair.Source.repeating
+}
+audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Pair.frameAt
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Pair.inputs
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Pair.only
@@ -113545,8 +113750,6 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Triple.only
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Triple.exterior
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Triple.prepared
-}
-audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Triple.displays
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Triple.firstCard
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Triple.afterFirst
@@ -113588,6 +113791,8 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Adder.guarded
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Adder.checked
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Adder.read
+}
+audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Adder.literal
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Window.append
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Ternary.length
@@ -113627,8 +113832,6 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Return.cardReturn
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Return.returned
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Return.write
-}
-audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Return.later
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Return.readings
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Return.ready
@@ -113670,6 +113873,8 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Delay.Affine.notPeriodic
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Delay.Affine.cap_agrees
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Delay.Affine.cap_cycle
+}
+audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Delay.Affine.law
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Delay.Affine.initial_phase
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Delay.Affine.literal
@@ -113709,8 +113914,6 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Relay.pins
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Relay.observed
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Relay.visited
-}
-audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Relay.received
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Relay.periodic
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Relay.transfer
@@ -113752,6 +113955,8 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.facts
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.slots
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.length
+}
+audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.verified
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.runOps
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.runSlot
@@ -113791,8 +113996,6 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.put
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.initial
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.stored
-}
-audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.panel
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.display
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Fork.pins
@@ -113834,6 +114037,8 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Tree.stored
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Tree.panel
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Tree.shownAt
+}
+audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Tree.pins
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Tree.observed
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Tree.periodic
@@ -113873,8 +114078,6 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Forest.step
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Forest.phase
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Forest.storedLabel
-}
-audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Forest.runSlot
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Forest.Loaded.next
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Forest.Loaded.later
@@ -113916,6 +114119,8 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Beacon.guardThree
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Beacon.checkOne
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Beacon.checkThree
+}
+audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Beacon.shorter
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Beacon.longer
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Intake.Beacon.clash
@@ -113955,8 +114160,6 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.bridge
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.arc
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.length
-}
-audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.append
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.execute
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.shiftFive
@@ -113998,6 +114201,8 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Selector.sendOK
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Selector.sendLength
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Selector.exitOK
+}
+audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Selector.trainLength
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Selector.sizeSlot
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Selector.one
@@ -114037,8 +114242,6 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Radix.runSlot
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Radix.positive
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Radix.Stored.arm
-}
-audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Radix.bootFrom
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Radix.boot
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Radix.Armed.pins
@@ -114080,6 +114283,8 @@ audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Radix.Running.ordered
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Radix.Running.occurrence
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Radix.patchSize
+}
+audit_batch {
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.Radix.filmRuns
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.previous
 #print axioms Rule30.DrumPitch.Carry.Duplex.Socket.Logic.periodic
@@ -114119,8 +114324,6 @@ audit_batch {
 #print axioms Rule30.Diagonal.Packets.Ray.adjacent
 #print axioms Rule30.Diagonal.Packets.Ray.stopped
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.unmarked
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.digitLocal
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.openPeriod
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.openRoot
@@ -114162,6 +114365,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Port.data
 #print axioms Rule30.Penta.Toll.Swift.Port.loaded
 #print axioms Rule30.Penta.Toll.Swift.Port.Trace.spacing
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.fromEastPeriod
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.rootEast
 #print axioms Rule30.Penta.Toll.Swift.Nine.Code.holdWest
@@ -114201,8 +114406,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Port.Runs.fires
 #print axioms Rule30.Penta.Toll.Swift.Port.Runs.trace
 #print axioms Rule30.Penta.Toll.Swift.Port.Runs.agree
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Port.Runs.taps
 #print axioms Rule30.Penta.Toll.Swift.Nine.Repeat.every
 #print axioms Rule30.Penta.Toll.Swift.Nine.Repeat.sensor
@@ -114244,6 +114447,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Trail.three
 #print axioms Rule30.Penta.Toll.Swift.Trail.back
 #print axioms Rule30.Penta.Toll.Swift.Trail.earlier
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Trail.endBound
 #print axioms Rule30.Penta.Toll.Swift.Trail.read
 #print axioms Rule30.Penta.Toll.Swift.Trail.widths
@@ -114283,8 +114488,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Trail.finalBlock
 #print axioms Rule30.Penta.Toll.Swift.Trail.bridgeHigh
 #print axioms Rule30.Penta.Toll.Swift.Trail.tickingHigh
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Port.live
 #print axioms Rule30.Penta.Toll.Swift.Port.watch
 #print axioms Rule30.Penta.Toll.Swift.Port.plain
@@ -114326,6 +114529,8 @@ audit_batch {
 #print axioms Rule30.TrackTerminal.repeatedly
 #print axioms Rule30.TrackTerminal.script
 #print axioms Rule30.TrackTerminal.flags
+}
+audit_batch {
 #print axioms Rule30.TrackTerminal.four
 #print axioms Rule30.TrackTerminal.safe
 #print axioms Rule30.TrackTerminal.data_size
@@ -114365,8 +114570,6 @@ audit_batch {
 #print axioms Rule30.TrackFlag.Mount.lower
 #print axioms Rule30.TrackFlag.Mount.upper
 #print axioms Rule30.TrackFlag.Mount.physical
-}
-audit_batch {
 #print axioms Rule30.TrackFlag.prepared
 #print axioms Rule30.TrackFlag.readAt
 #print axioms Rule30.TrackFlag.literal
@@ -114408,6 +114611,8 @@ audit_batch {
 #print axioms Rule30.TrackFlag.Fixed.compactHead
 #print axioms Rule30.TrackFlag.Fixed.stem
 #print axioms Rule30.TrackFlag.Fixed.prefixRaw
+}
+audit_batch {
 #print axioms Rule30.TrackFlag.Fixed.commonLength
 #print axioms Rule30.TrackFlag.Fixed.commonCell
 #print axioms Rule30.TrackFlag.Fixed.measured
@@ -114447,8 +114652,6 @@ audit_batch {
 #print axioms Rule30.TrackFlag.Start.anchored
 #print axioms Rule30.TrackFlag.Start.unique
 #print axioms Rule30.TrackFlag.Alarm.launches
-}
-audit_batch {
 #print axioms Rule30.TrackFlag.Alarm.physical
 #print axioms Rule30.TrackFlag.Alarm.actual
 #print axioms Rule30.TrackFlag.Alarm.cm
@@ -114490,6 +114693,8 @@ audit_batch {
 #print axioms Rule30.TrackFlag.Scanner.interval
 #print axioms Rule30.TrackFlag.Scanner.openBit
 #print axioms Rule30.TrackFlag.Scanner.atStart
+}
+audit_batch {
 #print axioms Rule30.TrackFlag.Scanner.compare
 #print axioms Rule30.TrackFlag.Mask.read
 #print axioms Rule30.TrackFlag.Mask.west
@@ -114529,8 +114734,6 @@ audit_batch {
 #print axioms Rule30.TrackQuorum.age
 #print axioms Rule30.TrackQuorum.mark
 #print axioms Rule30.TrackQuorum.split
-}
-audit_batch {
 #print axioms Rule30.TrackQuorum.head
 #print axioms Rule30.TrackQuorum.joined
 #print axioms Rule30.TrackQuorum.onset
@@ -114572,6 +114775,8 @@ audit_batch {
 #print axioms Rule30.TrackQuorum.pair_false
 #print axioms Rule30.TrackQuorum.loopEdge
 #print axioms Rule30.TrackQuorum.parity
+}
+audit_batch {
 #print axioms Rule30.TrackQuorum.three
 #print axioms Rule30.TrackQuorum.Quiet.unique
 #print axioms Rule30.TrackQuorum.Unique.single
@@ -114611,8 +114816,6 @@ audit_batch {
 #print axioms Rule30.TrackQuorum.Half.common
 #print axioms Rule30.TrackQuorum.Half.length
 #print axioms Rule30.TrackQuorum.Half.stretch
-}
-audit_batch {
 #print axioms Rule30.TrackQuorum.Half.same
 #print axioms Rule30.TrackQuorum.Half.moving
 #print axioms Rule30.TrackQuorum.Half.twin
@@ -114654,6 +114857,8 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Attach.all
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Cycle.arm
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Cycle.closed
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Cycle.western
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.FIFO.periodic
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.FIFO.step
@@ -114693,8 +114898,6 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.FIFO.Paired.read
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.FIFO.Paired.lamp
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.FIFO.Paired.shared
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.FIFO.Paired.storage
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.FIFO.place
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.FIFO.Across.trace
@@ -114736,6 +114939,8 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Wide.periodBound
 #print axioms Rule30.TrackPairRead.Wide.pitchBound
 #print axioms Rule30.TrackPairRead.Wide.quota
+}
+audit_batch {
 #print axioms Rule30.TrackPairRead.Wide.workspace
 #print axioms Rule30.TrackPairRead.Wide.atTime
 #print axioms Rule30.TrackPairRead.Wide.atOrdinaryTime
@@ -114775,8 +114980,6 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Control.oddShift
 #print axioms Rule30.TrackPairRead.Control.value
 #print axioms Rule30.TrackPairRead.Control.factor
-}
-audit_batch {
 #print axioms Rule30.TrackPairRead.Control.divides
 #print axioms Rule30.TrackPairRead.Control.buffer
 #print axioms Rule30.TrackPairRead.Control.bounds
@@ -114818,6 +115021,8 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Control.Walk.one
 #print axioms Rule30.TrackPairRead.Control.Walk.speed
 #print axioms Rule30.TrackPairRead.Control.Walk.order
+}
+audit_batch {
 #print axioms Rule30.TrackPairRead.Control.Walk.range
 #print axioms Rule30.TrackPairRead.Control.Walk.constant
 #print axioms Rule30.TrackPairRead.Control.Walk.cm2
@@ -114857,8 +115062,6 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Wide.mask
 #print axioms Rule30.TrackPairRead.Wide.differ
 #print axioms Rule30.TrackPairRead.Wide.small.next
-}
-audit_batch {
 #print axioms Rule30.TrackPairRead.Wide.highDigit
 #print axioms Rule30.TrackPairRead.Wide.detectEq
 #print axioms Rule30.TrackPairRead.Wide.oneColumn
@@ -114900,6 +115103,8 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Nine.addressCorrect
 #print axioms Rule30.TrackPairRead.Nine.bounded
 #print axioms Rule30.TrackPairRead.Nine.speedBound
+}
+audit_batch {
 #print axioms Rule30.TrackPairRead.Nine.observed
 #print axioms Rule30.TrackPairRead.Nine.recurring
 #print axioms Rule30.TrackPairRead.Nine.fixed
@@ -114939,8 +115144,6 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Nine.before
 #print axioms Rule30.TrackPairRead.Nine.through
 #print axioms Rule30.TrackPairRead.Nine.last
-}
-audit_batch {
 #print axioms Rule30.TrackPairRead.Nine.paid
 #print axioms Rule30.TrackPairRead.Nine.paused
 #print axioms Rule30.TrackPairRead.Nine.copyTrial
@@ -114966,6 +115169,7 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Nine.Reader.zero
 #print axioms Rule30.TrackPairRead.Nine.Reader.one
 #print axioms Rule30.TrackPairRead.Nine.Reader.ended
+#print axioms Rule30.TrackPairRead.Nine.recent
 #print axioms Rule30.TrackPairRead.history
 #print axioms Rule30.TrackPairRead.atStrobe
 #print axioms Rule30.TrackPairRead.arbitrary
@@ -114981,6 +115185,8 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Four.whenHigh
 #print axioms Rule30.TrackPairRead.Four.onData
 #print axioms Rule30.TrackPairRead.Four.tail
+}
+audit_batch {
 #print axioms Rule30.TrackPairRead.Four.cm2
 #print axioms Rule30.TrackPairRead.Four.twinCM
 #print axioms Rule30.TrackPairRead.Wide.back
@@ -115021,8 +115227,6 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Serial.exactAt
 #print axioms Rule30.TrackPairRead.fixed
 #print axioms Rule30.TrackPairRead.twin
-}
-audit_batch {
 #print axioms Rule30.TrackPairRead.cm2
 #print axioms Rule30.TrackPairRead.twinCM
 #print axioms Rule30.TrackPairRead.Short.limited
@@ -115063,6 +115267,8 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Shift.decideShift
 #print axioms Rule30.TrackPairRead.Short.formula
 #print axioms Rule30.TrackPairRead.Short.sizeBound
+}
+audit_batch {
 #print axioms Rule30.TrackPairRead.Short.shrink
 #print axioms Rule30.TrackPairRead.Short.byDate
 #print axioms Rule30.TrackPairRead.Short.late
@@ -115103,8 +115309,6 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Short.positive
 #print axioms Rule30.TrackPairRead.Short.ascending
 #print axioms Rule30.TrackPairRead.Short.monotone
-}
-audit_batch {
 #print axioms Rule30.TrackPairRead.Short.opened
 #print axioms Rule30.TrackPairRead.Short.ordered
 #print axioms Rule30.TrackPairRead.Short.separated
@@ -115145,6 +115349,8 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Single.closeMark
 #print axioms Rule30.TrackPairRead.Single.forbidden
 #print axioms Rule30.TrackPairRead.Single.steady
+}
+audit_batch {
 #print axioms Rule30.TrackPairRead.Single.atRay
 #print axioms Rule30.TrackPairRead.Single.license
 #print axioms Rule30.TrackPairRead.Single.near
@@ -115185,8 +115391,6 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Single.quietShift
 #print axioms Rule30.TrackPairRead.Single.decideShift
 #print axioms Rule30.TrackPairRead.Single.separates
-}
-audit_batch {
 #print axioms Rule30.TrackPairRead.Single.localize
 #print axioms Rule30.TrackPairRead.Single.window
 #print axioms Rule30.TrackPairRead.Single.exact
@@ -115202,6 +115406,53 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Serial.valid
 #print axioms Rule30.TrackPairRead.Serial.separate
 #print axioms Rule30.TrackPairRead.Serial.inside
+#print axioms Rule30.TrackPairRead.Snapshot.selfBase
+#print axioms Rule30.TrackPairRead.Snapshot.baseValid
+#print axioms Rule30.TrackPairRead.Snapshot.matchWord
+#print axioms Rule30.TrackPairRead.Snapshot.zeros
+#print axioms Rule30.TrackPairRead.Snapshot.physical
+#print axioms Rule30.TrackPairRead.Snapshot.narrowBound
+#print axioms Rule30.TrackPairRead.Snapshot.directBound
+#print axioms Rule30.TrackPairRead.Snapshot.directSize
+#print axioms Rule30.TrackPairRead.Snapshot.band
+#print axioms Rule30.TrackPairRead.Snapshot.whenAsked
+#print axioms Rule30.TrackPairRead.Snapshot.asked
+#print axioms Rule30.TrackPairRead.Snapshot.current
+#print axioms Rule30.TrackPairRead.Snapshot.atTick
+#print axioms Rule30.TrackPairRead.Snapshot.rim
+#print axioms Rule30.TrackPairRead.Snapshot.uniqueRim
+#print axioms Rule30.TrackPairRead.Snapshot.recover
+#print axioms Rule30.TrackPairRead.Snapshot.sameRow
+#print axioms Rule30.TrackPairRead.Snapshot.fixedEdge
+#print axioms Rule30.TrackPairRead.Snapshot.twinEdge
+#print axioms Rule30.TrackPairRead.Snapshot.selected
+#print axioms Rule30.TrackPairRead.Snapshot.inspectCorrect
+#print axioms Rule30.TrackPairRead.Snapshot.atRow
+#print axioms Rule30.TrackPairRead.Snapshot.suffix
+#print axioms Rule30.TrackPairRead.Snapshot.residual
+#print axioms Rule30.TrackPairRead.Snapshot.filterCorrect
+}
+audit_batch {
+#print axioms Rule30.TrackPairRead.Snapshot.countCorrect
+#print axioms Rule30.TrackPairRead.Snapshot.expected
+#print axioms Rule30.TrackPairRead.Snapshot.reduced
+#print axioms Rule30.TrackPairRead.Snapshot.shift
+#print axioms Rule30.TrackPairRead.Snapshot.target
+#print axioms Rule30.TrackPairRead.Snapshot.slower
+#print axioms Rule30.TrackPairRead.Snapshot.repeatTrial
+#print axioms Rule30.TrackPairRead.Snapshot.late
+#print axioms Rule30.TrackPairRead.Snapshot.allTimes
+#print axioms Rule30.TrackPairRead.Snapshot.fixed
+#print axioms Rule30.TrackPairRead.Snapshot.twin
+#print axioms Rule30.TrackPairRead.Snapshot.evenDigit
+#print axioms Rule30.TrackPairRead.Snapshot.invisible
+#print axioms Rule30.TrackPairRead.Snapshot.sufficient
+#print axioms Rule30.TrackPairRead.Snapshot.twoPerDigit
+#print axioms Rule30.TrackPairRead.Snapshot.low
+#print axioms Rule30.TrackPairRead.Snapshot.sparse
+#print axioms Rule30.TrackPairRead.Snapshot.complete
+#print axioms Rule30.TrackPairRead.Snapshot.fixedReader
+#print axioms Rule30.TrackPairRead.Snapshot.twinReader
 #print axioms Rule30.TrackPairRead.Station.translation
 #print axioms Rule30.TrackPairRead.Station.encoded
 #print axioms Rule30.TrackPairRead.Station.orbit
@@ -115262,13 +115513,13 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Wide.move
 #print axioms Rule30.TrackPairRead.Wide.chunksAt
 #print axioms Rule30.TrackPairRead.Wide.count
+}
+audit_batch {
 #print axioms Rule30.TrackPairRead.Wide.encode
 #print axioms Rule30.TrackPairRead.Wide.rawAt
 #print axioms Rule30.TrackPairRead.Wide.compiled
 #print axioms Rule30.TrackPairRead.sample
 #print axioms Rule30.TrackPairRead.verified
-}
-audit_batch {
 #print axioms Rule30.TrackPairRead.result
 #print axioms Rule30.TrackPairRead.bound
 #print axioms Rule30.TrackPairRead.shift
@@ -115344,13 +115595,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.BoardBound.minimum
 #print axioms Rule30.ForwardLoom.Bobbin.BoardBound.timely
 #print axioms Rule30.ForwardLoom.Bobbin.BoardBound.shortOffset
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.BoardBound.bySpan
 #print axioms Rule30.ForwardLoom.Bobbin.BoardBound.byEvent
 #print axioms Rule30.ForwardLoom.Bobbin.BoardBound.sourceBudget
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.encoded
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.two
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.three
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.four
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.settle
@@ -115426,13 +115677,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.size
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.prepare
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.advance
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.mark
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.joined
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.dark
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.layout
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.payment
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.copy
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.rib
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Lace.Return.loop
@@ -115508,13 +115759,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.BoardTail.enough
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.BoardTail.cheap
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.BoardTail.simple
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.BoardTail.high
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.BoardTail.carry
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.BoardTail.quiet
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.BoardTail.room
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.BoardTail.twoWaves
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.BoardTail.endDate
 #print axioms Rule30.ForwardLoom.Bobbin.BoardBound.beforeEnd
 #print axioms Rule30.ForwardLoom.Bobbin.BoardBound.bounded
@@ -115590,13 +115841,13 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Direct.Test.rotate
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Direct.Test.third
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Direct.route
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Direct.Test.aPath
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Direct.Test.bPath
 #print axioms Rule30.TrackQuorum.Phase.lower
 #print axioms Rule30.TrackQuorum.Phase.change
 #print axioms Rule30.TrackQuorum.Phase.complete
-}
-audit_batch {
 #print axioms Rule30.TrackQuorum.Phase.unique
 #print axioms Rule30.TrackQuorum.Phase.sameMod
 #print axioms Rule30.TrackQuorum.Phase.missing
@@ -115672,13 +115923,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.parsed
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.distinct
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.excluded
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.restart
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.odd
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.atKey
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.seated
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.only
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.westWall
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.limitBlank
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.visible
@@ -115754,13 +116005,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.simultaneous
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.highEnd
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.highs
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.finish
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.below
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.above
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.triple
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.observed
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.table
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.lives
 #print axioms Rule30.ForwardLoom.Bobbin.Guard.short
@@ -115836,13 +116087,13 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Select.rotation
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Select.Test.rotate
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Select.Test.delay
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Select.Test.remote
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Select.Test.trail
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Select.Test.firstLamp
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Select.Test.half
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Grow.live
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Grow.earlier
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Grow.split
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Grow.block
@@ -115918,13 +116169,13 @@ audit_batch {
 #print axioms Rule30.TrackQuorum.Duet.framePrefix
 #print axioms Rule30.TrackQuorum.Duet.cells
 #print axioms Rule30.TrackQuorum.Duet.bankPrefix
+}
+audit_batch {
 #print axioms Rule30.TrackQuorum.Duet.diverge
 #print axioms Rule30.TrackQuorum.Duet.gap
 #print axioms Rule30.TrackQuorum.Duet.growing
 #print axioms Rule30.TrackQuorum.Duet.onset
 #print axioms Rule30.TrackQuorum.Duet.unpacked
-}
-audit_batch {
 #print axioms Rule30.TrackQuorum.Duet.readName
 #print axioms Rule30.TrackQuorum.Duet.code
 #print axioms Rule30.TrackQuorum.Duet.factor
@@ -116000,13 +116251,13 @@ audit_batch {
 #print axioms Rule30.TrackFlag.Glide.Raw.actual
 #print axioms Rule30.TrackFlag.Glide.Raw.consistent
 #print axioms Rule30.TrackFlag.Glide.Raw.sound
+}
+audit_batch {
 #print axioms Rule30.TrackFlag.Glide.Raw.event
 #print axioms Rule30.TrackFlag.Glide.Raw.emits
 #print axioms Rule30.TrackFlag.Glide.Raw.pulseTag
 #print axioms Rule30.TrackFlag.Glide.Raw.signed
 #print axioms Rule30.TrackFlag.Glide.Raw.signsAt
-}
-audit_batch {
 #print axioms Rule30.TrackFlag.Glide.Raw.between
 #print axioms Rule30.TrackFlag.Glide.Raw.recall
 #print axioms Rule30.TrackFlag.Glide.Raw.same
@@ -116082,13 +116333,13 @@ audit_batch {
 #print axioms Rule30.TrackFlag.Glide.Cruise.deep
 #print axioms Rule30.TrackFlag.Glide.Cruise.slope
 #print axioms Rule30.TrackFlag.Glide.Cruise.transit
+}
+audit_batch {
 #print axioms Rule30.TrackFlag.Glide.Cruise.ordinary
 #print axioms Rule30.TrackFlag.Glide.Cruise.speed
 #print axioms Rule30.TrackFlag.Glide.Cruise.bounded
 #print axioms Rule30.TrackFlag.Glide.Cruise.blank
 #print axioms Rule30.TrackFlag.Glide.Cruise.startBlank
-}
-audit_batch {
 #print axioms Rule30.TrackFlag.Glide.Cruise.arrival
 #print axioms Rule30.TrackFlag.Glide.Cruise.event
 #print axioms Rule30.TrackFlag.Glide.Cruise.labeled
@@ -116164,13 +116415,13 @@ audit_batch {
 #print axioms Rule30.TrackQuorum.Pursuit.westward
 #print axioms Rule30.TrackQuorum.Pursuit.edge
 #print axioms Rule30.TrackQuorum.Pursuit.dichotomy
+}
+audit_batch {
 #print axioms Rule30.TrackQuorum.Pursuit.visits
 #print axioms Rule30.TrackQuorum.Pursuit.returns
 #print axioms Rule30.TrackQuorum.Pursuit.periodic
 #print axioms Rule30.TrackQuorum.Pursuit.universal
 #print axioms Rule30.TrackQuorum.Pursuit.covered
-}
-audit_batch {
 #print axioms Rule30.TrackQuorum.Pursuit.lock
 #print axioms Rule30.TrackQuorum.Pursuit.recurrence
 #print axioms Rule30.TrackQuorum.Pursuit.readLeft
@@ -116246,13 +116497,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.phase4
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.sweep
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.early
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.installed
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.origin
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.later
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.started
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.earlier
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.starts
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.prior
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.report
@@ -116328,13 +116579,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.Shot.criterion
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.vectorEq
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.projected
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.Port.present
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.Port.tracks
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.Port.observed
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.Port.writes
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.signal
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.difference
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.separate
 #print axioms Rule30.ForwardLoom.Bobbin.Weft.contrast
@@ -116410,13 +116661,13 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.time
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.update
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.ordered
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.terminal
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.source
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.final
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.Ordered.snapshot
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.Ordered.first
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.physical
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Capacity.blank
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Capacity.marker
@@ -116492,13 +116743,13 @@ audit_batch {
 #print axioms Rule30.TrackFlag.Walk.Reader.cm2
 #print axioms Rule30.TrackFlag.Walk.Reader.twinCM
 #print axioms Rule30.TrackFlag.Walk.interval
+}
+audit_batch {
 #print axioms Rule30.TrackFlag.Walk.quietAt
 #print axioms Rule30.TrackFlag.Walk.blankInterval
 #print axioms Rule30.TrackFlag.Walk.finalView
 #print axioms Rule30.TrackFlag.Walk.reached
 #print axioms Rule30.TrackFlag.Walk.endSeen
-}
-audit_batch {
 #print axioms Rule30.TrackFlag.Walk.only
 #print axioms Rule30.TrackFlag.Walk.occurs
 #print axioms Rule30.TrackFlag.Walk.atTick
@@ -116574,13 +116825,13 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Alternating.localTest
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Alternating.criterion
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Alternating.station
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.read
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.Starts.level
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.compare
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.identical
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.path
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.Infinite.start
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Transfer.returns
 #print axioms Rule30.TrackFlag.Walk.Duo.increment
@@ -116656,13 +116907,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Alphabet.opening
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Alphabet.shift
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Alphabet.growth
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Alphabet.persists
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Alphabet.normal
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Alphabet.live
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Alphabet.blocks
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Alphabet.entry
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.split
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.erased
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.essential
@@ -116738,13 +116989,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.repeated
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.changeable
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.balanced
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.same
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.chronology
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.physical
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.distinct
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.chosen
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.cutEq
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.changed
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Gate.suppress
@@ -116820,13 +117071,13 @@ audit_batch {
 #print axioms Rule30.TrackQuorum.Bank.restored
 #print axioms Rule30.TrackQuorum.Bank.stored
 #print axioms Rule30.TrackQuorum.Bank.opened
+}
+audit_batch {
 #print axioms Rule30.TrackQuorum.Bank.updated
 #print axioms Rule30.TrackQuorum.Bank.forward
 #print axioms Rule30.TrackQuorum.Bank.causal
 #print axioms Rule30.TrackQuorum.Bank.discovery
 #print axioms Rule30.TrackQuorum.Bank.listen
-}
-audit_batch {
 #print axioms Rule30.TrackQuorum.Bank.earlier
 #print axioms Rule30.TrackQuorum.Bank.result
 #print axioms Rule30.TrackQuorum.Bank.accepts
@@ -116902,13 +117153,13 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.unique
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.high
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.Timed.marked
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.Timed.before
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.Timed.later
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.Timed.aligned
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.slide
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.dates
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.match_iff
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.register
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Sync.read
@@ -116984,13 +117235,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.middleReads
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.endHead
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.finish
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.zeroNear
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.ready
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.startLength
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.encoded
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.enroll
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.replace
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.choices
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Tally.double
@@ -117066,13 +117317,13 @@ audit_batch {
 #print axioms Rule30.TrackFlag.Slate.phase
 #print axioms Rule30.TrackFlag.Slate.digits
 #print axioms Rule30.TrackFlag.Slate.byColumn
+}
+audit_batch {
 #print axioms Rule30.TrackFlag.Slate.firstRow
 #print axioms Rule30.TrackFlag.Slate.nextRow
 #print axioms Rule30.TrackFlag.Slate.byRow
 #print axioms Rule30.TrackFlag.Slate.parsed
 #print axioms Rule30.TrackFlag.Slate.flagTable
-}
-audit_batch {
 #print axioms Rule30.TrackFlag.Slate.keys
 #print axioms Rule30.TrackFlag.Slate.bounded
 #print axioms Rule30.TrackFlag.Slate.slices
@@ -117148,13 +117399,13 @@ audit_batch {
 #print axioms Rule30.TrackFlag.Walk.Feed.leaves
 #print axioms Rule30.TrackFlag.Slate.shift
 #print axioms Rule30.TrackFlag.Slate.checked
+}
+audit_batch {
 #print axioms Rule30.TrackFlag.Slate.consistent
 #print axioms Rule30.TrackFlag.Slate.prior
 #print axioms Rule30.TrackFlag.Slate.sound
 #print axioms Rule30.TrackFlag.Slate.positive
 #print axioms Rule30.TrackFlag.Slate.length
-}
-audit_batch {
 #print axioms Rule30.TrackFlag.Slate.tight
 #print axioms Rule30.TrackFlag.Slate.low
 #print axioms Rule30.TrackFlag.Slate.power
@@ -117230,13 +117481,13 @@ audit_batch {
 #print axioms Rule30.TrackQuorum.DFA.Five.number
 #print axioms Rule30.TrackQuorum.DFA.Five.ranking
 #print axioms Rule30.TrackQuorum.DFA.Five.index
+}
+audit_batch {
 #print axioms Rule30.TrackQuorum.DFA.Five.skeleton
 #print axioms Rule30.TrackQuorum.DFA.Five.decimals
 #print axioms Rule30.TrackQuorum.DFA.Five.compile
 #print axioms Rule30.TrackQuorum.DFA.Five.collectSound
 #print axioms Rule30.TrackQuorum.DFA.Five.transcript
-}
-audit_batch {
 #print axioms Rule30.TrackQuorum.DFA.Five.sampled
 #print axioms Rule30.TrackQuorum.DFA.Five.noWait
 #print axioms Rule30.TrackQuorum.DFA.Five.settle
@@ -117312,13 +117563,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.startLate
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.growthTest
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.suffix
+}
+audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.blocked
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.limits
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.distinct
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.mark
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.known
-}
-audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.modify
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.edited
 #print axioms Rule30.ForwardLoom.Bobbin.Trit.Wheel.change
@@ -117394,13 +117645,13 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.large
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.after
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.sweep
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.episode
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.atDate
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.cadence
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.two
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.pair
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.turn
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.trace
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.reach
@@ -117476,13 +117727,13 @@ audit_batch {
 #print axioms Rule30.TrackPairRead.Solo.straddle
 #print axioms Rule30.TrackPairRead.Solo.speed
 #print axioms Rule30.TrackPairRead.Solo.paused
+}
+audit_batch {
 #print axioms Rule30.TrackPairRead.Solo.during
 #print axioms Rule30.TrackPairRead.Solo.before
 #print axioms Rule30.TrackPairRead.Solo.through
 #print axioms Rule30.TrackPairRead.Solo.after
 #print axioms Rule30.TrackPairRead.Solo.sixth
-}
-audit_batch {
 #print axioms Rule30.TrackPairRead.Solo.coast
 #print axioms Rule30.TrackPairRead.Solo.four
 #print axioms Rule30.TrackPairRead.Solo.five
@@ -117558,13 +117809,13 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.timing
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Active.wait
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Active.nextVisit
+}
+audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.train
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.measured
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.since
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.detector
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.initialGaps
-}
-audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Infinite.size
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Infinite.reports
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Infinite.aperiodic
@@ -117620,4 +117871,344 @@ audit_batch {
 #print axioms Rule30.TrackQuorum.DFA.Predict.decision
 #print axioms Rule30.TrackQuorum.DFA.Predict.fixedDecision
 #print axioms Rule30.TrackQuorum.DFA.Predict.twinDecision
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.test
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.down
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.right
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.agree
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.limit
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.adapt
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.localTest
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.verdict
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.criterion
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.search
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.shared
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.allTime
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.sync
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.lock
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.follow
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.lag
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.alarms
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Sparse.Reversing.shifted
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.leadStep
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.centerStep
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.step
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.headLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.leadLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.centerLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.cellLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.individual
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.weight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.measure
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.equalPhase
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.bend
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.alignment
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.one
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.different
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.broadcast
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.dates
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.order
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.readyBase
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.ready
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.countBase
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.count
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.piece
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.checked
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.Signal.start
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.actual
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.automatic
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.schedule
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.splitAtThree
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.change
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.slide
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.point
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.phases
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.observe
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.forward
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.untouched
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.flipped
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.downstream
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.fan
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.unedited
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.forceSize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.commands
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.forced
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.enough
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.sync
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.machine
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.write
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.packet
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.ports
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.channels
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.link
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.renew
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.variations
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.chain
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.physicalAlarm
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.visits
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.allPairs
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.beyond
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.tailLow
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.before
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.relay
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.bodyStep
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.bodySize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.pageSize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.beginRun
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.turn
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.runs
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.lap
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.live
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.Signal.base
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.send
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.Sent.next
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.endAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.compareRuns
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.splitAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gear.Shunt.paired
+#print axioms Rule30.TrackPairRead.Pocket.successor
+#print axioms Rule30.TrackPairRead.Pocket.increasing
+#print axioms Rule30.TrackPairRead.Pocket.earlier
+#print axioms Rule30.TrackPairRead.Pocket.indexed
+#print axioms Rule30.TrackPairRead.Pocket.injective
+}
+audit_batch {
+#print axioms Rule30.TrackPairRead.Pocket.size
+#print axioms Rule30.TrackPairRead.Pocket.bound
+#print axioms Rule30.TrackPairRead.Pocket.initial
+#print axioms Rule30.TrackPairRead.Pocket.loaded
+#print axioms Rule30.TrackPairRead.Pocket.launching
+#print axioms Rule30.TrackPairRead.Pocket.consuming
+#print axioms Rule30.TrackPairRead.Pocket.decoding
+#print axioms Rule30.TrackPairRead.Pocket.pushing
+#print axioms Rule30.TrackPairRead.Pocket.kept
+#print axioms Rule30.TrackPairRead.Pocket.cleaned
+#print axioms Rule30.TrackPairRead.Pocket.started
+#print axioms Rule30.TrackPairRead.Pocket.taken
+#print axioms Rule30.TrackPairRead.Pocket.unpacked
+#print axioms Rule30.TrackPairRead.Pocket.fed
+#print axioms Rule30.TrackPairRead.Pocket.restart
+#print axioms Rule30.TrackPairRead.Pocket.timing
+#print axioms Rule30.TrackPairRead.Pocket.unique
+#print axioms Rule30.TrackPairRead.Pocket.appended
+#print axioms Rule30.TrackPairRead.Pocket.after
+#print axioms Rule30.TrackPairRead.Pocket.monotone
+#print axioms Rule30.TrackPairRead.Pocket.endBase
+#print axioms Rule30.TrackPairRead.Pocket.ordered
+#print axioms Rule30.TrackPairRead.Pocket.distinguish
+#print axioms Rule30.TrackPairRead.Pocket.empty
+#print axioms Rule30.TrackPairRead.Pocket.receiving
+#print axioms Rule30.TrackPairRead.Pocket.compact
+#print axioms Rule30.TrackPairRead.Pocket.stored
+#print axioms Rule30.TrackPairRead.Pocket.packed
+#print axioms Rule30.TrackPairRead.Pocket.sampling
+#print axioms Rule30.TrackPairRead.Pocket.consistent
+#print axioms Rule30.TrackPairRead.Pocket.active
+#print axioms Rule30.TrackPairRead.Pocket.follows
+#print axioms Rule30.TrackPairRead.Pocket.agrees
+#print axioms Rule30.TrackPairRead.Pocket.atTick
+#print axioms Rule30.TrackPairRead.Pocket.tail
+#print axioms Rule30.TrackPairRead.Pocket.cm2
+#print axioms Rule30.TrackPairRead.Pocket.twinCM
+#print axioms Rule30.TrackQuorum.Bank.Cost.changed
+#print axioms Rule30.TrackQuorum.Bank.Cost.Edit.later
+#print axioms Rule30.TrackQuorum.Bank.Cost.Edit.west
+#print axioms Rule30.TrackQuorum.Bank.Cost.unchanged
+#print axioms Rule30.TrackQuorum.Bank.Cost.Extend.same
+#print axioms Rule30.TrackQuorum.Bank.Cost.Extend.before
+#print axioms Rule30.TrackQuorum.Bank.Cost.force
+#print axioms Rule30.TrackQuorum.Bank.Cost.feed
+#print axioms Rule30.TrackQuorum.Bank.Cost.load
+#print axioms Rule30.TrackQuorum.Bank.Cost.memoryEq
+#print axioms Rule30.TrackQuorum.Bank.Cost.Extend.memory
+#print axioms Rule30.TrackQuorum.Bank.Cost.agree
+#print axioms Rule30.TrackQuorum.Bank.Cost.programmed
+#print axioms Rule30.TrackQuorum.Bank.Cost.Delay.slide
+#print axioms Rule30.TrackQuorum.Bank.Cost.different
+#print axioms Rule30.TrackQuorum.Bank.Cost.bound
+#print axioms Rule30.TrackQuorum.Bank.Cost.growing
+#print axioms Rule30.TrackQuorum.Bank.Cost.unbounded
+#print axioms Rule30.TrackQuorum.Bank.Cost.first
+#print axioms Rule30.TrackQuorum.Bank.Cost.east
+#print axioms Rule30.TrackQuorum.Bank.Cost.ray
+#print axioms Rule30.TrackQuorum.Bank.Cost.pair
+#print axioms Rule30.TrackQuorum.Bank.Cost.legal
+#print axioms Rule30.TrackQuorum.Bank.Cost.tick
+#print axioms Rule30.TrackQuorum.Bank.Cost.phaseAt
+#print axioms Rule30.TrackQuorum.Bank.Cost.phaseLater
+#print axioms Rule30.TrackQuorum.Bank.Cost.short
+#print axioms Rule30.TrackQuorum.Bank.Cost.residue
+#print axioms Rule30.TrackQuorum.Bank.Cost.recover
+#print axioms Rule30.TrackQuorum.Bank.Cost.readable
+#print axioms Rule30.TrackQuorum.Bank.Cost.exponential
+#print axioms Rule30.TrackQuorum.Bank.Cost.larger
+#print axioms Rule30.TrackQuorum.Bank.Cost.family
+#print axioms Rule30.TrackQuorum.Bank.Cost.loop
+#print axioms Rule30.TrackQuorum.Bank.Cost.fixed
+#print axioms Rule30.TrackQuorum.Bank.Cost.twin
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.arithmetic
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.gate5
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Active.gate
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Active.feedback
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Active.equations
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Active.fifo
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Active.returned
+}
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Active.decode
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.size
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.correct
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.stays
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.bits
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.flagContacts
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.taps
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.status
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.output
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.first
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.advance
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.emptyQ
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.stepQ
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.stepV
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.compose
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.digit
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.block
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.increment
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.sum
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.steady
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.debit
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.grows
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.when
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.ending
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.silent
+#print axioms Rule30.TrackPairRead.Fresh.rises
+#print axioms Rule30.TrackPairRead.Fresh.trained
+#print axioms Rule30.TrackPairRead.Fresh.timely
+#print axioms Rule30.TrackPairRead.Fresh.inBlock
+#print axioms Rule30.TrackPairRead.Fresh.eventuallyAwake
+#print axioms Rule30.TrackPairRead.Fresh.first
+#print axioms Rule30.TrackPairRead.Fresh.newBlock
+#print axioms Rule30.TrackPairRead.Fresh.eventuallyLocked
+#print axioms Rule30.TrackPairRead.Fresh.eventuallyEqual
+#print axioms Rule30.TrackPairRead.Fresh.gateUnique
+#print axioms Rule30.TrackPairRead.Fresh.encoded
+#print axioms Rule30.TrackPairRead.Fresh.unique
+#print axioms Rule30.TrackPairRead.Fresh.pocketUnique
+#print axioms Rule30.TrackPairRead.Fresh.soloUnique
+#print axioms Rule30.TrackPairRead.Fresh.size
+#print axioms Rule30.TrackPairRead.Fresh.bound
+#print axioms Rule30.TrackPairRead.Fresh.soloBound
+#print axioms Rule30.TrackPairRead.Fresh.progress
+#print axioms Rule30.TrackPairRead.Fresh.enough
+#print axioms Rule30.TrackPairRead.Fresh.shifted
+#print axioms Rule30.TrackPairRead.Fresh.lifted
+#print axioms Rule30.TrackPairRead.Fresh.available
+#print axioms Rule30.TrackPairRead.Fresh.needed
+#print axioms Rule30.TrackPairRead.Fresh.detected
+#print axioms Rule30.TrackPairRead.Fresh.more
+#print axioms Rule30.TrackPairRead.Fresh.startTracks
+#print axioms Rule30.TrackPairRead.Fresh.joined
+#print axioms Rule30.TrackPairRead.Fresh.remains
+#print axioms Rule30.TrackPairRead.Fresh.evenTail
+#print axioms Rule30.TrackPairRead.Fresh.genuine
+#print axioms Rule30.TrackPairRead.Fresh.position
+#print axioms Rule30.TrackPairRead.Fresh.contents
+#print axioms Rule30.TrackPairRead.Fresh.tenth
+#print axioms Rule30.TrackPairRead.Fresh.same
+#print axioms Rule30.TrackPairRead.Fresh.wants
+#print axioms Rule30.TrackPairRead.Fresh.localStep
+#print axioms Rule30.TrackPairRead.Fresh.tail
+#print axioms Rule30.TrackPairRead.Fresh.terminates
+#print axioms Rule30.TrackPairRead.Fresh.cm2
+#print axioms Rule30.TrackPairRead.Fresh.twinCM
+#print axioms Rule30.TrackPairRead.Fresh.later
+#print axioms Rule30.TrackPairRead.Fresh.silent
+#print axioms Rule30.TrackPairRead.Fresh.followsAll
+#print axioms Rule30.TrackPairRead.Fresh.sound
+#print axioms Rule30.TrackPairRead.Fresh.awakeLater
+#print axioms Rule30.TrackPairRead.Fresh.lockedLater
+#print axioms Rule30.TrackPairRead.Fresh.complete
+#print axioms Rule30.TrackPairRead.Fresh.emptyAt
+#print axioms Rule30.TrackPairRead.Fresh.stored
+#print axioms Rule30.TrackPairRead.Fresh.atTick
+#print axioms Rule30.TrackPairRead.Fresh.noExtra
+#print axioms Rule30.TrackPairRead.Fresh.synchronized
+#print axioms Rule30.TrackPairRead.Fresh.large
+#print axioms Rule30.TrackPairRead.Fresh.calibration
+#print axioms Rule30.TrackPairRead.Fresh.offered
+}
+audit_batch {
+#print axioms Rule30.TrackPairRead.Fresh.ten
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.shift
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.round
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.sameWidth
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.last
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.positive
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.cycles
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.halt
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.track
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.signal
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.existsDigit
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.count
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.unbounded
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.boundary
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.storage
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.start
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.reads
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.above
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.finite
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.check
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.Test.valid
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.Test.ordered
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Ripple.Test.final
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.formula
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Active.pair
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.Active.single
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.initialActive
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Bounce.Pulse.three
+#print axioms Rule30.TrackPairRead.Recall.separated
+#print axioms Rule30.TrackPairRead.Recall.monotone
+#print axioms Rule30.TrackPairRead.Recall.enabledAt
+#print axioms Rule30.TrackPairRead.Recall.recorded
+#print axioms Rule30.TrackPairRead.Recall.sufficient
+#print axioms Rule30.TrackPairRead.Recall.total
+#print axioms Rule30.TrackPairRead.Recall.agree
+#print axioms Rule30.TrackPairRead.Recall.localEmit
+#print axioms Rule30.TrackPairRead.Recall.checked
+#print axioms Rule30.TrackPairRead.Recall.exact
+#print axioms Rule30.TrackPairRead.Recall.factors
+#print axioms Rule30.TrackPairRead.Recall.found
+#print axioms Rule30.TrackPairRead.Recall.duration
+#print axioms Rule30.TrackPairRead.Recall.windows
+#print axioms Rule30.TrackPairRead.Recall.individual
+#print axioms Rule30.TrackPairRead.Recall.flat
+#print axioms Rule30.TrackPairRead.Recall.budget
+#print axioms Rule30.TrackPairRead.Recall.past
+#print axioms Rule30.TrackPairRead.Recall.scaling
+#print axioms Rule30.TrackPairRead.Recall.large
+#print axioms Rule30.TrackPairRead.Recall.before
+#print axioms Rule30.TrackPairRead.Recall.earliest
+#print axioms Rule30.TrackPairRead.Recall.recent
+#print axioms Rule30.TrackPairRead.Recall.exponential
+#print axioms Rule30.TrackPairRead.Recall.power
+#print axioms Rule30.TrackPairRead.Recall.quadratic
+#print axioms Rule30.TrackPairRead.Recall.restored
+#print axioms Rule30.TrackPairRead.Recall.eligible
+#print axioms Rule30.TrackPairRead.Recall.noExtra
+#print axioms Rule30.TrackPairRead.Recall.bySquare
+#print axioms Rule30.TrackPairRead.Recall.agrees
+#print axioms Rule30.TrackPairRead.Recall.tail
+#print axioms Rule30.TrackPairRead.Recall.index
+#print axioms Rule30.TrackPairRead.Recall.location
+#print axioms Rule30.TrackPairRead.Recall.finalSlot
+#print axioms Rule30.TrackPairRead.Recall.atTick
+#print axioms Rule30.TrackPairRead.Recall.cm2
+#print axioms Rule30.TrackPairRead.Recall.twinCM
+#print axioms Rule30.TrackPairRead.Recall.detects
+#print axioms Rule30.TrackPairRead.Recall.delivered
+#print axioms Rule30.TrackPairRead.Recall.size
+#print axioms Rule30.TrackPairRead.Recall.samples
+#print axioms Rule30.TrackPairRead.Recall.sameMarker
+#print axioms Rule30.TrackPairRead.Recall.localTrial
 }
