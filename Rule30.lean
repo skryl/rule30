@@ -2793,3 +2793,6 @@ import Rule30.LampNandResult
 
 -- Delay storage, repeated comparisons and a moving signal
 import Rule30.GridDelayOrderCarry
+
+-- Repeated distant operands and a one-shot stationary alarm
+import Rule30.BobbinStationResult
