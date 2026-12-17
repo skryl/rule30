@@ -3009,3 +3009,6 @@ import Rule30.TrackRibbonResult
 
 -- Stationary detection on the five-rule command controller
 import Rule30.BobbinLanesResult
+
+-- A serial controller over a literal work tape
+import Rule30.GridDelayFiveTapeStore

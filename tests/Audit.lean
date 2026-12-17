@@ -121954,3 +121954,56 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Lanes.lookup
 #print axioms Rule30.ForwardLoom.Bobbin.Lanes.unbounded
 }
+
+-- A serial controller over a literal work tape
+audit_batch {
+#print axioms Rule30.Grid.DelayWord.Five.Clock.range
+#print axioms Rule30.Grid.DelayWord.Five.Clock.slab
+#print axioms Rule30.Grid.DelayWord.Five.Clock.row
+#print axioms Rule30.Grid.DelayWord.Five.Clock.specific
+#print axioms Rule30.Grid.DelayWord.Five.Clock.same
+#print axioms Rule30.Grid.DelayWord.Five.Clock.snapshot
+#print axioms Rule30.Grid.DelayWord.Five.Clock.independent
+#print axioms Rule30.Grid.DelayWord.Five.Clock.added
+#print axioms Rule30.Grid.DelayWord.Five.Clock.masks
+#print axioms Rule30.Grid.DelayWord.Five.Clock.same_guard
+#print axioms Rule30.Grid.DelayWord.Five.Clock.phase
+#print axioms Rule30.Grid.DelayWord.Five.Clock.output
+#print axioms Rule30.Grid.DelayWord.Five.Clock.detects
+#print axioms Rule30.Grid.DelayWord.Five.Tape.pack_facts
+#print axioms Rule30.Grid.DelayWord.Five.Tape.inserted
+#print axioms Rule30.Grid.DelayWord.Five.Tape.cells
+#print axioms Rule30.Grid.DelayWord.Five.Tape.decoded
+#print axioms Rule30.Grid.DelayWord.Five.Tape.installed
+#print axioms Rule30.Grid.DelayWord.Five.Tape.act
+#print axioms Rule30.Grid.DelayWord.Five.Tape.instructions
+#print axioms Rule30.Grid.DelayWord.Five.Tape.begin_op
+#print axioms Rule30.Grid.DelayWord.Five.Tape.finish_op
+#print axioms Rule30.Grid.DelayWord.Five.Tape.execute
+#print axioms Rule30.Grid.DelayWord.Five.Tape.selector
+#print axioms Rule30.Grid.DelayWord.Five.Tape.computed
+#print axioms Rule30.Grid.DelayWord.Five.Tape.target
+#print axioms Rule30.Grid.DelayWord.Five.Tape.full
+#print axioms Rule30.Grid.DelayWord.Five.Tape.returns
+#print axioms Rule30.Grid.DelayWord.Five.Tape.ten
+#print axioms Rule30.Grid.DelayWord.Five.Tape.detects
+#print axioms Rule30.Grid.DelayWord.Five.Tape.running
+#print axioms Rule30.Grid.DelayWord.Five.Tape.layout
+#print axioms Rule30.Grid.DelayWord.Five.Tape.edge_of
+#print axioms Rule30.Grid.DelayWord.Five.Tape.identical
+#print axioms Rule30.Grid.DelayWord.Five.Tape.header_return
+#print axioms Rule30.Grid.DelayWord.Five.Tape.tape_return
+#print axioms Rule30.Grid.DelayWord.Five.Tape.deep
+#print axioms Rule30.Grid.DelayWord.Five.Tape.repeat_at
+#print axioms Rule30.Grid.DelayWord.Five.Tape.store
+#print axioms Rule30.Grid.DelayWord.Five.Tape.at_round
+#print axioms Rule30.Grid.DelayWord.Five.Tape.four
+#print axioms Rule30.Grid.DelayWord.Five.Tape.repeats
+#print axioms Rule30.Grid.DelayWord.Five.Tape.all_pairs
+#print axioms Rule30.Grid.DelayWord.Five.Tape.controls
+#print axioms Rule30.Grid.DelayWord.Five.Tape.write
+#print axioms Rule30.Grid.DelayWord.Five.Tape.choose_output
+#print axioms Rule30.Grid.DelayWord.Five.Tape.pulse_cases
+#print axioms Rule30.Grid.DelayWord.Five.Tape.pulses
+#print axioms Rule30.Grid.DelayWord.Five.Tape.preserved
+}

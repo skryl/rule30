@@ -12,6 +12,10 @@ site east per tick. A ray r means the site `t+r` at the time of a
 reading. None of the operations require a listener or a change to the
 initial conditions.
 
+This same controller also operates on an [arbitrary literal tape](TAPE.md)
+beginning at ray −30. Its clock and upper arithmetic are independent
+of the tape contents.
+
 ## Reading the register
 
 Let T be the tick at a marker. Read d, p and z on rays −22, −23
@@ -67,6 +71,38 @@ directly 35 ticks later. [Serial.reuse](../../../Rule30/GridDelayFiveSerialRetur
 proves that replacing just the earlier H at T+236 with any bit a
 forces this direct read to become `a XOR d`. That is a 311-tick
 causal link across the intervening write.
+
+## Recognizing each operation from one row
+
+No elapsed-time counter is needed. Read these nine rays in order.
+
+```
+2, 0, −1, −3, −4, −12, −13, −16, −20
+```
+
+[Clock.same and Clock.snapshot](../../../Rule30/GridDelayFiveClock.lean)
+prove that the resulting nine bits distinguish all 512 phases.
+In particular, the following patterns identify the indicated reads.
+
+| Time within the cycle | Nine current cells |
+| --- | --- |
+| 0 | `111000000` |
+| 2 | `100010000` |
+| 3 | `011100000` |
+| 35 | `011101111` |
+| 236 | `110101000` |
+| 348 | `110111100` |
+
+There are two simpler tests that use highs alone. All seven cells
+in a row of this table are high together exactly at its stated phase.
+Requiring an eighth high at −29 then detects the corresponding
+output when it is one. [Clock.detects](../../../Rule30/GridDelayFiveFlags.lean)
+covers every tick, including the intervals between operations.
+
+| Output | Seven required high rays |
+| --- | --- |
+| B at phase 35 | −20, −18, −16, −15, −14, −12, −1 |
+| H at phase 236 | −21, −19, −15, −12, −10, −9, 1 |
 
 ## What the proof checks
 

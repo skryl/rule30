@@ -13,7 +13,8 @@ exponentially.
 
 For a second register on this same orbit, see [the serial arithmetic
 gate](SERIAL.md). Its intermediate result controls three later
-writes. [Where the next operation happens](GAPS.md) follows the
+writes. The [work tape](TAPE.md) accepts independent input bits and
+uses the same controller. [Where the next operation happens](GAPS.md) follows the
 changing addresses and shows how a periodic strip forms and clears.
 
 ## Finding the controller

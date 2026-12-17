@@ -11,6 +11,9 @@ The [pulse receivers](RECEIVERS.md) use a delay to write a register
 and let that register control later arithmetic. The [five-cell seed](FIVE.md)
 gives a much smaller example of ongoing conditional writes. Its four
 controller bits and arbitrarily many deeper bits run on one orbit.
+On the same background the [work tape](TAPE.md) accepts any literal
+input word. A pair of instructions updates its first four cells and
+uses the result in the next cell.
 
 The three original installations below use ordinary Rule 30 from the
 initial row. Each observation reads the running system without editing it.
