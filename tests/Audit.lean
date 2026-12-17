@@ -123362,3 +123362,37 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.Framed.raw
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Energy.amplify
 }
+
+-- Remote control of a recurrent Rule 30 register
+audit_batch {
+#print axioms Rule30.Recurrent.Range.Block.holds.single
+#print axioms Rule30.Recurrent.Range.Block.holds.triple
+#print axioms Rule30.Recurrent.Range.Block.Board.next
+#print axioms Rule30.Recurrent.Range.Block.Board.travelled
+#print axioms Rule30.Recurrent.Range.Block.Board.trim
+#print axioms Rule30.Recurrent.Range.controlled
+#print axioms Rule30.Recurrent.Range.Ready.nextData
+#print axioms Rule30.Recurrent.Range.Ready.afterData
+#print axioms Rule30.Recurrent.Range.Ready.afterMode
+#print axioms Rule30.Recurrent.Range.Ready.shows
+#print axioms Rule30.Recurrent.Range.Ready.links
+#print axioms Rule30.Recurrent.Range.Ready.next
+#print axioms Rule30.Recurrent.Range.Ready.forever
+#print axioms Rule30.Recurrent.Range.Ready.reuse
+#print axioms Rule30.Recurrent.Range.Ready.edit
+#print axioms Rule30.Recurrent.Range.Ready.write
+#print axioms Rule30.Recurrent.Range.Ready.change
+#print axioms Rule30.Recurrent.Range.layout
+#print axioms Rule30.Recurrent.Range.turns
+#print axioms Rule30.Recurrent.Range.writes
+#print axioms Rule30.Recurrent.Range.installed
+#print axioms Rule30.Recurrent.Range.common
+#print axioms Rule30.Recurrent.Range.beginning
+#print axioms Rule30.Recurrent.Range.joint
+#print axioms Rule30.Recurrent.Range.entered
+#print axioms Rule30.Recurrent.Range.physical
+#print axioms Rule30.Recurrent.Range.checked
+#print axioms Rule30.Recurrent.Range.disable
+#print axioms Rule30.Recurrent.Range.enable
+#print axioms Rule30.Recurrent.Range.changeMode
+}

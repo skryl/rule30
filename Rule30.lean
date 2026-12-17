@@ -3134,3 +3134,11 @@ import Rule30.BobbinSeamResult
 
 -- Five-rule amplification and takeover for an unknown bounded prefix
 import Rule30.BobbinLogicEnergyResult
+
+-- Remote control of a recurrent Rule 30 register
+import Rule30.RecurrentRange
+import Rule30.RecurrentRangeControl
+import Rule30.RecurrentRangeCycle
+import Rule30.RecurrentRangeData
+import Rule30.RecurrentRangeStart
+import Rule30.RecurrentRangeSwitch
