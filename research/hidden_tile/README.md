@@ -18,6 +18,7 @@ python3 -m research.catalog --find HIDDEN_TILE
 | [Compare a generated mark with a second physical bit](alder/README.md) | [hidden_tile_alder.py](alder/hidden_tile_alder.py) | [1 of 8](../../Rule30/HiddenTileAlderQueue.lean "Rule30.HiddenTileAlderQueue") |
 | [A stationary oscillator rearmed by generated queue contacts](ash/README.md) | [hidden_tile_ash.py](ash/hidden_tile_ash.py) | [1 of 6](../../Rule30/HiddenTileAshCode.lean "Rule30.HiddenTileAshCode") |
 | [A stationary Rule 30 population test](balance/README.md) | [hidden_tile_balance.py](balance/hidden_tile_balance.py) | [1 of 14](../../Rule30/HiddenTileBalanceCode.lean "Rule30.HiddenTileBalanceCode") |
+| [A fixed alarm distinguishes two stored inputs from their collision](beacon/README.md) | [certificate.py](beacon/certificate.py) · [hidden_tile_beacon.py](beacon/hidden_tile_beacon.py) | [1 of 12](../../Rule30/HiddenBeaconGate.lean "Rule30.HiddenBeaconGate") |
 | [Indefinitely rearming a stationary queue receiver](birch/README.md) | [hidden_tile_birch.py](birch/hidden_tile_birch.py) | [1 of 10](../../Rule30/HiddenTileBirchRead.lean "Rule30.HiddenTileBirchRead") |
 | [A ripple carry with a reusable Rule 30 signal](buffer/README.md) | [hidden_tile_buffer.py](buffer/hidden_tile_buffer.py) | [1 of 8](../../Rule30/HiddenTileBufferDigits.lean "Rule30.HiddenTileBufferDigits") |
 | [A single generated cell controls arbitrarily many later commands](buffer_clear/README.md) | [hidden_tile_buffer_clear.py](buffer_clear/hidden_tile_buffer_clear.py) | [1 of 5](../../Rule30/HiddenTileBufferEffect.lean "Rule30.HiddenTileBufferEffect") |
@@ -80,6 +81,7 @@ python3 -m research.catalog --find HIDDEN_TILE
 | [Three retained bits and an independent pulse](holly_tally/README.md) | [hidden_tile_holly_tally.py](holly_tally/hidden_tile_holly_tally.py) | [1 of 8](../../Rule30/HiddenTileHollyTallyCore.lean "Rule30.HiddenTileHollyTallyCore") |
 | [A programmable input cell for a three-slot queue](holly_toggle/README.md) | [hidden_tile_holly_toggle.py](holly_toggle/hidden_tile_holly_toggle.py) | [1 of 10](../../Rule30/HiddenTileHollyToggleCore.lean "Rule30.HiddenTileHollyToggleCore") |
 | [Correcting repeated write errors in a running Rule 30 machine](holly_vote/README.md) | [hidden_tile_holly_vote.py](holly_vote/hidden_tile_holly_vote.py) | [1 of 6](../../Rule30/HiddenTileHollyVoteLimit.lean "Rule30.HiddenTileHollyVoteLimit") |
+| [One cell selects a stored bit for a fixed alarm](index/README.md) | [hidden_tile_index.py](index/hidden_tile_index.py) | [1 of 5](../../Rule30/HiddenIndexAlarm.lean "Rule30.HiddenIndexAlarm") |
 | [A four-state return to the same sites](ivy/README.md) | — | [1 of 4](../../Rule30/HiddenTileIvyMotion.lean "Rule30.HiddenTileIvyMotion") |
 | [One stationary word for an unbounded chain of generated children](ivy_alarm/README.md) | — | [1 of 5](../../Rule30/HiddenTileIvyAlarm.lean "Rule30.HiddenTileIvyAlarm") |
 | [A hidden cell survives a two-bit register reset](ivy_bud/README.md) | — | [1 of 6](../../Rule30/HiddenTileIvyBudIsolate.lean "Rule30.HiddenTileIvyBudIsolate") |
@@ -110,6 +112,7 @@ python3 -m research.catalog --find HIDDEN_TILE
 | [One launch reads a tape of hidden symbols](relay/README.md) | [hidden_tile_relay.py](relay/hidden_tile_relay.py) | [1 of 4](../../Rule30/HiddenTileRelayCode.lean "Rule30.HiddenTileRelayCode") |
 | [Using a tied pulse to start another comparison](restart/README.md) | [hidden_tile_restart.py](restart/hidden_tile_restart.py) | [1 of 12](../../Rule30/HiddenTileRestartCode.lean "Rule30.HiddenTileRestartCode") |
 | [A fixed 14-tick train of false alarms](siren/README.md) | [hidden_tile_siren.py](siren/hidden_tile_siren.py) | [1 of 11](../../Rule30/HiddenTileSirenCode.lean "Rule30.HiddenTileSirenCode") |
+| [One start gate activates a tape, a growing register and a fixed alarm](spark/README.md) | [hidden_tile_spark.py](spark/hidden_tile_spark.py) | [1 of 10](../../Rule30/HiddenSparkCode.lean "Rule30.HiddenSparkCode") |
 | [A generated queue bit supplies another raw queue tape](spruce/README.md) | [hidden_tile_spruce.py](spruce/hidden_tile_spruce.py) | [1 of 6](../../Rule30/HiddenTileSpruceCode.lean "Rule30.HiddenTileSpruceCode") |
 | [A stationary detector reads the second generated head](spruce_alarm/README.md) | [hidden_tile_spruce_alarm.py](spruce_alarm/hidden_tile_spruce_alarm.py) | [1 of 5](../../Rule30/HiddenTileSpruceAlarm.lean "Rule30.HiddenTileSpruceAlarm") |
 | [One column reads the second generated symbol](spruce_scope/README.md) | [hidden_tile_spruce_scope.py](spruce_scope/hidden_tile_spruce_scope.py) | [1 of 4](../../Rule30/HiddenTileSpruceScopeScan.lean "Rule30.HiddenTileSpruceScopeScan") |

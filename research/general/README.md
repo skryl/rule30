@@ -23,6 +23,7 @@ python3 -m research.catalog --find RULE30
 | [Reading the whole sequence of writes at one time](bank_snapshots/README.md) | — | [1 of 4](../../Rule30/Crossing/BankSpacing.lean "Rule30.Crossing.BankSpacing") |
 | [How far the eight-tick alarm reaches](beat_reach/README.md) | [beat_reach.py](beat_reach/beat_reach.py) | [1 of 4](../../Rule30/BeatReach.lean "Rule30.BeatReach") |
 | [When the period-80 receiver stays quiet](beat_wake/README.md) | [beat_wake.py](beat_wake/beat_wake.py) | [1 of 6](../../Rule30/BeatWakeResult.lean "Rule30.BeatWakeResult") |
+| [When can blocks act as memory cells?](block_codes/README.md) | [block_codes.py](block_codes/block_codes.py) | [1 of 11](../../Rule30/BlockFactor.lean "Rule30.BlockFactor") |
 | [Exact exterior classes for six short inputs](boundary_search/README.md) | [boundary_search.py](boundary_search/boundary_search.py) | — |
 | [Four limits on Rule 30 computer designs](bounds/README.md) | — | [1 of 9](../../Rule30/Plan/OtherAlarm.lean "Rule30.Plan.OtherAlarm") |
 | [A loop of conditional tests](branches/README.md) | [branch.py](branches/branch.py) | [1 of 4](../../Rule30/Branch.lean "Rule30.Branch") |
@@ -31,6 +32,11 @@ python3 -m research.catalog --find RULE30
 | [Can Rule 30's center eventually repeat?](center/README.md) | [center_certificate.py](center/center_certificate.py) | [1 of 9](../../Rule30/CenterAlternating.lean "Rule30.CenterAlternating") |
 | [A computed selector that feeds the next crossing forever](chain/README.md) | [selector_chain.py](chain/selector_chain.py) | [1 of 6](../../Rule30/Crossing/Infinite.lean "Rule30.Crossing.Infinite") |
 | [Packet widths and wire transitions](channel/README.md) | [channel.py](channel/channel.py) | — |
+| [Reading a running count with a fixed 17-cell word](clock_limit/README.md) | [clock_limit.py](clock_limit/clock_limit.py) | [1 of 8](../../Rule30/ClockLimitEffect.lean "Rule30.ClockLimitEffect") |
+| [How much memory fits behind a timing gate?](clock_passage/README.md) | [clock_passage.py](clock_passage/clock_passage.py) | [1 of 2](../../Rule30/ClockPassage.lean "Rule30.ClockPassage") |
+| [A zero test that controls the next arithmetic operation](clock_pipeline/README.md) | [clock_pipeline.py](clock_pipeline/clock_pipeline.py) | [1 of 7](../../Rule30/ClockPipelineArithmetic.lean "Rule30.ClockPipelineArithmetic") |
+| [Conditional arithmetic without a last stage](clock_recurrence/README.md) | [clock_recurrence.py](clock_recurrence/clock_recurrence.py) | [1 of 8](../../Rule30/ClockRecurrenceLimit.lean "Rule30.ClockRecurrenceLimit") |
+| [A pulse selects a stored bit and drives a fixed alarm](clock_selector/README.md) | [certificates.py](clock_selector/certificates.py) · [clock_selector.py](clock_selector/clock_selector.py) | [1 of 8](../../Rule30/ClockSelectorRelay.lean "Rule30.ClockSelectorRelay") |
 | [Period-17 gates and a delayed NAND link](clock_tiles/README.md) | [clock_tiles.py](clock_tiles/clock_tiles.py) · [nand_link.py](clock_tiles/nand_link.py) | [1 of 5](../../Rule30/ClockTiles.lean "Rule30.ClockTiles") |
 | [A clock that can control another instruction](clocks/README.md) | [clock4.py](clocks/clock4.py) · [phase_latch.py](clocks/phase_latch.py) | [1 of 6](../../Rule30/PhaseLatch.lean "Rule30.PhaseLatch") |
 | [Registers that change during a countdown](control/README.md) | [counter_program.py](control/counter_program.py) · [toffoli_countdown.py](control/toffoli_countdown.py) | [1 of 2](../../Rule30/ToffoliCountdown.lean "Rule30.ToffoliCountdown") |
@@ -39,6 +45,8 @@ python3 -m research.catalog --find RULE30
 | [What if the moving detector remembers its readings?](cook_monitor/README.md) | [cook_monitor.py](cook_monitor/cook_monitor.py) | [1 of 3](../../Rule30/CookMonitor.lean "Rule30.CookMonitor") |
 | [Two countdowns, one three-state program](counted/README.md) | [counted.py](counted/counted.py) · [wire.py](counted/wire.py) | [1 of 9](../../Rule30/CountedCells.lean "Rule30.CountedCells") |
 | [Two copies from a finite Rule 30 seed](counter/README.md) | [fanout.py](counter/fanout.py) | [1 of 5](../../Rule30/Fanout.lean "Rule30.Fanout") |
+| [A generated AND chooses two storage addresses](counter_branch/README.md) | [counter_branch.py](counter_branch/counter_branch.py) | [1 of 7](../../Rule30/CounterBranchSelect.lean "Rule30.CounterBranchSelect") |
+| [Different inputs change every higher counter digit](counter_spread/README.md) | [counter_spread.py](counter_spread/counter_spread.py) | [1 of 11](../../Rule30/CounterSpreadWord.lean "Rule30.CounterSpreadWord") |
 | [Two coupled writable registers in 42 cells](coupled/README.md) | [coupled.py](coupled/coupled.py) | [1 of 2](../../Rule30/CoupledCPU.lean "Rule30.CoupledCPU") |
 | [A growing array of two-input gates](coupled_read/README.md) | [recurrent_couple.py](coupled_read/recurrent_couple.py) | [1 of 7](../../Rule30/RecurrentCoupleDense.lean "Rule30.RecurrentCoupleDense") |
 | [A computed bit becomes a moving register's next instruction](crossing/README.md) | [crossing.py](crossing/crossing.py) | [1 of 2](../../Rule30/Crossing/Array.lean "Rule30.Crossing.Array") |
@@ -59,9 +67,31 @@ python3 -m research.catalog --find RULE30
 | [A computed bit selects the direction of a Rule 30 register](fork_loop/README.md) | [fork_loop.py](fork_loop/fork_loop.py) | [1 of 4](../../Rule30/ForkPlan.lean "Rule30.ForkPlan") |
 | [Four decrements on the same digits](four/README.md) | [four.py](four/four.py) | [1 of 6](../../Rule30/FourStream.lean "Rule30.FourStream") |
 | [A growing word feeds reusable registers](fresh_storage/README.md) | [fresh.py](fresh_storage/fresh.py) | [1 of 9](../../Rule30/FreshDemo.lean "Rule30.FreshDemo") |
+| [A word stored in the delay of a Rule 30 pulse](grid_delay/README.md) | [grid_delay.py](grid_delay/grid_delay.py) · [grid_drift.py](grid_delay/grid_drift.py) · [grid_order.py](grid_delay/grid_order.py) · [grid_receiver.py](grid_delay/grid_receiver.py) · [grid_running.py](grid_delay/grid_running.py) · [grid_serial.py](grid_delay/grid_serial.py) · [grid_tape.py](grid_delay/grid_tape.py) | [1 of 10](../../Rule30/GridDelayOrderPath.lean "Rule30.GridDelayOrderPath") |
+| [A generated bit chooses where a fresh input acts](grid_feedback/README.md) | [grid_feedback.py](grid_feedback/grid_feedback.py) · [grid_feedback_search.py](grid_feedback/grid_feedback_search.py) | [1 of 6](../../Rule30/GridFeedbackProgram.lean "Rule30.GridFeedbackProgram") |
+| [A four-input program followed by two more writes](grid_logic/README.md) | [grid_logic.py](grid_logic/grid_logic.py) · [grid_logic_search.py](grid_logic/grid_logic_search.py) | [1 of 7](../../Rule30/GridLogicCascade.lean "Rule30.GridLogicCascade") |
+| [One fixed test for two interleaved records](grid_memory/README.md) | [grid_memory.py](grid_memory/grid_memory.py) | [1 of 7](../../Rule30/GridMemoryArrival.lean "Rule30.GridMemoryArrival") |
+| [How much of an old tape reaches a later decision?](grid_product/README.md) | [grid_product.py](grid_product/grid_product.py) | [Open](../../Rule30/GridProductPipeline.lean "Rule30.GridProductPipeline") |
+| [A fixed Rule 30 listener and a reusable moving tape](grid_wire/README.md) | [grid_wire.py](grid_wire/grid_wire.py) | [1 of 9](../../Rule30/GridWireLimits.lean "Rule30.GridWireLimits") |
 | [An indefinitely rewritten word on fixed periodic backgrounds](growing_word/README.md) | [diagonal.py](growing_word/diagonal.py) | [1 of 8](../../Rule30/PeriodicCommands.lean "Rule30.PeriodicCommands") |
 | [Counts and spacings in a candidate periodic tail](high_notes/README.md) | — | [1 of 4](../../Rule30/Center.lean "Rule30.Center") |
 | [Compare two distances in Rule 30](junction/README.md) | [junction.py](junction/junction.py) | [1 of 8](../../Rule30/JunctionStrip.lean "Rule30.JunctionStrip") |
+| [Reading a recurring decision at one fixed site](lamp_column/README.md) | — | [1 of 4](../../Rule30/LampColumnTest.lean "Rule30.LampColumnTest") |
+| [Three successive remote writes with a joint causal test](lamp_courier/README.md) | [lamp_courier.py](lamp_courier/lamp_courier.py) | [1 of 5](../../Rule30/LampCourierResult.lean "Rule30.LampCourierResult") |
+| [Two writes, a stationary decision and a readable record](lamp_cross/README.md) | [cross_ranks.py](lamp_cross/cross_ranks.py) · [lamp_cross.py](lamp_cross/lamp_cross.py) | [1 of 10](../../Rule30/LampCrossResult.lean "Rule30.LampCrossResult") |
+| [A generated register copy controls the next calculation](lamp_echo/README.md) | [lamp_echo.py](lamp_echo/lamp_echo.py) | [Open](../../Rule30/LampEchoAdder.lean "Rule30.LampEchoAdder") |
+| [Tracing every late alarm to a change at site five](lamp_fifth/README.md) | [lamp_fifth.py](lamp_fifth/lamp_fifth.py) | [1 of 7](../../Rule30/LampFifthResult.lean "Rule30.LampFifthResult") |
+| [Three returns from newly occupied storage](lamp_hop/README.md) | [lamp_hop.py](lamp_hop/lamp_hop.py) | [1 of 4](../../Rule30/LampHopResult.lean "Rule30.LampHopResult") |
+| [A written bit reaches the alarm after two identical register writes](lamp_lag/README.md) | [lamp_lag.py](lamp_lag/lamp_lag.py) | [1 of 8](../../Rule30/LampLagResult.lean "Rule30.LampLagResult") |
+| [Repeated feedback through a stationary Rule 30 alarm](lamp_loop/README.md) | [lamp_loop.py](lamp_loop/lamp_loop.py) · [loop_ranks.py](lamp_loop/loop_ranks.py) | [1 of 14](../../Rule30/LampLoopResult.lean "Rule30.LampLoopResult") |
+| [A changing command both causes and prevents a stationary alarm](lamp_miss/README.md) | [lamp_miss.py](lamp_miss/lamp_miss.py) · [miss_ranks.py](lamp_miss/miss_ranks.py) | [1 of 4](../../Rule30/LampMissResult.lean "Rule30.LampMissResult") |
+| [Two compulsory reports from a changing NAND register](lamp_nand/README.md) | [lamp_nand.py](lamp_nand/lamp_nand.py) | [1 of 9](../../Rule30/QuickMemory.lean "Rule30.QuickMemory") |
+| [An XOR write behind every low return](lamp_rail/README.md) | [lamp_rail.py](lamp_rail/lamp_rail.py) | [Open](../../Rule30/LampRailResult.lean "Rule30.LampRailResult") |
+| [A remote gate chooses where changed data will be reported](lamp_relay/README.md) | [lamp_relay.py](lamp_relay/lamp_relay.py) | [Open](../../Rule30/LampRelayResult.lean "Rule30.LampRelayResult") |
+| [Recognizing a write that changes its source](lamp_renew/README.md) | [lamp_renew.py](lamp_renew/lamp_renew.py) | [1 of 9](../../Rule30/LampRenewWrite.lean "Rule30.LampRenewWrite") |
+| [Follow a new write on every pass](lamp_spine/README.md) | [lamp_spine.py](lamp_spine/lamp_spine.py) · [spine_table.py](lamp_spine/spine_table.py) | [1 of 6](../../Rule30/LampSpineResult.lean "Rule30.LampSpineResult") |
+| [A five-cell alarm for every three-input Boolean function](lamp_steer/README.md) | [lamp_steer.py](lamp_steer/lamp_steer.py) | [1 of 13](../../Rule30/QuickLibrarySteerGrowth.lean "Rule30.QuickLibrarySteerGrowth") |
+| [Two writes to one cell control a stationary alarm](lamp_twice/README.md) | [lamp_twice.py](lamp_twice/lamp_twice.py) | [1 of 7](../../Rule30/LampTwiceResult.lean "Rule30.LampTwiceResult") |
 | [Spatial periods and the weight of a temporal cycle](lift_notes/README.md) | — | — |
 | [A computed bit selects the next physical read](live_feedback/README.md) | [live_feedback.py](live_feedback/live_feedback.py) | [Open](../../Rule30/Crossing/EchoFeedback.lean "Rule30.Crossing.EchoFeedback") |
 | [Four raw bits and 65,536 Boolean functions](lookup/README.md) | [lookup.py](lookup/lookup.py) | [1 of 4](../../Rule30/LookupData.lean "Rule30.LookupData") |
@@ -95,7 +125,10 @@ python3 -m research.catalog --find RULE30
 | [A moving NOR chain selects one of two stored bits](radial_mux/README.md) | [radial_mux.py](radial_mux/radial_mux.py) | [1 of 2](../../Rule30/Quad/RadialMux.lean "Rule30.Quad.RadialMux") |
 | [A single moving cell reads a whole register](ray_listen/README.md) | [ray_listen.py](ray_listen/ray_listen.py) | [1 of 10](../../Rule30/RayListenTape.lean "Rule30.RayListenTape") |
 | [A gate that feeds itself and writes a second register](recurrent/README.md) | [recurrent.py](recurrent/recurrent.py) · [recurrent_flow.py](recurrent/recurrent_flow.py) | [1 of 10](../../Rule30/RecurrentFar.lean "Rule30.RecurrentFar") |
+| [An eleven-cell patch grows a recurrent register](recurrent_boot/README.md) | [recurrent_boot.py](recurrent_boot/recurrent_boot.py) | [1 of 6](../../Rule30/RecurrentBoot.lean "Rule30.RecurrentBoot") |
 | [A growing archive of gates that can run again](recurrent_program/README.md) | [recurrent_direct.py](recurrent_program/recurrent_direct.py) · [recurrent_program.py](recurrent_program/recurrent_program.py) | [1 of 9](../../Rule30/RecurrentProgram.lean "Rule30.RecurrentProgram") |
+| [One bit controls a register 6,331 cells away](recurrent_range/README.md) | [recurrent_range.py](recurrent_range/recurrent_range.py) | [1 of 6](../../Rule30/RecurrentRangeStart.lean "Rule30.RecurrentRangeStart") |
+| [A moving register keeps affecting stationary cells](recurrent_station/README.md) | [recurrent_station.py](recurrent_station/recurrent_station.py) | [1 of 4](../../Rule30/RecurrentStationControl.lean "Rule30.RecurrentStationControl") |
 | [Running a Boolean program in Rule 30](register/README.md) | [register.py](register/register.py) | [1 of 7](../../Rule30/Register.lean "Rule30.Register") |
 | [Parallel receivers for archived writes](reread/README.md) | [recurrent_reread.py](reread/recurrent_reread.py) | [1 of 4](../../Rule30/RecurrentRereadTrace.lean "Rule30.RecurrentRereadTrace") |
 | [Both data cells survive to the next read](retained/README.md) | [retained.py](retained/retained.py) | [1 of 9](../../Rule30/RetainDemo.lean "Rule30.RetainDemo") |
@@ -138,6 +171,7 @@ python3 -m research.catalog --find RULE30
 | [A repeatedly writable port at site 33](tide_register/README.md) | [tide_register.py](tide_register/tide_register.py) | [1 of 8](../../Rule30/TideRegisterData.lean "Rule30.TideRegisterData") |
 | [Repeating a request over a lossy stationary port](tide_register_loss/README.md) | [tide_register_loss.py](tide_register_loss/tide_register_loss.py) | [1 of 6](../../Rule30/TideRegisterPassive.lean "Rule30.TideRegisterPassive") |
 | [A stationary 22-tick clock hears three generated heads](tide_watch/README.md) | [tide_watch.py](tide_watch/tide_watch.py) | [1 of 5](../../Rule30/TideWatchSource.lean "Rule30.TideWatchSource") |
+| [Successive clock digits reach two moving wires](trace_shift/README.md) | [trace_shift.py](trace_shift/trace_shift.py) | [1 of 10](../../Rule30/TraceShiftBatch.lean "Rule30.TraceShiftBatch") |
 | [From state visits to arbitrary register actions](transitivity/README.md) | [transit.py](transitivity/transit.py) | [1 of 13](../../Rule30/TransitCatalog.lean "Rule30.TransitCatalog") |
 | [A moving address writes an option before the read](traveling_dispatch/README.md) | [front_dispatch.py](traveling_dispatch/front_dispatch.py) · [front_dispatch_certificate.py](traveling_dispatch/front_dispatch_certificate.py) | [1 of 6](../../Rule30/DispatchPeriod.lean "Rule30.DispatchPeriod") |
 | [A traveling NAND writes into fresh cells](traveling_nand/README.md) | [front.py](traveling_nand/front.py) · [front_certificate.py](traveling_nand/front_certificate.py) | [1 of 13](../../Rule30/FrontAbsolute.lean "Rule30.FrontAbsolute") |
