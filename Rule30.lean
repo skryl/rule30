@@ -3301,3 +3301,6 @@ import Rule30.PentaTollSwiftWakeFullResult
 import Rule30.PentaTollSwiftWakeFullSpread
 import Rule30.PentaTollSwiftWakeFullSteady
 import Rule30.PentaTollSwiftWakeFullTransfer
+
+-- A returned five-rule symbol has 151 phases of full Boolean degree
+import Rule30.BobbinParityResult

@@ -125257,3 +125257,60 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.Full.fartherTap
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.Split.Full.transfer
 }
+
+-- A returned five-rule symbol has 151 phases of full Boolean degree
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.jump
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.toggle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.preserved
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.length
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.snoc
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.stable
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.search
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.found
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.distinct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.step
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.read
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.agree
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.telescope
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.enumerate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.localParity
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.full
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.next
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.whole
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.single
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.Shift.snoc
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.direction
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.copied
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.context
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.test
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.contrast
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.rotate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.shifted
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.recurring
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.common
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.literal
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.cell
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.readout
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.deadline
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.prior
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.status
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.directed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.influential
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.natural
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.once
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.directionAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.pair
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.checksum
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.parityBit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.columnControl
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.phases
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.cycle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.primitive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.active
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.rank15
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.allDirections
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Parity.unbounded
+}
