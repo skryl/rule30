@@ -3030,3 +3030,15 @@ import Rule30.LampLagResult
 
 -- A finite test for recurrence of high commands on five phases
 import Rule30.BobbinPopsResult
+
+-- A stationary four-site test on growing clocks
+import Rule30.PentaTollSwiftWakeBell
+import Rule30.PentaTollSwiftWakeBellEther
+import Rule30.PentaTollSwiftWakeBellGate
+import Rule30.PentaTollSwiftWakeBellInstall
+import Rule30.PentaTollSwiftWakeBellPeriod
+import Rule30.PentaTollSwiftWakeBellPower
+import Rule30.PentaTollSwiftWakeBellResult
+import Rule30.PentaTollSwiftWakeBellRoute
+import Rule30.PentaTollSwiftWakeBellTable
+import Rule30.PentaTollSwiftWakeBellVisible

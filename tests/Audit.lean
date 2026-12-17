@@ -122233,3 +122233,84 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Pops.fixedSites
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Pops.onePerClock
 }
+
+-- A stationary four-site test on growing clocks
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.shift
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.moved
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.mismatchAt
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.report
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.forced
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.recurring
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.single
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.changes
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.origin
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.phase
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.rest
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.lanes
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Launch.agree
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Launch.stored
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Launch.ready
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Launch.different
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Launch.defect
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Launch.growth
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.calm
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Launch.schedule
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.patchWest
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.original
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.isolated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.low
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.fast
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.slow
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.quiet
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.room
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.literal
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.bit
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.compared
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.translated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.ordinary
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.after
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.physical
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.station
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.earlier
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Repeats.back
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Repeats.west
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.repeats
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.transfer
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.complement
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.odd
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Exact.next
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Exact.round
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.five
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.previous
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.trigger
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.dynamic
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.detected
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.actual
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.quietInput
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.earlyInput
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.lateInput
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.generatedOn
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.generatedLate
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.generatedEarly
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.eventually
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.delayed
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.classified
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.silent
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.changedRoute
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.existence
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.launches
+}
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.running
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.packed
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.ten
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.tenLow
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.tenGate
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.twenty
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.twentyGate
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.continueAt
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.witness
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.visible
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.combined
+}
