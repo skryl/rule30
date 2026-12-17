@@ -224,6 +224,7 @@ module.exports=async function checkComputers(page,base){
   assert.equal(await page.inputValue("#pop-number"),"1");
   await page.setViewportSize({width:1366,height:850});
   await page.click("nav a[href='#proof']");
+  await page.waitForSelector(".proof-route");
   assert.equal(await page.locator(".lab-top,.lab-nav").count(),0);
   assert.deepEqual(await page.locator("[data-lab]").evaluateAll(items=>items.map(d=>[d.closest(".proof-route").dataset.route,d.dataset.lab])),
     [["tags","alarm"],["tags","five"],["simulation","logic"],["counters","timing"],["memory","storage"],["memory","return"]]);
