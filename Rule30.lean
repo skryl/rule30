@@ -2711,7 +2711,7 @@ import Rule30.ForwardLoomBobbinLocalClocks
 import Rule30.ForwardLoomBobbinNeutralGear
 import Rule30.ForwardLoomBobbinSwitchCounter
 import Rule30.PentaTollEastStrikeGridDelay
-import Rule30.PentaTollEastStrikeGridFifoCadenceDecode
+import Rule30.PentaTollEastStrikeGridFifoCadenceGlideDecode
 import Rule30.PentaTollEastStrikeGridFifoLeap
 import Rule30.PentaTollEastStrikeGridFifoSerialMaskLimit
 import Rule30.PentaTollEastStrikeGridPattern
@@ -2723,8 +2723,8 @@ import Rule30.PentaTollSwiftBootSoloBounceOne
 import Rule30.PentaTollSwiftBootSoloMachine
 import Rule30.PentaTollSwiftBootSoloPair
 import Rule30.PentaTollSwiftBootSoloReport
+import Rule30.PentaTollSwiftBootSoloRippleCapacity
 import Rule30.PentaTollSwiftBootSoloRippleColumn
-import Rule30.PentaTollSwiftBootSoloRippleTest
 import Rule30.PentaTollSwiftBootSoloSelectLamp
 import Rule30.PentaTollSwiftBootSoloStore
 import Rule30.PentaTollSwiftBootSparseLag
