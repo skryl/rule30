@@ -3080,3 +3080,6 @@ import Rule30.PentaTollSwiftWakeRingTwice
 
 -- Finite-depth phase control in the five-rule source
 import Rule30.BobbinLogicBranch
+
+-- Five-rule finite table synthesis and fresh writes
+import Rule30.BobbinLogicGateFresh

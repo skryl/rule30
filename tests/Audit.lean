@@ -122559,3 +122559,26 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.read.free
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Branch.exactCode
 }
+
+-- Five-rule finite table synthesis and fresh writes
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.data.travel
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.writeback
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.steers
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.existsGate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.start.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.knob.starts
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.increment
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.tune.effect
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.program.correct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.program.length
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.install
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.size
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.literal
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.bounded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.nandTape
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.arrival
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.singleEdit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.sameRead
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Gate.fresh
+}
