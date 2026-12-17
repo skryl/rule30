@@ -3083,3 +3083,6 @@ import Rule30.BobbinLogicBranch
 
 -- Five-rule finite table synthesis and fresh writes
 import Rule30.BobbinLogicGateFresh
+
+-- Recurring tape gates and limitations on alarms
+import Rule30.GridWireLimits
