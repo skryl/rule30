@@ -122756,3 +122756,49 @@ audit_batch {
 #print axioms Rule30.Grid.Wire.Stream.every
 #print axioms Rule30.Grid.Wire.Stream.exterior
 }
+
+-- Two successive writes control the next clock alarm
+audit_batch {
+#print axioms Rule30.Quick.LampTwice.exactWarning
+#print axioms Rule30.Quick.LampTwice.sites
+#print axioms Rule30.Quick.LampTwice.western
+#print axioms Rule30.Quick.LampTwice.eastern
+#print axioms Rule30.Quick.LampTwice.minimum
+#print axioms Rule30.Quick.LampTwice.Batch.enabled
+#print axioms Rule30.Quick.LampTwice.Batch.recovered
+#print axioms Rule30.Quick.LampTwice.Batch.checked_bit
+#print axioms Rule30.Quick.LampTwice.Batch.on_bit
+#print axioms Rule30.Quick.LampTwice.Batch.off_bit
+#print axioms Rule30.Quick.LampTwice.every
+#print axioms Rule30.Quick.LampTwice.Output.iff
+#print axioms Rule30.Quick.LampTwice.output
+#print axioms Rule30.Quick.LampTwice.response
+#print axioms Rule30.Quick.LampTwice.compare
+#print axioms Rule30.Quick.LampTwice.unchanged
+#print axioms Rule30.Quick.LampTwice.changed
+#print axioms Rule30.Quick.LampTwice.sameGate
+#print axioms Rule30.Quick.LampTwice.sameClock
+#print axioms Rule30.Quick.LampTwice.stamp
+#print axioms Rule30.Quick.LampTwice.previous
+#print axioms Rule30.Quick.LampTwice.updated
+#print axioms Rule30.Quick.LampTwice.rejoin
+#print axioms Rule30.Quick.LampTwice.read
+#print axioms Rule30.Quick.LampTwice.Pair.table
+#print axioms Rule30.Quick.LampTwice.actualRow
+#print axioms Rule30.Quick.LampTwice.Pair.decision
+#print axioms Rule30.Quick.LampTwice.allHits
+#print axioms Rule30.Quick.LampTwice.window
+#print axioms Rule30.Quick.LampTwice.growing
+#print axioms Rule30.Quick.LampTwice.dates
+#print axioms Rule30.Quick.LampTwice.range
+#print axioms Rule30.Quick.LampTwice.chosen
+#print axioms Rule30.Quick.LampTwice.normal
+#print axioms Rule30.Quick.LampTwice.other
+#print axioms Rule30.Quick.LampTwice.actual
+#print axioms Rule30.Quick.LampTwice.pair
+#print axioms Rule30.Quick.LampTwice.phase
+#print axioms Rule30.Quick.LampTwice.pulse
+#print axioms Rule30.Quick.LampTwice.reports
+#print axioms Rule30.Quick.LampTwice.saved
+#print axioms Rule30.Quick.LampTwice.transition
+}
