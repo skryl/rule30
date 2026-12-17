@@ -99,10 +99,20 @@ def replay(program, word, label, backend="auto"):
     history or table may already be too large for a physical replay.
     """
     e, m, delta = trial(program, word, label)
-    if delta < 0:
-        raise ValueError("replay requires a nonnegative phase residue")
     q = panel(program)
     lo = ray_at(q.P, e, m+3)
+    row = reduced_row(q, lo, delta, backend)
+    windows = ((j+4, j+4+ray_at(q.P, e, j), 1) for j in range(-4, m+4))
+    name, views = sample(row, windows, backend)
+    reader = Reader()
+    hits = tuple(j for j, b in enumerate(views, -4) if reader.read(int(b)))
+    return name, "".join(views), hits
+
+
+def reduced_row(q, lo, delta, backend):
+    """Moving-frame suffix at relative time -4, with a blank east."""
+    if delta < 0:
+        raise ValueError("replay requires a nonnegative phase residue")
     width = len(q.header)-lo
     age = q.P*delta-3
     if age >= 0:
@@ -112,11 +122,7 @@ def replay(program, word, label, backend="auto"):
         for _ in range(-age):
             row = previous(row, width)
         bits = f"{row:0{width}b}"[::-1]
-    windows = ((j+4, j+4+ray_at(q.P, e, j), 1) for j in range(-4, m+4))
-    name, views = sample(Row(bits, lo), windows, backend)
-    reader = Reader()
-    hits = tuple(j for j, b in enumerate(views, -4) if reader.read(int(b)))
-    return name, "".join(views), hits
+    return Row(bits, lo)
 
 
 def opening(header, r):
