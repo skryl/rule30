@@ -121604,3 +121604,74 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.aligned
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Reach.Probe.later
 }
+
+-- Echoes and a delayed half adder
+audit_batch {
+#print axioms Rule30.Quick.LampEcho.Adder.sum
+#print axioms Rule30.Quick.LampEcho.Adder.positiveSum
+#print axioms Rule30.Quick.LampEcho.Adder.carry
+#print axioms Rule30.Quick.LampEcho.Adder.carryTime
+#print axioms Rule30.Quick.LampEcho.Adder.depends
+#print axioms Rule30.Quick.LampEcho.Adder.halfAdder
+#print axioms Rule30.Quick.LampEcho.Adder.controls
+#print axioms Rule30.Quick.LampEcho.Adder.written
+#print axioms Rule30.Quick.LampEcho.Adder.only
+#print axioms Rule30.Quick.LampEcho.Adder.compareRow
+#print axioms Rule30.Quick.LampEcho.Adder.second
+#print axioms Rule30.Quick.LampEcho.Adder.actual
+#print axioms Rule30.Quick.LampEcho.Adder.literalInput
+#print axioms Rule30.Quick.LampEcho.Adder.encoded
+#print axioms Rule30.Quick.LampEcho.Adder.known
+#print axioms Rule30.Quick.LampEcho.Adder.ready
+#print axioms Rule30.Quick.LampEcho.Adder.ordinary
+#print axioms Rule30.Quick.LampEcho.Adder.boundary
+#print axioms Rule30.Quick.LampEcho.Adder.verified
+#print axioms Rule30.Quick.LampEcho.Band.step
+#print axioms Rule30.Quick.LampEcho.Band.copy
+#print axioms Rule30.Quick.LampEcho.suffix
+#print axioms Rule30.Quick.LampEcho.independent
+#print axioms Rule30.Quick.LampEcho.changed
+#print axioms Rule30.Quick.LampEcho.setSite
+#print axioms Rule30.Quick.LampEcho.replace
+#print axioms Rule30.Quick.LampEcho.motion
+#print axioms Rule30.Quick.LampEcho.cleanOf
+#print axioms Rule30.Quick.LampEcho.changeOf
+#print axioms Rule30.Quick.LampEcho.approach
+#print axioms Rule30.Quick.LampEcho.fits
+#print axioms Rule30.Quick.LampEcho.accepts
+#print axioms Rule30.Quick.LampEcho.headword
+#print axioms Rule30.Quick.LampEcho.current
+#print axioms Rule30.Quick.LampEcho.beat
+#print axioms Rule30.Quick.LampEcho.firstInputs
+#print axioms Rule30.Quick.LampEcho.firstBeat
+#print axioms Rule30.Quick.LampEcho.firstCommand
+#print axioms Rule30.Quick.LampEcho.secondInputs
+#print axioms Rule30.Quick.LampEcho.secondBeat
+#print axioms Rule30.Quick.LampEcho.words
+#print axioms Rule30.Quick.LampEcho.sameLow
+#print axioms Rule30.Quick.LampEcho.sameHigh
+#print axioms Rule30.Quick.LampEcho.extend
+#print axioms Rule30.Quick.LampEcho.echo
+#print axioms Rule30.Quick.LampEcho.comparison
+#print axioms Rule30.Quick.LampEcho.untouched
+#print axioms Rule30.Quick.LampEcho.calendar
+#print axioms Rule30.Quick.LampEcho.encoded
+#print axioms Rule30.Quick.LampEcho.initial
+#print axioms Rule30.Quick.LampEcho.early
+#print axioms Rule30.Quick.LampEcho.present
+#print axioms Rule30.Quick.LampEcho.frontRow
+#print axioms Rule30.Quick.LampEcho.active
+#print axioms Rule30.Quick.LampEcho.storedRow
+#print axioms Rule30.Quick.LampEcho.writes
+#print axioms Rule30.Quick.LampEcho.backRow
+#print axioms Rule30.Quick.LampEcho.frontFree
+#print axioms Rule30.Quick.LampEcho.storedFree
+#print axioms Rule30.Quick.LampEcho.backFree
+#print axioms Rule30.Quick.LampEcho.check
+#print axioms Rule30.Quick.LampEcho.begins
+#print axioms Rule30.Quick.LampEcho.wide
+#print axioms Rule30.Quick.LampEcho.leftOver
+}
+audit_batch {
+#print axioms Rule30.Quick.LampEcho.loss
+}

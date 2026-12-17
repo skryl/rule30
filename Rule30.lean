@@ -2982,3 +2982,6 @@ import Rule30.PentaTollSwiftWakeProbe
 import Rule30.PentaTollSwiftWakeProbeDeep
 import Rule30.PentaTollSwiftWakeProbeHold
 import Rule30.PentaTollSwiftWakeProbeWitness
+
+-- Echoes and a delayed half adder
+import Rule30.LampEchoAdder
