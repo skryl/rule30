@@ -5,7 +5,43 @@
 **[Structures](https://rule30.computer/#structures)** ·
 **[Rule 110 simulations](https://rule30.computer/#circuits?category=simulation)** ·
 **[Universality](https://rule30.computer/#proof)** ·
-**[Whitepaper](https://rule30.computer/rule30-computer.pdf)**
+**[Short proof](https://rule30.computer/rule30-proof.pdf)** ·
+**[Full whitepaper](https://rule30.computer/rule30-computer.pdf)**
+
+## Universality in Rule 30
+
+**[Aleksey Skryl](https://github.com/skryl) + Astra 6.3** · 17 December 2026 ·
+[Preprint](https://rule30.computer/rule30-proof.pdf) · [LaTeX source](paper/proof.tex) ·
+[Lean theorem](Rule30/TrackPairReadSnapshotTheorem.lean#L69)
+
+We prove universality for a precise halting test. Encode any two-counter machine
+and input in one finite patch on a blank background. Let Rule 30 run without
+intervention. A fixed external test of the newest row accepts arbitrarily late
+if the machine halts and never accepts otherwise. **Eventual acceptance is
+Σ₁⁰-complete** under computable many-one reductions.
+
+The width W between the outermost 1s determines a possible deletion history
+for a fixed eight-rule cyclic tag system. The reader checks the proposed
+appendants and selects a test. A block of at most ⌊log₂ log₂ W⌋ adjacent
+cells at a fixed offset from the right edge must be all zero. This checks the
+candidate against the actual input. Finding the ends and computing the
+schedule are additional external work. No timestamp or earlier row is needed.
+
+[Try the test](https://rule30.computer/#simulator?computer=eight&study=current-row) ·
+[Why Cook’s halt test fails on these encodings](https://rule30.computer/rule30-proof.pdf#page=6) ·
+[Full computation and the two readings](Rule30/TrackPairReadSnapshotOrbit.lean)
+
+A fixed local signal for arbitrary programs is still open. The original
+encoding repeats every finite collision on every other input. Adding a distant
+1 enables the width test. [All 14-bit spatial words and all 15-tick traces](TRACK_SNAPSHOT_COOK.md)
+occur on these seeds, even on divergent inputs. These obstructions are specific to
+the constructions in the proof.
+
+Run `lake build Rule30.TrackPairReadSnapshotTheorem Rule30.TrackPairReadSnapshotOrbit Rule30.TrackSnapshotCookAllCM Rule30.TrackSnapshotLimitTable`
+to check the main reduction and its comparisons. Run `make short-proof` to
+build the preprint.
+
+## Run a program
 
 One row of black and white cells spells **RULE 30** in 56 instructions.
 The initial row holds the program and two input bits. Every tick, every
@@ -17,11 +53,11 @@ Each has its own program editor or editable input, instruction set, playback and
 
 | Computer | What you can program | What runs on screen |
 | --- | --- | --- |
-| [Simple computer](https://rule30.computer/#simulator) | Chain [16 Boolean instructions](https://rule30.computer/#simulator?op=7&ab=11) on two bits. Pick a truth table row to run it. | Rule 30 cells, four register states |
-| [Two-trit computer](https://rule30.computer/#simulator?computer=trits) | Move, branch, copy, add and count with two registers holding 0, 1 or 2. | Rule 30 cells, nine register states |
-| [Bobbin](https://rule30.computer/#simulator?computer=bobbin) | Program a growing queue with five repeating rules. [Compare all 16 gates](https://rule30.computer/#simulator?computer=bobbin&run=loop00&k=364) on one loop with four inputs. | Source commands and a separate experimental Rule 30 receiver |
-| [Eight-phase computer](https://rule30.computer/#simulator?computer=eight) | Edit four letter rules, try [unbounded growth](https://rule30.computer/#simulator?computer=eight&run=grow) or follow [Collatz steps](https://rule30.computer/#simulator?computer=eight&run=collatz). | Binary tag commands |
-| [Universal machine](https://rule30.computer/#simulator?computer=universal) | Edit a two-counter program. Step through its [compiled cyclic tag table](COMPASS_ABACUS.md) down to the [last high](https://rule30.computer/#simulator?computer=universal&example=transfer&step=7&pop=591). | Universal source only. Rule 30 universality remains open. |
+| [Simple computer · 2 bits](https://rule30.computer/#simulator) | Chain [16 Boolean instructions](https://rule30.computer/#simulator?op=7&ab=11) on two bits. Pick a truth table row to run it. | Rule 30 cells, four register states |
+| [Ternary computer · 2 trits](https://rule30.computer/#simulator?computer=trits) | Move, branch, copy, add and count with two registers holding 0, 1 or 2. | Rule 30 cells, nine register states |
+| [Cyclic tag system · 5 rules](https://rule30.computer/#simulator?computer=bobbin) | Program a growing queue with five repeating rules. [Compare all 16 gates](https://rule30.computer/#simulator?computer=bobbin&run=loop00&k=364) on one loop with four inputs. | Full Rule 30 program, live queue, fixed alarms on restricted inputs and [returning writes](https://rule30.computer/#simulator?computer=bobbin&study=feedback) |
+| [Cyclic tag system · 8 rules](https://rule30.computer/#simulator?computer=eight) | Edit four letter rules, try [unbounded growth](https://rule30.computer/#simulator?computer=eight&run=grow) or follow [Collatz steps](https://rule30.computer/#simulator?computer=eight&run=collatz). | Rule 30 execution, live commands, fixed alarms and the [width test](https://rule30.computer/#simulator?computer=eight&study=current-row) |
+| [Two-counter computer](https://rule30.computer/#simulator?computer=universal) | Edit a two-counter program. Step through its [compiled cyclic tag table](COMPASS_ABACUS.md) down to the [last high](https://rule30.computer/#simulator?computer=universal&example=transfer&step=7&pop=591). | Compiled Rule 30 run with an external reader and a [direct physical transfer](https://rule30.computer/#simulator?computer=universal&study=transfer) |
 
 ### Eight instructions suffice at the source level
 
@@ -41,8 +77,7 @@ including a 547-digit count of raw commands.
 [Watch phase 5](https://rule30.computer/#simulator?computer=eight&run=track&k=141)
 on the example word `1011`. Change the word or the input, then advance a
 sweep or a single bit. Compiled programs use much longer words. A
-moving observer can follow them on Rule 30. The missing result is an
-alarm that works without the observer.
+moving observer can follow them on Rule 30. The remaining goal is a fixed local alarm for this universal family.
 
 **[Watch the halt signal](https://rule30.computer/#simulator?computer=eight&run=track&payload=00100&bits=1000000010000000100000001000000010000000&k=170)**
 on the tag command clock. Highs at commands 150, 160 and 170
@@ -102,13 +137,12 @@ with a [physical alarm](https://rule30.computer/#structures?term=physical-alarm)
 
 [![Rule 30 spells seven characters one bit at a time. Watch the recording.](docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
 
-**Is Rule 30 Turing universal?** Still open. An [external reader](guide/universality.md)
-can follow any cyclic tag program on a single unedited run. A
-[halt routine](COMPASS_SIREN.md) writes a stop symbol on the
-simulated tape. Locating that symbol can require unbounded work.
-A **physical alarm** is a pattern of cells that Rule 30 produces
-on its own. The missing step is an alarm that reports exactly
-when a universal source program halts.
+**Which halt test is proved?** The [universality theorem](#universality-in-rule-30)
+uses the trimmed width and one block in the newest row. On the original
+layout a separate [moving reader](COMPASS_QUEUE.md) follows every step of
+the cyclic tag computation. A [halt routine](COMPASS_SIREN.md) writes a
+logical stop symbol. Recognizing a halt by the presence of a fixed local
+signal throughout an unrestricted universal family remains an open goal.
 
 ### Bobbin and the halt signal
 
@@ -999,7 +1033,7 @@ The guides below follow the same order.
 | [IV. Timing and arithmetic](guide/timing.md) | Use delays to count, test for zero and compare two lengths. | [49](https://rule30.computer/rule30-computer.pdf#page=49) |
 | [V. Growing storage](guide/storage.md) | Recover old records after a reset and watch a growing word trigger a stop signal. | [75](https://rule30.computer/rule30-computer.pdf#page=75) |
 | [VI. Scans and transformations](guide/scans.md) | Add numbers of any width and follow cyclic tag programs. | [113](https://rule30.computer/rule30-computer.pdf#page=113) |
-| [VII. Paths to universality](guide/universality.md) | Compare six approaches and the proof each still needs. | [176](https://rule30.computer/rule30-computer.pdf#page=176) |
+| [VII. Paths to universality](guide/universality.md) | Read the universality proof, compare six approaches and see the limits on halt signals. | [176](https://rule30.computer/rule30-computer.pdf#page=176) |
 
 <a name="what-is-proved"></a>
 

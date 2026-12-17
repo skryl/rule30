@@ -1,10 +1,30 @@
 # Rule 30 universality research handoff
 
-**Paused on 16 December 2026. Rule 30 universality remains open.**
-Start with [GitHub issue #9](https://github.com/skryl/rule30/issues/9)
+## 17 December 2026
+
+The [short proof](https://rule30.computer/rule30-proof.pdf) gives a finite-seed
+halting reduction for a fixed test of the newest trimmed row. The width
+supplies a proposed deletion sequence, the test checks the implied writes,
+and the orbit checks the candidate input using a zero interval. The
+[Lean result](Rule30/TrackPairReadSnapshotTheorem.lean#L69) covers all CM2
+programs, including divergent runs and arbitrarily late observation. The
+[trace observer](Rule30/TrackPairReadSnapshotOrbit.lean) has separate costs.
+
+1. For the universal eight-rule compilers, seek a local alarm. Study
+   [short words](TRACK_SNAPSHOT_COOK.md), [bounded windows](Rule30/TrackSnapshotLimitCM.lean),
+   [recent samples](TRACK_FLAG_SLICE.md), [the auxiliary receiver](TRACK_LYRIC_RIPPLE.md),
+   [late ambiguity](TRACK_QUORUM_CHECKPOINT.md) and [unknown starts](PENTA_TOLL_EAST_STRIKE_GRID_DROP.md).
+2. [Five rules](BOBBIN_HINGE.md) support a working queue and restricted physical
+   detection. An unrestricted universal compiler is still missing.
+3. [Direct two-counter transfers](PENTA_TOLL_SWIFT_RIPPLE.md) need an invariant
+   covering arbitrarily many live returns.
+
+## Historical checkpoint from 16 December 2026
+
+See [GitHub issue #9](https://github.com/skryl/rule30/issues/9)
 for the six assignments, proof status and priorities. The
 [December 16 checkpoint](wip/2026-12-16/README.md) contains the
-unmerged drafts, the known Lean error, checksums and recovery commands.
+earlier drafts, a Lean error recorded at the time, checksums and recovery commands.
 Use `main` and assume the two former outside teams are inactive.
 
 Keep dedicated researchers on both the original five-rule Bobbin and

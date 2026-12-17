@@ -1,4 +1,8 @@
-# Reproducing the whitepaper and screen recording
+# Reproducing the preprint, whitepaper and screen recording
+
+The [six-page proof](https://rule30.computer/rule30-proof.pdf) uses a single, self-contained [LaTeX file](proof.tex). Run `make short-proof` with pdfLaTeX and Latin Modern. The author link points to [Aleksey Skryl](https://github.com/skryl). The proof links use the exact Git commit that was checked. To check the reduction alone, run `lake build Rule30.TrackPairReadSnapshotTheorem`. To check the comparisons, run `lake build Rule30.TrackPairReadSnapshotOrbit Rule30.TrackSnapshotCookAllCM Rule30.TrackSnapshotLimitCost`.
+
+## Complete whitepaper
 
 Run these commands from the repository root. The PDF uses Node 20+, XeLaTeX,
 TikZ, Open Sans and DejaVu Sans Mono. The sample strips, opcode table and ASCII
@@ -22,7 +26,7 @@ the target and provides a two-page directory.
 | Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex`, `branches.tex`, `transfers.tex`, `comparisons.tex`, `equality.tex`, `walk24.tex` |
 | Growing storage | `growth.tex`, `access.tex`, `wordcycle.tex`, `expansion.tex`, `watched.tex`, `deadline.tex`, `stations.tex`, `pulse.tex`, `pairread.tex`, `feedback14.tex`, `slots.tex`, `tide.tex` |
 | Scans and transformations | `scans.tex`, `links.tex`, `observation.tex`, `bounds.tex`, `sweeps.tex`, `tagqueue.tex`, `alarms.tex`, `flags.tex`, `detection.tex`, `trials.tex`, `oscillators.tex`, `direct.tex` |
-| Six routes and shared proof obligations | `paths.tex` |
+| Six routes, the universality proof and limits on local signals | `paths.tex`, `universality.tex` |
 
 Each chapter starts a page. A chapter ID links its entry in the guide to
 the text regardless of page order. The figure generator `traces.mjs`

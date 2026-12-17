@@ -1,65 +1,57 @@
-\pdfbookmark[0]{The universality question}{overview}
-\kicker{THE SEARCH FOR TURING UNIVERSALITY}
+\pdfbookmark[0]{Programming Rule 30}{overview}
+\kicker{UNIVERSALITY AND PROGRAMMABLE CIRCUITS}
 {\fontsize{32}{37}\selectfont\bfseries\color{navy}Programming Rule 30\par}
-\vspace{1.5mm}
-{\large Can one initial row run an arbitrary computation for as long as it takes?\par}
-\vspace{2mm}
-\aside{\textbf{The question remains open.} We want an algorithm that places any input between the same two repeating backgrounds. After that, only Rule 30 runs. A local signal must eventually appear if and only if the simulated machine halts.}
+\vspace{1mm}
+{\large Aleksey Skryl\enspace+\enspace Astra 6.3\par}
+\aside{\textbf{We prove universality for a specified halt test.} A finite row encodes a program and its input. Rule 30 runs alone. A fixed external test uses the width of the latest row and one block of cells to recognize exactly the halting inputs. \href{\site rule30-proof.pdf}{Read the six-page proof.}}
 
 \begin{center}\input{cover.tex}\end{center}
 {\small\color{graytext}The 56-instruction program that prints \code{RULE 30}, ticks 116--151. Time runs down. Purple marks the command and green follows the data. Every square is a cell from the same run.\par}
-\sectiontitle{What works now}
-One register runs all 16 Boolean gates. A second runs \readat{dfa}{any four-state automaton}. Other layouts evaluate Boolean formulas, compare unbounded lengths and use a written bit as a memory address.
+\sectiontitle{The universality theorem}
+Start with \readat{goal}{the observation model}. Then see how \readat{proofmodel}{eight cyclic tag rules} encode every two-counter program. A moving reader can reconstruct \readat{proofstep}{each successive queue}. For halting alone, a \readat{proofschedule}{different test} can begin arbitrarily late and needs no previous row.
 
-A reader can follow \readat{tagqueue}{any cyclic tag program} by tracking moving addresses. On some programs, one fixed cell \readat{duoclock}{signals an empty tape} or \readat{needleclock}{reports a generated mark}. Can a local alarm cover a universal program on every input?
+The test uses the width to check a possible history. It has no access to the original program. The result is \readat{proofsound}{complete for the recursively enumerable sets}. A fixed local alarm for every input remains open. See \readat{proofsignals}{why short words fail}.
 
-\sectiontitle{Where to start}
-For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. For the proof, see the \readat{goal}{target theorem} and the \readat{guide}{reading guide}.
-
-The paper closes with six routes. We could \readat{tags}{rewrite a queue}, \readat{rule110}{simulate Rule 110}, \readat{counters}{operate two counters or search for a solution to an equation}, or \readat{finish}{program a growing word or return stored data to a controller}. One complete route would suffice.
+\sectiontitle{Experiments to run}
+For a first program, \readat{04}{trace the seven characters}. For a memory experiment, \readat{fourreturns}{follow four stored answers}. Compare a \readat{duoclock}{physical halt signal} with the \href{\site\#simulator?computer=eight\&study=current-row}{width test}.
 
 \evidence{\href{\site}{Interactive lab}\quad
-\href{\site rule30-demo.mp4}{Screen recording}\quad
-\href{\site\#proof}{Current checklist}\quad
+\href{\site rule30-proof.pdf}{Short proof}\quad
+\href{\site\#proof}{Universality}\quad
 \href{\repo/tree/\rev}{Lean sources}}
 
 \renewcommand{\partid}{OVERVIEW}
-\chapter{goal}{THE PROOF STANDARD}{What would count as universal?}
-Fix a universal Turing machine $U$. Its input $y$ may encode both a program and the data for that program. An effective encoder $E$ must build a finite patch for $y$ without knowing how long $U$ will run. The infinite strings on either side are periodic and fixed once for the entire construction.
+\chapter{goal}{THE OBSERVATION MODEL}{What has been proved?}
+A finite row of 0s and 1s surrounded by zeros determines a whole computation. At every tick each site takes the exclusive OR of its left neighbor and the inclusive OR of its own value and its right neighbor. No later instruction is inserted.
+
+\sectiontitle{One observation rule for every program}
+Choose the \readat{proofmodel}{fixed eight-rule program} once. Encode a two-counter program $M$ and configuration $s$ in the finite seed $E(M,s)$. Let $F$ advance one tick. Trim a row to its outermost 1s and call the resulting word $\rho$, indexed from the right. For one fixed Boolean test $D$ we prove
+\[
+ M(s)\text{ halts}\quad\Longleftrightarrow\quad
+ \exists\,t\ge0,\quad D\bigl(\rho(F^t E(M,s))\bigr)=1 .
+\]
+In fact a halting run passes after every prescribed cutoff. A divergent one never passes. There is no finite timeout for declaring divergence.
 
 \begin{center}
 \begin{tikzpicture}[x=1mm,y=1mm]
-\fill[paper,rounded corners=2pt] (0,0) rectangle (157,27);
-\fill[navy,rounded corners=1pt] (50,9) rectangle (107,24);
-\node[lab] at (24,19) {... 0110 0110};
-\node[lab] at (133,19) {001 001 ...};
-\node[font=\bfseries\small,text=white] at (78.5,16.5) {Finite encoding of $y$};
-\node[font=\scriptsize,text=graytext] at (24,6) {Fixed left period};
-\node[font=\scriptsize,text=graytext] at (133,6) {Fixed right period};
-\node[font=\scriptsize,text=teal] at (78.5,4) {Only this part varies};
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,30);
+\fill[navy,rounded corners=1pt] (8,11) rectangle (149,23);
+\fill[teal] (88,11) rectangle (124,23);
+\node[font=\small,text=white] at (48,17) {Untested interior};
+\node[font=\small,text=white] at (106,17) {Zero test};
+\node[font=\small,text=white] at (136.5,17) {Skip};
+\draw[<->,graytext] (8,8) -- (149,8);
+\node[font=\scriptsize,text=graytext] at (78.5,4) {Width $W$ from the leftmost 1 to the rightmost 1, inclusive};
 \end{tikzpicture}
 \end{center}
-{\small\color{graytext}The periods in the diagram are illustrative. The working circuits in this paper use several different backgrounds.\par}
 
-Let $F$ advance the entire row by one Rule 30 tick. Fix a nonempty word $H$ and a direction $(a,b)$ in time and space. Use $(0,1)$ to read across one row or $(1,0)$ to read one cell over time. For every $y$,
-\[
- U(y)\text{ halts}\quad\Longleftrightarrow\quad
- \exists\, t\geq0,\, i\in\mathbb Z,\quad \forall j<|H|,\quad F^{t+aj}(E(y))_{i+bj}=H_j .
-\]
-Here $j$ starts at zero. Alternatively one can prescribe a site $i$ in advance and require the same equivalence there. Neither test needs a deadline. A nonhalting run must avoid every qualifying hit, even during initialization or between instructions.
+\trial{What is supplied}The test receives only this newest trimmed row. Its width identifies a possible queue history. A fixed calculation checks the outputs that history would generate. It also specifies whether a test is due.
+\trial{What is read}Skip a constant number of cells from the right edge. A scheduled test uses at most $\lfloor\log_2\log_2 W\rfloor$ consecutive cells. Finding the ends and processing the width are additional work outside Rule 30.
+\trial{What is still open}In \href{https://arxiv.org/abs/0906.3248}{Cook's Rule 110 construction}, finding a certain fixed word anywhere suffices. We have \readat{proofsignals}{obstructions} for the encodings here. A different encoding could still produce such a signal.
 
-\sectiontitle{What a simulation has to preserve}
-\trial{State}An effective reader recovers the complete simulated configuration at each instruction or pass boundary. This includes the program position, the order of the tape and its end.
-\trial{Time}Each completed step takes a positive, finite number of ticks. It restores the conditions needed for the next step. A single initialization must cover arbitrarily long runs.
-\trial{Observation}The detector can look for the specified word directly. It need never reconstruct a simulated instruction or choose which pulses count.
+\aside{\textbf{Reading a trace and recognizing a halt are different tasks.} The trace reader follows command boundaries and compares cells across ticks. The halt test uses one row, independently of any earlier attempt.}
 
-\aside{\textbf{Relation to Rule 110.} Cook allows the signal to occur anywhere. His compiler gives both a spatial and a temporal word. The \readat{cook}{two queue layouts} here rule out this kind of freely located signal for their present encodings.}
-
-\sectiontitle{What Lean would prove}
-The simulation and pass theorems already turn these obligations into a halting equivalence, conditional on a working layout. The missing proof is that a concrete Rule 30 encoding preserves such an invariant for a universal program. We would cite the source machine's universality separately.
-
-\evidence{\source{Simulation}{Simulation criterion}\quad\source{Cook}{Tag simulation}\quad
-\href{https://arxiv.org/abs/0906.3248}{Cook on Rule 110}}
+\evidence{\source{TrackPairReadSnapshotTheorem}{Halting equivalence}\quad\source{TrackPairReadSnapshotOrbit}{Both readings}\quad\href{\site rule30-proof.pdf}{Short proof}}
 
 \chapter{guide}{CONTENTS \quad / \quad 1 OF 2}{Programs, signals and memory}
 Select a chapter to open it. The \readat{guide2}{next page} covers growing words, the limits of control and the routes to universality.
@@ -159,7 +151,8 @@ Each page links to a proof, derivation or replay. Search programs find candidate
 See the \readat{guide}{first page} for programs and circuits. Select any title for its proof and replay.
 \par\begingroup
 \setlength{\parskip}{.45pt}
-\fontsize{8.9}{9.19}\selectfont
+\fontsize{8.6}{8.75}\selectfont
+\renewcommand{\jump}[2]{\par\noindent\hyperref[sec-#1]{\makebox[7mm][r]{\ttfamily\pageref*{sec-#1}}\hspace{2mm}#2}\par}
 \noindent\begin{minipage}[t]{.49\linewidth}
 \topic{V\quad Growing storage}
 \jump{17}{An unbounded sequence of digits}
@@ -216,13 +209,13 @@ See the \readat{guide}{first page} for programs and circuits. Select any title f
 \jump{sweepread}{A stored bit ends a later scan}
 \jump{tritloop}{Division selects the next operation}
 \jump{panel}{Two registers share a control bit}
+\jump{tagqueue}{Read a queue on one orbit}
+\jump{queueband}{A zero ahead of a new zero}
+\jump{tagmark}{When does a pulse count?}
 \end{minipage}\hfill
 \begin{minipage}[t]{.49\linewidth}
 
 \topic{VI\quad Scans and transformations, continued}
-\jump{tagqueue}{Read a queue on one orbit}
-\jump{queueband}{A zero ahead of a new zero}
-\jump{tagmark}{When does a pulse count?}
 \jump{beam}{Two cells that end an append}
 \jump{cook}{Can we look for a word anywhere?}
 \jump{triad}{What can three instructions do?}
@@ -274,7 +267,15 @@ See the \readat{guide}{first page} for programs and circuits. Select any title f
 \jump{livealarms}{What does a clock break prove?}
 \jump{rule110}{Can Rule 30 run Rule 110?}
 \jump{counters}{Counters and arithmetic search}
-\jump{finish}{Growing words and proof obligations}
+\jump{proofmodel}{The fixed universal program}
+\jump{proofstep}{One orbit carries all queue steps}
+\jump{proofschedule}{Select a test from the width}
+\jump{proofsound}{Proof of halting equivalence}
+\jump{proofsignals}{Why a short halt word fails}
+\jump{proofbounded}{Why the tested span must grow}
+\jump{proofalternatives}{Alternatives to measuring width}
+\jump{proofnext}{Five rules and direct transfers}
+\jump{finish}{The next goal for local detection}
 \end{minipage}
 \endgroup
 

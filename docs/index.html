@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b1015">
-  <meta name="description" content="Run five computers and inspect their Rule 30 cells. Compare finite registers, cyclic tag systems and a two-counter machine, with each external reader explained.">
+  <meta name="description" content="Run five computers in Rule 30. Read the universality proof, try its halt test and explore which fixed signals can occur on a nonhalting run.">
   <title>Rule 30 Lab · Simulator</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="./fonts/grotesk.woff2" crossorigin>
@@ -20,6 +20,9 @@
   <link rel="stylesheet" href="./structures.css">
   <link rel="stylesheet" href="./bobbin.css">
   <link rel="stylesheet" href="./computers.css">
+  <link rel="stylesheet" href="./five-feedback.css">
+  <link rel="stylesheet" href="./counter-feedback.css">
+  <link rel="stylesheet" href="./snapshot.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
@@ -38,12 +41,13 @@
       </a>
     </div>
   </header>
-  <main class="wrap" id="content" tabindex="-1"><noscript>Enable JavaScript to run the simulator. The <a href="https://github.com/skryl/rule30/blob/main/REGISTER.md">instruction reference</a> and <a href="https://github.com/skryl/rule30/blob/main/PROOF_PLAN.md">proof plan</a> are available without it.</noscript></main>
+  <main class="wrap" id="content" tabindex="-1"><noscript>Enable JavaScript to run the simulator. The <a href="./rule30-proof.pdf">universality proof</a> and <a href="./rule30-computer.pdf">complete whitepaper</a> are available without it.</noscript></main>
   <footer class="wrap">
-    <a href="#proof">Is Rule 30 universal? <span>Still open →</span></a>
+    <a href="#proof">Universality <span>Read the proof →</span></a>
     <a href="./rule30-lab.zip" download>Offline lab (ZIP) ↓</a>
     <a href="./rule30-demo.mp4">Recording (MP4) →</a>
-    <a href="./rule30-computer.pdf">Whitepaper (PDF) →</a>
+    <a href="./rule30-proof.pdf">Short proof (PDF) →</a>
+    <a href="./rule30-computer.pdf">Full paper (PDF) →</a>
     <a href="https://github.com/skryl/rule30">Source, circuits & Lean proofs →</a>
   </footer>
   <dialog id="modal" aria-labelledby="dialog-title"></dialog>

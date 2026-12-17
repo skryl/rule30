@@ -1,6 +1,8 @@
+import {signals,mountSignals} from "./short-signals.mjs";
 import {examplesFor,attachExamples} from "./research-lab.mjs";
 import {counterRevision} from "./two-counter-notes.mjs";
-import {approaches,proof,proofRevision} from "./research.mjs";
+import {photograph} from "./snapshot.mjs";
+import {approaches,proof,proofRevision,currentRevision} from "./research.mjs";
 
 const home="https://github.com/skryl/rule30";
 const size=route=>route.groups.reduce((sum,[,entries])=>sum+entries.length,0);
@@ -24,6 +26,10 @@ function topic([name,entries]){
 
 function comparison(){
   return `<div class="pulse-comparison">
+    <span>Eight rules · current-row test</span>
+    <a href="#simulator?computer=eight&study=current-row">Compare a match and a miss →</a>
+    <a href="#simulator?computer=bobbin&study=feedback">Trace a five-rule write →</a>
+  </div><div class="pulse-comparison">
     <span>Eight rules · fixed halt detector for parity</span>
     <a href="#simulator?computer=eight&run=parity&t=312">Read the generated bit →</a>
     <a href="#simulator?computer=eight&run=even">Compare the surviving queue →</a>
@@ -63,8 +69,8 @@ const demos={
   arithmetic:["balance","Test an equation"]
 };
 
-function missing(needs){
-  return `<div class="proof-gaps"><h3>Missing steps</h3>
+function missing(needs,id){
+  return `<div class="proof-gaps"><h3>${id==="tags"?"Next goal · a fixed local halt signal":"Open steps for this approach"}</h3>
     <ul>${needs.map(([label,text])=>`<li><strong>${label}</strong> · ${text}</li>`).join("")}</ul>
   </div>`;
 }
@@ -80,12 +86,14 @@ function section(route,index){
     <div class="route-overview">
       <p>${summary}</p>
       ${id==="tags"?comparison():""}
+      ${id==="counters"?'<div class="pulse-comparison"><span>Physical arithmetic</span><a href="#simulator?computer=universal&study=transfer">Compare two transfer attempts →</a></div>':""}
+      ${id==="memory"?'<div class="pulse-comparison"><span>Two-bit register</span><a href="#simulator?computer=bobbin&study=feedback">See a generated bit return →</a></div>':""}
       ${id==="simulation"?`<div class="pulse-comparison">
         <span>Trace a Rule 110 update in Rule 30</span>
         <a href="#circuits?category=simulation">Browse simulations →</a>
         <a href="#circuits?demo=growth&mode=twice110&word=00101%2FX&t=57">Flip the first result →</a>
       </div>`:""}
-      ${needs?missing(needs):""}
+      ${needs?missing(needs,id):""}
       ${examplesFor(id)}
     </div>
     <h3 class="verified" id="results-${id}">Lean results <span>${size(route)}</span></h3>
@@ -108,13 +116,31 @@ function jump({id,name,short,needs,gap},i){
 }
 
 export function roadmap(){
-  return `<div class="intro proof-intro">
-    <div><h1>Is Rule 30 universal?</h1>
-      <p><strong>Still open.</strong> Six approaches, each with verified results and a checklist of missing steps.</p>
+  const strip=d=>`<span class="proof-strip" aria-hidden="true">${[...d.bits].map((bit,i)=>`<i class="${i<d.block?"read":"skip"} bit-${bit}"></i>`).join("")}</span>`;
+  return `<div class="proof-intro">
+    <div class="proof-lead"><span class="eyebrow">Universality · Theorem and proof</span>
+      <h1>Universality in Rule 30</h1>
+      <p>We prove that Rule 30 is universal for a precise halting test. Encode a program and its input in a finite row, then let Rule 30 run. A fixed external test of the newest row succeeds exactly on programs that halt. It can start arbitrarily late.</p>
+      <div class="actions"><a class="solid" href="./rule30-proof.pdf">Read the proof · 6 pages</a>
+        <a class="outline" href="./rule30-computer.pdf">Full whitepaper</a>
+        <a class="plain" href="${home}/blob/${currentRevision}/Rule30/TrackPairReadSnapshotTheorem.lean#L69">Lean proof →</a>
+      </div>
     </div>
-    <div class="actions"><a class="outline" href="#simulator?computer=bobbin">Try five rules →</a>
-      <a class="outline" href="${home}/blob/main/PROOF_PLAN.md">Proof plan →</a>
-      <a class="outline" href="./rule30-computer.pdf">Whitepaper ↓</a></div>
+    <a class="card proof-reading" href="#simulator?computer=eight&study=current-row">
+      <span class="eyebrow">One test · two starting queues</span>
+      <span class="strip-caption">Input 1 <b>Halt certified</b></span>
+      ${strip(photograph(0,1))}
+      <span class="strip-caption">Input 0 <b>No match at this width</b></span>
+      ${strip(photograph(0,0))}
+      <span class="strip-hint">The reader tests the first 41 cells shown here. It skips the 20 cells at the right edge. These counts are for one small example.</span>
+      <span class="source">Run this test →</span>
+    </a>
+    <div class="proof-scope">
+      <div><h2>What the reader does</h2><p>From the width <i>W</i> between the outermost 1s, the reader derives a possible history and checks what the eight rules would append. At a matching width, a block of zeros near the right edge ties that history to the actual input.</p></div>
+      <div><h2>What the bound counts</h2><p>No clock or earlier row is needed. A test reads at most ⌊log₂ log₂ <i>W</i>⌋ adjacent cells. Finding the ends and calculating the test are external work. A failed test leaves the answer open.</p></div>
+      <div><h2>What remains open</h2><p>A fixed local signal that works for every universal input without a width calculation. Halting reachability is RE-complete for this test. A hit may take arbitrarily long.</p></div>
+    </div>
+    ${signals()}
   </div>
   <div class="progress">
     <aside class="proof-index" aria-label="Approaches to universality">
@@ -125,7 +151,7 @@ export function roadmap(){
         <input type="search" id="find-results" placeholder="Title, topic or theorem" aria-controls="proof-sections">
         <p id="proof-matches" role="status">${total} results across all groups</p>
       </div>
-      <details class="proof-standard"><summary>What would prove it?</summary>
+      <details class="proof-standard"><summary>What would a local proof require?</summary>
         <p>Choose a known universal source. Encode its program and input in a finite patch between fixed periodic backgrounds. Let Rule 30 run alone.</p>
         <p>Prove in Lean that each simulated step finishes, preserves all required data and can use unbounded memory. A fixed local signal must occur if and only if the source halts, with no deadline.</p>
         <p>The stationary target checks fixed sites at every tick. A second target follows a simple path determined by time alone. Both require the same local test for every input. A reader that stores the queue or steers by its contents supplies additional computation.</p>
@@ -134,7 +160,7 @@ export function roadmap(){
     <div id="proof-sections">
       <p hidden id="no-results">No matching Lean results. <button type="button">Clear search</button></p>
       ${approaches.map(section).join("")}
-      <p class="minor">Proof sources · <a href="${home}/commit/${proofRevision}">General results</a> · <a href="${home}/commit/${counterRevision}">Two counters</a> · Run <code>make check</code> to verify.</p>
+      <p class="minor">Proof sources · <a href="${home}/commit/${currentRevision}">Universality</a> · <a href="${home}/commit/${proofRevision}">General results</a> · <a href="${home}/commit/${counterRevision}">Two counters</a> · Run <code>make check</code> to verify.</p>
     </div>
   </div>`;
 }
@@ -142,6 +168,7 @@ export function roadmap(){
 // Keep the details a reader opened when they jump between approaches or
 // clear a search. Filtering temporarily reveals only matching topics.
 export function showProofs(root,params){
+  mountSignals(root);
   const example=attachExamples(root);
   const field=root.querySelector("#find-results");
   const panel=root.querySelector("#proof-sections");

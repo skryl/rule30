@@ -1,0 +1,96 @@
+/* Counter with an independent tile reader. Kept local to the five-rule view. */
+.ff-panel{--ff-send:#ffbc79;min-width:0;padding:clamp(15px,2.1vw,28px)}
+.ff-panel .ff-line,.ff-panel .ff-pairs,.ff-panel .ff-key,.ff-panel .ff-scan,
+.ff-panel .ff-seek,.ff-panel .ff-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ff-panel .ff-line{justify-content:space-between;gap:8px 16px}
+.ff-panel .ff-line>span,.ff-panel .ff-pin output,.ff-panel .ff-scan label{color:var(--muted);font:12px/1.5 var(--mono)}
+.ff-panel h2{font-size:clamp(20px,2vw,24px)}
+.ff-panel p{font-size:14px;margin-top:10px}
+.ff-panel>p{font-size:15px}
+.ff-panel strong{color:var(--accent);font-weight:500}
+.ff-panel .ff-pairs{gap:5px}
+.ff-panel .ff-pairs span{font-size:14px;color:var(--muted);margin-right:6px}
+.ff-panel .ff-pairs button,.ff-panel .ff-seek button,.ff-panel .ff-scan button{padding:8px 11px;border:1px solid var(--line);font:14px/1.1 var(--mono)}
+.ff-panel .ff-seek button:first-child,.ff-panel .ff-scan button{font-family:inherit;font-weight:500}
+.ff-panel .ff-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ff-panel .ff-sweeps{margin:18px 0}
+.ff-panel .ff-steps button{display:grid;gap:4px;padding:12px 5px;justify-items:center;border:1px solid var(--line);background:#10181f}
+.ff-panel .ff-steps span,.ff-panel .ff-rules span{font:13px/1.25 Grotesk,Arial,sans-serif;color:var(--muted)}
+.ff-panel .ff-steps b,.ff-panel .ff-rules b{font:17px/1.3 var(--mono)}
+.ff-panel .ff-steps button:hover,.ff-panel .ff-pairs button:hover{border-color:#617959}
+.ff-panel .ff-sweeps button[aria-pressed=true],.ff-panel .ff-pairs button[aria-pressed=true],
+.ff-panel .ff-rules div[aria-current]{color:var(--accent);background:#213324;border-color:#64854c}
+.ff-panel #ff-play{font-size:13px;padding:8px 10px;min-width:127px}
+.ff-panel .ff-events{margin-top:10px}
+.ff-panel .ff-events button{background:#0b1219}
+.ff-panel .ff-events small{color:var(--muted);font:12px/1.4 var(--mono)}
+.ff-panel .ff-events button:nth-child(3) b,.ff-panel .ff-events button:nth-child(4) b{color:var(--ff-send)}
+.ff-panel .ff-events button[aria-pressed=true]{border-color:#459184;background:#143432}
+.ff-panel .ff-events button[aria-pressed=true] span,.ff-panel .ff-events button[aria-pressed=true] small{color:var(--aqua)}
+.ff-panel .ff-body{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px;padding:21px 0;margin-top:18px;border-block:1px solid var(--line)}
+.ff-panel .ff-queue,.ff-panel .ff-read{min-width:0}
+.ff-panel .ff-inset{background:#0b1219;border:1px solid var(--line);padding:13px 15px;border-radius:10px;margin-top:12px}
+.ff-panel .ff-strip{display:flex;align-items:center;gap:4px;margin:10px 0;font:18px var(--mono)}
+.ff-panel .ff-strip b{flex:1;text-align:center;background:#22323f;border-radius:5px;font-weight:500;line-height:34px}
+.ff-panel .ff-strip span{flex:1.3;text-align:center;color:var(--muted)}
+.ff-panel .ff-strip .ff-front{background:var(--accent);color:#12210b}
+.ff-panel .ff-strip .ff-added{background:#183e39;color:var(--aqua)}
+.ff-panel .ff-strip .ff-mark{background:var(--ff-send);color:#281712}
+.ff-panel .ff-strip .ff-front.ff-mark{box-shadow:0 0 0 2px var(--accent)}
+.ff-panel #ff-action{font:14px/1.5 var(--mono);color:var(--accent);padding:9px 0 0;border-top:1px dashed #34434f}
+.ff-panel .ff-key{font-size:13px;gap:8px 16px;color:var(--accent);margin:10px 0 14px}
+.ff-panel .ff-key span::before{content:"";display:inline-block;background:currentColor;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.ff-panel .ff-key span:nth-child(2){color:var(--aqua)}
+.ff-panel .ff-key span:last-child{color:var(--ff-send)}
+.ff-panel .ff-seek label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:auto}
+.ff-panel #ff-cmd{padding:6px 5px;width:94px;line-height:1.4}
+.ff-panel #ff-track{color:#d5e3eb;margin:6px 0 16px}
+.ff-panel .ff-rules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}
+.ff-panel .ff-rules div{display:grid;gap:4px;text-align:center;padding:7px 0;border:1px solid var(--line);border-radius:6px}
+.ff-panel .ff-rules b{font-size:14px}
+.ff-panel .ff-read{border-left:1px solid var(--line);padding-left:22px}
+.ff-panel .ff-pin{margin:12px 0 10px}
+.ff-panel .ff-pin output{color:var(--accent);font-size:14px}
+.ff-panel .ff-pin select{appearance:auto;padding:8px 9px;font:14px var(--mono);border:1px solid #3a4957;background:var(--raised)}
+.ff-panel #ff-cells{width:100%;height:auto;aspect-ratio:49/18;display:block;background:#0b1219}
+.ff-panel .ff-axes{margin:5px 0 12px}
+.ff-panel .ff-scan input{flex:1;min-width:72px}
+.ff-panel #ff-note{color:#deebf4}
+.ff-panel .ff-links{gap:10px 22px;margin-top:12px}
+.ff-panel details{padding-top:16px}
+.ff-panel summary{color:var(--text);font-weight:500}
+@media(max-width:940px){
+  .ff-panel .ff-body{grid-template-columns:minmax(0,1fr)}
+  .ff-panel .ff-read{border-left:0;padding:19px 0 0;border-top:1px solid var(--line)}
+  .ff-panel #ff-cells{max-height:300px}
+}
+@media(max-width:540px){
+  .ff-panel .ff-steps{gap:4px}
+  .ff-panel .ff-sweeps{margin:14px 0}
+  .ff-panel .ff-steps button{padding:9px 1px}
+  .ff-panel .ff-steps b{font-size:14px}
+  .ff-panel .ff-steps span,.ff-panel .ff-rules span{font-size:12px}
+  .ff-panel .ff-steps small{font-size:11px}
+  .ff-panel .ff-body{padding:16px 0;gap:18px}
+  .ff-panel .ff-inset{padding:10px}
+  .ff-panel .ff-strip{font-size:15px;gap:2px}
+  .ff-panel .ff-strip b{line-height:29px;border-radius:3px}
+  .ff-panel #ff-action,.ff-panel .ff-rules b{font-size:13px}
+  .ff-panel .ff-rules{gap:3px}
+  .ff-panel .ff-seek,.ff-panel .ff-scan{gap:5px}
+  .ff-panel .ff-seek button,.ff-panel .ff-scan button{font-size:13px;padding:8px}
+  .ff-panel .ff-seek label{font-size:12px;gap:4px}
+  .ff-panel #ff-cmd{font-size:13px;width:82px}
+  .ff-panel .ff-pin output{font-size:13px}
+  .ff-panel .ff-key{gap:6px 10px;font-size:12px}
+  .ff-panel .ff-line{gap:8px}
+}
+@media(max-width:380px){
+  .ff-panel .ff-steps b,.ff-panel .ff-pin output{font-size:12px}
+  .ff-panel .ff-steps small,.ff-panel .ff-rules span{font-size:10px}
+  .ff-panel .ff-rules b{font-size:11px}
+  .ff-panel .ff-seek label{flex:1 0 100%;justify-content:space-between}
+  .ff-panel .ff-seek button{flex:1}
+  .ff-panel .ff-scan input{order:3;flex:1 0 100%}
+  .ff-panel .ff-scan button{margin-left:auto}
+}

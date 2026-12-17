@@ -161,3 +161,53 @@
 .lab-ring{margin-top:19px;padding-top:15px;border-top:1px solid var(--line)}
 .lab-method{font-size:14px;color:var(--aqua);margin-top:10px}
 .lab-method p{font-size:14px}
+/* The current-row theorem and its observation model. */
+.proof-intro{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(320px,1fr);gap:28px clamp(26px,4vw,72px);align-items:center;margin:42px 0 34px}
+.proof-lead h1{font-size:clamp(32px,3.32vw,52px);letter-spacing:-.048em;line-height:1.1;max-width:23ch;margin:12px 0 15px;text-wrap:balance}
+.proof-lead p{font-size:clamp(16px,1.35vw,19px);color:#c1d0d9;max-width:63ch}
+.proof-lead .actions{display:flex;align-items:center;margin-top:20px;gap:11px}
+.proof-lead .actions .plain{font-size:14px}
+.proof-intro .eyebrow{font:500 12px/1.5 var(--mono);color:var(--aqua);text-transform:uppercase;letter-spacing:.08em}
+.proof-reading{display:grid;gap:9px;align-content:center;min-width:0;padding:clamp(18px,2vw,29px);transition:border-color .15s}
+.proof-reading:hover{border-color:#4f8584}
+.proof-reading .strip-caption{margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:5px;font:500 13px/1.4 var(--mono);color:var(--text)}
+.strip-caption b{color:var(--accent);font-weight:500}
+.proof-strip+.strip-caption b{color:#ffbc79}
+.proof-strip{display:grid;grid-template-columns:repeat(61,minmax(0,1fr));gap:1px}
+.proof-strip i{height:21px;border-radius:1px;background:#1b6f6c}
+.proof-strip .read.bit-1{background:#ffbc79}
+.proof-strip .skip{background:#344451}
+.proof-strip .skip.bit-1{background:#99adbd}
+.proof-reading .strip-hint{margin:6px 0 3px;color:#b1c2cb;font-size:14px}
+.proof-scope{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;padding:22px 0;border-block:1px solid var(--line)}
+.proof-scope h2{font-size:17px;letter-spacing:-.013em;margin-bottom:6px}
+.proof-scope p{font-size:15px;line-height:1.5;color:#b3c2cd}
+@media(max-width:900px){
+ .proof-intro{grid-template-columns:minmax(0,1fr);gap:20px;margin:26px 0}
+ .proof-lead h1{max-width:27ch}
+ .proof-reading{padding:18px}
+ .proof-scope{gap:15px;grid-template-columns:minmax(0,1fr)}
+ .proof-reading .strip-caption{font-size:12px}
+}
+@media(max-width:410px){
+ .proof-lead .actions{gap:8px}
+ .proof-lead .actions a{font-size:13px;padding-inline:10px}
+ .proof-reading .strip-caption{font-size:11px}
+ .proof-reading{padding:13px}
+}
+.short-signals{grid-column:1/-1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:0 clamp(14px,2vw,24px)}
+.short-signals summary{font-size:17px;font-weight:550;padding:17px 0;cursor:pointer}
+.signal-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(315px,1fr);gap:18px 44px;padding:0 0 20px;align-items:start}
+.signal-layout p{font-size:15px;color:#b3c2cd;line-height:1.55;max-width:72ch;margin:0 0 10px}
+.signal-layout strong{color:var(--text)}
+.signal-study{background:var(--panel);border-radius:9px;padding:16px;min-width:0}
+.signal-study label{font-size:16px;font-weight:550}
+.signal-study .bb-options{margin-top:10px}
+.signal-study button{font-size:13px;padding:7px 11px}
+.signal-study input{display:block;box-sizing:border-box;width:100%;margin:10px 0 5px;background:#10191f;border:1px solid #506471;color:var(--text);font:500 17px/1.35 var(--mono);letter-spacing:.14em;border-radius:5px;padding:8px 10px}
+#signal-help{font-size:13px;line-height:1.5;color:var(--muted)}
+#signal-bits{display:flex;gap:2px;margin-top:16px}
+#signal-bits i{flex:1 1 0;min-width:0;font:500 13px/2 var(--mono);text-align:center;color:#d2edee;background:#1b6466;border-radius:2px}
+#signal-bits i[data-bit="1"]{color:#211910;background:#ffbc79}
+#signal-answer{margin:9px 0 0;color:var(--text);font-size:14px}
+@media(max-width:830px){.signal-layout{grid-template-columns:minmax(0,1fr)}.signal-study{padding:12px}.signal-study button{padding:7px}.short-signals summary{font-size:16px}}

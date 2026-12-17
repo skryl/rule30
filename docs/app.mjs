@@ -1,3 +1,4 @@
+import {withStudy} from "./machine-studies.mjs";
 import {machine,computerIntro} from "./computers.mjs";
 import {universalView} from "./universal-view.mjs";
 import {catalog} from "./catalog.mjs";
@@ -152,6 +153,7 @@ function simulator(params){
   else if(id==="trits")player=counterView(ui);
   else if(id==="universal")player=universalView(ui);
   else player=bobbinView(ui);
+  player=withStudy(main,id,params,player);
   document.title="Rule 30 Lab · "+title;
   $("#computer").onchange=e=>go(navTo("simulator",e.target.value==="simple"?{}:{computer:e.target.value}));
 }

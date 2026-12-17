@@ -36,7 +36,7 @@ export const notes={
   qbeat:["The head is visible one tick early",
     "The mask sets a request. The bound sets the cutoff. On this two-slot example the second slot is always a sentinel. Larger source tapes allow arbitrarily many independent slots.",
     "A command pops a bit. A one appends the current phase’s word. Every 36 commands the program visits phase 15. In the preceding row site 2 holds the head while sites 0 and 1 are both low.",
-    "The receiver watches sites 0 and 1 every tick. The encoder uses known candidate times for this restricted input family. The proof of unique full-row decoding is separate from that local alarm. Turing universality remains open.",
+    "The receiver watches sites 0 and 1 every tick. The encoder uses known candidate times for this restricted input family. The proof of unique full-row decoding is separate from that local alarm. A local halt signal for every universal input remains open.",
     "WATCH_HEAD_CANAL_BEAT",["WatchHeadCanalBeatSimulation","Beat.head",35],["WatchHeadCanalBeatHead","Beat.change",41],["WatchHeadCanalBeatUnique","Beat.functional",30]],
   qgap:["A permanent close against arbitrary traffic",
     "Put the bit for tick k at site k + 1. Until the first request the leading zeros shrink by one per tick. A one arriving before the cutoff triggers 01.",

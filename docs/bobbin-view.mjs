@@ -58,7 +58,7 @@ function layout(alt){
       <details><summary>Why eight rules are enough</summary>
         <p>Each input bit becomes one X record. X₀ is 10000000 and X₁ is 01000000. The first sweep writes Y₀ (00100000) or Y₁ (00010000) followed by four zeros Z. At phase 5 a one writes one Y for every bit of P, then Z.</p>
         <p>Each Z shifts the instruction by half a turn. The second sweep keeps alternate groups. Start at phase 0 for even positions and phase 4 for odd positions, counting from zero. An odd length switches the starting phase for the next round. A single record starting at phase 4 drains.</p>
-        <p>A much larger P can encode every instruction of a two-counter program. Compiling one interpreter fixes all eight rules. Its initial queue holds the program and the data. A moving reader still selects the Rule 30 cells and dates.</p>
+        <p>A much larger P can encode every instruction of a two-counter program. Compiling one interpreter fixes all eight rules. Its initial queue holds the program and the data. The step-by-step view uses a moving reader. A separate halt test uses only the current row.</p>
         <div class="bb-links">${proof("DOUBLE_RELAY_BOBBIN_TRACK","Eight-rule proof")}<a class="source" href="#simulator?computer=universal">Try a counter program →</a></div>
       </details>
     </section>
@@ -157,7 +157,7 @@ function layout(alt){
     <p>These are source steps. A moving Rule 30 reader can recover the writes at externally selected times. The instruction pointer cycles through eight rules. The queue can grow without a fixed size limit.</p>`:
     `<p>The five-rule cyclic tag system can evaluate any finite NAND circuit. Each input and gate writes 10000 for false or 00100 for true. An external reader can find all those answers on one Rule 30 run. Try the 77-record XOR example to see a NAND result change whether the tag queue empties.</p>
     <p>Try Loop 00 for a repeating program. It refreshes the original input slots. Reusing those slots with new independent data on every cycle remains open.</p>`}
-    <p><strong>Rule 30 universality remains open.</strong> ${alt?"A fixed eight-rule program can simulate any two-counter machine. We still need Rule 30 to handle the queue and report halts without outside control.":"The five-rule system still needs general programs with no advance bound on the number of steps, plus an alarm that works on those programs."}</p>
+    <p>${alt?"<strong>The universality proof uses eight rules.</strong> On a separate encoding, the reader checks a candidate history from the newest row’s width and selects a block of cells. An all-zero block at a scheduled width certifies a halt. This test needs no history. A fixed local signal for the universal table is still open.":"<strong>The five-rule compiler is still an open question.</strong> We can trace repeated writes and detect halting on restricted inputs. The proof for eight rules uses a different program."} <a class="source" href="./rule30-proof.pdf">Read the proof →</a></p>
     <div class="bb-links">${proof("FORWARD_LOOM_BOBBIN_CIRCUIT","Circuit proof")}${proof("FORWARD_LOOM_BOBBIN_CHAIN","XOR run")}${proof("FORWARD_LOOM_BOBBIN_ROTOR","125-bit active loop")}${proof("TAG_EIGHT","Eight phases")}${proof("DOUBLE_RELAY_BOBBIN_EIGHT","Expansion and Collatz")}
       <a class="source" href="#proof?lab=alarm">Test the halt detector →</a>
     </div>

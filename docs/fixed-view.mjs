@@ -99,7 +99,7 @@ export function fixedView(ui,id){
     </div>
   </section></div>`;
   main.querySelector(".pc-level span:last-child").textContent="Fixed-site detector";
-  $("pc-observation").textContent="This example has a fixed, finite detector for a restricted family. Whether Rule 30 alone is universal remains open.";
+  $("pc-observation").textContent="This example uses a fixed detector for a restricted family. The proof for arbitrary two-counter inputs uses a separate current-row reader.";
   main.querySelector(".pc-info > p").textContent="Watch one Rule 30 run. The detector checks fixed sites. Jump to an event or step through the queue below.";
   $("bb-choice").value=id;
   $("bb-choice").onchange=e=>{location.hash=fixedLink(ui,e.target.value);};

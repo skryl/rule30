@@ -1,0 +1,84 @@
+// Each result is shown inside the approach it supports. Keep the stable
+// theorem revision separate from revisions of the related experiments.
+export const currentRevision="ff161908df62ea8940c33b2d26c46ace8c723efc";
+const experiments="ff161908df62ea8940c33b2d26c46ace8c723efc";
+const read="simulator?computer=eight&study=current-row";
+const feedback="simulator?computer=bobbin&study=feedback";
+const transfer="simulator?computer=universal&study=transfer";
+const snapshot=(module,name,line)=>["TrackPairReadSnapshot"+module,"Snapshot."+name,currentRevision,line];
+const lab=(module,name,line)=>[module,name,experiments,line];
+
+export const currentProofs={
+  tags:[
+    ["Proof of universality",[
+      ["Universal halting from one finite seed","A two-counter program halts exactly when the reader accepts a row. A halt gives arbitrarily late hits. No row from a nonhalting input can pass.",snapshot("Theorem","Width.reduction",69),read],
+      ["One contiguous block at a fixed offset","Starting at the rightmost 1, skip a constant number of cells and test a block for zeros. The offset depends on the fixed table alone.",snapshot("Theorem","Width.interval",43),read],
+      ["The number of cells inspected","For trimmed width W, each scheduled test reads at most ⌊log₂ log₂ W⌋ adjacent cells. Computing the schedule and obtaining W are additional costs.",snapshot("Current","Width.budget",29)],
+      ["The width supplies the schedule","One extra 1 in the seed sets the width. The two ends expand by one site per tick. No elapsed time or starting width is supplied.",snapshot("Width","Width.clockless",105)],
+      ["Why a longer candidate cannot fake a match","The shorter word ends with a zero octal digit where a longer word would carry a 4 or 6. The added marker cannot affect this comparison.",snapshot("Crop","Width.cropped",92)],
+      ["No false positives at initialization","Every accepted row certifies an actual halt, including a possible observation at tick zero.",snapshot("Theorem","Width.safe",62)],
+      ["The second universal compiler","Another fixed eight-rule table and input translation also support a width-only reader. Both use a finite patch between blank tails.",snapshot("Reader","Width.twin",71)],
+      ["What the reader checks","The proposed deleted bits must equal the starting queue followed by every word they cause the table to append. Such a finite certificate exists precisely on halting runs.",["TrackPairReadWord","TrackPairRead.stopWord",currentRevision,60]],
+    ]],
+    ["Which local halt signals are ruled out?",[
+      ["One orbit, two ways to read a halt","With the initial right edge fixed, a moving observer of queue steps and a test of the latest row at its known absolute position recognize the same halting inputs.",snapshot("Orbit","Orbit.both",25)],
+      ["Every finite collision can be replayed","On the original encoding, choose any two inputs. A finite observation on the first reappears on the second with all its relative positions and timing unchanged.",snapshot("Orbit","Orbit.movie",35)],
+      ["A divergent program reproduces the same event","No freely located test on a finite clip works for the original encoding, even with the two-counter program fixed and only one initial counter changed.",snapshot("Orbit","Orbit.noScene",42)],
+      ["The same short words on every padded seed","The extra cell produces all 16,384 spatial words of length 14 and all 32,768 single-cell traces of length 15. One common shift brings every witness back.",lab("TrackSnapshotCookAll","TrackSnapshotCook.simultaneous",50)],
+      ["Minimum size of a freely located alarm","For the padded encodings, any word whose occurrence alone certifies halting needs at least 15 cells in space or 16 ticks in time. The bound does not show that those sizes suffice.",lab("TrackSnapshotCookAllCM","TrackSnapshotCook.minimum",29)],
+      ["A halt and a loop with matching widths","Start the same three-instruction machine with counters (1, y) or (0, y). At matching widths, the two physical rows agree on at least 3 × 2ʸ + 1 cells from the right. Only the first program halts.",lab("TrackSnapshotLimitCM","CM.collision",97)],
+      ["An earliest possible detection","For that pair of inputs, a correct detection must reach a position where the rows differ. The width budget therefore imposes a lower bound on the first possible hit.",lab("TrackSnapshotLimitCost","Cost.scheduled",122)],
+      ["A bounded window cannot be universal at this edge","Allow any stateless function of the width and a fixed number of rightmost cells. Its reachability problem on finite seeds has a finite decision table. This is an existence proof for each test.",lab("TrackSnapshotLimitTable","TrackSnapshotLimit.finiteDecision",156)],
+    ]],
+    ["Other ways to observe the same computation",[
+      ["An unknown starting tick on a speed-one path","A listener can join at any tick and read one cell per tick on a path that stays put or moves one site east. The translated encoding stores input information in its placement. Decoding can take unbounded work.",lab("PentaTollEastStrikeGridFifoCadenceDropDecode","Drop.detects",95)],
+      ["A short consecutive history suffices","A fresh finite test can read the most recent samples along a prescribed path. Any fixed number of iterated logarithms gives a sufficient growing history length on its own schedule.",lab("TrackFlagSliceResult","Slice.cm2",58)],
+      ["The absolute right edge can supply the tick","In the original encoding, subtract the fixed initial right edge from the position of the rightmost 1. The result is the current tick.",snapshot("Edge","recover",42)],
+      ["Two probes per possible digit","When the tick is available, two cells per proposed input bit plus two for the end marker suffice. The distance between probes can grow.",snapshot("Sparse","twoPerDigit",81)],
+      ["Three choices of current-row test","An arithmetic interval, a calibrated interval and sparse pairs all work on a universal table. The read budget may grow arbitrarily slowly if it eventually exceeds each constant.",snapshot("Universal","fixedReader",34)],
+      ["A nine-state listener can join late","A separate observer reads one physical cell at each tick. A prescribed path and a nine-state detector eventually report every terminating input, even after a late start.",lab("TrackPairReadNineBeatResult","Nine.fixedLate",60)],
+      ["How much of the trace matters","The one-bit observer can recover its decision at tick t from the last ⌊3 log₂ t / 8⌋ + 10 bits, including the current one.",lab("TrackPairReadNineWindow","Nine.recent",15)],
+      ["One bit per tick on a slower schedule","Spacing the tests farther apart shortens the history necessary at each report. Each program uses the same precomputed path for all inputs. Timing remains external.",lab("TrackFlagClusterResult","Cluster.cm2",43)],
+      ["A recording with no known start time","One prescribed path moves zero, one or two sites per tick. A sufficiently long recording after any start recovers a requested cell. The decoder can use unbounded computation.",lab("PentaTollEastStrikeGridFifoCadenceDecode","Needle.spacetime",109)],
+      ["A path within the light cone","After translating the board, a path that stops or moves one cell per tick suffices for this decoder if listening begins within its allowed startup period.",lab("PentaTollEastStrikeGridFifoCadenceGlideDecode","Glide.detects",102)],
+    ]]
+  ],
+  counters:[
+    ["Binary transfers with a returning signal",[
+      ["One word represents both counters","Give the word length X + Y + 1 and store a complemented binary representation of X. Its width and digits determine Y without another register.",lab("PentaTollSwiftBootSoloRippleTotal","Total.input",43),transfer],
+      ["A positive transfer reaches the zero branch","On the measured run with site 30 initially high, four ordered pairs suffice for a transfer and a halt. The proof takes the finite measured readings as hypotheses.",lab("PentaTollSwiftBootSoloRippleCapacity","Total.test.transfer",59),transfer],
+      ["The last flag depends on one initial cell","Two measured inputs agree on the first seven readings. The eighth changes the outcome. This comparison uses a finite transfer program.",lab("PentaTollSwiftBootSoloRippleControl","Total.test.switch",73),transfer],
+    ]]
+  ],
+  memory:[
+    ["Using a write to control the next one",[
+      ["A regenerated bit chooses whether the queue empties","After a chosen number of counter rounds, a late bit selects exhaustion or a surviving continuation. These five-rule inputs use a matched guard for the physical signal at sites 0 and 1.",lab("BobbinHingeResult","Hinge.machine",41),feedback],
+      ["The next capture can schedule itself","After the initial survey and first capture, a fixed controller uses two auxiliary lines of unbounded length to process a pair of raw bits each tick. This is a separate receiver.",lab("TrackLyricWestProbeTapsPipeCM","Pipe.fixed",73)],
+      ["A two-bit register visits all four values","Every four sweeps of a surviving register visit all four pairs. The previous write changes where its 1 reappears and which word gets written next.",lab("BobbinShuntResult","Shunt.allPairs",42),feedback],
+      ["A fixed detector with a restricted input family","A stationary alarm identifies halting for the guarded family of five-rule runs. The initial guard determines the alarm. Later writes continue on surviving runs.",lab("BobbinShuntResult","Shunt.physicalAlarm",17),feedback],
+      ["A separate line carries a return","An auxiliary line with 37 bits per site, an initial survey and a scalar at its port can receive the universal queue’s signals. The line adds hardware outside Rule 30.",lab("TrackLyricWestProbeFerryCM","Ferry.fixed",72)],
+      ["The next two dates from a finite sweep","On a qualifying live visit, adjacent scans and finite registers give both next capture signals. Connecting successive visits and initializing the receiver are distinct obligations.",lab("TrackLyricWestProbeTapsPort","Ripple.produced",52)],
+    ]]
+  ],
+  words:[
+    ["Finite descriptions of growing queues",[
+      ["Recover a candidate’s original length","Remove the proposed writes from the end of the deletion sequence. A packed arithmetic check rejects mismatching suffixes before looking at the physical row.",snapshot("Packed","filterCorrect",56)],
+      ["A width that can repeat indefinitely","Once a halting input’s block fits the budget, the same number of cells can certify it at arbitrarily late observations.",snapshot("Current","Width.reach",83)],
+    ]]
+  ],
+  arithmetic:[
+    ["Using arithmetic in an external observer",[
+      ["A fixed schedule revisits every certificate","Add leading zeros before a delimiter to produce arbitrarily late tests for the same proposed deletions. The calculation runs outside Rule 30.",snapshot("Current","Width.ordinary",60)],
+      ["A test for divisibility in the physical cells","Agreement of a specific suffix with the one-tick header is equivalent to divisibility of its phase by a power of two.",lab("CompassQueueBand","Panel.reset",78)],
+    ]]
+  ],
+  misc:[
+    ["Limits on stationary observation",[
+      ["Why a finite controller must keep sampling","Assume a correct effective finite-state detector for the universal table. Arbitrarily late, many halting and divergent inputs can still share its state. Future observations must separate them.",lab("TrackQuorumCheckpointCM","Checkpoint.fixedRule",65)],
+      ["Which fixed-site readings can fail","On unrestricted words of the universal eight-rule table, a policy that eventually samples only the first data probe of each digit cannot decide every halt. This obstruction concerns a particular schedule.",lab("TrackQuorumDenseReader","Dense.noFixed",103)],
+      ["How many classes of histories are needed","For programs starting at label zero, a bounded set of representative inputs covers all observations up to each finite horizon. The representative set grows with time.",lab("TrackQuorumSubsetStream","Subset.histories",99)],
+      ["Detecting a terminal step at a fixed site","When execution starts at label zero, an externally timed register can identify the actual terminal step from one stationary column. Its state space grows and replay can be expensive.",lab("TrackQuorumSubsetDetector","Subset.fixedCM",101)],
+      ["Robust reconstruction requires memory","A receiver required to reconstruct despite arbitrary changes on the west side needs more than T possible states at horizon T. This lower bound assumes robustness to edits.",lab("TrackQuorumBankCost","Bank.growing",104)],
+    ]]
+  ]
+};

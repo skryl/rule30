@@ -1,12 +1,26 @@
 # A proof plan for Rule 30 universality
 
-**Open problem.** The leading route is [cyclic tag systems](guide/universality.md).
-An external observer can recover an unbounded sequence of steps on a
-single unedited Rule 30 trajectory. A direct local halt signal would
-allow the observer to remain a tool for verifying the simulation.
-The [Universality page](https://rule30.computer/#proof) ranks the six
-approaches, lists the missing steps for each and links to the checked
-Lean results.
+**Proved.** The [preprint](https://rule30.computer/rule30-proof.pdf) and
+[Lean theorem](Rule30/TrackPairReadSnapshotTheorem.lean#L69) reduce two-counter
+halting to eventual acceptance on finite Rule 30 rows. The external test
+derives a proposed history from the current width, checks the eight-rule
+table and reads one zero interval. Halts are detected arbitrarily late.
+The result is Σ₁⁰-completeness for this particular observation.
+
+**Next goal.** Replace the width calculation with a local halt signal.
+On [the original orbit](Rule30/TrackPairReadSnapshotOrbit.lean) every
+freely translated finite collision replays across inputs. On the
+[width encoding](Rule30/TrackSnapshotCookCM.lean), both of Cook’s own
+signals occur on divergent inputs. A bounded right-edge window also
+[has decidable reachability](Rule30/TrackSnapshotLimitTable.lean) even
+with width metadata. These bounds leave other encodings and absolute
+sites available.
+
+Prioritize the two universal eight-rule compilers and their observers.
+Next, seek a universal source compiler for the five-rule machine with
+restricted physical alarms. Third, extend the physical two-counter
+transfers to unbounded programs. The [Universality page](https://rule30.computer/#proof)
+links the six approaches and their checked results.
 
 **Immediate target.** Use a generated command to decide when the
 receiver should listen again. Make this work after arbitrarily many

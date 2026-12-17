@@ -13,7 +13,7 @@ const power={
   simple:["REG · finite state · O(1) space","Four register states. A pass over n instructions takes O(n) time. A final-state test recognizes a regular language (REG)."],
   trits:["REG · finite state · O(1) space","Nine register states. A pass over n instructions takes O(n) time. A final-state test recognizes a regular language (REG)."],
   bobbin:["Finite circuits · halting in RE","This fixed table can evaluate any finite NAND circuit. Its exact power is open. General halting is recursively enumerable (RE). Whether it is decidable remains open."],
-  eight:["Universal source · halting is RE-complete","One fixed program with eight rules can simulate every two-counter machine. The halting problem for this program is complete for the recursively enumerable languages (RE). Smaller examples can have simpler behavior."],
+  eight:["Universal · halting is RE-complete","One fixed eight-rule table simulates every two-counter machine. With the current-row reader, halting reachability is complete for the recursively enumerable languages (RE). Smaller examples can have simpler behavior."],
   universal:["Universal source · halting is RE-complete","Two unbounded counters suffice for arbitrary computation. The halting problem is recursively enumerable (Σ₁⁰-complete) and undecidable."]
 };
 export const machine=id=>computers.find(c=>c[0]===id)??computers[0];
@@ -35,7 +35,7 @@ export function computerIntro(id,actions){
     </div>
     <div class="pc-info">
       <details class="pc-class"><summary>${classification}</summary>
-        <p>${detail} <span id="pc-observation">${assisted?"The browser supplies memory and control to the moving reader. Universality of unaided Rule 30 remains open.":"These bounds concern the register machine. Drawing the spacetime grid takes additional resources."}</span> <a href="#proof?route=${approach[key]}">What remains for universality? →</a></p>
+        <p>${detail} <span id="pc-observation">${assisted?"The command trace uses an external reader. A separate width-based proof tests only the latest row. A fixed local signal for all universal inputs remains open.":"These bounds concern the register machine. Drawing the spacetime grid takes additional resources."}</span> <a href="#proof?route=${approach[key]}">Proof and open questions →</a></p>
       </details>
       <p>${description}</p>
       <div class="actions">${actions}</div>

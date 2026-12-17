@@ -1,3 +1,5 @@
+import {currentProofs,currentRevision} from "./current-proofs.mjs";
+export {currentRevision};
 import {counterGroups,counterRevision} from "./two-counter-notes.mjs";
 import {haltRevision,haltResults,simulationResults} from "./halt-notes.mjs";
 import {controllerTitles} from "./controller-notes.mjs";
@@ -107,15 +109,16 @@ function lab(mode,t,label,index=0,description) {
 export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
-    gap:"A reliable halt signal",
-    summary:"One fixed cyclic tag system with eight rules can simulate every two-counter program. In one encoding, three highs ten commands apart signal a halt. A second encoding repeats an eight-bit queue every 40 commands after halt. A fixed local test for these programs on unedited Rule 30 rows remains open.",
+    gap:"Universal halting proved",
+    summary:"One fixed table of eight cyclic tag rules covers every two-counter program. A finite seed on a blank background suffices. A reader that knows the latest row’s trimmed width can detect halting exactly. Smaller programs also have fixed local alarms. The five-rule machine has working feedback and restricted alarms, with no general universal compiler yet.",
     needs:[
-      ["Command timing", "Generate the read times on the row, or avoid scheduling them altogether. Even a single external integer can encode the whole queue."],
-      ["Queue signal", "Make the terminal queue produce a recognizable local event. One occurrence is enough. Recurring signals would also let a listener start late."],
-      ["Storage", "Return generated writes for arbitrarily many commands without keeping a queue of addresses in the reader."],
-      ["Correctness", "Prove that the event occurs on every halting input and never occurs on a live input. Check startup and intervening ticks as well as the expected dates."],
+      ["Remove the width calculation", "Make the terminal event locally recognizable without measuring the whole live span or calculating a deletion history."],
+      ["Preserve the unbounded queue", "Keep the same program and an unbounded sequence of generated writes when adding a signal to the installation."],
+      ["Exclude false alarms", "Prove the local event stays absent throughout initialization and between commands on every nonhalting input."],
+      ["Report every halt", "Deliver a signal at some finite time even after arbitrarily many writes. A single guaranteed hit would suffice."],
     ],
     groups:[
+      ...currentProofs.tags,
       ...haltResults,
       ["A queue and its moving readers",[
         ["A continuous queue halt test","After setup, check every tick whether one external walker is at the origin and the front pair differs from 01. This detects an empty queue exactly. Steering the walkers still takes unbounded positions.",["ForwardWitness","ForwardWitness.correct",proofRevision,71]],
@@ -169,17 +172,17 @@ export const approaches=[
       ]],
     ],
     notes:[
-      '<details><summary>What would count as a halt?</summary><p>In Cook’s Rule 110 construction, moving data protect the stationary tape. A halt cuts off the supply and allows a distinctive collision. The 14 bits 01101001101000 then appear somewhere in a row. No instruction clock is needed.</p><p>On our two queue layouts each input starts at a different point on the same moving trajectory for a given program. Every local word comes back. A detector at a specific site could still use the differences in timing and position.</p><a class="source" href="'+home+'/blob/'+growthRevision+'/COOK.md">Read the proof →</a><a class="source" href="https://arxiv.org/pdf/0906.3248#page=1">Cook’s compiler →</a></details>',
+      '<details><summary>What would count as a halt?</summary><p>In Cook’s Rule 110 construction, moving data protect the stationary tape. A halt cuts off the supply and allows a distinctive collision. The 14 bits 01101001101000 then appear somewhere in a row. No instruction clock is needed.</p><p>On two earlier queue layouts each input starts at a different point on the same moving trajectory for a given program. Every local word comes back. A detector at a specific site could still use the differences in timing and position.</p><a class="source" href="'+home+'/blob/'+growthRevision+'/COOK.md">Read the proof →</a><a class="source" href="https://arxiv.org/pdf/0906.3248#page=1">Cook’s compiler →</a></details>',
       '<details><summary>Could we just track the tape edges?</summary><p>The gate’s outer edges move one site outward per tick, whatever the program does. A solid expanding block over a repeating stripe has exactly the same edge positions and gate readings. A reader that recovers the program and verifies its history from those distances will even accept the same answers on the block.</p><p>The end of the logical queue is different. Writes move it, and the first flag changes a cell at a known offset from the old end. We can track that end with external memory. The goal is a signal we can trust by looking at the cells themselves.</p><a class="source" href="'+home+'/blob/'+growthRevision+'/COMPASS_SEAL_CONTROL.md">The block experiment →</a><a class="source" href="'+home+'/blob/'+growthRevision+'/COMPASS_SWING.md">Following the flag →</a></details>',
       '<details><summary>Which theorem gives the source its power?</summary><p>Two unbounded counters with increments, conditional decrements and jumps can simulate a universal machine. See Minsky, <i>Computation: Finite and Infinite Machines</i>, chapter 14, theorem 14.1-1. Lean proves the reduction from these instructions to eight cyclic tag rules. The classical source universality theorem is cited separately.</p><a class="source" href="https://github.com/skryl/rule30/blob/main/DOUBLE_RELAY_BOBBIN_TRACK.md">Eight-phase compiler →</a></details>',
-      '<details><summary>Compare with Rule 110</summary><p>Cook’s construction compiles a universal computation into a periodic setting and shows its interactions compose indefinitely. Rule 30 has several working components on different backgrounds. Their compatibility and unbounded composition remain open.</p><a class="source" href="https://arxiv.org/abs/0906.3248">Cook on Rule 110 →</a></details>',
+      '<details><summary>Compare with Rule 110</summary><p>Cook’s construction compiles a universal computation into a periodic setting and shows its interactions compose indefinitely. The current-row proof for Rule 30 uses the width to select a test. Cook’s 14-cell word can be recognized wherever it appears, without measuring the row. On every padded eight-rule Rule 30 seed, all words of that size already occur by tick 491.</p><a class="source" href="https://arxiv.org/abs/0906.3248">Cook on Rule 110 →</a></details>',
     ],
   },
 
   {
     id:"simulation", name:"Simulation", short:"Simulation",
-    gap:"Keep updating Rule 110",
-    summary:"Rule 110 is universal. If a single Rule 30 setup can run Cook’s Rule 110 computations for as long as needed and report their halts, Rule 30 inherits universality. A four-cell ring now updates forever from all sixteen starts. For large rows, The finite-depth simulation reaches any depth chosen before startup. A general construction still needs both unlimited time and room for growing data.",
+    gap:"Continue past a chosen depth",
+    summary:"Rule 110 is universal. A four-cell Rule 110 ring now updates indefinitely inside Rule 30 from each of its 16 starts. Larger simulations can reach any depth specified at setup. An unbounded run from one setup and a local halt signal would give a separate proof with a different reader.",
     needs:[
       ["Start from the program", "Encode the input between fixed periodic backgrounds without specifying a stopping time. The simulation currently needs more copies of the raw input for each extra generation."],
       ["Reuse generated rows", "Feed each new value to the neighboring updates that need it. Prove the same layout works at the next step as the active region grows. The cells can arrive at different ticks."],
@@ -196,14 +199,15 @@ export const approaches=[
 
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
-    gap:"Reusing both registers",
-    summary:"Every two-counter program with at most six labels, including HALT, has an effective finite Rule 30 input and a fixed halt detector. A nine-state packet loads two trits from four cells, runs every update table and reports any chosen set of final pairs at site 8. The two trits are bounded. For arbitrary programs a recurring alarm can report all successful halting tests, but its query stream can extend infinitely far west.",
+    gap:"Repeat physical transfers",
+    summary:"Two counters provide the universal source of the current-row proof. The direct hardware route has a separate goal. A measured Rule 30 run now transfers a positive count, reaches zero and signals a halt. Another version counts from zero to four before its next bit disagrees. General instruction sequences still need reusable physical returns.",
     needs:[
-      ["Reuse both writes", "Feed the actual updated digits into the next operation on the same row. Current scans can still require a fresh copy of the operands."],
+      ["Reuse both writes", "Turn the measured transfer and zero test into a repeatable instruction that preserves two independent, unbounded counts."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
       ["Keep one halt detector", "For a universal program, construct the finite input effectively and prove that the same stationary detector reports exactly its halts."],
     ],
     groups:[
+      ...currentProofs.counters,
       ...counterGroups,
       ["Independent counts and comparisons",[
         ["Two counts control a stationary response","Two independent countdowns compete. Their order selects whether a separate bit reaches a later NAND. A fixed alarm distinguishes equal counts from unequal ones.",["TransitGaugeAlarm","Gauge.exact",proofRevision,61]],
@@ -274,14 +278,15 @@ export const approaches=[
 
   {
     id:"memory", name:"Recurrent memory and control", short:"Recurrent memory",
-    gap:"Reusable storage at any depth",
-    summary:"A repeating physical gate can reuse its own answer. Other circuits can select a record, rewrite it and read it back. Access to arbitrarily deep storage still depends on what the reader was prepared to find.",
+    gap:"Choose and reuse any record",
+    summary:"A generated bit can return to a five-rule queue and select a later write. A two-bit register cycles through all four values. Other experiments use a separate line of finite registers to bring timing signals back to a controller. The open step is to make one Rule 30 installation select, change and reuse an arbitrary record under program control.",
     needs:[
       ["Choose an address", "Use a computed result to reach any earlier record or allocate a new one as storage grows."],
       ["Repeat a full read and write", "Modify the chosen record, restore the controller and read again. Prove that all other records keep their meaning."],
       ["Run a universal machine", "Compile its instructions into the same loop. Show that each instruction finishes and that one local signal identifies exactly the halting runs."],
     ],
     groups:[
+      ...currentProofs.memory,
       ["Choosing a record and reusing it",[
         ["A signed sum selects a four-bit record","A nonpositive sum selects a record by its magnitude. Rule 30 computes NOR on two of its bits, flips a third and displays the result. A finite receiver reads two fixed sites 4,946 ticks apart.",["Quad/GliderFetchOrbit","Fetch.readout",proofRevision,59]],
         ["Read a remote pair under repeated control","A pair executes any finite sequence of controlled XORs and holds, restoring adjacent temporary storage. A computed address can select either of two remote cells for later readings.",["TransitSpool","Spool.recurring",proofRevision,42]],
@@ -462,14 +467,15 @@ export const approaches=[
 
   {
     id:"words", name:"Growing word machines", short:"Growing words",
-    gap:"Programmable rewriting",
-    summary:"A fixed rule rewrites a word and expands its storage. On one machine, a single cell reliably signals a turn. Another has a proven upper bound on its first alarm, so that test cannot encode universal halting.",
+    gap:"Control every rewrite",
+    summary:"A fixed rule can grow a word, change its length and recover stored data. The current-row proof makes use of a growing physical width to choose a test. A different goal is to make the word itself choose and carry out each rewrite, with a fixed site reporting the first terminal turn.",
     needs:[
       ["Encode instructions and data", "Give the growing word a program representation that supports the branches of a known universal model."],
       ["Preserve the representation", "Prove that each rewrite or reset keeps the unread data intact and reaches the next instruction in finite time."],
       ["Use the turn as a halt", "Show that the fixed detector fires exactly on source halts, with no limit on the number of rewrites before a turn."],
     ],
     groups:[
+      ...currentProofs.words,
       ["Growth, rewriting and readback",[
         ["A distant choice of three widths","Two inputs at arbitrary depth can keep the width, shorten by one or shorten by two. A fixed site reads the first input through the time of its first pulse.",["TideChoice","choice",growthRevision,60],"circuits?demo=growth&mode=tide&t=67"],
         ["Shorten and grow indefinitely","Every 172 ticks contain a high NOR output that shortens a word. Its width eventually stays above any chosen limit. Programming successive remote choices remains open.",["TideNor","deep",growthRevision,100],"circuits?demo=growth&mode=tide&t=88"],
@@ -508,14 +514,15 @@ export const approaches=[
 
   {
     id:"arithmetic", name:"Arithmetic search", short:"Arithmetic search",
-    gap:"Enumeration on one orbit",
-    summary:"For any proposed solution, Rule 30 can evaluate an integer polynomial and signal whether it vanishes. Right now each new guess needs a new starting row.",
+    gap:"Generate candidates on the row",
+    summary:"Rule 30 can evaluate a polynomial on a proposed tuple and signal a zero. In the current-row proof an external calculation enumerates candidate deletion histories, and physical cells test the candidate against the input. The polynomial route still needs successive guesses on a single orbit.",
     needs:[
       ["Generate every candidate", "Encode the input once. Enumerate all tuples of natural numbers on the same run, with enough storage for arbitrarily large values."],
       ["Repeat the equation test", "Evaluate the same polynomial on each tuple. After a failed test, keep the input, advance the search and reset the evaluator."],
       ["Prove exact detection", "Trigger a local signal precisely on a zero. Use a polynomial representing a universal halting set to prove both directions."],
     ],
     groups:[
+      ...currentProofs.arithmetic,
       ["Polynomial evaluation and zero tests",[
         ["From a polynomial representation to a Rule 30 test","Assuming a polynomial represents the target set, membership is equivalent to a successful test on some witness tuple. Each tuple still requires its own initial row.",["Diophantine","Diophantine.reduction",proofRevision,88]],
         ["A signed sum sets a stationary alarm","At site −54 a fixed 13-tick word appears exactly when the total of a finite program of signed operations is nonpositive.",["Quad/GliderThresholdProgram","Threshold.verdict",proofRevision,99]],
@@ -540,9 +547,10 @@ export const approaches=[
 
   {
     id:"misc", name:"Misc", short:"Misc",
-    gap:"Shared results and limits",
-    summary:"These results support several approaches. They cover the local rule, finite logic, signal transport and limits on possible detectors.",
+    gap:"Proof tools and limits",
+    summary:"These results test what a detector can infer from one column, a moving path or a short word. The assumptions matter. A lower bound for one encoding or sampling schedule can leave other readers possible.",
     groups:[
+      ...currentProofs.misc,
       ["Rule 30 and limits on detection",[
         ["A sufficient condition for a fixed detector","Given a simulation invariant, finite progress and a correct local detector, the detector reports exactly when the source halts. The theorem is conditional on constructing such a simulation.",["Simulation","Simulation.correct",proofRevision,71]],
         ["A sufficient condition for a freely located word","If every simulated pass preserves the tape encoding and produces a designated word exactly on marked passes, eventual detection is equivalent to reaching the mark. A concrete universal instance is still missing.",["Cook","Cook.pass",proofRevision,110]],

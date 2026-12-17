@@ -1,4 +1,7 @@
 // Run with node tests/site.mjs from the repository root. No browser required.
+import "./site_snapshot.mjs";
+import "./test_five_feedback.mjs";
+import "./test_counter_feedback.mjs";
 import "./site_bobbin.mjs";
 import "./site_reader.mjs";
 import "./site_universal.mjs";
@@ -44,7 +47,7 @@ import {roadmap} from "../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,917);
+  assert.equal(titles.size,961);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 

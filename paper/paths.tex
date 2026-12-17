@@ -1,5 +1,5 @@
 \chapter{limits}{DESIGN CONSTRAINTS}{Which shortcuts are ruled out?}
-The limits below apply to precise choices of detector, layout or abstract update. They help us decide what to search for next. The universality question remains open.
+The limits below apply to precise choices of detector, layout or abstract update. They help us decide what to search for next. The \readat{proofmodel}{universality theorem} uses a growing interval and a width calculation.
 
 \sectiontitle{An alarm can be too simple}
 On a finite patch between periodic tails, eventual occurrence of a single 0, a single 1 or the pair \code{11} at prescribed sites is decidable. Each has a computable deadline. Simulate through it and a miss is a permanent miss. This rules out those detectors for recognizing arbitrary halting computations.
@@ -20,10 +20,10 @@ Fixed packets for incoming binary digits on a fixed-width right-moving strip can
 \source{Arithmetic}{Odd factors}\quad\source{Plan/Header}{Obstruction}\quad\notes{PROOF_PLAN}{Plan}}
 
 \chapter{tags}{ROUTE A \quad / \quad CYCLIC TAGS}{Turn one pass into the next}
-This route has the most explicit proof target. A cyclic tag program has a circular list of $p$ fixed bit strings $A_0,\ldots,A_{p-1}$ and a queue. At phase $q$, remove the front bit. If it was 1, append $A_q$. Advance the phase by one modulo $p$. The rest of the queue stays in order.
+This route gives the universality theorem. A cyclic tag program has a circular list of $p$ fixed bit strings $A_0,\ldots,A_{p-1}$ and a queue. At phase $q$, remove the front bit. If it was 1, append $A_q$. Advance the phase by one modulo $p$. The rest of the queue stays in order.
 
 \sectiontitle{Which event counts as halting?}
-Fix the universal machine $U$. The repaired Neary--Woods construction gives a fixed program and a distinguished index $h$. Only the starting queue varies with the input. Machine $U$ halts exactly when the phase is $h$ and the head is 1 \emph{before} a step. An empty appendant can fire. An empty queue stays silent.
+The \readat{proofmodel}{eight-rule compiler} uses an empty queue. A separate reduction instead marks a phase. Fix a universal machine $U$. The repaired Neary--Woods construction gives a fixed program and a distinguished index $h$. Only the starting queue varies with the input. Machine $U$ halts exactly when the phase is $h$ and the head is 1 \emph{before} a step. An empty appendant can fire. An empty queue stays silent.
 
 \sectiontitle{A whole pass has a simple specification}
 Consume exactly the original $m$ bits, before touching newly appended data. The new phase is $(q+m)\bmod p$. Concatenate $A_{(q+i)\bmod p}$ for each old bit $b_i=1$ in increasing order. To align the writes, allocate $D=\max(2,\max_i|A_i|)$ output slots per input slot. Fill unused space with gaps. A gap emits gaps and leaves the phase unchanged.
@@ -44,7 +44,7 @@ Input & Padded output & Next phase & Fired this pass?\\
 The middle two outputs agree, so reading only the final queue loses the halt signal. Lean proves this pass specification and the equivalence of eventual firing for any source program. The reduction from Turing machines is an external theorem.
 
 \sectiontitle{What still depends on the observer?}
-The \readat{tagqueue}{blank-tail} and \readat{bell}{periodic} boards handle arbitrary programs. Recognizing a \readat{siren}{logical flag} still takes \readat{tapeends}{external memory}. The \readat{portclock}{period-13 receiver} has no deadline. A \readat{needleclock}{direct sender} works through a genuine miss and the \readat{ivyclock}{returning register} keeps a small queue. The missing construction must carry unbounded data and deliver the first genuine mark after any number of misses, with no advance schedule.
+The \readat{tagqueue}{blank-tail} encoding supports a complete trace. A \readat{proofschedule}{second observation} checks each newest row independently and handles universal inputs. For a local alarm the signal must identify a genuine halt even between commands. The \readat{portclock}{period-13 receiver} can wait forever. The \readat{needleclock}{direct sender} recovers from a miss. Their unrestricted combination remains open.
 
 \evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
@@ -125,10 +125,10 @@ Decrement $c$, target $q$, if $c>0$ & $c\gets c-1$ & $q$\\
 \bottomrule
 \end{tabular*}
 \end{center}
-A missing instruction halts. The direction of the branch matters for this minimal instruction set. Use a compiler from a fixed universal machine to the chosen semantics. A proof of undecidability by itself would leave the required translation unspecified.
+A missing instruction halts. This is the universal source for the \readat{proofmodel}{eight-rule reduction}. The direct hardware approach instead tries to run both counters using returns between physical sites.
 
 \trial{Already available}A \readat{equity}{recurring comparison} chooses which number grows and reads the changed pair. A \readat{walk24}{walk} visits every pair of amounts infinitely often in a prescribed order.
-\trial{Next experiment}Let the difference grow arbitrarily large again after a tie. Add an independent decrement and a zero test for either number.
+\trial{Next experiment}Extend the \readat{proofnext}{measured transfer} to arbitrary decrements and zero tests on either number. Prove that each return preserves the unread digits.
 
 \sectiontitle{D \quad Search for a solution to an equation}
 By the Davis--Putnam--Robinson--Matiyasevich theorem, for a suitable fixed integer polynomial $P$, a halting problem can be written as
@@ -144,8 +144,9 @@ The \readat{alarm}{polynomial alarm} checks any supplied tuple. This gives a fam
 \href{https://doi.org/10.2307/2273588}{Jones, \emph{Universal Diophantine Equation}}\\
 \source{Diophantine}{Integer reduction}\quad\source{PolynomialLatch}{Clock reduction}\quad\notes{POLYNOMIALS}{Quantifiers}}
 
+\input{universality.tex}
 \chapter{finish}{ROUTES E AND F \quad / \quad THE COMMON GOAL}{What remains to be discovered?}
-The first four routes start with a known model of computation. The last two use structures already found in Rule 30. A complete construction along \emph{one} route would suffice.
+The first four routes start with a known model of computation. The last two use structures already found in Rule 30. Each offers another way to seek a local halt signal.
 
 \sectiontitle{E \quad Program a growing word}
 The \readat{deadline}{hexadecimal alarm} has a uniform deadline. Its right half alone cannot encode universal halting. In a different \readat{triple}{growing word} a gate output affects a later decision even after the controller resets.
@@ -155,7 +156,7 @@ The \readat{deadline}{hexadecimal alarm} has a uniform deadline. Its right half 
 A \readat{threegate}{recurring gate} uses its answer and two new physical operands. A \readat{reclaim}{separate scan} reads a released record on its next visit and reuses it.
 \trial{Next experiment}Use a computed address to load an old record, modify it and restore the reader with all remaining data intact. Prove that the next operation can use the changed record at arbitrary depth.
 
-\sectiontitle{What every complete proof must deliver}
+\sectiontitle{What a local simulation would require}
 \newcommand{\todoitem}[2]{\par\noindent\hangindent=5mm\makebox[5mm][l]{$\square$}\textbf{#1}\enspace #2\par}
 \todoitem{One effective initialization.}{Encode the program and input with fixed periodic tails. No time bound, witness or execution history may be required.}
 \todoitem{An invariant for the whole computation.}{Decode each configuration. Prove that the next step preserves the unread data, the control state and the space needed to continue.}
@@ -163,7 +164,7 @@ A \readat{threegate}{recurring gate} uses its answer and two new physical operan
 \todoitem{An exact local alarm.}{Use a fixed site or a word that may occur anywhere. Prove eventual detection on every halting run and silence throughout every nonhalting run.}
 \todoitem{A verified reduction.}{Connect the concrete Rule 30 construction in Lean to an established universal source theorem with exactly the same halting event.}
 
-\aside{\textbf{The central gap.} We can recover arbitrary queue computations with an external reader. We still need to show how Rule 30 itself distinguishes the successive instructions or directly reports a halt without this reader.}
+\aside{\textbf{The next goal.} The new test certifies a halt from one row. A local signal would allow recognition without computing a proposed history from the width.}
 
 \evidence{\notes{PROOF_PLAN}{Detailed proof plan}\quad\href{\site\#proof}{Live progress}\quad
 \source{Simulation}{Simulation}\quad\source{Plan/Pass}{Construction}}
