@@ -127,15 +127,22 @@ with one fixed B would imply a single finite patch with both
 returns forever, even if the individual witnesses changed with
 the horizon. The converse holds as well. No such B is known.
 
-A longer direct run used **four distant markers**. Its common
+The longest direct run used **seven distant markers**. Its common
 sites are 223 through 228 inclusive. With additional highs at
 111947, 123757, 188406 and 199852 it reads 0010010001100111.
 Fourteen heads match. The fifteenth fails against pending 010011.
 There are two confirmations, at ticks 69881 and 556640. With
 only the first two distant markers the first nine heads still
 match. Removing 123757 as well leaves eight, and removing all
-four leaves six. This longer result uses a different installation
-and does not demonstrate independent generation of those markers.
+four leaves six.
+
+Adding 224607, 264981 and 283183 to the four-marker row gives
+001001000110010100011111. The first **18** heads match, then the
+pending word 110001 disagrees with the next pickup. Only the first
+two reports are valid. A third pair ending at tick 1252010 uses a
+pickup that failed the order test. These longer runs use a different
+installation and do not demonstrate independent generation of those
+markers.
 
 ## Starting directly at a packet
 
@@ -168,6 +175,21 @@ contacts, even with an initially blank east. This timing law lets
 a listener recover the emitted bit from the gap alone. Which
 bits return, and whether they agree with a queue, are additional
 questions.
+
+### Return to site 5 on every turn
+
+On this same station the NAND of q and r appears on site 5 one
+tick after the start of each packet. It returns to site 5 exactly
+69536 ticks later and supplies the next register value. The
+[one-place queue](PENTA_TOLL_SWIFT_RIPPLE.md) holds on **every
+turn** with arbitrary eastern data. It also supports a binary
+counter interpretation under a separate ordered-input test.
+
+[Pulse.three](Rule30/PentaTollSwiftBootSoloBounceOne.lean)
+reduces a reversal report to the clock and three readings of
+site 5. In packet coordinates they are low at offset 0, high at
+offset 2 and low at offset 69538. In the original coordinates
+add 344 to each offset. The equivalence holds at every tick.
 
 ### Two echoes from a blank east
 
@@ -225,6 +247,7 @@ requested observations.
 python3 penta_toll_swift_boot_down.py 0 221 223 224 225 226 227 230 --reflect 0 --turns 10
 python3 penta_toll_swift_boot_down.py 1 221 223 224 225 226 227 230 --reflect 0 --turns 10
 python3 penta_toll_swift_boot_down.py 0 223 224 225 226 227 228 111947 123757 188406 199852 --bounce 0 --turns 15
+python3 penta_toll_swift_boot_down.py 0 223 224 225 226 227 228 111947 123757 188406 199852 224607 264981 283183 --bounce 0 --turns 23
 python3 penta_toll_swift_boot_packet.py --blank --turns 16
 python3 penta_toll_swift_boot_packet.py
 ```

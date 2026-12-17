@@ -1,5 +1,9 @@
 # One-cell recording of the universal queue
 
+[Needle](PENTA_TOLL_EAST_STRIKE_GRID_NEEDLE.md) removes the added
+register field and limits movement to zero, one or two sites per tick.
+The earlier layouts and shared recording algorithm are described here.
+
 [Sync.detects](Rule30/PentaTollEastStrikeGridFifoCadenceSync.lean)
 proves an exact late-listener theorem for the ordinary Rule 30 orbit
 of the eight-rule Latch.Fixed queue. One predetermined path samples
@@ -60,7 +64,7 @@ for even k and −floor(k/2) for odd k. The ordinary path uses
 At tick 3i, for each header bit i, every cell east of its initial
 site in the relevant cone is blank. The raw sample therefore equals
 that header bit. At all other ticks the path walks through dyadic
-blocks. [Rays.planning](Rule30/PentaTollEastStrikeGridFifoCadenceRays.lean)
+blocks. [Reader.planning](Rule30/PentaTollEastStrikeGridFifoCadenceRays.lean)
 gives a later sample on any chosen ray j at any specified time
 residue modulo any power of two.
 

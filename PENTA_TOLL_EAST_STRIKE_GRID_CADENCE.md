@@ -9,6 +9,11 @@ every forty commands. A separate one-cell read can detect short
 queues. The stationary Plate independently reports the first accepted
 pickup forever.
 
+[Needle](PENTA_TOLL_EAST_STRIKE_GRID_NEEDLE.md) keeps this exact board
+and obtains a one-cell recording from any unknown start time. The
+path advances zero, one or two cells east each tick. Its fixed
+decoder uses unbounded memory and arithmetic.
+
 [One-cell recording](PENTA_TOLL_EAST_STRIKE_GRID_PATH.md) adds a
 finite initial register field on the same periodic backgrounds. A
 predetermined path and a fixed algorithm on the recorded bits then
@@ -247,6 +252,20 @@ to the kernel proofs. `Startup.quiet` consumes just the two final
 lows for d = 2 and d = 6 and rules out every Plate occurrence before
 tick 11,079,585, the earliest report from slot 19. The counterfactual
 third case explains why exact padding matters.
+
+For both real paddings the twenty-slot replay also checks slot 19.
+
+    python penta_toll_east_strike_grid_cadence.py --fixed-prefix --count 20
+
+| Padding d | Pickups in slots 0–19 | State after slot 19 |
+|---|---|---|
+| 2 | 00010000000001010000 | 11 |
+| 6 | 00010000000000010000 | 11 |
+
+[Startup.both](Rule30/PentaTollEastStrikeGridFifoCadenceSecond.lean)
+takes the four observed lows in slots 5 and 19 as hypotheses. They
+exclude every Plate match before tick 18,419,617. The raw replays
+remain external to this kernel proof.
 
 ## Replays
 

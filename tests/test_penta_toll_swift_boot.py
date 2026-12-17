@@ -5,6 +5,7 @@ import penta_toll_swift_boot_down as down
 import penta_toll_swift_boot_fifo as fifo
 import penta_toll_swift_boot_packet as packet
 import penta_toll_swift_boot_reach as reach
+import penta_toll_swift_boot_ripple as ripple
 import penta_toll_swift_boot_solo as solo
 import penta_toll_swift_boot_sync as sync
 from branch import INVERSE_EXE
@@ -52,6 +53,22 @@ class BootTests(unittest.TestCase):
                 self.assertNotEqual(state, 2)
                 self.assertEqual((PACKETS[state] >> 4) & 1, value)
                 self.assertEqual(state, addr[2*(q ^ (b and toggle and active))+value])
+
+    def test_binary_words(self):
+        self.assertEqual([ripple.encode(k) for k in range(5)], ["00", "10", "0110", "1110", "010110"])
+        for n in range(32):
+            a = ripple.encode(n, 5)
+            b = ripple.encode(n, 5, True)
+            self.assertEqual(a[1::2], "11110")
+            self.assertEqual(b[1::2], "11110")
+            self.assertEqual(int(a[::2][::-1], 2), n)
+            self.assertEqual(int(b[::2][::-1], 2), 31-n)
+        for f in [lambda: ripple.encode(-1), lambda: ripple.encode(0, 0), lambda: ripple.encode(8, 3),
+                  lambda: ripple.trial(0, [7]), lambda: ripple.trial(1, [], pairs=0),
+                  lambda: ripple.total(-1, 1, []), lambda: ripple.shared(1, 1, []), lambda: ripple.shared(0, 0, []),
+                  lambda: ripple.move(-1, 0, []), lambda: ripple.move(2, 0, [], width=1)]:
+            with self.assertRaises(ValueError):
+                f()
 
     def test_invalid(self):
         for program, menu in [(COLD, (0,)), (COLD[:1], (0, None)), (COLD, (2, None)),
@@ -298,6 +315,37 @@ class SoloRawTests(unittest.TestCase):
                 if a == b:
                     self.assertEqual(queue.pending, "110010")
                     self.assertEqual(reports, (69538 if b else 417223, 556297))
+
+    def test_ripple(self):
+        blank = ripple.trial(2, [])
+        self.assertEqual((blank.raw, blank.counters, blank.processed), ("0110111111", (2, 3), 3))
+        grow = ripple.trial(0, [8, 11])
+        self.assertEqual((grow.raw, grow.counters), ("0010011111", (0, 1, 2)))
+        self.assertEqual((grow.sent[:2], grow.overflow), (("10", "0110"), (208615,)))
+        down = ripple.trial(1, [8, 11], down=True)
+        self.assertEqual((down.raw, down.sent, down.overflow), (grow.raw, grow.sent, grow.overflow))
+        self.assertEqual((down.processed, down.counters), (2, (1, 0)))
+        carry = ripple.trial(7, [10])
+        self.assertEqual((carry.raw, carry.counters), ("1111101111", (7, 8)))
+        self.assertEqual((carry.pending, carry.overflow), ("01010110", (347689,)))
+        both = ripple.shared(1, 0, [8, 11])
+        self.assertEqual((both.raw, both.processed, both.pending), ("0010", 2, "0110"))
+        self.assertEqual((both.counters, both.overflow), (((1, 0), (0, 1), (0, 2)), (208615,)))
+        pin = ripple.total(1, 0, [30])
+        self.assertEqual((pin.raw, pin.processed, pin.pending), ("01101110", 4, "010110"))
+        self.assertEqual((pin.counters, pin.overflow), (both.counters, (486763,)))
+        self.assertEqual(blank.raw[:7], pin.raw[:7])
+        self.assertNotEqual(blank.raw[7], pin.raw[7])
+        transfer = ripple.move(0, 0, [8, 11])
+        self.assertEqual((transfer.raw, transfer.counters, transfer.overflow),
+                         ("0010", ((0, 0), (0, 1)), (208615,)))
+        full = ripple.trial(0, range(12, 19), pairs=7)
+        self.assertEqual((full.raw, full.feedback), ("00100110111011", "11011011010101"))
+        self.assertEqual((full.processed, full.pending), (6, "010110"))
+        self.assertEqual(full.counters, (0, 1, 2, 3, 4))
+        self.assertEqual(full.overflow, (208615, 764911))
+        self.assertEqual("".join(full.sent[:6]), "1001101110010110")
+        self.assertNotEqual(full.raw[12:14], full.pending[:2])
 
     def test_double_transfer(self):
         sites = [223, 79620, 118287, 140729, 173129, 199187, 226476]

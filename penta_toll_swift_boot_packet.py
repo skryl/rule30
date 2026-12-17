@@ -64,7 +64,7 @@ def trial(b, east, *, turns=9, backend="auto"):
     points = [(j*PERIOD-WARMUP, -WARMUP, WARMUP+221) for j in range(1, turns+1)]
     points += [(j*PERIOD, 0, 8) for j in range(turns+1)]
     points += [(j*PERIOD+t, i, 1) for j in range(turns)
-               for t, i in ((1, 3), (3, 4), (3, 3))]
+               for t, i in ((1, 3), (3, 4), (3, 3), (1, 5), (2, 5))]
     points.sort()
     assert min(i-t for t, i, _ in points) == row.start
     values = dict(zip(points, sample(row, points, backend)[1], strict=True))
@@ -84,12 +84,18 @@ def trial(b, east, *, turns=9, backend="auto"):
         if j < turns:
             low, high, zero = values[t+1, 3, 1], values[t+3, 4, 1], values[t+3, 3, 1]
             assert (low, high, zero) == (str(bit), str(q*(1-bit)), str((1-q)*bit))
+            assert values[t+1, 5, 1] == str(1-q*bit) == values[t+PERIOD, 0, 8][5]
+            assert values[t+2, 5, 1] == str(q ^ bit)
             sent.append(("0" if low == "1" else "")+(high+zero).replace("0", ""))
             alarm += zero
         q = int(not q or not bit)
     reports = short_gaps(values, turns, 0)
     assert reports == tuple((j+1)*PERIOD+1 for j in range(turns-1)
                             if alarm[j] == reads[j+1] == "1")
+    assert reports == tuple((j+1)*PERIOD+1 for j in range(turns-1)
+                            if values[j*PERIOD, 0, 8][5] == "0"
+                            and values[j*PERIOD+2, 5, 1] == "1"
+                            and values[(j+1)*PERIOD+1, 5, 1] == "0")
     queue = follow(reads.translate(str.maketrans("01", "10")), tuple(sent), "1"*(1-b)+"0010")
     return Trial(reads, queue, reports)
 

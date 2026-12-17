@@ -56,6 +56,15 @@ class Cadence(unittest.TestCase):
             end = list(schedule(map(int, observed)))[-1]
             self.assertEqual(end.after, "0" if d == 10 else "11")
 
+    def test_second_grant(self):
+        for raw in ("00010000000001010000", "00010000000000010000"):
+            self.assertEqual(len(raw), 20)
+            self.assertEqual((raw[5], raw[19]), ("0", "0"))
+            history = list(schedule(map(int, raw)))
+            self.assertTrue(all(not s.pulse for s in history))
+            self.assertEqual(history[-1].after, "11")
+        self.assertEqual(35*524288+69537, 18419617)
+
     def test_period(self):
         for i in range(100):
             self.assertEqual(i % 2 == 1 and GATES[i % 7] == "01", i % 14 == 5)

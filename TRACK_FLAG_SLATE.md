@@ -1,5 +1,7 @@
 # One raw cell with the Queue checks in the reader
 
+For a listener joining a running orbit, use [Fresh](TRACK_FLAG_FRESH.md). It starts at any ordinary tick and fits in 74 or 63 mutable bits with the packed checker. The original Solo and Pocket listeners require packet alignment at startup.
+
 [**Solo.cm2 and Solo.twinCM**](Rule30/TrackFlagSoloResult.lean) prove a halt criterion for both full eight-phase two-counter compilers. For every source program, initial counter state and cutoff C,
 
 \[
