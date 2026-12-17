@@ -3120,3 +3120,11 @@ import Rule30.HiddenBeaconWord
 
 -- Commands that can enable or prevent a low alarm
 import Rule30.LampMissResult
+
+-- Repeated countdown and spatial zero report
+import Rule30.PentaTollSwiftWakeCount
+import Rule30.PentaTollSwiftWakeCountCausal
+import Rule30.PentaTollSwiftWakeCountMarker
+import Rule30.PentaTollSwiftWakeCountResult
+import Rule30.PentaTollSwiftWakeCountStep
+import Rule30.PentaTollSwiftWakeCountZero

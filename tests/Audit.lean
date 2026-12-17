@@ -123132,3 +123132,38 @@ audit_batch {
 #print axioms Rule30.Quick.LampMiss.picked
 #print axioms Rule30.Quick.LampMiss.selected
 }
+
+-- Repeated countdown and spatial zero report
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.compact
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.initial
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.firstShape
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.prior
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.alone
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.upper
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.written
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.generated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.slow
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.head
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.later
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.pulse
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.component
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.unique
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.driven
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.alarm
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.comparison
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.all
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.changed
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.shaped
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.numerical
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.advance
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.turn
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.ordinary
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.Step.decrease
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.Step.empty
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.bound
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.invariant
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.toggled
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.stamp
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.Adder.Count.zero
+}
