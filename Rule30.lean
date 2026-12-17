@@ -2994,3 +2994,12 @@ import Rule30.ClockPipelineGate
 import Rule30.ClockPipelineResult
 import Rule30.ClockPipelineRun
 import Rule30.ClockPipelineStage
+
+-- Moving reports from a digit at any depth
+import Rule30.PentaTollSwiftWakeScan
+import Rule30.PentaTollSwiftWakeScanCausal
+import Rule30.PentaTollSwiftWakeScanChange
+import Rule30.PentaTollSwiftWakeScanInput
+import Rule30.PentaTollSwiftWakeScanPath
+import Rule30.PentaTollSwiftWakeScanProbe
+import Rule30.PentaTollSwiftWakeScanTime

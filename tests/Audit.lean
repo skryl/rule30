@@ -121722,3 +121722,57 @@ audit_batch {
 #print axioms Rule30.ClockPipeline.Stage.aligned
 #print axioms Rule30.ClockPipeline.Stage.even
 }
+
+-- Moving reports from a digit at any depth
+audit_batch {
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.expand
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Silent.zero
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Silent.block
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Block.silent
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.capture
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.report
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.input
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.physical
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.matching
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.erased
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.live
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.changing
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.covered
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.location
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.inside
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.reports
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.outside
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.early
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.direct
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.isolated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.contains
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.words
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.begins
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.dark
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.late
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.literal
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.size
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.short
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.epoch
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.alternating
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.guarded
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.seen
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.reset
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.interval
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Counter.none
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Counter.initial
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Counter.repeating
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Counter.ordinary
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Counter.generated
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Counter.five
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Counter.delayed
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.Counter.later
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.arithmetic
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.dates
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.unique
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.ahead
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.prior
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.old
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.pulse
+#print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Stream.Scan.firstHit
+}
