@@ -2723,6 +2723,7 @@ import Rule30.PentaTollSwiftBootSoloBounceOne
 import Rule30.PentaTollSwiftBootSoloMachine
 import Rule30.PentaTollSwiftBootSoloPair
 import Rule30.PentaTollSwiftBootSoloReport
+import Rule30.PentaTollSwiftBootSoloRippleColumn
 import Rule30.PentaTollSwiftBootSoloRippleTest
 import Rule30.PentaTollSwiftBootSoloSelectLamp
 import Rule30.PentaTollSwiftBootSoloStore
@@ -2737,7 +2738,7 @@ import Rule30.PentaTollSwiftShift
 import Rule30.TrackFlagAlarm
 import Rule30.TrackFlagAlias
 import Rule30.TrackFlagCruiseListen
-import Rule30.TrackFlagRecallResult
+import Rule30.TrackFlagRecentResult
 import Rule30.TrackLyricArm
 import Rule30.TrackLyricChaseFront
 import Rule30.TrackLyricChaseResult
@@ -2759,12 +2760,14 @@ import Rule30.TrackLyricWestRapidExample
 import Rule30.TrackLyricWestStorage
 import Rule30.TrackLyricWestTwins
 import Rule30.TrackLyricWitness
-import Rule30.TrackPairReadSnapshotEdge
+import Rule30.TrackPairReadSnapshotTheorem
 import Rule30.TrackQuorumBankDemo
 import Rule30.TrackQuorumBankGrowth
 import Rule30.TrackQuorumClockless
 import Rule30.TrackQuorumDFADecision
 import Rule30.TrackQuorumDFAFive
+import Rule30.TrackQuorumDenseCount
+import Rule30.TrackQuorumDenseReader
 import Rule30.TrackQuorumDuetControl
 import Rule30.TrackQuorumGateResult
 import Rule30.TrackQuorumPursuitThousand
