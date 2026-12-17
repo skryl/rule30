@@ -3027,3 +3027,6 @@ import Rule30.ClockRecurrenceTurn
 
 -- A delayed effect past two identical writes
 import Rule30.LampLagResult
+
+-- A finite test for recurrence of high commands on five phases
+import Rule30.BobbinPopsResult
