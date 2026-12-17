@@ -3268,3 +3268,6 @@ import Rule30.LampRailResult
 
 -- Eight-rule generation records feed a stationary detector through every preceding pass
 import Rule30.TrackGraftFinal
+
+-- Every four-input Boolean function feeds two further operations at the same site
+import Rule30.GridLogicCascade
