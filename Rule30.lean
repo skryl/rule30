@@ -2890,3 +2890,6 @@ import Rule30.PentaTollSwiftWakeDriveDepth
 
 -- Recurring physical writes in the growing word
 import Rule30.LampRenewResult
+
+-- An unbounded archive and its causal limit
+import Rule30.BobbinOrbitResult

@@ -120646,3 +120646,87 @@ audit_batch {
 #print axioms Rule30.Quick.LampRenew.announced
 #print axioms Rule30.Quick.LampRenew.recurring
 }
+
+-- An unbounded archive and its causal limit
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.Sends.join
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.Sends.copies
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.At.pass
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.start
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.count
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.steady
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.clear
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.lows
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.exhausts
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.length
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.rotate
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.live
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.late
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.infinite
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.decision
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.turn
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.branch
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.checkpoint
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.contact
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.display
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.alternate
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.common
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.input
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.shift
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.stationary
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.returning
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.stopping
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.alarm
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.held
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.pinLow
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.reloaded
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.route
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.unchanged
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.toggled
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.response
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.growing
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.made
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.blank
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.shown
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.spacing
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.east
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.later
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.ordered
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.prior
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.initialControl
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.carried
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.simultaneous
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.repeated
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.trip
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.Preserves.reset
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.Preserves.alarm
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.Preserves.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.protectedTail
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.Last.unique
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.Last.after
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.inverse
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.localCode
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.toggles
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.edge
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.measured
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.indexEnd
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.whereSlot
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.archived
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.archiveLocal
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.population
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.entire
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.cut
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.previous
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.reprint
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.independent
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.reload
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.changedLength
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.ordinary
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.complete
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.shifted
+#print axioms Rule30.ForwardLoom.Bobbin.Orbit.scalable
+}
