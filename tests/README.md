@@ -9,6 +9,16 @@ with just Python 3.10 or later, run
 python3 -m unittest discover -s tests -p 'test_rule30.py'
 ```
 
+The [bounded search tests](python/general/test_search.py) also compare
+the native implementation with Z3. After installing GCC with OpenMP
+and the [Python dependencies](../requirements.txt) in a virtual environment,
+run the following commands.
+
+```sh
+make fast
+python3 -m unittest discover -s tests -p 'test_search.py'
+```
+
 ## Choose a test
 
 The [Python suites](python/) follow the topic folders in [research](../research/).
