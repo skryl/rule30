@@ -3042,3 +3042,19 @@ import Rule30.PentaTollSwiftWakeBellResult
 import Rule30.PentaTollSwiftWakeBellRoute
 import Rule30.PentaTollSwiftWakeBellTable
 import Rule30.PentaTollSwiftWakeBellVisible
+
+-- Limits on signal repetition and successive counter writes on four rays
+import Rule30.TraceShiftBatch
+import Rule30.TraceShiftBoundary
+import Rule30.TraceShiftCapacity
+import Rule30.TraceShiftClock
+import Rule30.TraceShiftContact
+import Rule30.TraceShiftControl
+import Rule30.TraceShiftEdge
+import Rule30.TraceShiftFront
+import Rule30.TraceShiftLatch
+import Rule30.TraceShiftResult
+import Rule30.TraceShiftReturn
+import Rule30.TraceShiftTails
+import Rule30.TraceShiftTransfer
+import Rule30.TraceShiftWords

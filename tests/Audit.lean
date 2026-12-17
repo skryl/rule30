@@ -122314,3 +122314,77 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.visible
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Bell.combined
 }
+
+-- Limits on signal repetition and successive counter writes on four rays
+audit_batch {
+#print axioms Rule30.TraceShift.Edge.all_writes
+#print axioms Rule30.TraceShift.Edge.recurrent
+#print axioms Rule30.TraceShift.Edge.program
+#print axioms Rule30.TraceShift.Returns.step
+#print axioms Rule30.TraceShift.matched
+#print axioms Rule30.TraceShift.clash
+#print axioms Rule30.TraceShift.Tiled.aligned
+#print axioms Rule30.TraceShift.advance
+#print axioms Rule30.TraceShift.cut_sum
+#print axioms Rule30.TraceShift.apart
+#print axioms Rule30.TraceShift.capacity
+#print axioms Rule30.TraceShift.trans
+#print axioms Rule30.TraceShift.Returns.shift
+#print axioms Rule30.TraceShift.Exact.all
+#print axioms Rule30.TraceShift.Exact.spatial
+#print axioms Rule30.TraceShift.Exact.temporal
+#print axioms Rule30.TraceShift.Exact.station
+#print axioms Rule30.TraceShift.Exact.dormant
+#print axioms Rule30.TraceShift.First.order
+#print axioms Rule30.TraceShift.First.at_cut
+#print axioms Rule30.TraceShift.first_event
+#print axioms Rule30.TraceShift.initial
+#print axioms Rule30.TraceShift.series
+#print axioms Rule30.TraceShift.Edge.original
+#print axioms Rule30.TraceShift.Edge.intervention
+#print axioms Rule30.TraceShift.Edge.write
+#print axioms Rule30.TraceShift.Edge.old
+#print axioms Rule30.TraceShift.Edge.late
+#print axioms Rule30.TraceShift.Edge.guarded
+#print axioms Rule30.TraceShift.Edge.force
+#print axioms Rule30.TraceShift.Edge.pair
+#print axioms Rule30.TraceShift.Edge.coordinate
+#print axioms Rule30.TraceShift.Edge.first
+#print axioms Rule30.TraceShift.Edge.position
+#print axioms Rule30.TraceShift.Edge.read
+#print axioms Rule30.TraceShift.Edge.written
+#print axioms Rule30.TraceShift.Edge.guard
+#print axioms Rule30.TraceShift.Edge.gate
+#print axioms Rule30.TraceShift.Edge.transfer
+#print axioms Rule30.TraceShift.Aligned.exact
+#print axioms Rule30.TraceShift.Quiet.same
+#print axioms Rule30.TraceShift.start
+#print axioms Rule30.TraceShift.before
+#print axioms Rule30.TraceShift.separate
+#print axioms Rule30.TraceShift.distinct
+#print axioms Rule30.TraceShift.Edge.handoff
+#print axioms Rule30.TraceShift.Edge.peak
+#print axioms Rule30.TraceShift.Edge.valley
+#print axioms Rule30.TraceShift.Edge.initial
+#print axioms Rule30.TraceShift.Edge.restored
+#print axioms Rule30.TraceShift.Edge.carried
+#print axioms Rule30.TraceShift.Edge.settled
+#print axioms Rule30.TraceShift.Edge.splits
+#print axioms Rule30.TraceShift.Edge.words
+#print axioms Rule30.TraceShift.Edge.chronological
+#print axioms Rule30.TraceShift.Edge.each
+#print axioms Rule30.TraceShift.Returns.bound
+#print axioms Rule30.TraceShift.follow
+#print axioms Rule30.TraceShift.Together.equal
+#print axioms Rule30.TraceShift.Together.all
+#print axioms Rule30.TraceShift.Together.at_time
+#print axioms Rule30.TraceShift.extend
+#print axioms Rule30.TraceShift.Together.shared
+#print axioms Rule30.TraceShift.Edge.spaced
+}
+audit_batch {
+#print axioms Rule30.TraceShift.Edge.ordered
+#print axioms Rule30.TraceShift.Edge.replacement
+#print axioms Rule30.TraceShift.Edge.effect
+#print axioms Rule30.TraceShift.Edge.unique
+}
