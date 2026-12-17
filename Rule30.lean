@@ -2941,3 +2941,6 @@ import Rule30.PentaTollSwiftWakeStreamSource
 
 -- Interaction between two variable append operations
 import Rule30.TrackCrossedFlow
+
+-- Literal reports from a station selected by a remote gate
+import Rule30.LampRelayResult
