@@ -3006,3 +3006,6 @@ import Rule30.PentaTollSwiftWakeScanTime
 
 -- Three streamed generations and a restricted fixed detector
 import Rule30.TrackRibbonResult
+
+-- Stationary detection on the five-rule command controller
+import Rule30.BobbinLanesResult
