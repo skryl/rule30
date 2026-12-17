@@ -1,13 +1,21 @@
 # A proof plan for Rule 30 universality
 
-**Open question.** The reader performs essential computation. The
-[Lean theorem](../../../Rule30/TrackPairReadSnapshotTheorem.lean#L69) reduce two-counter
+**Open question.** Can one Rule 30 encoding of a universal program
+give different physical executions on different inputs, with internal
+feedback, unbounded rewritable storage and a fixed halt detector?
+The [comparison](../../../guide/universality.md) separates these four
+requirements. A simulation should identify the physical word after
+a source step and show how it supplies the next step indefinitely.
+
+**Earlier reduction.** The reader performs essential computation. The
+[Lean theorem](../../../Rule30/TrackPairReadSnapshotTheorem.lean#L69) reduces two-counter
 halting to eventual acceptance on finite Rule 30 rows. The external test
 derives a proposed history from the current width, checks the eight-rule
 table and reads one zero interval. Halts are detected arbitrarily late.
 The result is Σ₁⁰-completeness for this particular observation.
 
-**Next goal.** Replace the width calculation with a local halt signal.
+**Limits of the earlier encoding.** A local signal alone would still leave
+open how the physical queue advances.
 On [the original orbit](../../../Rule30/TrackPairReadSnapshotOrbit.lean) every
 freely translated finite collision replays across inputs. On the
 [width encoding](../../../Rule30/TrackSnapshotCookCM.lean), both of Cook’s own
@@ -16,10 +24,16 @@ signals occur on divergent inputs. A bounded right-edge window also
 with width metadata. These bounds leave other encodings and absolute
 sites available.
 
-Prioritize the two universal eight-rule compilers and their observers.
-Next, seek a universal source compiler for the five-rule machine with
-restricted physical alarms. Third, extend the physical two-counter
-transfers to unbounded programs. The [Universality page](https://rule30.computer/#proof)
+First, look for a self-sustaining physical execution of the eight-rule
+source. The [three streamed generations](../../track/ribbon/README.md)
+supply a concrete test of whether the next operation actually uses
+generated records. Second, study the five-rule machine's source power
+and how fresh writes could steer the [stationary controller](../../bobbin/lanes/README.md).
+Third, extend the physical two-counter transfers. The
+[literal work tape](../../general/grid_delay/TAPE.md) has local conditional
+writes. The [growing clock](../../penta_toll_swift/bell/README.md) can
+trigger a fixed observer on a literal Boolean condition. The challenge
+is making a test on stored data control a later operation. The [Universality page](https://rule30.computer/#proof)
 links the six approaches and their checked results.
 
 **Immediate target.** Use a generated command to decide when the

@@ -26,6 +26,22 @@ and rereading data without a preset bound.
 The [book comparison](https://rule30.computer/rule30-computer.pdf#page=252)
 summarizes the distinctions. A [Rule 60 control](../research/general/rule60_control/README.md)
 illustrates how much a width-based observer can do even with a linear update rule.
+
+## What the new physical experiments establish
+
+The examples below test parts of the four requirements. Their guarantees
+belong to different preparations. Combining them would require a proof
+that one stage actually supplies the next on the same orbit.
+
+| Test | What Rule 30 does | What remains open |
+| --- | --- | --- |
+| [Eight-rule expansion](../research/track/ribbon/README.md) | A generated copy changes later choices. Three streams agree with the source tapes for a particular payload. A fixed four-site word decides halting on a restricted family. | Reuse the entire tape for arbitrarily many generations of the universal program. |
+| [Five-rule recurrence](../research/bobbin/pops/README.md) | The source admits a finite test for recurring active commands. A growing queue needs an unbounded variety of command histories. | The [current physical controller](../research/bobbin/lanes/README.md) repeats after three turns on every surviving run. More data must reach it. |
+| [A literal work tape](../research/general/grid_delay/TAPE.md) | Two instructions update nearby cells and a generated bit selects a further write. | Reach arbitrary addresses with the same operating rule and let a stored result select the next instruction. |
+| [A stationary detector](../research/penta_toll_swift/bell/README.md) | Four fixed sites report repeatedly when either input is one. The same runs have clocks with unbounded least periods. | Make a computed stop condition trigger the detector. |
+| [Successive digit writes](../research/general/trace_shift/README.md) | Two moving pairs carry an arbitrary finite number of digit updates. One initial bit can change all the selected writes. | Obtain program-controlled updates and a stationary detector. |
+| [Conditional arithmetic](../research/general/clock_pipeline/README.md) | Each zero test chooses the sign of the next arithmetic operation. A fixed word reports the final result of finite chains. | In the [indefinite version](../research/general/clock_recurrence/README.md) the flag and prepared remainder repeat within two laps. The number itself must survive. |
+
 ## What the external reader verifies
 
 [Lean reduction](../Rule30/TrackPairReadSnapshotTheorem.lean#L69) · [Try the test](https://rule30.computer/#simulator?computer=eight&study=current-row)

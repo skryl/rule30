@@ -6,7 +6,37 @@
 [comparison of four constructions](../../../guide/universality.md#where-does-the-computation-happen).
 The earlier ranking assumed that the universal eight-rule compiler
 lacked only a detector. Its physical execution also remains open.
-The entries below describe gaps in the evidence, without assigning work.
+For a valid demonstration require all four properties on the same
+machine. A universal source must run on input-dependent Rule 30
+configurations. Generated bits must determine later operations.
+The physical machine must grow, rewrite and reuse its own memory.
+A fixed local test must report exactly on halting inputs, with no
+history search, external controller or chosen stopping time.
+
+### Current experimental results
+
+- [Eight-rule expansion](../../track/ribbon/README.md) supplies three
+  matching streams of actual records for one payload. The fixed
+  four-site alarm is exact on a restricted input family. Preserve
+  every generated record into an autonomous next pass and show that
+  the process repeats for the universal program.
+- [Five-rule phase control](../../bobbin/logic_branch/README.md)
+  characterizes all finite-depth actions. [Repeating high commands](../../bobbin/pops/README.md)
+  force a bounded queue after a finite test. The [stationary register](../../bobbin/lanes/README.md)
+  cycles on surviving runs. A growing computation must receive new
+  information from outside those repeating bits.
+- [Literal work tape](../../general/grid_delay/TAPE.md) demonstrates
+  conditional writes. [Clock transfers](../../penta_toll_swift/wake_ring/README.md)
+  couple two consecutive gate operations to stationary observations.
+  The first report still decides a Boolean input test. Later reports
+  are not unique to the desired event.
+- [Digit streams](../../general/trace_shift/README.md) give an
+  unbounded number of writes on neighboring moving rays. [Conditional
+  arithmetic](../../general/clock_recurrence/README.md) runs without
+  an end date. Only one flag enters the next stage. The [finite
+  version](../../general/clock_pipeline/README.md) has a fixed alarm.
+
+### Earlier baselines
 
 - **Eight rules.** In the [original encoding](../../../Rule30/TrackPairReadSnapshotOrbit.lean)
   the input selects a starting point on one orbit. A [padded seed](../../../Rule30/TrackPairReadSnapshotWidth.lean)
@@ -28,6 +58,7 @@ For the earlier detector studies, see [short words](../../track/snapshot_cook/RE
 [bounded windows](../../../Rule30/TrackSnapshotLimitCM.lean), [recent samples](../../track_flag/slice/README.md),
 [auxiliary storage](../../track_lyric/ripple/README.md), [late ambiguity](../../track_quorum/checkpoint/README.md)
 and [unknown starts](../../penta_toll_east/strike_grid_drop/README.md).
+
 ## Historical checkpoint from 16 December 2026
 
 See [GitHub issue #9](https://github.com/skryl/rule30/issues/9)
