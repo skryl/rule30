@@ -1,0 +1,490 @@
+\beginchapter{ch-expansion}{Storage without a preset width}
+\input{circuits/openings/expansion.tex}
+
+\beginlist
+\liststudy{17}{One defect, infinitely many digits}
+\liststudy{depth}{One borrow makes two decisions}
+\liststudy{signed}{A register with no preset width}
+\liststudy{archive}{Preserving old computations}
+\liststudy{append}{After the last instruction}
+\liststudy{array}{New pairs beside old gates}
+\liststudy{remember}{The last write chooses an address}
+\liststudy{steer}{The word tells its reader when to turn}
+\liststudy{writeback}{A written bit decides the next return}
+\liststudy{triple}{Three returns and a zero test}
+\liststudy{wall}{Keep writing all the old records}
+\liststudy{transducer}{A tape hidden in the diagonals}
+\liststudy{stock}{Rewrite the entire word and grow}
+\liststudy{edge}{Can a gate choose new material?}
+\liststudy{boundary}{Read the last nonperiodic digit}
+\liststudy{fresh}{An expansion changes future choices}
+\finishlist
+
+\study{17}{UNBOUNDED CARRIES}{One defect, infinitely many digits}
+Repeat \code{00001000111000111111} along the line with a tile starting at site 0. Change the 1 at site 14 to 0. This single change starts a counter with no preset number of digits.
+
+Call tick $384k$ launch $k$. Use site $384k$ as the origin. From there to the right the initial pattern has returned. Look left for the first mismatch with the original tiles, counting the adjacent site as $d=0$. At launch $k=2^i$ call this distance $d_i$. The cell at this offset is tap $i$.
+
+\begin{center}\input{figures/ruler.tex}\end{center}
+Green marks the first mismatch. Its position identifies the digit in the last column. The first distances are $0,1,3,5$. Write any positive $k=2^im$ with $m$ odd. The mismatch lies at $d_i$, so each digit is reached infinitely often.
+
+\sectiontitle{Why there is always another digit}
+Compare two rows that agree to the right of a mismatch. Its two right neighbors drive the same update in both rows, so the mismatch stays put in the moving frame. Now compare the clock with a delayed copy. Doubling the delay cancels that first difference. A three-valued signal (a trit) traveling through the tiles guarantees another mismatch farther left.
+
+\sectiontitle{An actual carry}
+Every $P=384\cdot2^i$ ticks the block from digit $i$ up to the next digit switches between two words. Label them by a bit $b$. The next digit changes from $y$ to $y\oplus b\oplus c$ for a fixed bias $c$. Switching just the source word leaves the receiving cell untouched at first, then reverses its readings at odd multiples of $P$.
+
+A \notes{RULER}{programmed version} repeats a finite list of weighted instructions before each launch. Its output and the current phase bit combine by XOR at a tap.
+
+\sectiontitle{A written bit controls a different gate}
+At any depth, after an even number of visits, three neighbors $D,C,B$ write $D\oplus(C\lor B)$. Change only the earlier write of $C$ in a copy. It affects the output exactly when $B=0$. At digit 3 the first write is at tick 4. Compare ticks 6,148 and 12,292. Both values of $B$ recur indefinitely. See the \notes{RULER_RETURN}{return proof} or \memlab{reread}{change a stored bit}.
+
+\evidence{\source{Ruler}{Nearest digit}\quad\source{RulerCarry}{Carry}\quad
+\source{RulerCarry}{Transmission}\quad\runlab{digits}{Follow the first launches}}
+
+\study{depth}{ADDRESS SELECTION}{One borrow makes two decisions}
+Read four consecutive taps, starting at digit $i$, every $384\cdot2^i$ ticks. Decode them in alternating pairs as two numbers $X,Y$ of two bits each. All sixteen states occur in sixteen rounds. $X$ steps forward or backward modulo four. At $X=0$, a borrow decrements $Y$. At $X=2$, $Y$ reflects about a fixed axis.
+
+\sectiontitle{Watch a borrow steer a write}
+The table compares two parts of one run. Offset $j$ means site $t+j$. Here $X$ uses offsets $-4,-8$ and $Y$ uses $-6,-10$, low bit first. Two higher registers start in the same states on both paths. Their high bits $D,Z$ are at $-18,-19$.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Event & First path & Second path\\
+\midrule
+$X=0$ tests $Y$ & 350,340 \quad $Y=0$ & 362,628 \quad $Y=2$\\
+New $(X,Y)$ & 351,876 \quad $(3,3)$ & 364,164 \quad $(3,1)$\\
+New high bit $B$ of $Y$ & 1 & 0\\
+Upper instruction & \code{02E} & \code{76D}\\
+Write $DZ$ & 376,452 \quad $10\to00$ & 388,740 \quad $10\to11$\\
+Read $R$ at offset $-20$ & 376,478 \quad 1 & 388,766 \quad 0\\
+Tap that changes next in the test & 10 & 11\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{How do we know the read selected the right bit?}
+Both writes leave $D$ and $Z$ equal, so the ordinary run alone cannot distinguish the sources of $R$. In a copy replace the pair by arbitrary $d,z$. At both 10 and 26 ticks after the write, $R=\neg d$ for $B=1$ and $R=\neg z$ for $B=0$.
+
+Two ticks after the 26-tick read, tap 10 changes to its old value XOR $R$. After another 393,216 ticks, tap 11 toggles exactly when the new tap 10 is zero. Tap 10 starts low on both paths, so exactly one tap changes.
+
+\aside{\textbf{How far can this go?} Choosing different start times on this row gives arbitrarily long chains of choices. The counter fixes their order. Letting a computation choose at any depth remains open.}
+
+\evidence{\notes{TAPPED}{General taps}\quad\memlab{scale}{See the registers}\quad
+\notes{TAPPED_MUX}{Both paths}\quad\source{TappedChain}{Timing}}
+
+\study{signed}{SIGNED ARITHMETIC}{A register with no preset width}
+Every integer $z$ has its own row $P(z)$. All these rows share the same periodic tails. Move right one site per tick. In this frame, 384 Rule 30 steps carry $P(z)$ to $P(z+1)$, even for negative $z$. We can repeat the increment indefinitely.
+
+\begin{center}\input{figures/signed.tex}\end{center}
+{\small\color{graytext}Start at $-3$ and follow the twenty cells just left of the moving origin. Five taps distinguish these rows. Here is how to decode their bits.\par}
+
+\sectiontitle{How the representation works}
+The right half of $P(0)$ repeats every 384 ticks and drives the cells to its left. To encode a negative number, construct earlier rows of this clock. A recurring \code{010} in the output determines a missing bit of the preceding row. Each step back needs at most 22 more sites, so only finitely many cells differ from the left background.
+
+Adding $2^i$ flips tap $i$ and preserves all lower taps. Start with $r=0$ and work upward. Compare each tap $i$ to its counterpart in $P(r)$. On a mismatch add $2^i$ to $r$. After $b$ taps the result is correct modulo $2^b$. If $2|z|<2^b$, interpret the result as a signed number to recover $z$ exactly.
+
+\sectiontitle{Use a computed sum to start another instruction}
+A program of $n$ packets takes $216n+12h$ ticks, where $h$ is its computed weight. Load phase $m-(18n+1)$ beside a countdown. The clock advances $18n+1+h$ times. The known terms cancel, leaving $m+h$ on the entire left half-line without knowing $h$ at setup.
+
+For a nonnegative sum, a trit tells the next program whether the sum is zero or positive. Both cases have the same arrival time and site. For $m=0$ and sign words \code{.} and \code{+}, the arrival is at tick 232,320 and site $-131200$. The next instruction \code{BP} finishes twelve ticks later for a positive sum than for zero.
+
+\aside{\textbf{What a counter machine still needs.} The first layout increments forever. The second delivers a decision after a sum. Its countdown is spent. We need a reusable choice among increment, decrement and test on a stored value.}
+
+\evidence{\source{PhaseMemory}{Increment}\quad\source{PhaseMemory}{Distinct values}\quad
+\notes{PHASE_MEMORY}{Signed addition}\quad\memlab{signed}{Step through zero}}
+
+\study{archive}{GROWING RECORDS}{Preserving old computations}
+The \readat{transport}{two-copy construction} can keep adding copies on the same run. The time between observations grows rapidly, but at each checkpoint the earlier copies reappear alongside a new one.
+
+\sectiontitle{Keep the old words and add one more}
+For a physical patch of width $W$ set
+\[
+  T_0=0,\qquad T_{i+1}=T_i+2^{W+3T_i}.
+\]
+At tick $T_k$ look at the $k+1$ starting sites $T_k-2T_i$, for $0\leq i\leq k$. Each holds the entire initial patch in a separate window. The power-of-two wait restores the older copies while the moving counter creates another at the far left. Clear space beside each copy lets the same local computation run again.
+
+A particular patch may need much less time. For the four cells \code{110d}, tick 68 gives copies at $-68,60,68$. Two take a counter step at tick 69 and return to the original bit at tick 70. In a diagnostic run, an edit to an old record persists at later checkpoints. An edit to the live word affects future copies.
+
+\sectiontitle{Archive a gate and its command}
+A second construction takes the NAND of the bits at sites 21 and 32. Each command $ab$ gives two possible next results. Choose $a$ when the current result is 0 and $b$ when it is 1. Compare the ordinary run with a copy in which only the NAND answer at tick 420 is reversed.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Issue & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Command at this issue & \code{10}&\code{01}&\code{10}&\code{11}&\code{00}&\code{01}\\
+Result before selection & 0 & 1 & 1 & 0 & 1 & 0\\
+Edited run & 1 & 0 & 0 & 1 & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Command \code{11} writes 1 in either case, erasing the difference. Once the program ends, \code{01} repeats and preserves the current result.
+
+On a slower schedule, checkpoint $n$ reveals $n+1$ disjoint records that can rerun their old commands in parallel. The first wait exceeds $2^{1800}$ turns. The program still cannot select a particular old record as its next operand.
+
+\evidence{\notes{ARCHIVE}{Copy invariant}\quad\memlab{archive}{Replay tick 68}\quad
+\notes{RECURRENT_PROGRAM}{Gate archive}\quad\source{RecurrentParallel}{Parallel runs}}
+
+\study{append}{FRESH STORAGE}{After the last instruction}
+A finite program ends, but the row keeps writing records. A marker separates the programmed records from those generated afterward. Even after a new write, an older record can still affect a later gate.
+
+\sectiontitle{Four symbols from two bits}
+Each pair encodes a symbol. Read \code{01} as zero, \code{00} as one, \code{11} as padding and \code{10} as the end marker. The \readat{selectors}{two-selector circuit} writes the input and marker, using the low bit of each result as the next selector. The table follows the input one, padding, zero.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Record & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Tick & 475 & 1,723 & 2,971 & 4,219 & 6,547 & 7,451 & 9,979\\
+Pair & \code{00} & \code{11} & \code{01} & \code{10} & \code{01} & \code{11} & \code{01}\\
+Meaning & 1 & pad & 0 & end & 0 & pad & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+After the marker the periodic background writes zero and padding alternately, with no last address. The two writes in a pair occur one tick apart. The distance between the two cells alternates as the layout changes.
+
+\sectiontitle{How can we tell an old record was read?}
+At tick 6,547 the low bit of record 4 is 0 at site $-2948$. Record 5 is already written when site $-3598$ reads 0 at tick 7,958. Site $-3790$ reads 0 at tick 8,374. Flip just that low bit after tick 6,547 in a copy. Both readings become 1 and the next pair changes from \code{11} to \code{00}.
+
+\aside{\textbf{Reading many records at once.} With wider spacing, checkpoint $n$ contains records 0 through $n$. Each low bit feeds a gate after 1,411 ticks and another 416 ticks later. Flip any subset of old low bits in a copy. At arbitrarily late checkpoints exactly the corresponding receivers change. The first interval exceeds $2^{36000}$ ticks.}
+
+The open problem is to let the program select an old record and use its value to decide what to write next.
+
+\evidence{\growlab{append\&t=7958}{Inspect the receiver}\quad\notes{APPEND}{Allocation}\quad\notes{REREAD}{Parallel reads}\quad
+\source{RecurrentAppendBoard}{Retention}\quad\source{RecurrentRereadTrace}{Batch reread}}
+
+\study{array}{PARALLEL MEMORY}{New pairs beside old gates}
+One row holds $n$ independent triples and a separate pair of input bits. Each triple can update its own target. At the same time the pair can compute a result and write it into two new cells. Can the old gates still operate as the array grows?
+
+\sectiontitle{The old array}
+Number the triples from zero. For triple $i$, set $L=512+128i$. Place inputs $X,Y$ at $L+69,L+70$ and target $Z$ at $L+16$. At tick 37 the target has moved to site $L+16+37$ and holds
+\[
+ Z\ \oplus\ ((\neg X)\land Y).
+\]
+The target flips exactly when the input pair is \code{01}. All $n$ targets update together. In the browser, triples \code{010}, \code{100}, \code{011} give \code{1}, \code{0}, \code{0}. Each additional triple needs 128 sites in the initial patch.
+
+\sectiontitle{The active pair}
+Now call the independent bits at 69 and 70 $X,Y$. At tick 3, sites 66 through 69 are $1,\neg(X\lor Y),\neg X,Y$. At tick 4, sites 67 and 68 hold copies $U,V$ of $X,Y$. At tick 21, site 59 holds $G=(\neg U)\land V$. The next pair is $(G,\neg G)$.
+
+\begin{center}\input{figures/couple-strip.tex}\end{center}
+{\small\color{graytext}Successive pairs appear 468 ticks apart, each 216 sites farther left. Green marks each input. Flipping just the first gate result after tick 21 changes both new cells at tick 468.\par}
+
+\sectiontitle{A longer clock for the same initial row}
+On the same run we can also wait until all the finite strips return together. Checkpoint $r$ shows the $n$ original triples and all $r+1$ pairs written so far. Each triple again updates its target in 37 ticks. The first gap between checkpoints exceeds $2^{36000}$ ticks.
+
+\aside{\textbf{The missing connection.} After the first choice the new pairs alternate between \code{01} and \code{10}. The next step is to let the old values determine which pairs get written.}
+
+\evidence{\growlab{couple\&t=468}{Follow the new pair}\quad\notes{COUPLED_READ}{Both schedules}\quad
+\source{RecurrentCoupleRun}{Causality}\quad\source{RecurrentCoupleDense}{Schedule}}
+
+\study{remember}{A GROWING RECORD OF WRITES}{The last write chooses an address}
+Start with two header bits and a finite list of pairs. Each sweep adds a record and flips one of its two bits. \textbf{The value just written is the address of the bit to flip in the next record.} The earlier pairs remain readable.
+
+\sectiontitle{A four-record example}
+Number the cells in each pair 0 and 1 from left to right in the table. The NAND of the header bits \code{11} gives address 0. Follow the last column down to the address on the next line.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Sweep & Address & Original & Updated & Forwarded value\\
+\midrule
+0 & 0 & \code{10} & \code{00} & 0\\
+1 & 0 & \code{01} & \code{11} & 1\\
+2 & 1 & \code{10} & \code{11} & 1\\
+3 & 1 & \code{00} & \code{01} & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Sweep 1 leaves both bits at 1. Which one directed sweep 2? In a copy, flip cell 0 of the updated pair. The next write moves to the other cell, yielding \code{00}. Flipping cell 1 alone still gives \code{11}.
+
+\sectiontitle{How to recover the whole history}
+A ray follows a cell at a fixed distance behind the moving right edge. At tick $t$, ray $j$ is site $t-j$. Record $i$ begins at ray $B(i)=9+50i$, with data at offsets 7 and 29. Sweep $n$ begins at
+\[
+             s(n)=2^{B(n+3)}-2(n+1).
+\]
+On sweep $n$, read record $i$ at tick $s(n)+2(n-i)$ for $0\le i\le n$. You get the updated pair. One tick later the same rays show the original pair. Thus sweep 3 gives all four updates in reverse order, two ticks apart. The timing rule holds for every sweep on the same run.
+
+\sectiontitle{Why the long times matter}
+The first sweep alone begins at tick $2^{159}-2$. Short replays let us test individual operations. For a whole sweep we rely on the proof, which tracks both the clock and the data throughout the interval.
+
+\aside{\textbf{What remains?} The old results keep returning. A general memory would also let the program choose which result to use or replace.}
+
+\evidence{\notes{FORWARD_STORAGE}{Worked example}\quad\source{ForwardStorageSweep}{Linked storage}\quad
+\source{ForwardStorageClock}{Physical times}\quad\source{ForwardStorageEndless}{Effect of a change}}
+
+\study{steer}{A DATA-DEPENDENT RETURN}{The word tells its reader when to turn}
+A reader checks a word, rewrites it and moves one site right. When the low bits match one of three patterns, the reader sends a marker left to a fixed pair of sites. The computation itself determines when to turn.
+
+\sectiontitle{One instruction every 11 ticks}
+Start the head at site 19 with a repeating block of 137 cells to the left. The 30 head bits encode the hexadecimal number \code{2A9C7F2A}, least significant bit first. Put $w$ at site 49 followed by zeros. On each pass test
+\[
+ w\bmod32=19,\qquad w\bmod64=37,\qquad
+ \text{or}\quad w\bmod128=69.
+\]
+Each pass rewrites the word as $G^{11}(2^{10}w+681)$, where
+\[
+ G(x)= x\ \mathrm{XOR}\ \big(\lfloor x/2\rfloor\ \mathrm{OR}\ \lfloor x/4\rfloor\big).
+\]
+Here $G^{11}$ means eleven applications of $G$. For a nonzero word, the highest 1 moves ten places up. Given the step count, an outside reader can invert the rewrites to recover the earlier words.
+
+\trial{Miss}The head and its left background reappear one site to the right. The rewritten word becomes the next operand. Every input congruent to 2 modulo 4 keeps advancing forever.
+\trial{Match}The head launches a marker. Its return is now independent of the word. After a short transition it travels 19 sites west every 65 ticks.
+
+\sectiontitle{A choice determined 113 bits away}
+Compare $w=116152$ with $w+2^{113}$. The rows differ only at site 162. Both advance 18 times. At tick 209 site 64 records opposite decisions. For the first input Lean proves a report by tick 481, and an independent replay finds the first at tick 418. For the second, Lean proves silence forever.
+
+\sectiontitle{The stationary comparison}
+Report either mismatch between sites $-137$ and 0. They agree before a turn. If they agreed forever, induction would keep the entire left half through 0 on its periodic background. The returning marker breaks that agreement. Here a return ends the computation. How to start another instruction with it remains open.
+
+\evidence{\notes{QUICK_LIBRARY_STEER_WORD}{Encoding and replay}\quad
+\source{QuickLibrarySteerEncode}{Encoding}\quad
+\source{QuickLibrarySteerRead}{Decision and arrival}}
+
+\study{writeback}{A RESET WITH NEW DATA}{A written bit decides the next return}
+The \readat{steer}{moving reader} advances one site in eleven ticks. Put a 62-cell word $K$ between its 30-cell head and the data $x$. After two steps all 92 cells can reappear two sites farther right, beside new data. Call this a reset. A bit written during one reset can decide the next.
+
+\sectiontitle{Which words come back?}
+Pack the cells with the least significant bit first. To compute $G(w)$, OR the one- and two-bit right shifts of $w$, then XOR the result with $w$. The exponent counts iterations. One step applies $F$ to $w$.
+\[
+ K=\texttt{0x3810bfc4e70fdffc},\qquad w=K+2^{62}x,\qquad
+ F(w)=G^{11}(681+2^{10}w).
+\]
+Read bits 54 through 61 of $F(w)$ as a byte. Of seven possible bytes, only hexadecimal \code{05} and \code{35} restore the head and $K$ on the second step. At tick 22 the new word is
+\[
+ F(F(w))=K+2^{62}Y(x),\qquad
+ Y(x)=G^{22}\big(\lfloor K/2^{42}\rfloor+2^{20}x\big).
+\]
+The same formula holds at every reset. Each adds 20 cells to a nonempty word. An outside reader can invert the updates to recover earlier words. For $x=\texttt{0x4af0}$ the first 23 resets succeed and the next fails.
+
+\sectiontitle{Follow one bit into the next decision}
+Take $x=\texttt{0x715a24}+A+2B$. The first reset always succeeds.
+The NAND output at site 109 helps write $A\land\neg B$ at site 113.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x/\t/\value/\site in {0/0/{$A,B$}/{Sites 111, 112},38/11/{NAND}/{Site 109},76/22/{$A\land\neg B$}/{Site 113},114/44/{Reset?}/{Entire frame}}{
+  \fill[paper,rounded corners=2pt] (\x,0) rectangle ++(30,18);
+  \node[text=graytext,font=\scriptsize] at (\x+15,14) {Tick \t};
+  \node[text=navy,font=\small\bfseries] at (\x+15,9.1) {\value};
+  \node[text=teal,font=\scriptsize] at (\x+15,4) {\site};
+}
+\foreach \x in {31,69,107}{\draw[teal,thick,->] (\x,9)--++(6,0);}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+$AB$ & NAND, tick 11 & Write, tick 22 & Reset, tick 44 & First report\\
+\midrule
+00 & 1 & 0 & Yes & Never\\
+01 & 1 & 0 & Yes & Never\\
+10 & 1 & 1 & No & 351\\
+11 & 0 & 0 & Yes & Never\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In a copy, flip just the bit written at tick 22. Every decision at tick 44 reverses. For input 10, flipping only the NAND result has the same effect. The last column gives the first disagreement between sites $-137$ and 0 on the original run. A failed reset alone gives no general test.
+
+\evidence{\growlab{writeback\&t=22}{Inspect the write}\quad
+\notes{MOTOR_LOOP}{Word rule}\quad\source{MotorLoopCausal}{Autonomous run}\quad
+\source{MotorLoopFirst}{First report}\quad\source{MotorLoopAlarm}{Silence}}
+
+\study{triple}{KEEPING THE OPERANDS}{Three returns and a zero test}
+Can we use the result and still recover the inputs? Give the same reader three independent bits $A,B,C$ at sites 111, 112 and 139. Choose any natural number $u$ for the higher bits. Start with
+\[
+  x=\texttt{0x4ba2da2a24}+A+2B+2^{28}C+2^{84}u .
+\]
+For all eight input triples the controller resets at ticks 22, 44 and 66 without any intervention.
+
+\sectiontitle{Read the second target}
+At tick 22, site 113 holds $W=A\land\neg B$. Sites 115 and 135 hold $A$ and $C$. Now look at site 126 on the second return to see how $W$ changes $C$.
+\begin{center}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Tick 44 & Site 116 & Site 126 & Site 127 & Site 128\\
+\midrule
+Raw value & $A$ & $C\oplus W$ & $\neg(B\lor C)$ & $\neg B$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Recover $A$ from site 116 and $B$ by inverting site 128. Recompute $W$ and XOR it with site 126 to recover $C$. Flipping only site 113 at tick 22 reverses site 126 for all inputs while preserving the second reset.
+
+\sectiontitle{One more tick}
+The last two entries have OR equal to $\neg B$. Rule 30 XORs that value with site 126 to write site 127 at tick 45.
+\[
+ (C\oplus W)\oplus\neg B
+   = C\oplus [A=0\ \text{and}\ B=0].
+\]
+The bracket is 1 exactly when both controls are zero. Only then does $C$ flip.
+
+\aside{\textbf{Does this result matter later?} Start with $ABC=011$. In a copy, flip only site 127 after tick 45. Both controllers return at tick 66. At tick 88 only the copy returns. The effect survives a full reset. This layout supplies one triple. A general design must keep supplying new operands.}
+
+\evidence{\notes{MOTOR_TRIPLE}{Reproduce all eight inputs}\quad
+\source{MotorTripleTable}{Prefix bounds}\quad
+\source{MotorTriple}{Physical gates}\quad
+\source{MotorTripleEdit}{Delayed use}}
+
+\study{wall}{A GROWING BANK}{Keep writing all the old records}
+Start with a single 1 on a blank line. From tick 6 onward one controller visits its two records every eight ticks. Watch the same run at much longer intervals. Each sweep reveals one more controller while the earlier ones continue to write and use their results.
+
+\sectiontitle{The first four writes}
+Measure distance from the moving right edge. At tick $t$, records $Y,Z$ are at $t-7,t-8$ and $U,V$ at $t-9,t-10$. A control bit called the hand alternates between 0 and 1. It selects $Y$ or $Z$, respectively, to flip by the next visit.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rcccc@{}}
+\toprule
+Tick & Hand & $YZ$ & $YZ$ after 8 ticks & $U$ after 12 ticks\\
+\midrule
+6 & 0 & 01 & 11 & 1\\
+14 & 1 & 11 & 10 & 0\\
+22 & 0 & 10 & 00 & 1\\
+30 & 1 & 00 & 01 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+To check the last column, flip just the bit written four ticks earlier in a copy. Every value of $U$ reverses. Starting with hand zero, the new $Y$ selects which of $U,V$ changes over two visits. Another mode exchanges the targets and tests the first pair for equality.
+
+\sectiontitle{Where do the new controllers come from?}
+For any nonempty finite pattern of 1s, the farthest 1 moves two places per tick away from the right edge. Every fixed prefix measured from that edge eventually returns. Include at least 199 trailing zeros and wait for the prefix to return. A new 1 now lies beyond the gap. The first equal pair of neighbors past it starts a controller in one of eight phases.
+
+The proof chooses each sweep so every old controller sees the nine cells left by its previous operation. Eight consecutive rows suffice to read all the controllers. The wait between sweeps grows rapidly.
+
+\aside{\textbf{What is still local?} Each hand alternates. A write can direct a second write within the same controller. We still need a way for one controller to direct another.}
+
+\evidence{\notes{FORWARD_WALL}{Schedule and replays}\quad
+\source{ForwardWallRoot}{First controller}\quad
+\source{ForwardWallGrowth}{Growth}\quad\source{ForwardWallRelay}{Two writes}}
+
+\study{transducer}{REPEATED SCANS}{A tape hidden in the diagonals}
+Read a pair of neighboring cells. For the next pair, move one site left and one tick forward. Treat each pair $(a,b)$ as a base-four digit $2a+b$. Along these diagonals Rule 30 scans a tape of digits. Each scan writes the input for the next one.
+
+\sectiontitle{Three effective carry states}
+Begin each scan $T$ with carry $q=0$. For input digit $x$, look up the output in row $q$, then use that output as the next carry. Carries 2 and 3 share a row.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lccccr@{}}
+\toprule
+Carry & $x=0$ & 1 & 2 & 3 & Rule modulo 4\\
+\midrule
+0 & 0 & 3 & 2 & 1 & $-x$\\
+1 & 1 & 2 & 3 & 0 & $x+1$\\
+2 or 3 & 3 & 2 & 1 & 0 & $3-x$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For example, \code{1023} produces \code{3310}. To invert a scan, use the preceding output to choose the row, then find the current output in that row. Each row is a permutation, so the input digit is unique. Later digits cannot affect an earlier prefix.
+
+\sectiontitle{Where is this tape in Rule 30?}
+Start with $L$ digits. Continue the stream $u$ with \code{0022} repeating, keeping the phase it would have if counted from index zero. The encoding needs $28L$ sites between a period-28 left tail and a blank right tail. Digit $i$ of $T^n(u)$ occupies sites $n-i-1,n-i$ at tick $n+i$. Thus successive scans overlap in time.
+
+The origin gives one bit on \emph{every} tick. At tick $2n$ it holds the low bit of digit $n$ of $T^n(u)$. At tick $2n+1$ it holds the high bit of digit $n$ of $T^{n+1}(u)$. The same correspondence lets us test fixed patterns at nonnegative sites.
+
+\sectiontitle{How much history crosses a cut?}
+Cut the tape at a digit boundary and list the carry classes that cross it. Any two different lists of length at most $n$ act differently on some suffix of $n+1$ test digits. The test suffix can depend on the lists. Which histories one run can generate and use remains open.
+
+\aside{\textbf{Another route to growth.} Two adjacent moving columns can serve as a clock. A nonlinear gate on two bits sets its initial state. A return with odd parity doubles the proven period. Suitable initial changes force the periods to grow without bound.}
+
+\evidence{\source{Diagonal}{Spacetime}\quad\source{Diagonal}{Detector}\quad
+\source{Sections}{Distinct sections}\quad\notes{ARITHMETIC}{Growing clock}}
+
+\study{stock}{GROWING WORDS}{Rewrite the entire word and grow}
+Change the periodic background of the \readat{transducer}{diagonal scan}. Each pass now rewrites an arbitrary word over \code{0}, \code{1}, \code{2}, \code{3} and adds four digits. After seven passes the entire row matches the encoding of the new word, shifted seven sites right.
+
+\sectiontitle{Seven passes from \code{1023}}
+Green marks the input. Append a 3, then enough zeros that a final 1 brings the length to a multiple of seven. The 3 tells us where the input ended, even if it ended in zeros. Purple marks the four digits added on each pass.
+
+\begin{center}\input{figures/growing.tex}\end{center}
+
+\sectiontitle{Where the four new digits come from}
+Before loading, read leftward from the origin. The cells repeat \code{00011001011110}. All sites to the right are blank. Along a diagonal the untouched background gives a stream $u$ repeating \code{0211322}. Here is what a scan with incoming carry $q$ writes over that stream.
+\[
+ T_q(u)=
+ \begin{cases}
+ \mathtt{0222}\,u & q=0,\\
+ \mathtt{1322}\,u & q=1,\\
+ \mathtt{3122}\,u & q=2\ \text{or}\ 3 .
+ \end{cases}
+\]
+The first eleven outputs give four new digits and one period of $u$. After four and eleven digits the carries agree, and the input positions differ by one period. The pattern therefore continues forever. The padded word always selects the last case.
+
+\aside{\textbf{Why can the scan repeat?} The output becomes the next input, and the stream $u$ is ready to supply four more digits. To go backward, remove the last four digits and invert the scan. Repeat to recover the original word.}
+
+\evidence{\growlab{grow\&t=41}{Run seven scans}\quad\notes{GROWING_WORD}{Encoder}\quad\source{GrowingWord}{Fresh cells}\quad
+\source{GrowingRead}{Recoding}\quad\source{GrowingRead}{Faithfulness}}
+
+\study{edge}{THE GROWING EDGE}{Can a gate choose new material?}
+Shift the phase of the periodic background and load a 22-cell patch. Set independent bits $A,B$ at sites $-4,-5$. Any of the sixteen two-input truth tables can select the next block of four digits. A 1 chooses \code{1322} and a 0 chooses \code{3122}.
+
+\sectiontitle{NAND with both inputs high}
+Gate code \code{7} means NAND, so input \code{11} gives 0. Each line labels a pair of cells by its leftmost site. Read the high bits two reports at a time. The first gives the complement of the answer and the second gives the answer itself.
+
+\begin{center}\input{figures/edge.tex}\end{center}
+
+The answer appears at tick $12+5n$ and site $-11-3n$. It selects the next block regardless of the incoming carry. Flip this bit at site $-14$ after tick 17 in a copy. The answer at tick 22 becomes 1 and stays 1 thereafter. The test works at any report for all 64 gate and input combinations.
+
+\sectiontitle{Is the whole growing word just cycling?}
+In the preceding padded construction each digit $i$ cycles with period dividing $4^{i+1}$. Can one period eventually cover the whole word? For any proposed period $p>0$ and starting pass $N$, some pass $t\ge N$ has an existing digit $i\ge N$ whose value differs at $t$ and $t+p$.
+
+Compare each digit with the one seven places later. For starting length $m$, the last mismatch after pass $n+1$ lies at $m+4n+1$. Although the diagonal readings span many ticks, a single row also suffices. At tick $n$ take the $2(m+4n)$ cells ending at site $n$ to decode the current word.
+
+\aside{\textbf{What still needs a program?} The interior keeps changing while the gate at the edge repeats its answer. The next step is to let the interior choose successive operations on new material and feed their results into later passes.}
+
+\evidence{\growlab{edge\&flip=1\&t=22}{Flip one answer}\quad\source{DiagonalGates}{Outputs}\quad
+\source{DiagonalFeedback}{Causality}\quad\source{GrowingRead}{Growth}\quad\source{GrowingWord}{Boundary}}
+
+\study{boundary}{MOVING PROGRAMS}{Read the last nonperiodic digit}
+In another diagonal layout, four commands of 228 digits each implement the four possible functions of one bit. Each contains two answers, one for input 0 and one for input 1. The selected answer determines where the next visible boundary lies.
+
+\sectiontitle{One bit of control}
+Let $X$ be the register bit. Number the bits of a command digit $c$ from zero, low bit first. Bit $X$ of $c$ is the answer $Y$. Thus $c=0,1,2,3$ respectively clear, invert, preserve and set the register. A sequence of these commands can also implement binary gates by fixing one operand in each command.
+
+The marker follows a prefix whose last digit passes two tests. After one scan it is 0. After two its high bit is 1. The initial prefix \code{23} passes both. After 84 scans the prefix has grown by 228 digits and passes both again, so the next command can use $Y$.
+
+\sectiontitle{Find the register without knowing the cut}
+After the first command, compare the digits with the repeating command pattern. Let $j$ be the last mismatch. Its low bit gives $X$. If $X=0$, read the low bit 125 digits ahead. If $X=1$, read the high bit 74 digits ahead. That bit gives $Y$, and the boundary moves to
+\[
+ j'=j+228+4X-4Y.
+\]
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+Step & Scan & Cut & $j$ & $X$ & $Y$ & Advance\\
+\midrule
+\rawinput{figures/boundary-table.tex}
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{graytext}This example repeats an inverter. At step $k$ the marker occupies site $-2-144k$ at tick $2+312k$. Flipping it once in a copy displaces every later boundary by four digits.\par}
+
+\sectiontitle{What is left behind?}
+Undo 84 scans on the processed prefix and remove 228 digits. This recovers the previous prefix, the old register and both command alternatives. A separate one-step test puts arbitrary data in the next digit and applies a Toffoli update to its low bit. To run indefinitely we need the marked suffix. Later commands still cannot call up the recovered history.
+
+\evidence{\growlab{boundary\&t=314}{Track the boundary}\quad\notes{PACKET_DIAGONAL}{Fields and target}\quad
+\source{PacketMotion}{Motion}\quad\source{PacketEdit}{Persistence}\quad\source{PacketArchive}{Record}}
+
+\study{fresh}{FIRST WRITES}{An expansion changes future choices}
+Compare a repeating row of period 19 with a copy cleared from site 0 rightward. In diagonal coordinates, find the shortest prefix of the copy after which all digits agree with the reference. Its length measures the extent of the change.
+
+\sectiontitle{How much space has really changed?}
+The first four shortest prefixes are \code{2}, \code{231333113}, \code{2030103202311} and \code{23003302310321}. The length can shrink between passes, yet eventually it stays above any fixed bound $K$.
+
+The reference phase and first $K$ digits repeat after $3705\cdot 4^K$ passes. If two prefixes of length at most $K$ occurred at the same residue, their whole diagonals would agree. Such a repeat is impossible. At any finite time distant cells are still untouched, but the moving clock eventually changes each one relative to the reference. Thus at most $3705\cdot 4^K$ passes have length at most $K$.
+
+\sectiontitle{At tick 9 a new bit enters the register}
+At tick 8 both rows show \code{10} at sites $-9,-8$. The next two sites show \code{01} on the cleared row and \code{11} on the reference. At tick 9 sites $-8,-7$ show \code{11} and \code{01}, respectively. This is the first difference at site $-8$. Follow that bit into the moving register $X$.
+
+\begin{center}\input{figures/fresh-strip.tex}\end{center}
+{\small\color{graytext}Each row shows the four physical cells in increasing site order. The right column reads them from right to left as $A,X,Y,T$. Green marks $X$. Compare the final two bits before and after each write.\par}
+
+At entry ticks $168+256k$ the stored triple updates to $(\neg A,X,Y\oplus A\oplus X)$. After 113 ticks $X$ selects a target. By 139 ticks only that target has flipped. In a copy, restore site $-8$ to its reference value at tick 9. This switches \emph{every} later choice between $T$ and $Y$.
+
+\aside{\textbf{From growth to control.} Infinitely often a carry crosses the old boundary into untouched cells. A bit changed there can steer repeated writes. We still need a way for a program to use stored results to choose future carries.}
+
+\evidence{\growlab{fresh\&t=281}{Follow the selector}\quad\growlab{fresh\&flip=1\&t=281}{Compare}\quad
+\notes{FRESH_STORAGE}{Proof outline}\quad\source{FreshGrowth}{Growth}\quad\source{FreshNetwork}{Chosen path}\quad\source{FreshDemo}{Routes}}

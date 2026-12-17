@@ -1,0 +1,134 @@
+\beginchapter{ch-limits}{How local can the answer be?}
+\input{universality/openings/limits.tex}
+
+\beginlist
+\liststudy{proofsignals}{Why a short halt word fails}
+\liststudy{proofbounded}{Why the tested span must grow}
+\liststudy{proofalternatives}{Other ways to recognize a halt}
+\liststudy{proofnext}{Five rules and direct transfers}
+\liststudy{finish}{What remains to be discovered?}
+\finishlist
+
+\study{proofsignals}{OBSERVATION LIMITS \quad / \quad RULE 110}{Why a short halt word fails}
+On Cook's compiled Rule 110 inputs, which can have periodic backgrounds, a particular 14-cell word signals halting. So does a particular 15-tick trace at one cell. Either signal suffices wherever and whenever it occurs. Why do these tests fail here?
+
+\sectiontitle{Every finite collision repeats across inputs}
+For a fixed table, every \readat{proofstep}{unpadded seed} is a phase $G^aH$ of one orbit. Take a nonempty finite set of observations $(t,i)$ on this seed. Let $j$ be the smallest observed value of $i-t$. The \readat{proofsound}{XOR argument} gives the suffix from $j$ eastward a common period $p$ from time zero.
+
+For any other seed $G^bH$ of this table, choose arbitrarily large $n$ with $b+n\equiv a\pmod p$. Shifting every observation by $n$ ticks and $n$ sites east preserves its value.
+\[
+  (F^{t+n}G^bH)_{i+n}=(G^{b+t+n}H)_{i-t}
+                    =(G^{a+t}H)_{i-t}=(F^tG^aH)_i.
+\]
+For our universal table, any finite scene on a halting input thus recurs on a divergent one, with relative positions and absences intact. This excludes tests that accept on any occurrence of the scene, independently of time and place.
+
+\sectiontitle{All 49,152 short words recur on the padded seeds}
+The \readat{proofschedule}{added 1} lies at least $30P8^N\ge122{,}880$ sites west of the rest of the seed. At tick $t$ the cell at offset $i$ from that 1 agrees with the isolated seed whenever $i+t<122{,}880$. Evolve that seed for 753 ticks. At each start tick $t$ from zero to the bound below, try offsets $t-800$ through $t+223$.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Direction & Length & Start by tick & Distinct words\\
+\midrule
+Across a row & 14 & 491 & 16,384\\
+Down a column & 15 & 739 & 32,768\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Lean verifies witnesses for all these words. On each seed one common shift in space and time repeats them arbitrarily late. A freely located halt word would need at least 15 cells across or 16 ticks down. These lengths are only lower bounds. A detector tied to one site faces a different question.
+
+\evidence{\href{https://arxiv.org/pdf/0906.3248\#page=1}{Cook's compiler}\quad\source{TrackPairReadSnapshotOrbit}{Scenes}\quad\source{TrackSnapshotCookAll}{All words}\quad\source{TrackSnapshotCookAllCM}{Lower bound}\quad\notes{TRACK_SNAPSHOT_COOK}{Replay}}
+
+\study{proofbounded}{OBSERVATION LIMITS \quad / \quad LOWER BOUNDS}{Why the tested span must grow}
+Can a stateless reader recognize universal halting from the width and the rightmost 100 cells? No fixed span from the right edge suffices, even with unrestricted computation on the width.
+
+\sectiontitle{A finite table for any bounded window}
+Fix $B\ge1$. Take the rightmost $B$ bits of a nonempty finite seed, padding with zeros as needed. Under $G$ this window evolves autonomously. Its rightmost bit is constant, so $T=2^{B-1}$ is a common period. Group seeds by their initial window and initial width modulo $2T$.
+
+Two seeds in a class have equal windows whenever their widths agree. Each tick adds two to the width, so a starting difference of $2T$ corresponds to one period. The wider seed starts later in the same sequence. If a stateless test accepts it, the narrower one reaches the same hit.
+
+Within each class the starting widths that ever pass form an initial segment. Arbitrarily late acceptance is constant within the class. For each fixed test, finitely many cutoffs, possibly infinite, decide both questions. There is no uniform procedure given here for finding them.
+
+\sectiontitle{Two actual compiled inputs}
+Start at label zero with counters $(X,Y)$ and use the decrement convention of the \readat{counters}{source machine}.
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+Label & Operation & Next instruction\\
+\midrule
+0 & Decrement $X$ & On success jump to 4, otherwise go to 1.\\
+1 & Increment $X$ & Go to 2.\\
+2 & Decrement $X$ & On success jump to 0, otherwise halt.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+With $X=1$ the first jump reaches missing label 4 and halts. With $X=0$ the next two instructions restore zero and return to the start. For each $Y$ there is a delay $d>0$ such that for every $t$ the halting row at $t$ and the looping row at $t+d$ have equal widths and agree on at least $3\cdot2^Y+1$ cells from the right.
+
+A stateless test silent on the loop can accept only at depth $r=3\cdot2^Y+2$ or beyond, counting from one. With a fixed skip $c$ and the \readat{goal}{stated budget}, $r\le c+\lfloor\log_2\log_2 W\rfloor$, so $W\ge 2^{2^{\max(0,r-c)}}$. Sparse probes can span a long interval with few samples.
+
+\evidence{\source{TrackSnapshotLimitTable}{Finite table}\quad\source{TrackSnapshotLimitCM}{Compiled pair}\quad\source{TrackSnapshotLimitCost}{Earliest hit}\quad\source{TwoCM}{Source behavior}}
+
+\study{proofalternatives}{OBSERVATION LIMITS \quad / \quad OBSERVERS}{Other ways to recognize a halt}
+Each reader below works across all programs and inputs of its compiler. Compare what it receives with the work it performs.
+
+\sectiontitle{One row and an absolute coordinate}
+On the unpadded seed the absolute position $R+t$ of the rightmost 1 supplies $t$. Set $y=t$ in the \readat{proofschedule}{schedule} and omit $16\cdot8^N$ from the comparison. This gives a halt test on the same orbit as the queue trace. The \readat{goal}{formal comparison} also allows extra test dates.
+
+With the tick supplied, a reader can probe two cells per bit of the candidate input and two more for its end. The gaps may grow. A clock can also prescribe a path for sampling one bit per tick. A nine-state listener on that path can start at any tick.
+
+\sectiontitle{How much history must a listener keep?}
+Put $\ell(t)=\lfloor\log_2 t\rfloor$ for $t>0$ and $\ell(0)=0$. For each fixed $k\ge1$, a schedule makes the last $\ell^{\circ k}(t)$ samples sufficient, applying $\ell$ exactly $k$ times. A finite-state reader starts afresh on each window. Only the schedule needs the tick to choose the path and window length.
+
+Another reader can join at an unknown time on a path that stays put or moves one site east per tick. Two timing words align the readings. An extra compilation encodes input information in the spatial placement. The decoder uses unbounded working space.
+
+\sectiontitle{Two adjacent sites and additional hardware}
+A stationary controller reads sites 0 and 1. An initial survey supplies the start and end of the first capture. Two auxiliary lines then schedule later captures with finite control. This works on both universal eight-rule encodings. The survey and both unbounded storage lines are external to Rule 30.
+
+\aside{Sampling fewer cells per tick can require more memory or more computation. An observation model must account for all three costs.}
+
+\evidence{\source{TrackPairReadSnapshotEdge}{Right edge}\quad\source{TrackPairReadSnapshotSparse}{Sparse}\quad\source{TrackPairReadNineBeatResult}{Nine states}\quad\source{TrackFlagSliceResult}{History}\\
+\source{PentaTollEastStrikeGridFifoCadenceDropDecode}{Unknown start}\quad\source{TrackLyricWestProbeTapsPipeCM}{Auxiliary lines}}
+
+\study{proofnext}{OBSERVATION LIMITS \quad / \quad OTHER MACHINES}{Five rules and direct transfers}
+Two approaches seek a local report on the Rule 30 row itself. Each has a physical signal on selected runs, with a different obstacle to extending it.
+
+\sectiontitle{Five rules and a delayed choice}
+The cyclic table $(\mathtt{10000},\mathtt{00100},\mathtt{01000},\mathtt{0},\mathtt{00110})$ supports finite NAND circuits. Two generated bits in its growing queue can also form a counter. Each ordinary sweep increments the pair modulo four.
+
+After a chosen positive number of rounds, the regenerated high-order bit selects exhaustion or a continuation proved to survive. At that command, hold the phase and the remaining queue fixed. Changing only the head reverses whether the source queue empties.
+
+On unedited runs a moving reader tracks the queue. A separate circuit evaluates the same Boolean table and makes sites 0 and 1 display \code{01} exactly on acceptance. These guarded inputs have a computable alarm deadline. A universal compiler for the five-rule table remains open.
+
+\sectiontitle{A positive transfer on the physical row}
+For the program $[\mathrm{inc}\,Y,\mathrm{dec}\,X\to0]$, store the complemented binary digits of $X$ in $X+Y+1$ positions. The width recovers $Y$ given $X$. A NAND result returns to site 5 after 69,536 ticks. Turns start 69,537 ticks apart.
+
+With site 30 initially high, site 4 supplies four digit and flag pairs in order.
+\[
+             \mathtt{01}\quad\mathtt{10}\quad\mathtt{11}\quad\mathtt{10}.
+\]
+The pairs give $(1,0)\longrightarrow(0,1)\longrightarrow(0,2)$. The first scheduled high at site 3 reports a halt at tick 486,763. Change just the initial bit at site 30. The first seven readings agree, but the eighth breaks queue order and the report disappears at that tick.
+
+\aside{\textbf{Evidence and limit.} Lean proves the transfer conditional on the readings. Independent simulation supplies them. On the high input, site 4 disagrees with the pending queue at tick 556,296, after the halt. Arbitrary live returns still need an invariant.}
+
+\evidence{\source{BobbinHingeResult}{Delayed choice}\quad\href{\site\#simulator?computer=bobbin\&study=feedback}{Five-rule simulation}\quad\notes{PENTA_TOLL_SWIFT_RIPPLE}{Measured returns}\\
+\source{PentaTollSwiftBootSoloRippleCapacity}{Finite transfer}\quad\href{\site\#simulator?computer=universal\&study=transfer}{Two-counter simulation}}
+
+\study{finish}{THE COMMON GOAL}{What remains to be discovered?}
+The six approaches share a question. After the initial row is prepared, which part of the computation is still being supplied from outside? A reader can recognize a local event, reconstruct a sequence of commands or check a proposed history. Those activities need different resources.
+
+\sectiontitle{What the examples teach us}
+The \readat{tags}{cyclic tag compiler} supplies a universal source. The \readat{emptyclock}{missed beat} supplies a physical halt signal for a restricted family. There is no general proof that the universal computation produces such a signal. The \readat{xor-control}{XOR experiment} shows why checking a short interval cannot settle the question when the reader is free to process the row width.
+
+In the other approaches we see three recurring needs. A circuit must keep the data it will need again, supply the next operation from the running computation and ensure that an eventual answer cannot be mistaken for an earlier transient.
+
+\sectiontitle{A proof plan for local simulation}
+\newcommand{\todoitem}[2]{\par\noindent\hangindent=5mm\makebox[5mm][l]{$\square$}\textbf{#1}\enspace #2\par}
+\todoitem{One effective initialization.}{Encode the program and input between fixed periodic tails, without a time bound, witness or execution history.}
+\todoitem{An invariant.}{Decode each configuration. Show that each step preserves unread data, updates the control state and leaves room to continue.}
+\todoitem{Progress on one trajectory.}{Give a computable clock or event rule. Each simulated step must take positive finite time, including any growth and return trip.}
+\todoitem{An exact local alarm.}{Specify a fixed site or a word detectable anywhere. Prove eventual detection on halting inputs and silence at every tick on divergent ones.}
+\todoitem{A verified reduction.}{Connect the Rule 30 construction in Lean to a universal source theorem with exactly the same halting event.}
+
+\aside{\textbf{Where the question stands.} We have built programmable circuits and restricted machines. Whether a single Rule 30 installation can carry out arbitrary computation with such a readout remains open.}
+
+\evidence{\notes{PROOF_PLAN}{Detailed proof plan}\quad\href{\site\#proof}{Live progress}\quad
+\source{Simulation}{Simulation}\quad\source{Plan/Pass}{Construction}}

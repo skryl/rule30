@@ -1,0 +1,30 @@
+\lead{How many bits do you need to remember whether a stream has ever contained \code{101}? The whole stream could be a million bits long. Two bits suffice.}
+
+\sectiontitle{Remember only what might matter next}
+Before the first match we need to know whether the stream ends in \code{1}, ends in \code{10}, or ends in neither. The fourth case is that the pattern has already occurred. Once there, we can ignore every remaining bit.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,
+ state/.style={draw=teal,rounded corners=2mm,fill=paper,minimum width=23mm,minimum height=10mm,font=\small\sffamily}]
+\node[state] (a) at (0,0) {Neither};
+\node[state] (b) at (38,0) {\code{1}};
+\node[state] (c) at (76,0) {\code{10}};
+\node[state,fill=teal,text=white] (d) at (114,0) {Found};
+\path[->,thick,draw=navy,every node/.style={font=\small}]
+ (a) edge node[above]{1} (b)
+ (b) edge node[above]{0} (c)
+ (c) edge node[above]{1} (d)
+ (c.south) edge[bend left=29] node[below]{0} (a.south)
+ (a) edge[loop above] node{0} (a)
+ (b) edge[loop above] node{1} (b)
+ (d) edge[loop above] node{0 or 1} (d);
+\end{tikzpicture}
+\end{center}
+\captext{Start at the left. On \code{1101}, the second 1 takes the loop above the second state. A common mistake is to discard that 1 and miss the match.}
+
+\sectiontitle{State count and freedom to program}
+Four states fit into two bits. Yet fitting the states is only half the problem. We also need the right transitions between them. There are $4^4=256$ ways to choose one destination for each of four states. The small register of Chapter 1 realizes only 28 of these maps, even with arbitrarily many instructions.
+
+This chapter compares three ways to change what a register can do. We can change the encoding to give a digit three values. We can give each of two bits its own update rule. Or we can repeat a program and look for a state that announces its own arrival.
+
+\aside{\textbf{Check the arrows.} Number the four boxes from 0 through 3. Following only the arrows marked 0 gives the four destinations \code{0203}. What table do you get for 1? Compare it with the \readat{dfa}{compiled program}.}

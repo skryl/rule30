@@ -1,0 +1,112 @@
+% All figures are drawn in TeX. No external EPS converter is needed.
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,charter,amsmath,amssymb,microtype,booktabs,array,fancyhdr,ragged2e,tikz,multicol}
+\usepackage[scaled=.92]{helvet}
+\usepackage{hyperref,bookmark}
+\definecolor{navy}{HTML}{112937}
+\definecolor{ink}{HTML}{182D37}
+\definecolor{graytext}{HTML}{435D69}
+\definecolor{teal}{HTML}{006858}
+\definecolor{rust}{HTML}{943F24}
+\definecolor{paper}{HTML}{EDF6F2}
+\definecolor{rule}{HTML}{B3C8C7}
+\definecolor{on}{HTML}{41D3C4}
+\definecolor{off}{HTML}{1C303E}
+\definecolor{pOn}{HTML}{CEAAFF}
+\definecolor{pOff}{HTML}{493566}
+\definecolor{dOn}{HTML}{ADFA73}
+\definecolor{dOff}{HTML}{2A502E}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,bookmarksopenlevel=0,
+  pdftitle={Programming Rule 30},pdfauthor={Aleksey Skryl + Astra 6.3},
+  pdfsubject={Machines, circuits, structures and approaches to computational universality}}
+\newcommand{\repo}{https://github.com/skryl/rule30}
+\newcommand{\rev}{ff161908df62ea8940c33b2d26c46ace8c723efc}
+\newcommand{\site}{https://rule30.computer/}
+\newcommand{\code}[1]{{\ttfamily #1}}
+\newcommand{\source}[2]{\href{\repo/blob/\rev/Rule30/#1.lean}{#2}}
+\newcommand{\notes}[2]{\href{\repo/blob/\rev/#1.md}{#2}}
+\newcommand{\proofpin}{\href{\repo/tree/\rev}{\code{ff16190}}}
+\newcommand{\readat}[2]{\hyperref[sec-#1]{#2~(p.~\pageref*{sec-#1})}}
+\newcommand{\growlab}[2]{\href{\site\#circuits?demo=growth\&mode=#1}{#2}}
+\newcommand{\memlab}[2]{\href{\site\#circuits?demo=storage\&mode=#1}{#2}}
+\newcommand{\runlab}[2]{\href{\site\#circuits?demo=programs\&mode=#1}{#2}}
+\newcommand{\sectiontitle}[1]{\par\vspace{1.4mm}{\sffamily\large\bfseries\color{navy}#1\par}\nobreak}
+\newcommand{\trial}[1]{\par\noindent{\bfseries\color{teal}#1}\enspace\ignorespaces}
+\newcommand{\aside}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent
+  \colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\RaggedRight #1\end{minipage}}\endgroup\par}
+\newcommand{\evidence}[1]{\par\vfill{\color{rule}\hrule height .55pt}\vspace{1.6mm}
+  {\small\sffamily\color{graytext}\textbf{Sources}\enspace #1\par}}
+\newcommand{\kicker}[1]{{\color{teal}\sffamily\bfseries\small #1\par}\nobreak}
+\newcommand{\head}[1]{{\color{navy}\fontsize{21}{24}\selectfont\bfseries #1\par}\nobreak\vspace{1mm}}
+\newcommand{\displaytitle}[1]{{\color{navy}\fontsize{30}{34}\selectfont\bfseries #1\par}\nobreak\vspace{2mm}}
+\newcommand{\partid}{}
+\newcommand{\parttitle}{Programming Rule 30}
+\newcommand{\runninghead}{}
+\newcommand{\footfield}[1]{{\footnotesize\sffamily\color{graytext}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footfield{\textbf{\parttitle}}}
+\fancyhead[R]{\footfield{\runninghead}}
+\fancyfoot[L]{\footfield{\hyperref[sec-contents]{Contents}\quad \hyperref[sec-terms-1]{Term index}\quad \hyperref[sec-sources]{Sources}}}
+\fancyfoot[R]{\footfield{\textbf{\thepage}\ \ / \ \pageref*{sec-references}}}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\arraystretch}{1.22}
+\microtypesetup{expansion=false}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.07}
+\setlength{\columnsep}{8mm}
+\setlength{\multicolsep}{5pt}
+\raggedbottom
+\tikzset{lab/.style={font=\small\ttfamily,text=ink}}
+\makeatletter\let\rawinput\@@input\makeatother
+
+% One stable destination for the printed page, PDF outline and links.
+\newcommand{\pageanchor}[3]{\phantomsection\label{sec-#2}\pdfbookmark[#1]{#3}{bookmark-#2}}
+\newcommand{\frontpage}[2]{\clearpage\pageanchor{1}{#1}{#2}
+  \renewcommand{\runninghead}{#2}\head{#2}}
+\newcommand{\partpage}[3]{\clearpage\renewcommand{\partid}{#1}\renewcommand{\parttitle}{#1.\enspace #3}
+  \renewcommand{\runninghead}{Programming Rule 30}\pageanchor{0}{#2}{#1. #3}
+  \kicker{PART #1}\displaytitle{#3}}
+\newcounter{examplepage}[chapter]
+\newcommand{\beginchapter}[2]{\clearpage\stepcounter{chapter}%
+  \renewcommand{\runninghead}{\thechapter.\enspace #2}%
+  \pageanchor{1}{#1}{\thechapter. #2}
+  \kicker{CHAPTER \thechapter}\displaytitle{#2}}
+\newcommand{\study}[3]{\clearpage\stepcounter{examplepage}%
+  \pageanchor{2}{#1}{\thechapter.\arabic{examplepage} #3}%
+  \kicker{\thechapter.\arabic{examplepage}\quad / \quad #2}\head{#3}}
+\newcommand{\locator}[2]{\par\noindent\hyperref[sec-#1]{#2\nobreak\hfill\textbf{\pageref*{sec-#1}}}\par}
+\newcommand{\partlink}[2]{\vspace{2mm}\par{\large\bfseries\sffamily\locator{#1}{#2}}}
+\newcommand{\booklink}[3]{\par\noindent\hyperref[sec-#2]{\makebox[8mm][r]{#1}\quad #3\hfill\pageref*{sec-#2}}\par}
+\newcommand{\beginlist}{\par\vfill\sectiontitle{In this chapter}\begingroup\small\sffamily
+  \setlength{\parskip}{3pt}\begin{multicols}{2}}
+\newcommand{\liststudy}[2]{\locator{#1}{#2}}
+\newcommand{\finishlist}{\end{multicols}\endgroup}
+\newcommand{\lead}[1]{{\large\color{navy}#1\par}\vspace{1.2mm}}
+\newcommand{\captext}[1]{\par{\small\sffamily\color{graytext}#1\par}}
+\newcommand{\entrylink}[3]{\locator{#1}{#2\enspace{\footnotesize(#3)}}}
+% The diagram shows the first named site at the center. A small arrow
+% identifies the sampled row. TeX rules keep the 208 diagrams vector-based.
+\newcommand{\atlaspage}[4]{\clearpage\pageanchor{2}{#1}{#2 (#3 of #4)}
+  \kicker{FIELD GUIDE\quad / \quad #3 OF #4}\head{#2}}
+\newcommand{\pxcell}[1]{{\color{#1}\rule{1.66mm}{1.66mm}}\kern.14mm}
+\newcommand{\pxA}{\pxcell{navy!13}}
+\newcommand{\pxB}{\pxcell{navy}}
+\newcommand{\pxC}{\pxcell{on!55}}
+\newcommand{\pxD}{\pxcell{teal}}
+\newcommand{\striprow}[2]{\hbox{\makebox[4mm][l]{\ifnum #1=1\relax{\color{rust}\tiny$\blacktriangleright$}\fi}#2}\kern.14mm}
+\newcommand{\termcard}[7]{\par\medskip{\color{rule}\hrule height .5pt}\vspace{2.5mm}
+  \noindent\begin{minipage}[c]{.24\linewidth}
+    \vbox{\offinterlineskip #7}
+    \vspace{1.5mm}
+    {\sffamily\footnotesize\color{graytext}\hspace*{4mm}Site $#5$\par\hspace*{4mm}Tick $#6$\par}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.735\linewidth}\RaggedRight
+    {\sffamily\bfseries\href{\site\#structures?term=#1}{#2}}\enspace #3\par
+    \vspace{1mm}{\small #4\par}
+  \end{minipage}\par\vfill}
+\newcommand{\finishatlas}{{\footnotesize\sffamily\color{graytext}Time runs down. The arrow marks the sample. The center column is the named site.\hfill\hyperref[sec-ch-dictionary]{Diagram key}\par}}
+\newcommand{\indexpage}[3]{\clearpage\pageanchor{2}{#1}{Index from #2 to #3}
+  \kicker{FIELD GUIDE\quad / \quad ALPHABETICAL INDEX}\head{#2 to #3}\setlength{\parskip}{2pt}\sffamily}

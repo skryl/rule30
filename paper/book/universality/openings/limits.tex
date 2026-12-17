@@ -1,0 +1,25 @@
+\lead{A seven-bit word has appeared only after halts in every experiment so far. One more run could disqualify it forever. How can we decide what to try next?}
+
+\sectiontitle{A single counterexample is enough}
+Take the 14-bit spatial halt word from Cook's Rule 110 construction, \code{01101001101000}. In the padded Rule 30 family a distant initial 1 produces that very word at tick 73. The rest of the seed is still too far away to have any influence. It appears whether or not the input program halts.
+
+A search over all words of that length fares no better on these seeds. Every one of the $2^{14}$ possible words occurs in the isolated region. The next study also considers patterns that extend down a column and scenes that can be translated in both time and space.
+
+\sectiontitle{What the counterexample leaves open}
+\begin{center}
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\RaggedRight\arraybackslash}p{68mm}>{\RaggedRight\arraybackslash}p{84mm}@{}}
+\toprule
+Observation ruled out & A question outside its scope\\
+\midrule
+A freely located finite scene on the original queue encoding. & What happens at a prescribed site or on a prescribed path?\\[3pt]
+A freely located 14-cell word on the padded encoding. & Could a longer word work, or a different encoding?\\[3pt]
+The width and a fixed number of rightmost bits, without memory. & Could a detector use a different part of the row or retain information?\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\end{center}
+
+The last question is where several experimental machines begin. A reliable physical alarm on a limited set of inputs can reveal how a signal travels. A wrong answer on one extra input can be just as useful, because it tells us which assumption failed.
+
+The closing checklist brings the different observations back to a single goal. Every step must be accounted for, including the last one.

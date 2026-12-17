@@ -1,0 +1,24 @@
+\lead{Can you tell the difference between a memory that has been restored and one that was never written? Looking only at the last row may give the same answer in both cases.}
+
+\sectiontitle{A reversible edit}
+Write a data word $D=1010$ and let a mask mark every bit we want to flip. Choose $A=1001$ for the first pass and $B=0110$ for the next. The operation is bitwise XOR.
+\begin{center}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Pass & Flip mask & Ordinary run & With an edit\\
+\midrule
+Start & & \code{1010} & \code{1010}\\
+First & \code{1001} & \code{0011} & \code{0011}\\
+Between passes & & \code{0011} & \textcolor{rust}{\code{1011}}\\
+Second & \code{0110} & \code{0101} & \code{1101}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{A diagnostic edit changes the first bit of the stored word. The same second mask now gives a different answer.}
+
+In the ordinary run a third pass with $A\oplus B=1111$ gives back \code{1010}. Every bit flipped by exactly one of the masks flips once more. Every other bit has already returned to its initial state.
+
+\sectiontitle{From one example to a memory test}
+For a device that reuses data, replacing the first result by \emph{any} word $U$ should give $U\oplus B$ at the second read. This is stronger than watching an unaltered example recover its starting pattern. The \readat{sweeps}{three-sweep construction} proves this behavior for every length.
+
+A second question is who chooses the mask. Commands can carry the choices from the seed, or a previous result can decide whether to write. In the final example even the two inputs to the next gate depend on a bit produced by the current one.

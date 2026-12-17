@@ -1,0 +1,251 @@
+\beginchapter{ch-routes}{Six approaches to universality}
+\input{universality/openings/routes.tex}
+
+\beginlist
+\liststudy{comparison}{Which work happens in the cells?}
+\liststudy{limits}{Which shortcuts are ruled out?}
+\liststudy{tags}{Turn one pass into the next}
+\liststudy{livealarms}{How much can a fixed clock tell us?}
+\liststudy{rule110}{Can Rule 30 run Rule 110?}
+\liststudy{counters}{One instruction on two counters}
+\liststudy{return-route}{Can a program reuse a record?}
+\liststudy{growing-route}{Let a growing word choose the next step}
+\liststudy{search-route}{Search for a solution to an equation}
+\finishlist
+
+\input{universality/comparison.tex}
+
+\study{limits}{DESIGN CONSTRAINTS}{Which shortcuts are ruled out?}
+Each limit below depends on the detector, layout or update being tested. To see why the \readat{proofmodel}{external test} escapes these limits, keep track of its two resources, a width calculation and a growing interval.
+
+\sectiontitle{An alarm can be too simple}
+For a finite patch between periodic tails, consider any one of three tests at fixed sites. Look for a single 0, a single 1 or the pair \code{11}. Each has a computable deadline for the first hit. Simulating through that deadline decides whether a hit will ever occur. An exact halting reduction to any of these tests would decide universal halting.
+
+Allowing more starting positions changes the question. Detecting \code{00} within three adjacent cells is decidable, as is detecting \code{01} or \code{10} within four. At a single prescribed pair these cases remain open in general. The \readat{deadline}{period-seven left half} gives a uniform deadline for \code{01}. With an alternating left tail, every fixed window freezes by a computable time.
+
+\sectiontitle{More cells can still leave a finite problem}
+\trial{Watch only the edges}For each seed a finite-state reader confined to the two exterior regions moving outward at full speed has a computable bound on its possible views. Once the edge strips and memory repeat together, every future view repeats. This gives a finite search for a first hit.
+\trial{Keep the NAND queue}At any fixed length $n\geq1$, even an exact implementation of the \readat{07}{queue update} must repeat. After at most $n+2$ steps its period divides $2n+1$. Choosing a larger $n$ at initialization still gives a computable stopping bound for that recurrence.
+\trial{Tile the whole line with gates}Give each bit its own tile of a common width. Allow every concatenation. After a fixed time and translation, require the complete encoding of the new row, where each bit becomes the NAND of itself and its left neighbor. No such encoding exists. Restrictions on adjoining tiles or partial readouts change the question.
+
+\sectiontitle{Two further search limits}
+In the tested low-bit-first model, fixed packets on a right-moving strip of fixed width cannot compute $x\mapsto3x+2$ for every input length. In the cyclic tag layout tested here, a five-cell header with tile widths 1 through 6 and left period at most four cannot support the proposed alarm inside the header.
+
+\aside{\textbf{How to check the claims.} Native searches use packed bits and AVX when available. Replays test individual traces. At revision \proofpin, \code{make check} tests the implementation and builds the Lean 4.19 proofs with an axiom audit. The proofs establish what holds beyond the finite tests.}
+
+\evidence{\notes{BOUNDS}{Four limits}\quad\source{Plan/Pinned}{Alternation}\quad
+\source{Arithmetic}{Odd factors}\quad\source{Plan/Header}{Obstruction}\quad\notes{PROOF_PLAN}{Plan}}
+
+\study{tags}{ROUTE A \quad / \quad CYCLIC TAGS}{Turn one pass into the next}
+A cyclic tag program has a circular table of $p$ strings $A_0,\ldots,A_{p-1}$ and a binary queue. In phase $q$, remove the first bit. If it was 1, append $A_q$. Advance the phase by one modulo $p$ on either bit. The remaining queue stays in order.
+
+\sectiontitle{Which event counts as halting?}
+The \readat{proofmodel}{eight-rule compiler} detects an empty queue. A separate reduction uses a mark. For a universal machine $U$, the repaired Neary--Woods construction fixes a program and index $h$. Only the initial queue varies. Machine $U$ halts exactly if phase $h$ sees a 1 at the head \emph{before} a step. A marked instruction can fire even if its output is empty. An empty queue stays silent.
+
+\sectiontitle{A whole pass has a simple specification}
+Consume exactly the original $m$ bits. The new phase is $(q+m)\bmod p$. In increasing order of $i$, concatenate $A_{(q+i)\bmod p}$ for each old bit $b_i=1$. To align the writes, reserve $D=\max(2,\max_i|A_i|)$ output slots per input slot. Fill unused slots with gaps. A gap emits only gaps and leaves the phase unchanged.
+
+For a small test use $[\mathtt{10},\mathtt{01},\varepsilon]$ and $h=2$. Start in phase 0. A dot denotes a gap.
+\begin{center}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Input & Padded output & Next phase & Fired this pass?\\
+\midrule
+\code{110} & \code{1001..} & 0 & No\\
+\code{001} & \code{......} & 0 & Yes\\
+\code{000} & \code{......} & 0 & No\\
+\code{11} & \code{1001} & 2 & No, fires next pass\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The middle two inputs leave identical queues and phases, yet only one fires. A test of the final queue alone loses the distinction. Lean verifies the pass specification and preservation of eventual firing for every program. The reduction from Turing machines is an external theorem.
+
+\sectiontitle{What still depends on the observer?}
+The \readat{tagqueue}{blank-tail} encoding supports a complete trace. A \readat{proofschedule}{second test} works on one current row and handles universal inputs. A local alarm must also exclude false signals between commands. The \readat{portclock}{period-13 receiver} can wait forever. The \readat{needleclock}{direct sender} recovers from a miss. Combining these capabilities for unrestricted computations remains open.
+
+\evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
+\href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
+\source{Plan/Pass}{Pass}\quad\source{Plan/Pass}{Reachability}\quad\source{Plan/Growth}{Memory}}
+
+\study{livealarms}{ROUTE A \quad / \quad CYCLIC TAGS}{How much can a fixed clock tell us?}
+A moving reader can identify the empty queue. Can a listener at one cell do the same without knowing the queue's length or position? The answer depends on the program and the preparation of the row.
+
+\sectiontitle{The same cell on every input}
+Watch site 2 from tick zero. Two consecutive zeros report a halt. For $(\mathtt{00},\mathtt{01})$ this works on all finite inputs. Number bits from zero. The computation runs forever exactly when the length is even and an odd index holds a one. Such a bit blocks a pulse prepared in the initial row. The clock then repeats \code{01111011111} forever.
+
+A broader construction runs any cyclic tag program beside a similar alarm. It reports exactly if the queue empties and every actual write has length divisible by the number of phases. Skipping an entry on a zero has no effect on this condition. The alarm cannot report falsely. The last example below shows a halt it misses.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Program & Input & Source outcome & Site 2\\
+\midrule
+$(\mathtt{1111},\mathtt{100},\varepsilon)$ & \code{01} & Empty at command 5 & Reports\\
+$(\mathtt{1111},\mathtt{100},\varepsilon)$ & \code{010} & Writes \code{1111} and keeps going & Silent\\
+$(\mathtt{0},\varepsilon)$ & \code{1} & Writes \code{0}, then empties & Silent\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The encoder prepares a delayed pulse alongside the queue. The field width sets its arrival time. No empty signal has to travel back from the moving head. Simply checking the moving cells at every tick can be misleading. In a \notes{COPPER_GUARD_SENTINEL}{guarded encoding} even a complete empty tape can appear between commands on a run that never halts.
+
+\sectiontitle{A write that controls the answer}
+In a different eight-phase program each bit $d$ of a length-$m$ word produces a block $d\mathtt{0000000}$. Reading the generated bits updates a parity bit. An odd number of ones empties the queue. Site $-11$ spells \code{00100} over five consecutive ticks exactly on halting runs. Flipping any single generated $d$ in a diagnostic copy reverses the verdict. At tick $24m+24$ the final instruction reads the generated singleton.
+
+\sectiontitle{A clock that keeps listening}
+A stationary register runs $(\varepsilon,\varepsilon,\mathtt{011})$ on ten tapes, taking 13,263 ticks per step. From \code{011} it reads \code{0}, \code{1}, \code{1}, writes \code{011} and repeats forever. All three continuing inputs give the same repeating trace at site $-749$. On the other seven a high first goes missing 1,343 ticks after the first empty step. A 4,096-tick word detects this loss without a clock. The longest tape holds five bits.
+
+\trial{Next experiment}Let a growing queue send its first genuine empty signal to a receiver that keeps listening. Prove silence between commands as well as during each live command.
+
+\evidence{\notes{COMPASS_QUEUE_FLARE_REEL_FULL}{Every input}\quad
+\notes{FLARE_PARTIAL}{Sound partial alarm}\quad
+\notes{COMPASS_BELL_SEVEN_SOUND_RIVET_OCTAVE}{Change a generated bit}\quad
+\notes{HIDDEN_TILE_HOLLY_SIXTEEN_TAG}{Stationary reread}}
+
+\study{rule110}{ROUTE B \quad / \quad SIMULATION}{Can Rule 30 run Rule 110?}
+Matthew Cook proved that Rule 110 can simulate a universal computation on repeating backgrounds. To transfer this result, a Rule 30 encoding would need to preserve the relevant cells for as long as the simulation runs and convert the source halt event into a recognizable local signal.
+
+\sectiontitle{Four cells that keep updating}
+Join the ends of a four-cell row. Each cell updates from itself and its two neighbors, including across the join. A packet of 16 Rule 30 cells encodes the ring. Every five ticks a complete updated packet appears three sites farther west. One western background serves all 16 starts. The eastern cells are arbitrary.
+
+\begin{center}\input{figures/rule110-ring.tex}\end{center}
+{\small\color{graytext}Time runs down. Each green group shows the last four physical bits of the packet. These encode the ring shown in the last column. The run starts at \code{0001} and settles into a two-cycle. \growlab{ring110\&word=0001\&t=15}{Inspect the cells in the lab}.\par}
+
+\sectiontitle{Why a wider ring is harder}
+At width 20 at least 277 different Rule 110 rings become all ones in a single update. In Rule 30 the rightmost difference between two finite encodings travels one site east per tick. Every pair of distinct histories therefore leaves a difference somewhere.
+
+Suppose the encodings agree outside a common interval. After five ticks all rightmost differences lie in that interval shifted five sites east. Equal successors must agree on a packet of the original length, shifted three sites west. That leaves at most eight sites to distinguish those 277 histories, giving just 256 possible codes. This timing and unique return code fail at width 20 and above.
+
+\aside{\textbf{Width and duration are separate.} A \growlab{fold2\&t=957}{wider scan} computes two generations. The four-cell ring runs indefinitely. A larger design could retain history, vary the timing or exploit the particular inputs in Cook's construction.}
+
+\trial{Next experiment}Supply each cell's two neighbors from previous updates as the active region grows. Prove that a physical alarm tracks the source for an unbounded run from a single initialization.
+
+\evidence{\href{https://arxiv.org/abs/0906.3248}{Cook's construction}\quad
+\notes{DOUBLE_RELAY_REEL_FOUR}{Four-cell ring}\quad
+\notes{SIMULATION110_CAPACITY}{Counting histories}\quad
+\source{Simulation110Ring}{Five steps}}
+
+\study{counters}{ROUTE C \quad / \quad TWO COUNTERS}{One instruction on two counters}
+Two counters are enough for a universal source machine. Can a physical circuit take one instruction, restore its registers and then carry out whichever instruction the result selects?
+
+\sectiontitle{Choose the branch}
+The two-counter model CM2 has an instruction address and two independent natural numbers. A successful decrement takes the jump. A zero test falls through.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Instruction at $p$ & Counter update & Next instruction\\
+\midrule
+Increment $c$ & $c\gets c+1$ & $p+1$\\
+Decrement $c$, target $q$, if $c=0$ & Leave it at zero & $p+1$\\
+Decrement $c$, target $q$, if $c>0$ & $c\gets c-1$ & $q$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+A missing instruction halts. This is the universal source for the \readat{proofmodel}{eight-rule reduction}. The direct hardware approach would instead update both counters through signals returning to physical sites.
+
+\sectiontitle{Read two zero tests from one digit}
+Pack counters $X,Y$ as $N=2^X3^Y$ and write $N$ in base six, low digit first. The low digit tells us whether $N$ is divisible by 2 or 3. An odd digit means $X=0$. A digit other than 0 or 3 means $Y=0$.
+
+Take $(X,Y)=(2,1)$. The number 12 has base-six digits \code{02} in this order. The low zero allows either decrement. Decrementing $Y$ divides by three, giving 4. The new low digit is even and prime to three, so now $X>0$ and $Y=0$.
+
+\sectiontitle{One physical instruction}
+For any finite table with $M$ labels and $n$ input digits, a layout of $1+M+3(n+1)$ slots supplies the next label and updated digits. Read slot $i$ at site $17i+8$ on tick 8. Slot zero reports whether the destination halts. Both exits of the branch use the same read positions. To repeat the instruction we still have to copy the outputs into a new layout externally.
+
+\trial{Already available}A \readat{equity}{recurring comparison} chooses which number to increase and rereads both values. A \readat{walk24}{walk} visits every pair of amounts infinitely often in a prescribed order.
+\trial{Next experiment}Extend the \readat{proofnext}{measured transfer} to arbitrary decrements and zero tests on either counter. Prove that each return preserves the unread digits.
+\evidence{\href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Dudenhefner, CM2, Definition 2 and Theorem 6}\quad\source{TwoCM}{Instruction convention}\\
+\notes{TWO_SIX}{Base-six register}\quad\notes{TWO_SIX_CELL}{Eight-tick experiment}\quad\source{TwoSixCell}{Physical outputs}\quad\notes{PENTA_TOLL_SWIFT_RIPPLE}{Transfer}}
+
+\study{return-route}{ROUTE D \quad / \quad RECURRENT MEMORY}{Can a program reuse a record?}
+A machine with a bank of records needs a way to ask for a particular one. After changing it, the machine has to be ready to ask again. Two constructions separate the choice of record from the ability to repeat a read.
+
+\sectiontitle{A number chooses the address}
+Prepare $n$ instructions and $n+1$ independent records of four bits each. Let $S$ be the signed sum of the instructions. If $S>0$, a fixed pattern never occurs at site $-54$. Otherwise its first occurrence selects record $-S$. Rule 30 takes the NOR of the first two bits of that record, uses the answer to choose one of the last two bits to flip, then reads the changed pair.
+
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrrcc@{}}
+\toprule
+Instruction & $S$ & Record & Four stored bits & Answer\\
+\midrule
+Subtract one & $-1$ & 1 & \code{0111} & 0\\
+Add zero & 0 & 0 & \code{0011} & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Both runs start with the same two records. Read the answer at site $-1561$ exactly 4946 ticks after the pattern begins. The instruction chooses which bit of the lookup table we get.}
+
+\sectiontitle{A reusable return path}
+In the \readat{shuttle}{two-stage return}, the bit at site 1 travels out and returns after a reset. A NOR gate combines it with another operand on a second trip. The answer becomes the new bit at site 1. Stages lasting 811 and 1459 ticks alternate indefinitely. A computed choice determines which of two data sites first affects the answer.
+
+\sectiontitle{What would connect the two?}
+The addressable lookup gives a single read. The repeating device restores a limited set of stations. A general memory needs a loop that reaches an arbitrary record, updates just that record, preserves the others and accepts the next computed address. The \readat{reclaim}{slot allocator} already reuses a released address, but the arithmetic of its scan determines the order.
+
+\evidence{\notes{QUAD_FETCH}{Addressed lookup}\quad\source{Quad/GliderFetchOrbit}{Readout}\quad\notes{QUAD_SHUTTLE}{Repeated transfers}\quad\href{\site\#proof?route=memory}{Recurrent memory experiments}}
+\study{growing-route}{ROUTE E \quad / \quad GROWING WORDS}{Let a growing word choose the next step}
+A row can encode an integer in the finite string of cells just beyond a moving head. The head rewrites that string, advances one place and tests again. A decision to turn back sends a physical message toward a fixed site.
+
+\sectiontitle{A decision made after 23 passes}
+Load the hexadecimal word
+\[
+          \mathtt{47899649282E86F000000001C5B8}
+\]
+starting at site 49, least significant bit first. Make a second initial row with just bit 134 of the word changed. That puts the difference at site $49+134=183$. Use the same head and background. Neither run turns during the first 23 passes.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Observation & Original & Site 183 flipped\\
+\midrule
+Decision at site 69, tick 264 & 1 & 0\\
+First disagreement of sites $-137$ and 0 & 482 & Never\\
+First completed signal at site 0 & 485 & Never\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\captext{The proof gives the opposite decisions, eventual detection and permanent silence. Independent replay locates the first disagreement and the first completed signal on the original input.}
+
+\sectiontitle{A listener that needs no dates}
+At site zero wait for a 1, then a 0 on the next tick and another 0 eleven ticks after the 1. The nine intervening readings can have either value. This \readat{stopcell}{twelve-tick test} detects the turn. The \readat{steer}{rewrite rule} specifies which low digits can trigger it. Higher digits can affect the outcome after repeated rewrites.
+
+\sectiontitle{Growth and programming}
+This machine has both an expanding word and a fixed detector. We would need a way to encode a universal source so that every nonfinal rewrite preserves its unread data and carries out the required branch. We would also have to prove that the turn occurs precisely on a halt. A growing word can still have a \readat{deadline}{finite decision procedure} for its particular stop test.
+
+\evidence{\notes{QUICK_LIBRARY_STEER_WORD}{Rewrite rule}\quad\notes{QUICK_LIBRARY_STEER_SIGNAL}{Two inputs}\quad
+\source{QuickLibrarySteerSignal}{Detector}\quad\source{QuickLibrarySteerSignalRead}{Decision}\quad\href{\site\#proof?route=words}{Growing words}}
+
+\study{search-route}{ROUTE F \quad / \quad ARITHMETIC SEARCH}{Search for a solution to an equation}
+A program can also be represented by an equation. The Davis--Putnam--Robinson--Matiyasevich theorem gives a fixed integer polynomial $P$ for a universal machine $U$ such that
+\[
+  U(x)\text{ halts}\quad\Longleftrightarrow\quad
+  \exists\,\mathbf w\in\mathbb N^r,\quad P(x,\mathbf w)=0 .
+\]
+The number $x$ encodes the instance. The tuple $\mathbf w$ is a witness. We have to find it without knowing ahead of time whether one exists.
+
+\sectiontitle{What one run can check}
+The \readat{12}{polynomial compiler} accepts an expression and a sign word for each variable. A plus contributes 1, a minus contributes $-1$ and a dot contributes zero. The expression and the lengths of the words determine the layout and read time. The signs determine the values. In the \readat{alarm}{repeating alarm} version, observe sites $-6$ through 1.
+
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}llcl@{}}
+\toprule
+Word & Sum & Tick 18,873 & Subsequent reports\\
+\midrule
+\code{+-} & Zero & \code{00101010} & Every 17 ticks\\
+\code{++} & Two & \code{00101011} & Every 17 ticks\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Both examples test a sum. The first seven bits identify the reporting event. The last bit distinguishes zero from a nonzero answer.}
+
+\sectiontitle{What one run would have to generate}
+The compiler uses a seed $E(x,\mathbf w)$ for each proposal. A search for a witness needs a single $E(x)$ that generates the proposals itself. For two coordinates we can list all pairs by increasing sum,
+\[
+ (0,0),\qquad (0,1),(1,0),\qquad (0,2),(1,1),(2,0),\quad\ldots
+\]
+so each pair occurs after finitely many others. For any fixed number of coordinates, each sum still gives a finite group.
+
+A physical implementation must preserve $x$, present each tuple to the verifier and reset after a miss. The \readat{capture}{finite search} reserves space using a known cutoff. Removing that cutoff while keeping a reliable report is the missing step.
+
+\evidence{\href{https://doi.org/10.2307/2273588}{Jones, \emph{Universal Diophantine Equation}}\quad
+\source{Diophantine}{Integer reduction}\quad\source{PolynomialLatch}{Clock reduction}\quad\notes{POLYNOMIALS}{Quantifiers}}

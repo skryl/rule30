@@ -17,7 +17,7 @@ export const currentProofs={
       ["The width supplies the schedule","One extra 1 in the seed sets the width. The two ends expand by one site per tick. No elapsed time or starting width is supplied.",snapshot("Width","Width.clockless",105)],
       ["Why a longer candidate cannot fake a match","The shorter word ends with a zero octal digit where a longer word would carry a 4 or 6. The added marker cannot affect this comparison.",snapshot("Crop","Width.cropped",92)],
       ["No false positives at initialization","Every accepted row certifies an actual halt, including a possible observation at tick zero.",snapshot("Theorem","Width.safe",62)],
-      ["A second compiler for the source queue","Another fixed eight-rule table and input translation also support a width-only reader. Both use a finite patch between blank tails.",snapshot("Reader","Width.twin",71)],
+      ["A second compiler for the source queue","Another fixed eight-rule table and input translation also support an external reader that uses the width and a block of cells. Both use a finite patch between blank tails.",snapshot("Reader","Width.twin",71)],
       ["What the reader checks","The proposed deleted bits must equal the starting queue followed by every word they cause the table to append. Such a finite certificate exists precisely on halting runs.",["TrackPairReadWord","TrackPairRead.stopWord",currentRevision,60]],
     ]],
     ["Which local halt signals are ruled out?",[

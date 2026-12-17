@@ -1,0 +1,26 @@
+\lead{Instead of waiting for a special pulse, listen for an ordinary pulse to disappear. A missing beat is useful only if a running program can never miss it.}
+
+\sectiontitle{An alarm with one bit of memory}
+The live word in the first experiment is \code{01111011111}. Neither the word nor the join between two consecutive copies contains \code{00}. A listener can remember just the preceding cell and report when both it and the current cell are zero.
+
+\begin{center}
+\begin{tikzpicture}[x=7.5mm,y=9mm,inner sep=0pt]
+\foreach \b [count=\i from 0] in {0,1,1,1,1,0,1,1,1,1,1,0,1}{
+ \ifnum\b=0\def\shade{navy!12}\def\inkshade{ink}\else\def\shade{navy}\def\inkshade{white}\fi
+ \node[font=\ttfamily,minimum width=7mm,minimum height=7mm,fill=\shade,text=\inkshade] at (\i,1.3) {\b};
+ \ifnum\i>10\def\shade{rust}\def\inkshade{white}\def\b{0}\fi
+ \node[font=\ttfamily,minimum width=7mm,minimum height=7mm,fill=\shade,text=\inkshade] at (\i,0) {\b};
+}
+\node[anchor=east,font=\small\sffamily] at (-.9,1.3) {Repeating};
+\node[anchor=east,font=\small\sffamily] at (-.9,0) {Missed high};
+\draw[->,teal,thick] (0,-.8) -- (12,-.8) node[right,font=\small\sffamily]{Time};
+\end{tikzpicture}
+\end{center}
+\captext{A timing diagram of the test. Each square represents a successive reading of one site. The final pair shows the effect of removing the next expected 1. The next page shows the physical rows.}
+
+\sectiontitle{Which part of the machine caused the silence?}
+On input \code{10} the moving test for queue exhaustion is high at tick 3784. The first missed high at the station comes at tick 69592, a delay of 65808 ticks. A diagnostic copy changes only the earlier test bit. In that copy the station keeps its rhythm forever.
+
+The result covers a particular set of four inputs. For a more general alarm we need a clock that stays reliable for an arbitrarily long computation and a way to interrupt it whenever the relevant event occurs.
+
+\aside{\textbf{A listener can arrive late.} Missing a single change is a risk for an intermittent observer. The first study also gives a four-site test with a fresh report after any restart on its halting inputs.}

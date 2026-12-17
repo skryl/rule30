@@ -3,7 +3,7 @@ import {Player,stage,controls,icon} from "./player.mjs";
 export const count=n=>n.toLocaleString("en-US");
 export function programPanel(side,physical=false){
   return `<section class="bench run-player" aria-label="Full program playback">
-    <div class="bar"><h2>Rule 30 execution</h2><div class="run-top"><span id="run-status"></span>
+    <div class="bar"><h2>${physical?"Rule 30 execution":"Rule 30 with external reader"}</h2><div class="run-top"><span id="run-status"></span>
       <button class="outline" id="run-play" type="button">${icon("play",14)}Play</button></div></div>
     <div class="workspace">
       ${stage(physical?"Signal":"Read block",physical?"Detector":"Read site",!physical)}

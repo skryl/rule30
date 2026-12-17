@@ -90,14 +90,15 @@ site-check: research-check clock_fast orbit_fast preload_fast hidden_tile_pin
 site-browser: site-check
 	node tests/site/site_browser.cjs
 
-.PHONY: whitepaper demo-gif
-whitepaper:
-	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
-	node paper/traces.mjs "$$work"; \
-	(cd "$$work" && export TEXINPUTS="$(CURDIR)/paper:" && \
-	 xelatex -halt-on-error -interaction=nonstopmode "$(CURDIR)/paper/computer.tex" && \
-	 xelatex -halt-on-error -interaction=nonstopmode "$(CURDIR)/paper/computer.tex"); \
-	cp "$$work/computer.pdf" docs/rule30-computer.pdf
+.PHONY: book book-check whitepaper demo-gif
+book:
+	$(PYTHON) paper/build.py
+
+book-check:
+	$(PYTHON) paper/check_pdf.py
+
+# Retain the established build command for existing checkouts and guides.
+whitepaper: book
 
 demo-gif:
 	ffmpeg -v error -y -i docs/rule30-demo.mp4 -filter_complex \

@@ -1,0 +1,28 @@
+\lead{Take a row of ten bits, \code{0110010000}. The first two supply a command. The other eight encode two zeros. What values do these two bits have one tick later?}
+
+\sectiontitle{One instruction, by hand}
+The register moves one site west per tick. Its next eight cells therefore sit one position to the left of the original eight. Match each new cell to the triple immediately above it.
+
+\begin{center}
+\begin{tikzpicture}[x=11mm,y=9mm,inner sep=0pt]
+\foreach \b [count=\i from 0] in {0,1,1,0,0,1,0,0,0,0}{
+ \ifnum\i<2\def\tone{rust}\else\def\tone{navy}\fi
+ \node[fill=\tone,text=white,font=\ttfamily,minimum size=9.1mm] at (\i,0) {\b};
+}
+\foreach \b [count=\i from 1] in {1,0,1,1,1,1,0,0}{
+ \node[fill=paper,draw=teal,text=ink,font=\ttfamily,minimum size=9.1mm] at (\i,-2) {\b};
+}
+\foreach \i in {2,3,4}{\draw[->,teal,thick] (\i,-.61)--(3,-1.39);}
+\node[anchor=east,font=\small\sffamily] at (-.7,0) {Now};
+\node[anchor=east,font=\small\sffamily] at (-.7,-2) {Next};
+\end{tikzpicture}
+\end{center}
+\captext{The red pair is the command. The three arrows select \code{100}, which gives the third output bit $1\oplus(0\lor0)=1$. No cell outside the ten shown can affect this step.}
+
+Read the register as \code{10A1AA0B}. The three copies of $A$ are now 1 and $B$ remains 0. A single tick has changed the pair from \code{00} to \code{10}. The next page follows this same instruction for eight ticks.
+
+\sectiontitle{What makes the bit pattern useful?}
+We can arrange for a succession of pairs to arrive on the left. A sequence can even pass through states in which the register looks scrambled. What matters at the end is that all four possible inputs return to the same eight-cell format, ready for another instruction.
+
+A program that prints a message needs a second convention. One output bit is sampled at the end of each instruction, even if two instructions take different numbers of ticks. The final register alone cannot hold the message.
+\aside{\textbf{Change just the last bit.} Begin with \code{0110010001}. The first seven triples are unchanged. The last triple is now \code{001}, so the new register ends in 1. This one change gives a second row of the instruction's truth table.}

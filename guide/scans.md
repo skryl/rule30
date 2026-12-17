@@ -1,6 +1,6 @@
-# VI. Scans and transformations
+# Scans and transformations
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 113](https://rule30.computer/rule30-computer.pdf#page=113) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Book, p. 123](https://rule30.computer/rule30-computer.pdf#page=123) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## A scan that changes a queue
 

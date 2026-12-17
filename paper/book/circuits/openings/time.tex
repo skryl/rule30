@@ -1,0 +1,22 @@
+\lead{A register can return to exactly the same value after two different computations. It may still be possible to tell them apart by the time each one took.}
+
+\sectiontitle{Count without changing the digit}
+Start a trit at 1. Three pairs of instructions take it away from 1 and back. The neutral pair takes 432 ticks. The other two are twelve ticks slower or faster. Call twelve ticks a beat and label the pairs by their effects on the delay.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Pair added & Duration & Total ticks & Neutral total & Extra beats\\
+\midrule
+$+$ &444 &444 &432 &1\\
+$+$ &444 &888 &864 &2\\
+$-$ &420 &1,308 &1,296 &1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The final trit still has value 1. It is twelve ticks late. Since the register moves, we can also turn the difference into a distance. The first construction adds padding so all six instructions can be read at tick $6\cdot228=1368$. The extra beat places the start of the trit at site 20 instead of site 0.
+
+\sectiontitle{Reading a delay inside the machine}
+A stopwatch would recover the delay from the arrival tick. A subsequent circuit has no stopwatch unless we supply one. The next experiment uses a returning pattern as a reference and arranges for an arrival to meet it only in the required case.
+
+The same idea leads to zero tests, conditional execution and alarms that remember an earlier event. Look for a second timing claim in each example. Even when two trajectories give the same Boolean result, a difference in their completion times may determine whether the next instruction works.

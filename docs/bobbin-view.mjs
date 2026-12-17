@@ -48,6 +48,7 @@ function layout(alt){
       </form>
     </div>
     <p id="bb-intent"></p>
+    <p class="run-method"><strong>External queue.</strong> Rule 30 repeats the input and rule bits on moving tiles. The reader stores their addresses and decides what to append and when to stop.</p>
     ${programPanel(ruleMonitor)}
     ${liveStrip}
     <details class="run-inspect"><summary>Inspect the Rule 30 reads for this command</summary>${readerPanel("tag")}</details>
@@ -59,8 +60,8 @@ function layout(alt){
       <details><summary>Why eight rules are enough</summary>
         <p>Each input bit becomes one X record. X₀ is 10000000 and X₁ is 01000000. The first sweep writes Y₀ (00100000) or Y₁ (00010000) followed by four zeros Z. At phase 5 a one writes one Y for every bit of P, then Z.</p>
         <p>Each Z shifts the instruction by half a turn. The second sweep keeps alternate groups. Start at phase 0 for even positions and phase 4 for odd positions, counting from zero. An odd length switches the starting phase for the next round. A single record starting at phase 4 drains.</p>
-        <p>A much larger P can encode every instruction of a two-counter program. Compiling one interpreter fixes all eight rules. Its initial queue holds the program and the data. The step-by-step view uses a moving reader. A separate halt test uses only the current row.</p>
-        <div class="bb-links">${proof("DOUBLE_RELAY_BOBBIN_TRACK","Eight-rule proof")}<a class="source" href="#simulator?computer=universal">Try a counter program →</a></div>
+        <p>A much larger P can encode every instruction of a two-counter program. Compiling one interpreter fixes all eight rules. Its initial queue holds the program and the data. The step-by-step view stores the queue externally. A separate test uses the current row and an external computation to verify a proposed history.</p>
+        <div class="bb-links">${proof("DOUBLE_RELAY_BOBBIN_TRACK","Eight-rule compiler")}<a class="source" href="#simulator?computer=universal">Try a counter program →</a></div>
       </details>
     </section>
     <section id="bb-logic" hidden>
@@ -155,7 +156,7 @@ function layout(alt){
     <h2>How far does the program go?</h2>
     ${alt?`<p>A, B, C and D each contain a single high. Each round writes according to the first letter and discards two letters if possible. Try AABD and AAAABD to see one program both shrink and grow.</p>
     <p>Expansion and Collatz use two different tables. Both process n copies of P in 16n commands. Expansion grows forever and never settles into a repeating pattern of even and odd choices. The Collatz preset keeps running at 1.</p>
-    <p>These are source steps. A moving Rule 30 reader can recover the writes at externally selected times. The instruction pointer cycles through eight rules. The queue can grow without a fixed size limit.</p>`:
+    <p>These are source steps. The reader appends references to moving tiles. The tiles retain their original encoded bits. The instruction pointer cycles through eight rules. The queue can grow without a fixed size limit.</p>`:
     `<p>The five-rule cyclic tag system can evaluate any finite NAND circuit. Each input and gate writes 10000 for false or 00100 for true. An external reader can find all those answers on one Rule 30 run. Try the 77-record XOR example to see a NAND result change whether the tag queue empties.</p>
     <p>Try Loop 00 for a repeating program. It refreshes the original input slots. Reusing those slots with new independent data on every cycle remains open.</p>`}
     <p>${alt?"<strong>The eight-rule source is programmable.</strong> A separate eight-rule table can represent any two-counter program. Its Rule 30 reader uses the width to propose and verify a computation history. Whether Rule 30 can carry out a universal computation on its own remains open.":"<strong>The five-rule compiler is still an open question.</strong> We can trace repeated writes and detect halting on restricted inputs."} <a class="source" href="#proof?route=tags">Compare the approaches →</a></p>

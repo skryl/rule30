@@ -1,0 +1,22 @@
+\lead{Pick a site and stay there. Can you see the same gate compute twice, with the second answer depending on the first?}
+
+\sectiontitle{A calculation at site 296}
+Recall the circuit at the start of this part. For $A=B=C=1$, the first NAND gives $X=0$. The second gives $\neg(X\land C)=1$. In the \readat{chain}{two-gate construction}, the same physical site displays all five events below.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth]
+\draw[->,thick,rule] (0,0) -- (151,0);
+\foreach \pos/\name/\val/\time in {11/A/1/953,43/B/1/3587,75/X/0/6221,107/C/1/8855,139/Y/1/11489}{
+ \node[fill=navy,text=white,minimum size=9mm,font=\ttfamily\large] at (\pos,0) {\val};
+ \node at (\pos,9) {$\name$};
+ \node[font=\small\sffamily] at (\pos,-9) {\time};
+}
+\draw[->,teal,thick] (75,13) -- ++(0,4) -| (139,13);
+\end{tikzpicture}
+\end{center}
+\captext{Each visit comes 2,634 ticks after the preceding one. The arrow marks a dependency across two visits. An intervening 1 has overwritten the visible 0 at the station.}
+
+\sectiontitle{How do we know the 0 mattered?}
+In a copy of the run, change just that 0 to 1. The later value of $C$ is still 1. The final response flips to 0, exactly as the second NAND predicts. Now set $C=0$. Under that condition the second NAND must give 1 whatever happened to $X$. The change no longer affects the answer.
+
+This pair of tests distinguishes a gate from a device that always reports the earlier edit. The succeeding studies ask what can survive a more extensive reset. Some bring back a register bit by bit. Others expose several earlier answers at once, or use them to select a distant operand.

@@ -1,0 +1,21 @@
+\lead{A register with four states always has four states. A queue that begins with four bits can acquire a fifth, then a sixth. Where do those new bits come from?}
+
+\sectiontitle{Follow a write all the way back}
+Consider a queue with just one rule. A 1 writes \code{10} at the back. A 0 writes nothing. Both remove the bit at the front. Start with \code{10}. Mark the bits added in the first step so we can distinguish them from the initial pair.
+\[
+ \underbrace{1\,0}_{\text{initial}}
+ \longrightarrow 0\,{\color{teal}\mathbf{1}\,\mathbf{0}}
+ \longrightarrow {\color{teal}\mathbf{1}\,\mathbf{0}}
+ \longrightarrow {\color{teal}\mathbf{0}}\,1\,0
+ \longrightarrow 1\,0.
+\]
+After just two commands the queue looks the same. It now consists entirely of bits that the first command supplied. The next 1 that the machine uses is one of its own outputs.
+
+\sectiontitle{What has to come back?}
+In a cyclic tag system the rule changes after each bit. A repeated word alone can be misleading. For a loop we need the same word \emph{and} the same phase in the rule table. For a halt we need the word to be empty.
+
+In the physical implementation there is one more question. Who keeps track of which cells to read next? We will see both an external queue of addresses and restricted examples in which a fixed detector suffices. \readat{ch-reduction}{Chapter 20} gives a different way to recognize halting using the current row.
+
+A counter compresses a different kind of information. We care about the number of units and whether it has reached zero. The last example asks how a zero test can choose the next instruction, including a jump back to a command used before.
+
+\aside{\textbf{Read the three examples side by side.} Compare the state on the abstract machine, the selected Rule 30 cells and any bookkeeping outside the row. A proof about one of these layers needs an explicit connection to the others.}

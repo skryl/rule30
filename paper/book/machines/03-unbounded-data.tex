@@ -1,0 +1,169 @@
+\beginchapter{ch-unbounded-data}{Queues and counters}
+\input{machines/openings/unbounded-data.tex}
+
+\beginlist
+\liststudy{five-machine}{Cyclic tag system (5 rules)}
+\liststudy{eight-machine}{Cyclic tag system (8 rules)}
+\liststudy{counter-machine}{Two-counter computer}
+\finishlist
+
+\study{five-machine}{A FIXED PROGRAM}{Cyclic tag system (5 rules)}
+Move the only 1 in \code{010000} one place to the right. The original queue runs out of bits. The new queue keeps going forever. To see why, follow the 1 that the original queue writes back to itself.
+
+A queue reads from the left and adds bits on the right. Starting at phase 0, use these five words in order and repeat from the beginning.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Phase & 0 & 1 & 2 & 3 & 4\\
+Word to append on 1 & \code{10000} & \code{00100} & \code{01000} & \code{0} & \code{00110}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each command removes the first bit. A 1 adds the current word. A 0 adds nothing. Both advance the phase. An empty queue halts.
+
+\sectiontitle{Follow the new 1}
+Open the \href{\site\#simulator?computer=bobbin\&run=x0\&view=reader\&k=1}{command trace} at command 1. Command 0 removed the leading zero. You have \code{10000}. Take off the 1 and add \code{00100} after the four zeros. That gives \code{000000100}.
+
+Choose \textbf{Next high}. The six zeros have carried the new 1 to command 8, in phase 3. This time the rule adds a single zero. Three zeros remain. After 12 commands the queue is empty.
+
+Try \href{\site\#simulator?computer=bobbin\&run=y0\&view=reader\&k=2}{\code{001000}} instead. Command 2 appends \code{01000}. After five commands the starting queue and phase both return. The same five commands must repeat.
+
+\sectiontitle{Listen at one site}
+The trace uses an external reader that keeps a queue of addresses. Open the \href{\site\#simulator?computer=bobbin\&run=x0\&t=1348}{fixed detector} to try a separate experiment. Site 2 first reads zero twice in succession at ticks 1347 and 1348. Changing just the input cell at site 41 selects the looping case, where that signal never occurs.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\small,text=ink,inner sep=0pt]
+  \node at (13,0) {Input};
+  \node at (92,0) {Consecutive ticks at site 2};
+  \foreach \i in {0,...,11}{
+    \node[font=\scriptsize,text=graytext] at ({34+10.5*\i},7)
+      {\the\numexpr1337+\i\relax};
+  }
+  \foreach \depthmm/\word/\cellbits in {
+    15/010000/{1,1,1,1,1,0,1,1,1,1,0,0},
+    25/001000/{1,1,1,1,1,0,1,1,1,1,0,1}}{
+    \node[font=\ttfamily] at (13,\depthmm) {\word};
+    \machinecells{34}{\depthmm}{10.5}{8.3}{2*(\slot>=10)*(\depthmm==15)}
+  }
+\end{tikzpicture}
+\end{center}
+
+At tick 1342 both runs give a single zero. The next 1 breaks the sequence. Only the top row ends this stretch with the two consecutive zeros needed to report a halt.
+
+This detector is exact for both inputs. The five rules can evaluate any finite NAND circuit. Whether they can simulate every two-counter program remains open.
+
+\evidence{\source{FlareBobbinSingleResult}{Fixed detector}\quad
+\source{ForwardLoomBobbinCircuit}{Finite circuits}\quad
+\href{\site\#simulator?computer=bobbin\&run=y0}{Looping input}}
+
+\study{eight-machine}{A PROGRAMMABLE QUEUE}{Cyclic tag system (8 rules)}
+A queue can consume the bits it just wrote. In this trace the reader keeps the queue. Try the \href{\site\#simulator?computer=eight\&run=a2}{four-letter example} and watch the last round. With two more letters at the start, the same program keeps growing forever.
+
+Each command removes the first bit. On a 1, append the word for the current phase. On a 0, append nothing. Advance the phase either way, cycling from 0 through 7. An empty queue halts.
+
+\sectiontitle{Read eight commands at a time}
+Write $A=\mathtt{1000}$, $B=\mathtt{0100}$, $C=\mathtt{0010}$ and $D=\mathtt{0001}$. In this example phases 0 through 3 append $A$, $CA$, $BD$ and $DDD$ respectively on a 1. The other four phases append nothing.
+
+The position of the 1 in each letter selects a rule. If at least two letters remain, a round appends the word chosen by the first letter and removes both letters.
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}rccc@{}}
+\toprule
+Commands completed & Queue & Next addition & After eight more commands\\
+\midrule
+0  & \code{AABD} & \code{A}  & \code{BDA}\\
+8  & \code{BDA}  & \code{CA} & \code{ACA}\\
+16 & \code{ACA}  & \code{A}  & \code{AA}\\
+24 & \code{AA}   & \code{A}  & \code{A}\\
+32 & \code{A}    & \code{A}  & Empty\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Jump to \href{\site\#simulator?computer=eight\&run=a2\&k=32}{command 32}. The lone $A$ appends another $A$. The reader stores addresses of existing rule bits. It reads the same tile at tick 556 as output and at tick 618 as the head in phase 4. That rule adds nothing. After 40 commands the queue is empty.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\small,text=ink,inner sep=0pt]
+  \node at (9,0) {Command};
+  \node[anchor=west] at (25,0) {Read};
+  \node at (60,0) {Tick};
+  \node at (79,0) {Site};
+  \node at (122,0) {Site and five neighbors each way};
+  \foreach \depthmm/\cmd/\what/\t/\siteval/\cellbits in {
+    7/32/Head/550/985/{0,1,0,0,1,1,0,0,0,1,1},
+    14/32/First output/556/990/{1,1,0,0,0,1,1,1,0,0,0},
+    21/36/Head/618/1053/{0,1,0,0,1,1,0,0,0,1,1},
+    28/37/Head/635/1096/{0,1,0,0,1,0,1,0,1,1,1}}{
+    \node at (9,\depthmm) {\cmd};
+    \node[anchor=west] at (25,\depthmm) {\what};
+    \node at (60,\depthmm) {\t};
+    \node at (79,\depthmm) {\siteval};
+    \machinecells{92}{\depthmm}{6}{5.9}{2*(\slot==5)}
+  }
+\end{tikzpicture}
+\end{center}
+
+Try \href{\site\#simulator?computer=eight\&run=a4\&k=56}{\code{AAAABD}}. Command 56 starts with \code{DDD}. Every round consumes two and adds three.
+
+\sectiontitle{Which table can run any program?}
+A different eight-rule table can simulate any two-counter program. Here the tiles repeat every 17 ticks in a moving frame. The external queue can grow while the tiles retain their contents. The separate \readat{ch-reduction}{width test} relies on a reader to verify a proposed history.
+
+\evidence{\source{TagEightCode}{Letter encoding}\quad
+\source{TagEightGrowth}{Growth}\quad
+\source{DoubleRelayBobbinTrackFixed}{Universal table}\quad
+\source{TrackPairReadSnapshotTheorem}{Halt test}}
+
+\study{counter-machine}{LOOPS AND JUMPS}{Two-counter computer}
+How do you transfer a number without knowing it in advance? The counters hold whole numbers from zero upwards, with no upper bound. This program moves all of $A$ into $B$.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rll@{}}
+\toprule
+Line & Instruction & Action\\
+\midrule
+0 & \code{DEC A 2 1} & If $A=0$, jump to 2. Otherwise subtract one and jump to 1.\\
+1 & \code{INC B 0}   & Add one to $B$ and return to line 0.\\
+2 & \code{STOP}      & Halt.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Watch the loop close}
+Open the \href{\site\#simulator?computer=universal\&example=transfer}{transfer program} with $A=3$ and $B=0$. Advance one step. The pair becomes $(2,0)$. The next step gives $(2,1)$ and brings you back to line 0. Every return restores the sum of the counters. Each time around, $A$ is one smaller.
+
+After six steps you have $(0,3)$. The final test takes you to line 2 at step 7. Try starting with $A=0$. The very first test takes you to \code{STOP}.
+
+\sectiontitle{Inspect the last step}
+At \href{\site\#simulator?computer=universal\&example=transfer\&step=7\&pop=591}{step 7}, expand the Rule 30 reads. The external reader chooses cell addresses, routes carries and follows jumps. On reaching line 2 it finds a 1 in the stop field.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\small,text=ink,inner sep=0pt]
+  \node at (6,0) {Step};
+  \node at (22,0) {Line};
+  \node at (40,0) {$(A,B)$};
+  \node at (60,0) {Tick};
+  \node at (79,0) {Site};
+  \node at (122,0) {Stop bit and its neighbors};
+  \foreach \depthmm/\stepnum/\pc/\aVal/\bVal/\t/\siteval/\cellbits in {
+    7/0/0/3/0/6/25/{0,1,0,0,1,0,1,0,1,1,1},
+    14/1/1/2/0/244/1225/{0,1,0,0,1,0,1,0,1,1,1},
+    21/6/0/0/3/1434/1453/{0,1,0,0,1,0,1,0,1,1,1},
+    28/7/2/0/3/1672/3615/{0,1,0,0,1,1,0,0,0,1,1}}{
+    \node at (6,\depthmm) {\stepnum};
+    \node at (22,\depthmm) {\pc};
+    \node at (40,\depthmm) {$(\aVal,\bVal)$};
+    \node at (60,\depthmm) {\t};
+    \node at (79,\depthmm) {\siteval};
+    \machinecells{92}{\depthmm}{6}{5.9}{2*(\slot==5)}
+  }
+\end{tikzpicture}
+\end{center}
+
+The prime encoding below the simulator turns this program into a cyclic tag system. The pair $(A,B)$ needs $2^A3^B$ copies of a record. For $(0,3)$ that makes 27 copies. At pop 591 one bit remains. One more pop empties the queue.
+
+\aside{\textbf{How far can this go?} The browser previews up to 4096 steps. The unbounded machine can simulate any Turing machine. A separate compiler encodes the program and its inputs for one fixed eight-rule system. Its Rule 30 halt test examines the latest row. A local signal at fixed sites for all such inputs remains open.}
+
+\evidence{\source{CompassAbacusMachine}{Instructions}\quad
+\source{CompassAbacusOrbit}{Prime encoding}\quad
+\source{DoubleRelayBobbinTrackFixed}{Fixed table}\quad
+\source{TrackPairReadSnapshotTheorem}{Halt test}}

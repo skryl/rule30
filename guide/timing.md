@@ -1,6 +1,6 @@
-# IV. Timing and arithmetic
+# Timing and arithmetic
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 49](https://rule30.computer/rule30-computer.pdf#page=49) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Book, p. 63](https://rule30.computer/rule30-computer.pdf#page=63) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Where can two counts go?
 
@@ -125,10 +125,10 @@ subtraction can require a second such borrow.
 | [Two marked gates](https://rule30.computer/#circuits?demo=growth&mode=marked&t=117) | The [first two hits](../research/quick/echo/README.md) deliver any two gates in sequence. The clock keeps running. |
 | [Far NAND](https://rule30.computer/#circuits?demo=growth&mode=outpost&t=274) | A [distant register](../research/quick/remote/README.md) can also [apply OR or NOT](https://rule30.computer/#circuits?demo=growth&mode=remotegate&t=275) or [bring a bit back](https://rule30.computer/#circuits?demo=growth&mode=returnline&t=248). |
 
-**Universality remains open.** An unbounded comparison goes beyond a
+**What the comparison leaves open.** An unbounded comparison goes beyond a
 finite scanner. To match a universal machine we still need to reuse
 growing memory under the control of the computation itself for
-arbitrarily many steps. The [proof plan](../research/project/proof_plan/README.md) lists five
+arbitrarily many steps. The [proof plan](../research/project/proof_plan/README.md) discusses several
 routes and distinguishes them from [finite register control](../research/transit/parity/README.md).
 
 ## Countdown circuits and distant gates

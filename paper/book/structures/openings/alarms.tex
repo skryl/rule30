@@ -1,0 +1,25 @@
+\lead{A queue is about to read a 1 during a marked instruction. Can one Rule 30 update announce that event? Yes. Recognizing which update to trust takes more work.}
+
+\sectiontitle{A gate with a timing condition}
+At an instruction start let $H$ mean the head bit is 1, and $M$ mean the queue is nonempty and the instruction is marked. The \readat{bell}{one-tick gate} arranges three consecutive cells as $1,\neg H,\neg M$. The middle cell then becomes
+\[
+ 1\oplus(\neg H\lor\neg M)=H\land M.
+\]
+The calculation is exact at every launch. But consider two occurrences of the same input triple in the compact example.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrcl@{}}
+\toprule
+Tick of triple & Tick of result & Triple & Meaning of the 1\\
+\midrule
+64 & 65 & \code{100} & Between instructions\\
+1,671,968 & 1,671,969 & \code{100} & A generated 1 is read\\
+\bottomrule
+\end{tabular*}
+\end{center}
+A listener checking every tick would already have reported at the first of these two times. Even reading the three input cells as well as the result would leave the same ambiguity.
+
+\sectiontitle{Three ways to identify an event}
+One solution is to keep track of launches. Another is to look for extra evidence in the row, such as the separation of two moving edges. A third is to arrange for the event to reach an independent station that can be checked at any tick.
+
+\aside{\textbf{Mark or halt?} A mark can occur while the queue still has work to do. Some programs arrange for a marked read to stand for a source machine's halt. Other experiments detect exhaustion itself. Check the event being reported before comparing two alarms.}

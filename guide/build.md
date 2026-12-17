@@ -85,7 +85,7 @@ self-contained. The source links, recording and PDF open online.
 To run directly from this repository, serve the static [docs](../docs) folder with `python3 -m http.server 3000 --directory docs`.
 No build step or server computation is required. The browser uses a
 WebAssembly SIMD kernel for larger runs. An equivalent JavaScript path
-works without SIMD. The [build notes](../paper/README.md) explain how to
+works without SIMD. The [build notes](../scripts/README.md#rebuild-a-simulator-component) explain how to
 regenerate the kernel and the offline archive.
 GitHub Pages serves this folder from `main`. The local fonts include their licenses.
 
@@ -93,6 +93,7 @@ Run `make site-check` with Node.js 20+ to compare JavaScript with the Python
 encoders and exact physical cones. `make site-browser` also exercises the UI
 with Chromium and the Playwright Node module available to Node. Set
 `CHROMIUM_PATH` for a nonstandard system browser location. To exercise the
-deployed project path, run `node tests/site_browser.cjs https://rule30.computer/`.
+deployed project path, run `node tests/site/site_browser.cjs https://rule30.computer/`.
 
-The [whitepaper and recording sources](../paper/README.md) include reproduction instructions.
+See the instructions for [typesetting the book](../paper/README.md) and
+[recording the simulator](../scripts/README.md#record-the-demonstration).

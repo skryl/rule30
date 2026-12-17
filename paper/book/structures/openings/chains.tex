@@ -1,0 +1,25 @@
+\lead{A signal may have to cross an arbitrarily long stretch of active cells. The simplest way to prove that it can is to show that after one trip it can start the next.}
+
+\sectiontitle{Follow the same sixteen bits}
+The field guide begins with a station at site 82. Work backward one hop. At site 123 the sender is ready at tick 1168. A trip covers 41 sites to the west in 129 ticks. At the new station the signal has the same sixteen bits it had at departure.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}rrrl@{}}
+\toprule
+Hops & Station & Tick & Packet sites\\
+\midrule
+0 & 123 & 1,168 & 124 through 139\\
+1 & 82 & 1,297 & 83 through 98\\
+2 & 41 & 1,426 & 42 through 57\\
+3 & 0 & 1,555 & 1 through 16\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{The laboratory clock includes the preparation of the sender. The \readat{canalspeed}{travel-time calculation} starts its clock at departure, so three trips take 387 ticks.}
+
+\sectiontitle{What must be restored?}
+The packet alone would tell us very little if the cells ahead had changed beyond recognition. Here the background also recovers the phase required at the next station. The proof permits arbitrary cells behind the packet. That is why the first trip can be used again as an induction step.
+
+A speed limit accompanies the construction. For the specified western background, even a different choice of every eastern cell cannot produce the first contact sooner. This puts a lower bound on the delay of a receiver that uses this channel.
+
+Later studies ask for more than transport. Can a returning bit change which gate acts next? Can a stream of commands keep a receiver waiting until a release arrives?

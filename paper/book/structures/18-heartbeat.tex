@@ -1,0 +1,292 @@
+\beginchapter{ch-heartbeat}{Listening for a missed beat}
+\input{structures/openings/heartbeat.tex}
+
+\beginlist
+\liststudy{emptyclock}{One cell misses a beat}
+\liststudy{thirdclock}{Try the marked slot again}
+\liststudy{armedclock}{What if the mark arrives much later?}
+\liststudy{decoyclock}{A high cell can be a decoy}
+\liststudy{chimeclock}{Did the marked bit cause the break?}
+\liststudy{portclock}{How long can a clock wait?}
+\liststudy{duoclock}{Two ways to empty a queue}
+\liststudy{needleclock}{A write, a miss and a second chance}
+\liststudy{ivyclock}{Carry a queue between turns}
+\finishlist
+
+\study{emptyclock}{A STATIONARY ALARM \quad / \quad EXHAUSTION}{One cell misses a beat}
+On four inputs, site 2 distinguishes a queue that writes forever from one that empties. The live run repeats an eleven-tick word. Exhaustion removes an expected high, producing two consecutive zeros. A listener can check that pair on every tick.
+\begin{center}\input{figures/empty-trace.tex}\end{center}
+{\small\color{graytext}Time runs down the numbered column at site 2. At tick 69,592 the last two readings on the left are \code{00}. On the right, \code{01} continues the rhythm \code{01111011111}.\par}
+
+\sectiontitle{What happened before the picture?}
+Each command removes one bit. On a 1, the three slots append \code{1}, \code{01} and nothing, respectively. The slots repeat in that order. A 0 writes nothing.
+\trial{Input \code{10}}Slot 0 writes a 1. Slot 1 consumes the zero, then slot 2 reads the new 1 at tick 3,272. At tick 3,784 the moving test for empty goes high at site 32,906, sending a wave left. Flip only that cell at that tick in a diagnostic copy and site 2 keeps its rhythm forever.
+\trial{Input \code{11}}At the same tick the site is low and the run is between commands. The queue reaches slot 1 with tape \code{1} and returns to that state every three commands. The Rule 30 ticks of these visits spread farther apart. Site 2 keeps its rhythm throughout.
+
+\sectiontitle{Can the listener arrive late?}
+Read sites $-11,-8,-7,-1$ as $A,B,C,D$ on each row. Report if $AB,AC$ or $BD$ reads \code{00}, or if $ABD$ reads \code{111}. On \code{10} all four are high at tick 69,597 and they read \code{1000} at 69,599. The proof guarantees another report after any restart, however late. On \code{11} the test stays silent forever. The same distinction holds for \code{00} and \code{01}, with the first missed high on \code{00} at tick 4,274.
+
+\aside{The listener needs no test dates. The encoder reserves space for specific contacts. This construction detects exhaustion. The separate marked-phase reduction in \readat{tags}{Route A} asks whether a particular instruction ever reads a 1.}
+
+\evidence{\growlab{qpocket\&t=69592}{Watch the break}\quad
+\growlab{qpocket\&word=11\&t=69592}{Watch the live queue}\quad
+\source{ForwardLoomPocketWatch}{Persistence}\\
+\notes{FORWARD_LOOM_QUARTET}{Four cells}\quad
+\source{ForwardLoomQuartetRestart}{Restart}\quad
+\source{ForwardLoomEchoGap}{Separation}}
+
+\study{thirdclock}{A STATIONARY ALARM \quad / \quad GENERATED MARKS}{Try the marked slot again}
+Both slots consume one bit. On a 1, slot 0 marks it and slot 1 appends \code{10}. Several commands may pass before the new 1 reaches slot 0. Site 3 repeats \code{10101111100} until an extra high completes \code{11101}.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+& Slot 0 & Slot 1 & Slot 0 & Slot 1 & Slot 0\\
+\midrule
+Tape & \code{0001} & \code{001} & \code{01} & \code{1} & \code{10}\\
+Tick & 0 & 3 & 9 & 21 & 157\\
+\midrule
+Tape & \code{0100} & \code{100} & \code{0010} & \code{010} & \code{10}\\
+Tick & 0 & 3 & 133 & 145 & 169\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Read each tape before the command. Slot 1 supplies the mark on its second visit for \code{0001}, its first for \code{0100}. The reader sees a high at site 244 in one run and a low at 256 in the other. Both mean 1 because the second tap stores the complement.
+
+\begin{center}\resizebox{.88\linewidth}{!}{\input{figures/third-trace.tex}}\end{center}
+{\small\color{graytext}Site 3 with six neighbors on each side. The right panel shows a diagnostic copy with the generated head flipped at tick 157. The first 1,319 readings of site 3 still agree.\par}
+
+\sectiontitle{How does the clock hear the mark?}
+Sites 21 through 27 present the number 39 at tick 1,287 on \code{0001} and tick 1,078 on \code{0100}. The receiver takes 32 ticks to respond in each case. The later mark thus gives the earlier break. In separate diagnostic copies of either run, flipping just the writer or just the generated head prevents all future reports.
+
+\trial{The same source with a shorter tape}Another encoding covers every tape of length at most three. On \code{01} the first visit misses, a writer appends \code{10} at tick 4 and the second visit succeeds at tick 204. The clock breaks at 1,616. Tape \code{010} returns after two commands and keeps writing forever.
+
+\aside{The longer example covers the empty tape and inputs \code{0b0c} and \code{0b0cd} for binary $b,c,d$. The alarm computes $b\lor c$ on four digits and $d$ on five. Both input sets are finite even though some runs last forever.}
+
+\evidence{\growlab{qbinary\&t=157}{Follow the third visit}\quad\growlab{qfour\&t=204}{Try the second}\quad\notes{QUICK_STOP_BINARY}{Physical encodings}\\
+\source{QuickStopBinarySimulation}{Pair test}\quad
+\source{QuickStopBinaryResult}{First miss}\quad
+\source{QuickStopFourSimulation}{Loop}}
+
+\study{armedclock}{THE RECEIVER \quad / \quad CONTINUOUS LISTENING}{What if the mark arrives much later?}
+Every eleven ticks the evolving cells at sites 21 through 27 present a number, lowest bit first. The receiver at site 3 can keep listening indefinitely. It needs no reset after installation.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcl@{}}
+\toprule
+Trial result & Number of inputs & Effect at site 3\\
+\midrule
+Wait & 78 & Try again eleven ticks later\\
+Short path & 36 & Extra high after 32 ticks\\
+Long path & 14 & Extra high after 43 ticks\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+On a miss the twenty lower cells return to their previous values. On a hit the extra high completes the sole \code{11101} in the history of site 3. Every subsequent window of 45 samples has two unequal readings eleven ticks apart. This excludes even a shifted return to the old rhythm, regardless of the cells beyond the seven inputs.
+
+\sectiontitle{Two different meanings of waiting}
+\trial{Permanent sensitivity}On \growlab{qfree\&word=LIVE\&t=1353}{the live board}, 42 and 79 alternate forever. In a diagnostic copy choose any trial and flip site 22. The number changes from 42 to 40 or from 79 to 77. The clock breaks after 43 or 32 ticks respectively. The ordinary orbit never supplies that change.
+\trial{An actual late signal}On \growlab{qchord\&t=11098}{a second board}, change only site 2,522 at initialization. After 1,006 misses, trial 1,006 reads 39 at tick 11,066. The clock breaks at tick 11,098. Varying the position of one initial change gives at least 67 distinct first-break times, still a finite list.
+
+\sectiontitle{Waiting can also close the input}
+Tape \code{010} in the \readat{thirdclock}{second-visit experiment} keeps writing. By tick 264, however, a finite region of the receiver guarantees permanent silence. No later change farther east can get through. This proves a correct negative without testing the subsequent writes.
+
+\trial{An unbounded tape with three candidates}In another layout the prefix $a0b0c$ can be followed by any number of pairs, each an arbitrary bit and a zero. Only $a,b,c$ can mark, at ticks 0, 9 and 45 respectively. If all three miss and a later pair begins with a 1, the source writes forever. A moving reader checks every command.
+
+The tail starts at site 4,096. After a triple miss, agreement on the initial row through site 464 guarantees permanent silence for any eastern continuation. For all eight prefixes, agreement through site 808 fixes the first report or its absence. Even the larger bound stops well before the tail, so adding pairs cannot change the verdict.
+
+\aside{\textbf{The remaining step.} Find a computable family of initial rows on which a generated head triggers this receiver after arbitrarily many misses. The stronger goal is a single program with this guarantee on its full input language.}
+
+\evidence{\growlab{qfree\&t=1385}{A late release}\quad
+\growlab{qchord\&t=11098}{Pick a date}\quad\notes{QUICK_STOP_FREE}{Receiver tables}\\
+\source{QuickStopFreePort}{First hit}\quad
+\source{QuickStopChordResult}{Change}\quad
+\source{QuickStopShelfRadius}{Shield}\quad\notes{QUICK_STOP_SHELF}{Input format}}
+
+\study{decoyclock}{REJECTING FALSE SIGNALS}{A high cell can be a decoy}
+A plausible head cell may be high at the expected site and time even when no valid command starts there. In two constructions the row itself checks further conditions before a stationary alarm can fire.
+
+\sectiontitle{Which comparison rejects the false signal?}
+Use a fourteen-phase tag program with a mark at phase 3. Let $U,D,E$ be fourteen-bit frames, each with a single 1 at offset 7, 1 or 10 respectively, counting from zero. Begin with
+\[
+                  U^{n+1}\ D\ U^n\ E .
+\]
+The first pass writes new tokens. The unequal arms produce a generated mark. Replacing one of the first $n$ frames by zeros balances the arms. That tape keeps writing without a mark. Adding a 1 at offset 6 of the replacement frame leaves the source behavior unchanged after the first pass.
+
+The candidate cell initializes a register $r$. Every nine ticks, two bits $a,b$ from corresponding positions of the arms update the register according to
+\[
+                 r' = r \land [a=b] .
+\]
+The next register occupies the former site of $a$, seven cells west. Any mismatch clears the register permanently. A surviving 1 eventually makes site 2 miss a high.
+
+For each $n$ at least $\lceil n/8\rceil$ comparisons can be decisive. At each such position some unmarked tape presents a deceptive high and passes every earlier test. At the decisive comparison the rows differ in just one cell on the half-line through the register. Flipping either operand there in a diagnostic copy breaks the clock. A single flip at any other comparison leaves it running.
+
+\sectiontitle{A harder input language at the same date}
+A second format for the same source transfers $m$ writes across a delimiter. The program compares $3m$ with $m$ or $2m$ with $2m$. It can perform arbitrarily many rounds of halving on generated data. For each balanced choice of surrounding bits, one positive and $m+1$ distinct negatives share a date, width and phase. Only the positive breaks a thirteen-tick oscillator. No finite automaton separates these promised input classes.
+
+\aside{The first encoder uses a costly reference scan based on length. A finite-state test exists for its restricted inputs. The second encoder overwrites two known intervals for timing. Both prepare a single candidate date without finding which bit was missing.}
+
+\evidence{\notes{WATCH_HEAD_CANAL_OCTET}{Comparison sites}\quad
+\source{WatchHeadCanalOctetResult}{Delay}\quad
+\notes{COMPASS_BELL_SEVEN_SOUND_TRANSFER}{Transfer}\\
+\source{CompassBellApertureSevenSoundSlotFamily}{Inputs}\quad
+\source{CompassBellApertureSevenSoundSlotLanguage}{Nonregularity}}
+
+\study{chimeclock}{RECURRING REPORTS \quad / \quad TIMING}{Did the marked bit cause the break?}
+An alarm can predict the right outcome before the marked cell could possibly affect it. To distinguish prediction from transmission, use a growing cyclic tag program with 32 phases. It marks a 1 at phase 25. Both outcomes can keep writing forever.
+
+\sectiontitle{Report a new mark on every cycle}
+Two installations differ only at site zero at startup. The same test at site $-8{,}720$ stays silent forever on one. On the other it reports exactly at
+\[
+            158{,}449 + 447{,}663\,j \qquad (j=0,1,2,\ldots).
+\]
+Each report follows a newly generated mark at site $-1{,}066$ by 8,127 ticks. In separate diagnostic copies, flipping either physical contact on turn one suppresses every report. Flipping both restores the entire sequence.
+
+The detector takes 277 fixed samples from each sliding window of 149,218 ticks. It needs no launch schedule. If the gaps between guaranteed signals can contain arbitrary bits, no shorter window works, and at this span all 277 samples are necessary. Actual Rule 30 trajectories may constrain the gaps further.
+
+\sectiontitle{Compare two ways to time a first event}
+Encode a word whose first 1 has index $n$, counting from zero. Add $447{,}663n$ ticks to each event time below. For all-zero words either clock runs forever.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Layout & Clock site & Joint high & First clock loss & Difference\\
+\midrule
+Earlier & $-8{,}720$ & 747,206 & 738,907 & $-8{,}299$\\
+Later & $-7{,}834$ & 754,720 & 754,821 & $+101$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first clock loses a high before the joint high. The second loses one 101 ticks afterward, but site $-7{,}834$ is 746 cells from the contact at $-8{,}580$. A change there takes at least 746 ticks to arrive. An earlier preparation signal causes the first loss. A later report at $-8{,}720$ does depend on the physical result.
+
+\aside{One common pair of periodic tails suffices for the later layout's first events and permanent silence on negative inputs. Preserving a finite number of further positive contacts takes a corresponding margin. The proof of indefinite recurrence uses the full drive.}
+
+\evidence{\notes{QUICK_CHIME}{Detector}\quad
+\source{QuickChimeTag}{Pair}\quad
+\source{QuickChimeLimit}{Min.}\quad
+\source{QuickChimeCount}{Bound}\\
+\notes{TEMPO_FIELD_CARRY_PEAL}{Early warning}\quad
+\source{CompassBellCrestTempoFieldCarryChoralTests}{Dates}\quad
+\source{CompassBellCrestTempoFieldCarryChoralEncoding}{Code}}
+
+\study{portclock}{A RECEIVER WITH NO DEADLINE}{How long can a clock wait?}
+Choose any number $k$ of quiet trials. A finite patch between a repeating western background and a blank eastern tail makes site 0 miss its first high at tick $25+13k$. A different patch lets the same cell keep time forever.
+
+\begin{center}\input{figures/port-trace.tex}\end{center}
+{\small\color{graytext}Read down the middle column of each panel. The ordinary cycle is \code{0110101111001}. Changing one initial cell 1,085 sites away removes the last high on the right. Neither run uses later edits.\par}
+
+\sectiontitle{Three ways to hear the same signal}
+Look for \code{000} on three successive ticks at site 0, two lows nine ticks apart there, or \code{0010} across sites $-3$ through 0. Each test first succeeds at the missing high. With two readings of site 0 at any shorter separation, the very pair seen at the break has already occurred on this run. It cannot identify the break immediately.
+
+\trial{The input gate}At ticks $17+13j$ read $a,b,c,d,e$ at sites 4 through 8. Sites 1 through 3 have returned to \code{110}. The clock continues for one more cycle exactly when
+\[
+a\ \land\ \big(b\lor c\lor\neg(d\lor e)\big).
+\]
+The first failed trial removes a high eight ticks later. The rule applies to any eastern continuation of the background through site 0 provided sites 0 and 1 avoid \code{01} for the first fourteen ticks. The detector itself needs neither the five inputs nor the trial number.
+
+\trial{Choosing the delay}Changing only site $533m+19$ on a quiet initial row causes a break at $77+1677m$. Restarting an earlier positive run in phase and keeping a finite part realizes every $k$. The encoder chooses that date. Can the program itself cause the break?
+
+\evidence{\growlab{qport\&t=3431}{Try the one-bit switch}\quad
+\growlab{qport\&word=1500\&t=19525}{Set the delay}\quad
+\notes{COMPASS_BELL_SEVEN_SOUND_PORT}{Exact construction}\\
+\source{CompassBellApertureSevenSoundPortSpan}{Long waits}\quad
+\source{CompassBellApertureSevenSoundPortVertical}{Optimal time}}
+
+\study{duoclock}{DIRECT INPUTS \quad / \quad EXHAUSTION}{Two ways to empty a queue}
+Start with the two-slot cyclic table $(0,11)$ and slot 0. Each instruction removes the head and appends the current slot's word only on a one. Can this program cause a missing high without encoding a command date in the initial row?
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcccr@{}}
+\toprule
+Input & After slot 0 & Empty tick & Last trial & First \code{000}\\
+\midrule
+\code{0} & $\varepsilon$ & 6 & 199 & 207\\
+\code{1} & \code{0} & 114 & 706 & 714\\
+\code{01} & \code{1} & never & none & never\\
+\code{11} & \code{10} & never & none & never\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\trial{The two switches}Let $b=0$ select tape $a$ and $b=1$ select tape $a1$. Keep the repeating western background through site 0. At sites 1 through 39 install the following number, low bit first.
+\[
+\mathtt{0x5CA52E7E9C}\ \mathbin{\mathrm{XOR}}\ (a\cdot 2^{33})\ \mathbin{\mathrm{XOR}}\ (b\cdot 2^{26}).
+\]
+Leave all farther sites blank. One tick later sites 38 through 40 show the raw program \code{011}. An external reader uses this table and a moving clock to verify the command sequence. The stationary alarm just looks for three consecutive zeros at site 0.
+
+\sectiontitle{Follow input \code{1}}
+Slot 0 writes a zero. At tick 66 site 93 holds this new head. Slot 1 consumes it and the empty delimiter goes high at site 133 at tick 114. After 53 quiet trials the gate sees \code{10001}. Its first input is high, its next two are low and its last is high. The gate fails and the detector sees \code{000} at tick 714.
+
+Flip the new head alone at tick 66 in a diagnostic copy. The detector stays quiet forever. The same holds for separate flips of the empty delimiter, site 5 on the deciding trial or site 6 on that trial.
+
+\sectiontitle{Why the result is still limited}
+Tape \code{01} gives a high at \emph{both} sites and times that indicate emptiness on the short tapes, yet never empties. Both two-bit tapes reach a productive twelve-command cycle. By tick 52 their receivers already exclude all later breaks. On this input family the length switch alone decides eventual exhaustion.
+
+\evidence{\growlab{qduo\&t=66}{Inspect the new zero}\quad
+\growlab{qduo\&word=11\&t=714}{Follow the live run}\quad
+\notes{COMPASS_BELL_SEVEN_SOUND_DUO}{Replay and diagnostics}\\
+\source{CompassBellApertureSevenSoundPortDuo}{Both cases}\quad
+\source{CompassBellApertureSevenSoundPortSenders}{Exhaustion}}
+
+\study{needleclock}{DIRECT INPUTS \quad / \quad A GENERATED MARK}{A write, a miss and a second chance}
+Keep the \code{000} test at site 0. Change the program to $(01,\varepsilon)$ and look for a one in slot 1. Three pins in a common 51-cell patch load any tape of length at most two. Installing a tape requires no command date.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rccrl@{}}
+\toprule
+Tick & Slot & Queue & Site & Step on input \code{10}\\
+\midrule
+0 & 0 & \code{10} & 44 & Remove 1 and append \code{01}.\\
+82 & 1 & \code{001} & 124 & The original zero misses.\\
+94 & 0 & \code{01} & 135 & Consume the generated zero.\\
+118 & 1 & \code{1} & 155 & The generated one is marked.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\begin{center}\input{figures/needle-trace.tex}\end{center}
+{\small\color{graytext}On the left the first failed trial follows 80 quiet trials. On the right a diagnostic copy changes one bit and then follows Rule 30 alone. The cycle continues forever.\par}
+
+\trial{Six separate tests}Flip one of the four cells in the table or the stored one at site 119 at tick 82 or site 131 at tick 94. Each single edit excludes a marked command at tick 118 and prevents every future clock break. The ordinary run uses no edits.
+
+\trial{A genuine miss can read high}On tape \code{1} the program writes \code{01}, consumes the zero in slot 1 and returns to \code{1} in slot 0. At tick 42 the tap is high even though it encodes a zero. The loop never marks and site 0 keeps time forever.
+
+\trial{Scope of the test}On \code{01} and \code{11} the earlier successes give breaks at ticks 311 and 493. Empty, \code{0} and \code{00} end without a mark. The four steps above give the longest positive path in this family. An extension to arbitrarily many misses remains open.
+
+\evidence{\growlab{qneedle\&t=118}{See the marked head}\quad
+\growlab{qneedle\&word=1\&t=42}{See the miss}\quad
+\notes{WATCH_HEAD_CANAL_NEEDLE}{The three pins}\\
+\source{WatchHeadCanalNeedleResult}{Full chain}\quad
+\source{CompassBellApertureSevenSoundPortSenders}{Marker}}
+
+\study{ivyclock}{FEEDBACK \quad / \quad A TWO-BIT REGISTER}{Carry a queue between turns}
+A two-bit register can carry a whole short tape from one step to the next at the same sites. Each step takes $P=194{,}945$ ticks. A packet travels west, applies a Boolean map on its return trip and arrives at the original register. No intervention is needed between steps.
+
+\sectiontitle{A queue in two cells}
+Read sites 16,860 and 16,863 at the start of each turn on the translated installation. The guarantee holds for trajectories that stay within these four tapes.
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Register & \code{00} & \code{01} & \code{10} & \code{11}\\
+\midrule
+Tape & $\varepsilon$ & \code{01} & \code{1} & \code{11}\\
+Next tape under slot \code{1} & $\varepsilon$ & \code{1} & \code{1} & \code{11}\\
+Next tape under slot $\varepsilon$ & $\varepsilon$ & \code{1} & $\varepsilon$ & \code{1}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+A live turn removes the head. A physical test of a generated bit determines whether the current output is appended. In a diagnostic copy, cancel the generated bit during a turn on \code{11}. The older waiting one still reaches the head and the slot advances. This isolates the first-in, first-out dependence.
+
+A fixed sequence of 42,251 readings at site 0 starts at $Pk+24{,}517$ exactly when step $k$ has an empty queue. It recurs at every later empty step. A listener can test each window without knowing $k$.
+
+\sectiontitle{What if the queue grows?}
+In a separate unary encoding use $n$ slots that append \code{11}, then $n+1$ empty outputs, then another \code{11}. From \code{1} the length reaches $n+1$ and drops to zero. From \code{111} it reaches $n+3$, falls to two and returns to three. In this second run site 0 follows a period of $P(2n+2)$ forever.
+
+\aside{The table phase supplies the common part of the unary length. Only a two-bit reserve varies independently. Larger programs permit longer queues. A fixed universal program would need unbounded independently writable data.}
+
+\evidence{\notes{HIDDEN_TILE_IVY_FIFO}{Queue encoding}\quad
+\notes{HIDDEN_TILE_IVY_COUNT}{Unary lengths}\quad
+\source{HiddenTileIvyReplay}{Replay}\quad
+\source{HiddenTileIvySummit}{Test}}

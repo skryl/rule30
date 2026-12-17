@@ -1,0 +1,24 @@
+\lead{An address can be a number written down before the run. It can also be the answer to the preceding operation. How do we tell which kind we have?}
+
+\sectiontitle{A read with two possible destinations}
+Let $c$ be a control bit and $b$ the bit we want. At tick 5 of the first experiment, site 5 holds $\neg(c\land b)$ and site 9 holds $b$. Select site 5 when $c=1$ and site 9 when $c=0$. Call the selected bit $v$.
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}ccccccl@{}}
+\toprule
+$c$ & $b$ & Site 5 & Site 9 & Chosen site & $v$ & $c\oplus v$\\
+\midrule
+0 & 0 & 1 & 0 & 9 & 0 & 0\\
+0 & 1 & 1 & 1 & 9 & 1 & 1\\
+1 & 0 & 1 & 0 & 5 & 1 & 0\\
+1 & 1 & 0 & 1 & 5 & 0 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In the first and third rows, both candidate cells have exactly the same values. Changing the control changes the selected value. The last column recovers $b$ in every case.
+
+\sectiontitle{Who made that choice?}
+An observer could read $c$ and choose a site. That would leave us with a way to extract the answer. In this circuit the recovered bit has a second job inside Rule 30. It determines which of two sites the next operation uses. The row evolves through both selections with no intervention.
+
+The later examples separate the value, its address and the decision to write. Some change one candidate before a read. Others erase a register after a write and ask whether the record survives somewhere else.
+
+\aside{\textbf{Try the test in reverse.} Choose two runs with the same control and alter only the unselected value. Will the answer stay the same? Check the rest of the row too. An ignored value may still affect a later operation.}

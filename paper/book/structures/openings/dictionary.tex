@@ -1,0 +1,28 @@
+\lead{Each small diagram is a slice of a Rule 30 run. Time goes down. The arrow marks the row to inspect. The center of the strip is the first site named in the example.}
+
+\sectiontitle{Read the first entry}
+The station on the next page occupies sites 82 and 83. Its picture contains 17 columns. Here are four of them enlarged, with the last two ticks shown.
+\begin{center}
+\begin{tikzpicture}[x=12mm,y=-9mm,inner sep=0pt]
+\foreach \siteid [count=\i from 0] in {81,82,83,84}{
+ \node[font=\small\sffamily] at (\i,-1) {\siteid};
+}
+\foreach \i/\bit/\shade/\letter in {0/0/navy!13/navy,1/0/on!55/navy,2/0/on!55/navy,3/1/navy/white}{
+ \node[minimum width=11.6mm,minimum height=8.4mm,fill=\shade,text=\letter] at (\i,0) {\bit};}
+\foreach \i/\bit/\shade/\letter in {0/1/navy/white,1/0/on!55/navy,2/1/teal/white,3/1/navy/white}{
+ \node[minimum width=11.6mm,minimum height=8.4mm,fill=\shade,text=\letter] at (\i,1) {\bit};}
+\node[anchor=east,font=\small\sffamily] at (-.8,0) {Tick 1296};
+\node[anchor=east,font=\small\sffamily] at (-.8,1) {Tick 1297\enspace\textcolor{rust}{$\blacktriangleright$}};
+\node[anchor=west,font=\small\sffamily] at (4,0) {The pair is \code{00}.};
+\node[anchor=west,font=\small\sffamily] at (4,1) {Now it is \code{01}.};
+\end{tikzpicture}
+\end{center}
+Dark cells hold 1 and light cells hold 0. Green shades mark the selected cells. At tick 1296 the triple above site 83 is \code{001}. Its update gives $0\oplus(0\lor1)=1$. The triple above site 82 is \code{000}, which gives 0. Together they produce the arrival word.
+
+\aside{\textbf{What the crop omits.} Some readings use a larger interval than the picture, or more than one tick. The text and linked experiment identify those cells. To check that this is the \emph{first} arrival, see the \readat{canalspeed}{bound on travel time}.}
+
+\sectiontitle{Browse by function}
+\begingroup\small\sffamily\setlength{\parskip}{3pt}
+\input{figures/atlas-contents.tex}
+\locator{terms-1}{Alphabetical index}
+\endgroup

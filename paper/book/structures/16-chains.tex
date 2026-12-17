@@ -1,0 +1,281 @@
+\beginchapter{ch-chains}{Signals that renew themselves}
+\input{structures/openings/chains.tex}
+
+\beginlist
+\liststudy{seedtwo}{Two generations reach one alarm}
+\liststudy{spanreturn}{A long return to a fixed detector}
+\liststudy{canalspeed}{How fast can a packet travel?}
+\liststudy{reversetime}{A bound from both directions}
+\liststudy{beatone}{One tick per cyclic tag command}
+\liststudy{borrowswap}{Can one bit replace a whole pass?}
+\liststudy{torchlist}{Commands from the initial row}
+\liststudy{livechain}{A gate that writes its own switch}
+\liststudy{drum91}{A receiver that waits for a release}
+\finishlist
+
+\study{seedtwo}{QUEUE \quad / \quad TWO WRITES}{Two generations reach one alarm}
+Start with \code{10}. On a one, phase zero appends \code{1}. Phase one writes nothing and is marked. Watch sites 0 through 14 for \code{011010111010000} on every tick. Can a bit written by Rule 30 help write a second bit that triggers this alarm?
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrlrrl@{}}
+\toprule
+Command & Tick & Tape & Tap & Site & Event\\
+\midrule
+0 & 0 & \code{10} & 1 & $-765$ & Write a one\\
+1 & 770 & \code{01} & 4 & 0 & Read an original zero\\
+2 & 818 & \code{1} & 7 & 32 & Write another one\\
+3 & 7,090 & \code{1} & 10 & 0 & First alarm\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The tapes at commands 2 and 3 both read \code{1}. Command 2 consumes the one written at command 0 and creates its replacement for command 3. Each tap carries the complement of its letter. The moving addresses in the table explain the computation. The detector uses only the fixed window.
+
+\sectiontitle{Which write mattered?}
+Flip site 32 alone in a copy of the row at tick 818. At tick 7,090 the second generated bit at site zero changes from zero to one. No alarm occurs through that tick. Flipping just the original head at tick zero in a separate copy also suppresses the alarm through 7,090. Neither diagnostic establishes permanent silence.
+
+\sectiontitle{Where the construction fails}
+For each input the encoder chooses a starting time and translation of one common seed. The test is exact on all seven binary tapes of length at most two. Three stay silent forever. Tape \code{000} gives a false alarm at tick 1,022. An extra test of site $-7$ and sites 0 through 23 rejects that occurrence. Its later behavior on this tape remains open.
+
+\begin{center}\input{figures/seedtwo-contact.tex}\end{center}
+{\small\color{graytext}Sites 0 through 23 during the ten ticks ending at the first match. Time runs down. The green cells agree in the last row. The purple cells distinguish the generated bit on the left from the false alarm on the right.\par}
+
+\aside{Try \growlab{qecho}{the returning signal} on \code{10000}. The first instruction appends \code{10}. Two original zeros miss before the written one arrives at tick 2,518,450. This layout allows up to three trials.}
+
+\evidence{\notes{WATCH_HEAD_CANAL_DOCK_SEED}{Inputs and counterexample}\quad
+\source{WatchHeadCanalDockSeedSpaceResult}{Local filter}\quad
+\notes{WATCH_HEAD_CANAL_DOCK_ECHO}{Signal return}}
+
+\study{spanreturn}{QUEUE \quad / \quad DISTANCE}{A long return to a fixed detector}
+A different layout lets us vary the distance from a generated head to a fixed alarm. Place a 28-bit word at $a=9+13n$, with $n\geq0$, low bit first. The background repeats every 143 sites to the west and is zero to the east. The two inputs differ only at $a+21$.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llrl@{}}
+\toprule
+Input & Initial patch & Generated mark & First \code{0011} at $-2$ through 1\\
+\midrule
+\code{01} & \code{0xd936c78} & none & never\\
+\code{11} & \code{0xdb36c78} & 786 & $7{,}597+26n$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Use program $[1,\varepsilon,\varepsilon]$ and mark phase two. On \code{11}, the first command writes a one. At tick 770 the tape again reads \code{11}. Deleting the last original one leaves the new one at the head at tick 786. Tap 7 is now at site $a+796$. Following these steps requires the program, initial age and tap addresses. The alarm needs only four stationary cells.
+
+\sectiontitle{Time of arrival and final outcome}
+In a diagnostic run, flip only the generated tap at tick 786. The first alarm moves to $9{,}709+26n$, a delay of 2,112 ticks at every distance. The bit affects arrival time, but the alarm still fires. On the negative input the state at tick 9 already guarantees permanent silence.
+
+\aside{\textbf{A veto with a known deadline.} Add the same precomputed receiver strip to both inputs. The positive run first reports at tick 537,893. The negative input and the diagnostic change both give permanent silence. This receiver expects a signal during a known interval.}
+
+\sectiontitle{What would make a general return?}
+The first construction allows arbitrary travel distance but tests the generated bit at one known time. The prepared receiver turns that test into a permanent decision. A general receiver would have to handle a first genuine mark after an unbounded number of failed trials on one installed row.
+
+\evidence{\notes{COMPASS_QUEUE_FLARE_SPAN}{Installation and replay}\quad
+\source{CompassQueueFlareSpanSignal}{Direct return}\quad
+\source{CompassQueueFlareSpanFeedResult}{Prepared receiver}}
+
+\study{canalspeed}{FIXED DETECTORS \quad / \quad FIRST CONTACT}{How fast can a packet travel?}
+In a 533-cell repeating background the local clock cycles every 13 ticks. Moving 41 sites west advances its phase by one tick. Place stations at $b,b-41,b-82,\ldots$ and test for \code{01} starting at each station on every tick.
+
+\sectiontitle{The fastest packet}
+Fill the half-line through $b$ with phase 11 of the background. Write \code{1101101101010000} at $b+1$ through $b+16$, in that order. Leave all sites farther east arbitrary. The same sixteen bits reappear at each first contact, so the packet can make the next trip.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (158,40);
+\foreach \x/\y/\s/\t in {136/9/0/0,98/17/41/129,60/25/82/258,22/33/123/387}{
+  \draw[rule,thick] (\x,6)--(\x,36);
+  \node[font=\scriptsize,anchor=south,text=graytext] at (\x,6) {$b\ifnum\s>0 -\s\fi$};
+  \fill[teal] (\x,\y) circle (1.5);
+  \node[anchor=west,font=\scriptsize,text=ink] at (\x+2,\y) {$t=\t$};
+}
+\foreach \x/\y in {136/9,98/17,60/25}
+  \draw[teal,thick,->] (\x-2,\y+.4)--(\x-36,\y+7.6);
+\end{tikzpicture}
+\end{center}
+Even replacing the packet and the entire eastern continuation cannot trigger station $b-41n$ before tick $129n$. Thus the illustrated first-contact times attain the speed limit for this background.
+
+\sectiontitle{How to check infinitely many possible inputs}
+At the next station 41 cells to the east are known. For each possible prefix, try both values of the next eastern cell and discard bits no longer needed. This even allows a fresh arbitrary choice at every tick. Lean checks 1,437 prefixes in 130 time bands. At tick 129 the half-line through the new station again has phase 11, so the bound applies again on the same orbit.
+
+More generally let the initial phase be $p=1,\ldots,13$, using 13 for phase zero. At station $n\geq1$ the minimum is $129n+11-p$. Each phase has a seed of at most six bits attaining this bound, with zeros beyond it. For phase zero use \code{10111}.
+
+\evidence{\notes{WATCH_HEAD_CANAL_FRONTIER}{All thirteen seeds}\quad
+\source{WatchHeadCanalFrontierLimit}{Bound}\quad
+\source{WatchHeadCanalFrontierWindow}{Guard}\quad
+\source{WatchHeadCanalFrontierFast}{Sharpness}}
+
+\study{reversetime}{QUEUE \quad / \quad RETURN TIME}{A bound from both directions}
+Suppose that on every positive input some genuine marked tap can influence a fixed receiver within a delay of $D+ft$, where $t$ is the elapsed time at the mark. We need not know which mark works. If $f$ is strictly below the applicable bound, this promise makes the source marking problem decidable.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Length at the mark & Any periodic west & Standard west\\
+\midrule
+At least 1 & $3/7$ & $14713/21853$\\
+At least 2 & $35/39$ & $267429/284089$\\
+At least 3 & $291/295$ & $1279331/1289327$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The receiver occupies a bounded window and $D$ may be any computable function of the input. The standard western background is the 533-cell pattern in phase zero. The first row allows a singleton one. Negative runs require no timing promise.
+
+\sectiontitle{Why looking backward helps}
+In moving coordinates $F(t,i)=x(t,i+t)$ the tap $p$ is the rightmost difference between rows 0 and $T$ for a doubled clock interval $T$. If $p$ lies far inside the western background, a long strip to its east agrees. From tick zero the \readat{canalspeed}{intact background} extends into this strip. Its boundary retreats at most $170/129$ moving sites per tick, up to rounding.
+
+Work backward too. One output and two eastern neighbors determine the previous bit. On this background all four starting pairs synchronize after a short prefix. Repeating loses at most $147/17$ sites per tick on average and preserves the difference at $p$. If the two descriptions cover both $p$ and $p+533$, the forward one makes these bits equal and the backward one makes them different.
+
+\sectiontitle{A finite decision}
+This contradiction bounds the westward displacement by $(24990/21853)T$ plus 577 sites. At command $k$, $T=2P8^k$ for strobe period $P$. A signal can move west by at most one site per tick. Substituting the actual launch time bounds $8^k$ in terms of the input and placement for the fractions indicated. Search only through that command bound. Equality, slower returns and other encodings remain open.
+
+\evidence{\notes{WATCH_HEAD_CANAL_SPEED}{General case}\quad
+\notes{WATCH_HEAD_CANAL_REVERSE}{Both directions}\quad
+\source{WatchHeadCanalFrontierMeet}{Middle}\quad
+\source{WatchHeadCanalFrontierSearch}{Reduction}}
+
+\study{beatone}{CYCLIC TAG SYSTEMS \quad / \quad ONE TICK PER STEP}{One tick per cyclic tag command}
+On a restricted input family for a 36-phase cyclic tag program, the first \code{01} at sites 0 and 1 occurs at the exact tick numbered by the first marked command. Count both ticks and commands from zero. With no mark, the pair avoids \code{01} forever, even as the source tape keeps growing.
+
+\sectiontitle{What the program computes}
+Choose a height $h$ and set $H=2^h$. The tape encodes $H-1$ mask bits and a bound $n$ from 0 to $H-1$. A set bit qualifies if its index $i$ satisfies $i<n$. As the program consumes and writes words, the first qualifying test produces a mark in phase 15. A permanent sentinel at $H-1$ can never qualify.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrlrr@{}}
+\toprule
+$h$ & $n$ & Mask & First marked command & First \code{01}\\
+\midrule
+1 & 1 & \code{1} & 24,783 & 24,783\\
+1 & 0 & \code{1} & none & never\\
+2 & 3 & \code{011} & 212,091 & 212,091\\
+2 & 3 & \code{001} & 232,215 & 232,215\\
+2 & 2 & \code{001} & none & never\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Which cell holds the head?}
+At every live visit to phase 15, site 1 holds the actual head. One tick earlier sites 0 through 2 read \code{00} followed by that bit. Setting site 2 in a diagnostic copy determines the next alarm value. The entire physical row identifies the live input and command uniquely. The alarm uses just the pair.
+
+\aside{\textbf{What the encoder supplies.} Height and index determine every possible test time. The encoder places a packet for each enabled slot and builds a western cutoff from the bound. Rule 30 determines which packet reaches the station. This timing result leaves open how to generate tests after arbitrary writes.}
+
+\evidence{\growlab{qbeat}{Live comparison}\quad\notes{WATCH_HEAD_CANAL_BEAT}{Layout}\quad
+\source{WatchHeadCanalBeatSimulation}{Every tick}\quad\source{WatchHeadCanalBeatUnique}{Determinism}}
+
+\study{borrowswap}{GENERATED HEADS}{Can one bit replace a whole pass?}
+A fixed cyclic tag program compares tallies $m,n$ with $0\leq m<2^h$ and $0\leq n\leq2^h$. A stationary 193-cell detector matches exactly once if $m<n$. Otherwise the tape keeps growing and the detector stays silent. At each pass a single queue bit summarizes the lower binary digits already read.
+
+\sectiontitle{What that one bit means}
+On pass $i$ write $u=\lfloor m/2^i\rfloor$ and $d=\lfloor n/2^i\rfloor$. The head $c$ is one when the discarded part of $m$ is smaller than that of $n$. Initially $c=0$. Equal next digits preserve the comparison. Unequal digits decide it afresh.
+
+\begin{center}
+\begin{tabular*}{.84\linewidth}{@{\extracolsep{\fill}}ccll@{}}
+\toprule
+$u\bmod2$ & $d\bmod2$ & Next head & Physical operation\\
+\midrule
+0 & 0 & $c$ & Keep\\
+0 & 1 & 1 & Set\\
+1 & 0 & 0 & Clear\\
+1 & 1 & $c$ & Keep\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{A diagnostic substitution}
+Choose two inputs of equal height with the same remaining quotients $u,d$. Replace a sampled head in one run with the corresponding bit from the other. Every later sampled head and every future detector reading agrees with the donor. Forcing a value $v$ gives the exact test $u<d+v$. When $u=d$, that one bit decides the outcome.
+
+Every prescribed finite sequence of intermediate heads is possible. One report can depend on each bit of an arbitrarily long final run of high heads. The replacements test that dependence in separate copies. The original runs proceed unaided.
+
+\aside{\textbf{Bounded command times.} Padding the input with $2^h$ copies of a growing symbol allows time for the final transmission. Each source step takes 1 through 1,020 ticks. The patch grows as $4^h$, and the height determines the last candidate time.}
+
+\evidence{\notes{COMPASS_BELL_CREST_BORROW}{Comparison}\quad\notes{COMPASS_BELL_CREST_SWAP}{Substitution}\quad
+\notes{COMPASS_BELL_CREST_TRAIN}{Padding}\quad\source{CompassBellCrestTrainShadow}{Agreement}\quad
+\source{CompassBellCrestTrainClock}{Limit}}
+
+\study{torchlist}{STATIONARY READOUT}{Commands from the initial row}
+On a period-15 background the initial row can specify a finite sequence of commands for comparing counts. Put the command word on the right and a threshold $K$ and selector on the left. The two halves share only the word length.
+
+\sectiontitle{Why the detector can count}
+The first command starts at tick 140. Each successive command lies 30 sites farther west. After 55 ticks a pair appears 17 sites west of the current command. Its right cell sets the delay to the next command. An input one saves 84 ticks relative to a zero.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}cccrl@{}}
+\toprule
+Input & Command & Pair & Next delay & Active tag phases\\
+\midrule
+0 & 1 & \code{01} & 140 & 42, 390\\
+1 & 0 & \code{00} & 56 & 27, 375\\
+\bottomrule
+\end{tabular*}
+\end{center}
+After consuming its initial tape, a fixed cyclic tag scanner executes the two listed active instructions for each bit in order. The total time saved records the number $S$ of ones. A stationary detector watches sites 0 and 1 for the first \code{01}. The selector chooses $S>K$, $S\geq K$, $S\ne K$ or unconditional acceptance.
+
+\sectiontitle{Try a threshold of one}
+Select $S\ne K$. For $K=1$, words \code{01} and \code{10} stay silent forever. Both \code{00} and \code{11} report. With $m$ bits put $N=170(m+1)+3$. If $S>K$ the first report is at $70N-84S$. All other positive cases report at $70N+36-84K$.
+
+\aside{\textbf{Preparing the row.} Read the word backward and use one of two inverse operations per symbol. Their durations differ. Eighteen background bits suffice to recover a predecessor pair, so only a finite region changes. Rule 30 then runs alone, with the number of independent commands fixed in advance.}
+
+\evidence{\notes{COMPASS_BELL_SEVEN_TORCH}{Stationary traces}\quad
+\source{CompassBellApertureSevenTorchControl}{Joint run}\quad
+\source{CompassBellApertureSevenTorchInverse}{Inverse scan}}
+
+\study{livechain}{GENERATED CONTROL \quad / \quad WORD COMPARISON}{A gate that writes its own switch}
+In one layout the result of each gate controls the next one indefinitely. Start two runs differing only at site zero. Call its initial bit $b$. At tick $88n$, site $J=-63n$ holds $e=b\mathbin{\mathrm{XOR}}(n\bmod2)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (158,37);
+\foreach \x/\t/\v in {21/0/1,79/88/0,137/176/1}{
+  \node[text=graytext,font=\scriptsize] at (\x,31) {Tick \t};
+  \fill[navy,rounded corners=1.5pt] (\x-15,11) rectangle (\x+15,26);
+  \node[text=white,font=\small\ttfamily] at (\x,18.5) {e = \v};
+}
+\foreach \x in {21,79}{
+  \draw[teal,thick,->] (\x+16,18.5)--(\x+42,18.5);
+  \node[text=teal,font=\scriptsize] at (\x+29,22) {NAND};
+  \node[text=graytext,font=\scriptsize] at (\x+29,7) {63 sites west};
+}
+\end{tikzpicture}
+\end{center}
+Ten ticks into a round, $J-6,J-5$ hold $e$ and its complement. Site $J-4$ holds one. The next switch is $\mathrm{NAND}(e,1)$, so it alternates forever. Clear just the datum at $J-4$ in a diagnostic copy. Every later switch changes if the current one was on, and none changes if it was off.
+
+\sectiontitle{A queue bit can choose a comparison}
+In a separate construction a generated tap chooses which bit $b$ to count in two literal words $u,v$. The stationary 65-site detector eventually matches exactly when
+\[
+    \operatorname{count}(b,u)<\operatorname{count}(b,v).
+\]
+For $u=\mathtt{001}$ and $v=\mathtt{011}$, counting ones passes since $1<2$. Counting zeros fails since $2<1$ is false. Changing just the arriving tap in a diagnostic run reverses the selection.
+
+At the chosen instant the one branch is starting a marked instruction. The zero branch is still rewriting the queue. The encoder prepares an inverse strip for this single scheduled comparison.
+
+\aside{The first layout repeats a simple switch indefinitely. The second lets a generated queue bit control one physical comparison. The open step is to feed a succession of generated decisions into the same receiver.}
+
+\evidence{\notes{HIDDEN_TILE_LIVE}{Control bit}\quad
+\source{HiddenTileLiveCycle}{Effect}\quad
+\notes{FORWARD_LOOM_ESCORT}{Word selection}\quad\source{ForwardLoomEscortCode}{Encoding}}
+
+\study{drum91}{A STATIONARY RECEIVER}{A receiver that waits for a release}
+West of a positive site, install a background of period 13. It moves one site west every seven ticks. No phase contains \code{11001}. A stationary receiver watches sites $-4$ through 0 for that word on every tick.
+
+\sectiontitle{A missed trial can be followed by another}
+Change one zero of the background to a one at $13m+26$. Leave all sites farther west unchanged. Trials at site 13 can miss arbitrarily many times before this signal arrives.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Change & First high at a trial & Earlier misses & First \code{11001}\\
+\midrule
+None & never & infinitely many & never\\
+Site 26 & 87 & 0 & 182\\
+Site 39 & 178 & 1 & 273\\
+Site $13m+26$ & $91m+87$ & $m$ & $91m+182$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Site 13 first rises unexpectedly two ticks before the successful trial. Its neighbor 12 is already high, so the OR in Rule 30 masks this early signal. At the trial itself site 12 is low and its next value depends on the incoming bit. In a separate copy of the untouched background, raising site 13 at any trial produces a first alarm 95 ticks later.
+
+\sectiontitle{Can a marked tap supply the release?}
+Local tests at a moving edge can certify that the background remains intact. This edge belongs to the proof. The receiver receives no steering commands. A release at a compatible position and phase suffices, whatever lies farther east.
+
+\aside{\textbf{A restriction on the connection.} For a direct launch from a ray periodic from tick zero with period $p$, a qualifying mismatch beside a low western neighbor requires $t<p+91$. Thus a period-512 ray cannot directly supply the \readat{spanreturn}{tick-786 launch}. An intermediate relay could change the geometry.}
+
+\evidence{\notes{HIDDEN_TILE_DRUM}{Launch conditions}\quad\source{HiddenTileDrumSeed}{First hit}\quad
+\source{HiddenTileDrumHigh}{Listening}\quad\source{HiddenTileDrumRay}{Bound}}

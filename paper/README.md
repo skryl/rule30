@@ -1,117 +1,99 @@
-# Reproducing the whitepaper and screen recording
+# Programming Rule 30
 
-## Complete whitepaper
+Aleksey Skryl and Astra 6.3
 
-Run these commands from the repository root. The PDF uses Node 20+, XeLaTeX,
-TikZ, Open Sans and DejaVu Sans Mono. The sample strips, opcode table and ASCII
-table are generated from the same Rule 30 engine used by the lab.
+[Read the book](https://rule30.computer/rule30-computer.pdf) ·
+[Download the TeX source](https://rule30.computer/rule30-book-source.tar.gz) ·
+[Run the examples](https://rule30.computer/) · [Browse the guides](../guide/README.md)
 
-```sh
-make whitepaper
-```
+The book follows a question from a single gate to a whole program.
+Which part of a calculation takes place in the cells? A returning bit, a
+queue reconstructed by a reader and an alarm observed at a fixed site give
+different kinds of evidence. [Chapter 19](book/universality/19-routes.tex)
+compares the approaches. Whether Rule 30 can perform universal computation
+remains open.
 
-The [paper](https://rule30.computer/rule30-computer.pdf) starts with the
-[goal and reading guide](https://rule30.computer/rule30-computer.pdf#page=2).
-In `computer.tex` the proof revision pins every source link and the
-chapter order determines the page numbers. `guide.tex` introduces
-the target and provides a two-page directory.
+## Find a chapter
 
-| Part | Source files |
-| --- | --- |
-| Programs and finite control | `programs.tex`, `states.tex` |
-| Signals and feedback | `signals.tex`, `travel.tex` |
-| Memory and writes | `memory.tex`, `rewrites.tex`, `routing.tex`, `decisions.tex`, `select.tex` |
-| Timing and arithmetic | `control.tex`, `returns.tex`, `timing.tex`, `branches.tex`, `transfers.tex`, `comparisons.tex`, `equality.tex`, `walk24.tex` |
-| Growing storage | `growth.tex`, `access.tex`, `wordcycle.tex`, `expansion.tex`, `watched.tex`, `deadline.tex`, `stations.tex`, `pulse.tex`, `pairread.tex`, `feedback14.tex`, `slots.tex`, `tide.tex` |
-| Scans and transformations | `scans.tex`, `links.tex`, `observation.tex`, `bounds.tex`, `sweeps.tex`, `tagqueue.tex`, `alarms.tex`, `flags.tex`, `detection.tex`, `trials.tex`, `oscillators.tex`, `direct.tex` |
-| Six routes, the external test and limits on local signals | `paths.tex`, `universality.tex` |
+| Part | Chapters | Contents |
+| --- | --- | --- |
+| [Machines](book/machines/) | 1–3 | A two-bit computer, ternary registers, cyclic tag systems and two counters |
+| [Circuits](book/circuits/) | 4–12 | Gates, physical feedback, memory, addresses, timing, arithmetic, growth and scans |
+| [Structures](book/structures/) | 13–18 | An illustrated dictionary of 208 structures, growing words, alarms, receivers and clock signals |
+| [Universality approaches](book/universality/) | 19–21 | Six approaches, a halting reduction with an external verifier, a control experiment and limits on local alarms |
 
-Each chapter starts a page. A chapter ID links its entry in the guide to
-the text regardless of page order. The figure generator `traces.mjs`
-checks the diagrams against the physical runs before typesetting. That
-includes the returning pair, three sweeps, computed enable, gated edge,
-stationary readouts and all seven passes of the growing word. It also
-checks the new pairs, the returning seven-cell reader, the first write,
-the moving marker and the hexadecimal detector on both outcomes.
-The four-cell Rule 110 figure samples the actual 16-cell packets from
-one run, with their physical codes checked against the decoded ring.
-Additional traces check the four-state register, readback after a reset,
-stationary samples and the timing of stored decisions. They also check
-both comparison examples, the Gray-code updates and the two probe
-cards, and generate the moving receiver's trace. The gate windows, recurring
-equality, two-word scans and ternary branches are checked as well. The final checks cover the walk,
-allocation and reuse, remote width control, two cyclic tag traces and the
-same physical pulse on a marked and an unmarked input. Bell gate samples,
-stationary reports and single-cell diagnostics are also checked.
-The flag chapter checks all four storage times on a common seed.
-The Seed comparison reconstructs both detector histories from the
-common Lean strip, checks the two first contacts and draws the last
-ten rows of each window.
-The single-site example checks all 486 readings for each input.
-The oscillator chapters draw two pairs of 13-cell windows on consecutive
-ticks. The generator checks both eleven-tick blocks on each central
-column and the first disagreement in each ordinary and edited run.
-To check the finished PDF's outline, internal links,
-page numbers and source paths locally, install PyMuPDF and run
-`python3 paper/check_pdf.py` from a checkout containing the pinned revision.
-When republishing, update the page links in the root README as needed.
+The [contents](book/contents.tex) list the chapters. Each part has an
+overview, numbered chapter files and an `openings` folder for the introductory
+examples. A study usually fits on one page. Its **Sources** line leads to
+the proof, replay or simulator that supports the example. The
+[appendix](book/back.tex) explains how to check a claim and lists the references.
 
-## Recording the simulator
+## Typeset the downloaded edition
 
-To record the simulator install Playwright and Chromium as described in
-the root README. FFmpeg with libx264 is also required. The recording script
-uses Playwright's virtual clock to capture all 316 ticks exactly once,
-plus short holds before and after execution. The embedded GIF is a shorter,
-lower-frame-rate preview of the recording. Neither file is loaded by the
-simulator.
+The [source archive](../docs/rule30-book-source.tar.gz) contains
+[main.tex](book/main.tex), the complete text and all the generated figures.
+Extract it into an empty directory. Run these commands there with a current
+TeX Live installation including pdfLaTeX, TikZ, Latin Modern, Charter,
+the Helvetica-compatible fonts, `microtype`, `ragged2e` and `bookmark`.
 
 ```sh
-node paper/record.cjs https://rule30.computer/
-make demo-gif
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-Omit the URL to record a local copy on port 3000. Keep the default
-program selected. The script checks every tick number and the final output.
+Open `main.pdf`. The later passes resolve page numbers, cross-references and
+the PDF outline. No repository checkout, network access or figure generator
+is needed to typeset this edition.
 
-## Rebuilding the offline simulator
+## Rebuild from the repository
 
-The site in `docs` runs without a build. A packed WebAssembly kernel
-accelerates larger experiments. To regenerate the checked-in binary from
-`lab_kernel.c`, install Clang with the wasm32 target and LLD, then run
-`make site-kernel`. JavaScript provides an equivalent fallback for
-browsers without WebAssembly SIMD.
-
-To regenerate the single-file download, use Node 20+, esbuild 0.25.12
-and Python 3. The export includes the program constants, templates,
-fonts, font licenses and CSS. The PDF, recording and external source
-links still need an internet connection.
+Use Python 3.10 or later, Node.js 20 or later and the TeX packages above.
+From the repository root, run the following command.
 
 ```sh
-tools=$(mktemp -d)
-npm install --prefix "$tools" esbuild@0.25.12
-NODE_PATH="$tools/node_modules:$NODE_PATH" make site-offline
-node tests/offline.cjs
+make book
 ```
 
-The last command needs Playwright and Chromium. It extracts the archive,
-disables networking, loads the extracted HTML in memory and checks the fast and
-fallback implementations. Rebuild after changing any simulator file.
+The [builder](build.py) runs two generators and bundles the result with
+the TeX sources. It extracts the archive in a fresh directory, runs pdfLaTeX
+three times and checks for typesetting errors, missing characters and
+unresolved references. Only after a successful build does it replace the
+[published PDF](../docs/rule30-computer.pdf) and
+[archive](../docs/rule30-book-source.tar.gz). The older `make whitepaper`
+command invokes the same build.
 
-## Regenerating the Readback circuits
+- [traces.mjs](book/traces.mjs) checks program output, diagrams and
+  measurements against the simulator. Examples include the opcode table,
+  moving registers, arithmetic, the four-cell Rule 110 ring and detectors.
+- [atlas.mjs](book/atlas.mjs) renders the [structure dictionary](../guide/structures.md)
+  and alphabetical index from the site's seeds. It checks each visible
+  interior update against its three predecessors. A cropped edge can depend
+  on a neighbor outside the picture.
 
-Run `make site-storage` to regenerate the storage, memory, growth and
-controller tables in `docs/`. They hold initial conditions, compiler constants and
-tap positions. [four-data.py](four-data.py) packs the 48 initial program
-columns from the [Lean dictionary](../Rule30/CompassFourTable.lean).
-[watch-pace.py](watch-pace.py) shares equal subtrees of the [pace proof](../Rule30/WatchTreePace.lean) to certify silence from simulated passes.
-The browser computes the reported cells from the seed.
-The parity player reconstructs a moving register strip and a fixed detector
-strip from the initial row and only two boundary bits per tick. Run
-`make orbit_fast` and `python3 paper/parity-strips.py --check` to verify
-those measurements against the full light cones. Regenerate without
-`--check`. The program tests also compare both strip digests, all 155
-two-high FIFO classes and the assisted source traces.
+## Check an edition before publishing
 
-`make site-check` compares 4,668 memory and readback rows against independent
-Python encoders and the native orbit runner. Use `make site-browser` to
-test the controls and layout, then rebuild the offline copy as above.
+The optional [PDF checker](check_pdf.py) needs PyMuPDF and local Git history
+containing the cited revisions. Run it in a Python virtual environment.
+
+```sh
+python3 -m pip install pymupdf
+make book-check
+```
+
+The checker compares the archived TeX with the working tree, checks every
+page bookmark and internal destination, and compares the index, field guide
+and chapter links. It verifies cited Git paths at their recorded revisions
+and checks the book links in the [project overview](../README.md).
+It runs offline. Use the [browser tests](../tests/README.md#simulator-and-browser)
+to check the interactive examples.
+
+For a new edition, edit the [chapter order](book/chapters.tex) and
+[contents](book/contents.tex) together. Keep existing study IDs stable so
+references still reach the right page. If pagination changes, update the
+page links in the project overview and [reading guides](../guide/README.md).
+The [style file](book/style.tex) pins evidence to a Git revision. Some cited
+files have since moved into the [research directory](../research/README.md).
+
+The [site scripts](../scripts/README.md) cover recording the demonstration,
+generating browser data and packaging the offline laboratory.

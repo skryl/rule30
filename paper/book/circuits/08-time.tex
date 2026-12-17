@@ -1,0 +1,459 @@
+\beginchapter{ch-time}{Clocks, lengths and arithmetic}
+\input{circuits/openings/time.tex}
+
+\beginlist
+\liststudy{10}{An integer in a moving position}
+\liststudy{11}{A clock that reads a count}
+\liststudy{12}{Testing an integer polynomial}
+\liststudy{13}{A conditional program that repeats}
+\liststudy{15}{A bit chooses the next receiver}
+\liststudy{addressing}{A computation selects a memory word}
+\liststudy{alarm}{An alarm that keeps ringing}
+\liststudy{roundtrip}{Send a bit out and get it back}
+\liststudy{capture}{Has this pair appeared yet?}
+\liststudy{sensor}{Return to a changing input}
+\liststudy{quick}{Eight ticks from one NAND to the next}
+\liststudy{lifetime}{A bit changes the timing forever}
+\liststudy{sampler}{A stationary NOR every 54 ticks}
+\liststudy{mixer}{Three commands and a lasting alarm}
+\finishlist
+
+\study{10}{TIMING}{An integer in a moving position}
+Keep the three trit codes and add two 326-cell packets whose duration depends on the starting state. Packet \code{P} acts like \code{B} but takes 228 ticks from state 2. Packet \code{N} acts like \code{A} but takes 204 ticks from state 1. All other cases take 216 ticks.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}cclrr@{}}
+\toprule
+Sign & Pair & State path & Ticks & Extra beats\\
+\midrule
+\code{+} & \code{BP} & $1\to2\to1$ & 444 & $+1$\\
+\code{-} & \code{NA} & $1\to0\to1$ & 420 & $-1$\\
+\code{.} & \code{AA} & $1\to0\to1$ & 432 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each pair restores the starting state. A beat lasts twelve ticks. From state 1, add one beat for each plus sign and subtract one for each minus sign. A dot adds no delay. Finite strings of signs can represent any integer.
+
+\sectiontitle{A common read time for all signs}
+For $n$ packets, place the trit at site $118n$, the commands to its left and copies of the 20-cell block \code{00001000111000111111} farther left. If the program adds $h$ beats, it finishes after $216n+12h$ ticks. The trit then starts at site
+\[
+ 118n+(216n+12h)-326n=8n+12h .
+\]
+We want to read at tick $228n$. Since $h\le n$, the interval still to come lasts $n-h$ beats. Each beat of padding preserves the trit and moves it eight sites left. Its final position is
+\[
+ 8n+12h-8(n-h)=20h .
+\]
+For \code{++-} the six packets give $h=1$. At tick 1,368 the trit starts at site 20. For \code{++.} it starts at site 40 at the same tick. Compare successive cells with the repeating background. The first mismatch reveals the displacement.
+
+\aside{\textbf{Reading versus acting.} An observer can recover the count from the position. For the count to affect a later operation, the displacement must change how two patterns interact. A collision with a clock does exactly this.}
+\evidence{\source{Displacement}{Counter}\quad\source{Square}{Squares}\quad
+\href{\site\#circuits?demo=weighted}{Try a signed word}}
+
+\study{11}{ZERO TEST}{A clock that reads a count}
+Put the 27-cell header \code{101101111000000111000111111} beside two 20-cell guard blocks. Treat site $i+t$ at tick $t$ as position $i$. With its guard intact the header returns every 384 ticks. Thirty-six ticks after a return its first sixteen cells encode trit 1. If trit 2 reached the guard at the return, these cells instead encode trit 0.
+
+\sectiontitle{Separating zero from the smallest positive delay}
+Suppose $n$ commands restore trit 1 with a delay of $h\ge0$ beats. Run them three times, then swap trit 1 to 2. Add padding to bring the time without delays to $32s$ beats, where
+\[
+ s=\left\lceil\frac{54n+18}{32}\right\rceil .
+\]
+The trit arrives after $32s+3h$ beats. Read the clock at tick $384s+36$. It gives trit 0 for $h=0$ and trit 1 for $h>0$. Even for $h=1$ the trit reaches the guard only at the sample, too late to affect the preceding 36 ticks. Bit 8 distinguishes the two outputs.
+
+The same next instruction can use either result immediately. For instance, \code{BP} takes 432 ticks from state 0 and 444 ticks from state 1.
+
+\sectiontitle{Add a count to another number}
+A countdown version checks the clock every 384 ticks. Each 1 means one more unit remains. The first 0 ends the count. A register on the left advances with each poll. At the stop it represents $m+h\bmod 2^r$, with precision $r$ chosen at initialization.
+
+\begin{center}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}rccc@{}}
+\toprule
+Tick & More? & Physical taps & Phase\\
+\midrule
+\rawinput figures/adder.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For $r=3$ and $m=7$ the input \code{++} adds two. The cells at $t-3,t-6,t-7$ distinguish eight phases. In this code \code{010} means 7, so the sum wraps to 1. The input length and precision fix the first poll time. The delay determines when polling ends.
+
+\evidence{\source{ZeroTest}{Zero test}\quad\source{Accumulator}{Addition}\quad
+\runlab{add\&state=7}{Watch the addition}}
+
+\study{12}{ARITHMETIC}{Testing an integer polynomial}
+Encode $z$ by a program that preserves its trit and adds $(0,z,-z)$ beats from states $(0,1,2)$ respectively. The packets \code{BPBNAB} encode 1. Joining programs adds their delays. Placing a program $V$ between two \code{B} packets swaps the last two delays, negating the number.
+
+\sectiontitle{Multiply without supplying the product}
+Let $V$ represent $z$. Read the multiplier one sign at a time. For each sign, append the corresponding sequence below in execution order. Spaces only separate groups.
+
+\begin{center}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}clc@{}}
+\toprule
+Sign & Two copies and eight swaps & Extra times\\
+\midrule
+\code{+} & \code{A V A\ \ ABA V ABA} & $(0,z,-z)$\\
+\code{-} & \code{AB V BA\ \ BA V AB} & $(0,-z,z)$\\
+\code{.} & \code{AA V B V B AA AA} & $(0,0,0)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The swaps around each copy permute its delays and restore the trit. Joining a sequence per sign multiplies $z$ by the signed sum. More generally, compile an expression $P$ into a function that takes a program encoding $z$ and returns one encoding $Pz$. For addition, concatenate the two output programs. For multiplication, compose the functions. This works at any depth.
+
+\sectiontitle{One equation, one physical cell}
+Apply the compiler for $P^2$ to the program for 1, then run the zero test. Shift the initial patch so the deciding cell lies at site zero. For $P=XY-Z$ the two examples differ in the third input sign. Both have blank backgrounds.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}crrcc@{}}
+\toprule
+$XYZ$ & Patch size & Tick & Sites $-8$ to 7 & Site 0\\
+\midrule
+\rawinput figures/product.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The first equation holds and the second fails. Input signs choose among templates of equal size. The expression and input lengths fix the site and tick. This checks a proposed tuple. Finding a tuple that works can still require an unbounded search.
+
+\evidence{\source{Polynomial}{Zero test}\quad
+\source{Diophantine}{Integer check}\quad\runlab{product}{Compare the two products}}
+
+\study{13}{CONTROL FLOW}{A conditional program that repeats}
+Give each instruction two expressions $P,Q$ and an incoming flag $b$. Test $P$ for $b=0$ and $Q$ for $b=1$. Write 0 if the selected expression vanishes and 1 otherwise. The next instruction receives this trit. Any finite number of tests can follow one another.
+
+Let $U,V$ encode $P^2,Q^2$. In \code{A U A V}, an incoming 0 moves to 1 during $U$ and back to 0 during $V$. An incoming 1 takes the opposite path. The delay equals the chosen square. Run three copies, then apply \code{BMB} to send either flag to trit 2. The clock header converts the delay to a new flag at a fixed tick.
+
+\sectiontitle{Flip, hold, repeat}
+Command \code{X} tests the constants 1 and 0, so it flips the flag. Command \code{H} tests 0 and 1, so it preserves the flag. Both take 6,180 ticks and move 3,209 sites left. Green marks the flag.
+
+\begin{center}\input{figures/branch.tex}\end{center}
+
+\sectiontitle{How one round prepares the next}
+Either branch exposes the same two bits to the left of the clock for the required interval. In the frame moving right, recover a previous bit by taking the desired next bit XOR the OR of its two earlier neighbors on the right. Scanning from right to left requires just four states per tick.
+
+Let $G$ prepare one round from the tape required afterward. The combined scans form a finite machine. The packets at the start give it a nonempty prefix, so it emits a bit before needing the corresponding input. Feed each output back as that input. The resulting tape $Y$ satisfies $G(Y)=Y$. The machine eventually revisits a state, so $Y$ has a periodic tail.
+
+The same tape returns to the left of the new trit after every round, for either starting flag. The expressions and operands stay fixed. Only the flag changes from one round to the next.
+
+\evidence{\source{Branch}{Branch}\quad\source{BranchLoop}{Loop}\quad
+\source{FiniteDriver}{Period}\quad\runlab{branch}{Run XH}}
+
+\study{15}{DATA-DEPENDENT TIMING}{A bit chooses the next receiver}
+A decision can change the time of the next operation. A 40-cell clock can hold, flip, clear or set a bit. It also offers two conditional delays and a fixed speedup. One repeating program writes a bit, flips it, waits two extra beats if the result is zero and reads it back. The rounds alternate between 1,548 and 1,524 ticks.
+
+Flipping one written bit reverses that order. Either way, two rounds take 3,072 ticks and move the reader 1,448 sites left. At every such common checkpoint the two runs disagree. A second clock uses 230 cells to test for phase 2 of a four-phase cycle and can write the result back.
+
+\sectiontitle{A chain of physical encounters}
+Start another circuit with $U,V$ at sites 17 and 18. At tick 11 site 11 gives $S=(\neg U)\land V$. One value activates a receiver after three writes, the other after four. Each receiver reads the last write and uses that value to activate the next receiver.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}r rrc rrc@{}}
+\toprule
+& \multicolumn{3}{c}{\code{11} gives three writes} & \multicolumn{3}{c}{\code{01} gives four writes}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Stage & Tick & Site & Bit & Tick & Site & Bit\\
+\midrule
+\rawinput figures/chain.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+For every $k\ge0$ read $S$ at tick $63+78k+16S$ and site $-15-40k+16S$. A marker set to one four ticks earlier identifies the right time, so the observer can follow the signal without computing the selector.
+
+\sectiontitle{Test whether the result matters}
+In a second run flip only the output at any stage. Exactly 78 ticks later and 40 sites to the left, the next output reverses. This establishes dependence for one step. The proof of indefinite operation covers the original run.
+
+A 178-bit window generates the program to the left. The same finite prefix and periodic tail suffice for all four inputs. Each receiver gets a fresh section of this fixed tape. The chain carries one bit between encounters.
+
+\evidence{\source{ClockLoop}{Retention}\quad\source{Crossing/Infinite}{Causality}\quad
+\source{Crossing/Tail}{Fixed tails}\quad\runlab{chain}{Watch the chain}}
+
+\study{addressing}{ARRAY LOOKUP}{A computation selects a memory word}
+A collision can start a counter. Two input bits control ten sites each, with no overlap. When both inputs are 1, marker \code{0000100011100001} appears at site 12 on tick 12. Carries then reach arbitrarily distant digits. For the other three inputs the marker never appears anywhere.
+
+\sectiontitle{Read the first match}
+Let $k$ be the first position with a 1 in both strings, counting from zero. One layout first signals at sites $-4$ through 11 on tick $36+240k$. A second layout stores independent data. Sites 12 through 27 first signal at tick $12+1{,}248k$, when site $-110$ holds data bit $k$. Without a match both detectors stay silent forever.
+
+\sectiontitle{Compute an address by counting matches}
+Count \emph{all} joint ones in two $n$-bit vectors. Write $k=\sum_i a_i b_i$ using ordinary addition. Supply $n+1$ independent data bits. Each pair of inputs costs 3,024 ticks plus 60 for a match. This extra travel determines where the register meets the stored data.
+
+Put $T=3{,}024n$ and allow $G=\lfloor T/20\rfloor+2$ empty blocks. The register crosses $G+k$ blocks at 96 ticks apiece. The first signal at sites 12 through 27 therefore occurs at
+\[
+  (T+60k)+96(G+k)=T+96G+156k.
+\]
+For inputs \code{101} and \code{111} with data \code{0010}, the index is 2. Site $-110$ gives 1 at tick 53,064. At tick 53,146 the bit reaches site $-20$, where the next step inverts it. At arrival all words from the selected index onward still had their original codes.
+
+\sectiontitle{Use the answer as another address}
+A further layout reads the data at the first set flag. The result selects one of two entries in the next table. Repeat for a finite list of tables, then let the last bit select a word in a separate array. With one set flag, table \code{10} and final memory \code{01}, only the source bit differs between the runs below.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Source at 192 & Result at 408 & Address & First hit & Data\\
+\midrule
+0 & 1 & 1 & 4,752 & 1\\
+1 & 0 & 0 & 4,596 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+With no flag the alarm stays silent. The table list fixes the number of lookups.
+
+\evidence{\notes{COLLISION}{Launch}\quad\notes{COLLISION_CHAIN}{First match}\quad\notes{COLLISION_MEMORY}{Memory}\quad
+\notes{COLLISION_DOT}{Counting}\quad\memlab{dot}{Run the example}\quad\notes{COLLISION_BANK}{Table chain}\quad\growlab{tables}{Run a table}}
+
+\study{alarm}{FIXED OUTPUT}{An alarm that keeps ringing}
+A result moving steadily past a fixed site can be read there only once. This receiver stores a decision and reports it every 17 ticks. The proof covers every tick from the start, including any time when a premature alarm might occur.
+
+\sectiontitle{Stop a finite-state computation}
+Start with the \readat{09}{three-state automaton}. Append at most five commands to send accepting states to 1 and rejecting states to 0. For $m$ packets in total, watch sites $-6$ through 1. On acceptance they show \code{00101011} exactly at
+\[
+ t=216m+21+17k\qquad (k=0,1,\ldots).
+\]
+On rejection the word never appears. For example, start in state 0, apply swap \code{A} and accept state 1. Three further packets classify the result. The first three reports are shown below.
+
+\begin{center}\input{figures/fixed.tex}\end{center}
+
+\sectiontitle{Report the result of an integer equation}
+The same sites can report an arithmetic result. The first seven cells identify the reporting tick. The eighth gives the answer to a \readat{12}{polynomial test}.
+
+\begin{center}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Pattern & Condition & Example at tick 18,873\\
+\midrule
+\code{00101010} & $p=0$ & Sum of \code{+-} is zero\\
+\code{00101011} & $p\ne0$ & Sum of \code{++} is two\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Let $n$ be the compiled length for $p^2$ and put $s=\lceil(54n+18)/32\rceil$. The first report occurs at $384(s+1)+36+21$. Only the word for the correct result appears, every 17 ticks thereafter. The input lengths determine the receiver. Changing only the signs leaves it intact.
+
+\sectiontitle{Report the last decision in a chain}
+In a finite chain of tests each answer chooses the next polynomial. The final bit can trigger this alarm. We reserve space using the known duration of the tests. A machine with an unknown halting time would need a receiver ready for any arrival.
+
+\evidence{\source{TritProgram}{Trit alarm}\quad\memlab{alarm}{Run the alarm}\quad
+\notes{POLYNOMIAL_LATCH}{Derivation}\quad\growlab{balance}{Test two signs}\\
+\source{PolynomialLatch}{Polynomial}\quad\source{BranchAlarm}{Branch alarm}}
+
+\study{roundtrip}{RETURNING SIGNALS}{Send a bit out and get it back}
+A wire usually carries a bit away from its source. Can a controller launch an operation at one site and later receive a usable result at that same site?
+
+\sectiontitle{A return to the launch site}
+Put bit $b$ at site 2,275. The table follows $b=1$. Setting just this input to 0 reverses every reported bit in the table.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrcl@{}}
+\toprule
+Tick & Site & Bit & Meaning\\
+\midrule
+0 & 2,275 & 1 & Launch\\
+22 & 2,275 & 0 & Outbound complement\\
+92 & 2,282 & 0 & Near the turn\\
+120 & 2,275 & 1 & Back at the launch site\\
+1,380 & 1,519 & 1 & Travelling left\\
+3,910 & 1 & 1 & Last cell of the fixed alarm\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The outgoing signal advances one site every ten ticks. After turning it moves six sites left every ten ticks. For input 1, the word \code{1100110000101011} at sites $-14$ through 1 first appears at tick 3,910 and recurs every 17 ticks. For input 0 it never appears. At distance parameter $n$ launch from site $1074n+2275$. The bit returns at tick $70n+120$ and the first positive report comes at tick $1860n+3910$.
+
+\sectiontitle{What can control the next trip?}
+\trial{A repeating program}Another layout returns a bit to site 1. A hold takes $179+70r$ ticks and a test takes $177+70r$. With both higher control bits clear, the test gives the NAND of the returning bit and the bit at site $-3$. A left background chosen for a fixed nonempty cycle can supply that cycle forever.
+
+\trial{A remote switch}In a period-101 background, clearing site $-12\,161$ produces the first moving marker at tick 13,500. An incoming register follows 26 ticks later. More distant switches allow arbitrarily late turns. Here the initial row fixes the switch. Making a decision during the run trigger a turn requires more.
+
+\evidence{\growlab{trip\&t=120}{Return to the sender}\quad\growlab{marker\&flip=1\&t=13500}{Clear a switch}\quad
+\source{RoundTrip}{Return test}\quad\notes{RETURN_LOOPS}{Cycles}\quad\notes{MARKER_TRACK}{Switches}}
+
+\study{capture}{CAPTURING A RESULT}{Has this pair appeared yet?}
+A five-cell generator cycles through \code{00}, \code{10}, \code{01} and \code{11}. Choose any starting phase, a target pair and a number of visits from zero to four. A register records whether the target appeared during those visits. An eight-cell detector at fixed sites reports the result forever.
+
+\sectiontitle{Try a three-candidate search}
+Start at phase 0 and seek \code{10}. At ticks 0, 1 and 2 the generator gives \code{00}, \code{10} and \code{01}. At tick 6 the comparison bit at site 9,812 is 1. The display below shows the first four reports at sites $-6$ through 1.
+
+\begin{center}\input{figures/captured.tex}\end{center}
+
+In a second run flip the comparison bit just after the tick 6 sample. The positive alarm never appears. The proof also covers flipping a negative answer to a positive one. The original run requires no edits.
+
+\sectiontitle{How the comparison works}
+Alongside the generated bits $A,B$ a third bit $D$ follows $D'=D\oplus(B\lor A)$. It stays unchanged only on \code{00}. Shifting time by up to three ticks aligns this event with the target pair. Choose the starting value of $D$ so its final value gives the parity of the match count. The target occurs at most once per cycle, so parity suffices for this search.
+
+A wider version generates tuples of any even width. Over any prescribed finite run it records the parity of the number of times a chosen relation holds. Two matches cancel. Keeping a permanent record of the first match would require a different operation.
+
+\aside{\textbf{Why the stopping time matters.} A 36-cell pattern captures a moving bit at a chosen tick $h$. Preparing the receiver requires the signal at the source boundary through tick $h-1$. For an unbounded search we do not know the first solution time. The receiver must be ready for any arrival.}
+
+\evidence{\growlab{capture\&t=19266}{Replay the search}\quad\notes{CAPTURE}{Generator and adapter}\quad
+\source{CaptureFast}{Pair test}\quad\source{CaptureWide}{Capture}\quad\source{CaptureStation}{Sensitivity}}
+
+\study{sensor}{BRANCHES AND DETECTION}{Return to a changing input}
+Every 373 ticks a controller can revisit seven fixed sites, choose a path and send a bit back to the same place. The input keeps changing between visits. We need not schedule a final read in advance.
+
+\sectiontitle{Choosing a physical path}
+First try the \growlab{fork\&t=44}{four-bit selector}. A NAND gate reads sites 15 through 18. It gives zero only on four ones. Fourteen ticks later, a zero sends a register six sites left and a one sends a register one site right. Both trips take ten ticks and leave the complement of the result in a common register. This example repeats the choice with the opposite bit every 333 ticks.
+
+\sectiontitle{One round of the seven-cell reader}
+The larger circuit uses the same branch but reads a different source. At tick $t=373k$ interpret sites 1 to 7 as an integer, low bit first. The sample $Q$ is zero for 19, 37, 51, 69, 83, 101 and 115, and one otherwise.
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrl@{}}
+\toprule
+Tick & Site & Event\\
+\midrule
+$t+6$ & 1 & Expose $Q$ at the detector.\\
+$t+22$ & $-11$ & Read the complement of $Q$.\\
+$t+36$ & $-19$ or $-11$ & Take the branch selected by that complement.\\
+$t+46$ & $-28,-24$ & Combine a fixed mode bit $a$ with $Q$.\\
+$t+55+10i$ & $-31+i$ & Carry $a\land Q$ back, for $i=0,\ldots,31$.\\
+$t+373$ & 1 to 7 & Read the current input again.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Does a hit persist?}
+Keep the nineteen input bits \code{0100100000101010001} and change the periodic controller. In latch mode, $a=1$, the first positive sample forces every later sample high. In rescan mode, $a=0$, each new decision can go either way.
+\begin{center}\input{figures/sensor-strip.tex}\end{center}
+{\small\color{graytext}Each column shows one sample. In latch mode the first positive sample has index 14, counting from zero. The detector reports it at tick 5,228.\par}
+
+A fixed detector watches 381 cells every tick. The first 380 identify the phase. At every other phase the interior cells rule out a match. The last bit is $Q$, so each report certifies a positive sample. Making these samples encode halting of a universal machine remains open.
+
+\evidence{\growlab{sensor\&t=5228}{Latch}\quad\growlab{sensor\&state=0\&t=379}{Rescan}\quad
+\notes{FORK_LOOP}{Branches}\quad\notes{SENSOR_ORBIT}{Controller}\quad
+\source{SensorAlarm}{Reports}\quad\source{SensorWords}{Words}}
+
+\study{quick}{A STATIONARY REGISTER}{Eight ticks from one NAND to the next}
+At tick $8n$ read sites 1 through 5 from left to right. Suppose they hold $q,q,A,B,C$, with $A=0$ whenever $q=0$. Let $u=\neg A\land\neg B\land C$. At tick $8n+8$ the first two cells again agree. Both hold
+\[
+                   q'=\neg(q\land u).
+\]
+The third site again satisfies the original condition. By induction the NAND gate works every eight ticks, with the evolving row supplying the next $u$.
+
+\sectiontitle{Inside the eight ticks}
+Site 0 supplies the repeating clock \code{11111110}. Pack the bits at positive sites into $x$, putting site 1 in the low bit. One tick with clock bit $c$ gives the update
+\[
+ x\longmapsto ((2x)\mathbin{\mathrm{OR}}c)\mathbin{\mathrm{XOR}}
+                    (x\mathbin{\mathrm{OR}}\lfloor x/2\rfloor).
+\]
+The eight-tick update is injective. If any site was occupied, the rightmost one advances eight sites. Write $R=B\lor C$. The intervening values at site 1 reveal more operations.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+Offset & Site 1 & Interpretation\\
+\midrule
+0, 2 & $q$ & Current state\\
+1 & $\neg q$ & Complement\\
+3, 5 & $\neg q\land B$ & Enable $B$ when $q=0$\\
+4 & $q\land\neg(A\land R)$ & Inverted carry when $q=1$\\
+6 & $q\land(A\oplus R)$ & Sum when $q=1$\\
+7 & 0 & \code{000} at sites 0--2 exactly if $q'=0$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Choosing operands at launch}
+One layout places three independent inputs in single cells. It produces $p=\neg(a\land b)$ at tick 24 and $\neg(p\land c)$ at tick 32. Another takes any two-input function $g$ and puts $a,b,c$ at sites 22, 23 and 5. It gives $g(a,b)$ at tick 64 and its NAND with $c$ at tick 72.
+
+\aside{\textbf{What repeats.} The clock and update rule run forever. Supplying independently chosen operands at every future visit remains a separate problem.}
+
+\evidence{\growlab{quick\&t=8}{One pass}\quad\growlab{gate8\&t=72}{Choose a gate}\quad\notes{QUICK_CLOCK}{Clock and detector}\\
+\source{QuickProgram}{Gate reuse}\quad\source{QuickChain}{Chain}}
+
+\study{lifetime}{SIGNALS IN TIME}{A bit changes the timing forever}
+Even a predictable sequence can carry information in its timing. Here a computed bit sets the phase of a recurring signal. Two fixed patterns tell the reader when to sample and what value to expect.
+
+\sectiontitle{Deliver a chosen Boolean result}
+Choose a distance $n\ge0$ and a truth table. Put its only inputs $a,b$ at sites $934+15n$ and $936+15n$. The two tails have fixed periods 2,145 and 1. If the answer is $r$, then at tick $D=4266+70n$ both sites 7 and 9 hold $r$. At tick $D+15k$ both hold $x=r\oplus(k\bmod2)$.
+
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Sites & Pattern & Offset for $x=0$ & Offset for $x=1$\\
+\midrule
+1--7 & \code{0101011} & 13 & 5\\
+5--8 & \code{0100} & 14 & 1\\
+1--8 & \code{10110100} & absent & 1\\
+1--8 & \code{01010111} & 13 & absent\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first pattern recurs with alternating gaps of 7 and 23 ticks. Flipping site 7 at the start of one 15-tick interval shifts the phase of every later occurrence. Site 9 can remain untouched.
+
+\sectiontitle{Read a NAND when either cue returns}
+The last two patterns tell us when to read site 8. If an external command supplies a bit there, the next cue gives its NAND with the previous bit. A separate layout places the complements of independent inputs $a,b$ at sites 9 and 10 in the initial row. It needs no intervention to compute the first NAND.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}ccrrrr@{}}
+\toprule
+$a$ & $b$ & First cue & Second cue & Gap & Answer at 8\\
+\midrule
+\rawinput figures/cue-delays.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+At each later cue, site 8 holds the complement of site 10, so NAND simply negates the bit. The \readat{sampler}{54-tick loop} takes a fresh sample from the row.
+
+\evidence{\growlab{cues\&t=4}{Watch the cues}\quad\notes{QUICK_LIFETIME}{Lifetime signal}\quad\notes{QUICK_LIFETIME_INPUT}{Preload}\\
+\source{QuickLifetimeResult}{Persistence}\quad\source{QuickLifetimeInput}{Direct test}}
+
+\study{sampler}{A REPEATING OPERATION}{A stationary NOR every 54 ticks}
+A single initial row starts a loop that runs forever. The same site supplies the next operand on every pass. An eight-cell pattern announces the answer. The observer only reads those cells.
+
+\sectiontitle{Why the loop can repeat}
+For $s=30+54k$ write $v_k$ for the bit at site 7 at tick $s$. Site 9 holds a second copy. Let $w_k$ be the bit at site 10 at tick $s+19$. At offsets 22 and 24, site 7 holds
+\[
+               v_{k+1}=\neg(v_k\lor w_k).
+\]
+At offset 54 both sites 7 and 9 hold the answer, ready for another round. Sites 1 through 8 show \code{01010111} at offsets 22 and 52 for a one, or only at offset 37 for a zero. This accounts for all 54 ticks. The reader can therefore recognize a pulse from the pattern alone.
+
+
+\sectiontitle{Turn a stored zero into a one}
+Place $p,q,r$ at sites 7, 12 and 31. The first two samples give $q$ and $r$ for either value of $p$. Input \code{110} produces zero first. In a second run flip just that answer after tick 54.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrlcc@{}}
+\toprule
+Tick & Site & Read & Ordinary & Comparison\\
+\midrule
+\rawinput figures/sampler-check.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+The first pulse reflects the value before the flip. The later pulse follows the replacement. The next operand stays the same, so the difference at tick 108 comes from the stored result. Both loops keep running without further changes.
+
+\sectiontitle{What the proof leaves free}
+Any finite suffix may follow the initial pattern. The proof tracks the possible 16-bit prefixes, allowing either value for each cell arriving from the right. The NOR rule still holds even when those cells determine the later samples.
+
+\aside{\textbf{The open control problem.} The initial row supplies the first two operands directly. Subsequent operands come from the evolving cells to the right. To realize a specified unbounded computation, we would need to show that those cells supply its commands in order.}
+
+\evidence{\growlab{sampler\&t=108}{Ordinary run}\quad\growlab{sampler\&flip=1\&t=108}{One change}\quad\notes{QUICK_SAMPLE}{Stationary sampler}\\
+\source{QuickLifetimeSampleInput}{Compiler}\quad\source{QuickLifetimeSampleResult}{Pulses}}
+
+\study{mixer}{A PROGRAMMABLE ALARM}{Three commands and a lasting alarm}
+An alarm can record whether a condition has \emph{ever} been true. Three instructions act on a single bit. Alternating two of them lets the bit remember the first positive sample.
+
+\sectiontitle{Three instructions on one clock}
+At tick $s=30+54k$ sites 7 and 9 both hold $v$. For a sample instruction the second operand $u$ comes from site 10 at tick $s+19$. A detector watches sites 1 through 5 at every tick.
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Command & State at $s+54$ & All reports in the 54-tick interval\\
+\midrule
+Sample & $\neg(v\lor u)$ & None\\
+Emit & $\neg v$ & \code{00001} at $+17$ for zero, \code{11000} at $+20$ for one\\
+Clear & 0 & None\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For a finite program, one encoder places three input bits at sites 7, 11 and 44. The tails have periods 2,145 and 1. A final clear keeps both detectors silent forever. A second encoder repeats any nonempty cycle using a periodic background chosen for that program.
+
+\sectiontitle{Remember the first true sample}
+Alternate Sample and Emit. Call the register at tick $30+108k$ the bit $V_k$ and the sample at tick $49+108k$ the bit $U_k$. The NOR followed by negation gives
+\[
+          V_{k+1}=V_k\lor U_k .
+\]
+The pattern \code{00001} occurs exactly at ticks $101+108k$ for which $V_{k+1}=1$. Starting from zero, the first true sample initiates a pulse every 108 ticks. With no true sample the pattern never appears. The proof covers every tick between pulses.
+
+\sectiontitle{Thirty possible times for the first report}
+One verified finite patch gives the first pulse at tick 3,233. For each $j$ from 0 to 28, changing a single initial cell produces the first pulse at $101+108j$. All thirty initial rows agree at sites 1 through 16 and are blank beyond site 922.
+
+\aside{\textbf{What would make this a halt detector?} The register already remembers and reports the first positive sample. Its later inputs come from the evolving row. We still need to show that a positive sample occurs exactly when a specified universal computation halts.}
+
+\evidence{\notes{QUICK_MIXER}{Command encoders}\quad\notes{QUICK_ARRIVAL}{Thirty inputs}\\
+\source{QuickMixerCode}{Compiler}\quad\source{QuickMixerInput}{Alarm}\quad\source{QuickMixerDelay}{Trigger}}

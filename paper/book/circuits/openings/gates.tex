@@ -1,0 +1,23 @@
+\lead{The easiest wire in Rule 30 is a difference between two rows. Its path follows from a single entry in the update equation.}
+
+\sectiontitle{A difference that cannot get lost}
+Start two runs that agree at every site to the right of $j$, and differ at $j$. The first place to look one tick later is $j+1$. Let $a$ be the old bit at $j$ in the first run and $b,c$ the two common bits to its right.
+\begin{center}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}lccccl@{}}
+\toprule
+Run & Site $j$ & $j+1$ & $j+2$ && New bit at $j+1$\\
+\midrule
+Original & $a$ & $b$ & $c$ && $a\oplus(b\lor c)$\\
+Edited & $1-a$ & $b$ & $c$ && $(1-a)\oplus(b\lor c)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The two answers differ whatever $b$ and $c$ are. All sites farther right still agree, because each saw the same three inputs. Repeat the argument. After $t$ ticks the rightmost difference is exactly at $j+t$.
+
+\sectiontitle{Why we still need a circuit}
+If $b=c=0$, the new bit is a copy of $a$. Otherwise the new bit is its complement. Tracking a difference tells us where the influence went, but to recover $a$ from one run we must know the effect of the other two cells.
+
+The first examples arrange the surroundings to perform a chosen operation. Later we ask for an entire formula to be compiled in advance, with its shape specified before the input is known. Pay attention to which initial cells may depend on the variables.
+
+\aside{\textbf{Another use of the wire.} The same indestructible difference puts a limit on how much history a simulation can erase. It returns in the \readat{rule110}{experiment with a Rule 110 ring}.}

@@ -13,7 +13,7 @@ const power={
   simple:["REG · finite state · O(1) space","Four register states. A pass over n instructions takes O(n) time. A final-state test recognizes a regular language (REG)."],
   trits:["REG · finite state · O(1) space","Nine register states. A pass over n instructions takes O(n) time. A final-state test recognizes a regular language (REG)."],
   bobbin:["Finite circuits · halting in RE","This fixed table can evaluate any finite NAND circuit. Its exact power is open. General halting is recursively enumerable (RE). Whether it is decidable remains open."],
-  eight:["Universal · halting is RE-complete","One fixed eight-rule table simulates every two-counter machine. With the current-row reader, halting reachability is complete for the recursively enumerable languages (RE). Smaller examples can have simpler behavior."],
+  eight:["Source halting · RE-complete","A fixed eight-rule cyclic tag system can simulate any two-counter machine. Its halting problem is complete for the recursively enumerable languages (RE). This classification applies to the source model. Individual examples can be simpler."],
   universal:["Universal source · halting is RE-complete","Two unbounded counters suffice for arbitrary computation. The halting problem is recursively enumerable (Σ₁⁰-complete) and undecidable."]
 };
 export const machine=id=>computers.find(c=>c[0]===id)??computers[0];
@@ -35,7 +35,7 @@ export function computerIntro(id,actions){
     </div>
     <div class="pc-info">
       <details class="pc-class"><summary>${classification}</summary>
-        <p>${detail} <span id="pc-observation">${assisted?"The command trace uses an external reader. A separate width-based proof tests only the latest row. A fixed local signal for all universal inputs remains open.":"These bounds concern the register machine. Drawing the spacetime grid takes additional resources."}</span> <a href="#proof?route=${approach[key]}">Proof and open questions →</a></p>
+        <p>${detail} <span id="pc-observation">${assisted?"An external reader tracks the command trace. The separate width test relies on an external check of a proposed computation history. Universality of Rule 30 remains open.":"These bounds concern the register machine. Drawing the spacetime grid takes additional resources."}</span> <a href="#proof?route=${approach[key]}">Results and open questions →</a></p>
       </details>
       <p>${description}</p>
       <div class="actions">${actions}</div>

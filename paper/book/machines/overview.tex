@@ -1,0 +1,35 @@
+\partpage{I}{machines}{Machines}
+\lead{A program is an initial condition. To run it, choose the cells in one row and apply the same eight-entry rule everywhere, forever.}
+
+A processor usually has places for storing numbers and a place for the next instruction. In Rule 30, we have to find both in one line of bits. This part starts with registers you can follow by eye. By the third chapter, the location of the next bit can depend on earlier results.
+
+\sectiontitle{Five machines to try}
+\begingroup\small
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Device & What to follow & First experiment\\
+\midrule
+\hyperref[sec-simple-machine]{Two-bit register} & Eight cells moving left & Print the letter \code{f}\\
+\hyperref[sec-ternary-machine]{Two-trit register} & Two base-three digits & Transfer and wrap around\\
+\hyperref[sec-five-machine]{Five-rule cyclic tag system} & One returning 1 & Compare a halt and a loop\\
+\hyperref[sec-eight-machine]{Eight-rule cyclic tag system} & A queue of encoded letters & Consume a new letter\\
+\hyperref[sec-counter-machine]{Two-counter computer} & A jump and two numbers & Move a whole number\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\endgroup
+
+\sectiontitle{Three descriptions of a run}
+\trial{The program} A short description tells us what a step means. For a register, a step might update both bits. For a queue, it removes the first bit and may add more at the back.
+
+\trial{The cells} A compiler lays out a row. Several physical ticks can implement one step. To prove that steps compose, we have to show that the output is ready to be used again.
+
+\trial{The reader} Someone has to say which cells mean what. A reader can be as simple as sampling one bit each tick. If it stores a queue of addresses or checks a proposed computation, that work is part of the specification.
+
+\aside{\textbf{A useful test.} Pause a run between commands. Cover the instruction list, the highlighted locations and all earlier rows. What information would you need to recover the next answer? Keep track of that information as the machines grow.}
+
+\vfill
+\locator{ch-one-row}{1\quad A computer in one row}
+\locator{ch-finite-control}{2\quad What a small register remembers}
+\locator{ch-unbounded-data}{3\quad Queues and counters}

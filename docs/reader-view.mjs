@@ -29,12 +29,12 @@ export function readerPanel(kind){
       </div>
     </div>
     <p class="r-caption">${tag?
-      "Rule 30 supplies the head and program bits. The reader keeps the queue of cell addresses, advances the phase and detects an empty queue.":
+      "The Rule 30 patterns repeat every 17 ticks in a moving frame. The external reader chooses which bits to read, stores the queue of addresses, advances the phase and detects an empty queue.":
       "Rule 30 supplies instruction bits, register bits and carries. The reader tracks addresses, routes carries and follows jumps. It recognizes STOP."}</p>
     <details><summary>What happens on the row?</summary>
       <p>Each input and program bit starts in a 26-cell pattern. After 17 ticks every pattern has moved 17 sites right. These patterns repeat on one unedited row with the same periodic background at both ends. The green outline marks the sampled cell. Step through its neighborhood or choose another read.</p>
       <p>${tag?
-        "At local tick 6 the reader samples the head. A 1 adds addresses from the current rule to the queue. A 0 suppresses that write. At tick 12 the selected cells show the output bits. When those addresses return, the reader samples their cells again. The queue of addresses can grow without bound.":
+        "At local tick 6 the reader samples the head. A 1 adds addresses from the current rule to the queue. A 0 suppresses that write. At tick 12 the selected cells show the output bits. The reader later samples the same tiles again. Only its list of addresses grows. The cells in the program tiles keep cycling.":
         "Each register bit has a direct and a complementary reading. The carry or borrow selects which address holds the next bit. Each instruction stores three control bits and two 17-bit targets. Both targets are read with the opcode. The reader gets the next carry from the same moving tile. A final borrow means the counter was zero, so the old addresses stay in use. The browser reserves enough bit positions for the preview."}</p>
       <p>All cells follow <code>left XOR (center OR right)</code>. The browser checks the tile boundaries and the 17-tick cycle, then computes the visible window tick by tick. An independent interpreter checks the steps. This assisted simulation still needs external memory and control.</p>
       <div class="bb-links"><a class="source" href="https://github.com/skryl/rule30/blob/main/Rule30/HiddenTile.lean">Tile identity in Lean →</a>

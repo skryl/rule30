@@ -1,6 +1,6 @@
-# II. Signals and feedback
+# Signals and feedback
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 16](https://rule30.computer/rule30-computer.pdf#page=16) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Book, p. 24](https://rule30.computer/rule30-computer.pdf#page=24) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Transporting and copying bits
 

@@ -1,0 +1,21 @@
+\study{comparison}{READING THE EVIDENCE}{Which work happens in the cells?}
+To compare four experiments, ask the same questions of each. Can the source express every program? Does the input change what the cells compute, and do generated bits feed later steps? Can the cells keep and reuse as much data as the program needs? Can a fixed detector recognize the answer?
+
+\sectiontitle{Eight rules and an external test}
+The \readat{proofmodel}{source compiler} is universal. For a fixed table the original encoding selects a starting time on one orbit, up to translation. In the padded version an extra distant cell changes the width. The external test uses that width to propose and check a queue history. The cells distinguish candidate inputs. We have no demonstration here of the cells generating and reusing the queue or raising a fixed alarm for that compiler.
+
+\sectiontitle{Five rules and a physical alarm}
+The inputs are literal bits. In one family a two-bit source counter controls a delayed choice. A separate physical circuit reports the same answer as the queue. In another family a generated bit really does enter the next gate. For a parity program, changing any one such write reverses the final result. The detector watches for \code{0011} at sites $-2$ through 1.
+
+The stream can be arbitrarily long, but its instructions are laid out in advance and the live state between them is one bit. The general power of the five rules is open.
+
+\sectiontitle{Two counters and a returning bit}
+The intended source is universal. Site 5 returns a NAND result on every turn. The other input, at site 4, must deliver a longer sequence in order. One row counts from 0 to 4 before this test fails. The \readat{proofnext}{finite transfer} has a measured stop signal. Neither the return of all the digits nor a general alarm is established.
+
+\sectiontitle{Fourteen phases and prepared comparisons}
+A fixed 13-cell word detects the marked phase on every finite input. The language is nonregular but decidable. Installation prepares the comparisons from the input. The detector operates independently of the observer that reconstructs the successive source frames.
+
+\aside{\textbf{The open connection.} We need the same construction to run a universal program, retain and reuse its growing data, and trigger a reliable alarm from the resulting state.}
+
+\evidence{\source{TrackPairReadSnapshotOrbit}{Orbit}\quad\source{BobbinHingeResult}{Delayed choice}\quad\notes{FORWARD_LOOM_BOBBIN_DISPATCH}{Generated writes}\quad\notes{PENTA_TOLL_SWIFT_RIPPLE}{Returns}\\
+\notes{SPARSE_TAG_FRAMES}{Fourteen phases}\quad\source{SparseTagConstruction}{Detector}}

@@ -1,0 +1,24 @@
+\lead{Start with the missing operation. Do we need a way to run the next instruction, a way to retain data while the machine works, or a way to tell that it has stopped?}
+
+\sectiontitle{Six ways to organize a computation}
+\begingroup\small
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l>{\RaggedRight\arraybackslash}p{50mm}>{\RaggedRight\arraybackslash}p{55mm}@{}}
+\toprule
+Approach & Demonstrated here & What a general machine still needs\\
+\midrule
+\hyperref[sec-tags]{A\enspace Cyclic tags} & A universal source compiler and externally read queues. & Execute and report a halt without external reconstruction.\\[3pt]
+\hyperref[sec-rule110]{B\enspace Simulation} & A four-cell Rule 110 ring can run indefinitely. & Supply the neighbors of a growing computation.\\[3pt]
+\hyperref[sec-counters]{C\enspace Two counters} & One instruction updates both numbers. & Feed the selected digits into the next instruction.\\[3pt]
+\hyperref[sec-return-route]{D\enspace Memory} & A computed address selects a record. & Change that record and preserve all the others across visits.\\[3pt]
+\hyperref[sec-growing-route]{E\enspace Growing words} & A rewrite can send a signal to a fixed site. & Keep a program and its data meaningful through every rewrite.\\[3pt]
+\hyperref[sec-search-route]{F\enspace Arithmetic} & A circuit verifies one proposed solution. & Generate every candidate within one orbit.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\endgroup
+
+\sectiontitle{Compare the quantifiers}
+For every input and every time limit we might be able to build a circuit large enough to run until that limit. Universal simulation asks for a single initialization for each input, one that keeps working for every required step. A proof of the former cannot simply interchange the order of these choices.
+
+Another distinction is easy to miss. A detector may work on every program in a restricted class. A universal source compiler may work on a different class. To put the two theorems together, the output of the compiler has to satisfy all the hypotheses of the detector.

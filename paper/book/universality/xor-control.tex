@@ -1,0 +1,21 @@
+\study{xor-control}{A CONTROL EXPERIMENT}{Could an XOR rule pass the same kind of test?}
+Consider Rule 60, in which each cell becomes its left neighbor XOR itself. The observer can recognize \emph{any} recursively enumerable set with the same reading budget as on the preceding page. We will change the seed and the schedule, keeping the form of the test.
+
+\sectiontitle{The work done by the cells}
+Encode an input number $i$ by two ones a distance $L=3\cdot2^i$ apart on a blank line. The left edge stays fixed. The right edge advances one site per tick. At width $W=1+L+t$, write $W-1=2^m(2q+1)$ and set $n=2^m$. Skip the rightmost 1.
+
+\aside{\textbf{Input check.} The next $n$ cells are all zero exactly when $i=m$. At $W=65{,}541$ the proposed index is $m=2$. For inputs 1, 2 and 3 the four cells, read right to left, are respectively \code{0101}, \code{0000} and \code{0001}.}
+
+Write the bit $j$ cells left of the right edge as the coefficient of $z^j$ in a polynomial modulo two. Each step multiplies by $1+z$. The row at time $t$ is
+\[
+                       (1+z^L)(1+z)^t .
+\]
+For $t=2^k u>0$ with $u$ odd, repeated squaring gives $(1+z)^t=(1+z^{2^k})^u$. Its first nonconstant term has degree $2^k$. If $m=i$, then $t$ is a multiple of $2n$ and $L=3n$. Degrees 1 through $n$ vanish, even at $t=0$. If $m\ne i$, subtracting $L$ from $W-1$ gives $k=\min(m,i)$. The first nonconstant term has degree $2^k\le n$ and lies strictly below $L$, so it survives.
+
+\sectiontitle{The work done by the reader}
+Fix a decidable predicate $V$ such that $m$ belongs to the chosen set precisely when $V(m,h)$ holds for some $h$. For halting, $h$ can encode a completed run. Let $h$ count the trailing binary zeros of $q+1$. Reject unless $V(m,h)$ holds and $n\le\lfloor\log_2\log_2 W\rfloor$. Then apply the input check.
+
+Every hit has a valid witness for $i$. Conversely, for any witness choose $m=i$ and $q+1=2^h(2r+1)$. As $r$ grows the widths eventually meet the budget and the orbit visits them all. The verifier determines which set is recognized. A small cell count alone tells us very little about the amount of computation in the rule.
+
+\evidence{\href{\repo/blob/5dafeeacb739e3574edf0cfbf2c6c3d8f4aa7fe0/research/general/rule60_control/README.md}{Derivation and reproducible example}\quad
+\href{\repo/blob/5dafeeacb739e3574edf0cfbf2c6c3d8f4aa7fe0/research/general/rule60_control/rule60_control.py}{Direct cell replay}}

@@ -1,0 +1,36 @@
+\partpage{II}{circuits}{Circuits}
+\lead{Suppose two experiments each compute NAND. Where should the first answer be when the second gate starts?}
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,
+  gate/.style={draw=navy,fill=paper,rounded corners=1mm,minimum width=24mm,minimum height=14mm,font=\sffamily}]
+\node[gate] (x) at (29,14) {NAND};
+\node[gate] (y) at (108,10) {NAND};
+\draw[->,thick] (2,18) node[left] {$a$} --(17,18);
+\draw[->,thick] (2,10) node[left] {$b$} --(17,10);
+\draw[->,teal,very thick] (x.east)-- node[above,font=\small\sffamily]{a value at a place} node[below,font=\small\sffamily]{and a time} (96,14);
+\draw[->,thick] (80,6) node[left] {$c$} --(96,6);
+\draw[->,thick] (y.east)--(139,10) node[right] {$z$};
+\end{tikzpicture}
+\end{center}
+\captext{A circuit diagram hides the hard part in a line. In Rule 30 the cells between the gates evolve too. They can transmit the answer, erase it or change the conditions the next gate needs.}
+
+\sectiontitle{How to read a circuit claim}
+\trial{Check the inputs.} If the seed may contain the answer, a gate that copies one bit would pass every test. Look for a separate location for each input, or a rule that specifies exactly how an input can affect the layout.
+
+\trial{Check the output.} Read all four input combinations at the same specified site and tick for a two-input gate. For a composition, check the neighboring cells as well. The next gate may need an entire packet.
+
+\trial{Check reuse.} A circuit can be arbitrarily long because the compiler supplies a fresh copy of each gate. A device that revisits an old gate must also restore enough of its environment. Both results occur here.
+
+\sectiontitle{Choose a question}
+\begingroup\setlength{\parskip}{4pt}
+\locator{ch-gates}{4\quad How is a bit carried and transformed?}
+\locator{ch-feedback}{5\quad Can the next gate use the answer?}
+\locator{ch-memory}{6\quad Does a write survive a second visit?}
+\locator{ch-addresses}{7\quad Can one bit choose another bit's address?}
+\locator{ch-time}{8\quad How can time encode a number?}
+\locator{ch-counting}{9\quad Can two signals compare integers?}
+\locator{ch-expansion}{10\quad What changes when a store can grow?}
+\locator{ch-stations}{11\quad What must return to the same place?}
+\locator{ch-scans}{12\quad What can repeated passes do?}
+\endgroup

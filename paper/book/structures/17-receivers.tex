@@ -1,0 +1,403 @@
+\beginchapter{ch-receivers}{When a receiver can be trusted}
+\input{structures/openings/receivers.tex}
+
+\beginlist
+\liststudy{samewindow}{Two marked visits, one window}
+\liststudy{twotables}{Four bits change the program}
+\liststudy{lasttrial}{A sensor can close too soon}
+\liststudy{tworeturn}{Four routes to one pair of cells}
+\liststudy{threepins}{Three pins load a whole program}
+\liststudy{whereiscode}{Which cells store the program?}
+\liststudy{storeagain}{Two writes to the same site}
+\liststudy{testtwice}{A receiver remembers a miss}
+\liststudy{pivotselector}{A bit chooses which cell counts}
+\liststudy{quaybit}{A self-renewing stationary bit}
+\liststudy{quaymatch}{One report for each generated mark}
+\liststudy{rigidpair}{How long can two columns follow?}
+\liststudy{cuttrial}{A live trial on every pass}
+\liststudy{birchlist}{A list of independent queue jobs}
+\finishlist
+
+\study{samewindow}{TWO MARKED VISITS}{Two marked visits, one window}
+Can the same cells report a later success after an earlier miss? If the program continues after a success, can they report again? Two independent input bits let us test both questions.
+
+Use the cyclic table $(\varepsilon,1)$, mark phase zero and start with tape $ab$. The first instruction consumes $a$. The second consumes $b$ and writes a one if $b=1$. Only this new one can reach the third instruction, when phase zero returns.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Input & Successful launches & Every detector hit\\
+\midrule
+\code{00} & None & None\\
+\code{01} & 790 & 2,936\\
+\code{10} & 0 & 221\\
+\code{11} & 0 and 786 & 221 and 2,936\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\begin{center}\input{figures/duet-reports.tex}\end{center}
+{\small\color{graytext}Two slices of one run, each covering sites 288 through 308 for nine ticks. In both final rows sites 292 through 304 read \code{1011000100000}.\par}
+
+\sectiontitle{Separate the two reports}
+On \code{11}, changing only site 74 at installation gives the ordinary \code{01} run. The early report disappears and the late one keeps its date. In a separate copy, changing only site 68 at tick 2 removes the late report and preserves the early one, even though both still lie ahead. Flipping the generated head at site 846 at tick 786 also removes just the second report.
+
+\aside{The same receiver handles both trials. To handle an unknown number it would have to keep accepting signals after the front that steers them has passed.}
+
+\evidence{\growlab{qduet}{Run both trials}\quad\source{CompassQueueFlareRetryOrdinary}{Both visits}\quad\notes{COMPASS_QUEUE_FLARE_RETRY_DUET}{Six changes}}
+
+\study{twotables}{PROGRAM SELECTION}{Four bits change the program}
+Install a 79-cell patch between a repeating 137-cell field on the left and zeros on the right. Watch sites 2,578 through 2,593 for \code{1010001110011100} on every tick. Four cells of the patch select the first instruction. The input sites and the detector stay fixed.
+
+\sectiontitle{Run both programs on \code{10}}
+Start with table $(1,\varepsilon)$ and mark the second instruction. The first one writes a replacement. The second instruction sees a zero and misses. The replacement reaches the head, where it writes a second generation.
+\[
+  \mathtt{10}\ \xrightarrow{0}\ \mathtt{01}\ \xrightarrow{770}\
+  \mathtt{1}\ \xrightarrow{818}\ \mathtt{1}\ \xrightarrow{7090}\
+  \varepsilon .
+\]
+Each arrow gives the tick at which the command begins. The last command reads the marked one. The detector reports at tick 27,326.
+
+Toggle sites 42, 46, 47 and 53. The first output becomes \code{10}. The tape alternates between \code{10} and \code{010}. The second instruction always reads a zero. After two commands, each new \code{10} consists entirely of written bits. The physical queue keeps running and the detector stays silent forever.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Input & Report with $(1,\varepsilon)$ & Report with $(10,\varepsilon)$\\
+\midrule
+Empty, \code{0}, \code{00} & Never & Never\\
+\code{01} & 2,779 & 12,251\\
+\code{1} & 3,190 & 5,394\\
+\code{11} & 5,118 & 19,825\\
+\code{10} & 27,326 & Never\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Each finite entry is the sole report on that run. For each successful case in either program, flip the marked head at its own launch in a diagnostic copy. That copy stays silent forever.
+
+\aside{\textbf{Two kinds of silence.} The first three inputs run out of letters. The last input on the second program still has infinitely many chances to mark. The \readat{lasttrial}{next test} asks how long the receiver remains sensitive to the queue.}
+
+\evidence{\growlab{qrunway}{Follow the child}\quad\growlab{qendless}{Switch programs}\quad\source{CompassQueueFlareRunwayLiveResult}{Programs}}
+
+\study{lasttrial}{EARLY SIGNALS}{A sensor can close too soon}
+The \readat{twotables}{switched program} on \code{10} writes forever. By tick 28,644 its later heads can no longer affect the detector. The key is the front separating the periodic western field from the active region to the right.
+
+\sectiontitle{The last useful command}
+Number commands from zero. In the original program on \code{10}, the head of command three is at site 7,140 at tick 7,090. Flipping that cell alone changes the detector verdict. Its influence reaches the detector within 20,236 ticks.
+
+For all fourteen installations, choose any nonempty command launches from command four onward. At each chosen tick replace \emph{every} cell from the original head eastward by arbitrary values. Even with infinitely many such interventions, every site through 2,593 agrees with the unedited run on every tick. The prepared front shields the detector from all these changes.
+
+\sectiontitle{Can a longer input help?}
+Prefix $m$ pairs of zeros to postpone the first useful trial. Each pair consumes two commands and restores phase zero. For a tape ending in \code{10}, extend the preparation backward by
+\[
+ T=54\sum_{j=0}^{m-1}64^j.
+\]
+At tick $T$ the row equals the original installation. The first high at site 78 tells the external reader when to change calibration. The physical detector checks the same word throughout.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Original program & $T$ & Marked tick & Report\\
+\midrule
+\code{10} & 0 & 7,090 & 27,326\\
+\code{0010} & 54 & 7,144 & 27,380\\
+\code{000010} & 3,510 & 10,600 & 30,836\\
+\code{00000010} & 224,694 & 231,784 & 252,020\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\aside{The first mark can be arbitrarily late across input lengths. Each input still has a computable deadline. Such a deadline would make a proposed reduction from universal halting decidable by finite search.}
+
+\evidence{\notes{COMPASS_QUEUE_FLARE_RUNWAY_ZERO}{Leading zeros}\quad\source{CompassQueueFlareRunwayBarrierBound}{Joint events}\quad\notes{COMPASS_QUEUE_FLARE_RUNWAY_BARRIER}{Front proof}}
+
+\study{tworeturn}{RETURN PATHS}{Four routes to one pair of cells}
+Can widely separated launches reach the same cells in the right order? For the first program in \readat{twotables}{the previous pair}, a new layout sends all four positive cases to a detector for \code{01} at absolute sites zero and one. The packet can start more than a million sites away.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Tape & First mark & Packet ready & Station & First \code{01}\\
+\midrule
+\code{01} & 6 & 33,286 & 1,360,011 & 4,312,345\\
+\code{1} & 98 & 33,299 & 1,360,011 & 4,312,358\\
+\code{11} & 770 & 33,480 & 1,359,970 & 4,312,410\\
+\code{10} & 7,090 & 33,533 & 1,360,011 & 4,312,592\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The receiver gets no dates. A sixteen-bit packet reappears 41 sites farther west every 129 ticks. In the first row the travel time is $129\cdot(1{,}360{,}011/41)$ ticks after 33,286. Extending the relay by $n$ stations adds $129n$ ticks to every report. The other three tapes enter states whose possible future updates all exclude a packet.
+
+\sectiontitle{A pair of changes can undo a veto}
+Make two diagnostic copies of the \code{10} run. Change the first generated bit at its read at tick 818 in one, and the marked child at tick 7,090 in the other. Either change alone suppresses every later report. With both changes the first report comes at 4,312,345, although the old final launch still fails its marked-command test.
+
+On \code{11} in a different installation the report \growlab{qfork}{survives the loss of one marked head}. A second route can trigger that receiver.
+
+\aside{A single edit tests dependence in one run. A halt equivalence needs both directions on every valid input. The animations show the start of the return. Full replays check the origin through the predicted dates. Permanent silence follows from the invariant.}
+
+\evidence{\growlab{qcanopy}{Launch}\quad\growlab{qrestore}{Two changes}\quad\source{WatchHeadCanalRunwayRecovery}{Persistent effect}\quad\notes{WATCH_HEAD_CANAL_RUNWAY_FULL}{Full scans}}
+
+\study{threepins}{INPUT PINS}{Three pins load a whole program}
+Give the first instruction a one-bit output $p$. The other two outputs are empty. Mark phase two and start with tape $ab$. Each of $p,a,b$ occupies a single variable site in the initial row. We can thus change the program independently of either tape bit.
+
+\sectiontitle{Reading the program}
+Put $q=601{,}705+41n$. Sites $q+37,q+33,q+27$ hold $p,a,b$, respectively. The 601,745-cell patch begins at $41n+1$. The western tail has period 533 and the eastern tail is zero. Watch sites zero and one for \code{01}.
+
+If $a=0$, no write occurs. If $a=1$, the first command consumes $a$ and appends $p$, leaving $bp$. The second consumes $b$. Only the generated $p$ can reach the marked phase. Thus the mark requires $a=p=1$, although every input eventually empties.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrlr@{}}
+\toprule
+$pab$ & Second read & Third read & Third head & First alarm at $n=0$\\
+\midrule
+Either $p$, $a=0$ & 24 & Absent & Absent & Never\\
+\code{010} & 2,056 & 2,248 & 0 & Never\\
+\code{011} & 2,056 & 2,120 & 0 & Never\\
+\code{110} & 3,080 & 3,272 & 1 & 1,912,038\\
+\code{111} & 3,080 & 3,144 & 1 & 1,912,025\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Can a letter change the time alone?}
+In a copy of either positive run, flip the second input tap at tick 3,080. This exchanges the two report times. Now also flip the head at the time and place of the \emph{other} input's third read. The detector stays silent forever.
+
+\aside{The \notes{WATCH_HEAD_CANAL_MINIMUM}{eight-tick header is optimal} under specific restrictions. The two queue clocks share a rate, header origin and first tape tap. The eastern tails end in zeros. One site above the origin changes, and the distinguishing detector lies wholly below it. Each program consumes at most three symbols.}
+
+\evidence{\notes{WATCH_HEAD_CANAL_WIRE}{Installation}\quad\source{WatchHeadCanalWireResult}{Wiring}\quad\source{WatchHeadCanalWireContact}{Timing}}
+
+\study{whereiscode}{PROGRAM CHANGES}{Which cells store the program?}
+One initial bit exchanges the \readat{threepins}{three-pin programs}. Seven ticks later a moving tap still holds that bit. Can changing only this tap reproduce the other program's trajectory?
+
+\begin{center}\input{figures/wire-choices.tex}\end{center}
+{\small\color{graytext}Sites $q+21$ through $q+45$ from tick zero through tick seven. Purple marks every difference between programs. On the last row, green marks copies of $b$ and $a$, from left to right.\par}
+
+\sectiontitle{An early answer}
+At tick seven, $q+44$ holds $p$ and $q+36$ holds $a$. Site $q+39$ already holds $p\land a$, the eventual verdict, and its right neighbor holds $p\oplus a$. Reading this early answer requires a clock. The pair at the origin gives the same verdict to a listener testing every tick.
+
+\sectiontitle{Changing only the raw tap}
+Flip $q+44$ at tick seven in a diagnostic copy. If $a=1$, the alarm responds as if the program had changed at installation. If $a=0$, the result now depends on $b$. With tape \code{01} and no extra stations it reports at 1,912,350 for $p=0$ or 1,912,246 for $p=1$. Both ordinary programs stay silent on that tape.
+
+\sectiontitle{Exchanging the whole state}
+To reproduce the entire alternate row at tick seven, use site $q+36$ to select a set of simultaneous flips. All the affected sites lie within an eight-cell interval.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Value at $q+36$ & Change these offsets from $q$\\
+\midrule
+0 & 37, 38, 40, 41, 43, 44\\
+1 & 39, 40, 41, 43, 44\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every later cell now agrees with the other ordinary program. No single set of flips works for both values of $a$, since $q+39$ must change exactly when $a=1$.
+
+\evidence{\source{WatchHeadCanalWireTruth}{Extra hit}\quad\source{WatchHeadCanalWireSteer}{Exact change}\quad\notes{WATCH_HEAD_CANAL_WIRE_FULL}{All 32 runs}}
+
+\study{storeagain}{REPEATED WRITES}{Two writes to the same site}
+In the \readat{samewindow}{two-letter program} $(\varepsilon,1)$, the first marked visit reads $a$. A later mark requires a new one written when the program consumes $b$. Watch one memory cell at site zero store $a$, receive a reset from the west and then store $b$.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lccrr@{}}
+\toprule
+Tape & Site 0 at 700 & At 4,701 & Early train starts & Late train starts\\
+\midrule
+\code{00} & 0 & 0 & Never & Never\\
+\code{01} & 0 & 1 & Never & 4,710\\
+\code{10} & 1 & 0 & 275 & Never\\
+\code{11} & 1 & 1 & 275 & 4,346\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Read the reports without a clock}
+Test sites 5 through 23 for \code{0010001101100010101} at every tick. The early train has exactly 275 hits, fourteen ticks apart, ending at 4,111. When present, the late train continues every fourteen ticks forever. The detector reads stored answers repeatedly. There are at most two successful commands.
+
+\sectiontitle{Where does the reset come from?}
+A finite strip in the western background changes the clock during ticks 4,102 through 4,224. Omit that strip while keeping the input and spacer. The first value then persists forever, even on the two tapes where $a$ differs from $b$. The reset allows the second value to take its place.
+
+On \code{11}, flip the generated head at site 849 at tick 786 in a diagnostic copy. All 275 early reports survive and the entire second train disappears. Changing the earlier writer alone at tick two has the same effect.
+
+\aside{The input supplies the first value. The second positive value reaches memory through a queue write. The western strip fixes when the replacement can take place.}
+
+\evidence{\growlab{qmast}{Permanent store}\quad\notes{HIDDEN_TILE_REED}{Reset experiment}\quad\source{HiddenTileReedQueue}{Commands}\quad\source{HiddenTileReedContrast}{Comparison}}
+
+\study{testtwice}{RECEIVER MEMORY}{A receiver remembers a miss}
+A receiver can reset itself after a report. Start its register high and sample the eastern input once per round. A low clears the register. A second consecutive low produces a report and restores the register.
+
+\sectiontitle{The actual bits}
+At tick $22n$ read $e_n$ at site 1. Twenty ticks later read $d_n$ at site 3. These bits belong to the same orbit. A separate detector checks sites $-1$ through 2 for \code{0111} on every tick. The invariant gives
+\[
+ e_{n+1}=(\neg e_n)\lor d_n,\qquad
+ \text{report at }22n+20\ \Longleftrightarrow\ e_n=d_n=0.
+\]
+All other ticks are quiet. With $e_0=1$, the first report comes on the second low of the first consecutive pair. On longer runs of lows each report restores a high register two ticks later, ready to test another pair.
+
+\begin{center}\input{figures/acorn-choice.tex}\end{center}
+{\small\color{graytext}Sites $-7$ through 11, ticks 33 through 42. The green cells test the four-bit word on the last row. The right panel shows a diagnostic copy with the register changed at tick 22.\par}
+
+\sectiontitle{What can we send to this receiver?}
+Two independent input sites choose the first two samples. Only \code{00} gives the earliest possible report at tick 42. Changing the generated register on this run suppresses that report, but also changes the second sample. The experiment leaves open whether a later report occurs.
+
+\aside{Every initial cell from site 10 eastward is free. Connecting the receiver to a cyclic tag program requires two consecutive lows exactly when the program marks.}
+
+\evidence{\growlab{racorn}{Change the register}\quad\source{HiddenTileAcornTrace}{First hit}\quad\source{HiddenTileAcornInputs}{Coincidence}\quad\notes{HIDDEN_TILE_ACORN}{Details}}
+
+\study{pivotselector}{CONTROLLED SELECTION}{A bit chooses which cell counts}
+Given a finite word $w$ and bits $a,b$, report according to $a$ if $w$ has equal numbers of zeros and ones, and according to $b$ otherwise. The initial row arranges the pairwise comparisons. Rule 30 computes the selection.
+
+\sectiontitle{Read the three sites}
+Write $N=|w|^2$. At tick $T=1{,}258+7{,}140N+1{,}326\lfloor N/2\rfloor$ the cells at $-28,-21,-9$ hold $\neg a,b,s$. Here $s$ is one exactly when the counts differ. Varying the installed operands changes only their corresponding cells in this entire row.
+
+Watch sites $-14$ through $-9$ for six zeros on every tick. On a tie the detector eventually reports exactly if $a$ is high. Otherwise it reports exactly if $b$ is high.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Change at $T$ & Purpose & \code{01} & \code{11}\\
+\midrule
+None & Ordinary run & 32,492 & Never\\
+Site $-28$ & Change $a$ & Never & Never\\
+Site $-21$ & Change $b$ & 32,488 & 32,494\\
+Site $-9$ & Change the choice & Never & 32,492\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The columns use \code{01} and \code{11} for $w$, with $a=1$, $b=0$ and $T=32{,}470$. Each edit starts a separate diagnostic run. Even the unselected operand can affect \emph{when} a report arrives without changing whether it arrives.
+
+\aside{The word length fixes the time of selection. The receiver needs no clock. Using the comparison to decide when to begin the next one would take a further construction.}
+
+\evidence{\notes{COMPASS_BELL_CREST_PIVOT}{All cases}\quad\source{CompassBellCrestPivotActual}{Entries}\quad\source{CompassBellCrestPivotRise}{Selection}}
+
+\study{quaybit}{STATIONARY MEMORY}{A self-renewing stationary bit}
+To separate repeated opportunities from eventual success, compare two installations of the same detector. In one it recognizes alternating values of a stationary bit forever. In the other it can also stay silent forever.
+
+\sectiontitle{A receiver reads its own state}
+Test sites $-2$ through 3 for \code{001011} on every tick. For input length $n$ let $b$ be the first bit, defaulting to zero. The only possible report times are
+\[
+ t_k=n+22+15k,\qquad k=0,1,\ldots
+\]
+At those ticks the first five cells read \code{00101}. Site 3 holds $b$ on even visits and its complement on odd ones. Thus both starts eventually report, but on opposite visits.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Site 3 & $t_0$ & $t_1$ & $t_2$ & $t_3$ & $t_4$\\
+\midrule
+$b=1$ & 1 & 0 & 1 & 0 & 1\\
+$b=0$ & 0 & 1 & 0 & 1 & 0\\
+$b=1$, flip after visit 1 & 1 & 0 & 0 & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In a diagnostic copy, flipping only site 3 after a reading reverses every later choice. The ordinary run consumes no extra clock input per visit.
+
+\sectiontitle{A quiet alternative}
+The second design uses two 157-cell patches differing only at site zero. A zero there keeps the detector silent forever. A one produces reports exactly at $17+30k$. In a copy of the quiet run, flip site zero at any tick $15m$. Reports begin seventeen ticks later and recur every thirty ticks.
+
+\aside{The diagnostic trigger can arrive arbitrarily late. In both ordinary runs the initial row chooses the trigger bit. A command that generates it during the run remains to be found.}
+
+\evidence{\notes{COMPASS_BELL_SEVEN_HARBOR}{Self-renewal}\quad\source{CompassBellApertureSevenHarborRun}{Visit}\quad\notes{COMPASS_BELL_SEVEN_SPARK}{Trigger}\quad\source{CompassBellApertureSevenSpark}{Exact times}}
+
+\study{quaymatch}{SIGNAL DELAY}{One report for each generated mark}
+Use \readat{quaybit}{the self-renewing bit} with delay $15m+6$ and bit $b$. Test the same six cells on every tick from the initial row. A separate cyclic tag system computes these Rule 30 updates. Its generated commands explain how many opportunities the detector misses before a report.
+
+\sectiontitle{One fixed cyclic tag program}
+A fixed 260,000-phase program scans an encoding of the positive half of the orbit. At each frame boundary its tape represents every site east of zero. It computes the next digits from their neighbors. The initial tape specifies finite corrections to a recurring clock, without listing any detector results.
+
+At tick $d_n=15n+13$, site 3 equals the \emph{phase} of binary command $j_n$. Every such command reads a generated one. Its phase is zero or one and its output copies that digit to the next frame. Mark phase one. The proof covers all commands and ticks.
+\begin{itemize}
+\item Every marked command is a $j_n$ for which the detector fires at $d_n$.
+\item Every physical report is at a $d_n$ for which command $j_n$ is marked.
+\end{itemize}
+The first $m+1$ visits are silent. The next reads $b$. If $b$ is zero, the following visit reports. Decisions alternate thereafter.
+
+\sectiontitle{Two very different clocks}
+With $m=0$ and $b=1$ the first two visits are at ticks 13 and 28. Their binary command indices are
+\[
+ 286{,}159{,}093{,}760{,}540{,}000
+ \quad\text{and}\quad
+ 306{,}957{,}076{,}248{,}038{,}561{,}367{,}100{,}001.
+\]
+The gaps between $j_n$ and $j_{n+1}$ exceed $2^{15(n+1)}$. Thus the binary mark times cannot eventually repeat with a fixed period, while physical reports eventually recur every thirty ticks.
+
+\aside{The simulation runs from the cyclic tag system to these Rule 30 updates. Every admitted input eventually reports. There is no compiler here for arbitrary universal source computations.}
+
+\evidence{\notes{COMPASS_BELL_SEVEN_QUAY}{Clock and encoding}\quad\source{CompassBellApertureSevenQuayStation}{Station}\quad\source{CompassBellApertureSevenQuay}{Aperiodicity}}
+
+\study{rigidpair}{MOVING COLUMNS}{How long can two columns follow?}
+Can two cells moving with a queue tap keep matching a background until a later signal arrives? Write $F(t,i)=x_t(i+t)$ for ray $i$ at tick $t$. The moving frame gives
+\[
+ F(t+1,i)=F(t,i)\oplus\bigl(F(t,i+1)\lor F(t,i+2)\bigr).
+\]
+Two rows agreeing east of $r$ apply the same XOR mask at $r$. If they differ there, that rightmost difference persists forever in moving coordinates.
+
+\begin{center}\input{figures/moving-limits.tex}\end{center}
+{\small\color{graytext}Two ordinary runs, ticks zero through 22. Purple follows their rightmost difference. The two green rays just west of it agree with their respective background phases through tick 21. Both pairs depart at tick 22.\par}
+
+\sectiontitle{A sharp local bound}
+The background has 533 spatial phases. Two rows with rightmost difference at $r$ cannot both keep matching their respective phases on rays $r-2,r-1$ for 22 updates. The figure attains 21. The proof checks every phase pair, then the short eastern continuations of the surviving pairs.
+
+Now suppose a calibrated tap at $r$ flips after $H$ ticks with every ray to its east unchanged. Compare the orbit with its own shift by $H$. If the pair matches the background from tick $A$ through $D$, the overlapping observations force
+\[
+ D < A + H + 22 .
+\]
+This bound concerns a moving pair required to reproduce two specific columns. A stationary alarm can remain quiet simply by avoiding its report word.
+
+\evidence{\growlab{rpair}{Follow both rows}\quad\source{WatchHeadCanalDiagonalTime}{Adjacent sites}\quad\source{WatchHeadCanalDiagonalWitness}{Example}\quad\notes{WATCH_HEAD_CANAL_DIAGONAL}{Proof}}
+
+\study{cuttrial}{REPEATED TRIALS}{A live trial on every pass}
+Use the cyclic tag program $(1,1,01)$ and mark phase one. Start with $n\geq 1$ triples $b_i01$ followed by one letter $c$. All $n+1$ letters $b_i,c$ are independent. Even a run that stays silent forever gives the alarm an unbounded number of genuine trials.
+
+\sectiontitle{Where do the positive trials come from?}
+Initially phase one sees only zeros. Each \code{101} produces \code{101}, and each \code{001} produces \code{01}. Only appended letters can mark. If $b_0=1$, a generated one reaches the next marked phase after the input. Otherwise the first zero among $b_1,\ldots,b_{n-1},c$ determines the success. With no such zero, \code{101} blocks circulate forever.
+
+\sectiontitle{One bit at a fixed address}
+Insert one background period between input positions. At tick $24+572k$, site 10 holds the complement of the head of command $3k+1$ through the first mark, or forever on an unmarked run. Test sites 7 through 10 on every tick. The first \code{1100} coincides with the successful trial. The first \code{0011} at sites $-2$ through 1 comes sixteen ticks later.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Tape & First marked command & First 1100 & First 0011\\
+\midrule
+\code{1010010} & 7 & 1,168 & 1,184\\
+\code{0010010} & 10 & 1,740 & 1,756\\
+\code{0011010} & 13 & 2,312 & 2,328\\
+\code{0011011} & Never & Never & Never\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Flip site 10 on a miss in a diagnostic copy. The first detector fires immediately and the second sixteen ticks later. A flip on the first success silences both forever. Neither detector needs the trial schedule.
+
+\aside{For a fixed length there are $n+1$ possible first report times. A finite scan of the input still decides whether any mark occurs. The correspondence between commands and physical rows is specific to this family.}
+
+\evidence{\notes{COMPASS_BELL_CREST_RELAY}{Input family}\quad\source{CompassQueueFlareCutFixed}{Fixed site}\quad\source{CompassQueueFlareCutDirect}{Immediate use}\quad\notes{COMPASS_QUEUE_FLARE_CUT}{Trial proof}}
+
+\study{birchlist}{MULTIPLE QUEUES}{A list of independent queue jobs}
+Let one memory site perform \readat{storeagain}{two successive writes} for each of a finite list of independent jobs. Every job has its own letters $a,b$ and uses the table $(\varepsilon,1)$ with phase zero marked. A single prepared row with fixed periodic tails supports any finite list.
+
+\sectiontitle{What a job does}
+Job $i$ starts at tick $26{,}411i$ for $i=0,1,\ldots$. Its successive tapes are $ab$, then $b$, then either a generated one or empty. A moving reader checks the program and local command records. The table gives times relative to the start of the job for a simpler stationary test.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+Value & Read site 0 & Test detector & Condition for a report\\
+\midrule
+First & 700 & 709 & $a=1$\\
+Second & 4,701 & 4,710 & $b=1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Test sites $-2$ through 23 for \code{01000010010001101100010101} on every tick. A high value can produce repeated hits, all within the two report trains. The rest of the job restores the receiver and brings in the next preparation. After the last job the detector stays quiet forever.
+
+Try \notes{HIDDEN_TILE_BIRCH}{four jobs} in order, \code{01}, \code{11}, \code{10}, \code{00}. They produce 1, 301, 274 and 0 reports respectively. Site zero holds the second bit of job one at tick 4,701 and the first bit of job two at tick 27,111.
+
+\sectiontitle{Can an edit corrupt a later job?}
+Choose a job with a positive second report. In separate diagnostic copies change only the writer or only the generated head. The entire detector history then agrees with a run in which only that job's second input is zeroed. This includes every tick of every later job.
+
+\aside{A list of $L$ jobs costs $4{,}811+105{,}644L$ initial cells. A separate \source{HiddenTileBirchAgain}{recurrence} allows any fixed, ultimately periodic schedule of later jobs. All four first jobs share one pair of periodic tails for that schedule. Creating the next job from a previous result remains open.}
+
+\evidence{\source{HiddenTileBirchCode}{Encoding}\quad\source{HiddenTileBirchRead}{Trace}\quad\source{HiddenTileBirchStream}{Veto}}

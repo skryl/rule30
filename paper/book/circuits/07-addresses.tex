@@ -1,0 +1,335 @@
+\beginchapter{ch-addresses}{Who chooses the next address?}
+\input{circuits/openings/addresses.tex}
+
+\beginlist
+\liststudy{live}{The first read selects the next}
+\liststudy{targets}{Write an option before the read}
+\liststudy{ribbon}{A distant bit controls a toggle}
+\liststudy{record}{Two answers survive a clear}
+\liststudy{reach}{Do remote bits come home?}
+\liststudy{nextwrite}{Which record changes next?}
+\liststudy{courier}{How a write becomes an instruction}
+\liststudy{mux}{The new bit selects the next pair}
+\liststudy{rhythm}{A write chooses the next word test}
+\finishlist
+
+\study{live}{DATA-DEPENDENT READS}{The first read selects the next}
+The next read can depend on a bit just recovered from the row. In this circuit the first read chooses a location for the second. Rule 30 makes both selections without help from an observer.
+
+\sectiontitle{How one bit controls a read of the other}
+Call the bits $c$ and $b$. For round $n$ put $k=1950n$ and $j=-1170n$. At that tick site $j+4$ holds $c$. Five ticks later sites $j+5$ and $j+9$ hold $\neg(c\land b)$ and $b$. The circuit selects the first for $c=1$ and the second for $c=0$. The selected value $v$ therefore satisfies
+\[
+  v=\begin{cases} b&c=0,\\ \neg b&c=1,\end{cases}
+  \qquad v=c\oplus b,\qquad c\oplus v=b.
+\]
+At tick $k+150$, the recovered bit $b$ at site $j-86$ chooses between $j-85$ and $j-81$ for the read five ticks later. The same calculation recovers $c$, undoing the complement when necessary.
+
+\sectiontitle{Two swaps and eleven instructions}
+Each read starts a swap. After two swaps the bits appear in their original order at new sites. The next eleven instructions, 150 ticks each, can implement any map on four states. Here the first bit is the high bit of each table digit. Table \code{2330} gives NAND followed by XOR in the output pair.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rcccr@{}}
+\toprule
+Start tick & Pair & First site at $+5$ & Second site at $+155$ & Next pair\\
+\midrule
+0 & \code{00} & $9$ & $-81$ & \code{10}\\
+1,950 & \code{10} & $-1165$ & $-1251$ & \code{11}\\
+3,900 & \code{11} & $-2335$ & $-2425$ & \code{00}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\aside{\textbf{A lasting effect.} Repeat this table and flip the selected cell at either read in any round. Every later observed pair changes. The remaining instructions act on the altered state, so two bits suffice to carry the difference indefinitely.}
+
+\evidence{\growlab{live\&t=5850}{Run three rounds}\quad\notes{LIVE_FEEDBACK}{Choice and polarity}\\
+\source{Crossing/EchoMachine}{Readout}\quad\source{Crossing/EchoFeedback}{Feedback}}
+
+\study{targets}{DATA-DEPENDENT WRITES}{Write an option before the read}
+A bit can help compute a candidate value and then decide whether to use it. In the first construction this address travels with the record. In the second the reader always finds the address at the same site.
+
+\sectiontitle{A moving address}
+The last answer reaches the next record as its address $A$. A command supplies $D$ and the circuit writes $B=A\lor D$ into a cleared cell. It can now send either $B$ or the complement of a neighboring bit $G$. If $A$ is zero it sends $B$. If $A$ is one it sends $\neg G$. The chosen bit becomes the next address.
+
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rl@{}}
+\toprule
+Tick & Address zero with program \code{111}\\
+\midrule
+687 & Site 34 holds zero. Site $-7$ supplies one.\\
+1,917 & Sites $-322$ through $-320$ show \code{001}.\\
+1,918 & Site $-321$ holds the newly written one. Site $-312$ selects it.\\
+3,027 & The selected one reaches site $-580$.\\
+4,258 & Address one selects the complement of $G$ at $-936$.\\
+5,367 & The new address zero appears at $-1194$.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The three answers in the original run are \code{101}. Flipping only $B$ at tick 1,918 changes them to \code{010}. Flipping only $G$ at the same tick leaves them at \code{101}. Each trial changes one candidate. Only a change to the selected one affects the answers.
+
+\sectiontitle{A stationary address}
+Put independent bits $a,b$ at sites 14 and 16, leaving the rest fixed. They give a signal $q=a\oplus b$ and a selector $m=\neg a$. At ticks $41+8n$ and $45+8n$ site 7 holds $m$. For $m=0$ it selects site 3, otherwise site 8. The selected site gives $\neg q$ on the first visit and $q$ on the second. The other site holds one both times.
+
+\aside{\textbf{Keep the selector.} One fixed background repeats this alternation forever. A different background lets a finite program test the selected bit and reuse the selector as an operand after a failed test. All four pairs $(q,m)$ occur.}
+
+\evidence{\growlab{addressed\&t=1918}{Moving choice}\quad\growlab{bankroute\&t=6090}{Reuse the selector}\quad\notes{WATCH_BANKS}{Fixed sites}\\
+\source{DispatchRead}{Selection}\quad\source{WatchBankTrack}{Slot choice}}
+
+\study{ribbon}{A REVERSIBLE PRIMITIVE}{A distant bit controls a toggle}
+A Toffoli gate flips its target exactly when both controls are one. Both controls survive. The second application therefore repeats the same choice and restores all three inputs.
+
+\sectiontitle{Three raw cells, 202 ticks}
+Put $C,A,B$ at sites 0, 1 and 184. Except for $B$, sites from 2 onward follow a fixed period-101 pattern. Anything may lie to the left of site 0. At tick 202 read sites 202, 203 and 386. These lie on the three paths moving one site right per tick from the inputs. They give
+\[
+                    \big(C\oplus(A\land B),\ A,\ B\big).
+\]
+Just before the final tick the three cells feeding the target hold $\neg C,\neg A,\neg B$. The Rule 30 update gives $\neg C\oplus(\neg A\lor\neg B)=C\oplus(A\land B)$.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrcl@{}}
+\toprule
+Ticks & Initial $B$ & Saved cells on left & What can follow $B$\\
+\midrule
+202 & 184 & 0 & Period-101 background\\
+3,232 & 2,911 & 4 & Period-101 background\\
+808 & 750 & 2 & Arbitrary data\\
+12,928 & 11,658 & 6 & Arbitrary data\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Accepting the output of an earlier gate}
+The last two rows add an 18-cell pattern just before $B$. This permits either polarity of the distant control and arbitrary data beyond $B$. The target and nearby control $A$ still give the same outputs. The distant bit $B$ may be consumed.
+
+At tick 808 the two saved bits reappear at sites 806 and 807 beside the target at 808. If the first saved bit is one, site 807 next gives the NOR of the other two. In a finite chain, each new target can serve as the next distant input. Every step preserves the unread cells.
+
+\aside{\textbf{Cost.} Each additional four protected cells multiply the waiting time by 16. The proof covers arbitrarily long finite chains with one bit passed between gates. It gives no growing store on a single initial row.}
+
+\evidence{\notes{COMPASS_RIBBON}{Remote controls and replay}\quad\source{CompassToffoli}{Toffoli gate}\\
+\source{CompassTrain}{Execution}\quad\source{CompassBand}{Repetition}}
+
+\study{record}{TWO STORED BITS}{Two answers survive a clear}
+Clearing an accumulator erases the value at one site. Other cells have evolved alongside it and can still hold earlier answers. In this circuit we recover two of those answers together and apply any two-input Boolean function to them.
+
+\sectiontitle{Prepare every pair}
+The command cells supply $a$ and $b$. The first decoder leaves $q=a\oplus b$ at site 2 and $r=\neg a$ at site 10. Every pair is possible because $a=\neg r$ and $b=q\oplus a$. The second decoder uses opcode $h$ and reads its truth table at index $q+2r$.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rll@{}}
+\toprule
+Tick & Site 2 & Other cells\\
+\midrule
+5,094 & 1 & Site $-5$ supplies $a$\\
+5,194 & $\neg a$ & Site $-5$ supplies $b$\\
+5,294 & $\neg(\neg a\land b)$ & First clear starts\\
+5,394 & 0 & First decoder begins\\
+5,600 & $q$ & Site 10 holds $r$\\
+5,700 & 0 & Sites 64 and 100 hold $q,r$\\
+6,000 & $h(q,r)$ & Site 10 still holds $r$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At tick 5,700 sites 1 through 36 are identical for all four pairs. Copies farther out still distinguish them. One tick after a positive final answer, sites 0 and 1 first show \code{01}. The proof checks every earlier tick.
+
+\sectiontitle{Does the second gate really need both values?}
+Set $a=1$ and $b=0$, giving $(q,r)=(1,0)$. Use $h(q,r)=q\land\neg r$, opcode \code{2}. The ordinary run gives one. In two further runs, flip either site 2 or site 10 just after tick 5,600, leaving every other cell untouched. Either flip reduces the final answer to zero.
+
+\aside{\textbf{Bring in another operand.} A variant supplies $c$ at site $-5$ at tick 5,600. A hundred ticks later site 2 gives $\neg(q\land c)$. After another clear we can read $q$, $r$ and the new NAND simultaneously at sites 203, 242 and 86. These programs have fixed depth. How many old results survive as the program grows?}
+
+\evidence{\growlab{drive\&t=6000}{Test either input}\quad\growlab{third\&t=5800}{Third operand}\quad\notes{WATCH_DUAL}{Complete run}\\
+\source{WatchDual}{Replacement}\quad\source{WatchDrive}{Effect}\quad\source{WatchThird}{Midpoint}}
+
+\study{reach}{DISTANCE AND DELAY}{Do remote bits come home?}
+Three questions about distant records require different tests. Can a record change a detector? Can copies of the detector read records arbitrarily far away? Does a chain of gates carry a change all the way back to a fixed site?
+
+\sectiontitle{A fixed gate reads two old records}
+Place $p$ and $q$ at sites 18 and 50 of an initial word ending at 61. The controller to the left is identical in all four cases. Site 1 gives $p$ at tick 35 and $q$ at tick 307. At tick 544 the two values occupy sites 510 and 238, both initially blank.
+
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}ccccl@{}}
+\toprule
+Site 510 & Site 238 & Ten samples & Site 1 at 3,299 & Reading\\
+\midrule
+\rawinput figures/record-xnor.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+The first ten samples, every 272 ticks from 579 through 3,027, are zero. The next gives XNOR. Start from the \code{00} run and replace just the two record cells at tick 544. Varying their values gives the same truth table. At tick 3,536 the controller is ready again.
+
+\sectiontitle{What can happen at unbounded distance?}
+\trial{Move the receiver.}The same orbit contains copies of the gate arbitrarily far away. Flipping either record at one copy reverses its output and the corresponding output at a sequence of later copies. A reader must follow the changing locations.
+
+\trial{Keep the receiver fixed.}At a related station, a chain of local comparisons leads from any earlier record to every sufficiently late reading at site 1. To see each link, restore other cells along the way to their ordinary values. In an unedited run the effects of a difference can cancel.
+
+\aside{\textbf{The remaining test.} Starting from a finite patch, can a gate use its own answer again after an arbitrarily long wait, with no corrections between visits? Can the new answer then make the same trip? The \readat{fourreturns}{four-return experiment} tests repeated returns.}
+
+\evidence{\growlab{remote\&t=3299}{Try XNOR}\quad\notes{QUAD_REMOTE}{Remote records}\quad\notes{QUAD_REACH}{Cancellation}\\
+\source{Quad/RemoteGate}{Unedited run}\quad\source{Quad/RemoteFar}{Distant test}\quad\source{Quad/Reach}{No fixed bound}}
+
+\study{nextwrite}{COMPUTED ADDRESSES}{Which record changes next?}
+A write can supply the address of the next write. Consider the pairs $Y,Z$ and $U,V$. One bit of the first pair chooses the destination in the second. Each write leaves the other member of its pair untouched.
+
+\sectiontitle{One sweep takes 512 ticks}
+At tick $t$, ray $j$ passes through site $t+j$. Place the independent bits $A,Y,Z,U,V,R,T$ on rays $4,3,2,1,0,-1,-2$ in order. The next 46 rays to the right carry a fixed program that returns after each sweep. Everything to the left of ray $-2$ is free.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Old $A$ & First write & Bit $B$ used as address & Next $A$\\
+\midrule
+0 & Complement $Y$ & $Z$ & 1\\
+1 & Complement $Z$ & $Y$ & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In the same sweep, flip $V$ for $B=0$ and $U$ for $B=1$. Because $A$ alternates, the retained bit in the first pair is \emph{exactly the bit written on the preceding sweep}. In a second run, flipping only that bit swaps the next two destinations for every initial pair $U,V$.
+
+\sectiontitle{Follow the first four sweeps}
+Set $A=U=R=0$ and $V=1$. A subscript of one denotes the value after the first sweep.
+\trial{Tick 512}The writes give $Y_1=\neg Y$ and $U_1=V_1=Z$. The old value of $Z$ survives.
+\trial{Tick 1,024}Now $Y_1$ selects which of $U_1,V_1$ to flip. The calculation thus uses both earlier operands.
+\trial{Tick 2,048}The gate writes $\neg Y_1\lor U_1=Y\lor Z$ into $R$. The five bits on higher rays and their program return to their initial state.
+
+\sectiontitle{How the result controls a counter}
+Initialize the lower rays as a counter. The result sets its rate. Every 4,096 ticks the counter advances twice for input \code{00} and once otherwise. The proof includes every digit beyond the carry. The same data keep setting the rate. A further goal is to make a digit reached by the carry choose the next operation.
+
+\evidence{\notes{WATCH_HEAD_PIPE}{Layout and replay}\quad\source{WatchHeadPipe}{Head update}\quad
+\source{WatchHeadPipeCounter}{Carry propagation}\\
+\growlab{routed\&t=2063}{Related two-record readback}\quad\source{WatchHeadRouteRound}{Repetition}}
+
+\study{courier}{MOVING GATES}{How a write becomes an instruction}
+In each of the next two circuits, a computed answer controls the following instruction. Every possible answer leaves the unread input ready for use. A separate challenge is to revisit a record the reader has passed.
+
+\sectiontitle{One bit carried between instructions}
+The NOR of two cells initializes an accumulator $q$. A moving pattern carries this bit and 45 fixed bits. Each instruction occupies 48 cells and contains three data bits $b,c,d$. The moving pattern writes $w=d\oplus q$. On the next tick a Rule 30 gate uses that very cell to compute
+\[
+                 q'= b\oplus(c\lor w).
+\]
+After 33 ticks the pattern is ready to repeat with the new bit. In the run below both inputs to the initial NOR are zero.
+\begin{center}
+\begin{tabular*}{.82\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Instruction & $bcd$ & Incoming $q$ & Write $w$ & Next $q$\\
+\midrule
+0 & \code{001} & 1 & 0 & 0\\
+1 & \code{000} & 0 & 0 & 0\\
+2 & \code{011} & 0 & 1 & 1\\
+3 & \code{100} & 1 & 1 & 0\\
+4 & \code{001} & 0 & 1 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Instruction 2 sets the accumulator to 1 for either starting value. Other triples preserve, invert or clear it. Every finite list uses the same period-12,926 background on the left and zeros on the right. The last answer keeps moving after the list ends.
+
+\sectiontitle{Two written bits become a command}
+In a second layout each step starts at site $-3k$ on tick $4k$. The command $U,V$ transforms the incoming pair $B,C$ into
+\[
+ B'=B\oplus(C\land(U\lor V)),\qquad C'=C\oplus U.
+\]
+Command \code{00} preserves the pair. Command \code{01} uses $C$ to decide whether to flip $B$. Both commands beginning with 1 add one modulo four. Each output pair becomes the next command. After the finite input, a period-123 background supplies pairs \code{11}, leaving only the command free to change.
+
+\evidence{\notes{QUAD_COURIER}{Accumulator}\quad\source{Quad/GliderReads}{Persistence}\quad
+\notes{TRANSIT_STREAM}{Two-bit stream}\quad\source{TransitStreamMachine}{Machine code}}
+
+\study{mux}{A RECURRING ADDRESS}{The new bit selects the next pair}
+A single address bit can direct an endless sequence of writes.
+Choose the first address and any finite list of input pairs when
+preparing the initial row. Every 16 ticks Rule 30 flips one of
+the two bits in a pair. The new value tells the circuit which
+bit of the next pair to flip.
+
+\sectiontitle{One command}
+Let $p=0$ select $A$ and $p=1$ select $B$. Write $\oplus$ for exclusive
+OR. Flipping the chosen bit is equivalent to XOR with one, giving
+\[
+ (A',B',p')=
+ \begin{cases}
+ (1-A,B,1-A)&p=0,\\
+ (A,1-B,1-B)&p=1.
+ \end{cases}
+\]
+When the circuit reads the pair, $B$ lies to the left of $A$.
+At every step the same five-cell pattern locates the address
+and both data bits. We can prepare the pairs without predicting
+any of the later addresses.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrcccc@{}}
+\toprule
+Read tick & $p$ & Old $AB$ & New $AB$ & Sent & Next target\\
+\midrule
+12 & 0 & 11 & 01 & 0 & $A$\\
+28 & 0 & 01 & 11 & 1 & $B$\\
+44 & 1 & 01 & 00 & 0 & $A$\\
+60 & 0 & 01 & 11 & 1 & $B$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{What comes back?}
+Once the list runs out, every new pair is 01. While the first
+pass keeps writing to fresh pairs, a second process on the same
+row brings back arbitrarily long prefixes. For the two initial pairs
+above, a copy begins after 262,144 ticks. In another run, change
+one returning operand. It redirects a returning write while the
+first pass continues with the original values.
+
+\aside{\textbf{What this leaves open.} In the ordinary run the return repeats
+the earlier choices. A queue machine must read the updated queue
+on its next pass. Its own writes must determine which values
+return.}
+
+\evidence{\notes{WATCH_HEAD_MUX}{Example and replays}\quad
+\source{WatchHeadMuxRun}{Selection}\quad
+\source{WatchHeadMuxCausal}{Change test}\quad
+\source{WatchHeadMuxReplay}{Return}}
+
+\study{rhythm}{REMOTE WRITES}{A write chooses the next word test}
+A signal takes 1,886 ticks to cross a stored zero and 1,932 ticks to
+cross a stored one of the same width. The extra 46 ticks per one
+make the time for $n$ records containing $h$ ones exactly $46(41n+h)$ ticks.
+Knowing $n$, a receiver can compare $h$ with a chosen count
+by testing the arrival time. A match takes it to a designated
+bit. A mismatch clears an earlier bit.
+
+\sectiontitle{Combining a write with a word test}
+A second construction uses this difference in travel time to
+combine a test of a whole word with a distant write. The command $q$
+occupies one cell. Measure distance in rays. Ray $j$ passes through
+site $j+t$ at tick $t$.
+
+\trial{Write $b$ at distance $D$.}Choose any positive multiple $D$ of four.
+The circuit writes $b\oplus q$ and sends that bit as the next $q$.
+The next instruction begins after $D/2+744$ ticks.
+
+\trial{Test a word $W$.}The new command is one exactly when $q=0$
+and all the bits of $W$ are zero. The next instruction starts
+$2{,}088+1{,}886\,|W|$ ticks later.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rlcc@{}}
+\toprule
+Tick & Observation & Start at $q=0$ & Start at $q=1$\\
+\midrule
+200 & Write at distance 400, $b=1$ & 1 & 0\\
+944 & Command entering the test of 000 & 1 & 0\\
+8,690 & Command after the test & 0 & 1\\
+9,290 & Write at distance 1,200, $b=1$ & 1 & 0\\
+10,035 & First output marker & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Why a late arrival is safe}
+In the first run the test pulse arrives at tick 8,736, after
+the next instruction has started on the path for an idle input.
+That instruction works for any cells beyond the boundary, so
+the late pulse leaves its operands intact. Both instructions
+restore the starting pattern and preserve the unread program.
+They can follow each other in any finite order. An endless run
+would still require a continuing supply of instructions.
+
+\evidence{\notes{QUAD_DELAY}{Count test}\quad\notes{QUAD_RHYTHM}{Combined program}\quad
+\source{Quad/GliderRhythmChain}{Append}\quad
+\source{Quad/GliderRhythmRun}{Start}}

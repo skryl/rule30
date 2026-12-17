@@ -41,7 +41,7 @@ export function signals(){
     <summary>Why short halt words fail on these seeds</summary>
     <div class="signal-layout">
       <div><p>Cook’s <a class="source" href="https://arxiv.org/pdf/0906.3248#page=1">Rule 110 construction</a> detects one 14-bit word anywhere in a row, or a 15-tick sequence at one cell. Either one certifies a halt.</p>
-      <p>On the original Rule 30 queue, every finite collision reappears on every other input to the same table. On the width-based encoding, the added 1 produces <strong>all 16,384 row words and all 32,768 time sequences</strong> of those lengths before the rest of the seed can reach it. They appear even on infinite loops.</p>
+      <p>In the original queue encoding, every finite scene reappears on every other input to the same table, shifted in space and time. On the width-based encoding, the added 1 produces <strong>all 16,384 row words and all 32,768 time sequences</strong> of those lengths before the rest of the seed can reach it. They appear even on infinite loops.</p>
       <p>A longer signal on the padded seed or a different encoding remains possible.</p></div>
       <div class="signal-study">
         <label for="signal-word">Try any short halt signal</label>

@@ -1,0 +1,18 @@
+\lead{The reader can start late. It receives the row width and checks a short block of cells. How can it still do most of the work without remembering a single earlier row?}
+
+\sectiontitle{A small example of verification}
+Use a cyclic tag table with two entries, \code{0} and the empty word. Start with \code{1} at phase zero. The first step consumes 1 and writes 0. The next step consumes 0 and writes nothing. The record of deleted bits is \code{10}.
+
+Now give someone just the table and that record. They can calculate that the writes were \code{0}. Since the queue emptied, those writes must have been consumed after the initial input.
+\[
+ \underbrace{\mathtt{10}}_{\text{proposed deletions}}
+ =
+ \underbrace{\mathtt{1}}_{\text{inferred input}}\,
+ \underbrace{\mathtt{0}}_{\text{implied writes}} .
+\]
+The remaining task is to check that the actual input was \code{1}. In the construction below, the proposed record comes from the changing width of a physical row. The external reader performs the calculation above. A block of cells identifies whether the inferred input is the right one.
+
+\sectiontitle{What the equivalence establishes}
+One fixed test works on individual rows. It eventually accepts each halting input and never accepts a divergent one. This is a statement about the orbit \emph{together with the test}. Each invocation is finite. Across an unbounded sequence of widths, the reader can check arbitrarily many proposals of unbounded length.
+
+\aside{\textbf{A control worth trying first.} Replace Rule 30 with a linear XOR rule. The \readat{xor-control}{next experiment} obtains the same kind of halting equivalence without using a queue inside the cells at all. It explains why counting the cells inspected is insufficient.}

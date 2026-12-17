@@ -1,0 +1,22 @@
+\lead{A wire can carry an answer for a thousand ticks without anyone using it. To see feedback, follow an answer through the next operation.}
+
+\sectiontitle{A pair of bits with a memory}
+Take the instruction $N(X,Y)=(\neg(X\land Y),X)$. At every step the old $X$ moves into $Y$. The new $X$ therefore depends on the two most recent values of $X$. Starting at \code{00}, the pairs follow a short path.
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,
+ cell/.style={fill=paper,draw=teal,minimum width=18mm,minimum height=10mm,font=\ttfamily\large}]
+\foreach \x/\bits [count=\i from 0] in {0/00,37/10,74/11,111/01}{
+ \node[cell] (p\i) at (\x,0) {\bits};
+}
+\path[draw=navy,thick,->] (p0) edge (p1) (p1) edge (p2) (p2) edge (p3);
+\draw[->,teal,thick] (p3.south) -- ++(0,-9) -| (p1.south);
+\end{tikzpicture}
+\end{center}
+\captext{For the last arrow, NAND of 0 and 1 is 1. The old 0 moves right within the pair, putting us back at \code{10}. The pair cycles through three states.}
+
+The physical construction supplies an exact place and time for each pair. Take $n=2$ in \readat{travel}{the moving-gate experiment}. The time is $687+2\cdot1560=3807$. The sites are $-806$ and $-772$. Both should be 1 for the starting pair above.
+
+\sectiontitle{What would count as evidence of reuse?}
+An intermediate bit might simply echo the initial data. Make a diagnostic copy of the run and flip the bit just after it is written. If the following operation consumes it, an appropriate choice of the other inputs will expose the edit. Several examples below use this test.
+
+The strongest examples also prove an invariant. After each step the machine again meets the conditions for taking the next one. An arbitrarily long run then follows by induction, even when the states it visits form a short cycle.

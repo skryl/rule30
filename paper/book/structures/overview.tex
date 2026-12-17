@@ -1,0 +1,31 @@
+\partpage{III}{structures}{Structures}
+\lead{Pick two adjacent cells. At one instant they show \code{01}. Is that the arrival of a packet, the ordinary rhythm of a clock or a machine announcing that it has finished?}
+
+The two bits cannot tell us by themselves. In one experiment the first appearance of \code{01} at a station certifies an arrival. In another, the same pair ends a computation. The difference lies in the allowed starting rows and in what the detector is guaranteed to see on every earlier tick.
+
+\sectiontitle{Four questions for any detector}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l>{\RaggedRight\arraybackslash}p{105mm}@{}}
+\toprule
+Question & What an answer must specify\\
+\midrule
+Where? & A fixed site, a line with known speed, or an address recovered from earlier data.\\
+When? & Every tick, certain predetermined times, or the starts of instructions that a reader must identify.\\
+What counts? & A word across one row, a sequence down one column, or a test using both space and time.\\
+Which runs? & All permitted inputs, including those that never cause the desired event.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{From a picture to a proof}
+The field guide gives short views of 208 structures from the experiments. A name is a link to the corresponding running example. Use the printed site and tick to return to the same event after trying a change.
+
+The next five chapters follow increasingly demanding tests. A growing word can admit a finite deadline. A gate at a known launch may be easy to recognize while the launch itself is difficult to find. Some signals can travel arbitrarily far. Others lose all influence on a receiver after just a handful of commands.
+
+\vfill
+\locator{ch-dictionary}{13\quad An illustrated field guide}
+\locator{ch-recognition}{14\quad Reading a growing word}
+\locator{ch-alarms}{15\quad How a queue can signal a stop}
+\locator{ch-chains}{16\quad Signals that renew themselves}
+\locator{ch-receivers}{17\quad When a receiver can be trusted}
+\locator{ch-heartbeat}{18\quad Listening for a missed beat}

@@ -1,0 +1,677 @@
+\beginchapter{ch-scans}{What can a scan compute?}
+\input{circuits/openings/scans.tex}
+
+\beginlist
+\liststudy{slots}{The first free slot sets the delay}
+\liststudy{reclaim}{The next scan reads the release}
+\liststudy{tide}{Two faraway bits choose a width}
+\liststudy{tidegrow}{Why the word keeps growing}
+\liststudy{rings}{A scan adds two binary integers}
+\liststudy{twin}{Three writes at one address}
+\liststudy{relaychain}{One gate writes the next command}
+\liststudy{links}{Use a written bit as the next control}
+\liststudy{listen}{Read a word at one moving cell}
+\liststudy{sweep}{A moving gate and a borrow}
+\liststudy{classify}{Exactly which tables can we program?}
+\liststudy{coverage}{What can one orbit supply?}
+\liststudy{periods}{How quickly can periods double?}
+\liststudy{cost}{How much space does coverage take?}
+\liststudy{fourlogic}{Exactly 32,768 four-bit programs}
+\liststudy{blocks}{What can a command remember?}
+\liststudy{sweepread}{A stored bit ends a later scan}
+\liststudy{tritloop}{Division can choose the next operation}
+\liststudy{panel}{Two registers share a control bit}
+\finishlist
+
+\study{slots}{GROWING ADDRESSES}{The first free slot sets the delay}
+Two counters $U,V$ start equal. A scan from address zero finds the first free slot $j$, marks it occupied and adds $j$ to $U$. Then $V$ catches up one unit at a time. The next scan reads the new mark and goes farther. Reservations above $j$ survive.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \r/\m/\k in {0/1/1,1/3/2,2/7/3,3/15/4}{
+  \pgfmathsetmacro\y{29-9*\r}
+  \foreach \i in {0,...,5}{
+    \pgfmathtruncatemacro\v{int(\i<\k)}
+    \pgfmathsetmacro\x{91-11*\i}
+    \ifnum\v=1 \fill[navy,rounded corners=1pt] (\x,\y) rectangle ++(9,7);
+    \node[white] at (\x+4.5,\y+3.5) {\code{1}};
+    \else \fill[paper,rounded corners=1pt] (\x,\y) rectangle ++(9,7);
+    \node[navy] at (\x+4.5,\y+3.5) {\code{0}};\fi
+  }
+  \draw[teal,very thick,rounded corners=1pt] (91-11*\k,\y) rectangle ++(9,7);
+  \node[anchor=west,teal,font=\small\bfseries] at (104,\y+3.5) {Choose \k};
+  \pgfmathtruncatemacro\t{46*(\m-1)}
+  \node[anchor=east,navy,font=\small] at (31,\y+3.5) {Tick \t};
+}
+\end{tikzpicture}
+\end{center}
+Read the occupancy word $X$ from right to left. A one marks a reservation. The outline marks the first free slot. Start with $U=V=0$ and slot zero reserved. By tick 92 both counters show one. The scan now chooses slot two.
+
+\sectiontitle{Why the delay grows}
+When $U=V$, allocating slot $j$ takes 46 ticks. While $d=U-V>0$, incrementing $V$ takes $46\cdot2^{d-1}$ ticks. As $d$ drops from $j$ to zero, the total time is
+\[
+  46\left(1+\sum_{d=1}^{j}2^{d-1}\right)=46\cdot2^j .
+\]
+To read the counters, find the lowest one in the physical phase word $X+1-2^d$. Its index is $d$. Add the occupied addresses and a fixed adjustment from a separate bank to get $U$. Then $V=U-d$.
+
+\sectiontitle{What if slot two was already occupied?}
+Reserve slot two in advance. Both runs still select slot one. Both write zero at site 76 at tick 50 and read zero at site 167 at tick 141. The scan passes slot one and chooses slot \growlab{slots\&t=143}{two on the first run} and \growlab{slots\&word=2\&t=143}{three on the second}. When the counters next agree, they show three in the first run and four in the second.
+
+\evidence{\notes{WATCH_HEAD_SLOTS}{Encoding}\quad
+\source{WatchHeadSlotsCycle}{Delay}\quad
+\source{WatchHeadSlotsReturn}{Reuse}\quad
+\source{WatchHeadSlotsFork}{Branching}\quad
+\growlab{slots\&flip=1\&t=141}{Edit the write}}
+
+\study{reclaim}{RELEASE AND REUSE}{The next scan reads the release}
+Keep the same pulses every 46 ticks, but group the operations in pairs. The first occupies the lowest free slot $j$. The second frees every positive slot below $j$. Slot zero stays occupied.
+
+\sectiontitle{One bit decides where to stop}
+Start with slots zero and one occupied and slot two free. In the word $X$, a one means occupied. The scan reads the opposite convention at each slot it reaches. Follow slot one along the line $x=t+26$.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrcl@{}}
+\toprule
+Tick & Site & Bit & Action\\
+\midrule
+46 & 72 & 0 & Start the release\\
+50 & 76 & 1 & Write the free value\\
+92 & 118 & 1 & Start the next allocation with $X=$\code{101}\\
+141 & 167 & 1 & Read the release and stop here\\
+142 & 168 & 0 & Write the occupied value\\
+184 & 210 & 0 & Begin with $X=$\code{111} and choose slot three\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In the \growlab{reclaim\&t=141}{ordinary run}, the bit at tick 141 matches the write at tick 50 even though it can change in between. In a \growlab{reclaim\&flip=1\&t=141}{diagnostic copy}, change only the one at tick 50 to zero. The scan now reads zero at tick 141 and continues to slot two. We need no assumptions about what the edited row represents afterward.
+
+\sectiontitle{Why every slot returns}
+If $j$ is the first free slot, the lowest $j$ bits are ones. Filling slot $j$ adds $2^j$ to $X$. Clearing slots 1 through $j-1$ subtracts $2^j-2$. Each pair of operations therefore adds two, visiting every larger odd word. Every positive slot fills and empties infinitely often.
+
+The proof tracks the next physical read of each released address and shows that higher records survive between visits. The same arithmetic limits the choice of address. A command cannot single out an arbitrary slot to release.
+
+\evidence{\notes{WATCH_HEAD_REFUND}{Full state and timing}\quad
+\source{WatchHeadRefundReuse}{Release}\quad
+\source{WatchHeadRefundEdit}{New route}\quad
+\source{WatchHeadRefundGrowth}{Slot reuse}}
+
+\study{tide}{REMOTE CONTROL}{Two faraway bits choose a width}
+Place a finite word between a repeating pattern on the left and blanks on the right. Measure its width from the first disagreement with that pattern through six sites beyond the rightmost one. Two neighboring bits deep inside the word choose among three changes in width.
+
+\sectiontitle{The encounter}
+Choose $n\geq0$ and set $T=42n+24$. At site $T+1$ put $b$, followed by $c$, any finite suffix and a final one. The left edge starts at least $2T+2$ cells from $b$. At tick $T$ it reaches site $-1$. Sites $-2$ through 1 now read $1,1,0,b$. One tick later sites 0 and 1 hold $\neg b$ and $b\lor c$.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}cccrr@{}}
+\toprule
+$b,c$ & Sites 0,1 & New edge & Width change & First one at 0\\
+\midrule
+\growlab{tide\&word=1/0101\&t=67}{\code{00}} & \code{10} & 1 & $-1$ & $T+1$\\
+\growlab{tide\&word=1/1101\&t=67}{\code{01}} & \code{11} & 2 & $-2$ & $T+1$\\
+\growlab{tide\&word=1/0101\&state=1\&t=67}{\code{10}} & \code{01} & 0 & 0 & $T+2$\\
+\growlab{tide\&word=1/1101\&state=1\&t=67}{\code{11}} & \code{01} & 0 & 0 & $T+2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Watch site 0. Its first pulse arrives one tick later if $b=1$. For $n=1$, the edge starts at $-258$ and $b$ at 67. The edge follows the same path through tick 66 for both values of $b$.
+
+\sectiontitle{Preparing the meeting}
+Choose a target row with the repeating pattern through $-2$, a one at $-1$ and blanks to the right. Undo $T$ ticks from right to left. Given row $y$, its predecessor satisfies $x_i=y_{i+1}\mathbin{\mathrm{XOR}}(x_{i+1}\lor x_{i+2})$. Just 24 matching cells suffice to recover the preceding pattern bit whatever follows.
+
+End the prepared prefix at $-T-1$, leave $2T+1$ zeros and insert the input. A signal from $b$ cannot reach the edge before the meeting. Only the encoder works backward. Once the row is in place, Rule 30 runs forward on its own.
+
+\evidence{\notes{TIDE}{Construction and replay}\quad
+\source{TideReader}{Same path}\quad
+\source{TideChoice}{Choice}\quad
+\source{TideReport}{Report}\quad
+\growlab{tide\&state=1\&t=68}{See the later pulse}}
+
+\study{tidegrow}{RECURRENT NOR}{Why the word keeps growing}
+The \readat{tide}{remote read} arranged one encounter in advance. Now take \emph{any} finite word ending in a one. On its left repeat \code{110010100010010000010} in increasing site order with origin zero. Leave blanks on its right.
+
+\sectiontitle{One step at the edge}
+Let $j$ be the first disagreement with the undisturbed pattern and $r$ the last one. The word covers $j$ through $r+6$. Six trailing blanks ensure a disagreement exists. One tick later the last one reaches $r+1$. Starting at $j-1$, count the $s$ cells matching the updated pattern before the first disagreement. The width changes by $2-s$.
+
+When the pattern around $j$ is \code{101}, the actual center must be one. Rule 30 at $j+1$ then computes NOR of the next two bits. Zero leaves the width unchanged. One shortens the word. These high outputs keep recurring even as the width grows beyond every fixed bound.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Event & Guarantee for every seed\\
+\midrule
+Shortening & At least once in 39 ticks\\
+High NOR causing a shortening & At least once in 172 ticks\\
+Extension by two & At least $(N-C)/20$ times in $N$ ticks\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The seed determines $C$. To bound the wait for a high NOR, Lean checks 2,070 cases, looking at most 27 cells past the disagreement. Each case either produces a high NOR or decreases an integer rank between 0 and 171. The check covers every continuation.
+
+\sectiontitle{Why small widths disappear}
+On a ray $x=t+i$ the bits repeat with a power-of-two period. Starting in the blank tail, each step left can at most double it. The undisturbed pattern along a ray requires a factor of seven. If a whole moving row repeated at the same pattern phase, a ray far to the left would follow both rules forever. This is impossible. Below any width bound there are only finitely many moving rows and phases, so the width eventually exceeds it for good.
+
+\evidence{\notes{TIDE}{Rank certificate}\quad
+\source{TideMachine}{Invariant}\quad
+\source{TideNor}{Recurrence}\quad
+\source{TideRoute}{Density}\quad
+\source{TideGrowth}{Growth}\quad
+\growlab{tide\&t=88}{Next high NOR}}
+
+\study{rings}{LOGIC ON MOVING RAYS}{A scan adds two binary integers}
+How can Rule 30 perform an inverse step while running forward? Follow a finite block of cells moving to the right. When the block is one tick away from returning to its starting value, it shows that value's predecessor.
+
+\sectiontitle{Which cells return?}
+Call the path $x=t-i$ ray $i$. Start at the right edge, with blanks to its right. Each tick XORs a bit with the OR of the two preceding bits in ray order. The first bit stays fixed. Every time the first $i$ bits complete a period, the next bit has either flipped or stayed put. A second period repeats the same change, restoring that bit. By induction the first $w$ rays return after $2^w$ ticks, possibly sooner.
+
+At tick $2^w-1$ these rays show one \emph{inverse scan}. Recover each old bit by XORing the current bit with the OR of its two already recovered neighbors. Since this calculation proceeds in order, one group of bits can pass a carry to the next.
+
+\sectiontitle{Place a carry and six rays per digit}
+To add unsigned $n$-bit numbers $a,b$ with incoming carry $c$, read the layout from right to left, starting at ray zero. Each six-bit group uses one digit from each operand, least significant digits first.
+\[
+ \neg c\quad
+   (\neg a_i,\neg a_i,b_i,\neg a_i,b_i,b_i)_{i=0}^{n-1}
+       \quad\mathtt{110111111}\quad 0\,0\ldots
+\]
+At tick $2^{6n+10}-1$ read the sum bits $s_i$ on rays $6i+3$ and the overflow $e$ on ray $6n+3$. They satisfy
+\[
+              a+b+c=\sum_{i=0}^{n-1}2^i s_i+2^n e .
+\]
+Each $s_i$ overwrites a copy of $b_i$. In a variant, the circuit first writes an operand at that address, uses it in the addition and replaces it with the sum.
+
+\aside{\textbf{What grows?} The overflow determines when a region of increasing spatial period begins. A separate program can run any finite list of OR and XOR scans on fresh rays. We choose their widths and number at launch. An autonomous loop would need to extend its own work.}
+
+\evidence{\notes{RING_SCAN}{Inputs, scans and output locations}\quad\source{RingAddition}{Addition}\\
+\source{RingReload}{Reuse}\quad\source{RingReload}{Sum}}
+
+\study{twin}{LOGIC ON MOVING RAYS}{Three writes at one address}
+To compare two binary strings, use three scans on the same rays. The first marks differing pairs, the second marks equal pairs and the third tests whether all pairs up to each position agree.
+
+\sectiontitle{Three samples from one run}
+Use the seven-bit header \code{10v0100} with $v=1$ to start the comparison. Each pair of input bits gets a block of 42 bits, called a packet. For $n$ pairs the width is $w=7+42n$. Packet $k$, numbered from zero, starts at ray $j=7+42k$. It holds the operands $a,b$ at offsets 0 and 7.
+
+
+Read the rays at ticks $2^w-1$, $2^{w+1}-2$ and $2^{w+2}-3$. Each wait ends one tick before the measured prefix returns. The three samples therefore show successive inverse scans in a single forward run.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rcccc@{}}
+\toprule
+Ray & Initial & First & Second & Third\\
+\midrule
+$j$ & $a$ & $\neg a$ & $\neg a$ & $\neg a\oplus u$\\
+$j+7$ & $b$ & $g$ & $\neg g$ & $u\oplus g$\\
+$j+19$ & 1 & $g$ & & \\
+$j+26$ & 1 & & $\neg g$ & \\
+$j+41$ & 0 & & & $u\land\neg g$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Here $g=a\oplus b$. The incoming bit $u$ is one if all earlier pairs agree. It starts at $v=1$. Ignore blank entries. Ray $j+7$ holds $b$ and then three successive results. The final ray $j+41$ tests agreement through this packet and supplies $u$ for the next. The third sample shows all these answers together.
+
+\sectiontitle{Intervening in the calculation}
+Does the third scan actually use the earlier writes? In a copy of the run, flip the comparison bit at $j+26$ after the second scan. This can change every remaining answer. Another layout lets two earlier writes determine whether to invert the previous answer or replace it with a chosen value.
+
+\aside{\textbf{Limit of the comparison.} The number of packets can be arbitrarily large. A longer input brings more packets at launch. The outcome of a comparison cannot add a packet to this layout.}
+
+\evidence{\notes{TWIN}{Complete packet and intervention tests}\quad\source{TwinPhysical}{Physical run}\\
+\source{TwinCompare}{Equality}\quad\source{TwinCompare}{Consumption}}
+
+\study{relaychain}{LOGIC ON MOVING RAYS}{One gate writes the next command}
+Can a result control the next gate? Here Rule 30 writes the complement of each answer on the ray the next gate reads. The initial row supplies a stream of operations and second operands.
+
+\sectiontitle{The common schedule}
+Let $L(0)=0$ and $L(r)=2^{80+24r}-r$ for $r>0$. Stage $k$ starts at tick $L(3k)$ with ray $i=5+71k$ holding the complement of the current state $u$. Given the next operand $b$ and Boolean function $f$, the new state is $u'=f(u,b)$.
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rcccc@{}}
+\toprule
+Ray & $L(3k)$ & $L(3k+1)$ & $L(3k+2)$ & $L(3k+3)$\\
+\midrule
+$i$ & $\neg u$ & & &\\
+$i+11$ & $\neg b$ & $b$ & $\neg b$ & $u\oplus b$\\
+$i+45$ & & & & $u'$\\
+$i+71$ & 0 & & & $\neg u'$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Ray $i+71$ is $5+71(k+1)$, where the next instruction reads its control bit. Another copy of the answer, without the complement, sits 26 rays closer to the right edge. To test which copy the next gate uses, change just the control bit in a separate run.
+
+\sectiontitle{What fixes the program?}
+Each packet can specify any of the sixteen Boolean functions of two bits. For $n$ packets the initial patch takes at most $9+77n$ rays between fixed periodic tails. After the last packet the state flips at every stage. The proof covers this infinite continuation too.
+
+An arbitrary infinite stream might require a nonperiodic background. A finite program avoids this problem. The long waits arise because each stage needs a longer prefix to return. We can calculate every wait from the stage number alone.
+
+\aside{\textbf{What passes to the next gate?} The run produces the control bit. We still supply the operation and second operand ahead of time. A step toward a queue machine would let one gate write an extra packet for a later gate to consume.}
+
+\evidence{\notes{TWIN_RELAY}{Physical times, packets and replacement tests}\quad\source{TwinRelay}{Machine}\\
+\source{TwinRelayLiteral}{Settings}\quad\source{TwinRelayLiteral}{NAND feedback}}
+
+\study{links}{DISTANT WRITES}{Use a written bit as the next control}
+Here ray $j$ means site $t+j$ at tick $t$. Information can travel
+toward smaller ray numbers. The following three constructions
+show different ways a moving circuit can reuse a bit.
+
+\sectiontitle{Wait for a message}
+Use the same 32-cell receiver for any positive multiple $n$ of
+2,048. To its right put $2n-2$ zeros, then \code{10} to send zero or
+\code{01} to send one. Anything can follow. Watch the receiver's
+last cell on ray 14. It first drops to zero at tick $n$, when ray 15
+holds the message bit. Sixteen ticks later its complement appears
+at physical site $n-1$. If the right side is blank, the moving
+receiver waits forever.
+
+\sectiontitle{Recover a transient write}
+Between a periodic left background and a blank right side, vary
+two initial bits independently. The scan writes $W$, restores
+the old bit there, then recovers $W$ to update an independent
+bit $V$. The table covers all four combinations.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}rrll@{}}
+\toprule
+Tick & Site & Value & Operation\\
+\midrule
+453 & 435 & $W$ & First write\\
+458 & 440 & $\neg W$ & Restore the original record\\
+1,024 & 1,004 & $V$ & Read a second record\\
+1,026 & 1,008 & $W$ & Recover the write\\
+1,029 & 1,009 & $V\oplus W$ & Update the second record\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In a separate run, flipping just site 435 at tick 453 reverses
+both the recovered bit and the final result. Other examples
+place the first operation arbitrarily far into memory.
+
+\sectiontitle{Link infinitely many gates}
+For every nonempty finite seed on blanks, an observer can
+schedule a sequence of controlled flips. Two cells carry the
+control across a blank interval. Each result becomes the next
+control at the same moving address. On either branch the rest
+of the register changes by an invertible map.
+
+Any finite bit string can enter the scan. But once we fix the
+starting phase, all sufficiently late inputs are zero. A longer
+calculation would need a continuing supply of useful data.
+
+\evidence{\notes{TRANSIT_WEST}{Receiver}\quad\notes{COMPASS_PROBE}{Two writes}\quad
+\notes{TRANSIT_LINK}{Infinite scan}\quad\source{TransitLinkLimit}{Eventual zeros}}
+
+\study{listen}{READING MOVING MEMORY}{Read a word at one moving cell}
+A single moving cell can reveal all $m$ bits of a carry register for any $m\ge2$. Use a known nonempty finite seed on blanks as a reference. Start at any tick and record whether the cell changes at each of the next $2^m$ steps.
+
+\sectiontitle{An example with five bits}
+Ray $j$ is site $t+j$ at tick $t$. Start the reference with one live cell at zero. Its first five carry rays are $-1,-3,-4,-6,-7$. At phase 21 they hold \code{10110}. Keep the row from ray $-7$ rightward and fill the left with zeros. From that new starting row, ray $-8$ gives 33 readings.
+\begin{center}
+\begin{tikzpicture}[x=4.25mm,y=7mm]
+\input{figures/receiver-trace.tex}
+\foreach \bit [count=\x from 0] in \tracebits {
+  \ifnum\bit=1\def\bg{navy}\def\fg{white}\else\def\bg{paper}\def\fg{ink}\fi
+  \filldraw[fill=\bg,draw=white] (\x,0) rectangle ++(1,1);
+  \node[lab,text=\fg] at (\x+.5,.5) {\bit};
+}
+\foreach \x in {0,8,16,24,32}{
+  \node[below,font=\scriptsize,text=graytext] at (\x+.5,0) {t = \x};
+}
+\end{tikzpicture}
+\end{center}
+Compare the 32 changes between readings with the reference cycle. Here eleven changes already leave only phase 21. Starting the receiver at one complements the trace but preserves the changes. An external decoder makes this comparison.
+
+\sectiontitle{Why the changes suffice}
+Let $Y$ be the last carry ray, $A$ its right neighbor and $Z$ the receiver immediately to its left. After $p=2^{m-1}$ ticks, $Y$ flips and $A$ repeats. For the change $E$ in $Z$, Rule 30 gives
+\[
+ E(t)=Z(t)\mathbin{\mathrm{XOR}}Z(t+1)=Y(t)\lor A(t),\qquad
+ A(t)=E(t)\land E(t+p).
+\]
+When $A$ is low, $E$ gives $Y$ directly. While $A$ is high, $Y$ flips at every tick. If $A$ stayed high for all $p$ ticks, $Y$ would return unchanged because $p$ is even. So we can always find a low and work backward to recover both columns. Together they determine every signal the source can send to a given receiver on the left.
+
+\sectiontitle{An operation inside the automaton}
+Now watch $W$, the cell just left of $Z$. Each tick with $Y=0$ counts as a visit. At visit $t$ put $S=W(t)$ and $U=W(t+1)$. If $Y$ stays high for $n$ intervening ticks, the next visit gives
+\[
+ \big(U\mathbin{\mathrm{XOR}}(n\bmod 2),\quad S\mathbin{\mathrm{XOR}}A(t)\big).
+\]
+Read $A(t)$ and the parity of $n$, in that order, as an instruction. Two successive \code{10} instructions are impossible on any row. At sufficiently high carry levels all fifteen other pairs recur with every input pair $(S,U)$. The receiver cannot influence the next instruction.
+
+\aside{\textbf{Why is one pair missing?} Call a tick active when $A$ or its right neighbor is high. A \code{10} starts on an active tick followed by an inactive one. That transition requires both cells to start high. Just before the next visit an inactive tick gives way to an active one. The local rule prevents both cells from being high together at the new visit.}
+
+\evidence{\notes{RAY_LISTEN}{Trace and exclusions}\quad
+\source{RayListenPhase}{Readout}\quad
+\source{RayListenCross}{Table}\quad
+\source{RayListenTape}{Higher digits}\quad
+\growlab{listen\&word=10110\&t=32}{Decode the trace}}
+
+\study{sweep}{ONE-WAY OPERATIONS}{A moving gate and a borrow}
+A moving scan can pass a result to the next operation in a single trip. One layout uses a succession of bit pairs to program gates. Another updates a number and finds where a borrow stops.
+
+\sectiontitle{The old target is a second operand}
+Combine a running bit $D$ with a fresh bit $B$. A later sample supplies a second bit $C$. Four cells ending at the target now hold $U,U,0,C$. On the next tick the third cell holds $U\mathbin{\mathrm{XOR}}C$ and becomes the target as the frame moves left. Three bits $z,l,r$ fixed for this stage determine $U$ by
+\[
+ U=z\mathbin{\mathrm{XOR}}\big((D\mathbin{\mathrm{XOR}}l)\land(B\mathbin{\mathrm{XOR}}r)\big).
+\]
+To compute any one-bit function $f$, choose $B=f(0)\mathbin{\mathrm{XOR}}f(1)\mathbin{\mathrm{XOR}}r$ and $C=f(l)\mathbin{\mathrm{XOR}}z$. This pair works for either $D$. The output bit becomes $D$ for the next gate. In the replay a gate launched at tick 26 changes 0 to 1 at tick 39. The gate launched at tick 47 uses that 1 and writes 0 at tick 43,966.
+
+Working backward from a desired final word, a compiler can realize any finite sequence of these gates. The observer chooses sampling times for each stage. The scan moves in one direction, leaving used records behind.
+
+\sectiontitle{Subtract one if the packet says so}
+In a separate layout a delayed packet carries $b$ to an independent $m$-bit word. A three-cell signal crosses the low zeros until it finds a one. Each bit it passes, including that one, changes by XOR with $b$. An invertible change of encoding preserves the higher bits. The table shows four twelve-bit words in hexadecimal.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Word & Keep, $b=0$ & Subtract, $b=1$ & Time to first one\\
+\midrule
+\code{35a} & \code{35a} & \code{359} & 2 ticks\\
+\code{880} & \code{880} & \code{87f} & 9 ticks\\
+\code{800} & \code{800} & \code{7ff} & 15 ticks\\
+\code{000} & \code{000} & \code{fff} & Beyond the word\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Subtraction wraps modulo $2^m$. A variant sends the bit just written into another independent word on the next tick. Each layout supplies one incoming packet. To reuse the arithmetic we would need a way to send another independent command to the updated word.
+
+\evidence{\notes{TRANSIT_SWEEP}{Gate sequence}\quad\source{TransitSweepScript}{Script}\quad
+\notes{TRANSIT_POST}{Delayed command}\quad\source{TransitPostBinary}{Subtraction}}
+
+\study{classify}{CONTROLLED STRIPS}{Exactly which tables can we program?}
+For now, suppose we can choose the two bits $a,b$ just beyond a right-moving strip at every tick. Number the strip cells from zero at the right boundary, with $a$ nearest. In these coordinates Rule 30 gives
+\[
+\begin{aligned}
+ x'_0 &= x_0\oplus(a\lor b),\\
+ x'_1 &= x_1\oplus(x_0\lor a),\\
+ x'_j &= x_j\oplus(x_{j-1}\lor x_{j-2})\quad(j\ge2).
+\end{aligned}
+\]
+The pairs \code{10} and \code{11} have the same effect, leaving three distinct commands. A sequence of commands gives an \emph{action}, the table mapping every initial strip to its final state. Which tables are possible?
+
+\sectiontitle{Two necessary and sufficient tests}
+\trial{Triangular form.}Each output $F_j$ must be $x_j$ XOR a function of cells $0$ through $j-1$. This lets us undo the map one bit at a time, starting at zero. A second test ties all the outputs to a common duration.
+
+\trial{Differences.}Write $D_i f(x)=f(x)\oplus f(x\oplus e_i)$ to test whether flipping input $i$ changes $f$. For a single integer $L\ge0$ counting ticks, every $i$ and $r>0$ with $j=i+2r$ inside the strip must satisfy
+\[
+ D_i\left(\prod_{s=1}^{r}D_{i+2s-1}\right)F_j
+                   = \binom{L}{r}\bmod 2 .
+\]
+The product means successive differences. The result must be independent of the other bits. For $r=1$ the mixed difference in the two nearest earlier bits must equal the parity of $L$ at each eligible output.
+
+
+\sectiontitle{Building a command sequence}
+For a strip of width $m$ the compiler finds a sequence with length congruent to $L$ modulo $2^m$. It may be longer than necessary. With one extra cell it can toggle a target by any Boolean function of $n$ earlier bits. It restores the extra cell whatever its initial value. For $n\ge3$ some functions require it.
+
+\aside{\textbf{Who supplies the commands?} These tests classify the tables exactly when we choose the boundary bits. In an autonomous run the cells beyond the strip must generate them. Can those cells provide every table?}
+
+\evidence{\notes{TRANSIT_ACTIONS}{Test, counting and compiler}\quad\source{TransitClassification}{Classification}\\
+\source{TransitFullGate}{Computation}\quad\notes{TRANSITIVITY}{Physical coverage}}
+
+\study{coverage}{AUTONOMOUS EXTERIORS}{What can one orbit supply?}
+Put a finite block of cells, the exterior, to the right of a moving strip and follow it with blanks. Its evolution supplies every boundary command. The strip cannot send information back. Can one exterior realize every legal action if we choose when to read?
+
+\sectiontitle{Two equivalent families of questions}
+\trial{State visits.}For every $n$, can a single finite row show all $2^n$ possible words on a moving prefix of length $n$ over the course of one run?
+
+\trial{Action visits.}For every $m$, can one finite exterior realize every legal action on $m$ cells? Each action needs a read time that works for all $2^m$ initial states at once.
+
+Lean proves the equivalence over \emph{all} widths. Visiting all nine-bit states alone gives no guarantee for nine-bit actions. The table shows tests of state visits. Order $k$ uses the recurrence $s_{i+k}=s_i\oplus(s_{i+1}\lor s_{i+2})$.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrrl@{}}
+\toprule
+Order & Output width & Distinct words & Check\\
+\midrule
+11 & 9 & 512 & Lean and direct replay\\
+31 & 26 & 67,108,864 & C++ enumeration of a recurrence\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{When a counting argument would suffice}
+Let $A(n)$ count all legal actions and $S(n)$ count those seen by pooling \emph{all} finite exteriors and read times. If coverage fails, there is some $m>0$ such that for every $d\ge0$
+\[
+  \frac{S(m+d+1)}{A(m+d+1)}
+       \le \left(1-2^{-m}\right)^{2^d}.
+\]
+One missing transition excludes an output in each of $2^d$ simultaneous tests on a wider table. A lower bound on the pooled fraction that rules out such rapid decay at arbitrarily large widths would prove coverage. Finding one remains open.
+
+\aside{\textbf{What would coverage give us?} An observer who chooses read times could demonstrate every legal action on a finite strip. A universal machine still needs to run autonomously and signal halting.}
+
+\evidence{\growlab{transit\&t=1345}{Search a prefix}\quad\notes{TRANSIT_ENTROPY}{Counting criterion}\quad\source{TransitNine}{States}\\
+\source{TransitCatalog}{Catalogue}\quad\source{TransitEntropy}{Abundance}}
+
+\study{periods}{RETURN TIMES}{How quickly can periods double?}
+Add one cell to a strip. If that cell flips each time the shorter strip returns, the longer strip takes twice as long to return. How often does this doubling occur as we add cells? The answer depends on how we choose the action.
+
+\sectiontitle{A three-state experiment}
+Fix an initial $n$-bit strip. Choose uniformly from distinct action tables that pass the difference test with $L=0$, and repeat the chosen action. The empty prefix has period one. For each additional cell, record 1 if the first return time doubles and 0 if it stays the same.
+
+The following coin experiment gives exactly the same distribution of records. Start in Clear and toss a fresh fair coin per cell. Each entry gives the bit to record and the next state.
+\begin{center}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Current & Heads & Tails\\
+\midrule
+Clear & 0, Clear & 1, One\\
+One & 0, Clear & 1, Blocked\\
+Blocked & 0, One & 0, One\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Two consecutive doublings force a pause. Neither \code{111} nor \code{11011} can occur. Every record the coin experiment allows occurs for some controlled action.
+
+\sectiontitle{How many doublings?}
+Let $Q$ count the ones. The strip returns after $2^Q$ passes. For $n>0$ the sharp maximum of $Q$ is $\lfloor(n+2)/2\rfloor$ and
+\[
+              2n \le 5\,\mathbb E[Q]\le 2n+3 .
+\]
+Give Clear, One and Blocked credits of 3, 2 and 0. In each row of the table, five times the running count of ones plus the credit rises by two on average. We start with credit three. Subtracting the final credit gives the bounds.
+
+\aside{\textbf{What transfers to an actual row?} If the exterior returns after $p$ ticks with $p$ a power of two, the same forbidden strings and maximum apply to the next $2p$ cells. Random exteriors may weight the tables unevenly. Their distribution remains open.}
+
+\evidence{\notes{TRANSIT_TAPS}{Probability law and replay}\quad\source{TransitTapLaw}{Law}\quad\source{TransitTapMean}{Mean}\\
+\source{TransitTapMax}{Sharpness}\quad\source{TransitTapPhysical}{Realization}}
+
+\study{cost}{RESOURCE BOUNDS}{How much space does coverage take?}
+One exterior must supply a different read time for each distinct action. Counting the legal tables therefore gives a lower bound on the period of the run and, in turn, on the space the exterior needs.
+
+\sectiontitle{Count the independent choices}
+Once the time residue is fixed, let $d(j)$ count the independent bits needed to specify when output cell $j$ toggles. The classification gives
+\[
+ d(0)=1,\qquad d(1)=2,\qquad d(j+2)=2^{j+1}+d(j).
+\]
+For width $m\ge2$, a further $h=\lfloor\log_2(m-1)\rfloor$ bits specify the time residue. The total number of actions is exactly $2^N$, where
+\[
+ N=h+\sum_{j=0}^{m-1}d(j)
+   =h+\frac{2^{m+1}-2+m+\lfloor m/2\rfloor}{3}.
+\]
+
+
+\begin{center}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Strip cells & Time bits & Distinct actions\\
+\midrule
+2 & 0 & $2^3$\\
+3 & 1 & $2^7$\\
+4 & 1 & $2^{13}$\\
+5 & 2 & $2^{25}$\\
+8 & 2 & $2^{176}$\\
+13 & 3 & $2^{5470}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Put the actions on one orbit}
+Suppose $\ell$ exterior cells followed by blanks suffice. Let $2^q$ be a common period for the exterior and all possible initial registers. To see $2^N$ actions we need at least that many read times within a period. Hence $q\ge N$. The period bound gives
+\[
+        2N\le \ell+m+\lfloor\log_2(\ell+m)\rfloor+2.
+\]
+For 13 cells we can do better. If $\ell\le10920$, pad the exterior with zeros to that size. The combined width is 10,933. Applying the period bound on this interval gives $2q\le10933+4+2=10939$, yet $2N=10940$. An exterior covering all actions on 13 cells would therefore need \textbf{at least 10,921 cells}.
+
+\aside{\textbf{Scope.} This bound applies to one exterior realizing every legal table, each one correct on every input. A particular operation or a single input may take far less space. A universal machine could also encode its state differently.}
+
+\evidence{\notes{TRANSIT_ACTIONS}{Exact count}\quad\notes{TRANSIT_COST}{Period bounds}\quad\source{TransitExactCost}{Count}\\
+\source{TransitExactCost}{Bound}\quad\source{TransitExactCost}{13 cases}\quad\source{TransitDyadic}{Interval}}
+
+\study{fourlogic}{REVERSIBLE LOGIC}{Exactly 32,768 four-bit programs}
+Put four bits on rays moving one site right per tick. Name them $D,B,A,C$ from right to left. Which four-bit transformations can a program repeat indefinitely? For the layout below we can give a complete list.
+
+\sectiontitle{A restriction from the local rule}
+Write $s_j$ for the bit at site $t+j$ at tick $t$. One tick later the same ray holds
+\[
+                s_j\oplus(s_{j+1}\lor s_{j+2}).
+\]
+Each bit can therefore flip only in response to bits farther right. Fix all other initial cells and a read time. By induction the four outputs have the form
+\[
+\begin{aligned}
+ D'&=D\oplus f(),       & B'&=B\oplus g(D),\\
+ A'&=A\oplus h(D,B),    & C'&=C\oplus k(D,B,A).
+\end{aligned}
+\]
+There are $1+2+4+8=15$ entries across these truth tables, including the constant $f()$. Every such map is reversible. Recover $D$ first, then $B$, $A$ and $C$. Swapping $D$ and $C$ would violate this order.
+
+\sectiontitle{Every allowed map recurs}
+From site 0 rightward write $C,A,1,0,B,D$, then 48 program bits. Fill the rest with zeros. At tick 512 the four data rays hold their prescribed outputs. The two spacers and the entire program have returned 512 sites to the right, ready to act on the new values. A 15-bit key specifies the truth tables. Lean checks the compiler on all $2^{15}$ keys and all 16 inputs and proves repetition by induction.
+
+\trial{One program that visits every state}Choose key \code{4111} and initial $DBAC=1000$. Read every 512 ticks. The first four outputs are \code{0010}, \code{1110}, \code{0110}, \code{1010}. At tick 4,096 only $C$ differs from the start. At 8,192 all four bits return.
+
+\aside{\textbf{Why the order matters.} Two applications restore $D$. Four restore $B$ as well, eight restore $A$ and sixteen restore all four bits for every key. A larger program cannot change the direction in which information travels along these rays.}
+
+\evidence{\growlab{fourkey\&word=4111\&state=8\&t=4096}{Run key 4111}\quad\notes{COMPASS_FOUR}{Compiler and dictionary}\\
+\source{CompassFourProgram}{Execution}\quad\source{CompassFourComplete}{Repetition}}
+
+\study{blocks}{DIAGONAL SCANS}{What can a command remember?}
+The \readat{transducer}{diagonal tape} moves quickly from digit to digit. Can it pass a carry or borrow just as quickly? That depends on the encoding and on what information can cross a block boundary.
+
+\sectiontitle{Undoing a pass is local}
+A digit is a pair of bits. The incoming command maps $x$ to $-x$, $x+1$ or $3-x$ modulo four. If it writes $y$, the next command is $\min(y,2)$. Given two adjacent outputs, the first tells us which permutation to undo on the second. Repeating this argument, we can undo $k$ passes at position $i\ge k$ using only the new digits from $i-k$ through $i$.
+
+\sectiontitle{A delay on a single word}
+Choose distinct blocks of $w$ digits for 0 and 1. Write low bits first. Here the middle bit absorbs a carry.
+\begin{center}
+\begin{tabular*}{.83\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+& First run & Middle & Second run\\
+\midrule
+Before & \code{11111} & \code{0} & \code{00000}\\
+After adding 1 & \code{00000} & \code{1} & \code{00000}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+After addition the two runs of five bits match. If $k\le4w$, the inverse at each run's end would see identical blocks and recover identical old bits. But those bits were 1 and 0. So width three needs at least 13 passes. For runs of length $n+1$ the bound is $nw+1$, even if a controller can inspect the whole word before choosing the passes.
+
+\sectiontitle{Why two commands cannot pass a carry}
+Suppose a fixed $k$ passes implement hold and toggle on every finite chain, with no hidden data in a block. After a long enough stretch of identical outputs, the incoming commands must agree. Otherwise undoing the next output could require two different old bits despite having the same local information.
+
+In fact one output must suffice. If its effect on the two commands were nonconstant, it would permute them. Repeating that output could never erase a difference. But holding 0 and toggling 1 both write 0 while sending different carries. Holding 1 and toggling 0 both write 1 while sending different borrows.
+
+\trial{Scope}The \readat{borrow}{two-word branch} uses several stages and different read times. The argument also leaves open schemes with extra state per block or variable schedules.
+
+\evidence{\notes{DIAGONAL_BLOCKS}{Definitions and checks}\quad\source{DiagonalBinary}{Carry limits}\quad
+\source{DiagonalDelay}{Increment}}
+
+\study{sweepread}{ADDRESS SELECTION}{A stored bit ends a later scan}
+The \readat{gray}{two-word register} visits digits in a fixed order. Here a scan can skip several records, then stop in response to a bit it wrote earlier. Each command changes one digit and preserves the rest of both growing words.
+
+\sectiontitle{Follow the fourth command}
+Assign addresses 0, 1, 2, 3 and so on to $X_0,Y_0,X_1,Y_1,\ldots$. The table gives the two words at the start of each command and the addresses the scan examines. Both runs use the same background and observer.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rllll@{}}
+\toprule
+Tick & \growlab{sweepread\&t=15904}{Pair in run A} & Addresses A & \growlab{sweepread\&word=5/6\&t=15904}{Pair in run B} & Addresses B\\
+\midrule
+0 & $(1,2)$ & 0, 4 & $(5,6)$ & 0, 4\\
+18,528 & $(5,2)$ & 1 & $(1,6)$ & 1\\
+20,608 & $(5,3)$ & 0 & $(1,7)$ & 0\\
+21,664 & $(4,3)$ & 2, 3 & $(0,7)$ & 2, 3, 6\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The first command changes record 4. At tick 15,904 site 15,877 holds one in A and zero in B. Two intervening writes preserve this bit. At tick 31,776 it returns as the second operand for the test at address 3. The first operand is one in both runs.
+
+\trial{A}At tick 33,312 the XOR is zero. The scan stops at 3 and changes $Y$. The new pair $(4,1)$ is ready at tick 46,528.
+\trial{B}The XOR is one. The scan continues to 6 and changes $X$. The new pair $(8,7)$ is ready at tick 145,344.
+
+To test the effect of the first write, copy A at tick 15,904 and flip just that bit. The next two commands keep their original timing, but the scan now passes address 3. This test concerns only that decision. It assumes no further decoding of the altered run.
+
+\sectiontitle{Why skipped records survive}
+Read the interleaved records as the Gray code $g_i=n_i\oplus n_{i+1}$ of a number $n$, called the rank. A moving pair of cells finds the first zero bit $j$ of $n$. If records $j$ and $j+1$ differ, add $2^j$ to the temporary rank and scan again. The observer reads these decisions directly from physical XORs without computing $n$.
+
+The scan stops at the least $k$ with $n_k=n_{k+2}=0$. On the return trip it restores the skipped records. Exactly bits 0 through $k$ of the original rank flip. For each earlier Gray digit both inputs to the XOR flip together, leaving the digit unchanged. Only $g_k$ changes.
+
+\evidence{\notes{COMPASS_SWEEP}{Timing and replay}\quad
+\source{CompassSweepRestore}{Restore}\quad\source{CompassSweepWitness}{Feedback}\quad
+\source{CompassSweepEncoding}{Loop}\\
+\growlab{sweepread\&t=33312}{Stop at 3}\quad
+\growlab{sweepread\&word=5/6\&t=33312}{Continue to 6}\quad
+\growlab{sweepread\&flip=1\&t=33312}{Change one cell}}
+
+\study{tritloop}{COUNTERS AND THEIR LIMITS}{Division can choose the next operation}
+For the \readat{sweepread}{same scan}, take ranks with no \code{101}. Each command preserves that condition. Read overlapping triples of rank bits from low to high. Skip those with unequal outer bits. Interpret \code{000}, \code{010} and \code{111} as ternary digits 0, 1 and 2. In order, low digit first, they give an integer $C$.
+
+When the scan stops at a positive address it adds one to $C$. At address zero it drops the low digit, leaving $\lfloor C/3\rfloor$. Fix a width $w>0$, put $M=3^w$ and read two registers as
+\[
+ X=\lfloor C/M\rfloor,\qquad Y=M-1-(C\bmod M).
+\]
+This encoding differs from the interleaved words. We can load any natural $X$ and any $0\le Y<M$.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Scan outcome & New $X$ & New $Y$\\
+\midrule
+Positive address, $Y>0$ & $X$ & $Y-1$\\
+Positive address, $Y=0$ & $X+1$ & $M-1$\\
+Address zero & $\lfloor X/3\rfloor$ & $(2-(X\bmod 3))3^{w-1}+\lfloor Y/3\rfloor$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{A decision you can see at one site}
+Set $w=1$ and use the prescribed encodings of $(3x,2)$ and $(3x+2,2)$. Division leaves $(x,2)$ and $(x,0)$. At tick 12,512 site 12,485 is one in the first run and zero in the second. The next command gives $(x,1)$ and $(x+1,2)$ respectively. This site and tick work for every $x$.
+
+\sectiontitle{Why this does not yield a universal machine}
+Every width gives arbitrarily long sequences of complete countdowns and reloads. Yet any two ranks below $2^d$ reach a common rank within $3(2^d-1)$ commands each, possibly at different times. The proof drops the low bit to reduce the width by one. Restoring that bit costs at most twice the shorter meeting time plus three commands.
+
+Fix the board and a computable test of the moving row. If every start eventually passes, always answer yes. Otherwise choose a start that never passes. Simulate each input until it meets this quiet run, testing every tick. From then on it stays quiet. This decision procedure may need a different quiet start for each test. Tests at fixed absolute sites fall outside the argument.
+
+\evidence{\notes{COMPASS_TRIT}{Ternary encoding}\quad
+\source{CompassTritFixed}{Choice}\quad\source{CompassTritProgram}{Cycles}\quad
+\source{CompassTritMerge}{Merging}\quad\source{CompassTritMoving}{Motion}\\
+\growlab{tritloop\&t=12512}{Decrement}\quad
+\growlab{tritloop\&word=2/2\&t=12512}{Reload}}
+
+\study{panel}{RECURRING TRANSFERS}{Two registers share a control bit}
+Two registers hold triples $A,B,D$ and $D,E,G$. They share the bit $D$. The first register writes it. At its next visit the second uses it both as a control and as a gate input. Each register reads its own previous results again.
+
+\sectiontitle{An example starting from one live cell}
+Start with a one at the origin and zeros elsewhere. Ray $j$ is site $t+j$ at tick $t$. Read the first triple on rays $-36,-37,-39$ and the second on $-39,-40,-42$. Each table row follows one write of $D$ to its next use by the second register. The sampling schedule repeats.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Load $ABD$ & Write $ABD$ & Load $DEG$ & Write $DEG$\\
+\midrule
+9,494 \quad\code{000} & 20,798 \quad\code{100} & 41,984 \quad\code{000} & 53,102 \quad\code{100}\\
+41,100 \quad\code{100} & 54,264 \quad\code{011} & 74,256 \quad\code{100} & 85,884 \quad\code{010}\\
+70,442 \quad\code{011} & 86,104 \quad\code{110} & 106,018 \quad\code{010} & 119,548 \quad\code{010}\\
+106,558 \quad\code{110} & 119,476 \quad\code{000} & 139,104 \quad\code{010} & 150,836 \quad\code{010}\\
+140,566 \quad\code{000} & 151,870 \quad\code{100} & 172,660 \quad\code{010} & 185,132 \quad\code{110}\\
+172,172 \quad\code{100} & 185,336 \quad\code{011} & 205,312 \quad\code{110} & 216,988 \quad\code{001}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At tick 185,336 the first register writes $D=1$. The second reads it with $E=1$ and $G=0$. By tick 216,988 it has cleared $E$ and set $G$. Its result supplies the next load. In a separate run, flipping just the first register's write reverses $D$ at the second register's next load.
+
+\sectiontitle{The general result}
+Use each register's value of $D$ at its own load on visit $n$. The updates are
+\[
+ A'=\neg A,\quad B'=B\oplus A,\quad D'=D\oplus A\oplus B,
+ \qquad E'=E\oplus D,\quad G'=G\oplus(D\land E).
+\]
+The table shows a finite replay with 32,768 ticks per visit. The general Lean proof uses more distant carry rays. Starting from any nonempty finite seed on blanks, the transfer recurs at every sufficiently distant carry level. Each of the eight values of $DEG$ recurs alongside any chosen finite word farther along the carry positions.
+
+\aside{\textbf{Who chooses the operation?} An observer can specify a periodic sequence of operations by choosing the read times before launch. Reading leaves the orbit unchanged. We still need a controller that uses the growing data to choose later instructions.}
+
+\evidence{\notes{TRANSIT_PANEL}{Times and formulas}\quad
+\source{TransitPanelPair}{Circuit}\quad
+\source{TransitPanelHandoff}{Transfer}\quad
+\source{TransitPanelMemory}{Coverage}\quad
+\href{\repo/blob/\rev/transit_panel.py}{Replay}}

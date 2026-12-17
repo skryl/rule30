@@ -1,0 +1,201 @@
+\beginchapter{ch-finite-control}{What a small register remembers}
+\input{machines/openings/finite-control.tex}
+
+\beginlist
+\liststudy{05}{What the register can remember}
+\liststudy{09}{A programmable state machine}
+\liststudy{ternary-machine}{Ternary computer (2 trits)}
+\liststudy{duet}{Write both registers at once}
+\liststudy{dfa}{Does this input contain 101?}
+\liststudy{feedback4}{A loop and an exact stop test}
+\finishlist
+
+\study{05}{COMPUTATIONAL POWER}{What the register can remember}
+Each instruction takes one of four states to another of the four. A whole program therefore defines a function on these states. Its signature lists the outputs for \code{00, 10, 01, 11} in order.
+
+\sectiontitle{Exactly 28 final-state transformations}
+Of the $4^4=256$ functions on four states, the sixteen instructions generate exactly 28 by composition. Each has a representative program of at most two instructions.
+\begin{enumerate}
+\item Start with the 16 instructions. Add 12 pairs by following each of \code{0,1,2,4,5,7} with \code{6} or \code{9}. Their signatures are all different.
+\item The list includes the identity \code{C}. Putting any instruction before any listed program gives a signature already on the list.
+\item Now induct on length. The empty program gives the identity. For a longer program, replace its tail by a listed program and apply the previous step.
+\end{enumerate}
+Only the final register state enters this classification. Programs with identical signatures can differ in duration, intermediate outputs and effects on nearby cells.
+
+\sectiontitle{Why counting modulo three fails}
+Every block of instructions induces a map $T$ satisfying \mbox{$T^6=T^2$}. To count the length of a word over a one-letter alphabet, run that block once per letter and test the final two bits. Six letters and two letters always give the same state. Only six is divisible by three, so this test cannot recognize multiples of three. Repeating XOR does count modulo four.
+\[
+ \mathtt{00}\ \longrightarrow\ \mathtt{10}\ \longrightarrow\
+ \mathtt{01}\ \longrightarrow\ \mathtt{11}\ \longrightarrow\ \mathtt{00}.
+\]
+
+\aside{\textbf{Why NAND alone is insufficient.} Circuits built from NAND can express any Boolean function given enough wires and storage. Here each gate passes just two bits to its successor. Even a four-state Turing machine has an unbounded tape. The limit of 28 functions concerns this particular register and instruction set.}
+\evidence{\source{RegisterPower}{Normal form}\quad
+\source{RegisterPower}{Distinct states}\quad
+\source{RegisterPower}{Mod 3 limit}\quad
+\source{RegisterPower}{Mod 4 test}}
+
+\study{09}{FINITE CONTROL}{A programmable state machine}
+A trit takes one of three values, 0, 1 or 2. Encode each as a 16-cell word. A block of cells to its left, called a packet, supplies one command. After 216 ticks a new word appears 110 sites farther left. Each step uses 326 initial sites and leaves later packets ready.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lc ccc@{}}
+\toprule
+Command & Purpose & From 0 & From 1 & From 2\\
+\midrule
+\code{A} & Exchange 0 and 1 & 1 & 0 & 2\\
+\code{B} & Exchange 1 and 2 & 0 & 2 & 1\\
+\code{M} & Merge 0 and 2 & 1 & 2 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+There are $3^3=27$ functions on three states. At most five packets suffice for any one of them. To run a deterministic three-state automaton, replace each input letter by the packets for its transition. The choice depends only on the letter.
+
+\sectiontitle{Does the binary number 10010 divide evenly by three?}
+Reading a binary digit doubles the previous remainder $r$ and adds the digit $b$, giving $(2r+b)\bmod 3$. The table gives \code{A} for 1 and \code{B} for 0. The program \code{ABBAB} visits six register words, counting the initial one.
+
+\begin{center}\input{figures/trit.tex}\end{center}
+
+The final remainder is 0, as expected for 18. The green cell at offset 8 distinguishes 0 from 1. To distinguish all three values, read another cell as well or match the whole word. The packets lie in reverse order in the initial row, with the first nearest the trit.
+
+\aside{\textbf{Why this matters.} The two-bit instructions cannot test divisibility of a word length by three using a single repeated block. The trit can. The encoding, available instructions and readout all matter.}
+\evidence{\source{PacketPrograms}{Finite automaton}\quad\notes{PACKETS}{Packet encodings}\quad
+\href{\site\#circuits?demo=packets\&machine=trit}{Program the trit}}
+
+\study{ternary-machine}{BASE THREE}{Ternary computer (2 trits)}
+What happens when you add one to the largest digit a register can hold? Start with two units in $X$ and none in $Y$. Move both units to $Y$, one at a time. Then use the empty $X$ to trigger one more addition.
+
+Each register holds one \emph{trit}, a digit that can be 0, 1 or 2. Two trits give nine possible pairs. You can swap the digits, add them and save a carry, or let one digit control a change to the other.
+
+\sectiontitle{Watch the wrap}
+Open the \href{\site\#simulator?computer=trits\&x=2\&y=0}{transfer example}. Start with $X=2$ and $Y=0$. Select a row under \textbf{Measured register values} to see the four green cells that identify the register pair at that tick.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\small,text=ink,inner sep=0pt]
+  \node at (6,0) {Tick};
+  \node[anchor=west] at (18,0) {Operation};
+  \node at (57,0) {First site};
+  \node at (104,0) {Offset from first site};
+  \node at (149,0) {$(X,Y)$};
+  \foreach \i in {0,...,13}{
+    \node[font=\scriptsize,text=graytext] at ({71.5+5*\i},6) {\i};
+  }
+  \foreach \r/\t/\what/\firstsite/\leftval/\rightval/\cellbits in {
+    0/39/Load/-18/2/0/{0,1,1,1,0,0,1,1,0,0,0,1,1,0},
+    1/598/Move $X$ to $Y$/-276/1/1/{0,0,0,1,1,1,0,1,1,0,0,1,1,1},
+    2/1157/Move $X$ to $Y$/-534/0/2/{0,0,0,1,0,1,1,1,1,1,1,0,0,0},
+    3/1716/Branch on $X$/-792/0/0/{0,0,0,1,1,1,0,0,0,1,0,0,0,0},
+    4/2275/Swap $X$ and $Y$/-1050/0/0/{0,0,0,1,1,1,0,0,0,1,0,0,0,0},
+    5/2834/Increment $Y$/-1308/0/1/{0,0,0,1,0,1,1,0,1,0,0,0,0,1}}{
+    \pgfmathsetmacro{\depthmm}{13+8.1*\r}
+    \node at (6,\depthmm) {\t};
+    \node[anchor=west] at (18,\depthmm) {\what};
+    \node at (57,\depthmm) {$\firstsite$};
+    \machinecells{71.5}{\depthmm}{5}{6.6}{2*((\slot==4)+(\slot==5)+(\slot==8)+(\slot==9))}
+    \node at (149,\depthmm) {$(\leftval,\rightval)$};
+  }
+\end{tikzpicture}
+\end{center}
+
+The branch finds $X$ empty and increments $Y$. The digit wraps from 2 to 0. Read the teal cells at offsets 4, 5, 8 and 9. They spell \code{1101} for $(0,0)$ both before and after the swap. Each instruction shifts the readout 258 sites left.
+
+\sectiontitle{Change the test result}
+Replace the second move with \textbf{Wait}. The branch now sees $(1,1)$ and subtracts one from $X$. That leaves $(0,1)$. The swap and increment still run, bringing the pair back to $(1,1)$.
+
+Every edit builds a fresh initial row. After the 39-tick load, Rule 30 takes 559 ticks per instruction. The branch chooses which digit to change. The order of instructions stays fixed. Even a repeating program has only nine register states. The last read ends the preview.
+
+\aside{\textbf{Can four zeros mean two?} At tick 39, read sites $-14,-13,-10,-9$. All four cells are zero, yet $X=2$. The simulator uses a table to match nine different patterns to the nine pairs of trits. Here \code{0000} stands for $(2,0)$.}
+
+\evidence{\source{TwoNinePortRun}{Input cells}\quad
+\source{TwoNineArithmetic}{Instructions}\quad
+\source{TwoNinePortProgram}{Timing and readout}}
+
+\study{duet}{TWO REUSABLE BITS}{Write both registers at once}
+Each instruction in the \readat{01}{eight-cell computer} updates the pair $(A,B)$. We can choose any Boolean function for the second bit, but that choice also determines the first. Can we choose the two functions independently?
+
+\sectiontitle{Two truth tables, one instruction}
+Write the bits as $q$ and $r$ and number the state $q+2r$. Choose one hexadecimal digit per output from the \readat{03}{gate table}. Both functions read the old state before either bit changes. This gives $16^2=256$ instructions.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+Code & New $q$ & New $r$ & Table & From state 3, in order\\
+\midrule
+\code{86} & AND & XOR & \code{0221} & $3\longrightarrow 1$\\
+\code{3A} & NOT $r$ & Copy $q$ & \code{1302} & $1\longrightarrow 3$\\
+\code{76} & NAND & XOR & \code{1330} & $3\longrightarrow 0$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each table lists the outputs from states 0, 1, 2 and 3 in order. The last digit of \code{0221} is 1 because on two ones, AND gives one and XOR gives zero. The last column follows one run down the three rows.
+
+\sectiontitle{Three operations generate all 256 instructions}
+Each basic operation, or key, moves the 42-cell register 132 sites left in 380 ticks. The register crosses four 12-cell blocks, receives 50 pulses and crosses seven more blocks. The pulse sequence determines the operation.
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Key & Action & Table & Pulse bits, low bit first\\
+\midrule
+S & Cycle three states & \code{3102} & \code{772269325926367}\\
+X & Exchange 0 and 1 & \code{1023} & \code{976228571394015}\\
+F & Merge 0 and 3 & \code{2302} & \code{1076414902552953}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Compose all sequences of exactly one key, then two, and so on. The numbers of distinct tables are 3, 9, 25, 64, 127, 196, 240 and 256. At length eight, every instruction has the same duration, even the identity.
+
+\aside{\textbf{What Lean checks.} For every key and state the output is a valid 42-cell word whatever lies to its right. Each gate pair works on all four inputs. The entire program is in place at tick zero.}
+
+\evidence{\growlab{duetgates\&t=3190}{Run the three instructions}\quad\notes{DUET_CLOCK}{Compiler and replay}\\
+\source{DuetPulseCheck}{Control word}\quad\source{DuetCode}{All maps}\quad\source{DuetDirect}{Pair update}}
+
+\study{dfa}{READING A WORD}{Does this input contain 101?}
+Use one \readat{duet}{four-state instruction} per input bit. Start in state 0. Until a match, states 1 and 2 mean the input so far ends in 1 or 10 respectively. State 0 covers all other endings. State 3 records a match permanently.
+
+\sectiontitle{The complete program}
+Use table \code{0203} for zero and \code{1133} for one. Finish with \code{0001}, which sends state 3 to 1 and all other states to 0. For \code{00101} we need five transitions and the test. The compiler translates each input letter separately, without knowing the state that will reach it.
+
+\begin{center}\input{figures/duet-strip.tex}\end{center}
+Green marks $q$ and $r$ at offsets 3 and 35 from the start of each 42-cell block. The site column locates that start. At tick 15,350 both bits are one. The test sends state 3 to state 1, so site 4 reads one at tick 18,390. Change the last letter to get \code{00100}. Site 4 then reads zero at the same tick.
+
+\sectiontitle{The theorem for arbitrary words}
+Choose a transition table for each letter and a set of accepting states. Let $n$ count all instructions including the test. Encode the starting state in cells $62+1056n$ and $85+1056n$. After $j$ instructions, read the two bits at
+\[
+  t=150+3040j,\qquad x_q=4+1056(n-j),\qquad x_r=x_q+32.
+\]
+Induction on the program shows that these cells encode the state after the first $j$ transitions. Every program and input uses the same periodic pattern of 155 cells on the left and zeros on the right.
+
+\aside{\textbf{Try a different language.} Tables \code{0213} and \code{1023} replace a remainder $s$ by $(2s+b)\bmod 3$ for $s<3$. Start at 0 and accept just 0. Binary \code{110} represents six and passes the test.}
+
+\evidence{\growlab{dfa\&t=15350}{Find 101}\quad\growlab{dfa\&word=00100\&t=18390}{Change the last bit}\quad
+\growlab{dfa\&word=0213\%2F1023\%2F1\%2F110\&t=12310}{Test divisibility}\\
+\source{DuetDirect}{Reading}\quad\source{DuetDirect}{Timing}\quad\source{DuetAutomaton}{Decision}}
+
+\study{feedback4}{REPEATED CONTROL}{A loop and an exact stop test}
+A four-state register can feed both outputs into a repeating program. For a finite program we can instead bring its low bit to a detector at two fixed sites.
+
+\sectiontitle{A program that never runs out}
+Repeat \code{3A} from the \readat{duet}{paired register}. It sends $(q,r)\mapsto(1-r,q)$. Start in state 2. The table follows five visits in a shorter encoding and compares them with a second run in which we flip site 36 just after tick 150.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Tick & Site of $q$ & Site of $r$ & Original & Diagnostic\\
+\midrule
+\rawinput figures/duet-loop.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+The difference alternates between the two registers. At every later visit the states still differ. To build the controller, solve the update equations backward around a cycle. Far enough to the left, the initial row repeats. Its period may depend on the program. One such row works for any number of rounds.
+
+\sectiontitle{How to report an answer at one pair of sites}
+For a finite program, adapt the \readat{dfa}{uniform compiler}. Move the starting pair right and place $D=2\lceil T/3\rceil+2$ guard blocks between it and the detector. Here $T$ counts all computation ticks, including setup. Each guard block spans twelve cells. The register reaches site 2 after another $30D+30$ ticks. On acceptance, sites 0 and 1 first read \code{01} one tick later. On rejection they never show that pair, even during setup or transit.
+
+\trial{A smaller example}Start with a prepared pair and a shorter program. It takes 790 computation ticks and 530 guard blocks. The zero output gives no report. Flip only site 6,672 at tick zero. The low bit returns as one and the first report occurs at tick 16,721.
+
+\aside{A loop over four states may simply repeat a cycle. A finite program can have both a reliable alarm and a known time bound. A universal simulation must also allow runs with no computable bound on halting time across inputs.}
+
+\evidence{\growlab{duetloop\&t=3310}{Repeat the pair}\quad\growlab{duetwatch\&t=16780}{Silent case}\quad
+\growlab{duetwatch\&flip=1\&t=16721}{Change the report}\\
+\source{WatchDuetFlip}{Recurrence}\quad\source{WatchDuetFlip}{Finite run}\quad\source{DuetAutomaton}{Stop test}}

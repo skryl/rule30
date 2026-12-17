@@ -1,0 +1,264 @@
+\beginchapter{ch-recognition}{Reading a growing word}
+\input{structures/openings/recognition.tex}
+
+\beginlist
+\liststudy{watch}{Testing a growing word on every tick}
+\liststudy{exit}{A report at tick 108 or never}
+\liststudy{deadline}{Can a first hit take arbitrarily long?}
+\liststudy{ranks}{Two finite tables bound the first hit}
+\liststudy{tagqueue}{Read a queue on one orbit}
+\liststudy{queueband}{A zero ahead of a new zero}
+\liststudy{tagmark}{When does a pulse count?}
+\liststudy{beam}{Two cells that end an append}
+\liststudy{cook}{Can we look for a word anywhere?}
+\finishlist
+
+\study{watch}{A GROWING MACHINE}{Testing a growing word on every tick}
+Watch sites 0 and 1 at every tick. The first \code{01} is a report. The following machine rewrites and lengthens a hexadecimal word until it reports. If the detector stays silent, the computation continues forever.
+
+\sectiontitle{Encode the word}
+At site $i\leq0$ put bit $i\bmod 7$ of \code{0010011}, indexed from zero. Put 0 at site 1. Starting at site 2 write the input low bit first, then zeros forever. For \code{71A09} the digits appear in order \code{9}, \code{0}, \code{A}, \code{1}, \code{7}. The first digit \code{9} occupies sites 2 through 5 as \code{1001}.
+
+\sectiontitle{Every four ticks}
+\trial{Test}Let $A,B,C,D$ be the bits at sites 2 through 5. Four ticks later, site 1 equals
+\[
+  \neg(A\lor B)\ \land\ (C\lor D).
+\]
+This is 1 exactly for low digit \code{4}, \code{8} or \code{C}. During the pass, site 0 reads \code{0111}. It returns to 0 at the four-tick boundary, so the pair cannot report between tests.
+
+\trial{Rewrite}Each output position uses three digits of the old word. The current digit and the next choose a permutation of the sixteen symbols. Apply it to the preceding digit, using 3 for the missing predecessor at the start. All positions update together. The \href{\repo/blob/\rev/watched.py}{two small tables} specify the 35 permutations and how to select them. Lean checks all $16^3$ neighborhoods.
+
+\trial{Grow}Two zeros select the identity, so the last nonzero digit copies into the next position. Every nonzero word grows by one hexadecimal digit. To undo the rewrite, work from the right. Each pair of recovered digits determines which permutation to invert next.
+
+\sectiontitle{Why the first hit is exact}
+On a miss, four ticks restore the \emph{whole physical row} to the encoding of the new word. This lets the same argument apply at every pass. Number the initial word 0. If word $n$ is the first match, the detector first reports at tick $4(n+1)$. Without a match it stays silent forever.
+
+\aside{\textbf{A limit on this test.} The word can grow forever. A \readat{deadline}{single deadline} still bounds the first hit for every input. Universal halting would require a different observation or left controller.}
+
+\evidence{\growlab{watch\&t=240}{Run the detector}\quad\notes{WATCHED}{Rewrite tables and examples}\quad
+\source{WatchedTable}{Test table}\quad\source{WatchedPass}{First report}}
+
+\study{exit}{THE RETURN OF AN INPUT BIT}{A report at tick 108 or never}
+Run the \readat{watch}{hexadecimal machine} on \code{882A2} and \code{88AA2}. Only site 13 differs at the start. Both words end at site 21 and grow as the machine rewrites them. Follow the difference in the table.
+
+\sectiontitle{Where is the decision?}
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rllp{61mm}@{}}
+\toprule
+Tick & \code{882A2} & \code{88AA2} & What to watch\\
+\midrule
+0 & 0 & 1 & Only site 13 differs.\\
+20 & 0 & 1 & Only site 33 differs.\\
+56 & 1 & 0 & Site 13 now holds the complement.\\
+72 & \code{1010} & \code{1011} & Read sites 2 through 5 in order.\\
+108 & No hit & First \code{01} & Read sites 0 and 1.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At tick 20, \emph{every other cell on the infinite line agrees}. Only site 33 differs, twelve positions beyond the original patch. The later difference in outcome must pass through this new site. Both runs evolve from their original inputs without edits.
+
+\sectiontitle{How do we know one run stays silent?}
+At tick 72 the first input enters a set defined by thirty twelve-bit prefixes. Each misses the test and stays in the set for all sixteen choices of the next digit. The low digit alternates between \code{2} and \code{5}. The \growlab{watchgate\&t=52}{sixteen gates} use this behavior. A positive result first reports at tick 52. A negative one reaches permanent silence by tick 20.
+
+\sectiontitle{A longer example}
+Read the low bytes of \code{71A09} from left to right at four-tick intervals, fifteen passes per row. The left margin gives ticks. The first two rows agree. Purple marks departures from the first row and green marks the byte that triggers a report.
+\begin{center}\input{figures/watch-bytes.tex}\end{center}
+
+The \code{C} in \code{5C} is the first match. It produces a report at tick 240. Now flip only site 47 after tick 28 in a copy. The low bytes agree through tick 120 and diverge at tick 124. The copy enters the silent set at tick 140. Even this long stretch of agreement leaves the outcome undecided.
+
+\evidence{\growlab{watch\&word=88AA2\&t=20}{Follow site 33}\quad\growlab{watch\&word=882A2\&t=72}{Inspect silence}\quad
+\growlab{watch\&flip=1\&t=140}{Compare the edit}\\
+\source{WatchedSwitch}{Switch}\quad\source{WatchedSafe}{Stability}\quad\source{WatchedEpisodes}{Silent case}}
+
+\study{deadline}{A LIMIT ON THE DETECTOR}{Can a first hit take arbitrarily long?}
+For the \readat{watch}{hexadecimal machine}, \textbf{no}. The same deadline holds even when the input extends infinitely far to the right.
+
+\aside{\textbf{Theorem.} At site $i\le 0$ put bit $i\bmod 7$ of \code{0010011}, indexed from zero. Choose all other cells freely. If sites 0 and 1 ever show \code{01}, they first do so strictly before tick $D=4\cdot123^{87}$.}
+
+The bound may be loose. What matters is that it works for every input. Only the first $D$ cells on the right can influence the answer by then. An effective reduction of universal halting to this detector would therefore decide the halting problem.
+
+\sectiontitle{How can a block delay a report?}
+Start a finite word $x$ at site 1, low bit first. The previous layout put $w$ at site 2 with a leading zero, so $x=2w$. An odd $x$ reports immediately. For even $x$, four silent ticks give $F(x)$ by applying this update in order
+\[
+ x\gets (2x+c)\ \mathrm{XOR}\ (x\ \mathrm{OR}\ \lfloor x/2\rfloor)
+ \qquad\text{for }c=0,1,1,1.
+\]
+Prepend \code{0100110} by setting $B(x)=50+128x$. For even $x$ the block survives a pass intact, since $F(B(x))=B(F(x))$. For odd $x$, the first seven bits of $F(B(x))$ encode 90, so the block changes.
+
+\sectiontitle{Keep track of the original blocks}
+Prepend $d$ blocks to a word $x$. Track just the remaining data by replacing $x$ with $G(x)$ on each pass. Use $F(x)$ for even $x$ and $F(B(x))$ for odd $x$. Each odd value uses up one original block. Any new blocks count as data. The $(d+1)$st odd value, if reached, has no block left to shield it and gives the first hit.
+
+\trial{Example}Start with data \code{F4AB6C27B06EEE27}. For $d=0,\ldots,12$ the first reports occur at ticks
+\[
+ 0,\ 32,\ 76,\ 128,\ 180,\ 232,\ 284,\ 336,\ 388,\ 440,\ 492,\ 536,\ 580 .
+\]
+With $d\ge13$ these data stay silent forever. The \readat{ranks}{two rank functions} explain why a bound exists for all inputs.
+
+\evidence{\notes{WATCH_DEADLINE}{Proof and reproduction}\quad\source{WatchDescent}{Odd visits}\quad
+\source{WatchWitness}{Threshold}\quad\source{WatchBound}{Deadline}\\
+\growlab{watch\&word=7A55B613D8377713B264C993264C993264C99\&t=580}{12 blocks}\quad
+\growlab{watch\&word=3D2ADB09EC1BBB89D93264C993264C993264C99\&t=604}{13 blocks}}
+
+\study{ranks}{A PROOF FOR EVERY RIGHT HALF}{Two finite tables bound the first hit}
+We need bounds on both the number of odd values and the wait between them. Each table assigns a nonnegative integer to a word using only its low bits. Write $[E]$ for 1 if $E$ holds and 0 otherwise. Lean checks the following inequalities for every word.
+
+\trial{Budget}The first function $R$ is at most 87. It satisfies
+\[
+          R(x)\ \ge\ [x\text{ odd}]+R(G(x)).
+\]
+Sum over successive passes. The intermediate ranks cancel, so $G$ visits odd values at most 87 times. Thus at every pass before a hit the word has fewer than 87 leading copies of $B$. Keeping 87 would require 88 odd visits.
+
+\trial{Pace}A second function $P$ never exceeds 122. It is positive on odd words. For even $x$ with $P(F(x))>0$ it satisfies
+\[
+          P(x)\ \ge\ [x\bmod128\ne50]+P(F(x)).
+\]
+Starting at a hit, work backward. Every earlier pass must have positive $P$. Removing a leading block also preserves eventual reporting, since the word now needs one fewer odd visit.
+
+\sectiontitle{A strictly decreasing score}
+Use $P(x)$ as the first digit of a base-123 integer with 87 digits. For each leading block $B$, strip it off and write the rank of the remaining word in the next place. Fill unused places with zeros. On a run that eventually reports, every silent pass lowers this score.
+
+\trial{No block}The first digit drops. Even the largest possible increase in all lower digits cannot offset that drop.
+\trial{A block followed by an even word}The first digit cannot increase. The block survives, so induction on the remaining places gives a strict drop below it.
+\trial{A block followed by an odd word}The first digit cannot increase. The prefix becomes 90, so the previously positive lower part becomes zero.
+
+The score is still positive at the hit, so fewer than $123^{87}$ passes suffice. For an infinite input, suppose a hit occurs. Truncate beyond the light cones of that hit and all ticks before $D$. The finite bound gives a hit before $D$, where the two runs agree.
+
+\aside{\textbf{How the lab proves silence.} One silent pass with no decrease rules out every future hit. For \code{882A2} this happens at tick 68. The two tables use prefix trees that read at most 71 and 43 bits respectively. Induction extends the finite checks to all times.}
+
+\evidence{\source{WatchDeadline}{Decrease}\quad\source{WatchWindow}{Bound}\quad
+\source{WatchTreePace}{Rate}\quad\source{WatchCertificate/Root}{Budget}\quad
+\source{WatchDecide}{Validity}\quad\growlab{watch\&word=882A2\&t=68}{Try the test}}
+
+\study{tagqueue}{CYCLIC TAG SYSTEMS}{Read a queue on one orbit}
+A cyclic tag system has a finite binary tape and a nonempty circular table of bit strings. Remove the first bit of the tape. On a one, append the current entry. Advance the table on either bit. The computation stops when the tape empties. We will also ask a separate question. Does a designated instruction ever see a one \emph{before} it reads the tape?
+
+\sectiontitle{Where the computation takes place}
+A finite patch between two blank tails encodes the table and tape. From then on Rule 30 runs alone. At certain ticks the entire row, in moving coordinates, encodes the successive queue states. An external reader locates those ticks. Here the entries alternate between \code{1} and \code{0}.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rccclr@{}}
+\toprule
+Start & Tape & Entry & Head & Effect & End tick\\
+\midrule
+0 & \code{1} & \code{1} & 1 & Append 1 & \growlab{tagqueue\&t=12544}{12,544}\\
+12,544 & \code{1} & \code{0} & 1 & Append 0 & \growlab{tagqueue\&t=80128}{80,128}\\
+80,128 & \code{0} & \code{1} & 0 & Remove 0 & \growlab{tagqueue\&t=129280}{129,280}\\
+129,280 & Empty & \code{0} & --- & Confirm empty & \growlab{tagqueue\&t=522496}{522,496}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each write becomes the next head. The tape empties at tick 129,280. Confirming that fact takes until tick 522,496. The proof also covers longer strings, surviving data, empty entries and runs that never halt.
+
+\sectiontitle{What the reader does}
+Ray $r$ means site $t+r$ at tick $t$. A moving header displays the table. The reader searches rays below $-2$ for the first active address. One or two probes distinguish head one, head zero and empty. To append, the reader may need to scan the surviving tape and compare a strip of cells with one saved from an earlier row.
+
+\aside{\textbf{Why track instruction boundaries?} During an append the reader has to find an empty suffix. Only an empty tape at the start of an instruction means the program has stopped. Removing the reader leaves every Rule 30 row unchanged.}
+
+\evidence{\notes{COMPASS_QUEUE}{Encoding and examples}\quad
+\source{CompassQueueState}{Command}\quad
+\source{CompassQueueTrial}{Trial}\quad
+\source{CompassQueueMarked}{Marker}}
+
+\study{queueband}{SURVIVING DATA}{A zero ahead of a new zero}
+With table $[0,\varepsilon]$ and tape \code{10}, the first instruction removes the one and writes a zero behind the surviving zero. Both bits now look alike. Their addresses tell us which one the next instruction will read.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rlr@{}}
+\toprule
+Tick & Event & Tape after step\\
+\midrule
+\growlab{tagqueue\&word=10\&state=1\&t=256}{256} & Read one. Keep a 31-cell strip & ---\\
+\growlab{tagqueue\&word=10\&state=1\&t=65792}{65,792} & The saved strip returns & \code{00}\\
+71,936 & Remove the original zero & \code{0}\\
+121,088 & Remove the appended zero & Empty\\
+514,304 & Confirm empty at an instruction boundary & Empty\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{A clock built from the header}
+A header of $d$ data bits sets the sampling period $P=16\cdot2^{\max(1,d)}$ ticks. Call each sample a strobe. Encode tape $w$ by $B(\varepsilon)=0$ and $B(bw)=4+2b+8B(w)$. To start an instruction at address $j$, the moving row must equal the header evolved for $P\cdot2^j(B(w)+1)+1$ steps. Removing a bit advances the head by three addresses.
+
+\sectiontitle{Recovering the correct phase}
+Strobe $a$ samples the header after $1+Pa$ ticks. Let $r$ be the index after removing the head. For a nonempty string $v$ to append, scan to the empty suffix at address $k$. The strip above that address repeats every $2^k$ strobes. The empty test ends at index $4\cdot2^k$. Wait for $B(v)/2-2$ more clearances at $k+1$, reaching index $B(v)2^k$.
+
+This index is a multiple of the strip period. Since $0<r\leq2^k$, the strip first matches its saved value exactly $r$ strobes later. The row now encodes the survivors followed by $v$. In the example the original zero retains its bit addresses.
+
+\evidence{\notes{COMPASS_QUEUE}{Derivation}\quad
+\source{CompassQueueBand}{Period}\quad
+\source{CompassQueueKeep}{Surviving records}\quad
+\growlab{tagqueue\&word=10\&state=1\&t=71936}{Read the first zero}}
+
+\study{tagmark}{THREE PROGRAM ENTRIES}{When does a pulse count?}
+For the cyclic table $[10,01,\varepsilon]$, count a hit when the third entry sees a one. This entry writes nothing. Inputs \code{000} and \code{001} differ only in the bit that decides the answer. Yet on both runs ray 119 is high at ticks 32 and 4,704.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrcc@{}}
+\toprule
+& \multicolumn{2}{c}{Start tick} & \multicolumn{2}{c}{Cells on rays 70--72}\\
+Step & \code{000} & \code{001} & \code{000} & \code{001}\\
+\midrule
+First & 0 & 0 & \code{101} & \code{101}\\
+Second & 96 & 96 & \code{011} & \code{011}\\
+Third & \growlab{tagmark\&word=000\&t=1632}{1,632} & \growlab{tagmark\&word=001\&t=4704}{4,704} & \code{111} & \code{110}\\
+Empty & 42,592 & 29,280 & \code{000} & \code{000}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{The physical readout}
+At an instruction boundary ray 2 signals empty, ray 15 signals zero and ray 142 signals one. Rays 69, 85 and 119 identify a one at each of the three phases. The three adjacent cells in the table distinguish all seven cases, namely two head values per phase and empty. A 13-state clock to the right drives the display. Each digit includes a contribution from the next bit so that all later contributions cancel modulo 13.
+
+Here the reader stores the return counts for the three entries. For a given tape all three-entry tables use the same initial row. Changing the table changes which later ticks the reader treats as instruction boundaries.
+
+\aside{\textbf{Compare the same cell.} At tick 4,704, site 4,823 is high on \growlab{tagmark\&word=000\&t=4704}{the first tape} and \growlab{tagmark\&word=001\&t=4704}{the second}. Only the second run starts an instruction then. A detector that checked this pulse at every tick would give false positives.}
+
+\evidence{\notes{COMPASS_RING}{Code table}\quad\source{CompassRingSignal}{Signals}\quad
+\source{CompassRingTriple}{Three cells}\quad\source{CompassRingRun}{Timing signal}}
+
+\study{beam}{TIMING THE RETURN}{Two cells that end an append}
+In the \readat{tagmark}{three-entry queue} the reader can replace the saved strip with a cursor. Suppose some tape survives and the string to append is nonempty. Set the cursor to zero after removing the head. Move right one site per tick during the scan to the end, then left for a duration set by the table entry and the last occupied address. Finally move right until the cursor reaches zero.
+
+\sectiontitle{Where did the memory go?}
+If the scan takes $a$ ticks and the leftward trip takes $e>a$, the final trip takes $e-a$. The sum $a+e+(e-a)=2e$ gives the right delay for any scan duration. The reader stores the elapsed scan time in the unbounded position of its cursor.
+
+To see why some memory is necessary, fix the last bit and vary the $n$ bits before it. All $2^n$ inputs can give the same moving row at the end of the search. Their completed appends require distinct rows. A reader resuming with only that common row and its saved state therefore needs at least $2^n$ possible states.
+
+\sectiontitle{Let a physical front finish the job}
+The right tail repeats every 143 sites. Let $R$ be the rightmost site that differs from the site 143 places to its right. It advances one site per tick. The leftmost one, $L$, moves left just as fast. Using $R-L-8$ at the end of the scan and the earlier position of the pop, the reader chooses two sites. They stay fixed for the rest of this append. Their first disagreement marks the return.
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Tape & Pop & End of scan & First site & Return tick\\
+\midrule
+\code{10} & 32 & 2,592 & 1,557,542 & 1,557,536\\
+\code{11} & 224 & 1,760 & 1,557,734 & 1,557,728\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Both runs append a zero. The measured widths agree, but the pop positions differ, so the sensor pairs differ. In each pair the second sensor lies 143 sites beyond the first.
+
+\evidence{\notes{COMPASS_SHUTTLE}{Cursor}\quad\source{CompassShuttleMemory}{Lower bound}\quad
+\notes{COMPASS_BEAM}{Sensors}\quad\source{CompassBeamTrial}{Equivalence}}
+
+\study{cook}{DETECTING A HALT}{Can we look for a word anywhere?}
+In Matthew Cook's Rule 110 compiler, the spatial word \code{01101001101000} occurs somewhere exactly when the simulated Turing machine halts. So does the sequence \code{110101010111111} on some single cell. Either test works without identifying the simulated instruction boundaries.
+
+\sectiontitle{An obstruction for the two queues}
+Fix a program in the \readat{tagqueue}{blank-tail} or \readat{tagmark}{three-rule} layout. Each input starts at a different possible phase of a common sequence of moving rows. Within either layout, \emph{all inputs produce exactly the same finite spatial words and the same finite time words}. No choice of word length can separate halting and nonhalting inputs by occurrence anywhere.
+
+In the frame travelling one cell right per tick the rule becomes
+\[
+  x'_i=x_i\mathbin{\mathrm{XOR}}(x_{i+1}\mathbin{\mathrm{OR}}x_{i+2}).
+\]
+In both constructions the right end already cycles. If the two neighbors have common period $p$, the XOR changes at $i$ repeat every $p$ ticks. Their net effect is either to leave the bit alone or to flip it. Applying the same change twice restores the bit. Continuing left gives a period for every finite set of rays.
+
+Even a sequence at a fixed site uses only finitely many rays. Let $q$ be their common period. A word starting at tick $t$ and site $i$ recurs at $t+nq$ and $i+nq$ for every $n\geq0$. Whatever phase another input starts at, some copy lies ahead of it.
+
+\sectiontitle{What can still change?}
+The \emph{positions and times} of the copies can depend on the input. A detector tied to an absolute site remains possible. For a strip moving right at full speed, prepend groups of three zeros to \code{000} and \code{001}. With enough groups, any fixed depth from the right agrees forever, yet only one tape triggers the marked instruction.
+
+\evidence{\href{https://arxiv.org/pdf/0906.3248\#page=1}{Cook, §1}\quad
+\notes{COOK}{Proof and search}\quad\source{CookReturn}{Recurrence}\quad
+\source{CookQueue}{Both encoders}\quad\notes{COMPASS_RING_WINDOW}{Moving edge}}

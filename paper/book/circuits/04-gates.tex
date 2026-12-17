@@ -1,0 +1,152 @@
+\beginchapter{ch-gates}{From a signal to a gate}
+\input{circuits/openings/gates.tex}
+
+\beginlist
+\liststudy{transport}{Moving, copying and reading bits}
+\liststudy{gates}{Controls, pulses and recent history}
+\liststudy{18}{Where does the computation happen?}
+\liststudy{16}{Compute an arbitrary Boolean formula}
+\liststudy{formulas}{When does the answer return?}
+\finishlist
+
+\study{transport}{COMMUNICATION}{Moving, copying and reading bits}
+To connect two gates, we need to know where the first answer appears, how long it lasts and whether the next gate can read it. Three examples separate these questions.
+
+\sectiontitle{Feed a NAND result into the next gate}
+In seven ticks the \readat{01}{two-bit register} stores the NAND of $a,b$ in $B$ and clears $A$. Load the next operand $c$ with \code{00222} for 0 or \code{00012} for 1. Either sequence takes five ticks and leaves $B$ intact. Alternating a load with another NAND gives
+\[
+  b_0=\neg(a\land b),\qquad b_{j+1}=\neg(c_{j+1}\land b_j).
+\]
+Read $b_j$ at site $8-t$ on tick $t=7+12j$. The register itself carries each answer into the next operation.
+
+\sectiontitle{Reading a stream from nine fixed cells}
+Let $A$ be \code{00001000111000} and make $B$ by appending six ones. Write each symbol as a 48-cell block. Start the first block at site 0, the next at site minus 48 and so on. Repeat the blank block on both sides.
+
+\begin{center}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Symbol & Block & Sites 26 to 34 at its arrival\\
+\midrule
+0 & $AAB$ & \code{000000100}\\
+1 & $ABA$ & \code{001111110}\\
+Blank & $BAA$ & \code{001110000}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+From tick zero, the nine cells show one of these patterns every 48 ticks and none between arrivals. Each arrival leaves the unread part of the stream encoded. After the last bit, every arrival is blank.
+
+\sectiontitle{Two ways to send information right}
+\trial{Split a word}Place a message in a patch of width $W$ surrounded by zeros. Send one reader left and one right, each at one cell per tick. Both can recover the message given its length and the tick. Their windows are disjoint once $2t\geq W$ and show literal copies at multiples of $2^W$.
+
+\trial{Send one raw bit}Use a fixed period-101 background on the left and a 1 at site 0. Fill sites 1 through 13 with the low 13 bits of 4,521 for true or 4,525 for false, low bit first. Only site 3 varies. Whatever lies to the right, site $k+1$ holds the bit at tick $10k+2$ for every $k\geq0$.
+
+\evidence{\notes{REGISTER}{NAND fold}\quad\source{WireEncoding}{Signal read}\quad
+\source{WireEncoding}{Tape}\quad\notes{COUNTER}{Two copies}\\
+\source{RightMemory}{Robust memory}\quad\notes{RIGHT_MEMORY}{Right-moving example}}
+
+\study{gates}{REVERSIBLE LOGIC}{Controls, pulses and recent history}
+In a Toffoli gate, the controls $a,b$ stay unchanged. The target $x$ flips exactly when both controls are one. A second application restores all three inputs.
+
+\sectiontitle{A two-tick Toffoli gate}
+Place the top row anywhere, in increasing site order. Two ticks later read the four output cells starting two sites farther right.
+\[
+\begin{array}{rcccccccc}
+ t  & x & a & 1 & b & 0 & 0 & 0 & 0\\
+ t+2&   &   & x\oplus(a\land b) & a & 1 & b
+\end{array}
+\]
+The four zeros protect the output from either surrounding region. Allow four more zeros per additional application. An infinite blank tail lets the gate repeat forever.
+
+\sectiontitle{How to choose when the gate acts}
+\trial{Countdown}A second layout places a target, a spare bit and two controls beside a moving counter. Each step with a positive count subtracts one. One setting applies Toffoli at each such step. The other applies it only on exit.
+\trial{Any finite number of controls}Place the target at site 0 and the controls at sites $1,3,5,\ldots$ with zeros between them. The layout fixes when distant pulse bits arrive. Each arriving 1 flips the target exactly when all controls started at zero.
+\trial{A moving command}Another register carries two bits two sites left in four ticks. Its commands generate eight reversible maps. A three-bit counter moves the same way. Two ticks after each checkpoint, read offsets 2 and 5 from the old start for the half-adder sum $A\oplus B$ and carry $A\land B$.
+
+\sectiontitle{When the visible bit stays constant}
+A reader can show 1 at every arrival while the 234 cells behind it retain the last five input bits. Ten ticks later, sixteen sites give all sixteen Boolean functions of the latest pair. Later gates combine these results with incoming packets. In a separate period-17 circuit, repeated spacer blocks carry a NAND result through any prescribed number of stages.
+
+\aside{\textbf{What connects these examples?} Physical bits provide the controls. For a general computer we also need results to determine later controls, without specifying in advance how many steps to allow.}
+
+\evidence{\source{Toffoli}{Word test}\quad\runlab{toffoli}{Countdown}\quad\runlab{pulses}{Pulses}\quad
+\notes{MOVING}{Moving registers}\quad\notes{WAKE}{Five-bit history}\quad\notes{CLOCK_TILES}{Delay line}}
+
+\study{18}{READOUT AND ROUTING}{Where does the computation happen?}
+Three circuits illustrate three different uses of an output. A later gate can consume it, a reader can decode several cells, or an observer can select the desired result by choosing a site and tick.
+
+\sectiontitle{One moving register}
+Put $A,B,D$ at sites 0, 2 and 3. The initial word in increasing site order is \code{0100110001000 A0BD100000}. After eight ticks, a seven-cell packet begins at $-5$. Its cells at offsets 0, 3 and 6 hold
+\[
+ A,\quad B,\quad D\oplus\bigl((\neg A)\land(\neg B)\bigr).
+\]
+The next command reads this packet directly. Command 0 moves it seven sites left in 15 ticks. Command 1 moves it five sites left in 11 ticks. Together they generate 192 permutations. For input \code{000} and program \code{010} the register follows
+\[
+ \mathtt{000}\xrightarrow{8}\mathtt{001}\xrightarrow{15}\mathtt{000}
+ \xrightarrow{11}\mathtt{101}\xrightarrow{15}\mathtt{100}.
+\]
+Each arrow gives the duration of one step. The three-bit output is ready at tick 49.
+
+\sectiontitle{Sixteen outputs at once}
+In another circuit, each 232-cell block carries its own input pair. Six ticks into a cycle, sixteen sites hold all sixteen Boolean functions of that pair. Three adjacent cells give NAND, NOR and AND. One Rule 30 step combines them into OR. At tick seventeen the whole array reappears seventeen sites farther right.
+
+\sectiontitle{All four-input truth tables on one patch}
+Set the four input bits in \code{110AB0110C1101D1} and put zeros everywhere else. In a frame moving left, column $j$ is site $j-t$. By tick 520 the sixteen possible inputs occupy distinct phases of a common 16-tick cycle on the first 401 columns.
+
+Allow sixteen more ticks for each additional column up to 34,860. Lean identifies 4,116 columns whose choices of phase cover all $65{,}536$ truth tables. For instance, column 4,915 gives odd parity at tick 551,890 and every sixteen ticks thereafter.
+
+\aside{\textbf{Who selects the function?} In the four-input circuit the observer chooses a column and phase while the patch stays fixed. In the three-bit circuit another gate reads the output packet directly.}
+
+\evidence{\source{RoutingLoad}{Three gates}\quad\source{ClockTiles}{Parallel blocks}\quad
+\source{Lookup}{Lookup}\quad\runlab{lookup}{Edit a truth table}}
+
+\study{16}{FINITE FORMULAS}{Compute an arbitrary Boolean formula}
+Build a finite formula from variables, false, NOT and AND. The compiler gives a finite patch with zeros on both sides. Each cell holds a constant or a copy of one input bit, which may occur many times. The formula alone fixes when and where to read its value from a single cell.
+
+\sectiontitle{Three switches on five states}
+The commands \code{A}, \code{B} and \code{C} now act on five states. Read a five-cell word with its low bit on the left. The numbers $12,16,19,24,27$ encode states 0 through 4 in order. Each 18-cell command transforms the incoming state as shown below.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}crccccc@{}}
+\toprule
+Command & Code & From 0 & From 1 & From 2 & From 3 & From 4\\
+\midrule
+\code{A} & 39168 & 4 & 1 & 3 & 2 & 0\\
+\code{B} & 194048 & 3 & 0 & 4 & 1 & 2\\
+\code{C} & 194304 & 1 & 0 & 4 & 3 & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\code{B} and \code{C} differ only at offset 8. Put an input bit there to make the switch \code{X}. To try one step, start the command at site 0 and the state at 2,048. At tick 1,028 read five cells starting at 1,025. State 0 goes to 3 under \code{B} and to 1 under \code{C}.
+
+\sectiontitle{Combine two computed answers}
+The compiler uses \href{https://doi.org/10.1016/0022-0000(89)90037-8}{Barrington's width-five construction}. Read commands from right to left. A false formula leaves all states unchanged. A true one applies the cycle $R=(0\ 3\ 4\ 2\ 1)$. The compiler also builds the inverse of each program. Use \code{ABXXABCXX} for a variable. For NOT, run the inverse followed by $R$.
+
+For AND, take the two subprograms $F,G$ and set $U=CFC$, $V=AGA$. If either subformula is false, the factors in $UVU^{-1}V^{-1}$ cancel. If both are true, they give $R$. Lean checks these identities and the physical steps. Starting at 0, read bit 4 to distinguish final states 0 and 3.
+
+\aside{\textbf{Cost.} A formula of depth $d$ needs at most $12\cdot4^d-3$ switches. To protect commands until use, the proof allows gaps bounded by a tower of exponentials. The browser demonstrates one step with a shorter gap verified by direct evolution.}
+
+\evidence{\source{FiveFormula}{Five rules}\quad\source{FiveFormula}{Physical formula}\quad
+\notes{FIVE_PULSE}{Full construction}\quad\runlab{five}{Try the switch}}
+
+\study{formulas}{RECURRING OUTPUT}{When does the answer return?}
+A second compiler achieves a shorter time bound by allowing each initial cell to hold a constant, an input bit or its complement. A seven-state register runs between a periodic background on the left, of period 1,099, and zeros on the right.
+
+\sectiontitle{One answer at many times}
+A formula of depth $d$ uses at most $4^d$ active slots. To include delays, start with $N=1$ for the first active slot and replace $N$ by $8N+2$ for each additional one. Then $3N+1\leq8^{4^d}$. For every $k\geq0$, read the answer at
+\[
+   t=672N+112k,\qquad i=5-294N-49k.
+\]
+For AND, start in state 0. Each true input advances one step along the sequence 0, 2, 1. Only state 1 sets bit 5. Two active slots give $N=10$. For inputs \code{11}, the site column locates the left edge of the register and green marks the answer.
+
+\begin{center}\input{figures/recurring.tex}\end{center}
+
+\sectiontitle{Who supplies the instructions?}
+\trial{The seed}Both formula compilers put the instructions in the initial patch. Here the answer and control tape recur together every 112 ticks, 49 sites farther left.
+\trial{The observer}Place a fixed 26-bit clock beside four data cells. Over 65,536 ticks the moving cells exhibit all 8,192 maps attainable with two boundary signals. An observer can select times to see any sequence of these maps. Every intervening map still occurs.
+\trial{An external controller}With freely chosen boundary signals, a wider strip can XOR any formula value into a target and restore every other bit, including unknown temporary bits. Supplying these signals autonomously in Rule 30 remains open.
+
+\aside{\textbf{A useful test.} Change the requested program while keeping the inputs fixed. Does the seed change, does the reader move, or must someone intervene after the run begins?}
+
+\evidence{\source{SevenFormula}{Circuit}\quad\notes{SEVEN}{Seven-state compiler}\quad
+\memlab{seven}{Watch AND recur}\quad\memlab{actions}{Choose read times}\\
+\source{ActionTiming}{Next action}\quad\notes{ACTIONS}{Map count}\quad
+\source{Controlled}{Formula result}}

@@ -23,6 +23,7 @@ function layout(){
         <div id="cm-error" role="alert"></div>
       </form>
     </div>
+    <p class="run-method"><strong>External control.</strong> Rule 30 supplies the moving tile values. The reader selects addresses, routes carries, takes jumps and recognizes STOP.</p>
     ${programPanel(`<div class="run-code">
         <div class="bb-head"><h3>Instructions</h3><b id="cm-status"></b></div>
         <div id="cm-list" aria-label="Loaded instructions"></div>

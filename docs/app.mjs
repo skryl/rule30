@@ -75,7 +75,7 @@ function runInfo(s) {
     '<li><b>Follow the green cells.</b> The eight-cell register moves one site left per tick. Each purple pair is a command pulse. In the aligned view the register stays in one column. The entire program is present at tick zero.</li>'+
     '<li><b>Read B after each instruction.</b> Each result contributes one bit. The display groups eight bits into a character, high bit first. Only two bits live in the register. The browser keeps the transcript.</li></ol>'+
     '<p class="muted">Space plays or pauses. Arrow keys step through ticks. Hold Shift to jump an instruction. Focus the grid and use the arrows to inspect cells.</p>'+
-    '<a class="text-link" href="#simulator?op=7">Explore the NAND instruction '+icon("arrow")+'</a><a class="text-link" href="./rule30-computer.pdf">Read the whitepaper (PDF) →</a>');
+    '<a class="text-link" href="#simulator?op=7">Explore the NAND instruction '+icon("arrow")+'</a><a class="text-link" href="./rule30-computer.pdf">Read the book (PDF) →</a>');
 }
 function edit(s) {
   player.pause();

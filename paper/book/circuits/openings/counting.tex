@@ -1,0 +1,23 @@
+\lead{If a binary subtractor borrows beyond its highest digit, what did the number have to be? That one bit of information can control an entirely different calculation.}
+
+\sectiontitle{Turn a borrow into a branch}
+Try subtracting one from a three-bit number. Starting at the low end, change successive zeros to ones. At the first one, write a zero and stop borrowing. If there is no one, the borrow escapes from the top digit.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}cccll@{}}
+\toprule
+$A$ & $A-1\bmod 8$ & Borrow out & Action on $B$ & If $B=101_2$\\
+\midrule
+\code{000} & \code{111} & 1 & Keep & \code{101}\\
+\code{001} & \code{000} & 0 & Subtract one & \code{100}\\
+\code{100} & \code{011} & 0 & Subtract one & \code{100}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{This test distinguishes starting at zero from arriving at zero. The first two rows have opposite outcomes.}
+
+The \readat{borrow}{two-word experiment} places the branch between the words. The flag there changes which bit flips as the signal enters $B$. Because the code works for every positive word length, we can choose enough digits for any given input. The widths stay fixed during this particular subtraction.
+
+\sectiontitle{Two ways to compare unbounded numbers}
+The opening construction sends two signals toward a meeting point. Their arrival order compares the lengths they travel. Later constructions use digits and update a number while the comparison is still under way.
+
+Ask what limits each device. Is there a largest allowed input? Is the total quantity conserved as it moves between banks? Can a later step use a value larger than any number present initially? The answers distinguish several very different kinds of counter.

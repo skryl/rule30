@@ -1,0 +1,57 @@
+\clearpage
+\renewcommand{\parttitle}{Sources and references}
+\renewcommand{\runninghead}{Reproducing the results}
+\pageanchor{0}{sources}{Reproducing the results}
+\kicker{APPENDIX}
+\displaytitle{Reproducing the results}
+\lead{The fastest way to check a claim is to start with its exact inputs, its clock and the cells that count as an answer.}
+
+\sectiontitle{Replay an example}
+Follow a laboratory link beneath a study or choose a name in the \readat{ch-dictionary}{illustrated field guide}. The link selects an experiment, often at a particular tick. Reset the run, check the initial bits and step forward. An adjacent cell in the picture need not belong to the same logical record.
+
+The queue simulator includes two kinds of playback. In the assisted view, 26-cell tiles return to their original patterns in a moving frame every 17 ticks. The browser stores a queue of addresses. In a fixed-detector example the indicated cells supply the report. A separate trace can explain the source program without being an input to that detector.
+
+\sectiontitle{Read the formal statement}
+A Lean link takes you to a source file. Look at the parameters and hypotheses before reading the conclusion. In particular, a theorem that assumes every returned bit arrives in order still needs a physical proof of that assumption. A measured return is useful evidence for a particular row.
+
+The Rule 30 sources are pinned to revision \proofpin. For a small check using the repository's Lean toolchain, run the following commands at that revision. The first module checks a register. The second checks the result with an external verifier.
+\begin{quote}\small\ttfamily
+lake build Rule30.Register\\
+lake build Rule30.TrackPairReadSnapshotTheorem
+\end{quote}
+The full library is much larger. The \href{\repo/blob/main/guide/build.md}{build guide} describes the compiler, dependencies and optional native replays. The \href{\repo/blob/main/Rule30/README.md}{proof map} lists starting points for the formal arguments.
+
+\sectiontitle{Check the diagrams}
+The \href{\repo/tree/main/paper/book}{book sources} include generators for the program traces and field guide. They use the same inputs as the website. Each interior cell of each field-guide picture is checked against the triple above it where both rows are visible. Cropped edges need neighbors outside the picture. The \readat{xor-control}{Rule 60 comparison} has its own direct replay and mathematical derivation.
+
+\evidence{\href{\repo}{Repository}\quad\href{\repo/tree/main/research}{Study catalog}\quad
+\href{\repo/blob/main/paper/README.md}{How to build this book}\quad\href{\site}{Interactive laboratory}}
+
+\clearpage
+\renewcommand{\runninghead}{Further reading}
+\pageanchor{1}{references}{References and further reading}
+\kicker{BIBLIOGRAPHY}
+\displaytitle{References and further reading}
+\lead{The cited works supply the source machines, comparison constructions and theorems used in the text. The studies themselves link to the corresponding experiments and proofs.}
+
+\sectiontitle{Rule 30 and Rule 110}
+\trial{Stephen Wolfram, 2019.}\href{https://writings.stephenwolfram.com/2019/10/announcing-the-rule-30-prizes/}{Announcing the Rule 30 Prizes}. Background on the dynamics of a single initial cell and the open questions about its central column.
+
+\trial{Matthew Cook, 2004.}\href{https://content.wolfram.com/sites/13/2023/02/15-1-1.pdf}{Universality in Elementary Cellular Automata}. \emph{Complex Systems} \textbf{15}, 1--40. The construction of a universal computation in Rule 110.
+
+\trial{Matthew Cook, 2009.}\href{https://arxiv.org/abs/0906.3248}{A Concrete View of Rule 110 Computation}. \emph{Electronic Proceedings in Theoretical Computer Science} \textbf{1}, 31--55. The compiler and the two short detection patterns discussed in \readat{proofsignals}{Chapter 21}.
+
+\sectiontitle{Counter machines and cyclic tags}
+\trial{Marvin L. Minsky, 1967.}\emph{Computation: Finite and Infinite Machines}. Prentice-Hall. Chapter 14, especially Theorem 14.1-1, develops the computational power of two registers.
+
+\trial{Andrej Dudenhefner, 2022.}\href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Certified Decision Procedures for Two-Counter Machines}. \emph{Leibniz International Proceedings in Informatics} \textbf{228}, article 16. Definition 2 and Theorem 6 give the instruction convention and the halting result used here.
+
+\trial{Vesa Halava, 2026.}\href{https://arxiv.org/abs/2611.29559v2}{A Detailed Verification of Neary's PCP(5) Construction}. Section 2.1, Lemma 1. The marked-phase convention in \readat{tags}{Chapter 19} is distinct from the empty-queue convention in \readat{proofmodel}{Chapter 20}.
+
+\sectiontitle{Equations and computation}
+\trial{James P. Jones, 1982.}\href{https://doi.org/10.2307/2273588}{Universal Diophantine Equation}. \emph{Journal of Symbolic Logic} \textbf{47}, 549--571. A fixed polynomial can express a universal computation through the existence of a solution.
+
+\vfill
+{\color{rule}\hrule height .6pt}\vspace{2mm}
+{\sffamily\small\href{https://github.com/skryl}{Aleksey Skryl}\enspace+\enspace Astra 6.3\hfill
+\hyperref[sec-cover]{Programming Rule 30}\par}

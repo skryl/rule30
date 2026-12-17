@@ -1,0 +1,190 @@
+\beginchapter{ch-one-row}{A computer in one row}
+\input{machines/openings/one-row.tex}
+
+\beginlist
+\liststudy{simple-machine}{Simple computer (2 bits)}
+\liststudy{01}{Eight cells hold two bits}
+\liststudy{02}{Put the program in the seed}
+\liststudy{03}{The complete instruction set}
+\liststudy{04}{Print seven characters}
+\finishlist
+
+\study{simple-machine}{BOOLEAN LOGIC}{Simple computer (2 bits)}
+% Each strip lists successive Rule 30 cells, or one site over time on the
+% five-rule page. Arguments give left center, height coordinate, pitch,
+% cell height and category (0 = context, 1 = register, 2 = sample).
+\newcommand{\machinecells}[5]{%
+  \foreach \bitvalue [count=\slot from 0] in \cellbits {%
+    \pgfmathtruncatemacro{\toneindex}{#5}%
+    \ifcase\toneindex
+      \def\cellfill{navy!7}\def\cellink{graytext}%
+    \or
+      \def\cellfill{navy}\def\cellink{white}%
+    \else
+      \def\cellfill{teal}\def\cellink{white}%
+    \fi
+    \node[font=\small\ttfamily,fill=\cellfill,text=\cellink,
+      minimum width=#3mm-.35mm,minimum height=#4mm]
+      at ({#1+\slot*#3},#2) {\bitvalue};%
+  }%
+}
+Can you print a letter by repeating one instruction? Start with two bits, $A$ and $B$, both zero. Load \href{\site\#simulator?code=66666666\&ab=00}{the program \code{66666666}}. Each digit names an instruction. There are sixteen choices, one for each possible way to calculate a single output bit from two inputs.
+
+\sectiontitle{Read one bit per instruction}
+Instruction \code{6} writes the exclusive OR of the old inputs into $B$. It writes 1 when the inputs differ and 0 when they agree. In the same tick it flips $A$. Work out both answers from the old pair before changing either bit.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\small,text=ink,inner sep=0pt]
+  \node at (5,0) {Tick};
+  \node at (66,0) {Rule 30 sites};
+  \node at (122,0) {$AB$};
+  \node at (143,0) {Output};
+  \foreach \i in {0,...,15}{
+    \node[font=\scriptsize,text=graytext] at ({21+6*\i},5.4) {$\the\numexpr\i-7\relax$};
+  }
+  \foreach \t/\pair/\outbits/\cellbits in {
+    0/00/--/{0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0},
+    1/10/0/{0,0,0,0,0,0,1,1,0,1,1,1,1,0,0,0},
+    2/01/01/{0,0,0,0,0,1,1,0,0,1,0,0,0,1,0,0},
+    3/11/011/{0,0,0,0,1,1,0,1,1,1,1,0,1,1,1,0},
+    4/00/0110/{0,0,0,1,1,0,0,1,0,0,0,0,1,0,0,1},
+    5/10/01100/{0,0,1,1,0,1,1,1,1,0,0,1,1,1,1,1},
+    6/01/011001/{0,1,1,0,0,1,0,0,0,1,1,1,0,0,0,0},
+    7/11/0110011/{1,1,0,1,1,1,1,0,1,1,0,0,1,0,0,0},
+    8/00/01100110/{1,0,0,1,0,0,0,0,1,0,1,1,1,1,0,1}}{
+    \pgfmathsetmacro{\depthmm}{11+6.1*\t}
+    \node at (5,\depthmm) {\t};
+    \machinecells{21}{\depthmm}{6}{5.6}{(\slot+\t>=8)*(\slot+\t<=15)+(\slot+\t==15)}
+    \node[font=\ttfamily\small] at (122,\depthmm) {\pair};
+    \node[font=\ttfamily\small] at (143,\depthmm) {\outbits};
+  }
+\end{tikzpicture}
+\end{center}
+
+At tick 4 both bits are back to zero. Four more copies of the instruction give the same four answers. Read the teal cells from tick 1 down to tick 8. You get \code{01100110}, the ASCII code for a lowercase \code{f}.
+
+\sectiontitle{Find the bits in Rule 30}
+Choose \textbf{Next tick} in the simulator. Under \textbf{Inside the register}, look for \code{10A1AA0B}. The three copies of $A$ agree. The teal cell at the right of the dark band holds $B$. At tick 1 it sits at site 7. Where will you find it at tick 4? Follow the eight cells one site to the left on each tick.
+
+Now \href{\site\#simulator?code=66666666\&ab=11}{set both inputs to 1}. The output becomes \code{00110011}, the character \code{3}.
+
+\aside{\textbf{Where does the letter live?} The initial row contains the instructions and the two input bits. Rule 30 produces each new pair. The simulator saves successive answers and assembles the byte. The register itself has just four possible states. Playback ends at the last scheduled read while Rule 30 can keep running.}
+
+\evidence{\source{Register}{Register and truth tables}\quad
+\source{Commands}{Initial row}\quad
+\source{Print}{Serial output}}
+
+\study{01}{PHYSICAL MODEL}{Eight cells hold two bits}
+The row $x_t$ records one bit at each integer site at tick $t$. All sites update together, using the left neighbor, the site itself and the right neighbor.
+\[
+ x_{t+1}(i)=x_t(i-1)\oplus\bigl(x_t(i)\lor x_t(i+1)\bigr).
+\]
+XOR combines the left bit with the OR of the other two. For \code{101} the result is $1\oplus(0\lor1)=0$. The outputs from \code{111} through \code{000} spell \code{00011110}, the binary representation of 30.
+
+\sectiontitle{A register that moves left}
+Follow a reader moving one site left per tick. Substituting $z_t(j)=x_t(j-t)$ gives
+\[
+ z_{t+1}(j)=z_t(j-2)\oplus\bigl(z_t(j-1)\lor z_t(j)\bigr).
+\]
+To update the row through $j$, we use only sites at or to the left of $j$. The pair at $-1,0$ can therefore control a register to its right without receiving any data from it.
+
+At the start and end of each instruction, sites 1 through 8 hold \code{10A1AA0B}. Three cells store copies of $A$. The last stores $B$. During execution, the cells need not fit this pattern.
+
+\sectiontitle{NAND with both inputs set to one}
+\begin{center}
+\input{figures/nand.tex}
+\end{center}
+{\small\color{graytext}Each row follows the moving register. Read the purple pair $(u,v)$ from left to right. Its command digit is $u+2v$. The last pulse has passed by tick 7. The green cells now read \code{10010000}, so $A'=0$ and $B'=0$. The last bit is the NAND output.\par}
+\evidence{\source{Carrier}{Cell motion}\quad
+\source{Register}{Register table}\quad
+\href{\site\#instructions?op=7\&ab=11\&t=0}{Step through NAND}}
+
+\study{02}{COMPILER}{Put the program in the seed}
+A pulse is the pair of bits that controls the register for one tick. Each instruction takes one to eight pulses. Join their lists in execution order. The compiler turns the $N$ pairs into a finite patch that emits one pair per tick.
+
+\sectiontitle{1. Set the background at the final tick}
+Starting at site zero, repeat \code{0111111001001101101000110000} in both directions, reading to the right. In moving coordinates this background, the carrier, repeats every four ticks. On $j\leq0$ at tick $N$, specify its phase for that tick.
+
+\sectiontitle{2. Reconstruct the preceding row}
+Work backward from $t=N-1$ to zero. At each tick, set $-1,0$ to the scheduled pair. Recover one more bit on the left at a time. For $j=0,-1,-2,\ldots$ use
+\[
+ z_t(j-2)=z_{t+1}(j)\oplus\bigl(z_t(j-1)\lor z_t(j)\bigr).
+\]
+Both bits in the OR are already known. The calculation never needs the register contents or the result of a gate.
+
+\sectiontitle{3. Stop after finitely many sites}
+Once we reach the periodic background, the recurrence recovers the carrier within 28 cells, for all four possible pairs and all carrier phases. Lean checks these cases. Each backward step can therefore extend the patch by at most 28 sites on the left.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\textbf{Physical sites at tick zero} & \textbf{Initial content} & \textbf{Width}\\ \midrule
+$i\leq-28N$ & Periodic carrier & infinite\\
+$1-28N\leq i\leq0$ & Compiled command patch & $28N$\\
+$1\leq i\leq8$ & \code{10A1AA0B} & $8$\\
+$i>8$ & Zeros & infinite\\ \bottomrule
+\end{tabular*}
+\end{center}
+
+\aside{\textbf{One autonomous run.} For 316 pulses, the patch and register occupy 8,856 cells. No inputs, resets or clock pulses follow. To display a window, the simulator starts with every cell that could influence it and drops one cell from each edge on every tick.}
+\evidence{\source{Commands}{Restoration}\quad
+\source{Commands}{Undoing a step}\quad
+\source{Register}{Program run}}
+
+\study{03}{PROGRAMMING}{The complete instruction set}
+Each hexadecimal digit gives a truth table for the new $B$. The old $A$ supplies the low bit of the index and the old $B$ the high bit. Numbering bits from zero in opcode $g$, we get
+\[
+ B'=\operatorname{bit}_{A+2B}(g).
+\]
+Read the inputs in the order \code{00, 10, 01, 11}. The bits of \code{7} from low to high are \code{1110}. Only \code{11} gives zero, so the operation is NAND. When chaining instructions, check the $A'$ column too. Both outputs feed the next gate.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.41}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcc lr@{}}
+\toprule
+\textbf{Hex} & \textbf{Operation} & $\boldsymbol{B'}$ & $\boldsymbol{A'}$ &
+\textbf{Pulse digits} & \textbf{Ticks}\\ \midrule
+\rawinput figures/opcodes.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+\sectiontitle{How the table was found}
+A breadth-first search tries all four pulses at each step. It applies the same pulse to all four possible inputs. Once all four words fit the register code again, their outputs define an operation. The selection favors clearing $A$, then shorter programs.
+
+The search visited 7,360 ordered groups of four words and found 36 operations that restored the code on every input. These counts come from the search. Lean checks each chosen gate independently and proves by induction that any finite sequence works.
+\evidence{\source{Register}{All instructions}\quad
+\href{\repo/blob/\rev/results/register.json}{Search record}\quad
+\href{\site\#instructions}{Explore the table}}
+
+\study{04}{WORKED PROGRAM}{Print seven characters}
+Start with $A=B=1$. Read the rows in order and execute each row from left to right. Each hexadecimal digit gives one instruction. Sample the last register cell after each instruction, skipping tick zero. Group the samples into bytes, most significant bit first.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.47}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrlc@{}}
+\toprule
+\textbf{Steps} & \textbf{Instructions} & \textbf{End tick} & \textbf{Observed bits} & \textbf{ASCII}\\ \midrule
+\rawinput figures/bytes.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+\sectiontitle{Where the first byte comes from}
+In this register, XOR adds one to $A+2B$ modulo four and XNOR subtracts one. The first four instructions alternate between them. The next four invert $B$, leave the pair alone, copy $A$ into $B$ and clear both bits, respectively.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+Instruction & \code{6}&\code{9}&\code{6}&\code{9}&\code{3}&\code{C}&\code{A}&\code{0}\\
+End tick & 1 & 4 & 5 & 8 & 10 & 14 & 21 & 27\\
+New $AB$ & 00 & 11 & 00 & 11 & 10 & 10 & 01 & 00\\
+\textbf{Read $B$} & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{What the observer contributes}
+Let $t_i$ be the total duration through instruction $i$. Sample number $i$ is $x_{t_i}(8-t_i)$. The simulator saves the bits and converts them to characters. At tick 316 the register holds just \code{00}. The seven characters depend on the instructions and initial bits.
+
+\aside{\textbf{Try changing the input.} Flip $A$ and rerun the same program. The first byte changes. Opcode \code{0} at step eight clears both bits, so the last six bytes stay the same. The command patch is identical in both runs.}
+\evidence{\source{Print}{Message}\quad\source{Print}{Timing}\quad
+\source{Print}{All gates}\quad\href{\site\#simulator?t=27}{Inspect tick 27}}

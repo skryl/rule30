@@ -87,8 +87,9 @@ with a [physical alarm](https://rule30.computer/#structures?term=physical-alarm)
 
 [![Rule 30 spells seven characters one bit at a time. Watch the recording.](../docs/rule30-demo.gif)](https://rule30.computer/rule30-demo.mp4)
 
-**Which halt test is proved?** The [universality theorem](#universality-in-rule-30)
-uses the trimmed width and one block in the newest row. On the original
+**Which halt test is proved?** An [external reader](universality.md#what-the-external-reader-verifies)
+uses the width to construct and verify a candidate history. A block of
+cells in the newest row checks whether it matches the encoded input. On the original
 layout a separate [moving reader](../research/compass_queue/overview/README.md) follows every step of
 the cyclic tag computation. A [halt routine](../research/compass/siren/README.md) writes a
 logical stop symbol. Recognizing a halt by the presence of a fixed local
@@ -203,7 +204,7 @@ false positives. It misses halts if the length of any word actually
 appended is not a multiple of the phase count. The installer prepares
 the pulse at startup. A [stationary tag machine](../research/hidden_tile/holly_sixteen_tag/README.md)
 can keep checking its own writes indefinitely on ten starting tapes.
-The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=178)
+The [book](https://rule30.computer/rule30-computer.pdf#page=255)
 compares the two guarantees and the remaining gap.
 
 **A queue can now stop a clock during execution.** For the program
@@ -489,7 +490,7 @@ Each of six separate one-cell changes blocks the alarm forever.
 Try the same input `1` on both programs.
 [Duo empties](https://rule30.computer/#circuits?demo=growth&mode=qduo&t=114)
 and [Needle keeps writing](https://rule30.computer/#circuits?demo=growth&mode=qneedle&word=1&t=42).
-The [whitepaper walkthrough](https://rule30.computer/rule30-computer.pdf#page=172)
+The [book walkthrough](https://rule30.computer/rule30-computer.pdf#page=246)
 follows both runs and explains the difference between detecting
 an event and using an external reader to locate each command.
 
@@ -842,7 +843,7 @@ select the next job remains open.
 the four cells at 7 through 10 show `1100` on the first successful
 trial. Flip the last cell on any miss in a separate copy and it
 reports immediately. There can be infinitely many real misses.
-[See the trial times](https://rule30.computer/rule30-computer.pdf#page=165).
+[See the trial times](https://rule30.computer/rule30-computer.pdf#page=238).
 
 ## Which bits actually cause an alarm?
 

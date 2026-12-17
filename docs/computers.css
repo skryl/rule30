@@ -158,6 +158,8 @@
 .bb .run-picker select{min-width:0;width:100%;text-overflow:ellipsis}
 .bb .bb-filter{align-items:end}
 .bb #bb-intent{margin:15px 0;max-width:98ch}
+.bb .run-method{margin:14px 0 0;max-width:98ch;font-size:15px;line-height:1.5;color:var(--muted)}
+.bb .run-method strong{color:var(--aqua);font-weight:500}
 .bb .run-player{margin-top:16px}
 .bb .run-player #space{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto}
 .bb .run-player .speeds select{appearance:none}

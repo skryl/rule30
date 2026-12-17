@@ -1,0 +1,40 @@
+\frontpage{contents}{Contents}
+\begingroup\setlength{\parskip}{2.0pt}\linespread{1.02}\selectfont
+\input{contents.tex}
+\vspace{3mm}{\large\sffamily\bfseries Navigation\par}
+\booklink{}{how}{Reading the diagrams}
+\booklink{}{terms-1}{Alphabetical index of structures}
+\booklink{}{sources}{Reproducing the results}
+\booklink{}{references}{References and further reading}
+\endgroup
+
+\frontpage{how}{Reading the diagrams}
+\lead{Time runs down the page. A row gives the values at one instant. Two adjacent rows connected by Rule 30 are one tick apart.}
+
+\sectiontitle{How to check a single cell}
+Here are the eight possible neighborhoods. Read the three cells above the target. The next value is the left bit XOR the result of taking the inclusive OR of the middle and right bits.
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \leftbit/\midbit/\rightbit/\result [count=\j from 0] in
+{1/1/1/0,1/1/0/0,1/0/1/0,1/0/0/1,0/1/1/1,0/1/0/1,0/0/1/1,0/0/0/0}{
+ \foreach \bit [count=\i from 0] in {\leftbit,\midbit,\rightbit}{
+ \pgfmathtruncatemacro{\valuebit}{\bit}
+ \ifnum\valuebit=1\def\shade{navy}\def\letters{white}\else\def\shade{navy!9}\def\letters{navy}\fi
+ \node[minimum size=5.1mm,fill=\shade,text=\letters,font=\small\ttfamily] at (20*\j+5.45*\i,8) {\bit};}
+ \ifnum\result=1\def\shade{teal}\def\letters{white}\else\def\shade{paper}\def\letters{ink}\fi
+ \node[minimum size=5.1mm,draw=teal,fill=\shade,text=\letters,font=\small\ttfamily] at (20*\j+5.45,1) {\result};
+}
+\end{tikzpicture}
+\end{center}
+\captext{The bottom row reads \code{00011110}. Its ones have weights $16,8,4,2$. Their sum gives the rule its name.}
+
+\sectiontitle{A physical site and a moving address}
+The site $i$ is an integer on the line. A vertical column follows one site through time. A diagonal can follow a moving register instead. If its address is $j$ and it moves one cell west per tick, look at site $j-t$ at time $t$. For eastward motion use $j+t$. When a diagram is drawn in moving coordinates, a vertical column on the page follows one of these diagonals.
+
+\sectiontitle{Which cells could have mattered?}
+A cell at $(t,i)$ depends only on the initial interval from $i-t$ to $i+t$. This triangular region is its backward light cone. It lets us compute an exact finite picture of a run even if the initial background continues forever. Outside a finite seed the bits are zero. Several machines instead use a periodic background. We specify that background because replacing it with zeros can destroy the machine.
+
+\aside{\textbf{Try changing one bit.} Run an example twice, with one chosen change in the second run. An output difference shows that the altered bit mattered in this experiment. It says nothing yet about every possible program. We call the changed run a diagnostic copy.}
+
+\evidence{\href{\site\#simulator}{Step through an instruction}\quad
+\href{\site\#structures?term=light-cone}{Inspect a light cone}\quad\readat{ch-dictionary}{Diagram key}}

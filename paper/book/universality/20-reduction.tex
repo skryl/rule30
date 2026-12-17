@@ -1,0 +1,143 @@
+\beginchapter{ch-reduction}{What does the reader compute?}
+\input{universality/openings/reduction.tex}
+
+\beginlist
+\liststudy{goal}{A halting test with an external reader}
+\liststudy{xor-control}{Could an XOR rule pass the same kind of test?}
+\liststudy{proofmodel}{One table runs every program}
+\liststudy{proofstep}{How an observer follows the queue}
+\liststudy{proofschedule}{Select a test from the width}
+\liststudy{proofsound}{A hit is equivalent to halting}
+\finishlist
+
+\study{goal}{THE OBSERVATION MODEL}{A halting test with an external reader}
+A finite binary patch on a blank line determines the orbit. Each tick updates all sites in parallel. A site takes the exclusive OR of its left neighbor and the inclusive OR of its own value and its right neighbor.
+
+\sectiontitle{One observation rule for every program}
+Fix the \readat{proofmodel}{eight-rule table}. A computable encoder maps each two-counter program $M$ and configuration $s$ to a nonempty finite seed $E(M,s)$. Let $F$ advance one tick. Let $\rho(x)$ list the cells between the outermost 1s of $x$, inclusive, starting on the right. One fixed computable test $T$ satisfies
+\[
+ M(s)\text{ halts}\quad\Longleftrightarrow\quad
+ \exists\,t\ge0,\quad T\bigl(\rho(F^t E(M,s))\bigr)=1 .
+\]
+A halting input passes arbitrarily late. A divergent one never passes. No computable timeout based on the seed can decide nonacceptance.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,30);
+\fill[navy,rounded corners=1pt] (8,11) rectangle (149,23);
+\fill[teal] (88,11) rectangle (124,23);
+\node[font=\small,text=white] at (48,17) {Untested interior};
+\node[font=\small,text=white] at (106,17) {Zero test};
+\node[font=\small,text=white] at (136.5,17) {Skip};
+\draw[<->,graytext] (8,8) -- (149,8);
+\node[font=\scriptsize,text=graytext] at (78.5,4) {Width $W$ from the leftmost 1 to the rightmost 1, inclusive};
+\end{tikzpicture}
+\end{center}
+
+\trial{What is supplied}The test receives just the trimmed row. The schedule $D(W)$ checks a proposed queue record and returns a test length $n$ or rejects. No clock, initial width, absolute position or previous row is supplied.
+\trial{What is read}Skip a fixed number of cells including the rightmost 1. Accept if the next $n$ cells are all zero. The bound $n\le\lfloor\log_2\log_2 W\rfloor$ excludes finding the ends and computing $D$. The observer sends nothing back to Rule 30.
+\trial{What is still open}In \href{https://arxiv.org/abs/0906.3248}{Cook's Rule 110 compiler}, a fixed word anywhere on a compiled orbit suffices. The \readat{proofsignals}{limits here} concern our two encodings. Other encodings could still produce such a signal.
+
+\aside{\textbf{Where is the computation?} The reader verifies a proposed history. The cells identify its input. Even a linear XOR rule can support a test with these same limits on the observed cells.}
+
+\evidence{\source{TrackPairReadSnapshotTheorem}{Halting equivalence}\quad\source{TrackPairReadSnapshotOrbit}{Both readings}}
+
+\input{universality/xor-control.tex}
+
+\study{proofmodel}{EXTERNAL READER \quad / \quad THE SOURCE}{One table runs every program}
+We compile the program and its initial state in two stages. First we encode both in the counters of a fixed interpreter. Then we encode its starting state as a binary queue. Only the initial queue depends on the instance.
+
+\sectiontitle{What the compiler preserves}
+Use Dudenhefner's \readat{counters}{two-counter convention}. An increment falls through. A decrement on zero falls through unchanged. A successful decrement subtracts one and jumps. A missing instruction halts. The starting address and both counters are arbitrary natural numbers.
+
+A fixed interpreter with 719 labels starts at label 3. Its first counter encodes the program and state, and its second is zero. Each live instruction restores this format with the updated state in a positive finite number of steps. A source stop leads to an interpreter stop. Since a stop is absorbing, no returning step could have passed through one.
+
+\sectiontitle{The eight appendants}
+Write $X_0=\mathtt{10000000}$, $X_1=\mathtt{01000000}$, $Y_0=\mathtt{00100000}$, $Y_1=\mathtt{00010000}$ and $Z=\mathtt{0000}$. Let $Y$ replace each bit by its eight-bit word in order. Compiling the fixed interpreter gives a single controller word $Q$ and the following cyclic table.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+Phase & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Append on 1 & $Y_0Z$ & $Y_1Z$ & $X_0$ & $X_1$ & $Y_0Z$ & $Y(Q)Z$ & $\varepsilon$ & $\varepsilon$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These eight strings, called appendants, have total length $8|Q|+56$. Start in phase zero. Delete the head bit. On a 1, append the current string. Advance the phase on either bit. Starting with the compiled word $w$, the queue empties exactly when the interpreter halts.
+
+\aside{\textbf{What is external to Lean?} We use the classical effective simulation of Turing machines by two-counter machines. Lean checks the translation to a single stop, the interpreter, the binary compiler and the Rule 30 reductions. The universal table is enormous. Small browser programs illustrate the mechanisms.}
+
+\evidence{\href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Source convention}\quad\source{TwoCM}{Translation}\quad
+\source{DoubleRelayBobbinUniversal}{Interpreter}\quad\source{DoubleRelayBobbinTrackShape}{Table}\\
+\source{DoubleRelayBobbinTrackTwo}{Compiler}\quad\source{DoubleRelayBobbinTrackFixed}{Fixed program}}
+
+\study{proofstep}{EXTERNAL READER \quad / \quad EXECUTION}{How an observer follows the queue}
+Encode a tape by $B(\varepsilon)=0$ and $B(bv)=4+2b+8B(v)$. The lowest octal digit is 4 for a head 0 and 6 for a head 1. The first unused digit is zero, so the end is unambiguous and $B(v)<8^{|v|}$.
+
+\sectiontitle{Build the row}
+Call the eight appendants $A_i$. Write each $B(A_i)/2$ in binary, low bit first, using the smallest common positive width. Frame the $d$ resulting bits with a 1 at each end. This header $H$ occupies $[0,R]$ with $R=d+1$. Set $P=2^{d+4}$. All other sites are zero.
+
+Follow the rightmost 1 by moving right one cell per tick. Then $(G^t x)_i=(F^t x)_{i+t}$, where
+\[
+ (Gx)_i=x_i\oplus(x_{i+1}\lor x_{i+2}),\qquad S(a)=G^{1+Pa}H .
+\]
+The input chooses a starting point on one shared orbit. Every $P$ ticks advance $a$ by one. Let $\tau_k$ be the rightmost difference between $S(0)$ and $S(2^k)$. Write $I_k=\{i:\tau_k<i<-2\}$.
+
+\trial{Physical test}The restrictions of $S(a)$ and $S(b)$ to $I_k$ agree exactly when $a\equiv b\pmod{2^k}$. Since $S(0)$ is blank there, $S(a)$ is blank there exactly when $2^k\mid a$. See the \readat{proofsound}{proof}.
+
+\sectiontitle{Represent the queue}
+Start the \readat{tagqueue}{queue} with $w$ at phase zero. After $l$ commands the tape $v$ and phase $l\bmod8$ are represented by $S(2^j(1+B(v)))$, where $j=3l$.
+\trial{Delete}Wait $2^j$ samples for the next blank $I_j$. A 0 at $\tau_{j+1}$ means head 1. Otherwise wait for the next blank $I_{j+1}$ and read $\tau_{j+2}$. Low means head 0 and high means empty. Either live case leaves the tail at address $j+3$.
+\trial{Write}For nonempty output $u$, save the row and scan the tail without writing to find its end address $k$. After the empty test wait for $B(u)/2-2$ blank returns on $I_{k+1}$, then for the first positive \readat{queueband}{return of the saved block} on $I_k$. Empty output needs no wait.
+
+Each command takes a unique positive time. Every live step restores the invariant on the same orbit. The reader may retain unbounded history.
+
+\evidence{\source{CompassQueueHeader}{Header}\quad\source{CompassQueuePop}{Delete}\quad\source{CompassQueueExtend}{Append}\quad\source{CompassQueueState}{Invariant}\quad\source{TrackPairReadSnapshotOrbit}{Two readings}}
+
+\study{proofschedule}{EXTERNAL READER \quad / \quad THE TEST}{Select a test from the width}
+The external reader can certify halting without tracking \readat{proofstep}{command boundaries}. Width proposes a record. A short interval in the row checks its candidate input.
+
+\sectiontitle{What makes a certificate?}
+For a proposed record $h$, form $V(h)$ by concatenating $A_{i\bmod8}$ for every $h_i=1$ in order, starting at $i=0$. The queue empties exactly when
+\[
+                     h=wV(h)\quad\text{for some finite } h .
+\]
+A terminating run consumes $w$ and all subsequent writes. Conversely, if the tape is nonempty, the equation forces its head. Cancel that bit, append its output and advance the phase. The same equation holds for the remaining record at the new phase. Induction gives emptiness within $|h|$ steps, possibly earlier.
+
+\sectiontitle{How the row supplies a number}
+For $N=|w|$ set $L=16P8^N$. Add a 1 at $-2-2L$, strictly left of the support of $S(1+B(w))$. This gives $E(M,s)$. The outermost ones move apart by two sites per tick, so $W=R+3+2(L+t)$. The reader gets $y=(W-R-3)/2=L+t$. On arbitrary rows round down and truncate at zero.
+
+\sectiontitle{How to recover the proposal}
+Put $\ell(x)=\lfloor\log_2 x\rfloor$ for $x>0$ and $\ell(0)=0$. For a binary label $z=z_0\ldots z_{r-1}$ set
+\[
+ e=16(P+1)8^r\left(2^r+\sum_{i<r}z_i2^i\right),\qquad C=2^{16(e+1)} .
+\]
+Start at $z_0$. Strip the initial zeros and the first 1 to get $h$, empty if no 1 occurs. Reject unless $h=uV(h)$. Removing the suffix determines $u$. For $m=|u|$ and $k=3(m+1)$ require
+\[
+      y=P(3C-1-B(u)),\qquad n=|I_k|=-3-\tau_k\le\ell(\ell(y)).
+\]
+At a test $2C\le y/P<3C$ and $2^{4r}\le e/(16(P+1))<2^{4r+1}$. Recover $e=\lfloor\ell(\lfloor y/P\rfloor)/16\rfloor-1$, $a=\lfloor e/(16(P+1))\rfloor$ and $r=\lfloor\ell(a)/4\rfloor$. Read the low $r$ bits of $\lfloor a/8^r\rfloor$ as $z$, low bit first. Reject negative $e$ or any failed recheck of the formulas and suffix. Skip $c=R+3$ cells from the right. Test the next $n$ for zeros.
+
+\evidence{\source{TrackPairReadWord}{Certificates}\quad\source{TrackPairReadSnapshotWidth}{Width}\quad\source{TrackPairReadSnapshotCurrent}{Schedule}\quad\href{\site\#simulator?computer=eight\&study=current-row}{Try the test}}
+
+\study{proofsound}{EXTERNAL READER \quad / \quad CORRECTNESS}{A hit is equivalent to halting}
+\sectiontitle{Why a blank interval tests divisibility}
+Under $G$ the rightmost 1 stays fixed. If a suffix repeats every $q$ ticks, the site to its left receives the same net XOR change in each block of $q$ ticks. Two blocks restore it. The suffix through $-2$ thus returns after $2^{R+2}$ ticks, a divisor of $P$. The leftmost 1 moves two sites left per tick, so $-2-2P2^k\le\tau_k<-2$.
+
+At the rightmost difference both rows apply the same XOR mask. The difference persists. Every jump of $2^k$ samples therefore flips $\tau_k$ and preserves the sites to its right. Two jumps cancel there, so $\tau_{k+1}<\tau_k$. Congruent indices modulo $2^k$ agree on $I_k$. Otherwise their difference is an odd multiple of $2^j$ for some $j<k$. The bit at $\tau_j\in I_k$ flips an odd number of times.
+
+\sectiontitle{Why a wrong candidate fails}
+At a test $t=y-L$ is a multiple of $P$. East of the added marker the moving row agrees with $S(a')$, where
+\[
+ a'=1+B(w)+t/P=3C+B(w)-B(u)-16\cdot8^N .
+\]
+The test may cross the marker. Put $q=\min(m,N)$ and $j=3(q+1)$. Then $\tau_j\ge-2-16P8^q>-2-2L$. The marker cannot affect $I_j$ since each moving site reads only itself and its two eastern neighbors.
+
+A hit makes the physical interval $I_k$ blank. Its protected part $I_j$ is blank in $S(a')$, so $8^{q+1}\mid a'$. Now $j\le k\le3(r+1)\le16(e+1)$ and $q\le N$, so both $3C$ and $16\cdot8^N$ vanish modulo $8^{q+1}$. Thus $B(w)\equiv B(u)\pmod{8^{q+1}}$. The first $q$ digits agree. At the next digit the shorter word has zero and a longer one would have 4 or 6. Hence $u=w$ and the certificate proves halting.
+
+\sectiontitle{Why a halt is always found}
+For a true certificate $h=wV(h)$ use labels $0^b1h$ for all $b$. The dates grow without bound while $n$ stays fixed. Eventually the budget suffices. Now $q=m=N$, so the whole interval is protected and $2^k\mid a'$. It is blank. Hits occur arbitrarily late.
+
+\aside{Forward simulation enumerates the nonempty finite seeds that ever pass. The computable reduction from universal halting makes this set $\Sigma^0_1$-complete.}
+
+\evidence{\source{CompassQueueBand}{Divisibility}\quad\source{TrackPairReadSnapshotCrop}{Shorter word}\quad\source{TrackPairReadSnapshotTheorem}{Theorem}}

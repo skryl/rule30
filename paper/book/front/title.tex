@@ -1,0 +1,39 @@
+\thispagestyle{empty}
+\pageanchor{0}{cover}{Programming Rule 30}
+\noindent{\color{teal}\rule{17mm}{1.3mm}}\hfill{\sffamily\small\color{graytext}17 DECEMBER 2026\par}
+\vspace{18mm}
+{\fontsize{44}{47}\selectfont\bfseries\color{navy}Programming Rule 30\par}
+\vspace{2mm}
+{\fontsize{17}{22}\selectfont\sffamily\color{teal}
+Machines, circuits, structures and universality\par}
+\vspace{10mm}
+{\Large\href{https://github.com/skryl}{Aleksey Skryl}\enspace+\enspace Astra 6.3\par}
+\vfill
+\begin{center}\input{figures/cover.tex}\end{center}
+\captext{A program writes \code{RULE 30}. Each horizontal row is one tick, from 116 through 151.
+Purple cells supply the next command. The eight green cells carry the two working bits.}
+\vfill
+{\sffamily\large\color{navy}One local rule\hfill
+$ x_{t+1}(i)=x_t(i-1)\oplus\bigl(x_t(i)\lor x_t(i+1)\bigr)$\par}
+\vspace{2.5mm}{\color{rule}\hrule height .6pt}\vspace{3mm}
+{\sffamily\href{\site}{Interactive experiments}\hfill
+\href{\repo/tree/\rev}{Formal proofs}\hfill\hyperref[sec-contents]{Contents}\par}
+
+\frontpage{preface}{What counts as a computer?}
+\lead{Start with a line of black and white cells. Change every cell at once, using just its color and those of its two neighbors. Where could a program be hiding?}
+
+\sectiontitle{Abstract}
+We study how to program elementary cellular automaton Rule 30 by choosing its initial row. We construct registers, gates, memory, counters and queues. For each device we describe where the inputs reside, when an answer is available and which work the observer performs. The examples range from finite truth tables to constructions valid for every input length.
+
+We also study a reduction from two-counter halting to eventual acceptance by a fixed external test. The reader constructs and verifies a candidate history from the width of a row. The cells check that the history belongs to the chosen input. This result concerns the combined procedure. Whether Rule 30 itself can perform universal computation remains open. We compare six approaches and prove limits on several proposed detectors.
+
+\sectiontitle{A question to keep asking}
+Suppose a black cell appears at site 2. Was it there because a queue became empty? Could the same cell have appeared a tick earlier, when work was still pending? And what happens on a program that never stops? These are three different tests. A convincing trace can answer the first. A reliable halt signal needs answers to all three.
+
+The examples in this book began as attempts to make a single operation work. A gate led to a register, a register to a return path, a return path to a question about storing a value indefinitely. Several attempts failed in instructive ways. A word that looks like a perfect alarm in a short experiment can recur on every input. A circuit can keep writing forever while visiting only a few states.
+
+\sectiontitle{How to use the evidence}
+A diagram records a particular run unless the accompanying claim quantifies over a family. Source links lead to the corresponding proof, construction or experiment, at a fixed revision. The online laboratory recomputes the cells when you change an input. For a first experiment, follow \readat{simple-machine}{a byte printed by a two-bit register}. To compare the evidence, see \readat{comparison}{what the cells compute}. For the halting reduction, start with \readat{goal}{the external test}.
+
+\evidence{\href{\site}{Laboratory}\quad\href{\repo/tree/\rev}{Checked source revision}\quad
+\hyperref[sec-sources]{Reproducing the results}}

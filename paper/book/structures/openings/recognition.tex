@@ -1,0 +1,24 @@
+\lead{The word on the tape grows at every pass. If we have seen no signal after a million passes, could the very next pass be the first to report?}
+
+\sectiontitle{Two nearby inputs}
+Begin with the hexadecimal words \code{882A2} and \code{88AA2}. Their binary encodings differ in only one cell. At tick 20 the difference has traveled twenty sites to the right and is now outside the region that originally held the input.
+
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}rlll@{}}
+\toprule
+Tick & Sites & \code{882A2} & \code{88AA2}\\
+\midrule
+0 & 13 & 0 & 1\\
+20 & 33 & 0 & 1\\
+72 & 2 through 5 & \code{1010} & \code{1011}\\
+108 & 0 and 1 & Still silent & First \code{01}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For the first input, a longer recording will never show the report. The proof identifies a set of prefixes that miss the test and stay in the set no matter which digit arrives next. A finite description thus accounts for infinitely many future passes.
+
+\sectiontitle{A deadline for every run}
+The surprising step is to bound the time of a first report for \emph{all} inputs sharing the left background. The upper bound $4\cdot123^{87}$ is far beyond a practical simulation. It still turns an infinite search into a finite decision procedure. To exclude a reduction from halting, a computable deadline already suffices.
+
+The second half of this chapter changes the machine. A reader now follows a queue whose ends can move on different commands. We will need to specify when a pair of cells is a genuine message and when it is ordinary activity between commands.

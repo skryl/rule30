@@ -1,6 +1,6 @@
-# I. Programs and finite control
+# Programs and finite control
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 5](https://rule30.computer/rule30-computer.pdf#page=5) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Book, p. 6](https://rule30.computer/rule30-computer.pdf#page=6) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## How the computer works
 

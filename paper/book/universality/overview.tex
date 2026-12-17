@@ -1,0 +1,32 @@
+\partpage{IV}{universality}{Universality approaches}
+\lead{Can an initial row set Rule 30 to work on any program, for as long as the program needs? We do not know. The answer depends in part on what we ask an observer to do.}
+
+\sectiontitle{Start with a source program}
+A two-counter program is an ordinary finite list of instructions. Its counters can grow beyond any fixed bound. By the classical simulation of Turing machines with counters, a machine that can run every such program can perform arbitrary computation.
+
+A translation to another model must preserve which computations halt. There is no computable deadline at which all unfinished programs can be declared divergent. The possibility of unlimited running time matters even in an example that happens to stop quickly.
+
+\sectiontitle{Follow the work}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,
+ box/.style={fill=paper,draw=teal,rounded corners=1.1mm,minimum height=14mm,font=\small\sffamily,align=center}]
+\node[box,minimum width=38mm] (s) at (19,0) {Program\\and input};
+\node[box,minimum width=43mm] (a) at (77,0) {Rule 30\\orbit};
+\node[box,minimum width=40mm] (r) at (137,0) {Observer's\\answer};
+\draw[->,thick] (s.east)--(a.west);
+\draw[->,thick] (a.east)--(r.west);
+\node[font=\small\sffamily,text=teal] at (47,12) {Encode once};
+\node[font=\small\sffamily,text=teal] at (108,12) {Read a result};
+\end{tikzpicture}
+\end{center}
+The first arrow could hide a simulation if the compiler were given an execution history. The second could hide a search if the observer tried one candidate history after another. A useful account specifies both arrows as carefully as the cells between them.
+
+\sectiontitle{Three ways through this part}
+\trial{\readat{ch-routes}{Compare the approaches}}Look for a working component and the operation it still needs. The six approaches use different models of memory and control.
+
+\trial{\readat{ch-reduction}{Audit a reader}}Trace a precise halting equivalence through the encoder, the orbit and the external test. A control experiment on a linear rule isolates the power of the observer.
+
+\trial{\readat{ch-limits}{Try a simpler signal}}Ask which patterns can be trusted and how to construct an input that would fool a proposed detector.
+
+\vfill
+\aside{\textbf{The target in this book.} We seek a simulation in which the simulated steps take place in the cells and a simple observation recognizes a halt. The limitations below concern specific encodings and observation models. They leave the general question open.}

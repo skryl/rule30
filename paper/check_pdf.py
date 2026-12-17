@@ -1,65 +1,139 @@
-"""Optional offline checks for the published paper. Requires PyMuPDF and git."""
+"""Check the book, its public source package and its navigation without a network."""
 
+from __future__ import annotations
+
+from functools import lru_cache
 from pathlib import Path
 import re
 import subprocess
+import tarfile
 from urllib.parse import unquote, urlparse
 
 import pymupdf
 
-root = Path(__file__).resolve().parents[1]
-paper = root / "paper"
-rev = re.search(r"\\newcommand{\\rev}{([a-f0-9]{40})}", (paper / "computer.tex").read_text())[1]
-files = set(subprocess.check_output(
-    ["git", "ls-tree", "-r", "--name-only", rev], cwd=root, text=True
-).splitlines())
-pdf = pymupdf.open(root / "docs" / "rule30-computer.pdf")
-chapters = [page for level, _, page in pdf.get_toc() if level == 2]
-assert chapters == list(range(2, len(pdf) + 1)), "An extra page or a missing chapter"
-guide = {link["page"] for idx in (2, 3) for link in pdf[idx].get_links() if "page" in link}
-assert guide == set(range(1, len(pdf))), "Check the links on the reading guide"
+from build import ARCHIVE, BOOK, DOCS, PDF
 
-# Keep the short index and the PDF outline in sync as chapters are added.
-index = (root / "README.md").read_text()
-guides = re.findall(
-    r"^\| \[([IVX]+\. [^\]]+)\]\((guide/\w+\.md)\) .*?\| "
-    r"\[(\d+)\]\(https://rule30\.computer/rule30-computer\.pdf#page=(\d+)\) \|$",
-    index, re.M,
-)
-parts = [(title, str(n)) for level, title, n in pdf.get_toc() if level == 1 and n != 1]
-assert [(title, n) for title, _, _, n in guides] == parts, "README chapter index"
-for title, name, label, n in guides:
-    text = (root / name).read_text()
-    assert label == n and text.startswith(f"# {title}\n"), name
-    assert f"[Paper, p. {n}](https://rule30.computer/rule30-computer.pdf#page={n})" in text, name
+ROOT = DOCS.parent
+PUBLISHED = f"https://rule30.computer/{PDF}"
 
-sources, demos = set(), set()
-for n, page in enumerate(pdf, start=1):
-    text = page.get_text()
-    assert "??" not in text and "\ufffd" not in text, n
-    assert f"{n} / {len(pdf)}" in text and "Verify" in text, n
-    assert any(link.get("page") == 2 for link in page.get_links()), n
-    for link in page.get_links():
-        if "page" in link:
-            assert 0 <= link["page"] < len(pdf), (n, link)
-            continue
-        url = urlparse(link["uri"])
-        assert url.scheme == "https", (n, url)
-        if url.netloc == "github.com":
-            project, kind, revision, *rest = unquote(url.path).split("/", 5)[2:]
-            assert project == "rule30" and kind in ("tree", "blob"), (n, url)
-            if kind == "tree":
-                assert revision == rev
+
+def check_archive() -> set[str]:
+    """All inputs should come from the archive, including generated diagrams."""
+    source = {path.relative_to(BOOK).as_posix(): path.read_bytes() for path in BOOK.rglob("*.tex")}
+    with tarfile.open(DOCS / ARCHIVE, "r:gz") as archive:
+        names = archive.getnames()
+        assert len(set(names)) == len(names), "Duplicate files in the TeX archive"
+        for item in archive:
+            path = Path(item.name)
+            assert item.isfile() and not path.is_absolute() and ".." not in path.parts, path
+            assert path.suffix == ".tex" and item.size, path
+        for name, data in source.items():
+            assert archive.extractfile(name).read() == data, f"Rebuild the archive for {name}"
+        atlas = archive.extractfile("figures/atlas-pages.tex").read().decode()
+        index = archive.extractfile("figures/atlas-index.tex").read().decode()
+
+    text = b"\n".join(source.values()).decode()
+    inputs = set(re.findall(r"\\(?:raw)?input(?:\{|\s+)([\w./-]+\.tex)", text))
+    assert set(names) == inputs | {"main.tex"}, "Missing or unused TeX source"
+    studies = re.findall(r"\\study\{([^}]+)\}\{.+?\}\{(.+)\}", text)
+    listed = re.findall(r"\\liststudy\{([^}]+)\}\{(.+)\}", text)
+    assert sorted(studies) == sorted(listed), "Chapter contents differ from study headings"
+    assert len({key for key, _ in studies}) == len(studies), "Duplicate study ID"
+
+    terms = re.findall(r"\\termcard\{([^}]+)\}\{(.+?)\}\{", atlas)
+    labels = re.findall(r"\\locator\{atlas-[^}]+\}\{(.+)\}", index)
+    assert len(dict(terms)) == len(terms) == 208
+    assert sorted(labels) == sorted(dict(terms).values()), "Check the alphabetical index"
+    print(f"Source archive contains {len(names)} files, including {len(names) - len(source)} generated files")
+    return set(dict(terms))
+
+
+@lru_cache(maxsize=None)
+def files_at(revision: str) -> set[str]:
+    assert re.fullmatch("[a-f0-9]{40}", revision), revision
+    return set(subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", revision], cwd=ROOT, text=True
+    ).splitlines())
+
+
+def check_github(path: str, sources: set[tuple[str, str]]) -> None:
+    if path in ("/skryl", "/skryl/rule30"):
+        return
+    match = re.fullmatch(r"/skryl/rule30/(tree|blob)/([^/]+)(?:/(.+))?", unquote(path))
+    assert match, path
+    kind, revision, name = match.groups()
+    if revision == "main":
+        assert name and (ROOT / name).exists(), path
+        assert (ROOT / name).is_file() == (kind == "blob"), path
+    elif kind == "blob":
+        assert name in files_at(revision), path
+        sources.add((revision, name))
+    else:
+        assert name is None and files_at(revision), path
+
+
+def check_book(pdf: pymupdf.Document, terms: set[str]) -> None:
+    assert pdf.metadata["title"] == "Programming Rule 30"
+    assert pdf.metadata["author"] == "Aleksey Skryl + Astra 6.3"
+    outline = pdf.get_toc()
+    assert [page for _, _, page in outline] == list(range(1, len(pdf) + 1)), \
+        "Look for a missing bookmark or a study that overflowed its page"
+    parts = [(title, page) for level, title, page in outline if level == 1 and re.match(r"[IV]+\.", title)]
+    assert [title for title, _ in parts] == [
+        "I. Machines", "II. Circuits", "III. Structures", "IV. Universality approaches",
+    ]
+    chapters = {int(title.split(".")[0]): page for level, title, page in outline
+                if level == 2 and re.match(r"\d+\.", title)}
+    assert list(chapters) == list(range(1, 22))
+    index = (ROOT / "README.md").read_text()
+    for part, page in parts:
+        assert f"[{part}]({PUBLISHED}#page={page})" in index, part
+    labels = {title: page for _, title, page in outline}
+    front = labels["Contents"]
+    charts = {page for _, title, page in outline if title.startswith("Index from ")}
+    destinations = {labels["Reading the diagrams"], min(charts), labels["Reproducing the results"],
+                    labels["References and further reading"], *chapters.values(), *(p for _, p in parts)}
+    links = {n: page.get_links() for n, page in enumerate(pdf, 1)}
+    targets = {n: {l["page"] + 1 for l in group if "page" in l} for n, group in links.items()}
+    assert destinations <= targets[front], "Incomplete table of contents"
+
+    sources, demos, atlas = set(), set(), set()
+    studies = 0
+    for level, title, n in outline:
+        body = pdf[n - 1].get_text()
+        assert "??" not in body and "\ufffd" not in body, (n, title)
+        assert front in targets[n] and all(1 <= dest <= len(pdf) for dest in targets[n]), n
+        if n > 1:
+            assert f"{n} / {len(pdf)}" in body, n
+        study = re.match(r"(\d+)\.\d+ ", title)
+        if study:
+            studies += 1
+            assert n in targets[chapters[int(study[1])]], f"Unlisted study on p. {n}"
+            assert body.count("Sources") >= 2, f"No source line on p. {n}"
+        for link in links[n]:
+            if "page" in link:
                 continue
-            name = rest[0]
-            if name == "paper/README.md" and revision == "main":
-                continue
-            assert revision == rev and name in files, (n, name)
-            sources.add(name)
-        elif url.netloc == "rule30.computer":
-            assert (root / "docs" / url.path.lstrip("/")).exists(), (n, url)
-            if url.fragment:
-                demos.add(url.fragment)
+            url = urlparse(link["uri"])
+            assert url.scheme == "https", (n, url)
+            if url.netloc == "github.com":
+                check_github(url.path, sources)
+            elif url.netloc == "rule30.computer":
+                assert (DOCS / url.path.lstrip("/")).exists(), (n, url)
+                if url.fragment:
+                    demos.add(url.fragment)
+                if chapters[13] < n < min(charts) and url.fragment.startswith("structures?term="):
+                    atlas.add(url.fragment.split("=", 1)[1])
+    assert atlas == terms, "Printed specimens and website links differ"
+    assert set(range(chapters[13] + 1, min(charts))) == {
+        dest for n in charts for dest in targets[n] if chapters[13] < dest < min(charts)
+    }, "A field guide page is missing from the index"
+    assert studies == sum(p.read_text().count(r"\study{") for p in BOOK.rglob("*.tex"))
+    print(f"{len(pdf)} pages, {len(parts)} parts, {len(chapters)} chapters, {studies} studies, "
+          f"{len(atlas)} specimens, {len(sources)} pinned files and {len(demos)} laboratory links")
 
-print(f"{len(pdf)} pages, {len(chapters)} chapters, {len(sources)} pinned files, "
-      f"{len(demos)} lab links")
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without Python optimization so assertions are enabled.")
+    with pymupdf.open(DOCS / PDF) as document:
+        check_book(document, check_archive())

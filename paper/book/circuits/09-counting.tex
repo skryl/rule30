@@ -1,0 +1,522 @@
+\beginchapter{ch-counting}{Borrow, transfer and comparison}
+\input{circuits/openings/counting.tex}
+
+\beginlist
+\liststudy{compare}{Compare two lengths with nine cells}
+\liststudy{decrement}{Subtract four times on the same digits}
+\liststudy{walk}{A counter that reverses itself}
+\liststudy{borrow}{A zero flag controls a second register}
+\liststudy{borrow64}{Two updated registers return}
+\liststudy{transfer}{Transfer units and reverse at zero}
+\liststudy{widepulse}{A word decides whether to count}
+\liststudy{cascade}{Two tests with a write in between}
+\liststudy{gray}{A write crosses between two words}
+\liststudy{renew}{Keep counting during the comparison}
+\liststudy{equity}{Which amount grows next?}
+\liststudy{walk24}{Every pair of natural numbers}
+\finishlist
+
+\study{compare}{TWO UNBOUNDED INPUTS}{Compare two lengths with nine cells}
+A finite automaton can remember that a pattern occurred. It cannot in general compare the length of one block with the length of a later block. A Rule 30 circuit can do so for the following input format.
+
+\sectiontitle{Let two signals race}
+On a period-101 background, flip one bit to mark the left input and insert a 31-cell patch to mark the right. Vary their distances independently in units of 4,141 and 606 cells. Call the counts $k$ and $n$. The left signal moves one site per tick, the right six sites every 41 ticks. Each distance unit takes the same time since $606\cdot41/6=4141$.
+
+Watch sites $-1$ through 7. The first of these three words arrives at tick $4141\min(k,n)$. The word gives the comparison. Four ticks later site 3 holds the equality bit.
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lcrr@{}}
+\toprule
+Relation & Cells, left to right & Low site first & Equality bit\\
+\midrule
+$k<n$ & \code{010101011} & 426 & 0\\
+$k=n$ & \code{010111100} & 122 & 1\\
+$k>n$ & \code{110111100} & 123 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Why a finite automaton cannot do this}
+Call the left and right units $a$ and $b$. For ordered inputs equality recognizes $\{a^k b^k:k\ge0\}$. A scanner with $m$ states must reach the same state on two left lengths $i<j\le m$. Follow both by a separator and $j$ right units. The scanner gives the same answer twice, though only the second input has equal lengths. Lean proves this even for a scanner reading the individual physical cells.
+
+\aside{\textbf{Use the answer in a computation.} For $k\le n$ a receiver loads the equality bit as a count at tick $4141k+842$. Each 820-tick command can then increment or reset a positive count and leave zero unchanged or start it at one. This connects a nonregular language test to programmed arithmetic. Universal simulation requires more.}
+
+\evidence{\growlab{junction\&t=4141}{Watch the race}\quad\growlab{eqcounter\&t=4983}{Start a counter}\quad\notes{JUNCTION}{Physical encoding}\\
+\source{JunctionLanguage}{State limit}\quad\source{JunctionControl}{Readback}}
+
+\study{decrement}{BINARY ARITHMETIC}{Subtract four times on the same digits}
+Each subtraction must borrow from digits already changed by earlier steps. Place each digit on a ray with fixed offset $j$, passing through site $j+t$ at tick $t$. This layout subtracts one four times from a register of any finite width. Subtracting from zero wraps to all ones.
+
+\sectiontitle{Which step borrows?}
+Let $L$ be the value of the low two bits. Exactly one of four decrements borrows from the higher digits, at step $L+1$. The low pair cycles at ticks 100, 108, 116, 124 and 132. Its timing controls the borrow. For $L=3$ the readings are \code{11}, \code{10}, \code{01}, \code{00} and \code{11}.
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}crlc@{}}
+\toprule
+Step & First read date & Six-bit value & Decimal\\
+\midrule
+0 & 552 & \code{000011} & 3\\
+1 & 558 & \code{000010} & 2\\
+2 & 570 & \code{000001} & 1\\
+3 & 582 & \code{000000} & 0\\
+4 & 594 & \code{111111} & 63\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\trial{Compact replay.}Digits 0 and 1 occupy rays 24 and $-125$. For digit $k+2$ use ray $-829-500k$ and add $324k$ ticks to each listed time. The example ends at tick $594+3\cdot324=1566$. Its higher digits are read at different times.
+
+\trial{Whole rows.}A second layout puts all digit readings on the same row. Start with slot zero. To find the next slot add $2^{1024+500s}$ to the current index $s$. This large gap allows the lower cells to return to the same phase as each more distant digit is read.
+
+\aside{\textbf{Why four?} A fifth step may need a second borrow from higher digits. The proof arranges one such event. Further decrements need a way to repeat the borrow after those digits have changed.}
+
+\evidence{\growlab{fourpass\&t=1566}{Step through the digits}\quad\notes{FOUR}{Two layouts}\\
+\source{FourStream}{Digit stream}\quad\source{FourRows}{Rows}\quad\source{FourLogic}{Feedback}}
+
+\study{walk}{SIGNED ARITHMETIC}{A counter that reverses itself}
+Can a counter choose its own direction and still follow a predictable path? Here the low digit and a memory bit can reverse the count. Solving the update equations shows exactly how much freedom that leaves the controller.
+
+\sectiontitle{Three freely chosen inputs}
+Choose a signed integer $Y$, a direction bit $B$ and a memory bit $H$ independently. Write $C=Y\bmod2$ for the low bit. After 64 ticks the state is
+\[
+ H'=H\oplus C,\qquad B'=B\oplus H',\qquad
+ Y'=\begin{cases}Y+1&B=1,\\Y-1&B=0.\end{cases}
+\]
+At tick 50 the circuit stores $H'$. The old direction still controls the current step. The new memory bit decides whether to reverse that direction for the next step.
+
+\begin{center}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}rrrrl@{}}
+\toprule
+Tick & $H$ & $B$ & $Y$ & Fixed detector\\
+\midrule
+0 & 1 & 0 & $-2$ & \\
+64 & 1 & 1 & $-3$ & \\
+128 & 0 & 1 & $-2$ & \\
+192 & 0 & 1 & $-1$ & \\
+256 & 1 & 0 & 0 & Match\\
+320 & 1 & 1 & $-1$ & \\
+384 & 0 & 1 & 0 & Match\\
+448 & 0 & 1 & 1 & \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{At most two visits to zero}
+The bit $u=B\oplus(H\land\neg C)$ stays constant. Set $v=Y$ if $u=1$ and $v=-Y$ otherwise. The integer $z=2v+(3C\ \text{if }H=1,\ \text{else }2-C)$ increases by one at every step. The count vanishes exactly at the two ranks $z=0$ and $z=2$.
+
+For starting rank $z_0$, the word \code{011100001101010101} appears at sites $-17$ through 0 exactly when $64z_0+t$ equals 0 or 128. The proof rules out matches at intermediate ticks. The counter keeps running after either match.
+
+\aside{\textbf{What is missing?} The directions repeat every four steps. The detector recognizes zero using the whole count. The counter would need to use that result to change the course of its computation.}
+
+\evidence{\notes{COMPASS_SWITCH}{Encoding and replay}\quad\source{CompassSwitchFeedback}{Reversal}\quad
+\source{CompassSwitchAlarm}{Exact alarm}\\
+\growlab{duplex\&word=-4\&state=1}{Try the fixed-direction counter}}
+
+\study{borrow}{A ZERO TEST WITH AN EFFECT}{A zero flag controls a second register}
+A zero test can also direct the next arithmetic operation. Load binary words $A,B$ of positive lengths $m,n$. The lengths may differ. Both words, including any leading zeros, fit in one finite patch between fixed periodic backgrounds.
+
+\sectiontitle{Follow the branch}
+First subtract one from $A$ modulo $2^m$. A borrow out of the top digit signals that $A$ started at zero. Just before the flag is written, the separator between the words reads \code{11}. The borrow decides which cell changes. Read the flag pair low cell first. The word digits arrive one at a time at specified ticks.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Old $A$ & Old $B$ & New $A$ & Flag pair & New $B$\\
+\midrule
+\code{0000} & \code{0011} & \code{1111} & \code{01} & \code{0011}\\
+\code{0100} & \code{0011} & \code{0011} & \code{10} & \code{0010}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The second flag cell holds 1 exactly when the old $A$ was zero, or equivalently when the new $A$ is all ones. It selects the cell to change on entry to the second word. For flag 1 all bits of $B$ survive. For flag 0 the circuit subtracts one from $B$ modulo $2^n$.
+
+\sectiontitle{Why a single bit is enough}
+Encode each bit $x$ as $(x,1)$ and read the least significant bit first. An incoming borrow complements $x$ and passes to the next pair only for $x=0$. With no borrow, $x$ stays unchanged. The first bit written in each pair directs the operation on the next. Lean checks the timing of these reads and the arithmetic for every width.
+
+\trial{Test the dependency}At comparison time two preparations differ only at the flag site. That one change exchanges the two operations on $B$. The comparison works at every positive width, including words with leading zeros. No edits occur during the ordinary run.
+
+\sectiontitle{What the next pass reads}
+Later passes recover the old words, their updates and the flag. They repeat the same calculation. We want the next instruction to use the updated values and preserve any register it leaves alone. A two-counter machine also needs room for its numbers to grow and a program position it can reuse.
+
+\evidence{\notes{FORWARD_BORROW}{Encoding and examples}\quad\source{ForwardBorrow}{Switching}\\
+\source{ForwardBorrowArithmetic}{Balance}\quad\source{ForwardBorrowClock}{Sequence}}
+
+\study{borrow64}{A REPEATING CONDITIONAL WRITE}{Two updated registers return}
+The \readat{borrow}{wide subtractor} can test for zero at any
+width, but later passes reuse the original operands. In this
+layout each instruction takes both updated values from the previous
+one after 64 ticks. The tested register $A$ has two bits. Register $B$
+can represent any signed integer.
+
+\sectiontitle{Find the flag in the row}
+Let $F=[A=0]$ be the zero flag. One step gives
+\[
+    A'=(A-1)\bmod 4,\qquad B'=B-F.
+\]
+Follow a frame moving one site right per tick. Its origin at
+tick zero is $-64(4B+A)$. At each launch rays 26
+and 25 hold the low and high bits of $A$. Rays 24 and 23
+hold zeros. Ray 22 carries $P$, the parity of $B$.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rcccl@{}}
+\toprule
+Delay & Ray 22 & Ray 23 & Ray 24 & Event\\
+\midrule
+0 & $P$ & 0 & 0 & Launch\\
+47 & $P$ & 0 & $F$ & The zero test finishes\\
+48 & $P\oplus F$ & & & New parity\\
+64 & $P\oplus F$ & 0 & 0 & Next launch\\
+\bottomrule
+\end{tabular*}
+\end{center}
+A blank entry places no restriction on that cell. One Rule 30
+step on $P,0,F$ writes the new parity. In a second run flip only
+the flag. The written parity reverses. In a third run flip the
+completed write alone. A later read of the second digit of
+$B$ reverses too. The signed update also covers all higher digits.
+
+\sectiontitle{Are the two registers independent?}
+Watch for \code{111001010} at sites 0 through 8. It appears when both
+registers are zero. From $(2,2)$ the first match takes ten steps,
+or 640 ticks. To see why, combine the values into $R=4B+A$. The
+update gives $R'=R-1$ even when $A=0$. The borrow changes the second
+register, but together the two registers count down by one.
+
+\evidence{\notes{COMPASS_BORROW}{Counter and detector}\quad
+\source{CompassBorrowUse}{Borrow}\quad
+\source{CompassBorrowRead}{Branch}\quad
+\source{CompassBorrowAlarm}{Alarm}}
+
+\study{transfer}{TWO BALANCES}{Transfer units and reverse at zero}
+Start with nonnegative balances $X,Y$ and positive total $S$.
+Rule 30 transfers one unit at a time until the sender is empty.
+The balances stay fixed as the direction reverses. Transfers
+then resume in the opposite direction. A lap counter advances
+at every second reversal.
+
+\sectiontitle{One round with a total of five}
+\begin{center}
+\begin{tikzpicture}[x=7.9mm,y=3.2mm]
+\foreach \a/\b in {3/6,11/14}{
+  \fill[paper] (\a,-.45) rectangle (\b,6.4);
+  \node[font=\scriptsize,text=teal] at ({(\a+\b)/2},5.8) {Reverse};
+}
+\foreach \y in {0,5}{
+  \draw[rule] (0,\y)--(16,\y);
+  \node[left,font=\scriptsize,text=graytext] at (0,\y) {\y};
+}
+\draw[teal,very thick] (0,3)--(3,0)--(6,0)--(11,5)--(14,5)--(16,3);
+\draw[navy,very thick,dashed] (0,2)--(3,5)--(6,5)--(11,0)--(14,0)--(16,2);
+\node[right,text=teal,font=\scriptsize\bfseries] at (16,3.38) {$X$};
+\node[right,text=navy,font=\scriptsize\bfseries] at (16,1.62) {$Y$};
+\foreach \x/\t in {0/0,3/408,6/816,11/1496,14/1904,16/2176}{
+  \node[below,font=\scriptsize,text=graytext] at (\x,-.45) {\t};
+}
+\node[left,font=\scriptsize,text=graytext] at (-.35,-1.82) {Tick};
+\end{tikzpicture}
+\end{center}
+{\small\color{graytext}Balances at instruction boundaries. The shaded
+intervals give the time to change direction. Straight segments connect
+the readings. Each transfer moves exactly one unit.\par}
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrrcl@{}}
+\toprule
+Tick & $X$ & $Y$ & Lap & Sender & Event\\
+\midrule
+0 & 3 & 2 & 0 & $X$ & Launch\\
+136 & 2 & 3 & 0 & $X$ & One transfer\\
+408 & 0 & 5 & 0 & $X$ & Empty\\
+816 & 0 & 5 & 0 & $Y$ & Return leg begins\\
+1,496 & 5 & 0 & 0 & $Y$ & Empty again\\
+1,904 & 5 & 0 & 1 & $X$ & Lap advanced\\
+2,176 & 3 & 2 & 1 & $X$ & Starting balances restored\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{What controls the reversal?}
+Choose $M=2^k>S$. A header stores $S$ and a countdown $A$ tracks
+the sender's balance, which is the smaller of the countdown and $S$.
+A higher register $B$ holds twice the lap count plus the direction bit.
+Launch a scan every $M(2M+1)$ ticks. It reaches the direction
+cell exactly when the countdown is zero.
+\[
+ A'=(A-1)\bmod M,\qquad B'=B+[A=0].
+\]
+A transfer takes one interval. Reversal takes $M-S$ intervals,
+counting the one that changes direction and the wait for
+$A$ to fall to $S$. For $S=5$ and $M=8$, the direction cell sits beside
+the next lap cell. The direction bit controls a write
+to that cell.
+
+\aside{\textbf{The conserved quantity matters.} Each step prepares the
+whole row for the next step. The lap count keeps growing, but
+the two balances share a fixed total. Increasing or decreasing
+either one independently would require another control.}
+
+\evidence{\notes{WATCH_HEAD_SPLIT}{Two-way transfer}\quad
+\source{WatchHeadSplitCycle}{Step}\quad
+\source{WatchHeadSplitWalk}{Simulation}\quad
+\source{WatchHeadSplitExample}{Physical taps}}
+
+\study{widepulse}{CONDITIONAL COUNTING}{A word decides whether to count}
+Choose an $m$-bit word $A$ and a natural number $B$. Both fit in
+a finite patch with zeros on either side. After $K=m+2$ ticks, two
+neighboring cells hold the same flag $Z=[A=0]$. One or two ticks later
+the parity cell of $B$ holds its old value XOR $Z$.
+
+\sectiontitle{Why the flag works}
+Define ray $j$ to pass through site $j+t$ at tick $t$. Put a 1 on ray
+$D$ and a zero on $D-1$. Place bit $i$ of the word on
+ray $D-2i$ for $1\le i\le m$. On $D-2i-1$ put a copy for even $i$ and
+a zero for odd $i$. Each tick the pulse crosses two rays.
+
+\begin{center}
+\begin{tikzpicture}[x=11mm,y=7.5mm]
+\foreach \x/\v in {0/0,1/{a_3},2/{a_2},3/{a_2},4/0,5/{a_1},6/0,7/1}{
+  \filldraw[draw=white,fill=paper] (\x,0) rectangle ++(1,1);
+  \node[text=navy] at (\x+.5,.5) {$\v$};
+}
+\foreach \x in {1,3,5}{
+  \fill[teal] (\x,.02) rectangle ++(1,.08);
+}
+\fill[navy] (7,0) rectangle (8,1);
+\node[white] at (7.5,.5) {1};
+\foreach \x/\name in {1/{D-6},3/{D-4},5/{D-2},7/{D}}{
+  \node[above,text=graytext,font=\scriptsize] at (\x+.5,1) {$\name$};
+}
+\node[left,text=graytext,font=\small] at (-.2,.5) {Tick 0};
+\draw[teal,thick,->] (7.5,-.15)--(7.5,-.8)--(-2.5,-.8);
+\node[below,text=teal,font=\scriptsize] at (2.5,-.8) {Five ticks to the flag pair for three input bits};
+\end{tikzpicture}
+\end{center}
+The three underlined cells hold the inputs. Only $a_2$ needs a copy.
+
+For a nonzero word, follow the pulse to the first 1 it meets.
+Runs with and without the pulse now show 01 and 10 on the
+two cells at the collision. Both pairs have OR one. The next
+ray down holds one in both runs because of the alternating copies.
+Rule 30 therefore gives the same values below the collision.
+The receiver gives two zeros without a pulse. For an all-zero
+word the pulse reaches it intact and both flag cells give one.
+
+\sectiontitle{Carry and reuse}
+The flag can change digits arbitrarily far from the parity
+cell. The path to digit $j$ is clear exactly when
+$2^j$ divides $B+1$. The flag then combines with that digit by
+XOR, and the next read sees the newly written bit.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrcl@{}}
+\toprule
+Input $A$ & Tick & Flag pair & Tap cells & Decoded $B$\\
+\midrule
+\code{000} & 5 & 11 & \code{00010} & 7\\
+\code{000} & 69 & 11 & \code{10101} & 8\\
+\code{1} & 3 & 00 & \code{00} & 3\\
+\code{1} & 32,771 & 00 & \code{00} & 3\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Read each digit by comparing its cell with a reference phase.
+The active branch increments without bound. The idle branch
+preserves any chosen precision, enough to hold the initial $B$.
+The branches may take different times to return. Both restore $A$,
+so a write to $A$ could change the next decision.
+
+\evidence{\notes{COMPASS_PULSE}{Preparation and replay}\quad
+\source{CompassPulseMask}{Collision}\quad
+\source{CompassPulseCycle}{Operation}\quad
+\source{CompassPulseHandoff}{Next read}}
+
+\study{cascade}{ARITHMETIC AND CONTROL}{Two tests with a write in between}
+Set $U=6$ and $V=5$. Subtracting one from $U$ makes the amounts equal. Subtracting one from $V$ puts them two apart. A first comparison chooses which amount to reduce. A second comparison uses the new values to direct a final write. All four starting numbers can be arbitrarily large.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rlll@{}}
+\toprule
+Tick & Operation & \growlab{balances\&t=3584}{Start with $B=2$} & \growlab{balances\&word=3/4/6/5\&t=3584}{Start with $B=4$}\\
+\midrule
+0 & Load $A,B$ & $3,2$ & $3,4$\\
+512 & Add one to $B$ & $3,3$ & $3,5$\\
+1,493 & Compare at the receiver & Equal, select $V$ & Unequal, select $U$\\
+1,503 & Read back $U,V$ & $6,4$ & $5,5$\\
+3,574 & Compare the updated amounts & Unequal & Equal\\
+3,584 & Change the final pair \code{10} & \code{00} & \code{11}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Each column follows a separate Rule 30 run. The corresponding numbers still have the same parities after the first write, but the distances traveled by their signals differ. In a copy of the left run, flipping only the newly written $B$ cell at tick 512 changes both later decisions.
+
+\sectiontitle{How a comparison reaches the next gate}
+Choose nonnegative $a,g,u,d$ with $u\ge d$. Set $A=2(a+u)+1$ and $B=A+g-1$. After the increment the values are $A$ and $A+g$. Their leading signals arrive together exactly when $g=0$. Call this equality bit $R$. The receiver uses it at tick $T=1{,}493+2{,}048a$, while the first two amounts continue to change.
+
+At tick $T$ encode $U=4u+1+X$ and $V=4d+1-Y$ with $Y=0$. Ten ticks later the circuit gives
+\[
+ X'=X\mathbin{\mathrm{XOR}}\neg R,\qquad Y'=R,\qquad U'-V'=4(u-d)+X'+Y'.
+\]
+Both lengths survive. Here $X=1$. For $X=0$ the unequal branch would instead increase $U$. One tick later a gate computes NOR of the written bits. The signal crosses a distance $22+2{,}048u$ while the other pulse crosses $22+2{,}048d$. A tie requires equal lengths and a NOR of one, precisely the condition $U'=V'$.
+
+\sectiontitle{Does the initial row already encode the answer?}
+The compiler prepares the lower receiver without knowing either result. Eleven ticks after the first comparison, all cells below the outgoing NOR are independent of the address and of everything above the writer. Only five sites below it are close enough to be affected in time. Lean checks those five directly. The speed limit rules out the rest.
+
+\aside{\textbf{What persists?} By the next repetition, $A$ and $B$ have grown together. The second pair starts again at $U,V$. A \readat{renew}{separate controller} retains the updated amounts while the comparison travels.}
+
+\evidence{\notes{WATCH_HEAD_CASCADE}{Physical layout}\quad
+\source{WatchHeadCascadeRun}{Computation}\quad
+\source{WatchHeadCascadeRepeat}{Full run}\quad
+\growlab{balances\&t=1503}{Run both tests}}
+
+\study{gray}{RECURRING WRITES}{A write crosses between two words}
+Interleave the binary digits of two natural numbers $X,Y$, starting with their low bits. Each command changes just one digit of one number. When the scan returns to that position, the written bit decides whether the scan stops at the next digit of the other number or passes it.
+
+\begin{center}
+\begin{tikzpicture}[x=14mm,y=7mm]
+\foreach \x/\lab in {0/X_0,1/Y_0,2/X_1,3/Y_1,4/X_2,5/Y_2}{
+  \node[above,text=graytext] at (\x,0.55) {$\lab$};
+}
+\foreach \n/\tick/\addr/\bits in {0/0/0/{0,0,0,0,0,0},1/224/1/{1,0,0,0,0,0},2/576/0/{1,1,0,0,0,0},3/1056/2/{0,1,0,0,0,0},4/1664/0/{0,1,1,0,0,0}}{
+  \node[lab,anchor=east] at (-.85,-\n) {t = \tick};
+  \foreach \bit [count=\x from 0] in \bits{
+    \ifnum\x=\addr\def\paperfill{teal}\def\paperink{white}\else\def\paperfill{paper}\def\paperink{ink}\fi
+    \fill[\paperfill,rounded corners=1pt] (\x-.47,-\n-.45) rectangle ++(.94,.90);
+    \node[lab,text=\paperink] at (\x,-\n) {\bit};
+  }
+  \node[text=graytext,font=\small,anchor=west] at (5.8,-\n) {Rank \n};
+}
+\end{tikzpicture}
+\end{center}
+{\small\color{graytext}Each row gives the digits before a command. Teal marks the next write. The times correspond to the empty input in the simulator. Rule 30 updates the encoded cells on every intervening tick.\par}
+
+The first write sets $X_0=1$, selecting $Y_0$ at tick 224. At tick 576 the command sets $X_0=0$. The next scan passes $Y_0$ and writes $X_1$. Flipping a single cell just after the write in a second run reverses the later decision to stop.
+
+\sectiontitle{Why it works at any depth}
+Every interleaved word is the reflected binary Gray code $G(n)=n\mathbin{\mathrm{XOR}}\lfloor n/2\rfloor$ of a unique rank $n$. Adding one to $n$ flips its digits through the first zero, at position $j$. The XOR of neighboring digits changes only at $j$. Hence exactly one bit of $G$ changes.
+
+The circuit counts down to zero and then starts the next count. Before the next command, signals reach all digits through $j$. A command at rank $n$ takes $32(4n+7)$ ticks. At rank $m=n+2^j$ the scan revisits $j$. That cell holds the new digit, while digit $j+1$ retains its old value. Writing $G_i$ for bit $i$, we have
+\[
+ G_{j+1}(m+1)=G_{j+1}(n)\mathbin{\mathrm{XOR}}G_j(n+1).
+\]
+All four input pairs occur arbitrarily late at every address. Both numbers grow without bound. Every operation still increments the same rank. A branch that could change the program would require additional control.
+
+\aside{\textbf{How to test the return.} Start at \growlab{gray\&word=2/0\&t=12544}{$X=2,Y=0$}. The first command changes $Y_1$. The scan revisits it eight commands later and stops at $X_2$ at tick 12,544. Select \textbf{Flip one cell} to reverse just the first write in a second run. The returning bit now sends the scan past $X_2$. This test isolates the effect of the write. The interpretation as logical words applies to the ordinary run.}
+
+\evidence{\notes{COMPASS_TALLY}{Countdown}\quad\notes{COMPASS_GRAY}{Encoding}\quad
+\source{CompassGrayFeedback}{Gate use}\quad\source{CompassGrayEncoding}{Loop}\quad
+\growlab{gray\&t=224}{Follow the bit}}
+
+\study{renew}{PERSISTENT AMOUNTS}{Keep counting during the comparison}
+Every eight ticks Rule 30 adds one to one amount and leaves the other unchanged. The updates alternate, and both numbers survive each step. For a family of starting pairs a comparison travels through the growing region between the endpoints while the controller keeps counting.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rlll@{}}
+\toprule
+Tick & Event & \growlab{renew\&t=2089}{Increase $U$ first} &
+\growlab{renew\&state=1\&t=2089}{Increase $V$ first}\\
+\midrule
+0 & Initial amounts & 129, 130 & 129, 130\\
+8 & First update & 130, 130 & 129, 131\\
+9 & Emit NOR of the two parities & 1 & 0\\
+16 & Second update & 130, 131 & 130, 131\\
+24 & Third update & 131, 131 & 130, 132\\
+2,078 & First sign of arrival & \code{101} & \code{100}\\
+2,088 & After 261 updates & 260, 260 & 259, 261\\
+2,089 & Change a separate pair & \code{11} & \code{00}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At tick 16 both runs give the same amounts, but the next update goes to a different address. Changing just one cell at tick 7 reverses the entire update order while leaving the receiver unchanged at launch.
+
+\sectiontitle{Recover both numbers from one row}
+For any $U,V$ place the leftmost and rightmost ones at $L=-22-16V$ and $R=6+16U$. Encode $529+2X+4Y+8Q$ in the last ten cells, with the low bit at $R-9$. Here $X,Y$ give the parities and $Q$ selects $U$ for zero and $V$ for one. Each endpoint moves eight sites outward between visits. In the last ten cells, $Q$ and the selected parity flip.
+
+From the current endpoints compute $a=\lfloor(R-6)/16\rfloor$ and $b=\lfloor(-L-22)/16\rfloor$. Recover $U$ as the smallest number at least $a$ of parity $X$. Use $b,Y$ to recover $V$ the same way. After two visits both lower bounds have increased by one. At the intermediate visit the parities identify which amount has increased.
+
+\sectiontitle{What the receiver compares}
+Start with $U=128u+1$ and $V=128d+2$ for $u\ge d\ge0$. A gap prepared as in the \readat{cascade}{two-test circuit} compares the lengths. The first updated amounts agree exactly when $u=d$ and the new NOR gives one. By the time of the final write both numbers have gained another $2+128d$.
+
+Later visits repeat the test at larger values with the same difference. To change the outcome, a write would need to redirect a later update. The \notes{QUAD_TALLY}{signed timing counter} adds and subtracts according to a supplied list of instructions. Its zero test directs a separate write.
+
+\evidence{\notes{WATCH_HEAD_RENEW}{Layout}\quad\source{WatchHeadRenewCounts}{Retention}\quad
+\source{WatchHeadRenewReturn}{Full run}\quad
+\source{Quad/GliderTallyProgram}{Visit}\quad
+\growlab{renew\&t=8}{Decode the pair}}
+
+\study{equity}{RECURRENT COMPARISON}{Which amount grows next?}
+Begin with two natural numbers $U\geq V$. Earlier we let the \readat{renew}{two amounts take turns}. Here the comparison itself decides which amount to increase. Both survive the update, and the next comparison uses their new values.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+Test & New $U$ & New $V$ & Command tape & Ticks\\
+\midrule
+$U>V$ & $U$ & $V+1$ & Wait & 46\\
+$U=V$ & $U+1+\mathrm{NOR}(A,B)$ & $V$ & Advance & 3,818\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each tie consumes the next command pair $AB$ from a finite list. After the list ends, \code{01} and \code{00} alternate. A tie raises the first amount by one or two. Exactly that many short visits let the second amount catch up. Both numbers grow without bound.
+
+\sectiontitle{How a write changes a later comparison}
+Start at $(1,0)$ with command \code{01}. The table compares an ordinary run with a second run in which we change just the marked operand from zero to one immediately after tick 1,081.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rlll@{}}
+\toprule
+Tick & Observation & \growlab{equity\&t=3912}{Ordinary} & \growlab{equity\&flip=1\&t=3912}{Diagnostic}\\
+\midrule
+46 & First equality & $(1,1)$ & $(1,1)$\\
+1,081 & Written operand, before the edit & 0 & 0\\
+1,148 & Gate controlling the gain & 0 & 1\\
+3,864 & After the gain & $(2,1)$ & $(3,1)$\\
+3,910 & After one short visit & $(2,2)$ & $(3,2)$\\
+3,912 & Equality signal at the same site & 1 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Recovering the amounts from the row}
+At station $r$ the upper bank encodes the time coordinate $T=3818r+46V$. The station ends at $K=T-38-5048r$, and its marker is due in $46(U-V)$ ticks. Two departures from the periodic pattern in the upper bank reveal $T$. The decoder then locates the active station and measures the delay. It needs only a finite window at one visit. Rule 30 also produces the equality bit two ticks into each visit at site $K-1$.
+
+The two backgrounds have periods 10,096 and 372. Preparing the launch from the input tape takes $3818U+46V$ ticks, independent of any later decisions. The commands reach the gate in order.
+
+\aside{\textbf{What limits these counters?} The initial gap can be arbitrarily large. After the first tie it stays between zero and two. Independently controlled counters would have to let the gap grow again.}
+
+\evidence{\notes{WATCH_HEAD_EQUITY}{Full layout}\quad
+\source{WatchHeadEquityRead}{Decoding}\quad
+\source{WatchHeadEquityRepeat}{No upper bound}\quad
+\source{WatchHeadEquityRepeat}{Last step}\quad
+\growlab{equity\&t=1081}{Inspect the write}}
+
+\study{walk24}{A FIXED WALK}{Every pair of natural numbers}
+Give each bank $X,Y$ one bit at every address. Count the ones in each bank to obtain two natural numbers. Every 24 ticks one of the counts changes by one. From any starting rank, a single run visits every pair infinitely often.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrccl@{}}
+\toprule
+Tick & Rank & Amounts & Low bits $X_0,Y_0$ & Next write\\
+\midrule
+0 & 3 & $(1,0)$ & \code{10} & Set $X_1$\\
+24 & 4 & $(2,0)$ & \code{10} & Clear $X_0$\\
+48 & 5 & $(1,0)$ & \code{00} & Set $Y_0$\\
+72 & 6 & $(1,1)$ & \code{01} & Clear $Y_0$\\
+96 & 7 & $(1,0)$ & \code{00} & Clear $X_1$\\
+120 & 8 & $(0,0)$ & \code{00} & Set $Y_0$\\
+144 & 9 & $(0,1)$ & \code{01} & Clear $Y_0$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At ticks 0 and 48 the counts are $(1,0)$. The low bits differ, so the same counts can lead to different next steps.
+
+\sectiontitle{How a past write selects a bank}
+At tick 2 the scan writes zero at site $-2$. At tick 98 it reads that record again on the line $x=t-4$. Zero lets the scan continue. At tick 120 sites $t-5$ and $t-6$ both hold zero. The one at $t-4$ selects $Y_0$.
+
+In a \growlab{walk\&flip=1\&t=144}{diagnostic copy}, flip only the bit written at tick 2. The returning scan stops earlier. At tick 120 the low bits still read \code{00}, but the selector is zero and $X_0$ receives the one. The proof of the full walk applies to the ordinary run.
+
+\sectiontitle{Why all pairs occur}
+Each step increases the rank by one. For any desired counts, an encoder finds a rank above any chosen bound at which the banks have those counts. The walk must reach that rank. This removes the bound on differences after a tie in the \readat{equity}{earlier comparison}. It still follows a fixed sequence. A program would need to choose the next operation.
+
+\evidence{\notes{WATCH_HEAD_WALK}{Encoding and proof}\quad
+\source{WatchHeadWalkDecode}{All pairs}\quad
+\source{WatchHeadWalkPair}{Branching}\quad
+\growlab{walk\&t=120}{Inspect the selector}\quad
+\growlab{walk\&t=144}{Read the write}}

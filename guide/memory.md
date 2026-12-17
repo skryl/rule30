@@ -1,6 +1,6 @@
-# III. Memory and writes
+# Memory and writes
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 29](https://rule30.computer/rule30-computer.pdf#page=29) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Book, p. 41](https://rule30.computer/rule30-computer.pdf#page=41) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Choosing where to write
 

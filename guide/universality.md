@@ -1,11 +1,32 @@
-# VII. Paths to universality
+# Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Ranked Lean results](https://rule30.computer/#proof) · [Paper, p. 176](https://rule30.computer/rule30-computer.pdf#page=176) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Six approaches](https://rule30.computer/#proof) · [Book, p. 251](https://rule30.computer/rule30-computer.pdf#page=251) · [Interactive circuits](https://rule30.computer/#circuits)
 
+## Where does the computation happen?
+
+**Rule 30 universality remains open.** For an autonomous simulation, we
+want one construction to meet all four conditions on the same runs.
+A universal source program alone cannot tell us how much work its
+physical implementation performs.
+
+| Construction | Universal source | Input and feedback in Rule 30 | Reusable memory | Fixed physical alarm |
+| --- | --- | --- | --- | --- |
+| [Eight-rule encoding](../Rule30/TrackPairReadSnapshotOrbit.lean) | Yes, [one fixed compiler](../Rule30/DoubleRelayBobbinTrackFixed.lean) | The initial queue selects a starting time on a common orbit. A padded variant also changes the initial width. | The width tracks elapsed growth. The reader reconstructs the queue operations. | Open for the universal compiler. |
+| [Five-rule delayed choice](../research/bobbin/hinge/README.md) and [generated writes](../research/forward_loom_bobbin/dispatch/README.md) | Open | Input bits occur in the row. In the second family each written bit enters the next gate. | A two-bit source counter in the first family, one live physical bit in the second. The instruction stream is finite. | Yes, on prepared families. The detectors watch `01` and `0011` respectively. |
+| [Direct two-counter transfer](../research/penta_toll_swift/ripple/README.md) | Two counters are universal. The transfer covers selected programs. | The bit at site 5 returns after a NAND operation and affects the next turn. | The longer queue loses its order. One example counts from 0 to 4 before the first mismatch. | A finite transfer has a measured report. A general alarm is open. |
+| [Fourteen-phase comparison](../research/general/sparse_tag_frames/README.md) | No. The language is decidable and nonregular. | The input determines the prepared comparisons. | The [reader](../research/general/sparse_tag_shared/README.md) reconstructs source frames externally. | Yes, on every finite input for this table. |
+
+For the five-rule delayed choice, a separate physical circuit computes
+the same Boolean table as the source. The experiment with generated
+writes gives a more direct causal test. In its parity example, changing
+any single intermediate write reverses the final alarm at sites −2 through 1.
+The next hurdle is to preserve that dependence while storing, rewriting
+and rereading data without a preset bound.
+
+The [book comparison](https://rule30.computer/rule30-computer.pdf#page=252)
+summarizes the distinctions. A [Rule 60 control](../research/general/rule60_control/README.md)
+illustrates how much a width-based observer can do even with a linear update rule.
 ## What the external reader verifies
-
-Whether Rule 30 is universal remains open. The reduction below depends on
-an external computation that constructs and checks candidate histories.
 
 [Lean reduction](../Rule30/TrackPairReadSnapshotTheorem.lean#L69) · [Try the test](https://rule30.computer/#simulator?computer=eight&study=current-row)
 
@@ -35,7 +56,7 @@ The [proof plan](../research/project/proof_plan/README.md) describes the more lo
 
 ## See the difference
 
-The [oscillator experiments](https://rule30.computer/rule30-computer.pdf#page=167)
+The [oscillator experiments](https://rule30.computer/rule30-computer.pdf#page=241)
 keep the listener at an absolute site throughout a run. Each tests
 a different part of the problem.
 
@@ -504,14 +525,14 @@ a four-rule queue empties or grows forever.
 
 ## Six routes under study
 
-The [complete proof](https://rule30.computer/rule30-computer.pdf#page=181) follows the
-[comparison of approaches](https://rule30.computer/rule30-computer.pdf#page=177).
-The [local proof obligations](https://rule30.computer/rule30-computer.pdf#page=189)
+The [reader construction](https://rule30.computer/rule30-computer.pdf#page=261) follows the
+[comparison of approaches](https://rule30.computer/rule30-computer.pdf#page=254).
+The [local proof obligations](https://rule30.computer/rule30-computer.pdf#page=273)
 describe the stronger goal. The first column links to the Lean results for each approach.
 
 | Approach | What works | Next step toward local detection |
 | --- | --- | --- |
-| [1. Cyclic tag systems](https://rule30.computer/#proof?route=tags) | [Universal halting](../Rule30/TrackPairReadSnapshotTheorem.lean) is proved for the eight-rule table. [Five rules](../research/bobbin/hinge/README.md) give delayed decisions and restricted fixed alarms. | Detect a marked one directly, including arbitrarily late marks. Exclude false positives on every nonhalting input. |
+| [1. Cyclic tag systems](https://rule30.computer/#proof?route=tags) | An [external verifier](../Rule30/TrackPairReadSnapshotTheorem.lean) checks candidate histories for a fixed eight-rule table. [Five rules](../research/bobbin/hinge/README.md) give delayed decisions and restricted fixed alarms. | Detect a marked one directly, including arbitrarily late marks. Exclude false positives on every nonhalting input. |
 | [2. Simulation](https://rule30.computer/#proof?route=simulation) | [Two full rows](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957), [any chosen finite depth](../research/forward_loom/carousel/README.md) and [a recurring four-cell ring](../research/double_relay/reel_four/README.md) | Feed a growing region of generated neighbors into successive updates for unbounded time and transfer Cook’s halt event to a physical signal. |
 | [3. Two-counter machines](https://rule30.computer/#proof?route=counters) | [A positive transfer](../research/penta_toll_swift/ripple/README.md) reaches a measured halt. [The two-counter route](../research/two/counter/README.md) covers [every finite table](../research/two_ray/overview/README.md) with an external clock and a physical zero gate. [One base-six scan](../research/two_six/overview/README.md) per instruction suffices in the symbolic model. [Eight physical ticks](../research/two_six/cell/README.md) give the selected label, both updated registers and a sampled halt bit on one row. [Halving](../research/two/halve/README.md) and [live zero feedback](../research/two_feedback/full/README.md) have stationary detectors for specific programs. | Let the cells select the next valid register update for arbitrary programs and keep a stationary halt detector silent between instructions. |
 | [4. Recurrent memory and control](https://rule30.computer/#proof?route=memory) | A [signed result](../research/quad/fetch/README.md) selects and changes one record. A [feedback loop](../research/quad/shuttle/README.md) reuses its answer. | Repeat the entire read, compute and write cycle over growing storage while preserving every other record. |

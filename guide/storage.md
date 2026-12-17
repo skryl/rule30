@@ -1,6 +1,6 @@
-# V. Growing storage
+# Growing storage
 
-[Reading guide](../README.md#reading-guide) · [Paper, p. 75](https://rule30.computer/rule30-computer.pdf#page=75) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Book, p. 91](https://rule30.computer/rule30-computer.pdf#page=91) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Can a record be released and reused?
 
@@ -241,7 +241,7 @@ detector can ignore all earlier writes and report just a final one.
 [Try all four commands](https://rule30.computer/#circuits?demo=growth&mode=write&t=8855)
 or [build one gate](https://rule30.computer/#circuits?demo=growth&mode=writegate&t=6221).
 
-**Universality remains open.** This compiler handles two dependent
+**Limits of this compiler.** This compiler handles two dependent
 gates. Keeping the controller running is possible, but its data word
 changes. We have no general rule for passing the resulting word to
 the next computation while preserving access to growing memory.
@@ -281,7 +281,7 @@ value to site 29 at tick 3,037. A [368-tick selector](../research/quad/funnel/RE
 uses its last answer to choose the next source. Its older records
 remain externally decodable.
 
-**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=102).**
+**[A stored decision selects a transfer](https://rule30.computer/rule30-computer.pdf#page=116).**
 A [2,270-tick loop](../research/quad/shuttle/README.md) stores a bit, resets every cell
 to its left, reloads the bit and uses it to control a NOR. The answer
 becomes the next stored bit. These steps repeat indefinitely. On the
@@ -292,7 +292,7 @@ operands as logical records chosen by the computation.
 The input `0010` selects B. Flip the record in a diagnostic copy to
 see A take its place.
 
-**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=103).**
+**[A reader reaches past the visible registers](https://rule30.computer/rule30-computer.pdf#page=117).**
 After one write and after three writes, the first 156 cells agree.
 The [same reader](../research/watch/ray/README.md) can tell the two histories apart.
 One run first reports at tick 60,083. The other stays silent forever.

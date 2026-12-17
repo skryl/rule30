@@ -1,6 +1,6 @@
 // A finite suffix of the genuine Rule 30 row at a scheduled width.
 // Two eight-rule tables with 16 header bits. On both, tau_6 = -44.
-// tests/site_snapshot.mjs recalculates this from the raw header.
+// tests/site/site_snapshot.mjs recalculates this from the raw header.
 const presets=[
   {label:"Append 0, then empty",table:"01010101",history:"10",input:1},
   {label:"Delete 0 immediately",table:"01010101",history:"0",input:0},
@@ -95,7 +95,7 @@ export function markup(){
     </div>
     <details><summary>How can this show a row that wide?</summary>
       <p id="cr-width"></p><p id="cr-method"></p>
-      <p>These examples illustrate the work done by the reader. The browser computes the physical cells from the initial header. It uses the proved period of the displayed part of the row to skip whole cycles. The queue trace is a separate reference. A single failed test never proves that a program runs forever.</p>
+      <p>For a given table the initial queue selects a starting phase of a common Rule 30 evolution. A distant 1 sets the width. The calculation that checks the proposed queue history takes place outside Rule 30. The browser computes the physical cells from the initial header. It uses the proved period of the displayed part of the row to skip whole cycles. The queue trace is a separate reference. A single failed test never proves that a program runs forever.</p>
       <div class="bb-links"><a class="source" href="#proof?route=tags">Why it works →</a>
       <a class="source" href="https://github.com/skryl/rule30/blob/849dfdbb7bb7736463ba246d81a07ccc539c511d/Rule30/TrackPairReadSnapshotTheorem.lean#L43">Lean proof of the interval →</a></div>
     </details>

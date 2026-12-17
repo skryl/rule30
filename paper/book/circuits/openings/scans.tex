@@ -1,0 +1,15 @@
+\lead{Draw a box around two cells moving to the right at one site per tick. What operations can the outside world perform on that tiny register?}
+
+Call the right cell $x_0$ and its neighbor $x_1$. Let $a,b$ be the next two cells to the right, in that order. One tick gives
+\[
+    x'_0=x_0\oplus(a\lor b),\qquad
+    x'_1=x_1\oplus(x_0\lor a).
+\]
+The cell on the right either flips or stays put, independently of $x_1$. The next one can also use the old $x_0$. The direction of information flow limits every sequence of such updates.
+
+\sectiontitle{Count the possible transformations}
+Give yourself complete freedom to choose $a,b$ at each step, independently of the input. There are two possible actions on $x_0$. For $x_1$ the decision to flip can be any Boolean function of one bit, giving four possibilities. This bounds the total by $2\cdot4=8$. The \readat{classify}{classification} shows all eight occur.
+
+Can one fixed exterior supply every action at different times? This is a separate question about the length of the cycle available in the exterior. Even a short register may need considerable space to its right.
+
+\aside{\textbf{Reading route.} Begin with the scans below for examples in which a signal encounters bits one after another. Turn to \readat{coverage}{coverage} for the cost of supplying instructions, or to \readat{sweepread}{a stored stopping condition} for a scan whose length depends on what it finds.}
