@@ -11,6 +11,8 @@
 
 Every report has an exact witness by [Reader.atTick](Rule30/TrackFlagWalkReader.lean). On a nonterminating input the detector is silent from tick zero onward. No row edits, input-specific schedules or externally supplied command events are used. The initial patch and both blank tails are the original [Queue](COMPASS_QUEUE.md) encoding of the full interpreter instance.
 
+The [two-cell variant](TRACK_FLAG_DUO.md) reduces the input to a neighboring pair and the state bound to 193. It uses the same calendar and reports one tick later.
+
 ## What the clock and detector do
 
 | Component | Inputs | Result |
