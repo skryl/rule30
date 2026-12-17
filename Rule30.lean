@@ -3182,3 +3182,9 @@ import Rule30.PentaTollSwiftWakeThirdWindow
 
 -- Composing counterfactual writes at three distant positions
 import Rule30.LampCourierResult
+
+-- Remote register writes repeatedly affect every stationary pair
+import Rule30.RecurrentStation
+import Rule30.RecurrentStationBits
+import Rule30.RecurrentStationControl
+import Rule30.RecurrentStationPair

@@ -123922,3 +123922,26 @@ audit_batch {
 #print axioms Rule30.Quick.LampCourier.thirdJoin
 #print axioms Rule30.Quick.LampCourier.finish
 }
+
+-- Remote register writes repeatedly affect every stationary pair
+audit_batch {
+#print axioms Rule30.Recurrent.Station.Same.past
+#print axioms Rule30.Recurrent.Station.border
+#print axioms Rule30.Recurrent.Station.compare
+#print axioms Rule30.Recurrent.Station.visible
+#print axioms Rule30.Recurrent.Station.Fixed.periodic
+#print axioms Rule30.Recurrent.Station.low
+#print axioms Rule30.Recurrent.Station.high
+#print axioms Rule30.Recurrent.Station.both
+#print axioms Rule30.Recurrent.Station.ones
+#print axioms Rule30.Recurrent.Station.difference
+#print axioms Rule30.Recurrent.Station.repeated
+#print axioms Rule30.Recurrent.Station.data
+#print axioms Rule30.Recurrent.Station.modeChange
+#print axioms Rule30.Recurrent.Station.literalMode
+#print axioms Rule30.Recurrent.Station.literalData
+#print axioms Rule30.Recurrent.Station.Cycle.repeat
+#print axioms Rule30.Recurrent.Station.Cycle.lock
+#print axioms Rule30.Recurrent.Station.apart
+#print axioms Rule30.Recurrent.Station.unique
+}
