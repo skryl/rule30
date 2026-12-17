@@ -3003,3 +3003,6 @@ import Rule30.PentaTollSwiftWakeScanInput
 import Rule30.PentaTollSwiftWakeScanPath
 import Rule30.PentaTollSwiftWakeScanProbe
 import Rule30.PentaTollSwiftWakeScanTime
+
+-- Three streamed generations and a restricted fixed detector
+import Rule30.TrackRibbonResult
