@@ -2868,3 +2868,6 @@ import Rule30.BobbinLogicDialArithmetic
 
 -- Unbounded recurring words beside a controlled three-bit register
 import Rule30.GridDelayGrowing
+
+-- Parallel copies of all initial thinning sweeps in the eight-rule cyclic tag system
+import Rule30.TrackBrakeCarrier

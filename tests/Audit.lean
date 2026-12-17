@@ -120423,3 +120423,75 @@ audit_batch {
 #print axioms Rule30.Grid.DelayWord.Reservoir.table
 #print axioms Rule30.Grid.DelayWord.Reservoir.redundancy
 }
+
+-- Parallel copies of all initial thinning sweeps in the eight-rule cyclic tag system
+audit_batch {
+#print axioms Rule30.TrackBrake.layer
+#print axioms Rule30.TrackBrake.positive
+#print axioms Rule30.TrackBrake.finite
+#print axioms Rule30.TrackBrake.slot
+#print axioms Rule30.TrackBrake.initial
+#print axioms Rule30.TrackBrake.layout
+#print axioms Rule30.TrackBrake.carrying
+#print axioms Rule30.TrackBrake.padded
+#print axioms Rule30.TrackBrake.shared
+#print axioms Rule30.TrackBrake.reuse
+#print axioms Rule30.TrackBrake.transfer
+#print axioms Rule30.TrackBrake.Zone.observe
+#print axioms Rule30.TrackBrake.Zone.before
+#print axioms Rule30.TrackBrake.notched
+#print axioms Rule30.TrackBrake.cut_words
+#print axioms Rule30.TrackBrake.cut_read
+#print axioms Rule30.TrackBrake.Zone.intervention
+#print axioms Rule30.TrackBrake.launch
+#print axioms Rule30.TrackBrake.live
+#print axioms Rule30.TrackBrake.kill
+#print axioms Rule30.TrackBrake.silent
+#print axioms Rule30.TrackBrake.parity
+#print axioms Rule30.TrackBrake.running
+#print axioms Rule30.TrackBrake.lit
+#print axioms Rule30.TrackBrake.dark
+#print axioms Rule30.TrackBrake.running_read
+#print axioms Rule30.TrackBrake.peel
+#print axioms Rule30.TrackBrake.direct
+#print axioms Rule30.TrackBrake.collect
+#print axioms Rule30.TrackBrake.pieces
+#print axioms Rule30.TrackBrake.entry
+#print axioms Rule30.TrackBrake.even
+#print axioms Rule30.TrackBrake.odd
+#print axioms Rule30.TrackBrake.back_view
+#print axioms Rule30.TrackBrake.shape
+#print axioms Rule30.TrackBrake.collision
+#print axioms Rule30.TrackBrake.cleared
+#print axioms Rule30.TrackBrake.exact_lane
+#print axioms Rule30.TrackBrake.undo_blank
+#print axioms Rule30.TrackBrake.prior_blank
+#print axioms Rule30.TrackBrake.southwest
+#print axioms Rule30.TrackBrake.prior_exact
+#print axioms Rule30.TrackBrake.signal
+#print axioms Rule30.TrackBrake.simple
+#print axioms Rule30.TrackBrake.untouched
+#print axioms Rule30.TrackBrake.tick
+#print axioms Rule30.TrackBrake.start
+#print axioms Rule30.TrackBrake.again
+#print axioms Rule30.TrackBrake.cone
+#print axioms Rule30.TrackBrake.shifted
+#print axioms Rule30.TrackBrake.Holds.next
+#print axioms Rule30.TrackBrake.Holds.after
+#print axioms Rule30.TrackBrake.Holds.read
+#print axioms Rule30.TrackBrake.thin_at
+#print axioms Rule30.TrackBrake.next
+#print axioms Rule30.TrackBrake.down
+#print axioms Rule30.TrackBrake.canonical
+#print axioms Rule30.TrackBrake.reaches
+#print axioms Rule30.TrackBrake.stage
+#print axioms Rule30.TrackBrake.generations
+#print axioms Rule30.TrackBrake.commands
+#print axioms Rule30.TrackBrake.base
+#print axioms Rule30.TrackBrake.installed
+#print axioms Rule30.TrackBrake.data
+}
+audit_batch {
+#print axioms Rule30.TrackBrake.intervention
+#print axioms Rule30.TrackBrake.both
+}
