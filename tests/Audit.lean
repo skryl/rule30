@@ -124186,3 +124186,58 @@ audit_batch {
 #print axioms Rule30.Quick.LampCross.copySuffix
 #print axioms Rule30.Quick.LampCross.previous
 }
+
+-- An earlier difference changes actual writes at every higher counter digit
+audit_batch {
+#print axioms Rule30.CounterSpread.same
+#print axioms Rule30.CounterSpread.Quiet.short
+#print axioms Rule30.CounterSpread.Flat.short
+#print axioms Rule30.CounterSpread.Quiet.stays
+#print axioms Rule30.CounterSpread.Quiet.half
+#print axioms Rule30.CounterSpread.three
+#print axioms Rule30.CounterSpread.rising
+#print axioms Rule30.CounterSpread.circle
+#print axioms Rule30.CounterSpread.alternate
+#print axioms Rule30.CounterSpread.controls_equal
+#print axioms Rule30.CounterSpread.synchronized
+#print axioms Rule30.CounterSpread.Fresh.gate
+#print axioms Rule30.CounterSpread.Write.switch
+#print axioms Rule30.CounterSpread.actual
+#print axioms Rule30.CounterSpread.inputs
+#print axioms Rule30.CounterSpread.altered
+#print axioms Rule30.CounterSpread.generated
+#print axioms Rule30.CounterSpread.backward
+#print axioms Rule30.CounterSpread.balance
+#print axioms Rule30.CounterSpread.flatPair
+#print axioms Rule30.CounterSpread.earlier
+#print axioms Rule30.CounterSpread.identity
+#print axioms Rule30.CounterSpread.change_iff
+#print axioms Rule30.CounterSpread.literal
+#print axioms Rule30.CounterSpread.rootTwo
+#print axioms Rule30.CounterSpread.distinct
+#print axioms Rule30.CounterSpread.second
+#print axioms Rule30.CounterSpread.beginning
+#print axioms Rule30.CounterSpread.opposite
+#print axioms Rule30.CounterSpread.every
+#print axioms Rule30.CounterSpread.Load.initial
+#print axioms Rule30.CounterSpread.Load.input
+#print axioms Rule30.CounterSpread.Load.west
+#print axioms Rule30.CounterSpread.Load.east
+#print axioms Rule30.CounterSpread.Load.returns
+#print axioms Rule30.CounterSpread.Load.storedWord
+#print axioms Rule30.CounterSpread.Load.outside
+#print axioms Rule30.CounterSpread.spreads
+#print axioms Rule30.CounterSpread.distant
+#print axioms Rule30.CounterSpread.edited
+#print axioms Rule30.CounterSpread.later
+#print axioms Rule30.CounterSpread.clearance
+#print axioms Rule30.CounterSpread.controls
+#print axioms Rule30.CounterSpread.Load.disagrees
+#print axioms Rule30.CounterSpread.Load.station
+#print axioms Rule30.CounterSpread.Load.farther
+#print axioms Rule30.CounterSpread.Load.right
+#print axioms Rule30.CounterSpread.Load.aligned
+#print axioms Rule30.CounterSpread.Load.time
+#print axioms Rule30.CounterSpread.Load.propagation
+#print axioms Rule30.CounterSpread.Load.unbounded
+}

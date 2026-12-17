@@ -3212,3 +3212,15 @@ import Rule30.PentaTollSwiftWakePulseTable
 
 -- Repeated two-write tests with a growing record of earlier decisions
 import Rule30.LampCrossSnapshot
+
+-- An earlier difference changes actual writes at every higher counter digit
+import Rule30.CounterSpread
+import Rule30.CounterSpreadCompare
+import Rule30.CounterSpreadDigit
+import Rule30.CounterSpreadGate
+import Rule30.CounterSpreadIdentity
+import Rule30.CounterSpreadLiteral
+import Rule30.CounterSpreadLoad
+import Rule30.CounterSpreadResult
+import Rule30.CounterSpreadStation
+import Rule30.CounterSpreadWord
