@@ -3262,3 +3262,6 @@ import Rule30.CounterBranchSite
 import Rule30.CounterBranchTransfer
 import Rule30.CounterBranchWitness
 import Rule30.CounterBranchWrite
+
+-- A fixed six-site test certifies a physical XOR and a later return
+import Rule30.LampRailResult

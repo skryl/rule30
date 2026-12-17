@@ -124611,3 +124611,46 @@ audit_batch {
 #print axioms Rule30.CounterBranch.Slot.ready
 #print axioms Rule30.CounterBranch.Routing.forever
 }
+
+-- A fixed six-site test certifies a physical XOR and a later return
+audit_batch {
+#print axioms Rule30.Quick.LampRail.written
+#print axioms Rule30.Quick.LampRail.samePut
+#print axioms Rule30.Quick.LampRail.samePermit
+#print axioms Rule30.Quick.LampRail.same
+#print axioms Rule30.Quick.LampRail.outputTable
+#print axioms Rule30.Quick.LampRail.meeting
+#print axioms Rule30.Quick.LampRail.Meeting.fires
+#print axioms Rule30.Quick.LampRail.decision
+#print axioms Rule30.Quick.LampRail.Decision.values
+#print axioms Rule30.Quick.LampRail.Decision.mediate
+#print axioms Rule30.Quick.LampRail.Gate.output
+#print axioms Rule30.Quick.LampRail.Decision.changed
+#print axioms Rule30.Quick.LampRail.localOpening
+#print axioms Rule30.Quick.LampRail.independent
+#print axioms Rule30.Quick.LampRail.joins
+#print axioms Rule30.Quick.LampRail.realInputs
+#print axioms Rule30.Quick.LampRail.actual
+#print axioms Rule30.Quick.LampRail.setting
+#print axioms Rule30.Quick.LampRail.path
+#print axioms Rule30.Quick.LampRail.rejoin
+#print axioms Rule30.Quick.LampRail.tested
+#print axioms Rule30.Quick.LampRail.allHits
+#print axioms Rule30.Quick.LampRail.window
+#print axioms Rule30.Quick.LampRail.pairs
+#print axioms Rule30.Quick.LampRail.Pair.different
+#print axioms Rule30.Quick.LampRail.Pair.timing
+#print axioms Rule30.Quick.LampRail.valid
+#print axioms Rule30.Quick.LampRail.scheduled
+#print axioms Rule30.Quick.LampRail.unique
+#print axioms Rule30.Quick.LampRail.open_iff
+#print axioms Rule30.Quick.LampRail.recognized
+#print axioms Rule30.Quick.LampRail.Gate.literal
+#print axioms Rule30.Quick.LampRail.Meeting.literal
+#print axioms Rule30.Quick.LampRail.Decision.literal
+#print axioms Rule30.Quick.LampRail.Pair.opposite
+#print axioms Rule30.Quick.LampRail.provenance
+#print axioms Rule30.Quick.LampRail.listening
+#print axioms Rule30.Quick.LampRail.consecutive
+#print axioms Rule30.Quick.LampRail.table
+}
