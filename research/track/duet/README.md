@@ -1,6 +1,6 @@
 # A moving head and stationary B75 alarm on one assisted film
 
-[Lean endpoint](../../../Rule30/TrackDuetResult.lean) · [Runner](track_duet.py) · [Tests](../../../tests/test_track_duet.py)
+[Lean endpoint](../../../Rule30/TrackDuetResult.lean) · [Runner](track_duet.py) · [Tests](../../../tests/python/track/test_track_duet.py)
 
 Duet connects a raw eight-phase latch to the stationary B75 meter. The
 same binary rows furnish each moving head measurement and every stationary

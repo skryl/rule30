@@ -59,5 +59,5 @@ three symbols, and all these runs are nonhalting.
   queue transfer and the generated write at every live programmed rank.
 
 Run `python -m research double_relay_bobbin_track_heddle_trio_drive 1110`.
-[Tests](../../../tests/test_double_relay_bobbin_track_heddle_trio_drive.py)
+[Tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_heddle_trio_drive.py)
 compare every tick of two laps per table to independent FIFO updates.

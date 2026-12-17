@@ -39,5 +39,5 @@ boundary where it is needed.
 strict growth of probe dates on a fixed input. The argument assumes
 genuine commands. Unscheduled ticks still produce aliases, and no local
 authentication circuit follows from knowing a date is unique.
-[Finite tests](../../../tests/test_queue_veto_fuse_stamp.py) also demonstrate
+[Finite tests](../../../tests/python/queue_veto/test_queue_veto_fuse_stamp.py) also demonstrate
 equal dates before the input has been consumed.

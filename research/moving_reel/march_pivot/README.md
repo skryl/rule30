@@ -104,7 +104,7 @@ python3 -m unittest discover -s tests -p 'test_moving_reel_march_pivot.py'
 
 The [replay](moving_reel_march_pivot.py) checks actual command
 words and western traces, three-site observations, scan paths and
-returned pairs. The [tests](../../../tests/test_moving_reel_march_pivot.py)
+returned pairs. The [tests](../../../tests/python/moving_reel/test_moving_reel_march_pivot.py)
 cover all eight inputs, each diagnostic branch, mixed schedules
 and both periodic traces. `--veto` selects the diagnostic flip by
 zero-based round index. `--turns` uses a sufficient prefix of the

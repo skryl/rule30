@@ -53,5 +53,5 @@ its **only** panel, or use a receiver that accepts a weaker local
 condition. Neither option follows from uniqueness.
 
 Run `lake build Rule30.CopperUnique` for the infinite result and
-`python3 -m unittest tests.test_copper_unique` for finite checks
+`python3 -m unittest tests.python.copper.test_copper_unique` for finite checks
 of the intermediate words.

@@ -121,7 +121,7 @@ Import [CompassRecord](../../../Rule30/CompassRecord.lean) in the namespace
   `Archive.unbounded`, `Archive.unedited` and `Archive.permanent`.
 * [Python](compass_scanner.py) follows the physical trajectory, checks
   every detector tick and verifies the word after each pass. The
-  [tests](../../../tests/test_compass_scanner.py) check the single-site change
+  [tests](../../../tests/python/compass/test_compass_scanner.py) check the single-site change
   and growing addresses. [JavaScript](../../../docs/compass_scanner.mjs)
   prepares a window of the same fixed tape using
   `compassScannerSeed(value, rounds)`. The crop covers every required

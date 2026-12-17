@@ -195,7 +195,7 @@ starts on this variant.
 ## Verification
 
     lake build Rule30.PentaTollEastStrikeGridFifoCadenceDropDecode
-    python -m unittest tests.test_penta_toll_east_strike_grid_drop
+    python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_drop
     python -m research penta_toll_east_strike_grid_drop
     python -m research penta_toll_east_strike_grid_drop --verify-stock
 

@@ -72,7 +72,7 @@ lake build Rule30.HiddenTileHollyBridgeFixedPulse
 The [replay](hidden_tile_holly_fixed.py) uses a finite light
 cone by default. The full option computes the whole patch
 and checks one extra period of its background. The
-[tests](../../../tests/test_hidden_tile_holly_fixed.py) include the two
+[tests](../../../tests/python/hidden_tile/test_hidden_tile_holly_fixed.py) include the two
 literal input sites and the last two cycles of clock recovery.
 The source family still holds only two independent pending
 write decisions.

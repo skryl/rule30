@@ -101,7 +101,7 @@ none of that information.
 
 ```sh
 lake build Rule30.QueueVetoRidgeResult
-PYTHONPATH=. python3 tests/test_queue_veto_ridge.py
+PYTHONPATH=. python3 tests/python/queue_veto/test_queue_veto_ridge.py
 python3 -m research queue_veto_ridge 101
 ```
 

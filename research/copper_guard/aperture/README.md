@@ -60,7 +60,7 @@ the first overlapping pair of zeros at stationary site 2 ends at tick
 
 [Python replay](copper_guard_aperture.py) uses exact sets without modular
 hashes for the upper bound and replays the witness using the native runner.
-[Tests](../../../tests/test_copper_guard_aperture.py) compare the Python and native
+[Tests](../../../tests/python/copper_guard/test_copper_guard_aperture.py) compare the Python and native
 traces and change the remote location and eastern background.
 
 ```bash

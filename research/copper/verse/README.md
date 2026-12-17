@@ -81,7 +81,7 @@ lake build Rule30.CopperVerseResult
 python3 -m unittest discover -s tests -p test_copper_verse.py -v
 ```
 
-[Independent checks](../../../tests/test_copper_verse.py) read the genuine packed
+[Independent checks](../../../tests/python/copper/test_copper_verse.py) read the genuine packed
 compiler output by random access. They replay literal phase-five commands
 on small Latch words, test bisection on short Rule 30 traces and evolve a
 short receiver from contact. The full compiled spacetime diagrams are

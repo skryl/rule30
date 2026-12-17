@@ -99,11 +99,11 @@ record below these rays and reads the age from period doublings.
 ```sh
 lake build Rule30.DoublePortWindow Rule30.DoublePortWideCommand
 python3 -m unittest discover -s tests -p test_double_port.py
-g++ -O3 -march=native -std=c++17 tests/double_port_search.cpp -o /tmp/double-port
+g++ -O3 -march=native -std=c++17 tests/native/double_port_search.cpp -o /tmp/double-port
 /tmp/double-port --search
 ```
 
-The [native replay](../../../tests/double_port_search.cpp) checks 4,194,304
+The [native replay](../../../tests/native/double_port_search.cpp) checks 4,194,304
 commands. The optional search fixes A zero and B even at launch.
 Ray 0 cannot affect higher rays. Of the 2²⁶ possible higher words,
 157 follow the required B parity schedule and return in 32 commands.

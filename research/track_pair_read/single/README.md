@@ -103,7 +103,7 @@ Run the tests and the compressed examples with
 
 ```sh
 make orbit_fast
-python -m unittest -v tests.test_track_pair_read_single
+python -m unittest -v tests.python.track_pair_read.test_track_pair_read_single
 python -m research track_pair_read_single
 ```
 

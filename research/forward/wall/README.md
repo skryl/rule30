@@ -169,7 +169,7 @@ python3 -m research forward_wall --sweeps 8 --native
 python3 -m research forward_wall 001011 110011 --sweeps 4 --native
 python3 -m research forward_wall --remote 16 --native
 python3 -m unittest discover -s tests -p test_forward_wall.py
-g++ -O3 -std=c++17 tests/forward_wall_replay.cpp -o /tmp/wall
+g++ -O3 -std=c++17 tests/native/forward_wall_replay.cpp -o /tmp/wall
 /tmp/wall --direct
 ```
 

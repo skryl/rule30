@@ -87,6 +87,6 @@ python3 -m unittest discover -s tests -p test_motor_landing.py
 
 The [replay](motor_landing.py) checks both reference rays, the
 write, the restored plate and head, the physical decision and the
-station trace. The [tests](../../../tests/test_motor_landing.py) include
+station trace. The [tests](../../../tests/python/motor/test_motor_landing.py) include
 independent Python replay through the decision and native replay
 through the return.

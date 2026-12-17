@@ -145,7 +145,7 @@ algorithm as for the known starting tick.
 ## Small checks
 
     python -m research penta_toll_east_strike_grid_path 37
-    python -m unittest tests.test_penta_toll_east_strike_grid_path
+    python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_path
 
 The demo samples exact Rule 30 cones for an isolated finite header.
 Register 37 yields 1110101110110 and decodes to 37. The tests also

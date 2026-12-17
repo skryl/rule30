@@ -99,5 +99,5 @@ with a stationary physical alarm.
 lake build Rule30.WatchHeadCanalFrontierBounds
 python -m research watch_head_canal_reverse
 python -m research watch_head_canal_reverse --lean | diff - Rule30/WatchHeadCanalFrontierSync.lean
-python -m unittest tests.test_watch_head_canal_reverse
+python -m unittest tests.python.watch_head_canal.test_watch_head_canal_reverse
 ~~~

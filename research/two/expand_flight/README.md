@@ -56,7 +56,7 @@ on the listed examples, and find none.
 
 ```sh
 lake build Rule30.TwoExpandTail
-python -m unittest tests.test_two_expand_flight
+python -m unittest tests.python.two.test_two_expand_flight
 python -m research two_expand_flight slow 1
 python -m research two_expand_flight fast 2
 python -m research two_expand_flight middle 3 --noise 30

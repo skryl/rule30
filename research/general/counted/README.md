@@ -100,7 +100,7 @@ zero. Nobody inserts a register or corrects the orbit during the run.
   register takes the other branch of the table. Whether that changes
   the eventual verdict depends on the program.
 - [Independent replay](counted.py) checks the cells of the actual orbit
-  against the table. [Tests](../../../tests/test_counted.py) exercise all 16
+  against the table. [Tests](../../../tests/python/general/test_counted.py) exercise all 16
   gates, all 27 state maps, both routes and single-cell comparisons.
 
 Distance here is stored in physical blocks that the computation consumes.

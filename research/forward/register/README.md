@@ -161,6 +161,6 @@ input words for four successive addressed writes.
 make orbit_fast
 python3 -m research forward_register --native
 python3 -m unittest discover -s tests -p 'test_forward_register.py'
-g++ -std=c++17 -O3 -march=native tests/forward_register_replay.cpp -o /tmp/register
+g++ -std=c++17 -O3 -march=native tests/native/forward_register_replay.cpp -o /tmp/register
 /tmp/register
 ```

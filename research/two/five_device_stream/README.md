@@ -4,7 +4,7 @@ Build periodic command streams and compute finite prefixes of the corresponding 
 
 Import this library as `research.two.five_device_stream.two_five_device_stream`.
 
-[Source](two_five_device_stream.py) · [Tests](../../../tests/test_two_five_device_stream.py) · [Build guide](../../../guide/build.md)
+[Source](two_five_device_stream.py) · [Tests](../../../tests/python/two/test_two_five_device_stream.py) · [Build guide](../../../guide/build.md)
 
 From the repository root, run
 

@@ -183,7 +183,7 @@ in the simulation relation.
 ```sh
 lake build Rule30.TwoAffinePeriod Rule30.TwoAffineMax
 make preload_fast
-python3 -m unittest tests.test_two_affine tests.test_two_affine_find
+python3 -m unittest tests.python.two.test_two_affine tests.python.two.test_two_affine_find
 python3 -m research two_affine 0 1 --replay
 ```
 

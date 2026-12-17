@@ -168,7 +168,7 @@ make watch-replay
 python3 -m unittest discover -s tests -p 'test_watch_deadline.py'
 ```
 
-The [C++ replay](../../../tests/watch_certificate.cpp) reads the compressed
+The [C++ replay](../../../tests/native/watch_certificate.cpp) reads the compressed
 trees from the Lean sources. It applies a literal eight-entry truth
 table, considers every incoming four-bit extension for even words
 and splits prefixes when necessary. The [Python example](watch_deadline.py)

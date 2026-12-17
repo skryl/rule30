@@ -140,6 +140,6 @@ The namespace is `Rule30.HeadScale`.
 The [replay](watch_head_scale.py) uses a bytewise inverse compiler
 and the ordinary Rule 30 runner. It checks each command boundary
 through the detector window and samples the three sites every tick
-from launch. The [tests](../../../tests/test_watch_head_scale.py) include
+from launch. The [tests](../../../tests/python/watch_head/test_watch_head_scale.py) include
 both orderings, all changes of the two output bits on a tie, and
 independent Python replay. The infinite returns use induction.

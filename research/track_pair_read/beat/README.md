@@ -83,7 +83,7 @@ so the sharper factor often improves on \(t\) substantially.
 
 ## Reproduce a short physical window
 
-Run `python -m unittest tests.test_track_pair_read_nine.NineTest.test_heartbeat_windows`.
+Run `python -m unittest tests.python.track_pair_read.test_track_pair_read_nine.NineTest.test_heartbeat_windows`.
 The single appendant `0` gives \(P=64\). The empty label has
 \(b=1040\) and \(D=32\). Its first active triple is 1045, 1046, 1047.
 The three four-bit openings on the empty input are `1110`, `0010`,

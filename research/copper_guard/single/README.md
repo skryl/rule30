@@ -69,7 +69,7 @@ and use no program header. They test the physical response only.
 | 22 | 110100 | 110101 | 110101 | 110111 |
 | 23 | 110110 | 110110 | 110110 | 110111 |
 
-[Tests](../../../tests/test_copper_guard_single.py) also check direct finite
+[Tests](../../../tests/python/copper_guard/test_copper_guard_single.py) also check direct finite
 cones with distances 4 through 19 and every five-bit right context.
 The native runner samples the intervention tick before applying its
 flip, so the replay stops one tick short of flipping the observed

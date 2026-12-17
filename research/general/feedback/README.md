@@ -153,6 +153,6 @@ interventions agree with ordinary Rule 30 on the integer line. The
 `two_orbit`, `three_orbit` and `four_orbit` theorems cover every claimed
 ordinary sample. The `causal_*` theorems and `primary_response` cover the
 crossed tests. The three `*_limit` theorems verify the all-zero failures.
-A [test](../../../tests/test_stationary.py) matches the JSON and Lean constants,
+A [test](../../../tests/python/general/test_stationary.py) matches the JSON and Lean constants,
 including all initial data positions. The proof uses kernel reduction and
 does not rely on the native search or on Python.

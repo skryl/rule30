@@ -2,7 +2,7 @@
 
 [Lean theorem](../../../Rule30/ForwardLoomBobbinIndexFunction.lean) ·
 [Replay](forward_loom_bobbin_index.py) ·
-[Tests](../../../tests/test_forward_loom_bobbin_index.py)
+[Tests](../../../tests/python/forward_loom_bobbin/test_forward_loom_bobbin_index.py)
 
 Give [Bobbin](../fifo/README.md) a truth table with any number
 of input and output bits. For every input of the chosen width, **the
@@ -31,7 +31,7 @@ commands at 1920, 2319 and 2722 all consume zeros. Commands start at zero.
 ```sh
 python3 -m research forward_loom_bobbin_index 11 00,10,10,01 --all
 python3 -m research forward_loom_bobbin_index 0101 00,10,01,11,00 --weight --delay 7
-python3 -m unittest tests.test_forward_loom_bobbin_index
+python3 -m unittest tests.python.forward_loom_bobbin.test_forward_loom_bobbin_index
 ```
 
 The second example uses just five rows for all 16 inputs. It reads the

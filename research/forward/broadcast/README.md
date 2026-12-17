@@ -146,7 +146,7 @@ python3 -m research forward_broadcast --short 0 --native
 python3 -m research forward_broadcast --short 1 --choices ED --native
 python3 -m research forward_broadcast --far 7 --mode 15 --native
 python3 -m unittest discover -s tests -p test_forward_broadcast.py
-g++ -std=c++17 -O3 -march=native tests/forward_broadcast_replay.cpp -o /tmp/broadcast
+g++ -std=c++17 -O3 -march=native tests/native/forward_broadcast_replay.cpp -o /tmp/broadcast
 /tmp/broadcast
 ```
 

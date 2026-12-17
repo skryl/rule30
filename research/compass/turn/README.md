@@ -37,7 +37,7 @@ It has no freely programmable instructions or stationary halt detector.
 make orbit_fast
 python3 -m research compass_turn 0 0 --steps 8 --data 0
 python3 -m research compass_turn --compare 0
-python3 -m unittest tests.test_compass_turn
+python3 -m unittest tests.python.compass.test_compass_turn
 lake build Rule30.CompassTurnEncoding
 ```
 
@@ -164,7 +164,7 @@ The [replay](compass_turn.py) plans windows using the predicted
 states and checks the decisions, whole decoded words, payload and
 physical writes on a single unedited orbit. The right-moving frame
 permits dropping rays strictly below all observations. The
-[tests](../../../tests/test_compass_turn.py) also compare complete small
+[tests](../../../tests/python/compass/test_compass_turn.py) also compare complete small
 installations, gate truth tables and the separate diagnostic.
 The eight-command AVX-512 example reached tick 14,571,648.
 The infinite claims come from Lean.

@@ -144,14 +144,14 @@ python -m research penta_toll_east_strike_grid_order 00011
 python -m research penta_toll_east_strike_grid_order 00110
 make orbit_fast preload_fast
 python -m research penta_toll_east_strike_grid_order 10 --raw 2
-python -m unittest tests.test_penta_toll_east_strike_grid_order -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_order -v
 lake build Rule30.PentaTollEastStrikeGridFifoOrderWarm
 ```
 
 The [replay](penta_toll_east_strike_grid_order.py) checks transmitted
 heads against the literal queue. Raw mode evolves the specified
 number of exact Grid light cones and checks the packet boundaries,
-plate and pin. The [tests](../../../tests/test_penta_toll_east_strike_grid_order.py)
+plate and pin. The [tests](../../../tests/python/penta_toll_east/test_penta_toll_east_strike_grid_order.py)
 include all binary inputs of length at most eight. They separately
 check the optional physical delivery for the first-bit controls.
 

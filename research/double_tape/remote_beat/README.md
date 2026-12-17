@@ -66,7 +66,7 @@ the change the report stays absent.
 make orbit_fast
 python3 -m research double_tape_remote_beat 0 0 --gap 513 --edit --all
 python3 -m research double_tape_remote_beat 0 0 --gap 513
-python3 -m unittest tests.test_orbits tests.test_double_tape_remote_beat
+python3 -m unittest tests.python.general.test_orbits tests.python.double_tape.test_double_tape_remote_beat
 lake build Rule30.DoubleTapeRemoteBeatChange
 ```
 

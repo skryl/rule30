@@ -157,5 +157,5 @@ The [replay](watch_head_refund.py) checks the physical observations and
 complete decoded windows on a single light cone. AVX-512 runs covered
 96 combinations of b, d and h plus 45 edited comparisons. A longer
 run checked 515 handoffs through tick 23,644. The
-[tests](../../../tests/test_watch_head_refund.py) also compare a Python light
+[tests](../../../tests/python/watch_head/test_watch_head_refund.py) also compare a Python light
 cone and the native runner. The infinite statements come from Lean.

@@ -98,6 +98,6 @@ keeps moving the label to the right. The code uses the integer
 
 [The cross-check](../../../tests/crosscheck.py) compares Lean and Python on
 all 24 rows of the scalar machine, seven finite register words and
-the first 17 letters of each of seven signal rows. [The unit tests](../../../tests/test_two_six.py)
+the first 17 letters of each of seven signal rows. [The unit tests](../../../tests/python/two_six/test_two_six.py)
 also cover all 169 two-label programs on eight starts, all 216
 three-digit neighborhoods in all five modes, and 200 growing steps.

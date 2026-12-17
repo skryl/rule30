@@ -99,7 +99,7 @@ python3 -m unittest discover -s tests -p test_compass_bell_reflect.py
 
 The [replay](compass_bell_reflect.py) of 111101 visits signed ranks
 4, 2, 1, first marks at command 194 and first reports at tick 1,321.
-The balanced 1010 remains silent. The [tests](../../../tests/test_compass_bell_reflect.py)
+The balanced 1010 remains silent. The [tests](../../../tests/python/compass_bell/test_compass_bell_reflect.py)
 compare the source interpreter against all 4,368 records of up to
 three blocks and all 2,047 walks through length ten. They also
 compare the scalar Python and automatic Rule 30 runners.

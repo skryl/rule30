@@ -61,7 +61,7 @@ R = a + (M+153)(M+4) + 4p(4^K−1)/3
 ```
 
 These bounds are large. The proof uses recursive expressions for
-the power and geometric sum. [Independent tests](../../../tests/test_track_front_wake.py)
+the power and geometric sum. [Independent tests](../../../tests/python/track/test_track_front_wake.py)
 check the Flare marker, the inverse constraints for all patterns of
 periods one through eight, and native forward replays of inverse words.
 This restriction does not decide whether any Wicket stays quiet forever.

@@ -71,7 +71,7 @@ packet to 1. Both runs measure the entire raw column.
 | 58597 | 4 | 0 | 3 | 1 |
 | 78295 | 1 | 0 | 4 | 1 |
 
-The [tests](../../../tests/test_double_relay_mealy.py) cover all 4096 pairs of
+The [tests](../../../tests/python/double_relay/test_double_relay_mealy.py) cover all 4096 pairs of
 truth table and next-state map, every adjacent pair of valid triples,
 and physical replays including a many-to-one transition. The two edited
 runs are causal checks. The unedited run is an ordinary orbit.

@@ -2,24 +2,32 @@
 
 ## 17 December 2026
 
-**Universality remains open.** The reader checks the history of a universal source.
-The following result concerns the combined procedure. It is a finite-seed
-halting reduction for a fixed test of the newest trimmed row. The width
-supplies a proposed deletion sequence, the test checks the implied writes,
-and the orbit checks the candidate input using a zero interval. The
-[Lean result](../../../Rule30/TrackPairReadSnapshotTheorem.lean#L69) covers all CM2
-programs, including divergent runs and arbitrarily late observation. The
-[trace observer](../../../Rule30/TrackPairReadSnapshotOrbit.lean) has separate costs.
+**Universality remains open.** Begin with the
+[comparison of four constructions](../../../guide/universality.md#where-does-the-computation-happen).
+The earlier ranking assumed that the universal eight-rule compiler
+lacked only a detector. Its physical execution also remains open.
+The entries below describe gaps in the evidence, without assigning work.
 
-1. For the universal eight-rule compilers, seek a local alarm. Study
-   [short words](../../track/snapshot_cook/README.md), [bounded windows](../../../Rule30/TrackSnapshotLimitCM.lean),
-   [recent samples](../../track_flag/slice/README.md), [the auxiliary receiver](../../track_lyric/ripple/README.md),
-   [late ambiguity](../../track_quorum/checkpoint/README.md) and [unknown starts](../../penta_toll_east/strike_grid_drop/README.md).
-2. [Five rules](../../bobbin/hinge/README.md) support a working queue and restricted physical
-   detection. An unrestricted universal compiler is still missing.
-3. [Direct two-counter transfers](../../penta_toll_swift/ripple/README.md) need an invariant
-   covering arbitrarily many live returns.
+- **Eight rules.** In the [original encoding](../../../Rule30/TrackPairReadSnapshotOrbit.lean)
+  the input selects a starting point on one orbit. A [padded seed](../../../Rule30/TrackPairReadSnapshotWidth.lean)
+  supplies a width from which an external observer constructs and checks a
+  proposed history. The [Lean result](../../../Rule30/TrackPairReadSnapshotTheorem.lean#L69)
+  proves eventual acceptance by the combined procedure. The [Rule 60 control](../../general/rule60_control/README.md)
+  explains why this observation model cannot establish autonomous computation.
+- **Five rules.** [Delayed choice](../../bobbin/hinge/README.md) gives a
+  fixed detector on a prepared family. [Generated writes](../../forward_loom_bobbin/dispatch/README.md)
+  show one live bit changing the outcome of later gates. A general source
+  compiler and unbounded physical storage remain open.
+- **Two counters.** [Direct transfer](../../penta_toll_swift/ripple/README.md)
+  gives a reliable one-bit return. The longer digit queue fails on tested
+  runs. No general physical halt theorem follows from the finite examples.
+- **Fourteen phases.** The [fixed detector](../../general/sparse_tag_frames/README.md)
+  works on all inputs of a decidable table. Its comparisons are prepared in advance.
 
+For the earlier detector studies, see [short words](../../track/snapshot_cook/README.md),
+[bounded windows](../../../Rule30/TrackSnapshotLimitCM.lean), [recent samples](../../track_flag/slice/README.md),
+[auxiliary storage](../../track_lyric/ripple/README.md), [late ambiguity](../../track_quorum/checkpoint/README.md)
+and [unknown starts](../../penta_toll_east/strike_grid_drop/README.md).
 ## Historical checkpoint from 16 December 2026
 
 See [GitHub issue #9](https://github.com/skryl/rule30/issues/9)
@@ -253,7 +261,7 @@ period-11 port, [Perch](../../quick_stop/free_perch/README.md) certifies
 permanent silence once a local pattern appears. Check for that
 trap when searching for longer waits.
 
-The [oscillator chapters](https://rule30.computer/rule30-computer.pdf#page=167)
+The [oscillator chapters](https://rule30.computer/rule30-computer.pdf#page=241)
 separate exhaustion, a marked 1, and a change caused by a particular
 physical read. The leading open test is a generated mark after
 arbitrarily many genuine misses, without a prepared command horizon.
@@ -396,7 +404,7 @@ Read [the plan](../proof_plan/README.md), [the overview](../../../guide/universa
 [Cook's criterion and the recurrence obstruction](../../general/cook/README.md), and the
 [Queue construction](../../compass_queue/overview/README.md). The
 [public proof index](https://rule30.computer/#proof) and
-[whitepaper](https://rule30.computer/rule30-computer.pdf) are
+[book](https://rule30.computer/rule30-computer.pdf) are
 periodic snapshots. Use the linked source files below for newer work.
 
 ### 1. Queue and the recurring stationary receiver
@@ -521,5 +529,5 @@ The site lists 211 circuits and its grouped index links 311 selected
 results at `1398808`. The paper is version 4.0. Include the newer
 verified results at the next publication update. Use
 [the publishing guide](../../../paper/README.md), `make site-offline`,
-`make site-browser`, `node tests/offline.cjs`, `make whitepaper` and
+`make site-browser`, `node tests/site/offline.cjs`, `make book` and
 `python3 paper/check_pdf.py` when those artifacts change.

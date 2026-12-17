@@ -44,7 +44,7 @@ tick 29860, ending on 29866.
 The [runner](cyclic_scan.py) samples every tick in the fixed window
 from −13 through 11. Additional diagnostic windows depend on length.
 The separate source calculation runs after the orbit is observed.
-The [tests](../../../tests/test_cyclic_scan.py) include a cell-by-cell replay
+The [tests](../../../tests/python/cyclic/test_cyclic_scan.py) include a cell-by-cell replay
 of the empty input and all four record variants, plus full cones for
 all inputs through four bits with the fast helpers installed. Permanent
 exclusion on negative inputs is a Lean theorem.

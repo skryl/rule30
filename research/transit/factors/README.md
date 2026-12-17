@@ -51,4 +51,4 @@ The [physical lower bound](../../../Rule30/TransitPinPhysical.lean) holds even w
     python3 -m research transit_factors
     python3 -m unittest discover -s tests -p test_transit_factors.py
 
-[The tests](../../../tests/test_transit_factors.py) generate all 4,096 flat four-cell actions independently using the original action enumeration. For every split into a nonempty controller and register, every controller transition table and every starting state, they compare the possible return tables from direct iteration with the profile test. They also check that the compiler preserves all transitions.
+[The tests](../../../tests/python/transit/test_transit_factors.py) generate all 4,096 flat four-cell actions independently using the original action enumeration. For every split into a nonempty controller and register, every controller transition table and every starting state, they compare the possible return tables from direct iteration with the profile test. They also check that the compiler preserves all transitions.

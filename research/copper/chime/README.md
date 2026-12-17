@@ -1,6 +1,6 @@
 # One fixed clock phase for every authentic 0110 contact
 
-[Lean result](../../../Rule30/CopperChimeResult.lean) · [Replay](copper_chime.py) · [Tests](../../../tests/test_copper_chime.py)
+[Lean result](../../../Rule30/CopperChimeResult.lean) · [Replay](copper_chime.py) · [Tests](../../../tests/python/copper/test_copper_chime.py)
 
 Every marked cyclic tag program can be recoded so that **a genuine
 command opening occurs at a positive multiple of 13 ordinary Rule 30

@@ -71,5 +71,5 @@ edits and check all 48 local cones and every requested coordinate.
 lake build Rule30.DoubleRelayPulseSerialFrame Rule30.DoubleRelayPulseSerialPair
 python3 -m research double_relay_serial 9
 python3 -m research double_relay_serial 9 --digits
-python3 -m unittest tests.test_double_relay_serial
+python3 -m unittest tests.python.double_relay.test_double_relay_serial
 ```

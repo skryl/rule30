@@ -46,4 +46,4 @@ For **any** positive return time p, [theorem `ReturnTrace.compress`](../../../Ru
     python3 -m research transit_return_bound
     python3 -m unittest discover -s tests -p test_transit_return.py
 
-The [native replay](../../../native/orbit_fast.cpp) checks all 65,536 program and initial data combinations. Each is given its own complete light cone with 128 zero cells to the right of the program area. The [tests](../../../tests/test_transit_return.py) also check the example over 16 passes from every initial register value. The generation scripts compare against the saved Lean constants by default. Add `--write` to regenerate them.
+The [native replay](../../../native/orbit_fast.cpp) checks all 65,536 program and initial data combinations. Each is given its own complete light cone with 128 zero cells to the right of the program area. The [tests](../../../tests/python/transit/test_transit_return.py) also check the example over 16 passes from every initial register value. The generation scripts compare against the saved Lean constants by default. Add `--write` to regenerate them.

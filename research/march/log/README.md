@@ -58,7 +58,7 @@ halt test.
 Starting from 00, histories 000 and 110 both leave the register at
 10. At tick 2296 the three samples at sites 2178, 1087 and −4 are
 101 and 001 respectively. All eight length-three cases are in
-[the tests](../../../tests/test_march_log.py). The [replay](march_log.py)
+[the tests](../../../tests/python/march/test_march_log.py). The [replay](march_log.py)
 uses the necessary cone by default. Use `full=True` for the full
 finite patch and fixed exterior.
 

@@ -88,8 +88,8 @@ The period-three window removes the two early false highs. Later pickups are unc
 ```sh
 lake build Rule30.TrackFlagAlias Rule30.TrackFlagAlarm
 make orbit_fast preload_fast
-python3 -m unittest tests.test_track_flag tests.test_track_flag_start
-TRACK_FLAG_FULL=1 python3 -m unittest tests.test_track_flag
+python3 -m unittest tests.python.track_flag.test_track_flag tests.python.track_flag.test_track_flag_start
+TRACK_FLAG_FULL=1 python3 -m unittest tests.python.track_flag.test_track_flag
 python3 -m research track_flag --full
 ```
 

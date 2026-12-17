@@ -78,7 +78,7 @@ APEX_PIN_FULL=1 APEX_PIN_BURST=1 python -m unittest discover -s tests -p 'test_t
 python -m research tag_relay_apex_pin 3 --visits 6 --flip 0 2
 ```
 
-The [short checks](../../../tests/test_tag_relay_apex_pin.py) cover all
+The [short checks](../../../tests/python/tag_relay_apex/test_tag_relay_apex_pin.py) cover all
 32 landing cases and arbitrary dual tables. The larger checks use one
 physical light cone per run. Mark 3 starts with low-to-high bits
 `1,1,0`. Flipping visits 0 and 2 should yield the six successive

@@ -121,7 +121,7 @@ lake build Rule30.DrumEastLampShortFeedback
 
 The default table resets on zero and increments on one with A as
 the low bit. The example checks 101,628 ticks, observing only state
-11 at tick 93047. [Tests](../../../tests/test_drum_east_lamp_short.py) also
+11 at tick 93047. [Tests](../../../tests/python/drum/test_drum_east_lamp_short.py) also
 compare two physical runs with a second transition using map 9c on
 both branches. The unedited sequence is 11, 10. Changing only the
 port at tick 96252 on site −43919 gives 11, 01.

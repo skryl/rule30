@@ -86,7 +86,7 @@ from an external controller.
     python -m research compass_bell_crest_five 00101
     python -m research compass_bell_crest_five 00000
     python -m research compass_bell_crest_five 1 --steps 2000 --flip 1510
-    python -m unittest tests.test_compass_bell_crest_five
+    python -m unittest tests.python.compass_bell.test_compass_bell_crest_five
 
 The first two runs first report at tick 10694 and remain silent,
 respectively. The two-input NAND tests first report at 37552 for

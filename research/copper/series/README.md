@@ -52,6 +52,6 @@ each further western cell gives exact equality of entire strips at
 all these dates. There are M earlier appearances and infinitely many later ones.
 
 Run `lake build Rule30.CopperSeries` and
-`python3 -m unittest tests.test_copper_series`. The native check uses
+`python3 -m unittest tests.python.copper.test_copper_series`. The native check uses
 a smaller blank-tailed sender at ticks 16,384 and 32,768. It illustrates
 local recurrence only. The full Queue statement is proved in Lean.

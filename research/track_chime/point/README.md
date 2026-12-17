@@ -96,7 +96,7 @@ The [replay](track_chime_point.py) passes the controller a function
 that returns just two bits. The simulator advances its closed
 128-ray window from one request to the next using the native runner.
 A separate source check runs after the observer has finished.
-The [tests](../../../tests/test_track_chime_point.py) include scalar/accelerated
+The [tests](../../../tests/python/track_chime/test_track_chime_point.py) include scalar/accelerated
 agreement, a longer suffix survey, one hundred consecutive writes on
 a synthetic input port and sensitivity to each initial bit.
 

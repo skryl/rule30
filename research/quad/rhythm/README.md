@@ -99,7 +99,7 @@ Import `Rule30.Quad.GliderRhythmRun`. Names below are relative to
 | [Front](../../../Rule30/Quad/GliderRhythmFront.lean), [Memory](../../../Rule30/Quad/GliderRhythmMemory.lean) | `Gap.finish`, `Guard.merge`, `contact`, `remote` |
 | [Chain](../../../Rule30/Quad/GliderRhythmChain.lean), [Seed](../../../Rule30/Quad/GliderRhythmSeed.lean) | `Machine.step`, `Machine.append`, `Machine.finish`, `Machine.readTest`, `Machine.testRead`, `independent` |
 | [Run](../../../Rule30/Quad/GliderRhythmRun.lean) | `release`, `tails`, `forever` |
-| [Replay tests](../../../tests/test_quad_rhythm.py) | Independent physical runs and single-cell diagnostics for `Machine.replace` and `Machine.redirect` |
+| [Replay tests](../../../tests/python/quad/test_quad_rhythm.py) | Independent physical runs and single-cell diagnostics for `Machine.replace` and `Machine.redirect` |
 
 All gap lengths, word lengths and finite program lengths are covered
 by induction. The numerical replays exercise examples. Each remote

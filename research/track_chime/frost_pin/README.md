@@ -65,7 +65,7 @@ In pin mode the [native runner](../../../native/track_chime_frost.cpp) receives
 the packed binary seed and one fixed appendant bit per example.
 There is no separate payload parameter. It extracts the initial
 choice from the binary site and then uses the same sparse replay
-as the original mode. The [test](../../../tests/test_track_chime_frost.py)
+as the original mode. The [test](../../../tests/python/track_chime/test_track_chime_frost.py)
 compares all trial numbers and symbols in both layouts. The
 examples advance through 536,870,940 binary ticks.
 

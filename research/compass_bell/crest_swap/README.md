@@ -69,7 +69,7 @@ and table. The final candidate time still depends on input height.
 
 Use the compiled exact orbit tools for the larger cases.
 
-    python -m unittest tests.test_compass_bell_crest_swap
+    python -m unittest tests.python.compass_bell.test_compass_bell_crest_swap
     python -m research compass_bell_crest_swap 2 0 0 --swap 1 0 1
     python -m research compass_bell_crest_swap 2 0 1 --swap 1 0 0
 

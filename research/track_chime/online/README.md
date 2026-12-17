@@ -101,7 +101,7 @@ reports **at launch 188**. The report requires the third sample.
 On rule 1 with exactly the same raw initial row, the program keeps
 replacing its one forever. There is no empty report.
 
-The [tests](../../../tests/test_track_chime_online.py) also cover all 15
+The [tests](../../../tests/python/track_chime/test_track_chime_online.py) also cover all 15
 binary tapes of length through three and 25 two-rule tables, at a
 finite replay budget. Iterators that fail on reads beyond a decision
 check that each report or transition can stop at its final sample.

@@ -73,7 +73,7 @@ lake build Rule30.CyclicScanChimeRise
 python3 -m research cyclic_scan_chime 111110
 python3 -m research cyclic_scan_chime 1010
 python3 -m research cyclic_scan_chime 110 --threshold 1
-python3 -m unittest tests.test_cyclic_scan_chime
+python3 -m unittest tests.python.cyclic.test_cyclic_scan_chime
 ```
 
 The replay samples every tick of one exact light cone. The eight

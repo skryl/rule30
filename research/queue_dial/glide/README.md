@@ -90,7 +90,7 @@ python3 -m unittest discover -s tests -p test_queue_dial_glide.py
 The [replay](queue_dial_glide.py) uses full integer dates for the
 observer and exact period reduction for the simulation. AVX-512
 independently checks the reduced cells. It does not run for the
-astronomical physical times. The [tests](../../../tests/test_queue_dial_glide.py)
+astronomical physical times. The [tests](../../../tests/python/queue_dial/test_queue_dial_glide.py)
 also sample the shifted patch directly across two short full periods.
 
 On the small cyclic table `1, 0`, both `01` and `10` reach

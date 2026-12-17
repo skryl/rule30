@@ -102,6 +102,6 @@ lake build Rule30.HiddenTileHollyBridgePulse
 The [replay](hidden_tile_holly_bridge.py) uses a finite prefix of
 the control stream. It checks the registers, each reached crossing,
 the launch words and all complete vertical windows in the sampled
-column. The [tests](../../../tests/test_hidden_tile_holly_bridge.py) also
+column. The [tests](../../../tests/python/hidden_tile/test_hidden_tile_holly_bridge.py) also
 compare edited and unedited columns through the first loss.
 The Lean proof covers the infinite run.

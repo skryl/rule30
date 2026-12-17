@@ -71,7 +71,7 @@ python3 -c 'from research.march.toggle.march_toggle import replay; print(replay(
 ```
 
 The [replay](march_toggle.py) generates the causal cone of a periodic
-program. [Tests](../../../tests/test_march_toggle.py) cover all 16 gates on
+program. [Tests](../../../tests/python/march/test_march_toggle.py) cover all 16 gates on
 all four input pairs with and without a single diagnostic flip, plus
 longer programs. The gate digit is a hexadecimal truth table with
 input 00 at the least significant bit.

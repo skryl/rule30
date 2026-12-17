@@ -80,7 +80,7 @@ leaves the physical opening search and moving tap addresses external.
 ```sh
 python3 -m research double_relay_bobbin_edge
 python3 -m research double_relay_bobbin_edge 25 --commands 7000
-python3 -m unittest tests.test_double_relay_bobbin_edge
+python3 -m unittest tests.python.double_relay.test_double_relay_bobbin_edge
 ```
 
 The Python source driver supplies just the head of each literal binary

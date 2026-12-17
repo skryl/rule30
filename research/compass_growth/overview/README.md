@@ -173,7 +173,7 @@ The Lean namespace is `Rule30.Rotor.Front.Pair.Compass.Growth`.
 | [Input](../../../Rule30/CompassGrowthSeed.lean), [reader](../../../Rule30/CompassGrowthRead.lean) and [loop](../../../Rule30/CompassGrowthLoop.lean) | `installed`, `prepare`, `decoded`, `loop`, `signal`, `visited`, `more` |
 
 The [replay](compass_growth.py) checks physical windows on a single
-light cone. The [tests](../../../tests/test_compass_growth.py) also compare
+light cone. The [tests](../../../tests/python/compass_growth/test_compass_growth.py) also compare
 whole rows and both intervention types. An AVX-512 replay of ten
 rounds from (2,1) checked 253 decisions through tick 98,207, with
 20 separate write edits and 20 early flag edits. These finite checks

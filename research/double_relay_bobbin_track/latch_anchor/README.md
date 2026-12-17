@@ -57,5 +57,5 @@ Run `python -m research double_relay_bobbin_track_latch_anchor`. On literal
 payload `010`, input `00000`, keeping only pulse indices 0, 235, 240
 reports on 240. Choosing 0, 235, 399 misses. Restarting at 9 and keeping
 only 398 and 400 reports on 400. Input `00100` remains silent in all
-three trials. The [tests](../../../tests/test_double_relay_bobbin_track_latch_anchor.py)
+three trials. The [tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_latch_anchor.py)
 include independent endpoint distortions and irregular outages.

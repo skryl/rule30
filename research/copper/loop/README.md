@@ -82,7 +82,7 @@ first mark in a general cyclic tag run.
 lake build Rule30.CopperLoopResult
 make orbit_fast
 python3 -m research copper_loop
-python3 -m unittest tests.test_copper_loop
+python3 -m unittest tests.python.copper.test_copper_loop
 ```
 
 The Python tests replay the tag commands and sum their costs for

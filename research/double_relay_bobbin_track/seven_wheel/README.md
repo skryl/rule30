@@ -94,5 +94,5 @@ lake build Rule30.DoubleRelayBobbinTrackSevenWheelScript
 python3 -m research double_relay_bobbin_track_seven_wheel --literal --shared
 make orbit_fast preload_fast
 python3 -m research double_relay_bobbin_track_seven_wheel --raw
-TRACK_WHEEL_FULL=1 python3 -m unittest tests.test_double_relay_bobbin_track_seven_wheel
+TRACK_WHEEL_FULL=1 python3 -m unittest tests.python.double_relay_bobbin_track.test_double_relay_bobbin_track_seven_wheel
 ```

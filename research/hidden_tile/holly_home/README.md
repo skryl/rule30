@@ -71,7 +71,7 @@ lake build Rule30.HiddenTileHollyPeriod
 ~~~
 
 The [replay](hidden_tile_holly_home.py) reads 111 → 001 → 110 → 011.
-The [tests](../../../tests/test_hidden_tile_holly_home.py) exercise all eight
+The [tests](../../../tests/python/hidden_tile/test_hidden_tile_holly_home.py) exercise all eight
 inputs under the same three turns. The register still has only eight
 possible values. Sampling three sites at the end of each turn uses
 an external reader. This construction alone proves neither an

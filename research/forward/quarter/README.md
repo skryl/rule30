@@ -152,7 +152,7 @@ to a stage.
 python3 -m research forward_quarter --word 0110 --visits 8 --native
 python3 -m research forward_quarter --word 01101 --kinds aacss
 python3 -m unittest discover -s tests -p test_forward_quarter.py
-g++ -std=c++17 -O3 -march=native tests/forward_quarter_replay.cpp -o /tmp/quarter
+g++ -std=c++17 -O3 -march=native tests/native/forward_quarter_replay.cpp -o /tmp/quarter
 /tmp/quarter
 ```
 

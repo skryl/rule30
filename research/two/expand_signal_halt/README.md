@@ -19,7 +19,7 @@ no autonomous installation of the next counter update.
 
 ```sh
 lake build Rule30.TwoExpandSignalCause
-python -m unittest tests.test_two_expand_signal_halt
+python -m unittest tests.python.two.test_two_expand_signal_halt
 python -m research two_expand_signal_halt 0 0
 python -m research two_expand_signal_halt 1 0
 ```

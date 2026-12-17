@@ -30,7 +30,7 @@ halting detector and no proof of universality.
 make orbit_fast
 python3 -m research compass_tally 1 0 --data 10 --laps 3
 python3 -m research compass_tally 1 6 --data 10 --fork 0
-python3 -m unittest tests.test_compass_tally
+python3 -m unittest tests.python.compass.test_compass_tally
 lake build Rule30.CompassTallyFork
 ```
 
@@ -159,7 +159,7 @@ The Lean namespace is `Rule30.Rotor.Front.Pair.Compass.Tally`.
 | [Read](../../../Rule30/CompassTallyRead.lean), [Header](../../../Rule30/CompassTallyHeader.lean), [Recover](../../../Rule30/CompassTallyRecover.lean), [Encoding](../../../Rule30/CompassTallyEncoding.lean) | `Board.update`, `retained`, `exact_read`, `simulation`, `prepare`, `loop` |
 | [Depth](../../../Rule30/CompassTallyDepth.lean), [Levels](../../../Rule30/CompassTallyLevels.lean), [Fork](../../../Rule30/CompassTallyFork.lean) | `Board.levelStep`, `returns`, `levelRead`, `allPairs`, `retainedAtDepth`, `Board.large` |
 
-The [tests](../../../tests/test_compass_tally.py) cover whole small rows,
+The [tests](../../../tests/python/compass/test_compass_tally.py) cover whole small rows,
 the independent word, nested carries, marker removal and single-site
 edits. A separate AVX-512 replay with width zero, payload `0`, both
 counts initially zero and 63 further countdowns checked 765 decisions

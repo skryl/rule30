@@ -115,7 +115,7 @@ All statements are under `Rule30.DoubleRelay.Bobbin.Track.Post.Breach`.
 
 The [Python replay](double_relay_bobbin_track_post_break.py)
 evolves the ordinary light cones directly. It also exposes the external
-timing conversion separately. Five [tests](../../../tests/test_double_relay_bobbin_track_post_break.py)
+timing conversion separately. Five [tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_post_break.py)
 check the oscillator, finite seed delays, multiple request patterns,
 arbitrary eastern overwrites and the phase conversion.
 
@@ -138,7 +138,7 @@ with the stock by locality. For the final three hops, let r range
 from 0 through 10 within each hop. The leftmost
 `11 − max(0, r−3)` cells of the detector can be computed independently
 of the eastern continuation. Each of these 33 partial words already
-differs from the required prefix. The [focused checks](../../../tests/test_double_relay_bobbin_track_post_break_exact.py)
+differs from the required prefix. The [focused checks](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_post_break_exact.py)
 enumerate all remaining suffixes and replay first detection with fresh
 eastern replacements after launch.
 

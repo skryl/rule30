@@ -208,7 +208,7 @@ The [independent replay](watch_head_rom.py) builds the full initial
 patch. Its Python reader observes a moving strip. The native check
 uses physical Rule 30 light cones in chunks, retaining the right
 period and the whole observed strip between chunks. AVX-512
-verified the two examples above. The [tests](../../../tests/test_watch_head_rom.py)
+verified the two examples above. The [tests](../../../tests/python/watch_head/test_watch_head_rom.py)
 also check all sixteen choices, arbitrary-length outputs and the
 archive bits. The `panel` helper constructs only the upper section
 for residue checks at large ranks.

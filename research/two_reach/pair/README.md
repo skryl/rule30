@@ -92,7 +92,7 @@ all-future response has a separate compatibility hypothesis.
 The readout uses a moving clock and the program. These results
 leave the unbounded writable store and a fixed alarm open.
 
-`two_reach_pair.py` and `tests/test_two_reach_pair.py` check
+`two_reach_pair.py` and `tests/python/two_reach/test_two_reach_pair.py` check
 two-step representatives, endpoint query formulas and the first
 60 growth phases. With `orbit_fast` and `preload_fast` present,
 the tests also compare two raw 97,968-tick cones for the ordinary

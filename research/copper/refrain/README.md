@@ -77,6 +77,6 @@ python3 -m research copper_refrain
 
 The small [numerical example](copper_refrain.py) uses two rules and four
 regenerations. Ordinary native evolution checks the moving taps and
-strips from tick zero. The [tests](../../../tests/test_copper_refrain.py) also
+strips from tick zero. The [tests](../../../tests/python/copper/test_copper_refrain.py) also
 cover all 1,024 polarity sequences of length ten. The infinite and
 compiled claims come from Lean.

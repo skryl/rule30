@@ -122,7 +122,7 @@ The namespace is `Rule30.HeadPipe`.
 The search extended temporal columns one ray at a time. Given the two
 columns on the right, integrate their OR by cumulative XOR from each
 possible starting bit. This reveals which bits return to their original
-value after a sweep. The [tests](../../../tests/test_watch_head_pipe.py) compare
+value after a sweep. The [tests](../../../tests/python/watch_head/test_watch_head_pipe.py) compare
 this construction with the register table and with forward Rule 30.
 The AVX-512 replay checked eight sweeps on each of 128 inputs. Separate
 slot-four runs reached tick 131,072 on the longer branch.

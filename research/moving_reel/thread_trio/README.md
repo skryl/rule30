@@ -80,5 +80,5 @@ The [replay](moving_reel_thread_trio.py) takes the desired
 logical triple abc and computes pqr. It checks every 53-cell
 record on an ordinary run. After a diagnostic flip it checks
 the 46-cell core and every subsequent early input. The
-[tests](../../../tests/test_moving_reel_thread_trio.py) compare all eight
+[tests](../../../tests/python/moving_reel/test_moving_reel_thread_trio.py) compare all eight
 launches, each child phase and selected diagnostic runs.

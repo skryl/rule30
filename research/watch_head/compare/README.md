@@ -144,7 +144,7 @@ The namespace is `Rule30.HeadCompare`.
 | [Counts](../../../Rule30/WatchHeadCompareCounts.lean), [Start](../../../Rule30/WatchHeadCompareStart.lean), [Result](../../../Rule30/WatchHeadCompareResult.lean) | `Case.initial`, `Case.launch`, `Case.account`, `Case.first`, `Case.outcome` and `Case.on_tie` connect the compiled input with the physical sites. |
 | [Replay](../../../Rule30/WatchHeadCompareReplay.lean), [Cycle](../../../Rule30/WatchHeadCompareCycle.lean) | `Case.same_orbit`, `Case.growth`, `Case.signal`, `Case.decision`, `Case.consumed`, `Case.switch_at_write` and `Case.switch_at_test` apply to all the indicated returns. |
 
-The [tests](../../../tests/test_watch_head_compare.py) independently replay
+The [tests](../../../tests/python/watch_head/test_watch_head_compare.py) independently replay
 48 small inputs, their site substitutions, larger pairs with matching
 parities and an independent Python comparison. These finite checks
 cover the first visit. The infinite repeat is a mathematical proof.

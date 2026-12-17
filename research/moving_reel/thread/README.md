@@ -76,7 +76,7 @@ lake build Rule30.MovingReelThreadAffine
 ```
 
 The [replay](moving_reel_thread.py) constructs the required causal
-cone of the infinite field. The [tests](../../../tests/test_moving_reel_thread.py)
+cone of the infinite field. The [tests](../../../tests/python/moving_reel/test_moving_reel_thread.py)
 compare scalar and native evolution, check both perturbation times,
 and route an example from block 49 to block 254. Repeated edits
 are a diagnostic only.

@@ -129,7 +129,7 @@ lake build Rule30.Quad.GliderTallyReply
 
 [The replay](quad_tally.py) builds the seed from the hidden-tape paths
 and checks literal windows using the native light-cone runner when
-available. [Tests](../../../tests/test_quad_tally.py) include arbitrary upper
+available. [Tests](../../../tests/python/quad/test_quad_tally.py) include arbitrary upper
 bits, a 24-unit delay, signed arithmetic and the interventions.
 
 All proof names below are in `Rule30.Quad.Glider.Tally`.

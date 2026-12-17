@@ -50,7 +50,7 @@ trace for experiments with packet loss.
 ```sh
 make orbit_fast preload_fast
 python3 -m research tag_relay_apex_bridge_echo
-python3 -m unittest tests.test_tag_relay_apex_bridge_echo
+python3 -m unittest tests.python.tag_relay_apex.test_tag_relay_apex_bridge_echo
 ```
 
 The default example compares initial labels 1 and 0 under

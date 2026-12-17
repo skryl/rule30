@@ -89,6 +89,6 @@ python3 -m unittest discover -s tests -p 'test_moving_reel_march_triple.py'
 
 The [replay](moving_reel_march_triple.py) checks all three read
 sites, the 50-cell records, control traces and queue handoff on raw
-orbits. The [tests](../../../tests/test_moving_reel_march_triple.py) include
+orbits. The [tests](../../../tests/python/moving_reel/test_moving_reel_march_triple.py) include
 all eight initial triples. The first example observes the repeating
 field. The second uses the full finite patch and returns the pair 11.

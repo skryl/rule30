@@ -139,7 +139,7 @@ make orbit_fast
 python3 -m research forward_reach 10110 --native
 python3 -m research forward_reach 01010 10101 --extra 13 --native
 python3 -m unittest discover -s tests -p test_forward_reach.py
-g++ -std=c++17 -O3 -march=native tests/forward_reach_replay.cpp -o /tmp/reach
+g++ -std=c++17 -O3 -march=native tests/native/forward_reach_replay.cpp -o /tmp/reach
 /tmp/reach
 ```
 

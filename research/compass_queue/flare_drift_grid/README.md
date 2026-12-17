@@ -53,7 +53,7 @@ and [Date](../../../Rule30/CompassQueueFlareDriftGridDate.lean) establish the
 station values and first alarm. The [installation](../../../Rule30/CompassQueueFlareDriftGridWrite.lean)
 permits later input requests. The first one wins. [Source](../../../Rule30/CompassQueueFlareDriftGridSwapRun.lean)
 and [alignment](../../../Rule30/CompassQueueFlareDriftGridHalt.lean) match
-the first empty command to the actual orbit. [Tests](../../../tests/test_compass_queue_flare_drift_grid.py)
+the first empty command to the actual orbit. [Tests](../../../tests/python/compass_queue/test_compass_queue_flare_drift_grid.py)
 compare the raw grid against an independent cyclic tag simulation.
 
 This is a compressed signal for a single exceptional pair, with

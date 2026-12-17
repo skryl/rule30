@@ -130,7 +130,7 @@ python3 -m unittest discover -s tests -p test_double_relay_bobbin_track_retry_co
 
 [The replay](double_relay_bobbin_track_retry_column.py) takes an
 ordinary Queue observer, reads the header once, and records every
-consulted laboratory point. [The tests](../../../tests/test_double_relay_bobbin_track_retry_column.py)
+consulted laboratory point. [The tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_retry_column.py)
 include a full light-cone comparison, a real eight-phase example without
 calibration, live and exhausted controls, and repeated veto trials.
 The universal table itself is covered symbolically by Lean.

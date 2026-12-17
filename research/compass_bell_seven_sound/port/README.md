@@ -166,7 +166,7 @@ general tag computation remains open.
 ## Reproduction
 
 ```sh
-node tests/site_port.mjs
+node tests/site/site_port.mjs
 python -m research compass_bell_aperture_seven_sound_port 1000
 python -m research compass_bell_aperture_seven_sound_port 2 --remote
 python -m research compass_bell_aperture_seven_sound_port 2 --remote --edit 117

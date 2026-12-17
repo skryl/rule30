@@ -100,7 +100,7 @@ pulse or test deadline enters the comparison.
 * [SteerEncode](../../../Rule30/QuickLibrarySteerEncode.lean) proves
   literal finite input loading between fixed tails and the
   whole-row invariant for every live pass.
-* [Independent tests](../../../tests/test_quick_library_steer_word.py)
+* [Independent tests](../../../tests/python/quick_library/test_quick_library_steer_word.py)
   check all 4,096 fresh extensions for the first head update
   and replay full words and the stationary comparison on
   ordinary Rule 30 orbits without interventions.

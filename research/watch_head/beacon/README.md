@@ -44,7 +44,7 @@ at the distant edge. Times are ordinary ticks from installation.
 | 01 | 3584 | empty | high | — | — |
 
 The [replay](watch_head_beacon.py) checks the physical cones at the
-two ends independently. The [tests](../../../tests/test_watch_head_beacon.py)
+two ends independently. The [tests](../../../tests/python/watch_head/test_watch_head_beacon.py)
 also recover all 62 nonempty words through five active bits from the
 single highest tap, check simultaneous writes and check the binary
 timing rule for mixed heads, suffixes, payloads and scales.

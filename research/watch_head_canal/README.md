@@ -1,122 +1,131 @@
-# Watch Head Canal
+# Sending queue writes to stationary receivers
 
-[All topics](../README.md) · [Build guide](../../guide/build.md)
+[All topics](../README.md) · [Lean proofs](../../Rule30/README.md) · [Build guide](../../guide/build.md)
 
-| Notes | Scripts |
-| --- | --- |
-| [What a common Queue clock can decide](age/README.md) | [watch_head_canal_age.py](age/watch_head_canal_age.py) |
-| [A mark on a growing queue reaches one stationary clock](anthem/README.md) | [watch_head_canal_anthem.py](anthem/watch_head_canal_anthem.py) |
-| [Bars](bars/README.md) | [watch_head_canal_bars.py](bars/watch_head_canal_bars.py) |
-| [One Rule 30 tick per tag command](beat/README.md) | [watch_head_canal_beat.py](beat/watch_head_canal_beat.py) |
-| [What fits between two Canal clocks?](between/README.md) | [watch_head_canal_between.py](between/watch_head_canal_between.py) |
-| [Cable](cable/README.md) | [watch_head_canal_cable.py](cable/watch_head_canal_cable.py) |
-| [Generated first marks after arbitrarily many active appends](cadence/README.md) | [watch_head_canal_cadence.py](cadence/watch_head_canal_cadence.py) |
-| [Five extra waits from one generated cell](cascade/README.md) | [watch_head_canal_cascade.py](cascade/watch_head_canal_cascade.py) |
-| [A Queue write of 0110 reaches the period-13 oscillator](chime/README.md) | [watch_head_canal_chime.py](chime/watch_head_canal_chime.py) |
-| [A phase-qualified Queue prefix before the Chime write](chime_lead/README.md) | [watch_head_canal_chime_lead.py](chime_lead/watch_head_canal_chime_lead.py) |
-| [Recovering the missing bit of the 0110 write](chime_repair/README.md) | — |
-| [A common clock and a reusable receiver](common/README.md) | [watch_head_canal_common.py](common/watch_head_canal_common.py) |
-| [Compare two positions with just two changed cells](compare/README.md) | [watch_head_canal_compare.py](compare/watch_head_canal_compare.py) |
-| [Confluence · a physical gate for two regenerated Queue bits](confluence/README.md) | [watch_head_canal_confluence.py](confluence/watch_head_canal_confluence.py) |
-| [Generator decisions and later writes](copy/README.md) | [watch_head_canal_copy.py](copy/watch_head_canal_copy.py) |
-| [Counterpoint](counterpoint/README.md) | [watch_head_canal_counterpoint.py](counterpoint/watch_head_canal_counterpoint.py) |
-| [How long can two moving Canal columns conceal a tap?](diagonal/README.md) | [watch_head_canal_diagonal.py](diagonal/watch_head_canal_diagonal.py) |
-| [Dilation](dilation/README.md) | [watch_head_canal_dilation.py](dilation/watch_head_canal_dilation.py) |
-| [A later live tap from a one-cell input](direct/README.md) | [watch_head_canal_direct.py](direct/watch_head_canal_direct.py) |
-| [Three consecutive moving taps at one fixed detector](dock/README.md) | [watch_head_canal_dock.py](dock/watch_head_canal_dock.py) |
-| [A generated 1 reaches the third trial](dock_echo/README.md) | [watch_head_canal_dock_echo.py](dock_echo/watch_head_canal_dock_echo.py) |
-| [A generated 1 writes the marked child](dock_seed/README.md) | [watch_head_canal_dock_seed.py](dock_seed/watch_head_canal_dock_seed.py) |
-| [Identify each reached command from fixed sites](dock_tag/README.md) | [watch_head_canal_dock_tag.py](dock_tag/watch_head_canal_dock_tag.py) |
-| [Dual · two generated dates on one oscillator](dual/README.md) | [watch_head_canal_dual.py](dual/watch_head_canal_dual.py) |
-| [Duplex · a real high decoy and a later physical rejection](duplex/README.md) | [watch_head_canal_duplex.py](duplex/watch_head_canal_duplex.py) |
-| [Dyad · two independent records, one detector](dyad/README.md) | [watch_head_canal_dyad.py](dyad/watch_head_canal_dyad.py) |
-| [A live Queue tap eventually moves beyond every fixed receiver](east/README.md) | [watch_head_canal_east.py](east/watch_head_canal_east.py) |
-| [A single cell reaches a live late Queue command](edge/README.md) | — |
-| [A generated mark reaches the clock after a literal miss](encore/README.md) | [watch_head_canal_encore.py](encore/watch_head_canal_encore.py) |
-| [Can the queue lay down return stations as it moves?](extension/README.md) | [watch_head_canal_extension.py](extension/watch_head_canal_extension.py) |
-| [Ferry · one moving ray for many generated mark times](ferry/README.md) | [watch_head_canal_ferry.py](ferry/watch_head_canal_ferry.py) |
-| [Canal Fork](fork/README.md) | — |
-| [Four tapes on one physical Fork patch](fork_full/README.md) | [watch_head_canal_fork_full.py](fork_full/watch_head_canal_fork_full.py) |
-| [Frontier · the fastest first contact](frontier/README.md) | [watch_head_canal_frontier.py](frontier/watch_head_canal_frontier.py) |
-| [A reading window that closes against every continuation](gap/README.md) | [watch_head_canal_gap.py](gap/watch_head_canal_gap.py) |
-| [A second intervention separates local contact from transmission](gate/README.md) | [watch_head_canal_gate.py](gate/watch_head_canal_gate.py) |
-| [Independent data cells and an unknown first generated mark](grid/README.md) | [watch_head_canal_grid.py](grid/watch_head_canal_grid.py) |
-| [Harbor — a fixed alarm for the first Bobbin pop](harbor/README.md) | [watch_head_canal_harbor.py](harbor/watch_head_canal_harbor.py) |
-| [Canal Harvest](harvest/README.md) | [watch_head_canal_harvest.py](harvest/watch_head_canal_harvest.py) |
-| [Landing — a generated bit from the eight-rule table](landing/README.md) | [watch_head_canal_landing.py](landing/watch_head_canal_landing.py) |
-| [A second generation returns west](lane/README.md) | [watch_head_canal_lane.py](lane/watch_head_canal_lane.py) |
-| [Three early interventions permanently silence the detector](lane_early/README.md) | [watch_head_canal_lane_early.py](lane_early/watch_head_canal_lane_early.py) |
-| [Lane at the fixed detector](lane_full/README.md) | [watch_head_canal_lane_full.py](lane_full/watch_head_canal_lane_full.py) |
-| [Two input taps and two unbounded silent runs](lane_growth/README.md) | [watch_head_canal_lane_growth.py](lane_growth/watch_head_canal_lane_growth.py) |
-| [Latch · one western cell selects the second mark test](latch_memory/README.md) | [watch_head_canal_latch.py](latch_memory/watch_head_canal_latch.py) |
-| [A first generated Queue mark after arbitrarily many generations](layers/README.md) | [watch_head_canal_layers.py](layers/watch_head_canal_layers.py) |
-| [Meter · a stationary queue in the Canal](meter/README.md) | [watch_head_canal_meter.py](meter/watch_head_canal_meter.py) |
-| [One-bit, 13-tick receiver](meter_thirteen/README.md) | [watch_head_canal_meter_thirteen.py](meter_thirteen/watch_head_canal_meter_thirteen.py) |
-| [A first empty tape and a stationary alarm at the same tick](meter_thirteen_cycle/README.md) | [watch_head_canal_meter_thirteen_cycle.py](meter_thirteen_cycle/watch_head_canal_meter_thirteen_cycle.py) |
-| [Two generated slots drive a distant 13-tick receiver](meter_thirteen_link/README.md) | [watch_head_canal_meter_thirteen_link.py](meter_thirteen_link/watch_head_canal_meter_thirteen_link.py) |
-| [Two first-empty dates from one 16-cell sender](meter_thirteen_split/README.md) | [watch_head_canal_meter_thirteen_split.py](meter_thirteen_split/watch_head_canal_meter_thirteen_split.py) |
-| [Two generated arrival times on one return line](meter_thirteen_split_line/README.md) | [watch_head_canal_meter_thirteen_split_line.py](meter_thirteen_split_line/watch_head_canal_meter_thirteen_split_line.py) |
-| [Two generated slots drive the 13-tick receiver](meter_thirteen_two/README.md) | [watch_head_canal_meter_thirteen_two.py](meter_thirteen_two/watch_head_canal_meter_thirteen_two.py) |
-| [A three-cell vote drives a live queue](meter_vote/README.md) | [watch_head_canal_meter_vote.py](meter_vote/watch_head_canal_meter_vote.py) |
-| [The least rate for one independently writable program switch](minimum/README.md) | — |
-| [One vertical clock for Queue and the two-counter Watch machine](near/README.md) | [watch_head_canal_near.py](near/watch_head_canal_near.py) |
-| [Needle](needle/README.md) | [watch_head_canal_needle.py](needle/watch_head_canal_needle.py) |
-| [Octet · a common phase for many different rejection sites](octet/README.md) | [watch_head_canal_octet.py](octet/watch_head_canal_octet.py) |
-| [Offset](offset/README.md) | [watch_head_canal_offset.py](offset/watch_head_canal_offset.py) |
-| [A stationary oscillator for Cable](oscillator/README.md) | [watch_head_canal_oscillator.py](oscillator/watch_head_canal_oscillator.py) |
-| [A generated Queue write reaches a stationary pair at arbitrary distance](overview/README.md) | [watch_head_canal.py](overview/watch_head_canal.py) |
-| [A generated write after two full Queue generations](parity/README.md) | [watch_head_canal_parity.py](parity/watch_head_canal_parity.py) |
-| [Pivot · neither the raw high nor the comparison results suffice](pivot/README.md) | [watch_head_canal_pivot.py](pivot/watch_head_canal_pivot.py) |
-| [A three-cell vote on an unmodified clock](poll/README.md) | [watch_head_canal_poll.py](poll/watch_head_canal_poll.py) |
-| [A passing delivery at the stationary clock](prime_wire/README.md) | [watch_head_canal_prime_wire.py](prime_wire/watch_head_canal_prime_wire.py) |
-| [First of two phase-zero candidates](priority/README.md) | [watch_head_canal_priority.py](priority/watch_head_canal_priority.py) |
-| [A later Siren copy reaches a fixed clock](refrain/README.md) | [watch_head_canal_refrain.py](refrain/watch_head_canal_refrain.py) |
-| [A three-cell code that repairs one wrong bit](repetition/README.md) | [watch_head_canal_repetition.py](repetition/watch_head_canal_repetition.py) |
-| [Two physical reports from one Siren sender](reprise/README.md) | [watch_head_canal_reprise.py](reprise/watch_head_canal_reprise.py) |
-| [Retiming a packet by one clock lap](retime/README.md) | [watch_head_canal_retime.py](retime/watch_head_canal_retime.py) |
-| [Four timing operations that leave an idle line unchanged](retime_silent/README.md) | [watch_head_canal_retime_silent.py](retime_silent/watch_head_canal_retime_silent.py) |
-| [A bound from both ends of the computation](reverse/README.md) | [watch_head_canal_reverse.py](reverse/watch_head_canal_reverse.py) |
-| [Two moving columns on the Canal wall](rigidity/README.md) | [watch_head_canal_rigidity.py](rigidity/watch_head_canal_rigidity.py) |
-| [Canal Runway](runway/README.md) | [watch_head_canal_runway_double.py](runway/watch_head_canal_runway_double.py) |
-| [Follow a generated child all the way to the origin](runway_full/README.md) | [watch_head_canal_runway_full.py](runway_full/watch_head_canal_runway_full.py) |
-| [Canal Sluice](sluice/README.md) | [watch_head_canal_sluice.py](sluice/watch_head_canal_sluice.py) |
-| [Solo — one raw occupancy bit, one scheduled alarm](solo/README.md) | [watch_head_canal_solo.py](solo/watch_head_canal_solo.py) |
-| [A westbound sender that can keep listening](solo_armed/README.md) | [watch_head_canal_solo_armed.py](solo_armed/watch_head_canal_solo_armed.py) |
-| [A Track sample selects its own retry](solo_choice/README.md) | [watch_head_canal_solo_choice.py](solo_choice/watch_head_canal_solo_choice.py) |
-| [A Track bit crosses twenty listening returns](solo_edge/README.md) | [watch_head_canal_solo_edge.py](solo_edge/watch_head_canal_solo_edge.py) |
-| [Exactly three opportunities at a stationary clock](solo_exact/README.md) | [watch_head_canal_solo_exact.py](solo_exact/watch_head_canal_solo_exact.py) |
-| [Three misses are possible. A fourth is impossible at this spacing.](solo_limit_four/README.md) | [watch_head_canal_solo_limit_four.py](solo_limit_four/watch_head_canal_solo_limit_four.py) |
-| [A quiet Solo trial rules out a later retry](solo_lock/README.md) | [watch_head_canal_solo_lock.py](solo_lock/watch_head_canal_solo_lock.py) |
-| [Two empty checks followed by a physical Track decision](solo_retry/README.md) | [watch_head_canal_solo_retry.py](solo_retry/watch_head_canal_solo_retry.py) |
-| [Two genuine timing choices inside one Track command](solo_tandem/README.md) | [watch_head_canal_solo_tandem.py](solo_tandem/watch_head_canal_solo_tandem.py) |
-| [Trident samples three queue classes in two ticks](solo_trident/README.md) | [watch_head_canal_solo_trident.py](solo_trident/watch_head_canal_solo_trident.py) |
-| [Which changes on a moving tap can break the 137-tick clock?](solo_triple/README.md) | [watch_head_canal_solo_triple.py](solo_triple/watch_head_canal_solo_triple.py) |
-| [A repeating listening state with a generated ninth decision](solo_wait/README.md) | [watch_head_canal_solo_wait.py](solo_wait/watch_head_canal_solo_wait.py) |
-| [How much return time does a genuine Queue tap need?](speed/README.md) | [watch_head_canal_speed.py](speed/watch_head_canal_speed.py) |
-| [Spindle](spindle/README.md) | [watch_head_canal_spindle.py](spindle/watch_head_canal_spindle.py) |
-| [Split on two changed cells](split/README.md) | [watch_head_canal_split.py](split/watch_head_canal_split.py) |
-| [Canal Sprout](sprout/README.md) | [watch_head_canal_sprout_full.py](sprout/watch_head_canal_sprout_full.py) · [watch_head_canal_sprout_strip.py](sprout/watch_head_canal_sprout_strip.py) |
-| [Square · a broken clock after unbounded generated passes](square/README.md) | [watch_head_canal_square.py](square/watch_head_canal_square.py) |
-| [Canal Stem](stem/README.md) | [watch_head_canal_stem.py](stem/watch_head_canal_stem.py) |
-| [Commands completed while a packet travels](stream/README.md) | [watch_head_canal_stream.py](stream/watch_head_canal_stream.py) |
-| [One return from a moving queue](study_return/README.md) | [watch_head_canal_return.py](study_return/watch_head_canal_return.py) |
-| [A stationary test at every reached phase-one command](sync/README.md) | [watch_head_canal_sync.py](sync/watch_head_canal_sync.py) |
-| [Canal Tide](tide/README.md) | [watch_head_canal_tide.py](tide/watch_head_canal_tide.py) |
-| [Tow — two generated contacts launch a westward packet](tow/README.md) | [watch_head_canal_tow.py](tow/watch_head_canal_tow.py) |
-| [Tow Chime — the first clock break in one column](tow_chime/README.md) | [watch_head_canal_tow_chime.py](tow_chime/watch_head_canal_tow_chime.py) |
-| [Three independent taps and a real earlier append](triple/README.md) | [watch_head_canal_triple.py](triple/watch_head_canal_triple.py) |
-| [Two computed bits drive one stationary clock](twin_gate/README.md) | [watch_head_canal_twin_gate.py](twin_gate/watch_head_canal_twin_gate.py) |
-| [Hold a generated request for any number of clock laps](twin_gate_hold/README.md) | [watch_head_canal_twin_gate_hold.py](twin_gate_hold/watch_head_canal_twin_gate_hold.py) |
-| [A generated result reaches a distant clock](twin_gate_line/README.md) | [watch_head_canal_twin_gate_line.py](twin_gate_line/watch_head_canal_twin_gate_line.py) |
-| [Two samples of one returning signal](twin_gate_rail/README.md) | [watch_head_canal_twin_gate_rail.py](twin_gate_rail/watch_head_canal_twin_gate_rail.py) |
-| [A stationary alarm for an arbitrary two-register program](twin_nor/README.md) | [watch_head_canal_twin_nor.py](twin_nor/watch_head_canal_twin_nor.py) |
-| [Two generated cells choose early, late or never](twin_nor_dial/README.md) | [watch_head_canal_twin_nor_dial.py](twin_nor_dial/watch_head_canal_twin_nor_dial.py) |
-| [Two generated tag letters survive an arbitrarily long drain](twin_nor_fifo/README.md) | [watch_head_canal_twin_nor_fifo.py](twin_nor_fifo/watch_head_canal_twin_nor_fifo.py) |
-| [A two-register program supplies a cyclic tag tape](twin_nor_tag/README.md) | [watch_head_canal_twin_nor_tag.py](twin_nor_tag/watch_head_canal_twin_nor_tag.py) |
-| [Two generated tag letters choose the halt time or prevent it](twin_nor_timing/README.md) | [watch_head_canal_twin_nor_timing.py](twin_nor_timing/watch_head_canal_twin_nor_timing.py) |
-| [Three tag commands and a writable result](twin_nor_write/README.md) | [watch_head_canal_twin_nor_write.py](twin_nor_write/watch_head_canal_twin_nor_write.py) |
-| [Unison · two raw moving contacts for Bobbin](unison/README.md) | [watch_head_canal_unison.py](unison/watch_head_canal_unison.py) |
-| [A fixed phase cannot authenticate the translated moving alarm](unison_phase/README.md) | [watch_head_canal_unison_phase.py](unison_phase/watch_head_canal_unison_phase.py) |
-| [Welcome — a five-zero alarm and an automatically rearmed station](welcome/README.md) | [watch_head_canal_welcome.py](welcome/watch_head_canal_welcome.py) |
-| [Canal Wire](wire/README.md) | [watch_head_canal_wire_strip.py](wire/watch_head_canal_wire_strip.py) |
-| [How much of a program is in one cell?](wire_full/README.md) | [watch_head_canal_wire_full.py](wire_full/watch_head_canal_wire_full.py) |
+**First study** [A generated queue write reaches a stationary pair at arbitrary distance](overview/README.md)
+
+The Lean link opens the first file the note cites. To list all cited files,
+Python imports and matching tests, look up a study ID, folder or script name.
+
+```sh
+python3 -m research.catalog --find WATCH_HEAD_CANAL
+```
+
+| Study | Scripts | Lean files |
+| --- | --- | --- |
+| [What a common queue clock can decide](age/README.md) | [watch_head_canal_age.py](age/watch_head_canal_age.py) | [Open](../../Rule30/WatchHeadCanalAgeDigits.lean "Rule30.WatchHeadCanalAgeDigits") |
+| [A mark on a growing queue reaches one stationary clock](anthem/README.md) | [watch_head_canal_anthem.py](anthem/watch_head_canal_anthem.py) | [1 of 6](../../Rule30/WatchHeadCanalAnthemSource.lean "Rule30.WatchHeadCanalAnthemSource") |
+| [Many first-mark times with one clock and one contact site](bars/README.md) | [watch_head_canal_bars.py](bars/watch_head_canal_bars.py) | [Open](../../Rule30/WatchHeadCanalBarsDecode.lean "Rule30.WatchHeadCanalBarsDecode") |
+| [One Rule 30 tick per tag command](beat/README.md) | [watch_head_canal_beat.py](beat/watch_head_canal_beat.py) | [1 of 8](../../Rule30/WatchHeadCanalBeatUnique.lean "Rule30.WatchHeadCanalBeatUnique") |
+| [What fits between two relay clocks?](between/README.md) | [watch_head_canal_between.py](between/watch_head_canal_between.py) | [1 of 5](../../Rule30/WatchHeadCanalBetweenTable.lean "Rule30.WatchHeadCanalBetweenTable") |
+| [A finite sender that works at several receiver distances](cable/README.md) | [watch_head_canal_cable.py](cable/watch_head_canal_cable.py) | [1 of 5](../../Rule30/Carrier.lean "Rule30.Carrier") |
+| [Generated first marks after arbitrarily many active appends](cadence/README.md) | [watch_head_canal_cadence.py](cadence/watch_head_canal_cadence.py) | [Open](../../Rule30/WatchHeadCanalCadenceAlarm.lean "Rule30.WatchHeadCanalCadenceAlarm") |
+| [Five extra waits from one generated cell](cascade/README.md) | [watch_head_canal_cascade.py](cascade/watch_head_canal_cascade.py) | [1 of 6](../../Rule30/WatchHeadCanalCascadeCode.lean "Rule30.WatchHeadCanalCascadeCode") |
+| [A queue write of 0110 reaches the period-13 oscillator](chime/README.md) | [watch_head_canal_chime.py](chime/watch_head_canal_chime.py) | [Open](../../Rule30/WatchHeadCanalChimeResult.lean "Rule30.WatchHeadCanalChimeResult") |
+| [A queue prefix with the correct phase for writing 0110](chime_lead/README.md) | [watch_head_canal_chime_lead.py](chime_lead/watch_head_canal_chime_lead.py) | [Open](../../Rule30/WatchHeadCanalChimeLeadIdle.lean "Rule30.WatchHeadCanalChimeLeadIdle") |
+| [Recovering the missing bit of the 0110 write](chime_repair/README.md) | — | [1 of 2](../../Rule30/WatchHeadCanalChimeRepair.lean "Rule30.WatchHeadCanalChimeRepair") |
+| [A common clock and a reusable receiver](common/README.md) | [watch_head_canal_common.py](common/watch_head_canal_common.py) | [Open](../../Rule30/WatchHeadCanalCommonSamples.lean "Rule30.WatchHeadCanalCommonSamples") |
+| [Compare two positions with just two changed cells](compare/README.md) | [watch_head_canal_compare.py](compare/watch_head_canal_compare.py) | [1 of 10](../../Rule30/WatchHeadCanalCompare.lean "Rule30.WatchHeadCanalCompare") |
+| [A physical gate for two regenerated queue bits](confluence/README.md) | [watch_head_canal_confluence.py](confluence/watch_head_canal_confluence.py) | [Open](../../Rule30/WatchHeadCanalConfluenceResult.lean "Rule30.WatchHeadCanalConfluenceResult") |
+| [Generator decisions and later writes](copy/README.md) | [watch_head_canal_copy.py](copy/watch_head_canal_copy.py) | [Open](../../Rule30/WatchHeadCanalPriorityCounter.lean "Rule30.WatchHeadCanalPriorityCounter") |
+| [Independent input cells choose the time of the first marker](counterpoint/README.md) | [watch_head_canal_counterpoint.py](counterpoint/watch_head_canal_counterpoint.py) | [1 of 7](../../Rule30/WatchHeadCanalCounterpointField.lean "Rule30.WatchHeadCanalCounterpointField") |
+| [How long can two moving relay columns conceal a signal?](diagonal/README.md) | [watch_head_canal_diagonal.py](diagonal/watch_head_canal_diagonal.py) | [1 of 6](../../Rule30/WatchHeadCanalDiagonalTime.lean "Rule30.WatchHeadCanalDiagonalTime") |
+| [One clock for every assignment of timing flags](dilation/README.md) | [watch_head_canal_dilation.py](dilation/watch_head_canal_dilation.py) | [Open](../../Rule30/WatchHeadCanalDilationResult.lean "Rule30.WatchHeadCanalDilationResult") |
+| [A later live tap from a one-cell input](direct/README.md) | [watch_head_canal_direct.py](direct/watch_head_canal_direct.py) | [Open](../../Rule30/WatchHeadCanalDirectLive.lean "Rule30.WatchHeadCanalDirectLive") |
+| [Three consecutive moving taps at one fixed detector](dock/README.md) | [watch_head_canal_dock.py](dock/watch_head_canal_dock.py) | [Open](../../Rule30/WatchHeadCanalDockResult.lean "Rule30.WatchHeadCanalDockResult") |
+| [A generated 1 reaches the third trial](dock_echo/README.md) | [watch_head_canal_dock_echo.py](dock_echo/watch_head_canal_dock_echo.py) | [Open](../../Rule30/WatchHeadCanalDockEchoResult.lean "Rule30.WatchHeadCanalDockEchoResult") |
+| [A generated 1 writes the marked child](dock_seed/README.md) | [watch_head_canal_dock_seed.py](dock_seed/watch_head_canal_dock_seed.py) | [Open](../../Rule30/WatchHeadCanalDockSeedSpaceResult.lean "Rule30.WatchHeadCanalDockSeedSpaceResult") |
+| [Identify each reached command from fixed sites](dock_tag/README.md) | [watch_head_canal_dock_tag.py](dock_tag/watch_head_canal_dock_tag.py) | — |
+| [Two generated times on one oscillator](dual/README.md) | [watch_head_canal_dual.py](dual/watch_head_canal_dual.py) | [Open](../../Rule30/WatchHeadCanalDualResult.lean "Rule30.WatchHeadCanalDualResult") |
+| [A high decoy followed by a genuine rejection](duplex/README.md) | [watch_head_canal_duplex.py](duplex/watch_head_canal_duplex.py) | [Open](../../Rule30/WatchHeadCanalDuplexVerified.lean "Rule30.WatchHeadCanalDuplexVerified") |
+| [Two independent records and one detector](dyad/README.md) | [watch_head_canal_dyad.py](dyad/watch_head_canal_dyad.py) | [1 of 3](../../Rule30/WatchHeadCanalDyadContact.lean "Rule30.WatchHeadCanalDyadContact") |
+| [A live queue tap eventually moves beyond every fixed receiver](east/README.md) | [watch_head_canal_east.py](east/watch_head_canal_east.py) | [Open](../../Rule30/WatchHeadCanalEastResult.lean "Rule30.WatchHeadCanalEastResult") |
+| [A single cell reaches a live late queue command](edge/README.md) | — | [Open](../../Rule30/WatchHeadCanalEdgeWrites.lean "Rule30.WatchHeadCanalEdgeWrites") |
+| [A generated mark reaches the clock after a literal miss](encore/README.md) | [watch_head_canal_encore.py](encore/watch_head_canal_encore.py) | [1 of 5](../../Rule30/WatchHeadCanalEncoreResult.lean "Rule30.WatchHeadCanalEncoreResult") |
+| [Can the queue lay down return stations as it moves?](extension/README.md) | [watch_head_canal_extension.py](extension/watch_head_canal_extension.py) | [1 of 4](../../Rule30/WatchHeadCanalChimeExtension.lean "Rule30.WatchHeadCanalChimeExtension") |
+| [One moving path for many generated marker times](ferry/README.md) | [watch_head_canal_ferry.py](ferry/watch_head_canal_ferry.py) | [Open](../../Rule30/WatchHeadCanalFerryShield.lean "Rule30.WatchHeadCanalFerryShield") |
+| [One relay setup for every two-bit input](fork/README.md) | — | [Open](../../Rule30/WatchHeadCanalForkResult.lean "Rule30.WatchHeadCanalForkResult") |
+| [Four tapes on one physical patch](fork_full/README.md) | [watch_head_canal_fork_full.py](fork_full/watch_head_canal_fork_full.py) | — |
+| [The fastest first contact](frontier/README.md) | [watch_head_canal_frontier.py](frontier/watch_head_canal_frontier.py) | [1 of 6](../../Rule30/WatchHeadCanalFrontierLimit.lean "Rule30.WatchHeadCanalFrontierLimit") |
+| [A reading window that closes against every continuation](gap/README.md) | [watch_head_canal_gap.py](gap/watch_head_canal_gap.py) | [1 of 8](../../Rule30/WatchHeadCanalGapList.lean "Rule30.WatchHeadCanalGapList") |
+| [A second intervention separates local contact from transmission](gate/README.md) | [watch_head_canal_gate.py](gate/watch_head_canal_gate.py) | [Open](../../Rule30/WatchHeadCanalDeflect.lean "Rule30.WatchHeadCanalDeflect") |
+| [Independent data cells and an unknown first generated mark](grid/README.md) | [watch_head_canal_grid.py](grid/watch_head_canal_grid.py) | [Open](../../Rule30/WatchHeadCanalGridWindow.lean "Rule30.WatchHeadCanalGridWindow") |
+| [A fixed alarm for the first bit removed from a five-rule queue](harbor/README.md) | [watch_head_canal_harbor.py](harbor/watch_head_canal_harbor.py) | [Open](../../Rule30/WatchHeadCanalHarborGhost.lean "Rule30.WatchHeadCanalHarborGhost") |
+| [A timely report can be independent of the mark](harvest/README.md) | [watch_head_canal_harvest.py](harvest/watch_head_canal_harvest.py) | [Open](../../Rule30/WatchHeadCanalHarvestResult.lean "Rule30.WatchHeadCanalHarvestResult") |
+| [A generated bit from the eight-rule table](landing/README.md) | [watch_head_canal_landing.py](landing/watch_head_canal_landing.py) | [Open](../../Rule30/WatchHeadCanalLandingResult.lean "Rule30.WatchHeadCanalLandingResult") |
+| [A second generation returns west](lane/README.md) | [watch_head_canal_lane.py](lane/watch_head_canal_lane.py) | [Open](../../Rule30/WatchHeadCanalLaneResult.lean "Rule30.WatchHeadCanalLaneResult") |
+| [Three early interventions permanently silence the detector](lane_early/README.md) | [watch_head_canal_lane_early.py](lane_early/watch_head_canal_lane_early.py) | [Open](../../Rule30/WatchHeadCanalLaneEarly.lean "Rule30.WatchHeadCanalLaneEarly") |
+| [Comparing 10 and 00 with the same fixed detector](lane_full/README.md) | [watch_head_canal_lane_full.py](lane_full/watch_head_canal_lane_full.py) | [Open](../../Rule30/WatchHeadCanalLaneResult.lean "Rule30.WatchHeadCanalLaneResult") |
+| [Two input taps and two unbounded silent runs](lane_growth/README.md) | [watch_head_canal_lane_growth.py](lane_growth/watch_head_canal_lane_growth.py) | [Open](../../Rule30/WatchHeadCanalLaneGrowthResult.lean "Rule30.WatchHeadCanalLaneGrowthResult") |
+| [One western cell selects the second marker test](latch_memory/README.md) | [watch_head_canal_latch.py](latch_memory/watch_head_canal_latch.py) | [1 of 3](../../Rule30/WatchHeadCanalLatchMemory.lean "Rule30.WatchHeadCanalLatchMemory") |
+| [A first generated queue mark after arbitrarily many generations](layers/README.md) | [watch_head_canal_layers.py](layers/watch_head_canal_layers.py) | [Open](../../Rule30/WatchHeadCanalLayersReport.lean "Rule30.WatchHeadCanalLayersReport") |
+| [A stationary queue in the relay channel](meter/README.md) | [watch_head_canal_meter.py](meter/watch_head_canal_meter.py) | [1 of 11](../../Rule30/WatchHeadCanalMeterSource.lean "Rule30.WatchHeadCanalMeterSource") |
+| [One-bit, 13-tick receiver](meter_thirteen/README.md) | [watch_head_canal_meter_thirteen.py](meter_thirteen/watch_head_canal_meter_thirteen.py) | [1 of 8](../../Rule30/WatchHeadCanalMeterThirteenSync.lean "Rule30.WatchHeadCanalMeterThirteenSync") |
+| [A first empty tape and a stationary alarm at the same tick](meter_thirteen_cycle/README.md) | [watch_head_canal_meter_thirteen_cycle.py](meter_thirteen_cycle/watch_head_canal_meter_thirteen_cycle.py) | [1 of 8](../../Rule30/WatchHeadCanalMeterThirteenCycleRead.lean "Rule30.WatchHeadCanalMeterThirteenCycleRead") |
+| [Two generated slots drive a distant 13-tick receiver](meter_thirteen_link/README.md) | [watch_head_canal_meter_thirteen_link.py](meter_thirteen_link/watch_head_canal_meter_thirteen_link.py) | [1 of 6](../../Rule30/WatchHeadCanalMeterThirteenLinkRead.lean "Rule30.WatchHeadCanalMeterThirteenLinkRead") |
+| [Two first-empty dates from one 16-cell sender](meter_thirteen_split/README.md) | [watch_head_canal_meter_thirteen_split.py](meter_thirteen_split/watch_head_canal_meter_thirteen_split.py) | [1 of 7](../../Rule30/WatchHeadCanalMeterThirteenSplitSetup.lean "Rule30.WatchHeadCanalMeterThirteenSplitSetup") |
+| [Two generated arrival times on one return line](meter_thirteen_split_line/README.md) | [watch_head_canal_meter_thirteen_split_line.py](meter_thirteen_split_line/watch_head_canal_meter_thirteen_split_line.py) | [1 of 5](../../Rule30/WatchHeadCanalMeterThirteenSplitLineTable.lean "Rule30.WatchHeadCanalMeterThirteenSplitLineTable") |
+| [Two generated slots drive the 13-tick receiver](meter_thirteen_two/README.md) | [watch_head_canal_meter_thirteen_two.py](meter_thirteen_two/watch_head_canal_meter_thirteen_two.py) | [1 of 6](../../Rule30/WatchHeadCanalMeterThirteenTwoPort.lean "Rule30.WatchHeadCanalMeterThirteenTwoPort") |
+| [A three-cell vote drives a live queue](meter_vote/README.md) | [watch_head_canal_meter_vote.py](meter_vote/watch_head_canal_meter_vote.py) | [1 of 4](../../Rule30/WatchHeadCanalMeterVote.lean "Rule30.WatchHeadCanalMeterVote") |
+| [The least rate for one independently writable program switch](minimum/README.md) | — | [Open](../../Rule30/WatchHeadCanalMinimum.lean "Rule30.WatchHeadCanalMinimum") |
+| [One vertical clock for a queue and a two-counter machine](near/README.md) | [watch_head_canal_near.py](near/watch_head_canal_near.py) | [1 of 6](../../Rule30/WatchHeadCanalNearCommon.lean "Rule30.WatchHeadCanalNearCommon") |
+| [A 13-tick clock detects the first occupied mark](needle/README.md) | [watch_head_canal_needle.py](needle/watch_head_canal_needle.py) | [Open](../../Rule30/WatchHeadCanalNeedleResult.lean "Rule30.WatchHeadCanalNeedleResult") |
+| [A common phase for many different rejection sites](octet/README.md) | [watch_head_canal_octet.py](octet/watch_head_canal_octet.py) | [1 of 2](../../Rule30/SparseTag.lean "Rule30.SparseTag") |
+| [Exponentially many possible times of the first missed pulse](offset/README.md) | [watch_head_canal_offset.py](offset/watch_head_canal_offset.py) | [Open](../../Rule30/WatchHeadCanalOffsetResult.lean "Rule30.WatchHeadCanalOffsetResult") |
+| [A stationary receiver with an 11-tick period](oscillator/README.md) | [watch_head_canal_oscillator.py](oscillator/watch_head_canal_oscillator.py) | [1 of 4](../../Rule30/WatchHeadCanalOscillatorReport.lean "Rule30.WatchHeadCanalOscillatorReport") |
+| [A generated queue write reaches a stationary pair at arbitrary distance](overview/README.md) | [watch_head_canal.py](overview/watch_head_canal.py) | [1 of 4](../../Rule30/WatchHeadCanalTable.lean "Rule30.WatchHeadCanalTable") |
+| [A generated write after two full queue generations](parity/README.md) | [watch_head_canal_parity.py](parity/watch_head_canal_parity.py) | [Open](../../Rule30/WatchHeadCanalParityWrite.lean "Rule30.WatchHeadCanalParityWrite") |
+| [A raw high and the comparison results can each mislead](pivot/README.md) | [watch_head_canal_pivot.py](pivot/watch_head_canal_pivot.py) | [1 of 2](../../Rule30/SparseTag.lean "Rule30.SparseTag") |
+| [A three-cell vote on an unmodified clock](poll/README.md) | [watch_head_canal_poll.py](poll/watch_head_canal_poll.py) | [1 of 6](../../Rule30/WatchHeadCanalPollTape.lean "Rule30.WatchHeadCanalPollTape") |
+| [A passing delivery at the stationary clock](prime_wire/README.md) | [watch_head_canal_prime_wire.py](prime_wire/watch_head_canal_prime_wire.py) | [Open](../../Rule30/WatchHeadCanalPrimeWireLead.lean "Rule30.WatchHeadCanalPrimeWireLead") |
+| [First of two phase-zero candidates](priority/README.md) | [watch_head_canal_priority.py](priority/watch_head_canal_priority.py) | [Open](../../Rule30/WatchHeadCanalPriorityDecision.lean "Rule30.WatchHeadCanalPriorityDecision") |
+| [A later copy of a halt flag reaches a fixed clock](refrain/README.md) | [watch_head_canal_refrain.py](refrain/watch_head_canal_refrain.py) | [1 of 4](../../Rule30/WatchHeadCanalRefrainResult.lean "Rule30.WatchHeadCanalRefrainResult") |
+| [A three-cell code that repairs one wrong bit](repetition/README.md) | [watch_head_canal_repetition.py](repetition/watch_head_canal_repetition.py) | [1 of 3](../../Rule30/WatchHeadCanalRepetitionClock.lean "Rule30.WatchHeadCanalRepetitionClock") |
+| [Two physical reports from one halt signal transmitter](reprise/README.md) | [watch_head_canal_reprise.py](reprise/watch_head_canal_reprise.py) | [Open](../../Rule30/CompassQueueFlareRetryAnchor.lean "Rule30.CompassQueueFlareRetryAnchor") |
+| [Retiming a packet by one clock lap](retime/README.md) | [watch_head_canal_retime.py](retime/watch_head_canal_retime.py) | [1 of 8](../../Rule30/WatchHeadCanalRetimeTable.lean "Rule30.WatchHeadCanalRetimeTable") |
+| [Four timing operations that leave an idle line unchanged](retime_silent/README.md) | [watch_head_canal_retime_silent.py](retime_silent/watch_head_canal_retime_silent.py) | [1 of 3](../../Rule30/WatchHeadCanalRetimeTable.lean "Rule30.WatchHeadCanalRetimeTable") |
+| [A bound from both ends of the computation](reverse/README.md) | [watch_head_canal_reverse.py](reverse/watch_head_canal_reverse.py) | [1 of 6](../../Rule30/WatchHeadCanalFrontierSync.lean "Rule30.WatchHeadCanalFrontierSync") |
+| [Two moving columns on a periodic relay background](rigidity/README.md) | [watch_head_canal_rigidity.py](rigidity/watch_head_canal_rigidity.py) | [Open](../../Rule30/CompassQueueFlareCoastRules.lean "Rule30.CompassQueueFlareCoastRules") |
+| [A fixed receiver watches sites 0 and 1 at every tick](runway/README.md) | [watch_head_canal_runway_double.py](runway/watch_head_canal_runway_double.py) | [Open](../../Rule30/WatchHeadCanalRunwayResult.lean "Rule30.WatchHeadCanalRunwayResult") |
+| [Follow a generated child all the way to the origin](runway_full/README.md) | [watch_head_canal_runway_full.py](runway_full/watch_head_canal_runway_full.py) | — |
+| [Arbitrarily many writes and misses before a relay signal](sluice/README.md) | [watch_head_canal_sluice.py](sluice/watch_head_canal_sluice.py) | [Open](../../Rule30/WatchHeadCanalSluiceResult.lean "Rule30.WatchHeadCanalSluiceResult") |
+| [One occupancy bit and one scheduled alarm](solo/README.md) | [watch_head_canal_solo.py](solo/watch_head_canal_solo.py) | [Open](../../Rule30/WatchHeadCanalSoloResult.lean "Rule30.WatchHeadCanalSoloResult") |
+| [A westbound sender that can keep listening](solo_armed/README.md) | [watch_head_canal_solo_armed.py](solo_armed/watch_head_canal_solo_armed.py) | [1 of 7](../../Rule30/WatchHeadCanalSoloArmedResult.lean "Rule30.WatchHeadCanalSoloArmedResult") |
+| [An eight-rule sample selects its own retry](solo_choice/README.md) | [watch_head_canal_solo_choice.py](solo_choice/watch_head_canal_solo_choice.py) | [1 of 4](../../Rule30/WatchHeadCanalSoloChoiceResult.lean "Rule30.WatchHeadCanalSoloChoiceResult") |
+| [An eight-rule bit crosses twenty listening intervals](solo_edge/README.md) | [watch_head_canal_solo_edge.py](solo_edge/watch_head_canal_solo_edge.py) | [1 of 8](../../Rule30/WatchHeadCanalSoloEdgeTrack.lean "Rule30.WatchHeadCanalSoloEdgeTrack") |
+| [Exactly three opportunities at a stationary clock](solo_exact/README.md) | [watch_head_canal_solo_exact.py](solo_exact/watch_head_canal_solo_exact.py) | [1 of 10](../../Rule30/WatchHeadCanalSoloExactResult.lean "Rule30.WatchHeadCanalSoloExactResult") |
+| [Three misses are possible. A fourth is impossible at this spacing.](solo_limit_four/README.md) | [watch_head_canal_solo_limit_four.py](solo_limit_four/watch_head_canal_solo_limit_four.py) | [1 of 7](../../Rule30/WatchHeadCanalSoloLimitFourBound.lean "Rule30.WatchHeadCanalSoloLimitFourBound") |
+| [A quiet first trial rules out a later retry](solo_lock/README.md) | [watch_head_canal_solo_lock.py](solo_lock/watch_head_canal_solo_lock.py) | [1 of 5](../../Rule30/WatchHeadCanalSoloLockResult.lean "Rule30.WatchHeadCanalSoloLockResult") |
+| [Two empty checks followed by a physical eight-rule decision](solo_retry/README.md) | [watch_head_canal_solo_retry.py](solo_retry/watch_head_canal_solo_retry.py) | [1 of 9](../../Rule30/WatchHeadCanalSoloRetryExact.lean "Rule30.WatchHeadCanalSoloRetryExact") |
+| [Two possible timings within one eight-rule command](solo_tandem/README.md) | [watch_head_canal_solo_tandem.py](solo_tandem/watch_head_canal_solo_tandem.py) | [1 of 4](../../Rule30/WatchHeadCanalSoloTandemResult.lean "Rule30.WatchHeadCanalSoloTandemResult") |
+| [Sampling three queue classes in two ticks](solo_trident/README.md) | [watch_head_canal_solo_trident.py](solo_trident/watch_head_canal_solo_trident.py) | [1 of 9](../../Rule30/WatchHeadCanalSoloTridentWave.lean "Rule30.WatchHeadCanalSoloTridentWave") |
+| [Which changes on a moving tap can break the 137-tick clock?](solo_triple/README.md) | [watch_head_canal_solo_triple.py](solo_triple/watch_head_canal_solo_triple.py) | [Open](../../Rule30/WatchHeadCanalSoloTripleResult.lean "Rule30.WatchHeadCanalSoloTripleResult") |
+| [A repeating listening state with a generated ninth decision](solo_wait/README.md) | [watch_head_canal_solo_wait.py](solo_wait/watch_head_canal_solo_wait.py) | [1 of 4](../../Rule30/WatchHeadCanalSoloWaitResult.lean "Rule30.WatchHeadCanalSoloWaitResult") |
+| [How much return time does a genuine queue tap need?](speed/README.md) | [watch_head_canal_speed.py](speed/watch_head_canal_speed.py) | [1 of 4](../../Rule30/WatchHeadCanalSpeedLength.lean "Rule30.WatchHeadCanalSpeedLength") |
+| [A 40-cell input drives a clock on fifteen tapes](spindle/README.md) | [watch_head_canal_spindle.py](spindle/watch_head_canal_spindle.py) | [Open](../../Rule30/WatchHeadCanalSpindleResult.lean "Rule30.WatchHeadCanalSpindleResult") |
+| [A 36-rule cyclic tag system with two changed cells](split/README.md) | [watch_head_canal_split.py](split/watch_head_canal_split.py) | [1 of 4](../../Rule30/WatchHeadCanalSplit.lean "Rule30.WatchHeadCanalSplit") |
+| [One marked four-rule program on six input tapes](sprout/README.md) | [watch_head_canal_sprout_full.py](sprout/watch_head_canal_sprout_full.py) · [watch_head_canal_sprout_strip.py](sprout/watch_head_canal_sprout_strip.py) | [Open](../../Rule30/WatchHeadCanalSproutResult.lean "Rule30.WatchHeadCanalSproutResult") |
+| [A clock breaks after arbitrarily many passes](square/README.md) | [watch_head_canal_square.py](square/watch_head_canal_square.py) | [Open](../../Rule30/WatchHeadCanalSquareAdvice.lean "Rule30.WatchHeadCanalSquareAdvice") |
+| [A fixed detector can miss arbitrarily late marks](stem/README.md) | [watch_head_canal_stem.py](stem/watch_head_canal_stem.py) | [Open](../../Rule30/WatchHeadCanalStemResult.lean "Rule30.WatchHeadCanalStemResult") |
+| [Commands completed while a packet travels](stream/README.md) | [watch_head_canal_stream.py](stream/watch_head_canal_stream.py) | [Open](../../Rule30/WatchHeadCanalVisits.lean "Rule30.WatchHeadCanalVisits") |
+| [One return from a moving queue](study_return/README.md) | [watch_head_canal_return.py](study_return/watch_head_canal_return.py) | [1 of 3](../../Rule30/Front.lean "Rule30.Front") |
+| [A stationary test at every reached phase-one command](sync/README.md) | [watch_head_canal_sync.py](sync/watch_head_canal_sync.py) | [Open](../../Rule30/WatchHeadCanalSyncEdit.lean "Rule30.WatchHeadCanalSyncEdit") |
+| [A protected relay input for a nonregular family of tapes](tide/README.md) | [watch_head_canal_tide.py](tide/watch_head_canal_tide.py) | [Open](../../Rule30/WatchHeadCanalTideResult.lean "Rule30.WatchHeadCanalTideResult") |
+| [Two generated contacts launch a westward packet](tow/README.md) | [watch_head_canal_tow.py](tow/watch_head_canal_tow.py) | [Open](../../Rule30/WatchHeadCanalTowResult.lean "Rule30.WatchHeadCanalTowResult") |
+| [The first clock interruption in one column](tow_chime/README.md) | [watch_head_canal_tow_chime.py](tow_chime/watch_head_canal_tow_chime.py) | [Open](../../Rule30/WatchHeadCanalTowChimeSpan.lean "Rule30.WatchHeadCanalTowChimeSpan") |
+| [Three independent taps and a real earlier append](triple/README.md) | [watch_head_canal_triple.py](triple/watch_head_canal_triple.py) | [Open](../../Rule30/WatchHeadCanalTripleEarly.lean "Rule30.WatchHeadCanalTripleEarly") |
+| [Two computed bits drive one stationary clock](twin_gate/README.md) | [watch_head_canal_twin_gate.py](twin_gate/watch_head_canal_twin_gate.py) | [1 of 6](../../Rule30/WatchHeadCanalTwinGate.lean "Rule30.WatchHeadCanalTwinGate") |
+| [Hold a generated request for any number of clock laps](twin_gate_hold/README.md) | [watch_head_canal_twin_gate_hold.py](twin_gate_hold/watch_head_canal_twin_gate_hold.py) | [1 of 6](../../Rule30/WatchHeadCanalTwinGateHold.lean "Rule30.WatchHeadCanalTwinGateHold") |
+| [A generated result reaches a distant clock](twin_gate_line/README.md) | [watch_head_canal_twin_gate_line.py](twin_gate_line/watch_head_canal_twin_gate_line.py) | [1 of 5](../../Rule30/WatchHeadCanalTwinGateLineCheck.lean "Rule30.WatchHeadCanalTwinGateLineCheck") |
+| [Two samples of one returning signal](twin_gate_rail/README.md) | [watch_head_canal_twin_gate_rail.py](twin_gate_rail/watch_head_canal_twin_gate_rail.py) | [1 of 7](../../Rule30/WatchHeadCanalTwinGateRail.lean "Rule30.WatchHeadCanalTwinGateRail") |
+| [A stationary alarm for an arbitrary two-register program](twin_nor/README.md) | [watch_head_canal_twin_nor.py](twin_nor/watch_head_canal_twin_nor.py) | [1 of 9](../../Rule30/WatchHeadCanalTwinNorTable.lean "Rule30.WatchHeadCanalTwinNorTable") |
+| [Two generated cells choose early, late or never](twin_nor_dial/README.md) | [watch_head_canal_twin_nor_dial.py](twin_nor_dial/watch_head_canal_twin_nor_dial.py) | [1 of 8](../../Rule30/WatchHeadCanalTwinNorDialResult.lean "Rule30.WatchHeadCanalTwinNorDialResult") |
+| [Two generated tag letters survive an arbitrarily long drain](twin_nor_fifo/README.md) | [watch_head_canal_twin_nor_fifo.py](twin_nor_fifo/watch_head_canal_twin_nor_fifo.py) | [1 of 8](../../Rule30/WatchHeadCanalTwinNorFIFOResult.lean "Rule30.WatchHeadCanalTwinNorFIFOResult") |
+| [A two-register program supplies a cyclic tag tape](twin_nor_tag/README.md) | [watch_head_canal_twin_nor_tag.py](twin_nor_tag/watch_head_canal_twin_nor_tag.py) | [1 of 5](../../Rule30/WatchHeadCanalTwinNorTagResult.lean "Rule30.WatchHeadCanalTwinNorTagResult") |
+| [Two generated tag letters choose the halt time or prevent it](twin_nor_timing/README.md) | [watch_head_canal_twin_nor_timing.py](twin_nor_timing/watch_head_canal_twin_nor_timing.py) | [1 of 7](../../Rule30/WatchHeadCanalTwinNorTimingResult.lean "Rule30.WatchHeadCanalTwinNorTimingResult") |
+| [Three tag commands and a writable result](twin_nor_write/README.md) | [watch_head_canal_twin_nor_write.py](twin_nor_write/watch_head_canal_twin_nor_write.py) | [1 of 5](../../Rule30/WatchHeadCanalTwinNorWriteResult.lean "Rule30.WatchHeadCanalTwinNorWriteResult") |
+| [Two moving signals in the five-rule system](unison/README.md) | [watch_head_canal_unison.py](unison/watch_head_canal_unison.py) | [1 of 6](../../Rule30/WatchHeadCanalUnisonCode.lean "Rule30.WatchHeadCanalUnisonCode") |
+| [A fixed phase cannot authenticate the translated moving alarm](unison_phase/README.md) | [watch_head_canal_unison_phase.py](unison_phase/watch_head_canal_unison_phase.py) | [1 of 4](../../Rule30/WatchHeadCanalUnisonPhaseDemo.lean "Rule30.WatchHeadCanalUnisonPhaseDemo") |
+| [A five-zero alarm that resets automatically](welcome/README.md) | [watch_head_canal_welcome.py](welcome/watch_head_canal_welcome.py) | [Open](../../Rule30/WatchHeadCanalWelcomeResult.lean "Rule30.WatchHeadCanalWelcomeResult") |
+| [One program bit and two input bits drive a relay](wire/README.md) | [watch_head_canal_wire_strip.py](wire/watch_head_canal_wire_strip.py) | [Open](../../Rule30/WatchHeadCanalWireResult.lean "Rule30.WatchHeadCanalWireResult") |
+| [How much of a program is in one cell?](wire_full/README.md) | [watch_head_canal_wire_full.py](wire_full/watch_head_canal_wire_full.py) | [1 of 3](../../Rule30/WatchHeadCanalWireSteer.lean "Rule30.WatchHeadCanalWireSteer") |

@@ -51,6 +51,6 @@ effect on the alarm from a launch edit alone.
 ## Verification
 
 Build `Rule30.CopperGuardDuetSimulation` with Lake. The Python
-test `tests/test_copper_guard_duet.py` also compares scalar and
+test `tests/python/copper_guard/test_copper_guard_duet.py` also compares scalar and
 native replay of the transition train through the four-tick
 outlet. The full queue and receiver are covered by the Lean proof.

@@ -87,7 +87,7 @@ the four-sample detector and the head column all refer to one seed.
 ```sh
 make orbit_fast preload_fast
 python3 -m research double_relay_lamp
-python3 -m unittest tests.test_double_relay_lamp
+python3 -m unittest tests.python.double_relay.test_double_relay_lamp
 lake build Rule30.DoubleRelayLampExamples
 ```
 

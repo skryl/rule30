@@ -57,7 +57,7 @@ listens only at residue 0 would miss every first clearance.
 Run `python -m research compass_siren_retry --skip 300 --phase 13` to compute
 the exact dates with arbitrary-precision integers. The script starts
 with 755 flags, discards 300 and finds phase 13 at compiled visit 4904.
-It calculates dates from the verified law. The [tests](../../../tests/test_compass_siren_retry.py)
+It calculates dates from the verified law. The [tests](../../../tests/python/compass/test_compass_siren_retry.py)
 also compare with the literal cyclic tag transitions and an independent
 next-multiple calculation. The Rule 30 cones rapidly become far too
 large for direct simulation.

@@ -62,7 +62,7 @@ k independent input choices in this experiment are interventions.
 * [Replay](march_tap.py) from 00 with repeated copies generates 010.
   At tick 2296 the register is 11 and the three archive sites read
   100. Flipping only headers 0 and 1 leaves the register at 11 but
-  changes the archive to 010. The [tests](../../../tests/test_march_tap.py)
+  changes the archive to 010. The [tests](../../../tests/python/march/test_march_tap.py)
   check all eight three-command cases and delayed replays.
 
 ```sh

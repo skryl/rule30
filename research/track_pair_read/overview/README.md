@@ -182,7 +182,7 @@ Run from the repository root with the normal Lean dependencies available.
 ```sh
 lake build Rule30.TrackPairReadPlain
 make orbit_fast
-python -m unittest tests.test_track_pair_read tests.test_track_pair_read_serial tests.test_track_pair_read_four -v
+python -m unittest tests.python.track_pair_read.test_track_pair_read tests.python.track_pair_read.test_track_pair_read_serial tests.python.track_pair_read.test_track_pair_read_four -v
 ```
 
 The raw tests use the original finite photograph dates. An explicit
@@ -240,7 +240,7 @@ states and the ordinary-tick input convention are identical for both.
 
 ```sh
 lake build Rule30.TrackPairReadShortResult
-python -m unittest tests.test_track_pair_read_short -v
+python -m unittest tests.python.track_pair_read.test_track_pair_read_short -v
 ```
 
 The last test evolves the entire required moving strip of two Rule 30
@@ -299,5 +299,5 @@ is the same as for the original path.
 
 ```sh
 lake build Rule30.TrackPairReadStretchResult
-python -m unittest tests.test_track_pair_read_stretch -v
+python -m unittest tests.python.track_pair_read.test_track_pair_read_stretch -v
 ```

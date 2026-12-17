@@ -116,5 +116,5 @@ many copies of each unary variable.
 ```sh
 lake build Rule30.Diophantine
 make orbit_fast
-python3 -m unittest tests.test_orbits tests.test_polynomial
+python3 -m unittest tests.python.general.test_orbits tests.python.general.test_polynomial
 ```

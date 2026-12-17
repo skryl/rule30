@@ -16,7 +16,7 @@ silence of a fixed alarm between checkpoints.
 
 ```sh
 lake build Rule30.TwoExpandReceiver
-python -m unittest tests.test_two_expand
+python -m unittest tests.python.two.test_two_expand
 python -m research two_expand 2 1
 ```
 

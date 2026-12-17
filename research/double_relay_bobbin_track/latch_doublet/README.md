@@ -64,6 +64,6 @@ second high of each pair except for every ninth pair, where both survive.
 With payload `010` and input `00000` the first 441 commands give reports
 on commands 200, 274 and 360. The report at 200 crosses a pair boundary.
 With input `00100` there are none. The
-[tests](../../../tests/test_double_relay_bobbin_track_latch_doublet.py) reconstruct
+[tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_latch_doublet.py) reconstruct
 both dates independently from the full current tape, and keep just three
 pulses at the two distortion limits.

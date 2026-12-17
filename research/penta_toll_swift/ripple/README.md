@@ -243,8 +243,8 @@ python3 -m research penta_toll_swift_boot_ripple 1 30 --total 0
 python3 -m research penta_toll_swift_boot_ripple 1 --total 0
 python3 -m research penta_toll_swift_boot_ripple 1 8 11 --shared 0
 python3 -m research penta_toll_swift_boot_ripple 0 8 11 --move 0
-python3 paper/counter-feedback.py --check
-node tests/test_counter_feedback.mjs
+python3 scripts/site/counter-feedback.py --check
+node tests/site/test_counter_feedback.mjs
 ```
 
 The browser data consist of 51 windows, each 52 adjacent cells at

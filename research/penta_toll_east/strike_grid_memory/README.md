@@ -126,7 +126,7 @@ the result.
 
 ```sh
 make orbit_fast preload_fast
-python -m unittest tests.test_penta_toll_east_strike_grid_memory -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_memory -v
 python -m research penta_toll_east_strike_grid_memory 0000011 --scan
 python -m research penta_toll_east_strike_grid_memory "" --scan
 python -m research penta_toll_east_strike_grid_memory 0000011 --initial 1 --scan

@@ -8,7 +8,7 @@ logarithmically with the initial separation.
 
 ```sh
 lake build Rule30.DoubleTapeStridePair
-python -m unittest tests.test_double_tape_stride
+python -m unittest tests.python.double_tape.test_double_tape_stride
 python -m research double_tape_stride 4
 ```
 

@@ -68,6 +68,6 @@ Run `python3 -m research canal_climb_relay` for NOR followed by eleven holds.
 The four inputs share one strip. On 00 the last gate produces 1 at
 (336, 2707) and the first `000` ends at tick 8774. The other three
 inputs stay silent. Add `-m 1` for 27 resets and a first report at
-20461. [Tests](../../../tests/test_canal_climb_relay.py) replay the ordinary
+20461. [Tests](../../../tests/python/canal/test_canal_climb_relay.py) replay the ordinary
 rows, arbitrary tails and a one-cell diagnostic veto. Finite replays
 check timing. The infinite silence result is in Lean.

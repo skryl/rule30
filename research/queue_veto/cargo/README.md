@@ -94,5 +94,5 @@ the terminal tap at −54. It then replays the true eastern suffix with
 a shortened two-hop return. The first alarm there is at tick 330,
 followed by a missed heartbeat at 331. Neither the control nor the
 veto fires in that replay. The full scheduled flight and the infinite
-quiet claim are proved in Lean. The [tests](../../../tests/test_queue_veto_cargo.py)
+quiet claim are proved in Lean. The [tests](../../../tests/python/queue_veto/test_queue_veto_cargo.py)
 also check source accounting and every appointment through n = 5.

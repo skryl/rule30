@@ -43,5 +43,5 @@ empty. The tag transition must assign the empty state to phase 5.
 
 Run `python -m research tag_relay_apex_beat --right 01100101 --end 3000` to compare
 every sample for every phase with the reference. The underlying row
-evolves without edits. The [tests](../../../tests/test_tag_relay_apex_beat.py)
+evolves without edits. The [tests](../../../tests/python/tag_relay_apex/test_tag_relay_apex_beat.py)
 also exercise the scalar implementation and check shorter words.

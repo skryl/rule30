@@ -68,7 +68,7 @@ The [replay](cyclic_scan_canal.py) samples a single exact cone,
 including every alarm tick, the operand and queue on every lap,
 the raw contact and panel, and all pending and arriving letters.
 The source calculation checks those values after the replay.
-[Tests](../../../tests/test_cyclic_scan_canal.py) include direct Python
+[Tests](../../../tests/python/cyclic/test_cyclic_scan_canal.py) include direct Python
 evolution and accelerated whole-cone trials. Permanent conclusions
 are Lean proofs.
 

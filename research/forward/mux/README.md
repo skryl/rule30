@@ -128,6 +128,6 @@ the ordinary physical light cone when `orbit_fast` is built.
 make orbit_fast
 python3 -m research forward_mux --native
 python3 -m unittest discover -s tests -p 'test_forward_mux.py'
-g++ -std=c++17 -O3 -march=native tests/forward_mux_replay.cpp -o /tmp/mux
+g++ -std=c++17 -O3 -march=native tests/native/forward_mux_replay.cpp -o /tmp/mux
 /tmp/mux
 ```

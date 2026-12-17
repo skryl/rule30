@@ -24,7 +24,7 @@ A listener may miss early reports while synchronizing. The proof supplies no sho
 
 [Solo](../../../Rule30/TrackFlagSoloReader.lean) and [Pocket](../../../Rule30/TrackFlagPocketReader.lean) alone assume that their first delivered bit begins a packet. A fresh listener may arrive anywhere in a 16-bit packet. Without a boundary check this can cause an incorrect positive.
 
-For example, take the cyclic tag table with sole appendant 001 and initial word 1. Its words repeat 1, 001, 01, 1. The candidate square with rows 1, empty, empty, empty matches the input and is delivered. Begin the unguarded receivers at slot 9, with slots numbered from zero. Both report incorrectly on slot 24 in the [reduced replay](../../../tests/test_track_flag_fresh.py). The fresh receivers stay silent.
+For example, take the cyclic tag table with sole appendant 001 and initial word 1. Its words repeat 1, 001, 01, 1. The candidate square with rows 1, empty, empty, empty matches the input and is delivered. Begin the unguarded receivers at slot 9, with slots numbered from zero. Both report incorrectly on slot 24 in the [reduced replay](../../../tests/python/track_flag/test_track_flag_fresh.py). The fresh receivers stay silent.
 
 The [additional latch](../../../Rule30/TrackFlagFreshLatch.lean) has ten waiting states. It solves the problem on the same path.
 
@@ -65,4 +65,4 @@ python -m unittest discover -s tests -p test_track_flag_fresh.py -v
 
 [FreshPocket](track_flag_fresh.py) carries a single integer initialized to zero. For a fixed program, each call `state, report = listener.step(state, bit)` advances it by one ordinary sample. [FreshSolo](track_flag_fresh.py) uses `listener.read(bit)`.
 
-The [Pocket tests](../../../tests/test_track_flag_pocket.py) explore the reachable marker product, all 4099 prefixes and every 12-bit packet on several small tables. The [fresh-start tests](../../../tests/test_track_flag_fresh.py) cover ordinary finite traces and reduced matched blocks, every payload phase, all tick positions of a critical opening, divergent and terminating examples, and the unguarded false positive above. Reduced blocks omit coasts and shorten proved quiet bands. They retain all receiver state across windows. The full ordinary-time claims come from the Lean proofs.
+The [Pocket tests](../../../tests/python/track_flag/test_track_flag_pocket.py) explore the reachable marker product, all 4099 prefixes and every 12-bit packet on several small tables. The [fresh-start tests](../../../tests/python/track_flag/test_track_flag_fresh.py) cover ordinary finite traces and reduced matched blocks, every payload phase, all tick positions of a critical opening, divergent and terminating examples, and the unguarded false positive above. Reduced blocks omit coasts and shorten proved quiet bands. They retain all receiver state across windows. The full ordinary-time claims come from the Lean proofs.

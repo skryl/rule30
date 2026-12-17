@@ -45,6 +45,6 @@ stationary column throughout that return are separate problems.
 
 ```sh
 python3 -m research tag_relay_apex_launch --right 1101101
-python3 -m unittest tests.test_tag_relay_apex_launch
+python3 -m unittest tests.python.tag_relay_apex.test_tag_relay_apex_launch
 lake build Rule30.TagRelayApexRead
 ```

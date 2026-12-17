@@ -78,7 +78,7 @@ make orbit_fast preload_fast
 python -m research double_relay_bobbin_track_seven_wheel_jet --plans
 python -m research double_relay_bobbin_track_seven_wheel_jet
 python -m research double_relay_bobbin_track_seven_wheel_jet --absolute
-python -m unittest tests.test_double_relay_bobbin_track_seven_wheel_jet
+python -m unittest tests.python.double_relay_bobbin_track.test_double_relay_bobbin_track_seven_wheel_jet
 ```
 
 The plan check evaluates the two extreme tap positions on a small

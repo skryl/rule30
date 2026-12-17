@@ -135,7 +135,7 @@ empty. The rear pair supplies contacts for timing the writes.
 Neither pair alters any cell. This example tests for an empty tape.
 
 To reproduce all four windows, run `make orbit_fast`, then
-`python3 paper/queue-diagram.py --check`. The generator checks
+`python3 scripts/site/queue-diagram.py --check`. The generator checks
 both probes against an independent replay before drawing them.
 
 ~~~bash

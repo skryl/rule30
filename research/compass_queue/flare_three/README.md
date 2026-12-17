@@ -55,4 +55,4 @@ ordering and does not sample the later generated cell.
 
 The Lean entry point is `Rule30.CompassQueueFlareThreeExamples`.
 The eight exact initial rows, header checks and finite source
-comparisons are exercised by `tests/test_compass_queue_flare_three.py`.
+comparisons are exercised by `tests/python/compass_queue/test_compass_queue_flare_three.py`.

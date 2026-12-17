@@ -90,7 +90,7 @@ python3 -m unittest discover -s tests -p test_quad_branch.py
 ```
 
 [The encoder and replay](quad_branch.py) use the existing native
-inverse and forward runners when available. [The tests](../../../tests/test_quad_branch.py)
+inverse and forward runners when available. [The tests](../../../tests/python/quad/test_quad_branch.py)
 also compare the native inverse with a separate temporal-column
 calculation. Single-cell flips in the tests are diagnostic.
 

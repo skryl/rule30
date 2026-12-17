@@ -81,7 +81,7 @@ and the indefinite retention theorem.
 
 ```sh
 lake build Rule30.MovingReelSparkRegister
-python3 -m unittest tests.test_moving_reel_spark
+python3 -m unittest tests.python.moving_reel.test_moving_reel_spark
 python3 -m research moving_reel_spark 101 --source --full
 python3 -m research moving_reel_spark 100 --source --full
 ```

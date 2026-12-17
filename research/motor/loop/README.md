@@ -93,7 +93,7 @@ checks every extension of each retained pattern.
 
 This covers all suffixes with at most 17 free bits in the first
 check and 12 in the second. The Lean kernel evaluates the packed
-checks. The [Python tests](../../../tests/test_motor_loop.py) also replay
+checks. The [Python tests](../../../tests/python/motor/test_motor_loop.py) also replay
 whole words with the native Rule 30 runner.
 
 For the gate use x = 0x715a24 + A + 2B + 2^36 u. The two input

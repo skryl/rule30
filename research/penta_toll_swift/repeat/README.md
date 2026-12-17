@@ -35,7 +35,7 @@ The new receiver requires h to be marked. It opens just when j modulo
 ## Checks and limits
 
 ```sh
-python3 -m unittest tests.test_penta_toll_swift_repeat -v
+python3 -m unittest tests.python.penta_toll_swift.test_penta_toll_swift_repeat -v
 python3 -m research penta_toll_swift_repeat --visits 125
 ```
 
@@ -156,7 +156,7 @@ does not establish causal transport or the universal return law.
 ```
 python3 -m research penta_toll_swift_repeat_pulse --diagnostics
 python3 -m research penta_toll_swift_repeat_wire
-python3 -m unittest tests.test_penta_toll_swift_repeat_wire -v
+python3 -m unittest tests.python.penta_toll_swift.test_penta_toll_swift_repeat_wire -v
 ```
 
 ## One bit on a path determined by time
@@ -222,5 +222,5 @@ condition to interpret that signal as a two-counter answer.
 
 ```sh
 python3 -m research penta_toll_swift_repeat_path
-python3 -m unittest tests.test_penta_toll_swift_repeat_path -v
+python3 -m unittest tests.python.penta_toll_swift.test_penta_toll_swift_repeat_path -v
 ```

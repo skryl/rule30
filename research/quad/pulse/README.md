@@ -2,7 +2,7 @@
 
 Observe a single column from tick zero. Replay checks compare the measured pulse to the expected arrival time.
 
-[Source](quad_pulse.py) · [Tests](../../../tests/test_quad_pulse.py) · [Build guide](../../../guide/build.md)
+[Source](quad_pulse.py) · [Tests](../../../tests/python/quad/test_quad_pulse.py) · [Build guide](../../../guide/build.md)
 
 From the repository root, run
 

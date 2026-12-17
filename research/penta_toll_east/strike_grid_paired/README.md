@@ -79,7 +79,7 @@ changes between rows.
 | `0100011` | `11` | `111` |
 
 This finite control is checked by
-[test_heartbeat](../../../tests/test_penta_toll_east_strike_grid_memory.py).
+[test_heartbeat](../../../tests/python/penta_toll_east/test_penta_toll_east_strike_grid_memory.py).
 The first pickup is high on both rows. The second pickup determines
 whether the next two beats disappear.
 
@@ -92,7 +92,7 @@ long-term delivery and exclusion of unrelated contacts open.
 
 ```sh
 make orbit_fast preload_fast
-python -m unittest tests.test_penta_toll_east_strike_grid_memory -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_memory -v
 python -m research penta_toll_east_strike_grid_memory 0000011 --heartbeat --latch 6 --scan
 python -m research track_lyric_sender --fixed-prefix 19 --memory paired
 python -m research track_lyric_sender --fixed-prefix 19 --memory heartbeat

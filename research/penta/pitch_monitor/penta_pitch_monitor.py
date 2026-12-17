@@ -1,7 +1,7 @@
 """Sparse event replay of Pitch's single shared line.
 
 Skip empty slots and use the proved tap laws. For independent raw
-checks of those laws, see the full cones in tests/test_penta_pitch.py.
+checks of those laws, see the full cones in tests/python/penta/test_penta_pitch.py.
 This is an assisted machine.
 """
 from argparse import ArgumentParser

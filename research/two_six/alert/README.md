@@ -81,6 +81,6 @@ to a short finite cone. Rightmost disagreement persists in the
 moving frame, so these two matches and the known header determine
 the whole relevant input suffix. That suffices to check every
 stationary reading up to tick 38, without expanding the triangular
-loader. The [scalar tests](../../../tests/test_two_six_alert.py) also replay
+loader. The [scalar tests](../../../tests/python/two_six/test_two_six_alert.py) also replay
 both paths through the final emitted digit. The [cross-check](../../../tests/crosscheck.py)
 compares all 24 receiver trials and the late-hit input suffix.

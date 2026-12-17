@@ -70,7 +70,7 @@ python3 -m unittest discover -s tests -p test_hidden_tile_acorn.py
 ~~~
 
 For the longer layout with a zero continuation, the [ordinary
-replay](../../../tests/test_hidden_tile_acorn.py) finds reports at 42 and
+replay](../../../tests/python/hidden_tile/test_hidden_tile_acorn.py) finds reports at 42 and
 1252 on 00. It also finds a report at 1450 on 10. The two specified
 inputs determine the first two samples only. Using this coincidence
 test for cyclic tag halting would require qualifying the whole

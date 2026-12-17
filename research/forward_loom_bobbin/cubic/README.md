@@ -4,7 +4,7 @@
 [Size proof](../../../Rule30/ForwardLoomBobbinCubicBound.lean) ·
 [Whole-tape theorem](../../../Rule30/ForwardLoomBobbinCubicReplay.lean) ·
 [Replay](forward_loom_bobbin_cubic.py) ·
-[Tests](../../../tests/test_forward_loom_bobbin_cubic.py)
+[Tests](../../../tests/python/forward_loom_bobbin/test_forward_loom_bobbin_cubic.py)
 
 The five ordinary [Bobbin rules](../fifo/README.md) can release
 k copies of residue 3 at the end of sweep 2n using **at most 35n³+k
@@ -29,7 +29,7 @@ sweep count is different from a binary command count.
 ```sh
 python3 -m research forward_loom_bobbin_cubic 010100001 --delay 8 --extra 1000
 python3 -m research forward_loom_bobbin_cubic 010100000 --delay 8 --extra 1000
-python3 -m unittest tests.test_forward_loom_bobbin_cubic
+python3 -m unittest tests.python.forward_loom_bobbin.test_forward_loom_bobbin_cubic
 ```
 
 The two installations both have 6,265 binary cells. Changing the last

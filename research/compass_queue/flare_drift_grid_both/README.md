@@ -57,7 +57,7 @@ low among sites 2+429q for q from 0 through 7m+6.
 cover every live step and every marked step through the empty row.
 [Replay](compass_queue_flare_drift_grid_both.py) samples ordinary
 Rule 30 first. It compares the decoded states with an independent tag
-computation afterward. [Tests](../../../tests/test_compass_queue_flare_drift_grid_both.py)
+computation afterward. [Tests](../../../tests/python/compass_queue/test_compass_queue_flare_drift_grid_both.py)
 cover the three cases and their physical differences.
 
 The spacing encodes the closed forms for one exceptional pair.

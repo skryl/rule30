@@ -961,7 +961,7 @@ store.
 A direct route to the source theorem starts with one complete pass over a cyclic tag tape.
 A pass can rebuild the queue from left to right. The active phase,
 the distinction between zero and padding, and every marked event must
-survive into the next pass. The [whitepaper](https://rule30.computer/rule30-computer.pdf#page=124)
+survive into the next pass. The [book](https://rule30.computer/rule30-computer.pdf#page=139)
 describes this route and four alternatives.
 
 | Part of the argument | Status |
@@ -1582,7 +1582,7 @@ The [separate Z3 experiment](../../../results/exteriors.jsonl) leaves the shared
 exterior bits free over the entire cone of the six shortest inputs. The
 `exact` mode requires a single block per symbol. The flexible mode permits
 multiple blocks per symbol. Four-bit slots can pass these inputs with
-longer exteriors. The [regression tests](../../../tests/test_pass_search.py) include
+longer exteriors. The [regression tests](../../../tests/python/general/test_pass_search.py) include
 a layout that then fails on `000` at tick 28 and on the second pass of `0`
 at tick 32. The recorded Z3 run timed out on the flexible three-bit case
 with $\tau=8$ and the exact four-bit case with $\tau=10$. The following search resolves both cases computationally.
@@ -1634,7 +1634,7 @@ python3 -m research boundary_search --threads 4
 make replay
 ```
 
-The optional [AVX-512 replay](../../../tests/exterior_replay.cpp) recomputes keys
+The optional [AVX-512 replay](../../../tests/native/exterior_replay.cpp) recomputes keys
 from representative cones, enumerates every free left bit in parallel
 and checks all five count fields for the two rows above. The numerical
 results are experiments. No Lean theorem assumes their correctness.
@@ -1651,7 +1651,7 @@ Overlapping windows still advance by exactly $b$ cells.
 The smaller radius again failed during the first pass. With radius two,
 12,688 of the 3,773,952,000 assignments passed all first-pass observations.
 Only four survived the first five second-pass observations. All four
-failed on `010`. In [one regression case](../../../tests/test_pass_search.py),
+failed on `010`. In [one regression case](../../../tests/python/general/test_pass_search.py),
 at tick 118 the window `001011111` had to denote a gap but had previously
 denoted 0. Reinitializing the exterior at a checkpoint would invalidate
 this test.
@@ -1675,7 +1675,7 @@ python3 -m research pass_search --sweep --context 2 --max-width 5 --threads 4
    input, pass, tick, site and conflicting labels. The [earlier search](../../../results/sweep.jsonl)
    on head and halt observations cannot validate a full tape.
 
-[One regression fixture](../../../tests/test_plan.py) uses phase headers `100,110,101`,
+[One regression fixture](../../../tests/python/general/test_plan.py) uses phase headers `100,110,101`,
 stop `000`, blocks `10,11,01,00` for 0, 1, gap, end, and outward periods
 `0100` and `1001`. With $T(n)=4n+2$, it gives the correct visible output
 at tick 6 for both one-bit words. Input `10` gives a false alarm at tick 4.

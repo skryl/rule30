@@ -90,7 +90,7 @@ lake build Rule30.DoubleRelayBeaconTiming
 make orbit_fast preload_fast
 python3 -m research double_relay_beacon
 python3 -m research double_relay_beacon --edit 1
-python3 -m unittest tests.test_double_relay_beacon
+python3 -m unittest tests.python.double_relay.test_double_relay_beacon
 ```
 
 The replay simulates a finite light cone. The all-time statements are

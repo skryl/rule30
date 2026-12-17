@@ -136,7 +136,7 @@ python3 -m unittest discover -s tests -p test_quad_choice.py
 ```
 
 [The replay](quad_choice.py) constructs the initial row from temporal
-paths and uses the native light-cone runner. [The tests](../../../tests/test_quad_choice.py)
+paths and uses the native light-cone runner. [The tests](../../../tests/python/quad/test_quad_choice.py)
 also run the Python reference implementation. Lean checks the finite
 crossings in the kernel and proves the infinite conclusions by induction.
 The main results in `Rule30.Quad.Glider.Choice` are as follows.

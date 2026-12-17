@@ -72,5 +72,5 @@ from 0 through 7. The example produces 111 → 010 → 010 → 100.
 The [replay](hidden_tile_holly.py) reads the compact command
 witnesses from the Lean table and reconstructs the installation.
 It follows one ordinary Rule 30 cone, checking every packet cell
-after each of the eight steps per function. The [tests](../../../tests/test_hidden_tile_holly.py)
+after each of the eight steps per function. The [tests](../../../tests/python/hidden_tile/test_hidden_tile_holly.py)
 also check every command witness on all eight starting packets.

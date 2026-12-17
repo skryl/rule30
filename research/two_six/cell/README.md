@@ -92,7 +92,7 @@ python3 -m unittest discover -s tests -p test_two_six_cell.py
 
 The [example](two_six_cell.py) starts with a 340-site row. Six
 installations yield destination labels 1, 0, 1, 0, 2, 3. Only the last
-reports halt. [Tests](../../../tests/test_two_six_cell.py) include all 6,480
+reports halt. [Tests](../../../tests/python/two_six/test_two_six_cell.py) include all 6,480
 combinations of opcode and four independent input digits, all gate
 interventions, and both exits of both tests. The [cross-check](../../../tests/crosscheck.py)
 compares every input site, decision copy and output bit on those

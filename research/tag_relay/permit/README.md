@@ -116,6 +116,6 @@ python3 -m unittest discover -s tests -p test_tag_relay_permit.py -v
 The [replay](tag_relay_permit.py) builds the required finite cone
 from the cyclic table before choosing the seed or the diagnostic.
 It samples the entire sensor column and compares every complete
-vertical window. The [tests](../../../tests/test_tag_relay_permit.py) also
+vertical window. The [tests](../../../tests/python/tag_relay/test_tag_relay_permit.py) also
 run all 128 combinations of input, represented appendant and
 permit through the 10,296-tick return from site 4752.

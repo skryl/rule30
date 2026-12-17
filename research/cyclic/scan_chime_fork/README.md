@@ -63,7 +63,7 @@ the edit always occurs at tick 32473.
 | 01 or 10 | Never | 32471 |
 | 11 | 32485 | Never |
 
-[Replay tests](../../../tests/test_cyclic_scan_chime_fork.py) check both
+[Replay tests](../../../tests/python/cyclic/test_cyclic_scan_chime_fork.py) check both
 trajectories including the stripe and every intervening sample.
 The infinite silence claims rely on the proofs. The edit demonstrates
 causal control of an outcome detector. A separate physical source

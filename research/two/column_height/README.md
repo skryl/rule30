@@ -88,7 +88,7 @@ Optimality of 6B for the whole class remains open here.
 
 ```sh
 lake build Rule30.TwoColumnHeightLong
-python3 -m unittest tests.test_two_column_height
+python3 -m unittest tests.python.two.test_two_column_height
 python3 -m research two_column_machine 1 --transfer 1
 ```
 

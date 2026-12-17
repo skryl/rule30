@@ -29,7 +29,7 @@ This is the actual XNOR cell produced by Rule 30.
 
 ```sh
 python3 -m research compass_queue_flare_drift_cross 1 01
-python3 -m unittest tests.test_compass_queue_flare_drift_cross
+python3 -m unittest tests.python.compass_queue.test_compass_queue_flare_drift_cross
 ```
 
 ## Why the two bits interact
@@ -80,5 +80,5 @@ The gate computes the decision before the tape empties. The layout
 aligns its travel with the known length formula on this restricted
 family. The two moving bits preserve the input information and the
 decision. They do not implement an arbitrary writable tape.
-[Tests](../../../tests/test_compass_queue_flare_drift_cross.py) compare queue
+[Tests](../../../tests/python/compass_queue/test_compass_queue_flare_drift_cross.py) compare queue
 iteration with ordinary and edited Rule 30 runs.

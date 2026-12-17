@@ -100,7 +100,7 @@ and the stationary detector using the repository simulation relation.
 
 ```sh
 lake build Rule30.DoubleLiveLadderFirst
-python3 -m unittest tests.test_double_live_ladder
+python3 -m unittest tests.python.double.test_double_live_ladder
 python3 -m research double_live_ladder 1 0 --rounds 3
 ```
 

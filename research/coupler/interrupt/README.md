@@ -39,7 +39,7 @@ possibilities, `0x239072c1` and `0x384bb2c1`. Both give the same
 [earlier return](../../../Rule30/CouplerInterruptRise.lean) on the rising
 change, one clock period ahead of the [falling change](../../../Rule30/CouplerInterruptTwo.lean).
 The ordinary initial examples and later interventions are independently
-[replayed](../../../tests/test_coupler_interrupt_two.py).
+[replayed](../../../tests/python/coupler/test_coupler_interrupt_two.py).
 
 ## Why four words suffice
 
@@ -61,7 +61,7 @@ for each intervention. The [pulse and lock proofs](../../../Rule30/CouplerInterr
 allow every farther continuation. [Cycle theorems](../../../Rule30/CouplerInterruptCycle.lean)
 apply the result at any unfinished cycle.
 
-[Tests](../../../tests/test_coupler_interrupt.py) reproduce both tables, replay
+[Tests](../../../tests/python/coupler/test_coupler_interrupt.py) reproduce both tables, replay
 initial changes and later diagnostic edits, and check finite windows
 with Python and the automatic runner. Permanent silence is a Lean result.
 
@@ -89,7 +89,7 @@ Setting b+122 in the initial patch gives four ordinary runs covering
 the truth table. The input bit at b+108 comes from the prepared
 continuation, so changing it alone is outside the theorem.
 
-At a later cycle k, this [diagnostic comparison](../../../tests/test_coupler_interrupt_compare.py)
+At a later cycle k, this [diagnostic comparison](../../../tests/python/coupler/test_coupler_interrupt_compare.py)
 would return to station 0 at 403k+401 on equality. The
 [reverse projection](../../../Rule30/CouplerInterruptCompareTable.lean) covers
 every two-cycle continuation, and the
@@ -120,5 +120,5 @@ header and checks [64 reverse steps](../../../Rule30/CouplerInterruptParityTable
 At the first cycle boundary a [tag](../../../Rule30/CouplerInterruptTrack.lean)
 records the bit at site 231 and travels back to the initial row. All
 surviving prefixes have the opposite bit at site 108.
-[Replay and regeneration tests](../../../tests/test_coupler_interrupt_parity.py)
+[Replay and regeneration tests](../../../tests/python/coupler/test_coupler_interrupt_parity.py)
 also exercise longer finite preparations.

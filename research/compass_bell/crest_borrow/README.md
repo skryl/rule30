@@ -99,7 +99,7 @@ queue, or a compiler for arbitrary marked tables.
 
 ## Independent replay
 
-Run `python -m unittest tests.test_compass_bell_crest_borrow`.
+Run `python -m unittest tests.python.compass_bell.test_compass_bell_crest_borrow`.
 The physical tests use the repository's compiled `hidden_tile_pin`
 and `orbit_fast`. The larger diagnostics
 

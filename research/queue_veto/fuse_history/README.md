@@ -35,7 +35,7 @@ every eastern continuation consistent with these bits, including a
 first disagreement far outside the window.
 [Iteration](../../../Rule30/QueueVetoFuseTrackHistoryPath.lean) controls arbitrary
 elapsed times. The [Python generator](queue_veto_fuse_history.py)
-and [tests](../../../tests/test_queue_veto_fuse_history.py) regenerate the
+and [tests](../../../tests/python/queue_veto/test_queue_veto_fuse_history.py) regenerate the
 certificate independently of the proof.
 
 ## Consequence for compiled Track

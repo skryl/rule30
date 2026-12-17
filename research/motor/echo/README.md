@@ -111,7 +111,7 @@ python3 -m unittest discover -s tests -p test_motor_echo.py
 ```
 
 [Python](motor_echo.py) computes the inverse by propagating whole
-ray timelines with prefix XOR. The [tests](../../../tests/test_motor_echo.py)
+ray timelines with prefix XOR. The [tests](../../../tests/python/motor/test_motor_echo.py)
 compare this with the bytewise spatial inverse and exercise the
 counter, equality promise, first difference, detector and diagnostic.
 Without `--full` the native replay stops after the direction bit.

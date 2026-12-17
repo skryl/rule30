@@ -51,7 +51,7 @@ present. At the start of a comparison the X-zero bit occupies both
 [TwoUnaryGate](../../../Rule30/TwoUnaryGate.lean) proves this for every possible
 future train, every right half-line and all four settings. Reapplying
 the two actual readings returns the unmodified trajectory. The
-[tests](../../../tests/test_two_unary.py) repeat the interventions after three
+[tests](../../../tests/python/two/test_two_unary.py) repeat the interventions after three
 successful loops and independently check the complete instruction trace.
 
 The construction consumes two unary counts. It does not yet grow a

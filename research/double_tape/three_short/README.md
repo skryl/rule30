@@ -91,5 +91,5 @@ python3 -m research double_tape_three_short --book /tmp/ShortBook.lean --replay 
 cmp /tmp/ShortBook.lean Rule30/DoubleTapeThreeShortBook.lean
 python3 -m research two_affine_find 6 --short --lean > /tmp/FoundShort.lean
 lake env lean /tmp/FoundShort.lean
-python3 -m unittest tests.test_double_tape_three_short tests.test_two_affine_find
+python3 -m unittest tests.python.double_tape.test_double_tape_three_short tests.python.two.test_two_affine_find
 ```

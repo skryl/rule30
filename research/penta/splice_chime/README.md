@@ -101,4 +101,4 @@ The replay uses a sufficient finite western prefix, applies raw
 Rule 30 on packed rows and runs the observer on every tick. It checks
 both literal CTS evolutions and the independent one-wire replay.
 The CLI counts bound only this finite check. The Lean statements
-quantify over all ticks. Tests are in `tests/test_penta_splice_chime.py`.
+quantify over all ticks. Tests are in `tests/python/penta/test_penta_splice_chime.py`.

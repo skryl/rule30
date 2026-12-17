@@ -46,7 +46,7 @@ The same western program works for either starting pin. Only initial
 site 0 changes. Opposite starting pins give opposite results on every
 turn. To prescribe a particular pin sequence, start with its first
 bit and set each mask to the XOR of consecutive desired bits. The
-[regression test](../../../tests/test_forward_loom_octet.py) visits every
+[regression test](../../../tests/python/forward_loom/test_forward_loom_octet.py) visits every
 possible byte in 256 successive windows of one 2,630-tick trajectory.
 All eight slots in each such window come from actual writes.
 

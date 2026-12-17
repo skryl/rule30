@@ -201,7 +201,7 @@ imports the complete formalization. Highlights in
 The [replay](watch_head_emitter.py) checks the inner observations
 and the seven left-edge cells with separate ordinary light cones.
 The latter cannot depend on any bit farther right than the initial
-seven cells. The [tests](../../../tests/test_watch_head_emitter.py) also
+seven cells. The [tests](../../../tests/python/watch_head/test_watch_head_emitter.py) also
 check all masks, both settings, different table lengths and the
 actual locations of the first taps.
 

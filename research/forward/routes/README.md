@@ -84,7 +84,7 @@ or free feedback from higher records to lower ones.
 python3 -m research forward_routes --native
 python3 -m research forward_routes --off
 python3 -m unittest discover -s tests -p 'test_forward_routes.py'
-g++ -std=c++17 -O3 -march=native tests/forward_routes_replay.cpp -o /tmp/routes
+g++ -std=c++17 -O3 -march=native tests/native/forward_routes_replay.cpp -o /tmp/routes
 /tmp/routes
 ```
 

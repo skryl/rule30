@@ -111,7 +111,7 @@ python3 -m research two_six_valve_grid
 python3 -m research two_six_valve_grid --halt
 python3 -m research two_six_valve_grid --finish --max-rays 28
 python3 -m research two_six_valve_grid --halt --finish --max-rays 28
-python3 -m unittest tests.test_two_six_valve_grid
+python3 -m unittest tests.python.two_six.test_two_six_valve_grid
 ```
 
 The two single-label examples both start with both counters

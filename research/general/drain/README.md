@@ -123,7 +123,7 @@ make orbit_fast
 python3 -m unittest discover -s tests -p test_drain.py -v
 ```
 
-The [tests](../../../tests/test_drain.py) compare the complete 340-entry
+The [tests](../../../tests/python/general/test_drain.py) compare the complete 340-entry
 example and its seed against [Lean output](../../../tests/DrainReplay.lean).
 They also compare the sparse replay with an independent single-pop
 interpreter, including the terminal pop. The small-table sweep checks

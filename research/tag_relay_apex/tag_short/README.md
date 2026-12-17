@@ -53,7 +53,7 @@ All other samples already coincide.
 make orbit_fast preload_fast
 python -m research tag_relay_apex_tag_short 1 --visits 6
 python -m research tag_relay_apex_tag_short --certificates
-python -m unittest tests.test_tag_relay_apex_tag_short
+python -m unittest tests.python.tag_relay_apex.test_tag_relay_apex_tag_short
 lake build Rule30.TagRelayApexTagShortSize
 ```
 

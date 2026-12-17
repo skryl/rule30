@@ -82,7 +82,7 @@ single-site causal test and the common patch bounds.
 
 ```sh
 lake build Rule30.MovingReelWeaveFamily
-python3 -m unittest tests.test_moving_reel_weave
+python3 -m unittest tests.python.moving_reel.test_moving_reel_weave
 python3 -m research moving_reel_weave 010 011 --source --full
 python3 -m research moving_reel_weave 010 010 --source --full
 ```

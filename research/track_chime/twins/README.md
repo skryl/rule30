@@ -111,7 +111,7 @@ lake build Rule30.TrackChimeFrostFlightStencilBell
 
 The [replay](track_chime_twins.py) checks the actual adjacent cells at
 all attempts and tests every tick through each pilot crossing.
-The [tests](../../../tests/test_track_chime_twins.py) compare accelerated and
+The [tests](../../../tests/python/track_chime/test_track_chime_twins.py) compare accelerated and
 scalar samples, repeated appointments and the one-tick correction.
 
 * [Front](../../../Rule30/TrackChimeFrostFlightStencilFront.lean),

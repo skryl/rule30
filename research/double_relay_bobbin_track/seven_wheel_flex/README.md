@@ -75,5 +75,5 @@ of up to five highs drawn from 0, 4 and two different reset phases.
 ```sh
 lake build Rule30.DoubleRelayBobbinTrackSevenWheelFlex
 python3 -m research double_relay_bobbin_track_seven_wheel_flex
-python3 -m unittest tests.test_double_relay_bobbin_track_seven_wheel_flex
+python3 -m unittest tests.python.double_relay_bobbin_track.test_double_relay_bobbin_track_seven_wheel_flex
 ```

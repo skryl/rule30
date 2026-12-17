@@ -52,7 +52,7 @@ family of unbounded-time halting equivalences with these finite rows.
 
 ```sh
 lake build Rule30.DoubleTapeThreeEndStock
-python -m unittest tests.test_double_tape_three_end
+python -m unittest tests.python.double_tape.test_double_tape_three_end
 python -m research double_tape_three_end 0 120 210 202
 ```
 

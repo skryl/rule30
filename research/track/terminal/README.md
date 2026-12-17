@@ -100,7 +100,7 @@ with no assumption that a particular report is the first.
 
 ```sh
 python3 -m research track_terminal
-python3 -m unittest tests.test_track_terminal
+python3 -m unittest tests.python.track.test_track_terminal
 lake build Rule30.TrackTerminalResult
 ```
 

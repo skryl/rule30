@@ -34,5 +34,5 @@ is in `Rule30.MovingReel.Spark.causal` and `veto`.
 
 ```sh
 lake build Rule30.MovingReelSparkCausal
-python3 -m unittest tests.test_moving_reel_spark_causal
+python3 -m unittest tests.python.moving_reel.test_moving_reel_spark_causal
 ```

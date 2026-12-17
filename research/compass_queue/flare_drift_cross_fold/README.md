@@ -96,7 +96,7 @@ zero ends at tick 911,867. Reversing the phase silences it.
 make orbit_fast hidden_tile_pin
 python3 -m research compass_queue_flare_drift_cross_fold 1 101
 python3 -m research compass_queue_flare_drift_cross_fold 1 101 --flip
-python3 -m unittest tests.test_compass_queue_flare_drift_cross_fold
+python3 -m unittest tests.python.compass_queue.test_compass_queue_flare_drift_cross_fold
 lake build Rule30.CompassQueueFlareDriftCrossFoldTerminal
 ```
 

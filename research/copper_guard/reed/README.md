@@ -85,7 +85,7 @@ later inputs are left unqualified.
 
 The first three rows have the three-bit source interpretation.
 The late trigger on 000 is a finite replay of the subsequent
-uncontrolled input. The [tests](../../../tests/test_copper_guard_reed.py)
+uncontrolled input. The [tests](../../../tests/python/copper_guard/test_copper_guard_reed.py)
 also compare projected masks, native and scalar trajectories,
 different eastern periods and single-cell interventions.
 

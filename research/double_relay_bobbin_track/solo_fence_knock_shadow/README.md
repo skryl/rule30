@@ -49,7 +49,7 @@ affect the reconstruction. It merely complements all of Z.
 
 ```sh
 python -m research double_relay_bobbin_track_solo_fence_knock_shadow
-python -m unittest tests.test_double_relay_bobbin_track_solo_fence_knock_shadow
+python -m unittest tests.python.double_relay_bobbin_track.test_double_relay_bobbin_track_solo_fence_knock_shadow
 ```
 
 Both finite replays use the earlier copies from Knock, with d = 2
@@ -61,7 +61,7 @@ The shorter copies exercise the actual installed cells.
 | 1 | 335104 | 3584 | 257 | 7150 |
 | 10 | 332160 | 640 | 257 | 1262 |
 
-The [tests](../../../tests/test_double_relay_bobbin_track_solo_fence_knock_shadow.py)
+The [tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_solo_fence_knock_shadow.py)
 compare every recovered bit on 31 finite patches and three clock ranks,
 including continuations past the end of the recording. Separate checks
 change the provisional western patch, compare the histories through

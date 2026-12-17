@@ -26,7 +26,7 @@ The theorem covers every eastern continuation after the initial packet.
 ## Physical check
 
 Run `python -m research track_chime_gate` or
-`python -m unittest tests/test_track_chime_gate.py`. With zero exterior,
+`python -m unittest tests/python/track_chime/test_track_chime_gate.py`. With zero exterior,
 phase 5 alone produces `01010` and returns 10. Setting just x = 31 in the
 initial row produces `01110` and returns 4. Both use the identical western
 control. Neither trajectory receives any post-start edits.

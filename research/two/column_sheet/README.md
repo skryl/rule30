@@ -68,7 +68,7 @@ The proof counts completions without using them in the layout.
 ```sh
 python3 -m research two_column_sheet 1 1
 python3 -m research two_column_sheet 2 3
-python3 -m unittest tests.test_two_column_sheet
+python3 -m unittest tests.python.two.test_two_column_sheet
 lake build Rule30.TwoColumnSheetWidth
 python3 tests/crosscheck_sheet.py
 ```

@@ -122,5 +122,5 @@ test can use changing, growing data.
 ```sh
 lake build Rule30.BranchLoop
 make orbit_fast preload_fast
-python3 -m unittest tests.test_branch
+python3 -m unittest tests.python.general.test_branch
 ```

@@ -43,7 +43,7 @@ in the kernel and proves the inclusion for arbitrary rows.
 respectively 2 and 14, low bit first, after the two 198-cell seeds.
 A [different example](../../../Rule30/TrackFrontRimReturn.lean) complements
 exactly the final seven of the 198 phase-0 cells and supplies another
-21 bits. It restores 197 cells. The [independent tests](../../../tests/test_track_front_rim.py)
+21 bits. It restores 197 cells. The [independent tests](../../../tests/python/track/test_track_front_rim.py)
 compare the finite sets with a full-width calculation and replay the
 three physical seeds with three different periodic exteriors.
 

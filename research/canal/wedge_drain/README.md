@@ -42,6 +42,6 @@ the four values. This implication alone supplies no wiring. The offsets
 are logical queue indices. Their physical spacing still needs justification.
 
 Run `python3 -m research canal_wedge_drain` for the smallest instance. The
-[tests](../../../tests/test_canal_wedge_drain.py) use direct symbol pops until
+[tests](../../../tests/python/canal/test_canal_wedge_drain.py) use direct symbol pops until
 first empty or repeat, then separately replay the receiver. Neither
 simulation is a premise of the Lean proof.

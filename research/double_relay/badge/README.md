@@ -81,7 +81,7 @@ ticks after the change**. The same unedited seed works for every k.
 make orbit_fast preload_fast
 python3 -m research double_relay_badge
 python3 -m research double_relay_badge --steps 11 --lap 1
-python3 -m unittest tests.test_double_relay_badge
+python3 -m unittest tests.python.double_relay.test_double_relay_badge
 lake build Rule30.DoubleRelayBadgeLate
 ```
 

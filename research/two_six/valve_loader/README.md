@@ -72,7 +72,7 @@ python3 -m research two_six_valve_loader
 python3 -m research two_six_valve_loader --halt
 python3 -m research two_six_valve_loader --finish --max-rays 28
 python3 -m research two_six_valve_loader --halt --finish --max-rays 28
-python3 -m unittest tests.test_two_six_valve_loader
+python3 -m unittest tests.python.two_six.test_two_six_valve_loader
 ```
 
 Both programs start with two zero counters. Their keys have 13

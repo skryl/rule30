@@ -158,7 +158,7 @@ The namespace is `Rule30.HeadRenew`.
 
 The [replay](watch_head_renew.py) uses the ordinary Rule 30 runner
 to check every intervening update and every tick in the detector
-window through the first write. [Tests](../../../tests/test_watch_head_renew.py)
+window through the first write. [Tests](../../../tests/python/watch_head/test_watch_head_renew.py)
 include independently varied lengths, changed addresses and all
 four assignments of the new parity sites. The infinite statements
 use induction and light cones in Lean.

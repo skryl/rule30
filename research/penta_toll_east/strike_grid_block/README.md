@@ -76,12 +76,12 @@ make orbit_fast preload_fast
 python -m research penta_toll_east_strike_grid_block 1 01 --count 6
 python -m research penta_toll_east_strike_grid_block 0 01 --count 4
 python -m research penta_toll_east_strike_grid_block 1 01 --gate 11 --count 6
-python -m unittest tests.test_penta_toll_east_strike_grid_block -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_block -v
 ```
 
 The [raw replay](penta_toll_east_strike_grid_block.py) observes
 `1, 11, 010, 10, 0, empty` with a live low in the first trial.
 Only the last slot reports. The second trial is empty from slot 1.
 Forcing the last bit high gives `1, 11, 011, 11, 1, 11` without
-an alarm. The [tests](../../../tests/test_penta_toll_east_strike_grid_block.py)
+an alarm. The [tests](../../../tests/python/penta_toll_east/test_penta_toll_east_strike_grid_block.py)
 also check all twelve command routes on all five packet values.

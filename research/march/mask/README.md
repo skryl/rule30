@@ -55,7 +55,7 @@ earlier independent outputs is open.
 
 The [replay](march_mask.py) uses a plain Rule 30 run. Starting at
 00 with three copy gates and masks 110 gives commands 100, final
-pair 11 and archive 010. The [tests](../../../tests/test_march_mask.py)
+pair 11 and archive 010. The [tests](../../../tests/python/march/test_march_mask.py)
 compare every three-bit mask to the corresponding diagnostic run
 and check the fixed exterior against a scalar replay.
 

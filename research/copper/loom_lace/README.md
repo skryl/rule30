@@ -1,6 +1,6 @@
 # Comparing arbitrary Lace operands by independent addresses
 
-[Lean](../../../Rule30/CopperLoomLate.lean) · [Replay](copper_loom_lace.py) · [Tests](../../../tests/test_copper_loom_lace.py)
+[Lean](../../../Rule30/CopperLoomLate.lean) · [Replay](copper_loom_lace.py) · [Tests](../../../tests/python/copper/test_copper_loom_lace.py)
 
 For any two binary strings of the same width, the [Bobbin Lace
 program](../../../Rule30/BobbinLaceEqual.lean) empties iff they coincide. The

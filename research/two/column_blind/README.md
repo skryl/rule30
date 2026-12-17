@@ -43,7 +43,7 @@ impossible repetitions before producing the per-program trials.
 
 ```sh
 make orbit_fast
-python3 -m unittest tests.test_two_column_five tests.test_orbit_west
+python3 -m unittest tests.python.two.test_two_column_five tests.python.general.test_orbit_west
 python3 -m research two_column_five 1 1
 ```
 

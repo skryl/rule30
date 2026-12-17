@@ -1,6 +1,6 @@
 # Regenerated 0110 contacts for arbitrary marked cyclic tag programs
 
-[Lean entry point](../../../Rule30/CopperPrismCalendar.lean) · [Replay](copper_prism.py) · [Tests](../../../tests/test_copper_prism.py)
+[Lean entry point](../../../Rule30/CopperPrismCalendar.lean) · [Replay](copper_prism.py) · [Tests](../../../tests/python/copper/test_copper_prism.py)
 
 For any marked cyclic tag program `p`, input `w` and block number `j`, one
 finite Rule 30 installation tests whether a genuine regenerated flag is at

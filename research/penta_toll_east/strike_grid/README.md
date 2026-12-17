@@ -111,7 +111,7 @@ Run from the repository root.
 
 ```sh
 make orbit_fast preload_fast
-python -m unittest tests.test_penta_toll_east_strike_grid -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid -v
 python -m research penta_toll_east_strike_grid 0000011 --scan
 python -m research penta_toll_east_strike_grid 0000011 --masks 8 --scan
 python -m research penta_toll_east_strike_grid 0000011 --lyric 6

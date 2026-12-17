@@ -57,7 +57,7 @@ The physical open question can be approached by finding just one doubling for ea
     python3 -m research transit_taps
     python3 -m unittest discover -s tests -p test_transit_taps.py
 
-The [tests](../../../tests/test_transit_taps.py) check the complete distribution on every starting input through width four, the sharp example through width nine, and the mean bounds at selected widths through 256.
+The [tests](../../../tests/python/transit/test_transit_taps.py) check the complete distribution on every starting input through width four, the sharp example through width nine, and the mean bounds at selected widths through 256.
 
 ### A comparison with finite physical exteriors
 

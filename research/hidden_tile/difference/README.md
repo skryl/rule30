@@ -106,6 +106,6 @@ The [replay](hidden_tile_difference.py) checks every tick through
 T+84 by default, verifies the predicted first hit and checks the
 pinned prefix on ties. Omit the threshold to test unequal populations.
 The [optional accelerator](../../../native/hidden_tile_pin.cpp) takes the duration,
-a fixed clock and the choice of timing stripe. The [tests](../../../tests/test_hidden_tile_difference.py)
+a fixed clock and the choice of timing stripe. The [tests](../../../tests/python/hidden_tile/test_hidden_tile_difference.py)
 also check the direct inverse, unpacked Rule 30 cones and independent
 block replacements.

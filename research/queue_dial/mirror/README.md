@@ -104,7 +104,7 @@ python3 -m unittest discover -s tests -p test_queue_dial_mirror.py
 [Two finite tap checks](../../../Rule30/QueueDialMirrorTaps.lean) use packed
 suffixes at 256 and 2,048 ticks. The [replay](queue_dial_mirror.py)
 uses full integer dates and [proven period reduction](../../../Rule30/QueueDialMirrorBudget.lean)
-before independent AVX-512 sampling. The [tests](../../../tests/test_queue_dial_mirror.py)
+before independent AVX-512 sampling. The [tests](../../../tests/python/queue_dial/test_queue_dial_mirror.py)
 also check direct repeats on the translated installation and all 36
 combinations of two-bit inputs and two rules of length at most one.
 No native run through B(57) is claimed.

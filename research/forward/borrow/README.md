@@ -178,7 +178,7 @@ left background and a zero right background for all inputs.
 ```sh
 lake build Rule30.ForwardBorrow
 python3 -m unittest discover -s tests -p test_forward_borrow.py
-g++ -O3 -march=native -std=c++17 tests/forward_borrow_replay.cpp -o /tmp/borrow
+g++ -O3 -march=native -std=c++17 tests/native/forward_borrow_replay.cpp -o /tmp/borrow
 /tmp/borrow --direct
 ```
 

@@ -115,7 +115,7 @@ moving band using scalar, AVX2 or AVX-512 updates. The replay allows
 [controller](track_chime_ribbon.py) gets the measured epoch count
 and the queried pairs. It sends only a station index and logical
 launch on each request. A separate source check follows execution.
-The [tests](../../../tests/test_track_chime_ribbon.py) compare accelerated
+The [tests](../../../tests/python/track_chime/test_track_chime_ribbon.py) compare accelerated
 and scalar results on all 31 tapes through length four and verify
 short traces against full light cones.
 

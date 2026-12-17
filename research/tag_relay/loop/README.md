@@ -84,7 +84,7 @@ The edit on tick 69,537 gives the first spatial and temporal starts
 at tick 209,576 and the first missing high at 209,902. The edit
 on tick 278,148 gives the corresponding dates 696,335 and 696,661.
 The command compiler never receives the edit or a predicted queue
-trajectory. [Tests](../../../tests/test_tag_relay_loop.py) also exercise a
+trajectory. [Tests](../../../tests/python/tag_relay/test_tag_relay_loop.py) also exercise a
 nonblank eastern continuation.
 
 The unedited loop continually generates and uses digits. The two

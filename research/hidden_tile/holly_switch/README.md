@@ -73,7 +73,7 @@ lake build Rule30.HiddenTileHollySwitch
 
 The [replay](hidden_tile_holly_switch.py) scans all complete
 one-column windows and checks the spatial word at each launch.
-The [tests](../../../tests/test_hidden_tile_holly_switch.py) check the
+The [tests](../../../tests/python/hidden_tile/test_hidden_tile_holly_switch.py) check the
 physical input differences and compare the two sensor columns.
 The replay uses a finite prefix of the required commands. Lean
 covers the infinite run with periodic exteriors. Queue capacity

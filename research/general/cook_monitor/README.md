@@ -69,7 +69,7 @@ need not share a common moving trajectory at all.
 [Queue, Ring and Bell](../../../Rule30/CookMonitorQueue.lean) ·
 [Search implementation](cook_monitor.py)
 
-The [tests](../../../tests/test_cook_monitor.py) compare every two-state
+The [tests](../../../tests/python/general/test_cook_monitor.py) compare every two-state
 detector on Bell's ray 9 against direct cycle detection, for every
 starting phase and state. That particular ray has a known period of
 26 ticks. The proof needs no periodicity of the observed rows.

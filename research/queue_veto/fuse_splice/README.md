@@ -60,5 +60,5 @@ transitions plus padding and the [entry table](../../../Rule30/QueueVetoFuseTrac
 has 1,573 phase pairs. Lean checks both in the kernel and
 [iterates](../../../Rule30/QueueVetoFuseTrackSpliceBound.lean) the result for
 arbitrary T. The [generator](queue_veto_fuse_splice.py) reconstructs
-both tables. The [independent tests](../../../tests/test_queue_veto_fuse_splice.py)
+both tables. The [independent tests](../../../tests/python/queue_veto/test_queue_veto_fuse_splice.py)
 also check every transition using all four possible eastern input pairs.

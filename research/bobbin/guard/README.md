@@ -153,7 +153,7 @@ other receiver geometries open.
 ## Checks
 
     python -m research bobbin_guard 3
-    python -m unittest tests.test_bobbin_guard
+    python -m unittest tests.python.bobbin.test_bobbin_guard
 
 The script replays the source, inverts symbolic launch times
 and checks individual move costs. The tests also evolve small

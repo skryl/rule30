@@ -90,5 +90,5 @@ lake build Rule30.DoubleRelayBobbinTrackSevenFirst
 python3 -m research double_relay_bobbin_track_seven --literal
 make orbit_fast preload_fast
 python3 -m research double_relay_bobbin_track_seven --raw
-TRACK_SEVEN_FULL=1 python3 -m unittest tests.test_double_relay_bobbin_track_seven
+TRACK_SEVEN_FULL=1 python3 -m unittest tests.python.double_relay_bobbin_track.test_double_relay_bobbin_track_seven
 ```

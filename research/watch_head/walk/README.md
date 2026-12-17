@@ -193,6 +193,6 @@ Import `Rule30.WatchHeadWalkPair`. The theorems are in
 The [replay](watch_head_walk.py) checks exact light cones.
 AVX-512 runs covered 96 initial ranks, 51 contact interventions,
 32 NOR checks and a 516-handoff orbit. The
-[tests](../../../tests/test_watch_head_walk.py) include all 32 independent
+[tests](../../../tests/python/watch_head/test_watch_head_walk.py) include all 32 independent
 gate assignments and comparisons with Python. The general claims
 use Lean proofs.

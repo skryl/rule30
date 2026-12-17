@@ -48,7 +48,7 @@ count to place any of its bits.
 | 9 | 6 | 0 | 25 | 25 | 10 | 1 |
 
 “Never” follows from the proofs. The [replay](transit_gauge.py)
-checks the indicated finite intervals. The [tests](../../../tests/test_transit_gauge.py)
+checks the indicated finite intervals. The [tests](../../../tests/python/transit/test_transit_gauge.py)
 also run a separate diagnostic that flips site 2 on the gate input
 row. This reverses the answer exactly when a > b. No ordinary run uses
 a flip.

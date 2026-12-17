@@ -2,7 +2,7 @@
 
 Check every alarm on a five-cell header against the inputs that should remain silent.
 
-[Source](silence.py) · [Tests](../../../tests/test_silence.py) · [Build guide](../../../guide/build.md)
+[Source](silence.py) · [Tests](../../../tests/python/general/test_silence.py) · [Build guide](../../../guide/build.md)
 
 From the repository root, run
 

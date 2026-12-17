@@ -71,11 +71,11 @@ newly generated data is still missing.
 ```sh
 make orbit_fast preload_fast
 python3 -m research double_relay_dial 1 0
-DIAL_FULL=1 python3 -m unittest tests.test_double_relay_dial
+DIAL_FULL=1 python3 -m unittest tests.python.double_relay.test_double_relay_dial
 lake build Rule30.DoubleRelayDialSwitch
 ```
 
-The [tests](../../../tests/test_double_relay_dial.py) include a second
+The [tests](../../../tests/python/double_relay/test_double_relay_dial.py) include a second
 physical round switching the older word from 01 to 10, plus all
 equal-length word pairs through length three in the instruction
 comparison.

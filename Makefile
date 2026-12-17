@@ -25,13 +25,13 @@ exterior: native/exterior.cpp
 	$(CXX) $(CXXFLAGS) $(OPENMP) $< -o $@
 
 # Optional second implementation. This explicit audit target needs AVX-512F.
-exterior_replay: tests/exterior_replay.cpp
+exterior_replay: tests/native/exterior_replay.cpp
 	$(CXX) $(CXXFLAGS) $(OPENMP) -mavx512f -mpopcnt $< -o $@
 
 replay: exterior_replay
 	$(PYTHON) -m research boundary_search --replay
 
-watch-replay: tests/watch_certificate.cpp
+watch-replay: tests/native/watch_certificate.cpp
 	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
 	$(CXX) $(CXXFLAGS) $< -o "$$work/watch"; "$$work/watch"
 
@@ -55,39 +55,40 @@ bench: fast
 
 .PHONY: research-check site-check site-browser site-kernel site-offline site-storage
 site-kernel:
-	sh paper/build-kernel.sh
+	sh scripts/site/build-kernel.sh
 
 site-storage: orbit_fast preload_fast
-	$(PYTHON) paper/storage-data.py
-	$(PYTHON) paper/memory-data.py
-	$(PYTHON) paper/growth-data.py
-	$(PYTHON) paper/watch-pace.py
-	$(PYTHON) paper/controller-data.py
-	$(PYTHON) paper/observe-data.py
-	$(PYTHON) paper/returning-data.py
-	$(PYTHON) paper/four-data.py
-	$(PYTHON) paper/receiver-data.py
-	$(PYTHON) paper/trial-data.py
-	$(PYTHON) paper/ping-data.py
-	$(PYTHON) paper/holly-data.py
-	$(PYTHON) paper/vote-data.py
-	$(PYTHON) paper/station-data.py
-	$(PYTHON) paper/four-station-data.py
+	$(PYTHON) scripts/site/storage-data.py
+	$(PYTHON) scripts/site/memory-data.py
+	$(PYTHON) scripts/site/growth-data.py
+	$(PYTHON) scripts/site/watch-pace.py
+	$(PYTHON) scripts/site/controller-data.py
+	$(PYTHON) scripts/site/observe-data.py
+	$(PYTHON) scripts/site/returning-data.py
+	$(PYTHON) scripts/site/four-data.py
+	$(PYTHON) scripts/site/receiver-data.py
+	$(PYTHON) scripts/site/trial-data.py
+	$(PYTHON) scripts/site/ping-data.py
+	$(PYTHON) scripts/site/holly-data.py
+	$(PYTHON) scripts/site/vote-data.py
+	$(PYTHON) scripts/site/station-data.py
+	$(PYTHON) scripts/site/four-station-data.py
 
 site-offline:
-	$(PYTHON) paper/return-data.py
-	node paper/offline.cjs
+	$(PYTHON) scripts/site/return-data.py
+	node scripts/site/offline.cjs
 
 research-check:
 	$(PYTHON) -m research.catalog --check
-	$(PYTHON) paper/structure-index.py --check
+	$(PYTHON) scripts/site/structure-index.py --check
+	node scripts/site/structure-guide.mjs --check
 
 site-check: research-check clock_fast orbit_fast preload_fast hidden_tile_pin
-	node tests/structures.mjs
-	PYTHON=$(PYTHON) node tests/site.mjs
+	node tests/site/structures.mjs
+	PYTHON=$(PYTHON) node tests/site/site.mjs
 
 site-browser: site-check
-	node tests/site_browser.cjs
+	node tests/site/site_browser.cjs
 
 .PHONY: whitepaper demo-gif
 whitepaper:

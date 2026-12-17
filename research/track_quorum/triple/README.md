@@ -114,9 +114,9 @@ python3 -m unittest discover -s tests -p 'test_track_quorum_triple.py'
 python3 -m unittest discover -s tests -p 'test_track_quorum_gate.py'
 ```
 
-The [Triple tests](../../../tests/test_track_quorum_triple.py) compare all
+The [Triple tests](../../../tests/python/track_quorum/test_track_quorum_triple.py) compare all
 256 eight-strobe input histories. They check huge Wide dates
 arithmetically and compare actual Rule 30 light cones on a smaller
-stable path. The [gate tests](../../../tests/test_track_quorum_gate.py)
+stable path. The [gate tests](../../../tests/python/track_quorum/test_track_quorum_gate.py)
 include every source and target pair modulo eight. Each small
 phase test evolves every tick to just beyond the terminal probe.

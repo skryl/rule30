@@ -90,7 +90,7 @@ unrestricted two-counter universality.
 
 ```sh
 lake build Rule30.TwoColumnRegionScan Rule30.TwoColumnRegionCache
-python -m unittest tests.test_two_column_regions tests.test_two_column_sheet
+python -m unittest tests.python.two.test_two_column_regions tests.python.two.test_two_column_sheet
 python tests/crosscheck_sheet.py
 python -m research two_column_regions 2 1 1
 ```

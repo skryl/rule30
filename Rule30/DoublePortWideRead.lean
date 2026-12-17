@@ -15,7 +15,7 @@ open Mask (Table lift)
 def bDelay (a : Fin 16) := ((0x68a784a0e0840ae79a08000e:Nat) >>> (6*a.val)) % 64
 
 /-- Each pair uses two six-bit fields. The row is indexed by the
-two possible C translations modulo 4. See tests/test_double_port.py
+two possible C translations modulo 4. See tests/python/double/test_double_port.py
 for a generator and independent checks. -/
 private def delays (a : Fin 16) : Nat :=
   match a.val with

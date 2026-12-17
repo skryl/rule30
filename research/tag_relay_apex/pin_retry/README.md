@@ -90,7 +90,7 @@ python -m unittest discover -s tests -p 'test_tag_relay_apex_pin_retry.py'
 python -m research tag_relay_apex_pin_retry 2 2 --lose 0
 ```
 
-The [small tests](../../../tests/test_tag_relay_apex_pin_retry.py) exhaust the
+The [small tests](../../../tests/python/tag_relay_apex/test_tag_relay_apex_pin_retry.py) exhaust the
 five-bit receiver truth table and check all erasure patterns over
 three copies. The last command runs 5,419,590 physical ticks of the
 already active sender. Its single edit is made only after observing

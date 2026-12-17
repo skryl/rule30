@@ -1,6 +1,6 @@
 # Generated 0110 heads on a moving rail
 
-[Lean result](../../../Rule30/CopperLyreResult.lean) · [Replay](copper_lyre.py) · [Tests](../../../tests/test_copper_lyre.py)
+[Lean result](../../../Rule30/CopperLyreResult.lean) · [Replay](copper_lyre.py) · [Tests](../../../tests/python/copper/test_copper_lyre.py)
 
 A fixed eight-rule cyclic tag program writes a flag, then the flag
 writes two flags. In one ordinary Rule 30 execution the **whole

@@ -82,7 +82,7 @@ Only the head and a choice of two templates are stored dynamically.
 lake build Rule30.DoubleTapePentPulseDelay Rule30.DoubleRelaySerialColumn
 make orbit_fast preload_fast
 python3 -m research double_tape_pent_pulse --all-maps
-python3 -m unittest tests.test_double_tape_pent_pulse
+python3 -m unittest tests.python.double_tape_pent.test_double_tape_pent_pulse
 ```
 
 With W = 10 and V = 1, the short run reports first at 25,732.

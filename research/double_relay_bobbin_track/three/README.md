@@ -29,7 +29,7 @@ pair ten commands apart at 32 and 42.
 ```sh
 python3 -m research double_relay_bobbin_track_three 00100 00000
 python3 -m research double_relay_bobbin_track_three 00100 00100
-python3 -m unittest tests.test_double_relay_bobbin_track_three
+python3 -m unittest tests.python.double_relay_bobbin_track.test_double_relay_bobbin_track_three
 lake build Rule30.DoubleRelayBobbinTrackThree
 ```
 

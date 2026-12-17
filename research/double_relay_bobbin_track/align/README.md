@@ -78,7 +78,7 @@ the displayed run.
 | 210 | 23 | 2 |
 | 220 | 26 | 3 |
 
-The [tests](../../../tests/test_double_relay_bobbin_track_align.py) recompute
+The [tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_align.py) recompute
 dates from the complete evolving tape, vary the transport delay and check
 agreement with the old phase correction. The [Trio replay](../../track_chime/trio/README.md)
 runs its separate physical final decision.

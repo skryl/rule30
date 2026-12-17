@@ -57,7 +57,7 @@ row by retaining a finite patch and repeating any proposed tail.
 
 ```sh
 python -m research double_relay_bobbin_track_solo_fence_knock_lock
-python -m unittest tests.test_double_relay_bobbin_track_solo_fence_knock_lock
+python -m unittest tests.python.double_relay_bobbin_track.test_double_relay_bobbin_track_solo_fence_knock_lock
 ```
 
 Start with the repeating 155-cell west. Flipping only the initial cell

@@ -71,7 +71,7 @@ verified by ordinary Lean reduction.
 
 ```bash
 lake build Rule30.QueueVetoDistinctResult
-PYTHONPATH=. python3 tests/test_queue_veto_distinct.py
+PYTHONPATH=. python3 tests/python/queue_veto/test_queue_veto_distinct.py
 python3 -m research queue_veto_distinct --full
 ```
 

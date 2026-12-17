@@ -163,7 +163,7 @@ and new physical receivers without this scheduling constraint.
 ## Checks
 
 ```sh
-python -m unittest tests.test_bobbin_board
+python -m unittest tests.python.bobbin.test_bobbin_board
 python -m research bobbin_board 101 101
 python -m research bobbin_board 101 001
 ```

@@ -109,7 +109,7 @@ guarantee every input pair on the unmodified orbit.
     python3 -m research transit_stream
     python3 -m unittest discover -s tests -p test_transit_stream.py
 
-[The tests](../../../tests/test_transit_stream.py) check both parity cases,
+[The tests](../../../tests/python/transit/test_transit_stream.py) check both parity cases,
 the delayed latch, shielding of unread cells, inverse synchronization,
 all three-record programs and continued operation. The native replay
 compares the entire remaining encoded tape and the two command cells

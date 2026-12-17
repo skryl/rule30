@@ -90,7 +90,7 @@ python3 -m research motor_ripple 1 --edit 5416 --full
 ```
 
 [The replay](motor_ripple.py) samples the cells in the table, the
-return write and direction, and the trace at site zero. [Tests](../../../tests/test_motor_ripple.py)
+return write and direction, and the trace at site zero. [Tests](../../../tests/python/motor/test_motor_ripple.py)
 include each diagnostic phase on both layouts. The full replay has
 a finite horizon. The Lean results cover infinite operation on the
 first layout and infinite silence of the rejecting second layout.

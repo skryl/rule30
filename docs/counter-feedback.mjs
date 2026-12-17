@@ -1,5 +1,5 @@
 // 52 consecutive cells at sites −20 through 31, most significant bit first.
-// Rebuild with python3 paper/counter-feedback.py.
+// Rebuild with python3 scripts/site/counter-feedback.py.
 // BEGIN measured rows
 const captured = {
   bar: ["1190a770fe000", "1190a772c4d3e", "1190a4c57ed7b", "1190a722317bd", "1190a772c4d3e", "1190a4c57ed7b", "1190a5820bf9a", "1190a772c4d3e", "1190a4c57ed7b", "1190a5820bf9a", "1190a4c57ed7b", "1190a722317bd", "1190a4c57ed7b", "1190a5820bf9a", "1190a4c57ed7b"],
@@ -211,7 +211,7 @@ export function markup() {
       The carry returns on every turn. Matching an arbitrarily long queue is still open.</p>
       <div class="bb-links">
         <a class="source" href="https://github.com/skryl/rule30/blob/main/research/penta_toll_swift/ripple/README.md">Arithmetic and proof →</a>
-        <a class="source" href="https://github.com/skryl/rule30/blob/main/paper/counter-feedback.py">Reproduce the readings →</a>
+        <a class="source" href="https://github.com/skryl/rule30/blob/main/scripts/site/counter-feedback.py">Reproduce the readings →</a>
       </div>
     </details>
   </section>`;

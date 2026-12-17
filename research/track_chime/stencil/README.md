@@ -113,7 +113,7 @@ The [phase finder](../../../native/track_chime_stencil.cpp) advances the exact f
 with i. The [replay](track_chime_stencil.py) gets launches from the
 one-pass observer. A separate invocation of the ordinary accelerated
 runner receives only the raw row and sample coordinates. The
-[tests](../../../tests/test_track_chime_stencil.py) compare scalar and
+[tests](../../../tests/python/track_chime/test_track_chime_stencil.py) compare scalar and
 accelerated results and an absolute-coordinate reference.
 
 * [Phase](../../../Rule30/TrackChimeFrostFlightStencilPhase.lean) and

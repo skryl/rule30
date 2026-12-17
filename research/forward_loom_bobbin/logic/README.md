@@ -74,7 +74,7 @@ The [search](../../../native/bobbin_search.cpp) tests all four input pairs toget
 using AVX2 where available. It varies literal context around A and B
 and accepts only a live NOR record with an identical surrounding tape.
 It stops individual trials at 150 commands, exhaustion or more than
-59 bits. The [tests](../../../tests/test_forward_loom_bobbin_logic.py) compare
+59 bits. The [tests](../../../tests/python/forward_loom_bobbin/test_forward_loom_bobbin_logic.py) compare
 the scalar and optimized searches and independently replay the cyclic
 tag semantics. The physical dates are computed from the verified
 queue law. Those enormous light cones were not simulated directly.

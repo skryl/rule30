@@ -26,7 +26,7 @@ python3 -m research compass_trit --compare 0 0
 python3 -m research compass_trit --compare 1 0
 python3 -m research compass_trit --initial 1 2 --steps 4
 python3 -m research compass_trit --rank 115 --steps 8
-python3 -m unittest tests.test_compass_trit
+python3 -m unittest tests.python.compass.test_compass_trit
 lake build Rule30.CompassTritEncoding
 ```
 
@@ -170,5 +170,5 @@ The [replay](compass_trit.py) reads each command from the orbit
 before checking the arithmetic. With width two, payload `0` and
 initial rank zero, an AVX-512 replay checked 48 commands through tick
 6,988,544, including eight divisions and three reloads. The
-[tests](../../../tests/test_compass_trit.py) also cover compilation, the
+[tests](../../../tests/python/compass/test_compass_trit.py) also cover compilation, the
 branches, the edit and finite coalescence examples.

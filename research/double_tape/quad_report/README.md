@@ -35,7 +35,7 @@ entries in each tuple are images of states 0,1,2,3 in order.
 The first and last rows differ at just site −2 initially. Their
 lower program and both infinite tails agree. Run
 `python3 -m research double_tape_quad_report` to reconstruct the patches and
-replay all four examples through 404 ticks past erasure. The [tests](../../../tests/test_double_tape_quad_report.py)
+replay all four examples through 404 ticks past erasure. The [tests](../../../tests/python/double_tape/test_double_tape_quad_report.py)
 also exercise an 81-command pass.
 
 ## Why no intermediate tick can match

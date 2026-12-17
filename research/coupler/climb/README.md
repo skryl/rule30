@@ -54,6 +54,6 @@ In both cases n is fixed when preparing the row. The construction still
 needs a way to respond to a halt at an unknown time. It does not turn an
 arbitrary cyclic tag computation into an undecidable alarm problem.
 
-[Tests](../../../tests/test_coupler_climb.py) exercise both polarities on fixed
+[Tests](../../../tests/python/coupler/test_coupler_climb.py) exercise both polarities on fixed
 and evolving sources, replay the alarms, and reproduce the two tables.
 Run `python3 -m unittest discover -s tests -p 'test_coupler_climb.py'`.

@@ -92,5 +92,5 @@ before the run.
 
 ```sh
 lake build Rule30.Accumulator
-python3 -m unittest tests.test_accumulator
+python3 -m unittest tests.python.general.test_accumulator
 ```

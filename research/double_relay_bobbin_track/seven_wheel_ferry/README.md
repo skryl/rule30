@@ -72,7 +72,7 @@ installation, including absence of spurious highs.
 make orbit_fast preload_fast
 python -m research double_relay_bobbin_track_seven_wheel_ferry
 python -m research double_relay_bobbin_track_seven_wheel_ferry --full
-python -m unittest tests.test_double_relay_bobbin_track_seven_wheel_ferry
+python -m unittest tests.python.double_relay_bobbin_track.test_double_relay_bobbin_track_seven_wheel_ferry
 ```
 
 The default prints timing examples using **lower site bounds** for

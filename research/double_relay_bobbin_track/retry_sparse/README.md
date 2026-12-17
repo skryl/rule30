@@ -145,7 +145,7 @@ python3 -m unittest discover -s tests -p test_double_relay_bobbin_track_retry_sp
 
 [The replay](double_relay_bobbin_track_retry_sparse.py) separates the
 physical measurement from `Reader.push`, which accepts only the new pair
-of bits. [The tests](../../../tests/test_double_relay_bobbin_track_retry_sparse.py)
+of bits. [The tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_retry_sparse.py)
 compare actual cyclic-tag heads, repeated generated digits and blank
 continuations, check the known-width cursor, and independently replay
 both post-write interventions with full Rule 30 light cones.

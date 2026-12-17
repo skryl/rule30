@@ -94,7 +94,7 @@ Import `Rule30.WatchHeadChain`. In `Rule30.HeadBoundary`, see
 [`Gate.kept` and `Gate.written`](../../../Rule30/WatchHeadZero.lean), and
 [`transfer`, `recurring` and `settled`](../../../Rule30/WatchHeadChain.lean).
 The [replay](watch_head_zero.py) uses the independent light-cone
-runner. [Tests](../../../tests/test_watch_head_zero.py) cover all 32 two-gate
+runner. [Tests](../../../tests/python/watch_head/test_watch_head_zero.py) cover all 32 two-gate
 inputs in the layout above and all six-bit fields with a three-bit
 unread prefix, both target values and both enables. The infinite and
 arbitrary-width claims use the Lean proofs.

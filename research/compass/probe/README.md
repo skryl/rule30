@@ -189,13 +189,13 @@ the remaining data as its active region changes.
 
 ```sh
 lake build Rule30.CompassProbeNand
-python3 -m unittest tests.test_compass_probe
+python3 -m unittest tests.python.compass.test_compass_probe
 python3 -m research compass_probe --first 14 --second 32 --repeats 2
 ```
 
 The [independent replay](compass_probe.py) uses packed predictions and
 ordinary Rule 30 windows from the native runner when available.
-[The tests](../../../tests/test_compass_probe.py) include all 2,560 gate cones,
+[The tests](../../../tests/python/compass/test_compass_probe.py) include all 2,560 gate cones,
 256 consecutive scans of the reference orbit, loaded prefixes,
 four delayed transfers, isolated interventions and a NAND at depth
 4,096. The tests are finite. The arbitrary-depth and recurrence

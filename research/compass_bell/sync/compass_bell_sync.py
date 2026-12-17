@@ -156,7 +156,7 @@ def replay(p, word, visits=4, z=0):
 
 
 def build(path):
-    source = REPO_ROOT.joinpath("tests") / "compass_bell_sync.cpp"
+    source = REPO_ROOT / "tests" / "native" / "compass_bell_sync.cpp"
     run(["g++", "-std=c++17", "-O3", "-Wall", "-Wextra", str(source), "-o", str(path)],
         check=True)
 

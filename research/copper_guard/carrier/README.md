@@ -96,5 +96,5 @@ The [native replay](copper_guard_carrier.py) sends flags `0010011`
 alongside data `1010010`. Reports begin at ticks 105, 249 and 297.
 On diagnostic copies a single change at each tested position of
 the first high's ray removes only the report at 105. The
-[tests](../../../tests/test_copper_guard_carrier.py) also cover all packet
+[tests](../../../tests/python/copper_guard/test_copper_guard_carrier.py) also cover all packet
 junctions, later stations and both values of the 19-cell contact.

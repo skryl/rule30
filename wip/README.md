@@ -28,11 +28,11 @@ for the results that have moved into the main library and theorem audit.
 | [reversible](reversible/) | [Register actions on return](../research/transit/factors/README.md), [optimal programs](../research/transit/study_return/README.md) and [recurring gate inputs](../research/transit/front/README.md) |
 | [sections](sections/) | [All 32,768 four-bit programs](../research/compass/four/README.md) and [a signed register](../research/compass/four_signed/README.md) |
 | [stationary](stationary/) | [Gates on two stored bits](../research/quick_library/overview/README.md), [a repeated address selector](../research/quick_library/study_return/README.md) and longer alarm searches |
-| [simulator](simulator/) | The reference encoders have been integrated in [storage_reference.py](../tests/storage_reference.py) |
+| [simulator](simulator/) | The reference encoders have been integrated in [storage_reference.py](../tests/site/storage_reference.py) |
 
 The six demos from [observe.mjs](../docs/observe.mjs) and
 [mixer.mjs](../docs/mixer.mjs) are now in the circuit catalog and
-offline bundle. The [seed generator](../paper/observe-data.py)
+offline bundle. The [seed generator](../scripts/site/observe-data.py)
 builds their data. The site tests compare each displayed sample
 with a separate encoder and a native Rule 30 replay.
 

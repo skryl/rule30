@@ -62,12 +62,12 @@ blank east detect the same empty slots.
 ```sh
 make orbit_fast preload_fast
 python -m research penta_toll_east_strike_grid_relay 1110 01--
-python -m unittest tests.test_penta_toll_east_strike_grid_relay -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_relay -v
 ```
 
 The [raw replay](penta_toll_east_strike_grid_relay.py) checks all
 three packet boundaries, selected value, full plate and pin. The
-[finite tests](../../../tests/test_penta_toll_east_strike_grid_relay.py)
+[finite tests](../../../tests/python/penta_toll_east/test_penta_toll_east_strike_grid_relay.py)
 enumerate all 81 tables on all occupied and vacant packet states.
 
 ## One encoding for both choices

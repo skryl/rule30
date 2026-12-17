@@ -143,7 +143,7 @@ make orbit_fast
 python3 -m research forward_carry --exponent 18 --visits 8 --native
 python3 -m research forward_carry --far 0 --data 11 --native
 python3 -m unittest discover -s tests -p test_forward_carry.py
-g++ -O3 -march=native -std=c++17 tests/forward_carry_replay.cpp -o /tmp/carry
+g++ -O3 -march=native -std=c++17 tests/native/forward_carry_replay.cpp -o /tmp/carry
 /tmp/carry
 ```
 

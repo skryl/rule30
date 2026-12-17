@@ -98,7 +98,7 @@ The example takes 340 input sites and emits 21 bits, ending on tick
 169. The X decrement selects label 1 with magnitude 6. The single
 edit selects label 2 with unchanged magnitude 12. The [replay](two_six_chain.py)
 uses a byte inverse and then runs the actual binary recurrence.
-[Tests](../../../tests/test_two_six_chain.py) include scalar space-time evolution,
+[Tests](../../../tests/python/two_six/test_two_six_chain.py) include scalar space-time evolution,
 all eight continuations, and edits on an 88-bit chain. The [cross-check](../../../tests/crosscheck.py)
 compares the Lean port words and expected outputs with the Python loader
 and its physical outputs on seven complete records.

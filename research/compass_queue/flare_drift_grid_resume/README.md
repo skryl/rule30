@@ -48,7 +48,7 @@ python3 -m research compass_queue_flare_drift_grid_resume 2 1 11 6
 For the other direction, `change("011001", 6, 9)` in the
 [replay module](compass_queue_flare_drift_grid_resume.py) delays
 14,064 to 14,075. `change("011101", 6, 9)` advances 16,638 to
-14,064. [Tests](../../../tests/test_compass_queue_flare_drift_grid_resume.py)
+14,064. [Tests](../../../tests/python/compass_queue/test_compass_queue_flare_drift_grid_resume.py)
 cover both boundaries, both phases and the empty command.
 
 ## Proof and physical readout

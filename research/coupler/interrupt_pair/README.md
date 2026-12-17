@@ -47,7 +47,7 @@ For one NOR followed by eleven holds with fresh zero pins, the
 generated result reaches site 2707 at tick 336. With command 01,
 the first vertical `000` ends at tick 8774 exactly when both
 Relay inputs were zero. Command 10 suppresses the report even then.
-[Tests](../../../tests/test_coupler_interrupt_pair.py) replay all sixteen
+[Tests](../../../tests/python/coupler/test_coupler_interrupt_pair.py) replay all sixteen
 assignments and check each programmed output.
 
 The commands are written at initialization. The number of programmed

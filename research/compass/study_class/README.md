@@ -67,4 +67,4 @@ python3 -m research compass_class --rules '10,01,'
 python3 -m research compass_class --rules '0,100100,' --levels 3 4
 ```
 
-The [replay](compass_class.py) builds distinguishing binary inputs. For `0,100100,` and levels 3 and 4 the 1,154-bit input first marks in generation 4. The 1,538-bit input with the same suffix and equal levels stays silent. The [tests](../../../tests/test_compass_class.py) vary the designated phase, both orderings, both phase increments, the productive residue and counts from zero through five. The general claims rest on the Lean proofs.
+The [replay](compass_class.py) builds distinguishing binary inputs. For `0,100100,` and levels 3 and 4 the 1,154-bit input first marks in generation 4. The 1,538-bit input with the same suffix and equal levels stays silent. The [tests](../../../tests/python/compass/test_compass_class.py) vary the designated phase, both orderings, both phase increments, the productive residue and counts from zero through five. The general claims rest on the Lean proofs.

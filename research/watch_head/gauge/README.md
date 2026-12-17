@@ -155,7 +155,7 @@ classifying the alarm correctly must be in distinct states after
 all these prefixes, because an appropriate common suffix separates
 any two of them. No execution result enters the input encoder.
 
-The [native tests](../../../tests/test_watch_head_gauge.py) include n = m = 45,
+The [native tests](../../../tests/python/watch_head/test_watch_head_gauge.py) include n = m = 45,
 first report at tick 61,463, as well as the negative and edited
 orbits over finite intervals. The theorem covers all lengths and
 the entire infinite future. Ordinary executions never use an edit.

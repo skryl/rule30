@@ -4,7 +4,7 @@ Sample many windows during one exact Rule 30 evolution. A single run can serve d
 
 Import this library as `research.general.orbits.orbits`.
 
-[Source](orbits.py) · [Tests](../../../tests/test_orbits.py) · [Build guide](../../../guide/build.md)
+[Source](orbits.py) · [Tests](../../../tests/python/general/test_orbits.py) · [Build guide](../../../guide/build.md)
 
 From the repository root, run
 

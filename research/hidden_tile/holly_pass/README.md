@@ -48,7 +48,7 @@ lake build Rule30.HiddenTileHollyPass
 ~~~
 
 This example reads 111, 001, 110, 011 on a single orbit, without
-writing any cells after initialization. The [tests](../../../tests/test_hidden_tile_holly_home.py)
+writing any cells after initialization. The [tests](../../../tests/python/hidden_tile/test_hidden_tile_holly_home.py)
 check the return of all eight values under one common program.
 The register has bounded capacity. A clocked read at the prescribed
 period is an external reading, with no claim of a halt detector.

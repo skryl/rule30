@@ -62,7 +62,7 @@ bound possible. Arbitrary two-counter tables remain open.
 
 ```sh
 lake build Rule30.DoubleTapeThreeScheduleRun
-python -m unittest tests.test_double_tape_three_schedule
+python -m unittest tests.python.double_tape.test_double_tape_three_schedule
 python -m research double_tape_three_schedule 0 1
 python -m research double_tape_three_schedule 1 0
 ```

@@ -117,7 +117,7 @@ sites from the unfiltered row. The network itself uses wave arrival
 and the local rule.
 
 With the first pair held fixed, u may be adjusted up to (A−1)/2
-and d up to u. The [replay tests](../../../tests/test_watch_head_cascade.py)
+and d up to u. The [replay tests](../../../tests/python/watch_head/test_watch_head_cascade.py)
 vary either length separately with all four low data bits and the
 first pair fixed. Changing either distance breaks a match.
 

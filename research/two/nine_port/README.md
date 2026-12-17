@@ -40,7 +40,7 @@ inputs. The tails can depend on the program. The two results
 
 ```sh
 python3 -m research two_nine_port 2 0 move move branch swap inc.Y
-python3 -m unittest tests.test_two_nine_port
+python3 -m unittest tests.python.two.test_two_nine_port
 lake build Rule30.TwoNinePortTable Rule30.TwoNinePortProgram
 ```
 

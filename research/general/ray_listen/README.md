@@ -152,7 +152,7 @@ digits. This permits recovery even though higher raw cells can change.
 
 The [independent replay](ray_listen.py) with a single live cell
 at zero finds all 1,920 cases using the first 3,646 cells behind
-the edge. The [tests](../../../tests/test_ray_listen.py) also check common
+the edge. The [tests](../../../tests/python/general/test_ray_listen.py) also check common
 receiver preparations and separate one-cell interventions.
 
 The observations identify operations in an existing trajectory.

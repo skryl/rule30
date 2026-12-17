@@ -50,7 +50,7 @@ preparation time, the initial patch starts at \(-2A\). From
 ```sh
 make orbit_fast
 python -m research track_pair_read_shift
-python -m unittest -v tests.test_track_pair_read_shift
+python -m unittest -v tests.python.track_pair_read.test_track_pair_read_shift
 ```
 
 Take the table with one empty appendant and propose the one-symbol

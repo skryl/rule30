@@ -62,6 +62,6 @@ of the local lemma, not consecutive commands of one program.
 | 1000 | 86,337 | 96,545 | 11 |
 | 0110 | 89,857 | 100,065 | 00 |
 
-The [tests](../../../tests/test_compass_siren_repeat.py) enumerate all 65,536
+The [tests](../../../tests/python/compass/test_compass_siren_repeat.py) enumerate all 65,536
 antiperiodic calibration words and compare the full light cone against
 a clipped moving frame.

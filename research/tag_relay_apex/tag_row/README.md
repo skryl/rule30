@@ -67,5 +67,5 @@ python3 -m unittest discover -s tests -p test_tag_relay_apex_tag_row.py
 The [replay](tag_relay_apex_tag_row.py) samples all fifteen sites at
 every tick before comparing with a reference cyclic tag run. One extra
 command covers the western light cone of the final samples. With the
-native helpers built, the [tests](../../../tests/test_tag_relay_apex_tag_row.py)
+native helpers built, the [tests](../../../tests/python/tag_relay_apex/test_tag_relay_apex_tag_row.py)
 check 104,280 consecutive rows for each of the sixteen starting tapes.

@@ -106,7 +106,7 @@ python -m research penta_toll_east_strike_grid_growth 1 --steps 37
 python -m research penta_toll_east_strike_grid_growth 00101 --weights 3 1 2
 make orbit_fast preload_fast
 python -m research penta_toll_east_strike_grid_growth 1 --steps 37 --raw
-python -m unittest tests.test_penta_toll_east_strike_grid_growth -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_growth -v
 lake build Rule30.PentaTollEastStrikeGridFifoGrowthRecord
 ```
 
@@ -114,7 +114,7 @@ The [replay](penta_toll_east_strike_grid_growth.py) compares the literal
 queue with the head sequence. Raw mode evolves each exact Grid light
 cone through the last reference slot. It then uses the independently
 generated 14-tick column table for the protected field. The
-[tests](../../../tests/test_penta_toll_east_strike_grid_growth.py) check both
+[tests](../../../tests/python/penta_toll_east/test_penta_toll_east_strike_grid_growth.py) check both
 weight patterns for every input of length at most eight, the field
 updates, and all 14 possible alignments of the short terminal test.
 

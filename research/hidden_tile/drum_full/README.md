@@ -64,7 +64,7 @@ Its output is independently checked in Lean.
 python3 -m research drum_absorption | cmp - Rule30/HiddenTileDrumCover.lean
 ~~~
 
-[Independent orbit replays](../../../tests/test_drum_absorption.py) exercise both
+[Independent orbit replays](../../../tests/python/hidden_tile/test_drum_absorption.py) exercise both
 phases. For j = 27 and all zeroes from site 36 east, the first failed
 test occurs at tick 62 and the first report at 253. For j = 28 with
 five ones starting at site 37 and then all zeroes, the corresponding

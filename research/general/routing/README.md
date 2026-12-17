@@ -2,7 +2,7 @@
 
 Compile a selected sequence of reversible operations into a finite row. Inspect the available processors and the permutation option.
 
-[Source](routing.py) · [Tests](../../../tests/test_routing.py) · [Build guide](../../../guide/build.md)
+[Source](routing.py) · [Tests](../../../tests/python/general/test_routing.py) · [Build guide](../../../guide/build.md)
 
 From the repository root, run
 

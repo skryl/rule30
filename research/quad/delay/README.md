@@ -109,7 +109,7 @@ three input conventions.
 For blank exteriors, the practical default B = 92n+1 demonstrates
 the first read and write. The repeated read of the changed bit
 uses the special address above. Even for one full record, the
-period bound is too large for a native replay. The [tests](../../../tests/test_quad_delay.py)
+period bound is too large for a native replay. The [tests](../../../tests/python/quad/test_quad_delay.py)
 check complete crossings and first reads, then use the empty-stack
 controller for short repeated visits and diagnostic flips. Lean
 proves recurrence for arbitrary lengths.

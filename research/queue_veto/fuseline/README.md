@@ -36,7 +36,7 @@ outgoing interface. Ordinary runs use no intervention.
 For example, with `n = u = 1` and `v = 3` the two first reports are
 at ticks 3432 and 6864. The diagnostic moves 6864 to 3432.
 [Replay](queue_veto_fuseline.py) samples the full columns from tick zero.
-[Tests](../../../tests/test_queue_veto_fuseline.py) include arbitrary short tails.
+[Tests](../../../tests/python/queue_veto/test_queue_veto_fuseline.py) include arbitrary short tails.
 
 The delay ratio 1 to 3 matches a binary queue pop when no appendant is
 written. The geometry fixes both candidate delays in advance. The relay

@@ -33,7 +33,7 @@ on the same orbit now distinguishes the halting exits.
 
 ```sh
 lake build Rule30.TwoExpandSignalRecord
-python -m unittest tests.test_two_expand_signal_record
+python -m unittest tests.python.two.test_two_expand_signal_record
 python -m research two_expand_signal_record decY 0 1
 python -m research two_expand_signal_record decX 1 0
 ```
@@ -110,13 +110,13 @@ operands, then exercise the latter with X up to 400, Y up to 700 and
 k = 133. These large cases use the compressed interface. They do not
 materialize the exponentially long row.
 
-[The C++ checker](../../../tests/expand_replay.cpp) constructs an entire
+[The C++ checker](../../../tests/native/expand_replay.cpp) constructs an entire
 initial light cone, then updates every tick without restarting.
 For a smaller expanding event including shutdown and 34 more ticks,
 run
 
 ```sh
-g++ -std=c++17 -O3 tests/expand_replay.cpp -o /tmp/expand_replay
+g++ -std=c++17 -O3 tests/native/expand_replay.cpp -o /tmp/expand_replay
 python -c 'from research.two.expand_signal import two_expand_signal as s; print(s.program("even", 2))' | /tmp/expand_replay
 ```
 

@@ -131,7 +131,7 @@ python3 -m research forward_balance --data 010 --native
 python3 -m research forward_balance --y 0 --data 101 --native
 python3 -m research forward_balance --far 3 --mode 12 --data 001 --native
 python3 -m unittest discover -s tests -p test_forward_balance.py
-g++ -std=c++17 -O3 -march=native tests/forward_balance_replay.cpp -o /tmp/balance
+g++ -std=c++17 -O3 -march=native tests/native/forward_balance_replay.cpp -o /tmp/balance
 /tmp/balance
 ```
 

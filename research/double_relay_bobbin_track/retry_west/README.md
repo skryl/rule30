@@ -126,7 +126,7 @@ python3 -m research double_relay_bobbin_track_retry_west
 python3 -m unittest discover -s tests -p test_double_relay_bobbin_track_retry_west.py
 ```
 
-The [tests](../../../tests/test_double_relay_bobbin_track_retry_west.py) check
+The [tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_retry_west.py) check
 all three inputs, a real eight-phase command, the same edit on multiple
 later copies, and a comparison of the clipped replay with a full light
 cone. The large universal table is handled symbolically by Lean.

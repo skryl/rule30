@@ -58,5 +58,5 @@ third strobe of the literal installation with payload `010`. For `00000`
 the original command indices of reports through 440 are 216, 240, 255,
 279, 318, 336, 360, 375, 399 and 438. For `00100` there are none. The
 detector may also fire at other writes on a halting run. The
-[tests](../../../tests/test_double_relay_bobbin_track_latch_loss.py) exercise
+[tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_latch_loss.py) exercise
 both limits on distortion for all local loss patterns on these examples.

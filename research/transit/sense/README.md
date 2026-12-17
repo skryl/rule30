@@ -88,6 +88,6 @@ send the answer back to it in this moving frame.
 
 [Python](transit_sense.py) computes the program by integrating the
 time columns as packed bits. Native replay uses ordinary Rule 30
-evolution in disjoint cones. [The tests](../../../tests/test_transit_sense.py)
+evolution in disjoint cones. [The tests](../../../tests/python/transit/test_transit_sense.py)
 also exhaust small moment identities and phase pairs, check signed
 AND contexts and replay a full small reset cycle.

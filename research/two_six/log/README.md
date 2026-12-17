@@ -103,7 +103,7 @@ prove Rule 30 universality.
 
 ```sh
 lake build Rule30.TwoSixLogSupport
-python3 -m unittest tests.test_two_six_log
+python3 -m unittest tests.python.two_six.test_two_six_log
 python3 -m research two_six_log --operation incX
 python3 -m research two_six_log --operation decX --bare
 ```

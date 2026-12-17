@@ -130,7 +130,7 @@ installed with the Grid's high endpoint on every Fixed input.
 
 ## Replay
 
-Run `python -m unittest tests.test_penta_toll_east_strike_grid_serial`.
+Run `python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_serial`.
 The [small replay](penta_toll_east_strike_grid_serial.py) compares
 finite passes with independent light cones, follows the rotating ring,
 checks the mask on truncated blocks, and checks tiny programs through

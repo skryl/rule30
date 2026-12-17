@@ -143,7 +143,7 @@ one-cell physical reroute is not established.
 python3 -m research double_relay_bobbin_cross 2 1 --rounds 6
 python3 -m research double_relay_bobbin_cross 9 1 --cancel --rounds 6
 python3 -m research double_relay_bobbin_cross 2 1 --registers --rounds 40
-python3 -m unittest tests.test_double_relay_bobbin_cross
+python3 -m unittest tests.python.double_relay.test_double_relay_bobbin_cross
 ```
 
 Default replay executes one bit at a time and checks each whole

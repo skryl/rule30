@@ -68,7 +68,7 @@ produce exactly the same column from tick zero.
 lake build Rule30.DoubleRelayPortColumnEdit
 make orbit_fast preload_fast
 python3 -m research double_relay_port_column --cycle 1
-python3 -m unittest tests.test_double_relay_port_column
+python3 -m unittest tests.python.double_relay.test_double_relay_port_column
 ```
 
 For k = 1 the change is at tick 40,059. The first changed reading is

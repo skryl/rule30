@@ -112,6 +112,6 @@ generated one. The first short mark is at 1,252,631. The terminal
 alarm starts at 1,530,779. The [replay](tag_relay_head.py) samples
 the edited tick immediately before setting the bit. It builds the
 observed light cone by default. Pass `--full` to materialize both
-outer seams. The [tests](../../../tests/test_tag_relay_head.py) check all
+outer seams. The [tests](../../../tests/python/tag_relay/test_tag_relay_head.py) check all
 16 old contacts, 192 active register and edit combinations, and
 optionally two full 22-return sensor traces.

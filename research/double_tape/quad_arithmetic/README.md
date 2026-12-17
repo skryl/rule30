@@ -101,6 +101,6 @@ theorems are
   natural-number encoder. Entry states 0 and 3 differ only at site −2.
 
 The moving gate and scan are under `Rule30.Two.Feedback.Five.Triple`.
-The Python checks are in `tests/test_double_tape_quad_arithmetic.py`.
+The Python checks are in `tests/python/double_tape/test_double_tape_quad_arithmetic.py`.
 With the fast orbit and inverse helpers built, run
 `python3 -m unittest discover -s tests -p 'test_double_tape_quad_arithmetic.py'`.

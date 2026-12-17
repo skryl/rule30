@@ -65,7 +65,7 @@ There is no intervention on the ordinary orbit.
 
 `two_reach_register.py` generates the constant library, compiles
 single and addressed tests, and replays finite prefixes.
-`tests/test_two_reach_register.py` compares the packed library
+`tests/python/two_reach/test_two_reach_register.py` compares the packed library
 against the Lean source, checks all 65,536 table pairs, executes
 all 16 address patterns using the verified two-turn maps, and
 uses direct Rule 30 light cones for multi-instruction streams

@@ -98,6 +98,6 @@ source decisions after the precomputed final slot.
 ```sh
 python -m research penta_toll_east_strike_grid_echo 00110 --verify-address
 python -m research penta_toll_east_strike_grid_echo 00011
-python -m unittest tests.test_penta_toll_east_strike_grid_echo -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_echo -v
 lake build Rule30.PentaTollEastStrikeGridFifoEchoPrompt
 ```

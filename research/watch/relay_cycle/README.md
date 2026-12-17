@@ -49,7 +49,7 @@ uses the column equations directly, without searching for the period.
 `watch_relay_cycle.stream` returns successive rail cells, starting at
 site zero and going left. It maintains one queue of upcoming cells per
 stage and two packed columns of the inverse strip. The closure equation
-is checked independently in `tests/test_watch_relay_cycle.py`.
+is checked independently in `tests/python/watch/test_watch_relay_cycle.py`.
 
 ## Proofs
 

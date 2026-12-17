@@ -159,7 +159,7 @@ propagates a physical pulse through the data. On a positive input
 with h high packets, the first alarm is at tick 1,224 + 7,140N +
 1,326h. Neither h nor this tick is required for installation. On a
 negative input the pulse misses the opening and the detector stays
-silent. The [tests](../../../tests/test_sparse_tag.py) include all raw
+silent. The [tests](../../../tests/python/general/test_sparse_tag.py) include all raw
 inputs through length 14 and all sequences of up to five tokens
 in each of fourteen starting phases. The standard [cross-check](../../../tests/crosscheck.py)
 compares the complete packet order against Lean.

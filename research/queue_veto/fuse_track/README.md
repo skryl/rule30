@@ -50,7 +50,7 @@ trial. It does not establish nontermination of the second source.
 warning ranks for the sources covered by the Track approach theorem,
 conditional on a genuine ten-cell launch. [Single](../../../Rule30/QueueVetoFuseTrackSingle.lean)
 discharges the authentication conditions in the example above.
-[Tests](../../../tests/test_queue_veto_fuse_track.py) replay the source commands
+[Tests](../../../tests/python/queue_veto/test_queue_veto_fuse_track.py) replay the source commands
 and independently run the local receiver with different eastern tails.
 The end-to-end result is a Lean proof. The full prepared rows are too
 large for these finite tests.

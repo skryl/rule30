@@ -49,7 +49,7 @@ outside [−148581−137940n, 697] preserves the result through tick
 ```sh
 make orbit_fast preload_fast
 python -m research drum_east_lamp_filter 10 4e --a 0 --b 1
-python -m unittest tests.test_drum_east_lamp_filter
+python -m unittest tests.python.drum.test_drum_east_lamp_filter
 lake build Rule30.DrumEastLampFilterFeedback
 ```
 

@@ -86,7 +86,7 @@ python3 -m unittest discover -s tests -p test_motor_route.py
 ```
 
 [The replay](motor_route.py) compares the analytical word update with
-direct physical evolution. [The tests](../../../tests/test_motor_route.py)
+direct physical evolution. [The tests](../../../tests/python/motor/test_motor_route.py)
 include all sixteen inputs, both diagnostics and long suffixes.
 
 This is one data-dependent choice on a growing register. The launch

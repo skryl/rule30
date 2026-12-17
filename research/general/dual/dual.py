@@ -273,7 +273,7 @@ def main():
                         help="Diagnostic replacement of the raw pair at stage K.")
     parser.add_argument("--check", action="store_true", help="Check the full certificate.")
     parser.add_argument("--cases", action="store_true",
-                        help="Emit first-packet prefixes for tests/dual_replay.cpp.")
+                        help="Emit first-packet prefixes for tests/native/dual_replay.cpp.")
     parser.add_argument("--add", nargs=2, metavar=("A", "B"), type=int,
                         help="Add two nonnegative integers using the physical sum rays.")
     args = parser.parse_args()

@@ -109,7 +109,7 @@ The [replay](compass_queue_flare_port.py) samples the fixed
 detector and entrance at every tick. At m = 32 the positive run
 blocks 3,832 raw contacts, first accepts at 21,085 and first
 reports at 21,116. These are finite cone checks. Infinite rejection
-uses the proof. The [tests](../../../tests/test_compass_queue_flare_port.py)
+uses the proof. The [tests](../../../tests/python/compass_queue/test_compass_queue_flare_port.py)
 also reconstruct the finite invariant and exercise all NOR inputs.
 A free suffix example, the packed seed `0x10678` with blank tail,
 rejects 91 consecutive isolated lows at the qualified ticks before

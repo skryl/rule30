@@ -74,7 +74,7 @@ input. No single-cell edits are part of the ordinary simulation.
 
 ## Replay
 
-    python -m unittest tests.test_compass_bell_crest_train
+    python -m unittest tests.python.compass_bell.test_compass_bell_crest_train
     python -m research compass_bell_crest_train 2 0 0 --swap 1 0 1
     python -m research compass_bell_crest_train 2 0 1 --swap 1 0 0
 

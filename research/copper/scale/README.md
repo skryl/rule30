@@ -78,7 +78,7 @@ lake build Rule30.CopperScaleResult
 python3 -m unittest discover -s tests -p test_copper_scale.py -v
 ```
 
-[Independent tests](../../../tests/test_copper_scale.py) read the exact packed
+[Independent tests](../../../tests/python/copper/test_copper_scale.py) read the exact packed
 layout on a counter grid and on inputs up to 129. Short Rule 30 rank
 replays test calibration, including zero and both signs of the age
 difference. Full compiled Rule 30 spacetime diagrams remain out of

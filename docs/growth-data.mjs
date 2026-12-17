@@ -1,4 +1,4 @@
-// Initial rows and compiler tables from paper/growth-data.py.
+// Initial rows and compiler tables from scripts/site/growth-data.py.
 export const watchWall="0010011";
 export const watchOpcodes=[82,15650,66818,77798,2786,6269,15173,9549,933813,144461,263613,264034,133589,472806,482,239];
 export const silent=[53,82,309,338,565,594,821,850,1106,1333,1362,1618,1845,1874,2101,2130,2357,2386,2613,2642,2869,2898,3026,3154,3381,3410,3666,3893,3922,4050];

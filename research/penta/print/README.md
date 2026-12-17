@@ -80,7 +80,7 @@ For old digit i, put J = 8 + iC. All indices start at zero.
 The addresses depend only on the two lengths. The
 [replay](penta_print.py) builds the physical patch, requests all
 the samples in one pass and decodes them without the transition
-table. The [tests](../../../tests/test_penta_print.py) independently run
+table. The [tests](../../../tests/python/penta/test_penta_print.py) independently run
 the binary appendants and compare all five incoming phases, all
 five rules, duplicate payload digits, empty payloads and empty tapes.
 

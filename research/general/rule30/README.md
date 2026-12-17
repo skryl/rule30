@@ -2,7 +2,7 @@
 
 Each tick applies the local rule to the full light cone. For the word 000 the queue empties at tick 12. For 0101 with two appended ones it grows indefinitely.
 
-[Source](rule30.py) · [Tests](../../../tests/test_rule30.py) · [Build guide](../../../guide/build.md)
+[Source](rule30.py) · [Tests](../../../tests/python/general/test_rule30.py) · [Build guide](../../../guide/build.md)
 
 From the repository root, run
 

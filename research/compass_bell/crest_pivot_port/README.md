@@ -83,7 +83,7 @@ negative cases acquire a permanent alternating western region.
     python -m research compass_bell_crest_pivot_port 101100110 --all-flips
     python -m research compass_bell_crest_pivot_port 011100110
     python -m research compass_bell_crest_pivot_port 111100110
-    python -m unittest tests.test_compass_bell_crest_pivot_port
+    python -m unittest tests.python.compass_bell.test_compass_bell_crest_pivot_port
 
 These use pairs 10, 01 and 10. The first two runs visit selectors
 0110 and 1001 and give silence and a hit at 7182 respectively.

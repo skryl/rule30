@@ -73,7 +73,7 @@ lake build Rule30.CopperForteResult
 python3 -m unittest discover -s tests -p test_copper_forte.py -v
 ```
 
-[Independent numerical checks](../../../tests/test_copper_forte.py) count the
+[Independent numerical checks](../../../tests/python/copper/test_copper_forte.py) count the
 exact packed prefix on standard Script inputs. Small Latch replays test
 literal command lengths and timing. Short Rule 30 traces check residue
 translation. Full Script spacetime diagrams are beyond direct replay.

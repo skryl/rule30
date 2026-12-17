@@ -1,43 +1,52 @@
-# Compass Bell Seven Sound
+# Interrupting a local oscillator at queue exhaustion
 
-[All topics](../README.md) · [Build guide](../../guide/build.md)
+[All topics](../README.md) · [Lean proofs](../../Rule30/README.md) · [Build guide](../../guide/build.md)
 
-| Notes | Scripts |
-| --- | --- |
-| [One stationary oscillator for all binary parity data](balance/README.md) | [compass_bell_aperture_seven_sound_balance.py](balance/compass_bell_aperture_seven_sound_balance.py) |
-| [A period-13 oscillator that ignores false empty tapes](census/README.md) | [compass_bell_aperture_seven_sound_census.py](census/compass_bell_aperture_seven_sound_census.py) |
-| [A generated Siren bit breaks a 13-tick cycle](chorus/README.md) | [compass_bell_aperture_seven_sound_chorus.py](chorus/compass_bell_aperture_seven_sound_chorus.py) |
-| [A computed mark controls a period-13 clock](clash/README.md) | [compass_bell_aperture_seven_sound_clash.py](clash/compass_bell_aperture_seven_sound_clash.py) |
-| [Current on the Sound oscillator](current/README.md) | [compass_bell_aperture_seven_sound_current.py](current/compass_bell_aperture_seven_sound_current.py) |
-| [Two times to emptiness on a common period-13 station](duo/README.md) | [compass_bell_aperture_seven_sound_duo.py](duo/compass_bell_aperture_seven_sound_duo.py) |
-| [A break inside the marked command](envelope/README.md) | [compass_bell_aperture_seven_sound_envelope.py](envelope/compass_bell_aperture_seven_sound_envelope.py) |
-| [Escort sends one terminal flag through a full Canal crossing](escort/README.md) | [compass_bell_aperture_seven_sound_escort.py](escort/compass_bell_aperture_seven_sound_escort.py) |
-| [A single flip at a variable generated launch](frame/README.md) | [compass_bell_aperture_seven_sound_frame.py](frame/compass_bell_aperture_seven_sound_frame.py) |
-| [One later read for many generated launches](later/README.md) | [compass_bell_aperture_seven_sound_later.py](later/compass_bell_aperture_seven_sound_later.py) |
-| [A literal program bit and two data bits on one oscillator](logic/README.md) | [compass_bell_aperture_seven_sound_logic.py](logic/compass_bell_aperture_seven_sound_logic.py) |
-| [A race between two cyclic tag runs breaks a period-13 clock](meet/README.md) | [compass_bell_aperture_seven_sound_meet.py](meet/compass_bell_aperture_seven_sound_meet.py) |
-| [A four-cell oscillator broken by a generated tag head](overview/README.md) | [compass_bell_aperture_seven_sound.py](overview/compass_bell_aperture_seven_sound.py) |
-| [Pilot reads the actual empty delimiter](pilot/README.md) | [compass_bell_aperture_seven_sound_pilot.py](pilot/compass_bell_aperture_seven_sound_pilot.py) |
-| [A 13-tick oscillator detects true exhaustion on a population test](population/README.md) | [compass_bell_aperture_seven_sound_population.py](population/compass_bell_aperture_seven_sound_population.py) |
-| [A period-13 receiver that can wait indefinitely](port/README.md) | [compass_bell_aperture_seven_sound_port.py](port/compass_bell_aperture_seven_sound_port.py) |
-| [Pass a generated tag head through any number of literal controls](relay/README.md) | [compass_bell_aperture_seven_sound_relay.py](relay/compass_bell_aperture_seven_sound_relay.py) |
-| [A period-13 receiver that can accept consecutive high inputs](rivet/README.md) | [compass_bell_aperture_seven_sound_rivet.py](rivet/compass_bell_aperture_seven_sound_rivet.py) |
-| [A fixed local alarm after unboundedly many cyclic tag writes](rivet_abacus/README.md) | [compass_bell_aperture_seven_sound_rivet_abacus.py](rivet_abacus/compass_bell_aperture_seven_sound_rivet_abacus.py) |
-| [Two chances for the same stationary report](rivet_encore/README.md) | [compass_bell_aperture_seven_sound_rivet_encore.py](rivet_encore/compass_bell_aperture_seven_sound_rivet_encore.py) |
-| [A fixed clock reading an unrestricted eastern row](rivet_free/README.md) | [compass_bell_aperture_seven_sound_rivet_free.py](rivet_free/compass_bell_aperture_seven_sound_rivet_free.py) |
-| [A data-dependent pulse decides when a tag queue runs out](rivet_ledger/README.md) | [compass_bell_aperture_seven_sound_rivet_ledger.py](rivet_ledger/compass_bell_aperture_seven_sound_rivet_ledger.py) |
-| [A recurring high input and a one-cell request](rivet_loop/README.md) | [compass_bell_aperture_seven_sound_rivet_loop.py](rivet_loop/compass_bell_aperture_seven_sound_rivet_loop.py) |
-| [Every generated bit can change the first missing beat](rivet_octave/README.md) | [compass_bell_aperture_seven_sound_rivet_octave.py](rivet_octave/compass_bell_aperture_seven_sound_rivet_octave.py) |
-| [One exposed bit controls a stationary 13-tick clock](rivet_pin/README.md) | [compass_bell_aperture_seven_sound_rivet_pin.py](rivet_pin/compass_bell_aperture_seven_sound_rivet_pin.py) |
-| [Eight ticks per register instruction](rivet_rail/README.md) | [compass_bell_aperture_seven_sound_rivet_rail.py](rivet_rail/compass_bell_aperture_seven_sound_rivet_rail.py) |
-| [How far can a Rivet clock repeat?](rivet_range/README.md) | [rivet_range.py](rivet_range/rivet_range.py) |
-| [A repeatable comparison with unbounded eastern delay](rivet_reef/README.md) | [compass_bell_aperture_seven_sound_rivet_reef.py](rivet_reef/compass_bell_aperture_seven_sound_rivet_reef.py) |
-| [The second generated copy breaks the stationary clock](rivet_reprise/README.md) | [compass_bell_aperture_seven_sound_rivet_reprise.py](rivet_reprise/compass_bell_aperture_seven_sound_rivet_reprise.py) |
-| [Two clocks detect unequal input bits](rivet_tally/README.md) | [compass_bell_aperture_seven_sound_rivet_tally.py](rivet_tally/compass_bell_aperture_seven_sound_rivet_tally.py) |
-| [Repeated writes before an unbounded generated read](spool/README.md) | [compass_bell_aperture_seven_sound_spool.py](spool/compass_bell_aperture_seven_sound_spool.py) |
-| [A moving read head with an unbounded approach and a thirteen-tick loop](stride/README.md) | [compass_bell_aperture_seven_sound_stride.py](stride/compass_bell_aperture_seven_sound_stride.py) |
-| [A tag command per pulse](tag/README.md) | [compass_bell_aperture_seven_sound_series.py](tag/compass_bell_aperture_seven_sound_series.py) |
-| [Tide puts all selected Queue contacts in one phase](tide/README.md) | [compass_bell_aperture_seven_sound_tide.py](tide/compass_bell_aperture_seven_sound_tide.py) |
-| [Many live companions at one contact date](transfer/README.md) | [compass_bell_aperture_seven_sound_transfer.py](transfer/compass_bell_aperture_seven_sound_transfer.py) |
-| [Twins compares digits until a tag queue really empties](twins/README.md) | [compass_bell_aperture_seven_sound_twins.py](twins/compass_bell_aperture_seven_sound_twins.py) |
-| [Detecting the loss of a local oscillator with two zeros](two/README.md) | [compass_bell_aperture_seven_sound_two.py](two/compass_bell_aperture_seven_sound_two.py) |
+**First study** [A four-cell oscillator broken by a generated tag head](overview/README.md)
+
+The Lean link opens the first file the note cites. To list all cited files,
+Python imports and matching tests, look up a study ID, folder or script name.
+
+```sh
+python3 -m research.catalog --find COMPASS_BELL_SEVEN_SOUND
+```
+
+| Study | Scripts | Lean files |
+| --- | --- | --- |
+| [One stationary oscillator for all binary parity data](balance/README.md) | [compass_bell_aperture_seven_sound_balance.py](balance/compass_bell_aperture_seven_sound_balance.py) | [Open](../../Rule30/CompassBellApertureSevenSoundParityFamily.lean "Rule30.CompassBellApertureSevenSoundParityFamily") |
+| [A period-13 oscillator that ignores false empty tapes](census/README.md) | [compass_bell_aperture_seven_sound_census.py](census/compass_bell_aperture_seven_sound_census.py) | [1 of 3](../../Rule30/CompassBellApertureSevenSoundRelayGate.lean "Rule30.CompassBellApertureSevenSoundRelayGate") |
+| [A generated halt flag breaks a 13-tick cycle](chorus/README.md) | [compass_bell_aperture_seven_sound_chorus.py](chorus/compass_bell_aperture_seven_sound_chorus.py) | [1 of 12](../../Rule30/CompassQueueBoundary.lean "Rule30.CompassQueueBoundary") |
+| [A computed mark controls a period-13 clock](clash/README.md) | [compass_bell_aperture_seven_sound_clash.py](clash/compass_bell_aperture_seven_sound_clash.py) | [1 of 6](../../Rule30/CompassBellApertureSevenSoundPortClashRise.lean "Rule30.CompassBellApertureSevenSoundPortClashRise") |
+| [A generated tag symbol interrupts a four-cell clock](current/README.md) | [compass_bell_aperture_seven_sound_current.py](current/compass_bell_aperture_seven_sound_current.py) | [Open](../../Rule30/CompassBellApertureSevenSoundBatch.lean "Rule30.CompassBellApertureSevenSoundBatch") |
+| [Two times to emptiness on a common period-13 station](duo/README.md) | [compass_bell_aperture_seven_sound_duo.py](duo/compass_bell_aperture_seven_sound_duo.py) | [Open](../../Rule30/CompassBellApertureSevenSoundPortDuo.lean "Rule30.CompassBellApertureSevenSoundPortDuo") |
+| [A break inside the marked command](envelope/README.md) | [compass_bell_aperture_seven_sound_envelope.py](envelope/compass_bell_aperture_seven_sound_envelope.py) | [Open](../../Rule30/CompassBellApertureSevenSoundLatePair.lean "Rule30.CompassBellApertureSevenSoundLatePair") |
+| [Send a terminal flag across a complete relay channel](escort/README.md) | [compass_bell_aperture_seven_sound_escort.py](escort/compass_bell_aperture_seven_sound_escort.py) | [Open](../../Rule30/CompassBellApertureSevenSoundPortEscort.lean "Rule30.CompassBellApertureSevenSoundPortEscort") |
+| [A single flip at a variable generated launch](frame/README.md) | [compass_bell_aperture_seven_sound_frame.py](frame/compass_bell_aperture_seven_sound_frame.py) | [Open](../../Rule30/CompassBellApertureSevenSoundFrameFamily.lean "Rule30.CompassBellApertureSevenSoundFrameFamily") |
+| [One later read for many generated launches](later/README.md) | [compass_bell_aperture_seven_sound_later.py](later/compass_bell_aperture_seven_sound_later.py) | [Open](../../Rule30/CompassBellApertureSevenSoundFamily.lean "Rule30.CompassBellApertureSevenSoundFamily") |
+| [A literal program bit and two data bits on one oscillator](logic/README.md) | [compass_bell_aperture_seven_sound_logic.py](logic/compass_bell_aperture_seven_sound_logic.py) | [Open](../../Rule30/CompassBellApertureSevenSoundPortLogic.lean "Rule30.CompassBellApertureSevenSoundPortLogic") |
+| [A race between two cyclic tag runs breaks a period-13 clock](meet/README.md) | [compass_bell_aperture_seven_sound_meet.py](meet/compass_bell_aperture_seven_sound_meet.py) | [1 of 10](../../Rule30/CompassBellApertureSevenSoundPortMeetRace.lean "Rule30.CompassBellApertureSevenSoundPortMeetRace") |
+| [A four-cell oscillator broken by a generated tag head](overview/README.md) | [compass_bell_aperture_seven_sound.py](overview/compass_bell_aperture_seven_sound.py) | [Open](../../Rule30/CompassBellApertureSevenSoundWave.lean "Rule30.CompassBellApertureSevenSoundWave") |
+| [Reading the delimiter of an empty queue](pilot/README.md) | [compass_bell_aperture_seven_sound_pilot.py](pilot/compass_bell_aperture_seven_sound_pilot.py) | [1 of 9](../../Rule30/WatchHeadCanalTrain.lean "Rule30.WatchHeadCanalTrain") |
+| [A 13-tick oscillator detects true exhaustion on a population test](population/README.md) | [compass_bell_aperture_seven_sound_population.py](population/compass_bell_aperture_seven_sound_population.py) | [Open](../../Rule30/CompassBellApertureSevenSoundPowerFamily.lean "Rule30.CompassBellApertureSevenSoundPowerFamily") |
+| [A period-13 receiver that can wait indefinitely](port/README.md) | [compass_bell_aperture_seven_sound_port.py](port/compass_bell_aperture_seven_sound_port.py) | [1 of 3](../../Rule30/CompassBellApertureSevenSoundPortVertical.lean "Rule30.CompassBellApertureSevenSoundPortVertical") |
+| [Pass a generated tag head through any number of literal controls](relay/README.md) | [compass_bell_aperture_seven_sound_relay.py](relay/compass_bell_aperture_seven_sound_relay.py) | [Open](../../Rule30/CompassBellApertureSevenSoundRelayEarly.lean "Rule30.CompassBellApertureSevenSoundRelayEarly") |
+| [A period-13 receiver that can accept consecutive high inputs](rivet/README.md) | [compass_bell_aperture_seven_sound_rivet.py](rivet/compass_bell_aperture_seven_sound_rivet.py) | [1 of 7](../../Rule30/CompassBellApertureSevenSoundPortRivetHigh.lean "Rule30.CompassBellApertureSevenSoundPortRivetHigh") |
+| [A fixed local alarm after unboundedly many cyclic tag writes](rivet_abacus/README.md) | [compass_bell_aperture_seven_sound_rivet_abacus.py](rivet_abacus/compass_bell_aperture_seven_sound_rivet_abacus.py) | [Open](../../Rule30/CompassBellApertureSevenSoundPortRivetAbacusSignal.lean "Rule30.CompassBellApertureSevenSoundPortRivetAbacusSignal") |
+| [Two chances for the same stationary report](rivet_encore/README.md) | [compass_bell_aperture_seven_sound_rivet_encore.py](rivet_encore/compass_bell_aperture_seven_sound_rivet_encore.py) | [1 of 5](../../Rule30/CompassBellApertureSevenSoundPortRivetEncoreRecover.lean "Rule30.CompassBellApertureSevenSoundPortRivetEncoreRecover") |
+| [A fixed clock reading an unrestricted eastern row](rivet_free/README.md) | [compass_bell_aperture_seven_sound_rivet_free.py](rivet_free/compass_bell_aperture_seven_sound_rivet_free.py) | [1 of 8](../../Rule30/CompassBellApertureSevenSoundPortRivetFreeCode.lean "Rule30.CompassBellApertureSevenSoundPortRivetFreeCode") |
+| [A data-dependent pulse decides when a tag queue runs out](rivet_ledger/README.md) | [compass_bell_aperture_seven_sound_rivet_ledger.py](rivet_ledger/compass_bell_aperture_seven_sound_rivet_ledger.py) | [1 of 10](../../Rule30/CompassBellApertureSevenSoundPortRivetLedgerCounts.lean "Rule30.CompassBellApertureSevenSoundPortRivetLedgerCounts") |
+| [A recurring high input and a one-cell request](rivet_loop/README.md) | [compass_bell_aperture_seven_sound_rivet_loop.py](rivet_loop/compass_bell_aperture_seven_sound_rivet_loop.py) | [1 of 8](../../Rule30/CompassBellApertureSevenSoundPortRivetLoopHigh.lean "Rule30.CompassBellApertureSevenSoundPortRivetLoopHigh") |
+| [Every generated bit can change the first missing beat](rivet_octave/README.md) | [compass_bell_aperture_seven_sound_rivet_octave.py](rivet_octave/compass_bell_aperture_seven_sound_rivet_octave.py) | [1 of 5](../../Rule30/CompassBellApertureSevenSoundPortRivetOctaveSignal.lean "Rule30.CompassBellApertureSevenSoundPortRivetOctaveSignal") |
+| [One exposed bit controls a stationary 13-tick clock](rivet_pin/README.md) | [compass_bell_aperture_seven_sound_rivet_pin.py](rivet_pin/compass_bell_aperture_seven_sound_rivet_pin.py) | [1 of 5](../../Rule30/CompassBellApertureSevenSoundPortRivetPinSignal.lean "Rule30.CompassBellApertureSevenSoundPortRivetPinSignal") |
+| [Eight ticks per register instruction](rivet_rail/README.md) | [compass_bell_aperture_seven_sound_rivet_rail.py](rivet_rail/compass_bell_aperture_seven_sound_rivet_rail.py) | [1 of 5](../../Rule30/CompassBellApertureSevenSoundPortRivetRail.lean "Rule30.CompassBellApertureSevenSoundPortRivetRail") |
+| [How long can a comparison clock repeat?](rivet_range/README.md) | [rivet_range.py](rivet_range/rivet_range.py) | [1 of 3](../../Rule30/CompassBellApertureSevenSoundPortRivetFreeRangePhase.lean "Rule30.CompassBellApertureSevenSoundPortRivetFreeRangePhase") |
+| [A repeatable comparison with unbounded eastern delay](rivet_reef/README.md) | [compass_bell_aperture_seven_sound_rivet_reef.py](rivet_reef/compass_bell_aperture_seven_sound_rivet_reef.py) | [1 of 10](../../Rule30/CompassBellApertureSevenSoundPortRivetReef.lean "Rule30.CompassBellApertureSevenSoundPortRivetReef") |
+| [The second generated copy breaks the stationary clock](rivet_reprise/README.md) | [compass_bell_aperture_seven_sound_rivet_reprise.py](rivet_reprise/compass_bell_aperture_seven_sound_rivet_reprise.py) | [1 of 2](../../Rule30/CompassBellApertureSevenSoundPortRivetRepriseCompact.lean "Rule30.CompassBellApertureSevenSoundPortRivetRepriseCompact") |
+| [Two clocks detect unequal input bits](rivet_tally/README.md) | [compass_bell_aperture_seven_sound_rivet_tally.py](rivet_tally/compass_bell_aperture_seven_sound_rivet_tally.py) | [1 of 7](../../Rule30/CompassBellApertureSevenSoundPortRivetTallyView.lean "Rule30.CompassBellApertureSevenSoundPortRivetTallyView") |
+| [Repeated writes before an unbounded generated read](spool/README.md) | [compass_bell_aperture_seven_sound_spool.py](spool/compass_bell_aperture_seven_sound_spool.py) | [1 of 6](../../Rule30/CompassBellApertureSevenSoundPortSpoolControl.lean "Rule30.CompassBellApertureSevenSoundPortSpoolControl") |
+| [A moving read head with an unbounded approach and a thirteen-tick loop](stride/README.md) | [compass_bell_aperture_seven_sound_stride.py](stride/compass_bell_aperture_seven_sound_stride.py) | [1 of 5](../../Rule30/CompassBellApertureSevenSoundPortStrideCode.lean "Rule30.CompassBellApertureSevenSoundPortStrideCode") |
+| [A tag command per pulse](tag/README.md) | [compass_bell_aperture_seven_sound_series.py](tag/compass_bell_aperture_seven_sound_series.py) | [1 of 2](../../Rule30/CompassBellApertureSevenSoundExit.lean "Rule30.CompassBellApertureSevenSoundExit") |
+| [Align selected queue contacts to one clock phase](tide/README.md) | [compass_bell_aperture_seven_sound_tide.py](tide/compass_bell_aperture_seven_sound_tide.py) | [Open](../../Rule30/CompassBellApertureSevenSoundPortTideLate.lean "Rule30.CompassBellApertureSevenSoundPortTideLate") |
+| [Many live companions at one contact date](transfer/README.md) | [compass_bell_aperture_seven_sound_transfer.py](transfer/compass_bell_aperture_seven_sound_transfer.py) | [Open](../../Rule30/CompassBellApertureSevenSoundSlotFamily.lean "Rule30.CompassBellApertureSevenSoundSlotFamily") |
+| [Compare digits until a tag queue empties](twins/README.md) | [compass_bell_aperture_seven_sound_twins.py](twins/compass_bell_aperture_seven_sound_twins.py) | [1 of 2](../../Rule30/CompassBellApertureSevenSoundPortPilotCopies.lean "Rule30.CompassBellApertureSevenSoundPortPilotCopies") |
+| [Detecting the loss of a local oscillator with two zeros](two/README.md) | [compass_bell_aperture_seven_sound_two.py](two/compass_bell_aperture_seven_sound_two.py) | [Open](../../Rule30/CompassBellApertureSevenSoundMinimal.lean "Rule30.CompassBellApertureSevenSoundMinimal") |

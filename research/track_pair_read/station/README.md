@@ -72,7 +72,7 @@ formula for the expected bits.
 Run the following command from the repository root.
 
 ```sh
-python -m unittest -v tests.test_track_pair_read_station
+python -m unittest -v tests.python.track_pair_read.test_track_pair_read_station
 ```
 
 For a single empty appendant, the period is 32. The test follows every

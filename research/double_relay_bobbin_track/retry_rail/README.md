@@ -134,7 +134,7 @@ measured ray by ordinary Rule 30 iteration. Only then does it skip
 complete cycles to reach the very large observation times. The edited
 orbit is checked separately. Exact cycle reduction avoids a
 tick-by-tick run up to 2^117.
-[The tests](../../../tests/test_double_relay_bobbin_track_retry_rail.py)
+[The tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_retry_rail.py)
 independently recheck both direct emission values and reduced-phase
 cells, include a real eight-phase example, and feed the interpreter
 from the ordered raw sample log alone.

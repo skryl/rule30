@@ -66,9 +66,9 @@ index S+(3+m)j+i and the 254+41m block width directly from Drum.
 ```sh
 make preload_fast orbit_fast
 python -m research penta_delay 418 1835
-python -m unittest tests.test_penta_delay -v
+python -m unittest tests.python.penta.test_penta_delay -v
 ```
 
 The [replay](penta_delay.py) builds just the required backward cone.
-[Tests](../../../tests/test_penta_delay.py) include all four cases of the
+[Tests](../../../tests/python/penta/test_penta_delay.py) include all four cases of the
 long example when the native executables are available.

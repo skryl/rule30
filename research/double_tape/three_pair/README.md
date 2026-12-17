@@ -83,7 +83,7 @@ pair later, at tick 9292, before a halt at 18584.
 ```sh
 lake build Rule30.DoubleTapeThreePairEdit
 make preload_fast
-python -m unittest tests.test_double_tape_three_pair
+python -m unittest tests.python.double_tape.test_double_tape_three_pair
 python -m research double_tape_three_pair 0 0
 ```
 

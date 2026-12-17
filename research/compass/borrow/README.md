@@ -147,14 +147,14 @@ wire from W to every high digit.
 
 ```sh
 lake build Rule30.CompassBorrowRead
-python3 -m unittest tests.test_compass_borrow
+python3 -m unittest tests.python.compass.test_compass_borrow
 python3 -m research compass_borrow 0 -1 --rounds 16
 ```
 
 [The replay](compass_borrow.py) checks the raw gate, both calibrated
 readers and the stationary test. Its search uses representatives
 of returning exterior traces with their cyclic shifts.
-[The tests](../../../tests/test_compass_borrow.py) include all sixteen
+[The tests](../../../tests/python/compass/test_compass_borrow.py) include all sixteen
 local settings of A, P and the ray-21 cell, both diagnostic edits
 and comparisons of successive full patches. The finite replays
 supplement the Lean proofs for arbitrary signed inputs and times.

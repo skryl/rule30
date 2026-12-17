@@ -50,7 +50,7 @@ uses the eleven inherited cells and tolerates arbitrary data farther east.
 
 The [compiled statement](../../../Rule30/QueueVetoFuseTrackPhaseResult.lean)
 would require an unreachable western half and therefore provides no
-compiled alarm. The [independent tests](../../../tests/test_queue_veto_fuse_phase.py)
+compiled alarm. The [independent tests](../../../tests/python/queue_veto/test_queue_veto_fuse_phase.py)
 check finite
 echo examples and replay both polarities from the contact. Lean proves
 the implications for all compatible rows and all later times.

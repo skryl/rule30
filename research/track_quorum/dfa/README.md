@@ -95,7 +95,7 @@ python -m unittest discover -s tests -p 'test_track_quorum_dfa.py'
 The [replay](track_quorum_dfa.py) regenerates the column. For five
 states both the 20-shape run and the unquotiented 120-tree run exhaust
 the masks. Dropping the first or last sample from this particular block
-produces a surviving machine in each case. The [tests](../../../tests/test_track_quorum_dfa.py)
+produces a surviving machine in each case. The [tests](../../../tests/python/track_quorum/test_track_quorum_dfa.py)
 also compare every bit with direct scalar walks for small trees.
 
 The six-state run uses 48 tree shapes and 2,985,984 assignments per

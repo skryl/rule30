@@ -121,7 +121,7 @@ They do not establish universality.
     lake build Rule30.TransitWestNand
 
 [Python](transit_west.py) builds the programs and checks native
-evolution of the initial rows. The [tests](../../../tests/test_transit_west.py)
+evolution of the initial rows. The [tests](../../../tests/python/transit/test_transit_west.py)
 include all 64 gate and operand combinations, both kinds of first
 difference, and aligned arrivals. The optional
 [Z3 search](../../../wip/reversible/west_gates.py) can rediscover the

@@ -87,7 +87,7 @@ and the oldest 8. Read 8, 7, 6, 4 and 0. Read 3 if both 7 and 6 are
 high, otherwise read 5. These choices can be made in time order.
 Accept if 8 is low, 0 and the selected tap are high, and 4 differs
 from 6. On acceptance, 7 and 6 give the B and C flags respectively.
-The [test](../../../tests/test_double_wide.py) includes the alias and full
+The [test](../../../tests/python/double/test_double_wide.py) includes the alias and full
 terminal integers computed independently by Lean.
 
 ## What a simulation must do
@@ -128,7 +128,7 @@ congruence, then use a single signed jump to recover the initial C.
 
 [The proof](../../../Rule30/DoublePortReach.lean) gives formulas, uniqueness and
 the exact return period. The Python methods `State.coordinates(k)`
-and `State.residue(k)` implement them. [Tests](../../../tests/test_double_coordinates.py)
+and `State.residue(k)` implement them. [Tests](../../../tests/python/double/test_double_coordinates.py)
 check every orbit position at three small widths and inputs of over a
 thousand bits.
 

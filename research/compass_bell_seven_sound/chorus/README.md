@@ -122,5 +122,5 @@ for the exact ordinary cone and the launch-age arithmetic. The replay
 checks the source and the cone separately. It does not simulate the
 enormous intervening Rule 30 orbit. For the one-letter example the
 second appointment is a triple and the counterfeit precedes it by
-2^71 Queue strobes. The [tests](../../../tests/test_compass_bell_aperture_seven_sound_chorus.py)
+2^71 Queue strobes. The [tests](../../../tests/python/compass_bell_seven_sound/test_compass_bell_aperture_seven_sound_chorus.py)
 also check the guard by exhaustive enumeration.

@@ -151,6 +151,6 @@ The namespace is `Rule30.HeadRates`.
 
 The [replay](watch_head_rates.py) samples ordinary light cones.
 It checks the complete installed bank as well as the decoded values
-at every visit. The [tests](../../../tests/test_watch_head_rates.py) include
+at every visit. The [tests](../../../tests/python/watch_head/test_watch_head_rates.py) include
 all 32 control states, independently moved markers, the single-site
 comparisons, the parity limitation and a 64-command native run.

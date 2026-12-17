@@ -54,4 +54,4 @@ lake build Rule30.TrackFlagSliceResult
 python -m unittest discover -s tests -p test_track_flag_slice.py -v
 ~~~
 
-[track_flag_slice.py](track_flag_slice.py) takes a callback for a raw cell at an absolute tick. The [tests](../../../tests/test_track_flag_slice.py) check the exact access interval, late joining, final-bit semantics and the packet truncation hazard. Small ordinary orbits exercise the dormant path. Positive examples use reduced physical windows with long blank intervals compressed and coasts omitted. The Lean proof covers the complete ordinary-tick evolution.
+[track_flag_slice.py](track_flag_slice.py) takes a callback for a raw cell at an absolute tick. The [tests](../../../tests/python/track_flag/test_track_flag_slice.py) check the exact access interval, late joining, final-bit semantics and the packet truncation hazard. Small ordinary orbits exercise the dormant path. Positive examples use reduced physical windows with long blank intervals compressed and coasts omitted. The Lean proof covers the complete ordinary-tick evolution.

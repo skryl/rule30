@@ -107,7 +107,7 @@ in `Rule30.TagRelay.Apex.Pin.Lamp` are `authenticate`, `transition`,
 `Beam.switches`, `Beam.real_loss`, `Beam.already_sent`, and
 `Beam.physical`.
 
-Run `python3 -m unittest tests/test_tag_relay_apex_lamp.py` for
+Run `python3 -m unittest tests/python/tag_relay_apex/test_tag_relay_apex_lamp.py` for
 the dictionary, reset, all ten-visit replacement patterns and dates.
 With the native backends built, `python3 -m research tag_relay_apex_lamp 3 --cut`
 checks a single full cone from the live branch through retry zero.

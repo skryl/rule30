@@ -84,7 +84,7 @@ python3 -m research two_six_valve_scout
 python3 -m research two_six_valve_scout --marker
 python3 -m research two_six_valve_scout --finish --max-rays 28
 python3 -m research two_six_valve_scout --halt --finish --max-rays 28
-python3 -m unittest tests.test_two_six_valve_scout
+python3 -m unittest tests.python.two_six.test_two_six_valve_scout
 ```
 
 The two subscribers process the same trajectory in batches.

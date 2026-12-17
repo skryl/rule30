@@ -2,7 +2,7 @@
 
 Search periodic backgrounds for a left-moving signal. The result encodes a gate and its four input cases.
 
-[Source](carrier.py) · [Tests](../../../tests/test_carrier.py) · [Build guide](../../../guide/build.md)
+[Source](carrier.py) · [Tests](../../../tests/python/general/test_carrier.py) · [Build guide](../../../guide/build.md)
 
 From the repository root, run
 

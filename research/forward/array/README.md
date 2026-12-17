@@ -190,7 +190,7 @@ for each assigned value `v`.
 ```sh
 lake build Rule30.ForwardArray
 python3 -m unittest discover -s tests -p test_forward_array.py
-g++ -std=c++17 -O3 -march=native tests/forward_array_replay.cpp -o /tmp/forward-array
+g++ -std=c++17 -O3 -march=native tests/native/forward_array_replay.cpp -o /tmp/forward-array
 python3 -m research dual --cases | /tmp/forward-array
 ```
 
@@ -201,7 +201,7 @@ selector array the replay uses the emitted label, restored stock and
 command at each launch. It omits the enormous gaps between windows.
 Even the second growing register starts at ray `70 × 2^110` for `D=0`.
 
-The [independent C++ replay](../../../tests/forward_array_replay.cpp) solves
+The [independent C++ replay](../../../tests/native/forward_array_replay.cpp) solves
 the forward equation for 24 header cases, 729 incoming boundary
 choices and 256 opcodes, giving 4,478,976 transfers. It checks 2,916
 clear probes and runs ordinary ticks through a short prefix return

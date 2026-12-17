@@ -109,7 +109,7 @@ The [runner](../../../native/track_chime_gauge.cpp) receives only the finite pat
 table constants and replay limits before evolution. It shares
 [scalar and AVX kernels](../../../native/track_chime_ribbon_kernel.hpp) with
 Ribbon. The tick number serves logging and budget enforcement.
-The [tests](../../../tests/test_track_chime_gauge.py) compare raw contacts
+The [tests](../../../tests/python/track_chime/test_track_chime_gauge.py) compare raw contacts
 with Ribbon on 45 jobs, check the initial joint returns against
 full cones and follow a growing all-one queue through four commands.
 The finite replay has 128 western sites, a 64-bit table format and

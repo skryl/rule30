@@ -77,7 +77,7 @@ cost can be higher.
 ```sh
 lake build Rule30.TwoColumnRouteDate
 python3 -m research two_column_machine 3 --drain 3
-python3 -m unittest tests.test_two_column_route
+python3 -m unittest tests.python.two.test_two_column_route
 python3 tests/crosscheck_column.py
 ```
 

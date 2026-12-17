@@ -120,5 +120,5 @@ test without being told when to start.
 | [Preload](../../../Rule30/Preload.lean) | The inverse, both blank tails and the same future packets for either answer. |
 | [ZeroTest](../../../Rule30/ZeroTest.lean) | The layout, equality without a sign promise, subsequent execution, timed response and unary readout. |
 
-[Replay code](zero_test.py) · [Tests](../../../tests/test_zero.py) ·
+[Replay code](zero_test.py) · [Tests](../../../tests/python/general/test_zero.py) ·
 [Open proof goals](../../project/proof_plan/README.md)

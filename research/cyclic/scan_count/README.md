@@ -112,7 +112,7 @@ make hidden_tile_pin orbit_fast
 python3 -m research cyclic_scan_count 0101
 python3 -m research cyclic_scan_count 0101 --force 1
 python3 -m research cyclic_scan_count 1011 --depth 2
-COUNT_FULL=1 python3 -m unittest tests.test_cyclic_scan_count
+COUNT_FULL=1 python3 -m unittest tests.python.cyclic.test_cyclic_scan_count
 ```
 
 The replay compares the source only after sampling the orbit. The

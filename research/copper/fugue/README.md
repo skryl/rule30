@@ -83,7 +83,7 @@ lake build Rule30.CopperFugueResult
 python3 -m unittest discover -s tests -p 'test_copper_fugue.py'
 ```
 
-The [independent checks](../../../tests/test_copper_fugue.py) replay all 256
+The [independent checks](../../../tests/python/copper/test_copper_fugue.py) replay all 256
 tile types on three small tables, genuine and corrupted transcripts,
 the timing inequalities and short physical mask experiments. The full
 fixed interpreter and unbounded silence are handled by the Lean proofs.

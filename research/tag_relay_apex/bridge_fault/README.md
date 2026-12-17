@@ -66,7 +66,7 @@ includes windows crossing either fault or a visit boundary.
 make orbit_fast preload_fast
 python3 -m research tag_relay_apex_bridge_fault
 python3 -m research tag_relay_apex_bridge_fault --counter
-APEX_DUAL_FULL=1 python3 -m unittest tests.test_tag_relay_apex_bridge_fault
+APEX_DUAL_FULL=1 python3 -m unittest tests.python.tag_relay_apex.test_tag_relay_apex_bridge_fault
 ```
 
 The first pair of 690,756-tick runs applies the late fault to a constant

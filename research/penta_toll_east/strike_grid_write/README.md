@@ -82,7 +82,7 @@ make orbit_fast preload_fast
 python -m research penta_toll_east_strike_grid_write 1 --payload 01 --count 7
 python -m research penta_toll_east_strike_grid_write 0 --payload 01 --count 2
 python -m research penta_toll_east_strike_grid_write 1 --consume --count 4
-python -m unittest tests.test_penta_toll_east_strike_grid_write -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_write -v
 ```
 
 [The replay](penta_toll_east_strike_grid_write.py) checks the
@@ -90,7 +90,7 @@ current packet, pickup, fixed spatial word, pin and next packet on
 the raw Rule 30 cone. The first command above visits queues
 `1, 11, 0, 11, 1, 11, 0`. The last zero comes from the live pickup.
 Changing the original head to zero gives the empty report in slot 1.
-[The tests](../../../tests/test_penta_toll_east_strike_grid_write.py) check
+[The tests](../../../tests/python/penta_toll_east/test_penta_toll_east_strike_grid_write.py) check
 all eight route tables, both raw bit values and all four packet
 states, then enumerate every programmed payload through length eight.
 

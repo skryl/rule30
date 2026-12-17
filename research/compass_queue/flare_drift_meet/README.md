@@ -59,7 +59,7 @@ at trial 3 and a first 00 ending at 6342. The first three switches are
 | 1155 | 1737 | 0 | 4626 |
 | 1727 | 2309 | 1 | Never |
 
-[Tests](../../../tests/test_compass_queue_flare_drift_meet.py) check ordinary
+[Tests](../../../tests/python/compass_queue/test_compass_queue_flare_drift_meet.py) check ordinary
 orbits, earlier and later letters and interventions along the path.
 The [launch and contact proof](../../../Rule30/CompassQueueFlareDriftMeet.lean),
 [prior laps](../../../Rule30/CompassQueueFlareDriftMeetBefore.lean),

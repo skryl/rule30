@@ -93,5 +93,5 @@ data words, individual operand sites and all storage waits.
 By default it materializes the causal cone. The `--full` option
 materializes the entire finite patch with the fixed exteriors.
 The `--turns` option selects a finite observation of a periodic
-program. [Tests](../../../tests/test_moving_reel_march_duo.py) exercise
+program. [Tests](../../../tests/python/moving_reel/test_moving_reel_march_duo.py) exercise
 all 64 gate and operand combinations.

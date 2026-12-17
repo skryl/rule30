@@ -103,7 +103,7 @@ the continuously monitored stationary alarm.
 
 ```sh
 lake build Rule30.DoubleLiveLiftRun
-python3 -m unittest tests.test_double_live_lift
+python3 -m unittest tests.python.double.test_double_live_lift
 python3 -m research double_live_lift 1 0 --rounds 3 --fork
 ```
 

@@ -74,7 +74,7 @@ At tick 203 the sites j−256, j−255, j−254 hold NOT (d XOR q),
 At tick 204 the sites j−258 and j−257 hold 1 and d, giving the
 NOR one tick later.
 
-The [causal tests](../../../tests/test_quad_transfer.py) use separate
+The [causal tests](../../../tests/python/quad/test_quad_transfer.py) use separate
 diagnostic runs. Replacing only the flag at tick 199 by z makes
 the write d XOR (q AND z). Replacing only the NAND at tick 201
 by a chosen value selects opposite writes for either launch

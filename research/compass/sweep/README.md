@@ -22,7 +22,7 @@ make orbit_fast
 python3 -m research compass_sweep 1 2 --steps 4
 python3 -m research compass_sweep 5 6 --steps 4
 python3 -m research compass_sweep --compare 14
-python3 -m unittest tests.test_compass_sweep
+python3 -m unittest tests.python.compass.test_compass_sweep
 lake build Rule30.CompassSweepEncoding
 ```
 
@@ -136,5 +136,5 @@ Lean results are under `Rule30.Rotor.Front.Pair.Compass.Sweep`.
 The [replay](compass_sweep.py) uses the physical signals first,
 then checks arithmetic and replays the observed sites on a direct
 orbit. An AVX-512 run from 0,0 with saved payload `0` checked 103
-stages in 48 commands through tick 6,988,544. The [tests](../../../tests/test_compass_sweep.py)
+stages in 48 commands through tick 6,988,544. The [tests](../../../tests/python/compass/test_compass_sweep.py)
 also compare entire patches for small inputs.

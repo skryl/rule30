@@ -62,7 +62,7 @@ the tick-32 row. Replacing only the final operand by z in a
 **separate diagnostic** changes the next marker's bit to
 b XOR (c OR z). Lean proves that its other 45 cells and the
 preparation of every subsequent instruction stay correct.
-The [tests](../../../tests/test_quad_courier.py) also flip individual
+The [tests](../../../tests/python/quad/test_quad_courier.py) also flip individual
 writes and follow the changes through the rest of a program.
 The scan itself never replaces a cell.
 

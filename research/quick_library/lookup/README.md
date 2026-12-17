@@ -83,7 +83,7 @@ lake build Rule30.QuickLibraryLookup
 python3 -m unittest discover -s tests -p test_quick_library_lookup.py
 ```
 
-The [tests](../../../tests/test_quick_library_lookup.py) include arbitrary
+The [tests](../../../tests/python/quick_library/test_quick_library_lookup.py) include arbitrary
 extensions of each local crossing and direct evolution of complete
 finite inputs, including all one-record queries and tables.
 The unbounded statements follow from the Lean proofs.

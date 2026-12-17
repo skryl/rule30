@@ -61,5 +61,5 @@ motivated looking for a timing word on the moving tape.
 ```sh
 lake build Rule30.DoubleRelayPulseFrame
 python3 -m research double_relay_pulse 9
-python3 -m unittest tests.test_double_relay_pulse
+python3 -m unittest tests.python.double_relay.test_double_relay_pulse
 ```

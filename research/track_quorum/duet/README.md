@@ -141,7 +141,7 @@ The [Python replay](track_quorum_duet.py) uses the illustrative
 family F(j)=1^j0 and k(j)=3j+1. This fits the same geometric
 hypotheses at small scale. With one empty appendant and installed
 word 0 the first pair spans ticks 1,441,951 and 1,441,952, at
-sites −1,442,273 and 1,441,937. [Tests](../../../tests/test_track_quorum_duet.py)
+sites −1,442,273 and 1,441,937. [Tests](../../../tests/python/track_quorum/test_track_quorum_duet.py)
 evolve the required moving strips at every ordinary tick through
 the last three-bit label. They also compare reduced eastern
 appointments against exact light cones. The full Twin instance

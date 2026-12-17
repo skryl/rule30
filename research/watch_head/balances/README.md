@@ -132,7 +132,7 @@ The namespace is `Rule30.HeadBalances`.
 | [Independent](../../../Rule30/WatchHeadBalancesIndependent.lean), [Use](../../../Rule30/WatchHeadBalancesUse.lean) | `Holds.addA`, `Holds.addB`, `Holds.address`, `Holds.sensitive`, `Holds.read_again`, `Holds.stored` |
 | [Decode](../../../Rule30/WatchHeadBalancesDecode.lean) | `complete` and `start_decoded` recover all fields on every counted launch. |
 
-The [tests](../../../tests/test_watch_head_balances.py) check all 32 register
+The [tests](../../../tests/python/watch_head/test_watch_head_balances.py) check all 32 register
 settings and all 32 one-site choices with the native runner. They
 also check independent amount extensions, arbitrary interior data
 and a 64-operation run. The two unary distances supply the growth,

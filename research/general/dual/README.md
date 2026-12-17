@@ -144,12 +144,12 @@ The transition equations use ordinary, unedited runs.
 python3 -m research dual --check --more 0
 python3 -m research dual --set 3 01
 python3 -m unittest discover -s tests -p test_dual.py
-g++ -std=c++17 -O3 tests/dual_replay.cpp -o /tmp/dual_replay
+g++ -std=c++17 -O3 tests/native/dual_replay.cpp -o /tmp/dual_replay
 python3 -m research dual --cases | /tmp/dual_replay --direct
 lake build Rule30.Dual
 ```
 
-For all 1,024 byte/input combinations the [C++ check](../../../tests/dual_replay.cpp)
+For all 1,024 byte/input combinations the [C++ check](../../../tests/native/dual_replay.cpp)
 solves the forward equation on 110 rays and checks all four writes.
 The optional direct check runs **8,589,934,592 ordinary forward ticks**
 for byte 3A and input 00. The first 103 rays return at that time.

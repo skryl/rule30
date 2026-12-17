@@ -118,7 +118,7 @@ first counter 22,235,661 and second counter zero.
 proves in Lean that this is the first halt, using the
 [penultimate-instruction lemma](../../../Rule30/DoubleRelayBobbinUniversalPrior.lean)
 to rule out earlier stops.
-The [tests](../../../tests/test_double_relay_bobbin_universal.py) also compare
+The [tests](../../../tests/python/double_relay/test_double_relay_bobbin_universal.py) also compare
 the accelerator with raw unit execution on all 42 stages and each input
 from 0 through 49, check branch targets, and run a growing loop with
 large source counters. A separate [binary replay](../bobbin_universal_binary/README.md)

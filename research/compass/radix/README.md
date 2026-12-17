@@ -115,7 +115,7 @@ python3 -m research compass_radix --program 0 --steps 3
 python3 -m research compass_radix --program 1 --steps 6
 python3 -m research compass_radix --steps 48
 python3 -m research compass_radix --compare
-python3 -m unittest tests.test_compass_radix
+python3 -m unittest tests.python.compass.test_compass_radix
 lake build Rule30.CompassRadixEncoding
 ```
 

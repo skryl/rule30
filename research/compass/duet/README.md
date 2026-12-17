@@ -95,7 +95,7 @@ python3 -m research compass_duet --triad
 python3 -m research compass_duet --triad --compare
 python3 -m research compass_duet --feedback
 python3 -m research compass_duet
-python3 -m unittest tests.test_compass_duet
+python3 -m unittest tests.python.compass.test_compass_duet
 lake build Rule30.CompassDuetTriad
 ```
 

@@ -107,7 +107,7 @@ encoding and frame.
 
 ```
 lake build Rule30.TwoSixRailPacked
-python3 -m unittest tests.test_two_six_rail
+python3 -m unittest tests.python.two_six.test_two_six_rail
 python3 -m research two_six_rail --operation decY
 python3 -m research two_six_rail --operation decX --display --x 1 --max-rays 27
 python3 -m research two_six_rail --operation decX --display --y 1 --max-rays 27

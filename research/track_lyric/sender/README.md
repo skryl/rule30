@@ -290,7 +290,7 @@ This is a finite check. It leaves the later behavior open.
 ## Reproduce
 
 ```sh
-python -m unittest tests.test_track_lyric_sender
+python -m unittest tests.python.track_lyric.test_track_lyric_sender
 python -m research track_lyric_sender --word 00000 --count 500
 make orbit_fast preload_fast
 python -m research track_lyric_sender --witnesses

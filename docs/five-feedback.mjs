@@ -3,7 +3,7 @@
 import {bobbin} from "./bobbin-machine.mjs";
 import {tagReader,traceWindow,mid,cols} from "./moving-reader.mjs";
 
-// Regenerate the fixed plate and command offsets with python3 paper/five-feedback.py.
+// Regenerate the fixed plate and command offsets with python3 scripts/site/five-feedback.py.
 // BEGIN register recipe
 const plate=
   "34343413413131201021240241211124124112410121001141233413434323232343432323432"+

@@ -144,7 +144,7 @@ make orbit_fast
 python3 -m research forward_switch --choices DE --native
 python3 -m research forward_switch --far 0 --mode 7 --choices ED --native
 python3 -m unittest discover -s tests -p test_forward_switch.py
-g++ -std=c++17 -O3 -march=native tests/forward_switch_replay.cpp -o /tmp/switch
+g++ -std=c++17 -O3 -march=native tests/native/forward_switch_replay.cpp -o /tmp/switch
 /tmp/switch
 ```
 

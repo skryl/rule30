@@ -27,7 +27,7 @@ python3 -m research compass_chime 2 0 --steps 7
 python3 -m research compass_chime 2 12 --steps 7
 python3 -m research compass_chime --compare 3
 python3 -m research compass_chime --near 2 --data 0
-python3 -m unittest tests.test_compass_chime
+python3 -m unittest tests.python.compass.test_compass_chime
 lake build Rule30.CompassChimeEncoding
 ```
 
@@ -168,7 +168,7 @@ The Lean namespace is `Rule30.Rotor.Front.Pair.Compass.Chime`.
 The [replay](compass_chime.py) obtains every date from the observed
 signals before checking the logical arithmetic. It keeps an exact
 suffix in ray coordinates and widens it on demand. A separate native
-replay checks every sampled site. The [tests](../../../tests/test_compass_chime.py)
+replay checks every sampled site. The [tests](../../../tests/python/compass/test_compass_chime.py)
 include whole patch transitions and the comparisons. With payload
 `0` and both words initially zero, a 64-command AVX-512 check
 observed 19 long arms through address 8 and reached tick 4,395,712.

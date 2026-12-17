@@ -53,7 +53,7 @@ the stopping rule refer to the unedited orbit.
   compares initial rows differing at a single digit.
 
 Run `python -m research double_relay_bobbin_track_heddle_pace_tag 010`.
-[Tests](../../../tests/test_double_relay_bobbin_track_heddle_pace_tag.py)
+[Tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_heddle_pace_tag.py)
 track every symbol's parent with an independent queue and check both
 overrides of every generated symbol.
 

@@ -105,7 +105,7 @@ python3 -m research two_six_valve_pipe --max-rays 22
 python3 -m research two_six_valve_pipe --halt --max-rays 22
 python3 -m research two_six_valve_pipe --finish --max-rays 28
 python3 -m research two_six_valve_pipe --halt --finish --max-rays 28
-python3 -m unittest tests.test_two_six_valve_pipe
+python3 -m unittest tests.python.two_six.test_two_six_valve_pipe
 ```
 
 The replay calibrates the finite list of taps from the seed

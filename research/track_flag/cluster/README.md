@@ -61,4 +61,4 @@ lake build Rule30.TrackFlagClusterResult
 python -m unittest discover -s tests -p test_track_flag_cluster.py -v
 ```
 
-[track_flag_cluster.py](track_flag_cluster.py) supplies the address, clock, and retrospective query. The [tests](../../../tests/test_track_flag_cluster.py) check dormant times, relative slot boundaries, movement, sample ages and the startup inequality. They also compare actual finite Rule 30 suffixes on a small encoded input before and after four accessible period shifts. Active group checks work relative to the common origin. No simulation up to the giant absolute timestamps is claimed.
+[track_flag_cluster.py](track_flag_cluster.py) supplies the address, clock, and retrospective query. The [tests](../../../tests/python/track_flag/test_track_flag_cluster.py) check dormant times, relative slot boundaries, movement, sample ages and the startup inequality. They also compare actual finite Rule 30 suffixes on a small encoded input before and after four accessible period shifts. Active group checks work relative to the common origin. No simulation up to the giant absolute timestamps is claimed.

@@ -72,14 +72,14 @@ the number of original symbols.
 make orbit_fast preload_fast
 python -m research penta_toll_east_strike_grid_append 01 --cyclic --count 3
 python -m research penta_toll_east_strike_grid_append 101 --cyclic --count 4
-python -m unittest tests.test_penta_toll_east_strike_grid_append -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_append -v
 ```
 
 The [replay](../strike_grid_append/penta_toll_east_strike_grid_append.py) evolves the raw
 cone and separately advances the full tag tape. It compares the
 head and vacancy after each transition. On `01`, the odd-slot high
 produces nothing. On `101`, two pairs reach handoff together and
-share a single occupied packet. The [tests](../../../tests/test_penta_toll_east_strike_grid_append.py)
+share a single occupied packet. The [tests](../../../tests/python/penta_toll_east/test_penta_toll_east_strike_grid_append.py)
 also enumerate all binary input words through length nine.
 
 ## Complementary occupancy test

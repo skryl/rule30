@@ -179,7 +179,7 @@ python3 -m unittest discover -s tests -p test_motor_program.py
   bits supply exactly 211 after 49 passes. The low seven bits are
   83 on a true answer and 86 on a false one. The latter has residue
   2 modulo 4, so the reader stays eastbound forever.
-* [Tests](../../../tests/test_motor_program.py) replay all 2,048 launches
+* [Tests](../../../tests/python/motor/test_motor_program.py) replay all 2,048 launches
   and all 2,048 one-cell diagnostics. The [alarm proof](../../../Rule30/MotorProgram.lean)
   establishes permanent silence beyond the finite test horizon.
 

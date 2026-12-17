@@ -59,7 +59,7 @@ boundary eliminates false early readings. The Series positive
 branch additionally uses the original pulse certificate at step
 118 of the final crossing. All finite checks use Lean's kernel.
 
-Run `python -m unittest tests.test_compass_bell_crest_focus`.
+Run `python -m unittest tests.python.compass_bell.test_compass_bell_crest_focus`.
 The checks include every one of the 384 local inputs, a silent
 simulation, and, with orbit_fast, all 689 marked-phase visits up
 to the first report of the height-one positive example.

@@ -114,7 +114,7 @@ The [replay](double_relay_bobbin_track_latch_duo_east_wire.py)
 works with the exact compressed retry index. With a = C mod 2^W
 we have 7r = h·2^W−a for one h between 0 and 7. This makes
 residues practical even for the full Duo clocks.
-The [tests](../../../tests/test_double_relay_bobbin_track_latch_duo_east_wire.py)
+The [tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_latch_duo_east_wire.py)
 also replay the physical front on a separate single-cell seed with
 unit clock and test dates 9 and 11. For d = 1 the launches are at
 262145 and 262147. The first arrivals are five ticks and one tick

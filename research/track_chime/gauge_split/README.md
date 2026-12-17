@@ -92,6 +92,6 @@ proves equality of the arm ticks with Gauge.
 [Result](../../../Rule30/TrackChimeFrostFlightGaugeSplitResult.lean)
 proves the unique selected report, halting equivalence and the
 limitation on relative observations. The
-[tests](../../../tests/test_track_chime_gauge.py) include independent raw
+[tests](../../../tests/python/track_chime/test_track_chime_gauge.py) include independent raw
 light cones, scalar and accelerated comparisons, 45 direct
 comparisons with calibrated contacts and repeated growth.

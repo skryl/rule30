@@ -75,7 +75,7 @@ schedule.
 
 These are separate interventions. At n = 1 on 111, flipping both sites
 restores +44 to high but the receiver reads 00 at L+221, where the
-ordinary run gives 01. The [test](../../../tests/test_canal_ballot_train.py)
+ordinary run gives 01. The [test](../../../tests/python/canal/test_canal_ballot_train.py)
 checks this limitation on a finite light cone.
 
 ## Scope and verification

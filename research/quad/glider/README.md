@@ -50,7 +50,7 @@ cells wide. Its offset 267 starts with d. At relative tick 181 the
 three sites starting there are NOT d, 0, NOT q. Rule 30 therefore
 writes d XOR q at that same offset. The two sites just to its left
 are now zero. One tick later the write is copied to offset 265.
-The [tests](../../../tests/test_quad_glider.py) include a separate diagnostic
+The [tests](../../../tests/python/quad/test_quad_glider.py) include a separate diagnostic
 that flips the write and changes the copy. Every other replay runs
 without cell replacements.
 

@@ -269,7 +269,7 @@ remain external to this kernel proof.
 
 ## Replays
 
-Run `python -m unittest tests.test_penta_toll_east_strike_grid_cadence`
+Run `python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_cadence`
 for the finite route table, gate selection, alarm recurrence and
 four-phase rotation. The optional raw replay needs the orbit and
 inverse-preload executables.

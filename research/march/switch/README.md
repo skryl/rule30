@@ -69,5 +69,5 @@ python3 -c 'from research.march.switch.march_switch import replay; print(replay(
 
 The [replay](march_switch.py) constructs the necessary portion
 of the infinite seed for a requested number of rounds. The optional
-`toggle` names a single round for a diagnostic flip. [Tests](../../../tests/test_march_switch.py)
+`toggle` names a single round for a diagnostic flip. [Tests](../../../tests/python/march/test_march_switch.py)
 include every gate and input pair, with and without intervention.

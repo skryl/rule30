@@ -102,6 +102,6 @@ receiver.
   the gate list and threshold.
 * [Python replay](compass_feedback.py) and
   [JavaScript preparation](../../../docs/compass_feedback.mjs) use the
-  unshifted coordinates above. [Tests](../../../tests/test_compass_feedback.py)
+  unshifted coordinates above. [Tests](../../../tests/python/compass/test_compass_feedback.py)
   cover both switch values, both comparison results, two thresholds
   and the single-site diagnostic.

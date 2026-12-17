@@ -165,7 +165,7 @@ The namespace is `Rule30.HeadSplit`.
 | [Signal](../../../Rule30/WatchHeadSplitSignal.lean) and [Latch](../../../Rule30/WatchHeadSplitLatch.lean) | `reversal`, `returned`, `single_change`, `Wired.step`, `wired`, `adjacent`, `Wired.double` |
 | [Example](../../../Rule30/WatchHeadSplitExample.lean) | `ray3`, `ray4`, `example_bias`, `tap_pair`, `consume`, `select_again`, `use_again` |
 
-The [tests](../../../tests/test_watch_head_split.py) check the decoded launches,
+The [tests](../../../tests/python/watch_head/test_watch_head_split.py) check the decoded launches,
 physical scan, arbitrary local payloads, both diagnostic writes and
 whole small rows. Native AVX-512 replay followed the five-bit case
 through tick 133,120.

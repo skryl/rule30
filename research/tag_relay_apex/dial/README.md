@@ -54,7 +54,7 @@ unbounded tag queue still needs a physical interface to that register.
 ```sh
 make orbit_fast preload_fast
 python -m research tag_relay_apex_dial 0 --turns 17 --right 110101
-APEX_DIAL_FULL=1 python -m unittest tests.test_tag_relay_apex_dial
+APEX_DIAL_FULL=1 python -m unittest tests.python.tag_relay_apex.test_tag_relay_apex_dial
 lake build Rule30.TagRelayApexDial
 ```
 

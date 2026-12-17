@@ -198,7 +198,7 @@ python -m research penta_toll_east_strike_grid_append 00 --count 4 --scan
 python -m research penta_toll_east_strike_grid_append 10 --count 4 --leap
 python -m research penta_toll_east_strike_grid_append 010 --data 011
 python -m research penta_toll_east_strike_grid_append 010 --stem
-python -m unittest tests.test_penta_toll_east_strike_grid_append -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_append -v
 ```
 
 For `00` and `10`, the commands are `0,E,R,R,…` on both rows. At

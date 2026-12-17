@@ -38,7 +38,7 @@ python -m research double_relay_bobbin_track_heddle_trio_intake 01 --edit input
 [The general proof](../../../Rule30/DoubleRelayBobbinTrackHeddleTrioIntake.lean)
 covers any selected command of a live source and gives the earlier
 writer for generated commands. [The intervention proof](../../../Rule30/DoubleRelayBobbinTrackHeddleTrioIntakeEdit.lean)
-includes both sites and the delay calculation. [Tests](../../../tests/test_double_relay_bobbin_track_heddle_trio_intake.py)
+includes both sites and the delay calculation. [Tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_heddle_trio_intake.py)
 track the parent command of each head independently.
 
 The upstream rank is chosen when preparing the row. The receiving

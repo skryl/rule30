@@ -59,7 +59,7 @@ relates both realizations to generated commands.
 and [Result](../../../Rule30/MarchChoiceResult.lean) compose arbitrary probe lists,
 transmit the state between visits and identify the outputs.
 
-The [replay](march_choice.py) and [tests](../../../tests/test_march_choice.py)
+The [replay](march_choice.py) and [tests](../../../tests/python/march/test_march_choice.py)
 cover small queries, including decrement, halt and blank cases.
 They omit the full panel.
 

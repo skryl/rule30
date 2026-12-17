@@ -134,7 +134,7 @@ For m = 32, the positive run first marks at source step 100,
 opens at physical tick 105 and reports at tick 21,116. The live
 negative run remains silent through the sampled cone. The two
 one-cell changes reverse these observations. The permanent claims
-are kernel proofs. The [tests](../../../tests/test_compass_queue_flare_switch.py)
+are kernel proofs. The [tests](../../../tests/python/compass_queue/test_compass_queue_flare_switch.py)
 also reproduce all 52 backward table cases and both polarities.
 
 All theorem names below begin with

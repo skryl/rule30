@@ -88,6 +88,6 @@ the exact prefix cover, then proves the bounds for unbounded times.
 
 [Independent replay](queue_veto_fuse_velocity.py) uses just the widths
 and classes from the table to rebuild every literal prefix, predecessor
-link, residual word and weight. [Tests](../../../tests/test_queue_veto_fuse_velocity.py)
+link, residual word and weight. [Tests](../../../tests/python/queue_veto/test_queue_veto_fuse_velocity.py)
 compare the full regenerated table and check trajectories against a
 separate Rule 30 simulator.

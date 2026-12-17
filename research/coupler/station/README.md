@@ -57,6 +57,6 @@ the natural three-input experiment to 41 cells and leaving an arbitrary
 eastern continuation. They permit operation with its prescribed continuation.
 
 Run `python3 -m research coupler_station` to replay the contact pair and edits,
-or add `--table` for the finite certificates. [Tests](../../../tests/test_coupler_station.py)
+or add `--table` for the finite certificates. [Tests](../../../tests/python/coupler/test_coupler_station.py)
 compare the certificates to Lean and independently replay the ordinary
 rows and counterexamples with the Python and automatic backends.

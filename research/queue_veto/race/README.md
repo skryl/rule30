@@ -91,5 +91,5 @@ source tapes and keeps the race unresolved for arbitrarily long runs.
 ```sh
 lake build Rule30.QueueVetoRaceResult
 python3 -m research queue_veto_race
-PYTHONPATH=. python3 tests/test_queue_veto_race.py
+PYTHONPATH=. python3 tests/python/queue_veto/test_queue_veto_race.py
 ```

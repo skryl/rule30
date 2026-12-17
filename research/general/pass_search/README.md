@@ -2,7 +2,7 @@
 
 Look for one block dictionary that decodes every silent pass. The search supports a range of widths and exterior constraints.
 
-[Source](pass_search.py) · [Tests](../../../tests/test_pass_search.py) · [Build guide](../../../guide/build.md)
+[Source](pass_search.py) · [Tests](../../../tests/python/general/test_pass_search.py) · [Build guide](../../../guide/build.md)
 
 From the repository root, run
 

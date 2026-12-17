@@ -152,7 +152,7 @@ uses no such address table.
 
 ## Replays
 
-    python -m unittest tests.test_penta_toll_east_strike_grid_needle
+    python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_needle
     python -m research penta_toll_east_strike_grid_needle
     python -m research penta_toll_east_strike_grid_needle --verify-stock
 

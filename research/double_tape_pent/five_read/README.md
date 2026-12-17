@@ -85,5 +85,5 @@ and V in order. This still uses fixed templates and a finite register.
 lake build Rule30.DoubleRelayAlternateColumn
 make orbit_fast preload_fast
 python3 -m research double_tape_pent_five_read
-python3 -m unittest tests.test_double_tape_pent_five_read
+python3 -m unittest tests.python.double_tape_pent.test_double_tape_pent_five_read
 ```

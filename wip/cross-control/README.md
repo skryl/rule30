@@ -8,7 +8,7 @@ The Lean constructions and their replays now live in the main project.
 * [A recurring two-source gate](../../research/quad/funnel/README.md) uses
   [FunnelMemory](../../Rule30/Quad/FunnelMemory.lean) and
   [quad_funnel.py](../../research/quad/funnel/quad_funnel.py).
-* [Native regression tests](../../tests/test_quad_funnel.py) check the
+* [Native regression tests](../../tests/python/quad/test_quad_funnel.py) check the
   initial words and physical cones independently of the Lean computation.
 
 The remaining search programs and candidate tables in this directory

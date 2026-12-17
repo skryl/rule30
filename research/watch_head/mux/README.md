@@ -114,7 +114,7 @@ For the example above, the top 48 command rays already return after
 262,144 ticks. Their initial word is `0xca21f9bca45f`, with zeros
 above it. Lean verifies this return by packing 64 copies at successive
 offsets of 4,096 ticks and checking all the joins including the last.
-The [tests](../../../tests/test_watch_head_mux.py) independently follow both
+The [tests](../../../tests/python/watch_head/test_watch_head_mux.py) independently follow both
 locations with the native runner through tick 262,176. Here are the
 two simultaneous second writes at tick 262,172.
 

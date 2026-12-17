@@ -77,7 +77,7 @@ an unknown command in a general cyclic tag computation.
 lake build Rule30.CopperEqualResult
 make orbit_fast
 python3 -m research copper_equal
-python3 -m unittest tests.test_copper_equal
+python3 -m unittest tests.python.copper.test_copper_equal
 ```
 
 The source checks replay both full outcomes through exhaustion or

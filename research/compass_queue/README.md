@@ -1,84 +1,93 @@
-# Compass Queue
+# Reading a cyclic tag queue at successive returns
 
-[All topics](../README.md) · [Build guide](../../guide/build.md)
+[All topics](../README.md) · [Lean proofs](../../Rule30/README.md) · [Build guide](../../guide/build.md)
 
-| Notes | Scripts |
-| --- | --- |
-| [Short false alarms at every absolute site](alarm/README.md) | [compass_queue_alarm.py](alarm/compass_queue_alarm.py) |
-| [The Binary queue moves past every fixed receiver](binary_drift/README.md) | — |
-| [Aligning every Binary queue command to a heartbeat](binary_synchrony/README.md) | — |
-| [What a Queue detector can see at speed one](diagonal/README.md) | [compass_queue_diagonal.py](diagonal/compass_queue_diagonal.py) |
-| [A read-only Queue observer using four returns and an echo](echo/README.md) | [compass_queue_echo.py](echo/compass_queue_echo.py) |
-| [A shorter strobe for the cyclic tag Queue](fast/README.md) | — |
-| [What can a finite-state halt indicator see?](filter/README.md) | [compass_queue_filter.py](filter/compass_queue_filter.py) |
-| [A continuously armed return on the cyclic tag queue](flare/README.md) | [compass_queue_flare.py](flare/compass_queue_flare.py) |
-| [Anchor · a stationary pair loop with a reusable input](flare_anchor/README.md) | [compass_queue_flare_anchor.py](flare_anchor/compass_queue_flare_anchor.py) |
-| [A second generated Queue symbol at a fixed detector](flare_beacon/README.md) | [compass_queue_flare_beacon.py](flare_beacon/compass_queue_flare_beacon.py) |
-| [Three live Queue taps distinguish a perpetual writer](flare_cascade/README.md) | [compass_queue_flare_cascade.py](flare_cascade/compass_queue_flare_cascade.py) |
-| [How far a generated Queue head must be from a Flare guard](flare_coast/README.md) | [compass_queue_flare_coast.py](flare_coast/compass_queue_flare_coast.py) |
-| [One physical cell and one bit of memory](flare_column/README.md) | [compass_queue_flare_column.py](flare_column/compass_queue_flare_column.py) · [compass_queue_flare_column_focus.py](flare_column/compass_queue_flare_column_focus.py) |
-| [A physical register and a moving Queue on one row](flare_couple/README.md) | — |
-| [A stationary four-cell alarm with a permanent one-cell veto](flare_cut/README.md) | [compass_queue_flare_cut.py](flare_cut/compass_queue_flare_cut.py) |
-| [A generated 100 interrupts the eleven-tick clock](flare_dispatch/README.md) | [compass_queue_flare_dispatch.py](flare_dispatch/compass_queue_flare_dispatch.py) |
-| [Testing the first generated Cascade mark after two passes](flare_dock/README.md) | [compass_queue_flare_dock.py](flare_dock/compass_queue_flare_dock.py) |
-| [A stationary clock for cyclic tag exhaustion](flare_drain/README.md) | [compass_queue_flare_drain.py](flare_drain/compass_queue_flare_drain.py) |
-| [Drift · a moving head can reach the fixed alarm on every lap](flare_drift/README.md) | [compass_queue_flare_drift.py](flare_drift/compass_queue_flare_drift.py) |
-| [Two separated marks decide whether the generated queue drains](flare_drift_cross/README.md) | [compass_queue_flare_drift_cross.py](flare_drift_cross/compass_queue_flare_drift_cross.py) |
-| [A final phase after arbitrarily many complete rewrites](flare_drift_cross_fold/README.md) | [compass_queue_flare_drift_cross_fold.py](flare_drift_cross_fold/compass_queue_flare_drift_cross_fold.py) |
-| [The last generated symbol can reverse the clock](flare_drift_cross_last/README.md) | [compass_queue_flare_drift_cross_last.py](flare_drift_cross_last/compass_queue_flare_drift_cross_last.py) |
-| [A swapped pair, a generated zero and a stationary clock](flare_drift_grid/README.md) | [compass_queue_flare_drift_grid.py](flare_drift_grid/compass_queue_flare_drift_grid.py) |
-| [One reader for the short mark, long mark and live tape](flare_drift_grid_both/README.md) | [compass_queue_flare_drift_grid_both.py](flare_drift_grid_both/compass_queue_flare_drift_grid_both.py) |
-| [One change to the displayed bit can advance or delay the alarm](flare_drift_grid_resume/README.md) | [compass_queue_flare_drift_grid_resume.py](flare_drift_grid_resume/compass_queue_flare_drift_grid_resume.py) |
-| [An input catches the moving Drift reader](flare_drift_meet/README.md) | [compass_queue_flare_drift_meet.py](flare_drift_meet/compass_queue_flare_drift_meet.py) |
-| [Drift Scan · a missing beat exactly when the generated queue empties](flare_drift_scan/README.md) | [compass_queue_flare_drift_scan.py](flare_drift_scan/compass_queue_flare_drift_scan.py) |
-| [Drift Switch · one programmed write can arrive on any lap](flare_drift_switch/README.md) | [compass_queue_flare_drift_switch.py](flare_drift_switch/compass_queue_flare_drift_switch.py) |
-| [Duplex · two generated returns at a stationary port](flare_duplex/README.md) | [compass_queue_flare_duplex.py](flare_duplex/compass_queue_flare_duplex.py) |
-| [The last generated singleton at a stationary receiver](flare_final_bit/README.md) | [compass_queue_flare_final_bit.py](flare_final_bit/compass_queue_flare_final_bit.py) |
-| [A physical test of one selected Queue launch](flare_focus/README.md) | [compass_queue_flare_focus.py](flare_focus/compass_queue_flare_focus.py) |
-| [A generated bit changes the next write](flare_fork/README.md) | [compass_queue_flare_fork.py](flare_fork/compass_queue_flare_fork.py) |
-| [A whole list of choices after arbitrarily many generations](flare_grove/README.md) | [compass_queue_flare_grove.py](flare_grove/compass_queue_flare_grove.py) |
-| [A single growing Queue with unboundedly many generations](flare_growth/README.md) | [compass_queue_flare_growth.py](flare_growth/compass_queue_flare_growth.py) |
-| [The growing four-phase program on every finite input](flare_growth_switch/README.md) | [compass_queue_flare_growth_switch.py](flare_growth_switch/compass_queue_flare_growth_switch.py) |
-| [A local oscillator that breaks on a mark](flare_heartbeat/README.md) | — |
-| [Recognize a flag on the first Flare contact](flare_herald/README.md) | [compass_queue_flare_herald.py](flare_herald/compass_queue_flare_herald.py) |
-| [A generated Queue head can suppress or release the alarm](flare_late/README.md) | [compass_queue_flare_late.py](flare_late/compass_queue_flare_late.py) |
-| [A generated Queue symbol changes by one cell](flare_late_swap/README.md) | [compass_queue_flare_late_swap.py](flare_late_swap/compass_queue_flare_late_swap.py) |
-| [Mill · a conditional word between two stationary readers](flare_mill/README.md) | [compass_queue_flare_mill.py](flare_mill/compass_queue_flare_mill.py) |
-| [Two marks and a stationary Rule 30 decision](flare_mill_gate/README.md) | [compass_queue_flare_mill_gate.py](flare_mill_gate/compass_queue_flare_mill_gate.py) |
-| [A generated Queue promotion drives a recurrent NOR](flare_nor/README.md) | [compass_queue_flare_nor.py](flare_nor/compass_queue_flare_nor.py) |
-| [A four-cell alarm and a permanent veto for every input](flare_panel/README.md) | [compass_queue_flare_panel.py](flare_panel/compass_queue_flare_panel.py) |
-| [A recurrent entrance for the fixed Flare detector](flare_port/README.md) | [compass_queue_flare_port.py](flare_port/compass_queue_flare_port.py) |
-| [A generated first mark after arbitrarily many zero commands](flare_prefix/README.md) | [compass_queue_flare_prefix.py](flare_prefix/compass_queue_flare_prefix.py) |
-| [A real Queue tap drives a three-state switch](flare_probe/README.md) | [compass_queue_flare_probe.py](flare_probe/compass_queue_flare_probe.py) |
-| [Reel · independent generated bits and a single stationary alarm](flare_reel/README.md) | [compass_queue_flare_reel.py](flare_reel/compass_queue_flare_reel.py) |
-| [Reel Full · one physical input cell per source symbol](flare_reel_full/README.md) | [compass_queue_flare_reel_full.py](flare_reel_full/compass_queue_flare_reel_full.py) |
-| [Reel Latch](flare_reel_latch/README.md) | [compass_queue_flare_reel_latch.py](flare_reel_latch/compass_queue_flare_reel_latch.py) |
-| [Reel Serial · one write per generated pair](flare_reel_serial/README.md) | [compass_queue_flare_reel_serial.py](flare_reel_serial/compass_queue_flare_reel_serial.py) |
-| [Reel Twin](flare_reel_twin/README.md) | [compass_queue_flare_reel_twin.py](flare_reel_twin/compass_queue_flare_reel_twin.py) |
-| [One write, two possible outcomes](flare_reel_twin_press/README.md) | [compass_queue_flare_reel_twin_press.py](flare_reel_twin_press/compass_queue_flare_reel_twin_press.py) |
-| [Two Queue writes followed by a one-cell exchange](flare_rejoin/README.md) | [compass_queue_flare_rejoin.py](flare_rejoin/compass_queue_flare_rejoin.py) |
-| [A generated mark after arbitrarily many writes](flare_relay/README.md) | [compass_queue_flare_relay.py](flare_relay/compass_queue_flare_relay.py) |
-| [Resend](flare_resend/README.md) | [compass_queue_flare_resend.py](flare_resend/compass_queue_flare_resend.py) |
-| [An empty queue, a missed packet and a catch](flare_resend_drain/README.md) | [compass_queue_flare_resend_drain.py](flare_resend_drain/compass_queue_flare_resend_drain.py) |
-| [A Flare receiver can miss twice](flare_resend_limit/README.md) | [compass_queue_flare_resend_limit.py](flare_resend_limit/compass_queue_flare_resend_limit.py) |
-| [When Rule 30 builds the next Flare entrance](flare_resend_rise/README.md) | [compass_queue_flare_resend_rise.py](flare_resend_rise/compass_queue_flare_resend_rise.py) |
-| [Four missed packets and a catch](flare_resend_train/README.md) | [compass_queue_flare_resend_train.py](flare_resend_train/compass_queue_flare_resend_train.py) |
-| [The same marked command on an input head and a generated head](flare_retry/README.md) | [compass_queue_flare_retry.py](flare_retry/compass_queue_flare_retry.py) |
-| [Two marked commands report through one fixed word](flare_retry_duet/README.md) | [compass_queue_flare_retry_duet.py](flare_retry_duet/compass_queue_flare_retry_duet.py) |
-| [Reading the two trials from a moving window](flare_retry_tags/README.md) | [compass_queue_flare_retry_tags.py](flare_retry_tags/compass_queue_flare_retry_tags.py) |
-| [A marked child and a marked grandchild at one detector](flare_runway/README.md) | [compass_queue_flare_runway.py](flare_runway/compass_queue_flare_runway.py) |
-| [Command three is the last Runway head that can reach the sensor](flare_runway_barrier/README.md) | — |
-| [One fixed detector, two programs and a productive silent run](flare_runway_live/README.md) | [compass_queue_flare_runway_live.py](flare_runway_live/compass_queue_flare_runway_live.py) |
-| [Arbitrarily many zero commands before Runway](flare_runway_zero/README.md) | [compass_queue_flare_runway_zero.py](flare_runway_zero/compass_queue_flare_runway_zero.py) |
-| [Span](flare_span/README.md) | [compass_queue_flare_span.py](flare_span/compass_queue_flare_span.py) |
-| [Spool · the last generated symbol reaches a fixed site](flare_spool/README.md) | [compass_queue_flare_spool.py](flare_spool/compass_queue_flare_spool.py) |
-| [Spool Toggle · changing a generated bit in flight](flare_spool_toggle/README.md) | [compass_queue_flare_spool_toggle.py](flare_spool_toggle/compass_queue_flare_spool_toggle.py) |
-| [A single Queue bit decides whether the alarm ever fires](flare_switch/README.md) | [compass_queue_flare_switch.py](flare_switch/compass_queue_flare_switch.py) |
-| [A three-input detector from literal Queue taps](flare_three/README.md) | [compass_queue_flare_three.py](flare_three/compass_queue_flare_three.py) |
-| [A physical half adder on two independent Queue taps](flare_twin/README.md) | [compass_queue_flare_twin.py](flare_twin/compass_queue_flare_twin.py) |
-| [A nonregular marked language with three one-way heads](half/README.md) | [compass_queue_half.py](half/compass_queue_half.py) |
-| [A local alarm for a selected cyclic tag command](lamp/README.md) | [compass_queue_lamp.py](lamp/compass_queue_lamp.py) |
-| [A stationary test after growth and a generated zero](mask/README.md) | [compass_queue_mask.py](mask/compass_queue_mask.py) |
-| [A cyclic tag queue read by first returns](overview/README.md) | [compass_queue.py](overview/compass_queue.py) |
-| [Input-dependent carriers for the cyclic tag queue](splice/README.md) | [compass_queue_splice.py](splice/compass_queue_splice.py) |
-| [A stationary alarm after a generated Queue read](station/README.md) | [compass_queue_station.py](station/compass_queue_station.py) |
+**First study** [A cyclic tag queue read by first returns](overview/README.md)
+
+The Lean link opens the first file the note cites. To list all cited files,
+Python imports and matching tests, look up a study ID, folder or script name.
+
+```sh
+python3 -m research.catalog --find COMPASS_QUEUE
+```
+
+| Study | Scripts | Lean files |
+| --- | --- | --- |
+| [Short false alarms at every absolute site](alarm/README.md) | [compass_queue_alarm.py](alarm/compass_queue_alarm.py) | [1 of 5](../../Rule30/CompassQueueAlarmCode.lean "Rule30.CompassQueueAlarmCode") |
+| [The binary queue moves past every fixed receiver](binary_drift/README.md) | — | [1 of 2](../../Rule30/CompassQueueBinary.lean "Rule30.CompassQueueBinary") |
+| [Aligning each binary queue command to a heartbeat](binary_synchrony/README.md) | — | [1 of 4](../../Rule30/CompassQueueBinary.lean "Rule30.CompassQueueBinary") |
+| [What a queue detector can see at speed one](diagonal/README.md) | [compass_queue_diagonal.py](diagonal/compass_queue_diagonal.py) | [1 of 5](../../Rule30/CompassQueueDiagonalEdit.lean "Rule30.CompassQueueDiagonalEdit") |
+| [A read-only queue observer using four returns and an echo](echo/README.md) | [compass_queue_echo.py](echo/compass_queue_echo.py) | [1 of 6](../../Rule30/CompassQueueEchoRun.lean "Rule30.CompassQueueEchoRun") |
+| [A shorter clock pulse for the cyclic tag queue](fast/README.md) | — | [1 of 4](../../Rule30/CompassQueueFast.lean "Rule30.CompassQueueFast") |
+| [What can a finite-state halt indicator see?](filter/README.md) | [compass_queue_filter.py](filter/compass_queue_filter.py) | [1 of 9](../../Rule30/CompassQueueFilter.lean "Rule30.CompassQueueFilter") |
+| [A continuously armed return on the cyclic tag queue](flare/README.md) | [compass_queue_flare.py](flare/compass_queue_flare.py) | [1 of 11](../../Rule30/WatchHeadSirenOrigin.lean "Rule30.WatchHeadSirenOrigin") |
+| [A stationary pair loop with a reusable input](flare_anchor/README.md) | [compass_queue_flare_anchor.py](flare_anchor/compass_queue_flare_anchor.py) | [1 of 6](../../Rule30/CompassQueueFlareAnchorSignal.lean "Rule30.CompassQueueFlareAnchorSignal") |
+| [A second generated queue symbol at a fixed detector](flare_beacon/README.md) | [compass_queue_flare_beacon.py](flare_beacon/compass_queue_flare_beacon.py) | [Open](../../Rule30/CompassQueueFlareBeaconBoundary.lean "Rule30.CompassQueueFlareBeaconBoundary") |
+| [Three live queue taps distinguish a perpetual writer](flare_cascade/README.md) | [compass_queue_flare_cascade.py](flare_cascade/compass_queue_flare_cascade.py) | [Open](../../Rule30/CompassQueueFlareCascadePair.lean "Rule30.CompassQueueFlareCascadePair") |
+| [Minimum distance between a generated queue head and a clock guard](flare_coast/README.md) | [compass_queue_flare_coast.py](flare_coast/compass_queue_flare_coast.py) | [1 of 2](../../Rule30/CompassQueueFlareCoastGenerated.lean "Rule30.CompassQueueFlareCoastGenerated") |
+| [One physical cell and one bit of memory](flare_column/README.md) | [compass_queue_flare_column.py](flare_column/compass_queue_flare_column.py) · [compass_queue_flare_column_focus.py](flare_column/compass_queue_flare_column_focus.py) | [1 of 9](../../Rule30/CompassQueueFlareGate.lean "Rule30.CompassQueueFlareGate") |
+| [A physical register and a moving queue on one row](flare_couple/README.md) | — | — |
+| [A stationary four-cell alarm with a permanent one-cell veto](flare_cut/README.md) | [compass_queue_flare_cut.py](flare_cut/compass_queue_flare_cut.py) | [1 of 11](../../Rule30/CompassQueueFlareCutSlot.lean "Rule30.CompassQueueFlareCutSlot") |
+| [A generated 100 interrupts the eleven-tick clock](flare_dispatch/README.md) | [compass_queue_flare_dispatch.py](flare_dispatch/compass_queue_flare_dispatch.py) | [1 of 7](../../Rule30/CompassQueueBinary.lean "Rule30.CompassQueueBinary") |
+| [Testing the first generated marker after two passes](flare_dock/README.md) | [compass_queue_flare_dock.py](flare_dock/compass_queue_flare_dock.py) | [1 of 2](../../Rule30/CompassQueueFlareCascadeDockPair.lean "Rule30.CompassQueueFlareCascadeDockPair") |
+| [A stationary clock for cyclic tag exhaustion](flare_drain/README.md) | [compass_queue_flare_drain.py](flare_drain/compass_queue_flare_drain.py) | [Open](../../Rule30/CompassQueueFlareDrainRawEdit.lean "Rule30.CompassQueueFlareDrainRawEdit") |
+| [A moving head can reach a fixed alarm on every lap](flare_drift/README.md) | [compass_queue_flare_drift.py](flare_drift/compass_queue_flare_drift.py) | [1 of 5](../../Rule30/CompassQueueFlareMillSocketRead.lean "Rule30.CompassQueueFlareMillSocketRead") |
+| [Two separated marks decide whether the generated queue drains](flare_drift_cross/README.md) | [compass_queue_flare_drift_cross.py](flare_drift_cross/compass_queue_flare_drift_cross.py) | [1 of 6](../../Rule30/CompassQueueFlareDriftCrossPass.lean "Rule30.CompassQueueFlareDriftCrossPass") |
+| [A final phase after arbitrarily many complete rewrites](flare_drift_cross_fold/README.md) | [compass_queue_flare_drift_cross_fold.py](flare_drift_cross_fold/compass_queue_flare_drift_cross_fold.py) | [1 of 6](../../Rule30/CompassQueueFlareDriftCrossFoldSource.lean "Rule30.CompassQueueFlareDriftCrossFoldSource") |
+| [The last generated symbol can reverse the clock](flare_drift_cross_last/README.md) | [compass_queue_flare_drift_cross_last.py](flare_drift_cross_last/compass_queue_flare_drift_cross_last.py) | [1 of 3](../../Rule30/CompassQueueFlareDriftCrossLastSource.lean "Rule30.CompassQueueFlareDriftCrossLastSource") |
+| [A swapped pair, a generated zero and a stationary clock](flare_drift_grid/README.md) | [compass_queue_flare_drift_grid.py](flare_drift_grid/compass_queue_flare_drift_grid.py) | [1 of 8](../../Rule30/CompassQueueFlareDriftGridMask.lean "Rule30.CompassQueueFlareDriftGridMask") |
+| [One reader for the short mark, long mark and live tape](flare_drift_grid_both/README.md) | [compass_queue_flare_drift_grid_both.py](flare_drift_grid_both/compass_queue_flare_drift_grid_both.py) | [1 of 6](../../Rule30/CompassQueueFlareDriftGridRun.lean "Rule30.CompassQueueFlareDriftGridRun") |
+| [One change to the displayed bit can advance or delay the alarm](flare_drift_grid_resume/README.md) | [compass_queue_flare_drift_grid_resume.py](flare_drift_grid_resume/compass_queue_flare_drift_grid_resume.py) | [1 of 7](../../Rule30/CompassQueueFlareDriftGridDetail.lean "Rule30.CompassQueueFlareDriftGridDetail") |
+| [An input catches a moving reader](flare_drift_meet/README.md) | [compass_queue_flare_drift_meet.py](flare_drift_meet/compass_queue_flare_drift_meet.py) | [1 of 5](../../Rule30/CompassQueueFlareDriftMeet.lean "Rule30.CompassQueueFlareDriftMeet") |
+| [A missing pulse exactly when a generated queue empties](flare_drift_scan/README.md) | [compass_queue_flare_drift_scan.py](flare_drift_scan/compass_queue_flare_drift_scan.py) | [1 of 4](../../Rule30/CompassQueueFlareDriftScanCode.lean "Rule30.CompassQueueFlareDriftScanCode") |
+| [A programmed write can arrive on any lap](flare_drift_switch/README.md) | [compass_queue_flare_drift_switch.py](flare_drift_switch/compass_queue_flare_drift_switch.py) | [1 of 7](../../Rule30/CompassQueueFlareDriftSwitchDelay.lean "Rule30.CompassQueueFlareDriftSwitchDelay") |
+| [Two generated returns at one stationary port](flare_duplex/README.md) | [compass_queue_flare_duplex.py](flare_duplex/compass_queue_flare_duplex.py) | [Open](../../Rule30/CompassQueueFlareDuplexEdit.lean "Rule30.CompassQueueFlareDuplexEdit") |
+| [The last generated singleton at a stationary receiver](flare_final_bit/README.md) | [compass_queue_flare_final_bit.py](flare_final_bit/compass_queue_flare_final_bit.py) | [Open](../../Rule30/CompassQueueFlareFinalBitRescue.lean "Rule30.CompassQueueFlareFinalBitRescue") |
+| [A physical test of one selected queue launch](flare_focus/README.md) | [compass_queue_flare_focus.py](flare_focus/compass_queue_flare_focus.py) | [1 of 5](../../Rule30/CompassQueueFlareFocus.lean "Rule30.CompassQueueFlareFocus") |
+| [A generated bit changes the next write](flare_fork/README.md) | [compass_queue_flare_fork.py](flare_fork/compass_queue_flare_fork.py) | [1 of 6](../../Rule30/CompassQueueFlareForkTap.lean "Rule30.CompassQueueFlareForkTap") |
+| [A whole list of choices after arbitrarily many generations](flare_grove/README.md) | [compass_queue_flare_grove.py](flare_grove/compass_queue_flare_grove.py) | [1 of 6](../../Rule30/CompassQueueFlareGrovePins.lean "Rule30.CompassQueueFlareGrovePins") |
+| [A single growing queue with unboundedly many generations](flare_growth/README.md) | [compass_queue_flare_growth.py](flare_growth/compass_queue_flare_growth.py) | [1 of 5](../../Rule30/CompassQueueFlareGrowthRun.lean "Rule30.CompassQueueFlareGrowthRun") |
+| [The growing four-phase program on every finite input](flare_growth_switch/README.md) | [compass_queue_flare_growth_switch.py](flare_growth_switch/compass_queue_flare_growth_switch.py) | — |
+| [A local oscillator that breaks on a mark](flare_heartbeat/README.md) | — | [1 of 2](../../Rule30/CompassQueueFlareHeartbeat.lean "Rule30.CompassQueueFlareHeartbeat") |
+| [Recognizing a flag at the first clock contact](flare_herald/README.md) | [compass_queue_flare_herald.py](flare_herald/compass_queue_flare_herald.py) | [1 of 5](../../Rule30/CompassQueueFlareHeraldTrace.lean "Rule30.CompassQueueFlareHeraldTrace") |
+| [A generated queue head can suppress or release the alarm](flare_late/README.md) | [compass_queue_flare_late.py](flare_late/compass_queue_flare_late.py) | — |
+| [A generated queue symbol changes by one cell](flare_late_swap/README.md) | [compass_queue_flare_late_swap.py](flare_late_swap/compass_queue_flare_late_swap.py) | — |
+| [A conditional word between two stationary readers](flare_mill/README.md) | [compass_queue_flare_mill.py](flare_mill/compass_queue_flare_mill.py) | [Open](../../Rule30/CompassQueueFlareMillVeto.lean "Rule30.CompassQueueFlareMillVeto") |
+| [Two marks and a stationary Rule 30 decision](flare_mill_gate/README.md) | [compass_queue_flare_mill_gate.py](flare_mill_gate/compass_queue_flare_mill_gate.py) | [Open](../../Rule30/CompassQueueFlareMillSocketRead.lean "Rule30.CompassQueueFlareMillSocketRead") |
+| [A generated queue promotion drives a recurrent NOR](flare_nor/README.md) | [compass_queue_flare_nor.py](flare_nor/compass_queue_flare_nor.py) | [1 of 2](../../Rule30/CompassQueueFlareNorSource.lean "Rule30.CompassQueueFlareNorSource") |
+| [A four-cell alarm and a permanent veto for every input](flare_panel/README.md) | [compass_queue_flare_panel.py](flare_panel/compass_queue_flare_panel.py) | [1 of 4](../../Rule30/CompassQueueFlarePanel.lean "Rule30.CompassQueueFlarePanel") |
+| [Reusing the input to a stationary detector](flare_port/README.md) | [compass_queue_flare_port.py](flare_port/compass_queue_flare_port.py) | [1 of 11](../../Rule30/CompassQueueFlarePortControl.lean "Rule30.CompassQueueFlarePortControl") |
+| [A generated first mark after arbitrarily many zero commands](flare_prefix/README.md) | [compass_queue_flare_prefix.py](flare_prefix/compass_queue_flare_prefix.py) | [1 of 13](../../Rule30/CompassQueueFlareWidth.lean "Rule30.CompassQueueFlareWidth") |
+| [A real queue tap drives a three-state switch](flare_probe/README.md) | [compass_queue_flare_probe.py](flare_probe/compass_queue_flare_probe.py) | — |
+| [Independent generated bits and a single stationary alarm](flare_reel/README.md) | [compass_queue_flare_reel.py](flare_reel/compass_queue_flare_reel.py) | [1 of 7](../../Rule30/CompassQueueFlareReelSource.lean "Rule30.CompassQueueFlareReelSource") |
+| [One physical input cell per source symbol](flare_reel_full/README.md) | [compass_queue_flare_reel_full.py](flare_reel_full/compass_queue_flare_reel_full.py) | [1 of 7](../../Rule30/CompassQueueFlareReelFullResult.lean "Rule30.CompassQueueFlareReelFullResult") |
+| [Reading two surviving pairs with four fixed cells](flare_reel_latch/README.md) | [compass_queue_flare_reel_latch.py](flare_reel_latch/compass_queue_flare_reel_latch.py) | [Open](../../Rule30/CompassQueueFlareReelLatchBridge.lean "Rule30.CompassQueueFlareReelLatchBridge") |
+| [One write per generated pair](flare_reel_serial/README.md) | [compass_queue_flare_reel_serial.py](flare_reel_serial/compass_queue_flare_reel_serial.py) | [1 of 6](../../Rule30/CompassQueueFlareReelSerialResult.lean "Rule30.CompassQueueFlareReelSerialResult") |
+| [Two independent inputs control a one-pair or two-pair tail](flare_reel_twin/README.md) | [compass_queue_flare_reel_twin.py](flare_reel_twin/compass_queue_flare_reel_twin.py) | [Open](../../Rule30/CompassQueueFlareReelTwinResult.lean "Rule30.CompassQueueFlareReelTwinResult") |
+| [One write, two possible outcomes](flare_reel_twin_press/README.md) | [compass_queue_flare_reel_twin_press.py](flare_reel_twin_press/compass_queue_flare_reel_twin_press.py) | [Open](../../Rule30/CompassQueueFlareReelTwinPressResult.lean "Rule30.CompassQueueFlareReelTwinPressResult") |
+| [Two queue writes followed by a one-cell exchange](flare_rejoin/README.md) | [compass_queue_flare_rejoin.py](flare_rejoin/compass_queue_flare_rejoin.py) | [Open](../../Rule30/CompassQueueFlareRejoinAlarm.lean "Rule30.CompassQueueFlareRejoinAlarm") |
+| [A generated mark after arbitrarily many writes](flare_relay/README.md) | [compass_queue_flare_relay.py](flare_relay/compass_queue_flare_relay.py) | [1 of 8](../../Rule30/CompassQueueFlareRelayResult.lean "Rule30.CompassQueueFlareRelayResult") |
+| [Copying a high while a stationary receiver waits](flare_resend/README.md) | [compass_queue_flare_resend.py](flare_resend/compass_queue_flare_resend.py) | [1 of 7](../../Rule30/CompassQueueFlareResendSource.lean "Rule30.CompassQueueFlareResendSource") |
+| [An empty queue, a missed packet and a catch](flare_resend_drain/README.md) | [compass_queue_flare_resend_drain.py](flare_resend_drain/compass_queue_flare_resend_drain.py) | [1 of 8](../../Rule30/CompassQueueFlareResendDrainResult.lean "Rule30.CompassQueueFlareResendDrainResult") |
+| [A stationary clock can miss two signals](flare_resend_limit/README.md) | [compass_queue_flare_resend_limit.py](flare_resend_limit/compass_queue_flare_resend_limit.py) | [1 of 8](../../Rule30/CompassQueueFlarePortReady.lean "Rule30.CompassQueueFlarePortReady") |
+| [When Rule 30 prepares the next clock input](flare_resend_rise/README.md) | [compass_queue_flare_resend_rise.py](flare_resend_rise/compass_queue_flare_resend_rise.py) | [1 of 5](../../Rule30/CompassQueueFlareResendRiseResult.lean "Rule30.CompassQueueFlareResendRiseResult") |
+| [Four missed packets and a catch](flare_resend_train/README.md) | [compass_queue_flare_resend_train.py](flare_resend_train/compass_queue_flare_resend_train.py) | [1 of 8](../../Rule30/CompassQueueFlareResendTrain.lean "Rule30.CompassQueueFlareResendTrain") |
+| [The same marked command on an input head and a generated head](flare_retry/README.md) | [compass_queue_flare_retry.py](flare_retry/compass_queue_flare_retry.py) | [Open](../../Rule30/CompassQueueFlareRetryRun.lean "Rule30.CompassQueueFlareRetryRun") |
+| [Two marked commands report through one fixed word](flare_retry_duet/README.md) | [compass_queue_flare_retry_duet.py](flare_retry_duet/compass_queue_flare_retry_duet.py) | [Open](../../Rule30/CompassQueueFlareRetryTrace.lean "Rule30.CompassQueueFlareRetryTrace") |
+| [Reading the two trials from a moving window](flare_retry_tags/README.md) | [compass_queue_flare_retry_tags.py](flare_retry_tags/compass_queue_flare_retry_tags.py) | [Open](../../Rule30/CompassQueueFlareRetryMatch.lean "Rule30.CompassQueueFlareRetryMatch") |
+| [A marked child and a marked grandchild at one detector](flare_runway/README.md) | [compass_queue_flare_runway.py](flare_runway/compass_queue_flare_runway.py) | [Open](../../Rule30/CompassQueueFlareRunwayResult.lean "Rule30.CompassQueueFlareRunwayResult") |
+| [Only the first three commands can reach the sensor](flare_runway_barrier/README.md) | — | [1 of 2](../../Rule30/QuickLibrarySteerBarrierGuard.lean "Rule30.QuickLibrarySteerBarrierGuard") |
+| [One fixed detector, two programs and a productive silent run](flare_runway_live/README.md) | [compass_queue_flare_runway_live.py](flare_runway_live/compass_queue_flare_runway_live.py) | [Open](../../Rule30/CompassQueueFlareRunwayLiveResult.lean "Rule30.CompassQueueFlareRunwayLiveResult") |
+| [Arbitrarily many zero commands before reaching the sensor](flare_runway_zero/README.md) | [compass_queue_flare_runway_zero.py](flare_runway_zero/compass_queue_flare_runway_zero.py) | [1 of 2](../../Rule30/QuickLibrarySteerBack.lean "Rule30.QuickLibrarySteerBack") |
+| [A generated queue marker travels an arbitrary distance west](flare_span/README.md) | [compass_queue_flare_span.py](flare_span/compass_queue_flare_span.py) | [1 of 2](../../Rule30/CompassQueueFlareSpan.lean "Rule30.CompassQueueFlareSpan") |
+| [The last generated symbol reaches a fixed site](flare_spool/README.md) | [compass_queue_flare_spool.py](flare_spool/compass_queue_flare_spool.py) | [1 of 5](../../Rule30/CompassQueueFlareSpoolSource.lean "Rule30.CompassQueueFlareSpoolSource") |
+| [Changing a generated bit in flight](flare_spool_toggle/README.md) | [compass_queue_flare_spool_toggle.py](flare_spool_toggle/compass_queue_flare_spool_toggle.py) | [1 of 5](../../Rule30/CompassQueueFlareSpoolToggle.lean "Rule30.CompassQueueFlareSpoolToggle") |
+| [A single queue bit decides whether the alarm ever fires](flare_switch/README.md) | [compass_queue_flare_switch.py](flare_switch/compass_queue_flare_switch.py) | [1 of 18](../../Rule30/CompassQueueFlareSwitchResult.lean "Rule30.CompassQueueFlareSwitchResult") |
+| [A three-input detector from literal queue taps](flare_three/README.md) | [compass_queue_flare_three.py](flare_three/compass_queue_flare_three.py) | [Open](../../Rule30/CompassQueueFlareThreeExamples.lean "Rule30.CompassQueueFlareThreeExamples") |
+| [A physical half adder on two independent queue taps](flare_twin/README.md) | [compass_queue_flare_twin.py](flare_twin/compass_queue_flare_twin.py) | — |
+| [A nonregular marked language with three one-way heads](half/README.md) | [compass_queue_half.py](half/compass_queue_half.py) | [1 of 7](../../Rule30/CompassQueueHalfSource.lean "Rule30.CompassQueueHalfSource") |
+| [A local alarm for a selected cyclic tag command](lamp/README.md) | [compass_queue_lamp.py](lamp/compass_queue_lamp.py) | [1 of 8](../../Rule30/CompassQueueLampBoard.lean "Rule30.CompassQueueLampBoard") |
+| [A stationary test after growth and a generated zero](mask/README.md) | [compass_queue_mask.py](mask/compass_queue_mask.py) | [Open](../../Rule30/CompassQueueMaskCode.lean "Rule30.CompassQueueMaskCode") |
+| [A cyclic tag queue read by first returns](overview/README.md) | [compass_queue.py](overview/compass_queue.py) | [1 of 9](../../Rule30/CompassQueueMarked.lean "Rule30.CompassQueueMarked") |
+| [Input-dependent carriers for the cyclic tag queue](splice/README.md) | [compass_queue_splice.py](splice/compass_queue_splice.py) | [1 of 7](../../Rule30/CompassQueueSpliceTap.lean "Rule30.CompassQueueSpliceTap") |
+| [A stationary alarm after a generated queue read](station/README.md) | [compass_queue_station.py](station/compass_queue_station.py) | [1 of 10](../../Rule30/CompassQueueStationCode.lean "Rule30.CompassQueueStationCode") |

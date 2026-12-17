@@ -168,7 +168,7 @@ premature exhaustion inside a pass.
 
 ```sh
 lake build Rule30.DoubleRelayBobbinTrackFixed Rule30.DoubleRelayBobbinTrackTwinSource
-python -m unittest tests.test_double_relay_bobbin_weave tests.test_double_relay_bobbin_weave_counter
+python -m unittest tests.python.double_relay.test_double_relay_bobbin_weave tests.python.double_relay.test_double_relay_bobbin_weave_counter
 ```
 
 The two Python suites check the literal cyclic-tag sweeps and the

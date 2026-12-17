@@ -67,7 +67,7 @@ first marked command at an unknown index or general cyclic tag programs.
 lake build Rule30.CopperPadResult
 make orbit_fast
 python3 -m research copper_pad
-python3 -m unittest tests.test_copper_pad
+python3 -m unittest tests.python.copper.test_copper_pad
 ```
 
 The smallest T already exceeds 10³² ticks. The native and Python

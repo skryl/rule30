@@ -112,7 +112,7 @@ lake build Rule30.QuickLibraryPaceLanguage
 python3 -m unittest discover -s tests -p test_quick_library_pace.py
 ```
 
-The [tests](../../../tests/test_quick_library_pace.py) exhaust tapes through
+The [tests](../../../tests/python/quick_library/test_quick_library_pace.py) exhaust tapes through
 two records, both starting addresses and every allowed threshold.
 They compare raw stationary windows on representative complete patches.
 The numerical observation ends after a finite interval. Permanent

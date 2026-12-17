@@ -63,7 +63,7 @@ with appendants `1` and `01`, as in Pair. They exercise both announcements.
 | 1 | 01 | 7159 | 010001 | 010000 |
 | 10 | 1 | 1271 | 111000 | 111001 |
 
-[Tests](../../../tests/test_double_relay_bobbin_track_solo_fence_knock.py)
+[Tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_solo_fence_knock.py)
 also restart the decoder at every possible tick of three five-flight
 runs, and perturb each launch separately. The finite runs check
 the wire and receiver. The infinite construction is proved in Lean.

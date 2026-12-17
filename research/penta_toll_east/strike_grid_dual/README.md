@@ -77,11 +77,11 @@ establishes bounded live storage with arbitrary programmed delays.
 make orbit_fast preload_fast
 python -m research penta_toll_east_strike_grid_dual 1 --mask 6
 python -m research penta_toll_east_strike_grid_dual 1 --gate 10 --mask 9
-python -m unittest tests.test_penta_toll_east_strike_grid_dual -v
+python -m unittest tests.python.penta_toll_east.test_penta_toll_east_strike_grid_dual -v
 ```
 
 The [replay](penta_toll_east_strike_grid_dual.py) checks raw packets,
-pin, plate and next packet. The [tests](../../../tests/test_penta_toll_east_strike_grid_dual.py)
+pin, plate and next packet. The [tests](../../../tests/python/penta_toll_east/test_penta_toll_east_strike_grid_dual.py)
 exercise each mode, all sixteen masks, and all eight choices of the
 retained bit and early and late values at the route level.
 

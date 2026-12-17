@@ -87,6 +87,6 @@ lake build Rule30.MovingReelThreadPairAffine
 ```
 
 The [replay](moving_reel_thread_pair.py) builds the required
-finite cone of the infinite seed. The [tests](../../../tests/test_moving_reel_thread_pair.py)
+finite cone of the infinite seed. The [tests](../../../tests/python/moving_reel/test_moving_reel_thread_pair.py)
 include all input pairs, both flips together, all three affine
 child addresses, the spare encoding and scalar versus native checks.

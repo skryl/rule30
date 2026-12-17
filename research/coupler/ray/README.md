@@ -35,5 +35,5 @@ silence in both cases follows from entering a proven lock. The example
 does not supply this bit from a running queue.
 
 Run `python3 -m research coupler_ray` for the backward counts and finite replays
-through tick 130. [Tests](../../../tests/test_coupler_ray.py) exercise the Python
+through tick 130. [Tests](../../../tests/python/coupler/test_coupler_ray.py) exercise the Python
 and automatically selected runners. The all-time claims are Lean proofs.

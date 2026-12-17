@@ -140,7 +140,7 @@ one flip. The ordinary installation requires no intervention.
 
 [Column.intervention](../../../Rule30/CompassQueueFlareColumnHistory.lean)
 includes the window crossing the edit. [The three applications](../../../Rule30/CompassQueueFlareColumnTested.lean)
-cover Panel, Cut and Grove. [The tests](../../../tests/test_compass_queue_flare_column.py)
+cover Panel, Cut and Grove. [The tests](../../../tests/python/compass_queue/test_compass_queue_flare_column.py)
 replay both directions through 599 ticks after the edit using just the
 raw column. Lean covers the unbounded future.
 

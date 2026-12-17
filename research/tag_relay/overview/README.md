@@ -82,7 +82,7 @@ python3 -m unittest discover -s tests -p test_tag_relay.py -v
 The [replay](tag_relay.py) builds the same finite portion of the
 western program before either input pin is selected. It samples
 the complete column through four turns and checks every complete
-vertical window. [Tests](../../../tests/test_tag_relay.py) also compare the
+vertical window. [Tests](../../../tests/python/tag_relay/test_tag_relay.py) also compare the
 separate natural halting input to the single-site intervention.
 
 The generated bit enters once at startup. The later appends, reads

@@ -134,7 +134,7 @@ the proof, with no assumption that they are practical to calculate.
 python3 -m research forward_lanes --short 1 --native
 python3 -m research forward_lanes --gap 65 --mode 12 --native
 python3 -m unittest discover -s tests -p test_forward_lanes.py
-g++ -std=c++17 -O3 -march=native tests/forward_lanes_replay.cpp -o /tmp/lanes
+g++ -std=c++17 -O3 -march=native tests/native/forward_lanes_replay.cpp -o /tmp/lanes
 /tmp/lanes
 ```
 

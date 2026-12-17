@@ -147,7 +147,7 @@ left background and zero right background for all three preparations.
 ```sh
 lake build Rule30.ForwardStorage
 python3 -m unittest discover -s tests -p test_forward_storage.py
-g++ -O3 -march=native -std=c++17 tests/forward_storage_replay.cpp -o /tmp/storage
+g++ -O3 -march=native -std=c++17 tests/native/forward_storage_replay.cpp -o /tmp/storage
 /tmp/storage --direct
 ```
 

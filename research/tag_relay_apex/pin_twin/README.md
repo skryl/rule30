@@ -53,7 +53,7 @@ APEX_PIN_FULL=1 python -m unittest discover -s tests -p 'test_tag_relay_apex_pin
 python -m research tag_relay_apex_pin_twin 1 2 3
 ```
 
-The [tests](../../../tests/test_tag_relay_apex_pin_twin.py) cover all 64
+The [tests](../../../tests/python/tag_relay_apex/test_tag_relay_apex_pin_twin.py) cover all 64
 landing cases. The full test also follows one continuous light cone
 through two writes. It starts with pair 1, enters pair 2 and then
 pair 3, and measures 0111 on the four taps.

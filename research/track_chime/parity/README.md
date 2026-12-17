@@ -114,7 +114,7 @@ The [simulator](track_chime_parity.py) compresses the moving latches
 into a bit set and skips the straight trips to zero. It then simulates
 stationary dividers, messages and timer motion tick by tick. The
 [flight runner](../../../native/track_chime_flights.cpp) supports AVX2 and AVX-512.
-The [tests](../../../tests/test_track_chime_parity.py) compare 375 short
+The [tests](../../../tests/python/track_chime/test_track_chime_parity.py) compare 375 short
 table/input combinations against the tag model.
 
 | Rules | Tape | Decoded heads | Auxiliary output at zero |

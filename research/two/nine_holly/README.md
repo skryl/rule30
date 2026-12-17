@@ -2,7 +2,7 @@
 
 [Holly.Home](../../hidden_tile/holly_home/README.md) uses eight of nine phases
 to return a three-bit register to fixed sites. The omitted phase
-is 0. Two short [Python checks](../../../tests/test_two_nine_holly.py) locate
+is 0. Two short [Python checks](../../../tests/python/two/test_two_nine_holly.py) locate
 collisions in an attempted extension with the same timings and patches.
 
 * **Launch.** Take phase 0 or phase 6 with blank eastern continuation.

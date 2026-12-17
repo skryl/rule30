@@ -68,7 +68,7 @@ the edited source from the edit itself.
 ```sh
 lake build Rule30.DoubleRelayBobbinTrackHeddleTrioRepeat
 python3 -m research double_relay_bobbin_track_heddle_trio 0 --rounds 12 --switch 5
-python3 -m unittest tests.test_double_relay_bobbin_track_heddle_trio
+python3 -m unittest tests.python.double_relay_bobbin_track.test_double_relay_bobbin_track_heddle_trio
 ```
 
 The replay independently tracks the author of each bit and prints

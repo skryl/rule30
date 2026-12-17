@@ -91,5 +91,5 @@ python3 -m unittest discover -s tests -p 'test_moving_reel_march_pack.py'
 
 The [replay](moving_reel_march_pack.py) checks the raw arm and
 edge traces, stored words and read sites on ordinary orbits.
-The [tests](../../../tests/test_moving_reel_march_pack.py) include all 16
+The [tests](../../../tests/python/moving_reel/test_moving_reel_march_pack.py) include all 16
 instruction and pair combinations and all four pulse phases.

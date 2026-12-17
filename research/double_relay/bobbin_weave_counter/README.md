@@ -105,7 +105,7 @@ instruction boundaries.
 | 90 | 256 | 3 | 0 | 1 |
 | 91 | 0 | | | |
 
-The [tests](../../../tests/test_double_relay_bobbin_weave_counter.py) also cover
+The [tests](../../../tests/python/double_relay/test_double_relay_bobbin_weave_counter.py) also cover
 all five instructions and all counter pairs at widths 2, 4 and 8, the
 full cell alphabet of a five-label program, individual digit passes,
 and rejection of malformed inputs.

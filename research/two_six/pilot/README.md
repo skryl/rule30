@@ -100,7 +100,7 @@ width residues or a different encoding.
 
 ```
 lake build Rule30.TwoSixPilotBound
-python3 -m unittest tests.test_two_six_pilot
+python3 -m unittest tests.python.two_six.test_two_six_pilot
 python3 -m research two_six_pilot
 python3 -m research two_six_pilot --bare
 ```

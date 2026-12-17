@@ -24,7 +24,7 @@ universality claim.
 python3 -m research compass_gray 0 0 --steps 16 --data 10
 python3 -m research compass_gray 2 0 --compare --data 10
 python3 -m research compass_gray 3 0 --compare --data 10
-python3 -m unittest tests.test_compass_gray
+python3 -m unittest tests.python.compass.test_compass_gray
 lake build Rule30.CompassGrayEncoding
 ```
 
@@ -135,7 +135,7 @@ and both words without their initial contents.
 | [Branch](../../../Rule30/CompassGrayBranch.lean) and [Encoding](../../../Rule30/CompassGrayEncoding.lean) | `Panel.opposite`, `unbounded`, `transition`, `live`, `prepare`, `loop` |
 
 The [replay](compass_gray.py) checks each visited XOR, handoff,
-decoded update and retained header. The [tests](../../../tests/test_compass_gray.py)
+decoded update and retained header. The [tests](../../../tests/python/compass/test_compass_gray.py)
 also cover the two-cell and one-cell comparisons and full small patch
 transitions. Native AVX-512 replay of 128 commands from X = Y = 0
 with payload `0` covered 255 receiving operations through address

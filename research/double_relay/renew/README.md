@@ -86,10 +86,10 @@ make orbit_fast preload_fast
 python3 -m research double_relay_renew 1 0
 python3 -m research double_relay_renew 1 0 --edit A
 python3 -m research double_relay_renew 1 0 --pair 01 --edit occupancy --round 1
-RENEW_FULL=1 python3 -m unittest tests.test_double_relay_renew
+RENEW_FULL=1 python3 -m unittest tests.python.double_relay.test_double_relay_renew
 ```
 
-The [tests](../../../tests/test_double_relay_renew.py) check all 625 route tables
+The [tests](../../../tests/python/double_relay/test_double_relay_renew.py) check all 625 route tables
 at the command level and replay selected full columns from Rule 30.
 The Python examples install finite prefixes. The Lean proof has no
 time bound. The number of older digits can be arbitrarily large, but

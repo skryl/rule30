@@ -31,7 +31,7 @@ counter values in the same date and restores the selected bit.
 
 ```sh
 lake build Rule30.TwoExpandSignalEdit
-python -m unittest tests.test_two_expand_signal
+python -m unittest tests.python.two.test_two_expand_signal
 python -m research two_expand_signal triple 3
 ```
 

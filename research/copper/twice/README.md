@@ -77,7 +77,7 @@ still needs a way to signal a first marked read at an unknown index.
 lake build Rule30.CopperTwiceResult
 make orbit_fast
 python3 -m research copper_twice
-python3 -m unittest tests.test_copper_twice
+python3 -m unittest tests.python.copper.test_copper_twice
 ```
 
 The Python and native replays check finite cones from T − 11 and

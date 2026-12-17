@@ -37,7 +37,7 @@ The first example stops at tick 2055. At that same tick the second
 example enters growX with both registers zero and starts incrementing.
 The [replay](two_compare.py) predicts the next PC and time from the
 current PC and a single site. It checks that result against an
-independent instruction interpreter. [Tests](../../../tests/test_two_compare.py)
+independent instruction interpreter. [Tests](../../../tests/python/two/test_two_compare.py)
 also compare whole successor rows including both tails.
 
 ## How the correspondence works

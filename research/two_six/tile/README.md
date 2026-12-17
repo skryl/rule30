@@ -82,7 +82,7 @@ This starts with 12 in four digits (0,2,0,0). Both positivity cells
 are high. At tick 7 the five decoded numbers in table order are
 24, 4, 36, 6 and 12. [The independent replay](two_six_tile.py)
 evolves the whole row, discarding one site from each edge each tick.
-[Tests](../../../tests/test_two_six_tile.py) compare all 216 three-digit
+[Tests](../../../tests/python/two_six/test_two_six_tile.py) compare all 216 three-digit
 inputs in every mode, check growing and empty words, and compare
 the packed update with the scalar rule. The [cross-check](../../../tests/crosscheck.py)
 compares all 360 input sites and all 25 output digits of the example

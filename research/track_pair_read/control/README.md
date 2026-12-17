@@ -68,7 +68,7 @@ that the other observation protocols can be replaced by a shift.
 
 ```sh
 lake build Rule30.TrackPairReadControlResult
-python -m unittest tests.test_track_pair_read_control -v
+python -m unittest tests.python.track_pair_read.test_track_pair_read_control -v
 ```
 
 The Python checks evaluate the arithmetic at actual dates on Rule 240.
@@ -112,7 +112,7 @@ a reason to distinguish such paths from a fixed-site physical result.
 
 ```sh
 lake build Rule30.TrackPairReadControlWalkResult
-python -m unittest tests.test_track_pair_read_control.WalkTest -v
+python -m unittest tests.python.track_pair_read.test_track_pair_read_control.WalkTest -v
 ```
 
 The local check enumerates every six-bit neighborhood on each rule.

@@ -107,7 +107,7 @@ input display at 101627 now shows state 10 on the same input 0, so H
 does not fire. Both runs still end in 00. The theorems `futureInput`
 and `future` prove the corresponding updated state trajectory for
 every later display and result date under any sequence of tables.
-[The replay test](../../../tests/test_drum_east_lamp_mealy.py) checks this change
+[The replay test](../../../tests/python/drum/test_drum_east_lamp_mealy.py) checks this change
 on the actual orbit.
 
 All new theorem names belong to

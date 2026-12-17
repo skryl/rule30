@@ -131,6 +131,6 @@ python3 -B -m research double_tape_rhythm 0 2 --digit 3
 The example finds carry rays 5519, 5518, 5517, 5514. The two
 evaluations start at ticks 11 and 8899, with inputs 110 and 010.
 The feedback change at site 183 on tick 8904 reverses the later
-pair. The [Python tests](../../../tests/test_double_tape_rhythm.py) rebuild
+pair. The [Python tests](../../../tests/python/double_tape/test_double_tape_rhythm.py) rebuild
 both Lean tables, exercise both edit phases and check the arithmetic
 on all signed inputs at initial geometric zero.

@@ -124,7 +124,7 @@ bit. Strobes, ticks and sites below are relative to installation.
 | 4,246,617 | 135,891,769 | 135,891,778 | 1 | 1 |
 | 4,250,841 | 136,026,925 | 136,026,934 | Empty | 0 |
 
-The [native replay](../../../tests/compass_bell_sync.cpp) made 193,688,016
+The [native replay](../../../tests/native/compass_bell_sync.cpp) made 193,688,016
 one-cell observations. Maximum displacements of the record and timer
 heads from ray 6 were 64 and 64,640 cells. The raw replay keeps rays
 −106 through 149 and the exact periodic extension. It fails if the

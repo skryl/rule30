@@ -79,7 +79,7 @@ python3 -m unittest discover -s tests -p test_tag_relay_stock.py -v
 The [replay](tag_relay_stock.py) packs three copies of the table.
 The default replay constructs the portion in the observation cone.
 Use `--full` to construct and check the whole patch plus a western
-period. The [tests](../../../tests/test_tag_relay_stock.py) include all tables
+period. The [tests](../../../tests/python/tag_relay/test_tag_relay_stock.py) include all tables
 of up to three canonical rules on fitting runs, a complete patch,
 and a one-cell edit on a reproducing queue. In that last test only
 two sensor ticks change, at the second and third missing highs.

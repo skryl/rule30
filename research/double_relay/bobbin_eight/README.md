@@ -115,7 +115,7 @@ physical one-cell edit redirecting the trajectory, or universality.
 python3 -m research double_relay_bobbin_eight --prefix 10101 --steps 5
 python3 -m research double_relay_bobbin_eight 7 --table collatz --steps 13
 python3 -m research double_relay_bobbin_eight 16 --table drain --steps 8
-python3 -m unittest tests.test_double_relay_bobbin_eight
+python3 -m unittest tests.python.double_relay.test_double_relay_bobbin_eight
 ```
 
 The first command chooses seed 25. Its first two generated decision

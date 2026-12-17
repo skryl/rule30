@@ -34,7 +34,7 @@ lake build Rule30.HiddenTileHollySix
 ~~~
 
 The [replay](hidden_tile_holly_six.py) reads each packet and
-scans every complete window at site −850. The [tests](../../../tests/test_hidden_tile_holly_six.py)
+scans every complete window at site −850. The [tests](../../../tests/python/hidden_tile/test_hidden_tile_holly_six.py)
 compare the two columns for 278,148 consecutive ticks and find
 exactly one difference.
 

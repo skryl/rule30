@@ -149,6 +149,6 @@ a scheduled handoff, including the final stripe when reached.
 | Signed 11 | 46015 | 73283 |
 | Strict 0101=2, 00001=2 | 92243 | 154089 |
 
-The [tests](../../../tests/test_hidden_tile_curtain.py) include an artificial
+The [tests](../../../tests/python/hidden_tile/test_hidden_tile_curtain.py) include an artificial
 one-tick prehistory containing the full marker. This exercises
 rejection of a branch that would otherwise be rare in small examples.

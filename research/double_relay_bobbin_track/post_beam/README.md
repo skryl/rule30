@@ -93,6 +93,6 @@ distance legal. In the namespace
 | [Pulse](../../../Rule30/DoubleRelayBobbinTrackPostBeamPulse.lean) | `permanent`, `retry`, `untouched` |
 
 The [Python replay](double_relay_bobbin_track_post_beam.py) and five
-[tests](../../../tests/test_double_relay_bobbin_track_post_beam.py) evolve
+[tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_post_beam.py) evolve
 small orbits directly, including multiple writes before later copies.
 The full Penta scale is covered by Lean.

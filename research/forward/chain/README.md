@@ -151,7 +151,7 @@ fixed halting detector for such a controller.
 ```sh
 lake build Rule30.ForwardChain
 python3 -m unittest discover -s tests -p test_forward_chain.py
-g++ -O3 -std=c++17 -march=native tests/forward_chain_replay.cpp -o /tmp/chain
+g++ -O3 -std=c++17 -march=native tests/native/forward_chain_replay.cpp -o /tmp/chain
 /tmp/chain
 /tmp/chain --direct
 ```

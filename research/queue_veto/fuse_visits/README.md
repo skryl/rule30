@@ -46,7 +46,7 @@ most twelve fast visits followed by at most eight slow visits.
 then bounds every finite segment starting at tick zero.
 
 [Independent calculation](queue_veto_fuse_visits.py) reconstructs
-the masks from the displacement graph. A [finite replay](../../../tests/test_queue_veto_fuse_visits.py)
+the masks from the displacement graph. A [finite replay](../../../tests/python/queue_veto/test_queue_veto_fuse_visits.py)
 on a single orbit reaches eight contacts at ticks
 0, 2, 14, 21, 23, 25, 27 and 28. The upper bound of twenty is not
 claimed to be attained.

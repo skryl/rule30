@@ -20,7 +20,7 @@ last symbol **before** the application. Collect all results.
 [Grammar](../../../Rule30/CouplerDualGrammar.lean) proves that this gives
 exactly the words of length one greater that can occur physically.
 The counts at lengths one through eight are 3, 8, 20, 50, 124,
-302, 729 and 1,741. [The tests](../../../tests/test_coupler_words.py)
+302, 729 and 1,741. [The tests](../../../tests/python/coupler/test_coupler_words.py)
 compare all these sets with the full binary light cones.
 
 The constructive direction starts with a physical row realizing

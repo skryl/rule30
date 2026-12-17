@@ -1,6 +1,6 @@
 # One-column alarm for Bobbin depth equality
 
-[Lean](../../../Rule30/CopperLoomWitness.lean) · [Replay](copper_loom.py) · [Tests](../../../tests/test_copper_loom.py)
+[Lean](../../../Rule30/CopperLoomWitness.lean) · [Replay](copper_loom.py) · [Tests](../../../tests/python/copper/test_copper_loom.py)
 
 Two independent depth words each place **two local toggles** in a
 periodic row. For this family of the [five-rule Bobbin

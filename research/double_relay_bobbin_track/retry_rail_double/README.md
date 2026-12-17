@@ -84,6 +84,6 @@ python3 -m unittest discover -s tests -p test_double_relay_bobbin_track_retry_ra
 
 [The replay](double_relay_bobbin_track_retry_rail_double.py) uses
 the Rail implementation of exact cycle reduction after checking
-the return of the whole retained row. [The tests](../../../tests/test_double_relay_bobbin_track_retry_rail_double.py)
+the return of the whole retained row. [The tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_retry_rail_double.py)
 also run direct evolution to the emissions, replay an ordered
 measurement log with no row access, and check the raw edit.

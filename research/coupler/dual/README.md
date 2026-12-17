@@ -61,7 +61,7 @@ infinite orbit. That orbit need not have a periodic eastern tail.
 
 ## Replay
 
-[The independent tests](../../../tests/test_coupler_dual.py) compare the
+[The independent tests](../../../tests/python/coupler/test_coupler_dual.py) compare the
 scalar table with a bit-parallel calculation on all 729 six-symbol
 words. They recover a patch starting at `0100` that reaches an
 armed gate after eleven ticks. They also extract a depth-6,039

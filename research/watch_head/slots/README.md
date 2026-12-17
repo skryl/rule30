@@ -172,5 +172,5 @@ runs checked 80 inputs with all `0 ≤ V ≤ U ≤ 3` and `0 ≤ h < 8`,
 plus 96 separate interventions. Starting at 0,0 with no extra
 reservations, a longer run checked 78 visits through the twelfth
 allocation, ending its measurements at tick 188,416. The
-[tests](../../../tests/test_watch_head_slots.py) also cover all 16 independent
+[tests](../../../tests/python/watch_head/test_watch_head_slots.py) also cover all 16 independent
 scratch settings. These finite runs supplement the Lean proofs.

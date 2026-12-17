@@ -132,7 +132,7 @@ external CTS clock for exact dates. The command counts cycle through
 1, 2, 3 and 4. For payload 001 and eleven zero input letters,
 the first gap match lands on padded command 634. Changing the last
 letter to one gives no matches through command 1600.
-[The tests](../../../tests/test_double_relay_bobbin_track_latch_duo_east.py)
+[The tests](../../../tests/python/double_relay_bobbin_track/test_double_relay_bobbin_track_latch_duo_east.py)
 vary the retry counts, requested phases, surviving subsets and all
 143 unknown offset residues. They run the short packet light cone
 directly under every calibration. Computing the enormous literal

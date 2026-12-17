@@ -117,7 +117,7 @@ lake build Rule30.DrumEastLampDoubleFeedback
 ```
 
 The example checks all 84,468 ticks for one step. Only the pair 11
-is reported, at tick 75887. A separate [test](../../../tests/test_drum_east_lamp_double.py)
+is reported, at tick 75887. A separate [test](../../../tests/python/drum/test_drum_east_lamp_double.py)
 applies a second update. Changing site −35999 at tick 79092 changes
 the next reported pair from 10 to 01.
 

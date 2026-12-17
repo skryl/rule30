@@ -55,7 +55,7 @@ The period comparison above uses neither check.
 ```sh
 lake build Rule30.DoubleTapePentColumnAgreement
 python3 -m research double_tape_pent_column
-python3 -m unittest tests.test_double_tape_pent_column
+python3 -m unittest tests.python.double_tape_pent.test_double_tape_pent_column
 ```
 
 The [replay](double_tape_pent_column.py) samples the entire fixed

@@ -86,4 +86,4 @@ Run `python -m research penta_splice_glint --misses 2 --reports 3`.
 The finite replay displays the decoys, checks both ordinary
 cyclic tag computations against physical heads and replays
 the single-wire diagnostic. Tests are in
-`tests/test_penta_splice_glint.py`.
+`tests/python/penta/test_penta_splice_glint.py`.

@@ -162,7 +162,7 @@ make tide_seed orbit_fast
 python3 -m research tide --site 85 --payload 10101 --ticks 1024
 python3 -m research tide --read 1000 --payload 1101010
 python3 tests/tide_certificate.py
-python3 -m unittest tests.test_tide
+python3 -m unittest tests.python.general.test_tide
 lake build Rule30.TideChoice
 ```
 

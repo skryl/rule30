@@ -42,6 +42,6 @@ If δ exceeds P E, the return has already happened. A
 shows that an intact Flare half can retreat by at most (t+6)/2 cells
 during t ordinary ticks, whatever lies to its east. Applying this to
 the [extra elapsed time](../../../Rule30/QueueVetoFuseTrackBoundarySlide.lean)
-yields the second bound. The [independent test](../../../tests/test_queue_veto_fuse_boundary.py)
+yields the second bound. The [independent test](../../../tests/python/queue_veto/test_queue_veto_fuse_boundary.py)
 regenerates the potential and checks all one-step inequalities. Lean
 checks them again in the kernel and proves the bounds for all times.
