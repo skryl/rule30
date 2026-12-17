@@ -2964,3 +2964,6 @@ import Rule30.ClockLimitStates
 import Rule30.ClockLimitStation
 import Rule30.ClockLimitTrigger
 import Rule30.ClockLimitWord
+
+-- Division by five and data-selected addresses on the five-rule source
+import Rule30.BobbinLogicQuotientEdit

@@ -121430,3 +121430,29 @@ audit_batch {
 #print axioms Rule30.ClockLimit.safe
 #print axioms Rule30.ClockLimit.clear
 }
+
+-- Division by five and data-selected addresses on the five-rule source
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.divide
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.step
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.repeatStep
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.reduced
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.bound
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.checkpoint
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.resume
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.calibration
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.contact
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.generate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.actOn
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.access
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.literal
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.shape
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.increment
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.budget
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.selected_iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.changed_iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.diagnostic
+}
