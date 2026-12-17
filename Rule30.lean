@@ -2858,3 +2858,6 @@ import Rule30.PentaTollSwiftWakeSwitchRelay
 import Rule30.PentaTollSwiftWakeWest
 import Rule30.PentaTollSwiftWakeWestGate
 import Rule30.PentaTollSwiftWakeWestRank
+
+-- Repeated comparison of generated data and command bits on the same physical orbit
+import Rule30.LampLoopResult
