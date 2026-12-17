@@ -2896,3 +2896,26 @@ import Rule30.BobbinOrbitResult
 
 -- Variable-length expansion on two eight-rule programs
 import Rule30.TrackForkFlow
+
+-- Clock selection and a fixed eight-cell alarm
+import Rule30.ClockSelectorBackground
+import Rule30.ClockSelectorCompare
+import Rule30.ClockSelectorCover
+import Rule30.ClockSelectorData
+import Rule30.ClockSelectorFinite
+import Rule30.ClockSelectorLine
+import Rule30.ClockSelectorProgram
+import Rule30.ClockSelectorRelay
+import Rule30.ClockSelectorSwitch
+import Rule30.ClockSelectorTape
+import Rule30.ClockSelectorToken
+import Rule30.ClockAlarmDistance
+import Rule30.ClockAlarmGate
+import Rule30.ClockAlarmProgram
+import Rule30.ClockAlarmResult
+import Rule30.ClockAlarmRoute
+import Rule30.ClockAlarmRun
+import Rule30.ClockAlarmSky
+import Rule30.ClockAlarmStation
+import Rule30.ClockAlarmTail
+import Rule30.ClockAlarmWall
