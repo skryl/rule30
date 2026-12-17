@@ -2779,3 +2779,6 @@ import Rule30.TrackTerminalResult
 -- Validity and decoding of fixed-width memory cells
 import Rule30.BlockFactor
 import Rule30.BlockAlphabet
+
+-- Input cells and a bounded physical eight-rule queue
+import Rule30.TrackCanvasResult
