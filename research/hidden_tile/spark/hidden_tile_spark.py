@@ -46,6 +46,8 @@ class Run:
     carry: int
     transfers: tuple
     first: int | None
+
+
 def replay(a, b, word="", *, flip=False, wait=0, extra=0):
     """Measure every detector tick. A flip is an optional comparison at
     tick 2+170*wait. The underlying orbit receives no other intervention.
