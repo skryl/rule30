@@ -120595,3 +120595,54 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Drive.link
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.Drive.repeated
 }
+
+-- Recurring physical writes in the growing word
+audit_batch {
+#print axioms Rule30.Quick.LampRenew.localAlarm
+#print axioms Rule30.Quick.LampRenew.starts
+#print axioms Rule30.Quick.LampRenew.reports
+#print axioms Rule30.Quick.LampRenew.sound
+#print axioms Rule30.Quick.LampRenew.window
+#print axioms Rule30.Quick.LampRenew.exactAlarm
+#print axioms Rule30.Quick.LampRenew.round
+#print axioms Rule30.Quick.LampRenew.enough
+#print axioms Rule30.Quick.LampRenew.survives
+#print axioms Rule30.Quick.LampRenew.someChange
+#print axioms Rule30.Quick.LampRenew.bound
+#print axioms Rule30.Quick.LampRenew.sharp
+#print axioms Rule30.Quick.LampRenew.Every.accurate
+#print axioms Rule30.Quick.LampRenew.Every.essential
+#print axioms Rule30.Quick.LampRenew.Every.register
+#print axioms Rule30.Quick.LampRenew.Every.phase
+#print axioms Rule30.Quick.LampRenew.Every.wrong
+#print axioms Rule30.Quick.LampRenew.Every.clocks
+#print axioms Rule30.Quick.LampRenew.Every.minimal
+#print axioms Rule30.Quick.LampRenew.Every.span
+#print axioms Rule30.Quick.LampRenew.Every.localAlarm
+#print axioms Rule30.Quick.LampRenew.Every.starts
+#print axioms Rule30.Quick.LampRenew.Every.reports
+#print axioms Rule30.Quick.LampRenew.Every.exactAlarm
+#print axioms Rule30.Quick.LampRenew.Every.change
+#print axioms Rule30.Quick.LampRenew.Every.sound
+#print axioms Rule30.Quick.LampRenew.essential
+#print axioms Rule30.Quick.LampRenew.early
+#print axioms Rule30.Quick.LampRenew.size
+#print axioms Rule30.Quick.LampRenew.minimal
+#print axioms Rule30.Quick.LampRenew.includes
+#print axioms Rule30.Quick.LampRenew.recurringPair
+#print axioms Rule30.Quick.LampRenew.standard
+#print axioms Rule30.Quick.LampRenew.sharpPhysical
+#print axioms Rule30.Quick.LampRenew.Every.nextIndex
+#print axioms Rule30.Quick.LampRenew.Every.fresh
+#print axioms Rule30.Quick.LampRenew.Every.alternating
+#print axioms Rule30.Quick.LampRenew.held
+#print axioms Rule30.Quick.LampRenew.exhausted
+#print axioms Rule30.Quick.LampRenew.Every.width
+#print axioms Rule30.Quick.LampRenew.Every.localCompact
+#print axioms Rule30.Quick.LampRenew.Every.exactCompact
+#print axioms Rule30.Quick.LampRenew.high
+#print axioms Rule30.Quick.LampRenew.overwrite
+#print axioms Rule30.Quick.LampRenew.fromHigh
+#print axioms Rule30.Quick.LampRenew.announced
+#print axioms Rule30.Quick.LampRenew.recurring
+}

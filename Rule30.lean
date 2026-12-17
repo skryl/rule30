@@ -2887,3 +2887,6 @@ import Rule30.PentaTollSwiftWakeLatchDepth
 import Rule30.PentaTollSwiftWakeDrive
 import Rule30.PentaTollSwiftWakeDriveAlarm
 import Rule30.PentaTollSwiftWakeDriveDepth
+
+-- Recurring physical writes in the growing word
+import Rule30.LampRenewResult
