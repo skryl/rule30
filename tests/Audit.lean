@@ -124539,3 +124539,75 @@ audit_batch {
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.atPosition
 #print axioms Rule30.Penta.Toll.Swift.Hold.Boot.Solo.Wake.ArrayGate.equivalent
 }
+
+-- One generated AND selects two successive storage addresses and changes higher writes
+audit_batch {
+#print axioms Rule30.CounterBranch.shorter
+#print axioms Rule30.CounterBranch.Slot.later
+#print axioms Rule30.CounterBranch.Slot.coexist
+#print axioms Rule30.CounterBranch.Slot.unique
+#print axioms Rule30.CounterBranch.Slot.lt
+#print axioms Rule30.CounterBranch.grow
+#print axioms Rule30.CounterBranch.Slot.grow
+#print axioms Rule30.CounterBranch.Slot.unbounded
+#print axioms Rule30.CounterBranch.past
+#print axioms Rule30.CounterBranch.SameDrive.eq
+#print axioms Rule30.CounterBranch.SameDrive.order
+#print axioms Rule30.CounterBranch.SameDrive.offset
+#print axioms Rule30.CounterBranch.Routing.after
+#print axioms Rule30.CounterBranch.Routing.different
+#print axioms Rule30.CounterBranch.period
+#print axioms Rule30.CounterBranch.cycle
+#print axioms Rule30.CounterBranch.below
+#print axioms Rule30.CounterBranch.patch_bit
+#print axioms Rule30.CounterBranch.evolution
+#print axioms Rule30.CounterBranch.strip_bit
+#print axioms Rule30.CounterBranch.signal
+#print axioms Rule30.CounterBranch.literal
+#print axioms Rule30.CounterBranch.common
+#print axioms Rule30.CounterBranch.blank
+#print axioms Rule30.CounterBranch.gate
+#print axioms Rule30.CounterBranch.through
+#print axioms Rule30.CounterBranch.latch
+#print axioms Rule30.CounterBranch.branch
+#print axioms Rule30.CounterBranch.low
+#print axioms Rule30.CounterBranch.clip_eq
+#print axioms Rule30.CounterBranch.agrees
+#print axioms Rule30.CounterBranch.strip_eq
+#print axioms Rule30.CounterBranch.checked
+#print axioms Rule30.CounterBranch.response
+#print axioms Rule30.CounterBranch.installed
+#print axioms Rule30.CounterBranch.independent
+#print axioms Rule30.CounterBranch.intervention
+#print axioms Rule30.CounterBranch.throughFirst
+#print axioms Rule30.CounterBranch.throughSecond
+#print axioms Rule30.CounterBranch.controlled
+#print axioms Rule30.CounterBranch.second
+#print axioms Rule30.CounterBranch.secondChanged
+#print axioms Rule30.CounterBranch.select
+#print axioms Rule30.CounterBranch.steer
+#print axioms Rule30.CounterBranch.result
+#print axioms Rule30.CounterBranch.changed
+#print axioms Rule30.CounterBranch.unbounded
+#print axioms Rule30.CounterBranch.off
+#print axioms Rule30.CounterBranch.Routing.shared
+#print axioms Rule30.CounterBranch.Routing.sameSite
+#print axioms Rule30.CounterBranch.announce
+#print axioms Rule30.CounterBranch.Routing.station
+#print axioms Rule30.CounterBranch.sync
+#print axioms Rule30.CounterBranch.reproduce
+#print axioms Rule30.CounterBranch.Path.copies
+#print axioms Rule30.CounterBranch.Path.forces
+#print axioms Rule30.CounterBranch.Path.slot
+#print axioms Rule30.CounterBranch.extension
+#print axioms Rule30.CounterBranch.setting
+#print axioms Rule30.CounterBranch.secondPath
+#print axioms Rule30.CounterBranch.write
+#print axioms Rule30.CounterBranch.fresh
+#print axioms Rule30.CounterBranch.Routing.writes
+#print axioms Rule30.CounterBranch.Routing.above
+}
+audit_batch {
+#print axioms Rule30.CounterBranch.Slot.ready
+#print axioms Rule30.CounterBranch.Routing.forever
+}

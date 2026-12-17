@@ -3248,3 +3248,17 @@ import Rule30.PentaTollSwiftWakeRulerReturn
 import Rule30.PentaTollSwiftWakeRulerSmooth
 import Rule30.PentaTollSwiftWakeRulerSweep
 import Rule30.PentaTollSwiftWakeRulerWindow
+
+-- One generated AND selects two successive storage addresses and changes higher writes
+import Rule30.CounterBranchBank
+import Rule30.CounterBranchControl
+import Rule30.CounterBranchField
+import Rule30.CounterBranchInput
+import Rule30.CounterBranchPath
+import Rule30.CounterBranchResult
+import Rule30.CounterBranchSecond
+import Rule30.CounterBranchSelect
+import Rule30.CounterBranchSite
+import Rule30.CounterBranchTransfer
+import Rule30.CounterBranchWitness
+import Rule30.CounterBranchWrite
