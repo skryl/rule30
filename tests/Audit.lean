@@ -119046,3 +119046,36 @@ audit_batch {
 #print axioms Rule30.TrackSnapshotLimit.Cost.physical
 #print axioms Rule30.TrackSnapshotLimit.Cost.scheduled
 }
+
+-- Validity and decoding of fixed-width memory cells
+audit_batch {
+#print axioms Rule30.BlockTrace.arrival
+#print axioms Rule30.BlockTrace.all_words
+#print axioms Rule30.BlockTrace.Regular.program
+#print axioms Rule30.BlockTrace.Regular.translate
+#print axioms Rule30.BlockTrace.Regular.after
+#print axioms Rule30.BlockTrace.Regular.west
+#print axioms Rule30.BlockTrace.Determines.aligned
+#print axioms Rule30.BlockTrace.Determines.east
+#print axioms Rule30.BlockTrace.dichotomy
+#print axioms Rule30.BlockCut.Splice.reuse
+#print axioms Rule30.BlockCut.Switch.lift
+#print axioms Rule30.BlockCut.all_west
+#print axioms Rule30.BlockCut.reduce
+#print axioms Rule30.BlockCut.odd
+#print axioms Rule30.BlockCut.Palette.mature
+#print axioms Rule30.BlockCut.pulse_sound
+#print axioms Rule30.BlockCut.channel
+#print axioms Rule30.BlockCut.higher
+#print axioms Rule30.BlockCut.Survey.switches
+#print axioms Rule30.BlockCut.Checked.verified
+#print axioms Rule30.BlockCut.Checked.covers2
+#print axioms Rule30.BlockCut.Checked.covers4
+#print axioms Rule30.BlockCut.Checked.covers8
+#print axioms Rule30.BlockCut.Checked.covers16
+#print axioms Rule30.BlockCut.coverage
+#print axioms Rule30.BlockCut.unrestricted
+#print axioms Rule30.BlockCut.alphabet
+#print axioms Rule30.BlockCut.drift
+#print axioms Rule30.BlockCut.all_offsets
+}

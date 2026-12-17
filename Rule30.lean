@@ -2775,3 +2775,7 @@ import Rule30.TrackQuorumTripleWide
 import Rule30.TrackSnapshotCookAllCM
 import Rule30.TrackSnapshotLimitCost
 import Rule30.TrackTerminalResult
+
+-- Validity and decoding of fixed-width memory cells
+import Rule30.BlockFactor
+import Rule30.BlockAlphabet
