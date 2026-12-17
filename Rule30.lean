@@ -3089,3 +3089,6 @@ import Rule30.GridWireLimits
 
 -- Two successive writes control the next clock alarm
 import Rule30.LampTwiceResult
+
+-- Successive simultaneous eight-rule tag tapes and causal outputs
+import Rule30.TrackAcreFinal
