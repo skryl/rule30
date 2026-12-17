@@ -3160,3 +3160,22 @@ import Rule30.BobbinPinResult
 
 -- Physical contacts for two repeating eight-letter motifs
 import Rule30.TrackFugueFinal
+
+-- A three-digit physical countdown and a stationary zero test
+import Rule30.PentaTollSwiftWakeThirdAlarm
+import Rule30.PentaTollSwiftWakeThirdBlocks
+import Rule30.PentaTollSwiftWakeThirdBorrow
+import Rule30.PentaTollSwiftWakeThirdCausal
+import Rule30.PentaTollSwiftWakeThirdCertificate
+import Rule30.PentaTollSwiftWakeThirdDigit
+import Rule30.PentaTollSwiftWakeThirdMatch
+import Rule30.PentaTollSwiftWakeThirdPacked
+import Rule30.PentaTollSwiftWakeThirdPhase
+import Rule30.PentaTollSwiftWakeThirdResult
+import Rule30.PentaTollSwiftWakeThirdScan
+import Rule30.PentaTollSwiftWakeThirdShift
+import Rule30.PentaTollSwiftWakeThirdSource
+import Rule30.PentaTollSwiftWakeThirdStation
+import Rule30.PentaTollSwiftWakeThirdToggle
+import Rule30.PentaTollSwiftWakeThirdValue
+import Rule30.PentaTollSwiftWakeThirdWindow
