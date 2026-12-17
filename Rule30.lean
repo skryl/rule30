@@ -2845,3 +2845,6 @@ import Rule30.ClockArithmetic
 
 -- Variable-length eight-command passes and the effect of a generated letter on its successor
 import Rule30.TrackKilnGap
+
+-- Every selected high in a five-rule NAND scan, with delayed records and a fixed alarm
+import Rule30.BobbinStationFoldResult

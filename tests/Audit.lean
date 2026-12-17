@@ -120093,3 +120093,79 @@ audit_batch {
 #print axioms Rule30.TrackKiln.Unit.Pair.active
 #print axioms Rule30.TrackKiln.Unit.Pair.Band.feed
 }
+
+-- Every selected high in a five-rule NAND scan, with delayed records and a fixed alarm
+audit_batch {
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.fires
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.identical
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.implies
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.base
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.prediction
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.test
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.monitor
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.interval
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.closed
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.path
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.observed
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.checks
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.head
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.shift
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.shifted
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.schedule
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.select
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.terminates
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.entry
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.begin
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.blank
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.edge
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.shared
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.raw
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.first
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.loaded
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.selected
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.ordinary
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.early
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.installed
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.seen
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.direct
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.approach
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.stationary
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.cone
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.atIndex
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.record
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.extend
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.endSignal
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.finalSignal
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.Source.complete
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.Source.hitIff
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.Source.physical
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.Source.ordered
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.Source.earlier
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.Source.trace
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.Source.observation
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.Source.generated
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.Source.chronological
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.Source.precedes
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.fresh
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.before
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.later
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.shiftedRecord
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.rerouted
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.ordinaryTest
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.repeated
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.redirected
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.noneBefore
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.firstReport
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.silent
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.prefixCount
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.prefixProgram
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.separated
+}
+audit_batch {
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.stored
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.capacity
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.writable
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.aligned
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.earlier
+#print axioms Rule30.Quad.Command.BobbinStation.Bank.Fold.farther
+}
