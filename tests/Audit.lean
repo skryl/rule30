@@ -120730,3 +120730,76 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Orbit.shifted
 #print axioms Rule30.ForwardLoom.Bobbin.Orbit.scalable
 }
+
+-- Variable-length expansion on two eight-rule programs
+audit_batch {
+#print axioms Rule30.TrackFork.finite
+#print axioms Rule30.TrackFork.inlet_bit
+#print axioms Rule30.TrackFork.same
+#print axioms Rule30.TrackFork.layout
+#print axioms Rule30.TrackFork.slot
+#print axioms Rule30.TrackFork.initial
+#print axioms Rule30.TrackFork.inlet
+#print axioms Rule30.TrackFork.Covers.clean
+#print axioms Rule30.TrackFork.Covers.fault
+#print axioms Rule30.TrackFork.earlier_reuse
+#print axioms Rule30.TrackFork.same_before
+#print axioms Rule30.TrackFork.at_switch
+#print axioms Rule30.TrackFork.choice
+#print axioms Rule30.TrackFork.shield
+#print axioms Rule30.TrackFork.pristine
+#print axioms Rule30.TrackFork.stamp
+#print axioms Rule30.TrackFork.shape
+#print axioms Rule30.TrackFork.mask_bound
+#print axioms Rule30.TrackFork.aligned
+#print axioms Rule30.TrackFork.ready
+#print axioms Rule30.TrackFork.local_pair
+#print axioms Rule30.TrackFork.sparse
+#print axioms Rule30.TrackFork.dropped
+#print axioms Rule30.TrackFork.alternate
+#print axioms Rule30.TrackFork.selected
+#print axioms Rule30.TrackFork.joined
+#print axioms Rule30.TrackFork.fourth
+#print axioms Rule30.TrackFork.tables
+#print axioms Rule30.TrackFork.common
+#print axioms Rule30.TrackFork.active
+#print axioms Rule30.TrackFork.dormant
+#print axioms Rule30.TrackFork.repeat20
+#print axioms Rule30.TrackFork.bridge
+#print axioms Rule30.TrackFork.carry
+#print axioms Rule30.TrackFork.normal
+#print axioms Rule30.TrackFork.writes
+#print axioms Rule30.TrackFork.outputs
+#print axioms Rule30.TrackFork.earlier
+#print axioms Rule30.TrackFork.append
+#print axioms Rule30.TrackFork.readback
+#print axioms Rule30.TrackFork.first
+#print axioms Rule30.TrackFork.second
+#print axioms Rule30.TrackFork.third
+#print axioms Rule30.TrackFork.Window.edit
+#print axioms Rule30.TrackFork.truth
+#print axioms Rule30.TrackFork.trigger
+#print axioms Rule30.TrackFork.intervene
+#print axioms Rule30.TrackFork.grows
+#print axioms Rule30.TrackFork.routed
+#print axioms Rule30.TrackFork.reuse
+#print axioms Rule30.TrackFork.middle
+#print axioms Rule30.TrackFork.switching
+#print axioms Rule30.TrackFork.switched
+#print axioms Rule30.TrackFork.rule_five
+#print axioms Rule30.TrackFork.boundary
+#print axioms Rule30.TrackFork.generations
+#print axioms Rule30.TrackFork.exact_before
+#print axioms Rule30.TrackFork.before
+#print axioms Rule30.TrackFork.clear20
+#print axioms Rule30.TrackFork.last
+#print axioms Rule30.TrackFork.Covers.lift
+#print axioms Rule30.TrackFork.Covers.early
+#print axioms Rule30.TrackFork.Covers.final
+#print axioms Rule30.TrackFork.Window.next
+}
+audit_batch {
+#print axioms Rule30.TrackFork.Window.observe
+#print axioms Rule30.TrackFork.Window.change
+#print axioms Rule30.TrackFork.Covers.window
+}

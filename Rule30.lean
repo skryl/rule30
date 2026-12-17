@@ -2893,3 +2893,6 @@ import Rule30.LampRenewResult
 
 -- An unbounded archive and its causal limit
 import Rule30.BobbinOrbitResult
+
+-- Variable-length expansion on two eight-rule programs
+import Rule30.TrackForkFlow
