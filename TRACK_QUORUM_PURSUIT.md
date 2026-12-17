@@ -15,6 +15,7 @@ are universal eight-phase compilers.
 | A period m containing at least floor(m/2) consecutive unit east moves | 0 on every sufficiently large input to a fixed CM2 loop | Choose any start date first |
 | Period up to 32 from tick 64, sites at 64 and 65 in [−4,4] | Every two-bit word on every input | By 2198 |
 | Period up to 16 from tick 64, sites at 64 through 66 in [−2,2] | Every three-bit word on every input | By 2199 |
+| Period up to 10,000 from tick 64, only sites 0 and 1 | 11 on every input | By 11,385 |
 | Any choice in [−4,4] from ticks 64 through 2199 | 00, 01, 10 on every input | By 1536 |
 
 The last row even permits adaptive movement. Its exception is sharp
@@ -102,6 +103,18 @@ in the same trial. The kernel checks
 [16,000 triple choices](Rule30/TrackQuorumPursuitGrid.lean).
 [Trial](Rule30/TrackQuorumPursuitTrial.lean) extracts real witnesses
 from nonzero intersections.
+
+A separate [period test](Rule30/TrackQuorumPursuitThousand.lean)
+eliminates periods through 10,000 for a probe choosing sites 0 or 1.
+A row with 0100 at sites −1 through 2 has values 10 at the two
+candidate sites, then 11 on the next tick. To avoid 11, the path
+must choose site 1 now. A row starting 001 at the same positions
+has the opposite requirement. The [two masks](Rule30/TrackQuorumPursuitConflict.lean)
+record all such dates from 64 through 11,384. For each shift from
+2 through 10,000, one of the masks overlaps the other after shifting.
+The [resulting witnesses](Rule30/TrackQuorumPursuitMask.lean)
+demand opposite choices at dates a period apart. A constant path
+also has period two. No run of the source program enters this test.
 
 [Uniform rows](Rule30/TrackQuorumPursuitAdaptive.lean) give the
 period-free result. Across all nine central sites the values at ticks

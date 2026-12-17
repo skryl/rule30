@@ -37,6 +37,28 @@ def survey(radius, length, max_period, limit=2112):
     return results
 
 
+def conflicts(steps=11385, cutoff=64):
+    """Masks of dates forcing opposite choices to avoid a pair of highs."""
+    west = east = 0
+    if cutoff < 0 or steps <= cutoff:
+        raise ValueError("cutoff must be a nonnegative date before the end")
+    for t, bits in enumerate(rows(-1, 4, steps)):
+        if t < cutoff:
+            continue
+        if bits == 2:
+            west |= 1 << t
+        if bits & 7 == 4:
+            east |= 1 << t
+    return west, east
+
+
+def excluded(west, east, period):
+    """Whether a conflicting pair of dates is exactly period ticks apart."""
+    if period < 1:
+        raise ValueError("period must be positive")
+    return bool(((west >> period) & east) | ((east >> period) & west))
+
+
 def shield(period):
     """Calendar for avoiding 11 during the shared prefix at sites 0, 1."""
     if period < 1:
@@ -51,6 +73,9 @@ def main():
         hits = sum(len(first) for first in result.values())
         last = max(date for first in result.values() for date in first.values())
         print(radius, length, periods, len(result) * (1 << length), hits, last)
+    west, east = conflicts()
+    total = sum(excluded(west, east, p) for p in range(2, 10001))
+    print("direct period conflicts from 2 through 10000", total)
 
 
 if __name__ == "__main__":

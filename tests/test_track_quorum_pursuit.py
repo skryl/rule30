@@ -2,7 +2,7 @@ import unittest
 from itertools import product
 
 from track_quorum import rows
-from track_quorum_pursuit import shield, survey
+from track_quorum_pursuit import conflicts, excluded, shield, survey
 
 
 class TestPursuit(unittest.TestCase):
@@ -45,7 +45,23 @@ class TestPursuit(unittest.TestCase):
             left, right = a ^ (b | c), b ^ (c | d)
             self.assertFalse((b, c)[b] and (left, right)[left])
 
+    def test_period_conflicts(self):
+        west, east = conflicts()
+        self.assertTrue(all(excluded(west, east, p) for p in range(2, 10001)))
+        self.assertFalse(excluded(west, east, 1))
+        self.assertFalse(excluded(west, east, 11385))
+        data = list(rows(0, 2, 11386))
+        for t in range(64, 11385):
+            if (west >> t) & 1:
+                self.assertEqual((data[t], data[t + 1]), (1, 3))
+            if (east >> t) & 1:
+                self.assertEqual((data[t], data[t + 1]), (2, 3))
+
     def test_invalid(self):
+        with self.assertRaises(ValueError):
+            conflicts(64)
+        with self.assertRaises(ValueError):
+            excluded(1, 0, 0)
         with self.assertRaises(ValueError):
             shield(0)
         for args in [(-1, 2, 3), (1, 0, 1), (0, 2, 0), (1, 2, 1, -1)]:
