@@ -11,6 +11,11 @@ cells with no last entry. Every assignment to any finite prefix recurs
 on that very same orbit. The time to see all assignments grows
 exponentially.
 
+For a second register on this same orbit, see [the serial arithmetic
+gate](SERIAL.md). Its intermediate result controls three later
+writes. [Where the next operation happens](GAPS.md) follows the
+changing addresses and shows how a periodic strip forms and clears.
+
 ## Finding the controller
 
 At tick `t`, read the three sites `t−1, t, t+1`. They are all high

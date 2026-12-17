@@ -121456,3 +121456,76 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.changed_iff
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Quotient.diagnostic
 }
+
+-- Clock-free address changes and serial carry control
+audit_batch {
+#print axioms Rule30.Grid.DelayWord.Five.Serial.increment
+#print axioms Rule30.Grid.DelayWord.Five.Serial.next_high
+#print axioms Rule30.Grid.DelayWord.Five.Serial.reuse
+#print axioms Rule30.Grid.DelayWord.Five.Serial.all_inputs
+#print axioms Rule30.Grid.DelayWord.Five.Serial.launch
+#print axioms Rule30.Grid.DelayWord.Five.Serial.table
+#print axioms Rule30.Grid.DelayWord.Five.Serial.configure
+#print axioms Rule30.Grid.DelayWord.Five.Serial.choose
+#print axioms Rule30.Grid.DelayWord.Five.Serial.serial
+#print axioms Rule30.Grid.DelayWord.Five.Serial.computed
+#print axioms Rule30.Grid.DelayWord.Five.Serial.reduce
+#print axioms Rule30.Grid.DelayWord.Five.Serial.start
+#print axioms Rule30.Grid.DelayWord.Five.Serial.extend
+#print axioms Rule30.Grid.DelayWord.Five.Serial.glimpse
+#print axioms Rule30.Grid.DelayWord.Five.Serial.next
+#print axioms Rule30.Grid.DelayWord.Five.Serial.forever
+#print axioms Rule30.Grid.DelayWord.Five.Serial.read
+#print axioms Rule30.Grid.DelayWord.Five.Serial.address
+#print axioms Rule30.Grid.DelayWord.Five.Serial.positions
+#print axioms Rule30.Grid.DelayWord.Five.Serial.marker
+#print axioms Rule30.Grid.DelayWord.Five.restored
+#print axioms Rule30.Grid.DelayWord.Five.ready_again
+#print axioms Rule30.Grid.DelayWord.Five.pattern
+#print axioms Rule30.Grid.DelayWord.Five.activates
+#print axioms Rule30.Grid.DelayWord.Five.generate_at
+#print axioms Rule30.Grid.DelayWord.Five.generate
+#print axioms Rule30.Grid.DelayWord.Five.Activation.detects
+#print axioms Rule30.Grid.DelayWord.Five.survives
+#print axioms Rule30.Grid.DelayWord.Five.white
+#print axioms Rule30.Grid.DelayWord.Five.erased
+#print axioms Rule30.Grid.DelayWord.Five.local_burst
+#print axioms Rule30.Grid.DelayWord.Five.action
+#print axioms Rule30.Grid.DelayWord.Five.set_bit
+#print axioms Rule30.Grid.DelayWord.Five.prior_blank
+#print axioms Rule30.Grid.DelayWord.Five.prior_strip
+#print axioms Rule30.Grid.DelayWord.Five.central
+#print axioms Rule30.Grid.DelayWord.Five.prior_reset
+#print axioms Rule30.Grid.DelayWord.Five.header
+#print axioms Rule30.Grid.DelayWord.Five.prediction
+#print axioms Rule30.Grid.DelayWord.Five.mid_epoch
+#print axioms Rule30.Grid.DelayWord.Five.double
+#print axioms Rule30.Grid.DelayWord.Five.neighboring
+#print axioms Rule30.Grid.DelayWord.Five.independent
+#print axioms Rule30.Grid.DelayWord.Five.ordinary
+#print axioms Rule30.Grid.DelayWord.Five.diagnostic
+#print axioms Rule30.Grid.DelayWord.Five.landed
+#print axioms Rule30.Grid.DelayWord.Five.classified
+#print axioms Rule30.Grid.DelayWord.Five.adjacent
+#print axioms Rule30.Grid.DelayWord.Five.halve
+#print axioms Rule30.Grid.DelayWord.Five.simplify
+#print axioms Rule30.Grid.DelayWord.Five.stabilizes
+#print axioms Rule30.Grid.DelayWord.Five.begin_at
+#print axioms Rule30.Grid.DelayWord.Five.end_at
+#print axioms Rule30.Grid.DelayWord.Five.predecessor
+#print axioms Rule30.Grid.DelayWord.Five.build
+#print axioms Rule30.Grid.DelayWord.Five.itinerary
+#print axioms Rule30.Grid.DelayWord.Five.positive
+#print axioms Rule30.Grid.DelayWord.Five.next_epoch
+#print axioms Rule30.Grid.DelayWord.Five.first_return
+#print axioms Rule30.Grid.DelayWord.Five.determinate
+#print axioms Rule30.Grid.DelayWord.Five.jump
+#print axioms Rule30.Grid.DelayWord.Five.tap_inj
+#print axioms Rule30.Grid.DelayWord.Five.branch
+#print axioms Rule30.Grid.DelayWord.Five.selector
+}
+audit_batch {
+#print axioms Rule30.Grid.DelayWord.Five.higher
+#print axioms Rule30.Grid.DelayWord.Five.revised
+#print axioms Rule30.Grid.DelayWord.Five.redirect
+}

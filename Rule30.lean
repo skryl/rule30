@@ -2967,3 +2967,6 @@ import Rule30.ClockLimitWord
 
 -- Division by five and data-selected addresses on the five-rule source
 import Rule30.BobbinLogicQuotientEdit
+
+-- Clock-free address changes and serial carry control
+import Rule30.GridDelayFiveSerialReturn
