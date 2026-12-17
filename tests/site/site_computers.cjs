@@ -3,6 +3,8 @@ const assert=require("node:assert/strict");
 module.exports=async function checkComputers(page,base){
   await page.goto(base+"#simulator",{waitUntil:"networkidle"});
   assert.equal(await page.inputValue("#computer"),"simple");
+  assert.equal(await page.locator('footer a[href$=".pdf"]').getAttribute("href"),"./rule30-computer.pdf");
+  assert.equal(await page.locator('footer a[download][href$=".tar.gz"]').getAttribute("href"),"./rule30-book-source.tar.gz");
   const names=["Simple computer · 2 bits","Ternary computer · 2 trits","Cyclic tag system · 5 rules","Cyclic tag system · 8 rules","Two-counter computer"];
   assert.deepEqual(await page.locator("#computer option").allTextContents(),names);
   assert.equal(await page.textContent(".pc-pick h1"),names[0]);
@@ -226,6 +228,8 @@ module.exports=async function checkComputers(page,base){
   assert.deepEqual(await page.locator("[data-lab]").evaluateAll(items=>items.map(d=>[d.closest(".proof-route").dataset.route,d.dataset.lab])),
     [["tags","alarm"],["tags","five"],["simulation","logic"],["counters","timing"],["memory","storage"],["memory","return"]]);
   await page.click('[data-lab="alarm"]');
+  // The details element renders its trials on the asynchronous toggle event.
+  await page.waitForSelector('.lab-grid [data-trial-id]');
   assert.equal(await page.locator(".lab-grid .miss").count(),3);
   await page.click('[data-trial-id="10"]');
   assert.match(await page.textContent(".lab-metrics"),/Miss/);
