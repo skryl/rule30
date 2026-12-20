@@ -101,3 +101,7 @@ proves all invisible updates and the fresh program after release.
 [Hold](../../../Rule30/BobbinRelayRailProfileHold.lean) and
 [Release](../../../Rule30/BobbinRelayRailProfileRelease.lean)
 give an alternative initialization through the [OR instruction](REENTER.md).
+
+[Unbounded unary storage](RAIL_COUNT.md) uses a different profile
+with a variable number of pulses and a terminal marker. It supports
+increment, clear, a positivity probe and guarded comparison.

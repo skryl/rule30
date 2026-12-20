@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[How much a returning controller can hide](Normal.md)
+
 [Finite phase control and the size of a closed signal alphabet](Channel.md)
 
 [Two programs exchanging bits to add binary numbers](Exchange.md)
