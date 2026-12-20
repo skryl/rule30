@@ -33,7 +33,7 @@ theorem Landed.waiting (h : Landed x y b r) (t : Nat) (l : t<r+97) :
   by_cases p : t<r
   · exact h.silent _ p
   rw [show t=r+(t-r) by omega,run_add]
-  exact quiet h.west h.data _ (by omega)
+  exact quiet_entry h.west h.data _ (by omega)
 
 theorem Landed.live (h : Landed x (script g) b r) (n : Nat) :
     run x (r+97+288*n) (-19)=Write.state g b n := by

@@ -147303,3 +147303,6 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.LampStop.Borrow.Toggle.Contact.header_pin
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.quiet_entry
+}

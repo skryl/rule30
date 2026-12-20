@@ -42,7 +42,7 @@ private theorem phase {a c : Word} (v : a.Valid)
     exact q ⟨i,r⟩
   exact Bool.false_ne_true ((f ⟨t,l⟩).symm.trans e)
 
-theorem quiet (h : ∀i,i<7 → x i=launch y i) (e : x 7=b) (t : Nat) (l : t<97) :
+theorem quiet_entry (h : ∀i,i<7 → x i=launch y i) (e : x 7=b) (t : Nat) (l : t<97) :
     ¬Probe.detector.fires (run x t) := by
   by_cases u : t<25
   · exact startup (fixed h) t u
