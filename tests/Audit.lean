@@ -140324,3 +140324,57 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.Ready.after
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.Ready.schedule
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.init
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.prepare
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.rewind
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.boot
+#print axioms Rule30.TrackSpool.Spindle.Watch.clock
+#print axioms Rule30.TrackSpool.Spindle.Watch.out
+#print axioms Rule30.TrackSpool.Spindle.Watch.quiet
+#print axioms Rule30.TrackSpool.Spindle.Watch.release
+#print axioms Rule30.TrackSpool.Spindle.Watch.shield
+#print axioms Rule30.TrackSpool.Spindle.Watch.single
+#print axioms Rule30.TrackSpool.Spindle.Watch.idle
+#print axioms Rule30.TrackSpool.Spindle.Watch.later
+#print axioms Rule30.TrackSpool.Spindle.Watch.Ready.visit
+#print axioms Rule30.TrackSpool.Spindle.Watch.Ready.read
+#print axioms Rule30.TrackSpool.Spindle.Watch.Ready.input
+#print axioms Rule30.TrackSpool.Spindle.Watch.Ready.emit
+#print axioms Rule30.TrackSpool.Spindle.Watch.Ready.boundary
+#print axioms Rule30.LampStop.Quint.append
+#print axioms Rule30.LampStop.Quint.length
+#print axioms Rule30.LampStop.Quint.correct
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.cell
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.front
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.flag
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.exteriorEast
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Latch.Stock.exteriorWest
+#print axioms Rule30.LampStop.Quint.sites
+#print axioms Rule30.LampStop.Quint.step
+#print axioms Rule30.LampStop.Quint.Verify.successor
+#print axioms Rule30.LampStop.Quint.Verify.sound
+#print axioms Rule30.LampStop.Quint.Verify.valid
+#print axioms Rule30.LampStop.Quint.Bridge.matchesRaw
+#print axioms Rule30.LampStop.Quint.Bridge.extend
+#print axioms Rule30.LampStop.Quint.Bridge.boundary
+#print axioms Rule30.LampStop.Quint.Bridge.synchronized
+#print axioms Rule30.LampStop.Quint.Bridge.link
+#print axioms Rule30.LampStop.Quint.valid
+#print axioms Rule30.LampStop.Quint.first_valid
+#print axioms Rule30.LampStop.Quint.second_valid
+#print axioms Rule30.LampStop.Quint.first_link
+#print axioms Rule30.LampStop.Quint.second_link
+#print axioms Rule30.LampStop.Quint.third_link
+#print axioms Rule30.LampStop.Quint.face_sites
+#print axioms Rule30.LampStop.Quint.physical
+#print axioms Rule30.LampStop.Quint.same
+#print axioms Rule30.LampStop.Quint.start
+#print axioms Rule30.LampStop.Quint.one
+#print axioms Rule30.LampStop.Quint.run_prefix
+#print axioms Rule30.LampStop.Quint.read
+#print axioms Rule30.LampStop.Quint.mark
+}

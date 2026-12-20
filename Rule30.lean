@@ -5723,3 +5723,15 @@ import Rule30.BobbinRelayRailTwinStageLatchPositive
 import Rule30.BobbinRelayRailTwinStageLatchRun
 
 import Rule30.BobbinRelayRailTwinStageLatchStockRun
+
+import Rule30.BobbinRelayRailTwinStageLatchStockBoot
+import Rule30.TrackSpoolSpindleWatch
+import Rule30.TrackSpoolSpindleWatchIdle
+import Rule30.TrackSpoolSpindleWatchRun
+import Rule30.LampStopQuintCode
+
+import Rule30.BobbinRelayRailTwinStageLatchStockRead
+import Rule30.LampStopQuint
+import Rule30.LampStopQuintBridge
+import Rule30.LampStopQuintCards
+import Rule30.LampStopQuintRun

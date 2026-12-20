@@ -95,3 +95,30 @@ These counts are native search results. The Lean proof covers the
 mathematical reduction. The search takes about 1.2 GB at mass 23 and
 examines no controller of greater normalized mass. It leaves different
 schedules, registers and the general meeting criterion open.
+
+## Partial-sweep exchanges
+
+The [exchange program](Rotate.md) has two controllers, middle and
+last. The four exchange codes in [the replay](bobbin_logic_return_rotate.py)
+share the first 32 positions of each pair of incoming and outgoing
+histories. Concatenating a later payload cannot change an earlier cursor.
+Thus an inexpensive common rejection test uses these prefixes only.
+
+The `pair` mode accepts arbitrary two-arm histories with a common root
+shift. It tested each controller independently at normalized mass 0–23,
+indexing nine positions per lane after the root.
+
+| Controller | First cursor change in the two lanes | Partial matches | All 32 positions |
+| --- | --- | ---: | ---: |
+| Middle | 4→0 and 0→1 | 5,587 | 0 |
+| Last | 0→2 and 1→3 | 2,965 | 0 |
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_meet middle | /tmp/tail_meet pair 23 9
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_meet last | /tmp/tail_meet pair 23 9
+```
+
+This bounds those particular prescribed paths even when the output
+controller can be completely different. The conclusion concerns a
+controller that must support both arms. A route requiring only one arm
+at a specific label can evade it.

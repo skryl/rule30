@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from research import REPO_ROOT
-from research.bobbin.logic_return.bobbin_logic_return_tail_meet import phases
+from research.bobbin.logic_return.bobbin_logic_return_tail_meet import phases, rotate
 from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import drive
 
 
@@ -64,6 +64,17 @@ class Meet(unittest.TestCase):
         pairs = [(x, act(x, ())) for x in ('100', '201', '302')]
         self.assertEqual(self.search(pairs, 'strip', 0, 2),
                          ['hit 0 -', 'mass 0 matches 1 hits 1'])
+
+    def test_pair(self):
+        for phase in ('middle', 'last'):
+            pairs = rotate(phase)
+            self.assertEqual(len(pairs), 2)
+            self.assertEqual({len(w) for p in pairs for w in p}, {32})
+            self.assertEqual(self.search(pairs, 'pair', 12, 5)[-1].split()[-2:],
+                             ['hits', '0'])
+        seed = (3, 0, 4, 1)
+        pairs = [(w, act(w, seed)) for w in ('00011', '22040')]
+        self.assertIn('hit 4 3041', self.search(pairs, 'pair', 4, 3))
 
     def test_bad_input(self):
         with self.assertRaises(subprocess.CalledProcessError):

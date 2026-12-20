@@ -1,4 +1,4 @@
-// Necessary fixed-clock test for Valuation.Fits, including empty controllers.
+// Necessary fixed-clock test for simultaneous paths, including empty controllers.
 // Each normalized letter acts as a permutation on a tuple of cursor histories.
 // The MITM stage joins short histories. Every match is replayed on the full ones.
 #include "tail_lane.hpp"
@@ -53,6 +53,7 @@ struct Query { int a, b, c; };
 struct Solver {
     int limit, split, bits;
     bool strip;
+    std::array<int, 3> shift{};
     Table table;
     std::vector<Index> buckets;
     std::vector<Record> records;
@@ -80,7 +81,7 @@ struct Solver {
         for (int i : {0, 2, 1}) {
             if (!strip && i == 1) continue;
             string u = word, v;
-            for (char &c : u) c = char('0' + (c - '0' + i + 1) % 5);
+            for (char &c : u) c = char('0' + (c - '0' + shift[i]) % 5);
             for (std::size_t j = 1; j < from[i].size(); ++j) {
                 int p = from[i][j] - '0';
                 int q = int((p + std::count(u.begin(), u.end(), '3')) % 5);
@@ -113,7 +114,8 @@ struct Solver {
         if (length == (back ? limit - split : split)) return;
         const auto &u = table.entries[p.a], &v = table.entries[p.b], &s = table.entries[p.c];
         for (int d = 0; d < 5; ++d) {
-            int a = (d + 1) % 5, b = (d + 3) % 5, c = (d + 2) % 5;
+            int a = (d + shift[0]) % 5, b = (d + shift[2]) % 5;
+            int c = (d + shift[1]) % 5;
             if constexpr (back)
                 visit<true>({u.prev[a], v.prev[b], strip ? s.prev[c] : 0},
                             length + 1, code * 5 + d);
@@ -124,13 +126,21 @@ struct Solver {
         }
     }
 
-    void run() {
+    void run(bool pair) {
+        int delta = -1;
         for (int i = 0; i < 3; ++i) {
+            if (pair && i == 1) continue;  // reuse the two-lane scale layout
             if (!(std::cin >> from[i] >> to[i]) || from[i].size() != to[i].size() ||
                 from[i].size() <= std::size_t(table.width) ||
-                (from[i] + to[i]).find_first_not_of("01234") != string::npos ||
-                from[i][0] != '1' + i || to[i][0] != '2' + i)
-                throw std::invalid_argument("expected three normalized phase pairs");
+                (from[i] + to[i]).find_first_not_of("01234") != string::npos)
+                throw std::invalid_argument("invalid cursor histories");
+            if (!pair && (from[i][0] != '1' + i || to[i][0] != '2' + i))
+                throw std::invalid_argument("expected valuation phase pairs");
+            shift[i] = from[i][0] - '0';
+            int step = (to[i][0] + 5 - from[i][0]) % 5;
+            if (delta >= 0 && delta != step)
+                throw std::invalid_argument("inconsistent first cursor shifts");
+            delta = step;
         }
         visit<false>(read(from), 0, 1);
         visit<true>(read(to), 0, 0);
@@ -140,13 +150,13 @@ struct Solver {
 }  // namespace
 
 int main(int argc, char **argv) try {
-    if (argc != 4) throw std::invalid_argument("usage: tail_meet strip|scale mass width");
+    if (argc != 4) throw std::invalid_argument("usage: tail_meet strip|scale|pair mass width");
     string mode = argv[1];
-    if (mode != "scale" && mode != "strip") throw std::invalid_argument("unknown mode");
+    if (mode != "scale" && mode != "strip" && mode != "pair") throw std::invalid_argument("unknown mode");
     int n = std::stoi(argv[2]), w = std::stoi(argv[3]);
     if (n < 0 || n > 23 || w < 1 || w > 9)
         throw std::invalid_argument("expected mass 0..23 and width 1..9");
-    Solver(mode == "strip", n, w).run();
+    Solver(mode == "strip", n, w).run(mode == "pair");
 } catch (const std::exception &e) {
     std::cerr << e.what() << '\n';
     return 1;
