@@ -33,7 +33,13 @@ from a supplied command now drives a **two-slot queue** on the same
 board. It can sustain a loop forever or let the queue empty. The
 [Lean equivalence](Rule30/TrackSpoolSpindleWatchFourRailFifoCompactTapFixed.lean)
 with source halting still ranges over separately supplied boards.
-Following the moving queue is different from seeing a stationary alarm.
+A [four-tick alarm](research/track/spool/spindle_axle.md) now reports
+the selected letter at **site 0**. Watch for `0100` from tick zero.
+A generated register bit can also drive [a finite bank of Boolean
+instructions](Rule30/TrackSpoolSpindleAxleBankClock.lean) with
+independent operand cells. [Recurring visits](Rule30/TrackSpoolSpindleAxleBankRepeat.lean)
+replay the supplied records. The next unbounded queue still has to
+be supplied from outside.
 
 The **five-rule Bobbin program** can [compare arbitrary binary
 strings](research/bobbin/logic_return/Compare.md) and launch another
@@ -46,6 +52,15 @@ either exhaustion or survival. These results concern the abstract
 queue. Its universality and a general physical halt signal remain open.
 
 ### What can already run on one board?
+
+* [Two Boolean instructions](research/general/lamp_stop/QUINT_WAKE_MEET.md)
+  run in sequence from two literal bits. The second uses the first
+  result. At site 0 the word **10010001001** appears exactly when
+  the final result is one. The same detector reports overflow for
+  [binary addition](Rule30/LampStopQuintWakeRippleOutput.lean) at
+  any chosen finite width. A [three-input adder](Rule30/LampStopQuintWakeRippleTotal.lean)
+  can also feed its generated sum into the next addition as an
+  initial carry. These operations have planned endpoints.
 
 * [Three ticks at site 0](research/general/grid_revisit/CLOCK_BEAT_GATE.md)
   now give a physical threshold alarm. Watch for **101** from tick

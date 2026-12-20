@@ -46,8 +46,31 @@ const columnProof=(file,name,line)=>[file,name,"784d505e2efb2581f69433513f6baa0b
 
 const beatProof=(file,name,line)=>[file,name,"ee63e39138f352c1f9e8b00472f47ad78ed08fde",line];
 
+const meetProof=(file,name,line)=>[file,name,"5cd98786c5c6c9df96089b0abe478dda994712a6",line];
+
 export const currentProofs={
   tags:[
+    ["One supplied command can ring a stationary alarm",[
+      ["Four ticks at one site","Watch site 0 for 0100. It appears precisely when one supplied eight-rule command produces the selected letter. The listener needs no scheduled read.",meetProof("TrackSpoolSpindleAxleStationFixed","trace",21)],
+      ["A negative result stays quiet","An idle reference stream and a prepared western patch exclude the four-tick word for the entire negative run.",meetProof("TrackSpoolSpindleAxleStationCap","detector",82)],
+      ["Change the generated bit and test again","A single-cell intervention changes the outcome in either direction. All later ticks still obey Rule 30.",meetProof("TrackSpoolSpindleAxleStationImpact","impact",68)],
+      ["A report alongside recurring memory","The same board supports the stationary detector and any chosen finite number of neighboring physical carries at recurring visits.",meetProof("TrackSpoolSpindleAxleStationMemory","simultaneous",61)],
+      ["Why the full test still needs a reader","Halting is equivalent to some command board ringing. The proof still quantifies over a family of boards. It does not generate each successive board on one orbit.",meetProof("TrackSpoolSpindleAxleStationFixed","external",76)],
+    ]],
+    ["An independent sequence of Boolean commands",[
+      ["A single register and a separate input","Each record chooses a Boolean function of one arriving bit and one operand. All 16 truth tables are available.",meetProof("TrackSpoolSpindleAxleBank","all",86)],
+      ["Place the bank outside the launch","The command and operand cells are installed literally. Their values need no prediction of the incoming state.",meetProof("TrackSpoolSpindleAxleBankSplice","literal",47)],
+      ["One common clock for all 16 choices","With the separator included, every record takes 1,956 ticks in the moving frame. It passes the resulting register to its successor.",meetProof("TrackSpoolSpindleAxleBankStep","State.step",33)],
+      ["The same records can come back","The physical tape revisits each chosen record with the corresponding prefix result. Repeating a supplied tape still leaves the growing tag queue to implement.",meetProof("TrackSpoolSpindleAxleBankRepeat","Boot.loop",68)],
+      ["A changed cell controls the suffix","Overwrite one register site after two ticks. The remaining instructions deliver the answer for the replacement bit.",meetProof("TrackSpoolSpindleAxleBankStep","State.changed",70)],
+      ["Report a whole finite program","The stationary detector now tests the result after a finite bank of independently supplied instructions.",meetProof("TrackSpoolSpindleAxleBankClock","Boot.station",77)],
+    ]],
+    ["Branching in the abstract five-rule system",[
+      ["Select either of two full continuations","A stored bit chooses a new phase and word in nine sweeps. The leading population of ones survives the choice.",meetProof("BobbinLogicTailMirrorCarrySelectJump","jump",68)],
+      ["Two lengths survive at a sweep boundary","With a second population of twos at the far end, the selected continuation can add separate amounts to both lengths.",meetProof("BobbinLogicTailMirrorCarrySelectPair","updateBoth",71)],
+      ["Where those two counts collapse","Start the same computation at another point in the sweep. The ones become twos, so eventual exhaustion for this layout depends only on the sum of the counts.",meetProof("BobbinLogicTailMirrorCarrySelectCut","merged",34)],
+      ["The price of a selector","The size of the supplied controller can be bounded independently of both stored counts. Renewing the controller autonomously is still open.",meetProof("BobbinLogicTailMirrorCarrySelectSize","storage",69)],
+    ]],
     ["A real queue that holds two letters",[
       ["Seven states for two slots","Empty, the two one-letter words and the four two-letter words fit in one packet. A compiler realizes every function from these seven states to themselves.",beatProof("TrackSpoolSpindleWatchFourRailFifoCompiler","Fifo.correct",101)],
       ["Cyclic tag rewrites with bounded storage","A single unedited row implements each rewrite of a cyclic tag trajectory as long as the queue stays within two slots. The observer follows a moving packet.",beatProof("TrackSpoolSpindleWatchFourRailFifoTag","Fifo.physical",96)],
@@ -300,6 +323,35 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Two gates and a one-column answer",[
+      ["XOR followed by AND","Two literal inputs run through two chosen gates. The second sees the first input and the generated result. The first 101 marks arrival, and the cell at +64 gives the answer.",meetProof("LampStopQuintWakeMeetProgram","program",44)],
+      ["One eleven-bit word means yes","Watch site 0 for 10010001001. The word occurs exactly when the second answer is one. All 256 opcode pairs have a common detector.",meetProof("LampStopQuintWakeMeetDecision","signal",44)],
+      ["Only two cells encode the input","Hold the two opcodes and spacing fixed. Changing either input changes only its own cell on the initial row.",meetProof("LampStopQuintWakeMeetDecision","support",48)],
+      ["No early or late false alarm","For a positive answer the first word starts at the specified clock offset. For zero the word never appears.",meetProof("LampStopQuintWakeMeetFirst","firstReport",67)],
+      ["Use every Boolean function on a moving register","A prepared mask meets the incoming patch. A finite check covers every opcode and every register value.",meetProof("LampStopQuintWakeMeetCheck","table",62)],
+      ["Flip just the second logical bit","A controlled NOT preserves the first bit and replaces the second with their XOR. The pair keeps moving.",meetProof("LampStopQuintWakeMeetRun","toggle",49)],
+    ]],
+    ["Addition with a stationary overflow test",[
+      ["One listener for every operand at a given width","A continuous scan of site 0 detects overflow at any chosen binary width. The receiver never reads the sum cells.",meetProof("LampStopQuintWakeRippleOutput","report",28)],
+      ["The western half is identical","Changing the operands or incoming carry leaves every initial site at or west of zero unchanged. The launch position takes account of how many digit pairs agree.",meetProof("LampStopQuintWakeRippleOutput","fixed",31)],
+      ["Know the first possible alarm time","The first positive report depends on the operand width alone. This is a finite calculation with a planned endpoint.",meetProof("LampStopQuintWakeRippleAlarm","whenFirst",58)],
+      ["Read the sum on the alarm board","Each individual sum digit also appears as a raw physical cell on this very orbit. Reading them all requires a schedule.",meetProof("LampStopQuintWakeRippleOutput","digit",59)],
+      ["A live carry enters each new stage","One finite preparation suffices for any chosen number of digit pairs. Their masks do not depend on the incoming carry.",meetProof("LampStopQuintWakeRipple","finish",62)],
+      ["Recover the full numerical sum","The observed digits, including the final carry, represent the two operands plus their incoming carry exactly.",meetProof("LampStopQuintWakeRippleMath","addition",70)],
+    ]],
+    ["Feeding a sum into a later operation",[
+      ["Three literal pins launch an adder","The initial row has three independent input cells. No other cell needs their values.",meetProof("LampStopQuintWakeRippleTotal","literals",33)],
+      ["Two outputs from one moving patch","At tick 6,840 one site holds the low bit of the sum of the three pins. A second site holds the carry.",meetProof("LampStopQuintWakeRippleTotal","raw",53)],
+      ["A generated sum becomes an input carry","The low bit arrives in the input format understood by a second adder. No reloading takes place.",meetProof("LampStopQuintWakeRippleTotal","copied",71)],
+      ["Continue through any finite word","The new carry can pass through arbitrarily many supplied digit pairs. Every emitted digit is a Rule 30 cell.",meetProof("LampStopQuintWakeRippleTotal","read",80)],
+      ["Signal the downstream overflow","A stationary alarm detects the final carry of the second computation. Both operations run on one initial row.",meetProof("LampStopQuintWakeRippleTotal","alarm",95)],
+    ]],
+    ["Arithmetic controlled by a count",[
+      ["Load a new number conditionally","A generated zero test chooses between two replacement values on the same run. The old tested count is consumed.",meetProof("GridRevisitClockRailParityCrossDispatchWrite","reload",25)],
+      ["Test the cause of the reload","Edit one generated zero-test cell. The downstream replacement changes without editing the stored commands.",meetProof("GridRevisitClockRailParityCrossDispatchWrite","causal",62)],
+      ["A moving report on first underflow","A different counter uses a sequence of raw cells to signal the first failed decrement. Locating those cells takes a schedule.",meetProof("BobbinRelayRailTwentyThreeParallelFieldMeterAlarm","first",83)],
+      ["Read the parity of a stored pulse count","A receiver stays low at every earlier scheduled probe and exposes the chosen parity when all pulses have passed. These are moving probes.",meetProof("GridRevisitPulse23Release","parity",82)],
+    ]],
     ["A three-tick signal at site 0",[
       ["101 is an all-time threshold test","Pick any nonnegative threshold. From the start of a legal finite arithmetic program, 101 appears at site 0 exactly when the final number is at most the threshold. Zero gives a zero test.",beatProof("GridRevisitClockRailBeatThreshold","Gate.threshold",60)],
       ["Quiet after the cutoff","A closing patch is prepared using only the cutoff and the idle clock. On a rejected run it leaves site 0 permanently high. The entire join is free of 101.",beatProof("GridRevisitClockRailBeatGate","Quiet.never",87)],

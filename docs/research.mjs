@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"One generated letter from the eight-rule source now controls a recurring two-slot queue. The full growing queue still needs an external transfer between commands. For the five-rule source, a stored count can choose a continuation after a finite command sequence.",
+    summary:"One supplied eight-rule command can now trigger a four-tick stationary alarm. A generated bit can drive a bank of Boolean instructions. An external reader still supplies successive commands of the growing queue.",
     needs:[
       ["Feed the output back", "Route the expanded letters in order and repeat the cycle without an external reader or a preset stopping point."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
@@ -200,7 +200,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"Three ticks at a fixed cell test the result of a finite arithmetic program against any preset threshold. A separate circuit passes carries between arbitrarily many binary digits. The open problem is to let an unbounded computation choose when to signal.",
+    summary:"A moving sum can feed a second addition on the same orbit. One fixed column reports overflow for words of any chosen width. The receiver still assumes a planned endpoint.",
     needs:[
       ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
