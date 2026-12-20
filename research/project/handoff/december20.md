@@ -7,6 +7,31 @@ reusing the display without installing a new board. Do not assume
 the smaller eight-rule tables are universal. Their halting problems
 are decidable on Weave starts.
 
+## Current priorities
+
+1. [Remove the step limit on five-rule Bobbin](../../../Rule30/BobbinLogicReturnCallsDriver.lean).
+   The [compiler](../../../Rule30/BobbinLogicReturnCallsTag.lean) simulates
+   any finite number of cyclic-tag steps in one installation, twelve
+   sweeps per step. Each binary input with a given length uses the same
+   control words. [Interior gaps need different timing words](../../../Rule30/BobbinLogicReturnCallsDeadline.lean).
+   Seek renewal when appending, or a different layout with a reusable head.
+   The full physical transfer remains a separate problem.
+2. [Keep a count while branching on it](../../bobbin/relay/GROWTH.md).
+   The controller supports all 36 choices of bit and signed update.
+   The [reset](../../../Rule30/BobbinRelayRailFifteenBranchPickFlipReset.lean)
+   can use the generated zero flag only by losing the count.
+   Check that a proposed extension reuses the updated count and
+   changes the next operation. A moving readout is still an external test.
+3. [Reuse both division results](../../track/spool/quotient_field.md)
+   in the eight-rule construction. The decision currently drives
+   [two-bit operations on fresh cells](../../../Rule30/TrackSpoolQuotientFieldWindowReuse.lean).
+   Tie these writes back to the next command.
+4. [Meter](../../../Rule30/LampStopOctaveMeterSelect.lean) couples the
+   first request and its independently stored bit to a signed count
+   comparison. The fixed alarm is exact even for negative final values.
+   A comparison after a finite list still needs a way to continue
+   with a new instruction selected by that comparison.
+
 ## Reusing a counter and driving a detector
 
 The [three-instruction theorem](../../../Rule30/LampStopOctaveBinaryAlarm.lean#L70)
@@ -26,9 +51,8 @@ The [15-trit register](../../bobbin/relay/FIFTEEN.md) escapes the
 [seven-trit transport law](../../bobbin/relay/RIGID.md). Increment,
 hold and guarded decrement share one fixed width and depth. At every
 legal prefix the raw cells give a nonzero test alongside both order
-bits. The next challenge is to let the generated state select a change
-that preserves arbitrarily large counts. Resetting to a Boolean loses
-the old magnitude.
+bits. The stored bit now selects a change even for arbitrarily large counts.
+Resetting from the count to a Boolean loses the old magnitude.
 
 ## Two instructions on one board
 

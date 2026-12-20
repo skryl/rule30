@@ -16,8 +16,17 @@ const twin=(file,name,line)=>[file,name,"a1a588b6d71f6046bf6013215d2a8c5ef38c81c
 
 const verified=(file,name,line)=>[file,name,"c1028513095eb77fe2c0fa3ebf14a32e19b2f78a",line];
 
+const register=(file,name,line)=>[file,name,"d0e90d4883522d3e740a8acd08b24ae5ffb4b995",line];
+
 export const currentProofs={
   tags:[
+    ["Twelve sweeps per cyclic-tag instruction",[
+      ["Selecting a bit without consuming it","In the five-rule Bobbin source, a prepared query reads any one bit in an array of any length. Twelve sweeps later all data bits are still there. The selected bit chooses which control words appear in the gaps.",register("BobbinLogicReturnCallsMemory","Memory.read",55)],
+      ["Pop the head and append a word","The source removes the first bit and keeps the rest of the queue in order. A high head appends the chosen program word. A low head appends nothing. The output includes the next controls.",register("BobbinLogicReturnCallsShift","Shift.tick",81)],
+      ["How far the compiler runs","Choose any cyclic-tag program, input length and finite step limit. The compiler prepares both branches without inspecting the input bits. The resulting Bobbin tape drains exactly when the simulated queue empties by that limit.",register("BobbinLogicReturnCallsTag","Shift.bounded",78)],
+      ["The missing step for indefinite execution","A rule for renewing the controls after either head value would remove the step limit. The reduction is conditional on this renewal. It concerns the five-rule source. Its physical Rule 30 simulation is a separate task.",register("BobbinLogicReturnCallsDriver","Driver.exhaustion",66)],
+      ["Why a small set of timers fails","In this layout, gaps at different interior positions must wait different numbers of sweeps before advancing the phase. A fixed finite menu of control words cannot meet this condition on arbitrarily long queues.",register("BobbinLogicReturnCallsDeadline","Driver.distinct",77)],
+    ]],
     ["Two counter instructions on one eight-rule run",[
       ["What one starting row can do","Choose any two successive live instructions. The Twin board displays the original binary queue and its complete contents after each instruction. A fixed detector on the same orbit tests whether the second instruction reaches a stop label.",twin("TrackSpoolDuoPathJoint","Joint.two",64)],
       ["How to read the full tapes","Two physical strips cover the two choices at the first branch. The reader samples the branch bits and joins the enabled groups of cells. It uses precomputed masks for the two instructions. The cells supply the zero tests.",twin("TrackSpoolDuoPathResult","Path.installed",55)],
@@ -84,6 +93,19 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A stored bit controls an unbounded count",[
+      ["An extra pulse every record","Two initial rows differ at one site. Identical 1,547-cell records give counts of 8k and 9k after k records. The bit survives. These are spatial records of an encoded count.",register("BobbinRelayRailFifteenGrowthDiverge","Shift.forever",47)],
+      ["Where to see the difference","A single raw cell distinguishes those two rates after every positive number of records. Both inputs use the same observation schedule. The dates grow exponentially and the cell moves.",register("BobbinRelayRailFifteenGrowthDiverge","Shift.sampled",75)],
+      ["Thirty-six controller tables","For each bit value, choose the next bit and a count change of −1, 0 or +1. Five operations encode one such table. All tables use 4,585 rays and 465 inverse scans. Decrement requires a positive count.",register("BobbinRelayRailFifteenBranchPickFlipTable","Machine.update",89)],
+      ["Carrying one result into the next table","Every legal prefix runs on one installed stream. The resulting bit and count go directly into the next table. The stream is supplied at initialization.",register("BobbinRelayRailFifteenBranchPickFlipStream","Machine.runAll",67)],
+      ["A zero test that controls a fresh count","A 104-cell operation writes the result of the current zero test into the next control bit. It clears the old count. Retaining the full count while branching on zero remains open.",register("BobbinRelayRailFifteenBranchPickFlipReset","Reset.restart",55)],
+    ]],
+    ["Forward growth and a separate stationary detector",[
+      ["Two pulses in 28 ordinary ticks","A 42-cell block adds two pulses and complements a stored bit. The unused material returns to exactly the same form on every step. A single repeating 630-cell exterior suffices forever. Reading the marker still uses inverse scans.",register("BobbinRelayRailFifteenGrowthPeriod","Repeat.forever",57)],
+      ["An earlier cell selects the increment","At a preset exit, the bit controls whether an extra pulse is added. A one-cell diagnostic change to the generated zero flag redirects the later threshold comparison on the same schedule.",register("BobbinRelayRailFifteenGrowthRead","Repeat.redirect",68)],
+      ["A fixed detector for a signed count","On a separate board the first request selects a starting count. A finite command list adds or subtracts units and can cross zero. A fixed 536-cell word appears exactly for a positive final result. Without a request the detector stays silent forever.",register("LampStopOctaveMeterSelect","Meter.alarm",81)],
+      ["One literal changes the alarm","A stored bit chooses the low bit of the starting count. If a zero there gives a final count of zero, changing just that site to one makes the detector fire.",register("LampStopOctaveMeterSelect","Meter.sensitive",108)],
+    ]],
     ["Three instructions with a stationary alarm",[
       ["Where the third instruction lands","Octave reads the two starting counts as binary strings, once each. It handles any three consecutive instructions, including branches that change which counter is used. A fixed detector fires once if the program has stopped by then and stays silent otherwise.",verified("LampStopOctaveBinaryAlarm","Three.result",70)],
       ["What the controller remembers","The first input becomes one of four cases, 0, 1, 2 or at least 3. That suffices for three instructions. The final register identifies the destination label. It cannot supply both full updated counts for another three steps.",verified("LampStopOctaveBinary","Three.readout",97)],
@@ -112,6 +134,12 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Physical operands and their successors",[
+      ["A fixed site reports the first lookup","The earliest matching 17-cell word at site −198 reports the stored bit at the first request. Request k gives the first hit at tick 4,059 + 2,388k. Later matches have no assigned meaning.",register("GridRevisitPhaseDelayLatchStation","Signal.first",152)],
+      ["No request means no hit","When the entire request stream is low neither answer word occurs at the detector at any tick, for any stored data.",register("GridRevisitPhaseDelayLatchStation","Signal.alarm",140)],
+      ["A NAND output becomes the next operand","After launch, a moving cell and a fresh literal control a NAND gate every 1,854 ticks. The output cell is the next register input. The stream of literals is read-only.",register("HiddenFollowNandLine","Nand.trace",162)],
+      ["Two operations on neighboring cells","A decision generated by two division attempts controls two different intervals on a repeating signal. One interval decrements a pair modulo four on low. Another flips the high bit when both the decision and the low bit are high.",register("TrackSpoolQuotientFieldWindowReuse","Window.pair_program",104)],
+    ]],
     ["Control that persists through later visits",[
       ["Any transition table on eight states","A fixed table can run forever on periodic material. One of eight cells is high per round. Erasing that high makes subsequent rounds follow the transition from the next numbered state. The eight output positions travel west.",verified("LampStopOctaveFeedback","Stock.feedback",57)],
       ["A generated bit changes every return","A counter repeatedly adds a fixed amount, subtracts it and feeds the zero test through a NOR gate. The result alternates. Inverting one cell at tick one reverses every later report. Each installed loop has a bounded peak count.",verified("BobbinRelayRailRecountInfinite","Cycle.flipsAll",71)],

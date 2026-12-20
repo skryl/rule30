@@ -28,7 +28,27 @@ opposite answers. To repeat the operation, an external process still
 reads the display, selects letters and loads a new board. **The missing
 step is to make those transfers happen on one unedited Rule 30 orbit.**
 
-Three recent results narrow that gap in different ways.
+Three new results clarify what can already run without an external
+transfer and where the limits are.
+
+* The [five-rule Bobbin compiler](Rule30/BobbinLogicReturnCallsTag.lean#L78)
+  handles **any cyclic-tag program up to a chosen step limit**.
+  Each instruction takes twelve source sweeps. The compiler uses the
+  input length and limit without reading the input bits. Removing the
+  limit requires [renewing the control words](Rule30/BobbinLogicReturnCallsDriver.lean).
+  This is a source-machine result. Its full Rule 30 implementation is open.
+* A [Rule 30 counter with a stored bit](research/bobbin/relay/GROWTH.md)
+  supports [36 update tables](Rule30/BobbinRelayRailFifteenBranchPickFlipTable.lean).
+  One bit controls the next bit and a signed unit change. A separate
+  [zero test](Rule30/BobbinRelayRailFifteenBranchPickFlipReset.lean)
+  can control a fresh count, but clears the previous one. Reporting
+  the value uses scheduled observations.
+* [Meter](Rule30/LampStopOctaveMeterSelect.lean#L81) has a fixed
+  536-cell detector. A request selects a starting count and a finite
+  command list changes it. The detector fires exactly for a positive
+  final value. Without a request it stays silent forever.
+
+Other boards isolate specific parts of the two-counter simulation.
 
 * [Octave](research/general/lamp_stop/OCTAVE.md) reads the starting
   counters in binary and reports whether **any three consecutive
