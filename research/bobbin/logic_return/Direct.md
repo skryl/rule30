@@ -164,3 +164,7 @@ bounded searches. Lean verifies the reduction, while the native
 enumeration is checked separately against small reference cases.
 Larger controllers, different divider histories and other passive
 storage units remain possible.
+
+The [shared clock proof](Pulse.md) also rules out deleting either
+controller for these units and cursor, independently of the chosen
+number of sweeps. A return using both controls remains open.

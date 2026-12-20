@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Searching for recurrent calls with three changing words](Prism.md)
+
 [Inferring the passive histories and storage unit together](Infer.md)
 
 [One-sweep equivalence and a single seed for unframed controllers](Fold.md)

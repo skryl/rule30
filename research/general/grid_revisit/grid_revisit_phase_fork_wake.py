@@ -44,3 +44,62 @@ def background():
 def install(requests, data):
     source = fork.install(requests, data)
     return Row(source.data, 0, background(), source.right)
+
+
+@dataclass(frozen=True)
+class Pass:
+    tick: int
+    site: int
+    common: int
+    data: int
+    restored: str
+
+
+def replay(requests, data, *, count=5, flip=None, backend="auto"):
+    """Sample the identical fronts, the next cells and the outgoing states.
+
+    The windows for each return are fixed before any data are chosen.
+    The receiver has two possible pulse times. Both are sampled, and
+    the recovery state is identified from its observed pulse word.
+    """
+    if count < 1 or "1" not in requests:
+        raise ValueError("positive count and at least one request required")
+    if flip is not None and not 0 <= flip < count:
+        raise ValueError("choose one of the sampled taps")
+    row = install(requests, data)
+    t = 14264+9180*requests.index("1")
+    windows = []
+    for n in range(count):
+        j = -3261-WIDTH*n
+        windows.extend(((t, t+j, 34), (t+1407, t+j-443, 20), (t+1419, t+j-431, 49)))
+        t += PERIOD
+    change = None
+    if flip is not None:
+        t, i, _ = windows[3*flip]
+        change = (t, i+33)
+    engine, cells = sample(row, windows, backend, flip=change)
+    visits = []
+    for n in range(count):
+        t, i, _ = windows[3*n]
+        raw, low, high = cells[3*n:3*n+3]
+        if int(low[::-1], 2) == CODE["low"][1]:
+            restored = "low"
+        elif int(high[::-1], 2) == CODE["high"][1]:
+            restored = "high"
+        else:
+            raise AssertionError("missing return pulse")
+        visits.append(Pass(t, i+33, int(raw[:33][::-1], 2), int(raw[33]), restored))
+    return engine, tuple(visits)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("requests")
+    parser.add_argument("data")
+    parser.add_argument("--count", type=int, default=5)
+    parser.add_argument("--flip", type=int, help="diagnostic flip after the selected sample")
+    args = parser.parse_args()
+    engine, visits = replay(args.requests, args.data, count=args.count, flip=args.flip)
+    print(engine)
+    for visit in visits:
+        print(visit)

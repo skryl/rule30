@@ -1,10 +1,14 @@
 """Generate open-boundary certificates for a conditional 68-tick write."""
 
 from argparse import ArgumentParser
+from functools import cache
 
 from research import REPO_ROOT
 from research.general.lamp_stop.octave_half import cycle, flight, packed, receiver
-from research.hidden_tile.follow.hidden_tile_follow_phase import CODE, effective, pair, tick
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row, binary
+from research.hidden_tile.follow.hidden_tile_follow_phase import effective
+from research.track.spool import quotient_pace as pace
 
 # Westmost bit first in the packed integer. This is the active-time plate.
 PLATE = 0xA23629B56EF2FB114799FFDD0C9682F8A56D79ED5DBEC00BEF084F48EDC2032B0DA65956F5C13BF3133E6C9AFC8E255EA330FD86B7A712888EFE0D098188FC9ADFA6E4309
@@ -25,6 +29,7 @@ def stages():
         yield proof
 
 
+@cache
 def clocks():
     drive = [receiver()[1][(146+r) % 68] for r in range(68)]
     layers, edge = cycle(PLATE, WIDTH, drive, 1088)
@@ -138,8 +143,81 @@ def certificates(write=False):
             raise AssertionError(f"certificate mismatch in {file}")
 
 
+def data(word):
+    if not binary(word):
+        raise ValueError("supply a nonempty queue word")
+    return [(1, word[0] == "0"), *((32*k, b) for k, b in pace.dense(word[1:]))]
+
+
+def board(word):
+    """Packed composite queue board with bit 0 at physical site -713."""
+    v = data(word)
+    offset = (-146-68*pace.age(v)) % 2176
+    w, _, outer = clocks()
+    return (pace.board(v) << 549) | (w[offset % 1088] << 1) | outer[offset]
+
+
+def initial(word):
+    width = 713+1194+pace.width(data(word))+2521
+    return Row(f"{board(word):0{width}b}"[::-1], -713)
+
+
+def end(word, clear=False):
+    t = pace.contact(data(word))
+    return t+403+68*int(word[0] == "1" and not clear)
+
+
+def decode(length, tick):
+    """Interpret the outgoing timestamp using the public tail length."""
+    a = pace.age(data("0"*(length+1)))
+    n = (tick-549)//68-a
+    return (f"{n//16:0{length}b}"[::-1] if length else "") + ("1" if n & 1 else "")
+
+
+def probes(word, clear=False):
+    v = data(word)
+    t = pace.contact(v)
+    r = end(word, clear)
+    return [(t, t-156, 1), (r-1, r-713, 1), (r, r-712, 8),
+            (r+1, r-712, 1), (r+2, r-711, 1)]
+
+
+def replay(word, backend="auto", *, clear=False):
+    """Verify the whole active interval after division within the uncut forward run."""
+    if not EXE.is_file():
+        raise RuntimeError("build orbit_fast for full replay")
+    if clear and not word.startswith("1"):
+        raise ValueError("the diagnostic clears an initial one")
+    windows = probes(word, clear)
+    t, r = windows[0][0], windows[2][0]
+    flip = windows[0][:2] if clear else None
+    edge = clocks()[1]
+    check = [(t+i, t+i-712, 2) for i in range(r-t+1)]
+    all_windows = sorted(set(windows + check))
+    engine, samples = sample(initial(word), all_windows, backend, flip=flip)
+    readings = dict(zip(all_windows, samples, strict=True))
+    for i, w in enumerate(check):
+        idle = effective(int(readings[w][::-1], 2)) == edge[i]
+        if idle != (i < r-t):
+            raise AssertionError(("first departure", i))
+    return engine, [readings[w] for w in windows]
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument("word", nargs="?", help="head followed by the mixed tail")
     parser.add_argument("--lean", action="store_true", help="write the two Lean certificates")
+    parser.add_argument("--run", action="store_true", help="run the ordinary initial board")
+    parser.add_argument("--clear", action="store_true", help="flip only the generated high head")
     args = parser.parse_args()
-    certificates(args.lean)
+    if args.lean or not args.word:
+        certificates(args.lean)
+    if args.word:
+        v = data(args.word)
+        r = end(args.word, args.clear)
+        print("first head", pace.contact(v), "departure", r, "queue", decode(len(v)-1, r))
+        if args.run:
+            engine, marks = replay(args.word, clear=args.clear)
+            print(engine, "diagnostic" if args.clear else "ordinary orbit")
+            for (t, x, _), value in zip(probes(args.word, args.clear), marks, strict=True):
+                print(t, x, value)
