@@ -14,7 +14,10 @@ complexity results test the mechanisms needed for such a proof.
 | Problem | Established | Remaining |
 | --- | --- | --- |
 | Predict one cell after t ticks given 2t+1 initial bits | Outside AC⁰[p] for every fixed prime p, by the projections below and the Razborov–Smolensky bound. Direct simulation is in P. | A stronger lower bound, ultimately P-hardness under logspace reductions. |
-| Compare a count to a threshold | [One fixed 17-cell detector](../clock_limit/README.md) on two possible blocks per bit signals exactly when the count is at most k. This includes the complement of strict majority. | Compose threshold gates at polynomial cost. A single threshold does not implement all of TC⁰. |
+| Evaluate a CNF or DNF | [Linear physical time and space](../../bobbin/relay/TWENTY_THREE_LOGIC.md). One unsigned pin per literal occurrence, unbounded fan-in at both layers, a single raw bit at site zero. | Scale to arbitrary fixed depth under simple input wiring. |
+| Compare a count to a threshold | [One literal cell per vote](../grid_revisit/MAJORITY.md). A fixed two-sample event signals at least k votes. This includes strict majority and an all-time rejection guarantee. | Compose threshold gates at polynomial cost. A single threshold does not implement all of TC⁰. |
+| Quantify symbolic starts | [SAT, counting and quantified prediction](#questions-about-many-starts) preserve answers under a linear-symbol compilation. | Each assignment starts its own orbit. The quantifiers are part of the question. |
+| Predict compressed five-rule Bobbin | [A PSPACE-complete source problem](../../bobbin/logic_return/Complexity.md) with a grammar for the starting queue and a unary sweep count. | The expanded queue may be exponentially long. Transferring a compressed source is a separate task. |
 | Execute a width-five branching program | [Quint](../lamp_stop/QUINT.md) realizes all permutations, nine actions each at 30 ticks per action. This covers NC¹ at the program level. | The compact installer can mix several inputs. Obtain polynomial cost with a weak input map and a raw answer. |
 | Query arbitrary finite functions | [A literal selector](../lookup/SELECTOR.md) accepts every arity with copies of address bits. The [binary encoder](../lookup/ADDRESS.md) needs each address bit once and emits the corresponding pulse count. | A full truth table has exponential size in the address width. A compact circuit simulation needs another strategy. |
 | Space-bounded iteration | Predicting a bit of a finite ring at a binary-encoded time is in PSPACE. Store the current ring, the next ring and a binary clock. | A compact configuration that repeatedly executes its own instructions. PSPACE-hardness is open here. |
@@ -83,6 +86,53 @@ The quadratic-time upper bound is immediate by evaluating t shrinking
 rows, storing just two at once. A unary time bound also permits this
 algorithm. With binary time the cone can be exponentially longer than
 the clock, so the input representation must be specified.
+
+## Questions about many starts
+
+A symbolic instance is a string of 2t+1 symbols. Each is zero, one,
+or a variable name. Assign equal bits to equal names, evolve the
+resulting row for t ticks and read its center. Fix a list of distinct
+declared variables, including any unused ones when counting. This
+defines a function of the assignments. Evaluating one assignment
+takes polynomial time by direct simulation.
+
+For a CNF or DNF with C clauses or terms and L literal occurrences,
+the compiled word has exactly 67 + 192L + 240C symbols. Each input
+occurrence contributes one variable site. The symbol at a negative
+literal is the **ordinary variable**, with the negation built into
+the surrounding constants. The compiler scans constant-size tiles,
+performs eight local steps on the all-zero template, then labels the
+input positions. It needs no satisfying assignment. The size bound
+counts symbols. Encoding a variable index uses logarithmically many
+bits in the number of declared names.
+
+[The window theorem](../../../Rule30/ComplexitySymbolic.lean)
+preserves the result on every assignment. [The game theorem](../../../Rule30/ComplexityGames.lean)
+therefore preserves satisfying assignments, their number, and any
+order of Boolean quantifiers. The following classifications use the
+standard complete problems for Boolean formulas in addition to the
+Lean proofs of the Rule 30 reductions.
+
+| Question on a symbolic word | Complexity | Reason |
+| --- | --- | --- |
+| Does some assignment give one? | NP-complete | Guess the bits and simulate. Reduce CNF satisfiability. |
+| Do all assignments give one? | coNP-complete | A rejecting assignment witnesses a no. Reduce DNF tautology. |
+| How many assignments give one? | #P-complete | One nondeterministic branch per assignment. The CNF reduction is parsimonious. |
+| Does a prefix of alternating existential and universal choices win? | PSPACE-complete | Keep the chosen prefix and evaluate the leaves by depth-first recursion. Reduce prenex quantified CNF with the same prefix. |
+
+For any fixed positive number of nonempty alternating blocks these
+games give the matching levels of the polynomial hierarchy. Start with
+existential moves for Σᵖ and universal moves for Πᵖ. Use a CNF matrix
+if the final block is existential and DNF otherwise. Internal circuit
+values can be introduced in a final existential block by requiring the
+gate equations and the desired output. For a universal last block use
+the dual statement that every incorrect gate valuation is excused.
+The matrix reductions therefore need no extra alternation.
+
+The game rules perform the quantification. The number of possible
+initial rows may be exponential in the number of variables. A single
+ordinary row has not been shown to evaluate an arbitrary quantified
+formula at polynomial cost.
 
 ## Why five states matter
 
