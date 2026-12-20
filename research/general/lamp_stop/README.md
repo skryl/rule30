@@ -1,5 +1,8 @@
 # A new write on every pass controls the eventual return
 
+[A five-phase counter](QUINT_DIGIT.md) couples an unbounded quotient
+to a ten-marker register. A stationary beat subtracts one every 12 ticks.
+
 [A five-state moving register](QUINT.md) implements every permutation
 of five states. A single generated cell can select the state that
 enters an arbitrary remaining program.

@@ -43,6 +43,12 @@ class VerticalAlarm(unittest.TestCase):
         self.assertEqual(v.read(0, 1, hit.start), 0)
 
     @unittest.skipUnless(v.counter.PIN.is_file() and v.EXE.is_file(), "needs native runners")
+    def test_parity(self):
+        for a in (0, 1):
+            scan = v.parity("~", a)
+            self.assertEqual(scan.start, (None, 224539)[a])
+
+    @unittest.skipUnless(v.counter.PIN.is_file() and v.EXE.is_file(), "needs native runners")
     def test_restarted_count(self):
         for a in (0, 1):
             scan = v.adaptive("1?!", a)

@@ -68,6 +68,13 @@ def adaptive(program, a, *, backend="auto", flip=None):
                  flip=None if flip is None else pins[flip])
 
 
+def parity(program, a, *, backend="auto"):
+    """Zero test on a legal parity-counter program."""
+    from research.general.grid_revisit import grid_revisit_clock_rail_parity
+    g, row = grid_revisit_clock_rail_parity.install(program, a, e=44)
+    return watch(row, g.r+232, backend=backend)
+
+
 def arithmetic(program, threshold=None, *, inhibit=False, backend="auto"):
     """Threshold or shorter zero-only installation on a legal +, -, . script."""
     if threshold is not None and threshold < 0:
@@ -99,6 +106,9 @@ if __name__ == "__main__":
     live.add_argument("program", help="legal instruction string over +-.?!10")
     live.add_argument("a", type=int, choices=(0, 1))
     live.add_argument("--flip", type=int, help="diagnostic edit to a zero-based test pin")
+    low = sub.add_parser("parity", help="zero test with a live parity digit")
+    low.add_argument("program", help="legal script over +-.~OEoe")
+    low.add_argument("a", type=int, choices=(0, 1))
     basic = sub.add_parser("arithmetic", help="zero or threshold test")
     basic.add_argument("program", help="legal instruction string over +-.")
     basic.add_argument("--threshold", type=int)
@@ -110,6 +120,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.action == "adaptive":
         print(adaptive(args.program, args.a, flip=args.flip))
+    elif args.action == "parity":
+        print(parity(args.program, args.a))
     elif args.action == "arithmetic":
         scan = arithmetic(args.program, args.threshold, inhibit=args.inhibit)
         print(scan)

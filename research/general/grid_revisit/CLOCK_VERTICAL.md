@@ -118,3 +118,13 @@ and accepts a high followed by a low at the same site.
   [first-hit intervals](../../../Rule30/GridRevisitClockRailEightWindow.lean)
   and [the two-sample decoder](../../../Rule30/GridRevisitClockRailPairRead.lean)
   separate the intrinsic event from the arithmetic done by an observer.
+
+## Counter with a live parity digit
+
+The [parity version](CLOCK_RAIL_PARITY.md) uses the same word
+`01101101` at site −6 with a 44-block terminal offset. For a legal
+program it [occurs iff the final value is zero](../../../Rule30/GridRevisitClockRailEightParity.lean).
+For example, `python3 -m research.general.grid_revisit.grid_revisit_clock_rail_vertical parity '~' 1`
+gives the first match at tick 224,539. Starting at zero instead gives
+permanent silence. The [three-tick meter](CLOCK_BEAT.md) answers a
+different question and always reports at completion.
