@@ -3613,3 +3613,11 @@ import Rule30.GridRevisitQuartRaw
 import Rule30.GridRevisitQuartCell
 import Rule30.GridRevisitQuartRepeat
 import Rule30.GridRevisitQuartExchange
+
+import Rule30.BobbinLogicReturnCredit
+import Rule30.BobbinLogicReturnCreditStep
+import Rule30.BobbinLogicReturnCreditResult
+import Rule30.BobbinRelayCounterCompact
+import Rule30.BobbinRelayCounterCompactStage
+import Rule30.BobbinRelayCounterCompactAlarm
+import Rule30.BobbinRelayCounterCompactSwitch

@@ -33,9 +33,16 @@ theorem showing.last (h : Flexible p r) (g : showing r s z) (a : Two.stopped p s
   change (turn (turns z 50)).ones=[]
   exact (show Same (turns z 50).ones [] from t.2).blank (turns z 50).write
 
-theorem Flexible.continues (h : Flexible p r) (g : showing r s z)
+structure Invariant (p : Q → Two.Instr Q) (rel : Two.Config Q → State → Prop) : Prop where
+  nonempty : ∀{s z},rel s z → z.ones≠[]
+  next : ∀{s z},rel s z → ¬Two.stopped p s → rel (Two.step p s) (turns z 50)
+  last : ∀{s z},rel s z → Two.stopped p s → (turns z 51).ones=[]
+
+variable {rel : Two.Config Q → State → Prop}
+
+theorem Invariant.continues (h : Invariant p rel) (g : rel s z)
     (a : ¬Halts (Two.step p) (Two.stopped p) s) (j : Nat) :
-    showing r (iterateSource (Two.step p) s j) (turns z (50*j)) := by
+    rel (iterateSource (Two.step p) s j) (turns z (50*j)) := by
   induction j generalizing s z with
   | zero => exact g
   | succ j ih =>
@@ -44,9 +51,9 @@ theorem Flexible.continues (h : Flexible p r) (g : showing r s z)
       rintro ⟨i,e⟩
       exact a ⟨i+1,e⟩
     rw [show 50*(j+1)=50+50*j by omega,turns.add,iterateSource]
-    exact ih (g.next h f) b
+    exact ih (h.next g f) b
 
-theorem Flexible.correct (h : Flexible p r) (g : showing r s z) :
+theorem Invariant.correct (h : Invariant p rel) (g : rel s z) :
     drains z ↔ Halts (Two.step p) (Two.stopped p) s := by
   constructor
   · rintro ⟨k,e⟩
@@ -58,15 +65,27 @@ theorem Flexible.correct (h : Flexible p r) (g : showing r s z) :
       | succ m ih => rw [Nat.add_succ,turns,turn,ih]; rfl
     have q := silent (49*k)
     rw [show k+49*k=50*k by omega] at q
-    exact (h.continues g f k).nonempty h q
+    exact h.nonempty (h.continues g f k) q
   rintro ⟨n,e⟩
   induction n generalizing s z with
-  | zero => exact ⟨51,g.last h e⟩
+  | zero => exact ⟨51,h.last g e⟩
   | succ n ih =>
     by_cases a : Two.stopped p s
-    · exact ⟨51,g.last h a⟩
+    · exact ⟨51,h.last g a⟩
     rw [Depth.drop _ 50]
-    exact ih (g.next h a) e
+    exact ih (h.next g a) e
+
+theorem invariant (h : Flexible p r) : Invariant p (showing r) :=
+  ⟨showing.nonempty h,showing.next h,showing.last h⟩
+
+theorem Flexible.continues (h : Flexible p r) (g : showing r s z)
+    (a : ¬Halts (Two.step p) (Two.stopped p) s) (j : Nat) :
+    showing r (iterateSource (Two.step p) s j) (turns z (50*j)) :=
+  (invariant h).continues g a j
+
+theorem Flexible.correct (h : Flexible p r) (g : showing r s z) :
+    drains z ↔ Halts (Two.step p) (Two.stopped p) s :=
+  (invariant h).correct g
 
 def begin (u : Banks) (x y : Nat) := Energy.literal 0 (body u (count x) (count y))
 

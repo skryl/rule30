@@ -127375,3 +127375,60 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Quart.Raw.Exchange.every
 #print axioms Rule30.Grid.Revisit.Quart.Raw.Exchange.round
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.Invariant.continues
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.Invariant.correct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.invariant
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.original
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.reversed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.reserve
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.amount_inj
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.merge
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.retained
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.pushed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.taken
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.reset
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.pulled
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.tested
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.xadd
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.yadd
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.step
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.productive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.Valid.invariant
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.Valid.correct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.Valid.cm2
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.selfPush
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.selfTake
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.selfZero
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.selfStay
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Credit.recharge
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.entries
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.four
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.constants
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.accepts
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.full
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.small
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.effect
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.step
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.done
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.apply_length
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.timing
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.elapsed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.bound
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.cubic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.safe
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.working
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.loaded
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.finite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.spare
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.criterion
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.exactTimes
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.agrees
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.sync
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.available
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.oneSite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.redirected
+}
