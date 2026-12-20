@@ -102,3 +102,72 @@ expected report tick and its neighbors. The Lean theorem covers every tick.
 * [Compiler](../../../Rule30/GridRevisitPhaseWheelCompiler.lean)
   and [program execution](../../../Rule30/GridRevisitPhaseWheelProgram.lean),
   especially `transform`, `through`, `all_maps` and `fixed`
+
+## Running forever with two adjacent readouts
+
+There is a second ending for a finite program. Instead of testing
+and terminating, the register can refresh both bits forever. A pair
+of ordinary true plates takes 1,776 ticks and moves the pulse 612
+sites west. It returns the exact incoming state, including its delay.
+
+Every finite program and every starting state in this version share
+one period-40,596 western stock and zeros to the east. The input has
+two state bits followed by variable-length opcodes. Write `0` for
+`+`, `10` for `r`, and `11` for `m`. After the last instruction the
+hold loop begins automatically. Each sixth of each 1,194-cell idle
+plate contains a synchronizing `010`. This gives a proof that changes
+to the initial stock for a program of length *n* stay inside the
+interval from −530,335*n* to 121. The bound is conservative.
+
+For a slot beginning at time *t* and location *j* the following are
+raw Rule 30 cells. The 35-tick pair works on the hold loop too.
+
+| Time | Sites | Values from west to east |
+|---|---|---|
+| *t* + 35 | *j* + 33, *j* + 34 | NOT high, NOT low |
+| *t* + 117 | *j* − 3, *j* − 2 | NOT low, high |
+
+The two neighboring values at tick 117 have a causal interpretation.
+Complement just the first cell in a diagnostic run. If its neighbor is
+low, the program receives its original state. If its neighbor is high,
+states 2 and 3 trade places before the operation executes. The rest
+of the programmed tape is restored exactly. This test can change the
+all-time detector on the alarm version. Ordinary execution never
+makes these diagnostic changes.
+
+```sh
+python -m research.general.grid_revisit.grid_revisit_phase_wheel_hold 3 +r+r --returns 6
+python -m research.general.grid_revisit.grid_revisit_phase_wheel_hold 3 +r+r --returns 6 --flip 0
+python -m unittest tests.python.general.test_grid_revisit_phase_wheel_hold
+```
+
+The finite-patch builder recovers only the part that differs from
+the shared idle field. For each inverse of *t* ticks, 2*t* matching
+cells beside the unchanged target allow left permutivity to extend
+the match forever toward the west.
+
+* [Holding loop](../../../Rule30/GridRevisitPhaseWheelHold.lean),
+  [synchronization](../../../Rule30/GridRevisitPhaseWheelSync.lean)
+  and [one fixed encoding](../../../Rule30/GridRevisitPhaseWheelFixed.lean)
+* [Adjacent observations](../../../Rule30/GridRevisitPhaseWheelRaw.lean),
+  [controlled change](../../../Rule30/GridRevisitPhaseWheelEditRead.lean),
+  [execution](../../../Rule30/GridRevisitPhaseWheelEditRun.lean)
+  and [detector](../../../Rule30/GridRevisitPhaseWheelEditAlarm.lean)
+
+## Repeating the operations themselves
+
+For any *ultimately periodic* instruction stream the
+[infinite supply](../../../Rule30/GridRevisitPhaseWheelSupply.lean)
+and [period proof](../../../Rule30/GridRevisitPhaseWheelPeriod.lean)
+give an initial patch between periodic exteriors. The slot operations
+run forever. At each return the register enters the next slot and
+the entire remaining western program is restored. In this more
+general theorem all four inputs have the same stock for a given
+stream. Changing the stream can change the stock. For a prefix of
+length *n* and a period of length *p*, put *k* = *n* + *p*. The
+western preperiod plus period is bounded by 3582*k* + 2^(5294*k*).
+The smaller common stock above is available for every finite
+instruction stream followed by the holding loop.
+
+Neither construction provides an unbounded store with runtime writes.
+A finite-state controller remains finite-state even when it runs forever.

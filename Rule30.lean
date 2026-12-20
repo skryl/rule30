@@ -4166,3 +4166,15 @@ import Rule30.GridRevisitPhaseWheelEditRun
 import Rule30.GridRevisitPhaseWheelEditAlarm
 
 import Rule30.BobbinRelayRailPermute
+
+import Rule30.HiddenFollowCountdownSpark
+import Rule30.LampStopBank
+import Rule30.LampStopBankFlags
+import Rule30.LampStopBankGate
+import Rule30.LampStopBankSource
+import Rule30.TrackSpoolDuoStart
+import Rule30.TrackSpoolDuoCounter
+import Rule30.TrackSpoolDuoFixed
+import Rule30.TrackSpoolDuoExample
+
+import Rule30.LampStopBankEast

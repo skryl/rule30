@@ -130981,3 +130981,83 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.padTail
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.orbit
 }
+audit_batch {
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Spark.quiet_check
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Spark.hot_check
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Spark.period
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Spark.layer_ok
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Spark.On.off
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Spark.On.hot
+#print axioms Rule30.LampStop.Bank.inverse
+#print axioms Rule30.LampStop.Bank.low
+#print axioms Rule30.LampStop.Bank.high
+#print axioms Rule30.LampStop.Bank.join
+#print axioms Rule30.LampStop.Bank.append
+#print axioms Rule30.LampStop.Bank.count
+#print axioms Rule30.LampStop.Bank.total
+#print axioms Rule30.LampStop.Bank.act
+#print axioms Rule30.LampStop.Bank.fires
+#print axioms Rule30.LampStop.Bank.fixed
+#print axioms Rule30.LampStop.Bank.ready
+#print axioms Rule30.LampStop.Bank.running
+#print axioms Rule30.LampStop.Bank.read
+#print axioms Rule30.LampStop.Bank.neutral
+#print axioms Rule30.LampStop.Bank.markHead
+#print axioms Rule30.LampStop.Bank.firstSize
+#print axioms Rule30.LampStop.Bank.secondSize
+#print axioms Rule30.LampStop.Bank.short
+#print axioms Rule30.LampStop.Bank.trim
+#print axioms Rule30.LampStop.Bank.requestStep
+#print axioms Rule30.LampStop.Bank.requestRun
+#print axioms Rule30.LampStop.Bank.reduced
+#print axioms Rule30.LampStop.Bank.replyStep
+#print axioms Rule30.LampStop.Bank.replyRun
+#print axioms Rule30.LampStop.Bank.initial
+#print axioms Rule30.LampStop.Bank.forced
+}
+audit_batch {
+#print axioms Rule30.LampStop.Bank.flags
+#print axioms Rule30.LampStop.Bank.swap
+#print axioms Rule30.LampStop.Bank.trigger
+#print axioms Rule30.LampStop.Bank.nonempty
+#print axioms Rule30.LampStop.Bank.visible
+#print axioms Rule30.LampStop.Bank.only
+#print axioms Rule30.LampStop.Bank.later
+#print axioms Rule30.LampStop.Bank.changed
+#print axioms Rule30.LampStop.Bank.next
+#print axioms Rule30.LampStop.Bank.verdict
+#print axioms Rule30.LampStop.Bank.answer
+#print axioms Rule30.LampStop.Bank.detects
+#print axioms Rule30.TrackSpool.Duo.fixedSignal
+#print axioms Rule30.TrackSpool.Duo.readyNext
+#print axioms Rule30.TrackSpool.Duo.startup
+#print axioms Rule30.TrackSpool.Duo.rawNext
+#print axioms Rule30.TrackSpool.Duo.secondState
+#print axioms Rule30.TrackSpool.Duo.Machine.first
+#print axioms Rule30.TrackSpool.Duo.Machine.checkedFrame
+#print axioms Rule30.TrackSpool.Duo.Machine.second
+#print axioms Rule30.TrackSpool.Duo.Machine.zero
+#print axioms Rule30.TrackSpool.Duo.Machine.two
+#print axioms Rule30.TrackSpool.Duo.Machine.checkedResult
+#print axioms Rule30.TrackSpool.Duo.Machine.jumpResult
+#print axioms Rule30.TrackSpool.Duo.Machine.digitResult
+#print axioms Rule30.TrackSpool.Duo.Fixed.commands
+#print axioms Rule30.TrackSpool.Duo.Fixed.pin
+#print axioms Rule30.TrackSpool.Duo.Fixed.source
+#print axioms Rule30.TrackSpool.Duo.Example.live
+#print axioms Rule30.TrackSpool.Duo.Example.equalWidth
+#print axioms Rule30.TrackSpool.Duo.Example.measured
+#print axioms Rule30.TrackSpool.Duo.Example.source
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Duo.Example.discrimination
+}
+audit_batch {
+#print axioms Rule30.LampStop.Bank.bounded
+#print axioms Rule30.LampStop.Bank.starts
+#print axioms Rule30.LampStop.Bank.opened
+#print axioms Rule30.LampStop.Bank.openFires
+#print axioms Rule30.LampStop.Bank.openReady
+#print axioms Rule30.LampStop.Bank.openRead
+#print axioms Rule30.LampStop.Bank.openDetector
+}

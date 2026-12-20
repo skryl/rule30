@@ -146,3 +146,6 @@ This timing avoids the cancellation in the simpler
 That earlier layout returns the same first-layer prefix after the
 second layer, canceling a change on the other rays. Here each
 successive block advances the scan depth.
+
+The [five-state version](RAIL.md) carries all 120 register permutations
+across a shared program with one-bit instructions.
