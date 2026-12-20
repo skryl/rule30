@@ -68,9 +68,14 @@ def chunks(code):
 
 def signal(code):
     """Packed Delay.signal from site 0 through width(code)+2520 on zero background."""
+    return pack(chunks(code))
+
+
+def pack(sections):
+    """Combine sections in signal order without repacking the accumulated row."""
     data = bytearray()
     carry = bits = 0
-    for n, word in chunks(code):
+    for n, word in sections:
         value = (carry << n) | word
         whole, bits = divmod(bits+n, 8)
         data.extend((value >> bits).to_bytes(whole, "big"))

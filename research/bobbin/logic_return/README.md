@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Inferring the passive histories and storage unit together](Infer.md)
+
 [One-sweep equivalence and a single seed for unframed controllers](Fold.md)
 
 [Searching a single seed for an entire controller table](Seed.md)
