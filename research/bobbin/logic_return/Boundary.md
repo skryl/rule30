@@ -171,6 +171,50 @@ python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_boundary_fo
 | [FourWire](../../../Rule30/BobbinLogicTailBoundaryFourWire.lean) | `wire` derives the report from raw cells under a stock and rear connection |
 | [FourReplay](../../../Rule30/BobbinLogicTailBoundaryFourReplay.lean) | `observed` and `replay` verify a finite, execution-dependent board with blank exteriors |
 
+## A one-cell input and a one-cell request
+
+The four-state register also accepts a raw binary command at one
+fixed offset per slot. The input is cell *n* on a right ray *n = t−x*.
+At a live command boundary all later cells can stay exactly the same
+when that one bit changes. The two 18-bit headers are 0x5624 and
+0x5625 in low-bit-first order. They occupy the same space and take
+the same time. A low input applies a reversible two-bit update and a
+high resets the pair. Five more gates selected solely by command phase
+restore the correct mode for the next slot.
+
+The request is active low at tick 7, ray *n+6*. It combines the
+incoming bit with the armed state inside Rule 30. The gate is high
+for all other combinations. The whole slot lasts 523 ticks across
+783 rays, ending with exactly the supplied continuation in both cases.
+
+For N = 5ᵏm with m congruent to 3 or 4 modulo 5, the first request
+at command phase 4 or 0 reveals which residue occurred. All earlier
+requests occur at phases 1, 2 or 3. Counting commands from zero, the
+finite replay samples the gate at tick 69+523j, site −45−260j. With
+N=3 the requests occur at 1, 111 and 204. Only the last qualifies,
+at tick 106761 and site −53085.
+
+This is a moving probe on a finite, precompiled command stream. The
+initializer still derives the stream from the augmented FIFO. Changing
+one bit at a live cut is a diagnostic intervention, distinct from
+changing just one initial cell. An autonomous version must generate
+each head bit and let the physical request steer the rear writer. The
+periodic sampling rule also leaves the stationary alarm open.
+
+| Lean module | Main statement |
+|---|---|
+| [Pin](../../../Rule30/BobbinLogicTailBoundaryPin.lean) | The two headers implement a permutation and reset with a common suffix |
+| [PinBit](../../../Rule30/BobbinLogicTailBoundaryPinBit.lean) | `step` proves the raw gate and exact slot update |
+| [PinWire](../../../Rule30/BobbinLogicTailBoundaryPinWire.lean) | `Supply` states the needed input and rear connection |
+| [PinPhase](../../../Rule30/BobbinLogicTailBoundaryPinPhase.lean) | `ordinaryBefore` excludes both exceptional phases before the report |
+| [PinProbe](../../../Rule30/BobbinLogicTailBoundaryPinProbe.lean) | `firstSample` proves the first qualifying request under that connection |
+| [PinReplay](../../../Rule30/BobbinLogicTailBoundaryPinReplay.lean) | `replay` proves the finite board statement with blank exteriors |
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pin 3
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_boundary_pin.py
+```
+
 ## An alternative using signed weights
 
 A second port avoids delayed bits by maintaining a balance. Each packet
