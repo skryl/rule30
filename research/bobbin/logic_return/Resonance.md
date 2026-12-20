@@ -380,3 +380,38 @@ It does not by itself give a physical Rule 30 alarm for these slots.
 ```sh
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_twice --pins 101101
 ```
+
+## Turn the controller itself into stored data
+
+[SeedLoad](../../../Rule30/BobbinLogicTailResonanceQuotientSeedLoad.lean)
+takes a word of independent `0000b` slots. The two surrounding program
+words depend only on the two requested continuations. Let N be the
+number of set bits. The arithmetic guarantee applies when N = 5n+b
+with b equal to zero or one.
+
+At sweep 11 every set bit has become a block `223000`. The previous
+eight-unit pilot has generated `30130` at the end, with nothing after
+it. [Seed](../../../Rule30/BobbinLogicTailResonanceQuotientSeed.lean)
+tracks those last five highs separately. Each complete group of five
+blocks yields one register high `2`. The remaining b blocks change the
+phases that the controller sees.
+
+| b | Descendants of 30130 after selection | Final contribution | Final sweep | Cursor |
+|---:|---|---|---:|---:|
+| 0 | 3 | empty | 48 | 3 |
+| 1 | 131 | 2 | 47 | 2 |
+
+The queue now carries the chosen continuation followed by n+b copies
+of `2`. The extra high on the second branch is a descendant of the
+old controller. For the continuations `021` and `340`, changing the
+final input bit from `111110` to `111111` changes the resulting high
+positions from `0212` to `34022`. The two initial source words both
+contain 276,348,450 bits. The replay shares repeated substrings and
+reads the live phase at sweep 12 to choose when to print the result.
+This gives the next operation a register of unbounded size. Restoring
+control for an unbounded sequence of operations remains open.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_seed 111111
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_resonance_seed.py
+```

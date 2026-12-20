@@ -1,5 +1,7 @@
 # Four raw bits and 65,536 Boolean functions
 
+See also the [variable-width selector](SELECTOR.md), which stores each table entry at one raw site and repeats the address bits.
+
 [Edit a four-input truth table](https://rule30.computer/#circuits?demo=programs&mode=lookup&word=6996&state=7)
 
 A fixed 16-cell patch in Rule 30 exposes every Boolean function of four

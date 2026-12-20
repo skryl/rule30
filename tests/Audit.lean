@@ -147198,3 +147198,105 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Route.release
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Route.independent
 }
+audit_batch {
+#print axioms Rule30.Selector.same
+#print axioms Rule30.Selector.nine
+#print axioms Rule30.Selector.deliver
+#print axioms Rule30.Selector.contact
+#print axioms Rule30.Selector.fired
+#print axioms Rule30.Selector.eventually
+#print axioms Rule30.Selector.exterior
+#print axioms Rule30.Selector.positive
+#print axioms Rule30.Selector.single
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.common_patch
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.packed
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.fixed
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.window
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.startup
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Landed.ready
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Landed.waiting
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Landed.live
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Landed.infinite
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Landed.raw
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Landed.update
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Landed.finite
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.west
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.finite_west
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Port.shifted
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Port.joined
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.seen
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.full
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.execute
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.same
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.short
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.timed
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.periodic
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.andGate
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.initial
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.advances
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.prepared
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.number
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.launch
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.marker
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.finite
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.inputFixed
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.all
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.released
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.turns
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.stored
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.generated
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.joint
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.andRole
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.adapt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.quotient
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.pilot
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.choose
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.deposit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.update
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.step
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.ports
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.fill
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.arm
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.prepare
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.binary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Seed.halt
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.same
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.check4
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.check5
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.check6
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.check7
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.check8
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.check9
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.check10
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.future
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.front
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.follow
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.release
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.role
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.independent
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.assign
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.altered
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.literal
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.setB
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.switch
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.gate
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.result
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.pinB
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.pinC
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Full.redirects
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Landed.recurrence
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Landed.periodic
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.retained
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Landed.persistent
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.Station.land
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.Station.flip
+}
