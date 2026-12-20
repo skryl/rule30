@@ -5620,3 +5620,8 @@ import Rule30.TrackSpoolSpindleThreadPeriodic
 import Rule30.TrackSpoolSpindleThreadLoop
 import Rule30.TrackSpoolSpindleThreadForever
 import Rule30.GridRevisitPhaseForkWakeSubtractHoldEpochStationOrbit
+
+import Rule30.GridRevisitPhaseForkWakeShield
+import Rule30.GridRevisitPhaseForkWakeShieldSlice
+import Rule30.BobbinLogicTailTrioBranch
+import Rule30.BobbinLogicTailTrioEnd

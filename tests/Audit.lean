@@ -139760,3 +139760,35 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Station.blank
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Station.common
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.same_edge
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.excludes
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.joints
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.approach
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.window
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.plateEdge
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.restEdge
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.plateQuiet
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.restQuiet
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.seven
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.sevenAt
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.six
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.sixAt
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.within
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.avoids
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.erase
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.through
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.positive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.timing
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.fits
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.population
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.prepared
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.binary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.iff_answer
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.visit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.halts
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.runSite
+}
