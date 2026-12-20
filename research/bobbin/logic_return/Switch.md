@@ -142,4 +142,7 @@ The gates replay keeps the part of the initial row needed through the
 last register sample. The alarm replay builds the larger terminal
 receiver and samples the scheduled date and its two neighboring ticks.
 Build `orbit_fast` and `hidden_tile_pin` before the physical replays.
-The all-time statement comes from Lean.
+For the one-instruction `71` run, full AVX-512 replays starting at
+0 and 1 gave the same scheduled date, tick 3,684,576. Only the run
+starting at 0 matched at that tick. Neither replay matched one tick
+earlier or later. The all-time statement comes from Lean.
