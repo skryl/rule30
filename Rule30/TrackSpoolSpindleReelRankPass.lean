@@ -27,12 +27,12 @@ def highX (P : Word) (x : Row) (n m t i : Nat) :=
 
 variable {x : Row} {P w : Word} {n i t : Nat} {b : Bool} {ns : List Nat}
 
-theorem finalSpot (h : Bank x P n (plan P ns n t) w) (u : w[i]?=some b) :
-    let m := (plan P ns n t).width
+variable {m : Nat}
+
+theorem finalSpot (h : Bank x P n (plan P ns n t) w m) (u : w[i]?=some b) :
     let s := tickets P (guide ns) n i
     highY P x n m t i=s.flatMap (showTag (regular t) (Burst.capture P) (select i n b)) ∧
     highX P x n m t i=s.flatMap (showTag (chosen t) (Burst.result P) (select i n b)) := by
-  let m := (plan P ns n t).width
   let g := guide ns
   have a : Lane x (atLane P n m i) P i 0 n b
       (low P g n i t++intervals P t (tickets P g n i)) := h.get u
@@ -40,9 +40,8 @@ theorem finalSpot (h : Bank x P n (plan P ns n t) w) (u : w[i]?=some b) :
   rw [tickets_length] at s
   exact s
 
-theorem last (h : Bank x P n (plan P ns n t) w)
+theorem last (h : Bank x P n (plan P ns n t) w m)
     (a : Fits ns (took n 0 w)) (d : 2^(t+1)∣P.length) :
-    let m := (plan P ns n t).width
     let v := generated P n w
     gather (highY P x n m t) 0 w.length=(retained t 0 v).flatMap (Burst.capture P) ∧
     gather (highX P x n m t) 0 w.length=(took t 0 v).flatMap (Burst.result P) := by

@@ -17,15 +17,15 @@ def prior (P : Word) (x : Row) (n m c i : Nat) : Switch.Config P :=
   if i%2=0 then ⟨Weave.slot (phaseX P x n m (i/2) c),gather (lowX P x n m (i/2)) 0 c⟩
   else ⟨Weave.slot (phaseY P x n m (i/2) c),gather (lowY P x n m (i/2)) 0 c⟩
 
-variable {P w : Word} {D : Plan} {x : Row} {n i k : Nat}
+variable {P w : Word} {D : Plan} {x : Row} {n i k m : Nat}
 
-theorem Bank.exit (h : Bank x P n D w) :
-    middle P x n D.width w.length=Burst.highZ P (Burst.row P n w) n w.length := by
+theorem Bank.exit (h : Bank x P n D w m) :
+    middle P x n m w.length=Burst.highZ P (Burst.row P n w) n w.length := by
   have t := (Burst.mounted P n w).1
   rw [middle,Burst.highZ,h.zPhase,h.read,t.read]
 
-theorem Bank.agrees (h : Bank x P n D w) (l : i≤2*n+2) :
-    prior P x n D.width w.length i=Burst.observe P (Burst.row P n w) n w.length i := by
+theorem Bank.agrees (h : Bank x P n D w m) (l : i≤2*n+2) :
+    prior P x n m w.length i=Burst.observe P (Burst.row P n w) n w.length i := by
   have t := (Burst.mounted P n w).1
   rw [prior,Burst.observe]
   split
@@ -38,13 +38,13 @@ theorem Bank.agrees (h : Bank x P n D w) (l : i≤2*n+2) :
   have q : i/2<n := by omega
   rw [Burst.lowY,h.yPhase (Nat.le_of_lt q),h.records q,t.records q]
 
-theorem Bank.through (h : Bank x P (depth w) D w) (l : 0<w.length) (u : i≤Burst.limit w) :
+theorem Bank.through (h : Bank x P (depth w) D w m) (l : 0<w.length) (u : i≤Burst.limit w) :
     let c := Switch.source P w
-    prior P x (depth w) D.width w.length i=iterateSource CTS.next c (Code.elapsed c i) :=
+    prior P x (depth w) m w.length i=iterateSource CTS.next c (Code.elapsed c i) :=
   (h.agrees u).trans (Burst.through P l u)
 
-theorem Bank.selected (h : Bank x P (depth w) D w) (l : w.length%2^(k+2)=2^k) :
-    middle P x (depth w) D.width w.length=Switch.source P (Track.Select P w k) :=
+theorem Bank.selected (h : Bank x P (depth w) D w m) (l : w.length%2^(k+2)=2^k) :
+    middle P x (depth w) m w.length=Switch.source P (Track.Select P w k) :=
   h.exit.trans (Burst.selected P w k l)
 
 end Rule30.TrackSpool.Spindle.Reel

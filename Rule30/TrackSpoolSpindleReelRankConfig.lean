@@ -52,8 +52,10 @@ theorem Width.turn (h : Width w n) (P : Word) :
   rw [generated,Burst.chosen]
   exact ⟨a,e⟩
 
-theorem Width.phases (h : Width w n) (b : Bank x P n D w) :
-    phaseX P x n D.width n w.length=true ∧ phaseZ P x n D.width w.length=false := by
+variable {m : Nat}
+
+theorem Width.phases (h : Width w n) (b : Bank x P n D w m) :
+    phaseX P x n m n w.length=true ∧ phaseZ P x n m w.length=false := by
   obtain ⟨k,m,rfl,l⟩ := h.shape
   obtain ⟨a,_,e⟩ := Burst.highPhases P l
   rw [decide_eq_false (by omega)] at e
@@ -70,8 +72,7 @@ def returned (P : Word) (x : Row) (n m c k t : Nat) : Switch.Config P :=
   ⟨Weave.slot (phase P x n m c (k+1) t),
     gather (if k=t then highX P x n m t else lowX P x n m k) 0 c⟩
 
-theorem early (h : Bank x P n (plan P ns n t) w) (e : Valid P w ns n t) (l : k<t) :
-    let m := (plan P ns n t).width
+theorem early (h : Bank x P n (plan P ns n t) w m) (e : Valid P w ns n t) (l : k<t) :
     let c := Switch.source P (generated P n w)
     write P x n m w.length k t=Code.epoch c (2*k+1) ∧
     returned P x n m w.length k t=Code.epoch c (2*k+2) := by
@@ -92,15 +93,14 @@ theorem early (h : Bank x P n (plan P ns n t) w) (e : Valid P w ns n t) (l : k<t
     exact Pass.round P c
   rw [Pass.round P r] at g
   rw [d,Nat.mul_succ,Bool.toNat_false,Nat.add_zero] at f
-  have b : phase P x n (plan P ns n t).width w.length (k+1) t=decide (k+1=t) := by
+  have b : phase P x n m w.length (k+1) t=decide (k+1=t) := by
     rw [phase,p,q];by_cases d : k+1=t <;> simp [d]
   dsimp only
   rw [write,returned,b,phase,if_neg (by omega),q,if_neg (by omega),if_neg (by omega),
-    plan,y,z,←Spindle.records P]
+    y,z,←Spindle.records P]
   exact ⟨g.symm,f.symm⟩
 
-theorem late (h : Bank x P n (plan P ns n t) w) (e : Valid P w ns n t) :
-    let m := (plan P ns n t).width
+theorem late (h : Bank x P n (plan P ns n t) w m) (e : Valid P w ns n t) :
     let c := Switch.source P (generated P n w)
     write P x n m w.length t t=Code.epoch c (2*t+1) ∧
     returned P x n m w.length t t=Code.epoch c (2*t+2) := by

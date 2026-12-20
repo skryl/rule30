@@ -36,9 +36,10 @@ def board (P : Word) (n : Nat) (D : Plan) (w : Word) : Row := fun r =>
   | none => false
   | some b => cells P n D i b (r.toNat%p)
 
-def Bank (x : Row) (P : Word) (n : Nat) (D : Plan) (w : Word) :=
+/-- The physical pitch can leave space for additional upstream gates. -/
+def Bank (x : Row) (P : Word) (n : Nat) (D : Plan) (w : Word) (m : Nat := D.width) :=
   ∀i b,(padded w n)[i]?=some b →
-    Lane x (atLane P n D.width i) P i 0 n b (D.ops i)
+    Lane x (atLane P n m i) P i 0 n b (D.ops i)
 
 variable {P w : Word} {D : Plan} {x : Row} {n i r : Nat} {b : Bool}
 
@@ -89,12 +90,14 @@ theorem inside (i : Nat) (g : w[i]?=some b) : i<w.length := by
   rw [List.getElem?_eq_none (by omega)] at g
   contradiction
 
-theorem Bank.get (h : Bank x P n D w) (g : w[i]?=some b) :
-    Lane x (atLane P n D.width i) P i 0 n b (D.ops i) :=
+variable {m : Nat}
+
+theorem Bank.get (h : Bank x P n D w m) (g : w[i]?=some b) :
+    Lane x (atLane P n m i) P i 0 n b (D.ops i) :=
   h i b (by rw [padded,List.getElem?_append_left (inside _ g),g])
 
-theorem Bank.spare (h : Bank x P n D w) (g : i≤padding n) :
-    Lane x (atLane P n D.width (w.length+i)) P (w.length+i) 0 n false
+theorem Bank.spare (h : Bank x P n D w m) (g : i≤padding n) :
+    Lane x (atLane P n m (w.length+i)) P (w.length+i) 0 n false
       (D.ops (w.length+i)) :=
   h (w.length+i) false (by rw [padded,List.getElem?_append_right (by omega),
     Nat.add_sub_cancel_left,List.getElem?_eq_getElem (by rw [List.length_replicate];omega),

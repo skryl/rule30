@@ -26,7 +26,7 @@ def highY (P : Word) (x : Row) (n m i : Nat) :=
 def highZ (P : Word) (x : Row) (n m i : Nat) :=
   Burst.Ztape (frame x (14*n)) (locate P n m n i) P.length
 
-variable {P w : Word} {D : Plan} {x : Row} {n i k : Nat}
+variable {P w : Word} {D : Plan} {x : Row} {n i k m : Nat}
 
 theorem retainedGather {f : Nat → Word} {g : Bool → Word}
     (e : ∀r b,w[r]?=some b → f (i+r)=Pass.printed g (select (i+r) k b)) :
@@ -56,29 +56,29 @@ theorem selectedGather {f : Nat → Word} {g : Bool → Word}
     rw [List.length_cons,gather,t,l,Burst.took,List.flatMap_append]
     by_cases d : 2^k∣i <;> cases u : Burst.odd i k <;> simp [d,u,Burst.accept,Pass.printed,select]
 
-theorem Bank.bytes (h : Bank x P n D w) (l : k≤n) :
-    gather (lowX P x n D.width k) 0 w.length=(retained k 0 w).flatMap input := by
+theorem Bank.bytes (h : Bank x P n D w m) (l : k≤n) :
+    gather (lowX P x n m k) 0 w.length=(retained k 0 w).flatMap input := by
   apply retainedGather
   intro r b g
   rw [Nat.zero_add]
   exact ((h.get g).original.run l).1.read
 
-theorem Bank.records (h : Bank x P n D w) (l : k<n) :
-    gather (lowY P x n D.width k) 0 w.length=(retained k 0 w).flatMap output := by
+theorem Bank.records (h : Bank x P n D w m) (l : k<n) :
+    gather (lowY P x n m k) 0 w.length=(retained k 0 w).flatMap output := by
   apply retainedGather
   intro r b g
   rw [Nat.zero_add]
   exact ((h.get g).original.lowY l).read
 
-theorem Bank.write (h : Bank x P n D w) :
-    gather (highY P x n D.width) 0 w.length=(retained n 0 w).flatMap (Burst.capture P) := by
+theorem Bank.write (h : Bank x P n D w m) :
+    gather (highY P x n m) 0 w.length=(retained n 0 w).flatMap (Burst.capture P) := by
   apply retainedGather
   intro r b g
   rw [Nat.zero_add]
   exact (h.get g).original.high.1
 
-theorem Bank.read (h : Bank x P n D w) :
-    gather (highZ P x n D.width) 0 w.length=(Burst.took n 0 w).flatMap (Burst.result P) := by
+theorem Bank.read (h : Bank x P n D w m) :
+    gather (highZ P x n m) 0 w.length=(Burst.took n 0 w).flatMap (Burst.result P) := by
   apply selectedGather
   intro r b g
   rw [Nat.zero_add]
@@ -91,14 +91,14 @@ def phaseY (P : Word) (x : Row) (n m k i : Nat) :=
 def phaseZ (P : Word) (x : Row) (n m i : Nat) :=
   !frame x (14*n+17) (locate P n m n (i+Burst.padding n)-27+7)
 
-theorem Bank.xPhase (h : Bank x P n D w) (l : k≤n) :
-    phaseX P x n D.width k w.length=Burst.phaseX P (Burst.row P n w) n k w.length := by
+theorem Bank.xPhase (h : Bank x P n D w m) (l : k≤n) :
+    phaseX P x n m k w.length=Burst.phaseX P (Burst.row P n w) n k w.length := by
   have e := ((h.spare (Nat.zero_le _)).original.run l).1 7 (by decide)
   have a := ((Burst.firstLane P n w).run l).1 7 (by decide)
   exact congrArg Bool.not (e.trans a.symm)
 
-theorem Bank.yPhase (h : Bank x P n D w) (l : k≤n) :
-    phaseY P x n D.width k w.length=Burst.phaseY P (Burst.row P n w) n k w.length := by
+theorem Bank.yPhase (h : Bank x P n D w m) (l : k≤n) :
+    phaseY P x n m k w.length=Burst.phaseY P (Burst.row P n w) n k w.length := by
   by_cases q : k<n
   · have e := ((h.spare (Nat.zero_le _)).original.lowY q) 9 (by decide)
     have a := ((Burst.firstLane P n w).lowY q) 9 (by decide)
@@ -112,8 +112,8 @@ theorem Bank.yPhase (h : Bank x P n D w) (l : k≤n) :
   rw [show k=n by omega]
   exact congrArg Bool.not (r.trans s.symm)
 
-theorem Bank.zPhase (h : Bank x P n D w) :
-    phaseZ P x n D.width w.length=Burst.phaseZ P (Burst.row P n w) n w.length := by
+theorem Bank.zPhase (h : Bank x P n D w m) :
+    phaseZ P x n m w.length=Burst.phaseZ P (Burst.row P n w) n w.length := by
   have e := (h.spare (Nat.le_refl _)).original.start
   have a := ((Burst.mounted P n w).2.1 _ (Nat.le_refl _)).start
   rw [Burst.program] at e a

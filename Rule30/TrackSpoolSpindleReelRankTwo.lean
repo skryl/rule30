@@ -18,8 +18,8 @@ def limit (n t : Nat) := cost n+cost t
 def budget (P : Word) (t : Nat) := (P.length+2)*t+(P.length+2)*(P.length+2)
 def seed (P : Word) (ns : List Nat) (n t : Nat) (w : Word) := board P n (plan P ns n t) w
 
-def observe (P : Word) (x : Row) (n t c i : Nat) : Switch.Config P :=
-  let m := budget P t
+def observe (P : Word) (x : Row) (n t c i : Nat)
+    (m : Nat := budget P t) : Switch.Config P :=
   if i≤cost n then prior P x n m c i else
   let r := i-(cost n+1)
   if r%2=0 then write P x n m c (r/2) t else returned P x n m c (r/2) t
@@ -45,20 +45,21 @@ theorem Width.value (P : Word) (l : w.length%2^(k+2)=2^k) :
   rw [Switch.round,Track.selected _ _ k l] at q
   exact (Prod.mk.inj q).2.symm
 
-theorem both (h : Bank x P n (plan P ns n t) w) (e : Valid P w ns n t) (l : k≤t) :
+variable {m : Nat}
+
+theorem both (h : Bank x P n (plan P ns n t) w m) (e : Valid P w ns n t) (l : k≤t) :
     let c := Switch.source P (generated P n w)
-    write P x n (budget P t) w.length k t=Code.epoch c (2*k+1) ∧
-    returned P x n (budget P t) w.length k t=Code.epoch c (2*k+2) := by
+    write P x n m w.length k t=Code.epoch c (2*k+1) ∧
+    returned P x n m w.length k t=Code.epoch c (2*k+2) := by
   by_cases a : k=t
   · subst k;exact late h e
   exact early h e (by omega)
 
-theorem through (h : Bank x P n (plan P ns n t) w) (e : Valid P w ns n t) (l : i≤limit n t) :
+theorem through (h : Bank x P n (plan P ns n t) w m) (e : Valid P w ns n t) (l : i≤limit n t) :
     let c := Switch.source P w
-    observe P x n t w.length i=iterateSource CTS.next c (Code.elapsed c i) := by
+    observe P x n t w.length i m=iterateSource CTS.next c (Code.elapsed c i) := by
   dsimp only
   rw [observe]
-  dsimp only
   split
   · rename_i r
     have a := e.first.depth_eq
@@ -71,6 +72,7 @@ theorem through (h : Bank x P n (plan P ns n t) w) (e : Valid P w ns n t) (l : i
   rw [Code.source,show Code.epoch (Switch.source P w) i=
     Code.epoch (Switch.source P w) (cost n+(i-cost n)) by rw [Nat.add_sub_of_le (by omega)],
     consecutive,e.first.exit]
+  dsimp only
   split
   · rw [show i-cost n=2*(d/2)+1 by unfold d;omega]
     exact a.1
@@ -87,6 +89,7 @@ theorem physical (e : Valid P w ns n t) :
   have h := installed P w n (plan P ns n t)
   refine ⟨fun _ g => through h e g,?_,?_⟩
   · exact (through h e (Nat.le_add_right _ _)).trans ((Code.source _ _).trans (e.first.exit P))
-  rw [seed,through h e (Nat.le_refl _),Code.source,limit,consecutive,e.first.exit,e.second.exit]
+  refine (through h e (Nat.le_refl _)).trans ?_
+  rw [Code.source,limit,consecutive,e.first.exit,e.second.exit]
 
 end Rule30.TrackSpool.Spindle.Reel.Rank
