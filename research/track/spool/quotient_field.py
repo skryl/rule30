@@ -6,6 +6,7 @@ coverage properties under arbitrary eastern extensions.
 """
 
 from functools import cache
+from typing import NamedTuple
 
 from research import REPO_ROOT
 from research.general.lamp_stop import octave
@@ -66,6 +67,53 @@ def clocks():
             ready ^= 1 << k
     assert not (pending | unread)
     return tuple(zip(signal, gate))
+
+
+@cache
+def early(bit, t):
+    """Window at ages zero to seven, before the later pulse arrives."""
+    assert 0 <= t < 8
+    if not bit:
+        return flight(False)[0][t][0]
+    idle = octave.layers(1)
+    return (idle[(30+t) % 34] << 1194) | idle[(43+t) % 34]
+
+
+class Schedule(NamedTuple):
+    operand: int
+    signal: int
+    gate: int
+
+
+@cache
+def schedule(i):
+    """Address i increases eastward within a 2388-ray block."""
+    assert 0 <= i < WIDTH
+    t = next(t for t in range(8)
+             if not ((early(False, t) | early(True, t)) >> i & 1))
+    return Schedule(t, *clocks()[i])
+
+
+def reads(bit, i):
+    """Check both the raw values and the causal neighbor effect."""
+    a, t, g = schedule(i)
+    history, _ = flight(bit)
+    w, n = history[t-8*bit]
+    z, m = history[g-8*bit]
+    assert a < t <= g and i < n and i+1 < m
+    assert not (early(bit, a) >> i & 1)
+    assert w >> i & 1 == bit
+    assert not (z >> (i+1) & 1)
+    # The extra blank at index zero supplies the preceding ray at i=0.
+    # Its common starting value cannot affect either result.
+    original = w << 1
+    trial = original ^ (1 << (i+1))
+    for _ in range(g-t):
+        original = octave.tick(original)
+        trial = octave.tick(trial)
+    assert (original ^ trial) >> i in (2, 3)
+    assert ((original ^ trial) | (octave.tick(original) ^ octave.tick(trial))) >> i & 1
+    return Schedule(a, t, g)
 
 
 def lean():

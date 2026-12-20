@@ -105,6 +105,14 @@ It does not return the complete generated mask to a fresh scanner for an
 unbounded number of commands. The interpreter’s copy order likewise ends
 at its first order boundary. Universality remains open.
 
+## Infinite field variant
+
+A [second installation](quotient_field.md) keeps the two output arrays
+and sends their decision into unbounded changing storage in place of
+the stationary alarm. One generated survivor can control the readout
+on every ray of that field. Reusing this result to choose the next
+operation is still open.
+
 ## Reproduce
 
 ```sh

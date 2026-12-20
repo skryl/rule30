@@ -37,7 +37,7 @@ theorem subluminal (s : State) (v : List Bool) : elapsed s v≤distance v := by
 theorem protected_run (a : Arrival x j p s t) (c : Cold x j p (v++[true]))
     (g : Cold y j (p+u) (v++[true]))
     (l : j-↑(distance v)-1194≤i) (h : i<j) (early : u≤t+elapsed s v)
-    (clear : i+↑u+144<j-↑(distance v)+↑t+↑(elapsed s v)) :
+    (clear : i+↑u+3<j-↑(distance v)+↑t+↑(elapsed s v)) :
     frame x u i=y i := by
   induction v generalizing j s p t with
   | nil =>
@@ -61,7 +61,7 @@ theorem protected_run (a : Arrival x j p s t) (c : Cold x j p (v++[true]))
       exact ih e c.2 g.2 (by omega) f (by omega) (by omega)
     let q := (i-(j-↑(span b))).toNat
     have m : q<span b := by unfold q;omega
-    have k : q+u+144<t+s.cost b := by
+    have k : q+u+3<t+s.cost b := by
       have := subluminal (s.next b) v
       unfold q
       omega

@@ -1,0 +1,80 @@
+# Two literal pins select a recurring data bit
+
+A query bit and a storage bit occupy one cell each, five sites apart.
+At the first slot with a high query, Rule 30 turns the stored bit into
+a 34-tick timing difference. One fixed 17-cell station reports the
+selected bit. Every query-free row stays silent there forever.
+
+At tick zero slot k has its storage cell at 1101 + 702k and its
+query cell at 1106 + 702k. Both can be set independently with no
+other changes. The finite row compiler uses the same 40,596-cell
+western period and the same 702-cell eastern period at every size.
+
+## What to watch
+
+Read the 17 cells starting at site −198, left to right, each tick
+starting at zero. The first occurrence of either word gives the
+answer without any timing input.
+
+| Stored bit | First word | First cell |
+| ---: | --- | ---: |
+| 0 | 10001100010001100 | 1 |
+| 1 | 01000000100101100 | 0 |
+
+If k is the first high query, both answers occur on the same
+schedule. The first report is at tick 4059 + 2388k. Its cell 34 ticks
+earlier at site −216 holds the stored bit directly. Each successive
+copy appears 1776 ticks later and 612 cells farther west. Each
+corresponding word is again the first report at that station.
+
+For queries 00101 and data 01100 the first high query is at index
+2. Site −216 becomes 1 at tick 8801. The first word at −198
+arrives at 8835. Later high queries do not affect this answer.
+
+```sh
+make orbit_fast
+python -m research.general.grid_revisit.grid_revisit_phase_delay_latch 00101 01100
+python -m research.general.grid_revisit.grid_revisit_phase_delay_latch 00101 01100 --count 6 --flip 2
+python -m unittest tests/python/general/test_grid_revisit_phase_delay_latch.py
+```
+
+The replay scans both words at −198, then samples the raw cells
+and corresponding words. Its silence check ends at the last
+possible answer for that input length. Lean's silence result covers
+all future ticks, including infinite query-free tapes.
+
+## How the clock lines up
+
+An active slot issues the outgoing period-17 pulse after 287 ticks for
+zero and 321 ticks for one. Every earlier inactive slot takes exactly
+612 ticks to relay either pulse, independently of its own data.
+A 764-cell converter takes another 591 ticks and produces a
+period-34 low state at time 878 + 612k + 34d for selected bit d.
+
+The western field holds ordinary true commands. Each pair spans
+2388 rays and takes 1776 ticks, moving 612 sites west in physical
+coordinates. Each additional inactive slot thus places the answer
+one pair later on the same stationary detector. In the last plate
+the two possible exposures take 522 and 488 ticks respectively.
+The 34-tick difference cancels the stored delay. The two resulting
+17-cell words are absent from the entire idle field and the approach
+to the station.
+
+## Proof and limits
+
+In the Lean namespace `Rule30.Grid.Revisit.PhaseCounter.Delay.Latch`,
+`select` and `read` certify the pins and timing. `copy` proves every
+raw copy. `Signal.first` characterizes the first word at −198 in
+both directions. `Signal.station` covers all later stations.
+`Signal.alarm` proves that **either** word occurs at any time exactly
+when some query is high. The bit itself has a first-hit guarantee.
+Later marks at an already visited station remain unrestricted.
+
+`clear` proves a causal diagnostic. Clearing just one generated raw
+cell on any visit forces all later raw copies to zero. The optional
+flip in the replay also tests the reverse change. The intervention
+can disturb the word on that same visit. Ordinary runs use no edits.
+
+The requests are supplied at initialization. Turning a generated
+answer into a fresh request or a rewrite of an unvisited slot is
+still open. See also [prefix parity routing](RANK.md).

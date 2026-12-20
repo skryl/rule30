@@ -2,7 +2,7 @@
 
 Octave carries one of eight values between command slots. Any function
 from these eight values to themselves has a fixed-width implementation.
-Three results use this register.
+Four results use this register.
 
 - [Three counter instructions](../../../Rule30/LampStopOctaveBinaryAlarm.lean)
   run on two arbitrarily long binary words, one copy of each. A fixed
@@ -13,7 +13,10 @@ Three results use this register.
   can control future rounds.
 - [Signed lookups](LOOKUP.md) feed a generated Octave bit to a finite
   series of tables. Each stationary first report selects the sign of
-  the next count. The last first report is at site zero.
+  the next count. The final station is at site zero.
+- [The variable-date alarm](WATCH.md) reports if any state after a
+  unary command was high. A single fixed word stays absent forever
+  if all of those states were low.
 
 The repeated machine has only eight register states. The three-instruction
 machine does not feed updated, unbounded counters into a fourth instruction.

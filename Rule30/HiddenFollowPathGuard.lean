@@ -18,7 +18,7 @@ open Bridge (Arrival)
 def guard (b : Bool) : Nat → Nat → Nat → Nat → Nat → Bool
   | 0,_,_,_,_ => true
   | r+1,p,n,a,c =>
-    decide (r+1-144≤n) && Packet.agree (r+1-144) a (body b p) &&
+    decide (r+1-3≤n) && Packet.agree (r+1-3) a (body b p) &&
       guard b r (p+1) (n-2+(c &&& 7)) (update 1 a) (c >>> 67)
 
 set_option maxRecDepth 24000
@@ -34,8 +34,8 @@ variable {n a m c r t p q z w : Nat}
 
 theorem shorter
     (u : Ending.check w z r n a m c=true) (v : guard b r p n a c=true)
-    (l : t+144<r) :
-    Ending.check (r-t-144) (body b (p+t)) t n a m c=true := by
+    (l : t+3<r) :
+    Ending.check (r-t-3) (body b (p+t)) t n a m c=true := by
   induction r generalizing n a m p t c with
   | zero => omega
   | succ r ih =>
@@ -50,14 +50,14 @@ theorem shorter
 
 theorem protected_cells (h : Ending.Prefix x n a m)
     (u : Ending.check w z r n a m c=true) (v : guard b r p n a c=true)
-    (l : q+t+144<r) :
+    (l : q+t+3<r) :
     frame x t q=(body b (p+t)).testBit q := by
   have e := (h.advance (shorter u v (t:=t) (by omega))).1 q (by omega)
   rw [Int.zero_add] at e
   exact e.symm
 
 theorem insulated (h : s.On x j) (g : Strip x (j-↑(span b)) (span b) (body b s.phase))
-    (l : q+t+144<s.cost b) :
+    (l : q+t+3<s.cost b) :
     frame x t (j-↑(span b)+↑q)=(body b (s.phase+t)).testBit q := by
   let k := j-↑(span b)
   have r : Has (view x k) 0 (span b) (body b s.phase) := by
@@ -75,7 +75,7 @@ theorem insulated (h : s.On x j) (g : Strip x (j-↑(span b)) (span b) (body b s
 
 theorem protected_plate (h : Arrival x j p s r)
     (g : Strip x (j-↑(span b)) (span b) (body b p))
-    (u : q<span b) (l : q+t+144<r+s.cost b) :
+    (u : q<span b) (l : q+t+3<r+s.cost b) :
     frame x t (j-↑(span b)+↑q)=(body b (p+t)).testBit q := by
   have a : Cold x j p [b] := ⟨g,trivial⟩
   by_cases e : t≤r

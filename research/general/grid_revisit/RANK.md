@@ -84,3 +84,5 @@ unbounded memory nor a general halt criterion.
 - [First markers and silence](../../../Rule30/GridRevisitPhaseDelayRankRoute.lean)
 - [Both windows and their controlling bit](../../../Rule30/GridRevisitPhaseDelayRankDecision.lean)
 - [Replay](grid_revisit_phase_delay_rank.py) and [tests](../../../tests/python/general/test_grid_revisit_phase_delay_rank.py)
+
+For single-cell memory and request pins with a common answer station, see [the latch](LATCH.md).
