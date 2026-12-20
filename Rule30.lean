@@ -3410,3 +3410,7 @@ import Rule30.HiddenIndexJoin
 import Rule30.HiddenIndexRegister
 import Rule30.HiddenIndexSelect
 import Rule30.HiddenIndexTape
+
+import Rule30.TrackSpoolSource
+import Rule30.TrackSpoolClock
+import Rule30.TrackSpoolTape

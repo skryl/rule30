@@ -125892,3 +125892,32 @@ audit_batch {
 #print axioms Rule30.HiddenIndex.front
 #print axioms Rule30.HiddenIndex.load
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.lengths
+#print axioms Rule30.TrackSpool.width
+#print axioms Rule30.TrackSpool.active
+#print axioms Rule30.TrackSpool.returned
+#print axioms Rule30.TrackSpool.even
+#print axioms Rule30.TrackSpool.tape
+#print axioms Rule30.TrackSpool.generation
+#print axioms Rule30.TrackSpool.count
+#print axioms Rule30.TrackSpool.alive
+#print axioms Rule30.TrackSpool.copy
+#print axioms Rule30.TrackSpool.round
+#print axioms Rule30.TrackSpool.collapse
+#print axioms Rule30.TrackSpool.base
+#print axioms Rule30.TrackSpool.later
+#print axioms Rule30.TrackSpool.next
+#print axioms Rule30.TrackSpool.measured
+#print axioms Rule30.TrackSpool.raw
+#print axioms Rule30.TrackSpool.suffix
+#print axioms Rule30.TrackSpool.project
+#print axioms Rule30.TrackSpool.pattern
+#print axioms Rule30.TrackSpool.window
+#print axioms Rule30.TrackSpool.ordered
+#print axioms Rule30.TrackSpool.periodic
+#print axioms Rule30.TrackSpool.literal
+#print axioms Rule30.TrackSpool.configuration
+#print axioms Rule30.TrackSpool.transition
+#print axioms Rule30.TrackSpool.sizes
+}
