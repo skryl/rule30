@@ -4,6 +4,7 @@
 **[Circuits](https://rule30.computer/#circuits)** ·
 **[Structures](https://rule30.computer/#structures)** ·
 **[Universality approaches](https://rule30.computer/#proof)** ·
+**[Complexity](https://rule30.computer/#proof?route=complexity)** ·
 **[Book (PDF)](https://rule30.computer/rule30-computer.pdf)** ·
 **[Book source (TeX)](https://rule30.computer/rule30-book-source.tar.gz)**
 
@@ -12,6 +13,22 @@ program? [Watch a two-bit register print `RULE 30`](https://rule30.computer/).
 The initial row holds two input bits and 56 instructions. For 316 ticks,
 each cell applies `left XOR (center OR right)`. The simulator reads one
 output bit per instruction and groups the bits into seven characters.
+
+## What can one row compute?
+
+**[Any NC¹ computation](research/general/complexity/BALANCED.md)** fits
+in a polynomial-length row. This covers circuits of logarithmic depth
+with bounded fan-in and shared gates. Each cell starts as a constant,
+an input bit or its complement. After a fixed number of ticks, one
+ordinary cell gives the answer. The [Lean proof](Rule30/ComplexityCircuit.lean)
+checks the input restriction, output and polynomial cost. This gives
+a lower bound for predicting Rule 30 from arbitrary initial rows.
+
+See the [complexity results](research/general/complexity/README.md)
+for linear-time majority, quantified questions about many possible
+starts and the distinction between a physical row and a compressed
+queue. Simulating general polynomial-time circuits at polynomial
+cost remains open here.
 
 ## Is Rule 30 universal?
 

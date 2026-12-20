@@ -418,6 +418,7 @@ export const studies=[
   ["COMPASS_TURN", "Two records choose which word to change", "", "compass/turn"],
   ["COMPASS_WINCH", "A single forward pair reads, scans and writes", "", "compass/winch"],
   ["COMPASS_WRITE", "Two writes and an active read on one Rule 30 orbit", "", "compass/write"],
+  ["COMPLEXITY", "Computational complexity in Rule 30", "", "general/complexity"],
   ["CONTROL", "Registers that change during a countdown", "#circuits?demo=programs&mode=toffoli&word=B3&state=3", "general/control"],
   ["COOK", "Which words can distinguish a halt?", "", "general/cook"],
   ["COOK_CLOCK", "Can a repeating clock screen out false alarms?", "", "general/cook_clock"],

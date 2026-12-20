@@ -7,9 +7,10 @@ sweeps. The answer is the third bit from the rear of the queue at that
 sweep, with a missing bit counted as false.
 
 This is a result about the [cyclic tag source](../../../Rule30/ForwardLoomBobbin.lean).
-The grammar can describe an exponentially long queue. The result does
-not establish PSPACE-hardness with an explicit initial word, an ordinary
-Rule 30 prediction result, or unbounded Turing universality. In particular,
+The grammar can describe an exponentially long queue. With an
+explicit initial queue we obtain a separate NC¹ lower bound below.
+PSPACE-hardness on explicit queues, transfer to ordinary Rule 30, and
+unbounded Turing universality remain open for this argument. In particular,
 the number of individual commands in a sweep is data-dependent.
 
 ## Exact problem
@@ -207,13 +208,55 @@ are handled by the same procedure. This proves membership in PSPACE
 for unary t. The executable function `stream` implements this
 algorithm, which can take exponential time.
 
-The Lean modules establish correctness of the compiled *expanded*
-binary word. The machine-complexity arguments and the connection to
-standard TQBF hardness above are mathematical proofs outside Lean.
+The Lean [grammar](../../../Rule30/BobbinLogicReturnComplexityGrammar.lean),
+[template costs](../../../Rule30/BobbinLogicReturnComplexityCost.lean)
+and [reduction theorem](../../../Rule30/BobbinLogicReturnComplexityBound.lean)
+give a joint bound for the very same binary queue and query. With d=m,
+`Grammar.reduction` starts from three nodes (empty, low and high) and
+uses at most **12,000(m+n+1)²** concatenations. Each concatenation
+references two prior nodes. The membership algorithm, logspace
+uniformity argument and the connection to standard TQBF hardness above
+are mathematical proofs outside Lean.
 Group commutators and compressed word problems have substantial prior
 literature, including [Bartholdi, Figelius, Lohrey and Weiß](https://doi.org/10.1145/3569708).
 The decision problem here asks about a specified binary bit in one
 fixed cyclic tag process.
+
+## Explicit queues and NC¹
+
+There is also a grammar-free result.
+[`Rows.explicit`](../../../Rule30/BobbinLogicReturnComplexityWidth.lean)
+proves that every NAND formula of depth d has a list of at most
+**5(60^(d+1)+1)** binary input positions. Each position is a constant
+or a single uncomplemented input variable. One layout serves all
+assignments. The third symbol from the rear after exactly d+2 sweeps
+is the formula value.
+
+Why does the explicit size stay manageable at logarithmic depth?
+A naive expansion of all the nested inverses would pay a factor
+exponential in d at every level. Instead [keep both orientations](../../../Rule30/BobbinLogicReturnComplexityRows.lean)
+of each subformula. The inverse of an action U V uses the inverse
+of V followed by the inverse of U. Apply the 5^(d+1)−1 repetition
+only to the primitive words. A variable controls all the one-hot
+slots in its primitive, changing a disabled slot to five lows.
+Each five-bit block has the same width for every assignment.
+
+The [NAND compiler](../../../Rule30/BobbinLogicReturnComplexityNand.lean)
+has an exact recurrence. Put H=d+1. For a leaf at level i the total
+number of slots in the forward and reverse lists is 5^H·6^i. Given
+children of total widths A and B at level i, the next pair has width
+2A+4B+5·5^H·6^(i+1). This is at most 5^H·12^(i+2) by induction.
+Use only the forward list, append a single fixed marker and multiply
+by five to count literal bits.
+
+Unrolling a bounded-fan-in circuit of depth O(log n) gives a NAND
+formula of depth O(log n) with at most polynomially many leaves.
+The displayed bound is polynomial in n, and hence the explicit
+prediction problem is NC¹-hard under **nonuniform positive
+projections**, including when both the horizon and all but the
+copied input positions are constants of the family. No claim about
+uniform reduction costs, P-hardness, or NC¹ membership follows
+from this observation.
 
 ## Replay
 
@@ -223,8 +266,9 @@ From the repository root, run
 python -m research.bobbin.logic_return.bobbin_logic_return_complexity E 0 --run
 python -m research.bobbin.logic_return.bobbin_logic_return_complexity A 0 --run
 python -m research.bobbin.logic_return.bobbin_logic_return_complexity EA '(0,1)'
-python -m unittest discover -s tests/python/bobbin -p test_bobbin_logic_return_complexity.py
-lake build Rule30.BobbinLogicReturnComplexityBinary
+python -m research.bobbin.logic_return.bobbin_logic_return_complexity_rows '((0,1),(2,True))' --input 110
+python -m unittest discover -s tests/python/bobbin -p 'test_bobbin_logic_return_complexity*.py'
+lake build Rule30.BobbinLogicReturnComplexityBound Rule30.BobbinLogicReturnComplexityWidth
 ```
 
 The first two examples yield true and false after nine sweeps.
@@ -234,3 +278,8 @@ common nodes for convenience. Its exact `--run` replay applies the five
 binary appendants to shared words at every sweep. This faster method
 can use exponential memory. Use it only on tiny examples. The third
 example builds a two-quantifier grammar without replay.
+
+The fourth example is a literal 112,685-bit queue computing
+`(x AND y) OR z`. On input 110 it executes 166,271 commands in four
+sweeps and ends in `00100`. All eight inputs are checked by raw
+source replay in the tests.
