@@ -90,3 +90,6 @@ returns 3 through 6 and zeros again starting at return 7.
 The native runner samples exact light cones. A packed reference
 checks shorter examples. The [certificate generator](hidden_tile_follow_tap.py)
 reproduces the [Lean tables](../../../Rule30/HiddenFollowPhaseTapCheck.lean).
+
+The [clocked instruction tape](SCRIPT.md) now performs autonomous
+hold, write-zero and write-one operations on this register.

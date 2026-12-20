@@ -1,5 +1,9 @@
 # Mixed inputs with a stationary exhaustion signal
 
+See [generated records and their causal effect](RECORDS.md) for the
+earlier observation at ticks 0, 1 and 54 and complete record changes
+that reverse the stationary signal.
+
 The [streamed phase experiment](LOOM.md) has a version where the pulse
 means **the source cyclic tag system eventually runs out of tape**.
 The eight appendants are fixed. Any binary input of length L uses

@@ -3890,3 +3890,21 @@ import Rule30.HiddenFollowPhaseTapCore
 import Rule30.HiddenFollowPhaseTapReturn
 import Rule30.HiddenFollowPhaseTapInput
 import Rule30.HiddenFollowPhaseTapOrbit
+
+import Rule30.HiddenFollowPhaseRest
+import Rule30.HiddenFollowPhaseRestCheck
+import Rule30.HiddenFollowPhaseScript
+import Rule30.HiddenFollowPhaseScriptRun
+import Rule30.HiddenFollowPhaseScriptSlot
+import Rule30.HiddenFollowPhaseScriptInput
+import Rule30.HiddenFollowPhaseScriptOrbit
+import Rule30.HiddenFollowPhaseScriptControl
+import Rule30.HiddenFollowPhaseScriptPins
+import Rule30.LampStopShuttleFan
+import Rule30.LampStopShuttleFanPath
+import Rule30.LampStopShuttleRelay
+import Rule30.GridRevisitPhaseRegister
+import Rule30.GridRevisitPhaseControl
+import Rule30.GridRevisitPhaseCircuit
+import Rule30.GridRevisitPhaseDecision
+import Rule30.GridRevisitPhasePins

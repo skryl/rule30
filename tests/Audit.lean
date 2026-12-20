@@ -129227,3 +129227,112 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.HiddenFollow.Phase.Tap.causal
 }
+audit_batch {
+#print axioms Rule30.HiddenFollow.Phase.Rest.cycle
+#print axioms Rule30.HiddenFollow.Phase.Rest.parts
+#print axioms Rule30.HiddenFollow.Phase.Rest.Quiet.west
+#print axioms Rule30.HiddenFollow.Phase.Rest.Quiet.next
+#print axioms Rule30.HiddenFollow.Phase.Rest.verified
+#print axioms Rule30.HiddenFollow.Phase.Rest.flight
+#print axioms Rule30.HiddenFollow.Phase.Script.Symbol.cycle
+#print axioms Rule30.HiddenFollow.Phase.Script.Symbol.At.west
+#print axioms Rule30.HiddenFollow.Phase.Script.Symbol.At.rephase
+#print axioms Rule30.HiddenFollow.Phase.Script.Symbol.At.next
+#print axioms Rule30.HiddenFollow.Phase.Script.Symbol.At.go
+#print axioms Rule30.HiddenFollow.Phase.Script.Deck.rephase
+#print axioms Rule30.HiddenFollow.Phase.Script.Deck.advance
+#print axioms Rule30.HiddenFollow.Phase.Script.Deck.wait
+#print axioms Rule30.HiddenFollow.Phase.Script.Deck.run
+#print axioms Rule30.HiddenFollow.Phase.Script.Deck.read
+#print axioms Rule30.HiddenFollow.Phase.Script.Live.read
+#print axioms Rule30.HiddenFollow.Phase.Script.balanced
+#print axioms Rule30.HiddenFollow.Phase.Script.Live.slot
+#print axioms Rule30.HiddenFollow.Phase.Script.Deck.congr
+#print axioms Rule30.HiddenFollow.Phase.Script.installed
+#print axioms Rule30.HiddenFollow.Phase.Script.untouched
+#print axioms Rule30.HiddenFollow.Phase.Script.sum
+#print axioms Rule30.HiddenFollow.Phase.Script.shape
+#print axioms Rule30.HiddenFollow.Phase.Script.drop
+#print axioms Rule30.HiddenFollow.Phase.Script.loaded
+#print axioms Rule30.HiddenFollow.Phase.Script.exterior
+#print axioms Rule30.HiddenFollow.Phase.Script.boot
+#print axioms Rule30.HiddenFollow.Phase.Script.Live.run
+#print axioms Rule30.HiddenFollow.Phase.Script.orbit
+#print axioms Rule30.HiddenFollow.Phase.Script.retain
+#print axioms Rule30.HiddenFollow.Phase.Script.Live.assign
+}
+audit_batch {
+#print axioms Rule30.HiddenFollow.Phase.Script.causal
+#print axioms Rule30.HiddenFollow.Phase.Script.pin_check
+#print axioms Rule30.HiddenFollow.Phase.Script.pin
+#print axioms Rule30.HiddenFollow.Phase.Script.Deck.skip
+#print axioms Rule30.HiddenFollow.Phase.Script.Deck.pin
+#print axioms Rule30.HiddenFollow.Phase.Script.prior_size
+#print axioms Rule30.HiddenFollow.Phase.Script.Deck.opcode
+#print axioms Rule30.HiddenFollow.Phase.Script.tape_append
+#print axioms Rule30.HiddenFollow.Phase.Script.pins
+#print axioms Rule30.LampStop.Shuttle.Fan.distinct
+#print axioms Rule30.LampStop.Shuttle.Fan.ageBound
+#print axioms Rule30.LampStop.Shuttle.Fan.observe
+#print axioms Rule30.LampStop.Shuttle.Fan.read
+#print axioms Rule30.LampStop.Shuttle.Fan.early
+#print axioms Rule30.LampStop.Shuttle.Fan.recover
+#print axioms Rule30.LampStop.Shuttle.Fan.history
+#print axioms Rule30.LampStop.Shuttle.Fan.causal
+#print axioms Rule30.LampStop.Shuttle.Relay.calendarLater
+#print axioms Rule30.LampStop.Shuttle.Relay.increasing
+#print axioms Rule30.LampStop.Shuttle.Relay.family
+#print axioms Rule30.LampStop.Shuttle.Relay.shown
+#print axioms Rule30.LampStop.Shuttle.Relay.recover
+#print axioms Rule30.LampStop.Shuttle.Relay.after
+#print axioms Rule30.LampStop.Shuttle.Relay.displayed
+#print axioms Rule30.LampStop.Shuttle.Relay.train
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Sentry.resume
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.code_append
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.width_append
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.duration_append
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.pick
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.boot
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.Live.depart
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.Live.advance
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.Live.follow
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.Live.write
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.Live.physical
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.lengths
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.shape
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.align
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.padding_cost
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.suffix_cost
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.code_cost
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.cost
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.total
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.loaded
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.west
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.exterior
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.source
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.launch
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.arrival
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.fires
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.signal
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.entered
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.report
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.update
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.length_suffix
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.period
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.room
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.budget
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.active
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.diagnostic
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.propagate
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.controls
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.pin
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.stored
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.operand
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.raw
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.last
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.terminal
+}

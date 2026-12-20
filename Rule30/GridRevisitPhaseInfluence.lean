@@ -80,26 +80,62 @@ theorem stable (u : ∀i,i<j → x i=y i)
     · rw [e _ (by omega),Int.sub_add_cancel,z.1]
     rw [e _ (by omega),e _ (by omega)]
 
-private theorem reached {d : Nat} (q : 155≤d)
-    (h : ∀i,i<Dock.port d → run x (d-155) i=Dock.terminal d i) (s : Nat) :
-    detector.fires (run x s) ↔ s+155=Dock.date d ∧ run x (d-155) (Dock.port d)=false := by
-  let b := run x (d-155) (Dock.port d)
-  have v : Turn.State (run x (d-155)) (Dock.size d) b [Dock.invert] := ⟨rfl,h⟩
+private theorem reached {d k : Nat} (q : k≤d)
+    (h : ∀i,i<Dock.port d → run x (d-k) i=Dock.terminal d i) (s : Nat) :
+    detector.fires (run x s) ↔ s+k=Dock.date d ∧ run x (d-k) (Dock.port d)=false := by
+  let b := run x (d-k) (Dock.port d)
+  have v : Turn.State (run x (d-k)) (Dock.size d) b [Dock.invert] := ⟨rfl,h⟩
   have z := v.next
   have w : ∀i,i<Turn.port (Dock.size d) →
-      run x (d-155+78) i=Turn.dock (Dock.size d) i := by
+      run x (d-k+78) i=Turn.dock (Dock.size d) i := by
     rw [run_add]
     simpa [Turn.origin,Turn.chain] using z.2
-  have u : run x (d-155+78) (Turn.port (Dock.size d))=(!b) := by
+  have u : run x (d-k+78) (Turn.port (Dock.size d))=(!b) := by
     rw [run_add,←show Turn.origin (Dock.size d) [].length=Turn.port (Dock.size d) by
       simp [Turn.origin],z.1]
     simp [Dock.invert,Turn.Command.action]
-  rw [←show b=run x (d-155) (Dock.port d) by rfl,show (b=false) ↔ (!b)=true by simp,←u,
-      show (s+155=Dock.date d) ↔ s=Turn.report (Dock.size d) (d-155+78) by
+  rw [←show b=run x (d-k) (Dock.port d) by rfl,show (b=false) ↔ (!b)=true by simp,←u,
+      show (s+k=Dock.date d) ↔ s=Turn.report (Dock.size d) (d-k+78) by
         unfold Dock.date Turn.report;omega]
   apply Turn.alarm _ (by unfold Dock.size;omega)
   rw [run_add]
   exact Turn.docked w
+
+theorem resume {d k a : Nat} (big : k≤d)
+    (west : ∀i,i<Dock.seam d → x i=Dock.receiver p d i)
+    (g : ∀i,i<d → Border (frame x i) (Dock.seam d) (p+i))
+    (before : ∀i,i<Dock.seam d+↑k → y i=run x k i)
+    (w : ∀i,i<a → Border (frame y i) (Dock.seam d+↑k) (p+k+i))
+    (m : State.low.On (frame y a) (Dock.seam d+↑k))
+    (lo : d≤a+k) (align : (p+d)%34=18) (s : Nat) :
+    detector.fires (run y s) ↔ s+k=Dock.date d ∧ a+k=d := by
+  have past := Dock.realized west g
+  have old (i : Nat) (bnd : i<d-k) :
+      Border (frame (run x k) i) (Dock.seam d+↑k) (p+k+i) := by
+    obtain ⟨v,z,o⟩ := g (k+i) (by omega)
+    refine ⟨v,fun j hj => ?_,by rw [Nat.add_assoc];exact o⟩
+    have h := z j hj
+    rw [frame,run_add,show Dock.seam d+↑j+↑(k+i:Nat)=Dock.seam d+↑k+↑j+↑i by omega] at h
+    exact h
+  have equal := stable before (fun i hi => w i (by omega)) old
+  have terminal : ∀i,i<Dock.port d → run y (d-k) i=Dock.terminal d i := by
+    intro i hi
+    have u := equal (i-↑(d-k:Nat)) (by unfold Dock.seam;omega)
+    rw [frame,frame,Int.sub_add_cancel,←run_add,show k+(d-k)=d by omega] at u
+    exact u.trans (past i hi)
+  rw [reached big terminal]
+  have obs : Dock.seam d+↑k+↑(d-k:Nat)=Dock.port d := by unfold Dock.seam;omega
+  by_cases hit : a+k=d
+  · have h := m 0 (by decide)
+    rw [Int.natCast_zero,Int.add_zero,frame,show a=d-k by omega,obs] at h
+    have good : run y (d-k) (Dock.port d)=false := h
+    simp [hit,good]
+  obtain ⟨v,z,o⟩ := (w (d-k) (by omega)).small
+  have h := z 0 (by decide)
+  rw [Int.natCast_zero,Int.add_zero,frame,obs] at h
+  rw [pair,show (p+k+(d-k))%34=18 by omega] at o
+  have v1 := (by decide : ∀v : Fin 4,eff v.val=3 → v.val.testBit 0=true) v o
+  simp [h,v1,hit]
 
 theorem diagnostic (a b c f : Bool) (ss : List Slot) (d : Bool) (s : Nat) :
     detector.fires (run (edited a b c f ss d) s) ↔
@@ -111,37 +147,11 @@ theorem diagnostic (a b c f : Bool) (ss : List Slot) (d : Bool) (s : Nat) :
   have q := (earliest ss _ _ _ t e).1
   obtain ⟨_,u,l,w,m⟩ := route a b c f ss d
   obtain ⟨lo,k⟩ := earliest ss d c f (u+155) l
-  have past := Dock.realized (west a b c f ss) (fun i h => g i (by omega))
   have before : ∀i,i<z → edited a b c f ss d i=run (row a b c f ss) 155 i := by
     intro i hi
     rw [edited,Relay.put,if_neg (by unfold z r site shift edge at *;omega)]
-  have old (i : Nat) (bnd : i<r-155) :
-      Border (frame (run (row a b c f ss) 155) i) z (phase ss.length+155+i) := by
-    obtain ⟨v,y,o⟩ := g (155+i) (by unfold r at bnd;omega)
-    refine ⟨v,fun j hj => ?_,by rw [Nat.add_assoc];exact o⟩
-    have h := y j hj
-    rw [frame,run_add,show Dock.seam (time ss.length)+↑j+↑(155+i:Nat)=z+↑j+↑i by
-      unfold z r;omega] at h
-    exact h
-  have equal := stable before (fun i hi => w i (by unfold r at hi;omega)) old
-  have a1 : ∀i,i<Dock.port r → run (edited a b c f ss d) (r-155) i=Dock.terminal r i := by
-    intro i hi
-    have m := equal (i-↑(r-155:Nat)) (by unfold z Dock.seam;omega)
-    rw [frame,frame,Int.sub_add_cancel,←run_add,show 155+(r-155)=r by omega] at m
-    exact m.trans (past i hi)
-  rw [reached big a1,←k]
-  have obs : z+↑(r-155:Nat)=Dock.port r := by unfold z Dock.seam;omega
-  by_cases hit : u+155=time ss.length
-  · have h := m 0 (by decide)
-    rw [Int.natCast_zero,Int.add_zero,frame,show u=r-155 by unfold r;omega,obs] at h
-    have good : run (edited a b c f ss d) (r-155) (Dock.port r)=false := h
-    simp [hit,good,date]
-    rfl
-  obtain ⟨v,y,o⟩ := (w (r-155) (by unfold r;omega)).small
-  have h := y 0 (by decide)
-  rw [Int.natCast_zero,Int.add_zero,frame,obs] at h
-  rw [pair,show (phase ss.length+155+(r-155))%34=18 by unfold r time phase;omega] at o
-  have v1 := (by decide : ∀v : Fin 4,eff v.val=3 → v.val.testBit 0=true) v o
-  simp [h,v1,hit]
+  rw [resume big (west a b c f ss) (fun i h => g i (by omega)) before w m lo
+        (by unfold phase r time;omega),k]
+  rfl
 
 end Rule30.Grid.Revisit.PhaseCounter.Sentry
