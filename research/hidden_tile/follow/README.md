@@ -1,5 +1,7 @@
 # Reading a second bit at a stored address
 
+[Next experiment · Generate the address with an AND gate during the run](COMPUTED.md)
+
 One cell requests a lookup. Three disjoint parts of an 80-cell record
 hold an address A and two bits B and C. On an ordinary Rule 30 run,
 the reached address chooses **B if zero, C if one**. The same fixed
@@ -87,6 +89,6 @@ interval. Lean proves the infinite negative cases.
 This lookup has two possible destinations in one record. The address
 starts as an input and the receiver operates once. The [earlier indexed
 tape](../index/README.md) uses another layout with an arbitrary
-preselected index. Extending the present mechanism to generated
-addresses, fresh writes and repeated reads over unbounded storage
-remains open.
+preselected index. The [computed variant](COMPUTED.md) generates the address from
+two operands. Fresh writes and repeated reads over unbounded storage
+remain open.

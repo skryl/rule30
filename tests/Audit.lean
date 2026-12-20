@@ -126148,3 +126148,50 @@ audit_batch {
 #print axioms Rule30.TrackBeaconGrowth.joint
 #print axioms Rule30.TrackBeaconGrowth.loss
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Demo.one
+#print axioms Rule30.Grid.Revisit.Demo.literal
+#print axioms Rule30.Grid.Revisit.Demo.check
+#print axioms Rule30.Grid.Revisit.Demo.window
+#print axioms Rule30.Grid.Revisit.Demo.cells
+#print axioms Rule30.Grid.Revisit.Demo.gate
+#print axioms Rule30.Grid.Revisit.Demo.writes
+#print axioms Rule30.Grid.Revisit.Demo.use_again
+#print axioms Rule30.Grid.Revisit.recurrent
+#print axioms Rule30.Grid.Revisit.at_slot
+#print axioms Rule30.Grid.Revisit.blank
+#print axioms Rule30.Grid.Revisit.all_slots
+#print axioms Rule30.Grid.Revisit.outside
+#print axioms Rule30.Grid.Revisit.records
+#print axioms Rule30.HiddenFollow.Computed.sound
+#print axioms Rule30.HiddenFollow.Computed.boundary
+#print axioms Rule30.HiddenFollow.Computed.cells
+#print axioms Rule30.HiddenFollow.Computed.Stored.pair
+#print axioms Rule30.HiddenFollow.Computed.Stored.history
+#print axioms Rule30.HiddenFollow.Computed.Stored.read
+#print axioms Rule30.HiddenFollow.Computed.layout
+#print axioms Rule30.HiddenFollow.Computed.lower
+#print axioms Rule30.HiddenFollow.Computed.upper
+#print axioms Rule30.HiddenFollow.Computed.ready
+#print axioms Rule30.HiddenFollow.Computed.Live.dock
+#print axioms Rule30.HiddenFollow.Computed.Live.test
+#print axioms Rule30.HiddenFollow.Computed.verdict
+#print axioms Rule30.HiddenFollow.Computed.alarm
+#print axioms Rule30.HiddenFollow.Computed.trials
+#print axioms Rule30.HiddenFollow.Computed.trialWord
+#print axioms Rule30.HiddenFollow.Computed.copied
+#print axioms Rule30.HiddenFollow.Computed.reportTrial
+}
+audit_batch {
+#print axioms Rule30.HiddenFollow.Computed.reverse
+#print axioms Rule30.HiddenFollow.Computed.suffix
+#print axioms Rule30.HiddenFollow.Computed.tail
+#print axioms Rule30.HiddenFollow.Computed.idle
+#print axioms Rule30.HiddenFollow.Computed.retained
+#print axioms Rule30.HiddenFollow.Computed.unchanged
+#print axioms Rule30.HiddenFollow.Computed.oneChange
+#print axioms Rule30.HiddenFollow.Computed.masks
+#print axioms Rule30.HiddenFollow.Computed.toggles
+#print axioms Rule30.HiddenFollow.Computed.later
+#print axioms Rule30.HiddenFollow.Computed.entries
+}

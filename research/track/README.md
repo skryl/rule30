@@ -17,6 +17,7 @@ python3 -m research.catalog --find TRACK_SNAPSHOT_COOK
 | [One stationary halt word on the assisted eight-phase film](aria/README.md) | [track_aria.py](aria/track_aria.py) | [1 of 7](../../Rule30/TrackAriaResult.lean "Rule30.TrackAriaResult") |
 | [Five observations of one moving ray](beacon/README.md) | [track_beacon.py](beacon/track_beacon.py) | [Open](../../Rule30/TrackBeaconTwo.lean "Rule30.TrackBeaconTwo") |
 | [A stationary alarm for a four-label interpreter](beacon_contact/README.md) | [track_beacon_contact.py](beacon_contact/track_beacon_contact.py) | [1 of 9](../../Rule30/TrackBeaconContact.lean "Rule30.TrackBeaconContact") |
+| [One generated bit controls a heartbeat and growing eight-rule readings](beacon_growth/README.md) | [track_beacon_growth.py](beacon_growth/track_beacon_growth.py) | [1 of 4](../../Rule30/TrackBeaconGrowthResult.lean "Rule30.TrackBeaconGrowthResult") |
 | [Three sites identify a singleton, and a late reset can fake the whole run](beacon_limit/README.md) | [track_beacon_limit.py](beacon_limit/track_beacon_limit.py) | [1 of 9](../../Rule30/TrackBeaconSpacing.lean "Rule30.TrackBeaconSpacing") |
 | [A periodic gate still accepts the wrong eight-phase input](beacon_phase/README.md) | [track_beacon_phase.py](beacon_phase/track_beacon_phase.py) | [1 of 10](../../Rule30/TrackBeaconLength.lean "Rule30.TrackBeaconLength") |
 | [When a proposed eight-phase connection can be ruled out](boundary/README.md) | [track_boundary.py](boundary/track_boundary.py) | [1 of 5](../../Rule30/TrackBoundaryTest.lean "Rule30.TrackBoundaryTest") |

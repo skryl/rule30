@@ -29,7 +29,7 @@ def record(request, address, first, second):
 
 
 @lru_cache(maxsize=3)
-def receiver(n):
+def receiver(n, tone=TONE):
     """One fixed western half-row for the given distance, independent of all four bits."""
     if not isinstance(n, int) or n < 149:
         raise ValueError("receiver parameter must be at least 149")
@@ -38,7 +38,7 @@ def receiver(n):
     cold = (WORDS[0] * (3 * n + 1))[-(78 * n + 1):]
     terminal = _inverse(tape, 68 * n + 10, DRIVE) + cold
     dock = _under(terminal, 69) + packet("I")
-    return _inverse(dock, 62, TONE)
+    return _inverse(dock, len(tone), tone)
 
 
 def install(request, address, first, second, *, n=149):

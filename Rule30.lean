@@ -3445,3 +3445,10 @@ import Rule30.TrackBeaconGrowthTape
 import Rule30.TrackSpoolBranch
 
 import Rule30.TrackBeaconGrowthResult
+
+import Rule30.GridRevisitDemo
+import Rule30.GridRevisitTape
+import Rule30.HiddenFollowCompute
+import Rule30.HiddenFollowSite
+import Rule30.HiddenFollowCausal
+import Rule30.HiddenFollowStore

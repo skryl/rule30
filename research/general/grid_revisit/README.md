@@ -1,0 +1,85 @@
+# A record controls repeated writes at fixed sites
+
+Two ordinary Rule 30 runs differ at **one initial site, −76**.
+In the first run a gate toggles a bit to write `RULE 30` at site 1.
+At exactly those dates in the second run the gate keeps its input
+and writes the complementary bit. Both programs start between identical
+period-seven exteriors. Neither running row receives any further input.
+
+## The 16-tick replay
+
+Use the [literal program](../grid_feedback/README.md) with key `0x96`
+and arguments `01110`. The first record has 25 zero toggles. The
+second changes just the first data toggle. All 25 interleaved switch
+toggles are zero on both rows. A common 898-bit suffix supplies the
+rest of the program.
+
+At tick T = 141 + 16i for i from 0 through 55, let d be bit i of the
+message, starting with the high bit of R, and let a be its complement.
+
+| Run | Sites −1 through 3 at T | Site 2 at T+1 | Site 1 at T+2 |
+| --- | --- | --- | --- |
+| Toggle | `aaa01` | d | d |
+| Hold | `aaa00` | a | a |
+
+Rule 30 computes the switch at site 3. All four other physical
+operands agree. Start from any such window and call the switch b.
+The one-tick and two-tick outputs are both a XOR b. In the toggle
+run, the next write to site 1 at T+4 also uses d. Changing that
+one newly written cell in a diagnostic copy reverses the later
+output. The [Lean certificate](../../../Rule30/GridRevisitDemo.lean)
+checks both complete input cones and the reuse law.
+
+The [search](grid_revisit.py) works offline. On the ray r at time t
+read site r+t. Each new ray is the running XOR of the OR of two
+known neighboring ray traces, with a freely chosen starting bit.
+The search packs times into integers and enumerates common suffixes.
+The replay then evolves the entire fixed row by spatial Rule 30
+updates. The [tests](../../../tests/python/general/test_grid_revisit.py)
+compare the resulting initial row with the kernel witness.
+
+## Arbitrarily many writes under a weaker timing condition
+
+The [long record result](../grid_feedback/MEMORY.md) chose one common
+switch word to distinguish any given pair of different records. Use
+length N = 2^(k+6) − 39. At tick 77 + 2N, site 3 distinguishes the
+pair for some such choice. Freeze the entire tape through that last
+data slot. The [extension theorem](../../../Rule30/GridRevisitTape.lean)
+now fixes one output site, 1 or 2, and which run toggles, before the
+requested output word or lower bound on the first date is known.
+
+For **any finite bit string** a further finite common suffix and
+selected dates suffice. At every one of those dates the chosen run
+toggles its incoming bit into the requested output. The other run
+holds its own incoming bit on the same dates. The two incoming bits
+can differ here. Arbitrarily large minimum gaps are allowed.
+
+1. A difference on a ray can recur arbitrarily late, since each
+   extra ray costs at most a doubling of the eastern
+   [return time](../../../Rule30/GridRevisitReturn.lean).
+2. To bring that difference back west to sites 2 or 3, set a
+   fresh shared bit to open a neighboring OR on one input only.
+   Either the next incoming bit already differs, or the next output
+   differs one tick later. The [path](../../../Rule30/GridRevisitPath.lean)
+   repeats this step while the difference is east of the station.
+3. At the station, a final shared bit determines the value of the
+   [toggle](../../../Rule30/GridRevisitWrite.lean). The ray of this
+   operation contains another difference. Later extensions leave
+   the entire operation intact.
+4. Give each of the four combinations of site and active input its
+   own finite list of target bits. Each visit shortens one list.
+   Some list empties. If every combination had an impossible request,
+   giving all four such requests at once would contradict this
+   [argument](../../../Rule30/GridRevisitSequence.lean).
+
+The proof selects a subsequence of visits. Other writes can occur in
+the gaps. The common suffix may depend on both records and the target
+word. The fixed 16-tick replay gives one stronger finite example.
+A constant-spacing construction on arbitrary inputs, growth without
+a precomputed suffix and an intrinsic halt signal remain open.
+
+```sh
+python3 -m research.general.grid_revisit.grid_revisit --suffix
+python3 -m unittest tests.python.general.test_grid_revisit
+lake build Rule30.GridRevisitTape Rule30.GridRevisitDemo
+```
