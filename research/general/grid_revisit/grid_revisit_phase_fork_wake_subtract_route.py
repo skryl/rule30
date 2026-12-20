@@ -91,3 +91,21 @@ def install(k, c, western, *, pad=SINGLE, base=None):
     row = ternary(0, 0, c, 0, k=k)
     patch = prefix(a, western, pad)
     return Row(patch+row.data[32:], J-len(patch), right=row.right)
+
+
+def stream(j, k, u, c):
+    """Initial core for a delayed infinite program, given its first pairs.
+
+    The diagonal input at site j-1 and tick date(k)+n is u[n]. Pass
+    two-character binary strings or integers 0 through 3. This returns
+    the exact row from j-2*(date(k)+len(u)) eastward. Earlier sites
+    depend on the continuation and are represented by zero here.
+    """
+    from research.general.lamp_stop.borrow import fit
+
+    digits = tuple(f"{q:02b}" if isinstance(q, int) else q for q in u)
+    data = install(k, c, fit(digits))
+    width = 2*(date(k)+len(digits))
+    extra = max(0, width-len(data.data))
+    copies = (extra+len(data.right)-1)//len(data.right)
+    return Row(data.data+data.right*copies, j-width, right=data.right)

@@ -138512,3 +138512,62 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Round.Cycles.western
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Round.fixed
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Landing.ready
+#print axioms Rule30.LampStop.Borrow.Landing.enable
+#print axioms Rule30.LampStop.Borrow.Landing.east
+#print axioms Rule30.LampStop.Borrow.Landing.arrived
+#print axioms Rule30.LampStop.Borrow.Landing.west
+#print axioms Rule30.LampStop.Borrow.Landing.alarm
+#print axioms Rule30.LampStop.Borrow.Landing.ever
+#print axioms Rule30.LampStop.Borrow.Landing.edit
+#print axioms Rule30.LampStop.Borrow.Landing.literal
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Stream.incoming
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Stream.initial
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Stream.reached
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Stream.contact
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Stream.shift
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Stream.translated
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Stream.read
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Landing.Wake.same
+#print axioms Rule30.LampStop.Borrow.Landing.Wake.entered
+#print axioms Rule30.LampStop.Borrow.Landing.Wake.ready
+#print axioms Rule30.LampStop.Borrow.Landing.Wake.west
+#print axioms Rule30.LampStop.Borrow.Landing.Wake.alarm
+#print axioms Rule30.LampStop.Borrow.Landing.Wake.edit
+#print axioms Rule30.TrackSpool.Spindle.Reel.pitchPos
+#print axioms Rule30.TrackSpool.Spindle.Reel.cell
+#print axioms Rule30.TrackSpool.Spindle.Reel.installed
+#print axioms Rule30.TrackSpool.Spindle.Reel.exterior
+#print axioms Rule30.TrackSpool.Spindle.Reel.inside
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.get
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.spare
+#print axioms Rule30.TrackSpool.Spindle.Reel.retainedGather
+#print axioms Rule30.TrackSpool.Spindle.Reel.selectedGather
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.bytes
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.records
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.write
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.read
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.xPhase
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.yPhase
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.zPhase
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.exit
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.agrees
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.through
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.selected
+#print axioms Rule30.TrackSpool.Spindle.Reel.count
+#print axioms Rule30.TrackSpool.Spindle.Reel.bitsY
+#print axioms Rule30.TrackSpool.Spindle.Reel.copyY
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.generated
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.reread
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.result
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Reel.Bank.successor
+#print axioms Rule30.TrackSpool.Spindle.Reel.through
+#print axioms Rule30.TrackSpool.Spindle.Reel.command
+#print axioms Rule30.TrackSpool.Spindle.Reel.fixed
+#print axioms Rule30.TrackSpool.Spindle.Reel.fixedInput
+}
