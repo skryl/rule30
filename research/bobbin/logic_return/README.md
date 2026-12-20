@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Launch any binary program when two independent stacks agree](Compare.md)
+
 [Why even finite Boolean combinations of context-free grammars cannot predict exhaustion](Pump.md)
 
 [Two independent counters exchange places on the running binary source](Rotate.md)

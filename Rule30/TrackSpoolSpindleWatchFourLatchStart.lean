@@ -14,7 +14,6 @@ def seed (c : Stage) (b : Bool) : Row := fun i =>
   if i<0 then c.pack (field layout 0) (-1-i).toNat
   else if i<8 then (letter b).testBit i.toNat else false
 
-
 def bits (c : Stage) (b : Bool) : Bits :=
   let x := turn c.resident c.cycles
   (x,x ^^ c.signal b)
@@ -39,7 +38,6 @@ theorem startStock (c : Stage) (b : Bool) :
   have s := h.ready.restored (mount z (u (i+1))).2
   rw [Stage.atPort] at s
   exact s i (by omega)
-
 
 theorem start (c : Stage) (b : Bool) :
     Active (frame (seed c b) (c.ticks+12)) (origin c-18) 0 (bits c b) := by

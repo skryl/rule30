@@ -109,3 +109,19 @@ The files under `Rule30/` have prefix `TrackSpoolSpindleWatch`.
 The equivalence to halting a two-counter program in `fixedInput` is a
 property of the mathematical source. The physical Rule 30 side of that
 theorem covers the specified finite prefix only.
+
+## Further operations in the same run
+
+A nonempty finite sequence of waiting registers and gate panels can
+repeat forever on an ultimately periodic western background.
+[Chain](../../../Rule30/TrackSpoolSpindleWatchChain.lean) composes unequal
+stages and [Periodic](../../../Rule30/TrackSpoolSpindleWatchPeriodic.lean)
+restores the controller without a reload. Each stage consumes the
+generated X byte from its predecessor.
+[Again](../../../Rule30/TrackSpoolSpindleWatchAgain.lean) proves that
+editing a generated marker still gives the specified future on that
+same program. These stages retain one bit between visits.
+
+A [two-bit variant](spindle_watch_four.md) instead keeps both operands
+at contact. An autonomous cycle makes two literal cells control one
+another, and a general compiler implements any function on the four states.
