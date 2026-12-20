@@ -27,6 +27,28 @@ The [research handoff](../research/project/handoff/README.md) records the latest
 summarizes the distinctions. A [Rule 60 control](../research/general/rule60_control/README.md)
 illustrates how much a width-based observer can do even with a linear update rule.
 
+## Which eight-rule program?
+
+Only one instruction varies in this family of tables. Its payload
+matters. The [general compiler](../Rule30/DoubleRelayBobbinTrackFixed.lean)
+uses a large fixed word encoding a universal program. The physical
+experiments with `01` and `0101` have a simpler outcome. On **every**
+Weave input at phase 0 or 4, [a terminating algorithm](../research/track/spool/settle.md)
+decides whether the tag queue runs dry. On infinite runs of the
+`0101` program, the tape eventually doubles a pure sequence of
+`01` pairs on every turn. This proof also covers arbitrary positive
+numbers d of repeated pairs, with growth factor d.
+
+A [mixed-input experiment](../research/general/lamp_stop/SHUTTLE.md)
+uses the smaller `0101` program. Its tickets become a Weave input
+in one pass. On a [single physical orbit](../Rule30/LampStopShuttleRelayResult.lean)
+each of the first five configurations is visible on a scheduled row.
+An eight-site pattern then pulses every 17 ticks precisely on halting
+inputs. This restricted family computes the parity of the number of
+zero bits. The last displays use exponentially large delays. A separate
+[diagnostic](../Rule30/LampStopSailDriver.lean) changes only the phase
+cell at site 117 and reverses the entire future signal.
+
 ## What the new physical experiments establish
 
 The examples below test parts of the four requirements. Their guarantees

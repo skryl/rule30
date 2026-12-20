@@ -27,10 +27,13 @@ cells themselves could update an unbounded queue and trigger a fixed
 alarm. A [control using Rule 60](research/general/rule60_control/README.md)
 shows why the reader’s work matters.
 
-The [research handoff](research/project/handoff/README.md) covers the
-latest [eight-rule runs](research/track/ride/README.md), [addressed
-tape](research/hidden_tile/index/README.md), and the experiments needed
-to connect a growing memory to a fixed halt signal.
+A smaller eight-rule program with payload `0101` has a
+[recurring physical alarm](research/general/lamp_stop/SHUTTLE.md)
+on a mixed-input family. Lean now [decides its halting problem](research/track/spool/settle.md)
+for every Weave input at phase 0 or 4. That rules out a universal
+halting reduction to these starts. The [current research checkpoint](research/project/handoff/december20.md)
+tracks the larger payload, five-rule controller tests and work on
+reusable memory.
 
 [Compare four experiments](guide/universality.md#where-does-the-computation-happen) ·
 [Examine the reader](https://rule30.computer/#simulator?computer=eight&study=current-row) ·

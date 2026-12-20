@@ -1,6 +1,12 @@
 # Rule 30 universality research handoff
 
-**17 December 2026 · [Research checkpoint f303b50e](https://github.com/skryl/rule30/commit/f303b50edf655948f4a14bcd88102650eca85547) · Work paused**
+**[20 December update](december20.md)** · Research has resumed.
+Every Weave input to the eight-rule `0101` program now has a
+[verified halting test](../../track/spool/settle.md). Its alarm
+hardware remains useful. The larger universal payload still needs
+physical feedback. The notes below preserve the earlier checkpoint.
+
+**17 December 2026 · [Research checkpoint f303b50e](https://github.com/skryl/rule30/commit/f303b50edf655948f4a14bcd88102650eca85547) · Archived snapshot**
 
 **Universality remains open.** The strongest new result for the eight-rule
 system follows complete configurations on a restricted family, including

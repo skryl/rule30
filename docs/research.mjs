@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"A fixed eight-rule cyclic tag system can simulate every two-counter program. In the original Rule 30 encoding, different inputs select starting points on one shared evolution. The width test adds a distant cell and relies on an external reader to propose and verify a computation history. Five-rule experiments show physical feedback and fixed alarms on restricted families. Unbounded, reusable queue memory inside Rule 30 remains open.",
+    summary:"One fixed eight-rule table simulates every two-counter program. Its Rule 30 implementation still needs an external reader to verify a proposed history. A smaller eight-rule program with payload 0101 has a physical halt alarm on a family of inputs, but its full Weave input language has decidable halting. Five-rule experiments now have a finite controller test. Autonomous universal computation remains open.",
     needs:[
       ["Carry out the steps in Rule 30", "Make input-dependent cells generate the writes that later commands use. A reader that checks a proposed history can supply the computation itself."],
       ["Maintain the queue in the cells", "Show that new data can be stored, consumed and replaced indefinitely, without an external list of addresses."],

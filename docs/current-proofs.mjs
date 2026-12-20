@@ -8,8 +8,20 @@ const transfer="simulator?computer=universal&study=transfer";
 const snapshot=(module,name,line)=>["TrackPairReadSnapshot"+module,"Snapshot."+name,currentRevision,line];
 const lab=(module,name,line)=>[module,name,experiments,line];
 
+const paired=(file,name,line)=>[file,name,"e4a02ce85d2af4a10af453defe72af7ff790efec",line];
+
 export const currentProofs={
   tags:[
+    ["What the eight-rule experiments can compute",[
+      ["A limit on the 0101 program","For every Weave word starting at phase 0 or 4, a terminating algorithm decides exhaustion. This also works for any number of repeated 01 pairs in the payload. It rules out compiling arbitrary halting problems to these starts.",paired("TrackSpoolDecideCorrect","Settle.correct",86)],
+      ["Exactly how infinite runs grow","With d copies of 01 in the payload, every surviving run eventually reaches phase 4 with n pairs. After k more turns the tape contains n × dᵏ pairs. Each turn covers two complete passes.",paired("TrackSpoolDecideCorrect","Settle.future",66)],
+      ["A recurring alarm on the same run","On a mixed-input family the initial queue and four successive passes each appear on one row. A fixed eight-cell alarm later repeats every 17 ticks exactly on inputs with an odd number of zeros. The display schedule grows exponentially.",paired("LampStopShuttleRelayResult","Relay.result",28)],
+      ["Does the displayed phase affect the detector?","The fourth pass uses the bit at site 117. As a diagnostic, flipping only that bit on the display row changes silence to repeated pulses or repeated pulses to silence. The original run needs no edits.",paired("LampStopSailDriver","Sail.fourthCursor",72)],
+    ]],
+    ["Can the five-rule machine simulate two counters?",[
+      ["A finite check for two unbounded registers","For the proposed repeated-word format, an exact transition taking 50 sweeps needs just 36 × 36 counter pairs checked. This tests the entire output tape and phase. Individual test tapes can be enormous.",paired("BobbinLogicReturnSampleGrid","Sample.checked",54)],
+      ["What a successful controller would prove","If a proposed controller passes all the branch checks, exhaustion is equivalent to the counter program halting. Finding a controller for a universal program and realizing its operations in Rule 30 remain open.",paired("BobbinLogicReturnSampleResult","Sample.cm2",60)],
+    ]],
     ["What the external reader verifies",[
       ["Halting equivalence for the external test","A two-counter program halts exactly when the reader accepts a row. A halt gives arbitrarily late hits. No row from a nonhalting input can pass.",snapshot("Theorem","Width.reduction",69),read],
       ["One contiguous block at a fixed offset","Starting at the rightmost 1, skip a constant number of cells and test a block for zeros. The offset depends on the fixed table alone.",snapshot("Theorem","Width.interval",43),read],

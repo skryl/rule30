@@ -47,7 +47,7 @@ import {roadmap} from "../../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,961);
+  assert.equal(titles.size,967);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
