@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[Running parity can switch a stationary alarm](METER_LIVE.md).
+Each successful test of a generated bit delays all later tests.
+A fixed word reports zero excess, with all-time rejection otherwise.
+
 [Start a calculation with two request streams](METER_DISPATCH.md).
 A generated NAND launches arithmetic, with one stationary result word
 and all-time silence when no requests coincide.

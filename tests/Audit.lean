@@ -145744,3 +145744,21 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Cap.extend
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Cap.live
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Parity.causal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Parity.remove
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Parity.add
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.start
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.one
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.all
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.timing
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.recover
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.compose
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.readout
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.halt
+}
