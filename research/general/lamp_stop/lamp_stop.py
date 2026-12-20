@@ -108,6 +108,11 @@ def replay(x, limit=100, *, backend="auto", compare=True):
         offset = 1-left
         assert int(raw[t-1-offset, site, 4][offset]) == 1-left
         path.append(Write(t, site+offset, left, t-offset))
+    if turn and n:
+        assert states[-1] % 32 == 19 and states[-2] % 16 == 12
+    if turn and n >= 2:
+        assert path[-2:] == [Write(11*n-11, 49+n, 0, 11*n-12),
+                             Write(11*n, 49+n, 1, 11*n)]
     if compare and turn:
         for wi, sender in [*enumerate(path), *enumerate(contacts)]:
             # orbit_fast takes its samples before applying a requested edit.

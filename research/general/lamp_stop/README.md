@@ -98,6 +98,30 @@ report, in addition to the 43 output restorations above. With a one
 at site 246, there are 43 lows followed by a real veto, observed at
 site 95 on tick 482. Every later opportunity on this orbit is high.
 
+## Every delayed return rewrites one site twice
+
+The [terminal prefix proof](../../../Rule30/LampStopReturn.lean) applies
+to **all inputs**, with no restriction on the word length or the number
+of rewrites. Of the three initial trigger codes, only the low five bits
+`11001` in spatial order can appear as a trigger after a completed pass.
+Every such trigger requires `0011` at the preceding boundary. The
+kernel checks the eleven-tick cone against all suffixes.
+
+Consequently if the first turn follows N ≥ 2 rewrites, the last two
+writes in the path are to the **same site**, 49 + N for the standard
+launch. With t = 11(N − 2) the relevant samples are
+
+| Tick | t + 9 | t + 10 | t + 11 | t + 21 | t + 22 |
+| --- | --- | --- | --- | --- | --- |
+| Same cell | 1 | 0 | 0 | 0 | 1 |
+
+The zero at t + 11 is necessary for the high at t + 22. Restoring
+either result individually prevents the alarm. Earlier one-cell
+comparisons reverse both results. For the 43-pass example these two
+writes take place at site 92 on ticks 461 and 473. The site depends
+on the run and is only used to study causality. Detection still uses
+site zero at all times.
+
 The theorem has no chosen time limit. It does not establish that
 arbitrarily long returning paths exist. The 43 rewrites are one finite
 witness. Repeated writes and a physical stop detector leave the
@@ -109,5 +133,5 @@ programmability of this growing word open.
 make orbit_fast
 python3 -m research.general.lamp_stop.lamp_stop --path
 python3 -m unittest tests.python.general.test_lamp_stop
-lake build Rule30.LampStopInputExample
+lake build Rule30.LampStopInputExample Rule30.LampStopReturn
 ```

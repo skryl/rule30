@@ -126400,3 +126400,76 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.load_run
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.load_halt
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.zero
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.Loaded.after
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.Loaded.blank
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.Loaded.beat
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.Loaded.hears
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.Loaded.shows
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.Loaded.excluded
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.Loaded.vertical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.Loaded.spatial
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.Loaded.pulse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.early
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.observe
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.outside
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.size
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.wired
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.initial
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.step
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.firstTurn
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.emitted
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.allTicks
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.outcome
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.patched
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.clear
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.prepared
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.bound
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.pair
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.contact
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.diagnose
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.controls
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.override
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.fixed
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.slots
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.located
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.first
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.present
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.current
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.bit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.merged
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.totalNext
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.negated
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.final
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.decision
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.count
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.sorted
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.allGates
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.sourceAt
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.generated
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Finite.ordered
+#print axioms Rule30.TrackBeaconLaunch.initialLow
+#print axioms Rule30.TrackBeaconLaunch.silent
+#print axioms Rule30.TrackBeaconLaunch.early
+#print axioms Rule30.TrackBeaconLaunch.trace_eq
+#print axioms Rule30.TrackBeaconLaunch.range
+#print axioms Rule30.TrackBeaconLaunch.earliest
+#print axioms Rule30.TrackBeaconLaunch.exact
+#print axioms Rule30.TrackBeaconLaunch.before
+#print axioms Rule30.TrackBeaconLaunch.detects
+#print axioms Rule30.LampStop.last
+#print axioms Rule30.LampStop.returnSite
+}
+audit_batch {
+#print axioms Rule30.TrackBeaconLaunch.loaded
+#print axioms Rule30.TrackBeaconLaunch.disjoint
+#print axioms Rule30.TrackBeaconLaunch.installed
+#print axioms Rule30.TrackBeaconLaunch.test_eq
+#print axioms Rule30.TrackBeaconLaunch.output
+#print axioms Rule30.TrackBeaconLaunch.crossed
+#print axioms Rule30.TrackBeaconLaunch.consecutive
+}

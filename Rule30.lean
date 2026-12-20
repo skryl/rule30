@@ -3479,3 +3479,13 @@ import Rule30.GridRevisitThreshold
 import Rule30.GridRevisitStation
 
 import Rule30.BobbinLogicReturnGate
+
+import Rule30.BobbinRelayFinite
+import Rule30.BobbinRelayFold
+import Rule30.BobbinRelayStock
+import Rule30.BobbinRelayRead
+import Rule30.BobbinRelayTrace
+import Rule30.TrackBeaconLaunchAlarm
+import Rule30.LampStopReturn
+
+import Rule30.TrackBeaconLaunchFirst

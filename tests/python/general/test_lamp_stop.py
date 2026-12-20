@@ -26,6 +26,19 @@ class LampStop(unittest.TestCase):
         self.assertEqual(len(hit.writes), 43)
         self.assertEqual(hit.writes[:2], (stop.Write(11, 51, 0, 10), stop.Write(22, 51, 1, 22)))
 
+    def test_final_rewrite(self):
+        for word, n in ((28, 1), (117, 2), (7, 3), (stop.BASE, 43)):
+            r = stop.replay(word)
+            self.assertIsNotNone(r.alarm)
+            self.assertEqual(r.passes, n)
+            self.assertEqual(r.word[:5], "11001")
+            if n >= 2:
+                low, high = r.writes[-2:]
+                self.assertEqual((low.site, high.site), (49+n, 49+n))
+                self.assertEqual((low.bit, high.bit), (0, 1))
+                self.assertEqual(high.changed-low.changed, 12)
+                self.assertEqual([s.arm for s in r.contacts[-2:]], [1, 0])
+
     def test_control_timing(self):
         hit = stop.replay(stop.BASE, compare=False)
         quiet = stop.replay(stop.BASE | (1 << stop.PIN), compare=False)
