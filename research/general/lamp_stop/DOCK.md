@@ -63,6 +63,13 @@ values use identical material west of the release. The same
 stationary detector works across all k. Changing k can change
 the initial receiver and arrival geometry.
 
+For the program above and k = 0 the two AVX-512 runs shared one
+17,220,714-bit terminal strip. Control 1 gave register values
+1, 1, 0, 0 and no match in the three ticks around 4,207,803.
+Control 0 gave 0, 0, 1, 1 and matched at 4,207,803 alone.
+These large replays used `--near` to sample those three ticks.
+The proof covers every tick.
+
 The separate [moving detector](DRUM.md) trades this stationary
 receiver for an indefinitely repeated result on a moving ray. The
 two constructions use different continuations after the same

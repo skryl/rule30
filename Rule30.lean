@@ -5430,3 +5430,8 @@ import Rule30.BobbinRelayRailTwinStageRaceGuardTable
 import Rule30.BobbinRelayRailTwinStageRaceGuardTrip
 
 import Rule30.LampStopBorrowSignedInstruction
+
+import Rule30.LampStopBorrowSignedProgram
+import Rule30.LampStopBorrowSignedRun
+import Rule30.LampStopBorrowSignedLoop
+import Rule30.BobbinRelayRailTwinStageRaceGuardFamily

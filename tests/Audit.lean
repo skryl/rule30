@@ -138768,3 +138768,29 @@ audit_batch {
 #print axioms Rule30.LampStop.Borrow.Signed.Instruction.boundary
 #print axioms Rule30.LampStop.Borrow.Signed.direction_chooses
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Signed.link
+#print axioms Rule30.LampStop.Borrow.Signed.timing
+#print axioms Rule30.LampStop.Borrow.Signed.place
+#print axioms Rule30.LampStop.Borrow.Signed.compiled
+#print axioms Rule30.LampStop.Borrow.Signed.head
+#print axioms Rule30.LampStop.Borrow.Signed.mounted
+#print axioms Rule30.LampStop.Borrow.Signed.finite
+#print axioms Rule30.LampStop.Borrow.Signed.Active.start
+#print axioms Rule30.LampStop.Borrow.Signed.Active.complete
+#print axioms Rule30.LampStop.Borrow.Signed.Active.write
+#print axioms Rule30.LampStop.Borrow.Signed.Active.control
+#print axioms Rule30.LampStop.Borrow.Signed.stationary
+#print axioms Rule30.LampStop.Borrow.Signed.alarm
+#print axioms Rule30.LampStop.Borrow.Signed.exterior
+#print axioms Rule30.LampStop.Borrow.Signed.Active.rearm
+#print axioms Rule30.LampStop.Borrow.Signed.Active.laps
+#print axioms Rule30.LampStop.Borrow.Signed.repeated
+#print axioms Rule30.LampStop.Borrow.Signed.periodic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Guard.Stable.common
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Guard.Stable.proper
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Guard.Stable.value
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Guard.Stable.allowed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Guard.Stable.comparison
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Guard.Stable.unbounded
+}
