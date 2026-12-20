@@ -31,10 +31,18 @@ private theorem seam : ∀u s op, ∀t : Fin 24,
 
 variable {x : Row} {f : Program} {s : Bool}
 
+def Center (x : Row) := ∀j : Fin 7,x (-19+↑j.val)=(12:Nat).testBit j.val
+
+theorem center {y : Row} (e : detector.fires y) : Center y := by
+  intro i
+  have q := (fires _).mp e ⟨i.val+17,by omega⟩
+  have k : ∀i : Fin 7,marker.testBit (i.val+17)=(12:Nat).testBit i.val := by decide +kernel
+  simpa only [show -36+↑(i.val+17:Nat)= -19+↑i.val by omega,k i] using q
+
 private theorem locate (h : Fits x (board f s)) (n t : Nat) (l : t<24)
-    (e : detector.fires (run x (24*n+t))) :
+    (e : Center (run x (24*n+t))) :
     core (record f s n) (record f s (n+1)) t=true := by
-  rw [run_add,fires] at e
+  rw [run_add] at e
   have b : HiddenTile.Strip (run (run x (24*n)) 24) (-23) 24 (record f s (n+1)).bits := by
     rw [←run_add,←Nat.mul_succ]
     exact Toggle.read h _
@@ -43,13 +51,10 @@ private theorem locate (h : Fits x (board f s)) (n t : Nat) (l : t<24)
   have g := List.mem_range.mp a
   apply beq_iff_eq.mpr
   rw [←Watch.read (legal f s n) (Toggle.read h n) b l g]
-  have q := e ⟨i+17,by omega⟩
-  have k : ∀i : Fin 7,marker.testBit (i.val+17)=(12:Nat).testBit i.val := by decide +kernel
-  simpa only [show -36+↑(i+17:Nat)= -19+↑i by omega,
-    show marker.testBit (i+17)=(12:Nat).testBit i from k ⟨i,g⟩] using q
+  exact e ⟨i,g⟩
 
-theorem on_time (h : Fits x (board f s)) (t : Nat)
-    (e : detector.fires (run x t)) : t=96*(t/96) := by
+theorem center_time (h : Fits x (board f s)) (t : Nat)
+    (e : Center (run x t)) : t=96*(t/96) := by
   let k := t/96
   let r : Fin 24 := ⟨t%24,by omega⟩
   have a : r.val=t%24 := rfl
@@ -67,5 +72,8 @@ theorem on_time (h : Fits x (board f s)) (t : Nat)
     show 4*k+i.castSucc.val+1+1=4*k+i.succ.val+1 by simp;omega,
     Watch.next_record f s k i.succ,inside (f k) (value f s k) i r] at u
   contradiction
+
+theorem on_time (h : Fits x (board f s)) (t : Nat)
+    (e : detector.fires (run x t)) : t=96*(t/96) := center_time h t (center e)
 
 end Rule30.LampStop.Borrow.Toggle.Probe

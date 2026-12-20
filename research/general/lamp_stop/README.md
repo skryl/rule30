@@ -3,6 +3,10 @@
 [Live addition and subtraction](SIGNED.md) lets the current control bit
 choose a direction and uses any Boolean gate on carry and direction.
 
+[A stationary register](TOGGLE.md) reuses a physical half-adder's
+sum indefinitely. HOLD, FLIP and a conditional READ run on the same
+sites. A separate seven-site detector reports every carry.
+
 [A mixed program](CHAIN.md) combines three-stage word tests and
 Boolean operations. One installation runs to a stationary detector.
 Another repeats its instructions forever with one live bit.

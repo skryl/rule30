@@ -139358,3 +139358,52 @@ audit_batch {
 #print axioms Rule30.LampStop.Borrow.Toggle.Probe.eventually
 #print axioms Rule30.LampStop.Borrow.Toggle.Probe.periodic
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.two
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.three
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.single
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.product
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.iterate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.multiply
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.span
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.weigh
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.pop
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.timing
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.fits
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.instruction
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.call
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.binary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.denominator
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.repeated
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.noRatio
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.noDivision
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.length_bound
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.bounded
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.signal
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.east
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.west
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.together
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.edit
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.mismatch
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.same
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.shared
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.pin
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.operands
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.cost
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.Alarm.raw
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.Probe.center
+#print axioms Rule30.LampStop.Borrow.Toggle.Probe.center_time
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.final
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.permanent
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.more
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.falseMatch
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.covered
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.safe
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.silent
+}
