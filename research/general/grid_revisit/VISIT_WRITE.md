@@ -68,3 +68,6 @@ to schedule them. No cells are modified during these runs.
 This is a finite write on moving cells. Further work must show how the
 updated value can choose later operations repeatedly, and how a
 computation can signal its own termination at a fixed physical detector.
+
+[Two writes on one orbit](VISIT_DUET.md) now supplies twenty pairs of
+operations and a moving signal that identifies both results.
