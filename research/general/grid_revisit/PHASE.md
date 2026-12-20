@@ -83,3 +83,32 @@ read 110, and the third reads 001.
 Both outcomes eventually emit a pulse. The test uses a known date.
 An all-time detector, an unbounded supply of commands generated
 during execution and a universal simulation remain open.
+
+## A larger register at contact
+
+A separate [counter installer](../../../Rule30/GridRevisitPhaseStore.lean)
+accepts N ordinary dot-product pairs and a nonnegative starting
+count A. The initial western record uses 68·(A+130N+1) cells.
+All cells farther west are blank. During the wait this region
+follows a [reference register](../../../Rule30/GridRevisitPhaseBank.lean)
+with a period-34 boundary. Each idle beat advances its leading
+one by 68 rays.
+
+At release the entire visible record gives count A+130N−K, where
+K is the dot product. Two different values of K at the same length
+give different records. The [digit proof](../../../Rule30/GridRevisitPhaseRead.lean)
+shows that just m taps suffice when N < 2^m ≤ 126N. Before contact,
+those taps also display every m-bit pattern on the same run.
+Selecting the taps and decoding their patterns require an external
+reader. This counter has a different installation from the small
+fixed-site command above.
+
+~~~sh
+lake build Rule30.GridRevisitPhaseRead
+python -m research.general.grid_revisit.grid_revisit_bank 1010 1101 --bits 7 --count 9
+python -m unittest discover -s tests/python/general -p test_grid_revisit_bank.py -v
+~~~
+
+[The replay](grid_revisit_bank.py) observes a dot product of one,
+a pulse at tick 17,334 and count 528. All 128 seven-bit words occur
+in the earlier interval on rays −4, −5, −7, −8, −10, −15 and −16.

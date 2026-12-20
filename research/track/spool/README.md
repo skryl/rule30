@@ -1,10 +1,17 @@
 # Growing eight-rule tapes on Rule 30
 
+The [stationary alarm](bell.md) reports exhaustion at one fixed
+site on a restricted input language. On the same period-five row
+the [interacting turns](second.md) give all tape bits and phases
+through pass 2d + 9 for positive depth and up to four cold letters.
+The alarm checks two ticks. The separate tape observer has a
+schedule and uses physical selectors.
+
 The [configurable-depth result](depth.md) handles any finite useful
 word through 2d + 3 passes on one run at each chosen depth d. A
 single generated-site edit changes every later projected tape exactly
 as if one useful input bit had been different. The clock and spacing
-grow extremely quickly. A carry across lanes is needed to continue.
+grow extremely quickly. The first [carry across lanes](bell.md#companion-experiment-with-a-separator) also works for arbitrary input.
 
 The [parallel lanes](lanes.md) take every binary input word through
 three complete eight-rule passes. A duplicated coding gives four

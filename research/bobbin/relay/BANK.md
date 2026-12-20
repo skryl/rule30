@@ -11,6 +11,10 @@ number of arrivals uses blank backgrounds on both sides. Infinitely many
 arrivals use a sparse right-hand program, generally nonperiodic. This
 construction has no stationary alarm or cyclic tag controller.
 
+A [four-state extension](FOUR.md) carries two live bits through every
+record. It supports all sixteen Boolean gates and a single trigger
+that can update an arbitrary subset of older registers.
+
 ## Four arrivals in 57 ticks
 
 ```sh
@@ -106,7 +110,7 @@ before an identical infinite stream of future commands.
   two short clocks and the effect of the edit on older registers.
 
 The bank has unbounded information capacity. The update crossing each
-record still has only one bit of control. Injured copies remain
+record still has only one bit of control. Edited copies remain
 distinguishable, but they need not follow the original program semantics.
 An internal controller would have to read selected old values into
 subsequent decisions and route a halt signal to a stationary detector.

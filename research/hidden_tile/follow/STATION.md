@@ -72,3 +72,6 @@ The replay samples the full light cones of the two readings and
 all three pair traces. The intervention happens after sampling the
 specified tick. The [Lean checks](../../../Rule30/HiddenFollowRefireStationCheck.lean)
 also verify membership in the relay at each arrival.
+
+The [period-34 command field](PHASE.md) supports a fresh input
+comparison and a timing decision at every record, for arbitrary lengths.

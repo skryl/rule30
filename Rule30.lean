@@ -3813,3 +3813,27 @@ import Rule30.BobbinRelayBankFourMask
 import Rule30.TrackSpoolFiveRails
 import Rule30.TrackSpoolFiveSlots
 import Rule30.TrackSpoolFiveRead
+
+import Rule30.LampStopShuttle
+import Rule30.LampStopShuttleBoard
+import Rule30.BobbinLogicReturnOdometerPair
+import Rule30.BobbinRelayBankFourArm
+import Rule30.BobbinRelayBankFourSwitch
+import Rule30.BobbinRelayBankFourDemo
+import Rule30.HiddenFollowPhaseSlots
+import Rule30.TrackSpoolFiveThird
+import Rule30.TrackSpoolFiveThirdSlots
+import Rule30.TrackSpoolFiveThirdRead
+import Rule30.TrackSpoolBellHold
+
+import Rule30.TrackSpoolBellFixed
+
+import Rule30.LampStopShuttleReady
+import Rule30.LampStopShuttleRows
+import Rule30.HiddenFollowPhaseBridgeCheck
+import Rule30.HiddenFollowPhaseBridge
+import Rule30.HiddenFollowPhaseBridgeProduct
+import Rule30.HiddenFollowPhaseBridgeInput
+import Rule30.GridRevisitPhaseBank
+import Rule30.GridRevisitPhaseStore
+import Rule30.GridRevisitPhaseRead
