@@ -127432,3 +127432,44 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.oneSite
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Compact.redirected
 }
+audit_batch {
+#print axioms Rule30.RingChoice.Filter.cons
+#print axioms Rule30.RingChoice.Filter.plus
+#print axioms Rule30.RingChoice.Filter.exchange
+#print axioms Rule30.RingChoice.Filter.scaled
+#print axioms Rule30.RingChoice.Filter.bound
+#print axioms Rule30.RingChoice.Filter.exactCount
+#print axioms Rule30.RingChoice.Filter.count
+#print axioms Rule30.RingChoice.Filter.weight
+#print axioms Rule30.RingChoice.Filter.pairs
+#print axioms Rule30.RingChoice.Filter.useful
+#print axioms Rule30.RingChoice.Filter.Accept.select
+#print axioms Rule30.RingChoice.Filter.extend
+#print axioms Rule30.RingChoice.Filter.Sync.select
+#print axioms Rule30.RingChoice.Filter.shrink
+#print axioms Rule30.RingChoice.Filter.extract
+#print axioms Rule30.RingChoice.Filter.sum
+#print axioms Rule30.RingChoice.Filter.Ready.limit
+#print axioms Rule30.RingChoice.Filter.prepare
+#print axioms Rule30.LampStop.Station.Instant.upper
+#print axioms Rule30.LampStop.Station.Instant.trail
+#print axioms Rule30.LampStop.Station.Instant.pins
+#print axioms Rule30.LampStop.Station.Instant.active
+#print axioms Rule30.LampStop.Station.Instant.transient
+#print axioms Rule30.LampStop.Station.Instant.atWrite
+#print axioms Rule30.LampStop.Station.Instant.edited
+#print axioms Rule30.LampStop.Station.Instant.switch
+#print axioms Rule30.LampStop.Station.Instant.stored
+#print axioms Rule30.LampStop.Station.Instant.drive
+#print axioms Rule30.LampStop.Station.Instant.issuedAt
+#print axioms Rule30.LampStop.Station.Instant.inhibited
+#print axioms Rule30.LampStop.Station.Instant.restored
+#print axioms Rule30.LampStop.Station.Instant.rescued
+}
+audit_batch {
+#print axioms Rule30.LampStop.Station.Instant.perpetual
+#print axioms Rule30.LampStop.Station.Instant.endOfPrefix
+#print axioms Rule30.LampStop.Station.Instant.correct
+#print axioms Rule30.LampStop.Station.Instant.stopped
+#print axioms Rule30.LampStop.Station.Instant.execute
+}

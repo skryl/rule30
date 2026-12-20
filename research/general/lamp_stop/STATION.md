@@ -9,6 +9,10 @@ decision and its feedback take place on the unedited orbit.
 This is a different installation from the [moving steering word](README.md).
 Here the gate and detector both stand still.
 
+On [Cadence Plane](INSTANT.md) the same latch determines an actual
+empty queue at tick 91. Eleven fixed sites give the complete current
+tape on every contact with no use of the alarm or later samples.
+
 ## What the three sites do
 
 Use the existing western field and twenty-cell entrance. Let t = 11k

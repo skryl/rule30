@@ -3621,3 +3621,10 @@ import Rule30.BobbinRelayCounterCompact
 import Rule30.BobbinRelayCounterCompactStage
 import Rule30.BobbinRelayCounterCompactAlarm
 import Rule30.BobbinRelayCounterCompactSwitch
+
+import Rule30.RingChoiceFilter
+import Rule30.RingChoicePin
+import Rule30.LampStopStationInstant
+import Rule30.LampStopStationInstantEdit
+import Rule30.LampStopStationInstantGate
+import Rule30.LampStopStationInstantLoop
