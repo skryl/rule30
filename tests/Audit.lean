@@ -148730,3 +148730,45 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.flag
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.raw
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Action.shape
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Action.ready
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Action.high
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Action.due
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Action.step
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Action.assign
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.append
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.run
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.assign
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.marker
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.source
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.through
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.blank
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.pin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.joined
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.atCut
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.limit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.crop
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.contact
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.changed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.Sequence.effect
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.wave
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.code_mod
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.march
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.Ready.next
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.Ready.after
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.Ready.showing
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.initial
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.visit
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.Ready.replace
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.cell
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.Ready.control
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.ordinary
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.separate
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.pair
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.together
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Triad.independent
+}
