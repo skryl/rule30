@@ -105,3 +105,13 @@ pin with `x XOR next-letter-bit`. Its sampling tick is determined by
 program length alone. The simple replay uses a small illustrative tape. Lean covers
 the full fixed universal source. Arbitrarily indexed snapshots still
 require different initial rows.
+
+The altered continuation is checked in `TurnResume`, `Modify`,
+`Checkpoint`, `Cause` and `Impact`. At a cut after the source edit
+but before its influence can reach the register, the existing register
+is paired with the new eastern deadline. For every nonempty safe tape,
+`Stock.after` identifies the actual later observations from the first
+data-dependent visit through the changed final release. In particular
+`Stock.Fixed.cause` proves that the single generated-mark edit changes
+the specified moving pin on the fixed eight-phase snapshot. This proof
+does not prepare a replacement receiver after the edit.
