@@ -5,7 +5,7 @@ import unittest
 
 from research.general.lamp_stop import octave_meter as meter
 from research.general.lamp_stop.octave_meter_stream import (
-    aim, distance, gate, layout, length, port, replay, schedule, ticks,
+    aim, cap, distance, edge, gate, install, layout, length, port, replay, schedule, ticks,
 )
 
 
@@ -64,6 +64,15 @@ class MeterStream(unittest.TestCase):
 
     @unittest.skipUnless(meter.EXE.is_file() and meter.PIN.is_file(),
                          "build orbit_fast and hidden_tile_pin")
+    def test_inverse(self):
+        for t in (17, 100, 1063, 30000):
+            for p in (0, 1, 19, 33):
+                self.assertEqual(edge(t, p), cap(t, p)[-16:])
+        a = install("01", "10", "")
+        b = install("01", "10", "", cone_only=True)
+        self.assertEqual(a.data[b.start-a.start:], b.data)
+
+    @unittest.skipUnless(meter.EXE.is_file(), "build orbit_fast")
     def test_alarm(self):
         for q, w, first in [("1", "0", None), ("1", "1", 13864), ("0", "1", None)]:
             engine, result = replay(q, w, "", scan=True)

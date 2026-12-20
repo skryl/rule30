@@ -7,6 +7,7 @@ from functools import lru_cache
 from research.general.lamp_stop import octave_meter as meter
 from research.general.orbits.orbits import EXE, first, sample
 from research.general.rule30.rule30 import Row, binary
+from research.hidden_tile.overview.hidden_tile import _BACK
 
 
 def length(g):
@@ -56,7 +57,28 @@ def cap(cutoff, p):
     return meter._inverse("1", cutoff, (clock*(cutoff//34+1))[:cutoff])
 
 
-def install(q, w, script):
+@lru_cache(maxsize=16)
+def edge(cutoff, p):
+    """Rightmost 16 cap cells. No earlier cell is in the replay cone."""
+    # At the cutoff the restored checkerboard starts with 1 at the edge.
+    # The inverse in the moving frame uses only two neighbors on the right.
+    lo = hi = 0x55
+    remaining = cutoff
+    seen = {}
+    while remaining:
+        state = remaining % 34, lo, hi
+        if state in seen:
+            remaining %= seen[state]-remaining
+            if not remaining:
+                break
+        seen[state] = remaining
+        remaining -= 1
+        lo, pair = _BACK[meter.phase.pair(p+remaining)][lo]
+        hi, _ = _BACK[pair][hi]
+    return f"{hi:08b}{lo:08b}"
+
+
+def install(q, w, script, *, cone_only=False):
     """Installation does not evaluate any predicates on the running count."""
     source = meter.select.source(q, w)
     B = meter.capacity(len(q))
@@ -73,7 +95,8 @@ def install(q, w, script):
     T = aim(B, script)+414
     if len(body) != port(B, script)+519+T:
         raise AssertionError("misaligned receiver")
-    return Row(cap(T, (p+13) % 34)+body+source, -520-4*T, "01", meter.select.east())
+    cover = (edge if cone_only else cap)(T, (p+13) % 34)
+    return Row(cover+body+source, -519-T-len(cover), "01", meter.select.east())
 
 
 @dataclass(frozen=True)
@@ -139,7 +162,7 @@ def schedule(q, w, script, flip=None):
 def replay(q, w, script, *, flip=None, scan=False, backend="auto"):
     if backend == "auto" and not EXE.is_file():
         raise ValueError("build orbit_fast first")
-    row = install(q, w, script)
+    row = install(q, w, script, cone_only=True)
     plan = schedule(q, w, script, flip)
     pin = None if flip is None else (plan.checks[flip].tick, plan.checks[flip].site)
     probes = []

@@ -1,7 +1,11 @@
 """Period-34 record lookup with independently moving query and payload states."""
 
+from argparse import ArgumentParser
+from dataclasses import dataclass
 from functools import cache
 
+from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row, binary
 from research.hidden_tile.follow.hidden_tile_follow_phase import CODE, PHASE, effective, pair, tick
 
 STATES = ("base", "low", "high")
@@ -44,3 +48,76 @@ def layers(tile):
         value = tick((pair(t) << width) + value) % (1 << width)
     assert value == frames[0]
     return tuple(frames)
+
+
+WIDTH = 12226
+HEAD = 3159
+PITCH = 9180
+
+
+def query(k):
+    return HEAD + WIDTH*(k+1) + 317
+
+
+def data(k):
+    return HEAD + WIDTH*k + 5605
+
+
+@cache
+def record(bit):
+    phase = 4
+    body = []
+    first = ["up", "upPass"] if bit else ["down", "downPass"]
+    for tile in first + ["adapter"] + ["rest"]*7:
+        _, width, shift, _ = TILES[tile]
+        body.append(f"{layers(tile)[phase % 34]:0{width}b}")
+        phase += shift
+    raw = "".join(body)[::-1]
+    assert len(raw) == WIDTH and phase % 34 == 4
+    return raw
+
+
+def install(q, w):
+    """Give every request its own active-low pin in the next record."""
+    if len(binary(q)) != len(binary(w)):
+        raise ValueError("one stored bit per request required")
+    header = f"{layers('adapter')[4]:0{HEAD}b}"[::-1]
+    cells = list(header + "".join(record(int(d)) for d in w+"0"))
+    for k, bit in enumerate(q):
+        if bit == "1":
+            cells[query(k)] = "0"
+    return Row("".join(cells), right=record(0))
+
+
+@dataclass(frozen=True)
+class Pulse:
+    backend: str
+    through: int
+    tick: int | None
+    state: str | None
+
+
+def read(x, through, *, backend="auto"):
+    """Observe the phase-24 border at ray 0. No address or payload argument."""
+    windows = ((t, t, 2) for t in range(through+1))
+    engine, pairs = sample(x, windows, backend)
+    for t, cells in enumerate(pairs):
+        if effective(int(cells[::-1], 2)) != pair(24+t):
+            _, (word,) = sample(x, [(t, t, 49)], engine)
+            for s, (n, code) in CODE.items():
+                if (24+t) % 34 == PHASE[s] and int(word[:n][::-1], 2) == code:
+                    return Pulse(engine, through, t, s)
+            raise AssertionError(f"unexpected disturbance at {t}")
+    return Pulse(engine, through, None, None)
+
+
+def replay(q, w, *, backend="auto"):
+    return read(install(q, w), 11838 + PITCH*max(0, len(w)-1), backend=backend)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("requests", help="query bits, first record first")
+    parser.add_argument("payload", help="logical payload bits")
+    args = parser.parse_args()
+    print(replay(args.requests, args.payload))

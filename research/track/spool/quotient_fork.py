@@ -8,7 +8,8 @@ All four results fit ordinary Octave lane a after exactly 879 ticks.
 from functools import cache
 
 from research import REPO_ROOT
-from research.general.lamp_stop import octave as oc
+from research.general.lamp_stop import octave as oc, octave_compiler
+from research.track.spool import quotient
 from research.hidden_tile.follow.hidden_tile_follow_tap import _path
 
 SITE = oc.WIDTH - 19
@@ -22,6 +23,7 @@ def plate():
     return stock
 
 
+@cache
 def route(q, b):
     """Prepare the shared phase-30 plate, assigning its literal live bit."""
     stock = plate() | (int(b) << SITE)
@@ -38,6 +40,28 @@ def route(q, b):
     k, expected = oc.CODE[oc.STATE[dest % 34]]
     assert margin >= k and end % (1 << k) == expected
     return result, cert
+
+
+@cache
+def script(table):
+    """Four bits, from least significant 00 to most significant 11."""
+    if not 0 <= table < 16:
+        raise ValueError("a truth table has four bits")
+    return octave_compiler.program(tuple(
+        1 - ((table >> (2 * int(i >= 2) + 1 - i % 2)) & 1) for i in range(8)
+    ))
+
+
+def visit(table, q, b, flip=False):
+    """Replay the certified local sections, optionally toggling the output."""
+    state = quotient.execute(script(table), route(bool(q), bool(b))[0])
+    raw = quotient.probe(True, state)
+    if flip:
+        quotient.changed(bool(raw))
+        state = 1 - state
+    state = quotient.execute(("s34", "s01", "s12", "s23"), state)
+    assert state == 3 * (raw ^ int(flip))
+    return raw, state // 3
 
 
 def lean():

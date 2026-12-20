@@ -98,3 +98,35 @@ return its own header program on both branches. The exact
 [exhaustion theorem](../../../Rule30/BobbinLogicTailResult.lean)
 uses this renewal to cover arbitrary numbers of stack changes and
 arbitrary input words on one unmodified binary trajectory.
+
+## Searches for returning echo controls
+
+The header's true branch followed by the data's true branch takes
+the last control word back to itself. During the first 87 sweeps
+the incoming phase is one. An initial 2 persists under these sweeps,
+and initial 4 and 34 alternate. The push then turns all three
+possibilities into leading twos. Each further return would multiply
+the length of this run by at least 25. Thus the last word must stay
+nonempty and avoid all three prefixes on every one of the 87 sweeps.
+[Lean proof](../../../Rule30/BobbinLogicTailPrefix.lean).
+
+A separate native search rules out **mass at most 20** for each of
+the four control words in this particular echo block. Mass is the
+number of emitted highs on the first sweep. Arbitrarily many
+initial threes are allowed. This bound is a computational result.
+
+```sh
+g++ -O3 -march=native -std=c++17 research/bobbin/logic_return/tail_search.cpp -o /tmp/tail-search
+python -m research.bobbin.logic_return.bobbin_logic_return_tail --constraints | /tmp/tail-search 20
+```
+
+[The search](tail_search.cpp) checks the incoming and outgoing
+histories on both branches. It enumerates the first sweep's outputs
+in one branch. The other branch's emitted digits differ by the shift
+of the entering phase. Each letter acts bijectively on the next
+eight phases. Match prefixes to reversed suffixes on those sixteen
+coordinates, then replay every surviving candidate through the
+remaining phases. The mass-20 search leaves 696, 28, 567 and 486
+candidates for data-last, data-middle, test-last and test-middle,
+respectively. None matches both complete phase histories. Larger
+controls and other choices of phase paths remain open.

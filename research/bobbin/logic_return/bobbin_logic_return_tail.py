@@ -7,7 +7,7 @@ from typing import NamedTuple
 from research.bobbin.logic_return.bobbin_logic_return_ages import (
     A, LEFT, RIGHT, SUFFIX, UNIT, X, Ages, value,
 )
-from research.bobbin.logic_return.bobbin_logic_return_calls import execute, word
+from research.bobbin.logic_return.bobbin_logic_return_calls import PULSES, execute, word
 from research.forward_loom_bobbin.scale.forward_loom_bobbin_scale import ROUTES
 
 JUMP = '3'+ROUTES['push'][0][:-1]+'2'
@@ -32,6 +32,16 @@ def paths(q):
     def widen(s):
         return s[:-len(SUFFIX)]+'1'*(37*q)+SUFFIX
     return [(widen(x)[6:], widen(a)[7:]+'3') for x, a in zip(X, A)]
+
+
+def constraints():
+    """Necessary boundary histories of the four words in a returning echo block."""
+    final = tuple(a[1:]+'3' for a in A)
+    data = tuple(pulse+JUMP*2+'1' for pulse in PULSES)
+    test = (PULSES[0]+'1'*67+SUFFIX, '1'*81)
+    for label, s, t in (('data-last', data, final), ('data-middle', X, data),
+                        ('test-last', test, final), ('test-middle', X, test)):
+        yield ' '.join((label, *s, *t))
 
 
 class Stacks(Ages):
@@ -157,7 +167,11 @@ def main():
     p.add_argument('--pending', default='01')
     p.add_argument('--empty', action='store_true', help='begin in the pending-empty state')
     p.add_argument('--appendants', nargs=2, default=('', '10'))
+    p.add_argument('--constraints', action='store_true', help='print input for tail_search.cpp')
     args = p.parse_args()
+    if args.constraints:
+        print(*constraints(), sep='\n')
+        return
     print(replay(args.front, args.pending, args.appendants, args.empty))
 
 

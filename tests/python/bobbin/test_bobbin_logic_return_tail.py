@@ -1,12 +1,17 @@
 """Exact binary five-rule source checks for the two stacks."""
 
 from itertools import product
+from pathlib import Path
+from shutil import which
+import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 
+from research import REPO_ROOT
 from research.bobbin.logic_dial.bobbin_logic_dial import Binary
 from research.bobbin.logic_return.bobbin_logic_return_ages import A, X, UNIT, value
 from research.bobbin.logic_return.bobbin_logic_return_tail import (
-    JUMP, cost, mark, matches, paths, replay, stack,
+    JUMP, constraints, cost, mark, matches, paths, replay, stack,
 )
 from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import drive
 
@@ -47,6 +52,19 @@ class Tail(unittest.TestCase):
         self.assertTrue(matches(raw, node, 0, [('02', 2**60)]))
         self.assertFalse(matches(raw, node, 0, [('02', 2**60-1), ('03', 1)]))
         self.assertFalse(matches(raw, node, 1, [('02', 2**60)]))
+
+    @unittest.skipUnless(which('g++'), 'requires a C++17 compiler')
+    def test_native_constraints(self):
+        with TemporaryDirectory() as temp:
+            binary = Path(temp) / 'tail-search'
+            src = REPO_ROOT / 'research' / 'bobbin' / 'logic_return' / 'tail_search.cpp'
+            subprocess.run(['g++', '-O3', '-std=c++17', str(src), '-o', str(binary)], check=True)
+            jobs = ['sample 111111111 001111111 111111111 001111111', *constraints()]
+            out = subprocess.run([str(binary), '2'], input='\n'.join(jobs), text=True,
+                                 check=True, capture_output=True).stdout.splitlines()
+            self.assertIn('hit sample 1 2', out)
+            self.assertIn('hit sample 2 22', out)
+            self.assertEqual(sum(line.endswith('hits 0') for line in out), 4)
 
     def test_call(self):
         a = replay('00', '01', ('', '1'))
