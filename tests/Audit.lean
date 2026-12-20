@@ -126654,3 +126654,102 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.generated
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.ordered
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Window.deepCheck
+#print axioms Rule30.TrackSpool.Window.opening
+#print axioms Rule30.TrackSpool.Window.entry
+#print axioms Rule30.TrackSpool.Window.extraStored
+#print axioms Rule30.TrackSpool.Window.yBitsAt
+#print axioms Rule30.TrackSpool.Window.xBitsAt
+#print axioms Rule30.TrackSpool.Window.yOccupancy
+#print axioms Rule30.TrackSpool.Window.xOccupancy
+#print axioms Rule30.TrackSpool.Window.removeBits
+#print axioms Rule30.TrackSpool.Window.removeLast
+#print axioms Rule30.TrackSpool.Window.removeFirst
+#print axioms Rule30.TrackSpool.Window.translate
+#print axioms Rule30.TrackSpool.Window.clean
+#print axioms Rule30.TrackSpool.Window.smallX
+#print axioms Rule30.TrackSpool.Window.smallY
+#print axioms Rule30.TrackSpool.Window.fullX
+#print axioms Rule30.TrackSpool.Window.fullY
+#print axioms Rule30.TrackSpool.Window.lastX
+#print axioms Rule30.TrackSpool.Window.lastY
+#print axioms Rule30.TrackSpool.Window.same
+#print axioms Rule30.TrackSpool.Window.full
+#print axioms Rule30.TrackSpool.Window.unbounded
+#print axioms Rule30.TrackSpool.Window.openingSamples
+#print axioms Rule30.TrackSpool.Window.closingSamples
+#print axioms Rule30.TrackSpool.Window.orbit
+#print axioms Rule30.TrackSpool.Window.actual
+#print axioms Rule30.TrackSpool.Window.sourceHalt
+#print axioms Rule30.TrackSpool.Window.exhausted
+#print axioms Rule30.TrackSpool.Window.positive
+#print axioms Rule30.TrackSpool.Window.launch
+#print axioms Rule30.TrackSpool.Window.first
+#print axioms Rule30.TrackSpool.Window.silent
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Window.halt
+#print axioms Rule30.TrackSpool.Window.simultaneous
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.closed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.active_unit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.active_extra
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.active
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.stable
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.passive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.rewind
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.park
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.resume
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.link
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.selectedLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.selectedRight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.fifty
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.leftDigit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.rightDigit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.Switch.split
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.Switch.costOut
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.Switch.phase
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.Switch.target
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.Switch.meeting
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.Switch.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.Switch.identity
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.Switch.change
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.Switch.resume
+}
+audit_batch {
+#print axioms Rule30.HiddenFollow.Running.start
+#print axioms Rule30.HiddenFollow.Running.checked6
+#print axioms Rule30.HiddenFollow.Running.checked8
+#print axioms Rule30.HiddenFollow.Running.checked10
+#print axioms Rule30.HiddenFollow.Running.checked12
+#print axioms Rule30.HiddenFollow.Running.checked14
+#print axioms Rule30.HiddenFollow.Running.checked16
+#print axioms Rule30.HiddenFollow.Running.checked18
+#print axioms Rule30.HiddenFollow.Running.narrow
+#print axioms Rule30.HiddenFollow.Running.Persistent.often
+#print axioms Rule30.HiddenFollow.Running.Persistent.request
+#print axioms Rule30.HiddenFollow.Running.Gate.Live.bounds
+#print axioms Rule30.HiddenFollow.Running.Gate.Live.distinct
+#print axioms Rule30.HiddenFollow.Running.Gate.Live.universal
+#print axioms Rule30.HiddenFollow.Running.Gate.Live.write
+#print axioms Rule30.HiddenFollow.Running.Gate.Live.copy
+#print axioms Rule30.HiddenFollow.Running.Gate.Live.switch
+#print axioms Rule30.HiddenFollow.Running.Gate.Live.difference
+#print axioms Rule30.HiddenFollow.Running.East.later
+#print axioms Rule30.HiddenFollow.Running.East.equal
+#print axioms Rule30.HiddenFollow.Running.Persistent.uniform
+#print axioms Rule30.HiddenFollow.Running.Uniform.actual
+#print axioms Rule30.HiddenFollow.Running.Uniform.opposite
+#print axioms Rule30.HiddenFollow.Running.Uniform.output
+#print axioms Rule30.HiddenFollow.Running.Persistent.chain
+#print axioms Rule30.HiddenFollow.Running.Chain.order
+#print axioms Rule30.HiddenFollow.Running.Chain.next
+#print axioms Rule30.HiddenFollow.Running.Persistent.alternates
+#print axioms Rule30.HiddenFollow.Running.field
+#print axioms Rule30.HiddenFollow.Running.bank
+#print axioms Rule30.HiddenFollow.Running.alarm
+#print axioms Rule30.HiddenFollow.Computed.persistent
+}
+audit_batch {
+#print axioms Rule30.HiddenFollow.Computed.continueRead
+}

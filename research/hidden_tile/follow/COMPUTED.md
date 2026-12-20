@@ -86,3 +86,7 @@ lake build Rule30.HiddenFollowStore
 The [replay](hidden_tile_follow_computed.py) checks the fixed detector
 through 18 ticks after the possible report. Lean handles the infinite
 future. The two commands with a flip are diagnostics on separate runs.
+
+The [continuation theorem](CHAIN.md) follows the tick-91 output into
+an infinite sequence of physical read-after-write events and explains
+the remaining scheduling problem.
