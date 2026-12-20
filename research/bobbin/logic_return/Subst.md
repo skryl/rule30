@@ -167,8 +167,10 @@ word to `0` and the second to `2`, preserving the entering phases.
 [Balanced decoding](../../../Rule30/BobbinLogicReturnSubstBalanced.lean)
 proves this for arbitrary concatenations and any number of nested layers.
 The depth-n encoding of a length-m word has length m × 3^n. Repeating
-the eleven phases n times decodes it. This is a contraction on a known
-encoding. A matching self-renewing expansion is still missing.
+the eleven phases n times decodes it. A [22-sweep writer](Balance.md) now builds this code from one
+mark per bit and a shared spacer design. A single raw bit can select
+between recovery and complement. These spacers still need a way to
+regenerate themselves.
 
 ```sh
 lake build Rule30.BobbinLogicReturnSubstRibbonExact Rule30.BobbinLogicReturnSubstBalanced Rule30.BobbinLogicReturnSubstRampHistory

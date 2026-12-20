@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A pulse train can stop a stationary clock](ECHO_STOP.md) after
+any number of pulses. A 26-cell snapshot or two samples of one site
+report the generated choice, with all-time silence on infinite input.
+
 [A stationary 18-tick alarm](BELL_EIGHTEEN.md) receives a live bit
 after an arbitrarily long flight. Its eight fixed sites report
 forever or stay silent forever on the same two periodic exteriors.

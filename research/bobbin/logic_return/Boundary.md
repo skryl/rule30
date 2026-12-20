@@ -497,3 +497,59 @@ The first replay sees its first match at index two and the detector at
 tick 5,880. The second uses an infinite periodic continuation with no
 match. Its sampled high at site −764 survives all thirteen tested beats.
 The all-time silence statement comes from Lean.
+
+## A synchronous lookup from a pulse count
+
+The [lookup table](../../../Rule30/BobbinLogicTailBoundaryPulseTable.lean)
+receives the same twelve-tick pulses Q followed by a 26-trit fence F.
+It can answer an arbitrary Boolean question about the address i
+carried by `Q^i F`. The **same single cell at the same tick** gives the
+answer for all addresses and tables of one size.
+
+| Addresses | Input strip | Output ray | Tick | Coverage |
+|---:|---:|---:|---:|---|
+| 0…7 | 794 | n + 793 | 580 | Lean checks all 256 tables |
+| 0…15 | 2,084 | n + 2,083 | 1,478 | Native search checks all 65,536 tables. Lean verifies each supplied certificate, including parity |
+
+Here n is the incoming ray and rays increase westward. In the ordinary
+board based at zero, ray r at tick t is physical site t − r. The input
+strip depends only on the table. Its address does not affect any of
+the strip's starting bits. The later boundary history and the cells
+farther west can be arbitrary.
+
+Each Q pulse returns the strip to its initial contents after twelve
+ticks. The first 12i ticks therefore leave the stored program intact.
+The fence starts a different evolution. The strip creates a long train
+of determined bits at its final ray. Its sample at elapsed tick
+580 − 12i carries entry i of the three-bit table. Delaying that train
+by 12i moves the chosen bit to tick 580 for every input. The
+[mask proof](../../../Rule30/BobbinLogicTailBoundaryPulseLookup.lean)
+tracks guaranteed ones and zeros separately once the known history
+ends. A bit with neither guarantee may still influence later cells.
+The proof requires a definite value at every chosen sample.
+
+For three bits, 454 common cells are followed by twenty [choices
+between two field words](../../../Rule30/BobbinLogicTailBoundaryPulseTableCodes.lean),
+ten of each kind. These encode a whole function. Changing one table
+entry may require replacing several choices. The
+[four-bit checker](../../../Rule30/BobbinLogicTailBoundaryPulseTableWide.lean)
+uses 26 choices, thirteen of each kind. The [native search](tail_lookup.cpp)
+tests each candidate on the known boundary, then independently verifies
+the full strip for every selected program. The kernel checks the smaller
+catalog and the four-bit parity example. The native coverage test does
+not depend on a saved catalog of four-bit solutions.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_lookup 0x96
+c++ -std=c++20 -O3 -march=native research/bobbin/logic_return/tail_lookup.cpp -o /tmp/tail_lookup
+/tmp/tail_lookup 8
+/tmp/tail_lookup 16
+```
+
+With `--dump`, each native output line contains the function mask
+followed by the choice word, both as decimal integers. The least
+significant function bit is the answer at address zero. For example,
+the four-bit parity mask 27,030 uses choice word 57,783,200. The
+general checker covers any finite number of samples given a valid
+program. A construction for every table size and a way to reuse the
+full table after a read remain open.

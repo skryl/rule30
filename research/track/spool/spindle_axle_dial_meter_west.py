@@ -24,7 +24,7 @@ class Board(NamedTuple):
     source: tuple[int, int]
     time: int
     gates: west.Script
-    armed: int
+    armed: int | None
     through: int | None
 
 
@@ -68,7 +68,7 @@ def layout(word, payload, *, program=SENSE, gates=INVERT, armed=1,
     Supply crop=k only to replay through output visit k (zero-based).
     That mode retains every required cone and omits remote western rays.
     """
-    if scale < 1 or armed not in (0, 1):
+    if scale < 1 or armed not in (0, 1, None):
         raise ValueError("invalid scale or branch enable")
     if crop is not None and crop < 0:
         raise ValueError("negative observation horizon")
@@ -80,9 +80,12 @@ def layout(word, payload, *, program=SENSE, gates=INVERT, armed=1,
     guards = nominal//110+2
     time = nominal+216*guards+144
     assert time % 4 == 0
-    commands = west.pulses(gates, time)[:-7]+ROUTE[armed]
+    commands = west.pulses(gates, time)
+    if armed is not None:
+        commands = commands[:-7]+ROUTE[armed]
     end = time+len(commands)
-    width = 28*(time+end)+1 if crop is None else 2*(len(commands)+268+4*crop)+16
+    last = 4364 if armed is None else 268
+    width = 28*(time+end)+1 if crop is None else 2*(len(commands)+last+4*crop)+16
     y = _station(time, commands, width)
     register = 208-2*time
     start = register-24-len(y)
@@ -98,6 +101,8 @@ def layout(word, payload, *, program=SENSE, gates=INVERT, armed=1,
 
 def observe(board, *, last=8, flip=None, backend="auto"):
     """Return actual raw cells. The optional flip is a diagnostic."""
+    if board.armed is None:
+        raise ValueError("use the counter observer for the standard seven-pulse exit")
     if last < 0 or (board.through is not None and last > board.through):
         raise ValueError("requested visit outside the retained cone")
     n = board.time
@@ -126,7 +131,7 @@ def motor(board, *, last=8, flip=None, backend="auto"):
     Sampling precedes a diagnostic edit at that tick. The high edit
     takes place immediately after the first reported visit.
     """
-    if board.armed:
+    if board.armed != 0:
         raise ValueError("only the unarmed exit selects this register")
     if last < 0 or (board.through is not None and last > board.through):
         raise ValueError("requested visit outside the retained cone")

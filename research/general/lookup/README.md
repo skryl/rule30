@@ -1,5 +1,7 @@
 # Four raw bits and 65,536 Boolean functions
 
+A [single-copy binary address](ADDRESS.md) now launches a pulse count for any number of inputs. A programmed receiver uses a common tick and site for every three-bit table.
+
 See also the [variable-width selector](SELECTOR.md), which stores each table entry at one raw site and repeats the address bits.
 
 [Edit a four-input truth table](https://rule30.computer/#circuits?demo=programs&mode=lookup&word=6996&state=7)

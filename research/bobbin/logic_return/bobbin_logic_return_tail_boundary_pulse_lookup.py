@@ -37,6 +37,14 @@ def load(f):
     return field(PREFIX+f"{_codes()[f]:020b}"[::-1])
 
 
+def wide(word):
+    """Expand one certificate from tail_lookup 16 --dump, in increasing ray order."""
+    if word not in range(1 << 26) or word.bit_count() != 13:
+        raise ValueError("expected a balanced 26-bit choice word")
+    prefix = f"{0x1a7f87ffe0fbcfdfefe7e67:089b}"[::-1]
+    return field(prefix+f"{word:026b}"[::-1])
+
+
 def evidence(data, arrival, ticks):
     """One and zero masks. Every unspecified later input cell is left open."""
     width = len(data)
@@ -58,12 +66,16 @@ def evidence(data, arrival, ticks):
 
 def read(data, i):
     """Only the arrival history carries the chosen address."""
-    if i not in range(8) or len(data) != WIDTH:
-        raise ValueError("expected a three-bit address and a full lookup field")
-    ones, zeros = evidence(data, Q*i+FENCE, TICKS)
-    if (ones ^ zeros) >> (WIDTH-1) != 1:
+    if len(data) == WIDTH and i in range(8):
+        ticks = TICKS
+    elif len(data) == 2084 and i in range(16):
+        ticks = 1478
+    else:
+        raise ValueError("address does not fit the selected lookup field")
+    ones, zeros = evidence(data, Q*i+FENCE, ticks)
+    if (ones ^ zeros) >> (len(data)-1) != 1:
         raise ValueError("the later history could affect this sample")
-    return ones >> (WIDTH-1)
+    return ones >> (len(data)-1)
 
 
 def main():

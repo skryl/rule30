@@ -7,6 +7,8 @@ would give *strong completeness* in the terminology of
 [Castronuovo, Dennunzio and Margara](https://arxiv.org/abs/2610.34096v1).
 The all-arity question for Rule 30 remains open.
 
+The [weighted encoder](ADDRESS.md) can feed a receiver every address exactly once across the input assignments. The universal receiver construction across all widths remains open.
+
 ## A sufficient test
 
 Take any positive number of independent neighboring input bits and
