@@ -96,6 +96,11 @@ class Rotor(unittest.TestCase):
             p = ref.taps[i+1]
             self.assertNotEqual(ref.windows[end][p], ref.windows[m][p])
             self.assertEqual(actual.windows[end][p], ref.windows[m][p])
+            site = rotor.adjacent(row, ref, m, i)
+            self.assertEqual(len(site), 1)
+            other = rotor.run(row, 55318, end, terminal=False, changes=site)
+            self.assertEqual(other.windows[end][p], ref.windows[m][p])
+            self.assertEqual(other.windows[end][:p-1], ref.windows[end][:p-1])
 
 
 if __name__ == "__main__":

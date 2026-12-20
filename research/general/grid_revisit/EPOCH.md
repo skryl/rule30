@@ -168,3 +168,7 @@ the countdown reads `10` and the payload is 1.
 The repeated additions use one stored bit. They have no operation
 yet that changes the incoming count or reloads another unbounded
 counter at this station.
+
+For another western attachment, the [moving register](ROTOR.md)
+uses each remaining epoch for a fresh arithmetic update. Its three
+literal pins also start an unbounded sequence of slower carry stages.

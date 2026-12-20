@@ -127,6 +127,29 @@ def cancel(row, ref, m, i):
     return [(t, row.start+18+t-p) for p in range(lo, hi) if ref.windows[m][p] != ref.windows[mid][p]]
 
 
+def adjacent(row, ref, m, i, backend="auto"):
+    """Cancel the next higher output by flipping just one neighboring site.
+
+    This diagnostic uses the natural trajectory to choose a time. It does
+    not participate in loading the counter, its ordinary run or its cutoff.
+    """
+    if min(i, m) < 0 or i+1 >= len(ref.taps) or m+(2 << i) >= len(ref.steps):
+        raise ValueError("need an observed destination tap and a complete carry interval")
+    q = row.start+18-ref.taps[i+1]
+    begin, end = ref.steps[m].tick, ref.steps[m+(2 << i)].tick
+    span = 16
+    while end > begin:
+        lo = max(begin, end-span)
+        windows = [(t, q+t+2, 1) for t in range(lo, end)]
+        _, values = sample(row, windows, backend)
+        for t, value_at_t in zip(range(end-1, lo-1, -1), reversed(values)):
+            if value_at_t == "0":
+                return [(t, q+t+1)]
+        end = lo
+        span *= 2
+    raise AssertionError("an even interval with a net toggle must contain a zero")
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("v", type=int, choices=range(8))
@@ -135,8 +158,10 @@ if __name__ == "__main__":
     parser.add_argument("--address", type=int, help="set one request pin")
     parser.add_argument("--last", type=int, default=16, help="last epoch to observe for a perpetual input")
     parser.add_argument("--width", type=int, default=128)
-    parser.add_argument("--flip", nargs=2, metavar=("EPOCH", "PIN"))
-    parser.add_argument("--cancel", type=int, nargs=2, metavar=("EPOCH", "STAGE"))
+    diagnostic = parser.add_mutually_exclusive_group()
+    diagnostic.add_argument("--flip", nargs=2, metavar=("EPOCH", "PIN"))
+    diagnostic.add_argument("--adjacent", type=int, nargs=2, metavar=("EPOCH", "STAGE"))
+    diagnostic.add_argument("--cancel", type=int, nargs=2, metavar=("EPOCH", "STAGE"))
     args = parser.parse_args()
     if args.words:
         a, b = args.words
@@ -153,6 +178,10 @@ if __name__ == "__main__":
     ref = run(row, first, last, terminal=terminal, width=args.width)
     print(ref.engine, "first distinguishing rays", ref.taps)
     changes = cancel(row, ref, *args.cancel) if args.cancel else []
+    if args.adjacent:
+        changes = adjacent(row, ref, *args.adjacent)
+    if changes:
+        print("diagnostic flips (tick, site)", changes)
     observed = run(row, first, last, terminal=terminal, flip=flip, width=args.width, changes=changes) \
         if changes or flip else ref
     print("tick   value  G  busy  Z'Q'  stages")
