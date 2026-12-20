@@ -16,8 +16,11 @@ set_option maxRecDepth 6200
 
 def plate : Part := ⟨21,11,0x197d48,by decide,by decide⟩
 def extension (n k : Nat) := plate::parts (plan n) 0 k
-def Loaded (x : Row) (j : Int) (ps : List Part) (n : Nat) :=
-  ∀k,StripPlan.Ready x j (ps++extension n k)
+/-- The default continuation starts the two-slot FIFO. A different
+suffix may use the same physically recovered letter. -/
+abbrev Suffix := Nat → Nat → List Part
+def Loaded (x : Row) (j : Int) (ps : List Part) (n : Nat) (endStock : Suffix := extension) :=
+  ∀k,StripPlan.Ready x j (ps++endStock n k)
 
 theorem table : ∀b : Bool,∀u : Fin 256,
     advance (2^21*(256*u.val+letter (!b))+plate.code) 11%32768=word (code b) := by
@@ -25,10 +28,12 @@ theorem table : ∀b : Bool,∀u : Fin 256,
 
 variable {x : Row} {j : Int} {ps : List Part} {p : Part} {n : Nat} {b : Bool}
 
-theorem Loaded.first (h : Loaded x j ps n) : StripPlan.Ready x j ps := (h 0).take
+variable {endStock : Suffix}
 
-theorem Loaded.next (h : Loaded x j (p::ps) n) (e : StripPlan.Clear x j p) :
-    Loaded (frame x p.ticks) (j-↑p.width) ps n := fun k => (h k).again e
+theorem Loaded.first (h : Loaded x j ps n endStock) : StripPlan.Ready x j ps := (h 0).take
+
+theorem Loaded.next (h : Loaded x j (p::ps) n endStock) (e : StripPlan.Clear x j p) :
+    Loaded (frame x p.ticks) (j-↑p.width) ps n endStock := fun k => (h k).again e
 
 theorem receive (h : X x j (!b)) (s : Loaded x j [] n) :
     Live (frame x 11) (j-21) n 0 (code b) := by

@@ -1,5 +1,8 @@
 # A new write on every pass controls the eventual return
 
+[A programmable launch](QUINT_WAKE.md) takes two literal inputs, computes
+any binary Boolean operation and carries the answer to a fixed listener.
+
 [A five-phase counter](QUINT_DIGIT.md) couples an unbounded quotient
 to a ten-marker register. A stationary beat subtracts one every 12 ticks.
 
