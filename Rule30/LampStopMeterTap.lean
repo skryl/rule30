@@ -19,11 +19,11 @@ open Carry Shadow.Control Counter
 
 def changed (x : Tape) (n : Nat) := RingScan.replace (steps x 6) (n+2) (!(steps x 6 (n+2)))
 
-private def past (c : Bool) := ((register c).take 6).reverse
-private def later (c : Bool) := (register c).drop 6
-private def raw (c : Bool) (w : Nat) := Repeat.manyBits (past c) w
-private def head := ((stack 1).reverse.take 6).reverse
-private def rest (k : Nat) := (stack k).reverse.drop 6
+def past (c : Bool) := ((register c).take 6).reverse
+def later (c : Bool) := (register c).drop 6
+def raw (c : Bool) (w : Nat) := Repeat.manyBits (past c) w
+def head := ((stack 1).reverse.take 6).reverse
+def rest (k : Nat) := (stack k).reverse.drop 6
 
 variable {x : Tape} {n w l k t : Nat} {c a : Bool}
 
@@ -57,7 +57,7 @@ private theorem switched (h : trace (steps x 6) n 6=past c)
     simp [u]
   · simp [e]
 
-private theorem bridge (hn : 2≤n) (h : Mark x n (register c))
+theorem bridge (hn : 2≤n) (h : Mark x n (register c))
     (g : Window x n (l+2) w.testBit)
     (size : 0<l) (showing : (raw c w).testBit 2=(!c))
     (f : free l (Range.pack w l) head.reverse=true)
