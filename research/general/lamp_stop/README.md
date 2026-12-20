@@ -1,5 +1,12 @@
 # A new write on every pass controls the eventual return
 
+[A mixed program](CHAIN.md) combines three-stage word tests and
+Boolean operations. One installation runs to a stationary detector.
+Another repeats its instructions forever with one live bit.
+
+[A stationary alarm](DOCK.md) receives a mixed arithmetic program’s
+final register and detects it at a fixed location for all time.
+
 [A persistent moving output](DRUM.md) rewrites the last control bit forever
 and excludes premature or false matches on its moving ray.
 

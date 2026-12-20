@@ -36,9 +36,18 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
   it is odd. The board performs two seven-tick sweeps per division
   and two more to reach phase 4. It then runs the
   [first expansion and the sweep that reads it](Rule30/TrackSpoolSpindleBurstFixed.lean).
-  The external reader still joins occupied records in lane order
-  across multiple ticks. Feeding these records into the following
-  sweep is open.
+  On the encoded two-counter inputs, the
+  [next command](Rule30/TrackSpoolSpindleReelFixed.lean) begins with
+  a further write sweep on the generated letters. An external reader
+  still joins occupied records across ticks. The following read needs
+  the rank of each surviving letter.
+* [Word tests and Boolean instructions](research/general/lamp_stop/CHAIN.md)
+  share a one-bit register. In a finite program, a fixed 193-site
+  detector matches exactly once for a true result and never for false.
+  A [different installation](Rule30/GridRevisitPhaseForkWakeSubtractRoundOrbit.lean)
+  repeats a fixed program forever, carrying the new register bit
+  between laps. Its operands repeat. We still need growing storage
+  and a halt signal independent of a preset end date.
 * For **any cyclic tag program and finite input**, a
   [single row](Rule30/TrackSpoolQuotientDelaySpreadQueue.lean) shows
   every enable bit and payload after one full sweep. A moving eight-cell
@@ -80,6 +89,11 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
 
 ### Other routes to universality
 
+* The [five-rule source](research/bobbin/logic_return/Switch.md)
+  can apply any finite list of Boolean gates and empty its queue
+  exactly on a true result. A separate Rule 30 compiler for the
+  same list produces a stationary alarm with that verdict. Both
+  compilers take the instructions in advance.
 * A [five-rule stack operation](research/bobbin/logic_return/Base25.md)
   consumes a bit and selects the next program in 45 sweeps. Its
   unary encoding uses powers of 25. The controller still needs

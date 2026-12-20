@@ -28,8 +28,21 @@ const spindle=(file,name,line)=>[file,name,"f7704f8a8ee703a4151917cdb57fe316cb38
 
 const burst=(file,name,line)=>[file,name,"5047d1794c5baba89232b4f32eb998141eb5a520",line];
 
+const chain=(file,name,line)=>[file,name,"6cffdac2e3989d7279489d022bcbcd63803d5112",line];
+
 export const currentProofs={
   tags:[
+    ["What happens after the first expansion",[
+      ["The start of a second controller command","For inputs compiled from two-counter programs, the Rule 30 board completes a controller command and begins the following one. The proof compares complete tapes and phases at a finite sequence of checkpoints.",chain("TrackSpoolSpindleReelFixed","Reel.fixedInput",78)],
+      ["How long the comparison runs","If N leaves remainder 2ᵏ when divided by 2ᵏ⁺², the construction covers 2k + 5 sweeps. This input condition is satisfied by the represented controller words.",chain("TrackSpoolSpindleReelFixed","Reel.through",20)],
+      ["Using a bit generated during expansion","At any high payload position in a retained lane, changing one generated site redirects the bit passed into the next operation. The following read still needs the ranks of the occupied slots.",chain("TrackSpoolSpindleReelCause","Lane.cause",80)],
+    ]],
+    ["Five-rule decisions that are read again",[
+      ["Halting for a finite Boolean program","Each instruction rewrites an operand, reads that rewritten value and applies a selected two-input Boolean gate. The five-rule source queue empties exactly for a true final register. The program is installed in advance.",chain("BobbinLogicTailSwitchHalt","Nest.halts",48)],
+      ["A fixed physical alarm for the same instruction list","A separate Rule 30 compiler executes the register operations directly. A 193-site pattern appears at the scheduled time exactly when the corresponding source queue empties. A general transport for arbitrary five-rule tapes remains open.",chain("BobbinLogicTailSwitchAlarm","Alarm.timed",83)],
+      ["Reading the live register and operand","Two adjacent cells give the complements of the register and the next operand at an intermediate step. The register is reused in the following instruction.",chain("BobbinLogicTailSwitchTrace","Alarm.pair",45)],
+      ["A conditional route to unrestricted programs","A proposed pair of stacks encodes its contents using powers of 25. If a finite control table satisfying the stated word and phase equations is found, it will give a simulation of cyclic tags. The existence of such a table remains open.",chain("BobbinLogicReturnCallsBase25Tag","Tag.verified",123)],
+    ]],
     ["The first expansion and its read pass",[
       ["The complete eight-rule tape through expansion","On one seed, each scheduled observation agrees with the full tape and phase of the fixed source. For a nonempty word, divide its length by two until odd. The result covers four sweeps plus two more for each division.",burst("TrackSpoolSpindleBurstFixed","Burst.fixed",117)],
       ["Seeing the source at its actual step counts","The statement applies to any finite expansion word. Each sweep corresponds to the number of tag steps needed to consume the old tape. These counts differ from Rule 30 tick counts.",burst("TrackSpoolSpindleBurstFixed","Burst.through",92)],
@@ -184,6 +197,21 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["One program, two ways to run it",[
+      ["A finite list with a stationary answer","Mix word tests with Boolean operations and conditional decrements. One fixed 193-site detector fires exactly once on a true result, and never on a false one. The installer knows the program duration.",chain("LampStopBorrowTripleStation","Chain.stationary",32)],
+      ["What can run indefinitely","On a different board, any fixed nonempty list repeats forever. Each lap takes the new control bit from the preceding lap. Its operands are the same on each pass.",chain("GridRevisitPhaseForkWakeSubtractRoundOrbit","Active.laps",68)],
+      ["Periodic surroundings for the loop","For a fixed program, the same western background works with both starting controls and every eastern continuation. The period can depend on the program.",chain("GridRevisitPhaseForkWakeSubtractRoundWest","Round.fixed",59)],
+      ["Changing a running loop","Toggle the actual control cell between laps. All subsequent laps execute with the replacement state and the same supply of instructions.",chain("GridRevisitPhaseForkWakeSubtractRoundOrbit","Round.diagnostic",93)],
+      ["Checking the stationary result after an edit","Replace one raw bit at any instruction boundary. The remaining program runs through the same stationary detector at the same date, now with the replacement control.",chain("LampStopBorrowTripleCompare","Chain.diagnostic",59)],
+    ]],
+    ["How a comparison steers the following instruction",[
+      ["Testing for the number two","After three subtractions the third borrow and the complement of the first give an exact equality test for two. The resulting bit drives any installed script. Leading zeros, narrow words and overflow are covered.",chain("LampStopBorrowTripleTests","Triple.branch",72)],
+      ["Routing the next operand","A short selector makes every earlier pair independent of the result. The installer can therefore wire up the next command without computing any borrow.",chain("LampStopBorrowTripleSelect","Triple.dock",82)],
+      ["Choosing two actions in advance","One arriving bit selects between two of five control settings. All 25 ordered pairs work on the same 20-tick schedule. A separate command enables all three stages.",chain("GridRevisitPhaseForkWakeSubtractSelect","Reset.selected",75)],
+      ["Where the rest of the program lives","After any prefix, the resulting row already contains a fresh control and the entire remaining command stream. The next instruction needs no external edit.",chain("LampStopBorrowTripleChain","Chain.checkpoint",73)],
+      ["A recurring moving answer","In a separate installation, a fixed 30-cell word appears every three ticks after a true result and never on a false one. The observer follows a ray moving left one site per tick.",chain("LampStopBorrowTripleAlarm","Triple.all_time",30)],
+      ["An incoming delayed decision","A delayed command can start a finite arithmetic program and drive its result into the stationary detector. The delay and the instruction durations are supplied at installation.",chain("LampStopBorrowDockWake","Wake.alarm",50)],
+    ]],
     ["Three subtractions and a live branch",[
       ["Three results from one input","Ten incoming pairs encode each digit. Individual cells show the first two differences and the complement of the third. Six possible combinations of incoming borrows suffice for the all-enabled computation.",burst("LampStopBorrowTripleRead","Ready.read",54)],
       ["A common trailer displays the borrows","The same five pairs end every input. The second and third flags pass one physical site two ticks apart. The site and time still depend on the word length.",burst("LampStopBorrowTripleRead","Ready.flags",91)],

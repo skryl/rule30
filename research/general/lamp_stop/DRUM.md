@@ -4,7 +4,8 @@ Every finite [mixed program](BORROW.md) can now leave its last
 control bit in a register that rewrites itself forever on **one
 ordinary Rule 30 orbit**. A fixed 30-cell pattern distinguishes the
 two outcomes at every tick. The pattern detector moves one site left
-each tick. A stationary physical alarm for this stream remains open.
+each tick. A [separate continuation](DOCK.md) gives a stationary alarm for a
+program of known duration.
 
 ## Reading a run
 

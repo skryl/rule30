@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"One Rule 30 run matches the fixed eight-rule program through its first expansion and the sweep that reads it. A reader still skips vacant slots and joins chunks from different ticks. The next goal is to route those letters into a new working tape on the same board.",
+    summary:"For compiled inputs, one Rule 30 board now carries the first expansion into the next controller command. The reader skips vacant slots and joins chunks from different ticks. To keep going, the board needs to determine the order of surviving letters and reuse them indefinitely.",
     needs:[
       ["Feed the output back", "Route the expanded letters in order and repeat the cycle without an external reader or a preset stopping point."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
@@ -200,7 +200,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"One board now performs three successive decrements on any finite word. Another repeats a two-bit decrement indefinitely. A universal controller would have to reuse two growing numbers and act on their zero tests for arbitrarily many instructions.",
+    summary:"A finite arithmetic program now drives a stationary detector. Another installation repeats the instructions forever and carries one live bit between laps. A universal construction still needs to reuse growing data and signal a halt without a preset end date.",
     needs:[
       ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
