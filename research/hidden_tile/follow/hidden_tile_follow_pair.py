@@ -1,0 +1,81 @@
+"""Two disjoint input masks in one 390-cell Rule 30 slot."""
+
+from argparse import ArgumentParser
+from dataclasses import dataclass
+from functools import cache
+
+from research.general.orbits.orbits import first, sample
+from research.general.rule30.rule30 import Row, binary
+
+from research.hidden_tile.overview.hidden_tile import TILES, WORDS
+
+
+BASE = 0x1CA53F47294FD2CA53F4B294FD2CA53F47294FD2CA53F4B294FD1CA53F4
+DATA = 3 << 180
+QUERY = (TILES[1] ^ 0x2CAB4D4) * ((1 << 130) + (1 << 156))
+
+
+def pattern(a, b):
+    if a not in (0, 1) or b not in (0, 1):
+        raise ValueError("expected a pair of bits")
+    return BASE ^ (a*DATA) ^ (b*QUERY)
+
+
+@cache
+def slot(a, b):
+    low = f"{pattern(a, b):0234b}"[::-1]
+    return low + f"{TILES[0]:026b}"[::-1]*6
+
+
+def install(f, g, w):
+    """Install two operand streams and an unrelated western bit sequence."""
+    if len(binary(f)) != len(binary(g)):
+        raise ValueError("both operands need the same number of slots")
+    lower = "".join(WORDS[0]+WORDS[int(b)]*2 for b in reversed(binary(w)))
+    upper = "".join(slot(int(a), int(b)) for a, b in zip(f, g))
+    return Row(lower+upper, 16-len(lower), WORDS[0][::-1], slot(0, 0))
+
+
+def scatter(payload):
+    """Put payload[k] at western relay position 16+34*k. Leave other bits zero."""
+    return "0"*16 + ("0"*33).join(binary(payload))
+
+
+@dataclass(frozen=True)
+class Result:
+    backend: str
+    tick: int | None
+    values: tuple[str, ...]
+    flipped: str | None
+
+
+def replay(f, g, w, *, backend="auto", diagnostic=False):
+    """Use the actual first detector hit to locate the two earlier samples."""
+    x = install(f, g, w)
+    through = 1291+2652*max(0, len(f)-1)
+    engine, t = first(x, "1100110", through, backend, site=2)
+    if t is None:
+        return Result(engine, None, (), None)
+    windows = [(t-26, 15, 1), (t-16, 12, 1)]
+    _, values = sample(x, windows, engine)
+    changed = None
+    if diagnostic:
+        _, (changed,) = sample(x, windows[1:], engine, flip=(t-26, 15))
+    return Result(engine, t, tuple(values), changed)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("f", help="first operand, address 0 first")
+    parser.add_argument("g", help="second operand, address 0 first")
+    parser.add_argument("w", help="one western payload bit per address")
+    parser.add_argument("--diagnostic", action="store_true",
+                        help="flip site 15 in a separate comparison run")
+    args = parser.parse_args()
+    r = replay(args.f, args.g, scatter(args.w), diagnostic=args.diagnostic)
+    print(r.backend, "first detector match", r.tick)
+    if r.tick is not None:
+        print(f"site 15 at {r.tick-26}", r.values[0])
+        print(f"site 12 at {r.tick-16}", r.values[1])
+    if r.flipped is not None:
+        print("site 12 after the diagnostic flip", r.flipped)

@@ -30,7 +30,7 @@ def chart(q, width, count, extra, valid):
 
 def panel(op):
     clocks = fields(op)
-    length = 1460 if op == "H" else 2701
+    length = 2701
 
     def check(r, q):
         return (q ^ clocks[(30+length-r)%34]) % (1 << r) == 0
@@ -61,7 +61,7 @@ def lean():
             value = str(values[0]) if index == 0 else hex(values[1])
             lines.extend([f"  | .{s} =>", f"    {value}"])
         lines.append("")
-    for op in "HN":
+    for op in "HN01":
         stops, proof = panel(op)
         lines.extend([f"def stops{op} : List Nat := {stops}",
                       f"def trail{op} : Nat :=", f"  {hex(proof)}", ""])
@@ -80,6 +80,12 @@ def lean():
         "",
         "theorem invert : chart (.panel .invert) stopsN (horizon .invert) 3789",
         "    (Unary.body .invert 30) trailN=true := by decide +kernel",
+        "",
+        "theorem zero : chart (.panel .zero) stops0 (horizon .zero) 3789",
+        "    (Unary.body .zero 30) trail0=true := by decide +kernel",
+        "",
+        "theorem one : chart (.panel .one) stops1 (horizon .one) 3789",
+        "    (Unary.body .one 30) trail1=true := by decide +kernel",
         "",
         "end Rule30.Grid.Revisit.PhaseCounter.Delay.Scan",
         "",

@@ -15,12 +15,12 @@ open Packet (Has)
 open Ruler (frame)
 open Tally (Section mark)
 
-variable {x : Row} {j : Int} {t k r : Nat} {s : State}
+variable {v : Unary.Program} {x : Row} {j : Int} {t k r : Nat} {s : State}
 
-theorem observed (h : In x j k) (a : Bridge.Arrival x (j-9966*↑k) (18+64*k) s r)
+theorem observed (h : Launched x j k v) (a : Bridge.Arrival x (j-9966*↑k) (18+64*k) s r)
     (w : Section.sample.On x (j-9966*↑k) (18+64*k))
     (l : t≤r) (q : r+mark s=time k) (b : Nat) (u : b<17) :
-    run x t (j-175+↑b)=idle t b := by
+    run x t (j-175+↑b)=dark v t b := by
   let m := (t+174-b)/4983
   let c := (t+174-b)%4983
   have e : t+174=4983*m+c+b := by unfold m c;omega
@@ -28,7 +28,7 @@ theorem observed (h : In x j k) (a : Bridge.Arrival x (j-9966*↑k) (18+64*k) s 
   unfold time at q
   have g : m≤2*k := by omega
   change _=if c<1194 then (body true (18+32*m+t)).testBit (1193-c)
-    else (Unary.body (loop m) (18+32*m+t+13)).testBit (4982-c)
+    else (Unary.body (v m) (18+32*m+t+13)).testBit (4982-c)
   split
   next z =>
     have f : Unary.Read (frame x t) (j-4983*↑m) (18+32*m+t) := by
@@ -59,13 +59,13 @@ theorem before (h : s.On x j) (r : Unary.Read x j s.phase) (l : t<mark s) (d : B
     exact (h i z).symm
   exact absent (certificate (f.append u) (readers s)) l d
 
-theorem earlier (h : In x j k) (l : t<time k) (d : Bool) :
+theorem earlier (h : Launched x j k v) (l : t<time k) (d : Bool) :
     ¬Mark (run x t) (j-175) d := by
-  obtain ⟨s,r,a,w,f⟩ := h.stage k
-  have q : r+mark s=time k := by unfold time;omega
+  obtain ⟨s,r,a,w,f⟩ := h.stage
+  have q : r+mark s=time k := f
   intro y
   by_cases e : t≤r
-  · obtain ⟨b,u,z⟩ := blank t d
+  · obtain ⟨b,u,z⟩ := mismatch v t d
     exact z ((observed h a w e q b u).symm.trans (y b u))
   have z : Unary.Read (frame x r) (j-9966*↑k) s.phase := (w.wait a.1).rephase a.2.2
   apply before a.2.1 z (t:=t-r) (by omega) d
@@ -101,22 +101,22 @@ theorem written (h : s.On x j) (r : Unary.Read x j s.phase) :
   rw [view,show m+(0+↑(519+i:Nat))=j-675+↑i by unfold m;omega] at g
   exact g.symm.trans (a ⟨i,l⟩).2
 
-theorem now (h : In x j k) : Mark (run x (time k)) (j-175) (bit k) := by
-  obtain ⟨s,t,a,b,d⟩ := h.stage k
+theorem now (h : Launched x j k v) : Mark (run x (time k)) (j-175) (Unary.eval v true (2*k)) := by
+  obtain ⟨s,t,a,b,d⟩ := h.stage
   have f : Unary.Read (frame x t) (j-9966*↑k) s.phase := (b.wait a.1).rephase a.2.2
   have l := (Tap.enter a.2.1 f).raw
   have u := written a.2.1 f
-  rw [show Tap.start s+1=mark s by rfl,←Ruler.add,show t+mark s=time k by unfold time;omega,
+  rw [show Tap.start s+1=mark s by rfl,←Ruler.add,d,
     frame,show j-9966*↑k-↑(span true)+519+↑(time k)=j-175 by
       rw [show span true=1194 by rfl];unfold time;omega,h.raw] at l
-  rw [←Ruler.add,show t+mark s=time k by unfold time;omega,←l] at u
+  rw [←Ruler.add,d,←l] at u
   intro i z
   have g := u i z
   rw [frame,show j-9966*↑k-675+↑i+↑(time k)=j-175+↑i by unfold time;omega] at g
   exact g
 
-theorem unique (h : In x j k) (e : Bool) :
-    Mark (run x (time k)) (j-175) e ↔ e=bit k := by
+theorem unique (h : Launched x j k v) (e : Bool) :
+    Mark (run x (time k)) (j-175) e ↔ e=Unary.eval v true (2*k) := by
   constructor
   · intro g
     have y := g 0 (by decide)
@@ -127,14 +127,22 @@ theorem unique (h : In x j k) (e : Bool) :
   rw [l]
   exact now h
 
+theorem Launched.marked (h : Launched x 0 k v) :
+    (∀i,i<time k → ∀e,¬Mark (run x i) (-175) e) ∧
+    (∀e,Mark (run x (time k)) (-175) e ↔ e=Unary.eval v true (2*k)) := by
+  have u := unique h
+  rw [Int.zero_sub] at u
+  exact ⟨fun _ l => earlier h l,u⟩
+
 theorem detected (h : In x 0 k) :
     (∀i,i<time k → ∀e,¬Mark (run x i) (-175) e) ∧
     (∀e,Mark (run x (time k)) (-175) e ↔ e=bit k) ∧
     Unary.Live (run x (time k)) (-694) (bit k) loop ∧
     ∀n,run x (time k+7484*n) (-175-2482*↑n)=(bit k ^^ !bit n) := by
-  have u := unique h
-  rw [Int.zero_sub] at u
-  exact ⟨fun _ l => earlier h l,u,h.enter,h.later⟩
+  have g : Launched x 0 k loop := h
+  have u := g.marked
+  rw [alternate,show (true ^^ !bit k)=bit k by cases bit k <;> decide] at u
+  exact ⟨u.1,u.2,h.enter,h.later⟩
 
 /-- The first match at sites −175 through −159 needs no timing input.
 The bit at −175 is itself a live operand for the infinite continuation. -/

@@ -24,7 +24,7 @@ inductive Test
   | last
   | panel (a : Unary.Op)
 
-def horizon (a : Unary.Op) := if a=.hold then 1460 else 2701
+def horizon (_ : Unary.Op) := 2701
 
 def Test.margin : Test → Nat
   | .last => 536
