@@ -135,3 +135,7 @@ python -m unittest discover -s tests/python/general -p 'test_grid_revisit_phase_
 The last two replays differ by one edit at site 1,719 after tick
 59,669. At 59,670 the first five observed stages change from
 `01111` to `01110`. The three arithmetic pins agree.
+
+A [four-bit extension](ROTOR_GATE.md) now makes the running low
+register's zero flag control another operand and an underflow marker.
+The marker follows the register, one site to the right per tick.

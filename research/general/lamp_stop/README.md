@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A five-state moving register](QUINT.md) implements every permutation
+of five states. A single generated cell can select the state that
+enters an arbitrary remaining program.
+
 [Stationary word arithmetic](WRITE.md) adds or subtracts binary words of
 any width. A live one-bit register carries the result between digits.
 A conditional READ reports overflow, unsigned comparison or zero.
