@@ -131202,3 +131202,85 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.In.early
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.first
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.deposit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.aligned
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.loaded
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.accumulate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.beforeWrite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.precise
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.stored
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.common
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.exterior
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.consumes
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.popDate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.delay
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.later
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.bounds
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.present
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.original
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.replay
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.fire
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.survives
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.restore
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.edited
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.editedGate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.test
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.essential
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Stack.singleSite
+#print axioms Rule30.LampStop.Bank.Loop.size
+#print axioms Rule30.LampStop.Bank.Loop.sends
+#print axioms Rule30.LampStop.Bank.Loop.periodic
+#print axioms Rule30.LampStop.Bank.Loop.available
+#print axioms Rule30.LampStop.Bank.Loop.Fits.left
+#print axioms Rule30.LampStop.Bank.Loop.Fits.first
+#print axioms Rule30.LampStop.Bank.Loop.Fits.rest
+}
+audit_batch {
+#print axioms Rule30.LampStop.Bank.Loop.take
+#print axioms Rule30.LampStop.Bank.Loop.here
+#print axioms Rule30.LampStop.Bank.Loop.raw
+#print axioms Rule30.LampStop.Bank.Loop.next
+#print axioms Rule30.LampStop.Bank.Loop.switch
+#print axioms Rule30.LampStop.Bank.Loop.alternate
+#print axioms Rule30.LampStop.Bank.Loop.advance
+#print axioms Rule30.LampStop.Bank.Loop.repeated
+#print axioms Rule30.LampStop.Bank.Loop.only
+#print axioms Rule30.LampStop.Bank.Loop.consequence
+#print axioms Rule30.LampStop.Bank.Loop.stock
+#print axioms Rule30.LampStop.Bank.Loop.result
+#print axioms Rule30.TrackSpool.Duo.Strike.witness
+#print axioms Rule30.TrackSpool.Duo.Machine.causal
+#print axioms Rule30.TrackSpool.Duo.Machine.joint
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.charged
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.one
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.left
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.right
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.present
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.both
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.sharedLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.sharedRight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.insertion
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.powers
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.plus
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.ones
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.ignored
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.score
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.zero
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.positive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.separate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.insert
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.delete
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.Edge.whole
+#print axioms Rule30.LampStop.Bank.Loop.prefixFits
+#print axioms Rule30.LampStop.Bank.Loop.suffix
+#print axioms Rule30.LampStop.Bank.Loop.stockPeriod
+#print axioms Rule30.LampStop.Bank.Loop.relocate
+#print axioms Rule30.LampStop.Bank.Loop.boot
+#print axioms Rule30.LampStop.Bank.Loop.install
+#print axioms Rule30.LampStop.Bank.Loop.rawInput
+#print axioms Rule30.LampStop.Bank.Loop.generated
+#print axioms Rule30.LampStop.Bank.Loop.runAgain
+}

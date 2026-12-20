@@ -111,3 +111,68 @@ delivers X+Y directly to any program expecting the existing
 [Chaining](../../../Rule30/BobbinLogicReturnTransferChain.lean)
 converts it into the next transfer's accumulator and proves the
 running sum for any finite list of supplied timers.
+
+## Why an ordinary accumulator cannot directly reload this timer
+
+Starting the next timer has an observable effect. The whole-queue
+write cursor stays at 4 through sweep 15Y and changes to 0 on the
+following sweep. Changing the accumulator or the stored program
+cannot hide this [first departure](../../../Rule30/BobbinLogicReturnTransferClock.lean).
+
+Suppose a converter takes an ordinary repetition count n, runs for
+k sweeps, then launches the timer for f(n). The converter may use
+arbitrarily many fixed pieces of program interleaved with any fixed
+number of runs of n identical blocks. All these runs can use
+different blocks. The initial cursor is fixed.
+
+For any e, adding a multiple of 5^e to n leaves the first e + ⌊e/2⌋
+write cursors unchanged. Take e large enough to include k + 15f(n) + 1.
+The same departure must then occur for every count n + m·5^e.
+Every result therefore recurs on an entire arithmetic progression.
+The [fixed-delay theorem](../../../Rule30/BobbinLogicReturnTransferBarrier.lean)
+rules out every injective f and forces a nondecreasing f to be constant.
+
+Even a different delay for every input, bounded by a common limit B,
+cannot launch timers whose values tend to infinity. Compare a count
+whose timer duration exceeds B with a much larger count on its
+progression. The first departure for the earlier count falls strictly
+inside the later count's waiting interval, a contradiction.
+[Lean verifies the variable-delay bound](../../../Rule30/BobbinLogicReturnTransferDelay.lean)
+including the special case of passing the 31-sweep readout back to
+the timer. This leaves open converters with unbounded preparation time
+and counts represented in a form other than ordinary repetitions.
+
+```sh
+lake build Rule30.BobbinLogicReturnTransferDelay
+```
+
+## What a timer must change
+
+For this exact 22-letter trigger, every positive timer starts and
+ends with 3. A leading 1 stays 1. A leading 0, 2 or 4 gets a prefix
+of at least five ones. At the right edge the same argument applies
+because a suffix's outgoing phase history determines its entering
+history. A terminal 1 would remain 1, while any other passive last
+letter would acquire at least five ones immediately before it.
+The trigger starts with 4 and ends in 41112.
+
+Consequently a new positive timer must change **both** ends of the
+zero timer. Inserting a single word at one position cannot suffice.
+Neither can a fixed format L U^j R for any choice of the count j,
+even exponential in the desired time. The
+[edge proof](../../../Rule30/BobbinLogicReturnTransferEdge.lean)
+applies to the timer field when it delivers the literal trigger.
+It permits different formats at zero and different release protocols.
+
+The [whole-queue proof](../../../Rule30/BobbinLogicReturnTransferLayout.lean)
+also rules out L U^j R as the **entire** state format, even if the
+varying region crosses several fields and both the accumulator and
+program are allowed to change. At zero the first letter is 4 and
+there are seven fours after the last three. At a positive count the
+first letter is 3 and there is exactly one four after the last three.
+A single insertion or deletion would have to be at the front to
+change the first letter, preserving the incompatible count at the back.
+
+```sh
+lake build Rule30.BobbinLogicReturnTransferLayout
+```
