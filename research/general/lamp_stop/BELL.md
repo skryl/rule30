@@ -47,6 +47,10 @@ supply the operand stream at initialization. A machine that
 generates later operand pairs as a function of previous results
 would require an additional connection.
 
+[A fixed periodic carrier](BELL_CARRIER.md) now covers an arbitrary
+finite prefix followed by a quiet or active command repeated forever.
+Both use phases of the same period-363,832 western stock.
+
 ## Replay
 
 ```sh

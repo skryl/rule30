@@ -316,3 +316,62 @@ the original program remain unconnected.
 | [Stream](../../../Rule30/BobbinLogicTailBoundaryPulseStream.lean) and [Clock](../../../Rule30/BobbinLogicTailBoundaryPulseClock.lean) | Infinite recurrence, common periodic exterior and permanent effect of a one-cell phase change |
 | [Meet](../../../Rule30/BobbinLogicTailBoundaryPulseMeet.lean) and [Feed](../../../Rule30/BobbinLogicTailBoundaryPulseFeed.lean) | A three-trit count coincidence can start a NAND program, even with unconstrained cells beyond its last required input |
 | [Raw](../../../Rule30/BobbinLogicTailBoundaryPulseRaw.lean) | A single exposed cell drives an inverted operand register in 85 ticks over 138 rays, with arbitrary cells on the other side |
+
+## Connecting the register to stationary detection
+
+[Home](../../../Rule30/BobbinLogicTailBoundaryPulseHome.lean) places a
+seven-tick header after the register. In the
+[one-cell board](../../../Rule30/BobbinLogicTailBoundaryPulseBoard.lean),
+the bare input at site 56 first becomes its inverted marker in 85 ticks.
+At tick 92, input zero enters the cycling Y phase and input one enters the
+draining Z phase of the original five-rule Bobbin. All other initial cells
+are identical, including the complete ultimately periodic western field
+for a given size *d*. The east is blank. The
+[alarm theorem](../../../Rule30/BobbinLogicTailBoundaryPulseAlarm.lean)
+covers all times from tick zero. For the one input the stationary detector
+fires at exactly
+
+    92 + 86009 k + 952,   k ≥ 4(5d+9)+d+1.
+
+For the zero input it remains silent forever. This example launches two
+known source orbits. It does not implement a general program compiler.
+
+A different
+[terminal](../../../Rule30/BobbinLogicTailBoundaryPulseSentry.lean)
+can follow **any** of the ordinary operand markers at a known time and
+position. The western field is computed from timing and polarity. A
+single resulting raw cell drives a fixed 193-cell detector. A false
+result never fires, and a true result fires once. The
+[NAND program](../../../Rule30/BobbinLogicTailBoundaryPulseSignal.lean)
+uses this terminal at the end of any finite operand list. Its exterior
+patterns are always alternating west and zero east. Its placement shifts
+the earlier command coordinates by a length-dependent constant.
+
+The [countdown adapter](../../../Rule30/BobbinLogicTailBoundaryPulseWatch.lean)
+inserts up to nineteen copies so the eastern period-20 pattern stays in
+the same absolute phase across inputs and programs.
+[Watch.Program](../../../Rule30/BobbinLogicTailBoundaryPulseLoop.lean)
+runs any finite list of legal threshold and reload operations on an
+initial count *h*. Each operation waits *k* groups, tests *k* < *h* AND
+*b*, and selects its own low or high reload. Every wait must satisfy
+*k* ≤ *h* for the count actually present. A final threshold test chooses
+the stationary alarm. The western installation and report date are
+independent of the starting count and all intermediate choices.
+
+These are finite instruction lists. The count may start arbitrarily
+large, but each reload selects one of two literal numbers. A reusable
+instruction that can carry a changing unbounded value into the next
+decision remains open.
+
+### Replay
+
+The first command below watches seven physical transitions after the raw
+pin enters Bobbin. It loads a finite prefix of the repeating field. The
+other commands use the one-shot detector on the full periodic row. Add
+`--scan` to sample its 193 cells at every tick through the report plus one.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_home 1
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_alarm 0 1
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_alarm 0 --reload
+```
