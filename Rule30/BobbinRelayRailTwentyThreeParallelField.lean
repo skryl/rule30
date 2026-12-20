@@ -37,7 +37,8 @@ structure Mark (x : Tape) (n : Nat) (u : Trace) : Prop where
 
 def Works (u v : Trace) (w : List Bool) (k : Nat) :=
   ∀ {x s : Tape} {n : Nat}, 2≤n → Mark x n u → drop x n=prefixTape w s → Stable s →
-    Mark (steps x (12*k)) (n+width w) v ∧ drop (steps x (12*k)) (n+width w)=s
+    (Mark (steps x (12*k)) (n+width w) v ∧ drop (steps x (12*k)) (n+width w)=s) ∧
+    trace (steps x (12*k)) (n+width w) (12*k)=Twin.train history [] k
 
 theorem locked (b : Bool) : Steady history history (raw b) (extent b) := by
   cases b <;> apply steady <;> decide +kernel
@@ -72,6 +73,21 @@ theorem cycle (d : Stable s) (k : Nat) : fillTrace (Twin.train history [] k) s=s
   | zero => rfl
   | succ k ih => rw [Twin.train,fill_append,ih,v]
 
+theorem train_size (k : Nat) : (Twin.train history [] k).length=12*k := by
+  rw [Twin.train_len,show history.length=12 by rfl,List.length_nil,Nat.add_zero]
+
+theorem across (h : trace x n (12*k)=Twin.train history [] k) (d : drop x n=prefixTape r s) :
+    trace x (n+width r) (12*k)=Twin.train history [] k := by
+  induction r generalizing n with
+  | nil => exact h
+  | cons b r ih =>
+    rw [prefixTape] at d
+    obtain ⟨v,e⟩ := Stage.unpack d
+    have g := (locked b).periods v k (by rw [At,train_size];exact h)
+    rw [At,train_size] at g
+    rw [width,←Nat.add_assoc]
+    exact ih g e
+
 theorem past_irrelevant (h : 4≤u.length) (l w : Nat) (a r : Trace) :
     examine l w a u v=examine l w r u v := by
   match u with
@@ -94,12 +110,11 @@ theorem single (e : verifies u v b k=true) : Works u v [b] k := by
   have f := examine_ok (w:=raw b) (l:=extent b-2) hn (by rw [m];exact p) rfl h.future z
   rw [m] at f
   obtain ⟨g,y⟩ := Live.split f
-  have len : (Twin.train history [] k).length=12*k := by
-    rw [Twin.train_len,show history.length=12 by rfl,List.length_nil,Nat.add_zero]
+  have len := train_size k
   rw [At,len] at g
   rw [len] at y
   rw [width,width,Nat.add_zero]
-  refine ⟨⟨y⟩,?_⟩
+  refine ⟨⟨⟨y⟩,?_⟩,g⟩
   rw [Repeat.before,g,t,cycle a]
 
 theorem Works.follow (f : Works u v w k) (g : Works v z r l) :
@@ -111,14 +126,17 @@ theorem Works.follow (f : Works u v w k) (g : Works v z r l) :
     | nil => rfl
     | cons b w ih => simp only [List.cons_append,prefixTape,ih]
   rw [e] at d
-  obtain ⟨p,t⟩ := f hn h d (prepend _ a)
+  obtain ⟨⟨p,t⟩,prior⟩ := f hn h d (prepend _ a)
   have q : width (w++r)=width w+width r := by
-    clear d p t f e
+    clear d p t f e prior
     induction w with
     | nil => simp [width]
     | cons b w ih => simp [width,ih,Nat.add_assoc]
   rw [q,Nat.mul_add,steps_add,←Nat.add_assoc]
-  exact g (by omega) p t a
+  obtain ⟨finished,recent⟩ := g (by omega) p t a
+  refine ⟨finished,?_⟩
+  rw [Nat.add_comm (12*k) (12*l),Profile.join,reverse_cancel,recent,across prior t,
+      Nat.add_comm k l,append_train]
 
 end Field
 

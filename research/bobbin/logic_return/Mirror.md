@@ -302,3 +302,73 @@ python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_counter 3
 The register grows from three to seven on this run. Bit two of the mask is
 set, so the queue exhausts. The shared register has no numerical bound.
 Each finite installation still fixes the number of commands it can execute.
+
+## A reusable carry and conditional growth
+
+[Carry](../../../Rule30/BobbinLogicTailMirrorCarry.lean) puts one low bit
+after an unbounded unary population. The high-position word for a bank
+(n,b) is n copies of `1`, followed by `2` for b=0 or `0` for b=1.
+With an even initial population, repeated carries represent ordinary
+binary increments of n+b, keeping the higher part in unary.
+
+| Command | Sweeps | New population | New bit |
+|---|---:|---:|---:|
+| C | 31 | n + 2b | 1−b |
+| G | 3 | n + 1 | b |
+| H | 2 | n | b |
+| Load c, written as 0 or 1 | 9 | n + 1 + b | c |
+
+The same 31 entering phases perform both cases of C. Every old `1`
+returns as `1`. The terminal `2` becomes `0`, and the terminal `0`
+becomes `112`. Thus the previous low bit physically supplies any extra
+population, then leaves its replacement available to the next command.
+
+```text
+       start      C         C          C
+(n,b)  (2,0)   →  (2,1)  →  (4,0)   →  (4,1)
+word   112        110       11112      11110
+value    2          3         4          5
+```
+
+[Board](../../../Rule30/BobbinLogicTailMirrorCarryBoard.lean) compiles
+each command as two control words around the same bank. The compiler needs
+the opcode and its starting sweep. The control words are independent of
+the running state. [Prefix](../../../Rule30/BobbinLogicTailMirrorCarryPrefix.lean)
+shows exactly which bank is present at every prefix and that the remaining
+controls would work from any bank at that point.
+
+[Drive](../../../Rule30/BobbinLogicTailMirrorCarryDrive.lean) makes the
+computed bit select ongoing behavior. One 24-sweep release leaves n+1
+ones and, only when b is set, a zero. Every three sweeps thereafter that
+zero emits one additional one and renews itself. No instructions remain.
+At all beat numbers k the original binary source has n+1+kb unary highs,
+plus the conditional zero. Both possibilities run forever.
+
+[Weight](../../../Rule30/BobbinLogicTailMirrorCarryWeight.lean) optionally
+adds a single timer, independent of the state. It waits k whole beats.
+The final read includes one further beat, so the value measured is
+
+```text
+n + 1 + (k + 1) b
+```
+
+[Mask](../../../Rule30/BobbinLogicTailMirrorCarryMask.lean) gives a
+terminal word for every subset of the five residues. Exhaustion of the
+binary queue is equivalent to membership in that subset. For example,
+start with bank (0,a), load b, and wait one beat. The measured value
+is 2+a+2b. Mask 1 accepts residue zero, so the queue empties exactly
+when both bits were set. All command execution, growth and terminal tests
+take place in a single unedited binary run.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_carry 2 0 CCC
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_carry 0 1 C1 --beats 6
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_carry 0 1 1 --beats 1 --mask 1
+```
+
+The second command samples a free-running generator. A sample leaves its
+future unchanged. The third installs a physical timer in the source tape
+and executes 751,672,420 binary commands through exhaustion. The carry
+itself needs externally compiled finite phase controls. An autonomous
+generator that renews those controls and a transfer of this whole source
+language to ordinary Rule 30 both remain open.

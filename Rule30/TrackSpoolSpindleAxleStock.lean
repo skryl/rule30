@@ -52,12 +52,12 @@ theorem Loaded.done (s : Loaded x j [] v) (i : Nat) : x (j-1-↑i)=v i :=
   (s (i+1) i (show i<i+1 by omega)).trans (cell _ _ _ (by omega))
 
 def passes (n : Nat) := List.replicate n (Burst.low .keep) ++ [adapter]
-def ticks (n : Nat) := 14*n+16+432
-def line (j : Int) (n : Nat) := j-24*↑n-30-652
+def ticks (n : Nat) := 14*n+16+216
+def line (j : Int) (n : Nat) := j-24*↑n-30-326
 def Ready (x : Row) (j : Int) (b : Bool) := Weighted.Ready x j (Ruler.pulse b) []
 
 theorem send (h : X x j (!b)) (s : Loaded x j (passes n) (Weighted.back tune)) :
-    Ready (frame x (ticks n)) (line j n) b := by
+    Ready (frame x (ticks n)) (line j n) (!b) := by
   induction n generalizing x j with
   | zero =>
     have m : Loaded x j [adapter] (Weighted.back tune) := s
@@ -65,7 +65,7 @@ theorem send (h : X x j (!b)) (s : Loaded x j (passes n) (Weighted.back tune)) :
     have d : Weighted.Ready (frame x 16) (j-30) (key b) tune := by
       refine ⟨Weighted.tape_of_back c.done,?_⟩
       exact fun i l => (issue h (m 0).first i l).symm
-    rw [show ticks 0=16+432 by rfl,Ruler.add,show line j 0=j-30-652 by simp [line]]
+    rw [show ticks 0=16+216 by rfl,Ruler.add,show line j 0=j-30-326 by simp [line]]
     exact adjust d
   | succ n ih =>
     rw [passes,List.replicate_succ,List.cons_append,←passes] at s

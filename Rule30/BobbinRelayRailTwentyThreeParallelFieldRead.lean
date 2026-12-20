@@ -77,7 +77,7 @@ theorem sumAt (hn : 2≤n) (h : Mark x n (register c))
     steps x 351 (n+507)=sum c a b := by
   rw [record,pack] at d
   have a1 := Works.follow (readFirst c a) (readSecond c a b) hn h d (prepend _ z)
-  obtain ⟨y,_⟩ := a1
+  obtain ⟨y,_⟩ := a1.1
   rw [count,(spans a b).1,(spans a b).2.1] at y
   exact ⟨y,by rw [show 351=348+3 by decide,steps_add];exact measure (n:=n+507) y⟩
 
@@ -88,7 +88,7 @@ theorem stage (hn : 2≤n) (h : Mark x n (register c))
     drop (steps x 444) (n+660)=s := by
   have g := advance c a b hn h d z
   rw [(spans a b).2.2.2] at g
-  exact ⟨(sumAt hn h d z).2,g⟩
+  exact ⟨(sumAt hn h d z).2,g.1⟩
 
 end Field
 
