@@ -127752,3 +127752,25 @@ audit_batch {
 #print axioms Rule30.LampStop.Station.Watch.first_iff
 #print axioms Rule30.LampStop.Station.Watch.report
 }
+audit_batch {
+#print axioms Rule30.RingChoice.again
+#print axioms Rule30.RingChoice.Port.wide
+#print axioms Rule30.RingChoice.Port.fixed
+#print axioms Rule30.RingChoice.Port.reading
+#print axioms Rule30.RingChoice.Port.returns
+#print axioms Rule30.RingChoice.Port.phase
+#print axioms Rule30.RingChoice.Port.raw
+#print axioms Rule30.RingChoice.Pair.differs
+#print axioms Rule30.RingChoice.Pair.calibrate
+#print axioms Rule30.RingChoice.bank_exists
+#print axioms Rule30.RingChoice.Bank.truth
+#print axioms Rule30.RingChoice.raw_exists
+#print axioms Rule30.RingChoice.Raw.distinct
+#print axioms Rule30.RingChoice.Raw.literal
+#print axioms Rule30.RingChoice.Raw.width
+#print axioms Rule30.RingChoice.Raw.order
+#print axioms Rule30.RingChoice.Raw.code
+#print axioms Rule30.RingChoice.Raw.operation
+#print axioms Rule30.RingChoice.Raw.execute
+#print axioms Rule30.RingChoice.Raw.unique
+}

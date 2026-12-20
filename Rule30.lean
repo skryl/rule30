@@ -3670,3 +3670,7 @@ import Rule30.BobbinRelayLatchSwitch
 import Rule30.BobbinRelayLatchCounter
 import Rule30.LampStopStationWatch
 import Rule30.LampStopStationWatchHit
+
+import Rule30.RingChoiceTap
+import Rule30.RingChoiceTruth
+import Rule30.RingChoiceRaw
