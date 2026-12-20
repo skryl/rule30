@@ -140683,3 +140683,31 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pump.exhaustion
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pump.survival
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Port.pulse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Port.quiet
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Port.coordinates
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Port.schedule
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Port.launch
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Port.trial
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Watch.append
+#print axioms Rule30.TrackSpool.Spindle.Watch.installedBlock
+#print axioms Rule30.TrackSpool.Spindle.Watch.Entry.ready
+#print axioms Rule30.TrackSpool.Spindle.Watch.beginBlock
+#print axioms Rule30.TrackSpool.Spindle.Watch.walk
+#print axioms Rule30.TrackSpool.Spindle.Watch.played
+#print axioms Rule30.TrackSpool.Spindle.Watch.both
+#print axioms Rule30.TrackSpool.Spindle.Watch.fit
+#print axioms Rule30.TrackSpool.Spindle.Watch.positive
+#print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.tape
+#print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.cold
+#print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.next
+#print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.visit
+#print axioms Rule30.TrackSpool.Spindle.Watch.initial
+#print axioms Rule30.TrackSpool.Spindle.Watch.forever
+#print axioms Rule30.TrackSpool.Spindle.Watch.background
+#print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.switch
+#print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.cause
+}

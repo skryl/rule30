@@ -11,7 +11,7 @@ open Ruler (frame)
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 4300
 
-def date (m : Nat) := 4352*m+1239
+def date (m : Nat) := 4352*m+2327
 def port (m : Nat) : Int := 23-↑(date m)
 def echo (z : Bool) (m : Nat) : Bool := Nat.rec z (fun _ b => !b) m
 
@@ -57,11 +57,11 @@ theorem Ready.arrive (h : Ready x (port m) b) :
   have a : Supply (frame x (4352*m)) (port m) := by
     rw [show 4352*m=272*(16*m) by omega]
     exact h.1.supply.tail _
-  have z := fly (h.laps m) (finish b _).1 (a 1239)
+  have z := fly (h.laps m) (finish b _).1 (a 2327)
   rw [(finish _ _).2,←Ruler.add] at z
   intro i l
   have e := z i l
-  rw [frame,show port m-↑(23:Nat)+↑i+↑(4352*m+1239:Nat)=0+↑i by unfold port date;omega] at e
+  rw [frame,show port m-↑(23:Nat)+↑i+↑(4352*m+2327:Nat)=0+↑i by unfold port date;omega] at e
   exact e
 
 theorem Ready.early (h : Ready x (port m) b) (l : t<date m) : ¬Hit (run x t) 0 := by
@@ -74,9 +74,9 @@ theorem Ready.early (h : Ready x (port m) b) (l : t<date m) : ¬Hit (run x t) 0 
   by_cases e : j≤ -↑t
   · exact (h.1.forever t).silent e z
   let q := date m-1-t
-  let r := 1238-q
+  let r := 2326-q
   have w : q<22 := by unfold q;unfold j port at e;omega
-  have p : t=4352*m+r := by unfold r;have l0 : q=4352*m+1239-1-t := rfl;unfold date at l;omega
+  have p : t=4352*m+r := by unfold r;have l0 : q=4352*m+2327-1-t := rfl;unfold date at l;omega
   have a : Supply (frame x (4352*m)) j := by
     rw [show 4352*m=272*(16*m) by omega]
     exact h.1.supply.tail _
