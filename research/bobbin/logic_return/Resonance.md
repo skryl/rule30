@@ -333,3 +333,33 @@ python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_resonance_t
 g++ -O3 -std=c++17 -march=native research/bobbin/logic_return/tail_quotient_shrink.cpp -o /tmp/shrink
 /tmp/shrink 9 87
 ```
+
+## Let reconstructed control steer data
+
+The [pilot](../../../Rule30/BobbinLogicTailResonanceQuotientPilot.lean)
+adds an arbitrary word before the same controller. Each letter is
+encoded separately using [four packets](../../../Rule30/BobbinLogicTailResonanceQuotientPulse.lean).
+With three units, the controller processes the payload in one pass.
+With eight, after the first six-sweep pass there is still a live
+payload ahead of the reconstructed controller and three units.
+The second pass acts on that payload again. Two final sweeps deliver
+the new high positions and the requested cursor.
+
+For example, encode `abba` once, with the following substitutions.
+
+| Starting units | Image of a | Image of b | Result | Cursor | Total sweeps |
+|---:|---|---|---|---:|---:|
+| 3 | 02 | 1 | 021102 | 2 | 9 |
+| 8 | 4 | 30 | 430304 | 1 | 15 |
+
+Both inputs have an identical 1,312,980-bit prefix. Only the shared
+unit's repetition count differs. The substitutions can be arbitrary
+finite words of high positions, including empty words. This gives
+one conditional rewrite of an unbounded payload. It still consumes
+the encoded input. The controller here has no demonstrated reset
+for a third pass.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_pilot abba
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_resonance_pilot.py
+```

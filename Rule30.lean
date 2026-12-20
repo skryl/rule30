@@ -6803,3 +6803,24 @@ import Rule30.GridRevisitVisitQuadLane
 import Rule30.GridRevisitVisitQuadClock
 import Rule30.GridRevisitVisitQuadSweep
 import Rule30.GridRevisitVisitQuadRun
+
+import Rule30.SelectorLiteral
+import Rule30.BobbinLogicTailResonanceQuotientPulse
+import Rule30.BobbinLogicTailResonanceQuotientPilot
+import Rule30.GridRevisitVisitQuadController
+import Rule30.GridRevisitVisitQuadMux
+import Rule30.LampStopMeterOverflowWire
+import Rule30.LampStopMeterOverflowFeedback
+import Rule30.LampStopMeterOverflowProgram
+import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeat
+import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatRun
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldWriteResolve
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldWriteResolvePin
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldWriteResolveRun
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldWriteResolveTrial
+
+import Rule30.SelectorSum
+import Rule30.SelectorTable
+import Rule30.SelectorQuery
+
+import Rule30.SelectorImage
