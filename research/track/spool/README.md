@@ -1,4 +1,10 @@
-# Growing eight-rule tapes on a single Rule 30 spike
+# Growing eight-rule tapes on Rule 30
+
+The [period-five experiment](window.md) uses a common short clock for
+three programs. It includes a stopping branch whose second generated
+tape is read back and a stationary alarm on the same run.
+
+## A single Rule 30 spike
 
 Start with one high at site zero and blanks on both sides. At a
 sequence of increasing dates the same run displays every generation

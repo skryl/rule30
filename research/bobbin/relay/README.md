@@ -1,5 +1,9 @@
 # A returned head can change the alarm at every active trial
 
+The [two-page selector](PAGES.md) carries a generated address across
+every letter. A single-site diagnostic at any undecided return
+switches the entire remaining suffix.
+
 See the [two-input gate and full NAND sequence](FOLD.md) for both
 independent leading operands, the physical AND at tick 13 and the
 variant that continues through every stage after a hit.

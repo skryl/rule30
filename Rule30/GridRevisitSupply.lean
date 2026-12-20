@@ -10,7 +10,7 @@ namespace Rule30.Grid.Revisit.Threshold
 open HiddenTile Holly Home
 open Fir (view)
 
-private theorem flightSame {x y : Row} {i : Int} (n : Nat) (f : Holly.Map) (l : i<0)
+theorem flightSame {x y : Row} {i : Int} (n : Nat) (f : Holly.Map) (l : i<0)
     (h : ∀k, i+17769+9*↑n≤k → k<0 → x k=y k) :
     issue n f x i=issue n f y i := by
   rw [issue,issue,Launch,Launch]
