@@ -6922,3 +6922,21 @@ import Rule30.LampStopBorrowToggleContactStride
 import Rule30.LampStopBorrowToggleContactStridePort
 import Rule30.LampStopBorrowToggleContactStrideReturn
 import Rule30.LampStopBorrowToggleContactStrideEdit
+
+import Rule30.CoarseAligned
+import Rule30.CoarseChain
+import Rule30.CoarseCollapse
+import Rule30.CoarseConjugate
+import Rule30.CoarseDiagonal
+import Rule30.CoarseEdge
+import Rule30.CoarseFirst
+import Rule30.CoarseFork
+import Rule30.CoarseKernel
+import Rule30.CoarseMirror
+import Rule30.CoarsePhysical
+import Rule30.CoarseRigidity
+import Rule30.CoarseRule
+import Rule30.CoarseSixteen
+import Rule30.CoarseStability
+import Rule30.CoarseSuffix
+import Rule30.CoarseVisible

@@ -29,6 +29,11 @@ neighbours, overlapping windows or a test restricted to reachable rows.
 A finite controller isolated by a special background need not satisfy
 the hypothesis.
 
+[The generalization to sixteen rules](SIXTEEN.md) also handles every
+nonlinear elementary rule permutive in either outer input.
+These are the four symmetry classes of 30, 45, 106 and 154 left
+open in the exact coarse-graining search of Israeli and Goldenfeld.
+
 ## An alphabet with a blank block
 
 Now choose an alphabet of legal $m$-bit blocks. Allow every concatenation,

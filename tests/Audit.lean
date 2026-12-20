@@ -147532,3 +147532,81 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Stride.Ready.edit
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Stride.Ready.changed
 }
+audit_batch {
+#print axioms Rule30.Coarse.shifted
+#print axioms Rule30.Coarse.move
+#print axioms Rule30.Coarse.Determines.later
+#print axioms Rule30.Coarse.Determines.aligned
+#print axioms Rule30.Coarse.shiftEdge
+#print axioms Rule30.Coarse.Stable.chain
+#print axioms Rule30.Coarse.Stable.flip
+#print axioms Rule30.Coarse.Stable.edge
+#print axioms Rule30.Coarse.Stable.west
+#print axioms Rule30.Coarse.Stable.collapse
+#print axioms Rule30.Coarse.transport_onto
+#print axioms Rule30.Coarse.initial_delta
+#print axioms Rule30.Coarse.next
+#print axioms Rule30.Coarse.profile
+#print axioms Rule30.Coarse.transport_edge
+#print axioms Rule30.Coarse.cone
+#print axioms Rule30.Coarse.permute
+#print axioms Rule30.Coarse.assign
+#print axioms Rule30.Coarse.fast
+#print axioms Rule30.Coarse.difference
+#print axioms Rule30.Coarse.twice
+#print axioms Rule30.Coarse.negated
+#print axioms Rule30.Coarse.Edge.advance
+#print axioms Rule30.Coarse.invert_agree
+#print axioms Rule30.Coarse.invert_changed
+#print axioms Rule30.Coarse.inverse
+#print axioms Rule30.Coarse.Independent.substitute
+#print axioms Rule30.Coarse.change_onto
+#print axioms Rule30.Coarse.changed
+#print axioms Rule30.Coarse.Independent.start
+#print axioms Rule30.Coarse.compare
+#print axioms Rule30.Coarse.Independent.first
+}
+audit_batch {
+#print axioms Rule30.Coarse.past
+#print axioms Rule30.Coarse.fork
+#print axioms Rule30.Coarse.Stable.translate
+#print axioms Rule30.Coarse.Stable.transfer
+#print axioms Rule30.Coarse.Stable.pure
+#print axioms Rule30.Coarse.Stable.adjacent
+#print axioms Rule30.Coarse.Stable.after
+#print axioms Rule30.Coarse.reflect_run
+#print axioms Rule30.Coarse.reverse_local
+#print axioms Rule30.Coarse.reverse_twice
+#print axioms Rule30.Coarse.reverse_window
+#print axioms Rule30.Coarse.reverse_same
+#print axioms Rule30.Coarse.Determines.reverse_rule
+#print axioms Rule30.Coarse.Rigid.mirror_rule
+#print axioms Rule30.Coarse.run_add
+#print axioms Rule30.Coarse.exterior
+#print axioms Rule30.Coarse.frame
+#print axioms Rule30.Coarse.Determines.east
+#print axioms Rule30.Coarse.left_rigid
+#print axioms Rule30.Coarse.left_diff
+#print axioms Rule30.Coarse.right_diff
+#print axioms Rule30.Coarse.right_sensitive
+#print axioms Rule30.Coarse.triangular
+#print axioms Rule30.Coarse.redo
+#print axioms Rule30.Coarse.rules
+#print axioms Rule30.Coarse.onto
+#print axioms Rule30.Coarse.all_sixteen
+#print axioms Rule30.Coarse.dichotomy
+#print axioms Rule30.Coarse.thirty
+#print axioms Rule30.Coarse.agree
+#print axioms Rule30.Coarse.central
+#print axioms Rule30.Coarse.joined
+}
+audit_batch {
+#print axioms Rule30.Coarse.Determines.stable
+#print axioms Rule30.Coarse.neighbor
+#print axioms Rule30.Coarse.Stable.reversible
+#print axioms Rule30.Coarse.remove
+#print axioms Rule30.Coarse.Stable.suffix
+#print axioms Rule30.Coarse.Stable.independent
+#print axioms Rule30.Coarse.last
+#print axioms Rule30.Coarse.exposed
+}
