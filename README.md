@@ -34,8 +34,20 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
   matches **96 sweeps of the fixed eight-rule program**. Sweeps 48
   and 96 complete successive controller commands. These are substeps
   of the counter interpreter. The layout uses the initial symbol count.
-  A reader still assembles the occupied records across ticks. We need
+  A [gate on two generated letters](research/track/spool/spindle_duet.md)
+  can supply the first command. A reader still assembles the occupied
+  records across ticks. We need
   the cells to keep reusing that data for arbitrarily many commands.
+* A [two-count branch](Rule30/BobbinRelayRailTwinStageRaceOpposedKeepGrid.lean)
+  clears the front count when the rear count is zero. Otherwise it
+  keeps the front count. The rear gains ten periods in both cases.
+  The two outcomes leave different end markers. We still need a
+  reusable next instruction that accepts both.
+* A [stationary register](research/general/lamp_stop/TOGGLE.md)
+  executes **HOLD, FLIP and READ** at site −19. The same 28-cell
+  detector reports every READ of one, even with no timing filter.
+  Every finite program fits between the same two periodic backgrounds.
+  Only one live bit is passed between these instructions.
 * A [live counter](research/bobbin/relay/TWIN_GUARD.md) can increment,
   decrement and hold without a fixed bound. Its first attempt to
   decrement zero produces a high at a moving cell. With m increments,

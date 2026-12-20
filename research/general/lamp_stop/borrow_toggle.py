@@ -40,25 +40,31 @@ def _clock(code):
     return "".join(str(code >> (2*t) & 3) for t in range(24))
 
 
-def stock(ops):
-    """The 96*len(ops) western cells, independent of the initial register.
+def stock(ops, *, closed=False):
+    """Compile the western input, independent of the initial register.
 
     Only an exact finite prefix is needed to see the run through the last
-    operation. Sites still further west cannot enter any observed cone.
+    operation. Closed installations keep 384 cells per operation, with a
+    common checkerboard west and silent detectors after termination.
     """
     data = ""
     for op in reversed(binary(ops)):
         for code, word in reversed(DECK[int(op)]):
             target = data+_bits(word)
-            data = _inverse(target, 24, _clock(code))[-len(target):]
+            if closed:
+                # The target begins at an odd site. Include the next even
+                # site to align the alternating background of _inverse.
+                data = _inverse("1"+target, 24, _clock(code))[1:]
+            else:
+                data = _inverse(target, 24, _clock(code))[-len(target):]
     return data
 
 
-def install(ops, state=0, *, east="0"):
+def install(ops, state=0, *, east="0", closed=False):
     if state not in (0, 1):
         raise ValueError("initial register must be a bit")
-    patch = stock(ops)+_bits(INITIAL[state])
-    return Row(patch, 1-len(patch), right=east)
+    patch = stock(ops, closed=closed)+_bits(INITIAL[state])
+    return Row(patch, 1-len(patch), left="10" if closed else "0", right=east)
 
 
 @dataclass(frozen=True)

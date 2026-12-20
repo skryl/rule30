@@ -32,8 +32,22 @@ const chain=(file,name,line)=>[file,name,"6cffdac2e3989d7279489d022bcbcd63803d51
 
 const guard=(file,name,line)=>[file,name,"4d85849730bc9003a48d4bc6e9c38f2edaaaeea9",line];
 
+const sentry=(file,name,line)=>[file,name,"0394680fe931aa049ddc5f914d5d847d31552134",line];
+
 export const currentProofs={
   tags:[
+    ["A generated pair feeds the eight-rule decoder",[
+      ["Two nearby letters interact","On a moving port, two encoded letters a and b return as a and (a AND NOT b). Repetition keeps the first letter. The second alternates when a is high and clears when a is low.",sentry("TrackSpoolSpindleDuetPeriodic","Duet.forever",99)],
+      ["Connecting the pair to an actual command","After any chosen number of iterations, a NAND gate consumes the generated pair. Its encoded output enters the first command of the tag interpreter. One cell can switch a decoded output between a single zero and the program payload.",sentry("TrackSpoolSpindleDuetWitness","Duet.toggled",42)],
+      ["What one changed operand affects","Replacing one generated operand bit changes its selected lane while preserving the other lanes and their programs.",sentry("TrackSpoolSpindleDuetSource","Duet.cause",111)],
+      ["Starting the fixed program from the generated letters","If the gates supply the encoded input, the reader matches the first 96 sweeps. The connection between widely spaced output letters on successive commands is still open.",sentry("TrackSpoolSpindleDuetFixed","Duet.Fixed.two",37)],
+    ]],
+    ["Five-rule source arithmetic and its limits",[
+      ["A shorter stack dispatch","The literal source queue can consume a binary digit, choose a continuation and push a bit onto a pending stack. The program supplies fresh control words for the operation.",sentry("BobbinLogicReturnPressureShortBinary","Short.binary",16)],
+      ["Changing the multiplier with a remainder","Represent a number as copies of a word. On input 5n + 1 or 5n + 2, the remainder selects a multiplier made from powers of 2, 3 and 5 and an additive constant. This is an operation on the five-rule source.",sentry("BobbinLogicTailFactorCall","Factor.binary",79)],
+      ["Three consecutive uses of the rewritten number","The source transforms 26 into 31, then 37, then 23. The last operation uses a different formula because the previous output has a different remainder. The three control blocks were installed in advance.",sentry("BobbinLogicTailFactorTrace","Factor.exampleOrbit",42)],
+      ["A limit on division in this encoding","An exact transformation that returns the same control and leaves one copy of the same word cannot divide a repetition count by 2 or 3. Other representations and changing control states remain possible.",sentry("BobbinLogicTailDenominator","Factor.noDivision",71)],
+    ]],
     ["Two full controller commands on one board",[
       ["Following the actual eight-rule program","For every encoded two-counter input, the reader recovers the cyclic tag tape and phase at every sweep boundary through sweep 96. Sweeps 48 and 96 give successive controller states. A single counter instruction can take multiple controller commands.",guard("TrackSpoolSpindleReelRankFixed","Fixed.two",49)],
       ["What the installer needs","The program fixes the record layout once the initial symbol count is known. The installer needs no list of output letters or their new positions.",guard("TrackSpoolSpindleReelRankFixed","Fixed.layout",36)],
@@ -206,6 +220,27 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["One count controls another",[
+      ["A zero test that keeps both answers","In a two-ended pulse train, a zero rear count clears the front count. A positive rear count leaves the front intact. The rear gains ten periods in both cases. Two different end markers remain, so the result still needs a working return path.",sentry("BobbinRelayRailTwinStageRaceOpposedKeepRun","Keep.both",68)],
+      ["Choosing each input independently","Choose a capacity N. A uniform preparation accepts any two values i and j up to N and encodes them in separate pulse lengths. The front has a fixed offset for this capacity and the rear uses 154 periods per unit.",sentry("BobbinRelayRailTwinStageRaceOpposedKeepGrid","Grid.square",45)],
+      ["Where the branch is generated","A raw cell reveals the test of the rear count. One common 174-site instruction works for both outcomes.",sentry("BobbinRelayRailTwinStageRaceOpposedKeepGrid","Grid.gate",61)],
+      ["Reading the rear again","The proof recovers the rear length by waiting for a recurrence in a finite region. Its observation time is exponential in the chosen capacity. A prompt second operation would be a stronger result.",sentry("BobbinRelayRailTwinStageRaceOpposedKeepGrid","Grid.readBack",76)],
+    ]],
+    ["A stationary bit with a conditional READ",[
+      ["A register at site −19","Every 96 ticks hold or complement the bit. The next command uses the new value at exactly the same site. This is a one-bit state machine with an installed instruction stream.",sentry("LampStopBorrowToggleRun","Toggle.register",56)],
+      ["Seeing the two inputs and outputs","At the start of a command, site −19 holds the register and site −39 holds the addend. After 96 ticks, site −19 holds their XOR and site −8 holds their AND.",sentry("LampStopBorrowToggleAdd","Toggle.half_adder",50)],
+      ["An alarm for each carry","Watch 0110101 at sites −19 through −13. It occurs exactly 24 ticks after an addition with two high inputs. Every intervening tick is covered.",sentry("LampStopBorrowToggleWatchRun","Watch.exact_time",34)],
+      ["Testing the live connection","In a toggle, invert site −10 after 46 ticks. All later register readings reverse, and the cells supplying the addends keep their original values.",sentry("LampStopBorrowToggleIntervene","Contact.redirects",61)],
+      ["Which later alarms change","After that one-cell edit the same seven-site detector reports precisely the carries of the opposite execution. The earlier pulse within this command has already been observed.",sentry("LampStopBorrowToggleInterveneWatch","Contact.alarms",46)],
+      ["Reading only when asked","Group the commands in threes. HOLD keeps the bit, FLIP changes it, and READ tests it and restores it. A 28-cell detector reports a high READ at offset 96 and ignores all other operations.",sentry("LampStopBorrowToggleRead","Probe.physical",86)],
+      ["Fixed surroundings for every finite list","Every finite program fits between an alternating left tail and an all-zero right tail. They are the same for all program lengths and both starting bits.",sentry("LampStopBorrowToggleScript","Closed.frontiers",27)],
+      ["No alarms after the final instruction","On a finite installation the same pattern appears exactly on the high READs and never after the program ends. No timeout is needed. The data being read still consists of one bit.",sentry("LampStopBorrowToggleScript","Closed.physical",58)],
+      ["Repeated instructions","An eventually repeating list runs forever on a western background common to both bit values. This background can depend on the repeating program.",sentry("LampStopBorrowToggleRead","Probe.periodic",100)],
+    ]],
+    ["Comparing two words and keeping the count",[
+      ["A stationary test for unequal words","An arbitrary pair of equal-length bit strings drives a fixed detector. The first mismatch is enough to change the answer. No externally supplied answer bit is needed.",sentry("GridRevisitPhaseForkWakeSubtractHoldDistanceAlarm","Alarm.mismatch",103)],
+      ["Where the number of differences goes","The same run puts the Hamming distance into a countdown beside a payload bit, while its zero test selects a finite arithmetic program. Reusing the remaining count in a loop is still open.",sentry("GridRevisitPhaseForkWakeSubtractHoldDistanceAlarm","Alarm.together",83)],
+    ]],
     ["A counter that can grow without a fixed bound",[
       ["A single cell reports the first underflow","Supply increments, decrements and holds. At command j, starting at zero, watch site −19 − 541j at tick 7 + 1275j. Its first high is exactly the first attempt to decrement zero.",guard("BobbinRelayRailTwinStageRaceGuardAlarm","Stable.firstUnderflow",78)],
       ["Silence for an infinite legal run","The moving probe stays low at every prescribed tick exactly when all commands are legal. This theorem makes no claim about nearby cells or later ticks after a failure.",guard("BobbinRelayRailTwinStageRaceGuardAlarm","Stable.infinite",84)],

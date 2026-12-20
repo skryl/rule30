@@ -25,6 +25,32 @@ match at a 96-tick boundary. The rest distinguish the previous and
 upcoming addends. The only adjacent pair of ones in the instruction
 stream is inside READ.
 
+## A finite program with fixed surroundings
+
+Add `--closed` to install exactly the requested instructions with
+alternating cells on the left and zeros on the right. The initial
+patch occupies sites −23 − 1152n through 0 for n commands, including
+the 24 cells of the register. The western part of that patch is the
+same for either initial bit.
+
+```sh
+python3 -m research.general.lamp_stop.borrow_toggle_read FFHFRRFRHF --closed --extra 4096
+python3 -m unittest tests.python.general.test_lamp_stop_borrow_toggle_closed
+```
+
+After 2,880 ticks the program ends. Its only positive READs occurred
+at ticks 1,248 and 1,536. The extra 4,096 ticks are a replay check.
+The [finite program proof](../../../Rule30/LampStopBorrowToggleScript.lean)
+guarantees silence forever after the last instruction. Even an
+arbitrary initial eastern continuation is allowed.
+
+The [boundary proof](../../../Rule30/LampStopBorrowToggleBoundary.lean)
+handles the last twelve ticks before the end using the seven central
+cells. Afterward site −36 is permanently high, which excludes the READ
+marker. The [carry proof](../../../Rule30/LampStopBorrowToggleEnd.lean)
+checks all eastern possibilities until the checkerboard grows far enough
+to exclude the shorter carry marker as well.
+
 ## The half-adder underneath
 
 At every multiple of 96 ticks, the following [physical equalities](../../../Rule30/LampStopBorrowToggleAdd.lean)
