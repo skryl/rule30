@@ -3608,3 +3608,8 @@ import Rule30.TrackSpoolCounter
 import Rule30.TrackSpoolFront
 import Rule30.TrackSpoolCopies
 import Rule30.TrackSpoolLog
+
+import Rule30.GridRevisitQuartRaw
+import Rule30.GridRevisitQuartCell
+import Rule30.GridRevisitQuartRepeat
+import Rule30.GridRevisitQuartExchange

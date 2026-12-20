@@ -6,6 +6,9 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+The [editable two-cell register](CELL.md) places its high and low
+bits at adjacent sites 6 and 7. Flipping either one after any visit
+changes the other site's next result in the alternating program.
 The [two-bit population register](QUART.md) returns both operands to
 sites 4 and 7. Their combined value controls the next count test.
 The [one-bit population register](STATION.md) proves a separate

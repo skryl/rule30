@@ -58,23 +58,29 @@ class Job:
         return min(4, d)
 
 
+def _job(a, y, backend, values=ENTRY, extra=0):
+    """Route the population to the chosen Holly code and return position."""
+    table = [0] * 8
+    for code, result in zip(LAND, a.table, strict=True):
+        table[code] = values[result]
+    y = _flight(a.length + extra, table, y, backend)
+    y = home.preload(y, 217, TONE, backend) + home.word(FACE, 278)
+    if a.cut:
+        y = home.preload(y, a.cut, turn.IDLE, backend)
+    y += a.data
+    y = home.preload(y, 187, turn.IDLE, backend) + home.word(FIELD, 241)
+    y = home.preload(y, 640, (0,), backend)
+    y = home.load(home.SEND, y + "0" * 1280, backend)
+    return y
+
+
 @lru_cache(maxsize=8)
 def tape(jobs, backend="auto"):
     """Compile packets, clock phases and tables without consulting the register."""
     y = ""
     for a in reversed(jobs):
         size = len(y)
-        table = [0] * 8
-        for code, result in zip(LAND, a.table, strict=True):
-            table[code] = ENTRY[result]
-        y = _flight(a.length, table, y, backend)
-        y = home.preload(y, 217, TONE, backend) + home.word(FACE, 278)
-        if a.cut:
-            y = home.preload(y, a.cut, turn.IDLE, backend)
-        y += a.data
-        y = home.preload(y, 187, turn.IDLE, backend) + home.word(FIELD, 241)
-        y = home.preload(y, 640, (0,), backend)
-        y = home.load(home.SEND, y + "0" * 1280, backend)
+        y = _job(a, y, backend)
         if len(y) - size != a.duration:
             raise AssertionError("bad installation length")
     return y
