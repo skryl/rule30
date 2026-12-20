@@ -84,8 +84,43 @@ This is unrestricted functional completeness in the terminology of
 Whether one copy of each address bit suffices in every arity remains
 open. The lookup has a predetermined runtime.
 
+How fast could a lookup be? If each initial cell depends on at most
+one table or address bit, [any single-cell lookup](Rule30/SelectorBounds.lean)
+with k ≥ 1 needs at least (2^k + k) / 2 ticks. This bound treats the
+table itself as input. For general Boolean cellular automata, two
+[small examples](research/general/lookup/CDM_SPLIT.md) show how
+repeating inputs or switching to a ring can change which functions
+a seed can display.
+
+### Can we turn Rule 30 into Rule 110 by grouping cells?
+
+**No single labelling of disjoint blocks works on every row.**
+For Rule 30 and [fifteen other rules](Rule30/CoarseSixteen.lean),
+any such labelling whose future is determined by the current labels
+must either retain every bit of information or give every block the
+same label. The conclusion holds for any positive number of ticks
+and any fixed shift of the block boundaries. A simulation that uses
+only specially prepared rows remains possible.
+
+The [complete classification](research/general/block_codes/SIXTEEN.md)
+covers all 256 elementary rules. For each of the other 240, some block
+of width m between two and nine admits a nonconstant binary label
+that follows an elementary rule every m ticks. This includes labels
+that always become zero after one update. [See the Lean proof.](Rule30/CoarseClassification.lean)
+
 ### What can already run on one board?
 
+* **Replace two bits together.** Choose [any of 256 updates](research/bobbin/relay/TWENTY_THREE_PAIR.md)
+  at each step. Two cells at −18 and −9 supply the initial bits. Read
+  the pair at neighboring sites after 70 ticks and every 504 ticks
+  thereafter. The pair moves 243 sites west per instruction.
+* **Let the data choose the operation.** Every 12,288 ticks a
+  [three-bit register](research/general/lamp_stop/METER_OCTET.md)
+  selects an operation on a two-bit accumulator. Seven neighboring
+  cells carry the updated registers and control bits east. In a
+  [second device](research/track/spool/spindle_axle_dial_meter_dual.md)
+  a single generated bit steers both an eight-state cycle and a
+  stationary program.
 * **Select and rewrite four bits.** A [seven-bit register](research/general/grid_revisit/VISIT_QUAD.md)
   uses three command bits to control four data bits and returns
   after 32 commands. A [countdown](research/general/grid_revisit/VISIT_QUAD_PULSE.md)

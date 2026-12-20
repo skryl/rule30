@@ -56,8 +56,30 @@ const reuseProof=(file,name,line)=>[file,name,"f54956ce66a6145c8597e2a285ed30d56
 
 const carryProof=(file,name,line)=>[file,name,"be63c61a00ec93498393cb17a6c255137389d9e3",line];
 
+const frameProof=(file,name,line)=>[file,name,"7193eca127bd2ce95c4085225e72a38817778010",line];
+
 export const currentProofs={
+  simulation:[
+    ["Exact block compression · all 256 elementary rules",[
+      ["Which rules admit smaller labels?","Color every block of m bits with one bit, using both colors. After m ticks require each new color to follow a rule on three old colors. Exactly 240 elementary rules allow this for some m of at least two.",frameProof("CoarseClassification","answer",30)],
+      ["The sixteen exceptions include Rule 30","For these rules a total label must be constant or distinguish every possible block. This holds for every positive duration, signed shift and label alphabet.",frameProof("CoarseSixteen","dichotomy",54)],
+      ["Why a local update is covered","Equal initial colors force equal future colors if a deterministic three-block update exists. The impossibility proof works even if the update could inspect the entire old sequence.",frameProof("CoarseBinary","Projects.factors",23)],
+      ["Why all shifts are covered","Observe the same update a multiple of the block width times. The shifted grid now lines up with the right-moving edge, even when the original shift was negative.",frameProof("CoarseAligned","Determines.aligned",56)],
+      ["Why one lost bit affects another","A collision between labels forces complete insensitivity to a neighboring bit. Continuing across the block reaches the western edge.",frameProof("CoarseKernel","Stable.adjacent",62)],
+      ["Cross a block boundary","A background can make a change in the neighboring block visible at the other edge. If that change was invisible to the old labels, the label must lose all information.",frameProof("CoarseRigidity","Determines.east",15)],
+      ["A word that can never appear","For 226 rules a particular word is absent after one tick. A label testing that word takes both initial values and then stays zero. The target is rule 0.",frameProof("CoarseForbidden","missing",82)],
+      ["Every other site can suffice","For 14 more rules, the intermediate sites cancel after two ticks. For instance, keeping every other bit of Rule 90 gives Rule 90 again at half resolution.",frameProof("CoarseBinary","Skip.binary",66)],
+      ["No search past width nine is needed","Whenever a nonconstant binary projection exists, some width from two to nine works. This classifies which sources have at least one target.",frameProof("CoarseClassification","complete",26)],
+    ]],
+  ],
   tags:[
+    ["Eight phases · one signal drives two controls",[
+      ["A moving cycle and a stationary start","A shared generated bit feeds a stationary program and an eight-state register. While the count lasts, the moving state advances by three modulo eight every 12,288 ticks.",frameProof("TrackSpoolSpindleAxleDialMeterFoldBeatDualRun","Journey.read",61)],
+      ["Change the same cell once","For a positive count, an edit at site 9 on tick 576 flips the stationary starting value and holds the moving state at two until the count expires.",frameProof("TrackSpoolSpindleAxleDialMeterFoldBeatDualFreeze","exampleTrial",61)],
+      ["Check a supplied source configuration","The initial eight-phase source also supports a stationary control and repeated moving visits. Supplying every new queue on the same orbit is still open.",frameProof("TrackSpoolSpindleAxleDialMeterFoldBeatDualFixed","first",26)],
+      ["Let a generated register choose the next update","In a separate layout a three-bit control chooses a two-bit accumulator update on each visit. Both registers feed their next updates until the countdown ends.",frameProof("LampStopBorrowToggleContactOctetPairLive","live",68)],
+      ["Recover both registers after sixteen visits","When there is enough time for eight updates, the three-bit control returns and the high accumulator bit flips. Another eight restores both.",frameProof("LampStopBorrowToggleContactOctetPair","sixteen",19)],
+    ]],
     ["Eight phases · countdown and stored arithmetic",[
       ["Let an eight-rule letter launch the count","A letter from a supplied first command starts a signed computation. A legal continuation drives an independent two-bit register. Loading the next unbounded queue still needs external work.",carryProof("TrackSpoolSpindleAxleDialMeterFoldBeatFixed","Fixed.active",35)],
       ["Write both bits back on the same rays","Each pending visit decrements modulo four. Both new bits are the next actual inputs. The terminal action depends on the payload.",carryProof("TrackSpoolSpindleAxleDialMeterFoldBeatProgram","complete",35)],
@@ -380,6 +402,13 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A live pair and a count",[
+      ["Rotate two bits and update the count","A command rotates the live marker and adds −1, 0 or 1 according to its two bits. Every legal update uses 1,212 ticks and restores the entire unread continuation.",frameProof("BobbinRelayRailTwentyThreeParallelFieldPairMeterLive","Key.step",93)],
+      ["Decide the length of another calculation","A result produced by one four-bit program can buy extra pulses for a second calculation. The second operand and command are shared by both paths.",frameProof("GridRevisitVisitQuadPulseBranch","execute",79)],
+      ["Carry information in the remaining time","A previous result can be recovered even when both branches have reset the marker. A fresh gate uses that recovered bit.",frameProof("GridRevisitVisitQuadPulseSecond","reports",55)],
+      ["Reread a live operand after a long delay","A generated bit is used two operations later, then on two output wires after a third operation. An arbitrary number of full pulses can remain.",frameProof("GridRevisitVisitQuadPulseSpreadLoad","replay",42)],
+      ["Release a bit after an arbitrary visit","Changing one result at a chosen visit controls the terminal marker while preserving a chosen prefix of the next operand. This family has much larger spacing.",frameProof("GridRevisitVisitQuadPulseRecallRun","Gate.readback",82)],
+    ]],
     ["A pulse count can drive a new physical command",[
       ["Add and subtract raw operands","A slot has its own operation sign and a one-cell input. The signed total can pass through zero in both directions.",carryProof("BobbinRelayRailTwentyThreeParallelFieldWriteTallyFlow","carried",64)],
       ["Catch the first underflow","One moving sample per slot eventually goes high exactly when some signed prefix is negative. This test uses a clock.",carryProof("BobbinRelayRailTwentyThreeParallelFieldWriteTallyAlarm","eventual",74)],
@@ -751,6 +780,17 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Two live bits · any update on the same clock",[
+      ["Any of 256 updates in 504 ticks","One instruction writes two Boolean functions of the current pair. All input states and all tables use the same number of ticks.",frameProof("BobbinRelayRailTwentyThreeParallelFieldPairProgram","advance",41)],
+      ["Both outputs on adjacent cells","At tick 70 + 504j read sites −40 − 243j and −41 − 243j for the pair after j instructions. The initial program supplies the tables.",frameProof("BobbinRelayRailTwentyThreeParallelFieldPairProgram","output",102)],
+      ["Exactly two independent inputs","The two register bits start at sites −9 and −18. The remaining material is independent of those values.",frameProof("BobbinRelayRailTwentyThreeParallelFieldPairStock","independent",92)],
+      ["One fixed repeating tail","A period of twenty sites on the west and a blank east suffice for any finite instruction list.",frameProof("BobbinRelayRailTwentyThreeParallelFieldPairStock","fixed",77)],
+    ]],
+    ["What input copies buy",[
+      ["A speed limit for a programmable lookup","For k positive address bits and a variable table, a one-cell output needs 2t ≥ 2^k + k. Each initial site may use any one input, even its negation.",frameProof("SelectorBounds","bounds",13)],
+      ["Can repeating variables change completeness?","Yes for a different, five-input local rule. It produces all two-variable functions with repeated inputs, yet no single-copy seed can do that on the line or a ring.",frameProof("CompletenessSplit","question_5_6",12)],
+      ["Can wrapping the line change completeness?","A twelve-input local rule realizes all two-variable functions from one copy of each input on a ring. No such simple seed works on the infinite line. The question for Rule 30 is separate.",frameProof("CompletenessSplit","question_5_9",16)],
+    ]],
     ["Look up any finite table",[
       ["One cell per table entry","A table of 2^k entries has one independently settable site per entry. The k address bits are copied once per entry.",carryProof("SelectorProjection","physical_edit",61)],
       ["Only constants and input bits","Each initial site contains a fixed value, a table entry or a positive copy of one address bit.",carryProof("SelectorProjection","literal",77)],
