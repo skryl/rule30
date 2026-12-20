@@ -4,6 +4,8 @@
 
 [Rewriting a binary register and rereading its population](Memory.md)
 
+[Why a uniform unary countdown cannot drain](Countdown.md)
+
 Choose any two finite successor states X and Y of the original
 [five-rule FIFO](../../forward_loom_bobbin/fifo/README.md). Each
 specifies the entire ordered queue of high residues and its write

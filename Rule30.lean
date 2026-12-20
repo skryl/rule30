@@ -3719,3 +3719,13 @@ import Rule30.GridRevisitOdometerRetention
 import Rule30.GridRevisitOdometerUse
 import Rule30.GridRevisitOdometerCommands
 import Rule30.TrackSpoolCrossInstall
+
+import Rule30.TrackSpoolCrossRun
+import Rule30.TrackSpoolCrossSource
+import Rule30.LampStopSpoolGate
+import Rule30.LampStopSpoolEdit
+import Rule30.LampStopSpoolConstraint
+import Rule30.BobbinLogicReturnCover
+import Rule30.BobbinLogicReturnAlignment
+import Rule30.BobbinRelayBank
+import Rule30.BobbinRelayBankOrbit
