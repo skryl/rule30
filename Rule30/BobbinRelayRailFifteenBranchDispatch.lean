@@ -52,34 +52,42 @@ theorem enter (h : Has x n i) : inlet x n=incoming (i == 0) := by
     rw [show (i+1 == 0)=false by simp]
     exact (At.take (a:=[hot,warm,hot]) (b:=pulse15.drop 3) h.cons.1).1
 
-theorem generate (h : Loaded x n i (input s)) :
-    Window (passes x 3) n 16 (written (i == 0)) ∧ drop (passes x 3) (n+16)=s := by
+theorem generateFrom {z : Bool} (a : inlet x n=incoming z) (e : drop x n=input s) :
+    Window (passes x 3) n 16 (written z) ∧ drop (passes x 3) (n+16)=s := by
   have eq (j : Nat) (l : j<16) : drop x n j=plate j :=
-    (congrFun h.tail j).trans (if_pos l)
+    (congrFun e j).trans (if_pos l)
   constructor
   · intro j hj
     have r := congrFun (Rail.read x n) j
-    rw [enter h.value,Rail.compare eq _ hj] at r
+    rw [a,Rail.compare eq _ hj] at r
     exact r.trans ((table _).2.2 ⟨j,hj⟩)
   apply unload (q:=terminal)
-  · rw [stream,Rail.agree eq,enter h.value,(table _).1]
-  rw [Rec.split,h.tail,input,Rec.tail]
+  · rw [stream,Rail.agree eq,a,(table _).1]
+  rw [Rec.split,e,input,Rec.tail]
+
+theorem generate (h : Loaded x n i (input s)) :
+    Window (passes x 3) n 16 (written (i == 0)) ∧ drop (passes x 3) (n+16)=s :=
+  generateFrom (enter h.value) h.tail
 
 theorem contact (h : Loaded x n i (input s)) :
     passes x 3 (n+13)=(i == 0) :=
   ((generate h).1 _ (by decide)).trans (table _).2.1
 
-theorem forced (h : Loaded x n i (input s)) (v : Bool) :
+theorem fromSignal {z : Bool} (a : Window (passes x 3) n 16 (written z))
+    (r : drop (passes x 3) (n+16)=s) (v : Bool) :
     Contact.Ready (replace (passes x 3) (n+13) v) (n+16) (label v) s := by
-  obtain ⟨a,r⟩ := generate h
   have e (j : Nat) (hj : j<16) :
-      drop (replace (passes x 3) (n+13) v) n j=replace (written (i == 0)) 13 v j := by
+      drop (replace (passes x 3) (n+13) v) n j=replace (written z) 13 v j := by
     rw [drop,replace,replace,a j hj];simp
   constructor
   · rw [stream,Rail.agree e,transfer]
   funext j
   rw [drop,replace,if_neg (by omega)]
   exact congrFun r j
+
+theorem forced (h : Loaded x n i (input s)) (v : Bool) :
+    Contact.Ready (replace (passes x 3) (n+13) v) (n+16) (label v) s :=
+  fromSignal (generate h).1 (generate h).2 v
 
 theorem ordinary (h : Loaded x n i (input s)) :
     Contact.Ready (passes x 3) (n+16) (label (i == 0)) s := by

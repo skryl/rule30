@@ -75,18 +75,17 @@ theorem dark (h : Tap.Core x (-519) d) :
     exact b.symm.trans (z k)
   exact ⟨g 0,g 1,g 2,g 3⟩
 
-theorem quiet (h : Tap.Core x (-519) d) (p : Past x (-519)) (t : Nat) (l : 0<t) :
-    ¬detector.fires (run x t) := by
+theorem barred (h : Tap.Core x (-519) d) (p : Past x (-519)) (t : Nat) (l : 0<t) :
+    ¬(run x t (-519)=false ∧ run x t (-518)=false) := by
   obtain ⟨a,b,c,g⟩ := dark h
   have left : x (-520)=true := p (-520) (by decide)
   have a1 : run x 1 (-519)=true := by
     change localRule (x (-520)) (x (-519)) (x (-518))=true
     rw [left,a,b];rfl
   intro bad
-  have q := fires.mp bad
   by_cases e : t=1
   · subst t
-    exact Bool.false_ne_true ((q 0 (by decide)).symm.trans a1)
+    exact Bool.false_ne_true (bad.1.symm.trans a1)
   have b1 : run x 1 (-518)=false := by
     change localRule (x (-519)) (x (-518)) (x (-517))=false
     rw [a,b,c];rfl
@@ -108,6 +107,12 @@ theorem quiet (h : Tap.Core x (-519) d) (p : Past x (-519)) (t : Nat) (l : 0<t) 
     rw [a1,b1,c1];rfl
   have f := a2.move (by decide) (t-2) (-518) (by omega) (by decide)
   rw [Nat.add_sub_of_le (by omega)] at f
-  exact Bool.false_ne_true ((q 1 (by decide)).symm.trans f)
+  exact Bool.false_ne_true (bad.2.symm.trans f)
+
+theorem quiet (h : Tap.Core x (-519) d) (p : Past x (-519)) (t : Nat) (l : 0<t) :
+    ¬detector.fires (run x t) := by
+  intro bad
+  have q := fires.mp bad
+  exact barred h p t l ⟨q 0 (by decide),q 1 (by decide)⟩
 
 end Rule30.LampStop.Octave.Watch
