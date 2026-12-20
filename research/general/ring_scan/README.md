@@ -18,6 +18,10 @@ tick. The list construction places new programs on fresh rays. It
 does not implement a loop that chooses its next program from its own
 previous outputs.
 
+[Two linked scans](LINK.md) give a finite program with a nonlinear
+operand at each address. A separate intervention test changes any
+subset of the operands and verifies the results of every later gate.
+
 ## Reading ordinary forward ticks
 
 Index rays by natural numbers `i`. Ray `i` at tick `t` is physical

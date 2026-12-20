@@ -80,7 +80,7 @@ def normalize(states):
     return out
 
 
-def shrink(goal, n, words, t):
+def shrink(goal, n, words, t, *, check=None):
     states = normalize({preimage(k, p, b) for k, p in goal for b in range(4)})
     groups = {}
     for k, p in normalize(merge(states)):
@@ -96,8 +96,11 @@ def shrink(goal, n, words, t):
                 break
         else:
             raise ValueError(f"no cover at step {t}")
-    clock = _phase(0, t) % 4
-    if not all(k >= 2 and p % 4 == clock for k, p in new):
+    if check is None:
+        clock = _phase(0, t) % 4
+        def check(p):
+            return p % 4 == clock
+    if not all(k >= 2 and check(p) for k, p in new):
         raise ValueError(f"early change at step {t}")
     return new
 
