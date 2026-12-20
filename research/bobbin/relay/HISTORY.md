@@ -78,3 +78,5 @@ survives through every later replay.
   the successive XOR differences of a chosen history as input.
   The initial register is independent, and the periodic exterior is
   shared across lengths and payloads for a fixed opcode.
+
+A [later replay](REENTER.md) can redirect both operands of a fresh write.
