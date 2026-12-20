@@ -93,11 +93,14 @@ def leaving (f : Program L) (b : Bits) (g : Program M) (k : Nat) (c : Bool) :=
   let y := (g k).act c
   compose y (follow (bundle f b g) k y.data)
 
-theorem charge (f : Program L) (b : Bits) (g : Program M) (h : Selected p q m) (l : k≤m) :
+theorem feeding (f : Program L) (b : Bits) (g : Program M) (h : Selected p q m) (l : k≤m) :
     let y := incomingCharge f b g m k
     let z := leaving f b g k y.data
-    Charge.Outcome (board (bundle f b g) p q) (chargeEdge L M k)
-      y.pulses y.data (b k) z.pulses z.data := by
+    let F := bundle f b g
+    let u := (g k).word ++ route F p q k
+    Tap.Entry (board F p q) (chargeEdge L M k) y.pulses y.data ∧
+      Tap.Installed (board F p q) (chargeEdge L M k) (Charge.word (b k)++u) ∧
+      Works (register y.data) (register z.data) u z.pulses := by
   let F := bundle f b g
   obtain ⟨t,u⟩ := arrived F h l
   let z := (g k).word ++ route F p q k
@@ -108,7 +111,15 @@ theorem charge (f : Program L) (b : Bits) (g : Program M) (h : Selected p q m) (
   rw [e] at t u
   rw [r] at u
   obtain ⟨a,d⟩ := Tap.advance t u ((f k).sound _)
-  exact Charge.effect a d (Works.follow ((g k).sound _) (routes F p q k _))
+  exact ⟨a,d,Works.follow ((g k).sound _) (routes F p q k _)⟩
+
+theorem charge (f : Program L) (b : Bits) (g : Program M) (h : Selected p q m) (l : k≤m) :
+    let y := incomingCharge f b g m k
+    let z := leaving f b g k y.data
+    Charge.Outcome (board (bundle f b g) p q) (chargeEdge L M k)
+      y.pulses y.data (b k) z.pulses z.data := by
+  obtain ⟨a,d,r⟩ := feeding f b g h l
+  exact Charge.effect a d r
 
 end Dispatch
 end Field.Machine.Finite.Beacon

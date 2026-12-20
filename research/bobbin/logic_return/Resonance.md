@@ -140,3 +140,54 @@ Repeatedly restoring an arbitrary program without unfolding future
 calls is still open. These proofs concern the five-appendant source.
 They do not turn the changing source front into a fixed-site Rule 30
 detector.
+
+## Compute the selector from a live operand
+
+The second selector need no longer be written as part of the program.
+[Branch](../../../Rule30/BobbinLogicTailResonanceBranch.lean) uses
+the retained run `2^N` itself. Give that run write position 2, and
+the next sweep makes it `3^N`. The caller can add d more 3s. On
+the following sweep they vanish, advancing the cursor by N+d modulo
+five. Residues 0 and 1 choose the two supported durations. This read
+consumes the run.
+
+[Port](../../../Rule30/BobbinLogicTailResonancePort.lean) inserts a
+programmable word between two raw registers. Each digit of that word
+has a fixed representation. Under one selector the representation
+writes the requested digit. Under the other it disappears. Either way
+both registers are still present after the first call.
+
+[Choice](../../../Rule30/BobbinLogicTailResonanceChoice.lean) gives the
+selector two functions. On 1 the registers concatenate to give N+M.
+On 0 a word between the registers causes the second register to receive
+cursor 1 while the first receives 2. The first register therefore
+becomes the new selector while the second keeps all M of its highs.
+After the new branch, the selected word is followed by those M highs.
+
+| Bit | N | M | Newly computed selector | Resulting high positions |
+|---|---:|---:|---|---|
+| 0 | 5 | 3 | 0 | 0 2 2 2 |
+| 0 | 6 | 3 | 1 | 4 2 2 2 |
+| 1 | 6 | 3 | Unused | Nine 2s |
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_choice 0 6 3
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_resonance_choice.py
+```
+
+[Table](../../../Rule30/BobbinLogicTailResonanceTable.lean) then consumes
+M as well. The first result i chooses the offset e used in the second
+test. The indices are i = (N+d) modulo five and j = (M+e(i)) modulo
+five. Provided each is 0 or 1, the source exhausts exactly when the
+selected one of four arbitrary binary programs exhausts. Both branch
+choices happen in the original run.
+
+There is a substantial size cost. For target words empty, `1`, `11`
+and `111` and zero offsets, the [shared binary replay](bobbin_logic_return_tail_resonance_choice.py)
+uses a compressed representation of 101,829,911,859 input bits at
+N = M = 5. It performs the equivalent of 538,993,505,510 cyclic
+commands through the selected program's first sweep. Repeated equal
+substrings share work. The runner uses the observed cursor to identify
+the reporting date. It never inserts a bit, selects the actual program
+or changes an appendant. This proves two consecutive computed reads.
+It still consumes a separately installed instruction for each.

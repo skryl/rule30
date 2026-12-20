@@ -72,3 +72,6 @@ one pin goes high at age six, a stored bit changes at age twelve and
 the third-digit output follows at age fourteen. Changing either
 generated control cell on its own reverses the output. This causal
 test uses a different 292-cell field and its own timing.
+
+[Writing a bit and restoring its address](VISIT_WRITE.md) gives a
+428-site version with an independently settable target.

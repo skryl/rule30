@@ -71,6 +71,31 @@ theorem physicalChange (x : Row) (e i n u j : Nat) (a : 2*(moment i+u)≤j) :
     · congr 1; omega
     · congr 1 <;> congr 1 <;> omega
 
+theorem through (p : Tap.Entry x e i c) (s : Tap.Installed x e (word b++w))
+    (r : Works (register c) (register z) w m) :
+    ∀t≤due 5 (i+toll (!b) c+m) z,observed x e i t=
+      (beat 0 t ^^ decide (t=due 5 (i+toll (!b) c+m) z)) := by
+  have edge := s.1
+  rw [count,(sizes b).2.2] at edge
+  intro t ht
+  obtain ⟨n,l,a,h⟩ := p (2*t)
+  obtain ⟨_,j,v,y,q⟩ := onward a h (s.2 n) r
+  rw [observed,Beacon.Dispatch.diagnostic]
+  by_cases prior : t<moment i
+  · have g := Tap.wait v y (t:=t) (by unfold moment base toll at *;omega)
+    rw [show n+172+width w+20+t=n+e+t by omega,physical _ _ _ _ (by omega),
+      show (↑(n+e:Nat):Int)+↑t-↑(n+e+t:Nat)=0 by omega] at g
+    rw [if_pos prior,decide_eq_false (by unfold moment base at prior;unfold due toll;omega :
+      t≠due 5 (i+toll (!b) c+m) z),Bool.xor_false,g]
+  have m' : i+toll (!b) c+m=i+3+(6+(c && !b).toNat+m) := by unfold toll;omega
+  rw [m'] at ht ⊢
+  have f := Tap.laterRead (by omega) q (by unfold moment base at prior;omega) ht
+  rw [show t-12*(i+3)=7+(t-moment i) by unfold moment base at *;omega,steps_add,j,
+    show n+172+width w+20+t=n+e+t by omega,
+    physicalChange _ _ _ _ _ _ (by omega),
+    show (↑(n+e:Nat):Int)+↑(moment i+(t-moment i):Nat)-↑(n+e+t:Nat)=0 by omega] at f
+  rw [if_neg prior,f,answer,beat,beat,show (t+24*5)%30=(t+24*0)%30 by omega]
+
 theorem effect (p : Tap.Entry x e i c) (s : Tap.Installed x e (word b++w))
     (r : Works (register c) (register z) w m) :
     Outcome x e i c b m z := by
@@ -97,25 +122,7 @@ theorem effect (p : Tap.Entry x e i c) (s : Tap.Installed x e (word b++w))
     rw [physical _ _ _ _ (by omega),
       show (↑(n+e:Nat):Int)+↑(moment i)-↑(n+53:Nat)=pin e i by unfold pin Beacon.Dispatch.site;omega] at t
     exact t
-  apply heard
-  intro t ht
-  obtain ⟨n,l,a,h⟩ := p (2*t)
-  obtain ⟨_,j,v,y,q⟩ := onward a h (s.2 n) r
-  rw [observed,Beacon.Dispatch.diagnostic]
-  by_cases prior : t<moment i
-  · have g := Tap.wait v y (t:=t) (by unfold moment base toll at *;omega)
-    rw [show n+172+width w+20+t=n+e+t by omega,physical _ _ _ _ (by omega),
-      show (↑(n+e:Nat):Int)+↑t-↑(n+e+t:Nat)=0 by omega] at g
-    rw [if_pos prior,decide_eq_false (by unfold moment base at prior;unfold due toll;omega :
-      t≠due 5 (i+toll (!b) c+m) z),Bool.xor_false,g]
-  have m' : i+toll (!b) c+m=i+3+(6+(c && !b).toNat+m) := by unfold toll;omega
-  rw [m'] at ht ⊢
-  have f := Tap.laterRead (by omega) q (by unfold moment base at prior;omega) ht
-  rw [show t-12*(i+3)=7+(t-moment i) by unfold moment base at *;omega,steps_add,j,
-    show n+172+width w+20+t=n+e+t by omega,
-    physicalChange _ _ _ _ _ _ (by omega),
-    show (↑(n+e:Nat):Int)+↑(moment i+(t-moment i):Nat)-↑(n+e+t:Nat)=0 by omega] at f
-  rw [if_neg prior,f,answer,beat,beat,show (t+24*5)%30=(t+24*0)%30 by omega]
+  exact heard (through p s r)
 
 end Field.Machine.Finite.Beacon.Charge
 end Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel
