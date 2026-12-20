@@ -41,7 +41,7 @@ theorem Copies.classify (t : Nat) (wide : 2≤m) :
     exact Or.inr (q.early (by omega) wide (by omega))
   rintro (l|⟨rfl,rfl|rfl⟩)
   · exact ⟨_,Copies.fit (f.after t) (by omega)⟩
-  · exact ⟨_,third⟩
-  · exact ⟨_,seventh⟩
+  · exact ⟨_,thirdPairs⟩
+  · exact ⟨_,seventhPairs⟩
 
 end Rule30.BlankCode

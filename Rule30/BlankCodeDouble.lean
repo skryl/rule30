@@ -65,10 +65,10 @@ theorem pairs {z : Nat} (l : t≤7) (v : validMask z t) :
   rintro u ⟨g,d⟩
   exact no ⟨_,⟨u,rfl,g⟩,by omega,by omega⟩
 
-theorem third : Copies 2 (run Counter.one 3) (0-↑(3:Nat)) (mask 41) :=
+theorem thirdPairs : Copies 2 (run Counter.one 3) (0-↑(3:Nat)) (mask 41) :=
   pairs (by decide) (by unfold validMask;decide +kernel)
 
-theorem seventh : Copies 2 (run Counter.one 7) (0-↑(7:Nat)) (mask 10793) :=
+theorem seventhPairs : Copies 2 (run Counter.one 7) (0-↑(7:Nat)) (mask 10793) :=
   pairs (by decide) (by unfold validMask;decide +kernel)
 
 end Rule30.BlankCode

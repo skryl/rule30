@@ -7350,3 +7350,6 @@ import Rule30.GridRevisitVisitQuadPulseBeatMeetLoopStock
 import Rule30.GridRevisitVisitQuadPulseBeatMeetLoopInput
 import Rule30.GridRevisitVisitQuadPulseBeatMeetLoopRun
 import Rule30.GridRevisitVisitQuadPulseBeatMeetLoopPeriodic
+
+import Rule30.BobbinLogicTailBoundaryPulseBoard
+import Rule30.GridRevisitVisitQuadPulseBeatMeetLoopKeep
