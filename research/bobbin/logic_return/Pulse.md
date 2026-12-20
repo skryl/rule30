@@ -122,3 +122,51 @@ python -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_pulse
 g++ -std=c++17 -O3 -march=native research/bobbin/logic_return/tail_pulse.cpp -o /tmp/tail-pulse
 /tmp/tail-pulse 30
 ```
+
+## What survives a new clock?
+
+Keep the head digits 3 and 1, the initial cursor 3, the middle M
+and the terminal T. Both input cases must use the same M and T.
+Let each case take as many sweeps as it needs. It may issue any
+new middle word and any nonempty terminal word. Even under these
+conditions, [Lean proves](../../../Rule30/BobbinLogicTailBounds.lean)
+that **T has to emit at least four highs on its first sweep**.
+[The bound applies to a returning echo](../../../Rule30/BobbinLogicTailEcho.lean)
+even when the new terminal only has to agree after one sweep.
+
+Five 030403 units leave the first sweep as
+`3412401341230134023012402`. Enumerating cursor-preserving continuations
+from that row gives only [eight possible ten-sweep prefixes](../../../Rule30/BobbinLogicTailCandidates.lean).
+No path gets back to 030403 sooner.
+
+| Next cursor | Possible prefixes after the initial sweep |
+| --- | --- |
+| 3 | `3213002004`, `3213034241`, `3213034243`, `3213034440`, `3213034444` |
+| 4 | `4034444132`, `4034444133`, `4034444444` |
+
+The two heads leave cursors 4 and 0. Their difference survives M and
+T because a word adds its number of threes modulo five to any entering
+cursor. The next cursors have to be 3 and 4 respectively. Therefore
+**the terminal must work with at least one prefix from each row**.
+
+Given each proposed exit cursor q, subtract T's current number of
+threes to recover the cursor p entering T. The growing unit must see p
+too. Advance both it and T and check cursor preservation on the growing
+unit. Discard histories in which T vanishes. Also discard
+[perpetual phase-4 locks](../../../Rule30/BobbinLogicTailClock.lean)
+when the three residual words contain no threes and their counts
+force the divider to keep growing. The [full filter](../../../Rule30/BobbinLogicTailOptions.lean)
+uses only the terminal displacement and the word it emits at cursor
+zero. This covers all raw words that give the same pair.
+
+The 780 pairs emitting zero through three highs all fail. At four
+highs, just six of 3,125 pairs pass these necessary tests. All have
+displacement 4, with images `0121`, `0122`, `0211`, `2121`,
+`2211` and `2244`. All six require `4034444444` on the second arm.
+A surviving prefix alone gives no returning controller.
+
+```sh
+lake build Rule30.BobbinLogicTailEcho
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_clock
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_clock
+```

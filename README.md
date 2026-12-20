@@ -30,19 +30,22 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
 
 ### What can already run on one board?
 
-* A [weighted timing circuit](research/track/spool/quotient_delay.md)
-  accepts **any cyclic tag program and finite input**. It consumes each
-  initial bit once. The first break in a moving 34-tick rhythm identifies
-  a [single row containing the complete resulting queue](Rule30/TrackSpoolQuotientDelaySnapshot.lean).
-  A reader samples widely separated cells and removes unused slots.
-  Four low bits are available directly. The initial strip can be
-  exponentially long in the number of reserved output bits.
-* A [two-command continuation](Rule30/TrackSpoolQuotientDelayTraceQueue.lean)
-  works when the first two rules each append `1` and the remaining
-  writes begin with `00`. The first two generated heads drive the next
-  choices. Three ticks later the two decisions sit in adjacent cells
-  and the remaining data is still recoverable. The reader still has
-  to join the suffix and selected appendants.
+* For **any cyclic tag program and finite input**, a
+  [single row](Rule30/TrackSpoolQuotientDelaySpreadQueue.lean) shows
+  every enable bit and payload after one full sweep. A moving eight-cell
+  marker identifies the row without a timer. The reader still samples
+  widely separated cells and joins the enabled payloads in order.
+* A [five-command example](research/track/spool/quotient_trail.md)
+  writes **three conditional appends** after the sweep. Nineteen ticks
+  after the marker, three previously blank cells hold a compacted run
+  of ones. The next letter and an arbitrary suffix are visible. One
+  tick later the new output controls a flip on that letter. This table
+  cannot grow its queue. The proof uses extremely large spacings.
+* A [different timing circuit](research/track/spool/quotient_charge.md)
+  stores a conditional 1 and then a conditional 0 in a traveling delay.
+  A [local pattern](Rule30/TrackSpoolQuotientDelayPaceChargeSignSource.lean)
+  locates both writes. A third head appears in an ordinary cell,
+  while recovering the whole queue still takes timing arithmetic.
 * The [conditional counter](Rule30/GridRevisitPhaseForkCounterOrbit.lean)
   carries an arbitrary natural number and its zero flag through any
   number of installed instructions. The flag selects an operand and

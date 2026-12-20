@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"One row encodes the entire queue after a complete sweep of any cyclic tag program. In a restricted case two new symbols drive the next two decisions on the same run. A reader still assembles the queue. Repeating this process within Rule 30 and signaling a halt remain open.",
+    summary:"For any cyclic tag program, one Rule 30 row displays every requested write after one sweep. A restricted five-command example then fills three blank slots and uses the result on the next letter. A reader still joins the queue. Repeating the computation and detecting a halt on the same run remain open.",
     needs:[
       ["Feed the output back", "Turn the live decisions and surviving suffix into the next full queue, ready for another sweep on the same orbit."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],

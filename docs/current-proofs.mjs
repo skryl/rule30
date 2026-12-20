@@ -22,8 +22,35 @@ const pulse=(file,name,line)=>[file,name,"cba9c000769aa63edd21267e1eab4ab9ae6351
 
 const sweep=(file,name,line)=>[file,name,"f865716330823e952fc7fe054b02fedd599acda9",line];
 
+const ink=(file,name,line)=>[file,name,"7033931047a9d1775813a30d9ef9da9950e8002b",line];
+
 export const currentProofs={
   tags:[
+    ["Three appends into blank cells",[
+      ["The five-command example","Cycle through 1, 0, 1, 1, 1. A paired input with spacer zeros generates any four leading bits and any finite suffix. The next three instructions each append a 1 if selected. This table cannot grow the queue.",ink("TrackSpoolQuotientDelayTrailSource","Trail.sweep",41)],
+      ["What to look for after 19 ticks","When the moving byte 0x90 first appears, watch three blank slots 19, 17 and 15 sites behind the moving point. After 19 ticks they hold a left-packed run of zero to three ones. The next letter and the entire suffix are visible too.",ink("TrackSpoolQuotientDelayTrailSource","Trail.identified",98)],
+      ["The written bit does more work","One tick later, the next letter flips exactly when the first output slot is high. This interaction uses the newly written cells. It does not yet execute the next tag command.",ink("TrackSpoolQuotientDelayTrailSource","Trail.result",70)],
+      ["Changing the first request","A diagnostic edit of the first input at contact changes all three outputs as prescribed. The rest of the queue remains in its original cells relative to the moving frame.",ink("TrackSpoolQuotientDelayTrailSource","Trail.intervention",88)],
+      ["Earlier two-slot version","Two heads from a restricted four-command table fill two empty slots in 13 ticks. Both write sites remain blank if neither head makes a request.",ink("TrackSpoolQuotientDelayInkSource","Ink.result",50)],
+      ["Testing both heads at once","On every possible starting pair, all four replacements of the two heads give the required compacted writes and preserve the suffix.",ink("TrackSpoolQuotientDelayInkWrite","Ink.intervention",52)],
+    ]],
+    ["Displaying any one sweep as literal bits",[
+      ["The same byte marks every arrival","Starting at physical site t on tick t, the eight cells 00001001 first occur at contact. They appear even on inputs that do not halt.",ink("TrackSpoolQuotientDelaySpreadMark","Spread.first",72)],
+      ["All output bits in one row","A slot for each original command contains an enable bit and the emitted data. An external reader knows their locations, skips disabled slots and joins the rest in order.",ink("TrackSpoolQuotientDelaySpreadQueue","Layout.earliest",77)],
+      ["One physical choice per input bit","The stored data are the complements of the initial letters. The table and input length fix all dimensions before any letter is known. The construction can require towers of exponentials in space.",ink("TrackSpoolQuotientDelaySpreadInput","Layout.independent",45)],
+      ["Why stored letters stay put","Follow a cell one place to the right per tick. If the nearest 1 to its right is d places away, it keeps its value for exactly the first ⌈d/2⌉ observations, then flips.",ink("TrackSpoolQuotientDelayTrail","Gap.event",40)],
+      ["Reading the remaining letters in order","Each stored bit appears at a known offset and has its own first transition. Later bits cannot affect the first transition of an earlier one.",ink("TrackSpoolQuotientDelayTrailRead","Format.serial",67)],
+      ["Why this is still an open loop","Changing a cell in the receiver at contact leaves all these first transitions intact. Their order alone cannot feed a newly written result into the suffix.",ink("TrackSpoolQuotientDelayTrailKeep","Format.shield",50)],
+    ]],
+    ["Two writes into the traveling delay",[
+      ["A 1 changes the delay","For the table 1, 0, the first generated head selects a 68-tick delay. Changing the live head changes this delay even when all the tail bits are fixed.",ink("TrackSpoolQuotientDelayPaceChargeFeedback","Queue.feedback",44)],
+      ["The next write chooses a 0","The second generated bit controls a one-tick difference. The resulting travel time encodes the remaining tape and both writes. A numerical reader ignores one old copy of the second bit.",ink("TrackSpoolQuotientDelayPaceChargeRollSource","Roll.source",50)],
+      ["A third read in the same run","With a nonempty suffix, its first bit appears in a cell one tick after the second write. The following tick gives its complement.",ink("TrackSpoolQuotientDelayPaceChargeRollSource","Roll.next",87)],
+      ["Recognizing two writes locally","One of two 15-tick patterns on a moving line marks the first write. Checking one neighboring cell separates the second write. The complete tape still needs a timing calculation.",ink("TrackSpoolQuotientDelayPaceChargeSignSource","Sign.source",78)],
+    ]],
+    ["Renewing the five-rule controller",[
+      ["A lower bound on the terminal word","Within one proposed controller family the final word must emit at least four highs on its first sweep. The bound holds for arbitrarily long intervening words.",ink("BobbinLogicTailEcho","Clock.echo",24)],
+    ]],
     ["Reading a complete sweep on one row",[
       ["What a sweep leaves behind","A sweep removes every bit present at the start. Each 1 adds the current rule to the back. For any cyclic tag table, travel time encodes the resulting queue in order. Skipped slots and nonempty runs of zeros have distinct codes.",sweep("TrackSpoolQuotientDelayOrderDecode","Order.correct",70)],
       ["Choosing the initial layout","A bit controls one weight on the strip. The table, starting phase and input length fix every weight in advance. The width can grow exponentially with the reserved output length.",sweep("TrackSpoolQuotientDelayOrder","Order.independent",83)],
@@ -122,6 +149,13 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Carrying a count from one choice to the next",[
+      ["Starting at any natural number","After a fixed loading sequence each stage chooses to hold or increment based on whether the count is zero. An arbitrary instruction sequence needs space for its instructions.",ink("GridRevisitPhaseForkCounterOrbit","Counter.arbitrary",98)],
+      ["Testing the branch input","A one-cell change at a live selection changes the input to the next count update according to the instruction table.",ink("GridRevisitPhaseForkCounterControl","Counter.causal",99)],
+      ["Using the low two digits","A separate gate lets a data bit through exactly when the stored count is divisible by four. A count of four passes just as zero does.",ink("GridRevisitPhaseForkWakeHalfGate","Half.two_digits",84)],
+      ["A repeated choice between zero and a positive count","On a periodically supplied run the raw decision appears at each scheduled contact. The observation schedule still requires external calculation.",ink("BobbinRelayRailTwinStageSignalPhysical","Signal.signal",24)],
+      ["Changing a returning signal","For a positive setting, changing one decision cell to a chosen bit forces its complement at the next contact. This works at any contact number.",ink("BobbinRelayRailTwinStageSignalPhysical","Signal.causal",46)],
+    ]],
     ["Keeping control of a moving count",[
       ["A choice that lasts indefinitely","One bit selects a gain of 33 or 34 pulses per block of 708 cells. The marker survives every block on the same repeating background.",sweep("BobbinRelayRailTwinPaceRun","Pace.always",56)],
       ["Watching the retained choice","At tick 15 + 495k, site −48 − 213k gives the complement of the launch bit for every positive k. The observation point moves to the left.",sweep("BobbinRelayRailTwinPaceRun","Pace.contact",70)],
