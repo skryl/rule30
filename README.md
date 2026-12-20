@@ -30,19 +30,21 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
 
 ### What can already run on one board?
 
-* The [opening sweeps](Rule30/TrackSpoolSpindlePassFixed.lean) of
-  the **fixed eight-rule program** now run on a single finite seed.
-  For a nonempty underlying word of length N, divide N by two until
-  it is odd. The board performs two seven-tick sweeps per division
-  and two more to reach phase 4. It then runs the
-  [first expansion and the sweep that reads it](Rule30/TrackSpoolSpindleBurstFixed.lean).
-  On the encoded two-counter inputs, the
-  [next command](Rule30/TrackSpoolSpindleReelFixed.lean) begins with
-  a further write sweep on the generated letters. An external reader
-  still joins occupied records across ticks. The following read needs
-  the rank of each surviving letter.
+* For every encoded two-counter input, a [single Rule 30 board](Rule30/TrackSpoolSpindleReelRankFixed.lean)
+  matches **96 sweeps of the fixed eight-rule program**. Sweeps 48
+  and 96 complete successive controller commands. These are substeps
+  of the counter interpreter. The layout uses the initial symbol count.
+  A reader still assembles the occupied records across ticks. We need
+  the cells to keep reusing that data for arbitrarily many commands.
+* A [live counter](research/bobbin/relay/TWIN_GUARD.md) can increment,
+  decrement and hold without a fixed bound. Its first attempt to
+  decrement zero produces a high at a moving cell. With m increments,
+  n decrements and holds forever, the signal appears exactly when
+  **m < n**. No finite-state machine reading the command stream once
+  can do this for every m and n. The commands are supplied in advance.
 * [Word tests and Boolean instructions](research/general/lamp_stop/CHAIN.md)
-  share a one-bit register. In a finite program, a fixed 193-site
+  share a one-bit register. It can [choose addition or subtraction](Rule30/LampStopBorrowSignedInstruction.lean)
+  on an arbitrary binary word. In a finite program, a fixed 193-site
   detector matches exactly once for a true result and never for false.
   A [different installation](Rule30/GridRevisitPhaseForkWakeSubtractRoundOrbit.lean)
   repeats a fixed program forever, carrying the new register bit

@@ -30,8 +30,17 @@ const burst=(file,name,line)=>[file,name,"5047d1794c5baba89232b4f32eb998141eb5a5
 
 const chain=(file,name,line)=>[file,name,"6cffdac2e3989d7279489d022bcbcd63803d5112",line];
 
+const guard=(file,name,line)=>[file,name,"4d85849730bc9003a48d4bc6e9c38f2edaaaeea9",line];
+
 export const currentProofs={
   tags:[
+    ["Two full controller commands on one board",[
+      ["Following the actual eight-rule program","For every encoded two-counter input, the reader recovers the cyclic tag tape and phase at every sweep boundary through sweep 96. Sweeps 48 and 96 give successive controller states. A single counter instruction can take multiple controller commands.",guard("TrackSpoolSpindleReelRankFixed","Fixed.two",49)],
+      ["What the installer needs","The program fixes the record layout once the initial symbol count is known. The installer needs no list of output letters or their new positions.",guard("TrackSpoolSpindleReelRankFixed","Fixed.layout",36)],
+      ["Reading across the second command","A reader takes samples at different times and joins the occupied records in order. The tape it reports is correct through the second command. Another physical operation would have to reuse those records on the board.",guard("TrackSpoolSpindleReelRankTwo","Rank.physical",80)],
+      ["Why this first pair works","The first step doubles the records and the second broadcasts with no flag. The entry instruction tests a counter known to be positive. Later tests can have a different outcome.",guard("TrackSpoolSpindleReelRankCounter","Counter.doubling",28)],
+      ["Building the record layout","Each starting symbol produces the same pattern of record widths. The positions of the single high bits can vary inside the records.",guard("TrackSpoolSpindleReelRankGrid","Rank.expandGrid",83)],
+    ]],
     ["What happens after the first expansion",[
       ["The start of a second controller command","For inputs compiled from two-counter programs, the Rule 30 board completes a controller command and begins the following one. The proof compares complete tapes and phases at a finite sequence of checkpoints.",chain("TrackSpoolSpindleReelFixed","Reel.fixedInput",78)],
       ["How long the comparison runs","If N leaves remainder 2ᵏ when divided by 2ᵏ⁺², the construction covers 2k + 5 sweeps. This input condition is satisfied by the represented controller words.",chain("TrackSpoolSpindleReelFixed","Reel.through",20)],
@@ -197,6 +206,25 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A counter that can grow without a fixed bound",[
+      ["A single cell reports the first underflow","Supply increments, decrements and holds. At command j, starting at zero, watch site −19 − 541j at tick 7 + 1275j. Its first high is exactly the first attempt to decrement zero.",guard("BobbinRelayRailTwinStageRaceGuardAlarm","Stable.firstUnderflow",78)],
+      ["Silence for an infinite legal run","The moving probe stays low at every prescribed tick exactly when all commands are legal. This theorem makes no claim about nearby cells or later ticks after a failure.",guard("BobbinRelayRailTwinStageRaceGuardAlarm","Stable.infinite",84)],
+      ["Comparing two lengths","Increment m times, decrement n times, then hold forever. A high appears exactly when m is less than n. All these inputs share fixed periodic surroundings.",guard("BobbinRelayRailTwinStageRaceGuardFamily","Stable.comparison",52)],
+      ["Why a finite register would fail","With only finitely many states, two different increment counts must leave the same state. Appending the larger number of decrements requires opposite answers. This gives a nonregular language of command strings.",guard("BobbinRelayRailTwinStageRaceGuardFamily","Stable.unbounded",66)],
+      ["Logic at the zero test","The first ten ticks of the gate contain all sixteen Boolean functions of the zero flag and the command bit. Different cells carry different results.",guard("BobbinRelayRailTwinStageRaceGuardTable","Table.all",93)],
+      ["Checking what the signal controls","On a legal decrement, forcing the alarm cell high resets the count and triggers a later underflow. Normal execution leaves that cell alone. The next goal is for another live value to select such a branch.",guard("BobbinRelayRailTwinStageRaceGuardTrip","Trip.physical",96)],
+    ]],
+    ["A register chooses which way to count",[
+      ["Add or subtract on the same input","One live bit chooses between incrementing and decrementing the same binary word. The final carry tests for the largest word on addition and for zero on subtraction.",guard("LampStopBorrowSignedInstruction","Signed.direction_chooses",72)],
+      ["Reading a result bit","Two sites in the same row encode each result digit. Taking their XOR removes the direction bit. The output has the same width as the input.",guard("LampStopBorrowSignedRead","Ready.read",52)],
+      ["Writing back the control","Any Boolean function of direction and carry becomes the next control bit. A word of n bits takes 32 + 4n ticks in either direction.",guard("LampStopBorrowSignedInstruction","Instruction.step",52)],
+      ["Running the signed operations repeatedly","A repeating program can use the previous control on each lap. Its words are still supplied in advance. The arithmetic result itself does not become the next operand.",guard("LampStopBorrowSignedLoop","Signed.repeated",52)],
+      ["A stationary report for a finite list","Signed operations, small equality tests and Boolean gates share a control bit. A fixed detector reports the final bit on a known schedule.",guard("LampStopBorrowSignedRun","Signed.alarm",72)],
+    ]],
+    ["A small stationary gate with repeated inputs",[
+      ["Three sites checked at all times","Sites −3 through −1 show 001 exactly two ticks into any 28-tick record whose first bit is high and second bit is low. The input list is supplied in advance. After the last record the detector stays silent.",guard("LampStopBorrowBellList","Bell.exact_time",85)],
+      ["Changing a single arriving operand","Replace either input cell as a record arrives. The current record then contains the new bit and the later inputs are preserved.",guard("LampStopBorrowBellList","Bell.selected",115)],
+    ]],
     ["One program, two ways to run it",[
       ["A finite list with a stationary answer","Mix word tests with Boolean operations and conditional decrements. One fixed 193-site detector fires exactly once on a true result, and never on a false one. The installer knows the program duration.",chain("LampStopBorrowTripleStation","Chain.stationary",32)],
       ["What can run indefinitely","On a different board, any fixed nonempty list repeats forever. Each lap takes the new control bit from the preceding lap. Its operands are the same on each pass.",chain("GridRevisitPhaseForkWakeSubtractRoundOrbit","Active.laps",68)],

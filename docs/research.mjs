@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"For compiled inputs, one Rule 30 board now carries the first expansion into the next controller command. The reader skips vacant slots and joins chunks from different ticks. To keep going, the board needs to determine the order of surviving letters and reuse them indefinitely.",
+    summary:"One board now matches 96 sweeps of the fixed eight-rule program for every encoded two-counter input. That covers two controller commands. A reader still joins occupied records across ticks. The open step is to make the cells reuse the surviving letters for arbitrarily many commands.",
     needs:[
       ["Feed the output back", "Route the expanded letters in order and repeat the cycle without an external reader or a preset stopping point."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
@@ -200,7 +200,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"A finite arithmetic program now drives a stationary detector. Another installation repeats the instructions forever and carries one live bit between laps. A universal construction still needs to reuse growing data and signal a halt without a preset end date.",
+    summary:"One counter can grow without bound and report its first underflow at a moving cell. The commands are fixed in advance. For universality we need live decisions that steer future operations, reusable storage for two counts and a halt signal on the same board.",
     needs:[
       ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
