@@ -3700,3 +3700,17 @@ import Rule30.TrackSpoolCrossTable
 import Rule30.TrackSpoolCrossOrbit
 import Rule30.TrackSpoolLineChange
 import Rule30.TrackSpoolLineAlarm
+
+import Rule30.TrackSpoolCrossRead
+import Rule30.TrackSpoolCrossSlots
+import Rule30.TrackSpoolCrossTape
+import Rule30.LampStopSpool
+import Rule30.LampStopSpoolRibbon
+import Rule30.LampStopSpoolAlarm
+import Rule30.BobbinLogicReturnCountdown
+import Rule30.BobbinLogicReturnInverse
+import Rule30.BobbinLogicReturnEscape
+import Rule30.TrackSpoolLineEnd
+import Rule30.TrackSpoolLineMarker
+import Rule30.TrackSpoolLineCode
+import Rule30.TrackSpoolLineLate
