@@ -40,8 +40,8 @@ one-cell comparisons on the positive input.
 
 At tick 10 site 51 changes to zero. It is still zero at tick 11 when
 the first pass hands it on. At tick 22 the same physical site changes
-back to one. Restoring the old one at tick 11 suppresses that later
-one, all subsequent selected writes and the turn. Restoring the old
+back to one. Restoring the old one at tick 11 reverses that later
+one and all subsequent selected writes, suppressing the turn. Restoring the old
 zero at tick 22 alone also suppresses the turn.
 
 ## The physical gate
@@ -64,6 +64,40 @@ Any later intact pair 00 or 11 differs from 01 at exactly its own
 selected cell. This is the [persistent effect](../../../Rule30/LampStopPath.lean)
 on the remaining passes, including the last pass before the turn.
 
+## One site with two opportunities to veto a return
+
+On a pass with no turn, A chooses **when site j+33 matters**. If A
+is zero, use that site at tick nine. If A is one, use it at tick ten.
+Call its value V. The [physical result](../../../Rule30/LampStopInput.lean)
+at tick eleven is as follows, even when V alone is changed.
+
+| A | Date within pass | V = 0 | V = 1 |
+| --- | ---: | --- | --- |
+| 0 | 9 | 11 | 01 |
+| 1 | 10 | 00 | 01 |
+
+A selected high locks the head in eastward travel. A low keeps the
+possibility of a return open. The two dates are alternatives in the
+physical gate. Only the fixed site-zero detector is needed to observe
+an actual return.
+
+Every selected low follows a [high at the same site](../../../Rule30/LampStopOperand.lean)
+one, three or five ticks earlier. Restoring that one high for a single
+tick on a separate copy has a [lasting effect](../../../Rule30/LampStopInputPath.lean).
+Both opportunities are high on **every later pass**, even past the
+original decision date. The output pair changes on the current pass
+and on all subsequent passes up to the turn. The stationary detector
+stays silent forever.
+
+In the [two ordinary runs](../../../Rule30/LampStopInputExample.lean),
+site 246 controls whether the row generates a veto. With a zero at
+site 246 there are 43 selected lows. Replay finds 27 early choices and
+16 late choices. In 17 cases the other opportunity holds a high.
+Each of the 43 single-cell input restorations by itself prevents a
+report, in addition to the 43 output restorations above. With a one
+at site 246, there are 43 lows followed by a real veto, observed at
+site 95 on tick 482. Every later opportunity on this orbit is high.
+
 The theorem has no chosen time limit. It does not establish that
 arbitrarily long returning paths exist. The 43 rewrites are one finite
 witness. Repeated writes and a physical stop detector leave the
@@ -75,5 +109,5 @@ programmability of this growing word open.
 make orbit_fast
 python3 -m research.general.lamp_stop.lamp_stop --path
 python3 -m unittest tests.python.general.test_lamp_stop
-lake build Rule30.LampStopExample
+lake build Rule30.LampStopInputExample
 ```

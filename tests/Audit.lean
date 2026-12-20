@@ -126307,3 +126307,26 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Pulse.plain
 #print axioms Rule30.TrackSpool.Pulse.received
 }
+audit_batch {
+#print axioms Rule30.LampStop.ninth
+#print axioms Rule30.LampStop.Operand.slots
+#print axioms Rule30.LampStop.Operand.recent
+#print axioms Rule30.LampStop.Operand.evaluate
+#print axioms Rule30.LampStop.Operand.ordinary
+#print axioms Rule30.LampStop.Operand.control
+#print axioms Rule30.LampStop.Operand.closes
+#print axioms Rule30.LampStop.Operand.natural
+#print axioms Rule30.LampStop.Operand.low
+#print axioms Rule30.LampStop.Operand.raised
+#print axioms Rule30.LampStop.Operand.time
+#print axioms Rule30.LampStop.Operand.atTick
+#print axioms Rule30.LampStop.Operand.use
+#print axioms Rule30.LampStop.Operand.after
+#print axioms Rule30.LampStop.Operand.intact
+#print axioms Rule30.LampStop.Operand.reaches
+#print axioms Rule30.LampStop.Operand.later
+#print axioms Rule30.LampStop.Operand.influence
+#print axioms Rule30.LampStop.Operand.turnOff
+#print axioms Rule30.LampStop.Example.ordinaryVeto
+#print axioms Rule30.LampStop.Example.controls
+}

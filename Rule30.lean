@@ -3464,3 +3464,8 @@ import Rule30.BobbinRelayField
 import Rule30.BobbinRelayTrigger
 import Rule30.TrackSpoolChoice
 import Rule30.TrackSpoolPulse
+
+import Rule30.LampStopOperand
+import Rule30.LampStopInput
+import Rule30.LampStopInputPath
+import Rule30.LampStopInputExample

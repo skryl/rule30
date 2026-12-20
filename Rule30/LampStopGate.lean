@@ -13,7 +13,7 @@ set_option Elab.async false
 variable {x : Row} {j : Int} {w : Nat}
 
 /-- The four fixed and variable cells immediately west of the operands. -/
-private theorem ninth (h : Ready x j w) :
+theorem ninth (h : Ready x j w) :
     run x 9 (j+28)=false ∧ run x 9 (j+30)=true ∧ run x 9 (j+31)=true := by
   have a : Has x (j+19) 11 0x553 := by
     intro i hi

@@ -26,6 +26,18 @@ class LampStop(unittest.TestCase):
         self.assertEqual(len(hit.writes), 43)
         self.assertEqual(hit.writes[:2], (stop.Write(11, 51, 0, 10), stop.Write(22, 51, 1, 22)))
 
+    def test_control_timing(self):
+        hit = stop.replay(stop.BASE, compare=False)
+        quiet = stop.replay(stop.BASE | (1 << stop.PIN), compare=False)
+        self.assertEqual({r.veto for r in hit.contacts}, {0})
+        self.assertEqual([r.site for r in hit.contacts], list(range(52, 95)))
+        self.assertEqual(sum(r.arm for r in hit.contacts), 16)
+        self.assertEqual(sum(r.early != r.late for r in hit.contacts), 17)
+        self.assertEqual({r.high_before for r in hit.contacts}, {1, 3, 5})
+        self.assertEqual([r.veto for r in quiet.contacts], [0]*43 + [1])
+        last = quiet.contacts[-1]
+        self.assertEqual((last.site, last.tick, last.veto), (95, 482, 1))
+
     def test_python(self):
         known = stop.replay(stop.BASE, backend="python")
         self.assertEqual(known.writes, stop.replay(stop.BASE, compare=False).writes)

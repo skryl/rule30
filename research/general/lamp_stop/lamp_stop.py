@@ -29,6 +29,20 @@ class Write:
 
 
 @dataclass(frozen=True)
+class Contact:
+    tick: int
+    site: int
+    arm: int
+    early: int
+    late: int
+    high_before: int
+
+    @property
+    def veto(self):
+        return self.late if self.arm else self.early
+
+
+@dataclass(frozen=True)
 class Result:
     backend: str
     passes: int
@@ -36,6 +50,7 @@ class Result:
     word: str
     alarm: int | None
     writes: tuple[Write, ...]
+    contacts: tuple[Contact, ...]
 
 
 def replay(x, limit=100, *, backend="auto", compare=True):
@@ -56,7 +71,7 @@ def replay(x, limit=100, *, backend="auto", compare=True):
         windows.append((11*i, 49+i, max(7, w.bit_length()+1)))
         windows.append((11*(i+1), 46+i, 1))
         if i:
-            windows.extend((11*i-r, 49+i, 4) for r in (1, 2))
+            windows.extend((11*i-r, 49+i, 4) for r in range(1, 8))
     windows.sort()
     name, samples = orbits.sample(initial, windows, backend)
     raw = dict(zip(windows, samples))
@@ -67,7 +82,7 @@ def replay(x, limit=100, *, backend="auto", compare=True):
     assert column[:decision] == expected[:decision]
     if not turn:
         assert column == expected
-    path = []
+    path, contacts = [], []
     for i, w in enumerate(states):
         t, site = 11*i, 49+i
         width = max(7, w.bit_length()+1)
@@ -80,6 +95,12 @@ def replay(x, limit=100, *, backend="auto", compare=True):
         right = left | (a ^ (b | c))
         assert w % 4 == left+2*right
         assert raw[t-1, site, 4][:2] == f"0{left}"
+        early, late = b, int(raw[t-1, site, 4][2])
+        slot = t-2+a
+        high_before = next(d for d in (1, 3, 5) if raw[slot-d, site, 4][2] == "1")
+        con = Contact(slot, site+2, a, early, late, high_before)
+        contacts.append(con)
+        assert con.veto == (w % 4 == 2)
         if w % 4 == 2:
             assert i == n and not turn
             continue
@@ -88,18 +109,23 @@ def replay(x, limit=100, *, backend="auto", compare=True):
         assert int(raw[t-1-offset, site, 4][offset]) == 1-left
         path.append(Write(t, site+offset, left, t-offset))
     if compare and turn:
-        for wi, sender in enumerate(path):
+        for wi, sender in [*enumerate(path), *enumerate(contacts)]:
             # orbit_fast takes its samples before applying a requested edit.
             probes = [(t, 0, 1) for t in range(end+1)]
-            probes.extend((r.tick, r.site, 1) for r in path[wi+1:])
+            targets = (path[wi:] if isinstance(sender, Contact) else path[wi+1:])
+            probes.extend((r.tick, r.site, 1) for r in targets)
+            late = [(11*r+s, 52+r, 1) for r in range(wi+1, (end-10)//11+1)
+                    for s in (9, 10)]
+            probes.extend(late)
             probes.append((decision, 46+n, 1))
             probes.sort()
             changed = dict(zip(probes, orbits.sample(initial, probes, backend,
                                flip=(sender.tick, sender.site))[1]))
             assert "".join(changed[t, 0, 1] for t in range(end+1)) == expected
             assert changed[decision, 46+n, 1] == "0"
-            assert all(int(changed[s.tick, s.site, 1]) != s.bit for s in path[wi+1:])
-    return Result(name, n, decision, bits(x, 7), event, tuple(path))
+            assert all(changed[key] == "1" for key in late)
+            assert all(int(changed[s.tick, s.site, 1]) != s.bit for s in targets)
+    return Result(name, n, decision, bits(x, 7), event, tuple(path), tuple(contacts))
 
 
 if __name__ == "__main__":
@@ -112,4 +138,5 @@ if __name__ == "__main__":
         print(r.backend, "site 246", value, "after", r.passes, "rewrites",
               "turn" if r.alarm else "locked", "first report", r.alarm)
         if args.path:
-            print(*r.writes, sep="\n")
+            for i, pick in enumerate(r.contacts):
+                print(pick, r.writes[i] if i < len(r.writes) else "locked")
