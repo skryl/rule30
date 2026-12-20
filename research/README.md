@@ -98,7 +98,7 @@ to verify them without writing. The [Makefile](../Makefile) target
 | [Reading a cyclic tag queue at successive returns](compass_queue/README.md) | 78 | 73 |
 | [Compiling two counters into eight cyclic tag rules](double_relay_bobbin_track/README.md) | 155 | 150 |
 | [Reading the eight-rule system from moving cells and fixed columns](track_pair_read/README.md) | 7 | 11 |
-| [Halting signals and recurring patterns on eight-rule runs](track/README.md) | 66 | 119 |
+| [Halting signals and recurring patterns on eight-rule runs](track/README.md) | 66 | 120 |
 
 ### Cyclic tag systems
 
