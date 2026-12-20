@@ -238,3 +238,49 @@ also needs a compatible initialization and detector theorem.
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_quotient 16
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_resonance_quotient.py
 ```
+
+## A common instruction clock
+
+[Clock](../../../Rule30/BobbinLogicTailResonanceQuotientClock.lean)
+pads the retained highs with phase 1, fixing the instruction period at
+87 sweeps for both arms, all six multipliers and erase. Sweep widths
+still vary with the data. In [Program](../../../Rule30/BobbinLogicTailResonanceQuotientProgram.lean)
+the same program can run on any supported input to the chosen unfolding
+depth. A trace of k instructions yields the state after 1+87k sweeps,
+including the one sweep needed for equivalent register encodings to
+converge.
+
+The [two-step example](../../../Rule30/BobbinLogicTailResonanceQuotientAnd.lean)
+starts with N = 25n+5b+a, where a,b are bits. The first branch chooses
+the multiplier 5 when a is zero and 6 otherwise. After division by
+five, multiplying by 5 forces the next low digit to zero and
+multiplying by 6 preserves b. The second site reads the rewritten
+digit. The binary queue exhausts exactly when both bits are one.
+All four cases use the same program and 175 sweeps with no cursor
+observation.
+
+| N | Rewritten count | Final high positions | Binary commands |
+|---:|---:|---|---:|
+| 25 | 25 | 0 | 709,478,676,991,250 |
+| 26 | 30 | 0 | 1,317,166,882,998,300 |
+| 30 | 30 | 0 | 709,478,677,002,120 |
+| 31 | 36 | Empty | 1,317,172,439,594,895 |
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_quotient 31 --and-gate
+```
+
+This example costs 133,754,488,403,620 bits before adding the register.
+A concatenation DAG lets the replay share repeated substrings.
+
+[Renew](../../../Rule30/BobbinLogicTailResonanceQuotientRenew.lean)
+also gives a finite test for a reusable program. In place of the
+finite-tree encoder, choose a controller word for each label. The two
+arms must traverse the prescribed phase sequences, returning the
+destination controller and offset after one sweep of normalization.
+The required histories for a test depend only on the arm and the
+coefficient. The test quantifies over no unbounded register.
+[Infinite](../../../Rule30/BobbinLogicTailResonanceQuotientInfinite.lean)
+proves that if these tests hold, an infinite legal trajectory never
+exhausts the source. We have no nontrivial closed controller family
+passing the tests so far.

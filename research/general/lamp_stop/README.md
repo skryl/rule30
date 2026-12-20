@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A computed high steers a stationary alarm](METER_RETURN.md) while the
+same bit feeds two further dispatches. The installation selects one
+visit and uses its earlier drive.
+
 [Running parity can switch a stationary alarm](METER_LIVE.md).
 Each successful test of a generated bit delays all later tests.
 A fixed word reports zero excess, with all-time rejection otherwise.

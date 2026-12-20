@@ -1,7 +1,7 @@
 import unittest
 
 from research.bobbin.logic_return.bobbin_logic_return_tail_resonance_quotient import (
-    DURATION, DROP, HISTORY, UNIT, Quotient, State, digits, read, replay,
+    DURATION, DROP, HISTORY, UNIT, Quotient, State, conjunction, digits, read, replay,
 )
 from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import send
 from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import drive
@@ -41,6 +41,14 @@ class QuotientTest(unittest.TestCase):
             self.assertEqual(elapsed, (2449746715, 4531772960)[b])
             target = send(2, digits('220'+UNIT*(2*3+3)))
             self.assertEqual(read(raw, node, elapsed), terminal if b else target)
+
+    def test_synchronized_program(self):
+        for n, commands in ((25, 709478676991250), (26, 1317166882998300),
+                            (30, 709478677002120), (31, 1317172439594895)):
+            bits, t, out = conjunction(n)
+            self.assertEqual(bits, 133754488403620+30*n)
+            self.assertEqual(t, commands)
+            self.assertEqual(out, State(0, () if n == 31 else (0,)))
 
     def test_unsupported(self):
         with self.assertRaises(ValueError):

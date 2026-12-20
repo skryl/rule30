@@ -76,6 +76,15 @@ class Quotient(Compiler):
     def entry(self, p, t, n):
         return self.literal(p, self.pool.pair(t, self.population(n)))
 
+    def make(self, b, m, d, t):
+        """Clock.make with a common 87-sweep instruction window."""
+        if m not in range(7):
+            raise ValueError('multiplier must be 0..6, with zero for erase')
+        path = HISTORY[m-1] if m else DROP
+        route = '1'*(87-DURATION[b]-len(path))+path
+        return self.convert(str(TERMINAL[b])+route[:-1], route,
+                            self.pool.pair(t, self.population(d)))
+
     def follow(self, b, route, cursor, node):
         return self.convert(str(TERMINAL[b])+route, route+str(cursor), node)
 
@@ -105,13 +114,30 @@ def replay(arms, n):
     return Report(bits, b, DURATION[b], elapsed, read(raw, root, elapsed))
 
 
+def conjunction(n):
+    """Read N=25k+5b+a with bits a,b. Empty iff both low digits are one."""
+    c = Quotient()
+    last = c.site(0, (c.make(0, 0, 0, c.text('0')), c.make(1, 0, 0, 0)))
+    first = c.site(0, (c.make(0, 5, 0, last), c.make(1, 6, 0, last)))
+    raw, root = c.entry(0, first, n)
+    bits = raw.length[root]
+    elapsed = 0
+    for _ in range(175):
+        size = raw.length[root]
+        raw, root = raw.sweep(root, elapsed % 5)
+        elapsed += size
+    return bits, elapsed, read(raw, root, elapsed)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('n', type=int)
+    parser.add_argument('--and-gate', action='store_true',
+                        help='run the 175-sweep program for n=25k+5b+a, with bits a,b')
     parser.add_argument('--off', default='021')
     parser.add_argument('--on', default='340')
     args = parser.parse_args()
-    print(replay((args.off, args.on), args.n))
+    print(conjunction(args.n) if args.and_gate else replay((args.off, args.on), args.n))
 
 
 if __name__ == '__main__':
