@@ -26,7 +26,7 @@ def board (m k : Nat) (f g : Op) (b c : Bool) :=
 def arrival (m k : Nat) := finish m+180*k+4
 def pin (m k : Nat) := shift k+origin m
 
-theorem generated (h : 114≤m) (f : Op) (b c : Bool) :
+theorem generated (h : 19≤m) (f : Op) (b c : Bool) :
     Generated (source m f b c) m b (Act.Full.out f b c) := by
   refine ⟨h,?_,?_⟩
   · intro j l
@@ -35,13 +35,13 @@ theorem generated (h : 114≤m) (f : Op) (b c : Bool) :
   rw [show (60:Int)*↑(m+39:Nat)-2280=start m by unfold start;omega] at z
   exact z
 
-theorem ready (h : 114≤m) (f g : Op) (b c : Bool) (l : 5*finish m+16≤60*k) :
+theorem ready (h : 19≤m) (f g : Op) (b c : Bool) (l : 5*finish m+16≤60*k) :
     Ready (board m k f g b c) (finish m) k (first g b) (second g b (eval f b c)) := by
   have w := (generated h f b c).port g l
   rw [Act.Full.low] at w
   exact w
 
-theorem program (h : 114≤m) (f g : Op) (b c : Bool) (l : 5*finish m+16≤60*k) :
+theorem program (h : 19≤m) (f g : Op) (b c : Bool) (l : 5*finish m+16≤60*k) :
     Beat.Meter.First (board m k f g b c) (arrival m k) ∧
     run (board m k f g b c) (arrival m k+2) 64=eval g b (eval f b c) := by
   obtain ⟨q,e⟩ := (ready h f g b c l).read
@@ -72,7 +72,7 @@ theorem literals (m k : Nat) (f g : Op) (b c : Bool) :
   · rfl
   rw [Act.Full.load,Act.Full.load,if_neg (by omega),if_neg (by omega)]
 
-theorem exterior (h : 114≤m) (f g : Op) (b c : Bool) (l : 5*finish m+16≤60*k)
+theorem exterior (h : 19≤m) (f g : Op) (b c : Bool) (l : 5*finish m+16≤60*k)
     (p : j≤0 ∨ pin m k+1100≤j) : board m k f g b c j=stock 0 j := by
   rcases p with p|p
   · exact (ready h f g b c l).common p
@@ -81,7 +81,7 @@ theorem exterior (h : 114≤m) (f g : Op) (b c : Bool) (l : 5*finish m+16≤60*k
     if_neg (by omega),stock,stock]
   congr 1;unfold shift;omega
 
-theorem majority (h : 114≤m) (b c d : Bool) :
+theorem majority (h : 19≤m) (b c d : Bool) :
     Generated (Act.Majority.load (m+39) b c d) m b (Act.Majority.out b c d) := by
   refine ⟨h,?_,?_⟩
   · intro j l
@@ -90,7 +90,7 @@ theorem majority (h : 114≤m) (b c d : Bool) :
   rw [show (60:Int)*↑(m+39:Nat)-2280=start m by unfold start;omega] at z
   exact z
 
-theorem afterMajority (h : 114≤m) (g : Op) (b c d : Bool) (l : 5*finish m+16≤60*k) :
+theorem afterMajority (h : 19≤m) (g : Op) (b c d : Bool) (l : 5*finish m+16≤60*k) :
     let x := place k (install m (plate g) (Act.Majority.load (m+39) b c d))
     Beat.Meter.First x (arrival m k) ∧
     run x (arrival m k+2) 64=eval g b ((b && c) || (b && d) || (c && d)) := by

@@ -3,8 +3,9 @@
 Four fixed words of the five-appendant cyclic-tag source write new
 register cells, recover their original forms, then use those cells on
 the next pass. After any chosen number of passes a single readout
-combines both updated register values. The answer is the third binary
-cell from the end of the running source queue.
+combines both updated register values. A full 25-entry table can write
+a bit to the running queue. On a two-address promise the updated values
+can instead select and launch either of two arbitrary binary programs.
 
 **The writers recur. Their outside clock still has a programmed
 duration.** A native search below rules out returning that clock
@@ -84,6 +85,47 @@ whether their last digits add with carry in base five. After 26 sweeps
 and 2,284,930 commands the final appendant is 00100. Its third bit
 records the carry from 3 + 3.
 
+## Executing a selected program
+
+The [two-way branch](../../../Rule30/BobbinLogicReturnWingsChoice.lean)
+accepts two addresses, with unrestricted high digits. The program
+contains both continuations, compiled before either count is known.
+
+| x mod 5 | y mod 5 | First five read phases | Program selected |
+|---:|---:|---|---|
+| 3 | 0 | 11134 | false |
+| 1 | 3 | 40101 | true |
+
+The two histories select [different packets](../../../Rule30/BobbinLogicReturnWingsSelect.lean).
+Each packet contributes one high at any requested residue on its own
+branch and nothing on the other. A selected continuation first
+[clears the old registers and controllers](../../../Rule30/BobbinLogicReturnWingsClear.lean).
+Blocks of five counter units disappear without changing any later
+phase. The entire handoff takes 33 sweeps from the read entrance,
+regardless of counter sizes or target lengths.
+
+After 6k + 38 sweeps the binary queue and command phase exactly match
+the selected program after its first sweep. Lean proves that they agree
+at every command thereafter, and that source exhaustion occurs exactly
+when that program exhausts. This is an internal branch on the same
+source orbit. No branch decision is supplied from outside.
+
+For the default targets, the false branch empties and the true branch
+repeats `10000` forever. These examples replay every appendant, sharing
+equal binary substrings to keep the computation small.
+
+| k | m | n | x | y | Commands through handoff | Remaining queue |
+|---:|---:|---:|---:|---:|---:|---|
+| 0 | 0 | 0 | 3 | 0 | 77,303,025 | empty |
+| 1 | 0 | 0 | 6 | 3 | 163,629,635 | 10000 |
+| 1 | 2 | 2 | 8 | 5 | 163,940,560 | empty |
+
+One period of writing changes the outcome from zero initial counts.
+The last two examples use the identical clock and program. At every
+fixed k there are initial counts for either address. The other 23
+addresses have no dispatch guarantee. This read consumes both
+registers, and an indefinitely replenished clock remains open.
+
 ## Can the outside clock also return unchanged?
 
 [The C++ search](wings_clock.cpp) exhausts every finite word W with
@@ -126,9 +168,11 @@ Among all nonconstant histories of length six, 30 reach their rotation
 by exact edges and none does so with a productive edge.
 
 ```sh
-lake build Rule30.BobbinLogicReturnWingsProgram
+lake build Rule30.BobbinLogicReturnWingsChoice
 python -m research.bobbin.logic_return.bobbin_logic_return_wings 3 1 4
+python -m research.bobbin.logic_return.bobbin_logic_return_wings_choice 1 0 0
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_wings
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_wings_choice
 g++ -O3 -std=c++17 research/bobbin/logic_return/wings_clock.cpp -o /tmp/wings
 /tmp/wings
 ```

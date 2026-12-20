@@ -25,7 +25,7 @@ def install (m v : Nat) (x : Row) := load (m+38) v x
 def finish (m : Nat) := 6840+duration m
 
 structure Generated (x : Row) (m : Nat) (b : Bool) (i : Index) : Prop where
-  space : 114≤m
+  space : 19≤m
   west : ∀j,j<origin m → x j=stock 0 j
   placed : Live (run x 6840) (start m) b i
 
