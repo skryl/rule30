@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Two divisions, 24 sweeps to merge and 21 to restore](Base25.md)
+
 [A controller budget independent of the passive stores](Combined.md)
 
 [Both controllers running on the same clock](Joint.md)

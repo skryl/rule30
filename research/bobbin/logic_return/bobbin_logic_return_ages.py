@@ -61,14 +61,14 @@ class Ages(Machine):
         return self.install3(self.pool.pair(self.units(value(xs)), controller))
 
 
-def population(raw, node, t):
+def population(raw, node, t, unit=UNIT, cursor=3):
     """Verify every high in the compressed result and count complete units."""
-    if (t+raw.length[node]) % 5 != 3:
+    if (t+raw.length[node]) % 5 != cursor:
         raise ValueError('wrong write cursor')
     count = [0, 0, 1]
     for a, b in raw.nodes[3:]:
         count.append(count[a]+count[b])
-    if count[node] % len(UNIT):
+    if count[node] % len(unit):
         raise ValueError('incomplete unit')
     seen = set()
     pending = [(node, t % 5, 0)]
@@ -78,12 +78,12 @@ def population(raw, node, t):
             continue
         seen.add(key)
         if u == 2:
-            if p != int(UNIT[i]):
+            if p != int(unit[i]):
                 raise ValueError('wrong high residue')
         else:
             a, b = raw.nodes[u]
-            pending.extend(((a, p, i), (b, (p+raw.length[a]) % 5, (i+count[a]) % len(UNIT))))
-    return count[node]//len(UNIT)
+            pending.extend(((a, p, i), (b, (p+raw.length[a]) % 5, (i+count[a]) % len(unit))))
+    return count[node]//len(unit)
 
 
 class Report(NamedTuple):

@@ -82,3 +82,71 @@ The [replay](borrow.py) prints the initial row and raw pairs.
 `--flip 4` complements the difference cell on tick four after sampling it.
 The long test compares all 2,816 output digits with a borrow crossing
 2,047 zeros on the native runner.
+
+## A mixed instruction stream
+
+The three-tick format supports arbitrary finite sequences of two
+[instruction types](../../../Rule30/LampStopBorrowScript.lean). All
+instructions use the same two-cell state (0,g).
+
+* `Sub(w)` writes the digits of w−g and hands the final borrow to the
+  next instruction. Its duration is three ticks per bit.
+* `Op(k,q)` takes the live state bit and a fresh literal q, then hands
+  their Boolean result to the next instruction after seven ticks. The
+  output is truth-table bit g+2q of k. The source provides k and q
+  before the computation. The state g is generated on the board.
+
+The [14-site gates](../../../Rule30/LampStopBorrowCommand.lean) were
+selected so replacing q does not disturb any later instruction. At
+the start of a gate, with the state at j,j+1, the literal is at j−3.
+The two XOR-family gates use one extra copy at j−6. The two projections
+that ignore q have four copies spanning j−6 through j−3. The
+[seam proof](../../../Rule30/LampStopBorrowPlate.lean) checks that
+these changes disappear completely to the west of the next state.
+
+| k | Function of g and q | k | Function of g and q |
+| --- | --- | --- | --- |
+| 0 | false | 8 | g AND q |
+| 1 | g NOR q | 9 | g equals q |
+| 2 | g AND NOT q | 10 | g |
+| 3 | NOT q | 11 | g OR NOT q |
+| 4 | NOT g AND q | 12 | q |
+| 5 | NOT g | 13 | NOT g OR q |
+| 6 | g XOR q | 14 | g OR q |
+| 7 | g NAND q | 15 | true |
+
+For example, with g initially high, `Sub(A), Op(7,1), Sub(B)` decrements
+B only if A was nonzero. A zero A underflows and the NAND gate clears
+the control bit. Either changing that generated borrow, or changing the
+single NAND literal to zero, re-enables the decrement. The
+[intervention proof](../../../Rule30/LampStopBorrowScriptLive.lean)
+carries the changed control into any remaining instructions.
+
+## A remote start
+
+The [delayed version](../../../Rule30/LampStopBorrowSignal.lean)
+receives g from a [physical wake](../../../Rule30/GridRevisitPhaseForkWakeSubtractRoute.lean).
+A single request site launches it. Given total program duration T,
+the western patch is shared by both control values and all start
+indices k = a + 2^(2T) m for fixed a and arbitrary m. Contact occurs
+at tick 55,332 + 36,720 k, site −57,928 plus the contact tick.
+That is an unbounded family of admissible delays. The gap between
+successive admissible indices grows exponentially with program length.
+
+```sh
+python3 -m research.general.lamp_stop.borrow_script 000 7:1 00001 --delay 0
+python3 -m research.general.lamp_stop.borrow_script 000 7:1 00001 --delay 0 --flip-literal 1
+python3 -m unittest tests.python.general.test_lamp_stop_borrow_script
+lake build Rule30.LampStopBorrowSignal
+```
+
+The first program produces little-endian `111` and `00001`. Changing
+the literal on job 1 after arrival produces `111` and `11110`.
+The [replay](borrow_script.py) samples raw cells, including both state
+bits at every instruction boundary. The tests also execute a script
+of 200 jobs with all opcodes.
+
+These programs have one live bit across records. Each operation
+receives a fresh stored operand. They do not feed the entire newly
+written number back as the operand of an arbitrary next instruction.
+The observer still needs the position and time of the final bit.
