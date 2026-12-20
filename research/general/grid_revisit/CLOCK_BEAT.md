@@ -6,10 +6,11 @@ at **site 0**. Until the answer arrives its output repeats
 Save the value at **site +4** from the *start* of those three ticks.
 The receiver can do this with a two-tick delay.
 
-This is a completion signal. **Every legal finite program reports.**
-The separate [eight-tick zero alarm](CLOCK_VERTICAL.md) stays
-silent forever on a nonzero answer. Neither installation yet lets
-a universal program decide when to stop its own instruction stream.
+With the ordinary meter, **every legal finite program reports**.
+There is also a [threshold alarm](CLOCK_BEAT_GATE.md) using the very
+same three ticks. Its prepared western patch blocks the report
+altogether when the final number is too large. Both receivers
+require a finite program with a prearranged endpoint.
 
 ## Run it
 

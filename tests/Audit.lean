@@ -142602,3 +142602,54 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.input
 #print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.external
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.exterior
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.front
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.pass
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.Quiet.same
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.Quiet.pair
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.Quiet.ends
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.Quiet.fixed
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.Quiet.never
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.safe
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.shifted
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.classify
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.phase
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.accepted
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.refused
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.threshold
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.zero
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.rejected
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.east
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Gate.same
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.liveFrame
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.observed
+#print axioms Rule30.LampStop.Quint.Wake.Patch.reduce
+#print axioms Rule30.LampStop.Quint.Wake.Live.pair
+#print axioms Rule30.LampStop.Quint.Wake.Pair.step
+#print axioms Rule30.LampStop.Quint.Wake.Pair.visit
+#print axioms Rule30.LampStop.Quint.Wake.Pair.gate
+#print axioms Rule30.LampStop.Quint.Wake.Pair.probes
+#print axioms Rule30.LampStop.Quint.Wake.Patch.travel
+#print axioms Rule30.LampStop.Quint.Wake.Patch.flip
+#print axioms Rule30.LampStop.Quint.Wake.set_eq
+#print axioms Rule30.LampStop.Quint.Wake.Live.invert
+#print axioms Rule30.LampStop.Quint.Wake.Live.load
+}
+audit_batch {
+#print axioms Rule30.LampStop.Quint.Wake.Live.select
+#print axioms Rule30.LampStop.Quint.Wake.Live.clear
+}
+audit_batch {
+#print axioms Rule30.LampStop.Quint.Wake.Patch.cover
+#print axioms Rule30.LampStop.Quint.Wake.Known.read
+#print axioms Rule30.LampStop.Quint.Wake.Pair.now
+#print axioms Rule30.LampStop.Quint.Wake.Pair.early
+#print axioms Rule30.LampStop.Quint.Wake.placed
+#print axioms Rule30.LampStop.Quint.Wake.Pair.quiet
+#print axioms Rule30.LampStop.Quint.Wake.Pair.arrival
+#print axioms Rule30.LampStop.Quint.Wake.Pair.first
+#print axioms Rule30.LampStop.Quint.Wake.Live.arrival
+#print axioms Rule30.LampStop.Quint.Wake.phase
+#print axioms Rule30.LampStop.Quint.Wake.Live.register
+}

@@ -6137,3 +6137,13 @@ import Rule30.GridRevisitClockRailBeatSwitchRun
 import Rule30.GridRevisitClockRailParityCrossInput
 import Rule30.GridRevisitClockRailParityCrossSquare
 import Rule30.TrackSpoolSpindleWatchFourRailFifoCompactTapFixed
+
+import Rule30.GridRevisitClockRailBeatGate
+import Rule30.GridRevisitClockRailBeatThreshold
+import Rule30.TrackSpoolSpindleWatchFourRailFifoCompactTapPresent
+import Rule30.LampStopQuintWakePair
+import Rule30.LampStopQuintWakeTravel
+import Rule30.LampStopQuintWakeSelect
+
+import Rule30.LampStopQuintWakeBeat
+import Rule30.LampStopQuintWakeStation

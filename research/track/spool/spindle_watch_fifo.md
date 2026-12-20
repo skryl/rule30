@@ -128,3 +128,9 @@ requested observation window.
 - [Watch truth tables](../../../Rule30/TrackSpoolSpindleWatchFourRailFifoCompactGate.lean),
   [ordinary board](../../../Rule30/TrackSpoolSpindleWatchFourRailFifoCompactSignal.lean)
   and [early intervention](../../../Rule30/TrackSpoolSpindleWatchFourRailFifoCompactCause.lean)
+
+## Entry from the eight-rule machine
+
+A [generated high-phase Z bit](spindle_watch_fifo_tap.md) can steer
+the delayed loop directly. The two-slot tape begins with `0b` where
+b is the selected physical output of the eight-rule serialization.
