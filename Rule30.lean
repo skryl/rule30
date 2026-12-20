@@ -4178,3 +4178,27 @@ import Rule30.TrackSpoolDuoFixed
 import Rule30.TrackSpoolDuoExample
 
 import Rule30.LampStopBankEast
+
+import Rule30.BobbinLogicReturnTransferClock
+import Rule30.BobbinLogicReturnTransferBarrier
+import Rule30.BobbinLogicReturnTransferDelay
+import Rule30.GridRevisitPhaseDelay
+import Rule30.GridRevisitPhaseDelayInput
+import Rule30.HiddenFollowCountdownProgram
+import Rule30.HiddenFollowCountdownInput
+import Rule30.HiddenFollowCountdownFixed
+import Rule30.LampStopBankProbe
+import Rule30.LampStopBankBroadcast
+import Rule30.LampStopBankCases
+import Rule30.TrackSpoolDuoEast
+import Rule30.TrackSpoolDuoJoint
+import Rule30.TrackSpoolDuoJointCounter
+import Rule30.TrackSpoolDuoStrike
+
+import Rule30.TrackSpoolDuoStrikeLine
+import Rule30.TrackSpoolDuoStrikeOrbit
+import Rule30.TrackSpoolDuoStrikeBoard
+import Rule30.TrackSpoolDuoStrikeControl
+import Rule30.TrackSpoolDuoStrikeImage
+import Rule30.TrackSpoolDuoStrikeRun
+import Rule30.GridRevisitPhaseDelayClock

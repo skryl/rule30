@@ -1,5 +1,8 @@
 # One physical input command per selected Track bit
 
+For a compact controller-level test of two consecutive turns, see
+[the two-strip bank](BANK.md).
+
 Choose a binary substitution payload P, a fixed set of nonnegative addresses K,
 and a polarity. For any finite selected word w, a single ordinary Rule 30
 run gives both the complete Track substitution display and a stationary
