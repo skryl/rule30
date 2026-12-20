@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[A controller budget independent of the passive stores](Combined.md)
+
 [Both controllers running on the same clock](Joint.md)
 
 [Searching for recurrent calls with three changing words](Prism.md)
