@@ -372,3 +372,113 @@ and executes 751,672,420 binary commands through exhaustion. The carry
 itself needs externally compiled finite phase controls. An autonomous
 generator that renews those controls and a transfer of this whole source
 language to ordinary Rule 30 both remain open.
+
+## The low digit can launch either continuation
+
+A register at the start of these instructions is the high-position word
+`1^n t(b)`. Its low marker is `t(0)=2` or `t(1)=0`. The same suffix can be
+used for all n and both stored bits. Three terminating instructions use
+[Gate](../../../Rule30/BobbinLogicTailMirrorCarryGate.lean) after any
+compiled finite sequence of carry, grow, hold and load operations.
+
+| Terminal instruction | When the binary source exhausts |
+|---|---|
+| Clear | b is zero |
+| Set | b is one |
+| Zero | n and b are both zero |
+
+[Halt](../../../Rule30/BobbinLogicTailMirrorCarryHalt.lean) proves these
+criteria in both directions. [Launch](../../../Rule30/BobbinLogicTailMirrorCarryLaunch.lean)
+also accepts a row of m zero digits. If b is zero the source exhausts.
+Otherwise its m+1 live markers renew themselves every three sweeps, each
+writing a fresh high on every return. A different
+[output word](../../../Rule30/BobbinLogicTailMirrorCarryCall.lean)
+gives the [one-way call](../../../Rule30/BobbinLogicTailMirrorCarryCallBranch.lean).
+The clear branch exhausts. The set branch arrives after 28 sweeps at
+cursor four with `1^(n+2) 2 V`, for any chosen continuation V.
+
+The [two-way call](../../../Rule30/BobbinLogicTailMirrorCarrySelectJump.lean)
+is shorter. Choose two complete next states, each comprising a write
+position and a high-position word. Install their common script once.
+Here the left number denotes the cursor.
+
+```text
+0   1^n t(b) script((q0,W0),(q1,W1))
+                  |
+              9 sweeps
+                  |
+qb  1^n Wb
+```
+
+Five sweeps turn the low marker into one of two views of the same script.
+Their high positions differ by a uniform shift of one. During the next
+four sweeps [decoder packets](../../../Rule30/BobbinLogicTailMirrorCarrySelect.lean)
+emit one literal digit on their designated branch and nothing on the other.
+[Two tuning words](../../../Rule30/BobbinLogicTailMirrorCarrySelectCursor.lean)
+set the exit cursors independently. The caller can therefore install a
+new low digit and new instructions immediately after the same unary data.
+
+[Size](../../../Rule30/BobbinLogicTailMirrorCarrySelectSize.lean) bounds
+the script by `9300 + 1170 (|W0| + |W1|)` highs. Each high costs five
+input bits. These costs are independent of n. This is a bound for one
+instruction with its two literal successors. Repeated compilation can
+still give a large finite tree of successor words.
+
+### Why a second visible run needs care
+
+[Pair](../../../Rule30/BobbinLogicTailMirrorCarrySelectPair.lean) appends
+`2^m` after the script. After the call its length is unchanged, with
+each digit now `qb+2` modulo five. At cursor zero this provides two
+separately measurable run lengths at matched sweep boundaries. However
+[Cut](../../../Rule30/BobbinLogicTailMirrorCarrySelectCut.lean) proves
+that consuming the old prefix `1^n` in a partial sweep appends `2^n`
+after the terminal run. Thus future exhaustion on a word of the form
+`1^n V 2^m` at cursor zero depends only on V and n+m. This layout alone
+cannot test the two counts independently.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_select 4 1 3
+```
+
+## An array of independently testable registers
+
+[Ports](../../../Rule30/BobbinLogicTailMirrorCarryPorts.lean) puts the
+other registers *inside* the script as runs of digit zero. Each is between
+two commands that return the decoder to its working phase. The two
+possible nine-sweep histories at a register are `000002114` and
+`000013024`. Each preserves every zero individually, regardless of the
+register length. The commands on either side can produce different
+output words. The low digit controls all gaps simultaneously.
+
+```text
+0   1^n t(b)   script     0^m   script     0^k   script
+                         9 sweeps
+qb  1^n         Xb        0^m    Yb        0^k    Zb
+```
+
+[Bank](../../../Rule30/BobbinLogicTailMirrorCarryPortsBank.lean) proves
+this for any finite number of additional registers, including empty ones.
+In the two-register case the chosen outputs can independently increment
+either count, write a new low digit and install fresh commands on both sides
+of the second register.
+
+[Test](../../../Rule30/BobbinLogicTailMirrorCarryPortsTest.lean) makes the
+separate register lengths observable by actual source exhaustion. Choose
+two masks with one bit per register. The first nine sweeps install the
+commands for the selected mask. The next 38 erase every unselected high
+and turn every selected one into a single digit zero. The write cursor
+is zero again. A nonempty result stays live forever. An empty result
+exhausts after any remaining low bits have been consumed.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_ports 0 100 011 0 3 7
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_ports 1 100 011 0 3 7
+```
+
+The first run selects the empty first register and exhausts. The second
+selects the last two, retains ten highs and continues forever. The same
+controller serves both inputs. The replay compresses shared subwords of
+the 551,951,770-bit source and applies the five binary appendants.
+The mask test consumes the commands and combines the selected registers.
+Obtaining fresh instructions indefinitely from a finite seed and realizing
+the computation with an intrinsic alarm on one Rule 30 orbit remain open.

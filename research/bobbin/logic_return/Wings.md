@@ -176,3 +176,49 @@ python -m unittest tests.python.bobbin.test_bobbin_logic_return_wings_choice
 g++ -O3 -std=c++17 research/bobbin/logic_return/wings_clock.cpp -o /tmp/wings
 /tmp/wings
 ```
+
+## A branch that keeps the other count live
+
+[Live](../../../Rule30/BobbinLogicReturnWingsLive.lean) accepts every x,
+including arbitrarily large values. Only y has an address restriction.
+Changing the last clock response from 3 to 0 keeps the first register
+alive. The controller is prepared once from k and two continuations.
+
+| y mod 5 | First exit phases | After alignment | Carried count |
+|---:|---:|---:|---:|
+| 0 | 3140 | 3341 | x + 4 |
+| 3 | 1021 | 1443 | x + 2 |
+
+After 6k + 41 sweeps the selected continuation receives the carried
+count as a run of twos. Each original and newly produced counter cell
+separately returns as one two on both branches. The controller pieces
+to either side produce 1 + 3 extra cells on the first branch and 2 + 0
+on the other. [Carry](../../../Rule30/BobbinLogicReturnWingsCarry.lean)
+verifies these equations for every count. The second count has been
+consumed. [SelectLive](../../../Rule30/BobbinLogicReturnWingsSelectLive.lean)
+verifies both packet banks on both possible histories.
+
+[Affine](../../../Rule30/BobbinLogicReturnWingsAffine.lean) uses the selected
+program to multiply the live count by any product of powers of 2, 3 and
+5, add any nonnegative integer, then start a [Trio](Trio.md) program.
+The new low digit can select another multiply-add on the quotient.
+`Live.twoTests` covers all six branches and arbitrary successors.
+`Live.halt` gives exhaustion equivalence for any supported finite-depth
+computation that reaches a stop instruction within its budget.
+
+For example, starting at k = 1 with both counts zero produces x = 6,
+y = 3. This selects x + 2 = 8, then triples it to 24. Its last base-five
+digit is 4, selecting a second operation on the quotient 4. The second
+operation produces 6 × 4 + 3 = 27 and continuation `42302`.
+[The replay](bobbin_logic_return_wings_live.py) checks the full binary
+queue using shared repeated pieces. The two-test run takes 244 sweeps
+and 1,758,569,082,392,920 commands. It starts with 101,970,816,386,606
+bits. These are large preloaded programs. The new arithmetic uses
+freshly generated data, and the clock and later instruction supply
+still need a recurrent construction.
+
+```sh
+lake build Rule30.BobbinLogicReturnWingsAffine
+python -m research.bobbin.logic_return.bobbin_logic_return_wings_live 1 0 0 --again
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_wings_live
+```

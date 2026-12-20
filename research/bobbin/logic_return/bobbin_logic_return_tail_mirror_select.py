@@ -1,4 +1,4 @@
-"""Conditional continuation and two independent populations in the five-rule source."""
+"""Conditional continuation and two aligned population lengths in the five-rule source."""
 from argparse import ArgumentParser
 from typing import NamedTuple
 

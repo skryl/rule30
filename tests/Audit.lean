@@ -143705,3 +143705,121 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Bank.transfer
 #print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Boot.loop
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.move
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.cross
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.out
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.back
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.unit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.beginAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.endAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.emit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.preserve
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.deliver
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.observed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.halt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.update
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.stableTail
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.endStock
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Distance.future
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.packet
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.shiftStock
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.elapsed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.afterStep
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.branch
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Boot.west
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Boot.alarm
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.openSide
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.prior
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.later
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.localData
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.isolated
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.shown
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Boot.repeated
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Mark.intact
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Mark.sent
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Mark.input
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.selected
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.same
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.installed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.trigger
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.Test.pass
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.Test.copies
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.Test.width
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.Test.controlled
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.Test.total
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.Test.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.Test.halt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ports.Test.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.west
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.carry
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.east
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.right
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.keep
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.aligned
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.letter
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.deliver
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.chosen
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.release
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.echo
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.ready
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.binary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.available
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.generated
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.scale
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.evaluate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.compute
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.twoTests
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Live.halt
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.active
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.invert
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.pulse
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.field
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.first
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.atCut
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.transfer
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.update
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.partialUpdate
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.pin
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.output
+#print axioms Rule30.Grid.Revisit.Pulse23.Bank.arrival
+#print axioms Rule30.Grid.Revisit.Pulse23.arithmetic
+#print axioms Rule30.Grid.Revisit.Pulse23.pin
+#print axioms Rule30.Grid.Revisit.Pulse23.boot
+#print axioms Rule30.Grid.Revisit.Pulse23.ready
+#print axioms Rule30.Grid.Revisit.Pulse23.write
+#print axioms Rule30.Grid.Revisit.Pulse23.markAt
+#print axioms Rule30.Grid.Revisit.Pulse23.order
+#print axioms Rule30.Grid.Revisit.Pulse23.snapshot
+#print axioms Rule30.Grid.Revisit.Pulse23.release
+#print axioms Rule30.Grid.Revisit.Pulse23.compile_period
+#print axioms Rule30.Grid.Revisit.Pulse23.periodic
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.reached
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.pin
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.flipped
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.closes
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.exit
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.patch
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.measured
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.opposite
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.handoff
+}
+audit_batch {
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.read
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.Edit.finish
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Select.certified
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Select.transit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Select.contact
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Select.branch
+}
