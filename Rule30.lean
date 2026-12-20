@@ -6429,3 +6429,18 @@ import Rule30.GridRevisitPulse23Machine
 import Rule30.GridRevisitPulse23RestartCheck
 import Rule30.GridRevisitPulse23Restart
 import Rule30.GridRevisitPulse23RestartPort
+
+import Rule30.LampStopMeterTapGate
+import Rule30.LampStopMeterTapRead
+import Rule30.LampStopMeterTapReport
+import Rule30.LampStopMeterTapCompare
+import Rule30.BobbinLogicReturnWingsRackSuffix
+import Rule30.BobbinLogicTailMirrorCarryRibbonPrinter
+import Rule30.TrackSpoolSpindleAxleDialStream
+import Rule30.TrackSpoolSpindleAxleDialStreamRun
+import Rule30.TrackSpoolSpindleAxleDialStreamEdit
+import Rule30.TrackSpoolSpindleAxleDialStreamSource
+import Rule30.TrackSpoolSpindleAxleDialStreamToggle
+
+import Rule30.TrackSpoolSpindleAxleDialStreamProgram
+import Rule30.TrackSpoolSpindleAxleDialStreamFixed

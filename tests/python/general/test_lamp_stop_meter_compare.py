@@ -44,3 +44,17 @@ class MeterCompare(unittest.TestCase):
         self.check_case(s+"10", s+"01")
         _, hit, _ = c.listen(c.install(s, s), 20000)
         self.assertIsNone(hit)
+
+    def test_intervention(self):
+        for p, q in (("01011", "01100"), ("01101", "01010")):
+            for k in (0, 1):
+                _, (tick, site, bit), hit = c.intervene(p, q, k, backend="python")
+                self.assertEqual(tick, 78-48*k)
+                self.assertEqual(site, 20+76*(k+1)+tick-2)
+                self.assertEqual(bit, int(q[2]))
+                self.assertEqual(hit, (342+10*bit, bit))
+        for k in (-1, 1, 2):
+            with self.assertRaises(ValueError):
+                c.intervene("01", "00", k)
+        with self.assertRaises(ValueError):
+            c.intervene("01", "01", 0)

@@ -61,3 +61,28 @@ and [unsigned integer specification](../../../Rule30/LampStopMeterCompareOrder.l
 The comparison is physical and the two streams are supplied at
 initialization. Making a universal machine generate its own halting
 condition on the same orbit remains open.
+
+## Does the equal prefix really use the generated bit?
+
+Yes. After a first mismatch at position m, choose any earlier position
+k with equal digits. On this return path one cell carries the complement
+of the first operand's bit at m. Its tick is `30 + 48(m − k − 1)` and
+its site is `20 + 76(k + 1) + tick − 2`.
+
+A separate diagnostic run flips only that cell. The first report at
+site zero then gives the **opposite order**, with the same number
+of pulses. Its last tick moves ten ticks earlier or later according to
+the new bit. This holds for arbitrarily many remaining equal digits.
+
+```sh
+python3 -m research.general.lamp_stop.meter_compare 101011 101001 --change 1
+```
+
+The ordinary run gives `11010100` ending at tick 592. Changing the low
+at site 296 after tick 126 to a high gives `01001001` ending at 582.
+Locating the mismatch is part of this diagnostic only. The ordinary
+receiver still watches just site zero from startup.
+
+Lean checks the [single-cell intervention](../../../Rule30/LampStopMeterTap.lean),
+[the trace through the changed report](../../../Rule30/LampStopMeterTapReport.lean)
+and [every matched position](../../../Rule30/LampStopMeterTapCompare.lean).

@@ -14,6 +14,8 @@ All scheduled samples stay low for every execution with legal debits.
 
 The alarm moves and is sampled once per instruction. The construction
 does not prove silence between samples at a stationary detector.
+A [continuous moving detector](TWENTY_THREE_FENCE.md) now checks every
+tick and signals the same underflow with a fixed 13-cell word.
 A [mixed program](TWENTY_THREE_PROGRAM.md) now feeds zero or
 positive decisions back into later arithmetic. Those comparisons
 clear the count. Preserving unbounded memory across the decisions
