@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A stationary overflow alarm](METER_OVERFLOW.md) checks the first
+increment of a recurring three-bit register. All eight inputs share
+the same receiver and differ only at the three register cells.
+
 [A computed high steers a stationary alarm](METER_RETURN.md) while the
 same bit feeds two further dispatches. The installation selects one
 visit and uses its earlier drive.

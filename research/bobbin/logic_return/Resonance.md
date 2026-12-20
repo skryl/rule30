@@ -284,3 +284,52 @@ coefficient. The test quantifies over no unbounded register.
 proves that if these tests hold, an infinite legal trajectory never
 exhausts the source. We have no nontrivial closed controller family
 passing the tests so far.
+
+## Two returns of a small controller
+
+The [370-bit example](../../../Rule30/BobbinLogicTailResonanceQuotientTwice.lean)
+uses a different unit. Each digit is the position of the high bit in
+a five-bit slot, indexed from zero. The initial high positions are
+`3330330333` followed by eight copies of `33303333`. The first sweep
+normalizes the layout. The table records exact boundaries on one
+binary run.
+
+| Sweeps | Binary commands | Bits left | Cursor | Controller | Population |
+|---:|---:|---:|---:|---|---|
+| 1 | 370 | 114 | 4 | 30 | 13024130 |
+| 7 | 623 | 21 | 4 | 30 | 130 |
+| 13 | 698 | 10 | 3 | 30 | Empty |
+
+[Origin](../../../Rule30/BobbinLogicTailResonanceQuotientOrigin.lean)
+tracks which high positions supplied the next controller. During the
+first six-sweep step the old `30` supplies `3` and the data supply
+`0130`. During the second the old `30` disappears. The three remaining
+data positions supply the entire new `30`. From then on this example
+gains one high every three sweeps and never exhausts.
+
+Those steps agree with the formula 5n+3 → 3n for n equal to 1 and 0.
+The next test fails. Starting with 13 units, the source never visits
+the normalized six-unit state. At command 1,398 only two zero bits
+remain and at command 1,400 the queue is empty. All these claims refer
+to the five-rule source.
+
+[Shrink](../../../Rule30/BobbinLogicTailResonanceQuotientShrink.lean)
+reduces an arbitrary fixed controller and unit pair with an update
+5n+r → mn+d, where m is positive and 0 ≤ d < r, to three necessary
+tests. Absorb d units into the fixed prefix. At n=0 the missing
+suffix gives r−d repetitions of the translated unit profile. The
+n=1 result fixes m and the n=2 result must agree. The
+[native scan](tail_quotient_shrink.cpp) included all 12,207,025
+nonempty normalized starting states for n=0 with at most nine highs.
+Each input could use its own return time from 1 to 87 sweeps.
+Six matches survived the first two tests, none survived the third.
+The search is bounded, and the Lean proof covers the reduction to
+the tests. It does not certify the native enumeration.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_twice 8
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_twice 13
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_resonance_twice.py
+g++ -O3 -std=c++17 -march=native research/bobbin/logic_return/tail_quotient_shrink.cpp -o /tmp/shrink
+/tmp/shrink 9 87
+```

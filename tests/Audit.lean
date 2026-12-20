@@ -146832,3 +146832,77 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.normal
 #print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.retained
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.entered
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.closed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.outside
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.carried
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.persist
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.incompatible
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.group
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.population
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.lead
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.shield
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.obstruct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.noUpdate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.stable
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.transient
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.launch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.safe
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.remains
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.forbids
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.never
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.initialFour
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Rebase.Fixed.noVacant
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Twice.initial
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Twice.middle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Twice.endPoint
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Twice.early
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Twice.late
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Twice.firstPass
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Twice.nextPass
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Quotient.Twice.both
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.State.cycles
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.State.exact
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.State.shows
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.State.switch
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.gated
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.State.change
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.State.redirect
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.loaded
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.readBack
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.State.rebuild
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.advance
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.State.drive
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.actPeriod
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.orbit
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.State.same
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.ordered
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.reach
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.first
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.turns
+#print axioms Rule30.Grid.Revisit.Visit.PairRegister.carry
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.position
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.alarm
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.highFlip
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.diagnostic
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.intrinsic
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.overflow
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.high
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.natural
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.causal
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.west
+#print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.east
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Parity.Borrow.closed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Parity.Borrow.run
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Parity.Borrow.Runs.answer
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Parity.Borrow.east
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Parity.Borrow.complete
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Parity.Borrow.source
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Parity.Borrow.Fixed.first
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Parity.Borrow.Fixed.active
+}
