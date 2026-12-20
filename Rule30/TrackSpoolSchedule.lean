@@ -11,11 +11,11 @@ set_option Elab.async false
 
 def spare (x : Row) (j : Int) (i : Nat) := fill x j (60+i)
 def pair1 (p : Nat → Bool) (w : Bool × Bool × Bool × Bool) : Word :=
-  let (a,b,_,_) := w
+  let (b,_,_,a) := w
   trim [a,p 1,p 2,p 3,p 4,p 5,p 6,p 7] ++
     trim [p 8,b,p 10,p 11,p 12,p 13,p 14,p 15]
 def pair2 (p : Nat → Bool) (w : Bool × Bool × Bool × Bool) : Word :=
-  let (_,_,a,b) := w
+  let (_,a,b,_) := w
   trim [a,p 17,p 18,p 19,p 20,p 21,p 22,p 23] ++
     trim [p 24,b,p 26,p 27,p 28,p 29,p 30,p 31]
 

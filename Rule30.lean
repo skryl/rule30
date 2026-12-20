@@ -3526,3 +3526,13 @@ import Rule30.HiddenFollowWrite
 import Rule30.HiddenFollowChain
 import Rule30.HiddenFollowBank
 import Rule30.HiddenFollowContinue
+
+import Rule30.RingChoiceCount
+import Rule30.RingChoiceLane
+import Rule30.RingChoicePhase
+import Rule30.RingChoiceBroadcast
+import Rule30.BobbinLogicReturnWrite
+import Rule30.BobbinLogicReturnProgram
+import Rule30.BobbinRelayPageReturn
+import Rule30.TrackSpoolCascade
+import Rule30.TrackSpoolPair

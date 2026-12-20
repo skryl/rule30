@@ -126753,3 +126753,89 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.HiddenFollow.Computed.continueRead
 }
+audit_batch {
+#print axioms Rule30.RingChoice.split_mass
+#print axioms Rule30.RingChoice.Small.drop
+#print axioms Rule30.RingChoice.Small.keep
+#print axioms Rule30.RingChoice.massMono
+#print axioms Rule30.RingChoice.extra
+#print axioms Rule30.RingChoice.empty
+#print axioms Rule30.RingChoice.weighted
+#print axioms Rule30.RingChoice.many
+#print axioms Rule30.RingChoice.independent
+#print axioms Rule30.RingChoice.picked
+#print axioms Rule30.RingChoice.pick_map
+#print axioms Rule30.RingChoice.pick_append
+#print axioms Rule30.RingChoice.Free.prefix
+#print axioms Rule30.RingChoice.choose
+#print axioms Rule30.RingChoice.lane
+#print axioms Rule30.RingChoice.factor
+#print axioms Rule30.RingChoice.early
+#print axioms Rule30.RingChoice.rhythm
+#print axioms Rule30.RingChoice.period
+#print axioms Rule30.RingChoice.distinct
+#print axioms Rule30.RingChoice.assign
+#print axioms Rule30.RingChoice.shifted
+#print axioms Rule30.RingChoice.one
+#print axioms Rule30.RingChoice.existsPort
+#print axioms Rule30.RingChoice.Port.width_eq
+#print axioms Rule30.RingChoice.Port.limit
+#print axioms Rule30.RingChoice.Port.lag_bound
+#print axioms Rule30.RingChoice.Port.order
+#print axioms Rule30.RingChoice.Port.hear
+#print axioms Rule30.RingChoice.Port.broadcast
+#print axioms Rule30.RingChoice.Port.copies
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.copies
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.times
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.keep
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.empty
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.loop
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.writeLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.writeRight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.exit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.value
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.count_inj
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.wait
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.one
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.steps
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.stage
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.tested
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.criterion
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.bounded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.budgets
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.cm2
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.testDate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.split
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.rest
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.available
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.returned
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.ordinary
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.onlyOne
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.resumed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.firstRead
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.late
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.suffix
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.addressControls
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.reads
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Window.checkMore
+#print axioms Rule30.TrackSpool.Window.extraDriven
+#print axioms Rule30.TrackSpool.Window.upstream
+#print axioms Rule30.TrackSpool.Window.west
+#print axioms Rule30.TrackSpool.Window.east
+#print axioms Rule30.TrackSpool.Window.firstY
+#print axioms Rule30.TrackSpool.Window.secondY
+#print axioms Rule30.TrackSpool.Window.firstX
+#print axioms Rule30.TrackSpool.Window.secondX
+#print axioms Rule30.TrackSpool.Window.issueStock
+#print axioms Rule30.TrackSpool.Window.outputStock
+#print axioms Rule30.TrackSpool.Window.combine
+#print axioms Rule30.TrackSpool.Window.two
+#print axioms Rule30.TrackSpool.Window.twoY
+#print axioms Rule30.TrackSpool.Window.twoX
+#print axioms Rule30.TrackSpool.Window.independent
+}
