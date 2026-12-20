@@ -149438,3 +149438,47 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Five.Lever.Boolean.installed
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Five.Lever.Boolean.literal
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.deliver
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Signal.forever
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Growing.raw
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.activate
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.initial
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.setup
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.remaining
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.forever
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.inspect
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.reverseTail
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.commonPhase
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.outside
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.shiftedRun
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.excludes
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.finiteAlarm
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.streamAlarm
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.locality
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.sourceBits
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.western
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.eastern
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.constant
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.selectedFirst
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.finite
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.state
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.detects
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.endless
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.unlimited
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.fallback
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.arithmetic
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.Control.Roll.After.comparison
+#print axioms Rule30.BlankCode.Copies.start
+#print axioms Rule30.BlankCode.Copies.stop
+}
+audit_batch {
+#print axioms Rule30.BlankCode.Copies.blank
+#print axioms Rule30.BlankCode.Cut.next
+#print axioms Rule30.BlankCode.Copies.mark
+#print axioms Rule30.BlankCode.Copies.anchor
+#print axioms Rule30.BlankCode.Copies.zeros
+#print axioms Rule30.BlankCode.Copies.pull
+#print axioms Rule30.BlankCode.Copies.spread
+#print axioms Rule30.BlankCode.Copies.greedy
+}

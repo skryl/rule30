@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[One fixed alarm](METER_AFTER.md) can follow a moving arithmetic test
+with an arbitrarily long stationary register program. It catches every
+high READ on the continuation and excludes accidental hits throughout.
+
 [A stationary detector](METER_STATION.md) receives OR or NAND after
 arbitrarily many arithmetic returns. The same ten cells suffice for
 both gates, and every negative input stays silent forever.

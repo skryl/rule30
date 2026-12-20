@@ -28,16 +28,18 @@ def Armed (x : Row) (w : Nat) (a b : Bool) (m : Nat) (s : Tape) :=
 
 variable {x : Row} {w m h j k : Nat} {a b : Bool} {s : Tape}
 
-theorem Armed.result (p : Armed x w a b m s) :
+def Sent (x : Row) (r : Nat) (z : Bool) (s : Tape) :=
+  Shows x r (Field.register z) ∧ drop (western x) r=s
+
+theorem deliver (e : 2≤w) (h : Shows x w (trigger a)) (g : drop (western x) w=plate b s) :
     western (frame x 40) (w+30)=(a && b) ∧
-    Carries (frame x 140) (w+223) (!(a && b)) m s ∧
-    ∀z,Carries (frame (force (frame x 40) (w+30) z) 100) (w+223) (!z) m s := by
+    Sent (frame x 140) (w+223) (!(a && b)) s ∧
+    ∀z,Sent (frame (force (frame x 40) (w+30) z) 100) (w+223) (!z) s := by
   let n := 400
   have q := view x n
-  have f := (q.history p.1 (u:=trigger a)
-    (by cases a <;> decide : 0+2*(trigger a).length≤400)).mpr p.2.1
-  obtain ⟨s',e,g⟩ := extend p.2.2
-  have d := (q.tail (w:=w) (by omega)).trans e
+  have f := (q.history e (u:=trigger a)
+    (by cases a <;> decide : 0+2*(trigger a).length≤400)).mpr h
+  have d := (q.tail (w:=w) (by omega)).trans g
   have hn : 2≤n+w := by omega
   obtain ⟨u,l⟩ := marker hn f d
   rw [Nat.add_assoc] at u l
@@ -49,13 +51,21 @@ theorem Armed.result (p : Armed x w a b m s) :
     rw [←(q.advance 40).tail (by unfold n;omega)]
     exact y
   · exact ((q.advance 140).history (by omega) (by have := len (!(a && b));unfold n;omega)).mp u.future
-  · rw [←(q.advance 140).tail (by unfold n;omega),l];exact g
+  · rw [←(q.advance 140).tail (by unfold n;omega),l]
   intro z
   have k := ((q.advance 40).edit (w+30) z).advance 100
   obtain ⟨v,r⟩ := forceMarker hn f d z
   rw [Nat.add_assoc n w 30,Nat.add_assoc n w 223] at v r
   refine ⟨(k.history (by omega) (by have := len (!z);unfold n;omega)).mp v.future,?_⟩
-  rw [←k.tail (by unfold n;omega),r];exact g
+  rw [←k.tail (by unfold n;omega),r]
+
+theorem Armed.result (p : Armed x w a b m s) :
+    western (frame x 40) (w+30)=(a && b) ∧
+    Carries (frame x 140) (w+223) (!(a && b)) m s ∧
+    ∀z,Carries (frame (force (frame x 40) (w+30) z) 100) (w+223) (!z) m s := by
+  obtain ⟨u,e,g⟩ := extend p.2.2
+  obtain ⟨v,q,c⟩ := deliver p.1 p.2.1 e
+  exact ⟨v,⟨q.1,by rw [q.2];exact g⟩,fun z => ⟨(c z).1,by rw [(c z).2];exact g⟩⟩
 
 def input (h j k : Nat) (b : Bool) (m : Nat) (s : Tape) :=
   place h j k (223+m) (plate b s)
