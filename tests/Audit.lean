@@ -140705,7 +140705,7 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.cold
 #print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.next
 #print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.visit
-#print axioms Rule30.TrackSpool.Spindle.Watch.initial
+#print axioms Rule30.TrackSpool.Spindle.Watch.initialized
 #print axioms Rule30.TrackSpool.Spindle.Watch.forever
 #print axioms Rule30.TrackSpool.Spindle.Watch.background
 #print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.switch

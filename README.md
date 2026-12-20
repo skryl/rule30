@@ -28,6 +28,14 @@ opposite answers. To repeat the operation, an external process still
 reads the display, selects letters and loads a new board. **The missing
 step is to make those transfers happen on one unedited Rule 30 orbit.**
 
+The five-rule Bobbin program also has a proven lower bound. **Neither
+the binary inputs that empty its queue nor those that run forever form
+a context-free language.** [Lean excludes every finite context-free
+grammar](Rule30/BobbinLogicReturnPumpCFG.lean#L156). A single stack
+cannot recognize either outcome on all inputs. The proof concerns the
+abstract queue. Its computational limits and a general physical stop
+signal on one Rule 30 board remain open.
+
 ### What can already run on one board?
 
 * For every encoded two-counter input, a [single Rule 30 board](Rule30/TrackSpoolSpindleReelRankFixed.lean)
@@ -38,7 +46,19 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
   can supply the first command. A reader still assembles the occupied
   records across ticks. A [one-letter circuit](research/track/spool/spindle_thread.md)
   can already return a generated letter through a gate program forever.
-  The full interpreter needs that return for a changing queue of letters.
+  A [running register](research/track/spool/spindle_watch.md) combines
+  a waiting bit with an incoming letter and feeds the result to a real
+  command. The full interpreter needs that return for a changing queue
+  of letters.
+* A [four-bit counter](research/general/grid_revisit/ROTOR_GATE.md)
+  generates a zero signal that toggles its high bit. A [stationary
+  detector](Rule30/GridRevisitPhaseForkWakeSubtractHoldEpochRotorGateStation.lean)
+  can report an underflow on a lap chosen at setup. To detect a halt
+  we would need the program to choose when to send the signal.
+* A [five-state register](research/general/lamp_stop/QUINT.md) evaluates
+  a finite Boolean formula. [One physical cell](Rule30/LampStopQuintFormulaBranch.lean#L51)
+  passes its value to a second formula on the same run. Both instruction
+  sequences are supplied up front.
 * [Two physical tests](research/bobbin/relay/TWIN_TWICE.md) can
   distinguish a rear count of zero, one or at least two. The answer
   controls how much of the front count reaches the output. Both tests

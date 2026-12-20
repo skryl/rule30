@@ -104,7 +104,7 @@ theorem Loaded.visit (h : Loaded x j cs) (e : cs≠[]) (g : X x j b) (n : Nat) :
       unfold position;rw [Nat.mul_succ];omega,valueAt]
     exact ⟨played ih.1 (ih.2.tape e),ih.2.next e ih.1⟩
 
-theorem initial (b : Bool) (cs : List Stage) : X (board b cs) 0 b ∧ Loaded (board b cs) 0 cs := by
+theorem initialized (b : Bool) (cs : List Stage) : X (board b cs) 0 b ∧ Loaded (board b cs) 0 cs := by
   constructor
   · intro i l
     rw [board,if_neg (by omega),if_pos (by omega),show ((0:Int)+↑i).toNat=i by omega]
@@ -113,7 +113,7 @@ theorem initial (b : Bool) (cs : List Stage) : X (board b cs) 0 b ∧ Loaded (bo
 
 theorem forever (b : Bool) (e : cs≠[]) (n : Nat) :
     Walk (frame (board b cs) (ticks cs*n)) (position 0 cs n) (valueAt b cs n) cs := by
-  obtain ⟨g,h⟩ := initial b cs
+  obtain ⟨g,h⟩ := initialized b cs
   obtain ⟨z,l⟩ := h.visit e g n
   exact walk z (l.tape e)
 

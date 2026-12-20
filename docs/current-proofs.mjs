@@ -36,8 +36,25 @@ const sentry=(file,name,line)=>[file,name,"0394680fe931aa049ddc5f914d5d847d31552
 
 const probe=(file,name,line)=>[file,name,"41e0e92a205206a02bbad72e2150d40c6027e3d6",line];
 
+const pulseProof=(file,name,line)=>[file,name,"3d073b5b64d7940ea25a8efc1032f638100337a7",line];
+
 export const currentProofs={
   tags:[
+    ["How hard is the five-rule stopping problem?",[
+      ["Emptying the queue exceeds a single stack","For this fixed cyclic tag program, the set of binary inputs that eventually empty is not context-free. Lean excludes every finite grammar in Chomsky normal form on nonempty words. This is a lower bound for the source program. Universality remains open.",pulseProof("BobbinLogicReturnPumpResult","Pump.exhaustion",83)],
+      ["Running forever also exceeds one stack","The survival language also has no such grammar. This needs its own proof because the complement of a context-free language need not be context-free. Both arguments concern the abstract queue.",pulseProof("BobbinLogicReturnPumpResult","Pump.survival",84)],
+      ["Arbitrary context-free rules","Lean also handles grammars with arbitrary right sides, unit rules and empty productions. Neither outcome can be recognized even if the grammar is allowed to ignore the empty input.",pulseProof("BobbinLogicReturnPumpCFG","CFG.neither",156)],
+      ["What a grammar would have to repeat","Put a long repeated 35-bit block in front of a fixed suffix. Beyond a threshold the grammar can add copies forever by a bounded stride. The stride bound depends on the grammar alone.",pulseProof("BobbinLogicReturnPumpBound","Pump.pump",54)],
+      ["Why every short stride fails","For any depth d, one suffix tests a base-five digit of the block count. For every positive stride below 5ᵈ, adding that many blocks one to four times can reverse the result. A grammar with a smaller stride bound cannot agree on all inputs.",pulseProof("BobbinLogicReturnPumpSource","Pump.no",32)],
+      ["A route to a universal source","A controller that exchanges two counts and can recreate itself at every label would suffice for two-counter computation with no time limit. The implication is proved. The required controller still has to be found.",pulseProof("BobbinLogicReturnRotateResult","Rotate.cm2",63)],
+      ["A more flexible return test","The controller may come back at a different point in a sweep. A finite set of checks would certify the whole simulation if an appropriate table can be built.",pulseProof("BobbinLogicTailArrivalMachine","Arrival.cm2",111)],
+    ]],
+    ["An incoming command meets a running bit",[
+      ["Keeping a bit busy during a command","A 34-cell circuit flips a stored bit while gates process an incoming letter. On release it combines the two by XOR and emits the next letter.",pulseProof("TrackSpoolSpindleWatchBoard","Watch.deliver",87)],
+      ["Reaching a real eight-rule command","The receiver works with the fixed eight-rule program. A reader still collects the relevant records from multiple times. There is no autonomous queue handoff yet.",pulseProof("TrackSpoolSpindleWatchFixed","Watch.fixedInput",79)],
+      ["One generated bit changes the write","Change one site on tick 41 of a comparison run. It changes a complete command after a variable number of stored-bit flips.",pulseProof("TrackSpoolSpindleWatchWitness","Watch.toggled",42)],
+      ["Repeating unequal stages indefinitely","An arbitrary nonempty list of stages runs over and over on one orbit. The stages may use different gate tables and wait for different times. Only one data bit passes between them.",pulseProof("TrackSpoolSpindleWatchPeriodic","Watch.forever",114)],
+    ]],
     ["One letter returns through a complete gate program",[
       ["Choosing the instructions independently","Each instruction occupies its own 456-cell packet. Changing one operand leaves all the other packets intact.",probe("TrackSpoolSpindleThreadBoard","Thread.separate",74)],
       ["The output starts the next pass","A generated letter goes through a row of gates. Its output returns in the original input format. Each later pass repeats a fixed gate program forever on an ultimately periodic background. This path handles the high branch with a single 1 as its payload.",probe("TrackSpoolSpindleThreadForever","Thread.forever",54)],
@@ -233,6 +250,30 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["One switch, a countdown and a limit on reuse",[
+      ["A single reset at a chosen visit","Two pulse counts arrive at each switch. The front grows by 155 on an ordinary visit. A rear zero discards the accumulated front count once, then leaves the switch dormant. The reset date is encoded in the supply.",pulseProof("BobbinRelayRailTwinStageLatchStockRun","Ready.after",94)],
+      ["Which input cell has to know","If two sequences first need different choices at visit k after a shared start, their starting supplies must first differ at offset 2932k + 1. This rules out feeding this exact switch repeatedly from common material.",pulseProof("BobbinRelayRailTwinStageLatchStock","Stock.raw",103)],
+      ["Reading the timer on a forward run","Given a public upper bound, a moving sample finds the reset count at the first low in linear time. The trigger itself has a separate inverse schedule. Neither probe is a stationary alarm.",pulseProof("BobbinRelayRailTwinStageLatchStockRead","Stock.front",37)],
+    ]],
+    ["A hidden bit that leaves the clock unchanged",[
+      ["The bit flips once per pulse","A 242-cell strip alternates between two raw patterns. Each 23-tick pulse flips the bit, visible at offset seven. Both states send the same clock pattern onward with a phase shift.",pulseProof("BobbinRelayRailTwentyThree","TwentyThree.internal",68)],
+      ["Generating a train of arbitrary length","Forty forward ticks align the next stage and add one complete pulse. The remaining material emerges in its requested phase. Ending the train with a particular closing pattern is a separate problem.",pulseProof("BobbinRelayRailTwentyThreeSupply","Supply.build",60)],
+      ["Announcing the answer with two samples","With the required closing pattern, successive pairs read 00 until a 1 announces the answer. The next bit tells whether the stored state flipped an odd number of times, relative to its initial value. The samples move.",pulseProof("BobbinRelayRailTwentyThreePhysical","Port.schedule",25)],
+      ["Where the physical examples stop","The zero-pulse and one-pulse examples include both the clock and the closing pattern on one orbit. The closing pattern for an arbitrary number of pulses remains open.",pulseProof("BobbinRelayRailTwentyThreePhysical","Port.trial",46)],
+    ]],
+    ["What sets off a physical alarm?",[
+      ["A counter makes its own zero signal","A 22-cell moving register counts down modulo sixteen. Its lower three bits produce the signal that toggles the high bit. A moving marker identifies the zero state once every 4,352 ticks.",pulseProof("GridRevisitPhaseForkWakeSubtractHoldEpochRotorGateMark","At.when",85)],
+      ["A one-cell intervention suppresses later signals","Clear the generated zero signal in a copy of the run. Every subsequent report disappears while the three low bits keep counting.",pulseProof("GridRevisitPhaseForkWakeSubtractHoldEpochRotorGateStop","At.decisive",60)],
+      ["A fixed window on a chosen lap","Sites 0 through 22 can see the first underflow report at tick 2,327 + 4,352m. The installer chooses m. A single input pin selects the report or silence for all time. Detecting a program halt at an unknown date remains open.",pulseProof("GridRevisitPhaseForkWakeSubtractHoldEpochRotorGateStation","Station.alarm",123)],
+      ["Three ticks from the detector","The control bit arrives at site −1. In a second run, writing just this cell selects either the scheduled report or silence through that time.",pulseProof("GridRevisitPhaseForkWakeSubtractHoldEpochRotorGateStationWrite","Station.select",73)],
+      ["A generated tie breaker","Compare two integers in a stationary program. On a tie, a test on two other input words decides whether to fire. Changing one generated cell in a second run changes the verdict exactly on ties.",pulseProof("GridRevisitPhaseForkWakeShieldPin","Compute.forced",84)],
+    ]],
+    ["Passing a Boolean result through one cell",[
+      ["Short words for the six permutations","Each of the six five-cycles used by the formula compiler takes at most five 30-tick actions. Each action can ask for at most one input bit. The initial row packs the whole stream.",pulseProof("LampStopQuintFormula","Formula.renamed",30)],
+      ["Any finite formula at a designated site","The output at site zero is the formula value on every assignment. Its time depends on the formula. This is a scheduled observation.",pulseProof("LampStopQuintFormulaRun","Formula.stationary",84)],
+      ["One physical result controls a second formula","The two programs compute AND on the same orbit. Flip just the intermediate cell. The final result changes exactly when the second formula is true.",pulseProof("LampStopQuintFormulaBranch","Formula.sensitive",51)],
+      ["One live pin for a binary command","A separate 70-tick implementation can select either of two state permutations at one physical cell. Changing this bit leaves the remaining commands available.",pulseProof("LampStopQuintBinaryPin","Binary.command",49)],
+    ]],
     ["Two tests choose a single physical output",[
       ["One count takes three branches","The cell at site 2 on tick 1 tests whether the rear count J is one. The cell at site 5,649 on tick 556 tests whether J is zero. This encoding uses a preparation phase that varies with J.",probe("BobbinRelayRailTwinStageRaceOpposedTwiceFamily","Family.controls",52)],
       ["What comes out","Starting at tick 182 and site −85, sample every 15 ticks and move 15 sites east per sample. Count the highs before the first low. For J equal to zero, one or at least two, the count is 265, 0 or the front count plus 265. The whole readout recurs 88 sites west every 180 ticks.",probe("BobbinRelayRailTwinStageRaceOpposedTwiceFamily","Family.read",60)],

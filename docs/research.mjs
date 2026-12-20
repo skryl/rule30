@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"One eight-rule board matches 96 sweeps of the interpreter. A separate circuit now carries one letter through gates and back to the input forever. The full interpreter still needs a reader to collect surviving letters across ticks. The open step is to make the board recycle an entire changing queue.",
+    summary:"The five-rule program has an unconditional lower bound. Neither its halting inputs nor its nonhalting inputs form a context-free language. On the eight-rule path a running bit now combines with an incoming command. A reader still collects the changing queue across ticks. We need that transfer on one orbit.",
     needs:[
       ["Feed the output back", "Route the expanded letters in order and repeat the cycle without an external reader or a preset stopping point."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
@@ -200,7 +200,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"Two physical tests can distinguish a count of zero, one or at least two. A separate circuit can start a stationary program from a computed zero test, with a detector that works from tick zero. We still need repeated data-dependent choices on reusable, unbounded storage.",
+    summary:"A four-bit counter generates its own zero signal. A fixed detector can report it on a lap chosen during setup. A separate 23-tick clock can flip a bit without revealing its state downstream. The next goal is to let running data choose the branch and the alarm time on unbounded storage.",
     needs:[
       ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
