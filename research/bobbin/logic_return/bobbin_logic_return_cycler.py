@@ -5,10 +5,13 @@ from research.bobbin.logic_return.bobbin_logic_return_race import read
 from research.bobbin.logic_return.bobbin_logic_return_tail_mirror_select import (
     Report, digits, run,
 )
-from research.bobbin.logic_return.bobbin_logic_return_tail_resonance_quotient import Quotient
+from research.bobbin.logic_return.bobbin_logic_return_tail_resonance_quotient import HISTORY, Quotient
 
 CHARGED = '4444444444444414444444444444433243441131330321304414'
 PLAIN = '44444444444444144444444444444333444414323001201214234444331144433'
+
+
+BUD = '222223'*6
 
 
 def instruction(text):
@@ -65,6 +68,20 @@ def branch(code, arms=('021', '340')):
         if step in (90, 91):
             log.append(Report(bits, step, elapsed, read(raw, root, elapsed)))
     return tuple(log)
+
+
+def growth(k, n=1, i=0, continuation=''):
+    """Supply k common passes. No per-location controls occur in the bank."""
+    if min(k, n) < 0 or i not in range(5):
+        raise ValueError('expected nonnegative passes, multiplicity and an address 0..4')
+    c = Cycler()
+    p = str(i)+PLAIN+'0'+HISTORY[5]
+    if not k:
+        return run(*c.literal(0, c.pool.pair(c.text(digits(continuation)),
+                                             c.pool.copies(c.text(BUD), n))), 0)
+    setup = c.convert(('0'+p[:-1])*k, p*k, c.text(digits(continuation)))
+    bank = c.pool.copies(c.text(BUD), 5**k*n)
+    return run(*c.literal(0, c.pool.pair(setup, bank)), 105*k)
 
 
 def main():

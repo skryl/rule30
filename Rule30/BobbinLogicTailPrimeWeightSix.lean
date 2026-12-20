@@ -123,15 +123,13 @@ private theorem finish (hn : 2≤n) (a : Distance x n i.val)
   refine ⟨m.delay,?_⟩
   rw [Repeat.before,show trace _ _ _=stack 9 from m.pulses.split.1,c.after t,reserve,Repeat.packed]
 
-theorem step (hn : 2≤n) (h : State x n i.val 4) (d : drop x n=load s) :
+private theorem useArm {u : Trace} {cs : List Cut}
+    (hn : 2≤n) (h : Mark x n u) (d : drop x n=load s)
+    (proof : parts u (prelude++((stack i.val).reverse++between i)) cs 114 raw=true) :
     State (steps x 184) (n+264) i.val (output i) ∧ drop (steps x 184) (n+264)=s := by
-  have u : Mark x n ((stack i.val).reverse++pattern 4) := by
-    refine ⟨h.pulses.future.join ?_⟩
-    rw [List.length_reverse,stack,train_size]
-    exact h.marker.future
   rw [load] at d
   obtain ⟨q,t⟩ := Stage.unpack d
-  have u0 := (parts_ok hn u q (arm i)).future
+  have u0 := (parts_ok hn h q proof).future
   rw [←List.reverse_reverse prelude] at u0
   obtain ⟨a,p⟩ := Live.split u0
   rw [List.length_reverse,show prelude.length=76 by rfl] at p
@@ -144,6 +142,44 @@ theorem step (hn : 2≤n) (h : State x n i.val 4) (d : drop x n=load s) :
   have e := finish (i:=i) (by omega) r ⟨g⟩ y
   rw [←steps_add] at e
   exact e
+
+theorem step (hn : 2≤n) (h : State x n i.val 4) (d : drop x n=load s) :
+    State (steps x 184) (n+264) i.val (output i) ∧ drop (steps x 184) (n+264)=s := by
+  have u : Mark x n ((stack i.val).reverse++pattern 4) := by
+    refine ⟨h.pulses.future.join ?_⟩
+    rw [List.length_reverse,stack,train_size]
+    exact h.marker.future
+  exact useArm hn u d (arm i)
+
+private def lateCuts : List Cut :=
+  [(14,digits "22120121220122120121220122120121220122120121220122120121220122120121220122120121220"), (14,digits "120012121202020012121202021221212002021221212201221202020012121202012220200212200212200212202"), (14,digits "1212201212002122202121222201220021200212212121201212122021212222012221200212201220200212201220200212200"), (14,digits "21200202002020202122020202020122012121220202120020212121212201220212012212012122012212012122012212012122012212002"), (14,digits "1200202122121212120020200122012201212121212202122002120202121212020200121212020200121212020200121212020200121212020200121201"), (14,digits "01222201220122020012121200212222012222121220002021221212200122012212000122012212000122012212000122012212000122012212000122012212000121")]
+
+private theorem release :
+    parts ((stack 6).reverse++[hot]) (prelude++((stack 5).reverse++between 5))
+      lateCuts 114 raw=true := by
+  decide +kernel
+
+private theorem first {k : Nat} (h : State x n k 4) : Future x n [hot] := by
+  cases k with
+  | zero =>
+    have g := h.marker.future
+    change Future x n ([hot]++(pattern 4).tail) at g
+    rw [←List.reverse_reverse [hot]] at g
+    exact (Live.split g).1
+  | succ k =>
+    rw [Nat.add_comm k] at h
+    have g := h.pulses.split.1.future
+    change Future x n ([hot]++(stack 1).reverse.tail) at g
+    rw [←List.reverse_reverse [hot]] at g
+    exact (Live.split g).1
+
+theorem saturated {k : Nat} (hn : 2≤n) (h : State x n (6+k) 4) (d : drop x n=load s) :
+    State (steps x 184) (n+264) 5 1 ∧ drop (steps x 184) (n+264)=s := by
+  have u : Mark x n ((stack 6).reverse++[hot]) := by
+    refine ⟨h.pulses.split.1.future.join ?_⟩
+    rw [List.length_reverse,stack,train_size]
+    exact first h.delay
+  exact useArm (i:=5) hn u d release
 
 end Weight.Six
 end Field.Pair.Prime

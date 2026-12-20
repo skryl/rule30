@@ -113,3 +113,54 @@ python -m research.general.complexity.sweep
 python -m unittest tests.python.general.test_complexity_sweep
 lake build Rule30.ComplexityThree
 ```
+
+## Physical replay and the wiring test
+
+```sh
+make preload_fast orbit_fast
+python -m research.general.complexity.three 101
+python -m research.general.complexity.three --audit
+python -m unittest tests.python.general.test_complexity_three
+lake build Rule30.ComplexityRange
+```
+
+The [physical driver](three.py) sets only the starting row. The
+inverse runner undoes fixed boundary histories to install the chosen
+commands. The forward runner then samples each marker after its trigger
+and reads the answer. Neither readings nor intermediate counts go into
+the installer. These samples can be omitted without changing the run.
+
+On the three-layer example, all eight assignments gave the expected
+parity at site −121,567 after 264,433 ticks. The 72 intermediate
+marker checks also passed. The following counts are measurements on
+the eight 386,001-cell initial patches, with the same layout and times.
+
+| Initial sites | Count |
+| --- | ---: |
+| Vary with one or more of the three bits | 288,911 |
+| Depend on at least two bits | 221,914 |
+| Depend on all three | 94,745 |
+
+A site depends on a bit when flipping just that bit changes the site
+on at least one assignment. For example, at site −92,503 the eight
+assignments in order 000 through 111 produce 10011001. This is
+equality of the last two inputs. Consequently even a projection
+allowing complements fails for this particular encoding.
+
+There are also three distinct mathematical limits.
+
+* The [trigger saturates](../../../Rule30/BobbinLogicTailPrimeWeightTrigger.lean).
+  It reports zero correctly on **every** count but returns min(count,5).
+* [Time alignment](../../../Rule30/ComplexityPhase.lean) rules out the
+  whole-pulse layout for the first 292-tick trigger. A test suffix with
+  one high bit at ray zero has a last high at ray 2t after t steps,
+  whatever the incoming boundary history. Restoring all suffixes by
+  undoing k whole pulses therefore requires exactly 12k ticks.
+  This argument permits other ways to prepare the row.
+* [Range](../../../Rule30/ComplexityRange.lean) forces a growing field.
+  A w-ray trigger serving n states must have 2<sup>w</sup> ≥ 2n. Under a pure
+  pulse train the field cannot return to its initial contents at any
+  positive count below 2n. Such a return would make the positive case
+  give the zero-case marker, since the earlier pulses have just elapsed.
+  Every w-ray field returns after at most 2<sup>w</sup> pulses by the
+  [triangular permutation argument](../../../Rule30/BobbinRelayRailTwentyThreeParallelFieldFixedPower.lean).

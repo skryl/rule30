@@ -83,3 +83,46 @@ For N=5n+b, with b either 0 or 1, `Cycler.select` proves that the
 source reaches the chosen continuation followed by n twos. For
 remainders 2, 3 and 4 the population theorem still holds, while this
 particular branch contract has no specified result.
+
+## Which instruction regenerates
+
+A 36-high location is six copies of `222223`. In 105 sweeps it
+advances the entering residue by one. It outputs one literal copy of
+itself, **two copies when the entering residue is 1**. All other 104
+cursor coordinates pass through unchanged. Five consecutive locations
+therefore write six, and the extra location can write again.
+
+This is [an exact local equation](../../../Rule30/BobbinLogicReturnCyclerBud.lean).
+Each `222223` has the same one-sweep action as `300000` everywhere.
+Apply the plain five-way test above and then the
+[6× converter](../../../Rule30/BobbinLogicReturnRebaseScale.lean).
+A hit now produces precisely `222223` six times. The six tests in a
+location see all five possible entering residues plus one repetition.
+
+One clock word runs k passes on a bank of 5^k n locations, with
+n arbitrary. At the j-th checkpoint the bank consists of exactly
+6^j 5^(k−j) n copies followed by no other data. Its left-hand clock
+has k−j passes remaining. [The binary theorem](../../../Rule30/BobbinLogicReturnCyclerGrowth.lean)
+checks every such checkpoint on the same orbit. The clock does not
+use n. At the last checkpoint, any fixed chosen successor word
+replaces the clock.
+
+For n=1 and an empty successor, the replay gives the following counts.
+
+| Passes supplied | Locations on successive passes | Initial bits | Commands | Final highs |
+|---|---|---:|---:|---:|
+| 1 | 5 → 6 | 924,165 | 126,616,734 | 216 |
+| 2 | 25 → 30 → 36 | 4,138,985 | 2,424,186,319 | 1,296 |
+| 3 | 125 → 150 → 180 → 216 | 15,337,765 | 14,745,379,824 | 7,776 |
+
+```sh
+lake build Rule30.BobbinLogicReturnCyclerGrowth
+python -c 'from research.bobbin.logic_return.bobbin_logic_return_cycler import growth; r=growth(2); print(r[:3],len(r.state.ones))'
+```
+
+These are regenerated high positions modulo five. The literal binary
+spacing of the highs can change. The phase driver has a preset number
+of passes and is consumed. In addition, the next common pass as proved
+here requires a bank size divisible by five. Even an unlimited supply
+of the identical phases would eventually encounter a nonzero remainder
+for any positive finite starting bank.

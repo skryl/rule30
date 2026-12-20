@@ -215,8 +215,7 @@ both registers are available again on the same orbit. The
 stores each `0` or `1` argument in one literal bit, including when
 arithmetic and read commands intervene. Every read time and site follows
 from the instruction schedule. The available instructions let the state
-control the count. Making the count test choose the next state on its own
-remains open.
+control the count. The next section adds a control path with a bounded count range.
 
 The example below reports `010`. It reads zero, increments because
 the state is 2, reads positive, switches to state 4, decrements
@@ -226,4 +225,50 @@ conditionally on 4 and reads zero again.
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_weight '? +2 ? 0 -4 ?'
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_weight.py
 lake build Rule30.BobbinLogicTailPrimeWeightBoard
+~~~
+
+
+## Driving the next state from the count
+
+Two active instructions use a short fixed field that changes while the
+clock arrives. A [314-cell switch](../../../Rule30/BobbinLogicTailPrimeWeightSmall.lean)
+takes 216 ticks. For counts 0, 1 or 2 it swaps states 1 and 3 exactly at
+zero and preserves the count. It accepts these two incoming states.
+A [separate reset](../../../Rule30/BobbinLogicTailPrimeWeightReset.lean)
+returns any of the five states to 4 in 132 ticks while preserving any
+natural count.
+
+The [second switch](../../../Rule30/BobbinLogicTailPrimeWeightSix.lean)
+starts in state 4. At tick 184 and width 264 it yields state 3 at zero
+and state 1 at every positive count. It returns the count capped at 5.
+The kernel checks the exact behavior even for arbitrarily many incoming
+pulses. After six full pulses, the following trit is hot both when the
+marker has just arrived and when more pulses remain. This shared prefix
+already forces the capped output.
+
+The [carry adapter](../../../Rule30/BobbinLogicTailPrimeWeightTrigger.lean)
+connects this switch to the ordinary arithmetic carry. It begins at carry
+zero, uses the two fields `22` to enter register state 4, runs the switch
+and uses `010000` to translate the result to a carry. The complete
+instruction occupies 422 cells and takes 292 ticks. The result is
+
+| Input count | Output count | Output carry |
+|---|---:|---:|
+| 0 | 0 | 1 |
+| 1 through 5 | Unchanged | 0 |
+| 6 and above | 5 | 0 |
+
+The next arithmetic instruction can consume the generated carry directly.
+The compiler prepares its continuation for the common elapsed history.
+This preparation can change multiple initial cells, so the single-cell
+placement theorem for passive programs does not automatically extend
+across these switches. The trigger gives a complete example of the
+[three-position sweep interface](../../../Rule30/ComplexityTrigger.lean).
+To use this approach for arbitrary widths, the exact count range and the
+input placement both need to scale.
+
+~~~sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_trigger
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_trigger.py
+lake build Rule30.BobbinLogicTailPrimeWeightTrigger
 ~~~

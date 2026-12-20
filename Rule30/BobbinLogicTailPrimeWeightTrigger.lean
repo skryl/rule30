@@ -88,6 +88,23 @@ theorem works (hn : 2≤n) (hi : i<6) (h : Running x n i false)
        rw [←steps_add];exact y⟩,
     by rw [←steps_add,←steps_add] at z;exact z⟩
 
+/-- This fixed device loses all excess pulses above five. -/
+theorem clamp (hn : 2≤n) (h : Running x n i false) (d : drop x n=pack s) :
+    Running (steps x 292) (n+422) (min i 5) (decide (i=0)) ∧
+      drop (steps x 292) (n+422)=s := by
+  by_cases l : i<6
+  · rw [Nat.min_eq_left (by omega : i≤5)]
+    exact works hn l h d
+  obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le (by omega : 6≤i)
+  rw [Nat.min_eq_right (by omega : 5≤6+k),decide_eq_false (by omega : 6+k≠0)]
+  obtain ⟨a,b,q⟩ := carry begin_ok hn h.pulses h.mark d
+  obtain ⟨r,t⟩ := saturated (by omega) ⟨a,b⟩ q
+  obtain ⟨g,y,z⟩ := carry (end_ok 5) (by omega) r.pulses r.marker t
+  exact ⟨⟨by rw [←steps_add,←steps_add] at g;exact g,
+    by rw [←steps_add,←steps_add,←steps_add,←Nat.add_assoc,←Nat.add_assoc] at y
+       rw [←steps_add];exact y⟩,
+    by rw [←steps_add,←steps_add] at z;exact z⟩
+
 def trigger : Rule30.Complexity.Sweep.Trigger 3 := ⟨292,422,pack,works⟩
 
 end Weight.Six

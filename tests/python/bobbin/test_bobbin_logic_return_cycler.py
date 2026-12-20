@@ -2,7 +2,7 @@ import unittest
 
 from research.bobbin.logic_return.bobbin_logic_return import replay as literal
 from research.bobbin.logic_return.bobbin_logic_return_cycler import (
-    CHARGED, PLAIN, Cycler, branch, instruction, replay,
+    BUD, CHARGED, HISTORY, PLAIN, Cycler, branch, growth, instruction, replay,
 )
 from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import State, scan, send
 
@@ -48,6 +48,19 @@ class TestCycler(unittest.TestCase):
                                          (2, 1, 10279149248, State(3, (0, 2, 1, 2)))):
             r = branch(script(last))[offset]
             self.assertEqual(r, (61716180, 90+offset, cmd, state))
+
+    def test_regeneration(self):
+        unit = tuple(map(int, BUD))
+        for i in range(5):
+            word = unit
+            route = str(i)+PLAIN+'0'+HISTORY[5]
+            self.assertEqual(len(route), 105)
+            for k, p in enumerate(map(int, route)):
+                q, word = send(p, word)
+                self.assertEqual(q, (p+(k == 0)) % 5)
+            self.assertEqual(word, unit*(1+(i == 1)))
+        self.assertEqual(growth(0), (180, 0, 0, State(0, unit)))
+        self.assertEqual(growth(1), (924165, 105, 126616734, State(0, unit*6)))
 
     def test_instructions(self):
         self.assertEqual([instruction(x) for x in '3 3:4 4 2:1 1 3:1'.split()],
