@@ -7464,3 +7464,13 @@ import Rule30.LampStopBorrowBellEighteenUniform
 
 import Rule30.BobbinLogicTailBoundaryPulsePostPair
 import Rule30.BobbinRelayRailTwentyThreeParallelFieldPairTrioBank
+
+import Rule30.BlankCodeCeiling
+import Rule30.BlankCodeResidue
+import Rule30.BlankCodeExactSpan
+import Rule30.BlankCodePairWord
+import Rule30.GridRevisitVisitQuadPulseBeatMeetEchoSwitchPin
+import Rule30.GridRevisitVisitQuadPulseBeatMeetEchoSwitchRow
+import Rule30.LampStopBorrowBellEighteenPort
+
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldPairTrioBranch

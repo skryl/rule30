@@ -39,6 +39,44 @@ def shortest(bits):
     return row.ljust(2, "0"), (0,)
 
 
+def last_possible(span):
+    """Last t ≥ 17 allowing copies on some seed of this span, if any."""
+    if span < 1:
+        raise ValueError("a nonempty seed needs positive span")
+    last = (span + (4 if span % 3 == 2 else 0)) // 2
+    return last if last >= 17 else None
+
+
+def witness(span):
+    """One seed with repetitions at every attainable t ≥ 17."""
+    if last_possible(span) is None:
+        return None
+    if span % 3 == 2:
+        return "100" * (span // 3) + "11"
+    return "1" * (span - 2) + "01"
+
+
+def schedule(seed, backend="auto"):
+    """All repetitions of this seed at t ≥ 17, using only tick seven."""
+    data = binary(seed).strip("0")
+    if not data:
+        raise ValueError("need a nonzero seed")
+    _, (row,) = sample(Row(data), [(7, -7, len(data) + 14)], backend)
+    # A witness can be trimmed to end at a high. Any trailing zeros
+    # can be put into the gaps instead. At least 20 blanks are needed.
+    last = 16
+    for width in range(1, (len(row) - 20) // 2 + 1):
+        if row[width - 1] != "1":
+            continue
+        candidate = _find(row, width)
+        if candidate is None:
+            continue
+        _, starts = candidate
+        gap = min(b - a - width for a, b in zip(starts, starts[1:]))
+        last = max(last, 7 + gap // 2)
+    return range(17, last + 1)
+
+
 def replay(seed, times, backend="auto"):
     data = binary(seed).strip("0")
     if not data:
@@ -53,7 +91,18 @@ def main():
     parser.add_argument("seed", nargs="?", default="1")
     parser.add_argument("--ticks", type=int, nargs="+", default=[1, 3, 7, 8, 16, 17, 64])
     parser.add_argument("--backend", default="auto")
+    parser.add_argument("--span", type=int, help="replay the last two possible ages and the next tick")
     args = parser.parse_args()
+    if args.span is not None:
+        last = last_possible(args.span)
+        if last is None:
+            print("No seed of this span admits disjoint copies at or after 17.")
+            return
+        args.seed = witness(args.span)
+        args.ticks = [7, max(17, last - 1), last, last + 1]
+        print("seed", args.seed)
+    late = schedule(args.seed, args.backend)
+    print("Repetitions from tick 17 onward", f"17 through {late[-1]}" if late else "none")
     engine, results = replay(args.seed, args.ticks, args.backend)
     print("runner", engine)
     print("  tick    span   width  starts relative to first high")

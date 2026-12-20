@@ -150147,3 +150147,45 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Recover.bankHigh
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Recover.acquire
 }
+audit_batch {
+#print axioms Rule30.BlankCode.Back.ceiling
+#print axioms Rule30.BlankCode.Back.families
+#print axioms Rule30.BlankCode.Back.finiteTest
+#print axioms Rule30.BlankCode.Back.edge13
+#print axioms Rule30.BlankCode.Back.reduce
+#print axioms Rule30.BlankCode.Back.accepted
+#print axioms Rule30.BlankCode.Back.digits
+#print axioms Rule30.BlankCode.Twins.possibilities
+#print axioms Rule30.BlankCode.Repeated.residue
+#print axioms Rule30.BlankCode.exactSpan
+#print axioms Rule30.BlankCode.PairWord.shape
+#print axioms Rule30.BlankCode.PairWord.shift
+#print axioms Rule30.BlankCode.PairWord.recover
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.preserve
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.operate
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.set
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.select
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.read
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.entry
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.installed
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.lane_valid
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.start_link
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.end_link
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.lower_sites
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.lower_common
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.independent
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.feed
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.lower_step
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.enter
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.quietEntry
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.signal
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.area
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.geometry
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.Op.budget
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.Op.issue
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.Op.step
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.test
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.move
+}

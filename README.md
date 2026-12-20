@@ -146,9 +146,10 @@ larger alphabets remain open.
 
 Allowing [arbitrary gaps between disjoint copies](research/general/block_codes/COPIES.md)
 admits exactly two shorter descriptions from a single high. At ticks
-3 and 7 the whole row splits into copies of `11`. For a seed spanning
-B sites, multiple copies at tick t ≥ 17 require 2t ≤ B + 4. A family
-of seeds [attains equality](Rule30/BlankCodeAttain.lean).
+3 and 7 the whole row splits into copies of `11`. For t ≥ 17, the [exact test](Rule30/BlankCodeExactSpan.lean)
+for whether any seed of span B can still give multiple copies is
+2t ≤ B, with two extra ticks if B has remainder 2 modulo 3. A
+32-cell seed can reach tick 18. No 33-cell seed can reach tick 17.
 
 ### What can already run on one board?
 

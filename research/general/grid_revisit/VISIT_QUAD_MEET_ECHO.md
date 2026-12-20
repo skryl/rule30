@@ -79,5 +79,6 @@ All names below are in
 * [orbit, signal and firstLow](../../../Rule30/GridRevisitVisitQuadPulseBeatMeetEchoOrbit.lean)
   prove the entire countdown to the first underflow on one installed row.
 
-This is a moving counter signal. A stationary halt detector and an arithmetic
-loop that can freely continue after a zero branch require further constructions.
+This is a moving counter signal. The [408-tick read and selectable clamp](VISIT_QUAD_MEET_ECHO_SWITCH.md)
+recover the original count at an earlier cut or cap it at one, with an exact
+following tape even at zero.

@@ -36,12 +36,29 @@ m ≥ 2t+1, or m = 2 and t is 3 or 7.
   infinitely far to the right. This allows the width, word, number
   of copies and gaps to change at every observation.
 
+There is an [exact cutoff for each starting span](../../../Rule30/BlankCodeExactSpan.lean).
+For a given t ≥ 17, **some** seed of span B admits disjoint copies
+at tick t if and only if
+
+* 2t ≤ B, or
+* B has remainder 2 on division by 3 and 2t ≤ B+4.
+
+If the resulting last age is below 17, no late repetition is
+possible at that span. The maximum can decrease when B increases.
+A 32-cell seed can reach tick 18, while a 33-cell seed cannot even
+reach tick 17. These are maxima over all seeds of that span.
+
 The [sharp upper bound](../../../Rule30/BlankCodeSharp.lean) is
 [attained for arbitrarily large seeds](../../../Rule30/BlankCodeAttain.lean).
 Take 2n copies of `100` followed by `11`. This seed spans B = 6n+2
 sites. At tick two there are two pairs of highs. Their growing copies
 meet at t = 3n+3, so 2t = B+4. At n = 5 this gives two copies of
 length 34 at tick 18 from a 32-cell seed.
+
+For any B with remainder 2, use (B−2)/3 copies of `100` followed
+by `11`. For all other B, a [solid block with a single hole](../../../Rule30/BlankCodeSolid.lean)
+works. Write B−2 ones followed by `01`. The first update splits
+it into two copies of `11` with their starts B sites apart.
 
 The [schedule theorem](../../../Rule30/BlankCodeSchedule.lean)
 predicts every repetition after startup from a single earlier row.
@@ -111,15 +128,37 @@ fourteen steps](../../../Rule30/BlankCodeTest.lean). That reduces
 all gaps to lengths zero through nineteen. Passing the western word
 never leaves zero. [This rules out the last remaining cases.](../../../Rule30/BlankCodeRead.lean)
 
+## Why the remainder matters
+
+Suppose only that 2t > B, with t ≥ 17. [Two clusters](../../../Rule30/BlankCodeTwins.lean)
+still have to fit at tick seven, each spanning at most thirteen
+cells. Pad both to thirteen and call the intervening blank gap g.
+There are three possibilities for the first eight sites and five
+remaining bits to choose, giving 96 candidates. The inverse carry
+after 29 blanks equals the carry after 23 for every candidate. A
+[kernel check](../../../Rule30/BlankCodeCeiling.lean) and [induction](../../../Rule30/BlankCodeResidue.lean)
+leave just these possibilities.
+
+| Tick-seven word, west to east | Last high offset | Gap constraint | Initial span |
+|---|---|---|---|
+| `1101111011010` | 11 | g divisible by 3 | g+11 |
+| `1101111000111` | 12 | g ≡ 5 mod 6 | g+12 |
+
+The initial span is the span of the tick-seven row less fourteen.
+In both cases it has remainder two modulo three.
+
 ## Replay
 
 ```sh
 make orbit_fast
 python3 -m research.general.block_codes.copies 1 --ticks 1 3 7 8 16 17 64
+python3 -m research.general.block_codes.copies --span 32
 python3 -m unittest tests.python.general.test_block_copies
 ```
 
-The simulation uses the native runner when available. The tests also
+The simulation uses the native runner when available. The `--span`
+option constructs an optimal seed. The `schedule` function uses
+only tick seven to predict all repetitions starting at tick 17. The tests also
 generate all disjoint placements on rows up to nine sites wide to check
 the greedy recognizer independently. The replay illustrates the result.
 The Lean argument covers arbitrarily late ticks.

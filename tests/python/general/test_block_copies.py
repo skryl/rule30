@@ -2,7 +2,9 @@
 
 import unittest
 
-from research.general.block_codes.copies import copies, replay, shortest
+from research.general.block_codes.copies import (
+    copies, last_possible, replay, schedule, shortest, witness,
+)
 from research.general.block_codes.width import tiling
 from research.general.orbits.orbits import EXE
 
@@ -57,9 +59,41 @@ class Disjoint(unittest.TestCase):
             (7, "110111100111111", "11", (0, 3, 5, 9, 11, 13)),
         ])
 
+    def test_optimal_seeds(self):
+        for span in range(1, 85):
+            seed = witness(span)
+            last = last_possible(span)
+            cutoff = span // 2 + (2 if span % 3 == 2 else 0)
+            if cutoff < 17:
+                self.assertIsNone(last)
+                self.assertIsNone(seed)
+                continue
+            self.assertEqual(last, cutoff)
+            self.assertEqual(len(seed), span)
+            self.assertEqual(schedule(seed), range(17, last + 1))
+            times = [17, last, last + 1]
+            _, rows = replay(seed, times)
+            self.assertEqual(rows, replay(seed, times, "python")[1])
+            for t, row, word, starts in rows:
+                self.assertEqual(len(starts), 2 if t <= last else 1, (span, t))
+        with self.assertRaises(ValueError):
+            witness(0)
+        with self.assertRaises(ValueError):
+            schedule("0")
+
+    def test_schedule(self):
+        for seed in ["1", "1011", "1" * 48, "101110" * 6 + "11000001110011001",
+                     "100" * 19 + "11", "100" * 13 + "11" + "0"*70 + "100"*13 + "11",
+                     ("1101" + "0"*39)*2 + "1101"]:
+            predicted = schedule(seed)
+            self.assertEqual(predicted, schedule(seed, "python"))
+            _, rows = replay(seed, range(17, max(24, len(seed) // 2 + 5)))
+            actual = [t for t, _, _, starts in rows if len(starts) > 1]
+            self.assertEqual(list(predicted), actual, seed)
+
     def test_finite_seeds(self):
         for seed in ("111", "110101011", "1000010000001", "1000"*12 + "1"):
-            t = max(17, (len(seed) + 26)//2 + 1)
+            t = max(17, (len(seed) + 4)//2 + 1)
             times = [0, t, t+1, t+20]
             _, results = replay(seed, times)
             self.assertEqual(results, replay(seed, times, "python")[1])
