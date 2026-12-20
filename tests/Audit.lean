@@ -136800,3 +136800,102 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Half.arbitrary
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Half.right
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.undo
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.copy
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.localAt
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.stable
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.expose
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.far
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.periodic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.init
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.common
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.bound
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.space
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.ordered
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.read
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Zero.Cycle.next
+#print axioms Rule30.LampStop.Octave.WakeZero.stable
+#print axioms Rule30.LampStop.Octave.WakeZero.steps
+#print axioms Rule30.LampStop.Octave.WakeZero.prepare
+#print axioms Rule30.LampStop.Octave.WakeZero.atTime
+#print axioms Rule30.LampStop.Octave.WakeZero.contact
+#print axioms Rule30.LampStop.Octave.WakeZero.active
+#print axioms Rule30.LampStop.Octave.WakeZero.out
+#print axioms Rule30.LampStop.Octave.WakeZero.digit
+#print axioms Rule30.LampStop.Octave.WakeZero.write
+#print axioms Rule30.LampStop.Octave.WakeZero.wake
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Half.gate
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Half.left
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Half.prepare
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Half.contact
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Half.causal
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Half.two_digits
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.checked
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.visit
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.outside
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.steady
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.initial
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.reach
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.receive
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.logic
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.contact
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.write
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.normal
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.First.unique
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.starts
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.runGate
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.same
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.first
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.trial
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.value
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.read
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.result
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.source
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.live
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.feedback
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Charge.Roll.next
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Gap.shrink
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Gap.event
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Gap.edit
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Read.unique
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Panel.strip
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Panel.front
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Panel.laps
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Panel.lawful
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Panel.concrete
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Panel.bounds
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Panel.lower
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Panel.higher
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Panel.last
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.rises
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.ordered
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.fits
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.shift
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.multiple
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.clearance
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.distance
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.rank
+#print axioms Rule30.LampStop.Octave.Rank.blocks
+#print axioms Rule30.LampStop.Octave.Rank.indexed
+#print axioms Rule30.LampStop.Octave.Rank.gate
+#print axioms Rule30.LampStop.Octave.Rank.starts
+#print axioms Rule30.LampStop.Octave.Rank.altered
+#print axioms Rule30.LampStop.Octave.Rank.causal
+#print axioms Rule30.LampStop.Octave.Rank.ordinary
+#print axioms Rule30.LampStop.Octave.Rank.handoff
+}
+audit_batch {
+#print axioms Rule30.LampStop.Octave.Rank.effective
+#print axioms Rule30.LampStop.Octave.Rank.stable
+#print axioms Rule30.LampStop.Octave.Rank.installed
+}

@@ -186,3 +186,7 @@ The register and the growing delay coexist on the same signal. The
 [conditional counter](COUNTER.md) uses an extra invariant on the register
 to branch on zero while passing the delay onward. General recurring
 zero tests after decrements remain open.
+
+A [wake receiver](WAKE.md) now keeps a bit behind a common low pulse.
+It can recover the bit indefinitely, or combine it with the first two
+digits of the elapsed count on a separate receiver.

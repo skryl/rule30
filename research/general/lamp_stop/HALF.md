@@ -105,3 +105,27 @@ certificates checked by the Lean kernel. The
 [direct replay](octave_half_replay.py) samples the actual orbit in a
 short interval around the source arrival. Its sampling schedule plays
 no role in the Rule 30 evolution.
+
+## A second input protocol with a live control bit
+
+The [wake receiver](../../../Rule30/GridRevisitPhaseForkWakeHalf.lean)
+accepts a different pulse. It carries a bit u behind the ordinary first
+33 sites, while its arrival time carries `34k`. At
+`T = 229 + 68⌊k/2⌋`, relative to this receiver's start, the low digit
+and `u AND even(k)` coexist at moving positions 5 and 16 relative
+to its output.
+
+A [five-cell continuation](../../../Rule30/LampStopOctaveWakeZero.lean)
+at positions −5 through −1 supplies the next digit at −4. At T + 22 the
+raw cell at −5 is one exactly when u is one and k is divisible by four.
+This is a zero test on the low two digits. A delay of four passes just
+as zero does. The full pulse date continues to carry the quotient.
+
+The [causal checks](../../../Rule30/LampStopOctaveWakeZeroEdit.lean)
+can change either the source wake or the newly generated second digit.
+Forcing the latter to b yields `u AND even(k) AND NOT b`. Replaying
+five physical delays checks this intervention directly.
+
+```sh
+python -m unittest discover -s tests/python/general -p test_lamp_stop_wake_zero.py
+```
