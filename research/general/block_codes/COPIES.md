@@ -147,12 +147,41 @@ leave just these possibilities.
 The initial span is the span of the tick-seven row less fourteen.
 In both cases it has remainder two modulo three.
 
+## Which seeds beat the baseline?
+
+[Lean classifies the seeds themselves](../../../Rule30/BlankCodeTerminal.lean).
+For t ≥ 17 and 2t > B, up to translation these are **all** the
+possibilities. In each row of the table n is any nonnegative integer
+satisfying the span and time constraints.
+
+| Initial seed | B | Requirement |
+|---|---|---|
+| `(100)ⁿ11` | 3n + 2 | 2t ≤ B + 4 |
+| `(101110)ⁿ11000001110011001` | 6n + 17 | 2t ≤ B + 2 |
+
+At the last attainable tick in this range only the first family
+survives. For example, at B = 35, both work at tick 18 and only
+`(100)¹¹11` works at tick 19. By tick 20 neither can work.
+
+The [finite base cases](../../../Rule30/BlankCodeForms.lean) give
+exactly the two clusters in the previous table. Prepending one
+period shifts only the right cluster at age seven. The left part
+agrees with the old seed and farther right the entire past light
+cone is translated by one period. [This proves the two formulas
+by induction.](../../../Rule30/BlankCodeExtend.lean) The rows are
+finite. Two different finite seeds have a rightmost difference,
+and it persists at speed one forever. Each of the two possible
+rows at tick seven thus has a [unique finite past](../../../Rule30/BlankCodeUnique.lean).
+Growing the disjoint clusters forward until they touch proves
+sufficiency.
+
 ## Replay
 
 ```sh
 make orbit_fast
 python3 -m research.general.block_codes.copies 1 --ticks 1 3 7 8 16 17 64
 python3 -m research.general.block_codes.copies --span 32
+python3 -m research.general.block_codes.copies --span 35 --at 18
 python3 -m unittest tests.python.general.test_block_copies
 ```
 

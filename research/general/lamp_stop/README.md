@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A stationary 18-tick alarm](BELL_EIGHTEEN.md) receives a live bit
+after an arbitrarily long flight. Its eight fixed sites report
+forever or stay silent forever on the same two periodic exteriors.
+
 [Five inputs feed a moving gate](METER_FORK.md), then a stationary
 program. A single cell on any tick of the flight can switch the
 eventual comparison after arbitrarily many subtraction digits.

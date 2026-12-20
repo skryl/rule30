@@ -56,6 +56,18 @@ def witness(span):
     return "1" * (span - 2) + "01"
 
 
+def exceptional(span, tick):
+    """All normalized seeds for late times strictly beyond half the span."""
+    if span < 1 or tick < 17 or 2*tick <= span:
+        raise ValueError("need positive span, tick ≥ 17 and twice the tick above the span")
+    seeds = []
+    if span % 3 == 2 and 2*tick <= span + 4:
+        seeds.append("100" * (span // 3) + "11")
+    if span % 6 == 5 and 2*tick <= span + 2:
+        seeds.append("101110" * ((span - 17)//6) + "11000001110011001")
+    return tuple(seeds)
+
+
 def schedule(seed, backend="auto"):
     """All repetitions of this seed at t ≥ 17, using only tick seven."""
     data = binary(seed).strip("0")
@@ -92,7 +104,20 @@ def main():
     parser.add_argument("--ticks", type=int, nargs="+", default=[1, 3, 7, 8, 16, 17, 64])
     parser.add_argument("--backend", default="auto")
     parser.add_argument("--span", type=int, help="replay the last two possible ages and the next tick")
+    parser.add_argument("--at", type=int, help="list all seeds at a late tick beyond half --span")
     args = parser.parse_args()
+    if args.at is not None:
+        if args.span is None:
+            parser.error("--at requires --span")
+        try:
+            seeds = exceptional(args.span, args.at)
+        except ValueError as error:
+            parser.error(str(error))
+        print(len(seeds), "seeds up to translation")
+        for seed in seeds:
+            engine, ((_, _, word, offsets),) = replay(seed, [args.at], args.backend)
+            print(seed, engine, "width", len(word), "starts", offsets)
+        return
     if args.span is not None:
         last = last_possible(args.span)
         if last is None:

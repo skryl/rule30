@@ -3,7 +3,7 @@
 import unittest
 
 from research.general.block_codes.copies import (
-    copies, last_possible, replay, schedule, shortest, witness,
+    copies, exceptional, last_possible, replay, schedule, shortest, witness,
 )
 from research.general.block_codes.width import tiling
 from research.general.orbits.orbits import EXE
@@ -80,6 +80,25 @@ class Disjoint(unittest.TestCase):
             witness(0)
         with self.assertRaises(ValueError):
             schedule("0")
+
+    def test_all_exceptions(self):
+        self.assertEqual(exceptional(32, 17), ("100"*10 + "11",))
+        self.assertEqual(exceptional(35, 18), ("100"*11 + "11", "101110"*3 + "11000001110011001"))
+        self.assertEqual(exceptional(35, 19), ("100"*11 + "11",))
+        self.assertEqual(exceptional(35, 20), ())
+        for span in range(27, 103):
+            for tick in range(max(17, span//2 + 1), span//2 + 4):
+                seeds = exceptional(span, tick)
+                self.assertEqual(bool(seeds), (last_possible(span) or 0) >= tick)
+                for seed in seeds:
+                    self.assertEqual(len(seed), span)
+                    self.assertIn(tick, schedule(seed))
+                    _, ((_, _, word, starts),) = replay(seed, [tick])
+                    self.assertEqual(len(starts), 2)
+                    self.assertEqual(len(word), 2*tick - (2 if seed.startswith("100") else 1))
+        for span, tick in [(35, 17), (0, 18), (1, 16)]:
+            with self.assertRaises(ValueError):
+                exceptional(span, tick)
 
     def test_schedule(self):
         for seed in ["1", "1011", "1" * 48, "101110" * 6 + "11000001110011001",

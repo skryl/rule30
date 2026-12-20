@@ -150242,3 +150242,29 @@ audit_batch {
 #print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.west
 #print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.east
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.clear
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.sent
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.redirect
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.flipped
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Wide.command
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Wide.next
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Wide.execute
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.enlarge
+#print axioms Rule30.BlankCode.PairWord.next64
+#print axioms Rule30.BlankCode.PairWord.start
+#print axioms Rule30.BlankCode.PairWord.extend
+#print axioms Rule30.BlankCode.PairWord.secondSpan
+#print axioms Rule30.BlankCode.PairWord.firstBase
+#print axioms Rule30.BlankCode.PairWord.secondBase
+#print axioms Rule30.BlankCode.PairWord.secondStep
+#print axioms Rule30.BlankCode.PairWord.firstSeven
+#print axioms Rule30.BlankCode.PairWord.secondSeven
+}
+audit_batch {
+#print axioms Rule30.BlankCode.PairWord.possible
+#print axioms Rule30.BlankCode.PairWord.separated
+#print axioms Rule30.BlankCode.PairWord.realize
+#print axioms Rule30.BlankCode.PairWord.classify
+#print axioms Rule30.BlankCode.PairWord.optimal
+}
