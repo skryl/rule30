@@ -39,6 +39,23 @@ class EchoForkTest(unittest.TestCase):
             self.assertEqual(slow[1:], result[1:])
         self.assertEqual(fork.replay(2, fork.Op(0, 1, 2, 3), force_high=True).output, 2)
 
+    def test_endless_input_and_fixed_alarm(self):
+        for u in (0, 1):
+            for v in (0, 1):
+                op = fork.Op(u, v, 0, 0)
+                x = fork.aligned(op)
+                self.assertEqual((x[op.rays+753], x[op.rays+751]), (u, v))
+                engine, start, through, alarms = fork.alarm(op)
+                self.assertEqual(through, start+2887)
+                if u or not v:
+                    self.assertGreaterEqual(alarms[0], start)
+                    self.assertTrue(any(start+1440 <= t <= start+2887 for t in alarms))
+                else:
+                    self.assertEqual(alarms, [])
+                    self.assertTrue(fork.alarm(op, flip_gate=True)[3])
+                if EXE.is_file():
+                    self.assertNotEqual(engine, "python")
+
     def test_invalid(self):
         for bits in ((-1, 0, 0, 0), (0, 2, 0, 0), (1, 1, -1, 0), (1, 1, 0, -1)):
             with self.assertRaises(ValueError):

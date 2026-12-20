@@ -38,3 +38,16 @@ A ray r at tick t is ordinary site t−r. The first operation starts on ray 36. 
 * [First pulses](../../../Rule30/GridRevisitVisitQuadPulseBeatMeetEchoForkFront.lean) and [full history](../../../Rule30/GridRevisitVisitQuadPulseBeatMeetEchoForkSource.lean) show what the final port sees from tick zero. Its train has the operation duration divided by twelve, plus four times the selected output count, followed by F. No late start of the observer is needed.
 
 The two operands in this example are supplied at initialization. The generated gate controls later arithmetic. Repeatedly directing future commands with independently evolving memory remains an open construction problem.
+
+## Fixed alarm with an endless input clock
+
+The same command also works with an uninterrupted supply of Q from the period-20 east. Replace the finite input with this clock and align the detector once. On this board the low branch passes the clock forever. The high branch emits the duration pulses and \(4W\) more pulses, followed by F. The receiver therefore gets a genuine distinction between an endless run and a finite count.
+
+The detector compares cells 0 and 1 at any tick t with cells 12 and 13 twelve ticks later. Any difference is a report. This fixed local observation runs continuously from tick zero, without counting pulses or knowing the command. It sees no reports at all on low and arbitrarily late reports on high. The high case has a proved time window for its first guaranteed observation. This detector recognizes the gate outcome on the clock input. Both outcomes of a *finite* input eventually send F.
+
+```sh
+python -m research.general.grid_revisit.grid_revisit_visit_quad_meet_echo_fork 0 0 1 0 0 --alarm
+python -m research.general.grid_revisit.grid_revisit_visit_quad_meet_echo_fork 0 1 1 0 0 --alarm
+```
+
+With both amounts zero, the first example gives no reports in the replay and the second first disagrees at tick 5481. The simulation checks a finite interval. The [clock supply](../../../Rule30/GridRevisitVisitQuadPulseBeatMeetEchoForkFeed.lean), [two branches](../../../Rule30/GridRevisitVisitQuadPulseBeatMeetEchoForkQuiet.lean) and [stationary criterion](../../../Rule30/GridRevisitVisitQuadPulseBeatMeetEchoForkAlarm.lean) prove the full claims using [the repeated detector](../../../Rule30/LampStopEchoRepeat.lean). On this translated board the raw inputs are at rays counted as ordinary sites `R+753` and `R+751`, and the gate appears at site `R+749` on tick six, where R is the ray advance above.

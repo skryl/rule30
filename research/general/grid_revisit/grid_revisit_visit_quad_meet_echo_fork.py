@@ -95,6 +95,30 @@ def replay(h, op, *, backend="auto", force_high=False, probes=3):
     return Reading(engine, *map(int, data[:3]), pulses//4, marker, n, "".join(data[3+first+count:]))
 
 
+def aligned(op):
+    """Endless Q input, with one fixed alarm aperture for every program."""
+    return Row(op.bits()[::-1], 760, echo.STOCK, toggle.install().right)
+
+
+def alarm(op, *, backend="auto", through=None, flip_gate=False):
+    """Report every observed discrepancy between (0,1) and (12,13) twelve ticks later.
+
+    The returned time refers to the first row of the pair. Finite observations
+    are only a check of the corresponding all-time Lean criterion.
+    """
+    pulses = op.ticks//12+4*op.write
+    start = 12*(pulses % 56)+1896*(pulses//56)
+    if through is None:
+        through = start+2887
+    if through < 0:
+        raise ValueError("expected a nonnegative sampling horizon")
+    edit = (6, op.rays+749) if flip_gate else None
+    windows = ((t, 0, 14) for t in range(through+13))
+    engine, data = sample(aligned(op), windows, backend, flip=edit)
+    times = [t for t in range(through+1) if data[t][:2] != data[t+12][12:14]]
+    return engine, start, through, times
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("h", type=int, help="initial count is 2*h")
@@ -104,8 +128,20 @@ def main():
     parser.add_argument("add", type=int, help="add this amount to the count on low")
     parser.add_argument("--backend", default="auto")
     parser.add_argument("--force-high", action="store_true")
+    parser.add_argument("--alarm", action="store_true",
+                        help="replace the finite count h with an endless clock")
     args = parser.parse_args()
     op = Op(args.u, args.v, args.write, args.add)
+    if args.alarm:
+        if args.force_high:
+            parser.error("the alarm replay uses an unedited run")
+        engine, start, through, times = alarm(op, backend=args.backend)
+        print("runner", engine)
+        print("armed silence through tick", start-1)
+        print("observations through tick", through)
+        print("first discrepancy", times[0] if times else "none observed")
+        print("total discrepancies", len(times))
+        return
     out = replay(args.h, op, backend=args.backend, force_high=args.force_high)
     print("runner", out.engine)
     print("inputs at −42, −44", out.u, out.v)

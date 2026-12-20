@@ -15,7 +15,7 @@ set_option maxHeartbeats 1400000
 
 def select (b : Bool) : Digit := if b then 1 else 0
 def lane : Bool → Tape
-  | false => [0,4,3,0,0,0,1,4,4,4,4,4,4,4,1,0]
+  | false => [0,4,4,0,0,0,0,4,4,4,4,4,4,4,1,0]
   | true  => [1,0,4,4,4,4,4,4,4,4,3,3,2,1,4,0]
 
 def update (b : Bool) (w : Word) := w.map fun i => b ^^ i
