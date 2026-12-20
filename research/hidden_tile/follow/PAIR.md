@@ -65,6 +65,20 @@ one evolution. The machine still consumes the stored tape in one direction.
 An unbounded sequence of rewrites and further data-dependent selections
 on the same orbit remains open.
 
+## Connecting the selected address to a second circuit
+
+A 764-cell converter accepts the same launch from the east and exposes
+a period-34 connection at **any** ray j. All cells west of j are freely
+chosen. For the first matching k, the output is the usual 20-bit low
+code at tick 744 + 340 k. Every earlier tick supplies the effective
+phase-34 pair, starting at phase 22. Without a match the pair continues
+forever. Western circuits can therefore wait for this computed delay
+without knowing the winning address or even whether one exists.
+
+For F = `1011` and G = `0111` the converter produces its first low code
+at tick 1,424. The [replay](hidden_tile_follow_pair_bridge.py) watches
+the effective pair until its first departure and then checks all 20 bits.
+
 ## Verification
 
 * [Disjoint masks and certificate checker](../../../Rule30/HiddenFollowPair.lean),
@@ -75,8 +89,12 @@ on the same orbit remains open.
   [simultaneous inputs](../../../Rule30/HiddenFollowPairStore.lean).
 * [First hit, output and causal check](../../../Rule30/HiddenFollowPairAlarm.lean)
   and [one-site queries and continuation](../../../Rule30/HiddenFollowPairProbe.lean).
+* [17-to-34 converter](../../../Rule30/HiddenFollowPairBridge.lean)
+  and its [certificate](../../../Rule30/HiddenFollowPairBridgeCheck.lean),
+  with 1,666 checked prefixes across 592 stages. See
+  [the generator](hidden_tile_follow_pair_bridge_proof.py).
 
-The two new transfer tables represent 60,683 prefixes across 410 stages,
+The two slot transfer tables represent 60,683 prefixes across 410 stages,
 including endpoints. The [generator](hidden_tile_follow_pair_proof.py)
 first projects possible rows forward, then computes sufficient prefixes
 backward. Lean separately checks each transition and every input branch.
@@ -86,7 +104,9 @@ Run from the repository root after building `orbit_fast`.
 
 ```sh
 python -m research.hidden_tile.follow.hidden_tile_follow_pair 1011 0111 0110 --diagnostic
-python -m unittest discover -s tests/python/hidden_tile -p 'test_hidden_tile_follow_pair.py'
+python -m research.hidden_tile.follow.hidden_tile_follow_pair 1011 0111 0110 --direct
+python -m research.hidden_tile.follow.hidden_tile_follow_pair_bridge 1011 0111
+python -m unittest discover -s tests/python/hidden_tile -p 'test_hidden_tile_follow_pair*.py'
 ```
 
 The simulator scans all ticks up to a bound depending only on the input

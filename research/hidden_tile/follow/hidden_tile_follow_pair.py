@@ -36,6 +36,26 @@ def install(f, g, w):
     return Row(lower+upper, 16-len(lower), WORDS[0][::-1], slot(0, 0))
 
 
+def board(f, g, w):
+    """Set one raw query bit per slot on a board prepared solely from g and w."""
+    x = install("0"*len(binary(f)), g, w)
+
+    def advance(bits, edge):
+        n = len(bits)
+        p = int((bits+edge[:4])[::-1], 2)
+        for _ in range(2):
+            p ^= p >> 1 | p >> 2
+        return f"{p:0{n+4}b}"[::-1][:n]
+
+    start = x.start+2
+    data = list(advance(x.data, x.right))
+    for k, a in enumerate(f):
+        data[199+390*k-start] = a
+    left = advance(x.left[::-1], x.left[::-1])[::-1]
+    right = advance(x.right, x.right)
+    return Row("".join(data), start, left, right)
+
+
 def scatter(payload):
     """Put payload[k] at western relay position 16+34*k. Leave other bits zero."""
     return "0"*16 + ("0"*33).join(binary(payload))
@@ -49,10 +69,10 @@ class Result:
     flipped: str | None
 
 
-def replay(f, g, w, *, backend="auto", diagnostic=False):
+def replay(f, g, w, *, backend="auto", diagnostic=False, direct=False):
     """Use the actual first detector hit to locate the two earlier samples."""
-    x = install(f, g, w)
-    through = 1291+2652*max(0, len(f)-1)
+    x = board(f, g, w) if direct else install(f, g, w)
+    through = (1289 if direct else 1291)+2652*max(0, len(f)-1)
     engine, t = first(x, "1100110", through, backend, site=2)
     if t is None:
         return Result(engine, None, (), None)
@@ -71,8 +91,10 @@ if __name__ == "__main__":
     parser.add_argument("w", help="one western payload bit per address")
     parser.add_argument("--diagnostic", action="store_true",
                         help="flip site 15 in a separate comparison run")
+    parser.add_argument("--direct", action="store_true",
+                        help="start with literal query pins at sites 199 + 390 k")
     args = parser.parse_args()
-    r = replay(args.f, args.g, scatter(args.w), diagnostic=args.diagnostic)
+    r = replay(args.f, args.g, scatter(args.w), diagnostic=args.diagnostic, direct=args.direct)
     print(r.backend, "first detector match", r.tick)
     if r.tick is not None:
         print(f"site 15 at {r.tick-26}", r.values[0])

@@ -6,7 +6,7 @@ import unittest
 from research import REPO_ROOT
 from research.general.orbits.orbits import EXE, sample
 from research.hidden_tile.follow.hidden_tile_follow_pair import (
-    DATA, QUERY, install, replay, scatter, slot,
+    DATA, QUERY, board, install, replay, scatter, slot,
 )
 from research.hidden_tile.follow.hidden_tile_follow_pair_proof import lean
 
@@ -28,6 +28,27 @@ class Pair(unittest.TestCase):
         self.assertEqual(x.data[390:], slot(0, 1)+slot(1, 0))
         with self.assertRaises(ValueError):
             install("00", "1", "")
+
+    def test_direct_board(self):
+        for f, g, w in (("", "", ""), ("0", "1", ""), ("1", "1", "01"),
+                        ("1111", "0111", "110"), ("1001", "1010", "011001")):
+            y = board(f, g, w)
+            z = board("0"*len(f), g, w)
+            self.assertEqual([i+y.start for i, (a, b) in enumerate(zip(y.data, z.data))
+                              if a != b], [199+390*k for k, b in enumerate(f) if b == "1"])
+            lo = y.start-2*len(y.left)
+            hi = y.start+len(y.data)+2*len(y.right)
+            old = list(install(f, g, w).cone(lo, hi, 2))[-1]
+            self.assertEqual(old, tuple(y[i] for i in range(lo, hi+1)))
+
+    @unittest.skipUnless(EXE.is_file(), "build orbit_fast")
+    def test_direct_scan(self):
+        p = scatter("0110")
+        for f, t, values in (("0000", None, ()), ("1011", 6593, ("1", "1")),
+                             ("0001", 9245, ("0", "0"))):
+            h = replay(f, "0111", p, direct=True, diagnostic=True)
+            self.assertEqual((h.tick, h.values), (t, values))
+            self.assertEqual(h.flipped, None if t is None else "0")
 
     def test_idle(self):
         x = install("0101", "1010", "101")

@@ -7,6 +7,9 @@ The delay determines which table entry is crossing the station.
 That entry's literal appears at −175, then its own instruction uses
 the live bit. Subsequent entries pass in sequence.
 
+For generated register addresses and fully disjoint request masks,
+see [two additional sources](INDIRECT.md).
+
 ## Two runs on the same table
 
 In these examples only one input operand changes. A probe requests

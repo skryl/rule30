@@ -16,10 +16,10 @@ BASE = 24126
 TAPS = (551, 547, 542, 540, 532, 539, 536, 539, 534, 541, 539, 537, 544, 544, 545, 543, 544)
 
 
-def _place(word):
+def _place(word, p=4):
     pieces = []
     for i, c in enumerate(map(int, word)):
-        pieces.append(f"{phase.layers(c)[(4+13*i)%34]:0{phase.SPAN[c]}b}"[::-1])
+        pieces.append(f"{phase.layers(c)[(p+13*i)%34]:0{phase.SPAN[c]}b}"[::-1])
     return "".join(reversed(pieces))
 
 
@@ -57,6 +57,9 @@ def _cell(op, n):
 
 
 def _tape(entries):
+    for j, value in entries.items():
+        if j < 1 or len(value) != 2 or value[0] not in "01" or value[1] not in unary.PLATES:
+            raise ValueError("use a positive address with one data bit and one opcode")
     # Order is outward, toward more negative sites. The header
     # and program slots have no dependency on the eastern operands.
     end = 2*(1+max(entries, default=0))
@@ -71,9 +74,6 @@ def _tape(entries):
 def install(a, b, stored, mask, entries):
     if len(binary(a)) != len(binary(b)) or len(binary(stored)) != len(binary(mask)):
         raise ValueError("supply equal operand lengths and equal stored and mask lengths")
-    for j, value in entries.items():
-        if j < 1 or len(value) != 2 or value[0] not in "01" or value[1] not in unary.PLATES:
-            raise ValueError("use a positive address with one data bit and one opcode")
     program, left = _tape(entries)
     read = f"{phase.layers(1)[18]:01194b}"[::-1]
     header = _place("01"*5+"1"*11+"0")

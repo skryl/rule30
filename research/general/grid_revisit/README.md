@@ -6,6 +6,9 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+A [live signed register](INDIRECT.md) now controls which literal and
+opcode reach a fixed station. A separate one-cell probe selects any
+enabled entry in the same kind of table.
 A [computed address](JUMP.md) selects an independently stored literal
 and opcode at a fixed station. The opcode uses the live literal.
 If no probe succeeds, the detector remains silent forever.

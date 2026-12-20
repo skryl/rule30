@@ -59,3 +59,7 @@ proves the intermediate equality and recovery.
 the gates and periodic exteriors.
 [Physical](../../../Rule30/BobbinRelayRailHiddenPhysical.lean)
 places the events and diagnostic on forward Rule 30 rows.
+
+[Longer storage](PROFILE.md) preserves a generated bit through an
+arbitrary number of common visible updates and gives a single orbit
+with infinitely many scheduled reads.
