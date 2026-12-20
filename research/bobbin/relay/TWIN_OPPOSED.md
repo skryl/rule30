@@ -138,8 +138,9 @@ is high exactly on the last round with J positive. The AVX replay
 samples the echo directly and verifies the countdown stock at
 tick 122 before evaluating the much later samples by inverse scan.
 
-The second observation is still scheduled. Its last high has not
-yet been connected to another conditional record on the same row.
+This particular countdown still requires a scheduled observation.
+A [different adapter](TWIN_TWICE.md) supports two conditional
+writes with fixed physical coordinates and direct forward samples.
 
 ## Reproduction
 

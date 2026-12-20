@@ -139991,3 +139991,10 @@ audit_batch {
 #print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.enter
 #print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.quiet
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.incoming
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.live
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.steer
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.hushed
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.edited
+}

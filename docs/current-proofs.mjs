@@ -34,8 +34,21 @@ const guard=(file,name,line)=>[file,name,"4d85849730bc9003a48d4bc6e9c38f2edaaaee
 
 const sentry=(file,name,line)=>[file,name,"0394680fe931aa049ddc5f914d5d847d31552134",line];
 
+const probe=(file,name,line)=>[file,name,"41e0e92a205206a02bbad72e2150d40c6027e3d6",line];
+
 export const currentProofs={
   tags:[
+    ["One letter returns through a complete gate program",[
+      ["Choosing the instructions independently","Each instruction occupies its own 456-cell packet. Changing one operand leaves all the other packets intact.",probe("TrackSpoolSpindleThreadBoard","Thread.separate",74)],
+      ["The output starts the next pass","A generated letter goes through a row of gates. Its output returns in the original input format. Each later pass repeats a fixed gate program forever on an ultimately periodic background. This path handles the high branch with a single 1 as its payload.",probe("TrackSpoolSpindleThreadForever","Thread.forever",54)],
+      ["What the next pass remembers","Change the generated cell on one pass and the following gates use the replacement. One bit survives between passes. Feeding back an arbitrary queue of letters remains open.",probe("TrackSpoolSpindleThreadForever","Armed.cause",57)],
+    ]],
+    ["How hard is it to predict five-rule source exhaustion?",[
+      ["Choosing one of three arithmetic branches","The low digit of a population of repeated words chooses one of three rules. Each rule can select its own multiplier, addition and successor. The program consumes a control block at each choice.",probe("BobbinLogicTailTrioCall","Trio.binary",82)],
+      ["An exponent test on a binary queue","The source starts with 5ᵏ + 3 copies of a block. Divide k by five until its last base-five digit is nonzero. For the promised digits 1 and 3, the same bounded program empties the queue for 1 and keeps running for 3.",probe("BobbinLogicReturnValuationProgram","Valuation.bounded",110)],
+      ["A lower bound for a finite-state reader","For any s, one program with 6s + 2 calls defeats every s-state finite automaton that tries to predict exhaustion by scanning the initial binary queue. The program grows with s.",probe("BobbinLogicReturnValuationDFA","Valuation.lower",88)],
+      ["The missing reusable controller","Two reusable control words satisfying five specific return conditions would make one program work for all input sizes. The theorem assumes those conditions. Finding the words remains open.",probe("BobbinLogicReturnValuationDriver","Valuation.uniform",68)],
+    ]],
     ["A generated pair feeds the eight-rule decoder",[
       ["Two nearby letters interact","On a moving port, two encoded letters a and b return as a and (a AND NOT b). Repetition keeps the first letter. The second alternates when a is high and clears when a is low.",sentry("TrackSpoolSpindleDuetPeriodic","Duet.forever",99)],
       ["Connecting the pair to an actual command","After any chosen number of iterations, a NAND gate consumes the generated pair. Its encoded output enters the first command of the tag interpreter. One cell can switch a decoded output between a single zero and the program payload.",sentry("TrackSpoolSpindleDuetWitness","Duet.toggled",42)],
@@ -220,6 +233,27 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Two tests choose a single physical output",[
+      ["One count takes three branches","The cell at site 2 on tick 1 tests whether the rear count J is one. The cell at site 5,649 on tick 556 tests whether J is zero. This encoding uses a preparation phase that varies with J.",probe("BobbinRelayRailTwinStageRaceOpposedTwiceFamily","Family.controls",52)],
+      ["What comes out","Starting at tick 182 and site −85, sample every 15 ticks and move 15 sites east per sample. Count the highs before the first low. For J equal to zero, one or at least two, the count is 265, 0 or the front count plus 265. The whole readout recurs 88 sites west every 180 ticks.",probe("BobbinRelayRailTwinStageRaceOpposedTwiceFamily","Family.read",60)],
+      ["Testing both controls","In copies of the run, force the early enable bit and the later pair of clear bits independently. Their four settings give the predicted outputs. The original run needs no edits.",probe("BobbinRelayRailTwinStageRaceOpposedTwiceFamily","Family.experiment",64)],
+      ["A separate countdown after the branch","A different encoding preserves the updated rear count through a repeated decrement. For a positive input j the signal changes at round 154j + 13. Reading this signal takes exponentially long and its site moves.",probe("BobbinRelayRailTwinStageRaceOpposedBridgeGrid","Square.countdown",48)],
+    ]],
+    ["A computed decision starts a stationary program",[
+      ["Reading a comparison into a register","Two input words generate a countdown from their Hamming distance and an optional address. The first zero test becomes the starting bit for a HOLD, FLIP and READ program. A 28-cell detector fires exactly on high READs.",probe("GridRevisitPhaseForkWakeShieldFinite","Shield.distance",79)],
+      ["Why the detector can run from tick zero","Each identity relay takes 180 ticks across 246 cells. Enough relays keep the detector in a known region throughout setup. The proof also checks the moving pulse and the final 17-tick transfer.",probe("GridRevisitPhaseForkWakeShieldStart","Shield.quiet",55)],
+      ["The same two backgrounds at every width","An alternating left tail and an all-zero right tail suffice for every finite program and every input size. The installer uses the nominal timing, independent of the computed count.",probe("GridRevisitPhaseForkWakeShieldFinite","Shield.exteriors",66)],
+      ["Running a repeating program","An infinite instruction stream can also use the generated initial bit. Each READ observes site −19, and the detector reports high reads without a timed start. The register still stores just one bit.",probe("GridRevisitPhaseForkWakeShieldProgram","Shield.physical",97)],
+      ["Rereading a different register at every event","An 18-cell circuit on moving rays subtracts one modulo eight at each 272-tick countdown event. The next event uses the updated state. The circuit has eight states and the supply of events is finite.",probe("GridRevisitPhaseForkWakeSubtractHoldEpochRotor","Live.repeat",165)],
+      ["Testing the stored result","Changing one of the freshly computed digits changes the later states. The same edit leaves the source countdown and its payload intact.",probe("GridRevisitPhaseForkWakeSubtractHoldEpochRotorEdit","Live.future",123)],
+    ]],
+    ["Adding and subtracting binary words at fixed sites",[
+      ["Writing a register without knowing its value","HOLD, FLIP, CLEAR, SET and READ have equal duration. Only a READ of a high bit can produce the 28-cell marker. A reset can erase either previous value.",probe("LampStopBorrowToggleWriteFinite","Finite.exact_time",99)],
+      ["Adding any number of digits","For each pair of input digits the encoder chooses one operation. The physical register supplies the live carry. After every digit the low result bits and carry give the exact partial sum.",probe("LampStopBorrowToggleWriteMath","Arithmetic.add",49)],
+      ["Subtracting with a live borrow","The same register can propagate a borrow. Each result digit is a raw cell. Feeding two independently generated operands into this one-register encoding is still open.",probe("LampStopBorrowToggleWriteMath","Arithmetic.subtract",62)],
+      ["A stationary less-than alarm","For w-bit inputs a and b, the fixed detector fires at tick 288w + 96 exactly when a is smaller than b. It is silent at every other tick.",probe("LampStopBorrowToggleWriteCompare","Arithmetic.less",63)],
+      ["Testing for zero","Start the borrow high and subtract zero. The final borrow persists exactly when the input is zero. The same detector reports this case.",probe("LampStopBorrowToggleWriteCompare","Arithmetic.zero",67)],
+    ]],
     ["One count controls another",[
       ["A zero test that keeps both answers","In a two-ended pulse train, a zero rear count clears the front count. A positive rear count leaves the front intact. The rear gains ten periods in both cases. Two different end markers remain, so the result still needs a working return path.",sentry("BobbinRelayRailTwinStageRaceOpposedKeepRun","Keep.both",68)],
       ["Choosing each input independently","Choose a capacity N. A uniform preparation accepts any two values i and j up to N and encodes them in separate pulse lengths. The front has a fixed offset for this capacity and the rear uses 154 periods per unit.",sentry("BobbinRelayRailTwinStageRaceOpposedKeepGrid","Grid.square",45)],

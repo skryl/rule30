@@ -5659,3 +5659,5 @@ import Rule30.GridRevisitPhaseForkWakeSubtractHoldEpochRotor
 import Rule30.GridRevisitPhaseForkWakeSubtractHoldEpochRotorEdit
 import Rule30.LampStopBorrowToggleWriteSuffix
 import Rule30.LampStopBorrowToggleWriteEntry
+
+import Rule30.LampStopBorrowToggleWritePin
