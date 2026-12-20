@@ -6,6 +6,10 @@ The other follows a **complete encoded record** through every future
 tick, including the stationary halt signal. All edits occur on separate
 comparison orbits.
 
+For a later one-cell change that does reach the entire alarm, see
+[the moving cursor](SWITCH.md). It takes place while the trit register
+is processing that letter, well after the first three rows.
+
 ## A fresh one-to-four transfer
 
 The observation at tick 60 uses a return of the command packet along
@@ -64,6 +68,13 @@ that time, everywhere on the infinite row. Consequently every later
 Rule 30 cell agrees with that run. The receiver has seen no earlier
 hits. Changing one complete record reverses eventual exhaustion and
 the full periodic alarm train.
+
+[Relay.result](../../../Rule30/LampStopShuttleRelayResult.lean)
+also covers Sail. A complete replacement at tick 54 changes the
+simultaneous epoch-two, three and four displays and the full
+stationary decision. For a fixed input length L and a fixed amount
+of padding, fewer than L initial site probes always leave both
+outcomes possible.
 
 The [fixed code](../../../Rule30/LampStopShuttleWindow.lean),
 [record substitution](../../../Rule30/LampStopShuttleRecord.lean)

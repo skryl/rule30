@@ -3973,3 +3973,26 @@ import Rule30.BobbinRelayShadowGrowth
 
 import Rule30.LampStopShuttleSwitchLog
 import Rule30.LampStopShuttleSwitchWrite
+
+import Rule30.TrackSpoolHerald
+import Rule30.LampStopShuttleSwitchSource
+import Rule30.GridRevisitPhaseXor
+import Rule30.GridRevisitPhaseXorCheck
+import Rule30.GridRevisitPhaseXorFront
+import Rule30.GridRevisitPhaseXorLoad
+import Rule30.GridRevisitPhaseXorAlarm
+import Rule30.GridRevisitPhaseXorOrbit
+
+import Rule30.TrackSpoolHeraldWatch
+import Rule30.BobbinLogicReturnLatch
+import Rule30.BobbinLogicReturnLatchFrame
+import Rule30.BobbinLogicReturnLatchCycle
+import Rule30.BobbinLogicReturnLatchResult
+import Rule30.BobbinRelayShadowControl
+import Rule30.BobbinRelayShadowJoin
+import Rule30.BobbinRelayShadowProgram
+
+import Rule30.TrackSpoolHeraldSweep
+import Rule30.TrackSpoolHeraldTurn
+import Rule30.TrackSpoolHeraldCorrect
+import Rule30.TrackSpoolHeraldFixed

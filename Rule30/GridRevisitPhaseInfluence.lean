@@ -80,7 +80,7 @@ theorem stable (u : ∀i,i<j → x i=y i)
     · rw [e _ (by omega),Int.sub_add_cancel,z.1]
     rw [e _ (by omega),e _ (by omega)]
 
-private theorem reached {d k : Nat} (q : k≤d)
+theorem reached {d k : Nat} (q : k≤d)
     (h : ∀i,i<Dock.port d → run x (d-k) i=Dock.terminal d i) (s : Nat) :
     detector.fires (run x s) ↔ s+k=Dock.date d ∧ run x (d-k) (Dock.port d)=false := by
   let b := run x (d-k) (Dock.port d)

@@ -34,19 +34,24 @@ class Dock:
         return self.deadline + 68*self.size + 158
 
 
-@lru_cache(maxsize=3)
-def west(dock):
-    """Build only the receiver, determined by the deadline and phase."""
+def chain(dock):
+    """The final inversion gate and one-shot detector."""
     n = dock.size
     target = turn._stripe(-198, -194) + turn.MARKER[:-1]
     tape = turn._inverse(target, 1, "00") + "001"
     cold = (turn.WORDS[0]*(3*n+1))[-(78*n+1):]
     terminal = turn._inverse(tape, 68*n+10, turn.DRIVE) + cold
     gate = turn._under(terminal, 69) + turn.packet("I")
-    chain = turn._under(gate, 78) + turn.packet("N")
+    return turn._under(gate, 78) + turn.packet("N")
+
+
+@lru_cache(maxsize=3)
+def west(dock):
+    """Build only the receiver, determined by the deadline and phase."""
+    data = chain(dock)
     d = dock.deadline
     tone = "".join(str(phase.pair(dock.phase+k)) for k in range(d))
-    result = turn._inverse(chain, d, tone) if d else chain
+    result = turn._inverse(data, d, tone) if d else data
     if dock.seam-len(result) != -202-4*(dock.date-1):
         raise AssertionError("incorrect western extent")
     return result

@@ -33,17 +33,18 @@ private theorem equivalent (q : Fin 4) (y : Nat → Bool) (i : Nat) :
       Station.prepend ((eff q.val).testBit 0,(eff q.val).testBit 1) b) q (y 0)
   | succ i ih => rw [ladder,ih];rfl
 
-theorem realized (h : ∀i,i<seam d → x i=receiver p d i)
-    (g : ∀k,k<d → Border (frame x k) (seam d) (p+k)) :
-    ∀i,i<port d → run x d i=terminal d i := by
-  let z := fun r : Nat => terminal d (port d-↑r-1)
+theorem restore {j : Int} {y : Row}
+    (h : ∀i,i<j-↑d → x i=under (tone p) j d y i)
+    (g : ∀k,k<d → Border (frame x k) (j-↑d) (p+k)) :
+    ∀i,i<j → run x d i=y i := by
+  let z := fun r : Nat => y (j-↑r-1)
   have trace (r u : Nat) (e : r+u=d) :
-      ∀ i : Nat, frame x r (seam d-↑i-1)=rewind (tone p) r u z i := by
+      ∀ i : Nat, frame x r ((j-↑d)-↑i-1)=rewind (tone p) r u z i := by
     induction r generalizing u with
     | zero =>
       intro i
-      rw [Ruler.origin,h _ (by omega),receiver,under,
-        show (port d-↑d-(seam d-↑i-1)-1).toNat=i by unfold seam;omega,show u=d by omega]
+      rw [Ruler.origin,h _ (by omega),under,
+        show (j-↑d-((j-↑d)-↑i-1)-1).toNat=i by omega,show u=d by omega]
     | succ r ih =>
       obtain ⟨q,b,v⟩ := (g r (by omega)).small
       apply Restart.recover b (y:=rewind (tone p) (r+1) u z)
@@ -51,10 +52,15 @@ theorem realized (h : ∀i,i<seam d → x i=receiver p d i)
       rw [equivalent,v,ih (u+1) (by omega)]
       rfl
   intro i hi
-  have a := trace d 0 rfl (port d-i-1).toNat
-  rw [frame,show seam d-↑(port d-i-1).toNat-1+↑d=i by unfold seam;omega,rewind] at a
+  have a := trace d 0 rfl (j-i-1).toNat
+  rw [frame,show (j-↑d)-↑(j-i-1).toNat-1+↑d=i by omega,rewind] at a
   dsimp only [z] at a
-  rwa [show port d-↑(port d-i-1).toNat-1=i by omega] at a
+  rwa [show j-↑(j-i-1).toNat-1=i by omega] at a
+
+theorem realized (h : ∀i,i<seam d → x i=receiver p d i)
+    (g : ∀k,k<d → Border (frame x k) (seam d) (p+k)) :
+    ∀i,i<port d → run x d i=terminal d i :=
+  restore h g
 
 theorem finite (p d : Nat) :
     Past (receiver p d) (base (Turn.extent (size d) 78)-4*↑d) := by

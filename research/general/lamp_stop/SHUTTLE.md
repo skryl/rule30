@@ -1,5 +1,9 @@
 # Mixed inputs with a stationary exhaustion signal
 
+See [the moving cursor](SWITCH.md) for the generated register at each
+letter and a one-cell change that gives the complete epoch-three
+display and alarm of an altered source.
+
 See [generated records and their causal effect](RECORDS.md) for the
 earlier observation at ticks 0, 1 and 54 and complete record changes
 that reverse the stationary signal.

@@ -6,6 +6,9 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+An [autonomous parity register](XOR.md) consumes adjacent raw inputs
+every 1776 ticks. Changing just one live operand at any visit reverses
+whether the fixed detector ever fires.
 [Two adjacent inputs](PAIR.md) control one fixed alarm by material
 implication. The same gate appears inside the moving register.
 A [moving register](FOLD.md) repeatedly updates one raw bit by
