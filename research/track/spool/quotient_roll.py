@@ -5,6 +5,8 @@ from functools import cache
 
 from research import REPO_ROOT
 from research.general.lamp_stop.octave_half import cycle
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
 from research.track.spool import quotient_charge as charge
 
 
@@ -52,8 +54,59 @@ def certificate(write=False):
         raise AssertionError(f"certificate mismatch in {file}")
 
 
+def initial(word):
+    if len(word) < 2:
+        raise ValueError("the generated queue needs at least two symbols")
+    code = charge.data(word)
+    phase = (-146-68*charge.pace.age(code)) % 4352
+    old = charge.board(word)
+    layer = layers()[phase]
+    if old & 1 != (layer >> 2):
+        raise AssertionError("rail mismatch")
+    raw = old << 2 | layer
+    width = charge.pace.width(code)+3715+715
+    return Row(f"{raw:0{width}b}"[::-1], -715)
+
+
+def end(word, flip=False):
+    return charge.end(word) + ((word[1] == "0") ^ flip)
+
+
+def decode(n, t):
+    """Numerical reading of the resulting queue. n excludes both consumed heads."""
+    a = charge.pace.age(charge.data("0"*(n+2)))
+    amount = t-549-68*a
+    tail = f"{amount//2176:0{n}b}"[::-1] if n else ""
+    return tail+("1" if amount//68 % 2 else "")+("0" if amount % 2 == 0 else "")
+
+
+def probes(word, flip=False):
+    a, r, s = charge.pace.contact(charge.data(word)), charge.end(word), end(word, flip)
+    return [(a, a-156, 1), (r-1, r-713, 1), (r, r-713, 1), (s, s-711, 1),
+            (s+1, s-714, 1), (s+2, s-713, 1)]
+
+
+def replay(word, backend="auto", *, flip=False):
+    if not EXE.is_file():
+        raise RuntimeError("build orbit_fast for full replay")
+    windows = probes(word, flip)
+    return sample(initial(word), windows, backend, flip=windows[2][:2] if flip else None)
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument("word", nargs="?", help="mixed generated queue of at least two symbols")
     parser.add_argument("--lean", action="store_true")
+    parser.add_argument("--run", action="store_true")
+    parser.add_argument("--flip", action="store_true", help="toggle the generated second control")
     args = parser.parse_args()
-    certificate(args.lean)
+    if args.lean or not args.word:
+        certificate(args.lean)
+    if args.word:
+        t = end(args.word, args.flip)
+        print("second departure", t, "queue", decode(len(args.word)-2, t))
+        if args.run:
+            engine, samples = replay(args.word, flip=args.flip)
+            print(engine, "diagnostic" if args.flip else "ordinary orbit")
+            for (t, x, _), value in zip(probes(args.word, args.flip), samples, strict=True):
+                print(t, x, value)
