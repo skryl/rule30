@@ -2,8 +2,8 @@ import unittest
 
 from research.bobbin.logic_return.bobbin_logic_return import replay as literal
 from research.bobbin.logic_return.bobbin_logic_return_cycler import (
-    BUD, CHARGED, GATE, HISTORY, PLAIN, TAIL, Cycler, bank, branch, feedback, growth,
-    instruction, replay,
+    BUD, CHARGED, GATE, HISTORY, LETTERS, MIDDLE, PLAIN, TAIL, Cycler, bank, branch, feedback, growth,
+    instruction, mix, replay,
 )
 from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import State, scan, send
 
@@ -84,6 +84,20 @@ class TestCycler(unittest.TestCase):
                     self.assertEqual(q, p)
                 self.assertEqual(c, tuple(map(int, '222223'*(5+n)+'22222')))
         self.assertEqual(feedback(4, 1, 4), (2876405, 174, 1093723989, State(0, word*12)))
+
+    def test_mixed_pulses(self):
+        def digits(word):
+            return tuple(map(int, ''.join(LETTERS[x] for x in word)))
+
+        for push, subst in [(0, ('AB', 'ABB')), (2, ('BA', 'BAA'))]:
+            for x, dest in zip('AB', subst):
+                word = digits(x)
+                for p in map(int, str(push)+MIDDLE[1:]):
+                    q, word = send(p, word)
+                    self.assertEqual(q, p)
+                self.assertEqual(word, digits(dest))
+        self.assertEqual(mix('1'), (2870880, 174, 1091486349,
+                                    State(0, digits('A'+'BA'+'BAA'+'B'))))
 
     def test_instructions(self):
         self.assertEqual([instruction(x) for x in '3 3:4 4 2:1 1 3:1'.split()],

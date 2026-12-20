@@ -107,4 +107,61 @@ theorem key (a : Slot α n) :
     ((code a).map Inst.key).filterMap id=[a.key] := by
   simp [code,repeatPlus,plus,debit,pick,List.filterMap_replicate]
 
+/-! The same instructions can add either of two chosen amounts at
+an externally specified flag and subtract a nonzero common debit. -/
+namespace Trim
+
+def gap (a : Branch α n) := max a.low.val a.high.val - min a.low.val a.high.val
+
+def code (a : Branch α (n+1)) (d : Nat) : Program (Option α) :=
+  repeatPlus true (min a.low.val a.high.val) ++
+    (pick a :: (repeatPlus true (gap a) ++
+      (repeatPlus false (n-max a.low.val a.high.val) ++
+        (List.replicate d debit ++ repeatPlus false (n-d)))))
+
+theorem total (a : Branch α (n+1)) (d : Nat) (hd : d≤n) :
+    (code a d).length=2*n+1 := by
+  simp only [code,repeatPlus,List.length_append,List.length_cons,List.length_replicate,gap]
+  have := a.low.isLt
+  have := a.high.isLt
+  omega
+
+theorem key (a : Branch α (n+1)) (d : Nat) :
+    ((code a d).map Inst.key).filterMap id=[a.key] := by
+  simp [code,repeatPlus,plus,debit,pick,List.filterMap_replicate]
+
+private theorem charge (d i : Nat) (h : Bool) (l : 0<d) :
+    laws v (List.replicate d debit) ⟨i+d,h⟩ ⟨i,false⟩ := by
+  induction d generalizing h with
+  | zero => contradiction
+  | succ d ih =>
+    have r := last v (i+d.succ) h (by omega)
+    rw [show i+d.succ-1=i+d by omega] at r
+    rw [List.replicate_succ]
+    by_cases z : d=0
+    · subst d
+      exact r
+    exact together v r (ih false (by omega))
+
+theorem correct (a : Branch α (n+1)) (d i j : Nat) (h : Bool)
+    (l : 0<d) (e : i+(if h then (target v a).val else 0)=j+d) :
+    legal (input v) (code a d) ⟨i,h⟩ ∧
+    result (input v) (code a d) ⟨i,h⟩=⟨j,false⟩ := by
+  have part := together v (many v true h (min a.low.val a.high.val) i)
+    (together v (query v a _ _)
+      (together v (many v true _ (gap a) _)
+        (many v false _ (n-max a.low.val a.high.val) _)))
+  have add : i+(if h && true then min a.low.val a.high.val else 0)+
+      (if choose v a h && true then gap a else 0) = j+d := by
+    cases h <;> cases b : v a.key <;> by_cases q : a.low.val≤a.high.val <;>
+      simp [target,choose,gap,b,q] at e ⊢ <;> omega
+  rw [add] at part
+  simp only [Bool.and_false,Bool.false_eq_true,if_false,Nat.add_zero] at part
+  have r := together v part (together v (charge v d j _ l) (many v false false (n-d) _))
+  simp only [List.append_assoc,List.cons_append,List.nil_append,Bool.and_false,
+    Bool.false_eq_true,if_false,Nat.add_zero] at r
+  exact r
+
+end Trim
+
 end Rule30.Complexity.Sweep

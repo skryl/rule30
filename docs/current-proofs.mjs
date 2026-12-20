@@ -74,8 +74,16 @@ const costProof=(file,name,line)=>[file,name,"de7f08596b94017bdf31110f2661db9e03
 
 const scanProof=(file,name,line)=>[file,name,"f5141886ee56e9000059addf0e1d2b5a03cc17b9",line];
 
+const tableProof=(file,name,line)=>[file,name,"88ca43027b0ffdcf3fa4da29f5a9b0e1e2837c7d",line];
+
 export const currentProofs={
   complexity:[
+    ["A larger scan and a tree of tables",[
+      ["Six states with arbitrary destinations","Each state can test its own bit. Any two paths can meet. One raw bit gives the final answer after 307,260 ticks per layer plus 13. The initial layout can depend jointly on multiple bits.",tableProof("ComplexitySix","six",14)],
+      ["Let a vote select another table","Count the yes votes at a node and choose the child at that index. The first marked leaf reports a data bit and uses it in two later operations on the same orbit. The reader checks scheduled times.",tableProof("GridRevisitMajorityTreeControl","lookup",85)],
+      ["How large is a nested lookup?","A tree with R explicit leaves uses 3R minus 1 input bits and fewer than 27 times R to the fourth power instructions. Expanding a shared graph to this tree can still cost exponentially many leaves.",tableProof("GridRevisitMajorityTreeBounds","polynomial",65)],
+      ["Find the actual input cells","Every pin holds a single unchanged input. Votes appear twice, to keep later tables aligned. The payload bits appear once.",tableProof("GridRevisitMajorityTreePins","rawPin",56)],
+    ]],
     ["Toward logspace · a countdown chooses the next state",[
       ["Three states with arbitrary branches","Each of three states can choose either destination using one input bit. Branches can merge. One cell reports the final answer after 88,140 ticks per layer plus 13. Preparing the row can mix the input bits.",scanProof("ComplexityThree","three",15)],
       ["One marker means the counter is empty","A physical trigger tests counts from zero through five in 292 ticks. Its output becomes a control bit for the next instruction. No observer steers the run.",scanProof("BobbinLogicTailPrimeWeightTrigger","works",80)],
@@ -198,6 +206,10 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["A generated operand controls growth",[
+      ["One set of clocks, different outputs","A choice carried by the queue changes how many copies it writes after 174 sweeps. It operates on the binary five-rule queue.",tableProof("BobbinLogicReturnCyclerDoublerControl","binaryControl",53)],
+      ["Two types of reproduced letters","A command changes the two substitution rules together. The written letters have the same representation as the inputs. Supplying the next command remains part of the construction.",tableProof("BobbinLogicReturnCyclerMix","advance",82)],
+    ]],
     ["Five-rule Bobbin · writing new operands",[
       ["The running sum writes a new selector","The queue counts weighted matches against a running residue modulo five. On totals 5n or 5n+1, it selects a following word and retains n units. This result is on the source queue.",scanProof("BobbinLogicReturnCyclerLaunch","select",63)],
       ["A writer produces another copy of itself","Each 36-high block writes one or two blocks in the same format. A complete group of five writes six.",scanProof("BobbinLogicReturnCyclerBud","double",63)],
@@ -997,6 +1009,12 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Reuse an index at consecutive tables",[
+      ["One population chooses a record","Watch a pair of sites. The scheduled samples are 00 until the indexed record gives 01 or 10. At that point the selected bit appears on the first site.",tableProof("LampStopCarrier29IndexRead","select",47)],
+      ["An out-of-range read","When the index exceeds the last available record, every sample in this table stays 00.",tableProof("LampStopCarrier29IndexRead","missed",62)],
+      ["The next table keeps the same index","After the read, the original pulse count still reaches the next table. Sending the selected data back as the new address is a separate problem.",tableProof("LampStopCarrier29IndexRead","reused",67)],
+      ["Where to place the next receiver","An additional record shifts the station for the next table 290 sites to the left. Each table has its own stationary receiver.",tableProof("LampStopCarrier29IndexRead","spacing",82)],
+    ]],
     ["A live instruction set and an indexed table",[
       ["All 1,296 signed update tables","For each of four control and input combinations, choose a change of minus one, zero or plus one and a new control bit. Any legal finite script runs in order.",scanProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicStoreFlowScript","execute",79)],
       ["The unmodified operand of each command","A signed script without interleaved active tests needs only one physical input cell per instruction. Changing its bit leaves the rest of the template fixed.",scanProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicStoreFlowBoard","unsigned",140)],
@@ -1138,6 +1156,13 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["Two bits of working storage",[
+      ["Choose from 64 updates","The low bit can use its own value. The high bit can use both stored values. Each pair of truth tables compiles into three operations.",tableProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadGate","correct",60)],
+      ["Read both registers","After n updates the two answers appear at sites 8 and 16 shifted left by 48n. The run takes 84n ticks.",tableProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadFinite","answer",52)],
+      ["Every prefix has a readout","Each intermediate pair is available at its scheduled locations on that same finite run.",tableProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadFinite","finiteRun",30)],
+      ["Run the block indefinitely","A nonempty block of two-bit updates feeds its result to the next iteration. The periodic background depends on the block.",tableProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadRepeat","repeated",68)],
+      ["A source bit starts the program","A bit produced at the first step of the fixed source initializes a live computation. This construction still needs a connection to subsequent source steps.",tableProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadFixed","Fixed.first",47)],
+    ]],
     ["Repeated arithmetic and a second stored bit",[
       ["Repeat an arithmetic block on the same orbit","Choose any nonempty finite block. The last comparison bit becomes the next input flag. The periodic stock depends on the block.",scanProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomBoard","runAll",43)],
       ["A generated signal initializes the recurring program","A mark produced by the source controls the first instruction and the proof follows every subsequent arithmetic cycle. This is a one-way transfer.",scanProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomSource","Live.output",45)],

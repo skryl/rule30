@@ -187,3 +187,60 @@ The second pass consumes both command words. The bank can run again,
 but this calculation does not replenish a new pair of balancing words
 or the 87-sweep driver. All these equations concern the five-rule
 source. They give no intrinsic Rule 30 alarm.
+
+## A register that remembers the command order
+
+A second 87-sweep pulse M is the phase history inside the pilot after
+its first two highs. Use the same M on every pass. Write A = D⁵
+and B = D⁴SD. A command consists of s copies of D before the whole
+register and 5−s after it. The pairs around the register are written
+on the preceding pass.
+
+| Command | s | A writes | B writes | Prepend | Append |
+|---|---:|---|---|---|---|
+| 0 | 0 | AB | ABB | empty | AB |
+| 1 | 2 | BA | BAA | A | B |
+
+The [pass proof](../../../Rule30/BobbinLogicReturnCyclerMix.lean)
+works at every length and in every letter order. A whole A or B
+preserves all 87 cursor values at both addresses. The leading D copies
+choose the address. The trailing copies return it to zero. The M pulse
+first applies A → AB, B → ABB with no surrounding command to initialize
+the register. The next pass reads the first command, if present.
+
+For example, a single A becomes AB. Command 0 then makes ABABBAB.
+Command 1 instead makes ABABAAB. Both have length seven, and the
+respective counts (a,b) of A and B are (3,4) and (4,3).
+
+Each 0 maps the counts to (a+b+1, a+2b+1). A 1 reverses those
+coordinates. From any nonempty seed the initial pulse leaves b positive,
+and every command preserves that property. Consequently the larger
+coordinate identifies the last command, the difference recovers b, and
+the smaller coordinate minus b+1 recovers a. Total population strictly
+increases. [The archive theorem](../../../Rule30/BobbinLogicReturnCyclerMixCounts.lean)
+proves distinct command histories always yield distinct final queue
+registers from a fixed nonempty initial word. This includes histories
+of unequal lengths. The observer's inverse calculation is mathematical.
+The source has no corresponding full decoder here.
+
+The [binary source](../../../Rule30/BobbinLogicReturnCyclerMixRun.lean)
+can use one ordinary address-zero G pulse to convert the final register
+to Gᵃ⁺²ᵇ. This single count can lose information. For the following two
+inputs it still distinguishes the order. Both start with one A.
+
+| Commands in order | Final (a,b) | G count | Initial bits including readout | Sweeps | Commands consumed |
+|---|---|---:|---:|---:|---:|
+| 01 | (12,8) | 28 | 23,780,185 | 348 | 50,342,902,169 |
+| 10 | (8,11) | 30 | 23,780,160 | 348 | 50,342,923,644 |
+
+```sh
+lake build Rule30.BobbinLogicReturnCyclerMixCounts
+python -c 'from research.bobbin.logic_return.bobbin_logic_return_cycler import mix; print([len(mix(c,readout=True).state.ones)//35 for c in ("01","10")])'
+```
+
+The Python compiler takes commands in chronological order. Lean's
+`execute` lists the last command first because the last pair surrounds
+all the others. One delayed pair is prepared at initialization per
+command. Each side depends only on the bit and its date. No word
+depends on the intermediate register. The setup still fixes how long
+the repeated pulse runs.

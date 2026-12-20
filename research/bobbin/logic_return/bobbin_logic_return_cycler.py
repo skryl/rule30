@@ -13,6 +13,8 @@ PLAIN = '44444444444444144444444444444333444414323001201214234444331144433'
 
 BUD = '222223'*6
 GATE = '222223'*5+'22222'
+LETTERS = {'A': '222223'*5, 'B': '222223'*4+'22222'+'222223'}
+MIDDLE = '044444444444444144444444444444144444444443004444444444444414444444444444414444444444440'
 TAIL = '44444444444444144444444444444144444444443030444444444444414444444444444414444444444440'
 
 
@@ -115,6 +117,28 @@ def bank(code, n=1, charged=False):
     body = c.pool.copies(c.text(GATE), n)
     raw, node = c.literal(0, c.pool.pair(setup, body))
     return run(raw, node, 87*len(calls)+(54 if charged else 0))
+
+
+def mix(code, word='A', readout=False):
+    """Read command bits in chronological order. Each pair is written one pass early."""
+    if set(word)-set(LETTERS) or set(code)-set('01'):
+        raise ValueError('expected a binary command string and a word over A,B')
+    c = Cycler()
+    body = c.pool.join(*(c.text(LETTERS[d]) for d in word)) if word else 0
+
+    def delay(k, size):
+        node = c.text('1'*size) if size else 0
+        p = MIDDLE*k
+        return c.convert(p, p, node) if k else node
+
+    for k, bit in enumerate(code):
+        left = 2*int(bit)
+        body = c.pool.join(delay(k, left), body, delay(k, 5-left))
+    n = len(code)+1
+    after = c.convert('00'+TAIL[:-1], '0'+TAIL, 0) if readout else 0
+    setup = c.convert(('0'+MIDDLE[:-1])*n, MIDDLE*n, after)
+    raw, node = c.literal(0, c.pool.pair(setup, body))
+    return run(raw, node, 87*(n+int(readout)))
 
 
 def main():

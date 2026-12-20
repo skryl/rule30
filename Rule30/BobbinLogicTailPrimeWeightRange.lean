@@ -57,17 +57,21 @@ def exitOK (i : Nat) (r : Route) : Bool :=
   valid (register (decide (i=0))) r.between v.back r.hops &&
     decide (charge r.hops=v.after)
 
-theorem works {p : List Hop} {r : Route}
-    (e : v.entrance p=true) (a : v.passage i r=true) (b : v.exitOK i r=true)
+/-- The return time is fixed even if the emerging count is not the input. -/
+def outgoing (i j : Nat) (r : Route) : Bool :=
+  valid (register (decide (i=0))) r.between v.back r.hops &&
+    decide (i+charge r.hops=v.after+j)
+
+theorem transfer {p : List Hop} {r : Route} {j : Nat}
+    (e : v.entrance p=true) (a : v.passage i r=true) (b : v.outgoing i j r=true)
     (hn : 2≤n) (h : Running x n i false) (d : drop x n=v.load s) :
-    Running (steps x v.duration) (n+v.size) i (decide (i=0)) ∧
+    Running (steps x v.duration) (n+v.size) j (decide (i=0)) ∧
     drop (steps x v.duration) (n+v.size)=s := by
   rw [entrance,Bool.and_eq_true,decide_eq_true_eq] at e
-  rw [exitOK,Bool.and_eq_true,decide_eq_true_eq] at b
+  rw [outgoing,Bool.and_eq_true,decide_eq_true_eq] at b
   have first := verify e.1
   have last := verify b.1
   rw [e.2] at first
-  rw [b.2] at last
   obtain ⟨clock,port,u⟩ := Six.carry first hn h.pulses h.mark d
   have y : Mark (steps x (12*v.before)) (n+span v.front)
       ((stack i).reverse++v.input) := by
@@ -87,9 +91,48 @@ theorem works {p : List Hop} {r : Route}
   obtain ⟨clk,tag⟩ := Live.split arrive
   rw [At,stack,train_size] at clk
   rw [stack,train_size] at tag
-  obtain ⟨c,g,z⟩ := Six.carry last (by omega) clk ⟨tag⟩ t
+  have leave {x s : Tape} {n : Nat}
+      (hn : 2≤n) (q : Distance x n i) (m : Mark (steps x (12*i)) n r.between)
+      (l : drop x n=tape v.back (reserve v.after s)) :
+      Running (steps x (12*v.after)) (n+span v.back) j (decide (i=0)) ∧
+      drop (steps x (12*v.after)) (n+span v.back)=s := by
+    have loadAt : drop (steps x (12*i)) n=tape v.back (fillTrace (stack i) (reserve v.after s)) := by
+      rw [Repeat.before,show trace _ _ _=stack i from q,l]
+      exact last.shift _ _
+    obtain ⟨g,w⟩ := last.issue hn m loadAt
+    have y : Distance x (n+span v.back) (v.after+j) := by
+      rw [Distance,←b.2,Nat.mul_add,steps_add,Nat.add_comm (12*i),
+        Profile.join,reverse_cancel,show trace _ _ _=_ from g,
+        show trace _ _ _=_ from last.through q loadAt,Nat.add_comm i,←append_train]
+    refine ⟨⟨y.split.2,?_⟩,?_⟩
+    · rw [←steps_add,←Nat.mul_add,←b.2,Nat.mul_add,steps_add]
+      exact w
+    rw [Repeat.before,show trace _ _ _=stack v.after from y.split.1,last.after l,
+      reserve,Repeat.packed]
+  have result := leave (by omega) clk ⟨tag⟩ t
   rw [duration,size,steps_add,steps_add,←Nat.add_assoc,←Nat.add_assoc]
-  exact ⟨⟨c,g⟩,z⟩
+  exact result
+
+/-- Check any finite table of final counts. Every entry has the same raw
+    load and the marker always reports whether the input was zero. -/
+theorem drive (limit : Nat) (effect : Nat → Nat) (p : List Hop) (r : Fin (limit+1) → Route)
+    (e : v.entrance p=true)
+    (a : ∀i,v.passage i.val (r i)=true)
+    (b : ∀i,v.outgoing i.val (effect i.val) (r i)=true)
+    (hn : 2≤n) (hi : i≤limit) (h : Running x n i false) (d : drop x n=v.load s) :
+    Running (steps x v.duration) (n+v.size) (effect i) (decide (i=0)) ∧
+    drop (steps x v.duration) (n+v.size)=s :=
+  v.transfer e (a ⟨i,by omega⟩) (b ⟨i,by omega⟩) hn h d
+
+theorem works {p : List Hop} {r : Route}
+    (e : v.entrance p=true) (a : v.passage i r=true) (b : v.exitOK i r=true)
+    (hn : 2≤n) (h : Running x n i false) (d : drop x n=v.load s) :
+    Running (steps x v.duration) (n+v.size) i (decide (i=0)) ∧
+    drop (steps x v.duration) (n+v.size)=s := by
+  apply v.transfer e a _ hn h d
+  rw [exitOK,Bool.and_eq_true,decide_eq_true_eq] at b
+  rw [outgoing,Bool.and_eq_true,decide_eq_true_eq,b.2]
+  exact ⟨b.1,Nat.add_comm ..⟩
 
 def trigger (k : Nat) (p : List Hop) (r : Fin (2*k) → Route)
     (e : v.entrance p=true)
