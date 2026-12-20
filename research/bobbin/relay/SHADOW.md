@@ -115,3 +115,6 @@ establish that a later prefix output, changed alone, steers the next
 instruction. The clock experiment and the program layout use distinct
 seeds. An unbounded feedback mechanism and an intrinsic halt alarm are
 still open.
+
+[Recursive control](RECURSION.md) connects each block result to the
+next scan on an ultimately periodic program supply.

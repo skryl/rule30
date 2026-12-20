@@ -130591,3 +130591,81 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Forecast.universal
 #print axioms Rule30.TrackSpool.Forecast.exhaustion
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.samePart
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.sameBlock
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.stable
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.arranged
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.sameStock
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.At.next
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.At.after
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.returns
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Repeats.close
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Repeats.period
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Repeats.common
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.coded
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Repeats.encoded
+#print axioms Rule30.TrackSpool.Forecast.singleton
+#print axioms Rule30.TrackSpool.Forecast.train
+#print axioms Rule30.TrackSpool.Forecast.detects
+#print axioms Rule30.TrackSpool.Forecast.literal
+#print axioms Rule30.TrackSpool.Forecast.oneBoard
+#print axioms Rule30.TrackSpool.Forecast.recognized
+#print axioms Rule30.LampStop.Mask.entry
+#print axioms Rule30.LampStop.Mask.release
+#print axioms Rule30.LampStop.Mask.writes
+#print axioms Rule30.LampStop.Mask.waiting
+#print axioms Rule30.LampStop.Mask.packet
+#print axioms Rule30.LampStop.Mask.present
+#print axioms Rule30.LampStop.Mask.mark
+#print axioms Rule30.LampStop.Mask.toggle
+#print axioms Rule30.LampStop.Mask.switched
+#print axioms Rule30.LampStop.Mask.project
+#print axioms Rule30.LampStop.Mask.observe
+#print axioms Rule30.LampStop.Mask.waitingAt
+#print axioms Rule30.LampStop.Mask.repeatMarks
+}
+audit_batch {
+#print axioms Rule30.LampStop.Mask.enter
+#print axioms Rule30.LampStop.Mask.leadAt
+#print axioms Rule30.LampStop.Mask.read
+#print axioms Rule30.LampStop.Mask.stream
+#print axioms Rule30.LampStop.Mask.phase
+#print axioms Rule30.LampStop.Mask.first
+#print axioms Rule30.LampStop.Mask.result
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.Mini.periodic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.Mini.recursive
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.Mini.table
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.Mini.fires
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.Mini.switched
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.Mini.next
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.Mini.start
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.Mini.read
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.On.resume
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.On.trial
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.trial
+#print axioms Rule30.HiddenFollow.Phase.Deadline.add
+#print axioms Rule30.HiddenFollow.Phase.Deadline.append
+#print axioms Rule30.HiddenFollow.Phase.Deadline.causal
+#print axioms Rule30.TrackSpool.Forecast.Cases.jump
+#print axioms Rule30.TrackSpool.Forecast.Cases.physicalArray
+#print axioms Rule30.TrackSpool.Forecast.Cases.broadcast
+#print axioms Rule30.TrackSpool.Forecast.Cases.flags
+#print axioms Rule30.TrackSpool.Forecast.Cases.ready
+#print axioms Rule30.TrackSpool.Forecast.Cases.exit
+#print axioms Rule30.TrackSpool.Forecast.Cases.loaded
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Forecast.Cases.wordSize
+#print axioms Rule30.TrackSpool.Forecast.Cases.size
+#print axioms Rule30.TrackSpool.Forecast.Cases.sameWidth
+#print axioms Rule30.TrackSpool.Forecast.Cases.sameEntry
+#print axioms Rule30.TrackSpool.Forecast.Cases.answer
+#print axioms Rule30.TrackSpool.Forecast.Cases.bit
+#print axioms Rule30.TrackSpool.Forecast.Cases.separation
+#print axioms Rule30.TrackSpool.Forecast.visible
+#print axioms Rule30.TrackSpool.Forecast.copies
+#print axioms Rule30.TrackSpool.Forecast.prepared
+#print axioms Rule30.TrackSpool.Forecast.current
+#print axioms Rule30.TrackSpool.Forecast.physical
+}
