@@ -143605,3 +143605,81 @@ audit_batch {
 #print axioms Rule30.LampStop.Quint.Wake.Ripple.digit
 #print axioms Rule30.LampStop.Quint.Wake.Ripple.last
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.table
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.append
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.cost
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.execute
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.all
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.splitTape
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.consume
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.enter
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.signal
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.datum
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.datum
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.prefixRun
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.final
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.out
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.pivot
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.head
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.armed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.corner
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.probe
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.replace
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.bodyScore
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.trial
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.distances
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.addPads
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.literal
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.steady
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.safe
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.clean
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.launch
+}
+audit_batch {
+#print axioms Rule30.LampStop.Quint.Wake.Act.Total.high
+#print axioms Rule30.LampStop.Quint.Wake.Act.Total.low
+#print axioms Rule30.LampStop.Quint.Wake.Act.Total.add
+#print axioms Rule30.LampStop.Quint.Wake.Act.Total.pins
+#print axioms Rule30.LampStop.Quint.Wake.Act.Total.rest
+#print axioms Rule30.LampStop.Quint.Wake.Act.Total.installed
+#print axioms Rule30.LampStop.Quint.Wake.Act.Total.literals
+#print axioms Rule30.LampStop.Quint.Wake.Act.Total.table
+#print axioms Rule30.LampStop.Quint.Wake.Act.Total.fire
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.left
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.aligned
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.corridor
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.boundary
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.copy
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.time
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.handoff
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.finish
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Link.read
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.generated
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.literals
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.raw
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.input
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.copied
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.read
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.finish
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.alarm
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.toTwos
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.recut
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.merge
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.merged
+#print axioms Rule30.Grid.Revisit.Pulse23.msize
+#print axioms Rule30.Grid.Revisit.Pulse23.no01
+#print axioms Rule30.Grid.Revisit.Pulse23.cycle
+#print axioms Rule30.Grid.Revisit.Pulse23.transit
+#print axioms Rule30.Grid.Revisit.Pulse23.gain
+#print axioms Rule30.Grid.Revisit.Pulse23.Op.signal
+#print axioms Rule30.Grid.Revisit.Pulse23.Op.run
+#print axioms Rule30.Grid.Revisit.Pulse23.Release.flip
+#print axioms Rule30.Grid.Revisit.Pulse23.Release.travel
+#print axioms Rule30.Grid.Revisit.Pulse23.Release.internal
+#print axioms Rule30.Grid.Revisit.Pulse23.Release.raw
+#print axioms Rule30.Grid.Revisit.Pulse23.Release.gate
+#print axioms Rule30.Grid.Revisit.Pulse23.Release.parity
+}

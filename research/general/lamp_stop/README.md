@@ -1,5 +1,8 @@
 # A new write on every pass controls the eventual return
 
+[Two successive gates](QUINT_WAKE_MEET.md) report at one stationary
+column. The same detector tests overflow at any finite word width.
+
 [A programmable launch](QUINT_WAKE.md) takes two literal inputs, computes
 any binary Boolean operation and carries the answer to a fixed listener.
 

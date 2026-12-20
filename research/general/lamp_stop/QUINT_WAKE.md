@@ -1,5 +1,8 @@
 # A programmable launch with a recurring wake
 
+[Continue with a second gate](QUINT_WAKE_MEET.md) to use the moving
+result in another instruction and signal its output at one fixed site.
+
 A **252-cell patch** accepts two independently writable bits and any
 two-input Boolean instruction. Rule 30 computes the answer and sends
 it west with a copy of the first operand. The pair continues moving
