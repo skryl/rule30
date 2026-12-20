@@ -76,8 +76,17 @@ A fixed-width branching program can use a fresh permutation selected
 by a bit on each step. The same variable can occur repeatedly in its
 input. A finite program of length `n` has a raw state-0 test after
 `30n` ticks. Starting the east endpoint at `12n+2` puts that test at
-site 0. Its time depends on program length. An always-on detector and
-an autonomous source of future commands require further work.
+site 0. Its time depends on program length. A [fixed detector](QUINT_BINARY.md#the-same-stationary-detector)
+can instead report a selected final state at a single absolute
+location, with silence at every other tick. The same construction
+also supports [one-cell binary commands](QUINT_BINARY.md).
+
+The [formula compiler](QUINT_FORMULA.md) installs two arbitrary
+Boolean formulas in sequence. The first formula leaves a one-cell
+branch. The second uses that bit to compute their conjunction. An
+intervention on the branch changes the final alarm exactly when the
+second formula is true. All future instructions are still prepared at
+initialization. An autonomous source of further commands remains open.
 
 ## Proofs and replay
 

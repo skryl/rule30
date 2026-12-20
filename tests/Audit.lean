@@ -141160,3 +141160,50 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.ClockRail.Launch.first
 #print axioms Rule30.Grid.Revisit.ClockRail.material
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.next
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.center
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.follows
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.initial
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.flips
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.outgoing
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.periodic
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.idle_step
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.split
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.drive
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.pins
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.cycle
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.untouched
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.as_word
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.start
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.align
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.ready
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.computed
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.ordinary
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.supply
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.translated
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.never
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.change
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.start_silent
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.live
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.alarm
+#print axioms Rule30.Grid.Revisit.ClockRail.Trigger.control
+}
+audit_batch {
+#print axioms Rule30.LampStop.Quint.Wire.localize
+#print axioms Rule30.LampStop.Quint.Wire.Stream.agree
+#print axioms Rule30.LampStop.Quint.Wire.Stream.same
+#print axioms Rule30.LampStop.Quint.Wire.Stream.layer
+#print axioms Rule30.LampStop.Quint.Wire.Stream.advance
+#print axioms Rule30.LampStop.Quint.Wire.Stream.command
+#print axioms Rule30.LampStop.Quint.Wire.Stream.redirect
+#print axioms Rule30.LampStop.Quint.Wire.Stream.begin
+#print axioms Rule30.LampStop.Quint.Wire.Stream.recurring
+#print axioms Rule30.LampStop.Quint.Wire.Stream.Repeats.close
+#print axioms Rule30.LampStop.Quint.Wire.Stream.Repeats.common
+#print axioms Rule30.LampStop.Quint.Wire.Stream.one_site
+#print axioms Rule30.LampStop.Quint.Wire.Stream.reused
+#print axioms Rule30.LampStop.Quint.Wire.Stream.next
+#print axioms Rule30.LampStop.Quint.Wire.Stream.live
+#print axioms Rule30.LampStop.Quint.Wire.Stream.periodic
+}

@@ -5889,3 +5889,12 @@ import Rule30.GridRevisitClockRailAnchor
 import Rule30.GridRevisitClockRailField
 import Rule30.GridRevisitClockRailPass
 import Rule30.GridRevisitClockRailWatch
+
+import Rule30.GridRevisitClockRailTrigger
+import Rule30.GridRevisitClockRailInput
+import Rule30.GridRevisitClockRailAlarm
+
+import Rule30.LampStopQuintWireLocal
+import Rule30.LampStopQuintWireStream
+import Rule30.LampStopQuintWirePeriod
+import Rule30.LampStopQuintWireLoop

@@ -59,10 +59,13 @@ def stock(program, j=0):
     """Prepare just the western input, before choosing the live register."""
     if set(program) - set(ACTIONS):
         raise ValueError("expected I, P or Q")
-    align = "1" if j % 2 == 0 else ""
-    data = ""
+    return _prepare(program, CARDS, align="1" if j % 2 == 0 else "")
+
+
+def _prepare(program, cards, data="", align=""):
+    """Reverse individual cards over any remaining western preparation."""
     for op in reversed(program):
-        for pressure, word in reversed(CARDS[op]):
+        for pressure, word in reversed(cards[op]):
             target = align+data+_bits(word)
             data = _inverse(target, 10, _clock(pressure))[len(align):]
     return data
