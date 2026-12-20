@@ -80,6 +80,26 @@ the theorem. A commuting projection gives the required preservation
 of label equality and any irreversible nonconstant projection
 would contradict the conclusion.
 
+## Prior proofs and the scope of this implementation
+
+Trevor Cappallo with Claude gave a [public Lean proof for Rule 30](https://github.com/WolframInstitute/Rule30PrizeKit/pull/614)
+on 7 December 2026. It handles every width N, every label set,
+N ticks and the ordinary fixed grid. The announcement also reports
+a paper proof for the fifteen related sources. The repository here
+contains a separate implementation covering all sixteen in Lean,
+together with the 240 positive cases. No priority claim is intended
+for the sixteen-rule classification.
+
+One can also recover the arbitrary clock and moving grid statement
+from the usual all-width, all-label theorem. Iterate the label
+compatibility m times. The displacement ms is a whole number of
+m-bit blocks, so equality of the output labels holds on the original
+grid as well. Group p successive blocks into a new block of width
+mp, labelled by the tuple of p old labels. After mp ticks this
+tuple labelling respects the usual supercell rule by locality.
+A nonconstant, noninjective label would give such a tuple labelling.
+The direct proof below does not need this reduction.
+
 This concerns total projections on the full shift. An encoding of
 valid words with prescribed neighbours can have collisions on
 invalid words. A simulation required only on such an encoding,

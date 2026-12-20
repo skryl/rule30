@@ -19,14 +19,23 @@ rule for updating the symbols. The input domain here is smaller than in
 the [total decoder theorem](SIXTEEN.md). Only two out of the possible
 words are legal, but we insist on a legal output.
 
-This settles the two-symbol case containing a blank in the subalgebra
-problem discussed by Hudcová and Mikolov in
-[*Computational Hierarchy of Elementary Cellular Automata*](https://arxiv.org/abs/2108.00415)
-(2021). They checked Rule 30 through block size 11. The theorem leaves
-open the general computational chaos conjecture in their Hypothesis 9.
-It does not address two arbitrary nonblank words, a larger alphabet or
-general constraints between neighboring symbols. It also
-leaves Turing universality open.
+This is a second proof of a special case of Trevor Cappallo’s
+[white-block theorem](https://github.com/WolframInstitute/Rule30PrizeKit/pull/724).
+That theorem covers **every** freely concatenable alphabet containing
+a blank. If there is one other word, closure at equal time and space
+scale forces the alphabet to contain all words. See also the
+[four-rule restriction](https://github.com/WolframInstitute/Rule30PrizeKit/pull/663)
+for arbitrary binary alphabets.
+
+Hudcová and Mikolov, [*Computational Hierarchy of Elementary Cellular Automata*](https://arxiv.org/abs/2108.00415)
+(2021), tested Rule 30 through block size 11. Their Hypothesis 9
+has counterexamples. [Cappallo’s Lean construction](https://github.com/WolframInstitute/Rule30PrizeKit/pull/616)
+gives a shift on six symbols at width 48 using nonblank words and
+two emulations for Rule 45 at width 12.
+
+The [single-orbit theorem](BLANK_WIDTH.md) considers a different
+question. Even one particular row can fail to have a tiling, with
+no assumption of closure at all. Turing universality remains open.
 
 ## Try any word
 

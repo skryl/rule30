@@ -32,7 +32,9 @@ the hypothesis.
 [The generalization to sixteen rules](SIXTEEN.md) also handles every
 nonlinear elementary rule permutive in either outer input.
 These are the four symmetry classes of 30, 45, 106 and 154 left
-open in the exact coarse-graining search of Israeli and Goldenfeld.
+unresolved by the original search of Israeli and Goldenfeld.
+The [prior-art discussion](SIXTEEN.md#prior-proofs-and-the-scope-of-this-implementation)
+credits Cappallo’s earlier Rule 30 proof and the announced extension.
 [The classification](../../../Rule30/CoarseClassification.lean)
 also proves that each remaining elementary rule has a nonconstant
 binary projection of width two through nine in the ordinary model.
@@ -59,6 +61,15 @@ on the stationary grid with $p=m$, closure is impossible for every
 $m>1$. This includes every multiple of 32. Try any nonblank word
 alongside the blank. One of the eight possible triples always fails.
 
+**Earlier and stronger closure result.** [Cappallo’s white-block
+theorem](https://github.com/WolframInstitute/Rule30PrizeKit/pull/724)
+settles the case of a freely concatenable alphabet containing a
+blank and at least one other word. Closure forces all words, including
+at clocks divisible by 32. For a positive duration p and offset s,
+iterate m times to restore the grid and regroup p old tiles as a
+single mp-bit tile. The equal-scale result then applies. The
+restricted-clock theorem below is an alternative constructive proof.
+
 **[Free concatenation theorem](../../../Rule30/BlockAlphabet.lean).**
 If there is a positive $n$ such that
 
@@ -74,9 +85,10 @@ then **every** $m$-bit word must be legal.
   case in which neither $m$ nor $p$ is divisible by 32.
 - For any signed shift, $n=m$ works whenever $32$ does not divide $mp$.
 
-The number 32 marks the limit of the verified set of clocks. A multiple
-of 32 has no guarantee of supporting a code. Similarly, an alphabet
-without the all-zero word can behave quite differently. There are
+The number 32 marks the limit of this particular method. An
+alphabet without the all-zero word can behave quite differently.
+[Cappallo’s six-symbol example](https://github.com/WolframInstitute/Rule30PrizeKit/pull/616)
+emulates a shift with 48-cell words. There are
 [recurring records](../../quad/hidden/README.md) on a nonblank background.
 
 ### One small failure

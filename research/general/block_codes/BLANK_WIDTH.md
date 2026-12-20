@@ -111,3 +111,22 @@ The conditions matter. A nonblank periodic western background, a
 bounded observation window, multiple representatives for a symbol,
 a larger alphabet or overlapping readouts can change the problem.
 The theorem leaves Rule 30 Turing universality open.
+
+
+## Connections to earlier work
+
+* The first eight bits and the inverse scan are established tools.
+  See [bair82 and collaborators](https://github.com/WolframInstitute/Rule30PrizeKit/pull/583)
+  for the finite marker tables, and Trevor Cappallo’s
+  [Lemma 11.1](https://hexagonmath.org/pdf/2612.01802v2) for the
+  absence of eventually periodic right tails in limits at the edge.
+  A sequence of blank and nonblank words can itself be aperiodic.
+* [Cappallo’s white-block theorem](https://github.com/WolframInstitute/Rule30PrizeKit/pull/724)
+  concerns every concatenation of a dictionary and closure under
+  a common clock. The width result above needs just one row.
+  [His two-snapshot theorem](https://github.com/WolframInstitute/Rule30PrizeKit/pull/762)
+  uses a finite disturbance of a repeating 0001 background.
+* [Rowland](https://doi.org/10.25088/complexsystems.16.3.239)
+  studies local recurrence and [Gravner and Griffeath](https://doi.org/10.1016/j.tcs.2012.08.028)
+  study edge dynamics and replication. Local recurrence is compatible
+  with a lower bound on the width of exact whole-line tiles.

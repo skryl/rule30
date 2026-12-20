@@ -117,6 +117,9 @@ covers all 256 elementary rules. For each of the other 240, some block
 of width m between two and nine admits a nonconstant binary label
 that follows an elementary rule every m ticks. This includes labels
 that always become zero after one update. [See the Lean proof.](Rule30/CoarseClassification.lean)
+[Cappallo’s earlier proof](https://github.com/WolframInstitute/Rule30PrizeKit/pull/614)
+covers Rule 30 at every width. His [six-symbol example](https://github.com/WolframInstitute/Rule30PrizeKit/pull/616)
+shows that a restricted alphabet can carry a shift.
 
 **Can we just restrict which rows are legal?** Try one blank and
 one nonblank word of the same length, with at least two cells per word.
