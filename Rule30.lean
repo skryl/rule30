@@ -3795,3 +3795,21 @@ import Rule30.BobbinLogicReturnOdometerCut
 import Rule30.BobbinLogicReturnOdometerRead
 
 import Rule30.TrackSpoolBellPanel
+
+import Rule30.TrackSpoolFiveSource
+import Rule30.TrackSpoolFiveHalt
+import Rule30.TrackSpoolFiveBoundary
+import Rule30.TrackSpoolBellClock
+import Rule30.TrackSpoolBellEdit
+import Rule30.TrackSpoolBellRun
+import Rule30.GridRevisitPhaseCounter
+import Rule30.GridRevisitPhaseSample
+import Rule30.GridRevisitPhaseMux
+import Rule30.GridRevisitPhaseInput
+import Rule30.GridRevisitPhaseEdit
+import Rule30.BobbinRelayBankFourLogic
+import Rule30.BobbinRelayBankFourMask
+
+import Rule30.TrackSpoolFiveRails
+import Rule30.TrackSpoolFiveSlots
+import Rule30.TrackSpoolFiveRead

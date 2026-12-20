@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A streamed cross-lane pass](LOOM.md) uses a common receiver for
+every word of a fixed length. Its stationary detector gives the
+post-pass phase, and one generated bit controls its entire future.
+
 For the related three-site gate on the Quick Stop oscillator, see
 [stationary feedback and generated queue inputs](STATION.md) and
 [detecting an empty queue without a timer](FLASH.md).

@@ -6,6 +6,9 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+A [period-34 command](PHASE.md) uses a program of arbitrary length
+to update two raw cells at fixed sites. It tests word equality and
+disjointness at a date determined solely by input length.
 A [four-tick patch](PATCH.md) drives an unbounded register in an
 initially blank region. The low three cells count down modulo eight.
 A [computed report](RECEIVER.md) controls a separate raw register
