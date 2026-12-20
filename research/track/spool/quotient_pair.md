@@ -83,3 +83,13 @@ Each output line gives b, d, the runner, T and eight samples in order.
 The first two are the empty slot and b at T. Next come d and b at S
 before any edits, parity at S + 1, both count bits at S + 8, then OR
 at S + 10.
+
+All four full-board replays of the compact variant matched the eight
+predicted samples on the AVX-512 runner.
+
+| b | d | T | Samples in time order |
+| --- | --- | --- | --- |
+| 0 | 0 | 8,863,742 | `00000000` |
+| 0 | 1 | 8,846,334 | `00101101` |
+| 1 | 0 | 8,909,846 | `01011101` |
+| 1 | 1 | 8,892,438 | `01110011` |

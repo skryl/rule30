@@ -30,6 +30,13 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
 
 ### What can already run on one board?
 
+* The [opening sweeps](Rule30/TrackSpoolSpindlePassFixed.lean) of
+  the **fixed eight-rule program** now run on a single finite seed.
+  Each sweep takes seven ticks. For a nonempty underlying word of
+  length N, divide N by two until it is odd. The board performs two
+  sweeps for each division and two more to reach phase 4. The
+  [reader](research/track/spool/spindle.py) joins the occupied
+  records on a known schedule. The expanding phase comes next.
 * For **any cyclic tag program and finite input**, a
   [single row](Rule30/TrackSpoolQuotientDelaySpreadQueue.lean) shows
   every enable bit and payload after one full sweep. A moving eight-cell
@@ -41,6 +48,9 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
   of ones. The next letter and an arbitrary suffix are visible. One
   tick later the new output controls a flip on that letter. This table
   cannot grow its queue. The proof uses extremely large spacings.
+  A [fourth command](research/track/spool/quotient_pair.md) on
+  inputs of the form `0 b 0 d w` combines a newly written bit with
+  the next head. Two adjacent cells give the sum b + d.
 * A [different timing circuit](research/track/spool/quotient_charge.md)
   stores a conditional 1 and then a conditional 0 in a traveling delay.
   A [local pattern](Rule30/TrackSpoolQuotientDelayPaceChargeSignSource.lean)
@@ -50,8 +60,14 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
   carries an arbitrary natural number and its zero flag through any
   number of installed instructions. The flag selects an operand and
   the updated count goes on to the next instruction. Each branch can
-  hold or increment. A decrement that also restores the zero flag at
-  one remains open.
+  hold or increment. This counter still needs a decrement that
+  restores the zero flag when the value falls from one to zero.
+* A separate [serial circuit](research/general/lamp_stop/DOUBLE_BORROW.md)
+  performs **two conditional decrements** at any finite bit width.
+  With both enabled, the final borrows detect inputs zero and one.
+  A [two-bit register](research/general/grid_revisit/SUBTRACT.md)
+  decrements every 272 ticks forever or accepts a delayed conditional
+  command. Combining arbitrary width with indefinite reuse is open.
 * A [paired register](research/bobbin/relay/TWIN.md) supports independent
   changes to two counts. Its zero observations occur on a schedule.
   Using them to choose the next operation while keeping both counts

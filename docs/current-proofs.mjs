@@ -24,8 +24,30 @@ const sweep=(file,name,line)=>[file,name,"f865716330823e952fc7fe054b02fedd599acd
 
 const ink=(file,name,line)=>[file,name,"7033931047a9d1775813a30d9ef9da9950e8002b",line];
 
+const spindle=(file,name,line)=>[file,name,"f7704f8a8ee703a4151917cdb57fe316cb38aff9",line];
+
 export const currentProofs={
   tags:[
+    ["The opening sweeps of the universal eight-rule program",[
+      ["The actual source program","The initial word comes from the established eight-rule encoding of two-counter programs. One fixed Rule 30 row agrees with its opening sequence of complete tapes and phases. The agreement ends at the first phase-4 tape.",spindle("TrackSpoolSpindlePassFixed","Pass.fixedInput",87)],
+      ["How many sweeps this covers","Take the length of the underlying bit string. Repeatedly halve while even, then include the first odd-length round. Each round contains two sweeps, each lasting seven Rule 30 ticks. The proof is for every nonempty word.",spindle("TrackSpoolSpindlePassFixed","Pass.all",68)],
+      ["Reading only the occupied slots","Each lane starts with one letter. Rule 30 clears unused lanes. The reader checks two command cells per lane and joins the occupied words in order. The clearing schedule was installed using the input length.",spindle("TrackSpoolSpindlePassRead","Pass.bytes",36)],
+      ["A physical phase bit","An extra lane controls the phase reading. A single moving site gives the change to phase 4. The reader needs no division to select that phase.",spindle("TrackSpoolSpindlePassPhase","Pass.phases",70)],
+      ["What one letter does","Eight adjacent cells become a twelve-cell record. Seven ticks later the record yields its original byte. Both changes agree with the corresponding outputs of the source table.",spindle("TrackSpoolSpindle","Spindle.both",81)],
+      ["One letter can travel indefinitely","A separate repeating construction exchanges the two encodings forever on a common ultimately periodic background. The letter moves ten physical sites west every fourteen ticks. This loop carries a single bit.",spindle("TrackSpoolSpindleRun","Live.travel",69)],
+      ["A live change in the first transfer","Intervene on one generated site just after a byte arrives. Its new value changes the following record and all later copies of the bit.",spindle("TrackSpoolSpindleCause","Live.first",73)],
+      ["A live change in the return transfer","Editing one site in the twelve-cell record controls subsequent bytes on the same repeating track.",spindle("TrackSpoolSpindleCause","Live.second",89)],
+    ]],
+    ["A fourth step on the restricted five-command table",[
+      ["Adding two append requests","For a generated prefix 0 b 0 d and any suffix, a written b meets the next queue head d. After eight more ticks, adjacent cells hold their binary sum. This tells the reader how many ones to append.",spindle("TrackSpoolQuotientDelayTrailPairSource","Pair.result",55)],
+      ["Using the two live operands","Change only the newly written slot and the next head. XOR one tick later and OR ten ticks later give the new count for all sixteen combinations of initial and replacement bits.",spindle("TrackSpoolQuotientDelayTrailPairSource","Pair.intervention",80)],
+      ["What the protected suffix cannot hear","Even arbitrary changes at and east of the receiver on every tick after contact leave every first flip on the suffix unchanged. Sending new results into that suffix needs a later interaction.",spindle("TrackSpoolQuotientDelayTrailFence","Format.immune",40)],
+    ]],
+    ["Three writes in the traveling delay",[
+      ["Finding all three events","For the two-command table 1, 0, a moving two-cell history followed by short local tests identifies the three writes in order. A fourth head is visible if the suffix is nonempty.",spindle("TrackSpoolQuotientDelayPaceTripleSign","Triple.follow",107)],
+      ["Which queue this represents","The third event time and suffix length give the remaining tape and the three selected appendants. The numerical reader skips old copies of two head bits.",spindle("TrackSpoolQuotientDelayPaceTripleSource","Triple.source",61)],
+      ["A two-tick difference","Change the generated control for the third append. The last event moves by two ticks, the appended data changes and the next head remains intact.",spindle("TrackSpoolQuotientDelayPaceTripleSource","Triple.feedback",78)],
+    ]],
     ["Three appends into blank cells",[
       ["The five-command example","Cycle through 1, 0, 1, 1, 1. A paired input with spacer zeros generates any four leading bits and any finite suffix. The next three instructions each append a 1 if selected. This table cannot grow the queue.",ink("TrackSpoolQuotientDelayTrailSource","Trail.sweep",41)],
       ["What to look for after 19 ticks","When the moving byte 0x90 first appears, watch three blank slots 19, 17 and 15 sites behind the moving point. After 19 ticks they hold a left-packed run of zero to three ones. The next letter and the entire suffix are visible too.",ink("TrackSpoolQuotientDelayTrailSource","Trail.identified",98)],
@@ -149,6 +171,25 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Passing one decrement directly into another",[
+      ["An arbitrary number of bits","The incoming command chooses between passing a number through and subtracting one modulo its word size. One bit appears every two ticks. The final borrow reveals underflow.",spindle("LampStopBorrowArithmetic","Borrow.written",68)],
+      ["Changing the borrow midword","At any digit a single cell holds the borrow. Changing it controls how the entire unspent suffix is processed.",spindle("LampStopBorrowLive","Single.override",41)],
+      ["Two successive subtractions","Two enable bits choose two conditional decrements. Each digit takes six ticks. Both results appear side by side before the next digit is processed.",spindle("LampStopBorrowDoubleRead","Double.runBoth",64)],
+      ["The actual handoff","Changing a single first difference alters the bit passed to the second subtraction. The two new borrows control the entire remaining word.",spindle("LampStopBorrowDoubleTrial","Double.intervention",36)],
+      ["Zero and one tests","With both enables high, one flag detects zero and another detects one. These are scheduled observations whose positions depend on word length.",spindle("LampStopBorrowDoubleRead","Double.tests",77)],
+    ]],
+    ["Reusing a small register",[
+      ["An independently programmed truth table","Two data records choose an address before the input register resets. A third record passes through a selected Boolean function of the first two. All sixteen functions are possible.",spindle("GridRevisitPhaseForkWakeTableLogic","Logic.compute",100)],
+      ["Decrementing two stored bits","A generated control can subtract one from a two-bit register modulo four. The control determines the low update and the borrow for the high bit.",spindle("GridRevisitPhaseForkWakeSubtractInput","Subtract.decrement",162)],
+      ["Repeating until a command arrives","The same two moving rays return to the decrement gate every 272 ticks. A delayed command then selects the final conditional decrement.",spindle("GridRevisitPhaseForkWakeSubtractCommand","Loop.final",120)],
+      ["Changing the stored number","Replace the two live storage bits on any ordinary cycle before the command. All later values and the final update follow the replacement.",spindle("GridRevisitPhaseForkWakeSubtractCommand","Loop.write",137)],
+      ["Running without a request","With no request the two-bit decrement repeats indefinitely on fixed periodic exteriors.",spindle("GridRevisitPhaseForkWakeSubtractForever","Loop.forever",67)],
+    ]],
+    ["Keeping control on ordinary forward ticks",[
+      ["Five states, every update","A short program on a moving five-state register realizes any of the 3,125 functions on that set. The rest of the program is available at the next contact.",spindle("BobbinRelayRailTwinStageFiveTotal","Five.allMaps",89)],
+      ["An operand computed inside the loop","A controller generates the repeating sequence 001. Observe tick 14 + 22j at site −13 − 11j. This oscillator moves to the left.",spindle("BobbinRelayRailTwinStageFiveEmitPhysical","Emit.oscillator",65)],
+      ["Forcing a different phase","Changing a single generated operand alters the phase of later observations, including infinitely many subsequent readings.",spindle("BobbinRelayRailTwinStageFiveEmitPhysical","Emit.causal",82)],
+    ]],
     ["Carrying a count from one choice to the next",[
       ["Starting at any natural number","After a fixed loading sequence each stage chooses to hold or increment based on whether the count is zero. An arbitrary instruction sequence needs space for its instructions.",ink("GridRevisitPhaseForkCounterOrbit","Counter.arbitrary",98)],
       ["Testing the branch input","A one-cell change at a live selection changes the input to the next count update according to the instruction table.",ink("GridRevisitPhaseForkCounterControl","Counter.causal",99)],

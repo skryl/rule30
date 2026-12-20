@@ -3,14 +3,16 @@
 A Rule 30 signal can carry a bit beyond the usual pulse word. In both
 cases the first departure from the clock has the same phase, the same
 date and the same 33 leading cells. Cell 33, counting from zero, holds
-the generated bit. Two receivers use it in different ways.
+the generated bit. Several receivers use it in different ways.
 
 * One recovers the register and sends it through another copy of the
   same circuit indefinitely.
 * One combines the bit with two digits of an independently generated
   count. The count can be arbitrarily large.
+* A [two-bit register](SUBTRACT.md) decrements indefinitely until a
+  single delayed request supplies a conditional operation.
 
-Both receivers work without interventions. Changing that one cell is a
+These receivers work without interventions. Changing that one cell is a
 separate diagnostic to check which cell controls the result.
 
 ## Repeated recovery
