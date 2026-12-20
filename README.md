@@ -28,8 +28,22 @@ opposite answers. To repeat the operation, an external process still
 reads the display, selects letters and loads a new board. **The missing
 step is to make those transfers happen on one unedited Rule 30 orbit.**
 
-The [Twin board](research/track/spool/twins.md) goes further on a
-different layout. One Rule 30 run displays the full tapes after two
+Three recent results narrow that gap in different ways.
+
+* [Octave](research/general/lamp_stop/OCTAVE.md) reads the starting
+  counters in binary and reports whether **any three consecutive
+  instructions** reach a stop. It retains the branch decisions needed
+  for this test. The two full updated numbers still need to be preserved.
+* A [two-division board](research/track/spool/quotient.md) passes a
+  generated high to the next output and the stationary detector. Erasing
+  that cell in a diagnostic run changes both. The board covers a specific
+  pair of decrement instructions.
+* A [scripted counter](research/bobbin/relay/FIFTEEN.md) executes
+  increment, hold and guarded decrement on one schedule, preserving
+  every unread order. Its count has no fixed limit. The zero test is
+  visible at a moving site and the orders are installed in advance.
+
+The [Twin board](research/track/spool/twins.md) exposes the full queues. One Rule 30 run displays the full tapes after two
 consecutive counter instructions. A stationary alarm tests the second
 destination using its own copy of the input. It can fire before the
 first tape display returns. A generated bit on the display side

@@ -5,7 +5,7 @@ from random import Random
 import unittest
 
 from research import REPO_ROOT
-from research.general.lamp_stop import octave, octave_compiler
+from research.general.lamp_stop import octave, octave_compiler, octave_feedback
 from research.hidden_tile.follow.hidden_tile_follow_phase import effective
 
 
@@ -63,6 +63,15 @@ class Octave(unittest.TestCase):
                 self.assertEqual(tuple(result(code, i) for i in range(8)), table)
                 if padded:
                     self.assertEqual(len(code), 120)
+
+    def test_outputs(self):
+        self.assertEqual(len(octave_feedback.PULSE), 8)
+        self.assertEqual(len(octave_feedback.BANK), 64)
+        for i in range(8):
+            self.assertEqual(result(octave_feedback.PULSE, i), (i-1) % 8)
+            self.assertEqual(result(octave_feedback.BANK, i), i)
+            self.assertEqual(result(octave_feedback.BANK[8*i+1:], 1), (i+1) % 8)
+        self.assertEqual(list(octave_feedback.points(0))[-1], (198975, -68548, 1))
 
     def test_open_endings(self):
         self.assertEqual(octave.lean(),

@@ -86,8 +86,11 @@ proves reversal of the high bit for every raw survivor. Whether a
 program branches differently on that bit depends on its instruction
 table. An auxiliary projected bitmap is meaningful as a first-step
 decrement output only when the actual command is a decrement.
-Further progress requires routing generated data to an unbounded
-succession of commands rather than a fixed pair.
+[Dual.Axis.result](../../../Rule30/LampStopBankDualAxis.lean)
+needs only one bitmap per counter, with independent lengths and inert
+positions. [Octave](OCTAVE.md) handles three instructions from two
+ordinary binary words. Routing generated data through an unbounded
+succession of commands remains open.
 
 ## Replay
 

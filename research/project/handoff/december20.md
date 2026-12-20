@@ -7,6 +7,29 @@ reusing the display without installing a new board. Do not assume
 the smaller eight-rule tables are universal. Their halting problems
 are decidable on Weave starts.
 
+## Reusing a counter and driving a detector
+
+The [three-instruction theorem](../../../Rule30/LampStopOctaveBinaryAlarm.lean#L70)
+applies to any two-counter program and binary inputs. The detector
+recognizes an absorbing stop by the third step. The controller needs
+only four classes for the first input. It cannot recover arbitrary
+updated counts from these classes. The [recurring controller](../../../Rule30/LampStopOctaveFeedback.lean#L57)
+implements every eight-state transition table with moving reports.
+
+The [division experiment](../../track/spool/quotient.md) provides a
+more direct test of storage. In one pair of instructions on the same
+counter, a generated high is causally necessary for both its successor
+and the stationary alarm outcome. A priority is to bring this array back
+to an independent consumer without a second installed copy.
+
+The [15-trit register](../../bobbin/relay/FIFTEEN.md) escapes the
+[seven-trit transport law](../../bobbin/relay/RIGID.md). Increment,
+hold and guarded decrement share one fixed width and depth. At every
+legal prefix the raw cells give a nonzero test alongside both order
+bits. The next challenge is to let the generated state select a change
+that preserves arbitrarily large counts. Resetting to a Boolean loses
+the old magnitude.
+
 ## Two instructions on one board
 
 The [Twin layout](../../track/spool/twins.md) now covers **two arbitrary

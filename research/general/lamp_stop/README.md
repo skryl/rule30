@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[Octave](OCTAVE.md) gives a stationary three-instruction halt test on
+two binary counters and separate indefinitely repeated eight-state
+transitions with moving one-hot outputs.
+
 [A stationary tag exhaustion signal](SHUTTLE.md) covers arbitrary mixed
 inputs to a restricted, parity-decidable eight-appendant source. It also
 shows three output epochs of the same source on the alarm orbit.

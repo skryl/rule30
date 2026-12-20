@@ -14,6 +14,8 @@ const step=(file,name,line)=>[file,name,"942dedd4c304b9e0f707379dab26818f35526f7
 
 const twin=(file,name,line)=>[file,name,"a1a588b6d71f6046bf6013215d2a8c5ef38c81cc",line];
 
+const verified=(file,name,line)=>[file,name,"c1028513095eb77fe2c0fa3ebf14a32e19b2f78a",line];
+
 export const currentProofs={
   tags:[
     ["Two counter instructions on one eight-rule run",[
@@ -82,6 +84,23 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Three instructions with a stationary alarm",[
+      ["Where the third instruction lands","Octave reads the two starting counts as binary strings, once each. It handles any three consecutive instructions, including branches that change which counter is used. A fixed detector fires once if the program has stopped by then and stays silent otherwise.",verified("LampStopOctaveBinaryAlarm","Three.result",70)],
+      ["What the controller remembers","The first input becomes one of four cases, 0, 1, 2 or at least 3. That suffices for three instructions. The final register identifies the destination label. It cannot supply both full updated counts for another three steps.",verified("LampStopOctaveBinary","Three.readout",97)],
+      ["Does the first count affect the alarm?","With the first count equal to 0 or 1, change a single generated cell in a diagnostic run. For every second count, the detector now reports the outcome for the opposite first count.",verified("LampStopOctaveBinaryTap","Three.causal",69)],
+    ]],
+    ["Two divisions share a generated mark",[
+      ["One instruction with both numbers in the cells","Represent X and Y by a population of 2ˣ × 3ʸ highs. One board performs any single two-counter instruction. The resulting marker count, the branch bit and the stationary stop event all come from that run.",verified("TrackSpoolQuotientUses","Prime.physical",17)],
+      ["The next display uses the first","If a population is even, keep every second high. Otherwise keep them all. The second display applies that rule to the first display, position by position. The detector fires exactly when the first output population is odd.",verified("TrackSpoolQuotientLinkBoard","Link.two",69)],
+      ["One erased cell turns on the detector","Start with a positive multiple of four highs. At a completed pair, erase the first display’s high. The second high disappears 7,104 ticks later, 2,448 sites west. The same stationary detector changes from silent to firing once.",verified("TrackSpoolQuotientLinkCause","Link.cause",63)],
+      ["What two divisions execute","This board tries to subtract one twice from X while preserving Y. The alarm reports X less than two. Reusing the resulting markers for the next pair without loading a new board remains open.",verified("TrackSpoolQuotientLinkMachine","Machine.two_steps",42)],
+    ]],
+    ["An unbounded count on a fixed schedule",[
+      ["Three operations at the same speed","Two installed bits choose decrement, hold or increment. Every order spans 474 cells and uses 45 inverse scans. At every legal prefix the next count is correct and all unread instructions are restored. Decrement requires a positive count.",verified("BobbinRelayRailFifteenProgram","Fifteen.execute",86)],
+      ["Read three cells together","One Rule 30 row contains the nonzero bit and both order bits at known offsets. The reading time grows exponentially. The command stream is loaded in advance and the observation point moves.",verified("BobbinRelayRailFifteenPhysical","Fifteen.pins",44)],
+      ["Why the older counter needed a new encoding","With the seven-trit marker, the width and number of scans fix the change between two sufficiently large counts. The 15-trit marker allows two different changes on the same schedule.",verified("BobbinRelayRailCountLaw","Force.law",57)],
+      ["How much of a count must survive?","For a count from 0 to N, place a later query in an independent region. Even a decoder allowed arbitrary work needs at least N + 1 possible summaries of the count to answer all permitted equality queries.",verified("BobbinRelayRailCountCapacity","Fixed.lowerBound",25)],
+    ]],
     ["How a second decrement reads the first",[
       ["One bitmap for each counter","A separate compact detector uses a bank of markers for X and another for Y. It handles two live instructions, including a change of counter. The detector can fire at just one date, and only if the resulting label is a stop.",twin("LampStopBankDualAxis","Axis.result",112)],
       ["Removing a surviving mark","Erase one generated high on a trial run. The first test is unchanged and the second reverses. The same fixed detector now reports exactly the stopping behavior of the altered branch.",twin("LampStopBankDualAxis","Axis.cause",131)],
@@ -93,6 +112,12 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Control that persists through later visits",[
+      ["Any transition table on eight states","A fixed table can run forever on periodic material. One of eight cells is high per round. Erasing that high makes subsequent rounds follow the transition from the next numbered state. The eight output positions travel west.",verified("LampStopOctaveFeedback","Stock.feedback",57)],
+      ["A generated bit changes every return","A counter repeatedly adds a fixed amount, subtracts it and feeds the zero test through a NOR gate. The result alternates. Inverting one cell at tick one reverses every later report. Each installed loop has a bounded peak count.",verified("BobbinRelayRailRecountInfinite","Cycle.flipsAll",71)],
+      ["One site chooses a later lookup","A running bit toggles as the selected record is read. A test write at any split changes the rest of the computation and redirects the lookup, preserving the prefix already counted.",verified("HiddenFollowWanderControl","Count.address",93)],
+      ["A result travels at two speeds","Two possible results first reach each designated station at different times. The separation grows by 6,177 ticks from one station to the next. Lean excludes earlier reports at each station.",verified("HiddenFollowWanderWatch","Speed.watch",22)],
+    ]],
     ["Reading an address computed during the run",[
       ["Find the first match and run its instruction","Two independent bit strings select the first index where both are high. Rule 30 fetches a stored bit and applies the instruction at that index. The table is loaded in advance.",twin("GridRevisitPhaseDelayRead","Dynamic.reply",36)],
       ["A live bit changes the address","A generated register bit affects the arrival time at the table. In one replay, changing that bit takes the read from address 333 to 335. Both the new value and the new instruction come from the original table.",twin("GridRevisitPhaseDelayChargeTurn","Charge.changed",111)],

@@ -200,7 +200,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"Two unbounded counters suffice for universal computation. A Rule 30 detector can now follow two arbitrary live instructions using one bitmap for each counter. A surviving mark can change the second decision. The next step is to retain the updated counters and repeat the test indefinitely.",
+    summary:"A fixed detector reports whether any two-counter program has stopped within three instructions. A separate board passes generated marks between two divisions. We need both full counts and the next instruction to drive the same process indefinitely.",
     needs:[
       ["Reuse both writes", "Turn the measured transfer and zero test into a repeatable instruction that preserves two independent, unbounded counts."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
