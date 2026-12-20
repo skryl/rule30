@@ -111,6 +111,13 @@ requires at least n − 2 distinct interior words under these equations.
 The control material must therefore represent distance from the head,
 or the layout or phase paths must change. There is also a restriction on how the last controller can grow.
 
+There is a matching [suffix restriction](../../../Rule30/BobbinLogicReturnWingsRackSuffix.lean).
+The exit phases uniquely determine the entering phases of a shared
+suffix. Following the low branch therefore preserves a suffix relation
+until one word reaches position zero. The last two required output
+digits then contradict the final phase translation. This comparison
+includes the first control as well as the later interior controls.
+
 ## Why a unary address fails at the tail
 
 [Pieces.widthCap](../../../Rule30/BobbinLogicReturnWingsRackBound.lean)
