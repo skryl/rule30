@@ -6275,3 +6275,9 @@ import Rule30.LampStopQuintWakeRippleTape
 import Rule30.LampStopQuintWakeRipple
 import Rule30.LampStopQuintWakeRippleMath
 import Rule30.TrackSpoolSpindleAxleStationMemory
+
+import Rule30.LampStopQuintWakeRippleAlarm
+import Rule30.BobbinLogicTailMirrorCarrySelectPair
+import Rule30.BobbinLogicTailMirrorCarrySelectSize
+
+import Rule30.LampStopQuintWakeRippleOutput

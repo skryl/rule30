@@ -143573,3 +143573,35 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Station.simultaneous
 }
+audit_batch {
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.budget
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.space
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.reaches
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.alarm
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.whenFirst
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.position
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.observe
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.interface
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.last
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.applyBoth
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.updateBoth
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.packets
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.replicateCost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.tuningCost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.codeCost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.preimage
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.bounded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.exactSize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.storage
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.binaryData
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Select.binaryHalt
+}
+audit_batch {
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.prepared
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.report
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.fixed
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.tails
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.latency
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.digit
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.last
+}

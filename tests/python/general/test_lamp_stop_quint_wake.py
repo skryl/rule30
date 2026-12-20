@@ -53,6 +53,36 @@ class Wake(unittest.TestCase):
             for k, bits in enumerate(rounds):
                 self.assertEqual(bits, gate_row(16, 2*b+(value ^ (k & 1))))
 
+    @unittest.skipUnless(EXE.is_file(), "build orbit_fast for the four-phase launch sweep")
+    def test_full_launch(self):
+        for g, b, c in product(range(16), range(2), range(2)):
+            row = wake.full(38, g, b, c)
+            phase = (wake.INDEX_BITS >> (2*(4*g+2*b+c))) & 3
+            self.assertEqual(phase & 1, (g >> (2*b+c)) & 1)
+            self.assertLessEqual(wake.EXTRA[g].bit_count(), 2)
+            patch = wake.PATCH[b][phase]
+            _, raw = sample(row, [(6840, 0, len(patch))])
+            self.assertEqual(raw[0], patch)
+
+    @unittest.skipUnless(EXE.is_file(), "build orbit_fast for three-operand launches")
+    def test_independent_three_bit_plates(self):
+        for b, c, d in product(range(2), repeat=3):
+            carry = (b+c+d) // 2
+            total = (b+c+d) % 2
+            for make, pin, expected in [
+                (wake.triple, 19, c+2*(1-total)),
+                (wake.majority, 15, carry+2*(1-d)),
+                (wake.adder, 30, carry+2*total),
+            ]:
+                row = make(38, b, c, d)
+                base = make(38, 0, 0, 0)
+                delta = int(row.data[::-1], 2) ^ int(base.data[::-1], 2)
+                self.assertEqual(delta, (b << 9) | (c << 20) | (d << pin))
+                self.assertEqual(tuple(row[row.start+k] for k in (9, 20, pin)), (b, c, d))
+                patch = wake.PATCH[b][expected]
+                _, raw = sample(row, [(6840, 0, len(patch)), (7200, -120, len(patch))])
+                self.assertEqual(raw, [patch, patch])
+
     def test_later_single_cell(self):
         for b, i in product(range(2), range(4)):
             row = wake.live(0, b, i)

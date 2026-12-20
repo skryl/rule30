@@ -22,6 +22,13 @@ MASKS = (
     0x2000000080000, 0x40000000000, 0x100000004200000, 0x800000000,
     0x80000, 0x2000000000000, 0x42200000, 0x4000000,
 )
+# Extra command sites for the four-phase launch. The tail after the
+# 252-site template is ordinary stock, including the next 848 sites.
+EXTRA = (
+    0, 0, 1 << 40, 1 << 62, 0, 1 << 51, 0, 0,
+    1 << 64, 1 << 56, 0x800000020000, 0, 1 << 54, 0, 1 << 28, 0,
+)
+INDEX_BITS = 0x75D659D265C649EAB51E3912A586A92A
 TAPS = (2, 114, 72, 16, 91, 71, 97, 83, 62, 73, 75, 64, 7, 76, 70, 0)
 
 
@@ -65,6 +72,36 @@ def load(m, g, b, c):
         raise ValueError("expected distance >=24, a four-bit opcode and two input bits")
     data = (TEMPLATE ^ MASKS[g]) | (b << 9) | (c << 20)
     return rail(60*m, bits(data, 252))
+
+
+def full(m, g, b, c):
+    """Execute the indicated two-input gate into the low phase of a full wake."""
+    if m < 0 or g not in range(16) or b not in (0, 1) or c not in (0, 1):
+        raise ValueError("expected a nonnegative distance, a four-bit opcode and two bits")
+    data = (TEMPLATE ^ MASKS[g] ^ EXTRA[g]) | (b << 9) | (c << 20)
+    return rail(60*m, bits(data, 252))
+
+
+def _literal(m, mask, pin, b, c, d):
+    if m < 0 or any(v not in (0, 1) for v in (b, c, d)):
+        raise ValueError("expected a nonnegative distance and three input bits")
+    data = (TEMPLATE ^ mask) | (b << 9) | (c << 20) | (d << pin)
+    return rail(60*m, bits(data, 252))
+
+
+def triple(m, b, c, d):
+    """Three independently writable inputs become b, c and even parity."""
+    return _literal(m, MASKS[10] ^ EXTRA[10], 19, b, c, d)
+
+
+def majority(m, b, c, d):
+    """Three independently writable inputs become b, majority and inverted d."""
+    return _literal(m, MASKS[8] ^ EXTRA[8], 15, b, c, d)
+
+
+def adder(m, b, c, d):
+    """A single full-adder launch with raw operands and retained first input."""
+    return _literal(m, 0x200000001C00000, 30, b, c, d)
 
 
 def alarm(row, through, *, backend="auto"):

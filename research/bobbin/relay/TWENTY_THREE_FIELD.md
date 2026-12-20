@@ -13,6 +13,10 @@ positions in spacetime. No observer needs to supply a computed carry.
 This result does not establish reusable unbounded memory, a fixed
 halt detector or universality.
 
+The [counter extension](TWENTY_THREE_METER.md) uses a different
+final field to accumulate live sums and test underflow on a fixed
+sampling schedule.
+
 ## Replay
 
 ```sh
