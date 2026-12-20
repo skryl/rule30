@@ -45,7 +45,13 @@ least one other word. Require that the raw output of an update consists
 entirely of legal blocks. No particular interpretation of the symbols
 is assumed.
 
-**[Two-symbol theorem](BLANK_PAIR.md).** For exactly two legal words
+**[All-clock two-symbol theorem](BLANK_GAPS.md).** On any orbit with
+a first high site, the ticks admitting a tiling by a blank and any
+one fixed nonblank word have gaps tending to infinity for every
+width above one. Even choosing new block boundaries at each reading
+does not give a bounded-gap schedule.
+
+**[Matching-clock proof](BLANK_PAIR.md).** For exactly two legal words
 on the stationary grid with $p=m$, closure is impossible for every
 $m>1$. This includes every multiple of 32. Try any nonblank word
 alongside the blank. One of the eight possible triples always fails.

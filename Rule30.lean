@@ -7150,3 +7150,8 @@ import Rule30.GridRevisitVisitQuadPulseBeatPeriodic
 import Rule30.GridRevisitVisitQuadPulseBeatSiblings
 
 import Rule30.GridRevisitVisitQuadPulseBeatTower
+
+import Rule30.BlankCodeEdge
+import Rule30.BlankCodeClock
+import Rule30.BlankCodeAlign
+import Rule30.BlankCodeGaps

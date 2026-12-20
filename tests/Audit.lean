@@ -148693,3 +148693,27 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.readings
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.fresh
 }
+audit_batch {
+#print axioms Rule30.BlankCode.rim_add
+#print axioms Rule30.BlankCode.edge
+#print axioms Rule30.BlankCode.follow
+#print axioms Rule30.BlankCode.restless
+#print axioms Rule30.BlankCode.Matches.next
+#print axioms Rule30.BlankCode.Matches.later
+#print axioms Rule30.BlankCode.broken
+#print axioms Rule30.BlankCode.last
+#print axioms Rule30.BlankCode.Switch.low
+#print axioms Rule30.BlankCode.Switch.set
+#print axioms Rule30.BlankCode.Switch.high
+#print axioms Rule30.BlankCode.switch
+#print axioms Rule30.BlankCode.Tiled.shift
+#print axioms Rule30.BlankCode.First.align
+#print axioms Rule30.BlankCode.forbid
+#print axioms Rule30.BlankCode.blocked
+#print axioms Rule30.BlankCode.excludes
+#print axioms Rule30.BlankCode.gaps
+#print axioms Rule30.BlankCode.no_schedule
+#print axioms Rule30.BlankCode.single
+#print axioms Rule30.BlankCode.no_clock
+#print axioms Rule30.BlankCode.no_closure
+}

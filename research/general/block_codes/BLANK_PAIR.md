@@ -1,5 +1,8 @@
 # Two words including a blank cannot emulate an elementary rule
 
+The [all-clock proof](BLANK_GAPS.md) also rules out bounded gaps
+between valid whole rows on any orbit with a first high.
+
 Pick a length m and a nonzero binary word w of that length. Encode a
 logical 0 as m zeros and a logical 1 as w. Let any two-sided binary
 sequence choose the blocks independently. Run ordinary Rule 30 for m
@@ -17,8 +20,8 @@ problem discussed by Hudcová and Mikolov in
 [*Computational Hierarchy of Elementary Cellular Automata*](https://arxiv.org/abs/2108.00415)
 (2021). They checked Rule 30 through block size 11. The theorem leaves
 open the general computational chaos conjecture in their Hypothesis 9.
-It does not address two arbitrary nonblank words, a larger alphabet, a
-different clock or constraints between neighboring symbols. It also
+It does not address two arbitrary nonblank words, a larger alphabet or
+general constraints between neighboring symbols. It also
 leaves Turing universality open.
 
 ## Try any word
