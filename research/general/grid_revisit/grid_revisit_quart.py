@@ -11,6 +11,7 @@ from research.general.rule30.rule30 import Row, binary
 
 ENTRY = (0, 3, 4, 5)
 LAND = (3, 6, 4, 1, 0)
+DIRECT = (0, 1, 2, 6, 4, 7, 5, 3)
 FIELD = 0x1FB5724747294FD1CA53F47294FD1CA53F47294FD1CA53F47294FD1CA53F4
 FACE = 0x12A4CC0D1C84936339758D905D093942FC29A0F72482EEA25A600726E22C810EA1D857
 TRACK = 0xCCCDB98036656C03330E63B36366598ECCDB966CDB0E56C33983396363999999B359999999998E60CCCD8E666CD660DB980E58D56363
@@ -79,16 +80,29 @@ def tape(jobs, backend="auto"):
     return y
 
 
-def install(jobs, initial, backend="auto", right="0"):
+def _raw(s):
+    return home.word(2877 + 2*(s >> 1) + 64*(s & 1), 12)
+
+
+@lru_cache(maxsize=4)
+def _prepare(jobs, backend):
+    table = tuple(ENTRY[DIRECT.index(i) % 4] for i in range(8))
+    return home.load((327684,) * 12, _flight(5752, table, tape(jobs, backend), backend), backend)
+
+
+def install(jobs, initial, backend="auto", right="0", *, pins=False):
     if initial not in range(4):
         raise ValueError("initial state must be 0 through 3")
+    if pins:
+        y = _prepare(tuple(jobs), backend)
+        return Row(y + _raw(initial), 72 - len(y), right=right)
     y = tape(tuple(jobs), backend)
     return Row(y + home.packet(ENTRY[initial]), -len(y), right=right)
 
 
-def replay(jobs, initial=0, *, backend="auto", right="0"):
+def replay(jobs, initial=0, *, backend="auto", right="0", pins=False):
     jobs = tuple(jobs)
-    row = install(jobs, initial, backend, right)
+    row = install(jobs, initial, backend, right, pins=pins)
     windows, expected, visits = [], [], []
 
     def observe(t, i, value):
@@ -96,6 +110,10 @@ def replay(jobs, initial=0, *, backend="auto", right="0"):
         expected.append(value)
 
     t, s = 0, initial
+    if pins:
+        observe(0, 72, _raw(s))
+        observe(156, 0, home.packet(DIRECT[s]))
+        t = 69693
     for a in jobs:
         observe(t, 0, home.packet(ENTRY[s]))
         visits.append((t, s))
@@ -133,8 +151,9 @@ def main():
     args = ArgumentParser(description=__doc__)
     args.add_argument("jobs", nargs="+", type=_parse, metavar="TABLE/K/BITS")
     args.add_argument("--initial", type=int, default=0)
+    args.add_argument("--pins", action="store_true", help="set only sites 73 and 78 initially")
     app = args.parse_args()
-    engine, visits = replay(app.jobs, app.initial)
+    engine, visits = replay(app.jobs, app.initial, pins=app.pins)
     print(engine)
     for t, s in visits:
         print(f"tick {t} sites 4,7 = {s:02b}")

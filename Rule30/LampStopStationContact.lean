@@ -22,12 +22,12 @@ def Contact (f : Recording) (k : Nat) (a b c : Bool) :=
   f (11*k+2) 21=a ∧ f (11*k+2) 22=b ∧ f (11*k+2) 23=c ∧
   f (11*k+3) 22=nand a c
 
-private def check (z k : Nat) (a b c : Bool) :=
+def checkContact (z k : Nat) (a b c : Bool) :=
   let u := evolve (raw z k) 2
   decide (u.testBit 18=a ∧ u.testBit 19=b ∧ u.testBit 20=c ∧ localRule a b c=nand a c)
 
-private theorem sample (h : Primed x) (p : Upper x (27+11*k) z) (q : clear z k=true)
-    (v : check z k a b c=true) : Contact (run x) k a b c := by
+theorem readContact (h : Primed x) (p : Upper x (27+11*k) z) (q : clear z k=true)
+    (v : checkContact z k a b c=true) : Contact (run x) k a b c := by
   have r := (h.path p (by decide) q).2.1
   have w : Has (run x (11*k)) 1 27 (raw z k) := fun i l => (r i l).symm
   have u := w.after (m:=23) 2 (by decide)
@@ -44,10 +44,10 @@ def edit (x : Row) (d j : Nat) := Duet.edit x d (1+↑j)
 private theorem revised (h : Primed x) (p : Upper x (27+11*(k-n)+11*n) z)
     (e : eligible x n) (m : d≤11*n) (l : 2^j%2^(20+11*n-d)=0) (r : n≤k)
     (q : clear (Chime.after z d (2^j) (11*n)) (k-n)=true)
-    (v : check (Chime.after z d (2^j) (11*n)) (k-n) a b c=true) :
+    (v : checkContact (Chime.after z d (2^j) (11*n)) (k-n) a b c=true) :
     Contact (edit x d j) k a b c := by
   obtain ⟨w,bits,_⟩ := Chime.transfer h p e m l
-  have s := sample w bits q v
+  have s := readContact w bits q v
   have same (t : Nat) : run (Chime.restart x d (2^j) (11*n)) (11*(k-n)+t)=
       edit x d j (11*k+t) := by
     rw [Chime.offset _ m,Chime.change,←run_add,edit,Duet.edit,if_neg (by omega),
@@ -63,7 +63,7 @@ theorem allFour :
     Contact (run late) 123 true true true := by
   refine ⟨?_,?_,?_,?_⟩
   all_goals
-    apply sample late_ready (east _ _)
+    apply readContact late_ready (east _ _)
     all_goals decide +kernel
 
 theorem earlyContact :
@@ -71,7 +71,7 @@ theorem earlyContact :
     Contact (edit (Pairs.start Pairs.early) 21 109) 117 false true false ∧
     Contact (edit (Pairs.start Pairs.early) 157 243) 117 true false false := by
   have h : eligible (Pairs.start Pairs.early) 117 := (Pairs.positive Pairs.early rfl).1.2
-  refine ⟨sample (Pairs.ready _) (east _ _) (Pairs.checked Pairs.early).1 (by decide +kernel),?_,?_⟩
+  refine ⟨readContact (Pairs.ready _) (east _ _) (Pairs.checked Pairs.early).1 (by decide +kernel),?_,?_⟩
   · refine revised (n:=2) (Pairs.ready _) (east _ _)
       (fun i hi => h i (by omega)) ?_ ?_ ?_ ?_ ?_
     all_goals decide +kernel
@@ -84,7 +84,7 @@ theorem laterContact :
     Contact (edit (Pairs.start Pairs.later) 3 94) 98 false true false ∧
     Contact (edit (Pairs.start Pairs.later) 169 255) 98 false true false := by
   have h : eligible (Pairs.start Pairs.later) 98 := (Pairs.positive Pairs.later rfl).1.2
-  refine ⟨sample (Pairs.ready _) (east _ _) (Pairs.checked Pairs.later).1 (by decide +kernel),?_,?_⟩
+  refine ⟨readContact (Pairs.ready _) (east _ _) (Pairs.checked Pairs.later).1 (by decide +kernel),?_,?_⟩
   · refine revised (n:=1) (Pairs.ready _) (east _ _)
       (fun i hi => h i (by omega)) ?_ ?_ ?_ ?_ ?_
     all_goals decide +kernel
@@ -98,7 +98,7 @@ theorem childContact :
     Contact (edit (Port.Queue.start Port.Queue.child) 98 175) 56 true false false := by
   have h : eligible (Port.Queue.start Port.Queue.child) 56 :=
     (Port.Queue.positive Port.Queue.child rfl).1.2
-  refine ⟨sample (Port.Queue.ready _) (east _ _) (Port.Queue.checked Port.Queue.child).1
+  refine ⟨readContact (Port.Queue.ready _) (east _ _) (Port.Queue.checked Port.Queue.child).1
     (by decide +kernel),?_,?_⟩
   · refine revised (n:=0) (Port.Queue.ready _) (east _ _)
       (fun i hi => h i (by omega)) ?_ ?_ ?_ ?_ ?_

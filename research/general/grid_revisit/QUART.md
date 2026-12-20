@@ -22,6 +22,26 @@ at 10 gives 11, 00, 01. Replacing the first word by a word with
 exactly k ones instead preserves 10. The next instruction reads the
 actual returned pair.
 
+## Exactly two independent input cells
+
+The [raw pin construction](../../../Rule30/GridRevisitQuartPins.lean)
+sets only sites 73 and 78 to the chosen high and low bit. Every
+other initial cell on the whole line agrees across the four runs.
+After 69,693 ticks the register at 4 and 7 contains these two bits.
+All subsequent visits obey the update above. An ultimately periodic
+program still has common periodic exteriors. The returned code is
+redundant, so this initial two-cell guarantee does not by itself
+authorize edits to the two readout sites during a run.
+
+~~~sh
+python -m research.general.grid_revisit.grid_revisit_quart 01230/0/1 --initial 3 --pins
+lake build Rule30.GridRevisitQuartPins
+~~~
+
+Starting with 11, this returns 00 at tick 151,503. Starting with 10,
+changing only site 78, returns 11 at that tick. The initial low bit
+thus changes the returned high bit through the generated carry.
+
 ## Physical construction
 
 1. Encode s as [Holly](../../hidden_tile/holly_home/README.md)

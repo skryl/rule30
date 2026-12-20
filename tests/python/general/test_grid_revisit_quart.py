@@ -24,6 +24,14 @@ class Coordinates(unittest.TestCase):
 
 @unittest.skipUnless(EXE.is_file() and INVERSE_EXE.is_file(), "needs orbit_fast and preload_fast")
 class Register(unittest.TestCase):
+    def test_two_independent_cells(self):
+        jobs = (q.Job("1"),)
+        rows = [q.install(jobs, s, pins=True) for s in range(4)]
+        for s, row in enumerate(rows):
+            differences = [i + row.start for i, b in enumerate(row.data) if b != rows[0].data[i]]
+            self.assertEqual(differences, [i for i, k in ((73, 2), (78, 1)) if s & k])
+            self.assertEqual(q.replay(jobs, s, pins=True)[1], ((69693, s), (151503, (s + 1) % 4)))
+
     def test_every_input_and_every_bucket(self):
         jobs = (q.Job("010", 1), q.Job("001"))
         common = set()

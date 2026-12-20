@@ -127191,3 +127191,107 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Lanes.letter
 #print axioms Rule30.TrackSpool.Lanes.injective
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Quart.Pins.independent
+#print axioms Rule30.Grid.Revisit.Quart.Pins.start
+#print axioms Rule30.Grid.Revisit.Quart.Pins.visit
+#print axioms Rule30.Grid.Revisit.Quart.Pins.common
+#print axioms Rule30.LampStop.Station.readContact
+#print axioms Rule30.LampStop.Station.everyOther
+#print axioms Rule30.LampStop.Station.window
+#print axioms Rule30.LampStop.Station.opportunities
+#print axioms Rule30.LampStop.Station.beforeIssue
+#print axioms Rule30.LampStop.Station.consecutive
+#print axioms Rule30.LampStop.Station.Board.input
+#print axioms Rule30.LampStop.Station.Board.common
+#print axioms Rule30.LampStop.Station.Board.ready
+#print axioms Rule30.LampStop.Station.Board.suffix
+#print axioms Rule30.LampStop.Station.Board.actual
+#print axioms Rule30.LampStop.Station.Board.repeated
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.lastPC
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.alternate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.replacement
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.tail_length
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.sync
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.spinning
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.available
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.ordinary
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.oneSite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.resumed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.immediate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.redirected
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.closing
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.quietTail
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.verdict
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.walk
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.same
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.free
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.decision
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.testResult
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.noExit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.runs
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.ordinary
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.contactBit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.unchanged
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.changed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.effect
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.Delay.later
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Same.refl
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Same.symm
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Same.trans
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Same.join
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Same.sectionAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Same.vanishes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Same.blank
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Alike.refl
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Alike.symm
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Alike.trans
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Alike.future
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Alike.drops
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Alike.iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Same.context
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Leads.characterize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Leads.exact
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Leads.join
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Leads.result
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.emits.ofExact
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.emits.assemble
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.emits.incLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.emits.incRight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.emits.decLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.emits.decRight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.emits.quit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.Valid.flexible
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.responds
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.powered
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.action
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.showing.nonempty
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.showing.next
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.showing.last
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.Flexible.continues
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.Flexible.correct
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.Flexible.source_iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.Flexible.cm2
+#print axioms Rule30.RingChoice.Reset.skip
+#print axioms Rule30.RingChoice.Reset.zeros
+#print axioms Rule30.RingChoice.legal
+#print axioms Rule30.RingChoice.Mark.rest
+#print axioms Rule30.RingChoice.Port.physical
+#print axioms Rule30.RingChoice.Port.decode
+#print axioms Rule30.RingChoice.Port.represent
+#print axioms Rule30.RingChoice.Port.space
+#print axioms Rule30.RingChoice.Port.room
+#print axioms Rule30.RingChoice.Port.physical_cell
+#print axioms Rule30.RingChoice.Port.finite
+#print axioms Rule30.RingChoice.Port.mark
+#print axioms Rule30.RingChoice.Port.link
+#print axioms Rule30.RingChoice.Port.answer
+}

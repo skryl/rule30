@@ -3588,3 +3588,17 @@ import Rule30.RingChoiceWash
 import Rule30.RingChoiceGuard
 import Rule30.TrackSpoolEnd
 import Rule30.TrackSpoolDecode
+
+import Rule30.GridRevisitQuartPins
+import Rule30.LampStopStationWindow
+import Rule30.LampStopStationBoard
+
+import Rule30.BobbinRelayCounterAlternate
+import Rule30.BobbinRelayCounterSwitch
+import Rule30.BobbinRelayCounterVerdict
+import Rule30.BobbinRelayCounterDelay
+import Rule30.BobbinLogicReturnAction
+import Rule30.BobbinLogicReturnFlexible
+import Rule30.BobbinLogicReturnFamilies
+import Rule30.RingChoicePrint
+import Rule30.RingChoiceArray

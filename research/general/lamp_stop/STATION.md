@@ -55,6 +55,57 @@ table holds with any eastern continuation. With B fixed high, changing
 C alone in the last row of the table has no effect on the next G.
 This distinction matters when testing the source of a signal.
 
+## Two literal initial bits return as separate inputs
+
+Put `0xdaf6a5a8e` from site 1, low bit first. Set **site 39 to a**
+and **site 29 to c**. Everything else is fixed through site 398.
+Every cell further east may be chosen arbitrarily. All four runs
+miss 24 trials and the two bits arrive at the same stationary gate.
+
+| Initial a,c | ABC on tick 266 | Site 22 on tick 267 | Site 3 |
+|---|---|---|---|
+| 00 | 010 | 1 | In phase forever |
+| 01 | 011 | 1 | In phase forever |
+| 10 | 100 | 1 | In phase forever |
+| 11 | 101 | 0 | Unique report on tick 296 |
+
+The three silent cases enter an invariant set by trial 33. Nothing
+is supplied at runtime. This finite board demonstrates independent
+control of the two *internal* gate inputs on an ordinary run.
+
+## A single-site opportunity at least every 22 ticks
+
+At a trial boundary t, look for sites 21, 22 and 23 all high, with
+24 or 25 also high. Call that an open window. The following sequence
+is forced on every open window before an issue.
+
+| Time | Site 21 | Site 22 | Site 23 |
+|---|---|---|---|
+| t | 1 | 1 | 1 |
+| t + 1 | 0 | 0 | 0 |
+| t + 2 | 1 | 0 | 0 |
+
+The third site was high, fell, and is read low. **Restoring only
+that earlier high on a comparison copy at t + 2** gives the unique
+clock report on tick t + 32 and blocks the next A. No change is
+made to the original. Every issue from trial 3 onward follows such
+an open window one trial earlier. At the issue itself the actual
+read of site 23 is high.
+
+After two startup misses, every further miss is either open or
+followed immediately by an open trial. This includes arbitrarily
+late trials of a forever-quiet input. The proof works backwards
+on sites 21 through 33, allowing either eastern boundary bit every
+tick. There are 1,342 possible thirteen-bit words at the beginning
+of two consecutive closed trials with the first a miss. One
+preceding miss leaves 244 candidate predecessor words. Two leave
+none. The startup condition matters. On `0x4a5a8e` trials 1 and 2
+are both closed.
+
+This bounds the time between opportunities to signal. It gives no
+general mechanism for a distant program to write the needed value.
+In particular an intervention could itself change the next window.
+
 ## How feedback changes the next decision
 
 For every first issue at trial k ≥ 4, let t = 11k. The previous gate
@@ -119,10 +170,16 @@ correspondence proofs. Neither detector reads them.
   generated triples. [Queue](../../../Rule30/QuickStopQueueResult.lean)
   and [Pairs](../../../Rule30/QuickStopBinaryResult.lean) already
   certify the losses of the corresponding marked parses.
+* [StationWindow](../../../Rule30/LampStopStationWindow.lean)
+  proves the gap bound, the effect of a single-site change and the
+  window immediately before every late issue.
+* [StationBoard](../../../Rule30/LampStopStationBoard.lean) gives
+  the two literal sites, four outcomes and arbitrary eastern suffix.
 
 ```sh
 make orbit_fast
 python3 -m research.general.lamp_stop.station --long
-python3 -m unittest tests.python.general.test_lamp_stop_station
-lake build Rule30.LampStopStationContact
+python3 -m research.general.lamp_stop.station_board
+python3 -m unittest tests.python.general.test_lamp_stop_station tests.python.general.test_lamp_stop_station_board
+lake build Rule30.LampStopStationBoard
 ```
