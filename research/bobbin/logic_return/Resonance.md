@@ -191,3 +191,50 @@ substrings share work. The runner uses the observed cursor to identify
 the reporting date. It never inserts a bit, selects the actual program
 or changes an appendant. This proves two consecutive computed reads.
 It still consumes a separately installed instruction for each.
+
+## Read a digit and rewrite the rest of the same register
+
+[Quotient](../../../Rule30/BobbinLogicTailResonanceQuotient.lean)
+encodes a count N with N copies of the high-position word `300000`.
+Each copy occupies 30 binary cells. When N = 5n+b and b is 0 or 1,
+the count itself supplies the timing that selects one of two arbitrary
+output words. This time there is no separate selector bit. At the
+branch, each block of five copies becomes one of two intermediate
+words, depending on the timing. The last b copies leave no output.
+[QuotientRun](../../../Rule30/BobbinLogicTailResonanceQuotientRun.lean)
+converts the intermediate words back to n copies of `2`.
+
+| N | Selected word | Retained highs | Sweeps | Binary commands |
+|---:|---|---|---:|---:|
+| 5 | 021 | 2 | 37 | 81,204,223 |
+| 16 | 340 | 222 | 36 | 147,295,193 |
+
+The fixed parts of this example occupy 15,386,829 bits. Only the number
+of 30-bit units varies. The [binary replay](bobbin_logic_return_tail_resonance_quotient.py)
+observes the phase after the first sweep to determine the reporting
+date. Neither that observation nor the arithmetic specification feeds
+back into the tape.
+
+[QuotientCycle](../../../Rule30/BobbinLogicTailResonanceQuotientCycle.lean)
+moves the rear timer to the front and uses
+[RebaseScale](../../../Rule30/BobbinLogicReturnRebaseScale.lean) to
+rewrite the register. On each supported branch the programmer chooses
+
+* an integer multiplier m from 1 through 6,
+* any nonnegative offset d and any successor control word, or
+* a terminal operation that erases the remaining register and
+  dispatches an arbitrary source state.
+
+The live case writes m·n+d copies of the original unit, up to equality
+after one more sweep. For example, `223000` and `300000` have exactly the
+same offspring and outgoing phase at every incoming phase. This
+permits the next instruction to process the changed count. The current
+constructor consumes its own control word. Iterating it without a
+precompiled tree needs reusable control. These are statements about
+the five-rule source and its exhaustion. A physical Rule 30 halt result
+also needs a compatible initialization and detector theorem.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_quotient 16
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_resonance_quotient.py
+```
