@@ -150022,3 +150022,116 @@ audit_batch {
 #print axioms Rule30.BlankCode.Equality.blankGap
 #print axioms Rule30.BlankCode.Equality.solidAt
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.walk
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.boot
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.raised
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.drive
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.avoided
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.one
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.clear
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.pulse
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.contact
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.charge
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.aligned
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.right
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.serves
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.left
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.fired
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.launch
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Words.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Words.zeroKeep
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Words.expose
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Words.check
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Recover.low
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Recover.marked
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Recover.high
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Recover.released
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Recover.waiting
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.plain
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.independent
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.alter
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.pass_ok
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.returning_ok
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.positive
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.zero
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.pin
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.run
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.recover
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Switch.advance
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.ready
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Loaded.sample
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Loaded.cut
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Loaded.operands
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.reduce
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Loaded.held
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.rewind
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Loaded.tail
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.issued
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.release
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.feed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.eastern
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.blank
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.cut
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.switch
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.complete
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.source
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Fixed.first
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Fixed.prepare
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Fixed.snapshot
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.rotate_bit
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Tape.prepend
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Tape.traverse
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.valid
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.pin_valid
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.pin_link
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.sites
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.slot_sites
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.advance
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.shift
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.step_bit
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.region
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.far
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.repeat18
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.rolling
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.written
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.one
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.commit
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.quiet
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.detector
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.check
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.stamp
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.sense
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.high
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.launch
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.seeded
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.echo
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.offset
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.copies
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.every
+#print axioms Rule30.BlankCode.Twins.gap
+}
+audit_batch {
+#print axioms Rule30.BlankCode.Twins.copy
+#print axioms Rule30.BlankCode.fifth_high
+#print axioms Rule30.BlankCode.Repeated.twins
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.changed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.effect
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.observed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Fixed.impact
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.pattern
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.pullback
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.earlier
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.periodic
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.agrees
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.uniform
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.sameTail
+}

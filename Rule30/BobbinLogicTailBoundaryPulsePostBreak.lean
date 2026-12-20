@@ -56,9 +56,9 @@ private theorem changed (j : Nat) (l : j<25) :
   rw [change,fixed h,fillLocalMany e _ _ (by omega),Repeat.many_ok]
   exact y ⟨j,l⟩
 
-theorem observedBreak (m : Nat) :
-    detector.fires (Rule30.run (input m) (fire m)) := by
-  have g := (keep (keep (keep (visited (j:=m) (Nat.le_refl m))))).stage.2
+theorem raised (a : At x 36 (14*m)) :
+    detector.fires (Rule30.run x (fire m)) := by
+  have g := (keep (keep (keep (walk a (Nat.le_refl m))))).stage.2
   rw [Nat.sub_self,Nat.mul_zero,suffix,if_pos rfl] at g
   simp only [←Ruler.add] at g
   rw [show start m+408+408+408+216=fire m by unfold fire;omega] at g
@@ -68,5 +68,8 @@ theorem observedBreak (m : Nat) :
   rw [drop,western,Ruler.frame,show -↑(36+start m+632+632+632+278+(25-j):Nat)+↑(fire m)=
       -795+(j:Int) by unfold fire;omega] at v
   exact v.trans (changed _ l)
+
+theorem observedBreak (m : Nat) :
+    detector.fires (Rule30.run (input m) (fire m)) := raised (boot m)
 
 end Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post

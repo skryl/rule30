@@ -55,17 +55,24 @@ def start (j : Nat) := 1896*j
 def beat (j : Nat) := start j+220
 def site : Int := -92
 
-theorem visited (l : j≤m) :
-    At (frame (input m) (start j)) (36+start j) (14*(m-j)) := by
+theorem walk (z : At x 36 (14*m)) (l : j≤m) :
+    At (frame x (start j)) (36+start j) (14*(m-j)) := by
   induction j with
   | zero =>
-    rw [show start 0=0 by rfl,Ruler.origin,Nat.sub_zero,show 14*m=2*(7*m) by omega]
-    exact Echo.start _
+    rw [show start 0=0 by rfl,Ruler.origin,Nat.sub_zero]
+    exact z
   | succ j ih =>
     have a := ih (by omega)
     rw [show 14*(m-j)=14*(m-(j+1))+14 by omega] at a
     rw [show start (j+1)=start j+1896 by unfold start;omega,Ruler.add,←Nat.add_assoc]
     exact cycle a
+
+theorem boot (m : Nat) : At (input m) 36 (14*m) := by
+  rw [show 14*m=2*(7*m) by omega]
+  exact Echo.start _
+
+theorem visited (l : j≤m) :
+    At (frame (input m) (start j)) (36+start j) (14*(m-j)) := walk (boot m) l
 
 theorem signal (l : j≤m) :
     Rule30.run (input m) (beat j) site=decide (j<m) := by

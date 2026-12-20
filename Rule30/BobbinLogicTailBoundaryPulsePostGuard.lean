@@ -39,11 +39,11 @@ theorem steady (a : At x w i) (l : t<48*i) (q : r+22≤ -(w:Int)) :
   rw [drop,drop,western,western,show -↑(w+((-j).toNat-w):Nat)=j by omega] at g
   exact g
 
-theorem guarded (l : t<start m) (q : r+↑t≤ -586) :
-    frame (input m) (t+12) r=frame (input m) t r := by
+theorem drive (z₀ : At x 36 (14*m)) (l : t<start m) (q : r+↑t≤ -586) :
+    frame x (t+12) r=frame x t r := by
   let j := t/1896
   have h : j<m := by unfold start at l;unfold j;omega
-  have a := visited (Nat.le_of_lt h)
+  have a := walk z₀ (Nat.le_of_lt h)
   rw [show 14*(m-j)=14*(m-j-1)+11+3 by omega] at a
   let u := t%1896
   have e : t=start j+u := by unfold start u j;omega
@@ -65,11 +65,17 @@ theorem guarded (l : t<start m) (q : r+↑t≤ -586) :
     Ruler.add _ 1368,Ruler.add _ 1368]
   exact steady (three a) (by unfold u;omega) (by omega)
 
-theorem silent (l : t<start m) : ¬detector.fires (Rule30.run (input m) t) := by
+theorem avoided (z₀ : At x 36 (14*m)) (l : t<start m) : ¬detector.fires (Rule30.run x t) := by
   apply forbidden
-  have z := guarded (r:=-795-↑t) l (by omega)
+  have z := drive z₀ (r:=-795-↑t) l (by omega)
   rw [Ruler.frame,Ruler.frame,Int.sub_add_cancel,
     show -795-↑t+↑(t+12:Nat)= -795+(↑(12:Nat):Int) by omega,run_add] at z
   exact z
+
+theorem guarded (l : t<start m) (q : r+↑t≤ -586) :
+    frame (input m) (t+12) r=frame (input m) t r := drive (boot m) l q
+
+theorem silent (l : t<start m) : ¬detector.fires (Rule30.run (input m) t) :=
+  avoided (boot m) l
 
 end Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post
