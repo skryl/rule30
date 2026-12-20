@@ -1,4 +1,4 @@
-# Programming Rule 30
+# Rule 30 Programmable Computer
 
 **[Simulator](https://rule30.computer/#simulator)** ·
 **[Circuits](https://rule30.computer/#circuits)** ·
@@ -27,6 +27,21 @@ drive a stationary eight-cell alarm and displays the complete rewrite.
 opposite answers. To repeat the operation, an external process still
 reads the display, selects letters and loads a new board. **The missing
 step is to make those transfers happen on one unedited Rule 30 orbit.**
+
+The [Twin board](research/track/spool/twins.md) goes further on a
+different layout. One Rule 30 run displays the full tapes after two
+consecutive counter instructions. A stationary alarm tests the second
+destination using its own copy of the input. It can fire before the
+first tape display returns. A generated bit on the display side
+[controls the second moving decision](Rule30/TrackSpoolDuoPathWitness.lean).
+We still need a repeatable transfer from the updated tape to both
+the next instruction and the detector.
+
+Separate memory experiments [fetch a bit and its instruction at a
+computed address](research/general/grid_revisit/INDIRECT.md) and
+[reuse generated operands](research/general/ring_scan/RELEASE.md).
+[Replay two linked gates](research/general/ring_scan/LINK.md) to see
+how a single stored bit changes the next result.
 
 A [separate reader](Rule30/TrackPairReadSnapshotTheorem.lean#L69)
 checks a proposed history using the width of one row. A

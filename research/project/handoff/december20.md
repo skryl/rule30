@@ -7,6 +7,47 @@ reusing the display without installing a new board. Do not assume
 the smaller eight-rule tables are universal. Their halting problems
 are decidable on Weave starts.
 
+## Two instructions on one board
+
+The [Twin layout](../../track/spool/twins.md) now covers **two arbitrary
+successive live counter instructions**, including all their intermediate
+tag commands. The [joint theorem](../../../Rule30/TrackSpoolDuoPathJoint.lean)
+gives the full binary queue displays, both zero tests and an all-time
+stationary alarm for the destination of the second instruction. The
+reader samples the eastern displays and concatenates enabled groups
+using finite masks. Both branches are installed ahead of time.
+
+Two distinct causal paths have been checked.
+
+* A [selected bit](../../../Rule30/TrackSpoolDuoPathWitness.lean)
+  of the first eastern tape can redirect the next moving decision.
+* A [surviving western marker](../../../Rule30/TrackSpoolDuoPathExample.lean)
+  can reverse the second decision and the stationary alarm without
+  changing any eastern display. The west uses its own input copy.
+  A [standalone version](../../../Rule30/LampStopBankDualAxis.lean)
+  needs only one bitmap per counter.
+
+The western firing opportunity comes **before** the eastern displays
+return. It cannot be evidence that the display caused that alarm.
+On valid starts the fixed universal interpreter follows labels
+3 → 4 → 5. Its first two instructions alone cannot decide what the
+user's program will do.
+
+Priority is a repeatable token transfer that also drives the detector.
+Use the surviving-marker test on both paths. Avoid replacing an
+in-orbit branch by an observer choosing the next panel. Keep the
+five-rule source search active. The [two-way adder](../../bobbin/logic_return/Exchange.md)
+and [finite phase programming](../../bobbin/logic_return/Channel.md)
+are source results with finite scripts. They need a recurrent controller.
+
+The memory experiments supply complementary tests. A [computed address](../../general/grid_revisit/INDIRECT.md)
+can choose a stored instruction. [Linked gates](../../general/ring_scan/LINK.md)
+read actual generated operands. [Repeated visits](../../general/ring_scan/RELEASE.md)
+give independent registers or nonlinear scans for any prepared finite
+length. [A hidden bit](../../bobbin/relay/PROFILE.md) can survive
+indefinitely. The challenge is to make the address, write and next
+instruction part of one recurring physical process.
+
 ## What to use next
 
 | Route | Verified result | Next question |

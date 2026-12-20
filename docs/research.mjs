@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"The universal eight-rule program now has a halt signal at one fixed position among the letters selected for each rewrite. A Rule 30 board displays one complete rewrite and gives a stationary alarm. Reading the result and setting up the next board still requires an external process. Rule 30 universality remains open.",
+    summary:"One Rule 30 orbit now displays two complete instructions of the eight-rule counter encoding. A stationary alarm checks the second destination using a separate copy of the input. We still need the cells to feed each updated queue into the next instruction for as long as the program runs. Rule 30 universality remains open.",
     needs:[
       ["Feed the output back", "Make the generated letters physically drive the next selection and rewrite on the same orbit."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
@@ -200,7 +200,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"Two counters supply the universal program for the external reader experiment. The direct hardware route has a separate goal. A measured Rule 30 run now transfers a positive count, reaches zero and signals a halt. Another version counts from zero to four before its next bit disagrees. General instruction sequences still need reusable physical returns.",
+    summary:"Two unbounded counters suffice for universal computation. A Rule 30 detector can now follow two arbitrary live instructions using one bitmap for each counter. A surviving mark can change the second decision. The next step is to retain the updated counters and repeat the test indefinitely.",
     needs:[
       ["Reuse both writes", "Turn the measured transfer and zero test into a repeatable instruction that preserves two independent, unbounded counts."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
@@ -279,7 +279,7 @@ export const approaches=[
   {
     id:"memory", name:"Recurrent memory and control", short:"Recurrent memory",
     gap:"Choose and reuse any record",
-    summary:"A generated bit can return to a five-rule queue and select a later write. A two-bit register cycles through all four values. Other experiments use a separate line of finite registers to bring timing signals back to a controller. The open step is to make one Rule 30 installation select, change and reuse an arbitrary record under program control.",
+    summary:"A computed address can select a stored bit and its instruction. Separate experiments preserve generated operands through repeated nonlinear operations. The next step is to let one program choose an address, rewrite it and return to the changed record without a preset limit.",
     needs:[
       ["Choose an address", "Use a computed result to reach any earlier record or allocate a new one as storage grows."],
       ["Repeat a full read and write", "Modify the chosen record, restore the controller and read again. Prove that all other records keep their meaning."],

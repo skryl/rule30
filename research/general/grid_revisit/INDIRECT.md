@@ -104,3 +104,41 @@ python -m research.general.grid_revisit.grid_revisit_phase_delay_read 0000 1011 
 python -m research.general.grid_revisit.grid_revisit_phase_delay_read 0000 1011 1010 H01N --request 1
 python -m unittest tests/python/general/test_grid_revisit_phase_delay*.py
 ```
+
+## Delaying the request
+
+The entire dormant prepared board advances by 34 places to the
+right every 34 ticks. This includes the probe slots and the
+independent table, even for nonperiodic inputs. A probe initially
+at site P is therefore at site P + 24820m after 24820m ticks.
+
+Take the all-low request board. After this wait, raise the single
+moving request pin k. The enable still comes from G[k]. If enabled,
+the fixed station now receives the literal and instruction from
+entry **k + m**. The first marker arrives at absolute tick
+50328 + 99660(k + m). If disabled, no marker ever appears. The
+proof uses the same two markers at every stationary location
+−175 − 2482n. Each location gets its own first marker, 7484 ticks
+after the previous location.
+
+There is also a finite family with both ports fixed. To offer
+choices 0 through N, encode enable i in slot 34(N − i) and
+table entry i in slot 34N + 5i. The single request location is
+16370 + 967980N. Choose i by waiting 967980i ticks there. The
+moving slot then under that site is 34(N − i), and the delay adds
+39i to its lookup index. Every answer uses the original station.
+
+These timing experiments include one explicit intervention after
+an idle wait. An autonomous source for this later request remains
+open. The ordinary disjoint-input query above needs no intervention.
+
+[Station array](../../../Rule30/GridRevisitPhaseDelayArray.lean),
+[periodic transport](../../../Rule30/GridRevisitPhaseDelayOrbit.lean),
+[request timing](../../../Rule30/GridRevisitPhaseDelayRequest.lean)
+and [two fixed ports](../../../Rule30/GridRevisitPhaseDelayPort.lean)
+give the proofs. The following AVX replay raised moving pin 0 after
+49640 ticks and read entry 2 at the fixed detector at tick 249648.
+
+```sh
+python -m research.general.grid_revisit.grid_revisit_phase_delay_read 0 1 101 HN1 --request 0 --wait 2
+```

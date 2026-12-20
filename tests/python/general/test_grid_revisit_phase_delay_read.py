@@ -58,6 +58,14 @@ class Orbit(unittest.TestCase):
         q = read.replay("00", "10", "10", "HN", request=1)
         self.assertIsNone(q.first_tick)
 
+    def test_timed_request(self):
+        h = read.replay("0", "1", "10", "HN", request=0, wait=1)
+        self.assertEqual((h.first_tick, h.readings), (149988, ("01",)))
+        z = read.replay("0", "0", "10", "HN", request=0, wait=1)
+        self.assertIsNone(z.first_tick)
+        with self.assertRaises(ValueError):
+            read.replay("1", "0", "10", "HN", request=0, wait=1)
+
     def test_earliest(self):
         r = read.replay("11", "11", "10", "HN", count=2)
         self.assertEqual((r.first_tick, r.readings), (50328, ("11", "01")))

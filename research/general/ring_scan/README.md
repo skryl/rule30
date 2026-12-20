@@ -21,6 +21,8 @@ previous outputs.
 [Two linked scans](LINK.md) give a finite program with a nonlinear
 operand at each address. A separate intervention test changes any
 subset of the operands and verifies the results of every later gate.
+[Delayed arrivals](RELEASE.md) reuse the same generated bits in later
+visits and support a separate array of isolated registers.
 
 ## Reading ordinary forward ticks
 

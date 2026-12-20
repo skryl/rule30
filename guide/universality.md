@@ -1,6 +1,6 @@
 # Paths to universality
 
-[Reading guide](../README.md#reading-guide) · [Six approaches](https://rule30.computer/#proof) · [Book, p. 251](https://rule30.computer/rule30-computer.pdf#page=251) · [Interactive circuits](https://rule30.computer/#circuits)
+[Reading guide](../README.md#reading-guide) · [Universality approaches](https://rule30.computer/#proof) · [Book, p. 251](https://rule30.computer/rule30-computer.pdf#page=251) · [Interactive circuits](https://rule30.computer/#circuits)
 
 ## Where does the computation happen?
 
@@ -11,6 +11,7 @@ physical implementation performs.
 
 | Construction | Universal source | Input and feedback in Rule 30 | Reusable memory | Fixed physical alarm |
 | --- | --- | --- | --- | --- |
+| [Two instructions on the Twin board](../research/track/spool/twins.md) | The eight-rule compiler supports the universal interpreter. | A generated high controls the next moving decision. The reader joins displayed cells using fixed masks. | Two complete instructions. The installation reserves space for both. | Exact after the second instruction. The alarm path has a separate copy of the input. |
 | [One rewrite and its halt signal](../research/track/spool/forecast.md) | The original fixed eight-rule source. | An incoming strip supplies data once. The generated mark controls the detector. | A scheduled display supplies the new word. Another operation requires an external transfer. | Exact on each newly loaded board. The detector watches −6 through 1. |
 | [Eight-rule encoding](../Rule30/TrackPairReadSnapshotOrbit.lean) | Yes, [one fixed compiler](../Rule30/DoubleRelayBobbinTrackFixed.lean) | The initial queue selects a starting time on a common orbit. A padded variant also changes the initial width. | The width tracks elapsed growth. The reader reconstructs the queue operations. | Open for the universal compiler. |
 | [Five-rule delayed choice](../research/bobbin/hinge/README.md) and [generated writes](../research/forward_loom_bobbin/dispatch/README.md) | Open | Input bits occur in the row. In the second family each written bit enters the next gate. | A two-bit source counter in the first family, one live physical bit in the second. The instruction stream is finite. | Yes, on prepared families. The detectors watch `01` and `0011` respectively. |
@@ -27,6 +28,35 @@ and rereading data without a preset bound.
 The [research handoff](../research/project/handoff/README.md) records the latest proof checkpoints and open integration tests. The [book comparison](https://rule30.computer/rule30-computer.pdf#page=252)
 summarizes the distinctions. A [Rule 60 control](../research/general/rule60_control/README.md)
 illustrates how much a width-based observer can do even with a linear update rule.
+
+## What two instructions establish
+
+The [Twin board](../research/track/spool/twins.md) starts with two
+banks representing the same counters. Each bank has 2^x copies of X
+and 2^y copies of Y. A decrement thins the selected markers, while
+an increment duplicates them. The two instructions can operate on
+different counters. Both must start at live labels.
+
+The board exposes the complete updated binary tapes. A
+[generated high in the first tape](../Rule30/TrackSpoolDuoPathWitness.lean)
+can redirect the next moving decision. On the same orbit a separate
+[stationary detector](../Rule30/TrackSpoolDuoPathJoint.lean) fires
+exactly when the second destination is a halt. These paths have
+independent copies of the input. The alarm can fire before the
+first tape returns. In a [diagnostic run](../Rule30/TrackSpoolDuoPathExample.lean)
+one western edit can reverse it while every eastern display stays fixed.
+
+The fixed interpreter executes labels 3 → 4 → 5 on all valid starts.
+This two-instruction test therefore cannot decide the arbitrary program.
+An autonomous version has to repeat the token transfer and connect
+the stopping decision to the same evolving configuration.
+
+The [five-rule source](../research/bobbin/logic_return/Exchange.md)
+takes another route. Two finite scripts exchange bits and hand their
+sum to a chosen continuation. A proof of reusable control is still
+missing. In Rule 30 itself, [physical address selection](../research/general/grid_revisit/INDIRECT.md)
+and [repeated reads of computed operands](../research/general/ring_scan/RELEASE.md)
+work in separate installations.
 
 ## One bit at each rewrite
 

@@ -12,8 +12,18 @@ const paired=(file,name,line)=>[file,name,"e4a02ce85d2af4a10af453defe72af7ff790e
 
 const step=(file,name,line)=>[file,name,"942dedd4c304b9e0f707379dab26818f35526f71",line];
 
+const twin=(file,name,line)=>[file,name,"a1a588b6d71f6046bf6013215d2a8c5ef38c81cc",line];
+
 export const currentProofs={
   tags:[
+    ["Two counter instructions on one eight-rule run",[
+      ["What one starting row can do","Choose any two successive live instructions. The Twin board displays the original binary queue and its complete contents after each instruction. A fixed detector on the same orbit tests whether the second instruction reaches a stop label.",twin("TrackSpoolDuoPathJoint","Joint.two",64)],
+      ["How to read the full tapes","Two physical strips cover the two choices at the first branch. The reader samples the branch bits and joins the enabled groups of cells. It uses precomputed masks for the two instructions. The cells supply the zero tests.",twin("TrackSpoolDuoPathResult","Path.installed",55)],
+      ["Does the selected token matter?","The high bit that survives selection for the next head is present in the first updated tape. In a separate trial, erasing it reverses the second moving decision and preserves the first.",twin("TrackSpoolDuoPathWitness","Hit.witness",40)],
+      ["Which device triggers the alarm?","The western detector uses its own copy of the input. Its only possible firing date comes before the eastern tape displays return. Matching decisions on the same orbit do not establish a signal from the display to the alarm.",twin("TrackSpoolDuoPathBitmap","Joint.before",18)],
+      ["Can an alarm change while the tapes stay fixed?","Yes. A one-cell edit to a generated western mark can reverse the alarm. Every eastern display remains identical. This separates the two paths experimentally and in the proof.",twin("TrackSpoolDuoPathExample","Example.change",63)],
+      ["Why two steps cannot decide the universal program","On every valid input, the fixed interpreter starts at label 3 and goes through 4 to 5. Both decrements take the positive branch. A detector covering just these two steps cannot report a later halt.",twin("TrackSpoolDuoPathFixed","Fixed.two",63)],
+    ]],
     ["A halt signal in the next instruction",[
       ["One position predicts the halt","In the original universal table, each operation selects a strip of letters for rewriting. Letter 162,321, counting from zero, is high exactly once if the encoded program halts. Its index stays fixed as the tape grows. Its physical location depends on the installation.",step("TrackSpoolForecastFixed","Forecast.universal",54)],
       ["One physical board for one operation","Each selected letter enters once. From the resulting Rule 30 orbit we can read the entire rewritten tape at scheduled points. A fixed eight-cell detector pulses every 17 ticks if the outgoing instruction carries the halt letter.",step("TrackSpoolForecastReload","Forecast.current",33)],
@@ -33,6 +43,7 @@ export const currentProofs={
       ["Does the displayed phase affect the detector?","The fourth pass uses the bit at site 117. As a diagnostic, flipping only that bit on the display row changes silence to repeated pulses or repeated pulses to silence. The original run needs no edits.",paired("LampStopSailDriver","Sail.fourthCursor",72)],
     ]],
     ["Can the five-rule machine simulate two counters?",[
+      ["Two scripts exchange bits and add","Each script holds one operand. A message travels in each direction for every input column. After 41n + 6 source sweeps, any chosen unary program receives the exact sum of two n-bit numbers. The scripts grow exponentially with n. This is a five-rule source calculation.",twin("BobbinLogicReturnRaceAdder","Add.binary",72)],
       ["A control tree with zero tests","Seven source instructions can implement finite trees of counter operations. A failed guard can loop indefinitely. The next goal is a loop that keeps modifying data and branches back to the program.",step("BobbinLogicReturnReusableResult","Reusable.valid",11)],
       ["A finite check for two unbounded registers","For the proposed repeated-word format, an exact transition taking 50 sweeps needs just 36 × 36 counter pairs checked. This tests the entire output tape and phase. Individual test tapes can be enormous.",paired("BobbinLogicReturnSampleGrid","Sample.checked",54)],
       ["What a successful controller would prove","If a proposed controller passes all the branch checks, exhaustion is equivalent to the counter program halting. Finding a controller for a universal program and realizing its operations in Rule 30 remain open.",paired("BobbinLogicReturnSampleResult","Sample.cm2",60)],
@@ -71,6 +82,10 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["How a second decrement reads the first",[
+      ["One bitmap for each counter","A separate compact detector uses a bank of markers for X and another for Y. It handles two live instructions, including a change of counter. The detector can fire at just one date, and only if the resulting label is a stop.",twin("LampStopBankDualAxis","Axis.result",112)],
+      ["Removing a surviving mark","Erase one generated high on a trial run. The first test is unchanged and the second reverses. The same fixed detector now reports exactly the stopping behavior of the altered branch.",twin("LampStopBankDualAxis","Axis.cause",131)],
+    ]],
     ["Binary transfers with a returning signal",[
       ["One word represents both counters","Give the word length X + Y + 1 and store a complemented binary representation of X. Its width and digits determine Y without another register.",lab("PentaTollSwiftBootSoloRippleTotal","Total.input",43),transfer],
       ["A positive transfer reaches the zero branch","On the measured run with site 30 initially high, four ordered pairs suffice for a transfer and a halt. The proof takes the finite measured readings as hypotheses.",lab("PentaTollSwiftBootSoloRippleCapacity","Total.test.transfer",59),transfer],
@@ -78,6 +93,18 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Reading an address computed during the run",[
+      ["Find the first match and run its instruction","Two independent bit strings select the first index where both are high. Rule 30 fetches a stored bit and applies the instruction at that index. The table is loaded in advance.",twin("GridRevisitPhaseDelayRead","Dynamic.reply",36)],
+      ["A live bit changes the address","A generated register bit affects the arrival time at the table. In one replay, changing that bit takes the read from address 333 to 335. Both the new value and the new instruction come from the original table.",twin("GridRevisitPhaseDelayChargeTurn","Charge.changed",111)],
+    ]],
+    ["How a written bit controls later gates",[
+      ["Eight gates on a strip","Each 22-cell station computes (a AND b) XOR c. A later pass combines that result with the preceding station’s output. Every output appears in a single cell. The functions include NAND, OR and XOR.",twin("RingReleaseLinkPhysical","Link.update",47)],
+      ["A test for hidden copies","Change any subset of the actual intermediate operand cells. Each gate then uses the substituted bit, even though the initial inputs and all other cells are untouched.",twin("RingReleaseLinkEdit","Link.arbitrary",67)],
+      ["A new operand at each visit","A longer installation releases one AND at a time. Each earlier gate uses its own stored operand and the incoming result. A separate ray carries the answer at every address. The installation grows rapidly with the requested number of visits.",twin("RingReleaseSweepPhysical","Sweep.update",66)],
+      ["Does a later arrival undo an edit?","No. At any visit, complement any subset of the active operand cells. The altered values are used at every remaining visit, including by nonlinear gates. The ordinary computation requires no edits.",twin("RingReleaseSweepEdit","Sweep.reuse",45)],
+      ["Isolating independent registers","A separate finite array has one stored bit per register. Changing any subset after a write changes exactly those registers at every later scheduled read. The writes are programmed at startup.",twin("RingReleaseArrayEdit","Array.independent",82)],
+      ["A bit that survives indefinitely","A single bit written at tick one can stay hidden through identical visible updates and influence infinitely many later readings. These are scheduled observations on moving sites.",twin("BobbinRelayRailProfilePhysical","Seed.unedited",96)],
+    ]],
     ["Control that persists across operations",[
       ["Every update of two bits","A pulse carries one bit in its phase and one in its arrival time. Each of the 256 functions of this register takes 21,176 ticks and moves 7,480 sites west. A fixed detector can test the final state.",step("GridRevisitPhaseWheelProgram","Wheel.all_maps",104)],
       ["An indefinitely repeating two-bit program","An ultimately periodic instruction stream can run forever on periodic exteriors shared by the four input states. The exterior can depend on the program. The writable register still holds two bits.",step("GridRevisitPhaseWheelPeriod","Repeats.encoded",93)],

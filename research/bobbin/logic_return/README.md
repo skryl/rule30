@@ -1,5 +1,11 @@
 # A two-phase program store with one release command
 
+[Finite phase control and the size of a closed signal alphabet](Channel.md)
+
+[Two programs exchanging bits to add binary numbers](Exchange.md)
+
+[Two competing timers with independent continuations](Race.md)
+
 [A data-changing transfer loop with a zero exit](Transfer.md)
 
 [Seven instructions and a rewritable test register](Reusable.md)
