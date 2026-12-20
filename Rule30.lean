@@ -7214,3 +7214,10 @@ import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatTurnTempoCause
 import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatTurnTempoDecision
 import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatTurnTempoStock
 import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatTurnTempoModify
+
+import Rule30.BlankCodeLayout
+import Rule30.BlankCodeSmall
+import Rule30.BlankCodeInvert
+import Rule30.BlankCodePast
+import Rule30.BlankCodeSize
+import Rule30.BlankCodeFinite

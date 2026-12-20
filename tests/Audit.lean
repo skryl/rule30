@@ -149017,3 +149017,29 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Tempo.saved
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Tempo.branch
 }
+audit_batch {
+#print axioms Rule30.BlankCode.Ends.next
+#print axioms Rule30.BlankCode.Ends.after
+#print axioms Rule30.BlankCode.First.normal
+#print axioms Rule30.BlankCode.Layout.blocks
+#print axioms Rule30.BlankCode.Layout.mark
+#print axioms Rule30.BlankCode.old_edge
+#print axioms Rule30.BlankCode.next13
+#print axioms Rule30.BlankCode.values
+#print axioms Rule30.BlankCode.narrow
+#print axioms Rule30.BlankCode.Block.prev
+#print axioms Rule30.BlankCode.Block.off
+#print axioms Rule30.BlankCode.Block.lift
+#print axioms Rule30.BlankCode.Layout.east
+#print axioms Rule30.BlankCode.Layout.anchor
+#print axioms Rule30.BlankCode.Layout.zeros
+#print axioms Rule30.BlankCode.Layout.pull
+#print axioms Rule30.BlankCode.advance
+#print axioms Rule30.BlankCode.Ends.steady
+#print axioms Rule30.BlankCode.eventually
+#print axioms Rule30.BlankCode.spread
+#print axioms Rule30.BlankCode.linear
+#print axioms Rule30.BlankCode.finite
+#print axioms Rule30.BlankCode.baseline
+#print axioms Rule30.BlankCode.disappear
+}
