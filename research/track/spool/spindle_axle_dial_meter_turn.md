@@ -73,3 +73,35 @@ once. No later stationary instruction has yet been shown to steer the
 moving octet again, and the release ends the proved interval of
 register visits. This is a conditional finite-state loop with a
 scalable duration. It does not prove a universal program.
+
+## Let an eight-phase source choose the release date
+
+The stationary program starts at tick 1. The same tick starts a
+separate signed program to the east, driven by an actual next-letter
+mark. One neutral command and at most 1,023 fixed pads bring its
+nominal completion time into phase with the moving register. That
+register is already updating while the source runs.
+
+```sh
+python -m research.track.spool.spindle_axle_dial_meter_turn_stock 0 0 00100 1 c0+ 00.
+python -m research.track.spool.spindle_axle_dial_meter_turn_stock 0 0 00100 1 c0+ 00. --flip source
+python -m unittest tests.python.track.test_track_spool_spindle_axle_dial_meter_turn_stock
+```
+
+For these short inputs the source emits 1 at tick 56, site 1,355,113.
+With `--flip source` only that generated cell changes. The first 73
+moving observations agree. At tick 897,181 the 74th pin is 1 on the
+normal run and 0 on the edited run. On both runs the register and
+mode still follow the same trajectory. Both runs report the initial
+NOR at tick 194. This detector does not announce the late pin.
+
+The additional `TurnStock`, `Prime`, `Attach`, `Poll` and `Signed`
+modules construct the joint input. Seven fixed cells force the one
+high bit required at the seam of the inverse preparation for every
+finite eastern program. `TurnProgram` and `TurnFixed` specialize the
+construction to the eight-phase tape. For the two indicated signed
+instructions, `Stock.Fixed.logic` identifies the first data-dependent
+pin with `x XOR next-letter-bit`. Its sampling tick is determined by
+program length alone. The simple replay uses a small illustrative tape. Lean covers
+the full fixed universal source. Arbitrarily indexed snapshots still
+require different initial rows.
