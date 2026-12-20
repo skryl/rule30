@@ -34,6 +34,7 @@ python3 -m research.catalog --find HIDDEN_TILE
 | [A generated queue head needs a relay to reach the detector](drum_queue/README.md) | — | [1 of 2](../../Rule30/HiddenTileDrumQueue.lean "Rule30.HiddenTileDrumQueue") |
 | [An oscillator broken by a generated launch](elm/README.md) | [hidden_tile_elm.py](elm/hidden_tile_elm.py) | [1 of 8](../../Rule30/HiddenTileElmTiming.lean "Rule30.HiddenTileElmTiming") |
 | [A generated queue mark drives arbitrarily many physical choices](fir/README.md) | [hidden_tile_fir.py](fir/hidden_tile_fir.py) | [1 of 6](../../Rule30/HiddenTileFirQueue.lean "Rule30.HiddenTileFirQueue") |
+| [Reading a second bit at a stored address](follow/README.md) | [hidden_tile_follow.py](follow/hidden_tile_follow.py) | [1 of 4](../../Rule30/HiddenFollowAlarm.lean "Rule30.HiddenFollowAlarm") |
 | [Every update of a three-bit register](holly/README.md) | [hidden_tile_holly.py](holly/hidden_tile_holly.py) | [1 of 4](../../Rule30/HiddenTileHolly.lean "Rule30.HiddenTileHolly") |
 | [Four live binary records at one register](holly_apex_bank/README.md) | [hidden_tile_holly_apex_bank.py](holly_apex_bank/hidden_tile_holly_apex_bank.py) | [1 of 5](../../Rule30/HiddenTileHollyApexBank.lean "Rule30.HiddenTileHollyApexBank") |
 | [Two physically erased halt attempts, then a successful retry](holly_apex_clear/README.md) | [hidden_tile_holly_apex_clear.py](holly_apex_clear/hidden_tile_holly_apex_clear.py) | [1 of 5](../../Rule30/HiddenTileHollyApexClear.lean "Rule30.HiddenTileHollyApexClear") |

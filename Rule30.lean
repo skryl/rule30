@@ -3414,3 +3414,18 @@ import Rule30.HiddenIndexTape
 import Rule30.TrackSpoolSource
 import Rule30.TrackSpoolClock
 import Rule30.TrackSpoolTape
+
+import Rule30.TrackSpoolCut
+import Rule30.TrackSpoolHold
+import Rule30.TrackBeaconGrowth
+import Rule30.GridRevisitPath
+import Rule30.GridRevisitReturn
+import Rule30.BobbinRelayLayout
+import Rule30.BobbinRelayAlarm
+import Rule30.HiddenFollowRecord
+import Rule30.HiddenFollowSwitch
+import Rule30.HiddenFollowAlarm
+import Rule30.HiddenFollowIdle
+
+import Rule30.BobbinRelayTurn
+import Rule30.BobbinRelayReset
