@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[A data-changing transfer loop with a zero exit](Transfer.md)
+
 [Seven instructions and a rewritable test register](Reusable.md)
 
 [A cyclic test that returns on zero](Latch.md)

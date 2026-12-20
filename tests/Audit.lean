@@ -130798,3 +130798,186 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Forecast.Cases.markerAt
 #print axioms Rule30.TrackSpool.Forecast.Cases.raw
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.restore
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.refresh
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.again
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.sequence
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.successive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.outcome
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.unit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.excess
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.readout
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.direct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.total
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.skip
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.decided
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.verdict
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.unlimited
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.stream
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.read
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.agree
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.compare
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.unpack
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.unload
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.fillLocal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.loadLocal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.fillWindow
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.loadWindow
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.separate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.faithful
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.toggled
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.observeRegister
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.literal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.outside
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.terminal
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.output
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.stored
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.stable
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.expose
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.equal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.step
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.shifted
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.travel
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.finitePatch
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.periodic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.ultimate
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Raw.flight
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Raw.stable
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Raw.Ready.wait
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Raw.Ready.pair
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Raw.Ready.shows
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Raw.held
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Raw.ongoing
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Raw.active
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Raw.before
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Raw.every
+#print axioms Rule30.HiddenFollow.Phase.Countdown.compare
+#print axioms Rule30.HiddenFollow.Phase.Countdown.blank_ok
+#print axioms Rule30.HiddenFollow.Phase.Countdown.checked
+#print axioms Rule30.HiddenFollow.Phase.Countdown.arrive
+#print axioms Rule30.HiddenFollow.Phase.Countdown.passing
+#print axioms Rule30.HiddenFollow.Phase.Countdown.later
+#print axioms Rule30.HiddenFollow.Phase.Countdown.waiting
+#print axioms Rule30.HiddenFollow.Phase.Countdown.three
+#print axioms Rule30.HiddenFollow.Phase.Countdown.charged
+#print axioms Rule30.HiddenFollow.Phase.Countdown.at_site
+#print axioms Rule30.HiddenFollow.Phase.Countdown.silent
+}
+audit_batch {
+#print axioms Rule30.HiddenFollow.Phase.Countdown.block
+#print axioms Rule30.HiddenFollow.Phase.Countdown.now
+#print axioms Rule30.HiddenFollow.Phase.Countdown.pending
+#print axioms Rule30.HiddenFollow.Phase.Countdown.next
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Idle.quiet
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Idle.next
+#print axioms Rule30.HiddenFollow.Phase.Countdown.fires
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Counter.reduce
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Counter.first
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Idle.never
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Counter.live
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Counter.samples
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Counter.continues
+#print axioms Rule30.HiddenFollow.Phase.Countdown.Counter.causal
+#print axioms Rule30.TrackSpool.Duo.measure
+#print axioms Rule30.TrackSpool.Duo.east
+#print axioms Rule30.TrackSpool.Duo.west
+#print axioms Rule30.TrackSpool.Duo.fits
+#print axioms Rule30.TrackSpool.Duo.ready
+#print axioms Rule30.TrackSpool.Duo.frontHalf
+#print axioms Rule30.TrackSpool.Duo.backHalf
+#print axioms Rule30.TrackSpool.Duo.branch
+#print axioms Rule30.TrackSpool.Duo.prepared
+#print axioms Rule30.TrackSpool.Duo.returned
+#print axioms Rule30.TrackSpool.Duo.Middle.seen
+#print axioms Rule30.TrackSpool.Duo.Middle.material
+#print axioms Rule30.TrackSpool.Duo.Middle.marked
+#print axioms Rule30.TrackSpool.Duo.Middle.decoded
+#print axioms Rule30.TrackSpool.Duo.Middle.complete
+#print axioms Rule30.TrackSpool.Duo.Middle.terminal
+#print axioms Rule30.TrackSpool.Duo.input
+#print axioms Rule30.TrackSpool.Duo.firstMode
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Duo.lateMode
+#print axioms Rule30.TrackSpool.Duo.liveMode
+#print axioms Rule30.TrackSpool.Duo.firstImage
+#print axioms Rule30.TrackSpool.Duo.secondImage
+#print axioms Rule30.TrackSpool.Duo.ordered
+#print axioms Rule30.TrackSpool.Duo.active
+#print axioms Rule30.TrackSpool.Duo.initial
+#print axioms Rule30.TrackSpool.Duo.matchSource
+#print axioms Rule30.TrackSpool.Duo.firstCommand
+#print axioms Rule30.TrackSpool.Duo.secondCommand
+#print axioms Rule30.TrackSpool.Duo.commands
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.unique
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.retained
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.stage
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.present
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.distinct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.unambiguous
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Transfer.timer_injective
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Holds.view
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Holds.carries
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Holds.switched
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Ahead.switched
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Ahead.literal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Ahead.change
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Holds.preserved
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.start
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Live.next
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Live.switched
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Live.control
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Live.instruction
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Live.many
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.running
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.common
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.exterior
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.elapsed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.order
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.single
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.high
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.operand
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.placement
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.placed
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.control
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.only
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.redirected
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.essential
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.layers
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.seen
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.flipped
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.read
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.visible
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.write
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.onward
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.same
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.intact
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.first
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.slot
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.through
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.resume
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.trigger
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Wheel.Edit.diagnostic
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.certificate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.full
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.segment
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.implements
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.contrast
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.pairLayout
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.installedPad
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.padTail
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.orbit
+}

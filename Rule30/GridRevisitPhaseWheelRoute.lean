@@ -24,7 +24,7 @@ def load (a : Part) (q : Nat) (j : Int) (w : Row) : Row := fun i =>
 
 variable {z w : Row} {j : Int} {a : Part} {i : Fin 4} {q c n : Nat}
 
-private theorem layers (g : steady a q n=true)
+theorem layers (g : steady a q n=true)
     (h : ∀t,t<n → Border (frame z t) j (a.src.phase+t))
     (u : Strip z (j-1194) 1194 q) :
     Strip (frame z n) (j-1194) 1194 (layer a q n) ∧
