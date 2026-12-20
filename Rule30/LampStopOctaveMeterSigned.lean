@@ -24,6 +24,17 @@ theorem Prepared.cold (w : Prepared x A B u) :
     Placed x (origin A u.length) 24 (code (layout B u)++[.sample]) :=
   (Tally.installed _ _ _ _).congr (fun r e => (w r e).symm)
 
+theorem stopped {T : Nat} (p : Past (run x T) (-519))
+    (c : ∀t,t<T+9 → ¬Mark (run x t) 0 false) (t : Nat) :
+    ¬detector.fires (run x t) := by
+  by_cases l : t<T+9
+  · exact fun g => c t l (tail g)
+  have q : Bar x T (-540-↑t) (-520) := fun i _ e => p _ (by omega)
+  have f := (q.grow (by decide) (by omega)).move (by decide) (t-(T+9)) (-518) (by omega) (by decide)
+  rw [Nat.add_sub_of_le (by omega)] at f
+  intro g
+  exact Bool.false_ne_true (((fires.mp g) 1 (by decide)).symm.trans f)
+
 theorem freeze (w : Prepared x A B u)
     (b : ∀r,r<last A B u.length → Border (frame x r) (-519-↑(last A B u.length))
       (24+shift (layout B u)+13+r))
@@ -37,26 +48,19 @@ theorem freeze (w : Prepared x A B u)
     rw [w _ (by omega),plate,Tally.untouched _ _ _ _ _ (.inl
       (by rw [(Wander.sizes _).2.2];omega))]
     rfl
-  by_cases l : t<T+9
-  · exact fun g => c t l (tail g)
-  have q : Bar x T (-540-↑t) (-520) := fun i _ e => p _ (by omega)
-  have f := (q.grow (by decide) (by omega)).move (by decide) (t-(T+9)) (-518) (by omega) (by decide)
-  rw [Nat.add_sub_of_le (by omega)] at f
-  intro g
-  exact Bool.false_ne_true (((fires.mp g) 1 (by decide)).symm.trans f)
+  exact stopped p c t
 
-theorem Ready.late (h : Ready x A B X u) :
+theorem late (A : Nat) (u : List Job) (q : X≤B) :
     (↑(arrival A B X+500+time true (layout B u):Nat):Int)+3060*register X u=
       ↑(last A B u.length) := by
   have g := (full true B u).2.1
-  have q := h.capacity
   unfold arrival register last date
   omega
 
 theorem Ready.negative (h : Ready x A B X u) (l : register X u<0) (t : Nat) :
     ¬detector.fires (run x t) := by
   have a := alignment A B u
-  have r := h.late
+  have r := late A u h.capacity
   have w := h.cold
   have b := (Watch.clock h.launch w).2
   rw [show Tap.value .low=true by rfl,show mark .low=500 by rfl,a] at b

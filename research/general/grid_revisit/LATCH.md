@@ -70,10 +70,35 @@ both directions. `Signal.station` covers all later stations.
 when some query is high. The bit itself has a first-hit guarantee.
 Later marks at an already visited station remain unrestricted.
 
-`clear` proves a causal diagnostic. Clearing just one generated raw
-cell on any visit forces all later raw copies to zero. The optional
-flip in the replay also tests the reverse change. The intervention
-can disturb the word on that same visit. Ordinary runs use no edits.
+`Gate.force` proves a causal diagnostic in both directions. Setting
+just one generated raw cell on any visit forces all later raw copies
+to that value. The intervention can disturb the word on that same
+visit. Ordinary runs use no edits.
+
+## The same cell in a two-bit register
+
+For a [Wheel program](WHEEL.md) of length m, the first visit is at
+tick 2647m + 488 and site −935m − 171. The cell contains the OR
+of the two retained bits. It keeps giving the OR every 1776 ticks
+and 612 sites west. The full register remains available separately.
+
+| Register before | Generated cell | Force zero | Force one |
+| --- | ---: | --- | --- |
+| 00 | 0 | 00 | 10 |
+| 01 | 1 | 00 | 01 |
+| 10 | 1 | 00 | 10 |
+| 11 | 1 | 00 | 11 |
+
+`Gate.Live.read` and `Gate.Live.force` cover every visit after every
+finite program. The OR is an ordinary physical output. The last two
+columns show what happens in separate one-cell intervention runs.
+Setting 00 to 10 produces the correct high cell at the next visit.
+It takes one further visit for the standard two-bit pulse to return.
+The proof checks that transient over all eastern continuations.
+
+```sh
+python -m unittest tests/python/general/test_grid_revisit_phase_delay_latch_gate.py
+```
 
 The requests are supplied at initialization. Turning a generated
 answer into a fresh request or a rewrite of an unvisited slot is

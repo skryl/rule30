@@ -93,3 +93,12 @@ tick 879,566, and the detector's first two cells passed through
 `00`, `10`, `01` starting then. The infinite rejection statement
 comes from Lean. The finite scan checks the high suffix every tick
 and samples the entire detector on the predicted arrival.
+
+For two commands, `0 NH --scan` produced highs at ticks 6,032 and
+849,340 and the alarm at 1,698,166. With `--flip 0` the hold produced
+a low at tick 855,528 and the run stayed silent through the cutoff
+at 1,747,582. With `--flip 1` the first charge survived and the alarm
+moved to 1,722,874. These are AVX-512 checks of the timing law.
+
+The [signed register](METER.md) also loads a variable operand, accepts
+negative charges and tests positivity after arbitrary cancellation.
