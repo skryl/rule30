@@ -140711,3 +140711,16 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.switch
 #print axioms Rule30.TrackSpool.Spindle.Watch.Loaded.cause
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pump.CFG.sound
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pump.CFG.normal_form
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pump.CFG.impossible
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pump.CFG.neither
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Gate.Station.decision_step
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Gate.Station.dispatch
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Gate.Station.signal
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Gate.Station.toggle
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Gate.Station.exact_window
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Gate.Station.select
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Gate.Station.arithmetic
+}
