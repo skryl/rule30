@@ -181,3 +181,61 @@ give the Lean proofs. The second command includes a diagnostic edit.
 python -m research.general.grid_revisit.grid_revisit_phase_delay_sweep 01101 10011
 python -m research.general.grid_revisit.grid_revisit_phase_delay_sweep 01101 10011 --flip 2
 ```
+
+## The request also counts an independent prefix
+
+Three inputs share a new tape. F supplies requests and G supplies
+enables as before. W is a third bit at every location. The first
+jointly high request k selects an entry based on how many earlier
+W bits were high.
+
+```
+J = 5 + 31k + number of ones in W[0:k]
+```
+
+The pulse visits those weights on its way to the table. A single
+428-ray section relays the same incoming signal in 357 or 374
+ticks. The slower route uses 350 rays followed by an ordinary
+78-ray block. Both clock at period 17 before arrival. The Lean
+proofs cover all 197 permitted incoming pulse prefixes with every
+possible continuation.
+
+Each weight uses two copies of its section. The double section
+and a dormant 390-ray request pair take 1054 ticks for W = 0 or
+1088 ticks for W = 1. Repeating each weight 73 times, with a request
+only at the start, gives 31 or 32 units of 2482 ticks. These are
+exactly the table's address units. The selected slot launches from
+the request pair at its western edge, so its own weight is excluded.
+
+The entire setup has the same periodic tails for all finite inputs
+and finite table contents. Two ticks after installation the request
+for k occupies a single cell at site 16370 + 90958k. On this prepared
+board, site −175 first reports the selected literal at tick
+498 + 9966J. The attached instruction acts on it 3742 ticks later.
+No match means both markers remain absent forever.
+
+| W | Request | Selected address | First marker tick | Literal | Operation | Result |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| 00 | 1 | 36 | 359274 | 1 | invert | 0 |
+| 10 | 1 | 37 | 369240 | 0 | write one | 1 |
+
+These two AVX-512 runs change only the weight track. Both use the
+same request, enables, table and tails. The simulator finds the
+first raw marker at the fixed site. The installer computes neither
+the prefix count nor J.
+
+```sh
+python -m research.general.grid_revisit.grid_revisit_phase_delay_rate 00 01 00 --request 1 --entry 36 1N --entry 37 01
+python -m research.general.grid_revisit.grid_revisit_phase_delay_rate 00 01 10 --request 1 --entry 36 1N --entry 37 01
+```
+
+The [crossing checker](../../../Rule30/GridRevisitPhaseDelayRate.lean),
+[fast section](../../../Rule30/GridRevisitPhaseDelayRateFast.lean),
+[slow section](../../../Rule30/GridRevisitPhaseDelayRateSlow.lean),
+[composition](../../../Rule30/GridRevisitPhaseDelayRateSlot.lean),
+[lookup](../../../Rule30/GridRevisitPhaseDelayRateLookup.lean) and
+[single-cell request](../../../Rule30/GridRevisitPhaseDelayRateProbe.lean)
+give the proofs. The launch condition depends only on F and G.
+The weights can redirect the read but cannot suppress a successful
+launch. Each run traverses one prefix. Writing a new weight and
+consulting it in a later pass remains open.
