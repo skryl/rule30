@@ -5299,3 +5299,16 @@ import Rule30.TrackSpoolSpindleBurstBoard
 import Rule30.TrackSpoolSpindleBurstRead
 import Rule30.TrackSpoolSpindleBurstPhase
 import Rule30.TrackSpoolSpindleBurstFixed
+
+import Rule30.LampStopBorrowTripleWire
+import Rule30.LampStopBorrowDrumMarker
+import Rule30.LampStopBorrowDrumLoop
+import Rule30.LampStopBorrowDrumAlarm
+
+import Rule30.TrackSpoolSpindleBurstCommand
+
+import Rule30.BobbinLogicTailSwitch
+import Rule30.BobbinLogicTailRail
+import Rule30.BobbinLogicTailEmit
+import Rule30.BobbinLogicTailSwitchProgram
+import Rule30.LampStopBorrowTripleSelect
