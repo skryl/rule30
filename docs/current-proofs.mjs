@@ -76,8 +76,19 @@ const scanProof=(file,name,line)=>[file,name,"f5141886ee56e9000059addf0e1d2b5a03
 
 const tableProof=(file,name,line)=>[file,name,"88ca43027b0ffdcf3fa4da29f5a9b0e1e2837c7d",line];
 
+const addressProof=(file,name,line)=>[file,name,"8c8cb9ec99eda19635c4777fcc0f758793a5fcec",line];
+
 export const currentProofs={
   complexity:[
+    ["Ten states with a changing count",[
+      ["Run any ten-state branching program","A node can read a different input at each visit and choose either of two destinations. One fixed cell reports acceptance after 2,005,560 ticks per layer plus 13. Input positions may depend on more than one bit.",addressProof("ComplexityTen","ten",38)],
+      ["Why 19 counts suffice","After a choice, at most nine nodes remain in this layer and at most nine precede the destination in the next. A sensor uses 19 selected pulse counts from 0 to 25.",addressProof("BobbinLogicTailPrimeWeightSparse","used",784)],
+      ["Let the test change its own address","Each used positive count leaves the preceding code plus two. A hit at zero instead supplies two and a live control bit. A common debit then puts every path back onto its assigned code.",addressProof("ComplexityTen","tenWorks",27)],
+      ["Tolerate changes over arbitrarily many layers","When the variation in the count change is bounded, a family of gaps keeps the states apart. Every step introduces one fresh gap and retires one old gap.",addressProof("ComplexityDrift","moved",65)],
+      ["Use one input in each correction","The signed instructions implement both possible recharges without underflow. Their lengths are independent of the data.",addressProof("ComplexityDriftShift","correct",61)],
+      ["The general scanner","A physical test that satisfies a schedule realizes the entire branching program on one orbit. Only the count values used by that schedule have to work.",addressProof("ComplexityDriftMachine","program",100)],
+      ["What remains for input placement","A preparation that separates each block from the unused suffix and exposes only its own bit would give a positive projection, even when the count code changes from step to step.",addressProof("ComplexityDriftLayout","unsigned",66)],
+    ]],
     ["A larger scan and a tree of tables",[
       ["Six states with arbitrary destinations","Each state can test its own bit. Any two paths can meet. One raw bit gives the final answer after 307,260 ticks per layer plus 13. The initial layout can depend jointly on multiple bits.",tableProof("ComplexitySix","six",14)],
       ["Let a vote select another table","Count the yes votes at a node and choose the child at that index. The first marked leaf reports a data bit and uses it in two later operations on the same orbit. The reader checks scheduled times.",tableProof("GridRevisitMajorityTreeControl","lookup",85)],
@@ -206,6 +217,11 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Hold or increment on the five-rule source",[
+      ["An instruction renews itself","A chosen control word reproduces itself and holds or increments a population through any prescribed number of rounds on the source queue. An outer clock is still supplied.",addressProof("BobbinLogicReturnCyclerRelay","run",42)],
+      ["Read the resulting residue","The third bit from the rear gives any predicate of the instruction and the updated count modulo five. The observation uses a source sweep boundary.",addressProof("BobbinLogicReturnCyclerRelaySensor","bit",48)],
+      ["Independent input positions","Both choices use the same queue length. A single instruction bit is copied 314 times. Other independent bits set the starting population.",addressProof("BobbinLogicReturnCyclerRelaySlots","rawBit",83)],
+    ]],
     ["A generated operand controls growth",[
       ["One set of clocks, different outputs","A choice carried by the queue changes how many copies it writes after 174 sweeps. It operates on the binary five-rule queue.",tableProof("BobbinLogicReturnCyclerDoublerControl","binaryControl",53)],
       ["Two types of reproduced letters","A command changes the two substitution rules together. The written letters have the same representation as the inputs. Supplying the next command remains part of the construction.",tableProof("BobbinLogicReturnCyclerMix","advance",82)],
@@ -1009,6 +1025,19 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["A table output becomes a new address",[
+      ["Any count becomes one bit","A physical delay of H clock periods becomes a fresh count of zero or one. Either the zero or nonzero test can supply this bit. The previous count is lost.",addressProof("LampStopCarrier29RearmRun","test",46)],
+      ["Select zero, one or many","Choose any bit for each of these three cases. Each table consumes 3,566 rays and 2,581 ticks and leaves the selected bit as the new count.",addressProof("LampStopCarrier29SelectTable","Table.correct",45)],
+      ["Feed that bit into the next lookup","The next table uses the result as its own address. After the first table only the zero and one entries can be used unless a separate command raises the count.",addressProof("LampStopCarrier29SelectTable","Table.series",59)],
+      ["Observe every stage of a cascade","One board with a blank and a period-35 exterior exposes an answer after each table. A reader checks prescribed positions and dates.",addressProof("LampStopCarrier29SelectCascade","checkpoint",53)],
+      ["Change the address between tables","In a separate diagnostic run, raising one generated zero forces the next table to read its one entry. The surrounding program and nominal times stay fixed.",addressProof("LampStopCarrier29SelectEdit","physical",61)],
+    ]],
+    ["A four-bit shift register beside a count",[
+      ["Push one bit every 48 ticks","Each write shifts the previous three most recent bits and keeps an independent pulse count unchanged. Any finite input stream works.",addressProof("GridRevisitMajorityTrailProgram","orbit",71)],
+      ["Remember the four newest inputs","Four consecutive writes set all four positions, regardless of what the register previously held.",addressProof("GridRevisitMajorityTrailProgram","retain",38)],
+      ["Use two stored bits together","Two writes a and b can leave a two-bit marker carrying NOT b and b AND NOT a. The pulses and following tape survive.",addressProof("GridRevisitMajorityTrailProgram","combine",84)],
+      ["Distinguish all sixteen stored states","For each distinct pair, one continuation produces opposite marker bits at the same count. The continuation can depend on the pair.",addressProof("GridRevisitMajorityTrailSeparate","separate",45)],
+    ]],
     ["Reuse an index at consecutive tables",[
       ["One population chooses a record","Watch a pair of sites. The scheduled samples are 00 until the indexed record gives 01 or 10. At that point the selected bit appears on the first site.",tableProof("LampStopCarrier29IndexRead","select",47)],
       ["An out-of-range read","When the index exceeds the last available record, every sample in this table stays 00.",tableProof("LampStopCarrier29IndexRead","missed",62)],
@@ -1156,6 +1185,18 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["All 256 updates of a pair of bits",[
+      ["Exchange which bit leads","A 64-tick rotation sends (L,H) to (NOT H,L). Four rotations restore the two bits. A high bit can now change the next low bit.",addressProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadCrossTurn","cycle",56)],
+      ["Trace the two signals","Six physical readings track the old high bit through arithmetic inversion and recover the old low bit at the new high position.",addressProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadCrossTurn","channels",62)],
+      ["Compile any two-bit truth table","All four output states are independently selectable for each of four input states. Every byte specifies one 240-tick operation.",addressProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadCrossTable","perform",110)],
+      ["Read both bits on a finite board","After n commands the two results are available at sites 8 and 16 shifted left by 124n. The blank-exterior patch uses 364n plus 16 sites.",addressProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadCrossRun","answer",117)],
+      ["Repeat a whole block","Choose a nonempty block. One orbit repeats those four-state updates indefinitely on a background that depends on the block. The memory is still bounded.",addressProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadCrossRepeat","repeated",68)],
+    ]],
+    ["Quotient, remainder and state shuffling",[
+      ["Divide by two on counts zero through five","The new pulse count is the quotient and the live flag is the remainder. The rest of the prepared row is untouched.",addressProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicStoreFlowHalfRun","run",68)],
+      ["Use a literal to choose a rotation","One unmodified cell selects which half receives the quotient. This covers the first placement. Keeping every input independent after many earlier rotations is a separate problem.",addressProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicStoreFlowHalfLiteral","rotateLive",55)],
+      ["All 46,656 maps of six states","A fixed-length script of 126 operations can merge states and rearrange the remaining labels. Each requested table determines a script.",addressProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicStoreFlowHalfSixTable","table",157)],
+    ]],
     ["Two bits of working storage",[
       ["Choose from 64 updates","The low bit can use its own value. The high bit can use both stored values. Each pair of truth tables compiles into three operations.",tableProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadGate","correct",60)],
       ["Read both registers","After n updates the two answers appear at sites 8 and 16 shifted left by 48n. The run takes 84n ticks.",tableProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadFinite","answer",52)],

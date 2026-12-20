@@ -331,3 +331,31 @@ same 854-cell device runs in 576 ticks in all nineteen cases. The
 combines this sensor with arithmetic instructions. The theorem leaves
 the response to unlisted counts open. Finding such sequences of
 unbounded length under polynomial resource bounds is still open.
+
+## Candidate for sixteen positions
+
+The [periodic field experiment](bobbin_logic_return_tail_prime_pilot.py)
+provides a longer schedule. Its 31 count positions run from 0 to 155.
+It returns 8 with carry at zero. At each of the other positions it
+returns the preceding count plus 10 and clears the carry. It occupies
+5,294 cells and takes 3,558 ticks.
+
+A short recipe generates its active field. Drive a reference field
+with repetitions of the 12-tick clock Q. At tick 1,868 specify a 28-cell
+prefix followed by nine copies of a 206-cell pattern and a 52-cell
+ending. In the notation of the replay, each copy is
+`AABABBABABAABBAAB`. Letter A adds 14 cells, and B adds 10 while
+changing the phase by six. The ending is `AABA`. Reversing the
+known clock history gives a single initial field for every input.
+The periodicity here describes the field at the reference tick.
+
+The replay checks the open input boundary and samples all 31 results
+and their following payloads on ordinary Rule 30 orbits. These checks
+are computational evidence. The ten-position construction above has
+the Lean proof. Whether additional copies support arbitrarily many
+positions remains open.
+
+~~~sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_pilot
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_pilot.py
+~~~

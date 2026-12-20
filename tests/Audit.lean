@@ -152880,3 +152880,137 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rearm.Select.reverse
 #print axioms Rule30.LampStop.Carrier29.Rearm.Select.physical
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Trail.regrow
+#print axioms Rule30.Grid.Revisit.Majority.Trail.count_add
+#print axioms Rule30.Grid.Revisit.Majority.Trail.restore
+#print axioms Rule30.Grid.Revisit.Majority.Trail.both
+#print axioms Rule30.Grid.Revisit.Majority.Trail.read
+#print axioms Rule30.Grid.Revisit.Majority.Trail.respond
+#print axioms Rule30.Grid.Revisit.Majority.Trail.step
+#print axioms Rule30.Grid.Revisit.Majority.Trail.loop
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.original
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.width
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.fold_width
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.feedback_width
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.firstPanel
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.secondPanel
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.beginRun
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.shiftPanel
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.shift
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.feedbackPanel
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.refresh
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.rearm
+#print axioms Rule30.Grid.Revisit.Majority.Trail.Rotor.sustain
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.base
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.excess
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.insert
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.empty
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.letter
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.emit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.emitBoth
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.beginAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.endAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.both
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.sizeStill
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.stays
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.lengthStart
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.deliver
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.dispatch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.fromSize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.load
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.computed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.selected
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.binary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.halts
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.operand
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.destination
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.written
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.answer
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.generated
+#print axioms Rule30.Complexity.Uniform.value
+#print axioms Rule30.Complexity.Uniform.block
+#print axioms Rule30.Complexity.Uniform.regular
+#print axioms Rule30.Complexity.Uniform.port
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.initial
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.initialLegal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.laterLegal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.openBit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.derivative
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.unique
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.doubled
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.period
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.legal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.nearer
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.checked
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.advanced
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.choose
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.skip
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.cropCross
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.cropJoin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.cropClock
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.rays
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.sees
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.boundary
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.all
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.outlet
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.lastPulse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.shiftClock
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.initialClean
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.notAvoid
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.cleanMove
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.pristine
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.later
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.clocked
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.inside
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.noLift
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.initialSegment
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.changeTail
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.passive
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.attach
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Proof.allnotAllowed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Proof.allimpliesFront
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.verified
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.noLift
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.unchanged
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.transparent
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.stable
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.translation
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.noTest
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Proof.allimpliesBack
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.preceding
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.accepts
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.constant
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.earlier
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Book.startWithin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Proof.backStart
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Proof.frontStart
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Proof.cleanStart
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Proof.first
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Proof.pilot
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Proof.early
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.entry
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.together
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Table.test
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.less
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.top
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.rest
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.bound
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.extend
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.nextWord
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.slice
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.repeats
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.previous
+}
