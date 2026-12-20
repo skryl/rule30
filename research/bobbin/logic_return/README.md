@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[One ratio that could exclude all fixed-cost unary countdowns](Power.md)
+
 [How much a returning controller can hide](Normal.md)
 
 [Finite phase control and the size of a closed signal alphabet](Channel.md)

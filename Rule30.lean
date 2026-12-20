@@ -4541,3 +4541,15 @@ import Rule30.LampStopOctavePeriod
 import Rule30.LampStopOctavePorts
 import Rule30.LampStopOctaveLoop
 import Rule30.LampStopOctaveFeedback
+
+import Rule30.BobbinLogicReturnPowerRatio
+import Rule30.BobbinLogicReturnPowerRotate
+import Rule30.BobbinLogicReturnPowerLoss
+import Rule30.BobbinRelayRailRecountCycle
+import Rule30.BobbinRelayRailRecountOrigin
+import Rule30.BobbinRelayRailRecountInfinite
+import Rule30.TrackSpoolQuotientLinkCause
+import Rule30.TrackSpoolQuotientLinkCut
+import Rule30.TrackSpoolQuotientLinkExchange
+import Rule30.TrackSpoolQuotientLinkMachine
+import Rule30.TrackSpoolQuotientLinkWitness

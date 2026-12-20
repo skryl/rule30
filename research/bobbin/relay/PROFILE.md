@@ -105,3 +105,11 @@ give an alternative initialization through the [OR instruction](REENTER.md).
 [Unbounded unary storage](RAIL_COUNT.md) uses a different profile
 with a variable number of pulses and a terminal marker. It supports
 increment, clear, a positivity probe and guarded comparison.
+
+## Choosing operations on a shared schedule
+
+The [seven-trit transport law](RIGID.md) explains why long counts
+in the original encoding have a forced rate of change. The
+[15-trit counter](FIFTEEN.md) takes an independent pair of instruction
+bits for every step. Increment, hold and guarded decrement now take
+the same number of rays and scans.
