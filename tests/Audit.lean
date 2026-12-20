@@ -138953,3 +138953,12 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Double.control
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Double.transfer
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.inlet
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.extend
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.compare
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.necessary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.period
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.residue
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.branch
+}
