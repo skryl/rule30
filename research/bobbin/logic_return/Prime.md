@@ -183,3 +183,47 @@ python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_finger 000
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_finger.py
 lake build Rule30.BobbinLogicTailPrimeFingerBoard
 ~~~
+
+## The five states can also drive a counter
+
+The [weighted processor](../../../Rule30/BobbinLogicTailPrimeWeight.lean)
+retains two values between commands. State a is the five-state marker,
+and the natural number i is the number of complete clock pulses preceding
+the marker at the scheduled command boundary. The count has no fixed
+upper bound. A computation starting at zero needs at least i increments
+to reach i. The 36-cell header initializes state 2, count zero.
+
+| Opcode | Effect | Width | Ticks |
+|---|---|---:|---:|
+| `0`, `1` | Apply the corresponding permutation, preserve count | 9,586 | 6,780 |
+| `+j` | Increment exactly when a = j | 12,940 | 9,144 |
+| `-j` | Decrement exactly when a = j | 11,788 | 8,316 |
+| `?` | Expose i > 0 in a single cell, preserve both values | 8,912 | 6,216 |
+
+The five choices j = 0,…,4 have the same width and scheduled duration.
+For example, `+j` emits 763 clock pulses when a = j and 762 otherwise.
+After 762 pulse times, the extra pulse has become part of the new count.
+A matching decrement requires i > 0. The
+[script theorem](../../../Rule30/BobbinLogicTailPrimeWeightProgram.lean)
+checks every prefix under this condition.
+
+A [read](../../../Rule30/BobbinLogicTailPrimeWeightProbe.lean) starting
+at tick t and ray n has a high cell at tick t+192, ray n+265 exactly for
+a positive count, independent of the five-state register. At tick t+6216
+both registers are available again on the same orbit. The
+[ordinary row](../../../Rule30/BobbinLogicTailPrimeWeightBoard.lean)
+stores each `0` or `1` argument in one literal bit, including when
+arithmetic and read commands intervene. Every read time and site follows
+from the instruction schedule. The available instructions let the state
+control the count. Making the count test choose the next state on its own
+remains open.
+
+The example below reports `010`. It reads zero, increments because
+the state is 2, reads positive, switches to state 4, decrements
+conditionally on 4 and reads zero again.
+
+~~~sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_weight '? +2 ? 0 -4 ?'
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_weight.py
+lake build Rule30.BobbinLogicTailPrimeWeightBoard
+~~~

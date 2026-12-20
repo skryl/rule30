@@ -93,3 +93,6 @@ branch on zero while preserving an arbitrary positive value. The command
 stream is preloaded and the legality condition excludes subtraction
 from zero. The separate [majority detector](MAJORITY.md) compares an
 arbitrary population to a threshold by a local spacetime event.
+
+The [two-digit adder outlet](MAJORITY_PROMOTE.md) also uses the next
+digit for a final operation with an independently loaded operand.
