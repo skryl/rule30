@@ -25,6 +25,17 @@ class Total(unittest.TestCase):
                 self.assertEqual(ports, (low, high, low, low ^ edit))
                 self.assertEqual(value, "10000" if low ^ edit else "01111")
 
+    def test_one_cell_changes_the_receiver(self):
+        # The entire installed input, including the far western detector,
+        # stays the same in these two runs.
+        a, z = "1", "0"
+        _, arrival, _, _ = total.panel(0, 1, 0, a, z)
+        for edited in (False, True):
+            _, ports, value, end = total.sensor(0, 1, 0, a, z, edit=edited)
+            self.assertEqual(ports, (1, 0, 1, 1-edited))
+            self.assertEqual(value, "01" if edited else "10")
+            self.assertEqual(end, None if edited else arrival+182)
+
     def test_overwrite_after_contact(self):
         a, z = "110100", "100010"
         for edit in (False, True):

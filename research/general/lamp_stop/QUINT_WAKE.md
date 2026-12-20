@@ -2,6 +2,8 @@
 
 [Continue with a second gate](QUINT_WAKE_MEET.md) to use the moving
 result in another instruction and signal its output at one fixed site.
+[Follow a generated sum](QUINT_WAKE_TOTAL.md) through arbitrarily
+many full-adder stages and test one physical cell's causal role.
 
 A **252-cell patch** accepts two independently writable bits and any
 two-input Boolean instruction. Rule 30 computes the answer and sends
@@ -112,8 +114,9 @@ follow a separate run after a single change to that generated row.
 The new [two-bit phase](../../../Rule30/LampStopQuintWakePair.lean)
 continues indefinitely. The larger high bit is not promised after a
 change. The literal 252-cell launch above uses **no** runtime edits.
-Finding a recurrent mechanism that writes another independent opcode
-and takes the generated result back as an operand remains open.
+A [further construction](QUINT_WAKE_TOTAL.md) takes a generated
+sum into a finite sequence of independently supplied operand pairs.
+Writing new arbitrary commands during execution remains open.
 
 ## How the proof handles an unknown eastern suffix
 
