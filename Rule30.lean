@@ -5293,3 +5293,9 @@ import Rule30.GridRevisitPhaseForkWakeSubtractFront
 import Rule30.GridRevisitPhaseForkWakeSubtractTriple
 
 import Rule30.GridRevisitPhaseForkWakeSubtractTests
+
+import Rule30.TrackSpoolSpindleBurstLane
+import Rule30.TrackSpoolSpindleBurstBoard
+import Rule30.TrackSpoolSpindleBurstRead
+import Rule30.TrackSpoolSpindleBurstPhase
+import Rule30.TrackSpoolSpindleBurstFixed

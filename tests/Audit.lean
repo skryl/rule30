@@ -137975,3 +137975,44 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.written
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.diagnostic
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Burst.size
+#print axioms Rule30.TrackSpool.Spindle.Burst.tail
+#print axioms Rule30.TrackSpool.Spindle.Burst.Lane.step
+#print axioms Rule30.TrackSpool.Spindle.Burst.Lane.run
+#print axioms Rule30.TrackSpool.Spindle.Burst.Lane.lowY
+#print axioms Rule30.TrackSpool.Spindle.Burst.Lane.start
+#print axioms Rule30.TrackSpool.Spindle.Burst.Lane.high
+#print axioms Rule30.TrackSpool.Spindle.Burst.Lane.feedback
+#print axioms Rule30.TrackSpool.Spindle.Burst.here
+#print axioms Rule30.TrackSpool.Spindle.Burst.there
+#print axioms Rule30.TrackSpool.Spindle.Burst.floor
+#print axioms Rule30.TrackSpool.Spindle.Burst.head
+#print axioms Rule30.TrackSpool.Spindle.Burst.Lane.transfer
+#print axioms Rule30.TrackSpool.Spindle.Burst.fit
+#print axioms Rule30.TrackSpool.Spindle.Burst.Bank.tail
+#print axioms Rule30.TrackSpool.Spindle.Burst.Bank.head
+#print axioms Rule30.TrackSpool.Spindle.Burst.outside
+#print axioms Rule30.TrackSpool.Spindle.Burst.installed
+#print axioms Rule30.TrackSpool.Spindle.Burst.Bank.bytes
+#print axioms Rule30.TrackSpool.Spindle.Burst.Bank.records
+#print axioms Rule30.TrackSpool.Spindle.Burst.Bank.write
+#print axioms Rule30.TrackSpool.Spindle.Burst.Bank.read
+#print axioms Rule30.TrackSpool.Spindle.Burst.halve
+#print axioms Rule30.TrackSpool.Spindle.Burst.alternating
+#print axioms Rule30.TrackSpool.Spindle.Burst.chosen
+#print axioms Rule30.TrackSpool.Spindle.Burst.next
+#print axioms Rule30.TrackSpool.Spindle.Burst.mounted
+#print axioms Rule30.TrackSpool.Spindle.Burst.firstLane
+#print axioms Rule30.TrackSpool.Spindle.Burst.phases
+#print axioms Rule30.TrackSpool.Spindle.Burst.spare
+#print axioms Rule30.TrackSpool.Spindle.Burst.highPhases
+#print axioms Rule30.TrackSpool.Spindle.Burst.early
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Burst.emitted
+#print axioms Rule30.TrackSpool.Spindle.Burst.highTurn
+#print axioms Rule30.TrackSpool.Spindle.Burst.final
+#print axioms Rule30.TrackSpool.Spindle.Burst.through
+#print axioms Rule30.TrackSpool.Spindle.Burst.fixed
+}
