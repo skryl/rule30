@@ -68,12 +68,14 @@ theorem control (h : Boot x T L b) (p v : Program) (d : Bool) (y : Row) (a : Nat
   rw [board,preserved _ _ _ _ _ _ q]
   exact t
 
-theorem trigger (h : Boot x T L b) (g : 24≤cells v)
-    (e : finish (path p v (!d)) (key b)=Ruler.pulse (!f)) (y : Row) (a : Nat) :
-    let t := total T b (path p v (!d))
-    let s := whenAt T p b
-    let z := edit (board x y T (path p v d) a) s (spot T p)
-    s<t ∧ Branch (frame z (t-s)) (stop T (path p v d)) (digit (a+t/12)) f := by
+theorem detour (h : Boot x T L b) (g : 24≤cells v)
+    (e : finish (path p v (!d)) (key b)=Ruler.pulse (!f)) :
+    let m := mount x T (cap (path p v d))
+    let j := stop T (path p v d)
+    let u := whenAt T p b
+    let r := time v (leaving p b (!d))
+    Holds m j (u+67) ∧ j+2*↑(67:Nat)≤spot T p ∧
+      Input (frame (edit m u (spot T p)) 67) j r f := by
   let m := mount x T (cap (path p v d))
   let j := stop T (path p v d)
   let u := whenAt T p b
@@ -113,6 +115,18 @@ theorem trigger (h : Boot x T L b) (g : 24≤cells v)
       exact head x T _ i p'
     rw [show j=stop T p-362-↑(cells v) from z.1]
     exact l'.reg
+  exact ⟨hh,w,term⟩
+
+theorem trigger (h : Boot x T L b) (g : 24≤cells v)
+    (e : finish (path p v (!d)) (key b)=Ruler.pulse (!f)) (y : Row) (a : Nat) :
+    let t := total T b (path p v (!d))
+    let s := whenAt T p b
+    let z := edit (board x y T (path p v d) a) s (spot T p)
+    s<t ∧ Branch (frame z (t-s)) (stop T (path p v d)) (digit (a+t/12)) f := by
+  let u := whenAt T p b
+  let r := time v (leaving p b (!d))
+  obtain ⟨hh,w,term⟩ := detour h g e
+  have z' := scoring T p v b (!d)
   have zt : total T b (path p v (!d))=u+67+r := z'.2.1
   dsimp only
   rw [zt,show u+67+r-whenAt T p b=67+r by unfold u;omega]
