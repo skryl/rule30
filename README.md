@@ -16,19 +16,20 @@ output bit per instruction and groups the bits into seven characters.
 
 ## What can one row compute?
 
-**[Any NC¹ computation](research/general/complexity/BALANCED.md)** fits
+**[Any NC¹ computation](research/general/complexity/POSITIVE.md)** fits
 in a polynomial-length row. This covers circuits of logarithmic depth
-with bounded fan-in and shared gates. Each cell starts as a constant,
-an input bit or its complement. After a fixed number of ticks, one
-ordinary cell gives the answer. The [Lean proof](Rule30/ComplexityCircuit.lean)
+with bounded fan-in and shared gates. Each cell starts as a constant
+or a copy of an input bit. After a fixed number of ticks, one
+ordinary cell gives the answer. The [Lean proof](Rule30/ComplexityUnsigned.lean)
 checks the input restriction, output and polynomial cost. This gives
 a lower bound for predicting Rule 30 from arbitrary initial rows.
 
-See the [complexity results](research/general/complexity/README.md)
-for linear-time majority, quantified questions about many possible
-starts and the distinction between a physical row and a compressed
-queue. Simulating general polynomial-time circuits at polynomial
-cost remains open here.
+With [address generators](research/general/complexity/ADDRESSED.md)
+a small description can specify an exponentially long row. Predicting
+one bit of these four-field layouts is P-complete reading addresses
+high digit first and PSPACE-complete reading low digit first. Both
+use one Rule 30 orbit. [Ordinary prediction](research/general/complexity/README.md)
+on explicit binary rows still has a gap between NC¹-hardness and P.
 
 ## Is Rule 30 universal?
 
@@ -79,7 +80,14 @@ For example, a fixed 2,644-cell western period makes a one-bit
 oscillator. The oscillator travels west. The source program's next
 unbounded queue still has to be supplied from outside.
 
-The **five-rule Bobbin program** can now [simulate a cyclic-tag
+**Five-rule Bobbin can evaluate [arbitrary NAND circuits with shared
+gates](research/bobbin/logic_return/Processor.md)** from explicit binary
+queues of polynomial length. True empties the queue. False reaches
+a cycle that never empties. Predicting emptiness at a unary command
+time is P-complete. This result concerns the cyclic tag system.
+Its transfer to ordinary Rule 30 at polynomial cost is open.
+
+The **five-rule Bobbin program** can also [simulate a cyclic-tag
 queue](research/bobbin/logic_return/Rack.md) for **any prescribed
 finite number of updates**. In 32 sweeps it consumes a bit, retains
 the rest of the queue and appends the selected data. Later updates

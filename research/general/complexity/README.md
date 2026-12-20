@@ -1,6 +1,6 @@
 # Computational complexity in Rule 30
 
-**[NC¹-hardness of ordinary Rule 30 prediction](BALANCED.md)** is the
+**[NC¹-hardness of ordinary Rule 30 prediction](POSITIVE.md)** is the
 strongest general lower bound established here for a single explicit
 start and one raw output. The Lean proof covers logarithmic-depth
 circuits with shared gates.
@@ -18,13 +18,14 @@ complexity results test the mechanisms needed for such a proof.
 
 | Problem | Established | Remaining |
 | --- | --- | --- |
-| Predict one cell after t ticks given 2t+1 initial bits | [NC¹-hard under nonuniform projections](BALANCED.md). Direct simulation is in P. | Next targets include simulating logspace branching programs and P-hardness under logspace reductions. |
+| Predict one cell after t ticks given 2t+1 initial bits | [NC¹-hard under nonuniform positive projections](POSITIVE.md). Direct simulation is in P. | Next targets include simulating logspace branching programs and P-hardness under logspace reductions. |
 | Evaluate a CNF or DNF | [Linear physical time and space](../../bobbin/relay/TWENTY_THREE_LOGIC.md). One unsigned pin per literal occurrence, unbounded fan-in at both layers, a single raw bit at site zero. | The [depth-three compiler](../../bobbin/relay/TWENTY_THREE_LOGIC_DEEP.md) also has linear cost. Can we retain this at every fixed depth? |
 | Compare a count to a threshold | [One literal cell per vote](../grid_revisit/MAJORITY.md). A fixed two-sample event signals at least k votes. This includes strict majority and an all-time rejection guarantee. | Compose threshold gates at polynomial cost. A single threshold does not implement all of TC⁰. |
 | Quantify symbolic starts | [SAT, counting and quantified prediction](#questions-about-many-starts) preserve answers under a linear-symbol compilation. | Each assignment starts its own orbit. The quantifiers are part of the question. |
 | Predict one physical run from address tables | [P-complete reading high digits first, PSPACE-complete reading low digits first](ADDRESSED.md) on four specified fields. The generator only sets the starting row. | The expanded physical row and clock can be exponential in the description. |
+| Predict explicit five-rule Bobbin | [P-complete for queue emptiness after a unary number of commands](../../bobbin/logic_return/Processor.md). Eventual exhaustion is P-hard. | Transfer these circuits to a raw Rule 30 answer at polynomial cost. |
 | Predict compressed five-rule Bobbin | [A PSPACE-complete source problem](../../bobbin/logic_return/Complexity.md) with a grammar for the starting queue and a unary sweep count. | The expanded queue may be exponentially long. Transferring a compressed source is a separate task. |
-| Execute a width-five branching program | [Quint](../lamp_stop/QUINT.md) realizes all permutations, nine actions each at 30 ticks per action. This covers NC¹ at the program level. | The [balanced compiler](BALANCED.md) supplies both a weak input map and raw answer. Can a single bit per test suffice? |
+| Execute a width-five branching program | [Quint](../lamp_stop/QUINT.md) realizes all permutations, nine actions each at 30 ticks per action. This covers NC¹ at the program level. | The [unsigned compiler](POSITIVE.md) uses one raw bit per command. Can the state set scale? |
 | Query arbitrary finite functions | [A literal selector](../lookup/SELECTOR.md) accepts every arity with copies of address bits. The [binary encoder](../lookup/ADDRESS.md) needs each address bit once and emits the corresponding pulse count. | A full truth table has exponential size in the address width. A compact circuit simulation needs another strategy. |
 | Space-bounded iteration | Predicting a bit of a finite ring at a binary-encoded time is in PSPACE. Store the current ring, the next ring and a binary clock. | A compact configuration that repeatedly executes its own instructions. PSPACE-hardness is open here. |
 | Unbounded halting | [A bounded test](../../two/barrington/README.md) accepts a chosen horizon. The [fixed universal source](../../track/spool/forecast.md) has a stop bit. | The same Rule 30 orbit must maintain the working memory, choose further instructions and trigger its own alarm without any advance horizon. |
@@ -153,7 +154,8 @@ in the starting row. A separate [independent-input construction](../../bobbin/re
 has a much larger physical cost. To transfer a class lower bound to
 raw prediction, the same construction must meet both the input
 restriction and the cost bound. The [balanced compiler](BALANCED.md)
-meets both with four alternatives of identical size and delay.
+meets both with four alternatives of identical size and delay. The
+[unsigned version](POSITIVE.md) uses one site per binary command.
 
 ## Replay
 

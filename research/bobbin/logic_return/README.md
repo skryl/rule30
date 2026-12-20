@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[P-complete command prediction on an explicit five-rule queue](Processor.md)
+
 [PSPACE-complete binary prediction on a compressed five-rule queue](Complexity.md)
 
 [Write a stack from two independent streams and pop its ternary sums](Pair.md)

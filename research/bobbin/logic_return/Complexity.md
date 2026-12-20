@@ -8,7 +8,9 @@ sweep, with a missing bit counted as false.
 
 This is a result about the [cyclic tag source](../../../Rule30/ForwardLoomBobbin.lean).
 The grammar can describe an exponentially long queue. With an
-explicit initial queue we obtain a separate NC¹ lower bound below.
+explicit initial queue, a [separate construction](Processor.md)
+gives P-completeness for unary command-time prediction. The positive
+NC¹ projections below use a logarithmic number of sweeps.
 PSPACE-hardness on explicit queues, transfer to ordinary Rule 30, and
 unbounded Turing universality remain open for this argument. In particular,
 the number of individual commands in a sweep is data-dependent.
@@ -254,9 +256,9 @@ formula of depth O(log n) with at most polynomially many leaves.
 The displayed bound is polynomial in n, and hence the explicit
 prediction problem is NC¹-hard under **nonuniform positive
 projections**, including when both the horizon and all but the
-copied input positions are constants of the family. No claim about
-uniform reduction costs, P-hardness, or NC¹ membership follows
-from this observation.
+copied input positions are constants of the family. The P-hardness result uses the separate
+[packet construction](Processor.md), with a linear number of
+sweeps in the circuit size.
 
 ## Replay
 

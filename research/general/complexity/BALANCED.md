@@ -1,5 +1,9 @@
 # Logarithmic-depth circuits in one Rule 30 orbit
 
+The [unsigned variant](POSITIVE.md) strengthens the input restriction to
+constants and uncomplemented bits. The construction on this page also
+supports [prediction from address tables](ADDRESSED.md).
+
 **Result.** Central-cell prediction for Rule 30 is NC¹-hard under
 nonuniform projections with constants, copies and complements. For
 each circuit we choose a clock and a row template **before** seeing
