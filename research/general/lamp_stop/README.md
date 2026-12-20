@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A generated NOR chooses arithmetic](METER_ROLL.md) on every return.
+The current data chooses increment or decrement. Every second return
+also gives a controlled toggle by the XNOR of the two original inputs.
+
 [An unbounded sequence of physical digits](METER_FIELD.md) starts
 with the instruction bits and the high bits of both accumulators.
 Single-cell interventions can cancel changes at arbitrary depth.

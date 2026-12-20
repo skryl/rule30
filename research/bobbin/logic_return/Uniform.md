@@ -138,3 +138,47 @@ first stage. It checks every required increment, including the dependent
 ones. The Lean theorem establishes existence for arbitrary finite depth.
 The compact implementation and its rank measurement are independent
 finite checks of a particular two-stage construction.
+
+## Using one fixed input high at every precision
+
+The optimal construction can change its tile with the requested
+depth. A second result keeps **one high at residue four** as the
+entire tile, at the cost of a variable warmup. For any precision
+`k`, starting write cursor `p` and leading word `L`,
+[Reach.fours](../../../Rule30/BobbinLogicReturnUniformReachResult.lean)
+supplies one controller and one number of sweeps `n`. Put any count
+`a` between `L` and that controller as `[4]^a`. Equal write traces
+through sweep `n` imply equal counts modulo `5^k`, on **all**
+natural counts. The reverse implication has not been shown. Higher
+digits may also affect this trace.
+
+The reason this can work at every precision is that a word with
+nonzero phase shift separates the first digit automatically. Five
+successive copies have zero total phase shift. Their descendants
+include all five translations of the same nonempty word, which keeps
+them productive through the next sweep at every phase. Each of the
+five possible low digits now has an independently steered route
+toward another productive word with nonzero phase shift. The
+[controller construction](../../../Rule30/BobbinLogicReturnUniformReachJoin.lean)
+meets the common sum and sibling restrictions on the five routes.
+Thus one finite controller distinguishes as many digits as requested.
+[Reach.strong](../../../Rule30/BobbinLogicReturnUniformReachResult.lean)
+also works for any productive tile with nonzero phase shift.
+
+[Reach.constant](../../../Rule30/BobbinLogicReturnUniformReachDense.lean)
+uses this separation for **one binary output every sweep** after
+warmup. Fix `k,p,L`. There is a single `n` independent of the
+requested output length `h` or its table. For each finite `h`
+choose a pilot `m` and for each Boolean table `f` choose a suffix
+`v`. The following holds for all `0 ≤ a < 5^k`, `b ≥ 0` and `0 ≤ j < h`.
+
+    count          = a + 5^rank(n+h+2) · b
+    initial queue  = Energy.literal p (m ++ L ++ [4]^count ++ v)
+    after n+j+5 sweeps, queue[2] = f(j, a)
+
+Taking `b=0` permits all inputs below the precision bound. An
+arbitrarily large higher part is also allowed above the indicated
+band of zero digits. That band ensures that the higher part is
+invisible throughout the prescribed response interval. This is a
+bounded program with an explicit input promise for the output
+theorem. The implication about equal traces has no such promise.
