@@ -33,6 +33,9 @@ the hypothesis.
 nonlinear elementary rule permutive in either outer input.
 These are the four symmetry classes of 30, 45, 106 and 154 left
 open in the exact coarse-graining search of Israeli and Goldenfeld.
+[The classification](../../../Rule30/CoarseClassification.lean)
+also proves that each remaining elementary rule has a nonconstant
+binary projection of width two through nine in the ordinary model.
 
 ## An alphabet with a blank block
 

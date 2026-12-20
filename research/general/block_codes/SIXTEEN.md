@@ -20,6 +20,53 @@ In particular, for m ≥ 2 no binary label taking both values works.
 The columns of labels may undergo **any** deterministic update.
 The proof needs no assumption that this update is local.
 
+## A classification of all 256 elementary rules
+
+For the ordinary coarse-graining question use m ≥ 2, take p = m
+and s = 0, and require a nonconstant map from m-bit words to bits.
+After the m ticks the new label must be a Boolean function of
+the three previous labels at the block and its two neighbours.
+
+[Coarse.answer](../../../Rule30/CoarseClassification.lean) proves
+that such a projection exists **exactly for the other 240 rules**.
+[Coarse.complete](../../../Rule30/CoarseClassification.lean)
+proves that whenever any width works, some width at most nine
+works. The size limit does not enter the impossibility proof.
+This classifies source rules by existence of at least one target.
+The question of all possible source-target pairs is finer.
+
+| Source rules | Witness or obstruction |
+|---:|---|
+| 226 | Some word of length at most nine never appears after a single step. Test for that word. |
+| 14 | The two intermediate sites cancel in two ticks. Read one bit per two-cell block. |
+| 16 | Any total deterministic label is constant or injective. |
+
+For example, read **100101001** from west to east for rules 37
+and 164, or **010010010** for 91 and 218. Each word has no
+one-step preimage under the indicated rules. These four rules
+also survived the size-seven binary search. A width-nine label
+testing equality with that word takes both values on initial rows,
+then always outputs zero. The label is nonconstant, while the
+induced target is rule 0. These are valid witnesses under the
+published convention, which includes projections to rule 0.
+They illustrate why a positive result can have little predictive
+content. For a nonconstant target example, rule 90 on every
+other cell after two ticks is again rule 90.
+
+The [Lean certificates](../../../Rule30/CoarseCheck.lean) list
+bits in the reverse order, east first. Lean checks each word
+using the [four possible boundary pairs](../../../Rule30/CoarseForbidden.lean)
+of a preimage. It checks the [alternate-site identity](../../../Rule30/CoarseBinary.lean)
+on every five-bit neighbourhood. Reconstruct the words by
+breadth-first search and cross-check them with independent row
+enumeration using the following commands.
+
+```sh
+lake build Rule30.CoarseClassification
+python3 -m research.general.block_codes.coarse
+python3 -m unittest tests.python.general.test_coarse
+```
+
 ## The published question
 
 Israeli and Goldenfeld, [Phys. Rev. E 73, 026203 (2006)](https://doi.org/10.1103/PhysRevE.73.026203),

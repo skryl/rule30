@@ -147610,3 +147610,23 @@ audit_batch {
 #print axioms Rule30.Coarse.last
 #print axioms Rule30.Coarse.exposed
 }
+audit_batch {
+#print axioms Rule30.Coarse.Projects.factors
+#print axioms Rule30.Coarse.Binary.reducible
+#print axioms Rule30.Coarse.Rigid.no_reduction
+#print axioms Rule30.Coarse.Rigid.no_binary
+#print axioms Rule30.Coarse.Skip.binary
+#print axioms Rule30.Coarse.digits_equal
+#print axioms Rule30.Coarse.realize
+#print axioms Rule30.Coarse.from_row
+#print axioms Rule30.Coarse.present
+#print axioms Rule30.Coarse.absent
+#print axioms Rule30.Coarse.missing
+#print axioms Rule30.Coarse.checked
+#print axioms Rule30.Coarse.alternative
+#print axioms Rule30.Coarse.classification
+#print axioms Rule30.Coarse.rigid_iff
+#print axioms Rule30.Coarse.binary_iff
+#print axioms Rule30.Coarse.complete
+#print axioms Rule30.Coarse.answer
+}

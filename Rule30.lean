@@ -6940,3 +6940,8 @@ import Rule30.CoarseSixteen
 import Rule30.CoarseStability
 import Rule30.CoarseSuffix
 import Rule30.CoarseVisible
+
+import Rule30.CoarseBinary
+import Rule30.CoarseForbidden
+import Rule30.CoarseCheck
+import Rule30.CoarseClassification
