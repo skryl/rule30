@@ -567,3 +567,31 @@ in any group order. This contracts the word into one weighted count
 distinguishable through a joint contraction is an open target. All
 three substitution instructions and the grouped operation use finite
 timing words installed before the run.
+
+## A returning seed prints new age markers
+
+A cell of age a is a run of a zeros followed by one 1 in the sequence
+of high positions. Under the nine entering phases `010044404`, an
+individual 0 stays 0, and 1 becomes 01. Both pass all nine phases
+unchanged. At the right end, the same 17 positions
+`21343344104141012` return with a fresh `001` immediately before them.
+The outgoing phases there are `340421244`.
+
+[Printer](../../../Rule30/BobbinLogicTailMirrorCarryRibbonPrinter.lean)
+proves this for any list of ages. Each pass advances every old age by
+one and appends a new age 2. After n passes the original cells have
+gained n, followed by n new cells of ages n+1 down to 2 and the
+original seed. [PrinterRun](../../../Rule30/BobbinLogicTailMirrorCarryRibbonPrinterRun.lean)
+proves every intermediate nine-sweep boundary on **one binary input**.
+The final cursor and following word can be chosen in advance.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_printer 3 0 4
+```
+
+The example starts with ages [0,4] and ends with [3,7,4,3,2] plus the
+seed after 624,889 binary commands. The timing word after the seed
+depends on the number of passes and the continuation. It is independent
+of the ages. An unbounded printer would need to regenerate that timing
+as well, for instance by sending the outgoing phases back to
+`100444040` on every pass. The current construction leaves this open.

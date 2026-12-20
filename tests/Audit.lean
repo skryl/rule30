@@ -144513,3 +144513,65 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Stream.Fixed.start
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Stream.Fixed.clock
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.fields
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.pins
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.start
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.widthPath
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.relay
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.layout
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.skip
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.west
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.read
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.independent
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.literals
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.plate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.common
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.periodic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.transmit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.arrives
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.report
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.silent
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.firstShared
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.occurs
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.firstWord
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Intersect.code
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ribbon.Printer.sizes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ribbon.Printer.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ribbon.Printer.supply
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ribbon.Printer.close
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ribbon.Printer.entire
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ribbon.Printer.binary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ribbon.Printer.halt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ribbon.Printer.partialClock
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Carry.Ribbon.Printer.partialRun
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.connect
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Contact.change
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Contact.fire
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Contact.force
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.write
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.fresh
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.routeCount
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.run
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Contact.consume
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.independent
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Contact.add
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.loaded
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.period
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Orbit.order
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Orbit.pinAt
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Orbit.unedited
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Orbit.only
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Orbit.forced
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.Arithmetic.length
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.Arithmetic.placed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.Arithmetic.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.Arithmetic.passed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.Arithmetic.receives
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.Arithmetic.causal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.Arithmetic.forward
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.Arithmetic.timing
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.Arithmetic.span
+}

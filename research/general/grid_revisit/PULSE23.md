@@ -1,5 +1,8 @@
 # A pulse counter drives fresh operands
 
+[Generated zero test and count restart](PULSE23_RESTART.md) covers the
+physical one-cell transfer into a fresh arithmetic block.
+
 A single input cell at site −79 supplies zero or one. A finite program can
 add one, hold, or subtract one from a positive count. Its output K drives
 a bank of 372-cell words. Two different receivers use this interface.

@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[Returning arithmetic](METER_STATIONARY.md) processes arbitrary operand
+streams on the way to a fixed receiver. One generated carry can
+affect every remaining digit.
+
 [Compare two streams](METER_COMPARE.md) at one stationary site. The first
 eight-tick word reports which unsigned input is larger. Equal streams
 stay silent forever.
