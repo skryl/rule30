@@ -121,3 +121,6 @@ uses another distinguishing triple at offsets 0, 1 and 4. The long
 replay uses the table above. Both use offset 16 for the state flip
 and offset 38 for the instruction flip. Neither diagnostic supplies
 the rest of the register.
+
+The [growing history](HISTORY.md) uses this register to write pairs of
+running parities and replay their local gates.

@@ -106,7 +106,7 @@ to verify them without writing. The [Makefile](../Makefile) target
 | --- | ---: | ---: |
 | [Encoding four-letter tag tables in eight phases](tag/README.md) | 1 | 1 |
 | [Stationary reads of generated queues](cyclic/README.md) | 27 | 27 |
-| [Feedback and delayed decisions in a five-rule queue](bobbin/README.md) | 43 | 61 |
+| [Feedback and delayed decisions in a five-rule queue](bobbin/README.md) | 43 | 62 |
 | [Circuits and return times in the five-rule queue](forward_loom_bobbin/README.md) | 41 | 40 |
 | [Encoding two counters with five binary appendants](penta/README.md) | 65 | 63 |
 | [How a generated bit selects the next append](tag_relay/README.md) | 14 | 16 |
@@ -161,7 +161,7 @@ to verify them without writing. The [Makefile](../Makefile) target
 | [Generating and repairing relay chains](canal/README.md) | 21 | 21 |
 | [Sending queue writes to stationary receivers](watch_head_canal/README.md) | 116 | 113 |
 | [Signal reloads and one-column observations](coupler/README.md) | 62 | 60 |
-| [Local triggers, hidden inputs and generated branches](hidden_tile/README.md) | 110 | 114 |
+| [Local triggers, hidden inputs and generated branches](hidden_tile/README.md) | 110 | 115 |
 | [Ordered returns and fixed alarms](penta_toll/README.md) | 7 | 9 |
 | [Eastern inputs and repeated queue pickups](penta_toll_east/README.md) | 22 | 20 |
 | [Data-dependent launch times and oscillator signals](tempo/README.md) | 20 | 20 |
