@@ -58,8 +58,25 @@ const carryProof=(file,name,line)=>[file,name,"be63c61a00ec93498393cb17a6c255137
 
 const frameProof=(file,name,line)=>[file,name,"7193eca127bd2ce95c4085225e72a38817778010",line];
 
+const stageProof=(file,name,line)=>[file,name,"ea1643b894fb3fab3142ebd11c6a42b6c1aed2c2",line];
+
+const edgeProof=(file,name,line)=>[file,name,"fffe5be8be15e7bc8a8327d1136fc25d267e2100",line];
+
 export const currentProofs={
   simulation:[
+    ["Can a single run keep using the two words?",[
+      ["The gap between legal rows grows without bound","Start with any row that has a leftmost high cell. For a fixed pair consisting of a blank and one other word, of the same width above one, eventually every pair of legal readings is farther apart than any chosen bound. The grid may move freely.",edgeProof("BlankCodeGaps","gaps",28)],
+      ["Even one nonzero tile fails","One copy of the nonzero word in an otherwise blank row cannot give a valid tiling on every tick of a fixed clock, even after allowing a startup delay.",edgeProof("BlankCodeGaps","no_clock",59)],
+      ["Which cell breaks the pattern?","Compare two rows a fixed number of ticks apart, moving west one site per tick. Their first disagreement settles at one column, with a low neighbor on the left and a high neighbor on the right.",edgeProof("BlankCodeClock","switch",84)],
+      ["Why a shared high matters","Both legal rows must align at the same first high. Immediately to the right of their first differing cell, they cannot both be high.",edgeProof("BlankCodeAlign","blocked",70)],
+    ]],
+    ["Can a blank and a second word form the whole alphabet?",[
+      ["No blank pair at any width above one","Encode zero as a blank block and one as any different word. Allow every sequence of these two symbols. After one block-width of ticks, some row must contain an illegal word on the original grid.",stageProof("BlankCode","impossible",25)],
+      ["Eight triples always find a failure","The middle output block depends on just three initial blocks. One of the eight possible triples must fail, even for widths divisible by 32.",stageProof("BlankCodeWitness","witness",45)],
+      ["Why just four logical rules remain","The western input enters by XOR. A blank stays blank and a single nonzero word spreads left. Only rules 30, 90, 150 and 210 pass these tests.",stageProof("BlankCode","choices",14)],
+      ["A repeating prefix cannot follow an old edge","Three of the candidates would reproduce arbitrarily long repeating strings at the left edge. A Rule 30 edge eventually forbids each such repetition.",stageProof("BlankCodeRepeat","no_stripe",70)],
+      ["Why encoding Rule 30 itself fails","Apply the code twice to a row of ones and trace its spatial periods back from a blank output. The nonzero word would have to be solid ones, contradicting the third cell of a moving edge.",stageProof("BlankCodeSelf","no_self",75)],
+    ]],
     ["Exact block compression · all 256 elementary rules",[
       ["Which rules admit smaller labels?","Color every block of m bits with one bit, using both colors. After m ticks require each new color to follow a rule on three old colors. Exactly 240 elementary rules allow this for some m of at least two.",frameProof("CoarseClassification","answer",30)],
       ["The sixteen exceptions include Rule 30","For these rules a total label must be constant or distinguish every possible block. This holds for every positive duration, signed shift and label alphabet.",frameProof("CoarseSixteen","dichotomy",54)],
@@ -73,6 +90,23 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Four states and one output bit",[
+      ["Read zero on a physical wire","A finite list of arbitrary four-state updates is compiled into a blank-ended row. After j updates, test for state zero by sampling one raw cell at tick 15 + 1,002j and site −11 − 501j. The next operation is part of the original row.",edgeProof("BobbinRelayRailTwentyThreeParallelFieldPairDfaBoard","raw",68)],
+    ]],
+    ["Eight phases · what happens to the generated letter?",[
+      ["A real source bit reaches the register","One raw site after a known number of moving visits equals the next-letter bit XOR an input. A new source configuration still needs its own initial row.",stageProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnFixed","logic",45)],
+      ["Change the source at its production site","A one-cell intervention on the generated mark changes the distant moving pin. The fixed detector reads the earlier NOR operation.",stageProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnImpact","Fixed.cause",67)],
+      ["A signed input decides a write","The signed tape changes whether a two-bit counter steps or holds. Its current direction determines the sign of the step.",stageProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnPulseStock","Link.write",67)],
+      ["Read both results at the next visit","The two cells written one and two ticks after a poll give the actual inputs to the following poll. The count must still be positive for another visit.",stageProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnPulseLoop","Running.reread",63)],
+      ["Test the effect of the two writes","Change one written cell in a diagnostic run. The next poll sees the change after the rest of the 12,288-tick interval.",stageProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnPulsePersist","Running.use",41)],
+    ]],
+    ["Five phases · reading a population of repeated words",[
+      ["Which counts can the queue distinguish?","One tile per chosen horizon distinguishes counts modulo 5 raised to n minus the integer part of n/3 after n sweeps, even with common material at both ends.",stageProof("BobbinLogicReturnUniformRun","detect",125)],
+      ["Read a new base-five digit","Vary one digit. The earlier source phases agree and the first affected phase has five different outcomes.",stageProof("BobbinLogicReturnUniformDigit","first",69)],
+      ["Program the third queue bit","For each finite horizon and list of predicates, a single suffix works for every population a. At sweep 3j+5 the third bit gives the requested predicate of a modulo 25 to the power j+1. The sweep boundary is a source observation.",stageProof("BobbinLogicReturnUniformBit","binary",41)],
+      ["A signal on an augmented queue","A signed tally finds the first failed division on a queue with additional boundary handling. The ordinary five-rule machine does not provide that handling.",stageProof("BobbinLogicTailBoundaryBalanceSignal","first",67)],
+      ["What would connect the physical tally?","A raw zero probe can trigger the boundary operation if a live command chooses each record and the rear accepts the resulting write. The theorem is conditional on those connections.",stageProof("BobbinLogicTailBoundaryBalanceWire","wire",87)],
+    ]],
     ["Eight phases · one signal drives two controls",[
       ["A moving cycle and a stationary start","A shared generated bit feeds a stationary program and an eight-state register. While the count lasts, the moving state advances by three modulo eight every 12,288 ticks.",frameProof("TrackSpoolSpindleAxleDialMeterFoldBeatDualRun","Journey.read",61)],
       ["Change the same cell once","For a positive count, an edit at site 9 on tick 576 flips the stationary starting value and holds the moving state at two until the count expires.",frameProof("TrackSpoolSpindleAxleDialMeterFoldBeatDualFreeze","exampleTrial",61)],
@@ -402,6 +436,13 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A changing instruction and two accumulators",[
+      ["One orbit with nine moving wires","Two input bits start a program on alternating and period-20 backgrounds. A generated instruction steers one accumulator and its result helps select an operation on the next one.",stageProof("LampStopBorrowToggleContactOctetChainTurn","trajectory",94)],
+      ["What the stationary detector reads","On the same setup a fixed detector reports the initial NOR operation. The later register updates are read on a moving line.",stageProof("LampStopBorrowToggleContactOctetChainTurn","simultaneous",106)],
+      ["A two-step causal test on every lap","Changing the generated instruction changes the first accumulator. Changing its later output then controls the second accumulator. The intervention is a separate diagnostic.",stageProof("LampStopBorrowToggleContactOctetChainSelect","causal",71)],
+      ["The first five digits of an unbounded register","With a blank western tail, three instruction bits and the high bits of both accumulators are the first five moving digits. This is a different setup from the stationary detector.",stageProof("LampStopBorrowToggleContactOctetFieldDigits","low",83)],
+      ["All finite digit patterns recur","For each width every bit pattern appears in the selected moving digits and recurs at a common period. Choosing an observation date does not implement a halt.",stageProof("LampStopBorrowToggleContactOctetFieldDigits","every",58)],
+    ]],
     ["A live pair and a count",[
       ["Rotate two bits and update the count","A command rotates the live marker and adds −1, 0 or 1 according to its two bits. Every legal update uses 1,212 ticks and restores the entire unread continuation.",frameProof("BobbinRelayRailTwentyThreeParallelFieldPairMeterLive","Key.step",93)],
       ["Decide the length of another calculation","A result produced by one four-bit program can buy extra pulses for a second calculation. The second operand and command are shared by both paths.",frameProof("GridRevisitVisitQuadPulseBranch","execute",79)],
@@ -780,6 +821,17 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["A live countdown drives a gate",[
+      ["Read the countdown every 96 ticks","A finite patch on blank backgrounds displays three digits and whether the count has reached zero. These control a change to the middle digit.",stageProof("GridRevisitVisitQuadPulseBeatInput","ordinary",75)],
+      ["Send alternating markers down the same path","One cell toggles every 96 ticks while the count lasts. Changing it once in a diagnostic reverses every subsequent marker choice.",stageProof("GridRevisitVisitQuadPulseBeatToggle","Ready.future",107)],
+      ["Use a computed carry as a control","A carry from a three-input addition controls a later reversible write. The result is C XOR the conjunction of B and the carry.",stageProof("BobbinRelayRailTwentyThreeParallelFieldPairBeatSelect","selected",91)],
+      ["Use that result as a new marker","At a chosen visit the physical output of a controlled gate becomes a standard marker 99 ticks later. The material past that marker is freely selectable.",stageProof("BobbinRelayRailTwentyThreeParallelFieldPairBeatReturnRun","run",68)],
+    ]],
+    ["Can every input occur just once?",[
+      ["One uniform flip would suffice","At every width restore arbitrary data and flip an extra low target. This is equivalent to implementing every reversible Boolean toggle with one spare bit. Both conditions remain open.",stageProof("TransitSingleCopy","gates_iff",88)],
+      ["A dynamical version of the same question","The reversible condition holds exactly if every finite prefix can return after an odd time in the frame moving east.",stageProof("TransitSingleCopy","odd_iff",94)],
+      ["Conditional single-copy construction","If the prefix condition holds at every width, place the input bits once in order between two ones. A shared schedule displays every function on the line and all sufficiently large rings.",stageProof("TransitSingleRing","complete",57)],
+    ]],
     ["Two live bits · any update on the same clock",[
       ["Any of 256 updates in 504 ticks","One instruction writes two Boolean functions of the current pair. All input states and all tables use the same number of ticks.",frameProof("BobbinRelayRailTwentyThreeParallelFieldPairProgram","advance",41)],
       ["Both outputs on adjacent cells","At tick 70 + 504j read sites −40 − 243j and −41 − 243j for the pair after j instructions. The initial program supplies the tables.",frameProof("BobbinRelayRailTwentyThreeParallelFieldPairProgram","output",102)],

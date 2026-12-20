@@ -67,6 +67,13 @@ n or n+1 units. On the eight-rule side a [generated delay](research/track/spool/
 drives repeated two-bit arithmetic. These are separate results. Neither
 yet supplies all the feedback needed for a universal machine.
 
+The [five-rule source](research/bobbin/logic_return/Uniform.md) can
+now read a count one base-25 digit at a time. At each stage a single
+queue bit can express any chosen test on the digits read so far. The
+compiler needs the number of stages up front. A [different version](research/bobbin/logic_return/Boundary.md)
+can divide repeatedly with an extra operation at the rear of the
+queue. Connecting that operation to live head data is still open.
+
 ### Can Rule 30 compute every Boolean function?
 
 **Yes, with copies of inputs.** The [variable-width lookup](research/general/lookup/SELECTOR.md)
@@ -82,7 +89,10 @@ region. The construction also [works on a ring](Rule30/SelectorCycle.lean).
 This is unrestricted functional completeness in the terminology of
 [Castronuovo, Dennunzio and Margara](https://arxiv.org/abs/2610.34096).
 Whether one copy of each address bit suffices in every arity remains
-open. The lookup has a predetermined runtime.
+open. A [sufficient condition](research/general/lookup/SINGLE_COPY.md)
+is to find, for each width, one surrounding pattern that restores
+arbitrary input bits and flips an extra low bit. The lookup with
+copies has a predetermined runtime.
 
 How fast could a lookup be? If each initial cell depends on at most
 one table or address bit, [any single-cell lookup](Rule30/SelectorBounds.lean)
@@ -108,7 +118,24 @@ of width m between two and nine admits a nonconstant binary label
 that follows an elementary rule every m ticks. This includes labels
 that always become zero after one update. [See the Lean proof.](Rule30/CoarseClassification.lean)
 
+**Can we just restrict which rows are legal?** Try a blank and one
+other word of the same length, with at least two cells per word. On
+any run with a leftmost high, [whole rows made of these two words](research/general/block_codes/BLANK_GAPS.md)
+eventually occur farther apart than any chosen bound, even if the
+block boundaries can move. This leaves open local windows, nonblank
+western backgrounds and larger alphabets.
+
 ### What can already run on one board?
+
+* **Read a four-state controller.** Every 1,002 ticks [one cell](research/bobbin/relay/TWENTY_THREE_PAIR_DFA.md)
+  reports whether the current state is zero. A compiled list of
+  arbitrary four-state transitions supplies the program.
+* **Let a generated bit control a write.** A [single pulse](research/track/spool/spindle_axle_dial_meter_turn_pulse.md)
+  can make a moving two-bit counter hold or take its next signed step.
+  Another [nine-cell controller](research/general/lamp_stop/METER_CHAIN.md)
+  repeatedly lets one accumulator help steer a second. With a blank
+  western tail [five of its wires](research/general/lamp_stop/METER_FIELD.md)
+  are the first five digits of an unbounded counter.
 
 * **Replace two bits together.** Choose [any of 256 updates](research/bobbin/relay/TWENTY_THREE_PAIR.md)
   at each step. Two cells at −18 and −9 supply the initial bits. Read

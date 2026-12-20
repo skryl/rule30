@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"One generated bit can start a stationary controller and steer a moving register. The eight-phase computation still needs an external process for the next unbounded queue. A five-rule controller can regenerate on selected inputs.",
+    summary:"An eight-phase bit now reaches a running counter and can decide a write. To repeat the full source computation, an external process still loads each new queue. The five-rule source can write programmed responses for any chosen finite number of rounds.",
     needs:[
       ["Feed the output back", "Route the expanded letters in order and repeat the cycle without an external reader or a preset stopping point."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
@@ -182,7 +182,7 @@ export const approaches=[
   {
     id:"simulation", name:"Simulation", short:"Simulation",
     gap:"Continue past a chosen depth",
-    summary:"A four-cell Rule 110 ring can run indefinitely. An exact compression theorem now rules out all total disjoint block projections from Rule 30 to a smaller nontrivial alphabet. A simulation on specially prepared rows can still work.",
+    summary:"A four-cell Rule 110 ring runs indefinitely. No total block label compresses Rule 30. On a row with a leftmost high, a blank and one other word of width above one cannot tile the entire line at regular intervals. Other encodings remain open.",
     needs:[
       ["Start from the program", "Encode the input between fixed periodic backgrounds without specifying a stopping time. The simulation currently needs more copies of the raw input for each extra generation."],
       ["Reuse generated rows", "Feed each new value to the neighboring updates that need it. Prove the same layout works at the next step as the active region grows. The cells can arrive at different ticks."],
@@ -191,6 +191,7 @@ export const approaches=[
     groups:[...currentProofs.simulation,...simulationResults],
     notes:[
       '<details><summary>Does the sixteen-rule theorem rule out a Rule 110 simulation?</summary><p>It rules out one shortcut. Divide any row into equal blocks and give each block a label. Can the labels alone predict the labels one or more ticks later? For Rule 30 and fifteen other elementary rules, this works only if every block gets the same label or every distinct block gets its own label. The test includes rows a compiler might never use. A simulation restricted to carefully encoded programs can still work.</p><a class="source" href="https://github.com/skryl/rule30/blob/7193eca127bd2ce95c4085225e72a38817778010/research/general/block_codes/SIXTEEN.md">See the classification of all 256 rules →</a></details>',
+      '<details><summary>What if we use just two legal words?</summary><p>Start with a single nonzero block on a blank line. Mark every tick when you can tile the entire line with that block and a blank of the same width. You can change the grid alignment each time. For every width above one, the gaps between marks eventually exceed any bound you choose. Even a variable clock with a fixed maximum wait must fail. Local windows and backgrounds that extend to the west remain possible.</p><a class="source" href="https://github.com/skryl/rule30/blob/fffe5be8be15e7bc8a8327d1136fc25d267e2100/research/general/block_codes/BLANK_GAPS.md">See the two-cell obstruction →</a> <a class="source" href="https://github.com/skryl/rule30/blob/ea1643b894fb3fab3142ebd11c6a42b6c1aed2c2/research/general/block_codes/BLANK_PAIR.md">Try the width-32 example →</a></details>',
       '<details><summary>Why can’t we just make the ring wider?</summary><p>Some Rule 110 inputs have the same next row. Rule 30 keeps their rightmost physical difference moving east. At the current ring speed a clean return has at most eight bits of history outside its packet. Twenty logical cells can have 277 histories for the same output, more than eight bits can hold. The bound applies to a synchronized return to a unique code. It leaves room for slower steps, stored history and different layouts.</p><a class="source" href="https://github.com/skryl/rule30/blob/b723ba5a4343c38afdcef7d144c3057aa9a5279e/SIMULATION110_CAPACITY.md">Read the bound →</a></details>',
       '<details><summary>How can one row be spread across many ticks?</summary><p>Think of a loop visiting array elements. At each scheduled place and time, one Rule 30 cell holds an answer. The simulator puts those answers in order so you can see the whole Rule 110 row. It never writes that assembled row back into the simulation.</p></details>',
       '<details><summary>Why doesn’t any chosen depth suffice?</summary><p>Choose a depth of 100 and the compiler can build a run to that depth. If the program halts at 101, that run need not reach the halt. We need one initialization that keeps working without a bound. The repeating three-cell strip can run forever but has only eight possible logical rows.</p></details>',
@@ -201,7 +202,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"A two-bit register can select an increment, a decrement or no change on a shared clock. A separate computed delay drives more work. We still need to reuse two unbounded counts through arbitrary conditional branches.",
+    summary:"Five instruction and accumulator bits are the first digits of a growing counter on one moving line. Every finite pattern returns. We still need a program that can repeatedly act on two unbounded counters and branch on their values.",
     needs:[
       ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
@@ -280,7 +281,7 @@ export const approaches=[
   {
     id:"memory", name:"Recurrent memory and control", short:"Recurrent memory",
     gap:"Choose and reuse any record",
-    summary:"Two neighboring cells now show both outputs of any two-bit update every 504 ticks. A separate lookup displays any Boolean function of a finite input with repeated variables. Both programs are supplied at the start.",
+    summary:"A computed carry can control a later reversible write. Another machine uses nine cells to update two accumulators indefinitely. A programmable lookup gives every Boolean function if input bits can repeat.",
     needs:[
       ["Choose an address", "Use a computed result to reach any earlier record or allocate a new one as storage grows."],
       ["Repeat a full read and write", "Modify the chosen record, restore the controller and read again. Prove that all other records keep their meaning."],
