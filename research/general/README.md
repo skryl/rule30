@@ -96,7 +96,7 @@ python3 -m research.catalog --find RULE30
 | [Two writes to one cell control a stationary alarm](lamp_twice/README.md) | [lamp_twice.py](lamp_twice/lamp_twice.py) | [1 of 7](../../Rule30/LampTwiceResult.lean "Rule30.LampTwiceResult") |
 | [Spatial periods and the weight of a temporal cycle](lift_notes/README.md) | — | — |
 | [A computed bit selects the next physical read](live_feedback/README.md) | [live_feedback.py](live_feedback/live_feedback.py) | [Open](../../Rule30/Crossing/EchoFeedback.lean "Rule30.Crossing.EchoFeedback") |
-| [Four raw bits and 65,536 Boolean functions](lookup/README.md) | [lookup.py](lookup/lookup.py) · [selector.py](lookup/selector.py) | [1 of 4](../../Rule30/LookupData.lean "Rule30.LookupData") |
+| [Four raw bits and 65,536 Boolean functions](lookup/README.md) | [cdm_split.py](lookup/cdm_split.py) · [lookup.py](lookup/lookup.py) · [selector.py](lookup/selector.py) | [1 of 4](../../Rule30/LookupData.lean "Rule30.LookupData") |
 | [A one-bit loop that reads its own writes indefinitely](loop/README.md) | [loop.py](loop/loop.py) | [1 of 2](../../Rule30/Loop.lean "Rule30.Loop") |
 | [Catching the positive-speed Rule 30 register](marker_track/README.md) | [marker_track.py](marker_track/marker_track.py) | [Open](../../Rule30/MarkerBitTrack.lean "Rule30.MarkerBitTrack") |
 | [A 28-tick stored-target machine](mini/README.md) | [mini.py](mini/mini.py) | [1 of 12](../../Rule30/MiniLoad.lean "Rule30.MiniLoad") |

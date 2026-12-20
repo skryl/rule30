@@ -147757,3 +147757,39 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Dual.fiveSites
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Dual.land
 }
+audit_batch {
+#print axioms Rule30.CompletenessSplit.question_5_6
+#print axioms Rule30.CompletenessSplit.question_5_9
+#print axioms Rule30.CompletenessSplit.accepted
+#print axioms Rule30.CompletenessSplit.overlap
+#print axioms Rule30.CompletenessSplit.dies_of_streak
+#print axioms Rule30.CompletenessSplit.two
+#print axioms Rule30.CompletenessSplit.three
+#print axioms Rule30.CompletenessSplit.periodic_ring
+#print axioms Rule30.CompletenessSplit.Five.numbering
+#print axioms Rule30.CompletenessSplit.Five.dies
+#print axioms Rule30.CompletenessSplit.Five.line_output
+#print axioms Rule30.CompletenessSplit.Five.ring_output
+#print axioms Rule30.CompletenessSplit.Five.line
+#print axioms Rule30.CompletenessSplit.Five.circle
+#print axioms Rule30.CompletenessSplit.Five.split
+#print axioms Rule30.CompletenessSplit.Twelve.dies
+#print axioms Rule30.CompletenessSplit.Twelve.simple
+#print axioms Rule30.CompletenessSplit.Twelve.output
+#print axioms Rule30.CompletenessSplit.Twelve.cyclic
+#print axioms Rule30.CompletenessSplit.Twelve.separated
+#print axioms Rule30.CompletenessSplit.Twelve.distance
+#print axioms Rule30.CompletenessSplit.Twelve.impossible
+#print axioms Rule30.CompletenessSplit.Twelve.split
+}
+audit_batch {
+#print axioms Rule30.CompletenessSplit.shifted
+#print axioms Rule30.CompletenessSplit.periodic_see
+#print axioms Rule30.CompletenessSplit.all_tables
+#print axioms Rule30.CompletenessSplit.needed
+#print axioms Rule30.CompletenessSplit.distinct
+#print axioms Rule30.CompletenessSplit.capacity
+#print axioms Rule30.CompletenessSplit.first
+#print axioms Rule30.CompletenessSplit.both
+#print axioms Rule30.CompletenessSplit.width
+}
