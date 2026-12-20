@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A 48-tick clock alarm](CRYSTAL_STOP.md) detects the end of a pulse
+train. A separate timed comparison reads a payload bit from the same
+physical cells.
+
 [A pulse train can stop a stationary clock](ECHO_STOP.md) after
 any number of pulses. A 26-cell snapshot or two samples of one site
 report the generated choice, with all-time silence on infinite input.

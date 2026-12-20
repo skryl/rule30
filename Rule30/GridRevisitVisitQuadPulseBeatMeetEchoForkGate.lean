@@ -20,12 +20,17 @@ open Twin.Stage
 
 variable {x y s : Tape} {n : Nat} {a u v : Bool}
 
+namespace Header
+
+def load (u v : Bool) (s : Tape) :=
+  Rec.concat (word u v).testBit 20 (Rec.concat (0x3e28 : Nat).testBit 14 s)
+
 private theorem lane (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s) :
     Future x (n+20) (head true) ∧
-    drop x (n+20)=Rec.concat (0x3e28 : Nat).testBit 14 (more s) ∧
+    drop x (n+20)=Rec.concat (0x3e28 : Nat).testBit 14 s ∧
     Window (steps x 6) n 20 (Repeat.manyBits (head a).reverse (word u v)).testBit := by
   obtain ⟨r,g⟩ := Stage.unpack (w:=(word u v).testBit) (l:=20)
-    (s:=Rec.concat (0x3e28 : Nat).testBit 14 (more s)) d
+    (s:=Rec.concat (0x3e28 : Nat).testBit 14 s) d
   have z : examine 18 (word u v) (trace x n 4) (head a) (head true)=true := by
     rw [past_irrelevant (u:=head a) (by cases a <;> decide) _ _ _ []]
     cases a <;> cases u <;> cases v <;> decide +kernel
@@ -62,7 +67,7 @@ theorem leading (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s)
 theorem folded (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s) :
     let y := RingScan.replace (steps x 6) (n+16) true
     Window y (n+20) 14 (0x3c62 : Nat).testBit ∧
-    drop y (n+20+14)=fillTrace (head true).reverse (more s) := by
+    drop y (n+20+14)=fillTrace (head true).reverse s := by
   obtain ⟨f,b,_⟩ := lane hn h d
   obtain ⟨w,z⟩ := Stage.unpack b
   let y := RingScan.replace (steps x 6) (n+16) true
@@ -83,6 +88,23 @@ theorem folded (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s) 
   · change drop y _=_
     rw [Rec.split,same,←Rec.split,Repeat.before,
       show trace (steps x 6) (n+20+14) 6=(head true).reverse from m,z]
+
+end Header
+
+theorem gate (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s) :
+    steps x 6 (n+16)=fire u v := by
+  exact Header.gate (s:=more s) hn h d
+
+theorem leading (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s) :
+    let y := RingScan.replace (steps x 6) (n+16) true
+    Future y (n+20) touch := by
+  exact Header.leading (s:=more s) hn h d
+
+theorem folded (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s) :
+    let y := RingScan.replace (steps x 6) (n+16) true
+    Window y (n+20) 14 (0x3c62 : Nat).testBit ∧
+    drop y (n+20+14)=fillTrace (head true).reverse (more s) := by
+  exact Header.folded (s:=more s) hn h d
 
 end Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Fork
 

@@ -26,10 +26,12 @@ private theorem test (b : Carry) (t : Trace) :
     cases b <;> decide +kernel
   cases b <;> exact e
 
+namespace Header
+
 theorem issue (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s) :
     let y := RingScan.replace (steps x 6) (n+16) true
     Future (steps y 6) (n+34) bridge ∧
-    drop (steps y 6) (n+34)=prefixTape tail (reserve 13 s) := by
+    drop (steps y 6) (n+34)=fillTrace (stack 1) s := by
   let y := RingScan.replace (steps x 6) (n+16) true
   obtain ⟨w,g⟩ := folded hn h d
   have k : examine 12 0x3c62 (trace y (n+20) 4) touch (digits "201220"++bridge)=true := by
@@ -41,9 +43,18 @@ theorem issue (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s) :
   have t : trace (steps y 6) (n+20+14) 6=(digits "201220").reverse := p
   change drop (steps y 6) (n+20+14)=_
   change drop y (n+20+14)=_ at g
-  rw [Repeat.before,t,g,←fill_append,
-    show (digits "201220").reverse++(head true).reverse=stack 1 by rfl,
-    more,shiftStock,show 14=13+1 by rfl,Clamp.release]
+  rw [Repeat.before,t,g,←fill_append]
+  rfl
+
+end Header
+
+theorem issue (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s) :
+    let y := RingScan.replace (steps x 6) (n+16) true
+    Future (steps y 6) (n+34) bridge ∧
+    drop (steps y 6) (n+34)=prefixTape tail (reserve 13 s) := by
+  obtain ⟨g,l⟩ := Header.issue (s:=more s) hn h d
+  refine ⟨g,l.trans ?_⟩
+  rw [more,shiftStock,show 14=13+1 by rfl,Clamp.release]
 
 theorem intervention (hn : 2≤n) (h : Future x n ((stack i).reverse++fence))
     (d : drop x n=load u v s) :

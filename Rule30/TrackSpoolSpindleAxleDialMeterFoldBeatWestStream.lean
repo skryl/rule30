@@ -22,11 +22,10 @@ def Streaming (x : Row) (u : List Op) (t : Nat) (p : Block) :=
 
 variable {x : Row} {t : Nat} {q : Op} {u v : List Op} {p : Block}
 
-theorem Streaming.next (h : Streaming x (q::u) t p) :
-    Streaming (ray x 1) u (t+1) (send p q) := by
+theorem through (h : Has x (-1) 2 (pulse q)) (a : Has x 1 p.1 p.2) :
+    Has (ray x 1) 1 (send p q).1 (send p q).2 := by
   let z := Plan.Packed.join 1 2 (pulse q) p.2
-  have f : Has x (-1) (2+p.1) z := h.command.append h.data
-  refine ⟨(Wide.next h).left,?_⟩
+  have f : Has x (-1) (2+p.1) z := h.append a
   intro k hk
   dsimp only [send] at hk ⊢
   change k<p.1+(z.testBit (p.1+1)).toNat at hk
@@ -40,13 +39,17 @@ theorem Streaming.next (h : Streaming x (q::u) t p) :
     show (1:Int)+↑k-2= -1+↑k by omega,show (1:Int)+↑k-1= -1+↑(k+1:Nat) by omega]
   by_cases l : k<p.1
   · rw [f (k+2) (by omega),show (1:Int)+↑k= -1+↑(k+2:Nat) by omega]
-  have a : z.testBit (p.1+1)=true := by
+  have aa : z.testBit (p.1+1)=true := by
     cases e : z.testBit (p.1+1)
     · rw [e] at hk; simp at hk;omega
     rfl
-  rw [f _ (by omega)] at a
-  rw [show k=p.1 by omega,a]
+  rw [f _ (by omega)] at aa
+  rw [show k=p.1 by omega,aa]
   simp [localRule]
+
+theorem Streaming.next (h : Streaming x (q::u) t p) :
+    Streaming (ray x 1) u (t+1) (send p q) := by
+  exact ⟨(Wide.next h).left,through h.command h.data⟩
 
 theorem Streaming.execute (h : Streaming x (u++v) t p) :
     Streaming (ray x u.length) v (t+u.length) (u.foldl send p) := by

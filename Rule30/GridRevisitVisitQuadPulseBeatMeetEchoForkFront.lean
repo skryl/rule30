@@ -20,10 +20,12 @@ open Twin.Stage
 
 variable {x s : Tape} {n i : Nat} {u v a : Bool}
 
+namespace Header
+
 private theorem prefixHead (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s) :
     Future x (n+34) (head true) := by
   obtain ⟨r,b⟩ := Stage.unpack (w:=(word u v).testBit) (l:=20)
-    (s:=Rec.concat (0x3e28 : Nat).testBit 14 (more s)) d
+    (s:=Rec.concat (0x3e28 : Nat).testBit 14 s) d
   have z : examine 18 (word u v) (trace x n 4) (head a) (head true)=true := by
     rw [past_irrelevant (u:=head a) (by cases a <;> decide) _ _ _ []]
     cases a <;> cases u <;> cases v <;> decide +kernel
@@ -35,7 +37,7 @@ private theorem prefixHead (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=
   rw [show n+34=n+20+(12+2) by omega]
   exact examine_ok (l:=12) (by omega) w rfl f l
 
-private theorem initial (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s)
+theorem initial (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=load u v s)
     (a0 : fire u v=true) : Distance x (n+34) 1 := by
   have e : RingScan.replace (steps x 6) (n+16) true=steps x 6 := by
     funext j
@@ -53,6 +55,8 @@ private theorem initial (hn : 2≤n) (h : Future x n (head a)) (d : drop x n=loa
   have z : Future x (n+34) (head true++digits "201220") := (prefixHead hn h d).join f
   exact z
 
+end Header
+
 theorem clear (hn : 2≤n) (f : Future x n (head a)) (d : drop x n=load u v s)
     (r : fire u v=true) : Running x (n+262) 14 false := by
   have a : drop x (n+34)=prefixTape tail (reserve 14 s) := by
@@ -68,7 +72,7 @@ theorem clear (hn : 2≤n) (f : Future x n (head a)) (d : drop x n=load u v s)
   rw [e,←steps_add] at z
   obtain ⟨g,y⟩ := packet reset (by omega) ⟨z.1⟩ z.2
   have q : Distance x (n+34+Field.width tail) 1 := by
-    have p := initial hn f d r
+    have p := Header.initial (s:=more s) hn f d r
     rw [Distance] at p ⊢
     exact Field.across p z.2
   rw [show n+262=n+34+Field.width tail by rfl]
