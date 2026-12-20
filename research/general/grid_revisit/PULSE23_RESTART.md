@@ -88,3 +88,14 @@ their dates depend on the instruction geometry. No stationary all-time
 alarm or universal program execution follows from this test. A key open
 task is retaining a second independent running count while performing
 the comparison.
+
+## Infinite command streams
+
+[Stream](../../../Rule30/GridRevisitPulse23RestartStream.lean) constructs
+the time-zero tape for an infinite sequence of blocks by stabilization of
+finite prefixes. Both possible inputs share all but ray 79. On any legal
+execution, [Schedule](../../../Rule30/GridRevisitPulse23RestartSchedule.lean)
+gives a strictly increasing sequence of ordinary dates and proves that
+each generated wire supplies the input to the next arithmetic block.
+Periodicity of the raw tape for this infinite construction remains
+unproved. Finite programs have the separate periodic-exterior result.

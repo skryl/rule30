@@ -1,5 +1,8 @@
 # A new write on every pass controls the eventual return
 
+[Test intersection](METER_INTERSECT.md) with independent 20-cell fields.
+A single word signals the first shared one or a successful table lookup.
+
 [Returning arithmetic](METER_STATIONARY.md) processes arbitrary operand
 streams on the way to a fixed receiver. One generated carry can
 affect every remaining digit.
