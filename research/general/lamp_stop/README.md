@@ -1,5 +1,13 @@
 # A new write on every pass controls the eventual return
 
+[A generated three-bit instruction](METER_OCTET.md) updates a two-bit
+accumulator. Rule 30 writes both registers back together, ready for
+another operation on the same moving line.
+
+[A stationary zero test with a live remainder](METER_STRIDE.md) leaves
+the positive count available as a future pulse. With much wider
+spacing the same controller prefix runs at every moving visit.
+
 [One generated cell starts a stationary controller](METER_OVERFLOW_STATION.md).
 A high result can start a permanent rhythm of READ reports. The same
 cell can supply a carry or borrow to arbitrary-width arithmetic.
