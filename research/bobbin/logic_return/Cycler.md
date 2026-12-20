@@ -1,0 +1,85 @@
+# A running five-way test that writes the next operand
+
+One fixed setup handles **any finite instruction stream**. Each move
+adds a digit to a running sum modulo five, initially zero. Each test
+checks the current residue and, on a match, contributes its weight to
+a separate natural number N. The original five-rule binary source
+writes N as a population. It can then select an instruction by the low
+digit of N and pass on its quotient, without a reset.
+
+The stream is consumed. A new program has to be supplied in the setup.
+The result does not give an indefinitely recurring instruction stream
+or a physical Rule 30 alarm.
+
+## Two branches of one program
+
+Read a single digit as a move and `k:n` as a test of k with weight n.
+Try the following two streams.
+
+```text
+3  3:4  4  2:1  1  3:1
+3  3:4  4  2:1  2  3:1
+```
+
+The running sum goes through 3 and 2 and then becomes 3 or 4. Thus
+the first two tests contribute 4+1 in both runs. The last contributes
+one on the first stream and zero on the second. The two input words
+use exactly the same setup.
+
+| Last move | N | Initial bits with branch | Sweeps to selection | Commands | Cursor | Remaining high residues |
+|---|---:|---:|---:|---:|---:|---|
+| 1 | 6 | 61,716,180 | 90 | 10,345,238,873 | 0 | `3402` |
+| 2 | 5 | 61,716,180 | 91 | 10,279,149,248 | 3 | `0212` |
+
+Here `340` and `021` are arbitrary successor words used for illustration.
+The final 2 in each case is the retained quotient 1. The
+[replay](bobbin_logic_return_cycler.py) advances the five appendants
+and displays both dates. The intermediate result never changes the
+program being run. A sweep consumes exactly the bits present at its
+start.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_cycler 3 3:4 4 2:1 1 3:1
+python -m research.bobbin.logic_return.bobbin_logic_return_cycler 3 3:4 4 2:1 1 3:1 --next
+python -m research.bobbin.logic_return.bobbin_logic_return_cycler 3 3:4 4 2:1 2 3:1 --next
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_cycler
+lake build Rule30.BobbinLogicReturnCyclerLaunch
+```
+
+## Why the test works
+
+Use the ordered high positions modulo five as the word. Only a high
+at residue 3 advances the write cursor modulo five, and this high
+has no descendants. Inserting d such highs therefore adds d on the
+first sweep only. A test temporarily adds 2−k modulo five before
+its samples and undoes that shift afterwards. At the end of the stream
+a separate complement of each move restores the starting cursor.
+The installer encodes each move and its complement separately and
+never needs to compute any partial sum.
+
+Each sample is five highs at residue 0. On its first sweep at cursor i
+it becomes five copies of i. The two [phase certificates](../../../Rule30/BobbinLogicReturnCycler.lean)
+have the following property on all five input values. The location
+leaves **every cursor unchanged** in the entire following history, so
+a single clock serves an arbitrary number of consecutive samples.
+
+| Mode | Sweeps including the first | Output on i=2 | Output otherwise |
+|---|---:|---|---|
+| Charged | 54 | `223000` | empty |
+| Plain | 67 | `2` | empty |
+
+[Scan](../../../Rule30/BobbinLogicReturnCyclerScan.lean) concatenates
+these facts for mixed streams. A move occupies 25 raw bits including
+its complement. A test of weight n occupies 25(n+1) raw bits. The
+[initial setup](../../../Rule30/BobbinLogicReturnCyclerLaunch.lean)
+depends only on the mode and desired continuation. It makes the phases
+follow from the ordinary source dynamics.
+
+After 54 sweeps the charged mode leaves the desired control and N
+copies of `223000`. At every entering cursor, `223000` and `300000`
+have identical outputs and cursor effects. One sweep therefore gives
+the same state as the corresponding [quotient instruction](Rebase.md).
+For N=5n+b, with b either 0 or 1, `Cycler.select` proves that the
+source reaches the chosen continuation followed by n twos. For
+remainders 2, 3 and 4 the population theorem still holds, while this
+particular branch contract has no specified result.

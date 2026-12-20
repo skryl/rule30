@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[A running five-way test that writes the next operand](Cycler.md)
+
 [P-complete command prediction on an explicit five-rule queue](Processor.md)
 
 [PSPACE-complete binary prediction on a compressed five-rule queue](Complexity.md)

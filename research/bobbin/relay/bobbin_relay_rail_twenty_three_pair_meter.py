@@ -20,7 +20,7 @@ EXAMPLE = "L2002 L0121 L2210 L2011 R0022 R1221 R1002 R2101".split()
 
 
 @lru_cache(None)
-def words():
+def words(fields=FIELDS):
     """Use the same primitive templates and 162 compositions as the Lean proof."""
     root = REPO_ROOT / "Rule30"
     source = (root / f"{STEM}.lean").read_text()
@@ -32,17 +32,17 @@ def words():
     result = []
     for code in codes:
         letters = "".join(parts[int(d, 16)-1] for d in code[2:][::-1])
-        raw = "".join(FIELDS[int(c)] for c in letters)
-        if len(raw) != 1854 or not raw.startswith(FIELDS[0]):
+        raw = "".join(fields[int(c)] for c in letters)
+        if len(raw) != 1854 or not raw.startswith(fields[0]):
             raise ValueError("invalid command geometry")
         result.append(raw)
     return tuple(result)
 
 
-def record(op):
+def record(op, *, fields=FIELDS):
     if len(op) != 5 or op[0] not in "LR" or set(op[1:]) - set("012"):
         raise ValueError("expected L or R followed by four digits from 012")
-    return words()[81*(op[0] == "R") + int(op[:0:-1], 3)]
+    return words(fields)[81*(op[0] == "R") + int(op[:0:-1], 3)]
 
 
 def install(ops, pair="00", *, repeat=("L1111",)):

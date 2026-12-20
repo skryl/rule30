@@ -12,6 +12,8 @@ while growing the counter.
 | S | Subtract a, requiring N ≥ a | 91 |
 | E | Add 2 if N is even and a is 0 | 37 |
 | O | Add 2 if N is odd and a is 0 | 51 |
+| W | Write a into the low digit | 71 |
+| V | OR the low digit with a | 105 |
 
 All other cases of E and O leave N unchanged. Every instruction
 uses 246 rays and 168 ticks. The result at ordinary **site 0** at
@@ -88,7 +90,7 @@ proves `valueAt`, `common`, `distinct` and `edit` in
 `Rule30.Grid.Revisit.Majority.Signed.Script`.
 
 The running low digit is available as physical control. The zero flag
-and higher digits are measurable, but these four commands cannot yet
+and higher digits are measurable, but these six commands cannot yet
 branch on zero while preserving an arbitrary positive value. The command
 stream is preloaded and the legality condition excludes subtraction
 from zero. The separate [majority detector](MAJORITY.md) compares an
@@ -96,3 +98,6 @@ arbitrary population to a threshold by a local spacetime event.
 
 The [two-digit adder outlet](MAJORITY_PROMOTE.md) also uses the next
 digit for a final operation with an independently loaded operand.
+
+The [table lookup](MAJORITY_LOOKUP.md) uses W and V to combine two
+separate literal cells at the selected address, then increments the result.

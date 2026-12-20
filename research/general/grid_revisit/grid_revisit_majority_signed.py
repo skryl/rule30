@@ -18,6 +18,8 @@ CODES = {
     "S": "1110x10020000",    # N -= a (requires N >= a)
     "E": "1x1210020000",     # N += 2 if N even and a=0
     "O": "10x120210000",     # N += 2 if N odd and a=0
+    "W": "110x20200010",     # Replace low digit with a
+    "V": "10101x1020000",    # OR low digit with a
 }
 TILES = {"0": field("0"), "1": field("1"), "2": f"{CODE[1]:034b}"[::-1],
          "3": f"{CODE[0]:034b}"[::-1]}
@@ -145,6 +147,10 @@ def expected(program: str, bits: str):
         elif cmd in "EO":
             if n % 2 == int(cmd == "O") and a == 0:
                 n += 2
+        elif cmd == "W":
+            n = n-n%2+a
+        elif cmd == "V":
+            n |= a
         else:
             raise ValueError("unknown command")
         yield n
