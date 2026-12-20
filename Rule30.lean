@@ -3429,3 +3429,19 @@ import Rule30.HiddenFollowIdle
 
 import Rule30.BobbinRelayTurn
 import Rule30.BobbinRelayReset
+
+import Rule30.BobbinLogicReturn
+import Rule30.BobbinLogicReturnPort
+import Rule30.BobbinLogicReturnSignal
+import Rule30.BobbinRelaySource
+import Rule30.GridRevisitWrite
+import Rule30.GridRevisitSequence
+import Rule30.LampStopGate
+import Rule30.LampStopLock
+import Rule30.LampStopPath
+import Rule30.LampStopExample
+import Rule30.TrackBeaconGrowthRays
+import Rule30.TrackBeaconGrowthTape
+import Rule30.TrackSpoolBranch
+
+import Rule30.TrackBeaconGrowthResult
