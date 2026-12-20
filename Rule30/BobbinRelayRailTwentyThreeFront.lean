@@ -19,7 +19,7 @@ theorem len {t : Trace} (l : t.length=23) (k : Nat) :
 theorem front_len {t : Trace} (l : t.length=23) (k : Nat) :
     (front t k).length=23*k := by rw [front,List.length_reverse,len l]
 
-private theorem fill_power (b : Bool) (k : Nat) :
+theorem fill_power (b : Bool) (k : Nat) :
     ∀ j<width, fillTrace (train u [] k) (plate b) j=plate (phase b k) j := by
   induction k with
   | zero => intro i _;cases b <;> rfl

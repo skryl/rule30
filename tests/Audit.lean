@@ -140911,3 +140911,51 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Watch.Four.west
 #print axioms Rule30.TrackSpool.Spindle.Watch.Four.background
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.fill_power
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Tap.arrival
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Tap.release
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Tap.active
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Tap.ready
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.Tap.earlier
+#print axioms Rule30.LampStop.Quint.Merge.first_valid
+#print axioms Rule30.LampStop.Quint.Merge.second_valid
+#print axioms Rule30.LampStop.Quint.Merge.first_link
+#print axioms Rule30.LampStop.Quint.Merge.second_link
+#print axioms Rule30.LampStop.Quint.Merge.third_link
+#print axioms Rule30.LampStop.Quint.Merge.physical
+#print axioms Rule30.LampStop.Quint.Merge.same
+#print axioms Rule30.LampStop.Quint.Merge.start
+#print axioms Rule30.LampStop.Quint.Merge.one
+#print axioms Rule30.LampStop.Quint.Merge.travel
+#print axioms Rule30.LampStop.Quint.Merge.read
+#print axioms Rule30.LampStop.Quint.Merge.run_prefix
+#print axioms Rule30.LampStop.Quint.Merge.mark
+#print axioms Rule30.LampStop.Quint.Merge.west
+#print axioms Rule30.LampStop.Quint.Merge.exterior
+#print axioms Rule30.LampStop.Quint.Merge.Alarm.run_prefix
+#print axioms Rule30.LampStop.Quint.Merge.Alarm.signal
+#print axioms Rule30.LampStop.Quint.Merge.Alarm.fires
+#print axioms Rule30.LampStop.Quint.Merge.Alarm.accepts
+#print axioms Rule30.LampStop.Quint.Merge.Alarm.exterior
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.pad
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.advance
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.age
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.marks
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.present
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.retained
+#print axioms Rule30.LampStop.Quint.Merge.length
+#print axioms Rule30.LampStop.Quint.Merge.correct
+#print axioms Rule30.LampStop.Quint.Merge.action
+#print axioms Rule30.LampStop.Quint.Merge.at_index
+#print axioms Rule30.LampStop.Quint.Merge.DFA.duration
+#print axioms Rule30.LampStop.Quint.Merge.DFA.evaluate
+#print axioms Rule30.LampStop.Quint.Merge.DFA.time
+#print axioms Rule30.LampStop.Quint.Merge.DFA.split
+#print axioms Rule30.LampStop.Quint.Merge.DFA.arrival
+#print axioms Rule30.LampStop.Quint.Merge.DFA.prefix_run
+#print axioms Rule30.LampStop.Quint.Merge.DFA.reports
+#print axioms Rule30.LampStop.Quint.Merge.DFA.stock
+}

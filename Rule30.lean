@@ -5841,3 +5841,13 @@ import Rule30.TrackSpoolSpindleWatchRingPeriod
 import Rule30.TrackSpoolSpindleWatchRingInverse
 import Rule30.TrackSpoolSpindleWatchFourLoop
 import Rule30.TrackSpoolSpindleWatchFourForever
+
+import Rule30.BobbinRelayRailTwentyThreeShort
+import Rule30.LampStopQuintMergeCards
+import Rule30.LampStopQuintMergeRun
+import Rule30.LampStopQuintMergeAlarm
+
+import Rule30.BobbinLogicTailMirrorRetain
+import Rule30.LampStopQuintMergeCode
+import Rule30.LampStopQuintMergePorts
+import Rule30.LampStopQuintMergeDFA
