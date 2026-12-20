@@ -112,6 +112,9 @@ private theorem half (b : Bool) : Works (Field.register b) (stage b 9) (route.ta
 theorem recode (b : Bool) : Works (Field.register b) fence route 20 :=
   Works.follow (half b) (Works.follow (s9 b) (Works.follow (s10 b) (Works.follow (s11 b) (Works.follow (s12 b) (Works.follow (s13 b) (Works.follow (s14 b) (Works.follow (s15 b) (Works.follow (s16 b) (Works.follow (s17 b) (Works.follow (s18 b) (Works.follow (s19 b) (s20 b))))))))))))
 
+theorem lateRoute : Works (digits "212012") fence (route.drop 5) 14 :=
+  (Works.follow (s5 false) (Works.follow (s6 false) (Works.follow (s7 false) (Works.follow (s8 false) (Works.follow (s9 false) (Works.follow (s10 false) (Works.follow (s11 false) (Works.follow (s12 false) (Works.follow (s13 false) (Works.follow (s14 false) (Works.follow (s15 false) (Works.follow (s16 false) (Works.follow (s17 false) (Works.follow (s18 false) (Works.follow (s19 false) (s20 false))))))))))))))))
+
 end Quad.Pulse.Beat.Toggle.Meet.Lane.Reset
 
 end Rule30.Grid.Revisit.Visit

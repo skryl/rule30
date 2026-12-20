@@ -27,7 +27,7 @@ m ≥ 2t+1, or m = 2 and t is 3 or 7.
 ## Other initial rows
 
 * Start with any finite nonempty row of span B cells, counting both
-  end cells. If t ≥ 17 and 2t > B+26 then the shortest possible word
+  end cells. If t ≥ 17 and 2t > B+4 then the shortest possible word
   has length B+2t. Every valid representation uses exactly one copy.
   These are sufficient conditions. An individual seed may reach this
   regime sooner.
@@ -36,7 +36,21 @@ m ≥ 2t+1, or m = 2 and t is 3 or 7.
   infinitely far to the right. This allows the width, word, number
   of copies and gaps to change at every observation.
 
-See [Copies.exact, single and disappear](../../../Rule30/BlankCodeIrregular.lean).
+The [sharp upper bound](../../../Rule30/BlankCodeSharp.lean) is
+[attained for arbitrarily large seeds](../../../Rule30/BlankCodeAttain.lean).
+Take 2n copies of `100` followed by `11`. This seed spans B = 6n+2
+sites. At tick two there are two pairs of highs. Their growing copies
+meet at t = 3n+3, so 2t = B+4. At n = 5 this gives two copies of
+length 34 at tick 18 from a 32-cell seed.
+
+The [schedule theorem](../../../Rule30/BlankCodeSchedule.lean)
+predicts every repetition after startup from a single earlier row.
+For t ≥ 17 a repetition exists exactly when the row at tick seven
+splits into identical copies with at least 2(t−7) blanks between
+them. The earlier word may even be a single cell. For any given
+finite seed, those late ticks form a single interval, possibly empty.
+
+See also [Copies.exact, single and disappear](../../../Rule30/BlankCodeIrregular.lean).
 Neither statement imposes a repeating clock or requires the encoding
 to work on other rows. These results leave open overlapping copies,
 additional words, a nonblank western background and other ways of
@@ -77,6 +91,25 @@ representing data. They place no general limit on universality.
    zero through sixteen. [Two explicit placements](../../../Rule30/BlankCodeDouble.lean)
    prove sufficiency at the exceptional ticks. Lean checks all
    finite tests in the kernel.
+
+## Closing the 22-cell gap in the bound
+
+The direct span argument above already excludes repetitions when
+2t > B+26. To tighten the cutoff to B+4, suppose 2t > B+4 at age
+t ≥ 17 and use the schedule theorem. At tick seven, a second copy
+can fit only if the first copy spans at most eleven cells. A third
+copy cannot fit at all. So pad both words to eleven sites.
+
+An [inverse scan](../../../Rule30/BlankCodeStack.lean) works through
+seven rows at a time. It carries two bits from each previous row,
+starts at zero beyond the eastern edge and must return to zero
+before the western edge. The first eight bits of the tick-seven row
+have only three possible values. Thus there are 24 possible words
+of length eleven. For each one, after scanning the eastern word
+the carry on blank sites [repeats every six sites after at most
+fourteen steps](../../../Rule30/BlankCodeTest.lean). That reduces
+all gaps to lengths zero through nineteen. Passing the western word
+never leaves zero. [This rules out the last remaining cases.](../../../Rule30/BlankCodeRead.lean)
 
 ## Replay
 

@@ -28,6 +28,13 @@ opposite answers. To repeat the operation, an external process still
 reads the display, selects letters and loads a new board. **The missing
 step is to make those transfers happen on one unedited Rule 30 orbit.**
 
+A separate construction has a [stationary clock-break detector](Rule30/BobbinLogicTailBoundaryPulsePostLive.lean).
+Check sites −795 through −771 each tick for `0000100101010000010101101`.
+On the perpetual clock that word never appears. On a finite countdown
+with parameter m it appears at tick 1,896m + 1,440. The backgrounds
+are the same. The initial patch still chooses the kind of run.
+Connecting the break to the universal program is open.
+
 A [generated letter](research/track/spool/spindle_watch_fifo_tap.md)
 from a supplied command now drives a **two-slot queue** on the same
 board. It can sustain a loop forever or let the queue empty. The
@@ -137,8 +144,21 @@ bounded widths eventually fail, even if the word and alignment
 change each time. Local windows, nonblank western backgrounds and
 larger alphabets remain open.
 
+Allowing [arbitrary gaps between disjoint copies](research/general/block_codes/COPIES.md)
+admits exactly two shorter descriptions from a single high. At ticks
+3 and 7 the whole row splits into copies of `11`. For a seed spanning
+B sites, multiple copies at tick t ≥ 17 require 2t ≤ B + 4. A family
+of seeds [attains equality](Rule30/BlankCodeAttain.lean).
+
 ### What can already run on one board?
 
+* **Reload a countdown.** A [physical test](research/general/grid_revisit/VISIT_QUAD_MEET_LOOP.md)
+  chooses the entire next count, including a positive reload from zero.
+  Any legal repeating program runs indefinitely. Its possible reloads
+  come from the finite menu in that program.
+* **Read one command bit per slot.** A [three-state register](research/bobbin/relay/TWENTY_THREE_PAIR_TRIO.md)
+  takes a stream of individual raw bits. The counted version increments
+  a pulse count depending on the updated state.
 * **Repeat four instructions.** Choose any sequence of four holds
   or signed steps. [A two-bit register](research/track/spool/spindle_axle_dial_meter_turn_quart.md)
   reads one command every 12,288 ticks. The program rotates into

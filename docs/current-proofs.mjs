@@ -64,8 +64,17 @@ const edgeProof=(file,name,line)=>[file,name,"fffe5be8be15e7bc8a8327d1136fc25d26
 
 const widthProof=(file,name,line)=>[file,name,"3a46716231a49d0df36041861d1d98820849e1f5",line];
 
+const signalProof=(file,name,line)=>[file,name,"a8f622c719ed742486e3e12b66df1fcd8373ce26",line];
+
 export const currentProofs={
   simulation:[
+    ["What if the copies can start anywhere?",[
+      ["Exactly two exceptional rows","Allow arbitrary blank gaps between disjoint copies of one word of width at least two. From a single high, the only shorter representations occur at ticks 3 and 7. Both use the word 11.",signalProof("BlankCodeExceptions","Copies.classify",29)],
+      ["Use tick seven to predict every late repetition","From a finite seed, disjoint copies at any tick t ≥ 17 exist precisely when the tick-seven row already splits into copies with gaps at least 2(t−7). The earlier word may be shorter.",signalProof("BlankCodeSchedule","Repeated.schedule",29)],
+      ["A sharp bound for every finite seed","Start with a finite patch spanning B cells. At any tick t ≥ 17, a whole row made of two or more disjoint copies requires 2t ≤ B + 4. This bound permits arbitrary blank gaps.",signalProof("BlankCodeSharp","Repeated.sharp",26)],
+      ["The boundary is attained at arbitrarily late times","Take 2n copies of 100 followed by 11. This spans 6n+2 cells. At t = 3n+3 the row still has two identical copies, attaining the bound.",signalProof("BlankCodeAttain","attain",70)],
+      ["Run seven steps backward at once","An inverse scan stores two bits for each of seven previous rows. Closing the scan at both blank edges excludes two repeated eleven-bit words at tick seven for any gap.",signalProof("BlankCodeRead","no_pair",52)],
+    ]],
     ["How small can two tiles be?",[
       ["A sharp answer from a single high","Use a blank tile and any one other word of width m, with m at least two. Even if the word and alignment can change each tick, a whole row at tick t fits this scheme exactly when m is at least 2t+1.",widthProof("BlankCodeSeed","exact_width",37)],
       ["One word eventually holds the full pattern","Start with any nonempty finite seed spanning B cells. Once 2t exceeds B+30, the least legal width above one is B+2t. A word this wide can simply contain the full occupied region.",widthProof("BlankCodeOptimum","Whole.optimal",55)],
@@ -99,6 +108,17 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["A generated bit reaches a stationary register",[
+      ["Launch a signal from five literal inputs","Five independent input bits determine a moving control on one orbit. It also drives a gate on each new segment of its path. Material beyond the input can be arbitrary.",signalProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnQuartDuetForkGate","circuit",35)],
+      ["Use the bit at a fixed station","The initial placement sets the travel time. The generated bit enters a stationary register at site 7, ready for its next program.",signalProof("LampStopBorrowToggleContactForkRun","land",65)],
+      ["Change the bit while in flight","A one-cell intervention on the traveling signal changes a later borrow alarm for equal inputs of any width. This tests causality separately from the ordinary orbit.",signalProof("LampStopBorrowToggleContactForkMath","anyWidth",54)],
+      ["Predict one event of the eastern controller","A stationary alarm and a moving arithmetic controller share input bits. On a chosen family the alarm fires just when the controller ever reaches a specified state. This is a parallel prediction of a finite cycle.",signalProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnQuartDuetForkWatch","alarm",86)],
+    ]],
+    ["Self-reference on the abstract five-rule source",[
+      ["Solve an equation to any chosen depth","A template contains fixed words and repeated copies of a missing word. If the two sides have different copy counts modulo five, there is a solution as an action on histories up to any chosen depth.",signalProof("BobbinLogicReturnNormalSolve","solve",20)],
+      ["Compatible solutions can demand ever larger words","The finite solutions agree at shorter depths. A single finite solution exists exactly when their minimum representative sizes remain bounded.",signalProof("BobbinLogicReturnNormalLimit","finite_iff",57)],
+      ["Why the depth matters","Putting two copies of the unknown word after a fixed positive payload can match one copy at each finite depth. No one finite word works at all depths.",signalProof("BobbinLogicReturnNormalLimit","noTwice",76)],
+    ]],
     ["A repeating four-command control for the moving register",[
       ["Read four instructions in rotation","All 16 lists of four hold or step instructions can repeat indefinitely. Each poll occurs 12,288 ticks after its predecessor.",widthProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnQuartRun","fetch",43)],
       ["Read the actual writes","Two cells generated after one poll return as the operand bits at the following poll.",widthProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnQuartWrite","Running.reread",60)],
@@ -451,6 +471,21 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A stationary alarm for the end of a countdown",[
+      ["Listen at the same 25 cells on every tick","A single word on sites −795 through −771 occurs for every finite countdown and never for the perpetual clock. The initialization chooses which input to install. A universal alarm would have to follow a live computation.",signalProof("BobbinLogicTailBoundaryPulsePostLive","contrast",102)],
+      ["The countdown looks exactly like the clock","Start with countdown parameter m. At every site at or west of −574, the two runs agree through tick 1,896m + 11.",signalProof("BobbinLogicTailBoundaryPulsePostLive","agree",77)],
+      ["A guaranteed date for the word","On the finite board the pattern is present at tick 1,896m + 1,440. This theorem guarantees a hit at that date. It leaves open the first matching tick within the final interval.",signalProof("BobbinLogicTailBoundaryPulsePostBreak","observedBreak",59)],
+      ["Why the live clock never trips","The moving pattern repeats every twelve ticks in its own frame. That relation contradicts the required word at the fixed detector at every tick.",signalProof("BobbinLogicTailBoundaryPulsePostLive","quiet",70)],
+      ["A fixed western background","From site −36 westward, every finite countdown and the perpetual version have exactly the same repeating input cells.",signalProof("BobbinLogicTailBoundaryPulsePostLive","commonWest",30)],
+      ["A common eastern phase","An input-dependent finite patch ends at a known position. Beyond that position all versions have the same period-20 background and phase.",signalProof("BobbinLogicTailBoundaryPulsePostLive","commonEast",41)],
+      ["A single stationary cell also sees the break","Sample site −92 at tick 220 and then every 1,896 ticks. There are exactly m consecutive high samples before the first low. The 25-cell detector removes this sampling schedule.",signalProof("BobbinLogicTailBoundaryPulsePost","first",78)],
+    ]],
+    ["How the unbounded countdown works",[
+      ["Decrement, including underflow","A 456-tick operation sends i to max(i−1,0). It emits a different marker when the input was already zero. Underflow changes the following tape.",signalProof("GridRevisitVisitQuadPulseBeatMeetEchoRun","dec",83)],
+      ["Watch the result move west","Start with 2h. At tick 220 + 456j, read site −92 − 176j. The bit stays high for j below 2h and becomes low at 2h.",signalProof("GridRevisitVisitQuadPulseBeatMeetEchoOrbit","firstLow",79)],
+      ["A timing cut can preserve the count","At another cut, 408 ticks after a stage begins, a complete copy of the current count returns beside the untouched next tape. The two timings describe one orbit.",signalProof("GridRevisitVisitQuadPulseBeatMeetEchoKeep","read",66)],
+      ["Repeat the preserving read","The same periodic stock permits any number of reads of the remaining count after a chosen number of decrements. Selecting which cut to inspect is an observation.",signalProof("GridRevisitVisitQuadPulseBeatMeetEchoKeepLoop","replay",36)],
+    ]],
     ["Select an operation and a delay at a fixed detector",[
       ["OR and NAND at a ten-site station","Choose a delay and an operation. A fixed ten-cell test ever fires exactly when the chosen gate returns true. Delay is set during preparation.",widthProof("LampStopBorrowToggleContactOctetFieldRollStation","either",145)],
       ["Exclude premature detections","For both gates and all four inputs, the station remains quiet at every tick before the appointment.",widthProof("LampStopBorrowToggleContactOctetFieldRollStation","prior",68)],
@@ -841,6 +876,18 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Branch, reload and test again",[
+      ["A physical decision chooses the next count","Wait k turns on a countdown h with k ≤ h. The generated bit is high if h exceeds k and the enable bit is set. It selects either of two stored replacement counts, even when h is zero.",signalProof("GridRevisitVisitQuadPulseBeatMeetLoop","Machine.step",72)],
+      ["Infinite chains on periodic stock","Every legal, eventually repeating program can run on fixed periodic exteriors shared across initial counts. All subsequent reloads draw from a finite list for that program.",signalProof("GridRevisitVisitQuadPulseBeatMeetLoopPeriodic","periodic",28)],
+      ["A rising count alongside a finite program","For any chosen number of instructions, a separate independently initialized counter can continue growing during those operations. The protected room must fit the program.",signalProof("GridRevisitVisitQuadPulseBeatMeetLoopKeep","independent",104)],
+      ["Detect the final test of a finite program","On a finite legal sequence a fixed local alarm occurs exactly when the final threshold and enable test passes. The installer still knows the number of commands.",signalProof("BobbinLogicTailBoundaryPulseLoop","eventually",120)],
+      ["Does an intermediate branch affect the alarm?","Force one computed choice in a separate trial. The remaining legal instructions and the alarm now act on the alternative count, with the same report date.",signalProof("BobbinLogicTailBoundaryPulseTrial","trial",109)],
+    ]],
+    ["Three states and an unbounded pulse count",[
+      ["One raw cell per instruction","Even for a stream of commands, changing any command affects only its designated initial position. The register applies one of two permutations, and their order matters.",signalProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioPhysical","separated",68)],
+      ["Read the accumulated state","At the chosen instruction the moving register gives the result of the preceding choices. A counted variant increases the pulse count depending on that result.",signalProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioPhysical","result",94)],
+      ["How to recognize state zero","A raw bit at a known offset twelve ticks into a slot distinguishes state zero from the other two possibilities.",signalProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioPhysical","zeroTest",82)],
+    ]],
     ["Five states and independent input switches",[
       ["Program all 3,125 updates","One finite sequence of three kinds of commands can implement any chosen map from the five states to themselves. This count describes a moving register, separate from the five-phase tag system.",widthProof("BobbinRelayRailTwentyThreeParallelFieldPairFiveCompile","correct",104)],
       ["Set one starting cell per control","Read the chosen positions on the initial row. The original control string comes back exactly, in order.",widthProof("BobbinRelayRailTwentyThreeParallelFieldPairFiveLeverBoard","installed",36)],
