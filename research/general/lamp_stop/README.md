@@ -1,7 +1,8 @@
 # A new write on every pass controls the eventual return
 
 For the related three-site gate on the Quick Stop oscillator, see
-[stationary feedback and generated queue inputs](STATION.md).
+[stationary feedback and generated queue inputs](STATION.md) and
+[detecting an empty queue without a timer](FLASH.md).
 
 The [steering word](../../quick_library/steer_word/README.md) has a physical
 stop test. Watch site zero on every ordinary tick and look for

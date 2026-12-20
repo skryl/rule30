@@ -9,9 +9,9 @@ initial tape or reading of the alarm. The earlier four-column decoder
 looked forward through as many as six later contacts.
 
 The decoder is still an external description of the trajectory.
-It starts at tick 3, then chooses waits of 27 or 17 ticks. Only
-the physical oscillator at site 3 is watched for an actual alarm.
-It issues the five-sample word `11101` at tick 120 on four inputs
+It starts at tick 3, then chooses waits of 27 or 17 ticks. The
+[direct latch detector](FLASH.md) works on every tick. The physical
+oscillator at site 3 independently issues the five-sample word `11101` at tick 120 on four inputs
 and remains in phase forever on the other twelve. Check every tick.
 
 ## The ordinary command

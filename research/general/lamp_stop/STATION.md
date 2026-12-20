@@ -13,6 +13,9 @@ On [Cadence Plane](INSTANT.md) the same latch determines an actual
 empty queue at tick 91. Eleven fixed sites give the complete current
 tape on every contact with no use of the alarm or later samples.
 
+A [three-cell halt detector](FLASH.md) at sites 15, 21 and 22 reads
+the decision the moment it is made. Check every tick, without a timer.
+
 ## What the three sites do
 
 Use the existing western field and twenty-cell entrance. Let t = 11k

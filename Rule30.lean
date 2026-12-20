@@ -3685,3 +3685,13 @@ import Rule30.GridRevisitOdometerRead
 import Rule30.GridRevisitOdometerRelay
 import Rule30.LampStopStationFlash
 import Rule30.LampStopStationFlashPlane
+
+import Rule30.TrackSpoolCross
+import Rule30.TrackSpoolLine
+import Rule30.TrackSpoolLineTape
+import Rule30.TrackSpoolLineRead
+import Rule30.HiddenFollowRefire
+import Rule30.HiddenFollowRefireCheck
+import Rule30.HiddenFollowRefireGate
+import Rule30.HiddenFollowRefirePivot
+import Rule30.HiddenFollowRefireLogic
