@@ -9,6 +9,9 @@ period-seven exteriors. Neither running row receives any further input.
 A [growing counter](ODOMETER.md) now adds the last two-bit state and
 an arbitrary literal population to an initial count. The arriving
 signal selects a different control for the high bit of a three-bit gate.
+[After release](ODOMETER.md#what-survives-release), arbitrarily many
+input bits stay distinguishable through actual write commands on
+the adjacent rays with a bounded delay.
 The [editable two-cell register](CELL.md) places its high and low
 bits at adjacent sites 6 and 7. Flipping either one after any visit
 changes the other site's next result in the alternating program.

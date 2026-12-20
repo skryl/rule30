@@ -90,3 +90,47 @@ gives a family of arbitrarily long finite counting intervals with
 one release. It leaves open reusing the whole count for another
 instruction without preallocating a new interval or choosing a date
 from outside.
+
+## What survives release
+
+The counter can retain arbitrarily many independent input bits after
+the counting clock has been disturbed. Fix the same program, word w
+and state s. To store m bits, take A = 2^m + a with 0 ≤ a < 2^m.
+The leading one guarantees room for every tap through number m−1.
+On *every* elapsed tick, including arbitrarily late ticks after
+release, the first m taps give a permutation of all 2^m words as a
+varies. Which permutation can change with time. This does not promise
+a fixed decoder for the original numeric count.
+
+[Retention](../../../Rule30/GridRevisitOdometerRetention.lean) first
+shows that changing A by 2^i has its rightmost difference at tap i.
+In moving coordinates each update is the old bit XOR the OR of its
+two eastern neighbors. The rightmost difference therefore persists.
+For any a < b, take k to be the number of trailing zeroes of b−a.
+An odd chain of 2^k steps leaves tap k opposite on those two rows
+forever and every ray farther east equal.
+
+The running automaton uses the retained information. Each updated
+bit on ray j−1 receives a toggle whenever either j or j+1 is high.
+If the two rows have their rightmost difference at j, the commands
+differ precisely when j+1 is low. A high on the easternmost ray
+R = 8 + T − J forces such a low in every interval from t through
+t + R − j − 1. The [local rule proof](../../../Rule30/GridRevisitOdometerUse.lean)
+gives the bound. The [all-pairs theorem](../../../Rule30/GridRevisitOdometerCommands.lean)
+applies it to **two unedited runs** for every pair of stored words.
+A separate diagnostic changes only the gate output on ray −5 at
+release. The commands on −6 differ at arbitrarily late times.
+
+~~~sh
+lake build Rule30.GridRevisitOdometerCommands
+python -m research.general.grid_revisit.grid_revisit_retention 1010 --initial 1 --bits 6 --offset 10000
+python -m unittest discover -s tests/python/general -p test_grid_revisit_retention.py -v
+~~~
+
+The [replay](grid_revisit_retention.py) starts watching at absolute
+tick 14,344, ten thousand ticks after the gate. The rays −3, −4, −5,
+−11, −12 and −15 carry all 64 possible words over 64 installations.
+The first three updates of the neighboring cells already separate
+all 2,016 pairs. These are moving receivers. A controller that routes
+their outputs into another instruction or a fixed halt detector
+remains open.

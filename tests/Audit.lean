@@ -128043,3 +128043,32 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Line.falsePositive
 #print axioms Rule30.TrackSpool.Line.firstEven
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Meter.Board.fieldSame
+#print axioms Rule30.Grid.Revisit.Meter.Board.installSame
+#print axioms Rule30.Grid.Revisit.Meter.Board.sameEast
+#print axioms Rule30.Grid.Revisit.Meter.Board.difference
+#print axioms Rule30.Grid.Revisit.Meter.Board.retained
+#print axioms Rule30.Grid.Revisit.Meter.Board.idealDigital
+#print axioms Rule30.Grid.Revisit.Meter.Board.everyWord
+#print axioms Rule30.Grid.Revisit.Meter.rule
+#print axioms Rule30.Grid.Revisit.Meter.switches
+#print axioms Rule30.Grid.Revisit.Meter.opportunities
+#print axioms Rule30.Grid.Revisit.Meter.zero
+#print axioms Rule30.Grid.Revisit.Meter.dispatch
+#print axioms Rule30.Grid.Revisit.Meter.usage
+#print axioms Rule30.Grid.Revisit.Meter.Board.eastHigh
+#print axioms Rule30.Grid.Revisit.Meter.Board.retainedUse
+#print axioms Rule30.Grid.Revisit.Meter.Board.single
+#print axioms Rule30.Grid.Revisit.Meter.Board.outputUsed
+#print axioms Rule30.Grid.Revisit.Meter.Board.triple
+#print axioms Rule30.Grid.Revisit.Meter.Board.oddPath
+#print axioms Rule30.Grid.Revisit.Meter.Board.separate
+#print axioms Rule30.Grid.Revisit.Meter.Board.commands
+#print axioms Rule30.TrackSpool.Cross.extend
+#print axioms Rule30.TrackSpool.Cross.shape
+#print axioms Rule30.TrackSpool.Cross.plain
+#print axioms Rule30.TrackSpool.Cross.sourceBit
+#print axioms Rule30.TrackSpool.Cross.near
+#print axioms Rule30.TrackSpool.Cross.restrict
+}
