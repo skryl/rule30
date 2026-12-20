@@ -139726,3 +139726,37 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.Bridge.Square.countdown
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.Bridge.Square.ordered
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Thread.Border.equal
+#print axioms Rule30.TrackSpool.Spindle.Thread.Before.equal
+#print axioms Rule30.TrackSpool.Spindle.Thread.Quiet.equal
+#print axioms Rule30.TrackSpool.Spindle.Thread.Mounted.quiet
+#print axioms Rule30.TrackSpool.Spindle.Thread.Mounted.unchanged
+#print axioms Rule30.TrackSpool.Spindle.Thread.blank
+#print axioms Rule30.TrackSpool.Spindle.Thread.Ready.shadow
+#print axioms Rule30.TrackSpool.Spindle.Thread.stride_eq
+#print axioms Rule30.TrackSpool.Spindle.Thread.positive
+#print axioms Rule30.TrackSpool.Spindle.Thread.periodic
+#print axioms Rule30.TrackSpool.Spindle.Thread.first
+#print axioms Rule30.TrackSpool.Spindle.Thread.coldField
+#print axioms Rule30.TrackSpool.Spindle.Thread.coldReady
+#print axioms Rule30.TrackSpool.Spindle.Thread.coldQuiet
+#print axioms Rule30.TrackSpool.Spindle.Thread.coldCycle
+#print axioms Rule30.TrackSpool.Spindle.Thread.back_eq
+#print axioms Rule30.TrackSpool.Spindle.Thread.launch
+#print axioms Rule30.TrackSpool.Spindle.Thread.repeatable
+#print axioms Rule30.TrackSpool.Spindle.Thread.Armed.restored
+#print axioms Rule30.TrackSpool.Spindle.Thread.Armed.next
+#print axioms Rule30.TrackSpool.Spindle.Thread.Armed.switched
+#print axioms Rule30.TrackSpool.Spindle.Thread.background
+#print axioms Rule30.TrackSpool.Spindle.Thread.Armed.visit
+#print axioms Rule30.TrackSpool.Spindle.Thread.Armed.display
+#print axioms Rule30.TrackSpool.Spindle.Thread.Armed.forever
+#print axioms Rule30.TrackSpool.Spindle.Thread.forever
+#print axioms Rule30.TrackSpool.Spindle.Thread.Armed.cause
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Station.trace
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Station.Linked.returns
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Station.periodic
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Station.blank
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Station.common
+}

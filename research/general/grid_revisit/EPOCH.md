@@ -73,6 +73,11 @@ the full receiver and sample it at the predicted date and its
 two neighbors. This installation can take several minutes even
 with SIMD acceleration. The all-time result comes from Lean.
 
+For a full AVX-512 check with `1 1 0 5:0 --alarm`, the final bit
+was 1 and the match occurred on tick 4,839,837. With
+`1 0 1 5:0 --alarm` the bit was 0 and all three detector samples
+were silent.
+
 ## What remains
 
 The detector answers a predicate at a date fixed by input size
@@ -96,3 +101,70 @@ attachment with an external decoder for binary precision.
   the two concrete all-time predicates.
 * [DistancePins](../../../Rule30/GridRevisitPhaseForkWakeSubtractHoldDistancePins.lean)
   locates the physical input copies and intermediate comparison bits.
+
+## Running arithmetic indefinitely
+
+There are two additional ways to use this first decision.
+
+[Cycle](../../../Rule30/GridRevisitPhaseForkWakeSubtractHoldEpochCycle.lean)
+launches a repeating list of serial jobs at site 1 on tick D.
+Each lap passes its computed bit to the next. The
+[triple arithmetic commands](SERIAL.md) can conditionally decrement
+words of arbitrary chosen width.
+
+[Station](../../../Rule30/GridRevisitPhaseForkWakeSubtractHoldEpochStation.lean)
+keeps the arithmetic at the same sites indefinitely. Set the polarity
+to start with either `[K>0]` or `[K=0]`. Let the western program
+supply one new bit per command. At each tick `T=D+65+96*n` the
+following cells implement a half-adder.
+
+| Tick | Site | Physical bit |
+|---|---|---|
+| T | −19 | Stored bit g |
+| T | −39 | Operand b from the program |
+| T+24 | −19 through −13 | `0110101` iff g AND b |
+| T+96 | −8 | Carry g AND b |
+| T+96 | −19 | Next register g XOR b |
+
+A separate raw pin at site −10 on tick D+15 holds the complement
+of the starting register. Overwriting just that pin redirects the
+entire later run. At tick `D+272*m` and site `−3+272*m` the
+original unary countdown is still present. Its payload emerges at
+`D+272*K+14` on site `11+272*K`. Both survive the pin edit.
+
+The [bridge](../../../Rule30/GridRevisitPhaseForkWakeSubtractHoldEpochSwitch.lean)
+uses 36 western cells immediately before the countdown, at sites
+−40 through −5 on tick D. With the westernmost cell as low bit,
+`0xc1eca9f5d` selects positivity and `0xc1eca7b8c` selects zero.
+For either decision and either payload a given seed presents
+exactly the same 17 successive western boundary pairs. Thus one
+[initialization](../../../Rule30/GridRevisitPhaseForkWakeSubtractHoldEpochSwitchLoad.lean)
+works for every input with the same nominal date. At D+17 the
+register has entered the second intermediate record of an active
+toggle. The next 48 ticks deliver its computed sum.
+
+[StationOrbit](../../../Rule30/GridRevisitPhaseForkWakeSubtractHoldEpochStationOrbit.lean)
+proves that an ultimately periodic operand stream gives an ultimately
+periodic western tail, shared for a given n, polarity and stream.
+[StationFinite](../../../Rule30/GridRevisitPhaseForkWakeSubtractHoldEpochStationFinite.lean)
+instead gives any finite number of operations with an alternating
+western tail and a blank east. The carry detector then stays silent
+after the final operation. Both detector theorems start at **D+17**.
+They give no exclusion of accidental matches before that date.
+The earlier 193-cell detector and this seven-cell carry detector
+are different installations.
+
+```sh
+make orbit_fast hidden_tile_pin
+python -m research.general.grid_revisit.grid_revisit_phase_fork_wake_subtract_epoch_station 1 0 1 110110 --closed --extra 256
+python -m research.general.grid_revisit.grid_revisit_phase_fork_wake_subtract_epoch_station 1 0 1 110110 --flip
+```
+
+The first run gives register bits `1011011`, carries `100100`
+and reports on ticks 63,780 and 64,068. Changing only the pin
+gives register bits `0100100` and carries `010010`. In both runs
+the countdown reads `10` and the payload is 1.
+
+The repeated additions use one stored bit. They have no operation
+yet that changes the incoming count or reloads another unbounded
+counter at this station.
