@@ -26,8 +26,8 @@ def repr (b c d e : Bool) := bits 2 (b.toNat+2*c.toNat+4*d.toNat+8*e.toNat)
 def computed (a : Trace) (t w : Nat) :=
   Repeat.manyBits (List.replicate (t-a.length) cold ++ a.reverse) w
 
-theorem extrapolate (g : Low (drop x n) w) (t : Nat) :
-    ∀r,2*t≤r → r<42 →
+theorem extrapolateWidth {d : Nat} (g : ∀r,r<d → drop x n r=w.testBit r) (t : Nat) :
+    ∀r,2*t≤r → r<d →
     drop (steps x t) n r=(Repeat.manyBits (List.replicate t cold) w).testBit r := by
   induction t with
   | zero => exact fun _ _ l => g _ l
@@ -43,17 +43,27 @@ theorem extrapolate (g : Low (drop x n) w) (t : Nat) :
     rw [ih _ (by omega) (by omega),ih _ (by omega) (by omega),ih _ (by omega) (by omega)]
     rfl
 
-theorem known (f : Future x n a) (g : Low (drop x n) w) (l : a.length≤t)
-    (r : Nat) (p : 2*(t-a.length)≤r) (q : r<42) :
+theorem knownWidth {d : Nat} (f : Future x n a) (g : ∀r,r<d → drop x n r=w.testBit r) (l : a.length≤t)
+    (r : Nat) (p : 2*(t-a.length)≤r) (q : r<d) :
     steps x t (n+r)=(computed a t w).testBit r := by
-  have u : Low (drop (steps x a.length) n) (Repeat.manyBits a.reverse w) := by
+  have u : ∀r,r<d → drop (steps x a.length) n r=(Repeat.manyBits a.reverse w).testBit r := by
     intro j hj
     rw [Repeat.before,show trace _ _ _=_ from f,←Repeat.many_ok]
     exact fillLocalMany g _ j hj
-  have e := extrapolate u (t-a.length) r p q
+  have e := extrapolateWidth u (t-a.length) r p q
   rw [←steps_add,Nat.add_sub_of_le l] at e
   rw [computed,←Repeat.many_ok,fill_append,Repeat.many_ok,Repeat.many_ok]
   exact e
+
+theorem extrapolate (g : Low (drop x n) w) (t : Nat) :
+    ∀r,2*t≤r → r<42 →
+    drop (steps x t) n r=(Repeat.manyBits (List.replicate t cold) w).testBit r :=
+  extrapolateWidth (d:=42) g t
+
+theorem known (f : Future x n a) (g : Low (drop x n) w) (l : a.length≤t)
+    (r : Nat) (p : 2*(t-a.length)≤r) (q : r<42) :
+    steps x t (n+r)=(computed a t w).testBit r :=
+  knownWidth (d:=42) f g l r p q
 
 private theorem table : ∀h b c d e : Bool,
     let q := computed (edge h) 45 (repr b c d e)

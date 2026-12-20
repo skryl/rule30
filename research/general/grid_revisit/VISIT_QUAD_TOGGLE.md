@@ -4,6 +4,8 @@ One 36-cell join between fixed periodic exteriors drives two counters. One grows
 
 The same unedited row also supports **arbitrarily many simultaneous pulse counts**. This statement concerns sparse, related lengths. It does not establish independently programmable unbounded counters or a stationary halt alarm.
 
+A [second construction](VISIT_QUAD_MEET.md) loads two independent initial counts. Its running flag and parity meet at a physical AND gate each turn.
+
 ## A short replay
 
 From the repository root run
@@ -74,6 +76,7 @@ All modules use the prefix `GridRevisitVisitQuadPulseBeat`.
 | Charge, Periodic | Recurring conditional recharge under fixed exteriors, with raw active tests |
 | Siblings, Tower | Simultaneous older and younger trains and separation under a live one-cell change |
 | Triad, TriadSide | The three-cell binary counter and a first finite separation estimate |
+| Nest | Independent rising count attached to an arbitrary finite prefix on the Q drive |
 | Shield, Room, TriadForever | The inductive gain update, growing protected region and indefinite preservation after a high-bit write |
 
 The standard run has no external computation between ticks. Its pulse counts are mathematical descriptions of explicit trit histories. Interpreting those counts or choosing the sparse return dates is external. A universal construction would still need autonomous data-dependent reuse of the stored information.

@@ -92,4 +92,12 @@ theorem ground (d : Bool) (k : Nat) (i : Int) (l : 9≤i) :
     visitAt d k i=start d i := by
   rw [visitAt,start,←Ruler.add,Nat.add_comm,Ruler.add,Ruler.same (reset d k) _ _ l]
 
+/-- The final 192 ticks of one period start with this fixed strip. -/
+theorem approach : Has (frame (source false) 12096) 9 212
+    0x279efe7bf9ef27bc9e7bc9ef27bc5c78774f063d1ca36b2cefafd := by
+  have h := reached false 126 (by decide)
+  rw [show word 126=0x279efe7bf9ef27bc9e7bc9ef27bc5c78774f063d1ca36b2cefafd
+      by decide +kernel] at h
+  exact h
+
 end Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field
