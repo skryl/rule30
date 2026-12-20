@@ -3573,3 +3573,18 @@ import Rule30.BobbinRelayCounter
 import Rule30.BobbinRelayCounterScan
 import Rule30.BobbinRelayCounterStage
 import Rule30.BobbinRelayCounterAlarm
+
+import Rule30.HiddenFollowLoop
+import Rule30.HiddenFollowLoopClock
+import Rule30.HiddenFollowLoopCycle
+import Rule30.HiddenFollowLoopField
+import Rule30.HiddenFollowLoopRead
+import Rule30.HiddenFollowLoopTag
+import Rule30.BobbinRelayCounterTrace
+import Rule30.BobbinRelayCounterSource
+import Rule30.GridRevisitQuartSwitch
+
+import Rule30.RingChoiceWash
+import Rule30.RingChoiceGuard
+import Rule30.TrackSpoolEnd
+import Rule30.TrackSpoolDecode

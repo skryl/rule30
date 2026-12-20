@@ -132,3 +132,6 @@ The tests measure 100 consecutive writes on each of the 16 active
 inputs and run separate single-cell interventions. The unbounded
 claim comes from Lean. The [generator](hidden_tile_follow_certificate.py)
 recreates the finite tables deterministically.
+
+On the relay family a [fixed cycle](LOOP.md) now supplies eleven
+immediate handoffs with a physical identifier at each address.

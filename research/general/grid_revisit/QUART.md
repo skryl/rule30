@@ -88,3 +88,51 @@ lake build Rule30.GridRevisitQuartPeriod Rule30.GridRevisitQuartAlarm
 The example returns 11, 00 and 01 at ticks 85,365, 167,175 and
 248,985. The [tests](../../../tests/python/general/test_grid_revisit_quart.py)
 cover every register input and all five delay classes.
+
+## Arbitrary four-state branches
+
+A [branching program](../../../Rule30/GridRevisitQuartSwitch.lean)
+is a finite list. Each step names an input bit and provides two
+arbitrary functions from the four states to themselves. The bit
+selects which function to apply to the current state. A missing
+input bit is zero. The same index may be used repeatedly in the list.
+
+The [compiler](grid_revisit_switch.py) implements **all 65,536 pairs**
+of functions. Each test uses eight jobs of 81,810 ticks with one
+literal packet each, up to three copies of each polarity of the
+selected input bit. The tables, floors, timings and addresses are
+independent of the input. Their jobs read a fresh supply of packets.
+This gives serial computation on a finite encoded input. It does
+not turn a single data packet into a persistent random-access cell.
+
+To see how one conditional function works, pick an ordering a,b,c,d
+of the states and any target e. First relabel a,b,c,d as 0,1,2,3.
+Then send one bit with table a,b,c,d,e. Zero restores the old state.
+One follows the path a→b→c→d→e. A breadth first search finds all
+256 functions by composing at most three such paths. The next
+relabeling can always be folded into the preceding output table,
+so four jobs suffice after padding. Apply a conditional function
+with the complemented input and a second one with the input itself.
+One applies the selected function while the other is the identity.
+
+Lean checks the full four-job catalog for both bit values and every
+starting state by kernel reduction. The theorem `Switch.detected`
+covers any list of these tests and any accepting set. The alarm uses
+the same detector and exteriors as above. Its prearranged time depends
+only on the number of tests, with 654,480 ticks per test and 69,537
+ticks for the final table before transport to the detector.
+
+For example, choose between flipping the high bit and flipping the
+low bit only if the high bit is set. With input one and register
+10, the [ordinary replay](grid_revisit_quart.py) returns 11 at
+tick 654,480.
+
+~~~sh
+python - <<'PY'
+from research.general.grid_revisit.grid_revisit_switch import switch
+from research.general.grid_revisit.grid_revisit_quart import replay
+print(replay(switch(True, (2,3,0,1), (0,1,3,2)), initial=2))
+PY
+python -m unittest discover -s tests/python/general -p test_grid_revisit_switch.py -v
+lake build Rule30.GridRevisitQuartSwitch
+~~~
