@@ -78,3 +78,17 @@ The NAND example uses 40 commands, 16 input cells and the same read
 at site −112,263 and tick 271,212. With both inputs high the result
 is zero. With only a high it is one. The tests check the literal
 input changes and run all four assignments on the raw automaton.
+
+## Every prefix on one orbit
+
+There is no need to end the physical tape when the script ends. Extend
+it west with the default zero-command field repeated forever and keep
+the east blank. A finite script changes only finitely many sites on
+the pin lattice above. After **every** prefix of length j, including
+the empty prefix, the bit at (12+6,780j, −23−2,806j) reports whether
+that prefix returns state 2 to itself. The untouched later fields are
+outside the light cone of that read. [Lean verifies all prefix
+observations](../../../Rule30/ComplexityStream.lean), and
+`positive.prefixes("11010", 10)` reads eleven of them on one orbit.
+After the finite input, zero commands continue cycling the five states.
+This is a moving observation schedule. It does not signal halting.

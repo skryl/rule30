@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from research.bobbin.logic_return import bobbin_logic_return_tail_prime_finger as finger
 from research.general.lamp_stop.quint_formula import parse, PAIR
 from research.general.orbits.orbits import sample
+from research.general.rule30.rule30 import Row
 
 # For each desired cycle, use columns for x=1, x=0 and unconditional.
 # Every X is the same raw input, including in the second column.
@@ -67,6 +68,17 @@ class Plan:
         for bit in self.commands(high):
             i = finger.UPDATE[int(bit)][i]
         return int(i == 2)
+
+
+def prefixes(bits, count, backend="auto"):
+    """Read every prefix on one orbit. Unwritten commands default to low."""
+    if count < 0:
+        raise ValueError("negative command count")
+    start = finger.install(bits)
+    initial = Row(start.data, start.start, finger.BLOCKS[0], "0")
+    windows = [(12+6780*j, -23-2806*j, 1) for j in range(count+1)]
+    used, out = sample(initial, windows, backend)
+    return used, "".join(out)
 
 
 def compile_formula(source):

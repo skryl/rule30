@@ -37,6 +37,16 @@ class PositiveTest(TestCase):
             self.assertTrue(sites)
             self.assertTrue(all(a <= b for a, b in zip(empty.data, other.data, strict=True)))
 
+    @skipUnless(EXE.is_file(), "build orbit_fast for raw prefix tests")
+    def test_one_periodic_stream(self):
+        for data in ("", "1", "001", "11010"):
+            state = 2
+            expected = "1"
+            for bit in data.ljust(10, "0"):
+                state = p.finger.UPDATE[int(bit)][state]
+                expected += str(int(state == 2))
+            self.assertEqual(p.prefixes(data, 10)[1], expected)
+
     @skipUnless(EXE.is_file(), "build orbit_fast to run the complete light cones")
     def test_raw_nand(self):
         q = p.compile_formula("~(a&b)")
