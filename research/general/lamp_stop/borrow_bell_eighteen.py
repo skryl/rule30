@@ -50,11 +50,10 @@ def cutoff(ticks):
     return j
 
 
-@lru_cache(maxsize=16)
-def receiver(time):
-    """Common western initialization. No choice of input or replay horizon."""
-    if time and time < 14:
-        raise ValueError("flight must last at least fourteen ticks")
+def target(time):
+    """Terminal strip from the synchronization seam through the contact date."""
+    if time < 0:
+        raise ValueError("negative contact time")
     ticks = time+21
     seam = cutoff(ticks)
     a = columns()
@@ -67,12 +66,22 @@ def receiver(time):
     data = data[:-1]
     if not data.endswith(f"{0x9018858:031b}"[::-1]):
         raise AssertionError("unexpected contact patch")
-    if time:
-        data = _inverse(data, time, "0"*(time-4)+"3211")[3*time:]
     if seam+1+len(data) != 7-time:
         raise AssertionError("wrong aperture")
     west = "".join(str(reference(-ticks, seam-i)) for i in range(PERIOD))
     return Row(data, seam+1, west)
+
+
+@lru_cache(maxsize=16)
+def receiver(time):
+    """Common western initialization. No choice of input or replay horizon."""
+    if time and time < 14:
+        raise ValueError("flight must last at least fourteen ticks")
+    pad = target(time)
+    if time:
+        data = _inverse(pad.data, time, "0"*(time-4)+"3211")[3*time:]
+        return Row(data, pad.start, pad.left)
+    return pad
 
 
 def install(bit, *, east="0"):

@@ -98,6 +98,12 @@ available synchronizing triple at each inverse step, reducing the
 size of the finite patch. Once installed, only the ordinary Rule 30
 update runs. The replay length never enters the installation.
 
+## A signed source
+
+The [signed-register version](BELL_EIGHTEEN_SIGNED.md) replaces the
+five literal gate by an unbounded finite tape of arithmetic operations.
+It also tests a selected snapshot of the eight-phase construction.
+
 ## What remains open
 
 The distance n still determines a finite preparation on the west
