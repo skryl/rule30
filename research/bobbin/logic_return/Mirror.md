@@ -528,3 +528,42 @@ This example uses 27,325 input bits. The set path recovers write cursor
 3 and high positions `0 2 4 0 2` after 136,862 binary commands. The
 idle loop stores the data indefinitely. The active path spends the
 loader, so this result leaves repeated autonomous dispatch open.
+
+## Arithmetic on a shared binary word
+
+Count the zeros and twos in the stored high-position word as x and y.
+Their arrangement is arbitrary. [Three source substitutions](../../../Rule30/BobbinLogicTailMirrorCarryRibbonScale.lean)
+operate on the actual digits. Their effects on counts follow by addition.
+
+| Instruction | Image of 0 | Image of 2 | New counts | Sweeps |
+|---|---|---|---|---|
+| s | 2 | 0 | (y, x) | 3 |
+| a | 0 | 02 | (x+y, y) | 5 |
+| m | 0202 | 020 | (2x+2y, 2x+y) | 61 |
+
+The determinant of m is −2, which supplies the missing scale factors
+modulo five. [Linear](../../../Rule30/BobbinLogicTailMirrorCarryRibbonLinear.lean)
+compiles all 480 invertible two-by-two matrices over the five residues.
+For any a,b,c,d with ad different from bc modulo five, the resulting
+counts are congruent to (ax+by, cx+dy). The words still encode ordinary
+nonnegative counts. The modular inverse of an instruction need only
+restore those residues, so the tape length may grow.
+
+[Apply](../../../Rule30/BobbinLogicTailMirrorCarryRibbonApply.lean) lets
+the low selector choose either of two programs on this one operand.
+The selected substitution sequence takes 12 setup sweeps plus the sum
+of the table costs. At its endpoint a chosen continuation follows the
+rewritten data. For example, the CLI below uses binary letters 0 and 1
+for high positions 0 and 2. The input counts (3,2) become (10,8).
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_linear 1 00101 s m
+```
+
+A separate 80-sweep operation accepts five copies of each input digit.
+It replaces each group `00000` by `00` and each `22222` by `0`,
+in any group order. This contracts the word into one weighted count
+2x+y, where x and y now count groups. Keeping those two counts
+distinguishable through a joint contraction is an open target. All
+three substitution instructions and the grouped operation use finite
+timing words installed before the run.

@@ -144397,3 +144397,45 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Rack.Shift.Pieces.widthCap
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Wings.Rack.Shift.Pieces.escape
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Compare.Unsigned.commonNumber
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Compare.Unsigned.smaller
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Compare.Unsigned.reverse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Compare.Unsigned.inside
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Compare.Unsigned.order
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Compare.Unsigned.less
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Compare.Unsigned.greater
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Compare.Unsigned.equal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Compare.Unsigned.bound
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.exchange
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Tap.plain
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.delta
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.doubling
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.restores
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.tickSame
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.localState
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.nearby
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.retime
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.long
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.offset
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.everyStock
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.noZero
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.boundary
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Fixed.noSaturating
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.parts
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.continueWith
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.ray
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.certain
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.drive
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.checked
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.seed
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.first
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.receiver
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.restart
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Test.inverting
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Test.select
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.Test.execute
+#print axioms Rule30.Grid.Revisit.Pulse23.Restart.decision
+}

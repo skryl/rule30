@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[Compare two streams](METER_COMPARE.md) at one stationary site. The first
+eight-tick word reports which unsigned input is larger. Equal streams
+stay silent forever.
+
 [An eight-tick receiver](METER_BEACON.md) reads the moving counter at
 site zero. The same field carries a request from any distance in
 a separate literal input experiment.

@@ -109,11 +109,50 @@ Repeating reaches the contradiction above.
 The proof even compares different dates and widths. A row of width n
 requires at least n − 2 distinct interior words under these equations.
 The control material must therefore represent distance from the head,
-or the layout or phase paths must change. The bound leaves room for
-growing codes.
+or the layout or phase paths must change. There is also a restriction on how the last controller can grow.
+
+## Why a unary address fails at the tail
+
+[Pieces.widthCap](../../../Rule30/BobbinLogicReturnWingsRackBound.lean)
+gives a bound on width for any fixed number of periodic pieces in the
+last controller, with a fixed upper bound on each period. It assumes
+at least one nonempty appendant and the two-branch `Orbit` equations.
+No restriction is placed on the other controllers. For example, a
+terminal of the form `L U^i M V^j R` has five such pieces when
+`L,U,M,V,R` are fixed. Neither exponent has to be bounded or even
+computable from the width. The theorem still gives a uniform width
+bound. A terminal with an increasing number of alternating blocks
+or an increasing period remains possible.
+
+The proof follows the physical order in which a gap produces its children.
+
+1. [Interior words at different distances are prefix-free](../../../Rule30/BobbinLogicReturnWingsRackPrefix.lean).
+   A shared prefix survives as a prefix under the same phase sequence.
+   Each low branch moves the relevant gaps one step left. At the first
+   promotion the first symbols of the required ends are 0 and 3.
+   Translating the entering phase by one would turn 0 into 1.
+2. On a positive append, the old terminal prints the controller just
+   before the first new register, then the new registers and their
+   controllers. That first controller identifies the old width. If
+   two widths share an input prefix, the output of the shared part
+   [must stop before completing this first controller](../../../Rule30/BobbinLogicReturnWingsRackRear.lean).
+3. Of two first pieces with the same period word, the shorter is a
+   prefix of the longer. The next terminal for the shorter piece must
+   come entirely from the remaining pieces. Taking a suffix preserves
+   the number of pieces. So does [running a fixed phase history](../../../Rule30/BobbinLogicReturnWingsRackPiece.lean),
+   with a larger period bound. Over h sweeps, 5^h copies suffice to restore
+   the phase sequence and each input letter has at most 2^h descendants.
+4. False branches let us [wait until a nonempty appendant recurs](../../../Rule30/BobbinLogicReturnWingsRackWidth.lean).
+   This costs at most one program period. [Induction on the number of pieces](../../../Rule30/BobbinLogicReturnWingsRackCap.lean)
+   bounds all but at most one width per first period word. There are
+   finitely many such words.
+
+This rules out fixed lists of unary counters at the tail for unbounded
+widths in this layout. It leaves open controllers with richer words,
+different phase paths and constructions specialized to reachable branches.
 
 ```sh
-lake build Rule30.BobbinLogicReturnWingsRackRun Rule30.BobbinLogicReturnWingsRackDistinct
+lake build Rule30.BobbinLogicReturnWingsRackRun Rule30.BobbinLogicReturnWingsRackBound
 python -m research.bobbin.logic_return.bobbin_logic_return_wings_rack 1 --program 10 11 1 --depth 3
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_wings_rack
 ```
