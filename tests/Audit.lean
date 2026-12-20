@@ -145588,3 +145588,66 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Cap.trace
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Cap.zero
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Wake.Pipeline.one
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Wake.Pipeline.first
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Wake.Pipeline.pulse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Wake.Pipeline.invert
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.reduced
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.writeTest
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.dispatch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.letter
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.emit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.pulse
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.binary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.add
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.turnOnce
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.nonempty
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.writeSelector
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.applySelector
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Resonance.Memory.Port.readOther
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.epoch_eq
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.phaseHit
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.openPins
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Pins.transfer
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Pins.launch
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Pins.replace
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.prepare
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.launch
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.fromBlock
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Lane.next
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Lane.all
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.period
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Holds.enter
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Holds.sweep
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Holds.rotate
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.grid
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.arrived
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.emitted
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Pins.raw
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.truth
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Pins.read
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Pins.carry
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.arithmetic
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Pins.selector
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Pins.edited
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.Pins.action
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.restore
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.full
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.output
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.quotient
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.physical
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.trial_eq
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.trial
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.changed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Cap.reset
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Cap.clock
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Cap.connected
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Cap.signal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Cap.source
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Finite.Beacon.Cap.independent
+}
