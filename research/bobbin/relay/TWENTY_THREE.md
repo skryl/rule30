@@ -90,3 +90,17 @@ marker immediately after the prescribed length. A uniform construction
 producing both the count and the marker, and a connection from the
 released bit to another unbounded update, remain open. These results
 establish a physical parity component. Universality remains open.
+
+## A two-trit release and an array
+
+[Tap.earlier and ready](../../../Rule30/BobbinRelayRailTwentyThreeShort.lean)
+use just the first 16 rays of the plate. Either 20 or 21 following
+the last complete incoming pulse suffices. At ticks 23j+11 and
+23j+12 on ray n+15 the raw pair is 01 before the release, then
+10 for a stored zero or 00 for a stored one. No control over the
+following trits is required.
+
+The [memory array](TWENTY_THREE_WATCH.md) uses related 372-ray
+tiles. A nine-cell moving window detects its first clock deviation.
+A [two-input gate](TWENTY_THREE_GATE.md) uses the clock to control
+a raw data bit and produce a recurring output.

@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Compare two stacks, accumulate a register and dispatch on the computed total](Weighted.md)
+
 [Launch any binary program when two independent stacks agree](Compare.md)
 
 [Why even finite Boolean combinations of context-free grammars cannot predict exhaustion](Pump.md)

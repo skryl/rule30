@@ -5913,3 +5913,35 @@ import Rule30.BobbinRelayRailTwentyThreeGateFind
 import Rule30.BobbinRelayRailTwentyThreeGateWire
 
 import Rule30.BobbinRelayRailTwentyThreeGateTrigger
+
+import Rule30.TrackSpoolSpindleWatchFourThird
+import Rule30.TrackSpoolSpindleWatchFourThirdEdit
+
+import Rule30.GridRevisitClockRailCapCheck
+import Rule30.GridRevisitClockRailCapEnd
+import Rule30.GridRevisitClockRailCap
+import Rule30.GridRevisitClockRailVertical
+import Rule30.GridRevisitClockRailVerticalCode
+
+import Rule30.BobbinLogicReturnWeighted
+import Rule30.BobbinLogicReturnWeightedAdd
+import Rule30.BobbinLogicReturnWeightedLock
+import Rule30.BobbinLogicReturnWeightedRun
+import Rule30.BobbinLogicReturnWeightedSource
+import Rule30.BobbinLogicReturnWeightedRead
+import Rule30.GridRevisitClockRailCapGate
+import Rule30.GridRevisitClockRailVerticalAlarm
+
+import Rule30.GridRevisitClockRailVerticalFront
+import Rule30.GridRevisitClockRailVerticalLaunch
+
+import Rule30.GridRevisitClockRailCounter
+import Rule30.LampStopQuintTwinCards
+import Rule30.LampStopQuintTwinPort
+import Rule30.LampStopQuintTwinRun
+
+import Rule30.TrackSpoolSpindleWatchFourThirdMeter
+import Rule30.TrackSpoolSpindleWatchFourThirdHidden
+import Rule30.TrackSpoolSpindleWatchFourThirdSeries
+
+import Rule30.GridRevisitClockRailCounterTest
