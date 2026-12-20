@@ -137722,3 +137722,83 @@ audit_batch {
 #print axioms Rule30.LampStop.Borrow.Command.change
 #print axioms Rule30.LampStop.Borrow.Command.rewrite_literal
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.law
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.inverse
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.recover
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.physical
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.arrive
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.roll
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.turns
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.delayed
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Pad.known
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Pad.fly
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Pad.split
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Pad.received
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Pad.packed
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Pad.east
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Pad.ready
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Pad.release
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Pad.outside
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.install
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.operand
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.later
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.First.valid
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.First.port
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.First.written
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.First.result
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.First.diagnostic
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Twice.valid
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Twice.shape
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Twice.line
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Twice.ready
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Twice.adjacent
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.StripPlan.width_append
+#print axioms Rule30.TrackSpool.Spindle.StripPlan.reset
+#print axioms Rule30.TrackSpool.Spindle.StripPlan.Ready.first
+#print axioms Rule30.TrackSpool.Spindle.StripPlan.Ready.window
+#print axioms Rule30.TrackSpool.Spindle.StripPlan.Ready.wide
+#print axioms Rule30.TrackSpool.Spindle.StripPlan.Ready.again
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Route.ready
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Route.release
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Route.fixed
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Script.code_cons
+#print axioms Rule30.LampStop.Borrow.Script.code_append
+#print axioms Rule30.LampStop.Borrow.Script.size
+#print axioms Rule30.LampStop.Borrow.Script.ticks_append
+#print axioms Rule30.LampStop.Borrow.Script.value_append
+#print axioms Rule30.LampStop.Borrow.Script.loaded
+#print axioms Rule30.LampStop.Borrow.Script.finite
+#print axioms Rule30.LampStop.Borrow.Script.job_finish
+#print axioms Rule30.LampStop.Borrow.Script.finish_append
+#print axioms Rule30.LampStop.Borrow.Script.script_finish
+#print axioms Rule30.LampStop.Borrow.Script.reach
+#print axioms Rule30.LampStop.Borrow.Script.final
+#print axioms Rule30.LampStop.Borrow.Script.suffix
+#print axioms Rule30.LampStop.Borrow.Script.subtract
+#print axioms Rule30.LampStop.Borrow.Script.command
+#print axioms Rule30.LampStop.Borrow.Script.at_sub
+#print axioms Rule30.LampStop.Borrow.Script.at_op
+#print axioms Rule30.LampStop.Borrow.Script.override
+#print axioms Rule30.LampStop.Borrow.Script.literal
+#print axioms Rule30.LampStop.Borrow.Script.both
+#print axioms Rule30.LampStop.Borrow.Script.branch_enable
+#print axioms Rule30.LampStop.Borrow.Script.branch_live
+#print axioms Rule30.LampStop.Borrow.Script.branch_edit
+#print axioms Rule30.LampStop.Borrow.Signal.translate
+#print axioms Rule30.LampStop.Borrow.Signal.timing
+#print axioms Rule30.LampStop.Borrow.Signal.fixed
+#print axioms Rule30.LampStop.Borrow.Signal.release
+#print axioms Rule30.LampStop.Borrow.Signal.active
+#print axioms Rule30.LampStop.Borrow.Signal.suffix
+#print axioms Rule30.LampStop.Borrow.Signal.subtraction
+#print axioms Rule30.LampStop.Borrow.Signal.read
+}
