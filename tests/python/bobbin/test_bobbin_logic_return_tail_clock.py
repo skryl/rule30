@@ -1,8 +1,13 @@
 """Independent replay of the two-arm terminal conditions."""
 
 from itertools import product
+from pathlib import Path
+from shutil import which
+import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 
+from research import REPO_ROOT
 from research.bobbin.logic_return.bobbin_logic_return_tail_clock import (
     UNIT, candidates, fronts, permits, row, send, spell,
 )
@@ -41,6 +46,47 @@ class Clock(unittest.TestCase):
             t = spell(d, w)
             self.assertEqual([s for s, x in fronts() if s[0] == '4' and permits(t, s, x)],
                              ['4034444444'])
+
+
+    def test_phase_one_reset(self):
+        def escape(w):
+            return send(0, tuple(map(int, row(1, w))))
+
+        for letters in product('0124', repeat=3):
+            w = ''.join(letters)
+            original = escape(w)
+            for _ in range(3):
+                for _ in range(15):
+                    w = row(4, w)
+                self.assertEqual(escape(w), original)
+
+    @unittest.skipUnless(which('g++'), 'requires C++17')
+    def test_native_pair(self):
+        src = REPO_ROOT / 'research' / 'bobbin' / 'logic_return' / 'tail_clock.cpp'
+        with TemporaryDirectory() as tmp:
+            runner = Path(tmp)/'clock'
+            subprocess.run(['g++', '-std=c++17', '-O3', '-march=native', str(src),
+                            '-o', str(runner)], check=True)
+            result = subprocess.run([str(runner), '9', '16'], text=True,
+                                    capture_output=True, check=True)
+        lines = result.stdout.splitlines()
+        self.assertEqual(len(lines), 2)
+        self.assertIn('seeds 1 records 2', result.stderr)
+        for line, index in zip(lines, [0, 5]):
+            i, d, image, path, end = line.split()
+            self.assertEqual((int(i), int(d), image), (index, 3, '341403423'))
+            expected, _ = list(fronts())[index]
+            t = tuple(map(int, spell(int(d), image)))
+            y = '2'
+            seen = ''
+            for p in map(int, path):
+                q, t = send(p, t)
+                y = row(p, y)
+                seen += str(q)
+            self.assertEqual(seen, expected)
+            self.assertEqual(''.join(map(str, t)), end)
+            self.assertTrue(y)
+            self.assertEqual(y.count('3') % 5, 0)
 
 
 if __name__ == '__main__':

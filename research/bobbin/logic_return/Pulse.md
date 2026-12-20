@@ -170,3 +170,62 @@ lake build Rule30.BobbinLogicTailEcho
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_clock
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_clock
 ```
+
+## Compressing arbitrary delays
+
+The six four-high seeds all fail one more test.
+[Lean now forces at least five emitted highs](../../../Rule30/BobbinLogicTailFive.lean)
+under the same arbitrary-clock assumptions.
+
+Consider a cut where the remaining divider, multiplier and terminal
+words have no threes. Suppose the divider still has more than six
+digits, and for each of 0, 2 and 4 at least one population contains
+a nonzero count modulo five. These three counts rotate on phase 4.
+So the only possible escape from a run of fours is phase 1. A call
+must eventually escape because the divider cannot shrink during a
+run of fours.
+
+The counts alone cannot tell us what words follow that escape.
+But [the profile after phase 1](../../../Rule30/BobbinLogicReturnCallsAgesDirectPrismRing.lean)
+repeats every 15 fours. This profile gives the cursor change and
+the entire next emission at cursor zero. It determines the next
+emission at every cursor. At least one more sweep must follow phase
+1 because this first escape also cannot shrink the divider.
+Consequently, [the exact compression theorem](../../../Rule30/BobbinLogicTailCompress.lean)
+replaces any such wait with zero through fourteen fours followed by
+one phase 1, preserving the final terminal word literally. This is a
+statement about the three words at the cut. A specific middle control
+could still require a different delay.
+
+For the six seeds, [four further sweeps](../../../Rule30/BobbinLogicTailEscape.lean)
+exclude every possible first escape, including after arbitrarily many
+fours. The [native search](tail_clock.cpp) also applies compression
+at later cuts. It tabulates inverse histories for the nine remaining
+sweeps in each ten-sweep prefix. When compiled with AVX2, a vector
+gather updates all eight paths for each added digit.
+
+| Terminal mass up to | Additional decisions | Surviving seeds | Prefix records |
+| ---: | ---: | ---: | ---: |
+| 8 | 7 | 2 | 4 |
+| 9 | 16 | 1 | 2 |
+| 10 | 16 | 5 | 12 |
+| 11 | 28 | 24 | 63 |
+
+One decision is either one ordinary sweep or one compressed escape.
+The cut is allowed to succeed early if the divider reaches 030403.
+The native counts are necessary filters only. For example, with 16
+additional decisions, the sole candidate through mass nine has
+displacement 3 and image `341403423`. The two observed passive
+prefixes are `0432032043` and `1421142344`. A middle still has to
+produce those histories and a complete controller has to return.
+
+```sh
+lake build Rule30.BobbinLogicTailFive Rule30.BobbinLogicTailCompress
+g++ -std=c++17 -O3 -march=native research/bobbin/logic_return/tail_clock.cpp -o /tmp/tail-clock
+/tmp/tail-clock 10 16
+```
+
+Each output line gives the zero-based index in the eight-prefix
+list, terminal displacement, image at cursor zero, ten passive phases
+and the terminal word after those ten phases. The summary goes to
+standard error.
