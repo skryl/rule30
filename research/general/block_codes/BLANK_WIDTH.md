@@ -23,6 +23,10 @@ tick     occupied interval    minimum width
 The restriction m ≥ 2 excludes the trivial code with words 0 and 1.
 At tick zero the minimum under that restriction is two.
 
+What if the gaps between copies can have any length? The
+[irregular version](COPIES.md) admits exactly two early exceptions
+from one starting high, at ticks 3 and 7.
+
 ## General statements
 
 * Let an arbitrary nonempty finite seed have span B, measured from

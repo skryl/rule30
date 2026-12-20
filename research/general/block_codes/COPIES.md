@@ -1,0 +1,92 @@
+# Disjoint copies with arbitrary blank gaps
+
+From a single high, **only ticks 3 and 7** of Rule 30 can be made of two
+or more disjoint copies of one word of length at least two, with zeros
+everywhere else. Both exceptions use the word `11`.
+
+```text
+tick   occupied interval   copies and gaps       offsets from first high
+  3    1101111             11.1111               0, 3, 5
+  7    110111100111111     11.1111..111111       0, 3, 5, 9, 11, 13
+```
+
+Adjacent copies may touch. Any number of blank sites may intervene.
+Offsets are relative to the first high. We may start the word at its
+first high because any leading zeros can go at its end. Require the
+copies together to cover **every** high in the entire infinite row.
+Smaller pieces of a row can contain many repetitions. Width one
+would allow a copy of `1` at every occupied cell in every row.
+
+The [grid version](BLANK_WIDTH.md) instead requires distances between
+successive starts to be multiples of the width. Neither exceptional
+row satisfies this restriction. [Copies.classify](../../../Rule30/BlankCodeExceptions.lean)
+proves the complete list of widths m ≥ 2 at every tick t, including
+the trivial one-copy case. A representation exists if and only if
+m ≥ 2t+1, or m = 2 and t is 3 or 7.
+
+## Other initial rows
+
+* Start with any finite nonempty row of span B cells, counting both
+  end cells. If t ≥ 17 and 2t > B+26 then the shortest possible word
+  has length B+2t. Every valid representation uses exactly one copy.
+  These are sufficient conditions. An individual seed may reach this
+  regime sooner.
+* For an arbitrary seed with a leftmost high, all bounded widths
+  above one disappear permanently, even if the seed extends
+  infinitely far to the right. This allows the width, word, number
+  of copies and gaps to change at every observation.
+
+See [Copies.exact, single and disappear](../../../Rule30/BlankCodeIrregular.lean).
+Neither statement imposes a repeating clock or requires the encoding
+to work on other rows. These results leave open overlapping copies,
+additional words, a nonblank western background and other ways of
+representing data. They place no general limit on universality.
+
+## Why the gaps do not help
+
+1. [Cuts](../../../Rule30/BlankCodeCopies.lean) are positions outside
+   the strict interior of any copy. At tick eight or later, the
+   leading eight sites are either `11001000` or `11011110`. For
+   widths at least eight, every copy starts with that same marker.
+   Each marker forces the two previous-row sites just before and
+   at its start to be zero. Integrating blank gaps from right to
+   left carries those two zeros to every cut. To start from an
+   infinite tail, use the next occurrence. In a finite tail use
+   the known zeros beyond the last occupied site.
+2. [Reverse a tick](../../../Rule30/BlankCodeUneven.lean). The two
+   zeros determine the previous word from right to left. The copy
+   offsets remain the same relative to the moving edge, and all
+   gaps stay blank. The previous word ends with two zeros. In
+   forward time the last high inside each copy advances exactly
+   two places relative to its first high.
+3. Pull a representation back to tick seven. The span of highs
+   within a copy at tick t is therefore at least 2t−13. Two copies
+   would require a total span of at least 4t−26. The whole row
+   has just B+2t cells from its first through its last high.
+   For an unbounded eastern tail the same argument applies once
+   finiteness of the support stops changing. This can change at
+   most once.
+4. [Small widths](../../../Rule30/BlankCodeShort.lean) are handled
+   separately. At tick fourteen or later the first thirteen bits
+   have only four possibilities. Add any three bits, advance
+   three ticks and [read greedily](../../../Rule30/BlankCodeGreedy.lean)
+   from the first high. From tick seventeen on, all widths from
+   two through seven fail within the first sixteen sites.
+5. The [startup check](../../../Rule30/BlankCodeExceptions.lean)
+   for the single high examines every shorter word at ticks
+   zero through sixteen. [Two explicit placements](../../../Rule30/BlankCodeDouble.lean)
+   prove sufficiency at the exceptional ticks. Lean checks all
+   finite tests in the kernel.
+
+## Replay
+
+```sh
+make orbit_fast
+python3 -m research.general.block_codes.copies 1 --ticks 1 3 7 8 16 17 64
+python3 -m unittest tests.python.general.test_block_copies
+```
+
+The simulation uses the native runner when available. The tests also
+generate all disjoint placements on rows up to nine sites wide to check
+the greedy recognizer independently. The replay illustrates the result.
+The Lean argument covers arbitrarily late ticks.
