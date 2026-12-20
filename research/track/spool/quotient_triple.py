@@ -5,7 +5,10 @@ from functools import cache
 
 from research import REPO_ROOT
 from research.general.lamp_stop.octave_half import cycle, flight, packed, receiver
+from research.general.orbits.orbits import EXE, sample
+from research.general.rule30.rule30 import Row
 from research.track.spool import quotient_charge as charge
+from research.track.spool import quotient_pace as pace
 
 MODULE = "TrackSpoolQuotientDelayPaceTriple"
 PLATE = 0xA23629B56EF2FB114799FFDD0C9682F8A56D79ED57F9400C8CFE2A6D7651D58B8F
@@ -124,8 +127,89 @@ def certificate(write=False):
         raise AssertionError(f"certificate mismatch in {file}")
 
 
+SIGNS = ("0100011111", "1111110000")
+
+
+def initial(word):
+    if len(word) < 3:
+        raise ValueError("the generated queue needs at least three symbols")
+    v = charge.data(word)
+    i = (-146-68*pace.age(v)) % 8704
+    layers, _, rail = clocks()
+    raw = (((pace.board(v) << WIDTH) | layers[i % 1088]) << 5) | rail[i]
+    width = pace.width(v)+3715+433
+    return Row(f"{raw:0{width}b}"[::-1], -433)
+
+
+def stamps(word, flip=False):
+    b, d, e = map(int, word[:3])
+    t = pace.contact(charge.data(word))
+    r = t+180+68*b
+    s = r+1-d
+    u = s+2
+    return t, r, s, u, u+4+2*(e ^ flip)
+
+
+def decode(n, stamp):
+    """n is the remaining suffix length after removing the three heads."""
+    a = pace.age(charge.data("0"*(n+3)))
+    amount = stamp-332-68*a
+    tail = f"{amount//4352:0{n}b}"[::-1] if n else ""
+    return (tail + ("1" if amount//68 % 2 else "")
+            + ("0" if amount % 2 == 0 else "")
+            + ("1" if amount//2 % 2 else ""))
+
+
+def probes(word, flip=False):
+    t, r, s, u, v = stamps(word, flip)
+    return [(t, t-156, 1), (r, r-427, 1), (r, r-429, 1),
+            (s+1, s+1-432, 1), (u, u-432, 1), (v, v-433, 1)]
+
+
+def replay(word, backend="auto", *, flip=False):
+    """Recover R, S, V using local tests inside the predicted active interval."""
+    if not EXE.is_file():
+        raise RuntimeError("build orbit_fast for full replay")
+    t, r, s, u, v = stamps(word, flip)
+    points = probes(word, flip)
+    gate = [(i, i-433, 13) for i in range(t-9, r+10)]
+    windows = sorted(set(gate+points))
+    engine, samples = sample(initial(word), windows, backend,
+                             flip=points[4][:2] if flip else None)
+    readings = dict(zip(windows, samples, strict=True))
+    cells = {k[0]: readings[k] for k in gate}
+    pairs = "".join(str(int("1" in row[5:7])) for row in cells.values())
+    hit = next(i for i in range(10, len(pairs)+1) if pairs[i-10:i] in SIGNS)
+    first = gate[hit-1][0]
+    if first != r or pairs[hit-10:hit] != SIGNS[int(word[0])]:
+        raise AssertionError("first local hit")
+    second = next(i for i in range(first, first+2)
+                  if cells[i][4] == "0" or cells[i][12] == "1")
+    if second != s:
+        raise AssertionError("second local hit")
+    # The intervention is after the raw sample at U. It changes site 1,
+    # while the only sample in this test on that row is site 3.
+    third = next(i for i in range(second+6, second+9)
+                 if cells[i][1:3]+cells[i-4][3] in ("001", "010", "111"))
+    if third != v:
+        raise AssertionError("third local hit")
+    return engine, [readings[k] for k in points]
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument("word", nargs="?", help="queue of at least three symbols")
     parser.add_argument("--lean", action="store_true")
+    parser.add_argument("--run", action="store_true")
+    parser.add_argument("--flip", action="store_true", help="flip the generated third control")
     args = parser.parse_args()
-    certificate(args.lean)
+    if args.lean or not args.word:
+        certificate(args.lean)
+    if args.word:
+        times = stamps(args.word, args.flip)
+        print("T R S U V", *times, "queue", decode(len(args.word)-3, times[-1]))
+        if args.run:
+            engine, samples = replay(args.word, flip=args.flip)
+            print(engine, "diagnostic" if args.flip else "ordinary orbit")
+            for (t, x, _), value in zip(probes(args.word, args.flip), samples, strict=True):
+                print(t, x, value)

@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Both controllers running on the same clock](Joint.md)
+
 [Searching for recurrent calls with three changing words](Prism.md)
 
 [Inferring the passive histories and storage unit together](Infer.md)
