@@ -23,6 +23,10 @@ For the first two examples, watch site −2,867 at tick 5,893 and site
 uses an all-time alarm. The replay checks its scheduled tick, 177,999.
 Lean proves the absence of other hits, including all startup ticks.
 
+[A conditional result](SINGLE_COPY.md) gives a sufficient test for
+removing all input copies. It asks for a single reversible toggle at
+every finite width. The unbounded test remains open.
+
 ## What one test does
 
 Number rays by `n = t − x`, with `x` the physical site. A marker at

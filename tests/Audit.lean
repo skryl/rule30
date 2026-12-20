@@ -148164,3 +148164,22 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Stock.Fixed.snapshot
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Stock.Fixed.logic
 }
+audit_batch {
+#print axioms Rule30.Transit.SingleCopy.universal
+#print axioms Rule30.Transit.SingleCopy.Gates.toggle
+#print axioms Rule30.Transit.SingleCopy.Toggle.local
+#print axioms Rule30.Transit.SingleCopy.gates_iff
+#print axioms Rule30.Transit.SingleCopy.transitive_iff
+#print axioms Rule30.Transit.SingleCopy.odd_iff
+#print axioms Rule30.Transit.SingleCopy.decoded
+#print axioms Rule30.Transit.SingleCopy.layout
+#print axioms Rule30.Transit.SingleCopy.finiteLine
+#print axioms Rule30.Transit.SingleCopy.showAll
+#print axioms Rule30.Transit.SingleCopy.bounded
+#print axioms Rule30.Transit.SingleCopy.period
+#print axioms Rule30.Transit.SingleCopy.agree
+#print axioms Rule30.Transit.SingleCopy.transfer
+#print axioms Rule30.Transit.SingleCopy.lineOnce
+#print axioms Rule30.Transit.SingleCopy.ringOnce
+#print axioms Rule30.Transit.SingleCopy.complete
+}

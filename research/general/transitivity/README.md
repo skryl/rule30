@@ -8,7 +8,7 @@ It is enough to show that for every n there is a finite row where the first n bi
 
 The common statement remains open. It concerns finite registers with externally selected read times. Turing universality would still require an autonomous computation with unbounded working memory and a physical halting test.
 
-## Five equivalent statements
+## Equivalent statements
 
 Let x be a sequence of bits indexed by i ≥ 0 and eventually zero. In the frame moving one site to the right every tick, the map on an exterior is
 
@@ -23,6 +23,10 @@ A prefix means the first n bits for some finite n. Namespace `Rule30.Transit` co
 | `LocalFlip` | For every prefix, some exterior returns to that prefix while flipping one bit placed immediately before it. | [physical_iff_localFlip](../../../Rule30/TransitPhysical.lean) |
 | `StateCoverage` | For every n some single finite exterior visits all n-bit prefixes. | [physical_iff_states](../../../Rule30/TransitCatalog.lean) |
 | `Catalog` | For every n some finite nonlinear shift register of order k ≥ n visits every n-bit word when sampled after each k shifts. | [physical_iff_catalog](../../../Rule30/TransitCatalog.lean) |
+| `Toggle` | At each width one exterior and one tick restore an arbitrary register and raise an extra low target. | [gates_iff](../../../Rule30/TransitSingleCopy.lean) |
+| `Gates` | One exterior per width implements every reversible single-target Boolean gate with one spare bit. | [transitive_iff](../../../Rule30/TransitSingleCopy.lean) |
+
+These conditions would imply [single-copy Boolean completeness](../lookup/SINGLE_COPY.md) on the line and every sufficiently large ring. The converse for ordinary completeness is open.
 
 For `Physical`, place the exterior on sites 1, 2, … and the m raw data bits on sites 0, −1, …, 1−m. Fill both remaining tails with zero. The same exterior must work for every assignment to the data bits and every finite control word w. At a tick depending on w alone once the width and exterior are fixed, the bits at t, t−1, …, t+1−m must equal the result of applying w to the original data. The controls referred to here are the two free boundary bits in [Arithmetic.lean](../../../Rule30/Arithmetic.lean).
 
