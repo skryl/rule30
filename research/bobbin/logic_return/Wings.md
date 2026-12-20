@@ -222,3 +222,6 @@ lake build Rule30.BobbinLogicReturnWingsAffine
 python -m research.bobbin.logic_return.bobbin_logic_return_wings_live 1 0 0 --again
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_wings_live
 ```
+
+[The moving-head array](Rack.md) extends the live branch to any number
+of registers and to a 32-sweep cyclic-tag update.

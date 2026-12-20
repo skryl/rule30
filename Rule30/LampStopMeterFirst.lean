@@ -85,7 +85,7 @@ private theorem edge (h : State x n 0 c) (k t : Nat)
   exact (traced f h.tail t (4*k+t) q.2.2.1 q.2.2.2).trans
     (cert c ⟨k,by omega⟩ ⟨t,by omega⟩ l a)
 
-private theorem ontime (hn : 2≤n) (h : State x n 0 c) (k t : Nat) (l : t≤due k 0 c) :
+theorem ontime (hn : 2≤n) (h : State x n 0 c) (k t : Nat) (l : t≤due k 0 c) :
     steps x t (n+4*k+t)=answer k 0 c t := by
   induction k using Nat.strongRecOn generalizing x n t with
   | ind k ih =>
