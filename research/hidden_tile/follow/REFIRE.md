@@ -8,6 +8,8 @@ when the pulse reaches the next relay. From there it affects every
 later read of an arbitrary tape. There are no interventions during
 the computation.
 
+[Next experiment · Compute a second result at site zero and change the timing again](STATION.md)
+
 ## What to watch
 
 Ray j means physical site j + t at tick t. A pulse on a ray has

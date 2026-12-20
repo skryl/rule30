@@ -1,5 +1,9 @@
 # A returned head can change the alarm at every active trial
 
+A separate [growing bank](BANK.md) retains arbitrarily many generated
+register bits on one orbit. Its moving observations remain separate
+from the stationary alarm below.
+
 The [bounded two-counter compiler](COUNTER.md) carries the last
 decrement decision through a physical return. Its stationary alarm
 agrees with exhaustion of the five-rule source through the chosen
