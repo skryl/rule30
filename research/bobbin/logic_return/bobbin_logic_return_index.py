@@ -36,7 +36,7 @@ def decoder(pool, rows, n):
 def steerer(pool):
     @cache
     def encode(node, phase, kind):
-        """Kind 0 emits a steering key. Kinds 1 and 2 store one on either bank."""
+        """Kind 0 emits a key, 1 and 2 use long banks, 3 and 4 use single letters."""
         data = pool.nodes[node]
         if isinstance(data, tuple):
             p, left = encode(data[0], phase, kind)
@@ -55,7 +55,8 @@ def steerer(pool):
         return pool.pair(a, pool.copies(cards[kind][0], (finish-p) % 5))
 
     cards = tuple(tuple(pool.leaf(s) for s in row) for row in (
-        ('3', '2'), CELL, tuple(w.translate(SWAP) for w in CELL)))
+        ('3', '2'), CELL, tuple(w.translate(SWAP) for w in CELL),
+        ('1', '2'), ('2', '1')))
 
     return key
 

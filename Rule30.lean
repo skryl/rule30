@@ -4050,3 +4050,17 @@ import Rule30.GridRevisitPhaseWheelAlarm
 import Rule30.HiddenFollowCross
 import Rule30.HiddenFollowCrossInput
 import Rule30.TrackSpoolHeraldEarly
+
+import Rule30.HiddenFollowCrossAlarm
+import Rule30.LampStopPlatePilot
+import Rule30.LampStopPlatePilotPulse
+import Rule30.TrackSpoolHeraldSafe
+
+import Rule30.TrackSpoolHeraldPair
+import Rule30.TrackSpoolHeraldTwo
+import Rule30.TrackSpoolQuadHistory
+import Rule30.TrackSpoolQuadHistoryRead
+import Rule30.TrackSpoolQuadHistoryRun
+import Rule30.BobbinRelayShadowPort
+import Rule30.BobbinRelayShadowInstall
+import Rule30.BobbinRelayShadowTransport
