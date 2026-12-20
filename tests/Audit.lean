@@ -147300,3 +147300,6 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.Station.land
 #print axioms Rule30.Grid.Revisit.Visit.Three.Overflow.Station.flip
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.header_pin
+}

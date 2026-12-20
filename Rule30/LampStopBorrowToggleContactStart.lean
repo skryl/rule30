@@ -68,7 +68,7 @@ theorem input (h : ∀i,i<7 → x i=launch y i) (e : x 7=b) :
   by_cases q : i<7
   · exact (h i q).trans (independent y b i q)
   rw [show i=7 by omega,e]
-  exact (pin b).symm
+  exact (header_pin b).symm
 
 theorem relay (h : ∀i,i<7 → x i=launch y i) (e : x 7=b) :
     ∀i,i<5 → run x 13 i=lower y b i :=

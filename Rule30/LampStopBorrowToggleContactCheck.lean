@@ -52,7 +52,7 @@ theorem end_link (b : Bool) :
 theorem common : ∀b, ∀i : Fin 15,
     (header b).bits.testBit i.val=(header false).bits.testBit i.val := by decide +kernel
 
-theorem pin (b : Bool) : (header b).bits.testBit 15=b := by cases b <;> decide
+theorem header_pin (b : Bool) : (header b).bits.testBit 15=b := by cases b <;> decide
 
 def block (w : Word) (t : Nat) (j : Int) (y : Row) : Row := fun i =>
   if i<j-↑t then under w.clock j t y i
