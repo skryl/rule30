@@ -68,8 +68,9 @@ def Adjust (n : Nat) (y : Tape → Digit) (bit : Tape → Bool) (w : Tape) :=
   Same (n+2) w [] ∧
   ∀ s : Tape, s.length=n+2 → decode (y s + shift w s) = bit s
 
-theorem install (n : Nat) (y : Tape → Digit) (bit : Tape → Bool) :
-    ∃ w, Adjust n y bit w := by
+theorem installSafe (n : Nat) (y : Tape → Digit) (bit : Tape → Bool) :
+    ∃ w, Same (n+2) w [] ∧ ∀ s : Tape, s.length=n+2 →
+      decode (y s + shift w s) = bit s ∧ y s + shift w s ≠ 4 := by
   let g p j := if p.length = n+1 then label y bit p j else 0
   obtain ⟨w,a,b,d⟩ := Branch.table (n+2) 0 0 g
   have h : Same (n+2) w [] := by
@@ -89,8 +90,15 @@ theorem install (n : Nat) (y : Tape → Digit) (bit : Tape → Bool) :
       rw [Action.below.append,show g p i = label y bit p i from if_pos l] at r
       exact r
   rw [shift,Affine.endAt,Action.below.append]
-  change decode (y (p++[j]) + (0 + Branch.shifts (sec (below w p)) j)) = _
+  change decode (y (p++[j]) + (0 + Branch.shifts (sec (below w p)) j)) = _ ∧
+      y (p++[j]) + (0 + Branch.shifts (sec (below w p)) j) ≠ 4
   rw [u,show ∀ a : Digit,0+a=a by decide]
-  exact correct ..
+  exact ⟨correct .., (show ∀ (a : Digit) (b : Bool) (u v : Digit),
+    a + (encode b - a + inc u v) ≠ 4 by decide) _ _ _ _⟩
+
+theorem install (n : Nat) (y : Tape → Digit) (bit : Tape → Bool) :
+    ∃ w, Adjust n y bit w := by
+  obtain ⟨w,a,b⟩ := installSafe n y bit
+  exact ⟨w,a,fun s l => (b s l).1⟩
 
 end Rule30.ForwardLoom.Bobbin.Fifo.Return.Uniform
