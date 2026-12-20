@@ -4029,3 +4029,24 @@ import Rule30.BobbinLogicReturnReusableBanks
 import Rule30.BobbinLogicReturnReusableFrame
 import Rule30.TrackSpoolHeraldFront
 import Rule30.TrackSpoolHeraldAlarm
+
+import Rule30.LampStopPlatePins
+import Rule30.LampStopPlateTap
+import Rule30.LampStopPlateBand
+import Rule30.LampStopPlateStream
+import Rule30.TrackSpoolHeraldDisplay
+import Rule30.BobbinLogicReturnReusableLink
+import Rule30.BobbinLogicReturnReusableProgram
+import Rule30.BobbinLogicReturnReusableResult
+
+import Rule30.GridRevisitPhaseWheel
+import Rule30.GridRevisitPhaseWheelCheck
+import Rule30.GridRevisitPhaseWheelRoute
+import Rule30.GridRevisitPhaseWheelCycle
+import Rule30.TrackSpoolHeraldWindow
+import Rule30.TrackSpoolHeraldReload
+
+import Rule30.GridRevisitPhaseWheelAlarm
+import Rule30.HiddenFollowCross
+import Rule30.HiddenFollowCrossInput
+import Rule30.TrackSpoolHeraldEarly
