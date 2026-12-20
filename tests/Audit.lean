@@ -126580,3 +126580,77 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Threshold.Equality.eval
 #print axioms Rule30.Grid.Revisit.Threshold.Equality.alarm
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.enter
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.leave
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.choose
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.group
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.extra
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.register
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.code
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.read
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.length
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.width
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.pins
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.entry
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.argument
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.together
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.pair
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.receive
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.combine
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.save
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.finished
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.next
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.feed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.heads
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.data
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.terminal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.trace
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.quietStage
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.positive
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.prior
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.readout
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.marked
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.explains
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.endValue
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.fires
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.first
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.wired
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.entered
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.pin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.direct
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.oneSite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.exterior
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.parsed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.prepared
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.bound
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.separate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.observed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.allTicks
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.diagnostic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.chooses
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.absolute
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.count
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.sorted
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.stored
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.shown
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.leading
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.check
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.step
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.finishedBit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.allGates
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.choice
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.enters
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.halts
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.result
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.sourceAt
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.generated
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Pages.ordered
+}

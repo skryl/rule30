@@ -3503,3 +3503,10 @@ import Rule30.TrackSpoolStock
 import Rule30.TrackSpoolRead
 import Rule30.TrackSpoolPass
 import Rule30.GridRevisitEquality
+
+import Rule30.BobbinLogicReturnStack
+import Rule30.BobbinRelayPages
+import Rule30.BobbinRelayPageSignal
+import Rule30.BobbinRelayPageOrbit
+import Rule30.BobbinRelayPageTrace
+import Rule30.BobbinRelayPageSource
