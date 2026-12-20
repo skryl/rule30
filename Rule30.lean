@@ -5131,3 +5131,17 @@ import Rule30.BobbinLogicTailEcho
 
 import Rule30.TrackSpoolQuotientDelayTrailEnter
 import Rule30.TrackSpoolQuotientDelayTrailSource
+
+import Rule30.BobbinLogicReturnCallsAgesDirectPrismTwo
+import Rule30.BobbinRelayRailTwinStageAnd
+import Rule30.BobbinRelayRailTwinStageAndRun
+import Rule30.BobbinRelayRailTwinStageAndCycle
+import Rule30.BobbinRelayRailTwinStageAndPhysical
+import Rule30.LampStopOctaveRankNextEdit
+import Rule30.LampStopOctaveRankRouted
+import Rule30.LampStopOctaveRankRoutedCheck
+import Rule30.LampStopOctaveRankRoutedEdit
+import Rule30.GridRevisitPhaseForkWakeTableCheck
+import Rule30.GridRevisitPhaseForkWakeTableMask
+import Rule30.GridRevisitPhaseForkWakeTable
+import Rule30.GridRevisitPhaseForkWakeTableInput

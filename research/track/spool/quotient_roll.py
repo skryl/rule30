@@ -86,11 +86,27 @@ def probes(word, flip=False):
             (s+1, s-714, 1), (s+2, s-713, 1)]
 
 
-def replay(word, backend="auto", *, flip=False):
+SIGNATURES = ("001010100010100", "101010100101010")
+
+
+def report(word, backend="auto", *, flip=False):
+    """Also replay the local signature, whose two earliest hits locate both writes."""
     if not EXE.is_file():
         raise RuntimeError("build orbit_fast for full replay")
     windows = probes(word, flip)
-    return sample(initial(word), windows, backend, flip=windows[2][:2] if flip else None)
+    t = charge.end(word)
+    signs = [(r, r-712, 1) for r in range(t-14, t+1)]
+    points = sorted(set(windows+signs))
+    engine, rows = sample(initial(word), points, backend, flip=windows[2][:2] if flip else None)
+    values = dict(zip(points, rows, strict=True))
+    return engine, [values[w] for w in windows], "".join(values[s] for s in signs)
+
+
+def replay(word, backend="auto", *, flip=False):
+    engine, marks, tag = report(word, backend, flip=flip)
+    if tag != SIGNATURES[int(word[0])]:
+        raise AssertionError("incorrect local signature")
+    return engine, marks
 
 
 if __name__ == "__main__":
@@ -106,7 +122,7 @@ if __name__ == "__main__":
         t = end(args.word, args.flip)
         print("second departure", t, "queue", decode(len(args.word)-2, t))
         if args.run:
-            engine, samples = replay(args.word, flip=args.flip)
-            print(engine, "diagnostic" if args.flip else "ordinary orbit")
+            engine, samples, tag = report(args.word, flip=args.flip)
+            print(engine, "diagnostic" if args.flip else "ordinary orbit", "signature", tag)
             for (t, x, _), value in zip(probes(args.word, args.flip), samples, strict=True):
                 print(t, x, value)

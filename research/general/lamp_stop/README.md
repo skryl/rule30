@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[Three-bit compaction](RANK.md) writes an equally spaced unary count,
+uses that new count to toggle a fourth operand and updates a fifth
+operand four ticks later.
+
 [Division and a half-adder](HALF.md) use an unbounded pulse delay to
 generate a remainder bit, then combine it with two more digits while
 preserving the remaining quotient in the arrival time.

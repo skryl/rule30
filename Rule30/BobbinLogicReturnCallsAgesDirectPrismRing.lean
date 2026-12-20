@@ -73,15 +73,15 @@ theorem periodic (c : Counts) : advance 15 c=c := by
 def short (a : State) :=
   a.ones.length≠unitWord.length ∧ ∀j : Digit,(profile (Normal.move j a.ones)).write≠0
 
-def permits (a b : Counts) :=
-  ∃j : Digit,drift j a=0 ∧ drift j b=0 ∧ j≠4
+def forcedFour (a b : Counts) :=
+  ∀j : Digit,drift j a=0 → drift j b=0 → j=4
 
 def escape (a b : Counts) :=
   ∀j : Digit,drift j a=0 → drift j b=0 → j=4 ∨ j=1
 
 def guard (x y : Tape) :=
   Tail.Pulse.Lock.count y≠Tail.Pulse.Lock.empty ∧
-    (¬permits (Tail.Pulse.Lock.count x) (Tail.Pulse.Lock.count y) ∨
+    (forcedFour (Tail.Pulse.Lock.count x) (Tail.Pulse.Lock.count y) ∨
       (escape (Tail.Pulse.Lock.count x) (Tail.Pulse.Lock.count y) ∧ short (profile (row 1 x))))
 
 def cycle (x y : Tape) := ∀n : Fin 15, guard (four n.val x) (four n.val y)
@@ -147,7 +147,7 @@ theorem trapped (h : (3:Digit)∉x) (k : (3:Digit)∉y) (e : (3:Digit)∉m)
         intro v
         have r : guard x y := c 0
         rcases r.2 with l|⟨l,u⟩
-        · exact l ⟨p,b,j,v⟩
+        · exact v (l p b j)
         have f := (l p b j).resolve_left v
         subst p
         exact excluded u d

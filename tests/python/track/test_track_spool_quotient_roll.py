@@ -11,6 +11,14 @@ class QuotientRoll(unittest.TestCase):
     def test_certificate(self):
         q.certificate()
 
+    def test_unclocked(self):
+        _, clock, _ = q.charge.clocks()
+        word = "".join(str(x & 1) for x in clock)
+        for b, mark in enumerate(q.SIGNATURES):
+            self.assertNotIn(mark, word+word[:14])
+            t = 403+68*b
+            self.assertEqual(mark, word[t-14:t]+"0")
+
     def test_order_and_second_edit(self):
         for n in range(7):
             for row in itertools.product("01", repeat=n+2):
