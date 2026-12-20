@@ -20,8 +20,30 @@ const register=(file,name,line)=>[file,name,"d0e90d4883522d3e740a8acd08b24ae5ffb
 
 const pulse=(file,name,line)=>[file,name,"cba9c000769aa63edd21267e1eab4ab9ae635129",line];
 
+const sweep=(file,name,line)=>[file,name,"f865716330823e952fc7fe054b02fedd599acda9",line];
+
 export const currentProofs={
   tags:[
+    ["Reading a complete sweep on one row",[
+      ["What a sweep leaves behind","A sweep removes every bit present at the start. Each 1 adds the current rule to the back. For any cyclic tag table, travel time encodes the resulting queue in order. Skipped slots and nonempty runs of zeros have distinct codes.",sweep("TrackSpoolQuotientDelayOrderDecode","Order.correct",70)],
+      ["Choosing the initial layout","A bit controls one weight on the strip. The table, starting phase and input length fix every weight in advance. The width can grow exponentially with the reserved output length.",sweep("TrackSpoolQuotientDelayOrder","Order.independent",83)],
+      ["Finding the right row","Watch site t at tick t. Its first departure from a known 34-tick rhythm marks the completed sweep, whether or not the program halts. This is a moving observation.",sweep("TrackSpoolQuotientDelayQueue","Order.earliest",71)],
+      ["One snapshot recovers the whole queue","After that first break, an external reader takes one sample for each reserved bit. It can recover the queue and program phase without the initial data or a measurement of elapsed time.",sweep("TrackSpoolQuotientDelaySnapshot","Order.first",49)],
+      ["Where to sample","Every input of a given length uses the same distinct offsets from the moving point. The offsets can be far apart. A twelve-cell patch and blank space supply the register at every precision.",sweep("TrackSpoolQuotientDelaySnapshot","Order.disjoint",25)],
+      ["Four bits on the surface","The cells 6, 8, 9 and 12 sites behind the moving point are the four low bits of the padded code. These need no arithmetic decoding.",sweep("TrackSpoolQuotientDelaySelectQueue","Order.four",59)],
+      ["What the next gate does","The third bit chooses which of the first two appears at one physical output. A diagnostic change to that bit switches the selection while keeping both operands fixed.",sweep("TrackSpoolQuotientDelaySelectQueue","Order.decision",40)],
+      ["A separate emptiness test","A different ending turns an empty queue into a 1 at site 696 on a scheduled tick. It starts a fresh stream of Boolean instructions, consuming the timing value in the process.",sweep("TrackSpoolQuotientDelayOrderClear","Clear.empty",56)],
+    ]],
+    ["Using two new symbols from the next sweep",[
+      ["Which queues this covers","The first two rules each append a single 1 when selected. The rest of the sweep must generate at least two leading zeros. The two new heads are then OR and AND of the two original choices.",sweep("TrackSpoolQuotientDelayCompactSource","Compact.front_tape",21)],
+      ["One ray reads twice","The first head, its complement, the second head and its complement appear on consecutive ticks. The second head depends on the first and a stored parity bit. Changing the first one changes the second.",sweep("TrackSpoolQuotientDelayCompactSource","Compact.feedback",60)],
+      ["What remains three ticks later","Two adjacent cells now hold the append decisions. The row also carries the unspent suffix. A decoder can assemble the queue after two more steps. Physical assembly and continued rereading are still open.",sweep("TrackSpoolQuotientDelayTraceQueue","Trace.two",57)],
+      ["Testing both decisions independently","Write one bit at each of the two head visits in a diagnostic run. Five neighboring cells then distinguish all 16 combinations of the original inputs and issued commands. The entire generated suffix is still recoverable.",sweep("TrackSpoolQuotientDelayTraceRead","Trace.stored",48)],
+    ]],
+    ["Searching for a five-rule Bobbin compiler",[
+      ["One finite word specifies the search","For this family of controllers, the existence of a compatible table reduces to finding one word that passes a finite test. Literal words can differ if they lead to the same next sweep.",sweep("BobbinLogicReturnCallsAgesDirectSeed","Fold.search",46)],
+      ["What a successful word would prove","Passing the test would simulate the chosen cyclic tag program for all inputs at the five-rule source level. No successful universal instance is known.",sweep("BobbinLogicReturnCallsAgesDirectSeed","Fold.simulates",54)],
+    ]],
     ["A controller that works for every input width",[
       ["The same queue reader at any width","In the five-rule Bobbin source, a fixed controller after the data removes a head bit in 81 sweeps. Every group of five data blocks shrinks to one, shifting all remaining base-five digits. The head selects the continuation.",pulse("BobbinLogicReturnCallsAgesQueue","Ages.consume",73)],
       ["An appendant on the selected branch","The same construction can also append a word for a one bit. In this version the compiled continuation depends on the number of remaining bits.",pulse("BobbinLogicReturnCallsAgesQueue","Ages.instruction",97)],
@@ -100,6 +122,16 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Keeping control of a moving count",[
+      ["A choice that lasts indefinitely","One bit selects a gain of 33 or 34 pulses per block of 708 cells. The marker survives every block on the same repeating background.",sweep("BobbinRelayRailTwinPaceRun","Pace.always",56)],
+      ["Watching the retained choice","At tick 15 + 495k, site −48 − 213k gives the complement of the launch bit for every positive k. The observation point moves to the left.",sweep("BobbinRelayRailTwinPaceRun","Pace.contact",70)],
+      ["Two choices in one block","Two bits independently choose 84 or 85 pulses on the front and 12 or 13 at the rear. This is a single block. Both choices have yet to control a reusable branch.",sweep("BobbinRelayRailTwinJointRun","Joint.result",23)],
+    ]],
+    ["Following a comparison into an alarm",[
+      ["A stationary alarm after several tests","A request selects a data bit. A finite list of comparison stages can then reset and recharge the delay. The fixed detector fires at exactly one possible date, and only on acceptance.",sweep("LampStopOctaveTimeoutSource","Source.alarm",54)],
+      ["No request means no firing","The detector stays quiet for every tick when no position requests a read, regardless of the installed data.",sweep("LampStopOctaveTimeoutSource","Source.absent",80)],
+      ["Changing the outcome at a live decision","A one-cell intervention at a comparison changes the value seen by the next computation. The proof follows that change through all remaining stages to the exact final alarm condition.",sweep("LampStopOctaveTimeoutEditAlarm","Source.intervention",81)],
+    ]],
     ["Two independent counts on one pulse train",[
       ["How one row stores two numbers","A 15-tick pattern extends in two directions from a reference row. Each end has a marker. A fixed strip of 2,619 cells updates the two distances together. The same proof works at every instruction number and for any previous counts.",pulse("BobbinRelayRailTwinRun","Twin.machine",54)],
       ["Five instructions on a shared tape","Hold both, add one to either count or subtract one from either positive count. Each end also moves by a known baseline. Subtracting those baselines gives the two register values after every legal step.",pulse("BobbinRelayRailTwinCounters","Twin.totals",37)],
@@ -156,6 +188,9 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Revisiting a live write",[
+      ["One write survives repeated visits","A finite request history lets each finite part of a moving register recur at known intervals. A changed bit persists at these returns. Other matches may occur in between.",sweep("GridRevisitPhaseForkXorReturn","Xor.persistent",106)],
+    ]],
     ["Following a decision through a live gate",[
       ["Both operands survive the branch","The incoming decision and a fresh cell choose four different pulse states. All other cells of the prepared gate agree at the visit. An edit to the fresh input alone changes the result.",pulse("TrackSpoolQuotientFieldForkVisit","Fork.changed",69)],
       ["The next gate reads the last result","Any finite sequence of the 16 binary Boolean functions can follow a prepared eight-phase program. Each gate combines the current result with a new bit and passes on its output.",pulse("TrackSpoolQuotientFieldForkBoard","Fork.values",58)],

@@ -28,15 +28,43 @@ opposite answers. To repeat the operation, an external process still
 reads the display, selects letters and loads a new board. **The missing
 step is to make those transfers happen on one unedited Rule 30 orbit.**
 
-Three new results clarify what can already run without an external
-transfer and where the limits are.
+### What can already run on one board?
+
+* A [weighted timing circuit](research/track/spool/quotient_delay.md)
+  accepts **any cyclic tag program and finite input**. It consumes each
+  initial bit once. The first break in a moving 34-tick rhythm identifies
+  a [single row containing the complete resulting queue](Rule30/TrackSpoolQuotientDelaySnapshot.lean).
+  A reader samples widely separated cells and removes unused slots.
+  Four low bits are available directly. The initial strip can be
+  exponentially long in the number of reserved output bits.
+* A [two-command continuation](Rule30/TrackSpoolQuotientDelayTraceQueue.lean)
+  works when the first two rules each append `1` and the remaining
+  writes begin with `00`. The first two generated heads drive the next
+  choices. Three ticks later the two decisions sit in adjacent cells
+  and the remaining data is still recoverable. The reader still has
+  to join the suffix and selected appendants.
+* The [conditional counter](Rule30/GridRevisitPhaseForkCounterOrbit.lean)
+  carries an arbitrary natural number and its zero flag through any
+  number of installed instructions. The flag selects an operand and
+  the updated count goes on to the next instruction. Each branch can
+  hold or increment. A decrement that also restores the zero flag at
+  one remains open.
+* A [paired register](research/bobbin/relay/TWIN.md) supports independent
+  changes to two counts. Its zero observations occur on a schedule.
+  Using them to choose the next operation while keeping both counts
+  available is a separate problem.
+
+### Other routes to universality
 
 * The [five-rule Bobbin compiler](Rule30/BobbinLogicReturnCallsTag.lean#L78)
   handles **any cyclic-tag program up to a chosen step limit**.
   Each instruction takes twelve source sweeps. The compiler uses the
   input length and limit without reading the input bits. Removing the
   limit requires [renewing the control words](Rule30/BobbinLogicReturnCallsDriver.lean).
-  This is a source-machine result. Its full Rule 30 implementation is open.
+  A [search for a reusable controller](research/bobbin/logic_return/Fold.md)
+  now reduces one proposed construction to a test of a single finite
+  word. Finding a passing word for a universal program and realizing
+  the construction physically are both open.
 * A [Rule 30 counter with a stored bit](research/bobbin/relay/GROWTH.md)
   supports [36 update tables](Rule30/BobbinRelayRailFifteenBranchPickFlipTable.lean).
   One bit controls the next bit and a signed unit change. A separate

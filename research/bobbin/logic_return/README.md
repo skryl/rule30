@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[One-sweep equivalence and a single seed for unframed controllers](Fold.md)
+
 [Searching a single seed for an entire controller table](Seed.md)
 
 [One end controller for an arbitrary stack](Ages.md)

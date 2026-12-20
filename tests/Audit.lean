@@ -136016,3 +136016,56 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Quotient.Delay.Compact.Trace.arbitrary
 #print axioms Rule30.TrackSpool.Quotient.Delay.Compact.Trace.two
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.leading
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.anchored
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.zero
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.endCase
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.required
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.filterSearch
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Infer.solve
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Infer.unique
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Infer.recover
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Infer.copies
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Infer.rotated
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Infer.complete
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Infer.required
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.cycle
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.parts
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Plate.wait
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Plate.quiet
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Plate.send
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Tail.rephase
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Tail.congr
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Tail.wait
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Tail.send
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.checked
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.field
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Field.block
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Field.pins
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.left
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.right
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Fetch.Signal.prepend
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Fetch.Signal.phase
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Cell.pass
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Cell.pass
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.pad_pass
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.At.raw
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Block.control
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Cmd.right
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Block.finish
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.arithmetic
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Block.step
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.start
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.reaches
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.orbit
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.bound
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.grow
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.first
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.loaded
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.arbitrary
+}

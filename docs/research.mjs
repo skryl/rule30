@@ -110,9 +110,9 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"One Rule 30 orbit now displays two complete instructions of the eight-rule counter encoding. A stationary alarm checks the second destination using a separate copy of the input. We still need the cells to feed each updated queue into the next instruction for as long as the program runs. Rule 30 universality remains open.",
+    summary:"One row encodes the entire queue after a complete sweep of any cyclic tag program. In a restricted case two new symbols drive the next two decisions on the same run. A reader still assembles the queue. Repeating this process within Rule 30 and signaling a halt remain open.",
     needs:[
-      ["Feed the output back", "Make the generated letters physically drive the next selection and rewrite on the same orbit."],
+      ["Feed the output back", "Turn the live decisions and surviving suffix into the next full queue, ready for another sweep on the same orbit."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
       ["Keep the receiver quiet between commands", "Extend the proof of silence on one board to startup, every transfer and all nonhalting runs."],
       ["Deliver a halt after any number of steps", "Show that the decisive letter reaches one fixed detector, even when the queue has grown without bound."],
