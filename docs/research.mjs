@@ -110,12 +110,12 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"One fixed eight-rule table simulates every two-counter program. Its Rule 30 implementation still needs an external reader to verify a proposed history. A smaller eight-rule program with payload 0101 has a physical halt alarm on a family of inputs, but its full Weave input language has decidable halting. Five-rule experiments now have a finite controller test. Autonomous universal computation remains open.",
+    summary:"The universal eight-rule program now has a halt signal at one fixed position among the letters selected for each rewrite. A Rule 30 board displays one complete rewrite and gives a stationary alarm. Reading the result and setting up the next board still requires an external process. Rule 30 universality remains open.",
     needs:[
-      ["Carry out the steps in Rule 30", "Make input-dependent cells generate the writes that later commands use. A reader that checks a proposed history can supply the computation itself."],
-      ["Maintain the queue in the cells", "Show that new data can be stored, consumed and replaced indefinitely, without an external list of addresses."],
-      ["Exclude false alarms", "Prove the local event stays absent throughout initialization and between commands on every nonhalting input."],
-      ["Report every halt", "Deliver a signal at some finite time even after arbitrarily many writes. A single guaranteed hit would suffice."],
+      ["Feed the output back", "Make the generated letters physically drive the next selection and rewrite on the same orbit."],
+      ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
+      ["Keep the receiver quiet between commands", "Extend the proof of silence on one board to startup, every transfer and all nonhalting runs."],
+      ["Deliver a halt after any number of steps", "Show that the decisive letter reaches one fixed detector, even when the queue has grown without bound."],
     ],
     groups:[
       ...currentProofs.tags,

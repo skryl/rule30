@@ -11,6 +11,7 @@ physical implementation performs.
 
 | Construction | Universal source | Input and feedback in Rule 30 | Reusable memory | Fixed physical alarm |
 | --- | --- | --- | --- | --- |
+| [One rewrite and its halt signal](../research/track/spool/forecast.md) | The original fixed eight-rule source. | An incoming strip supplies data once. The generated mark controls the detector. | A scheduled display supplies the new word. Another operation requires an external transfer. | Exact on each newly loaded board. The detector watches −6 through 1. |
 | [Eight-rule encoding](../Rule30/TrackPairReadSnapshotOrbit.lean) | Yes, [one fixed compiler](../Rule30/DoubleRelayBobbinTrackFixed.lean) | The initial queue selects a starting time on a common orbit. A padded variant also changes the initial width. | The width tracks elapsed growth. The reader reconstructs the queue operations. | Open for the universal compiler. |
 | [Five-rule delayed choice](../research/bobbin/hinge/README.md) and [generated writes](../research/forward_loom_bobbin/dispatch/README.md) | Open | Input bits occur in the row. In the second family each written bit enters the next gate. | A two-bit source counter in the first family, one live physical bit in the second. The instruction stream is finite. | Yes, on prepared families. The detectors watch `01` and `0011` respectively. |
 | [Direct two-counter transfer](../research/penta_toll_swift/ripple/README.md) | Two counters are universal. The transfer covers selected programs. | The bit at site 5 returns after a NAND operation and affects the next turn. | The longer queue loses its order. One example counts from 0 to 4 before the first mismatch. | A finite transfer has a measured report. A general alarm is open. |
@@ -26,6 +27,31 @@ and rereading data without a preset bound.
 The [research handoff](../research/project/handoff/README.md) records the latest proof checkpoints and open integration tests. The [book comparison](https://rule30.computer/rule30-computer.pdf#page=252)
 summarizes the distinctions. A [Rule 60 control](../research/general/rule60_control/README.md)
 illustrates how much a width-based observer can do even with a linear update rule.
+
+## One bit at each rewrite
+
+[The fixed source](../Rule30/TrackSpoolForecastFixed.lean) can
+signal halting before the last queue drains. The input to each
+controller operation selects a strip of letters at regular intervals.
+After each live operation the first high in this strip identifies
+the next control letter. In particular, position 162,321 is high
+exactly once if the encoded program halts.
+
+A [physical implementation](../research/track/spool/forecast.md)
+uses one packet per selected letter to supply both the rewrite
+display and a fixed eight-cell alarm. Two arrays with identical
+lengths take their zero branch to different labels. Flipping one
+generated cell reverses the entire alarm trace. The [transfer
+theorem](../Rule30/TrackSpoolForecastReload.lean) uses fresh boards
+to execute successive commands. An autonomous construction must
+perform the transfer in the cells and keep the detector silent
+between operations.
+
+A [different encoding](../research/track/spool/herald.md) adds one
+fixed input prefix and uses two highs exactly 18 pops apart, the
+first at phase 2. A [third experiment](../research/track/spool/quad.md)
+observes two dependent selections on one orbit following the first
+substitution. These are different physical preparations.
 
 ## Which eight-rule program?
 

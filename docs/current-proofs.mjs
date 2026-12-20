@@ -10,8 +10,22 @@ const lab=(module,name,line)=>[module,name,experiments,line];
 
 const paired=(file,name,line)=>[file,name,"e4a02ce85d2af4a10af453defe72af7ff790efec",line];
 
+const step=(file,name,line)=>[file,name,"942dedd4c304b9e0f707379dab26818f35526f71",line];
+
 export const currentProofs={
   tags:[
+    ["A halt signal in the next instruction",[
+      ["One position predicts the halt","In the original universal table, each operation selects a strip of letters for rewriting. Letter 162,321, counting from zero, is high exactly once if the encoded program halts. Its index stays fixed as the tape grows. Its physical location depends on the installation.",step("TrackSpoolForecastFixed","Forecast.universal",54)],
+      ["One physical board for one operation","Each selected letter enters once. From the resulting Rule 30 orbit we can read the entire rewritten tape at scheduled points. A fixed eight-cell detector pulses every 17 ticks if the outgoing instruction carries the halt letter.",step("TrackSpoolForecastReload","Forecast.current",33)],
+      ["Equal width, opposite alarms","Two check arrays both take the zero branch on counter Y. Label 61 sends control to stop label 173. Label 1 sends it to 35. The first board pulses and the second stays silent forever, despite identical width and timing.",step("TrackSpoolForecastCompare","Cases.separation",49)],
+      ["Where the external work remains","Read the generated cells, remove vacant slots, select the next letters using the new length and load a fresh board. With this external procedure exactly one board rings on a halting program. We still need the cells to make that transfer themselves.",step("TrackSpoolForecastReload","Forecast.physical",54)],
+      ["Two positive reads in a second encoding","Prefix one fixed word to the input. Two 1s at queue pops i and i + 18 with i modulo 8 equal to 2 now detect a halt. The clock counts successful pops. The gap in Rule 30 ticks can vary.",step("TrackSpoolHeraldTwo","Fixed.two_reads",75)],
+      ["Before the last seven billion bits drain","On every halting input to the prefixed encoding, a 19-bit window appears at phase 2 with at least 7,516,192,778 bits left in the source queue. Its three highs are at offsets 0, 11 and 18.",step("TrackSpoolHeraldEarly","Fixed.early_window",87)],
+    ]],
+    ["How far one orbit goes with the universal table",[
+      ["Two turns after substitution","Let h count the factors of two in the unencoded word length. A separate preparation shows the whole tape and phase through pass 2h + 9, with two selections across rewritten letters. The observer still follows a schedule.",step("TrackSpoolQuadFixed","Quad.Universal.finite",31)],
+      ["Does a generated mark move the cursor?","At either of two successive turns, clearing one eligible high in a diagnostic copy reverses the new phase. The unchanged computation needs no edits.",step("TrackSpoolQuadCutRun","Cut.intervention",165)],
+    ]],
     ["What the eight-rule experiments can compute",[
       ["A limit on the 0101 program","For every Weave word starting at phase 0 or 4, a terminating algorithm decides exhaustion. This also works for any number of repeated 01 pairs in the payload. It rules out compiling arbitrary halting problems to these starts.",paired("TrackSpoolDecideCorrect","Settle.correct",86)],
       ["Exactly how infinite runs grow","With d copies of 01 in the payload, every surviving run eventually reaches phase 4 with n pairs. After k more turns the tape contains n × dᵏ pairs. Each turn covers two complete passes.",paired("TrackSpoolDecideCorrect","Settle.future",66)],
@@ -19,6 +33,7 @@ export const currentProofs={
       ["Does the displayed phase affect the detector?","The fourth pass uses the bit at site 117. As a diagnostic, flipping only that bit on the display row changes silence to repeated pulses or repeated pulses to silence. The original run needs no edits.",paired("LampStopSailDriver","Sail.fourthCursor",72)],
     ]],
     ["Can the five-rule machine simulate two counters?",[
+      ["A control tree with zero tests","Seven source instructions can implement finite trees of counter operations. A failed guard can loop indefinitely. The next goal is a loop that keeps modifying data and branches back to the program.",step("BobbinLogicReturnReusableResult","Reusable.valid",11)],
       ["A finite check for two unbounded registers","For the proposed repeated-word format, an exact transition taking 50 sweeps needs just 36 × 36 counter pairs checked. This tests the entire output tape and phase. Individual test tapes can be enormous.",paired("BobbinLogicReturnSampleGrid","Sample.checked",54)],
       ["What a successful controller would prove","If a proposed controller passes all the branch checks, exhaustion is equivalent to the counter program halting. Finding a controller for a universal program and realizing its operations in Rule 30 remain open.",paired("BobbinLogicReturnSampleResult","Sample.cm2",60)],
     ]],
@@ -63,6 +78,12 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Control that persists across operations",[
+      ["Every update of two bits","A pulse carries one bit in its phase and one in its arrival time. Each of the 256 functions of this register takes 21,176 ticks and moves 7,480 sites west. A fixed detector can test the final state.",step("GridRevisitPhaseWheelProgram","Wheel.all_maps",104)],
+      ["An indefinitely repeating two-bit program","An ultimately periodic instruction stream can run forever on periodic exteriors shared by the four input states. The exterior can depend on the program. The writable register still holds two bits.",step("GridRevisitPhaseWheelPeriod","Repeats.encoded",93)],
+      ["One changed bit affects all future results","An alternating one-bit program on fixed periodic exteriors runs indefinitely. Changing a single generated cell at tick four reverses every subsequent result in a diagnostic run. Output sites move.",step("BobbinRelayRecControl","Rec.sustained",59)],
+      ["A zero test on an unbounded delay","An arrival delayed by any positive multiple of 34 ticks is distinguished from an immediate arrival at one fixed observation time. The test consumes the count.",step("HiddenFollowDeadlineRun","Deadline.zero",107)],
+    ]],
     ["Using a write to control the next one",[
       ["A regenerated bit chooses whether the queue empties","After a chosen number of counter rounds, a late bit selects exhaustion or a surviving continuation. These five-rule inputs use a matched guard for the physical signal at sites 0 and 1.",lab("BobbinHingeResult","Hinge.machine",41),feedback],
       ["The next capture can schedule itself","After the initial survey and first capture, a fixed controller uses two auxiliary lines of unbounded length to process a pair of raw bits each tick. This is a separate receiver.",lab("TrackLyricWestProbeTapsPipeCM","Pipe.fixed",73)],

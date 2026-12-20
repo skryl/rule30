@@ -1,5 +1,9 @@
 # Mixed inputs with a stationary exhaustion signal
 
+For larger Track programs, [Plate](PLATE.md) displays substitution plus
+the next thinning. [The mask detector](MASK.md) connects a raw lead
+cell to the stationary train with one command per input value.
+
 See [the moving cursor](SWITCH.md) for the generated register at each
 letter and a one-cell change that gives the complete epoch-three
 display and alarm of an altered source.

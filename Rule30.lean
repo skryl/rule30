@@ -4119,3 +4119,23 @@ import Rule30.TrackSpoolForecastCases
 
 import Rule30.TrackSpoolForecastCompare
 import Rule30.TrackSpoolForecastReload
+
+import Rule30.LampStopMaskGate
+import Rule30.LampStopMaskPulse
+import Rule30.GridRevisitPhaseWheelHold
+import Rule30.GridRevisitPhaseWheelSync
+import Rule30.GridRevisitPhaseWheelFixed
+
+import Rule30.BobbinLogicReturnTransfer
+import Rule30.BobbinLogicReturnTransferStep
+import Rule30.BobbinLogicReturnTransferExit
+import Rule30.BobbinLogicReturnTransferRun
+import Rule30.TrackSpoolDuo
+import Rule30.TrackSpoolDuoTrace
+import Rule30.TrackSpoolDuoAction
+import Rule30.TrackSpoolDuoWire
+import Rule30.TrackSpoolDuoPanel
+import Rule30.TrackSpoolDuoScreen
+import Rule30.TrackSpoolDuoBounds
+
+import Rule30.TrackSpoolForecastSwitch

@@ -15,16 +15,22 @@ output bit per instruction and groups the bits into seven characters.
 
 ## Is Rule 30 universal?
 
-**The question remains open.** A fixed eight-rule cyclic tag system can
-simulate any two-counter program. In one encoding, the input selects a
-starting point on a common Rule 30 orbit. In a variant, an extra cell sets
-the initial width. An external reader uses the width to propose and verify
-a queue history. The cells test whether that history matches the input.
+**The question remains open.** A fixed eight-rule cyclic tag program
+can simulate any two-counter program. We now know [one bit that signals
+its halt](research/track/spool/forecast.md). At each rewrite, count the
+selected letters from zero. Position 162,321 is high exactly once on
+a halting run and never on a nonhalting run.
 
-The [formal result](Rule30/TrackPairReadSnapshotTheorem.lean#L69) establishes
-a halting equivalence for the combined procedure. It leaves open how the
-cells themselves could update an unbounded queue and trigger a fixed
-alarm. A [control using Rule 60](research/general/rule60_control/README.md)
+A [Rule 30 board](Rule30/TrackSpoolForecastReload.lean) uses that bit to
+drive a stationary eight-cell alarm and displays the complete rewrite.
+[Equal-length inputs](Rule30/TrackSpoolForecastSwitch.lean) can give
+opposite answers. To repeat the operation, an external process still
+reads the display, selects letters and loads a new board. **The missing
+step is to make those transfers happen on one unedited Rule 30 orbit.**
+
+A [separate reader](Rule30/TrackPairReadSnapshotTheorem.lean#L69)
+checks a proposed history using the width of one row. A
+[control using Rule 60](research/general/rule60_control/README.md)
 shows why the reader’s work matters.
 
 A smaller eight-rule program with payload `0101` has a
@@ -35,7 +41,7 @@ halting reduction to these starts. The [current research checkpoint](research/pr
 tracks the larger payload, five-rule controller tests and work on
 reusable memory.
 
-[Compare four experiments](guide/universality.md#where-does-the-computation-happen) ·
+[Compare the constructions](guide/universality.md#where-does-the-computation-happen) ·
 [Examine the reader](https://rule30.computer/#simulator?computer=eight&study=current-row) ·
 [Check the limits on short signals](research/track/snapshot_cook/README.md)
 

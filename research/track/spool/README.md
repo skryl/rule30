@@ -1,10 +1,18 @@
 # Growing eight-rule tapes on Rule 30
 
-[The actual universal payload](switch.md) now admits a finite physical
-observation. For a nonempty word of length 2^h times an odd number, one
-Rule 30 run displays complete configurations through pass 2h + 7. This
-includes [a complete controller operation](../../../Rule30/TrackSpoolSwitchCommand.lean).
-Further reuse on the same run and a universal physical alarm remain open.
+**[One selected letter predicts the halt](forecast.md)** in the
+original universal eight-rule table. On a prepared Rule 30 board,
+one stream of packets supplies the rewrite display and the stationary
+alarm. A second formulation uses [two positive pops](herald.md) in a
+prefixed encoding. The external transfer from a display into a new
+installation remains the crucial gap.
+
+The [four-state scan](quad.md) extends [Switch](switch.md) by a
+second turn after substitution. For a nonempty input whose length
+has h factors of two, one Rule 30 orbit displays full configurations
+through pass 2h + 9. The schedule covers one complete controller
+operation and two further turns. Two selected generated marks can
+independently change the following phase in diagnostic copies.
 
 **[Halting is decidable](settle.md) for all Weave inputs to the
 repeated-pair payloads**, including `01` and `0101`. The

@@ -1,10 +1,12 @@
 # Rule 30 universality research handoff
 
-**[20 December update](december20.md)** · Research has resumed.
-Every Weave input to the eight-rule `0101` program now has a
-[verified halting test](../../track/spool/settle.md). Its alarm
-hardware remains useful. The larger universal payload still needs
-physical feedback. The notes below preserve the earlier checkpoint.
+**[20 December update](december20.md)** · The
+[universal source](../../track/spool/forecast.md) has a one-bit
+stop signal and a stationary alarm for each separately installed
+rewrite. Removing the external transfer is the priority. Every Weave
+input to the smaller `0101` table now has a [verified halting
+test](../../track/spool/settle.md). The notes below preserve the earlier
+checkpoint.
 
 **17 December 2026 · [Research checkpoint f303b50e](https://github.com/skryl/rule30/commit/f303b50edf655948f4a14bcd88102650eca85547) · Archived snapshot**
 
