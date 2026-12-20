@@ -102,3 +102,84 @@ common output time and site. An initially supplied program still limits the
 number of commands, and state 2 can occur before the final read. This
 construction by itself supplies neither an all-time halting alarm nor
 unbounded working memory.
+
+## A two-site instruction generating the full symmetric group
+
+The [switch](../../../Rule30/BobbinLogicTailPrimeSwitchProgram.lean)
+changes the state by one of two permutations. Both settings take 9,432
+ticks and occupy 13,472 raw cells. The two permutations generate all
+120 rearrangements of the five states. The theorem `Switch.symmetric`
+constructs a command string for any permutation.
+
+| Entering state | Input 0 | Input 1 |
+|---|---:|---:|
+| 0 | 2 | 2 |
+| 1 | 1 | 0 |
+| 2 | 3 | 3 |
+| 3 | 4 | 1 |
+| 4 | 0 | 4 |
+
+For a low-level switch, substitute either field 2 or fields 0,1 in a
+34-ray gap between the same [prefix and suffix](../../../Rule30/BobbinLogicTailPrimeSwitch.lean).
+At phase two these alternatives differ in just one physical cell. Their
+delays differ. An [eleven-part instruction](../../../Rule30/BobbinLogicTailPrimeSwitchProgram.lean)
+balances them using two switches, one with each polarity. All other
+parts are constants.
+
+The [two-site placement theorem](../../../Rule30/BobbinLogicTailPrimeSwitchBoard.lean)
+holds on a blank exterior. Number the commands from j=0. The raw bit at
+site −4837−13472j equals input j, and site −12237−13472j carries its
+complement. Every other cell stays fixed when that input changes.
+After n commands, one cell at tick 12+9432n and site −23−4040n is high
+exactly when the current state equals 2.
+
+The following run starts in state 2 and visits 3, 1, 1, 0 and 2.
+The raw answer at site −20223 is high at tick 47172. The marker trace
+is a diagnostic check on the same orbit.
+
+~~~sh
+make orbit_fast
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_switch 01010
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_switch.py
+lake build Rule30.BobbinLogicTailPrimeSwitchBoard
+~~~
+
+## One unsigned cell per instruction
+
+The [single-cell version](../../../Rule30/BobbinLogicTailPrimeFingerBoard.lean)
+uses a different pair of permutations of the same register. Every instruction
+takes 6,780 ticks and uses 9,586 cells, including just one variable cell.
+Input j is copied directly to site −6591−9586j. The other 9,585 cells
+of that instruction have the same fixed pattern for both inputs.
+The proof of `Finger.only_port` covers the whole infinite row.
+
+| Entering state | Input 0 | Input 1 |
+|---|---:|---:|
+| 0 | 1 | 1 |
+| 1 | 2 | 2 |
+| 2 | 4 | 4 |
+| 3 | 0 | 3 |
+| 4 | 3 | 0 |
+
+The two alternatives exchange exactly two destinations. The
+[program proof](../../../Rule30/BobbinLogicTailPrimeFingerProgram.lean)
+shows how to generate any of the 120 permutations. The word `00100`
+swaps 1 and 2 and `11010` swaps 0 and 1 while cycling 2 → 4 → 3 → 2.
+The input-dependent part uses fields 0,1 for input 0 and field 2 for
+input 1. After a fixed two-tick shift the two possibilities differ only
+at local offset 7. The [alignment theorem](../../../Rule30/BobbinLogicTailPrimeFingerPhase.lean)
+places this offset 6,555 cells into the instruction. The surrounding
+eight fixed operations balance all state-dependent delays at 565 pulses.
+
+Starting in state 2, after n instructions the raw cell at tick 12+6780n
+and site −23−2806n is high exactly when the register is again 2.
+The word `00000` visits states 2, 4, 3, 0, 1 and 2 in order. Its output
+is high at site −14053 at tick 33912. Reading all intermediate
+markers is optional. They give an independent test of the register
+trajectory.
+
+~~~sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_finger 00000
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_finger.py
+lake build Rule30.BobbinLogicTailPrimeFingerBoard
+~~~
