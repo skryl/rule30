@@ -50,8 +50,27 @@ const meetProof=(file,name,line)=>[file,name,"5cd98786c5c6c9df96089b0abe478dda99
 
 const orderProof=(file,name,line)=>[file,name,"1ed086de9625f0d308df468d10f1d426d5f1942b",line];
 
+const visitProof=(file,name,line)=>[file,name,"b7d97d8f7cea7f98db682be32ed272dce911e935",line];
+
+const reuseProof=(file,name,line)=>[file,name,"f54956ce66a6145c8597e2a285ed30d56d532476",line];
+
 export const currentProofs={
   tags:[
+    ["Eight phases · zero tests and a returning register",[
+      ["Count signed Boolean results","Every record has a truth table and a sign. Each block whose final count is nonnegative can pass a bit to the next block on the same orbit.",visitProof("TrackSpoolSpindleAxleDialMeterZeroSerial","serial",74)],
+      ["Zero differs from a late pulse","At the scheduled check only a zero count with a high payload produces a high bit. Every positive delay produces the low controller.",visitProof("TrackSpoolSpindleAxleDialMeterZeroRun","signal",65)],
+      ["Use the final delay repeatedly","The result of a list of zero tests drives a new counter. One moving register reads its remaining delay in 192-tick stages.",visitProof("TrackSpoolSpindleAxleDialMeterCycleSerial","serial",59)],
+      ["Two different counting modes","In one mode the waiting register complements its two bits. In the other it increments modulo four.",visitProof("TrackSpoolSpindleAxleDialMeterCycle","logic",49)],
+      ["Change just one computed pin","In a diagnostic run a single edit switches all remaining visits to the other mode. The countdown continues to the same deadline.",visitProof("TrackSpoolSpindleAxleDialMeterCycleSwitch","Visit.future",47)],
+      ["Start with a generated source bit","A selected letter of the first eight-rule command launches this controller. Processing the next growing queue is still open.",visitProof("TrackSpoolSpindleAxleDialMeterCycleFixed","active",35)],
+    ]],
+    ["Five phases · two choices on a live word",[
+      ["Keep a count for a second decision","In the abstract five-rule machine, testing one stored count can leave the other count available for further instructions.",visitProof("BobbinLogicTailResonanceChoice","readOther",86)],
+      ["Choose one of four programs","The first branch selects an offset for the second test. Each test distinguishes two residues modulo five. Exhaustion agrees with the selected program.",visitProof("BobbinLogicTailResonanceTable","halt",77)],
+      ["Rewrite the whole register","Changing one slot of the five-rule input chooses both a continuation and a rewrite of an independent binary word.",visitProof("BobbinLogicReturnSubstRampData","readout",85)],
+      ["Distinct inputs stay distinct","For either selected rewrite the complete data word can be recovered from its image.",visitProof("BobbinLogicReturnSubstRampCode","injective",38)],
+      ["Both branches finish at the same phase","In 52 sweeps a second construction replaces each zero by 001 or 01 and each one by 0. The result uses the input alphabet again.",visitProof("BobbinLogicReturnSubstRampStep","run",111)],
+    ]],
     ["An eight-phase write that drives later instructions",[
       ["Reuse the operand location","An incoming control bit changes the stored operand. After 173 ticks the updated site contains the operand XOR a test on the incoming state.",orderProof("TrackSpoolSpindleAxleDialGate","Seat.write",108)],
       ["A physical control for every truth table","A record computes a Boolean function of its register and operand. When the operand matters, the written cell itself holds the new result.",orderProof("TrackSpoolSpindleAxleDialRun","State.write",97)],
@@ -345,6 +364,30 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["The next operation reads the previous carry",[
+      ["Start with a fixed periodic background","A finite western field and a repeating 20-cell eastern word advance the count once every twelve ticks. One initial row supports all visits.",reuseProof("GridRevisitVisitDispatchStock","count",84)],
+      ["Return to the same register indefinitely","Every 8,192 visits the circuit repeats a pair of operations on the next quotient. Their order is scheduled by the clock.",reuseProof("GridRevisitVisitDispatchCycle","forever",85)],
+      ["Use a computed output twice","The high bit after the increment is the exact high input read at the following two operations on the same moving ray.",reuseProof("GridRevisitVisitDispatchReuse","reused",55)],
+      ["Check that the stored value matters","In a separate run, set only the written bit to either value. Both later reads and the next increment use it. The control and lower input remain unchanged.",reuseProof("GridRevisitVisitDispatchReuse","write",69)],
+    ]],
+    ["From arithmetic to a physical alarm",[
+      ["Test the parity of successive suffixes","A moving bit accumulates parity. Enabled tests can add pulses to a delay. With a minimum launch index, a stationary eight-tick word identifies an exact launch with no excess pulse.",visitProof("LampStopMeterLiveAll","detect",78)],
+      ["A single contact can start the alarm","Remove the only pulse-producing contact in a diagnostic run. The same receiver now rings at site zero.",visitProof("LampStopMeterLiveCausal","remove",63)],
+      ["A single contact can silence the alarm","Changing a generated low to high can suppress the entire future alarm. This receiver has a supplied threshold.",visitProof("LampStopMeterLiveCausal","add",70)],
+      ["Change one initial input bit","Two arithmetic boards differ only at site −9. The arithmetic produces the deciding contact at tick 1677.",visitProof("BobbinRelayRailTwentyThreeParallelFieldWakeBit","one",35)],
+      ["Indefinitely many later results","The contact chooses a register that grows by one every epoch or stays at zero. One moving site per epoch displays the branch.",visitProof("BobbinRelayRailTwentyThreeParallelFieldWakeBit","pulse",55)],
+      ["The decision controls every future report","A diagnostic flip at the computed contact exchanges the two outcomes for all later epochs.",visitProof("BobbinRelayRailTwentyThreeParallelFieldWakeBit","invert",65)],
+    ]],
+    ["A physical register with a four-bit instruction",[
+      ["Two unbounded inputs and sixteen gates","Choose any Boolean function of the lowest two bits of a sum. Its result toggles the third bit. A 252-site instruction implements each choice.",visitProof("GridRevisitVisitCommandBoard","execute",73)],
+      ["Find the answer without knowing the counts","Watch x = t for the first three consecutive zeros. Read x = t − 6 exactly 32 ticks after the third zero.",visitProof("GridRevisitVisitCommandSignal","exactRead",80)],
+      ["A saved zero test changes a later digit","A different board stores the zero event in a latch. Changing just that latch reverses the third digit.",visitProof("GridRevisitVisitLogicPhysical","editLatch",71)],
+      ["Restore all five address cells","A 428-site instruction flips one target according to the selected truth table. After 324 ticks the five cells encoding its address are back in their original state.",visitProof("GridRevisitVisitWriteBoard","execute",75)],
+      ["Choose either initial target","Change only site −6 before running the instruction. The same truth table acts on the opposite target value.",visitProof("GridRevisitVisitWritePersistent","alternate",48)],
+      ["Recover the full input sum","An external decoder can still recover the sum plus a known offset to any finite precision. The register update itself is visible directly.",visitProof("GridRevisitVisitWriteBoard","full",84)],
+      ["Make a higher digit control a carry","On two families of inputs the register generates its own selector. Two higher bits then hold the original quotient or its increment modulo four.",visitProof("GridRevisitVisitDispatchPhysical","physical",25)],
+      ["Test the carry at its source","Changing the generated selector alone changes the two-bit result on the incrementing family.",visitProof("GridRevisitVisitDispatchPhysical","changed",67)],
+    ]],
     ["One stationary receiver for unbounded input streams",[
       ["A split record for two operands","Each 76-cell comparison slot consists of independently writable fields. The first operand occupies 31 sites and the second occupies 45.",orderProof("LampStopMeterCompareBoard","independent",38)],
       ["The first unequal pair wins","Either unequal pair starts a fresh report regardless of the more distant data. Matching pairs relay it unchanged and add 120 ticks each.",orderProof("LampStopMeterCompareAlarm","report",45)],

@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"The first eight-rule command can start an endless one-bit oscillator. Successive queue commands still require a reader. The five-rule program simulates cyclic tags for any supplied finite budget, with autonomous renewal open.",
+    summary:"One eight-rule command can launch serial zero tests and a returning two-bit register. The next unbounded queue still needs a reader. The five-rule machine now rewrites an entire word under either of two programs. Reusing that control indefinitely remains open.",
     needs:[
       ["Feed the output back", "Route the expanded letters in order and repeat the cycle without an external reader or a preset stopping point."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
@@ -200,7 +200,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"One stationary site compares two streams or detects a shared one. A moving countdown distinguishes zero, one and larger values. Connecting these operations to a growing queue without outside help remains open.",
+    summary:"On one orbit, successive increments reuse a written bit forever. Their order follows a fixed schedule. A separate stationary alarm reports a parity test. Making the updated data choose the next operation remains open.",
     needs:[
       ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],

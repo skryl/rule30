@@ -53,7 +53,30 @@ grows a list of addresses, but each pass needs the right incoming
 phase. This is an abstract queue result. Autonomous renewal and a
 general physical halt signal remain open.
 
+Two further experiments test how a result can control later work.
+On the [eight-rule board](research/track/spool/spindle_axle_dial_meter_cycle.md),
+zero tests feed one another and a two-bit register returns every 192
+ticks while a pulse is pending. On the [abstract five-rule machine](research/bobbin/logic_return/Resonance.md),
+two stored counts can select one of four programs, using two residues
+modulo five per test. A [52-sweep rewrite](Rule30/BobbinLogicReturnSubstRampStep.lean)
+also selects between two transformations of an arbitrary binary word.
+
 ### What can already run on one board?
+
+* **Write and reread forever.** A [moving register](research/general/grid_revisit/VISIT_CYCLE.md)
+  on a fixed 20-cell eastern background repeats a carry operation.
+  [The next two reads](Rule30/GridRevisitVisitDispatchReuse.lean) use
+  its written high bit. Changing that one result changes the next
+  increment. The sequence of operations is still fixed.
+* [Choose any of 16 gates](research/general/grid_revisit/VISIT_COMMAND.md)
+  on the low two bits of a sum. A [second layout](research/general/grid_revisit/VISIT_WRITE.md)
+  toggles a freely chosen target and restores all five address cells.
+  A [separate counter](research/bobbin/relay/TWENTY_THREE_WAKE.md) uses
+  a computed contact to choose indefinite growth or zero.
+* [Test running parity](research/general/lamp_stop/METER_LIVE.md).
+  A site-zero alarm reports a condition on a supplied sequence of
+  tests. An extra pulse from a single generated bit can silence it
+  forever.
 
 * [Compare two unsigned inputs](research/general/lamp_stop/METER_COMPARE.md)
   of any equal width. At site 0, the first of two eight-tick words
