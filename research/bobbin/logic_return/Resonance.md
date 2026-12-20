@@ -415,3 +415,37 @@ control for an unbounded sequence of operations remains open.
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_seed 111111
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_resonance_seed.py
 ```
+
+## Three cursor updates from one repeated word
+
+[Spindle](../../../Rule30/BobbinLogicTailSpindle.lean) takes a different
+approach. The source has one repeated unit, ending partway into the next
+copy. There is no separate program. Each digit here names the position
+of the only high bit in a five-bit slot. The initial cursor is 2.
+
+| Factor k | Repeated unit | Final partial copy | First register after | Next register after |
+|---:|---|---|---:|---:|
+| 2 | 0031140001 | 0031 | 8 sweeps | 9 sweeps |
+| 3 | 000100311133333313333 | 00010031113333 | 7 sweeps | 8 sweeps |
+
+With N complete units the first cursor after a sweep is N−k modulo
+five. Consider the branch N = 5m+k. The first register has m complete
+units. Write m = 5j+a with a a base-five digit. The next register
+contains k·j copies of a new word, followed by part of the same
+repetition. Its cursor is 3a+k−3 modulo five. The very next sweep reads
+j modulo five. All 25 ordered pairs of these last two cursor values
+occur. No intervention chooses the later input or the phases.
+
+Using the short repeating word as the new unit, the three
+count-dependent sweeps have masses 10, 4, 10 on the first
+route and 10, 3, 5 on the second. Mass counts the highs emitted by a
+single complete unit at that step. Lean groups the last units in
+batches of k for the cursor calculation. Both routes start above the mass
+limit in the [two-event bound](Cut.md). These are finite trajectories.
+The later units have no demonstrated route back to the first one.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_spindle 2 67
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_spindle 3 68
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_spindle.py
+```
