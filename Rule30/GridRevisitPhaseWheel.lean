@@ -15,7 +15,7 @@ inductive Lane
   deriving DecidableEq
 
 inductive Part
-  | first | second | third | probe
+  | first | second | third | probe | carry | merge
   deriving DecidableEq
 
 def Lane.phase : Lane → Nat
@@ -42,17 +42,17 @@ def Lane.offset : Lane → Fin 4 → Nat
 
 def Part.src : Part → Lane
   | .first | .probe => .a
-  | .second => .b
+  | .second | .carry | .merge => .b
   | .third => .c
 
 def Part.dst : Part → Lane
   | .first | .probe => .b
-  | .second => .c
+  | .second | .carry | .merge => .c
   | .third => .a
 
 def Part.cost : Part → Nat
   | .first | .probe => 879
-  | .second => 885
+  | .second | .carry | .merge => 885
   | .third => 883
 
 def Part.send : Part → Fin 4 → Fin 4
@@ -64,6 +64,9 @@ def Part.send : Part → Fin 4 → Fin 4
   | .second, 1 => 0
   | .second, i => i
   | .third, i => i
+  | .carry, i => i
+  | .merge, 3 => 2
+  | .merge, i => i
   | .probe, 1 => 0
   | .probe, _ => 2
 

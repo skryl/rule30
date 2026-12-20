@@ -4064,3 +4064,28 @@ import Rule30.TrackSpoolQuadHistoryRun
 import Rule30.BobbinRelayShadowPort
 import Rule30.BobbinRelayShadowInstall
 import Rule30.BobbinRelayShadowTransport
+
+import Rule30.HiddenFollowDeadline
+import Rule30.HiddenFollowDeadlineCheck
+import Rule30.HiddenFollowDeadlineRun
+import Rule30.LampStopPlatePilotEntry
+import Rule30.LampStopPlatePilotStatus
+
+import Rule30.TrackSpoolForecast
+import Rule30.BobbinRelayRecCode
+import Rule30.BobbinRelayRecJoint
+import Rule30.BobbinRelayRecStock
+import Rule30.BobbinRelayRecPeriodic
+import Rule30.BobbinLogicReturnReusableCut
+import Rule30.GridRevisitPhaseWheelCompiler
+import Rule30.GridRevisitPhaseWheelInput
+
+import Rule30.GridRevisitPhaseWheelProgram
+import Rule30.TrackSpoolForecastMask
+import Rule30.TrackSpoolQuadCut
+import Rule30.TrackSpoolQuadCutGate
+import Rule30.TrackSpoolQuadCutLine
+import Rule30.TrackSpoolQuadCutOrbit
+import Rule30.TrackSpoolQuadCutRun
+import Rule30.BobbinRelayRecRun
+import Rule30.BobbinRelayRecTime
