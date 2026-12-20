@@ -14,9 +14,10 @@ All scheduled samples stay low for every execution with legal debits.
 
 The alarm moves and is sampled once per instruction. The construction
 does not prove silence between samples at a stationary detector.
-The count feeds a physical test. There is no demonstrated branch
-from that result to the next instruction on an unbounded tape.
-This is still short of a universal machine.
+A [mixed program](TWENTY_THREE_PROGRAM.md) now feeds zero or
+positive decisions back into later arithmetic. Those comparisons
+clear the count. Preserving unbounded memory across the decisions
+remains open.
 
 ## Replay
 

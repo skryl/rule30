@@ -482,3 +482,49 @@ the 551,951,770-bit source and applies the five binary appendants.
 The mask test consumes the commands and combines the selected registers.
 Obtaining fresh instructions indefinitely from a finite seed and realizing
 the computation with an intrinsic alarm on one Rule 30 orbit remain open.
+
+## Keeping and launching an arbitrary binary word
+
+A [five-sweep decoder](../../../Rule30/BobbinLogicTailMirrorCarryRibbon.lean)
+after the same five-sweep read handles an entire binary word in one gap.
+Represent its two letters by the high positions 0 and 2. The histories
+`0000001040` and `0000100040` return **both letters** individually, so
+the raw word survives the call unchanged. There are no separators
+between its bits. One other [phase pair](../../../Rule30/BobbinLogicTailMirrorCarryRibbonData.lean)
+retains the word when the selector is clear and rewrites every 0 as
+`02` and every 2 as `0` when set. This is one Fibonacci substitution.
+The [ten-sweep theorem](../../../Rule30/BobbinLogicTailMirrorCarryRibbonRun.lean)
+handles any finite mixture of literal words, substitution targets and
+two-way commands.
+
+[Boot](../../../Rule30/BobbinLogicTailMirrorCarryRibbonBoot.lean) puts
+one arbitrary source state between two fixed control words. Encode each
+high position d as k copies of digit two, a zero and 5−k more twos,
+where k is d−3 modulo five. Append 5 to 9 twos to select the next write
+cursor. The program occupies 6 digits per high plus that short trailer.
+The control words stay fixed across all stored programs.
+
+| Sweep | Clear selector | Set selector |
+|---|---|---|
+| 10 | Cursor zero, original code | Cursor two, original code |
+| 11 | Digit two becomes one | Digit zero becomes two and two becomes three |
+| 12 | Cursor zero, original code | Requested source state |
+| Later | Same code every two sweeps | Continues executing that source state |
+
+Both branches run the same five binary appendants. On the active branch
+each three shifts the write cursor by one, and the surviving two in
+each packet writes exactly d. The trailer sets the requested final
+cursor. For any binary input w the equipped source exhausts exactly
+when the selector is set and the original run on w exhausts. The
+loader restores the state of high positions and write cursor, so two
+equivalent binary inputs can have different amounts of low padding.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_ribbon 0 10101101
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_ribbon 1 10101101
+```
+
+This example uses 27,325 input bits. The set path recovers write cursor
+3 and high positions `0 2 4 0 2` after 136,862 binary commands. The
+idle loop stores the data indefinitely. The active path spends the
+loader, so this result leaves repeated autonomous dispatch open.
