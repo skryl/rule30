@@ -79,6 +79,15 @@ The module prefix is `Rule30.TrackSpoolSpindleAxleDialMeterFoldBeat`.
   construction retains every already verified source projection.
   `Fixed.snapshot` and `Fixed.zero` use separate initial rows for
   externally selected later source snapshots.
+- `GuardShift`, `GuardResume`, `GuardSource`, `GuardTrial`, `GuardImpact`
+  and `GuardSignal` prove the earlier causal intervention. Changing
+  one raw generated next-letter bit on the live row supplies the
+  corresponding alternative signed count and initializes the same
+  stationary program. Its detector is silent through the remaining
+  startup interval on both branches. For c0+, 00. and one R command,
+  `Impact.detection` gives a single report at D + 337 for a zero input
+  and eternal silence for a one input, with the same result at the
+  same absolute date after overwriting the generated input cell.
 - `Rule30.LampStopBorrowToggleContactRun` gives the stationary controller
   results. `ContactPeriod` includes a repeating read instruction and
   `ContactArithmetic` uses the bit as a carry or borrow in an
