@@ -6,9 +6,10 @@ counter by −1, 0 or +1. The replacement bit can affect **every later
 instruction**. A decrement requires a positive counter.
 
 There are six choices for each old bit and 36 instructions in all.
-The program decides which instruction comes next by position. This
-machine has no branch on the counter, second counter or intrinsic halt
-alarm. Turing universality remains open.
+The program decides which instruction comes next by position. A
+[separate reset instruction](RESET.md) can branch on the count by
+clearing it. Preserving that count, adding a second counter and
+connecting an intrinsic halt alarm remain open.
 
 ## Run the example
 

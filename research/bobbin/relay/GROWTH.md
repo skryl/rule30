@@ -102,9 +102,10 @@ each value of the bit choose the next bit and one of three count
 changes. The two independent choices give 6 × 6 = 36 possible
 tables. Every command adds 30, 31 or 32 pulses, then spends 31.
 The result is decrement, hold or increment. A decrement at zero is
-outside the theorem. A separate 104-cell operation can write the
+outside the theorem. A [104-cell reset](RESET.md) can write the
 result of a zero test into the next bit and clear the count.
 
+[Run the 36 tables](FIFTEEN_MACHINE.md) ·
 [Compiler](../../../Rule30/BobbinRelayRailFifteenBranchPickFlipCompile.lean) ·
 [Command](../../../Rule30/BobbinRelayRailFifteenBranchPickFlipTable.lean) ·
 [Program](../../../Rule30/BobbinRelayRailFifteenBranchPickFlipTape.lean) ·

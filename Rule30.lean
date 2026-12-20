@@ -4785,3 +4785,11 @@ import Rule30.BobbinRelayRailFifteenBranchPickFlipResetRead
 
 import Rule30.TrackSpoolQuotientFieldChain
 import Rule30.TrackSpoolQuotientFieldChainUse
+
+import Rule30.BobbinRelayRailFifteenBranchPickFlipResetLoop
+import Rule30.TrackSpoolQuotientFieldChainPeriod
+
+import Rule30.BobbinLogicReturnCallsAges
+import Rule30.BobbinLogicTailPush
+import Rule30.BobbinLogicTailPair
+import Rule30.BobbinLogicTailCode

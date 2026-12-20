@@ -15,6 +15,10 @@ one exactly when X starts at zero or one. This version sends the
 decision into the field **in place of the stationary detector**.
 Following the rays and their clocks is an external observation.
 
+A [second schedule](quotient_chain.md) on this same board gives an
+infinite chain of conditional gates. Each result becomes the following
+low operand. Its observed data repeat after 2,388 gates.
+
 ## What changes in one run
 
 For a fixed address in the sequence, each visit gives these physical

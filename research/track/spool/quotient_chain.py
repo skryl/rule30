@@ -10,7 +10,7 @@ from functools import cache
 import numpy as np
 
 from research import REPO_ROOT
-from research.track.spool.quotient_field import LAST, WIDTH, flight
+from research.track.spool.quotient_field import LAST, WIDTH, flight, octave
 from research.track.spool.quotient_window import _planes
 
 # A map with label abc acts by (x,y) -> (x^a,y^b^(c&x)).
@@ -91,6 +91,26 @@ def bridges():
         start = schedule[i-1][0] + 1776*(i == 0)
         assert 8 <= start <= LAST
         yield min(end, start), max(end, start)
+
+
+@cache
+def stream(pulse):
+    """One complete period of (low, high, result), in execution order."""
+    history, _ = flight(pulse)
+    # Include the first cell of the following block. This makes the last
+    # pair in the current block a direct Rule 30 read even at the seam.
+    lower = octave.layers(1)[(30+8*pulse+26) % 34] >> 1193
+    word = (history[0][0] << 1) | lower
+    rows = []
+    for _ in history:
+        rows.append(word)
+        word = octave.tick(word)
+    seq = []
+    for i, (s, t) in enumerate(search()):
+        u = rows[s-8*pulse]
+        v = rows[t-8*pulse]
+        seq.append(((u >> (i+1)) & 1, (u >> i) & 1, (v >> i) & 1))
+    return tuple(reversed(seq))
 
 
 def _schedule(name, rows):

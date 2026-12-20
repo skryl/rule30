@@ -134681,3 +134681,53 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Quotient.Field.Chain.use
 #print axioms Rule30.TrackSpool.Quotient.Field.Chain.linked
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Flip.Reset.Loop.exterior
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Flip.Reset.Loop.first
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Flip.Reset.Loop.test
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Flip.Reset.Loop.safe
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Flip.Reset.Loop.any
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Flip.Reset.Loop.effect
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Flip.Reset.Loop.peak
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Flip.Reset.Loop.signal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Flip.Reset.Loop.stride
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Flip.Reset.Loop.causal
+#print axioms Rule30.TrackSpool.Quotient.Field.Chain.participates
+#print axioms Rule30.TrackSpool.Quotient.Field.Chain.fits
+#print axioms Rule30.TrackSpool.Quotient.Field.Chain.strict
+#print axioms Rule30.TrackSpool.Quotient.Field.Chain.visible
+#print axioms Rule30.TrackSpool.Quotient.Field.Chain.shape
+#print axioms Rule30.TrackSpool.Quotient.Field.Chain.repeats
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.length
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.grows
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.head'
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.bulk'
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.A_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.X_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.head
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.bulk
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.enter
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.leave
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.adapt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.five
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.scaled
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.width
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.fits
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.step
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.pushes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.length
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.cycle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.out
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.pop
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.postLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.closeLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.works
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.append
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.ready
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.writes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.tick
+}
