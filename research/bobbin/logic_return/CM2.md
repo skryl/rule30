@@ -111,6 +111,52 @@ a test requires a front word longer than 40 times the sum of both
 successors' front lengths. This is a property of the specific
 compiler. Other solutions to the phase equations are still possible.
 
+## Allowing different words and extra zeros
+
+There is a less restrictive way to close the cycle. For a word u
+let act(u,s) be the exit phases on a supplied sequence s. Write
+u ≡ v if act(u,s) = act(v,s) for **all finite** s. This includes
+arbitrary future interactions. [Same.context](../../../Rule30/BobbinLogicReturnAction.lean)
+proves replacing either word by the other inside any two neighboring
+words preserves eventual queue exhaustion. This only compares the
+halting outcomes. Intermediate binary tapes can differ.
+
+Substitute the following check for each path from s to t in the
+table. For every suffix z, require act(u, s ++ z) = t ++ act(v,z).
+Equivalently the phases match and the descendants of u along s
+are equivalent to v. Each label can now admit a family of controller
+triples, even infinitely many, provided every triple meets these
+conditions for some successor in the required family on each branch.
+[Flexible.cm2](../../../Rule30/BobbinLogicReturnFamilies.lean)
+proves the same source halting equivalence from this weaker condition.
+There is no run-time replacement step.
+
+A further [extension](../../../Rule30/BobbinLogicReturnCredit.lean)
+allows independent register formats. Pick a digit δ in {0,1} and a
+reserve r ≥ 0 per register. Encode a count n by U(n) + 5a zeros
+for a control-dependent offset a ≥ 0. Here U(0) = 5r + (1 − δ)
+and U(n+1) = 5U(n) + δ. The original code uses δ = 1 and r = 0.
+Choosing δ = r = 0 gives U(n) = 5ⁿ and inverts the test polarity.
+The adjacent program words may together emit k more zeros on
+either side of the register. For next offset b, each register
+must satisfy the corresponding row.
+
+| Action | Balance |
+| --- | --- |
+| Keep | 5a + k = 5b |
+| Increment | 25a + k = δ + 5b |
+| Decrement positive | a + k = 5b |
+| Test zero | r + a + k = 5r + (1 − δ) + 5b |
+
+For an unchanged offset, a positive decrement may leave 4a
+extra zeros and a zero test may leave 4(a + r) + (1 − δ).
+An increment forces a = 0 and k = δ. The
+[controller conditions](../../../Rule30/BobbinLogicReturnCreditStep.lean)
+and [Credit.Valid.cm2](../../../Rule30/BobbinLogicReturnCreditResult.lean)
+give a sufficient criterion for arbitrary-length execution. Finding
+a reachable family that satisfies it for a universal program remains
+the key open step.
+
 ## Replay
 
 The [binary replay](bobbin_logic_return_program.py) shares repeated
@@ -126,5 +172,5 @@ bits and the terminal sweep boundary is at command
 ```sh
 python3 -m research.bobbin.logic_return.bobbin_logic_return_program --budget 2 --x 1 --y 1
 python3 -m unittest tests.python.bobbin.test_bobbin_logic_return_program
-lake build Rule30.BobbinLogicReturnCycle Rule30.BobbinLogicReturnCost
+lake build Rule30.BobbinLogicReturnCycle Rule30.BobbinLogicReturnCost Rule30.BobbinLogicReturnCreditResult
 ```

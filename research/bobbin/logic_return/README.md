@@ -2,6 +2,8 @@
 
 [Two live counters and the finite regeneration test](CM2.md)
 
+[Rewriting a binary register and rereading its population](Memory.md)
+
 Choose any two finite successor states X and Y of the original
 [five-rule FIFO](../../forward_loom_bobbin/fifo/README.md). Each
 specifies the entire ordered queue of high residues and its write

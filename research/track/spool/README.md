@@ -1,5 +1,11 @@
 # Growing eight-rule tapes on Rule 30
 
+The [configurable-depth result](depth.md) handles any finite useful
+word through 2d + 3 passes on one run at each chosen depth d. A
+single generated-site edit changes every later projected tape exactly
+as if one useful input bit had been different. The clock and spacing
+grow extremely quickly. A carry across lanes is needed to continue.
+
 The [parallel lanes](lanes.md) take every binary input word through
 three complete eight-rule passes. A duplicated coding gives four
 passes. An optional physical delimiter makes the input width

@@ -127774,3 +127774,12 @@ audit_batch {
 #print axioms Rule30.RingChoice.Raw.execute
 #print axioms Rule30.RingChoice.Raw.unique
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Depth.coldLast
+#print axioms Rule30.TrackSpool.Depth.lastBlock
+#print axioms Rule30.TrackSpool.Depth.lastWalk
+#print axioms Rule30.TrackSpool.Depth.beyond
+#print axioms Rule30.TrackSpool.Depth.carry
+#print axioms Rule30.TrackSpool.Depth.noSeparate
+#print axioms Rule30.TrackSpool.Depth.noLocalLengths
+}
