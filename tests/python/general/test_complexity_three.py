@@ -41,3 +41,13 @@ class ThreeTest(TestCase):
                 _, markers, result = three.sample_program(row, d)
                 self.assertEqual(markers, [(i, int(i == 0)) for i in counts[:-1]])
                 self.assertEqual(result, int(counts[-1] == 0))
+
+    @skipUnless(three.PRELOAD.is_file() and EXE.is_file(), "build preload_fast and orbit_fast")
+    def test_six_states_above_original_limit(self):
+        first = three.MULTIPLEX[:1]
+        row = three.seed(first, (1, 0, 1))
+        _, markers, answer = three.sample_program(row, 1, width=6)
+        self.assertEqual(markers, [(0, 1), (10, 0), (9, 0), (8, 0), (7, 0), (6, 0)])
+        self.assertEqual(answer, 0)
+        with self.assertRaises(ValueError):
+            three.sample_program(row, 1, width=3)

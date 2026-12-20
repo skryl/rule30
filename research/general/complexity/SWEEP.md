@@ -1,18 +1,33 @@
 # A zero test that chooses the next state
 
-**Three states work in Rule 30.** A [physical test](../../../Rule30/BobbinLogicTailPrimeWeightTrigger.lean)
+**Arbitrary three-state and six-state programs run on one Rule 30 orbit.**
+A vertex chooses its destination using one input bit. Two different
+states can merge. On each visit a physical counter test controls the
+following arithmetic. The tick and output location depend only on
+the number of layers d and the chosen machine.
+
+| States | Counts preserved by the test | Trigger ticks | Output tick | Output site |
+| --- | --- | ---: | ---: | ---: |
+| [3](../../../Rule30/ComplexityThree.lean) | 0 through 5 | 292 | 88,140d + 13 | −40,518d − 13 |
+| [6](../../../Rule30/ComplexitySix.lean) | 0 through 11 | 306 | 307,260d + 13 | −141,312d − 13 |
+
+The [larger trigger](../../../Rule30/BobbinLogicTailPrimeWeightTwelve.lean)
+uses 450 rays in total. Its 162-ray active region was found by looking
+for two states, one pulse period apart, differing in only one ray.
+[The checker](../../../Rule30/BobbinLogicTailPrimeWeightRange.lean)
+verifies the resulting response separately for every allowed count
+and every continuation.
+
+On the smaller machine a [physical test](../../../Rule30/BobbinLogicTailPrimeWeightTrigger.lean)
 receives one particular marker behind zero through five clock pulses.
 After 292 ticks it returns the same number of pulses, followed by a
 marker indicating whether the count is zero. The rest of the prepared
 row is available for use. A following arithmetic instruction acts on
 that marker without a measurement or edit.
 
-This gives an [unconditional simulation](../../../Rule30/ComplexityThree.lean)
-of any finite three-state deterministic branching program. A program of
-d layers takes 88,140d + 13 ticks. One cell at site −40,518d − 13
-indicates that the final state is zero. The row has been clipped to
-the light cone. The theorem allows the initial packing to combine input
-bits. The [independently wired five-state machine](POSITIVE.md) still
+In both constructions the final cell is high if and only if the last
+state is zero. Each row has been clipped to the light cone. The proofs
+allow the initial packing to combine input bits. The [independently wired five-state machine](POSITIVE.md) still
 gives our strongest general lower bound for ordinary prediction.
 
 ## A countdown represents a state
@@ -87,7 +102,7 @@ under nonuniform positive projections**. Neither is assumed as an axiom.
 * [Range](../../../Rule30/ComplexityTrigger.lean). Provide a trigger
   at each width n, with polynomial cost. Its incoming marker is always
   false. It must preserve all counts below 2n and deliver an actual
-  control bit for the next instruction. The known trigger covers n = 3.
+  control bit for the next instruction. The larger trigger covers n = 6.
 * [Wiring](../../../Rule30/ComplexityLayout.lean). The precomputation
   of a later field must keep earlier and later variable inputs independent.
   One sufficient condition uses fixed time-dependent tiles which pass
@@ -119,9 +134,10 @@ lake build Rule30.ComplexityThree
 ```sh
 make preload_fast orbit_fast
 python -m research.general.complexity.three 101
+python -m research.general.complexity.three --six 101
 python -m research.general.complexity.three --audit
 python -m unittest tests.python.general.test_complexity_three
-lake build Rule30.ComplexityRange
+lake build Rule30.ComplexityRange Rule30.ComplexitySix
 ```
 
 The [physical driver](three.py) sets only the starting row. The
@@ -130,7 +146,16 @@ commands. The forward runner then samples each marker after its trigger
 and reads the answer. Neither readings nor intermediate counts go into
 the installer. These samples can be omitted without changing the run.
 
-On the three-layer example, all eight assignments gave the expected
+The six-state example is a two-layer multiplexer. Bit 0 picks the
+state 4 or state 5. Those states read bit 1 or
+bit 2 respectively. On 101 the first reload sets the counter to 10.
+The following visits reduce it to 5 at the end of the first layer.
+The second layer reaches zero at vertex 5, where bit 2 selects the
+accepting state. At tick 614,533, site −282,637 is high. The initial
+patch has 897,171 cells. All eight runs gave the expected results
+00110101 in binary input order. All 96 count and control checks passed.
+
+On the three-state parity example, all eight assignments gave the expected
 parity at site −121,567 after 264,433 ticks. The 72 intermediate
 marker checks also passed. The following counts are measurements on
 the eight 386,001-cell initial patches, with the same layout and times.
@@ -149,14 +174,17 @@ allowing complements fails for this particular encoding.
 
 There are also three distinct mathematical limits.
 
-* The [trigger saturates](../../../Rule30/BobbinLogicTailPrimeWeightTrigger.lean).
+* The [three-state trigger saturates](../../../Rule30/BobbinLogicTailPrimeWeightTrigger.lean).
   It reports zero correctly on **every** count but returns min(count,5).
 * [Time alignment](../../../Rule30/ComplexityPhase.lean) rules out the
   whole-pulse layout for the first 292-tick trigger. A test suffix with
   one high bit at ray zero has a last high at ray 2t after t steps,
   whatever the incoming boundary history. Restoring all suffixes by
   undoing k whole pulses therefore requires exactly 12k ticks.
-  This argument permits other ways to prepare the row.
+  The 306-tick version has the same obstruction. The
+  [456-tick test](../../bobbin/relay/TWENTY_THREE_LOGIC_ALIGNED.md)
+  through count four does preserve a fresh input in the next command.
+  Maintaining that alignment through many tests remains open.
 * [Range](../../../Rule30/ComplexityRange.lean) forces a growing field.
   A w-ray trigger serving n states must have 2<sup>w</sup> ≥ 2n. Under a pure
   pulse train the field cannot return to its initial contents at any

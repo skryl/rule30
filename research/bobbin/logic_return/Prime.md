@@ -272,3 +272,38 @@ python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_trigger
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_trigger.py
 lake build Rule30.BobbinLogicTailPrimeWeightTrigger
 ~~~
+
+## Six positions and a single toggled ray
+
+The [larger trigger](../../../Rule30/BobbinLogicTailPrimeWeightTwelve.lean)
+preserves every count from zero through eleven. Its carry starts at zero
+and leaves high exactly at count zero. This doubles the supported sweep
+size to six positions. The entire command takes 306 ticks and 450 cells.
+
+| Stage | Cells | Ticks | Effect |
+|---|---:|---:|---|
+| `000212` | 130 | 84 | Carry zero to marker 0 |
+| Active field | 162 | 114 | Deliver all twelve cases to one common exit |
+| `201010000` | 158 | 108 | Return the original count and its zero flag |
+
+One useful search constraint came from driving the middle field with
+the repeated 12-tick clock Q. The 162 raw cells at ticks 140 and 152
+differ in just ray 3, counting from zero. This condition applies to a
+reference trajectory during the search. Nobody flips a cell during
+execution. A candidate field can be grown one ray at a time by checking
+the two reference values on each new ray. Testing for a long patch of
+repeated Q at the exit then narrows the search for viable marker paths.
+
+The [general checker](../../../Rule30/BobbinLogicTailPrimeWeightRange.lean)
+checks the common preloaded field against each legal input count
+independently. It proves that all continuations see the same scheduled
+start time and the original following payload. The single-ray search
+constraint plays no part in the correctness proof. Behavior above eleven
+is unspecified for this device. A construction covering every requested
+range with polynomial width and controlled input placement remains open.
+
+~~~sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_range
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_range.py
+lake build Rule30.BobbinLogicTailPrimeWeightTwelve
+~~~

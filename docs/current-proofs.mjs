@@ -72,8 +72,26 @@ const complexityProof=(file,name,line)=>[file,name,"d9a5af81cd01612db8a5269bc916
 
 const costProof=(file,name,line)=>[file,name,"de7f08596b94017bdf31110f2661db9e03c0783d",line];
 
+const scanProof=(file,name,line)=>[file,name,"f5141886ee56e9000059addf0e1d2b5a03cc17b9",line];
+
 export const currentProofs={
   complexity:[
+    ["Toward logspace · a countdown chooses the next state",[
+      ["Three states with arbitrary branches","Each of three states can choose either destination using one input bit. Branches can merge. One cell reports the final answer after 88,140 ticks per layer plus 13. Preparing the row can mix the input bits.",scanProof("ComplexityThree","three",15)],
+      ["One marker means the counter is empty","A physical trigger tests counts from zero through five in 292 ticks. Its output becomes a control bit for the next instruction. No observer steers the run.",scanProof("BobbinLogicTailPrimeWeightTrigger","works",80)],
+      ["The exact limit of this trigger","It recognizes zero correctly on every count, but a count above five comes back as five. A larger machine needs a wider range.",scanProof("BobbinLogicTailPrimeWeightTrigger","clamp",92)],
+      ["Why visiting every vertex works","The initial count is the current state index. On reaching zero, reload the destination plus the number of vertices left to scan. After the scan only the destination remains.",scanProof("ComplexitySweep","one",86)],
+      ["One input selects the recharge amount","Ordinary signed counter instructions implement both possible branches with a single input request. Even the last subtraction is safe for every choice of destination.",scanProof("ComplexityBoost","lookup",93)],
+      ["The conditional theorem for growing width","For each width n, supply a physical trigger that preserves every count below 2n. Then the same scan simulates any number of layers. Constructing that family remains open.",scanProof("ComplexityBranching","program",26)],
+      ["What transferring the L lower bound requires","Polynomial cost and suitable clock alignment would let the scan simulate polynomial-width branching programs with only constants and input bits in the initial row.",scanProof("ComplexityBranching","unsigned",38)],
+    ]],
+    ["What blocks a straightforward scale-up?",[
+      ["A 292-tick test cannot use the simplest wiring","Whole-pulse preparation requires a multiple of twelve ticks. The current three-state simulation fails this condition. Other layouts remain possible.",scanProof("ComplexityPhase","no_first_layout",75)],
+      ["Check the clock with a single bit","For a suffix with just its first ray high, the last high advances by two rays each tick, for any incoming history. Its position measures how much time the encoder must undo.",scanProof("ComplexityPhase","front",26)],
+      ["A wider counter needs a wider field","A field of w rays can serve at most 2 to the power w count values under this interface. Any earlier exact return to its starting phase makes a positive count indistinguishable from zero.",scanProof("ComplexityRange","required",59)],
+      ["A second route through neighboring switches","A different conditional compiler uses a swap of two labels only at zero. With that operation, moving the pointer and returning implements a chosen swap anywhere on the line.",scanProof("ComplexityNetwork","adjacent",52)],
+      ["A small conditional swap is physical","The two-label swap works for counts zero, one and two, in 216 ticks with the following stock intact. Larger ranges are open.",scanProof("BobbinLogicTailPrimeWeightSmall","step",127)],
+    ]],
     ["NC¹ · remove even the input complements",[
       ["Every input wire can be an unmodified bit","For each bounded-fan-in circuit the compiler outputs a word of constants and input names. One ordinary center cell returns the answer. For logarithmic depth, the physical cost is polynomial.",costProof("ComplexityUnsigned","circuit",78)],
       ["The positive projection on the exact cone","A word of length 2t+1 suffices. Each variable site in this word holds the original bit. Copies are allowed. The answer takes at most 97,180 × 4ᵈ ticks at binary depth d.",costProof("ComplexityUnsigned","central",53)],
@@ -180,6 +198,11 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Five-rule Bobbin · writing new operands",[
+      ["The running sum writes a new selector","The queue counts weighted matches against a running residue modulo five. On totals 5n or 5n+1, it selects a following word and retains n units. This result is on the source queue.",scanProof("BobbinLogicReturnCyclerLaunch","select",63)],
+      ["A writer produces another copy of itself","Each 36-high block writes one or two blocks in the same format. A complete group of five writes six.",scanProof("BobbinLogicReturnCyclerBud","double",63)],
+      ["Repeated growth still uses a supplied clock","For any chosen number of rounds the binary queue visits all intermediate populations. The initial clock and divisibility condition depend on the round count.",scanProof("BobbinLogicReturnCyclerGrowth","checkpoint",72)],
+    ]],
     ["Eight rules · generated control over three bits",[
       ["Storage or equality testing","One generated source bit determines how a third moving cell interacts with a two-bit count. It can retain a running XOR or report equality of the two lower digits.",complexityProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestThreeFixed","connected",41)],
       ["Tie the first operation to the tag program","At the first visit, the generated control reports whether the first rewrite puts the designated final letter at the head. Supplying later source words is still external.",complexityProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestThreeFixed","first",47)],
@@ -974,6 +997,14 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["A live instruction set and an indexed table",[
+      ["All 1,296 signed update tables","For each of four control and input combinations, choose a change of minus one, zero or plus one and a new control bit. Any legal finite script runs in order.",scanProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicStoreFlowScript","execute",79)],
+      ["The unmodified operand of each command","A signed script without interleaved active tests needs only one physical input cell per instruction. Changing its bit leaves the rest of the template fixed.",scanProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicStoreFlowBoard","unsigned",140)],
+      ["Zero selects the following instruction result","A second test works on either incoming bit for counts through four. The following signed table receives the computed zero flag directly.",scanProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicStoreFlowBoundedTest","dispatch",78)],
+      ["How many votes are high? Use that row.","The count selects one of n+1 stored rows. The first marked sample at site zero reads the chosen bit. Later operations OR it with a second bit and increment. An observer still checks a schedule.",scanProof("GridRevisitMajorityLookupPopulation","lookup",93)],
+      ["Separate cells for all table entries","The two data columns and all vote pins are independent initial cells. Earlier samples do not count as a marked read.",scanProof("GridRevisitMajorityLookupPopulationPins","data",98)],
+      ["A count bit controls a distant write","For 64k high inputs, the arrival pulse updates an independent bit by XOR with the parity of k. The arrival time depends on the count.",scanProof("LampStopCarrier29MeterSixtyFour","write64",76)],
+    ]],
     ["A generated count controls later commands",[
       ["One input adds or subtracts one","A positive input can increment an unbounded count or decrement a positive count. A low input preserves it. Each operation takes 168 ticks.",costProof("GridRevisitMajorityCounter","operate",59)],
       ["An even or odd tally selects the next addition","A stored low digit and a new literal decide whether to add two. The rest of the register survives.",costProof("GridRevisitMajorityReward","operate",192)],
@@ -1107,6 +1138,12 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["Repeated arithmetic and a second stored bit",[
+      ["Repeat an arithmetic block on the same orbit","Choose any nonempty finite block. The last comparison bit becomes the next input flag. The periodic stock depends on the block.",scanProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomBoard","runAll",43)],
+      ["A generated signal initializes the recurring program","A mark produced by the source controls the first instruction and the proof follows every subsequent arithmetic cycle. This is a one-way transfer.",scanProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomSource","Live.output",45)],
+      ["Two bits survive a 14-tick command","The same physical interface supports decrement modulo four, conditional toggle, a zero test and reset. The following six cells can have any values.",scanProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadRun","Slot.next",27)],
+      ["Every five-state prefix remains visible","The ordinary cell at each scheduled date reports whether the current marker is state two. All readings come from a single initial row.",scanProof("ComplexityStream","every",69)],
+    ]],
     ["A physical comparison controls another addition",[
       ["One carry and one sum per digit","An arbitrary-width sum uses six ticks per digit once the pulse sequence reaches the register. Its last carry completes the exact integer result.",costProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderRun","arithmetic",98)],
       ["An intermediate sum steers a later carry","Changing one computed sum cell affects the following carry when the two inputs differ. The change passes through an arbitrary run of unlike pairs.",costProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderCause","Machine.ripple",64)],

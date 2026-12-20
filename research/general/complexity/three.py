@@ -1,4 +1,4 @@
-"""Physical execution of the three-state scan and a test of input coupling.
+"""Physical execution of the three- and six-state scans and a test of input coupling.
 
 Only fixed inverse trit histories and literal instruction choices are used
 for packing. The trajectory is measured on a single, unedited orbit.
@@ -9,13 +9,35 @@ from subprocess import run
 
 from research import REPO_ROOT
 from research.bobbin.logic_return import bobbin_logic_return_tail_prime_trigger as branch
+from research.bobbin.logic_return import bobbin_logic_return_tail_prime_range as larger
 from research.bobbin.relay import bobbin_relay_rail_twenty_three_logic_flow as flow
-from research.general.complexity.sweep import DEMO, code, trace
+from research.general.complexity.sweep import Branch, DEMO, code, trace
 from research.general.orbits.orbits import sample
 from research.general.rule30.rule30 import Row
 
-TICKS = 8*flow.TICKS + branch.TRIGGER_TICKS
-WIDTH = 8*flow.WIDTH + branch.TRIGGER_WIDTH
+def device(width):
+    if width == 3:
+        return branch
+    if width == 6:
+        return larger
+    raise ValueError("supported widths are 3 and 6")
+
+
+def dimensions(width):
+    active = device(width)
+    return ((2*width+2)*flow.TICKS + active.TRIGGER_TICKS,
+            (2*width+2)*flow.WIDTH + active.TRIGGER_WIDTH)
+
+
+# Select data[1] or data[2] with data[0]. The first state is sent
+# to 4 or 5 so the second layer has to use the upper range.
+MULTIPLEX = (
+    tuple(Branch(0, 4, 5) for _ in range(6)),
+    tuple(Branch(1+(i % 2), 1, 0) for i in range(6)),
+)
+
+
+TICKS, WIDTH = dimensions(3)
 PRELOAD = REPO_ROOT / "preload_fast"
 
 
@@ -42,8 +64,10 @@ class Segments:
 
 
 def layout(layers, bits):
-    if any(len(layer) != 3 for layer in layers):
-        raise ValueError("this physical trigger supports three states")
+    n = len(layers[0]) if layers else 3
+    active = device(n)
+    if any(len(layer) != n for layer in layers):
+        raise ValueError("inconsistent layer width")
     if any(b not in (0, 1) for b in bits):
         raise ValueError("expected a binary assignment")
     builder = Segments()
@@ -52,8 +76,8 @@ def layout(layers, bits):
         for i, vertex in enumerate(layer):
             if not 0 <= vertex.key < len(bits):
                 raise ValueError("missing input")
-            branch.append_trigger(builder)
-            block = code(3, i, vertex)
+            active.append_trigger(builder)
+            block = code(n, i, vertex)
             raw = "".join(flow.instruction(c.charge, c.next_bit,
                          0 if c.key is None else bits[c.key]) for c in block)
             builder.append(int(raw[::-1], 2), len(raw), branch.HISTORY*(303*len(block)))
@@ -64,7 +88,8 @@ def layout(layers, bits):
 def seed(layers, bits, backend="auto"):
     raw = layout(layers, bits).build(backend)
     width = len(raw)
-    if width != 27 + 3*len(layers)*WIDTH:
+    n = len(layers[0]) if layers else 3
+    if width != 27 + n*len(layers)*dimensions(n)[1]:
         raise AssertionError("incorrect board size")
     # The proof starts the ordinary row two ticks into the moving frame.
     word = int(raw, 2)
@@ -73,21 +98,24 @@ def seed(layers, bits, backend="auto"):
     return Row(f"{word % (1 << width):0{width}b}", 1-width)
 
 
-def sample_program(row, depth, backend="auto"):
-    if depth < 0 or len(row.data) != 27 + 3*depth*WIDTH:
+def sample_program(row, depth, backend="auto", *, width=3):
+    active = device(width)
+    ticks, span = dimensions(width)
+    duration = 24*width
+    if depth < 0 or len(row.data) != 27 + width*depth*span:
         raise ValueError("invalid board or number of layers")
     windows = []
-    for j in range(3*depth):
+    for j in range(width*depth):
         # Read the count and live bit entering the arithmetic block.
-        tick = j*TICKS + branch.TRIGGER_TICKS - 2
-        ray = 16 + j*WIDTH + branch.TRIGGER_WIDTH
-        windows.extend((tick+i, tick+i-ray+1, 2) for i in range(72))
-    t = 3*depth*TICKS + 13
-    windows.append((t, t-(26+3*depth*WIDTH), 1))
+        tick = j*ticks + active.TRIGGER_TICKS - 2
+        ray = 16 + j*span + active.TRIGGER_WIDTH
+        windows.extend((tick+i, tick+i-ray+1, 2) for i in range(duration))
+    t = width*depth*ticks + 13
+    windows.append((t, t-(26+width*depth*span), 1))
     engine, result = sample(row, windows, backend)
     controls = []
-    for j in range(3*depth):
-        word = "".join("2" if x == "1" else y for x, y in result[72*j:72*j+72])
+    for j in range(width*depth):
+        word = "".join("2" if x == "1" else y for x, y in result[duration*j:duration*(j+1)])
         count = 0
         while word.startswith(branch.prime.Q):
             count += 1
@@ -135,7 +163,9 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("bits", default="101", nargs="?")
     parser.add_argument("--backend", default="auto")
-    parser.add_argument("--audit", action="store_true", help="replay all inputs and test pin independence")
+    demos = parser.add_mutually_exclusive_group()
+    demos.add_argument("--six", action="store_true", help="run the six-state multiplexer")
+    demos.add_argument("--audit", action="store_true", help="replay all inputs and test pin independence")
     args = parser.parse_args()
     if args.audit:
         audit(args.backend)
@@ -143,14 +173,21 @@ def main():
     if len(args.bits) != 3 or set(args.bits) - set("01"):
         parser.error("expected three bits")
     bits = tuple(map(int, args.bits))
-    row = seed(DEMO, bits, args.backend)
-    engine, controls, answer = sample_program(row, len(DEMO), args.backend)
-    print(engine, len(row.data), "cells,", 9*TICKS+13, "ticks")
+    layers = MULTIPLEX if args.six else DEMO
+    n = len(layers[0])
+    row = seed(layers, bits, args.backend)
+    engine, controls, answer = sample_program(row, len(layers), args.backend, width=n)
+    tick = n*len(layers)*dimensions(n)[0]+13
+    print(engine, len(row.data), "cells,", tick, "ticks")
     for j, (count, bit) in enumerate(controls):
-        print(f"layer {j//3} vertex {j%3} count {count} zero {bit}")
-    print(f"site {-40518*len(DEMO)-13} answer {answer}")
-    if answer != sum(bits) % 2:
-        raise RuntimeError("incorrect parity")
+        print(f"layer {j//n} vertex {j%n} count {count} zero {bit}")
+    print(f"site {tick+row.start} answer {answer}")
+    expected = bits[1+bits[0]] if args.six else sum(bits) % 2
+    if answer != expected:
+        raise RuntimeError("incorrect output")
+    counts = [0, *trace(layers, bits)]
+    if controls != [(c, int(c == 0)) for c in counts[:-1]]:
+        raise RuntimeError("incorrect intermediate marker")
 
 
 if __name__ == "__main__":

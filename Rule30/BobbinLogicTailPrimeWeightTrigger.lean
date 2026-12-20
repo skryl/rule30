@@ -57,7 +57,7 @@ theorem end_ok (j : Fin 6) :
   have e : valid (register false) (pattern 1) back idleWord=true := by decide +kernel
   exact verify e
 
-private theorem carry (p : Trio.Panel u v w m k)
+theorem carry (p : Trio.Panel u v w m k)
     (hn : 2≤n) (a : Distance x n i) (b : Mark (steps x (12*i)) n u)
     (l : drop x n=w (reserve k s)) :
     Distance (steps x (12*k)) (n+m) i ∧ Mark (steps (steps x (12*k)) (12*i)) (n+m) v ∧
