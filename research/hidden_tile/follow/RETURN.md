@@ -9,9 +9,9 @@ passage 17 ticks earlier than the other.
 
 The timing difference lets us see all 16 Boolean functions of one
 control input A and each successive stored bit B at fixed cells.
-The control persists alongside an arbitrary input stream. The
-present construction has no instruction that changes the control
-again according to a computed result. The stream is installed in
+The control persists alongside an arbitrary input stream. A
+[later layout](REFIRE.md) lets a generated OR at site zero
+change this timing a second time. The stream is installed in
 advance. Universality and a physical halt signal remain open.
 
 ## Setup

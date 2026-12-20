@@ -3695,3 +3695,8 @@ import Rule30.HiddenFollowRefireCheck
 import Rule30.HiddenFollowRefireGate
 import Rule30.HiddenFollowRefirePivot
 import Rule30.HiddenFollowRefireLogic
+
+import Rule30.TrackSpoolCrossTable
+import Rule30.TrackSpoolCrossOrbit
+import Rule30.TrackSpoolLineChange
+import Rule30.TrackSpoolLineAlarm

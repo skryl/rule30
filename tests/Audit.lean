@@ -127910,3 +127910,42 @@ audit_batch {
 #print axioms Rule30.HiddenFollow.Loop.Refire.Gate.all
 #print axioms Rule30.HiddenFollow.Loop.Refire.Gate.add
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Cross.preamble
+#print axioms Rule30.TrackSpool.Cross.wait
+#print axioms Rule30.TrackSpool.Cross.select
+#print axioms Rule30.TrackSpool.Cross.cycle
+#print axioms Rule30.TrackSpool.Cross.size
+#print axioms Rule30.TrackSpool.Cross.space
+#print axioms Rule30.TrackSpool.Cross.fixed
+#print axioms Rule30.TrackSpool.Cross.bounds
+#print axioms Rule30.TrackSpool.Cross.process
+#print axioms Rule30.TrackSpool.Cross.measure
+#print axioms Rule30.TrackSpool.Cross.later
+#print axioms Rule30.TrackSpool.Cross.lead
+#print axioms Rule30.TrackSpool.Cross.recalled
+#print axioms Rule30.TrackSpool.Cross.activate
+#print axioms Rule30.TrackSpool.Cross.split
+#print axioms Rule30.TrackSpool.Cross.pass
+#print axioms Rule30.TrackSpool.Line.grows
+#print axioms Rule30.TrackSpool.Line.increasing
+#print axioms Rule30.TrackSpool.Line.later
+#print axioms Rule30.TrackSpool.Line.after
+#print axioms Rule30.TrackSpool.Line.contact
+#print axioms Rule30.TrackSpool.Line.change
+#print axioms Rule30.TrackSpool.Line.causal
+#print axioms Rule30.TrackSpool.Line.same
+#print axioms Rule30.TrackSpool.Line.restored
+#print axioms Rule30.TrackSpool.Line.still
+#print axioms Rule30.TrackSpool.Line.left
+#print axioms Rule30.TrackSpool.Line.noEarlier
+#print axioms Rule30.TrackSpool.Line.prediction
+#print axioms Rule30.TrackSpool.Line.scheduled
+#print axioms Rule30.TrackSpool.Line.switched
+#print axioms Rule30.TrackSpool.Line.blank
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Line.silence
+#print axioms Rule30.TrackSpool.Line.signal
+#print axioms Rule30.TrackSpool.Line.together
+}
