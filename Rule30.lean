@@ -3657,3 +3657,16 @@ import Rule30.RingChoiceUniform
 import Rule30.TrackSpoolDelimiter
 import Rule30.TrackSpoolDevice
 import Rule30.TrackSpoolAct
+
+import Rule30.TrackSpoolRedirect
+import Rule30.TrackSpoolRewrite
+import Rule30.BobbinLogicReturnHistory
+import Rule30.BobbinLogicReturnLive
+import Rule30.BobbinRelayLatch
+import Rule30.BobbinRelayLatchFeed
+import Rule30.BobbinRelayLatchAlarm
+import Rule30.BobbinRelayLatchOrbit
+import Rule30.BobbinRelayLatchSwitch
+import Rule30.BobbinRelayLatchCounter
+import Rule30.LampStopStationWatch
+import Rule30.LampStopStationWatchHit
