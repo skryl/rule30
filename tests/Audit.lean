@@ -126055,7 +126055,7 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.length
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.port
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.closed
-#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.born
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.pageBorn
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.scanAt
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.release
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.ready

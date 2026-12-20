@@ -13,19 +13,19 @@ def body (x y : State) (b : Bool) := bank b (key x) ++ bank (!b) (key y)
 def front : Word := [true,false,false,false,false,true,false,false,false,false,
   true,false,false,false,false,true,false,false,false,false,true,false,false]
 
-def tape (x y : State) (b pulse : Bool) : Word :=
+def pageTape (x y : State) (b pulse : Bool) : Word :=
   front ++ pulse :: false :: Energy.literal 0 (body x y b)
 
 theorem port (x y : State) (b : Bool) :
-    ∃a c : Word,a.length=23 ∧ ∀d,tape x y b d=a++d::c := ⟨_,_,rfl,fun _ => rfl⟩
+    ∃a c : Word,a.length=23 ∧ ∀d,pageTape x y b d=a++d::c := ⟨_,_,rfl,fun _ => rfl⟩
 
 theorem closed (x y : State) (b : Bool) :
-    tape x y b false=Energy.literal 0 (page x y b) := by
-  simp only [tape,page,body,Energy.literal,List.flatMap_append,List.append_assoc]
+    pageTape x y b false=Energy.literal 0 (page x y b) := by
+  simp only [pageTape,page,body,Energy.literal,List.flatMap_append,List.append_assoc]
   rfl
 
-theorem born (x y : State) (b : Bool) :
-    children (page x y b)=tape x y (!b) false := by
+theorem pageBorn (x y : State) (b : Bool) :
+    children (page x y b)=pageTape x y (!b) false := by
   have h (q : Bool) (u : Word) :
       children (bank q u)=(bank (!q) u).flatMap Gate.slot := by
     induction u with
@@ -42,8 +42,8 @@ theorem born (x y : State) (b : Bool) :
   rfl
 
 theorem scanAt (x y : State) (b : Bool) :
-    scan 0 (tape x y b true)=⟨0,header++[3]++body x y b⟩ := by
-  rw [tape,show front++true::false::Energy.literal 0 (body x y b)=
+    scan 0 (pageTape x y b true)=⟨0,header++[3]++body x y b⟩ := by
+  rw [pageTape,show front++true::false::Energy.literal 0 (body x y b)=
     (front++[true,false])++Energy.literal 0 (body x y b) by simp,
     scan.append,show scan 0 (front++[true,false])=⟨0,header++[3]⟩ by rfl]
   change pre _ (scan 0 (Energy.literal 0 _))=_
@@ -51,7 +51,7 @@ theorem scanAt (x y : State) (b : Bool) :
   rfl
 
 theorem release (x y : State) (b : Bool) :
-    turns (scan 0 (tape x y b true)) 6=if b then y else x := by
+    turns (scan 0 (pageTape x y b true)) 6=if b then y else x := by
   have e : passes 1 5 (body x y b) (Exact.key 1 (if b then y else x))=true := by
     have f := ((paired (key x)).join (paired (key y)).reverse).2.2
     rw [List.append_nil,List.nil_append] at f
@@ -69,18 +69,18 @@ theorem release (x y : State) (b : Bool) :
   exact Exact.unlock _ _
 
 theorem ready (x y : State) (b : Bool) (n : Nat) :
-    line source (tape x y b false) (stamp (tape x y b false) n)=
-      tape x y (if n%2=0 then b else !b) false := by
+    line source (pageTape x y b false) (stamp (pageTape x y b false) n)=
+      pageTape x y (if n%2=0 then b else !b) false := by
   cases n with
   | zero => rfl
   | succ n =>
-    rw [stamp,produced,Fifo.exact,closed,Energy.install,waiting,born]
+    rw [stamp,produced,Fifo.exact,closed,Energy.install,waiting,pageBorn]
     rcases show n%2=0 ∨ n%2=1 by omega with h|h
     · rw [if_pos h,if_neg (show (n+1)%2≠0 by omega)]
     rw [if_neg (show n%2≠0 by omega),if_pos (show (n+1)%2=0 by omega),Bool.not_not]
 
 theorem future (x y : State) (b : Bool) (n : Nat) :
-    let w := tape x y b true
+    let w := pageTape x y b true
     read w (stamp w (6+n))=turns (if b then y else x) n ∧
     line source w (stamp w (6+n+1))=children (turns (if b then y else x) n).ones := by
   dsimp only
@@ -88,7 +88,7 @@ theorem future (x y : State) (b : Bool) (n : Nat) :
   exact ⟨rfl,rfl⟩
 
 theorem halt (x y : State) (b d : Bool) :
-    (∃t,line source (tape x y b d) t=[]) ↔ d=true ∧ drains (if b then y else x) := by
+    (∃t,line source (pageTape x y b d) t=[]) ↔ d=true ∧ drains (if b then y else x) := by
   rw [Fifo.halt]
   cases d
   · rw [closed,Energy.install]

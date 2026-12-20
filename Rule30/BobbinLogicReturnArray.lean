@@ -63,7 +63,7 @@ theorem later (i n : Nat) :
 def prefixAt (f : Table) (n k : Nat) := root f n ++ cells (n-k) k
 def after (n k : Nat) := cells 0 (n-k)
 def chosen (f : Table) (n k : Nat) := prefixAt f n k ++ [3] ++ after n k
-def input (n k : Nat) : Word := List.replicate (n-k) false ++ List.replicate k true
+def choices (n k : Nat) : Word := List.replicate (n-k) false ++ List.replicate k true
 
 variable {n k : Nat}
 
@@ -82,21 +82,21 @@ theorem combined (i : Nat) (u v : Word) :
       show i+1+u.length=i+(u.length+1) by omega,List.append_assoc]
 
 theorem setup (f : Table) (n k : Nat) :
-    turns ⟨0,chosen f n k⟩ 7=⟨1,decoder n f++fields 0 (input n k)⟩ := by
+    turns ⟨0,chosen f n k⟩ 7=⟨1,decoder n f++fields 0 (choices n k)⟩ := by
   have a := (left (decoder n f) []).join (show Sends late header late [] by unfold Sends;decide +kernel)
   rw [List.append_nil] at a
   have h := split (a.join (prior (n-k) k)) (later 0 (n-k))
-  rw [input,combined,List.length_replicate,Nat.zero_add,←List.append_assoc]
+  rw [choices,combined,List.length_replicate,Nat.zero_add,←List.append_assoc]
   exact h
 
 def delay (n : Nat) := 7+5*(n+1)
 
 theorem dispatch (f : Table) (e : k≤n) :
     turns ⟨0,chosen f n k⟩ (delay n)=f k := by
-  have h := select f (input n k)
-  have l : (input n k).length=n := by
-    rw [input,List.length_append,List.length_replicate,List.length_replicate,Nat.sub_add_cancel e]
-  have c : (input n k).count true=k := by simp [input,List.count_eq_zero]
+  have h := select f (choices n k)
+  have l : (choices n k).length=n := by
+    rw [choices,List.length_append,List.length_replicate,List.length_replicate,Nat.sub_add_cancel e]
+  have c : (choices n k).count true=k := by simp [choices,List.count_eq_zero]
   rw [l,c] at h
   rw [delay,turns.add,setup,h]
 
