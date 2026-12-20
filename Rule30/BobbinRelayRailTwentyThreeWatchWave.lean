@@ -31,13 +31,13 @@ theorem start_ok (k r : Nat) (a : Data) (i : Nat) :
   funext d
   exact Switch.safe k a r t h _ (by omega)
 
-theorem west (u : accurate (Switch.gap k a r) a i T) :
+theorem shields (e : ∀ j≤0,x j=board 0 a j) (u : accurate x a i T) :
     ∀ z : Int,z≤0-372*↑i-171 →
-      frame (Switch.gap k a r) T z=frame (board 0 a) T z := by
+      frame x T z=frame (board 0 a) T z := by
   induction T with
   | zero =>
     intro z h
-    rw [Ruler.origin,Ruler.origin,Switch.gap,if_neg (by omega)]
+    rw [Ruler.origin,Ruler.origin,e _ (by omega)]
   | succ T ih =>
     intro z h
     have q := (u (T+1) (by omega)).trans (correct a i (T+1)).symm
@@ -52,17 +52,30 @@ theorem west (u : accurate (Switch.gap k a r) a i T) :
     intro y _ hy
     exact ih (fun v b => u v (by omega)) y (by omega)
 
-theorem protects (h : i≤j) (u : accurate (Switch.gap k a r) a i T) :
-    accurate (Switch.gap k a r) a j (T+186*(j-i)) := by
+theorem extends_to (e : ∀z≤0,x z=board 0 a z) (h : i≤j) (u : accurate x a i T) :
+    accurate x a j (T+186*(j-i)) := by
   intro t l
   let d := min T t
-  have w := west (T:=d) (k:=k) (a:=a) (r:=r) (i:=i) (fun q z => u q (by unfold d at z;omega))
+  have w := shields (T:=d) (a:=a) (i:=i) e (fun q z => u q (by unfold d at z;omega))
   rw [←correct]
   funext s
   rw [probe,seen,probe,seen,show t=d+(t-d) by unfold d;omega,Ruler.add,Ruler.add]
   apply light_cone
   intro y _ hy
   exact w y (by unfold d at *;omega)
+
+theorem untouched (k r : Nat) (a : Data) : ∀ j≤0,Switch.gap k a r j=board 0 a j := by
+  intro j h
+  rw [Switch.gap,if_neg (by unfold Switch.start;omega)]
+
+theorem west (u : accurate (Switch.gap k a r) a i T) :
+    ∀ z : Int,z≤0-372*↑i-171 →
+      frame (Switch.gap k a r) T z=frame (board 0 a) T z :=
+  shields (untouched k r a) u
+
+theorem protects (h : i≤j) (u : accurate (Switch.gap k a r) a i T) :
+    accurate (Switch.gap k a r) a j (T+186*(j-i)) :=
+  extends_to (untouched k r a) h u
 
 structure Arrival (x : Row) (a : Data) (i t : Nat) : Prop where
   hit : alarm (probe x i t)=true

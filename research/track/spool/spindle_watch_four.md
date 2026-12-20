@@ -142,3 +142,10 @@ Files share the prefix `Rule30/TrackSpoolSpindleWatch`.
 | [Ring](../../../Rule30/TrackSpoolSpindleWatchRing.lean), [RingPeriod](../../../Rule30/TrackSpoolSpindleWatchRingPeriod.lean), [RingInverse](../../../Rule30/TrackSpoolSpindleWatchRingInverse.lean) | Infinite preparation and ultimately periodic background |
 | [FourLoop](../../../Rule30/TrackSpoolSpindleWatchFourLoop.lean), [FourForever](../../../Rule30/TrackSpoolSpindleWatchFourForever.lean) | Arbitrarily many two-bit commands, initialized by a real sweep |
 | [FourLatch](../../../Rule30/TrackSpoolSpindleWatchFourLatch.lean), [Edit](../../../Rule30/TrackSpoolSpindleWatchFourLatchEdit.lean), [Run](../../../Rule30/TrackSpoolSpindleWatchFourLatchRun.lean), [Start](../../../Rule30/TrackSpoolSpindleWatchFourLatchStart.lean) | Both control directions, a one-cell alternative and its full future on an ultimately periodic row |
+
+## A third signal
+
+The [fixed-background extension](spindle_watch_rail.md) adds a
+single-site control, a generated extra cell that decides a later
+branch, and perpetual answer transport on a common period-334
+western carrier.

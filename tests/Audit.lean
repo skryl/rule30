@@ -141572,3 +141572,103 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.ClockRail.Pair.before
 #print axioms Rule30.Grid.Revisit.ClockRail.Pair.silent
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.high
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.low
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.report.detect
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.aligned
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.scale
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.late
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.layout
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.repeat_command
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.repeat_ok
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.size
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.delivers
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.positive
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.negative
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.test
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.zero
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.applied
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.multiply
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.transform
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.lengths
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Fold.move
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Fold.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Fold.matched
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.write
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.store
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.install
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.written
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.symbol
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.expose
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.restore
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.readOne
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.pop
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.readAll
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.recovered
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.discard
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.release
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.launch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.halts
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Weighted.Pair.duration
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.update
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.emits
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.clock_level
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.drive
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.cycle_word
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.pair
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.original
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.outside
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.common
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.adjacent
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.wired
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.boundary
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.dyadic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.safe
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.order
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.returns
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset.first
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Watch.shields
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Watch.extends_to
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Watch.untouched
+#print axioms Rule30.LampStop.Quint.Twin.append
+#print axioms Rule30.LampStop.Quint.Twin.one
+#print axioms Rule30.LampStop.Quint.Twin.pins
+#print axioms Rule30.LampStop.Quint.Twin.operand
+#print axioms Rule30.LampStop.Quint.Twin.travel
+#print axioms Rule30.LampStop.Quint.Twin.final
+#print axioms Rule30.LampStop.Quint.Twin.at_command
+#print axioms Rule30.LampStop.Quint.Twin.redirect
+#print axioms Rule30.LampStop.Quint.Twin.replace_operand
+#print axioms Rule30.LampStop.Quint.Twin.mark
+#print axioms Rule30.LampStop.Quint.Twin.Alarm.west
+#print axioms Rule30.LampStop.Quint.Twin.Alarm.exterior
+}
+audit_batch {
+#print axioms Rule30.LampStop.Quint.Twin.Alarm.signal
+#print axioms Rule30.LampStop.Quint.Twin.Alarm.fires
+#print axioms Rule30.LampStop.Quint.Twin.Alarm.intervention
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.early
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.tooSoon
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.earliest
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.window
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.time
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.output
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.bound
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.result
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.exterior
+#print axioms Rule30.Grid.Revisit.ClockRail.Pair.shared
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.startAfter
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.countStart
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.countEnd
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.high
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.substituted
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.changed
+}

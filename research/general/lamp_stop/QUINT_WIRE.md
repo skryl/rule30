@@ -5,6 +5,10 @@ The [Quint register](QUINT.md) can turn a live Boolean value into a
 fresh Boolean value. The next step can use that value to generate
 its own command. Lean proves this indefinitely on one Rule 30 orbit.
 
+The [70-tick Twin instruction](QUINT_TWIN.md) also supports every
+two-input Boolean function. Its two input bits can be independently
+replaced at entry with all other cells of the row held fixed.
+
 ## One job
 
 A job supplies a Boolean table and a bit `o`. The input is a live bit
