@@ -136069,3 +136069,113 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.loaded
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.arbitrary
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Rest.wait
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Rest.rephase
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Rest.congr
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Block.idle
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Block.live
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Live.write
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.Live.send
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.causal
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Counter.absent
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.one
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.length
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.transit
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.sample
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.raw
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.advance
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.clear
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.cons
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.west
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Ready.openSlot
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.split
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.display
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.size
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.dimensions
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.mounted
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.intact
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.left
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.right
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.arrives
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Halve.date
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Halve.quotient
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Halve.read
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Halve.first
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Halve.exterior
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Halve.data
+#print axioms Rule30.LampStop.Octave.Half.Band.Pair.small
+#print axioms Rule30.LampStop.Octave.Half.Band.idle
+#print axioms Rule30.LampStop.Octave.Half.Band.clearing
+#print axioms Rule30.LampStop.Octave.Half.Band.flight
+#print axioms Rule30.LampStop.Octave.Half.checked
+#print axioms Rule30.LampStop.Octave.Half.check_even
+#print axioms Rule30.LampStop.Octave.Half.check_odd
+#print axioms Rule30.LampStop.Octave.Half.words
+#print axioms Rule30.LampStop.Octave.Half.stable
+#print axioms Rule30.LampStop.Octave.Half.west
+#print axioms Rule30.LampStop.Octave.Half.present
+#print axioms Rule30.LampStop.Octave.Half.transfer
+#print axioms Rule30.LampStop.Octave.Half.issue
+#print axioms Rule30.LampStop.Octave.Half.raw
+#print axioms Rule30.LampStop.Octave.Half.departed
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Dense.sweep
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Dense.size
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Dense.independent
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Dense.time
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Dense.pulse
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Dense.raw
+#print axioms Rule30.TrackSpool.Quotient.Delay.Pace.Dense.source
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.law
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.roll
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.inputs
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.step
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.physical
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.front
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.laps
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.lawful
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.concrete
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.atLeast
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.dark
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.unmark
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.test
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.residue
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.extend
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.front
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.stable
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.storage
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.firstShift
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.neutral
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Fold.deposit
+#print axioms Rule30.LampStop.Octave.Half.Gate.checked
+#print axioms Rule30.LampStop.Octave.Half.Gate.wake
+#print axioms Rule30.LampStop.Octave.Half.Gate.first
+#print axioms Rule30.LampStop.Octave.Half.Gate.arithmetic
+}
+audit_batch {
+#print axioms Rule30.LampStop.Octave.Half.Gate.steady
+#print axioms Rule30.LampStop.Octave.Half.Gate.stage
+#print axioms Rule30.LampStop.Octave.Half.Gate.course
+#print axioms Rule30.LampStop.Octave.Half.Gate.joint
+#print axioms Rule30.LampStop.Octave.Half.Gate.outputBits
+#print axioms Rule30.LampStop.Octave.Half.Gate.onward
+#print axioms Rule30.LampStop.Octave.Half.Gate.crossed
+#print axioms Rule30.LampStop.Octave.Half.Gate.firstBreak
+#print axioms Rule30.LampStop.Octave.Half.Gate.table
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.Layout.ordered
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.Layout.fits
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.Layout.forward
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.Layout.multiple
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.Layout.first
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.Layout.read
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.Layout.clean
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.lifted
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.append
+#print axioms Rule30.TrackSpool.Quotient.Delay.Spread.neutral
+}

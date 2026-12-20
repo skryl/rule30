@@ -130,3 +130,8 @@ the whole word at the predicted hit or cutoff.
 For intermediate tests see [repeated sign comparisons](METER_STREAM.md).
 A comparison can appear anywhere in a finite stream and controls the
 next physical hop on the same orbit.
+
+An AVX-512 replay of `1 0 NH` reached −2. Flipping the bit generated
+by the first command changed both later signs and gave +2 with the
+first full hit at tick 1,693,968. Flipping only the second command's
+bit left the first update intact and returned to zero without a hit.

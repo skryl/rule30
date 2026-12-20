@@ -76,3 +76,17 @@ terminal word. `--scan` also checks the alarm's low suffix every tick
 through the predicted match or cutoff plus eight. The one-test replay
 requires more than 2.6 million ticks. The fast unit tests check the
 layout, timing and short receiver runs.
+
+On AVX-512 the first example gave a low sign bit at site 454,393 on
+tick 1,287,556. The next hop took 905 ticks and the alarm fired on tick
+2,627,406. Changing that one bit cut the hop to 871 ticks but delayed
+the next whole command by 9,384 ticks. The alarm remained silent. With
+payload zero, the first mark at the same site was high at tick 1,299,910.
+
+In a longer run, `1 0 '?1?'` first reported zero at tick 2,154,958. The
+intervening command set the control bit and incremented the register.
+The second test reported positive at tick 7,306,008 and the detector
+fired at tick 9,530,170.
+
+For a comparison which leaves a lasting branch but consumes the old
+integer, see [timeout and recharge](TIMEOUT.md).

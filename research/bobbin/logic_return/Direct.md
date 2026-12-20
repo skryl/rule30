@@ -105,3 +105,62 @@ paths. This excludes words emitting at most 22 highs in the first
 sweep for this exact choice of paths. The bound concerns emitted
 highs, so it allows arbitrarily many silent 3 residues. Other paths
 and longer words remain open.
+
+## Letting the passive history vary
+
+We can remove the specific passive phase path from this search.
+Suppose the terminal word T must regenerate itself, and may also
+emit k of the low digit's copies of 2. A candidate consists of a
+cursor displacement r and the word v of highs emitted by T at
+cursor zero. These two values determine its response at every
+cursor. They suffice even when the returning terminal only becomes
+identical after one more sweep.
+
+At a prescribed exit history q followed by e, the terminal's entry
+cursor must be p = q − r modulo five. The first emitted word w is
+v shifted by p. For each remaining exit phase in e, subtract the
+current number of 3 residues modulo five and use the resulting
+cursor to emit the next row. This determines the entire incoming
+history without guessing it. The following two tests are necessary
+and sufficient for the terminal portion of both echo data paths.
+
+1. The inferred history must carry one 2 into five twos with no
+   change to any boundary phase.
+2. At p, the final word must reproduce cursor q and k copies of
+   p + 1 followed by w. This is the first sweep of k twos and T.
+
+[Infer.complete](../../../Rule30/BobbinLogicTailInfer.lean) proves
+the reduction in both directions. [Infer.required](../../../Rule30/BobbinLogicTailInfer.lean)
+applies it to a returning unframed echo. The middle control and the
+switch on an empty stack still need separate checks.
+
+The [fixture](tail_family.txt) contains 163 pairs of divider histories.
+Each line gives the index, both post-pop histories, both digits, both
+pre-pop histories, the unit and the final unit-building suffix. The
+[reference implementation](bobbin_logic_return_tail_infer.py) verifies
+both head erasures, both bulk divisions and the conversion from a 2
+to the chosen unit on each line. Entry 112 is the unframed design
+above, ordered by increasing digit.
+
+```sh
+g++ -std=c++17 -O3 -march=native research/bobbin/logic_return/tail_infer.cpp -o /tmp/tail-infer
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_infer --jobs --pair 112 | /tmp/tail-infer 15
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_infer --jobs | /tmp/tail-infer 11
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_infer
+```
+
+The [native search](tail_infer.cpp) allows each terminal share to
+range independently from zero to that branch's full digit. It
+propagates the first eight inferred phases backwards along the seed
+word. A bit mask covers every cursor choice and all strings of up
+to three extra leading letters. The two branches must both pass the
+mask for the same seed. AVX-512 and AVX2 builds test the masks in
+parallel. Every survivor undergoes the full word and cursor tests.
+
+There were no hits through 15 emitted highs on entry 112, with
+58,396,048 full probes. Across all 163 pairs there were no hits through
+11 emitted highs, with 17,211,728 full probes. These are reproducible
+bounded searches. Lean verifies the reduction, while the native
+enumeration is checked separately against small reference cases.
+Larger controllers, different divider histories and other passive
+storage units remain possible.

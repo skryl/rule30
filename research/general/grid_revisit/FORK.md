@@ -171,7 +171,18 @@ diagnostic. The physical state transition has its own Lean proof.
 * [Orbit](../../../Rule30/GridRevisitPhaseForkXorOrbit.lean) proves the raw
   register and armed cells, the intervention law and unbounded retention.
 
-The register and the growing delay coexist on the same signal. The delay
-has yet to control a later branch while preserving its unbounded value.
-The XOR plates supply a stream of operand bits set at initialization. The
-construction does not yet write an unbounded mutable memory.
+[Guard](../../../Rule30/GridRevisitPhaseForkXorGuard.lean) checks a 6,116-cell
+region of a single row. Whenever that check passes, the documented arm and
+next register tap follow for any surrounding cells. [Return](../../../Rule30/GridRevisitPhaseForkXorReturn.lean)
+proves that after a finite set of requests, any finite prefix of the register
+chain recurs on the same moving rays. The bound is 34 times a power of two
+whose exponent is the width of the required interval. It need not be the
+least period. At any guaranteed return, replacing the live tap with either
+value preserves that value on all later guaranteed returns to that ray, with
+its original operand. Other guard occurrences in between can carry different
+values. This recurrence does not supply a stationary halt detector.
+
+The register and the growing delay coexist on the same signal. The
+[conditional counter](COUNTER.md) uses an extra invariant on the register
+to branch on zero while passing the delay onward. General recurring
+zero tests after decrements remain open.

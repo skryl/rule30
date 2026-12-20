@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[Timeout and recharge](TIMEOUT.md) tests an unbounded pulse delay,
+conditionally reads fresh operands and forwards the new count to
+the next test with an all-time stationary detector.
+
 [Octave](OCTAVE.md) gives a stationary three-instruction halt test on
 two binary counters and separate indefinitely repeated eight-state
 transitions with moving one-hot outputs.
