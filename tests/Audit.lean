@@ -139945,3 +139945,49 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.Twice.Family.fixed
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.Twice.Family.periodic
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.state
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.triggers
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.live
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.raw
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.alarm
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.physical
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.finite
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.read
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.exact_time
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.exteriors
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.distance
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Reg.arith
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Reg.count
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Reg.pins
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Reg.early
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Reg.cycle
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.pressure
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.fly
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Port.congr
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Port.succ
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Port.start
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Reg.bound
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Live.read
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Live.report
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Live.step
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Live.repeat
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Pin.altered
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Pin.change
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Live.congr
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Port.replace
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Live.sample
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Live.edit
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Epoch.Rotor.Live.future
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.drop
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.later
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.below
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.normal
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.suffix
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.one
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.progress
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.enter
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Finite.quiet
+}

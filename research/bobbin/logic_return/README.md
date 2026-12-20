@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[A binary finite-state lower bound from two three-way modes](Valuation.md)
+
 [Four nine-sweep divisions and an exact restriction on data choices](PressureNine.md)
 
 [A 43-sweep stack operation and a 51-sweep three-way version](PressureShort.md)
