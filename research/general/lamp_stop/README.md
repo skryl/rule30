@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[Three moving registers](METER_CHAIN.md) share a generated NOR with a
+stationary program. The first register selects how to update the
+second, whose new value helps select the next operation on the third.
+
 [A generated three-bit instruction](METER_OCTET.md) updates a two-bit
 accumulator. Rule 30 writes both registers back together, ready for
 another operation on the same moving line.

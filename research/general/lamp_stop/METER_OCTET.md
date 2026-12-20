@@ -107,8 +107,9 @@ H' = H XOR carry
 
 For example, setting both to zero selects a NOR of two generated
 bits to toggle a third. The controller theorem covers all four
-settings. The two-bit instruction table above is proved for the
-setting with both high.
+settings. The two-bit instruction table above is for the
+setting with both high. The [three-register extension](METER_CHAIN.md)
+uses every setting with a different instruction table for each one.
 
 ## Lean and limits
 
