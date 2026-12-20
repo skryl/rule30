@@ -25,12 +25,11 @@ checks the input restriction, output and polynomial cost. This gives
 a lower bound for predicting Rule 30 from arbitrary initial rows.
 
 **[Can the number of states grow?](research/general/complexity/SWEEP.md)**
-A six-state machine stores its current state in a countdown.
-When it reaches zero, the orbit itself selects a new state. The
-[Lean proof](Rule30/ComplexitySix.lean) covers arbitrary finite branching
-programs of that width. The trigger preserves counts through eleven.
-Scaling that range and keeping the input pins independent are open steps
-toward deterministic logspace.
+A [ten-state machine](Rule30/ComplexityTen.lean) uses 19 distinct counts
+to run arbitrary finite branching programs of that width. A physical
+zero test can change the count. The [compiler](research/general/complexity/DRIFT.md)
+chooses a code that compensates for those changes. Reaching deterministic
+logspace still requires a family of growing widths and efficient input wiring.
 
 With [address generators](research/general/complexity/ADDRESSED.md)
 a small description can specify an exponentially long row. Predicting

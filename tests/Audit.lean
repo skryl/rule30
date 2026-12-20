@@ -152671,3 +152671,79 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rearm.Machine.changed
 #print axioms Rule30.LampStop.Carrier29.Rearm.intervention
 }
+audit_batch {
+#print axioms Rule30.Complexity.Sweep.Drift.stays
+#print axioms Rule30.Complexity.Sweep.Drift.Sensor.bounded
+#print axioms Rule30.Complexity.Sweep.Drift.Sensor.sparse
+#print axioms Rule30.Complexity.Sweep.Drift.Sensor.run
+#print axioms Rule30.Complexity.Sweep.Drift.Sensor.answer
+#print axioms Rule30.Complexity.Sweep.Drift.Sensor.program
+#print axioms Rule30.Complexity.Sweep.Drift.Sensor.cost
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.plus
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.swap
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.turn
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.swapBits
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.rotateBits
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.right
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.flip
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.inverse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.one
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.addAll
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.finish
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.run
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.compose
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.drive
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.length
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.exchange
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.identify
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.all
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.image
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.idempotent
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.countCollapse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.collapseAction
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.fibers
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.involution
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.SameFibers.after
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.countPlace
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.placeAction
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.correct
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.size
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Six.table
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Weight.Range.Sparse.time
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Weight.Range.Sparse.width
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Weight.Range.Sparse.used
+#print axioms Rule30.Complexity.Sweep.Drift.tenWorks
+#print axioms Rule30.Complexity.Sweep.Drift.ten
+#print axioms Rule30.Grid.Revisit.Majority.Trail.hand
+#print axioms Rule30.Grid.Revisit.Majority.Trail.launch
+#print axioms Rule30.Grid.Revisit.Majority.Trail.diverge
+#print axioms Rule30.Grid.Revisit.Majority.Trail.distinguish
+#print axioms Rule30.LampStop.Carrier29.Rearm.span_append
+#print axioms Rule30.LampStop.Carrier29.Rearm.agree
+#print axioms Rule30.LampStop.Carrier29.Rearm.probe
+#print axioms Rule30.LampStop.Carrier29.Rearm.flag
+#print axioms Rule30.LampStop.Carrier29.Rearm.trace
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.shoulderSize
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.phaseSplit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.splitWalk
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.one
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.two
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.three
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.again
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.last
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.restored
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.inversePanel
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.remaining
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.flatten
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.Wiring.switchContact
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.literal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.exchangePin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.selectPin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Logic.Store.Flow.Half.rotateLive
+}

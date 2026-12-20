@@ -1,6 +1,6 @@
 # A zero test that chooses the next state
 
-**Arbitrary three-state and six-state programs run on one Rule 30 orbit.**
+**Arbitrary three-state, six-state and ten-state programs run on one Rule 30 orbit.**
 A vertex chooses its destination using one input bit. Two different
 states can merge. On each visit a physical counter test controls the
 following arithmetic. The tick and output location depend only on
@@ -11,7 +11,12 @@ the number of layers d and the chosen machine.
 | [3](../../../Rule30/ComplexityThree.lean) | 0 through 5 | 292 | 88,140d + 13 | −40,518d − 13 |
 | [6](../../../Rule30/ComplexitySix.lean) | 0 through 11 | 306 | 307,260d + 13 | −141,312d − 13 |
 
-The [larger trigger](../../../Rule30/BobbinLogicTailPrimeWeightTwelve.lean)
+The [ten-state scan](DRIFT.md) uses a separate coding method. It only
+needs 19 selected counts and the sensor can change their values. A
+layer takes 2,005,560 ticks. Keeping the ordinary inputs independent
+remains open for all three scans.
+
+The [larger count-preserving trigger](../../../Rule30/BobbinLogicTailPrimeWeightTwelve.lean)
 uses 450 rays in total. Its 162-ray active region was found by looking
 for two states, one pulse period apart, differing in only one ray.
 [The checker](../../../Rule30/BobbinLogicTailPrimeWeightRange.lean)
@@ -102,7 +107,7 @@ under nonuniform positive projections**. Neither is assumed as an axiom.
 * [Range](../../../Rule30/ComplexityTrigger.lean). Provide a trigger
   at each width n, with polynomial cost. Its incoming marker is always
   false. It must preserve all counts below 2n and deliver an actual
-  control bit for the next instruction. The larger trigger covers n = 6.
+  control bit for the next instruction. The larger count-preserving trigger covers n = 6. With a [changing numeric code](DRIFT.md), this range condition can be weakened.
 * [Wiring](../../../Rule30/ComplexityLayout.lean). The precomputation
   of a later field must keep earlier and later variable inputs independent.
   One sufficient condition uses fixed time-dependent tiles which pass

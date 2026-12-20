@@ -86,10 +86,14 @@ def layout(layers, bits):
 
 
 def seed(layers, bits, backend="auto"):
-    raw = layout(layers, bits).build(backend)
-    width = len(raw)
     n = len(layers[0]) if layers else 3
-    if width != 27 + n*len(layers)*dimensions(n)[1]:
+    return shifted(layout(layers, bits), n*len(layers)*dimensions(n)[1], backend)
+
+
+def shifted(builder, length, backend="auto"):
+    raw = builder.build(backend)
+    width = len(raw)
+    if width != 27 + length:
         raise AssertionError("incorrect board size")
     # The proof starts the ordinary row two ticks into the moving frame.
     word = int(raw, 2)
@@ -101,20 +105,24 @@ def seed(layers, bits, backend="auto"):
 def sample_program(row, depth, backend="auto", *, width=3):
     active = device(width)
     ticks, span = dimensions(width)
-    duration = 24*width
-    if depth < 0 or len(row.data) != 27 + width*depth*span:
+    return sample_marks(row, width*depth, ticks, span, active.TRIGGER_TICKS,
+                        active.TRIGGER_WIDTH, 24*width, backend)
+
+
+def sample_marks(row, slots, ticks, span, trigger_time, trigger_span, duration, backend):
+    if slots < 0 or len(row.data) != 27 + slots*span:
         raise ValueError("invalid board or number of layers")
     windows = []
-    for j in range(width*depth):
+    for j in range(slots):
         # Read the count and live bit entering the arithmetic block.
-        tick = j*ticks + active.TRIGGER_TICKS - 2
-        ray = 16 + j*span + active.TRIGGER_WIDTH
+        tick = j*ticks + trigger_time - 2
+        ray = 16 + j*span + trigger_span
         windows.extend((tick+i, tick+i-ray+1, 2) for i in range(duration))
-    t = width*depth*ticks + 13
-    windows.append((t, t-(26+width*depth*span), 1))
+    t = slots*ticks + 13
+    windows.append((t, t-(26+slots*span), 1))
     engine, result = sample(row, windows, backend)
     controls = []
-    for j in range(width*depth):
+    for j in range(slots):
         word = "".join("2" if x == "1" else y for x, y in result[duration*j:duration*(j+1)])
         count = 0
         while word.startswith(branch.prime.Q):

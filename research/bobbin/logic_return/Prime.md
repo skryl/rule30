@@ -307,3 +307,27 @@ python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_range
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_range.py
 lake build Rule30.BobbinLogicTailPrimeWeightTwelve
 ~~~
+
+## Ten positions using gaps of one or two
+
+The [sparse sensor](../../../Rule30/BobbinLogicTailPrimeWeightSparse.lean)
+uses these nineteen physical counts in order.
+
+~~~text
+0  1  3  4  6  7  9  11  12  13  14  15  16  17  18  19  21  23  25
+~~~
+
+On the first count the sensor returns 2 and sets the carry. On every
+other count it returns the previous count plus two and clears the
+carry. A following debit of two moves each unselected state back one
+position. For example, count 21 yields 21 at the sensor exit, then 19
+after the debit. Count 19 yields 20 at the exit, then 18. The selected
+zero case can use its carry to enter a later position determined by a
+branch instruction.
+
+This flexibility avoids having to preserve every incoming delay. The
+same 854-cell device runs in 576 ticks in all nineteen cases. The
+[replay](../../general/complexity/sparse.py) checks the endpoints and
+combines this sensor with arithmetic instructions. The theorem leaves
+the response to unlisted counts open. Finding such sequences of
+unbounded length under polynomial resource bounds is still open.
