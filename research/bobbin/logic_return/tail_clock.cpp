@@ -18,6 +18,16 @@ constexpr const char *routes[8] = {
 };
 int previous[5*states], viable[states];
 string divider[8];
+bool returning=false;
+
+// On an echo the terminal may return up to three extra twos and
+// must then agree after one sweep. At every cut the projected
+// multiplier and terminal have incomparable prefixes. See Tail.Front.
+bool conflict(const string &y, const string &t) {
+    if (!returning) return false;
+    auto a=image(y), b=image(t);
+    return a.compare(0,b.size(),b)==0 || b.compare(0,a.size(),a)==0;
+}
 
 string step(int p, const string &w) {
     return translate(image(w),p);
@@ -138,7 +148,7 @@ struct Cut {
 
     bool survives(int n) const {
         if (x==unit) return true;
-        if (x.empty() || y.empty() || t.empty() || shift(x) || shift(y))
+        if (x.empty() || y.empty() || t.empty() || shift(x) || shift(y) || conflict(y,t))
             return false;
         if (x.size()>6 && x.find('3')==string::npos && y.find('3')==string::npos &&
             t.find('3')==string::npos) return periodic(n);
@@ -159,6 +169,7 @@ struct Search {
         string w(rev.rbegin(),rev.rend());
         int d=(8-root)%5;
         string normalized=translate(w,5-root);
+        if (returning && (normalized.empty() || normalized.front()=='1')) return;
         std::array<string,8> path, output, pending;
         int arm=0;
         for (int j=0; j<8; ++j) {
@@ -169,12 +180,13 @@ struct Search {
             string t=translate(normalized,p);
             string h(1,char('0'+p));
             for (const char *s=routes[j]+1; *s; ++s) {
+                if (conflict(y,t)) break;
                 p=(*s-'0'+5-shift(t))%5;
                 h+=char('0'+p);
                 y=step(p,y);
                 t=step(p,t);
             }
-            if (!Cut{divider[j],y,t}.survives(std::min(extra,3))) continue;
+            if (h.size()!=10 || !Cut{divider[j],y,t}.survives(std::min(extra,3))) continue;
             pending[j]=y;
             arm |= j>=5 ? 2 : 1;
             path[j]=h;
@@ -226,6 +238,11 @@ int main(int argc, char **argv) {
         int mass=argc>1?std::stoi(argv[1]):7, extra=argc>2?std::stoi(argv[2]):4;
         if (mass<0 || mass>26 || extra<0 || extra>32)
             throw std::invalid_argument("expected mass 0..26, extra 0..32");
+        if (argc>3) {
+            if (argc!=4 || string(argv[3])!="--return")
+                throw std::invalid_argument("optional flag is --return");
+            returning=true;
+        }
         Search search{};
         search.extra=extra;
         search.walk(init(),mass);

@@ -137300,3 +137300,53 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Renew.diagnostic
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Renew.common
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.Starts.trans
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.Starts.cancel
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.Starts.size
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.Starts.left
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.Starts.emit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.Starts.move
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.carries
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.within
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.emitted
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.single
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.raised
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.grow
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.apart
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.notShort
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.disjoint
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.drift
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Front.rejected
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Renew.select
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Renew.either
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Renew.nor
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.cone
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.beyond
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.immune
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Format.guarded
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.blocks
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.indexed
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.mounted
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.contact
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.complete
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.original
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.fixed
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.charged
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.small
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.capacity
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.earliest
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.finite
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.enter
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.wait
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.leave
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.trial
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.state3
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.state4
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.completeRead
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.result
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.intervention
+#print axioms Rule30.TrackSpool.Quotient.Delay.Trail.Pair.identified
+}

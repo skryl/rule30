@@ -101,3 +101,50 @@ clock certificates and check all 32 local inputs with four different
 single-cell interventions. The scripts produce the finite data verified
 by the Lean kernel. The [replay](octave_rank_replay.py) runs the actual
 cellular automaton independently of those proof checks.
+
+## Four more operations on neighboring cells
+
+On the branch b = c = 0, two additional western sites and a fourth
+independent input w produce a literal gate. The four operands are now
+a, d, v and w. At T + 24 moving positions −31 through −28 hold
+
+```text
+w   d   f   1       with f = v XOR NOT a
+```
+
+The first three cells can take all eight possible combinations.
+One Rule 30 tick maps them to `w XOR (d OR f), NOT d, NOT f`.
+The next tick uses this new triple immediately. The first cell
+then holds the parity of a, d, v and w. The same four-site format
+has returned, including the one on the right. Two further ticks
+leave the first cell equal to w toggled precisely when v is zero
+and a equals d.
+
+[The local gate](../../../Rule30/LampStopOctaveRankLiteralGate.lean)
+accepts every simultaneous replacement of all three operands with
+arbitrary cells on either side. The
+[physical chain](../../../Rule30/LampStopOctaveRankLiteral.lean)
+proves that the original orbit supplies both gates, including when
+the first contact bit a is forced. The
+[bank](../../../Rule30/LampStopOctaveRankLiteralBoard.lean) uses four
+independent weighted input slots. Additional weights scaled by 4096
+carry high delay data without changing the low commands.
+
+An [alternative layout](../../../Rule30/LampStopOctaveRankLiteralTail.lean)
+protects every letter of an arbitrary suffix through T + 28. Its marker
+at contact is excluded from every earlier tick. The suffix still needs
+physical transport to another instruction. All the gate positions and
+the contact marker move. This is a finite instruction sequence.
+
+```sh
+python -m research.general.lamp_stop.octave_rank_literal_replay 1011
+python -m research.general.lamp_stop.octave_rank_literal_replay 1011 --flip
+python -m research.general.lamp_stop.octave_rank_literal_replay 1 --whole
+python -m unittest discover -s tests/python/general -p test_lamp_stop_rank_literal.py
+```
+
+The [local replay](octave_rank_literal_replay.py) starts with the
+58-cell contact window. Flipping a in the first example changes the
+parity from one to zero. The whole-board example is a smaller bank
+with a variable a and fixed d, v, w = 0, 1, 1. Its AVX-512 run reaches
+contact at tick 1044626.

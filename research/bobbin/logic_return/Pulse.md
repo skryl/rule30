@@ -229,3 +229,32 @@ Each output line gives the zero-based index in the eight-prefix
 list, terminal displacement, image at cursor zero, ten passive phases
 and the terminal word after those ten phases. The summary goes to
 standard error.
+
+## A stronger test for a returning terminal
+
+Suppose T must return, preceded by at most three extra twos. Its
+next-sweep image suffices for this agreement. The multiplier Y and
+T always have the same entering phases. If either one's emission
+starts with the other one's whole emission, the same prefix relation
+holds at every later cut.
+
+At return, Y is five twos. If Y's emission is a prefix of T's, at
+least two copies must survive after subtracting the three possible
+deposits. Repeating the argument forces arbitrarily many copies
+inside the fixed initial T. In the other direction T would have to
+consist entirely of copies of Y after one sweep, leading to the
+same contradiction. [Lean checks both directions at every cut](../../../Rule30/BobbinLogicTailFront.lean).
+
+Adding `--return` enables this filter. At 28 extra decisions it
+reduces the 148 surviving terminal seeds through mass twelve to
+eight, represented by 19 prefix records. Only `341403423` survives
+through mass eleven. For that seed a separate native search to
+middle mass twenty found four middle words satisfying the first ten
+phases on both branches. [Lean rejects those four pairs](../../../Rule30/BobbinLogicTailNine.lean)
+on the true branch within thirteen autonomous sweeps. The enumeration
+is native and the four individual rejections are kernel-checked.
+
+```sh
+lake build Rule30.BobbinLogicTailNine
+/tmp/tail-clock 12 28 --return
+```

@@ -67,7 +67,7 @@ class Clock(unittest.TestCase):
             runner = Path(tmp)/'clock'
             subprocess.run(['g++', '-std=c++17', '-O3', '-march=native', str(src),
                             '-o', str(runner)], check=True)
-            result = subprocess.run([str(runner), '9', '16'], text=True,
+            result = subprocess.run([str(runner), '9', '16', '--return'], text=True,
                                     capture_output=True, check=True)
         lines = result.stdout.splitlines()
         self.assertEqual(len(lines), 2)
@@ -80,6 +80,9 @@ class Clock(unittest.TestCase):
             y = '2'
             seen = ''
             for p in map(int, path):
+                a = send(0, tuple(map(int, y))).ones
+                b = send(0, t).ones
+                self.assertNotEqual(a[:len(b)], b[:len(a)])
                 q, t = send(p, t)
                 y = row(p, y)
                 seen += str(q)
