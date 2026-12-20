@@ -2,7 +2,7 @@ import Rule30.LampStopMeterLiveCausal
 import Rule30.GridRevisitVisitDispatchReuse
 
 /-!
-Recurrent-dispatch high output on the even low phase, including
+Recurrent-dispatch high output on both low phases, including
 the surrounding digits needed to begin a physical return to the west.
 The later proof adds material only strictly west of ray 35.
 -/
@@ -21,13 +21,13 @@ namespace Dispatch.Return
 
 def date (j : Nat) := time j+23
 def phase := (history.reverse.take 11).reverse
-def code (d : Bool) : Nat := 0x25b8b8f06+2^35*d.toNat
-def origin (d : Bool) := epoch false false d+1
-def response (d : Bool) :=
+def code (b d : Bool) : Nat := (if b then 0x5b8b8f06 else 0x25b8b8f06)+2^35*d.toNat
+def origin (b d : Bool) := epoch false b (d ^^ b)+1
+def response (b d : Bool) :=
   Repeat.manyBits phase
-    (Repeat.manyBits (stack (origin d%64)) (page (index (origin d/64))))
+    (Repeat.manyBits (stack (origin b d%64)) (page (index (origin b d/64))))
 
-theorem check (d : Bool) : response d%2^36=code d := by cases d <;> decide +kernel
+theorem check (b d : Bool) : response b d%2^36=code b d := by cases b <;> cases d <;> decide +kernel
 
 variable {j k a : Nat} {d : Bool}
 
@@ -46,30 +46,29 @@ theorem snapshot (a j : Nat) :
   rw [limit a i _ (by unfold i;omega),show date j=time (j+1)+11 by unfold date time;omega,
     steps_add,Repeat.before,b,f.2,←Nat.add_assoc]
 
-theorem bits (h : a+17+j=sum false (2*k)) (r : Nat) (l : r<36) :
-    strip a (date j) r=(code (odd k)).testBit r := by
-  have eq : (a+17+j+1)%32768=origin (odd k) := by
-    unfold origin epoch which odd
-    unfold sum which at h
-    simp only [Bool.false_eq_true,if_false] at h
-    by_cases z : k%2=1
-    · simp [z];omega
-    have q : k%2=0 := by omega
-    simp [q];omega
+theorem next (k : Nat) : odd ((k+1)/2)=(odd (k/2) ^^ odd k) := by
+  simpa [Bool.toNat] using (arithmetic k false).2
+
+theorem bits (h : a+17+j=sum false k) (r : Nat) (l : r<36) :
+    strip a (date j) r=(code (odd k) (odd ((k+1)/2))).testBit r := by
+  have eq : (a+17+j+1)%32768=origin (odd k) (odd ((k+1)/2)) := by
+    rw [h,Nat.add_mod,epoch_eq,origin,next,Bool.xor_assoc,Bool.xor_self,Bool.xor_false]
+    cases odd k <;> cases odd (k/2) <;> decide
   let v := a+17+j+1
+  let z := origin (odd k) (odd ((k+1)/2))
   have w := grid (v/64)
-  rw [show index (v/64)=index (origin (odd k)/64) by
-    apply Fin.ext;unfold index v;simp only;omega] at w
-  have u := fillLocalMany w (stack (origin (odd k)%64))
-  rw [add,show 64*(v/64)+origin (odd k)%64=a+17+j+1 by unfold v;omega] at u
+  rw [show index (v/64)=index (z/64) by
+    apply Fin.ext;unfold index v z;simp only;omega] at w
+  have u := fillLocalMany w (stack (z%64))
+  rw [add,show 64*(v/64)+z%64=a+17+j+1 by unfold v z;omega] at u
   rw [snapshot,fillLocalMany u phase _ l,Repeat.many_ok,Repeat.many_ok,
     ←check, Nat.testBit_mod_two_pow,decide_eq_true l]
   rfl
 
-theorem high (h : a+17+j=sum false (2*k)) :
-    strip a (date j) 35=odd k := by
+theorem high (h : a+17+j=sum false k) :
+    strip a (date j) 35=odd ((k+1)/2) := by
   rw [bits h _ (by decide)]
-  cases odd k <;> decide
+  cases odd k <;> cases odd ((k+1)/2) <;> decide
 
 end Dispatch.Return
 end Rule30.Grid.Revisit.Visit

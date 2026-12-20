@@ -98,7 +98,7 @@ to verify them without writing. The [Makefile](../Makefile) target
 | [Reading a cyclic tag queue at successive returns](compass_queue/README.md) | 78 | 73 |
 | [Compiling two counters into eight cyclic tag rules](double_relay_bobbin_track/README.md) | 155 | 150 |
 | [Reading the eight-rule system from moving cells and fixed columns](track_pair_read/README.md) | 7 | 11 |
-| [Halting signals and recurring patterns on eight-rule runs](track/README.md) | 66 | 106 |
+| [Halting signals and recurring patterns on eight-rule runs](track/README.md) | 66 | 107 |
 
 ### Cyclic tag systems
 
@@ -106,7 +106,7 @@ to verify them without writing. The [Makefile](../Makefile) target
 | --- | ---: | ---: |
 | [Encoding four-letter tag tables in eight phases](tag/README.md) | 1 | 1 |
 | [Stationary reads of generated queues](cyclic/README.md) | 27 | 27 |
-| [Feedback and delayed decisions in a five-rule queue](bobbin/README.md) | 43 | 147 |
+| [Feedback and delayed decisions in a five-rule queue](bobbin/README.md) | 43 | 149 |
 | [Circuits and return times in the five-rule queue](forward_loom_bobbin/README.md) | 41 | 40 |
 | [Encoding two counters with five binary appendants](penta/README.md) | 65 | 63 |
 | [How a generated bit selects the next append](tag_relay/README.md) | 14 | 16 |
