@@ -28,12 +28,25 @@ opposite answers. To repeat the operation, an external process still
 reads the display, selects letters and loads a new board. **The missing
 step is to make those transfers happen on one unedited Rule 30 orbit.**
 
+A [five-input gate drives a repeating alarm](research/general/lamp_stop/BELL_EIGHTEEN.md).
+Three fixed low inputs give NOR of the other two. Check for `1110110`
+at sites −24 through −18 and a high at −8. When both inputs are low,
+the first alarm occurs at tick 35 + 36n and repeats every 18 ticks.
+For the other three inputs it never occurs. The installation sets n.
+A [related 18-tick detector](Rule30/LampStopBorrowBellEighteenSample.lean)
+works with any supplied rewrite of the eight-rule source. It sounds
+on exactly the selected halting rewrite. Each rewrite still needs a
+separate initial row.
+
 A separate construction has a [stationary clock-break detector](Rule30/BobbinLogicTailBoundaryPulsePostLive.lean).
 Check sites −795 through −771 each tick for `0000100101010000010101101`.
 On the perpetual clock that word never appears. On a finite countdown
 with parameter m it appears at tick 1,896m + 1,440. The backgrounds
-are the same. The initial patch still chooses the kind of run.
-Connecting the break to the universal program is open.
+are the same. [One initial cell](Rule30/BobbinLogicTailBoundaryPulsePostPair.lean)
+can choose between the two. On a shifted clock we can also [force a
+break](Rule30/BobbinLogicTailBoundaryPulsePostLate.lean) by lowering
+one cell during a test run. Getting a universal computation to trigger
+its own alarm is open.
 
 A [generated letter](research/track/spool/spindle_watch_fifo_tap.md)
 from a supplied command now drives a **two-slot queue** on the same
@@ -150,9 +163,16 @@ admits exactly two shorter descriptions from a single high. At ticks
 for whether any seed of span B can still give multiple copies is
 2t ≤ B, with two extra ticks if B has remainder 2 modulo 3. A
 32-cell seed can reach tick 18. No 33-cell seed can reach tick 17.
+Only [two seed families](Rule30/BlankCodeTerminal.lean) reach any
+tick t ≥ 17 with 2t > B.
 
 ### What can already run on one board?
 
+* **Run a counter program.** A [finite instruction list](research/bobbin/relay/TWENTY_THREE_PAIR_TRIO_BRANCH.md)
+  can shift an unbounded count or test for zero and write one of two
+  constants. Try `assign(2,0), +1, −1, assign(0,1)`. Rule 30 takes
+  0 → 2 → 3 → 2 → 1 and 3 → 0 → 1 → 0 → 0 on separate boards using
+  the same commands. Afterward it reports zero on a moving line.
 * **Reload a countdown.** A [physical test](research/general/grid_revisit/VISIT_QUAD_MEET_LOOP.md)
   chooses the entire next count, including a positive reload from zero.
   Any legal repeating program runs indefinitely. Its possible reloads

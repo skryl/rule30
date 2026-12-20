@@ -66,8 +66,16 @@ const widthProof=(file,name,line)=>[file,name,"3a46716231a49d0df36041861d1d98820
 
 const signalProof=(file,name,line)=>[file,name,"a8f622c719ed742486e3e12b66df1fcd8373ce26",line];
 
+const receiverProof=(file,name,line)=>[file,name,"f8e1374679b538f2867e8e6fc165a991f6102ed3",line];
+
 export const currentProofs={
   simulation:[
+    ["How long can identical copies survive?",[
+      ["An exact cutoff at each starting width","At tick t ≥ 17, some seed of width B splits into multiple disjoint copies if and only if 2t ≤ B, with two extra ticks when B has remainder 2 modulo 3. The copies may have unequal gaps.",receiverProof("BlankCodeExactSpan","exactSpan",67)],
+      ["Only two exceptional seed families","For t ≥ 17 and 2t > B every surviving seed, up to translation, has one of two forms. Repeat 100 and append 11, or repeat 101110 and append 11000001110011001. Each family has its own deadline.",receiverProof("BlankCodeTerminal","classify",31)],
+      ["Exactly one seed at the limit","Once 2t exceeds B + 2, only the first family can work. With B = 35, exactly two seeds work at t = 18, one at t = 19 and none from t = 20 on.",receiverProof("BlankCodeTerminal","optimal",42)],
+      ["Reading the remainder from the gaps","A reverse scan checks all 96 possible leading words of length thirteen. Two can return the carry to zero. The number of intervening blanks then fixes a residue modulo three.",receiverProof("BlankCodeResidue","accepted",56)],
+    ]],
     ["What if the copies can start anywhere?",[
       ["Exactly two exceptional rows","Allow arbitrary blank gaps between disjoint copies of one word of width at least two. From a single high, the only shorter representations occur at ticks 3 and 7. Both use the word 11.",signalProof("BlankCodeExceptions","Copies.classify",29)],
       ["Use tick seven to predict every late repetition","From a finite seed, disjoint copies at any tick t ≥ 17 exist precisely when the tick-seven row already splits into copies with gaps at least 2(t−7). The earlier word may be shorter.",signalProof("BlankCodeSchedule","Repeated.schedule",29)],
@@ -108,6 +116,12 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["What a generated eight-rule letter can control",[
+      ["A physical first-letter test","A generated bit answers whether the first rewrite puts the selected final letter at the head. It can feed two moving outputs. A different rewrite still uses a separately prepared board.",receiverProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestReport","head",56)],
+      ["A second channel can be enabled or silenced","Every four ticks two moving cells give the stored result and its AND with a fixed enable. The result persists indefinitely.",receiverProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestReport","cells",42)],
+      ["A live result gates a neighboring bit","On a related path, a high result keeps a neighboring inlet bit and a low result erases it. The channel remains in that state at every four-tick return.",receiverProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestLatch","channel",46)],
+      ["Trace the connection to the source","Changing the generated source bit in a separate run changes both output paths according to the same intervening gate program. This tests the causal path within one prepared step.",receiverProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestCausal","influence",65)],
+    ]],
     ["A generated bit reaches a stationary register",[
       ["Launch a signal from five literal inputs","Five independent input bits determine a moving control on one orbit. It also drives a gate on each new segment of its path. Material beyond the input can be arbitrary.",signalProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnQuartDuetForkGate","circuit",35)],
       ["Use the bit at a fixed station","The initial placement sets the travel time. The generated bit enters a stationary register at site 7, ready for its next program.",signalProof("LampStopBorrowToggleContactForkRun","land",65)],
@@ -471,6 +485,18 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["What can trip a stationary clock?",[
+      ["A single input selects a finite or infinite wait","Two starting rows differ at just one site. Its value selects between eternal silence and a delayed 25-cell alarm. The delay can grow without bound. The preparation still supplies this choice.",receiverProof("BobbinLogicTailBoundaryPulsePostPair","eventual",76)],
+      ["Where the two initial rows differ","The sole input cell is at site 1,014 + 1,064m. Changing it keeps the two periodic backgrounds and all other cells identical.",receiverProof("BobbinLogicTailBoundaryPulsePostPair","only",28)],
+      ["One point on the running clock is sensitive","At every tick 1,896k, change the high at site −5 to a low on a separate trial. The same detector fires 1,488 ticks later. The unedited perpetual clock stays silent.",receiverProof("BobbinLogicTailBoundaryPulsePostLate","anyBeat",51)],
+      ["An early break on a finite countdown","The same intervention during each positive beat brings the alarm forward. The original countdown has no alarm through that date. We still need a computation to generate the change.",receiverProof("BobbinLogicTailBoundaryPulsePostLate","positive",57)],
+    ]],
+    ["From a computed gate to a permanent alarm",[
+      ["Five inputs control an infinite train of alarms","The gate includes NOR by setting three inputs low. A true result triggers the same eight-site detector at tick 35 + 36n and every 18 ticks afterward. A false result never triggers it. The initial layout sets n.",receiverProof("LampStopBorrowBellEighteenSignal","alarm",87)],
+      ["The first computed cell","At tick eight one cell holds the complement of the gate output. Changing the five input bits changes no other part of the initial row.",receiverProof("LampStopBorrowBellEighteenSignal","written",78)],
+      ["Testing the signal in flight","Change one cell of the traveling result in a separate run. Every later scheduled alarm changes to the opposite answer. No edits occur in the original run.",receiverProof("LampStopBorrowBellEighteenFlip","flipped",73)],
+      ["A signed sum can start a repeating alarm","A separate receiver checks a signed pulse calculation with nonnegative result. It gives an infinite 18-tick train precisely on the zero branch. The tape geometry fixes the first possible date.",receiverProof("LampStopBorrowBellEighteenSigned","zero",36)],
+    ]],
     ["A stationary alarm for the end of a countdown",[
       ["Listen at the same 25 cells on every tick","A single word on sites −795 through −771 occurs for every finite countdown and never for the perpetual clock. The initialization chooses which input to install. A universal alarm would have to follow a live computation.",signalProof("BobbinLogicTailBoundaryPulsePostLive","contrast",102)],
       ["The countdown looks exactly like the clock","Start with countdown parameter m. At every site at or west of −574, the two runs agree through tick 1,896m + 11.",signalProof("BobbinLogicTailBoundaryPulsePostLive","agree",77)],
@@ -876,6 +902,14 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["A script that updates an unbounded count",[
+      ["A generated bit can clear the entire count","Two literal inputs u and v compute u OR NOT v at tick six. High clears the count and low preserves it. Both outcomes restore the identical following tape after 168 ticks.",receiverProof("GridRevisitVisitQuadPulseBeatMeetEchoForkRun","run",83)],
+      ["An instruction can write either of two values","For any count, an assignment writes u when the count is zero and v otherwise. The two constants are loaded in advance. The current count selects the answer.",receiverProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioBranch","test",93)],
+      ["Another instruction adds or subtracts","A signed shift adds any chosen nonnegative amount or subtracts one from a positive count. The output uses the original representation, ready for another instruction.",receiverProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioBranch","move",98)],
+      ["The same exteriors work for every finite program","Each legal finite list runs from one finite change to a fixed pair of exteriors. The western period has 632 cells. The eastern background is blank.",receiverProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioBranchPhysical","finite",39)],
+      ["A moving pin reveals the live count","The instruction bit repeats at 48-tick intervals on one moving ray until the count is reached. The next reading is its complement. These samples are optional observations.",receiverProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioBranchRead","read",84)],
+      ["Keep reporting after the last instruction","On every idle cycle a raw cell is high exactly when the final count is zero. Reports are 408 ticks apart and move 224 sites west each cycle.",receiverProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioBranchPhysical","reports",76)],
+    ]],
     ["Branch, reload and test again",[
       ["A physical decision chooses the next count","Wait k turns on a countdown h with k ≤ h. The generated bit is high if h exceeds k and the enable bit is set. It selects either of two stored replacement counts, even when h is zero.",signalProof("GridRevisitVisitQuadPulseBeatMeetLoop","Machine.step",72)],
       ["Infinite chains on periodic stock","Every legal, eventually repeating program can run on fixed periodic exteriors shared across initial counts. All subsequent reloads draw from a finite list for that program.",signalProof("GridRevisitVisitQuadPulseBeatMeetLoopPeriodic","periodic",28)],
