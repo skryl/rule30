@@ -13,6 +13,10 @@ the run. A periodic program containing comparisons has bounded gaps
 between resets, so this alone cannot supply unbounded memory through
 repeated tests. A stationary halt detector and universality remain open.
 
+A [separate countdown](TWENTY_THREE_SATURATE.md) now retains an
+independent two-bit phase and one data bit while subtracting from
+the pulse count. The generated zero contact changes the next write.
+
 ## Replay
 
 ```sh

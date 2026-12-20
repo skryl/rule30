@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[Start a calculation with two request streams](METER_DISPATCH.md).
+A generated NAND launches arithmetic, with one stationary result word
+and all-time silence when no requests coincide.
+
 [Test intersection](METER_INTERSECT.md) with independent 20-cell fields.
 A single word signals the first shared one or a successful table lookup.
 
