@@ -239,3 +239,7 @@ give the proofs. The launch condition depends only on F and G.
 The weights can redirect the read but cannot suppress a successful
 launch. Each run traverses one prefix. Writing a new weight and
 consulting it in a later pass remains open.
+
+[Prefix parity](RANK.md) uses the same two-speed slots to start a
+recurring physical choice between two marker positions. Its first
+stationary bit depends on all payloads before the match.

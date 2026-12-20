@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Independent senders that sort bits by deadline](Broadcast.md)
+
 [One ratio that could exclude all fixed-cost unary countdowns](Power.md)
 
 [How much a returning controller can hide](Normal.md)
