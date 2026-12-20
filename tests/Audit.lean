@@ -137589,3 +137589,65 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Five.Emit.reflects
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Five.Emit.causal
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Pass.table
+#print axioms Rule30.TrackSpool.Spindle.Pass.Letter.read
+#print axioms Rule30.TrackSpool.Spindle.Pass.Record.read
+#print axioms Rule30.TrackSpool.Spindle.Pass.Letter.clear
+#print axioms Rule30.TrackSpool.Spindle.Pass.action
+#print axioms Rule30.TrackSpool.Spindle.Pass.reset
+#print axioms Rule30.TrackSpool.Spindle.Pass.Stock.first
+#print axioms Rule30.TrackSpool.Spindle.Pass.Stock.window
+#print axioms Rule30.TrackSpool.Spindle.Pass.Stock.wide
+#print axioms Rule30.TrackSpool.Spindle.Pass.Stock.again
+#print axioms Rule30.TrackSpool.Spindle.Pass.Stock.send
+#print axioms Rule30.TrackSpool.Spindle.Pass.size
+#print axioms Rule30.TrackSpool.Spindle.Pass.initial
+#print axioms Rule30.TrackSpool.Spindle.Pass.beforeSlot
+#print axioms Rule30.TrackSpool.Spindle.Pass.afterSlot
+#print axioms Rule30.TrackSpool.Spindle.Pass.Lane.step
+#print axioms Rule30.TrackSpool.Spindle.Pass.Lane.run
+#print axioms Rule30.TrackSpool.Spindle.Pass.Lane.literal
+#print axioms Rule30.TrackSpool.Spindle.Pass.here
+#print axioms Rule30.TrackSpool.Spindle.Pass.there
+#print axioms Rule30.TrackSpool.Spindle.Pass.floor
+#print axioms Rule30.TrackSpool.Spindle.Pass.head
+#print axioms Rule30.TrackSpool.Spindle.Pass.Lane.transfer
+#print axioms Rule30.TrackSpool.Spindle.Pass.fit
+#print axioms Rule30.TrackSpool.Spindle.Pass.Bank.tail
+#print axioms Rule30.TrackSpool.Spindle.Pass.Bank.head
+#print axioms Rule30.TrackSpool.Spindle.Pass.outside
+#print axioms Rule30.TrackSpool.Spindle.Pass.installed
+#print axioms Rule30.TrackSpool.Spindle.Pass.readRec
+#print axioms Rule30.TrackSpool.Spindle.Pass.Bank.bytes
+#print axioms Rule30.TrackSpool.Spindle.Pass.Bank.records
+#print axioms Rule30.TrackSpool.Spindle.Pass.kept
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Pass.half
+#print axioms Rule30.TrackSpool.Spindle.Pass.turn
+#print axioms Rule30.TrackSpool.Spindle.Pass.sizeRetained
+#print axioms Rule30.TrackSpool.Spindle.Pass.mounted
+#print axioms Rule30.TrackSpool.Spindle.Pass.Letter.phase
+#print axioms Rule30.TrackSpool.Spindle.Pass.high
+#print axioms Rule30.TrackSpool.Spindle.Pass.phases
+#print axioms Rule30.TrackSpool.Spindle.Pass.round
+#print axioms Rule30.TrackSpool.Spindle.Pass.epochs
+#print axioms Rule30.TrackSpool.Spindle.Pass.fixed
+#print axioms Rule30.TrackSpool.Spindle.Pass.aligned
+#print axioms Rule30.TrackSpool.Spindle.Pass.all
+#print axioms Rule30.TrackSpool.Spindle.Pass.fixedInput
+#print axioms Rule30.LampStop.Borrow.Double.Ready.opened
+#print axioms Rule30.LampStop.Borrow.Double.Open.cell
+#print axioms Rule30.LampStop.Borrow.Double.Open.replace
+#print axioms Rule30.LampStop.Borrow.Double.Open.observe
+#print axioms Rule30.LampStop.Borrow.Double.Open.finish
+#print axioms Rule30.LampStop.Borrow.Double.Ready.rebase
+#print axioms Rule30.LampStop.Borrow.Double.Open.signal
+#print axioms Rule30.LampStop.Borrow.Double.intervention
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Loop.driver
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Loop.forever
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Loop.replace_forever
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Loop.pin
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Loop.background
+}

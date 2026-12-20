@@ -1,5 +1,8 @@
 # A new write on every pass controls the eventual return
 
+[Serial subtraction](BORROW.md) propagates a one-cell borrow across
+an arbitrary operand and restarts on the exact suffix after every slot.
+
 [Three-bit compaction](RANK.md) writes an equally spaced unary count,
 uses that new count to toggle a fourth operand and updates a fifth
 operand four ticks later.
