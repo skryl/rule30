@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A stationary detector](METER_STATION.md) receives OR or NAND after
+arbitrarily many arithmetic returns. The same ten cells suffice for
+both gates, and every negative input stays silent forever.
+
 [A generated NOR chooses arithmetic](METER_ROLL.md) on every return.
 The current data chooses increment or decrement. Every second return
 also gives a controlled toggle by the XNOR of the two original inputs.

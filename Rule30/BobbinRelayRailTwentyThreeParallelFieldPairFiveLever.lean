@@ -1,0 +1,175 @@
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldPairFiveCompile
+
+namespace Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel
+open RingScan
+open Ruler (frame)
+set_option Elab.async false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 14000000
+set_option exponentiation.threshold 2048
+
+/-!
+The one-site switch uses a different fifth state, a pulse followed by marker one. A 118-ray head is shared by both command values except for its first raw site. Seven local certificates give a common 76-tick history at the receiver.
+-/
+
+namespace Field.Pair
+open Fifteen Branch Pick Short Twin Stage Growth
+open Carry Shadow.Control Counter
+open Ripple (history)
+
+variable {x s : Tape} {n i k t r : Nat} {b h : Bool} {p : Bits}
+
+namespace Five
+open Link
+
+variable {x s : Tape} {n : Nat} {j : Fin 5}
+
+namespace Lever
+
+variable {b : Bool}
+
+def tag (j : Digit) := if j=4 then pair 1 else pair j
+def LiveState (x : Tape) (n : Nat) (j : Digit) := Meter.State x n (count j) (tag j)
+def incoming (j : Digit) := (stack (count j)).reverse ++ label (tag j)
+
+theorem arrive (h : LiveState x n j) : Future x n (incoming j) := by
+  apply h.initial.future.join
+  rw [List.length_reverse,stack,train_size]
+  exact h.launch.future
+
+def change : Bool → Map
+  | false,0 => 4
+  | false,1 => 1
+  | false,2 => 0
+  | false,3 => 3
+  | false,_ => 2
+  | true,0 => 2
+  | true,1 => 0
+  | true,2 => 1
+  | true,3 => 4
+  | true,_ => 3
+
+def word (b : Bool) : Nat := 0x32db8791b33cd1c1a65da1a3feec70+b.toNat
+def lead := (digits "2122121212120020201220021221212121212120202020202021221212201220212012201220").reverse
+
+def t1 : Bool → Digit → Trace
+  | false,0 => digits "12212002122120002020"
+  | false,1 => digits "1221200212212121212002020"
+  | false,2 => digits "12212002122121212221212"
+  | false,3 => digits "122120021221201212212"
+  | false,_ => digits "1221200212212121212020122201220021212"
+  | true,0 => digits "122120021221212220212"
+  | true,1 => digits "1221200212212121222121220"
+  | true,2 => digits "122120021221212121200212"
+  | true,3 => digits "12212002122120202001220"
+  | true,_ => digits "1221200212212121222020122012201220122"
+
+def t2 : Bool → Digit → Trace
+  | false,0 => digits "1220212122221212201220122012201220"
+  | false,1 => digits "12202121222212122012201220002122120"
+  | false,2 => digits "122021212222121220122012200001212020"
+  | false,3 => digits "122021212222121220122012200002020"
+  | false,_ => digits "1220212122221212201220122000202012212122121220012"
+  | true,0 => digits "122021212222121220122012201212120202"
+  | true,1 => digits "122021212222121220122012200001212020"
+  | true,2 => digits "12202121222212122012201220002122120"
+  | true,3 => digits "122021212222121220122012201220122020"
+  | true,_ => digits "12202121222212122012201220000202012212002122220"
+
+def t3 : Bool → Digit → Trace
+  | false,0 => digits "21221212200020202002020200121202020212020202"
+  | false,1 => digits "2122121220002020200202020012120202021212121200"
+  | false,2 => digits "21221212200020202002020200121202020212002120202"
+  | false,3 => digits "212212122000202020020202001212020202120121212"
+  | false,_ => digits "2122121220002020200202020012120202021212202020200122002120200"
+  | true,0 => digits "212212122000202020020202001212020202121220201220"
+  | true,1 => digits "21221212200020202002020200121202020212002120202"
+  | true,2 => digits "2122121220002020200202020012120202021212121200"
+  | true,3 => digits "212212122000202020020202001212020202120202021222"
+  | true,_ => digits "2122121220002020200202020012120202021201212121200002122020202"
+
+def t4 : Bool → Digit → Trace
+  | false,0 => digits "01212122012202021212122202122012120020212121200012120002"
+  | false,1 => digits "012121220122020212121222021220121200202121212000202001212"
+  | false,2 => digits "012121220122020212121222021220121200202121212000021222020122"
+  | false,3 => digits "012121220122020212121222021220121200202121212000002020202"
+  | false,_ => digits "01212122012202021212122202122012120020212121200021222020122021212121212122"
+  | true,0 => digits "01212122012202021212122202122012120020212121200021222021220"
+  | true,1 => digits "012121220122020212121222021220121200202121212000021222020122"
+  | true,2 => digits "012121220122020212121222021220121200202121212000202001212"
+  | true,3 => digits "0121212201220202121212220212201212002021212120001212000202020"
+  | true,_ => digits "0121212201220202121212220212201212002021212120000020202020202121212020012"
+
+def t5 : Bool → Digit → Trace
+  | false,0 => digits "220122212121201220200202020122202122021221200212212000000020202001212"
+  | false,1 => digits "2201222121212012202002020201222021220212212002122120000001212020212"
+  | false,2 => digits "22012221212120122020020202012220212202122120021221200000001212020202002"
+  | false,3 => digits "220122212121201220200202020122202122021221200212212000000000122012120"
+  | false,_ => digits "2201222121212012202002020201222021220212212002122120000001220121212202120200121212122"
+  | true,0 => digits "2201222121212012202002020201222021220212212002122120000001220121212202122"
+  | true,1 => digits "22012221212120122020020202012220212202122120021221200000001212020202002"
+  | true,2 => digits "2201222121212012202002020201222021220212212002122120000001212020212"
+  | true,3 => digits "220122212121201220200202020122202122021221200212212000000020202001212120"
+  | true,_ => digits "2201222121212012202002020201222021220212212002122120000000001220121200212200121212121212"
+
+def t6 : Bool → Digit → Trace
+  | false,0 => digits "0121212120020212121212002121220121201220202122212002122021212122000122000212201220"
+  | false,1 => digits "01212121200202121212120021212201212012202021222120021220212121220002020002020122"
+  | false,2 => digits "012121212002021212121200212122012120122020212221200212202121212200001212020021221212"
+  | false,3 => digits "01212121200202121212120021212201212012202021222120021220212121220000202002122012"
+  | false,_ => digits "0121212120020212121212002121220121201220202122212002122021212122000212222202121221212200122012212"
+  | true,0 => digits "01212121200202121212120021212201212012202021222120021220212121220002122222021212212"
+  | true,1 => digits "012121212002021212121200212122012120122020212221200212202121212200001212020021221212"
+  | true,2 => digits "01212121200202121212120021212201212012202021222120021220212121220002020002020122"
+  | true,3 => digits "0121212120020212121212002121220121201220202122212002122021212122000122000212201220122"
+  | true,_ => digits "012121212002021212121200212122012120122020212221200212202121212200002020021220122012201212020202120"
+
+def mark : Digit → Trace
+  | 0 => digits "20012121"
+  | 1 => digits "202121"
+  | 2 => digits "2020122212002020"
+  | 3 => digits "2002121221"
+  | _ => digits "2012200000202002"
+
+def Valid (k l : Nat) (b : Bool) (u v : Trace) :=
+  4≤u.length ∧ examine l (word b/2^k%2^(l+2)) [] u v=true
+
+instance (k l : Nat) (b : Bool) (u v : Trace) : Decidable (Valid k l b u v) := by
+  unfold Valid
+  infer_instance
+
+theorem test1 (b : Bool) : ∀j : Digit,
+    Valid 0 15 b (incoming j) (t1 b j) := by
+  cases b <;> decide +kernel
+
+theorem test2 (b : Bool) : ∀j : Digit,
+    Valid 17 15 b (t1 b j) (t2 b j) := by
+  cases b <;> decide +kernel
+
+theorem test3 (b : Bool) : ∀j : Digit,
+    Valid 34 15 b (t2 b j) (t3 b j) := by
+  cases b <;> decide +kernel
+
+theorem test4 (b : Bool) : ∀j : Digit,
+    Valid 51 15 b (t3 b j) (t4 b j) := by
+  cases b <;> decide +kernel
+
+theorem test5 (b : Bool) : ∀j : Digit,
+    Valid 68 15 b (t4 b j) (t5 b j) := by
+  cases b <;> decide +kernel
+
+theorem test6 (b : Bool) : ∀j : Digit,
+    Valid 85 15 b (t5 b j) (t6 b j) := by
+  cases b <;> decide +kernel
+
+theorem test7 (b : Bool) : ∀j : Digit,
+    Valid 102 14 b (t6 b j) (lead.reverse++mark (change b j)) := by
+  cases b <;> decide +kernel
+
+end Lever
+
+end Five
+
+end Field.Pair
+
+end Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel

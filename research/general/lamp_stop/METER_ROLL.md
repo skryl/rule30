@@ -88,8 +88,9 @@ at each return, with a toggle precisely when all four inputs are low.
 The old target value and site 5 remain free.
 
 These moving registers give indefinitely repeated conditional arithmetic.
-The repeating choices alone do not encode arbitrary programs. A fixed
-stationary halt test needs a separate construction.
+The repeating choices alone do not encode arbitrary programs. A [stationary
+detector](METER_STATION.md) receives the arithmetic result at a chosen
+delay. Detecting an unknown completion time remains open.
 
 ```sh
 lake build Rule30.LampStopBorrowToggleContactOctetFieldRollAction
