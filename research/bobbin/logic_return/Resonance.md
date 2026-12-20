@@ -363,3 +363,20 @@ for a third pass.
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_pilot abba
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_resonance_pilot.py
 ```
+
+## Switch the reconstructed controller with individual input bits
+
+[Pins](../../../Rule30/BobbinLogicTailResonanceQuotientPins.lean)
+uses one five-bit slot `0b000` per bit before the same 370-bit program.
+Changing a bit changes exactly one source cell. If n bits are set, then
+after sweep 1 the highs are n copies of `2` followed by `3013024130`.
+After sweep 7 they are n copies of `3` followed by `30130`. These
+new 3s move the cursor on sweep 8, so the reconstructed control acts at
+phase 4+n modulo 5. The five-rule source exhausts exactly when n modulo
+5 is 1, 3 or 4. For 0 and 2 it reaches a nonempty phase-4 word that
+can never lose its last high. This is an exact source exhaustion test.
+It does not by itself give a physical Rule 30 alarm for these slots.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_resonance_twice --pins 101101
+```

@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A three-bit increment starts a second controller](METER_OVERFLOW_WIRE.md).
+A single generated high can change every later instruction. Finite
+programs have an all-time stationary detector for their final bit.
+
 [A stationary overflow alarm](METER_OVERFLOW.md) checks the first
 increment of a recurring three-bit register. All eight inputs share
 the same receiver and differ only at the three register cells.
