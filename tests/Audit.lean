@@ -145762,3 +145762,26 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.readout
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Subst.Ramp.Step.halt
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.active
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.present
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.record
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.phaseR
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.again
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.ordinary
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.periodic
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.agree
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.shifted
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.coincide
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.limit
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.loaded
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.blank
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.count
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.next
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.operation
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.successive
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.forever
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.edgeAction
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.reused
+#print axioms Rule30.Grid.Revisit.Visit.Dispatch.write
+}
