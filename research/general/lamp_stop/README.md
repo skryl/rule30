@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[An unbounded sequence of physical digits](METER_FIELD.md) starts
+with the instruction bits and the high bits of both accumulators.
+Single-cell interventions can cancel changes at arbitrary depth.
+
 [Three moving registers](METER_CHAIN.md) share a generated NOR with a
 stationary program. The first register selects how to update the
 second, whose new value helps select the next operation on the third.
