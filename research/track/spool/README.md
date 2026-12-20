@@ -1,5 +1,10 @@
 # Growing eight-rule tapes on Rule 30
 
+The [parallel lanes](lanes.md) take every binary input word through
+three complete eight-rule passes. A duplicated coding gives four
+passes. An optional physical delimiter makes the input width
+recoverable from the current row.
+
 The [period-five experiment](window.md) uses a common short clock for
 three programs. It includes a stopping branch whose second generated
 tape is read back and a stationary alarm on the same run.

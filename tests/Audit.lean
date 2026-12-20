@@ -127295,3 +127295,50 @@ audit_batch {
 #print axioms Rule30.RingChoice.Port.link
 #print axioms Rule30.RingChoice.Port.answer
 }
+audit_batch {
+#print axioms Rule30.RingChoice.last
+#print axioms Rule30.RingChoice.Port.word
+#print axioms Rule30.RingChoice.Port.literal
+#print axioms Rule30.RingChoice.Port.clipped
+#print axioms Rule30.RingChoice.Port.defaultWord
+#print axioms Rule30.RingChoice.Port.execute
+#print axioms Rule30.RingChoice.Port.held
+#print axioms Rule30.TrackSpool.Lanes.forever
+#print axioms Rule30.TrackSpool.Lanes.mixedLive
+#print axioms Rule30.TrackSpool.Lanes.doubledLive
+#print axioms Rule30.TrackSpool.Lanes.falseAlarm
+#print axioms Rule30.TrackSpool.Front.load
+#print axioms Rule30.TrackSpool.Front.prepare
+#print axioms Rule30.TrackSpool.Front.marker
+#print axioms Rule30.TrackSpool.Front.prepareLow
+#print axioms Rule30.TrackSpool.Front.regenerate
+#print axioms Rule30.TrackSpool.Front.advance
+#print axioms Rule30.TrackSpool.Front.repeatGate
+#print axioms Rule30.TrackSpool.Front.switched
+#print axioms Rule30.TrackSpool.Front.installed
+#print axioms Rule30.TrackSpool.Front.eastStep
+#print axioms Rule30.TrackSpool.Front.returns
+#print axioms Rule30.TrackSpool.Front.grows
+#print axioms Rule30.TrackSpool.Front.positive
+#print axioms Rule30.TrackSpool.Front.ordered
+#print axioms Rule30.TrackSpool.Front.spaced
+#print axioms Rule30.TrackSpool.Front.compare
+#print axioms Rule30.TrackSpool.Front.tick
+#print axioms Rule30.TrackSpool.Front.latest
+#print axioms Rule30.TrackSpool.Front.five
+#print axioms Rule30.TrackSpool.Front.east
+#print axioms Rule30.TrackSpool.Front.front
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Front.contact
+#print axioms Rule30.TrackSpool.Front.kept
+#print axioms Rule30.TrackSpool.Front.copies
+#print axioms Rule30.TrackSpool.Front.reset
+#print axioms Rule30.TrackSpool.Front.writeEast
+#print axioms Rule30.TrackSpool.Front.moveEast
+#print axioms Rule30.TrackSpool.Front.newer
+#print axioms Rule30.TrackSpool.Front.older
+#print axioms Rule30.TrackSpool.Front.full
+#print axioms Rule30.TrackSpool.Front.running
+#print axioms Rule30.TrackSpool.Front.untouched
+}

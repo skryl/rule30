@@ -3602,3 +3602,9 @@ import Rule30.BobbinLogicReturnFlexible
 import Rule30.BobbinLogicReturnFamilies
 import Rule30.RingChoicePrint
 import Rule30.RingChoiceArray
+
+import Rule30.RingChoiceStore
+import Rule30.TrackSpoolCounter
+import Rule30.TrackSpoolFront
+import Rule30.TrackSpoolCopies
+import Rule30.TrackSpoolLog

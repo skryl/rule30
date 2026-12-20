@@ -83,15 +83,18 @@ def positions(k, y):
     return -215, selected, [1100 + 250 * i + r for i in range(pairs - 4) for r in X_BANK]
 
 
-def observe(row, k, y, anchor=ANCHOR):
+def observe(row, k, y, anchor=ANCHOR, *, taps=None):
     cursor, optional, stock = positions(k, y)
     j = anchor + 250 * k + 367 * y
 
+    def bit(p):
+        return row[j + (taps.get(p, p) if taps else p)]
+
     def extract(offsets):
-        return "".join(str(row[j + p]) for p in offsets)
+        return "".join(str(bit(p)) for p in offsets)
 
     words = [extract(s) for s in optional]
-    return "".join(w for w in words if "1" in w) + extract(stock), row[j + cursor] * 4
+    return "".join(w for w in words if "1" in w) + extract(stock), bit(cursor) * 4
 
 
 def tick(k, y):
