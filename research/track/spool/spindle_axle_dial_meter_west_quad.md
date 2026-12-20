@@ -1,4 +1,11 @@
-# Two live bits, 64 gate choices and a return from the adder
+# Two live bits with all 256 update rules
+
+A [64-tick crossing](spindle_axle_dial_meter_west_quad_cross.md)
+reassigns the two bits, keeping both through an arithmetic instruction.
+Combining it with the simpler gates below gives all 256 functions
+on four states in synchronized 240-tick slots.
+
+## The 64 shorter gates
 
 At a command boundary, read L and H. Every command updates both
 bits simultaneously in 84 ticks. The control tape specifies a unary
@@ -130,10 +137,12 @@ fresh space need no clearing between rounds.
 
 This complete operation can repeat autonomously. The handoffs
 in the diagram each transmit **one** mutable bit. The new high
-and low bits are functions of the same b. Keeping a second
-independent bit across the arithmetic step remains open. The
-64 maps themselves are triangular, so L cannot read H directly
-in one ordinary gate slot. Neither result establishes universality.
+and low bits are functions of the same b. A separate [crossing
+route](spindle_axle_dial_meter_west_quad_cross.md) keeps both
+independent bits through a one-digit inversion. A general
+variable-width arithmetic instruction carrying both bits is still
+open. The 64 short maps are triangular, so L cannot read H directly
+in one 84-tick slot. Neither result establishes universality.
 
 ## Lean entry points
 

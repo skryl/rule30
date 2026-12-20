@@ -41,3 +41,5 @@ The intervention occurs after sampling the generated flag inside command 2. The 
 * [Pulse definitions](../../../Rule30/LampStopCarrier29Rearm.lean) and [Z](../../../Rule30/LampStopCarrier29RearmZero.lean) / [P](../../../Rule30/LampStopCarrier29RearmPositive.lean) certificates
 * [Western preparation](../../../Rule30/LampStopCarrier29RearmLoad.lean) and [the destructive test](../../../Rule30/LampStopCarrier29RearmRun.lean)
 * [Arbitrary scripts](../../../Rule30/LampStopCarrier29RearmScript.lean), [finite boards and output times](../../../Rule30/LampStopCarrier29RearmBoard.lean) and [causal reuse of the generated flag](../../../Rule30/LampStopCarrier29RearmEdit.lean)
+
+The [three-entry lookup](CARRIER29_SELECT.md) extends these commands with E and S. The [finite trace theorem](../../../Rule30/LampStopCarrier29RearmTrace.lean) carries a generated add-zero edit through every subsequent command in the original instruction set, on the row with the fixed exteriors.

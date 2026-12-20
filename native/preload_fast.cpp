@@ -1,8 +1,9 @@
 // Undo a known two-bit trace on the left of a moving Rule 30 clock.
 // The basic table inverts three updates of eight sites. Each stage needs
 // the previous byte at the same stage and this byte at the previous stage.
-// Batching stages along equal (stage + byte) diagonals exposes independent
-// table lookups. The clock trace is input, never inferred from an answer.
+// Small calls batch independent table lookups along diagonals.
+// Large SIMD calls instead process 512 single-bit stages at a time.
+// The clock trace is input, never inferred from an answer.
 #include "simd.hpp"
 #include <array>
 #include <iostream>
@@ -86,6 +87,70 @@ __attribute__((target("avx2"))) void avx2(
     }
     scalar(p,size,border,count);
 }
+
+// Eight groups of 64 inverse time steps. Within a group each bit is one
+// time step. Group g trails its predecessor by 127 diagonals, so it can
+// take a full 64-bit input from the preceding block, without any shuffles
+// between lanes in the inner loop.
+__attribute__((always_inline)) inline size_t stagger(
+        Byte *p, size_t size, const std::string &drive, size_t ticks) {
+    // At diagonal d, bit r of lane g computes site d-127*g-r at
+    // inverse stage 64*g+r. The last stage thus lags by 119 bytes.
+    constexpr size_t lag = (127*7+63)/8;
+    static_assert(lag%8==7);
+    for (;ticks>=512;ticks-=512) {
+        V512 first[8]{}, second[8]{};
+        for (size_t g=0;g<8;++g) {
+            for (size_t r=0;r<64;++r) {
+                unsigned pair=drive[(ticks-1-64*g-r)%drive.size()]-'0';
+                first[g][g] |= U(pair&1)<<r;
+                second[g][g] |= U(pair>>1)<<r;
+            }
+        }
+        V512 left{}, older{}, output{};
+        for (size_t j=0;j<size+lag;j+=8) {
+            U x=0;
+            if (j<size) std::memcpy(&x,p+j,8); // Byte array has 16 bytes of padding.
+            V512 in{__builtin_bswap64(x)};
+            for (int g=1;g<8;++g) in[g]=output[g-1];
+            output=V512{};
+            for (size_t b=0;b<64;++b) {
+                const size_t d=8*j+b;
+                // Supply the two border sites just as a stage enters the row.
+                if (d<=lag*8 && d%127<64) {
+                    const int g=int(d/127);
+                    V512 mask{};
+                    mask[g]=U(1)<<(d%127);
+                    left=(left&~mask)|(first[g]&mask);
+                    older=(older&~mask)|(second[g]&mask);
+                }
+                V512 next=((left<<1)|(in>>63))^(left|older);
+                output=(output<<1)|(next>>63);
+                in<<=1;
+                older=left;
+                left=next;
+            }
+            if (j>=lag) {
+                U x=__builtin_bswap64(output[7]);
+                std::memcpy(p+j-lag,&x,8);
+            } else if (j+8>lag) {
+                // The first complete output byte lands at offset 119.
+                p[0]=Byte(output[7]);
+            }
+        }
+    }
+    return ticks;
+}
+
+__attribute__((target("avx2"))) size_t wave256(
+        Byte *p, size_t size, const std::string &drive, size_t ticks) {
+    return stagger(p,size,drive,ticks);
+}
+
+__attribute__((target("avx512f"))) size_t wave512(
+        Byte *p, size_t size, const std::string &drive, size_t ticks) {
+    return stagger(p,size,drive,ticks);
+}
 #else
 constexpr auto avx2=scalar, avx512=scalar;
 #endif
@@ -107,6 +172,13 @@ int main(int argc,char **argv) try {
     Bytes data(size+lanes);
     for (size_t j=0;j<text.size();++j)
         data[j/8]|=(text[text.size()-1-j]-'0')<<(7-j%8);
+#ifdef X86_DISPATCH
+    if (size>=128 && ticks>=512) {
+        if (backend=="avx512") ticks=wave512(data.data(),size,drive,ticks);
+        if (backend=="avx2") ticks=wave256(data.data(),size,drive,ticks);
+    }
+#endif
+    // The remaining steps use the original start of the drive.
     auto pair=[&](size_t t){return drive[(ticks-1-t)%drive.size()]-'0';};
     std::vector<int> border(ticks/3);
     for (size_t t=0;t<border.size();++t)

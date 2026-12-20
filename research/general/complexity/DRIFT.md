@@ -101,3 +101,24 @@ input values. The [full replay](sparse.py) implements a two-layer
 multiplexer. Bit 0 selects state 8 or 9, which tests bit 1 or bit 2.
 On 101 the logical countdown visits all 19 positions. The forward
 runner checks every intermediate sensor response and the final cell.
+
+On the AVX-512 replay of 101 we checked all 20 intermediate flags
+and counts. The 5,855,907-cell patch returned 1 at site −1,844,773
+after 4,011,133 ticks.
+
+## Testing the initial encoding
+
+[The input-separation theorem](../../../Rule30/ComplexityDriftLayout.lean)
+allows the preparation of a plate to depend on its age. After undoing
+the earlier slots, each plate must factor into its own fixed-width
+region and a common preparation of the untouched suffix. At the raw
+start, two ticks into the moving frame, any variable site of that
+region must be a copy of its designated input. A fixed prefix can
+precede the plate. There is no requirement that a particular number of
+clock pulses be used for the preparation.
+
+If these conditions hold, the theorem gives a positive projection for
+the whole program, including clipping to the dependency cone. Neither
+the physical ten-state execution nor the gap argument assumes this
+layout. Establishing such a layout, or another efficient way to place
+the inputs, is a separate step.

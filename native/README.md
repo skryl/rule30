@@ -50,3 +50,31 @@ run `make pass_fast` before `python3 -m research pass_search`.
 
 See the [build guide](../guide/build.md) for dependencies and test targets.
 The [results guide](../results/README.md) explains the saved outputs.
+
+## Inverting a known boundary history
+
+`preload_fast` takes a tick count, a periodic sequence of two-bit
+boundary values in forward time, and the required final word. The low
+bit of each boundary value is the immediate neighbor. The program
+prints the backend and the initial word that reaches the target.
+
+For large inputs the AVX2 and AVX-512 paths undo 512 ticks at a time.
+Let t number the inverse stages starting at zero and j number sites
+from the right end of the word. Each restored bit takes the preceding
+stage at j and XORs it with the OR of its two already restored neighbors.
+Along a diagonal of fixed t+j, all these operands are ready.
+
+The kernel processes eight groups of 64 stages. Within a group, one
+64-bit lane stores a diagonal. Lane g trails the first by 127g diagonal
+iterations. This delay lets each lane take all 64 input bits from the
+preceding lane once per block, with no cross-lane operations in the
+inner loop. Remaining ticks use the short-history table.
+
+```sh
+make preload_fast
+python3 -m unittest tests.python.general.test_preload
+```
+
+The test evolves each result forward with an independent implementation
+of Rule 30. It covers the scalar path, both SIMD backends when supported,
+and automatic selection, including non-byte-aligned lengths.

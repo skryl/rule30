@@ -27,6 +27,8 @@ STAGES = {
     "1": ((counter.slot(1, 0), 5, 488),),
     "a": ((index.field(0, 0), 7, 718),),
     "b": ((index.field(1, 0), 7, 718),),
+    "E": ((piece("011"), 1, 87), (piece("101100011110001111", 2, 19712), 8, 601)),
+    "S": ((piece("011"), 1, 87), (piece("01111100011110001111", 2, 42), 8, 630)),
     "Z": ((piece("0111"), 1, 115), (piece("0101101111", 1, 66), 3, 287)),
     "P": ((piece("010000"), 5, 251), (piece("111011110001111", 25, 2304), 28, 436)),
 }
@@ -65,7 +67,7 @@ def preload(phase, t, payload):
 
 def check(script):
     if set(script) - STAGES.keys():
-        raise ValueError("use 0/1 for add, a/b for read, P/Z for positive/zero")
+        raise ValueError("use 0/1 for add, a/b for read, P/Z for positive/zero, E for one, S for swap")
 
 
 @cache
@@ -95,6 +97,10 @@ def execute(bits, script):
             h += int(op)
         elif op == "P":
             h = int(h > 0)
+        elif op == "S":
+            h = (0, 2, 1)[min(h, 2)]
+        elif op == "E":
+            h = int(h == 1)
         elif op == "Z":
             h = int(h == 0)
         yield h
@@ -147,7 +153,7 @@ def observe(bits, script, *, index=None, backend="auto"):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("bits")
-    parser.add_argument("script", help="0/1 add, a/b read, P positive, Z zero")
+    parser.add_argument("script", help="0/1 add, a/b read, P positive, Z zero, E one, S swap")
     parser.add_argument("--raise-at", type=int, help="script index of a low generated add-zero flag")
     parser.add_argument("--backend", default="auto")
     args = parser.parse_args()
