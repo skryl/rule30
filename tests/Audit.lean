@@ -150189,3 +150189,56 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.test
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.move
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.append
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.legal_append
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.signal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.idle
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.beginRun
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.finish
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.wash
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.tail
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.finite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.west
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.pin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Branch.reports
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Loaded.released
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.packed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.bound
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Released.clock
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Released.propagate
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Released.launch
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.form
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.latch
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Released.window
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Released.channel
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.earlier
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.short
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.same
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.visible
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.applied
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.west
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.quiet
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.land
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.high
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Flight.tail
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.start
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.finish
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.exact_phase
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.sign
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.edge
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.raw
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.launch
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.seen
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.inputs
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.free
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.written
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.landed
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.alarm
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.west
+#print axioms Rule30.LampStop.Borrow.Bell.Eighteen.Signal.east
+}

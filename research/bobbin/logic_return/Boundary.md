@@ -383,3 +383,44 @@ instruction and the stationary alarm then follow that choice. In the
 one-reload example, an initial zero selects one and triggers at tick
 227,648. An initial one selects zero and remains silent. Flipping only
 the first gate cell at tick 40 reverses the outcome.
+
+## A stationary clock that reports underflow
+
+Three [Echo plates](../../../Rule30/GridRevisitVisitQuadPulseBeatMeetEchoOrbit.lean)
+advance 1,896 rays in 1,368 ticks and subtract three units. A further
+528 ticks consume eleven units on the unchanged stock. The sum is
+exactly 1,896 ticks. This puts the next read at **the same physical site**
+and subtracts fourteen units per beat. The [fixed
+post](../../../Rule30/BobbinLogicTailBoundaryPulsePost.lean) at site −92
+reads high at tick 220 and every 1,896 ticks thereafter until underflow.
+The [second post](../../../Rule30/BobbinLogicTailBoundaryPulsePostFast.lean)
+uses the same plate at its 408-tick read, which preserves the count.
+This moves the observation to site −764 and tick 1,444 modulo 1,896.
+
+There is also an asynchronous [25-cell detector](../../../Rule30/BobbinLogicTailBoundaryPulsePostBreak.lean)
+at sites −795 through −771, in increasing order. Its word is
+`0000100101010000010101101`. After twelve ticks on this word, the
+leftmost ray changes value. This cannot happen in a region still
+following the [undisturbed drive](../../../Rule30/BobbinLogicTailBoundaryPulsePostGuard.lean).
+A separate [perpetual row](../../../Rule30/BobbinLogicTailBoundaryPulsePostLive.lean)
+has the same observed waveform through all complete countdown beats
+and never produces this word.
+
+In the [one-cell pair](../../../Rule30/BobbinLogicTailBoundaryPulsePostPair.lean),
+set the raw site 1,014 + 1,064m. Both rows use the same period-632
+west and period-20 east, in common absolute phases. Zero leaves a
+perpetual clock. One [changes the passive field into a marker](../../../Rule30/BobbinLogicTailBoundaryPulsePostPin.lean),
+then [loads](../../../Rule30/BobbinLogicTailBoundaryPulsePostWire.lean)
+56(m+1) pulses followed by the countdown fence. Lean proves silence
+before T = 1,896(m+1) and detection at T + 1,440. These statements
+allow earlier hits inside the final window. The command below scans
+every tick through T + 1,444 on both rows. With m = 11 the active run
+first matches at tick 24,192 and site −764 misses its thirteenth high
+four ticks later.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_post 11
+```
+
+The selection here is a literal input at initialization. A running
+program still has to produce the trigger without intervention.
