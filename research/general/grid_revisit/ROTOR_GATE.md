@@ -94,6 +94,7 @@ the requested interval. The Lean proof covers all ticks.
 * [GateProgram](../../../Rule30/GridRevisitPhaseForkWakeSubtractHoldEpochRotorGateProgram.lean)
   gives the common exteriors, input pin and phase-sensitive reactivation.
 
-This detector is driven by a four-bit condition. A terminal event
-from a universal program, a way to send the event to a fixed site,
+[The stationary continuation](ROTOR_STATION.md) now detects a generated
+underflow at a fixed site on a lap chosen by the initial alignment.
+An unbounded computation deciding the reporting lap autonomously
 and an internal replacement for the later enable interventions remain open.
