@@ -38,10 +38,11 @@ structure Tile where
   width : Nat
   code : Nat
   action : State → State
+  start : State
   bounds : 1 ≤ width ∧ width ≤ 46
   applies : ∀ s : State,
     sweep code width (incoming s) = incoming (action s) ∧
-    sweep code width idle = incoming (action (false,false))
+    sweep code width idle = incoming (action start)
 
 abbrev Deck := Nat → Tile
 
@@ -161,7 +162,13 @@ theorem leading (w : Deck) {i N : Nat} (le : i < N) (k : Int)
 
 def scan (w : Deck) (i : Nat) : Nat → State
   | 0 => (false,false)
-  | d+1 => (w i).action (scan w (i+1) d)
+  | d+1 => (w i).action (if d=0 then (w i).start else scan w (i+1) d)
+
+theorem advance (w : Deck) (i d : Nat) (init : (w i).start=(false,false)) :
+    scan w i (d+1) = (w i).action (scan w (i+1) d) := by
+  cases d with
+  | zero => simp [scan,init]
+  | succ d => simp [scan.eq_2]
 
 def answer (w : Deck) (i n : Nat) := scan w i (n+1-i)
 
@@ -179,7 +186,7 @@ theorem transfer (w : Deck) (n : Nat) (i d : Nat) (sum : i+d=n) :
   | zero =>
     simp only [Nat.add_zero] at sum
     subst i
-    rw [sectionRun h (lo n) (stone w (Nat.lt_succ_self n)),vacant (beyond w n),scan,scan]
+    rw [sectionRun h (lo n) (stone w (Nat.lt_succ_self n)),vacant (beyond w n),scan,if_pos rfl]
     exact ((w n).applies (false,false)).2
   | succ d ih =>
     have endpt : port w i + (w i).width + 6*(span i:Int) = port w (i+1) := rfl
@@ -191,7 +198,7 @@ theorem transfer (w : Deck) (n : Nat) (i d : Nat) (sum : i+d=n) :
         exact free w (show i < n+1 by omega) k l r
       rw [endpt]
       exact ih (i+1) (by omega)
-    rw [sectionRun h (lo i) (stone w (show i<n+1 by omega)),run,scan.eq_2 w i]
+    rw [sectionRun h (lo i) (stone w (show i<n+1 by omega)),run,scan.eq_2 w i,if_neg (Nat.succ_ne_zero _)]
     exact ((w i).applies _).1
 
 theorem simultaneous (w : Deck) {n i : Nat} (le : i ≤ n) :

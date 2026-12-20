@@ -132,4 +132,20 @@ theorem earlier {c s : Fin 3} (h : Has x j 652 (trit.prepend c (trit.command s))
   rw [show 216-(216-r)=r by omega] at u
   exact pin_ok (h.after (m:=2) r (by omega)) u (by omega)
 
+/-- Verify a final packet from its row two ticks into the flight.
+This lets a caller certify a local change after launch. -/
+def remainderOK (n a : Nat) :=
+  decide (2≤n) && valid n a 214 && last (n-2) (evolve a 1) 71
+
+theorem remainder (h : Has x (-213) n a) (v : remainderOK n a=true)
+    (ht : r<214) : Last (run x r) (214-r) := by
+  simp only [remainderOK,Bool.and_eq_true,decide_eq_true_eq] at v
+  cases r with
+  | zero => exact valid_ok h v.1.2
+  | succ r =>
+    have g := h.after 1 (m:=n-2) (by omega)
+    have e := last_ok (k:=71) g v.2 (r:=r) (by omega)
+    rw [show r+1=1+r by omega,run_add,show 214-(1+r)=3*71-r by omega]
+    exact e
+
 end Rule30.TritLatch

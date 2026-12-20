@@ -66,7 +66,7 @@ theorem valid (c : Code) (s : State) :
   decide +revert +kernel
 
 def tile (c : Code) : Tile :=
-  ⟨width c,record c,eval c,by unfold width;split <;> decide,valid c⟩
+  ⟨width c,record c,eval c,(false,false),by unfold width;split <;> decide,valid c⟩
 
 def assemble (f : Nat → Bool → Bool) (g : Nat → Bool → Bool → Bool) : Deck :=
   fun i => tile (index (f i) (g i))
@@ -74,8 +74,10 @@ def assemble (f : Nat → Bool → Bool) (g : Nat → Bool → Bool → Bool) : 
 theorem step (f : Nat → Bool → Bool) (g : Nat → Bool → Bool → Bool) (i d : Nat) :
     let w := assemble f g
     let s := Deck.scan w (i+1) d
-    Deck.scan w i (d+1) = (f i s.1,g i s.1 s.2) :=
-  complete _ _ _
+    Deck.scan w i (d+1) = (f i s.1,g i s.1 s.2) := by
+  dsimp only
+  rw [Deck.advance _ _ _ rfl]
+  exact complete _ _ _
 
 /-- Both arguments of each gate can be read from the following
 register on this very orbit at the same instant. -/

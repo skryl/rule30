@@ -24,14 +24,18 @@ def spin(value, ticks):
     return f"{word:06b}"[::-1]
 
 
-def compile_slots(select, zero, one):
+def lanes(select, zero, one):
     n = len(binary(select))
     if len(binary(zero)) != n or len(binary(one)) != n:
         raise ValueError("selector and alternatives must be the same width")
     # Neither lane needs the other lane's values to choose its instructions.
     a = "".join("10" if s == "0" else "01" for s in select)
     b = "".join(z+u for z, u in zip(zero, one, strict=True))
-    return phase.install(a, b)
+    return a, b
+
+
+def compile_slots(select, zero, one):
+    return phase.install(*lanes(select, zero, one))
 
 
 def install(select, zero, one, operand):

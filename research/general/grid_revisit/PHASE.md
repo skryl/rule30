@@ -80,9 +80,9 @@ Use `--edit 2` for a diagnostic replacing H,L by 1,0 at T.
 For all three four-slot programs T = 34,600. The first two panels
 read 110, and the third reads 001.
 
-Both outcomes eventually emit a pulse. The test uses a known date.
-An all-time detector, an unbounded supply of commands generated
-during execution and a universal simulation remain open.
+Both outcomes eventually emit a pulse. This operation uses a known
+date. A [separate receiver](ALARM.md) turns the same timing difference
+into an alarm that can be watched continuously at fixed sites.
 
 ## A larger register at contact
 

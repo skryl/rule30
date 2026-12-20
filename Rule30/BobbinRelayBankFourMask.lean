@@ -32,7 +32,7 @@ theorem valid (q : Op) (s : State) :
   rcases s with ⟨x,y⟩
   decide +revert +kernel
 
-def tile (q : Op) : Tile := ⟨26,code q,act q,by decide,valid q⟩
+def tile (q : Op) : Tile := ⟨26,code q,act q,(false,false),by decide,valid q⟩
 def assemble (w : Tape) : Deck := fun i => tile (w i)
 
 def port (i : Nat) := Deck.port (assemble (fun _ => idOp)) i
@@ -65,7 +65,7 @@ theorem scan (w : Tape) (i d : Nat) :
   induction d generalizing i with
   | zero => rfl
   | succ d ih =>
-    rw [carrier,← ih]
+    rw [Deck.advance _ _ _ rfl,carrier,← ih]
     rfl
 
 def value (w : Tape) (i n : Nat) :=
@@ -77,7 +77,7 @@ theorem readout (w : Tape) (x : Row) {i n : Nat} (le : i ≤ n)
   have bit := congrArg Prod.snd h
   simp only [Deck.read,bits,Deck.raw,Deck.answer] at bit
   rw [fixed,show n+1-i=n-i+1 by omega] at bit
-  rw [signal,bit,value,← scan]
+  rw [signal,bit,Deck.advance _ _ _ rfl,value,← scan]
   rfl
 
 theorem finite (w : Tape) {i n N : Nat} (le : i ≤ n) (bound : n < N) :

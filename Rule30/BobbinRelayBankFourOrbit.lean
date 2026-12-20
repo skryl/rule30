@@ -17,7 +17,7 @@ def answer (w : Tape) (i n : Nat) := act (fold w i (n+1-i)) (false,false)
 
 
 def tile (g : Op) : Tile :=
-  ⟨size g,mask g,act g,⟨Nat.le_trans (by decide) (lengths g).1,(lengths g).2⟩,lookup g⟩
+  ⟨size g,mask g,act g,(false,false),⟨Nat.le_trans (by decide) (lengths g).1,(lengths g).2⟩,lookup g⟩
 
 def assemble (w : Tape) : Deck := fun i => tile (w i)
 abbrev port (w : Tape) := Deck.port (assemble w)
@@ -31,7 +31,7 @@ theorem agree (w : Tape) (i d : Nat) :
   induction d generalizing i with
   | zero => rfl
   | succ d ih =>
-    rw [Deck.scan,ih,fold,compose]
+    rw [Deck.advance _ _ _ rfl,ih,fold,compose]
     rfl
 
 theorem finite (w : Tape) {i n N : Nat} (le : i ≤ n) (lt : n < N) :

@@ -22,7 +22,7 @@ private theorem same (w : Commands) (p q : Nat → Fin 3) (j : Nat) (l : j<w.len
     | zero => rfl
     | succ j => exact ih _ (by simpa using l)
 
-private theorem skip (u v : Commands) (k : Nat)
+theorem skip (u v : Commands) (k : Nat)
     (h : k<(u.length) ∨ u.length+8≤k) (a b : Bool) :
     future (u++instruction a++v) k=future (u++instruction b++v) k := by
   rcases h with l|l
@@ -45,30 +45,37 @@ theorem factor (a c : Word) (b : Bool) :
   simp only [commands,script,stream,List.flatMap_append,List.flatMap_cons,
     List.cons_append,lead,rest,List.append_assoc,List.flatMap_nil,List.nil_append]
 
-theorem localInput (a c : Word) (b e : Bool) (i : Int)
-    (h : owner (a++b::c).length i≠a.length) :
-    code.row (a++b::c) i=code.row (a++e::c) i := by
-  have eq : (a++e::c).length=(a++b::c).length := by simp
-  by_cases u : i≤ -↑(time (a++b::c).length)
-  · exact common _ _ eq.symm i u
-  unfold time at u
-  rw [code,carries _ _ _ (by simp only [loader,full];omega),
-    carries _ _ _ (by simp only [loader,full,eq];omega)]
-  simp only [TritLatch.raw,loader,full,eq,Machine.initial]
+/-- The locality proof allows any continuation that is common to the
+two inputs. Its length and the register can be arbitrary. -/
+theorem localFor (f : Loader) (a c : Word) (b e : Bool) (i : Int) (m : Nat)
+    (v : Commands) (s : Fin 3) (len : ∀ y,(f (a++y::c)).2.length=m)
+    (head : ∀ y,(f (a++y::c)).1=s)
+    (rest : ∀ y,(f (a++y::c)).2=lead a++instruction y++v)
+    (h : Loom.packet m i/8/2-1≠a.length) :
+    (encoding f).row (a++b::c) i=(encoding f).row (a++e::c) i := by
+  by_cases u : i≤ -216*(m:Int)
+  · exact independent _ _ _ _ ((len b).trans (len e).symm) i (by rwa [len])
+  rw [carries _ _ _ (by rw [len];omega),carries _ _ _ (by rw [len];omega)]
+  simp only [TritLatch.raw,len,head,Machine.initial]
   split
-  · let k := Loom.packet (width (a++b::c).length) i
+  · let k := Loom.packet m i
     have l : k<(lead a).length ∨ (lead a).length+8≤k := by
       rw [lead,List.length_append,extent,length,size]
       change k/8/2-1≠a.length at h
       omega
-    have g := skip _ (rest c) k l b e
+    have g := skip _ v k l b e
     unfold k Loom.packet at g
-    rw [show -(i-origin (width (a++b::c).length))-1=
-      origin (width (a++b::c).length)-i-1 by omega]
+    rw [show -(i-origin m)-1=origin m-i-1 by omega]
     change (trit.command (future _ (_ / 326))).testBit _ =
       (trit.command (future _ (_ / 326))).testBit _
-    rw [factor,factor,g]
+    rw [rest,rest,g]
   rfl
+
+theorem localInput (a c : Word) (b e : Bool) (i : Int)
+    (h : owner (a++b::c).length i≠a.length) :
+    code.row (a++b::c) i=code.row (a++e::c) i := by
+  exact localFor loader a c b e i (width (a++b::c).length) (rest c) (stateBit true)
+    (fun y => by simp [loader,full]) (fun _ => rfl) (factor a c) h
 
 private theorem missing (l : List Nat) (n : Nat) (h : l.length<n) : ∃ i<n,i∉l := by
   induction n generalizing l with
@@ -81,11 +88,15 @@ private theorem missing (l : List Nat) (n : Nat) (h : l.length<n) : ∃ i<n,i∉
       simpa [show i≠n by omega] using f
     exact ⟨n,by omega,a⟩
 
-theorem probes (bs : Word) (sites : List Int) (l : sites.length<bs.length) :
+theorem probesFor (board : Encoding) (index : Nat → Int → Nat)
+    (localAt : ∀(a c : Word) (b e : Bool) (i : Int),index (a++b::c).length i≠a.length →
+      board.row (a++b::c) i=board.row (a++e::c) i)
+    (reports : ∀bs,pulse.eventually (board.row bs) ↔ Halts CTS.next CTS.halted (source bs))
+    (bs : Word) (sites : List Int) (l : sites.length<bs.length) :
     ∃ cs : Word,cs.length=bs.length ∧
-      (∀ i∈sites,code.row bs i=code.row cs i) ∧
-      (pulse.eventually (code.row cs) ↔ ¬pulse.eventually (code.row bs)) := by
-  obtain ⟨j,a,g⟩ := missing (sites.map (owner bs.length)) bs.length (by simpa)
+      (∀ i∈sites,board.row bs i=board.row cs i) ∧
+      (pulse.eventually (board.row cs) ↔ ¬pulse.eventually (board.row bs)) := by
+  obtain ⟨j,a,g⟩ := missing (sites.map (index bs.length)) bs.length (by simpa)
   let u := bs.take j
   let v := bs.drop (j+1)
   let b := bs[j]
@@ -96,13 +107,19 @@ theorem probes (bs : Word) (sites : List Int) (l : sites.length<bs.length) :
   · conv => rhs;rw [e]
     simp
   · intro i m
-    have w : owner bs.length i≠u.length := by
+    have w : index bs.length i≠u.length := by
       intro z
       rw [show u.length=j by simp [u,Nat.min_eq_left (Nat.le_of_lt a)]] at z
       exact g (List.mem_map.mpr ⟨i,m,z⟩)
     rw [e] at w ⊢
-    exact localInput _ _ _ _ _ w
-  rw [detects,detects,halts,halts,e,List.count_append,List.count_append]
+    exact localAt _ _ _ _ _ w
+  rw [reports,reports,halts,halts,e,List.count_append,List.count_append]
   cases b <;> simp [List.count_cons] <;> omega
+
+theorem probes (bs : Word) (sites : List Int) (l : sites.length<bs.length) :
+    ∃ cs : Word,cs.length=bs.length ∧
+      (∀ i∈sites,code.row bs i=code.row cs i) ∧
+      (pulse.eventually (code.row cs) ↔ ¬pulse.eventually (code.row bs)) :=
+  probesFor code owner localInput detects bs sites l
 
 end Rule30.LampStop.Shuttle

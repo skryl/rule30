@@ -81,3 +81,6 @@ The accelerated replay scans three clocks for their first
 disagreements and checks the actual state words. The two commands
 above give terminal ticks 21,581 and 21,547 respectively.
 Only the second command changes the cell at tick 155.
+
+The [moving register](REGISTER.md) instead uses a fixed periodic
+western background to retain one generated bit indefinitely.

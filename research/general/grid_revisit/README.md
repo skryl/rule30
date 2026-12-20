@@ -6,6 +6,10 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+A [fixed alarm](ALARM.md) accepts a program of arbitrary finite length
+using two reports computed at the same site and a fresh input. A
+single change to the first report can change whether the detector
+ever fires. The deadline is determined by program length.
 A [period-34 command](PHASE.md) uses a program of arbitrary length
 to update two raw cells at fixed sites. It tests word equality and
 disjointness at a date determined solely by input length.
