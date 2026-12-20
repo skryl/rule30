@@ -126537,3 +126537,46 @@ audit_batch {
 #print axioms Rule30.TrackBeaconLaunch.all
 #print axioms Rule30.TrackBeaconLaunch.single_edit
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Window.downstream
+#print axioms Rule30.TrackSpool.Window.untouched
+#print axioms Rule30.TrackSpool.Window.beforeStock
+#print axioms Rule30.TrackSpool.Window.generatedStock
+#print axioms Rule30.TrackSpool.Window.changedStock
+#print axioms Rule30.TrackSpool.Window.replayStock
+#print axioms Rule30.TrackSpool.Window.offsets
+#print axioms Rule30.TrackSpool.Window.ordered
+#print axioms Rule30.TrackSpool.Window.stockTail
+#print axioms Rule30.TrackSpool.Window.separate
+#print axioms Rule30.TrackSpool.Window.vacant
+#print axioms Rule30.TrackSpool.Window.xView
+#print axioms Rule30.TrackSpool.Window.yView
+#print axioms Rule30.TrackSpool.Window.firstSites
+#print axioms Rule30.TrackSpool.Window.firstRead
+#print axioms Rule30.TrackSpool.Window.generatedRead
+#print axioms Rule30.TrackSpool.Window.changedRead
+#print axioms Rule30.TrackSpool.Window.replayRead
+#print axioms Rule30.TrackSpool.Window.lastRead
+#print axioms Rule30.TrackSpool.Window.content
+#print axioms Rule30.TrackSpool.Window.heading
+#print axioms Rule30.TrackSpool.Window.started
+#print axioms Rule30.TrackSpool.Window.halfway
+#print axioms Rule30.TrackSpool.Window.suffixPass
+#print axioms Rule30.TrackSpool.Window.follow
+#print axioms Rule30.TrackSpool.Window.maskHead
+#print axioms Rule30.TrackSpool.Window.mask
+#print axioms Rule30.TrackSpool.Window.switched
+#print axioms Rule30.TrackSpool.Window.vacantPass
+#print axioms Rule30.TrackSpool.Window.finished
+#print axioms Rule30.TrackSpool.Window.passes
+#print axioms Rule30.Grid.Revisit.Threshold.Equality.size
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Threshold.Equality.width
+#print axioms Rule30.Grid.Revisit.Threshold.Equality.count
+#print axioms Rule30.Grid.Revisit.Threshold.Equality.Test.valid
+#print axioms Rule30.Grid.Revisit.Threshold.Equality.Test.action
+#print axioms Rule30.Grid.Revisit.Threshold.Equality.valid
+#print axioms Rule30.Grid.Revisit.Threshold.Equality.eval
+#print axioms Rule30.Grid.Revisit.Threshold.Equality.alarm
+}

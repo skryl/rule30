@@ -3498,3 +3498,8 @@ import Rule30.GridRevisitAlarm
 
 import Rule30.TrackBeaconLaunchTape
 import Rule30.TrackBeaconLaunchRun
+
+import Rule30.TrackSpoolStock
+import Rule30.TrackSpoolRead
+import Rule30.TrackSpoolPass
+import Rule30.GridRevisitEquality

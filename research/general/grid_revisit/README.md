@@ -6,6 +6,10 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+The [stationary population register](STATION.md) proves a separate
+recurrence in which the previously written bit controls the next
+count test. Its finite programs can end in one fixed physical alarm.
+
 ## The 16-tick replay
 
 Use the [literal program](../grid_feedback/README.md) with key `0x96`

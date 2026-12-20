@@ -72,7 +72,7 @@ python3 -m research.catalog --find RULE30
 | [A four-input program followed by two more writes](grid_logic/README.md) | [grid_logic.py](grid_logic/grid_logic.py) · [grid_logic_search.py](grid_logic/grid_logic_search.py) | [1 of 7](../../Rule30/GridLogicCascade.lean "Rule30.GridLogicCascade") |
 | [One fixed test for two interleaved records](grid_memory/README.md) | [grid_memory.py](grid_memory/grid_memory.py) | [1 of 7](../../Rule30/GridMemoryArrival.lean "Rule30.GridMemoryArrival") |
 | [How much of an old tape reaches a later decision?](grid_product/README.md) | [grid_product.py](grid_product/grid_product.py) | [Open](../../Rule30/GridProductPipeline.lean "Rule30.GridProductPipeline") |
-| [A record controls repeated writes at fixed sites](grid_revisit/README.md) | [grid_revisit.py](grid_revisit/grid_revisit.py) | [1 of 6](../../Rule30/GridRevisitDemo.lean "Rule30.GridRevisitDemo") |
+| [A record controls repeated writes at fixed sites](grid_revisit/README.md) | [grid_revisit.py](grid_revisit/grid_revisit.py) · [grid_revisit_loop.py](grid_revisit/grid_revisit_loop.py) · [grid_revisit_station.py](grid_revisit/grid_revisit_station.py) | [1 of 7](../../Rule30/GridRevisitDemo.lean "Rule30.GridRevisitDemo") |
 | [A fixed Rule 30 listener and a reusable moving tape](grid_wire/README.md) | [grid_wire.py](grid_wire/grid_wire.py) | [1 of 9](../../Rule30/GridWireLimits.lean "Rule30.GridWireLimits") |
 | [An indefinitely rewritten word on fixed periodic backgrounds](growing_word/README.md) | [diagonal.py](growing_word/diagonal.py) | [1 of 8](../../Rule30/PeriodicCommands.lean "Rule30.PeriodicCommands") |
 | [Counts and spacings in a candidate periodic tail](high_notes/README.md) | — | [1 of 4](../../Rule30/Center.lean "Rule30.Center") |
@@ -92,7 +92,7 @@ python3 -m research.catalog --find RULE30
 | [Recognizing a write that changes its source](lamp_renew/README.md) | [lamp_renew.py](lamp_renew/lamp_renew.py) | [1 of 9](../../Rule30/LampRenewWrite.lean "Rule30.LampRenewWrite") |
 | [Follow a new write on every pass](lamp_spine/README.md) | [lamp_spine.py](lamp_spine/lamp_spine.py) · [spine_table.py](lamp_spine/spine_table.py) | [1 of 6](../../Rule30/LampSpineResult.lean "Rule30.LampSpineResult") |
 | [A five-cell alarm for every three-input Boolean function](lamp_steer/README.md) | [lamp_steer.py](lamp_steer/lamp_steer.py) | [1 of 13](../../Rule30/QuickLibrarySteerGrowth.lean "Rule30.QuickLibrarySteerGrowth") |
-| [A new write on every pass controls the eventual return](lamp_stop/README.md) | [lamp_stop.py](lamp_stop/lamp_stop.py) | [1 of 4](../../Rule30/LampStopExample.lean "Rule30.LampStopExample") |
+| [A new write on every pass controls the eventual return](lamp_stop/README.md) | [lamp_stop.py](lamp_stop/lamp_stop.py) | [1 of 9](../../Rule30/LampStopExample.lean "Rule30.LampStopExample") |
 | [Two writes to one cell control a stationary alarm](lamp_twice/README.md) | [lamp_twice.py](lamp_twice/lamp_twice.py) | [1 of 7](../../Rule30/LampTwiceResult.lean "Rule30.LampTwiceResult") |
 | [Spatial periods and the weight of a temporal cycle](lift_notes/README.md) | — | — |
 | [A computed bit selects the next physical read](live_feedback/README.md) | [live_feedback.py](live_feedback/live_feedback.py) | [Open](../../Rule30/Crossing/EchoFeedback.lean "Rule30.Crossing.EchoFeedback") |

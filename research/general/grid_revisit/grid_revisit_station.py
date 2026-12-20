@@ -54,6 +54,22 @@ class Job:
         return "".join(DATA[int(bit)] for bit in self.word[::-1])
 
 
+def equality(bits, expected, passed="I", failed=0):
+    """Apply 'passed' when the requested count matches, else reset to 'failed'.
+
+    Only individual comparisons of two padded bits enter the installer.
+    """
+    binary(bits)
+    if expected < 0 or passed not in turn.COMMANDS or failed not in (0, 1):
+        raise ValueError("invalid equality instruction")
+    padded = bits + "1" * len(bits) + "0" * (2 * expected)
+    encoded = "".join("1" if a == b else "0" for a in padded for b in padded)
+    invert = not failed
+    keep, negate = turn.COMMANDS[passed]
+    op = next(key for key, pair in turn.COMMANDS.items() if pair == (keep, negate ^ invert))
+    return Job(encoded, 2 * (len(bits) + expected)**2, op, invert)
+
+
 def _east(n, invert, future, backend):
     """Holly flight with the displacement chosen for this instruction."""
     table = tuple(0 if (i == 5) ^ invert else 2 for i in range(8))
@@ -145,13 +161,16 @@ def replay(jobs, initial=0, *, backend="auto", right="0", toggle=None):
 
 def _parse(text):
     op, k, bits = text.split("/")
+    if op.startswith("=") and len(op) == 3:
+        return equality(bits, int(k), op[1], int(op[2]))
     return Job(bits, int(k), op.rstrip("!"), op.endswith("!"))
 
 
 def main():
     args = ArgumentParser(description=__doc__)
     args.add_argument("jobs", nargs="+", type=_parse, metavar="OP/K/BITS",
-                      help="I, N, 0 or 1 followed by optional ! to invert the result")
+                      help="I, N, 0 or 1 with optional ! for inverted output, "
+                           "or =I0 for equality, passing I and resetting to 0")
     args.add_argument("--initial", type=int, default=0)
     args.add_argument("--toggle", type=int)
     app = args.parse_args()
