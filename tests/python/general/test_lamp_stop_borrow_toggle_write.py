@@ -61,3 +61,31 @@ class Write(unittest.TestCase):
                 self.assertEqual(out.register[width:width+2], str(carry)*2)
                 self.assertEqual(out.register[-2:], str(-borrow)*2)
                 self.assertEqual(out.reports, (288*width+96,)*carry + (576*width+384,)*(-borrow))
+
+    @unittest.skipUnless(EXE.is_file() and PIN.is_file(), "build orbit_fast and hidden_tile_pin")
+    def test_serial_letters_and_sum_reuse(self):
+        for sub in (False, True):
+            code = write.block(5, 19, 22, subtract=sub, serial=True)+"R"
+            out = write.replay(code, 1, extra=200, east="011001")
+            self.assertEqual(out.data[:-1:4], "11001")
+            self.assertEqual(out.data[1:-1:4], "01101")
+            self.assertEqual(out.data[3:-1:4], str(int(sub))*5)
+            expected = 19-22-1 if sub else 19+22+1
+            self.assertEqual(int(out.register[2:-1:4][::-1], 2), expected % 32)
+            self.assertEqual(out.reports, (5856,))
+            for slot in range(2, 20, 4):
+                if code[slot] == "F":
+                    self.assertEqual(out.pins[slot], out.register[slot])
+
+    @unittest.skipUnless(EXE.is_file() and PIN.is_file(), "build orbit_fast and hidden_tile_pin")
+    def test_generated_answer_controls_report(self):
+        code = write.block(8, 170, 175, subtract=True, serial=True)+"R"
+        normal = write.replay(code, extra=1024)
+        edited = write.replay(code, extra=1024, flip=(4174, -10))
+        self.assertEqual(normal.data, edited.data)
+        self.assertEqual(normal.reset, edited.reset)
+        self.assertEqual(normal.pins[14], "1")
+        self.assertEqual(normal.register[2:-1:4], "11011111")
+        self.assertEqual(edited.register[2:-1:4], "11010000")
+        self.assertEqual(normal.reports, (9312,))
+        self.assertEqual(edited.reports, ())

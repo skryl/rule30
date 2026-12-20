@@ -92,6 +92,42 @@ Subtraction with initial register zero reports `a < b`. Subtracting
 zero with initial register one decrements the input and reports exactly
 when that input was zero.
 
+## Reusing the generated answer
+
+With `--serial` each digit takes four instructions. The first two each
+toggle the register according to one literal digit. Each digit is present
+at site −25, at ticks +144 and +432. At tick +576 the live register itself
+holds the sum or difference. The third instruction either flips that
+register or writes the first operand digit. The fourth instruction
+toggles only in subtraction mode. Together they leave the outgoing carry
+or borrow in the register. The third instruction duplicates a local
+relation between the pair and the direction, chosen when loading. The two
+input sightings alone would be insufficient to describe this encoding.
+
+A propagation digit has unequal operands in addition or equal operands
+in subtraction. It makes the third instruction a flip. Site −10 at tick
++718 holds the generated answer and determines what enters the next
+digit. The following two replays use the **same** initial condition.
+The second introduces one diagnostic change during the run.
+
+```sh
+python3 -m research.general.lamp_stop.borrow_toggle_write --subtract 8 170 175 --serial
+python3 -m research.general.lamp_stop.borrow_toggle_write --subtract 8 170 175 --serial --flip 4174 -10
+```
+
+The original answer is 251 modulo 256. The final borrow causes one
+report at tick 9,312. At tick 4,174 the fourth digit is already visible
+and the two words agree from that digit upward. Changing its generated
+copy at site −10 suppresses the report and changes the answer to 11.
+Both operand streams stay fixed.
+
+This effect is proved for any number of remaining equal digit pairs.
+When `a >> n` equals `b >> n`, the copy at `1152n + 718` contains the
+comparison of the lower digits including the incoming borrow. Replacing it
+with either bit selects exactly that detector outcome. Silence at every
+other tick holds in both cases. On an unedited run the normal answer
+feeds the next digit with no intervention.
+
 ## Lean proofs
 
 - [The reset word and two incoming cases](../../../Rule30/LampStopBorrowToggleWrite.lean)
@@ -103,3 +139,9 @@ when that input was zero.
 - [The two transient digit sites](../../../Rule30/LampStopBorrowToggleWriteDigit.lean)
 - [Word identities at arbitrary positions inside a program](../../../Rule30/LampStopBorrowToggleWriteMath.lean)
 - [Exact overflow, comparison and zero detectors](../../../Rule30/LampStopBorrowToggleWriteCompare.lean)
+- [Canonical interface after any prefix](../../../Rule30/LampStopBorrowToggleWriteSuffix.lean)
+- [Silent entry for a generated register](../../../Rule30/LampStopBorrowToggleWriteEntry.lean)
+- [Single-site selection of an arbitrary suffix](../../../Rule30/LampStopBorrowToggleWritePin.lean)
+- [Two literal commands and transfer through a generated answer](../../../Rule30/LampStopBorrowToggleWritePair.lean)
+- [Full arithmetic and all-time comparison with expanded pairs](../../../Rule30/LampStopBorrowToggleWriteSerial.lean)
+- [The effect of changing any propagation digit](../../../Rule30/LampStopBorrowToggleWriteUse.lean)

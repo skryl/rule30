@@ -41,10 +41,19 @@ def install(script, state=0, *, east="0"):
                left="10", right=east)
 
 
-def block(width, a, b, *, subtract=False):
-    """Little-endian digit pairs, each encoded without computing any carries."""
+def block(width, a, b, *, subtract=False, serial=False):
+    """Digit pairs, encoded locally without computing any carries.
+
+    serial=True exposes the two digits and the mode in separate commands.
+    Its third instruction locally selects propagation or a new constant.
+    """
     if width < 0 or min(a, b) < 0 or max(a, b) >= 1 << width:
         raise ValueError("expected unsigned words fitting the given width")
+    if serial:
+        def packet(x, y):
+            gate = "F" if x ^ y ^ subtract else str(x)
+            return "HF"[x]+"HF"[y]+gate+"HF"[subtract]
+        return "".join(packet(a >> i & 1, b >> i & 1) for i in range(width))
     # Index 00,01,10,11. H propagates, 0 and 1 load fresh values.
     table = "H10H" if subtract else "0HH1"
     return "".join(table[2*(a >> i & 1)+(b >> i & 1)] for i in range(width))
@@ -60,13 +69,15 @@ class Result:
     retained: str
     plus: str
     minus: str
+    pins: str
 
 
 def replay(script, state=0, *, extra=0, east="0", backend="auto", flip=None):
     """Observe physical command cells, local answer bits and every detector tick.
 
     plus and minus include an observation at each instruction, even if that
-    instruction is outside an arithmetic block. Read them in execution order.
+    instruction is outside an arithmetic block. The pins field gives site
+    -10 at tick 142 of each instruction. On a flip this is the incoming bit.
     An optional diagnostic flip takes effect after the specified observation.
     """
     if extra < 0:
@@ -82,7 +93,7 @@ def replay(script, state=0, *, extra=0, east="0", backend="auto", flip=None):
     regs = raw(0, toggle.REGISTER)+words[end][toggle.REGISTER-SITE]
     hits = tuple(t for t, word in enumerate(words) if word.startswith(WORD))
     return Result(engine, regs, hits, raw(120, -33), raw(144, -25), raw(144, -10),
-                  raw(128, -10), raw(127, -11))
+                  raw(128, -10), raw(127, -11), raw(142, -10))
 
 
 if __name__ == "__main__":
@@ -93,6 +104,7 @@ if __name__ == "__main__":
     for option in ("--add", "--subtract"):
         mode.add_argument(option, nargs=3, type=int, metavar=("WIDTH", "A", "B"),
                           help="follow this arithmetic block with a READ")
+    cli.add_argument("--serial", action="store_true", help="four instructions per digit")
     cli.add_argument("--state", choices=(0, 1), type=int, default=0)
     cli.add_argument("--east", default="0")
     cli.add_argument("--extra", type=int, default=0)
@@ -100,10 +112,16 @@ if __name__ == "__main__":
     args = cli.parse_args()
     program = args.script
     if program is None:
-        program = block(*(args.add or args.subtract), subtract=bool(args.subtract))+"R"
+        program = block(*(args.add or args.subtract), subtract=bool(args.subtract), serial=args.serial)+"R"
+    elif args.serial:
+        cli.error("--serial requires --add or --subtract")
     out = replay(program, args.state, east=args.east, extra=args.extra, flip=args.flip)
     print(program)
     print(out)
     if args.script is None:
-        bits = (out.minus if args.subtract else out.plus)[:-1]
+        if args.serial:
+            bits = out.register[2:-1:4]
+            print("Little-endian inputs", out.data[:-1:4], out.data[1:-1:4])
+        else:
+            bits = (out.minus if args.subtract else out.plus)[:-1]
         print("Little-endian output", bits, "=", int(bits[::-1] or "0", 2))
