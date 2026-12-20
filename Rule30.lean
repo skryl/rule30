@@ -7753,3 +7753,5 @@ import Rule30.LampStopCarrier29Low
 import Rule30.LampStopCarrier29High
 import Rule30.LampStopCarrier29Idle
 import Rule30.LampStopCarrier29Run
+
+import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderDifference

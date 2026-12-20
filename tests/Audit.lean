@@ -151669,3 +151669,12 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.cons
 #print axioms Rule30.LampStop.Carrier29.execute
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Adder.Joint.equalCommand
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Adder.Joint.launchEq
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Adder.Joint.Slot.live
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Adder.Joint.Slot.flipDigit
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Adder.Joint.propagate
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Adder.Joint.Slot.cross
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.West.Adder.Joint.intervention
+}

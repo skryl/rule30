@@ -70,8 +70,32 @@ const receiverProof=(file,name,line)=>[file,name,"f8e1374679b538f2867e8e6fc165a9
 
 const complexityProof=(file,name,line)=>[file,name,"d9a5af81cd01612db8a5269bc916011894b02ced",line];
 
+const costProof=(file,name,line)=>[file,name,"de7f08596b94017bdf31110f2661db9e03c0783d",line];
+
 export const currentProofs={
   complexity:[
+    ["NC¹ · remove even the input complements",[
+      ["Every input wire can be an unmodified bit","For each bounded-fan-in circuit the compiler outputs a word of constants and input names. One ordinary center cell returns the answer. For logarithmic depth, the physical cost is polynomial.",costProof("ComplexityUnsigned","circuit",78)],
+      ["The positive projection on the exact cone","A word of length 2t+1 suffices. Each variable site in this word holds the original bit. Copies are allowed. The answer takes at most 97,180 × 4ᵈ ticks at binary depth d.",costProof("ComplexityUnsigned","central",53)],
+      ["One pin in each command","Every command consumes 9,586 cells. At index j only site −6,591 − 9,586j can change. Its bit is the input itself.",costProof("BobbinLogicTailPrimeFingerBoard","only_port",119)],
+      ["Two choices give all 120 permutations","The zero and one commands rearrange five states. Fixed strings of these commands realize every possible permutation of the five states.",costProof("BobbinLogicTailPrimeFingerProgram","symmetric",150)],
+      ["Make a NOT without loading a negated bit","Use the same variable four times among fixed bits. For example 001X101X0XX1 applies a five-cycle if X is zero and does nothing if X is one.",costProof("ComplexityPositive","pair",54)],
+    ]],
+    ["One very long physical row from a short address table",[
+      ["Four fixed strings combine two answers","Thirteen actions suffice for each of AND, OR, NAND and NOR. The same representation works for both inputs and the result.",costProof("ComplexityPacked","table",51)],
+      ["P · read the high digits first","A table describes the row for any circuit with shared gates. Depth d gives 3 × 13ᵈ fields before a fixed suffix. Computing a summary of each address subtree gives a polynomial-time algorithm on descriptions.",costProof("ComplexityHigh","circuit",112)],
+      ["PSPACE · read the low digits first","A quantified Boolean formula gives one initial row, one run and one output. The letters for all assignments are already present. Rule 30 combines the branches, including alternating quantifiers.",costProof("ComplexityQuantified","quantified",83)],
+      ["How much space is physical?","A compact table can stand for exponentially many cells. Every quantified variable multiplies the number of fields by 13. Each field is 20,440 sites wide.",costProof("ComplexityQuantified","cells",79)],
+      ["Why repeating a constant works","Each constant has permutation order dividing six. An inner word of length one modulo six repeats a constant to the same effect as applying it once.",costProof("ComplexityLow","repeatOrder",46)],
+      ["What the prediction task measures","The four specific physical fields and a fixed suffix make the final output a single bit at the origin. The efficient algorithms on descriptions use this structure.",costProof("ComplexityPacked","raw",109)],
+    ]],
+    ["P-complete prediction on explicit five-rule Bobbin queues",[
+      ["General circuit value at one command time","A polynomial-size binary queue empties by a specified polynomial command time exactly for true. The fixed rule table accepts any circuit of constants and NAND gates. Transfer to Rule 30 at polynomial cost is open.",costProof("BobbinLogicReturnProcessorBound","reduction",61)],
+      ["False produces a permanent five-command loop","At the same deadline for every circuit of a given size the entire queue is either empty or 01000. A false result never empties.",costProof("BobbinLogicReturnProcessorBound","snapshotAt",55)],
+      ["Return after arbitrary earlier data","A recursively built delay crosses n stored bits of unknown value and recovers its payload. Each earlier bit is preserved. The delay has polynomial length.",costProof("BobbinLogicReturnProcessorDelay","delayed",88)],
+      ["Read previously computed values again","Compute the next gate by its input indices. Keep earlier operands available for later gates. A reverse pass restores the markers needed to close the queue.",costProof("BobbinLogicReturnProcessorProgram","execute",51)],
+      ["The output can select a successor","One variant reaches either of two prescribed source states according to the circuit answer. This allows a finite follow-up, with autonomous generation of further programs still open.",costProof("BobbinLogicReturnProcessorHalt","resume",23)],
+    ]],
     ["NC¹ · one circuit, one raw cell",[
       ["Circuits with shared results","Take a circuit with AND, OR, NOT, copies and constants. Gates can feed many later gates. For depth d the time is at most 78,528 × 4ᵈ. At logarithmic depth the row and time are polynomial in the number of inputs.",complexityProof("ComplexityCircuit","circuit",90)],
       ["What the center cell computes","Fill 2t+1 ordinary binary cells and run t ticks. The center bit equals the original formula on every assignment. No external reader evaluates the gates.",complexityProof("ComplexityNCOne","projects",52)],
@@ -950,6 +974,12 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["A generated count controls later commands",[
+      ["One input adds or subtracts one","A positive input can increment an unbounded count or decrement a positive count. A low input preserves it. Each operation takes 168 ticks.",costProof("GridRevisitMajorityCounter","operate",59)],
+      ["An even or odd tally selects the next addition","A stored low digit and a new literal decide whether to add two. The rest of the register survives.",costProof("GridRevisitMajorityReward","operate",192)],
+      ["Read the result after a whole program","Every legal finite script starts at zero. At tick 33 plus 168 per command, the origin is high exactly when the final count is positive.",costProof("GridRevisitMajorityScript","answer",120)],
+      ["A second carrier at period 29","A four-trit trigger crosses a 715-cell slot in 488 or 517 ticks. The arrival time counts the high slots while the following data remain available.",costProof("LampStopCarrier29Run","execute",79)],
+    ]],
     ["A script that updates an unbounded count",[
       ["A generated bit can clear the entire count","Two literal inputs u and v compute u OR NOT v at tick six. High clears the count and low preserves it. Both outcomes restore the identical following tape after 168 ticks.",receiverProof("GridRevisitVisitQuadPulseBeatMeetEchoForkRun","run",83)],
       ["An instruction can write either of two values","For any count, an assignment writes u when the count is zero and v otherwise. The two constants are loaded in advance. The current count selects the answer.",receiverProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioBranch","test",93)],
@@ -1077,6 +1107,12 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["A physical comparison controls another addition",[
+      ["One carry and one sum per digit","An arbitrary-width sum uses six ticks per digit once the pulse sequence reaches the register. Its last carry completes the exact integer result.",costProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderRun","arithmetic",98)],
+      ["An intermediate sum steers a later carry","Changing one computed sum cell affects the following carry when the two inputs differ. The change passes through an arbitrary run of unlike pairs.",costProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderCause","Machine.ripple",64)],
+      ["Keep all operand pairs distinguishable","For n bits per operand all 4ⁿ inputs remain distinguishable in one moving window of 12n+1 cells at every time. The memory returns can take exponential time.",costProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderSeparate","recover",28)],
+      ["Equality supplies the second carry","Subtract two words and test the computed difference for zero. That signal adds one to a second sum exactly on equality. The setup uses prepared pulses.",costProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderCompare","branch",40)],
+    ]],
     ["Using arithmetic in an external observer",[
       ["A fixed schedule revisits every certificate","Add leading zeros before a delimiter to produce arbitrarily late tests for the same proposed deletions. The calculation runs outside Rule 30.",snapshot("Current","Width.ordinary",60)],
       ["A test for divisibility in the physical cells","Agreement of a specific suffix with the one-tick header is equivalent to divisibility of its phase by a power of two.",lab("CompassQueueBand","Panel.reset",78)],
