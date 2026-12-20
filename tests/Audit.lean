@@ -127590,3 +127590,34 @@ audit_batch {
 #print axioms Rule30.HiddenFollow.Loop.all
 #print axioms Rule30.HiddenFollow.Loop.add
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Depth.forward
+#print axioms Rule30.TrackSpool.Depth.later
+#print axioms Rule30.TrackSpool.Depth.installed
+#print axioms Rule30.TrackSpool.Depth.set
+#print axioms Rule30.TrackSpool.Depth.inputSite
+#print axioms Rule30.TrackSpool.Depth.deliver
+#print axioms Rule30.TrackSpool.Depth.message
+#print axioms Rule30.TrackSpool.Depth.natural
+#print axioms Rule30.TrackSpool.Depth.elapsed
+#print axioms Rule30.TrackSpool.Depth.liveLink
+#print axioms Rule30.TrackSpool.Depth.coldLink
+#print axioms Rule30.TrackSpool.Depth.rewind
+#print axioms Rule30.TrackSpool.Depth.renewed
+#print axioms Rule30.TrackSpool.Depth.letterPass
+#print axioms Rule30.TrackSpool.Depth.causal
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.inPhase
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.outPhase
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.routed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.letter
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.letters
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.update
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.single
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.gather
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.retrieved
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.reread
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.binary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.halt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.counters
+}
