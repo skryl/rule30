@@ -142,3 +142,42 @@ give the proofs. The following AVX replay raised moving pin 0 after
 ```sh
 python -m research.general.grid_revisit.grid_revisit_phase_delay_read 0 1 101 HN1 --request 0 --wait 2
 ```
+
+## The passing pulse inverts earlier request bits
+
+On the same ordinary run that fetches entry k, the pulse passes
+request slots k−1 through 0 in reverse order. At each one the
+*original moving pin* changes value relative to its dormant phase.
+For slot i < k, let T = 24820(k − i) and P = 16370 + 28470i + T.
+These are ticks and physical sites on the prepared board.
+The cell at P at tick T contains the complement of F[i]. A dormant
+pin would have repeated its original value after this many ticks.
+At tick T+1 both immediate neighbors of P hold F[i] again.
+
+The AVX-512 replay with F = 01101 and G = 10011 gives the following
+windows centered on P. All four writes occur in one run.
+
+| Slot | Tick T | Site P | Initial bit | Five cells at T | Three cells at T+1 |
+| --- | ---: | ---: | --- | --- | --- |
+| 3 | 24820 | 126600 | 0 | 10101 | 010 |
+| 2 | 49640 | 122950 | 1 | 10001 | 101 |
+| 1 | 74460 | 119300 | 1 | 10001 | 101 |
+| 0 | 99280 | 115650 | 0 | 10101 | 010 |
+
+Flipping just the middle cell after the tick T observation flips
+all three following cells. If G[i] = 0, this edit gives exactly the
+same **entire infinite row** as changing F[i] at setup and waiting
+until T. In this case either value of F[i] keeps the same successful
+lookup address. This gives an arbitrarily long single sweep of
+independently stored bits. A second pass that uses the rewritten
+bits to choose a new address remains open.
+
+[Local crossing](../../../Rule30/GridRevisitPhaseDelayTouch.lean),
+[the sweep](../../../Rule30/GridRevisitPhaseDelaySweep.lean)
+and [whole-row edit equivalence](../../../Rule30/GridRevisitPhaseDelaySweepEdit.lean)
+give the Lean proofs. The second command includes a diagnostic edit.
+
+```sh
+python -m research.general.grid_revisit.grid_revisit_phase_delay_sweep 01101 10011
+python -m research.general.grid_revisit.grid_revisit_phase_delay_sweep 01101 10011 --flip 2
+```
