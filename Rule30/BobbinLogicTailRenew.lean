@@ -26,35 +26,22 @@ theorem normalized (b : Bool) (q : Nat) (c : Tape) :
 
 def inside (a v : Tape) := ∃(d : Digit) (x y : Tape),v=x++Normal.move d a++y
 
-theorem necessary {b : Bool} {q : Nat} {c s t e : Tape}
-    (h : SendsTo (Base25.Switch.output (some b) q) c e (s++c++t)) :
-    inside (image c) (finish b q (image c)) := by
+theorem necessary {b : Bool} {q : Nat} {c r s t e : Tape}
+    (h : SendsTo (Base25.Switch.output (some b) q) c e (s++r++t)) :
+    inside (image r) (finish b q (image c)) := by
   rw [←normalized,h.2.value]
-  refine ⟨root s,image s,(send (root (s++c)) t).ones,?_⟩
-  have j : image (s++c)=image s++Normal.move (root s) (image c) := by
+  refine ⟨root s,image s,(send (root (s++r)) t).ones,?_⟩
+  have j : image (s++r)=image s++Normal.move (root s) (image r) := by
     unfold image root
-    rw [send.append,translate (send 0 s).write c]
+    rw [send.append,translate (send 0 s).write r]
     rfl
   rw [image,send.append]
-  exact congrArg (· ++ (send (root (s++c)) t).ones) j
+  exact congrArg (· ++ (send (root (s++r)) t).ones) j
 
 theorem bound {a v : Tape} (h : inside a v) : a.length≤v.length := by
   obtain ⟨d,x,y,rfl⟩ := h
   simp only [List.length_append,Normal.move,List.length_map]
   omega
-
-def path : Tape → Tape → Tape
-  | [],w => w
-  | p::s,w => path s (Exact.sendFast p w).ones
-
-theorem path_ok (s w : Tape) : path s w=below w s := by
-  induction s generalizing w with
-  | nil => rfl
-  | cons p s ih => rw [path,below,Exact.sendFast.eq,ih]
-
-def trace (b : Bool) (w : Tape) := path (fixed b) (Normal.move (first b) w)
-
-theorem trace_ok (b : Bool) (w : Tape) : trace b w=core b w := path_ok _ _
 
 def short : Tape := [1,0,1,2,1,0,1,2,1]
 

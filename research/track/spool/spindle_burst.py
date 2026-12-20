@@ -5,7 +5,7 @@ from functools import cache
 
 from research.general.orbits.orbits import EXE, sample
 from research.general.rule30.rule30 import Row, binary
-from research.track.spool.spindle import MARK, STOCK, advance, decode, depth, mode
+from research.track.spool.spindle import MARK, STOCK, decode, depth, mode
 
 
 def high(c, live, keep):
@@ -33,17 +33,32 @@ def parts(payload, n, i):
 
 @cache
 def compile_parts(program):
-    """Preimages in the moving frame, turned back to west-to-east order."""
-    result = []
-    for width, ticks, state in reversed(program):
-        mask = (1 << (2*ticks))-1
-        block = [(state >> r) & 1 for r in reversed(range(width))]
-        for target in result:
-            b = target ^ (advance(2*state, ticks) & 1)
-            block.append(b)
-            state = (2*state+b) & mask
-        result = block
-    return "".join(map(str, reversed(result)))
+    """Compute the western preimage by packed temporal columns.
+
+    At a given site the OR of the two eastern columns gives all the
+    flips of this site's trace. Suffix XOR from the prescribed last bit
+    recovers the complete trace. At each stage boundary the first two
+    western traces can be extended using the stock alone since the
+    adjacent input sites are fixed zeros.
+    """
+    elapsed = a = b = 0
+    out = []
+    for width, ticks, state in program:
+        mask = (1 << elapsed)-1
+        for pos in reversed(range(width)):
+            column = (a | b) | (((state >> pos) & 1) << elapsed)
+            step = 1
+            while step <= elapsed:
+                column ^= column >> step
+                step *= 2
+            out.append(str(column & 1))
+            a, b = column & mask, a
+        for bit in range(elapsed, elapsed+ticks):
+            a |= (state & 1) << bit
+            b |= ((state >> 1) & 1) << bit
+            state ^= (state >> 1) | (state >> 2)
+        elapsed += ticks
+    return "".join(reversed(out))
 
 
 def span(payload, n):
