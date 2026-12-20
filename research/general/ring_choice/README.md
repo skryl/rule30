@@ -7,6 +7,8 @@ where a single initial high sits on an otherwise blank line. For any
 number of copies the result holds at all sufficiently late observation
 epochs. The same seed keeps working.
 
+[Independent writes and holds](STORE.md) add a separate guard to each write.
+
 This gives repeated copies of **one** word. The copies cannot be set
 independently by this construction. A translation selects a phase of a
 single common orbit. No new controller, general program execution or

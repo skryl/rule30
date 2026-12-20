@@ -1,5 +1,10 @@
 # A returned head can change the alarm at every active trial
 
+The [bounded two-counter compiler](COUNTER.md) carries the last
+decrement decision through a physical return. Its stationary alarm
+agrees with exhaustion of the five-rule source through the chosen
+horizon. The previous test is omitted from the next stage.
+
 The [two-page selector](PAGES.md) carries a generated address across
 every letter. A single-site diagnostic at any undecided return
 switches the entire remaining suffix.
