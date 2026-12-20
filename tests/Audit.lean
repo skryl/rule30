@@ -139407,3 +139407,33 @@ audit_batch {
 #print axioms Rule30.LampStop.Borrow.Toggle.Closed.safe
 #print axioms Rule30.LampStop.Borrow.Toggle.Closed.silent
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.fixed
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.exterior
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.finite
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.one
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.reached
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.endState
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.finished
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.silentWatch
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.silentProbe
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.suffix
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.fits
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.agree
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.register
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.watch
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.early
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.last
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.probe
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.setting
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.frontiers
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.output
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.preserve
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.exact_time
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.physical
+#print axioms Rule30.LampStop.Borrow.Toggle.Closed.eventual
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.calls
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.orbit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.route
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Factor.exampleOrbit
+}

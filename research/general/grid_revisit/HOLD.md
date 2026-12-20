@@ -12,6 +12,8 @@ from these cells. That recovery is an external decoder. The first
 change itself is a local event on the orbit. The observer here starts
 at a launch whose time and position depend on the count. A stationary
 alarm recognizing this change from initialization remains open.
+A [different attachment](EPOCH.md) uses the first live positivity
+test to drive a stationary alarm while the unary count survives.
 
 ## Try it
 
