@@ -127534,3 +127534,59 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Depth.oneLive
 #print axioms Rule30.TrackSpool.Depth.forever
 }
+audit_batch {
+#print axioms Rule30.RingChoice.Line.changed
+#print axioms Rule30.RingChoice.Line.Same.advance
+#print axioms Rule30.RingChoice.Line.truth
+#print axioms Rule30.RingChoice.Line.gate
+#print axioms Rule30.RingChoice.Line.switch
+#print axioms Rule30.RingChoice.gate_exists
+#print axioms Rule30.RingChoice.Gate.encode
+#print axioms Rule30.RingChoice.Gate.layout
+#print axioms Rule30.RingChoice.Gate.order
+#print axioms Rule30.RingChoice.Gate.memory
+#print axioms Rule30.RingChoice.Gate.logic
+#print axioms Rule30.RingChoice.Gate.output
+#print axioms Rule30.RingChoice.Gate.execute
+#print axioms Rule30.HiddenFollow.Forced.protectedTop
+#print axioms Rule30.HiddenFollow.Forced.enter
+#print axioms Rule30.HiddenFollow.Forced.advance
+#print axioms Rule30.HiddenFollow.Forced.track
+#print axioms Rule30.HiddenFollow.Forced.read
+#print axioms Rule30.HiddenFollow.Loop.Ready.input
+#print axioms Rule30.HiddenFollow.Loop.Ready.set
+#print axioms Rule30.HiddenFollow.Loop.Ready.returns
+#print axioms Rule30.HiddenFollow.Loop.contactAt
+#print axioms Rule30.HiddenFollow.Loop.recurring
+#print axioms Rule30.HiddenFollow.Loop.contactBits
+#print axioms Rule30.HiddenFollow.Loop.here
+#print axioms Rule30.HiddenFollow.Loop.returnChecks
+#print axioms Rule30.HiddenFollow.Loop.readings
+#print axioms Rule30.HiddenFollow.Loop.nextBlock
+#print axioms Rule30.HiddenFollow.Loop.rephase
+#print axioms Rule30.HiddenFollow.Loop.progress
+#print axioms Rule30.HiddenFollow.Loop.complete
+#print axioms Rule30.HiddenFollow.Loop.early_ok
+}
+audit_batch {
+#print axioms Rule30.HiddenFollow.Loop.joined
+#print axioms Rule30.HiddenFollow.Loop.fast
+#print axioms Rule30.HiddenFollow.Loop.Before.region
+#print axioms Rule30.HiddenFollow.Loop.Before.ready
+#print axioms Rule30.HiddenFollow.Loop.Before.high
+#print axioms Rule30.HiddenFollow.Loop.front
+#print axioms Rule30.HiddenFollow.Loop.Before.shorter
+#print axioms Rule30.HiddenFollow.Loop.Before.branch
+#print axioms Rule30.HiddenFollow.Loop.Before.forever
+#print axioms Rule30.HiddenFollow.Loop.present
+#print axioms Rule30.HiddenFollow.Loop.pin
+#print axioms Rule30.HiddenFollow.Loop.east
+#print axioms Rule30.HiddenFollow.Loop.west
+#print axioms Rule30.HiddenFollow.Loop.starts
+#print axioms Rule30.HiddenFollow.Loop.returns
+#print axioms Rule30.HiddenFollow.Loop.wave
+#print axioms Rule30.HiddenFollow.Loop.later
+#print axioms Rule30.HiddenFollow.Loop.panel
+#print axioms Rule30.HiddenFollow.Loop.all
+#print axioms Rule30.HiddenFollow.Loop.add
+}

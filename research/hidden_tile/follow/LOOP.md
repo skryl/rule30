@@ -69,3 +69,8 @@ python -m unittest discover -s tests/python/hidden_tile -p 'test_hidden_tile_fol
 The replay follows the local tags from tick 80 at site 62. The tests
 check 2,816 successive writes with the fast runner and compare
 single-cell interventions with each gate's truth table.
+
+A [same-site XNOR and two timing routes](RETURN.md) use the gate-7
+contact. Both routes read an arbitrary stream. Their 17-tick offset
+lets the control bit participate in all sixteen Boolean functions
+at every passage.

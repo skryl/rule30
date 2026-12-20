@@ -3634,3 +3634,14 @@ import Rule30.TrackSpoolRanks
 import Rule30.TrackSpoolTiles
 import Rule30.TrackSpoolBundle
 import Rule30.TrackSpoolTurns
+
+import Rule30.RingChoiceLine
+import Rule30.RingChoiceGate
+import Rule30.HiddenFollowForced
+import Rule30.HiddenFollowReturn
+import Rule30.HiddenFollowReturnCheck
+import Rule30.HiddenFollowReturnTable
+import Rule30.HiddenFollowReturnPhase
+import Rule30.HiddenFollowReturnBranch
+import Rule30.HiddenFollowReturnInput
+import Rule30.HiddenFollowReturnLogic
