@@ -110,8 +110,8 @@ def compact(code):
 
 
 @lru_cache(maxsize=3)
-def _station(time, west):
-    y = west + "0000110"
+def _station(time, west, tail):
+    y = west + tail
     y = _under(y, 42, guard._pairs(0x354AB28B4CD, 0xD4AAB4CCAA, 42))
     y = _under(y+bits(guard.SEED, 49), 102,
                guard._pairs(0x9A59EAA6154B51A2F3E52D2A, 0x55651AE51ACCD1530A152B3F, 96))
@@ -129,7 +129,7 @@ def linked(word, payload, code, *, ordinal=0, pos=0, scale=1, crop=False):
     return _source(word, payload, code, ordinal, pos, scale, install)
 
 
-def _source(word, payload, code, ordinal, pos, scale, install):
+def _source(word, payload, code, ordinal, pos, scale, install, tail="0000110"):
     if scale < 1:
         raise ValueError("expected positive scale")
     src = dial.layout(word, payload, [], ordinal, pos)
@@ -139,8 +139,8 @@ def _source(word, payload, code, ordinal, pos, scale, install):
     assert time % 3 == 0
     west, period = install(time)
     size = len(west)
-    y = _station(time, west)
-    start = 201-2*time-24-len(y)
+    y = _station(time, west, tail)
+    start = 194+len(tail)-2*time-24-len(y)
     assert start == 1-size-2*time
     bank = "".join(guard.record(*q, scale) for q in reversed(SENSE))
     data = (y+bits(SEAM, 24)+dial.commands("A")*guards+

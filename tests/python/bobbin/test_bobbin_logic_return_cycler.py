@@ -2,7 +2,8 @@ import unittest
 
 from research.bobbin.logic_return.bobbin_logic_return import replay as literal
 from research.bobbin.logic_return.bobbin_logic_return_cycler import (
-    BUD, CHARGED, HISTORY, PLAIN, Cycler, branch, growth, instruction, replay,
+    BUD, CHARGED, GATE, HISTORY, PLAIN, TAIL, Cycler, bank, branch, feedback, growth,
+    instruction, replay,
 )
 from research.forward_loom_bobbin.fifo.forward_loom_bobbin_fifo import State, scan, send
 
@@ -61,6 +62,28 @@ class TestCycler(unittest.TestCase):
             self.assertEqual(word, unit*(1+(i == 1)))
         self.assertEqual(growth(0), (180, 0, 0, State(0, unit)))
         self.assertEqual(growth(1), (924165, 105, 126616734, State(0, unit*6)))
+
+    def test_hold_or_double(self):
+        unit = tuple(map(int, GATE))
+        for i in range(5):
+            word = unit
+            for p in map(int, str(i)+TAIL):
+                q, word = send(p, word)
+                self.assertEqual(q, p)
+            self.assertEqual(word, unit*(1+(i == 4)))
+        self.assertEqual(bank('4'), (656410, 87, 68741559, State(0, unit*2)))
+
+    def test_feedback(self):
+        word = tuple(map(int, GATE))
+        for s in range(5):
+            for k in range(3):
+                n = s+5*k
+                c = '00'+'1'*n+'000'
+                for p in map(int, '0'+TAIL):
+                    q, c = send(p, tuple(map(int, c)))
+                    self.assertEqual(q, p)
+                self.assertEqual(c, tuple(map(int, '222223'*(5+n)+'22222')))
+        self.assertEqual(feedback(4, 1, 4), (2876405, 174, 1093723989, State(0, word*12)))
 
     def test_instructions(self):
         self.assertEqual([instruction(x) for x in '3 3:4 4 2:1 1 3:1'.split()],

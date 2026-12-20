@@ -12,6 +12,8 @@ PLAIN = '44444444444444144444444444444333444414323001201214234444331144433'
 
 
 BUD = '222223'*6
+GATE = '222223'*5+'22222'
+TAIL = '44444444444444144444444444444144444444443030444444444444414444444444444414444444444440'
 
 
 def instruction(text):
@@ -82,6 +84,37 @@ def growth(k, n=1, i=0, continuation=''):
     setup = c.convert(('0'+p[:-1])*k, p*k, c.text(digits(continuation)))
     bank = c.pool.copies(c.text(BUD), 5**k*n)
     return run(*c.literal(0, c.pool.pair(setup, bank)), 105*k)
+
+
+def feedback(s, t, n):
+    """Two identical clock pulses. The pilots are ordinary words of highs."""
+    if min(s, t, n) < 0 or (s+t) % 5:
+        raise ValueError('expected nonnegative counts and s+t divisible by five')
+    c = Cycler()
+
+    def pilot(k):
+        return c.pool.join(c.text('00'), c.pool.copies(c.text('1'), k), c.text('000'))
+
+    p = '0'+TAIL
+    setup = c.convert(('0'+p[:-1])*2, p*2, 0)
+    body = c.pool.join(setup, pilot(s), c.pool.copies(c.text(GATE), n), pilot(t))
+    raw, node = c.literal(0, body)
+    return run(raw, node, 174)
+
+
+def bank(code, n=1, charged=False):
+    """Run the same hold/double sequence on any bank size."""
+    if n < 0:
+        raise ValueError('negative initial size')
+    c = Cycler()
+    calls = tuple(str(i)+TAIL for i in digits(code))
+    setup = c.convert('00'+CHARGED, '0'+CHARGED+'0', 0) if charged else 0
+    if calls:
+        present = ''.join('0'+p[:-1] for p in calls)
+        setup = c.convert(present, ''.join(calls), setup)
+    body = c.pool.copies(c.text(GATE), n)
+    raw, node = c.literal(0, c.pool.pair(setup, body))
+    return run(raw, node, 87*len(calls)+(54 if charged else 0))
 
 
 def main():

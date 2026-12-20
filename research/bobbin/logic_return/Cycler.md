@@ -126,3 +126,64 @@ of passes and is consumed. In addition, the next common pass as proved
 here requires a bank size divisible by five. Even an unlimited supply
 of the identical phases would eventually encounter a nonzero remainder
 for any positive finite starting bank.
+
+## Hold or double, with no divisibility requirement
+
+A different register can write the input of its own next pass for **any**
+initial count. Write S = `22222`, D = S`3` and G = D⁵S. Each letter here
+is the residue of a high. [One pass](../../../Rule30/BobbinLogicReturnCyclerDoubler.lean)
+takes 87 sweeps. Only the first of the 87 entering cursor positions
+varies with address i.
+
+* S emits G if i=4, or nothing otherwise. It preserves every cursor.
+* D makes the same emission and increments the first address.
+* D⁵ therefore emits G exactly once while restoring the address.
+* G emits one G at addresses 0–3 and two Gs at address 4.
+
+[The full binary run](../../../Rule30/BobbinLogicReturnCyclerDoublerRun.lean)
+can supply any list of addresses to a single bank Gⁿ. The contents
+reproduce themselves on each pass. Every 4 doubles the count. An
+optional charged readout on the same orbit converts each surviving G
+to one `223000`. The setup does not depend on n.
+
+| Addresses | Initial G count | Initial bits | Sweeps | Commands | Final G count |
+|---|---:|---:|---:|---:|---:|
+| 0 | 1 | 656,435 | 87 | 68,730,094 | 1 |
+| 4 | 1 | 656,410 | 87 | 68,741,559 | 2 |
+| 44 | 1 | 2,871,840 | 174 | 1,092,908,134 | 4 |
+| 414 | 1 | 7,359,395 | 261 | 5,197,933,609 | 4 |
+
+## The preceding pass can issue a command
+
+Fix the external sequence to **two identical passes at address 0**.
+Insert `00` 1ˢ `000` on the left of Gⁿ and `00` 1ᵗ `000` on the
+right. The count s may be arbitrarily large. The count t balances s
+modulo five so that s+t is divisible by five.
+
+The first pass [writes](../../../Rule30/BobbinLogicReturnCyclerDoublerPilot.lean)
+D⁵⁺ˢ S and D⁵⁺ᵗ S in place of the two input words, keeping the
+intervening bank. The second pass sees s modulo five when it reaches
+the bank. The second word restores the original cursor. The result
+is [a single G bank](../../../Rule30/BobbinLogicReturnCyclerDoublerControl.lean)
+with count
+
+```text
+(s+t)/5 + n + 2 + (if s mod 5 = 4 then n+1 else 0).
+```
+
+For example (s,t)=(0,5) and (4,1) use identical outer clocks, the
+same initial length of 2,876,405 bits and four Gs. At 174 sweeps
+the outputs are seven and twelve Gs respectively. The actual command
+counts are 1,093,666,414 and 1,093,723,989. No code chooses an address
+between the passes.
+
+```sh
+lake build Rule30.BobbinLogicReturnCyclerDoublerControl
+python -c 'from research.bobbin.logic_return.bobbin_logic_return_cycler import bank; r=bank("414"); print(r[:3],len(r.state.ones)//35)'
+python -c 'from research.bobbin.logic_return.bobbin_logic_return_cycler import feedback; print([len(feedback(s,5-s,4).state.ones)//35 for s in (0,4)])'
+```
+
+The second pass consumes both command words. The bank can run again,
+but this calculation does not replenish a new pair of balancing words
+or the 87-sweep driver. All these equations concern the five-rule
+source. They give no intrinsic Rule 30 alarm.

@@ -49,9 +49,9 @@ marked sample time t let B = D[i] OR E[i].
 
 The sampler uses a length-dependent starting time and the first
 marker on that schedule. Between-sample and post-selection behavior
-is unrestricted. The result drives an OR and an increment, but a
-following lookup with a new address on a common outgoing port
-remains open.
+is unrestricted. The result drives an OR and an increment. [Nested lookup](MAJORITY_TREE.md)
+allows further address levels in an explicit tree. A common outgoing
+port for reuse by arbitrary later lookups remains open.
 
 [Station](../../../Rule30/GridRevisitMajorityLookupStation.lean) and
 [StationControl](../../../Rule30/GridRevisitMajorityLookupStationControl.lean)
