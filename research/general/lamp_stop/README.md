@@ -1,5 +1,8 @@
 # A new write on every pass controls the eventual return
 
+For the related three-site gate on the Quick Stop oscillator, see
+[stationary feedback and generated queue inputs](STATION.md).
+
 The [steering word](../../quick_library/steer_word/README.md) has a physical
 stop test. Watch site zero on every ordinary tick and look for
 `10?????????0` in time order. Every question mark accepts either bit.

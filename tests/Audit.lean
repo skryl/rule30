@@ -126930,3 +126930,98 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.source_iff
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.cm2
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Lanes.ready
+#print axioms Rule30.TrackSpool.Lanes.head
+#print axioms Rule30.TrackSpool.Lanes.tailReady
+#print axioms Rule30.TrackSpool.Lanes.cone
+#print axioms Rule30.TrackSpool.Lanes.within
+#print axioms Rule30.TrackSpool.Lanes.localX
+#print axioms Rule30.TrackSpool.Lanes.localY
+#print axioms Rule30.TrackSpool.Lanes.localMoreX
+#print axioms Rule30.TrackSpool.Lanes.localMoreY
+#print axioms Rule30.TrackSpool.Lanes.localPad
+#print axioms Rule30.TrackSpool.Lanes.copyHeadX
+#print axioms Rule30.TrackSpool.Lanes.copyHeadY
+#print axioms Rule30.TrackSpool.Lanes.copyMoreX
+#print axioms Rule30.TrackSpool.Lanes.xLocal
+#print axioms Rule30.TrackSpool.Lanes.yLocal
+#print axioms Rule30.TrackSpool.Lanes.sampleLocal
+#print axioms Rule30.TrackSpool.Lanes.blank
+#print axioms Rule30.TrackSpool.Lanes.empty
+#print axioms Rule30.TrackSpool.Lanes.aligned
+#print axioms Rule30.TrackSpool.Lanes.split
+#print axioms Rule30.TrackSpool.Lanes.together
+#print axioms Rule30.TrackSpool.Lanes.fixed
+#print axioms Rule30.TrackSpool.Lanes.phased
+#print axioms Rule30.TrackSpool.Lanes.stackView
+#print axioms Rule30.TrackSpool.Lanes.three
+#print axioms Rule30.TrackSpool.Lanes.localSecond
+#print axioms Rule30.TrackSpool.Lanes.shape
+#print axioms Rule30.TrackSpool.Lanes.piece
+#print axioms Rule30.TrackSpool.Lanes.finalGroup
+#print axioms Rule30.TrackSpool.Lanes.joined
+#print axioms Rule30.TrackSpool.Lanes.fourFixed
+#print axioms Rule30.TrackSpool.Lanes.alignedPairs
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Lanes.pairView
+#print axioms Rule30.TrackSpool.Lanes.four
+#print axioms Rule30.TrackSpool.Lanes.text_append
+#print axioms Rule30.TrackSpool.Lanes.next
+#print axioms Rule30.TrackSpool.Lanes.firstPass
+#print axioms Rule30.TrackSpool.Lanes.secondPass
+#print axioms Rule30.TrackSpool.Lanes.opened
+#print axioms Rule30.TrackSpool.Lanes.returned
+#print axioms Rule30.TrackSpool.Lanes.cursor
+#print axioms Rule30.TrackSpool.Lanes.words
+#print axioms Rule30.LampStop.Station.event
+#print axioms Rule30.LampStop.Station.terminal
+#print axioms Rule30.LampStop.Station.short
+#print axioms Rule30.LampStop.Station.pairs
+#print axioms Rule30.LampStop.Station.shelf
+#print axioms Rule30.LampStop.Station.generated
+#print axioms Rule30.LampStop.Station.thousand
+#print axioms Rule30.LampStop.Station.allFour
+#print axioms Rule30.LampStop.Station.earlyContact
+#print axioms Rule30.LampStop.Station.laterContact
+#print axioms Rule30.LampStop.Station.childContact
+#print axioms Rule30.LampStop.Station.rightOnly
+#print axioms Rule30.LampStop.Station.rightVeto
+#print axioms Rule30.Grid.Revisit.Quart.Job.same
+#print axioms Rule30.Grid.Revisit.Quart.stable
+#print axioms Rule30.Grid.Revisit.Quart.installed
+#print axioms Rule30.Grid.Revisit.Quart.At.ready
+#print axioms Rule30.Grid.Revisit.Quart.At.after
+#print axioms Rule30.Grid.Revisit.Quart.executed
+#print axioms Rule30.Grid.Revisit.Quart.Repeats.same
+#print axioms Rule30.Grid.Revisit.Quart.later
+#print axioms Rule30.Grid.Revisit.Quart.Repeats.exterior
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Quart.installedCode
+#print axioms Rule30.Grid.Revisit.Quart.reads
+#print axioms Rule30.Grid.Revisit.Quart.recurring
+#print axioms Rule30.Grid.Revisit.Quart.Finite.across
+#print axioms Rule30.Grid.Revisit.Quart.Finite.Mounted.restored
+#print axioms Rule30.Grid.Revisit.Quart.Finite.Mounted.alarm
+#print axioms Rule30.Grid.Revisit.Quart.Finite.ready
+#print axioms Rule30.Grid.Revisit.Quart.Finite.outer
+#print axioms Rule30.Grid.Revisit.Quart.Finite.Mounted.copy
+#print axioms Rule30.Grid.Revisit.Quart.Finite.installed
+#print axioms Rule30.Grid.Revisit.Quart.Finite.correct
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.steeringLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.packetCost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.guardLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.encodeLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.singleLength
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.convertCost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.edgeCost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.readLeftCost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.readRightCost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.falls
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.noInlineCycle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.budgetCost
+}
