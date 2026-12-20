@@ -143823,3 +143823,56 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Select.contact
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Select.branch
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Op.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.localBack
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.localJoin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.localField
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Op.locality
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.Op.span
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.matchPrefix
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.openCode
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.same
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.launch
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.site
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.validRay
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.position
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.ordinary
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.data
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.compare
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.digit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.increasing
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.periodic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Machine.recurring
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.physical
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.complete
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.query
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.next
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Fixed.installed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Fixed.trace
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Fixed.start
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Fixed.present
+}
+audit_batch {
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.before
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.observation
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.sampleAt
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.driveAt
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.late
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.earlier
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.resume
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.changed
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.early
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.later
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.report
+#print axioms Rule30.LampStop.Quint.Wake.Meet.Filter.Shift.first
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.Sensor.space
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.Sensor.phase
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.Sensor.bound
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.Sensor.normal
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.Sensor.read
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.Sensor.alternate
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.Sensor.first
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.Sensor.changed
+#print axioms Rule30.LampStop.Quint.Wake.Ripple.Total.Sensor.outcomes
+}
