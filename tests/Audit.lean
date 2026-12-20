@@ -142571,3 +142571,34 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.steady
 #print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.never
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.inputs
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.off
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.window
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.checked
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.boot
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.feed
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.active
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.arrival
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.first
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.output
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.nand
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.oneBit
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Switch.direct
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Cross.installed
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Cross.prepared
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Cross.Square.large
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Cross.Square.common
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Cross.Square.counts
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Cross.Square.register
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Cross.Square.increment
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.start
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.literal
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.general
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.connected
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.check
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.trace
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.unique
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.input
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.Tap.Fixed.external
+}
