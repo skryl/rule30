@@ -45,11 +45,14 @@ least one other word. Require that the raw output of an update consists
 entirely of legal blocks. No particular interpretation of the symbols
 is assumed.
 
-**[All-clock two-symbol theorem](BLANK_GAPS.md).** On any orbit with
-a first high site, the ticks admitting a tiling by a blank and any
-one fixed nonblank word have gaps tending to infinity for every
-width above one. Even choosing new block boundaries at each reading
-does not give a bounded-gap schedule.
+**[Exact width of a two-word tiling](BLANK_WIDTH.md).** From one high
+at tick zero, every positive tick t needs a block at least 2t+1
+cells wide if the only legal blocks are a blank and one other word
+of width above one. This is the full span. From any seed with a
+westernmost high, bounded-width tilings [disappear](../../../Rule30/BlankCodeFinite.lean)
+even if the code and alignment can change each time. The
+[earlier comparison proof](BLANK_GAPS.md) gives explicit restrictions
+on the clock phase independent of the eastern tail.
 
 **[Matching-clock proof](BLANK_PAIR.md).** For exactly two legal words
 on the stationary grid with $p=m$, closure is impossible for every

@@ -7235,3 +7235,7 @@ import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatTurnTempoSignal
 import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatTurnTempoVerdict
 import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatTurnTempoProgram
 import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatTurnTempoFixed
+
+import Rule30.BlankCodeSpan
+import Rule30.BlankCodeOptimum
+import Rule30.BlankCodeSeed

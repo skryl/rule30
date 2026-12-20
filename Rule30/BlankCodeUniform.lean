@@ -75,7 +75,7 @@ theorem even_step (a : Center.Edge x b) (n : Nat) (l : cutoff (2^n)≤u)
 
 /-- The same numerical bound works simultaneously for each seed
 with a first high, every width and every nonblank tile. -/
-theorem uniform (a : Center.Edge x b) (n : Nat) (l : cutoff (2^n)≤u) (r : u≤v)
+theorem uniformPhase (a : Center.Edge x b) (n : Nat) (l : cutoff (2^n)≤u) (r : u≤v)
     (wide : 2≤m) (used : Used m w) (c : Tiled m w (run x u))
     (e : Tiled m w (run x v)) : ∃k, v=u+2^(n+1)*k := by
   induction n with
@@ -90,9 +90,9 @@ theorem congruent (a : Center.Edge x b) (n : Nat)
     (wide : 2≤m) (used : Used m w) (c : Tiled m w (run x u))
     (e : Tiled m w (run x v)) : u%2^(n+1)=v%2^(n+1) := by
   rcases Nat.le_total u v with le|le
-  · obtain ⟨k,rfl⟩ := uniform a n l le wide used c e
+  · obtain ⟨k,rfl⟩ := uniformPhase a n l le wide used c e
     rw [Nat.add_mul_mod_self_left]
-  obtain ⟨k,rfl⟩ := uniform a n r le wide used e c
+  obtain ⟨k,rfl⟩ := uniformPhase a n r le wide used e c
   rw [Nat.add_mul_mod_self_left]
 
 end Rule30.BlankCode

@@ -148865,7 +148865,7 @@ audit_batch {
 #print axioms Rule30.BlankCode.settled
 #print axioms Rule30.BlankCode.exclude_at
 #print axioms Rule30.BlankCode.even_step
-#print axioms Rule30.BlankCode.uniform
+#print axioms Rule30.BlankCode.uniformPhase
 #print axioms Rule30.BlankCode.congruent
 }
 audit_batch {
@@ -149088,4 +149088,19 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Tempo.Fixed.first
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Tempo.Fixed.ready
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Tempo.Fixed.cause
+}
+audit_batch {
+#print axioms Rule30.BlankCode.Whole.ordered
+#print axioms Rule30.BlankCode.Whole.finite
+#print axioms Rule30.BlankCode.Whole.after
+#print axioms Rule30.BlankCode.Whole.encode
+#print axioms Rule30.BlankCode.Layout.repeated
+#print axioms Rule30.BlankCode.Layout.only
+#print axioms Rule30.BlankCode.Whole.room
+#print axioms Rule30.BlankCode.Whole.optimal
+#print axioms Rule30.BlankCode.Whole.isolated
+#print axioms Rule30.BlankCode.singleton
+#print axioms Rule30.BlankCode.read_one
+#print axioms Rule30.BlankCode.early
+#print axioms Rule30.BlankCode.exact_width
 }

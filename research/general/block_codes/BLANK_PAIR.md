@@ -1,5 +1,9 @@
 # Two words including a blank cannot emulate an elementary rule
 
+The [exact width theorem](BLANK_WIDTH.md) strengthens the conclusion.
+Even at arbitrarily sparse ticks, bounded-width tilings eventually
+disappear. The word and alignment may change at each reading.
+
 The [all-clock proof](BLANK_GAPS.md) also rules out bounded gaps
 between valid whole rows on any orbit with a first high.
 

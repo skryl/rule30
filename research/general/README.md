@@ -23,7 +23,7 @@ python3 -m research.catalog --find RULE30
 | [Reading the whole sequence of writes at one time](bank_snapshots/README.md) | — | [1 of 4](../../Rule30/Crossing/BankSpacing.lean "Rule30.Crossing.BankSpacing") |
 | [How far the eight-tick alarm reaches](beat_reach/README.md) | [beat_reach.py](beat_reach/beat_reach.py) | [1 of 4](../../Rule30/BeatReach.lean "Rule30.BeatReach") |
 | [When the period-80 receiver stays quiet](beat_wake/README.md) | [beat_wake.py](beat_wake/beat_wake.py) | [1 of 6](../../Rule30/BeatWakeResult.lean "Rule30.BeatWakeResult") |
-| [When can blocks act as memory cells?](block_codes/README.md) | [block_codes.py](block_codes/block_codes.py) · [coarse.py](block_codes/coarse.py) | [1 of 12](../../Rule30/BlockFactor.lean "Rule30.BlockFactor") |
+| [When can blocks act as memory cells?](block_codes/README.md) | [block_codes.py](block_codes/block_codes.py) · [coarse.py](block_codes/coarse.py) · [width.py](block_codes/width.py) | [1 of 13](../../Rule30/BlockFactor.lean "Rule30.BlockFactor") |
 | [Exact exterior classes for six short inputs](boundary_search/README.md) | [boundary_search.py](boundary_search/boundary_search.py) | — |
 | [Four limits on Rule 30 computer designs](bounds/README.md) | — | [1 of 9](../../Rule30/Plan/OtherAlarm.lean "Rule30.Plan.OtherAlarm") |
 | [A loop of conditional tests](branches/README.md) | [branch.py](branches/branch.py) | [1 of 4](../../Rule30/Branch.lean "Rule30.Branch") |

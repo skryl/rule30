@@ -1,5 +1,9 @@
 # A blank and a second word fail at every fixed clock
 
+The [exact width theorem](BLANK_WIDTH.md) strengthens the conclusion.
+Even at arbitrarily sparse ticks, bounded-width tilings eventually
+disappear. The word and alignment may change at each reading.
+
 Let a Rule 30 row have a first high cell, with all zeros to its west.
 Everything to its east is arbitrary. Fix any nonzero word w of length
 m ≥ 2. Mark the ticks at which the whole row can be divided into

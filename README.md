@@ -118,12 +118,14 @@ of width m between two and nine admits a nonconstant binary label
 that follows an elementary rule every m ticks. This includes labels
 that always become zero after one update. [See the Lean proof.](Rule30/CoarseClassification.lean)
 
-**Can we just restrict which rows are legal?** Try a blank and one
-other word of the same length, with at least two cells per word. On
-any run with a leftmost high, [whole rows made of these two words](research/general/block_codes/BLANK_GAPS.md)
-eventually occur farther apart than any chosen bound, even if the
-block boundaries can move. This leaves open local windows, nonblank
-western backgrounds and larger alphabets.
+**Can we just restrict which rows are legal?** Try one blank and
+one nonblank word of the same length, with at least two cells per word.
+From a single high cell, [the shortest possible word](research/general/block_codes/BLANK_WIDTH.md)
+at every positive tick t has exactly 2t+1 bits. The entire occupied
+row must fit in one tile. For any seed with a leftmost high, all
+bounded widths eventually fail, even if the word and alignment
+change each time. Local windows, nonblank western backgrounds and
+larger alphabets remain open.
 
 ### What can already run on one board?
 
