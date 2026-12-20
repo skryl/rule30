@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Write a stack from two independent streams and pop its ternary sums](Pair.md)
+
 [Compare two stacks, accumulate a register and dispatch on the computed total](Weighted.md)
 
 [Launch any binary program when two independent stacks agree](Compare.md)

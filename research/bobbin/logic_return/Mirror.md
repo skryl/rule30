@@ -139,3 +139,57 @@ consume exponential space in their selected ages. The constructions show
 how a signal can rewrite a pending signal and select a continuation. They
 still consume the timers, and no unbounded regeneration of this controller
 has been established.
+
+## A later clock reads a computed delay
+
+A first command can now leave another independently programmed clock active.
+[Pending](../../../Rule30/BobbinLogicTailMirrorPending.lean) replaces the
+right script with `22223303232000` and keeps an arbitrary later timer at the
+end. During execution of the first command that timer sees positions
+`1,1,0,4,3`. These five sweeps remove just one layer of H. Every still
+pending digit is restored.
+
+| Boundary | Effect |
+|---|---|
+| Before either expiry | Each sweep removes one layer of H |
+| Coincidence at grown age N | The read operation begins |
+| Five sweeps later | The chosen continuation precedes the timer with 3N+1 layers removed in total |
+| Missed coincidence | Both outstanding signals become inert |
+| Last timer expires before either input signal | Both other signals become inert, given three sweeps of clearance |
+
+[Restoration](../../../Rule30/BobbinLogicTailMirrorPendingLaunch.lean)
+holds for an arbitrary successor prefix and timer suffix. The
+[miss](../../../Rule30/BobbinLogicTailMirrorPendingStop.lean) and
+[early](../../../Rule30/BobbinLogicTailMirrorPendingEarly.lean) proofs cover
+the two distinct suppression mechanisms.
+
+### Checking a sum on the same binary run
+
+[Add](../../../Rule30/BobbinLogicTailMirrorPendingAdd.lean) uses the live
+timer to carry h through a comparison of n and a check copy m. The first
+command installs a fresh clock for k. Subtracting the time already spent
+from the pending timer leaves h−n for comparison to k. The encoding separates
+the early cases by at least three sweeps. For every four natural numbers
+and every chosen continuation, the source exhausts exactly when all three
+conditions hold.
+
+1. The first inputs agree, n = m.
+2. The second check succeeds, n + k = h.
+3. The continuation itself exhausts.
+
+[The binary theorem](../../../Rule30/BobbinLogicTailMirrorPendingBinary.lean)
+gives separate fields for k with its continuation, n, m and h. No inequality
+promise is needed. When both checks succeed, the exact FIFO state of the
+chosen continuation appears after 15n+15k+29 sweeps. The command-line runner
+uses m=n unless a separate copy is supplied.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_pending 1 2 3
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_pending 1 2 2
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_pending 1 2 3 --m 0
+```
+
+The first exhausts on sweep 75 with the empty continuation. The other
+two enter a permanently live alphabet. This calculation reuses the
+pending data through one instruction. The chosen continuation and the
+clock for k still come from the initial encoding.

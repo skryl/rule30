@@ -23,7 +23,7 @@ private theorem inverse (p : Nat → Nat) (d : Nat) (l : i<j-↑d)
   rw [show j+c-↑r-1=j-↑r-1+c by omega]
   exact h _ (by omega) (by omega)
 
-private theorem card (w : Word)
+theorem card (w : Word)
     (h : ∀r,i+10≤r → r<j-3 → x r=y (r+c)) :
     plant j w x i=plant (j+c) w y (i+c) := by
   rw [plant,plant,show j+c-3=j-3+c by omega]
@@ -33,7 +33,7 @@ private theorem card (w : Word)
   rw [if_neg p,if_neg (show ¬i+c<j+c-13 by omega),show i+c-(j+c-13)=i-(j-13) by omega]
   simp
 
-private theorem at_face (s : State) (h : i<j-13 → x i=y (i+c)) :
+theorem at_face (s : State) (h : i<j-13 → x i=y (i+c)) :
     face j s x i=face (j+c) s y (i+c) := by
   rw [face,face]
   by_cases p : i<j-13
