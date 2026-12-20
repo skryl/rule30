@@ -54,8 +54,24 @@ const visitProof=(file,name,line)=>[file,name,"b7d97d8f7cea7f98db682be32ed272dce
 
 const reuseProof=(file,name,line)=>[file,name,"f54956ce66a6145c8597e2a285ed30d56d532476",line];
 
+const carryProof=(file,name,line)=>[file,name,"be63c61a00ec93498393cb17a6c255137389d9e3",line];
+
 export const currentProofs={
   tags:[
+    ["Eight phases · countdown and stored arithmetic",[
+      ["Let an eight-rule letter launch the count","A letter from a supplied first command starts a signed computation. A legal continuation drives an independent two-bit register. Loading the next unbounded queue still needs external work.",carryProof("TrackSpoolSpindleAxleDialMeterFoldBeatFixed","Fixed.active",35)],
+      ["Write both bits back on the same rays","Each pending visit decrements modulo four. Both new bits are the next actual inputs. The terminal action depends on the payload.",carryProof("TrackSpoolSpindleAxleDialMeterFoldBeatProgram","complete",35)],
+      ["Propagate one low-bit edit","A separate replay changes the stored low bit once. This reverses each later low bit and the high bit an odd number of visits later.",carryProof("TrackSpoolSpindleAxleDialMeterFoldBeatCause","Live.carry",102)],
+      ["Watch the final beat","With a closing instruction the marker drops at the terminal visit. These readings follow a fixed clock in a moving frame.",carryProof("TrackSpoolSpindleAxleDialMeterFoldBeatEnd","Live.marker",31)],
+      ["Read the generated borrow later","A single change to the upper result changes the upper input and output at all subsequent visits through the end of the delay.",carryProof("TrackSpoolSpindleAxleDialMeterFoldParityBorrowReuse","Okay.reuse",51)],
+    ]],
+    ["Five phases · building a fresh controller",[
+      ["Two returns on one five-rule input","A 370-bit example returns to the same controller with successively eight, three and zero units. Extending the example to thirteen breaks the proposed iteration.",carryProof("BobbinLogicTailResonanceQuotientTwice","visits",30)],
+      ["Choose a word transformation by running the controller","The three-unit and eight-unit pilots dispatch a common data word into different transformations. Each pilot is consumed.",carryProof("BobbinLogicTailResonanceQuotientPilot","dispatch",92)],
+      ["A live three-way residue predicate","With one editable cell per five source bits, exhaustion depends on whether the number of highs is 1, 3 or 4 modulo five.",carryProof("BobbinLogicTailResonanceQuotientPins","result",108)],
+      ["Rebuild control from the remaining units","For a population of 5n or 5n+1 the reconstructed controller picks a continuation and leaves n or n+1 units. The next unbounded renewal remains open.",carryProof("BobbinLogicTailResonanceQuotientSeedLoad","binary",71)],
+      ["Limit on one proposed controller","A uniform sweep bound and fixed controller width rule out a positive affine update for the stated population and cursor hypotheses. Longer variable schedules remain possible.",carryProof("BobbinLogicReturnRebaseFixed","noUpdate",72)],
+    ]],
     ["Eight phases · zero tests and a returning register",[
       ["Count signed Boolean results","Every record has a truth table and a sign. Each block whose final count is nonnegative can pass a bit to the next block on the same orbit.",visitProof("TrackSpoolSpindleAxleDialMeterZeroSerial","serial",74)],
       ["Zero differs from a late pulse","At the scheduled check only a zero count with a high payload produces a high bit. Every positive delay produces the low controller.",visitProof("TrackSpoolSpindleAxleDialMeterZeroRun","signal",65)],
@@ -364,6 +380,21 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A pulse count can drive a new physical command",[
+      ["Add and subtract raw operands","A slot has its own operation sign and a one-cell input. The signed total can pass through zero in both directions.",carryProof("BobbinRelayRailTwentyThreeParallelFieldWriteTallyFlow","carried",64)],
+      ["Catch the first underflow","One moving sample per slot eventually goes high exactly when some signed prefix is negative. This test uses a clock.",carryProof("BobbinRelayRailTwentyThreeParallelFieldWriteTallyAlarm","eventual",74)],
+      ["Generate a zero-test operand","The low carry and full pulse count jointly set a writable contact. After 92 ticks its value becomes the next marker. The old count is spent.",carryProof("BobbinRelayRailTwentyThreeParallelFieldWriteResolveRun","branch",101)],
+      ["Replace only the generated contact","Change that bit six ticks into a separate replay. The following marker obeys the replacement while the specified continuation stays intact.",carryProof("BobbinRelayRailTwentyThreeParallelFieldWriteResolveTrial","trial",32)],
+      ["Choose any test of zero, one or many","A fixed-size plate supports all eight Boolean predicates of these three classes. A single generated cell supplies the answer to the next instruction.",carryProof("BobbinRelayRailTwentyThreeParallelFieldWriteDecisionRun","branch",62)],
+      ["Hold a clock strip for two pulses","A suffix restored by two copies of this particular pulse is already restored after one. This excludes a hidden two-cycle in that layout.",carryProof("BobbinRelayRailTwentyThreeParallelFieldReturnClassify","physical",87)],
+    ]],
+    ["An increment can start a second controller",[
+      ["An endless three-bit increment","A moving register increments modulo eight every 98,304 ticks. A later increment reads the stored result.",carryProof("GridRevisitVisitThreeLoop","forever",77)],
+      ["Report a wrap on a fixed detector","One stationary pattern fires exactly once if the first increment wraps from seven to zero. It remains absent forever otherwise.",carryProof("LampStopMeterOverflowAlarm","overflow",72)],
+      ["Start a five-state calculation","An overflow or a computed high bit selects the initial state. Later generated commands decide the output of a finite program.",carryProof("LampStopMeterOverflowProgram","alarm",50)],
+      ["Reach a stationary controller","The first increment supplies a physical contact at site 7. A fixed detector is silent before the contact.",carryProof("LampStopMeterOverflowStation","land",63)],
+      ["Repeat the reported bit indefinitely","A repeated read command after a valid contact gives periodic hits for high and permanent silence for low. The controller needs a source that supplies such a contact.",carryProof("LampStopBorrowToggleContactPeriod","Landed.persistent",55)],
+    ]],
     ["The next operation reads the previous carry",[
       ["Start with a fixed periodic background","A finite western field and a repeating 20-cell eastern word advance the count once every twelve ticks. One initial row supports all visits.",reuseProof("GridRevisitVisitDispatchStock","count",84)],
       ["Return to the same register indefinitely","Every 8,192 visits the circuit repeats a pair of operations on the next quotient. Their order is scheduled by the clock.",reuseProof("GridRevisitVisitDispatchCycle","forever",85)],
@@ -720,6 +751,23 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Look up any finite table",[
+      ["One cell per table entry","A table of 2^k entries has one independently settable site per entry. The k address bits are copied once per entry.",carryProof("SelectorProjection","physical_edit",61)],
+      ["Only constants and input bits","Each initial site contains a fixed value, a table entry or a positive copy of one address bit.",carryProof("SelectorProjection","literal",77)],
+      ["Select the answer on one orbit","For any finite address width a single raw cell gives the chosen entry. Both the site and the tick depend only on the width.",carryProof("SelectorQuery","physical",57)],
+      ["Count sites and ticks for lookup","With k address bits, the output appears after (396k + 660) × 2^k + 85 ticks. This is a finite computation.",carryProof("SelectorCycle","resources",47)],
+      ["Show all truth tables on one row","For each arity a single zero-background seed displays every Boolean function simultaneously. The construction uses separate regions and repeated input variables.",carryProof("SelectorAtlas","synchronous",135)],
+      ["Wrap the same array on a ring","One complete array fits on a finite ring. Each output has an intact backward light cone. The one-copy-per-variable question stays open in general.",carryProof("SelectorCycle","circle",33)],
+      ["Pass the answer to another device","The chosen bit can appear at any site while every cell to its west matches a separate continuation chosen in advance.",carryProof("SelectorContact","contact",69)],
+      ["A fixed alarm for every lookup size","The same 193-cell detector fires exactly once for a high entry and stays silent at every tick for a low entry. The possible report time depends on the address width.",carryProof("SelectorAlarm","fired",24)],
+    ]],
+    ["Reuse generated bits on the same orbit",[
+      ["Two writes to the same target","A second conditional write acts 42 ticks after the first. Reversing the first result reverses the second.",carryProof("GridRevisitVisitDuetReread","reread",59)],
+      ["Select C or D using B","Two consecutive commands toggle E by either C or D. Changing the generated D can redirect the result.",carryProof("GridRevisitVisitQuadMux","State.mux",40)],
+      ["Restore all seven moving bits","A three-bit command and four data bits return to their initial values after 32 commands. The operation repeats without outside timing.",carryProof("GridRevisitVisitQuadMux","repeated",63)],
+      ["Convert a live result to a fresh marker","After a finite countdown, three physical operands produce C XOR (B AND H). A new standard marker carries that bit into a prepared continuation.",carryProof("GridRevisitVisitQuadPulseFull","result",26)],
+      ["Test the generated operands separately","In diagnostic copies of this run, editing a single B or C site redirects the marker according to the same gate.",carryProof("GridRevisitVisitQuadPulseFull","redirects",54)],
+    ]],
     ["Revisiting a live write",[
       ["One write survives repeated visits","A finite request history lets each finite part of a moving register recur at known intervals. A changed bit persists at these returns. Other matches may occur in between.",sweep("GridRevisitPhaseForkXorReturn","Xor.persistent",106)],
     ]],

@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"One eight-rule command can launch serial zero tests and a returning two-bit register. The next unbounded queue still needs a reader. The five-rule machine now rewrites an entire word under either of two programs. Reusing that control indefinitely remains open.",
+    summary:"A letter from one eight-rule command can drive repeated two-bit arithmetic. The next unbounded queue still needs a reader. On the five-rule machine a small controller can rebuild itself and select a continuation on restricted inputs. General renewal remains open.",
     needs:[
       ["Feed the output back", "Route the expanded letters in order and repeat the cycle without an external reader or a preset stopping point."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
@@ -200,7 +200,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"On one orbit, successive increments reuse a written bit forever. Their order follows a fixed schedule. A separate stationary alarm reports a parity test. Making the updated data choose the next operation remains open.",
+    summary:"A counter can generate a one-cell test of zero, one or many. A separate three-bit increment starts a stationary controller. Reusing unbounded storage across an arbitrary sequence of conditional updates is still open.",
     needs:[
       ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
@@ -279,7 +279,7 @@ export const approaches=[
   {
     id:"memory", name:"Recurrent memory and control", short:"Recurrent memory",
     gap:"Choose and reuse any record",
-    summary:"A computed address can select a stored bit and its instruction. Separate experiments preserve generated operands through repeated nonlinear operations. The next step is to let one program choose an address, rewrite it and return to the changed record without a preset limit.",
+    summary:"Any finite truth table now needs only one initial cell per entry, with repeated address bits. One stationary alarm reports the answer. A separate seven-bit register can repeatedly select and combine live values. The next step is to use a computed result to revisit an unbounded store.",
     needs:[
       ["Choose an address", "Use a computed result to reach any earlier record or allocate a new one as storage grows."],
       ["Repeat a full read and write", "Modify the chosen record, restore the controller and read again. Prove that all other records keep their meaning."],

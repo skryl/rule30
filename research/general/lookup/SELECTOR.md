@@ -70,6 +70,30 @@ Changing an entry after choosing the template changes only its site.
 | 2 | 4 | 8,761 | 5,893 |
 | 4 | 16 | 53,353 | 35,989 |
 
+## How close is the lookup to the minimum time?
+
+Let k be positive and vary **both** the address and the table.
+Allow each initial cell to use any function of a single fixed input
+bit. Constants, negations and arbitrary repetition are all allowed.
+For any output at a fixed site and tick t that gives the selected
+entry on every input, Lean proves
+
+    2t ≥ 2^k + k.
+
+The output sees 2t+1 cells in its initial light cone. Every one of
+the 2^k+k inputs must be represented. The extra cell on the far
+left cannot serve as the sole representative of any input. A
+change there always flips the output if the rest of the cone is
+unchanged. Every lookup input, by contrast, can change the answer
+on one assignment and be irrelevant on another. For a data bit,
+compare looking at its own address with looking elsewhere. For an
+address bit, compare a table that copies it with a constant table.
+
+The construction above therefore comes within a factor O(k) of
+the best possible lookup time under this input convention. This
+argument gives no such lower bound for an individual Boolean
+function with a hardwired table.
+
 ## What counts as one orbit
 
 For any k, place **all** 2^(2^k) truth tables in order, one per
@@ -105,5 +129,6 @@ fixed input without supplying a time limit.
 | Does a product of any length work? | [multiply](../../../Rule30/SelectorLiteral.lean) and [count](../../../Rule30/SelectorSum.lean) |
 | Does the table select the correct entry? | [truth](../../../Rule30/SelectorTable.lean) and [physical](../../../Rule30/SelectorQuery.lean) |
 | Do the initial cells meet the input restriction? | [draw](../../../Rule30/SelectorSites.lean), [data_iff](../../../Rule30/SelectorPins.lean), [physical_edit and literal](../../../Rule30/SelectorProjection.lean) |
+| How fast can any raw-cell lookup be? | [sensitive and interior](../../../Rule30/SelectorLower.lean), [ticks](../../../Rule30/SelectorCost.lean) and [bounds](../../../Rule30/SelectorBounds.lean) |
 | Can all functions appear simultaneously? | [synchronous](../../../Rule30/SelectorAtlas.lean) and [circle and resources](../../../Rule30/SelectorCycle.lean) |
 | Can the selected bit drive more work? | [contact](../../../Rule30/SelectorContact.lean) and [fired, exterior and single](../../../Rule30/SelectorAlarm.lean) |

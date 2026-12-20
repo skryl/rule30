@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[One generated cell starts a stationary controller](METER_OVERFLOW_STATION.md).
+A high result can start a permanent rhythm of READ reports. The same
+cell can supply a carry or borrow to arbitrary-width arithmetic.
+
 [A three-bit increment starts a second controller](METER_OVERFLOW_WIRE.md).
 A single generated high can change every later instruction. Finite
 programs have an all-time stationary detector for their final bit.

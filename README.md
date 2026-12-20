@@ -61,8 +61,44 @@ two stored counts can select one of four programs, using two residues
 modulo five per test. A [52-sweep rewrite](Rule30/BobbinLogicReturnSubstRampStep.lean)
 also selects between two transformations of an arbitrary binary word.
 
+The five-rule queue can also [rebuild a small controller from its own data](research/bobbin/logic_return/Resonance.md).
+With 5n or 5n+1 high input bits, it picks a continuation and leaves
+n or n+1 units. On the eight-rule side a [generated delay](research/track/spool/spindle_axle_dial_meter_beat.md)
+drives repeated two-bit arithmetic. These are separate results. Neither
+yet supplies all the feedback needed for a universal machine.
+
+### Can Rule 30 compute every Boolean function?
+
+**Yes, with copies of inputs.** The [variable-width lookup](research/general/lookup/SELECTOR.md)
+stores a table of 2^k bits and an address of k bits. Each table bit
+occupies one physical cell. The address has one copy per entry. All
+remaining cells are constants. The result appears at a single site
+after (396k + 660) × 2^k + 85 ticks. A [stationary version](Rule30/SelectorAlarm.lean)
+reports a high entry exactly once at a fixed 193-cell detector.
+
+For every k, a [single finite seed](Rule30/SelectorAtlas.lean)
+displays all k-input Boolean functions on one output row, one per
+region. The construction also [works on a ring](Rule30/SelectorCycle.lean).
+This is unrestricted functional completeness in the terminology of
+[Castronuovo, Dennunzio and Margara](https://arxiv.org/abs/2610.34096).
+Whether one copy of each address bit suffices in every arity remains
+open. The lookup has a predetermined runtime.
+
 ### What can already run on one board?
 
+* **Select and rewrite four bits.** A [seven-bit register](research/general/grid_revisit/VISIT_QUAD.md)
+  uses three command bits to control four data bits and returns
+  after 32 commands. A [countdown](research/general/grid_revisit/VISIT_QUAD_PULSE.md)
+  can release a new marker carrying C XOR (B AND H). A separate
+  [two-instruction program](research/general/grid_revisit/VISIT_DUET.md)
+  writes and rereads the same target 42 ticks apart.
+* [Use the first overflow](research/general/lamp_stop/METER_OVERFLOW_WIRE.md)
+  of a three-bit counter to choose a new program state. Generated
+  commands steer the later work. The first counter keeps running.
+* [Add and subtract one-cell operands](research/bobbin/relay/TWENTY_THREE_TALLY.md)
+  on a shared clock. A [physical test](Rule30/BobbinRelayRailTwentyThreeParallelFieldWriteDecisionRun.lean)
+  distinguishes zero, one and at least two, then returns a Boolean
+  marker. That test consumes the count.
 * **Write and reread forever.** A [moving register](research/general/grid_revisit/VISIT_CYCLE.md)
   on a fixed 20-cell eastern background repeats a carry operation.
   [The next two reads](Rule30/GridRevisitVisitDispatchReuse.lean) use
