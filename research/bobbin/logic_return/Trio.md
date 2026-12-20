@@ -78,3 +78,39 @@ lake build Rule30.BobbinLogicTailTrioCall
 python3 -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_trio
 python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio --count 29
 ```
+
+## Erasing a register of unknown size
+
+An arithmetic branch can instead discard its entire quotient. Each
+remaining 2 becomes five copies of 2. Phase 2 converts these to five
+copies of 3. Consuming the five threes advances the write cursor by
+exactly one full circuit, leaving no high. This works for any number
+of groups in the same 39 sweeps.
+
+The controller then emits one of two continuations. An empty word
+leaves only trailing zeroes, so the binary source drains. A single
+high 0 at cursor zero is a fixed state and survives forever.
+[Branch.erase and Branch.run](../../../Rule30/BobbinLogicTailTrioBranch.lean)
+verify the local operation, including its common clock with the
+arithmetic branches. [Branch.halts](../../../Rule30/BobbinLogicTailTrioEnd.lean)
+checks the all-time outcome for any finite-state program that reaches
+a terminal instruction within the compiled depth. This criterion is
+intrinsic to the binary source. Transporting it to a Rule 30 alarm
+is a separate obligation.
+
+The [terminal replay](bobbin_logic_return_tail_trio_end.py) uses low
+digit 3 to map 5x + 3 to x + 3. Low digit 1 drains the source and low
+digit 4 keeps it alive. The same two-call program on two different
+inputs demonstrates both outcomes.
+
+| Initial count | Updated count | Binary outcome | Sweeps to terminal state |
+| ---: | ---: | --- | ---: |
+| 18 | 6 | Drains | 196 |
+| 33 | 9 | Survives forever | 196 |
+
+```sh
+lake build Rule30.BobbinLogicTailTrioEnd
+python3 -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_trio_end
+python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio_end --count 18 --depth 2
+python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio_end --count 33 --depth 2
+```

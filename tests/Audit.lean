@@ -139792,3 +139792,45 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Branch.runSite
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.east
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.installed
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.Stock.copy
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.pass
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.held
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.idle
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.transmitted
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.idleCheck
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.clockCheck
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.approachCheck
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.exitCheck
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.deliveryCheck
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.Ready.base
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.Ready.still
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.Ready.loaded
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Shield.Ready.clear
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.early
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.gate
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.step
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.length
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.range
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.pair
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.add
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.subtract
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.compare
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.single
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.exact_time
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.less
+#print axioms Rule30.LampStop.Borrow.Toggle.Write.Arithmetic.zero
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Valuation.lift
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Valuation.first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Valuation.finish
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Valuation.inflate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Valuation.executes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Valuation.bounded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Valuation.recurs
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Valuation.arrive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Valuation.uniform
+}
