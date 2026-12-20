@@ -83,23 +83,12 @@ theorem Ready.emit (hn : 2≤n) (q : Ready x n i c b) (l : 8*j≤i) :
   have v := q.visit l
   exact ⟨raw v.2,marker hn v.2,v.1⟩
 
-theorem preserve (hn : 2≤n) {y : Tape} (h : Running x n i c)
-    (e : ∀r<n,x r=y r) : Running y n i c := by
-  have f : Future x n ((stack i).reverse++Field.register c) := by
-    apply h.pulses.future.join
-    rw [List.length_reverse,stack,train_size]
-    exact h.mark.future
-  obtain ⟨g,u⟩ := Live.split (Race.Guard.agree hn f e)
-  rw [At,stack,train_size] at g
-  rw [stack,train_size] at u
-  exact ⟨g,⟨u⟩⟩
-
 theorem Ready.reset (hn : 2≤n) (q : Ready x n i c b) (z : Bool) :
     Ready (RingScan.replace x (n+29) z) n i c z := by
   have d : ∀b z : Bool, ∀r : Fin 36,
       (if r.val=29 then z else (word b).testBit r.val)=(word z).testBit r.val := by
     decide +kernel
-  refine ⟨preserve hn q.1 (fun _ l => (if_neg (by omega)).symm),?_⟩
+  refine ⟨ShortGate.ahead hn q.1 (fun _ l => (if_neg (by omega)).symm),?_⟩
   intro r l
   simp only [RingScan.replace,show (n+r=n+29)=(r=29) by apply propext;omega,q.2 r l]
   exact d b z ⟨r,l⟩

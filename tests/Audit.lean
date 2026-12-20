@@ -148556,7 +148556,80 @@ audit_batch {
 }
 audit_batch {
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Ready.emit
-#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.preserve
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Ready.reset
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Ready.future
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.installed
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.periodic
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.historyStep
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.action
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.multiple
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.clock
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.early
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.shadow
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.sample
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.expose
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.report
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.prepare
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.complete
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.counter
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.Link.update
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.Fixed.first
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.Fixed.update
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.Loaded.later
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.sameCheck
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.fresh
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.append
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.changed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.rawMark
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.verdict
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.impact
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.proof
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Pulse.Fixed.cause
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Boundary.MeterPort.Balance.rowBound
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Boundary.MeterPort.Balance.safe
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Boundary.MeterPort.Balance.bound
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Boundary.MeterPort.Balance.range
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.test
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.classify
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.collect
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.put
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.labels
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.equalize
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.decode
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.encode
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.beginAt
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.step
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.delay
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.together
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.assigned
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.panel_ok
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Core.pin
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Core.change
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Core.shadows
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Core.emit
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Core.next
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Core.visit
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Core.cycles
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Core.returns
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.gain
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Armed.send
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Armed.repeat
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Armed.change
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.ticking
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.carry
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.mismatch
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.effect
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.active
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.adjacent
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.touch
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.five
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.required
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.cancel
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Guard.Octet.Wide.Chain.Field.repeatedEdit
 }
