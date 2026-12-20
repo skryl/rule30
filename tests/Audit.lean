@@ -144211,3 +144211,50 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Start.skip
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.plus
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.table
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.operation
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.wired
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.selected
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.consumed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.cost
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.execute
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.cut
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.enter
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.State.signal
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.literal
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.State.prefixRun
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.State.step
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.State.final
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.State.out
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.State.arm
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.State.slot
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.State.write
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.State.reread
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.State.trial
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.stockReady
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.installed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.addPads
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.safe
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.clean
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.launch
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.padsScore
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.loaded
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.ordered
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.aligned
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.blank
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.output
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.west
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.station
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.alarm
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Fence.Note.breaks
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Fence.sample
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Fence.word
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Fence.posted
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Fence.code
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Fence.absent
+}

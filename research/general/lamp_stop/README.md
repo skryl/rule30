@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[An eight-tick receiver](METER_BEACON.md) reads the moving counter at
+site zero. The same field carries a request from any distance in
+a separate literal input experiment.
+
 [Two successive gates](QUINT_WAKE_MEET.md) report at one stationary
 column. The same detector tests overflow at any finite word width.
 
