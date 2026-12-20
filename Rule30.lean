@@ -5463,3 +5463,23 @@ import Rule30.BobbinRelayRailTwinStageRaceDouble
 import Rule30.BobbinRelayRailTwinStageRaceDoubleRun
 
 import Rule30.BobbinLogicReturnPressure
+
+import Rule30.BobbinRelayRailTwinStageRaceOpposed
+import Rule30.BobbinRelayRailTwinStageRaceOpposedRun
+import Rule30.BobbinRelayRailTwinStageRaceOpposedInput
+
+import Rule30.LampStopBorrowToggle
+import Rule30.LampStopBorrowPeriodic
+import Rule30.GridRevisitPhaseForkWakeSubtractHoldDense
+import Rule30.GridRevisitPhaseForkWakeSubtractHoldLift
+import Rule30.GridRevisitPhaseForkWakeSubtractHoldDenseRead
+
+import Rule30.LampStopBorrowPeriodicClock
+import Rule30.LampStopBorrowBellPeriodic
+import Rule30.LampStopBorrowToggleStream
+import Rule30.GridRevisitPhaseForkWakeSubtractHoldDistance
+import Rule30.TrackSpoolSpindleDuet
+import Rule30.TrackSpoolSpindleDuetCause
+import Rule30.TrackSpoolSpindleDuetLoop
+import Rule30.TrackSpoolSpindleDuetDrive
+import Rule30.TrackSpoolSpindleDuetPeriodic
