@@ -18,8 +18,15 @@ const verified=(file,name,line)=>[file,name,"c1028513095eb77fe2c0fa3ebf14a32e19b
 
 const register=(file,name,line)=>[file,name,"d0e90d4883522d3e740a8acd08b24ae5ffb4b995",line];
 
+const pulse=(file,name,line)=>[file,name,"cba9c000769aa63edd21267e1eab4ab9ae635129",line];
+
 export const currentProofs={
   tags:[
+    ["A controller that works for every input width",[
+      ["The same queue reader at any width","In the five-rule Bobbin source, a fixed controller after the data removes a head bit in 81 sweeps. Every group of five data blocks shrinks to one, shifting all remaining base-five digits. The head selects the continuation.",pulse("BobbinLogicReturnCallsAgesQueue","Ages.consume",73)],
+      ["An appendant on the selected branch","The same construction can also append a word for a one bit. In this version the compiled continuation depends on the number of remaining bits.",pulse("BobbinLogicReturnCallsAgesQueue","Ages.instruction",97)],
+      ["What would remove the time limit","A finite table of word equations would suffice to simulate a cyclic tag program until exhaustion, for every input and with no sweep limit. Lean verifies this implication. Finding a table that passes and realizing the source in Rule 30 remain open.",pulse("BobbinLogicTailResult","Tail.verified",93)],
+    ]],
     ["Twelve sweeps per cyclic-tag instruction",[
       ["Selecting a bit without consuming it","In the five-rule Bobbin source, a prepared query reads any one bit in an array of any length. Twelve sweeps later all data bits are still there. The selected bit chooses which control words appear in the gaps.",register("BobbinLogicReturnCallsMemory","Memory.read",55)],
       ["Pop the head and append a word","The source removes the first bit and keeps the rest of the queue in order. A high head appends the chosen program word. A low head appends nothing. The output includes the next controls.",register("BobbinLogicReturnCallsShift","Shift.tick",81)],
@@ -93,6 +100,21 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Two independent counts on one pulse train",[
+      ["How one row stores two numbers","A 15-tick pattern extends in two directions from a reference row. Each end has a marker. A fixed strip of 2,619 cells updates the two distances together. The same proof works at every instruction number and for any previous counts.",pulse("BobbinRelayRailTwinRun","Twin.machine",54)],
+      ["Five instructions on a shared tape","Hold both, add one to either count or subtract one from either positive count. Each end also moves by a known baseline. Subtracting those baselines gives the two register values after every legal step.",pulse("BobbinRelayRailTwinCounters","Twin.totals",37)],
+      ["Two raw bits report zero","After j instructions the first bit is low for zero at tick 1,770j and site −25 − 849j. The second is high for zero at an exponentially later tick. The observer supplies both schedules. Neither bit yet selects the next instruction.",pulse("BobbinRelayRailTwinCounters","Twin.zeros",50)],
+      ["What the starting row must contain","The instruction at each position is chosen in advance. Repeating the commands after a finite prefix gives an exactly repeating left exterior. The right exterior is blank.",pulse("BobbinRelayRailTwinCounters","Twin.period",71)],
+      ["A retained bit steers the rear endpoint","One record repeats indefinitely. A control bit chooses 11 or 12 new pulses on the rear end every time. The front always gains 76. The two initial rows differ at one site.",pulse("BobbinRelayRailTwinControl","Control.always",39)],
+      ["Changing only the generated choice","At tick two a single generated bit sets the rate. The diagnostic edit of that one cell reverses every later scheduled comparison on the same material.",pulse("BobbinRelayRailTwinControl","Control.switched",95)],
+      ["A separate choice at the front","Both inputs start with counts 0 and 1. The same 1,648-cell record takes them to 75 and 12, or 76 and 12. The unused tail is identical in both cases.",pulse("BobbinRelayRailTwinLiveRun","Live.result",36)],
+      ["Where the front decision appears","The initial rows differ only at site −46. At tick 1,154 the ordinary Rule 30 cell at site −573 shows the selected bit. This is a direct data output at a specified time.",pulse("BobbinRelayRailTwinLiveRun","Live.direct",49)],
+    ]],
+    ["From a timing difference to a physical alarm",[
+      ["An intermediate sign changes the next arrival","A running signed count can be tested at several installed positions. An edit to the generated sign changes the next incoming bit and can suppress the final alarm. Unedited routes meet again before the next command.",pulse("LampStopOctaveMeterStreamCausal","Active.compare",84)],
+      ["A request selects the number to test","The first requested bit in a finite bank changes a signed timing register. A single fixed detector distinguishes the two values under a common program.",pulse("LampStopOctaveMeterParityFork","Fork.discriminate",100)],
+      ["A stationary test of the sum","Independent bits contribute nonnegative weights to a travel time. A detector fires exactly when their weighted sum is zero. This theorem rules out spurious firing at every other tick.",pulse("TrackSpoolQuotientDelayAlarm","Delay.empty_alarm",45)],
+    ]],
     ["A stored bit controls an unbounded count",[
       ["An extra pulse every record","Two initial rows differ at one site. Identical 1,547-cell records give counts of 8k and 9k after k records. The bit survives. These are spatial records of an encoded count.",register("BobbinRelayRailFifteenGrowthDiverge","Shift.forever",47)],
       ["Where to see the difference","A single raw cell distinguishes those two rates after every positive number of records. Both inputs use the same observation schedule. The dates grow exponentially and the cell moves.",register("BobbinRelayRailFifteenGrowthDiverge","Shift.sampled",75)],
@@ -134,6 +156,11 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Following a decision through a live gate",[
+      ["Both operands survive the branch","The incoming decision and a fresh cell choose four different pulse states. All other cells of the prepared gate agree at the visit. An edit to the fresh input alone changes the result.",pulse("TrackSpoolQuotientFieldForkVisit","Fork.changed",69)],
+      ["The next gate reads the last result","Any finite sequence of the 16 binary Boolean functions can follow a prepared eight-phase program. Each gate combines the current result with a new bit and passes on its output.",pulse("TrackSpoolQuotientFieldForkBoard","Fork.values",58)],
+      ["The choice can skip an operand","A computed bit controls whether a later instruction uses or ignores a fresh bit. Flipping the decision alone can reverse the final alarm while leaving the remaining tape unchanged.",pulse("TrackSpoolQuotientFieldForkSkip","Fork.flipped",55)],
+    ]],
     ["Physical operands and their successors",[
       ["A fixed site reports the first lookup","The earliest matching 17-cell word at site −198 reports the stored bit at the first request. Request k gives the first hit at tick 4,059 + 2,388k. Later matches have no assigned meaning.",register("GridRevisitPhaseDelayLatchStation","Signal.first",152)],
       ["No request means no hit","When the entire request stream is low neither answer word occurs at the detector at any tick, for any stored data.",register("GridRevisitPhaseDelayLatchStation","Signal.alarm",140)],

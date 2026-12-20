@@ -16,10 +16,10 @@ def pad (A : Nat) := A/612
 def route (A : Nat) (a : Unary.Op) := Shield.guard (pad A)++[Cmd.op a,.op .invert]
 def date (A : Nat) := A+500+1776*pad A+7484
 def port (A : Nat) : Int := 2657-↑A+612*↑(pad A)
-def plate (A : Nat) (a : Unary.Op) := terminal (port A) (date A) (route A a)
+def plate (A : Nat) (a : Unary.Op) (P : Nat := 24) := terminal (port A) (date A) (route A a) P
 
-abbrev Ready (x : Row) (A : Nat) (a : Unary.Op) :=
-  Receiver x (port A) (date A) (route A a)
+abbrev Ready (x : Row) (A : Nat) (a : Unary.Op) (P : Nat := 24) :=
+  Receiver x (port A) (date A) (route A a) P
 
 theorem costs (A : Nat) (a : Unary.Op) (d : Bool) :
     space (route A a)=2388*pad A+9966 ∧ time d (route A a)=1776*pad A+7484 ∧
@@ -33,15 +33,15 @@ theorem bounded (A : Nat) : 2046≤port A ∧ port A≤2657 := by
   unfold port pad
   omega
 
-variable {x : Row} {A t : Nat} {a : Unary.Op} {s : State}
+variable {x : Row} {A t P : Nat} {a : Unary.Op} {s : State}
 
-theorem installed (h : ∀i,i<port A → x i=plate A a i) : Ready x A a := by
+theorem installed (h : ∀i,i<port A → x i=plate A a P i) : Ready x A a P := by
   refine ⟨h,?_,by have := bounded A;omega⟩
   rw [(costs A a true).1]
   unfold port date
   omega
 
-theorem instant (h : Ready x A a) (p : Bridge.Arrival x (port A) 24 s t)
+theorem instant (h : Ready x A a P) (p : Bridge.Arrival x (port A) P s t)
     (l : t+mark s=A+500) (n : Nat) :
     detector.fires (run x n) ↔ n=date A ∧ a.apply (Tap.value s)=true := by
   obtain ⟨_,b,c⟩ := costs A a (Tap.value s)
@@ -69,13 +69,13 @@ theorem instant (h : Ready x A a) (p : Bridge.Arrival x (port A) 24 s t)
     rintro ⟨rfl,_⟩
     exact f.1
 
-theorem delayed (h : Ready x A a) (p : Bridge.Arrival x (port A) 24 s t)
+theorem delayed (h : Ready x A a P) (p : Bridge.Arrival x (port A) P s t)
     (l : A+500+9≤t+mark s) (n : Nat) : ¬detector.fires (run x n) := by
   apply late h p _ n
   rw [(costs A a (Tap.value s)).2.1,date]
   omega
 
-theorem test (h : Ready x A a) (p : Bridge.Arrival x (port A) 24 s t)
+theorem test (h : Ready x A a P) (p : Bridge.Arrival x (port A) P s t)
     (c : Nat) (l : t+mark s=A+500+34*c) (n : Nat) :
     detector.fires (run x n) ↔ n=date A ∧ c=0 ∧ a.apply (Tap.value s)=true := by
   by_cases g : c=0

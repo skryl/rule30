@@ -58,9 +58,9 @@ theorem reader (h : s.On x j) (w : Unary.Read x j s.phase) (l : t<mark s)
     exact (h i z).symm
   exact excluded (step (checked s) l) (known (f.append u) (readers s) l) p q d
 
-variable {T : Nat} {w : List Cmd}
+variable {T P : Nat} {w : List Cmd}
 
-theorem late (h : Receiver x j T w) (a : Bridge.Arrival x j 24 s t)
+theorem late (h : Receiver x j T w P) (a : Bridge.Arrival x j P s t)
     (l : T+9≤t+mark s+time (Tap.value s) w) (n : Nat) :
     ¬detector.fires (run x n) := by
   have r := h.fit
@@ -71,7 +71,7 @@ theorem late (h : Receiver x j T w) (a : Bridge.Arrival x j 24 s t)
   obtain ⟨o,q,m,_,g,z⟩ := Wander.shadow a h.cold
   intro k v bad
   by_cases y : k≤q
-  · have f := Tally.installed (fun _ => false) j (24+k) (Wander.code w++[.sample])
+  · have f := Tally.installed (fun _ => false) j (P+k) (Wander.code w++[.sample])
     apply Wander.dark (i:=0-↑k) f (by omega) (by rw [(Wander.sizes _).2.2];omega) false
     intro b1 b2
     have u := z (u:=k) (i:=0-↑k+↑b1) f (by omega) (by omega) y (by omega)

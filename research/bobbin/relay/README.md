@@ -1,5 +1,8 @@
 # A returned head can change the alarm at every active trial
 
+[Two counters on one pulse train](TWIN.md) support five commands,
+two scheduled zero tests and two experiments with data-dependent gains.
+
 A separate [growing bank](BANK.md) retains arbitrarily many generated
 register bits on one orbit. Its moving observations remain separate
 from the stationary alarm below.

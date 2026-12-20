@@ -2,7 +2,7 @@ import Rule30.LampStopOctaveMeterPending
 
 /-!
 Reusable all-time receiver for arbitrary command tapes with a
-phase-24 launch. The west preparation uses only the tape and cutoff.
+period-34 launch. The west preparation uses only the tape and cutoff.
 Any prefix ending at the detector can signal. A late, absent or
 opposite final mark has a separate permanent exclusion proof.
 -/
@@ -15,41 +15,41 @@ open Wander (Cmd space shift time value code)
 open Tally (Placed mark)
 open Ruler (frame)
 
-def terminal (j : Int) (T : Nat) (v : List Cmd) :=
-  Tally.patch (under (Dock.tone (24+shift v+13)) (-519) T Watch.wall)
-    j 24 (code v++[.sample])
+def terminal (j : Int) (T : Nat) (v : List Cmd) (P : Nat := 24) :=
+  Tally.patch (under (Dock.tone (P+shift v+13)) (-519) T Watch.wall)
+    j P (code v++[.sample])
 
-structure Receiver (x : Row) (j : Int) (T : Nat) (v : List Cmd) : Prop where
-  prep : ∀r,r<j → x r=terminal j T v r
+structure Receiver (x : Row) (j : Int) (T : Nat) (v : List Cmd) (P : Nat := 24) : Prop where
+  prep : ∀r,r<j → x r=terminal j T v P r
   fit : j-↑(space v)-1194= -519-↑T
   east : 16<j
 
 namespace Receiver
-variable {x : Row} {j i : Int} {o : State} {t T k : Nat} {v p r : List Cmd} {d : Bool}
+variable {x : Row} {j i : Int} {o : State} {t T k P : Nat} {v p r : List Cmd} {d : Bool}
 
-theorem cold (h : Receiver x j T v) : Placed x j 24 (code v++[.sample]) :=
+theorem cold (h : Receiver x j T v P) : Placed x j P (code v++[.sample]) :=
   (Tally.installed _ _ _ _).congr (fun r e => (h.prep r e).symm)
 
-theorem cover (h : Receiver x j T v) (i : Int) (l : i< -519-↑T) :
-    x i=under (Dock.tone (24+shift v+13)) (-519) T Watch.wall i := by
+theorem cover (h : Receiver x j T v P) (i : Int) (l : i< -519-↑T) :
+    x i=under (Dock.tone (P+shift v+13)) (-519) T Watch.wall i := by
   have a := h.fit
   rw [h.prep _ (by omega),terminal,Tally.untouched _ _ _ _ _ (.inl
     (by rw [(Wander.sizes _).2.2];omega))]
 
-theorem exterior (h : Receiver x j T v) : Past x (-519-4*↑T) := by
+theorem exterior (h : Receiver x j T v P) : Past x (-519-4*↑T) := by
   intro r l
   have p : Past Watch.wall (-519) := fun _ _ => rfl
-  have a := p.underneath (Int.le_refl _) (Dock.tone (24+shift v+13)) T
+  have a := p.underneath (Int.le_refl _) (Dock.tone (P+shift v+13)) T
   rw [h.cover _ (by omega)]
   exact a _ l
 
-theorem cap (h : Receiver x j T v)
-    (b : ∀r,r<T → Border (frame x r) (-519-↑T) (24+shift v+13+r)) : Past (run x T) (-519) :=
-  Dock.restore (p:=24+shift v+13) (j:=-519) (y:=Watch.wall) h.cover b
+theorem cap (h : Receiver x j T v P)
+    (b : ∀r,r<T → Border (frame x r) (-519-↑T) (P+shift v+13+r)) : Past (run x T) (-519) :=
+  Dock.restore (p:=P+shift v+13) (j:=-519) (y:=Watch.wall) h.cover b
 
-theorem quiet (h : Receiver x j T v)
-    (a : ∀t,Border (frame x t) j (24+t)) (t : Nat) : ¬detector.fires (run x t) := by
-  have w (k : Nat) := h.cold.wait (t:=k) (q:=24+k) (fun i _ => a i) rfl
+theorem quiet (h : Receiver x j T v P)
+    (a : ∀t,Border (frame x t) j (P+t)) (t : Nat) : ¬detector.fires (run x t) := by
+  have w (k : Nat) := h.cold.wait (t:=k) (q:=P+k) (fun i _ => a i) rfl
   have e := h.fit
   have u := h.east
   apply stopped (h.cap _) _ t
@@ -64,7 +64,7 @@ theorem quiet (h : Receiver x j T v)
   rw [frame,show (0:Int)-↑n+↑k+↑n=0+↑k by omega]
   exact g k b
 
-theorem live (h : Receiver x j T v) (a : Bridge.Arrival x j 24 o t)
+theorem live (h : Receiver x j T v P) (a : Bridge.Arrival x j P o t)
     (e : v=p++r) (l : t+mark o+time (Tap.value o) p=k) (s : j-↑(space p)-675+↑k=i) :
     Wander.Live (run x k) (i-519) (value (Tap.value o) p) r := by
   have w := h.cold
@@ -75,7 +75,7 @@ theorem live (h : Receiver x j T v) (a : Bridge.Arrival x j 24 o t)
   have f := y.physical
   rwa [show j-1194-↑(space p)+↑k=i-519 by omega] at f
 
-theorem report (h : Receiver x j T v) (a : Bridge.Arrival x j 24 o t)
+theorem report (h : Receiver x j T v P) (a : Bridge.Arrival x j P o t)
     (e : v=p++r) (l : t+mark o+time (Tap.value o) p=k) (s : j-↑(space p)-675+↑k=i)
     (f : value (Tap.value o) p=d) (m : i+16<j) : Path.Report x i k d := by
   have w := h.cold
@@ -83,7 +83,7 @@ theorem report (h : Receiver x j T v) (a : Bridge.Arrival x j 24 o t)
   rw [←f]
   exact Wander.station a (Watch.trim (u:=p) (v:=r) w) l s m
 
-theorem hit (h : Receiver x j T v) (a : Bridge.Arrival x j 24 o t)
+theorem hit (h : Receiver x j T v P) (a : Bridge.Arrival x j P o t)
     (e : ∃r,v=p++r) (l : t+mark o+time (Tap.value o) p=k) (s : j-↑(space p)-675+↑k=0)
     (f : value (Tap.value o) p=false) : first x k := by
   obtain ⟨r,y⟩ := e
@@ -91,7 +91,7 @@ theorem hit (h : Receiver x j T v) (a : Bridge.Arrival x j 24 o t)
   rw [f] at u
   exact found (h.report a y l s f h.east) u.1
 
-theorem reject (h : Receiver x j T v) (a : Bridge.Arrival x j 24 o t)
+theorem reject (h : Receiver x j T v P) (a : Bridge.Arrival x j P o t)
     (e : T=t+mark o+time (Tap.value o) v ∨ T+3060≤t+mark o+time (Tap.value o) v) (f : value (Tap.value o) v=true)
     (n : Nat) : ¬detector.fires (run x n) := by
   have r := h.fit
@@ -109,14 +109,14 @@ theorem reject (h : Receiver x j T v) (a : Bridge.Arrival x j 24 o t)
   obtain ⟨o,q,_,_,g,z⟩ := Wander.shadow a h.cold
   have m : mark o≤514 := by cases o <;> decide
   intro k w bad
-  have y := Tally.installed (fun _ => false) j (24+k) (code v++[.sample])
+  have y := Tally.installed (fun _ => false) j (P+k) (code v++[.sample])
   apply Wander.dark (i:=0-↑k) y (by omega) (by rw [(Wander.sizes _).2.2];omega) false
   intro b1 b2
   have u := z (u:=k) (i:=0-↑k+↑b1) y (by omega) (by omega) (by omega) (by omega)
   rw [←u,frame,show (0:Int)-↑k+↑b1+↑k=0+↑b1 by omega]
   exact bad b1 b2
 
-theorem waiting (h : Receiver x j T v) (a : Bridge.Arrival x j 24 o t)
+theorem waiting (h : Receiver x j T v P) (a : Bridge.Arrival x j P o t)
     (e : v=p++r) (l : t+mark o+time (Tap.value o) p=k) (s : j-↑(space p)-675+↑k=i)
     (m : 535<i) (n : k≤T) :
     Watch.Pending (run x k) i (T-k) r (value (Tap.value o) p) := by
@@ -127,11 +127,11 @@ theorem waiting (h : Receiver x j T v) (a : Bridge.Arrival x j 24 o t)
   have f := (Watch.clock a (Watch.trim (u:=p) (v:=r) w)).1
   have b := (Watch.clock a h.cold).2
   rw [g] at b
-  have c : (24+shift v+13+k)%34=(531+shift r)%34 := by rw [e,q];omega
+  have c : (P+shift v+13+k)%34=(531+shift r)%34 := by rw [e,q];omega
   refine ⟨h.live a e l s,?_,?_,m⟩
   · rw [e,y] at g
     omega
-  apply Dock.restore (p:=24+shift v+13)
+  apply Dock.restore (p:=P+shift v+13)
   · intro z f1
     rw [h.cover _ (by omega),show T=k+(T-k) by omega,Watch.split_cover _ _ _ _ c,
       Nat.add_sub_cancel_left]

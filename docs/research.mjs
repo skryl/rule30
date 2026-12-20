@@ -200,9 +200,9 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"One control bit can steer an unbounded count through any of 36 update tables. Another board has a stationary alarm for a signed comparison. The challenge is to let a zero test choose what happens next while preserving both counts on one orbit.",
+    summary:"Two independently adjustable counts now share one Rule 30 pulse train. Five commands update them and two scheduled cell readings test for zero. To run a universal program, the tests must steer the next operation while both values remain available.",
     needs:[
-      ["Reuse both writes", "Turn the measured transfer and zero test into a repeatable instruction that preserves two independent, unbounded counts."],
+      ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
       ["Keep one halt detector", "For a universal program, construct the finite input effectively and prove that the same stationary detector reports exactly its halts."],
     ],

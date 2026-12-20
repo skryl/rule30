@@ -135500,3 +135500,164 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Quotient.Delay.Carry.alarm
 #print axioms Rule30.TrackSpool.Quotient.Delay.Carry.outside
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Fetch.Cnf.correct
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Fetch.Cnf.pair
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Fetch.Cnf.clause_size
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Fetch.Cnf.clause_run
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Fetch.Cnf.collection
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Fetch.Cnf.compiled
+#print axioms Rule30.TrackSpool.Quotient.Delay.Placed.wait
+#print axioms Rule30.TrackSpool.Quotient.Delay.ending
+#print axioms Rule30.TrackSpool.Quotient.Delay.written
+#print axioms Rule30.TrackSpool.Quotient.Delay.changed
+#print axioms Rule30.TrackSpool.Quotient.Delay.distinct
+#print axioms Rule30.TrackSpool.Quotient.Delay.Tag.clean
+#print axioms Rule30.TrackSpool.Quotient.Delay.Tag.chain
+#print axioms Rule30.TrackSpool.Quotient.Delay.Tag.sweep
+#print axioms Rule30.TrackSpool.Quotient.Delay.Tag.length
+#print axioms Rule30.TrackSpool.Quotient.Delay.Tag.local_sum
+#print axioms Rule30.TrackSpool.Quotient.Delay.Tag.pulse
+#print axioms Rule30.TrackSpool.Quotient.Delay.Tag.raw
+#print axioms Rule30.TrackSpool.Quotient.Delay.Tag.empty
+#print axioms Rule30.TrackSpool.Quotient.Delay.Tag.further
+#print axioms Rule30.TrackSpool.Quotient.Delay.move
+#print axioms Rule30.TrackSpool.Quotient.Delay.site
+#print axioms Rule30.TrackSpool.Quotient.Delay.preserve
+#print axioms Rule30.TrackSpool.Quotient.Delay.literal
+#print axioms Rule30.TrackSpool.Quotient.Delay.timing
+#print axioms Rule30.TrackSpool.Quotient.Delay.effect
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Boundary.cone
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Boundary.at_edge
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Boundary.output
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Boundary.agrees
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Boundary.repeated
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Boundary.cannot_mark
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Boundary.no_cold_prefix
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Triple.data
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Triple.erased
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Triple.atEnd
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Triple.passed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Triple.move
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Triple.both
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Triple.hidden
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Triple.through
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Triple.choose
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.common.same
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.common.first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.boundary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.unpacked
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.board_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.recover
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.nextLast
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.firstLast
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.reaches
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.last_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.switch_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.echo_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.trim_append
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.firstMiddle_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.nextMiddle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.middle_eq
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.block_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.rebuilt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.injective
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.complete
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.search
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.verified
+#print axioms Rule30.TrackSpool.Quotient.Delay.patch
+#print axioms Rule30.TrackSpool.Quotient.Delay.waiting
+#print axioms Rule30.TrackSpool.Quotient.Delay.restarted
+#print axioms Rule30.TrackSpool.Quotient.Delay.reroute
+#print axioms Rule30.TrackSpool.Quotient.Delay.reverse
+#print axioms Rule30.TrackSpool.Quotient.Delay.reaction
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.remove
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.paths
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Ages.Seed.filtered
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Quotient.Delay.Digits.tour
+#print axioms Rule30.TrackSpool.Quotient.Delay.Digits.bits
+#print axioms Rule30.TrackSpool.Quotient.Delay.Digits.parts
+#print axioms Rule30.TrackSpool.Quotient.Delay.Digits.along
+#print axioms Rule30.TrackSpool.Quotient.Delay.Digits.aligned
+#print axioms Rule30.TrackSpool.Quotient.Delay.Digits.read
+#print axioms Rule30.TrackSpool.Quotient.Delay.Digits.raw
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.checked
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.cycle
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.parts
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Plate.wait
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Plate.quiet
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Plate.send
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Tail.rephase
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Tail.congr
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Tail.wait
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Tail.send
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Cell.wait
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Stream.wait
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Stream.congr
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Stream.more
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Stream.enter
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Live.write
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Live.next
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Live.iterate
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.band_rephase
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.left
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.periodic
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.right
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.installed
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.pin
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.begin
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.absent
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Live.physical
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.Live.arms
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.generated
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.orbit
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.causal
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.retain
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Xor.forever
+#print axioms Rule30.LampStop.Octave.Timeout.steady
+#print axioms Rule30.LampStop.Octave.Timeout.steady₁₂
+#print axioms Rule30.LampStop.Octave.Timeout.result_false_0
+#print axioms Rule30.LampStop.Octave.Timeout.result_false_12
+#print axioms Rule30.LampStop.Octave.Timeout.result_false_34
+#print axioms Rule30.LampStop.Octave.Timeout.result_true_0
+#print axioms Rule30.LampStop.Octave.Timeout.result_true_12
+#print axioms Rule30.LampStop.Octave.Timeout.result_true_34
+#print axioms Rule30.LampStop.Octave.Timeout.background
+#print axioms Rule30.LampStop.Octave.Timeout.expose
+#print axioms Rule30.LampStop.Octave.Timeout.late
+#print axioms Rule30.LampStop.Octave.Timeout.low
+#print axioms Rule30.LampStop.Octave.Timeout.high
+#print axioms Rule30.LampStop.Octave.Timeout.receive
+#print axioms Rule30.LampStop.Octave.Timeout.ready
+#print axioms Rule30.LampStop.Octave.Timeout.convert
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.pins
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.front_change
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.rear_change
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.first
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.tag_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.prepared
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.begin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.prefix_steps
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.full
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.checked
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Joint.forward
+#print axioms Rule30.LampStop.Octave.Timeout.period_mod
+#print axioms Rule30.LampStop.Octave.Timeout.period_succ
+#print axioms Rule30.LampStop.Octave.Timeout.input
+#print axioms Rule30.LampStop.Octave.Timeout.Interval.force
+#print axioms Rule30.LampStop.Octave.Timeout.Interval.parallel
+#print axioms Rule30.LampStop.Octave.Timeout.returns
+#print axioms Rule30.LampStop.Octave.Timeout.shift
+}

@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Searching a single seed for an entire controller table](Seed.md)
+
 [One end controller for an arbitrary stack](Ages.md)
 
 [One cyclic tag command in twelve sweeps](Calls.md)

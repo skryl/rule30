@@ -8,8 +8,10 @@ instruction**. A decrement requires a positive counter.
 There are six choices for each old bit and 36 instructions in all.
 The program decides which instruction comes next by position. A
 [separate reset instruction](RESET.md) can branch on the count by
-clearing it. Preserving that count, adding a second counter and
-connecting an intrinsic halt alarm remain open.
+clearing it. A [separate construction](TWIN.md)
+keeps two independently adjustable counts. Branching on a zero test
+while retaining both counts and generating an intrinsic halt signal
+remain open.
 
 ## Run the example
 
