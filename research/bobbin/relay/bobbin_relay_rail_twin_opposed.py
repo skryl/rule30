@@ -11,13 +11,16 @@ from research.bobbin.relay.bobbin_relay_rail_fifteen import cross
 from research.bobbin.relay.bobbin_relay_rail_twin_guard import GUARDS, MINUS
 from research.bobbin.relay.bobbin_relay_rail_twin_joint import trits
 from research.bobbin.relay.bobbin_relay_rail_twin_stage import (
-    END, H, HEAD, PULSE, _prepare, program,
+    H, HEAD, PULSE, _prepare, program,
 )
 from research.bobbin.relay.bobbin_relay_shadow import move
 from research.general.orbits.orbits import sample
 from research.general.rule30.rule30 import Row
 
 KEEP = 0x30B0D7684D7F4B1469AFE96586407AB6CF24D845C760
+BRIDGE = int(
+    "30b0d7684d6d2c03bc4f5767926c22e3c18517911a6fe96586407adc416014987422412"
+    "6204d4ca267ca03d5b882c02930e844824c409afe9633bf1feb87cbddbee1df", 16)
 DRAIN = 0xC2C35DA135B4B00EF13D5B6797BB7DC3BF8545C7422412633BF1FEB87CBDDBEE1DF
 MARKS = ("222120202", "0202221200212")
 DOWN = GUARDS[0] | (MINUS << 195)
@@ -45,8 +48,12 @@ def _build(a: int, b: int, k: int, m: int, trim: int, mode: str) -> Row:
     raw = _retime(head | (stock << H), cut, 15*trim+(0 if mode == "drain" else 2))
     if mode == "drain":
         return Row(f"{raw:0{cut}b}", 1, f"{DRAIN:0268b}"[::-1])
+    if mode == "bridge":
+        raw |= _prepare(PULSE[:2], KEEP | (BRIDGE << 174), 708) << cut
+        tail = _prepare(PULSE[:2], DRAIN, 268)
+        return Row(f"{raw:0{cut+708}b}", -707, f"{tail:0268b}"[::-1])
     if mode not in ("keep", "long"):
-        raise ValueError("expected keep, long or drain")
+        raise ValueError("expected keep, long, bridge or drain")
     word, width = (KEEP, 174) if mode == "keep" else (MINUS, 713)
     raw |= _prepare(PULSE[:2], word, width) << cut
     tail = _prepare(PULSE[:2], DOWN, 908)
@@ -151,17 +158,35 @@ def drain(row: Row, rounds: int) -> str:
     return "".join(result)
 
 
+def bridge(row: Row, rounds: int, backend="auto") -> tuple[str, str, str]:
+    """Read both tracks on one orbit. The early echo is sampled directly.
+
+    For the other track, sample the actual prefix at tick 122, verify
+    the raw words it contains, then compute the late countdown contacts.
+    """
+    if row.start != -707 or rounds < 1:
+        raise ValueError("expected a bridge row and a positive sample count")
+    prefix = len(row.data)
+    windows = [(122, -585-268*rounds, prefix+268*rounds)]
+    windows.extend((482+180*r, -225-88*r, 1) for r in range(rounds))
+    engine, (frame, *echo) = sample(row, windows, backend)
+    segment = f"{DRAIN:0268b}"
+    if frame[:-prefix] != segment*rounds:
+        raise ValueError("missing countdown records")
+    return engine, "".join(echo), drain(Row(frame[-prefix:], 1, segment[::-1]), rounds)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("-k", type=int, default=1)
     args = parser.parse_args()
-    print("a b   gate   front   rear    next rear marker   countdown   runner")
+    print("a b   gate   front   rear    next rear marker   echo   bridge countdown   runner")
     for a in (0, 1):
         for b in (0, 1):
             engine, result = gate(launch(a, b, args.k), 154*args.k+67, args.k+10)
-            signal = drain(launch(a, b, args.k, mode="drain"), args.k+1)
+            _, echo, signal = bridge(launch(a, b, args.k, mode="bridge"), b*args.k+14)
             print(f"{a} {b}    {result.contact}    {result.front:4}    {result.rear:3}"
-                  f"    {result.marker:<15}    {signal}   {engine}")
+                  f"    {result.marker:<15}    {echo[:3]}    {signal}   {engine}")
 
 
 if __name__ == "__main__":

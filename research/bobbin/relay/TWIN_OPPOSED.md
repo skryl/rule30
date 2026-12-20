@@ -15,8 +15,8 @@ Three different records expose different parts of the problem.
 | 713 cells | At tick 512, retain I or I−1 if J is positive, otherwise clear I. Run an infinite decrement stream on that result. | Preserve J in a reusable form. |
 | 268 cells, repeated | At increasing scheduled dates, transfer one unit of J into 15 units of I until J reaches zero. Produce a raw pair at each step. | Make the last pair select a new operation. |
 
-The countdown is a separate run from either conditional update. The
-inverse schedule is an exact way to find specified cells in one Rule 30
+A fourth demonstration connects the 174-cell update and the countdown on
+one orbit using a 534-cell adapter. The inverse schedule is an exact way to find specified cells in one Rule 30
 evolution. It uses exponentially large dates. These results leave open
 a fixed local alarm, a repeated conditional loop and universality.
 
@@ -114,6 +114,33 @@ outcomes, so a new instruction has yet to capture the difference.
 The ordinary sample dates increase strictly between rounds. No
 exponential interval is simulated in the replay.
 
+## The joined run
+
+With `mode="bridge"`, the same 174-cell gate now feeds a fixed
+534-cell adapter. Every initial row has the same 708 western cells
+followed by a 268-bit periodic tail. Let B denote the selected value,
+either I or zero.
+
+Two observations are possible on that one row.
+
+- At t = 482 + 180r the complete B returns intact on every round
+  without a bound on r. The bit at site −225 − 88r is high exactly
+  when the original J was positive.
+- At the later inverse reference, the front is B + 24 + 15r. For
+  positive J the adapter normalizes the rear marker to `222102210`
+  and the countdown reads J + 13 − r. For zero J the new rear has a
+  partial period in place of the marker. It stays quiet through
+  round 13, with no claim after that point.
+
+For the uniform square, use t = 122 + 2^(h+708+268r) − (45r+1)
+and observe site t − 707 − 268r. Through round J + 13 this bit
+is high exactly on the last round with J positive. The AVX replay
+samples the echo directly and verifies the countdown stock at
+tick 122 before evaluating the much later samples by inverse scan.
+
+The second observation is still scheduled. Its last high has not
+yet been connected to another conditional record on the same row.
+
 ## Reproduction
 
 ```sh
@@ -122,7 +149,7 @@ python -m unittest discover -s tests/python/bobbin -p 'test_bobbin_relay_rail_tw
 ```
 
 The command prints the three gate contacts, the two resulting counts,
-the observed rear marker and the separate countdown. The runner uses
+the observed rear marker, then the joined echo and countdown. The runner uses
 `orbit_fast` with AVX acceleration when available. Inverse sweeps pack
 all sampled depths into bit planes. The long test directly reaches
 the first alarm at tick 281015 for a retained count of 220.
@@ -134,3 +161,4 @@ Key Lean results live under `Rule30/BobbinRelayRailTwinStageRaceOpposed*`.
 | `Source`, `Physical`, `Exterior` | Initializer, control, one-site intervention, raw alarm and common periodic tail |
 | `KeepRun`, `KeepRead`, `KeepGrid` | Two-count conditional operation, exact probes and uniform square |
 | `DrainRun`, `DrainRead`, `DrainGrid` | Countdown invariant, increasing ordinary dates, raw probes and uniform square |
+| `BridgeRun`, `BridgeForward`, `BridgeGrid` | Joint run, indefinite ordinary echoes and scheduled countdown |

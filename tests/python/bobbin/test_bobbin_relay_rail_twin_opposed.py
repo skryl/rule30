@@ -2,9 +2,9 @@ from itertools import product
 from unittest import TestCase, skipUnless
 
 from research.bobbin.relay.bobbin_relay_rail_twin_opposed import (
-    DRAIN, END, KEEP, MARKS, MINUS, PULSE, _rear, _retime, alarms, drain, gate, grid, launch,
+    DRAIN, KEEP, MARKS, MINUS, PULSE, _rear, _retime, alarms, bridge, drain, gate, grid, launch,
 )
-from research.bobbin.relay.bobbin_relay_rail_twin_stage import H, _prepare, program
+from research.bobbin.relay.bobbin_relay_rail_twin_stage import END, H, _prepare, program
 from research.bobbin.relay.bobbin_relay_rail_count import scans
 from research.general.orbits.orbits import EXE, sample
 
@@ -64,6 +64,18 @@ class TestTwinOpposed(TestCase):
                 self.assertEqual(x.left, f"{DRAIN:0268b}"[::-1])
         for mode in ("keep", "drain"):
             self.assertEqual(grid(0, 0, 0, mode=mode), launch(0, 0, 0, mode=mode))
+
+    def test_bridge(self):
+        first_row = launch(0, 0, 0, mode="bridge")
+        for a, b in product((0, 1), repeat=2):
+            for k, m, r in ((2, 0, 0), (1, 1, 0)):
+                row = launch(a, b, k, m, r, mode="bridge")
+                self.assertEqual(row.left, first_row.left)
+                self.assertEqual(row.data[:708], first_row.data[:708])
+                j = b*k+30*(m-r)
+                _, echo, ctl = bridge(row, j+14)
+                self.assertEqual(echo, ("1" if j else "0")*(j+14))
+                self.assertEqual(ctl, "0"*(j+13)+("1" if j else "0"))
 
     def test_reference_and_limits(self):
         x = launch(0, 0, 0)

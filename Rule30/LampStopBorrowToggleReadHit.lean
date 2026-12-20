@@ -11,14 +11,14 @@ set_option maxRecDepth 20000
 
 def nearCode (op : Bool) := if op then 0x354 else 0x355
 
-private theorem physical : ∀op, ∀i : Fin 13,
+theorem prefix_bits : ∀op, ∀i : Fin 13,
     rewind (initial false).clock 0 24 (Pair.raw (pulse op false 0)) (12-i.val)=
       (nearCode op).testBit i.val := by decide +kernel
 
-private def bit (w : Word) (op : Bool) (i : Nat) :=
+def bit (w : Word) (op : Bool) (i : Nat) :=
   if i<13 then (nearCode op).testBit i else w.bits.testBit (i-13)
 
-private theorem selection : ∀u d op,
+theorem selection : ∀u d op,
     (∀i : Fin 28, bit (pulse u d 3) op i.val=marker.testBit i.val) ↔
       u=true ∧ d=true ∧ op=true := by decide +kernel
 
@@ -37,7 +37,7 @@ private theorem localBit (h : Fits x (board f s)) (n : Nat) (i : Fin 28) :
       show (1-↑(24:Nat)-(-36+↑i.val)-1:Int).toNat=12-i.val by omega,
       HiddenTile.Birch.sameRewind (v:=Pair.raw (pulse (f n) false 0)) _ _ _ _
         (fun k u => Pair.matchesRaw (face_sites _ _) k (by omega))]
-    exact physical _ ⟨i.val,l⟩
+    exact prefix_bits _ ⟨i.val,l⟩
   rw [if_neg (by omega),if_pos (by omega),if_neg l,
     show (-36+↑i.val+23:Int).toNat=i.val-13 by omega]
 
