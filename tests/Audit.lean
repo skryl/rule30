@@ -126473,3 +126473,67 @@ audit_batch {
 #print axioms Rule30.TrackBeaconLaunch.crossed
 #print axioms Rule30.TrackBeaconLaunch.consecutive
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Window.live
+#print axioms Rule30.TrackSpool.Window.next
+#print axioms Rule30.TrackSpool.Window.certify
+#print axioms Rule30.TrackSpool.Window.checkCut
+#print axioms Rule30.TrackSpool.Window.correct
+#print axioms Rule30.TrackSpool.Window.periodic
+#print axioms Rule30.TrackSpool.Window.initial
+#print axioms Rule30.TrackSpool.Window.selected
+#print axioms Rule30.TrackSpool.Window.stored
+#print axioms Rule30.TrackSpool.Window.generation
+#print axioms Rule30.TrackSpool.Window.firstLetter
+#print axioms Rule30.TrackSpool.Window.rewriteAt
+#print axioms Rule30.TrackSpool.Window.alter
+#print axioms Rule30.TrackSpool.Window.record
+#print axioms Rule30.TrackSpool.Window.transfer
+#print axioms Rule30.TrackSpool.Window.feedback
+#print axioms Rule30.TrackSpool.Window.unchanged
+#print axioms Rule30.TrackSpool.Window.natural
+#print axioms Rule30.TrackSpool.Window.received
+#print axioms Rule30.Grid.Revisit.Threshold.Repeats.same
+#print axioms Rule30.Grid.Revisit.Threshold.later
+#print axioms Rule30.Grid.Revisit.Threshold.Repeats.exterior
+#print axioms Rule30.Grid.Revisit.Threshold.installedCode
+#print axioms Rule30.Grid.Revisit.Threshold.recurring
+#print axioms Rule30.Grid.Revisit.Threshold.Job.same
+#print axioms Rule30.Grid.Revisit.Threshold.stable
+#print axioms Rule30.Grid.Revisit.Threshold.installed
+#print axioms Rule30.Grid.Revisit.Threshold.initial
+#print axioms Rule30.Grid.Revisit.Threshold.At.ready
+#print axioms Rule30.Grid.Revisit.Threshold.At.after
+#print axioms Rule30.Grid.Revisit.Threshold.At.causal
+#print axioms Rule30.Grid.Revisit.Threshold.executed
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Threshold.Finite.across
+#print axioms Rule30.Grid.Revisit.Threshold.Finite.State.restored
+#print axioms Rule30.Grid.Revisit.Threshold.Finite.State.alarm
+#print axioms Rule30.Grid.Revisit.Threshold.Finite.earlier
+#print axioms Rule30.Grid.Revisit.Threshold.Finite.ready
+#print axioms Rule30.Grid.Revisit.Threshold.Finite.outer
+#print axioms Rule30.Grid.Revisit.Threshold.Finite.installed
+#print axioms Rule30.Grid.Revisit.Threshold.Finite.correct
+}
+audit_batch {
+#print axioms Rule30.TrackBeaconLaunch.pair
+#print axioms Rule30.TrackBeaconLaunch.dates
+#print axioms Rule30.TrackBeaconLaunch.layout
+#print axioms Rule30.TrackBeaconLaunch.ordered
+#print axioms Rule30.TrackBeaconLaunch.group_eq
+#print axioms Rule30.TrackBeaconLaunch.live_raw
+#print axioms Rule30.TrackBeaconLaunch.blank_all
+#print axioms Rule30.TrackBeaconLaunch.flags
+#print axioms Rule30.TrackBeaconLaunch.observed_config
+#print axioms Rule30.TrackBeaconLaunch.actual
+#print axioms Rule30.TrackBeaconLaunch.even
+#print axioms Rule30.TrackBeaconLaunch.increasing
+#print axioms Rule30.TrackBeaconLaunch.reads
+#print axioms Rule30.TrackBeaconLaunch.index
+#print axioms Rule30.TrackBeaconLaunch.aligned
+#print axioms Rule30.TrackBeaconLaunch.tape
+#print axioms Rule30.TrackBeaconLaunch.all
+#print axioms Rule30.TrackBeaconLaunch.single_edit
+}

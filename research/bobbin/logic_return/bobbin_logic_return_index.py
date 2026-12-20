@@ -22,25 +22,18 @@ class Report(NamedTuple):
     state: State
 
 
-def compile_page(menu):
-    """Each node labels a word of high residues. No address is used here."""
-    if not menu:
-        raise ValueError('at least one destination is needed')
-    pool = Pool()
-    rows = []
-    for p, w in menu:
-        if p not in range(5) or any(i not in range(5) for i in w):
-            raise ValueError('a destination needs residues in the range 0 to 4')
-        rows.append((p, pool.leaf(''.join(map(str, w)))))
-    n = len(rows)-1
-
+def decoder(pool, rows, n):
     @cache
     def control(size, shift):
         if size == 0:
-            return pool.branch(1, 3, rows[shift], rows[min(shift+1, n)])
+            return pool.branch(1, 3, rows[shift], rows[shift+1])
         return pool.branch(1, 3, (0, control(size-1, shift)),
                            (0, control(size-1, shift+1)))
 
+    return control(n, 0)
+
+
+def packets(pool):
     @cache
     def encode(node, phase, kind):
         """Kind 0 emits a steering key. Kinds 1 and 2 store one on either bank."""
@@ -67,20 +60,32 @@ def compile_page(menu):
     def packet(left, right):
         return pool.pair(key(key(right, 0), 1), key(left, 2))
 
+    return packet
+
+
+def compile_page(menu):
+    """Each node labels a word of high residues. No address is used here."""
+    if not menu:
+        raise ValueError('at least one destination is needed')
+    pool = Pool()
+    rows = []
+    for p, w in menu:
+        if p not in range(5) or any(i not in range(5) for i in w):
+            raise ValueError('a destination needs residues in the range 0 to 4')
+        rows.append((p, pool.leaf(''.join(map(str, w)))))
+    n = len(rows)-1
+
+    packet = packets(pool)
+
     # There are n data segments, in reverse field order. The initial
     # decoder consumes n zero/one choices after an implicit leading zero.
-    pieces = [packet(control(n, 0), 0)]
+    pieces = [packet(decoder(pool, rows+[rows[-1]], n), 0)]
     for i in reversed(range(n)):
         pieces.append(packet(pool.node(i, (1,)*(2 << i)), pool.node(i, (0,)*(2 << i))))
     return pool, pieces
 
 
-def assemble(pool, pieces, index=None, turns=None):
-    """Pass no index for the waiting page. A delay inserts a signal word."""
-    if index is not None and not 0 <= index < len(pieces):
-        raise ValueError('invalid port')
-    if turns is not None and (turns < 0 or index is None):
-        raise ValueError('a generated pulse needs a port and a nonnegative delay')
+def binary_encoder(pool):
     raw = Binary()
     slots = [raw.literal(w) for w in SLOTS]
 
@@ -91,6 +96,16 @@ def assemble(pool, pieces, index=None, turns=None):
             return raw.join(fill(x[0]), fill(x[1]))
         return raw.chain(slots[int(i)] for i in x)
 
+    return raw, slots, fill
+
+
+def assemble(pool, pieces, index=None, turns=None):
+    """Pass no index for the waiting page. A delay inserts a signal word."""
+    if index is not None and not 0 <= index < len(pieces):
+        raise ValueError('invalid port')
+    if turns is not None and (turns < 0 or index is None):
+        raise ValueError('a generated pulse needs a port and a nonnegative delay')
+    raw, slots, fill = binary_encoder(pool)
     no_pulse = raw.literal(SLOTS[0]*5)
     pulse = raw.literal(SLOTS[0]*4+'10010')
     if turns is not None:

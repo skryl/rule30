@@ -109,12 +109,45 @@ ordinary run. At sweep 37 the entire state is as shown.
 
 The replay stores repeated binary subwords once. Every sweep only
 uses the five appendants and the command phase. The order of growth
-in N for this decoder is exponential. No port selection from a
-computed address or autonomous reload has been established here.
+in N for this decoder is exponential. This index alone supplies no port selection from a
+computed address or autonomous reload.
 
 ```sh
 python3 -m research.bobbin.logic_return.bobbin_logic_return_index
 python3 -m research.bobbin.logic_return.bobbin_logic_return_index --returns 2
 python3 -m unittest tests.python.bobbin.test_bobbin_logic_return_index
 lake build Rule30.BobbinLogicReturnIndex
+```
+
+## A computed pulse chooses an entire program
+
+Choose any two X/Y programs X and Y. The [gate](../../../Rule30/BobbinLogicReturnGate.lean)
+has a fixed controller for X and Y, followed by two separate
+fixed-width operand fields q, p. The program computes **p AND q**.
+
+* At sweep 15 the cursor is zero and the queue of highs is one common
+  packet with one extra residue 3. The computed 3 appears immediately
+  **before** the packet on input 11 and **after** it otherwise.
+* At sweep 23 the selected steering word has printed the complete
+  high positions for the launch. At sweep 24 both the binary tape and
+  the active command agree exactly with the start of the selected
+  X/Y program. All later commands agree as well. Exhaustion is
+  equivalent to exhaustion of that program.
+
+For example, X = 10 and Y = 1001 require 291,508,446,746 initial bits
+in all four runs. The [binary replay](bobbin_logic_return_gate.py)
+gets 5,040 high positions in the common packet. On input 11 it finds
+the extra 3 at index 0 and the first command of Y at raw time
+816,842,009,585.
+
+The controller stores both possible marked pages in a finite decision
+tree. This proves a computed two-way launch, with neither input
+field choosing a pulse location directly. Each launch consumes its
+packet. An autonomous loop that regenerates the controller and
+packet remains open.
+
+```sh
+python3 -m research.bobbin.logic_return.bobbin_logic_return_gate
+python3 -m unittest tests.python.bobbin.test_bobbin_logic_return_gate
+lake build Rule30.BobbinLogicReturnGate
 ```

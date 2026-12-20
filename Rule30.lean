@@ -3489,3 +3489,12 @@ import Rule30.TrackBeaconLaunchAlarm
 import Rule30.LampStopReturn
 
 import Rule30.TrackBeaconLaunchFirst
+
+import Rule30.TrackSpoolWindow
+import Rule30.TrackSpoolRelay
+import Rule30.GridRevisitPeriod
+import Rule30.GridRevisitSupply
+import Rule30.GridRevisitAlarm
+
+import Rule30.TrackBeaconLaunchTape
+import Rule30.TrackBeaconLaunchRun

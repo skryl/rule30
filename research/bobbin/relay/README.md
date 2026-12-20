@@ -1,5 +1,9 @@
 # A returned head can change the alarm at every active trial
 
+See the [two-input gate and full NAND sequence](FOLD.md) for both
+independent leading operands, the physical AND at tick 13 and the
+variant that continues through every stage after a hit.
+
 The [five-rule NAND fold](../station_fold/README.md) has a simpler
 physical implementation when the two leading operands are zero.
 Give it any finite word of data. If the first one has index k, counting
