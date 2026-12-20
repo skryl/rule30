@@ -51,9 +51,8 @@ python -m research.general.grid_revisit.grid_revisit_clock_rail 1 0 --flip
 python -m unittest discover -s tests/python/general -p 'test_grid_revisit_clock_rail.py'
 ```
 
-The accelerated replay checks a necessary 32-bit suffix at every tick
-and verifies the entire word at a candidate hit. It uses a finite
-observation horizon. The no-report proof covers all times.
+The accelerated replay watches the full 557-cell word at every tick
+through a finite observation horizon. The no-report proof covers all times.
 
 ## Lean
 

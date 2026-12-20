@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from functools import cache
 
 from research.bobbin.relay.bobbin_relay_rail_twin_race import MINUS, PULSE
-from research.general.orbits.orbits import EXE, first, sample
+from research.general.orbits.orbits import EXE, ports, sample
 from research.general.rule30.rule30 import Row
 
 MARKER = f"{(MINUS << 1) % (1 << 557):0557b}"
@@ -55,23 +55,9 @@ class Result:
 
 
 def watch(row, through, backend="auto", flip=None):
-    """Find the first full 557-cell word without supplying its expected date.
-
-    A shorter necessary suffix safely rules out preceding ticks. If the first
-    suffix turns out to be incomplete, test the remaining interval directly.
-    """
-    engine, hit = first(row, MARKER[-32:], through, backend, site=-31, flip=flip)
-    if hit is None:
-        return engine, None
-    _, (value,) = sample(row, [(hit, -556, 557)], backend, flip=flip)
-    if value == MARKER:
-        return engine, hit
-    for start in range(hit+1, through+1, 2048):
-        windows = [(t, -556, 557) for t in range(start, min(start+2048, through+1))]
-        _, results = sample(row, windows, backend, flip=flip)
-        if MARKER in results:
-            return engine, start+results.index(MARKER)
-    return engine, None
+    """Watch the full word at every tick without predicting a date."""
+    engine, hit = ports(row, MARKER, through, 1, backend, site=-556, flip=flip)
+    return engine, None if hit is None else hit[0]
 
 
 def replay(a, b, scale=1, *, flip=False, backend="auto"):

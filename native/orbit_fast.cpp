@@ -105,6 +105,38 @@ void drive_east(std::string backend, const std::string &commands, Row &b) {
     }
 }
 
+// A stationary bank compares one word at consecutive starting sites.
+// First test up to 16 final bits for 64 starts at once. Then verify every
+// packed word of surviving candidates, including the partial final word.
+U read64(const Row &row, U bit) {
+    U v = row[bit/64] >> (bit%64);
+    if (bit%64) v |= row[bit/64+1] << (64-bit%64);
+    return v;
+}
+
+U first_port(const Row &row, U base, U count, const std::string &word, const Row &pattern) {
+    const U n = word.size(), last_mask = none >> ((64-n%64)%64);
+    for (U offset = 0; offset < count; offset += 64) {
+        U matches = none >> (64-std::min<U>(64, count-offset));
+        for (U j = 0; matches && j < std::min<U>(16, n); ++j) {
+            U k = n-1-j;
+            U field = read64(row, base+offset+k);
+            matches &= word[k] == '1' ? field : ~field;
+        }
+        while (matches) {
+            U port = offset+__builtin_ctzll(matches);
+            U k = 0;
+            for (; k+1 < pattern.size(); ++k)
+                if (read64(row, base+port+64*k) != pattern[k]) break;
+            if (k+1 == pattern.size() &&
+                (read64(row, base+port+64*k) & last_mask) == pattern[k])
+                return port;
+            matches &= matches-1;
+        }
+    }
+    return count;
+}
+
 int rewind_strip(std::string backend, U width, bool driven) {
     auto fill = select_backend(backend, west, west2, west512);
     std::string commands, terminal;
@@ -131,9 +163,10 @@ int main(int argc, char **argv) try {
     const bool temporal = argc >= 4 && std::string(argv[2]) == "--column";
     const bool scan = temporal || (argc >= 4 && std::string(argv[2]) == "--first");
     const bool wires = argc == 3 && std::string(argv[2]) == "--wires";
-    int pos_arg = wires ? 3 : (scan ? 4 : 2);
+    const bool ports = argc >= 3 && std::string(argv[2]) == "--ports";
+    int pos_arg = ports ? 5 : (wires ? 3 : (scan ? 4 : 2));
     if (argc < pos_arg || (argc-pos_arg)%3 != 0)
-        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word] [--flip tick ray]... or backend (--west|--west-driven) width or backend --wires");
+        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word | --ports count word] [--flip tick ray]... or backend (--west|--west-driven) width or backend --wires");
     struct Edit { U tick, ray; };
     std::vector<Edit> changes;
     for (int i = pos_arg; i < argc; i += 3) {
@@ -167,6 +200,29 @@ int main(int argc, char **argv) try {
         }
     };
     std::cout << backend << '\n';
+    if (ports) {
+        U count = natural(argv[3]);
+        std::string target = argv[4];
+        U n = target.size();
+        if (!count || !n || n > width || count-1 > width-n ||
+            (width-n-(count-1))%2 || target.find_first_not_of("01") != std::string::npos)
+            throw std::invalid_argument("expected positive count, nonempty binary word and exact cone");
+        Row pattern((n+63)/64);
+        for (U i = 0; i < n; ++i) pattern[i/64] |= U(target[i]-'0') << (i%64);
+        for (U j = (width-n-(count-1))/2;; --j) {
+            U port = first_port(row, j, count, target, pattern);
+            if (port != count) {
+                std::cout << time << ' ' << port << '\n';
+                return 0;
+            }
+            if (!j) break;
+            edit();
+            update(row.data(), last, width-2*time, 1);
+            ++time;
+        }
+        std::cout << "-1 -1\n";
+        return 0;
+    }
     if (scan) {
         std::string target = argv[3];
         U n = target.size();

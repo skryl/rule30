@@ -3,7 +3,7 @@ import subprocess
 import unittest
 
 from research.general.channel.channel import observe
-from research.general.orbits.orbits import cone, first, sample, EXE
+from research.general.orbits.orbits import cone, first, ports, sample, EXE
 from research.general.rule30.rule30 import Row
 
 
@@ -78,6 +78,35 @@ class Orbits(unittest.TestCase):
             self.assertIsNone(first(Row("0"), "00", 0, backend, vertical=True)[1])
             self.assertEqual(first(Row("0"), "00", 1, backend, vertical=True)[1], 1)
             self.assertEqual(first(Row("0"), "01", 1, backend, vertical=True, flip=(0, 0))[1], 1)
+
+    def test_ports(self):
+        rng = random.Random(713)
+        row = Row("".join(rng.choices("01", k=907)), -115, "01001", "1010100")
+        for n, count in ((1, 1), (3, 64), (32, 63), (63, 2), (64, 65), (65, 128),
+                         (127, 129), (128, 64), (129, 218), (557, 218)):
+            site, end = -63, 15
+            edits = ((0, -70), (3, 7), (6, 10), (6, 10), (5, 8000))
+            raw = list(observe(row, [(t, site, count+n-1) for t in range(end+1)], flips=edits))
+            for word in (raw[-1][-n:], raw[3][:n], "1"*n):
+                expected = next(((t, site+bits.index(word)) for t, bits in enumerate(raw)
+                                 if word in bits), None)
+                for backend in ("scalar", "auto", "python"):
+                    result = ports(row, word, end, count, backend, site=site, flips=edits)
+                    self.assertEqual(result[1], expected, (backend, n, count))
+        for backend in ("auto", "python"):
+            self.assertEqual(ports(Row("0"), "00", 0, 140, backend, site=-123)[1], (0, -123))
+            self.assertEqual(ports(Row("0"), "1", 2, 130, backend, flip=(1, 129))[1], (2, 128))
+            self.assertIsNone(ports(Row("0"), "1", 1, 130, backend, flip=(1, 129))[1])
+
+    def test_bad_ports(self):
+        for word, stop, count in (("", 1, 1), ("0", 1, 0), ("1", -1, 2), ("x", 0, 1)):
+            with self.assertRaises(ValueError):
+                ports(Row("0"), word, stop, count)
+        for count, word in (("1", ""), ("0", "0"), ("2", "00"), ("3", "1"),
+                            ("-1", "1"), ("1", "X1"), (str(2**64-1), "01")):
+            result = subprocess.run([EXE, "auto", "--ports", count, word],
+                                    text=True, input="01\n", capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
 
     def test_bad_scan(self):
         for word, stop in (("", 1), ("0"*65, 4), ("1", -1), ("x", 0)):

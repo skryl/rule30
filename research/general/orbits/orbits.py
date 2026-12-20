@@ -132,3 +132,37 @@ def first(row, word, through, backend="auto", *, site=0, flip=None, flips=(), ve
     if t < -1 or t > through or (vertical and 0 <= t < len(word)-1):
         raise RuntimeError("invalid first hit from orbit_fast")
     return name, None if t == -1 else t
+
+
+def ports(row, word, through, count, backend="auto", *, site=0, flip=None, flips=()):
+    """Watch one word at consecutive starts site through site+count-1.
+
+    Return (engine, (tick, start)) at the earliest match, breaking ties by
+    the leftmost absolute start. No match through the horizon yields None
+    instead of a pair. As in sample(), edits follow observation at a tick.
+    """
+    if not word or set(word) - {"0", "1"} or through < 0 or count < 1:
+        raise ValueError("expected a binary word, positive count and nonnegative horizon")
+    span = len(word)+count-1
+    left, stop = site-through, site+span+through
+    changes = [(t, x) for t, x in _changes(flip, flips, through)
+               if left <= x-t and x+t < stop]
+    if backend == "python" or (backend == "auto" and not EXE.is_file()):
+        from research.general.channel.channel import observe
+        windows = [(t, site, span) for t in range(through+1)]
+        for t, frame in enumerate(observe(row, windows, flips=changes)):
+            offset = frame.find(word)
+            if offset >= 0:
+                return "python", (t, site+offset)
+        return "python", None
+    args = [EXE, backend, "--ports", str(count), word]
+    for tick, x in changes:
+        args.extend(("--flip", str(tick), str(x-tick-left)))
+    proc = run(args, input=cone(row, left, stop)+"\n", text=True, capture_output=True, check=True)
+    name, output = proc.stdout.splitlines()
+    tick, offset = map(int, output.split())
+    if (tick, offset) == (-1, -1):
+        return name, None
+    if not (0 <= tick <= through and 0 <= offset < count):
+        raise RuntimeError("invalid first port match from orbit_fast")
+    return name, (tick, site+offset)
