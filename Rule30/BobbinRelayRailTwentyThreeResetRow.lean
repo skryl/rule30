@@ -54,24 +54,29 @@ theorem boundary (k : Nat) (a : Data) (t : Nat) :
   simpa only [cut,east,Int.natCast_add,show ((5:Nat):Int)=5 by rfl] using
     pair (outside k a 1281 (by decide)) (wired k a) t
 
-theorem dyadic (k : Nat) (a : Data) (n : Nat) :
-    ∀p : Int, cut k-↑n≤p → p≤cut k+1 →
-      Repeat (ray (patch k a 1281) p) (2^(n+1)) := by
+theorem spread (p : Int) (h : ∀t, frame x t p=decide (t%2=0) ∧
+    frame x t (p+1)=decide (t%2=1)) (n : Nat) :
+    ∀z : Int,p-↑n≤z → z≤p+1 → Repeat (ray x z) (2^(n+1)) := by
   induction n with
   | zero =>
-    intro p l u t
-    rcases show p=cut k ∨ p=cut k+1 by omega with h|h
-    · simp only [h,ray,(boundary k a _).1,show t+2^(0+1)=t+2 by rfl,
+    intro z l u t
+    rcases show z=p ∨ z=p+1 by omega with v|v
+    · simp only [v,ray,(h _).1,show t+2^(0+1)=t+2 by rfl,
         show (t+2)%2=t%2 by omega]
-    simp only [h,ray,(boundary k a _).2,show t+2^(0+1)=t+2 by rfl,
+    simp only [v,ray,(h _).2,show t+2^(0+1)=t+2 by rfl,
       show (t+2)%2=t%2 by omega]
   | succ n ih =>
-    intro p l u
-    by_cases q : cut k-↑n≤p
+    intro z l u
+    by_cases q : p-↑n≤z
     · intro t
-      rw [Nat.pow_succ _ (n+1),Nat.mul_two,←Nat.add_assoc,ih p q u,ih p q u]
-    have v := ((ih (p+1) (by omega) (by omega)).or (ih (p+2) (by omega) (by omega))).cap
+      rw [Nat.pow_succ _ (n+1),Nat.mul_two,←Nat.add_assoc,ih z q u,ih z q u]
+    have v := ((ih (z+1) (by omega) (by omega)).or (ih (z+2) (by omega) (by omega))).cap
     rw [←RayPeriod.update] at v
     exact v.up.period (by rw [Nat.pow_succ _ (n+1)]; have := Nat.two_pow_pos (n+1);omega)
+
+theorem dyadic (k : Nat) (a : Data) (n : Nat) :
+    ∀p : Int, cut k-↑n≤p → p≤cut k+1 →
+      Repeat (ray (patch k a 1281) p) (2^(n+1)) :=
+  spread _ (boundary k a) n
 
 end Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Reset
