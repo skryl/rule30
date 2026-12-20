@@ -3,6 +3,8 @@
 For the related three-site gate on the Quick Stop oscillator, see
 [stationary feedback and generated queue inputs](STATION.md) and
 [detecting an empty queue without a timer](FLASH.md).
+For the fitted cross-lane phase alarm and its initial-data obstruction,
+see [the plate constraint](SPOOL.md).
 
 The [steering word](../../quick_library/steer_word/README.md) has a physical
 stop test. Watch site zero on every ordinary tick and look for

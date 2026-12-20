@@ -42,3 +42,33 @@ The [replay](grid_revisit_receiver.py) checks all 64 input settings
 and all 64 diagnostics in its tests. This proves fixed-date routing.
 Turning the write into a reusable program controller and proving an
 all-time halt criterion remain open.
+
+## Same answer through either route
+
+Set U = 0 and add another independent bit J at site −550. Six
+initial cells in increasing site order now read J, H, M, 0, 1, 0.
+The [routing proof](../../../Rule30/GridRevisitOdometerFork.lean)
+establishes both realizations of the update.
+
+| Route M | Site −43 at 507 | Site −42 at 507 | Site −41 at 507 |
+| ---: | --- | --- | --- |
+| 0 | J XOR H | H XOR E | NOT E |
+| 1 | J | NOT H | E |
+
+At tick 508, site −42 holds **NOT (J XOR (H AND NOT E))** on
+either route. Changing exactly one initial cell, site −548,
+chooses the route. Flipping the tick-507 center in a diagnostic
+changes the tick-508 answer precisely when M and E differ.
+The center can therefore supply the next update or have its
+effect masked by the other input.
+
+~~~sh
+lake build Rule30.GridRevisitOdometerFork
+python -m research.general.grid_revisit.grid_revisit_fork 1 0 1 0 1 0
+python -m research.general.grid_revisit.grid_revisit_fork 1 0 1 0 1 1
+python -m unittest discover -s tests/python/general -p test_grid_revisit_fork.py -v
+~~~
+
+Those two [ordinary runs](grid_revisit_fork.py) show 100 and 001
+at tick 507. Both write 1 at tick 508. Add `--center` to invert the
+middle input. The first answer becomes 0 and the second stays 1.

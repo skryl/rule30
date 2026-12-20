@@ -6,6 +6,10 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+A [four-tick patch](PATCH.md) drives an unbounded register in an
+initially blank region. The low three cells count down modulo eight.
+A [computed report](RECEIVER.md) controls a separate raw register
+and a nonlinear write through two selectable routes.
 A [growing counter](ODOMETER.md) now adds the last two-bit state and
 an arbitrary literal population to an initial count. The arriving
 signal selects a different control for the high bit of a three-bit gate.

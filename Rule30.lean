@@ -3747,3 +3747,22 @@ import Rule30.TrackSpoolSecondHalt
 import Rule30.TrackSpoolSecondTable
 import Rule30.TrackSpoolSecondOrbit
 import Rule30.TrackSpoolSecondBoard
+
+import Rule30.BobbinLogicReturnOdometerCode
+import Rule30.BobbinLogicReturnOdometerProbe
+import Rule30.BobbinLogicReturnOdometerSource
+import Rule30.GridRevisitOdometerFork
+import Rule30.GridRevisitPatch
+import Rule30.GridRevisitPatchBlock
+import Rule30.GridRevisitPatchBoard
+import Rule30.GridRevisitPatchDrive
+import Rule30.GridRevisitPatchFour
+import Rule30.TrackSpoolClearAlarm
+import Rule30.TrackSpoolClearCode
+import Rule30.TrackSpoolSecondRail
+import Rule30.TrackSpoolSecondSlots
+import Rule30.TrackSpoolSecondRead
+import Rule30.TrackSpoolSecondRun
+import Rule30.TrackSpoolSecondReach
+import Rule30.TrackSpoolSecondWindow
+import Rule30.TrackSpoolSecondSelect
