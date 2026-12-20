@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[Stationary word arithmetic](WRITE.md) adds or subtracts binary words of
+any width. A live one-bit register carries the result between digits.
+A conditional READ reports overflow, unsigned comparison or zero.
+
 [Live addition and subtraction](SIGNED.md) lets the current control bit
 choose a direction and uses any Boolean gate on carry and direction.
 
