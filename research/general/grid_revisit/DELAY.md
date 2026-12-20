@@ -48,9 +48,10 @@ reusable counter or a universal halt test.
 
 ## Why there is no premature report
 
-On the idle background a stationary cell sees a period dividing
-9966. [Lean checks every residue](../../../Rule30/GridRevisitPhaseDelayIdle.lean)
-for a mismatch with each word. The advancing pulse can enter an
+[A packed Lean check](../../../Rule30/GridRevisitPhaseDelayIdle.lean)
+rules out both words at every possible offset inside two successive
+idle slots, for every phase and all four unary operations. This also
+covers the [indirect lookup](JUMP.md). The advancing pulse can enter an
 instruction before the stationary cells have passed its western end.
 [Open-boundary checks](../../../Rule30/GridRevisitPhaseDelayScan.lean)
 prove that this part of the instruction still shows the idle values.

@@ -86,3 +86,6 @@ extra lookup at an independently chosen old address.
   propagation and common periodic exteriors.
 * [Consume](../../../Rule30/BobbinRelayRailConsume.lean) proves the
   ordinary and edited raw results at exact coordinates.
+
+The [hidden-bit example](HIDDEN.md) uses a previous operand after both
+visible register states agree.

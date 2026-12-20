@@ -6,6 +6,9 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+A [computed address](JUMP.md) selects an independently stored literal
+and opcode at a fixed station. The opcode uses the live literal.
+If no probe succeeds, the detector remains silent forever.
 An [unbounded pulse delay](DELAY.md) writes dot-product parity into
 a persistent register. The first report is identified by a fixed
 17-cell word at any tick, without a sampling clock.
