@@ -114,3 +114,83 @@ Hamming weight. Neither execution preloads the number of divisions.
 | [Gap](../../../Rule30/BobbinLogicTailBoundaryGap.lean) | `needed` for each residue correction and `difference` for ordinary Bobbin |
 | [Meter](../../../Rule30/BobbinLogicTailBoundaryMeter.lean) | `lock` for legal key sequences, `contact` for the rolling window |
 | [Port](../../../Rule30/BobbinLogicTailBoundaryPort.lean) | `Supply.raw` and `first` under the explicit connection contract |
+
+## The four-state port removes the delayed bit
+
+The smaller connection uses just the current head bit and whether the
+phase is four to select a Rule 30 table. Each table has the same duration
+of 1,002 ticks and width of 1,503 rays. The zero flag is a single cell at
+relative tick 15. Table selection has no dependence on that flag or the
+nine-stage index.
+
+Divide the raw stream into groups of five commands ending at phase four.
+Two complete groups of lows suffice to recognize a delimiter. The four
+states in order are armed, clean prefix after a dirty group, clean prefix
+after a clean group, and dirty current group.
+
+| Head | Phase | Outputs for old states 0, 1, 2, 3 |
+|---|---|---|
+| Low | 0 to 3 | 0, 1, 2, 3 |
+| Low | 4 | 0, 2, 0, 1 |
+| High | 0 to 3 | 3, 3, 3, 3 |
+| High | 4 | 1, 1, 1, 1 |
+
+The port starts armed at stage eight. Its initial queue contains N
+ordinary input packets followed by two lows. When a high arrives while
+armed, the rear emits the pending low run immediately before that high's
+ordinary offspring and advances the stage. The pending length is the
+corresponding table entry in the first section plus five. These five
+extra lows preserve all subsequent source phases and guarantee at least
+two complete low groups at any alignment. The shortest pending insertion
+is fifteen lows.
+
+At a report, the old stage is one, the raw zero flag and the current
+command are both high, and the source phase differs from one. For one
+packet, this happens at command 92. The three high commands with an
+active zero flag are 1, 51 and 92. This shows why the zero flag by
+itself is insufficient.
+
+The finite replay below translates the augmented queue's computed head
+stream into physical records. On the resulting single Rule 30 orbit the
+probe at command j is read at tick 15+1002j, site −11−501j. The physical
+initialization still uses a supplied stream, and the stage, command and
+phase still gate that raw reading externally. An autonomous implementation
+needs to supply the current head command to a physical record and direct
+the raw flag to a returning rear writer on the same orbit.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_four 1 --orbit
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_boundary_four.py
+```
+
+| Lean module | Main statement |
+|---|---|
+| [Four](../../../Rule30/BobbinLogicTailBoundaryFour.lean) | The four tables never mistake an interior low run for a marker |
+| [FourCut](../../../Rule30/BobbinLogicTailBoundaryFourCut.lean) | The pending insertion restores the layout for another generation |
+| [FourSignal](../../../Rule30/BobbinLogicTailBoundaryFourSignal.lean) | `firstHit` proves the first report and residue for every positive count |
+| [FourWire](../../../Rule30/BobbinLogicTailBoundaryFourWire.lean) | `wire` derives the report from raw cells under a stock and rear connection |
+| [FourReplay](../../../Rule30/BobbinLogicTailBoundaryFourReplay.lean) | `observed` and `replay` verify a finite, execution-dependent board with blank exteriors |
+
+## An alternative using signed weights
+
+A second port avoids delayed bits by maintaining a balance. Each packet
+has zero net weight. The low tail brings the balance to zero for the
+first time on its very last command. For the variable 26-bit packet the
+weights are particularly simple. Five highs each add two. Ten odd-position
+lows each subtract one. Even-position lows hold. Starting at five, the
+count stays positive for any number of packets, then reaches zero after
+the ten tail lows. The two physical meter keys per command toggle pair
+parity internally. The other stages use fixed signed tables.
+
+[Balance](../../../Rule30/BobbinLogicTailBoundaryBalance.lean),
+[Run](../../../Rule30/BobbinLogicTailBoundaryBalanceRun.lean), and
+[Signal](../../../Rule30/BobbinLogicTailBoundaryBalanceSignal.lean)
+verify the complete augmented source up to its first depletion with the
+wrong phase. [Bound](../../../Rule30/BobbinLogicTailBoundaryBalanceBound.lean)
+limits every post-update balance to 0 through 7.
+[Keys](../../../Rule30/BobbinLogicTailBoundaryBalanceKeys.lean),
+[Refill](../../../Rule30/BobbinLogicTailBoundaryBalanceRefill.lean), and
+[Wire](../../../Rule30/BobbinLogicTailBoundaryBalanceWire.lean)
+give the physical probe at relative tick 2,439 and ray n+3,718. This
+version also requires the zero flag to select among six-key recharge
+records. The four-state port above avoids that additional condition.

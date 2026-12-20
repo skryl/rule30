@@ -148717,3 +148717,16 @@ audit_batch {
 #print axioms Rule30.BlankCode.no_clock
 #print axioms Rule30.BlankCode.no_closure
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Boundary.Four.records.length
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Boundary.Four.records.split
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Boundary.Four.records.mode
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Boundary.Four.finite
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Boundary.Four.observed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Boundary.Four.replay
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.finite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.append
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.here
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.flag
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Dfa.raw
+}

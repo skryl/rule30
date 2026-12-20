@@ -7155,3 +7155,6 @@ import Rule30.BlankCodeEdge
 import Rule30.BlankCodeClock
 import Rule30.BlankCodeAlign
 import Rule30.BlankCodeGaps
+
+import Rule30.BobbinLogicTailBoundaryFourReplay
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldPairDfaBoard
