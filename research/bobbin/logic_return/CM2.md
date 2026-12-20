@@ -160,6 +160,10 @@ the key open step.
 [The anchor graph](Anchor.md) reduces a chosen instruction cycle to three
 return equations and the required intermediate prefix checks.
 
+[A finite whole-queue test](Sample.md) removes the need to prescribe
+internal paths. [The zero latch](Latch.md) is an actual cyclic test
+with an indefinitely recurring zero branch.
+
 ## Replay
 
 The [binary replay](bobbin_logic_return_program.py) shares repeated

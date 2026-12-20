@@ -1,5 +1,9 @@
 # A two-phase program store with one release command
 
+[A cyclic test that returns on zero](Latch.md)
+
+[Finite whole-queue tests for unbounded counters](Sample.md)
+
 [Two live counters and the finite regeneration test](CM2.md)
 
 [Rewriting a binary register and rereading its population](Memory.md)

@@ -100,3 +100,6 @@ diagnostic assignment, flipping one cell immediately after reading
 it. The tests compare a packed reference with the accelerated
 light-cone sampler, check the four-cell decoder at all phases,
 and regenerate the [certificate data](hidden_tile_follow_unary_proof.py).
+
+The [signed tally](TALLY.md) lets each instruction record a contribution
+from the old register before updating it, with a physical counter at the end.
