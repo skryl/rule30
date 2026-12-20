@@ -37,13 +37,21 @@ theorem run.add (x : Cell) (m n : Nat) : run x (m+n)=run (run x m) n := by
   | zero => rw [Nat.zero_add,run]
   | succ m ih => rw [Nat.succ_add,run,ih];rfl
 
+theorem allowed {i : PC} {s r : Token} {b : Bool} {w : Word}
+    (h : feed i s (b::w)=some r) : within i s b=true := by
+  rw [feed] at h
+  split at h
+  · assumption
+  · contradiction
+
 theorem positive {i : PC} {s r : Token} {w : Word} (h : feed i s w=some r)
     (l : 0<w.length) : s.count≠0 := by
   cases w with
   | nil => contradiction
   | cons a w =>
-    intro e
-    simp [feed,e] at h
+    have v := allowed h
+    simp only [within,Bool.and_eq_true,decide_eq_true_eq] at v
+    exact Nat.ne_of_gt v.1.1
 
 theorem cross {i : PC} {s r : Token} {w : Word} (h : feed i s w=some r)
     (l : 0<w.length) (u : Word) :
@@ -52,8 +60,8 @@ theorem cross {i : PC} {s r : Token} {w : Word} (h : feed i s w=some r)
   induction w generalizing s u with
   | nil => contradiction
   | cons b w ih =>
-    have c := positive h l
-    rw [feed,if_neg c] at h
+    have c := allowed h
+    rw [feed,if_pos c] at h
     cases w with
     | nil =>
       rw [feed,Option.some.injEq] at h

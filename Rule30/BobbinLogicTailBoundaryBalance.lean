@@ -42,10 +42,15 @@ def empty (p : Digit) : Token := ⟨p,false,0⟩
 def move (i : PC) (s : Token) (b : Bool) : Token :=
   ⟨s.pos+1,if i=1 then !s.odd else s.odd,s.count+weight i s.pos s.odd b-1⟩
 
-/-- Zero before a further bit would mean premature triggering. -/
+def limit (i : PC) : Nat := [4,7,4,3,5,4,5,3,3][i.val]!
+
+def within (i : PC) (s : Token) (b : Bool) : Bool :=
+  0<s.count && s.count≤limit i && (move i s b).count≤limit i
+
+/-- Premature zero or exceeding the stage-specific register would fail. -/
 def feed (i : PC) (s : Token) : Word → Option Token
   | [] => some s
-  | b::w => if s.count=0 then none else feed i (move i s b) w
+  | b::w => if within i s b then feed i (move i s b) w else none
 
 theorem feed.append {i : PC} {s r : Token} {u : Word} (v : Word)
     (h : feed i s u=some r) : feed i s (u++v)=feed i r v := by
@@ -55,10 +60,10 @@ theorem feed.append {i : PC} {s r : Token} {u : Word} (v : Word)
     rw [feed] at h
     rw [List.cons_append,feed]
     split at h
-    · contradiction
     · rename_i t
-      rw [if_neg t]
+      rw [if_pos t]
       exact ih h
+    · contradiction
 
 theorem feed.many {i : PC} {s : Token} {w : Word} (h : feed i s w=some s) (n : Nat) :
     feed i s (copies w n)=some s := by
