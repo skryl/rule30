@@ -3766,3 +3766,32 @@ import Rule30.TrackSpoolSecondRun
 import Rule30.TrackSpoolSecondReach
 import Rule30.TrackSpoolSecondWindow
 import Rule30.TrackSpoolSecondSelect
+
+import Rule30.BobbinRelayBankFour
+import Rule30.BobbinRelayBankFourGap
+import Rule30.BobbinRelayBankFourBoard
+import Rule30.BobbinRelayBankFourOrbit
+import Rule30.BobbinRelayBankFourProbe
+import Rule30.BobbinRelayBankFourStore
+import Rule30.LampStopLoom
+import Rule30.LampStopLoomTrace
+import Rule30.LampStopLoomTape
+import Rule30.LampStopLoomSites
+import Rule30.LampStopLoomResult
+import Rule30.LampStopLoomGate
+import Rule30.LampStopLoomEdit
+import Rule30.TrackSpoolFiveTable
+import Rule30.TrackSpoolFiveOrbit
+import Rule30.TrackSpoolBell
+
+import Rule30.HiddenFollowPhase
+import Rule30.HiddenFollowPhaseCold
+import Rule30.HiddenFollowPhaseFlight
+import Rule30.HiddenFollowPhaseCheck
+import Rule30.HiddenFollowPhaseTravel
+import Rule30.HiddenFollowPhaseProduct
+import Rule30.HiddenFollowPhaseInput
+import Rule30.BobbinLogicReturnOdometerCut
+import Rule30.BobbinLogicReturnOdometerRead
+
+import Rule30.TrackSpoolBellPanel
