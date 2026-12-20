@@ -3650,3 +3650,10 @@ import Rule30.TrackSpoolHandoff
 import Rule30.TrackSpoolFeedback
 import Rule30.BobbinLogicReturnWord
 import Rule30.BobbinLogicReturnSelect
+
+import Rule30.RingChoiceBox
+import Rule30.RingChoiceBlocks
+import Rule30.RingChoiceUniform
+import Rule30.TrackSpoolDelimiter
+import Rule30.TrackSpoolDevice
+import Rule30.TrackSpoolAct

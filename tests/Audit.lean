@@ -127621,3 +127621,34 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.halt
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Memory.counters
 }
+audit_batch {
+#print axioms Rule30.RingChoice.Box.Bound.collide
+#print axioms Rule30.RingChoice.Box.before
+#print axioms Rule30.RingChoice.Box.after
+#print axioms Rule30.RingChoice.Box.previous
+#print axioms Rule30.RingChoice.Box.blocks
+#print axioms Rule30.RingChoice.Box.parts
+#print axioms Rule30.RingChoice.Box.group
+#print axioms Rule30.RingChoice.Box.named
+#print axioms Rule30.RingChoice.Box.select
+#print axioms Rule30.TrackSpool.Depth.amount
+#print axioms Rule30.TrackSpool.Depth.build
+#print axioms Rule30.TrackSpool.Depth.installedCode
+#print axioms Rule30.TrackSpool.Depth.gap
+#print axioms Rule30.TrackSpool.Depth.safe
+#print axioms Rule30.TrackSpool.Depth.rawGuard
+#print axioms Rule30.TrackSpool.Depth.endGuard
+#print axioms Rule30.TrackSpool.Depth.widthRead
+#print axioms Rule30.TrackSpool.Depth.emptyRead
+#print axioms Rule30.TrackSpool.Depth.exactRead
+#print axioms Rule30.TrackSpool.Depth.pass
+#print axioms Rule30.TrackSpool.Depth.siteBit
+#print axioms Rule30.TrackSpool.Depth.injective
+#print axioms Rule30.TrackSpool.Depth.togetherAfter
+#print axioms Rule30.TrackSpool.Depth.togetherWrite
+#print axioms Rule30.TrackSpool.Depth.exposure
+#print axioms Rule30.TrackSpool.Depth.propagate
+#print axioms Rule30.TrackSpool.Depth.pairDates
+#print axioms Rule30.TrackSpool.Depth.physical
+#print axioms Rule30.TrackSpool.Depth.altered
+}
