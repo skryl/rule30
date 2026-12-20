@@ -3628,3 +3628,9 @@ import Rule30.LampStopStationInstant
 import Rule30.LampStopStationInstantEdit
 import Rule30.LampStopStationInstantGate
 import Rule30.LampStopStationInstantLoop
+
+import Rule30.TrackSpoolDepth
+import Rule30.TrackSpoolRanks
+import Rule30.TrackSpoolTiles
+import Rule30.TrackSpoolBundle
+import Rule30.TrackSpoolTurns

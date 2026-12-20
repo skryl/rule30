@@ -127473,3 +127473,64 @@ audit_batch {
 #print axioms Rule30.LampStop.Station.Instant.stopped
 #print axioms Rule30.LampStop.Station.Instant.execute
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Depth.repeatZero
+#print axioms Rule30.TrackSpool.Depth.twice
+#print axioms Rule30.TrackSpool.Depth.halves
+#print axioms Rule30.TrackSpool.Depth.sizes
+#print axioms Rule30.TrackSpool.Depth.inputWord
+#print axioms Rule30.TrackSpool.Depth.walk
+#print axioms Rule30.TrackSpool.Depth.turn
+#print axioms Rule30.TrackSpool.Depth.tape
+#print axioms Rule30.TrackSpool.Depth.lettersCount
+#print axioms Rule30.TrackSpool.Depth.unbroken
+#print axioms Rule30.TrackSpool.Depth.timing
+#print axioms Rule30.TrackSpool.Depth.strictly
+#print axioms Rule30.TrackSpool.Depth.dates
+#print axioms Rule30.TrackSpool.Depth.brightFits
+#print axioms Rule30.TrackSpool.Depth.darkFits
+#print axioms Rule30.TrackSpool.Depth.distinct
+#print axioms Rule30.TrackSpool.Depth.separate
+#print axioms Rule30.TrackSpool.Depth.rails
+#print axioms Rule30.TrackSpool.Depth.zeroDistinct
+#print axioms Rule30.TrackSpool.Depth.newestX
+#print axioms Rule30.TrackSpool.Depth.newestY
+#print axioms Rule30.TrackSpool.Depth.fresh
+#print axioms Rule30.TrackSpool.Depth.coldFresh
+#print axioms Rule30.TrackSpool.Depth.routed
+#print axioms Rule30.TrackSpool.Depth.coldRoute
+#print axioms Rule30.TrackSpool.Depth.cleared
+#print axioms Rule30.TrackSpool.Depth.cursor
+#print axioms Rule30.TrackSpool.Depth.code
+#print axioms Rule30.TrackSpool.Depth.bound
+#print axioms Rule30.TrackSpool.Depth.readSlot
+#print axioms Rule30.TrackSpool.Depth.repeatBank
+#print axioms Rule30.TrackSpool.Depth.noBits
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Depth.tiles
+#print axioms Rule30.TrackSpool.Depth.projection
+#print axioms Rule30.TrackSpool.Depth.ordinary
+#print axioms Rule30.TrackSpool.Depth.tall
+#print axioms Rule30.TrackSpool.Depth.positive
+#print axioms Rule30.TrackSpool.Depth.step
+#print axioms Rule30.TrackSpool.Depth.lower
+#print axioms Rule30.TrackSpool.Depth.shift
+#print axioms Rule30.TrackSpool.Depth.atSlot
+#print axioms Rule30.TrackSpool.Depth.left
+#print axioms Rule30.TrackSpool.Depth.right
+#print axioms Rule30.TrackSpool.Depth.ready
+#print axioms Rule30.TrackSpool.Depth.first
+#print axioms Rule30.TrackSpool.Depth.rest
+#print axioms Rule30.TrackSpool.Depth.sizeBound
+#print axioms Rule30.TrackSpool.Depth.timeBound
+#print axioms Rule30.TrackSpool.Depth.inside
+#print axioms Rule30.TrackSpool.Depth.displayed
+#print axioms Rule30.TrackSpool.Depth.collect
+#print axioms Rule30.TrackSpool.Depth.showAll
+#print axioms Rule30.TrackSpool.Depth.turns
+#print axioms Rule30.TrackSpool.Depth.increasing
+#print axioms Rule30.TrackSpool.Depth.through
+#print axioms Rule30.TrackSpool.Depth.oneLive
+#print axioms Rule30.TrackSpool.Depth.forever
+}
