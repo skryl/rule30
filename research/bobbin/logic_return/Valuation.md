@@ -108,6 +108,12 @@ python3 -m research.bobbin.logic_return.bobbin_logic_return_valuation --exponent
 ```
 
 The Python trace evaluates the two-mode program. The optional
-binary checks replay each call separately with a short fallback
+`--check-calls` replays each call separately with a short fallback
 continuation. Lean verifies the entire compiled binary-source
 execution on one run for every promised input within budget.
+
+For a complete single-run binary replay, use `--exponent 1 --binary-depth 3`.
+The shared representation used about 450 MB here. It processed
+92,922,324,150,133,527,230 commands from 32,058,160,563,279,010,105
+initial bits in 330 full sweeps and checked that a final sweep
+exhausts the source. Memory use grows rapidly for larger depths.

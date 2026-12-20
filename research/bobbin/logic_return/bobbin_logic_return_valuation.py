@@ -6,7 +6,7 @@ from research.bobbin.logic_return.bobbin_logic_return_calls import execute
 from research.bobbin.logic_return.bobbin_logic_return_tail import matches
 from research.bobbin.logic_return.bobbin_logic_return_tail_factor import Op
 from research.bobbin.logic_return.bobbin_logic_return_tail_trio import DIGITS, ENTER, UNIT
-from research.bobbin.logic_return.bobbin_logic_return_tail_trio_end import Machine, suffixes
+from research.bobbin.logic_return.bobbin_logic_return_tail_trio_end import Machine, replay, suffixes
 
 SCALE, STRIP = 0, 1
 SIX, DROP, STALL = Op(1, 1, 0, 3), Op(0, 0, 0, 3), Op(0, 0, 1, 1)
@@ -81,6 +81,13 @@ def check_step(step):
     return sweeps
 
 
+def binary(k, depth):
+    """Replay the full unrolled source. Its memory cost grows rapidly with depth."""
+    if k < 1 or depth < k+2:
+        raise ValueError('positive exponent and enough calls required')
+    return replay(5**k+3, depth, PROGRAM, SCALE)
+
+
 def collision(m, p):
     """Opposite promised answers after m at distances divisible by p."""
     if m < 0 or p <= 0:
@@ -97,6 +104,8 @@ def main():
     parser.add_argument('--exponent', type=int, default=5)
     parser.add_argument('--check-calls', action='store_true',
                         help='also check each call independently on the binary source')
+    parser.add_argument('--binary-depth', type=int,
+                        help='replay the complete binary tape (depth 3 uses about 450 MB)')
     args = parser.parse_args()
     run = simulate(args.exponent)
     for i, step in enumerate(run.steps):
@@ -105,6 +114,8 @@ def main():
     if args.check_calls:
         total = sum(map(check_step, run.steps))
         print(f'Checked {len(run.steps)} separate binary calls over {total} total sweeps')
+    if args.binary_depth is not None:
+        print(binary(args.exponent, args.binary_depth))
 
 
 if __name__ == '__main__':

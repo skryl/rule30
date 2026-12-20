@@ -79,6 +79,9 @@ class Binary:
 
         result = emit(root, phase)
         emit.cache_clear()
+        # The recursive closure otherwise retains both generations
+        # through its own cell until a cyclic garbage collection.
+        del emit
         return out, result
 
 
