@@ -140,3 +140,10 @@ The files under `Rule30/` share the prefix `TrackSpoolSpindleWatchFour`.
 | [Stock](../../../Rule30/TrackSpoolSpindleWatchFourRailStock.lean), [Program](../../../Rule30/TrackSpoolSpindleWatchFourRailProgram.lean), [Start](../../../Rule30/TrackSpoolSpindleWatchFourRailStart.lean) | Loaded finite instructions, fixed backgrounds and retention |
 | [Cause](../../../Rule30/TrackSpoolSpindleWatchFourRailCause.lean), [Input](../../../Rule30/TrackSpoolSpindleWatchFourRailInput.lean) | Generated extra-site and control interventions after arbitrary program prefixes, including all following instructions and infinite transport |
 | [Delay](../../../Rule30/TrackSpoolSpindleWatchFourRailDelay.lean), [DelayCause](../../../Rule30/TrackSpoolSpindleWatchFourRailDelayCause.lean) | Arbitrary storage duration, the full restored count record and an intervention at any relay boundary |
+
+## From transport to a queue
+
+The [two-slot cyclic tag queue](spindle_watch_fifo.md) uses a wider
+packet to implement every transformation of the seven tapes up to two
+bits. Its compact live loop carries a generated second bit through any
+chosen number of transports and then consumes it as the next head.

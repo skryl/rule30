@@ -142400,3 +142400,27 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.third
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.bit
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.fit
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.deliver
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.ready
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.timing
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.first
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.heartbeat
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.port
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.pin
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.same
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.east
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.idle
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.length
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.safety
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.unchanged
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.suffix
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.common
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.repeats
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.rhythm
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.exactDate
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.dataPort
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.second
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Meter.readout
+}
