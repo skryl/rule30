@@ -1,5 +1,8 @@
 # A new write on every pass controls the eventual return
 
+[A persistent moving output](DRUM.md) rewrites the last control bit forever
+and excludes premature or false matches on its moving ray.
+
 [Serial subtraction](BORROW.md) propagates a one-cell borrow across
 an arbitrary operand and restarts on the exact suffix after every slot.
 

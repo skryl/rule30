@@ -5343,3 +5343,9 @@ import Rule30.LampStopBorrowDrumTripleBlock
 import Rule30.LampStopBorrowDrumThird
 import Rule30.BobbinLogicReturnCallsBase25Law
 import Rule30.BobbinLogicReturnCallsBase25Local
+
+import Rule30.BobbinLogicTailSwitchNest
+import Rule30.BobbinLogicTailSwitchMachine
+import Rule30.BobbinLogicTailSwitchHalt
+import Rule30.LampStopBorrowTripleWeave
+import Rule30.LampStopBorrowTripleOutlet

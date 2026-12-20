@@ -7,6 +7,8 @@ choice between subtracting and holding travels from a separate record.
 
 Ray `r` is physical site `r+t` at tick `t`. These storage rays move right
 one site per tick. No external controller writes to the running machine.
+A [serial attachment](SERIAL.md) uses the same incoming command to
+operate on an arbitrary-width operand and test for zero and one.
 
 ## The six cells
 

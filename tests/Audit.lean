@@ -138279,3 +138279,43 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.Valid.flip
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.Valid.stop
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.last
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.outside
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.inside
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.period
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.middle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.both
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.layout
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.stage
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.after
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.report
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.rewritten
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.result
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.more
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.computed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.decision
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.halts
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.continues
+#print axioms Rule30.LampStop.Borrow.Triple.inward_at
+#print axioms Rule30.LampStop.Borrow.Triple.weave_zero
+#print axioms Rule30.LampStop.Borrow.Triple.weave_rest
+#print axioms Rule30.LampStop.Borrow.Triple.weave_prefix
+#print axioms Rule30.LampStop.Borrow.Triple.pack_length
+#print axioms Rule30.LampStop.Borrow.Triple.pack_get
+#print axioms Rule30.LampStop.Borrow.Triple.Follows.cons
+#print axioms Rule30.LampStop.Borrow.Triple.Follows.inward
+#print axioms Rule30.LampStop.Borrow.Triple.Follows.weave
+#print axioms Rule30.LampStop.Borrow.Triple.lead_length
+#print axioms Rule30.LampStop.Borrow.Triple.follows_join
+#print axioms Rule30.LampStop.Borrow.Triple.lead_code
+#print axioms Rule30.LampStop.Borrow.Triple.supply
+#print axioms Rule30.LampStop.Borrow.Triple.entry
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Triple.ready_prefix
+#print axioms Rule30.LampStop.Borrow.Triple.outlet
+#print axioms Rule30.LampStop.Borrow.Triple.east
+#print axioms Rule30.LampStop.Borrow.Triple.signal
+}
