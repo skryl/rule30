@@ -77,3 +77,39 @@ The observation concerns **whole rows** with an actual westernmost
 high. It does not exclude a limited observation window, periodic
 material extending infinitely far west, additional symbols or sparse
 readings. A proof of Turing universality can use other encodings.
+
+## A common phase for each power of two
+
+There is a stronger restriction than increasing gaps. For each power of
+two h, set
+
+    T(h) = h (4^h + 2h) + 1.
+
+Two legal marks at or after T(h) have the same residue modulo 2h.
+This cutoff works for every starting row with a leftmost high and
+every choice of width and nonblank word. The code must be the same
+at the two marks. Its alignment need not be.
+
+| h | From tick | The difference must be divisible by |
+|---:|---:|---:|
+| 1 | 7 | 2 |
+| 2 | 41 | 4 |
+| 4 | 1,057 | 8 |
+| 8 | 524,417 | 16 |
+
+For a lag h, take the column j where the first disagreement settles.
+Each earlier column takes at most h ticks to settle once the columns
+before it have settled. Either its western neighbor is high during
+the next h ticks and hence resets this column, or that neighbor stays
+low forever and any disagreement is permanent. After reaching j we
+need at most h+1 more ticks to latch its eastern neighbor high.
+[Settling bound](../../../Rule30/BlankCodeDeadline.lean)
+
+At this point the first disagreement is also the same column j for
+**every odd multiple** of h. The preceding columns repeat every h
+ticks and the bit at j complements every h ticks. Two marks cannot
+be an odd multiple of h apart. Apply this for 1, 2, 4, …, h to obtain
+the stated divisibility. [Odd multiples](../../../Rule30/BlankCodePhase.lean)
+and [uniform congruence](../../../Rule30/BlankCodeUniform.lean) are
+checked in Lean. The numerical bounds are sufficient, with no claim
+of optimality.

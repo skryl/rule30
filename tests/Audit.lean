@@ -148849,3 +148849,22 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Tempo.Running.step
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Tempo.Running.branch
 }
+audit_batch {
+#print axioms Rule30.BlankCode.Switch.earlier
+#print axioms Rule30.BlankCode.Switch.flip
+#print axioms Rule30.BlankCode.Switch.double
+#print axioms Rule30.BlankCode.Switch.even
+#print axioms Rule30.BlankCode.Switch.odd
+#print axioms Rule30.BlankCode.Matches.extend
+#print axioms Rule30.BlankCode.Matches.hit
+#print axioms Rule30.BlankCode.Matches.keep
+#print axioms Rule30.BlankCode.Matches.settle
+#print axioms Rule30.BlankCode.ready
+#print axioms Rule30.BlankCode.Switch.latched
+#print axioms Rule30.BlankCode.cutoff.mono
+#print axioms Rule30.BlankCode.settled
+#print axioms Rule30.BlankCode.exclude_at
+#print axioms Rule30.BlankCode.even_step
+#print axioms Rule30.BlankCode.uniform
+#print axioms Rule30.BlankCode.congruent
+}
