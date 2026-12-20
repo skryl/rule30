@@ -101,3 +101,38 @@ lake build Rule30.BobbinLogicTailRenewState Rule30.BobbinLogicTailRenewGuard
 For smaller runs, append `--list` to print every surviving word.
 The unit tests compare the full sets through mass six with a separate
 Python replay of the five-rule sweeps.
+
+## Keeping a second population unchanged
+
+A separate [prefix search](tail_neutral.cpp) retains the pending
+unit condition from `Graph.passiveGuard`. It drops all conditions on
+controller renewal and on the data produced. Let M be the middle
+word. Its phase shift r at zero fixes the first input to the pending
+unit. Its normalized high word W fixes all the later inputs. The
+first nine positions of each pending history can be tested by a
+finite table with 5⁸ entries. At each W the program intersects the
+sets of valid r for the two arms and follows the full pre-wait
+histories only for surviving choices.
+
+Each run visits the empty word and every W through mass 14. Testing
+the unmodified `[2]` on both arms gave the following native counts.
+
+| Family | Words | Survive nine sweeps | Reach first wait on both arms |
+| --- | ---: | ---: | ---: |
+| Base 25 | 7,629,394,531 | 34,395,371 | 0 |
+| Unit 230022 | 7,629,394,531 | 74,302,903 | 0 |
+
+This failure occurs before any choice of wait duration. It applies
+to a single common middle word preparing both histories with
+phase-preserving `[2]` storage. Changing the pending representation
+or coupling the two populations could bypass the condition. The
+search accepts a different trial word as its third argument and a
+shorter test depth as its fourth. Passing only checks phase neutrality,
+so a candidate might still erase all data.
+
+```sh
+g++ -std=c++17 -O3 -march=native research/bobbin/logic_return/tail_neutral.cpp -o /tmp/tail-neutral
+/tmp/tail-neutral base25 14
+/tmp/tail-neutral 230022 14
+/tmp/tail-neutral 230022 4 14 4 --list
+```

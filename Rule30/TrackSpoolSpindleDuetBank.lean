@@ -30,7 +30,10 @@ def commands (P : Word) (n k : Nat) (D : Plan) (i : Nat) :=
 
 def cells (P : Word) (n k : Nat) (D : Plan) (i : Nat) (s : Operands) (r : Nat) :=
   let b := side P n k D
-  if r<b then StripPlan.bits (commands P n k D i) (b-1-r)
+  if r<b then
+    if b-1-r<StripPlan.width (commands P n k D i) then
+      StripPlan.bits (commands P n k D i) (b-1-r)
+    else false
   else (pair s.1 s.2).testBit (r-b)
 
 def bank (P : Word) (n k : Nat) (D : Plan) (u : List Operands) : Row := fun j =>
@@ -100,7 +103,7 @@ theorem ready (P : Word) (D : Plan) (h : (padded n k u)[i]?=some s) :
     omega
   intro r a
   have q := cell P D h (r:=side P n k D-1-r) (by omega)
-  rw [cells,if_pos (by omega),show side P n k D-1-(side P n k D-1-r)=r by omega] at q
+  rw [cells,if_pos (by omega),show side P n k D-1-(side P n k D-1-r)=r by omega,if_pos a] at q
   simp only [Int.natCast_add,Int.natCast_mul] at q
   rw [initial,atLane]
   rw [←q];congr 1

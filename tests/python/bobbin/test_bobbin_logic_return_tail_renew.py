@@ -9,13 +9,13 @@ import unittest
 
 from research import REPO_ROOT
 from research.bobbin.logic_return.bobbin_logic_return_base25_switch import X
+from research.bobbin.logic_return.bobbin_logic_return_pressure_short import ACTIVE, FINISH
 from research.forward_loom_bobbin.neutral.forward_loom_bobbin_neutral import drive
 
 
 PATHS = {
     'base25': [s[:-1]+'_'+s[-1] for s in X[:2]],
-    '230022': ['42430241121144444444444441134441044411_040',
-               '034110300414143144444104444411_1444100'],
+    '230022': [ACTIVE[0]+'_'+FINISH[0], ACTIVE[1][:-4]+'_'+FINISH[1]],
 }
 
 
@@ -82,6 +82,10 @@ class Renew(unittest.TestCase):
         src = REPO_ROOT / 'research' / 'bobbin' / 'logic_return' / 'tail_renew.cpp'
         subprocess.run(['g++', '-O3', '-std=c++17', str(src), '-o', cls.binary], check=True)
 
+        cls.neutral = str(Path(temp.name) / 'neutral')
+        src = src.with_name('tail_neutral.cpp')
+        subprocess.run(['g++', '-O3', '-std=c++17', str(src), '-o', cls.neutral], check=True)
+
     def test_profiles(self):
         for name in PATHS:
             for mode, words in direct(name, 6, 2).items():
@@ -98,6 +102,35 @@ class Renew(unittest.TestCase):
             lines = subprocess.check_output([self.binary, name, '9', '64', 'closed'],
                                             text=True).splitlines()
             self.assertEqual(lines, ['visited 2441405', 'remaining '+trace])
+
+
+    def test_neutral(self):
+        for name, unit, depth in [('base25', '2', 5), ('230022', '2', 7), ('230022', '14', 4)]:
+            paths = [tuple(map(int, p[:depth])) for p in PATHS[name]]
+            expected = {}
+            for n in range(5):
+                for w in product(range(5), repeat=n):
+                    mask = 0
+                    for r in range(5):
+                        for x in paths:
+                            high = tuple((d+x[0]) % 5 for d in w)
+                            history = ((x[0]+r) % 5,) + drive(x[1:], high)[0]
+                            if drive(history, tuple(map(int, unit)))[0] != history:
+                                break
+                        else:
+                            mask |= 1 << r
+                    if mask:
+                        expected[''.join(map(str, w)) or '-'] = mask
+            out = subprocess.check_output([self.neutral, name, '4', unit, str(depth), '--list'],
+                                          text=True).splitlines()
+            self.assertEqual(out[-3], 'visited 781')
+            self.assertEqual(out[-1], f'passed {len(expected)}')
+            self.assertEqual({w: int(r) for w, r in (line.split() for line in out[:-3])}, expected)
+
+    def test_full_guard(self):
+        for name, count in [('base25', 213555), ('230022', 782656)]:
+            out = subprocess.check_output([self.neutral, name, '11'], text=True).splitlines()
+            self.assertEqual(out, ['visited 61035156', f'early {count}', 'passed 0'])
 
     def test_bounds(self):
         for args in ['unknown 7 2 copy', '230022 0 1 copy', '230022 13 1 copy',
