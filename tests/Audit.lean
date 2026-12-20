@@ -139175,3 +139175,37 @@ audit_batch {
 #print axioms Rule30.LampStop.Borrow.Toggle.sameStock
 #print axioms Rule30.LampStop.Borrow.Toggle.Aligned.fixed
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.west
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.east
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.slot
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.pins
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.active
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Hold.Distance.raw
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.Pair.matchesRaw
+#print axioms Rule30.LampStop.Borrow.Toggle.Pair.extend
+#print axioms Rule30.LampStop.Borrow.Toggle.Pair.boundary
+#print axioms Rule30.LampStop.Borrow.Toggle.Pair.synchronized
+#print axioms Rule30.LampStop.Borrow.Toggle.Pair.link
+#print axioms Rule30.LampStop.Borrow.Toggle.Link.symm
+#print axioms Rule30.LampStop.Borrow.Toggle.Link.change
+#print axioms Rule30.LampStop.Borrow.Toggle.start_link
+#print axioms Rule30.LampStop.Borrow.Toggle.within
+#print axioms Rule30.LampStop.Borrow.Toggle.between
+#print axioms Rule30.LampStop.Borrow.Toggle.legal
+#print axioms Rule30.LampStop.Borrow.Toggle.code
+#print axioms Rule30.LampStop.Borrow.Toggle.raw
+#print axioms Rule30.LampStop.Borrow.Toggle.common
+#print axioms Rule30.LampStop.Borrow.Toggle.blank
+#print axioms Rule30.LampStop.Borrow.Toggle.cycle
+#print axioms Rule30.LampStop.Borrow.Toggle.independent
+#print axioms Rule30.LampStop.Borrow.Toggle.first
+#print axioms Rule30.LampStop.Borrow.Toggle.inner
+#print axioms Rule30.LampStop.Borrow.Toggle.aligned
+#print axioms Rule30.LampStop.Borrow.Toggle.execute
+#print axioms Rule30.LampStop.Borrow.Toggle.read
+#print axioms Rule30.LampStop.Borrow.Toggle.register
+#print axioms Rule30.LampStop.Borrow.Toggle.periodic
+}

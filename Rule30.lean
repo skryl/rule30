@@ -5503,3 +5503,10 @@ import Rule30.BobbinRelayRailTwinStageRaceOpposedBranch
 import Rule30.BobbinRelayRailTwinStageRaceOpposedSound
 
 import Rule30.LampStopBorrowToggleDeck
+
+import Rule30.GridRevisitPhaseForkWakeSubtractHoldDistanceInput
+
+import Rule30.LampStopBorrowTogglePair
+import Rule30.LampStopBorrowToggleCompatible
+import Rule30.LampStopBorrowToggleProgram
+import Rule30.LampStopBorrowToggleRun

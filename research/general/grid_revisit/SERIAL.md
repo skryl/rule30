@@ -134,3 +134,6 @@ python -m research.general.grid_revisit.grid_revisit_phase_fork_wake_subtract_se
   passes a selected operation result to the next command. Each such
   chain here still has a finite operand and program. This does not
   establish Turing universality.
+
+The [moving zero test](HOLD.md) uses the serial launch to detect a
+computed Hamming count while retaining its value in the same trace.
