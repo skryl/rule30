@@ -19,13 +19,13 @@ theorem fires (x : Row) : detector.fires x ↔
       detector.pattern.get i=marker.testBit i.val := by decide +kernel
   exact ⟨fun h i => (h i).trans (z i),fun h i => (h i).trans (z i).symm⟩
 
-private def core (a b : Word) (t : Nat) :=
+def core (a b : Word) (t : Nat) :=
   (List.range 7).all fun j => Watch.sensor a b t j == (12:Nat).testBit j
 
-private theorem inside : ∀op s, ∀i : Fin 3, ∀t : Fin 24,
+theorem inside : ∀op s, ∀i : Fin 3, ∀t : Fin 24,
     core (pulse op s i.castSucc) (pulse op s i.succ) t.val=false := by decide +kernel
 
-private theorem seam : ∀u s op, ∀t : Fin 24,
+theorem seam : ∀u s op, ∀t : Fin 24,
     core (pulse u s 3) (pulse op (s ^^ u) 0) t.val=
       (decide (t.val=0) && !(s ^^ u)) := by decide +kernel
 
@@ -39,7 +39,7 @@ theorem center {y : Row} (e : detector.fires y) : Center y := by
   have k : ∀i : Fin 7,marker.testBit (i.val+17)=(12:Nat).testBit i.val := by decide +kernel
   simpa only [show -36+↑(i.val+17:Nat)= -19+↑i.val by omega,k i] using q
 
-private theorem locate (h : Fits x (board f s)) (n t : Nat) (l : t<24)
+theorem locate (h : Fits x (board f s)) (n t : Nat) (l : t<24)
     (e : Center (run x (24*n+t))) :
     core (record f s n) (record f s (n+1)) t=true := by
   rw [run_add] at e
