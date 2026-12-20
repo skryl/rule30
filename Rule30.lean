@@ -3565,3 +3565,11 @@ import Rule30.GridRevisitQuartPeriod
 import Rule30.GridRevisitQuartAlarm
 
 import Rule30.BobbinLogicReturnCost
+
+import Rule30.TrackSpoolSingle
+import Rule30.TrackSpoolCode
+import Rule30.TrackSpoolAlarm
+import Rule30.BobbinRelayCounter
+import Rule30.BobbinRelayCounterScan
+import Rule30.BobbinRelayCounterStage
+import Rule30.BobbinRelayCounterAlarm

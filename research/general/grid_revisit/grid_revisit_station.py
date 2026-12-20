@@ -73,6 +73,10 @@ def equality(bits, expected, passed="I", failed=0):
 def _east(n, invert, future, backend):
     """Holly flight with the displacement chosen for this instruction."""
     table = tuple(0 if (i == 5) ^ invert else 2 for i in range(8))
+    return _flight(n, table, future, backend)
+
+
+def _flight(n, table, future, backend):
     f = tuple(table[home.ARRIVE.index(i)] for i in range(8))
     commands = home.LAND + tuple(q for qs, _ in home.compile_table(f) for q in qs)
     target = home.load(commands, future, backend)

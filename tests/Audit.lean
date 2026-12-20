@@ -127025,3 +127025,84 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.noInlineCycle
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.budgetCost
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Lanes.extended
+#print axioms Rule30.TrackSpool.Lanes.pure
+#print axioms Rule30.TrackSpool.Lanes.extend
+#print axioms Rule30.TrackSpool.Lanes.whole
+#print axioms Rule30.TrackSpool.Lanes.growing
+#print axioms Rule30.TrackSpool.Lanes.plain
+#print axioms Rule30.TrackSpool.Lanes.flatten
+#print axioms Rule30.TrackSpool.Lanes.loss
+#print axioms Rule30.TrackSpool.Lanes.oneDrop
+#print axioms Rule30.TrackSpool.Lanes.single
+#print axioms Rule30.TrackSpool.Lanes.double
+#print axioms Rule30.TrackSpool.Lanes.twinsDrop
+#print axioms Rule30.TrackSpool.Lanes.pairedHalt
+#print axioms Rule30.TrackSpool.Lanes.cycle
+#print axioms Rule30.TrackSpool.Lanes.exterior
+#print axioms Rule30.TrackSpool.Lanes.west
+#print axioms Rule30.TrackSpool.Lanes.east
+#print axioms Rule30.TrackSpool.Lanes.leftBit
+#print axioms Rule30.TrackSpool.Lanes.rightBit
+#print axioms Rule30.TrackSpool.Lanes.install
+#print axioms Rule30.TrackSpool.Lanes.detects
+#print axioms Rule30.TrackSpool.Lanes.push
+#print axioms Rule30.TrackSpool.Lanes.advance
+#print axioms Rule30.TrackSpool.Lanes.liveRow
+#print axioms Rule30.TrackSpool.Lanes.noAlarm
+#print axioms Rule30.TrackSpool.Lanes.released
+#print axioms Rule30.TrackSpool.Lanes.whenFirst
+#print axioms Rule30.TrackSpool.Lanes.firstAlarm
+#print axioms Rule30.TrackSpool.Lanes.one
+#print axioms Rule30.TrackSpool.Lanes.twinsSignal
+#print axioms Rule30.TrackSpool.Lanes.togetherOnRow
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.actual_bell
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.borrowed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.entry
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.valid
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.position
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.join
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.checks_fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.checks_result
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.attempted
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.result
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.preserved
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.stable
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.rejected
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.unique
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.match_iff
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.verified
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.prime
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.enter
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.answer
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.marked
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.step
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.done
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.scan_length
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.timing
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.elapsed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.growing
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.ordered
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.atLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.atRight
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.complete
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.safe
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.silent
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.working
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.spare
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.snapshot
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.only
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.criterion
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.loaded
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.finite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.spatial
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.vertical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.bounded
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Counter.beat
+}

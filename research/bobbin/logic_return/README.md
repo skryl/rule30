@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Two live counters and the finite regeneration test](CM2.md)
+
 Choose any two finite successor states X and Y of the original
 [five-rule FIFO](../../forward_loom_bobbin/fifo/README.md). Each
 specifies the entire ordered queue of high residues and its write
