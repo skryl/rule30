@@ -26,8 +26,21 @@ const ink=(file,name,line)=>[file,name,"7033931047a9d1775813a30d9ef9da9950e8002b
 
 const spindle=(file,name,line)=>[file,name,"f7704f8a8ee703a4151917cdb57fe316cb38aff9",line];
 
+const burst=(file,name,line)=>[file,name,"5047d1794c5baba89232b4f32eb998141eb5a520",line];
+
 export const currentProofs={
   tags:[
+    ["The first expansion and its read pass",[
+      ["The complete eight-rule tape through expansion","On one seed, each scheduled observation agrees with the full tape and phase of the fixed source. For a nonempty word, divide its length by two until odd. The result covers four sweeps plus two more for each division.",burst("TrackSpoolSpindleBurstFixed","Burst.fixed",117)],
+      ["Seeing the source at its actual step counts","The statement applies to any finite expansion word. Each sweep corresponds to the number of tag steps needed to consume the old tape. These counts differ from Rule 30 tick counts.",burst("TrackSpoolSpindleBurstFixed","Burst.through",92)],
+      ["The two possible outputs of one lane","A live bit selects either the short record or a series of letters from the expansion word. Each payload position takes 24 Rule 30 ticks. The following operation retains the selected outputs.",burst("TrackSpoolSpindleBurstRun","Burst.high",75)],
+      ["Changing the live choice","Replace a single cell one tick after the input arrives. The new value controls all the later chunks of this lane and the read pass.",burst("TrackSpoolSpindleBurstCause","Burst.feedback",53)],
+      ["What the reader still does","The reader samples tagged windows at predetermined ticks, rejects vacant slots and joins the remaining chunks in lane order. Routing those chunks into a new working tape remains open.",burst("TrackSpoolSpindleBurstRead","Bank.read",69)],
+      ["Where the phase comes from","Additional lanes initialized from the length provide phase readings before and after expansion. The phase sites are part of the same board.",burst("TrackSpoolSpindleBurstPhase","Burst.highPhases",81)],
+    ]],
+    ["A shorter five-rule transfer",[
+      ["Two cases merge after 24 sweeps","A stack uses powers of 25 in a unary representation. The two data paths merge after 24 sweeps. A selected continuation completes the transfer at sweep 45. Regenerating the control words is still open.",burst("BobbinLogicReturnCallsBase25Queue","Base25.binary",71)],
+    ]],
     ["The opening sweeps of the universal eight-rule program",[
       ["The actual source program","The initial word comes from the established eight-rule encoding of two-counter programs. One fixed Rule 30 row agrees with its opening sequence of complete tapes and phases. The agreement ends at the first phase-4 tape.",spindle("TrackSpoolSpindlePassFixed","Pass.fixedInput",87)],
       ["How many sweeps this covers","Take the length of the underlying bit string. Repeatedly halve while even, then include the first odd-length round. Each round contains two sweeps, each lasting seven Rule 30 ticks. The proof is for every nonempty word.",spindle("TrackSpoolSpindlePassFixed","Pass.all",68)],
@@ -171,6 +184,19 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Three subtractions and a live branch",[
+      ["Three results from one input","Ten incoming pairs encode each digit. Individual cells show the first two differences and the complement of the third. Six possible combinations of incoming borrows suffice for the all-enabled computation.",burst("LampStopBorrowTripleRead","Ready.read",54)],
+      ["A common trailer displays the borrows","The same five pairs end every input. The second and third flags pass one physical site two ticks apart. The site and time still depend on the word length.",burst("LampStopBorrowTripleRead","Ready.flags",91)],
+      ["Choosing the tests on the running board","A single arriving signal can enable a zero test and a one test on the same positive-width input. Two separate raw sites give the results.",burst("GridRevisitPhaseForkWakeSubtractTests","Three.live",48)],
+      ["Checking the cause","Change the control cell as it arrives. The three operations and both tests then follow the replacement bit on the untouched operand.",burst("GridRevisitPhaseForkWakeSubtractTests","Three.diagnostic",102)],
+      ["A script with a control bit","A serial register performs any finite sequence of conditional decrements on fresh operands and Boolean instructions on the live bit and an installed literal.",burst("LampStopBorrowScript","Script.reach",87)],
+      ["A branch between two operands","The first underflow feeds NAND. The result controls whether the second operand is decremented. This is a finite installed sequence.",burst("LampStopBorrowScriptLive","Script.branch_live",53)],
+    ]],
+    ["A moving probe with a first low",[
+      ["An input-dependent clock break","Two sites generate an AND. At tick 5 + 1995j, site −16 − 857j stays high for all positive j if the AND is false. Otherwise a positive unary count k sets the first low at j = 2k.",burst("BobbinRelayRailTwinStageRacePhysical","Race.firstLow",87)],
+      ["A check on the controlling bit","Replacing the AND result at tick one changes what the moving probe sees. The observer still follows a moving schedule.",burst("BobbinRelayRailTwinStageRacePhysical","Race.diagnostic",69)],
+      ["Fixed repeating stock","Beyond the finite unary input the same 713-site pattern repeats for every value of k and both input bits.",burst("BobbinRelayRailTwinStageRacePeriod","Race.literal",68)],
+    ]],
     ["Passing one decrement directly into another",[
       ["An arbitrary number of bits","The incoming command chooses between passing a number through and subtracting one modulo its word size. One bit appears every two ticks. The final borrow reveals underflow.",spindle("LampStopBorrowArithmetic","Borrow.written",68)],
       ["Changing the borrow midword","At any digit a single cell holds the borrow. Changing it controls how the entire unspent suffix is processed.",spindle("LampStopBorrowLive","Single.override",41)],

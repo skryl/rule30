@@ -32,11 +32,13 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
 
 * The [opening sweeps](Rule30/TrackSpoolSpindlePassFixed.lean) of
   the **fixed eight-rule program** now run on a single finite seed.
-  Each sweep takes seven ticks. For a nonempty underlying word of
-  length N, divide N by two until it is odd. The board performs two
-  sweeps for each division and two more to reach phase 4. The
-  [reader](research/track/spool/spindle.py) joins the occupied
-  records on a known schedule. The expanding phase comes next.
+  For a nonempty underlying word of length N, divide N by two until
+  it is odd. The board performs two seven-tick sweeps per division
+  and two more to reach phase 4. It then runs the
+  [first expansion and the sweep that reads it](Rule30/TrackSpoolSpindleBurstFixed.lean).
+  The external reader still joins occupied records in lane order
+  across multiple ticks. Feeding these records into the following
+  sweep is open.
 * For **any cyclic tag program and finite input**, a
   [single row](Rule30/TrackSpoolQuotientDelaySpreadQueue.lean) shows
   every enable bit and payload after one full sweep. A moving eight-cell
@@ -54,8 +56,9 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
 * A [different timing circuit](research/track/spool/quotient_charge.md)
   stores a conditional 1 and then a conditional 0 in a traveling delay.
   A [local pattern](Rule30/TrackSpoolQuotientDelayPaceChargeSignSource.lean)
-  locates both writes. A third head appears in an ordinary cell,
-  while recovering the whole queue still takes timing arithmetic.
+  locates both writes. A [longer run](research/track/spool/quotient_triple.md)
+  reaches three write events and the fourth head when present.
+  Recovering the whole queue still takes timing arithmetic.
 * The [conditional counter](Rule30/GridRevisitPhaseForkCounterOrbit.lean)
   carries an arbitrary natural number and its zero flag through any
   number of installed instructions. The flag selects an operand and
@@ -64,7 +67,9 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
   restores the zero flag when the value falls from one to zero.
 * A separate [serial circuit](research/general/lamp_stop/DOUBLE_BORROW.md)
   performs **two conditional decrements** at any finite bit width.
-  With both enabled, the final borrows detect inputs zero and one.
+  A [nine-pair version](Rule30/LampStopBorrowTripleRead.lean) does
+  three. An [arriving command](Rule30/GridRevisitPhaseForkWakeSubtractTests.lean)
+  controls tests for zero and one on any positive-width input.
   A [two-bit register](research/general/grid_revisit/SUBTRACT.md)
   decrements every 272 ticks forever or accepts a delayed conditional
   command. Combining arbitrary width with indefinite reuse is open.
@@ -75,6 +80,10 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
 
 ### Other routes to universality
 
+* A [five-rule stack operation](research/bobbin/logic_return/Base25.md)
+  consumes a bit and selects the next program in 45 sweeps. Its
+  unary encoding uses powers of 25. The controller still needs
+  a way to regenerate its own instructions indefinitely.
 * The [five-rule Bobbin compiler](Rule30/BobbinLogicReturnCallsTag.lean#L78)
   handles **any cyclic-tag program up to a chosen step limit**.
   Each instruction takes twelve source sweeps. The compiler uses the

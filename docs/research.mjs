@@ -110,9 +110,9 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"One Rule 30 run now matches the opening sweeps of the universal eight-rule program, including the first change to phase 4. The reader still joins occupied lanes. Executing the expansion that follows and repeating the cycle without a preset stopping point remain open.",
+    summary:"One Rule 30 run matches the fixed eight-rule program through its first expansion and the sweep that reads it. A reader still skips vacant slots and joins chunks from different ticks. The next goal is to route those letters into a new working tape on the same board.",
     needs:[
-      ["Feed the output back", "Execute the phase-4 expansion, route its new letters and restore a usable input for the next sweep on the same orbit."],
+      ["Feed the output back", "Route the expanded letters in order and repeat the cycle without an external reader or a preset stopping point."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
       ["Keep the receiver quiet between commands", "Extend the proof of silence on one board to startup, every transfer and all nonhalting runs."],
       ["Deliver a halt after any number of steps", "Show that the decisive letter reaches one fixed detector, even when the queue has grown without bound."],
@@ -200,7 +200,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"One board now subtracts twice on any finite word. Another repeats a two-bit decrement indefinitely. A universal controller would have to reuse two growing numbers and act on their zero tests for arbitrarily many instructions.",
+    summary:"One board now performs three successive decrements on any finite word. Another repeats a two-bit decrement indefinitely. A universal controller would have to reuse two growing numbers and act on their zero tests for arbitrarily many instructions.",
     needs:[
       ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
