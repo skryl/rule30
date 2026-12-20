@@ -4018,3 +4018,14 @@ import Rule30.TrackSpoolQuadOrbit
 import Rule30.TrackSpoolQuadPins
 import Rule30.TrackSpoolQuadBoard
 import Rule30.LampStopPlateBoard
+
+import Rule30.TrackSpoolQuadEarly
+import Rule30.TrackSpoolQuadFixed
+import Rule30.TrackSpoolQuadLate
+import Rule30.TrackSpoolQuadRun
+import Rule30.TrackSpoolQuadWindow
+import Rule30.BobbinLogicReturnReusable
+import Rule30.BobbinLogicReturnReusableBanks
+import Rule30.BobbinLogicReturnReusableFrame
+import Rule30.TrackSpoolHeraldFront
+import Rule30.TrackSpoolHeraldAlarm

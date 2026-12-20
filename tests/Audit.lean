@@ -130064,3 +130064,61 @@ audit_batch {
 #print axioms Rule30.LampStop.Plate.detects
 #print axioms Rule30.LampStop.Plate.common
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Quad.stable
+#print axioms Rule30.TrackSpool.Quad.recorded
+#print axioms Rule30.TrackSpool.Quad.seen
+#print axioms Rule30.TrackSpool.Quad.plain
+#print axioms Rule30.TrackSpool.Quad.substitution
+#print axioms Rule30.TrackSpool.Quad.Universal.literal
+#print axioms Rule30.TrackSpool.Quad.Universal.shown
+#print axioms Rule30.TrackSpool.Quad.Universal.finite
+#print axioms Rule30.TrackSpool.Quad.chosenSlot
+#print axioms Rule30.TrackSpool.Quad.contents
+#print axioms Rule30.TrackSpool.Quad.complete
+#print axioms Rule30.TrackSpool.Quad.dependent
+#print axioms Rule30.TrackSpool.Quad.ordered
+#print axioms Rule30.TrackSpool.Quad.all
+#print axioms Rule30.TrackSpool.Quad.actual
+#print axioms Rule30.TrackSpool.Quad.sized
+#print axioms Rule30.TrackSpool.Quad.space
+#print axioms Rule30.TrackSpool.Quad.plenty
+#print axioms Rule30.TrackSpool.Quad.measured
+#print axioms Rule30.TrackSpool.Quad.within
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.length
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.write
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.bulk
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.release
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.recycle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.active
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.carry
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.stage
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.idle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.wake
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.quiet
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.deliver
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.parked
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.present
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.ordinary_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.left_read
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.right_read
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.close
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.left_positive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.right_positive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.left_idle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.right_idle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.left_present
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Reusable.right_present
+#print axioms Rule30.TrackSpool.Herald.lastFrame
+#print axioms Rule30.TrackSpool.Herald.padding
+#print axioms Rule30.TrackSpool.Herald.stopMark
+#print axioms Rule30.TrackSpool.Herald.wide
+#print axioms Rule30.TrackSpool.Herald.lastLow
+#print axioms Rule30.TrackSpool.Herald.count_eq
+#print axioms Rule30.TrackSpool.Herald.same
+#print axioms Rule30.TrackSpool.Herald.stops
+#print axioms Rule30.TrackSpool.Herald.ringsAt
+#print axioms Rule30.TrackSpool.Herald.oneShot
+}

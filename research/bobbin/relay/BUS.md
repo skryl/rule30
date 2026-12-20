@@ -105,3 +105,6 @@ replays. Each replay reconstructs the original operands. A computed
 request still needs a way to change which instruction runs next, retain
 a modified datum for subsequent execution and trigger a fixed local
 alarm. These results alone do not simulate the five-rule FIFO.
+
+The [constant-spacing relay](SHADOW.md) uses a live AND at site zero
+and independently writable records with periodic stock.
