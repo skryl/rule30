@@ -193,3 +193,64 @@ The first exhausts on sweep 75 with the empty continuation. The other
 two enter a permanently live alphabet. This calculation reuses the
 pending data through one instruction. The chosen continuation and the
 clock for k still come from the initial encoding.
+
+## A reusable register and a two-input branch
+
+[Latch](../../../Rule30/BobbinLogicTailMirrorLatch.lean) encodes false by
+`441` and true by `12124`. The sequence of three phases entering either
+marker is `103`, and the outgoing phases are `134`. The marker's own
+descendants supply the new bit.
+
+| At entry | After phase 1 | After phase 0 | After phase 3 |
+|---|---|---|---|
+| 441 | 34343 | 3440 | 12124 |
+| 12124 | 323234 | 2301 | 441 |
+
+[Array](../../../Rule30/BobbinLogicTailMirrorLatchArray.lean) joins any
+number of registers with programmed controllers in the gaps. Only those
+controllers know the number of returns. [Return](../../../Rule30/BobbinLogicTailMirrorLatchReturn.lean)
+identifies the marker and each gap's descendants at **every** intermediate
+return. The same remaining controls work if a register is replaced at that
+point. The actual computation runs without edits.
+
+After the last selected return, two complementary copies of a bit can
+drive the [five-sweep writer](../../../Rule30/BobbinLogicTailMirrorLatchWrite.lean).
+The first signal shifts the phase of a word from `00220` to `10220` when
+the stored bit is true. The other signal equalizes the phase afterward.
+For each letter, the writer emits one digit on its selected branch and
+nothing on the other. This lets the writer print a different tape on each
+branch, including multiple copies of the live value.
+
+The [two-input circuit](../../../Rule30/BobbinLogicTailMirrorLatchGate.lean)
+uses four registers in the order A, B, B, A. Each undergoes n toggles.
+The first pair is then read with direct polarity and the other two with
+inverse polarity. A true signal is one digit three and a false signal is
+empty. The four signals surround a fixed word of the chosen gate. Their
+total pressure is always two. The phase entering the middle word in the
+first sweep is the number of true inputs. This selects its translation,
+which the following phases turn into a single high for true or none for
+false. [Logic](../../../Rule30/BobbinLogicTailMirrorLatchLogic.lean) proves
+AND, NAND, XOR and NOR.
+
+| Sweep boundary | Source event |
+|---|---|
+| 3i for 0 ≤ i ≤ n | All markers have toggled i times |
+| 3n+11 | The four signals flank the gate word |
+| 3n+28 | A true result is a high at residue two |
+| 3n+44 | The selected arbitrary successor state is active |
+
+[Dispatch](../../../Rule30/BobbinLogicTailMirrorLatchDispatch.lean) reads
+the result and consumes its returned copy. [Source](../../../Rule30/BobbinLogicTailMirrorLatchSource.lean)
+checks the entire binary trajectory, including the terminal test that
+exhausts for true and runs forever for false.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_latch 2 nand 0 1
+```
+
+The example starts with 212,927,646 bits. The compressed binary run reads
+a stored true result and reaches the exhaustible state on sweep 50. The
+two input values appear in exactly four marker positions. The controls
+depend on the chosen instruction, return count and continuations.
+This demonstrates physical reuse of the marker words in the source.
+The controller still needs the return count in advance.

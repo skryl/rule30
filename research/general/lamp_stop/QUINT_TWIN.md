@@ -69,6 +69,22 @@ through tick 27916. Lean proves the exact event law for **all** ticks.
 For a hexadecimal job such as `0x6:1`, mask bits from least to most
 significant specify outputs for inputs 00, 01, 10 and 11 respectively.
 
+## A live stream
+
+An infinite instruction sequence has a single initial installation.
+Each individual site depends on finitely many instructions. For an
+XOR stream, each emitted command becomes the next live bit. Inverting
+an operand at entry flips the current command and every later one.
+Inverting a generated command changes every later command.
+
+Eventually periodic jobs admit an eventually periodic western
+exterior, common to both initial live bits, and a blank east. The
+spatial period can depend on the jobs and the existence bound is large.
+
+The [mixed counter program](QUINT_RAIL.md) also lets a computed bit
+start arithmetic, then feeds the physical zero test back into another
+Boolean instruction.
+
 ## Scope
 
 A new live bit physically drives each subsequent operation.
@@ -85,4 +101,5 @@ unknown stopping time remain open.
 - [Input sections](../../../Rule30/LampStopQuintTwinCards.lean), [two independent pins](../../../Rule30/LampStopQuintTwinPort.lean) and [use of the generated command](../../../Rule30/LampStopQuintTwinRun.lean)
 - [Sixteen certified tables](../../../Rule30/LampStopQuintTwinTables.lean) and [single operation](../../../Rule30/LampStopQuintTwinGate.lean)
 - [Programs and interventions](../../../Rule30/LampStopQuintTwinScript.lean) and [stationary detector](../../../Rule30/LampStopQuintTwinAlarm.lean)
+- [Infinite instructions](../../../Rule30/LampStopQuintTwinStream.lean), [periodic stock](../../../Rule30/LampStopQuintTwinPeriod.lean) and [permanent intervention effects](../../../Rule30/LampStopQuintTwinLoop.lean)
 - [Simulator](quint_twin.py) and [tests](../../../tests/python/general/test_lamp_stop_quint_twin.py)

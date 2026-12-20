@@ -141882,3 +141882,71 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.sum_witness
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.carry_witness
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.guardLocal
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.chargeLocal
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.localSlot
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.wide
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.stable
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.expose
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.equal
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.loop
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.advances
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.common
+#print axioms Rule30.Grid.Revisit.ClockRail.Machine.Restart.Stream.cells
+#print axioms Rule30.LampStop.Quint.Mixed.Balance.basic
+#print axioms Rule30.LampStop.Quint.Mixed.Balance.charged
+#print axioms Rule30.LampStop.Quint.Mixed.Balance.current
+#print axioms Rule30.LampStop.Quint.Mixed.Balance.invert
+#print axioms Rule30.LampStop.Quint.Mixed.Balance.verified
+#print axioms Rule30.LampStop.Quint.Mixed.Balance.alarm
+#print axioms Rule30.LampStop.Quint.Mixed.Balance.pins
+#print axioms Rule30.LampStop.Quint.Mixed.Balance.suppress
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.facts
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.rule
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Port.read
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Port.clear
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.tick
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.execute_append
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.swap_correct
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.merge_correct
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.exchange_twice
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.decode_size
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.build_size
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.size
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.correct
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.mask
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.widths
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.repeated
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.rotate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.block
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.issue
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.present
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.restrict
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.gapsAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.snapshot
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.suffixRun
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.state
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.resume
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.compute
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.extract
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.returned
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.stored
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.select
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.observe
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.reread
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.override
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.routed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.intrinsic
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.operands
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.compare
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.reuse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.witness
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.intermediate
+}
