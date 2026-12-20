@@ -126330,3 +126330,73 @@ audit_batch {
 #print axioms Rule30.LampStop.Example.ordinaryVeto
 #print axioms Rule30.LampStop.Example.controls
 }
+audit_batch {
+#print axioms Rule30.TrackBeaconLaunch.first
+#print axioms Rule30.TrackBeaconLaunch.second
+#print axioms Rule30.TrackBeaconLaunch.join
+#print axioms Rule30.TrackBeaconLaunch.live
+#print axioms Rule30.TrackBeaconLaunch.stopped
+#print axioms Rule30.TrackBeaconLaunch.rounds
+#print axioms Rule30.TrackBeaconLaunch.halt
+#print axioms Rule30.TrackBeaconLaunch.install
+#print axioms Rule30.TrackBeaconLaunch.aheadSeed
+#print axioms Rule30.TrackBeaconLaunch.periodic
+#print axioms Rule30.TrackBeaconLaunch.sample_eq
+#print axioms Rule30.TrackBeaconLaunch.lock
+#print axioms Rule30.TrackBeaconLaunch.perpetual
+#print axioms Rule30.TrackBeaconLaunch.steady
+#print axioms Rule30.TrackBeaconLaunch.real
+#print axioms Rule30.TrackBeaconLaunch.edit
+#print axioms Rule30.TrackBeaconLaunch.entry_bits
+#print axioms Rule30.TrackBeaconLaunch.ahead
+#print axioms Rule30.TrackBeaconLaunch.fast
+#print axioms Rule30.TrackBeaconLaunch.repeats
+#print axioms Rule30.TrackBeaconLaunch.cycle
+#print axioms Rule30.TrackBeaconLaunch.observed
+#print axioms Rule30.TrackBeaconLaunch.physical
+#print axioms Rule30.TrackSpool.Pulse.base_next
+#print axioms Rule30.TrackSpool.Pulse.travel
+#print axioms Rule30.TrackSpool.Pulse.quiet
+#print axioms Rule30.TrackSpool.Pulse.live
+#print axioms Rule30.TrackSpool.Pulse.translated
+#print axioms Rule30.TrackSpool.Pulse.launch
+#print axioms Rule30.TrackSpool.Pulse.follows
+#print axioms Rule30.TrackSpool.Pulse.pure
+#print axioms Rule30.TrackSpool.Pulse.premature
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Pulse.arrival
+#print axioms Rule30.TrackSpool.Pulse.first
+#print axioms Rule30.TrackSpool.Pulse.alarm
+#print axioms Rule30.Grid.Revisit.Adapter.Ready.first
+#print axioms Rule30.Grid.Revisit.Adapter.Ready.packet
+#print axioms Rule30.Grid.Revisit.Adapter.flight
+#print axioms Rule30.Grid.Revisit.Threshold.start
+#print axioms Rule30.Grid.Revisit.Threshold.Delay.shift
+#print axioms Rule30.Grid.Revisit.Threshold.Delay.read
+#print axioms Rule30.Grid.Revisit.Threshold.Delay.hold
+#print axioms Rule30.Grid.Revisit.Threshold.Delay.hot
+#print axioms Rule30.Grid.Revisit.Threshold.Delay.before
+#print axioms Rule30.Grid.Revisit.Threshold.Delay.add
+#print axioms Rule30.Grid.Revisit.Threshold.Delay.compare
+#print axioms Rule30.Grid.Revisit.Threshold.Job.limits
+#print axioms Rule30.Grid.Revisit.Threshold.At.pulse
+#print axioms Rule30.Grid.Revisit.Threshold.At.first
+#print axioms Rule30.Grid.Revisit.Threshold.At.packets
+#print axioms Rule30.Grid.Revisit.Threshold.At.measured
+#print axioms Rule30.Grid.Revisit.Threshold.returned
+#print axioms Rule30.Grid.Revisit.Threshold.At.advance
+#print axioms Rule30.Grid.Revisit.Threshold.At.replace
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.operands
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.fixedOperands
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.andSignal
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.capture
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.gate_halt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.gate_run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.load_run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.load_halt
+}
