@@ -375,3 +375,11 @@ python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_h
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_alarm 0 1
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_alarm 0 --reload
 ```
+
+The [single-site diagnostic](../../../Rule30/BobbinLogicTailBoundaryPulseTrial.lean)
+works at any operation after any legal prefix. In a separate run, assign
+one gate cell to either value. The selected reload, each remaining legal
+instruction and the stationary alarm then follow that choice. In the
+one-reload example, an initial zero selects one and triggers at tick
+227,648. An initial one selects zero and remains silent. Flipping only
+the first gate cell at tick 40 reverses the outcome.

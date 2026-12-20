@@ -54,3 +54,6 @@ class AlarmTest(TestCase):
         quiet = alarm.observe(y, e)
         self.assertEqual((fired.signal, fired.alarms), (0, (227648,)))
         self.assertEqual((quiet.signal, quiet.alarms), (1, ()))
+        # An intervention only in this separate diagnostic orbit.
+        changed = alarm.observe(y, e, flip=(40, 40-36-30-e.offset))
+        self.assertEqual(changed, fired)
