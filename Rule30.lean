@@ -4089,3 +4089,18 @@ import Rule30.TrackSpoolQuadCutOrbit
 import Rule30.TrackSpoolQuadCutRun
 import Rule30.BobbinRelayRecRun
 import Rule30.BobbinRelayRecTime
+
+import Rule30.TrackSpoolForecastFinish
+import Rule30.HiddenFollowCrossProgram
+import Rule30.BobbinRelayRecPhysical
+import Rule30.LampStopPlatePilotTrack
+
+import Rule30.TrackSpoolForecastLead
+import Rule30.LampStopMask
+import Rule30.BobbinRelayRecControl
+
+import Rule30.HiddenFollowDeadlineBlock
+import Rule30.HiddenFollowDeadlineTape
+import Rule30.HiddenFollowDeadlineProgram
+import Rule30.TrackSpoolForecastPin
+import Rule30.TrackSpoolForecastFixed

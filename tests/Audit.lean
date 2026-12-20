@@ -130499,3 +130499,95 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.reaches
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.intervenes
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Forecast.done
+#print axioms Rule30.TrackSpool.Forecast.positiveExit
+#print axioms Rule30.TrackSpool.Forecast.terminal
+#print axioms Rule30.TrackSpool.Forecast.reach
+#print axioms Rule30.TrackSpool.Forecast.lastKind
+#print axioms Rule30.TrackSpool.Forecast.finishHead
+#print axioms Rule30.HiddenFollow.Phase.Cross.run_program
+#print axioms Rule30.HiddenFollow.Phase.Cross.any_map
+#print axioms Rule30.HiddenFollow.Phase.Cross.ready
+#print axioms Rule30.HiddenFollow.Phase.Cross.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.coordinate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.translated
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.placed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.only
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.controls
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.through
+#print axioms Rule30.LampStop.Plate.Pilot.streamEq
+#print axioms Rule30.LampStop.Plate.Pilot.displayEq
+#print axioms Rule30.LampStop.Plate.Pilot.afterPaint
+#print axioms Rule30.LampStop.Plate.Pilot.here
+#print axioms Rule30.LampStop.Plate.Pilot.cost
+#print axioms Rule30.LampStop.Plate.Pilot.resume
+#print axioms Rule30.LampStop.Plate.Pilot.past
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Forecast.compactHead
+#print axioms Rule30.TrackSpool.Forecast.leading
+#print axioms Rule30.LampStop.Mask.clearCons
+#print axioms Rule30.LampStop.Mask.silent
+#print axioms Rule30.LampStop.Mask.signal
+#print axioms Rule30.LampStop.Mask.size
+#print axioms Rule30.LampStop.Mask.endSize
+#print axioms Rule30.LampStop.Mask.length
+#print axioms Rule30.LampStop.Mask.full
+#print axioms Rule30.LampStop.Mask.judgeActs
+#print axioms Rule30.LampStop.Mask.blockActs
+#print axioms Rule30.LampStop.Mask.endActs
+#print axioms Rule30.LampStop.Mask.acts
+#print axioms Rule30.LampStop.Mask.loaded
+#print axioms Rule30.LampStop.Mask.beginAt
+#print axioms Rule30.LampStop.Mask.train
+#print axioms Rule30.LampStop.Mask.detects
+#print axioms Rule30.LampStop.Mask.common
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.origin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.initialCopy
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.extracted
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.starts
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.continuous
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.toggles
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.opposite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.sustained
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rec.common
+}
+audit_batch {
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.match_count
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.head
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.effects
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.On.cell
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.On.produce
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.On.next
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.placed
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.pass
+#print axioms Rule30.HiddenFollow.Phase.Deadline.Block.finite
+#print axioms Rule30.HiddenFollow.Phase.Deadline.travel
+#print axioms Rule30.HiddenFollow.Phase.Deadline.port_le
+#print axioms Rule30.HiddenFollow.Phase.Deadline.finite
+#print axioms Rule30.HiddenFollow.Phase.Deadline.clock
+#print axioms Rule30.HiddenFollow.Phase.Deadline.start_ok
+#print axioms Rule30.HiddenFollow.Phase.Deadline.loaded
+#print axioms Rule30.HiddenFollow.Phase.Deadline.read
+#print axioms Rule30.HiddenFollow.Phase.Deadline.split
+#print axioms Rule30.HiddenFollow.Phase.Deadline.cell
+#print axioms Rule30.HiddenFollow.Phase.Deadline.end_state
+#print axioms Rule30.HiddenFollow.Phase.Deadline.fires
+#print axioms Rule30.HiddenFollow.Phase.Deadline.fixed
+#print axioms Rule30.TrackSpool.Forecast.zero_read
+#print axioms Rule30.TrackSpool.Forecast.zeros
+#print axioms Rule30.TrackSpool.Forecast.quiet
+#print axioms Rule30.TrackSpool.Forecast.nextLetter
+#print axioms Rule30.TrackSpool.Forecast.every
+#print axioms Rule30.TrackSpool.Forecast.exitPC
+#print axioms Rule30.TrackSpool.Forecast.position
+#print axioms Rule30.TrackSpool.Forecast.identity
+#print axioms Rule30.TrackSpool.Forecast.ends
+#print axioms Rule30.TrackSpool.Forecast.later
+#print axioms Rule30.TrackSpool.Forecast.once
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Forecast.universal
+#print axioms Rule30.TrackSpool.Forecast.exhaustion
+}

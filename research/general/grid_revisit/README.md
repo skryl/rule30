@@ -6,6 +6,9 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+A [two-bit pulse register](WHEEL.md) computes all 256 two-bit functions
+with one fixed schedule. Each result feeds the next instruction on the
+same run. An all-time detector tests the final joint state.
 An [autonomous parity register](XOR.md) consumes adjacent raw inputs
 every 1776 ticks. Changing just one live operand at any visit reverses
 whether the fixed detector ever fires.
